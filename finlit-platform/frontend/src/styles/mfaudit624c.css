@@ -1,0 +1,28 @@
+/* Task #624 part 3 (the Mutual funds audit's P3 items). Presentation only. */
+
+/* MF-07: between 520 and 719px of panel the overview's five cells were "three over two" on a six-column grid, so the second row's two cells were
+   wider and the columns did not line up. Three equal columns now: the second row's two cells sit under the first row's, at the same widths. */
+@container (max-width: 719px) {
+  .mf-ov468-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mf-ov468-cell, .mf-ov468-cell:nth-child(n + 4) { grid-column: auto; }
+}
+@container (max-width: 520px) {
+  .mf-ov468-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mf-ov468-cell:first-child { grid-column: 1 / -1; }
+}
+
+/* MF-11: the header's first row now holds Scheme and the columns outside a group (each spanning both rows) beside the "Returns" heading, and the
+   second row holds only the grouped columns. The rules meant for the old all-empty group row must not reach those real headings. */
+:root .mf-list .mf-table thead .mf-grouprow.mf-g2 > th[rowspan] { border-bottom: 2px solid var(--border-strong); padding-bottom: 12px; }
+.mf-table .mf-grouprow.mf-g2 > th[rowspan] { padding-bottom: 12px; }
+/* the second row's first cell is a Returns column, not the Scheme heading: it scrolls with the figures (only Scheme stays at the left) */
+.mf-table thead tr.mf-sub > th:first-child { position: relative; left: auto; z-index: auto; box-shadow: none; }
+:root .mf-list .mf-table thead tr.mf-sub > th:first-child { background: var(--s3); text-align: center; border-left: 1px solid var(--border-strong); }
+.mf-tw thead.is-pinned > tr.mf-sub > :first-child { z-index: 5; }
+/* phones hid the old group row; this one holds the headings, so it stays (only the small "Returns" heading over its own columns is extra) */
+@media (max-width: 640px) { .mf-table .mf-grouprow.mf-g2 { display: table-row; } }
+/* the sideways stops (task #426) were the last header row's cells; with the two-row header those are only the grouped columns, so every column
+   heading but Scheme is a stop again (without this the list opened scrolled to 3 yrs) */
+.mf-list .mf-table thead tr.mf-g2 > th[scope=col]:not(:first-child), .mf-list .mf-table thead tr.mf-sub > th { scroll-snap-align: start; }
+/* the group's name stays in view while any of its columns is on screen (it is centred over all three, so it went off to the side first) */
+.mf-retgrp-t { position: sticky; left: calc(var(--mf-fz, 0px) + 8px); right: 8px; display: inline-block; }

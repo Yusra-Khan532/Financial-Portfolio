@@ -19,6 +19,7 @@ import "../styles/task488.css";   // task #488: the column names stand out (stro
 import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 import "../styles/mfaudit624.css";   // task #624 (MF-10): the pinned column names
+import "../styles/mfaudit624c.css";   // task #624 part 3: the header rows (MF-11)
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
@@ -127,7 +128,8 @@ function useSnapColumns(tref: React.RefObject<HTMLTableElement | null>, rows: un
     const t = tref.current, sc = t?.parentElement;
     if (!t || !sc || typeof ResizeObserver === "undefined") return;
     const fit = () => {
-      const heads = [...t.querySelectorAll<HTMLElement>("thead tr:last-child > th")];
+      // task #624 MF-11: the columns outside a group span both header rows, so every column heading is read (not only the last row's), left to right
+      const heads = [...t.querySelectorAll<HTMLElement>("thead th[scope=col]")].filter((h) => h.offsetParent !== null).sort((a, b) => a.offsetLeft - b.offsetLeft);   // hidden on a phone: left out
       if (heads.length < 2) return;
       const fz = heads[0].getBoundingClientRect().width;
       sc.style.setProperty("--mf-fz", `${fz}px`);
@@ -176,6 +178,12 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   };
   // task #542 (item 10): the scheme name and the category are left (fp-l); every other column is centred by the site's table style
   const cls = (c: ColDef) => (c.num ? "num" : "txt") + (c.id === "category" ? " fp-l" : "") + (c.group ? ` mf-retcol mf-g-${c.group}` : "") + ` mf-c-${c.id}`;
+  // one header cell: the Scheme heading (c null) or a column's; rowSpan 2 when the header has a group row and this column is outside any group
+  const head = (c: ColDef | null, rowSpan?: number) => c == null
+    ? <th key="scheme" scope="col" rowSpan={rowSpan} className="fp-l" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
+    : <th key={c.id} scope="col" rowSpan={rowSpan} aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
+        {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
+      </th>;
   // task #310 part E (05-phone.md, fix 6): on a phone the list shows its first 5 schemes and a Show all button; desktop shows every row
   const tref = useRef<HTMLTableElement>(null);
   useSnapColumns(tref, rows, cols);
@@ -192,15 +200,17 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
       <table className="mf-table" ref={tref}>
         <caption className="sr-only">Mutual fund schemes. Use the column buttons to sort.</caption>
         <thead>
-          {runs.some((r) => r.group) && (
-            <tr className="mf-grouprow" aria-hidden="true"><th />{runs.map((r, i) => (r.group ? <th key={i} colSpan={r.n} className={`mf-retgrp mf-g-${r.group}`}>{COL_GROUPS[r.group]}</th> : <th key={i} colSpan={r.n} />))}</tr>)}
-          <tr>
-            <th scope="col" className="fp-l" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
-            {defs.map((c) => (
-              <th key={c.id} scope="col" aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
-                {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
-              </th>))}
-          </tr>
+          {/* task #624 MF-11: the group heading ("Returns") sits only over its own columns; Scheme and every column outside a group span both rows, so
+              there is no empty band above them (it read as a broken row while "Returns" was off to the side) */}
+          {runs.some((r) => r.group) ? <>
+            <tr className="mf-grouprow mf-g2">
+              {head(null, 2)}
+              {runs.map((r, i, all) => { const start = all.slice(0, i).reduce((n, x) => n + x.n, 0); return r.group
+                ? <th key={"g" + i} colSpan={r.n} scope="colgroup" aria-hidden="true" className={`mf-retgrp mf-g-${r.group}`}><span className="mf-retgrp-t">{COL_GROUPS[r.group]}</span></th>
+                : defs.slice(start, start + r.n).map((c) => head(c, 2)); })}
+            </tr>
+            <tr className="mf-sub">{defs.filter((c) => c.group).map((c) => head(c))}</tr>
+          </> : <tr>{head(null)}{defs.map((c) => head(c))}</tr>}
         </thead>
         <tbody>
           {shown.map((r) => (
