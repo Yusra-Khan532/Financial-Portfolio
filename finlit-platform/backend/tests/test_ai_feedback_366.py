@@ -20,6 +20,7 @@ async def fapp(app):  # noqa: F811
         await conn.execute("DROP TABLE IF EXISTS ai_feedback CASCADE")
         await conn.execute((MIGRATIONS / "137_ai_feedback.sql").read_text())
         await conn.execute((MIGRATIONS / "164_ask_engine.sql").read_text())     # the engine that wrote an Ask answer (ask/engine.py)
+        await conn.execute((MIGRATIONS / "202_ai_feedback_reason.sql").read_text())   # task #628: what was wrong, after a thumbs down
     return app
 
 
@@ -97,3 +98,22 @@ async def test_the_team_sees_member_and_visitor_votes_apart(fapp):
     [t] = (await admin.get("/api/admin/ai-feedback")).json()["totals"]
     assert (t["up"], t["down"]) == (1, 1)
     assert (t["up_members"], t["down_members"], t["up_visitors"], t["down_visitors"]) == (1, 0, 0, 1)
+
+
+async def test_a_thumbs_down_keeps_what_was_wrong_and_the_team_reads_it(fapp):
+    """Task #628 (the team's chatbot review of 8 Dec 2026, issue 13): a thumbs down offers four reasons; the one chosen is kept with the vote."""
+    c = await signed_in(fapp, "why@example.com")
+    assert (await c.post("/api/ai-feedback", json=vote(rating=-1))).status_code == 201             # the thumbs down, at once
+    assert (await c.post("/api/ai-feedback", json=vote(rating=-1, reason="outdated"))).status_code == 201   # then the reason chosen
+    [r] = await rows(fapp)
+    assert r["rating"] == -1 and r["reason"] == "outdated"
+    assert (await c.post("/api/ai-feedback", json=vote(rating=-1))).status_code == 201             # a later vote without one keeps it
+    assert (await rows(fapp))[0]["reason"] == "outdated"
+    assert (await c.post("/api/ai-feedback", json=vote(rating=1, reason="formatting"))).status_code == 201   # a thumbs up keeps no reason
+    assert (await rows(fapp))[0]["reason"] is None
+    assert (await c.post("/api/ai-feedback", json=vote(rating=-1, reason="rude"))).status_code == 422       # only the four reasons
+    async with new_client(fapp) as anon:
+        await anon.post("/api/ai-feedback", json=vote(ref="TCS|q", rating=-1, reason="wrong_data"), headers=ORIGIN)
+    admin = await mfa_admin(fapp, "lead3@example.com")
+    items = (await admin.get("/api/admin/ai-feedback")).json()["items"]
+    assert [i["reason"] for i in items if i["rating"] == -1] == ["wrong_data"]
