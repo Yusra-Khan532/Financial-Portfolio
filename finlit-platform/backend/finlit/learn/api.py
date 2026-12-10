@@ -17,10 +17,9 @@ import json
 import math
 import re
 from collections import OrderedDict
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
@@ -44,7 +43,9 @@ CITES: "OrderedDict[str, str]" = OrderedDict()      # chunk -> its as-of date, f
 
 
 def _json(body: Any, status: int = 200, headers: Optional[Dict[str, str]] = None) -> Response:
-    return Response(orjson.dumps(body, default=str), status_code=status, media_type="application/json", headers=headers or PRIVATE)
+    # the standard library's json (not orjson: it has open security advisories, and finlit/jsonx.py replaces it across the backend)
+    data = json.dumps(body, default=str, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return Response(data, status_code=status, media_type="application/json", headers=headers or PRIVATE)
 
 
 async def _open(request: Request) -> Ctx:

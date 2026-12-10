@@ -34,7 +34,7 @@ export function Changes({ data }: { data: { rows: ChangeRow[]; new: number; last
 }
 
 export function LiveBlock({ kind, data, level }: { kind: string; data: unknown; level?: string }) {
-  if (!data) return <p className="lk-note">This data has not loaded yet. It fills in from FinLit's own tables once they are read.</p>;
+  if (!data) return <p className="lk-note">FinLit does not hold these figures yet. This part fills in from FinLit's own data once it does.</p>;
   const d = data as Rec;
   switch (kind) {
     case "changes": return <Changes data={d as never} />;

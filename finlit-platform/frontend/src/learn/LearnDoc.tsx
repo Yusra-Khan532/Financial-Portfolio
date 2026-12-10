@@ -108,7 +108,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
     <article className="wrap lk lk-doc">
       <nav className="lk-crumb" aria-label="Breadcrumb"><ol>{doc.breadcrumb.map((c, i) => <li key={i}>{c.to ? <Link to={c.to}>{c.name}</Link> : <span>{c.name}</span>}</li>)}<li aria-current="page">{doc.title}</li></ol></nav>
       <p className="lk-eb">{doc.eb}</p>
-      <h1 className="lk-title">{doc.title}</h1>
+      <h1 className="lk-title ui-title ui-title--read">{doc.title}</h1>
       {doc.sub && <p className="lk-subt">{doc.sub}</p>}
       {doc.has_full && (
         <div className="lk-dtype" role="group" aria-label="View">
@@ -162,7 +162,7 @@ export function LearnDocPage() {
   if (d && "redirect" in d) return <Navigate to={d.redirect + loc.search + loc.hash} replace />;
   if (q.isLoading) return <div className="wrap lk lk-doc" aria-busy="true"><div className="skeleton lk-skel" /></div>;
   if (isGone(q.error)) return (
-    <div className="wrap lk lk-doc"><h1 className="lk-title">There is no doc at this address yet</h1>
+    <div className="wrap lk lk-doc"><h1 className="lk-title ui-title ui-title--read">There is no doc at this address yet</h1>
       <p>FinLit Learn is publishing its docs in phases. <Link to={HUB}>Open the Learn hub</Link> to see the docs that are out now.</p></div>);
   if (!doc) return <div className="wrap lk lk-doc"><p className="lk-note">This doc could not be loaded. Please try again shortly.</p></div>;
   return <DocView doc={doc} />;

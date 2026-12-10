@@ -365,7 +365,7 @@ def lead_for(kind: str, data: Any, d: Dict[str, Any]) -> str:
         if kind == "sources":
             rows = data.get("rows") or []
             dated = sorted([r["date"] for r in rows if r.get("date") and str(r["date"])[:4].isdigit()])
-            return f"{len(rows)} sources" + (f"; the latest data is dated {_day(dated[-1])}." if dated else ".")
+            return f"{len(rows)} source{'' if len(rows) == 1 else 's'}" + (f"; the latest data is dated {_day(dated[-1])}." if dated else ".")
         if kind == "macro_glance":
             return (f"{name} holds {data['sectors']} sectors, {data['industries']} industries and {data['subs']} sub-industries, with "
                     f"{data['companies']} listed companies in FinLit's records.")
