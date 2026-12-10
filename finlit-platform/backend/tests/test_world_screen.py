@@ -361,7 +361,7 @@ async def test_a_paused_source_is_never_asked_and_a_silent_one_leaves_its_reason
             await conn.execute("UPDATE world_sources SET enabled = true WHERE id = 'coinbase-ticker'")
     hosts = [h for h, *_ in calls]
     assert "api.exchange.coinbase.com" not in hosts and out["why"]["coinbase"] == "FinLit has paused coinbase-ticker for now."
-    assert "query2.finance.yahoo.com" in hosts and out["stored"]["yahoo"] == 5      # Yahoo's 429: its second host answered
+    assert hosts.count("query2.finance.yahoo.com") >= 1 and out["stored"]["yahoo"] == 5      # Yahoo's 429: its second host answered
     assert out["status"] == "partial" and "HTTP 503" in out["why"]["nseix"]
     async with store.pool.acquire() as conn:
         err = await conn.fetchrow("SELECT last_error_at, last_error FROM world_sources WHERE id = 'nseix-live'")
@@ -434,5 +434,5 @@ def test_the_world_screen_job_is_declared():
 
 def test_the_nse_ix_user_agent_is_finlits_name_without_the_address_scheme():
     assert PRODUCT.match(series.UA_PLAIN) and series.UA_PLAIN.startswith("FinLit/") and "://" not in series.UA_PLAIN
-    assert "finlitventures.com" in series.UA_PLAIN.split("(", 1)[1] and "Mozilla" not in series.UA_PLAIN
+    assert series.UA_PLAIN.split("(", 1)[1].split(";")[0] == "finlitventures.com" and "Mozilla" not in series.UA_PLAIN
     assert all(urlparse(u).hostname == "www.nseix.com" for u in (F.NSEIX_WATCH, F.NSEIX_STATUS, F.NSEIX_REPORTS))
