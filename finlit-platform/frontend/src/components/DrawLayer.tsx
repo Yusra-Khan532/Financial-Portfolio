@@ -9,6 +9,7 @@ import {
   saveShapes, thin, toPlot, type ColourId, type Plot, type Pt, type Shape, type ToolId,
 } from "../lib/drawings";
 import "../styles/drawlayer.css";
+import { Icon } from "../lib/icons";
 
 const ICON: Record<ToolId | "undo" | "redo" | "trash" | "done" | "shapes" | "grip" | "min" | "expand", string> = {
   pen: "M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1zM14 7l3 3",
@@ -33,7 +34,15 @@ const ICON: Record<ToolId | "undo" | "redo" | "trash" | "done" | "shapes" | "gri
   expand: "M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5",
 };
 type IconName = keyof typeof ICON;
-const Ic = ({ n }: { n: IconName }) => <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={n === "grip" ? 3 : 1.9} strokeLinecap="round" strokeLinejoin="round"><path d={ICON[n]} /></svg>;
+/** Task #626 (icons v2): the toolbar's icons at the set's 20 px and weight; the shared set's own icon where it has one, the tool's own drawing otherwise
+ *  (the drawing tools have no set icon). The grip keeps its heavier dots. */
+const SET_ICON: Partial<Record<IconName, string>> = { pen: "pencil", trash: "trash", done: "check", expand: "expand", min: "minus" };
+const Ic = ({ n }: { n: IconName }) => {
+  const set = SET_ICON[n];
+  if (set) return <Icon name={set} size={20} />;
+  if (n === "grip") return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><path d={ICON[n]} /></svg>;
+  return <svg className="ico flic flic-20" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d={ICON[n]} /></svg>;
+};
 const TWO_POINT: ToolId[] = ["line", "arrow", "darrow", "rect", "ellipse", "fib"];
 const FREEHAND: ToolId[] = ["pen", "hl"];
 const COLOUR_NAME: Record<ColourId, string> = { red: "Red", green: "Green", blue: "Blue", amber: "Amber", violet: "Violet", ink: "White (black in the light theme)" };

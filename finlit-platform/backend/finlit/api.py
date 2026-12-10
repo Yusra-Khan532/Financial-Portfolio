@@ -534,6 +534,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
     from .ai import api as _ai_router
     app.include_router(_ai_router.admin)   # /api/admin/ai-router*: Console > AI quotas, the free-quota AI router (Global Desk Part 23)
+    from .world import betas_api as _world_betas
+    app.include_router(_world_betas.router)   # /api/world/betas: Part 14a, factor statistics of sectors and companies (behind world_desk; administrators always)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
     from .macro_outlook import api as _mo

@@ -16,7 +16,7 @@ import { BASE, fmtDate, joinRows, short, stat, themePath, useBoard, type BoardTh
 import { buttonClass } from "../components/ui";
 import "../styles/dth.css";
 import { InfoButton } from "../components/InfoButton";
-import { ExtMark } from "../lib/icons";
+import { ExtMark, Icon } from "../lib/icons";
 
 export type DiscoverPassage = { t: string; kind?: string; about?: boolean };
 export type DiscoverCompany = { symbol: string; theme: string; words: string[]; passages: DiscoverPassage[]; document: { title?: string; date?: string | null; pages?: number | null; link?: string | null } | null };
@@ -64,9 +64,9 @@ export function useDiscoverFor(symbol: string) {
 }
 
 function Spark() {
-  return <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z" /></svg>;
+  return <Icon name="sparkle" size={16} />;
 }
-const Arrow = () => <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>;
+const Arrow = () => <Icon name="chevronRight" size={16} />;
 const Stage = ({ st }: { st: string }) => <span className="dth-stg" style={{ "--stg": STAGE[st]?.[1] ?? "#6b7280" } as React.CSSProperties}>{st}</span>;
 
 /** The (i) of 20a: opens a note under it on hover, keyboard focus or a click; a second click, Escape or a click outside closes it and focus goes back to the button. */

@@ -3,7 +3,7 @@
    "btn sm" (the filter box's Clear and Hide filters, Result at a glance's Hide, the ETF filter box, pagination ...) showed as a full 40-42px button.
    Now one global rule gives it the design system's small size: 36px on desktop (--ui-ctl-h-sm), 44px on a phone so the tap target stays (--ui-ctl-h). */
 .btn.sm { height: auto; min-height: var(--ui-ctl-h-sm); padding: 0 12px; font-size: var(--fs-13); gap: 6px; }
-.btn.sm svg { width: 15px; height: 15px; }
+.btn.sm svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 
 /* the Mutual fund screener's filter box header is the densest row: 32px buttons with less side padding on desktop (the 32px was already intended by
    mfscreen.css, but the base .btn height hid it) */

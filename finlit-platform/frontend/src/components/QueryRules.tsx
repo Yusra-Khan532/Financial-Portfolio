@@ -10,7 +10,7 @@ export function QueryRules({ open, onToggle, onInsert }: { open: boolean; onTogg
         <button type="button" aria-expanded={open} aria-controls="qr-body" onClick={onToggle}>
           <span className="qr-ico" aria-hidden="true"><Icon name="clipboard" /></span>
           <span className="qr-title">Rules for writing a query</span>
-          <svg className="qr-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+          <Icon name="chevronUp" size={16} className="qr-chev" />
         </button>
       </h2>
       {open && <div id="qr-body" className="card qr">

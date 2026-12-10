@@ -12,11 +12,11 @@
 .cx-chip { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); background: var(--s2); border-radius: var(--ui-r-pill); font: 600 var(--fs-13) var(--sans); color: var(--text); max-width: 100%; }
 .cx-chip > button, .cx-chip > span { background: none; border: 0; color: inherit; font: inherit; padding: 5px 4px 5px 12px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cx-chip > span { cursor: default; } .cx-chip .x { padding: 5px 10px 5px 4px; color: var(--muted); font-size: var(--fs-16); line-height: 1; } .cx-chip .x:hover { color: var(--loss); }
-.cx-note { margin: 8px 0 0; font-size: var(--fs-13); color: var(--muted); display: flex; gap: 6px; align-items: center; } .cx-note.warn { color: var(--warn); } .cx-note svg { width: 14px; height: 14px; flex: none; }
+.cx-note { margin: 8px 0 0; font-size: var(--fs-13); color: var(--muted); display: flex; gap: 6px; align-items: center; } .cx-note.warn { color: var(--warn); } .cx-note svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .cx-pick { margin-top: 18px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); padding: 14px; min-width: 0; }
 .cx-pick-h { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; } .cx-pick-h b { font-size: var(--fs-16); } .cx-count { color: var(--muted); font-size: var(--fs-13); margin-right: auto; }
 .cx-lnk { background: none; border: 0; padding: 4px 2px; color: var(--gold); font: 600 var(--fs-13) var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .cx-lnk:disabled { color: var(--faint); cursor: default; text-decoration: none; }
-.cx-search { position: relative; display: block; margin-top: 12px; } .cx-search svg { position: absolute; left: 12px; top: 12px; width: 16px; height: 16px; color: var(--faint); pointer-events: none; } .cx-search input { width: 100%; padding-left: 38px; }
+.cx-search { position: relative; display: block; margin-top: 12px; } .cx-search svg { position: absolute; left: 12px; top: 12px; width: 16px; height: 16px; --flic-w: 1.5px; color: var(--faint); pointer-events: none; } .cx-search input { width: 100%; padding-left: 38px; }
 .cx-list { margin-top: 10px; max-height: 380px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--bg); overscroll-behavior: contain; }
 .cx-g header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 12px; position: sticky; top: 0; z-index: 2; background: var(--s2); border-bottom: 1px solid var(--border); }
 .cx-g h4 { margin: 0; font: 700 var(--fs-12) var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--gold); } .cx-g header > span { font-size: var(--fs-12); color: var(--muted); margin-right: auto; }
@@ -24,7 +24,7 @@
 .cx-m { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 12px; border-bottom: 1px solid var(--border); cursor: pointer; } .cx-m:hover { background: var(--s1); }
 .cx-m input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--gold); } .cx-m.on { background: var(--gold-soft); }
 .cx-mt { min-width: 0; } .cx-mt b { display: block; font-size: var(--fs-14); font-weight: 600; overflow-wrap: anywhere; } .cx-mt small { display: block; font-size: var(--fs-12); color: var(--muted); line-height: 1.4; }
-.cx-u { font: 600 var(--fs-12) var(--sans); color: var(--muted); border: 1px solid var(--border); border-radius: var(--ui-r-pill); padding: 2px 9px; white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; } .cx-u svg { width: 11px; height: 11px; }
+.cx-u { font: 600 var(--fs-12) var(--sans); color: var(--muted); border: 1px solid var(--border); border-radius: var(--ui-r-pill); padding: 2px 9px; white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; } .cx-u svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .cx-m.locked { opacity: .8; } .cx-m.locked .cx-u { color: var(--gold); border-color: var(--gold); }
 .cx-legend { margin: 18px 0 8px; font-size: var(--fs-13); color: var(--muted); line-height: 1.7; }
 .cx-scroll { max-width: 100%; overflow-x: auto; overflow-y: visible; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); -webkit-overflow-scrolling: touch; }

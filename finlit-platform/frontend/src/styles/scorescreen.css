@@ -112,7 +112,7 @@
 :where(.scr-t).sx-t thead tr:not(.gh) th.sx-n, :where(.scr-t).sx-t tbody td.sx-n { width: 40px; min-width: 40px; max-width: 40px; padding-left: 4px; padding-right: 10px; box-sizing: border-box; }
 /* The Basic tab's own heading above its table (it used to show the Advanced screener's), with a quiet link to the Advanced tab */
 .sx-adv.sx-here { cursor: default; } .sx-adv.sx-here:hover { border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); }
-.sx-adv-go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: 600; color: var(--gold); text-decoration: none; } .sx-adv-go:hover { text-decoration: underline; } .sx-adv-go svg { width: 14px; height: 14px; }
+.sx-adv-go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: 600; color: var(--gold); text-decoration: none; } .sx-adv-go:hover { text-decoration: underline; } .sx-adv-go svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 /* Column groups over the score-screener tables: one coloured band per group (light and dark), so it is clear which columns belong together.
    Only the one-column Company band is sticky; the tick-box, rank and Action columns carry no band. */
 :where(.scr-t).sx-t .tg-row { --tg-surface: var(--s1); --tg-band: 13%; }
@@ -244,7 +244,7 @@
 /* the question button inside "How … works" */
 .sx-how-q { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: var(--fs-14); }
 .sx-count { margin: 0 0 8px; font-size: var(--fs-14); color: var(--muted); }
-.pzs-i { display: inline-flex; margin-left: 4px; color: var(--faint); vertical-align: -2px; } .pzs-i svg { width: 13px; height: 13px; }
+.pzs-i { display: inline-flex; margin-left: 4px; color: var(--faint); vertical-align: -2px; } .pzs-i svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 
 /* Task #64 B-7 / V-10 (follow-up): one control style on the Basic and Advanced screeners. Five kinds in all: a control (14 px, 8 px corners, 600),
    a chip (13 px, round, 600), a round icon (12 px, 600), a text link and a column heading. Scoped to these two pages (sx-root). */

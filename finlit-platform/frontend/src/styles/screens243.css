@@ -38,7 +38,7 @@
 .psx3-ddb { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1);
   color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; white-space: nowrap; }
 .psx3-ddb.is-on { background: color-mix(in srgb, var(--gold) 16%, var(--s1)); border-color: var(--gold-deep, var(--gold)); }
-.psx3-ddb svg { width: 15px; height: 15px; }
+.psx3-ddb svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .psx3-ddb:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .psx3-ddp { position: absolute; z-index: var(--z-dropdown, 200); top: calc(100% + 6px); left: 0; display: grid; gap: 2px; min-width: 220px; max-width: min(340px, 86vw); padding: 8px;
   border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--ov-surface, var(--s1)); box-shadow: var(--ov-shadow, 0 12px 30px rgba(0, 0, 0, .25)); }
@@ -222,7 +222,7 @@
 .psx3-spk { width: 120px; }
 .psx3-spkb { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: var(--r-ctl); cursor: pointer; color: var(--muted); }
 .psx3-spkb:hover { background: var(--s2); color: var(--text); } .psx3-spkb:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.psx3-spkb svg { width: 15px; height: 15px; flex: none; }
+.psx3-spkb svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .psx3-spk0 { display: inline-block; width: 96px; text-align: center; color: var(--faint); }
 .psx-wallbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 10px; }
 .psx-wallbar .psx3-seg2 button { min-height: 36px; }

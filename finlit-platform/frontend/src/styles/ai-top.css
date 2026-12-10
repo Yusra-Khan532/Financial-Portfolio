@@ -1,7 +1,7 @@
 /* Task #553: Ask FinLit AI, the header's tool-page search and the phone Menu sheet's help rows lived here; they are the one header's now
    (components/header, styles/flh.css). The footer's help button and the dashboard's questions stay. */
 /* Raise a Query and Share feedback where the floating dock used to be: the footer (the account menu and the phone menu use their own rows). */
-.btn.foot-help svg { width: 16px; height: 16px; flex: none; }
+.btn.foot-help svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .btn.foot-help { gap: 8px; }
 
 

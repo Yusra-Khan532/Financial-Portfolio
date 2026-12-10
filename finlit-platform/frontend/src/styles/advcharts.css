@@ -71,13 +71,13 @@ fieldset.adv-field legend { padding: 0 4px; }
 .adv-ch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
 .adv-ch h3 { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); min-width: 0; overflow-wrap: anywhere; }
 .adv-banner { margin: 6px 0; padding: 8px 10px; border-radius: var(--r-ctl); font-size: var(--fs-13); line-height: 1.45; border: 1px solid var(--border); background: var(--s2); color: var(--text); display: flex; gap: 8px; align-items: flex-start; }
-.adv-banner svg { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--gold); }
+.adv-banner svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; margin-top: 2px; color: var(--gold); }
 .adv-banner.bw { border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); background: var(--gold-soft); }
 .adv-banner.bi { border-color: color-mix(in srgb, var(--k1) 35%, var(--border)); }
 .adv-controls { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 8px 0; }
 .adv-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--s2); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 2px; max-width: 100%; }
 .adv-seg button { background: none; border: 0; color: var(--muted); padding: 6px 10px; border-radius: var(--r-ctl); font-size: var(--fs-13); font-weight: 600; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; }
-.adv-seg button svg { width: 12px; height: 12px; }
+.adv-seg button svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .adv-seg button[aria-pressed=true] { background: var(--ui-on-bg); color: var(--ui-on-fg); box-shadow: none; }
 .adv-link { background: none; border: 0; padding: 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: var(--fs-13); text-align: left; }
 .adv-check { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-13); color: var(--text); margin: 8px 0 0; cursor: pointer; line-height: 1.4; }
@@ -85,7 +85,7 @@ fieldset.adv-field legend { padding: 0 4px; }
 .adv-body { position: relative; min-height: 120px; margin-top: 4px; }
 .adv-lock { display: grid; gap: 8px; justify-items: start; padding: 22px 16px; border: 1px dashed var(--border); border-radius: var(--r-ctl); background: var(--s2); }
 .adv-lock p { margin: 0; color: var(--muted); font-size: var(--fs-14); }
-.adv-lock svg { width: 18px; height: 18px; color: var(--gold); }
+.adv-lock svg { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--gold); }
 
 /* the plot */
 .adv-plot { position: relative; }
@@ -172,7 +172,7 @@ line.adv-gl { stroke: var(--border); stroke-width: 1; }
 .adv-caveats { list-style: none; margin: 10px 0 0; padding: 8px 10px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); color: var(--muted); display: grid; gap: 2px; }
 .adv-caveats li:nth-child(-n+2) { color: var(--text); font-weight: 600; }
 .adv-export { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 12px; font-size: var(--fs-13); }
-.adv-export .btn svg { width: 14px; height: 14px; }
+.adv-export .btn svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .adv-err { color: var(--k8); }
 
 /* table view */

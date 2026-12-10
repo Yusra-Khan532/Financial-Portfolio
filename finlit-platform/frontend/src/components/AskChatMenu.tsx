@@ -7,8 +7,8 @@ import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../lib/icons";
 
-const Pin = ({ className = "aif-pin-i" }: { className?: string }) => <svg viewBox="0 0 24 24" aria-hidden="true" className={className}><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 14v7" /></svg>;
-const Dots = () => <svg viewBox="0 0 24 24" aria-hidden="true" className="aif-hm-i"><circle cx="5" cy="12" r="1.9" /><circle cx="12" cy="12" r="1.9" /><circle cx="19" cy="12" r="1.9" /></svg>;
+const Pin = ({ className = "aif-pin-i" }: { className?: string }) => <Icon name="pin" size={16} className={className} />;
+const Dots = () => <Icon name="more" size={20} className="aif-hm-i" />;
 const GAP = 6, EDGE = 8;
 /** Where the menu goes: under the ⋯ button, its left edge at the button's left, kept inside the window; above the button when there is no room below. */
 export function placeMenu(btn: { left: number; top: number; bottom: number }, menu: { width: number; height: number }, vw: number, vh: number) {

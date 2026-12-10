@@ -24,7 +24,7 @@
 .ctl-chosen a:hover { background: var(--s3, var(--s2)); color: var(--text); }
 .ctl-side > * { min-width: 0; }
 .ctl-q { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--muted); }
-.ctl-q svg { width: 16px; height: 16px; flex: none; }
+.ctl-q svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .ctl-q input[type="search"] { flex: 1; width: 100%; min-width: 0; min-height: 0; border: 0; outline: 0; box-shadow: none; background: none; color: var(--text); font: 500 var(--fs-14) var(--sans); padding: 8px 0; }
 .ctl-q:focus-within { border-color: var(--gold); }
 .ctl-hits { list-style: none; margin: 0; padding: 4px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); display: grid; gap: 2px; }

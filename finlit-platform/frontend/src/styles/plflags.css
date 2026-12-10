@@ -18,16 +18,16 @@ td[data-flag-cell] { background: color-mix(in srgb, var(--gold) 22%, transparent
   font-size: var(--fs-13); line-height: 1.4; text-align: left; animation: plf-pop .2s ease-out 1 backwards;
 }
 :root[data-theme="light"] .plf-note { --plf-blue: #1F5FBF; --plf-teal: #0B7F72; --plf-mix-h: 15%; --plf-mix-b: 5%; --plf-mix-line: 50%; }
-.plf-note svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.plf-note svg:not(.flic) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .plf-top { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .plf-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); }
-.plf-ico svg { width: 18px; height: 18px; }
+.plf-ico svg { width: 20px; height: 20px; --flic-w: 1.6px; fill: none; }
 .plf-tt { flex: 1; min-width: 0; display: grid; } .plf-tt b { font-size: var(--fs-16); line-height: 1.2; } .plf-tt small { color: var(--muted); font-size: var(--fs-12); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plf-sev { flex: none; padding: 3px 12px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 600; border: 1px solid currentColor; }
 .plf-sev-caution { color: var(--warn); background: var(--warn-soft); } .plf-sev-watch { color: var(--plf-blue); background: color-mix(in srgb, var(--plf-blue) 12%, transparent); }
 .plf-x { flex: none; display: grid; place-items: center; background: none; border: 0; color: var(--text); cursor: pointer; width: 32px; height: 32px; min-height: 32px; border-radius: var(--r-ctl); }
-.plf-x svg { width: 15px; height: 15px; stroke-width: 2; } .plf-x:hover { background: var(--s3); }
+.plf-x svg { width: 16px; height: 16px; --flic-w: 1.5px; stroke-width: 2; } .plf-x:hover { background: var(--s3); }
 .plf-pager { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .plf-pager button, .plf-tabs button { font: inherit; font-size: var(--fs-13); min-height: 30px; padding: 3px 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
 .plf-pager button:hover, .plf-tabs button:hover { border-color: var(--gold); color: var(--text); }
@@ -55,7 +55,7 @@ td[data-flag-cell] { background: color-mix(in srgb, var(--gold) 22%, transparent
 .plf-tile span { flex-basis: 100%; font-size: var(--fs-12); color: var(--muted); line-height: 1.25; }
 .plf-tile b { font: 700 var(--fs-20)/1.15 var(--mono); letter-spacing: -.02em; }
 .plf-tile em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: var(--fs-12); }
-.plf-tile svg { width: 14px; height: 14px; }
+.plf-tile svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .plf-up { background: color-mix(in srgb, var(--gain) 13%, var(--s2)); border-color: color-mix(in srgb, var(--gain) 28%, transparent); }
 .plf-down { background: color-mix(in srgb, var(--loss) 13%, var(--s2)); border-color: color-mix(in srgb, var(--loss) 28%, transparent); }
 .plf-up b, .plf-up em { color: var(--gain); } .plf-down b, .plf-down em { color: var(--loss); } .plf-flat b, .plf-flat em { color: var(--muted); }
@@ -67,7 +67,7 @@ td[data-flag-cell] { background: color-mix(in srgb, var(--gold) 22%, transparent
 .plf-bar-i { display: block; height: 6px; border-radius: var(--ui-r-pill); transform-origin: left; animation: plf-grow .6s cubic-bezier(.2, .8, .2, 1) backwards; }
 .plf-bar-i.u { background: var(--gain); } .plf-bar-i.d { background: var(--loss); }
 .plf-mult { position: absolute; right: 10px; top: -1px; display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--ui-r-pill); font: 600 var(--fs-12) var(--mono); color: var(--gain); background: var(--gain-soft); border: 1px solid color-mix(in srgb, var(--gain) 35%, transparent); }
-.plf-mult svg { width: 12px; height: 12px; }
+.plf-mult svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .plf-box .plf-qoq { padding: 0 10px 7px; }
 
 /* Insights */
