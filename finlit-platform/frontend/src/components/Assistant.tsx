@@ -325,7 +325,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
    *  answers: no written answer used, nothing advised), so the member still gets the facts to judge for themselves. */
   const keyFigures = async (sym: string, mine: number) => {
     const got = await Promise.all(KEY_FIGURE_QS.map((id) => answerCompany(id, sym).catch(() => null)));
-    const parts = got.filter((a): a is Answer => !!a && !!a.text && !/^FinLit (?:has|does) not|could not/i.test(a.text));
+    const parts = got.filter((a): a is Answer => !!a && !!a.text && !/^(?:FinLit (?:has|does) not|[^\n]*could not)/i.test(a.text));
     if (thread.current !== mine || !parts.length) return;
     const text = [`${sym}'s key figures from FinLit's data:`, ...parts.map((a) => a.text)].join("\n");
     setMsgs((m) => [...m, { role: "assistant", content: text, link: { to: `/stocks/${encodeURIComponent(sym)}`, label: `Open the ${sym} company report` } }]);
