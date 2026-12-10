@@ -61,7 +61,7 @@ def test_the_table_is_read_at_most_every_20_seconds_and_the_switch_clears_that(m
 
 
 def test_the_migration_adds_all_eight_switches_and_only_hide_amounts_on():
-    sql = (Path(__file__).parents[1] / "finlit/migrations/202_p1_flags.sql").read_text()
+    sql = (Path(__file__).parents[1] / "finlit/migrations/198_p1_flags.sql").read_text()
     for n in P.P1_FLAGS:
         assert f"('{n}', {'true' if n == 'p1_hide' else 'false'})" in sql
     assert "ON CONFLICT (name) DO NOTHING" in sql
