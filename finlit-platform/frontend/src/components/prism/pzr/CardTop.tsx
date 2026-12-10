@@ -15,6 +15,7 @@ import "../../../styles/prism-card.css";
 import "../../../styles/prism-report.css";
 import { coLabel } from "../../../lib/companyLabel";
 import { planName } from "../../../lib/planNames";
+import { capFirst } from "../../../lib/dots";
 
 const STATUS_NOTE: Record<PrismReport["rating"]["status"], string> = {
   RATED: "Enough of the data was available for a full rating.",
@@ -38,7 +39,7 @@ export function Viewer({ report }: { report: PrismReport }) {
   const auth = useViewer(), user = auth?.user, plan = auth?.planKey ?? auth?.plan ?? "free";
   if (!user) return null;
   const who = user.name?.trim() || user.email.split("@")[0];
-  return <p className="pzr-viewer">Prepared for <b>{who}</b> · {user.role === "admin" ? "Administrator" : `${planName(plan)} member`} · Report <b>{reportRef(report)}</b> · for personal use</p>;
+  return <p className="pzr-viewer">Prepared for <b>{who}</b> · {capFirst(user.role === "admin" ? "Administrator" : `${planName(plan)} member`)} · Report <b>{reportRef(report)}</b> · For personal use</p>;
 }
 
 export function CardTop({ report, actions, example = false }: { report: PrismReport; actions: ReportActions; example?: boolean }) {
@@ -62,7 +63,7 @@ export function CardTop({ report, actions, example = false }: { report: PrismRep
           <div className="dk-words">
             <div className="dk-chips"><span className={"pz-status " + r.status.toLowerCase().replace(" ", "-")}>{STATUS[r.status as PrismLatest["rating"]["status"]]}</span></div>
             {r.status !== "RATED" && <p className={"dk-note" + (r.status === "NOT RATED" ? " why" : "")}>{r.status === "NOT RATED" ? notRatedLede(r) : STATUS_NOTE[r.status]}</p>}
-            {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {inp.note}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link></p>}
+            {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {capFirst(inp.note)}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link></p>}
           </div>
         </FundamentalSection>
         <TechnicalSection a={parseTechnical(report.technicalAssessment)} report={rep} onRecalculate={actions.onRecalculate} busy={actions.recalculating} />

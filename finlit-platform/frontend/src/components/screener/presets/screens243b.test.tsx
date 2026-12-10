@@ -28,14 +28,14 @@ describe("P3: List as on", () => {
     render(<Bar />);
     fireEvent.click(screen.getByRole("button", { name: /Latest · 17 Nov/ }));
     const opts = within(screen.getByRole("listbox")).getAllByRole("option");
-    expect(opts.map((o) => o.textContent)).toEqual(["Latest · 17 Nov145Latest list · built after the 17 Nov close", "16 Nov150Saved after the 16 Nov close",
+    expect(opts.map((o) => o.textContent)).toEqual(["Latest · 17 Nov145Latest list · Built after the 17 Nov close", "16 Nov150Saved after the 16 Nov close",
       "13 Nov155Rules updated this day", "12 Nov−Not saved: the night's run did not store a list for this close", "11 Nov108First saved list"]);
     expect(opts[3].getAttribute("aria-disabled")).toBe("true");
-    expect(statusLine(SESSIONS[0])).toBe("Latest list · built after the 17 Nov close");
+    expect(statusLine(SESSIONS[0])).toBe("Latest list · Built after the 17 Nov close");
   });
   it("↓ skips the day not saved, Enter picks; a past date gives the gold pill, the day's figures and Back to the latest list; Esc closes", () => {
     render(<Bar />);
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · after the 17 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · After the 17 Nov close");
     expect(document.querySelector(".psx3-figs")!.textContent).toBe("145 companies · +9 joined · 14 left since 16 Nov");
     fireEvent.click(screen.getByRole("button", { name: /Latest · 17 Nov/ }));
     const box = screen.getByRole("listbox");
@@ -43,7 +43,7 @@ describe("P3: List as on", () => {
     fireEvent.keyDown(box, { key: "Enter" });
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(document.querySelector(".psx3-date")!.className).toContain("is-past");
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Past list · as it stood after the 16 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Past list · As it stood after the 16 Nov close");
     expect(document.querySelector(".psx3-figs")!.textContent).toBe("150 companies · +7 joined · 12 left since 13 Nov");
     fireEvent.click(screen.getByRole("button", { name: /16 Nov/ }));
     const b2 = screen.getByRole("listbox");
@@ -52,7 +52,7 @@ describe("P3: List as on", () => {
     fireEvent.keyDown(b2, { key: "Escape" });
     expect(screen.queryByRole("listbox")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Back to the latest list" }));
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · after the 17 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · After the 17 Nov close");
   });
 });
 
@@ -139,10 +139,10 @@ describe("P6, P8, P10", () => {
   });
   it("Expand table fills the window as a dialog with the name and line (no crown, task #542 R3); Esc closes it and the page scrolls again", () => {
     const close = vi.fn();
-    render(<ExpandLayer title="Momentum leaders" line="Latest · 17 Nov · 145 companies · every column" onClose={close}><table><tbody><tr><td>x</td></tr></tbody></table></ExpandLayer>);
+    render(<ExpandLayer title="Momentum leaders" line="Latest · 17 Nov · 145 companies · Every column" onClose={close}><table><tbody><tr><td>x</td></tr></tbody></table></ExpandLayer>);
     const dlg = screen.getByRole("dialog", { name: "Momentum leaders: full table" });
     expect(dlg.querySelector(".rms-shine, svg")).toBeNull();
-    expect(dlg.textContent).toContain("Latest · 17 Nov · 145 companies · every column");
+    expect(dlg.textContent).toContain("Latest · 17 Nov · 145 companies · Every column");
     expect(document.body.style.overflow).toBe("hidden");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(close).toHaveBeenCalled();

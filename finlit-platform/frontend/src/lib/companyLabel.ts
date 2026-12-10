@@ -1,6 +1,7 @@
 // A company listed only on the BSE has its 6-digit BSE code as its symbol (for example 526775). Lists show such a company by its NAME, never by the bare number;
 // the code stays in the address (/stocks/526775) and on the company's own page. One rule for every list, so a new list cannot forget it.
 import { displayName } from "./displayName";
+import { afterDot } from "./dots";
 type Co = { symbol: string; name?: string | null; exchange?: string | null };
 
 export const isBseCode = (symbol: string): boolean => /^\d+$/.test(symbol);
@@ -38,7 +39,7 @@ export function subLine(r: Co, sub?: string | null): string | null {
   if (l.code) parts.push(l.code);
   const s = (sub ?? "").trim();
   if (s && !(l.code && r.name && s === r.name.trim())) parts.push(s);
-  return parts.length ? parts.join(" · ") : null;
+  return parts.length ? parts.map(afterDot).join(" · ") : null;
 }
 /** The hover text for a label: the full name and code (or why the name is missing) for a BSE code; undefined for an NSE symbol, so its markup is unchanged. */
 export const coTitle = (r: Co): string | undefined => (isBseCode(r.symbol) ? coLabel(r).title : undefined);

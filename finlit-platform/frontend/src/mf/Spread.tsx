@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import type { MfTrend, TrendCell, TrendRead } from "../lib/mfPortfolio";
+import { capFirst } from "../lib/dots";
 
 /* The trend card underneath the MF portfolio (Mix & overlap, Gold). The rest of the old Diversification section was rebuilt from the 15 Nov pack in
    mf/pack/MfMix.tsx (task #183 part 2). Every word and figure is the server's. Information only, not investment advice. */
@@ -33,11 +34,11 @@ export function TrendMatrix({ a }: { a: TrendRead }) {
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   const cell = (r: string, c: string) => { const g: TrendCell | undefined = a.grid[`${r},${c}`], [name, line] = MATRIX[`${r},${c}`];
     return <td key={c} className={"mft-c " + (g?.n ? toneOf(r, c) : "mft-empty")}><b className="mft-n">{name}</b><small className="mft-l">{line}</small>
-      <span className="mft-v"><big>{g?.n ?? 0}</big> {g?.n === 1 ? "stock" : "stocks"} · {pct(g?.share ?? 0)} of the shares</span>{g && <Syms list={g.symbols} label={name} />}</td>; };
+      <span className="mft-v"><big>{g?.n ?? 0}</big> {g?.n === 1 ? "stock" : "stocks"} · {capFirst(pct(g?.share ?? 0))} of the shares</span>{g && <Syms list={g.symbols} label={name} />}</td>; };
   return (
     <div className="mft-wrap"><div className="mft-axes" aria-hidden="true"><span className="mft-ax mft-ax-s">Short-term trend →</span><span className="mft-ax mft-ax-l">Long-term trend ↓</span></div>
     <div className="mft-tw"><table className="mft-t" aria-label="Long-term trend down the side, short-term trend across the top">
-      <thead><tr><th scope="col" className="mft-corner">Long ↓ · short →</th>{SIDES.map(([k, l, ar]) => <th key={k} scope="col">{ar} {l}</th>)}</tr></thead>
+      <thead><tr><th scope="col" className="mft-corner">Long ↓ · Short →</th>{SIDES.map(([k, l, ar]) => <th key={k} scope="col">{ar} {l}</th>)}</tr></thead>
       <tbody>{SIDES.map(([r, l, ar]) => <tr key={r}><th scope="row">{ar} {l}</th>{SIDES.map(([c]) => cell(r, c))}</tr>)}</tbody></table></div></div>
   );
 }
@@ -70,7 +71,7 @@ export function TrendCard({ t, nm, what = "stocks inside your funds", matrix = f
           {matrix && a.between != null && <div className="x-bz mft-between"><span className="x-bz-t">In between</span><b>{pct(betweenShare(a))}</b><small>{stocks(a.between)}</small><small className="mft-why">Prism 50 to 64, or a flat long-term trend</small></div>}</div></div>
       </div>
       {funds.length > 0 && <><h4>Each fund's stocks</h4><div className="x-tw"><table className="x-ft"><thead><tr><th scope="col">Fund</th><th scope="col">Long term</th><th scope="col">Short term</th><th scope="col">Up / sideways / down</th></tr></thead>
-        <tbody>{funds.map(([code, f]) => { const up = f.breadth.up, dn = f.breadth.down, mid = Math.max(0, 1 - up - dn); return <tr key={code}><td className="l"><b>{nm(+code)}</b></td><td>{f.average ? <Tr w={f.average.ltLabel} /> : <Tr w={null} />}</td><td>{f.average ? <Tr w={f.average.stLabel} /> : <Tr w={null} />}</td><td><div className="x-ud" role="img" aria-label={`Long term: ${pct(up)} up, ${pct(mid)} sideways, ${pct(dn)} down`}><i className="u" style={{ width: `${up * 100}%` }} /><i className="s" style={{ width: `${mid * 100}%` }} /><i className="d" style={{ width: `${dn * 100}%` }} /></div><span className="x-udl">{pct(up)} up · {pct(dn)} down</span></td></tr>; })}</tbody></table></div></>}
+        <tbody>{funds.map(([code, f]) => { const up = f.breadth.up, dn = f.breadth.down, mid = Math.max(0, 1 - up - dn); return <tr key={code}><td className="l"><b>{nm(+code)}</b></td><td>{f.average ? <Tr w={f.average.ltLabel} /> : <Tr w={null} />}</td><td>{f.average ? <Tr w={f.average.stLabel} /> : <Tr w={null} />}</td><td><div className="x-ud" role="img" aria-label={`Long term: ${pct(up)} up, ${pct(mid)} sideways, ${pct(dn)} down`}><i className="u" style={{ width: `${up * 100}%` }} /><i className="s" style={{ width: `${mid * 100}%` }} /><i className="d" style={{ width: `${dn * 100}%` }} /></div><span className="x-udl">{pct(up)} up · {capFirst(pct(dn))} down</span></td></tr>; })}</tbody></table></div></>}
       <h4>What the trends say</h4>
       <ul className="x-trs">{lines.map((l) => <li key={l.tag}><span className={"x-tag " + l.cls}>{l.tag}</span><span>{l.text}</span></li>)}</ul>
       <p className="x-fine">A reading of price trends from FinLit Prism's technical scores, not a call to buy or sell. Coverage: {pct(a.coverage)} of the list by weight has a stored reading.</p>

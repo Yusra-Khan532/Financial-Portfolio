@@ -40,7 +40,7 @@ describe("task #549: Follow on LinkedIn and Follow on Instagram at the bottom of
   });
 
   it("is in every footer: the home page's (right of the logo, links under the rule), every other page's, and both phone footers", () => {
-    expect(layout).toMatch(/<div className="fslim">[\s\S]*?<h2>Follow the numbers, not the noise\.<\/h2><\/div>\s*<SocialFollow \/>\s*<\/div>\s*<div className="fslim-nav">/);
+    expect(layout).toMatch(/<div className="fslim">[\s\S]*?<h2>Follow the numbers, not the noise<\/h2><\/div>\s*<SocialFollow \/>\s*<\/div>\s*<div className="fslim-nav">/);
     expect(layout).toMatch(/\{COMPANY\.email\}<\/a><SocialFollow \/><\/div>/);
     expect(layout.match(/<PhoneFootLinks \/>\s*<SocialFollow phone \/>/g)?.length).toBe(2);
     expect(layout).not.toMatch(/>LinkedIn<\/a>/);   // the plain text link it replaces

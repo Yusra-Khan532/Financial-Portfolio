@@ -8,6 +8,7 @@ import { useAuth } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { ago } from "../lib/forum";
 import "../styles/pagefeedback.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 type Item = { id: number; kind: "query" | "feedback"; page: string; pageName: string; context: Record<string, string>; category: string; rating: number | null; message: string;
   email: string | null; member: boolean; plan: string | null; status: "new" | "read" | "resolved"; note: string | null; createdAt: string; handledAt: string | null };
@@ -34,7 +35,7 @@ export function FeedbackInbox() {
   return (
     <section className="sec"><div className="wrap pfi">
       <div className="eyebrow">Admin</div><h1 className="ui-title">Queries and feedback</h1>
-      <p className="muted">{list.data ? `${list.data.counts.new} new · ${list.data.counts.openQueries} queries still open` : "Loading…"}. Each message is tagged with the page it was written on.</p>
+      <p className="muted">{list.data ? `${list.data.counts.new} new · ${capFirst(list.data.counts.openQueries)} queries still open` : "Loading…"}. Each message is tagged with the page it was written on.</p>
       <div className="pfi-bar">
         {seg(kind, setKind, [["", "All"], ["query", "Queries"], ["feedback", "Feedback"]], "Kind")}
         {seg(status, setStatus, [["", "Any status"], ["new", "New"], ["read", "Read"], ["resolved", "Resolved"]], "Status")}
@@ -53,7 +54,7 @@ export function FeedbackInbox() {
           <div className="pfi-meta"><b>{i.kind === "query" ? "Query" : "Feedback"}</b><span>{CATEGORY[i.category] ?? i.category}</span>{i.rating ? <span aria-label={`Rating ${i.rating} of 5`}>{"★".repeat(i.rating)}{"☆".repeat(5 - i.rating)}</span> : null}
             <span className={"pfi-st " + i.status}>{i.status}</span><span className="faint">{ago(i.createdAt)}</span></div>
           <p className="pfi-page">About <button type="button" className="pfi-link" onClick={() => { setPage(i.page); setPg(1); }}>{i.pageName}</button> <small className="faint">{i.page}</small>
-            {Object.keys(i.context).length > 0 && <small className="faint"> · {Object.entries(i.context).filter(([k]) => k !== "title").map(([k, v]) => `${k}: ${v}`).join(" · ")}</small>}</p>
+            {Object.keys(i.context).length > 0 && <small className="faint"> · {capFirst(Object.entries(i.context).filter(([k]) => k !== "title").map(([k, v]) => `${k}: ${v}`).map(afterDot).join(" · "))}</small>}</p>
           {i.message && <p className="pfi-msg">{i.message}</p>}
           <p className="pfi-from faint">{i.email ? <>From <a href={`mailto:${i.email}`}>{i.email}</a></> : "From a signed-in member"}{i.member && i.plan ? ` (${i.plan} plan)` : ""}</p>
           {i.note && <p className="pfi-note">Team note: {i.note}</p>}

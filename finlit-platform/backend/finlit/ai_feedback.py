@@ -35,7 +35,7 @@ class VoteIn(BaseModel):
     rating: Literal[-1, 0, 1]
     question: Optional[str] = Field(default=None, max_length=2000)
     excerpt: Optional[str] = Field(default=None, max_length=20000)
-    engine: Optional[Literal["claude", "openai"]] = None     # an Ask FinLit AI answer: which engine wrote it (the "done" event says; ask/engine.py)
+    engine: Optional[Literal["claude", "openai", "perplexity"]] = None     # an Ask FinLit AI answer: which engine wrote it (the "done" event says; ask/engine.py)
 
 
 def _out(body: Any, status: int = 200) -> Response:

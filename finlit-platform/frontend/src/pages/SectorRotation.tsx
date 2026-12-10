@@ -236,7 +236,7 @@ function SectorRotationBody() {
           ]} />
         </div></Step>
         <Step {...sp} id="chg"><div className="sx-box" data-box="chg" id="sx-chg">
-          <TabGroup inHead className="sx-bar" title="What changed" noun="tabs" hint="this week and next · press one" label="What changed" next={false} value={chgTab} onChange={setChgTab} views={[
+          <TabGroup inHead className="sx-bar" title="What changed" noun="tabs" hint="this week and next · Press one" label="What changed" next={false} value={chgTab} onChange={setChgTab} views={[
             { key: "changed", label: "Changed this week", note: String(movedRows(m).length), content: <ChangedRot m={m} mine={mine} pulse={pulse} wal={wal} sectors={sectors} /> },
             { key: "next", label: "May change next week", note: String(mayMoveRows(m).length), content: <MayMoveRot m={m} mine={mine} pulse={pulse} why={false} wal={wal} sectors={sectors} /> },
           ]} />

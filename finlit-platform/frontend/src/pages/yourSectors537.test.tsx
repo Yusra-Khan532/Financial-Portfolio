@@ -217,10 +217,10 @@ describe("task #537 H2: time in a state (box) in words; both pages, read togethe
     const row = (n: string) => [...sec.querySelectorAll(".sx-yr-row")].find((r) => r.querySelector("a.sp-ind")?.textContent === n) as HTMLElement;
     const banks = row("Banks").querySelector(".spx-dur") as HTMLElement;
     expect(banks.querySelector(".spx-dur-w")?.textContent).toBe("8 weeks in this state");
-    expect(banks.querySelector(".spx-dur-u")?.textContent).toBe("usually about 2 · twice the usual or more");
+    expect(banks.querySelector(".spx-dur-u")?.textContent).toBe("usually about 2 · Twice the usual or more");
     expect(banks.className).toBe("spx-dur is-long is-long2");
     const fin = row("Finance").querySelector(".spx-dur") as HTMLElement;
-    expect(fin.textContent).toBe("1 week in this stateusually about 2 · shorter than usual so far");
+    expect(fin.textContent).toBe("1 week in this stateusually about 2 · Shorter than usual so far");
     expect(fin.className).toBe("spx-dur");
     expect(row("Aerospace & Defense").querySelector(".spx-dur")?.textContent).toBe("1 week in this state");   // no usual stay known: no comparison
     const both = [...sec.querySelectorAll(".sx-yr-row")].map((r) => r.querySelector(".spx-both")?.textContent);
@@ -276,10 +276,10 @@ describe("task #537: the Gold checks of 29 Nov stay", () => {
 
 describe("task #537: the pure helpers", () => {
   it("stayWords: H2's words, the tint only at twice the usual or more, 'N+' runs counted as at least N + 1", () => {
-    expect(stayWords({ weeks: 3, whole: false }, 2)).toEqual({ now: "3 weeks in this state", usual: "usually about 2 · longer than usual", vs: "longer", label: "3 weeks in this state; usually about 2 weeks", tint: false });
-    expect(stayWords({ weeks: 2, whole: false }, 2)?.usual).toBe("usually about 2 · about the usual");
-    expect(stayWords({ weeks: 1, whole: false }, 2)?.usual).toBe("usually about 2 · shorter than usual so far");
-    expect(stayWords({ weeks: 4, whole: false }, 2)).toMatchObject({ vs: "twice", tint: true, usual: "usually about 2 · twice the usual or more" });
+    expect(stayWords({ weeks: 3, whole: false }, 2)).toEqual({ now: "3 weeks in this state", usual: "usually about 2 · Longer than usual", vs: "longer", label: "3 weeks in this state; usually about 2 weeks", tint: false });
+    expect(stayWords({ weeks: 2, whole: false }, 2)?.usual).toBe("usually about 2 · About the usual");
+    expect(stayWords({ weeks: 1, whole: false }, 2)?.usual).toBe("usually about 2 · Shorter than usual so far");
+    expect(stayWords({ weeks: 4, whole: false }, 2)).toMatchObject({ vs: "twice", tint: true, usual: "usually about 2 · Twice the usual or more" });
     expect(stayWords({ weeks: 3, whole: true }, 2, "box")).toMatchObject({ now: "3+ weeks in this box", vs: "twice", tint: true });
     expect(stayWords({ weeks: 1, whole: false }, undefined)).toEqual({ now: "1 week in this state", usual: null, vs: null, label: "1 week in this state", tint: false });
     expect(stayWords(null, 2)).toBeNull();

@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { lk, pct, tone } from "./money";
 import type { PfFigs, PfInfo } from "./Portfolios";
 import "./view-kit.css";
+import { capFirst } from "../lib/dots";
 
 const svg = (d: ReactNode) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>;
 export const VIEW_ICON = {
@@ -24,7 +25,7 @@ export function ViewTabsKit<T extends string>({ defs, view, onView, label, idp, 
     e.preventDefault(); const d = defs[(n + defs.length) % defs.length]; onView(d.id); setTimeout(() => document.getElementById(`${idp}-${d.id}`)?.focus(), 0);
   };
   return <>
-    <p className="eqv-k">Choose a view <small>{defs.length} views of {what} · tap one</small></p>
+    <p className="eqv-k">Choose a view <small>{defs.length} views of {what} · Tap one</small></p>
     <div className="xv-tabs" role="tablist" aria-label={label}>{defs.map((d, i) => (
       <button key={d.id} type="button" role="tab" id={`${idp}-${d.id}`} aria-selected={view === d.id} aria-controls={panel} tabIndex={view === d.id ? 0 : -1} style={{ ["--va" as string]: d.color }} onClick={() => onView(d.id)} onKeyDown={(e) => key(e, i)}>
         <span className="eqv-ic" aria-hidden="true">{d.icon}</span><b>{d.label}</b><small>{d.sub}</small></button>))}</div>
@@ -98,7 +99,7 @@ export function StickySwitch<T extends string>({ list, cur, onPick, figs, defs, 
         {menu === "p" ? pfs.map((x) => { const f = figs(x.id), a = avOf(x.id); return (
           <button key={x.id} type="button" role="menuitemradio" aria-checked={x.id === cur} onClick={() => pick(x.id)}>
             <span className="acc-av" style={{ ["--av" as string]: a.av }} aria-hidden="true">{a.ini}</span>
-            <span className="x-swm-t"><b>{x.name}</b><small>{f.n} {f.n === 1 ? noun[0] : noun[1]}{f.withQty ? ` · ${lk(f.now)}` : ""}{f.gainPct != null && <> · <span className={tone(f.gainPct)}>{pct(f.gainPct)}</span></>}</small></span></button>); })
+            <span className="x-swm-t"><b>{x.name}</b><small>{f.n} {f.n === 1 ? noun[0] : noun[1]}{f.withQty ? ` · ${capFirst(lk(f.now))}` : ""}{f.gainPct != null && <> · <span className={tone(f.gainPct)}>{pct(f.gainPct)}</span></>}</small></span></button>); })
           : defs.map((d) => <button key={d.id} type="button" role="menuitemradio" aria-checked={d.id === view} style={{ ["--va" as string]: d.color }} onClick={() => go(d.id)}>
             <span className="x-sw-ic" aria-hidden="true">{d.icon}</span><span className="x-swm-t"><b>{d.label}</b></span></button>)}
       </div>, document.body)}

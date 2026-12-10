@@ -6,7 +6,7 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { GoLiveMarkup } from "./GoLiveMarkup";
 import { initGoLive } from "./golive";
-import { AREAS, PLANS } from "./goliveData";
+import { AREAS, PLANS, roundedCount } from "./goliveData";
 
 beforeAll(() => {
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) as unknown as typeof window.matchMedia;
@@ -43,7 +43,7 @@ describe("task #527: the Sharpe and Sortino ratio calculators in Quant Lab", () 
     const { container } = render(<GoLiveMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
     let stop = () => {};
     act(() => { stop = initGoLive({ navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: vi.fn() }); });
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${PLANS.n} tools. One score underneath.`);
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(PLANS.n)} tools. One score underneath.`);
     const quant = [...container.querySelectorAll<HTMLButtonElement>(".lp-ex-a button")].find((b) => /Quant Lab/.test(b.textContent!))!;
     expect(quant.textContent).toBe("Quant Lab8");
     act(() => { fireEvent.click(quant); });

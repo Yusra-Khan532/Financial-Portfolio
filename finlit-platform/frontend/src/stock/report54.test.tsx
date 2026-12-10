@@ -32,7 +32,7 @@ const U: Row[] = [
 const seeds = U.map((r) => ({ symbol: r.symbol, name: r.name }));
 afterEach(cleanup);
 
-describe("13 · the peers' figures and words (lib/peerCompare)", () => {
+describe("13 · The peers' figures and words (lib/peerCompare)", () => {
   const cos = peerTable(U, seeds);
   it("ranks are counted from the nearer end, with the others' range", () => {
     expect(["market_cap", "pe", "roe", "sales_cagr", "debt_to_equity", "return_1y"].map((k) => rankWord(cos, k as never, "RELIANCE")))
@@ -99,7 +99,7 @@ const card = (o: Partial<RotationCard> = {}): RotationCard => ({ corner: "ahead_
   rank_history: Array.from({ length: 26 }, (_, i) => ({ date: `2026-${String(5 + Math.floor(i / 4)).padStart(2, "0")}-${String(1 + (i % 4) * 7).padStart(2, "0")}`, rank: i < 10 ? 21 - i : 2 + (i % 3), corner: null })),
   ...o } as unknown as RotationCard);
 const wrap = (el: React.ReactElement) => render(<MemoryRouter>{el}</MemoryRouter>);
-describe("14 · the first two tabs fill the width: the reading and its picture", () => {
+describe("14 · The first two tabs fill the width: the reading and its picture", () => {
   it("Industry now: the state with its date, four tiles, six months drawn with the state strip, and where it is in the cycle", () => {
     wrap(<PulseView g={P as unknown as GroupRow} page={P} ind="Ferrous Metals" />);
     const v = document.getElementById("ws-now")!;

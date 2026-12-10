@@ -26,7 +26,7 @@ import { UIProvider } from "../lib/ui";
 import { QueryBuilder } from "./QueryBuilder";
 import { AdvancedUpgrade } from "../components/screener/AdvancedUpgrade";
 
-const LINE = "Prism scores 5 Dec 2026 · prices of the 4 Dec close";
+const LINE = "Prism scores 5 Dec 2026 · Prices of the 4 Dec close";
 const draw = (path: string, node: React.ReactNode) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={[path]}><UIProvider>{node}</UIProvider></MemoryRouter></QueryClientProvider>);
 const src = (f: string) => readFileSync(resolve(process.cwd(), "src", f), "utf8");

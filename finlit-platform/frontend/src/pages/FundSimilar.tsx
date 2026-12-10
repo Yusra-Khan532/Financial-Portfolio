@@ -111,7 +111,7 @@ export function FundSimilarPage() {
           <p className="faint mf-fine">Returns are NAV to NAV for Growth options (1 year: total change; 3 years: a yearly rate). Fund size is AMFI's figure for all plans of a fund together. Compare Direct with Direct and Regular with Regular.</p>
         </>}
       </div>
-      <Foot facts={d} nav={d?.navDate} />
+      <Foot facts={d} nav={d?.navDate} fold />   {/* tasks #593 / #627: the Disclaimer drop-down, as on every page */}
     </div>
   );
 }

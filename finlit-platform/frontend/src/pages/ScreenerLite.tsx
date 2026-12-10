@@ -145,7 +145,7 @@ export function ScreenerLite() {
 
           <section className="scr-main card" aria-label="Results">
             <div className="scr-top">
-              <div><b className="scr-count">{isLoading ? "…" : nf(result.length, 0)}</b> <span className="muted">of {nf(rows.length, 0)} stocks · sorted by {sort.key === "name" ? "name" : METRICS[sort.key].label.toLowerCase()}</span></div>
+              <div><b className="scr-count">{isLoading ? "…" : nf(result.length, 0)}</b> <span className="muted">of {nf(rows.length, 0)} stocks · Sorted by {sort.key === "name" ? "name" : METRICS[sort.key].label.toLowerCase()}</span></div>
               <div className="scr-tools">
                 <label className="scr-find sm"><Icon name="table" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search stocks" aria-label="Search stocks in results" /></label>
                 <div className="scr-cm"><button className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}>Columns</button>

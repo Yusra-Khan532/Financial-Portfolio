@@ -28,6 +28,7 @@ import { StandoutTable } from "./StandoutTable";
 import { TwoMarks } from "./Charts537";
 import { useWatchlist } from "../../../lib/watchlist";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
+import { capFirst } from "../../../lib/dots";
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 
@@ -208,7 +209,7 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
             {table && <><Scroll label={tw("your industries")}><table className="sp-tb sp-yours">
               <thead><tr><th scope="col">{tw("Industry and your shares")}</th><th scope="col">Its state today<Tip label="About “Its state today”" text={tw("The industry's state at the latest close: below trend, bouncing back, rising together or losing steam.")} /></th>
                 <th scope="col">{tw("Against other industries")}<Tip label={`About “${tw("Against other industries")}”`} text="Its Sector Rotation box and rank: how it has done against the average group over 6 months and over the last month." /></th>
-                <th scope="col">Stocks rising · last 6 months<Tip label="About “Stocks rising · last 6 months”" text="The line: out of every 100 of its counted stocks, how many were above their medium trend each day for 6 months. Dashed: half." /></th><th scope="col">What it means for you</th>
+                <th scope="col">Stocks rising · Last 6 months<Tip label="About “Stocks rising · Last 6 months”" text="The line: out of every 100 of its counted stocks, how many were above their medium trend each day for 6 months. Dashed: half." /></th><th scope="col">What it means for you</th>
                 <th scope="col" className="sx-alh">Alert</th></tr></thead>
               <tbody>{tableRows.map((r) => {
                 const m = meansForYou(r), syms = held.filter((x) => x.slug === r.slug).map((x) => ({ symbol: x.symbol, wl: !own.has(x.symbol) })), up = risingOf(r);
@@ -352,7 +353,7 @@ export function mxList(r: GroupRow): MxList | null {
 /** The group a sector shares with others in its list: "Below trend · Behind and slowing", or "Ahead over 6 months, below trend now". */
 export function mxGroup(r: GroupRow, list: MxList): string {
   const c = r.rotation!.corner as Exclude<CornerCode, "middle">, k = keyOf(r);
-  if (list !== "mixed") return `${WORD[k]} · ${BOX[c].word}`;
+  if (list !== "mixed") return `${WORD[k]} · ${capFirst(BOX[c].word)}`;
   return `${c.startsWith("ahead") ? "Ahead" : "Behind"} over 6 months, ${k === "no_signal" ? "with no clear signal" : WORD[k].toLowerCase()} now`;
 }
 const MX_OPEN = new Set<string>();   // the groups opened, kept while the member stays on the page

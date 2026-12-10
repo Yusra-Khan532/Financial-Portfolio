@@ -20,7 +20,7 @@ const SRC = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(join(SRC, p), "utf8");
 const css47 = () => read("styles/report47.css");
 
-describe("1 · no Discover figures box in the report", () => {
+describe("1 · No Discover figures box in the report", () => {
   it("the theme card no longer draws its four figures or the 'as on Discover' line", () => {
     const s = read("stock/DiscoverThemes.tsx");
     expect(s).not.toContain('className="dtc-ctx"');
@@ -29,7 +29,7 @@ describe("1 · no Discover figures box in the report", () => {
   });
 });
 
-describe("2 · price statistics: Distance from high and How bumpy", () => {
+describe("2 · Price statistics: Distance from high and How bumpy", () => {
   it("ticks are round numbers that cover the data (they were −22% and −44%, 40% and 79%)", () => {
     expect(niceTicks(-44.1, 0, 5)).toEqual([-50, -40, -30, -20, -10, 0]);
     expect(niceTicks(0, 79, 5)).toEqual([0, 20, 40, 60, 80]);
@@ -86,7 +86,7 @@ describe("3 · Against its industry this quarter: smaller, calmer, and the bigge
   });
 });
 
-describe("4 · table headers stay in view while the table scrolls past", () => {
+describe("4 · Table headers stay in view while the table scrolls past", () => {
   it("the header row moves down under the stuck bars, never before the table's top reaches them and never past its last row", () => {
     expect(headShift(300, 800, 40, 125)).toBe(0);            // the table's top is still below the bars
     expect(headShift(-200, 800, 40, 125, 30)).toBe(325);     // 325 px into the table: the row follows
@@ -126,14 +126,14 @@ describe("6 · 05: the forecast stands out; the four figures are one compact str
   });
 });
 
-describe("7 · no Balance sheet in charts", () => {
+describe("7 · No Balance sheet in charts", () => {
   it("the statements' charts are for profit and loss, the quarter and cash flow only", () => {
     expect(read("stock/Sections.tsx")).toContain('{kind !== "bs" && <div className="rp-more">');
     expect(read("stock/MoreCharts.tsx")).not.toContain("export function BsCharts");
   });
 });
 
-describe("8 · the notes under the ratio history and at the foot of 10 are one line", () => {
+describe("8 · The notes under the ratio history and at the foot of 10 are one line", () => {
   it("a row of keys with swatches; one paragraph at full width with the disclaimer kept", () => {
     expect(read("stock/Sections3.tsx")).toContain('<p className="faint tkey tkey-top"><span><i className="tk-g" />Most favourable year</span><span><i className="tk-r" />Weakest</span>');
     const ec = read("stock/EarningsCash.tsx");
@@ -175,7 +175,7 @@ describe("10 · 13 Peers and 14 Industry repeat nothing; no Risk tab", () => {
   });
 });
 
-describe("12 · one plain heading per section, smaller, without the company's name", () => {
+describe("12 · One plain heading per section, smaller, without the company's name", () => {
   it("a section head has its number, one title and its plan chip on one line; the line under it is the section's description", () => {
     const { container } = render(<SectionHead id="ratios" no="Ratios" icon="gauge" tier="gold" sub="Valuation, returns, margins and debt." />);
     expect(container.querySelectorAll("h2")).toHaveLength(1);
@@ -199,7 +199,7 @@ describe("13 · Sentiment analysis", () => {
   });
 });
 
-describe("14 · spacing", () => {
+describe("14 · Spacing", () => {
   it("the plain-words notes, cards, tab bars and Next view rows are tighter inside the report", () => {
     const c = css47();
     expect(c).toContain("section.block .plain { gap: 10px; margin: 0 0 12px; padding: 10px 14px;");

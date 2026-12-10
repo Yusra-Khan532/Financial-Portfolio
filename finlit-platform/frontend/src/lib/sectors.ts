@@ -7,6 +7,7 @@ import { ApiError, apiGet } from "./api";
 import { useSectorsOpen } from "./sectorAccess";
 export { useSectorsOpen };
 import { MINUS, dateIN } from "./format";
+import { capFirst } from "./dots";
 
 export type StateName = "Thrust C" | "Thrust CAP" | "Confirmed" | "Washout" | "Fading" | "Neutral";
 export type StateCode = "thrust_c" | "thrust_cap" | "confirmed" | "washout" | "fading" | "neutral";
@@ -138,19 +139,19 @@ export const plural = (n: number, one: string, many = one + "s") => `${count(n)}
 export const ordinal = (n: number): string => `${n}${n % 100 >= 10 && n % 100 <= 20 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] || "th"}`;
 export const stateClass = (s: string | null | undefined): string => (s ? "st-" + s.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "") : "st-na");
 
-export const thrustText = (t: Thrust): string => (t ? `${/cap/i.test(t.type) ? "After a deep fall" : "Bounce"} · ${t.sessions_ago} ${t.sessions_ago === 1 ? "session" : "sessions"} ago` : "None in the past year");
+export const thrustText = (t: Thrust): string => (t ? `${/cap/i.test(t.type) ? "After a deep fall" : "Bounce"} · ${capFirst(t.sessions_ago)} ${t.sessions_ago === 1 ? "session" : "sessions"} ago` : "None in the past year");
 /** What "CAP" and "1 session ago" mean, for the tooltip on the Last bounce cell (task #86). */
 export const thrustHelp = (t: Thrust): string => t
   ? `${/cap/i.test(t.type) ? "After a deep fall: most stocks turned up together after a fall in which almost every stock kept falling to the end. " : "Bounce: most stocks turned up together after a fall. "}${t.sessions_ago === 0 ? "It happened on the latest trading session." : `It happened ${t.sessions_ago} trading ${t.sessions_ago === 1 ? "session" : "sessions"} ago (days the market was open, not calendar days).`}${t.date ? ` Date: ${fullDate(t.date)}.` : ""}`
   : "No bounce in the past year.";
 /** What the leader-flag number counts, for its tooltip. */
 export const FLAGS_HELP = "Leader flags: stocks that closed at a 52-week high while their industry is still well below its own high. A full flag means the industry is further down, an early flag less far. About the share price only.";
-export const thrustLong = (t: Thrust): string => (t ? `${t.type} · ${fullDate(t.date)}` : "None");
+export const thrustLong = (t: Thrust): string => (t ? `${t.type} · ${capFirst(fullDate(t.date))}` : "None");
 /** "80 stocks counted (1 did not trade today)": members with no price on the last session are said, never hidden. */
 export const countedText = (r: Pick<GroupRow, "stocks_counted" | "members_not_traded_today">): string =>
   `${plural(r.stocks_counted, "stock")} counted${r.members_not_traded_today ? ` (${r.members_not_traded_today} did not trade today)` : ""}`;
 export const groupKindText = (r: Pick<GroupRow, "kind" | "industries" | "stocks_counted" | "members_not_traded_today">): string =>
-  `${countedText(r)}${r.kind === "sector" ? ` · sector group of ${r.industries.length} small ${r.industries.length === 1 ? "industry" : "industries"}` : ""}`;
+  `${countedText(r)}${r.kind === "sector" ? ` · Sector group of ${r.industries.length} small ${r.industries.length === 1 ? "industry" : "industries"}` : ""}`;
 export const QUARTER = ["", "Top quarter", "2nd quarter", "3rd quarter", "Bottom quarter"];
 /** "Full flag" or "Early flag" (the server names the tier; an older answer with the two level names is still read). */
 export const flagText = (f: { tier: string } | null | undefined): string => (f ? (/full|early/i.test(f.tier) ? f.tier : f.tier === "15%+" ? "Full flag" : "Early flag") : "None");
@@ -192,7 +193,7 @@ export function sortRows(rows: GroupRow[], key: SortKey | null, dir: "asc" | "de
 
 /** Group counts for the sentence under the board's title: "37 groups with a reading (31 NSE industries and 6 sector groups)". */
 export const groupsLine = (b: Pick<Board, "groups" | "industries" | "stocks_counted" | "date">): string =>
-  `Data as of ${fullDate(b.date)}, after the close · ${count(b.stocks_counted)} stocks counted · ${b.groups} groups with a reading (${b.industries} NSE industries and ${b.groups - b.industries} sector groups) · industries as classified by NSE`;
+  `Data as of ${fullDate(b.date)}, after the close · ${capFirst(count(b.stocks_counted))} stocks counted · ${capFirst(b.groups)} groups with a reading (${b.industries} NSE industries and ${b.groups - b.industries} sector groups) · Industries as classified by NSE`;
 
 // ------------------------------------------------------------------------------------------------ the breadth chart
 export type ChartGeo = { x: (i: number) => number; y: (v: number) => number; path: (vals: (number | null)[]) => string; bandRects: { x: number; w: number; state: StateName; code: StateCode; from: string; to: string }[]; marks: { x: number; kind: SectorEvent["kind"]; date: string }[] };

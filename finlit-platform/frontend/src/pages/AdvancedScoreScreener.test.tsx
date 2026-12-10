@@ -56,7 +56,7 @@ describe("Advanced stock screener (Gold)", () => {
     open();
     expect(screen.queryByLabelText("Summary")).toBeNull();                         // the five stat boxes are gone (task #64, V-2)
     const count = () => document.querySelector(".hf-count")!.textContent;   // the shared header-row layout (#257): the count sits on the results card with Columns and Sort
-    expect(count()).toBe("6 companies · no filters applied");   // task #504 (S10): the count line says it; no second line
+    expect(count()).toBe("6 companies · No filters applied");   // task #504 (S10): the count line says it; no second line
     fireEvent.click(screen.getByRole("button", { name: "Macro sector" }));
     fireEvent.click(within(screen.getByRole("dialog", { name: /^Macro sector/ })).getByRole("checkbox", { name: /^Financial Services/ }));
     await waitFor(() => expect(symbols()).toEqual(["AAA", "BBB"]));
@@ -66,7 +66,7 @@ describe("Advanced stock screener (Gold)", () => {
     expect(loc()).toContain("macro=Financial+Services");
     expect(screen.getByRole("button", { name: "Remove filter Macro sector: Financial Services" })).toBeTruthy();
     fireEvent.click(within(screen.getByLabelText("Active filters")).getByRole("button", { name: "Clear all" }));
-    await waitFor(() => expect(count()).toBe("6 companies · no filters applied"));
+    await waitFor(() => expect(count()).toBe("6 companies · No filters applied"));
     expect(document.querySelector(".hf-empty")).toBeNull();
   });
 
@@ -100,13 +100,13 @@ describe("Advanced stock screener (Gold)", () => {
   it("task #258 SPEC §1: the three lists are linked; a pick that no longer fits is taken off and the page says so", async () => {
     open();
     fireEvent.click(screen.getByRole("button", { name: "Industry" }));
-    let d = within(screen.getByRole("dialog", { name: /^Industry · all 59/ }));
+    let d = within(screen.getByRole("dialog", { name: /^Industry · All 59/ }));
     expect(d.getAllByRole("checkbox")).toHaveLength(59);
     fireEvent.change(d.getByRole("searchbox", { name: "Find an industry" }), { target: { value: "bank" } });
     fireEvent.click(d.getByRole("checkbox", { name: /^Banks\s*2$/ }));
     await waitFor(() => expect(symbols()).toEqual(["AAA", "BBB"]));
     fireEvent.click(screen.getByRole("button", { name: "Macro sector" }));
-    d = within(screen.getByRole("dialog", { name: /^Macro sector · all 12/ }));
+    d = within(screen.getByRole("dialog", { name: /^Macro sector · All 12/ }));
     fireEvent.click(d.getByRole("checkbox", { name: /^Information Technology/ }));
     await waitFor(() => expect(symbols()).toEqual(["CCC", "DDD"]));
     expect(d.getByRole("status").textContent).toMatch("Banks was taken off: not inside your other choice.");
@@ -258,7 +258,7 @@ describe("Advanced stock screener (Gold)", () => {
   it("ignores FinLit-score parameters in the address", () => {
     open("?f=high&omin=90&sort=overall");
     expect(symbols()).toHaveLength(6);
-    expect(document.querySelector(".hf-count")!.textContent).toMatch(/· no filters applied$/);   // no filter read from the FinLit-score parameters (#504 S10: said on the count line)
+    expect(document.querySelector(".hf-count")!.textContent).toMatch(/· No filters applied$/);   // no filter read from the FinLit-score parameters (#504 S10: said on the count line)
   });
 
   it("selects, compares up to 4 and adds to the watchlist", () => {

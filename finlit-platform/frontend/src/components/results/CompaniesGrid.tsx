@@ -13,6 +13,7 @@ import { dayLabel } from "../../lib/feed";
 import { PRICE_WORD, awaitingNote, bandOf, bandShort, gapAlertLink, priceWhy, signedPct, type PriceKey, type QRow } from "../../lib/qresults";
 import { VerdictCell } from "./pack/ResultsPack";
 import type { VRow } from "../../lib/resultsPack";
+import { capFirst } from "../../lib/dots";
 
 export type ColSet = "key" | "margins" | "price" | "all";
 export const COL_SETS: [ColSet, string][] = [["key", "Key figures"], ["margins", "Margins"], ["price", "Price position"], ["all", "All columns"]];
@@ -63,7 +64,7 @@ function Company({ r, showDate }: { r: QRow; showDate: boolean }) {
     <Link to={`/stocks/${encodeURIComponent(r.symbol)}#quarter`} className="cx-co">
       <CoLogo symbol={r.symbol} name={r.name} size={26} />
       <span><b>{a}{r.cap && <span className="cx-sz">{r.cap}</span>}</b>
-        <small>{b}{r.industry || r.sector ? ` · ${r.industry || r.sector}` : ""}{showDate ? ` · ${dayLabel(r.date)}` : ""}</small></span>
+        <small>{b}{r.industry || r.sector ? ` · ${capFirst(r.industry || r.sector)}` : ""}{showDate ? ` · ${capFirst(dayLabel(r.date))}` : ""}</small></span>
     </Link>
   );
 }

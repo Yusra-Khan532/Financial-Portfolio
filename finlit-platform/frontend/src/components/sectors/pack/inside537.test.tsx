@@ -239,7 +239,7 @@ describe("Stocks: the ticker rule (K1) and one stock cell (G3)", () => {
     await pulse();
     await screen.findByRole("tablist");
     fireEvent.mouseEnter(rows()[0].querySelector("a[data-sym]")!);
-    expect(document.querySelector(".spx-hc-r")!.textContent).toBe("Realty · no NSE sub-industry yet");
+    expect(document.querySelector(".spx-hc-r")!.textContent).toBe("Realty · No NSE sub-industry yet");
   });
   it("G3: the logo at 20 px; with none, or one that fails to load, the ticker's first letter on a neutral tile", () => {
     st.logos = new Map([["AAA", "/logos/aaa.png"]]);

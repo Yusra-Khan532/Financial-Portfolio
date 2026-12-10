@@ -16,6 +16,7 @@ import {
 } from "../lib/watchlistPack";
 import { PriceChart } from "./Chart";
 import { ExtMark, Icon } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
 const chev = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
 const sortI = <svg aria-hidden="true" fill="none" height="10" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 12 12" width="10"><path d="m3 4.5 3-3 3 3M3 7.5l3 3 3-3" /></svg>;
@@ -150,7 +151,7 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
   const ec = d.err.chart(s.s), ee = d.err.ev(s.s);
   return (
     <tr className="wl-x" id={`wlx-${s.s}`} hidden={!o}><td colSpan={span}>{o && <div className="wl-xg">
-      <section className="wl-xc d-chart"><h3>Price · last 3 months</h3>
+      <section className="wl-xc d-chart"><h3>Price · Last 3 months</h3>
         {ec ? <Retry fn={ec} /> : <PriceChart sym={s.s} series={d.chart(s.s)} px={s.px} asOf={s.quoteAsOf} addedDay={s.added ? istDay(s.added) : null} target={s.target} />}
         <ul className="wl-ret">{([["Since added", since(s), 2], ["1 month", s.m1, 1], ["3 months", s.m3, 1], ["1 year", s.y1, 1]] as const).map(([k, v, dd]) =>
           <li key={k}><span>{k}</span>{v == null ? <b>—</b> : <b className={tone(v, dd)}>{pc(v, dd)}</b>}</li>)}</ul></section>
@@ -174,15 +175,15 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
         {s.grp1 && kv("Group #1", s.grp1)}
       </dl>}{s.pending && s.rawLabel && s.peer && s.rawLabel !== s.peer && <p className="wl-pend">{pendingNote(s.rawLabel)}</p>}</section>
       <section className="wl-xc d-ind"><h3>Industry and theme</h3>{d.err.sectors ? <Retry fn={d.err.sectors} /> : <dl className="wl-kv">
-        {kv("Industry", s.ind ? <>{s.ind}{S?.sector && <span className="wl-mut"> · {S.sector}</span>}</> : "Not in NSE’s industry lists")}
+        {kv("Industry", s.ind ? <>{s.ind}{S?.sector && <span className="wl-mut"> · {capFirst(S.sector)}</span>}</> : "Not in NSE’s industry lists")}
         {kv("Sector Pulse", S?.pulse ? <><span className={"wp-chip " + S.pulseTone}>{S.pulse}</span>{S.breadth != null && <span className="wl-sub2">{Math.round(S.breadth)}% of its {S.n} stocks rising</span>}</> : "No reading for its industry")}
-        {kv("Sector Rotation", S?.corner ? <><span className={"wp-chip " + S.cornerTone}>{S.corner}</span>{S.rank != null && <span className="wl-sub2">{S.rank} of {S.of}{S.rk1 ? ` · ${S.rk1.toLowerCase()}` : ""}</span>}</> : "No reading for its industry")}
+        {kv("Sector Rotation", S?.corner ? <><span className={"wp-chip " + S.cornerTone}>{S.corner}</span>{S.rank != null && <span className="wl-sub2">{S.rank} of {S.of}{S.rk1 ? ` · ${capFirst(S.rk1.toLowerCase())}` : ""}</span>}</> : "No reading for its industry")}
         {S?.s6 != null && kv("Vs average industry", <><span className={tone(S.s6, 1)}>{pts(S.s6)}</span> over 6 months{S.s1 != null && <span className="wl-sub2"><span className={tone(S.s1, 1)}>{pts(S.s1)}</span> last month</span>}</>)}
-        {kv("Theme", s.theme ? <>{s.theme}{s.themeStatus && <span className="wl-mut"> · {s.themeStatus}</span>}</> : "Not placed yet")}
+        {kv("Theme", s.theme ? <>{s.theme}{s.themeStatus && <span className="wl-mut"> · {capFirst(s.themeStatus)}</span>}</> : "Not placed yet")}
       </dl>}</section>
-      <section className="wl-xc d-scr" id={`wls-${s.s}`}><h3>Advanced screener{d.screensLocked ? "" : " · "}{d.screensLocked ? "" : s.scr.length ? `${s.scr.length} screen${s.scr.length === 1 ? "" : "s"}` : "no screens"}</h3>
+      <section className="wl-xc d-scr" id={`wls-${s.s}`}><h3>Advanced screener{d.screensLocked ? "" : " · "}{d.screensLocked ? "" : s.scr.length ? `${s.scr.length} screen${s.scr.length === 1 ? "" : "s"}` : "No screens"}</h3>
         {d.screensLocked ? <p className="wl-none2">The Advanced screener’s screens come with {plansFromText("gold")}.</p> : d.err.screens ? <Retry fn={d.err.screens} /> : s.scr.length ? <ul className="wl-scl">{s.scr.map((x) =>
-          <li key={x.id}><Link to={`/advanced-score-screener?preset=${encodeURIComponent(x.id)}`}>{x.name}<ExtMark /></Link><small>{x.group} · {x.added_on ? (x.baseline ? `on it since ${dMon(x.added_on)}` : `joined ${dMon(x.added_on)}`) : "on it today"}{x.position ? ` · ${x.position} of ${x.count}` : ""}</small></li>)}</ul>
+          <li key={x.id}><Link to={`/advanced-score-screener?preset=${encodeURIComponent(x.id)}`}>{x.name}<ExtMark /></Link><small>{x.group} · {capFirst(x.added_on ? (x.baseline ? `On it since ${dMon(x.added_on)}` : `Joined ${dMon(x.added_on)}`) : "On it today")}{x.position ? ` · ${capFirst(x.position)} of ${x.count}` : ""}</small></li>)}</ul>
           : <p className="wl-none2">{n != null ? `Not in any of the screener’s ${n} screens today.` : "Not in any of the screener’s screens today."}</p>}
         {!d.screensLocked && d.screens?.asOf && <p className="wl-foot2">Screens as of {dMon(d.screens.asOf)}. A screen narrows a list; it is not a recommendation.</p>}</section>
     </div>}</td></tr>

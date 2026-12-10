@@ -14,6 +14,7 @@ import "../styles/task371.css";   // task #371: a bigger score and parts; each p
  *  AMFI", or for an ETF "Scoring not available"), then the specific reason. */
 export const missingScoreHead = (etf: boolean) => (etf ? "Scoring not available" : "Missing data from AMFI");
 import { InfoButton } from "../components/InfoButton";
+import { capFirst } from "../lib/dots";
 export const missingScoreTip = (etf: boolean, reason: string) => `${missingScoreHead(etf)}. ${reason}`;
 
 /** Task #440 (team, 28 Nov 2026: "'i' box is getting hidden inside the columns"): the explanation was a CSS box drawn inside the score's table cell. A
@@ -68,7 +69,7 @@ export function Parts({ parts, scores }: { parts?: Record<string, string | null>
   if (!parts || !PARTS.some((p) => parts[p.key])) return null;
   const tips = PARTS.map((p) => partTip(p.name, parts[p.key], scores?.[p.key]));
   // the box shows the same words on two lines, the figure on its own ("Performance · Weak" / "42.0 / 100"), so it never breaks inside "42.0 / 100"
-  const tipLines = (t: string) => { const m = /^(\S+) ([\d.]+ \/ 100) · (.+)$/.exec(t); return m ? `${m[1]} · ${m[3]}\n${m[2]}` : t; };
+  const tipLines = (t: string) => { const m = /^(\S+) ([\d.]+ \/ 100) · (.+)$/.exec(t); return m ? `${m[1]} · ${capFirst(m[3])}\n${m[2]}` : t; };
   // title="" keeps the whole cell's long tooltip from stacking on top; focusable, so a keyboard or a tap on a phone shows the box too.
   return (
     <span className="mfs-parts mfs-tip-below" role="group" aria-label={`The four parts. ${tips.join("; ")}.`}>

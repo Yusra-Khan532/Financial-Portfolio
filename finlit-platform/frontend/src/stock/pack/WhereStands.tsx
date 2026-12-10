@@ -35,6 +35,7 @@ import { coTitle, shortLabel } from "../../lib/companyLabel";
 import { IndustryNumbers, sizeReading, useIndustryNumbers } from "./IndustryNumbers";
 import { PulseView, RotationView } from "./IndustryNow";
 import { TabGroup } from "../../components/TabGroup";
+import { capFirst } from "../../lib/dots";
 
 const sp = (x: number | null | undefined, dp = 1, unit = "%") => (x == null ? "–" : `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(dp)}${unit}`);
 const size = (cr: number | null | undefined) => capBucket(cr ?? null)?.label.replace(" cap", "") ?? "–";
@@ -178,7 +179,7 @@ export function IndustryList({ stocks, symbol, name, ind, max }: { stocks: Ranke
   const end = (k: number, word: string) => { const x = stocks[k]; return x && x.return_6m_pct != null && k !== meI ? <span>{word} {shortLabel(x)} <b className={x.return_6m_pct >= 0 ? "sp-good" : "sp-red"}>{sp(x.return_6m_pct)}</b></span> : <span />; };
   return (<div ref={box}>
     <p className="sp-sub">One dot per counted {ind} stock; the solid line is 0%. Tap a dot for its name.</p>
-    <p className="ws-sum">{me ? <><b>{symbol} {ordinal(meI + 1)} of {n}</b> · {sp(me.return_6m_pct)} </> : null}{med != null && <span>{me ? "· " : ""}<i className="ws6-medk" aria-hidden="true" />industry median {sp(med)}</span>}</p>
+    <p className="ws-sum">{me ? <><b>{symbol} {ordinal(meI + 1)} of {n}</b> · {capFirst(sp(me.return_6m_pct))} </> : null}{med != null && <span>{me ? "· " : ""}<i className="ws6-medk" aria-hidden="true" />{me ? "Industry" : "industry"} median {sp(med)}</span>}</p>
     <div className={"ws6" + (dense ? " dense" : "")} role="group" aria-label={`6-month returns of the ${n} counted ${ind} stocks, from ${sp(stocks[n - 1]?.return_6m_pct)} to ${sp(stocks[0]?.return_6m_pct)}${me ? `; ${name} ${sp(me.return_6m_pct)}, ${ordinal(meI + 1)}` : ""}`}>
       <p className="ws6-lab" aria-live="polite">{cur && curD && <span className={hot != null && hot !== meI ? "hot" : ""} style={{ left: `${curD.pos}%`, transform: `translateX(${curD.pos < 30 ? "-6px" : curD.pos > 70 ? "calc(6px - 100%)" : "-50%"})` }}>
         {cur.symbol === symbol ? symbol : shortLabel(cur)} <b>{sp(cur.return_6m_pct)}</b> <small>{ordinal((shown as number) + 1)} of {n}</small></span>}</p>

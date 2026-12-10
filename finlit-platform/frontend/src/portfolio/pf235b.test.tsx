@@ -19,7 +19,7 @@ describe("view tabs (B2)", () => {
   it("label above, a colour and icon per view, the selected one marked; arrow keys move", () => {
     const on = vi.fn();
     render(<ViewTabs view="portfolio" onView={on} n={9} />);
-    expect(screen.getByText("Choose a view").textContent).toBe("Choose a view 3 views of your list · tap one");
+    expect(screen.getByText("Choose a view").textContent).toBe("Choose a view 3 views of your list · Tap one");
     const tabs = screen.getAllByRole("tab");
     expect(tabs.map((t) => [t.querySelector("b")!.textContent, t.getAttribute("aria-selected"), (t as HTMLElement).style.getPropertyValue("--va")])).toEqual([
       ["Portfolio", "true", "#0e6471"], ["Diversification analytics", "false", "#4b4fc4"], ["Risk analytics", "false", "#a24a17"]]);   // task #274 (change 11): the darker orange, 4.5:1 or more on the bar
@@ -34,7 +34,7 @@ describe("Analysing bar (B10)", () => {
     const pick = vi.fn();
     const { rerender } = render(<AnalysingBar list={PFS} cur="dhan" onPick={pick} n={6} />);
     const g = screen.getByRole("group", { name: "Portfolio being analysed" });
-    expect(g.textContent).toBe("AnalysingAll accountsDhanUpstox6 shares · every figure on this tab follows the portfolio you pick");
+    expect(g.textContent).toBe("AnalysingAll accountsDhanUpstox6 shares · Every figure on this tab follows the portfolio you pick");
     expect(within(g).getByRole("button", { name: "Dhan" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(within(g).getByRole("button", { name: "Upstox" }));
     expect(pick).toHaveBeenCalledWith("upstox");
@@ -104,7 +104,7 @@ describe("Key figures drop-downs (B15)", () => {
     expect(bs[0].textContent).toBe("Hide the 5 shares ▾"); expect(bs[1].getAttribute("aria-expanded")).toBe("false");
     const p = document.getElementById(bs[0].getAttribute("aria-controls")!)!;
     expect(Array.from(p.querySelectorAll(".x-kd-g")).map((g) => g.textContent)).toEqual([
-      "Lead 2TECHM1 of 13INFY3 of 13", "In line 1ITC5 of 10 · may lead next week", "Lag 1YESBANK9 of 10", "Not compared 1They trade too thinly to rank fairly, or are not ranked yet.TINY"]);
+      "Lead 2TECHM1 of 13INFY3 of 13", "In line 1ITC5 of 10 · May lead next week", "Lag 1YESBANK9 of 10", "Not compared 1They trade too thinly to rank fairly, or are not ranked yet.TINY"]);
     expect(p.querySelector(".x-kd-c.up b")!.textContent).toBe("TECHM"); expect(p.querySelector(".x-kd-c.dn b")!.textContent).toBe("YESBANK");
   });
   it("Price trend groups by the long-term trend with words and marks a short term that is behind; Valuation lists Weak, Fair, Strong by Prism", () => {
@@ -115,7 +115,7 @@ describe("Key figures drop-downs (B15)", () => {
     const t = document.getElementById(bs[1].getAttribute("aria-controls")!)!;
     expect(Array.from(t.querySelectorAll("tr.x-kd-th")).map((r) => r.textContent)).toEqual(["Long-term uptrend 2", "Sideways 1", "Long-term downtrend 1", "Not rated yet 1"]);
     expect(Array.from(t.querySelectorAll("tbody tr:not(.x-kd-th)")).map((r) => r.textContent)).toEqual([
-      "TECHM+70Strong uptrend+40Uptrend · behind", "INFY+45Uptrend+50Uptrend", "ITC0Sideways0Sideways", "YESBANK−60Downtrend−70Strong downtrend · behind", "TINY——"]);
+      "TECHM+70Strong uptrend+40Uptrend · Behind", "INFY+45Uptrend+50Uptrend", "ITC0Sideways0Sideways", "YESBANK−60Downtrend−70Strong downtrend · Behind", "TINY——"]);
     const v = document.getElementById(bs[2].getAttribute("aria-controls")!)!;
     expect(Array.from(v.querySelectorAll(".x-kd-g")).map((g) => g.textContent)).toEqual([
       "Weak 2You pay above-typical prices.YESBANKPrism 41TECHMPrism 58", "Fair 1Prices close to typical.ITCPrism 66", "Strong 1You pay below-typical prices.INFYPrism 74", "Not scored 1TINY"]);
@@ -126,7 +126,7 @@ describe("Key figures drop-downs (B15)", () => {
     window.scrollTo = vi.fn() as never;
     render(<KeyFigures tab="portfolio" sub="" cards={cards} drop={(k) => keyDrop(k, S)} n={S.length} />);
     fireEvent.click(screen.getAllByRole("button", { name: /the 5 shares/ })[0]);
-    fireEvent.click(screen.getByRole("button", { name: "ITC 5 of 10 · may lead next week" }));
+    fireEvent.click(screen.getByRole("button", { name: "ITC 5 of 10 · May lead next week" }));
     const tr = document.querySelector('#pf-shares tr[data-sym="ITC"]')!;
     expect(tr.classList.contains("x-flash")).toBe(true); expect(window.scrollTo).toHaveBeenCalled();
     vi.advanceTimersByTime(2300); expect(tr.classList.contains("x-flash")).toBe(false);

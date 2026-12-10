@@ -5,6 +5,7 @@ import { useId } from "react";
 import { nf } from "../../lib/format";
 import { UNIT_SUFFIX, fmtMetric, type MetricInfo, type Range } from "../../lib/proscreen";
 import { TIER, type Plan } from "../../lib/ui";
+import { capFirst } from "../../lib/dots";
 
 const STEPS = 300;
 type Stats = NonNullable<MetricInfo["stats"]>;
@@ -114,8 +115,8 @@ export function RuleCard({ m, cur, r, set, remove, ask, period, setPeriod, count
         <button key={t} type="button" aria-pressed={period === t} onClick={() => setPeriod(t)}>{({ now: "Now", "3y": "3Y avg", "5y": "5Y avg", "7y": "7Y avg" } as Record<string, string>)[t] ?? t}</button>))}</div>}
       {body}
       <p className="ssr-cnt" aria-live="polite">
-        {count ? <>Keeps <b>{nf(count.after, 0)}</b> of {nf(count.before, 0)}{count.missing > 0 ? ` · ${nf(count.missing, 0)} have no figure` : ""}</> : r.min == null && r.max == null ? "Set a range to use this rule" : "Counting…"}
-        {st && cur.unit !== "flag" ? ` · middle of all companies ${fmtMetric(cur, st.p50)}` : ""}
+        {count ? <>Keeps <b>{nf(count.after, 0)}</b> of {nf(count.before, 0)}{count.missing > 0 ? ` · ${capFirst(nf(count.missing, 0))} have no figure` : ""}</> : r.min == null && r.max == null ? "Set a range to use this rule" : "Counting…"}
+        {st && cur.unit !== "flag" ? ` · Middle of all companies ${fmtMetric(cur, st.p50)}` : ""}
       </p>
     </div>
   );

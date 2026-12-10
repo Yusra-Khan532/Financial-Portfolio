@@ -1,5 +1,6 @@
 import { useIndices } from "../lib/indices";
 import { nf, MINUS, dateIN, fmtTime } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 /** Market strip at the top of every page: the key indices (NIFTY 50, SENSEX, Bank, Midcap, Smallcap, IT, VIX) from /api/indices,
  *  refreshed every minute. Hidden until the levels arrive. */
@@ -14,7 +15,7 @@ export function Tape() {
   const hhmm = at ? fmtTime(at) || null : null;   // "3:59 pm IST" (task #542: one time form)
   return (
     <div className="tape" aria-label="Market snapshot">
-      <span className={"tape-st" + (live ? " live" : "")} title={live ? "Levels are live during the market session" : "Last close; live levels return when the market opens"}>{live ? `LIVE${hhmm ? " · " + hhmm : ""}` : asOf ? `Close · ${dateIN(asOf, { day: "numeric", month: "short" })}${hhmm ? ", " + hhmm : ""}` : "Last close"}</span>
+      <span className={"tape-st" + (live ? " live" : "")} title={live ? "Levels are live during the market session" : "Last close; live levels return when the market opens"}>{live ? `LIVE${hhmm ? " · " + hhmm : ""}` : asOf ? `Close · ${capFirst(dateIN(asOf, { day: "numeric", month: "short" }))}${hhmm ? ", " + hhmm : ""}` : "Last close"}</span>
       <div className="tape-track">
         {row.map((i, k) => (
           <span key={k} aria-hidden={k >= items.length || undefined}><b>{i.name}</b>{nf(i.price)}{" "}

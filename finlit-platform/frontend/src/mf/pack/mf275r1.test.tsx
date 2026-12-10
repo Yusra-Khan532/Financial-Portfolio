@@ -50,7 +50,7 @@ describe("change 5: company chips open the company report", () => {
     expect(a.getAttribute("href")).toBe("/stocks/ITC");
     expect(a.getAttribute("title")).toBe("ITC: 19.2% of your list. Open the company report");
     expect(screen.queryByRole("link", { name: /Unlisted/ })).toBeNull();
-    expect(document.querySelector('[title*="no company report"]')!.textContent).toContain("Unlisted");
+    expect(document.querySelector('[title*="No company report"]')!.textContent).toContain("Unlisted");
   });
   it("encodes symbols with special characters", () => {
     view(<Cell c={{ w: 0.1, n: 1, stocks: [{ name: "M&M", symbol: "M&M", w: 0.05 }] }} max={0.1} readingOf={readingOf} />);

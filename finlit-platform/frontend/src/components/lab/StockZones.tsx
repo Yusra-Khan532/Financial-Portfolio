@@ -10,6 +10,7 @@ import { KIND, STATUS_NOTE, ZONE_RULE, between, nearest, zoneName, zonesLine, ty
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
 import { dateFormat } from "../../lib/format";
+import { capFirst } from "../../lib/dots";
 
 const getUnderlyings = () => apiGet<Underlyings>("/api/options/lab/underlyings");
 const getZones = (s: string) => apiGet<Zones>(`/api/lab/zones/${encodeURIComponent(s)}`);
@@ -67,7 +68,7 @@ function CandlePop({ z, i }: { z: Zones; i: number }) {
 function WallPop({ w, side, walls }: { w: Wall; side: "put" | "call"; walls: Walls }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{side === "put" ? "Put" : "Call"} wall {w.rank} · {strikeText(w.strike)}</b><small>Expiry {dmy(walls.expiry)} · {walls.symbol} options</small></div>
+      <header className="oflow-pop-h"><div><b>{side === "put" ? "Put" : "Call"} wall {w.rank} · {capFirst(strikeText(w.strike))}</b><small>Expiry {dmy(walls.expiry)} · {walls.symbol} options</small></div>
         <div className="r"><small>open interest</small><b>{compact(w.oi)}</b></div></header>
       <dl className="oflow-pop-t">
         <div><dt>OI change today</dt><dd className={w.oiChange == null ? "" : w.oiChange >= 0 ? "gain" : "loss"}>{w.oiChange == null ? "—" : `${w.oiChange > 0 ? "+" : ""}${compact(w.oiChange)}`}</dd></div>
@@ -137,7 +138,7 @@ export function ZoneChart({ z, show, walls }: { z: Zones; show: { ob: boolean; f
       })}
       {/* each wall's label sits above the candles, so it can always be pointed at; the line stays behind them */}
       {nearW.map(({ w, side }) => {
-        const text = `${side === "put" ? "Put" : "Call"} wall ${strikeText(w.strike)} · ${compact(w.oi)}`;
+        const text = `${side === "put" ? "Put" : "Call"} wall ${strikeText(w.strike)} · ${capFirst(compact(w.oi))}`;
         return (
           <g key={"t" + side + w.strike} className={`zon-wall zon-wlbl ${side}`} onPointerMove={(e) => tip.show(e, <WallPop w={w} side={side} walls={walls!} />)} onPointerLeave={() => tip.hide()}>
             <rect className="hit" x={L + 2} y={y(w.strike) - 17} width={text.length * 7 + 8} height={16} />
@@ -186,7 +187,7 @@ export function StockZones() {
       {(q.isError || (z && !z.available)) && <div className="formerr" role="alert">{z?.detail || (q.error instanceof ApiError && q.error.body.detail) || `The candles for ${sym} could not be read right now. Try again in a minute.`}</div>}
       {ok && <div className="opul-grid">
         <div className="opul-main"><ChartZoom label={`${z!.symbol} zones`}><ZoneChart z={z!} show={show} walls={walls} /></ChartZoom>
-          <p className="muted opul-legend"><i className="sw zon-ob" /> order block · <i className="sw zon-fvg" /> fair-value gap · faded: filled or broken · <i className="sw zon-vw" /> VWAP · lines: previous day, opening range, pivots · <i className="sw zon-wput" /> put wall · <i className="sw zon-wcall" /> call wall</p></div>
+          <p className="muted opul-legend"><i className="sw zon-ob" /> order block · <i className="sw zon-fvg" /> fair-value gap · Faded: filled or broken · <i className="sw zon-vw" /> VWAP · Lines: previous day, opening range, pivots · <i className="sw zon-wput" /> put wall · <i className="sw zon-wcall" /> call wall</p></div>
         <aside className="opul-side">
           <dl className="opul-stats">
             <div><dt>Last</dt><dd>{inr(z!.last)}</dd></div>
@@ -205,7 +206,7 @@ export function StockZones() {
           <div className="opul-movers"><h3>Option walls</h3>
             {walls ? <><ol aria-label="Option walls">{(["put", "call"] as const).flatMap((sd) => walls[sd].map((w) => (
               <li key={sd + w.strike} className="zon-li" onPointerMove={(e) => tip.show(e, <WallPop w={w} side={sd} walls={walls} />)} onPointerLeave={() => tip.hide()}>
-                <b className={`zon-wtag ${sd}`}>{sd === "put" ? "Put" : "Call"} {w.rank}</b><span>{strikeText(w.strike)} · {compact(w.oi)}</span><small className={(w.distancePct ?? 0) >= 0 ? "gain" : "loss"}>{pct(w.distancePct)}</small></li>)))}</ol>
+                <b className={`zon-wtag ${sd}`}>{sd === "put" ? "Put" : "Call"} {w.rank}</b><span>{strikeText(w.strike)} · {capFirst(compact(w.oi))}</span><small className={(w.distancePct ?? 0) >= 0 ? "gain" : "loss"}>{pct(w.distancePct)}</small></li>)))}</ol>
               <p className="muted opul-asof">Nearest expiry {walls.expiry}{walls.pcrOi != null ? ` · PCR ${walls.pcrOi.toFixed(2)}` : ""}</p></>
               : wq.isPending ? <p className="muted">Reading the option chain…</p>
               : <p className="muted">{(wq.error instanceof ApiError && wq.error.body.detail) || "The option chain could not be read right now; the walls follow on the next refresh."}</p>}</div>
@@ -213,7 +214,7 @@ export function StockZones() {
             <ol aria-label="Levels">{(z!.levels ?? []).map((l) => (
               <li key={l.key} className="zon-li" onPointerMove={(e) => tip.show(e, <LevelPop l={l} last={z!.last} />)} onPointerLeave={() => tip.hide()}>
                 <b>{l.key}</b><span>{inr(l.price)}</span><small className="muted">{l.label}</small></li>))}</ol></div>
-          <p className="muted opul-asof">{z!.phase === "open" ? "Live" : "Last session"}{z!.asOf ? ` · as of ${hm(z!.asOf)} IST` : ""} · {z!.source}{z!.stale ? " · last good copy" : ""}</p>
+          <p className="muted opul-asof">{z!.phase === "open" ? "Live" : "Last session"}{z!.asOf ? ` · As of ${hm(z!.asOf)} IST` : ""} · {z!.source}{z!.stale ? " · Last good copy" : ""}</p>
         </aside>
       </div>}
       {ok && z!.stale && z!.detail && <p className="muted oflow-note">{z!.detail}</p>}

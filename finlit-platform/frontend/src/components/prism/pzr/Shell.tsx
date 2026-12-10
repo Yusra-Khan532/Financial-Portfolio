@@ -42,7 +42,7 @@ export function PzProp({ lead, children }: { lead: string; children: React.React
 
 export function TopDisclaimer() {
   return (
-    <details className="pz-tdisc xdd">
+    <details className="pz-tdisc xdd" data-own-disc="">
       <summary className="xdd-s">
         <span className="pz-tdisc-ic" aria-hidden="true"><Icon name="shield" /></span>
         <span className="pz-tdisc-t"><b>Disclaimer</b><span>Information only, not investment advice. Please read before using this report.</span></span>

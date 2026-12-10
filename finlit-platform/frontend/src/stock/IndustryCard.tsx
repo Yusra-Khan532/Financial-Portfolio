@@ -73,7 +73,7 @@ function Head({ r, children }: { r: IndustryRead; children?: React.ReactNode }) 
     <div className="aiq-hl">
       <h3 id="aiq-h">Against its industry this quarter<Info g={INFO_G} /></h3>
       {children}
-      {i && <p className="aiq-sub">{i.name} · {i.declared} of {i.companies} companies have declared · revenue and net profit, {q} quarter against a year ago</p>}
+      {i && <p className="aiq-sub">{i.name} · {i.declared} of {i.companies} companies have declared · Revenue and net profit, {q} quarter against a year ago</p>}
     </div>
   );
 }

@@ -39,8 +39,8 @@ describe("Fund Market Overview (task #468)", () => {
     }
     expect(cells[0].querySelector(".mf-ov468-v")!.textContent).toBe("14,010");
     expect(cells[1].querySelector(".mf-ov468-v .pos")!.textContent).toBe("2 of 3");   // the "17 of 21" figure keeps its green
-    expect(cells[2].querySelector(".mf-ov468-s")!.textContent).toMatch(/a year · 3Y .* · 5Y /);
-    expect(cells[4].querySelector(".mf-ov468-s")!.textContent).toBe("SBI Nifty 50 ETF");
+    expect(cells[2].querySelector(".mf-ov468-s")!.textContent).toMatch(/a year on this page · 3Y .* · 5Y /);   // task #624 (MF-08): the scope is named
+    expect(cells[4].querySelector(".mf-ov468-s")!.textContent).toBe("SBI Nifty 50 ETF · On this page");   // task #624 (MF-08): the scope is named
     expect(document.querySelector(".mf-ov468")!.textContent).not.toMatch(/SIP|XIRR/);
   });
 

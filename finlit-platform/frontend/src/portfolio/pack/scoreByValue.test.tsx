@@ -26,7 +26,7 @@ describe("the three cards by value (developer file 28)", () => {
     expect(p.v).toBe("Healthy · 78");                                           // by value, not the simple mean 57
     expect(p.sub).toBe("Average FinLit Prism of your shares, by value: 1 strong · 0 healthy · 1 average · 0 weak · 1 poor");
     expect(d.v).toBe("41 · Somewhat concentrated");
-    expect(d.sub).toBe("By value now (74 by count) · 2 macro sectors · 3 sectors · 3 industries · two of the four sizes");
+    expect(d.sub).toBe("By value now (74 by count) · 2 macro sectors · 3 sectors · 3 industries · Two of the four sizes");
     expect(r.v).toBe("Above · β 1.24");
     expect(r.sub).toBe("By value now, against the index: bigger swings, 21.3% a year vs 14.4%");
     for (const t of [p, d, r]) expect(t.help).toMatch(/Each share counts by its value now\.$/);
@@ -36,7 +36,7 @@ describe("the three cards by value (developer file 28)", () => {
     const [p, d, r] = topTiles(LIST, PAGE, "prism", SPREAD, null);
     expect([p.v, d.v, r.v]).toEqual(["Average · 57", "74 · Fairly spread", "In line · β 1.02"]);
     expect(p.sub).toBe("Average FinLit Prism of your shares: 1 strong · 0 healthy · 1 average · 0 weak · 1 poor");
-    expect(d.sub).toBe("2 macro sectors · 3 sectors · 3 industries · two of the four sizes"); expect(r.sub).toMatch(/^Against the index: /);
+    expect(d.sub).toBe("2 macro sectors · 3 sectors · 3 industries · Two of the four sizes"); expect(r.sub).toMatch(/^Against the index: /);
     for (const t of [p, d, r]) expect(t.help).toMatch(/Every share counts the same until each share has a quantity; then each counts by its value now\.$/);
     const s = topTiles(LIST, PAGE, "finlit", SPREAD, null);
     for (const t of s.slice(1)) expect(t.help).toMatch(/Every share counts the same\.$/);

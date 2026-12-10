@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "../styles/sort438.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 export type SortType = "text" | "num" | "prism" | "size" | "peer" | "held";
 export type Dir = "asc" | "desc";
@@ -174,12 +175,12 @@ export const sortedCol = <T,>(s: TableSort<T>) => (s.colIndex >= 0 ? { "data-fl-
 
 // ------------------------------------------------------------------------------------------------ the Held key and letter tooltips (spec 02)
 export type HeldWays = { held: readonly ("D" | "F" | "E")[]; direct: number; funds: number; etfs: number; via: readonly string[] };
-const pctTxt = (v: number, fmt: (v: number) => string) => (v ? ` · ${fmt(v)}` : "");
+const pctTxt = (v: number, fmt: (v: number) => string) => (v ? ` · ${capFirst(fmt(v))}` : "");
 /** What each letter's tooltip and the box's aria-label say; fund and ETF names from the row's own lists. */
 export function heldTips(c: HeldWays, fundNames: readonly string[], etfNames: readonly string[], fmt: (v: number) => string) {
   const on = { D: c.held.includes("D"), F: c.held.includes("F"), E: c.held.includes("E") };
   let funds = c.via.filter((v) => fundNames.includes(v)).join(", "), etfs = c.via.filter((v) => etfNames.includes(v)).join(", ");
-  if (!funds && !etfs && c.via.length) { const v = c.via.join(" · "); if (on.E && !on.F) etfs = v; else if (on.F && !on.E) funds = v; else if (on.E && on.F) etfs = funds = v; }
+  if (!funds && !etfs && c.via.length) { const v = c.via.map(afterDot).join(" · "); if (on.E && !on.F) etfs = v; else if (on.F && !on.E) funds = v; else if (on.E && on.F) etfs = funds = v; }
   const tip = {
     D: on.D ? <><b>Held directly</b>, in your Equity portfolio{pctTxt(c.direct, fmt)}</> : <>Not held directly</>,
     F: on.F ? <><b>Held through your mutual funds</b>{funds ? `: ${funds}` : ""}{pctTxt(c.funds, fmt)}</> : <>Not held through your mutual funds</>,

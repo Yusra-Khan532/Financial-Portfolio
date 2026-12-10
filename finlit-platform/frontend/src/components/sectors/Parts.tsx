@@ -4,10 +4,11 @@ import { Icon } from "../../lib/icons";
 import { TIER, useUI, type Plan } from "../../lib/ui";
 import { stateClass, stateWord } from "../../lib/sectors";
 import "../../styles/sectors.css";
+import { capFirst } from "../../lib/dots";
 
 /** The state as a coloured chip; the word is always written, so colour is never the only signal. */
 export function StateChip({ state, big, extra, word }: { state: string | null | undefined; big?: boolean; extra?: string; word?: string }) {
-  return <span className={`sx-chip ${stateClass(state)}${big ? " big" : ""}`}>{word ?? stateWord(state) ?? "No reading"}{extra ? ` · ${extra}` : ""}</span>;   // `word`: a shorter form for a table cell (the rest is written under the chip)
+  return <span className={`sx-chip ${stateClass(state)}${big ? " big" : ""}`}>{word ?? stateWord(state) ?? "No reading"}{extra ? ` · ${capFirst(extra)}` : ""}</span>;   // `word`: a shorter form for a table cell (the rest is written under the chip)
 }
 
 /** A figure the plan does not include: said in words, with the plan that opens it. Never an empty cell. */

@@ -96,7 +96,7 @@ export function GmpLine({ points, issuePrice }: { points: { t: string; gmp: numb
           {h && <circle cx={x(new Date(h.t).getTime())} cy={y(h.gmp)} r={5} className="ir-hi" />}
         </svg>
         <p className="ir-gmp-cap" aria-live="polite">{h ? <>{dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(h.t))}: <b>{rs(h.gmp)}</b>{issuePrice ? ` (${nf((h.gmp / issuePrice) * 100, 1)}% of the issue price)` : ""}</>
-          : <>Peak <b>{rs(peak.gmp)}</b> on {dShort(peak.t)} · last <b>{rs(points[points.length - 1].gmp)}</b> on {dShort(points[points.length - 1].t)}</>}</p>
+          : <>Peak <b>{rs(peak.gmp)}</b> on {dShort(peak.t)} · Last <b>{rs(points[points.length - 1].gmp)}</b> on {dShort(points[points.length - 1].t)}</>}</p>
       </div>
     </ChartZoom>
   );

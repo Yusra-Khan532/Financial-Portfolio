@@ -54,7 +54,7 @@ describe("59d: the deep fall is a kind of Bouncing back; No clear signal is betw
   it("Bouncing back after a deep fall sits on Bouncing back, and says so", () => {
     expect(cycleStep("crash")).toBe("bouncing");
     const v = view(at("thrust_cap"));
-    expect(v.querySelector(".ws54-cycle li.on")!.textContent).toBe("Bouncing backhere on 20 Nov · after a deep fall");
+    expect(v.querySelector(".ws54-cycle li.on")!.textContent).toBe("Bouncing backhere on 20 Nov · After a deep fall");
     expect(steps(v)[2]).toBe("Rising togethercan come next");
   });
   it("No clear signal: the cycle still shows, no stage is lit, and a line says it is between stages", () => {

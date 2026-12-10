@@ -120,9 +120,11 @@ describe("F: a source in the middle of a line", () => {
     expect([...container.querySelectorAll(".aif-a-cite")].map((c) => c.textContent!.trim())).toEqual(["FinLit portfolio page, 24 Nov 2026", "BSE company report, 24 Nov 2026"]);
     expect(within(container).getByText(/no shares are counted/)).toBeTruthy();
   });
-  it("leaves a Markdown link and a bracket that is no source as they are", () => {
+  it("a Markdown link is a link (task #610), never a bracketed source; a bracket that is no source stays as it is", () => {
     const { container } = render(<AnswerText text={"See [the page](https://x.y) and [a note] here, then more words."} />);
-    expect(container.querySelector(".aif-a-cite")).toBeNull();
+    expect(container.querySelector(".aif-a-cite:not(.aif-a-link)")).toBeNull();
+    expect([...container.querySelectorAll("a.aif-a-link")].map((a) => a.textContent)).toEqual(["the page"]);
+    expect(container.textContent).toContain("[a note] here");
   });
 });
 

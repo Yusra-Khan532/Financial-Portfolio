@@ -4,6 +4,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import "../holdings-kit.css";
 import "./kit.css";
+import { capFirst } from "../../lib/dots";
 
 export type Sugg = { id: string; title: string; sub: string; line?: string; why?: string };
 export type Results = { items: Sugg[]; loading: boolean; error: boolean; total?: number | null };
@@ -48,7 +49,7 @@ export function AddBox({ placeholder, useResults, onAdd, full, fullWhy, resolve,
           {!r.error && !r.loading && !items.length && <li className="none" role="presentation">No {noun[0]} matches “{q.trim()}”. Try its NSE symbol, ISIN, fund house or the index it follows.</li>}
           {items.map((s, i) => <li key={s.id} id={`${lid}-${i}`} role="option" aria-selected={i === hi} onMouseDown={(e) => e.preventDefault()} onMouseEnter={() => setHi(i)} onClick={() => add(s)}>
             <b>{s.title}</b><small>{s.sub}</small>{s.line && <small>{s.line}</small>}{s.why && <em>{s.why}</em>}</li>)}
-          {r.total != null && items.length > 0 && <li className="none foot" role="presentation">{items.length} of {r.total} {r.total === 1 ? noun[0] : noun[1]} shown · keep typing to narrow</li>}
+          {r.total != null && items.length > 0 && <li className="none foot" role="presentation">{items.length} of {r.total} {r.total === 1 ? noun[0] : noun[1]} shown · Keep typing to narrow</li>}
         </ul>}
       </form>
       {msg && <p className="ptk-err" role="alert">{msg}</p>}
@@ -93,7 +94,7 @@ function Several({ noun, resolve, onClose, onDone }: { noun: [string, string]; r
             <input aria-label={`Row ${i + 1}: symbol, name or ISIN`} placeholder={i === 0 ? "e.g. NIFTYBEES" : ""} value={r.text} onChange={(e) => set(i, "text", e.target.value)} onPaste={(e) => paste(i, e)} />
             <input aria-label={`Row ${i + 1}: quantity`} inputMode="decimal" value={r.qty} onChange={(e) => set(i, "qty", e.target.value)} />
             <input aria-label={`Row ${i + 1}: average buy price`} inputMode="decimal" value={r.price} onChange={(e) => set(i, "price", e.target.value)} />
-            {res[i] !== undefined && r.text.trim() && <small className={res[i] ? "ok" : "bad"}>{res[i] ? `Found: ${res[i]!.title} · ${res[i]!.sub}` : "Not found"}</small>}
+            {res[i] !== undefined && r.text.trim() && <small className={res[i] ? "ok" : "bad"}>{res[i] ? `Found: ${res[i]!.title} · ${capFirst(res[i]!.sub)}` : "Not found"}</small>}
           </div>)}
         </div>
         <button type="button" className="ptk-link" onClick={() => setRows((rs) => [...rs, ...Array.from({ length: 5 }, blank)])}>+ More rows</button>

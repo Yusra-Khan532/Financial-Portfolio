@@ -140,7 +140,7 @@ describe("README 2.3: range, lead line, legend", () => {
     expect(container.querySelectorAll(".scm-panel")[1].querySelectorAll(".scm-rug")).toHaveLength(20);
     expect(container.querySelector(".scm-lead")!.textContent).not.toBe(lead1);
     expect(container.querySelector(".scm-lgd")!.textContent).not.toBe(legend1);
-    expect(container.querySelector(".scm-dl")!.textContent).toBe("22 Oct to 20 Nov 2026 · As of 20 Nov 2026 · recording began 1 Nov 2026");
+    expect(container.querySelector(".scm-dl")!.textContent).toBe("22 Oct to 20 Nov 2026 · As of 20 Nov 2026 · First day recorded 1 Nov 2026");
   });
   it("the lead line names the biggest move with its from and to, and lists what did not move", () => {
     const m = windowMoves(long, inRange(long, "1m").points);
@@ -158,7 +158,7 @@ describe("README 2.3: range, lead line, legend", () => {
   it("the header, the eyebrow and the footnote with the dot key and the recording start; no Daily/Weekly, no 1M/3M/6M/1Y, no summary sentence", () => {
     hist.points = long;
     const { container } = render(<ScoreMovesCard symbol="X" statement="consolidated" />);
-    expect(container.querySelector(".scm-eb")!.textContent).toBe("FinLit Prism · score history");
+    expect(container.querySelector(".scm-eb")!.textContent).toBe("FinLit Prism · Score history");
     expect(container.querySelector("h3")!.textContent).toBe("How the scores have moved");
     expect(container.querySelector(".scm-foot")!.textContent).toMatch(/new rating that day.*earlier rating still holds · Valuation: higher means cheaper · Risk: higher means lower risk$/);   // task #311: no recording date or forecast sentence in the foot
     for (const gone of ["Daily", "Weekly", "1M", "3M", "6M", "1Y", "Business only"]) expect(screen.queryByRole("button", { name: gone })).toBeNull();

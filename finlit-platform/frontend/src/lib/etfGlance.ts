@@ -4,6 +4,7 @@
 import type { EtfPortfolio, EtfRisk } from "./etfPortfolio";
 import { byType, live, yearlyCost } from "./etfTop";
 import { dateIN } from "./format";
+import { capFirst } from "./dots";
 
 const MINUS = "−";
 const WORD: Record<string, string> = { indian: "Indian shares", abroad: "shares abroad", gold: "gold", silver: "silver", debt: "debt", liquid: "liquid" };
@@ -26,8 +27,8 @@ export function etfGlance(d: EtfPortfolio, rk: EtfRisk | undefined, rkWhy: strin
     n, asOf: priced ? dateIN(priced).replace(/\s\d{4}$/, "") : null, mix,
     level: lv ? { word: lv.word, rest: `${lv.word === "About the same" ? "as" : "than"} the Nifty 500${lv.because ? `, ${lv.because}` : ""}`, higher: /higher/i.test(lv.word) } : null,
     levelWhy: lv ? null : rk?.list.why ?? rkWhy ?? null,
-    cost: cost.avg == null ? null : `${cost.avg.toFixed(2)}% a year · about ₹${Math.round(cost.avg * 1000).toLocaleString("en-IN")} on ₹1 lakh`,
-    nav: navWord ? `${navWord} · ${near} of ${prem.length} closed within 0.2%` : null,
+    cost: cost.avg == null ? null : `${cost.avg.toFixed(2)}% a year · About ₹${Math.round(cost.avg * 1000).toLocaleString("en-IN")} on ₹1 lakh`,
+    nav: navWord ? `${navWord} · ${capFirst(near)} of ${prem.length} closed within 0.2%` : null,
     swing: swing == null ? null : `${pc(swing)}${bench != null ? ` · Nifty 500 ${pc(bench)}` : ""}`,
     indexes: `${idx} ${idx === 1 ? "index" : "indexes"}`,
   };

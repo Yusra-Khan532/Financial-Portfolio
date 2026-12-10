@@ -4,6 +4,7 @@
 import { useDialogFocus } from "../lib/useDialogFocus";
 import { useEffect, useRef, useState } from "react";
 import { lk, pct, tone } from "./money";
+import { capFirst } from "../lib/dots";
 
 export type PfInfo = { id: string; name: string; broker?: string };
 /** noPrice (developer file 27): shares with a quantity whose price is not in yet (counted in n, not in now). */
@@ -15,7 +16,7 @@ const initial = (s: string) => s.trim().charAt(0).toUpperCase() || "?";
 
 function figsLine(f: PfFigs, noun: [string, string]) {
   if (f.n < 0) return null;   // not read yet (All my investments reads one account at a time)
-  return <>{f.n} {f.n === 1 ? noun[0] : noun[1]}{f.withQty ? ` · ${lk(f.now)}` : ""}{f.gainPct != null && <> · <span className={tone(f.gainPct)}>{pct(f.gainPct)}</span></>}</>;
+  return <>{f.n} {f.n === 1 ? noun[0] : noun[1]}{f.withQty ? ` · ${capFirst(lk(f.now))}` : ""}{f.gainPct != null && <> · <span className={tone(f.gainPct)}>{pct(f.gainPct)}</span></>}</>;
 }
 
 export function PortfoliosBar({ list, cur, onPick, figs, onAdd, onRename, onRemove, noun = ["share", "shares"], sub = "One tab for each broker account. All accounts adds them up and scores them as one list.", readOnly }: {
@@ -102,7 +103,7 @@ export function AnalysingBar({ list, cur, onPick, n, noun = ["share", "shares"] 
     <div className="x-axbar" role="group" aria-label="Portfolio being analysed">
       <span className="x-axk">Analysing</span>
       {[{ id: "all", name: "All accounts" }, ...list].map((p) => <button key={p.id} type="button" className="x-axc" aria-pressed={p.id === cur} onClick={() => onPick(p.id)}>{p.name}</button>)}
-      <span className="x-axn">{n} {n === 1 ? noun[0] : noun[1]} · every figure on this tab follows the portfolio you pick</span>
+      <span className="x-axn">{n} {n === 1 ? noun[0] : noun[1]} · Every figure on this tab follows the portfolio you pick</span>
     </div>
   );
 }

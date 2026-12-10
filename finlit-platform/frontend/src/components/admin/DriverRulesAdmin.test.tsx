@@ -77,7 +77,7 @@ describe("Console > Driver rules (Part 9)", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Show" })).getByRole("button", { name: "Draft" }));
     expect(screen.queryByText("Paints")).toBeNull();
     fireEvent.change(screen.getByLabelText("Driver"), { target: { value: "gold" } });
-    expect(screen.getByText(/Last reviewed never · due \(every 180 days\)/)).toBeTruthy();
+    expect(screen.getByText(/Last reviewed never · Due \(every 180 days\)/)).toBeTruthy();
   });
 
   it("adds a rule with the live check, and shows the server's problems when publishing is refused", async () => {

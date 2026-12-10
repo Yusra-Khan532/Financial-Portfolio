@@ -10,6 +10,7 @@ import { MAX_PF } from "../Portfolios";
 import { pfAvatar } from "../ViewKit";
 import { AccountPicker, type Pick } from "./ViewBar";
 import "./kit.css";
+import { capFirst } from "../../lib/dots";
 
 const and = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
@@ -75,7 +76,7 @@ export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRe
             : <div><span className="ptk-k">Today</span><b>—</b><small>the day's NAV change is not loaded</small></div>}
           <div><span className="ptk-k">Gain or loss</span><b className={t.full ? tone(t.gain) : ""}>{t.full ? sinr(t.gain) : "—"}</b><small>{t.full && t.invested ? <><span className={tone(t.gain)}>{pct((t.gain / t.invested) * 100)}</span> on what you invested</> : "on what you invested"}</small></div>
         </div>
-        {(t.nSales > 0 || t.bad > 0) && <p className="ptk-booked">Booked gain: {t.nSales && t.bookedOk ? <b className={tone(t.booked)}>{sinr(t.booked)}</b> : "add the missing prices to work it out"} from {t.nSales} {t.nSales === 1 ? "sale" : "sales"}, first in, first out{t.bad > 0 ? ` · ${t.bad} ${t.bad === 1 ? "sale is" : "sales are"} larger than what was held` : ""}.</p>}
+        {(t.nSales > 0 || t.bad > 0) && <p className="ptk-booked">Booked gain: {t.nSales && t.bookedOk ? <b className={tone(t.booked)}>{sinr(t.booked)}</b> : "add the missing prices to work it out"} from {t.nSales} {t.nSales === 1 ? "sale" : "sales"}, first in, first out{t.bad > 0 ? ` · ${capFirst(t.bad)} ${t.bad === 1 ? "sale is" : "sales are"} larger than what was held` : ""}.</p>}
         {c.full ? <p className="ptk-covok" role="status"><i aria-hidden="true">✓</i><b>{c.head}</b> {c.rest}</p>
           : <div className="ptk-cov">
             <div className="ptk-cover" role="img" aria-label={`${t.full} of ${t.n || all.length} ${noun[1]} have ${qtyWord === "quantity" ? "a quantity" : qtyWord} and a buy price`}><i style={{ width: `${share * 100}%` }} /></div>

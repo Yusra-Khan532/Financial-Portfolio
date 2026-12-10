@@ -1,4 +1,5 @@
 import { dateFormat } from "./format";
+import { capFirst } from "./dots";
 // Trading Lab > Order Flow > Risk read-out: the answer of /api/lab/risk/{symbol} (backend finlit/lab/risk.py) and the plain words for it.
 // Describe, never advise: every figure is how the price moved in the past, with its window; none says what to do.
 
@@ -45,7 +46,7 @@ export function ordinal(n: number): string {
 /** The window in one line: "1 year · 252 daily returns · 9 Dec 2025 to 26 Nov 2026". */
 export function windowLine(w: RiskWindow | null | undefined): string {
   if (!w) return "—";
-  return `${w.label} · ${w.returns} daily returns · ${day(w.from)} to ${day(w.to)}`;
+  return `${w.label} · ${capFirst(w.returns)} daily returns · ${capFirst(day(w.from))} to ${day(w.to)}`;
 }
 
 /** The deepest fall in one line. */

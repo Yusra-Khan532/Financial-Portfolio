@@ -27,7 +27,7 @@ function Half({ label, ps, span, pick }: { label: string; ps: Projection[]; span
         {p.ok ? <><b>₹{cr(p.value)} Cr</b><span className={"fcst-c " + (p.rate >= 0 ? "up" : "down")}><span aria-hidden="true">{p.rate >= 0 ? "▲" : "▼"}</span> CAGR {nf(Math.abs(p.rate), 1)}%{p.rate < 0 ? " fall" : ""}</span></>
           : <b className="fcst-na">—</b>}
       </div>
-      <p className="fcst-y">{p.ok ? `${p.year} · at the ${p.span}-year rate (${p.from} to ${p.to})` : p.why}</p>
+      <p className="fcst-y">{p.ok ? `${p.year} · At the ${p.span}-year rate (${p.from} to ${p.to})` : p.why}</p>
       <div className="fcst-chips" role="group" aria-label={`${label}: past growth rate over 1, 3 and 5 years`}>
         {ps.map((x) => (
           <button key={x.span} type="button" aria-pressed={x.span === span} onClick={() => pick(x.span)}
@@ -52,6 +52,6 @@ export function ForecastCard({ f }: { f: Financials }) {
         <Half label="Revenue" ps={rev} span={span} pick={setChosen} />
         <Half label="Profit" ps={np} span={span} pick={setChosen} />
       </div>
-      <p className="fcst-n">If past growth carried on · not a prediction</p>
+      <p className="fcst-n">If past growth carried on · Not a prediction</p>
     </div>);
 }

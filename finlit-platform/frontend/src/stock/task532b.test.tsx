@@ -177,7 +177,7 @@ describe("S1, S3, S4 in the report's card; the Prism page keeps its own drawing"
     expect(d.textContent).not.toContain("/ 100");
     expect(d.querySelector(".pcx-of")).toBeNull();
   });
-  it("S3, S4: caption, note and scale in one column beside the ring; 'Made of four pillars · each is one arc of the ring' over the cards", () => {
+  it("S3, S4: caption, note and scale in one column beside the ring; 'Made of four pillars · Each is one arc of the ring' over the cards", () => {
     const d = html(<FundamentalSection r={rating()} parts={partsOf(rating()).parts} report />);
     const rt = d.querySelector(".pcx-rc > .pcx-rt")!;
     expect([...rt.children].map((c) => c.className)).toEqual(["pcx-cap", "pcx-bo", "pzb"]);
@@ -222,7 +222,7 @@ describe("B5: the FinLit Prism box, built from the card's own parts", () => {
     expect(fund.querySelector(".pzs-pk")!.textContent).toBe("Made of four pillarseach is one arc of the ring");
     expect(fund.textContent).not.toContain("/ 100");   // S1
     const tech2 = s.querySelector(".pzs-tech")!;
-    expect(tech2.querySelector(".pcx-ht p")!.textContent).toMatch(/^−100 to \+100 · as of 30 Nov 2026/);
+    expect(tech2.querySelector(".pcx-ht p")!.textContent).toMatch(/^−100 to \+100 · As of 30 Nov 2026/);
     expect(tech2.querySelectorAll(".pzs-tw .pcx-tp > .pcx-hz")).toHaveLength(2);
     const al = tech2.querySelector(".pcx-al")!;
     expect(al.querySelector(".pcx-at small")).toBeNull();   // D4: one line; the sentence is in its i and its spoken label

@@ -11,6 +11,7 @@ import {
 } from "../../lib/rsi";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { capFirst } from "../../lib/dots";
 
 const PHONE = "(max-width: 560px)";
 const subscribe = (cb: () => void) => {
@@ -28,7 +29,7 @@ export function RsiPop({ s, tf }: { s: RsiStock; tf?: Tf }) {
   const forming = TFS.filter((t) => s.forming[t] && s.rsi[t] != null);
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{s.sym}</b><small>{s.name} · {s.sector}</small></div>
+      <header className="oflow-pop-h"><div><b>{s.sym}</b><small>{s.name} · {capFirst(s.sector)}</small></div>
         <div className="r"><small>price</small><b>{inr(s.price)}</b></div></header>
       <dl className="oflow-pop-t one rsi-pop-t">
         {TFS.map((t) => {
@@ -37,7 +38,7 @@ export function RsiPop({ s, tf }: { s: RsiStock; tf?: Tf }) {
             <div key={t} className={t === tf ? "on" : undefined}>
               <dt>{TF_NAME[t]}</dt>
               <dd>{s.rsi[t] == null ? <span className="muted">no value</span>
-                : <><b className={cls(s.band[t])}>{fmt(s.rsi[t])}</b> {BAND_NAME[s.band[t]!].toLowerCase()} · before {fmt(s.prev[t])} <span className={d == null || d === 0 ? "" : d > 0 ? "gain" : "loss"}>({signed(d)})</span></>}</dd>
+                : <><b className={cls(s.band[t])}>{fmt(s.rsi[t])}</b> {BAND_NAME[s.band[t]!].toLowerCase()} · Before {fmt(s.prev[t])} <span className={d == null || d === 0 ? "" : d > 0 ? "gain" : "loss"}>({signed(d)})</span></>}</dd>
             </div>);
         })}
       </dl>
@@ -52,7 +53,7 @@ function CountPop({ tf, band, n, stocks }: { tf: Tf; band: BandKey | "none"; n: 
   const g = sortStocks(stocks.filter((s) => (s.band[tf] ?? "none") === band), "high", tf);
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{band === "none" ? "No value yet" : BAND_NAME[band]}</b><small>{TF_NAME[tf]} · {band === "none" ? "fewer than 50 bars" : `RSI ${BAND_RANGE[band]}`}</small></div>
+      <header className="oflow-pop-h"><div><b>{band === "none" ? "No value yet" : BAND_NAME[band]}</b><small>{TF_NAME[tf]} · {capFirst(band === "none" ? "Fewer than 50 bars" : `RSI ${BAND_RANGE[band]}`)}</small></div>
         <div className="r"><small>stocks</small><b>{n}</b></div></header>
       {g.length > 0 && <div className="oflow-pop-movers one"><div>{g.slice(0, 8).map((s) => <p key={s.sym}>{s.sym}<span className="muted">{s.sector}</span><span>{fmt(s.rsi[tf])}</span></p>)}
         {g.length > 8 && <small>and {g.length - 8} more</small>}</div></div>}
@@ -124,7 +125,7 @@ export function RsiHeatmap() {
       {q.isError && <div className="formerr" role="alert">The RSI grid could not be loaded right now. It refreshes by itself; reload in a minute.</div>}
       {q.data && !q.data.ready && <div className="oflow-wait rsi-wait" role="status"><h3 className="rsi-h3">No RSI grid yet</h3><p className="muted">{q.data.reason}</p></div>}
       {d && <>
-        <p className="muted rsi-stamp" role="status">{live ? "Every 15 minutes in market hours" : "Last session"} · worked out {barTime(d.asOf)} · {d.stocks.length} F&O stocks · 5-minute bars from Dhan, daily closes from FinLit</p>
+        <p className="muted rsi-stamp" role="status">{live ? "Every 15 minutes in market hours" : "Last session"} · Worked out {barTime(d.asOf)} · {d.stocks.length} F&O stocks · 5-minute bars from Dhan, daily closes from FinLit</p>
         {d.stale && <p className="oflow-note rsi-stale" role="status">This grid is older than it should be (worked out {barTime(d.asOf)}): the latest refresh has not finished. The values below are from that time.</p>}
         {d.stocks.length === 0 ? <p className="muted">No F&O stock is in the grid yet.</p> : <>
           <ChartZoom label="Stocks by RSI band"><BandBars d={d} tf={tf} band={band} onChoose={(t, b) => { setTf(t); setBand(b); }} /></ChartZoom>
@@ -139,7 +140,7 @@ export function RsiHeatmap() {
               <option value="">Every sector</option>{sectors.map((s) => <option key={s} value={s}>{s}</option>)}</select></label>
             <input type="search" className="rsi-find" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a stock" aria-label="Find a stock" />
           </div>
-          <p className="muted rsi-shown">{shown} of {d.stocks.length} stocks{band ? ` · ${band === "none" ? "no value yet" : BAND_NAME[band].toLowerCase()} on ${TF_NAME[tf]}` : ""}{sector ? ` · ${sector}` : ""}
+          <p className="muted rsi-shown">{shown} of {d.stocks.length} stocks{band ? ` · ${capFirst(band === "none" ? "No value yet" : BAND_NAME[band].toLowerCase())} on ${TF_NAME[tf]}` : ""}{sector ? ` · ${capFirst(sector)}` : ""}
             {groups.length > 1 && <button type="button" className="rsi-all" onClick={() => setShut(shut.size ? new Set() : new Set(groups.map((g) => g.sector)))}>{shut.size ? "Open every sector" : "Close every sector"}</button>}</p>
           {groups.length === 0 ? <p className="muted rsi-none">No stock matches these filters.</p> :
             <ChartZoom label="RSI heatmap"><div className={`rsi-grid${phone ? " phone" : ""}`} data-chart="rsi-heatmap" data-tf={tf}>
@@ -151,7 +152,7 @@ export function RsiHeatmap() {
                     <div className="rsi-row rsi-sec-h">
                       <h3 className="rsi-h3"><button type="button" className="rsi-sec-b" aria-expanded={open} onClick={() => toggle(g.sector)}>
                         <span className="rsi-chev" aria-hidden="true">{open ? "▾" : "▸"}</span>{g.sector}
-                        <small className="muted">{g.stocks.length === g.total ? `${g.total} stocks` : `${g.stocks.length} of ${g.total}`} · sector average</small></button></h3>
+                        <small className="muted">{g.stocks.length === g.total ? `${g.total} stocks` : `${g.stocks.length} of ${g.total}`} · Sector average</small></button></h3>
                       {phone ? <span className={`${cls(bandOf(g.avg[tf]))} rsi-cell avg`}>{fmt(g.avg[tf])}</span> : <>
                         <span />{TFS.map((t) => <span key={t} className={`${cls(bandOf(g.avg[t]))} rsi-cell avg`} aria-label={`${g.sector} average ${TF_NAME[t]}: ${fmt(g.avg[t])}`}>{fmt(g.avg[t])}</span>)}</>}
                     </div>

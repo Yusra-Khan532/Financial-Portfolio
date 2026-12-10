@@ -223,7 +223,7 @@ describe("Also from the filing and the largest institutional holders", () => {
     expect([...container.querySelectorAll(".ow-fact button.info")].map((b) => b.getAttribute("aria-label"))).toEqual(["What is Shareholders?", "What is Promoter shares pledged?", "What is Shares outstanding?", "What is Shares under lock-in?"]);
     const holders = [...container.querySelectorAll(".ow-holder")].map((h) => h.textContent);
     expect(holders[0]).toBe("Life Insurance Corporation of India6.94% →7.11%"); expect(holders).toHaveLength(4);
-    expect(container.textContent).toContain("1% or more · a year ago → now");
+    expect(container.textContent).toContain("1% or more · A year ago → now");
   });
   it("says why each blank is blank when the premium part is missing", () => {
     const miss: OwnInsights = { ...full, facts: { ...full.facts, shareholders: null, promoter_pledged_pct: null, share_count_cr: null, locked_in_pct: null, top_holders: [] },

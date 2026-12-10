@@ -6,6 +6,7 @@ import type { Holding } from "../lib/portfolio";
 import { dfmt, dshort, inr, pct, qf, sinr, tone } from "./money";
 import "./holdings-kit.css";
 import { coTitle, isBseCode, titleOf } from "../lib/companyLabel";
+import { afterDot, capFirst } from "../lib/dots";
 
 export function MoneyRow({ t, onAdd, noun = ["share", "shares"], today = true, nameOf = (s: string) => s }: { t: Money; onAdd: (symbol: string, what: "qty" | "price") => void; noun?: [string, string]; today?: boolean; nameOf?: (symbol: string) => string }) {
   if (!t.n && !t.nSales) return null;
@@ -22,7 +23,7 @@ export function MoneyRow({ t, onAdd, noun = ["share", "shares"], today = true, n
         <p className="xm-x">{t.withQty && t.prev ? <><span className={tone(t.today)}>{pct((t.today / t.prev) * 100, 2)}</span> since the previous close</> : "Since the previous close"}</p></div>}
       {(t.nSales > 0 || t.bad > 0) && <div className="xm"><p className="xm-k">Booked gain</p><p className="xm-v">{t.nSales && t.bookedOk ? <span className={tone(t.booked)}>{sinr(t.booked)}</span> : "—"}</p>
         <p className="xm-x">{[t.nSales ? (t.bookedOk ? `From ${t.nSales} ${t.nSales === 1 ? "sale" : "sales"}, first in, first out` : "Add the missing prices to work it out") : "",
-          ].filter(Boolean).join(" · ")}{t.bad > 0 && <span className="x-dn">{t.nSales ? " · " : ""}{t.bad} {t.bad === 1 ? "sale is" : "sales are"} larger than what was held</span>}</p></div>}
+          ].filter(Boolean).map(afterDot).join(" · ")}{t.bad > 0 && <span className="x-dn">{t.nSales ? " · " : ""}{t.bad} {t.bad === 1 ? "sale is" : "sales are"} larger than what was held</span>}</p></div>}
     </div>
     {t.missing.length > 0 && t.n > 0 && <p className="x-miss" role="status"><b>{t.full} of {t.n}</b> {noun[1]} have quantities and buy prices. Add {parts.join(" and ")} to count {t.missing.length === 1 ? "it" : "them"} in Invested and Gain.{" "}
       <button type="button" onClick={() => onAdd(t.missing[0].symbol, t.missing[0].what)}>Add it now</button></p>}
@@ -53,7 +54,7 @@ export function SoldList({ items, all, pfName, onRemoveSale, noun = ["share", "s
     <section className="x-sold" aria-label="Sold in full" id="pf-sold">
       <button type="button" className="x-sold-t" aria-expanded={open} aria-controls="x-sold-b" onClick={() => setOpen(!open)}>
         <span className="x-sold-k">Sold</span><b>{items.length} {items.length === 1 ? noun[0] : noun[1]} sold in full</b>
-        <span className="x-sold-s">{ok ? <><span className={tone(tot)}>{sinr(tot)}</span> booked</> : "booked gain needs prices"} · first in, first out</span><i aria-hidden="true">▾</i></button>
+        <span className="x-sold-s">{ok ? <><span className={tone(tot)}>{sinr(tot)}</span> booked</> : "booked gain needs prices"} · First in, first out</span><i aria-hidden="true">▾</i></button>
       {open && <div id="x-sold-b" className="x-sold-b"><div className="x-sold-w"><table className="x-sold-tb">
         <thead><tr><th scope="col">{noun[0].charAt(0).toUpperCase() + noun[0].slice(1)}</th>{all && <th scope="col">Account</th>}<th scope="col" className="r">Bought</th><th scope="col" className="r">Sold for</th>
           <th scope="col" className="r">Booked</th><th scope="col" className="r">%</th><th scope="col">Held</th><th scope="col"><span className="sr-only">Buys and sales</span></th></tr></thead>
@@ -67,8 +68,8 @@ export function SoldList({ items, all, pfName, onRemoveSale, noun = ["share", "s
             <td className="r"><button type="button" className="x-sold-more" aria-expanded={op} onClick={() => setMore((m) => { const n = new Set(m); if (n.has(k)) n.delete(k); else n.add(k); return n; })}>Buys and sales <i aria-hidden="true">▾</i></button></td></tr>,
             op && <tr key={k + ":d"} className="x-sold-d"><td colSpan={all ? 8 : 7}><ul>{[...x.ledger.buys.map((b) => ({ d: b.row.date ?? "", k: 0, b, s: null })), ...x.ledger.sales.filter((s) => s.err == null).map((s) => ({ d: s.row.date ?? "", k: 1, b: null, s }))]
               .sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.k - b.k)).map((e) => e.b
-                ? <li key={e.b.row.id}><span className="x-sold-ek">Bought</span>{dfmt(e.b.row.date)} · {qf(e.b.row.qty)} at {e.b.row.price > 0 ? inr(e.b.row.price, 2) : "—"}{e.b.row.price > 0 ? ` · ${inr(e.b.row.qty * e.b.row.price)}` : ""}</li>
-                : <li key={e.s!.row.id} className="s"><span className="x-sold-ek">Sold</span>{dfmt(e.s!.row.date)} · {qf(e.s!.row.qty)} at {e.s!.row.price > 0 ? inr(e.s!.row.price, 2) : "—"}{e.s!.got != null ? ` · ${inr(e.s!.got)}` : ""}
+                ? <li key={e.b.row.id}><span className="x-sold-ek">Bought</span>{dfmt(e.b.row.date)} · {capFirst(qf(e.b.row.qty))} at {e.b.row.price > 0 ? inr(e.b.row.price, 2) : "—"}{e.b.row.price > 0 ? ` · ${capFirst(inr(e.b.row.qty * e.b.row.price))}` : ""}</li>
+                : <li key={e.s!.row.id} className="s"><span className="x-sold-ek">Sold</span>{dfmt(e.s!.row.date)} · {capFirst(qf(e.s!.row.qty))} at {e.s!.row.price > 0 ? inr(e.s!.row.price, 2) : "—"}{e.s!.got != null ? ` · ${capFirst(inr(e.s!.got))}` : ""}
                   {" · "}<span className="x-sold-ff">first in, first out: {e.s!.from.map((f) => `${qf(f.qty)} from ${dshort(f.date)}`).join(", ")}</span>
                   {e.s!.gain != null && <> · <b className={tone(e.s!.gain)}>{sinr(e.s!.gain)} booked</b></>}
                   <button type="button" className="x-sold-x" aria-label={`Remove this sale of ${x.symbol}`} onClick={() => onRemoveSale(e.s!.row.id, x.symbol)}>×</button></li>)}</ul></td></tr>]; })}</tbody>

@@ -3,6 +3,7 @@
 // a null stays null, and every function says what it did with gaps. Tested in flowsMath.test.ts.
 import type { Flows, FlowDay, Mix, Period, Side, Src } from "./flows";
 import { MINUS, dateIN, dateFormat, fmtDate } from "./format";
+import { capFirst } from "./dots";
 
 export type SideKey = "fii" | "dii";
 export type Pt = [string, number];
@@ -79,7 +80,7 @@ export function sumText(days: FlowDay[]): string {
   if (!days.length) return "";
   const span = days.length === 1 ? dshort(days[0].d) : `${dateIN(days[0].d, { day: "numeric", month: "short" })} to ${dshort(days[days.length - 1].d)}`;
   const m = mixText(mixOf(days));
-  return `Sum of ${days.length.toLocaleString("en-IN")} session${days.length === 1 ? "" : "s"}, ${span}${m ? ` · ${m}` : ""}`;
+  return `Sum of ${days.length.toLocaleString("en-IN")} session${days.length === 1 ? "" : "s"}, ${span}${m ? ` · ${capFirst(m)}` : ""}`;
 }
 /** The one sentence that says where the daily DII series begins (derived from the data, never typed in). */
 export const longDay = (iso: string) => dateIN(iso, { day: "numeric", month: "short", year: "numeric" });

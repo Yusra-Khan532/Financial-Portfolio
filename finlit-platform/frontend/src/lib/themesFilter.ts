@@ -1,3 +1,4 @@
+import { capFirst } from "./dots";
 /** "Your themes, from Discover" on the equity portfolio and Watchlists pages: filters, sort and find (22 Nov 2026, round 2).
  *  Pure: the themes table component (Holdings `Lr` data) keeps the four controls in state and renders what this returns.
  *   - How far along: one or more stages (Operating, Under execution, Planned, MoU / pilot, Not stated), each chip with its count of shares;
@@ -46,6 +47,6 @@ export function filterThemes(rows: ThemeRow[], f: ThemeFilters, noun = "shares")
   };
   out = [...out].sort(by[f.sort]);
   const shares = out.reduce((n, r) => n + r.mine.length, 0);
-  const summary = on ? `${out.length} of ${rows.length} themes · ${shares} of ${all} ${noun} match` : `All ${rows.length} themes · ${all} ${noun}`;
+  const summary = on ? `${out.length} of ${rows.length} themes · ${capFirst(shares)} of ${all} ${noun} match` : `All ${rows.length} themes · ${capFirst(all)} ${noun}`;
   return { rows: out, themes: out.length, shares, summary };
 }

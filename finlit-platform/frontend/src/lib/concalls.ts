@@ -3,6 +3,7 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend, apiUrl } from "./api";
 import { dateFormat, houseDate } from "./format";
+import { capFirst } from "./dots";
 
 export type CallDoc = { link: string; title: string | null; filed: string; pages: number | null };
 export type Listen = { audio?: string; page?: string; letter?: CallDoc | null; pageNote?: string; why?: string };
@@ -81,7 +82,7 @@ export function dayLabel(iso: string | null, now: Date = new Date()): string {
   const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const diff = Math.round((d.getTime() - t0) / 86_400_000);
   const name = diff === 0 ? "Today" : diff === -1 ? "Yesterday" : diff === 1 ? "Tomorrow" : null;
-  return name ? `${name} · ${base}` : base;
+  return name ? `${name} · ${capFirst(base)}` : base;
 }
 /** "2026-11-20" -> "20 Nov 2026" (the row's date when the list is sorted by company). */
 export const shortDay = (iso: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00")) : null);

@@ -85,7 +85,7 @@ describe("task #306: the compact Concall Monitor", () => {
   it("the count line, and the Has switches with their counts send the filter to the server; chips with × and Clear all", async () => {
     open();
     await screen.findByText("Company 000");
-    expect(document.querySelector(".dbx-cnt")!.textContent).toBe("75 calls · showing the newest 3025 presentations · 0 with an AI summary possible");   // task #339: no recordings or transcripts
+    expect(document.querySelector(".dbx-cnt")!.textContent).toBe("75 calls · Showing the newest 3025 presentations · 0 with an AI summary possible");   // task #339: no recordings or transcripts
     fireEvent.click(screen.getByRole("button", { name: /^Has/ }));
     const pop = screen.getByRole("dialog", { name: "Calls that have" });
     expect(pop.textContent).toContain("Presentation: the deck the company filed with NSE.");

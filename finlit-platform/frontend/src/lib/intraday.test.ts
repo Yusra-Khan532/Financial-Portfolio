@@ -43,14 +43,14 @@ describe("status line", () => {
   it("says live, with source and as-of time, while today's session runs", () => {
     const s = status(base);
     expect(s.title).toBe("Live · Fri, 23 Oct");
-    expect(s.asOf).toBe("Dhan (NSE) · 1-minute bars · as of 11:00 IST");
+    expect(s.asOf).toBe("Dhan (NSE) · 1-minute bars · As of 11:00 IST");
     expect(s.note).toBeNull();
   });
   it("labels the last session with its date on a weekend and never claims a holiday", () => {
     const s = status({ ...base, today: "2026-10-24", phase: "closed", asOf: "2026-10-24T11:00:00+05:30" });
     expect(s.title).toBe("Last session · Fri, 23 Oct 2026");
     expect(s.note).toBe("The market is closed.");
-    expect(s.asOf).toContain("as of 11:00 IST, Sat, 24 Oct");
+    expect(s.asOf).toContain("As of 11:00 IST, Sat, 24 Oct");
     expect(status({ ...base, today: "2026-10-26", phase: "open" }).note).toBe("No trade in this stock today so far.");
     expect(status({ ...base, today: "2026-10-26", phase: "pre_open" }).note).toBe("Today's session has not opened yet.");
   });
@@ -62,6 +62,6 @@ describe("status line", () => {
   it("names the span of a multi-day range and its bar size", () => {
     const s = status({ ...base, range: "1M", interval: 60, sessions: ["2026-09-22", "2026-10-23"] });
     expect(s.title).toBe("Tue, 22 Sep to Fri, 23 Oct");
-    expect(s.asOf).toContain("hourly bars");
+    expect(s.asOf).toContain("Hourly bars");
   });
 });

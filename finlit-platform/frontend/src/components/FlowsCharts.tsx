@@ -6,6 +6,7 @@ import { MINUS, dateIN, nf } from "../lib/format";
 import { bandMonths, calBands, calendar, diiGap, grp, inr, level, type Cal, type Pt, type SideKey } from "../lib/flowsMath";
 import type { FlowDay } from "../lib/flows";
 import { ChartZoom, useZoomHeight } from "./ChartZoom";
+import { capFirst } from "../lib/dots";
 
 export function useWidth(min = 300): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = useRef<HTMLDivElement>(null), [w, setW] = useState(900);
@@ -139,7 +140,7 @@ export function MiniBars({ rows, name }: { rows: { d: string; v: number | null }
         <line x1="0" x2={W} y1={mid} y2={mid} className="fl-zero" />
         {rows.map((q, i) => { if (q.v == null) return null; const h = Math.max(1, (Math.abs(q.v) / mx) * (mid - 2)); return <rect key={q.d} x={i * step + step * 0.15} width={step * 0.7} y={q.v >= 0 ? mid - h : mid} height={h} className={q.v >= 0 ? "fl-up" : "fl-dn"} opacity={hover == null || hover === i ? 1 : 0.5} />; })}
       </svg>
-      <span className="fl-mini-t" aria-live="polite">{r ? `${name} · ${dlabel(r.d)}: ${r.v == null ? "no figure" : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v, { sign: true })}` : `${name} · last ${n} sessions`}</span>
+      <span className="fl-mini-t" aria-live="polite">{r ? `${name} · ${capFirst(dlabel(r.d))}: ${r.v == null ? "no figure" : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v, { sign: true })}` : `${name} · Last ${n} sessions`}</span>
     </div>
   );
 }
