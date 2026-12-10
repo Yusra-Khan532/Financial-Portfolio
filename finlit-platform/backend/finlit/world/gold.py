@@ -34,7 +34,8 @@ log = logging.getLogger("finlit.world.gold")
 VERSION = "2026-12-10.1"
 PATH = Path(__file__).with_name("gold_set.txt")
 FIELDS = ("drivers", "entities", "india")
-FIELD_NAME = {"drivers": "Driver tags", "entities": "Entity links", "india": "India relevance"}
+FIELD_NAME = {"drivers": "Driver tags", "entities": "Entity links", "india": "India relevance", "events": "Event types (v2)",
+              "links": "Entity links after v2's linking", "cards": "Impact cards v2"}
 
 # The floors CI holds (tests/test_world_gold.py) and the alert threshold of the nightly check. Set on 10 Dec 2026 a little under the figures
 # measured that day (MEASURED), so a change that loses more than a handful of correct tags or links fails the build. Part 10's own release floor
@@ -43,6 +44,14 @@ FLOORS: Dict[str, Dict[str, float]] = {
     "drivers": {"precision": 0.93, "recall": 0.86},
     "entities": {"precision": 0.93, "recall": 0.95},
     "india": {"precision": 0.96, "recall": 0.87},
+    # Part 15 (task #643, D103): the impact engine v2 on the same 300 stories. Event types against gold_events.txt (rules, then the recorded
+    # classify answers in gold_classify.json through the router's own checks), entity links after v2's linking (the rules' false-link filter and
+    # the router's choice among Part 2's candidates), and the v2 cards: every statement cites its evidence and every card passes the linter
+    # (CI: the 200 recorded cases of tests/fixtures/world/impact_v2; the nightly check: the cards written in the last 30 days). The plan's
+    # release floors (event types 0.85, link precision 0.95) are below these.
+    "events": {"accuracy": 0.95},
+    "links": {"precision": 0.97},
+    "cards": {"cited": 1.0, "lint": 1.0},
 }
 
 # What the floors were set from: tests/test_world_gold.py on 10 Dec 2026 (the offline dictionary built from tests/fixtures/finedge, the same one
@@ -55,6 +64,11 @@ MEASURED: Dict[str, Any] = {
     "drivers": {"tp": 173, "fp": 9, "fn": 22, "precision": 0.951, "recall": 0.887},
     "entities": {"tp": 439, "fp": 22, "fn": 9, "precision": 0.952, "recall": 0.98},
     "india": {"tp": 227, "fp": 4, "fn": 26, "precision": 0.983, "recall": 0.897},
+    # Part 15, measured on 10 Dec 2026 by tests/test_world_impact_v2.py (engine 2026-12-10.1): 215 stories typed by rules (all 215 right; the
+    # rules were written while reading this set, so this is an in-sample figure) and 85 by the recorded router answers (78 right).
+    "events": {"n": 300, "correct": 293, "accuracy": 0.977, "byRules": 215, "byRouter": 85},
+    "links": {"tp": 439, "fp": 3, "fn": 9, "precision": 0.993, "recall": 0.98},
+    "cards": {"cases": 200, "cited": 1.0, "lint": 1.0},
 }
 
 _ID = re.compile(r"^g[0-9]{3,5}$")
@@ -172,7 +186,19 @@ def score(stories: Sequence[Story], dictionary: Any, tagger: Any, rules_version:
 
 
 def below(metrics: Mapping[str, Mapping[str, Any]], floors: Mapping[str, Mapping[str, float]] = FLOORS) -> List[str]:
-    return [f"{f}.{k}" for f, fl in floors.items() for k, v in fl.items() if float(metrics.get(f, {}).get(k, 0.0)) < v]
+    """The floors a score is under. Part 12's three parts are always scored (a missing one counts as 0); a Part 15 part that was not measured
+    (no cards written yet) is left out rather than read as 0."""
+    out = []
+    for f, fl in floors.items():
+        if f not in FIELDS and (f not in metrics or not metrics.get(f)):
+            continue
+        for k, v in fl.items():
+            got = (metrics.get(f) or {}).get(k)
+            if got is None and f not in FIELDS:
+                continue
+            if float(got or 0.0) < v:
+                out.append(f"{f}.{k}")
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ agreement between labellers
@@ -233,6 +259,11 @@ async def check(store: Any, now: Optional[datetime] = None, started_by: str = "j
         async with store.pool.acquire() as conn:
             tagger = await impact.load_tagger(conn)
     res = score(stories, dictionary, tagger, impact.rules_version())
+    try:
+        res["metrics"].update(await v2_metrics(store, stories, dictionary, tagger, now))
+    except Exception:   # Part 15's part is scored separately: a failure there never loses Part 12's run
+        log.warning("world gold: the v2 part could not be scored", exc_info=True)
+    res["below"] = below(res["metrics"])
     secs = round(time.monotonic() - t0, 2)
     async with store.pool.acquire() as conn:
         rid = await conn.fetchval(
@@ -245,7 +276,36 @@ async def check(store: Any, now: Optional[datetime] = None, started_by: str = "j
     m = res["metrics"]
     return {"status": "ok", "run": rid, "stories": res["stories"], "seconds": secs, "below": res["below"],
             "drivers": [m["drivers"]["precision"], m["drivers"]["recall"]], "entities": [m["entities"]["precision"], m["entities"]["recall"]],
-            "india": [m["india"]["precision"], m["india"]["recall"]]}
+            "india": [m["india"]["precision"], m["india"]["recall"]], "events": (m.get("events") or {}).get("accuracy"),
+            "links": (m.get("links") or {}).get("precision")}
+
+
+async def v2_metrics(store: Any, stories: Sequence[Story], dictionary: Any, tagger: Any, now: datetime) -> Dict[str, Any]:
+    """Part 15's parts of the nightly check: event types and links on the gold set (the rules with the live dictionary, the recorded classify
+    answers through the router's checks), and the audit of the v2 cards written in the last 30 days (shown cards whose every statement cites
+    its evidence; shown cards that pass the linter today)."""
+    from . import classify
+    from . import impact_v2 as V2
+    g = await classify.score_gold(stories, dictionary, tagger=tagger)
+    out: Dict[str, Any] = {"events": {**g["events"], "byRules": g["events"]["byRules"]["n"], "byRouter": g["events"]["byRouter"]["n"],
+                                      "rulesAccuracy": g["events"]["byRules"]["accuracy"], "routerAccuracy": g["events"]["byRouter"]["accuracy"]},
+                           "links": {**g["links"], "n": g["stories"], "dropped": g["dropped"]}}
+    async with store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT output FROM impact_cards WHERE created_at >= $1::timestamptz - interval '30 days' "
+                                "AND status IN ('published', 'review', 'approved')", now)
+    if rows:
+        cited = clean = 0
+        for r in rows:
+            o = r["output"]
+            o = orjson.loads(o) if isinstance(o, (str, bytes)) else o
+            ids = {e["id"] for e in o.get("evidence") or ()} | {s["id"] for s in o.get("sectors") or ()} | {c["id"] for c in o.get("companies") or ()}
+            ok = all(s["id"] in (s.get("cites") or ()) for s in o.get("sectors") or ()) and \
+                all(c["id"] in (c.get("cites") or ()) and c.get("rule") in (c.get("cites") or ()) for c in o.get("companies") or ())
+            cited += int(ok and bool(ids))
+            clean += int(V2.lint(o, [s["text"] for s in o.get("sectors") or ()] + [c["text"] for c in o.get("companies") or ()],
+                                 V2.names_from_card(o))["ok"])
+        out["cards"] = {"cases": len(rows), "cited": round(cited / len(rows), 3), "lint": round(clean / len(rows), 3)}
+    return out
 
 
 async def alerts(pool: Any, now: datetime) -> List[Tuple[str, str, str]]:

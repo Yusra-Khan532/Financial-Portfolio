@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 TASKS: Dict[str, str] = {
     "card": "Impact-card prose (Part 15)",
     "classify": "Batched classification of ambiguous stories (Part 15)",
+    "impact_card": "Gated impact cards v2: evidenced sector and company lines (Part 15)",
     "brief": "Pre-open brief and evening wrap prose (Part 11)",
     "extract": "Annual-report exposure extraction (Part 13b)",
     "ask": "Member questions about world stories (Part 20)",
@@ -89,7 +90,10 @@ def priorities(row: Mapping[str, Any]) -> Dict[str, int]:
             p = json.loads(p)
         except ValueError:
             p = {}
-    return {k: int(v) for k, v in dict(p).items() if k in TASKS and isinstance(v, (int, float)) and not isinstance(v, bool)}
+    out = {k: int(v) for k, v in dict(p).items() if k in TASKS and isinstance(v, (int, float)) and not isinstance(v, bool)}
+    if "impact_card" not in out and "card" in out:      # Part 15: a row that writes story cards serves the gated impact cards in the same place
+        out["impact_card"] = out["card"]                # until Console gives it its own (migration 213 writes it into the table too)
+    return out
 
 
 def keys_set(kind: Optional[Kind], env: Mapping[str, str]) -> bool:

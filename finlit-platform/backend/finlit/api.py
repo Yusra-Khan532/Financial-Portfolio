@@ -539,7 +539,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from .world import channels_api as _world_channels
     app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
     from .world import impact_api as _world_impact
-    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India"
+    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India" (+ Part 15's v2 card)
+    from .world import impact_v2_api as _world_impact_v2
+    app.include_router(_world_impact_v2.router)   # /api/world/admin/impact-cards*: Part 15, the v2 cards' review queue, spend and kill switch
     from .world import calendar_api as _world_calendar
     app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
     from .world import exposure_api as _world_exposure

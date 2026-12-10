@@ -1321,6 +1321,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_wc.add_argument("--max-minutes", type=float, default=4.0, help="ask no summary after this long; the stories not reached are asked next run")
     p_wt = sub.add_parser("refresh-world-tag", help="every 10 minutes: the Global Desk's story impact tags; each new or changed story of the last 7 days matched to the world drivers by FinLit's rules, with what matched, into story_drivers (world/impact.py; docs/WORLD.md Part 10)")
     p_wt.add_argument("--max-minutes", type=float, default=2.0, help="start no new batch after this long; the stories not reached go first next run")
+    p_wcls = sub.add_parser("refresh-world-classify", help="every 30 minutes: the Global Desk's impact engine v2; new and changed stories typed by event (rules first, then the AI router's batched classification), linked, gated, and evidenced cards for the gated ones (world/classify.py, world/impact_v2.py; docs/WORLD.md Part 15)")
+    p_wcls.add_argument("--max-minutes", type=float, default=4.0)
+    sub.add_parser("world-classify-record", help="by hand: replace the recorded classify answers of the gold set with a live provider's, through the AI router (world/classify.py record_gold; docs/WORLD.md Part 15)")
     p_wgold = sub.add_parser("refresh-world-gold", help="nightly: the Global Desk's gold set; 300 labelled stories scored with the dictionary and rules the server holds, precision and recall for driver tags, entity links and India relevance into world_gold_runs (world/gold.py; docs/WORLD.md Part 12)")
     p_wgold.add_argument("--max-minutes", type=float, default=2.0, help="kept for the supervisor's command line; one scoring takes seconds")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
@@ -1712,6 +1715,21 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-classify":
+            from .world import classify as world_classify
+            from .mf import record_run
+            try:
+                result = await world_classify.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: the AI router missing or refusing never fails the run (the rules carry on)
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "waiting", "partial") else 1
+        if args.cmd == "world-classify-record":
+            from .world import classify as world_classify
+            result = await world_classify.record_gold(store)
+            print(result)
+            return 0 if result["status"] in ("ok", "waiting") else 1
         if args.cmd == "refresh-world-gold":
             from .world import gold as world_gold
             from .mf import record_run

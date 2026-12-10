@@ -159,6 +159,8 @@ WORLD_LANES: Tuple[Lane, ...] = (
          "the last item placed in a story or checked by the clusterer (news_items)", "Story clusters", "every hour", fact="world_stories_placed"),
     Lane("world_tags", "Global Desk: story impact tags", ("world-tag",), 1.0, 3.0,
          "the last run of the story tagger (world_meta)", "Driver tags", "every hour", fact="world_tags_run"),
+    Lane("world_events", "Global Desk: impact engine v2 (event types, gate, cards)", ("world-classify",), 1.0, 3.0,
+         "the last run of the impact engine v2 (world_meta)", "Event types", "every hour", fact="world_classify_run"),
     Lane("world_gauges", "Global Desk: FinLit gauges", ("world-gauges",), 3.0, 6.0,
          "the last run of the gauges job (macro_meta world.gauges)", "FinLit gauges", "every 3 hours",
          ids=("yahoo-chart", "imf-portwatch", "drewry-wci", "worldbank-pinksheet", "ecb-policy-rates", "boe-bank-rate", "boj-api"), fact="world_gauges_ran"),
@@ -536,6 +538,8 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["world_stories_placed"] = await _one(conn, "SELECT max(clustered_at) FROM news_items WHERE clustered_at IS NOT NULL")
         # Global Desk Part 10: the last run of the story tagger (world/impact.py, job world-tag), kept in world_meta
         f["world_tags_run"] = await _one(conn, "SELECT updated_at FROM world_meta WHERE key = 'world_tag_run'")
+        # Part 15: the last run of the impact engine v2 (world/classify.py, job world-classify)
+        f["world_classify_run"] = await _one(conn, "SELECT updated_at FROM world_meta WHERE key = 'world_classify_run'")
         # Part 12: the markets lane (Part 1's world-markets job): the newest series fetched with figures, and the series not read (the reason);
         # the gauges lane (Part 26): the gauges job's last run
         f.update(_markets_facts(await _one(conn, "SELECT body FROM macro_meta WHERE key = 'glob.sources'"),
