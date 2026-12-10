@@ -621,7 +621,7 @@ function RatioPage({ kind }: { kind: Kind }) {
   return (
     <div className="rrc-page">
       <PageHeader wrap plan="free" title={c.heading} art="calculator" learn={false}
-        description={kind === "sharpe" ? "Measure how much return an investment generates above the risk-free rate for each unit of volatility."
+        description={kind === "sharpe" ? "Measure the return above the risk-free rate for each unit of volatility."
           : "Measure how much return an investment generates for each unit of downside risk."}>
         <RelatedNav kind={kind} query={query} />
       </PageHeader>

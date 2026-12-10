@@ -18,6 +18,7 @@ import "../styles/world-drivers.css";
 import { afterDot, capFirst } from "../lib/dots";
 
 export const DRIVERS_LINE = "How world and India drivers reach Indian sectors: the channel each works through, the direction it tends to push and why.";
+export const DRIVERS_HEAD = "How world and India drivers reach Indian sectors: channel, direction and why.";   // task #631: the header's line, two lines on a phone; the full sentence above stays the page's search description
 const DEFAULT = "crude-oil";
 const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso.length === 10 ? iso + "T00:00:00" : iso));
 const short = (iso: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(iso.length === 10 ? iso + "T00:00:00" : iso));
@@ -230,7 +231,7 @@ export function WorldDriversPage() {
 
   return (
     <div className="wrap wdl">
-      <PageHeader plan="free" title="Driver library" eyebrow="Global Desk" description={DRIVERS_LINE} links={["/world/sources", "/sectors", "/markets"]} learn={false} />
+      <PageHeader plan="free" title="Driver library" eyebrow="Global Desk" description={DRIVERS_HEAD} links={["/world/sources", "/sectors", "/markets"]} learn={false} />
       {status.data?.adminOnly && <p className="wdl-admin" role="note">Administrators only: members see this page once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
       {status.isLoading || (open && list.isLoading) ? <div className="skeleton" style={{ height: 360 }} />
         : closed ? (

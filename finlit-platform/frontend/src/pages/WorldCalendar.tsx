@@ -22,6 +22,7 @@ import "../styles/world-calendar.css";
 import { afterDot, capFirst } from "../lib/dots";
 
 export const CALENDAR_LINE = "What is released or decided in India and the world this fortnight, in IST, with the figure, what was expected, and how it can reach India.";
+export const CALENDAR_HEAD = "This fortnight's releases and decisions, India and world, in IST, with figures.";   // task #631: the header's line, two lines on a phone; the full sentence above stays the page's search description
 const dayLong = (iso: string) => dateFormat({ weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z")).replace(",", "");
 const dayShort = (iso: string) => dateFormat({ weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z")).replace(",", "");
 const dayOnly = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
@@ -235,7 +236,7 @@ export function WorldCalendarPage() {
 
   return (
     <div className="wrap wdc">
-      <PageHeader plan="free" title="Economic calendar" eyebrow="Global Desk" description={CALENDAR_LINE} links={["/world/sources", "/markets", "/macro"]} learn={false} />
+      <PageHeader plan="free" title="Economic calendar" eyebrow="Global Desk" description={CALENDAR_HEAD} links={["/world/sources", "/markets", "/macro"]} learn={false} />
       {status.data?.adminOnly && <p className="wdc-admin" role="note">Administrators only: members see this page once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
       {status.isLoading || (open && q.isLoading) ? <div className="skeleton wdc-skel" />
         : closed ? (
