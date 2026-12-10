@@ -71,6 +71,10 @@ class TimeRule:
     ok: Callable[[datetime], bool]
     next_start: Callable[[datetime], datetime]
     text: str
+    # 10 Dec 2026: the CONTINUATION of a resumable run that started in these hours today and was cut by its time cap or a restart (status timeout or
+    # killed) may still start until this IST time the same day (due.continues_after_hours). New runs, retries after a failure, freshness forces and
+    # breached SLAs still wait for the hours. None: continuations wait too.
+    continue_until: Optional[tuple[int, int]] = None
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -116,9 +120,14 @@ def _sector_hours_next(t: datetime) -> datetime:
     return min(morning, _weekend_nights_next(t))
 
 
+# 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): a run takes 77 to 95 minutes, so one that started after about 06:00 reached its 90-minute cap
+# after 07:30 and its continuation could not start: on 8 and 10 Dec the board stayed on the older session all day. The run that started in its hours may
+# now continue until the 15:30 close (SECTOR_CONTINUE_UNTIL); a new build still starts only from 03:30 to 07:30 (or on the weekend nights).
+SECTOR_CONTINUE_UNTIL = (15, 30)
 SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
-                        "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens; "
-                        "also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)")
+                        "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens "
+                        "(a run that reached its time limit continues until 15:30); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
+                        continue_until=SECTOR_CONTINUE_UNTIL)
 
 
 # Task #560 (6 Dec 2026): the filing history's downloads start only off-peak: every night from 21:30 IST (after the evening's results) to 08:30 (before
