@@ -70,8 +70,10 @@ export function scoreLine(p: Part, s: Score): string {
   return `${s.tp} right, ${s.fp} extra, ${s.fn} missed ${unit}`;
 }
 
-/** Who wrote the first labels of a part, "claude-592: 188 · claude-637: 112", largest first. */
-export const labellerLine = (m: Record<string, number>) => Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${v}`).join(" · ");
+/** A first labeller as readers see it: "auto-592" (machine-written while building task #592) reads "task #592"; any other name as stored. */
+export const labellerName = (k: string | undefined) => { const m = /^auto-(\d+)$/.exec(k ?? ""); return m ? `task #${m[1]}` : (k ?? ""); };
+/** Who wrote the first labels of a part, "task #592: 188 · task #637: 112", largest first. */
+export const labellerLine = (m: Record<string, number>) => Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${labellerName(k)}: ${v}`).join(" · ");
 
 /** The score shown: the last live run when there is one, else the figures measured in CI; with its time, N and versions. */
 export function shownScore(g: GoldSummary): { scores: Scores; when: string; n: number; rules: string; source: "live" | "ci" } {
