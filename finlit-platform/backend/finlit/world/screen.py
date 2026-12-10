@@ -22,7 +22,7 @@ tests run finlit.wording.problems over each one.
 
 The job, `world-screen` (refresh-world-screen --max-minutes 2, every 5 minutes; jobs/registry.py): reads what is due (world/screen_feeds.py: NSE IX
 and Coinbase every run, Yahoo Finance every 10 minutes in three calls, the NSE IX bhavcopy when a settlement is missing, Cboe and CCIL every 6 hours,
-the World Bank weekly), writes the latest prices to world_quotes_live and the finished sessions to world_quotes_daily (migration 194), and clears
+the World Bank weekly), writes the latest prices to world_quotes_live and the finished sessions to world_quotes_daily (migration 199), and clears
 the cached answer. Read by GET /api/world/markets (world/screen_api.py). Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations

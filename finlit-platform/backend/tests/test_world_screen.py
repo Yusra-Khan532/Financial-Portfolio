@@ -1,5 +1,5 @@
 """Global Desk Part 7 (docs/WORLD.md, task #588): the world markets screen (world/screen.py, world/screen_feeds.py, world/screen_api.py, table
-world_quotes_live, migration 194).
+world_quotes_live, migration 199).
 
 The readers on answers recorded on 7 Dec 2026 (Yahoo Finance's spark list, NSE IX's market watch, status, daily reports and futures bhavcopy, Cboe's
 VIX history, CCIL's yields page, Coinbase's 24-hour stats, the World Bank's API); each tile choosing its source, or a dash with the reason; the
