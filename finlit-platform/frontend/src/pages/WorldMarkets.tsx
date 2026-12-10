@@ -132,9 +132,9 @@ function Gift({ g, drivers }: { g: GiftBlock; drivers: boolean }) {
             {g.proxy.gauge && <GaugeTile g={g.proxy.gauge} compact level={4} />}
             <table className="wmk-t">
               <caption className="wmk-sr">The India funds and ADRs in New York, their last price and move</caption>
-              <thead><tr><th scope="col">In New York</th><th scope="col">Last</th><th scope="col">Move</th></tr></thead>
+              <thead><tr><th scope="col" className="fp-l">In New York</th><th scope="col">Last</th><th scope="col">Move</th></tr></thead>
               <tbody>{g.proxy.rows.map((r) => (
-                <tr key={r.key}><th scope="row">{r.label}</th><td className="num">{tileValue(r)}</td>
+                <tr key={r.key}><th scope="row" className="fp-l">{r.label}</th><td className="num">{tileValue(r)}</td>
                   <td className={`num wmk-${moveTone(r.d1)}`}>{r.value == null ? <span title={r.why ?? undefined}>—</span> : moveText(r.d1, r.unit)}</td></tr>))}</tbody>
             </table>
           </div>
@@ -153,9 +153,9 @@ function Adrs({ a }: { a: AdrBlock }) {
           <div className="wmk-scroll">
             <table className="wmk-t">
               <caption className="wmk-sr">Indian ADRs in New York against their NSE close, in rupees</caption>
-              <thead><tr><th scope="col">Company</th><th scope="col">ADR (US$)</th><th scope="col">Shares per ADR</th><th scope="col">In rupees a share</th><th scope="col">NSE close</th><th scope="col">Premium</th></tr></thead>
+              <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">ADR (US$)</th><th scope="col">Shares per ADR</th><th scope="col">In rupees a share</th><th scope="col">NSE close</th><th scope="col">Premium</th></tr></thead>
               <tbody>{a.rows.map((r) => (
-                <tr key={r.nse}><th scope="row">{r.label || r.nse} <small>({r.adr})</small></th><td className="num">{r.adrClose == null ? "—" : "$" + nf(r.adrClose, 2)}</td>
+                <tr key={r.nse}><th scope="row" className="fp-l">{r.label || r.nse} <small>({r.adr})</small></th><td className="num">{r.adrClose == null ? "—" : "$" + nf(r.adrClose, 2)}</td>
                   <td className="num">{r.ratio}</td><td className="num">{r.rupees == null ? "—" : "₹" + nf(r.rupees, 2)}</td>
                   <td className="num">{r.nseClose == null ? "—" : "₹" + nf(r.nseClose, 2)}</td>
                   <td className={`num wmk-${moveTone(r.premium)}`}>{moveText(r.premium, "pts")}</td></tr>))}</tbody>
@@ -186,11 +186,11 @@ function Em({ em }: { em: EmBlock }) {
       <div className="wmk-scroll">
         <table className="wmk-t wmk-em">
           <caption className="wmk-sr">India beside sixteen emerging economies</caption>
-          <thead><tr><th scope="col">Economy</th><th scope="col">Main index</th><th scope="col">1 day</th>
+          <thead><tr><th scope="col" className="fp-l">Economy</th><th scope="col">Main index</th><th scope="col">1 day</th>
             {EM_COLS.map((c) => <th key={c} scope="col">{em.indicators[c]?.label ?? c}</th>)}</tr></thead>
           <tbody>{em.rows.map((r) => (
             <tr key={r.iso3} className={r.iso3 === "IND" ? "wmk-em-in" : undefined}>
-              <th scope="row">{r.name}</th>
+              <th scope="row" className="fp-l">{r.name}</th>
               <td><span className="num">{r.index ? tileValue(r.index) : "—"}</span> <small>{r.indexName}</small>
                 {!r.index && r.indexWhy && <small className="wmk-em-why"> {r.indexWhy}</small>}
                 {r.index && r.index.value == null && r.index.why && <small className="wmk-em-why"> {r.index.why}</small>}</td>

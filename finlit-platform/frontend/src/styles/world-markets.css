@@ -66,13 +66,11 @@
 /* tables: the ADRs, the proxies, the emerging markets; each scrolls inside its own box */
 .wmk-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 .wmk-t { width: 100%; border-collapse: collapse; font-size: var(--fs-13); line-height: var(--lh-13); }
-.wmk-t th, .wmk-t td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+.wmk-t th, .wmk-t td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }   /* centred like every table on the site; the name column is fp-l */
 .wmk-t thead th { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); white-space: nowrap; }
-.wmk-t th:first-child, .wmk-t td:first-child { text-align: left; }
 .wmk-t tbody th { font-weight: 600; color: var(--text); }
 .wmk-t small { font-size: var(--fs-12); color: var(--muted); font-weight: 400; }
 .wmk-em { min-width: 760px; }
-.wmk-em td:nth-child(2) { text-align: left; }
 .wmk-em-in th, .wmk-em-in td { background: color-mix(in srgb, var(--gold) 8%, transparent); }
 .wmk-em-why { display: block; }
 .wmk-gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }

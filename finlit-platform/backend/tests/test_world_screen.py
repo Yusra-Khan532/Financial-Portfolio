@@ -19,6 +19,7 @@ from finlit.jobs.registry import LIMIT_POLICY, build_jobs
 from finlit.world import channel_data, register, screen, screen_api, series, topics
 from finlit.world import gauges as G
 from finlit.world import screen_feeds as F
+from finlit.world.adapters import http as adapters_http
 from finlit.world.adapters.http import Http
 from finlit.world.register_data import SOURCES
 from test_auth import anon, app  # noqa: F401  (fixtures)
@@ -297,7 +298,7 @@ async def test_the_job_stores_live_prices_and_finished_sessions_with_finlits_use
     async with store.pool.acquire() as conn:
         await _clean(conn)
     calls: list = []
-    async with httpx.AsyncClient(transport=_network(calls), headers={"User-Agent": series.UA}) as c:
+    async with httpx.AsyncClient(transport=_network(calls)) as c:    # no User-Agent on the client: the job names FinLit itself
         out = await screen.refresh(store, client=c, now=NOW, gap_s=0)
     assert set(out["asked"]) == {"yahoo", "nseix", "bhavcopy", "cboe", "ccil", "coinbase", "worldbank"}
     assert out["status"] == "partial"                    # Yahoo gave 5 of 64 symbols and the 3 Dec bhavcopy was not there: both say so
@@ -306,7 +307,7 @@ async def test_the_job_stores_live_prices_and_finished_sessions_with_finlits_use
         if host == "www.nseix.com":
             assert ua == series.UA_PLAIN, path                 # NSE IX's firewall drops an address in the User-Agent
         else:
-            assert ua == series.UA, host
+            assert ua == adapters_http.UA, host               # the adapters' FinLit product/version User-Agent, on every other request
     async with store.pool.acquire() as conn:
         live = {(r["symbol"], r["source"]): r for r in await conn.fetch("SELECT * FROM world_quotes_live")}
         daily = {(r["symbol"], r["source"], r["date"]): (r["close"], r["class"]) for r in await conn.fetch(

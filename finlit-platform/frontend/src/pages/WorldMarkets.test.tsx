@@ -178,7 +178,8 @@ describe("World markets page (task #588)", () => {
 describe("world markets wording (lib/worldMarkets.ts)", () => {
   it("writes each figure, move and time in its own terms", () => {
     expect(tileValue({ value: 93.05, unit: "US$/bbl" })).toBe("$93.05");
-    expect(tileValue({ value: 1.0832, unit: "US$" })).toBe("$1.0832");
+    expect(tileValue({ value: 1.0832, unit: "US$", class: "currency" })).toBe("$1.0832");
+    expect(tileValue({ value: 2.2, unit: "US$", class: "ADR" })).toBe("$2.20");          // a share under $10 is a price, two decimals
     expect(tileValue({ value: 92.635, unit: "₹" })).toBe("₹92.64");
     expect(tileValue({ value: 160.726, unit: "¥" })).toBe("¥160.73");
     expect(tileValue({ value: 4.86, unit: "%" })).toBe("4.86%");

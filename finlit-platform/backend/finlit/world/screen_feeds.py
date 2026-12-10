@@ -1,6 +1,6 @@
 """The readers of the world markets screen (Global Desk Part 7, docs/WORLD.md, task #588): parsed here, fetched by the world-screen job
 (world/screen.py) through the adapters' paced client (world/adapters/http.py: one request at a time per host, at least a second apart, FinLit's
-own product/version User-Agent, world/series.UA), and kept in the world data store under the register id of the source that gave them.
+own product/version User-Agent, adapters/http.UA; NSE IX gets series.UA_PLAIN), and kept in the world data store under the register id of the source that gave them.
 
   * Yahoo Finance's chart data (yahoo-chart), many symbols an answer (its spark list, 20 symbols at most a call): world indices, US index futures,
     US and India funds, the Indian ADRs, currencies, commodity futures, bitcoin and ether, the US VIX. Each symbol gives its latest price with its

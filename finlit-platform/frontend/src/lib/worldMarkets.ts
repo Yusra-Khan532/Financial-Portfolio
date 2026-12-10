@@ -41,11 +41,12 @@ export const useWorldMarkets = () => useQuery<WorldMarkets, ApiError>({
   queryKey: ["world", "markets"], queryFn: () => apiGet<WorldMarkets>("/api/world/markets"), staleTime: 60_000, refetchInterval: 5 * 60_000,
 });
 
-/** The figure in its unit: 7,297.07 (an index), $93.05 (a price in dollars), $1.0832 (a dollar rate), ₹92.64, ¥160.73, 4.86% (a yield). */
-export function tileValue(t: Pick<MarketTile, "value" | "unit">): string {
+/** The figure in its unit: 7,297.07 (an index), $93.05 (a price in dollars), $2.20 (a share or fund under $10), $1.0832 (a dollar rate: a
+    currency under 10 keeps four decimals), ₹92.64, ¥160.73, 4.86% (a yield). */
+export function tileValue(t: Pick<MarketTile, "value" | "unit"> & { class?: string }): string {
   const v = t.value;
   if (v == null || !Number.isFinite(v)) return "—";
-  const small = Math.abs(v) < 10;
+  const small = Math.abs(v) < 10 && t.class === "currency";
   const sign = v < 0 ? MINUS : "";
   if (t.unit === "%") return `${sign}${nf(v, 2)}%`;
   if (t.unit === "pts" || t.unit === "index") return sign + nf(v, 2);
