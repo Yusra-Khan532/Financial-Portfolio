@@ -11,6 +11,8 @@
 .eq .eqc-open, .eq .eqc-here { margin-left: auto; font: 600 var(--fs-12)/1.2 var(--sans); letter-spacing: 0; text-transform: none; font-style: normal; white-space: nowrap; }
 .eq .eqc-open { padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .eq .eqc-here { padding: 3px 8px; border-radius: var(--ui-r-pill); background: var(--vc, var(--text)); color: var(--s1); }
+/* task #631 PO3: in dark the pill's dark surface-colour text on the view colour read 2.6:1; as the fund and ETF cards (mf389.css), a softer pill with the page's text: 6.5:1 or more */
+:root[data-theme="dark"] .eq .eqc-here { background: color-mix(in srgb, var(--vc, var(--s3)) 70%, var(--s1)); color: var(--text); }
 .eq .eqc-v { border-top: 3px solid var(--vc); }
 .eq .eqc-v.on { background: color-mix(in srgb, var(--vc) 7%, var(--s1)); border-color: color-mix(in srgb, var(--vc) 45%, var(--border)); border-top-color: var(--vc); }
 /* task #388 reopened (developer file 38, E4): a card that opens its view looks and acts like a link: pointer, a hover edge in its colour, a focus ring */
