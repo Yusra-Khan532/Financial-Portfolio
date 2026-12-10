@@ -127,3 +127,8 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
   .fl-vm-b{flex-direction:column;align-items:stretch;padding:14px 16px 18px}
   .fl-vm-go{justify-content:center}
 }
+
+/* Task #597 (Chinmay, 7 Dec 2026: "remove these arrows from the landing page"): on the landing page only, the six marked header menus (My
+   portfolio, Research, Markets, Results & news, MF & ETF, Plans) show their names without the drop-down arrow; More keeps its arrow (not marked).
+   The menus still open on hover, click and the keyboard. The :has() guard keeps it off every other page after the app moves on (this sheet stays loaded). */
+:root:has(main .hh>.hh-top) .flh .flh-mb:is([data-menu=mine],[data-menu=research],[data-menu=markets],[data-menu=news],[data-menu=funds],[data-menu=plans]) .flh-chev{display:none}
