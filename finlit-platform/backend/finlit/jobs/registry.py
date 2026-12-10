@@ -427,9 +427,15 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             prerequisites=("eod-candles", "candles"), probe="lab-scanner", min_gap_min=60, day_rule=_weekdays,
             windows=(W("AFTER_CLOSE", 0, (19, 40)), W("MORNING", 0)), sla=Sla("session", 14), catchup=False,
             what="Trading Lab Setup scanner: the NSE stocks whose latest daily bar matches each of the 23 fixed rules, with each rule's past results on the stock (stored candles only; docs/TRADING-LAB.md)"),
-        # every morning on the previous session's close, at the lowest bulk priority (5 Dec 2026; docs/JOBS.md "The sector job"): it reads FinLit's own price
-        # store (finlit/sector_feed.py), so it no longer waits for NSE's archive; every daily job of the night goes first (SECTOR_HOURS). Weekend nights as before
-        Job("sectors", ("refresh-sectors",), cls="bulk", priority=95, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
+        # every morning on the previous session's close (5 Dec 2026; docs/JOBS.md "The sector job"): it reads FinLit's own price store (finlit/sector_feed.py),
+        # so it no longer waits for NSE's archive; every daily job of the night goes first (SECTOR_HOURS). Weekend nights as before.
+        # Priority 13 (owner, 8 Dec 2026: "it should be updated daily"): in its morning hours it is the one long job with a hard deadline (last start 07:30, done
+        # before the 09:15 open), so it goes right after the session chain it reads (candles, technicals, price-sections, lab-scanner: 9 to 12) and before
+        # every job that can still start later in the day (ingest, score, prism, the fund jobs: 26 to 30 hours; the back-fills: a week or more). At 95 (the
+        # lowest) it waited behind them all: on the first weekday morning, 8 Dec, a deploy hold had pushed the night's jobs back, nine long jobs were queued
+        # ahead of it at 05:00 and its 07:30 last start would have passed, leaving the board on Friday's close all day. Weekday nights are untouched (it may
+        # start only from 03:30) and on weekend nights it has the lane first anyway (first_in).
+        Job("sectors", ("refresh-sectors",), cls="bulk", priority=13, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
             windows=(W("NIGHT", 0), W("MORNING", 0)), time_rule=SECTOR_HOURS, first_in=WEEKEND_NIGHTS, sla=Sla("session", 16), owns=("sectors",), catchup=False,
             probe="sectors-view", min_gap_min=60,   # task #192: a live set without the Sectors view gets it added (minutes, same files), in these hours only
             gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the daily build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026; daily since 5 Dec 2026; SECTORS_JOB=off still switches it off
