@@ -87,6 +87,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         rel = await asyncio.to_thread(sd.live_release)
         return bool(rel) and not await asyncio.to_thread(lambda: (rel / sd.LEVELS_DIR / "sectors" / "_board.json").is_file())
 
+    async def breadth() -> Optional[bool]:
+        from .. import breadth as br   # Phase 2 pack 01: the live sector board holds a session the market-breadth tables do not
+        return await br.has_work(store)
+
     async def finedge_capture() -> Optional[bool]:
         from .. import finedge_capture as fc   # a FinEdge request is waiting, or the weekly plan refresh or 1% re-check is due
         return await fc.has_work(store)
@@ -125,4 +129,4 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..config import get_settings
         return await articles.has_work(store, getattr(get_settings(), "anthropic_api_key", ""))
 
-    return {"doc-articles": doc_articles, "world-calendar": world_calendar, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
+    return {"breadth": breadth, "doc-articles": doc_articles, "world-calendar": world_calendar, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
