@@ -20,7 +20,7 @@ async def fapp(app):  # noqa: F811
         await conn.execute("DROP TABLE IF EXISTS ai_feedback CASCADE")
         await conn.execute((MIGRATIONS / "137_ai_feedback.sql").read_text())
         await conn.execute((MIGRATIONS / "164_ask_engine.sql").read_text())     # the engine that wrote an Ask answer (ask/engine.py)
-        await conn.execute((MIGRATIONS / "198_ai_feedback_reason.sql").read_text())   # task #628: what was wrong, after a thumbs down
+        await conn.execute((MIGRATIONS / "202_ai_feedback_reason.sql").read_text())   # task #628: what was wrong, after a thumbs down
     return app
 
 

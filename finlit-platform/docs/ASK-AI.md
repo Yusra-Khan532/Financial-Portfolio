@@ -878,5 +878,5 @@ screens a whole index, through one public route that reads what FinLit already s
 - **A refusal** is a sentence, without "Go deeper", followed by the company's key figures from FinLit's data (the listed valuation and
   returns answers; no written answer used).
 - **Feedback**: Copy shows "Copied ✓"; a thumbs down on a FinLit AI answer asks Wrong data, Outdated, Didn't answer or Formatting, kept in
-  `ai_feedback.reason` (migration 198) and shown in the administrators' list.
+  `ai_feedback.reason` (migration 202) and shown in the administrators' list.
 - Tests: `frontend/src/components/AskUi628.test.tsx`, `aiFeedback628.test.tsx`, `backend/tests/test_ask_628.py`, `test_ai_feedback_366.py`.
