@@ -91,9 +91,9 @@ export type V2Part = "events" | "links" | "cards";
 export const V2_PARTS: V2Part[] = ["events", "links", "cards"];
 export const V2_NAME: Record<V2Part, string> = { events: "Event types", links: "Entity links after v2", cards: "Impact cards" };
 export const V2_LINE: Record<V2Part, string> = {
-  events: "the kind of event each story reports (a rate decision, a tariff, a regulator's action), by FinLit's rules first and the AI router for the rest",
-  links: "the names a headline is linked to after v2's checks (only names FinLit's dictionary offered are kept), counted per link",
-  cards: "the impact cards written in the last 30 days, or the recorded test cards: the share whose every statement cites its evidence, and the share that passes the wording linter",
+  events: "The kind of event each story reports (a rate decision, a tariff, a regulator's action), typed by FinLit's rules first and by the AI router for the rest; the rules were written while reading this set, so their share is an in-sample figure",
+  links: "The names a headline is linked to after v2's checks (only names FinLit's dictionary offered are kept), counted per link",
+  cards: "The impact cards written in the last 30 days, or the recorded test cards: the share whose every statement cites its evidence, and the share that passes the wording linter",
 };
 
 /** The v2 scores shown (the last live run's, else the figures measured in FinLit's build checks), or null when the server sent none. */
@@ -120,5 +120,6 @@ export function v2Floor(p: V2Part, f?: Record<string, number>): string {
   if (!f) return "";
   if (p === "events") return `The build fails under ${share(f.accuracy)} of event types right.`;
   if (p === "links") return `The build fails under ${share(f.precision)} precision.`;
+  if ((f.cited ?? 0) >= 1 && (f.lint ?? 0) >= 1) return "The build fails if a single card has a statement without its evidence or fails the linter.";
   return `The build fails under ${share(f.cited)} citing or ${share(f.lint)} passing.`;
 }

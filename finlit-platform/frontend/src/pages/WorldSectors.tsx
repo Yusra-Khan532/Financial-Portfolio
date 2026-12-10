@@ -19,6 +19,7 @@ import {
   useSectorHeat, type AnalogRow, type HeatColumn, type HeatRow, type HeatWindow, type LinkedCell, type SectorHeat, type Trigger,
 } from "../lib/worldSectors";
 import "../styles/world-sectors.css";
+import { withFixed } from "../lib/pageDisclaimer";
 
 const LINKS = ["/sectors", "/sectors/rotation"];
 /** The page header's one line (the founder's rule for the Global Desk pages: never cut by the header's two-line clamp at 390 px). The longer
@@ -109,7 +110,7 @@ function Heat({ v, win, view, set }: { v: SectorHeat; win: HeatWindow; view: "ma
       {cols.length > 0 && <Drivers v={v} />}
       <details className="wsh-method"><summary>How the map is made</summary><ul>{v.method.map((m) => <li key={m}>{m}</li>)}</ul>
         <p>{v.breadthLine}</p>{v.factorSnapshot && <p>Factor statistics as of {day(v.factorSnapshot.asOf)}.</p>}</details>
-      <p className="wsh-disc">{v.disclaimer}</p>
+      <p className="wsh-disc">{withFixed(v.disclaimer)}</p>
     </section>
   );
 }
@@ -348,7 +349,7 @@ function Explorer({ on, params, set }: { on: boolean; params: URLSearchParams; s
         <p className="wsh-note">{CHOKEPOINT_NOTE}</p>
         <details className="wsh-method"><summary>How the analogs are worked out</summary><ul>{v.method.map((m) => <li key={m}>{m}</li>)}</ul>
           <p>Snapshot {v.snapshot.snapshotId} as of {day(v.snapshot.asOf)}.</p></details>
-        <p className="wsh-disc">{v.disclaimer}</p>
+        <p className="wsh-disc">{withFixed(v.disclaimer)}</p>
       </>)}
       <EventStudies on={on} params={params} set={set} />
     </section>
@@ -435,7 +436,7 @@ function EventStudies({ on, params, set }: { on: boolean; params: URLSearchParam
                 <td>{r.placeboP == null ? <Blank note="Not run" why="Too few sessions lie away from the events to draw placebo dates from, so no placebo share is given." /> : r.placeboP.toFixed(2)}</td><td className="fp-l">{day(r.sampleStart)} – {day(r.sampleEnd)}</td></tr>)}
               {!v.rows.some((r) => r.window === w) && <tr><td colSpan={8} className="fp-l">No figures for this event kind in the newest snapshot.</td></tr>}</tbody>
           </table></div>)}
-        {v?.snapshot && <p className="wsh-disc">{v.disclaimer}</p>}
+        {v?.snapshot && <p className="wsh-disc">{withFixed(v.disclaimer)}</p>}
       </>)}
     </section>
   );

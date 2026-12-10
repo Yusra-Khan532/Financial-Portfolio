@@ -187,7 +187,7 @@ def ts_strings(path: Path) -> List[Tuple[int, str]]:
 def frontend_files() -> List[Path]:
     files = sorted(FRONTEND.glob("pages/World*.tsx")) + sorted((FRONTEND / "components" / "world").glob("*.tsx")) + \
         sorted(FRONTEND.glob("lib/world*.ts")) + sorted(FRONTEND.glob("components/admin/World*.tsx")) + \
-        sorted(FRONTEND.glob("components/admin/ImpactReviewAdmin.tsx"))
+        sorted(FRONTEND.glob("components/admin/ImpactReviewAdmin.tsx")) + sorted(FRONTEND.glob("components/dashboard/World*.tsx"))
     return [p for p in files if ".test." not in p.name]
 
 

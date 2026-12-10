@@ -290,10 +290,12 @@ function Releases({ h }: { h: Health }) {
         {flags.map((f) => (
           <li key={f.name} className="wq-rel-row" data-flag={f.name}>
             <div className="wq-rel-text">
-              <b>{f.label}</b> <code className="wq-detail">{f.name}</code>
+              <div className="wq-rel-name"><b>{f.label}</b> <code>{f.name}</code></div>
               <p>{f.releases}</p>
-              <span className={`wd-pill wd-pill-s ${f.enabled ? "wd-t-ok" : "wd-t-warn"}`}><i aria-hidden="true" />{f.enabled ? "On for everyone" : "Off: administrators only"}</span>
-              {f.updatedAt && <span className="wq-asof"> · changed {fmtDateTime(f.updatedAt)}</span>}
+              <div className="wq-rel-state">
+                <span className={`wd-pill wd-pill-s ${f.enabled ? "wd-t-ok" : "wd-t-warn"}`}><i aria-hidden="true" />{f.enabled ? "On for everyone" : "Off: administrators only"}</span>
+                {f.updatedAt && <span className="wq-asof">Last set {fmtDateTime(f.updatedAt)}</span>}
+              </div>
             </div>
             <button type="button" className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending || !f.known}
               aria-label={`${f.enabled ? "Switch off" : "Switch on"}: ${f.label}`} onClick={() => set.mutate({ name: f.name, enabled: !f.enabled })}>

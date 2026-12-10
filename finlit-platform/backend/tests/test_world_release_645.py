@@ -172,9 +172,31 @@ async def _card(conn, story, status, age_days, n, version=1):
         story, version, f"{n:016x}", status != "lint_failed", status, rev[0], rev[1], "too wide" if status == "rejected" else "", age_days)
 
 
+async def _forget_t645(pool):
+    """This test's own stories and cards, removed so no other test sees them (a young card cannot be deleted while the audit trigger is on, so
+    the test switches it off for that one statement, inside a transaction)."""
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await conn.execute("ALTER TABLE impact_cards DISABLE TRIGGER impact_cards_audit")
+            await conn.execute("DELETE FROM impact_cards WHERE engine_version = 'e645'")
+            await conn.execute("ALTER TABLE impact_cards ENABLE TRIGGER impact_cards_audit")
+        await conn.execute("DELETE FROM ai_cards WHERE story_id IN (SELECT 'story:' || id FROM news_stories WHERE title = 't645') "
+                           "OR story_id LIKE 'company:T645-%' OR story_id = 'wire:987654645'")
+        await conn.execute("DELETE FROM news_stories WHERE title = 't645'")
+        await conn.execute("DELETE FROM world_classify_runs WHERE engine LIKE 'e645-%'")
+        await conn.execute("DELETE FROM ai_canary_runs WHERE provider_id = 'p645'")
+
+
 @pytest.mark.asyncio
 async def test_retention_keeps_what_is_still_needed_and_removes_the_rest(store):  # noqa: F811
-    pool = store.pool
+    await _forget_t645(store.pool)
+    try:
+        await _retention_case(store.pool)
+    finally:
+        await _forget_t645(store.pool)
+
+
+async def _retention_case(pool):
     async with pool.acquire() as conn:
         s1 = await _story(conn, version=2)
         s2 = await _story(conn)
@@ -215,35 +237,31 @@ async def test_retention_keeps_what_is_still_needed_and_removes_the_rest(store):
         assert left == {cls[2]}
         assert {r["id"] for r in await conn.fetch("SELECT id FROM ai_canary_runs WHERE provider_id = 'p645'")} == {can[1]}   # the provider's newest
         has_briefs = await conn.fetchval("SELECT to_regclass('world_briefs')") is not None
-    if not has_briefs:
-        assert "world_briefs" in out["skipped"] and "world_briefs" not in out["deleted"]
+    assert has_briefs and "world_briefs" in out["deleted"]          # Part 11's table is in (migration 211)
     last = await R.last(pool)
     assert last and last["at"] == out["at"] and last["deleted"] == out["deleted"]
 
 
 @pytest.mark.asyncio
 async def test_world_briefs_keep_the_newest_edition_of_each_kind(store):  # noqa: F811
-    """Part 11's table (migration 211 on its branch): created here with its columns when it is not in yet, and removed again after."""
+    """Part 11's table (migration 211): editions older than 400 days go, the newest morning and evening edition always stays."""
     pool = store.pool
     async with pool.acquire() as conn:
-        made = await conn.fetchval("SELECT to_regclass('world_briefs')") is None
-        if made:
-            await conn.execute("CREATE TABLE world_briefs (id bigserial PRIMARY KEY, day date NOT NULL, edition text NOT NULL, day_kind text NOT NULL, "
-                               "built_at timestamptz NOT NULL, template_version text NOT NULL, UNIQUE (day, edition))")
+        assert await conn.fetchval("SELECT to_regclass('world_briefs')") is not None
+        await conn.execute("DELETE FROM world_briefs WHERE template_version = 't645'")
         ids = []
-        for d, ed in ((600, "morning"), (590, "morning"), (580, "evening"), (570, "evening")):
+        for d, ed in ((900, "morning"), (890, "morning"), (880, "evening"), (870, "evening")):
             ids.append(await conn.fetchval("INSERT INTO world_briefs (day, edition, day_kind, built_at, template_version) VALUES "
                                            "(current_date - $1::int, $2, 'trading', now() - make_interval(days => $1), 't645') RETURNING id", d, ed))
     try:
         out = await R.prune(pool)
-        assert out["deleted"]["world_briefs"] >= 2
+        assert out["deleted"]["world_briefs"] >= 2 and "world_briefs" not in out["skipped"]
         async with pool.acquire() as conn:
             left = {r["id"] for r in await conn.fetch("SELECT id FROM world_briefs WHERE template_version = 't645'")}
         assert {ids[1], ids[3]} <= left and not {ids[0], ids[2]} & left
     finally:
-        if made:
-            async with pool.acquire() as conn:
-                await conn.execute("DROP TABLE world_briefs")
+        async with pool.acquire() as conn:
+            await conn.execute("DELETE FROM world_briefs WHERE template_version = 't645'")
 
 
 def test_retention_periods_and_rules():

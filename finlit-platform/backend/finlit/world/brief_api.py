@@ -22,6 +22,7 @@ from ..auth.entitlements import has, sees_all
 from ..auth.routes import fail
 from ..auth.service import current
 from . import brief as B
+from . import wording as W
 from .api import desk_on
 
 router = APIRouter(prefix="/api/world")
@@ -72,7 +73,10 @@ def shape(row: Dict[str, Any], past: List[Dict[str, Any]], full: bool) -> Dict[s
     }
     if full:
         out["body"] = body
-        out["ai"] = _json(row["ai"]) if row["ai"] else None
+        ai = _json(row["ai"]) if row["ai"] else None
+        if isinstance(ai, dict) and ai.get("label"):       # Part 16 (D5): an edition stored before it says "AI-assisted · Not reviewed"
+            ai = {**ai, "label": W.fixed_label(ai["label"])}
+        out["ai"] = ai
         out["aiNote"] = row["ai_note"]
         out["refused"] = len(_json(row["problems"]) or [])
     else:

@@ -51,9 +51,11 @@
 .wq-rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .wq-rel-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .wq-rel-row:last-child { border-bottom: 0; }
-.wq-rel-text { flex: 1 1 320px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.wq-rel-text p { flex-basis: 100%; margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); overflow-wrap: anywhere; }
-.wq-rel-text code.wq-detail { display: inline; margin: 0; }
+.wq-rel-text { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.wq-rel-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.wq-rel-name code { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; }
+.wd-box .wq-rel-text p { margin: 0; max-width: 72ch; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); overflow-wrap: anywhere; }
+.wq-rel-state { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .wq-adm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 14px; }
 @media (min-width: 760px) { .wq-adm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wq-adm-wide { grid-column: 1 / -1; } }
 .wq-adm-grid textarea { min-height: 72px; }

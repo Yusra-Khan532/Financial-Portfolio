@@ -18,6 +18,7 @@ from finlit.world import wording as W
 # Strings of finlit/world/ that are not text a reader sees, each with its reason. Nothing else is let through.
 EXEMPT_NAMES = {
     ("finlit/world/impact_v2.py", "SYSTEM"): "the instruction to the AI router's model (it names the words the model may not use); never shown",
+    ("finlit/world/brief.py", "SYSTEM"): "Part 11's instruction to the AI router's model for the brief (it names what the model may not say); never shown",
 }
 EXEMPT_TEXTS = {
     ("finlit/world/tag_data.py", "bond sell off"): "a phrase the tagger looks for in third-party headlines; never shown",
@@ -105,6 +106,36 @@ def test_part11_forecast_words_and_its_masks_are_kept_exactly_in_the_brief():
     # on the brief, the wider mask of the other surfaces does not apply: Part 11's rule exactly
     assert W.check("They do not say the event will move any price.", "brief") == ["will move"]
     assert W.check("They do not say the event will move any price.", "desk") == []
+
+
+PART11_OPENING = (   # Part 11's brief.py as it merged (task #641), word for word: the floor the shared module keeps
+    r"\b(?:set|poised|likely|expected|seen|tipped|headed|heading|indicated|indicating|signall?(?:ing|s)|points?|pointing|looks?|looking) "
+    r"(?:for|to) (?:an? )?(?:open|start|opening)\w*\b"
+    r"|\bopen(?:s|ing|ed)? (?:higher|lower|flat|strong|weak|positive|negative|up|down|in the (?:green|red))\b"
+    r"|\bgap[- ]?(?:up|down)\b"
+    r"|\b(?:positive|negative|higher|lower|strong|weak|firm|soft|muted|flat|subdued|cautious|bullish|bearish) (?:open|opening|start)\b"
+    r"|\b(?:will|would|could|may|might|shall|is going to|are going to|likely to|expected to|set to) "
+    r"(?:rise|fall|gain|drop|climb|slide|slip|rally|decline|surge|plunge|jump|tumble|open|rebound|recover|extend|move|trade|stay|remain)\b"
+    r"|\b(?:forecasts?|forecasting|predicts?|predicted|predictions?|projections?)\b"
+    r"|\boutlook for (?:today|tomorrow|the (?:day|session|week))\b")
+PART11_NOT_FORECAST = r"\b(?:not|never|no|nor) (?:a |an )?(?:forecasts?|predictions?)\b|\bdoes not say how\b"
+PART17_CAUSAL = ("because", "caused", "causes", "due to", "drives", "driven", "driver of", "impact", "effect", "leads to", "results in", "sensitiv",
+                 "responds", "response", "reacts", "explains", "will move", "forecast of", "predict")
+PART17_RANKING = ("most impacted", "most affected", "best placed", "best-placed", "worst placed", "winners", "losers", "top sectors", "biggest gain",
+                  "expected gain", "expected return", "outperform", "underperform", "rank", "favour", "favor")
+
+
+def test_part11_and_part17_lists_moved_word_for_word():
+    from finlit.world import brief as B
+    from finlit.world import sector_heat_api as HA
+    assert B.OPENING.pattern == PART11_OPENING and B.NOT_FORECAST.pattern == PART11_NOT_FORECAST
+    assert W.OPENING.pattern + "|" + W.FORECAST.pattern == PART11_OPENING and W.NOT_FORECAST.pattern == PART11_NOT_FORECAST
+    assert W.STATS_CAUSAL == PART17_CAUSAL and W.SECTOR_RANKING == PART17_RANKING
+    for line in ("Nifty set to open higher", "Banks will rise today.", "Our forecast for the session.", "buy banks now"):
+        assert B.problems(line) and B.problems(line) == W.check(line, "brief"), line
+    assert B.problems("FinLit does not say how the market opens.") == [] and B.problems("Not a forecast of the open.") == []
+    assert B.AI_LABEL == W.LABEL_AI_NOT_REVIEWED and B.LABEL == W.LABEL_BRIEF and W.DISCLAIMER in B.DISCLAIMER
+    assert HA.wording_check is W.check
 
 
 def test_part4_desk_tip_list_moved_word_for_word():

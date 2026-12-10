@@ -32,7 +32,7 @@ const BASE: BriefView = {
   full: false, locked: { line: "The full brief is part of the Gold and Platinum plans.", plans: ["gold", "platinum"], href: "/plans" },
 };
 const FULL: BriefView = {
-  ...BASE, full: true, locked: undefined, ai: { text: "Overnight the S&P 500 closed at 7,297.07, down 1.47%.", label: "AI-assisted · Not reviewed" }, aiNote: "AI-assisted summary of the lines below.",
+  ...BASE, full: true, locked: undefined, ai: { text: "Overnight the S&P 500 closed at 7,297.07, down 1.47%.", label: "AI-assisted · not reviewed" }, aiNote: "AI-assisted summary of the lines below.",
   body: {
     day: { date: "2026-12-10", weekday: "Thursday", kind: "trading", line: "A trading day on the NSE." },
     india_open: { kind: "gift", gift: F("giftnifty", "GIFT Nifty", "25,881.50", { source: "NSE IX" }) as never, line: "A market-implied level for the Nifty 50; not a forecast of the open.",
@@ -91,7 +91,7 @@ describe("India pre-open brief page (task #641)", () => {
     data.view = FULL;
     wrap(<WorldBriefPage />);
     expect(await screen.findByText("Overnight the S&P 500 closed at 7,297.07, down 1.47%.")).toBeTruthy();
-    expect(screen.getByText(/AI-assisted · Not reviewed/)).toBeTruthy();
+    expect(screen.getByText(/AI-assisted · not reviewed/)).toBeTruthy();
     const ny = screen.getByRole("heading", { level: 2, name: "Overnight in New York" }).closest("section")!;
     expect(within(ny).getByText("7,297.07")).toBeTruthy();
     expect(within(ny).getAllByText("Yahoo Finance · Delayed 15 min · as of 02:30 IST, 10 Dec").length).toBeGreaterThan(0);
