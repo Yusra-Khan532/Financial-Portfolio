@@ -17,10 +17,12 @@ type Pair = { symbol: string; beta: number; corr: number; n: number };
 type Results = { rows: number; companies: number; asOf: string | null; computedAt: string | null; fullCompanies: number; reducedCompanies: number;
   factors: Record<string, string>; windows: number[]; examples: { factor: string; label: string; highest: Pair[]; lowest: Pair[] }[]; note: string; error?: string };
 export type OffloadTask = { name: string; title: string; what: string; runner: string; runnerLabel: string; workflow: string | null; deadlineMin: number; everyH: number;
-  freshH: number; staleH: number; fallback: string; job: JobRow & { lastScope?: string | null; rows?: number | null }; runs: OffloadRun[]; results: Results };
+  freshH: number; staleH: number; fallback: string; when?: string; dispatchJob?: string; job: JobRow & { lastScope?: string | null; rows?: number | null }; runs: OffloadRun[]; results: Results };
 export type OffloadView = { asOf: string; tasks: OffloadTask[]; setup: { secret: boolean; dispatchKey: boolean; repo: string; ref: string } };
 type Action = { status: string; error?: string; tasks: Record<string, { action: string; runId?: string; sent?: boolean; why?: string; fallback?: { status: string; rows?: number; detail?: string } }> };
 
+/** Each task says when it is sent and by which job (Part 14a's factor statistics: weekday nights, the impact-stats job); this is the Part 24 default. */
+export const DEFAULT_WHEN = "Sent in the NIGHT window (from 23:00 IST) by the offload-dispatch job";
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
 const ts = (s: string | null) => (s ? dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s)) : "—");
 const num = (n: number | null | undefined) => (n == null ? "—" : n.toLocaleString("en-IN"));
@@ -59,7 +61,7 @@ function TaskCard({ t }: { t: OffloadTask }) {
       <p className="muted wd-off-what">{t.what.charAt(0).toUpperCase() + t.what.slice(1)}. Task <span className="mono">{t.name}</span>.</p>
       <dl className="wd-off-facts">
         <div><dt>Runs on</dt><dd>{t.runnerLabel}{t.workflow ? <> · <span className="mono">{t.workflow}</span></> : null}</dd></div>
-        <div><dt>When</dt><dd>Sent in the NIGHT window (from 23:00 IST) by the offload-dispatch job; results due within {Math.round(t.deadlineMin / 60)} h, or the server computes {t.fallback}.</dd></div>
+        <div><dt>When</dt><dd>{t.when || DEFAULT_WHEN}; results due within {+(t.deadlineMin / 60).toFixed(1)} h, or the server computes {t.fallback}.</dd></div>
         <div><dt>Now</dt><dd>{t.job.reason || "—"}</dd></div>
         <div><dt>Results held</dt><dd>{r.error ? `could not be read (${r.error})` : r.rows ? <>{num(r.companies)} companies · {num(r.rows)} figures · Data to {r.asOf ?? "—"} · Stored {ago(r.computedAt)}{r.reducedCompanies ? ` · ${num(r.reducedCompanies)} from the server's reduced run` : ""}</> : "none yet"}</dd></div>
       </dl>
