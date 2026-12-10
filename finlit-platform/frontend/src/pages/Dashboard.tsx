@@ -46,6 +46,7 @@ import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
 import { useDashPick, type PickKind } from "../lib/dashPick";
 import { PageFaqs } from "../components/PageFaqs";
+import { PageDisclaimer } from "../components/PageDisclaimer";
 import { SwotTile } from "../swot/SwotBits";   // task #551: the AI portfolio summary's tile
 import "../styles/sectors-pack.css";
 import "../styles/dashboard.css";
@@ -228,6 +229,7 @@ export function Dashboard() {
         {!shown.length && <Card id="empty" title="Nothing to show here"><p className="dsh-note">Every block is switched off. <button type="button" className="dsh-link" onClick={() => setEdit(true)}>Open Customise</button> to turn some on.</p></Card>}
       </div>
       <PageFaqs inline />
+      <PageDisclaimer inline />{/* task #607: the Disclaimer box straight under the questions, then the sources line, as on the Mutual fund pages */}
       <p className="dsh-fine">Describes prices, flows and company health from filings and prices; not a recommendation. Information only, not investment advice.</p>
     </div>
     </DxProvider>
