@@ -57,7 +57,7 @@ export function Controls({ q, text, onText, set, filters, loading, part }: { q: 
         <Seg label="Option" value={q.option} onChange={(v) => set({ option: v })} options={[["", "Growth"], ["IDCW", "IDCW"], ["Other", "Not stated"], ["All", "All"]]} />
       </div>
       <div className="mf-fbar mf-fbar2">
-        <button type="button" className={"btn mf-rangebtn" + (ranged ? " on" : "")} aria-expanded={more} aria-controls="mf-ranges" onClick={() => setMore((m) => !m)}>Return range{ranged ? " · on" : ""} <span aria-hidden="true">{more ? "▴" : "▾"}</span></button>
+        <button type="button" className={"btn mf-rangebtn" + (ranged ? " on" : "")} aria-expanded={more} aria-controls="mf-ranges" onClick={() => setMore((m) => !m)}>Return range{ranged ? " · On" : ""} <span aria-hidden="true">{more ? "▴" : "▾"}</span></button>
         {/* task #369: every scheme is listed on arrival; still publishing or stopped is a filter the user chooses (it was a tick box that added the stopped ones) */}
         <Seg label="Status" value={q.status} onChange={(v) => set({ status: v as ListQuery["status"] })} options={[["active", "Still publishing"], ["stopped", "Stopped"], ["", "All"]]} />
         {n > 0 && <button type="button" className="mf-linkbtn" onClick={() => set({ amc: "", ...tabDefaults(q.tab), status: "", min1y: "", max1y: "", min5y: "", max5y: "" })}>Clear {n} filter{n > 1 ? "s" : ""}</button>}

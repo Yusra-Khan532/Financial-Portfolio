@@ -4,6 +4,7 @@
 import { useState, type ReactNode } from "react";
 import { safeUrl } from "../../lib/safe";
 import { BANDS, STATES, agoText, bandOf, regionName, stateOf, type BandId, type StateKey, type WorldArea, type WorldSource, type WorldTopic } from "../../lib/world";
+import { capFirst } from "../../lib/dots";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
 
@@ -85,7 +86,7 @@ export function CoverageMap({ areas, cells, area, band, onPick }: MapProps) {
                     <td key={b.id} data-l={level(c.all)}>
                       <button type="button" className="wd-cell" aria-pressed={on} onClick={() => onPick(a.id, b.id)}
                         aria-label={`${a.name}, ${b.name}: ${c.all} source${c.all === 1 ? "" : "s"}, ${c.live} read today`}
-                        title={`${a.name} · ${b.name}: ${c.all} source${c.all === 1 ? "" : "s"}, ${c.live} read today`}>
+                        title={`${a.name} · ${capFirst(b.name)}: ${c.all} source${c.all === 1 ? "" : "s"}, ${c.live} read today`}>
                         <span className="wd-cell-n">{c.all}</span>
                         <span className={`wd-cell-live${c.live ? "" : " wd-cell-none"}`}>{c.live ? `${c.live} live` : "coming"}</span>
                       </button>
@@ -113,7 +114,7 @@ export function SourceDetails({ s, topic }: { s: WorldSource; topic?: WorldTopic
         <div><dt>Used for</dt><dd>{s.uses.join(", ")}</dd></div>
         <div><dt>Region</dt><dd>{regionName(s.region)}</dd></div>
         <div><dt>Read as</dt><dd>{s.method}</dd></div>
-        <div><dt>How often</dt><dd>{s.refresh} · {s.delay}</dd></div>
+        <div><dt>How often</dt><dd>{s.refresh} · {capFirst(s.delay)}</dd></div>
         {s.lastSuccess && <div><dt>Last read</dt><dd>{agoText(s.lastSuccess)}</dd></div>}
         <div className="wd-det-wide"><dt>Limits</dt><dd>{s.limits}</dd></div>
         <div className="wd-det-wide"><dt>Credit shown with its data</dt><dd>{s.attribution}</dd></div>
@@ -131,7 +132,7 @@ export function TopicCard({ t, srcs, area, match, extra }: { t: WorldTopic; srcs
   const live = srcs.some((s) => s.status === "active");
   const bands = [...new Set(srcs.map((s) => bandOf(s.region)))].map((b) => BANDS.find((x) => x.id === b)!.name);
   let status: ReactNode;
-  if (serving) status = <>Read from <b>{serving.name}</b>{serving.lastSuccess ? ` · last read ${agoText(serving.lastSuccess)}` : ""}{serving.health === "stale" ? " · its newest figure is older than expected" : ""}</>;
+  if (serving) status = <>Read from <b>{serving.name}</b>{serving.lastSuccess ? ` · Last read ${agoText(serving.lastSuccess)}` : ""}{serving.health === "stale" ? " · Its newest figure is older than expected" : ""}</>;
   else if (live) status = <>FinLit reads {srcs.filter((s) => s.status === "active").length === 1 ? "this source" : "these sources"} today; the Global Desk will serve this topic from the first that answers.</>;
   else status = <>Arrives as the Global Desk is built, part by part.</>;
   return (
@@ -153,7 +154,7 @@ export function TopicCard({ t, srcs, area, match, extra }: { t: WorldTopic; srcs
                 <span className="wd-link-main">
                   <span className="wd-link-role">{srcs.length === 1 ? "Source" : i === 0 ? "First choice" : `Backup ${i}`}</span>
                   <span className="wd-link-name">{s.name}</span>
-                  <span className="wd-link-how">{s.method} · {s.refresh.toLowerCase()}</span>
+                  <span className="wd-link-how">{s.method} · {capFirst(s.refresh.toLowerCase())}</span>
                 </span>
                 <StatePill k={k} small />
                 <span className="wd-chev" aria-hidden="true" />

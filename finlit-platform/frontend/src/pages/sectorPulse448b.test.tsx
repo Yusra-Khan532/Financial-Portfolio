@@ -137,7 +137,7 @@ describe("task #448 part 2: the short Your industries view", () => {
     expect(sec.querySelector(".sx-yr-ch")).toBeNull();
     const dur = cards[0].querySelector(".spx-dur")!;                                               // H2: time in a state in words
     expect(dur.getAttribute("title")).toBe("1 week in this state; usually about 2 weeks");
-    expect(dur.textContent).toBe("1 week in this stateusually about 2 · shorter than usual so far");
+    expect(dur.textContent).toBe("1 week in this stateusually about 2 · Shorter than usual so far");
     fireEvent.click(within(cb).getByRole("button", { name: "Number of shares" }));
     expect(sec.querySelector(".sx-yr-lead")!.textContent).toBe("2 of your 3 industries are bouncing back after a deep fall.");
     expect([...sec.querySelectorAll(".sx-yr-row")].map((r) => r.children[3].querySelector("small")!.textContent)).toEqual(["2 of your shares", "1 of your shares", "1 of your shares"]);

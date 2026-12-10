@@ -81,7 +81,7 @@ describe("rules 1-3: the address, the redirect, which view opens", () => {
     cleanup(); page("/ipo?view=all");
     expect(panel("now").hidden).toBe(true); expect(panel("all").hidden).toBe(false);
   });
-  it("the bar: '3 views · press one to switch' (Bulk & block deals added as the third), the numbered views with their counts, 'Showing: …'", () => {
+  it("the bar: '3 views · Press one to switch' (Bulk & block deals added as the third), the numbered views with their counts, 'Showing: …'", () => {
     page();
     const bar = document.querySelector(".ctabs") as HTMLElement;
     expect(bar.querySelector(".ctabs-h")!.textContent).toBe("⇆3 viewsSee 2 more→")   // developer file 46: See N more stands in for the hint until each view was opened; Bulk & block deals is the third view

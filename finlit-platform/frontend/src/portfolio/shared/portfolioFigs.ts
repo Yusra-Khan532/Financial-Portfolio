@@ -7,6 +7,7 @@ import { scoreBand } from "../../lib/scoreBands";
 import type { KeyFig } from "./KeyFigures";
 import { rupees, rupeesSigned } from "./numbers";
 import { andList, cap1, coName, countOf, numWord, pluralOf, trendReading, trendSide } from "./words";
+import { afterDot } from "../../lib/dots";
 
 export const KF_C = { hi: "var(--gain)", hiSoft: "color-mix(in srgb, var(--gain) 45%, var(--s1))", mid: "var(--warn)", lo: "var(--loss)", none: "var(--border-strong)" };
 export const ordinal = (n: number) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
@@ -21,7 +22,7 @@ export function portfolioKeyFigs(shares: Share[], gold: boolean, valueOf: (symbo
   if (L.length + M.length + G.length) {
     const worst = [...G].sort((a, b) => b.peer!.rank / b.peer!.of - a.peer!.rank / a.peer!.of);
     out.push({ q: "Do your shares beat similar companies?", big: `${L.length} of ${N}`, ans: N === 1 || (N === 2 && L.length === 1) ? "leads its peer group" : "lead their peer group",
-      sub: [`${G.length} ${G.length === 1 ? "trails" : "trail"} it`, `${M.length} in the middle`, X.length ? `${X.length} not compared` : "", "over the last 12 months"].filter(Boolean).join(" · "),
+      sub: [`${G.length} ${G.length === 1 ? "trails" : "trail"} it`, `${M.length} in the middle`, X.length ? `${X.length} not compared` : "", "over the last 12 months"].filter(Boolean).map(afterDot).join(" · "),
       tip: "Each share's price over the last 12 months against similar companies (its peer group). Leading: among the strongest of its group; trailing: among the weakest. It describes the past, not the future.",
       bar: [{ label: "Strongest", n: L.length, c: KF_C.hi }, { label: "Middle", n: M.length, c: KF_C.mid }, { label: "Weakest", n: G.length, c: KF_C.lo }, { label: "Not compared", n: X.length, c: KF_C.none }].filter((b) => b.n > 0),
       worth: worst.length ? { label: "Furthest behind", names: worst.map((s) => ({ symbol: s.symbol, label: coName(s), note: `${ordinal(s.peer!.rank)} of ${s.peer!.of}` })) } : null,
@@ -34,7 +35,7 @@ export function portfolioKeyFigs(shares: Share[], gold: boolean, valueOf: (symbo
     const flat = rated.filter((s) => trendSide(s.lt) === 0).length, fall = rated.filter((s) => trendSide(s.lt) === -1).length, nr = N - rated.length;
     const both = rated.filter((s) => trendReading(s.st, s.lt) === "Falling");
     out.push({ q: "Are their prices rising?", big: `${upL.length} of ${N}`, ans: `${verb(upL.length, N, "is", "are")}in a long-term uptrend`,
-      sub: [rd ? `${rd} of them dipping lately` : "", `${fall} falling`, nr ? `${nr} not rated yet` : ""].filter(Boolean).join(" · "),
+      sub: [rd ? `${rd} of them dipping lately` : "", `${fall} falling`, nr ? `${nr} not rated yet` : ""].filter(Boolean).map(afterDot).join(" · "),
       tip: "From FinLit Prism's technical view: the long-term trend is the price over months, the short-term trend the last few weeks. Dipping lately: a long-term uptrend whose short term is resting or falling.",
       bar: [{ label: "Rising", n: rising.length, c: KF_C.hi }, { label: "Resting or dipping", n: rd, c: KF_C.hiSoft }, { label: "Flat", n: flat, c: KF_C.none }, { label: "Falling", n: fall, c: KF_C.lo }].filter((b) => b.n > 0),
       worth: both.length ? { label: "Falling on both trends", names: both.map((s) => ({ symbol: s.symbol, label: coName(s) })) } : null,
@@ -45,7 +46,7 @@ export function portfolioKeyFigs(shares: Share[], gold: boolean, valueOf: (symbo
     const by = (b: string) => val.filter((s) => scoreBand(s.valuation) === b), S = by("hi"), F = by("mid"), W = by("lo");
     const rich = [...W].sort((a, b) => (valueOf(b.symbol) ?? -1) - (valueOf(a.symbol) ?? -1));
     out.push({ q: "Are you paying a lot for them?", big: `${W.length} of ${N}`, ans: `${verb(W.length, N, "is", "are")}priced above typical`,
-      sub: [`${S.length} priced low`, `${F.length} fairly priced`, N - val.length ? `${N - val.length} not scored` : ""].filter(Boolean).join(" · "),
+      sub: [`${S.length} priced low`, `${F.length} fairly priced`, N - val.length ? `${N - val.length} not scored` : ""].filter(Boolean).map(afterDot).join(" · "),
       tip: "FinLit Prism's valuation part for each share: how its price compares with its own earnings, book and history and with similar companies. Strong reads cheaper than typical, Weak dearer.",
       bar: [{ label: "Strong", n: S.length, c: KF_C.hi }, { label: "Fair", n: F.length, c: KF_C.mid }, { label: "Weak", n: W.length, c: KF_C.lo }].filter((b) => b.n > 0),
       worth: rich.length ? { label: "Priced above typical, most money in", names: rich.map((s) => ({ symbol: s.symbol, label: coName(s) })) } : null,

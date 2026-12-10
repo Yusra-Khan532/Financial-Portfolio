@@ -13,6 +13,7 @@ import sanitize from "../lib/sanitize";
 import { useDocTitle } from "../lib/title";
 import { hostOf, httpsUrl, journalDay, journalPath, updatedLine, useJournal, useJournalPost, type JournalCard } from "../lib/newsJournal";
 import "../styles/news-journal.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 export const JOURNAL_LINE = "World and market news written by the FinLit team, each post with its sources and dates, beside the live exchange filings.";
 const nf = (n: number) => n.toLocaleString("en-IN");
@@ -93,7 +94,7 @@ export function NewsJournalPage() {
                   and every filing is on <Link to="/news">News &amp; filings</Link>.</p>
               </div>)
             : <>
-              <p className="nj-count"><b>{nf(d.total)}</b> {d.total === 1 ? "post" : "posts"}{region ? ` · ${region}` : ""} · newest first</p>
+              <p className="nj-count"><b>{nf(d.total)}</b> {d.total === 1 ? "post" : "posts"}{region ? ` · ${capFirst(region)}` : ""} · Newest first</p>
               <ul className="nj-list">{d.items.map((p) => <Card key={p.id} p={p} />)}</ul>
             </>}
           <p className="nj-disc">{d?.disclaimer || all.data?.disclaimer || "Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. Information only, not investment advice."}</p>
@@ -136,7 +137,7 @@ export function NewsJournalPostPage() {
                   {p.sources.length ? <ol>{p.sources.map((s, i) => {
                     const href = httpsUrl(s.url);
                     return <li key={i}>{href ? <a href={href} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a> : <span>{s.title}</span>}
-                      <small>{[s.publisher, s.date, href ? hostOf(href) : ""].filter(Boolean).join(" · ")}</small></li>;
+                      <small>{[s.publisher, s.date, href ? hostOf(href) : ""].filter(Boolean).map(afterDot).join(" · ")}</small></li>;
                   })}</ol> : <p className="nj-note">No source is listed for this post.</p>}
                 </section>
                 <p className="nj-disc">{p.disclaimer}</p>
@@ -146,7 +147,7 @@ export function NewsJournalPostPage() {
           {others.length > 0 && (
             <section className="card nj-others" aria-labelledby="nj-oth-h">
               <h2 id="nj-oth-h">More from the journal</h2>
-              <ul>{others.map((o) => <li key={o.id}><Link to={journalPath(o.slug)}>{o.title}</Link><small>{[o.region, journalDay(o.publishedAt)].filter(Boolean).join(" · ")}</small></li>)}</ul>
+              <ul>{others.map((o) => <li key={o.id}><Link to={journalPath(o.slug)}>{o.title}</Link><small>{[o.region, journalDay(o.publishedAt)].filter(Boolean).map(afterDot).join(" · ")}</small></li>)}</ul>
               <Link className="nj-more" to="/news/journal">All journal posts →</Link>
             </section>)}
           <LiveFeed limit={8} />
@@ -165,7 +166,7 @@ export function JournalStrip() {
   return (
     <section className="card nj-strip" aria-labelledby="nj-strip-h">
       <div className="nj-strip-h"><h2 id="nj-strip-h">From the FinLit News Journal</h2><Link to="/news/journal">All journal posts →</Link></div>
-      <ul>{items.map((p) => <li key={p.id}><Link to={journalPath(p.slug)}><span className="nj-kicker">{p.region}</span><b>{p.title}</b><small>{[p.author, journalDay(p.publishedAt)].filter(Boolean).join(" · ")}</small></Link></li>)}</ul>
+      <ul>{items.map((p) => <li key={p.id}><Link to={journalPath(p.slug)}><span className="nj-kicker">{p.region}</span><b>{p.title}</b><small>{[p.author, journalDay(p.publishedAt)].filter(Boolean).map(afterDot).join(" · ")}</small></Link></li>)}</ul>
     </section>
   );
 }

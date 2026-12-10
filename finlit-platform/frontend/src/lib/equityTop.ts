@@ -5,6 +5,7 @@
 import type { Share } from "./equityPack";
 import { trendBand } from "./prismTechnical";
 import { PRISM_BAND_WORD, prismBandOf } from "./planScore";
+import { afterDot, capFirst } from "./dots";
 
 export type TabKey = "portfolio" | "diversification" | "risk";
 export type TopTile = { id: TabKey; k: string; v: string; sub: string; link: string; tone: "good" | "info" | "watch"; help: string; how: string; /** a small tag after the figure (ETF: "NIFTY 50 TWICE") */ tag?: string };
@@ -37,11 +38,11 @@ export function topTiles(shares: Share[], page: PageFigures, model: "prism" | "f
     const c = (w: string) => sc.filter((s) => prismWord5(s.prism as number) === w).length, poor = c("Poor");
     // QA 23 Nov (item 16): this tile is the average FinLit Prism of the shares; the score panel beside it is the six-part portfolio score, so each says which it is
     const wait = loading && !sc.length;
-    portfolio = { id: "portfolio", k: "Portfolio", v: wait ? "Loading scores…" : avg == null ? "Not scored" : `${prismWord5(avg)} · ${avg}`, tone: "good", link: "Open Portfolio",
-      sub: wait ? "Reading each share's stored FinLit Prism score…" : `Average FinLit Prism of your shares${byValue?.prism != null ? ", by value" : ""}: ${c("Strong")} strong · ${c("Healthy")} healthy · ${c("Average")} average · ${c("Weak")} weak${poor ? ` · ${poor} poor` : ""}${shares.length - sc.length ? ` · ${shares.length - sc.length} ${loading ? "still loading" : "not scored"}` : ""}`,
+    portfolio = { id: "portfolio", k: "Portfolio", v: wait ? "Loading scores…" : avg == null ? "Not scored" : `${prismWord5(avg)} · ${capFirst(avg)}`, tone: "good", link: "Open Portfolio",
+      sub: wait ? "Reading each share's stored FinLit Prism score…" : `Average FinLit Prism of your shares${byValue?.prism != null ? ", by value" : ""}: ${c("Strong")} strong · ${capFirst(c("Healthy"))} healthy · ${capFirst(c("Average"))} average · ${capFirst(c("Weak"))} weak${poor ? ` · ${capFirst(poor)} poor` : ""}${shares.length - sc.length ? ` · ${capFirst(shares.length - sc.length)} ${loading ? "still loading" : "not scored"}` : ""}`,
       help: `The average FinLit Prism score of your shares, from 0 to 100, and how many read Strong, Healthy, Average, Weak or Poor. ${basis(byValue?.prism != null)}`, how: "Strong is 80 and above, Healthy 65 to 79, Average 50 to 64, Weak 35 to 49, Poor below 35. Open the tab for each share." };
   } else {
-    portfolio = { id: "portfolio", k: "Portfolio", v: "FinLit Prism · see plans", tone: "good", link: "Open Portfolio",
+    portfolio = { id: "portfolio", k: "Portfolio", v: "FinLit Prism · See plans", tone: "good", link: "Open Portfolio",
       sub: `${shares.length} ${shares.length === 1 ? "share" : "shares"}, listed without a score on this plan`,
       help: "FinLit Prism, FinLit's only company score, comes with Gold: it scores each share from 0 to 100.", how: "On this plan the Portfolio tab lists your shares with their prices, sizes and peers." };
   }
@@ -50,7 +51,7 @@ export function topTiles(shares: Share[], page: PageFigures, model: "prism" | "f
   const vs = byValue?.spread ?? null, vm = byValue?.market ?? null, m = vm ?? page?.market.eq;
   const sp = vs ?? page?.score;
   return [portfolio,
-    { id: "diversification", k: "Diversification analytics", v: sp ? `${sp.score} · ${sp.band}` : "–", sub: (vs && page ? [`By value now (${page.score.score} by count)`, ...parts] : parts).join(" · "), tone: "info", link: "Open Diversification analytics",
+    { id: "diversification", k: "Diversification analytics", v: sp ? `${sp.score} · ${capFirst(sp.band)}` : "–", sub: (vs && page ? [`By value now (${page.score.score} by count)`, ...parts] : parts).map(afterDot).join(" · "), tone: "info", link: "Open Diversification analytics",
       help: `How widely the list is spread across sectors and sizes, and how independently the shares move, from 0 to 100. ${basis(!!vs)}`,
       how: `Higher means more spread. The line under it counts the macro sectors, sectors, industries and sizes held.${vs ? " The view below counts each share once." : ""}` },
     { id: "risk", k: "Risk analytics", v: m ? `${m.beta > 1.1 ? "Above" : m.beta < 0.9 ? "Below" : "In line"} · β ${m.beta.toFixed(2)}` : "–", tone: "watch", link: "Open Risk analytics",
@@ -65,7 +66,7 @@ export function portfolioCards(shares: Share[], model: "prism" | "finlit", valua
   const n = shares.length;
   const lead = shares.filter((s) => s.peer?.label === "leader").length, lag = shares.filter((s) => s.peer?.label === "laggard"), inl = shares.filter((s) => s.peer?.label === "in_line").length;
   const worst = [...lag].sort((a, b) => (b.peer!.rank / b.peer!.of) - (a.peer!.rank / a.peer!.of)).slice(0, 2);
-  const peers: KeyCard = { tone: "watch", k: "Against peers", v: `${lead} lead · ${lag.length} lag`, go: "See peers", to: model === "prism" ? "eq-peers" : "pf-shares",
+  const peers: KeyCard = { tone: "watch", k: "Against peers", v: `${lead} lead · ${capFirst(lag.length)} lag`, go: "See peers", to: model === "prism" ? "eq-peers" : "pf-shares",
     text: `${inl} in line, ${n - lead - lag.length - inl} not compared.${worst.length ? ` ${list(worst.map((s) => `${s.symbol} (${s.peer!.rank} of ${s.peer!.of})`))} trail their groups most.` : ""}` };
   if (model !== "prism") return [peers];
   const lt = shares.filter((s) => s.lt != null), up = lt.filter((s) => trendBand(s.lt) === "positive").length, down = lt.filter((s) => trendBand(s.lt) === "negative").length;

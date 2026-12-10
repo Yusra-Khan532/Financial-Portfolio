@@ -5,6 +5,7 @@
 import type { Card } from "./pulsePack";
 import { trendBand } from "./prismTechnical";
 import { prismBandWord } from "./scoreBands";
+import { afterDot } from "./dots";
 
 const MINUS = "−";
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -155,7 +156,7 @@ export function standsOut(s: Share, risky: boolean, day: string): string {
   if (s.chg != null && s.chg <= -10) x.push(`${sp(s.chg)} on ${day === "Today" ? "today" : day}`.replace("on today", "today"));
   if (s.below52 != null && s.below52 >= 30) x.push("Far below its 1-year high");
   else if (s.below52 != null && s.below52 <= 5) x.push("Near its 1-year high");
-  return x.join(" · ") || "—";
+  return x.map(afterDot).join(" · ") || "—";
 }
 
 // ------------------------------------------------------------------------------------------------ What moves together (the grid)

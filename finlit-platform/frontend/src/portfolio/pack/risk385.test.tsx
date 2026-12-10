@@ -69,7 +69,7 @@ describe("words and figures (risk385)", () => {
     expect(coverageLine(answer([sh("ALPHA", "Large", 1.2)]), nameOf)).toBe("");
   });
   it("one measuring line with the end date, the list and the index measured alike (open item 1)", () => {
-    expect(measureLine(VAL, "value", "Nifty 50")).toBe("How these are measured: each share by what you hold now · swing and worst fall: 3 years of weekly closes, the list and the Nifty 50 alike · moves with its markets and the 10 worst weeks: the past year of weekly closes · all to 20 Nov 2026 · 12 shares counted");
+    expect(measureLine(VAL, "value", "Nifty 50")).toBe("How these are measured: each share by what you hold now · Swing and worst fall: 3 years of weekly closes, the list and the Nifty 50 alike · Moves with its markets and the 10 worst weeks: the past year of weekly closes · All to 20 Nov 2026 · 12 shares counted");
   });
   it("ties the four boxes to the Risk card, the card's figure named as the alternate (items 169, 13)", () => {
     const card = { beta: 1.08, swing: 21.2, worstFall: -18.9, byValue: true };
@@ -139,7 +139,7 @@ describe("the tables", () => {
   it("Each share's risk: column groups, a group row per size, Share A to Z first, every column sorting inside each size, 8 of a long group", () => {
     const big = answer([...Array.from({ length: 12 }, (_, i) => sh(`LG${String(11 - i).padStart(2, "0")}`, "Large", 0.8 + i * 0.05)), sh("MIDA", "Mid", 1.1), sh("MIDB", "Mid", 1.4)]);
     view(<EachShareRisk r={big} split={riskSplit(page, big, () => "X")} shares={[]} gold />);
-    expect(Array.from(document.querySelectorAll(".eqr-thg th[scope=colgroup]")).map((t) => t.textContent)).toEqual(["Against its size index · past year", "Over 3 years", "Price"]);
+    expect(Array.from(document.querySelectorAll(".eqr-thg th[scope=colgroup]")).map((t) => t.textContent)).toEqual(["Against its size index · Past year", "Over 3 years", "Price"]);
     expect(document.querySelector(".eqr-each col.c11")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Open all" }));
     const names = (k: string) => Array.from(document.querySelectorAll(`#eqr-each-${k} tr.eqr-er td:first-child b`)).map((b) => b.textContent);

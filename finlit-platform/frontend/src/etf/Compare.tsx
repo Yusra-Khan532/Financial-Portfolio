@@ -11,6 +11,7 @@ import { nf } from "../lib/format";
 import { Blank, DataNote, ErrorState, GlossInfo, Skeleton, Tone } from "./common";
 import { EtfChart } from "./EtfChart";
 import { ChartZoom } from "../components/ChartZoom";
+import { capFirst } from "../lib/dots";
 
 const COLORS = ["var(--k1)", "var(--k2)", "var(--k3)", "var(--k7)"];
 const DASHES = [undefined, "7 4", "2 3", "10 3 2 3"];
@@ -141,7 +142,7 @@ function Picker({ chosen, onChange }: { chosen: string[]; onChange: (s: string[]
               placeholder="Add an ETF: name, symbol or fund house" autoComplete="off" spellCheck={false} maxLength={60} /></label>
           {dq && (
             <ul className="etf-hits" aria-label="Search results" aria-busy={isFetching}>
-              {hits.map((i) => <li key={i.symbol}><button onClick={() => add(i.symbol)}><b>{i.name}</b><span className="mono faint">{i.symbol}{i.categoryLabel ? ` · ${i.categoryLabel}` : ""}</span><span className="etf-addl">+ Add</span></button></li>)}
+              {hits.map((i) => <li key={i.symbol}><button onClick={() => add(i.symbol)}><b>{i.name}</b><span className="mono faint">{i.symbol}{i.categoryLabel ? ` · ${capFirst(i.categoryLabel)}` : ""}</span><span className="etf-addl">+ Add</span></button></li>)}
               {!isFetching && hits.length === 0 && <li className="faint etf-nohit">No other ETF matches “{dq}”.</li>}
             </ul>)}
         </>)}

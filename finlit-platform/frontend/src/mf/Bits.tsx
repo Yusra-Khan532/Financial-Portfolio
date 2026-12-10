@@ -6,6 +6,7 @@ import { dateIN, dateFormat } from "../lib/format";
 import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
 import "../styles/task373.css";   // task #377: the Disclaimer drop-down shares the screener's look (task #373)
 import "../styles/task377.css";   // task #377: the folded footer box on the Mutual funds list
+import { capFirst } from "../lib/dots";
 
 const termById = (id: string): Term | undefined => TERMS.find((t) => t.id === id);
 
@@ -76,4 +77,4 @@ const ETF_CATEGORY = /\bETFs?\b|exchange\s+traded/i;
 export const isEtfCategory = (category?: string | null): boolean => ETF_CATEGORY.test(category ?? "");
 export const planLabel = (plan: string, category?: string | null): string =>
   plan === "Unspecified" ? (isEtfCategory(category) ? "ETF" : "Plan not stated") : plan;
-export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planLabel(plan, category)}{option && option !== "Not stated" ? ` · ${option.replace(/\s*option$/i, "")}` : ""}</span>;
+export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planLabel(plan, category)}{option && option !== "Not stated" ? ` · ${capFirst(option.replace(/\s*option$/i, ""))}` : ""}</span>;

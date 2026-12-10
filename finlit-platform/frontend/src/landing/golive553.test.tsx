@@ -189,7 +189,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect([nj[2], nj[6], nj[7]]).toEqual(["Free", "/news/journal", "2026-12-05"]);
     expect(MENU.flatMap((g) => g.items).find((i) => i.to === "/news/journal")?.added).toBe("2026-12-05");
     expect(nj[3]).toBe("World and market news written by the FinLit team: what happened, where, and what it means for Indian markets, with every source and its date.");
-    expect(nj[9]!.map((f) => [f[0], f[1]])).toEqual([["Written by FinLit", "Our own team, not a feed"], ["Every source", "Named, with its date"], ["What it means", "For Indian markets"], ["Beside the filings", "Live from the exchanges"]]);
+    expect(nj[9]!.map((f) => [f[0], f[1]])).toEqual([["Written by FinLit", "Our own team · Not a feed"], ["Every source", "Named · With its date"], ["What it means", "For Indian markets"], ["Beside the filings", "Live from the exchanges"]]);
     expect(TOOL_COUNT).toBe(ALL.length);
     expect(ALL).toEqual(expect.arrayContaining(["News Journal", "SIP Pulse"]));
     expect(AREAS.flatMap((a) => a.tools.map((t) => t[1]))).not.toEqual(expect.arrayContaining([expect.stringMatching(/F&O|Academy/)]));   // F&O Academy stays off
@@ -209,14 +209,14 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect(container.querySelector(".lp-ex-k")!.textContent).toMatch(/^Follow the market · 10 tools/);
     stop();
   });
-  it("the plans table's row under Market: News Journal · Written by the FinLit team · every source dated, ticked in all six plans", () => {
+  it("the plans table's row under Market: News Journal · Written by the FinLit team · Every source dated, ticked in all six plans", () => {
     const g = PLANS.G.find((x) => x.id === "market")!;
     const r = g.rows.find((x) => x.n === "News Journal")!;
-    expect([r.k, r.v]).toEqual(["Written by the FinLit team · every source dated", ["Y", "Y", "Y", "Y", "Y", "Y"]]);
+    expect([r.k, r.v]).toEqual(["Written by the FinLit team · Every source dated", ["Y", "Y", "Y", "Y", "Y", "Y"]]);
     const { container, stop } = landing();
     act(() => { (container.querySelector('[data-cqg="market"]') as HTMLElement).click(); });
     const row = [...container.querySelectorAll(".lq-row")].find((x) => x.querySelector(".lq-n b")!.textContent!.startsWith("News Journal"))!;
-    expect(row.querySelector(".lq-n small")!.textContent).toBe("Written by the FinLit team · every source dated");
+    expect(row.querySelector(".lq-n small")!.textContent).toBe("Written by the FinLit team · Every source dated");
     expect(row.querySelectorAll(".lq-y")).toHaveLength(6);
     stop();
   });

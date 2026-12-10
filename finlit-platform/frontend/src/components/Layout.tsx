@@ -55,7 +55,7 @@ function SlimFooter() {
     <footer className="band foot-slim">
       <div className="wrap">
         <div className="fslim">
-          <div><FootLogo small /><h2>Follow the numbers, not the noise.</h2></div>
+          <div><FootLogo small /><h2>Follow the numbers, not the noise</h2></div>
           <SocialFollow />
         </div>
         <div className="fslim-nav">
@@ -79,7 +79,7 @@ function Footer() {
     <footer className="band">
       <div className="wrap">
         <div className="fcta">
-          <div><FootLogo /><h2>Follow the numbers, not the noise.</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}</div>
+          <div><FootLogo /><h2>Follow the numbers, not the noise</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}</div>
           <div className="cta-row">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button><HelpActions className="btn foot-help" /></div>
         </div>
         <div className="fcols fcols5">
@@ -138,7 +138,7 @@ export function Layout() {
     <InfoProvider>
       <EnquiryProvider>
         <a className="skip" href="#main">Skip to content</a>
-        {DEMO && <div className="demo-bar" role="note"><b>Demo preview</b> · saved sample data, no servers. Forms are not sent. The live site loads every stock.</div>}
+        {DEMO && <div className="demo-bar" role="note"><b>Demo preview</b> · Saved sample data, no servers. Forms are not sent. The live site loads every stock.</div>}
         {showsTape(loc.pathname) && <Tape />}
         <SiteHeader onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}

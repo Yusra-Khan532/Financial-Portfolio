@@ -8,6 +8,7 @@ import { Card, Rows } from "./parts";
 import { flowsCard } from "../../lib/dashPack";
 import { Tip } from "../sectors/pack/Common";
 import { DashCards } from "./DashCards";
+import { capFirst } from "../../lib/dots";
 
 const cls = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -43,7 +44,7 @@ export function Flows() {
   const l = f?.latest;
   return (
     <Card id="flows" title={<>FII / DII flows<Tip text="FII and DII. Foreign institutional investors (FII) and domestic institutions such as mutual funds and insurers (DII). Net means buying minus selling." label="About “FII / DII flows”" /></>}
-      sub={l && f ? `${dateIN(l.d)} · ${ageLabel(l.d, f.today)} · net buying (+) or selling (−), ₹ crore, cash market${srcText(l.fii) ? ` · ${srcText(l.fii)}` : ""}` : undefined}>
+      sub={l && f ? `${dateIN(l.d)} · ${capFirst(ageLabel(l.d, f.today))} · Net buying (+) or selling (−), ₹ crore, cash market${srcText(l.fii) ? ` · ${capFirst(srcText(l.fii))}` : ""}` : undefined}>
       {q.isLoading ? <Rows n={2} h={78} /> : q.isError || !f || !l ? <p className="dsh-note">FII / DII figures are not available right now. They load after each trading day.</p> : <>
         <div className="dsh-tiles2">
           <div className="dsh-big"><span>FII / FPI net</span><b className={cls(l.fii.net)}>{arrow(l.fii.net)}{inr(l.fii.net, { sign: true })}</b><small>{streak(f.streaks.fii)}</small></div>

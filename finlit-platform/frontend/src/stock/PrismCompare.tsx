@@ -21,6 +21,7 @@ import { PLAN_FOR_PRISM } from "../lib/planGates";
 import { buttonClass } from "../components/ui";
 import "../styles/prism-compare.css";
 import "../styles/prism-card.css";
+import { capFirst } from "../lib/dots";
 
 const STATUS_NOTE: Record<PrismLatest["rating"]["status"], string> = {
   RATED: "Enough of the data was available for a full rating.",
@@ -47,7 +48,7 @@ export function StatusWords({ r, symbol }: { r: PrismLatest["rating"]; symbol: s
   return (
     <div className="dk-words">
       {r.status !== "RATED" && <p className={"dk-note" + (r.status === "NOT RATED" ? " why" : "")}>{r.status === "NOT RATED" ? notRatedLede(r) : STATUS_NOTE[r.status]}</p>}
-      {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {inp.note}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link>{r.status === "NOT RATED" && <> · <Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></>}</p>}
+      {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {capFirst(inp.note)}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link>{r.status === "NOT RATED" && <> · <Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></>}</p>}
       {!inp && r.status === "NOT RATED" && <p className="dk-cov held"><Icon name="info" /><Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></p>}
     </div>
   );

@@ -35,7 +35,7 @@ describe("task #474: the two calculator pages", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sharpe ratio calculator");   // task #487: the title the brief gives
     expect(value()).toBe("0.4755");
     expect(card().textContent).toContain("a year, from 12 monthly returns");
-    expect(card().querySelector(".rrc-conv")!.textContent).toBe("Worked out with: 12 monthly returns (m = 12) · risk-free rate 5.00% a year (0.4074% a month) · sample standard deviation (n − 1) · simple returns");
+    expect(card().querySelector(".rrc-conv")!.textContent).toBe("Worked out with: 12 monthly returns (m = 12) · Risk-free rate 5.00% a year (0.4074% a month) · Sample standard deviation (n − 1) · Simple returns");
     expect(card().textContent).toContain("Sortino ratio on the same returns, with the same rate as the MAR: 0.7464");
     expect(card().textContent).toContain("A ratio from fewer than about 30 returns is very noisy");
     expect(card().querySelector(".rrc-band-s.on")!.textContent).toBe("below 1weak");
@@ -44,7 +44,7 @@ describe("task #474: the two calculator pages", () => {
     page("sortino");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sortino ratio calculator");
     expect(value()).toBe("0.7464");
-    expect(card().querySelector(".rrc-conv")!.textContent).toContain("MAR 5.00% a year (0.4074% a month) · downside deviation over all n periods");
+    expect(card().querySelector(".rrc-conv")!.textContent).toContain("MAR 5.00% a year (0.4074% a month) · Downside deviation over all n periods");
     expect(card().textContent).toContain("Sharpe ratio on the same returns, with the MAR as the risk-free rate: 0.4755");
   });
   it("population (n) gives the higher Sharpe; the note's five returns give 1.084 and 1.212", () => {
@@ -54,13 +54,13 @@ describe("task #474: the two calculator pages", () => {
     expect(value()).toBe("1.0842");
     fireEvent.click(screen.getByRole("button", { name: "Population (n)" }));
     expect(value()).toBe("1.2122");
-    expect(card().querySelector(".rrc-conv")!.textContent).toContain("population standard deviation (n)");
+    expect(card().querySelector(".rrc-conv")!.textContent).toContain("Population standard deviation (n)");
   });
   it("Sortino over only the periods below the MAR is lower", () => {
     page("sortino");
     fireEvent.click(screen.getByRole("button", { name: "Periods below the MAR" }));
     expect(Number(value())).toBeLessThan(0.7464);
-    expect(card().querySelector(".rrc-conv")!.textContent).toContain("downside deviation over the periods below the MAR only");
+    expect(card().querySelector(".rrc-conv")!.textContent).toContain("Downside deviation over the periods below the MAR only");
   });
   it("prices or NAVs are turned into simple returns", () => {
     page("sharpe");

@@ -40,7 +40,7 @@ const ui = (data: typeof DATA | undefined, showScores = true) => render(<QueryCl
 const row = (sym: string) => (sym === "RELIANCE" ? document.querySelector(".pc54-row.me") : document.querySelector(`a.pc54-go[href="/stocks/${sym}"]`)!.closest(".pc54-row")) as HTMLElement;
 const chips = (sym: string) => [...row(sym).querySelectorAll("b.tc")].map((b) => [b.textContent!.replace(/,.*$/, ""), b.className.replace("tc tc-", "")]);
 
-describe("C4 · columns, group labels, one grid, the line between the groups", () => {
+describe("C4 · Columns, group labels, one grid, the line between the groups", () => {
   it("logo · Company · Prism · Short term · Long term │ Market value · P/E · ROE · Sales growth · Debt/equity · 1 year · ⌄, under FinLit Prism scores and Screener figures", () => {
     ui(DATA);
     const head = [...document.querySelectorAll(".pc54-head.pc54-h2 > span")].map((s) => s.textContent);
@@ -75,7 +75,7 @@ describe("C4 · columns, group labels, one grid, the line between the groups", (
   });
 });
 
-describe("C4 / C5 · score chips", () => {
+describe("C4 / C5 · Score chips", () => {
   it("Prism: the one score badge (task #542 item 54), a whole number as on each company's own page; its colour follows its word", () => {
     ui(DATA);
     const badge = (sym: string) => { const b = row(sym).querySelector(".sbx") as HTMLElement; return [b.querySelector(".sbx-n")!.textContent, b.querySelector(".sbx-w")!.textContent, b.dataset.band]; };
@@ -120,7 +120,7 @@ describe("C4 / C5 · score chips", () => {
   });
 });
 
-describe("C4 · the ⌄ button, the row link, the sort menu and the note", () => {
+describe("C4 · The ⌄ button, the row link, the sort menu and the note", () => {
   it("⌄ opens and closes the sentence under its row (keyboard too); the company's own row has no button", () => {
     ui(DATA);
     expect(row("RELIANCE").querySelector("button")).toBeNull();
@@ -155,7 +155,7 @@ describe("C4 · the ⌄ button, the row link, the sort menu and the note", () =>
   });
 });
 
-describe("D1 · nothing else is asked for these figures", () => {
+describe("D1 · Nothing else is asked for these figures", () => {
   it("the table never asks for the screener list or the batched Prism scores; the page's peers section reads them from the peers answer", async () => {
     ui(DATA);
     await new Promise((r) => setTimeout(r, 400));
@@ -166,7 +166,7 @@ describe("D1 · nothing else is asked for these figures", () => {
   });
 });
 
-describe("D2 · a Prism score is coloured by its word", () => {
+describe("D2 · A Prism score is coloured by its word", () => {
   it("Strong and Healthy green, Average amber, Weak and Poor red, grey without a score; the stored label wins", () => {
     expect([80, 66.7, 65, 64.9, 50, 49.9, 30].map((v) => prismWordBand(v))).toEqual(["hi", "hi", "hi", "mid", "mid", "lo", "lo"]);
     expect(prismWordBand(66.7, "HEALTHY")).toBe("hi"); expect(prismWordBand(71.6, "HEALTHY")).toBe("hi"); expect(prismWordBand(null)).toBe("na");
@@ -188,7 +188,7 @@ describe("D2 · a Prism score is coloured by its word", () => {
   });
 });
 
-describe("C6 / C7 · the light amber chip and the dark edges (the items PR A left to this table)", () => {
+describe("C6 / C7 · The light amber chip and the dark edges (the items PR A left to this table)", () => {
   it("light: the amber chip uses the 4.8:1 token; dark: the rank tiles and peer boxes take the page frame, the company's own gold box keeps its edge", () => {
     const css = read("stock/pack/peers502.css"), tokens = read("styles/ui-tokens.css"), prA = read("styles/task502a.css");
     expect(tokens).toMatch(/:root\[data-theme="light"\] \{[^}]*--ui-cr-ink-amber: #8A5A10;/);                       // PR A's light amber, 4.8:1

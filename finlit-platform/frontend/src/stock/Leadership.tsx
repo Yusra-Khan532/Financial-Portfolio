@@ -12,6 +12,7 @@ import {
 import { codeText } from "../lib/companyLabel";
 import { InfoButton } from "../components/InfoButton";
 import { dateFormat } from "../lib/format";
+import { afterDot } from "../lib/dots";
 
 /** Leader / In line / Laggard. Describes past relative price performance only; never a recommendation. */
 export const LEAD_NOTE = "Describes past performance; not a recommendation.";
@@ -113,7 +114,7 @@ export function RankingStatus({ lead }: { lead: LeadershipOn }) {
     ...(r && r.total > 0 ? [<>Over the last 52 weeks ({r.total} {r.total === 1 ? "check" : "checks"}): Leader {r.leader} · In line {r.in_line} · Laggard {r.laggard}.</>] : []),
     <>{groupSourceLine(lead)}</>,
   ];
-  const rankLine = [p?.rank || d.line, p ? `${p.sector.pts} pts vs ${p.sector.name}` : null, p?.market ? `${p.market.pts} pts vs ${p.market.name} (12 months)` : null, p?.direction ? dirWord(p.direction) : null].filter(Boolean).join(" · ");
+  const rankLine = [p?.rank || d.line, p ? `${p.sector.pts} pts vs ${p.sector.name}` : null, p?.market ? `${p.market.pts} pts vs ${p.market.name} (12 months)` : null, p?.direction ? dirWord(p.direction) : null].filter(Boolean).map(afterDot).join(" · ");
   return (
     <div className="ld-status">
       <p className="ld-sline"><LeadChip label={lead.label} /></p>
@@ -191,7 +192,7 @@ export function PeerRanking({ lead, self, extras }: { lead: LeadershipOn; self: 
             {shown.map((r) => (
               <tr key={r.symbol} className={(r.symbol === self ? "me " : "") + (r.label ? "" : "none")} onClick={() => r.symbol !== self && nav(`/stocks/${r.symbol}`)} aria-current={r.symbol === self ? "true" : undefined}>
                 <td className="n">{r.rank ?? "—"}</td>
-                <th scope="row" className="nm">{r.symbol === self ? <b>{r.name}<span className="you"> · this company</span></b> : <Link to={`/stocks/${r.symbol}`} onClick={(e) => e.stopPropagation()}>{r.name}</Link>}<span className="tk">{codeText(r.symbol)}</span></th>
+                <th scope="row" className="nm">{r.symbol === self ? <b>{r.name}<span className="you"> · This company</span></b> : <Link to={`/stocks/${r.symbol}`} onClick={(e) => e.stopPropagation()}>{r.name}</Link>}<span className="tk">{codeText(r.symbol)}</span></th>
                 <td onClick={(e) => e.stopPropagation()}>{r.label ? <><ChipDetails row={r} lead={lead} own={r.symbol === self} />{r.direction && <span className={"ld-dir ld-dsm " + r.direction} title={dirWord(r.direction)}>{r.direction === "gaining" ? "▲" : "▼"}<span className="sr-only"> {dirWord(r.direction)}</span></span>}{r.thisWeek && <span className="ld-tw">This week: {LABEL_WORD[r.thisWeek]}</span>}</> : <span className="ld-nh">Not enough history</span>}</td>
                 <td className="r"><Pt v={r.rel52} /></td><td className="r"><Pt v={r.rel13} /></td><td className="r"><Pt v={r.rel52Market} /></td>
               </tr>

@@ -190,7 +190,7 @@ export function HistoryTables({ history, income, note = null, benchmark, part }:
   const inc = income;
   return (
     <div className="pzr-tables">
-      {part !== "ratios" && <p className="pzr-small">Oldest to newest · amounts in ₹ crore · EPS in ₹ per share · missing values shown as a dash.{note ? ` ${note}` : ""}</p>}
+      {part !== "ratios" && <p className="pzr-small">Oldest to newest · Amounts in ₹ crore · EPS in ₹ per share · Missing values shown as a dash.{note ? ` ${note}` : ""}</p>}
       {(!part || part === "quarterly") && table("Quarterly results", history.quarterly, [["sales", inc], ["profit", "Owner-attributable net profit"], ["ebitda", "EBITDA"], ["eps", "EPS (₹)"]])}
       {(!part || part === "annual") && table("Annual results", history.annual, [["sales", inc], ["profit", "Owner-attributable net profit"], ["cashFlow", "Operating cash flow"], ["netWorth", "Book equity"]])}
       {(!part || part === "ratios") && <KeyRatios latest={history.latest} benchmark={benchmark} />}

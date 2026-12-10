@@ -58,7 +58,7 @@ describe("the Console panel", () => {
     expect(screen.getByText(/Iris 12 pass, 9 partial, 5 fail/)).toBeTruthy();
     fireEvent.click(screen.getByText(/5-year EPS CAGR/));
     expect(screen.getByText("A made-up answer for Q5.")).toBeTruthy();
-    expect(screen.getByText(/passes if: 9 to 10%, working shown/)).toBeTruthy();
+    expect(screen.getByText(/Passes if: 9 to 10%, working shown/)).toBeTruthy();
     expect(screen.getByText(/Iris head-to-head · Claude/)).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Questions for the check"), { target: { value: "iris" } });
     fireEvent.click(screen.getByText("Check today's answers (v1)"));

@@ -32,6 +32,7 @@ import "../styles/sectors-pack.css";
 import "../styles/screeners243.css";
 import "../discovery/discover.css";
 import { newSince } from "../lib/nav";
+import { afterDot } from "../lib/dots";
 
 /** /discovery (task #241's address) and its hash routes open the same page on /discover. */
 export function DiscoveryRedirect() {
@@ -52,7 +53,7 @@ export const Q_BUY = "Does Discover tell me what to buy?";
 const DISCOVER_ADDED = "2026-11-20";   // the day Discover was added (lib/nav)
 function Head() {
   const c = useDsc(), b = c.d.board, { pathname, search } = useLocation();
-  const asOf = [b?.updated ? `Presentations to ${fmtDate(b.updated)}` : null, c.d.pricesAsOf ? `prices and scores: ${fmtDate(c.d.pricesAsOf)} close` : null].filter(Boolean).join(" · ");
+  const asOf = [b?.updated ? `Presentations to ${fmtDate(b.updated)}` : null, c.d.pricesAsOf ? `prices and scores: ${fmtDate(c.d.pricesAsOf)} close` : null].filter(Boolean).map(afterDot).join(" · ");
   return <header className="sp sp-head xsh dsc-head card" aria-labelledby="dsc-h1">
     <p className="sp-eyebrow">Research · Find stocks</p>
     <div className="xsh-h1"><h1 id="dsc-h1" className="ui-title">Discover</h1>{/* task #542 item 17: NEW for 14 days from the day added (lib/nav newSince); it sits next to the title (item 38) */}{newSince(DISCOVER_ADDED) && <span className="dsc-new">New</span>}</div>

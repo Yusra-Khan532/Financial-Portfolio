@@ -62,7 +62,7 @@ function GroupCard({ g }: { g: Group }) {
       {g.built && (
         <p className="wd-adm-serving">
           {serving ? <>In use: <b>{serving.name}</b> since {ts(g.servingSince)}</> : <>No source has served this group yet.</>}
-          {g.checkedAt && <span className="muted"> · last checked {ago(g.checkedAt)}</span>}
+          {g.checkedAt && <span className="muted"> · Last checked {ago(g.checkedAt)}</span>}
           {g.note && !g.note.startsWith("served by") && <span className="muted"> · {g.note}</span>}
         </p>
       )}
@@ -74,12 +74,12 @@ function GroupCard({ g }: { g: Group }) {
         <tbody>{g.sources.map((s) => (
           <tr key={s.id} className={s.id === g.serving ? "wd-adm-in" : undefined}>
             <td>{s.priority}</td>
-            <td><b>{s.name}</b><div className="muted mono">{s.id}{s.status === "planned" ? ` · Part ${s.part}` : ""}{s.relay ? " · relay" : ""}{s.keyEnv ? ` · ${s.keyEnv} ${s.keySet ? "set" : "not set"}` : ""}</div>
-              <div className="muted">{s.refresh} · {s.delay} · old after {s.maxAgeH} h</div></td>
+            <td><b>{s.name}</b><div className="muted mono">{s.id}{s.status === "planned" ? ` · Part ${s.part}` : ""}{s.relay ? " · Relay" : ""}{s.keyEnv ? ` · ${s.keyEnv} ${s.keySet ? "set" : "not set"}` : ""}</div>
+              <div className="muted">{s.refresh} · {s.delay} · Old after {s.maxAgeH} h</div></td>
             <td><Health s={s} />{s.id === g.serving && <div className="wd-adm-now">In use now</div>}</td>
             <td>{ago(s.lastSuccess)}{s.items != null && s.lastSuccess && <div className="muted">{s.items} item(s)</div>}</td>
             <td>{ago(s.newestItem)}</td>
-            <td>{s.lastError ? <><span>{s.lastError}</span><div className="muted">{ago(s.lastErrorAt)}{s.failCount ? ` · ${s.failCount} in a row` : ""}{s.retryAt && new Date(s.retryAt).getTime() > Date.now() ? ` · next try ${ago(s.retryAt)}` : ""}</div></> : "—"}</td>
+            <td>{s.lastError ? <><span>{s.lastError}</span><div className="muted">{ago(s.lastErrorAt)}{s.failCount ? ` · ${s.failCount} in a row` : ""}{s.retryAt && new Date(s.retryAt).getTime() > Date.now() ? ` · Next try ${ago(s.retryAt)}` : ""}</div></> : "—"}</td>
             <td>{s.adapter ?? <span className="muted">not built yet</span>}</td>
             <td><button className="btn" aria-pressed={!s.enabled} disabled={flip.isPending} onClick={() => flip.mutate(s)}
               aria-label={`${s.enabled ? "Switch off" : "Switch on"} ${s.name}`}>{s.enabled ? "Switch off" : "Switch on"}</button></td>

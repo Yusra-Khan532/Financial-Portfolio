@@ -38,7 +38,7 @@ export function flowLine(f: OIFlow, w: FlowWindow, compact: (n: number | null | 
   const t = f.totals;
   if (!t) return "";
   const s = (v: number | null) => (v == null ? "—" : `${v > 0 ? "+" : ""}${compact(v)}`);
-  return `${f.underlying} ${WINDOW_NAME[w].toLowerCase()}: call OI ${s(t.ce[w])} · put OI ${s(t.pe[w])} across the ${f.strikes?.length ?? 0} strikes around ATM`;
+  return `${f.underlying} ${WINDOW_NAME[w].toLowerCase()}: call OI ${s(t.ce[w])} · Put OI ${s(t.pe[w])} across the ${f.strikes?.length ?? 0} strikes around ATM`;
 }
 
 /** The largest absolute value in a heat map side, for the colour scale (at least 1). */

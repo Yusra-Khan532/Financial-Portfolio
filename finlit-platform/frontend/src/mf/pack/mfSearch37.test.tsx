@@ -38,7 +38,7 @@ describe("the MF portfolio's add box (developer file 37)", () => {
     const list = screen.getByRole("listbox");
     expect(within(list).getAllByRole("option")[0].textContent).toBe("quant Small Cap Fundquant Mutual Fund · Sample4 plans and options: Regular or Direct · Growth or IDCW");
     expect(within(list).getAllByRole("option").map((o) => o.querySelector("b")!.textContent).slice(0, 5)).toEqual(NAMES.slice(0, 5));
-    expect(list.textContent).toContain("30 of 35 funds shown · keep typing to narrow");
+    expect(list.textContent).toContain("30 of 35 funds shown · Keep typing to narrow");
   });
   it("when every match is shown, no 'keep typing' line", async () => {
     TOTAL = 12;
@@ -56,10 +56,10 @@ describe("Add several's search (FundGroupSearch)", () => {
     fireEvent.change(screen.getByRole("textbox", { name: /Search a mutual fund/ }), { target: { value: "quant" } });
     await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(30));
     expect(screen.getAllByRole("option")[0].textContent).toMatch(/^quant Small Cap Fund/);
-    expect(screen.getByRole("listbox").textContent).toContain("30 of 35 funds shown · keep typing to narrow");
+    expect(screen.getByRole("listbox").textContent).toContain("30 of 35 funds shown · Keep typing to narrow");
   });
   it("the line reads the counts", () => {
-    expect(moreLine(30, 35)).toBe("30 of 35 funds shown · keep typing to narrow");
+    expect(moreLine(30, 35)).toBe("30 of 35 funds shown · Keep typing to narrow");
     expect(moreLine(12, 12)).toBe("");
   });
 });

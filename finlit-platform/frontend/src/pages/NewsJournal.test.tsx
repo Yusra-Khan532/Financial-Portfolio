@@ -74,7 +74,7 @@ describe("one News Journal post (task #535)", () => {
     const src = screen.getByRole("link", { name: "Example statement" });
     expect(src.getAttribute("href")).toBe("https://example.com/s");
     expect(src.getAttribute("rel")).toContain("noopener");
-    expect(screen.getByText("Example Bank · 2026-12-03 · example.com")).toBeTruthy();
+    expect(screen.getByText("Example Bank · 2026-12-03 · Example.com")).toBeTruthy();
     expect(screen.getByText(DISC)).toBeTruthy();
   });
   it("says plainly when a post is not published", async () => {

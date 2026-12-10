@@ -8,6 +8,7 @@ import "../styles/steps-bar.css";
 import { SECTION_BAR_MIN } from "../lib/nav";
 import { foldAnchor, revealAndScroll } from "./PhoneFold";
 import { Icon } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
 export type StepSection = { id: string; label: string };
 export type Step = { id: string; n: number; title: string; line?: string; sections: StepSection[]; /** task #277: a section the member has not seen (Key figures, What changed) carries a dot */ dot?: boolean };
@@ -140,7 +141,7 @@ export function StepsBar({ steps, label = "Sections", menu, lead, arrows = false
             </div>
           )) : steps.map((s) => (
             <div className="stb-grp" key={s.id}>
-              <h5>{s.n} · {s.title}</h5>
+              <h5>{s.n} · {capFirst(s.title)}</h5>
               {s.sections.map((x) => <button type="button" key={x.id} onClick={() => go(x.id, s.id)}>{x.label}</button>)}
             </div>
           ))}

@@ -58,7 +58,7 @@ describe("What's inside (pack 03 §3)", () => {
     expect(etfSplit(ins, "NIFTYBEES")!.map((x) => [x.k, Math.round(x.v)])).toEqual([["Indian shares", 100]]);
     expect(etfSplit(ins, "LIQUIDCASE")).toEqual([{ k: "Overnight lending", v: 100, c: "etp-zD" }]);
     expect(etfSplit(ins, "HDFCSML250")).toBeNull();
-    expect(screen.getByText(/MON100's five largest holdings · listed abroad/)).toBeTruthy();
+    expect(screen.getByText(/MON100's five largest holdings · Listed abroad/)).toBeTruthy();
     expect(screen.getByText("Not compared with FinLit readings: listed abroad.")).toBeTruthy();
     act(() => { dispatchEvent(new CustomEvent("eq-jump", { detail: "etp-move" })); });
     expect(screen.getByRole("tab", { name: /How ETFs move together/ }).getAttribute("aria-selected")).toBe("true");
@@ -66,7 +66,7 @@ describe("What's inside (pack 03 §3)", () => {
     // task #390 (file 34, I5): the figure in words, then the part of their weekly moves in common
     expect(pairText(d, ins, rk, "NIFTYBEES", "SBINIFTY50")).toBe("NIFTYBEES and SBINIFTY50: 1.00. Closely linked: about 100% of their weekly moves in common. They keep 100.0% of their money in the same 50 stocks. The same index, different fund houses.");
     expect(pairText(d, ins, rk, "NIFTYBEES", "GOLDBEES")).toBe("NIFTYBEES and GOLDBEES: 0.03. Barely linked: about 0% of their weekly moves in common. Different kinds of asset, the same fund house.");
-    expect(document.querySelector(".etp-twicecard")!.textContent).toMatch(/NIFTYBEES \(Nippon India\) and SBINIFTY50 \(SBI\) · same 50 stocks · move together 1\.00 · costs and trading differ: NIFTYBEES trades ₹[\d,.]+ Cr a day, SBINIFTY50 ₹[\d,.]+ Cr\./);
+    expect(document.querySelector(".etp-twicecard")!.textContent).toMatch(/NIFTYBEES \(Nippon India\) and SBINIFTY50 \(SBI\) · Same 50 stocks · Move together 1\.00 · Costs and trading differ: NIFTYBEES trades ₹[\d,.]+ Cr a day, SBINIFTY50 ₹[\d,.]+ Cr\./);
     expect(screen.getByText("HDFCSML250 and the others")).toBeTruthy();
     act(() => { dispatchEvent(new CustomEvent("eq-jump", { detail: "etp-sizes" })); });
     expect(screen.getByText("The midcap ETF is mostly large here")).toBeTruthy();
@@ -89,7 +89,7 @@ describe("Risk analytics (pack 03 §4)", () => {
   it("leads against the Nifty 500, with the window of each figure", () => {
     expect(riskLede(rk)).toEqual({ lead: "Your list moves less than the Indian market.", rest: "It has moved 0.63% for every 1% move in the Nifty 500, and over 3 years it has swung 10.6% in a typical year against 14.6% for the Nifty 500 (3 yrs, daily)." });
     expect(glanceTiles(rk).map((t) => [t.k, t.v, t.vs])).toEqual([["Typical swing in a year · 3 yrs", "10.6%", "Nifty 500: 14.6% (3 yrs, daily)"], ["Worst fall from a high · 3 yrs", "−8.8%", "Nifty 500: −18.8%"],
-      ["In the 10 worst weeks · past year", "−1.6%", "Nifty 500: −2.8%"], ["Moves with the Nifty 500", "0.63×", "market: 1.00×"]]);   // task #390 (file 34, R2a, W11)
+      ["In the 10 worst weeks · Past year", "−1.6%", "Nifty 500: −2.8%"], ["Moves with the Nifty 500", "0.63×", "market: 1.00×"]]);   // task #390 (file 34, R2a, W11)
   });
   it("builds the list's beta by type, liquid as 0, and shows the three figures and the readings", () => {
     const g = byType(rk);

@@ -31,6 +31,7 @@ import { usePortfolio } from "../lib/portfolio";
 import { useWatchlist } from "../lib/watchlist";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import "../styles/company-timeline.css";
+import { capFirst } from "../lib/dots";
 
 type Cat = "top" | "wl" | "pf";
 type Dur = "all" | "0" | "7" | "30" | "90";
@@ -265,8 +266,8 @@ function EveryCompany({ cat, mine, from, d, keep, topic, sub }: { cat: Set<Cat>;
   if (scoped && !mine.length) return <div className="card ctl-empty"><b>No companies here yet</b><p>Add companies to a <Link to="/watchlist">watchlist</Link> or your <Link to="/holdings">portfolio</Link> to follow their filings, or tick Top stories.</p></div>;
   return (
     <>
-      <div className="ctl-bar"><span><b>{nf(rows.length)}</b> {rows.length === 1 ? "item" : "items"} {keep && inDates.length !== rows.length ? `of ${nf(inDates.length)} loaded` : more ? "loaded" : "shown"} · {who}</span>
-        <span className="ctl-hint">{topic ? `${TL[topic]}${sub ? ` · ${sub}` : ""}` : "Filings, news and presentations"} · newest first</span></div>
+      <div className="ctl-bar"><span><b>{nf(rows.length)}</b> {rows.length === 1 ? "item" : "items"} {keep && inDates.length !== rows.length ? `of ${nf(inDates.length)} loaded` : more ? "loaded" : "shown"} · {capFirst(who)}</span>
+        <span className="ctl-hint">{topic ? `${TL[topic]}${sub ? ` · ${capFirst(sub)}` : ""}` : "Filings, news and presentations"} · Newest first</span></div>
       {list.isError && <div className="formerr">The timeline could not be loaded. Please try again shortly.</div>}
       {list.isLoading && <div className="skeleton" style={{ height: 320 }} aria-busy="true" aria-label="Loading the timeline" />}
       {!list.isLoading && !list.isError && !rows.length && <div className="card ctl-empty"><b>Nothing matches these filters{more ? " in what is loaded" : ""}</b>

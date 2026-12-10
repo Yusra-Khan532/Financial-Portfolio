@@ -90,7 +90,7 @@ describe("item 2's note: the dashboard says 'held' only for a share with a quant
     const lists = stockLists(followed, new Set(), new Set(["SAMBHV", "TCS"]));
     const inv = buildInv(lists, followed, [], [], new Map(), new Map(), new Map([["TCS", 10]]));
     const sub = (s: string) => inv.all.find((r) => r.symbol === s)!.sub;
-    expect(sub("TCS")).toBe("TCS Ltd · held");
-    expect(sub("SAMBHV")).toBe("Sambhv Steel · in portfolio");
+    expect(sub("TCS")).toBe("TCS Ltd · Held");
+    expect(sub("SAMBHV")).toBe("Sambhv Steel · In portfolio");
   });
 });

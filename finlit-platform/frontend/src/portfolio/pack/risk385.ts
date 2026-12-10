@@ -6,6 +6,7 @@ import type { RiskAnswer, RiskShare, RiskSize, RangeKey } from "../../lib/eqRisk
 import { SIZE_C } from "../../lib/keyAnswers";
 import { BETA_RANGE_WORD, MINUS, andList, betaRangeWord, cap1, countOf, indexName, numWord, pctText, shareText, signedNum, times, type KeyFig } from "../shared";
 import { dateFormat } from "../../lib/format";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export type Basis = "value" | "equal";
 /** The answer the page reads: by what is held now when the server sent it, else equal amounts. */
@@ -50,8 +51,8 @@ const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: 
 
 /** The one small line under the four boxes: how they are measured, and to which week (open item 1: the list and the index the same way). */
 export function measureLine(r: RiskAnswer, basis: Basis, idxName: string) {
-  return `How these are measured: ${basis === "value" ? "each share by what you hold now" : "equal amounts in each share"} · swing and worst fall: 3 years of weekly closes, the list and the ${idxName} alike · `
-    + `moves with its markets and the 10 worst weeks: the past year of weekly closes · all to ${day(r.to)} · ${countOf(r.counted, "share")} counted`;
+  return `How these are measured: ${basis === "value" ? "each share by what you hold now" : "equal amounts in each share"} · Swing and worst fall: 3 years of weekly closes, the list and the ${idxName} alike · `
+    + `Moves with its markets and the 10 worst weeks: the past year of weekly closes · All to ${day(r.to)} · ${capFirst(countOf(r.counted, "share"))} counted`;
 }
 
 /** Open item 3: which shares drop out of the beta and the swing, and why, by name. Empty when every share is counted. */
@@ -99,15 +100,15 @@ export function riskKeyFigs(r: RiskAnswer, bySize: Record<string, { list: number
 // ------------------------------------------------------------------------------------------------ the folded summaries on a phone (file 33, rows 213–217)
 export function foldLines(r: RiskAnswer, bySize: Record<string, { list: number; risk: number }>, nameOf: (s: string) => string) {
   const w = r.betas.weighted;
-  const sb = r.sizes.filter((s) => s.n).map((s) => { const o = overallOf(s.downPer100, s.upPer100); return o ? `${s.size}: ${o.word.toLowerCase()}` : ""; }).filter(Boolean).join(" · ");
+  const sb = r.sizes.filter((s) => s.n).map((s) => { const o = overallOf(s.downPer100, s.upPer100); return o ? `${s.size}: ${o.word.toLowerCase()}` : ""; }).filter(Boolean).map(afterDot).join(" · ");
   const rows = SIZE_ORDER.filter((k) => bySize[k]).map((k) => [k, bySize[k]] as const).sort((a, b) => b[1].risk - a[1].risk);
   const mr = rows.find(([, x]) => x.risk > x.list + 1) ?? rows[0];
   const hi = r.shares.filter((s) => s.beta != null).sort((a, b) => (b.beta as number) - (a.beta as number))[0];
   const fall = w == null ? null : Math.round(w * 100) / 10;
   return {
     glance: glanceLede(r, { name: "Nifty 50", swing: null }).lead,
-    keys: w == null ? "Where the list's risk sits, in three answers" : `Moves ${times(w)} as much as its markets${mr ? ` · ${Math.round(mr[1].risk)}% of the ups and downs from ${mr[0].toLowerCase()} companies` : ""}`,
-    build: w == null ? "Not enough prices for a reading yet" : `Moves ${times(w)} as much as its markets${r.betas.weightedBand ? ` · ${rangeWord(r.betas.weightedBand)}` : ""}`,
+    keys: w == null ? "Where the list's risk sits, in three answers" : `Moves ${times(w)} as much as its markets${mr ? ` · ${capFirst(Math.round(mr[1].risk))}% of the ups and downs from ${mr[0].toLowerCase()} companies` : ""}`,
+    build: w == null ? "Not enough prices for a reading yet" : `Moves ${times(w)} as much as its markets${r.betas.weightedBand ? ` · ${capFirst(rangeWord(r.betas.weightedBand))}` : ""}`,
     sizeb: sb || "Each size against the index of companies its size",
     mr: mr ? `${mr[0]} companies: ${shareText(mr[1].list)} of the list, ${shareText(mr[1].risk)} of the ups and downs` : "Each part's share of the list beside its share of the ups and downs",
     fall: fall == null ? "What a 10% fall in the market has meant for the list" : `Your list would fall about ${fall.toFixed(1)}% if the market fell 10%`,

@@ -21,6 +21,7 @@ import "../discovery/discover.css";
 import "../styles/news-page.css";
 import { JournalStrip } from "./NewsJournal";   // task #535: the newest News Journal posts above the filings
 import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 const KIND = "news,result" as const;
 const PAGE = 60;
@@ -108,7 +109,7 @@ export function NewsPage() {
           <button key={k} type="button" className={"ui-tab chip-b" + (f.topic === k ? " on" : "")} aria-pressed={f.topic === k} onClick={() => set({ topic: k, cat: "" })}>{l}{c && <>{" "}<span>{nf(tN[k] || 0)}</span></>}</button>))}
       </div>
       <Chips chips={chips} unset={unset} />
-      <div className="dbx-rbar"><span className="dbx-cnt">{c ? <><b>{nf(total)}</b> {noun} · {span}</> : "Counting the filings…"}</span><span className="p4-hint">Exchange news and results filings · newest first</span></div>
+      <div className="dbx-rbar"><span className="dbx-cnt">{c ? <><b>{nf(total)}</b> {noun} · {capFirst(span)}</> : "Counting the filings…"}</span><span className="p4-hint">Exchange news and results filings · Newest first</span></div>
       {failed && <div className="formerr">News could not be loaded. Please try again shortly.</div>}
       {/* task #542 (M9b): rows with the message inside while the filings load, and no "0 filings" or 0 on the chips before the count is in */}
       {loading && <RowSkeleton label="Loading the exchange filings, newest first…" rows={8} rowHeight={48} />}

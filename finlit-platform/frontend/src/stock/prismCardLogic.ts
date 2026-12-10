@@ -76,7 +76,7 @@ export const horizonCaption = (h: Pick<TechHorizon, "horizon">): string | null =
 export function signalsLine(h: Pick<TechHorizon, "availableCount" | "requiredCount"> & { youngListing?: boolean }): string | null {
   if (h.requiredCount <= 0) return null;
   // task #247: a young listing is scored on every row as the indicator reads it; the count is of the rows with a full reading
-  return h.youngListing ? `${h.availableCount} of ${h.requiredCount} signals complete · young listing` : `${h.availableCount} of ${h.requiredCount} signals available`;
+  return h.youngListing ? `${h.availableCount} of ${h.requiredCount} signals complete · Young listing` : `${h.availableCount} of ${h.requiredCount} signals available`;
 }
 /** What a screen reader hears for one horizon panel. */
 export function horizonLabel(title: string, h: TechHorizon): string {

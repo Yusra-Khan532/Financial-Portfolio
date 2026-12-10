@@ -28,7 +28,7 @@ export function BoardNote({ board, compact = false }: { board?: string; compact?
   if (!me.signedIn) return <p className="fo-board" role="note"><b>Each plan has its own board.</b> Members talk with others on a plan at their own level. <Link to={`/login?next=${encodeURIComponent(here())}`}>Sign in</Link> (free) to see yours.</p>;
   if (!on) return null;
   const name = BOARD_NAME[on];
-  if (compact && !(board && board !== me.board)) return <p className="fo-board fo-board-sm" role="note" data-board={on}><b>{name} board</b> · seen by {name} members only</p>;
+  if (compact && !(board && board !== me.board)) return <p className="fo-board fo-board-sm" role="note" data-board={on}><b>{name} board</b> · Seen by {name} members only</p>;
   return <p className="fo-board" role="note" data-board={on}><b>{name} board.</b> {board && board !== me.board ? `You are looking at the ${name} board as a moderator.` : `Only ${name} members can read and reply here, and what you post is seen by ${name} members only.`}</p>;
 }
 
@@ -252,7 +252,7 @@ export function ThreadView({ id, onBack, backLabel, header }: { id: number; onBa
       <article className="fo-op-post card">
         <Vote p={t} onChange={refresh} />
         <div className="fo-op-main">
-          <div className="fo-card-meta"><Avatar name={t.author.handle} /><b>{t.author.handle}</b>{t.author.staff && <em className="fo-staff">FinLit team</em>}<span aria-hidden="true">·</span><span>{ago(t.createdAt)}</span>{t.editedAt && <span>· edited</span>}</div>
+          <div className="fo-card-meta"><Avatar name={t.author.handle} /><b>{t.author.handle}</b>{t.author.staff && <em className="fo-staff">FinLit team</em>}<span aria-hidden="true">·</span><span>{ago(t.createdAt)}</span>{t.editedAt && <span>· Edited</span>}</div>
           {!edit && <h2>{t.title}</h2>}
           {t.note && <div className="fo-note">{t.note}</div>}
           {!edit && t.body !== null && <Body text={t.body} />}

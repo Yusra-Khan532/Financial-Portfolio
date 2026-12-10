@@ -16,6 +16,7 @@ import { PasswordField } from "./PasswordField";
 import { DEMO } from "../lib/demo";
 import { AccountAiHistory } from "../components/AccountAiHistory";   // task #349 PR 2: FinLit AI history
 import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 const TABS = [["", "Profile", "users"], ["security", "Security", "lock"], ["appearance", "Appearance", "spark"], ["ai", "FinLit AI", "chat"], ["plan", "Plan", "crown"]] as const;
 const msg = (e: unknown) => e instanceof ApiError ? e.body.detail || "Something went wrong." : "We could not reach FinLit. Check your connection.";
@@ -135,7 +136,7 @@ function Security() {
         <div className="row between"><h2>Where you are signed in</h2>{(sessions.data?.sessions.length || 0) > 1 && <button className="btn" onClick={() => others.mutate()} disabled={others.isPending}>Sign out everywhere else</button>}</div>
         <ul className="sess">{sessions.data?.sessions.map((s) => (
           <li key={s.id}><span className="sess-i"><Icon name={/mobile|android|iphone/i.test(s.agent) ? "phone" : "table"} /></span>
-            <span><b>{browser(s.agent)}</b>{s.current && <span className="chip gain" style={{ marginLeft: 8 }}>This device</span>}<small>Active {when(s.lastSeenAt)} · {s.ip || "unknown IP"}</small></span>
+            <span><b>{browser(s.agent)}</b>{s.current && <span className="chip gain" style={{ marginLeft: 8 }}>This device</span>}<small>Active {when(s.lastSeenAt)} · {capFirst(s.ip || "Unknown IP")}</small></span>
             {!s.current && <button className="btn" onClick={() => end.mutate(s.id)}>Sign out</button>}</li>))}</ul>
         {sessions.isError && <div className="formerr">{msg(sessions.error)}</div>}
       </section>

@@ -57,8 +57,8 @@ describe("the word tables read the calmer words and keep the codes", () => {
   });
   it("the bounce cell and its hover text", () => {
     const r = (type: string) => ({ last_thrust: { type, sessions_ago: 3 } }) as unknown as GroupRow;
-    expect(bouncedShort(r("CAP"))).toBe("3d · deep fall");
-    expect(bouncedShort(r("C"))).toBe("3d · fall");
+    expect(bouncedShort(r("CAP"))).toBe("3d · Deep fall");
+    expect(bouncedShort(r("C"))).toBe("3d · Fall");
     const t = { type: "CAP", sessions_ago: 3 } as Parameters<typeof thrustText>[0];
     expect(thrustText(t)).toMatch(/^After a deep fall/);
     expect(OLD.test(thrustHelp(t))).toBe(false);

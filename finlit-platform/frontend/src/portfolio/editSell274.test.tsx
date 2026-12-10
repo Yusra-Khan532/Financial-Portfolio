@@ -67,7 +67,7 @@ describe("the Edit window", () => {
     render(<EditWindow p={lotsOf(H)} symbol="TIPSMUSIC" title="TIPSMUSIC" name="Tips Music Ltd" onClose={onClose} onRemove={onRemove} />);
     expect(screen.getAllByLabelText(/Quantity in buy/)).toHaveLength(2);
     expect(document.body.textContent).toMatch(/₹8,400/);                                  // 12 × 700
-    expect(document.body.textContent).toMatch(/20 shares · average ₹780\.00 · invested ₹15,600/);
+    expect(document.body.textContent).toMatch(/20 shares · Average ₹780\.00 · Invested ₹15,600/);
     fireEvent.click(screen.getByRole("button", { name: "Remove from your list" }));
     expect(screen.getByRole("heading", { name: "Remove TIPSMUSIC?" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Remove" }));

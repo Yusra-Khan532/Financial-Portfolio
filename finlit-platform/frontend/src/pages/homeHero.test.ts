@@ -29,7 +29,7 @@ describe("landing hero (#121)", () => {
     expect(tsx).not.toContain("Explore the platform");
     expect(tsx).toContain("See a sample company report");
     for (const t of ["Check a company you own", "Updated after every market close"]) expect(tsx).toContain(t);
-    expect(tsx).toContain("Information only, not investment advice.");
+    expect(tsx).toContain("Updated after every market close · Information only · Not investment advice");   // task #599: no commas or full stops on the strip
   });
   it("drops the #118 pieces the picture does not have; the only 'free' is the 29 Nov pack's Start free button", () => {
     for (const gone of ["hh-feats", "hh-curve", "hh-swoosh", "Research with", "Explore every listed company"]) expect(tsx).not.toContain(gone);

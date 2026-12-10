@@ -146,7 +146,7 @@ describe("16 Score and views: What your ETFs cost, then the three views (task #3
     const cards = [...document.querySelectorAll("button.px-vw")];
     expect(cards.map((t) => t.querySelector(".px-k")!.firstChild!.textContent)).toEqual(["Your ETFs", "What's inside", "Risk analytics"]);
     expect(cards.map((t) => t.querySelector(".px-k em")!.textContent)).toEqual(["You are here", "Open →", "Open →"]);
-    expect(cards.map((t) => t.querySelector(".px-v")!.textContent)).toEqual(["4 ETFs", "About 400 companies", "Lower · moves 0.54×"]);
+    expect(cards.map((t) => t.querySelector(".px-v")!.textContent)).toEqual(["4 ETFs", "About 400 companies", "Lower · Moves 0.54×"]);
     expect(cards.map((t) => t.querySelector(".px-x")!.textContent)).toEqual(["SILVERBEES trades 0.48% below its value", "Through 2 share ETFs · 4 sizes · 12 macro sectors", "Swings 17.0% a year; the Nifty 500 14.4%"]);
     expect(document.body.textContent).not.toMatch(/seen three ways|Not opened yet|β/);
   });
@@ -208,11 +208,11 @@ describe("18 Filters in one row: Find an ETF · Type ▾ · Fund house ▾ · Co
   });
 });
 
-describe("8 ETF column and Tracks · type; 3 Edit | Sell", () => {
-  it("the ETF column has the symbol, name, ISIN and Edit | Sell; Tracks · type names the index and the type", async () => {
+describe("8 ETF column and Tracks · Type; 3 Edit | Sell", () => {
+  it("the ETF column has the symbol, name, ISIN and Edit | Sell; Tracks · Type names the index and the type", async () => {
     await open();
     const heads = [...document.querySelectorAll("table.x-grp thead tr:last-child th")].map((t) => t.textContent!.replace(/[▲▼]/g, "").trim());
-    expect(heads.slice(0, 3)).toEqual(["ETF", "Tracks · type", "Qty"]);
+    expect(heads.slice(0, 3)).toEqual(["ETF", "Tracks · Type", "Qty"]);
     const mid = row("MID150BEES");
     expect(mid.querySelector("th")!.textContent).toBe("MID150BEESNippon India ETF Nifty Midcap 150INF204KB1V68Edit|Record a sale");   // task #390 (E1)
     expect(mid.querySelector(".etp-tracks")!.textContent).toBe("Nifty Midcap 150Indian shares");
@@ -299,7 +299,7 @@ describe("9 Key figures under the main section of each view; 5 company chips", (
       "How much does it swing in a year? 17.0% in a typical year, against 14.4% for the Nifty 500"]);
     expect(document.querySelectorAll(".ptk-kf-f")).toHaveLength(0);
   });
-  it("a Key figures card with nothing to say is skipped, and the section hides to a slim card with Hidden · its subtitle and Show ▾", async () => {
+  it("a Key figures card with nothing to say is skipped, and the section hides to a slim card with Hidden · Its subtitle and Show ▾", async () => {
     const l = FX("list") as { items: { premium: number | null }[] }; l.items.forEach((e) => { e.premium = null; }); st.list = l;
     await open();
     openKf();
@@ -325,7 +325,7 @@ describe("19 What changed at the companies inside your ETFs", () => {
     const rows = [...sec.querySelectorAll(".wc-rows li")].slice(0, 2);
     expect(rows.map((r) => r.querySelector(".wc-cow")!.textContent)).toEqual(["Welspun Corp0.36% of your ETFs · SMALL250", "GE Vernova T&D India0.33% of your ETFs · MID150BEES"]);
     expect(rows.map((r) => r.querySelector(".wc-k")!.textContent)).toEqual(["Order win · 3 filings", "Order win"]);   // E8a
-    expect(rows.map((r) => r.querySelector(".wc-t")!.textContent!.replace(/New$/, ""))).toEqual(["3 order wins in 90 days · the subjects are in Discover", "1 order win in 90 days · the subjects are in Discover"]);
+    expect(rows.map((r) => r.querySelector(".wc-t")!.textContent!.replace(/New$/, ""))).toEqual(["3 order wins in 90 days · The subjects are in Discover", "1 order win in 90 days · The subjects are in Discover"]);
     expect(within(rows[0] as HTMLElement).getByRole("link", { name: "Details in Discover" }).getAttribute("href")).toBe("/discover/changes/order?q=Welspun%20Corp");
     expect(within(rows[1] as HTMLElement).getByRole("link", { name: "Details in Discover" }).getAttribute("href")).toBe("/discover/changes/order?q=GE%20Vernova%20T%26D%20India");
     expect(sec.querySelector(".wc-st")!.textContent).toBe("2 new since your last visit on 12 Nov");
@@ -338,18 +338,18 @@ describe("19 What changed at the companies inside your ETFs", () => {
 });
 
 describe("Risk: the window of every beta and index figure (fixes 4, 5) and the level sentence (fix 3)", () => {
-  it("prints 'vs Nifty 500 · weekly · past year' under each beta and the index's window beside its swing", async () => {
+  it("prints 'vs Nifty 500 · Weekly · Past year' under each beta and the index's window beside its swing", async () => {
     await open("/etf-portfolio?view=risk&step=all");
     expect(text(".etp-level")).toBe("A little higher than the Nifty 500, because three of your four ETFs swing more than it.");
     expect(document.querySelector(".eqr-tiles")!.textContent).toMatch(/Nifty 500: 14\.4% \(3 yrs, daily\)/);
     const each = document.querySelector(".eqr-each")!;
-    expect([...each.querySelectorAll(".etp-win")].map((w) => w.textContent)).toEqual(Array(4).fill("vs Nifty 500 · weekly · past year"));
+    expect([...each.querySelectorAll(".etp-win")].map((w) => w.textContent)).toEqual(Array(4).fill("vs Nifty 500 · Weekly · Past year"));
     expect(document.body.textContent).not.toMatch(/1\.04/);   // the 3-year daily beta (betaDaily3y) is not shown
   });
   it("the Your ETFs table's Risk columns print the window under each beta and the list's", async () => {
     await open();
     fireEvent.click(within(screen.getByRole("group", { name: "Columns" })).getByRole("button", { name: "Risk" }));
-    expect([...document.querySelectorAll(".mff-t .etp-win")].map((w) => w.textContent)).toEqual(Array(5).fill("vs Nifty 500 · weekly · past year"));
+    expect([...document.querySelectorAll(".mff-t .etp-win")].map((w) => w.textContent)).toEqual(Array(5).fill("vs Nifty 500 · Weekly · Past year"));
   });
 });
 

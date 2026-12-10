@@ -41,7 +41,7 @@ export function Snapshot({ rows, loading }: { rows: Row[]; loading: boolean }) {
       {list.length ? list.map((r) => <Link key={r.symbol} to={`/stocks/${r.symbol}`} className="dsh-mv"><b><CoLogo symbol={r.symbol} name={r.name} size={20} inline />{titleOf(r)}</b><span className={cls}>{sgn(r.change_pct)}</span></Link>) : <p className="dsh-note">{pick.note ?? `No ${title} in this group today.`}</p>}</div>
   );
   return (
-    <Card id="snapshot" title={<>Market snapshot<Tip text="Market snapshot. How many listed companies rose, fell or did not move on the latest trading day, the move of all of them weighted by company size, and the biggest movers in the Nifty 50, the Nifty 500 or all stocks." label="About “Market snapshot”" /></>} right={<Dd k="Movers in" value={scope} onChange={setScope} options={SCOPES.map(([v, label]) => ({ v, label }))} />} sub={m.n ? <>{m.n.toLocaleString("en-IN")} companies{m.all != null ? <> · cap-weighted move <b className={tone(m.all)}>{sgn(m.all)}</b></> : null}</> : undefined}>
+    <Card id="snapshot" title={<>Market snapshot<Tip text="Market snapshot. How many listed companies rose, fell or did not move on the latest trading day, the move of all of them weighted by company size, and the biggest movers in the Nifty 50, the Nifty 500 or all stocks." label="About “Market snapshot”" /></>} right={<Dd k="Movers in" value={scope} onChange={setScope} options={SCOPES.map(([v, label]) => ({ v, label }))} />} sub={m.n ? <>{m.n.toLocaleString("en-IN")} companies{m.all != null ? <> · Cap-weighted move <b className={tone(m.all)}>{sgn(m.all)}</b></> : null}</> : undefined}>
       {loading || !m.n ? <Rows n={4} h={34} /> : <>
         <div className="dsh-lh first">Breadth</div>
         <div className="dsh-breadth" role="img" aria-label={`${m.adv} rising, ${m.dec} falling, ${m.flat} unchanged`}><i className="up" style={{ flex: m.adv || 0.01 }} /><i style={{ flex: Math.max(m.flat, 0.01) }} /><i className="down" style={{ flex: m.dec || 0.01 }} /></div>
@@ -77,7 +77,7 @@ export function Sectors({ rows, loading }: { rows: Row[]; loading: boolean }) {
       <span className={"v " + tone(s.move)}>{Math.abs(s.move) < 0.005 ? "0.00%" : sgn(s.move)}</span></div>
   );
   return (
-    <Card id="sectors" title="Sectors today" sub={middle ? `NSE's sectors · top ${EDGE} and bottom ${EDGE} by cap-weighted move · companies above ₹100 crore` : "NSE's sectors · cap-weighted move, ranked · companies above ₹100 crore"}>
+    <Card id="sectors" title="Sectors today" sub={middle ? `NSE's sectors · Top ${EDGE} and bottom ${EDGE} by cap-weighted move · Companies above ₹100 crore` : "NSE's sectors · Cap-weighted move, ranked · Companies above ₹100 crore"}>
       {loading || !board.length ? <Rows n={8} h={26} /> : <>
         <div className="dsh-sec" id="dsh-sec-list">
           {top.map(row)}

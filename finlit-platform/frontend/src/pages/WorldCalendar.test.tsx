@@ -97,7 +97,7 @@ describe("Economic calendar (Part 8)", () => {
     const mac = screen.getByRole("heading", { name: "World macro, read for India" }).closest("section")!;
     expect(within(mac).getByText("4.12%")).toBeTruthy();
     expect(within(mac).getByText("−0.03 pts on the day")).toBeTruthy();
-    expect(within(mac).getByText(/Federal Reserve \(H\.15\) · End of day · as of 7 Dec 2026/)).toBeTruthy();
+    expect(within(mac).getByText(/Federal Reserve \(H\.15\) · End of day · As of 7 Dec 2026/)).toBeTruthy();
     expect(within(mac).getByText(/No close stored yet/)).toBeTruthy();
     expect(within(mac).getByRole("link", { name: "Driver: US yields" }).getAttribute("href")).toBe("/world/drivers/us-yields");
   });

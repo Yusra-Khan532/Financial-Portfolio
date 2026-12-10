@@ -14,6 +14,7 @@ import { TIER } from "../lib/ui";
 import { PLAN_FOR_PRISM } from "../lib/planGates";
 import { LEVELS, LEVEL_LABEL, useClassification, type Classification } from "../lib/taxonomy";
 import type { Profile } from "../lib/api";
+import { capFirst } from "../lib/dots";
 
 /** "What do the dots mean?" popover: the six FinLit Prism dots and the colour rule. Closes on Escape or a click elsewhere. */
 function DotsLegend() {
@@ -64,10 +65,10 @@ export const PRISM_WORDS = PRISM_EDGES.map(([, w]) => w);
  *  `compact` (the slim company bar): the lock line alone. Nothing of the company's own score is in the page. */
 export function PrismLock({ compact = false }: { compact?: boolean }) {
   const tip = `FinLit Prism, FinLit's only company score, is part of the ${TIER[PLAN_FOR_PRISM].n} plan.`;
-  if (compact) return <Link className="hs-badge band-na hs-lock" to="/plans" title={tip}><Icon name="lock" /><span className="hs-bk">FinLit Prism · {TIER[PLAN_FOR_PRISM].n}</span></Link>;
+  if (compact) return <Link className="hs-badge band-na hs-lock" to="/plans" title={tip}><Icon name="lock" /><span className="hs-bk">FinLit Prism · {capFirst(TIER[PLAN_FOR_PRISM].n)}</span></Link>;
   return (
     <div className="hs-tz" role="group" aria-label={`FinLit Prism, locked: part of the ${TIER[PLAN_FOR_PRISM].n} plan`}>
-      <span className="hs-tz-h"><Icon name="lock" />FinLit Prism · {TIER[PLAN_FOR_PRISM].n}</span>
+      <span className="hs-tz-h"><Icon name="lock" />FinLit Prism · {capFirst(TIER[PLAN_FOR_PRISM].n)}</span>
       <span className="hs-tz-w" aria-label={`It rates every company ${PRISM_WORDS.join(", ")}`}>{PRISM_WORDS.map((w) => <i key={w} data-band={prismWordBand(null, w)}>{w}</i>)}</span>
       <Link className="hs-tz-go" to="/plans" title={tip}>See what it says<Icon name="arrow" /></Link>
     </div>

@@ -26,6 +26,7 @@ import type { View } from "./EquityPack";
 import "./eq-top.css";
 import { PageTabs } from "../../components/PageTabs";
 import { dateFormat } from "../../lib/format";
+import { capFirst } from "../../lib/dots";
 
 export const EQ_VIEWS: View[] = ["portfolio", "diversification", "risk"];
 export const EQ_VIEW_NAME: Record<View, string> = { portfolio: "Portfolio", diversification: "Diversification", risk: "Risk" };
@@ -60,9 +61,9 @@ export function priceStamp(iso: string | null | undefined): string | null {
   const d = new Date(iso.length <= 10 ? iso + "T00:00:00+05:30" : iso);
   if (Number.isNaN(+d)) return null;
   const day = dateFormat({ day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(d);
-  if (iso.length <= 10) return `Prices at close · ${day}`;
+  if (iso.length <= 10) return `Prices at close · ${capFirst(day)}`;
   const [h, m] = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).split(":").map(Number);
-  return h * 60 + m >= 15 * 60 + 29 || h < 9 ? `Prices at close · ${day}` : `Prices at ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} · ${day}`;
+  return h * 60 + m >= 15 * 60 + 29 || h < 9 ? `Prices at close · ${capFirst(day)}` : `Prices at ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} · ${capFirst(day)}`;
 }
 
 // ------------------------------------------------------------------------------------------------ title row
@@ -118,7 +119,7 @@ export function MoneyBox({ t, picker, best, worst, up, down, have, onAdd }: { t:
       </div>
       {(best || worst) && <p className="eqx-day"><span className="eqx-k">Today</span>
         {best && <>best {co(best)} <span className="eqx-up">▲{Math.abs(best.chg).toFixed(2)}%</span></>}{best && worst && " · "}
-        {worst && <>worst {co(worst)} <span className="eqx-dn">▼{Math.abs(worst.chg).toFixed(2)}%</span></>}</p>}
+        {worst && <>{best ? "Worst" : "worst"} {co(worst)} <span className="eqx-dn">▼{Math.abs(worst.chg).toFixed(2)}%</span></>}</p>}
       {t.rate.length > 0 && <p className="eqx-rate" role="note"><b>Buy prices from your statement's Rate.</b> For {t.rate.length === t.n ? `all ${t.n} shares` : `${t.rate.length} of ${t.n} shares`} it is the price{dayLabel(t.rateOn) ? ` of ${dayLabel(t.rateOn)}` : " on the statement's date"}: what the shares were worth that day, not what you paid. So Invested is their value{dayLabel(t.rateOn) ? ` on ${dayLabel(t.rateOn)}` : " that day"}, and Gain or loss counts from that day. Type what you paid under Edit to change it.</p>}
       {t.n > 0 && (all ? <p className="eqx-cov ok" role="note">{t.n === 1 ? "The share has" : `All ${t.n} shares have`} a quantity and buy price, so the money figures cover the whole list.</p>
         : <div className="eqx-cov">
@@ -212,7 +213,7 @@ export function ViewCards({ cards, view, onView, seen }: { cards: ViewCard[]; vi
     <section className="eqx-views" aria-label="The three views">
       <p className="eqx-vh" id="eqx-vhint"><b>Your list, seen 3 ways</b>
         <span className="eqx-prog" aria-hidden="true">{EQ_VIEWS.map((v) => <i key={v} className={seen.has(v) ? "on" : ""} />)}</span>
-        <span>{seen.size} of 3 opened{left.length ? ` · ${left.map((v) => EQ_VIEW_NAME[v]).join(" and ")} still to see` : " · every view seen"}</span></p>
+        <span>{seen.size} of 3 opened{left.length ? ` · ${capFirst(left.map((v) => EQ_VIEW_NAME[v]).join(" and "))} still to see` : " · Every view seen"}</span></p>
       <div className="eqx-tiles" role="tablist" aria-label="Equity portfolio views">{cards.map((c, i) => { const on = c.id === view, fresh = !seen.has(c.id);
         return <div key={c.id} className={"eqx-tile v-" + c.id + (on ? " on" : "") + (fresh ? " fresh" : "")} onClick={() => !on && onView(c.id)}>
           <p className="eqx-tk">{EQ_VIEW_NAME[c.id]}<span onClick={(e) => e.stopPropagation()}><Tip text={c.help} how={c.how} label={`About ${EQ_VIEW_NAME[c.id]}`} /></span></p>

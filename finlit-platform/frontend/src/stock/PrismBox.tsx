@@ -109,7 +109,7 @@ export function PrismBox({ symbol, name, statement, open, onToggle }: { symbol: 
           <header className="pcx-sh">
             <span className="pcx-ic" aria-hidden="true"><Icon name="line" /></span>
             <div className="pcx-ht"><h3 className="pcx-hrow">Technical <span className="pcx-nw">analysis<InfoTip text={TECH_NOTE} end /></span></h3>
-              <p>−100 to +100{asOf ? ` · as of ${dateIN(asOf)}` : ""}<InfoTip end text={`${TECH_SUBTITLE}${asOf ? ` Technical view as of ${dateIN(asOf)}, the last completed trading day it was calculated on.${rep.technical?.refreshing ? " A newer day is being added now." : rep.technical?.stale ? " A newer day is added each evening after the market closes." : ""}` : ""}`} /></p></div>
+              <p>−100 to +100{asOf ? ` · As of ${dateIN(asOf)}` : ""}<InfoTip end text={`${TECH_SUBTITLE}${asOf ? ` Technical view as of ${dateIN(asOf)}, the last completed trading day it was calculated on.${rep.technical?.refreshing ? " A newer day is being added now." : rep.technical?.stale ? " A newer day is added each evening after the market closes." : ""}` : ""}`} /></p></div>
           </header>
           <TechCompact a={a} />
         </div>}

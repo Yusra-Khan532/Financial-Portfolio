@@ -38,7 +38,7 @@ describe("the three filings, point by point", () => {
     // change 8: the key points sit behind a closed "Key points N" drop-down, with Every point inside it
     for (const c of cards) { const kp = c.querySelector("details.fs-kp")!; expect(kp.hasAttribute("open")).toBe(false); expect(kp.querySelector("summary")!.textContent).toMatch(/^Key points \d+▾$/); }
     expect(document.querySelector(".fs-legend")!.textContent).toContain("65–100");
-    expect(document.querySelector(".fs-co")!.textContent).toMatch(/All three together · results filing 40% · earnings call transcript 35% · investor presentation 25%/);
+    expect(document.querySelector(".fs-co")!.textContent).toMatch(/All three together · Results filing 40% · Earnings call transcript 35% · Investor presentation 25%/);
   });
   it("never the words positive, neutral or negative as a label", async () => {
     mount(SAMPLE);
