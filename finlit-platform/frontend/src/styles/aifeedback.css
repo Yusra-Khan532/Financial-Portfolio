@@ -10,3 +10,12 @@
 .aifb-note { margin-left: 6px; font-size: var(--fs-12); color: var(--muted); }
 @media (max-width: 720px) { .aifb-b { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .aifb-b { transition: none; } }
+/* Task #628 (the team's UI issues PDF, issue 13): "Copied ✓" beside Copy, and after a thumbs down on a FinLit AI answer, what went wrong (one tap). */
+.aifb-copied { color: var(--gain); font-weight: 600; }
+.aifb-why { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; flex-basis: 100%; }
+.aifb-r { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 30px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill);
+  background: var(--s1); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; }
+.aifb-r:hover { border-color: var(--gold); }
+.aifb-r:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.aifb-r[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); }
+@media (max-width: 720px) { .aifb-r { min-height: 40px; } }
