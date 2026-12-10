@@ -70,7 +70,9 @@ function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)" };
+  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
+    // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only
+    p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)" };
   if (q.isError) return null;
   return (
     <section className="card acct-c">

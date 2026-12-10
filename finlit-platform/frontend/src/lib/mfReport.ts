@@ -36,11 +36,12 @@ export function pctOfText(s: string | null | undefined): number | null {
 // ------------------------------------------------------------------------------------------------ names
 
 /** A holding's name as shown: the publisher's capitals in name case, without "Limited" / "Ltd", and the fund house's codes in words
- *  (PPFAS lists its tri-party repo as "TRP_021126"; the code is kept beside the words so nothing is guessed). */
+ *  (PPFAS lists its tri-party repo as "TRP_021126": task #635's PDF names it "Tri-party repo (TREPS)", the clearing system's own name; the line as
+ *  published stays in its tip). */
 export function holdingName(raw: string | null | undefined): string {
   const n = String(raw ?? "").trim();
-  const trp = /^TRP_(\d{6})$/i.exec(n);
-  if (trp) return `Tri-party repo (${n} as published)`;
+  if (/^TRP_\d{6}$/i.test(n) || /^(treps|tri-?party repo)\b/i.test(n)) return "Tri-party repo (TREPS)";
+  if (/^net receivables?\s*\/\s*\(?payables?\)?$/i.test(n)) return "Net receivables / (payables)";
   return displayName(n).replace(/\s+(Limited|Ltd\.?)(?=\s|$|\))/gi, "").replace(/\s{2,}/g, " ").trim();
 }
 /** A short name for the boxes of the 10 largest: also without "Inc", "Corp", "Registered Shares", a share class letter and "Corporation of India". */
@@ -74,7 +75,7 @@ export function kindOf(h: Pick<Holding, "assetClass" | "isin" | "industry">): Ki
   return "india";
 }
 
-export type HRow = { i: number; rank: number; name: string; short: string; raw: string; industry: string | null; pct: number; valueLakh: number | null; kind: Kind; symbol: string | null };
+export type HRow = { i: number; rank: number; name: string; short: string; raw: string; industry: string | null; sector: string | null; isin: string | null; pct: number; valueLakh: number | null; kind: Kind; symbol: string | null };
 export type HoldingsModel = {
   rows: HRow[]; top: HRow[]; rest: HRow[]; count: number; top10: number; big: number; small: number; smallPct: number; totalPct: number;
   kinds: { kind: Kind; n: number; pct: number }[]; equity: { n: number; pct: number };
@@ -86,7 +87,7 @@ const r2 = (v: number) => Math.round(v * 100) / 100;
 /** Every count and total of section 06, from the disclosure itself (the pack: "computed from data, never typed"). */
 export function holdingsModel(p: Pick<Portfolio, "holdings" | "summary">): HoldingsModel {
   const rows: HRow[] = p.holdings.filter((h) => h.pct != null && Number.isFinite(h.pct))
-    .map((h, i) => ({ i, rank: 0, raw: h.name, name: holdingName(h.name), short: shortHolding(h.name), industry: h.industry && h.industry !== "Not classified" ? h.industry : null,
+    .map((h, i) => ({ i, rank: 0, raw: h.name, name: holdingName(h.name), short: shortHolding(h.name), industry: h.industry && h.industry !== "Not classified" ? h.industry : null, sector: h.sector || null, isin: h.isin || null,
       pct: h.pct as number, valueLakh: h.valueLakh ?? null, kind: kindOf(h), symbol: h.stockSymbol || null }))
     .sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
   rows.forEach((r, k) => { r.rank = k + 1; });
@@ -104,18 +105,6 @@ export function holdingsModel(p: Pick<Portfolio, "holdings" | "summary">): Holdi
     totalPct: r2(sum(rows.map((r) => r.pct))), kinds, equity: { n: eq.length, pct: r2(sum(eq.map((r) => r.pct))) },
     industries: inds.map((x) => ({ ...x, holdings: byInd.get(x.name) || [] })),
   };
-}
-
-/** The buttons over "The other N holdings": by size and by type, each with its count among those N. */
-export type NameGroup = { key: string; label: string; kind?: Kind; test: (r: HRow) => boolean };
-export function nameGroups(rest: HRow[]): { size: NameGroup[]; type: NameGroup[] } {
-  const size: NameGroup[] = [
-    { key: "all", label: `All ${rest.length}`, test: () => true },
-    { key: "big", label: "1% of the fund or more", test: (r) => r.pct >= 1 },
-    { key: "small", label: "Below 1% of the fund", test: (r) => r.pct < 1 },
-  ];
-  const type: NameGroup[] = KINDS.filter((k) => rest.some((r) => r.kind === k)).map((k) => ({ key: k, kind: k, label: KIND_NAME[k], test: (r: HRow) => r.kind === k }));
-  return { size, type };
 }
 
 // ------------------------------------------------------------------------------------------------ this month's moves

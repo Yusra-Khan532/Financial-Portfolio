@@ -77,7 +77,8 @@ function useCalendarData(kpi: QResp | undefined) {
   const mineInQuarter = sumOf("0000-01-01", "9999-12-31"), mineReported = sumOf("0000-01-01", today), dueMine = sumOf(tomorrow, weekEnd);
   const followed = watched.filter((s) => !held.includes(s)).length;
   const tiles: CalTileProps = { kpi, ahead: ahead.data?.days as CalDayOut[] | undefined, week: weekQ.data, lastDay: lastFull, lastResp: lastQ.data, today,
-    mine: { held: held.length, followed, reported: mineReported, inQuarter: mineInQuarter, dueWeek: dueMine, signedIn: !!user } };
+    mine: { held: held.length, followed, reported: mineReported, inQuarter: mineInQuarter, dueWeek: dueMine, signedIn: !!user,
+      state: mineCal.isError ? "error" : mineList.length > 0 && !mineCal.data ? "loading" : "ready" } };
   const dueWeek = dueThisWeek(ahead.data?.days ?? [], today).week;   // task #542 (M21): the same count as Market events & index
   return { tiles, watched, held, mine, today, picker, weekQ, dueMine, followed, dueWeek };
 }
