@@ -77,7 +77,7 @@ def test_the_reply_itself_gives_no_advice():
 
 
 def test_the_log_keeps_no_email_or_member_and_the_switch_goes_on():
-    sql = (ROOT / "finlit" / "migrations" / "204_ai_advice_refusals.sql").read_text()
+    sql = (ROOT / "finlit" / "migrations" / "208_ai_advice_refusals.sql").read_text()
     table = sql.split("CREATE TABLE IF NOT EXISTS ai_advice_refusals (")[1].split(");")[0].lower()
     assert "question" in table and "rule" in table and "plan" in table and "symbol" in table
     assert "email" not in table and "user" not in table and "member" not in table
@@ -90,6 +90,17 @@ def test_the_refusal_comes_before_the_question_is_counted():
     assert src.index("if kind == \"question\" and guard.find(question):") < at < src.index("n = await quota.take(")
     block = src[at:src.index("return StreamingResponse(refused()")]
     assert "quota.used(" in block and "quota.take(" not in block and "memory.keep" not in block and "redis" not in block
+
+
+def test_no_rule_runs_long_on_any_input():
+    # CodeQL (polynomial regular expression): spaces, repeats and long questions are all answered at once
+    import time
+    for q in ["define stock tip" + " " * 5000 + "!", "what " * 400, "should " + "a " * 2000 + "buy", "will " + "TCS " * 600 + "rise",
+              "where will" + " price" * 500, "what is the target " + "x" * 3000 + " for TCS", ("is it a good " * 300)]:
+        t = time.perf_counter()
+        advice.advice_intent(q)
+        assert time.perf_counter() - t < 0.05, q[:40]
+    assert advice.advice_intent("define stock tip" + " " * 5000 + "?") is None and advice.advice_intent("Should   I\n\tbuy TCS?") == "should_i"
 
 
 # ------------------------------------------------------------------------------------------------ the endpoint
