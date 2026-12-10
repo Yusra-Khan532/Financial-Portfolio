@@ -49,6 +49,8 @@ import { SIDE, SplitDivider, useSideWidth } from "../components/SplitDivider";
 import { CoLogo } from "../components/CoLogo";
 import { PLAN_FOR_SCREENER } from "../lib/planGates";
 import { afterDot, capFirst } from "../lib/dots";
+import { keepParams, notHeldBy, withTraitsLink } from "../p2/traits/screenerLink";   // Phase 2 pack 03: filters from a "Stocks with similar traits" link (an option)
+import { TraitsFrom, useHeldChip } from "../p2/traits/ScreenerFrom";
 
 const Cloud3D = lazy(() => import("../three/Cloud3D"));
 
@@ -100,7 +102,7 @@ const BAND_WORD: Record<string, string> = { strong: "Strong", healthy: "Healthy"
 /** A Prism rating word on the site's three chip colours (green, amber, red). */
 const PRISM_CLASS: Record<string, string> = { strong: "strong", healthy: "healthy", average: "mixed", weak: "watch", poor: "watch" };
 // the industry step is named by its values, NSE's 59 industries (task #64, from #192); "sector" is the old filter of an older link (the company's own label)
-const STEP_NAME: Record<string, string> = { size: "Size", sector: "Sector", macro: "Macro sector", nsector: "Sector", industry: "Industry", index: "Index", band: "rating", model: "the ready-made screens on the plan's score" };
+const STEP_NAME: Record<string, string> = { held: "their named holdings left out", size: "Size", sector: "Sector", macro: "Macro sector", nsector: "Sector", industry: "Industry", index: "Index", band: "rating", model: "the ready-made screens on the plan's score" };
 
 function Checks({ items, picked, toggle, search }: { items: { key: string; label: string; n: number }[]; picked: string[]; toggle: (k: string) => void; search?: boolean }) {
   const [q, setQ] = useState(""), [all, setAll] = useState(false);
@@ -137,7 +139,8 @@ export function ScreenerPro() {
   const nav = useNavigate();
   const cat = useCatalog(), ready = useReady();
   const [params, setParams] = useSearchParams();
-  const init = useRef(decodeState(params.get("s")));
+  const init = useRef(withTraitsLink(params, decodeState(params.get("s"))));
+  const [notHeld, setNotHeld] = useState<string | null>(() => notHeldBy(params));   // p2_traits: an investor's named holdings left out (only from its link)
   const [f, setF] = useState<PState>(init.current.state);
   const [sort, setSort] = useState({ key: init.current.sort || "market_cap", dir: (init.current.dir || "desc") as "asc" | "desc" });
   const [cols, setCols] = useState<string[] | null>(loadCols);
@@ -217,11 +220,11 @@ export function ScreenerPro() {
   const dF = useMemo(() => stack(dq, ready.data?.screens), [dq, ready.data]);
   const safe = useMemo(() => ({ ...dF, ranges: Object.fromEntries(Object.entries(dF.ranges).filter(([k]) => known(k))) }), [dF, data]); // eslint-disable-line react-hooks/exhaustive-deps
   const safeSort = known(sort.key) || sort.key === "name" || sort.key === "symbol" || ratios.some((r) => r.id === sort.key) ? sort : { key: "market_cap", dir: "desc" as const };
-  const body = useMemo(() => toBody(safe, safeSort, asked, dqq, page * PAGE, PAGE, ratios), [safe, safeSort.key, safeSort.dir, asked, dqq, page, ratios]); // eslint-disable-line react-hooks/exhaustive-deps
+  const body = useMemo(() => ({ ...toBody(safe, safeSort, asked, dqq, page * PAGE, PAGE, ratios), ...(notHeld ? { not_held_by: notHeld } : {}) }), [safe, safeSort.key, safeSort.dir, asked, dqq, page, ratios, notHeld]); // eslint-disable-line react-hooks/exhaustive-deps
   const res = useScreen(body, !!data && asked.length > 0);
   const countWith = async (d: Draft): Promise<number> => {      // the drawer's live count: the companies the other rules leave that pass this ratio as well
     const others = ratios.filter((x) => x.id !== d.id), probe: CustomRatio = { ...d, id: ["r1", "r2", "r3", "r4"].find((x) => !others.some((r) => r.id === x)) as string };
-    const r = await apiSend<{ total: number }>("POST", "/api/screener/query", { ...toBody(safe, { key: "market_cap", dir: "desc" }, ["market_cap"], dqq, 0, 1, [...others, probe]), funnel: false });
+    const r = await apiSend<{ total: number }>("POST", "/api/screener/query", { ...toBody(safe, { key: "market_cap", dir: "desc" }, ["market_cap"], dqq, 0, 1, [...others, probe]), ...(notHeld ? { not_held_by: notHeld } : {}), funnel: false });
     return r.total;
   };
   const [chart, setChart] = useState<PanelRow | null>(null), [stepTo, setStepTo] = useState<"first" | "last" | null>(null);
@@ -232,7 +235,7 @@ export function ScreenerPro() {
   const total = res.data?.total ?? 0;
   const onScreens = (f.on ?? []).map((id) => ready.data?.screens.find((x) => x.id === id)).filter((x): x is ReadyScreen => !!x);
 
-  useEffect(() => { const s = encodeState(dq, sort.key, sort.dir); const n = new URLSearchParams(params); s ? n.set("s", s) : n.delete("s"); if (n.toString() !== params.toString()) setParams(n, { replace: true }); }, [dq, sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const s = encodeState(dq, sort.key, sort.dir); const n = keepParams(new URLSearchParams(params), notHeld); s ? n.set("s", s) : n.delete("s"); if (n.toString() !== params.toString()) setParams(n, { replace: true }); }, [dq, sort, notHeld]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // changing a filter a screen set makes it the reader's own: it stays when the screen is turned off, and no screen touches it any more
   const setRange = (k: string, r: Range) => setF((s) => { const ranges = { ...s.ranges }; if (r.min == null && r.max == null) delete ranges[k]; else ranges[k] = r;
@@ -258,7 +261,7 @@ export function ScreenerPro() {
   // Clear all (task #154: back to the normal screen): every filter, the screens that are on, the name search; a custom ratio the member built stays, as a
   // column, only its filter goes (the formula is their own work)
   const clearAll = () => {
-    setF(norm({})); setOrder([]); setFrom(null); setQ("");
+    setF(norm({})); setOrder([]); setFrom(null); setQ(""); setNotHeld(null);
     if (ratios.some((r) => r.op !== "none")) setRatios(ratios.map((r) => (r.op === "none" ? r : { ...r, op: "none" as const })));
   };
   // task #402: the filter list's checkbox: its column, with every company's figure (no range); unticking takes the rule and its column off
@@ -285,6 +288,7 @@ export function ScreenerPro() {
     const name = SHORT[k] ?? m?.label ?? k, v = (x: number) => (m ? fmtMetric(m, x) : String(x));
     return r.min != null && r.max != null ? `${name} ${v(r.min)} to ${v(r.max)}` : r.min != null ? `${name} above ${v(r.min)}` : `${name} below ${v(r.max!)}`;
   };
+  const heldChip = useHeldChip(notHeld, () => setNotHeld(null));
   const chips: { label: string; clear: () => void; title?: string }[] = [
     ...onScreens.map((x) => ({ label: `Screen: ${x.label}`, clear: () => toggleScreen(x) })),
     ...Object.entries(F.ranges as Record<string, Range>).map(([k, r]) => ({ label: rangeText(byKey.get(k), k, r), clear: () => setRange(k, {}),
@@ -294,6 +298,7 @@ export function ScreenerPro() {
     ...f.sectors.map((s) => ({ label: s, clear: () => toggle("sectors", s) })), ...f.industries.map((s) => ({ label: s, clear: () => toggle("industries", s) })),
     ...f.indices.map((s) => ({ label: data?.indices.find((i) => i.code === s)?.label || s, clear: () => toggle("indices", s) })), ...F.caps.map((s) => ({ label: `${s} cap`, clear: () => toggle("caps", s) })),
     ...F.bands.map((s) => ({ label: `FinLit Prism: ${BAND_WORD[s] ?? s}`, clear: () => toggle("bands", s) })),
+    ...(notHeld ? [{ label: heldChip, clear: () => setNotHeld(null) }] : []),
   ];
 
   const nFiltersOn = chips.filter((c) => !c.label.endsWith(" (column)")).length;   // task #383: the filters on, counted on the folded Show filters (the search is not a filter)
@@ -359,7 +364,7 @@ export function ScreenerPro() {
   const funnel = res.data?.funnel ?? [];
   const stepOf = (k: string) => funnel.find((s) => s.key === k);
   const tight = funnel.find((s) => s.after === 0);
-  const removeStep = (k: string) => { if (k === "size") setF((s) => ({ ...s, caps: [] })); else if (k === "sector" || k === "industry") setF((s) => ({ ...s, sectors: [], industries: [] })); else if (k === "macro") setF((s) => ({ ...s, macros: [] })); else if (k === "nsector") setF((s) => ({ ...s, nsectors: [] })); else if (k === "index") setF((s) => ({ ...s, indices: [] })); else if (k === "band") setF((s) => ({ ...s, bands: [] })); else if (k === "model") setF((s) => ({ ...s, model: undefined })); else removeRule(baseOf(k)); };
+  const removeStep = (k: string) => { if (k === "held") setNotHeld(null); else if (k === "size") setF((s) => ({ ...s, caps: [] })); else if (k === "sector" || k === "industry") setF((s) => ({ ...s, sectors: [], industries: [] })); else if (k === "macro") setF((s) => ({ ...s, macros: [] })); else if (k === "nsector") setF((s) => ({ ...s, nsectors: [] })); else if (k === "index") setF((s) => ({ ...s, indices: [] })); else if (k === "band") setF((s) => ({ ...s, bands: [] })); else if (k === "model") setF((s) => ({ ...s, model: undefined })); else removeRule(baseOf(k)); };
   const stepName = (k: string) => STEP_NAME[k] ?? ratios.find((r) => r.id === k)?.name ?? byKey.get(k)?.label ?? k;
 
   const panelRow = (r: (typeof rows)[number]): PanelRow => ({ symbol: r.symbol, name: r.name, sector: r.sector, price: r.v.price ?? null });
@@ -395,6 +400,7 @@ export function ScreenerPro() {
         <button type="button" className={"btn ssw-rtoggle" + (rulesOpen ? "" : " min")} aria-expanded={rulesOpen} aria-controls="ssw-rules" onClick={() => setRulesOpen(!rulesOpen)}>
           <span className="ssw-rt-ico" aria-hidden="true"><Icon name="layers" /></span><b>Filters</b>{nActive + nWaiting ? ` (${nActive + nWaiting})` : ""}{onScreens.length ? ` · ${capFirst(onScreens.length)} ${onScreens.length === 1 ? "screen" : "screens"} on` : ""} · {capFirst(res.data ? `${nf(total, 0)} companies` : "Loading")} <i aria-hidden="true">{rulesOpen ? "▴" : "▾"}</i></button>
 
+        {notHeld && <TraitsFrom slug={notHeld} />}
         <div className={"ssw-work" + (rulesOpen ? "" : " rules-min")} style={{ "--side-w": `${sideW || SIDE.def}px` } as React.CSSProperties}>
           {/* task #383: hidden filters leave a slim vertical "Show filters" on the left (wide screens), as on the Mutual Fund Screener; the table takes the width */}
           {!rulesOpen && <button type="button" className="ssw-showf" onClick={() => setRulesOpen(true)} aria-expanded="false" aria-controls="ssw-rules"><Icon name="panel" /><span>Show filters</span>{nFiltersOn > 0 && <b aria-label={`${nFiltersOn} on`}>{nFiltersOn}</b>}</button>}
