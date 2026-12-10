@@ -1,14 +1,15 @@
 /* Task #624 part 3 (the Mutual funds audit's P3 items). Presentation only. */
 
 /* MF-07: between 520 and 719px of panel the overview's five cells were "three over two" on a six-column grid, so the second row's two cells were
-   wider and the columns did not line up. Three equal columns now: the second row's two cells sit under the first row's, at the same widths. */
+   wider and the columns did not line up. Three equal columns now: the second row's two cells sit under the first row's, at the same widths.
+   :root: this sheet can load before task468.css, so the rules carry one more level. */
 @container (max-width: 719px) {
-  .mf-ov468-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mf-ov468-cell, .mf-ov468-cell:nth-child(n + 4) { grid-column: auto; }
+  :root .mf-ov468-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :root .mf-ov468-cell, :root .mf-ov468-cell:nth-child(n + 4) { grid-column: auto; }
 }
 @container (max-width: 520px) {
-  .mf-ov468-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mf-ov468-cell:first-child { grid-column: 1 / -1; }
+  :root .mf-ov468-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root .mf-ov468-cell:first-child { grid-column: 1 / -1; }
 }
 
 /* MF-11: the header's first row now holds Scheme and the columns outside a group (each spanning both rows) beside the "Returns" heading, and the

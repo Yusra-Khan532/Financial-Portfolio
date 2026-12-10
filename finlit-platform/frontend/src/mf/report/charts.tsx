@@ -48,7 +48,9 @@ export function AreaChart({ t, v, height, hero = false, zero = hero, aria }: { t
   const animate = hero && !drawn.current;
   if (g) drawn.current = true;
   return (
-    <div className="msr-chart" ref={ref} style={{ minHeight: height }} onPointerMove={(e) => pick(e.clientX)} onPointerDown={(e) => pick(e.clientX)} onPointerLeave={() => setHi(null)}
+    // task #624 MF-19: a touch keeps its tip after the finger lifts (a touch's pointerleave fires on lift, which cleared it at once); tapping elsewhere
+    // closes it (blur), as does a mouse leaving the chart
+    <div className="msr-chart" ref={ref} style={{ minHeight: height }} onPointerMove={(e) => pick(e.clientX)} onPointerDown={(e) => pick(e.clientX)} onPointerLeave={(e) => { if (e.pointerType !== "touch") setHi(null); }}
       tabIndex={0} aria-label={aria} onKeyDown={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); setHi((h) => Math.max(0, Math.min(n, (h ?? n) + (e.key === "ArrowLeft" ? -1 : 1)))); } }} onBlur={() => setHi(null)}>
       {g && (
         <svg width={W} height={g.HT} viewBox={`0 0 ${W} ${g.HT}`} role="img" aria-label={aria}>

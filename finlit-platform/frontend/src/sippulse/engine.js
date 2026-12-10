@@ -17,7 +17,7 @@ const pc = (n, d = 1) => sg(n, d, "%");
 const kcr = (n) => (n < 0 ? MINUS : "") + "₹" + (Math.abs(n) >= 1000 ? (Math.abs(n) / 1000).toFixed(1) + "k" : Math.round(Math.abs(n))) + " Cr";
 const lcr = (n, d = 2) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " lakh Cr";
 const sum = (a) => a.reduce((x, y) => x + y, 0);
-const NA = "—";   // task #624 MF-36: the site's one mark for a missing figure (was "n/a")
+const NA = "—";   // task #624 MF-36: the site's one mark for a missing figure (was the letters n/a)
 const SHAPE = ["circle", "square", "triangle"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthOf = (iso) => MONTHS[Number(String(iso).slice(5, 7)) - 1] + " " + String(iso).slice(0, 4);
