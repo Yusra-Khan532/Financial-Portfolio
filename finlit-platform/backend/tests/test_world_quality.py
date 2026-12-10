@@ -38,7 +38,9 @@ def lane(key):
 # ------------------------------------------------------------------------------------------------ the lanes
 def test_each_lane_has_the_promised_thresholds():
     want = {"world_wire": (0.5, 2.0), "world_news": (1.0, 3.0), "world_tone": (3.0, 6.0), "world_markets": (30.0, 54.0),
-            "world_calendar": (24.0, 30.0), "world_stories": (1.0, 3.0), "world_tags": (1.0, 3.0), "world_gauges": (3.0, 6.0)}
+            "world_calendar": (24.0, 30.0), "world_stories": (1.0, 3.0), "world_tags": (1.0, 3.0),
+            "world_events": (1.0, 3.0),   # Part 15 (task #643): the impact engine v2
+            "world_gauges": (3.0, 6.0)}
     assert {x.key: (x.fresh_h, x.stale_h) for x in F.WORLD_LANES} == want
     pub = F.lanes_public()
     assert [p["key"] for p in pub] == list(want) and all(p["promise"] and p["lane"] and p["basis"] for p in pub)
@@ -94,7 +96,8 @@ def test_every_world_dataset_in_the_report_has_a_known_status_when_data_exists()
                            src("gdelt-gkg-en", "coverage-gdelt", ok=NOW - H),
                            src("nasdaq-econ-calendar", "consensus", err=NOW - H, error="HTTP 403"), src("fomc-calendar", "calendar-official", ok=NOW - 30 * H),
                            src("yahoo-chart", "markets-global", ok=NOW - 2 * H)],
-         "world_markets_read": NOW - 5 * H, "world_stories_placed": NOW - 0.2 * H, "world_tags_run": NOW - 0.1 * H, "world_gauges_ran": NOW - 2 * H,
+         "world_markets_read": NOW - 5 * H, "world_stories_placed": NOW - 0.2 * H, "world_tags_run": NOW - 0.1 * H, "world_classify_run": NOW - 0.3 * H,
+         "world_gauges_ran": NOW - 2 * H,
          "world_calendar_data": NOW - 30 * H}
     report = {d.key: d for d in F.judge_world_lanes(f, NOW)}
     assert all(d.status != "unknown" for d in report.values()), {k: d.status for k, d in report.items() if d.status == "unknown"}

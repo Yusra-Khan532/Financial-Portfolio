@@ -5,11 +5,14 @@
 // sectors, industries and basic industries it reaches, with the line, why and caveat from Part 9's rules and the Sector Pulse link. "Companies
 // classified here" lists names for signed-in members only (a visitor reads the count and a sign-in note). Nothing matched: "No India link found",
 // with the reason. Caveats, the as-of and the disclaimer always. Describes; never advises: no company-level direction is ever shown.
+// Part 15 (task #643): when the route carries a v2 part (components/world/ImpactCardV2.tsx: the card, or its "Insufficient evidence" notice), it
+// is shown first and this card follows, unchanged; with no v2 part this card is the whole card, exactly as before.
 // Styles: wim-* in styles/world-impact.css.
 import { useId, useState } from "react";
 import { Link } from "react-router";
 import { EFFECT_MARK, pulseHref } from "../../lib/worldDrivers";
 import { impactWhen, ruleCount, useStoryImpact, type ImpactDriver, type ImpactRule, type StoryImpact } from "../../lib/worldImpact";
+import { ImpactV2View } from "./ImpactCardV2";
 import "../../styles/world-impact.css";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -91,6 +94,12 @@ function DriverBlock({ d }: { d: ImpactDriver }) {
 
 /** The card itself, from a payload. */
 export function ImpactView({ impact, heading = 3 }: { impact: StoryImpact; heading?: 2 | 3 | 4 }) {
+  if (impact.v2) return <div className="wim2-stack"><ImpactV2View v={impact.v2} heading={heading} /><ImpactV1 impact={impact} heading={heading} /></div>;
+  return <ImpactV1 impact={impact} heading={heading} />;
+}
+
+/** The v1 card (Part 10), unchanged. */
+function ImpactV1({ impact, heading }: { impact: StoryImpact; heading: 2 | 3 | 4 }) {
   const H = `h${heading}` as "h2" | "h3" | "h4";
   const hid = useId();
   const when = impactWhen(impact.asOf.taggedAt);

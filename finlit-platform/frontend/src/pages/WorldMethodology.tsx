@@ -133,6 +133,15 @@ function How() {
       <h3 className="wq-h3">Its link to India</h3>
       <p>Every driver has a card in the <Link to="/world/drivers">driver library</Link> that says how it reaches India: the sectors, industries and companies it
         touches, why, and its caveats. A story is read as concerning India when a driver is tagged or an Indian company, place or body is named in it.</p>
+      <h3 className="wq-h3" id="impact-card">Its impact card (AI-assisted)</h3>
+      <p>Each story is given an event type (a rate decision, a tariff, a drug-regulator action and so on) by FinLit's rules first; only the headlines the rules
+        cannot settle are read by the AI router, and a name it adds that FinLit's dictionary did not offer is dropped. A story gets an impact card only when it
+        concerns India and its event is a priority type, a listed company is named or the driver's own series moved well beyond its usual range. The card's
+        sentences are written with the AI router from FinLit's evidence alone: each must cite the channel rule it rests on (and may cite FinLit's statistics
+        and the facts companies disclosed in their filings), keep the rule's direction, carry no figure of its own and pass the advice-word check, or it is
+        dropped; with none left the card reads "Insufficient evidence" and the rule-based card stands alone. Every figure comes from FinLit's own tables.
+        Cards on the largest events are read by the FinLit team before anyone sees them and are labelled "AI-assisted · reviewed"; the others read
+        "AI-assisted · not reviewed". Each sector line carries a confidence tier with its written criteria.</p>
     </section>
   );
 }
