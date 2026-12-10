@@ -163,6 +163,9 @@ track(new MutationObserver(tourTheme)).observe(document.documentElement,{attribu
 var hd=document.querySelector('header.top');if(hd&&getComputedStyle(hd).position==='sticky')document.documentElement.style.setProperty('--lp-top',hd.offsetHeight+'px');else document.documentElement.style.setProperty('--lp-top','0px');
 function spy(){var cur=null;document.querySelectorAll('.lp-nav a[href^="#"]').forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.getBoundingClientRect().top<180)cur=a});document.querySelectorAll('.lp-nav a[href^="#"]').forEach(function(a){a.classList.toggle('on',a===cur)})}
 on(window,'scroll',spy,{passive:true});
+/* task #595: Scroll to explore fades out once the page is scrolled a little (more than 24px) and comes back at the top (landing-overrides.css) */
+function cueFade(){var c=document.querySelector('.hh-top .fl-cue');if(c)c.classList.toggle('fl-cue-off',(window.scrollY||document.documentElement.scrollTop||0)>24)}
+on(window,'scroll',cueFade,{passive:true});cueFade();
 on(document,'click',function(e){var b=e.target.closest('button,a');if(!b)return;
  if(b.dataset.plc){var li=b.closest('.lp-plan'),o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.firstChild.nodeValue=o?'Hide the list ':'See what is in it ';return}
  if(b.dataset.aomore){var ao=b.closest('.lp-ao'),o2=ao.classList.toggle('open');b.setAttribute('aria-expanded',o2);b.firstChild.nodeValue=o2?'Show fewer add-ons ':'Show 6 more add-ons ';return}

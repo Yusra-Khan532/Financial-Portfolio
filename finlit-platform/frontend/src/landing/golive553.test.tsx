@@ -339,6 +339,18 @@ describe("task #553 points 39-40, 74: the hero fills the first screen; Scroll to
     expect(scrolled).toEqual([["platform", { behavior: "smooth", block: "start" }]]);
     stop();
   });
+  it("task #595: after a short scroll the cue fades out by itself, and it comes back at the top (no motion with reduce)", () => {
+    const { container, stop } = landing();
+    const cue = container.querySelector<HTMLElement>(".hh-top .fl-cue")!;
+    const at = (y: number) => { Object.defineProperty(window, "scrollY", { value: y, configurable: true }); act(() => { window.dispatchEvent(new Event("scroll")); }); return cue.classList.contains("fl-cue-off"); };
+    try {
+      expect(cue.classList.contains("fl-cue-off")).toBe(false);   // at the top it shows
+      expect([at(10), at(24), at(25), at(400), at(0)]).toEqual([false, false, true, true, false]);
+    } finally { Object.defineProperty(window, "scrollY", { value: 0, configurable: true }); stop(); }
+    const css = readFileSync(join(__dirname, "landing-overrides.css"), "utf8");
+    expect(css).toContain(".hh-top .fl-cue.fl-cue-off{opacity:0;visibility:hidden;pointer-events:none}");
+    expect(css).toContain("@media (prefers-reduced-motion:reduce){.hh-top .fl-cue{transition:none}}");
+  });
   it("from 761px the hero is one screen under the header (--hero-h from the header's height); on a phone it keeps its natural height", () => {
     const hdr = document.createElement("header"); hdr.className = "top"; Object.defineProperty(hdr, "offsetHeight", { value: 65 }); document.body.prepend(hdr);
     try {
