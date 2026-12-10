@@ -44,6 +44,9 @@ while the desk is closed to the caller, like the driver library (Part 9):
                                              tabs' counts, "Updated HH:MM IST" and the held-back counter; cached like the list
     GET  /api/world/stories/{id}             adds the importance parts, every report's stored details (an official release's agency, form and
                                              items) and the story's timeline; 404 for a story that is not on the desk
+Part 17 (sector heat, task #642, D95) adds two filters to /stories and /counts: tagged= (Part 10's matched drivers, at the card's score) and
+reach= (NSE sector codes the story's matched drivers reach through Part 9's active rules), so a heat-map cell opens the desk on exactly its
+stories; /counts adds their chips. The base copy's generation now includes the tag job's. The heat map itself: world/sector_heat_api.py.
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -256,10 +259,13 @@ def desk_headers(who: str, personal: bool = False) -> Dict[str, str]:
 
 
 async def desk_base(request: Request, now: Optional[datetime] = None) -> Dict[str, Any]:
-    """The desk's shared copy (world/desk.py via stories_view.build_base): Redis, a minute, under the clusterer's and the wire's generations."""
+    """The desk's shared copy (world/desk.py via stories_view.build_base): Redis, a minute, under the clusterer's, the wire's and (Part 17) the
+    tag job's generations, so a story's Part 10 drivers (the tagged and reach filters) are never older than the tags themselves."""
+    from .impact import GEN_KEY as TAG_GEN
     store = request.app.state.store
     try:
-        gen = f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
+        gen = (f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
+               f".{int(await store.redis.get(TAG_GEN) or 0)}")
     except Exception:
         gen = "0"
     now = now or clock()
@@ -279,18 +285,21 @@ async def desk_base(request: Request, now: Optional[datetime] = None) -> Dict[st
 
 
 def _filters(tab: str, region: str, hours: int, min_outlets: int, market: str, corporate: str, country: str, outlet: str, driver: str, sector: str,
-             importance: str, official: str, lang: str, symbols: str, q: str) -> desk.Filters:
+             importance: str, official: str, lang: str, symbols: str, q: str, tagged: str = "", reach: str = "") -> desk.Filters:
     return desk.parse(tab=tab, region=region, hours=hours, min_outlets=min_outlets, market=market, corporate=corporate, country=country,
                       outlet=outlet, driver=driver, sector=sector, importance=importance, official=official, lang=lang, symbols=symbols, q=q,
-                      bands=tuple(wire_view.BANDS))
+                      bands=tuple(wire_view.BANDS), tagged=tagged, reach=reach)
 
 
 @router.get("/stories")
 async def stories_route(request: Request, region: str = "", hours: int = 48, min_outlets: int = 1, limit: int = 20, offset: int = 0, tab: str = "",
                         market: str = "", corporate: str = "", country: str = "", outlet: str = "", driver: str = "", sector: str = "",
-                        importance: str = "", official: str = "", lang: str = "", symbols: str = "", q: str = "") -> Response:
+                        importance: str = "", official: str = "", lang: str = "", symbols: str = "", q: str = "", tagged: str = "",
+                        reach: str = "") -> Response:
+    """Part 17 (D95): tagged= (Part 10's drivers) and reach= (NSE sectors reached through Part 9's rules) open the desk on a heat-map cell."""
     who = await desk_gate(request)
-    f = _filters(tab, region, hours, min_outlets, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q)
+    f = _filters(tab, region, hours, min_outlets, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q,
+                 tagged, reach)
     now = clock()
     base = await desk_base(request, now)
     body = await stories_view.latest(request.app.state.store, filters=f, limit=max(1, min(stories_view.MAX_LIMIT, limit)), now=now,
@@ -301,10 +310,10 @@ async def stories_route(request: Request, region: str = "", hours: int = 48, min
 @router.get("/counts")
 async def counts_route(request: Request, hours: int = 48, tab: str = "", market: str = "", corporate: str = "", country: str = "", outlet: str = "",
                        driver: str = "", sector: str = "", importance: str = "", official: str = "", lang: str = "", symbols: str = "",
-                       q: str = "") -> Response:
+                       q: str = "", tagged: str = "", reach: str = "") -> Response:
     """Part 6: the numbers on the desk's region tabs and filter chips, the held-back counter and "Updated HH:MM IST"."""
     who = await desk_gate(request)
-    f = _filters(tab, "", hours, 1, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q)
+    f = _filters(tab, "", hours, 1, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q, tagged, reach)
     now = clock()
     body = await stories_view.counts(request.app.state.store, f, now=now, base=await desk_base(request, now))
     return Response(content=orjson.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))

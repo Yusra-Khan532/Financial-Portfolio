@@ -1,0 +1,155 @@
+/* Sector heat from world events and the analog explorer (/world/sectors; Global Desk Part 17, task #642, docs/WORLD.md D93-D96). Every class starts
+   with wsh- so nothing else on the site changes. Text, borders and surfaces come from the shared tokens, so light and dark follow the site's theme.
+   The heat ramp is ONE hue (blue), five ordinal steps light to dark, chosen separately for each theme and checked with the dataviz validator
+   (--ordinal): light on the card surface #FCFAF5 (step 1 at 2.31:1), dark on #121317 (step 1 at 2.65:1), both monotone with visible gaps. The
+   shade only marks intensity; the number in each cell wears the text tokens on its own small surface, never the ramp colour. The grid scrolls
+   sideways inside its own box (the sector column stays put), never the page; at 390 px the toolbar wraps. */
+.wsh { --wsh-s1: #1757ac; --wsh-s2: #2370cd; --wsh-s3: #338ced; --wsh-s4: #6aabf1; --wsh-s5: #9dc8f7; }
+:root[data-theme="light"] .wsh { --wsh-s1: #6aabf1; --wsh-s2: #338ced; --wsh-s3: #2370cd; --wsh-s4: #1757ac; --wsh-s5: #0e3d7e; }
+.wsh { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.wsh small { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wsh-admin { margin: 0; padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wsh-closed { padding: 18px; display: grid; gap: 10px; justify-items: start; }
+.wsh-closed h2 { margin: 0; }
+.wsh-closed p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); max-width: 70ch; }
+.wsh-skel { height: 420px; }
+.wsh-skel-s { height: 120px; }
+.wsh-lead { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); max-width: 90ch; }
+.wsh-panel { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+
+/* tabs (they wrap on a phone, never scroll the page) */
+.wsh-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.wsh-tabs button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text);
+  font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; cursor: pointer; }
+.wsh-tabs button:hover { border-color: var(--border-strong); }
+.wsh-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wsh-tabs button[aria-selected="true"] { border-color: var(--ui-on-bg); background: var(--ui-on-bg); color: var(--ui-on-fg); }
+
+/* the toolbar */
+.wsh-heat, .wsh-an { display: grid; gap: 12px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.wsh-an h2 { margin: 0; }
+.wsh-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.wsh-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.wsh-seg::-webkit-scrollbar { display: none; }
+.wsh-seg button { flex: none; min-height: 32px; }
+.wsh-seg button[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); }
+.wsh-label { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill);
+  font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--text); letter-spacing: .02em; }
+.wsh-asof { margin: 0 0 0 auto; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wsh-line, .wsh-note, .wsh-hint, .wsh-empty { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); max-width: 90ch; }
+.wsh-line { color: var(--text); }
+.wsh-empty { padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); color: var(--text); }
+.wsh-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); max-width: 100%; min-width: 0; }
+.wsh-pick select { min-height: 36px; flex: 1 1 220px; min-width: 0; max-width: 100%; padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s2); color: var(--text); font: inherit; }
+
+/* the grid */
+.wsh-gridbox { display: grid; gap: 6px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.wsh-scroll { position: relative; overflow-x: auto;   /* relative: the screen-reader lines (position absolute) stay inside the scrolling box, never widen the page */
+   max-width: 100%; border: 1px solid var(--border); border-radius: var(--r-card, 12px); background: var(--s1); overscroll-behavior-x: contain; }
+.wsh-scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wsh-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wsh-grid th, .wsh-grid td { padding: 0; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle; background: var(--s1); }
+.wsh-grid thead th { position: sticky; top: 0; z-index: 1; padding: 8px 6px; font-weight: 600; color: var(--text); vertical-align: bottom; }
+.wsh-grid .wsh-sec { position: sticky; left: 0; z-index: 2; width: 180px; min-width: 168px; max-width: 200px; padding: 6px 10px; text-align: left; font-weight: 600;
+  color: var(--text); border-right: 1px solid var(--border); white-space: normal !important; }
+.wsh-grid thead .wsh-sec { z-index: 3; }
+.wsh-grid .wsh-br { width: 84px; min-width: 76px; max-width: 96px; white-space: normal !important; padding: 6px 8px; color: var(--text); font-variant-numeric: tabular-nums; border-right: 1px solid var(--border); }
+.wsh-grid thead .wsh-br { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+.wsh-col { min-width: 84px; max-width: 120px; }
+.wsh-col a { display: block; color: var(--text); text-decoration: none; }
+.wsh-col a:hover { text-decoration: underline; }
+.wsh-col small { display: block; font-weight: 400; }
+/* a macro sector's label sits in the sticky name column (two columns wide), so it stays in view while the grid scrolls sideways */
+.wsh-grid .wsh-macro th { padding: 12px 10px 4px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase !important;
+  letter-spacing: .06em !important; width: auto; max-width: none; }
+.wsh-grid .wsh-macro td { height: auto; }
+.wsh-td { width: 84px; height: 44px; }
+/* the hit target is the whole cell (84 x 44), larger than the shaded mark inside it */
+.wsh-cell { position: relative; display: grid; place-items: center; width: 100%; height: 44px; color: var(--text); text-decoration: none; border-radius: 6px; }
+.wsh-cell:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.wsh-fill { position: absolute; inset: 5px 6px; border-radius: 4px; background: var(--wsh-fill, transparent); }
+.wsh-cell:hover .wsh-fill { box-shadow: 0 0 0 2px var(--s1), 0 0 0 3px var(--text); }
+.wsh-v { position: relative; min-width: 26px; padding: 1px 5px; border-radius: 999px; background: var(--s1); color: var(--text); font-size: var(--fs-12); line-height: var(--lh-12);
+  font-weight: 600; font-variant-numeric: tabular-nums; }
+.wsh-s0 { --wsh-fill: transparent; }
+.wsh-cell.wsh-s0 .wsh-fill { border: 1px dashed var(--border-strong); }
+.wsh-s1 { --wsh-fill: var(--wsh-s1); } .wsh-s2 { --wsh-fill: var(--wsh-s2); } .wsh-s3 { --wsh-fill: var(--wsh-s3); }
+.wsh-s4 { --wsh-fill: var(--wsh-s4); } .wsh-s5 { --wsh-fill: var(--wsh-s5); }
+.wsh-none { color: var(--faint); font-size: var(--fs-16, 16px); }
+.wsh-dash { color: var(--faint); cursor: help; }
+.wsh-dash small { color: var(--muted); }
+
+/* the tooltip (hover and focus) and the pinned panel (tap) */
+.wsh-tip { position: fixed; z-index: 60; width: min(340px, calc(100vw - 16px)); padding: 12px 14px; display: grid; gap: 8px; border: 1px solid var(--border-strong);
+  border-radius: 10px; background: var(--s3); color: var(--text); box-shadow: 0 14px 34px -18px rgba(0, 0, 0, .55); font-size: var(--fs-13); line-height: var(--lh-13); pointer-events: none; }
+.wsh-tip p { margin: 0; }
+.wsh-tip-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wsh-tip-h span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.wsh-tip-why, .wsh-tip-note { color: var(--muted); }
+.wsh-tip-note { font-size: var(--fs-12); line-height: var(--lh-12); }
+.wsh-tip ul, .wsh-tip ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.wsh-tip-rules li { display: grid; gap: 2px; }
+.wsh-tip-rules span { color: var(--text); }
+.wsh-tip-st { padding-top: 6px !important; border-top: 1px solid var(--border); }
+.wsh-tip-st li { display: grid; gap: 1px; }
+.wsh-tip-go { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.wsh-tip-pinned { pointer-events: auto; left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; max-height: 70vh; overflow-y: auto; }
+@media (min-width: 720px) { .wsh-tip-pinned { left: auto; right: 16px; bottom: 16px; width: 380px; } }
+.wsh-x { margin-left: auto; min-width: 36px; min-height: 36px; border: 1px solid var(--border); border-radius: 999px; background: var(--s2); color: var(--text); cursor: pointer; }
+
+/* the legend */
+.wsh-legend { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.wsh-ramp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--text); }
+.wsh-ramp ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.wsh-ramp li, .wsh-k2 { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.wsh-k { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.wsh-sw { display: inline-block; width: 22px; height: 14px; border-radius: 3px; background: var(--wsh-fill); }
+.wsh-sw.wsh-s0 { border: 1px dashed var(--border-strong); }
+.wsh-legend-lines { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* the drivers, the method, the disclaimer */
+.wsh-drivers, .wsh-method { padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); font-size: var(--fs-13); line-height: var(--lh-13); }
+.wsh-drivers summary, .wsh-method summary { cursor: pointer; font-weight: 600; color: var(--text); min-height: 32px; display: flex; align-items: center; }
+.wsh-drivers > ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+@media (min-width: 900px) { .wsh-drivers > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wsh-drivers li { display: grid; gap: 4px; min-width: 0; }
+.wsh-drivers p { margin: 0; }
+.wsh-d-h { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.wsh-d-h span, .wsh-d-m { color: var(--muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+.wsh-drivers ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.wsh-drivers ol li { display: list-item; }
+.wsh-drivers ol small { display: block; }
+.wsh-method ul { margin: 8px 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); }
+.wsh-method p { margin: 0; color: var(--muted); }
+.wsh-disc { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* the tables (table view, analogs, coverage, events): they scroll inside their own box */
+.wsh-tables { display: grid; gap: 12px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.wsh-tw { position: relative; max-width: 100%; overflow-x: auto; }
+.wsh-t { width: 100%; border-collapse: collapse; font-size: var(--fs-13); line-height: var(--lh-13); font-variant-numeric: tabular-nums; }
+.wsh-t th, .wsh-t td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+.wsh-t .fp-l { text-align: left; }
+.wsh-t thead th { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.wsh-t tbody th { font-weight: 600; color: var(--text); }
+.wsh-cap { caption-side: top; text-align: left; padding: 0 0 6px; font-weight: 600; color: var(--text); }
+.wsh-small td { color: var(--muted); }
+.wsh-idx th, .wsh-idx td { background: var(--s2); }
+.wsh-facts { margin: 0; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .wsh-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wsh-facts div { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.wsh-facts dt { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.wsh-facts dd { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
+.wsh-cov, .wsh-ev { display: grid; gap: 8px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.wsh-cov h3, .wsh-ev h3 { margin: 8px 0 0; font-size: var(--ui-fs-h3, 16px); }
+
+@media (max-width: 560px) {
+  .wsh-asof { margin-left: 0; flex-basis: 100%; }
+  .wsh-grid .wsh-sec { width: 118px; min-width: 112px; max-width: 124px; font-size: var(--fs-12); line-height: var(--lh-12); }
+  .wsh-grid .wsh-br { width: 64px; min-width: 60px; max-width: 70px; padding: 6px 4px; }
+  .wsh-grid .wsh-macro th { width: auto; max-width: none; }
+  .wsh-col { min-width: 72px; }
+  .wsh-td { width: 72px; }
+}
+@media (forced-colors: active) {
+  .wsh-fill, .wsh-sw { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
