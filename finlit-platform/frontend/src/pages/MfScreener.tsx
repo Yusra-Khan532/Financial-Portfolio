@@ -220,7 +220,7 @@ export function MfScreenerPage() {
       </div>
       {/* Task #373 (team, 24 Nov 2026): the disclaimer as a neat drop-down. Task #379: under both columns, the full width of the page (the team's red box). The statutory mutual fund line stays in view in the closed row; the rest opens below. */}
       <footer className="mfs-fine faint" aria-label="How to read this page">
-        <details className="mfs-disc">
+        <details className="mfs-disc" data-own-disc="">
           <summary><span className="mfs-disc-k">Disclaimer</span><b className="mfs-disc-l">Mutual fund investments are subject to market risks; read all scheme-related documents carefully.</b>
             <span className="mfs-disc-more" aria-hidden="true">Details<i className="mfs-disc-chev" /></span></summary>
         <p><b>{DISCLAIMER}</b> The figures describe past data; they are not a recommendation.</p>

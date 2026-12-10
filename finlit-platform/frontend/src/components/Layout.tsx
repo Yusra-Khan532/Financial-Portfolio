@@ -12,6 +12,7 @@ import { useWarmMyCompanies } from "../lib/mycompanies";
 import { AccountNotice, AlertToasts } from "./Notifications";
 import { AssistantLauncher } from "./AssistantLauncher";
 import { PageFaqs } from "./PageFaqs";
+import { PageDisclaimer } from "./PageDisclaimer";   // tasks #593 / #627: the Disclaimer drop-down under every feature page
 import { LogoCredit } from "./CoLogo";
 import { EnquiryProvider, useEnquiry } from "./Enquiry";
 import { InfoProvider } from "./Info";
@@ -142,7 +143,7 @@ export function Layout() {
         <SiteHeader onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}
         <AdminViewStrip />
-        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Outlet /></ErrorBoundary><PageFaqs /></main>
+        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Outlet /></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
         {!bare && <Footer />}
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />

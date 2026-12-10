@@ -62,7 +62,7 @@ describe("Prism report", () => {
     expect(t).toContain("Valuation against the benchmark");
     expect(t).toContain("Industry P/E median 38.00×");
     expect(t).toContain("Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.");
-    expect((html.match(/class="pzr-disc"/g) || []).length).toBe(1);
+    expect((html.match(/class="mfs-disc pzr-disc"/g) || []).length).toBe(1);   // tasks #593 / #627: the Disclaimer drop-down
     expect(t).toContain("not all of them are shown in this report");
     expect(t).toContain("Show as table");
   });

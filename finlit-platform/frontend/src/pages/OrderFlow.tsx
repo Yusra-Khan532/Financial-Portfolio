@@ -33,6 +33,7 @@ import { dateFormat } from "../lib/format";
 import "../styles/portfolio-disc.css";
 import "../styles/tradinglab.css";
 import "../styles/orderflow.css";
+import { DiscDrop } from "../components/DiscDrop";
 
 export const FLOW_TABS = [
   { id: "depth", name: "Market depth", ready: true },
@@ -52,6 +53,7 @@ export const FLOW_TABS = [
 ];
 
 const DISCLAIMER = "Order Flow describes how F&O stocks are moving from exchange prices and futures open interest, worked out by fixed formulas and shown with a delay of a few minutes. It does not tell anyone to buy, sell or hold, it never places an order, and a build-up or a count of facts is not a forecast. Intraday and F&O trading carry a high risk of loss; most people who trade them lose money. Information only, not investment advice.";
+const FNO_RISK = "Intraday and F&O trading carry a high risk of loss; most people who trade them lose money.";
 
 // ------------------------------------------------------------------------------------------------------------------ charts
 
@@ -712,7 +714,8 @@ export function OrderFlowPage() {
             <Link key={t.id} to={t.id === "depth" ? "/lab/flow" : `/lab/flow?view=${t.id}`} className="oflow-tab" aria-current={view === t.id ? "page" : undefined}>{t.name}</Link>)}</nav>
           <Flow view={view} />
         </>}
-        <div className="pdisc tlab-disc" role="note" aria-labelledby="oflow-disc-h"><h2 id="oflow-disc-h">Disclaimer</h2><p>{DISCLAIMER}</p></div>
+        {/* tasks #593 / #627: the Disclaimer drop-down of every page; the F&O risk line stays in view in its closed row */}
+        <DiscDrop className="tlab-disc" tag="h2" lead={FNO_RISK}><p>{DISCLAIMER}</p></DiscDrop>
       </div></section>
     </>
   );

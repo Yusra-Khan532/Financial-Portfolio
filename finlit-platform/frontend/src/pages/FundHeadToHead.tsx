@@ -394,7 +394,7 @@ export function FundHeadToHead() {
             </div>
           </div>
         )}
-        <Foot facts={d || funds.data || cats.data || null} />
+        <Foot facts={d || funds.data || cats.data || null} fold />   {/* tasks #593 / #627: the Disclaimer drop-down, as on every page */}
       </div>
     </>
   );
