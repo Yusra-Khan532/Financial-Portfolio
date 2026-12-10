@@ -12,7 +12,6 @@
 .wsh-closed p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); max-width: 70ch; }
 .wsh-skel { height: 420px; }
 .wsh-skel-s { height: 120px; }
-.wsh-lead { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); max-width: 90ch; }
 .wsh-panel { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 
 /* tabs (they wrap on a phone, never scroll the page) */
@@ -76,6 +75,8 @@
 .wsh-none { color: var(--faint); font-size: var(--fs-16); }
 .wsh-dash { color: var(--faint); cursor: help; }
 .wsh-dash small { color: var(--muted); }
+.wsh-dash-br { display: inline-grid; justify-items: center; gap: 1px; }
+.wsh-dash-br small { font-size: var(--fs-12); line-height: var(--lh-12); white-space: normal; }
 
 /* the tooltip (hover and focus) and the pinned panel (tap) */
 .wsh-tip { position: fixed; z-index: 60; width: min(340px, calc(100vw - 16px)); padding: 12px 14px; display: grid; gap: 8px; border: 1px solid var(--border-strong);

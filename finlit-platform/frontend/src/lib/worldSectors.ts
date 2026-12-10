@@ -21,7 +21,7 @@ export interface LinkedCell {
 }
 export interface OpenCell { driver: string; linked: false; intensity: null; step: null; why: string }
 export type HeatCell = LinkedCell | OpenCell;
-export interface Breadth { value: number | null; counted?: number | null; state?: string | null; date?: string | null; href?: string | null; why: string | null }
+export interface Breadth { value: number | null; counted?: number | null; state?: string | null; date?: string | null; href?: string | null; why: string | null; note?: string | null }
 export interface HeatRow { code: string; name: string; macro: string; macroCode: string; factorSector: { code: string; name: string; share: number | null } | null; breadth: Breadth; cells: HeatCell[] }
 export interface HeatColumn { code: string; name: string; family: string; move: string; href: string; stories: number; sectorsReached: number; factor: HeatMove | null; topStories: HeatStory[]; active: "stories" | "move" }
 export interface SectorHeat {
@@ -70,6 +70,7 @@ export const useEvents = (on: boolean, kind: string) => useQuery<Events, ApiErro
 
 // ------------------------------------------------------------------------------------------------ the page's own words
 export const PAGE_TITLE = "Sector heat from world events";
+/** The document description (the browser tab and link previews); the page itself prints the short header line and the "not a forecast" label. */
 export const PAGE_LINE = "Which Indian sectors today's world drivers touch through FinLit's channel rules, and what past episodes of sharp market moves show. An exposure map, not a forecast.";
 export const NOT_A_FORECAST = "Exposure map, not a forecast";
 export const CLOSED_LINE = "Sector heat shows which Indian sectors the world drivers in the news touch, and the analog explorer shows how sectors moved after past episodes. It opens with the rest of the Global Desk; the sources it will read are listed now.";

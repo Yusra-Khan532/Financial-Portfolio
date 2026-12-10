@@ -21,8 +21,8 @@ import {
 import "../styles/world-sectors.css";
 
 const LINKS = ["/sectors", "/sectors/rotation"];
-/** The page header's one line (the founder's rule for the Global Desk pages: never cut by the header's two-line clamp at 390 px); the longer
- *  PAGE_LINE is printed under the header. */
+/** The page header's one line (the founder's rule for the Global Desk pages: never cut by the header's two-line clamp at 390 px). The longer
+ *  PAGE_LINE is the document description only, so the top of the page never says the same thing twice. */
 export const SECTORS_HEAD = "Which Indian sectors today's world drivers touch, and what past episodes show.";
 
 function LockExample() {
@@ -66,7 +66,6 @@ export function WorldSectorsPage() {
   return (
     <div className="wrap wsh">
       <PageHeader plan="gold" title={PAGE_TITLE} eyebrow="Global Desk" description={SECTORS_HEAD} links={LINKS} learn={false} />
-      <p className="wsh-lead">{PAGE_LINE}</p>
       {status.data?.adminOnly && <p className="wsh-admin" role="note">Administrators only: members see this page once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
       <div className="wsh-tabs" role="tablist" aria-label="Sector heat views">
         <button type="button" role="tab" id="wsh-t-heat" aria-controls="wsh-p" aria-selected={tab === "heat"} onClick={() => set({ tab: "" })}>Heat map</button>
@@ -199,8 +198,19 @@ function Grid({ v, cols }: { v: SectorHeat; cols: HeatColumn[] }) {
   );
 }
 
+/** A blank figure: the dash, a few words of the reason beside it, and the full reason on hover and for a screen reader. */
+function Blank({ note, why }: { note: string; why: string }) {
+  return <span className="wsh-dash" title={why}><span aria-hidden="true">— </span><small aria-hidden="true">{note}</small><span className="sr-only">{why}</span></span>;
+}
+
 function BreadthValue({ b }: { b: HeatRow["breadth"] }) {
-  if (b.value == null) return <span className="wsh-dash" title={b.why || undefined}><span aria-hidden="true">—</span><span className="sr-only">{b.why}</span></span>;
+  // a blank always shows its reason: a few words under the dash, the full reason on hover and for a screen reader (and in the table view)
+  if (b.value == null) {
+    const why = b.why || "Sector Pulse gives no figure for this sector.";
+    return (<span className="wsh-dash wsh-dash-br" title={why}>
+      <span aria-hidden="true">—</span><small aria-hidden="true">{b.note || "No figure"}</small><span className="sr-only">{why}</span>
+    </span>);
+  }
   const txt = `${Math.round(b.value)}%`;
   return b.href ? <Link to={b.href} title={`${b.counted ?? "—"} stocks counted · ${day(b.date)}`}>{txt}</Link> : <span>{txt}</span>;
 }
@@ -260,7 +270,7 @@ function HeatTable({ v }: { v: SectorHeat }) {
           return (<tr key={`${r.code}-${x.driver}`}>
             <th scope="row" className="fp-l">{r.name}</th><td className="fp-l"><Link to={col.href}>{col.name}</Link></td><td>{x.intensity}</td>
             <td>{x.coverage.part.toFixed(1)} <small>({x.coverage.stories})</small></td><td>{x.factor.part.toFixed(1)}</td>
-            <td className="fp-l">{x.rules[0] ? `${x.rules[0].mechanism || x.rules[0].channel}: ${x.rules[0].line}` : "—"}</td>
+            <td className="fp-l">{x.rules[0] ? `${x.rules[0].mechanism || x.rules[0].channel}: ${x.rules[0].line}` : UNLINKED}</td>
             <td className="fp-l"><Link to={x.deskHref}>Open {x.coverage.stories} on the Global Desk</Link></td></tr>);
         }) : <tr><td colSpan={7} className="fp-l">{v.empty || "No linked cell in this window."}</td></tr>}</tbody>
       </table></div>
@@ -360,14 +370,14 @@ function TriggerFacts({ t, snapshotAsOf }: { t: Trigger; snapshotAsOf: string })
 function AnalogLine({ r }: { r: AnalogRow }) {
   const idx = r.entityType === "index";
   const name = idx ? "Nifty 500 (its own return)" : r.name;
-  const sample = r.sampleStart ? `${day(r.sampleStart)} – ${day(r.sampleEnd)}` : "—";
+  const sample = r.sampleStart ? `${day(r.sampleStart)} – ${day(r.sampleEnd)}` : <Blank note="No episodes" why="No past episode of this trigger has figures for this sector yet, so there are no sample dates." />;
   if (r.status !== "ok") {
     return (<tr className="wsh-small" title={r.line}><th scope="row" className="fp-l">{name}</th><td>{r.n}</td>
       <td colSpan={3} className="fp-l">{SMALL_N}: {r.n} of {r.nNeeded} needed</td><td className="fp-l">{sample}</td></tr>);
   }
   const k = r.hitRate != null ? Math.round(r.hitRate * r.n) : null;
   return (<tr title={r.line} className={idx ? "wsh-idx" : undefined}><th scope="row" className="fp-l">{name}</th><td>{r.n}</td><td>{pct(r.median)}</td>
-    <td>{pct(r.q1)} to {pct(r.q3)}</td><td>{k != null ? `${k} of ${r.n} (${share(r.hitRate)})` : "—"}{idx ? " positive" : ""}</td><td className="fp-l">{sample}</td></tr>);
+    <td>{pct(r.q1)} to {pct(r.q3)}</td><td>{k != null ? `${k} of ${r.n} (${share(r.hitRate)})${idx ? " positive" : ""}` : <Blank note="Not counted" why="FinLit's analog figures give no share positive for this row." />}</td><td className="fp-l">{sample}</td></tr>);
 }
 
 function CoverageTable({ t, v }: { t: Trigger; v: NonNullable<ReturnType<typeof useAnalogs>["data"]> }) {
@@ -383,9 +393,9 @@ function CoverageTable({ t, v }: { t: Trigger; v: NonNullable<ReturnType<typeof 
         <tbody>{t.episodes.map((e) => {
           const c = by.get(e.episode);
           return (<tr key={e.episode}><td>{e.episode}</td><td className="fp-l">{day(e.start)}</td><td className="fp-l">{day(e.end)}</td>
-            <td>{e.size == null ? "—" : `${e.size > 0 ? "+" : ""}${e.size.toFixed(t.unit === "basis points" ? 0 : 1)}${t.unit === "basis points" ? " bp" : "%"}`}</td>
+            <td>{e.size == null ? <Blank note="Not measured" why="The episode's size was not recorded with it." /> : `${e.size > 0 ? "+" : ""}${e.size.toFixed(t.unit === "basis points" ? 0 : 1)}${t.unit === "basis points" ? " bp" : "%"}`}</td>
             <td className="fp-l">{e.status === "open" ? "Open" : "Closed"}</td>
-            <td className="fp-l">{c?.perDay != null ? `${c.perDay} over ${c.days} ${c.days === 1 ? "day" : "days"}` : <span className="wsh-dash">— <small>{c?.why || cov.why || "Not counted."}</small></span>}</td></tr>);
+            <td className="fp-l">{c?.perDay != null ? `${c.perDay} over ${c.days} ${c.days === 1 ? "day" : "days"}` : <span className="wsh-dash"><span aria-hidden="true">— </span><small>{c?.why || cov.why || "Not counted."}</small></span>}</td></tr>);
         })}</tbody>
       </table></div>}
     </section>
@@ -419,9 +429,10 @@ function EventStudies({ on, params, set }: { on: boolean; params: URLSearchParam
           <div className="tw wsh-tw"><table className="wsh-t" data-testid="wsh-events">
             <thead><tr><th scope="col" className="fp-l">Sector or group</th><th scope="col">N</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Positive</th><th scope="col">Sign test p</th><th scope="col">Placebo share</th><th scope="col" className="fp-l">Sample</th></tr></thead>
             <tbody>{v.rows.filter((r) => r.window === w).map((r) => r.status !== "ok"
-              ? <tr key={`${r.entity}-${r.window}`} className="wsh-small" title={r.line}><th scope="row" className="fp-l">{r.name}</th><td>{r.n}</td><td colSpan={5} className="fp-l">{SMALL_N}: {r.n} of {r.nNeeded} needed</td><td className="fp-l">{r.sampleStart ? `${day(r.sampleStart)} – ${day(r.sampleEnd)}` : "—"}</td></tr>
+              ? <tr key={`${r.entity}-${r.window}`} className="wsh-small" title={r.line}><th scope="row" className="fp-l">{r.name}</th><td>{r.n}</td><td colSpan={5} className="fp-l">{SMALL_N}: {r.n} of {r.nNeeded} needed</td><td className="fp-l">{r.sampleStart ? `${day(r.sampleStart)} – ${day(r.sampleEnd)}` : <Blank note="No events" why="No event of this kind has figures for this row yet, so there are no sample dates." />}</td></tr>
               : <tr key={`${r.entity}-${r.window}`} title={r.line}><th scope="row" className="fp-l">{r.name}</th><td>{r.n}</td><td>{pct(r.meanCar)}</td><td>{pct(r.medianCar)}</td><td>{share(r.positiveShare)}</td>
-                <td>{r.signP == null ? "—" : r.signP.toFixed(2)}</td><td>{r.placeboP == null ? "—" : r.placeboP.toFixed(2)}</td><td className="fp-l">{day(r.sampleStart)} – {day(r.sampleEnd)}</td></tr>)}
+                <td>{r.signP == null ? <Blank note="Not tested" why="Every event's return was exactly zero, so the sign test has nothing to count." /> : r.signP.toFixed(2)}</td>
+                <td>{r.placeboP == null ? <Blank note="Not run" why="Too few sessions lie away from the events to draw placebo dates from, so no placebo share is given." /> : r.placeboP.toFixed(2)}</td><td className="fp-l">{day(r.sampleStart)} – {day(r.sampleEnd)}</td></tr>)}
               {!v.rows.some((r) => r.window === w) && <tr><td colSpan={8} className="fp-l">No figures for this event kind in the newest snapshot.</td></tr>}</tbody>
           </table></div>)}
         {v?.snapshot && <p className="wsh-disc">{v.disclaimer}</p>}

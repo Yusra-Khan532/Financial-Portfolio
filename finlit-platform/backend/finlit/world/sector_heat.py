@@ -61,8 +61,8 @@ DRIVER_FACTOR: Dict[str, str] = {
 
 TITLE = "Sector heat from world events"
 LABEL = "Exposure map, not a forecast"
-LINE = ("Which Indian sectors today's world drivers touch through FinLit's channel rules, how much those drivers are in the news and how far their "
-        "market series moved. It describes attention and movement, not which way a sector goes.")
+LINE = ("How much each driver is in the news and how far its market series moved, for the sectors FinLit's channel rules link it to. "
+        "It describes attention and movement, not which way a sector goes.")
 LEGEND = (
     "Intensity runs from 0 to 100. Up to 70 is coverage: the stories matched to the driver in the window, each weighted by its importance on the "
     "Global Desk, how clearly it matched and how direct the channel is, with more weight when the story names a company in the sector.",
@@ -322,17 +322,19 @@ def _story(s: Mapping[str, Any], score: float) -> Dict[str, Any]:
 
 # ------------------------------------------------------------------------------------------------ Sector Pulse's breadth beside each row
 def breadth_of(sec: Mapping[str, Any], breadth: Mapping[str, Any]) -> Dict[str, Any]:
+    """The figure, or None with the full reason (`why`) and a few words of it (`note`) that the page prints beside the dash."""
     if breadth.get("why"):
-        return {"value": None, "why": breadth["why"]}
+        return {"value": None, "why": breadth["why"], "note": "Not loaded yet"}
     row = (breadth.get("rows") or {}).get(tx.key(sec["name"]))
     if row is None:
         few = (breadth.get("tooFew") or {}).get(tx.key(sec["name"]))
         if few is not None:
-            return {"value": None, "why": f"Sector Pulse gives no reading for this sector: only {few} stocks are counted in it, too few for one."}
-        return {"value": None, "why": "Sector Pulse has no group for this sector in its current data set."}
+            return {"value": None, "why": f"Sector Pulse gives no reading for this sector: only {few} stocks are counted in it, too few for one.",
+                    "note": f"Only {few} stocks"}
+        return {"value": None, "why": "Sector Pulse has no group for this sector in its current data set.", "note": "No Pulse group"}
     b = (row.get("breadth") or {}).get("above_20")
     if b is None:
-        return {"value": None, "why": "Sector Pulse's reading for this sector has no breadth figure today."}
+        return {"value": None, "why": "Sector Pulse's reading for this sector has no breadth figure today.", "note": "No figure today"}
     return {"value": round(float(b), 1), "counted": row.get("stocks_counted"), "state": row.get("state"), "date": row.get("date"),
             "href": f"/sectors/{row['slug']}?show=sectors" if row.get("slug") else None, "why": None}
 

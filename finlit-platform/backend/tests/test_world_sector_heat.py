@@ -182,10 +182,11 @@ def test_sector_pulse_breadth_beside_each_row_or_a_dash_with_the_reason():
     out = grid("24h")
     by = {r["code"]: r["breadth"] for r in out["rows"]}
     assert by["IN0202"]["value"] == 61.3 and by["IN0202"]["href"] == "/sectors/consumer-durables?show=sectors" and by["IN0202"]["counted"] == 40
-    assert by["IN1001"]["value"] is None and "only 5 stocks" in by["IN1001"]["why"]
-    assert by["IN0101"]["value"] is None and by["IN0101"]["why"].startswith("Sector Pulse has no group")
+    assert by["IN1001"]["value"] is None and "only 5 stocks" in by["IN1001"]["why"] and by["IN1001"]["note"] == "Only 5 stocks"
+    assert by["IN0101"]["value"] is None and by["IN0101"]["why"].startswith("Sector Pulse has no group") and by["IN0101"]["note"] == "No Pulse group"
+    assert all(b["value"] is not None or (b["why"] and b["note"]) for b in by.values())     # every blank has its reason and a few words of it
     gone = grid("24h", pulse={"why": "Sector data is not loaded yet: the nightly run has not finished."})
-    assert all(r["breadth"] == {"value": None, "why": "Sector data is not loaded yet: the nightly run has not finished."} for r in gone["rows"])
+    assert all(r["breadth"] == {"value": None, "why": "Sector data is not loaded yet: the nightly run has not finished.", "note": "Not loaded yet"} for r in gone["rows"])
 
 
 def test_the_driver_factor_map_follows_the_driver_cards():

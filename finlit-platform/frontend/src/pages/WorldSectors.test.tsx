@@ -25,7 +25,7 @@ const none = (driver: string) => ({ driver, linked: false as const, intensity: n
 const HEAT = (window: "24h" | "7d"): SectorHeat => ({
   window, windowLabel: window === "24h" ? "Last 24 hours" : "Last 7 days", windows: [{ id: "24h", label: "Last 24 hours" }, { id: "7d", label: "Last 7 days" }],
   asOf: "2026-12-10T06:00:00Z", asOfIst: "10 Dec 2026, 11:30", title: "Sector heat from world events", label: "Exposure map, not a forecast",
-  line: "Which Indian sectors today's world drivers touch. It describes attention and movement, not which way a sector goes.",
+  line: "How much each driver is in the news and how far its market series moved. It describes attention and movement, not which way a sector goes.",
   legend: ["Intensity runs from 0 to 100.", "A darker cell means more coverage and a larger move, not good or bad news: intensity has no direction."],
   method: ["Rows: NSE's 22 sectors in NSE's own order."], disclaimer: "It is not a recommendation. Information only, not investment advice.",
   reverseNote: "The same channels tend to work the other way when the driver moves the other way.", breadthLabel: "Stocks rising (Sector Pulse)",
@@ -43,7 +43,7 @@ const HEAT = (window: "24h" | "7d"): SectorHeat => ({
     { code: "IN0202", name: "Consumer Durables", macro: "Consumer Discretionary", macroCode: "IN02", factorSector: { code: "paints", name: "Paints", share: 0.4 },
       breadth: { value: 61.3, counted: 40, date: "2026-12-09", href: "/sectors/consumer-durables?show=sectors", why: null }, cells: [linked("crude-oil", "IN0202", 69, 4), none("gold")] },
     { code: "IN0501", name: "Financial Services", macro: "Financial Services", macroCode: "IN05", factorSector: null,
-      breadth: { value: null, why: "Sector Pulse gives no reading for this sector: only 5 stocks are counted in it, too few for one." }, cells: [none("crude-oil"), linked("gold", "IN0501", 12, 1)] },
+      breadth: { value: null, why: "Sector Pulse gives no reading for this sector: only 5 stocks are counted in it, too few for one.", note: "Only 5 stocks" }, cells: [none("crude-oil"), linked("gold", "IN0501", 12, 1)] },
   ],
   stories: { 41: STORY }, counts: { drivers: 2, sectors: 3, cells: 2, stories: 1 }, empty: null, breadthWhy: null, breadthDate: "2026-12-09", factorSnapshot: null,
 });
@@ -121,19 +121,25 @@ describe("Sector heat (Part 17)", () => {
     expect(cell.getAttribute("aria-label")).toMatch(/^Crude oil and Consumer Durables: intensity 69 of 100/);
     expect(within(grid).getAllByText("No channel rule links this driver to this sector.").length).toBe(4);
     expect(within(grid).getByRole("link", { name: "61%" }).getAttribute("href")).toBe("/sectors/consumer-durables?show=sectors");
-    expect(within(grid).getByText(/only 5 stocks are counted/)).toBeTruthy();       // a dash with its reason
+    expect(within(grid).getByText(/only 5 stocks are counted/)).toBeTruthy();       // a dash with its reason (for a screen reader and on hover)
+    expect(within(grid).getByText("Only 5 stocks")).toBeTruthy();                   // ... and a few words of it in sight
+    expect(within(grid).getByText("No figure")).toBeTruthy();                       // a reason without its short words still shows some
+    expect(within(grid).getByTitle("Sector Pulse has no group for this sector in its current data set.")).toBeTruthy();
     const legend = screen.getByLabelText("Legend");
     expect(within(legend).getByText(/intensity has no direction/)).toBeTruthy();
     expect(within(legend).getByText("81–100")).toBeTruthy();
     expect(screen.getByText("It is not a recommendation. Information only, not investment advice.")).toBeTruthy();
   });
 
-  it("keeps the header's description to one short line (never cut at 390 px) and prints the longer line under it", async () => {
+  it("keeps the header's description to one short line (never cut at 390 px) and never repeats it under the header", async () => {
     show();
     await screen.findByTestId("wsh-grid");
     expect(SECTORS_HEAD.length).toBeLessThanOrEqual(90);
     expect(screen.getAllByText(SECTORS_HEAD).length).toBeGreaterThan(0);
-    expect(screen.getByText(PAGE_LINE)).toBeTruthy();
+    expect(screen.queryByText(PAGE_LINE)).toBeNull();                               // the long line is the document description only
+    const opening = (s: string) => s.split(/\s+/).slice(0, 5).join(" ");           // no other line on the page opens like the header
+    const same = Array.from(document.querySelectorAll("p")).filter((p) => p.textContent !== SECTORS_HEAD && opening(p.textContent || "") === opening(SECTORS_HEAD));
+    expect(same).toEqual([]);
   });
 
   it("shows the channel and the stories on hover or focus, and the cell opens the desk filtered to it", async () => {
