@@ -45,7 +45,7 @@ Rules every part obeys:
 | 9 | Driver library and channel rule base | M | 1a | 2 | To do |
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | **Done** (task #592) |
 | 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
-| 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | To do |
+| 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | **Done** (task #637) |
 | 13 | Company exposure data layer (13a, 13b) | L | 2 | 2, 23, 24 | **Done** 13a (task #589); 13b to do |
 | 14 | Factor statistics: betas, analogs, event studies (14a, 14b) | L | 2 | 1, 24, 26 | **Done** (task #590: 14a, the betas; 14b, analogs and event studies, is next) |
 | 15 | Impact engine v2: classification, linking, gated reasoning | L | 2 | 10, 12, 13, 14, 23 | To do |
@@ -136,6 +136,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D74 | The job and its inputs (Part 10) | `world-tag` (`refresh-world-tag --max-minutes 2`, every 10 minutes, light, limit 5 minutes): the stories of the last 7 days whose version moved since they were last read, or that older rules read, newest first, at most 600 a run, 50 to a batch, each batch rewritten in `story_drivers` (migration 203) in one transaction with what matched; `news_stories.tagged_version`, `tagged_rules` and `tagged_at` say what read them. The rules' version is their date and a hash of every rule, weight and theme, so any edit reads the open stories again. GDELT's theme counts (only the themes the drivers name) and places are kept on each GDELT media item by `world/media.py` `gkg_tags`, so no second download. No outside request and no AI: the zero-budget plan's rule-only tagger | 4, 5, 10 |
 | D75 | What the card shows (Part 10) | "How this reaches India": for each matched driver, its name (linked to its library card), how strong the match is (strong, clear, some) and "Matched because" (the headline words, the names, GDELT's themes or the publisher, at most six each), then each channel and the NSE sectors, industries and basic industries Part 9's rules name, with the rule's line, why, caveat, strength, listed-company count and Sector Pulse link. The names of the companies classified in a sector (company_classification, largest by market value first, at most 8) are shown to signed-in members only; a visitor reads the count and a sign-in note. Part 9's company notes are never shown here, so the card carries no company-level direction. Nothing matched: "No India link found" with the reason; not read yet: "Not read yet". Always the caveats (the rules can miss or misread; each line reads for the driver's rise; the reverse note), the as-of (when the rules read it and their version) and the library's disclaimer. One reusable component, `components/world/ImpactCard.tsx` (a story id or the payload), for Parts 6, 11, 17 and 18 | 6, 10, 11, 17, 18 |
 | D76 | Who sees it and how it is served (Part 10) | `GET /api/world/stories/{id}/impact` is gated like the driver library (D44): 403 `desk_closed` for everyone but administrators until the owner turns the `world_desk` switch on; 404 for an unknown story or one whose lead is a held-back tip. Cached in Redis for a minute under the tag job's generation and the reader's signed-in state; `Cache-Control: private, max-age=60` once the desk is open, `private, no-store` for an administrator before; `Vary: Cookie`. Shown today under each story of "Stories in the news" on `/world/sources` behind "How this reaches India", asked only when opened | 6, 9, 10 |
+| D77 | The gold set, its versions and the floors CI holds (Part 12) | `backend/finlit/world/gold_set.txt`, version 2026-12-10.1: 300 headlines, each labelled for the world drivers it reports (Part 10's 27 drivers), the entity ids a careful reader links (Part 2's dictionary) and India relevance (yes when a driver applies or the story is about India), with who wrote each part. 188 come from Part 10's set (drivers by task #592's session; names and India added for #637), 83 from Part 2's held-out set (names by #569's session; drivers and India added), 29 new from the recorded feeds. Every first label was written by a Claude session, not a person, and the file says so; where the name labels differ from the matcher (26 rows) the written rules decide. The set is versioned with the taxonomy (`gold.taxonomy_version()`, 27:c25da8d5: the driver count and a hash of the codes) and scored against the rules' version (`impact.rules_version()`). `tests/test_world_gold.py` fails the build under the floors (`gold.FLOORS`): driver tags precision 0.93 and recall 0.86, entity links 0.93 and 0.95, India relevance 0.96 and 0.87, set on 10 Dec 2026 a little under what that test measured with the offline dictionary and rules 2026-12-07.1 (`gold.MEASURED`: drivers 0.951 / 0.887 on 182 tags and 195 labels, entities 0.952 / 0.980, India 0.983 / 0.897, N = 300); the test checks the record against a fresh run while the rules' version is the same. The nightly `world-gold` job scores the live dictionary and rules into `world_gold_runs` and rings the admin bell (`world-gold`) under a floor | 2, 10, 12 |
+| D78 | Second labels and agreement (Part 12) | `world_gold_labels` (migration 204): one row per gold-set version, story, part and person. An administrator labels in Console > World health, blind: a story's first label of a part is shown only once that person's own label for it is saved, and a new save replaces their own row. The agreement with the file's first label is worked out per part (`gold.agreement`): the share of stories where the two match exactly, the mean overlap (shared labels over all labels, 1 when both are empty) and, for India relevance, Cohen's kappa. The Console shows it with N; the methodology page shows the counts and the exact-match shares, never who labelled | 12 |
+| D79 | Freshness per lane, never "unknown" while data exists (Part 12) | `jobs/freshness.py` `WORLD_LANES`: official wire late after 30 minutes and behind (stale) after 2 hours; media 1 h / 3 h; GDELT tone 3 h / 6 h (the GKG files decide, not the DOC API); markets end of day 30 h / 54 h (the world-markets job's own notes, `glob.sources` and `world.quotes`); the calendar daily, 24 h / 30 h (Nasdaq's figures decide); story clusters and driver tags 1 h / 3 h; FinLit gauges 3 h / 6 h. A lane's age is its last good read; its detail names every source of the lane that is failing or behind (register health) and every series not read on the last try, with addresses cut to their host and key names hidden. A lane whose deciding source never answered while the lane holds data is stale and names the source (the `world_calendar` line read "unknown" on 10 Dec 2026 while Nasdaq's calendar had never answered); a fresh lane whose deciding source failed on its last try is late. An offloaded task with no results is stale after a failed run (the supervisor then forces its job, whose server fallback computes the reduced results) and late before its first run, never unknown. Part 7's screen lane is added when Part 7 exists | 3, 5, 8, 12, 24, 26 |
+| D80 | Corrections, the AI counts and the methodology page (Part 12) | `world_corrections` (migration 204): what was wrong, what changed, when it was wrong from, when corrected, by whom (a name shown publicly) and what it concerns (story, item, driver, rule, gauge, calendar, market, source, page, other; a reference and a FinLit path or https link). A trigger refuses an edit or a delete; an entry added in error is withdrawn with the reason, which takes it off the public page. Administrators add and withdraw in Console > World health (audited, words through the no-advice check). The Console's AI part reads the router's Redis counters (Part 23) for each provider's own day: calls, fallbacks (quota, error and refused answers) and calls left, plus the calls that ended on the facts-only result per task (`ai:fo:<IST day>`); counts only, no key name, key state or model id. `/world/methodology` is public and indexed (seo.py): how stories are formed, tagged and linked to India, the lanes with their promises and states, the gold set's size, versions, scores with their time and N, and the corrections. It shows no market hit rate and no performance claim: tagging accuracy is a method figure. Calibration against returns is Part 15's | 12, 15, 23 |
 
 ## Part 0: what is in place
 
@@ -600,6 +604,47 @@ guarded upload route. The runner never connects to the database and never sees a
 - **Proof**: `backend/tests/test_world_calendar.py` (recorded answers in `tests/fixtures/world/calendar/`), `frontend/src/pages/WorldCalendar.test.tsx`,
   `frontend/src/lib/worldCalendar.test.ts`, `frontend/src/components/admin/WorldCalendarAdmin.test.tsx`; `docs/tasks/582-checklist.md` and
   `docs/tasks/582-shots/`.
+
+## Part 12: what is in place
+
+- **The gold set**, `backend/finlit/world/gold_set.txt` (version 2026-12-10.1, 300 stories, D77) and `backend/finlit/world/gold.py`: the parser,
+  `score()` (Part 2's matcher and Part 10's tagger run on each headline as the desk runs them), the floors and the figures they were set from,
+  the agreement between labellers (D78), the nightly check and its alert. The file's header holds the labelling rules and says who wrote each
+  label: every first label is a Claude session's (tasks #569, #592 and #637), not a person's.
+- **The tables**, migration 204: `world_gold_labels` (the team's second labels), `world_gold_runs` (each scoring with the versions, the figures,
+  the floors in force, the floors missed and up to 60 stories it got wrong; kept 400 days) and `world_corrections` (the log; edits and deletes
+  refused by a trigger).
+- **The job** `world-gold` (`refresh-world-gold --max-minutes 2`, daily at 21:40 IST, light, 120 MB, limit 5 minutes, SLA 30 h; `docs/JOBS.md`;
+  LIMIT_POLICY). Rules only, no outside request; a score under a floor is an admin alert, never a failed run.
+- **Freshness per lane** (D79), `backend/finlit/jobs/freshness.py` (`Lane`, `WORLD_LANES`, `judge_lane`, `lanes_public`): eight lanes in
+  `/api/jobs/status` with the late sources named; `world_calendar` reads stale with Nasdaq named while Nasdaq's calendar fails and the calendar
+  holds data; the offloaded tasks (`world/offload/ledger.py`) read stale or late with the reason instead of unknown.
+- **The routes**, `backend/finlit/world/quality_api.py`: public `GET /api/world/methodology` (Redis 5 minutes, dropped on a change);
+  administrators: `GET /api/world/admin/health`, `GET /api/world/admin/gold`, `POST /api/world/admin/gold/{story}/label`,
+  `POST /api/world/admin/gold/check`, `POST /api/world/admin/corrections`, `POST /api/world/admin/corrections/{id}/withdraw` (each change audited).
+- **The AI counts**: `ai/quota.py` `facts_only()` and `facts_only_today()`; `ai/router.py` counts each call that ends on the facts-only result.
+- **The pages**: `/world/methodology` (`frontend/src/pages/WorldMethodology.tsx`, `lib/worldQuality.ts`, `styles/world-quality.css`, prefix
+  `wq-`), linked from `/world/sources` and from the impact card's as-of line; Console > World health (`components/admin/WorldHealthAdmin.tsx`):
+  lanes and offloaded tasks, the gold set with "Score now", the runs and the misses, the labelling view, the corrections log and the AI usage.
+  There is no desk footer yet (Part 6); the desk's footer links the page when Part 6 builds it.
+- **Proof**: `backend/tests/test_world_gold.py` (the file, the versions, the floors, the recorded figures, the maths of the scores and the
+  agreement, the job, the stored run and the alert), `backend/tests/test_world_quality.py` (each lane's limits, the calendar stale naming Nasdaq,
+  no address or key name in a public detail, no world dataset unknown while data exists, the supervisor forcing the calendar job and then
+  alerting `stale:world_calendar`, the corrections trigger and checks, the routes end to end, the AI counts without key names),
+  `frontend/src/pages/WorldMethodology.test.tsx`, `frontend/src/components/admin/WorldHealthAdmin.test.tsx`; `docs/tasks/637-checklist.md` and
+  `docs/tasks/637-shots/`.
+- **Findings for Part 15** (the rules were not changed here): the last run's 70 misses include a neighbour's central bank read as the RBI (the
+  Reserve Bank of Australia), a commodity named like crude read as crude oil (mentha oil), a chip maker read as AI spending, and India stories
+  with no driver and no Indian name linked (26 India misses). Console > World health lists them.
+- **Open**: second labels from the team (the agreement figures fill as they come); Part 7's screen lane once Part 7 exists; the desk footer link
+  with Part 6.
+
+### Calibration against returns: Part 15 adds it
+
+Part 12 measures the method only: whether a tag, a link or an India reading matches a careful reader's label. It does not measure whether a
+tagged story was followed by a market move, and the desk publishes no hit rate. Part 15 adds that calibration: for each driver and channel, how
+often and how strongly the sectors it names moved after a tagged story, from Part 14's factor statistics and event studies, with the look-ahead
+rules of D67, shown as a calibration table beside the gold set's scores and used to weight the reasoning it gates.
 
 ## Part 13: what is in place
 

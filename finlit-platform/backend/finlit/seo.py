@@ -100,6 +100,10 @@ PUBLIC: Dict[str, Page] = {
     # Global Desk Part 26 (task #581, docs/WORLD.md D45-D48): the gauges FinLit works out from public sources, each with its inputs and method
     "world/gauges": Page("FinLit Gauges: Overnight India, Dollar, Imports, Shipping | FinLit", "Gauges FinLit works out from public sources: overnight India, the ADR premium, the dollar, India's import basket, shipping lanes and Nifty volatility, with inputs.",
                          "FinLit gauges", "Gauges FinLit works out itself from public sources, each with its as-of date, its sources and the day's inputs worked through. Information only, not investment advice.", "FinLit gauges"),
+    # Global Desk Part 12 (task #637, docs/WORLD.md D80): how the desk forms, tags and links stories, its lanes and delays, the gold set's scores
+    # (a method figure, never a market claim) and the corrections log. Public and indexed.
+    "world/methodology": Page("Global Desk Methodology and Corrections | FinLit", "How FinLit's Global Desk forms stories, tags world drivers and links them to India; each lane with its delay and as-of time; the gold set's scores; corrections.",
+                              "Methodology and corrections", "How the Global Desk forms stories, tags them and links them to India, how fresh each lane is, how accurately its tags match a labelled gold set, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)

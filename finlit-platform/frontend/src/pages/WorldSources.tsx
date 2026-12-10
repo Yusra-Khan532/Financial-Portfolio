@@ -149,6 +149,11 @@ export function WorldSourcesPage() {
                 <p>Gauges FinLit works out itself from these sources: overnight India, the dollar, import prices, shipping lanes and Nifty volatility, each with its inputs.</p>
                 <Link className="wd-mail" to="/world/gauges">See the gauges</Link>
               </section>
+              <section className="card wd-box" aria-labelledby="wd-mc-h">{/* Part 12 (task #637) */}
+                <h2 id="wd-mc-h">Methodology and corrections</h2>
+                <p>How stories are formed, tagged and linked to India, how fresh each lane is, how often the tags match a labelled gold set, and every correction made.</p>
+                <Link className="wd-mail" to="/world/methodology">Read the methodology</Link>
+              </section>
               <section className="card wd-box" aria-labelledby="wd-ai-h">
                 <h2 id="wd-ai-h">How FinLit uses AI</h2>
                 <p>{q.data?.aiNote || "Rules and FinLit's own data come first. Any AI-written line is labelled, its numbers come from FinLit's database, and it is checked against FinLit's no-advice word list before it is shown."}</p>
