@@ -20,6 +20,7 @@ import { leftOutLine, type BetaBand, type FundRisk, type MfRisk } from "../../li
 import { dateFormat } from "../../lib/format";
 import "../../portfolio/pack/risk-pack.css";
 import "./mf-risk389.css";
+import { afterDot, capFirst } from "../../lib/dots";
 
 /** A beta with two decimals and a real minus ("−0.04"). */
 const b2 = (v: number | null | undefined) => (v == null ? "–" : `${v < 0 ? MINUS : ""}${Math.abs(v).toFixed(2)}`);
@@ -37,7 +38,7 @@ export const RISK_CAP: CapRule = { over: 12, keep: 10 };
 /** The funds grouped by type for the beta build: count, benchmark, average beta (within the type, weighted by the list), share of the list, what it adds. */
 /** Task #275 (number fixes 4 and 5): the window of each index figure, printed beside it. The swing and the worst fall come from 3 years of daily NAVs
  *  (bench.from / bench.to); the beta and the 10 worst weeks from the past year of weekly closes (own.from / own.to). */
-export const WIN_3Y = "3 yrs, daily", WIN_1Y = "past year, weekly", BETA_WIN = "vs Nifty 500 · weekly · past year";
+export const WIN_3Y = "3 yrs, daily", WIN_1Y = "past year, weekly", BETA_WIN = "vs Nifty 500 · Weekly · Past year";
 
 export function byType(rk: MfRisk) {
   const m = new Map<string, FundRisk[]>();
@@ -45,7 +46,7 @@ export function byType(rk: MfRisk) {
   return [...m].map(([type, fs]) => {
     const share = fs.reduce((a, f) => a + (f.listShare ?? 0), 0), ok = fs.filter((f) => f.betaOwn != null);
     const avg = ok.length && share ? ok.reduce((a, f) => a + (f.betaOwn as number) * (f.listShare ?? 0), 0) / ok.reduce((a, f) => a + (f.listShare ?? 0), 0) : null;
-    const bench = [...new Set(fs.map((f) => (f.compared === false ? "no share index" : `${f.benchmark}${f.standIn ? " (stand-in)" : ""}`)))].join(" · ");
+    const bench = [...new Set(fs.map((f) => (f.compared === false ? "no share index" : `${f.benchmark}${f.standIn ? " (stand-in)" : ""}`)))].map(afterDot).join(" · ");
     return { type, n: fs.length, bench, avg: avg == null ? null : Math.round(avg * 100) / 100, share, adds: avg == null ? null : Math.round(((avg * share) / 100) * 100) / 100, funds: fs };
   }).sort((a, b) => (b.adds ?? 0) - (a.adds ?? 0) || b.share - a.share);
 }
@@ -70,7 +71,7 @@ export function glanceTiles(rk: MfRisk) {
       help: "How much the list's value has moved up and down in a typical year, from daily NAVs over 3 years.", how: "Higher is a bumpier ride. Set it beside the Nifty 500's." },
     { k: "Worst fall from a high · 3 yrs", v: sp(l.worstFall), vs: `Nifty 500: ${sp(b.worstFall)} (${WIN_3Y})`, sub: l.worstFall == null || b.worstFall == null ? "Not enough NAVs." : l.worstFall > b.worstFall / 2 ? "Less than half as deep." : l.worstFall > b.worstFall ? "Shallower than the index." : "Deeper than the index.",
       help: "The largest drop of the list from a high to a later low, over 3 years of daily NAVs.", how: "A larger minus figure is a deeper fall." },
-    { k: "In the 10 worst weeks · past year", v: sp(o?.worst10.list), vs: `Nifty 500: ${sp(o?.worst10.nifty500)} (${WIN_1Y})`, sub: o?.worst10.list == null || o.worst10.nifty500 == null ? "Not enough NAVs." : o.worst10.list > o.worst10.nifty500 + 0.3 ? "Falls less when the market falls." : o.worst10.list < o.worst10.nifty500 - 0.3 ? "Falls more when the market falls." : "Falls about as much as the market.",
+    { k: "In the 10 worst weeks · Past year", v: sp(o?.worst10.list), vs: `Nifty 500: ${sp(o?.worst10.nifty500)} (${WIN_1Y})`, sub: o?.worst10.list == null || o.worst10.nifty500 == null ? "Not enough NAVs." : o.worst10.list > o.worst10.nifty500 + 0.3 ? "Falls less when the market falls." : o.worst10.list < o.worst10.nifty500 - 0.3 ? "Falls more when the market falls." : "Falls about as much as the market.",
       help: "The list's average weekly change in the Nifty 500's 10 worst weeks of the past year.", how: "Above the Nifty 500's figure: the list fell less in those weeks." },
     // file 32 (Risk 2, Words): "Beta, own benchmarks" reads "Moves with its markets"
     { k: "Moves with its markets", v: o?.betaOwn == null ? "–" : `${b2(o.betaOwn)}×`, vs: "its markets: 1.00×", sub: o?.betaOwn == null ? "Not enough NAVs." : o.betaOwn < 0.9 ? "Moves less than its markets." : o.betaOwn > 1.1 ? "Moves more than its markets." : "Moves about with its markets.",
@@ -93,7 +94,7 @@ export function GlanceSection({ rk }: { rk: MfRisk }) {
   const lede = riskLede(rk), to = rk.own?.to ?? rk.bench.to;
   return (
     <Section id="mfp-glance" hide title="Risk at a glance" help="Four figures, each against the Nifty 500: the swing and the worst fall over 3 years of daily NAVs, the 10 worst weeks of the past year, and how much the list moves with its markets, each fund against its own benchmark." how="Each figure sits beside the Nifty 500's; the line under it says whether the list has been calmer or bumpier."
-      sub={`${rk.basis === "value" ? "Funds weighted by the value of your units" : "Each fund counts the same until a fund has units"} · swing and worst fall from daily NAVs over 3 years; beta and weekly figures from the past year, to ${dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(to + "T00:00:00"))}.`}>
+      sub={`${rk.basis === "value" ? "Funds weighted by the value of your units" : "Each fund counts the same until a fund has units"} · Swing and worst fall from daily NAVs over 3 years; beta and weekly figures from the past year, to ${dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(to + "T00:00:00"))}.`}>
       {lede && <p className="eqr-lede"><b>{lede.lead}</b> {lede.rest}</p>}
       {rk.list.why && <p className="sp-note">{rk.list.why}</p>}
       {/* task #493 (C3): why the funds count the same when one with units has no NAV, and the funds with no units this tab leaves out, by name */}
@@ -123,7 +124,7 @@ export function MfRangeBoxes({ ranges, total, pin, onPin }: { ranges: Range[]; t
   const item = (f: FundRisk, close = false) => <li key={f.code}><button type="button" className="eqr-nm mfr-nm" aria-pressed={pin === f.code} title={f.short} onClick={() => { onPin(f.code); if (close) setPop(null); }}>
     <span>{f.short}</span></button><b>{b2(f.betaOwn)}</b></li>;
   return <div className="eqr-ranges mfr-ranges">{ranges.map((x) => {
-    const word = BETA_RANGE_WORD[x.key], pct = total ? Math.round((x.who.length / total) * 100) : 0, head = `${word} · ${countOf(x.who.length, "fund")} · ${pct}%`;
+    const word = BETA_RANGE_WORD[x.key], pct = total ? Math.round((x.who.length / total) * 100) : 0, head = `${word} · ${capFirst(countOf(x.who.length, "fund"))} · ${capFirst(pct)}%`;
     return <div key={x.key} className={"eqr-range r-" + x.key}><Chip band={{ key: x.key, word }} />
       <p className="eqr-mute">{rangeText(x)}</p>
       <p className="eqr-n"><b>{x.who.length}</b> {x.who.length === 1 ? "fund" : "funds"} · {pct}%</p>
@@ -200,7 +201,7 @@ export function OwnBenchSection({ rk }: { rk: MfRisk }) {
         <tbody>{c.shown.map((f) => { const ov = overallOf(f.downPer100, f.upPer100); return <tr key={f.code}><th scope="row">{f.short}<small className="mfp-sub">{f.category}</small></th>
           <td>{f.compared === false ? "No share index" : f.benchmark}{f.standIn && <span className="mff-tag stand" title={f.benchWhy ?? undefined}>Stand-in</span>}</td>
           <td className="r"><span className="mfr-yi"><span className="px-ix">Yours </span><b>{sp(f.oneYear)}</b></span>{f.compared !== false && <span className="mfr-yi mfr-yx"><span className="px-ix">Index </span>{sp(f.benchOneYear)}</span>}</td>
-          <td>{f.explained == null ? <span className="sp-note">{f.compared === false ? "–" : "Under a year"}</span> : <span className="mfr-ex"><i><u style={{ width: `${f.explained}%` }} /></i>{f.explained}%{f.saysLittle && <small> · the beta says little</small>}</span>}</td>
+          <td>{f.explained == null ? <span className="sp-note">{f.compared === false ? "–" : "Under a year"}</span> : <span className="mfr-ex"><i><u style={{ width: `${f.explained}%` }} /></i>{f.explained}%{f.saysLittle && <small> · The beta says little</small>}</span>}</td>
           <td className="r">{f.downPer100 == null ? "–" : <><b>{f.downPer100}</b><small className="mfp-sub">per 100</small></>}</td><td className="r">{f.upPer100 == null ? "–" : <><b>{f.upPer100}</b><small className="mfp-sub">per 100</small></>}</td>
           <td>{ov ? <span className={"mfr-ov " + ov.tone}>{ov.word}</span> : <span className="sp-note">{f.compared === false ? "Not compared" : f.saysLittle ? "The beta says little" : "–"}</span>}</td></tr>; })}</tbody></table></Scroll>
       {c.capped && <ShowAll n={rk.funds.length} noun="fund" open={open} onToggle={() => setOpen(!open)} controls="mfr-ownb-t" />}
@@ -265,7 +266,7 @@ export function standsOutNotes(f: FundRisk): string[] {
   if (f.worstFall != null && f.worstFall <= -20) out.push(`Fell ${Math.abs(f.worstFall).toFixed(0)}% from a high`);
   return out;
 }
-export const standsOut = (f: FundRisk) => standsOutNotes(f).join(" · ") || "–";
+export const standsOut = (f: FundRisk) => standsOutNotes(f).map(afterDot).join(" · ") || "–";
 /** At most two notes show, one a line; with three or more, the first and "+N more", which opens the rest in place. Nothing is dropped. */
 export const NOTES_SHOW = 2;
 function StandsOut({ notes }: { notes: string[] }) {
@@ -285,7 +286,7 @@ export function EachFundSection({ rk }: { rk: MfRisk }) {
   return (
     <Section id="mfp-each" hide title="Each fund's risk" help="Each fund's beta against its own benchmark (past year, weekly), how much of its moves the benchmark explains, its swing, worst fall and share of the Nifty 500's falls taken (3 years, daily), and its share of the list's risk." how="Highest beta first. Under a year of NAVs: no beta. Years under 3 are named in what stands out."
       sub="Highest beta first. Swing and worst fall over 3 years, daily NAVs, or since launch.">
-      <Scroll label="each fund's risk"><table className="sp-tb eqr-each kit-grid mfr-each" id="mfr-each-t"><thead><tr><SortHead id="fund" label="Fund" sort={sort} /><SortHead id="beta" label="Beta against its benchmark · past year" sort={sort} />
+      <Scroll label="each fund's risk"><table className="sp-tb eqr-each kit-grid mfr-each" id="mfr-each-t"><thead><tr><SortHead id="fund" label="Fund" sort={sort} /><SortHead id="beta" label="Beta against its benchmark · Past year" sort={sort} />
         <SortHead id="expl" label="Explained by benchmark" num sort={sort} /><SortHead id="swing" label="Swing a year · 3 yrs" num sort={sort} /><SortHead id="worst" label="Worst fall · 3 yrs" num sort={sort} />
         <SortHead id="falls" label="Falls taken · 3 yrs" num sort={sort} /><SortHead id="share" label="Share of risk" num sort={sort} /><SortHead id="notes" label="What stands out" sort={sort} className="mfr-so-h" /></tr></thead>
         <tbody>{c.shown.map((f) => <tr key={f.code}><th scope="row">{f.short}<small className="mfp-sub">{f.compared === false ? "No share index" : `against ${f.benchmark}`}</small></th>

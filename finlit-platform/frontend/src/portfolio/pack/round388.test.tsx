@@ -109,7 +109,7 @@ describe("Change 1: Against their peers as one chart", () => {
   it("above 12 compared shares each group shows its first 5 and Show all N ▾ / Show fewer ▴; a filter or a search shows every match; the hint says so", () => {
     const many = Array.from({ length: 30 }, (_, i) => sh("S" + i, `Sample ${String(i).padStart(2, "0")} Ltd`, { label: i < 10 ? "leader" : i < 25 ? "in_line" : "laggard", rank: i + 1, of: 40, vs: i }));
     wrap(<PeersSection shares={many} />);
-    expect(screen.getByText(`Top ${PEERS_FIRST} in each group shown · tap a colour for one group`)).toBeTruthy();
+    expect(screen.getByText(`Top ${PEERS_FIRST} in each group shown · Tap a colour for one group`)).toBeTruthy();
     expect(document.querySelectorAll(".eq8p-g.good .eq8p-r")).toHaveLength(5); expect(document.querySelectorAll(".eq8p-g.mid .eq8p-r")).toHaveLength(5); expect(document.querySelectorAll(".eq8p-g.bad .eq8p-r")).toHaveLength(5);
     const more = screen.getByRole("button", { name: "Show all 10 ▾" }); fireEvent.click(more);
     expect(document.querySelectorAll(".eq8p-g.good .eq8p-r")).toHaveLength(10); expect(screen.getByRole("button", { name: "Show fewer ▴" })).toBeTruthy();
@@ -235,8 +235,8 @@ describe("Your shares: changes 4, 5 and 6, part B items 4 and 9", () => {
   it("B4: 'click a column heading to sort' sits in a part the phone hides", () => {
     table();
     const sub = document.querySelector("#pf-shares .sp-sub")!;
-    expect(sub.textContent).toBe("3 shares · up to 50 on your plan · click a column heading to sort");
-    expect(sub.querySelector(".eq8-desk")!.textContent).toBe(" · click a column heading to sort");
+    expect(sub.textContent).toBe("3 shares · Up to 50 on your plan · Click a column heading to sort");
+    expect(sub.querySelector(".eq8-desk")!.textContent).toBe(" · Click a column heading to sort");
     expect(readFileSync(join(__dirname, "round388.css"), "utf8")).toMatch(/@media \(max-width: 760px\) \{ \.eq \.eq8-desk \{ display: none; \} \}/);
   });
 });
@@ -258,13 +258,13 @@ describe("Change 7 and part B item 7: the view cards", () => {
   });
   it("B7: the Risk card says 'past year of weekly closes to …'; the six parts' risk row starts 'Past year:'", () => {
     wrap(<ScoreCards c={CARD_IN} view="portfolio" onView={() => {}} sixOpen={false} onSix={() => {}} />);
-    expect(document.querySelectorAll(".eqc-v")[2].textContent).toContain("Typical swing in a year, by what you hold now · past year of weekly closes to 20 Nov");
+    expect(document.querySelectorAll(".eqc-v")[2].textContent).toContain("Typical swing in a year, by what you hold now · Past year of weekly closes to 20 Nov");
     cleanup();
     const R = { strength: { figure: 60, word: "Average", scoredShare: 1 }, spread: { figure: 58, word: "Fairly spread" }, risk: { beta: 1.08, swing: 21.2, swingIndex: 14.3, worstFall: -19, worstFallIndex: -14.8, word: "Above", against: null, benchmark: "NIFTY 50" },
       trend: { word: "Rising", upShare: 0.5, downShare: 0.2, term: "long" }, valuation: { word: "Fair" }, concentration: { word: "Low", largest: 0.2, largestName: "ALPHA", topFive: 0.8 } };
     const s = { total: 61, of: 3, basis: "value", readings: R } as unknown as ScoreAnswer;
     wrap(<SixParts s={s} choices={{ horizon: "3-5", risk: "medium", goal: "grow", benchmark: "NIFTY 50" } as unknown as Choices} onChoices={() => {}} nameOf={(x) => x} open />);
-    expect(document.body.textContent).toContain("Past year: moves 1.08× as much as the Nifty 50 · swing 21.2% a year vs 14.3% · worst fall −19.0% vs −14.8%");
+    expect(document.body.textContent).toContain("Past year: moves 1.08× as much as the Nifty 50 · Swing 21.2% a year vs 14.3% · Worst fall −19.0% vs −14.8%");
   });
 });
 

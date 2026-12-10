@@ -27,6 +27,7 @@ import { useMfPortfolio, type Holding as MfHolding } from "../../lib/mfPortfolio
 import type { FundDetail } from "../../lib/mf";
 import { INV_SORT_LABEL, KIND_TAG, etfRows, heldWord, sortInv, type InvSort, healthText, investLine, investRows, navText, type InvRow } from "../../lib/dashInvest";
 import { useEtfPortfolio, type EtfRow } from "../../lib/etfPortfolio";
+import { afterDot } from "../../lib/dots";
 
 export type Followed = { symbol: string; name: string | null };
 export type StockTab = "all" | "watchlist" | "portfolio" | "mf" | "etf";   // task #135: Mutual funds and ETFs added; task #248: Portfolio is shown as "Equity" (was "Shares")
@@ -60,7 +61,7 @@ export function buildInv(lists: ReturnType<typeof stockLists>, followed: Followe
   const nameOf = new Map(followed.map((f) => [f.symbol, f.name]));
   const stock = (sym: string, kind: "share" | "watch"): InvRow => {
     const q = qm.get(sym), n = qty.get(sym);
-    return { key: kind + ":" + sym, kind, symbol: sym, name: nameOf.get(sym) || sym, sub: [nameOf.get(sym) || "", kind === "share" ? heldWord(n) : "watchlist"].filter(Boolean).join(" · "),   // QA 23 Nov: "held" only with a quantity; a name with no buys is "in portfolio"
+    return { key: kind + ":" + sym, kind, symbol: sym, name: nameOf.get(sym) || sym, sub: [nameOf.get(sym) || "", kind === "share" ? heldWord(n) : "watchlist"].filter(Boolean).map(afterDot).join(" · "),   // QA 23 Nov: "held" only with a quantity; a name with no buys is "in portfolio"
       href: `/stocks/${sym}`, alertHref: "/alerts", price: q?.price ?? null, priceWhy: q?.price == null ? "No traded price held yet" : undefined,
       day: q?.chg ?? null, y1: oneYear.get(sym) ?? null, y1Why: oneYear.get(sym) == null ? "Listed less than a year, or no price a year ago" : undefined,
       value: n != null && q?.price != null ? n * q.price : null };
@@ -68,7 +69,7 @@ export function buildInv(lists: ReturnType<typeof stockLists>, followed: Followe
   const detailOf = new Map(details.filter((d): d is FundDetail => !!d).map((d) => [d.code, d]));
   const fundRows: InvRow[] = funds.map((h) => {
     const d = detailOf.get(h.code);
-    return { key: "mf:" + h.id, kind: "mf", code: h.code, name: h.name ?? `Scheme ${h.code}`, sub: [h.plan, h.option, "NAV"].filter(Boolean).join(" · "), href: `/funds/${h.code}`, alertHref: `/funds/${h.code}`,
+    return { key: "mf:" + h.id, kind: "mf", code: h.code, name: h.name ?? `Scheme ${h.code}`, sub: [h.plan, h.option, "NAV"].filter(Boolean).map(afterDot).join(" · "), href: `/funds/${h.code}`, alertHref: `/funds/${h.code}`,
       price: h.nav, priceWhy: h.nav == null ? h.navNote ?? "No NAV in AMFI's latest file" : `NAV of ${h.navDate ?? "the latest day"} (AMFI)`,
       day: d?.change?.pct ?? null, dayWhy: d && !d.change ? "No earlier NAV to compare with" : d?.change?.since ? `Against the NAV of ${d.change.since}` : undefined,
       y1: h.returns.r1y, y1Why: h.returns.r1y == null ? h.returns.why ?? "Less than a year of NAVs" : undefined, value: h.current,
@@ -138,7 +139,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
   const shownCount = isStockTab ? list.length : invList.length, noun: [string, string] = isStockTab ? ["stock", "stocks"] : tab === "mf" ? ["fund", "funds"] : tab === "etf" ? ["ETF", "ETFs"] : ["investment", "investments"];
   const any = followed.length > 0 || funds.length > 0 || inv.etfs.length > 0;
   const sub = any ? [investLine(shownCount, noun, day, subWhen, !isStockTab && counts.funds > 0), isStockTab && latestEnd ? `latest quarter ${quarterEndLabel(latestEnd)}` : null,
-    showing ? `showing ${showing}` : null].filter(Boolean).join(" · ").replace(/biggest moves (today|on [^·]+?) first/, (m) => sort === "move" ? m : `${INV_SORT_LABEL[sort].replace("A–Z", "A to Z").toLowerCase()}`) : undefined;
+    showing ? `showing ${showing}` : null].filter(Boolean).map(afterDot).join(" · ").replace(/biggest moves (today|on [^·]+?) first/, (m) => sort === "move" ? m : `${INV_SORT_LABEL[sort].replace("A–Z", "A to Z").toLowerCase()}`) : undefined;
   const open = tab === "portfolio" ? { to: "/holdings", long: "Open Equity portfolio", short: "Equity" } : tab === "mf" ? { to: "/mf-portfolio", long: "Open MF portfolio", short: "Mutual funds" }
     : tab === "etf" ? { to: "/etf-portfolio", long: "Open ETF portfolio", short: "ETFs" } : { to: "/watchlist", long: "Open watchlist", short: "Watchlist" };
   const tabs: [StockTab, string, number][] = [["all", "All", inv.all.length], ["watchlist", "Watchlist", counts.watch], ["portfolio", "Equity", counts.shares], ["mf", "Mutual funds", counts.funds], ["etf", "ETFs", counts.etfs]];
@@ -181,7 +182,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
             const reasonNp = fin.isError ? "Results not available for this company yet" : np?.reason ?? undefined;
             return (
               <div className="dsh-st-r" role="row" key={f.symbol}>
-                <div className="nm" role="cell"><span className="dsh-ys-sym"><CoLogo symbol={f.symbol} name={f.name} size={22} inline /><Link to={`/stocks/${f.symbol}`}>{/^\d+$/.test(f.symbol) && f.name ? f.name : f.symbol}</Link>{tab !== "portfolio" && held.has(f.symbol) ? <span className="dsh-held" title="In your Equity portfolio">Held</span> : null}</span><small>{f.name || ""}{held.has(f.symbol) ? <HeldIn acct={heldIn?.equity.get(f.symbol)} lead={f.name ? " · held in" : "Held in"} /> : null}</small></div>
+                <div className="nm" role="cell"><span className="dsh-ys-sym"><CoLogo symbol={f.symbol} name={f.name} size={22} inline /><Link to={`/stocks/${f.symbol}`}>{/^\d+$/.test(f.symbol) && f.name ? f.name : f.symbol}</Link>{tab !== "portfolio" && held.has(f.symbol) ? <span className="dsh-held" title="In your Equity portfolio">Held</span> : null}</span><small>{f.name || ""}{held.has(f.symbol) ? <HeldIn acct={heldIn?.equity.get(f.symbol)} lead={f.name ? " · Held in" : "Held in"} /> : null}</small></div>
                 <div className="sz" role="cell">{sizeOf(f.symbol) ?? "–"}</div>
                 <div className="dsh-pr r" role="cell">{quotes.isLoading ? <i className="skeleton sk-n" /> : q?.price != null ? "₹" + nf(q.price) : <span title="No traded price held yet">—</span>}</div>
                 <div className={"ch r " + tone(q?.chg)} role="cell">{quotes.isLoading ? <i className="skeleton sk-n" /> : pct(q?.chg, 2)}</div>
@@ -212,7 +213,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
             const mine = r.symbol ? alerts.filter((a) => a.symbol === r.symbol && a.status !== "done") : [];
             return (
               <div className="dsh-st-r" role="row" key={r.key} data-kind={r.kind}>
-                <div className="nm" role="cell"><span className="dsh-ys-sym">{r.symbol && <CoLogo symbol={r.symbol} name={r.name} size={22} inline />}<Link to={r.href}>{r.kind === "mf" ? r.name : r.symbol && !/^\d+$/.test(r.symbol) ? r.symbol : r.name}</Link></span><small>{r.sub}<HeldIn acct={r.acct} lead={r.kind === "share" ? " in" : " · held in"} /></small></div>
+                <div className="nm" role="cell"><span className="dsh-ys-sym">{r.symbol && <CoLogo symbol={r.symbol} name={r.name} size={22} inline />}<Link to={r.href}>{r.kind === "mf" ? r.name : r.symbol && !/^\d+$/.test(r.symbol) ? r.symbol : r.name}</Link></span><small>{r.sub}<HeldIn acct={r.acct} lead={r.kind === "share" ? " in" : " · Held in"} /></small></div>
                 <div className="ty" role="cell"><span className={"dsh-ty dsh-ty-" + r.kind}>{KIND_TAG[r.kind]}</span></div>
                 <div className="dsh-pr r" role="cell" title={r.priceWhy}>{r.price != null ? "₹" + nf(r.price, r.kind === "mf" ? 4 : 2) : (r.kind === "mf" ? fundDetail.some((d) => d.isLoading) : quotes.isLoading) ? <i className="skeleton sk-n" /> : "—"}</div>
                 <div className={"ch r " + tone(r.day)} role="cell" title={r.dayWhy}>{r.day != null ? pct(r.day, 2) : (r.kind === "mf" ? fundDetail.some((d) => d.isLoading) : quotes.isLoading) ? <i className="skeleton sk-n" /> : "—"}</div>

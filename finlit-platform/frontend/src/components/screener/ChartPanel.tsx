@@ -13,6 +13,7 @@ import { DISC_EVENTS, type DiscEvent, type DiscLatest } from "../../lib/presets"
 import { themePath } from "../../discovery/model";
 import { dateIN, dateFormat } from "../../lib/format";
 import { EVENT_KEY, axisPrice, rightRoom, behindNote, changeTo, datedWeeks, eventLetter, factValue, factsHeading, levelTitle, legendHead, lineLabel, listClose, singleMark, todayIST, volumeLine, weekOf, weeklyEmas, type Bar } from "./chartPanelParts";
+import { afterDot, capFirst } from "../../lib/dots";
 
 /** The chart that opens from a row of the stock screeners, built to the 11 Nov design: candles, bars or a line, daily or weekly, volume in its own pane, an Indicators menu
  *  (EMA 9/20/50/200, SMA 10/20/50, volume average, highest volume in 3 months, strength against NIFTY 500, events, the pattern), Compare, Measure and a reset.
@@ -76,7 +77,7 @@ export function DiscBlock({ d, name }: { d: PanelDisc; name: string }) {
       <dl className="cp-facts">
         {!!d.themes?.length && <div><dt>{d.themes.length === 1 ? "Theme" : "Themes"}</dt><dd>{d.themes.join(", ")}</dd></div>}
         <div><dt>Stage it describes</dt><dd>{d.stage || "Not stated"}</dd></div>
-        <div><dt>Filings, 90 days</dt><dd>{DISC_EVENTS.map(([k, l]) => `${l} ${d.ev?.[k] ?? 0}`).join(" · ")}</dd></div>
+        <div><dt>Filings, 90 days</dt><dd>{DISC_EVENTS.map(([k, l]) => `${l} ${d.ev?.[k] ?? 0}`).map(afterDot).join(" · ")}</dd></div>
         <div><dt>Latest filing</dt><dd>{d.latest ? <>{d.latest.el}, {dateIN(d.latest.d)}: {d.latest.l ? <a href={d.latest.l} target="_blank" rel="noreferrer noopener">{d.latest.t}</a> : d.latest.t}</> : "None of these kinds in 90 days"}</dd></div>
       </dl>
       {main && <Link className="cp-dlink" to={`${themePath(main)}?q=${encodeURIComponent(name)}`}>Open in Discover ›</Link>}
@@ -304,7 +305,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       if (!b || i == null) { setLegend([]); return; }
       const out = [legendHead(bars, i, weekly, today, num)];
       const ls = LINES.filter((L) => ind[L.k]).map((L) => { const v = L.src === "sma" ? smaOf(closes, L.n)[i] : b.e[L.k]; return v == null ? null : `${lineLabel(L.src, L.n, weekly)} ${num(v)}`; }).filter(Boolean) as string[];
-      if (ls.length) out.push(ls.join(" · "));
+      if (ls.length) out.push(ls.map(afterDot).join(" · "));
       const vl = volumeLine(bars, i, weekly, today, s6 ? { t: s6.t, v: s6.v } : null); if (vl) out.push(vl);
       if (cmp.nifty && benchRows.length) { const r = benchRows.find((x) => x.d === b.t), f = benchRows[0]; if (r && f) out.push(`NIFTY 500 ${num((r.c / f.c - 1) * 100)}% since ${f.d}`); }
       const ev = evs.filter((x) => x.d === b.t).map((x) => x.a.title || x.a.type);     // C4: the event's name on its day
@@ -321,7 +322,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
         const pt = { t: String(p.time), p: price as number };
         if (!ms.a) return { ...ms, a: pt, out: "Click the end point" };
         const i1 = idx.get(ms.a.t) ?? 0, i2 = idx.get(pt.t) ?? 0, ch = pt.p - ms.a.p, pc = (pt.p / ms.a.p - 1) * 100;
-        return { on: false, a: null, out: `${ms.a.t} → ${pt.t}:  ${ch >= 0 ? "+" : ""}${num(pc)}%  ·  ${ch >= 0 ? "+" : "−"}₹${num(Math.abs(ch))}  ·  ${Math.abs(i2 - i1)} ${weekly ? "weeks" : "sessions"}` };
+        return { on: false, a: null, out: `${ms.a.t} → ${pt.t}:  ${ch >= 0 ? "+" : ""}${num(pc)}%  ·  ${ch >= 0 ? "+" : "−"}₹${num(Math.abs(ch))}  ·  ${capFirst(Math.abs(i2 - i1))} ${weekly ? "weeks" : "sessions"}` };
       });
     });
     return () => { ro?.disconnect(); c.remove(); chart.current = null; main.current = null; };
@@ -368,7 +369,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
     <aside className={"cp" + (inline ? " cp-inline" : "")} ref={box} role="complementary" aria-label={`${row.name || row.symbol} chart`}>
       <header className="cp-h">
         <CoLogo symbol={row.symbol} name={row.name} size={32} />
-        <div className="cp-t"><b>{row.name || row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${row.sector}` : ""}</small></div>
+        <div className="cp-t"><b>{row.name || row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${capFirst(row.sector)}` : ""}</small></div>
         {onStep && <span className="cp-nav" role="group" aria-label="Move between companies"><button type="button" onClick={() => onStep(-1)} aria-label="Previous company (up arrow)" title="Previous company (↑)">↑</button><button type="button" onClick={() => onStep(1)} aria-label="Next company (down arrow)" title="Next company (↓)">↓</button></span>}
         {!inline && <button type="button" className="cp-x" onClick={onClose} aria-label="Close chart">×</button>}
       </header>

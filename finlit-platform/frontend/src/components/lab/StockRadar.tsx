@@ -7,6 +7,7 @@ import { BUILDUP, pct, tone, type FlowLines, type FlowStock } from "../../lib/fl
 import { AXIS_COUNT, FACT_RING, MARK, STATE_WORD, axisPoint, linedUp, matchStocks, outline, radarAxes, type RadarAxis } from "../../lib/radar";
 import { ChartZoom } from "../ChartZoom";
 import { StockPop, useTip } from "./FlowTips";
+import { capFirst } from "../../lib/dots";
 
 export const MAX_COMPARE = 2;
 const SERIES = ["k0", "k1", "k2"] as const;   // the chosen stock, then the compared ones: colour, dash and marker shape all differ
@@ -19,12 +20,12 @@ export function AxisPop({ i, stocks }: { i: number; stocks: FlowStock[] }) {
   const head = all[0].a;
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{head.fact}</b><small>Axis {i + 1} of {AXIS_COUNT} · {head.short}</small></div></header>
+      <header className="oflow-pop-h"><div><b>{head.fact}</b><small>Axis {i + 1} of {AXIS_COUNT} · {capFirst(head.short)}</small></div></header>
       <ul className="srad-pop-list">{all.map(({ s, a }, k) => (
         <li key={s.symbol} className={`srad-pop-row ${SERIES[k]}`}>
           <p><i className={`srad-sw ${SERIES[k]}`} aria-hidden="true" /><b>{s.symbol}</b><span className={`srad-state is-${a.state}`}>{MARK[a.state]} {STATE_WORD[a.state]}</span></p>
           <p className="srad-pop-num">{a.number}</p>
-          <p className="muted">Strength on this axis: {strength(a.value)}{k > 0 && a.fact !== head.fact ? ` · its fact: ${a.fact}` : ""}</p>
+          <p className="muted">Strength on this axis: {strength(a.value)}{k > 0 && a.fact !== head.fact ? ` · Its fact: ${a.fact}` : ""}</p>
           {a.note && <p className="muted">{a.note}</p>}
         </li>))}</ul>
       <p className="oflow-pop-what">{head.scale}.{all.some(({ s }) => s.direction !== stocks[0].direction) ? " Each stock is measured along its own move." : ""}</p>
@@ -137,7 +138,7 @@ export function StockRadar({ stocks, lines }: { stocks: FlowStock[]; lines: Flow
   return (
     <section className="card oflow-board srad" aria-labelledby="srad-h">
       <div className="oflow-hero-h"><div><h2 id="srad-h">Stock radar</h2>
-        <p className="oflow-money-line">{s.symbol} · <span className={tone(s.changePct)}>{pct(s.changePct)}</span> · {moveWord(s)} · {s.agreement.score} of {s.agreement.of} facts lined up · {b ? b.name : "no build-up"}</p></div></div>
+        <p className="oflow-money-line">{s.symbol} · <span className={tone(s.changePct)}>{pct(s.changePct)}</span> · {capFirst(moveWord(s))} · {s.agreement.score} of {s.agreement.of} facts lined up · {capFirst(b ? b.name : "No build-up")}</p></div></div>
       <div className="opul-pick">
         <div className="oflow-bchips" role="group" aria-label="Stocks with the most facts lined up">{quick.map((q) => (
           <button key={q.symbol} type="button" className="oflow-bchip srad-chip" aria-pressed={sym === q.symbol} onClick={() => pick(q.symbol)}>{q.symbol}</button>))}</div>

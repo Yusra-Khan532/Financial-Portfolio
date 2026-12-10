@@ -36,6 +36,7 @@ import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   
 import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
+import { capFirst } from "../lib/dots";
 
 /** Task #345 (23 Nov 2026, the team): on the list page "Fund industry trends" (it was a card under the categories) and "Import my funds" are the first two
  *  buttons, each with a gold edge and a crown; the Fund score screener card went too (the header's "Fund Screener" opens the same page). */
@@ -275,11 +276,11 @@ export function FundListPage() {
               : <>Your wishlist: <b>{wish.codes.length}</b> scheme{wish.codes.length === 1 ? "" : "s"} you keep (mutual funds and ETFs), newest first. Press the star on any scheme to add or remove it.</>)
               : ready ? (hot.data ? <>The <b>{hot.data.items.length}</b> schemes kept ready for instant opening, from every category.</> : "Loading…")
               : none ? "No category ticked."
-                : d ? <>Showing <b>{d.total.toLocaleString("en-IN")}</b> scheme{d.total === 1 ? "" : "s"}{q.tab === "all" ? (q.plan === "" && q.option === "All" ? " · every plan and option" : "") : " in the chosen categories"}{d.total === 0 ? " (none match)" : ""}</> : "Loading schemes…"}
+                : d ? <>Showing <b>{d.total.toLocaleString("en-IN")}</b> scheme{d.total === 1 ? "" : "s"}{q.tab === "all" ? (q.plan === "" && q.option === "All" ? " · Every plan and option" : "") : " in the chosen categories"}{d.total === 0 ? " (none match)" : ""}</> : "Loading schemes…"}
             {/* task #369: every scheme is listed on arrival; on "All funds" with no plan, option or status chosen the two parts add up to the total shown */}
             {!ready && !wishing && d && t && q.tab === "all" && !q.status && d.total === t.schemes &&
               <span className="faint"> ({t.active.toLocaleString("en-IN")} still publishing a NAV, {(t.schemes - t.active).toLocaleString("en-IN")} stopped)</span>}
-            {!ready && !wishing && t && q.tab === "all" && q.status === "active" && <span className="faint"> · {(t.schemes - t.active).toLocaleString("en-IN")} schemes that stopped publishing are left out by the Status filter</span>}
+            {!ready && !wishing && t && q.tab === "all" && q.status === "active" && <span className="faint"> · {capFirst((t.schemes - t.active).toLocaleString("en-IN"))} schemes that stopped publishing are left out by the Status filter</span>}
             {facts?.dataDate && <span className="faint"> · NAVs up to {dateIN(facts.dataDate)}</span>}
           </p>
         </div>

@@ -146,7 +146,7 @@ function SectorPulseBody() {
             { key: "today", label: "Today", line: tw("What changed in the industries, and what to keep an eye on."), dot: true, content: <TodayMinute b={b} h={h} mine={mine} noShares={!hasYours} signedIn={!!user} onLabels={() => setAskMenu("labels")} yours={yoursPct.size ? yoursPct : undefined} forYou={symbols.length > 0 ? <ForYouCard b={b} h={h} held={heldShares} labelOf={(k) => WORD[k]} /> : null} /> },
             ...(hasYours ? [{ key: "yours", label: tw("Your industries"), line: tw("How your industries are doing"), dot: yoursChanged, content: <YourIndustries b={b} h={h} symbols={symbols} signedIn={!!user} heldShares={heldShares} /> }] : []),
             { key: "all", label: sectorsView ? "All sectors" : "All groups", line: "By state · Map · Over time", dot: anyChanged, content: (
-              <SxBox id="sx-all" store="finlit-sx-box-all" param="tab" label={allLabel} sub="3 ways to look · press one" tabs={[
+              <SxBox id="sx-all" store="finlit-sx-box-all" param="tab" label={allLabel} sub="3 ways to look · Press one" tabs={[
                 { key: "state", label: "By state", content: <ByState b={b} mine={mine} h={h} /> },
                 { key: "map", label: "Map", content: mq.data ? <SectorMap m={mq.data} b={b} mine={mine} /> : <div className="sp-sec"><p className="sp-empty">{mq.isLoading ? "Loading the map…" : tw("The map is not available right now.")}</p></div> },
                 { key: "time", label: "Over time", content: h ? <MoodWeeks h={h} /> : <div className="sp-sec"><p className="sp-empty">{hq.isLoading ? "Loading the history…" : "The history is not available right now."}</p></div> },
@@ -169,7 +169,7 @@ function SectorPulseBody() {
           {/* task #537 T (G5): the full table's views as the page's "On this page" bar, the same bar as the Simple view's; the view tabs leave the section header */}
           <FullBar views={[{ key: "every", label: "Every number" }, ...(h ? [{ key: "six", label: "Six months, week by week" }] : []), { key: "standouts", label: "Standout stocks", count: b.leader_flags?.length ?? null }]}
             cur={fullTab ?? "every"} onPick={setFullTab} target="sx-full" />
-          <SxBox id="sx-full" store="finlit-sx-box-full" label={allLabel} sub="3 ways to look · press one" ttk={<FullCards b={b} h={h} />} value={fullTab ?? undefined} onChange={setFullTab} tabs={[
+          <SxBox id="sx-full" store="finlit-sx-box-full" label={allLabel} sub="3 ways to look · Press one" ttk={<FullCards b={b} h={h} />} value={fullTab ?? undefined} onChange={setFullTab} tabs={[
             { key: "every", label: "Every number", content: <PulseTable b={b} h={h} mine={mine} /> },
             ...(h ? [{ key: "six", label: "Six months, week by week", content: <SixMonths h={h} /> }] : []),
             { key: "standouts", label: `Standout stocks${b.leader_flags ? ` (${b.leader_flags.length})` : ""}`, content: <StandoutsFull b={b} mine={mine} /> },

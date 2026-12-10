@@ -15,7 +15,7 @@ import type { Preset, PresetGroup } from "../../../lib/presets";
 
 const P = (id: string, name: string, o: Partial<Preset> = {}) => ({ id, name, group: "top-rated", cardText: name, count: 34, asOf: "2026-12-02", status: "live", blockedReason: null, chips: [], howItWorks: [], locked: false, ...o }) as Preset;
 const G = { id: "top-rated", name: "Top rated", featured: true, presets: [] } as unknown as PresetGroup;
-const LIST = { asOf: "2026-12-02", tab: "advanced", groups: [{ id: "top-rated", name: "Top rated", featured: true, presets: [P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · the top 10 first" }), P("sr", "Strong results, sound rating", { count: 155, joined: 1, isNew: true })] },
+const LIST = { asOf: "2026-12-02", tab: "advanced", groups: [{ id: "top-rated", name: "Top rated", featured: true, presets: [P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · The top 10 first" }), P("sr", "Strong results, sound rating", { count: 155, joined: 1, isNew: true })] },
   { id: "safety", name: "Safety", presets: [P("cl", "Caution list", { count: 219 })] }] };
 const W = window.innerWidth;
 beforeEach(() => vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, headers: new Headers(), json: async () => LIST }) as unknown as Response)));
@@ -25,7 +25,7 @@ const mount = () => render(<QueryClientProvider client={new QueryClient({ defaul
 
 describe("task #542 (items 9, 42 and 46): the card is its name and →", () => {
   it("no count line, Top 10 tag, crown or 'N pass' on a card; the name and its pill are the card's text and its own text stays in its title", () => {
-    render(<Card p={P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · the top 10 first", isNew: true })} group={G} on={false} planName="Gold" onPick={() => {}} />);
+    render(<Card p={P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · The top 10 first", isNew: true })} group={G} on={false} planName="Gold" onPick={() => {}} />);
     const b = screen.getByRole("button");
     expect(b.querySelector(".rms-m, .rms-tag, .rms-crown")).toBeNull();
     // task #555 (B1.1): a new screen's card has its NEW badge again; (A2) the pill under the name says what a click does

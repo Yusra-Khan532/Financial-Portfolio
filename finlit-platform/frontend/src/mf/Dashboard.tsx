@@ -9,6 +9,7 @@ import { bandInk } from "../lib/scoreBands";
 import { toggleAll, toggleCat, type ListQuery, type SubCat } from "../lib/mf";
 import { CARDS, ELSS_FOOTNOTE, TABS, type Card, type TabKey } from "../lib/mfCategories";
 import "../styles/fundType427.css";   // task #427: the Fund type drop-down and the green, larger filter headings
+import { afterDot } from "../lib/dots";
 import "../styles/task446.css";   // task #446: "(i) What are these?" beside the Frequently visited funds heading
 
 /** Mutual Fund Score strip of a card (task #130): the median of the category's scored Direct-plan funds, the bar of its three bands named in words
@@ -111,7 +112,7 @@ export function CategoryPicker({ q, subs, loading, onTab, onCats, frequent, side
           <SelectAll all={q.cats === null} some={!!q.cats?.length} n={subs.length} picked={picked} onChange={() => onCats(toggleAll(q.cats))} />
           <div className="mf-subgrid">
             {subs.map((s) => (
-              <label key={s.key} className="mf-check" title={s.names.join(" · ")}>
+              <label key={s.key} className="mf-check" title={s.names.map(afterDot).join(" · ")}>
                 <input type="checkbox" checked={on(s.key)} onChange={() => onCats(toggleCat(q.cats, s.key, keys))} />
                 <span>{s.label}</span><small>{s.count.toLocaleString("en-IN")}</small>
               </label>))}

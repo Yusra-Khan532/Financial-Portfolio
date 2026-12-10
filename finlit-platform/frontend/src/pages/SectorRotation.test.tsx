@@ -150,7 +150,7 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     const hit = document.querySelector("[data-testid=rot-map] a.spx-md")!;
     fireEvent.focus(hit);
     const hc = document.querySelector(".spx-map9-tip");   // task #537 (dev pack 47 J6): the map's own card: name, box and rank, the two figures
-    expect(hc?.textContent).toMatch(/rank \d+ of 37.*against the average over 6 months.*over the last month/);
+    expect(hc?.textContent).toMatch(/Rank \d+ of 37.*against the average over 6 months.*over the last month/);
     fireEvent.blur(hit);
     expect(document.querySelector(".spx-map9-tip")).toBeNull();
   });
@@ -205,7 +205,7 @@ describe("Sector Rotation, Full table view (developer file 31)", () => {
     expect(screen.queryByText("Download CSV")).toBeNull();
     expect(document.querySelectorAll("nav.sp-secbar").length).toBe(0);              // the 4-step section strip is removed
   });
-  it("opens on Key figures; All columns adds Weeks, 3 months and the rank line; 'best · worst' on one line; the bell carries the name", () => {
+  it("opens on Key figures; All columns adds Weeks, 3 months and the rank line; 'best · Worst' on one line; the bell carries the name", () => {
     at("/sectors/rotation?view=full");
     const t = document.querySelector("table.sx-ft")!;
     expect(t.classList.contains("sx-key")).toBe(true);
@@ -213,7 +213,7 @@ describe("Sector Rotation, Full table view (developer file 31)", () => {
     expect(heads).toEqual(["Now", "1W / 4W", "Group", "Box now", "1 month", "6 months", "Taking part", "Sector Pulse", "Alert"]);
     fireEvent.click(screen.getByRole("button", { name: "All columns" }));
     expect(t.classList.contains("sx-key")).toBe(false);
-    expect(t.textContent).toMatch(/best \d+ · worst \d+/);
+    expect(t.textContent).toMatch(/best \d+ · Worst \d+/);
     expect(t.textContent).not.toMatch(/highest|lowest/);
     const bell = t.querySelector("td.sx-alc button")!;
     expect(bell.getAttribute("aria-label")).toMatch(/^Alert me about [A-Z]/);

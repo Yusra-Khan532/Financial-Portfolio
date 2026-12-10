@@ -12,6 +12,7 @@ import { dateIN } from "../lib/format";
 import "../styles/mfup.css";
 import { FundChart, SERIES_STYLE, type LineStyle } from "./FundChart";
 import type { LineSeries } from "../lib/mf";
+import { capFirst } from "../lib/dots";
 
 const COLORS = ["var(--gold)", "var(--k1)", "var(--k2)", "var(--k3)"];
 const WORD = { ahead: "ahead", level: "level", behind: "behind", na: "" } as const;
@@ -41,7 +42,7 @@ export function Lines({ codes, names, styles, heading = "h3" }: { codes: number[
       <H className="mfu-lt">Score over time</H>
       <p className="mfu-ld">Each scheme&apos;s Mutual Fund Score, 0 to 100, as stored every week. Point at the chart, or focus it and use the arrow keys, to read a week&apos;s score and its label.</p>
       <FundChart series={series} label="Score over time" zoomLabel="Fund score over time, compared" format={(v) => String(Math.round(v))} domain={domain} styles={shown.map(style)}
-        tip={(si, k, v) => { const l = raw[shown[si]][k]?.label; return `${scoreText(v)} / 100${l ? ` · ${l}` : ""}`; }}
+        tip={(si, k, v) => { const l = raw[shown[si]][k]?.label; return `${scoreText(v)} / 100${l ? ` · ${capFirst(l)}` : ""}`; }}
         idle={`${weeks} weekly ${weeks === 1 ? "reading" : "readings"} from ${dateIN(dates[0])} to ${dateIN(dates[dates.length - 1])}. Point at the chart, or focus it and use the arrow keys, to read each scheme's score.`} />
       <figcaption className="mfu-leg">{shown.map((i) => <span key={codes[i]}><i className="mfu-sw" style={{ borderTopColor: style(i).color, borderTopStyle: style(i).dash ? "dashed" : "solid" }} aria-hidden="true" />{names[i]}</span>)}</figcaption>
       {none.length > 0 && <p className="mfu-ld">No score history yet: {none.map((i) => names[i]).join(", ")}.</p>}

@@ -27,6 +27,7 @@ import { CAP_SHARES, CAP_PHONE_LIST, Info, Pct, ShowAll, TREND_READINGS, capRows
   SIDE_WORD, nameCase, type SortCol, type SortKind, type SortState } from "./shared";
 import { PhoneList } from "./pack/PhoneList385";
 import { AccountsButton, DeskOnly, type AccountQty } from "./pack/Round388";
+import { afterDot } from "../lib/dots";
 
 const SHORT_LABEL: Record<string, string> = { fundamental: "G&P", valuation: "Val.", quality: "Qual.", risk: "Risk", growth: "Growth", profitability: "Profit.", balance: "Balance", technical: "Tech." };
 /** Task #183 / #283: the words of the band filter: FinLit Prism's, on a plan with Prism; none on a plan without it (no company score is shown). */
@@ -226,7 +227,7 @@ export function SharesTable(p: Props) {
       <tr key={l.symbol} data-sym={l.symbol} className={[indent ? "ind" : "", weak ? "eq-weakrow" : ""].join(" ").trim() || undefined}>
         {p.editSell ? <td className="pfx-name pfs-name fp-l"><div className="pfs-cell"><CoLogo symbol={l.symbol} name={name} size={26} />
           {/* task #274 (pack change 8): symbol bold (BSE-only: the name), the full name on one line (BSE-only: its code), then Edit | Sell; every row one height */}
-          <div className="pfs-t"><Link to={`/stocks/${l.symbol}`} className="pfs-sym" title={[coTitle({ symbol: l.symbol, name }), letter.has(l.symbol) ? `group ${letter.get(l.symbol)}` : ""].filter(Boolean).join(" · ")}>{titleOf({ symbol: l.symbol, name })}</Link>
+          <div className="pfs-t"><Link to={`/stocks/${l.symbol}`} className="pfs-sym" title={[coTitle({ symbol: l.symbol, name }), letter.has(l.symbol) ? `group ${letter.get(l.symbol)}` : ""].filter(Boolean).map(afterDot).join(" · ")}>{titleOf({ symbol: l.symbol, name })}</Link>
             <span className="pfs-full" title={isBseCode(l.symbol) ? undefined : nameCase(name)}>{isBseCode(l.symbol) ? `BSE ${l.symbol}` : nameCase(name) || l.symbol}</span>
             {/* task #388 (file 36, change 5): "3 accounts ▾" opens By account; a share in one account shows nothing */}
             {ov && p.lots && accountList(p.lots, l.symbol).length > 1 && <AccountsButton list={accountList(p.lots, l.symbol)} />}
@@ -277,11 +278,11 @@ export function SharesTable(p: Props) {
   const nParts = cols.filter((c) => c.id.startsWith("p_") || (c.id.startsWith("f_") && c.id !== "f_technical")).length, nTech = cols.filter((c) => c.id.startsWith("t_") || c.id === "f_technical").length;
   const band1 = ov && (<tr className="eq-band" aria-hidden="true">{p.lots ? <><th colSpan={2} /><GroupBand /></> : <th colSpan={lead + cols.filter((c) => c.id === "price" || c.id === "change").length} />}
     {/* task #388 (developer file 38, T4/F4): the Prism group heading carries the same 3px line as its columns (eq-divp), so the line no longer breaks */}
-    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>FinLit Prism · fundamental score<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." how={PRISM_READ} /></th>
+    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>FinLit Prism · Fundamental score<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." how={PRISM_READ} /></th>
       <th colSpan={nTech} scope="colgroup" className="eq-div2 cg-s eq-gtv">Technical view<Info about="Technical view" text={`FinLit Prism's technical view, kept out of the score: the short-term trend (the last few weeks) and the long-term trend (months), each from −100 to +100 with its word, as on the company report. ${bandLegend()} What the two make together is in the Short- and long-term trend section.`} /></th></>}
     <th colSpan={(p.peerOf ? 1 : 0) + 2} className="eq-div2 cg-s">Against peers</th></tr>);
   const th = (<tr>{head({ id: "share", label: "Share", cls: "fp-l" })}
-    {ov && head({ id: "size", label: p.editSell ? "Industry · size" : "Size", cls: p.editSell ? "pfs-indh fp-l" : undefined })}
+    {ov && head({ id: "size", label: p.editSell ? "Industry · Size" : "Size", cls: p.editSell ? "pfs-indh fp-l" : undefined })}
     {ov && !p.lots && head({ id: "qty", label: "Qty", num: true })}
     {ov && p.lots && <HoldingHeads sortHead={(id, label, cls) => head({ id, label, num: true, cls })} today="Today" />}
     {ov && !p.lots && head({ id: "value", label: "Value", num: true })}
@@ -289,12 +290,12 @@ export function SharesTable(p: Props) {
     {ov && p.peerOf && head({ id: "peer", label: "Vs its peers", cls: "eq-div2", extra: <Info about="Vs its peers" text="The share price over the last 12 months against similar companies and the sector index, with its place among them." how="Leader: among the strongest and ahead of the index. In line: in between. Laggard: among the weakest and behind it. It describes the past, not the future." /> })}
     {ov && head({ id: "rest", label: "Moves with rest", hint: "A share's average correlation with the other shares in the list", num: true, extra: <Info about="Moves with rest" text={`The share's average correlation with the other shares in the list, from ${togetherWindow(page?.weeks)} (the same figure as Each share against the rest in Diversification): near 0 it goes its own way, near 1 it moves with them. The word beside it reads the figure: below 0.2 barely, 0.2 to 0.4 loosely, 0.4 to 0.6 partly, 0.6 and up closely.`} /> })}{!p.editSell && <th scope="col"><span className="sr-only">Actions</span></th>}</tr>);
   const sizeCards = tab === "size" && (<div className="eq-sizecards">{SIZE_SHORTS.map((k) => { const ms = lines.filter((l) => sizeOf(l.symbol) === k), a = mean(ms.map((l) => scoreOf(l.ov, model).value)); return (
-    <div key={k} className="eq-sizecard"><p className="eq-k">{k} cap</p><p className="eq-v">{plural(ms.length, "share")}</p><p className="eq-x">{lines.length ? `${Math.round((ms.length / lines.length) * 100)}% of the list` : ""}{a != null ? ` · average Prism ${Math.round(a)}` : ""}</p></div>); })}</div>);
+    <div key={k} className="eq-sizecard"><p className="eq-k">{k} cap</p><p className="eq-v">{plural(ms.length, "share")}</p><p className="eq-x">{lines.length ? `${Math.round((ms.length / lines.length) * 100)}% of the list` : ""}{a != null ? ` · Average Prism ${Math.round(a)}` : ""}</p></div>); })}</div>);
 
   return (
     <section className={"pfx-card pfx-wide" + (full ? " eqs-full" : "")} id="pf-shares" aria-labelledby="pfx-sh" {...(full ? { role: "dialog", "aria-modal": true } : {})} onScroll={full ? () => window.dispatchEvent(new Event("scroll")) : undefined}>
       {full && <button type="button" className="eqs-fullx" onClick={() => setFull(false)}>Close <span aria-hidden="true">×</span></button>}
-      <div className="pfx-h pfx-h-shares"><div><h2 id="pfx-sh">Your shares{p.editSell && <Info about="Your shares" text="Every share in the portfolio you picked: what you paid, what it is worth now, its FinLit Prism and both trends." how="Click a column heading to sort; the filters and Columns menu sit in the row above the table." />}</h2>{p.peerOf && <p className="sp-sub">{p.editSell ? <>{countOf(lines.length, "share")} · up to {p.limit.toLocaleString("en-IN")} on your plan<DeskOnly> · click a column heading to sort</DeskOnly></> : <>{plural(lines.length, "share")} · limit {p.limit}. Click a heading to sort.</>}</p>}</div>
+      <div className="pfx-h pfx-h-shares"><div><h2 id="pfx-sh">Your shares{p.editSell && <Info about="Your shares" text="Every share in the portfolio you picked: what you paid, what it is worth now, its FinLit Prism and both trends." how="Click a column heading to sort; the filters and Columns menu sit in the row above the table." />}</h2>{p.peerOf && <p className="sp-sub">{p.editSell ? <>{countOf(lines.length, "share")} · Up to {p.limit.toLocaleString("en-IN")} on your plan<DeskOnly> · Click a column heading to sort</DeskOnly></> : <>{plural(lines.length, "share")} · Limit {p.limit}. Click a heading to sort.</>}</p>}</div>
         <div className="pfx-tabs" role="tablist" aria-label="Portfolio views">{TABS.map((t, i) => (
           <button key={t.id} type="button" role="tab" id={`pf-tab-${t.id}`} aria-selected={tab === t.id} aria-controls="pf-panel" tabIndex={tab === t.id ? 0 : -1} className={"pfx-pillbtn" + (tab === t.id ? " on" : "")} onClick={() => p.onTab(t.id)}
             onKeyDown={(e) => { const to = nextTab(TABS[i].id, e.key); if (to) { e.preventDefault(); p.onTab(to); document.getElementById(`pf-tab-${to}`)?.focus(); } }}>{t.label}</button>))}</div></div>
@@ -320,7 +321,7 @@ export function SharesTable(p: Props) {
           <select value={colsMode} onChange={(e) => setColsMode(e.target.value as typeof colsMode)}><option value="all">All columns</option><option value="h">Your holding</option><option value="s">Scores</option></select></label>}
         {ov && p.lots && !p.editSell && <div className="x-cols" role="group" aria-label="Columns"><span>Columns:</span>{([["all", "Everything"], ["h", "Your holding"], ["s", "Scores"]] as const).map(([k, l]) =>
           <button key={k} type="button" aria-pressed={colsMode === k} onClick={() => setColsMode(k)}>{l}</button>)}</div>}
-        <span className="pfx-note pfx-count">{shown.length !== lines.length ? `${shown.length} of ${countOf(lines.length, "share")}` : countOf(lines.length, "share")}{p.editSell ? ` · up to ${p.limit.toLocaleString("en-IN")}` : ` · limit ${p.limit}`}</span>
+        <span className="pfx-note pfx-count">{shown.length !== lines.length ? `${shown.length} of ${countOf(lines.length, "share")}` : countOf(lines.length, "share")}{p.editSell ? ` · Up to ${p.limit.toLocaleString("en-IN")}` : ` · Limit ${p.limit}`}</span>
         {p.editSell && <button type="button" className="pfh-enl" aria-pressed={full} onClick={() => setFull(!full)}>{full ? "Close" : "Enlarge"}</button>}
       </div>
       {p.editSell && stuck && keep > 0 && <div className="pfh-keep" aria-hidden="true" style={{ height: keep }} />}
@@ -338,10 +339,10 @@ export function SharesTable(p: Props) {
             {groups.map(({ g, ms }) => { const open = isOpen(g), t = together(ms), a = mean(ms.map((l) => scoreOf(l.ov, model).value)), sub = p.lots && ov ? subtotal(p.lots, ms) : null;
               // task #388 (file 36, change 6): two lines, the name, then "4 shares · ▬ 27.6% of money"; moving together goes into the row's tooltip
               const two = !!(sub && p.editSell), tip = t != null ? `Moves together ${corrWord(t)} (${t < 0 ? MINUS : ""}${Math.abs(t).toFixed(2)})` : undefined;
-              const btn = <button type="button" aria-expanded={open} onClick={() => toggle(g)} title={two ? [g, tip].filter(Boolean).join(" · ") : undefined}>
+              const btn = <button type="button" aria-expanded={open} onClick={() => toggle(g)} title={two ? [g, tip].filter(Boolean).map(afterDot).join(" · ") : undefined}>
                   <span className="car" aria-hidden="true">{open ? "▾" : "▸"}</span>{tab === "sector" && <i className="pfx-dot" style={{ background: colors[g] }} aria-hidden="true" />}<b>{g}</b> <span className="n">{plural(ms.length, "share")}</span>
                   {two ? <span className="m">{sub!.share != null ? <span className="eq8-gm"><i className="eq8-gbar" aria-hidden="true"><b style={{ width: `${Math.max(0, Math.min(100, sub!.share))}%` }} /></i>{sub!.share.toFixed(1)}% of money</span> : `${Math.round((ms.length / Math.max(1, lines.length)) * 100)}% of the list`}</span>
-                  : <span className="m">{sub && sub.share != null ? `${sub.share.toFixed(1)}% of the money, ${ms.length} of ${countOf(lines.length, "share")}` : `${Math.round((ms.length / Math.max(1, lines.length)) * 100)}% of the list`}{t != null ? ` · move together ${short2(t)} (${corrWord(t)})` : ""}</span>}
+                  : <span className="m">{sub && sub.share != null ? `${sub.share.toFixed(1)}% of the money, ${ms.length} of ${countOf(lines.length, "share")}` : `${Math.round((ms.length / Math.max(1, lines.length)) * 100)}% of the list`}{t != null ? ` · Move together ${short2(t)} (${corrWord(t)})` : ""}</span>}
                   {!sub && <span className="a">{a != null && <Chip v={a} big />}</span>}</button>;
               return (
               <FragmentRows key={g}>
@@ -393,7 +394,7 @@ export function accountSplit(p: LotsProps, symbol: string): string | null {
   if (p.cur !== "all" || p.nPortfolios < 2) return null;
   const a = aggOf(p.holdings, symbol, "all");
   const xs = (a?.ledgers ?? []).filter((l) => (l.qty ?? 0) > 0);
-  return xs.length > 1 ? xs.map((l) => `${(l.qty as number).toLocaleString("en-IN", { maximumFractionDigits: 4 })} in ${p.pfName(l.pf)}`).join(" · ") : null;
+  return xs.length > 1 ? xs.map((l) => `${(l.qty as number).toLocaleString("en-IN", { maximumFractionDigits: 4 })} in ${p.pfName(l.pf)}`).map(afterDot).join(" · ") : null;
 }
 
 /** A group's subtotal: what was paid, what it is worth now, the gain or loss and its share of the money (By sector, By company size). */

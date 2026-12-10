@@ -43,7 +43,7 @@ describe("every way of adding a measure goes through the one rule", () => {
     expect(calls).toBe(inPlace);   // no other caller (the definition reads "const addTo = (")
   });
   it("each row's Add menu names what every chart shows and offers an empty chart", () => {
-    expect(src).toContain("<option key={n} value={n}>Chart {n + 1} · {chartHolds(n)}</option>");
+    expect(src).toContain("<option key={n} value={n}>Chart {n + 1} · {capFirst(chartHolds(n))}</option>");
     expect(src).toContain('<option value="new">An empty chart</option>');
   });
   it("the Add menu keeps its 104px box, so the longer option names never push it past the panel", () => {

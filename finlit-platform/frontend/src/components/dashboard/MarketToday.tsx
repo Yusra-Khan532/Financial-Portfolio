@@ -14,6 +14,7 @@ import { RANGES, lastN, useLevels } from "../../lib/markets";
 import { useGold } from "../../lib/premium";
 import { Card, tone, useWidth } from "./parts";
 import { Dd, SegDd, useExpanded } from "./dx";
+import { capFirst } from "../../lib/dots";
 
 const sgn = (v: number | null | undefined, d = 2) => (v == null ? MINUS : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d) + "%");
 const pts = (v: number | null | undefined) => (v == null ? "" : ` (${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v))})`);
@@ -54,7 +55,7 @@ function IndexChart({ items, cards }: { items: { code: string; close: number | n
   return (
     <div className="dsh-chart" ref={box}>
       {controls}
-      <div className="dsh-chart-s"><b>{nf(live?.close ?? last)}</b><span className={tone(day)}>{sgn(day)} today</span><em>{range} {sgn(chg(last, v[0]))} · daily closes, {label(rows[0].d)} to {label(rows[rows.length - 1].d)}</em></div>
+      <div className="dsh-chart-s"><b>{nf(live?.close ?? last)}</b><span className={tone(day)}>{sgn(day)} today</span><em>{range} {sgn(chg(last, v[0]))} · Daily closes, {label(rows[0].d)} to {label(rows[rows.length - 1].d)}</em></div>
       <div className="dsh-chart-b">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" tabIndex={0} aria-label={`${name} daily closing level, ${range}. Use the left and right arrow keys to read each day.`} onPointerMove={move} onPointerLeave={() => setHv(null)} onKeyDown={key}>
           <defs><linearGradient id="dshfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={color} stopOpacity=".18" /><stop offset="1" stopColor={color} stopOpacity="0" /></linearGradient></defs>
@@ -76,7 +77,7 @@ export function MarketToday() {
   const infl = useMemo(() => { const m = macro.data, pt = (k: string) => { const p = m?.series?.[k]?.points; return p && p.length ? p[p.length - 1][1] : null; };
     const dec = m?.decisions?.length ? [...m.decisions].sort((a, c) => a.date.localeCompare(c.date)).pop()! : null;
     return inflationCard(pt("cpi"), pt("wpi"), dec ? { date: dec.date, bp: dec.bp } : null); }, [macro.data]);
-  const status = d ? <><span className={"dsh-dot" + (d.marketOpen ? " on" : "")} />{d.marketOpen ? "Open" : "Closed"} · {d.marketOpen ? "live" : "last close"}{d.asOf ? ` · ${dateIN(d.asOf)}` : ""}</> : undefined;
+  const status = d ? <><span className={"dsh-dot" + (d.marketOpen ? " on" : "")} />{d.marketOpen ? "Open" : "Closed"} · {d.marketOpen ? "Live" : "Last close"}{d.asOf ? ` · ${capFirst(dateIN(d.asOf))}` : ""}</> : undefined;
   const vix = cards[6], main = cards.slice(0, 6);
   const tile = (c: (typeof cards)[number]) => {
     const r = c.row; if (!r) return <div key={c.label} className="dsh-ix na"><div className="n">{c.label}</div><div className="v">—</div><div className="c" title="This index is not in today's feed">Not in today's feed</div></div>;

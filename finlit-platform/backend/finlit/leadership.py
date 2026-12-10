@@ -411,7 +411,7 @@ def display(*, label: Optional[str], rank: Optional[int], ranked: Optional[int],
         line += f" · {parts['market']['pts']} pts vs {market_name}"
     line += " (12 months)"
     if direction:
-        line += f" · {direction} over 3 months"
+        line += f" · {direction.capitalize()} over 3 months"
     note = None
     if fundamental == "below_peers" and fund_rank and fund_n:
         note = f"Price is leading, but the business score ranks {ordinal(fund_rank)} of {fund_n}"

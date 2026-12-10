@@ -5,6 +5,7 @@ import { DEMO } from "../../lib/demo";
 import { altOf, isCdnLogo } from "../../lib/logoCdn";
 import { MINUS, dateIN, initials, nf } from "../../lib/format";
 import { BAND_LABEL, highlight, type Band, type Kind } from "../../lib/globalSearch";
+import { capFirst } from "../../lib/dots";
 
 const TINTS = ["#2A4E8A", "#7A5B16", "#2E6B57", "#7B3F5E", "#4B4A8C", "#8A4B2A", "#3E5F73", "#6B5A2E"];
 const tint = (s: string) => TINTS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];
@@ -50,7 +51,7 @@ export function ScoreRing({ score, band, size = 38, word = true }: { score?: num
   const key = band && RING[band] ? band : score >= 78 ? "strong" : score >= 62 ? "healthy" : score >= 45 ? "mixed" : "watch";
   const r = 15, c = 2 * Math.PI * r, color = RING[key];
   return (
-    <span className="gs-score" style={{ "--rc": color } as React.CSSProperties} title={`Score ${score} of 100 · ${BAND_LABEL[key]}`}>
+    <span className="gs-score" style={{ "--rc": color } as React.CSSProperties} title={`Score ${score} of 100 · ${capFirst(BAND_LABEL[key])}`}>
       <span className="gs-ring" style={{ width: size, height: size }}>
         <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r={r} className="gs-ring-bg" /><circle cx="18" cy="18" r={r} className="gs-ring-fg" strokeDasharray={`${(c * score) / 100} ${c}`} /></svg>
         <b>{score}</b>

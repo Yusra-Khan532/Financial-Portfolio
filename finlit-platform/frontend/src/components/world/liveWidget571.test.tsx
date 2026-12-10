@@ -160,7 +160,7 @@ describe("task #571 (Part 25): the fallback tile", () => {
     expect(document.body.textContent).toMatch(/Live widget not shown: the live widget could not be loaded \(a content blocker, a network filter or the provider may be stopping it\)\. FinLit's own figures are shown instead, as of 4 Dec\./);
     expect(screen.getByText("Rupee per US dollar")).toBeTruthy();
     expect(screen.queryByText("Dow Jones")).toBeNull();                       // only the register's fallback keys for this widget
-    expect(screen.getByText("FRED · End of day · as of 3 Dec")).toBeTruthy();                  // Part 1: each tile names its source, delay and as-of date
+    expect(screen.getByText("FRED · End of day · As of 3 Dec")).toBeTruthy();                  // Part 1: each tile names its source, delay and as-of date
     expect(screen.getByText(/Sources: FRED \(St\. Louis Fed\); FBIL reference rate\. End-of-day figures, not live prices\./)).toBeTruthy();
     expect(document.querySelector(".lw-own")!.textContent).toBe("FinLit data");
     expect(script()).toBeNull();

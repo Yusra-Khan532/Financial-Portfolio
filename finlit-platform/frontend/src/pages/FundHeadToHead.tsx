@@ -19,6 +19,7 @@ import { Foot, GTerm } from "../mf/Bits";
 import { ScoreCompare } from "../mf/ScoreCompare";
 import "../styles/mf.css";
 import "../styles/mfcompare.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 const SIDES: Side[] = ["a", "b", "cat"];
 const NAME: Record<Side, string> = { a: "Fund A", b: "Fund B", cat: "Category average" };
@@ -272,7 +273,7 @@ const COST_ROWS: { k: keyof CostFacts; label: React.ReactNode }[] = [
 function Fact({ f }: { f: FactVal }) {
   const text = factValueText(f);
   if (!text) { const why = "unavailable" in f ? f.unavailable : "The source gives no value."; return <span className="mf-na" title={why}>—<small className="mf-why h2h-dates">{why}</small></span>; }
-  return <>{text}{!("unavailable" in f) && (f.asOf || f.source) && <small className="faint h2h-dates">{[f.asOf ? `As of ${dateIN(f.asOf)}` : "", f.source || ""].filter(Boolean).join(" · ")}</small>}</>;
+  return <>{text}{!("unavailable" in f) && (f.asOf || f.source) && <small className="faint h2h-dates">{[f.asOf ? `As of ${dateIN(f.asOf)}` : "", f.source || ""].filter(Boolean).map(afterDot).join(" · ")}</small>}</>;
 }
 
 function CostsPanel({ d, names }: { d: HeadToHead; names: Names }) {
@@ -319,7 +320,7 @@ export function FundHeadToHead() {
 
   const catItems: Opt[] = useMemo(() => (cats.data?.categories || []).filter((c) => (s.plan === "Direct" ? c.direct : c.regular) >= 2)
     .map((c) => ({ value: c.name, label: c.short, sub: c.group, count: s.plan === "Direct" ? c.direct : c.regular })), [cats.data, s.plan]);
-  const fundItems = (other: number): Opt[] => list.filter((f) => f.code !== other).map((f) => ({ value: String(f.code), label: shortName(f.name), sub: `${f.amc.replace(/\s*mutual fund\s*$/i, "")}${f.launch ? ` · since ${dateIN(f.launch, { month: "short", year: "numeric" })}` : ""}` }));
+  const fundItems = (other: number): Opt[] => list.filter((f) => f.code !== other).map((f) => ({ value: String(f.code), label: shortName(f.name), sub: `${f.amc.replace(/\s*mutual fund\s*$/i, "")}${f.launch ? ` · Since ${dateIN(f.launch, { month: "short", year: "numeric" })}` : ""}` }));
   const names = d ? { a: shortName(d.funds.a.name), b: shortName(d.funds.b.name) } : { a: "Fund A", b: "Fund B" };
   const errText = h.error ? (h.error.status === 400 || h.error.status === 404 ? h.error.message : h.error.status === 503 && h.error.body.status === "demo" ? h.error.message : "This comparison is unavailable right now. Please try again in a moment.") : "";
   const pholder = !category ? "Choose a category first" : funds.isLoading ? "Loading funds…" : `Choose from ${list.length.toLocaleString("en-IN")} funds`;
@@ -370,7 +371,7 @@ export function FundHeadToHead() {
               </div>
               <ul className="h2h-legend" aria-label="Colours">
                 {(["a", "b"] as const).map((k) => <li key={k}><Badge side={k} /><Link to={`/funds/${d.funds[k].code}`}>{names[k]}</Link></li>)}
-                <li><svg width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke={SIDE_COLOR.cat} strokeWidth="2.4" strokeLinecap="round" strokeDasharray={SIDE_DASH.cat} /></svg><span>Category average · {d.category.short}{d.category.members ? ` (${d.category.members} funds)` : ""}</span></li>
+                <li><svg width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke={SIDE_COLOR.cat} strokeWidth="2.4" strokeLinecap="round" strokeDasharray={SIDE_DASH.cat} /></svg><span>Category average · {capFirst(d.category.short)}{d.category.members ? ` (${d.category.members} funds)` : ""}</span></li>
               </ul>
               <div className="h2h-cards" role="group" aria-label="What to compare">
                 {CARDS.map((c) => { const t = cardTeaser(c.id, d); return (

@@ -11,6 +11,7 @@ import {
 import { Icon } from "../lib/icons";
 import { Blank, Tone } from "./common";
 import { EtfChart } from "./EtfChart";
+import { capFirst } from "../lib/dots";
 
 export const COLORS = ["var(--k1)", "var(--k2)", "var(--k3)", "var(--k7)"];
 export const DASHES = [undefined, "7 4", "2 3", "10 3 2 3"];
@@ -28,7 +29,7 @@ function ProductHead({ p, i }: { p: Product; i: number }) {
     <th scope="col" className="num evi-ph">
       <svg width="26" height="8" aria-hidden="true"><line x1="1" x2="25" y1="4" y2="4" stroke={COLORS[i]} strokeWidth="3" strokeDasharray={DASHES[i]} /></svg>
       <Link to={to}>{p.label}</Link>
-      <small>{kindLabel(p)}{p.house ? ` · ${p.house}` : ""}</small>
+      <small>{kindLabel(p)}{p.house ? ` · ${capFirst(p.house)}` : ""}</small>
       <small title={p.benchmark ?? undefined}>{p.benchmark ? `Benchmark: ${p.benchmark}` : "Benchmark not stored"} ({rtShort(p.returnType)})</small>
     </th>
   );
@@ -153,7 +154,7 @@ export function TrackingBlock({ d }: { d: Compare }) {
             {d.products.map((p) => { const x = t[p.id].td[k]; return (
               <td key={p.id} className="num"><Fig v={x.value} text={pp(x.value)} why={x.why} />
                 {x.value != null && x.annual != null && <small className="etf-cell-sub">{pp(x.annual)} a year</small>}
-                {x.value != null && <small className="etf-cell-sub">product {pc(x.product)} · index {pc(x.index)}</small>}</td>); })}
+                {x.value != null && <small className="etf-cell-sub">product {pc(x.product)} · Index {pc(x.index)}</small>}</td>); })}
           </Row>))}
       </Grid>
       <h3 className="evi-h3">Tracking error{note({ key: "evi-te", label: "Tracking error", what: "How much the product's daily return differed from the index's daily return, as a yearly standard deviation. Smaller means a steadier match.", formula: "standard deviation of (product daily return − index daily return) × √252", note: "Shown only with at least 240 overlapping daily returns (about one year)." })}</h3>
@@ -220,7 +221,7 @@ export function Calculator({ d, draft, setDraft, apply, dirty }: { d: Compare; d
         <>
           <h3 className="evi-h3">Lump sum of {inr(d.inputs.lump)}</h3>
           <Grid d={d} caption="Final value of a lump sum" head="Lump sum">
-            <Row label="Value on the last date">{d.products.map((p) => <td key={p.id} className="num"><Fig v={d.lump![p.id].value} text={inr(d.lump![p.id].value, 0)} why={d.lump![p.id].why} />{d.lump![p.id].gainPct != null && <small className="etf-cell-sub"><Tone v={d.lump![p.id].gainPct}>{sgn(d.lump![p.id].gainPct)}</Tone> · {d.lump![p.id].cagr != null ? `${pc(d.lump![p.id].cagr)} a year` : "under a year"}</small>}</td>)}</Row>
+            <Row label="Value on the last date">{d.products.map((p) => <td key={p.id} className="num"><Fig v={d.lump![p.id].value} text={inr(d.lump![p.id].value, 0)} why={d.lump![p.id].why} />{d.lump![p.id].gainPct != null && <small className="etf-cell-sub"><Tone v={d.lump![p.id].gainPct}>{sgn(d.lump![p.id].gainPct)}</Tone> · {d.lump![p.id].cagr != null ? `${pc(d.lump![p.id].cagr)} a year` : "Under a year"}</small>}</td>)}</Row>
             <Row label={`Difference from ${ref.label}`}>{d.products.map((p) => { const x = d.lump![p.id].diffVsRef; return <td key={p.id} className="num">{p.id === ref.id ? <span className="faint">reference</span> : x ? <><Tone v={x.rupees}>{x.rupees > 0 ? "+" : x.rupees < 0 ? "−" : ""}{inr(Math.abs(x.rupees), 0)}</Tone><small className="etf-cell-sub">{sgn(x.pct)}</small></> : <Blank why={d.lump![p.id].why || "Not available"} />}</td>; })}</Row>
             <Row label="The arithmetic">{d.products.map((p) => <td key={p.id} className="num evi-txt"><small className="evi-arith">{lumpSentence(d.inputs.lump, d.lump![p.id]) ?? <Blank why={d.lump![p.id].why || "Not available"} />}</small></td>)}</Row>
           </Grid>

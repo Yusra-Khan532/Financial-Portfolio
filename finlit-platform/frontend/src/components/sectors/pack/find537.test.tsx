@@ -100,7 +100,7 @@ describe("L2 Find on the page", () => {
     type("fin");
     await settle();
     const o = options().find((x) => x.querySelector("b")?.textContent === "Financial Services")!;
-    expect(o.textContent).toContain("Sector · 153 counted stocks · rank 8 of 19");
+    expect(o.textContent).toContain("Sector · 153 counted stocks · Rank 8 of 19");
     const a = within(o).getByRole("link");
     expect(a.getAttribute("href")).toBe("/sectors/financial-services?show=sectors");
     expect(a.getAttribute("target")).toBeNull();
@@ -111,10 +111,10 @@ describe("L2 Find on the page", () => {
     page({ show: "sectors", rows: [{ name: "Financial Services", slug: "financial-services", kind: "sector", stocks_counted: 153, rank: 3, ranked: 19 }] });
     type("fin");
     await settle();
-    expect(options().find((x) => x.querySelector("b")?.textContent === "Financial Services")!.textContent).toContain("rank 3 of 19");
+    expect(options().find((x) => x.querySelector("b")?.textContent === "Financial Services")!.textContent).toContain("Rank 3 of 19");
     fireEvent.change(input(), { target: { value: "util" } });
     await settle();
-    expect(options()[0].textContent).toContain("Sector · 6 counted stocks · too few stocks for a rank");
+    expect(options()[0].textContent).toContain("Sector · 6 counted stocks · Too few stocks for a rank");
   });
   it("a stock's row shows its name and sector and opens the company report in a new tab (↗)", async () => {
     page({ show: "sectors", rows: [] });
@@ -187,8 +187,8 @@ describe("L2 Industries: every industry on the page too; one scrolls to its row 
       type("realty");
       await settle();
       expect(options().map((o) => [o.querySelector("b")?.textContent, o.querySelector("small")?.textContent])).toEqual(expect.arrayContaining([
-        ["Realty", "Industry on this page · go to its row"], ["Realty", "Sector · 35 counted stocks · rank 9 of 19"]]));
-      expect(options()[0].querySelector("small")?.textContent).toBe("Industry on this page · go to its row");
+        ["Realty", "Industry on this page · Go to its row"], ["Realty", "Sector · 35 counted stocks · Rank 9 of 19"]]));
+      expect(options()[0].querySelector("small")?.textContent).toBe("Industry on this page · Go to its row");
       fireEvent.change(input(), { target: { value: "bank" } });
       await settle();
       expect(labels()[0]).toBe("Banks");
@@ -206,7 +206,7 @@ describe("L2 Industries: every industry on the page too; one scrolls to its row 
     page({ show: "industries", rows });
     type("bank");
     await settle();
-    expect(options()[0].querySelector("small")?.textContent).toBe("Industry · go to it");
+    expect(options()[0].querySelector("small")?.textContent).toBe("Industry · Go to it");
     fireEvent.keyDown(input(), { key: "Enter" });
     expect(screen.getByTestId("where").textContent).toBe("/sectors/banks");
   });

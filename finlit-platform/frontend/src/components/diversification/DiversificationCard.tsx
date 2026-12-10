@@ -4,6 +4,7 @@ import type { Diversification, Horizon } from "./types";
 import { EachStock, GroupsBlock, Heatmap, HorizonToggle, RecentBlock, RiskBlock, ScoreBlock, SpreadBlock, Tiles, TiltBlock } from "./sections";
 import * as W from "./wording";
 import "./diversification.css";
+import { capFirst } from "../../lib/dots";
 
 export type DiversificationProps = {
   /** Share names only. The card never asks for or sends amounts, quantities, prices or dates. */
@@ -77,7 +78,7 @@ export function DiversificationCard({ symbols, listLabel, candidates = [], whatI
     body = <div className="dv-empty" role="alert"><b>The diversification figures could not be worked out.</b><p>{e?.status === 422 ? "One of the names was not understood. Check the spelling or use the NSE ticker." : e?.body?.detail || "The service did not answer. Please try again in a moment."}</p><button className="dv-btn" onClick={() => weekly.refetch()}>Try again</button></div>;
   } else body = (
     <>
-      <div className="dv-top"><span>{W.plural(live.length, "stock")}{w.asOf ? ` · ${W.windowText(w.asOf)}` : ""} {"·"} compared with NIFTY 50</span>{listLabel && <em className="dv-pill">{listLabel}</em>}</div>
+      <div className="dv-top"><span>{W.plural(live.length, "stock")}{w.asOf ? ` · ${capFirst(W.windowText(w.asOf))}` : ""} {"·"} compared with NIFTY 50</span>{listLabel && <em className="dv-pill">{listLabel}</em>}</div>
       {w.score && w.headline ? (
         <>
           <ScoreBlock d={w} listLabel={undefined} />

@@ -13,6 +13,7 @@ import { portfolio, usePortfolio } from "../lib/portfolio";
 import { useMfPortfolio, useMfWrites } from "../lib/mfPortfolio";
 import { useEtfWrites } from "../lib/etfPortfolio";
 import { ALL_KEY, KIND_LOWER, KIND_NAME, joinWords, rupees, type AllInvestments, type Kind } from "../lib/myInvest";
+import { capFirst } from "../lib/dots";
 
 type Row = { key: string; kind: Kind; name: string; sub: string; price: number | null; init: string; locked?: string };
 const numOf = (s: string) => { const v = Number(s.replace(/,/g, "").trim()); return s.trim() && Number.isFinite(v) && v > 0 ? v : null; };
@@ -35,7 +36,7 @@ export function QtyDialog({ d, onClose }: { d: AllInvestments; onClose: () => vo
       const many = !!a && (a.nBuys > 1 || a.nSales > 0 || a.pfs.length > 1), n = (a?.nBuys ?? 0) + (a?.nSales ?? 0);
       return { key: "s:" + h.id, kind: "shares" as const, name: sym, sub: price[sym] != null ? `Last price ₹${nf(price[sym]!, 2)}` : "No price on file", price: price[sym] ?? null,
         init: many ? String(a!.qty ?? 0) : h.qty > 0 ? String(h.qty) : "", locked: many ? `${n} buys and sales: change them in the buy history on the Equity portfolio` : undefined }; }),
-    ...(mf.data?.holdings ?? []).map((h) => ({ key: "f:" + h.id, kind: "funds" as const, name: h.name ?? String(h.code), sub: h.nav != null ? `NAV ₹${nf(h.nav, 2)}${h.folio ? " · folio " + h.folio : ""}` : "No NAV on file", price: h.nav,
+    ...(mf.data?.holdings ?? []).map((h) => ({ key: "f:" + h.id, kind: "funds" as const, name: h.name ?? String(h.code), sub: h.nav != null ? `NAV ₹${nf(h.nav, 2)}${h.folio ? " · Folio " + h.folio : ""}` : "No NAV on file", price: h.nav,
       init: h.units != null && h.units > 0 ? String(h.units) : "", locked: (h.lines ?? h.lots).length > 1 ? `${(h.lines ?? h.lots).length} buys and sales: change them on the MF portfolio` : undefined })),
     ...d.etfs.map((e) => ({ key: "e:" + e.symbol, kind: "etfs" as const, name: e.symbol, sub: e.price != null ? `Last price ₹${nf(e.price, 2)}` : "No price on file", price: e.price, init: e.qty ? String(e.qty) : "" })),
   ], [holdings, mf.data, d.etfs, price]);
@@ -88,7 +89,7 @@ export function QtyDialog({ d, onClose }: { d: AllInvestments; onClose: () => vo
           {!kinds.length && <p className="mi-small">Your lists are empty: add holdings on the <Link to="/holdings">Equity</Link>, <Link to="/mf-portfolio">MF</Link> or <Link to="/etf-portfolio">ETF portfolio</Link>.</p>}
         </div>
         {msg && <p className="mi-qd-msg" role="alert">{msg}</p>}
-        <footer><span>Total <b>{total ? rupees(total) : "—"}</b>{empty.length > 0 && <small> · {joinWords(empty.map((k) => KIND_LOWER[k]))} still without quantities: {empty.length === 1 ? "it keeps" : "they keep"} counting the same</small>}</span>
+        <footer><span>Total <b>{total ? rupees(total) : "—"}</b>{empty.length > 0 && <small> · {capFirst(joinWords(empty.map((k) => KIND_LOWER[k])))} still without quantities: {empty.length === 1 ? "it keeps" : "they keep"} counting the same</small>}</span>
           <span className="mi-qd-acts"><Link className="btn" to="/mf-portfolio?tab=import">Import a broker file or CAS</Link><button type="button" className="btn primary" disabled={busy} onClick={save}>{busy ? "Saving…" : "Save quantities"}</button></span></footer>
       </div>
     </div>

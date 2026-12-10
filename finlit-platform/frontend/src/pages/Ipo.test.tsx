@@ -77,10 +77,10 @@ describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => 
     const order = [screen.getByRole("region", { name: "Open now" }), screen.getByRole("region", { name: "Upcoming" }), screen.getByRole("region", { name: "Closed, listing soon" }),
       screen.getByText("Next seven weeks").closest("section")!, document.querySelector("#p4-gmp")!, screen.getByRole("region", { name: "Listed in the last 30 days" }), document.querySelector(".ipo-asof")!];
     for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("region", { name: "Open now" }).textContent).toContain("apply by the closing date");
+    expect(screen.getByRole("region", { name: "Open now" }).textContent).toContain("Apply by the closing date");
     // task #542 (item 121): "Open now (6) · apply by the closing date", not "Open now 6 apply until the closing date"
-    expect(screen.getByRole("region", { name: "Open now" }).querySelector("h2")!.textContent).toMatch(/^Open now \(\d+\) · apply by the closing date$/);
-    expect(screen.getByRole("region", { name: "Closed, listing soon" }).textContent).toContain("allotment and listing dates in each card");
+    expect(screen.getByRole("region", { name: "Open now" }).querySelector("h2")!.textContent).toMatch(/^Open now \(\d+\) · Apply by the closing date$/);
+    expect(screen.getByRole("region", { name: "Closed, listing soon" }).textContent).toContain("Allotment and listing dates in each card");
   });
   it("cards: the same fields in a fixed order; a field with no value shows a grey —; title case; Details → and Full report ↗", () => {
     st.data = [bare, { ...rich, name: "RICH FOODS LIMITED", recordId: 9 }];
@@ -171,7 +171,7 @@ describe("What GMP said vs what actually listed (task #307)", () => {
     const rows = [...gmpSec().querySelectorAll(".p4-grr")];
     expect(rows.map((r) => r.querySelector(".p4-grl b")!.textContent)).toEqual(["Below 0%", "0%", "0–10%", "10–25%", "25–50%", "50–90%", "90% and above"]);
     const r25 = gmpSec().querySelector('.p4-grr[data-grow="r25"]')!;
-    expect(r25.classList.contains("thin")).toBe(true); expect(r25.textContent).toContain("2 issues · few");
+    expect(r25.classList.contains("thin")).toBe(true); expect(r25.textContent).toContain("2 issues · Few");
     expect(r25.textContent).toContain("Current issues at this GMP: Rich Co +30.0%");
     expect(r25.querySelector(".p4-grw")!.textContent).toBe("0%within 5 pts");
     expect(gmpSec().querySelector('.p4-grr[data-grow="r90"] .s-cap')).toBeTruthy();

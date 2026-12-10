@@ -5,6 +5,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { dateFormat } from "../lib/format";
 import "../styles/riskline.css";
+import { capFirst } from "../lib/dots";
 
 type N = number | null;
 /** A point to mark on the line: its index and the words beside it. */
@@ -88,10 +89,10 @@ export function RiskLine({ t, v, fmt, color, floor, ceil, marks = [], usual, fac
     const x = X(m.i), y = Y(v[m.i] as number), tw = m.text.length * CH;
     return { m, p: spot(m.text, [[x + 10, y + 4], [x - 10 - tw, y + 4], [x + 8, y - 10], [x - 8 - tw, y - 10], [x + 8, y + 19], [x - 8 - tw, y + 19], [x - tw / 2, y - 11], [x - tw / 2, y + 20]]) };
   });
-  const tip = hv == null ? null : `${day(t[hv])} · ${fmt(v[hv] as number)}`;
+  const tip = hv == null ? null : `${day(t[hv])} · ${capFirst(fmt(v[hv] as number))}`;
   return (
     <div className="rl">
-      {facts?.length ? <dl className="rl-facts">{facts.map((f) => <div key={f.k}><dt>{f.dash && <i className="rl-dash" aria-hidden="true" />}{f.k}</dt><dd><b>{f.v}</b>{f.note && <span> · {f.note}</span>}</dd></div>)}</dl> : null}
+      {facts?.length ? <dl className="rl-facts">{facts.map((f) => <div key={f.k}><dt>{f.dash && <i className="rl-dash" aria-hidden="true" />}{f.k}</dt><dd><b>{f.v}</b>{f.note && <span> · {capFirst(f.note)}</span>}</dd></div>)}</dl> : null}
       <div className="rl-box" ref={box}>
         <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} role="img" aria-label={label} onPointerMove={pick} onPointerLeave={() => setHv(null)}>
           <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity=".16" /><stop offset="1" stopColor={color} stopOpacity=".02" /></linearGradient></defs>

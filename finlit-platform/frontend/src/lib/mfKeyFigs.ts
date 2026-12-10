@@ -7,6 +7,7 @@ import type { MfRisk } from "./mfPack";
 import { fundName } from "./mfPack";
 import { betaRangeWord, namesUpTo, shortCo } from "../portfolio/shared/words";
 import { displayName } from "./displayName";
+import { capFirst } from "./dots";
 
 /** A company name as a fund file writes it, tidied for reading ("EQ - BHARTI AIRTEL LTD." → "Bharti Airtel Ltd."): the prefix goes and capitals become
  *  normal case, abbreviations kept (ITC, NTPC, HDFC). Used only where FinLit's company list has no name for the holding. */
@@ -196,4 +197,4 @@ export function mfInsideCompanies(sp: MfSpread | undefined, min = 0.3): MfInside
   return [...m.values()].filter((x) => x.w >= min - 1e-9).sort((a, b) => b.w - a.w);
 }
 /** Task #389 (developer file 32, Your funds 11): the funds that hold a company, at most two names, then "and N more". */
-export const mfInsideLine = (c: MfInsideCo) => `${c.w < 1 ? c.w.toFixed(2) : c.w.toFixed(1)}% of your funds${c.funds.length ? ` · ${namesUpTo(c.funds, 2)}` : ""}`;
+export const mfInsideLine = (c: MfInsideCo) => `${c.w < 1 ? c.w.toFixed(2) : c.w.toFixed(1)}% of your funds${c.funds.length ? ` · ${capFirst(namesUpTo(c.funds, 2))}` : ""}`;

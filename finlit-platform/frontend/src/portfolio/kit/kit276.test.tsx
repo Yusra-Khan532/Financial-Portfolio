@@ -67,7 +67,7 @@ describe("views seen, kept per user", () => {
 });
 
 describe("hidden sections", () => {
-  it("hide to a slim card with the title, Hidden · the subtitle, and Show ▾", () => {
+  it("hide to a slim card with the title, Hidden · The subtitle, and Show ▾", () => {
     render(<Section id="s1" hide title="Key figures" sub="What sits inside.">body</Section>);
     fireEvent.click(screen.getByRole("button", { name: "Hide: Key figures" }));
     expect(document.querySelector(".ptk-hz")!.textContent).toBe("Key figuresHidden · What sits inside.Show ▾");

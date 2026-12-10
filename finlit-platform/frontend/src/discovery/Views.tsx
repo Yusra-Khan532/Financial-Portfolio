@@ -16,6 +16,7 @@ import { dateFormat } from "../lib/format";
 import { alsoWords, coWord } from "./words";
 import { ARROW, BASE, BRIEF_CARDS, CORNERS, EVENTS, RECORD_FROM, addMonthsLocal, fmtLocal, STAGES, STAGE_CLASS, VIEW_PATH, daysOld, evBiz, eventPath, filterRows, fmtDate, useFeed, industryPath, macroPath, pct,
   sectorPath, short, slug, stat, themePath, tone, type BoardTheme, type Corner as CornerT, type Filing, type DRow, type TState } from "./model";
+import { afterDot, capFirst } from "../lib/dots";
 
 const pctOf = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
 const scrollToTable = () => setTimeout(() => document.getElementById("dsc-tbl-top")?.scrollIntoView?.({ block: "start", behavior: "smooth" }), 40);
@@ -62,7 +63,7 @@ export function PulseChip({ name }: { name: string | null }) {
 /** "rank 13 of 37 · 2 wks"; and "read as part of …" when a small industry is read inside its sector (SHARED §3). */
 export function RankLine({ r, ind }: { r: Pick<DRow, "rk" | "of" | "wk" | "grpName">; ind?: string | null }) {
   const part = r.grpName && ind && r.grpName.replace(/,/g, "") !== ind.replace(/,/g, "") ? r.grpName : null;
-  return <>{r.rk ? <small className="dsc-rk">rank {r.rk} of {r.of ?? 37}{r.wk != null ? ` · ${r.wk} wk${r.wk === 1 ? "" : "s"}` : ""}</small> : null}{part ? <small className="dsc-rk">read as part of {part}</small> : null}</>;
+  return <>{r.rk ? <small className="dsc-rk">rank {r.rk} of {r.of ?? 37}{r.wk != null ? ` · ${capFirst(r.wk)} wk${r.wk === 1 ? "" : "s"}` : ""}</small> : null}{part ? <small className="dsc-rk">read as part of {part}</small> : null}</>;
 }
 /** A red "N days old" tag when a reading is more than a week old (SHARED §3). */
 export function Stale({ date }: { date: string | null }) {
@@ -132,7 +133,7 @@ function ThemeCard({ t, rows }: { t: BoardTheme; rows: DRow[] }) {
   const c = useDsc(), s = stat(rows), yours = rows.filter((r) => c.onList(r.s)).length, top = highest(rows);
   return <Link className="dsc-cd" to={themePath(t.name)}>
     <div className="dsc-top"><h3>{t.label}</h3>{t.broad && <span className="dsc-flg">Broad</span>}</div>
-    <div className="n">{s.n}<small>{coWord(s.n)}{t.also ? ` · ${alsoWords(t.also)}` : ""}</small></div>
+    <div className="n">{s.n}<small>{coWord(s.n)}{t.also ? ` · ${capFirst(alsoWords(t.also))}` : ""}</small></div>
     <StageBar rows={rows} />
     <div className="dsc-kv"><Kv l="3-month median" v={pct(s.m3)} cls={tone(s.m3)} /><Kv l="1-year median" v={pct(s.m1y)} cls={tone(s.m1y)} />
       <Kv l="In a long-term uptrend" v={c.prismOpen ? `${s.up} of ${s.n}` : <Locked />} /><Kv l="Filings, 90 days" v={t.news.filings} /></div>
@@ -230,7 +231,7 @@ export function EventsView() {
     {/* task #303 (version 3): the two sections below stay closed until opened; they keep their state while the page redraws. Task #505 (D9): both are
         quiet dashed lines in the sans while they are not live; the briefs group no longer says "From briefs" twice (the pill stays on its cards) */}
     <details className="dw-acc" data-k="briefs"><summary className="dw-acch"><span className="dw-acct">From company briefs</span><I k="brief" />
-      <span className="dw-accs">{BRIEF_CARDS.length} groups · no brief published yet</span><i className="dw-accc" aria-hidden="true">▾</i></summary>
+      <span className="dw-accs">{BRIEF_CARDS.length} groups · No brief published yet</span><i className="dw-accc" aria-hidden="true">▾</i></summary>
     <div className="dw-accb"><div className="dsc-grid">{BRIEF_CARDS.map((x) => <Link key={x.k} className="dsc-cd dashed" to={eventPath(x.k)}><div className="dsc-top"><h3>{x.t}</h3><span className="dsc-flg teal">From briefs</span></div>
       <div className="n">0<small>companies so far</small></div><div className="dsc-ex dsc-wrap">No full company brief with these items is published yet. They appear here, each with its page, as briefs are published.</div></Link>)}</div></div></details>
     <details className="dw-acc" data-k="record"><summary className="dw-acch"><span className="dw-acct">How each group has done since companies joined it</span><I k="record" /><span className="dsc-flg teal">Starts on launch</span>
@@ -279,7 +280,7 @@ function GroupCard({ name, rows, to }: { name: string; rows: DRow[]; to: string 
   const c = useDsc(), s = stat(rows), t3 = count(rows, (r) => r.th).slice(0, 3), rest = rows.length - t3.reduce((a, x) => a + x[1], 0);
   const { n, cc } = cornersOf(rows), nSec = new Set(rows.map((r) => r.sct).filter(Boolean)).size, lab = (t: string) => c.d.board?.themes.find((x) => x.name === t)?.short ?? t;
   return <Link className="dsc-cd" to={to}><h3>{name}</h3>
-    <div className="n">{s.n}<small>{coWord(s.n)} · {nSec ? `${nSec} ${nSec === 1 ? "sector" : "sectors"} · ` : ""}{n} {n === 1 ? "industry" : "industries"}</small></div>
+    <div className="n">{s.n}<small>{coWord(s.n)} · {capFirst(nSec ? `${nSec} ${nSec === 1 ? "sector" : "sectors"} · ` : "")}{n} {n === 1 ? "industry" : "industries"}</small></div>
     <div className="dsc-bar mid" aria-hidden="true">{t3.map(([t, k], i) => <i key={t} style={{ flex: k, background: SECTOR_COLORS[i] }} />)}{rest > 0 ? <i style={{ flex: rest, background: "var(--border)" }} /> : null}</div>
     <div className="dsc-leg"><span className="dsc-leg-k">Biggest themes</span>{t3.map(([t, k], i) => <span key={t}><i style={{ background: SECTOR_COLORS[i] }} />{lab(t)} {k}</span>)}</div>
     <div className="dsc-kv"><Kv l="3-month median" v={pct(s.m3)} cls={tone(s.m3)} /><Kv l="In a long-term uptrend" v={c.prismOpen ? `${s.up} of ${s.n}` : <Locked />} /></div>
@@ -356,7 +357,7 @@ function ThemeMap({ lvl, macs }: { lvl: "mac" | "sct"; macs: [string, DRow[]][] 
 function IndRow({ ind, rows, sub = true, cls }: { ind: string; rows: DRow[]; sub?: boolean; cls?: string }) {
   const c = useDsc(), st = stat(rows), ro = indReading(rows), theme = (t: string) => c.d.board?.themes.find((x) => x.name === t);
   const ts = count(rows, (r) => r.th), tt = ts.find(([x]) => !theme(x)?.broad);
-  return <tr className={cls}><td className="indc"><Link className="rowa" to={industryPath(ind)}>{ind}</Link>{sub && ro?.sct ? <small>{ro.sct} · {ro.mac}</small> : null}</td>
+  return <tr className={cls}><td className="indc"><Link className="rowa" to={industryPath(ind)}>{ind}</Link>{sub && ro?.sct ? <small>{ro.sct} · {capFirst(ro.mac)}</small> : null}</td>
     <td className="r num dsc-gs">{rows.length}</td>
     <td>{tt ? <><Link className="dsc-tl" to={themePath(tt[0])}>{theme(tt[0])?.short ?? tt[0]}</Link> <span className="dsc-na">{tt[1]}</span></> : <span className="dsc-na">Broad groups only</span>}</td>
     <td className={"r num dsc-gs " + tone(st.m3)}>{pct(st.m3)}</td>
@@ -497,8 +498,8 @@ export function YourNames() {
       {notp.length > 0 && <details className="dsc-np"><summary>Not placed yet ({notp.length})</summary>
         <ul>{notp.map((s) => {
           const u = c.d.uni.get(s), pr = u?.prism_final, info = [u?.nse_industry ?? u?.sector, pr != null ? `Prism ${Math.round(pr)} ${u?.prism_label ? u.prism_label.charAt(0) + u.prism_label.slice(1).toLowerCase() : ""}`.trim() : null,
-            u?.return_1y != null ? `1 year ${pct(u.return_1y)}` : null].filter(Boolean).join(" · ");
-          return <li key={s}><b>{short(u?.name ?? s)}</b> · {/^\d{6}$/.test(s) ? "BSE " + s : s}{info ? <small>{info}</small> : null}<small>No theme found in its newest investor presentation, or none read yet.</small></li>;
+            u?.return_1y != null ? `1 year ${pct(u.return_1y)}` : null].filter(Boolean).map(afterDot).join(" · ");
+          return <li key={s}><b>{short(u?.name ?? s)}</b> · {capFirst(/^\d{6}$/.test(s) ? "BSE " + s : s)}{info ? <small>{info}</small> : null}<small>No theme found in its newest investor presentation, or none read yet.</small></li>;
         })}</ul></details>}
     </div>}
   </section>;

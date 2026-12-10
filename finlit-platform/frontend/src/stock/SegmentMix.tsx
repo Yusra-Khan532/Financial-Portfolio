@@ -9,6 +9,7 @@ import {
 } from "../lib/segmentMix";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { TabGroup, type TabView } from "../components/TabGroup";
+import { capFirst } from "../lib/dots";
 
 type Mode = "revenue" | "share";
 const rs = (n: number | null | undefined) => (n == null ? "—" : "₹" + cr(n) + " Cr");
@@ -87,8 +88,8 @@ function MixLines({ model, mode, hl }: { model: ChartModel; mode: Mode; hl: stri
       </svg>
       {hv != null && (
         <div className="mb-tip mx-tip" role="status" style={{ left: `${Math.min(Math.max((X(hv) / w) * 100, 22), 78)}%` }}>
-          <b>{model.years[hv]} · segment revenue {rs(model.totals[hv])}</b>
-          {model.series.filter((s) => s.values[hv] != null).sort((a, b) => (b.values[hv] ?? 0) - (a.values[hv] ?? 0)).map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{rs(s.values[hv])} · {s.shares[hv] == null ? "—" : nf(s.shares[hv] as number, 1) + "%"}</em></span>)}
+          <b>{model.years[hv]} · Segment revenue {rs(model.totals[hv])}</b>
+          {model.series.filter((s) => s.values[hv] != null).sort((a, b) => (b.values[hv] ?? 0) - (a.values[hv] ?? 0)).map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{rs(s.values[hv])} · {capFirst(s.shares[hv] == null ? "—" : nf(s.shares[hv] as number, 1) + "%")}</em></span>)}
         </div>
       )}
     </div>
@@ -100,7 +101,7 @@ function MixLines({ model, mode, hl }: { model: ChartModel; mode: Mode; hl: stri
 function MixKey({ model, mode, hl, setHl }: { model: ChartModel; mode: Mode; hl: string | null; setHl: (k: string | null) => void }) {
   const n = model.years.length;
   return (<>
-    <p className="mx-key-h">{mode === "revenue" ? "Latest revenue, and its growth" : "Latest share, and its change"} since {model.years[0]} (or since a segment's first year) · point at one to pick out its line</p>
+    <p className="mx-key-h">{mode === "revenue" ? "Latest revenue, and its growth" : "Latest share, and its change"} since {model.years[0]} (or since a segment's first year) · Point at one to pick out its line</p>
     <ul className="mx-leg mx-key" aria-label="Segments">{model.series.map((s) => {
       const idx = model.years.map((_, i) => i).filter((i) => s.values[i] != null), f = idx[0], l = idx[idx.length - 1];
       const now = l == null ? null : mode === "revenue" ? s.values[l] : s.shares[l];

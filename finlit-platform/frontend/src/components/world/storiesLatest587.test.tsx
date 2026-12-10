@@ -27,14 +27,14 @@ import { StoriesLatest } from "./StoriesLatest";
 const LEAD = { url: "https://www.bseindia.com/xml-data/corpfiling/AttachLive/aether-basf.pdf", outlet: "BSE notices", kind: "official",
   kindLabel: "Official release", credit: "Source: BSE.", publishedAt: "2026-12-07T00:00:00+00:00", language: "en", translation: null };
 const S1 = { id: 11, title: "Aether Industries Limited: joint venture agreement with BASF SE for specialty chemicals", lead: LEAD,
-  summary: { text: "BASF and Aether Industries agreed a joint venture for specialty chemicals in India, several outlets reported.", label: "AI-assisted · not reviewed" },
+  summary: { text: "BASF and Aether Industries agreed a joint venture for specialty chemicals in India, several outlets reported.", label: "AI-assisted · Not reviewed" },
   facts: "Reported by 7 outlets since 05:30 IST. Official release from BSE notices. Names: Aether Industries, BASF.", outlets: 7, items: 7,
-  outletsText: "7 outlets · first reported 05:30 IST", firstSeen: "2026-12-07T00:00:00+00:00", lastSeen: "2026-12-07T01:35:00+00:00",
+  outletsText: "7 outlets · First reported 05:30 IST", firstSeen: "2026-12-07T00:00:00+00:00", lastSeen: "2026-12-07T01:35:00+00:00",
   firstSeenText: "7 Dec 2026, 05:30 IST", official: true, officialSource: "BSE notices", hiddenTips: 1,
   hiddenText: "1 tip or brokerage-call headline held back under FinLit's no-advice rule", languages: ["en", "hi"], region: "IN", status: "open",
   version: 3, entities: [] };
 const S2 = { ...S1, id: 12, title: "Fed cuts interest rates by a quarter point", official: false, officialSource: null, summary: null, hiddenTips: 0,
-  hiddenText: null, items: 1, outlets: 1, outletsText: "1 outlet · first reported 07:50 IST", facts: "Reported by 1 outlet since 07:50 IST. Names: Federal Reserve.",
+  hiddenText: null, items: 1, outlets: 1, outletsText: "1 outlet · First reported 07:50 IST", facts: "Reported by 1 outlet since 07:50 IST. Names: Federal Reserve.",
   lead: { ...LEAD, url: "https://www.bbc.co.uk/news/articles/x", outlet: "BBC News", kind: "media", kindLabel: "News report" } };
 const DATA = { stories: [S1, S2], count: 2, filters: { region: null, hours: 48, minOutlets: 1, limit: 6 },
   totals: { open: 40, mediaItems24h: 431, outlets24h: 73, heldBack24h: 24, updated: "2026-12-07T06:00:00+00:00" },
@@ -76,9 +76,9 @@ describe("Stories in the news (task #587)", () => {
     expect(a.getAttribute("target")).toBe("_blank");
     expect(a.getAttribute("rel")).toContain("noopener");
     expect(items[0].textContent).toContain("BSE notices");
-    expect(items[0].textContent).toContain("7 outlets · first reported 05:30 IST");
+    expect(items[0].textContent).toContain("7 outlets · First reported 05:30 IST");
     expect(items[0].textContent).toContain("Official release");
-    expect(items[0].textContent).toContain("AI-assisted · not reviewed");
+    expect(items[0].textContent).toContain("AI-assisted · Not reviewed");
     expect(items[0].textContent).toContain("1 tip or brokerage-call headline held back under FinLit's no-advice rule.");
     expect(items[1].textContent).toContain("Reported by 1 outlet since 07:50 IST. Names: Federal Reserve.");
     expect(items[1].textContent).not.toContain("AI-assisted");

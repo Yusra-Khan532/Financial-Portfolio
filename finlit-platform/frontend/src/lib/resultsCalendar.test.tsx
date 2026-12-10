@@ -20,7 +20,7 @@ describe("the four tiles' words", () => {
     expect(pickerDays(cal, "2026-11-15").map((x) => x.label)).toEqual(["Sat 14 Nov · 687 declared"]);
   });
   it("Your companies and Last full day", () => {
-    expect(yoursTile(14, 3, 17, 17, 0)).toEqual({ value: "All 17", unit: "reported", sub: "14 you hold · 3 you follow · none due this week", tone: "good" });
+    expect(yoursTile(14, 3, 17, 17, 0)).toEqual({ value: "All 17", unit: "reported", sub: "14 you hold · 3 you follow · None due this week", tone: "good" });
     expect(yoursTile(2, 0, 1, 2, 1).value).toBe("1 of 2");
     expect(yoursTile(0, 0, 0, 0, 0).value).toBe("None");
     expect(lastDayLine({ Strong: 54, Good: 38, "In line": 15, Weak: 38, Poor: 63, Loss: 124 }, 687, 332)?.sub).toBe("92 Strong or Good · 187 Poor or loss · 355 without figures yet");
@@ -28,8 +28,8 @@ describe("the four tiles' words", () => {
   });
   it("the one quarter line: the figures for Silver, the counts and the plan for Basic", () => {
     const t = { declared: 5166, companies: 5175, medianRevenueYoY: 16.8, medianProfitYoY: 11.1, beatShare: 34 };
-    expect(quarterLine("Q2 FY27", t, false)).toBe("Quarter so far, Q2 FY27: typical revenue +16.8% · typical profit +11.1% · 34% beat their industry.");
-    expect(quarterLine("Q2 FY27", { ...t, medianRevenueYoY: null, medianProfitYoY: null }, true)).toBe("Quarter so far, Q2 FY27: 5,166 of 5,175 companies declared · the growth figures open on a paid plan.");
+    expect(quarterLine("Q2 FY27", t, false)).toBe("Quarter so far, Q2 FY27: typical revenue +16.8% · Typical profit +11.1% · 34% beat their industry.");
+    expect(quarterLine("Q2 FY27", { ...t, medianRevenueYoY: null, medianProfitYoY: null }, true)).toBe("Quarter so far, Q2 FY27: 5,166 of 5,175 companies declared · The growth figures open on a paid plan.");
   });
 });
 

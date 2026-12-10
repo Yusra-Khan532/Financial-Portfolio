@@ -8,6 +8,7 @@ import { FUND_TEXT } from "../lib/askFundsText";
 import type { Answer } from "../lib/askAnswers";
 import "../styles/ask-funds.css";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
+import { afterDot, capFirst } from "../lib/dots";
 
 const SLOT_WORD: Record<Slot, string> = { fund: "Which fund?", fund2: "And the second fund?", etf: "Which ETF?" };
 
@@ -29,7 +30,7 @@ function Pick({ slot, onPick }: { slot: Slot; onPick: (p: Picked | PickedEtf) =>
         placeholder={slot === "etf" ? "An ETF symbol or name, e.g. NIFTYBEES or gold" : "A fund name, scheme code or ISIN, e.g. Parag Parikh Flexi Cap"} />
       {err && <p className="aif-err" role="status">{err}</p>}
       {hits.length > 0 && <ul className="afq-hits" aria-label="Matches">{hits.map((h) => <li key={"code" in h ? h.code : h.symbol}><button type="button" onClick={() => onPick(h)}>
-        {"code" in h ? <><b>{h.name}</b><small>{[h.plan, h.option].filter(Boolean).join(" · ")}</small></> : <><b title={coTitle(h)}>{titleOf(h)}</b><small>{subLine(h, h.name)}</small></>}</button></li>)}</ul>}
+        {"code" in h ? <><b>{h.name}</b><small>{[h.plan, h.option].filter(Boolean).map(afterDot).join(" · ")}</small></> : <><b title={coTitle(h)}>{titleOf(h)}</b><small>{subLine(h, h.name)}</small></>}</button></li>)}</ul>}
       {!hits.length && term.trim().length >= 2 && !err && <p className="aif-none">Nothing matches “{term.trim()}”.</p>}
     </div>
   );
@@ -74,7 +75,7 @@ export function AskFunds({ ctx, setCtx, onAnswer, compact = false }: { ctx: Fund
         <input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder={`Search ${bank.all.length.toLocaleString("en-IN")} questions (e.g. expense ratio, SIP, gold ETF)`} autoComplete="off" /></label>
       {(ctx.fund || ctx.etf) && <p className="afq-ctx">In context: {ctx.fund && <b>{ctx.fund.name}</b>}{ctx.fund && ctx.etf && " and "}{ctx.etf && <b>{ctx.etf.symbol}</b>}
         <button type="button" onClick={() => setCtx({})}>Clear</button></p>}
-      {term.trim() ? (hits.length ? <ul className="aif-qs" aria-label="Matching questions">{hits.map((q) => qRow(q, `${q.segTitle} · ${q.sub}`))}</ul>
+      {term.trim() ? (hits.length ? <ul className="aif-qs" aria-label="Matching questions">{hits.map((q) => qRow(q, `${q.segTitle} · ${capFirst(q.sub)}`))}</ul>
         : <p className="aif-none">No question matches “{term.trim()}”. Try fewer words, or open a segment below.</p>)
         : <ul className="afq-segs" aria-label="Segments">
           {bank.segments.map((s) => {

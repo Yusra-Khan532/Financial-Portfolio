@@ -5,6 +5,7 @@ import { MINUS, cr, nf, num } from "../lib/format";
 import { useChart } from "./useChart";
 import type { Series, Table } from "../lib/api";
 import { ChartZoom } from "../components/ChartZoom";
+import { capFirst } from "../lib/dots";
 
 const get = (t: Table, k: string): Series => t.rows[k] || [];
 const v0 = (x: number | null | undefined) => (x == null ? 0 : x);
@@ -47,7 +48,7 @@ export function FinChart({ kind, pl, bs, cf, ql }: { kind: FinKind; pl: Table; b
       // palette's second colour (they were orange, green and violet)
       const gRev = vgrad(s, css("--c1"), 0.45, 0.18), gGold = vgrad(s, css("--c1"), 1, 0.55), gNp = gRev, gLoss = vgrad(s, css("--loss"), 0.9, 0.4);
       const ru = axisUnit(Math.max(rmx, nmx)), nu = ru;   // round tops (5,000 not 4,873); one unit for both panels, rupees crore until a lakh crore
-      axisText(0, 10, `REVENUE · ${ru.label}`, "start", css("--muted"), 600); axisText(0, botT - 10, `NET PROFIT · ${nu.label}`, "start", css("--muted"), 600); axisText(W, botT - 10, "NET MARGIN %", "end", css("--c2"), 600);
+      axisText(0, 10, `REVENUE · ${capFirst(ru.label)}`, "start", css("--muted"), 600); axisText(0, botT - 10, `NET PROFIT · ${capFirst(nu.label)}`, "start", css("--muted"), 600); axisText(W, botT - 10, "NET MARGIN %", "end", css("--c2"), 600);
       [0, 0.5, 1].forEach((f) => { const yy = 20 + (1 - f) * (topH - 20); el("line", { x1: pl_, x2: W - pr, y1: yy, y2: yy, stroke: css("--border"), "stroke-dasharray": "3 5" }, s); axisText(pl_ - 8, yy + 4, nf((rmx * f) / ru.div, ru.digits), "end"); });
       [0, 0.5, 1].forEach((f) => { const yy = botT + (1 - f) * botH; el("line", { x1: pl_, x2: W - pr, y1: yy, y2: yy, stroke: css("--border"), "stroke-dasharray": "3 5" }, s); axisText(pl_ - 8, yy + 4, nf((nmx * f) / nu.div, nu.digits), "end"); });
       [0, 0.5, 1].forEach((f) => axisText(W - pr + 8, botT + (1 - f) * botH + 4, nf(mmx * f, 1), "start", css("--faint")));
@@ -63,7 +64,7 @@ export function FinChart({ kind, pl, bs, cf, ql }: { kind: FinKind; pl: Table; b
       });
       drawIn(el("path", { d: ml, fill: "none", stroke: css("--c2"), "stroke-width": 2.4, "stroke-linejoin": "round" }, s), first);
       labels.forEach((_, i) => el("circle", { cx: pl_ + step * (i + 0.5), cy: botT + (1 - Math.max(0, margins[i]) / mmx) * botH, r: 4.5, fill: css("--c2"), stroke: css("--s1"), "stroke-width": 2 }, s));
-      hoverBands(n, pl_, step, H, (i, d) => { line(d, labels[i], "faint"); line(d, `Revenue ₹${cr(rev[i])} Cr`, "", "b"); line(d, `Net profit ₹${num(np[i], 0)} Cr · margin ${nf(margins[i], 1)}%`, "muted"); });
+      hoverBands(n, pl_, step, H, (i, d) => { line(d, labels[i], "faint"); line(d, `Revenue ₹${cr(rev[i])} Cr`, "", "b"); line(d, `Net profit ₹${num(np[i], 0)} Cr · Margin ${nf(margins[i], 1)}%`, "muted"); });
     } else if (kind === "bs") {
       const labels = bs.periods, n = labels.length, H = Math.max(320, fill ?? 0); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.style.height = H + "px";
       const pl_ = 50, pr = 16, pt = 22, pb = 28, step = (W - pl_ - pr) / n, bw = Math.min(64, step * 0.56);
@@ -72,20 +73,20 @@ export function FinChart({ kind, pl, bs, cf, ql }: { kind: FinKind; pl: Table; b
       const parts: [string, number[], string][] = [["Equity + reserves", eq, "--c1"], ["Borrowings", bo, "--c2"], ["Other liabilities", oth, "--c4"]];
       const fills = parts.map(([, , c]) => vgrad(s, css(c), 0.95, 0.6));
       [0, 0.5, 1].forEach((f) => { const yy = pt + (1 - f) * (H - pt - pb); el("line", { x1: pl_, x2: W - pr, y1: yy, y2: yy, stroke: css("--border"), "stroke-dasharray": "3 5" }, s); axisText(pl_ - 8, yy + 4, nf((mx * f) / bu.div, bu.digits), "end"); });
-      axisText(0, 10, `TOTAL FUNDING · ${bu.label}`, "start", css("--muted"), 600);
+      axisText(0, 10, `TOTAL FUNDING · ${capFirst(bu.label)}`, "start", css("--muted"), 600);
       labels.forEach((lab, i) => {
         const cx = pl_ + step * (i + 0.5); let base = H - pb;
         parts.forEach(([, arr], k) => { const h = (arr[i] / mx) * (H - pt - pb); el("rect", { x: cx - bw / 2, y: base - h, width: bw, height: Math.max(0, h - 2), rx: k === 2 ? 6 : 3, fill: fills[k] }, s); base -= h; });
         axisText(cx, base - 8, nf(ta[i] / bu.div, bu.digits), "middle", i === n - 1 ? css("--gold") : css("--muted"), 600); axisText(cx, H - 6, lab, "middle");
       });
-      hoverBands(n, pl_, step, H, (i, d) => { line(d, `${labels[i]} · funded by`, "faint"); line(d, `₹${cr(ta[i])} Cr`, "", "b"); parts.forEach(([nm, arr]) => line(d, `${nm} ₹${cr(arr[i])} Cr`, "muted", "div")); });
+      hoverBands(n, pl_, step, H, (i, d) => { line(d, `${labels[i]} · Funded by`, "faint"); line(d, `₹${cr(ta[i])} Cr`, "", "b"); parts.forEach(([nm, arr]) => line(d, `${nm} ₹${cr(arr[i])} Cr`, "muted", "div")); });
     } else {
       const labels = cf.periods, n = labels.length, H = Math.max(320, fill ?? 0); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.style.height = H + "px";
       const pl_ = 50, pr = 16, pt = 22, pb = 28, step = (W - pl_ - pr) / n, bw = Math.min(24, step * 0.2);
       const op = get(cf, "operating").map(v0), inv = get(cf, "investing").map(v0), fin = get(cf, "financing").map(v0), fcf = get(cf, "free_cash_flow").map(v0);
       const all = [...op, ...inv, ...fin, ...fcf], { lo: mn, hi: mx } = niceRange(Math.min(...all, 0), Math.max(...all, 1)), cu = axisUnit(Math.max(Math.abs(mn), mx));
       const y = (v: number) => pt + ((mx - v) / (mx - mn)) * (H - pt - pb);
-      axisText(0, 10, `CASH FLOW · ${cu.label}`, "start", css("--muted"), 600);
+      axisText(0, 10, `CASH FLOW · ${capFirst(cu.label)}`, "start", css("--muted"), 600);
       [mn, 0, mx].forEach((v) => { el("line", { x1: pl_, x2: W - pr, y1: y(v), y2: y(v), stroke: css("--border"), "stroke-dasharray": v === 0 ? "" : "3 5" }, s); axisText(pl_ - 8, y(v) + 4, (v < 0 ? MINUS : "") + nf(Math.abs(v) / cu.div, cu.digits), "end"); });
       const keys: [string, number[], string][] = [["Operating", op, "--c3"], ["Investing", inv, "--c2"], ["Financing", fin, "--c4"]];
       let fl = "";

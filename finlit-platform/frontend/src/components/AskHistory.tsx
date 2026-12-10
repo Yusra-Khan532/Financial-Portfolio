@@ -9,6 +9,7 @@ import { usePrefs } from "../lib/prefs";
 import { ACCOUNT_AI_PATH, MEMORY_NOTICE, askedOn, deleteAskHistoryItem, loadAskHistory, subjectLabel, type AskHistory as History } from "../lib/askMemory";
 import { forgetQuestion } from "../lib/askChats";   // task #565: deleting a question also drops its saved answer on this device
 import "../styles/ask-memory.css";
+import { capFirst } from "../lib/dots";
 
 type Props = {
   /** true: read the server history (memoryApplies); false: the browser-only list */
@@ -64,7 +65,7 @@ export function AskHistoryView({ server, recent, onAsk, onClearLocal, onLeave, i
     {items.length ? <ul className="aif-qs" aria-label="Your FinLit AI questions">{items.map((i) => (
       <li key={i.id} className="aif-sv">
         <button type="button" className="aif-q" onClick={() => onAsk(i.question)} title="Open this conversation"><Icon name="chat" />
-          <span className="aim-q"><span>{i.question}</span><small className="aim-meta">{askedOn(i.askedAt)} · {subjectLabel(i)}</small></span><Icon name="arrow" /></button>
+          <span className="aim-q"><span>{i.question}</span><small className="aim-meta">{askedOn(i.askedAt)} · {capFirst(subjectLabel(i))}</small></span><Icon name="arrow" /></button>
         <button type="button" className="aif-unsave" aria-label={`Delete from history: ${i.question}`} title="Delete" onClick={() => remove(i.id)}>×</button>
       </li>))}</ul>
       : !deviceOnly.length && <p className="aif-none">No questions kept yet. Your written answers from FinLit AI appear here.</p>}

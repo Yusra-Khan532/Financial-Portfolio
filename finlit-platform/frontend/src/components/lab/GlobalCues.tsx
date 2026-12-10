@@ -7,6 +7,7 @@ import { ApiError, apiGet } from "../../lib/api";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
 import { dateFormat } from "../../lib/format";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export type Cue = {
   key: string; label: string; unit: string; group: string; what: string; source: string; sourceUrl: string; value: number; prev: number | null;
@@ -36,13 +37,13 @@ export function cuesLine(a: GlobalCuesAnswer): string {
   const all = Object.fromEntries(a.groups.flatMap((g) => g.items).map((c) => [c.key, c]));
   const part = (k: string, name: string) => (all[k] ? `${name} ${valueText(all[k])} (${changeText(all[k])})` : null);
   return [part("us10y", "US 10-year"), part("dxy", "dollar index"), part("brent", "Brent"), part("esf", "S&P 500 futures"), part("mon100", "Nasdaq 100 ETF"), part("indiavix", "India VIX")]
-    .filter(Boolean).join(" · ");
+    .filter(Boolean).map(afterDot).join(" · ");
 }
 
 function CuePop({ c }: { c: Cue }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{c.label}</b><small>{c.live ? `Live · ${c.asOf ? c.asOf.slice(11, 16) + " IST" : "today"}` : `${day(c.date)} close`}</small></div>
+      <header className="oflow-pop-h"><div><b>{c.label}</b><small>{c.live ? `Live · ${capFirst(c.asOf ? c.asOf.slice(11, 16) + " IST" : "Today")}` : `${day(c.date)} close`}</small></div>
         <div className="r"><small>{c.unit === "₹" || isRate(c) ? "" : c.unit}</small><b className={tone(c)}>{valueText(c)}</b></div></header>
       <dl className="oflow-pop-t">
         <div><dt>Change</dt><dd className={tone(c)}>{changeText(c)}</dd></div>

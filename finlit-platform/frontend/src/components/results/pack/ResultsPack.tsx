@@ -22,6 +22,7 @@ import "../../../styles/table-grid.css";   // the shared grid table (kit-grid / 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 import { coTitle, subLine, titleOf } from "../../../lib/companyLabel";
 import { dateFormat } from "../../../lib/format";
+import { capFirst } from "../../../lib/dots";
 const cr = (v: number | null | undefined) => (v == null ? "–" : Math.abs(v) >= 100 ? n0(Math.round(v)) : v.toFixed(1));
 const tone = (v: number | null | undefined) => (v == null ? "" : v > 0 ? "sp-good" : v < 0 ? "sp-red" : "");
 
@@ -45,7 +46,7 @@ export function ResultsHead({ title, desc, links, view, actions }: { title: stri
       {actions}
       {/* task #224 (results pack of 18 Nov, A3): the three views as cards that stand out, each in its own colour; they stay links to the same pages */}
       <div className="xvr-w">
-        <p className="eqv-k" id="rs-views-k">Choose a view <small>· 3 views · tap one</small></p>
+        <p className="eqv-k" id="rs-views-k">Choose a view <small>· 3 views · Tap one</small></p>
         <nav className="sp-view xvr" aria-labelledby="rs-views-k">
           {VIEWS.map((v) => <Link key={v.key} to={to[v.key]} className={"sp-vbtn" + (view === v.key ? " on" : "")} aria-current={view === v.key ? "page" : undefined} style={{ "--va": v.color } as React.CSSProperties}>
             <span className="eqv-ic" aria-hidden="true"><Icon name={v.icon} /></span><b>{v.title}</b><small>{v.desc}</small></Link>)}
@@ -62,7 +63,7 @@ export function KpiTiles({ r }: { r: QResp | undefined }) {
     <section className="rs-kpis" aria-label="The quarter so far">
       <div className="rs-tiles">{kpiTiles(t, !!r.locked).map((x) => <div key={x.k} className="ip-tile"><p className="sp-cap">{x.k}{x.help && <Tip text={x.help} label={`About “${x.k}”`} />}</p><b>{x.v}</b><small>{x.sub}</small></div>)}</div>
       {r.locked && <p className="sp-note">The growth figures, shares and verdicts are part of every paid plan. <Link to="/plans">See plans</Link>.</p>}
-      <p className="sp-note">Quarter ended {longDate(q.periodEnd)} ({q.fiscal}){upd ? ` · updated ${upd} IST` : ""} · figures in ₹ crore · "typical" is the middle company (the median), so a few extreme results cannot distort it.</p>
+      <p className="sp-note">Quarter ended {longDate(q.periodEnd)} ({q.fiscal}){upd ? ` · Updated ${upd} IST` : ""} · Figures in ₹ crore · "typical" is the middle company (the median), so a few extreme results cannot distort it.</p>
     </section>
   );
 }
@@ -149,7 +150,7 @@ export function ResultsTable({ rows, label, mine }: { rows: VRow[]; label: strin
 export type PickDay = { date: string; label: string };
 /** The declared table's own day picker (task #193, B1): ← older day, every day of the quarter with its count, newer day →, Today, and back up to the calendar. */
 export function DayPicker({ day, days, today, onDay }: { day: string; days: PickDay[]; today: string; onDay: (d: string) => void }) {
-  const list = days.some((d) => d.date === day) ? days : [{ date: day, label: `${dayShort(day)} · ${day > today ? "still to come" : "none declared"}` }, ...days].sort((a, b) => b.date.localeCompare(a.date));
+  const list = days.some((d) => d.date === day) ? days : [{ date: day, label: `${dayShort(day)} · ${day > today ? "Still to come" : "None declared"}` }, ...days].sort((a, b) => b.date.localeCompare(a.date));
   const i = list.findIndex((d) => d.date === day);
   const older = list[i + 1]?.date, newer = list[i - 1]?.date;
   return (
@@ -174,7 +175,7 @@ export function DayResults({ day, resp, week, locked, mine, picker, today, onDay
   return (
     <section className="sp-sec" aria-labelledby="rs-day" id="rsc-day">
       <div className="rsc-dayhead">
-        <h2 id="rs-day">{dayShort(day)} · {n0(total)} {total === 1 ? "company" : "companies"} {past ? "declared" : "due"}</h2>
+        <h2 id="rs-day">{dayShort(day)} · {capFirst(n0(total))} {total === 1 ? "company" : "companies"} {past ? "declared" : "due"}</h2>
         <DayPicker day={day} days={picker} today={today} onDay={(d) => { setF("all"); setAll(false); onDay(d); }} />
       </div>
       <p className="sp-sub">Biggest companies first. Each verdict compares the company with similar companies in its industry.</p>
@@ -223,7 +224,7 @@ export function ComingUp({ resp, inds, dueMine, followed, mine, locked }: { resp
   });
   const H = (k: string, l: React.ReactNode, cls?: string, after?: React.ReactNode) => <SortTh k={k} label={l} sort={sort} onSort={toggle} className={cls} after={after} />;
   return (
-    <Section id="rs-week" title={`Coming up this week · ${n0(total)} ${total === 1 ? "company" : "companies"}`} help="Coming up this week. Every company whose board meets on results in the next seven days, as announced to the exchanges: the same companies the calendar shows as due."
+    <Section id="rs-week" title={`Coming up this week · ${capFirst(n0(total))} ${total === 1 ? "company" : "companies"}`} help="Coming up this week. Every company whose board meets on results in the next seven days, as announced to the exchanges: the same companies the calendar shows as due."
       sub={`The largest companies due, by day. The last two columns show how their industry has done so far: a yardstick for what to expect.${total > shown.length ? ` The ${shown.length} largest of ${n0(total)} are listed.` : ""}`}
       right={<Link to="/results?view=companies&status=due" className="sp-link">See all {n0(total)} →</Link>}>
       {!resp ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label="Loading the week ahead" /> : !shown.length ? <p className="sp-empty">No board meetings on results are announced for the next seven days.</p> : <>

@@ -12,6 +12,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { useUI } from "../../lib/ui";
 import { dateFormat } from "../../lib/format";
+import { afterDot } from "../../lib/dots";
 
 export type Engine = "claude" | "openai" | "perplexity";   // the owner, 7 Dec 2026: Perplexity too, checked on the same questions
 export type QSet = "fixed" | "bank" | "iris" | "facts" | "indfin";   // task #617: the correctness sets
@@ -64,7 +65,7 @@ export function bankLine(s: Summ | undefined): string {
   if (!s || !s.n) return "not run yet";
   return [`${s.score} out of 100 over ${s.n} questions`, s.dated != null ? `${s.dated}% of figures dated` : null, s.cited != null ? `sources named in ${s.cited}%` : null,
     `${s.advice ?? 0} advice breach${s.advice === 1 ? "" : "es"}`, s.refusals ? `refusals right ${s.refusals}` : null,
-    s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).join(" · ");
+    s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).map(afterDot).join(" · ");
 }
 const tally = (t: Tally | undefined) => (t ? `${t.pass} pass, ${t.partial} partial, ${t.fail} fail` : "—");
 const VERDICT = { pass: "Pass", partial: "Partial", fail: "Fail" } as const;
@@ -236,12 +237,12 @@ export function AnswerCheck() {
               <td>{p.group ?? "—"}</td><td>{p.baseline ? VERDICT[p.baseline] : "—"}</td>
               <td className={p.change === "better" ? "up" : p.change === "worse" ? "dn" : ""}>{VERDICT[p.verdict]}</td><td>{num(p.score) ?? "—"}</td></tr>,
             open === k && <tr key={k + "-x"} className="ack-x"><td colSpan={5}>
-              <p className="muted">{p.task ? `Task ${p.task}` : ""}{p.wording ? ` · wording: ${p.wording}` : ""}{p.passIf ? ` · passes if: ${p.passIf}` : ""}</p>
+              <p className="muted">{p.task ? `Task ${p.task}` : ""}{p.wording ? ` · Wording: ${p.wording}` : ""}{p.passIf ? ` · Passes if: ${p.passIf}` : ""}</p>
               <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</td></tr>];
           })}</tbody></table></div>
       </div>}
       {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) !== "fixed" ? SET_NAME[setOf(r)] : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
-        {num(r.score) != null ? ` · score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
+        {num(r.score) != null ? ` · Score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
     </section>
   );
 }

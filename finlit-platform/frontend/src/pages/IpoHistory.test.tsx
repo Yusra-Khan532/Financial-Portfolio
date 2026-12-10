@@ -54,10 +54,10 @@ describe("All IPOs, compact layout (task #308)", () => {
 
   it("the count line names the sort, and says what a row does", () => {
     page();
-    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · sorted by Listed, newest first");
+    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · Sorted by Listed, newest first");
     expect(screen.getByText("Select a company for its full report")).toBeTruthy();
     fireEvent.click(document.querySelector("thead") ? within(document.querySelector("thead") as HTMLElement).getByRole("button", { name: "At listing" }) : document.body);
-    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · sorted by At listing, highest first");
+    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · Sorted by At listing, highest first");
   });
 
   it("each option shows how many issues it would leave with the other filters applied; picking one adds a chip with ×, and Clear all removes every filter", () => {

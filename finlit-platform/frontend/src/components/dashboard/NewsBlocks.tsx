@@ -15,6 +15,7 @@ import { buttonClass } from "../ui";
 import { usePrefs } from "../../lib/prefs";
 import { removeBookmark } from "../../lib/wordOfDay";
 import "../../styles/word-of-day.css";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export function ResultsToday({ symbols }: { symbols: string[] }) {
   const [scope] = useScope("resultstoday", symbols.length > 0);   // task #316: chosen with the From dropdown in the section heading
@@ -54,7 +55,7 @@ export function Ipos() {
   const detail = (i: (typeof all)[number]) => {
     const band = i.priceHigh ? (i.priceLow && i.priceLow < i.priceHigh ? `Price band ₹${nf(i.priceLow, 0)} to ₹${nf(i.priceHigh, 0)}` : `Price band up to ₹${nf(i.priceHigh, 0)}`) : "";
     const when = i.status === "open" ? (i.closeDate ? `closes ${shortDay(i.closeDate, today)}` : "") : `opens ${shortDay(i.openDate, today)}`;
-    return [band, when].filter(Boolean).join(" · ") || "Details soon";
+    return [band, when].filter(Boolean).map(afterDot).join(" · ") || "Details soon";
   };
   // task #195: with no IPO (or no IPO data), the card is a one-line strip
   if (!q.isLoading && (q.isError || !list.length)) return (
@@ -98,7 +99,7 @@ export function Learn() {
   const t = g?.termOfTheDay() ?? null;   // task #315: the same word as the header's Word of the Day (India calendar day, no repeats in a cycle)
   return (
     <section className="dsh-card dsh-term dsh-tool" aria-labelledby="dsh-learn">
-      {!t ? <Rows n={3} h={28} /> : <><div className="dsh-kicker">Term of the day · {t.topic}</div><h2 id="dsh-learn">{t.term}</h2><p className="dsh-p">{t.meaning}</p><Link className="dsh-link foot" to={"/glossary#" + t.id}>Open the glossary →</Link>
+      {!t ? <Rows n={3} h={28} /> : <><div className="dsh-kicker">Term of the day · {capFirst(t.topic)}</div><h2 id="dsh-learn">{t.term}</h2><p className="dsh-p">{t.meaning}</p><Link className="dsh-link foot" to={"/glossary#" + t.id}>Open the glossary →</Link>
         <YourBookmarks terms={g!.TERMS} /></>}
     </section>
   );

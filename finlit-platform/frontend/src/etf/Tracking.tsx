@@ -33,13 +33,13 @@ export function Glance({ d, t, failed = false }: { d: EtfDetail; t: EtfTracking 
     <div className="card etf-glance" role="list" aria-label="At a glance">
       {cell("Tracks", t?.index ? t.index.label : t ? <Blank why={t.why ?? "Not known"} /> : failed ? <Blank why={FAILED} /> : "…", t?.index ? "the index it follows" : t ? "index not told" : failed ? "not loaded" : "")}
       {cell("Expense ratio", t?.terPct != null ? `${nf(t.terPct, 2)}%` : t ? <Blank why={t.ter?.why ?? "Not published in the sources loaded for this scheme."} /> : failed ? <Blank why={FAILED} /> : "…",
-        t?.terPct != null ? `a year · ${/^AMFI/i.test(t.ter?.source ?? "AMFI") ? "AMFI" : "the fund house's TER page"}` : "a year")}
+        t?.terPct != null ? `a year · ${/^AMFI/i.test(t.ter?.source ?? "AMFI") ? "AMFI" : "The fund house's TER page"}` : "a year")}
       {cell("Price vs NAV", d.nav?.premium != null ? <Tone v={d.nav.premium}>{signed(d.nav.premium)}</Tone> : <Blank why={d.nav?.premiumWhy ?? "No NAV for the day of the last close"} />,
         d.nav?.premium != null ? `${d.nav.premium < 0 ? "below" : d.nav.premium > 0 ? "above" : "at"} NAV on ${day(d.nav.date)}` : "exchange close against NAV")}
       {cell("Traded a day", turn != null ? traded(turn) : <Blank why="No traded value in the last 20 sessions" />, "average, 20 sessions")}
       {cell("1 year", y1?.value != null ? <Tone v={y1.value}>{pct(y1.value)}</Tone> : <Blank why={y1?.why ?? "Not enough price history"} />, "price return")}
       {cell("5 years", y5?.value != null ? <Tone v={y5.value}>{pct(y5.value)}</Tone> : <Blank why={y5?.why ?? "Not enough price history"} />,
-        y5?.value != null ? <>total{y5.annualised != null ? ` · about ${pct(y5.annualised)} a year` : ""}</> : "price return")}
+        y5?.value != null ? <>total{y5.annualised != null ? ` · About ${pct(y5.annualised)} a year` : ""}</> : "price return")}
     </div>);
 }
 
@@ -80,7 +80,7 @@ export function TrackingSection({ d, t, loading }: { d: EtfDetail; t: EtfTrackin
         <tbody>{peers.map((p) => (
           <tr key={p.kind + p.id} className={p.self ? "is-self" : ""} aria-current={p.self ? "true" : undefined}>
             <th scope="row">{p.kind === "etf" && !p.self ? <Link to={`/etfs/${encodeURIComponent(p.id)}`}>{p.name}</Link> : p.name}
-              <small className="faint">{p.kind === "etf" ? p.id : "Direct plan, index fund"}{p.self ? " · this ETF" : ""}</small></th>
+              <small className="faint">{p.kind === "etf" ? p.id : "Direct plan, index fund"}{p.self ? " · This ETF" : ""}</small></th>
             <td className="num">{p.terPct != null ? `${nf(p.terPct, 2)}%` : <Blank why={p.ter.why ?? "Not published"} />}</td>
             <td className="num">{p.traded != null ? traded(p.traded) : <Blank why={p.tradedWhy ?? "Not available"} />}</td>
             <td className="num">{p.premium != null ? <Tone v={p.premium}>{signed(p.premium)}</Tone> : <Blank why={p.premiumWhy ?? "Not available"} />}</td>

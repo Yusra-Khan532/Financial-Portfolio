@@ -71,7 +71,7 @@ describe("task #436 (11): prices hidden until payments open (task #553: SHOW_PRI
     expect(container.querySelector(".lq-lead2 .lq-ls")!.textContent).toBe("Prices are announced when paid plans launch.");
     stop();
   });
-  it("add-ons show no yearly price: 'Add-on · buy on its own'", () => {
+  it("add-ons show no yearly price: 'Add-on · Buy on its own'", () => {
     const { container, stop } = landing();
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
     const ao = [...container.querySelectorAll(".lq-ao2")];

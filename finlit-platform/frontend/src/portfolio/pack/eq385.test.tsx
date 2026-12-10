@@ -47,20 +47,20 @@ describe("Top of the page: four calm cards (file 33)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open the Risk view" })); expect(onView).toHaveBeenCalledWith("risk");
     expect(document.querySelector(".eqc-sc")!.className).toMatch(/b-mid/);   // the score card takes its band's colour
   });
-  it("the cards read the pack's lines: the score's six parts, FinLit Prism · fundamental score with its counts, By what you hold now, 1.12× with no β", () => {
+  it("the cards read the pack's lines: the score's six parts, FinLit Prism · Fundamental score with its counts, By what you hold now, 1.12× with no β", () => {
     wrap(<ScoreCards c={CARDS} view="portfolio" onView={() => {}} sixOpen={false} onSix={() => {}} />);
     const t = document.querySelector(".eqc-strip")!.textContent!;
     expect(t).toContain("Six parts together: strength, spread, risk, price trend, valuation and concentration.");
-    expect(t).toContain("FinLit Prism · fundamental score");
+    expect(t).toContain("FinLit Prism · Fundamental score");
     expect(t).toContain("1 strong · 3 healthy · 4 average · 2 weak");
     expect(t).toContain("By what you hold now · 63 counting each share equally");
-    expect(t).toContain("1.12×"); expect(t).toContain("Above · swings more"); expect(t).toContain("as much as the Nifty 50 moves");
+    expect(t).toContain("1.12×"); expect(t).toContain("Above · Swings more"); expect(t).toContain("as much as the Nifty 50 moves");
     expect(t).toContain("Typical swing in a year, by what you hold now");
     expect(t).not.toMatch(/β/);
     expect(screen.getByRole("button", { name: /See the six parts/ }).getAttribute("aria-expanded")).toBe("false");
   });
   it("the Risk pill reads the beta against 1 and the swing against the index's", () => {
-    expect(riskPill(1.08, 21.2, 14.3)).toBe("In line · swings more"); expect(riskPill(0.8, 10, 14)).toBe("Below · swings less"); expect(riskPill(1.3, 14, 14)).toBe("Above · swings about the same");
+    expect(riskPill(1.08, 21.2, 14.3)).toBe("In line · Swings more"); expect(riskPill(0.8, 10, 14)).toBe("Below · Swings less"); expect(riskPill(1.3, 14, 14)).toBe("Above · Swings about the same");
   });
   it("Silver: the score and Strength say Gold, never a figure", () => {
     wrap(<ScoreCards c={{ ...CARDS, locked: true, score: null, strength: null }} view="portfolio" onView={() => {}} sixOpen={false} onSix={() => {}} />);
@@ -68,7 +68,7 @@ describe("Top of the page: four calm cards (file 33)", () => {
   });
   it("open item 1: the Risk card names the last weekly close its figures run to", () => {
     wrap(<ScoreCards c={{ ...CARDS, risk: { ...CARDS.risk!, to: "2026-11-20" } }} view="risk" onView={() => {}} sixOpen={false} onSix={() => {}} />);
-    expect(document.querySelector(".eqc-strip")!.textContent).toContain("Typical swing in a year, by what you hold now · past year of weekly closes to 20 Nov");   // task #388 (file 36, B7)
+    expect(document.querySelector(".eqc-strip")!.textContent).toContain("Typical swing in a year, by what you hold now · Past year of weekly closes to 20 Nov");   // task #388 (file 36, B7)
   });
   it("Added in this check 1: Style tilt has its own i", () => {
     wrap(<StyleTiltPack tilt={{ parts: [{ part: "Value", avgPercentile: 50, band: "typical" }], notRated: [], sentence: "" } as never} />);
@@ -247,9 +247,9 @@ describe("Your shares (file 33)", () => {
   });
   it("the count reads up to the plan's limit; one heading over the score and its four parts; Strong = cheaper / safer; Technical view as Short term and Long term (file 38, A3)", () => {
     table();
-    expect(document.querySelector(".pfx-count")!.textContent).toBe("3 shares · up to 50");
+    expect(document.querySelector(".pfx-count")!.textContent).toBe("3 shares · Up to 50");
     const band = [...document.querySelectorAll(".eq-band th")].map((t) => t.textContent).filter(Boolean);
-    expect(band).toContain("FinLit Prism · fundamental scorei"); expect(band).toContain("Technical viewi");
+    expect(band).toContain("FinLit Prism · Fundamental scorei"); expect(band).toContain("Technical viewi");
     expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("5");
     // task #542 item 30: "Strong = cheaper" and "Strong = safer" moved from under the Val. and Risk headings into the FinLit Prism heading's i
     expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = cheaper|Strong = safer/);

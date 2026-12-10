@@ -53,7 +53,7 @@ describe("Superinvestor portfolios (#212)", () => {
     expect(rows[1].textContent).toMatch(/1 holding without a market value today/);
     expect(document.body.textContent).toMatch(/via FinEdge/);
     // task #311 (Superinvestors row 2): how many companies and the dates; no fetch window; "via FinEdge" stays (Hold)
-    expect(document.body.textContent).toMatch(/via FinEdge.* 4 companies covered\. Latest quarter Sep 2026 · prices of /);
+    expect(document.body.textContent).toMatch(/via FinEdge.* 4 companies covered\. Latest quarter Sep 2026 · Prices of /);
     expect(document.body.textContent).not.toMatch(/Built from the filings of|fetched /);
     expect(document.body.textContent).toMatch(/not investment advice/);
   });

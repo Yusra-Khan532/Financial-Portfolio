@@ -20,6 +20,7 @@ import { COLOUR, MEANING, OF_CODE, WORD, belowHigh, dayMon, groupsN, keyOf, risi
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 import { Wallet, BoxChip, Cards, Scroll, Section, StateChip } from "./Common";
 import { LETTER, leftOff, placeNames, textW, useBoxWidth, type Box2 } from "./Charts537";
+import { afterDot, capFirst } from "../../../lib/dots";
 
 // ------------------------------------------------------------------------------------------------ the hover card
 export function HoverCard({ r, mine, at }: { r: GroupRow; mine: boolean; at: { x: number; y: number } }) {
@@ -262,7 +263,7 @@ export function MoodWeeks({ h }: { h: SectorHistory }) {
           {tipOn && <div className="spx-mood-tip" role="tooltip" style={{ left: tipLeft, top: T }}>
             <b>Week to {dayMon(c.date)}</b>{ALL6.filter((k) => c.c[k]).map((k) => <span key={k}><i className={"spx-sw spx-s-" + LETTER[k]} aria-hidden="true" />{WORD[k]}<em>{c.c[k]}</em></span>)}</div>}
         </div>
-        <p className="spx-mood-read" aria-live="polite"><b>{dayMon(c.date)}</b> · {read(on).join(" · ")}</p>
+        <p className="spx-mood-read" aria-live="polite"><b>{dayMon(c.date)}</b> · {capFirst(read(on).map(afterDot).join(" · "))}</p>
       </figure>
     </Section>
   );

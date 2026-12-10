@@ -7,6 +7,7 @@ import type { RotationCard } from "./rotation";
 import type { StateKey } from "./sectorHistory";
 import { BOX, WORD, keyOf, short, type Card } from "./pulsePack";
 import { tw } from "./groupWords";
+import { afterDot } from "./dots";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -174,7 +175,7 @@ export function rotationTiles(r: RotationCard, counted: number, unit: "industry"
   const up = r.breadth_above_50 == null ? null : Math.round((r.breadth_above_50 * counted) / 100);
   const mv = (n: number | null | undefined, w: string) => (n == null ? null : n > 0 ? `▲${n} ${w}` : n < 0 ? `▼${-n} ${w}` : `same ${w}`);
   return [
-    { k: "Rank", help: tw("Its place among all ranked groups this week (NSE industries and sector groups), 1 the strongest."), v: r.rank == null ? "Not ranked yet" : rankOf(r.rank, r.ranked), sub: [mv(r.rank_change_1w, "on the week"), mv(r.rank_change_4w, "in 4 weeks")].filter(Boolean).join(" · ") },
+    { k: "Rank", help: tw("Its place among all ranked groups this week (NSE industries and sector groups), 1 the strongest."), v: r.rank == null ? "Not ranked yet" : rankOf(r.rank, r.ranked), sub: [mv(r.rank_change_1w, "on the week"), mv(r.rank_change_4w, "in 4 weeks")].filter(Boolean).map(afterDot).join(" · ") },
     { k: "Longer run vs average", help: `How many percentage points better (+) or worse (−) the ${unit} did than the average group over the last several months.`, v: s == null ? "–" : `${s >= 0 ? "+" : "−"}${Math.abs(s).toFixed(1)}`, sub: s == null ? "" : `points ${s >= 0 ? "ahead of" : "behind"} the average group` },
     { k: "Lately vs average", help: "The same over the last month.", v: c == null ? "–" : `${c >= 0 ? "+" : "−"}${Math.abs(c).toFixed(1)}`, sub: c == null ? "" : `points ${c >= 0 ? "ahead" : "behind"} last month` },
     { k: "Stocks taking part", help: "How many of its stocks are above their longer (50-day) average: Most, Some or Few. A lead most stocks share is broad.", v: b, sub: up == null ? "" : `${up} of ${counted} in an uptrend` },
