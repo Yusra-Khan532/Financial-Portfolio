@@ -546,6 +546,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_impact_v2.router)   # /api/world/admin/impact-cards*: Part 15, the v2 cards' review queue, spend and kill switch
     from .world import calendar_api as _world_calendar
     app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
+    from .world import brief_api as _world_brief
+    app.include_router(_world_brief.router)   # /api/world/brief: Part 11, the India pre-open brief and evening wrap (behind world_desk; full edition for Gold and Platinum)
     from .world import exposure_api as _world_exposure
     app.include_router(_world_exposure.router)   # /api/world/exposure/{symbol} and /api/world/admin/exposure*: Part 13a, company exposure and its review queue
     from .ai import api as _ai_router

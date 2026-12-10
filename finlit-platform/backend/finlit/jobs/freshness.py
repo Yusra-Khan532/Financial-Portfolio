@@ -538,6 +538,8 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["world_stories_placed"] = await _one(conn, "SELECT max(clustered_at) FROM news_items WHERE clustered_at IS NOT NULL")
         # Global Desk Part 10: the last run of the story tagger (world/impact.py, job world-tag), kept in world_meta
         f["world_tags_run"] = await _one(conn, "SELECT updated_at FROM world_meta WHERE key = 'world_tag_run'")
+        # Global Desk Part 11: the newest edition of the India pre-open brief or evening wrap (world/brief.py, job world-brief)
+        f["world_brief_built"] = await _one(conn, "SELECT max(built_at) FROM world_briefs")
         # Part 15: the last run of the impact engine v2 (world/classify.py, job world-classify)
         f["world_classify_run"] = await _one(conn, "SELECT updated_at FROM world_meta WHERE key = 'world_classify_run'")
         # Part 12: the markets lane (Part 1's world-markets job): the newest series fetched with figures, and the series not read (the reason);
@@ -691,6 +693,9 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     # Part 12 (D79): every world lane against its promise (official wire 30 min, media 1 h, GDELT tone 3 h, markets 30 h, calendar daily, stories
     # and tags 1 h, gauges 3 h), naming the late sources; world_wire, world_news, world_calendar, world_stories and world_tags keep their keys
     ds.extend(judge_world_lanes(f, now))
+    # Part 11: two editions a day (07:50 and 20:30 IST), at most 12 h 40 apart; a day without one is stale
+    ds.append(judge_age("world_brief", "Global Desk: India pre-open brief and evening wrap", ["world-brief"], f.get("world_brief_built"), now, 14.0, 30.0,
+                        "the newest edition built (world_briefs)"))
     ds.append(judge_nav(f.get("mf_nav"), now))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))
