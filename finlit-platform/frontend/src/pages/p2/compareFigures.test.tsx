@@ -155,7 +155,8 @@ describe("in Query builder", () => {
     const top = document.querySelector(".scr-top")!.textContent!;
     expect(top).toContain("119 of 5,813 listed stocks match");
     expect([...document.querySelectorAll('[data-p2="compare-count"] code')].map((c) => c.textContent)).toEqual(["Sales FY > Sales FY-1", "Sales FY-1 > Sales FY-2"]);
-    expect(document.querySelector(".scr-t tbody td small")!.textContent).toContain("· FY26");
+    expect(document.querySelector(".scr-t tbody td .p2-root[data-p2=\"compare-fy\"] .p2-fy")!.textContent).toBe("FY26");
+    expect(document.querySelector(".scr-t tbody td small")!.textContent).not.toContain("FY26");
     expect([...document.querySelectorAll(".scr-t thead th")].map((t) => t.textContent!.replace(/[▾▲▼]/g, "").trim())).toEqual(["Company", "Market cap", "Share price", "Sales FY", "Sales FY-1", "Sales FY-2"]);
   });
 

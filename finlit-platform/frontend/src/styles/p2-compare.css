@@ -46,3 +46,6 @@ span.p2-root { display: inline; }
   .p2-root .p2-btn { width: 100%; }
   .p2-root .p2-cmps { margin-left: 0; flex-basis: 100%; }
 }
+/* "FY26" on its own line under the company name in the results, when a line uses a yearly figure */
+.p2-root[data-p2="compare-fy"] { display: block; }
+.p2-root .p2-fy { font-size: var(--fs-12); color: var(--faint); font-family: var(--sans); }

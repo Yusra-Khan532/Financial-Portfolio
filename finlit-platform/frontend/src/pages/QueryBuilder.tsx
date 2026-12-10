@@ -191,7 +191,7 @@ const ResultsTable = memo(function ResultsTable({ res, byKey, running, onSort, o
         {colsToShow.map((k) => { const m = byKey.get(k); return <th key={k}><button onClick={() => onSort(k)} title={m?.definition} aria-label={`Sort by ${m?.label ?? k}`}>{m?.label ?? k} {sortMark(k)}</button></th>; })}</tr></thead>
       <tbody>{res.rows.map((r) => (
         <tr key={r.symbol} tabIndex={0} onClick={() => onOpen(r.symbol)} onKeyDown={(e) => e.key === "Enter" && onOpen(r.symbol)}>
-          <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).map(afterDot).join(" · ")}<FyTag fy={r.fy} /></small></span></span></td>
+          <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).map(afterDot).join(" · ")}</small><FyTag fy={r.fy} /></span></span></td>
           {colsToShow.map((k) => { const m = byKey.get(k); return <td key={k}>{m ? fmtMetric(m, r.v[k]) : "—"}</td>; })}
         </tr>))}
         {!res.rows.length && <tr><td colSpan={colsToShow.length + 1} className="empty">No company matches every part of this query. Loosen one of the numbers, or switch an AND to an OR.</td></tr>}

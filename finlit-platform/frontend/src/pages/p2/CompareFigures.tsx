@@ -101,7 +101,7 @@ export function ComparedLines({ query }: { query: string }) {
 
 /** "FY26" under a company in the results, when the query uses a yearly figure. */
 export function FyTag({ fy }: { fy?: string | null }) {
-  return fy ? <span className="p2-root" data-p2="compare-fy"> · {fy}</span> : null;
+  return fy ? <span className="p2-root" data-p2="compare-fy"><span className="p2-fy">{fy}</span></span> : null;   // its own line under the name, so a long name never hides it
 }
 
 // ---- "Questions about this page": the Compare two figures group (FAQ.qb), registered by the page while the switch is on (lib/p2FaqGroups.ts)
