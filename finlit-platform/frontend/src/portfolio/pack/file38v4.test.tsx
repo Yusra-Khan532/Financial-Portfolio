@@ -66,7 +66,7 @@ describe("A2: Key figures is the site's fold, closed until clicked", () => {
     const h = readFileSync(join(__dirname, "../../pages/Holdings.tsx"), "utf8");
     expect(h).toMatch(/<KeyFigures id="eq-keys" /); expect(h).toMatch(/<KeyFigures id="eq-keysd" /);
     expect(src("./RiskPack.tsx")).toMatch(/<KeyFigures id="eq-keysr" /);
-    expect(h).toMatch(/<VisitFolds><div className="wrap ipo pfx sp eq">/);
+    expect(h).toMatch(/<VisitFolds><div className="wrap ipo pfx sp eq"( data-p1-hide="")?>/);   // task #621: the Hide amounts scope may follow the classes
     expect(readFileSync(join(__dirname, "../shared/KeyFigures.tsx"), "utf8")).not.toMatch(/<section className="sp-sec eqkf"/);
   });
 });

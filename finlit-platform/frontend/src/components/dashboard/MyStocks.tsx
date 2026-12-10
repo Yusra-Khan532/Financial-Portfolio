@@ -184,7 +184,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
               <div className="dsh-st-r" role="row" key={f.symbol}>
                 <div className="nm" role="cell"><span className="dsh-ys-sym"><CoLogo symbol={f.symbol} name={f.name} size={22} inline /><Link to={`/stocks/${f.symbol}`}>{/^\d+$/.test(f.symbol) && f.name ? f.name : f.symbol}</Link>{tab !== "portfolio" && held.has(f.symbol) ? <span className="dsh-held" title="In your Equity portfolio">Held</span> : null}</span><small>{f.name || ""}{held.has(f.symbol) ? <HeldIn acct={heldIn?.equity.get(f.symbol)} lead={f.name ? " · Held in" : "Held in"} /> : null}</small></div>
                 <div className="sz" role="cell">{sizeOf(f.symbol) ?? "–"}</div>
-                <div className="dsh-pr r" role="cell">{quotes.isLoading ? <i className="skeleton sk-n" /> : q?.price != null ? "₹" + nf(q.price) : <span title="No traded price held yet">—</span>}</div>
+                <div className="dsh-pr r" role="cell" data-p1-keep="">{quotes.isLoading ? <i className="skeleton sk-n" /> : q?.price != null ? "₹" + nf(q.price) : <span title="No traded price held yet">—</span>}</div>
                 <div className={"ch r " + tone(q?.chg)} role="cell">{quotes.isLoading ? <i className="skeleton sk-n" /> : pct(q?.chg, 2)}</div>
                 <div className="dsh-st-x">{sizeOf(f.symbol) && <span className="szm">{sizeOf(f.symbol)}</span>}<div className="sc" role="cell">{quotes.isLoading ? <i className="skeleton sk-p" /> : model === "prism" ? <PrismPill v={scoreView(pm[f.symbol])} /> : <LockPill />}</div>
                 <div className="pr" role="cell">{(() => { const l = leadOf.get(f.symbol); if (l?.isLoading) return <i className="skeleton sk-p" />; const d = l?.data; if (!d) return <span className="dsh-na">—</span>; if (!d.available) return <span className="dsh-na" title={d.display?.line ?? "Not ranked among its peers"}>Not ranked</span>;
@@ -215,7 +215,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
               <div className="dsh-st-r" role="row" key={r.key} data-kind={r.kind}>
                 <div className="nm" role="cell"><span className="dsh-ys-sym">{r.symbol && <CoLogo symbol={r.symbol} name={r.name} size={22} inline />}<Link to={r.href}>{r.kind === "mf" ? r.name : r.symbol && !/^\d+$/.test(r.symbol) ? r.symbol : r.name}</Link></span><small>{r.sub}<HeldIn acct={r.acct} lead={r.kind === "share" ? " in" : " · Held in"} /></small></div>
                 <div className="ty" role="cell"><span className={"dsh-ty dsh-ty-" + r.kind}>{KIND_TAG[r.kind]}</span></div>
-                <div className="dsh-pr r" role="cell" title={r.priceWhy}>{r.price != null ? "₹" + nf(r.price, r.kind === "mf" ? 4 : 2) : (r.kind === "mf" ? fundDetail.some((d) => d.isLoading) : quotes.isLoading) ? <i className="skeleton sk-n" /> : "—"}</div>
+                <div className="dsh-pr r" role="cell" data-p1-keep="" title={r.priceWhy}>{r.price != null ? "₹" + nf(r.price, r.kind === "mf" ? 4 : 2) : (r.kind === "mf" ? fundDetail.some((d) => d.isLoading) : quotes.isLoading) ? <i className="skeleton sk-n" /> : "—"}</div>
                 <div className={"ch r " + tone(r.day)} role="cell" title={r.dayWhy}>{r.day != null ? pct(r.day, 2) : (r.kind === "mf" ? fundDetail.some((d) => d.isLoading) : quotes.isLoading) ? <i className="skeleton sk-n" /> : "—"}</div>
                 <div className={"y1 r " + tone(r.y1)} role="cell" title={r.y1Why}>{pct(r.y1)}</div>
                 <div className="sc" role="cell">{reading(r)}</div>
