@@ -34,7 +34,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from ..auth.entitlements import sees_all
-from ..auth.routes import fail, ip_of, limit, secure_ctx
+from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from .gateway import MemberGateway
@@ -49,6 +49,8 @@ from . import site_pages           # task #614: every FinLit page, the page the 
 from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
+from . import advice               # task #621, pack 07: advice questions get a fixed reply, before the model
+from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.ask")
@@ -245,6 +247,44 @@ async def get_quota(request: Request):
                          "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
 
 
+async def advice_company(request: Request, st, ctx: Ctx, question: str, page_symbol: Optional[str]) -> Optional[str]:
+    """Task #621: the company an advice question is about, for the fixed reply's link: one the question names, else the page's company. At most
+    2 seconds; none found (or the list unreadable) gives the reply without a company."""
+    try:
+        gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                           cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                           origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                           view_as=request.headers.get(VIEW_AS_HEADER))
+        named = await asyncio.wait_for(companies.named_in(gw, question, 1), 2.0)
+    except Exception:
+        named = []
+    return (named[0] if named else None) or (page_symbol or None)
+
+
+async def advice_log(pool, question: str, rule: str, plan: Optional[str], symbol: Optional[str], page: Optional[str]) -> None:
+    """Task #621: an advice question answered with the fixed reply, kept for tuning the rule (the words, the rule, the plan, the company and the page;
+    no e-mail, no member id). A failed write never stops the reply."""
+    try:
+        async with pool.acquire() as conn:
+            await conn.execute("INSERT INTO ai_advice_refusals (question, rule, plan, symbol, page) VALUES ($1, $2, $3, $4, $5)",
+                               question[:500], rule[:40], (plan or "")[:40] or None, (symbol or "")[:20] or None, (page or "")[:200] or None)
+    except Exception as e:      # the table missing on an older database, or a busy pool
+        log.warning("ask: the advice refusal was not logged (%s)", type(e).__name__)
+
+
+@router.get("/advice-refusals")
+async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
+    """Task #621 (an upgrade to pack 07): for administrators, the advice questions answered with the fixed reply in the last `days` (1 to 90):
+    how many by rule, and the newest 50 with their words, so the rule can be tuned (a question wrongly refused shows here)."""
+    days = max(1, min(90, days))
+    async with request.app.state.store.pool.acquire() as conn:
+        by = await conn.fetch("SELECT rule, count(*) AS n FROM ai_advice_refusals WHERE asked_at > now() - make_interval(days => $1) GROUP BY rule ORDER BY n DESC", days)
+        rows = await conn.fetch("SELECT asked_at, question, rule, plan, symbol, page FROM ai_advice_refusals WHERE asked_at > now() - make_interval(days => $1) "
+                                "ORDER BY asked_at DESC LIMIT 50", days)
+    return JSONResponse({"days": days, "total": sum(int(r["n"]) for r in by), "byRule": [{"rule": r["rule"], "n": int(r["n"])} for r in by],
+                         "recent": [{**dict(r), "asked_at": r["asked_at"].isoformat()} for r in rows]}, headers=NO_STORE)
+
+
 @router.post("")
 async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
     st = request.app.state.settings
@@ -296,6 +336,24 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("text", {"text": sw["text"]})
             yield sse("done", {"disclaimer": sw["disclaimer"], "sources": [], "pages": sw["pages"], **({"figures": sw["figures"]} if sw.get("figures") else {})})
         return StreamingResponse(swot_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+    # Task #621, pack 07: a question asking FinLit AI to advise (buy, sell, hold or exit; a price target; where a price will go) gets the fixed
+    # reply at once, without the model: not counted, not cached, not kept in the question memory; the question and the rule are logged for tuning.
+    rule = advice.advice_intent(question) if kind == "question" else None
+    if rule and (is_admin or (await p1_flags.switched_on(request)).get("p1_ai_card")):
+        n_a = await quota.used(store.pool, ctx.user_id, month, kind)
+        sym = await advice_company(request, st, ctx, question, body.symbol)
+        fixed = advice.reply_for(sym)
+        await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
+
+        async def refused() -> AsyncIterator[bytes]:
+            yield sse("meta", {**quota.status(cap, n_a, month), "cached": False})
+            yield sse("text", {"text": fixed["text"]})
+            yield sse("done", {"disclaimer": service.disclaimer_for(None), "sources": [], "pages": fixed["pages"], "engine": "refusal",
+                               "refusal": True, "note": fixed["note"], "fixed": fixed["fixed"], "counted": False,
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": "refusal", "model": None, "kind": None, "stop": "refusal",
+                                             "usage": {}, "rule": rule, "bank": qbank.classify(question).as_dict()}} if checking else {})})
+        return StreamingResponse(refused(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
     # Task #349 PR 3: "since you last asked". A member with a question kept between 1 hour and 30 days ago: the question's subject is worked out
     # now, and the newest earlier answer on it is looked for. Anyone else is answered exactly as before (nothing more is read).
