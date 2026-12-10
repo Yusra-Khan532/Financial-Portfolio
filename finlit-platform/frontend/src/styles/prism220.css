@@ -41,7 +41,7 @@
   border-left: 4px solid #2a78d6; border-radius: var(--r-ctl); background: color-mix(in srgb, #2a78d6 5%, var(--s1)); font: 400 var(--fs-14, 14px)/1.5 var(--sans); color: var(--text); }
 .pz-prop b { font-weight: 600; }
 .pz-prop-ic { flex: 0 0 auto; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-ctl); background: color-mix(in srgb, #2a78d6 12%, var(--s1)); color: #2a78d6; }
-.pz-prop-ic svg { width: 15px; height: 15px; }
+.pz-prop-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 
 /* ===== 2.1 the disclaimer at the top was removed by task #634 (the report wrote it twice); it is once, in the foot (.pzr-disc) ===== */
 
@@ -110,7 +110,7 @@
 .pzr-ch-in figcaption small { font: 500 var(--fs-12, 12px) var(--sans); color: var(--faint); }
 .cz-modal .pzr-ch-in { padding: 4px 2px; }
 .pzr-rep .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.pzr-rep .pzt-prov { display: flex; gap: 6px; align-items: flex-start; } .pzr-rep .pzt-prov svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.pzr-rep .pzt-prov { display: flex; gap: 6px; align-items: flex-start; } .pzr-rep .pzt-prov svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 2px; }
 /* Task #293 (21 Nov 2026, the team's Prism report pack): the trend map inside the report (the rest of its rules are in prism-technical.css).
    1. On phones the label column is 78px and the label wraps after the hyphen (SHORT- / TERM). */
 @media (max-width: 560px) {

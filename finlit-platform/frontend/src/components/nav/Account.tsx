@@ -12,6 +12,7 @@ import { planName } from "../../lib/planNames";
 import { getAdminView, setAdminView, type AdminView } from "../../lib/adminView";
 import { SystemControl } from "../SystemControl";
 import { PositionCards } from "./parts";
+import { Icon } from "../../lib/icons";
 
 export const avatarLabel = (plan: PlanKey) => `Your account: ${planName(plan)} plan`;
 export const initialOf = (name: string | null | undefined, email: string) => ((name || "").trim() || email || "?")[0].toUpperCase();
@@ -63,7 +64,7 @@ export function AccountMenu() {
     <div className="flh-acct" ref={wrap} onBlur={(e) => { if (open && !wrap.current?.contains(e.relatedTarget as Node) && e.relatedTarget) close(); }}>
       <button ref={btn} type="button" className="flh-b flh-pill-btn" aria-haspopup="true" aria-expanded={open} aria-label={label} title={label}
         onClick={(e) => { kb.current = e.detail === 0; if (!open) dispatchEvent(new Event("finlit:hdr-acct-open")); setOpen((v) => !v); }}>
-        <Avatar letter={initialOf(user.name, user.email)} /><svg className="flh-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        <Avatar letter={initialOf(user.name, user.email)} /><Icon name="chevronDown" size={16} className="flh-chev" />
       </button>
       {open && <div ref={menu} className="flh-amenu" role="group" aria-label="Your account" onKeyDown={arrows}>
         <p className="flh-ahead">Your account · <span>{planName(planKey)} plan</span></p>

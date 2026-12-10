@@ -25,7 +25,7 @@ import { PulseChip, RankLine, RotChip, Stale } from "./Views";
 import { EVENTS, LENSES, SIZES, STAGE_CLASS, codeOf, crore, filterRows, fmtDate, industryPath, isUp, macroPath, pct,
   sectorPath, short, sortRows, themePath, tone, toneWord, type DRow, type TState } from "./model";
 import type { CompanySize } from "../lib/companySize";
-import { ExtMark } from "../lib/icons";
+import { ExtMark, Icon } from "../lib/icons";
 import { capFirst } from "../lib/dots";
 
 const EVL: Record<string, [string, string]> = { order: ["order", "orders"], capacity: ["capacity", "capacity"], partnership: ["partnership", "partnerships"], mna: ["M&A", "M&A"],
@@ -257,7 +257,7 @@ function RowGroup({ r, cols, starts, odd }: { r: DRow; cols: string[]; starts: S
   const cells: Record<string, ReactNode> = {
     co: <td className="co"><div className="dsc-cow">
       <button type="button" className="dsc-cv" aria-expanded={o} aria-label={`Details for ${r.n}`} onClick={() => c.toggleOpen(r.s)}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+        <Icon name="chevronRight" size={16} /></button>
       <div><button type="button" className="dsc-nm" onClick={() => c.toggleOpen(r.s)}>{short(r.n)}</button>
         {/* task #505 (D3): the tag shares the ticker's line (it took a line of its own between the name and the ticker); a name in both lists has one
             tag ("Portfolio ★", ★ being Discover's watchlist mark), as two word tags beside a ticker do not fit the column */}
@@ -289,7 +289,7 @@ type Passage = { t: string; kind: "sentence" | "slide"; names: boolean; page: nu
 type CompanyAnswer = { symbol: string; theme: string; words: string[]; passages: Passage[];
   document: { title: string | null; date: string | null; pages: number | null; link: string | null; pagesKept: boolean };
   filings: { d: string; e: string; el: string; t: string; l: string | null }[] };
-const LockIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
+const LockIcon = () => <Icon name="lock" size={16} />;
 function Tile({ l, v, sub, cls }: { l: ReactNode; v: ReactNode; sub?: ReactNode; cls?: string }) {
   return <div className="dsc-dt"><span>{l}</span><b className={cls}>{v}</b>{sub ? <small>{sub}</small> : null}</div>;
 }

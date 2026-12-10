@@ -3,7 +3,7 @@
 .tlab-gate h2 { margin: 0 0 6px; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); }
 .tlab-gate p { margin: 0 0 14px; }
 .tlab-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold-deep, var(--gold)); }
-.tlab-ic svg { width: 20px; height: 20px; }
+.tlab-ic svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .tlab-who { margin: 0 0 14px; }
 .tlab-steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
 .tlab-steps li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
