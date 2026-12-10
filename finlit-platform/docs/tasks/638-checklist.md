@@ -71,14 +71,14 @@ locally: two reports answered, the third answered with a 429, so the run waits; 
 | 25 | "an "Extraction" status block shows the last run, the reports read, the figures proposed, rejected and accepted, and the quota used" | Done | "Extraction from annual reports": the last run (time, reports read and sent, proposed, held, rejected, calls, tokens, the wait's reason), totals (reports read, proposed, held, rejected by the quote check, accepted, waiting), reports to read, each provider's calls used and left today, the spare floor, extraction calls today, its reset and key names; shots `extraction-*` |
 | 26 | "Screenshots of any Console view you change: desktop 1280 and phone 390, light and dark (sign in locally as an admin)" | Done | 12 shots in `docs/tasks/638-shots/` (67-109 KB each); no sideways scroll, no console errors, no text under 12px (checked by the shot script) |
 | 27 | "Keys: list the key names the router needs, with where to set them, as owner steps; never put values anywhere" | Done | `WORLD_GEMINI_API_KEY`; `CLOUDFLARE_AI_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; `GROQ_API_KEY`; in `/opt/finlit/.env.aws` on the server; each model id in Console > AI quotas. Names added (empty) to `deploy/aws/.env.aws.example`; the block shows each key as set or not set; test_the_keys_the_extraction_needs_are_named_never_given |
-| 28 | "Merge origin/main again just before your final push [...] keep both sides" | Done | See the PR body |
+| 28 | "Merge origin/main again just before your final push [...] keep both sides" | Done | origin/main 0ef262d95 merged with no conflict; it added only migration 198, so 205 stays free; all checks above re-run after the merge |
 
 ## Checks
 
 | Check | Result |
 |---|---|
 | Backend: `tests/test_world_exposure_extract.py` | 16 passed |
-| Backend: `tests/test_world_*.py`, `tests/test_jobs*.py`, `tests/test_worker_commands_static.py` | see the PR body (after the final merge) |
+| Backend: `tests/test_world_*.py`, `tests/test_jobs*.py`, `tests/test_worker_commands_static.py` | 888 passed, 1 skipped (after merging origin/main at 0ef262d95) |
 | Backend: `tests/test_etf.py -k migration_numbering` | passed |
 | Bandit `-ll -r finlit` | Medium 0, High 0 |
 | Frontend vitest: `src/components/admin`, `src/styles` | 102 files, 578 tests passed |
