@@ -8,6 +8,11 @@ are held back under FinLit's no-advice rule. GET /api/world/stories/{id} adds th
 (never an article's text), the official anchor first; a headline found through GDELT's machine translation says so and in which language.
 
 Filters: region (the wire's bands), hours (the last 1-72 hours, 48 by default), min_outlets (1 by default), limit (1-50, 20 by default).
+
+Part 6 (task #591, D69-D72): the desk's feed. build_base() reads every story of the last 72 hours once (at most 1500), with what each is about
+(world/desk.py: countries, region tabs, drivers, NSE sectors, markets, corporate activity, outlets, India relevance), shared for a minute in
+Redis; latest() and counts() rank it by importance v1 and apply the desk's filters (desk.Filters) to that one copy. One story also carries its
+importance parts, every report's stored details and its timeline. "Updated HH:MM IST" is when the clusterer last stored a story.
 Describes; never advises.
 """
 from __future__ import annotations

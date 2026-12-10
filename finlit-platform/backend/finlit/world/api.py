@@ -22,7 +22,8 @@ Part 3 (the official wire, task #578) adds, public once the desk is open (the wo
                                              time, linked names, FinLit's own one-line summary only where the AI router gave one, otherwise the
                                              facts-only line. ?region=in|us|eu|asia|global&kind=official|filing|press-release|all&source=&limit=.
                                              Cached in Redis for a minute (the wire job moves the copy's generation on when it stores items), and
-                                             only privately in the browser, never at Cloudflare. 404 while the desk is closed to the caller.
+                                             only privately in the browser, never at Cloudflare. 403 desk_closed while the desk is closed to the
+                                             caller (Part 6, D71; it was 404).
 Part 4 (the media lane and stories, task #587) adds, on the same terms:
     GET  /api/world/stories                  one story per event, most important first (world/stories_view.py): the lead headline, link and
                                              outlet, FinLit's own summary where the AI router gave one (labelled) or the facts line, outlets and
@@ -30,6 +31,19 @@ Part 4 (the media lane and stories, task #587) adds, on the same terms:
                                              ?region=&hours=1-72&min_outlets=&limit=. Cached in Redis for a minute under the clusterer's and the
                                              wire's generations.
     GET  /api/world/stories/{id}             one story with its reports (headline, outlet, link, time; never an article's text)
+Part 6 (the desk itself, task #591, D69-D72) turns these into the desk's feed, on the same terms; all four desk routes answer 403 desk_closed
+while the desk is closed to the caller, like the driver library (Part 9):
+    GET  /api/world/stories                  ranked by importance v1 (world/desk.py, D69: official anchor, coverage, India relevance, recency; each
+                                             story carries its score, level and parts), with the desk's filters: tab=world|us|europe|china|japan|
+                                             middle-east|em|india, market=, corporate=, country= (ISO codes or TOP20), outlet=, driver=, sector=,
+                                             importance=high|medium, official=1, lang=, q= (words in the headlines and names), symbols= (NSE symbols,
+                                             at most 60: the member's watchlist or one instrument), hours=, offset=. A shared view is sent with
+                                             Cache-Control public, max-age=60; one with symbols privately; an administrator's is never stored (D71).
+                                             The base it filters is one Redis copy for a minute under the clusterer's and the wire's generations.
+    GET  /api/world/counts                   the chip counts for the same filters (each group counted with its own filter left out), the region
+                                             tabs' counts, "Updated HH:MM IST" and the held-back counter; cached like the list
+    GET  /api/world/stories/{id}             adds the importance parts, every report's stored details (an official release's agency, form and
+                                             items) and the story's timeline; 404 for a story that is not on the desk
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
