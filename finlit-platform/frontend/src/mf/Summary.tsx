@@ -16,13 +16,14 @@ export function SummaryCards({ items, total, plan = "Direct", scope = "in the ch
   const plans = plan === "Direct" ? "Direct plans" : plan === "Regular" ? "Regular plans" : "all plans";
   const what = "Schemes counts every scheme that matches the filters; the other four figures describe the schemes on this page of the table, so they follow the filters and the order chosen."
     + (about ? " " + about : "");
+  // task #624 (the Mutual funds QA audit, MF-08): each grey line says what it counts; only Schemes counts every match, the others this page of the table
   const cells: { icon: string; value: ReactNode; label: string; sub: ReactNode; title?: string }[] = [
     { icon: "layers", value: total.toLocaleString("en-IN"), label: "Schemes", sub: scope },
     { icon: "growth", value: <span className="pos">{s.up1y}<em> of {s.withR1y}</em></span>, label: "Rose over 1 year", sub: "on this page gained in a year" },
     { icon: "coins", value: s.median1y == null ? "—" : pctText(s.median1y, 1), label: "Median return",
-      sub: <>a year{s.median3y != null && <> · 3Y {pctText(s.median3y, 1)}</>}{s.median5y != null && <> · 5Y {pctText(s.median5y, 1)}</>}</> },
-    { icon: "pie", value: s.medianTer == null ? "—" : terText(s.medianTer), label: "Median expense", sub: s.withTer ? `a year, ${plans}` : "still being worked out" },
-    { icon: "medal", value: s.largestAum ? aumText(s.largestAum.aum) : "—", label: "Largest fund", sub: s.largestAum ? displayName(s.largestAum.name) : "still being worked out", title: s.largestAum?.name },
+      sub: <>a year on this page{s.median3y != null && <> · 3Y {pctText(s.median3y, 1)}</>}{s.median5y != null && <> · 5Y {pctText(s.median5y, 1)}</>}</> },
+    { icon: "pie", value: s.medianTer == null ? "—" : terText(s.medianTer), label: "Median expense", sub: s.withTer ? `a year, ${plans} on this page` : "still being worked out" },
+    { icon: "medal", value: s.largestAum ? aumText(s.largestAum.aum) : "—", label: "Largest fund", sub: s.largestAum ? <>{displayName(s.largestAum.name)} · On this page</> : "still being worked out", title: s.largestAum?.name },
   ];
   return (
     <section className="mf-ov468" aria-labelledby="mf-ov468-h">

@@ -4,6 +4,7 @@ import type { Financials } from "../lib/api";
 import { highlightMap, insightChip, plInsights, type Growth, type Insight, type PeriodView, type Scope } from "../lib/plFlags";
 import type { PlFlag } from "../lib/plFlags";
 import "../styles/plflags.css";
+import { capFirst } from "../lib/dots";
 
 const KEY = "finlit.plflags.highlight";
 const LABEL: Record<string, string> = { revenue: "revenue", "net profit": "net_profit", "operating profit": "operating_profit" };
@@ -222,7 +223,7 @@ function FlagCard({ items, onClose, id }: { items: Insight[]; onClose: () => voi
     <aside className="plf-note" id={id} role="dialog" aria-label="Flags from the latest results">
       <div className="plf-top">
         <span className="plf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5M4 8V5a1 1 0 011-1h3M20 8V5a1 1 0 00-1-1h-3" /></svg></span>
-        <div className="plf-tt"><b>{items.length === 1 ? "Worth a closer look" : `${items.length} things worth a closer look`}</b><small>Earnings intelligence · {hv.period} {x.headline === "quarterly" ? "quarter" : "year"}</small></div>
+        <div className="plf-tt"><b>{items.length === 1 ? "Worth a closer look" : `${items.length} things worth a closer look`}</b><small>Earnings intelligence · {capFirst(hv.period)} {x.headline === "quarterly" ? "quarter" : "year"}</small></div>
         <span className={`plf-sev plf-sev-${x.severity}`}>{SEV[x.severity]}</span>
         <button type="button" className="plf-x" aria-label="Close" title="Close" onClick={onClose}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg></button>
       </div>
@@ -235,7 +236,7 @@ function FlagCard({ items, onClose, id }: { items: Insight[]; onClose: () => voi
         <h3>{x.title}</h3>
         {scopes.length > 1 && (
           <div className="plf-tabs plf-views" role="tablist" aria-label="Period">
-            {scopes.map((k) => <button key={k} type="button" role="tab" aria-selected={sc === k} className={sc === k ? "on" : ""} onClick={() => setPick(k)}>{x.views[k]!.label} · {x.views[k]!.period}{x.views[k]!.triggered ? "" : " (no flag)"}</button>)}
+            {scopes.map((k) => <button key={k} type="button" role="tab" aria-selected={sc === k} className={sc === k ? "on" : ""} onClick={() => setPick(k)}>{x.views[k]!.label} · {capFirst(x.views[k]!.period)}{x.views[k]!.triggered ? "" : " (no flag)"}</button>)}
           </div>
         )}
         {scopes.length === 1 && <p className="plf-lbl">{v.label}</p>}

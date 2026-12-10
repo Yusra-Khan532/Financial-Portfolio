@@ -7,6 +7,7 @@ import { ApiError, apiGet } from "../../lib/api";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
 import { dateFormat } from "../../lib/format";
+import { afterDot } from "../../lib/dots";
 
 export type Tally = { pos: number; neg: number; neu: number; total: number; index: number | null };
 export type MoodItem = { id?: number; title: string; kind?: string; company?: string | null; symbol?: string | null; source?: string | null; link?: string | null;
@@ -27,7 +28,7 @@ const dmy = (iso: string) => dateFormat({ day: "numeric", month: "short" }).form
 export const tallyText = (t: Tally) => `${sgn(t.index)} (${t.pos} positive, ${t.neg} negative of ${t.total})`;
 export function moodLine(m: Mood): string {
   const parts = [m.india.week.total ? `India's news this week ${tallyText(m.india.week)}` : null, m.world ? `world headlines today ${tallyText(m.world.overall)}` : null];
-  return parts.filter(Boolean).join(" · ");
+  return parts.filter(Boolean).map(afterDot).join(" · ");
 }
 
 function TallyPop({ name, t, sub }: { name: string; t: Tally; sub?: string }) {
@@ -95,7 +96,7 @@ function ItemList({ items, label }: { items: MoodItem[]; label: string }) {
           <p className="mood-pop-t">{i.title}</p><p className="muted mood-pop-note">The score is the model's reading of the headline's wording, from −1 to +1.</p></>)} onPointerLeave={() => tip.hide()}>
         <span className={`mood-chip ${i.band}`}>{sc(i.score)}</span>
         <span className="t">{i.link ? <a href={i.link} target="_blank" rel="noopener noreferrer">{i.title}</a> : i.title}</span>
-        <small className="muted">{[i.company, i.source].filter(Boolean).join(" · ")}</small>
+        <small className="muted">{[i.company, i.source].filter(Boolean).map(afterDot).join(" · ")}</small>
       </li>))}</ol>
   );
 }

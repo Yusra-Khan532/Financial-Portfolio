@@ -17,10 +17,10 @@ function F() { const [b, setB] = useState<BarFilter>(NO_BAR); last = b; return <
 const labels = (g: HTMLElement) => within(g).getAllByRole("checkbox").map((c) => c.closest("label")!.textContent);
 
 describe("SPEC §2: every macro sector, sector and industry is listed", () => {
-  it("Sector · all 22 — 2 on this list: those on the list first by count, then the rest greyed and not clickable", () => {
+  it("Sector · All 22 — 2 on this list: those on the list first by count, then the rest greyed and not clickable", () => {
     render(<F />);
     fireEvent.click(screen.getByRole("button", { name: "Sector" }));
-    expect(document.querySelector(".psx3-lvh")!.textContent).toBe("Sector · all 22 — 2 on this list");
+    expect(document.querySelector(".psx3-lvh")!.textContent).toBe("Sector · All 22 — 2 on this list");
     const g = screen.getByRole("group", { name: "Sector" }), boxes = within(g).getAllByRole("checkbox") as HTMLInputElement[];
     expect(boxes).toHaveLength(22);
     expect(labels(g).slice(0, 2)).toEqual(["Financial Services2", "Metals & Mining1"]);

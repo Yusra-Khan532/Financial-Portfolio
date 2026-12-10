@@ -52,10 +52,11 @@ def test_each_kind_of_question_gets_its_own_shape(q, kinds, bank, want):
 
 def test_a_blueprint_names_a_short_lead_and_its_sections_in_order_and_never_invites_a_guess():
     b = blueprints.blueprint("bank")
-    assert b.startswith("Answer shape:") and "Lead line (at most 25 words)" in b
+    assert b.startswith("Answer shape:") and "Lead line (at most 30 words)" in b
     assert b.index("1. Business growth") < b.index("2. Asset quality") < b.index("3. Margins and costs") < b.index("4. Capital")
     assert "GNPA" in b and "never filled with a guess" in b and "[source, date]" in b
-    assert "side by side" in blueprints.blueprint("compare") and "Every point names both" in blueprints.blueprint("compare")
+    c = blueprints.blueprint("compare")                       # task #601: a comparison is a table first, then at most two sections
+    assert "one comparison table" in c and "| Aspect |" in c and "ROE (FY26)" in c and c.index("comparison table") < c.index("1. What stands out")
     assert "one sentence" in blueprints.blueprint("lookup") and "No sections" in blueprints.blueprint("lookup")
     assert blueprints.blueprint(None) == ""
     for k in blueprints.kinds_list():                    # every shape is written in the site's voice: describe, never advise
@@ -150,7 +151,7 @@ async def test_off_by_default_members_keep_todays_answers_and_cannot_pick_a_styl
     m = await signed_in(app, "v1m@example.com", plan="silver")
     r, ev = await ask(m, "How is Reliance Industries doing?", variant="v2", check=True)      # ignored for a member
     assert r.status_code == 200 and "Answer shape:" not in notes_of(client.calls[0])
-    assert client.calls[0]["output_config"]["effort"] == "low"
+    assert client.calls[0]["output_config"]["effort"] == "medium"     # today's effort (low), raised for a Detailed question (task #613, ask/depth.py)
     assert not any(e == "replace" for e, _ in ev) and "check" not in ev[-1][1]
     assert (await m.get("/api/ask/quota")).json()["used"] == 1                                 # counted as any question
 

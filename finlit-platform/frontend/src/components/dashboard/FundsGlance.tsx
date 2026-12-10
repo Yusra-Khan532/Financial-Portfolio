@@ -19,6 +19,7 @@ import { Card, Rows } from "./parts";
 import { usePane } from "./dx";
 import { DashCards } from "./DashCards";
 import { ScoreRing } from "../ScoreRing";
+import { afterDot, capFirst } from "../../lib/dots";
 
 const signed = (v: number | null | undefined, d = 1) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), d)}%`);
 
@@ -58,7 +59,7 @@ export function FundsGlance({ pf = "all" }: { pf?: string }) {
           <div className="dsh-pg-ringw" role="img" aria-label={`Average Mutual Fund Score ${g.avg ?? "not available"} out of 100${g.avgLabel ? `, ${g.avgLabel}` : ""}; one arc per fund`}>
             <ScoreRing parts={d.holdings.map((h) => ({ key: String(h.id ?? h.code), value: h.score.final }))} score={g.avg} word={g.avgLabel} /></div>
           <div>
-            <p className="dsh-lh first">Mutual Fund Score{g.avgLabel ? ` · ${g.avgLabel}` : ""}</p>
+            <p className="dsh-lh first">Mutual Fund Score{g.avgLabel ? ` · ${capFirst(g.avgLabel)}` : ""}</p>
             <div className="dsh-pg-mix" role="img" aria-label={fundBandLine(g.bands)}>
               {g.bands.g > 0 && <i className="g" style={{ width: w(g.bands.g) }} />}{g.bands.o > 0 && <i className="o" style={{ width: w(g.bands.o) }} />}{g.bands.r > 0 && <i className="r" style={{ width: w(g.bands.r) }} />}{g.bands.n > 0 && <i className="n" style={{ width: w(g.bands.n) }} />}
             </div>
@@ -66,7 +67,7 @@ export function FundsGlance({ pf = "all" }: { pf?: string }) {
           </div>
         </div>)}
       <dl className="dsh-fg-kv">
-        <div><dt>Highest overlap</dt><dd>{sp.isLoading ? <i className="skeleton sk-n" /> : top && top.n > 0 ? `${Math.round(top.pct)}% · ${nameOf(top.a)} and ${nameOf(top.b)}` : <span title={n < 2 ? "Needs two or more funds" : "Needs the share holdings of two or more funds"}>—</span>}</dd></div>
+        <div><dt>Highest overlap</dt><dd>{sp.isLoading ? <i className="skeleton sk-n" /> : top && top.n > 0 ? `${Math.round(top.pct)}% · ${capFirst(nameOf(top.a))} and ${nameOf(top.b)}` : <span title={n < 2 ? "Needs two or more funds" : "Needs the share holdings of two or more funds"}>—</span>}</dd></div>
         <div><dt>Biggest stock underneath</dt><dd>{sp.isLoading ? <i className="skeleton sk-n" /> : stock ? `${stock.name} ${nf(stock.w * 100, 1)}%` : <span title="No fund's share holdings are loaded yet">—</span>}</dd></div>
         <div><dt>Swing a year</dt><dd>{rk.isLoading ? <i className="skeleton sk-n" /> : rk.data?.list.swing != null ? `${nf(rk.data.list.swing, 1)}% · Nifty 500 ${rk.data.bench.swing != null ? nf(rk.data.bench.swing, 1) + "%" : "—"}` : <span title={rk.data?.list.why ?? rk.data?.why ?? "Not enough NAV history yet"}>—</span>}</dd></div>
         <div><dt>Over 1 year</dt><dd className={g.r1y == null ? "" : g.r1y > 0 ? "up" : g.r1y < 0 ? "down" : ""}>{g.r1y == null ? <span title="No fund has a year of NAVs yet">—</span> : signed(g.r1y)}</dd></div>
@@ -120,15 +121,15 @@ export function EtfsGlance({ pf = "all" }: { pf?: string }) {
   const wait = q.isLoading || !g;
   return (
     <Card id="etfglance" className="dsh-pg dsh-fg dsh-eg" title="Your ETFs at a glance"
-      sub={g ? `${g.n} ${g.n === 1 ? "ETF" : "ETFs"}${g.asOf ? ` · NSE closes of ${g.asOf}` : ""} · from your ETF portfolio` : "From your ETF portfolio"}>
+      sub={g ? `${g.n} ${g.n === 1 ? "ETF" : "ETFs"}${g.asOf ? ` · NSE closes of ${g.asOf}` : ""} · From your ETF portfolio` : "From your ETF portfolio"}>
       {q.isError ? <p className="dsh-note" role="alert">Your ETFs could not be read just now. <Link to="/etf-portfolio">Open the ETF portfolio</Link>.</p> : (
       <div className="eg-row">
-        <div className="dsh-pg-ringw" role="img" aria-label={g ? `What your ${g.n} ETFs track: ${g.mix.map((m) => `${m.n} ${m.word}`).join(" · ")}` : "Loading your ETFs"}>
+        <div className="dsh-pg-ringw" role="img" aria-label={g ? `What your ${g.n} ETFs track: ${g.mix.map((m) => `${m.n} ${m.word}`).map(afterDot).join(" · ")}` : "Loading your ETFs"}>
           {g ? <MixRing g={g} /> : <i className="skeleton eg-sk" />}</div>
         <div className="eg-mid">
           <p className="dsh-lh first">What they track</p>
           {g ? <>
-            <div className="dsh-pg-mix" role="img" aria-label={g.mix.map((m) => `${m.n} ${m.word}`).join(" · ")}>{g.mix.map((m) => <i key={m.key} style={{ width: `${m.share}%`, background: MIX_COLOUR[m.key] }} />)}</div>
+            <div className="dsh-pg-mix" role="img" aria-label={g.mix.map((m) => `${m.n} ${m.word}`).map(afterDot).join(" · ")}>{g.mix.map((m) => <i key={m.key} style={{ width: `${m.share}%`, background: MIX_COLOUR[m.key] }} />)}</div>
             <p className="dsh-pg-legend" aria-hidden="true">{g.mix.map((m) => <span key={m.key}><b style={{ color: MIX_COLOUR[m.key] }}>{m.n}</b> {m.word}</span>)}</p>
           </> : dash()}
           <p className="dsh-lh">Risk level</p>

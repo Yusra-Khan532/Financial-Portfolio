@@ -12,6 +12,7 @@ import { basketNameProblem, conditionCount, queryPreview, useBasketActions, useB
 import { Info } from "./Info";
 import { TIER, useUI } from "../lib/ui";
 import "../styles/qbuilder.css";
+import { capFirst } from "../lib/dots";
 
 const statusText = (b: Basket): string =>
   b.status === "locked" ? "Uses a ratio your plan does not include" : b.status === "invalid" ? "This query needs fixing" : b.count == null ? "Counting…" : `${nf(b.count, 0)} match${b.count === 1 ? "" : "es"}${b.stale ? " (last count)" : ""}`;
@@ -35,7 +36,7 @@ function Card({ b, names, onOpen, onRun, current }: { b: Basket; names: string[]
       <code className="qb-bkq">{queryPreview(b.query, 200)}</code>
       {b.note && <p className="qb-sub">{b.note}</p>}
       {b.converted?.text && <p className="qb-sub qb-conv" role="note">{b.converted.text}</p>}
-      <p className="qb-sub qb-bkm">{(() => { const n = conditionCount(b.query); return `${n} condition${n === 1 ? "" : "s"}`; })()} · Updated {dateIN(b.updatedAt)}{b.recent ? " · Only recent results" : ""}{b.leftOut ? ` · ${nf(b.leftOut, 0)} companies left out for missing data` : ""}</p>
+      <p className="qb-sub qb-bkm">{(() => { const n = conditionCount(b.query); return `${n} condition${n === 1 ? "" : "s"}`; })()} · Updated {dateIN(b.updatedAt)}{b.recent ? " · Only recent results" : ""}{b.leftOut ? ` · ${capFirst(nf(b.leftOut, 0))} companies left out for missing data` : ""}</p>
       {err && <p className="qb-err" role="alert">{err}</p>}
       <div className="qb-bka">
         <button className="btn" onClick={() => onRun(b)} aria-label={`Run ${b.name} again`}><Icon name="play" />Run again</button>

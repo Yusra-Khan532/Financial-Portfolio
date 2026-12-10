@@ -2,6 +2,7 @@
 // economic backdrop of a sector, never a company and never a recommendation.
 import { useMacroSectors, labelTone, reasonText } from "../lib/macroSectors";
 import { dateIN } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 export function MacroSectorImpact() {
   const q = useMacroSectors();
@@ -23,7 +24,7 @@ export function MacroSectorImpact() {
           </tr>))}</tbody>
       </table></div>
       <details className="msi-sig"><summary>The indicator signals behind it</summary>
-        <ul>{d.signals.map((g) => <li key={g.key}><b>{g.label}</b> {g.signal == null ? <span className="faint">not used: {g.reason}</span> : <><span className="num">{g.signal > 0 ? "+" : g.signal < 0 ? "−" : ""}{Math.abs(g.signal).toFixed(2)}</span>{g.reading && <span className="faint"> · {g.reading}</span>}</>}</li>)}</ul>
+        <ul>{d.signals.map((g) => <li key={g.key}><b>{g.label}</b> {g.signal == null ? <span className="faint">not used: {g.reason}</span> : <><span className="num">{g.signal > 0 ? "+" : g.signal < 0 ? "−" : ""}{Math.abs(g.signal).toFixed(2)}</span>{g.reading && <span className="faint"> · {capFirst(g.reading)}</span>}</>}</li>)}</ul>
         <p className="mc-note">{d.method} The sector sensitivities are starting estimates.</p>
       </details>
       <p className="mc-foot">{d.disclaimer}</p>

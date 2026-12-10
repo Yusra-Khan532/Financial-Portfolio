@@ -92,7 +92,7 @@ export function highlights(fs: Filing[], actions: Action[]): Highlight[] {
     if (!f) { const used = new Set(out.map((h) => h.filing)); f = live.find((x) => x.group === "inv" && !used.has(x)) ?? null; key = "inv"; }
     if (!f) continue;
     let title = clip(f.title);
-    if (key === "div") { const d = dividendFor(f, actions); if (d) title = `${d.title} · record date ${dayMon(d.date)}`; }
+    if (key === "div") { const d = dividendFor(f, actions); if (d) title = `${d.title} · Record date ${dayMon(d.date)}`; }
     out.push({ group: key, filing: f, title });
   }
   return out;

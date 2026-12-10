@@ -41,5 +41,5 @@ export function builtOn(iso: string): string {
 /** "Version abc1234 · built 31 Oct 2026" for the footer (support quotes this line). */
 export function versionLine(v = APP_VERSION, builtAt = BUILT_AT): string {
   const on = builtOn(builtAt);
-  return `Version ${v}${on ? ` · built ${on}` : ""}`;
+  return `Version ${v}${on ? ` · Built ${on}` : ""}`;
 }

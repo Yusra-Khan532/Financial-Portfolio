@@ -40,8 +40,8 @@ describe("task #294: Global markets on the dashboard", () => {
     expect([...document.querySelectorAll(".gm-gh th")].map((h) => h.textContent)).toEqual(["US", "Europe", "Asia", "Commodities", "Currency and yields"]);   // task #298: one table, bold continent headings
     const table = () => within(document.querySelector("table.gm-t") as HTMLElement);
     const row = (name: string) => table().getByText(name).closest("tr")!.textContent;
-    expect(row("S&P 500")).toMatch(/New York · closedFRED · as of 19 Nov.*7,175\.83.*−2\.02%.*−5\.49%.*−6\.96%/);
-    expect(row("FTSE 100")).toMatch(/London · open.*−.*−.*−.*−/);                                        // task #298: an empty row says so once per continent, below it
+    expect(row("S&P 500")).toMatch(/New York · ClosedFRED · As of 19 Nov.*7,175\.83.*−2\.02%.*−5\.49%.*−6\.96%/);
+    expect(row("FTSE 100")).toMatch(/London · Open.*−.*−.*−.*−/);                                        // task #298: an empty row says so once per continent, below it
     expect(document.querySelector('tbody[data-group="Europe"] .gm-why')!.textContent).toBe("No figures for these markets yet: this series comes from Twelve Data, whose key is not set on the server.");
     expect(row("Brent crude")).toMatch(/\$92\.94.*\+0\.04%.*\+3\.08%.*−22\.12%/);
     expect(row("Rupee per US dollar")).toMatch(/₹94\.70/);

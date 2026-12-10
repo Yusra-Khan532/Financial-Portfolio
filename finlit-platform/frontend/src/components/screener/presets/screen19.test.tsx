@@ -68,7 +68,7 @@ describe("S19 the columns", () => {
   });
   it("the word under the score: the rating, the status only when it is not Rated", () => {
     expect(scoreWord({ symbol: "A", prism_label: "Strong", prism_status: "Rated" } as never)).toBe("Strong");
-    expect(scoreWord({ symbol: "A", prism_label: "Average", prism_status: "PROVISIONAL" } as never)).toBe("Average · provisional");
+    expect(scoreWord({ symbol: "A", prism_label: "Average", prism_status: "PROVISIONAL" } as never)).toBe("Average · Provisional");
     expect(scoreWord({ symbol: "A", prism_status: "not_rated" } as never)).toBe("Not rated");
     expect(scoreWord({ symbol: "A" } as never)).toBeNull();
   });

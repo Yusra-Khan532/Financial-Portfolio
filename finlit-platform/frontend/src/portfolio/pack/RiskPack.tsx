@@ -24,6 +24,7 @@ import { OVERALL_RANK, RANGE_RANK, SIZE_C, SIZE_ORDER, basisWords, buildNotes, c
 import "./risk-pack.css";
 import "./risk385.css";
 import { coTitle, subLine, titleOf } from "../../lib/companyLabel";
+import { afterDot, capFirst } from "../../lib/dots";
 
 /** The risk answer for the saved list (Silver and Gold). `qty`: each share's quantity in the same order (null where none); with one for every share the answer
  *  also carries the figures by what is held now (task #385, open item 7). */
@@ -94,7 +95,7 @@ export function RiskGlancePack({ r, split, compare, basis = "equal", card = null
     <Section id="eq-rg" hide title="Risk at a glance" right={compare && <label className="eq-cmp">Compare with<select value={compare.value} onChange={(e) => compare.onChange(e.target.value)}>{BENCHMARKS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>}
       help={`Four figures, ${basisWords(basis)}, each beside the ${c.name}'s (pick another index in Compare with): the typical swing and the worst fall over 3 years and the 10 worst weeks of the past year, all from weekly closes for the list and the index alike, and how much the list moves with its own markets.`} how="The line under each figure says whether the list has been bumpier or smoother than the index.">
       <p className="eqr-lede"><b>{lede.lead}</b> {lede.rest}</p>
-      <div className="eqr-tiles">{boxes.map((t) => <div key={t.k} className="eqr-tile"><p className="sp-cap">{t.k} <span className="w">· {t.when}</span><Info about={t.k} text={t.help} how={t.how} /></p><p className="eqr-v"><b>{t.v}</b><small>{t.niftyWord ?? "Nifty 50"}: {t.nifty}</small></p><p className="eqr-sub">{t.sub}</p></div>)}</div>
+      <div className="eqr-tiles">{boxes.map((t) => <div key={t.k} className="eqr-tile"><p className="sp-cap">{t.k} <span className="w">· {capFirst(t.when)}</span><Info about={t.k} text={t.help} how={t.how} /></p><p className="eqr-v"><b>{t.v}</b><small>{t.niftyWord ?? "Nifty 50"}: {t.nifty}</small></p><p className="eqr-sub">{t.sub}</p></div>)}</div>
       <p className="eqr-meas">{measureLine(r, basis, c.name)}</p>
       {tie && <p className="eqr-tie">{tie}</p>}
       {cover && <p className="eqr-cover" role="note">{cover}</p>}
@@ -129,7 +130,7 @@ export function BetaBuild({ r, basis = "equal", nameOf = ident }: { r: RiskAnswe
           <ul className="eqb-leg">{sizes.map((s) => <li key={s.size}><b>{s.size}</b> moves {times(s.avgBeta)}, on {Math.round(s.listShare)}% of the list: adds <b>{s.adds?.toFixed(2) ?? MINUS}</b></li>)}</ul></div>
       </div>
       {/* audit of 26 Nov (file 38, Part D): the caption sits inside the tab bar, so the bar is 18 px under the boxes above (was 37 with the caption between) */}
-      <div className="xtabs eqb-tabs3" role="tablist" aria-label="How your list's beta is built"><p className="x2-k" aria-hidden="true">How it is built <small>{TABS.length} ways to look · tap one</small></p>{TABS.map(([k, t, x], i) => (
+      <div className="xtabs eqb-tabs3" role="tablist" aria-label="How your list's beta is built"><p className="x2-k" aria-hidden="true">How it is built <small>{TABS.length} ways to look · Tap one</small></p>{TABS.map(([k, t, x], i) => (
         <button key={k} type="button" role="tab" id={"eqb-t-" + k} aria-selected={tab === k} aria-controls={"eqb-p-" + k} tabIndex={tab === k ? 0 : -1} onClick={() => setTab(k)}
           onKeyDown={(e) => { const n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null; if (n == null) return; e.preventDefault(); const to = TABS[(n + TABS.length) % TABS.length][0]; setTab(to); setTimeout(() => document.getElementById("eqb-t-" + to)?.focus(), 0); }}>
           <span className="xn" aria-hidden="true">{i + 1}</span><b>{t}</b><small>{x}</small></button>))}</div>
@@ -186,7 +187,7 @@ export function BetaScale({ pins, fmt = times }: { pins: Pin[]; /** a figure's t
   return <div className="eqr-scale eqb-scale">
     <div className={"eqb-labs" + (L ? " " + L.mode : "")} ref={box} style={{ height: L ? `${L.height}px` : undefined }}>
       {pins.map((p) => { const q = at2(p.k); return <span key={p.k} ref={(n) => { labs.current[p.k] = n; }} className={"eqb-lab" + (p.list ? " list" : "") + (p.pick ? " pick" : "")}
-        style={q ? { left: `${q.left}px`, top: `${q.top}px` } : { visibility: "hidden" }} title={`${p.k} ${fmt(p.b)}${p.band ? ` · ${rangeWord(p.band)}` : ""}`}><b>{fmt(p.b)}</b>{p.short}</span>; })}
+        style={q ? { left: `${q.left}px`, top: `${q.top}px` } : { visibility: "hidden" }} title={`${p.k} ${fmt(p.b)}${p.band ? ` · ${capFirst(rangeWord(p.band))}` : ""}`}><b>{fmt(p.b)}</b>{p.short}</span>; })}
       {L && <svg className="eqb-lnk" width="100%" height={L.height} aria-hidden="true">{L.lines.map((ln) => { const p = pins.find((x) => x.k === ln.key); const c = p?.list ? "list" : undefined;
         return <g key={ln.key}><path d={ln.d} className={c} /><circle cx={ln.x2} cy={ln.y2 - 4} r={4} className={c} /></g>; })}</svg>}
     </div>
@@ -202,7 +203,7 @@ export function RangeBoxes({ ranges, pin, onPin, nameOf }: { ranges: Range[]; pi
   const [pop, setPop] = useState<string | null>(null);
   const item = (s: RiskShare, close = false) => <li key={s.symbol}><button type="button" className="eqr-nm" aria-pressed={pin === s.symbol} title={nameOf(s.symbol)} onClick={() => { onPin(s.symbol); if (close) setPop(null); }}>
     <i className={"z-" + (SIZE_LETTER[s.size ?? ""] ?? "U")}>{SIZE_LETTER[s.size ?? ""] ?? MINUS}</i><span>{nameOf(s.symbol)}</span></button><b>{times(s.beta)}</b></li>;
-  return <div className="eqr-ranges eqb-ranges">{ranges.map((x) => { const head = `${rangeWord({ key: x.key as RangeKey, word: x.key })} · ${countOf(x.who.length, "share")} · ${Math.round(x.pct)}%`;
+  return <div className="eqr-ranges eqb-ranges">{ranges.map((x) => { const head = `${rangeWord({ key: x.key as RangeKey, word: x.key })} · ${capFirst(countOf(x.who.length, "share"))} · ${capFirst(Math.round(x.pct))}%`;
     return <div key={x.key} className={"eqr-range r-" + x.key}><Chip band={{ key: x.key as RangeKey, word: x.key }} />
       <p className="eqr-mute">{rangeOf(x)}</p>
       <p className="eqr-n"><b>{x.who.length}</b> {x.who.length === 1 ? "share" : "shares"} · {Math.round(x.pct)}%</p>
@@ -238,7 +239,7 @@ export function SizeBench({ r, basis = "equal" }: { r: RiskAnswer; basis?: Basis
         <SortHead id="dn" label="In down weeks" num sort={sort} extra={<Info about="In down weeks" text="How much your shares of that size fell for every 100 their index fell, in the weeks of the past year when the index fell." />} />
         <SortHead id="up" label="In up weeks" num sort={sort} extra={<Info about="In up weeks" text="How much your shares of that size rose for every 100 their index rose, in the weeks of the past year when the index rose." />} />
         <SortHead id="all" label="Overall" sort={sort} extra={<Info about="Overall, each size" text="The down-week and up-week figures read together: rises more, falls less; rises less, falls more; or moves more or less both ways." />} /></tr></thead>
-        <tbody>{sort.sorted.map((s) => { const o = overallOf(s.downPer100, s.upPer100); return <tr key={s.size}><th scope="row"><b>{s.size}</b><small>· {countOf(s.n, "share")}</small></th><td>{s.benchmark}</td>
+        <tbody>{sort.sorted.map((s) => { const o = overallOf(s.downPer100, s.upPer100); return <tr key={s.size}><th scope="row"><b>{s.size}</b><small>· {capFirst(countOf(s.n, "share"))}</small></th><td>{s.benchmark}</td>
           <td className="r"><b><span className="ix">Yours </span><span className={(s.oneYear ?? 0) >= 0 ? "sp-good" : "sp-red"}>{signedNum(s.oneYear) === MINUS ? MINUS : `${(s.oneYear ?? 0) > 0 ? "+" : ""}${signedNum(s.oneYear)}%`}</span></b><small><span className="ix">Index </span>{s.benchOneYear == null ? MINUS : `${s.benchOneYear > 0 ? "+" : ""}${signedNum(s.benchOneYear)}%`}</small></td>
           <td className="r"><b>{s.downPer100 ?? MINUS}</b><small>per 100</small></td><td className="r"><b>{s.upPer100 ?? MINUS}</b><small>per 100</small></td>
           <td>{o ? <span className={"eqr-ov " + o.tone}>{o.word}</span> : <span className="sp-nil">Not enough weeks</span>}</td></tr>; })}</tbody></table></FrozenTable>
@@ -299,7 +300,7 @@ export function standsOut(s: RiskShare, risk: number | null, list: number | null
   if (m1 != null && m1 <= -10) x.push(`Fell ${Math.round(-m1)}% last month`);
   if (below52 != null && below52 >= 30) x.push("Far below its 1-year high");
   if (s.explained != null && s.explained < 20 && s.beta != null) x.push("Moves on its own news");
-  return x.join(" · ") || "—";
+  return x.map(afterDot).join(" · ") || "—";
 }
 const EACH_COLS: Record<string, SortCol<EachRow>> = { share: { kind: "text", get: (r) => r.name }, beta: { kind: "num", get: (r) => r.s.beta }, expl: { kind: "num", get: (r) => r.s.explained },
   swing: { kind: "num", get: (r) => r.s.swing }, fall: { kind: "num", get: (r) => r.s.worstFall }, yr: { kind: "num", get: (r) => r.s.oneYear }, below: { kind: "num", get: (r) => r.x?.below52 },
@@ -344,7 +345,7 @@ export function EachShareRisk({ r, split, shares, gold, basis = "equal" }: { r: 
       right={<span className="eqr-oc"><button type="button" className="eqd-link" onClick={() => setOpen(new Set(groups.map((g) => g.k)))} disabled={allOpen}>Open all</button> <button type="button" className="eqd-link" onClick={() => setOpen(new Set())} disabled={!open.size}>Close all</button></span>}>
       <FrozenTable label="each share's risk" className="eqr-each-w"><table className={"sp-tb eqr-each kit-grid" + (gold ? " g11" : " g10")}>
         <colgroup>{Array.from({ length: nCols }, (_, i) => <col key={i} className={"c" + (i + 1)} />)}</colgroup>
-        <thead><tr className="eqr-thg"><th aria-hidden="true" /><th colSpan={2} scope="colgroup" className="eqr-gs">Against its size index · past year</th><th colSpan={2} scope="colgroup" className="eqr-gs">Over 3 years</th><th colSpan={3} scope="colgroup" className="eqr-gs">Price</th><th className="eqr-gs" aria-hidden="true" />{gold && <th className="eqr-gs" aria-hidden="true" />}<th className="eqr-gs" aria-hidden="true" /></tr>
+        <thead><tr className="eqr-thg"><th aria-hidden="true" /><th colSpan={2} scope="colgroup" className="eqr-gs">Against its size index · Past year</th><th colSpan={2} scope="colgroup" className="eqr-gs">Over 3 years</th><th colSpan={3} scope="colgroup" className="eqr-gs">Price</th><th className="eqr-gs" aria-hidden="true" />{gold && <th className="eqr-gs" aria-hidden="true" />}<th className="eqr-gs" aria-hidden="true" /></tr>
           <tr>{head("share", "Share", false, false)}{head("beta", "Moves with its index", false, true)}{head("expl", "Explained by its index", true, false)}{head("swing", "Swing a year", true, true)}{head("fall", "Worst fall", true, false)}
             {head("yr", "1 year", true, true)}{head("below", "Below 1-yr high", true, false)}{head("m1", "1 month", true, false)}{head("risk", "Share of risk", true, true)}
             {gold && head("prism", "Prism Risk", true, true, <small className="eqr-safer">higher = safer</small>)}{head("so", "What stands out", false, true)}</tr></thead>

@@ -234,11 +234,11 @@ describe("D3: company tables scroll like the advanced screener's", () => {
     expect(css).toMatch(/\.dsc-page \.dsc-hbar \{ position: sticky; bottom: 0;/);
     expect(css).toMatch(/\.dsc-page \.dsc-hbar\.is-on \{ opacity: 1; pointer-events: auto; \}/);
   });
-  it("a theme page: a Stage column after Sector · industry under 'Where it is placed' (colspan 2); Long term holds only the trend; Stage sorts in the stages' order and shows with 'Theme · stage'", async () => {
+  it("a theme page: a Stage column after Sector · Industry under 'Where it is placed' (colspan 2); Long term holds only the trend; Stage sorts in the stages' order and shows with 'Theme · Stage'", async () => {
     await show("/discover/themes/defence-and-aerospace");
     await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-dsc-row") });
     const names = [...document.querySelectorAll(".dsc-tb thead tr.dsc-cols th")].map((t) => t.querySelector(".dsc-sb")!.textContent);
-    expect(names.slice(0, 4)).toEqual(["Company", "Sector · industry", "Stage", "Last 90 days"]);
+    expect(names.slice(0, 4)).toEqual(["Company", "Sector · Industry", "Stage", "Last 90 days"]);
     expect([...document.querySelectorAll(".dsc-tb thead tr.dsc-grp th")].map((t) => `${t.textContent}:${(t as HTMLTableCellElement).colSpan}`).slice(0, 2)).toEqual([":1", "Where it is placed:2"]);
     const stage = document.querySelectorAll(".dsc-tb thead tr.dsc-cols th")[2];
     expect(stage.classList.contains("w-st")).toBe(true);
@@ -269,11 +269,11 @@ describe("D3: company tables scroll like the advanced screener's", () => {
     expect(tags("SOLARX")).toEqual(["Watchlist"]);
     for (const t of document.querySelectorAll(".dsc-tb td.co .dsc-tag")) expect(t.parentElement!.matches(".dsc-tkl") && !!t.parentElement!.querySelector("small")).toBe(true);   // on the ticker's line
   });
-  it("All companies keeps its Theme · stage column and no Stage column; the group row still spans its columns", async () => {
+  it("All companies keeps its Theme · Stage column and no Stage column; the group row still spans its columns", async () => {
     await show("/discover/companies");
     await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-dsc-row") });
     const names = [...document.querySelectorAll(".dsc-tb thead tr.dsc-cols th .dsc-sb")].map((b) => b.textContent);
-    expect(names).toContain("Theme · stage");
+    expect(names).toContain("Theme · Stage");
     expect(names).not.toContain("Stage");
     expect(groupSpans(["co", "cls", "stg", "ev"])).toEqual([{ g: "co", n: 1 }, { g: "where", n: 2 }, { g: "filed", n: 1 }]);
   });

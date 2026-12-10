@@ -74,8 +74,8 @@ describe("Your investments today: rows and readings (task #135)", () => {
     expect(healthText({ score: null, label: null, locked: true }).text).toBe("Mutual Fund Score: Gold");
     expect(healthText({ score: null, label: null, locked: false, why: "Too new" })).toMatchObject({ text: "Not scored yet", title: "Too new" });
     expect([navText(-0.12), navText(0.18), navText(0), navText(null), navText(-0.134)]).toEqual(["−0.12% vs NAV", "+0.18% vs NAV", "0.00% vs NAV", "—", "−0.13% vs NAV"]);   // task #223: the pack writes "−0.13% vs NAV"
-    expect(investLine(18, ["investment", "investments"], "Friday", "13 Nov", true)).toBe("18 investments · biggest moves on Friday first · prices and NAVs of 13 Nov");   // task #195
-    expect(investLine(1, ["stock", "stocks"], "Today", null, false)).toBe("1 stock · biggest moves today first");
+    expect(investLine(18, ["investment", "investments"], "Friday", "13 Nov", true)).toBe("18 investments · Biggest moves on Friday first · Prices and NAVs of 13 Nov");   // task #195
+    expect(investLine(1, ["stock", "stocks"], "Today", null, false)).toBe("1 stock · Biggest moves today first");
   });
   it("sorts by the size of the last day's move, a fall as big as a rise, rows with no move last (task #195)", () => {
     expect(byMove([r({ name: "a", day: 0.5 }), r({ name: "b", day: -4.1 }), r({ name: "c", day: null }), r({ name: "d", day: 2.67 }), r({ name: "e", day: -0.69 })]).map((x) => x.name)).toEqual(["b", "d", "e", "a", "c"]);

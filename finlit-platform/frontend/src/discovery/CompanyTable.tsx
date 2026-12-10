@@ -26,6 +26,7 @@ import { EVENTS, LENSES, SIZES, STAGE_CLASS, codeOf, crore, filterRows, fmtDate,
   sectorPath, short, sortRows, themePath, tone, toneWord, type DRow, type TState } from "./model";
 import type { CompanySize } from "../lib/companySize";
 import { ExtMark } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
 const EVL: Record<string, [string, string]> = { order: ["order", "orders"], capacity: ["capacity", "capacity"], partnership: ["partnership", "partnerships"], mna: ["M&A", "M&A"],
   fundraise: ["fund raise", "fund raises"], rating: ["rating", "ratings"], management: ["management", "management"], legal: ["legal", "legal"] };
@@ -66,7 +67,7 @@ export function Locked() {
  *  divider where a group starts, down the header and the rows; under a group a column keeps a short name (`h`: "Short term" under "FinLit's reading"),
  *  and the Columns menu and the sort keep the full one (`l`). */
 type Col = { k: string; l: string; h?: string; g: string; i?: InfoKey; cls?: string };
-const COLS: Col[] = [{ k: "co", l: "Company", g: "co" }, { k: "cls", l: "Sector · industry", g: "where", i: "sector", cls: "w-cls" }, { k: "th", l: "Theme · stage", g: "where", i: "stage", cls: "w-th" },
+const COLS: Col[] = [{ k: "co", l: "Company", g: "co" }, { k: "cls", l: "Sector · Industry", g: "where", i: "sector", cls: "w-cls" }, { k: "th", l: "Theme · Stage", g: "where", i: "stage", cls: "w-th" },
   { k: "ev", l: "Filings, 90 days", h: "Last 90 days", g: "filed", i: "filings", cls: "w-ev" }, { k: "pr", l: "Prism", g: "read", i: "prism" }, { k: "st", l: "Short-term trend", h: "Short term", g: "read", i: "st", cls: "w-lt" },
   { k: "lt", l: "Long-term trend", h: "Long term", g: "read", i: "lt", cls: "w-lt" }, { k: "r3m", l: "3 months", g: "price", i: "r3m", cls: "r" }, { k: "r1y", l: "1 year", g: "price", i: "r1y", cls: "r" },
   { k: "hi", l: "Below 52-wk high", g: "price", i: "high", cls: "r" }, { k: "mc", l: "Market cap", g: "price", i: "mc", cls: "r" }, { k: "cn", l: "Industry: Rotation · Pulse", h: "Rotation · Pulse", g: "ind", i: "corner", cls: "w-cn" }];
@@ -87,7 +88,7 @@ export const groupStarts = (keys: string[]): Set<string> => { const s = new Set<
 const GOLD_VIEWS = new Set(["uptrend", "prism"]);
 /** Task #303: the Sort dropdown's words; a sort keeps its own default direction (names A–Z, figures high first). */
 const SORT_NAME: Record<string, string> = { pr: "FinLit Prism", ev: "Most filings, 90 days", st: "Short-term trend", lt: "Long-term trend", r3m: "3-month move", r1y: "1-year move",
-  hi: "Nearest its 52-week high", mc: "Largest company", cn: "Sector Rotation box", co: "Company A–Z", cls: "Sector · industry", th: "Theme · stage", stg: "Stage" };
+  hi: "Nearest its 52-week high", mc: "Largest company", cn: "Sector Rotation box", co: "Company A–Z", cls: "Sector · Industry", th: "Theme · Stage", stg: "Stage" };
 const ASC = new Set(["co", "th", "cls", "stg"]);
 
 /** The table of one page. `base` is the page's own list (a theme, an event, a sector, an industry or every company). */
@@ -323,11 +324,11 @@ function Panel({ r }: { r: DRow }) {
       <section className="dsc-bx dsc-why"><h4>Why it is in {thLabel}</h4>
         {q.isPending ? <p className="dsc-src" role="status">Loading what the company says…</p>
           : q.isError ? <p className="dsc-src">The presentation’s passages could not be loaded just now. Please try again in a moment.</p>
-          : lead ? (lead.kind === "sentence" ? <blockquote>“{lead.t}”{lead.page ? <small> · page {lead.page}</small> : null}</blockquote>
+          : lead ? (lead.kind === "sentence" ? <blockquote>“{lead.t}”{lead.page ? <small> · Page {lead.page}</small> : null}</blockquote>
             : <div className="dsc-slide"><em>Slide text</em><p>{lead.t}</p>{lead.page ? <small>page {lead.page}</small> : null}</div>)
           : <p className="dsc-src">No passage FinLit kept names {thLabel} directly, so none is quoted. It was placed by the words below.</p>}
         {rest.length > 0 && <details className="dsc-pmore"><summary><span>{lead ? (rest.length === 1 ? "1 more passage" : `${rest.length} more passages`) : (rest.length === 1 ? "The 1 passage FinLit kept" : `The ${rest.length} passages FinLit kept`)} from this presentation</span><i aria-hidden="true">▾</i></summary>
-          <ol>{rest.map((p, i) => <li key={i}><em className={p.names ? "qy" : "qn"}>{p.names ? "Names " + thLabel : "Does not name the theme"}{p.kind === "slide" ? " · slide text" : ""}{p.page ? ` · page ${p.page}` : ""}</em><p>{p.t}</p></li>)}</ol></details>}
+          <ol>{rest.map((p, i) => <li key={i}><em className={p.names ? "qy" : "qn"}>{p.names ? "Names " + thLabel : "Does not name the theme"}{p.kind === "slide" ? " · Slide text" : ""}{p.page ? ` · Page ${p.page}` : ""}</em><p>{p.t}</p></li>)}</ol></details>}
         <p className="dsc-wl">Words that placed it</p>
         <div className="dsc-words">{words.length ? words.map((w) => <span key={w} className="dsc-chip">{w}</span>) : <span className="dsc-na">−</span>}</div>
         <div className="dsc-tiles two">
@@ -335,7 +336,7 @@ function Panel({ r }: { r: DRow }) {
           <Tile l={<>Tone of the presentation <I k="tone" /></>} v={toneWord(r.tone) ?? "Not read"} sub={r.tone != null ? `${r.tone > 0 ? "+" : r.tone < 0 ? "−" : ""}${Math.abs(r.tone).toFixed(2)} on −1 to +1` : undefined} />
         </div>
         <div className="dsc-end"><p className="dsc-src">Investor presentation of {fmtDate(doc?.date ?? r.dd) || "an unknown date"} · {doc?.pages ?? r.pg ?? "?"} pages read
-          {r.sec.length ? ` · also mentions ${r.sec.map((t) => c.d.board?.themes.find((x) => x.name === t)?.label ?? t).join(", ")}` : ""}
+          {r.sec.length ? ` · Also mentions ${r.sec.map((t) => c.d.board?.themes.find((x) => x.name === t)?.label ?? t).join(", ")}` : ""}
           {/* task #260 (live check): a passage without a page says why, never a silent blank */}
           {doc && !doc.pagesKept && ps.length ? " · Page numbers show once FinLit reads this presentation again and keeps its pages." : ""}</p>
           {doc?.link ? <a className="dsc-btn sm" href={doc.link} target="_blank" rel="noopener noreferrer">Read the presentation<ExtMark /></a> : null}</div>
@@ -358,7 +359,7 @@ function Panel({ r }: { r: DRow }) {
       </section>
       <section className="dsc-bx dsc-ind"><h4>Its industry today</h4>
         <dl className="dsc-dl">
-          <dt>Industry</dt><dd>{r.ind ? <Link to={industryPath(r.ind)}><b>{r.ind}</b></Link> : <b>Not classified</b>}{r.sct ? <small>in {r.sct} · {r.mac}</small> : null}</dd>
+          <dt>Industry</dt><dd>{r.ind ? <Link to={industryPath(r.ind)}><b>{r.ind}</b></Link> : <b>Not classified</b>}{r.sct ? <small>in {r.sct} · {capFirst(r.mac)}</small> : null}</dd>
           <dt>Sector Rotation <I k="corner" /></dt><dd><RotChip cc={r.cc} cn={r.cn} /><RankLine r={r} /></dd>
           <dt>Sector Pulse <I k="pulse" /></dt><dd><PulseChip name={r.pulse} />{r.grpName && r.ind && r.grpName.replace(/,/g, "") !== r.ind.replace(/,/g, "") ? <small>read as part of {r.grpName}</small> : null}</dd>
         </dl>
@@ -371,7 +372,7 @@ function Panel({ r }: { r: DRow }) {
         <div className="dsc-filg"><div>
           <p className="dsc-p0"><Evs r={r} max={8} words none="No order, capacity, deal, fund-raise, rating, management or legal filing." /></p>
           <p className="dsc-src">{r.fc} {r.fc === 1 ? "filing" : "filings"} in all.</p></div>
-          {lf ? <div className="dsc-lf"><span className="dsc-wl">Latest filing</span><b>{lf.t}</b><span className="dsc-src">{fmtDate(lf.d)} · {lf.el}</span>
+          {lf ? <div className="dsc-lf"><span className="dsc-wl">Latest filing</span><b>{lf.t}</b><span className="dsc-src">{fmtDate(lf.d)} · {capFirst(lf.el)}</span>
             {lf.l ? <a className="dsc-btn sm" href={lf.l} target="_blank" rel="noopener noreferrer">Open the filing<ExtMark /></a> : null}</div> : null}</div>
       </section>
       {b && <section className="dsc-bx dsc-brief"><h4>From the company brief <I k="brief" /></h4>

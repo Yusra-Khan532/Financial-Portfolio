@@ -9,7 +9,8 @@ const css = readFileSync(join(__dirname, "mf341.css"), "utf8").replace(/\/\*[\s\
 
 describe("Mutual funds scheme table (task #341 PR D)", () => {
   it("the table box is the tall one, so the header sticks; a phone keeps one page scroll", () => {
-    expect(tsx).toMatch(/<HScroll label="schemes table" controls=\{false\} tall>/);
+    // task #624 (MF-10): the header now follows the page (pinned under the top bar) instead of a tall inner box; one page scroll at every width
+    expect(tsx).toMatch(/<HScroll label="schemes table" className="mf-tw" pinBelow="header\.top, \.ma-hub" pinCells>/);
     expect(css).toMatch(/@media \(max-width: 760px\) \{ \.mf-list \.tw\.tw-tall \{ max-height: none; \} \}/);
     expect(css).toMatch(/\.mf-list \.tw-tall thead th:first-child \{ z-index: 5; \}/);
   });

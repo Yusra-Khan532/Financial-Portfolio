@@ -210,7 +210,7 @@ describe("J6: Rotation's map, drawn at its width", () => {
     expect(document.querySelector(".rp-mapwrap")!.className).toContain("spx-rmapw");
     const a = svg.querySelector("a.spx-md")!;
     fireEvent.focus(a);
-    expect(screen.getByRole("tooltip").textContent).toMatch(/· rank \d+ of \d+.*against the average over 6 months.*over the last month/);
+    expect(screen.getByRole("tooltip").textContent).toMatch(/· Rank \d+ of \d+.*against the average over 6 months.*over the last month/);
     fireEvent.click(screen.getByRole("button", { name: "Show 8-week paths" }));
     expect(svg.querySelectorAll("path.spx-rpath").length).toBeGreaterThan(0);
   });
@@ -230,7 +230,7 @@ describe("4.3d: Rotation's rank moves, from where to where", () => {
     expect(row.getAttribute("aria-label")).toMatch(new RegExp(`: rank ${r0.then} to ${r0.now}, up ${r0.mv}$`));
     expect(row.querySelector(".spx-rmv-v")!.textContent).toBe(`▲${r0.mv}${r0.then} → ${r0.now}`);
     expect((row.querySelector(".spx-rmv-t i.to") as HTMLElement).style.left).toBe(r0.pos[1].toFixed(2) + "%");
-    expect(document.querySelector(".spx-rmv-key")!.textContent).toMatch(/^ 4 weeks ago.*now \(.*\) · rank 1 is the strongest, on the right$/);
+    expect(document.querySelector(".spx-rmv-key")!.textContent).toMatch(/^ 4 weeks ago.*now \(.*\) · Rank 1 is the strongest, on the right$/);
     expect(document.querySelector(".rp-moves.spx-rmv-host > .rp-mvcards")).toBeTruthy();   // the note card, full width below
     fireEvent.focus(row);
     expect(screen.getByRole("tooltip").textContent).toMatch(new RegExp(`Rank ${r0.then} → ${r0.now} of ${up.of}.*page →$`));

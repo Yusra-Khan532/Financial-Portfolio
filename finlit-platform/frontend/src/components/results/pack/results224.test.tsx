@@ -66,7 +66,7 @@ describe("A2 and A3", () => {
   });
   it("A3: three view cards under Choose a view, each in its colour with its description; the current one is the page; they stay links", () => {
     render(<MemoryRouter><ResultsHead title="Latest results" desc="" links={[]} view="industries" /></MemoryRouter>);
-    expect(screen.getByText("Choose a view").textContent).toBe("Choose a view · 3 views · tap one");
+    expect(screen.getByText("Choose a view").textContent).toBe("Choose a view · 3 views · Tap one");
     const cards = screen.getAllByRole("link").filter((a) => a.classList.contains("sp-vbtn"));
     expect(cards.map((a) => [a.querySelector("b")!.textContent, a.querySelector("small")!.textContent, a.getAttribute("href"), (a as HTMLElement).style.getPropertyValue("--va")])).toEqual([
       ["Calendar", "Who declares when, day by day", "/results?view=calendar", "#0e6471"],

@@ -34,6 +34,7 @@ import "../styles/ipo-all.css";
 import "../styles/ipo-all-compact.css";
 import "../styles/ipo-calendar.css";
 import "../styles/ipo-views.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 // the deals view is its own script, fetched the first time the view is opened (the IPO views do not wait for it)
 const DealsView = lazy(() => import("./Deals").then((m) => ({ default: m.DealsView })));
@@ -89,9 +90,9 @@ function Card({ r, onOpen, onGmp, from }: { r: Ipo; onOpen: () => void; onGmp: (
     { k: "Times subscribed", v: sub != null ? nf(sub, 2) + "x" : null },
   ];
   if (r.status === "listed") cells.push({ k: "Listed vs issue price", v: mv ? (mv.pct >= 0 ? "▲ +" : "▼ " + MINUS) + nf(Math.abs(mv.pct), 1) + "%" : null, cls: mv ? (mv.pct >= 0 ? "up" : "down") : undefined });
-  else cells.push({ k: "Latest GMP (unofficial)", v: gmp ? `₹${nf(gmp.rupees, gmp.rupees % 1 ? (Math.abs(gmp.rupees) < 10 ? 2 : 1) : 0)} · ${signedPct(gmp.pct)}` : null,
+  else cells.push({ k: "Latest GMP (unofficial)", v: gmp ? `₹${nf(gmp.rupees, gmp.rupees % 1 ? (Math.abs(gmp.rupees) < 10 ? 2 : 1) : 0)} · ${capFirst(signedPct(gmp.pct))}` : null,
     extra: gmp ? <button type="button" className="p4-gl" onClick={() => onGmp(r)}>How close GMP came ↓</button> : null });
-  const meta = [r.sector, r.kind === "sme" ? "SME" : "Mainboard", r.details?.exchange?.join(" / "), r.symbol].filter(Boolean).join(" · ");
+  const meta = [r.sector, r.kind === "sme" ? "SME" : "Mainboard", r.details?.exchange?.join(" / "), r.symbol].filter(Boolean).map(afterDot).join(" · ");
   const name = titleCase(r.name);
   return (
     <article className="card ui-card ui-card--sm ipo-c p4-ic" style={{ "--tc": st.colour } as React.CSSProperties}>
@@ -117,7 +118,7 @@ function ListedTable({ rows, onOpen, from }: { rows: Ipo[]; onOpen: (r: Ipo) => 
         const mv = listingMove(r), g = r.details?.gmp, ip = issuePriceOf(r), sub = r.details?.subscription?.overall, name = shortName(r.name);
         return (
           <tr key={r.id}>
-            <th scope="row" className="fp-l">{r.recordId ? <Link to={`/ipo/${r.recordId}`} state={from}>{name}</Link> : name}<small>{[r.kind === "sme" ? "SME" : "Mainboard", r.sector].filter(Boolean).join(" · ")}</small></th>
+            <th scope="row" className="fp-l">{r.recordId ? <Link to={`/ipo/${r.recordId}`} state={from}>{name}</Link> : name}<small>{[r.kind === "sme" ? "SME" : "Mainboard", r.sector].filter(Boolean).map(afterDot).join(" · ")}</small></th>
             <td>{r.status === "listed" ? full(r.listingDate) : STATUS[r.status].label}</td>
             <td className="r">{ip != null ? money(ip) : MINUS}</td>
             <td className="r">{r.issueSizeCr != null ? `₹${nf(r.issueSizeCr, r.issueSizeCr >= 100 ? 0 : 2)} Cr` : MINUS}</td>
@@ -250,7 +251,7 @@ export function IpoPage() {
     const list = sec(s);
     return list.length ? (
       <section className="ipo-sec p4-sec" aria-label={title}>
-        <h2 className="ipo-sec-h"><i style={{ background: STATUS[s].colour }} />{title} <span>({list.length})</span>{hint ? <> <small>· {hint}</small></> : null}</h2>
+        <h2 className="ipo-sec-h"><i style={{ background: STATUS[s].colour }} />{title} <span>({list.length})</span>{hint ? <> <small>· {capFirst(hint)}</small></> : null}</h2>
         <div className="ipo-list p4-il">{list.map((r) => <Card key={r.id} r={r} onOpen={() => setOpen(r)} onGmp={goGmp} from={from} />)}</div>
       </section>) : null;
   };

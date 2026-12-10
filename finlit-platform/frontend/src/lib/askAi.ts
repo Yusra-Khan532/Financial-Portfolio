@@ -18,7 +18,8 @@ export type AskEvent =
   | { type: "relation"; tags: AskRelationTag[] }
   | { type: "text"; text: string }
   | { type: "replace"; text: string }
-  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string; /** who wrote it (Console > FinLit AI > engine) */ engine?: string }
+  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
+      /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string }
   | { type: "error"; code: string; text: string };
 
 /** A FinLit page an answer read (task #218): shown under the answer as "Read on FinLit" links. */
@@ -135,9 +136,22 @@ export function parseSse(buffer: string): { events: AskEvent[]; rest: string } {
 
 /** Task #349: each earlier turn sent with a follow-up is cut to this many characters (the server takes up to 4,000 and cuts the rest), so a long
  *  answer never makes the next question fail. */
-export const TURN_CHARS = 3500;
-/** Task #349: a written answer gets this long in all; then it is stopped and the member is told, never left on "Reading…". */
+export const TURN_CHARS = 6000;   // task #613: a Detailed answer runs longer; follow-ups still see its figures
+/** Task #349: a written answer gets this long to start writing; then it is stopped and the member is told, never left on "Reading…". */
 export const ASK_TIMEOUT_MS = 120_000;
+/** Task #613 (the owner, 7 Dec 2026: answers complete, never cut): once the answer is being written, it may run to this long in all. */
+export const WRITING_TIMEOUT_MS = 240_000;
+/** Task #613: the answer level the member picks in the panel (Auto lets the question decide) and that "Go deeper" asks for. */
+export type AnswerDepth = "auto" | "brief" | "standard" | "deep";
+export const DEPTHS: { id: AnswerDepth; label: string; hint: string }[] = [
+  { id: "auto", label: "Auto", hint: "FinLit AI matches the length to the question" },
+  { id: "brief", label: "Brief", hint: "The short answer, in a few lines" },
+  { id: "deep", label: "Detailed", hint: "A full analysis: key takeaways, every part covered, tables" },
+];
+/** Task #614: the address of the FinLit page the question was asked from (location.pathname), so FinLit AI reads "these results" from it.
+ *  Only a plain site path of at most 200 characters is sent. Pure: tested. */
+export const pageOf = (p?: string): string | undefined => (p && p.length <= 200 && /^\/[A-Za-z0-9/_&.%-]*$/.test(p) ? p : undefined);
+export const isDepth = (v: unknown): v is AnswerDepth => v === "auto" || v === "brief" || v === "standard" || v === "deep";
 /** The codes of the error events the browser makes itself (task #349): the stream ended with no "done" or "error", or the answer took too long. */
 export const INTERRUPTED = "interrupted", TIMED_OUT = "timeout";
 
@@ -155,17 +169,25 @@ export const safeFigures = (x: unknown): string | undefined => {
  *  reason when `signal` stops it (the Stop button). Task #349: the answer always ends with "done" or "error": a stream that ends without either is
  *  reported as an error event with code INTERRUPTED, and an answer still running after `timeoutMs` is stopped and reported with code TIMED_OUT. */
 export async function askAi(question: string, history: AskTurn[], symbol: string | null, on: (e: AskEvent) => void, signal?: AbortSignal,
-  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean } = {}): Promise<void> {
+  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean; depth?: AnswerDepth; writingMs?: number; page?: string } = {}): Promise<void> {
   const ctl = new AbortController();
   const stop = () => ctl.abort(signal?.reason);
   if (signal?.aborted) stop(); else signal?.addEventListener("abort", stop, { once: true });
   let late = false;
-  const timer = setTimeout(() => { late = true; ctl.abort(); }, timeoutMs);
-  let ended = false;
-  const seen = (e: AskEvent) => { if (e.type === "done" || e.type === "error") ended = true; on(e); };
+  const started = Date.now(), writingMs = opts.writingMs ?? WRITING_TIMEOUT_MS;
+  const expire = () => { late = true; ctl.abort(); };
+  let timer = setTimeout(expire, timeoutMs);
+  let writing = false, ended = false;
+  const seen = (e: AskEvent) => {
+    if (e.type === "done" || e.type === "error") ended = true;
+    // task #613: the first words are here: a long answer may finish, up to writingMs in all
+    if (e.type === "text" && e.text && !writing && writingMs > timeoutMs) { writing = true; clearTimeout(timer); timer = setTimeout(expire, Math.max(0, writingMs - (Date.now() - started))); }
+    on(e);
+  };
   try {
-    // task #349 PR 3: `fresh` asks for the full answer, without "since you last asked"
-    await send({ question, history: history.slice(-6).map(trimTurn), ...(symbol ? { symbol } : {}), ...(opts.fresh ? { fresh: true } : {}) }, seen, ctl.signal);
+    // task #349 PR 3: `fresh` asks for the full answer, without "since you last asked"; task #613: `depth`, the answer level the member chose
+    await send({ question, history: history.slice(-6).map(trimTurn), ...(symbol ? { symbol } : {}), ...(opts.fresh ? { fresh: true } : {}),
+      ...(opts.depth && opts.depth !== "auto" ? { depth: opts.depth } : {}), ...(pageOf(opts.page) ? { page: pageOf(opts.page) } : {}) }, seen, ctl.signal);
   } catch (err) {
     if (!late || signal?.aborted) throw err;              // a refusal, a network failure, or the member's Stop
   } finally {

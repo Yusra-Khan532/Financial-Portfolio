@@ -40,7 +40,7 @@ describe("the sheet stays on the company report", () => {
   });
 });
 
-describe("R7 · one primary button style on dark: gold", () => {
+describe("R7 · One primary button style on dark: gold", () => {
   it("the report's primary button colour is gold in dark (16 Open filings, 17 Join the discussion took the mint --btn-bg)", () => {
     const b = rules.find((r) => r.sel === ':root[data-theme="dark"] .co-report' && r.body.includes("--btn-bg"))?.body ?? "";
     expect(b).toMatch(/--btn-bg:\s*var\(--gold\)/);
@@ -48,7 +48,7 @@ describe("R7 · one primary button style on dark: gold", () => {
   });
 });
 
-describe("R8 · plan labels only where something is locked; one upsell per section, as a one-line link", () => {
+describe("R8 · Plan labels only where something is locked; one upsell per section, as a one-line link", () => {
   const chip = (open: boolean) => render(<OpenAccess.Provider value={open}><LockTier tier="gold" /></OpenAccess.Provider>).container;
   it("the free example company (everything open) shows no plan label; a visitor elsewhere sees it", () => {
     expect(chip(true).querySelector(".tier")).toBeNull();
@@ -69,7 +69,7 @@ describe("R8 · plan labels only where something is locked; one upsell per secti
   });
 });
 
-describe("R9 · one Consolidated/Standalone and Quarterly/Yearly setting that 05 and 06 both follow", () => {
+describe("R9 · One Consolidated/Standalone and Quarterly/Yearly setting that 05 and 06 both follow", () => {
   it("a change from one section is the other's: one store, per company for the accounts", () => {
     const a = renderHook(() => ({ p: useReportPeriod(), b: useReportBasis("ABB") }));
     const b = renderHook(() => ({ p: useReportPeriod(), b: useReportBasis("abb"), other: useReportBasis("TCS") }));
@@ -89,7 +89,7 @@ describe("R9 · one Consolidated/Standalone and Quarterly/Yearly setting that 05
   });
 });
 
-describe("R10 / B5 · plain tabs", () => {
+describe("R10 / B5 · Plain tabs", () => {
   it("no 5px left bar, no '⇆ N views · See N more', no numbers; the chosen tab has its fill and a 2px gold underline", () => {
     expect(rule(".co-report :is(.ctabs, .ctabs.ct-highlighted, .own-yr2)")).toMatch(/border-left-width:\s*1\.5px/);
     expect(rule(".co-report .ctabs :is(.ctabs-ic, .ctabs-hint, .ct-more, .ct-n)")).toMatch(/display:\s*none/);
@@ -100,7 +100,7 @@ describe("R10 / B5 · plain tabs", () => {
   });
 });
 
-describe("R16 · neutral card, a status pill and a 3px coloured left edge", () => {
+describe("R16 · Neutral card, a status pill and a 3px coloured left edge", () => {
   it("Prism component cards, Six checks rows and 10's flag rows: no colour fill, a 3px edge in the status colour", () => {
     for (const [k, v] of [[".pcx-card:not(.band-na)", "--pc"], [".ec-checks > li > details", "--ic"], [".ec .ins.ec-c", "--ic"]]) {
       const b = rule(`.co-report ${k}`);
@@ -111,7 +111,7 @@ describe("R16 · neutral card, a status pill and a 3px coloured left edge", () =
   });
 });
 
-describe("R17 / B4 · gold for one key card per section", () => {
+describe("R17 / B4 · Gold for one key card per section", () => {
   it("only cards marked acc-key keep the gold top line; one key card per section", () => {
     expect(rule(".co-report .card.acc:not(.acc-key)")).toMatch(/border-top:\s*1px solid var\(--ui-ds-card-edge\)/);
     const all = ["stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/Sections4.tsx", "stock/KeyFindings.tsx", "stock/Leadership.tsx", "stock/NewsSection.tsx"].map(src).join("\n");
@@ -121,7 +121,7 @@ describe("R17 / B4 · gold for one key card per section", () => {
   });
 });
 
-describe("R18 · meaning on hover or tap of the ratio name", () => {
+describe("R18 · Meaning on hover or tap of the ratio name", () => {
   const g = { label: "Return on equity", what: "Profit for each ₹100 of shareholders' money." } as never;
   it("the name is a button that opens the same explanation on hover and on keyboard focus", () => {
     render(<InfoProvider><p>The <InfoTerm g={g}>ROE</InfoTerm> moved.</p></InfoProvider>);
@@ -158,7 +158,7 @@ describe("R18 · meaning on hover or tap of the ratio name", () => {
   });
 });
 
-describe("B1, B2, B3, B6, B7 · edges, dividers and corners", () => {
+describe("B1, B2, B3, B6, B7 · Edges, dividers and corners", () => {
   it("B1/B2 light: boxes on the page take #CEC1A4 (the near-black --frame too); tiles inside keep --border", () => {
     expect(rule(':root[data-theme="light"] .co-report')).toMatch(/--frame:\s*var\(--ui-ds-box\)/);
     const b1 = rules.find((r) => r.sel.startsWith(':root:root[data-theme="light"] .co-report :is(.card'))!;

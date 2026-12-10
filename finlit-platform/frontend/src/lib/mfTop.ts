@@ -5,6 +5,7 @@ import type { KeyCard } from "./equityTop";
 import { typeOf, type Holding, type MfSpread } from "./mfPortfolio";
 import { mixName, shortFund, type MfRisk } from "./mfPack";
 import { dateFormat } from "./format";
+import { afterDot, capFirst } from "./dots";
 
 
 export type MfTab = "funds" | "mix" | "risk";
@@ -35,7 +36,7 @@ const leftWords = (left: number) => (left ? `${left === 1 ? "1 fund" : `${left} 
 export function listBox(hs: Holding[], sp: MfSpread | undefined) {
   const kinds = new Map<string, number>(); hs.forEach((h) => kinds.set(fundKind(h), (kinds.get(fundKind(h)) ?? 0) + 1));
   const grp = (k: string) => { const h = hs.find((x) => fundKind(x) === k); const t = typeOf(h?.category ?? null); return ["Equity", "Hybrid", "Debt"].indexOf(t) < 0 ? 3 : ["Equity", "Hybrid", "Debt"].indexOf(t); };
-  const parts = [...kinds].sort((a, b) => b[1] - a[1] || grp(a[0]) - grp(b[0]) || a[0].localeCompare(b[0])).map(([k, n]) => `${n} ${k}`).join(" · ");
+  const parts = [...kinds].sort((a, b) => b[1] - a[1] || grp(a[0]) - grp(b[0]) || a[0].localeCompare(b[0])).map(([k, n]) => `${n} ${k}`).map(afterDot).join(" · ");
   const stocks = sp?.readings.underneath.stocks;
   const c = countedFunds(hs), valued = c.hs.length > 0 && c.hs.every((h) => h.current != null && h.current > 0);
   const weights = valued ? "Each fund counts by the value of your units." : c.hs.some((h) => (h.units ?? 0) > 0) ? "Each fund with units counts the same: one has no NAV yet." : "Every fund counts the same until you add units.";
@@ -51,15 +52,15 @@ export function mfTiles(all: Holding[], sp: MfSpread | undefined, rk: MfRisk | u
   // task #389 (developer file 32, Two score averages and Words): "Average · 60 … each fund counted equally" (the plain mean; the Mutual Fund Score card weights
   // by value), "the closest pair shares 61%" (was "the most two share"), "Lower · moves 0.84×" (no β)
   return [
-    { id: "funds", k: "Your funds", v: avg == null ? "Not scored yet" : `Average · ${avg}`, tone: "good", link: "Open Your funds",
-      sub: avg == null ? "None of your funds has a Mutual Fund Score yet" : `${ORDER.filter((w) => words.get(w)).map((w) => `${words.get(w)} ${w}`).join(" · ")}${hs.length - scored.length ? ` · ${hs.length - scored.length} not scored` : ""}${left ? ` · ${left} with no units left out` : ""} · each fund counted equally`,
+    { id: "funds", k: "Your funds", v: avg == null ? "Not scored yet" : `Average · ${capFirst(avg)}`, tone: "good", link: "Open Your funds",
+      sub: avg == null ? "None of your funds has a Mutual Fund Score yet" : `${ORDER.filter((w) => words.get(w)).map((w) => `${words.get(w)} ${w}`).map(afterDot).join(" · ")}${hs.length - scored.length ? ` · ${capFirst(hs.length - scored.length)} not scored` : ""}${left ? ` · ${capFirst(left)} with no units left out` : ""} · Each fund counted equally`,
       help: "The plain average of your funds' Mutual Fund Scores, from 0 to 100 (each fund counted equally), and how many read Strong, Healthy, Average, Weak or Poor.", how: "Higher reads healthier. Each fund's own score and its four Score parts are in the Your funds view." },
     { id: "mix", k: "Mix & overlap", v: t && t.of ? `Moves like ${t.independent.toFixed(1)} of ${t.of}` : "–", tone: "info", link: "Open Mix & overlap",
       // task #389 (file 32, Mix 10, W16, fault 11): "the most two share is 61%" → "Equity-type funds move almost as one; the closest pair shares 61%"
       sub: t && t.of ? `Equity-type funds ${t.word === "Move as one" ? "move almost as one" : t.word === "Move partly together" ? "move partly together" : "move on their own"}${top ? `; the closest pair shares ${pct(top.pct)}` : ""}` : "Needs two or more equity-type funds with a year of NAVs",
       help: "How many truly separate funds your equity-type funds behave like, from their weekly NAV changes over the past year, and how much of their money the closest pair keeps in the same stocks.",
       how: "Moves like 1.3 of 4: the four rise and fall almost as one. Closer to the count of funds: they move more on their own." },
-    { id: "risk", k: "Risk analytics", v: own?.betaOwn != null ? `${word} · moves ${b2(own.betaOwn)}×` : "–", tone: "watch", link: "Open Risk analytics",
+    { id: "risk", k: "Risk analytics", v: own?.betaOwn != null ? `${word} · Moves ${b2(own.betaOwn)}×` : "–", tone: "watch", link: "Open Risk analytics",
       sub: own?.betaOwn != null ? `Each fund against its own benchmark; swings ${rk?.list.swing != null ? `${rk.list.swing.toFixed(1)}% a year vs ${rk.bench.swing?.toFixed(1)}%` : "–"}` : rk?.list.why ?? "Working out the risk figures",
       help: "How much the list moves with its markets, each fund against its own category's benchmark (past year of weekly NAVs), and how much it swings in a typical year against the Nifty 500 (3 years).",
       how: "Below 1× it has moved less than its markets, above 1× more. The swing sits beside the Nifty 500's." },

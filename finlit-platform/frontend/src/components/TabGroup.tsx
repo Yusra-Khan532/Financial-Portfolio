@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import "../styles/tabgroup.css";
 import { useSpxHeads, ViewsInHead } from "./sectors/pack/SecHead";
+import { capFirst } from "../lib/dots";
 
 /** `chip`: a small score or count after the label (task #220: 01 "Growth & Profitability 58.1", 02 "Every signal 27"); `note`: a short muted
  *  addition after it (01's "N of M" while a filter is on). */
@@ -123,7 +124,7 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
         <div className="ctabs-h">
           {/* task #542 item 47: a sentence-case text tag with a gold outline, no crown; it tells the reader which view to open first */}
           {variant === "key" && <span className="ct-crown" title="The key view of this section">Key view</span>}
-          <span className="ctabs-ic" aria-hidden="true">⇆</span>{title != null ? <b className="ct-title">{title}<small>{n} {noun} · {hint}</small></b> : <><b>{n} {noun}</b>{!more && <span className="ctabs-hint">{hint}</span>}</>}
+          <span className="ctabs-ic" aria-hidden="true">⇆</span>{title != null ? <b className="ct-title">{title}<small>{n} {noun} · {capFirst(hint)}</small></b> : <><b>{n} {noun}</b>{!more && <span className="ctabs-hint">{hint}</span>}</>}
           {more}
         </div>
         {list}

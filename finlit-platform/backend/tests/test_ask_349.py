@@ -48,7 +48,7 @@ async def test_A_the_room_is_for_thinking_tools_and_answer_and_the_length_is_set
     client = FakeClient([{"text": ["P/E is price over earnings."]}])
     await collect(client, FakeGateway({}), "What is P/E?")
     assert client.calls[0]["max_tokens"] == service.MAX_TOKENS == 6000
-    assert "Length: the whole answer at most about 200 words" in service.SYSTEM
+    assert "200 words" not in service.SYSTEM and "Cover the whole question" in service.SYSTEM     # the owner, 7 Dec 2026: no cap
     client = FakeClient([{"text": ["x"]}])
     await service.answer(client, "m", FakeGateway({}), service.build_messages([], "What is P/E?", None, "gold"), _quiet, max_tokens=8000)
     assert client.calls[0]["max_tokens"] == 8000                                   # Settings.ask_max_tokens reaches the request

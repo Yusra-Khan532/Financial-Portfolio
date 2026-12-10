@@ -83,8 +83,23 @@ export function QuickRow({ label, on, onClick, title, icon }: { label: ReactNode
   return <button type="button" className={"fgx-qr" + (on ? " is-on" : "")} aria-pressed={on} title={title} onClick={onClick}><i className="fgx-dot" aria-hidden="true" />{icon}<span>{label}</span></button>;
 }
 
-export function SearchBox({ value, onChange, placeholder, label }: { value: string; onChange: (v: string) => void; placeholder: string; label: string }) {
+/** Task #624 (MF-26): the box keeps what is typed in its own state and never takes a value from its owner while it has the focus. An owner that keeps the
+ *  text in the address (the screeners) updates it a moment later (`delay`), so a fast typist's letters are not overwritten by an older address: on the
+ *  Mutual Fund Score screener "hdfc" typed quickly used to leave "c". The pending update is sent at once on Enter and on leaving the box. */
+export function SearchBox({ value, onChange, placeholder, label, delay = 0 }: { value: string; onChange: (v: string) => void; placeholder: string; label: string; delay?: number }) {
+  const [draft, setDraft] = useState(value);
+  const focused = useRef(false), timer = useRef<ReturnType<typeof setTimeout> | null>(null), pending = useRef<string | null>(null);
+  const send = useRef(onChange); send.current = onChange;
+  const flush = () => { if (timer.current) clearTimeout(timer.current); timer.current = null; if (pending.current !== null) { const v = pending.current; pending.current = null; send.current(v); } };
+  useEffect(() => { if (!focused.current && pending.current === null) setDraft(value); }, [value]);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);   // leaving the page drops a pending update (it must not land in the next page's address)
+  const change = (v: string) => {
+    setDraft(v);
+    if (!delay) { send.current(v); return; }
+    pending.current = v; if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(flush, delay);
+  };
   return (
     <label className="fgx-find"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => e.key === "Enter" && e.preventDefault()} placeholder={placeholder} aria-label={label} /></label>);
+      <input type="search" value={draft} onChange={(e) => change(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); flush(); } }}
+        onFocus={() => { focused.current = true; }} onBlur={() => { focused.current = false; flush(); }} placeholder={placeholder} aria-label={label} /></label>);
 }

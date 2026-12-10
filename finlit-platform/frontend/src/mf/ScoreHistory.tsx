@@ -6,6 +6,7 @@ import { scoreText, wordPos } from "../lib/mfScore";
 import { dateIN } from "../lib/format";
 import "../styles/mfup.css";
 import { ChartZoom } from "../components/ChartZoom";
+import { afterDot, capFirst } from "../lib/dots";
 
 const W = 640, H = 240, L = 34, Rr = 12, T = 12, B = 26;
 const PCOL: Record<PillarKey, string> = { performance: "var(--k1)", risk: "var(--k2)", cost: "var(--k3)", quality: "var(--k7)" };
@@ -46,8 +47,8 @@ export function HistoryChart({ points }: { points: HistPoint[] }) {
       </svg>
       {h && (
         <div className="mfu-tip" role="status" style={{ left: `${Math.min(78, Math.max(2, (x(h.date) / W) * 100 - 8))}%` }}>
-          <b>{dateIN(h.date)}</b> Score {scoreText(h.final)} · {h.label}{h.status === "PROVISIONAL" ? " (provisional)" : ""}
-          <small>{PILLARS.map(([k, n]) => `${n} ${h.pillars[k] || "Not scored"}`).join(" · ")}{h.rank ? ` · place ${h.rank} of ${h.rankOf}` : ""}</small>
+          <b>{dateIN(h.date)}</b> Score {scoreText(h.final)} · {capFirst(h.label)}{h.status === "PROVISIONAL" ? " (provisional)" : ""}
+          <small>{PILLARS.map(([k, n]) => `${n} ${h.pillars[k] || "Not scored"}`).map(afterDot).join(" · ")}{h.rank ? ` · Place ${h.rank} of ${h.rankOf}` : ""}</small>
         </div>)}
     </div>
     </ChartZoom>
@@ -62,7 +63,7 @@ export function ScoreHistoryCard({ code = 0, kind = "mf", symbol = "" }: { code?
   const enough = d.points.filter((p) => p.final != null).length >= 2;
   return (
     <section className="card mf-card mfu" aria-label="Score over time">
-      <div className="card-h"><h3>Score over time</h3><span className="s">Stored weekly · describes the past</span></div>
+      <div className="card-h"><h3>Score over time</h3><span className="s">Stored weekly · Describes the past</span></div>
       {d.changes && <p className="mfu-change" data-testid="score-change"><b>What changed since last month.</b> {d.changes.text}</p>}
       {enough ? <HistoryChart points={d.points} /> : <p className="mfu-empty" role="status">{d.note || "Not enough history yet: the score is stored weekly."}</p>}
       {enough && !d.changes && <p className="faint mf-fine">A one-month comparison needs two stored rows at least three weeks apart.</p>}

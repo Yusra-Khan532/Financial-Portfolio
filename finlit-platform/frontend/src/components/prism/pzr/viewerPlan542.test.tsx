@@ -22,7 +22,7 @@ describe("Prism report header: the member's plan", () => {
   ])("plan %s (tier %s) reads %s", (planKey, plan, word) => {
     auth.current = { user: user(), plan, planKey };
     const { container } = render(<Viewer report={report} />);
-    expect(container.textContent).toBe(`Prepared for PJ · ${word} · Report FL-RELI-0611-7Q2K · for personal use`);
+    expect(container.textContent).toBe(`Prepared for PJ · ${word} · Report FL-RELI-0611-7Q2K · For personal use`);
   });
   it("an administrator still reads Administrator, and a visitor sees nothing", () => {
     auth.current = { user: user("admin"), plan: "gold", planKey: "platinum" };

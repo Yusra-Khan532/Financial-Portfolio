@@ -44,7 +44,7 @@ describe("outlook page, Build your own growth model", () => {
     expect(within(assume.querySelector(".ol-asg-revenue")! as HTMLElement).getAllByRole("textbox").length).toBe(6);
     expect(within(assume.querySelector(".ol-asg-profit")! as HTMLElement).getAllByRole("textbox").length).toBe(7);
     expect(assume.querySelectorAll(".ol-calc").length).toBe(2);                               // the combined yearly rate, marked as calculated
-    expect(assume.textContent).toContain("Calculated · not editable");
+    expect(assume.textContent).toContain("Calculated · Not editable");
   });
   it("folds the assumptions away and back without losing them", () => {
     open();

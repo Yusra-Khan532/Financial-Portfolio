@@ -10,6 +10,7 @@ import { useInfoPop } from "../components/Info";
 import type { AumWatch } from "../lib/mf";
 import { ChartZoom } from "../components/ChartZoom";
 import "./aumWatch.css";
+import { capFirst } from "../lib/dots";
 
 export type AumPoint = { month: string; crore: number; index: number | null; peerIndex: number | null };
 /** The brief's "All funds" row for this fund: its latest month-end AUM, the plain change in AUM over 1, 3 and 12 months, and the month an unusual run began. */
@@ -73,7 +74,7 @@ export function AumChart({ w }: { w: AumWatchFull }) {
           {h && <g><line className="mf-awr-cross" x1={x(hi as number)} x2={x(hi as number)} y1={T} y2={H - B} /><circle className="mf-awr-dot" cx={x(hi as number)} cy={y(h.index as number)} r={4} /></g>}
         </svg>
         {h && <div className="mf-awr-tip" role="presentation" style={{ left: `${(x(hi as number) / W) * 100}%` }}>
-          <b>{monthLabel(h.month)}</b><span>AUM {crore(h.crore)} · index {(h.index as number).toFixed(0)}</span><span>Similar funds {h.peerIndex == null ? "not known" : h.peerIndex.toFixed(0)}</span></div>}
+          <b>{monthLabel(h.month)}</b><span>AUM {crore(h.crore)} · Index {(h.index as number).toFixed(0)}</span><span>Similar funds {h.peerIndex == null ? "not known" : h.peerIndex.toFixed(0)}</span></div>}
       </div>
       </ChartZoom>
       <details className="mf-awr-tbl"><summary>See the figures</summary>
@@ -143,7 +144,7 @@ export function AumWatchView({ w }: { w: AumWatchFull }) {
         <p className="mf-awr-lead">{f.text}</p>
         <dl className="mf-awr-figs">
           <div><dt>How much</dt><dd>{f.changeCrore >= 0 ? "+" : "−"}{crore(f.changeCrore)}<small>{signed(f.changePct)} since {monthLabel(f.fromMonth)}</small></dd></div>
-          <div><dt>Since</dt><dd>{f.sinceLabel}<small>{f.months} {f.months === 1 ? "month" : "months"} · {f.status}</small></dd></div>
+          <div><dt>Since</dt><dd>{f.sinceLabel}<small>{f.months} {f.months === 1 ? "month" : "months"} · {capFirst(f.status)}</small></dd></div>
           <div><dt>Similar funds</dt><dd>{f.peerPct == null ? "–" : signed(f.peerPct)}<small>median of {f.peers} {f.group} funds</small></dd></div>
           <div><dt>Its usual month</dt><dd>±{f.band.toFixed(1)}%<small>against similar funds, from its own history</small></dd></div>
         </dl>

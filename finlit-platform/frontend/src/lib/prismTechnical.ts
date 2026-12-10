@@ -15,6 +15,7 @@
 import { MINUS } from "./format";
 // Named imports, so the bundle carries only these keys: the file's `how` table (each signal's reading rule) stays on the server.
 import { alignment, bandTips, bandWords, bands, forbidden, phrases, ratingAlias, ratings, verdictAlias, verdicts, words } from "./technicalWording.json";
+import { capFirst } from "./dots";
 const WORDING = { alignment, bandTips, bandWords, bands, forbidden, phrases, ratingAlias, ratings, verdictAlias, verdicts, words };
 
 /** What the technical view is, in plain words. Shown wherever it appears, next to the general Prism line. */
@@ -161,7 +162,7 @@ export function bandLegend(): string {
   const n = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "") + Math.abs(v);
   const { strongPositive: a, positive: b, neutral: c, negative: d } = BANDS;
   const w = WORDING.bandWords as Record<TrendTone, string>;
-  return `${w.strongpos}: ${n(a)} or more · ${w.pos}: ${n(b)} up to ${n(a)} · ${w.neutral}: above ${n(c)} up to ${n(b)} · ${w.neg}: above ${n(d)} up to ${n(c)} · ${w.strongneg}: ${n(d)} or less.`;
+  return `${w.strongpos}: ${n(a)} or more · ${capFirst(w.pos)}: ${n(b)} up to ${n(a)} · ${capFirst(w.neutral)}: above ${n(c)} up to ${n(b)} · ${capFirst(w.neg)}: above ${n(d)} up to ${n(c)} · ${capFirst(w.strongneg)}: ${n(d)} or less.`;
 }
 /** Widths (percent of the -100..+100 scale) of the five gauge bands, lowest first, from BANDS. */
 export const bandWidths = (): number[] => {

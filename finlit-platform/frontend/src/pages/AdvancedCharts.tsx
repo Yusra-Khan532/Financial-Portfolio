@@ -35,6 +35,7 @@ import { codeText } from "../lib/companyLabel";
 import { isOldSizeUniverse } from "../lib/advanced";
 import { SizeNote } from "../components/SizeNote";
 import { useMoreToTheRight } from "../components/sectors/pack/Steps";
+import { afterDot } from "../lib/dots";
 
 const PRIORITY_1 = ["1.2", "1.9", "1.13", "1.19", "1.17"];   // section 1 "Priority checks", in the doc's order
 const COLORS = ["var(--k1)", "var(--k2)", "var(--k3)", "var(--k4)", "var(--k5)", "var(--k7)"];
@@ -359,7 +360,7 @@ function CrossView({ cat, pair, xId, yId, st, set, scale, table, lim, plan, upgr
   const mx = cat.metrics[xId], my = cat.metrics[yId];
   const ux = unitOf(r?.x, mx), uy = unitOf(r?.y, my);
   const hiSet = new Set(r?.highlights.filter((h) => h.status === "included").map((h) => h.s) ?? []);
-  const cloud: ScPt[] = r ? r.points.filter((p) => !hiSet.has(p.s)).map((p) => ({ key: p.s, label: p.name || p.s, x: p.x, y: p.y, note: [p.sector, p.fy].filter(Boolean).join(" · ") || undefined })) : [];
+  const cloud: ScPt[] = r ? r.points.filter((p) => !hiSet.has(p.s)).map((p) => ({ key: p.s, label: p.name || p.s, x: p.x, y: p.y, note: [p.sector, p.fy].filter(Boolean).map(afterDot).join(" · ") || undefined })) : [];
   const series: ScSeries[] = r ? st.companies.map((s, i): ScSeries | null => { const h = r.highlights.find((x) => x.s === s); if (!h || h.x == null || h.y == null || (h.status !== "included" && h.status !== "outside")) return null;
     return { key: s, name: h.name || s, color: COLORS[i % COLORS.length], shape: SHAPES[i % SHAPES.length], hollow: h.status === "outside", pts: [{ key: s, label: h.name || s, x: h.x, y: h.y, note: h.status === "outside" ? "Outside the filters: not part of the statistics." : h.fy ?? undefined }] }; }).filter((x): x is ScSeries => !!x) : [];
   const fits = fitsOf(r?.stats ?? null, "all");

@@ -36,6 +36,8 @@ import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   
 import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
+import { capFirst } from "../lib/dots";
+import { scrollToUnderBars } from "../lib/keepPlace";   // task #624 (MF-16): a new page of the list opens at the table, not the page top
 
 /** Task #345 (23 Nov 2026, the team): on the list page "Fund industry trends" (it was a card under the categories) and "Import my funds" are the first two
  *  buttons, each with a gold edge and a crown; the Fund score screener card went too (the header's "Fund Screener" opens the same page). */
@@ -96,7 +98,8 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
         </ul></section>
         <section className="mf-note-group" aria-labelledby="mf-ng-2"><h3 className="mf-ng-h" id="mf-ng-2" data-step={2}>Understanding mutual fund scores</h3>
         <ul className="mf-note-cards">
-          <NoteCard title="Mutual Fund Score" short="The fund's score, 0 to 100, from its NAV history, costs and holdings. It describes the past; it is not a forecast.">
+          {/* task #624 (the Mutual funds QA audit, MF-13): the four letters under each score, spelled out */}
+          <NoteCard title="Mutual Fund Score" short={<>The fund's score, 0 to 100, from its NAV history, costs and holdings. It describes the past; it is not a forecast. Under it, <b>P</b> Performance · <b>R</b> Risk · <b>C</b> Cost · <b>Q</b> Quality, each coloured by its own band.</>}>
           <p><b>Mutual Fund Score</b> (Gold) rates each fund from 0 to 100, with its label. {MF_SCORE_COMPLIANCE} <Link to={MF_METHOD_URL}>What the score means</Link>.</p>
         </NoteCard>
           <NoteCard title="The 5-check checklist" short="Five plain checks against funds of the same category and plan. Hover or tap the figure to see each check.">
@@ -132,12 +135,16 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
 }
 
 /** Task #130 C-9: the dark bar under the table once a fund is ticked: the chosen names and "Compare N funds →" (2 to 4), which opens Fund compare. */
-export function CompareBar({ tray, onClear, onOpen }: { tray: number[]; onClear: () => void; onOpen: () => void }) {
+// Task #624 (the Mutual funds QA audit, MF-17): each chosen fund has its own remove button, and its chip names the plan ("… · Direct · Growth"); a fund
+// whose name was never kept (ticked before names were kept) reads "Fund 120334" with a link to its page rather than a bare code.
+export function CompareBar({ tray, onClear, onOpen, onRemove }: { tray: number[]; onClear: () => void; onOpen: () => void; onRemove?: (code: number) => void }) {
   if (!tray.length) return null;
   return (
     <div className="mf-cmpbar" role="region" aria-label="Funds chosen for comparison">
       <span className="mf-cmpbar-l">Compare</span>
-      <ul className="mf-cmpbar-n">{tray.map((c) => <li key={c}>{trayName(c) ?? `Scheme ${c}`}</li>)}</ul>
+      <ul className="mf-cmpbar-n">{tray.map((c) => { const n = trayName(c); return (
+        <li key={c}>{n ?? <Link to={`/funds/${c}`}>Fund {c}</Link>}
+          {onRemove && <button type="button" className="mf-cmpbar-x" aria-label={`Remove ${n ?? `fund ${c}`} from the comparison`} onClick={() => onRemove(c)}><span aria-hidden="true">×</span></button>}</li>); })}</ul>
       <span className="mf-cmpbar-sp" />
       {tray.length < 2 && <span className="mf-cmpbar-hint">Tick one more fund to compare.</span>}
       <button type="button" className="mf-cmpbar-clear" onClick={onClear}>Clear</button>
@@ -275,11 +282,11 @@ export function FundListPage() {
               : <>Your wishlist: <b>{wish.codes.length}</b> scheme{wish.codes.length === 1 ? "" : "s"} you keep (mutual funds and ETFs), newest first. Press the star on any scheme to add or remove it.</>)
               : ready ? (hot.data ? <>The <b>{hot.data.items.length}</b> schemes kept ready for instant opening, from every category.</> : "Loading…")
               : none ? "No category ticked."
-                : d ? <>Showing <b>{d.total.toLocaleString("en-IN")}</b> scheme{d.total === 1 ? "" : "s"}{q.tab === "all" ? (q.plan === "" && q.option === "All" ? " · every plan and option" : "") : " in the chosen categories"}{d.total === 0 ? " (none match)" : ""}</> : "Loading schemes…"}
+                : d ? <>Showing <b>{d.total.toLocaleString("en-IN")}</b> scheme{d.total === 1 ? "" : "s"}{q.tab === "all" ? (q.plan === "" && q.option === "All" ? " · Every plan and option" : "") : " in the chosen categories"}{d.total === 0 ? " (none match)" : ""}</> : "Loading schemes…"}
             {/* task #369: every scheme is listed on arrival; on "All funds" with no plan, option or status chosen the two parts add up to the total shown */}
             {!ready && !wishing && d && t && q.tab === "all" && !q.status && d.total === t.schemes &&
               <span className="faint"> ({t.active.toLocaleString("en-IN")} still publishing a NAV, {(t.schemes - t.active).toLocaleString("en-IN")} stopped)</span>}
-            {!ready && !wishing && t && q.tab === "all" && q.status === "active" && <span className="faint"> · {(t.schemes - t.active).toLocaleString("en-IN")} schemes that stopped publishing are left out by the Status filter</span>}
+            {!ready && !wishing && t && q.tab === "all" && q.status === "active" && <span className="faint"> · {capFirst((t.schemes - t.active).toLocaleString("en-IN"))} schemes that stopped publishing are left out by the Status filter</span>}
             {facts?.dataDate && <span className="faint"> · NAVs up to {dateIN(facts.dataDate)}</span>}
           </p>
         </div>
@@ -296,7 +303,7 @@ export function FundListPage() {
               <div className="mf-tbar"><ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
               {wishSorted.length < wish.codes.length && <p className="faint mf-fine mf-pad">{wish.codes.length - wishSorted.length} kept scheme{wish.codes.length - wishSorted.length === 1 ? " is" : "s are"} no longer in AMFI's list and cannot be shown.</p>}
               <FundTable rows={wishSorted} cols={cols} q={q} onSort={onSort} picked={tray} onPick={pick} peers={wishRows.data?.peers} wish={wishProp} />
-              <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} />
+              <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
             </div>)
         ) : ready ? (
           !hot.data ? <RowSkeleton label="Loading the ready list of schemes…" rows={9} rowHeight={44} /> : (
@@ -304,7 +311,7 @@ export function FundListPage() {
               <div className="mf-tbar">{/* task #346: the Columns button inside the table, beside its enlarge button */}<ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
               <p className="faint mf-fine mf-tbar-cap">{hot.data.basis}</p>{/* task #374: on the same line as Columns and the enlarge button */}
               <FundTable rows={hotRows} cols={cols} q={q} onSort={onSort} picked={tray} onPick={pick} wish={wishProp} />
-              <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} />
+              <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
             </div>)
         ) : none ? (
           emptyTable(<div className="mf-empty"><b>Tick at least one category.</b><p>Use the tick boxes above, “Select All”, or one of the cards.</p>
@@ -324,8 +331,8 @@ export function FundListPage() {
           <div className="card mf-tablecard">
             <div className="mf-tbar">{/* task #346: the Columns button inside the table, beside its enlarge button */}<ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
             <FundTable rows={d.items} cols={cols} q={eq} onSort={onSort} picked={tray} onPick={pick} peers={d.peers} wish={wishProp} />
-            <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} />
-            <Pager q={q} pages={d.pages} total={d.total} onPage={(p) => { set({ page: p }); window.scrollTo({ top: 0 }); }} onSize={(n) => set({ size: n })} />
+            <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
+            <Pager q={q} pages={d.pages} total={d.total} onPage={(p) => { set({ page: p }); scrollToUnderBars(document.querySelector(".mf-tablecard")); }} onSize={(n) => set({ size: n })} />
           </div>
           </>
         )}

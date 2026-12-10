@@ -537,13 +537,15 @@ def test_the_web_is_one_of_the_tools_last_with_two_searches_at_most_and_india_fi
 def test_the_instructions_answer_every_question_shortly_and_never_pass_on_ratings():
     s = service.SYSTEM
     for must in ("Always give a real answer", "Never reply only that something is \"not available\"", "find it on the web",
-                 "future prospects", "2 to 4 numbered sections", "ends with its source in square brackets", "Sources: ", "never pass on analysts'",
+                 "future prospects", "Then numbered sections", "ends with its source in square brackets", "Sources: ", "never pass on analysts'",
                  "target prices"):
         assert must in s, must
     assert "say briefly that FinLit AI answers questions about those" not in s                  # no more turning questions away
     assert "Under 90 words" not in s and "at most 4 short bullet points" not in s                # the owner, 19 Nov 2026: prose, not points
     # task #349: max_tokens is room for thinking, tool calls and the answer, not the answer's length (which the instructions set)
-    assert service.MAX_TOKENS == 6000 and "Length: the whole answer at most about 200 words" in s
+    assert service.MAX_TOKENS == 6000
+    # the owner, 7 Dec 2026 (ask/depth.py): no 200-word cap; every part of the question is answered, at the level the note gives
+    assert "200 words" not in s and "Cover the whole question" in s and "The note with the question gives the answer level" in s
 
 
 async def test_a_web_search_shows_searching_and_a_paused_turn_carries_on():

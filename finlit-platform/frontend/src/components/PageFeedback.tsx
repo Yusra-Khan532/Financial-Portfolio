@@ -10,6 +10,7 @@ import { useFocusTrap } from "../lib/focusTrap";
 import { Icon } from "../lib/icons";
 import { FEEDBACK_TYPES, MESSAGE_MAX, QUERY_MIN, QUERY_TYPES, RATING_WORDS, draftProblem, pageTag, panel, sendPageFeedback, type Kind } from "../lib/pageFeedback";
 import "../styles/pagefeedback.css";
+import { capFirst } from "../lib/dots";
 
 const useOpenKind = () => useSyncExternalStore(panel.sub, panel.get, () => null);
 
@@ -64,7 +65,7 @@ export function FeedbackDialog({ kind, pathname, search, plan, onClose }: { kind
           <h2 id={tid}>{isQ ? "Raise a query" : "Share feedback"}</h2>
           <button type="button" className="pf-x" aria-label="Close" onClick={onClose}>×</button>
         </div>
-        <p className="pf-about"><Icon name="info" />About: <b>{tag.pageName}</b><span className="faint"> · {tag.page}</span></p>
+        <p className="pf-about"><Icon name="info" />About: <b>{tag.pageName}</b><span className="faint"> · {capFirst(tag.page)}</span></p>
         {m.isSuccess ? (
           <div className="pf-done" role="status">
             <span className="pf-ok" aria-hidden="true"><Icon name="check" /></span>

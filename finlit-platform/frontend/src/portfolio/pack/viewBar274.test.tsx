@@ -12,7 +12,7 @@ beforeEach(() => { localStorage.clear(); });
 const SECS = { portfolio: { label: "Portfolio", secs: [["pf-shares", "Your shares"], ["eq-keys", "Key figures"], ["eq-trend", "Trends"]] as [string, string][] } };
 
 describe("hidden sections", () => {
-  it("a slim card: the title, Hidden · and its subtitle on one line, and Show ▾ that brings it back and focuses Hide", () => {
+  it("a slim card: the title, Hidden · And its subtitle on one line, and Show ▾ that brings it back and focuses Hide", () => {
     setHidden("pack.eq-trend", true);
     render(<HideSlim.Provider value={true}><Hideable id="pack.eq-trend" title="Short- and long-term trend" sub="15 of 15 stocks rated"><p>matrix</p></Hideable></HideSlim.Provider>);
     const card = screen.getByRole("region", { name: "Short- and long-term trend" });
@@ -36,7 +36,7 @@ describe("hidden sections", () => {
 });
 
 describe("Sections ▾ in the row inside the table", () => {
-  it("lists the sections with numbers, You are here, Hidden · opens it, and ends with All sections", () => {
+  it("lists the sections with numbers, You are here, Hidden · Opens it, and ends with All sections", () => {
     setHidden("pack.eq-trend", true);
     const onAll = vi.fn();
     // choosing a section jumps to it on a timer (120 ms for a hidden one, then one 80 ms retry while it mounts): the test runs those timers
@@ -49,7 +49,7 @@ describe("Sections ▾ in the row inside the table", () => {
     fireEvent.click(screen.getByRole("button", { name: /Sections/ }));
     const items = screen.getAllByRole("menuitem").map((b) => b.textContent);
     // task #385 (file 33): Key figures open by default, so only the section the member hid says so
-    expect(items).toEqual(["1Your sharesYou are here", "2Key figures", "3TrendsHidden · opens it", "All sections"]);
+    expect(items).toEqual(["1Your sharesYou are here", "2Key figures", "3TrendsHidden · Opens it", "All sections"]);
     fireEvent.click(screen.getByRole("menuitem", { name: /Trends/ }));
     expect(isHidden("pack.eq-trend")).toBe(false);   // choosing a hidden one shows it
     vi.runAllTimers();

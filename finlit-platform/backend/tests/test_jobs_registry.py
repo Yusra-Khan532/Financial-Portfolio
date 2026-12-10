@@ -145,15 +145,21 @@ def _sec_due(t, last_success_hours_ago, env=SEC_ENV, technicals_ok=True):
     return evaluate(j, st, Ctx(now=t, env=env, probes={}))
 
 
-def test_the_sector_job_is_a_daily_bulk_job_after_technicals_at_the_lowest_priority_and_on_unless_switched_off():
-    # 5 Dec 2026: it reads FinLit's own price store (finlit/sector_feed.py), so it builds every morning on the previous session's close, after every other job
+def test_the_sector_job_is_a_daily_bulk_job_after_technicals_and_the_nights_daily_jobs_and_on_unless_switched_off():
+    # 5 Dec 2026: it reads FinLit's own price store (finlit/sector_feed.py), so it builds every morning on the previous session's close, after the night's daily jobs
     from finlit.jobs.registry import SECTOR_HOURS, WEEKEND_NIGHTS
     j = JOBS["sectors"]
     assert j.cls == "bulk" and j.command == "refresh-sectors" and j.prerequisites == ("technicals",) and j.owns == ("sectors",)
     assert j.sla.kind == "session" and j.sla.hours == 16 and j.max_runtime_min == 90 and 364 <= j.weight_mb <= 600 and j.honours_pause
     assert [(w.window, w.min_age_h) for w in j.windows] == [("NIGHT", 0), ("MORNING", 0)] and j.time_rule is SECTOR_HOURS and j.first_in is WEEKEND_NIGHTS
     assert j.resumable                                                        # longer than one run on the server: it continues where it stopped
-    assert all(o.priority < j.priority for o in JOBS.values() if o.cls == "bulk" and o.name != "sectors")    # every other bulk job of the night goes first
+    # 8 Dec 2026 (owner: "it should be updated daily"): in its morning hours it is the one long job with a hard deadline (last start 07:30), so only the
+    # session chain it reads (or jobs that never run in the morning) go before it; everything that can still start later in the day waits for it
+    bulk = [o for o in JOBS.values() if o.cls == "bulk" and o.name != "sectors"]
+    ahead = [o for o in bulk if o.priority < j.priority]
+    assert {"technicals", "candles"} <= {o.name for o in ahead}
+    assert all(o.sla.kind == "session" or "MORNING" not in [w.window for w in o.windows] for o in ahead)
+    assert {"ingest", "score", "prism", "portfolios", "score-mf", "mf-screen", "discovery", "backfill-mf", "backfill-history", "doc-history"} <= {o.name for o in bulk if o.priority > j.priority}
     assert disabled_reason(j, {}) is None and disabled_reason(j, SEC_ENV) is None
     assert "SECTORS_JOB=off" in disabled_reason(j, {"SECTORS_JOB": "off"})         # the line still switches it off
     assert evaluate(j, JobState(job="sectors", first_seen_at=ist(2026, 10, 1)), Ctx(now=ist(*SAT, 23, 30), env={"SECTORS_JOB": "off"}, probes={})).state == "disabled"
@@ -189,6 +195,38 @@ def test_a_retry_or_a_continuation_of_the_sector_job_waits_for_the_weekend_night
     st.forced_at = t                                                          # a freshness force waits too
     assert not evaluate(j, st, Ctx(now=t, env=SEC_ENV, probes={})).due
     assert evaluate(j, st, Ctx(now=ist(*SUN, 23, 1), env=SEC_ENV, probes={})).due
+
+
+def test_the_sector_run_that_reached_its_time_cap_continues_after_the_last_start_until_the_close():
+    # 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): the morning's run started at 06:42 IST, reached its 90-minute cap at 08:12 and its
+    # continuation (due 08:14) waited for the next morning, so the board kept the older session all day (as on 8 Dec). It now continues until 15:30.
+    from finlit.jobs.due import continues_after_hours
+    from finlit.jobs.registry import SECTOR_HOURS
+    assert SECTOR_HOURS.continue_until == (15, 30) and "continues until 15:30" in SECTOR_HOURS.text
+    j = by_name(SEC_ENV)["sectors"]
+    day = (2026, 12, 10)
+    def st(status, started, retry_in_min=2, failures=0):
+        return JobState(job="sectors", first_seen_at=ist(*day, 0, 0) - timedelta(days=30), last_success_at=ist(*day, 0, 0) - timedelta(hours=21),
+                        last_attempt_at=started, last_status=status, consecutive_failures=failures, retry_at=started + timedelta(minutes=90 + retry_in_min))
+    capped = st("timeout", ist(*day, 6, 42))                                  # 06:42 start, cap at 08:12, continuation due at 08:14
+    v = evaluate(j, capped, Ctx(now=ist(*day, 8, 20), env=SEC_ENV, probes={}))
+    assert v.due and "retrying after timeout" in v.reason
+    assert continues_after_hours(j, capped, ist(*day, 15, 29)) and evaluate(j, capped, Ctx(now=ist(*day, 15, 29), env=SEC_ENV, probes={})).due
+    assert not continues_after_hours(j, capped, ist(*day, 15, 30))           # the close: the next session's build takes over the next morning
+    v = evaluate(j, capped, Ctx(now=ist(*day, 15, 31), env=SEC_ENV, probes={}))
+    assert not v.due and v.next_due_at == ist(2026, 12, 11, 3, 30)
+    again = st("timeout", ist(*day, 8, 14))                                   # the continuation reached the cap too: it goes on again
+    assert evaluate(j, again, Ctx(now=ist(*day, 9, 50), env=SEC_ENV, probes={})).due
+    restarted = st("killed", ist(*day, 7, 10))                                # stopped by a restart (a deploy): continues as well
+    assert evaluate(j, restarted, Ctx(now=ist(*day, 9, 0), env=SEC_ENV, probes={})).due
+    failed = st("failed", ist(*day, 6, 42), failures=1)                       # a failure is not a continuation: it waits for the next hours
+    assert not evaluate(j, failed, Ctx(now=ist(*day, 8, 20), env=SEC_ENV, probes={})).due
+    yesterday = st("timeout", ist(2026, 12, 9, 6, 42))                        # only today's run continues
+    assert not continues_after_hours(j, yesterday, ist(*day, 8, 20))
+    # a new build still starts only in the hours: no run today, after 07:30, is not due however old the board is
+    assert not _sec_due(ist(*day, 8, 20), 30).due and not _sec_due(ist(*day, 12, 0), 300).due
+    # every other job with a time rule keeps the old behaviour (no continue_until)
+    assert all(o.time_rule.continue_until is None for o in JOBS.values() if o.time_rule is not None and o.name != "sectors")
 
 
 def test_the_presets_job_always_has_time_to_finish_after_waiting_for_candles():

@@ -405,11 +405,16 @@ export function useTray(replace = false): [number[], (code: number) => boolean, 
 }
 /** The names of the funds ticked for comparison (task #130 C-9: the compare bar names them), kept for the visit as they are ticked. */
 const TRAY_NAMES_KEY = "finlit-mf-compare-names-v1";
+// Task #624 (the Mutual funds QA audit, MF-17): the names are kept as long as the tray itself (localStorage, as TRAY_KEY), so a fund ticked on an earlier
+// visit is still named on the next one (it read "Scheme 120334"); names kept for this visit only before are still read.
 export function rememberName(code: number, name: string) {
-  try { const m = JSON.parse(sessionStorage.getItem(TRAY_NAMES_KEY) || "{}"); m[code] = name; sessionStorage.setItem(TRAY_NAMES_KEY, JSON.stringify(m)); } catch { /* private mode */ }
+  try { const m = JSON.parse(localStorage.getItem(TRAY_NAMES_KEY) || "{}"); m[code] = name; localStorage.setItem(TRAY_NAMES_KEY, JSON.stringify(m)); } catch { /* private mode */ }
 }
 export function trayName(code: number): string | null {
-  try { const m = JSON.parse(sessionStorage.getItem(TRAY_NAMES_KEY) || "{}"); return typeof m[code] === "string" ? m[code] : null; } catch { return null; }
+  for (const store of [() => localStorage, () => sessionStorage]) {
+    try { const m = JSON.parse(store().getItem(TRAY_NAMES_KEY) || "{}"); if (typeof m[code] === "string") return m[code]; } catch { /* private mode */ }
+  }
+  return null;
 }
 export const compareUrl = (codes: number[]) => `/funds/compare?ids=${codes.join(",")}`;
 /** Task #452 (team, 28 Nov 2026: "after clicking in check box just give a small alert that it is added in compare list"): the short, polite message

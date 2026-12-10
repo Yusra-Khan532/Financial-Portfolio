@@ -74,7 +74,7 @@ describe("RSI heatmap, the tab", () => {
     expect(cell.className).toMatch(/forming/);
     expect(screen.getByLabelText("TCS 1 hour: no value").textContent).toBe("—");
     expect(screen.getAllByRole("button", { name: /Enlarge chart/ }).length).toBeGreaterThanOrEqual(1);
-    expect(document.querySelector(".rsi-stamp")?.textContent).toMatch(/worked out .+ · 5-minute bars from Dhan, daily closes from FinLit$/);  // source and time on the page
+    expect(document.querySelector(".rsi-stamp")?.textContent).toMatch(/Worked out .+ · 5-minute bars from Dhan, daily closes from FinLit$/);  // source and time on the page
   });
 
   it("a sector closes and opens again", async () => {
@@ -125,8 +125,8 @@ describe("RSI heatmap, the tab", () => {
     expect(within(t).getByText(/HDFCBANK Ltd · Banks/)).toBeTruthy();
     expect(within(t).getByText("₹100.00")).toBeTruthy();
     for (const n of ["5 minutes", "15 minutes", "1 hour", "1 day"]) expect(within(t).getByText(n)).toBeTruthy();
-    expect(t.textContent).toMatch(/65\.0 strong · before 63\.0 \(\+2\.0\)/);
-    expect(t.textContent).toMatch(/48\.0 middle · before 46\.0/);
+    expect(t.textContent).toMatch(/65\.0 strong · Before 63\.0 \(\+2\.0\)/);
+    expect(t.textContent).toMatch(/48\.0 middle · Before 46\.0/);
     expect(t.textContent).toMatch(/Last 5-minute bar 26 Nov, 11:00 am IST; last daily close 26 Nov\./);
     expect(t.textContent).toMatch(/5 minutes, 15 minutes, 1 hour includes the bar still forming/);
     fireEvent.pointerLeave(screen.getByLabelText("HDFCBANK 15 minutes: 65.0, strong"));

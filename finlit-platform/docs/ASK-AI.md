@@ -154,6 +154,10 @@ FinLit AI's summary has no scores.
 | `ASK_MAX_TOKENS` | Optional. The room for one request's output (thinking, tool calls and the answer), 2,000 to 16,000. Default 6,000. |
 | `OPENAI_API_KEY` | Optional. The OpenAI key for ChatGPT as a second engine (see "Two engines"). Empty = Claude only. |
 | `ASK_OPENAI_MODEL` | Optional. The ChatGPT model when the Console leaves it on the server default. Default `gpt-6-luna`. |
+| `PERPLEXITY_API_KEY` | Optional. The Perplexity API key (starts `pplx-`) for Perplexity as a third engine (see "Three engines"). Empty = Claude and ChatGPT only. |
+| `ASK_PERPLEXITY_MODEL` | Optional. The Perplexity model when the Console leaves it on the server default. Default `perplexity/sonar`. |
+| `DOC_RERANK` | Optional. `off` switches off the reader that re-orders the best 30 document pages (task #622). Default on whenever `ANTHROPIC_API_KEY` is set. |
+| `DOC_RERANK_MODEL` | Optional. The reader's model. Default `claude-haiku-5-5`. |
 
 ## Tests
 
@@ -522,6 +526,196 @@ The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Co
   answers are by Claude must be changed if ChatGPT answers members.
 - Tests: `backend/tests/test_ask_engine.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AnswerCheck.test.tsx`,
   `frontend/src/components/aiFeedbackEngine.test.tsx`.
+
+## Three engines: Perplexity, the split, routes, budgets and the cost table (the owner, 7 Dec 2026)
+
+The owner: "i have to also check the perpexility in our AI so we can check if it can work more better ... put option in backend of switching and
+multipl model working ... also its cost monitoring table" and "that should also work on our rules which are set over others".
+
+- **Perplexity under FinLit's rules** (`ask/perplexity_engine.py`). Perplexity's Agent API (`https://api.perplexity.ai/v1`, the `/responses` alias;
+  its older Sonar chat API ended on 27 Sep 2026) takes the Responses format, so the ChatGPT engine's loop (`ask/openai_engine.py`) writes its
+  answers too, with a `Flavour` for what is Perplexity's own. The instructions (`service.SYSTEM`), the note with the question, FinLit's tools run as
+  the member, the limits, the no-advice check and the markers are the same, and so is everything `ask/api.py` does after the answer (growth and
+  "not disclosed" checks, links, the answer shape, comparison tables). Its own: the address and key, its web search (Indian results first, 8
+  results, $2.50 per 1,000), the exact price it reports per request (`usage.cost.total_cost`), the raw event stream, settings it may refuse
+  (dropped once and asked again), and a model that takes no custom tools answering from what FinLit read before the model and the web. Its models
+  in the Console: `perplexity/sonar` (default) and other companies' models Perplexity serves through the same key. Nothing is stored there.
+- **The switch** (`ask/engine.py`, migration 194). Modes: Claude, ChatGPT or Perplexity only; **split** (shares per engine, each member kept on
+  one engine by a hash of their id; the older "both" reads as a split); **route** (the engine by `routing.classify`'s kind of question, with a
+  default; suggested: news, economy and rules to Perplexity, the rest to Claude). The **fallback order** names who stands in, in turn, when an
+  engine fails before any word reached the member. A **daily budget** (US dollars, India time) per engine: at its cap the engine is skipped until
+  midnight; when every engine is at its cap the first in the order still answers. Never an engine without its key. Saved by administrators only,
+  checked first (shares add up to 100%, known models and kinds, keys set), audited.
+- **The cost table** (`ask_cost_log`, Console > FinLit AI > Cost). One row per answer written fresh for a member: engine, model, the engine that
+  failed first, the kind of question, tokens, web searches, the cost (Perplexity's own price; Claude's and ChatGPT's from the price lists),
+  seconds, how it ended. No question text. The card shows today, 7 days, the month and its projection, each engine side by side (per answer,
+  thumbs up, stand-ins, budget), day by day with the model, by kind of question, the members who cost the most, and a CSV. `GET
+  /api/admin/ask-engine/costs?days=N` and `/costs.csv` give the same. The daily Redis counters (`ask:usage:<day>:<engine>`) gain `spent_micro`,
+  which the budgets read.
+- **The Answer check** asks Perplexity too (graded by Claude) and compares it with Claude on the same questions; members' thumbs keep
+  `perplexity` as the engine. The Global Desk router (`finlit/ai/providers.py`) lists Perplexity, switched off, for public text only.
+- **Owner step**: add `PERPLEXITY_API_KEY` to `/opt/finlit/.env.aws` (never in code or chat) and restart the API; then choose Perplexity in the
+  Console. Tests: `backend/tests/test_ask_perplexity.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AskCost.test.tsx`.
+
+## Answering levels: complete answers, no 200-word cap (task #613, the owner, 7 Dec 2026)
+
+The owner: "remove the limit of answer content as in answers everything is not covered, think more how answer can be more best as multibag gives
+best answers and have proper strategies of answering level". Three things kept answers short or incomplete: the instructions capped every answer at
+about 200 words in 2 to 4 sections of 1 to 3 twenty-word points ("say less rather than stop half-way"); the model's deadline (40 s, 80 s heavy) cut an
+answer while it was being written; and the panel stopped every answer at 120 s.
+
+- **Levels** (`ask/depth.py`): brief (a figure, a definition, a how-to, a greeting: one to four sentences), standard (a focused question: a lead
+  line, then as many numbered sections as it needs, usually 3 to 6, 2 to 5 points each, about 250 to 600 words) and deep (an analysis, a company's
+  health or outlook, several companies or periods, a bridge, or detail asked for, in English or Hinglish: key takeaways, then complete sections
+  with tables for figures over several periods, about 600 to 1,500 words). Every level says first: list every part asked and answer each, or say
+  it is not available and why; never drop a part to keep it short. The level goes in the note with the question (never in the cached prompt).
+- **Strategy per level**: deep reads like a heavy question (7 tool rounds, 80 s of reading), thinks at medium effort at least, and gets 14,000
+  tokens of room (standard 8,000, brief the server's). The per-kind shapes (`blueprints.py`) and the comparison note (`qbank.py`) take the level.
+- **Writing is never cut**: the deadline bounds reading; an answer already being written may finish up to the level's limit (60 / 110 / 170 s),
+  as long as words keep coming (`service.bounded`; a stream silent for 12 s is still stopped). Both engines' loops use it. The panel waits 120 s
+  for the first word and up to 240 s once the answer is being written (`askAi.WRITING_TIMEOUT_MS`).
+- **The member's choice**: the panel's Answer: Auto / Brief / Detailed (remembered on the device; Auto lets the question decide) and "Go deeper"
+  under a Brief or Standard answer (the same question again at Detailed, with the answer so far; it uses one written answer). The choice is part
+  of the cache key (Auto keeps the old key). A Detailed answer's "Key takeaways" is drawn as its own highlighted box.
+- **Checks**: `shape.problems` and the Answer check judge an answer against its own level (the "done" event carries `level`). The old caps (200
+  words, 4 sections, 20-word points) are gone. Follow-ups keep up to 6,000 characters of each earlier answer.
+- Tests: `backend/tests/test_ask_613.py`, `frontend/src/components/AskDepth613.test.tsx`, `src/lib/askAi349.test.ts`.
+
+## Search every company document by keywords and meaning (task #615, the owner, 7 Dec 2026)
+
+The owner: "see as multibag has its proper strategies ... what about multibag strategies". Multibagg answers from passages found across all of a
+company's documents (dense and BM25 search, fused, page-cited); FinLit AI read at most three whole documents a question.
+
+- **Passages** (`ask/passages.py`, migration 195 `doc_passages`): every page of every kept document (`document_pages`: 8 quarters of results
+  filings, presentations and transcripts, the two newest annual reports), a long page in parts at paragraph breaks; made the moment a document is
+  kept (`docstore.put_pages`) and by the `doc-index` job for the rest. A passage goes when its document is pruned.
+- **Keywords**: Postgres full text; the passages holding any of the question's words, scored by the rarity of each word (BM25's idf, Multibagg's
+  lesson: without it "quarter" weighs as much as "GNPA"), a passage holding them all first.
+- **Meaning**: Perplexity's contextual embeddings (`pplx-embed-v2-context-0.6b`, each passage embedded in its document's context, 1,024 signed
+  bytes, $0.02 per million tokens) filled by the `doc-index` job (hourly, resumable), the question embedded as a query; cosine in numpy over the
+  company's passages. Without `PERPLEXITY_API_KEY` keywords answer alone.
+- **Fusion and pages**: the best 30 of each, reciprocal rank fusion, grouped by page; the best pages whole (a table stays whole) with document,
+  date, page, link and what found them.
+- **The tool** `search_documents(query, symbol | symbols, document, since, limit)`: first for anything a company said or disclosed; then
+  `read_company_document` for a whole document. "Read on FinLit" links the Documents page.
+- **The retrieval test** (`python -m finlit.worker eval-doc-search --sample 60`): Multibagg's page-hit test: pages a sixth, a half and five sixths
+  into each document, a question each page answers written by Claude, then how often the search returns that page first and within 6, by kind
+  of document, with keywords alone and with meaning (Multibagg reports 56% page accuracy at 30).
+- Tests: `backend/tests/test_ask_615.py`.
+
+## The metadata-first document funnel (task #618, the owner, 7 Dec 2026)
+
+The owner: "search the financial document funnel from web it can help a lot set it with ours ... make all everything perfect combinely". The
+research (Multibagg's engineering notes, the financial-RAG papers) agrees: narrow to the right documents by their metadata BEFORE searching text,
+so a page from the wrong quarter or the wrong company never reaches an answer.
+
+- **Reading the question** (`ask/funnel.py`, pure, tested): the company (an NSE symbol as a word, or the filed name: "HDFC Bank", "Larsen &
+  Toubro" / "Larsen and Toubro"; never a finance acronym such as EPS or PAT, never a plain word such as "reliance on debt"), the kind of document
+  (concall / earnings call / transcript, presentation / deck, annual report / AR, results filing, investor day) and the period in the Indian fiscal
+  year (Q2 FY27, Q2FY27, 2QFY27, "second quarter of FY 2026-27", H1 FY27, FY26, 2025-26) or "latest" / "last quarter" / "most recent".
+- **A period is a filing window**: a quarter's documents are filed within 80 days of its end (95 for the fourth quarter), a year's documents from
+  its second quarter to its annual report (about 200 days after the year ends); the annual report OF a year is the one filed after it ends.
+  "Latest" is the newest document of each company and kind (Multibagg's latest-document-per-group).
+- **What the model passes wins** (`symbol`, `symbols`, `document`, `period`, `since`); what it leaves out is read from the query.
+- **Widening**: when nothing matches, the period is dropped, then the kind of document; never the company. The tool returns `narrowedBy`
+  (companies, document, period, filing window, latest only, where each came from, what was widened) and, when it widened, a note that the pages
+  are from other documents and must never be presented as the period asked.
+- **The retrieval test** gains a `funnel` mode: the company (and any kind or period) read from the generated question, nothing given.
+- Tests: `backend/tests/test_ask_618.py`.
+
+## A page-cited article for every company document (task #620, the owner, 7 Dec 2026)
+
+The owner: "read this very deep and briefly and understand deeply how its working" (Multibagg's "LLM articles from long documents") and "what
+about multibagg next steps". Multibagg writes, once per document when it arrives, a structured article from a long filing, every line tied to its
+page, and answers from those articles.
+
+- **Written once per document** (`ask/articles.py`, migration 197 `doc_articles`, the `doc-articles` job): fixed sections by the kind of
+  document (SECTIONS: a results filing's headline figures, segments, one-offs, balance sheet, auditor and board decisions; a call transcript's
+  guidance, demand, margins, capex, segments, notable questions and risks; a presentation's highlights, figures, KPIs, guidance and strategy; an
+  annual report's businesses, figures, strategy, risks, related parties, contingent liabilities, auditor and governance). A long document gives
+  the writer its first three pages and then its most informative pages (figures and reporting words), in page order, up to about 40,000 tokens.
+- **Checked before it is kept**: every point's word-for-word quote must be on its page (the company brief's normalising: quotes, dashes, spaces
+  inside numbers); a quote on another page moves the point there; a quote on no page drops the point; every figure the point states must be
+  printed on its page (a figure the model worked out or misread is dropped: numeric verification at write time); advice words drop the point.
+  What was kept, moved and dropped (and why) is in `checks`.
+- **Cost and caps**: the newest documents first; `DOC_ARTICLES_PER_DAY` (600; about $0.004 an article on the first live run, 8 Dec 2026) and `DOC_ARTICLES_USD_PER_DAY` ($5) a day (IST); a reply cut off by the output limit (16,000) keeps its whole points, each checked; why an article failed is counted in the run record (`/api/mf/status`, `run:write-doc-articles`); the cost of
+  each article kept (`cost_micro`); `DOC_ARTICLE_MODEL` changes the writer; without `ANTHROPIC_API_KEY` nothing is written.
+- **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
+  from, as section, point and page; the model cites a point like a page.
+- Tests: `backend/tests/test_ask_620.py`.
+
+## The best pages re-ranked by a reader (task #622, the owner, 7 Dec 2026)
+
+The owner: "search the financial document funnel ... github libraries ... try them and make all everything perfect combinely" and "what about
+multibagg next steps". Multibagg's next step after hybrid search: the top candidates are re-ranked by a model that reads the question and each
+candidate together, before the answering model sees them. Keyword and meaning search fused is a good guess but only a guess: a contents page holds
+every word of the question, and the page that answers can sit tenth.
+
+- **How** (`ask/rerank.py`): `search()` keeps up to 30 pages of the fused order (instead of k), cuts each to the 900-character window holding most
+  of the question's words, and asks a small reader (Claude Haiku: the key FinLit already has; no new provider, no new secret; chosen over Cohere,
+  Voyage or Jina rerank, which each need a new key) for the numbers of the excerpts that answer, best first. Those pages come first, every other
+  page after them in the fused order (nothing is dropped); the best k go on, each page whole, with `fusedRank` (where the fused search had put it).
+  The excerpts are tagged data the reader is told never to obey; a page cannot close its tag.
+- **Never in the way**: without `ANTHROPIC_API_KEY`, with `DOC_RERANK=off`, with fewer than two pages, or when the reader fails, is later than 10
+  seconds or replies without a ranking, the fused order stands; the search returns `reranked` saying whether it was used and why not.
+- **Cost**: about 8,000 tokens in and 40 out, about $0.001 a search; counted per day in Redis (`ask:usage:<day>:rerank`: calls, tokens,
+  `spent_micro`). `DOC_RERANK_MODEL` changes the reader.
+- **The retrieval test** gains a `reranked` mode (the funnel, then the reader), to set against `funnel`.
+- Tests: `backend/tests/test_ask_622.py`.
+
+## The retrieval test every week (task #623, the owner, 7 Dec 2026)
+
+The retrieval test (#615; Multibagg's "page hit", 56% on their first try) could only be run by hand on the server. The `doc-search-test` job
+(docs/JOBS.md) now runs it every Sunday, and once at once after it ships:
+
+- **A frozen question set**: 60 questions, each written once for one sampled page and kept (`mf_meta` `doc-search-testset`), so one week's
+  numbers compare with the last; a question whose page was pruned is replaced. Pages are sampled from passages that have their meaning when any
+  has it, so the test measures the search and not how far the embedding job has got (`coverage` beside the numbers says that).
+- **Every mode**: keywords alone, keywords and meaning, the funnel (company, kind and period read from the question, nothing given) and the
+  funnel re-ranked by the reader (#622); first and within six, by kind of document. The question's meaning is fetched once for all modes.
+- **Where**: `/api/mf/status`, `run:eval-doc-search` (`summary`, `byKind`, `previous`, `coverage`); the last 26 runs in `mf_meta`
+  `doc-search-history`. By hand on the server: `python -m finlit.worker eval-doc-search --sample 60`.
+- Tests: `backend/tests/test_ask_623.py`.
+
+## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
+
+The owner: "our finlit AI not covering lot of pages on our website also as i tested now it didn't even read result page ... please solve these kind
+of issues on very high level". The audit: 232 of the 257 data routes the website's pages read were read by no FinLit AI tool (tools had been added
+by hand, a few pages at a time); the results tools read `/api/results/quarter` without the calendar or the day's declared results, and no question
+was pointed to them.
+
+- **One registry** (`ask/site_pages.py`): 34 pages (results calendar, latest results, markets, index valuations, global markets, commodities, FII
+  and DII, deals, IPOs and GMP, options, the trading lab, a sector's page, the sector map, macro outlook, the world desk, the news journal,
+  concalls, a company's brief, ownership, screens and leadership, timeline, Stress Lab, DCF, Prism history, technicals, Discovery, tracked
+  superinvestors, ready-made screens, the classification, funds, fund scores, fund insights, SIP Pulse, fund compare, ETFs, ETF against index
+  fund), each with what it shows, the website routes it reads, its link and the words that point to it.
+- **One tool, `read_finlit_page(page, symbol, id, query, date, verdict)`**: reads a page's routes as the member (the plan decides, as on the page),
+  makes big answers small, passes on a plan lock, says what was not read without a symbol or id, and links the page ("Read on FinLit").
+- **The page the member asked from**: the panel sends `page` (location.pathname); the note names it, and a question about it ("these results",
+  "this IPO", or a short question) reads it before the model starts. The address is part of the cache key.
+- **Pages for the question**: the note names the registry pages whose words the question uses (results, GMP, concall, bulk deals, gold ...),
+  to read before the web; the instructions say so too.
+- **For good** (`tests/test_ask_614.py`): every page of the website (App.tsx) is read by a registry page or another tool, or is in `NOT_READ`
+  with its reason; every route a page reads is a real API route; every page is read through the real routes as a Gold member without a refused
+  request (the test caught the quarter format of the latest results page).
+
+## The correctness test (task #617, the owner, 7 Dec 2026)
+
+Multibagg runs a weekly test against a fixed hand-checked set; FinLit's Answer check scored the shape and the wording, not whether an answer is right.
+Two sets in Console > FinLit AI > Answer check now score correctness (`ask/factcheck.py`, migration 196):
+
+- **Correctness: FinLit's own figures** (`facts`): about 120 questions on the 20 largest companies (latest yearly revenue and net profit, the
+  latest quarter's revenue growth year on year, ROE, P/E, promoter holding), each with its right answer read from FinLit's own data (the same
+  routes FinLit AI reads) when the run starts, so the test never goes stale and needs no hand-kept answers. The answer's figures are read with
+  Indian units (₹, Rs, crore, lakh crore, lakhs, million, billion, %, x) and matched within a tolerance (amounts 2%, percentages 0.6 point, P/E
+  10%).
+- **Correctness: IndFin-Bench** (`indfin`): the Indian filings benchmark (Cofacto; 100 questions over BSE/NSE companies, FY23 to FY26, four
+  tiers), downloaded from Hugging Face when the run starts; each answer judged by Claude against the benchmark's answer (right 100, partly right
+  50, wrong or missing 0). CC-BY-NC-4.0, evaluation only: its questions are never kept in the code, put in a prompt or cache, or used to tune
+  FinLit AI (keep tuning on the facts set and the question bank). Cofacto's published baselines without retrieval: GPT-5.4 57% right, Sonnet
+  4.6 31%.
+- The run's page shows the share right and partly right, by kind of figure (or IndFin-Bench tier), and each question with its verdict, the right
+  answer, why, and the answer. Tests: `backend/tests/test_ask_616.py`, `AnswerCheck.test.tsx`.
 
 ## The team's question bank (task #538, PDF of 4 Dec 2026)
 

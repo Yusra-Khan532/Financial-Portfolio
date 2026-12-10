@@ -73,7 +73,7 @@ function LevelDrop({ s, open, setOpen, def, taken, setTaken }: { s: Screener; op
   const narrowed = opts.length < def.all;
   return (
     <Drop id={def.level} open={open} setOpen={setOpen} label={def.title} value={picked.length === 1 ? picked[0] : undefined} n={picked.length} wide
-      title={`${def.title} · ${narrowed ? `${opts.length} of ${def.all}` : `all ${def.all}`}`}
+      title={`${def.title} · ${narrowed ? `${opts.length} of ${def.all}` : `All ${def.all}`}`}
       desc={<>{def.say} {narrowed ? "Narrowed by your other choice." : ""} Counts follow your other filters; tick more than one to see any of them.</>}
       note={<>{taken && <p className="fx-narrow" role="status">{taken} <button type="button" onClick={() => setTaken(null)}>OK</button></p>}<Find value={q} set={setQ} label={`Find ${/^[aeiou]/.test(def.one) ? "an" : "a"} ${def.one}`} /></>}
       foot={<button type="button" className="fx-lnk" disabled={!picked.length} onClick={() => setDraft((d) => ({ ...d, [def.key]: [] }))}>Clear</button>}>

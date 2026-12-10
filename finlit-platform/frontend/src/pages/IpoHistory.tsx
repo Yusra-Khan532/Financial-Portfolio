@@ -23,6 +23,7 @@ import {
 } from "../lib/ipoHistory";
 import "../styles/ipo-all.css";
 import "../styles/ipo-all-compact.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 const PAGE = 50;
 const SORTS: SortKey[] = ["date", "name", "issuePrice", "issueSizeCr", "subscription", "gmpPct", "listingPct", "listingClosePct", "lastClose", "sinceIpoPct"];
@@ -205,7 +206,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
         <dl className="p4-kpis" aria-label="What the filters show">
           <div><dt>Issues</dt><dd>{nf(sum.count, 0)}</dd></div>
           <div><dt>Raised</dt><dd>{crore(sum.raisedCr)}</dd></div>
-          <div><dt>Listed above issue price</dt><dd><span className="up">{nf(sum.above, 0)}</span> <small>of {nf(sum.listed, 0)}{share != null ? ` · ${share}%` : ""}</small></dd></div>
+          <div><dt>Listed above issue price</dt><dd><span className="up">{nf(sum.above, 0)}</span> <small>of {nf(sum.listed, 0)}{share != null ? ` · ${capFirst(share)}%` : ""}</small></dd></div>
           <div><dt>Listed below</dt><dd><span className={sum.below ? "down" : ""}>{nf(sum.below, 0)}</span></dd></div>
           <div><dt>Median at listing</dt><dd className={tone(sum.medianGain)}>{pct(sum.medianGain)}</dd></div>
           <div><dt>Median since IPO <small>({nf(sum.sinceCount, 0)})</small></dt><dd className={tone(sum.medianSince)}>{pct(sum.medianSince)}</dd></div>
@@ -238,7 +239,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
       {isError && <p className="formerr">The IPO list could not be loaded. Please try again shortly.</p>}
       {isLoading && <div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading the IPO list" />}
       {data && <>
-        <div className="dbx-rbar"><span className="dbx-cnt" aria-live="polite"><b>{nf(shown.length, 0)}</b> {shown.length === 1 ? "issue" : "issues"} · sorted by {SORT_NAME[sort]}, {order}</span>
+        <div className="dbx-rbar"><span className="dbx-cnt" aria-live="polite"><b>{nf(shown.length, 0)}</b> {shown.length === 1 ? "issue" : "issues"} · Sorted by {SORT_NAME[sort]}, {order}</span>
           <span className="p4-hint">Select a company for its full report</span></div>
         {!shown.length ? <p className="card ia-none">No IPO matches these filters. <button type="button" className="ia-link" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear filters</button></p> : <>
           <div className="card ia-tw p4-iatw">
@@ -251,7 +252,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
               </tr></thead>
               <tbody>{shown.slice(0, n).map((r) => (
                 <tr key={r.id} onClick={(e) => { if (r.id > 0 && !(e.target as HTMLElement).closest("a")) nav(`/ipo/${r.id}`, { state: from }); }}>
-                  <th scope="row" className="fp-l">{r.id > 0 ? <Link to={`/ipo/${r.id}`} state={from}>{r.name}</Link> : r.name}<small>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol, r.sector].filter(Boolean).join(" · ")}</small></th>
+                  <th scope="row" className="fp-l">{r.id > 0 ? <Link to={`/ipo/${r.id}`} state={from}>{r.name}</Link> : r.name}<small>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol, r.sector].filter(Boolean).map(afterDot).join(" · ")}</small></th>
                   <td><When r={r} /></td>
                   <td className="r">{priceOf(r)}</td>
                   <td className="r">{crore(r.issueSizeCr)}</td>
@@ -266,7 +267,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
           </div>
           <ul className="ia-cards" aria-label="Every IPO matching the filters">{shown.slice(0, n).map((r) => (
             <li key={r.id}><IpoCardLink id={r.id} from={from}>
-              <div className="ia-ch"><b>{r.name}</b><span>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol].filter(Boolean).join(" · ")}</span></div>
+              <div className="ia-ch"><b>{r.name}</b><span>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol].filter(Boolean).map(afterDot).join(" · ")}</span></div>
               <dl>
                 <div><dt>{r.status === "listed" ? "Listed" : STATUS_LABEL[r.status]}</dt><dd>{r.status === "listed" ? dateIn(r.listingDate) : dateIn(r.openDate)}</dd></div>
                 <div><dt>Issue price</dt><dd>{priceOf(r)}</dd></div>

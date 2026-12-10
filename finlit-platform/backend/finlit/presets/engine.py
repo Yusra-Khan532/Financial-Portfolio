@@ -641,7 +641,7 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if notes:
         out["notes"] = notes
     if preset.top10:
-        out["listText"] = f"{len(idx)} pass · the top {preset.limit} first"     # the top ten, then every other company that passes: paged like every screen
+        out["listText"] = f"{len(idx)} pass · The top {preset.limit} first"     # the top ten, then every other company that passes: paged like every screen
         out["topCount"] = min(preset.limit, len(listed))
     out["pageSize"] = PAGE                                                       # the API serves ?offset=25, 50 ... from exportRows
     out["cardText"] = render_card(preset, sum(1 for i in range(n) if fr.t.cap[i] == preset.prism_filters.get("cap") and fr.pz[i].get("prism_status") == "RATED") or None) if "{n}" in preset.card_text else preset.card_text

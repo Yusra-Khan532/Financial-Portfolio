@@ -18,6 +18,7 @@ import { BKEYS, BUCKET_SORTS, BUCKET_VIEWS, FILED, NAMED, bucketRows, filterBuck
 import { SIZES, SOURCES, VIEW_PATH, bucketPath, codeOf, fmtDate, readT, short, useSources, writeT, type Source, type SrcBucket, type TState } from "./model";
 import { dateFormat } from "../lib/format";
 import { ExtMark } from "../lib/icons";
+import { afterDot, capFirst } from "../lib/dots";
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 
 function Status({ q, children, cards }: { q: { isError: boolean; data?: unknown }; children: () => React.ReactNode; cards?: boolean }) {
@@ -176,7 +177,7 @@ export function BucketPage({ src, slug }: { src: Source; slug: string }) {
           <tr className={"dbx-r" + (open ? " open" : "")} data-src-co={r.s} onClick={(e) => { if (!(e.target as HTMLElement).closest("a, button")) toggle(r.s); }}>
             <td className="dbx-c1"><Link className="dbx-co" to={`/stocks/${encodeURIComponent(r.s)}`}>{short(r.company)}</Link>
               {c.isHeld(r.s) && <span className="dsc-tag pf">Portfolio</span>}{c.isWatched(r.s) && <span className="dsc-tag wl">Watchlist</span>}
-              <span className="dbx-sub">{[codeOf(r.s), r.ind ?? r.sct].filter(Boolean).join(" · ")}</span></td>
+              <span className="dbx-sub">{[codeOf(r.s), r.ind ?? r.sct].filter(Boolean).map(afterDot).join(" · ")}</span></td>
             <td className="dbx-c2"><span className="dbx-kn" title="Keywords named">{r.distinct ?? r.keywords.length}</span><span className="dbx-kt"><span className={B.kw ? "hit" : undefined}>{k[0] ?? ""}</span>
               {k.length > 1 ? <span className="dbx-more"> +{k.length - 1}</span> : null}</span></td>
             <td className="dbx-c3">{r.evidence.length ? <p className="dbx-quote">“{r.evidence[0]}”</p> : <p className="dbx-quote none">No sentence with a figure</p>}</td>
@@ -203,7 +204,7 @@ function Details({ r, said, doc, kw }: { r: BRow; said: string; doc: string; kw:
     <div className="dbx-dm"><h4>{said}</h4>
       {r.evidence.length ? <ul className="dbx-ql">{r.evidence.map((e) => <li key={e}>“{e}”</li>)}</ul>
         : <p className="dbx-na">No sentence names one of these keywords with a figure, so there is nothing to quote: the mention alone is not evidence.</p>}
-      <div className="dbx-doc"><span>{doc}{r.document?.date ? ` of ${fmtDate(r.document.date)}` : ", date not stated"}{r.document?.pages ? ` · ${r.document.pages} pages` : ""}
+      <div className="dbx-doc"><span>{doc}{r.document?.date ? ` of ${fmtDate(r.document.date)}` : ", date not stated"}{r.document?.pages ? ` · ${capFirst(r.document.pages)} pages` : ""}
         {r.tone?.label ? ` · Tone of its wording: ${r.tone.label}` : ""}</span>
         {r.document?.link ? <a className="dbx-open" href={r.document.link} target="_blank" rel="noopener noreferrer">Open the filing<ExtMark /></a> : <span className="dsc-na">the exchange link is not held</span>}</div></div>
     <div className="dbx-ds"><h4>Keywords named <span className="dbx-dn">{r.distinct ?? r.keywords.length} · {r.mentions ?? 0} mentions</span></h4>

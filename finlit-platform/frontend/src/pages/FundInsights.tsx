@@ -17,6 +17,7 @@ import {
 import "../styles/mf.css";
 import "../styles/mfinsights.css";
 import { ChartZoom } from "../components/ChartZoom";
+import { capFirst } from "../lib/dots";
 
 const LEAD = "Where India's fund money sits and where it moved last month, from AMFI's monthly report.";
 
@@ -62,7 +63,7 @@ function Loaded({ d }: { d: InsightsOk }) {
   const cards: { key: string; label: string; icon: string; k: Kpi; value: string; fmt: (n: number, plus?: boolean) => string; spark: (number | null)[]; bars?: boolean; note?: string }[] = [
     { key: "aum", label: "Industry net AUM", icon: "coins", k: k.aum, value: money(k.aum.value), fmt: money, spark: d.series.aum },
     { key: "flow", label: "Net flows", icon: "activity", k: k.netFlow, value: money(k.netFlow.value, true), fmt: money, spark: d.series.netFlow, bars: true,
-      note: k.netFlow.mobilized != null ? `${money(k.netFlow.mobilized)} in · ${money(k.netFlow.redemption)} out` : undefined },
+      note: k.netFlow.mobilized != null ? `${money(k.netFlow.mobilized)} in · ${capFirst(money(k.netFlow.redemption))} out` : undefined },
     { key: "folios", label: "Folios", icon: "users", k: k.folios, value: folios(k.folios.value), fmt: folios, spark: d.series.folios },
     { key: "eq", label: "Equity AUM", icon: "growth", k: k.equityAum, value: money(k.equityAum.value), fmt: money, spark: d.series.equityAum,
       note: "Equity schemes, open and close ended" },
@@ -338,7 +339,7 @@ function CategoryTable({ d }: { d: InsightsOk }) {
       <HScroll label="Scheme categories">
         <table className="mf-table mfi-t">
           <thead><tr><th className="txt" scope="col">Category</th><th className="num mfi-opt" scope="col">Schemes</th><th className="num mfi-opt" scope="col">Folios</th>
-            <th className="num" scope="col">Net flow</th><th className="num mfi-aumh" scope="col">Net AUM · share</th></tr></thead>
+            <th className="num" scope="col">Net flow</th><th className="num mfi-aumh" scope="col">Net AUM · Share</th></tr></thead>
           <tbody>
             {d.groups.map((g) => (
               <GroupRows key={g.key} g={g} open={!!open[g.key]} onToggle={() => setOpen((o) => ({ ...o, [g.key]: !o[g.key] }))} total={total} maxFlow={maxFlow} />

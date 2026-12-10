@@ -85,7 +85,7 @@ export function FactorExplorer({ report, review }: { report: PrismReport; review
       <PzProp lead="These are some of the parameters FinLit Prism is based on.">The full set of parameters, how each is read, their weights and how the model combines them are proprietary to FinLit Ventures.</PzProp>
       {/* task #220 (README 3.1): one tab per part with its score; the filters and the sort sit in the tab bar, under the tabs, and apply to every
           part at once; while a filter is on each tab says how many of its factors match */}
-      <TabGroup label="Every factor, one part per tab" hint="One part per tab · the filters work on every part" sticky
+      <TabGroup label="Every factor, one part per tab" hint="One part per tab · The filters work on every part" sticky
         views={parts.map((p, i) => {
           const all = metrics.filter((m) => m.part === p.key), shown = filterFactors(all, filter).length;
           const sc = rated ? p.score ?? report.rating.parts[p.key] ?? null : null;

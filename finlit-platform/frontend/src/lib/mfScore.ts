@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "./api";
 import { scoreBand, type ScoreBand } from "./scoreBands";
 import { nf } from "./format";
+import { capFirst } from "./dots";
 
 export const MF_SCORE_NAME = "Mutual Fund Score";
 /** Task #311 (developer file 21, fund page row 3): the score's foot line: the disclaimer, then when it was scored and against which funds, in plain words
@@ -49,8 +50,8 @@ export const partWord = (v: number | null | undefined) => (v == null ? "Not scor
  *  no figure says so and never shows a made-up number. */
 export function partTip(name: string, word: string | null | undefined, points: number | null | undefined): string {
   const w = word || partWord(points);
-  if (points != null && Number.isFinite(points)) return `${name} ${scoreText(points)} / 100 · ${w}`;
-  return w === "Not scored" ? `${name} · Not scored` : `${name} · ${w} · figure not available`;
+  if (points != null && Number.isFinite(points)) return `${name} ${scoreText(points)} / 100 · ${capFirst(w)}`;
+  return w === "Not scored" ? `${name} · Not scored` : `${name} · ${capFirst(w)} · Figure not available`;
 }
 /** A part word as a colour band, and as a FIXED position for charts (the charts show the word, never a figure). */
 export const wordBand = (w: string | null | undefined): ScoreBand => (w === "Strong" ? "hi" : w === "Fair" ? "mid" : w === "Weak" ? "lo" : "na");

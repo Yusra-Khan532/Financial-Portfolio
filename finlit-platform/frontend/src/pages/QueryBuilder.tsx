@@ -33,6 +33,7 @@ import { syncMirror } from "../lib/mirrorMetrics";
 import "../styles/qbuilder.css";
 import { CoLogo } from "../components/CoLogo";
 import { Info } from "../components/Info";
+import { afterDot, capFirst } from "../lib/dots";
 
 const PAGE = 50;
 const DRAFT = "finlit-qb-draft";
@@ -63,7 +64,7 @@ function RatioPicker({ ratios, onPick, placeholder = "Search a ratio, e.g. ROE o
       <label className="scr-find sm"><Icon name="search" /><input value={q} autoFocus={autoFocus} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={label} role="combobox" aria-expanded={list.length > 0} aria-controls="qb-pick-list"
         onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setHi((h) => Math.min(list.length - 1, h + 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setHi((h) => Math.max(0, h - 1)); } else if (e.key === "Enter" && list[hi]) { e.preventDefault(); pick(list[hi]); } }} /></label>
       <ul id="qb-pick-list" className="qb-opts" role="listbox" aria-label="Matching ratios">
-        {list.map((r, i) => <li key={r.key} role="option" aria-selected={i === hi}><button className={i === hi ? "on" : ""} onClick={() => pick(r)} onMouseEnter={() => setHi(i)}><b>{r.label}</b><small>{r.groupLabel} · {r.unitLabel}</small>{r.locked && <span className="qb-lk"><Icon name="lock" />{TIER[r.tier].n}</span>}</button></li>)}
+        {list.map((r, i) => <li key={r.key} role="option" aria-selected={i === hi}><button className={i === hi ? "on" : ""} onClick={() => pick(r)} onMouseEnter={() => setHi(i)}><b>{r.label}</b><small>{r.groupLabel} · {capFirst(r.unitLabel)}</small>{r.locked && <span className="qb-lk"><Icon name="lock" />{TIER[r.tier].n}</span>}</button></li>)}
         {!list.length && <li className="faint qb-none">No ratio is called that. Try another word, or open “Show all ratios”.</li>}
       </ul>
     </div>
@@ -188,7 +189,7 @@ const ResultsTable = memo(function ResultsTable({ res, byKey, running, onSort, o
         {colsToShow.map((k) => { const m = byKey.get(k); return <th key={k}><button onClick={() => onSort(k)} title={m?.definition} aria-label={`Sort by ${m?.label ?? k}`}>{m?.label ?? k} {sortMark(k)}</button></th>; })}</tr></thead>
       <tbody>{res.rows.map((r) => (
         <tr key={r.symbol} tabIndex={0} onClick={() => onOpen(r.symbol)} onKeyDown={(e) => e.key === "Enter" && onOpen(r.symbol)}>
-          <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).join(" · ")}</small></span></span></td>
+          <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).map(afterDot).join(" · ")}</small></span></span></td>
           {colsToShow.map((k) => { const m = byKey.get(k); return <td key={k}>{m ? fmtMetric(m, r.v[k]) : "—"}</td>; })}
         </tr>))}
         {!res.rows.length && <tr><td colSpan={colsToShow.length + 1} className="empty">No company matches every part of this query. Loosen one of the numbers, or switch an AND to an OR.</td></tr>}
@@ -305,7 +306,7 @@ export function QueryBuilder() {
   type Opt = { label: string; sub: string; locked?: Ratio["tier"] | null; insert: string };
   const opts: Opt[] = useMemo(() => {
     if (closed || !ratios.length) return [];
-    if (comp.kind === "metric") return rankRatios(ratios, comp.prefix, 8).map((r) => ({ label: r.label, sub: `${r.groupLabel} · ${r.unitLabel}`, locked: r.locked ? r.tier : null, insert: r.label }));
+    if (comp.kind === "metric") return rankRatios(ratios, comp.prefix, 8).map((r) => ({ label: r.label, sub: `${r.groupLabel} · ${capFirst(r.unitLabel)}`, locked: r.locked ? r.tier : null, insert: r.label }));
     if (comp.kind === "operator") return OPS.map((o) => ({ label: o.op, sub: o.say, insert: o.op }));
     if (comp.kind === "connector") return CONNECTORS.map((c) => ({ label: c.op, sub: c.say, insert: c.op }));
     return [];
@@ -445,11 +446,11 @@ export function QueryBuilder() {
 
         <section className="card qb-examples" data-open={exOpen ? "yes" : "no"} aria-labelledby="qb-ex-h">
           <div className="qb-sec-h"><div><h2 id="qb-ex-h">Start with an example</h2><p className="qb-sub">Not sure what to search for? Choose a predefined strategy and customise it.</p></div>
-            <button type="button" className="btn sm qb-guide-t" aria-expanded={exOpen} aria-controls="qb-ex-b" onClick={() => setExOpen((o) => !o)}>{exOpen ? "Hide examples" : `Show examples${examples.length ? ` · ${examples.length}` : ""}`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={exOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button></div>
+            <button type="button" className="btn sm qb-guide-t" aria-expanded={exOpen} aria-controls="qb-ex-b" onClick={() => setExOpen((o) => !o)}>{exOpen ? "Hide examples" : `Show examples${examples.length ? ` · ${capFirst(examples.length)}` : ""}`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={exOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button></div>
           <div id="qb-ex-b" hidden={!exOpen}><div className="qb-exgrid">{examples.map((x) => { const on = text.trim() === x.query.trim(), n = conditionCount(x.query); return (
             <button key={x.id} type="button" className={"qb-ex" + (on ? " on" : "")} aria-pressed={on} onClick={() => pickExample(x.query)} aria-label={`${x.title}: ${x.about} Put it in the query box`}>
               <span className="qb-ex-h"><span className="qb-ex-ic" aria-hidden="true"><Icon name={EX_ICON[x.id] ?? "search"} /></span><b>{x.title}</b>{x.locked && <span className="qb-lk"><Icon name="lock" />{TIER[x.plan].n}</span>}</span>
-              <small>{x.about}</small><span className="qb-ex-n">{n} condition{n === 1 ? "" : "s"}{on ? " · in the query box" : ""}</span></button>); })}
+              <small>{x.about}</small><span className="qb-ex-n">{n} condition{n === 1 ? "" : "s"}{on ? " · In the query box" : ""}</span></button>); })}
             {rat.isLoading && <div className="skeleton" style={{ height: 96, gridColumn: "1 / -1" }} />}
             {rat.isError && <p className="qb-err">The list of ratios did not load. <button className="lnk" onClick={() => rat.refetch()}>Try again</button></p>}</div></div>
         </section>
@@ -573,7 +574,7 @@ export function QueryBuilder() {
                 {basket ? <><button className="btn" onClick={update} disabled={!!saveBlock || act.update.isPending || !dirty}>{dirty ? `Update “${basket.name}”` : "Saved"}</button>
                   <button className="btn" onClick={() => { loadedFor.current = null; setParams({}, { replace: true }); setSaveName(saveName + " copy"); }} title="Start a new basket from this query">Save as new</button></>
                   : <button className="btn" onClick={saveNew} disabled={!!saveBlock || act.create.isPending}><Icon name="star" />Save as basket</button>}
-                <button type="button" className="btn" onClick={showBaskets}>View my baskets{baskets.data ? ` · ${nBaskets}/${baskets.data.max}` : ""}</button>
+                <button type="button" className="btn" onClick={showBaskets}>View my baskets{baskets.data ? ` · ${capFirst(nBaskets)}/${baskets.data.max}` : ""}</button>
               </div>
             </div>
             {(saveBlock && (saveName.trim() || text.trim())) ? <p className="qb-sub" aria-live="polite">{saveBlock}</p> : null}

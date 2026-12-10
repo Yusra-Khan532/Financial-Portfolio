@@ -46,10 +46,12 @@ import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
 import { useDashPick, type PickKind } from "../lib/dashPick";
 import { PageFaqs } from "../components/PageFaqs";
+import { PageDisclaimer } from "../components/PageDisclaimer";
 import { SwotTile } from "../swot/SwotBits";   // task #551: the AI portfolio summary's tile
 import "../styles/sectors-pack.css";
 import "../styles/dashboard.css";
 import "../styles/dash316.css";
+import { afterDot } from "../lib/dots";
 
 /** Task #248: the Step 1 blocks that read the member's portfolios; the Showing bar sits above them when any is on. */
 const PICKED = new Set(["mystocks", "say", "portfolio", "mfglance", "etfglance"]);
@@ -61,6 +63,7 @@ type Cell = { key: string; ids: string[]; size: string };
 export function cellsOf(blocks: readonly WidgetPref[]): Cell[] {
   const on = new Set(blocks.map((b) => b.id)), out: Cell[] = [], done = new Set<string>();
   const has = (set: readonly string[]) => set.filter((id) => on.has(id));
+  const filingsFull = blocks.some((b) => b.id === "filings" && b.size === "full");
   for (const b of blocks) {
     if (done.has(b.id)) continue;
     const set = ([GLANCE, WATCH, STACK, PAIR] as readonly (readonly string[])[]).find((x) => x.includes(b.id));
@@ -68,7 +71,10 @@ export function cellsOf(blocks: readonly WidgetPref[]): Cell[] {
     const ids = has(set); ids.forEach((id) => done.add(id));
     if (set === GLANCE) out.push({ key: "glance", ids, size: "full" });
     else if (set === WATCH) out.push({ key: "watch", ids, size: "full" });
-    else if (set === STACK) out.push({ key: ids.length > 1 ? "stack" : ids[0], ids, size: on.has("filings") ? "half" : "full" });
+    // task #609: with "Filings and news" on the full row (its default since), Results today and IPO open now sit side by side, two halves of one row,
+    // instead of one stack beside nothing; beside a half-width Filings (a member's own choice) they stay the stack, as before
+    else if (set === STACK && ids.length > 1 && filingsFull) ids.forEach((id) => out.push({ key: id, ids: [id], size: "half" }));
+    else if (set === STACK) out.push({ key: ids.length > 1 ? "stack" : ids[0], ids, size: on.has("filings") && !filingsFull ? "half" : "full" });
     else ids.forEach((id) => out.push({ key: id, ids: [id], size: ids.length > 1 ? "half" : "full" }));   // FII / DII flows beside Global markets
   }
   return out;
@@ -177,7 +183,7 @@ export function Dashboard() {
   const kinds: PickKind[] = has(PLAN_FOR_PORTFOLIO) ? ["equity", "mf", "etf"] : ["equity"];   // the MF and ETF portfolios are Silver and up
   const name = firstName(user.name, user.email);
   const state = idx.data ? marketWhen(new Date(), idx.data.marketOpen, idx.data.asOf ?? null) : [];   // pack 04: "Market opens at 9:15 · Figures from Friday's close"
-  const sub = [longDay(), ...state, followed.length ? `You follow ${followed.length} stock${followed.length === 1 ? "" : "s"}` : loadingFollowed ? null : "You follow no stocks yet"].filter(Boolean).join(" · ");
+  const sub = [longDay(), ...state, followed.length ? `You follow ${followed.length} stock${followed.length === 1 ? "" : "s"}` : loadingFollowed ? null : "You follow no stocks yet"].filter(Boolean).map(afterDot).join(" · ");
   const glanceIds = (shown.filter((w) => (GLANCE as readonly string[]).includes(w.id)).map((w) => w.id)) as (typeof GLANCE)[number][];
   const glanceLabel = (id: string) => id === "portfolio" ? `Equity (${heldPick.size} ${heldPick.size === 1 ? "share" : "shares"})` : id === "mfglance" ? `Mutual funds${mfN != null ? ` (${mfN} ${mfN === 1 ? "fund" : "funds"})` : ""}` : `ETFs${etfN != null ? ` (${etfN} ${etfN === 1 ? "ETF" : "ETFs"})` : ""}`;
   const glanceOn = glanceIds.find((id) => GLANCE_KEY[id] === ui.glance) ?? glanceIds[0];
@@ -223,6 +229,7 @@ export function Dashboard() {
         {!shown.length && <Card id="empty" title="Nothing to show here"><p className="dsh-note">Every block is switched off. <button type="button" className="dsh-link" onClick={() => setEdit(true)}>Open Customise</button> to turn some on.</p></Card>}
       </div>
       <PageFaqs inline />
+      <PageDisclaimer inline />{/* task #607: the Disclaimer box straight under the questions, then the sources line, as on the Mutual fund pages */}
       <p className="dsh-fine">Describes prices, flows and company health from filings and prices; not a recommendation. Information only, not investment advice.</p>
     </div>
     </DxProvider>

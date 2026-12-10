@@ -17,4 +17,31 @@
 .aeng-say { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); color: var(--text); }
 .aeng-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
 .aeng-t caption { text-align: left; color: var(--muted); font-size: var(--fs-13); padding-bottom: 6px; }
-@media (max-width: 720px) { .aeng-modes { grid-template-columns: minmax(0, 1fr); } }
+.aeng-modes:has(.aeng-m:nth-of-type(5)) { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+/* Owner, 7 Dec 2026: Perplexity as a third engine, a split by members, a route by kind of question, the fallback order and daily budgets */
+.aeng-box { border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 10px 12px 4px; margin: 0 0 12px; min-width: 0; }
+.aeng-box legend { font-weight: 600; padding: 0 4px; }
+.aeng-box .btn { margin: 0 0 10px; }
+.aeng-bad { color: var(--loss); }
+.aeng-prices { list-style: none; padding: 0; display: grid; gap: 2px; }
+.aeng-order { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+.aeng-order li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.aeng-order li span { min-width: 12em; }
+.aeng-order .btn { margin: 0; min-width: 44px; min-height: 36px; }
+.aeng-budgets { display: grid; gap: 4px; }
+.aeng-route { table-layout: fixed; width: 100%; }
+.aeng-route th[scope="row"] { font-weight: 500; overflow-wrap: anywhere; }
+.aeng-route select { width: 100%; min-width: 0; max-width: 18em; }
+.aeng-budgets input { width: 8em; }
+/* Console > FinLit AI > Cost */
+.acost-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.acost-range { display: flex; flex-wrap: wrap; gap: 6px; }
+.acost-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.acost-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); height: 100%; }
+.acost-tile b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+.acost-tile span { font-size: var(--fs-13); }
+.acost-t td, .acost-t th { font-variant-numeric: tabular-nums; }
+.acost-t caption { text-align: left; color: var(--muted); font-size: var(--fs-13); padding-bottom: 6px; }
+.acost-d { margin: 0 0 12px; }
+.acost-d summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+@media (max-width: 720px) { .aeng-modes, .aeng-modes:has(.aeng-m:nth-of-type(5)) { grid-template-columns: minmax(0, 1fr); } .acost-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

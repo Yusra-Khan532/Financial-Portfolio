@@ -178,7 +178,7 @@ def test_top_large_gates_each_fail_and_count_text():
     rows[5]["metrics"] = json.dumps({**json.loads(rows[5]["metrics"]), "pct_from_high": 31}); rows[5]["symbol"] = "G_HIGH"; prism["G_HIGH"] = pz()
     body = engine.run(frame(rows, prism), BY_ID["highest-rated-large"])
     got = syms(body)
-    assert not set(bad) & set(got) and "G_HIGH" not in got and len(tops(body)) == 10 and body["listText"] == f"{body['count']} pass · the top 10 first"
+    assert not set(bad) & set(got) and "G_HIGH" not in got and len(tops(body)) == 10 and body["listText"] == f"{body['count']} pass · The top 10 first"
     assert all(s.startswith("L") or s in bad or s == "G_HIGH" for s in got)
 
 
@@ -659,7 +659,7 @@ def test_a_long_screen_keeps_every_ranked_row_for_paging_and_a_top_10_is_followe
     assert body["count"] == 60 and body["shown"] == 25 and body["pageSize"] == 25 and len(body["exportRows"]) == 60 and "listText" not in body
     assert [r["position"] for r in body["exportRows"]] == list(range(1, 61)) and body["exportRows"][:25] == body["rows"]
     top = engine.run(frame(uni(), with_prism(uni())), BY_ID["highest-rated-large"])
-    assert top["pageSize"] == 25 and len(tops(top)) == 10 and top["listText"].endswith("the top 10 first") and top["rows"][0]["rank"] == 1
+    assert top["pageSize"] == 25 and len(tops(top)) == 10 and top["listText"].endswith("The top 10 first") and top["rows"][0]["rank"] == 1
     assert "pageSize" not in engine.run(frame(theme_universe(), {}, theme_eval=None), BY_ID["sector-themes"])
 
 

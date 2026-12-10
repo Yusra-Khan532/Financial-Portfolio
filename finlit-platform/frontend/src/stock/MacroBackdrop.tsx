@@ -3,6 +3,7 @@
 import { Link } from "react-router";
 import { useMacroSectors, labelTone, reasonText } from "../lib/macroSectors";
 import { Row } from "./HeaderScore";
+import { capFirst } from "../lib/dots";
 
 export function MacroBackdrop({ symbol }: { symbol: string }) {
   const q = useMacroSectors(symbol, !!symbol);
@@ -13,7 +14,7 @@ export function MacroBackdrop({ symbol }: { symbol: string }) {
   return (
     <Row label="Macro backdrop" className="mb-line">
       <span className={"msi-l " + labelTone(s.label)} title={`${s.name}: ${Math.round(s.score)} out of 100 (50 is neutral). ${q.data.disclaimer}`}>{s.label}</span>
-      <span className="mb-s">{s.name} · {Math.round(s.score)}/100 · {s.reasons.map(reasonText).join(", ")}</span>
+      <span className="mb-s">{s.name} · {Math.round(s.score)}/100 · {capFirst(s.reasons.map(reasonText).join(", "))}</span>
       <Link to="/macro#sector-impact" className="mb-more">How it works</Link>
       {!q.data.switchedOn && <span className="faint mb-prev">Preview: administrators only</span>}
     </Row>

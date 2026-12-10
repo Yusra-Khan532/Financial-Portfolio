@@ -66,7 +66,7 @@ describe("18 News and filings (S1)", () => {
   it("the latest in each group: results, the dividend (titled from actions), shares, orders", () => {
     expect(highlights(fs, raw.actions as Events["actions"]).map((h) => [h.group, h.title, h.filing.date])).toEqual([
       ["res", "Financial results for the period ended September 30, 2026.", "2026-11-12"],
-      ["div", "Interim dividend · ₹0.65 per share · record date 18 Nov 2026", "2026-11-12"],
+      ["div", "Interim dividend · ₹0.65 per share · Record date 18 Nov 2026", "2026-11-12"],
       ["shr", "Allotment of 77,41,935 securities pursuant to Qualified Institution Placement at its meeting…", "2026-10-12"],
       ["ord", "Bagging/Receiving of orders/contracts", "2026-10-01"]]);
   });

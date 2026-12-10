@@ -20,11 +20,11 @@ describe("the top of the page: the score and one tile per tab", () => {
     expect(g.map((t) => [t.k, t.v])).toEqual([["Portfolio", "Average · 60"], ["Diversification analytics", "74 · Fairly spread"], ["Risk analytics", "Above · β 1.31"]]);
     expect(g[0].sub).toBe("Average FinLit Prism of your shares: 1 strong · 0 healthy · 1 average · 1 weak");
     expect(JSON.stringify(g[0])).not.toMatch(/Mixed|Watch|Fair\b|\bIQ\b/);
-    expect(g[1].sub).toBe("9 macro sectors · 13 sectors · 22 industries · three of the four sizes");
-    expect(topTiles(LIST, PAGE, "prism", { industries: 22, sizes: 4, macro: 9, sectors: 13 })[1].sub).toBe("9 macro sectors · 13 sectors · 22 industries · all four sizes");
+    expect(g[1].sub).toBe("9 macro sectors · 13 sectors · 22 industries · Three of the four sizes");
+    expect(topTiles(LIST, PAGE, "prism", { industries: 22, sizes: 4, macro: 9, sectors: 13 })[1].sub).toBe("9 macro sectors · 13 sectors · 22 industries · All four sizes");
     expect(g[2].sub).toBe("Against the index: bigger swings, 27.1% a year vs 14.4%");
     const s = topTiles(LIST, PAGE, "finlit", { industries: 22, sizes: 3 });
-    expect([s[0].v, s[0].sub]).toEqual(["FinLit Prism · see plans", "3 shares, listed without a score on this plan"]);
+    expect([s[0].v, s[0].sub]).toEqual(["FinLit Prism · See plans", "3 shares, listed without a score on this plan"]);
     expect(JSON.stringify(s)).not.toMatch(/\bIQ\b|Mixed|Watch/);
   });
   it("the whole tile opens its tab, by click and by Enter or Space; its ⓘ does not", () => {

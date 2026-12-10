@@ -89,6 +89,7 @@ const UPLOAD_NOTE = <>
             <p>A CAS (Consolidated Account Statement) from NSDL or CDSL lists the shares in every demat account you have, at every broker, with the number of shares. NSDL or CDSL emails it to you every month in which your holdings changed (look for "Consolidated Account Statement"), and both let you ask for one on their websites. Its password is usually your PAN in capitals.</p>
             <p>Upload the PDF here. It is read on your device; only the ISINs are sent, to be looked up, and the quantities are added up across your accounts. Nothing is sent to a broker.</p></details>
 </>;
+import { afterDot, capFirst } from "../lib/dots";
 
 /** Task #385: the steps are built in the page (stepsOf), so the section bar and the steps cannot drift apart. Kept for reference: the live bar's names. */
 export const SECS_274: Record<TabKey, { label: string; secs: Sec[] }> = {
@@ -285,7 +286,7 @@ export function HoldingsPage() {
     const plainHead = amounts ? addedMessage("file", plainTake, updated, amounts.price).replace(/\.$/, "") : take.length ? `Added ${take.length} ${take.length === 1 ? "share" : "shares"}` : "Nothing new to add";
     const head = amounts?.book ? [tradesMessage({ ...tr, dated: !!amounts.book.day, kind: amounts.book.kind }).replace(/\.$/, ""), plainTake.length || updated ? plainHead : ""].filter(Boolean).join("; ") : plainHead;
     toast([head, check.length ? `${check.length} to check (listed below)` : "", skipLeft.length ? `${skipLeft.length} not added (reasons below)` : "",
-      miss.length ? `${miss.length} not recognised (listed below)` : "", fresh.length > room ? `your plan holds up to ${cap}` : ""].filter(Boolean).join(" · ") + ".");
+      miss.length ? `${miss.length} not recognised (listed below)` : "", fresh.length > room ? `your plan holds up to ${cap}` : ""].filter(Boolean).map(afterDot).join(" · ") + ".");
   };
   /** The Add shares window's rows: a row with a quantity is a buy, one without follows the share by name (rowsToChanges); the plan's limit holds. */
   const saveRows = (rows: AddRow[]) => {
@@ -383,7 +384,7 @@ export function HoldingsPage() {
   const kf = portfolioKeyFigs(shares, model === "prism"), kfTrend = kf.find((c) => c.q === "Are their prices rising?");
   const lines385 = {
     wc: !wcQ.q.data ? "Reading what your companies filed…" : `${countOf(wcQ.rows.length, "update")} from ${wcFiled} of your ${countOf(symbols.length, "company")} in the last ${wcQ.q.data.days ?? 90} days`,
-    trend: kfTrend ? `${kfTrend.big} ${kfTrend.ans}${kfTrend.sub ? ` · ${kfTrend.sub}` : ""}` : "Where each share's short-term trend sits against its long-term one",
+    trend: kfTrend ? `${kfTrend.big} ${kfTrend.ans}${kfTrend.sub ? ` · ${capFirst(kfTrend.sub)}` : ""}` : "Where each share's short-term trend sits against its long-term one",
     peers: peerSentence(shares).split(/(?<=\.)\s/)[0],
     leaders: "Your laggards against the #1 share of their peer group",
     themes: thShares ? `${thShares.placed} of ${countOf(thShares.total, "share")} ${thShares.placed === 1 ? "is" : "are"} placed in a theme; ${countOf(thShares.themes.length, "main theme")} between them.` : "Reading Discover's themes…",

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { dateIN } from "../lib/format";
 import { COMPLIANCE, PART_NAMES, citeUrl, citedPages, shares, shortName, useCompanyBrief, type Brief, type BriefReply, type Cite, type Doc, type MixSide } from "../lib/companyBrief";
 import "../styles/company-brief.css";
+import { capFirst } from "../lib/dots";
 
 type Chips = Record<string, string>;
 const day = (s?: string | null) => (s ? dateIN(s) : "");
@@ -48,7 +49,7 @@ function MixStrips({ mix, docs, chips }: { mix: NonNullable<Brief["mix"]>; docs:
   const pct = (sd: MixSide | undefined, n: string) => shares(sd).find((r) => r.name === n)?.pct;
   return (
     <section aria-label="Where the money comes from" className="cb-sec">
-      <h3>Where the money comes from{mix.period ? <span className="cb-faint"> · {mix.period}</span> : null}</h3>
+      <h3>Where the money comes from{mix.period ? <span className="cb-faint"> · {capFirst(mix.period)}</span> : null}</h3>
       {sides.map(([label, sd]) => (
         <div className="cbr-strip" key={label}>
           <span className="cbr-sl">{label}</span>
@@ -70,7 +71,7 @@ function GroupRows({ g, name, docs, chips }: { g: NonNullable<Brief["group"]>; n
   const rows = all ? g.rows : g.rows.slice(0, 6);
   return (
     <section aria-label="How the group is held" className="cb-sec">
-      <h3>How the group is held{g.as_of ? <span className="cb-faint"> · as of {g.as_of}</span> : null}</h3>
+      <h3>How the group is held{g.as_of ? <span className="cb-faint"> · As of {g.as_of}</span> : null}</h3>
       <ul className="cbr-group">{rows.map((r, i) => (
         <li key={i}>
           <div className="cbr-gn"><b>{r.name}</b>{r.what ? <span className="cb-faint cb-block">{r.what}</span> : null}{r.note ? <span className="cb-faint cb-block">{r.note}</span> : null}</div>
@@ -124,8 +125,8 @@ export function BriefBody({ r }: { r: Extract<BriefReply, { state: "published" }
         <div className="cb-meta">
           <span className="cb-badge cbr-full">Full brief</span>
           {r.publishMode === "auto"
-            ? <span className="cb-faint" title="No person has read this brief. A program confirmed that every quoted number and name is on the filing page it cites.">Checked automatically · written {day(r.asOf)}</span>
-            : <span className="cb-faint">Reviewed{r.reviewedAt ? ` ${day(r.reviewedAt)}` : ""} · filings to {day(r.asOf)}</span>}
+            ? <span className="cb-faint" title="No person has read this brief. A program confirmed that every quoted number and name is on the filing page it cites.">Checked automatically · Written {day(r.asOf)}</span>
+            : <span className="cb-faint">Reviewed{r.reviewedAt ? ` ${day(r.reviewedAt)}` : ""} · Filings to {day(r.asOf)}</span>}
         </div>
       </div>
       {r.stale && <p className="cb-warn" role="status">No newer filing has been read for over four months, so this brief may be behind. Check the dates on each line.</p>}
@@ -171,7 +172,7 @@ export function BriefBody({ r }: { r: Extract<BriefReply, { state: "published" }
           {r.checks.method ? <p className="cb-faint">{r.checks.method}</p> : null}
           <ul className="cb-src">{cited.map(({ key, doc, pages }) => { const href = citeUrl(doc); return (
             <li key={key}><span className="cb-sk">{chips[key] || key}</span>
-              <span className="cb-st">{href ? <a href={href} target="_blank" rel="noopener noreferrer">{doc.title}</a> : doc.title}<span className="cb-faint"> · {doc.kind}{doc.date ? ` · ${day(doc.date)}` : ""}</span></span>
+              <span className="cb-st">{href ? <a href={href} target="_blank" rel="noopener noreferrer">{doc.title}</a> : doc.title}<span className="cb-faint"> · {capFirst(doc.kind)}{doc.date ? ` · ${capFirst(day(doc.date))}` : ""}</span></span>
               {pages.length > 0 && <span className="cb-sp">Pages cited: {pages.map((pg, i) => { const h = citeUrl(doc, pg); return <span key={pg}>{i ? ", " : ""}{h ? <a href={h} target="_blank" rel="noopener noreferrer">{pg}</a> : pg}</span>; })}</span>}</li>); })}</ul>
           <section aria-label="What is not covered" className="cb-sec"><h3>What is not covered</h3>
             {b.gaps?.length ? <ul className="cb-gaps">{b.gaps.map((g, i) => <li key={i}>{g}</li>)}</ul> : <p className="cb-faint">The writer listed nothing as missing.</p>}</section>

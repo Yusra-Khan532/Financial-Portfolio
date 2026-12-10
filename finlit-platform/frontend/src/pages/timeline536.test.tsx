@@ -104,7 +104,7 @@ describe("#536 every company: the Announcement type and its Subtype", () => {
     await waitFor(() => expect(subSel()!.options.length).toBe(4));
     fireEvent.change(subSel()!, { target: { value: "Integrated Filing- Financial" } });
     await waitFor(() => expect(st.asked.some((u) => u.startsWith("/api/feed?") && u.includes("topic=results") && u.includes("category=Integrated%20Filing-%20Financial"))).toBe(true));
-    expect(document.querySelector(".ctl-hint")!.textContent).toBe("Results · Integrated Filing- Financial · newest first");
+    expect(document.querySelector(".ctl-hint")!.textContent).toBe("Results · Integrated Filing- Financial · Newest first");
     expect(screen.getByRole("button", { name: /Filters \(2 on\)/ })).toBeTruthy();
     fireEvent.click(within(filters()).getByRole("button", { name: "Reset filters" }));
     expect(typeSel().value).toBe("");

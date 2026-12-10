@@ -20,7 +20,7 @@ export function OwnFacts({ ins }: { ins?: OwnInsights }) {
         </div>
       </section>
       <section className="ow-card" aria-labelledby="ow-named">
-        <div className="ow-sec-h"><h3 id="ow-named" className="ow-h3">Largest institutional holders</h3><span className="ow-small ow-muted">1% or more · a year ago → now</span></div>
+        <div className="ow-sec-h"><h3 id="ow-named" className="ow-h3">Largest institutional holders</h3><span className="ow-small ow-muted">1% or more · A year ago → now</span></div>
         {holders.length ? holders.map((h) => (
           <div className="ow-holder" key={h.name}><span title={GROUP_WORD[h.group] ? `${GROUP_WORD[h.group]} institution` : undefined}>{h.name}</span><span className="ow-muted">{h.year_ago == null ? "–" : pc2(h.year_ago)} →</span><b>{pc2(h.now)}</b></div>
         )) : <p className="ow-note">{why ?? (prem?.has.holders === false && prem ? "The data provider lists no holder of 1% or more for this company." : "No named holder of 1% or more is listed for this company.")}</p>}

@@ -52,7 +52,7 @@ describe("ETF accounts, buys and sales (pack C2, C5, C6)", () => {
     await open();
     expect([...document.querySelectorAll("table.x-grp th.x-g")].map((t) => t.textContent)).toEqual(["What you paid", "What it is worth now", "Gain or loss"]);
     const heads = [...document.querySelectorAll("table.x-grp thead tr:last-child th")].map((t) => t.textContent!.replace(/[▲▼]/g, "").trim());
-    expect(heads).toEqual(["ETF", "Tracks · type", "Qty", "Avg buy price", "Invested", "Price", "1 day", "Value now", "₹", "%", "1 year", "3 years", "5 years", "Expense ratioi"]);   // "i": the column's ⓘ
+    expect(heads).toEqual(["ETF", "Tracks · Type", "Qty", "Avg buy price", "Invested", "Price", "1 day", "Value now", "₹", "%", "1 year", "3 years", "5 years", "Expense ratioi"]);   // "i": the column's ⓘ
     const nifty = screen.getByRole("button", { name: "Edit NIFTYBEES" }).closest("tr")!;
     expect(nifty.querySelector("td.x-qty")!.textContent).toMatch(/^302 buys · 1 sale/);
     expect(document.querySelector("tr.x-tot")!.textContent).toMatch(/^Total · 6 ETFs in 2 portfolios₹20,100/);   // NIFTYBEES 8,100 + GOLDBEES 12,000; four ETFs have no buys yet

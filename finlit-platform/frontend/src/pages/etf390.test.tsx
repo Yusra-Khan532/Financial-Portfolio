@@ -96,11 +96,11 @@ describe("Top of the page (T1–T6, F3)", () => {
     expect(r.container.querySelectorAll(".px-cb li")).toHaveLength(5);
     expect(r.container.querySelector(".px-cbm")).toBeNull();
   });
-  it("T3–T5, F3: the view cards say You are here / Open →; Your ETFs counts the ETFs (not the cost again); Risk reads 'Lower · moves 0.62×'", async () => {
+  it("T3–T5, F3: the view cards say You are here / Open →; Your ETFs counts the ETFs (not the cost again); Risk reads 'Lower · Moves 0.62×'", async () => {
     await show();
     const cards = [...document.querySelectorAll("button.px-vw")];
     expect(cards.map((b) => b.querySelector(".px-k em")!.textContent)).toEqual(["You are here", "Open →", "Open →"]);
-    expect(cards.map((b) => b.querySelector(".px-v")!.textContent)).toEqual(["6 ETFs", "85 companies", "Lower · moves 0.62×"]);
+    expect(cards.map((b) => b.querySelector(".px-v")!.textContent)).toEqual(["6 ETFs", "85 companies", "Lower · Moves 0.62×"]);
     expect(cards[0].querySelector(".px-x")!.textContent).toBe("HNGSNGBEES trades 6.42% above its value");
     expect(cards[2].querySelector(".px-x")!.textContent).toBe("Swings 11.6% a year; the Nifty 500 14.4%");
     expect(document.body.textContent).not.toMatch(/seen three ways|Not opened yet|views opened|β/);
@@ -145,7 +145,7 @@ describe("Data as of (T7)", () => {
     fireEvent.click(document.querySelectorAll("button.px-vw")[1]);
     expect(asOf()).toBe("Data as ofPrices close of 23 Nov·Holdings each fund house’s 31 Oct 2026 file");
     fireEvent.click(document.querySelectorAll("button.px-vw")[2]);
-    expect(asOf()).toBe("Data as ofPrices close of 23 Nov·Risk figures weekly prices, past year · swings and falls over 3 years");
+    expect(asOf()).toBe("Data as ofPrices close of 23 Nov·Risk figures weekly prices, past year · Swings and falls over 3 years");
   });
 });
 

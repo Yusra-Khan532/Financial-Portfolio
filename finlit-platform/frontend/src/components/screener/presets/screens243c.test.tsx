@@ -56,7 +56,7 @@ describe("a new screen", () => {
   it("its only saved list shows the first-list pill, and Left the list says none yet", () => {
     const s = [{ date: "2026-11-19", count: 10, joined: null, left: null, prev: null, rulesUpdated: false, status: "first" as const, saved: true }];
     render(<DateBar sessions={s} asOn={null} setAsOn={() => {}} list={{ date: "2026-11-19", latest: "2026-11-19", count: 10, joined: null, left: null, prev: null, first: "2026-11-19", rulesUpdated: false }} />);
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("New screen · first list, after the 19 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("New screen · First list, after the 19 Nov close");
     cleanup();
     render(<MemoryRouter><LeftDrop rows={[]} counts={{ on: 0, upto: 0, after: 0 }} asOn={null} latest="2026-11-19" first="2026-11-19" mode="on" setMode={() => {}} /></MemoryRouter>);
     expect(document.querySelector("details.psx3-left summary")!.textContent).toBe("Left the listNone yet. This is the screen's first list.");

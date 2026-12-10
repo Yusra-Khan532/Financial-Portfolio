@@ -11,6 +11,6 @@ const TEXT = {
 /** `children` (task #391, developer file 41 v4 E2): a page's own disclaimer paragraphs in the same box (All my investments); without it, the kind's text. */
 export function PortfolioDisclaimer({ kind = "all", children }: { kind?: keyof typeof TEXT | "all"; children?: ReactNode }) {
   return (
-    <div className="pdisc" role="note" aria-labelledby={`pdisc-${kind}`}><h2 id={`pdisc-${kind}`}>Disclaimer</h2>{children ?? (kind !== "all" ? <p>{TEXT[kind]}</p> : null)}</div>
+    <div className="pdisc" data-own-disc="" role="note" aria-labelledby={`pdisc-${kind}`}><h2 id={`pdisc-${kind}`}>Disclaimer</h2>{children ?? (kind !== "all" ? <p>{TEXT[kind]}</p> : null)}</div>
   );
 }

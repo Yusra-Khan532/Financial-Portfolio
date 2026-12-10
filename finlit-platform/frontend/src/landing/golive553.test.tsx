@@ -15,7 +15,7 @@ vi.mock("../lib/config", () => ({ get SHOW_PRICES() { return flag.on; } }));
 
 import { GoLiveCompare, GoLiveMarkup } from "./GoLiveMarkup";
 import { initGoLive } from "./golive";
-import { AREAS, CLIPS, PLANS, TOOL_COUNT, inPlan } from "./goliveData";
+import { AREAS, CLIPS, PLANS, TOOL_COUNT, inPlan, roundedCount } from "./goliveData";
 import { offerPriceText, planOffers, rupees } from "../lib/planOffer";
 import { plansDescription } from "../pages/Plans";
 import { priceText } from "./__fixtures__/priceText553";
@@ -189,7 +189,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect([nj[2], nj[6], nj[7]]).toEqual(["Free", "/news/journal", "2026-12-05"]);
     expect(MENU.flatMap((g) => g.items).find((i) => i.to === "/news/journal")?.added).toBe("2026-12-05");
     expect(nj[3]).toBe("World and market news written by the FinLit team: what happened, where, and what it means for Indian markets, with every source and its date.");
-    expect(nj[9]!.map((f) => [f[0], f[1]])).toEqual([["Written by FinLit", "Our own team, not a feed"], ["Every source", "Named, with its date"], ["What it means", "For Indian markets"], ["Beside the filings", "Live from the exchanges"]]);
+    expect(nj[9]!.map((f) => [f[0], f[1]])).toEqual([["Written by FinLit", "Our own team · Not a feed"], ["Every source", "Named · With its date"], ["What it means", "For Indian markets"], ["Beside the filings", "Live from the exchanges"]]);
     expect(TOOL_COUNT).toBe(ALL.length);
     expect(ALL).toEqual(expect.arrayContaining(["News Journal", "SIP Pulse"]));
     expect(AREAS.flatMap((a) => a.tools.map((t) => t[1]))).not.toEqual(expect.arrayContaining([expect.stringMatching(/F&O|Academy/)]));   // F&O Academy stays off
@@ -203,25 +203,34 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     const { container, stop } = landing();
     const n = PLANS.n, c = PLANS.cnt;
     expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual([c[0], c[3], c[4], c[1], c[2], CMB_N].map((x) => `${x} of ${n} tools`));
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${n} tools. One score underneath.`);
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(n)} tools. One score underneath.`);   // task #596: 40+
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${n} tools in 6 areas`);
     act(() => { (container.querySelector('.lp-ex-a [data-area="4"]') as HTMLElement).click(); });
     expect(container.querySelector(".lp-ex-k")!.textContent).toMatch(/^Follow the market · 10 tools/);
     stop();
   });
-  it("the plans table's row under Market: News Journal · Written by the FinLit team · every source dated, ticked in all six plans", () => {
+  it("the plans table's row under Market: News Journal · Written by the FinLit team · Every source dated, ticked in all six plans", () => {
     const g = PLANS.G.find((x) => x.id === "market")!;
     const r = g.rows.find((x) => x.n === "News Journal")!;
-    expect([r.k, r.v]).toEqual(["Written by the FinLit team · every source dated", ["Y", "Y", "Y", "Y", "Y", "Y"]]);
+    expect([r.k, r.v]).toEqual(["Written by the FinLit team · Every source dated", ["Y", "Y", "Y", "Y", "Y", "Y"]]);
     const { container, stop } = landing();
     act(() => { (container.querySelector('[data-cqg="market"]') as HTMLElement).click(); });
     const row = [...container.querySelectorAll(".lq-row")].find((x) => x.querySelector(".lq-n b")!.textContent!.startsWith("News Journal"))!;
-    expect(row.querySelector(".lq-n small")!.textContent).toBe("Written by the FinLit team · every source dated");
+    expect(row.querySelector(".lq-n small")!.textContent).toBe("Written by the FinLit team · Every source dated");
     expect(row.querySelectorAll(".lq-y")).toHaveLength(6);
     stop();
   });
+  it("task #596: the platform heading says 40+ tools (the count rounded down to the ten); the plans table keeps the exact counts", () => {
+    expect([roundedCount(9), roundedCount(10), roundedCount(45), roundedCount(49), roundedCount(50), roundedCount(61)]).toEqual(["9", "10+", "40+", "40+", "50+", "60+"]);
+    expect(TOOL_COUNT).toBeGreaterThanOrEqual(40);
+    const { container, stop } = landing();
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(TOOL_COUNT)} tools. One score underneath.`);
+    if (TOOL_COUNT < 50) expect(container.querySelector("#xt-title")!.textContent).toBe("Six areas. 40+ tools. One score underneath.");
+    expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${PLANS.n} tools in 6 areas`);
+    stop();
+  });
   it("'43' no longer appears in the site's copy (the heading is counted from the data)", () => {
-    expect(read("src/landing/GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {TOOL_COUNT} tools.");
+    expect(read("src/landing/GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {roundedCount(TOOL_COUNT)} tools.");
     for (const p of ["src/landing/GoLiveMarkup.tsx", "src/pages/Home.tsx", "public/llms.txt"]) expect(read(p), p).not.toMatch(/\b43 tools\b/);
   });
 });
@@ -338,6 +347,18 @@ describe("task #553 points 39-40, 74: the hero fills the first screen; Scroll to
     act(() => { cue.click(); });
     expect(scrolled).toEqual([["platform", { behavior: "smooth", block: "start" }]]);
     stop();
+  });
+  it("task #595: after a short scroll the cue fades out by itself, and it comes back at the top (no motion with reduce)", () => {
+    const { container, stop } = landing();
+    const cue = container.querySelector<HTMLElement>(".hh-top .fl-cue")!;
+    const at = (y: number) => { Object.defineProperty(window, "scrollY", { value: y, configurable: true }); act(() => { window.dispatchEvent(new Event("scroll")); }); return cue.classList.contains("fl-cue-off"); };
+    try {
+      expect(cue.classList.contains("fl-cue-off")).toBe(false);   // at the top it shows
+      expect([at(10), at(24), at(25), at(400), at(0)]).toEqual([false, false, true, true, false]);
+    } finally { Object.defineProperty(window, "scrollY", { value: 0, configurable: true }); stop(); }
+    const css = readFileSync(join(__dirname, "landing-overrides.css"), "utf8");
+    expect(css).toContain(".hh-top .fl-cue.fl-cue-off{opacity:0;visibility:hidden;pointer-events:none}");
+    expect(css).toContain("@media (prefers-reduced-motion:reduce){.hh-top .fl-cue{transition:none}}");
   });
   it("from 761px the hero is one screen under the header (--hero-h from the header's height); on a phone it keeps its natural height", () => {
     const hdr = document.createElement("header"); hdr.className = "top"; Object.defineProperty(hdr, "offsetHeight", { value: 65 }); document.body.prepend(hdr);

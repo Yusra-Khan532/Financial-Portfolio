@@ -8,6 +8,7 @@ import { dateIN, nf } from "../../lib/format";
 import { GROUPS, PARTS, counted, diffFrom, leads, numOf, rankIn, sgn, type Fund, type GroupKey, type Row } from "../../lib/fundCompare548";
 import { Dot, Info, tip } from "./ui";
 import { Spark } from "./charts";
+import { capFirst } from "../../lib/dots";
 
 const ARROW = <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
 export const lblCls = (l: string | null | undefined) => ({ Strong: "mfc-up", Healthy: "mfc-mint", Fair: "mfc-amber", Average: "mfc-amber", Weak: "mfc-weak", Poor: "mfc-down" } as Record<string, string>)[l ?? ""] ?? "";
@@ -82,7 +83,7 @@ export function Matrix({ picked, hl, gOpen, panel, row, onGroup, onRow, onAll, o
               <div className="mfc-ch">
                 <div className="mfc-cht"><Dot f={f} size={14} /><Link className="mfc-chn" to={`/funds/${f.code}`} title={f.name}>{f.short}</Link>
                   {picked.length > 2 && <button type="button" className="mfc-rm" onClick={() => onUntick(f.code)} aria-label={`Take ${f.name} out of the table`} title="Take out of the table">×</button>}</div>
-                <small>{f.amc} · {f.plan} · {f.option.replace(/\s*option$/i, "")}</small>
+                <small>{f.amc} · {capFirst(f.plan)} · {capFirst(f.option.replace(/\s*option$/i, ""))}</small>
                 <div className="mfc-chs">
                   {f.score.state === "ok" ? <><b>{nf(f.score.v!, 1)}</b><span className={"mfc-badge " + lblCls(f.score.label)}>{f.score.label}</span>
                     <span className="mfc-fp" {...tip(`${f.short}: score parts`, ...f.score.parts.map((p) => `${p.name}\t${p.v != null ? nf(p.v, 1) : "—"} ${p.word ?? ""}`))}>{f.score.parts.map((p, i) => <i key={p.k} title={PARTS[i][1]} style={{ height: `${Math.max(8, p.v ?? 0)}%`, background: f.color }} />)}</span></>

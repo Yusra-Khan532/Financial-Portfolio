@@ -44,6 +44,7 @@ import { GroupTip, PRISM_TIP } from "../GroupTip";
 import { TrendChip, trendTitle } from "../TrendChip";
 import { ColumnsButton, type ColItem, type ColSection } from "./ColumnsPanel";
 import { OPT_COLS, SECTOR_KEYS, optOfKey, toggleOpt, toggleShow, useScreenCols, type OptCol, type OptDef, type ScreenCols, type ShowCol } from "../../../lib/screenCols";
+import { afterDot, capFirst } from "../../../lib/dots";
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
 // with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
 // list stored before the box was renamed still reads "Behind and slowing".
@@ -140,7 +141,7 @@ export function tableColumns(cols: PresetColumn[]): PresetColumn[] {
 export function scoreWord(r: PresetRow): string | null {
   const w = typeof r.prism_label === "string" && r.prism_label.trim() ? r.prism_label.trim() : null;
   const st = typeof r.prism_status === "string" && r.prism_status.trim() && !/^rated$/i.test(r.prism_status.trim()) ? r.prism_status.trim().toLowerCase().replace(/_/g, " ") : null;
-  return w && st ? `${w} · ${st}` : w ?? (st ? st[0].toUpperCase() + st.slice(1) : null);
+  return w && st ? `${w} · ${capFirst(st)}` : w ?? (st ? st[0].toUpperCase() + st.slice(1) : null);
 }
 /** Task #542 (item 54): a row's FinLit Prism as the one score badge ("81 Strong"), with the status beside it when it is not "Rated"; null without a score. */
 export function prismBadgeOf(r: PresetRow): ReactNode {
@@ -223,7 +224,7 @@ const COL_TIP: Record<string, string> = {
 };
 /** A3/A4: the headings that change name in a list's table (the full name is in the sort label). */
 const HEAD_NAME: Record<string, string> = { price: "Close (₹)", prism_final: "Prism Fundamental" };
-const groupLabel = (g: Group, latest: string) => (g === "after" && latest ? `${GROUP_NAME.after} · to ${latest}` : GROUP_NAME[g]);
+const groupLabel = (g: Group, latest: string) => (g === "after" && latest ? `${GROUP_NAME.after} · To ${latest}` : GROUP_NAME[g]);
 const groupInfo = (g: Group) => (GROUP_TIP[g] ? <GroupTip name={GROUP_NAME[g]} text={GROUP_TIP[g]!} /> : g === "discover" ? <PsxInfo text={INFO_BAND_DISCOVER} label="From Discover" /> : null);
 
 /** Every column with no figure on this date (pack P5.2, L4, L10): the heading says NOT SAVED, the cells are hatched, the notes line says so once. */
@@ -257,9 +258,9 @@ function alsoCell(r: PresetRow, self: string, names: Record<string, string>): Re
   const ids = alsoOn(r, self), name = (x: string) => names[x] ?? x;
   if (!ids.length) return <td key="fl_also" className="psx-a-left"><span className="fl-steady">Only this list</span></td>;
   const warn = ids.filter((x) => WARN_LISTS.has(x)).map(name), calm = ids.filter((x) => !WARN_LISTS.has(x)).map(name);
-  return <td key="fl_also" className="psx-a-left fl-also" title={`Also on: ${[...warn, ...calm].join(" · ")}`}><b>{ids.length} {ids.length === 1 ? "list" : "lists"}</b>
-    {warn.length > 0 && <small className="fl-warn"><span aria-hidden="true">⚠ </span>{warn.join(" · ")}</small>}
-    {calm.length > 0 && <small>{calm.slice(0, 2).join(" · ")}{calm.length > 2 ? ` · +${calm.length - 2}` : ""}</small>}</td>;
+  return <td key="fl_also" className="psx-a-left fl-also" title={`Also on: ${[...warn, ...calm].map(afterDot).join(" · ")}`}><b>{ids.length} {ids.length === 1 ? "list" : "lists"}</b>
+    {warn.length > 0 && <small className="fl-warn"><span aria-hidden="true">⚠ </span>{warn.map(afterDot).join(" · ")}</small>}
+    {calm.length > 0 && <small>{calm.slice(0, 2).map(afterDot).join(" · ")}{calm.length > 2 ? ` · +${calm.length - 2}` : ""}</small>}</td>;
 }
 
 function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked, openChart, chartOn, first, newDay, empty, spark, slim, trnum = false, names = {} }: TableProps) {
@@ -315,7 +316,7 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
       {typeof r.sr_rank === "number" && <small>rank {nf(r.sr_rank, 0)}{typeof r.sr_ranked === "number" ? ` of ${nf(r.sr_ranked, 0)}` : ""}{typeof r.sr_rank_4w === "number" && r.sr_rank_4w !== 0 ? ` · ${r.sr_rank_4w > 0 ? "▲" : "▼"}${nf(Math.abs(r.sr_rank_4w), 0)} in 4 wk` : ""}</small>}</td>;
     if (c.key === "sr_rotation" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-rot is-" + String(r.sr_corner ?? "")}>{CORNER_WORD[String(r.sr_corner)] ?? v.split(" · ")[0]}</span>{v.includes(" · ") && <small>{v.split(" · ")[1]} in it</small>}</td>;
     if (c.key === "sr_pulse" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-pls is-" + String(r.sr_pulse_code ?? "")} style={pulseInk(r.sr_pulse_code)} title={pulseSay(r.sr_pulse_code as string) ?? undefined}>{pulseWord(r.sr_pulse_code as string, v)}</span>
-      <small>{[typeof r.sr_above50 === "number" ? `${nf(r.sr_above50, 0)}% above 50-day` : null, typeof r.sr_rebound === "string" ? `last broad bounce ${r.sr_rebound}` : null].filter(Boolean).join(" · ")}</small></td>;
+      <small>{[typeof r.sr_above50 === "number" ? `${nf(r.sr_above50, 0)}% above 50-day` : null, typeof r.sr_rebound === "string" ? `last broad bounce ${r.sr_rebound}` : null].filter(Boolean).map(afterDot).join(" · ")}</small></td>;
     if (c.key === "sr_peer" && typeof v === "string") return <td key={c.key} className="psx-a-left"><span className={"psx3-peer is-" + v.toLowerCase().replace(/\s+/g, "-")}>{v}</span></td>;
     if (c.key === "sr_tailwinds" && typeof v === "number") return <td key={c.key} className="psx-a-right"><span className={"psx3-twn is-" + Math.round(v)} title={`${nf(v, 0)} of the 4 facts line up`}>{nf(v, 0)}<small> of 4</small></span></td>;
     if (slim && c.key === "prism_final") { const b = prismBadgeOf(r), w = b ? null : scoreWord(r);   // task #504 (S19) and #542 (item 54): the score badge, number then word
@@ -355,10 +356,10 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
             onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,select")) openChart(r); }}>
             <td className="psx3-stk psx-n">{top ? <b className="psx-gold">{typeof r.rank === "number" ? r.rank : first + i + 1}</b> : <span>{typeof r.rank === "number" ? r.rank : first + i + 1}</span>}
               <input type="checkbox" className="psx-pick" checked={picked.includes(r.symbol)} onChange={() => setPicked((p) => (p.includes(r.symbol) ? p.filter((y) => y !== r.symbol) : [...p, r.symbol]))} aria-label={`Select ${r.symbol}`} /></td>
-            <td className="psx3-stk psx3-co psx-stock"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} className="psx-co" title={[r.symbol, [subOf(r), sizeOf(r) && `${sizeOf(r)} cap`].filter(Boolean).join(" · ")].filter(Boolean).join(" ")}><CoLogo symbol={r.symbol} name={r.name} size={24} />
+            <td className="psx3-stk psx3-co psx-stock"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} className="psx-co" title={[r.symbol, [subOf(r), sizeOf(r) && `${sizeOf(r)} cap`].filter(Boolean).map(afterDot).join(" · ")].filter(Boolean).join(" ")}><CoLogo symbol={r.symbol} name={r.name} size={24} />
               <span className="psx-cn"><span className="psx3-cl"><b title={codeNote(r)}>{titleOf(r)}</b>{isNew && <span className="psx3-tag new">New</span>}{(r.badges ?? []).some((b) => b.toLowerCase() === "provisional") && <span className="psx3-tag prov">Provisional</span>}
                 {(r.badges ?? []).filter((b) => b.toLowerCase() !== "provisional").map((b) => <Badge key={b} text={b} />)}</span>
-                <small>{[sizeOf(r) && `${sizeOf(r)} cap`, subOf(r), exchangeTag(r)].filter(Boolean).join(" · ")}</small></span></Link></td>{/* S19: the size first, so the "…" cuts the name's end, not the size */}
+                <small>{[sizeOf(r) && `${sizeOf(r)} cap`, subOf(r), exchangeTag(r)].filter(Boolean).map(afterDot).join(" · ")}</small></span></Link></td>{/* S19: the size first, so the "…" cuts the name's end, not the size */}
             {sparkOn && <td className={"psx-a-left psx3-spk" + (banded ? " fl-gs" : "")}><button type="button" className="psx3-spkb" aria-label={`Open the ${r.symbol} chart`} title="Open the chart" onClick={() => openChart(r)}>
               {spark?.[r.symbol] ? <MiniChart series={spark[r.symbol]} line height={32} /> : <span className="psx3-spk0" aria-hidden="true">{spark ? "–" : ""}</span>}<Icon name="line" /></button></td>}
             {cols.map((c) => cell(r, c))}
@@ -406,7 +407,7 @@ function Frame({ route, name, cardText, children, how, tools, meta, ason }: { ro
   /** task #504 (S14): the "List as on" line under the title, given the eyebrow to start it */ meta?: (eyebrow: ReactNode) => ReactNode; /** task #504 (S14): Top gainers' "As on" note, in the title's i */ ason?: string }) {
   const group = route.groups.find((g) => g.presets.some((p) => p.id === route.id));
   const card = group?.presets.find((p) => p.id === route.id);
-  const eyebrow = <span className="psx-eyebrow">{`Advanced · ${group?.name ?? "Prebuilt screen"}`}{card?.isNew && <span className="psx3-new">NEW</span>}</span>;
+  const eyebrow = <span className="psx-eyebrow">{`Advanced · ${capFirst(group?.name ?? "Prebuilt screen")}`}{card?.isNew && <span className="psx3-new">NEW</span>}</span>;
   const note = !!(cardText || card?.about || how?.length || ason);
   return (
     <section className="psx-screen card" aria-label={`Prebuilt screen: ${name}`}>
@@ -604,7 +605,7 @@ export function ScreenView({ route }: { route: PresetRoute }) {
       tools={banded ? <span className="psx3-seg2 psx-views" role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
         <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>)}</span> : undefined}>
       {!dated && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
-        <p className="psx-meta">{d ? <><b>{gainers ? `${nf(d.count, 0)} ${d.count === 1 ? "company" : "companies"}` : d.topCount ? `${nf(d.count, 0)} pass · the top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
+        <p className="psx-meta">{d ? <><b>{gainers ? `${nf(d.count, 0)} ${d.count === 1 ? "company" : "companies"}` : d.topCount ? `${nf(d.count, 0)} pass · The top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
           {!gainers && !d.listText && !d.topCount && !paged && d.shown !== d.count && <span>showing {nf(d.shown, 0)}</span>}
           {d.asOf && <span>{gainers ? `as of the ${day(d.asOf)} close` : `as of ${dateIN(d.asOf)}`}</span>}{d.priceDay && d.asOf && d.priceDay > d.asOf.slice(0, 10) && <span>price and day change: latest, {dateIN(d.priceDay)}</span>}</>
           : preset?.count != null ? <><b>{preset.listText || `${nf(preset.count, 0)} match`}</b>{preset.asOf && <span>as of {dateIN(preset.asOf)}</span>}</> : null}</p>)}
@@ -664,7 +665,7 @@ export function ScreenView({ route }: { route: PresetRoute }) {
       <Disclaimer text={d?.disclaimer} />
       {expand && d && (
         <ExpandLayer title={name} onClose={() => setExpand(false)}
-          line={`${past ? onDay : `Latest · ${onDay}`} · ${nf(fullQ.data?.available ?? d.available ?? d.count, 0)} companies · every column${nOn ? ` · ${nOn} ${nOn === 1 ? "filter" : "filters"} on` : ""}`}>
+          line={`${past ? onDay : `Latest · ${capFirst(onDay)}`} · ${capFirst(nf(fullQ.data?.available ?? d.available ?? d.count, 0))} companies · Every column${nOn ? ` · ${capFirst(nOn)} ${nOn === 1 ? "filter" : "filters"} on` : ""}`}>
           {!fullQ.data ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label="Loading the full table" />
             : <Table {...tableProps} cols={fullCols} rows={sortPresetRows(withOwnFields(fullQ.data.rows, d.id), sort)} first={0} />}
         </ExpandLayer>)}

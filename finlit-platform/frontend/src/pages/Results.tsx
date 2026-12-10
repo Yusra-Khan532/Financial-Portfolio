@@ -31,6 +31,7 @@ import "../styles/results-pack.css";
 import "../styles/results-calendar.css";
 import "../styles/merged-page.css";
 import { Link } from "react-router";
+import { capFirst } from "../lib/dots";
 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const monthOf = (iso: string) => new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 1);
@@ -161,7 +162,7 @@ export function ResultsPage() {
       <header className="sp-head rs-head mg-head card">
         <div>
           <p className="sp-eyebrow">Markets · Results</p>
-          <h1 className="ui-title">Results{q ? ` · ${q.fiscal}` : ""}</h1>
+          <h1 className="ui-title">Results{q ? ` · ${capFirst(q.fiscal)}` : ""}</h1>
           <p className="sp-desc">Who reports when, how each industry did, and every company's results for the quarter{q ? ` ended ${dayMonth(q.periodEnd, true)}` : ""}.</p>
           <nav className="rs-links" aria-label="Related pages">{([["/news", "News & filings"], ["/documents", "Annual reports & presentations"], ["/ipo", "IPO"]] as const).map(([href, label]) => <Link key={href} to={href} className="sp-link">{label} →</Link>)}</nav>
         </div>

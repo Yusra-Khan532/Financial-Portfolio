@@ -180,7 +180,7 @@ export function Hero({ report, actions }: { report: PrismReport; actions: Report
       </div>
       <ScoreScale rating={rating} />
       <div className="pzr-hero-foot">
-        <span>Calculated {istTime(report.createdAt)}{report.cached ? " · stored report" : ""}</span>
+        <span>Calculated {istTime(report.createdAt)}{report.cached ? " · Stored report" : ""}</span>
         {report.technical?.asOf && <span data-testid="tech-asof">Technical view as of {dateIN(report.technical.asOf)}{report.technical.refreshing ? " (updating)" : ""}</span>}
       </div>
       <p className="pzr-note">{PRISM_NOTE}</p>
