@@ -129,7 +129,7 @@ export function QbGuide({ onTry }: { onTry: (q: string) => void }) {
     <section className="card qb-guide" aria-labelledby="qb-guide-h">
       <div className="qb-sec-h">
         <div><h2 id="qb-guide-h">What Query builder does, and how to use it</h2>{open && <p className="qb-sub">A two-minute guide: combine a few conditions and let FinLit find the matching companies.</p>}</div>
-        <button type="button" className="btn sm qb-guide-t" aria-expanded={open} aria-controls="qb-guide-b" onClick={flip}>{open ? "Hide guide" : "Show guide"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button>
+        <button type="button" className="btn sm qb-guide-t" aria-expanded={open} aria-controls="qb-guide-b" onClick={flip}>{open ? "Hide guide" : "Show guide"}<Icon name={open ? "chevronUp" : "chevronDown"} size={16} /></button>
       </div>
       <div id="qb-guide-b" hidden={!open}>
         <div className="qb-what">
@@ -446,7 +446,7 @@ export function QueryBuilder() {
 
         <section className="card qb-examples" data-open={exOpen ? "yes" : "no"} aria-labelledby="qb-ex-h">
           <div className="qb-sec-h"><div><h2 id="qb-ex-h">Start with an example</h2><p className="qb-sub">Not sure what to search for? Choose a predefined strategy and customise it.</p></div>
-            <button type="button" className="btn sm qb-guide-t" aria-expanded={exOpen} aria-controls="qb-ex-b" onClick={() => setExOpen((o) => !o)}>{exOpen ? "Hide examples" : `Show examples${examples.length ? ` · ${capFirst(examples.length)}` : ""}`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={exOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button></div>
+            <button type="button" className="btn sm qb-guide-t" aria-expanded={exOpen} aria-controls="qb-ex-b" onClick={() => setExOpen((o) => !o)}>{exOpen ? "Hide examples" : `Show examples${examples.length ? ` · ${capFirst(examples.length)}` : ""}`}<Icon name={exOpen ? "chevronUp" : "chevronDown"} size={16} /></button></div>
           <div id="qb-ex-b" hidden={!exOpen}><div className="qb-exgrid">{examples.map((x) => { const on = text.trim() === x.query.trim(), n = conditionCount(x.query); return (
             <button key={x.id} type="button" className={"qb-ex" + (on ? " on" : "")} aria-pressed={on} onClick={() => pickExample(x.query)} aria-label={`${x.title}: ${x.about} Put it in the query box`}>
               <span className="qb-ex-h"><span className="qb-ex-ic" aria-hidden="true"><Icon name={EX_ICON[x.id] ?? "search"} /></span><b>{x.title}</b>{x.locked && <span className="qb-lk"><Icon name="lock" />{TIER[x.plan].n}</span>}</span>

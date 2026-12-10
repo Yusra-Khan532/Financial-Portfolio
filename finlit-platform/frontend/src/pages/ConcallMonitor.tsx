@@ -28,7 +28,7 @@ import { dateFormat } from "../lib/format";
 import "../styles/concall.css";
 import "../discovery/discover.css";
 import "../styles/concall-compact.css";
-import { ExtMark } from "../lib/icons";
+import { ExtMark, Icon } from "../lib/icons";
 import { capFirst } from "../lib/dots";
 
 const SUBTITLE = "Earnings call investor presentations and AI summaries, and upcoming result meets.";   // task #339: no recordings or transcripts   // the page's search description
@@ -41,8 +41,8 @@ const nf = (n: number) => n.toLocaleString("en-IN");
 type Panel = "ppt" | "summary";
 
 const ICON: Record<Panel, ReactNode> = {
-  ppt: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4z M12 15v4 M8 19h8 M8 12l3-3 2 2 3-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" /></svg>,
-  summary: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>,
+  ppt: <Icon name="monitor" size={16} />,
+  summary: <Icon name="sparkle" size={16} />,
 };
 const LABEL: Record<Panel, string> = { ppt: "PPT", summary: "AI summary" };
 
@@ -75,8 +75,8 @@ function PptPanel({ c }: { c: Call }) {
 
 /** Task #552: Hide / Show summary are small outlined buttons with a chevron, never an underlined link. */
 const TGL = "ui-btn ui-btn--secondary ui-btn--sm ccm-tgl";
-const Chev = ({ up = false }: { up?: boolean }) => <svg className={"ccm-chev" + (up ? " up" : "")} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-const Redo = () => <svg className="ccm-redo-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const Chev = ({ up = false }: { up?: boolean }) => <Icon name="chevronDown" size={16} className={"ccm-chev" + (up ? " up" : "")} />;
+const Redo = () => <Icon name="refresh" size={16} className="ccm-redo-i" />;
 
 function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; onHide?: () => void }) {
   const { user, plan } = useAuth();
@@ -127,7 +127,7 @@ function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; on
         : <p key={i} className="ccm-li" dangerouslySetInnerHTML={{ __html: pageRefs(bold(b.li)) }} />)}
       <div className="ccm-dl">
         <button type="button" className="btn primary ccm-dl-btn" disabled={pdf === "busy"} onClick={download}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <Icon name="download" size={20} />
           {pdf === "busy" ? "Preparing the PDF…" : "Download AI summary"}</button>
         <span className="ccm-dl-note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · The whole summary with its page references"}</span>
       </div>

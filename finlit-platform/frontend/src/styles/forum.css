@@ -50,7 +50,7 @@
 
 /* company list */
 .fo-co-search { position: relative; margin-bottom: 12px; }
-.fo-co-search svg { position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.fo-co-search svg { position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; --flic-w: 1.5px; transform: translateY(-50%); fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
 .fo-co-search input { width: 100%; box-sizing: border-box; height: 46px; padding: 0 14px 0 40px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--s1); color: var(--text); font: inherit; }
 .fo-co-search input:focus, .fo-search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
 .fo-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: 14px; }
@@ -75,7 +75,7 @@
 .fo-crumb a { color: var(--muted); text-decoration: none; } .fo-crumb a:hover { color: var(--gold); }
 .fo-crumb [aria-current] { color: var(--text); font-weight: 600; }
 .fo-crumb-back { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-ctl); }
-.fo-crumb-back svg, .fo-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fo-crumb-back svg, .fo-back svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fo-cp-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 18px !important; margin-bottom: 6px; }
 .fo-cp-id h1 { margin: 0 0 6px; overflow-wrap: anywhere; }
 .fo-cp-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: var(--fs-14); }
@@ -83,7 +83,7 @@
 .fo-cp-sub .up { color: var(--gain); font-weight: 600; } .fo-cp-sub .down { color: var(--loss); font-weight: 600; }
 .fo-cp-act { display: flex; gap: 8px; align-items: center; }
 .fo-cp-act .icon-only { width: 42px; padding: 0; }
-.fo-cp-act .icon-only svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fo-cp-act .icon-only svg { width: 20px; height: 20px; --flic-w: 1.6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .fo-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 14px 0 16px; overflow-x: auto; scrollbar-width: none; }
 .fo-tabs > * { flex: none; padding: 11px 14px; border: 0; background: none; color: var(--muted); font: 600 var(--fs-14) var(--sans); text-decoration: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .fo-tabs > :hover { color: var(--text); }
@@ -92,7 +92,7 @@
 /* discussion list */
 .fo-tl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
 .fo-start { gap: 8px; }
-.fo-start svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fo-start svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fo-search { flex: 1 1 200px; min-width: 0; }
 .fo-search input { width: 100%; box-sizing: border-box; height: 42px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--s1); color: var(--text); font: inherit; }
 .fo-sort { flex: none; }
@@ -110,7 +110,7 @@
 .fo-card-meta b { color: var(--text); font-weight: 600; }
 .fo-av { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 22%, var(--s2)); color: var(--text); font: 700 var(--fs-12)/1 var(--sans); flex: none; }
 .fo-cc { display: inline-flex; align-items: center; gap: 5px; }
-.fo-cc svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.fo-cc svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .fo-staff { font-style: normal; margin-left: 6px; }
 
 /* votes */
@@ -119,7 +119,7 @@
 .fo-vote button, .fo-vote-i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-ctl); border: 0; background: none; color: inherit; cursor: pointer; padding: 0; }
 .fo-vote-i { cursor: default; opacity: .55; }
 .fo-vote button:hover { background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold); }
-.fo-vote svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.fo-vote svg { width: 20px; height: 20px; --flic-w: 1.6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .fo-vote.on button { color: var(--gold); } .fo-vote.on svg { fill: currentColor; } .fo-vote.on b { color: var(--gold); }
 .fo-vote.row { flex-direction: row; gap: 2px; }
 .fo-vote.row button, .fo-vote.row .fo-vote-i { width: 30px; height: 30px; }

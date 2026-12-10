@@ -10,6 +10,7 @@ import { BOARD_NAME, DISCLAIMER, ago, buildTree, draftProblem, useForumMe, linki
 import "../../styles/search.css";
 import "../../styles/forum.css";
 import { coTitle, subLine, titleOf } from "../../lib/companyLabel";
+import { Icon } from "../../lib/icons";
 
 export const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
 const here = () => (typeof window !== "undefined" ? window.location.pathname + window.location.search : "/forum");
@@ -107,8 +108,8 @@ export function Composer({ symbol, thread, parent, onDone, onCancel, autoFocus }
   );
 }
 
-const Up = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 5 13h4.5v6h5v-6H19z" /></svg>;
-const Bubble = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>;
+const Up = () => <Icon name="upvote" size={20} />;
+const Bubble = () => <Icon name="bubble" size={16} />;
 const Avatar = ({ name }: { name: string }) => <span className="fo-av" aria-hidden="true">{(name || "m").slice(0, 1).toUpperCase()}</span>;
 
 /** Upvote: members vote on others' posts (one vote each, can take it back); everyone sees the count. */
@@ -181,7 +182,7 @@ export function ThreadList({ symbol, board = "", onOpen, linkTo = (t) => `/forum
           to mid-height and, on Safari (MacBook), the row came out shorter than its contents so the list below overlapped it */}
       {me?.signedIn && (!me.canPost || me.banned) && <div className="fo-join"><Writer quiet>{null}</Writer></div>}
       <div className="fo-tl-top">
-        {me?.canPost && !me.banned && !compose && <button type="button" className="btn primary fo-start" onClick={() => setCompose(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" /></svg>{startLabel}</button>}
+        {me?.canPost && !me.banned && !compose && <button type="button" className="btn primary fo-start" onClick={() => setCompose(true)}><Icon name="pencil" size={16} />{startLabel}</button>}
         <form className="fo-search" role="search" onSubmit={(e) => { e.preventDefault(); set("q", text.trim()); }}>
           <input type="search" aria-label="Search discussion titles" placeholder="Search titles" value={text} onChange={(e) => { setText(e.target.value); if (!e.target.value) set("q", ""); }} maxLength={60} />
         </form>
@@ -241,7 +242,7 @@ export function ThreadView({ id, onBack, backLabel, header }: { id: number; onBa
   const q = useQuery<Page<{ thread: Post; replies: Post[]; truncated?: boolean }>>({ queryKey: ["forum", "thread", id, "tree"], queryFn: () => apiGet(`/api/forum/threads/${id}?tree=1`), retry: false });
   const act = useMutation({ mutationFn: (f: () => Promise<unknown>) => f(), onSuccess: () => qc.invalidateQueries({ queryKey: ["forum"] }) });
   const refresh = () => qc.invalidateQueries({ queryKey: ["forum"] });
-  const back = onBack && <button type="button" className="fo-back" onClick={onBack}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{backLabel || "Back"}</button>;
+  const back = onBack && <button type="button" className="fo-back" onClick={onBack}><Icon name="chevronLeft" size={16} />{backLabel || "Back"}</button>;
   if (q.isPending) return <div className="fo-thread">{back}<div className="skeleton" style={{ height: 160, borderRadius: "var(--r-card)" }} /></div>;
   if (q.isError) return <div className="fo-thread">{back}<div className="fo-empty"><b>{q.error instanceof ApiError && q.error.status === 410 ? "This discussion was removed." : "This discussion is not available."}</b><span>It may have been removed, or it may belong to another plan's board.</span></div></div>;
   const { thread: t, replies } = q.data, tree = buildTree(replies, sort), open = t.status === "visible";

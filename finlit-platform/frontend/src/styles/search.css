@@ -29,7 +29,7 @@
 .gs-tabs button { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 15px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); background: transparent; color: var(--muted); font: 500 var(--fs-14) var(--sans); cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .15s; }
 .gs-tabs button:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
 .gs-tabs button.on { color: var(--on-gold); border-color: transparent; background: linear-gradient(135deg, var(--gold-2), var(--gold) 55%, var(--gold-deep)); font-weight: 600; box-shadow: 0 6px 16px -8px var(--gold); }
-.gs-tabs svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.gs-tabs svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; }
 .gs-tabs em { font: 600 var(--fs-12) var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: var(--ui-r-pill); background: var(--gold-soft); color: var(--gold); }
 .gs-tabs button.on em { background: rgba(0,0,0,.16); color: var(--on-gold); }
 
@@ -55,7 +55,7 @@
 .gs-logo-img { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 2px 6px -2px rgba(0,0,0,.25); padding: 4px; box-sizing: border-box; }
 .gs-logo-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .gs-logo-txt { color: #fff; font-family: var(--sans); font-weight: 700; letter-spacing: .02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
-.gs-logo-news { background: var(--info-soft); color: var(--info); } .gs-logo-news svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.gs-logo-news { background: var(--info-soft); color: var(--info); } .gs-logo-news svg { width: 24px; height: 24px; --flic-w: 1.75px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 
 .gs-main { min-width: 0; display: grid; gap: 3px; }
 .gs-t { font: 600 var(--fs-16) var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
@@ -85,14 +85,14 @@
 .gs-ring b { position: relative; font: 700 var(--fs-13) var(--mono); color: var(--rc); }
 .gs-band { font: 600 var(--fs-12) var(--sans); letter-spacing: .04em; color: var(--rc, var(--faint)); white-space: nowrap; }
 .gs-lock .gs-ring { border-radius: 50%; border: 1.5px dashed var(--border-strong); color: var(--t-silver); }
-.gs-lock .gs-ring svg { position: static; transform: none; width: 52%; height: 52%; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.gs-lock .gs-ring svg { position: static; transform: none; width: 20px; height: 20px; --flic-w: 1.6px; fill: none; stroke: currentColor; }
 .gs-lock .gs-band { color: var(--t-silver); }
 .gs-none .gs-ring { width: 38px; height: 38px; border-radius: 50%; border: 1.5px dashed var(--border); }
 .gs-metric .gs-ring { width: auto; min-width: 54px; height: 26px; padding: 0 8px; border-radius: var(--r-ctl); border: 0; font: 700 var(--fs-13) var(--mono); background: var(--s3); }
 .gs-pct.up { color: var(--gain); background: var(--gain-soft); } .gs-pct.down { color: var(--loss); background: var(--loss-soft); }
 
 .gs-tag { justify-self: end; display: inline-flex; align-items: center; gap: 4px; font: 600 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: var(--ui-r-mark); border: 1px solid var(--border); color: var(--faint); white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
-.gs-tag svg { width: 11px; height: 11px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.gs-tag svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; fill: none; stroke: currentColor; }
 .gs-tag.t-stock { color: var(--k1); border-color: color-mix(in srgb, var(--k1) 40%, transparent); }
 .gs-tag.t-mf { color: var(--k3); border-color: color-mix(in srgb, var(--k3) 40%, transparent); }
 .gs-tag.t-etf { color: var(--k7); border-color: color-mix(in srgb, var(--k7) 40%, transparent); }

@@ -2,6 +2,7 @@
 GitHub Actions, a Kaggle notebook and an Oracle helper all run this same file, and need nothing but a checkout and Python.
 
     python -m finlit.world.offload.client world-betas --runner github [--run-id RUN] [--skip-if-fresh-hours 20]
+    python -m finlit.world.offload.client factor-betas --runner github [--run-id RUN] [--skip-if-fresh-hours 20]   (Part 14a)
 
 Environment: OFFLOAD_SECRET (required), OFFLOAD_BASE_URL (default https://finlitventures.com), OFFLOAD_RUN_ID (when --run-id is not given;
 on Actions the server's dispatch passes it in), GITHUB_RUN_ID / GITHUB_RUN_ATTEMPT (a run started by the backup schedule names itself from them).
@@ -23,9 +24,9 @@ import urllib.error
 import urllib.request
 from typing import Any, Callable, Dict, Optional
 
-from . import betas, contract
+from . import betas, contract, factors
 
-COMPUTE: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {betas.TASK: betas.compute}
+COMPUTE: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {betas.TASK: betas.compute, factors.TASK: factors.compute}
 RUNNERS = ("github", "kaggle", "oracle", "manual")
 WORDS = frozenset({"export", "compute", "results", "stored", "duplicate", "skipped", "failed", "not-set-up", "retry", "http", "network",
                    "rejected", "fresh", "start"} | set(RUNNERS) | set(COMPUTE))

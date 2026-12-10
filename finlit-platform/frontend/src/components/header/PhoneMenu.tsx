@@ -66,7 +66,7 @@ export function MenuSections({ onPick }: { onPick: () => void }) {
     const open = exp === m.id, groups = m.cols.flat(), id = "flh-pms-" + m.id;
     return <div key={m.id} className="flh-pms">
       <button type="button" className="flh-b flh-pms-h" aria-expanded={open} aria-controls={id} onClick={() => setExp(open ? null : m.id)}>
-        {m.label}<HIcon name="chevron" size={16} sw={2.2} className="flh-chev" />
+        {m.label}<HIcon name="chevron" size={16} className="flh-chev" />
       </button>
       {open && <div id={id}>{m.plans ? <PlansList here={here} onPick={onPick} /> : <Groups groups={groups} titles={groups.length >= 3} here={here} onPick={onPick} />}</div>}
     </div>;
@@ -105,16 +105,16 @@ export function PhoneMenu() {
     <div ref={box} className="flh-pm" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="flh-pm-h">
         <Link to="/" className="flh-pm-logo" aria-label="FinLit Ventures home" onClick={close}><img src={`/brand/finlit-lockup-${dark ? "dark" : "light"}.svg`} alt="" width={106} height={32} /></Link>
-        <button type="button" className="flh-b flh-tile flh-pm-x" onClick={close} aria-label="Close the menu"><HIcon name="close" size={18} sw={2} /></button>
+        <button type="button" className="flh-b flh-tile flh-pm-x" onClick={close} aria-label="Close the menu"><HIcon name="close" size={20} /></button>
       </div>
       <div className="flh-pm-s">
-        <button type="button" className="flh-b flh-pm-search" onClick={then(search)} aria-label="Search companies, funds and indices"><HIcon name="lens" size={17} sw={2} />Search companies, funds, indices</button>
+        <button type="button" className="flh-b flh-pm-search" onClick={then(search)} aria-label="Search companies, funds and indices"><HIcon name="lens" size={16} />Search companies, funds, indices</button>
       </div>
       <nav aria-label="Site" className="flh-pm-nav"><MenuSections onPick={close} /></nav>
       <div className="flh-pm-foot">
         <div className="flh-pm-two">
-          <button type="button" className="flh-b flh-pm-ai" onClick={then(() => dispatchEvent(new Event(OPEN_AI)))} aria-haspopup="dialog"><HIcon name="spark4" size={16} sw={2} />Ask FinLit AI</button>
-          <button type="button" className="flh-b flh-pm-wod" onClick={then(() => dispatchEvent(new Event(OPEN_WOD)))} aria-haspopup="dialog"><HIcon name="book" size={16} sw={1.9} />Word of the Day</button>
+          <button type="button" className="flh-b flh-pm-ai" onClick={then(() => dispatchEvent(new Event(OPEN_AI)))} aria-haspopup="dialog"><HIcon name="spark4" size={16} />Ask FinLit AI</button>
+          <button type="button" className="flh-b flh-pm-wod" onClick={then(() => dispatchEvent(new Event(OPEN_WOD)))} aria-haspopup="dialog"><HIcon name="book" size={16} />Word of the Day</button>
         </div>
         {user ? <Link to="/account/plan" className="flh-pm-acct" onClick={close}><Avatar letter={initialOf(user.name, user.email)} />
           <span><b>{user.name || "Your account"}</b><small>Your account · {capFirst(planName(planKey))} plan</small></span></Link>
@@ -123,7 +123,7 @@ export function PhoneMenu() {
             <Link to="/login?mode=signup" className="flh-pm-free" onClick={close}>Start free</Link>
           </div>}
         <button type="button" className="flh-b flh-pm-row" role="switch" aria-checked={dark} onClick={toggleTheme}>
-          <HIcon name={dark ? "sun" : "moon"} size={18} />Dark theme<span className="flh-sw" aria-hidden="true" /></button>
+          <HIcon name={dark ? "sun" : "moon"} size={16} />Dark theme<span className="flh-sw" aria-hidden="true" /></button>
         <div className="flh-pm-more" role="group" aria-label="Help and settings">
           <HelpActions className="flh-b flh-pm-row" onPick={close} />
           <button type="button" className="flh-b flh-pm-row" role="switch" aria-checked={fab} onClick={flipFab}>Tools button<span className="flh-sw" aria-hidden="true" /></button>

@@ -78,7 +78,7 @@
 .mfc .mfc-badge.mfc-down { background: color-mix(in srgb, var(--mfc-red) 16%, transparent); color: var(--mfc-negt); }
 .mfc .mfc-ic { flex: none; width: 22px; height: 22px; border-radius: var(--ui-r-pill); display: grid; place-items: center; font-size: var(--fs-12); font-weight: 700; background: var(--mfc-g-bg); color: var(--mfc-pos); }
 .mfc .mfc-ic.mfc-w { background: color-mix(in srgb, var(--mfc-amber) 22%, transparent); color: var(--mfc-warn); }
-.mfc .mfc-ic .ico { width: 12px; height: 12px; }
+.mfc .mfc-ic .ico { width: 16px; height: 16px; --flic-w: 1.5px; }
 .mfc .mfc-fdot { flex: none; display: inline-block; overflow: visible; vertical-align: -1px; }
 .mfc .mfc-fn { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
 .mfc .mfc-fn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -314,7 +314,7 @@
 .mfc :is(.mfc-fp, .mfc-lb, .mfc-gwperiod, .mfc-ovleg) { --ui-r-mark: 2px; }   /* the pack's 2px corners on the tiny marks */
 .mfc .mfc-fp i { width: 5px; border-radius: var(--ui-r-mark) var(--ui-r-mark) 0 0; opacity: .9; }
 .mfc .mfc-lock { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-12); font-weight: 600; color: var(--mfc-warn); border: 1px solid color-mix(in srgb, var(--mfc-warn) 40%, transparent); border-radius: var(--ui-r-pill); padding: 0 8px; }
-.mfc .mfc-lock .ico { width: 11px; height: 11px; }
+.mfc .mfc-lock .ico { width: 16px; height: 16px; --flic-w: 1.5px; }
 .mfc .mfc-cm thead th.mfc-hl { background: var(--mfc-hlhead); box-shadow: inset 0 4px 0 var(--fc), inset 0 0 0 1px color-mix(in srgb, var(--mfc-mintt) 25%, transparent); }
 .mfc .mfc-cm thead th.mfc-dim { background: var(--mfc-th); }
 .mfc .mfc-cm :is(thead th.mfc-dim, td.mfc-dim) > * { opacity: .42; }

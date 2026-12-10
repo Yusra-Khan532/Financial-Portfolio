@@ -76,7 +76,7 @@ h3{margin:0;font-size:var(--fs-16);font-weight:700;color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid var(--hb4a788);border-radius:var(--ui-r-pill);background:var(--hffffff);color:var(--ink);font-size:var(--fs-13);font-weight:600;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--hf7f3ea)}
 .btn.pri{background:var(--ink);border-color:var(--ink);color:var(--hffffff)}
-.btn svg{width:14px;height:14px}
+.btn svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px 28px;margin-top:16px;padding:16px;border:1px solid var(--line2);border-radius:var(--r-ctl);background:var(--hffffff)}
 .sl{display:flex;flex-direction:column;gap:4px;min-width:0}
 .sl .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -97,7 +97,7 @@ h3{margin:0;font-size:var(--fs-16);font-weight:700;color:var(--ink)}
 .ring .n b{font:600 var(--fs-32)/1 Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .ring .n small{font-size:var(--fs-12);color:var(--muted)}
 .lab{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:var(--ui-r-pill);font-size:var(--fs-14);font-weight:700}
-.lab svg{width:16px;height:16px}
+.lab svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .lab.g{background:var(--upbg);color:var(--up)}.lab.a{background:var(--ambbg);color:var(--amb)}.lab.r{background:var(--dnbg);color:var(--dn)}.lab.n{background:var(--hefe8da);color:var(--body)}
 .verdict .why{margin:8px 0 0;font-size:var(--fs-13);color:var(--muted)}
 .sentence{margin:14px 0 0;font:400 var(--fs-16)/24px "Source Serif 4",Georgia,serif;color:var(--ink)}   /* task #196 (D5): 18 to 16 */
@@ -123,7 +123,7 @@ h3{margin:0;font-size:var(--fs-16);font-weight:700;color:var(--ink)}
 .callsh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;font:700 var(--fs-12)/16px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .call{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:start;padding:15px 16px;border-radius:var(--r-card);border:1px solid;box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .call .ic{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--hffffff)}
-.call .ic svg{width:16px;height:16px}
+.call .ic svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .call .tx{min-width:0;display:flex;flex-direction:column;gap:4px}
 .call .k{font-size:var(--fs-12);font-weight:700;letter-spacing:.12em}
 .call b{font-size:var(--fs-16);line-height:1.35;color:var(--h1c1a15)}
@@ -289,13 +289,13 @@ table.t td.r,table.t th.r{white-space:nowrap}
 
 /* plans: Silver sees locked Gold items */
 .gtag{display:inline-flex;align-items:center;gap:3px;height:18px;padding:0 6px;margin-left:6px;border-radius:var(--ui-r-mark);border:1px solid var(--hd9c38d);background:var(--hfbf3dd);color:var(--h7a5b16);font:700 var(--fs-12)/1 Inter,sans-serif;letter-spacing:.06em;vertical-align:middle}
-.gtag svg{width:11px;height:11px}
+.gtag svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .chip.lock,.btn.lock{color:var(--muted);border-style:dashed;background:var(--hfaf7f0)}
 .chip.lock:hover,.btn.lock:hover{border-color:var(--hd9c38d)}
 tr.lockrow td{color:var(--muted);background:var(--hfaf7f0)}
 .upnote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:var(--r-ctl);border:1px solid var(--hd9c38d);background:var(--hfbf3dd);font-size:var(--fs-14);color:var(--h4a3a1a)}
 .upnote>span{display:flex;gap:11px;align-items:flex-start}
-.upnote svg{flex:none;width:18px;height:18px;color:var(--h7a5b16);margin-top:2px}
+.upnote svg{flex:none;width: 20px; height: 20px; --flic-w: 1.6px;color:var(--h7a5b16);margin-top:2px}
 .upnote.pulse{animation:pulse .9s ease}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(197,155,59,.55)}100%{box-shadow:0 0 0 12px rgba(197,155,59,0)}}
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}

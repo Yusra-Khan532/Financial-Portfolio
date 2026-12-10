@@ -8,7 +8,7 @@
 .etf-list .etf-resetl { font-size: var(--fs-13); }
 :root .etf-list .etf-side-h .btn.etf-hidef:not(.primary) { margin-left: auto; border: 2px solid color-mix(in srgb, var(--text) 70%, transparent); font-weight: 600; }
 :root .etf-list .etf-side-h .btn.etf-hidef:not(.primary):hover, :root .etf-list .etf-side-h .btn.etf-hidef:not(.primary):focus-visible { border-color: var(--text); }
-.etf-list .etf-side-h .etf-hidef .ico { width: 15px; height: 15px; }
+.etf-list .etf-side-h .etf-hidef .ico { width: 16px; height: 16px; --flic-w: 1.5px; }
 .etf-list .etf-side:not(.etf-drawer) { padding: 0; overflow: hidden; max-height: none; }
 .etf-list .etf-side-in { max-height: calc(100vh - 92px); overflow: auto; overscroll-behavior: contain; padding: 14px 16px 8px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 .etf-list .etf-side-in::-webkit-scrollbar { width: 6px; }

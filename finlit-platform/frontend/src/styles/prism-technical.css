@@ -29,7 +29,7 @@
 .pzt-g-ticks span { position: absolute; top: 0; transform: translateX(-50%); } .pzt-g-ticks span:first-child { transform: none; } .pzt-g-ticks span:last-child { transform: translateX(-100%); }
 .pzt-legend { margin: 6px 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--muted); }
 .pzt-facts { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--border); display: grid; gap: 8px; font-size: var(--fs-13); line-height: 1.5; color: var(--text); }
-.pzt-facts li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; } .pzt-facts svg { width: 16px; height: 16px; margin-top: 2px; color: var(--muted); }
+.pzt-facts li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; } .pzt-facts svg { width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 2px; color: var(--muted); }
 .pzt-facts li.warn svg { color: var(--t-n); } .pzt-facts .pzt-cap { padding: 8px 10px; border-radius: var(--r-ctl); border: 1px dashed var(--border-strong); background: var(--s2); }
 
 /* combined trend */
@@ -42,7 +42,7 @@
 
 /* missing inputs */
 .pzt-miss { margin-top: 16px; padding: 16px 18px; border-radius: var(--r-card); border: 1px dashed color-mix(in srgb, var(--t-n) 60%, var(--border-strong)); background: color-mix(in srgb, var(--t-n) 5%, var(--s1)); min-width: 0; }
-.pzt-miss h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 600 var(--fs-16) var(--sans); } .pzt-miss h4 svg { width: 17px; height: 17px; color: var(--t-n); }
+.pzt-miss h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 600 var(--fs-16) var(--sans); } .pzt-miss h4 svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--t-n); }
 .pzt-miss > p { margin: 0 0 8px; font-size: var(--fs-13); line-height: 1.55; color: var(--muted); }
 .pzt-miss h5 { margin: 12px 0 4px; font: 700 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .pzt-miss ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -70,13 +70,13 @@
 .pzt-obs dt { margin: 0 0 3px; font: 700 var(--fs-12) var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); } .pzt-obs dd { margin: 0; font-size: var(--fs-14); line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
 .pzt-src { margin-top: 28px; padding: 18px 20px; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--s1); min-width: 0; }
 .pzt-srcl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; font-size: var(--fs-14); line-height: 1.5; }
-.pzt-srcl li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; } .pzt-srcl svg { width: 16px; height: 16px; margin-top: 2px; color: var(--muted); } .pzt-srcl li.warn svg { color: var(--t-n); }
+.pzt-srcl li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; } .pzt-srcl svg { width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 2px; color: var(--muted); } .pzt-srcl li.warn svg { color: var(--t-n); }
 .pzt-tw { margin-top: 14px; overflow-x: auto; } .pzt-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-13); } .pzt-tbl caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
 .pzt-tbl th, .pzt-tbl td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--border); text-align: left; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; } .pzt-tbl thead th { color: var(--muted); font-size: var(--fs-12); text-transform: uppercase; letter-spacing: .06em; }
 .pzt-notes { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--fs-13); line-height: 1.55; color: var(--muted); }
 .pzt-line { margin-top: 14px; }
-.pzt-empty { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 16px 18px; border-radius: var(--r-card); border: 1px dashed var(--border-strong); background: var(--s1); font-size: var(--fs-14); } .pzt-empty svg { width: 22px; height: 22px; color: var(--muted); margin-top: 2px; } .pzt-empty p { margin: 4px 0 0; color: var(--muted); line-height: 1.55; }
-.pzt-ptr { display: flex; align-items: flex-start; gap: 9px; margin: 12px 2px 0; font-size: var(--fs-14); line-height: 1.5; color: var(--text); } .pzt-ptr svg { width: 16px; height: 16px; margin-top: 3px; flex: none; } .pzt-ptr b { font-weight: 700; } .pzt-ptr a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .pzt-ptr a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+.pzt-empty { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 16px 18px; border-radius: var(--r-card); border: 1px dashed var(--border-strong); background: var(--s1); font-size: var(--fs-14); } .pzt-empty svg { width: 24px; height: 24px; --flic-w: 1.75px; color: var(--muted); margin-top: 2px; } .pzt-empty p { margin: 4px 0 0; color: var(--muted); line-height: 1.55; }
+.pzt-ptr { display: flex; align-items: flex-start; gap: 9px; margin: 12px 2px 0; font-size: var(--fs-14); line-height: 1.5; color: var(--text); } .pzt-ptr svg { width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 3px; flex: none; } .pzt-ptr b { font-weight: 700; } .pzt-ptr a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .pzt-ptr a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 .pzt:focus { outline: none; } .pzt:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: var(--r-ctl); }
 
 /* the stock page's compact row (inside the Prism card, which is dark in both themes, so the tones are the dark-theme ones) */
@@ -90,7 +90,7 @@
 .pzt-rs { position: relative; display: block; height: 6px; border-radius: var(--ui-r-pill); background: linear-gradient(90deg, color-mix(in srgb, var(--t-sn) 55%, var(--pzr-ghost)) 0 25%, color-mix(in srgb, var(--t-ng) 50%, var(--pzr-ghost)) 25% 40%, color-mix(in srgb, var(--t-n) 42%, var(--pzr-ghost)) 40% 60%, color-mix(in srgb, var(--t-p) 50%, var(--pzr-ghost)) 60% 75%, color-mix(in srgb, var(--t-sp) 55%, var(--pzr-ghost)) 75% 100%); }
 .pzt-rs i { position: absolute; top: -3px; width: 4px; height: 12px; margin-left: -2px; border-radius: var(--ui-r-mark); background: #fff; box-shadow: 0 0 0 1.5px var(--rep-b, #0F1013); }
 .pzt-rs u { position: absolute; left: 50%; top: -1px; bottom: -1px; width: 1px; background: #fff; opacity: .5; }
-.pzt-row.quiet { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: var(--fs-13); color: var(--muted); } .pzt-row.quiet svg { width: 15px; height: 15px; flex: none; }
+.pzt-row.quiet { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: var(--fs-13); color: var(--muted); } .pzt-row.quiet svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .pzt-row.quiet button { all: unset; cursor: pointer; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .pzt-row.quiet button:disabled { opacity: .6; cursor: default; } .pzt-row.quiet button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 
 @media (max-width: 1024px) {
@@ -165,7 +165,7 @@
 .pzt-how { margin-top: 3px; } .pzt-how summary { cursor: pointer; font: 500 var(--fs-12) var(--sans); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; list-style: none; width: max-content; }
 .pzt-how summary::-webkit-details-marker { display: none; } .pzt-how summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 .pzt-how p { margin: 4px 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--muted); max-width: 520px; }
-.pzt-fact { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; margin-top: 12px; margin-bottom: 16px; font-size: var(--fs-13); line-height: 1.55; color: var(--text); } .pzt-fact svg { width: 16px; height: 16px; margin-top: 3px; color: var(--muted); } .pzt-fact.quiet { color: var(--muted); }
+.pzt-fact { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; margin-top: 12px; margin-bottom: 16px; font-size: var(--fs-13); line-height: 1.55; color: var(--text); } .pzt-fact svg { width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 3px; color: var(--muted); } .pzt-fact.quiet { color: var(--muted); }
 .pzt-fact b { font-weight: 700; }
 
 /* the stock page card: the alignment under the two bars */
