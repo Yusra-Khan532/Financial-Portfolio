@@ -71,8 +71,8 @@ def _norm_all(xs: Iterable[str]) -> Tuple[str, ...]:
 
 def rules_version() -> str:
     """The version stamp of the rules: tag_data's VERSION and a hash of every rule, weight and theme it reads, so any edit retags the open stories."""
-    body = orjson.dumps([T.VERSION, T.RULES, T.PROVIDERS, T.ENTITY_KIND, [T.SURE, T.CUE_CTX, T.CUE_BARE, T.ENTITY_CTX, T.THEME, T.PROVIDER, T.SHOW_MIN,
-                                                                           T.EXTRA_METHOD, T.EXTRA_ITEM],
+    body = orjson.dumps([T.VERSION, T.RULES, T.PROVIDERS, T.ENTITY_KIND, [T.SURE, T.CUE_CTX, T.CUE_BARE, T.THEME, T.PROVIDER, T.SHOW_MIN,
+                                                                           T.CTX_ENTITY, T.EXTRA_METHOD, T.EXTRA_ITEM],
                          {k: [list(v["themes"]), list(v.get("where") or ())] for k, v in sorted(DRIVER_RULES.items())}, THEME_MIN])
     return f"{T.VERSION}:{hashlib.sha1(body, usedforsecurity=False).hexdigest()[:10]}"   # a change stamp, not security
 
@@ -185,22 +185,19 @@ class Tagger:
                     h.sure = True
                     h.terms += sure
             mine = [e for e in ents if r.driver in self.ent_drivers.get(e, ()) and self.weight(r, e) > 0]
-            ctx_words = bool(padded) and any((c == "@in" and rep.india) or (c == "@provider" and provider_here)
-                                             or (not c.startswith("@") and phrase_in(c, padded)) for c in r.ctx)
-            if not padded and ("@in" in r.ctx and rep.india or "@provider" in r.ctx and provider_here):
-                ctx_words = True
             if not blocked:
                 if padded:
                     cues = [c for c in r.cue if phrase_in(c, padded) and not any(phrase_in(c, f" {t} ") for t in h.terms)]
                     if cues:
-                        w = T.CUE_CTX if (ctx_words or mine) else T.CUE_BARE
-                        h.weights["keyword"] = max(h.weights.get("keyword", 0.0), w)
+                        # the context: a context phrase other than the cue itself ("military" never vouches for "military"), an Indian
+                        # outlet, the driver's own publisher, or one of the driver's names that weighs at least CTX_ENTITY
+                        ctx = any((c == "@in" and rep.india) or (c == "@provider" and provider_here)
+                                  or (not c.startswith("@") and phrase_in(c, padded) and not any(phrase_in(c, f" {q} ") for q in cues))
+                                  for c in r.ctx) or any(self.weight(r, e) >= T.CTX_ENTITY for e in mine)
+                        h.weights["keyword"] = max(h.weights.get("keyword", 0.0), T.CUE_CTX if ctx else T.CUE_BARE)
                         h.terms += cues
                 for e in mine:
-                    w = self.weight(r, e)
-                    if w < T.SHOW_MIN and ctx_words:
-                        w = T.ENTITY_CTX
-                    h.weights["entity"] = max(h.weights.get("entity", 0.0), w)
+                    h.weights["entity"] = max(h.weights.get("entity", 0.0), self.weight(r, e))
                     h.entities.append(e)
             if r.themes and rep.themes:
                 hits = sorted(t for t in r.themes if rep.themes.get(t))
