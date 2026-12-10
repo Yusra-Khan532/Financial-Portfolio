@@ -136,7 +136,7 @@ export function Compare() {
             {picked.length >= 2 && <div className="cmp-acts"><button className="btn" onClick={() => { navigator.clipboard?.writeText(location.href).then(() => toast("Link to this comparison copied."), () => toast(location.href)); }}><Icon name="spark" />Copy link</button></div>}</div>
           {isLoading ? <div className="skeleton" style={{ height: 90 }} /> : (
             <>
-              <CompareBar rows={rows} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
+              <CompareBar rows={rows} listed={data?.listed} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
               {!has("gold") && <p className="cb-gold"><Icon name="lock" /> Compare up to 4 companies at once with <button className="alx-link" onClick={() => upgrade("gold", "Comparing up to four companies comes with the Gold plan.")}>Gold</button>.</p>}
             </>)}
         </div>
