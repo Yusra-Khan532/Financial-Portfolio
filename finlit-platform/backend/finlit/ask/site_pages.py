@@ -141,6 +141,12 @@ PAGES: Tuple[Page, ...] = (
          "and the NSE sectors)", (R("/api/world/stories", hours="24", limit="30", rows=30), R("/api/world/stories/{id}", needs="id", rows=30),
                                  R("/api/world/stories/{id}/impact", needs="id")),
          "", (r"^/world/?$", r"^/world/story/(?P<id>[0-9]+)/?$"), "the story's number"),
+    Page("world_brief", "India pre-open brief", "/world/brief",
+         "the India pre-open brief (from 07:50 IST) and the evening wrap (from 20:30 IST), built from FinLit's own figures: GIFT Nifty or the "
+         "overnight India signal, the US close and India's funds and ADRs in New York, Asia, Brent, the rupee, the US 10-year, FPI and DII flows, "
+         "the night's top stories with how each reaches India and the day's calendar; the evening: the Nifty 50 close, breadth and sector medians",
+         (R("/api/world/brief", rows=30),),
+         r"\b(pre[- ]?open brief|morning brief|evening wrap|market wrap|before the open|overnight brief)\b", (r"^/world/brief/?$",)),
     Page("world_methodology", "Global Desk methodology and corrections", "/world/methodology",
          "how the Global Desk forms stories, tags their drivers and links them to India; the sources and their lanes with delays and as-of times; "
          "the gold set's size, versions and scores for tagging and linking; and the corrections log",
