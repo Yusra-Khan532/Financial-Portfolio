@@ -61,7 +61,7 @@ describe("What your growth assumption tells you (task #205)", () => {
   it("changing the company inputs updates the values too", () => {
     open();
     fireEvent.click(screen.getByRole("button", { name: /What your growth assumption tells you/ }));
-    fireEvent.change(screen.getByLabelText(/Current share price/), { target: { value: "550" } });
+    fireEvent.change(document.getElementById("eps-px") as HTMLInputElement, { target: { value: "550" } });
     expect(rowOf("P/E ratio").textContent).toMatch(/50\.00x/);
     expect(rowOf("PEG ratio").textContent).toMatch(/5\.00/);
   });

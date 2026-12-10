@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LIMITS, around, checkCase, eps, fix2, futureEps, futurePrice, parseNum, path, pctText, pe, peg, priceReturn, project, requiredGrowth, round2, sensitivity } from "./epsCalc";
+import { GROWTH_ERROR, LIMITS, around, checkCase, checkInputs, eps, fix2, isGrowthValid, futureEps, futurePrice, parseNum, path, pctText, pe, peg, priceReturn, project, requiredGrowth, round2, sensitivity } from "./epsCalc";
 
 describe("reference example: 100, 0, 10, 300; growth 12%, P/E 20, 5 years", () => {
   const e = eps(100, 0, 10)!;
@@ -72,4 +72,28 @@ describe("sensitivity", () => {
     expect(sensitivity(10, 300, [500], [20], 5)[0][0]).toBeNull();
   });
   it("around drops values outside the limits", () => expect(around(2, 5, 5, 1, 200)).toEqual([2, 7, 12]));
+});
+
+describe("task #630", () => {
+  it("2. one growth check (isGrowthValid): −50% to 100% a year; PEG and checkCase both use it, so 500% gives no PEG", () => {
+    expect([isGrowthValid(-50), isGrowthValid(0), isGrowthValid(12.3), isGrowthValid(100)]).toEqual([true, true, true, true]);
+    expect([isGrowthValid(-50.01), isGrowthValid(100.5), isGrowthValid(500), isGrowthValid(NaN), isGrowthValid(Infinity)]).toEqual([false, false, false, false, false]);
+    expect(peg(30, 500)).toEqual({ value: null, reason: GROWTH_ERROR });   // it was 0.06
+    expect(checkCase({ growth: 500, targetPe: 20 }, 5).growth).toBe(GROWTH_ERROR);
+    expect(GROWTH_ERROR).toBe("Growth must be between −50% and 100% a year.");
+    expect(peg(30, 0).reason).toBe("Not meaningful: growth is zero or negative.");
+  });
+  it("7. a max per field, stated in the message; 12. one message per rule", () => {
+    expect(LIMITS).toMatchObject({ profitMax: 1_000_000, prefMax: 1_000_000, sharesMax: 10_000, priceMax: 1_000_000 });
+    expect(checkInputs(100, 0, 10, 300, false)).toEqual({});
+    expect(checkInputs(1_000_000, 1_000_000, 10_000, 1_000_000, false)).toEqual({});   // the caps themselves are allowed
+    expect(checkInputs(-1_000_000, 0, 10, 300, false)).toEqual({});
+    expect(checkInputs(999999999999, 2_000_000, 20_000, 2_000_000, false)).toEqual({
+      np: "Net profit must be within ±₹10,00,000 crore.", pd: "Preference dividends can be at most ₹10,00,000 crore.",
+      sh: "Shares can be at most 10,000 crore.", px: "The share price can be at most ₹10,00,000.",
+    });
+    expect(checkInputs(NaN, -1, NaN, NaN, true)).toEqual({ np: "Enter net profit as a number (negative for a loss).", pd: "Enter preference dividends as 0 or more.",
+      sh: "Enter the diluted weighted average shares in crore.", px: "Enter the current share price." });
+    expect(checkInputs(100, 0, 0, 0, false)).toEqual({ sh: "Shares must be above zero.", px: "The share price must be above zero." });
+  });
 });
