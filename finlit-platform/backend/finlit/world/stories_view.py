@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional
 import orjson
 
 from .. import wording
+from . import desk
 from .media import mt_label
 from .wire_view import BANDS, IST, KIND_LABEL
 
@@ -72,24 +73,36 @@ def hidden_text(n: int) -> Optional[str]:
 
 _STORIES = """
 SELECT s.*, li.title AS lead_title, li.url AS lead_url, li.kind AS lead_kind, li.published_at AS lead_at, li.language AS lead_lang, li.translated AS lead_tl,
+       li.country AS lead_country, li.region AS lead_region,
        COALESCE(li.outlet, ls.name) AS lead_outlet, ls.attribution AS lead_attribution, ls.id AS lead_source, ai.outlet AS anchor_outlet,
-       COALESCE((SELECT json_agg(json_build_object('id', e.id, 'name', e.name, 'kind', e.kind) ORDER BY array_position(s.entities, e.id))
+       COALESCE((SELECT json_agg(json_build_object('id', e.id, 'name', e.name, 'kind', e.kind, 'country', e.country, 'drivers', e.drivers,
+                                                   'industry', e.codes->>'industry', 'nse', e.codes->>'nse', 'level', e.codes->>'level',
+                                                   'parent', e.codes->>'parent') ORDER BY array_position(s.entities, e.id))
                  FROM entities e WHERE e.id = ANY(s.entities)), '[]'::json) AS ents,
        (SELECT name FROM world_sources WHERE id = ai.source_id) AS anchor_source
 FROM news_stories s
 JOIN news_items li ON li.id = s.lead_item
 JOIN world_sources ls ON ls.id = li.source_id
 LEFT JOIN news_items ai ON ai.id = s.anchor_item
-WHERE s.status IN ('open', 'closed') AND s.last_seen >= $1 AND s.outlets >= $2 AND NOT li.tip_flag
-  AND ($3::text[] IS NULL OR s.region = ANY($3::text[]))
-  AND ($5::bigint IS NULL OR s.id = $5)
-ORDER BY (s.official OR s.outlets >= 2) DESC, s.importance DESC, s.last_seen DESC, s.id DESC
-LIMIT $4
+WHERE s.status IN ('open', 'closed') AND s.last_seen >= $1 AND NOT li.tip_flag
+  AND ($2::bigint IS NULL OR s.id = $2)
+ORDER BY s.last_seen DESC, s.id DESC
+LIMIT $3
+"""
+
+# Every shown report of the stories read (Part 6): its headline (for the driver phrases and corporate words), outlet, and the countries it names
+# (a story's countries are not in news_stories.entities, which keeps the names a story is about, not the places).
+_SHOWN = """
+SELECT i.story_id, i.title, i.language, COALESCE(i.outlet, ws.name) AS outlet,
+       ARRAY(SELECT e.country FROM news_item_entities ie JOIN entities e ON e.id = ie.entity_id
+             WHERE ie.item_id = i.id AND e.kind = 'country' AND e.country IS NOT NULL) AS ctys
+FROM news_items i JOIN world_sources ws ON ws.id = i.source_id
+WHERE i.story_id = ANY($1::bigint[]) AND NOT i.tip_flag AND i.kind <> 'filing'
 """
 
 _MEMBERS = """
 SELECT i.id, i.title, i.url, i.kind, i.published_at, i.time_precision, i.language, i.translated, i.cluster_how, COALESCE(i.outlet, s.name) AS outlet,
-       s.attribution, s.id AS source_id
+       s.attribution, s.id AS source_id, i.extra
 FROM news_items i JOIN world_sources s ON s.id = i.source_id
 WHERE i.story_id = $1 AND NOT i.tip_flag AND i.kind <> 'filing'
 ORDER BY (i.kind = 'official') DESC, i.published_at, i.id
@@ -124,31 +137,110 @@ def story_json(r: Dict[str, Any]) -> Dict[str, Any]:
 
 def member_json(m: Dict[str, Any]) -> Dict[str, Any]:
     outlet = m["outlet"] or ""
-    return {"id": m["id"], "title": m["title"], "url": m["url"], "outlet": outlet, "kind": m["kind"], "kindLabel": KIND_LABEL.get(m["kind"], m["kind"]),
-            "credit": credit(m["attribution"], outlet), "publishedAt": m["published_at"].astimezone(timezone.utc).isoformat(),
-            "when": when_text(m["published_at"]), "language": m["language"], "translation": mt_label(m["language"]) if m["translated"] else None,
-            "how": m["cluster_how"]}
+    out = {"id": m["id"], "title": m["title"], "url": m["url"], "outlet": outlet, "kind": m["kind"], "kindLabel": KIND_LABEL.get(m["kind"], m["kind"]),
+           "credit": credit(m["attribution"], outlet), "publishedAt": m["published_at"].astimezone(timezone.utc).isoformat(),
+           "when": when_text(m["published_at"]), "language": m["language"], "translation": mt_label(m["language"]) if m["translated"] else None,
+           "how": m["cluster_how"]}
+    if m["kind"] in ("official", "filing", "press-release"):     # Part 6: what FinLit holds about an official item beyond its headline
+        out["detail"] = desk.official_detail(m.get("extra"))
+    return out
+
+
+def updated_text(at: Optional[datetime]) -> Optional[str]:
+    return f"Updated {hhmm(at)}" if at else None
+
+
+def held_back_text(n: int) -> str:
+    if not n:
+        return "No tip or brokerage-call headline held back in the last 24 hours"
+    return f"{n} tip or brokerage-call headline{'s' if n != 1 else ''} held back in the last 24 hours under FinLit's no-advice rule"
+
+
+async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int = desk.BASE_CAP, ctx: Optional[desk.Context] = None) -> List[Dict[str, Any]]:
+    """The stories of the last 72 hours (or one story, whenever it was seen), each as story_json gives it plus the desk's fields (world/desk.py)."""
+    since = now - timedelta(hours=desk.WINDOW_H) if story_id is None else EPOCH
+    rows = [dict(r) for r in await conn.fetch(_STORIES, since, story_id, cap)]
+    if not rows:
+        return []
+    ctx = ctx or await desk.load_context(conn)
+    shown: Dict[int, List[Dict[str, Any]]] = {}
+    for m in await conn.fetch(_SHOWN, [r["id"] for r in rows]):
+        shown.setdefault(m["story_id"], []).append(dict(m))
+    out = []
+    for r in rows:
+        ents = _ents(r["ents"])
+        mem = shown.get(r["id"]) or []
+        ctys = list(dict.fromkeys(c for m in mem for c in (m["ctys"] or ())))
+        places = [{"id": f"cty:{c}", "kind": "country", "country": c, "name": ctx.country_names.get(c, c)} for c in ctys]
+        lead = r["lead_title"] or r["title"]
+        titles = [lead] + [m["title"] for m in mem if m["language"] == "en" and m["title"] != lead][:12]
+        outlets = [r["lead_outlet"] or ""] + [m["outlet"] for m in mem]
+        s = story_json(r)
+        s["lastSeenText"] = desk.hhmm_day(r["last_seen"], now)
+        s["lastSeenFull"] = when_text(r["last_seen"])
+        out.append(desk.enrich(s, ents + places, titles, outlets, r.get("lead_country"), r.get("lead_region"), ctx))
+    return out
+
+
+async def totals(conn, now: datetime) -> Dict[str, Any]:
+    stats = await conn.fetchrow("SELECT count(*) FILTER (WHERE status = 'open') AS open, max(updated_at) AS updated FROM news_stories")
+    media = await conn.fetchrow("SELECT count(*) AS items, count(DISTINCT outlet_domain) AS outlets, count(*) FILTER (WHERE tip_flag) AS tips "
+                                "FROM news_items WHERE kind = 'media' AND fetched_at >= $1", now - timedelta(hours=24))
+    held = int(media["tips"] or 0)
+    return {"open": int(stats["open"] or 0), "mediaItems24h": int(media["items"] or 0), "outlets24h": int(media["outlets"] or 0),
+            "heldBack24h": held, "heldBackText": held_back_text(held),
+            "updated": stats["updated"].astimezone(timezone.utc).isoformat() if stats["updated"] else None, "updatedText": updated_text(stats["updated"])}
+
+
+async def build_base(store, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """The desk's shared copy (world/desk.py): every story of the last 72 hours with its desk fields, the totals and the country names."""
+    now = now or datetime.now(timezone.utc)
+    async with store.pool.acquire() as conn:
+        ctx = await desk.load_context(conn)
+        stories = await collect(conn, now, ctx=ctx)
+        tot = await totals(conn, now)
+    return {"stories": stories, "totals": tot, "countryNames": ctx.country_names, "builtAt": now.isoformat()}
+
+
+def _desk_echo(f: desk.Filters) -> Dict[str, Any]:
+    return {"tab": f.tab, "market": list(f.market), "corporate": list(f.corporate), "country": list(f.country), "outlet": list(f.outlet),
+            "driver": list(f.driver), "sector": list(f.sector), "importance": f.importance or None, "official": f.official, "lang": list(f.lang),
+            "symbols": len(f.symbols), "q": f.q or None}
 
 
 async def latest(store, region: str = "", hours: int = 48, min_outlets: int = 1, limit: int = 20, now: Optional[datetime] = None,
-                 story_id: Optional[int] = None, members: int = 0) -> Dict[str, Any]:
+                 story_id: Optional[int] = None, members: int = 0, filters: Optional[desk.Filters] = None, offset: int = 0,
+                 base: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """The desk's stories, ranked India-first (importance v1, D69) and filtered (Part 6); or one story with its reports, timeline and importance."""
     now = now or datetime.now(timezone.utc)
     hours = max(1, min(MAX_HOURS, int(hours)))
     limit = max(1, min(MAX_LIMIT, int(limit)))
     min_outlets = max(1, min(20, int(min_outlets)))
-    async with store.pool.acquire() as conn:
-        rows = [dict(r) for r in await conn.fetch(_STORIES, now - timedelta(hours=hours) if story_id is None else EPOCH,
-                                                  min_outlets if story_id is None else 1, BANDS.get(region) if region else None, limit, story_id)]
-        out = [story_json(r) for r in rows]
-        if members:
+    if story_id is not None:
+        async with store.pool.acquire() as conn:
+            out = await collect(conn, now, story_id=story_id, cap=1)
             for s in out:
-                s["reports"] = [member_json(dict(m)) for m in await conn.fetch(_MEMBERS, s["id"], members)]
-        stats = await conn.fetchrow("SELECT count(*) FILTER (WHERE status = 'open') AS open, max(updated_at) AS updated FROM news_stories")
-        media = await conn.fetchrow("SELECT count(*) AS items, count(DISTINCT outlet_domain) AS outlets, count(*) FILTER (WHERE tip_flag) AS tips "
-                                    "FROM news_items WHERE kind = 'media' AND fetched_at >= $1", now - timedelta(hours=24))
-    return {"stories": out, "count": len(out),
-            "filters": {"region": region or None, "hours": hours, "minOutlets": min_outlets, "limit": limit},
-            "totals": {"open": int(stats["open"] or 0), "mediaItems24h": int(media["items"] or 0), "outlets24h": int(media["outlets"] or 0),
-                       "heldBack24h": int(media["tips"] or 0),
-                       "updated": stats["updated"].astimezone(timezone.utc).isoformat() if stats["updated"] else None},
-            "note": NOTE, "asOf": now.isoformat()}
+                s["importance"] = desk.score(s, now)
+                if members:
+                    s["reports"] = [member_json(dict(m)) for m in await conn.fetch(_MEMBERS, s["id"], members)]
+                    s["timeline"] = desk.timeline(s["reports"])
+            tot = await totals(conn, now)
+        return {"stories": out, "count": len(out), "filters": {"region": None, "hours": hours, "minOutlets": 1, "limit": 1},
+                "totals": tot, "note": NOTE, "asOf": now.isoformat()}
+    f = filters or desk.parse(region=region, hours=hours, min_outlets=min_outlets, bands=tuple(BANDS))
+    base = base or await build_base(store, now)
+    picked = desk.select(base["stories"], f, now, BANDS)
+    offset = max(0, int(offset))
+    out = picked[offset:offset + limit]
+    return {"stories": out, "count": len(out), "total": len(picked), "offset": offset,
+            "filters": {"region": f.region or None, "hours": f.hours, "minOutlets": f.min_outlets, "limit": limit}, "desk": _desk_echo(f),
+            "totals": base["totals"], "note": NOTE, "asOf": now.isoformat()}
+
+
+async def counts(store, filters: desk.Filters, now: Optional[datetime] = None, base: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """GET /api/world/counts: the filter chips' numbers, the held-back counter and the time of the last update (Part 6)."""
+    now = now or datetime.now(timezone.utc)
+    base = base or await build_base(store, now)
+    out = desk.facets(base["stories"], filters, now, BANDS, base.get("countryNames") or {})
+    return {**out, "top20Codes": list(desk.TOP20), "filters": _desk_echo(filters), "hours": filters.hours, "totals": base["totals"],
+            "asOf": now.isoformat()}

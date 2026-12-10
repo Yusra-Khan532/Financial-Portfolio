@@ -437,7 +437,8 @@ async def test_the_public_route_behind_the_desk_switch(app, anon):  # noqa: F811
                            "VALUES ('prnewswire', $1, 'tip', 'https://www.prnewswire.com/t', 'Buy XYZ; target of Rs 2100', 0, $2, 'press-release', true, 'buy')",
                            wire.digest("tip"), NOW)
     await wire.new_generation(store)
-    assert (await anon.get("/api/world/wire")).status_code == 404                 # the desk is closed to visitors
+    closed = await anon.get("/api/world/wire")                               # the desk is closed to visitors (Part 6: 403 desk_closed, like Part 9)
+    assert closed.status_code == 403 and closed.json()["detail"]["status"] == "desk_closed"
     admin = await make_admin(app, "wire-admin@example.com")
     r = await admin.get("/api/world/wire?limit=50")
     assert r.status_code == 200 and r.headers["cache-control"] == "private, no-store"
