@@ -131,11 +131,12 @@ def job_row(spec: OffloadTask, f: Dict[str, Any], now: datetime, public_view: bo
     from ...jobs.registry import Job, Sla
     last = f["lastOk"]
     st = JobState(job=spec.name, first_seen_at=f["firstSeen"], last_success_at=(last["finished_at"] if last else None))
-    sla = sla_status(Job(spec.name, sla=Sla("hours", spec.fresh_h)), st, now)
+    sla_h = spec.sla_h or spec.fresh_h
+    sla = sla_status(Job(spec.name, sla=Sla(spec.sla_kind, sla_h)), st, now)
     newest = f["runs"][0] if f["runs"] else None
     where = RUNNER_LABEL.get(spec.runner, spec.runner)
     if newest is None:
-        state, reason = "idle", f"waiting for its first run: the offload-dispatch job sends it to {where} in the NIGHT window (from 23:00 IST)"
+        state, reason = "idle", f"waiting for its first run: the {spec.job} job sends it to {where} in the NIGHT window (from 23:00 IST)"
     elif newest["status"] in OPEN:
         state, reason = "running", f"on {RUNNER_LABEL.get(newest['runner'], newest['runner'])}: {STATUS_TEXT[newest['status']]}, results due by {_when(newest['deadline_at'])}"
     elif newest["status"] == "ok" and newest["scope"] == "reduced":
@@ -155,7 +156,7 @@ def job_row(spec: OffloadTask, f: Dict[str, Any], now: datetime, public_view: bo
             "description": f"{spec.title}: {spec.what}. Offloaded to {where}; results come back through the guarded upload route",
             "priority": None, "state": state, "reason": (public(reason) if public_view else reason)[:200],
             "lastSuccessAt": _iso(st.last_success_at), "ageHours": round(sla.age_hours, 2) if sla.age_hours is not None else None,
-            "slaHours": spec.fresh_h, "slaKind": "hours", "slaDeadline": _iso(sla.deadline), "late": sla.breached, "overdue": sla.overdue,
+            "slaHours": sla_h, "slaKind": spec.sla_kind, "slaDeadline": _iso(sla.deadline), "late": sla.breached, "overdue": sla.overdue,
             "nextDueAt": None, "lastAttemptAt": _iso(newest["created_at"]) if newest else None, "lastStatus": newest["status"] if newest else None,
             "consecutiveFailures": fails, "retryAt": None, "held": False, "disabledByConfig": False, "disabledReason": None, "honoursPause": False,
             "lastScope": last["scope"] if last else None, "rows": last["rows"] if last else None}
@@ -177,6 +178,13 @@ async def freshness_facts(conn: Any) -> Dict[str, Any]:
     return out
 
 
+def _weekday_hours(start: datetime, end: datetime) -> float:
+    """Hours between two moments that fall on Monday to Friday (IST): the age of results from a task that runs on weekday nights only."""
+    from ..register import weekday_hours
+    ist = timedelta(hours=5, minutes=30)
+    return weekday_hours(start + ist, end + ist)
+
+
 def judge(all_facts: Dict[str, Any], now: datetime) -> list:
     """One freshness dataset per task: fresh while its results are newer than fresh_h, stale after stale_h (the supervisor then forces the
     offload-dispatch job, which runs the server's reduced fallback). A failed last run, or results from the reduced fallback, make it at least late,
@@ -192,12 +200,16 @@ def judge(all_facts: Dict[str, Any], now: datetime) -> list:
         if last is None:
             detail = ("no results yet: the last run " + STATUS_TEXT.get(outcome["status"], outcome["status"]) + f" ({outcome['error'] or 'no reason given'})"
                       if outcome and outcome["status"] in FAILED else "no results yet: the first run is sent in the NIGHT window (from 23:00 IST)")
-            ds = judge_age(key, label, ["offload-dispatch"], None, now, spec.fresh_h, spec.stale_h, detail)
+            ds = judge_age(key, label, [spec.job], None, now, spec.fresh_h, spec.stale_h, detail)
             ds.detail = public(ds.detail)
             out.append(ds)
             continue
-        ds = judge_age(key, label, ["offload-dispatch"], last["finished_at"], now, spec.fresh_h, spec.stale_h,
+        ds = judge_age(key, label, [spec.job], last["finished_at"], now, spec.fresh_h, spec.stale_h,
                        f"{last['rows']} rows from {RUNNER_LABEL.get(last['runner'], last['runner'])} ({last['scope']} scope)")
+        if spec.weekday_age and last["finished_at"]:     # weekday nights only: Saturday and Sunday hours do not count towards the age
+            age = round(_weekday_hours(last["finished_at"], now), 1)
+            ds.lag, ds.status = age, "fresh" if age <= spec.fresh_h else "late" if age <= spec.stale_h else "stale"
+            ds.expected = f"newer than {spec.fresh_h:g} weekday hours"
         failed_since = outcome is not None and outcome["status"] in FAILED and (full is None or outcome["created_at"] > full["created_at"])
         if failed_since:
             ds.detail = (f"the last run on {RUNNER_LABEL.get(outcome['runner'], outcome['runner'])} {STATUS_TEXT.get(outcome['status'], outcome['status'])} "
@@ -250,7 +262,8 @@ async def admin_view(pool: Any, now: datetime, env: Optional[Dict[str, str]] = N
                 summary = await spec.summary(conn)
             except Exception as e:   # the panel never breaks on one task
                 summary = {"error": type(e).__name__}
-            tasks.append({"name": spec.name, "title": spec.title, "what": spec.what, "runner": spec.runner, "runnerLabel": RUNNER_LABEL.get(spec.runner),
+            tasks.append({"name": spec.name, "title": spec.title, "what": spec.what, "when": spec.when, "dispatchJob": spec.job,
+                          "runner": spec.runner, "runnerLabel": RUNNER_LABEL.get(spec.runner),
                           "workflow": spec.workflow, "deadlineMin": spec.deadline_min, "everyH": spec.every_h, "freshH": spec.fresh_h, "staleH": spec.stale_h,
                           "fallback": spec.fallback_text, "job": job_row(spec, f, now), "runs": [run_json(r) for r in f["runs"][:15]], "results": summary})
     return {"asOf": _iso(now), "tasks": tasks,
