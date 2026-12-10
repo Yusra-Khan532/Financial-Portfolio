@@ -39,7 +39,9 @@ let WORK = null;
 const keyFile = (k) => path.join(WORK, "cache", Buffer.from(k).toString("base64url").slice(0, 200) + ".json");
 async function live(route, key) {
   const f = keyFile(key);
-  if (fs.existsSync(f)) { const c = JSON.parse(fs.readFileSync(f, "utf8")); return { status: c.status, ct: c.ct, body: Buffer.from(c.b64, "base64") }; }
+  let saved = null;
+  try { saved = fs.readFileSync(f, "utf8"); } catch (e) { if (e.code !== "ENOENT") throw e; }   // read once, no separate exists check
+  if (saved) { const c = JSON.parse(saved); return { status: c.status, ct: c.ct, body: Buffer.from(c.b64, "base64") }; }
   const req = route.request();
   const r = await route.fetch({ url: LIVE + key, timeout: 90000, headers: COOKIE ? { ...req.headers(), cookie: COOKIE } : undefined });
   const body = await r.body();
