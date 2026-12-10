@@ -26,6 +26,8 @@
 .wmk-tabs button:hover { border-color: var(--border-strong); }
 .wmk-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .wmk-tabs button[aria-selected="true"] { border-color: var(--ui-on-bg); background: var(--ui-on-bg); color: var(--ui-on-fg); }
+.wmk-live { min-width: 0; }
+.wmk-globe .gm-globe { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
 .wmk-panel { display: grid; gap: 16px; min-width: 0; }
 .wmk-tabline { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
 .wmk-group { display: grid; gap: 10px; min-width: 0; }
@@ -56,6 +58,8 @@
 .wmk-why { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
 .wmk-why b { color: var(--text); }
 .wmk-blank .wmk-val { color: var(--muted); }
+.wmk-old { opacity: .55; }   /* a figure too old to be current: greyed, its day and age written under it */
+.wmk-old-line { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
 .wmk-india { margin: 0; padding-top: 6px; border-top: 1px dashed var(--border); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--text); }
 .wmk-india a { color: var(--gold); font-weight: 600; }
 .wmk-state { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); white-space: nowrap; }

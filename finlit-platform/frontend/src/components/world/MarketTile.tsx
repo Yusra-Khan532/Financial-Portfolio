@@ -1,7 +1,9 @@
 // One tile of the world markets screen (Global Desk Part 7, task #588; docs/WORLD.md D57-D60): the market's name and what the figure is (index,
 // future, currency ...), the figure with its change and a word for the direction (colour is never the only sign), the week's and month's moves, a
 // small line of the month, "source · delay · as of", whether it is trading, and FinLit's one line on how it reaches India with the driver behind
-// it (linked only while the driver pages are open). A tile without a figure shows a dash and the reason, never a guess. Styles: styles/world-markets.css.
+// it (linked only while the driver pages are open). A tile without a figure shows a dash and the reason, never a guess; when every source has failed
+// and FinLit still holds an older figure, that figure is shown greyed with its day and age beside the reason, never as current. Styles:
+// styles/world-markets.css.
 import { Link } from "react-router";
 import { asOfText, d1Label, moveText, moveTone, stateText, tileSource, tileValue, unitWords, type MarketTile as Tile } from "../../lib/worldMarkets";
 
@@ -27,6 +29,8 @@ export function MarketTile({ t, drivers = false }: { t: Tile; drivers?: boolean 
   const tone = moveTone(t.d1);
   const per = unitWords(t.unit);
   const state = stateText(t.state);
+  const old = !has && t.last ? t.last : null;
+  const days = old ? (old.ageDays === 1 ? "1 day" : `${old.ageDays} days`) : "";
   return (
     <article className={"wmk-tile" + (has ? "" : " wmk-blank")} data-key={t.key} aria-label={t.label}>
       <header className="wmk-th">
@@ -34,7 +38,10 @@ export function MarketTile({ t, drivers = false }: { t: Tile; drivers?: boolean 
         <span className="wmk-class">{t.class}</span>
       </header>
       <div className="wmk-fig">
-        <span className="wmk-val num" aria-label={has ? undefined : "No figure"}>{tileValue(t)}</span>
+        {old
+          ? <span className="wmk-val wmk-old num" aria-label={`Last figure ${tileValue({ value: old.value, unit: old.unit, class: t.class })}, ${days} old`}>
+            {tileValue({ value: old.value, unit: old.unit, class: t.class })}</span>
+          : <span className="wmk-val num" aria-label={has ? undefined : "No figure"}>{tileValue(t)}</span>}
         {has && per && <span className="wmk-per">{per}</span>}
         {has && <span className={`wmk-d1 num wmk-${tone}`}><span className="wmk-sr">{WORD[tone]}: </span>{moveText(t.d1, t.unit)} <small>{d1Label(t)}</small></span>}
       </div>
@@ -50,7 +57,10 @@ export function MarketTile({ t, drivers = false }: { t: Tile; drivers?: boolean 
           {state && <span className={"wmk-state wmk-state-" + t.state}><i aria-hidden="true" />{state}</span>}
           <span>{tileSource(t)}</span>
         </p>)
-        : <p className="wmk-why"><b>Why it is blank:</b> {t.why || "No figure from the source yet."}</p>}
+        : <>
+          {old && <p className="wmk-old-line">Last figure: {asOfText({ asOf: old.asOf, asOfKind: "day" })}, {old.source}; {days} old, so not shown as current.</p>}
+          <p className="wmk-why"><b>{old ? "Why it is not current:" : "Why it is blank:"}</b> {t.why || "No figure from the source yet."}</p>
+        </>}
       {has && t.instrument && <p className="wmk-inst">{t.instrument}{t.historySource ? `; week and month from ${t.historySource}` : ""}</p>}
       <p className="wmk-india"><b>India:</b> {t.india}{drivers && t.driverUrl && <> <Link to={t.driverUrl} aria-label={`The driver behind ${t.label}`}>The driver</Link></>}</p>
     </article>

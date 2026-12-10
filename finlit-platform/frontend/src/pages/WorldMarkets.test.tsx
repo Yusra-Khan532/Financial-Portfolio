@@ -56,17 +56,21 @@ const BOARD = (gift: Partial<WorldMarkets["gift"]> = {}): WorldMarkets => ({
   disclaimer: "Information only, not investment advice. The India lines describe how a market can reach India; they are not forecasts.",
   ran: "2026-12-07T06:15:00+00:00", builtAt: "2026-12-07T06:16:00+00:00", asOfIst: "11:46",
 });
-const data = vi.hoisted(() => ({ board: null as unknown, fail: false, desk: false }));
+const GM = { rows: [], home: { city: "Mumbai", lat: 19.08, lon: 72.88, open: false }, asOfIst: "11:46", summary: { open: 0, markets: 0, indices: 0, down: 0, up: 0 },
+  disclaimer: "", sources: "" };
+const data = vi.hoisted(() => ({ board: null as unknown, fail: false, desk: false, globe: false }));
 vi.mock("../lib/api", async (orig) => {
   const real = await orig<typeof import("../lib/api")>();
   return { ...real, apiGet: async (url: string) => {
     if (url === "/api/world/status") return { desk: data.desk, adminOnly: false };
     if (data.fail) throw new real.ApiError(503, { status: "updating" } as never);
     if (url === "/api/world/markets") return data.board;
-    throw new Error(url);
+    if (url === "/api/world/widgets") return { widgets: {} };              // no widget in the register: the Live strip shows FinLit's own figures
+    if (url === "/api/global-markets" && data.globe) return GM;
+    throw new real.ApiError(503, { status: "updating" } as never);
   } };
 });
-afterEach(() => { cleanup(); data.board = null; data.fail = false; data.desk = false; });
+afterEach(() => { cleanup(); data.board = null; data.fail = false; data.desk = false; data.globe = false; });
 
 function Where() { const l = useLocation(); return <output data-testid="where">{l.pathname + l.search}</output>; }
 const wrap = (board: WorldMarkets, path = "/world/markets") => {
@@ -196,6 +200,40 @@ describe("world markets wording (lib/worldMarkets.ts)", () => {
     expect(emValue({ year: 2025, value: -0.6, prev: null, prevYear: null }, "% of GDP")).toBe("−0.6% of GDP");
     expect(emValue(undefined, "%")).toBe("—");
     expect(groupsOf(BOARD().tiles, "indices").map(([g]) => g)).toEqual(["United States", "Asia and Pacific"]);
+  });
+
+  it("a tile whose sources all fail shows its last figure greyed with its day and age beside the reason, never as current", async () => {
+    const b = BOARD();
+    b.tiles.push(T({ key: "copper", label: "Copper", tab: "indices", group: "United States", unit: "US$/lb", class: "future", value: null, d1: null, w1: null, m1: null,
+      line: [], source: null, sourceId: null, delay: null, asOf: null, state: null, why: "Yahoo Finance: 4 symbols: answered HTTP 429",
+      last: { value: 5.1234, asOf: "2026-11-20", source: "Yahoo Finance", unit: "US$/lb", ageDays: 17 } }));
+    wrap(b);
+    const cu = await screen.findByRole("article", { name: "Copper" });
+    expect(within(cu).getByLabelText("Last figure $5.12, 17 days old").className).toContain("wmk-old");
+    expect(within(cu).getByText("Last figure: 20 Nov 2026, Yahoo Finance; 17 days old, so not shown as current.")).toBeTruthy();
+    expect(within(cu).getByText("Why it is not current:")).toBeTruthy();
+    expect(within(cu).queryByText("Down:")).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Rates" }));
+    expect(within(tile("India 10-year yield")).getByText("Why it is blank:")).toBeTruthy();       // nothing held: the dash and the reason only
+  });
+
+  it("GIFT Nifty gives the reason instead of a gap when the Nifty 50's last close is too old", async () => {
+    wrap(BOARD({ vsNifty: undefined, vsNiftyWhy: "The Nifty 50's last close in FinLit's index store is from 27 Nov 2026, more than 5 days old, so no gap is worked out." }));
+    expect(await screen.findByText("No gap to the Nifty 50:")).toBeTruthy();
+    expect(screen.getByText(/from 27 Nov 2026, more than 5 days old/)).toBeTruthy();
+    expect(screen.queryByText(/Nifty 50's close of/)).toBeNull();
+  });
+
+  it("the Live strip sits above the tiles through the one widget wrapper, and the globe shows where the markets are", async () => {
+    data.globe = true;
+    const { container } = wrap(BOARD());
+    await screen.findByRole("article", { name: "S&P 500" });
+    const live = container.querySelector(".wmk-live")!;
+    expect(live).toBeTruthy();
+    expect(live.compareDocumentPosition(container.querySelector(".wmk-tabs")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 2, name: "Where the markets are" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /^World markets/ })).toBeTruthy();
+    expect(screen.getByText(/As of 11:46 IST/)).toBeTruthy();
   });
 
   it("the page, the tile and the styles say describe-only things, use the wmk- prefix and the site's tokens; Markets today links here", () => {

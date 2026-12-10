@@ -16,9 +16,11 @@ export interface MarketTile {
   source: string | null; sourceId: string | null; sourceName?: string | null; sourceUrl?: string | null; attribution?: string | null;
   historySource?: string; delay: string | null; asOf: string | null; asOfKind?: "time" | "day" | "month";
   extra?: Record<string, unknown>; why: string | null;
+  /** a blank tile only: the newest figure FinLit holds that is too old to be current, shown greyed with its age (never as the value) */
+  last?: { value: number; asOf: string; source: string; unit: string; ageDays: number } | null;
 }
 export interface GiftBlock extends MarketTile {
-  ageMin: number | null; sessions: string; status: string | null; stale: boolean;
+  ageMin: number | null; sessions: string; status: string | null; stale: boolean; vsNiftyWhy?: string;
   proxy?: { label: string; line: string; gauge: Gauge | null; rows: Pick<MarketTile, "key" | "label" | "value" | "unit" | "d1" | "state" | "asOf" | "asOfKind" | "source" | "delay" | "why">[] };
   vsNifty?: { niftyClose: number; niftyDate: string; gap: number; gapPct: number; note: string };
 }

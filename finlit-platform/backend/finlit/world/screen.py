@@ -556,10 +556,13 @@ def _head(t: Dict[str, Any]) -> Dict[str, Any]:
 def serve(t: Dict[str, Any], live: Mapping[Tuple[str, str], Mapping[str, Any]], daily: Mapping[str, Mapping[str, Pts]], reg: Mapping[str, Mapping[str, Any]],
           now: datetime, why_of: Mapping[str, str], env: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
     """One tile: the first source of its chain that FinLit has not paused and that has a fresh live price or a recent enough daily close; its
-    value, the change from the close before, the 1-week and 1-month moves, the source, delay, as-of time or day and class; or a dash and the reason."""
+    value, the change from the close before, the 1-week and 1-month moves, the source, delay, as-of time or day and class; or a dash and the reason.
+    A blank tile whose sources all fail still carries the newest figure FinLit holds that is too old to show as current (`last`: the value, its day,
+    its source and its age in days), which the page prints greyed beside the reason; it is never used as the tile's value."""
     env = os.environ if env is None else env
     out = _head(t)
     reasons: List[str] = []
+    last_held: Optional[Dict[str, Any]] = None
     for sid, sym, note in t["chain"]:
         r = reg.get(sid)
         if not r or r.get("status") == "retired":
@@ -598,6 +601,8 @@ def serve(t: Dict[str, Any], live: Mapping[Tuple[str, str], Mapping[str, Any]], 
             limit = _stale_days(sid, r)
             if (now.date() - last_d).days > limit:
                 reasons.append(M.stale(short, last_d, limit))
+                if last_held is None or last_d > date.fromisoformat(last_held["asOf"]):
+                    last_held = {"value": last, "asOf": last_d.isoformat(), "source": short, "unit": unit, "ageDays": (now.date() - last_d).days}
                 continue
             prev = pts[-2][1] if len(pts) > 1 else None
             monthly = r.get("delay") == "monthly"
@@ -615,7 +620,7 @@ def serve(t: Dict[str, Any], live: Mapping[Tuple[str, str], Mapping[str, Any]], 
             reasons.append(M.no_key([short]))
     out.update(value=None, prev=None, d1=None, w1=None, m1=None, line=[], source=None, sourceId=None, delay=None, asOf=None, state=None,
                instrument=t["chain"][0][2] if t["chain"] else None, **{"class": shown_class(t, t["chain"][0][1] if t["chain"] else None)},
-               why=reasons[0] if reasons else no_data(t))
+               why=reasons[0] if reasons else no_data(t), last=last_held)
     return out
 
 
@@ -642,10 +647,14 @@ async def load_live(conn, symbols: Iterable[str]) -> Dict[Tuple[str, str], Dict[
     return out
 
 
+NIFTY_MAX_D = 5      # the Nifty 50 close GIFT Nifty is compared with: at most this many days old (a long weekend with a holiday)
+
+
 def gift_block(g: Dict[str, Any], proxies: List[Dict[str, Any]], gauge: Optional[Dict[str, Any]], nifty: Optional[Tuple[date, float]],
                now: datetime) -> Dict[str, Any]:
     """GIFT Nifty with the stale rule (D59): a last trade more than GIFT_STALE_MIN old (or only a settlement) shows the overnight India proxies
-    beside it, the gauge and each instrument's move; the gap to the Nifty 50's last close is worked out when both are there."""
+    beside it, the gauge and each instrument's move; the gap to the Nifty 50's last close is worked out when both are there and that close is at
+    most NIFTY_MAX_D days old (else the reason, `vsNiftyWhy`)."""
     out = dict(g)
     age = None
     if g.get("asOfKind") == "time" and g.get("asOf"):
@@ -661,7 +670,10 @@ def gift_block(g: Dict[str, Any], proxies: List[Dict[str, Any]], gauge: Optional
                                  "the Nifty's open."),
                         "gauge": gauge, "rows": [{k: p.get(k) for k in ("key", "label", "value", "unit", "d1", "state", "asOf", "asOfKind", "source", "delay", "why")}
                                                  for p in proxies]}
-    if g.get("value") is not None and nifty:
+    if g.get("value") is not None and nifty and (now.date() - nifty[0]).days > NIFTY_MAX_D:
+        out["vsNiftyWhy"] = (f"The Nifty 50's last close in FinLit's index store is from {nifty[0].day} {nifty[0]:%b %Y}, more than {NIFTY_MAX_D} days "
+                             "old, so no gap is worked out.")
+    elif g.get("value") is not None and nifty:
         out["vsNifty"] = {"niftyClose": nifty[1], "niftyDate": nifty[0].isoformat(), "gap": round(g["value"] - nifty[1], 2),
                           "gapPct": round((g["value"] / nifty[1] - 1) * 100, 2),
                           "note": ("The gap between GIFT Nifty and the Nifty 50's last close (FinLit's index store). A futures price includes the cost of "
@@ -669,10 +681,13 @@ def gift_block(g: Dict[str, Any], proxies: List[Dict[str, Any]], gauge: Optional
     return out
 
 
-def adr_block(gauge_row: Optional[Mapping[str, Any]], tiles: Mapping[str, Dict[str, Any]], credit: str) -> Dict[str, Any]:
-    """Each Indian ADR beside its NSE close, in rupees, from the inputs FinLit's ADR premium gauge stored for its latest day (Part 26)."""
+def adr_block(gauge_row: Optional[Mapping[str, Any]], tiles: Mapping[str, Dict[str, Any]], credit: str, stale: Optional[str] = None) -> Dict[str, Any]:
+    """Each Indian ADR beside its NSE close, in rupees, from the inputs FinLit's ADR premium gauge stored for its latest day (Part 26). When the gauge
+    itself calls that day too old (`stale`, its reason), the table gives the same reason instead of rows, so the two never disagree."""
     if not gauge_row:
         return {"rows": [], "why": "No ADR premium is stored yet; the world-gauges job works it out every hour while New York trades.", "credit": credit}
+    if stale:
+        return {"rows": [], "why": stale, "date": gauge_row["date"].isoformat(), "credit": credit}
     inp = gauge_row["inputs"] if isinstance(gauge_row["inputs"], dict) else json.loads(gauge_row["inputs"])
     rate = ((inp.get("rupee") or {}).get("rate"))
     rows = []
@@ -749,7 +764,8 @@ async def board(conn, reg: Dict[str, Dict[str, Any]], now: datetime, env: Option
         if t.get("sourceId") and t["sourceId"] not in srcs:
             srcs[t["sourceId"]] = t.get("attribution") or t.get("sourceName") or t["sourceId"]
     return {"tabs": [{"id": i, "label": label, "line": line} for i, label, line in TABS], "tiles": tiles, "gift": gift,
-            "adrs": adr_block(adr_row, by_key, (gauge_by.get("adr_premium") or {}).get("credit") or "Computed by FinLit"),
+            "adrs": adr_block(adr_row, by_key, (gauge_by.get("adr_premium") or {}).get("credit") or "Computed by FinLit",
+                              stale=(gauge_by.get("adr_premium") or {}).get("why") if (gauge_by.get("adr_premium") or {}).get("value") is None else None),
             "gauges": gauges, "gaugesPlanned": gb.get("planned") or [], "em": em_block(kept_em, em_tiles_out, reg),
             "summary": {"tiles": len(tiles), "shown": len(shown), "dashes": len(tiles) - len(shown),
                         "open": sum(1 for t in tiles if t.get("state") == "open")},

@@ -176,6 +176,10 @@ def test_a_tile_without_a_figure_shows_a_dash_and_the_reason_never_a_guess():
     old = {"in10y": {"ccil-yields": [(date(2026, 11, 20), 7.1)]}}
     dash = screen.serve(screen.BY_KEY["in10y"], {}, old, _reg(), NOW, {}, env={})
     assert dash["value"] is None and "20 Nov 2026" in dash["why"] and "more than 10 days old" in dash["why"]
+    # the zero-budget spec: "A tile whose sources all fail shows its last value greyed, with its age": held beside the dash, never as the value
+    assert dash["last"] == {"value": 7.1, "asOf": "2026-11-20", "source": "CCIL", "unit": "%", "ageDays": 17}
+    assert screen.serve(screen.BY_KEY["copper"], {}, {}, _reg(), NOW, {}, env={})["last"] is None        # nothing held: no last value
+    assert "last" not in screen.serve(screen.BY_KEY["in10y"], {}, {"in10y": {"ccil-yields": [(date(2026, 12, 4), 7.3)]}}, _reg(), NOW, {}, env={})
     keyed = screen.serve(screen.BY_KEY["dax"], {}, {}, _reg(yahoo_chart=True), NOW, {}, env={})
     assert keyed["why"].startswith("FinLit has paused") or "market-data key" in keyed["why"]
     keyed = screen.serve(screen._t("x", "x", "indices", "x", "pts", (("twelvedata-free", "dax", "daily close"),), "x."), {}, {}, _reg(), NOW, {}, env={})
@@ -217,6 +221,9 @@ def test_gift_nifty_older_than_15_minutes_shows_the_overnight_india_proxies():
     assert old["proxy"]["rows"][0]["key"] == "inda" and "vsNifty" not in old
     assert screen.gift_block(_gift(0, kind="day"), proxies, gauge, None, NOW)["stale"] is True     # a settlement only: the proxies too
     assert screen.gift_block({"value": None}, [], None, None, NOW)["stale"] is True
+    far = screen.gift_block(_gift(5), proxies, gauge, (date(2026, 11, 27), 25800.0), NOW)     # the index store has not moved for 10 days
+    assert "vsNifty" not in far and far["vsNiftyWhy"] == ("The Nifty 50's last close in FinLit's index store is from 27 Nov 2026, more than 5 days "
+                                                          "old, so no gap is worked out.")
     assert screen.GIFT_STALE_MIN == 15
 
 
@@ -230,6 +237,8 @@ def test_each_adr_beside_its_nse_close_in_rupees():
     assert hdb["rupees"] == 900.0 and hdb["premium"] == 2.27 and hdb["label"] == "HDFC Bank ADR" and out["rupee"] == 90.0
     assert infy["rupees"] == 1080.0 and infy["premium"] is None                     # no NSE close: no premium, never a guess
     assert screen.adr_block(None, {}, "c")["rows"] == []
+    old = screen.adr_block(row, {}, "c", stale="The newest figure is from 4 Dec 2026, more than 5 days old; the gauge shows again when newer inputs arrive.")
+    assert old["rows"] == [] and old["why"].startswith("The newest figure is from 4 Dec 2026")      # the table never disagrees with the gauge
 
 
 def test_emerging_markets_keep_the_latest_two_years_and_each_index():

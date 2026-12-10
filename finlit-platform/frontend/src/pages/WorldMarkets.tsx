@@ -4,11 +4,17 @@
 // indices, US index futures, funds and ADRs (with each ADR beside its NSE close in rupees), currencies, rates, commodities, crypto, volatility,
 // FinLit's computed gauges (compact tiles, "Computed by FinLit") and India beside sixteen emerging economies. Every tile names its source, delay
 // and as-of time and carries FinLit's one line on how it reaches India; a blank one says why. Public, for every plan (D60). Linked from Markets
-// today's World markets section ("All world markets"). Data: lib/worldMarkets.ts. Tile: components/world/MarketTile.tsx. Styles:
+// today's World markets section ("All world markets"). Above the tiles, the Live strip (Part 25's one wrapper, components/world/LiveWidget.tsx:
+// TradingView's real-time currencies, crypto and index CFDs, loaded only when seen or tapped, FinLit's own figures when it cannot load); in the side
+// column, the dashboard's globe (components/dashboard/GlobalMarkets.tsx: each market where it is, coloured by its last day's move, open or closed
+// now). Data: lib/worldMarkets.ts. Tile: components/world/MarketTile.tsx. Styles:
 // styles/world-markets.css (wmk-) beside styles/world.css (wd-, the desk's shared layout and the gauge tiles).
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { Globe, useGlobalMarkets } from "../components/dashboard/GlobalMarkets";
 import { GaugeTile } from "../components/world/GaugeTile";
+import { MarketsFallback } from "../components/world/LiveFallback";
+import { LiveWidget } from "../components/world/LiveWidget";
 import { MarketTile, asOfLine } from "../components/world/MarketTile";
 import { COMPANY } from "../content/site";
 import { MINUS, nf } from "../lib/format";
@@ -27,6 +33,7 @@ const dayOf = (iso: string | null | undefined) => asOfText({ asOf: iso ? iso.sli
 export function WorldMarketsPage() {
   useDocTitle("World markets", MARKETS_LINE);
   const q = useWorldMarkets();
+  const gm = useGlobalMarkets();
   const st = useWorldStatus();
   const drivers = !!st.data?.desk;            // the driver pages open with the desk (Part 6); until then the line stands without its link
   const [params, setParams] = useSearchParams();
@@ -47,6 +54,7 @@ export function WorldMarketsPage() {
                 <span>Read at {d.asOfIst} IST; the screen refreshes every 5 minutes.</span>
               </p>
               <Gift g={d.gift} drivers={drivers} />
+              <div className="wmk-live"><LiveWidget slot="strip" height={46} fallback={(why, keys) => <MarketsFallback why={why} keys={keys} row />} /></div>
               <div className="wmk-tabs" role="tablist" aria-label="World markets">
                 {tabs.map((t) => (
                   <button key={t.id} type="button" role="tab" id={`wmk-${t.id}-tab`} aria-selected={tab === t.id} aria-controls="wmk-panel" tabIndex={tab === t.id ? 0 : -1}
@@ -79,8 +87,15 @@ export function WorldMarketsPage() {
                 <h2 id="wmk-how-h">How to read a tile</h2>
                 <p>The large figure is the latest one, with its change from the close before ("24 h" for crypto, "1 month" for a monthly price). A yield moves in percentage points (pt).</p>
                 <p>Under it: the source, how late the figure is by design, and the time (India time) or day it is for. Trading means the market was open when it was read.</p>
-                <p>A dash means the figure is missing or too old; the reason is shown, and nothing is filled in.</p>
+                <p>A dash means the figure is missing or too old; the reason is shown, and nothing is filled in. When FinLit still holds an older figure, it is shown greyed with its day and age, never as current.</p>
+                <p>The Live strip above the tiles is TradingView's, in real time; the tiles are FinLit's own figures, each with its source.</p>
               </section>
+              {gm.data && (
+                <section className="card wd-box wmk-globe" aria-labelledby="wmk-globe-h">
+                  <h2 id="wmk-globe-h">Where the markets are</h2>
+                  <Globe d={gm.data} size={240} />
+                  <p>Each market where it is, coloured by its last day's move, open or closed now; India marked. As of {gm.data.asOfIst} IST, from <Link to="/markets">Markets today</Link>'s tracker.</p>
+                </section>)}
               <section className="card wd-box" aria-labelledby="wmk-src-h">
                 <h2 id="wmk-src-h">Where the figures come from</h2>
                 <ul className="wmk-credits">{d.credits.map((c) => <li key={c}>{c}</li>)}</ul>
@@ -123,6 +138,7 @@ function Gift({ g, drivers }: { g: GiftBlock; drivers: boolean }) {
       {g.vsNifty && (
         <p className="wmk-gap"><b className="num">{(g.vsNifty.gap > 0 ? "+" : g.vsNifty.gap < 0 ? MINUS : "") + nf(g.vsNifty.gap, 2)} points ({moveText(g.vsNifty.gapPct, "pts")})</b> against the
           Nifty 50's close of <span className="num">{nf(g.vsNifty.niftyClose, 2)}</span> on {dayOf(g.vsNifty.niftyDate)}. {g.vsNifty.note}</p>)}
+      {!g.vsNifty && g.vsNiftyWhy && <p className="wmk-why"><b>No gap to the Nifty 50:</b> {g.vsNiftyWhy}</p>}
       <p className="wmk-india"><b>India:</b> {g.india}{drivers && g.driverUrl && <> <Link to={g.driverUrl} aria-label="The driver behind GIFT Nifty">The driver</Link></>}</p>
       {g.proxy && (
         <div className="wmk-proxy">
