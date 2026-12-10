@@ -65,15 +65,17 @@ def test_terminate_stops_the_whole_group_including_children(tmp_path):
     assert not pid_alive(h.pid) or True
 
 
-def test_light_jobs_keep_normal_priority(tmp_path):
+def test_light_jobs_run_below_the_website_and_on_demand_builds_keep_normal_priority(tmp_path):
+    """9 Dec 2026: light jobs (doc-index, doc-articles ...) at nice 10, so the website is served first; an on-demand build a member waits for stays at 0."""
     r = ProcessRunner(python=sys.executable, log_dir=str(tmp_path), nice=15, oom_adj=500)
-    h = r.start(job(cls="light", module="timeit", args=("-n", "1", "-s", "import time", "time.sleep(3)")))
-    try:
-        time.sleep(0.4)
-        assert os.getpriority(os.PRIO_PROCESS, h.pid) == 0
-    finally:
-        h.kill()
-        wait(h)
+    for cls, want in (("light", 10), ("ondemand", 0)):
+        h = r.start(job(name=f"p-{cls}", cls=cls, module="timeit", args=("-n", "1", "-s", "import time", "time.sleep(3)")))
+        try:
+            time.sleep(0.4)
+            assert os.getpriority(os.PRIO_PROCESS, h.pid) == want
+        finally:
+            h.kill()
+            wait(h)
 
 
 def test_sharded_jobs_run_side_by_side_and_fail_if_any_shard_fails(tmp_path):

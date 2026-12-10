@@ -38,8 +38,9 @@ MIN_CHARS = 40               # a near-empty page (a cover, a blank) is not a pas
 CANDIDATES = 30              # from each search, as Multibagg's prefetch
 RRF_K = 60
 PAGE_CHARS = 3500            # a page handed to the model is cut at this length
-REQ_CHARS = 300_000          # one embedding request: about 75,000 tokens (the API allows 120,000)
-DOC_CHARS = 100_000          # one "document" in a request: about 25,000 tokens (the API allows 32,768); a longer one is sent in windows
+REQ_CHARS = 200_000          # one embedding request: at most about 70,000 tokens even for figure-dense text (3 characters a token; the API allows 120,000)
+DOC_CHARS = 60_000           # one "document" in a request: at most about 20,000 tokens (the API allows 32,768); a longer one is sent in windows
+PENDING = "emb IS NULL AND emb_model IS NULL"   # waiting for its meaning (a passage Perplexity refused alone is marked 'skipped:<status>', never asked again)
 DENSE_ROWS = 60_000          # a meaning search with no company named looks at the newest this many passages
 
 
@@ -85,7 +86,7 @@ async def index_document(conn: Any, link: str, symbol: str, kind: str, filed: An
 
 async def index_missing(store: Any, limit: int = 200, deadline: Optional[float] = None) -> Dict[str, int]:
     """Passages for the kept documents that have none yet (kept before task #615), newest first."""
-    done = made = 0
+    done = made = failed = 0
     async with store.pool.acquire() as conn:
         todo = await conn.fetch("SELECT link FROM document_pages WHERE passages_at IS NULL ORDER BY filed DESC NULLS LAST LIMIT $1", limit)
         for r in todo:
@@ -98,9 +99,14 @@ async def index_missing(store: Any, limit: int = 200, deadline: Optional[float] 
             if isinstance(pages, str):
                 import json
                 pages = json.loads(pages)
-            made += await index_document(conn, d["link"], d["symbol"], d["kind"], d["filed"], pages or [])
+            try:
+                made += await index_document(conn, d["link"], d["symbol"], d["kind"], d["filed"], pages or [])
+            except Exception as e:   # one unreadable document never stops the others: it is marked done without passages (keyword search skips it)
+                log.warning("passages: a document could not be split (%s)", type(e).__name__)
+                await conn.execute("UPDATE document_pages SET passages_at = now() WHERE link = $1", d["link"])
+                failed += 1
             done += 1
-    return {"documents": done, "passages": made}
+    return {"documents": done, "passages": made, **({"failed": failed} if failed else {})}
 
 
 # ---------------------------------------------------------------------------------------------------- meaning (Perplexity embeddings)
@@ -126,12 +132,21 @@ def as_matrix(rows: Sequence[bytes]) -> np.ndarray:
     return m / n
 
 
+class EmbedError(RuntimeError):
+    def __init__(self, status: int, text: str):
+        super().__init__(f"embeddings answered {status}: {text[:200]}")
+        self.status = status
+
+
 async def _embed(client: httpx.AsyncClient, key: str, inputs: Any, kind: str) -> Any:
     r = await client.post(EMBED_URL, headers={"Authorization": f"Bearer {key}"},
                           json={"model": EMBED_MODEL, "input": inputs, "input_type": kind, "encoding_format": "base64_int8"})
     if r.status_code != 200:
-        raise RuntimeError(f"embeddings answered {r.status_code}: {r.text[:200]}")
+        raise EmbedError(r.status_code, r.text)
     return r.json()
+
+
+STOP = {401: "the Perplexity key was refused (401)", 403: "the Perplexity key may not use embeddings (403)", 429: "Perplexity asked for fewer requests (429)"}
 
 
 def windows(passages: List[Tuple[int, str]], limit: int = DOC_CHARS) -> List[List[Tuple[int, str]]]:
@@ -154,36 +169,56 @@ async def embed_pending(store: Any, key: str, max_minutes: float = 20.0, max_doc
     deadline = time.monotonic() + max_minutes * 60
     own = client is None
     client = client or httpx.AsyncClient(timeout=120.0)
-    embedded = requests = docs = 0
+    embedded = requests = docs = skipped = 0
+    error: Optional[str] = None
     try:
         async with store.pool.acquire() as conn:
             links = [r["link"] for r in await conn.fetch(
-                "SELECT link FROM doc_passages WHERE emb IS NULL GROUP BY link ORDER BY max(filed) DESC NULLS LAST LIMIT $1", max_docs)]
+                f"SELECT link FROM doc_passages WHERE {PENDING} GROUP BY link ORDER BY max(filed) DESC NULLS LAST LIMIT $1", max_docs)]   # nosec B608 - a constant
         batch: List[List[Tuple[int, str]]] = []
         size = 0
 
-        async def flush() -> None:
-            nonlocal batch, size, embedded, requests
-            if not batch:
+        async def send(group: List[List[Tuple[int, str]]]) -> None:
+            """One request; when Perplexity refuses a group of documents, each is sent alone, and one refused alone is marked skipped."""
+            nonlocal embedded, requests, skipped
+            try:
+                got = await _embed(client, key, [[t for _, t in w] for w in group], "document")
+            except EmbedError as e:
+                requests += 1
+                if e.status in STOP or e.status >= 500:
+                    raise
+                if len(group) > 1:
+                    for w in group:
+                        await send([w])
+                    return
+                async with store.pool.acquire() as conn2:
+                    await conn2.executemany("UPDATE doc_passages SET emb_model = $1 WHERE id = $2", [(f"skipped:{e.status}", pid) for pid, _ in group[0]])
+                skipped += len(group[0])
+                log.warning("passages: Perplexity refused one document window (%s); its passages stay keyword-only", e.status)
                 return
-            got = await _embed(client, key, [[t for _, t in w] for w in batch], "document")
             requests += 1
             updates = []
             for i, item in enumerate(got.get("data") or []):
                 vecs = item.get("data") if isinstance(item, dict) and isinstance(item.get("data"), list) else [item]
                 for j, v in enumerate(vecs):
-                    pid = batch[i][j][0]
+                    pid = group[i][j][0]
                     updates.append((decode(v["embedding"]), EMBED_MODEL, pid))
             async with store.pool.acquire() as conn2:
                 await conn2.executemany("UPDATE doc_passages SET emb = $1, emb_model = $2 WHERE id = $3", updates)
             embedded += len(updates)
-            batch, size = [], 0
+
+        async def flush() -> None:
+            nonlocal batch, size
+            if not batch:
+                return
+            group, batch, size = batch, [], 0
+            await send(group)
 
         for link in links:
             if time.monotonic() > deadline:
                 break
             async with store.pool.acquire() as conn:
-                rows = await conn.fetch("SELECT id, symbol, kind, filed, page, text FROM doc_passages WHERE link = $1 AND emb IS NULL ORDER BY page, part", link)
+                rows = await conn.fetch(f"SELECT id, symbol, kind, filed, page, text FROM doc_passages WHERE link = $1 AND {PENDING} ORDER BY page, part", link)   # nosec B608 - a constant
             for w in windows([(r["id"], header(r["symbol"], r["kind"], r["filed"], r["page"]) + r["text"]) for r in rows]):
                 chars = sum(len(t) for _, t in w)
                 if batch and (size + chars > REQ_CHARS or len(batch) >= 500):
@@ -192,10 +227,14 @@ async def embed_pending(store: Any, key: str, max_minutes: float = 20.0, max_doc
                 size += chars
             docs += 1
         await flush()
+    except EmbedError as e:          # the key refused, too many requests, or Perplexity down: what is embedded stays; the next run continues
+        error = STOP.get(e.status) or f"Perplexity answered {e.status}"
+    except httpx.HTTPError as e:
+        error = f"Perplexity could not be reached ({type(e).__name__})"
     finally:
         if own:
             await client.aclose()
-    return {"embedded": embedded, "documents": docs, "requests": requests, "model": EMBED_MODEL}
+    return {"embedded": embedded, "documents": docs, "requests": requests, "skipped": skipped, "model": EMBED_MODEL, **({"error": error} if error else {})}
 
 
 _QCACHE: "OrderedDict[str, np.ndarray]" = OrderedDict()
@@ -297,9 +336,12 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
 
 
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
-                 k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False) -> Dict[str, Any]:
+                 k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False,
+                 rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """The best pages for the question across the kept documents: keyword and meaning searches fused, grouped by page, each page whole.
-    Narrowed first by company, kind of document, filing dates and (latest) the newest document of each company and kind (task #618)."""
+    Narrowed first by company, kind of document, filing dates and (latest) the newest document of each company and kind (task #618).
+    With the Anthropic key (rerank_key), the 30 best pages are re-ordered by a reader before the best k are kept (task #622, ask/rerank.py)."""
+    from . import rerank as RR
     q = (query or "").strip()
     if store is None or not q:
         return {"pages": [], "searched": 0}
@@ -323,26 +365,40 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
         if not fused:
             return {"pages": [], "searched": 0, "keyword": 0, "meaning": len(dense)}
         found_by = {pid: ("keywords and meaning" if pid in kw and pid in dense else "keywords" if pid in kw else "meaning") for pid, _ in fused}
-        hits = await conn.fetch("SELECT id, link, symbol, kind, filed, page FROM doc_passages WHERE id = ANY($1)", [pid for pid, _ in fused])
+        hits = await conn.fetch("SELECT id, link, symbol, kind, filed, page, text FROM doc_passages WHERE id = ANY($1)", [pid for pid, _ in fused])
         by_id = {r["id"]: r for r in hits}
+        reading = (rerank_key or rerank_client is not None) and RR.settings_of(env)["on"]
+        pool = max(k, RR.POOL) if reading else k
         pages: "OrderedDict[Tuple[str, int], Dict[str, Any]]" = OrderedDict()
+        best_text: Dict[Tuple[str, int], str] = {}
         for pid, sc in fused:
             r = by_id.get(pid)
             if r is None:
                 continue
             key2 = (r["link"], r["page"])
             if key2 not in pages:
-                if len(pages) >= k:
+                if len(pages) >= pool:
                     continue
                 pages[key2] = {"symbol": r["symbol"], "document": r["kind"], "filed": r["filed"].isoformat() if r["filed"] else None, "page": r["page"],
                                "link": r["link"], "score": round(sc, 4), "foundBy": found_by[pid]}
+                best_text[key2] = r["text"] or ""
+        reranked: Optional[Dict[str, Any]] = None
+        if reading:      # task #622: the reader re-orders the pool; every page is kept in the order, the best k go on
+            keys = list(pages)
+            items = [{**pages[x], "excerpt": RR.excerpt(best_text[x], q)} for x in keys]
+            new, reranked = await RR.rerank(q, items, k, rerank_key, client=rerank_client, env=env, redis=redis)
+            if new is not None:
+                for i in new:
+                    pages[keys[i]]["fusedRank"] = i + 1      # where the fused search had put it
+                pages = OrderedDict((keys[i], pages[keys[i]]) for i in new)
+        pages = OrderedDict(list(pages.items())[:k])
         titles = {r["link"]: r["title"] for r in await conn.fetch("SELECT link, title FROM document_pages WHERE link = ANY($1)", list({l for l, _ in pages}))}
         for (link, page), p in pages.items():
             parts = await conn.fetch("SELECT text FROM doc_passages WHERE link = $1 AND page = $2 ORDER BY part", link, page)
             text = "\n".join(x["text"] for x in parts)
             p["title"] = titles.get(link)
             p["text"] = text[:PAGE_CHARS] + ("…" if len(text) > PAGE_CHARS else "")
-    return {"pages": list(pages.values()), "searched": len(fused), "keyword": len(kw), "meaning": len(dense)}
+    return {"pages": list(pages.values()), "searched": len(fused), "keyword": len(kw), "meaning": len(dense), **({"reranked": reranked} if reranked else {})}
 
 
 async def stats(store: Any) -> Dict[str, Any]:
@@ -357,7 +413,7 @@ async def has_work(store: Any, key: str) -> bool:
     async with store.pool.acquire() as conn:
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)"):
             return True
-        return bool(key) and bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_passages WHERE emb IS NULL)"))
+        return bool(key) and bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
 
 
 async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400) -> Dict[str, Any]:
@@ -366,7 +422,9 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400)
     made = await index_missing(store, limit=limit, deadline=started + max_minutes * 60 * 0.4)
     left = max(1.0, max_minutes - (time.monotonic() - started) / 60)
     emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
-    return {"indexed": made, "embedded": emb, "totals": await stats(store), "seconds": round(time.monotonic() - started, 1)}
+    status = "partial" if emb.get("error") else "ok"     # the passages (keyword search) are the essential step; their meaning is the optional one
+    return {"status": status, **({"reason": emb["error"]} if emb.get("error") else {}), "indexed": made, "embedded": emb, "totals": await stats(store),
+            "seconds": round(time.monotonic() - started, 1)}
 
 
 
@@ -376,8 +434,8 @@ SOURCE = ("FinLit's Documents: the companies' own results filings, investor pres
           "by FinLit (finlitventures.com/documents)")
 
 
-async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6,
-                        qvec: Optional[np.ndarray] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6, qvec: Optional[np.ndarray] = None,
+                        rerank_key: str = "", rerank_client: Any = None, env: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """The metadata-first funnel (task #618): the documents the question is about (ask/funnel.py), searched; when nothing matches there, wider
     one step at a time (the period, then the kind of document; never another company). Returns the pages and what the search was narrowed by."""
     from . import funnel as FN
@@ -389,7 +447,7 @@ async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str 
             widened.append(step)
         used = q
         got = await search(store, query, q["symbols"] or None, q["kinds"] or None, q["since"], k=k, key=key, qvec=qvec, until=q["until"],
-                           latest=q["latest"])
+                           latest=q["latest"], rerank_key=rerank_key, rerank_client=rerank_client, redis=getattr(store, "redis", None), env=env)
         if got["pages"]:
             break
     out = FN.describe(used, widened if got["pages"] else [])
@@ -401,13 +459,23 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
     from ..mcp.tools import Out
     from . import docstore
     store = docstore.store_of(gw)
-    key = str(getattr(getattr(getattr(getattr(gw, "app", None), "state", None), "settings", None), "perplexity_api_key", "") or "")
+    settings = getattr(getattr(getattr(gw, "app", None), "state", None), "settings", None)
+    key = str(getattr(settings, "perplexity_api_key", "") or "")
+    reader = str(getattr(settings, "anthropic_api_key", "") or "")       # task #622: the reranker uses the key FinLit already has
     query = str(a.get("query") or "")
     try:
-        got, funnel = await funnel_search(store, query, a, key=key, k=int(a.get("limit") or 6))
+        got, funnel = await funnel_search(store, query, a, key=key, k=int(a.get("limit") or 6), rerank_key=reader)
     except Exception:
         log.warning("passages: the search failed", exc_info=True)
         got, funnel = {"pages": [], "searched": 0}, None
+    arts: List[Dict[str, Any]] = []
+    if got["pages"] and store is not None:
+        try:     # task #620: the checked article of the documents the best pages come from, read before the pages
+            from .articles import articles_for
+            async with store.pool.acquire() as conn:
+                arts = await articles_for(conn, list(dict.fromkeys(p["link"] for p in got["pages"])), limit=2)
+        except Exception:
+            log.warning("passages: the articles could not be read", exc_info=True)
     period = (funnel or {}).get("askedPeriod")
     notes = ["Each page is the company's own text, as filed. Cite it as [<document>, <filed date>, p.<page>]. A figure is taken from the page, never "
              "worked out from memory."]
@@ -415,10 +483,14 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
         notes.append("Nothing matched within " + ", ".join({"period": f"the period asked ({period})", "document": "the kind of document asked"}[w]
                                                             for w in funnel["widened"])
                      + "; these pages are from other documents. Say so in the answer and give each page's own date; never present them as the period asked.")
+    if arts:
+        notes.append("articles: FinLit's article of each document the pages come from, in sections, every point checked word for word against its "
+                     "page. Use them for the document's overview, guidance, segments and risks; cite a point as [<document>, <filed date>, p.<page>] "
+                     "like a page.")
     if not got["pages"]:
         notes.append("No kept page matches; read_company_document reads a document whole, search_company_filings lists the filings by quarter.")
-    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **got}, source=SOURCE, routes=["/documents"],
-               notes=notes)
+    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **({"articles": arts} if arts else {}), **got},
+               source=SOURCE, routes=["/documents"], notes=notes)
 
 
 def tool() -> Any:
@@ -474,40 +546,122 @@ def sample_pages(rows: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
     return out
 
 
-async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int = 60, model: str = "claude-haiku-5-5", k: int = 6) -> Dict[str, Any]:
-    """The retrieval test: for sampled pages, a question that page answers, then the search; how often the page comes back first and within k,
-    by kind of document, with keywords alone and with meaning too. No answer is written; only the search is tested."""
-    import anthropic
+TESTSET_KEY = "doc-search-testset"       # mf_meta: the frozen questions, so one week's numbers compare with the last (task #623)
+HISTORY_KEY = "doc-search-history"       # mf_meta: the summary of the last HISTORY_RUNS runs
+HISTORY_RUNS = 26
+MODES = ("keywords", "both", "funnel", "reranked")
+
+
+async def _write_question(client: Any, model: str, p: Dict[str, Any]) -> Optional[str]:
+    try:
+        msg = await client.messages.create(model=model, max_tokens=120, messages=[{"role": "user", "content": EVAL_PROMPT.format(symbol=p["symbol"], text=p["text"][:3000])}])
+    except Exception:
+        log.warning("retrieval test: no question for %s p.%s", p["link"], p["page"], exc_info=True)
+        return None
+    q = " ".join("".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text").split())
+    return q[:400] or None
+
+
+async def frozen_questions(store: Any, client: Any, model: str, n: int, deadline: Optional[float] = None) -> Tuple[List[Dict[str, Any]], int]:
+    """The frozen questions (task #623): those kept from earlier runs whose page still exists, topped up to n with questions written for newly
+    sampled pages. Pages are sampled from passages that have their meaning when any has (the test then measures the search, not how far the
+    embedding job has got), spread over documents by a stable hash of the link (not the alphabet). Returns (items, how many were new)."""
+    from ..mf import _meta, _set_meta
     async with store.pool.acquire() as conn:
-        rows = [dict(r) for r in await conn.fetch("SELECT DISTINCT ON (link, page) link, symbol, kind, page, part, text FROM doc_passages "
-                                                  "WHERE length(text) > 400 ORDER BY link, page, part LIMIT 20000")]
-    picks = sample_pages(rows, n)
-    client = anthropic.AsyncAnthropic(api_key=anthropic_key)
+        saved = (await _meta(conn, TESTSET_KEY) or {}).get("items") or []
+        live = set()
+        if saved:
+            live = {(r["link"], r["page"]) for r in await conn.fetch(
+                "SELECT DISTINCT link, page FROM doc_passages WHERE (link, page) IN (SELECT * FROM unnest($1::text[], $2::int[]))",
+                [x["link"] for x in saved], [int(x["page"]) for x in saved])}
+    keep = [x for x in saved if (x["link"], int(x["page"])) in live][:n]
+    made = 0
+    if len(keep) < n:
+        async with store.pool.acquire() as conn:
+            dense = bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_passages WHERE emb IS NOT NULL)"))
+            rows = [dict(r) for r in await conn.fetch(
+                "SELECT * FROM (SELECT DISTINCT ON (link, page) link, symbol, kind, page, part, text FROM doc_passages WHERE length(text) > 400 "
+                "AND ($1 = false OR emb IS NOT NULL) ORDER BY link, page, part) x ORDER BY md5(link), page LIMIT 20000", dense)]
+        used = {(x["link"], int(x["page"])) for x in keep}
+        for p in sample_pages(rows, 3 * n):
+            if len(keep) >= n or (deadline is not None and time.monotonic() > deadline):
+                break
+            if (p["link"], p["page"]) in used:
+                continue
+            q = await _write_question(client, model, p)
+            if q:
+                keep.append({"link": p["link"], "page": int(p["page"]), "symbol": p["symbol"], "kind": p["kind"], "question": q})
+                used.add((p["link"], p["page"]))
+                made += 1
+    if made or len(keep) != len(saved):
+        async with store.pool.acquire() as conn:
+            await _set_meta(conn, TESTSET_KEY, {"items": keep, "model": model})
+    return keep, made
+
+
+async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int = 60, model: str = "claude-haiku-5-5", k: int = 6,
+                   max_minutes: Optional[float] = None, client: Any = None) -> Dict[str, Any]:
+    """The retrieval test: for each frozen question (written for one page), the search in each mode; how often that page comes back first and
+    within k, by kind of document: keywords alone, keywords and meaning, the funnel (#618: the company, kind and period read from the question,
+    nothing given) and the funnel re-ranked by the reader (#622). No answer is written; only the search is tested. Kept with the last runs'
+    summaries so a change shows week on week (task #623)."""
+    from ..mf import _meta, _set_meta
+    started = time.monotonic()
+    deadline = started + max_minutes * 60 if max_minutes else None
+    if client is None:
+        import anthropic
+        client = anthropic.AsyncAnthropic(api_key=anthropic_key, max_retries=2, timeout=60.0)
+    items, made = await frozen_questions(store, client, model, n, deadline)
     res: Dict[str, Dict[str, int]] = {}
-    for p in picks:
-        try:
-            msg = await client.messages.create(model=model, max_tokens=120, messages=[{"role": "user", "content": EVAL_PROMPT.format(symbol=p["symbol"], text=p["text"][:3000])}])
-            question = "".join(getattr(b, "text", "") for b in msg.content).strip()
-        except Exception:
-            log.warning("retrieval test: no question for %s p.%s", p["link"], p["page"], exc_info=True)
-            continue
-        for mode, key in (("keywords", ""), ("both", perplexity_key), ("funnel", perplexity_key)):
+    errors, tested, stopped = 0, 0, None
+    for p in items:
+        if deadline is not None and time.monotonic() > deadline:
+            stopped = f"time: {tested} of {len(items)} questions tested"
+            break
+        tested += 1
+        target = (p["link"], int(p["page"]))
+        qv = await embed_query(perplexity_key, p["question"]) if perplexity_key else None     # the question's meaning once, for every mode that uses it
+        for mode in MODES:
             if mode == "both" and not perplexity_key:
                 continue
-            if mode == "funnel":      # task #618: the company (and any kind or period) read from the question itself, nothing given
-                got, _ = await funnel_search(store, question, {}, key=key, k=k)
-            else:
-                got = await search(store, question, symbols=[p["symbol"]], k=k, key=key)
+            try:
+                if mode == "funnel":
+                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv)
+                elif mode == "reranked":
+                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, rerank_key=anthropic_key)
+                else:
+                    got = await search(store, p["question"], symbols=[p["symbol"]], k=k, key=perplexity_key if mode == "both" else "",
+                                       qvec=qv if mode == "both" else None)
+            except Exception:
+                log.warning("retrieval test: the %s search failed", mode, exc_info=True)
+                errors += 1
+                continue
             pages = [(x["link"], x["page"]) for x in got["pages"]]
             t = res.setdefault(f"{mode}:{p['kind']}", {"asked": 0, "first": 0, "within": 0})
             t["asked"] += 1
-            t["first"] += int(bool(pages) and pages[0] == (p["link"], p["page"]))
-            t["within"] += int((p["link"], p["page"]) in pages)
+            t["first"] += int(bool(pages) and pages[0] == target)
+            t["within"] += int(target in pages)
     summary = {}
-    for mode in ("keywords", "both", "funnel"):
+    for mode in MODES:
         rows_ = [v for kk, v in res.items() if kk.startswith(mode + ":")]
         asked = sum(v["asked"] for v in rows_)
         if asked:
             summary[mode] = {"asked": asked, "firstPct": round(100 * sum(v["first"] for v in rows_) / asked, 1),
                              f"within{k}Pct": round(100 * sum(v["within"] for v in rows_) / asked, 1)}
-    return {"summary": summary, "byKind": res, "sampled": len(picks)}
+    out: Dict[str, Any] = {"status": "ok" if tested else "partial", "summary": summary, "byKind": res, "questions": len(items), "tested": tested,
+                           "newQuestions": made, "errors": errors, "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
+                           **({"stopped": stopped} if stopped else {})}
+    if not items:
+        out["reason"] = "no page to test yet (the doc-index job has not split any document)"
+    try:
+        async with store.pool.acquire() as conn:
+            hist = (await _meta(conn, HISTORY_KEY) or {}).get("runs") or []
+            if hist:
+                out["previous"] = hist[-1]
+            if summary:
+                from datetime import datetime, timezone
+                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary}])[-HISTORY_RUNS:]
+                await _set_meta(conn, HISTORY_KEY, {"runs": hist})
+    except Exception:
+        log.warning("retrieval test: the history could not be kept", exc_info=True)
+    return out

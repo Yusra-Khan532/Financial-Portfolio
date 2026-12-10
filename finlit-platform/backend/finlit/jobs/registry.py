@@ -247,6 +247,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
+    "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
     "ath": "deadline: stops itself after --max-minutes 8 (limit 12)",
     "coverage": "deadline: stops itself after --max-minutes 13 and records what it checked (limit 22)",
@@ -502,6 +503,17 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FinLit AI's document search (task #615): every kept document (results filings, presentations, call transcripts, annual reports) "
                  "split into page passages searchable by keyword, then each passage's meaning from Perplexity's contextual embeddings "
                  "(pplx-embed-v2-context-0.6b, about $0.02 per million words of text; skipped until the Perplexity key is set); newest documents first; resumable"),
+        Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=150,
+            stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
+            what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
+                 "by keywords, keywords and meaning, the funnel and the funnel re-ranked; how often that page comes first and within six, by kind of "
+                 "document, at /api/mf/status (run:eval-doc-search) with the last 26 runs' summaries; skipped without the Anthropic key"),
+        Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
+            stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
+            what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
+                 "(results filings, presentations, call transcripts, annual reports) in fixed sections by kind, every point's quote checked on its page "
+                 "and every figure found there; newest documents first, within a daily cap (DOC_ARTICLES_PER_DAY, DOC_ARTICLES_USD_PER_DAY); skipped until "
+                 "the Anthropic key is set; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "

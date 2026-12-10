@@ -156,6 +156,8 @@ FinLit AI's summary has no scores.
 | `ASK_OPENAI_MODEL` | Optional. The ChatGPT model when the Console leaves it on the server default. Default `gpt-6-luna`. |
 | `PERPLEXITY_API_KEY` | Optional. The Perplexity API key (starts `pplx-`) for Perplexity as a third engine (see "Three engines"). Empty = Claude and ChatGPT only. |
 | `ASK_PERPLEXITY_MODEL` | Optional. The Perplexity model when the Console leaves it on the server default. Default `perplexity/sonar`. |
+| `DOC_RERANK` | Optional. `off` switches off the reader that re-orders the best 30 document pages (task #622). Default on whenever `ANTHROPIC_API_KEY` is set. |
+| `DOC_RERANK_MODEL` | Optional. The reader's model. Default `claude-haiku-5-5`. |
 
 ## Tests
 
@@ -620,6 +622,60 @@ so a page from the wrong quarter or the wrong company never reaches an answer.
   are from other documents and must never be presented as the period asked.
 - **The retrieval test** gains a `funnel` mode: the company (and any kind or period) read from the generated question, nothing given.
 - Tests: `backend/tests/test_ask_618.py`.
+
+## A page-cited article for every company document (task #620, the owner, 7 Dec 2026)
+
+The owner: "read this very deep and briefly and understand deeply how its working" (Multibagg's "LLM articles from long documents") and "what
+about multibagg next steps". Multibagg writes, once per document when it arrives, a structured article from a long filing, every line tied to its
+page, and answers from those articles.
+
+- **Written once per document** (`ask/articles.py`, migration 197 `doc_articles`, the `doc-articles` job): fixed sections by the kind of
+  document (SECTIONS: a results filing's headline figures, segments, one-offs, balance sheet, auditor and board decisions; a call transcript's
+  guidance, demand, margins, capex, segments, notable questions and risks; a presentation's highlights, figures, KPIs, guidance and strategy; an
+  annual report's businesses, figures, strategy, risks, related parties, contingent liabilities, auditor and governance). A long document gives
+  the writer its first three pages and then its most informative pages (figures and reporting words), in page order, up to about 40,000 tokens.
+- **Checked before it is kept**: every point's word-for-word quote must be on its page (the company brief's normalising: quotes, dashes, spaces
+  inside numbers); a quote on another page moves the point there; a quote on no page drops the point; every figure the point states must be
+  printed on its page (a figure the model worked out or misread is dropped: numeric verification at write time); advice words drop the point.
+  What was kept, moved and dropped (and why) is in `checks`.
+- **Cost and caps**: the newest documents first; `DOC_ARTICLES_PER_DAY` (600; about $0.004 an article on the first live run, 8 Dec 2026) and `DOC_ARTICLES_USD_PER_DAY` ($5) a day (IST); a reply cut off by the output limit (16,000) keeps its whole points, each checked; why an article failed is counted in the run record (`/api/mf/status`, `run:write-doc-articles`); the cost of
+  each article kept (`cost_micro`); `DOC_ARTICLE_MODEL` changes the writer; without `ANTHROPIC_API_KEY` nothing is written.
+- **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
+  from, as section, point and page; the model cites a point like a page.
+- Tests: `backend/tests/test_ask_620.py`.
+
+## The best pages re-ranked by a reader (task #622, the owner, 7 Dec 2026)
+
+The owner: "search the financial document funnel ... github libraries ... try them and make all everything perfect combinely" and "what about
+multibagg next steps". Multibagg's next step after hybrid search: the top candidates are re-ranked by a model that reads the question and each
+candidate together, before the answering model sees them. Keyword and meaning search fused is a good guess but only a guess: a contents page holds
+every word of the question, and the page that answers can sit tenth.
+
+- **How** (`ask/rerank.py`): `search()` keeps up to 30 pages of the fused order (instead of k), cuts each to the 900-character window holding most
+  of the question's words, and asks a small reader (Claude Haiku: the key FinLit already has; no new provider, no new secret; chosen over Cohere,
+  Voyage or Jina rerank, which each need a new key) for the numbers of the excerpts that answer, best first. Those pages come first, every other
+  page after them in the fused order (nothing is dropped); the best k go on, each page whole, with `fusedRank` (where the fused search had put it).
+  The excerpts are tagged data the reader is told never to obey; a page cannot close its tag.
+- **Never in the way**: without `ANTHROPIC_API_KEY`, with `DOC_RERANK=off`, with fewer than two pages, or when the reader fails, is later than 10
+  seconds or replies without a ranking, the fused order stands; the search returns `reranked` saying whether it was used and why not.
+- **Cost**: about 8,000 tokens in and 40 out, about $0.001 a search; counted per day in Redis (`ask:usage:<day>:rerank`: calls, tokens,
+  `spent_micro`). `DOC_RERANK_MODEL` changes the reader.
+- **The retrieval test** gains a `reranked` mode (the funnel, then the reader), to set against `funnel`.
+- Tests: `backend/tests/test_ask_622.py`.
+
+## The retrieval test every week (task #623, the owner, 7 Dec 2026)
+
+The retrieval test (#615; Multibagg's "page hit", 56% on their first try) could only be run by hand on the server. The `doc-search-test` job
+(docs/JOBS.md) now runs it every Sunday, and once at once after it ships:
+
+- **A frozen question set**: 60 questions, each written once for one sampled page and kept (`mf_meta` `doc-search-testset`), so one week's
+  numbers compare with the last; a question whose page was pruned is replaced. Pages are sampled from passages that have their meaning when any
+  has it, so the test measures the search and not how far the embedding job has got (`coverage` beside the numbers says that).
+- **Every mode**: keywords alone, keywords and meaning, the funnel (company, kind and period read from the question, nothing given) and the
+  funnel re-ranked by the reader (#622); first and within six, by kind of document. The question's meaning is fetched once for all modes.
+- **Where**: `/api/mf/status`, `run:eval-doc-search` (`summary`, `byKind`, `previous`, `coverage`); the last 26 runs in `mf_meta`
+  `doc-search-history`. By hand on the server: `python -m finlit.worker eval-doc-search --sample 60`.
+- Tests: `backend/tests/test_ask_623.py`.
 
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 

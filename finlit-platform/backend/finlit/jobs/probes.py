@@ -120,4 +120,9 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..config import get_settings
         return await passages.has_work(store, getattr(get_settings(), "perplexity_api_key", ""))
 
-    return {"world-calendar": world_calendar, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
+    async def doc_articles() -> Optional[bool]:
+        from ..ask import articles   # task #620: a kept document without its article, within today's cap (and with the key)
+        from ..config import get_settings
+        return await articles.has_work(store, getattr(get_settings(), "anthropic_api_key", ""))
+
+    return {"doc-articles": doc_articles, "world-calendar": world_calendar, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}

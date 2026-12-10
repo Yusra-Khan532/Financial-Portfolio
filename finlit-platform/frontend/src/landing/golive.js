@@ -367,7 +367,11 @@ var root=document.documentElement,home=fig.parentNode,next=fig.nextSibling,mq=ma
     still=matchMedia('(prefers-reduced-motion: reduce)').matches,
     slow=!!(navigator.connection&&navigator.connection.saveData);
 if(still){v.removeAttribute('autoplay');v.pause()}
-function go(){if(still||fig.hidden||root.classList.contains('lp-rec-on')||root.hasAttribute('data-fl-player'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+/* 9 Dec 2026 (site speed): the 3 MB tour is fetched only once the page itself has loaded (preload="none", no autoplay attribute), so it never competes
+   with the page's code, fonts and figures; on a 2G line it waits for a tap like Data Saver. The poster shows meanwhile, exactly as before. */
+var poor=slow||!!(navigator.connection&&/(^|-)2g$/.test(navigator.connection.effectiveType||'')),ready=document.readyState==='complete'&&!poor;
+if(!ready&&!poor)on(window,'load',function(){setTimeout(function(){ready=true;go()},300)});
+function go(){if(!ready||still||fig.hidden||root.classList.contains('lp-rec-on')||root.hasAttribute('data-fl-player'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function place(){
  if(mq.matches&&!slow){var aft=document.querySelector('.hh-top .cta-row')||lede;if(fig.previousElementSibling!==aft){aft.parentNode.insertBefore(fig,aft.nextSibling)}root.classList.add('lp-vph')}
  else{if(fig.parentNode!==home){home.insertBefore(fig,next)}root.classList.remove('lp-vph')}
@@ -382,7 +386,7 @@ if('IntersectionObserver' in window){track(new IntersectionObserver(function(es)
 var vc=fig.querySelector('.lp-vc'),pb=vc&&vc.querySelector('.lp-vc-p'),fb=vc&&vc.querySelector('.lp-vc-f');
 function sync(){var on=!v.paused;if(pb){pb.setAttribute('aria-label',on?'Pause the tour':'Play the tour');pb.classList.toggle('is-on',on)}fig.classList.toggle('is-paused',!on)}
 ['play','playing','pause'].forEach(function(e){v.addEventListener(e,sync)});sync();
-function toggle(){ours=false;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+function toggle(){ours=false;ready=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
 if(pb)pb.addEventListener('click',function(e){e.stopPropagation();toggle()});
 v.addEventListener('click',toggle);
 if(fb)fb.addEventListener('click',function(e){e.stopPropagation();var r=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(!r)return;v.controls=true;try{var x=r.call(v);if(x&&x.catch)x.catch(function(){v.controls=false})}catch(_){v.controls=false}});
