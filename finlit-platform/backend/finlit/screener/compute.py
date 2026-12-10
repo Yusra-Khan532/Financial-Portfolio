@@ -11,6 +11,7 @@ import math
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .. import acc_checks
 from ..advanced.derive import latest as ax_latest
 from .price_fields import price_fields
 
@@ -429,6 +430,12 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
         out.update(ax_latest(sections, out, today))
     except Exception:   # never let one company's odd data stop the screener: its charts show "being prepared" instead (no ax_miss stored)
         logging.getLogger("finlit.advanced").exception("advanced-chart figures not computed")
+    # Phase 2 pack 05 (flag p2_checks): the three published accounting scores, piotroski_f / beneish_m / altman_z (finlit/acc_checks.py). Stored with
+    # the other figures whatever the flag (the flag only decides who sees them); they never feed the red-flag count above or FinLit Prism.
+    try:
+        out.update(acc_checks.screener_fields(sections))
+    except Exception:   # one company's odd statements never stop the screener: its three scores are simply missing
+        logging.getLogger("finlit.screener").exception("accounting checks not computed")
     out["m_ver"] = METRICS_VERSION   # which version of this file worked the figures out: a rebuild is due when it is older
     return {k: _round(k, v) for k, v in out.items() if v is not None}
 

@@ -25,7 +25,7 @@ import orjson
 from .. import dhan
 from ..advanced.catalog import METRIC_LIST as AX_METRICS
 from ..advanced.derive import AGG_GROWTH, COMPONENTS
-from .catalog import BY_KEY, CAPS, CATALOG, INDEX_LISTS
+from .catalog import BY_KEY, CAPS, CATALOG, INDEX_LISTS, P2_CHECKS
 from .compute import METRICS_VERSION, MULTIPLES
 from .listing import metrics_of
 from ..presets.industry import sector_map
@@ -154,7 +154,7 @@ class Table:
         self.industry: List[Optional[str]] = []
         self.band: List[Optional[str]] = []
         self.full: List[bool] = []   # True: the company's full report is stored; False: only the light listing row (quote figures)
-        self.cols: Dict[str, List[float]] = {m.key: [] for m in CATALOG}
+        self.cols: Dict[str, List[float]] = {m.key: [] for m in CATALOG + P2_CHECKS}   # P2_CHECKS: Phase 2 pack 05's three scores (flag p2_checks)
         # advanced charts: ax_* columns, the financial year they are for, why a value is missing, and whether the row has them at all
         self.ax: Dict[str, List[float]] = {c: [] for c in AX_COLS}
         self.ax_fy: List[Optional[str]] = []

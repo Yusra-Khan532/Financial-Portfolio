@@ -28,6 +28,7 @@ GROUPS = [
     ("model", "Retired score"), ("prism", "FinLit Prism"),
 ]
 GROUP_LABEL = dict(GROUPS)
+GROUP_LABEL["checks"] = "Accounting checks"   # Phase 2 pack 05, flag p2_checks (P2_CHECKS below); not in GROUPS, so no list shows it while the flag is off
 # Task #283 (21 Nov 2026): FinLit Prism ("prism", Gold and up) is FinLit's only company score. The retired FinLit IQ's group ("model": overall, its five pillars,
 # its change and report counts) is offered to no plan: no filter list, column, sort, query or ratio list shows it. Its figures stay in the table (the universe and
 # the members' saved items still carry them until the data change), so they are kept below, unoffered.
@@ -287,6 +288,17 @@ CATALOG: List[Metric] = [
     M("prism_lt_score", "Long-term technical", "prism", "pts", "higher", "gold", "Prism's long-term price trend, -100 to +100 (months). It describes past prices only.", 0),
 ]
 BY_KEY: Dict[str, Metric] = {m.key: m for m in CATALOG}
+# Phase 2 pack 05 (flag p2_checks): the three published accounting scores (finlit/acc_checks.py). They sit outside CATALOG, so the catalogue, the
+# filter lists, the ratio lists and the glossary are today's while the flag is off; screener/api.py adds their group to /catalog, and lets a query
+# use them, only for a caller the flag is shown to (p2a_flags). Each score is the study's own index: no unit, compared only with itself.
+P2_CHECKS: List[Metric] = [
+    M("piotroski_f", "Piotroski F", "checks", "n", "none", "silver", "Nine yes-or-no checks on profit, debt and efficiency against the year before; 0 to 9.", 0),
+    M("beneish_m", "Beneish M", "checks", "n", "none", "silver", "Whether the accounts look like those of companies that later restated profit. The study’s line is −1.78; higher looks more like them.", 2),
+    M("altman_z", "Altman Z", "checks", "n", "none", "silver", "How stretched the balance sheet is. In the study, below 1.81 often meant trouble within two years; above 2.99 rarely did.", 2),
+]
+P2_CHECK_KEYS = tuple(m.key for m in P2_CHECKS)
+P2_CHECKS_GROUP = ("checks", "Accounting checks")
+BY_KEY.update({m.key: m for m in P2_CHECKS})
 # The fixed scale of each score (task #144): the page's From and To boxes keep a value inside it, and say so. A score never leaves its scale, so a range
 # outside it would only ever find nothing.
 SCALE: Dict[str, Tuple[float, float]] = {

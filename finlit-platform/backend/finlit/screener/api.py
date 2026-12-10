@@ -10,7 +10,8 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from ..auth.routes import NO_STORE, fail, read_limit
 from ..auth.service import current
-from .catalog import BY_KEY, CAPS, CATALOG, GROUP_LABEL, GROUPS, GROUP_TIER, HIDDEN, INDEX_LISTS, SCALE, VARIANTS, allowed, family, offered, ratioable
+from .. import p2a_flags
+from .catalog import BY_KEY, CAPS, CATALOG, GROUP_LABEL, GROUPS, GROUP_TIER, HIDDEN, INDEX_LISTS, P2_CHECK_KEYS, P2_CHECKS, P2_CHECKS_GROUP, SCALE, VARIANTS, allowed, family, offered, ratioable
 from .data import get_table, nse_levels
 from .ready import BY_ID as READY_BY_ID, READY, public as ready_public, shown_to
 
@@ -175,6 +176,14 @@ async def catalog(request: Request):
         "defaultColumns": DEFAULT_COLUMNS,
         "standardColumns": standard_columns(plan),
     }
+    if await p2a_flags.shown(request, p2a_flags.CHECKS, ctx):
+        # Phase 2 pack 05: the accounting checks' group, last. `hidden` keeps the three out of the filter, rule and ratio lists (the page offers them as
+        # three chips and in Columns); `p2` marks them for the Columns menu. With the switch off this body is today's, key for key.
+        groups.append({"id": P2_CHECKS_GROUP[0], "label": P2_CHECKS_GROUP[1], "tier": "silver", "p2": True, "metrics": [
+            {"key": m.key, "label": m.label, "unit": m.unit, "better": m.better, "tier": m.tier, "say": m.say, "digits": m.digits,
+             "locked": not allowed(plan, m.tier), "stats": t.stats.get(m.key), "hidden": True, "p2": True, "variants": None,
+             "ratioable": False, "family": None, "scale": None} for m in P2_CHECKS]})
+        body["p2Checks"] = True
     return Response(content=__import__("json").dumps(body, separators=(",", ":")), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
 
 
@@ -325,11 +334,17 @@ async def ready(request: Request):
     return Response(content=__import__("json").dumps(body, separators=(",", ":"), ensure_ascii=False), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
 
 
-def _run(t, body: Query_, plan: str):
+def uses_checks(body: "Query_") -> bool:
+    """Whether a query names one of the accounting checks (Phase 2 pack 05) as a filter, a column or the sort."""
+    keys = set(body.filters) | set(body.columns) | {body.sort.key} | {k for rt in body.ratios for k in (rt.num, rt.den)}
+    return bool(keys & set(P2_CHECK_KEYS))
+
+
+def _run(t, body: Query_, plan: str, checks: bool = False):
     filters = {k: v.model_dump() for k, v in body.filters.items() if v.min is not None or v.max is not None}
     cols = [c for c in (body.columns or DEFAULT_COLUMNS)]
     bad = [c for c in cols if c not in BY_KEY]
-    if bad:
+    if bad or (not checks and uses_checks(body)):      # the accounting checks exist only for a caller the p2_checks switch is shown to
         raise fail(400, "bad_request", "Unknown column.")
     if body.ratios and not is_gold(plan):        # task #64, CR-0 (13 Nov): custom ratios are Gold and Platinum only; the page leaves them out on Silver
         raise fail(403, "plan_required", RATIO_PLAN_LINE, plan="gold")
@@ -370,11 +385,11 @@ def _run(t, body: Query_, plan: str):
     return idx, cols, vals
 
 
-def _facets(t, body, plan: str) -> Dict[str, Dict[str, int]]:
+def _facets(t, body, plan: str, checks: bool = False) -> Dict[str, Dict[str, int]]:
     """Companies per macro sector, sector and industry under every other filter (a level's own picks left out, so its other options keep a count)."""
     out: Dict[str, Dict[str, int]] = {}
     for level, col in (("macro", t.macro), ("nsector", t.nsector), ("industry", t.industry)):
-        idx, _c, _v = _run(t, body.model_copy(update={"cats": body.cats.model_copy(update={level: []}), "sort": Sort()}), plan)
+        idx, _c, _v = _run(t, body.model_copy(update={"cats": body.cats.model_copy(update={level: []}), "sort": Sort()}), plan, checks)
         counts: Dict[str, int] = {}
         for i in idx:
             if col[i]:
@@ -390,7 +405,8 @@ async def query(request: Request, body: Query_):
     await read_limit(request, ctx, "screener_query", READ_VISITOR, READ_MEMBER)
     plan = _plan(ctx)
     t = await _table(request)
-    idx, cols, rv = _run(t, body, plan)
+    checks = uses_checks(body) and await p2a_flags.shown(request, p2a_flags.CHECKS, ctx)
+    idx, cols, rv = _run(t, body, plan, checks)
     total = len(idx)
     capped = plan == "basic" and total > BASIC_ROWS
     lim = min(body.limit, BASIC_ROWS) if plan == "basic" else body.limit
@@ -405,7 +421,7 @@ async def query(request: Request, body: Query_):
     out = {"total": total, "offset": off, "limit": lim, "capped": capped, "columns": cols, "rows": rows,
            "took": round((time.perf_counter() - started) * 1000, 1)}
     if body.funnel:        # task #259 (SHARED §1): each option's count follows the other filters already set (its own level left out)
-        out["facets"] = _facets(t, body, plan)
+        out["facets"] = _facets(t, body, plan, checks)
     if body.funnel:        # what is left after each rule in turn, and how many companies a rule left out for having no figure (the Stock screener's funnel)
         out["funnel"] = t.funnel({k: v.model_dump() for k, v in body.filters.items() if v.min is not None or v.max is not None}, cats_for(body, plan),
                                  model=_model_rules(screens_of(body)), ratios=[(rt.id, rv[rt.id], rt.min, rt.max) for rt in body.ratios])
