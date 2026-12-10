@@ -85,7 +85,7 @@ def test_the_calendar_reads_stale_and_names_nasdaq_never_unknown():
 def test_a_key_name_or_an_address_never_reaches_the_public_detail():
     f = {"world_sources": [src("wire-x", "wire-global", ok=NOW - 5 * H, err=NOW - H, error="401 at https://api.example.org/v2?token=abc: CURRENTS_API_KEY refused")]}
     d = F.judge_lane(lane("world_wire"), f, NOW).detail
-    assert "api.example.org" in d and "https://" not in d and "CURRENTS_API_KEY" not in d and "token=abc" not in d and "a key" in d
+    assert d.count("api.example.org") >= 1 and "https://" not in d and "CURRENTS_API_KEY" not in d and "token=abc" not in d and "a key" in d
 
 
 def test_every_world_dataset_in_the_report_has_a_known_status_when_data_exists():
