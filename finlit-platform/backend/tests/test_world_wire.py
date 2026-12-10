@@ -417,7 +417,7 @@ async def test_a_summary_only_where_the_router_gives_one(app):  # noqa: F811
     async with store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT summary, summary_label, summary_by, summary_tries FROM news_items WHERE source_id = 'rbi-press' ORDER BY published_at DESC")
         cards = await conn.fetchval("SELECT count(*) FROM ai_cards WHERE story_id LIKE 'wire:%'")
-    assert [r["summary_label"] for r in rows[:2]] == ["AI-assisted · Not reviewed"] * 2 and rows[0]["summary_by"] == "fake"
+    assert [r["summary_label"] for r in rows[:2]] == ["AI-assisted · not reviewed"] * 2 and rows[0]["summary_by"] == "fake"
     assert all(r["summary"] is None for r in rows[2:4]) and all(r["summary_tries"] == 1 for r in rows[2:4]) and cards == 4
 
 
@@ -449,7 +449,7 @@ async def test_the_public_route_behind_the_desk_switch(app, anon):  # noqa: F811
         per[i["source"]["id"]] = per.get(i["source"]["id"], 0) + 1
     assert max(per.values()) <= 3 and len(per) >= 10                              # one bursty publisher never fills the list
     top = next(i for i in b["items"] if i["id"] == rid)
-    assert top["summary"] == {"text": "The Reserve Bank of India asked for comments on a draft framework for bank bonds.", "label": "AI-assisted · Not reviewed"}
+    assert top["summary"] == {"text": "The Reserve Bank of India asked for comments on a draft framework for bank bonds.", "label": "AI-assisted · not reviewed"}
     assert top["source"]["name"] == "RBI press releases" and top["source"]["credit"] == "Source: Reserve Bank of India." and top["url"].startswith("https://")
     other = next(i for i in b["items"] if i["summary"] is None)
     assert other["facts"].startswith("Official release from ") and other["when"]

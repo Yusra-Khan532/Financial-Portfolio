@@ -10,6 +10,7 @@ import { Link } from "react-router";
 import { afterDot } from "../../lib/dots";
 import { safeUrl } from "../../lib/safe";
 import { AI_NOTE, DISCLAIMER, DOTS, MEDIA_NOTE, ago, importanceText, partsText, useDeskStory, type DeskReport, type DeskStory } from "../../lib/worldDesk";
+import { withFixed } from "../../lib/pageDisclaimer";
 
 export function ImportanceMark({ s }: { s: Pick<DeskStory, "importance"> }) {
   const i = s.importance;
@@ -133,7 +134,7 @@ export function ReadingPane({ id, preview, onClose, impact, page = false, headin
       <footer className="wdk-read-foot">
         <p>{MEDIA_NOTE}</p>
         {s.summary && <p>{AI_NOTE}</p>}
-        <p className="wdk-disc">{DISCLAIMER}</p>
+        <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
       </footer>
     </article>
   );

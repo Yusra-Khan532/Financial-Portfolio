@@ -34,7 +34,7 @@ import orjson
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from .. import wording
+from . import wording   # Part 16: the desk's one wording module
 from ..auth.routes import NO_STORE, Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit
 from . import entity_data as ED
@@ -208,12 +208,46 @@ async def data(app: Any) -> Dict[str, Any]:
         return out
 
 
+def public_metrics(body: Dict[str, Any], shown: bool, admin_only: bool = False) -> Dict[str, Any]:
+    """Part 16 (D107): the gold set's new public metrics, Part 15's scores of the impact engine v2 (event types, links after v2, cards; every
+    part of FLOORS that is not one of Part 12's three), only once the world_public_metrics switch is on. Part 12's three scores were public
+    before the switch existed and stay public. The shared copy holds everything; this trims it per caller."""
+    if shown:
+        return {**body, "publicMetrics": {"shown": True, "adminOnly": admin_only}}
+    extra = set(gold.FLOORS) - set(gold.FIELDS)
+    g = dict(body.get("gold") or {})
+    for k in ("floors", "measured"):
+        if isinstance(g.get(k), dict):
+            g[k] = {f: v for f, v in g[k].items() if f not in extra}
+    if isinstance(g.get("live"), dict):
+        live = dict(g["live"])
+        live["metrics"] = {f: v for f, v in (live.get("metrics") or {}).items() if f not in extra}
+        live["below"] = [b for b in live.get("below") or [] if b.split(".")[0] not in extra]
+        g["live"] = live
+    return {**body, "gold": g, "publicMetrics": {"shown": False, "adminOnly": False}}
+
+
 @router.get("/methodology")
 async def methodology(request: Request) -> Response:
-    return _reply(await data(request.app), headers=HEADERS)
+    from . import flags
+    if await flags.public_now(request.app.state.store, flags.PUBLIC_METRICS):
+        return _reply(public_metrics(await data(request.app), True), headers=HEADERS)
+    # switch off: everyone gets the trimmed copy (shareable as before); an administrator the whole one, never stored by a shared cache
+    admin = await flags.is_admin(request)
+    return _reply(public_metrics(await data(request.app), admin, admin), headers={"Cache-Control": "private, no-store", "Vary": "Cookie"} if admin else HEADERS)
 
 
 # ------------------------------------------------------------------------------------------------ Console > World health
+async def _flag_states(store: Any) -> List[Dict[str, Any]]:
+    from .flags import states
+    return await states(store.pool)
+
+
+async def _retention(store: Any) -> Dict[str, Any]:
+    from .retention import describe, last
+    return {"rules": describe(), "last": await last(store.pool)}
+
+
 async def health(store: Any, now: datetime, env: Any = None) -> Dict[str, Any]:
     from .offload import ledger
     from .offload.tasks import TASKS
@@ -233,6 +267,8 @@ async def health(store: Any, now: datetime, env: Any = None) -> Dict[str, Any]:
                      "secondLabels": {"rows": len(lbl), "people": people, "stories": len({r["story_id"] for r in lbl})}},
             "corrections": corr, "kinds": [{"code": k, "name": KIND_NAME[k]} for k in KINDS],
             "ai": await ai_usage(store, now, env),
+            "flags": await _flag_states(store),   # Part 16: the release switches, each with what it releases
+            "retention": await _retention(store),  # Part 16: how long the desk's audit rows and run logs are kept, and the last prune
             "offload": [{k: o.get(k) for k in ("name", "title", "runner", "state", "reason", "lastSuccessAt", "ageHours", "slaHours", "late",
                                                "lastStatus", "lastScope", "rows")} for o in offload]}
 
@@ -342,7 +378,7 @@ def correction_problems(body: CorrectionIn, now: datetime) -> List[str]:
         if ws > now:
             out.append("The time it was wrong from cannot be in the future.")
     for label, text in (("What was wrong", body.whatWrong), ("What changed", body.whatChanged)):
-        bad = wording.problems(text)
+        bad = wording.check(text, "desk")
         if bad:
             out.append(f"{label} reads as advice ({', '.join(bad[:3])}); describe what happened instead.")
     return out

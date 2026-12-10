@@ -29,12 +29,17 @@ from fastapi import APIRouter, Request, Response
 from .. import taxonomy as tx
 from ..auth.routes import fail
 from ..auth.service import current
-from ..wording import problems as wording_problems
 from . import impact as I
 from . import impact_v2 as V2
 from . import tag_data as T
 from .api import desk_on
 from .channels_api import CLOSED, lib
+from .wording import check as _check   # Part 16: the desk's one wording module
+
+
+def wording_problems(text: str) -> List[str]:
+    return _check(text, "desk")
+
 
 router = APIRouter(prefix="/api/world")
 

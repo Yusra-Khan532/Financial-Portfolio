@@ -27,7 +27,13 @@ export type Health = {
   corrections: Correction[]; kinds: { code: string; name: string }[];
   ai: { asOf: string; istDay: string; providers: AiRow[]; factsOnly: Record<string, number> | null; factsOnlyTotal: number | null; calls: number; fallbacks: number };
   offload: Offload[];
+  flags?: ReleaseFlag[];
+  retention?: { rules: RetentionRule[]; last: RetentionRun | null };
 };
+/** Part 16 (task #645): one release switch of the desk, with what it releases in plain words. */
+export type ReleaseFlag = { name: string; label: string; releases: string; enabled: boolean; known: boolean; updatedAt: string | null };
+export type RetentionRule = { table: string; days: number; kind: string; keeps: string };
+export type RetentionRun = { status: string; at: string; deleted: Record<string, number>; skipped: Record<string, string>; problems: string[]; seconds?: number };
 type Story = { id: string; title: string; indiaOutlet: boolean; source: string; mine: Partial<Record<Part, string[]>>; first: Partial<Record<Part, string[]>>;
   firstBy: Partial<Record<Part, string>>; others: number };
 type Board = { version: string; taxonomyVersion: string; stories: Story[]; drivers: { code: string; name: string }[]; done: number; agreement: Record<Part, Agreement> };
@@ -265,6 +271,59 @@ function CorrectionsPanel({ h }: { h: Health }) {
   );
 }
 
+/** Part 16 (task #645, D106-D108): the desk's release switches, each with what it releases, and how long its records are kept. */
+function Releases({ h }: { h: Health }) {
+  const qc = useQueryClient();
+  const [err, setErr] = useState("");
+  const set = useMutation({
+    mutationFn: (v: { name: string; enabled: boolean }) => apiSend("PUT", `/api/admin/features/${v.name}`, { enabled: v.enabled }),
+    onSuccess: () => { setErr(""); qc.invalidateQueries({ queryKey: KEY }); qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.invalidateQueries({ queryKey: ["world"] }); },
+    onError: (e) => setErr(msg(e)),
+  });
+  const flags = h.flags ?? [];
+  const r = h.retention;
+  return (
+    <Box id="wq-a-rel" title="Release switches">
+      <p className="wq-asof">Each switch is off until you turn it on. While it is off, what it releases is left out for members and visitors; administrators
+        still see it, so it can be checked on the live site first. The same switches are in Data health &gt; Feature switches.</p>
+      <ul className="wq-rel" aria-label="Global Desk release switches">
+        {flags.map((f) => (
+          <li key={f.name} className="wq-rel-row" data-flag={f.name}>
+            <div className="wq-rel-text">
+              <b>{f.label}</b> <code className="wq-detail">{f.name}</code>
+              <p>{f.releases}</p>
+              <span className={`wd-pill wd-pill-s ${f.enabled ? "wd-t-ok" : "wd-t-warn"}`}><i aria-hidden="true" />{f.enabled ? "On for everyone" : "Off: administrators only"}</span>
+              {f.updatedAt && <span className="wq-asof"> · changed {fmtDateTime(f.updatedAt)}</span>}
+            </div>
+            <button type="button" className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending || !f.known}
+              aria-label={`${f.enabled ? "Switch off" : "Switch on"}: ${f.label}`} onClick={() => set.mutate({ name: f.name, enabled: !f.enabled })}>
+              {f.enabled ? "Switch off" : "Switch on for everyone"}</button>
+          </li>))}
+      </ul>
+      {err && <p className="formerr" role="alert">{err}</p>}
+      {r && (
+        <>
+          <h4 className="wq-h3">How long the desk keeps its records</h4>
+          <table className="wq-t">
+            <thead><tr><th scope="col">Table</th><th scope="col">Kept for</th><th scope="col">Never deleted</th><th scope="col">Last night</th></tr></thead>
+            <tbody>
+              {r.rules.map((x) => (
+                <tr key={x.table}>
+                  <th scope="row" data-l="Table" className="wq-c-name">{x.table}<span className="wq-detail">{x.kind}</span></th>
+                  <td data-l="Kept for" className="wq-num">{x.days} days</td>
+                  <td data-l="Never deleted">{x.keeps}</td>
+                  <td data-l="Last night" className="wq-num">{!r.last ? "—" : r.last.skipped?.[x.table] ? "skipped" : `${n(r.last.deleted?.[x.table] ?? 0)} removed`}</td>
+                </tr>))}
+            </tbody>
+          </table>
+          <p className="wq-asof">{r.last
+            ? `Last housekeeping ${fmtDateTime(r.last.at)} (the world-gold job, 21:40 IST): ${r.last.status}${r.last.problems?.length ? `; ${r.last.problems.join("; ")}` : ""}.`
+            : "Housekeeping runs in the world-gold job every night at 21:40 IST; it has not run here yet."}</p>
+        </>)}
+    </Box>
+  );
+}
+
 function AiUsage({ h }: { h: Health }) {
   const a = h.ai;
   const fo = a.factsOnly ? Object.entries(a.factsOnly).sort((x, y) => y[1] - x[1]) : [];
@@ -304,6 +363,7 @@ export function WorldHealthAdmin() {
       <Labeller />
       <CorrectionsPanel h={h} />
       <AiUsage h={h} />
+      <Releases h={h} />
     </div>
   );
 }

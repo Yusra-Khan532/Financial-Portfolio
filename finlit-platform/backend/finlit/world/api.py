@@ -4,7 +4,8 @@
                              is read, its practical limits, the credit line printed under its data, and its health ("waiting" until its part ships).
                              Fetch addresses and key names are internal and not listed. Cached in Redis for 5 minutes.
     GET /api/world/status    whether the desk is shown to this caller: on for everyone once the owner turns on the world_desk switch in the Console,
-                             always for administrators (who see it marked "Administrators only" while the switch is off).
+                             always for administrators (who see it marked "Administrators only" while the switch is off). Part 16
+                             adds `flags`: the release switches (world_company_stats, world_alerts, world_public_metrics) as this caller sees them.
 
 Part 22 (source adapters) adds the Console's World sources tab, administrators only (role, sign-in code, Origin and CSRF checked):
     GET  /api/world/admin/sources            every fallback group: the source serving it, since when, what was tried on the last check, the newest
@@ -184,6 +185,11 @@ async def status(request: Request) -> Response:
         except Exception:
             admin = False
     body = {"desk": on or admin, "adminOnly": (not on) and admin}
+    try:   # Part 16: the release switches as this caller sees them (Parts 17 to 19 read them here)
+        from . import flags
+        body["flags"] = await flags.for_caller(request)
+    except Exception:   # nosec B110 - an unreadable switch counts as off; the desk's own answer still goes out
+        body["flags"] = {"companyStats": False, "alerts": False, "publicMetrics": False, "adminOnly": []}
     return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
 
 

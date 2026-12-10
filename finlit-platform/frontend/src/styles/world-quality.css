@@ -28,6 +28,8 @@
 .wq-score dd { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; font-variant-numeric: tabular-nums; }
 .wd-box .wq-score p { font-size: var(--fs-13); line-height: var(--lh-13); }
 .wq-below { color: var(--loss); }
+/* Part 16 (task #645): the impact engine v2's scores, shown only when the server sends them (world_public_metrics) */
+.wq-v2 { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
 /* corrections */
 .wq-cors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -45,6 +47,13 @@
 .wq-adm { display: grid; gap: 16px; }
 .wq-adm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .wq-adm-head h3 { margin: 0; }
+/* Part 16 (task #645): the release switches, one row each: the text, then the button (below it on a phone) */
+.wq-rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.wq-rel-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.wq-rel-row:last-child { border-bottom: 0; }
+.wq-rel-text { flex: 1 1 320px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.wq-rel-text p { flex-basis: 100%; margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); overflow-wrap: anywhere; }
+.wq-rel-text code.wq-detail { display: inline; margin: 0; }
 .wq-adm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 14px; }
 @media (min-width: 760px) { .wq-adm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wq-adm-wide { grid-column: 1 / -1; } }
 .wq-adm-grid textarea { min-height: 72px; }

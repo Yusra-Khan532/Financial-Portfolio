@@ -13,6 +13,7 @@ import { Link } from "react-router";
 import { EFFECT_MARK, pulseHref } from "../../lib/worldDrivers";
 import { impactWhen, ruleCount, useStoryImpact, type ImpactDriver, type ImpactRule, type StoryImpact } from "../../lib/worldImpact";
 import { ImpactV2View } from "./ImpactCardV2";
+import { withFixed } from "../../lib/pageDisclaimer";
 import "../../styles/world-impact.css";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -120,7 +121,7 @@ function ImpactV1({ impact, heading }: { impact: StoryImpact; heading: 2 | 3 | 4
       <ul className="wim-cav">{impact.caveats.filter(Boolean).map((c) => <li key={c}>{c}</li>)}</ul>
       <p className="wim-asof">
         {when ? `Read by FinLit's rules on ${when}` : "Not read by FinLit's rules yet"}{impact.asOf.rules ? ` · rules ${impact.asOf.rules}` : ""}.
-        {" "}{impact.disclaimer}
+        {" "}{withFixed(impact.disclaimer)}
         {" "}<Link to="/world/methodology">How the tags are checked</Link>{/* Part 12 (task #637): the gold set's scores and the corrections log */}
       </p>
     </section>
