@@ -59,10 +59,8 @@ export function FormulaBox({ formula }: { formula: string }) {
   );
 }
 
-const Bulb = () => <svg className="wod-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-  <path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2V16h5v-.1c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" /></svg>;
-const BookmarkIcon = ({ on }: { on: boolean }) => <svg className="wod-bm-i" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-  <path d="M6 3h12v18l-6-4.5L6 21z" /></svg>;
+const Bulb = () => <Icon name="lightbulb" size={20} className="wod-bulb" />;
+const BookmarkIcon = ({ on }: { on: boolean }) => <Icon name="bookmark" size={16} className={"wod-bm-i" + (on ? " on" : "")} />;   // filled when saved (word-of-day.css)
 
 export function WordPanel({ term, onClose, anchor }: { term: Term; onClose: () => void; anchor?: RefObject<HTMLElement | null> }) {
   const box = useRef<HTMLDivElement>(null);
@@ -93,7 +91,7 @@ export function WordPanel({ term, onClose, anchor }: { term: Term; onClose: () =
           <span className="wod-cal" aria-hidden="true"><Icon name="calendar" /></span>
           <h2 id={id + "h"} className="wod-kicker">FinLit Word of the Day</h2>
           <button type="button" className="wod-x modal-x" onClick={onClose} aria-label="Close Word of the Day">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+            <Icon name="close" size={20} /></button>
         </div>
         <div className="wod-body">
           <div className="wod-title"><h3 className="wod-term">{term.term}</h3><Chip tone="gain" className="wod-topic">{term.topic}</Chip></div>

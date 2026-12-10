@@ -15,7 +15,7 @@
 /* the header: the four related pages as navigation buttons, the page you are on marked */
 .rrc-rel { display: flex; flex-wrap: wrap; gap: 8px; }
 .rrc-page .rrc-rel-b { gap: 6px; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
-.rrc-page .rrc-rel-b svg { width: 16px; height: 16px; flex: none; }
+.rrc-page .rrc-rel-b svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .rrc-page .rrc-rel-b:hover { border-color: var(--ui-field-line); }
 .rrc-page a.rrc-rel-b.here { background: var(--ui-on-bg); color: var(--ui-on-fg); border-color: var(--ui-on-bg); cursor: default; }
 
@@ -23,7 +23,7 @@
 .rrc-page .rrc-guide { display: grid; gap: 12px; padding: 16px 20px; }
 .rrc-guide-h { display: flex; align-items: center; gap: 12px; }
 .rrc-guide-ic { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-ctl); background: var(--gain-soft); color: var(--gain); }
-.rrc-guide-ic svg, .rrc-what-ic svg, .rrc-guide-h3 svg, .rrc-learn svg, .rrc-ok svg, .rrc-acts svg, .rrc-caution svg, .rrc-mc-ic svg { width: 16px; height: 16px; flex: none; }
+.rrc-guide-ic svg, .rrc-what-ic svg, .rrc-guide-h3 svg, .rrc-learn svg, .rrc-ok svg, .rrc-acts svg, .rrc-caution svg, .rrc-mc-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .rrc-guide-tt { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
 .rrc-guide-title { margin: 0; font: var(--ui-fw-semibold) var(--fs-18)/var(--lh-18) var(--font-serif); color: var(--text); }
 .rrc-page .rrc-guide-tt p { margin: 0; font-size: var(--fs-13); color: var(--muted); }
@@ -104,7 +104,7 @@
 .rrc-means > summary::-webkit-details-marker { display: none; }
 .rrc-means > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .rrc-means-ic { display: inline-flex; color: var(--gain); }
-.rrc-means-ic svg { width: 16px; height: 16px; flex: none; }
+.rrc-means-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .rrc-means h3 { flex: 1 1 auto; min-width: 0; margin: 0; font: var(--ui-fw-bold) var(--fs-label)/var(--lh-12) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gain); }
 .rrc-means-tg { display: inline-flex; align-items: center; gap: 6px; flex: none; font: var(--ui-fw-semibold) var(--fs-12) var(--font-sans); color: var(--muted); transition: color 160ms ease; }
 .rrc-means > summary:hover .rrc-means-tg { color: var(--text); }
@@ -246,7 +246,7 @@
 .rrc-page .rrc-h { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h2)/1.25 var(--font-serif); }
 .rrc-page .rrc-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
 .rrc-page .rrc-modes .rrc-mode { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: var(--r-ctl); font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
-.rrc-page .rrc-modes .rrc-mode svg { width: 18px; height: 18px; flex: none; }
+.rrc-page .rrc-modes .rrc-mode svg { width: 20px; height: 20px; --flic-w: 1.6px; flex: none; }
 /* the chosen way of entering is in the Calculate button's colour (mint on the dark site), as in the team's picture */
 .rrc-page .rrc-modes .rrc-mode[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
 /* Frequency and the rate share one row for the labels, one for the boxes and one for a message, so the boxes line up even when the
@@ -255,13 +255,13 @@
 .rrc-page .rrc-in .rrc-grid > .rrc-f { grid-row: span 3; grid-template-rows: subgrid; align-items: end; }
 .rrc-page .rrc-in .rrc-grid > .rrc-f > .rrc-err { align-self: start; }
 .rrc-lh { display: flex; align-items: center; gap: 8px; min-width: 0; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); color: var(--text); }
-.rrc-lh > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.rrc-lh > svg { width: 20px; height: 20px; --flic-w: 1.6px; flex: none; color: var(--muted); }
 .rrc-lh label { color: var(--text); }
 .rrc-tbox { position: relative; display: block; }
 .rrc-page .rrc-tbox .rrc-text { min-height: 52px; padding: 13px 52px 13px 14px; resize: vertical; field-sizing: content; max-height: 220px; }
 .rrc-paste { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-ctl); border: 0; background: none; color: var(--muted); cursor: pointer; }
 .rrc-paste:hover, .rrc-paste:focus-visible { color: var(--text); background: var(--s3); } .rrc-paste:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.rrc-paste svg { width: 18px; height: 18px; }
+.rrc-paste svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 /* The owner's decision of 3 Dec 2026 (follow-up to task #487): the return frequency as buttons, a segmented control reading Monthly | Weekly | Daily, in
    place of task #486's select. A radio group; the chosen option in the Calculate button's colour, as in the returns / prices switch above it. The track's
    line is an inset shadow, so its 4px padding and the 36px options make the same 44px as the rate box beside it; on a phone or a touch screen each
@@ -278,12 +278,12 @@
 .rrc-adv > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; cursor: pointer; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
 .rrc-adv > summary::-webkit-details-marker { display: none; }
 .rrc-adv > summary > span { flex: 1; }
-.rrc-adv > summary > svg:first-child { width: 18px; height: 18px; color: var(--muted); }
+.rrc-adv > summary > svg:first-child { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--muted); }
 .rrc-adv > summary > .rrc-chev { width: 8px; height: 8px; margin: 0 5px 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .16s; } .rrc-adv[open] > summary > .rrc-chev { transform: translateY(4px) rotate(-135deg); }
 .rrc-adv > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-ctl); }
 .rrc-adv-b { display: grid; gap: 16px; padding: 4px 16px 16px; }
 .rrc-go { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
 .rrc-page .rrc-go :is(.rrc-calc, .rrc-clear) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font: var(--ui-fw-semibold) var(--fs-16) var(--font-sans); }
-.rrc-page .rrc-go svg { width: 18px; height: 18px; }
+.rrc-page .rrc-go svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 @media (max-width: 720px) { .rrc-page .rrc-in { padding: 16px; } .rrc-page .rrc-modes .rrc-mode { font-size: var(--fs-13); gap: 6px; padding-inline: 8px; } .rrc-go { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .rrc-adv > summary > .rrc-chev { transition: none; } }

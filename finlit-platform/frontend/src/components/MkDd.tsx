@@ -1,11 +1,12 @@
 // Task #322 (developer file 24): the dashboard's dropdown (file 22, components/dashboard/dx.tsx) with the pack's two additions: a search box inside
 // (.dx-dd-q) and group headings (.dx-dd-h). Kept apart from the dashboard's own file, which another task is changing; same keys and look.
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Icon } from "../lib/icons";
 
 export type MkOption<T extends string> = { v: T; label: string; small?: ReactNode } | { head: string };
 const isHead = <T extends string,>(o: MkOption<T>): o is { head: string } => "head" in o;
 
-const Chev = () => <svg className="dx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>;
+const Chev = () => <Icon name="chevronDown" size={16} className="dx-chev" />;
 
 export function MkDd<T extends string>({ k, value, options, onChange, search, className = "", label }: {
   k: string; value: T; options: readonly MkOption<T>[]; onChange: (v: T) => void; /** a search box inside, with this placeholder */ search?: string; className?: string; label?: string }) {

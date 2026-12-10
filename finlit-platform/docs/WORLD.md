@@ -46,8 +46,8 @@ Rules every part obeys:
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | To do |
 | 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
 | 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | To do |
-| 13 | Company exposure data layer (13a, 13b) | L | 2 | 2, 23, 24 | To do |
-| 14 | Factor statistics: betas, analogs, event studies (14a, 14b) | L | 2 | 1, 24, 26 | To do |
+| 13 | Company exposure data layer (13a, 13b) | L | 2 | 2, 23, 24 | **Done** 13a (task #589); 13b to do |
+| 14 | Factor statistics: betas, analogs, event studies (14a, 14b) | L | 2 | 1, 24, 26 | **Done** (task #590: 14a, the betas; 14b, analogs and event studies, is next) |
 | 15 | Impact engine v2: classification, linking, gated reasoning | L | 2 | 10, 12, 13, 14, 23 | To do |
 | 16 | Wording hardening and release flags | S | 2 | 0, 15 | To do |
 | 17 | Sector heat from world events and the analog explorer | M | 2 | 10, 14 | To do |
@@ -124,6 +124,14 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D54 | The advice filter on third-party headlines (Part 4) | Every media headline is checked when it is stored (`world/advice.py`), first match wins: Part 0's tip list (`wording.tip_reason`), the desk's own list of what Indian business feeds carry (broker's calls, "'Buy' these stocks", stock recommendations, "% upside", "is bullish on", penny and festival stocks, "maintains reduce on <company>"), then FinLit's word check (`wording.problems`) counting only the phrases that make a call or a forecast. A flagged headline is stored with `tip_flag`, its reason and its rule, never deleted on that account and never shown; it may join a story it names (to be counted) but never starts one, and the story says how many were held back ("1 tip or brokerage-call headline held back under FinLit's no-advice rule"). Tuned on the feeds of 7 Dec 2026: "upgraded missiles could reduce US bases", "retains neutral stance on rates" and "Walmart offers to buy" stay news | 4, 16 |
 | D55 | How a story is formed (Part 4) | FinLit's own clustering on the server (`world/cluster.py`, job `world-cluster` every 10 minutes), no outside service. Blocking by a 32-value MinHash of the headline words in 8 bands of 4 and by shared named entities; then, in order: near-duplicate (SimHash within 3 bits or word Jaccard 0.6); entity agreement (two shared entities: Jaccard 0.2 or headline cosine 0.80; one: Jaccard 0.34 or cosine 0.82; a commodity, index or currency counts half; a headline in another language joins on two shared entities); embedding alone (cosine 0.88 and Jaccard 0.2; bge-small, int8 ONNX, made at image build, read with onnxruntime on one thread; without it the cosine checks are skipped and the job says so). Guards: two items naming companies with none in common never join; headlines naming different calendar days never join; an item joins only within 48 hours of the story's last item and 72 of its first. An official item that joins becomes the anchor and lead; otherwise the earliest item leads. Company filings and tip headlines join only. Stories with nothing new for 72 hours are closed. Measured on the recorded feeds of 7 Dec 2026: 431 items in 2.9 s with the model | 4, 6, 10 |
 | D56 | What the stories route shows (Part 4) | `GET /api/world/stories` (filters `region`, `hours` 1-72, `min_outlets` 1-20, `limit` up to 50) and `GET /api/world/stories/{id}` (its reports, up to 30): the lead headline linked to its publisher, the outlet, how many outlets and when first reported ("7 outlets · first reported 05:30 IST"), the official mark, the languages, how many tip headlines were held back, and FinLit's one-line summary only where the AI router (`ai.router.card`, story id `story:<id>`, one answer per story version) gave one from the headlines and outlet names that passed its checks, labelled "AI-assisted · not reviewed"; otherwise the facts line ("Reported by N outlets since HH:MM IST. Official release from X. Names: ..."). At most 6 summaries a run, for stories with two outlets or an official anchor, asked again at most every 2 hours as a story grows. Never an article's text. Open like the wire (D36): everyone once the `world_desk` switch is on, administrators always, 404 for anyone else; `Cache-Control: private`, Redis a minute under a generation the jobs move on | 4, 6, 23 |
+| D61 | The company exposure table and the fact rule (Part 13) | One table, `company_exposure` (migration 200), for both kinds of row: a company's disclosed figure (basis `disclosed`: symbol, financial year ending March, type, metric, value or words, unit, the report's https address, page, the quoted text, who extracted it and when, the extraction confidence, who verified it and when, status and reason) and an industry default (basis `industry default`: no symbol, no document). Eight types, each with its own metrics and units (`world/exposure.py` `TYPES`): revenue by region (any region, Ind AS 108's entity-wide disclosure), exports, customer concentration, imported inputs, currency hedging, US FDA sites, foreign-currency debt and how prices are set. Units: %, ₹ crore, US$ million, count and words. A figure is a company fact only when its quoted text is found on that page of a report FinLit stores and an administrator accepted it; the database refuses a verified row without the address, page, quote, a found quote check, the reviewer and the time. A value with no quoted span stays waiting; FinLit never fills a company figure from anything but the company's own words | 13, 15, 18 |
+| D62 | The industry defaults (Part 13) | Seeded on every start from the Stress Lab's own table (`finlit_technicals/data/industry_exposure.json`): its all-companies defaults and every sector, industry and basic-industry row, for the five settings that are exposure facts (export revenue as exports; imported and crude-linked materials as imported inputs; crude-linked revenue and cost pass-through as how prices are set), in % (the file's 0-1 shares x 100), with the row's note. A level that sets any share of a Stress Lab mix sets the whole mix, so the seed writes the shares it leaves out as 0 at that level, and "the most specific level with the metric" gives exactly the Stress Lab's value (checked for every NSE sector, industry and basic industry). Always labelled "Industry default" with the line "the FinLit team's judgement ... not a figure the company disclosed", shown apart from company facts and never in their place; banks, NBFCs and insurers, which the table leaves out, get no default and say so. The seed is written only when the file changed (a stamp in `world_meta`), each change kept in the change log | 13, 15 |
+| D63 | The quote check, the review queue and the audit (Part 13) | The check reads the one stored page from `document_pages` and looks for the quote character for character, with runs of spaces and line breaks counted as one space (no fuzzy match, so "12%" never matches a page that says "14%"); it reports found, not found, report not stored, no such page or no quote, and whether the figure itself is written in the quote (when not, the note gives the working). Console > Company exposure (administrators: role, sign-in code, Origin, CSRF): the waiting figures with the quote marked inside the page text around it; Accept only when the quote is found; Correct (any field, checked again, with a reason) and Reject (with a reason); a figure that is accepted replaces the earlier accepted figure for the same company, year, type and metric (kept as "replaced" with the reason). Every change writes a row to `company_exposure_changes` (who, when, the old and the new row, the reason; a trigger refuses any edit or delete) and an audit entry (`world_exposure_*`) | 13 |
+| D64 | The Stress Lab and the read route (Part 13) | The Stress Lab reads a company's newest accepted % figures first (exports, else revenue from outside India; imported and crude-linked materials; crude-linked revenue), then its table's company, basic-industry, industry, sector and default rows as before. A company figure replaces only its own setting: the other shares of its mix keep the industry's values, scaled down together if they no longer fit; figures of one mix over 100% are not used and a note says so. "The assumptions behind it" names the figure's source as "This company (annual report, FY26, page 212)"; the company's stored page is rebuilt on its next visit after a change. `GET /api/world/exposure/{symbol}`: the accepted facts and the company's industry defaults with their labels, never a waiting, rejected or replaced figure; behind `world_desk` like Part 9 (D44: administrators always; while the switch is off everyone else gets 403 `desk_closed`; once it is on, members only, 401 for a visitor not signed in); one copy per company in Redis for 10 minutes under a generation key that every review moves on, served private with a 60-second browser cache | 13, 15, 18 |
+| D65 | Where factor statistics live and how they are read (Part 14a) | Migration 201: `factor_beta_snapshots` (one row per snapshot: id, as-of date, method version, scope full or reduced, status writing or complete, run id, inputs hash, counts, each factor's source and sample) and `factor_betas` (entity type sector or stock, entity, factor, window 250 or 750, status ok or n_too_small, beta, Newey-West standard error, t, R squared, sign stability and the blocks it came from, the Newey-West lag, N, sample start and end, as of, snapshot id). Snapshots are immutable: the snapshot id is `fb-<as-of date>-<first 12 hex of the SHA-256 of the canonical inputs>`, so the same inputs give the same id and the same rows (a second run with them writes nothing); a trigger refuses any UPDATE of a figure, and of a snapshot except writing to complete. Readers take the newest complete snapshot that holds the entity. The newest 15 snapshots are kept, and always the newest full one; older ones are removed whole. `GET /api/world/betas` (overview) and `?entity=sector:<code>` or `stock:<SYMBOL>` (`&factor`, `&window`): behind the `world_desk` switch like Part 9 (403 `desk_closed` for members until the switch is on; administrators always), Redis 10 minutes under the newest snapshot's id, `Cache-Control: private` | 14b, 17, 18 |
+| D66 | How the sessions are paired (Part 14a) | Each Indian session's move (100 x log of close over the previous session's close, from `daily_candles`) is paired with the factor's move over the observations known by India's 15:30 IST close: a series that closes after India (New York, London, the Federal Reserve's H.15 and H.10, EIA, FinLit's gauges built on them) is taken up to the day before the session (lag 1); one that closes before (Tokyo, Hong Kong, FBIL's rupee rate at 13:30 IST) up to the same day (lag 0). It reuses Part 24's `betas.factor_steps`. A step in which the factor has no new observation (a holiday there) is left out, never counted as no change; a step spanning an Indian holiday spans the factor's moves over the same days. A company's move beyond 35 log points in a session (a rise of about 42% or a fall of about 30%) is a split or bonus and is left out | 14b, 17 |
+| D67 | Look-ahead: only what was published by the as-of date (Part 14a) | `known_series(as_of)` reads each factor up to the as-of date less its publication lag, and `factors.known` keeps an observation dated d only when d + the lag (days) <= as of. The lags: FBIL rupee 0; the market quotes stored at the end of each day (gold, Hang Seng, FTSE, DAX) and the overnight India gauge 1; FRED-fed index series (S&P 500, Nasdaq, Nikkei) and the Fed's H.15 yields 4 (the next US business day, plus a weekend); the Fed's broad dollar index (H.10) and the dollar gauge 8 (weekly); Brent from EIA 12 (posted weekly, up to a week late); shipping stress 10 (its weekly inputs). An export for a past as-of date does not change when later data arrives | 14b |
+| D68 | Sectors, thresholds and the job (Part 14a) | Sectors are the 35 macro-outlook sectors (`sector_master`, the open primary `company_sector_mapping`), each the equal-weighted average of its members' simple daily returns among the 1,000 largest companies by market value (Sector Pulse's method: at least 6 members with a move that day, the split guard), worked out in SQL in the export; stocks are the 500 largest by market value. Windows 250 and 750 sessions; "N too small" below half the window (125 and 375 pairs): the row keeps its N and sample, and no figure. Newey-West with the Bartlett kernel, lag floor(4 (N/100)^(2/9)); sign stability over 5 equal blocks of at least 20 pairs (at least 3 needed). The compute runs on Part 24's path (task `factor-betas`, workflow `offload-factor-betas.yml`, deadline 150 minutes); its own registry job `impact-stats` sends it on weekday nights only (Monday to Friday, 23:00 to 03:30 IST: the sector job keeps the mornings and the weekend nights), every 30 minutes, SLA one snapshot per trading session (16 h); freshness counts weekday hours (fresh 30 h, stale 54 h). The reduced server fallback is the 35 sectors and the 100 largest companies, measured at 164 MB and 7.2 s (registry weight 200 MB) | 14b, 17, 18 |
 
 ## Part 0: what is in place
 
@@ -568,6 +576,94 @@ guarded upload route. The runner never connects to the database and never sees a
 - **Proof**: `backend/tests/test_world_calendar.py` (recorded answers in `tests/fixtures/world/calendar/`), `frontend/src/pages/WorldCalendar.test.tsx`,
   `frontend/src/lib/worldCalendar.test.ts`, `frontend/src/components/admin/WorldCalendarAdmin.test.tsx`; `docs/tasks/582-checklist.md` and
   `docs/tasks/582-shots/`.
+
+## Part 13: what is in place
+
+13a, the data layer, is in place; 13b, reading the figures out of annual reports with the AI router, is next.
+
+- **The tables**: migration 200 (`backend/finlit/migrations/200_company_exposure.sql`) adds `company_exposure` (D61: one row per company
+  figure or industry default, with its basis, source address, page, quoted text, quote check, note, extractor and time, confidence, reviewer
+  and time, status waiting / accepted / rejected / replaced / default, reason and version; the database's own checks keep a default free of
+  any company or document and an accepted figure tied to its found quote) and `company_exposure_changes` (every change: action, old and new
+  row, reason, who, when; a trigger refuses any edit or delete).
+- **What is seeded**: 248 industry defaults (D62) from the Stress Lab's table, over 71 levels (all companies, sectors, industries and basic
+  industries), labelled "Industry default", written by `world/exposure.py` `sync_seed` on start when the file changed. **No company figure is
+  seeded.** FinLit holds no annual-report text in its local stores, FinEdge's segment data is by business, not by region, and no US FDA data
+  is stored, so there is no disclosed figure with a quoted page to start from; a figure comes in only through the Console from a report FinLit
+  stores (`document_pages`, which the live server fills), or from 13b.
+- **The code**: `backend/finlit/world/exposure.py` (the catalogue, the labels, the quote check, the figure-in-quote check, the defaults and
+  how they resolve, propose, review, the company view, the Stress Lab hook) and `world/exposure_api.py` (the routes below).
+- **Routes**: `GET /api/world/exposure/{symbol}` (D64). Administrators (role, sign-in code, Origin, CSRF; audited):
+  `GET /api/world/admin/exposure` (the queue by status and company, the counts, the defaults by level, the catalogue),
+  `GET /api/world/admin/exposure/documents?symbol=` (the company's stored reports), `POST /api/world/admin/exposure/check` (the quote check
+  before saving), `POST /api/world/admin/exposure` (add a figure, kept waiting), `POST /api/world/admin/exposure/{id}/accept`, `/correct` and
+  `/reject`, `GET /api/world/admin/exposure/{id}/changes`.
+- **Console > Company exposure** (`frontend/src/components/admin/ExposureAdmin.tsx`, styles `styles/world-exposure.css`, prefix `wex-`):
+  the tabs Waiting, Accepted, Rejected and Replaced with their counts and a company filter; each figure with its line, the quote, the page
+  text around it with the quote marked, the check (found or not, and whether the figure is written in the quote), the page and report link,
+  who added it and when, and the extraction confidence; Accept, Correct, Reject and the changes list; "Add a figure from a stored report"
+  (the company's stored reports, the type, metric, unit, figure, page, quote and note, checked before it is added); the industry defaults by
+  level, under their label.
+- **The Stress Lab** (D64): `finlit_technicals/stress.py` `lookup(company=...)`, `finlit/stress/service.py` and `stress/page.py`'s source
+  labels. This closes the Stress Lab's 50-company to-do in the code: the 50 rows are now entered as quoted figures in the Console, and the
+  older CSV loader (`docs/stress/README.md`) still works for the table's company rows.
+- **No new job** (13b adds `exposure-extract`). No member page yet: the figures reach members through the Stress Lab now and through
+  Part 18's global links later.
+- **Not yet (13b)**: reading the figures out of each stored annual report through the AI router (Part 23) on GitHub Actions or Kaggle
+  (Part 24), into the same waiting queue with the extractor's name and confidence; the hand-checked accuracy set of 50 companies (Part 12's
+  gold set) and the extraction score against it; US FDA site status from the agency's own lists.
+- **Proof**: `backend/tests/test_world_exposure.py` (the catalogue and its wording; the defaults equal the Stress Lab's lookup for every
+  sector, industry and basic industry; the quote and figure checks; the Stress Lab hook; the seed once and its changes; propose, accept,
+  correct, reject and replace with the change rows and audit entries; the database's own refusals; the Stress Lab reads accepted figures; the
+  route's gate and cache; the Console routes), `frontend/src/components/admin/ExposureAdmin.test.tsx`; `docs/tasks/589-checklist.md` and
+  `docs/tasks/589-shots/`.
+
+## Part 14: what is in place
+
+Part 14a, factor statistics (task #590; D65-D68). How the 35 FinLit sectors and the 500 largest companies have moved with 15 world series over
+the last 250 and 750 Indian sessions, as immutable snapshots, computed on Part 24's offload path. Every figure describes the past and carries its
+sample; none is a forecast or a cause. 14b (analogs and event studies) is next.
+
+- **The arithmetic**, `backend/finlit/world/offload/factors.py` (standard library only; the GitHub runner and the server's fallback run the same
+  code): beta (least squares with an intercept), the Newey-West standard error (Bartlett kernel, lag floor(4 (N/100)^(2/9)), factor N/(N-2)),
+  t, R squared, sign stability over 5 blocks, N, sample start and end. "N too small" below 125 pairs (250 window) or 375 (750 window). The
+  snapshot id is the as-of date and a hash of the canonical inputs, so the same inputs always give the same snapshot.
+- **The 15 factors** (all from stores FinLit already fills; each with its session lag and publication lag, D66 and D67): Brent (EIA), gold, the
+  US 10-year and 2-year yields (H.15), the broad dollar index (H.10), the FBIL rupee, the S&P 500, Nasdaq Composite, Nikkei 225, Hang Seng,
+  FTSE 100, DAX (`world_quotes_daily`, the one source with the most days), and three FinLit gauges from Part 26 (the overnight India signal, the
+  US rate lead of the dollar gauge, shipping-lane stress; `world_gauges` at their newest formula version). The overview route names each
+  factor's source, observations, first and last date.
+- **The export**, `world/offload/tasks.py` `export_factor_betas`: the last 751 full sessions of `daily_candles` up to the as-of date (a day
+  counts when at least half the usual number of companies traded), the 35 sectors' equal-weighted daily returns worked out in SQL, the closes
+  of the 500 largest companies (100 for the reduced run), and `known_series(as_of)`. About 1.6 MB gzipped.
+- **Storage**, migration 201: `factor_beta_snapshots` and `factor_betas` (D65). `validate_factor_betas` checks every row (the entity, factor,
+  window, status, that an "N too small" row carries no figure, ranges, the sample inside the as-of date, the snapshot id against its inputs
+  hash, a full run holding at least half of the sectors and companies it was sent); `write_factor_betas` writes the snapshot as "writing", copies the rows, marks it
+  complete in the same transaction, and keeps the newest 15 (always the newest full one).
+- **The job**, `impact-stats` (`worker.py impact-stats --max-minutes 3`, every 30 minutes on weekday nights only, Monday to Friday 23:00 to
+  03:30 IST, limit 8, SLA one snapshot per trading session; docs/JOBS.md): it runs Part 24's dispatch for this one task (`dispatch.run(...,
+  job="impact-stats")`; offload-dispatch now dispatches only its own tasks). Workflow `.github/workflows/offload-factor-betas.yml`
+  (workflow_dispatch with the run id; backup schedule 02:41 IST Tuesday to Saturday; the same lint, sparse checkout and a
+  read-only token). When the runner does not deliver by its 150-minute deadline, or no dispatch key is set, the server computes the reduced
+  version (the 35 sectors and the 100 largest companies); the job is then partial (degraded) and the last full snapshot stays readable for
+  every other company. Measured on 7 Dec 2026 with a production-sized store (1,200 companies over 1,150 sessions): the reduced run 7.2 s and
+  a 164 MB peak for the whole job process (registry weight 200 MB); the full compute 4.6 s and 118 MB on the runner, its export 3.5 s.
+- **Status**: `/api/jobs/status` has `factor-betas` as an offloaded row (SLA one session, 16 h), the freshness report dataset
+  `offload_factor_betas` (its age counted in weekday hours, so Friday night's snapshot is still fresh on Monday), and Console > Data health >
+  Offloaded work shows the task with its own "When" line.
+- **The read route**, `world/betas_api.py`: `GET /api/world/betas` (the newest snapshot, its factors with source and lags, the sectors held,
+  the method, windows and thresholds) and `GET /api/world/betas?entity=sector:<code>|stock:<SYMBOL>[&factor=][&window=]` (each figure with
+  N, the sample start and end, the N needed, the snapshot and one plain line: "Over 250 sessions from 2 Dec 2025 to 4 Dec 2026, Automobiles
+  moved on average 0.42% with each 1% move in the S&P 500 on the same sessions (standard error 0.05, t 8.4, R squared 0.21; the sign held in 5
+  of 5 blocks)."). No member page yet: Parts 17 and 18 show them.
+- **History**: the 750-session window needs about three years of each factor; the world store keeps about 14 months of most series
+  (`markets.KEEP_D`), so most 750-session figures say "N too small" until a deeper history is loaded (open).
+- **Proof**: `backend/tests/test_world_factor_betas.py` (known betas recovered from synthetic series for each kind and lag; a wrong alignment
+  recovering nothing; the Newey-West error against the matrix formula; sign stability; the "N too small" edge at 124/125 pairs; holidays and
+  splits; the look-ahead filter and an as-of export unchanged by later data; reproducible snapshot ids; no causal or advice wording; the
+  weekday-night rule; the export's sectors, companies and lags; stored, duplicate and refused results; the UPDATE trigger; the job's dispatch,
+  fallback and weekday-hours freshness; retention; the route's gate and answers), `test_world_offload.py`, `OffloadAdmin.test.tsx`;
+  `docs/tasks/590-checklist.md` and `docs/tasks/590-shots/`.
 
 ## Lab branch triage (6 Dec 2026)
 

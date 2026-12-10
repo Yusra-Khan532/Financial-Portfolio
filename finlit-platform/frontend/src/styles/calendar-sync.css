@@ -2,7 +2,7 @@
 .cs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 0; }
 .cs-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--gold); background: var(--gold);
   color: var(--on-gold); font: 600 var(--fs-14) var(--sans); text-decoration: none; cursor: pointer; }
-.cs-btn svg { width: 16px; height: 16px; }
+.cs-btn svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .cs-btn:hover { filter: brightness(1.05); }
 .cs-btn:disabled { opacity: .6; cursor: default; }
 .cs-btn:focus-visible, .cs-more:focus-visible, .cs-acts > *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

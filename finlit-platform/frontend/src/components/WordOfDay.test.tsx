@@ -126,7 +126,7 @@ describe("bookmark (checklist 5)", () => {
     expect(prefs.get().wordBookmarks).toEqual(["dupont-analysis", "ebitda"]);
     const on = screen.getByRole("button", { name: "Bookmarked" });
     expect(on.getAttribute("aria-pressed")).toBe("true");
-    expect(on.querySelector("svg")!.getAttribute("fill")).toBe("currentColor");   // the filled icon
+    expect(on.querySelector("svg.flic.wod-bm-i")!.classList.contains("on")).toBe(true);   // the filled icon (task #626: the set's bookmark, filled by word-of-day.css .wod-bm-i.on)
     act(() => { fireEvent.click(on); });
     expect(prefs.get().wordBookmarks).toEqual(["ebitda"]);
   });

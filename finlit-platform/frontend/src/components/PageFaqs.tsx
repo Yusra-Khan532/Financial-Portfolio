@@ -60,7 +60,7 @@ export function FaqAccordion({ faq, openFirst = false, level = 3, only, force = 
           <div key={it.q} id={faqAnchor(faq.id, i)} className={"pfq-i" + (on ? " on" : "")}>
             <H><button type="button" id={bid} className="pfq-q" aria-expanded={on} aria-controls={pid} onClick={() => flip(it.q)}>
               <span>{it.q}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              <Icon name="chevronDown" size={16} />
             </button></H>
             <div id={pid} role="region" aria-labelledby={bid} className="pfq-a"><div><FaqAnswer text={it.a} /></div></div>
           </div>

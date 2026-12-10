@@ -53,7 +53,7 @@
 .msr .msr-btn.primary:hover { background: var(--msr-mint-h); }
 .msr .msr-btn.msr-sm { min-height: 30px; padding: 0 12px; }
 .msr .msr-btn[aria-pressed="true"] { background: var(--msr-sel); border-color: var(--msr-mint); color: var(--msr-mint); }
-.msr .msr-btn svg { width: 14px; height: 14px; }
+.msr .msr-btn svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .msr .msr-link { display: inline-block; color: var(--msr-mint); font-size: var(--fs-12); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
 .msr .msr-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
 .msr .msr-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 16px; border: 1px solid var(--msr-bd); border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 500; color: var(--msr-t2); }

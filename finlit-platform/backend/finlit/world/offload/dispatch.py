@@ -11,6 +11,8 @@ Every 30 minutes, for each task in tasks.TASKS:
      run id, recorded first (one runner attempt a night, never a second dispatch after a miss). Without a key
      (OFFLOAD_GH_TOKEN, or OFFLOAD_SECRET, which the runner needs to answer) nothing is sent: the run is recorded 'not-sent' with the reason
      ("no-key: ..."), and step 4 runs at once.
+Each task names the registry job that dispatches it (tasks.OffloadTask.job): offload-dispatch (every 30 minutes, NIGHT window) for world-betas;
+impact-stats (Part 14a, D68) for factor-betas, whose registry time rule lets it start only on weekday nights (Monday to Friday, 23:00 to 03:30 IST).
 Scheduled workflows in a public repository are switched off after 60 days without activity, so the server dispatches; each workflow keeps a cron
 only as a backup, and that backup stops at once when the server already holds the night's results.
 """
@@ -115,7 +117,9 @@ async def fallback(store: Any, spec: OffloadTask, now: datetime, why: str) -> Di
 
 
 async def run(store: Any, now: Optional[datetime] = None, env: Optional[Mapping[str, str]] = None, client: Any = None, max_minutes: float = 3.0,
-              only: Optional[str] = None, force: Optional[str] = None) -> Dict[str, Any]:
+              only: Optional[str] = None, force: Optional[str] = None, job: Optional[str] = None) -> Dict[str, Any]:
+    """One pass over the offloaded tasks. `job`: only the tasks that registry job dispatches (offload-dispatch, or Part 14a's impact-stats, which
+    starts only on weekday nights); `only`: that one task, whichever job it belongs to (the Console's buttons)."""
     from ...jobs.schedule import window_open
     now = now or datetime.now(timezone.utc)
     env = os.environ if env is None else env
@@ -124,6 +128,8 @@ async def run(store: Any, now: Optional[datetime] = None, env: Optional[Mapping[
     errors, fell_back = [], []
     for spec in TASKS.values():
         if only and spec.name != only:
+            continue
+        if job and not only and spec.job != job:
             continue
         if time.monotonic() > t_end:
             done[spec.name] = {"action": "not-reached"}

@@ -1,0 +1,18 @@
+/* Task #626 (icons v2, finlit-icons-v2-8dec.zip): one rule set for every icon from lib/icons: sizes 16, 20 and 24, one weight, whole pixels, the active fill. */
+/* inline-block: in a flex or grid box (the side menu, header, buttons, tiles) it is laid out as a block, whole pixels, as the pack asks; next to words
+   in a plain box it stays on the line instead of breaking it */
+.flic { display: inline-block; vertical-align: middle; flex: none; width: var(--flic-s, 20px); height: var(--flic-s, 20px); stroke-width: var(--flic-w, 1.6px); overflow: visible; }
+/* one weight: a page rule that gives svgs in its box their own stroke-width (2, 2.4 …) no longer thickens a set icon */
+svg.flic { stroke-width: var(--flic-w, 1.6px) !important; }
+.flic * { vector-effect: non-scaling-stroke; }          /* stroke stays 1.5 / 1.6 / 1.75 screen px at every size */
+.flic .f { fill: currentColor; stroke: none; }           /* small solid dots */
+.flic .d { fill: currentColor; stroke: none; opacity: 0; transition: opacity .14s; }   /* soft fill, active state only */
+.flic.is-on .d, [aria-current] > * > .flic .d, [aria-current] > .flic .d { opacity: .22; }
+.flic-16 { --flic-s: 16px; --flic-w: 1.5px; }
+.flic-20 { --flic-s: 20px; --flic-w: 1.6px; }
+.flic-24 { --flic-s: 24px; --flic-w: 1.75px; }
+/* inside a line of text: replaces width:.95em + vertical-align:-.12em (15.2 px, half-pixel offsets) */
+.flic-inline { display: inline-block; vertical-align: -3px; }
+svg.flic.flic-inline { width: 16px !important; height: 16px !important; }   /* in text always 16, whatever the box sizes its svgs to */
+.flic-ext { white-space: nowrap; }
+@media (forced-colors: active) { .flic .d { display: none; } }

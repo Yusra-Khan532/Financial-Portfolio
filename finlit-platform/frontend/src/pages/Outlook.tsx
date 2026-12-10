@@ -292,7 +292,7 @@ export function OutlookPage() {
                 <h2 id="ol-as-h">Build your own growth model: assumptions</h2>
                 <span className={"ol-badge" + (moved ? " is-usp" : "")}>{moved ? "Your rates active" : "Company figures"}</span>
                 <button type="button" className="ol-fold" aria-expanded={asOpen} aria-controls="ol-as-body" onClick={() => setAsOpen((v) => !v)}>
-                  <span className="sr-only">{asOpen ? "Hide the assumptions" : "Show the assumptions"}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg></button>
+                  <span className="sr-only">{asOpen ? "Hide the assumptions" : "Show the assumptions"}</span><Icon name="chevronUp" size={16} /></button>
               </div>
               <div id="ol-as-body" hidden={!asOpen}>
                 <p className="faint ol-assume-p">Type the growth rate (CAGR, percent a year) you expect for each input, any figure from −99% to +999%. Each rate is set on its own: it is not a weight and nothing has to add up to 100%. Every box starts at the company's own figure; FinLit's {hz.label.toLowerCase()} weights combine your rates into one yearly rate, and the charts below update as you go.</p>
@@ -324,9 +324,9 @@ export function OutlookPage() {
               <div className={"ol-out" + (q.isFetching ? " is-busy" : "")} aria-busy={q.isFetching}>
                 <div className="ol-pair"><YearTable d={d} /><Takeaways d={d} model={d.mode === "custom" ? modelQ.data ?? null : null} /></div>
                 <div className="ol-accs">
-                  <details className="ol-acc"><summary><span>How this estimate is built</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary><BuildTable d={d} /></details>
-                  <details className="ol-acc"><summary><span>Why these inputs and weights</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary><p className="ol-disc">Each year's figure is the year before, grown by one weighted yearly growth rate, made from the company's own growth and its sector's. The weights are the team's starting values and have not yet been validated against later results.</p></details>
-                  <details className="ol-acc"><summary><span>Important notes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary><p className="ol-disc">{d.disclaimer} Information only, not investment advice.</p>{d.isLender && <p className="ol-note" role="note"><Icon name="info" />This is a bank or lender: total income is used as its revenue.</p>}</details>
+                  <details className="ol-acc"><summary><span>How this estimate is built</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><BuildTable d={d} /></details>
+                  <details className="ol-acc"><summary><span>Why these inputs and weights</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><p className="ol-disc">Each year's figure is the year before, grown by one weighted yearly growth rate, made from the company's own growth and its sector's. The weights are the team's starting values and have not yet been validated against later results.</p></details>
+                  <details className="ol-acc"><summary><span>Important notes</span><Icon name="chevronDown" size={16} /></summary><p className="ol-disc">{d.disclaimer} Information only, not investment advice.</p>{d.isLender && <p className="ol-note" role="note"><Icon name="info" />This is a bank or lender: total income is used as its revenue.</p>}</details>
                 </div>
                 <p className="faint ol-foot">Latest reported year {d.asOf.yearly ?? "—"} · {capFirst(d.statement)} statements · {d.mode === "custom" ? "Your growth rates" : "FinLit model"}.</p>
               </div>

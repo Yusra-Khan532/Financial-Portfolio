@@ -11,6 +11,7 @@ import {
 } from "../../lib/navMenu";
 import { useMenuIntent } from "./useMenuIntent";
 import { MenuHead, PageRow, SectionIcon, Svg, closeTip, openSearch, reducedMotion, tipOpen, useCloseOnSearch, useMoreBelow, useNavPosition } from "./parts";
+import { Icon } from "../../lib/icons";
 
 const mq = (q: string, d: boolean) => (typeof matchMedia === "undefined" ? d : matchMedia(q).matches);
 function useMedia(q: string, d: boolean) {
@@ -113,8 +114,8 @@ export function SideNav({ unread }: { unread: number }) {
 
   const pill = (
     <div className="nv-pill">
-      <button ref={openBtn} type="button" className="nv-pill-b" aria-label="Open All pages" title="Open All pages" aria-expanded={all} aria-controls="nv-all" onClick={() => setAllPages(!all)}><Svg d={UI_ICON.openAll} size={16} sw={1.7} /></button>
-      {member && <button type="button" className="nv-pill-b" aria-label="Move the menu to the top bar" title="Move the menu to the top bar" onClick={() => move("top")}><Svg d={UI_ICON.toTop} size={16} sw={1.7} /></button>}
+      <button ref={openBtn} type="button" className="nv-pill-b" aria-label="Open All pages" title="Open All pages" aria-expanded={all} aria-controls="nv-all" onClick={() => setAllPages(!all)}><Icon name="navPanel" size={16} /></button>
+      {member && <button type="button" className="nv-pill-b" aria-label="Move the menu to the top bar" title="Move the menu to the top bar" onClick={() => move("top")}><Svg d={UI_ICON.toTop} size={16} /></button>}
     </div>
   );
 
@@ -123,7 +124,7 @@ export function SideNav({ unread }: { unread: number }) {
       <div className="nv-scroll" ref={railRef} onScroll={() => menu.scrolled()}>
         {pill}
         <Link to={DASHBOARD.to} className={"nv-ri" + (here === "dash" ? " is-here" : "")} aria-current={here === "dash" ? "page" : undefined} data-group="dash">
-          <span className="nv-rt"><SectionIcon id="dash" size={19} /></span><span className="nv-rl">Dashboard</span>
+          <span className="nv-rt"><SectionIcon id="dash" size={20} /></span><span className="nv-rl">Dashboard</span>
         </Link>
         {RAIL.map((s) => {
           const key = "rail:" + s.id, open = menu.open === key, on = here === s.id, dot = s.id === "mine" && unread > 0;
@@ -133,7 +134,7 @@ export function SideNav({ unread }: { unread: number }) {
               aria-current={on ? "true" : undefined}
               onPointerEnter={(e) => { if (e.pointerType === "mouse") menu.hoverIn(key); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") menu.hoverOut(); }}
               onClick={() => menu.click(key)}>
-              <span className="nv-rt"><SectionIcon id={s.id} size={19} />{dot && <i className="nv-dot" aria-hidden="true" />}</span><span className="nv-rl" aria-hidden="true">{s.short}</span>
+              <span className="nv-rt"><SectionIcon id={s.id} size={20} />{dot && <i className="nv-dot" aria-hidden="true" />}</span><span className="nv-rl" aria-hidden="true">{s.short}</span>
             </button>);
         })}
       </div>
@@ -145,16 +146,16 @@ export function SideNav({ unread }: { unread: number }) {
     <nav id="nv-all" className={"nv-panel nv-all nv-side-in" + (floating ? " is-float" : "")} aria-label="All pages">
       <div className="nv-all-h">
         <span className="nv-all-t">All pages</span>
-        {member && <button type="button" className="nv-sq" aria-label="Move the menu to the top bar" title="Move the menu to the top bar" onClick={() => { setAll(false); move("top"); }}><Svg d={UI_ICON.toTop} size={17} /></button>}
-        <button type="button" className="nv-sq" aria-label="Close All pages" title="Close All pages" onClick={() => setAllPages(false, true)}><Svg d={UI_ICON.closeAll} size={17} /></button>
+        {member && <button type="button" className="nv-sq" aria-label="Move the menu to the top bar" title="Move the menu to the top bar" onClick={() => { setAll(false); move("top"); }}><Svg d={UI_ICON.toTop} size={20} /></button>}
+        <button type="button" className="nv-sq" aria-label="Close All pages" title="Close All pages" onClick={() => setAllPages(false, true)}><Svg d={UI_ICON.closeAll} size={20} /></button>
       </div>
       <button type="button" className="nv-find" onClick={() => openSearch("pages")} aria-haspopup="dialog" aria-keyshortcuts="Control+/">
-        <Svg d={UI_ICON.search} size={16} sw={1.7} /><span>Find a page</span><kbd>Ctrl /</kbd>
+        <Icon name="search" size={16} /><span>Find a page</span><kbd>Ctrl /</kbd>
       </button>
       <div className="nv-scroll" ref={scroller} onScroll={() => menu.scrolled()} onWheel={() => menu.scrolled()}>
         <div className="nv-all-list">
           <Link to={DASHBOARD.to} className={"nv-sec-b is-link" + (here === "dash" ? " is-here" : "")} aria-current={here === "dash" ? "page" : undefined}>
-            <span className="nv-st"><SectionIcon id="dash" size={15} /></span><span className="nv-sn">Dashboard</span>
+            <span className="nv-st"><SectionIcon id="dash" size={16} /></span><span className="nv-sn">Dashboard</span>
           </Link>
           {RAIL.map((s) => {
             const open = isSectionOpen(s.id, userOpen, here, closedHere), key = "exp:" + s.id, on = here === s.id, gid = "nv-sec-" + s.id;
@@ -170,7 +171,7 @@ export function SideNav({ unread }: { unread: number }) {
                     if (e.key === "ArrowRight") { e.preventDefault(); menu.pinOpen(key); }
                     else if (e.key === "ArrowLeft") { e.preventDefault(); menu.closeIf(key); }
                   }}>
-                  <span className="nv-st"><SectionIcon id={s.id} size={15} /></span><span className="nv-sn">{s.title}</span><Svg d={UI_ICON.chevron} size={14} className="nv-chev" />
+                  <span className="nv-st"><SectionIcon id={s.id} size={16} /></span><span className="nv-sn">{s.title}</span><Icon name="chevronRight" size={16} className="nv-chev" />
                 </button>
                 {open && <div id={gid} className="nv-sec-p" role="group" aria-label={s.title}>
                   {s.pages.map((p) => <PageRow key={p.to} p={p} ctx="exp" current={page === p.to} counts={counts} onPick={() => { if (!wide) setAll(false); }} />)}

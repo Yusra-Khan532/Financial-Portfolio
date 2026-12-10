@@ -11,7 +11,7 @@ main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px 
 .pfq-h h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); color: var(--text); } .pfq-hub h1 { margin: 0; color: var(--text); }   /* the hub title is ui-title--read (task #310) */
 .pfq-h h2 small, .pfq-pgh h3 small { font: 500 var(--fs-13) var(--sans); color: var(--faint); margin-left: 6px; white-space: nowrap; }
 .pfq-plan { flex: none; font: 700 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--ui-r-pill); background: var(--s3); color: var(--muted); white-space: nowrap; }
-.pfq-plan svg { width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }   /* task #542 item 16: the lock (the tag shows only when locked) */
+.pfq-plan svg { width: 16px; height: 16px; --flic-w: 1.5px; margin-right: 5px; vertical-align: -1px; }   /* task #542 item 16: the lock (the tag shows only when locked) */
 .pfq-plan.gold { background: var(--gold-soft); color: var(--gold); } .pfq-plan.free { background: var(--gain-soft); color: var(--gain); }
 .pfq-plan.silver { background: color-mix(in srgb, var(--t-silver, #8A8F98) 18%, var(--s1)); }
 .pfq-list { border-top: 1px solid var(--border); }
@@ -20,7 +20,7 @@ main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px 
 .pfq-q { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px; cursor: pointer; font: 600 var(--fs-16)/1.4 var(--sans); color: var(--text); }
 .pfq-q:hover { color: var(--gold); }
 .pfq-q:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--ui-r-mark); }
-.pfq-q svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.pfq-q svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 .pfq-i.on .pfq-q svg { transform: rotate(180deg); }
 .pfq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
 .pfq-a > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .25s; }
