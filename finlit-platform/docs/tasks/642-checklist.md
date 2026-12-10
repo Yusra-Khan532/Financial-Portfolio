@@ -57,6 +57,9 @@ each file is under 200 KB.
   duplicate type while another test run shared the database); those four files run alone: 25 passed.
 - Frontend: `tsc --noEmit` clean; `WorldSectors.test.tsx` 11 passed (with `WorldDesk.test.tsx`: 24); eslint clean on every changed file;
   `vite build` built.
+- The UI build check (task #310): the heat ramp lives in `ui-tokens.css` as `--ui-wsh-s1..s5` (light and dark), every radius uses the
+  radius tokens, the trigger select's edge is `--ui-field-line` and the h3 size is `--ui-fs-h3`; `src/styles/` tests (uiCheck, dark310,
+  headings310 and the rest) pass, and the screenshots were taken again after that change.
 
 ## Upgrades beyond the brief (Step 5)
 
