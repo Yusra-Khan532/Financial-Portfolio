@@ -1331,9 +1331,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
     p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
-    p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a); sends the factor-betas task to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the 35 sectors and the 100 largest companies on the server (world/offload/factors.py; docs/WORLD.md Part 14)")
+    p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a) and analogs and event studies (Part 14b); sends the factor-betas and analog-stats tasks to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the reduced version on the server (factor-betas: the 35 sectors and the 100 largest companies; analog-stats: the 35 sectors; world/offload/factors.py and analogs.py; docs/WORLD.md Part 14)")
     p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
+    p_is.add_argument("--task", choices=("factor-betas", "analog-stats"), default=None, help="only this task (with --force: default factor-betas)")
     p_xe = sub.add_parser("exposure-extract", help="every 30 minutes on weekday nights: Global Desk cited extraction (Part 13b); reads stored annual reports (each new one within a month, then the 500 largest companies), chooses pages by keyword and table cues, asks the AI router's extract task for figures with exact quotes and keeps only quote-checked figures as waiting rows for review (world/exposure_extract.py; docs/WORLD.md Part 13b)")
     p_xe.add_argument("--max-minutes", type=float, default=10.0, help="no new report after this long")
     p_xe.add_argument("--limit", type=int, default=40, help="at most this many reports a run")
@@ -1794,8 +1795,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             from .jobs.reasons import PARTIAL_EXIT
             try:
-                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=FACTOR_TASK if args.force else None, force=args.force,
-                                                    job="impact-stats")
+                only = args.task or (FACTOR_TASK if args.force else None)
+                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=only, force=args.force, job="impact-stats")
             except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
