@@ -1,0 +1,81 @@
+/* World markets (/world/markets; Global Desk Part 7, task #588, docs/WORLD.md D57-D60): GIFT Nifty and the overnight proxies at the top, then one
+   tab of tiles at a time. Every class starts with wmk- so nothing else on the site changes; the page's frame (wd-grid, wd-side, wd-box) and the
+   compact gauge tiles come from styles/world.css. Colours, corners and sizes come from the shared tokens, so light and dark follow the site's theme.
+   Tiles flow in a grid of at least 220 px (one column on a phone); tables scroll inside their own box, never the page. A move carries a word for
+   screen readers and a sign, so colour is never the only signal. */
+.wmk-now { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wmk-now b { color: var(--text); }
+.wmk-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* GIFT Nifty */
+.wmk-gift { padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+.wmk-gift-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.wmk-gift h2 { margin: 0; }
+.wmk-sub { margin: 2px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wmk-gap { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); }
+.wmk-proxy { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 8px; min-width: 0; }
+.wmk-proxy h3 { margin: 0; font-size: var(--ui-fs-h3); line-height: var(--lh-16); }
+.wmk-proxy p { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wmk-proxy-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (min-width: 720px) { .wmk-proxy-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* tabs: they wrap onto a second line on a phone rather than scroll the page sideways */
+.wmk-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.wmk-tabs button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text);
+  font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; cursor: pointer; }
+.wmk-tabs button:hover { border-color: var(--border-strong); }
+.wmk-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wmk-tabs button[aria-selected="true"] { border-color: var(--ui-on-bg); background: var(--ui-on-bg); color: var(--ui-on-fg); }
+.wmk-live { min-width: 0; }
+.wmk-globe .gm-globe { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+.wmk-panel { display: grid; gap: 16px; min-width: 0; }
+.wmk-tabline { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wmk-group { display: grid; gap: 10px; min-width: 0; }
+.wmk-group h3 { margin: 0; font-size: var(--ui-fs-h3); line-height: var(--lh-16); }
+
+/* tiles */
+.wmk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.wmk-tile { min-width: 0; display: grid; gap: 6px; align-content: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.wmk-th { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wmk-name { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; color: var(--text); }
+.wmk-class { flex: none; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); text-transform: capitalize; }
+.wmk-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wmk-val { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.wmk-val-l { font-size: var(--fs-28); line-height: var(--lh-28); }
+.wmk-per { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wmk-d1 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; }
+.wmk-d1 small { font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
+.wmk-up { color: var(--gain); }
+.wmk-down { color: var(--loss); }
+.wmk-flat { color: var(--muted); }
+.wmk-moves { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wmk-line { width: 100%; height: 28px; display: block; }
+.wmk-line path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wmk-line-up path { stroke: var(--gain); }
+.wmk-line-down path { stroke: var(--loss); }
+.wmk-src, .wmk-inst { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; }
+.wmk-inst { display: block; }
+.wmk-why { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wmk-why b { color: var(--text); }
+.wmk-blank .wmk-val { color: var(--muted); }
+.wmk-old { opacity: .55; }   /* a figure too old to be current: greyed, its day and age written under it */
+.wmk-old-line { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wmk-india { margin: 0; padding-top: 6px; border-top: 1px dashed var(--border); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--text); }
+.wmk-india a { color: var(--gold); font-weight: 600; }
+.wmk-state { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.wmk-state i { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; }
+.wmk-state-open { color: var(--gain); }
+.wmk-state-open i { background: currentColor; }
+
+/* tables: the ADRs, the proxies, the emerging markets; each scrolls inside its own box */
+.wmk-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.wmk-t { width: 100%; border-collapse: collapse; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wmk-t th, .wmk-t td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }   /* centred like every table on the site; the name column is fp-l */
+.wmk-t thead th { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.wmk-t tbody th { font-weight: 600; color: var(--text); }
+.wmk-t small { font-size: var(--fs-12); color: var(--muted); font-weight: 400; }
+.wmk-em { min-width: 760px; }
+.wmk-em-in th, .wmk-em-in td { background: color-mix(in srgb, var(--gold) 8%, transparent); }
+.wmk-em-why { display: block; }
+.wmk-gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.wmk-credits { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }

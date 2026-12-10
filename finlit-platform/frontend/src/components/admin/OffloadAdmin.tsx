@@ -14,8 +14,13 @@ export type OffloadRun = { runId: string; runner: string; runnerLabel: string; s
   dispatchedAt: string | null; deadlineAt: string | null; exportedAt: string | null; inputs: number | null; finishedAt: string | null; rows: number | null;
   computeSeconds: number | null; error: string; note: string };
 type Pair = { symbol: string; beta: number; corr: number; n: number };
+/** Part 14b's analog-stats: each trigger's episodes and each event kind's events in the newest snapshot, with how many figures have N of at least 8. */
+export type AnalogTrigger = { key: string; label: string; episodes: number; open: number; first: string | null; last: string | null; figures: number };
+export type AnalogKind = { key: string; label: string; events: number; used: number; first: string | null; last: string | null; figures: number; identification: string };
+export type AnalogSummary = { triggers: AnalogTrigger[]; events: AnalogKind[]; sectors: number; episodes?: number; eventCount?: number };
 type Results = { rows: number; companies: number; asOf: string | null; computedAt: string | null; fullCompanies: number; reducedCompanies: number;
-  factors: Record<string, string>; windows: number[]; examples: { factor: string; label: string; highest: Pair[]; lowest: Pair[] }[]; note: string; error?: string };
+  factors: Record<string, string>; windows: number[]; examples: { factor: string; label: string; highest: Pair[]; lowest: Pair[] }[]; note: string; error?: string;
+  snapshotId?: string; scope?: "full" | "reduced"; nTooSmall?: number; analogs?: AnalogSummary };
 export type OffloadTask = { name: string; title: string; what: string; runner: string; runnerLabel: string; workflow: string | null; deadlineMin: number; everyH: number;
   freshH: number; staleH: number; fallback: string; when?: string; dispatchJob?: string; job: JobRow & { lastScope?: string | null; rows?: number | null }; runs: OffloadRun[]; results: Results };
 export type OffloadView = { asOf: string; tasks: OffloadTask[]; setup: { secret: boolean; dispatchKey: boolean; repo: string; ref: string } };
@@ -26,6 +31,18 @@ export const DEFAULT_WHEN = "Sent in the NIGHT window (from 23:00 IST) by the of
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
 const ts = (s: string | null) => (s ? dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s)) : "—");
 const num = (n: number | null | undefined) => (n == null ? "—" : n.toLocaleString("en-IN"));
+const span = (a: string | null, b: string | null) => (a ? `${a} to ${b ?? a}` : "—");
+
+/** The results held, in one line: companies and figures (the betas), or episodes, events and figures (Part 14b's analogs). */
+export function heldText(r: Results): string {
+  const when = `Data to ${r.asOf ?? "—"} · Stored ${ago(r.computedAt)}`;
+  if (r.analogs) {
+    const a = r.analogs;
+    return `${num(a.episodes ?? 0)} episodes · ${num(a.eventCount ?? 0)} events · ${num(a.sectors)} sectors · ${num(r.rows)} figures` +
+      `${r.nTooSmall ? ` (${num(r.nTooSmall)} with N too small)` : ""} · ${when}${r.scope === "reduced" ? " · from the server's reduced run" : ""}`;
+  }
+  return `${num(r.companies)} companies · ${num(r.rows)} figures · ${when}${r.reducedCompanies ? ` · ${num(r.reducedCompanies)} from the server's reduced run` : ""}`;
+}
 
 /** The state pill: the same state the jobs page has, in words. */
 export function stateText(j: Pick<JobRow, "state" | "late" | "overdue">): { label: string; tone: "ok" | "warn" | "bad" | "idle" } {
@@ -63,7 +80,7 @@ function TaskCard({ t }: { t: OffloadTask }) {
         <div><dt>Runs on</dt><dd>{t.runnerLabel}{t.workflow ? <> · <span className="mono">{t.workflow}</span></> : null}</dd></div>
         <div><dt>When</dt><dd>{t.when || DEFAULT_WHEN}; results due within {+(t.deadlineMin / 60).toFixed(1)} h, or the server computes {t.fallback}.</dd></div>
         <div><dt>Now</dt><dd>{t.job.reason || "—"}</dd></div>
-        <div><dt>Results held</dt><dd>{r.error ? `could not be read (${r.error})` : r.rows ? <>{num(r.companies)} companies · {num(r.rows)} figures · Data to {r.asOf ?? "—"} · Stored {ago(r.computedAt)}{r.reducedCompanies ? ` · ${num(r.reducedCompanies)} from the server's reduced run` : ""}</> : "none yet"}</dd></div>
+        <div><dt>Results held</dt><dd>{r.error ? `could not be read (${r.error})` : r.rows ? heldText(r) : "none yet"}</dd></div>
       </dl>
       <div className="wd-off-actions">
         <button className="btn" disabled={act.isPending} onClick={() => act.mutate("dispatch")}>{act.isPending && act.variables === "dispatch" ? "Sending…" : `Send to ${t.runnerLabel} now`}</button>
@@ -74,7 +91,7 @@ function TaskCard({ t }: { t: OffloadTask }) {
       <h4 className="wd-adm-sub">Runs</h4>
       {t.runs.length === 0 ? <p className="muted">No run yet: the first one is sent in the NIGHT window.</p> : (
         <div className="tw"><table className="qtt wd-adm-table wd-off-runs">
-          <thead><tr><th>Run</th><th>State</th><th>Started</th><th>Finished</th><th className="n">Companies in</th><th className="n">Figures out</th><th className="n">Compute</th><th>Reason</th></tr></thead>
+          <thead><tr><th>Run</th><th>State</th><th>Started</th><th>Finished</th><th className="n">{r.analogs ? "Sectors in" : "Companies in"}</th><th className="n">Figures out</th><th className="n">Compute</th><th>Reason</th></tr></thead>
           <tbody>{t.runs.map((x) => (
             <tr key={x.runId}>
               <td><span className="mono">{x.runId}</span><div className="muted">{x.runnerLabel} · {x.scope === "full" ? "Full" : "Reduced"}</div></td>
@@ -96,6 +113,21 @@ function TaskCard({ t }: { t: OffloadTask }) {
             <tr key={e.factor}><td>{e.label}</td>
               <td>{e.highest.length ? e.highest.map((p) => <div key={p.symbol}>{`${p.symbol} ${p.corr.toFixed(2)} (beta ${p.beta.toFixed(2)})`}</div>) : "—"}</td>
               <td>{e.lowest.length ? e.lowest.map((p) => <div key={p.symbol}>{`${p.symbol} ${p.corr.toFixed(2)} (beta ${p.beta.toFixed(2)})`}</div>) : "—"}</td></tr>))}</tbody>
+        </table></div>
+        <p className="muted wd-off-note">{r.note}</p>
+      </>}
+      {r.analogs && r.rows > 0 && <>
+        <h4 className="wd-adm-sub">A look at the results: episodes and events in the newest snapshot</h4>
+        <div className="tw"><table className="qtt wd-off-examples wd-off-analogs">
+          <thead><tr><th>Episode rule</th><th className="n">Episodes</th><th>First start to last end</th><th className="n">Sector figures (N of 8 or more, t+5)</th></tr></thead>
+          <tbody>{r.analogs.triggers.map((x) => (
+            <tr key={x.key}><td>{x.label}</td><td className="n">{num(x.episodes)}{x.open ? ` (+${x.open} still open)` : ""}</td><td>{span(x.first, x.last)}</td><td className="n">{num(x.figures)}</td></tr>))}</tbody>
+        </table></div>
+        <div className="tw"><table className="qtt wd-off-examples wd-off-events">
+          <thead><tr><th>Event kind</th><th className="n">Found</th><th className="n">Measured</th><th>Published</th><th className="n">Figures (N of 8 or more, [0,+5])</th></tr></thead>
+          <tbody>{r.analogs.events.map((x) => (
+            <tr key={x.key}><td>{x.label}{x.identification !== "checked" ? <div className="muted">matching rule not yet checked by hand</div> : null}</td>
+              <td className="n">{num(x.events)}</td><td className="n">{num(x.used)}</td><td>{span(x.first, x.last)}</td><td className="n">{num(x.figures)}</td></tr>))}</tbody>
         </table></div>
         <p className="muted wd-off-note">{r.note}</p>
       </>}

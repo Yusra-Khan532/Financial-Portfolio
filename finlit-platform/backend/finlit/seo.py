@@ -100,6 +100,10 @@ PUBLIC: Dict[str, Page] = {
     # Global Desk Part 26 (task #581, docs/WORLD.md D45-D48): the gauges FinLit works out from public sources, each with its inputs and method
     "world/gauges": Page("FinLit Gauges: Overnight India, Dollar, Imports, Shipping | FinLit", "Gauges FinLit works out from public sources: overnight India, the ADR premium, the dollar, India's import basket, shipping lanes and Nifty volatility, with inputs.",
                          "FinLit gauges", "Gauges FinLit works out itself from public sources, each with its as-of date, its sources and the day's inputs worked through. Information only, not investment advice.", "FinLit gauges"),
+    # Global Desk Part 7 (task #588, docs/WORLD.md D57-D60): the world markets screen. Public and indexed: market figures with their sources, like the
+    # gauges above and Markets today's World markets section, open to every plan and signed-out readers; it is not behind the world_desk switch.
+    "world/markets": Page("World Markets: Indices, GIFT Nifty, Rupee, Crude | FinLit", "World indices, US futures, GIFT Nifty, the rupee, yields, crude, gold and crypto on one screen, each with its source, delay and time, and how it reaches India.",
+                          "World markets", "World indices, US futures, currencies, rates, commodities, crypto, GIFT Nifty and the US VIX, each with its source, delay, as-of time and a line on how it reaches India. Information only, not investment advice.", "World markets"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
@@ -136,6 +140,7 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "discovery",      # task #260: the old address of Discover, now a redirect to /discover
            "world/drivers",  # Global Desk driver library (task #580): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
+           "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
 PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)
@@ -187,9 +192,14 @@ def clean(path: str) -> str:
     return "/".join(p for p in path.strip("/").split("/") if p)
 
 
+# Private at this exact address only: the pages under it are classified on their own. Task #591 (Global Desk Part 6): /world, the desk itself,
+# behind the world_desk switch until the desk opens, while /world/sources and /world/gauges stay public pages.
+PRIVATE_EXACT = ("world",)
+
+
 def is_private(path: str) -> bool:
     p = clean(path)
-    return any(p == x or p.startswith(x + "/") for x in PRIVATE)
+    return p in PRIVATE_EXACT or any(p == x or p.startswith(x + "/") for x in PRIVATE)
 
 
 def is_known(path: str) -> Optional[bool]:
