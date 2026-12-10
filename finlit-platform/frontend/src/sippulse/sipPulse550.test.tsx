@@ -70,7 +70,7 @@ describe("task #550: the page draws AMFI's real figures", () => {
     const h = mount();
     expect([...h.querySelectorAll(".spl-shd h2")].map((x) => x.textContent)).toEqual(["1Overview", "2SIP health", "3Where money moved", "4Sector funds", "5What it means"]);
     const tl = h.querySelector("#spl-tldr")!.textContent!;
-    expect(tl).toContain("Equity funds took in ₹32,994 cr in October, +33.6% on a year ago");
+    expect(tl).toContain("Equity funds took in ₹32,994 Cr in October, +33.6% on a year ago");
     expect(tl).toContain("4 of 13 equity categories took in more than in September");
     expect(tl).toContain("Defence funds led and IT and technology lagged");
     expect(h.querySelectorAll(".spl-snav a")).toHaveLength(5);
@@ -81,9 +81,9 @@ describe("task #550: the page draws AMFI's real figures", () => {
     expect(h.querySelectorAll(".spl-groups .spl-kpi")).toHaveLength(26);
     for (const b of h.querySelectorAll<HTMLElement>(".spl-ib")) expect(NOTES[b.dataset.g!], b.dataset.g).toBeTruthy();
     const txt = h.querySelector("#spl-groups")!.textContent!;
-    for (const s of ["₹83.39 lakh cr", "23.3%", "4 of 13", "60.2%", "28.8%", "from 13.4%", "34.2%", "from 44.0%", "72%", "₹12,974 cr", "₹6,566 cr", "silver up 57%", "₹3,514 cr", "+31.4%", "₹3.96 lakh cr", "28.78 crore", "+15.80 lakh"]) expect(txt, s).toContain(s);
+    for (const s of ["₹83.39 lakh Cr", "23.3%", "4 of 13", "60.2%", "28.8%", "from 13.4%", "34.2%", "from 44.0%", "72%", "₹12,974 Cr", "₹6,566 Cr", "silver up 57%", "₹3,514 Cr", "+31.4%", "₹3.96 lakh Cr", "28.78 Cr", "+15.80 lakh"]) expect(txt, s).toContain(s);
     const sip = [...h.querySelectorAll(".spl-kpi")].find((k) => k.textContent!.startsWith("SIP figures"))!;
-    expect(sip.querySelector(".spl-kv")!.textContent).toBe("n/a");
+    expect(sip.querySelector(".spl-kv")!.textContent).toBe("—");
     expect(sip.textContent).toContain("not in AMFI's data file");
     expect(h.querySelector("#spl-c-sipna")!.textContent).toContain("AMFI publishes SIP figures");
   });
@@ -94,7 +94,7 @@ describe("task #550: the page draws AMFI's real figures", () => {
     expect(h.querySelector("#spl-sside h3")!.textContent).toBe("Defence");
     (h.querySelector('#spl-sboard tr[data-v="Banking and financial"]') as HTMLElement).click();
     expect(h.querySelector("#spl-sside h3")!.textContent).toBe("Banking and financial");
-    expect(h.querySelector("#spl-sstrip")!.textContent).toContain("₹6.01 lakh cr");
+    expect(h.querySelector("#spl-sstrip")!.textContent).toContain("₹6.01 lakh Cr");
     // sorting the table by 1-year return puts the highest first
     (h.querySelector('#spl-sboard [data-act="sort"][data-v="r1"]') as HTMLElement).click();
     expect(h.querySelector("#spl-sboard tbody tr td")!.textContent).toBe("Defence");

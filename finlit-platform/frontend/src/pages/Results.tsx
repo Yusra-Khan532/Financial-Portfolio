@@ -4,7 +4,8 @@
 // header: Calendar (the month, a day's list and Coming up this week, unchanged), Industries (unchanged) and Companies (every company's results).
 // The view is in the address (?view=calendar|industries|companies) and remembered; the quarter picker applies to all three; each view loads its own data the
 // first time it opens and keeps its state when the member switches away and back. /results/quarter redirects here. Figures are the server's. Never advice.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useStuckBand } from "../lib/stuckBand";
 import { useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { resultsDelayedNote, useJobsStatus } from "../lib/jobsStatus";
@@ -121,17 +122,20 @@ function CalendarView({ c, kpi }: { c: CalData; kpi: QResp | undefined }) {
 }
 
 /** The view bar (pack row 4): a bordered bar with "3 views · press one to switch", numbered buttons with a count each, and what the open view shows. It stays
- *  under the site header while the page scrolls (not on a phone). */
+ *  under the site header while the page scrolls (not on a phone): the sticky part is its wrapper (.mg-tabsw), which paints a solid band behind the bar
+ *  once it is stuck (task #625), so the calendar never shows above the bar or at its corners. */
 export function ViewBar({ view, counts, onView }: { view: ResView; counts: Record<ResView, string | null>; onView: (v: ResView) => void }) {
   const cur = RESULTS_VIEWS.find((v) => v.key === view)!;
+  const band = useRef<HTMLDivElement>(null);
+  useStuckBand(band, "mg-stuck");   // task #625: stuck under the site header, a solid band fills the gap above the bar and its rounded corners
   return (
-    <div className="mg-tabs" role="tablist" aria-label="Results views">
+    <div ref={band} className="mg-tabsw"><div className="mg-tabs" role="tablist" aria-label="Results views">
       <span className="mg-tabs-ic" aria-hidden="true"><Icon name="layers" /></span>
       <span className="mg-tabs-k">3 views<small>press one to switch</small></span>
       {RESULTS_VIEWS.map((v, i) => <button key={v.key} type="button" role="tab" id={`mg-tab-${v.key}`} aria-controls={`mg-pane-${v.key}`} aria-selected={view === v.key}
         className={view === v.key ? "on" : undefined} onClick={() => onView(v.key)}><i>{i + 1}</i>{v.title}{counts[v.key] && <span className="n">{counts[v.key]}</span>}</button>)}
       <span className="mg-tabs-d" aria-live="polite"><b>Showing:</b> {cur.desc}</span>
-    </div>
+    </div></div>
   );
 }
 

@@ -35,6 +35,7 @@ import "../styles/task376.css";   // task #376: How to read this table as a drop
 import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   // task #375: the Wishlist tab and the star on each scheme
 import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
+import "../styles/mfaudit624c.css";   // task #624 part 3: the audit's P3 items (after task468.css, whose rules it adjusts)
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
 import { capFirst } from "../lib/dots";
 import { scrollToUnderBars } from "../lib/keepPlace";   // task #624 (MF-16): a new page of the list opens at the table, not the page top

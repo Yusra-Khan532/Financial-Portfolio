@@ -230,9 +230,10 @@ describe("D3 and E1: the shared page bottom inside the page column", () => {
     expect(kids[0].id).toBe("faq");
     expect(kids[0].querySelector("details.pfq-fold")!.hasAttribute("open")).toBe(false);
     expect(kids[0].querySelector("summary")!.textContent).toMatch(/^Questions about this page · \d+$/);
-    expect(kids[1].matches("details.sp-fold.pgb-disc")).toBe(true);
+    expect(kids[1].matches("details.mfs-disc.pgb-disc")).toBe(true);
     expect(kids[1].hasAttribute("open")).toBe(false);
-    expect(kids[1].querySelector("summary")!.textContent).toMatch(/Disclaimer.*What this page is, and is not.*Show ▾/);
+    expect(kids[1].querySelector("summary")!.textContent).toBe("DisclaimerInformation only, not investment advice.Details");   // task #634: once, as on the dashboard
+    expect(kids[1].textContent).toContain("Mutual fund investments are subject to market risks; read all scheme-related documents carefully.");
     expect(kids[2].matches("p.pgb-src")).toBe(true);
     expect(kids[2].textContent).toMatch(/AMFI.*fund house's monthly portfolio file.*Mutual Fund Score.*Information only, not investment advice\.$/);
     expect(document.querySelectorAll("#faq")).toHaveLength(1);
@@ -251,6 +252,6 @@ describe("D3 and E1: the shared page bottom inside the page column", () => {
   });
   it("the disclaimer and the questions keep their text", () => {
     expect(src("components/PortfolioDisclaimer.tsx")).toContain("mf");
-    expect(src("portfolio/shared/PageBottom.tsx")).toContain("<PortfolioDisclaimer kind={kind} />");
+    expect(src("portfolio/shared/PageBottom.tsx")).toContain("<PortfolioDisclaimer kind={kind} fold={fold} />");
   });
 });

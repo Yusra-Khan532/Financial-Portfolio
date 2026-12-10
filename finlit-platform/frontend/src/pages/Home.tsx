@@ -5,6 +5,7 @@ import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { useAuthMaybe } from "../lib/auth";
 import { apiGet, type SearchIndex } from "../lib/api";
+import { notifyPlan } from "../lib/account";
 import { GoLiveMarkup } from "../landing/GoLiveMarkup";
 import { initGoLive } from "../landing/golive";
 import { OpeningAnimation } from "../landing/OpeningAnimation";
@@ -58,6 +59,7 @@ export function Home() {
       return { price: (at("price") as number | null) ?? null, changePct: (at("changePct") as number | null) ?? null, priceDate: (at("priceDate") as string | null) ?? null };
     },
     // task #553: the plan table's prices follow the site's one switch (lib/config SHOW_PRICES), as /plans does; task #542's pricesLive is gone
+    notify: notifyPlan,   // task #631 H11: a member's Notify me registers in place
     signedIn,
   }), [navigate, qc, signedIn]);
   // task #553: the opening animation (once per session) and the Launching soon pop-up (once per visit, after it), on the landing page only
