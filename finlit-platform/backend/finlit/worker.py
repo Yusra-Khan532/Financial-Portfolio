@@ -1267,6 +1267,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_sec.add_argument("--force", action="store_true", help="build even when the NSE files are the ones the live set was built from")
     p_sec.add_argument("--symbols", nargs="*", default=None, help="only these stocks (testing; never replaces the live set unless the checks pass)")
     p_sec.add_argument("--import", dest="import_dir", default=None, metavar="FOLDER", help="do not build: check and swap in a batch output folder built elsewhere (python -m finlit_technicals batch --out ...) and uploaded to the server")
+    p_br = sub.add_parser("refresh-breadth", help="after each sector build: market breadth for Sector Pulse (Phase 2 pack 01): how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, for each session of the past year and by company size (finlit/breadth_job.py); new sessions only")
+    p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
+    p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
+    p_rs.add_argument("--force", action="store_true", help="work the rows out again even when the board's session is already stored")
     p_ap = sub.add_parser("audit-prism", help="why are companies NOT RATED or PROVISIONAL? Buckets by reason (classification label, low confidence, thin history), one database query, no provider calls; stores the summary in mf_meta ('prism-audit:last')")
     p_ap.add_argument("--statement", default="consolidated", choices=("consolidated", "standalone"))
     p_fr = sub.add_parser("fill-mf-returns", help="fill the 1, 3 and 5 year returns of every fund that has none, from the public mirror of AMFI's data (held funds first; each fund's newest NAV is checked against AMFI's)")
@@ -2030,6 +2034,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 return sector_job.exit_code(await sector_job.import_release(store, args.import_dir, force=args.force))
             res = await sector_job.refresh(store, force=args.force, fetch=False if args.no_fetch else None, symbols=[x.upper() for x in args.symbols] if args.symbols else None)
             return sector_job.exit_code(res)
+        if args.cmd == "refresh-breadth":
+            from . import breadth_job
+            from .mf import record_run
+            res = await breadth_job.refresh(store, rebuild=args.rebuild)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return breadth_job.exit_code(res)
+        if args.cmd == "refresh-rotation-sets":
+            from . import rotation_sets_job
+            from .mf import record_run
+            res = await rotation_sets_job.refresh(store, force=args.force)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return rotation_sets_job.exit_code(res)
         if args.cmd == "refresh-technicals":
             from . import prism_technical
             shard = None
