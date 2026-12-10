@@ -1,5 +1,7 @@
 /* Task #629: the MF portfolio's XIRR (mf/pack/MfXirr.tsx), on this page only: a fourth figure in the FUNDS card and a column in Your funds. */
 .mfp .ptk-sub3.ptk-sub4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* the XIRR line can wrap to three lines: each figure keeps its label, value and line together at the top, as with three figures */
+.mfp .ptk-sub3.ptk-sub4 > div { align-content: start; }
 .mfp .mfx-tile .ptk-k { display: inline-flex; align-items: center; gap: 4px; }
 .mfp .mfx-tile small { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
