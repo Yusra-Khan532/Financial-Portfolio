@@ -852,3 +852,31 @@ screens a whole index, through one public route that reads what FinLit already s
   and Moneycontrol.
 - The tool list changed once, on purpose (`test_ask_sectors.TOOLS_SHA256`); the system prompt is unchanged.
 - Tests: `backend/tests/test_holdings_screen_561.py` (fixture: six Nifty 50 companies' last six quarters, read from the live site on 6 Dec 2026).
+
+## The chat panel's UI review (task #628, the team's PDF of 8 Dec 2026, 14 issues)
+
+- **Reading while it writes** (`components/Assistant.tsx`): the conversation follows a new answer only while the reader is within 80 px of its
+  end; scrolled up, it stays where it is and a "New answer" pill takes them down. Switching between the small panel and the full window keeps
+  the reader's place (the end, or the message they were reading). `AnswerText` draws only finished lines while an answer streams, and its
+  Sources line, stance and notes once it is complete.
+- **The box**: a text area that grows to 160 px, 1,000 characters (the server's `AskIn.question` takes 1,000; it was 300 in the panel and 500
+  on the server). Enter asks, Shift+Enter starts a new line; a counter shows from 800 characters. The suggestions sit in the panel's flow
+  above the box, never over the last answer.
+- **One disclaimer**, in the footer: the latest answer's own (company, field or general; a refusal keeps the general one). The small panel
+  shows one line ("Information only, not investment advice." and the answers left) with an ⓘ for the full text, the renewal date and the
+  memory note. Answers no longer repeat it.
+- **Bold**: the lead line's figures; in a point, its label ("**Margins:**") or else its first figure; never a whole sentence, a phrase or a
+  date. The system prompt says the same (`test_ask_sectors.SYSTEM_SHA256` changed on purpose).
+- **Wording and sources** (`ask/shape.plain_words`, every answer, every engine): "the supplied excerpts", "the provided data", "the tool
+  results" become FinLit's sources or data; a repeated "Sources:" line is kept once (the panel also draws it once).
+- **Companies** (`ask/companies.py`): a company whose whole name is one ordinary word (Delta Corp is "delta") counts only when written as a
+  name; the words of finance (delta, gamma, theta, vega, alpha, beta, …) need the company ending ("Delta Corp") or the NSE symbol. Up to three
+  companies named are read first (`api.READ_FIRST`; "Tata Motors vs Maruti vs M&M" left M&M unread), and a section read sends the symbol as
+  a parameter (`symbol=M&M` was split on the "&").
+- **Tables**: left-aligned (the site-wide centring in `finlit-premium.css` wrapped label cells to 3 or 4 lines); under 480 px of answer
+  width each row is a card, one line per column, via a container query.
+- **A refusal** is a sentence, without "Go deeper", followed by the company's key figures from FinLit's data (the listed valuation and
+  returns answers; no written answer used).
+- **Feedback**: Copy shows "Copied ✓"; a thumbs down on a FinLit AI answer asks Wrong data, Outdated, Didn't answer or Formatting, kept in
+  `ai_feedback.reason` (migration 202) and shown in the administrators' list.
+- Tests: `frontend/src/components/AskUi628.test.tsx`, `aiFeedback628.test.tsx`, `backend/tests/test_ask_628.py`, `test_ai_feedback_366.py`.

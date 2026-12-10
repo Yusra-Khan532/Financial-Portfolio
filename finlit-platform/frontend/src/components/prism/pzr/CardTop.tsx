@@ -9,7 +9,6 @@ import { FundamentalSection, TechnicalSection } from "../../../stock/PrismCardVi
 import { partsOf } from "../../../stock/PrismCompare";
 import { STATUS, prismSummary, type PrismLatest } from "../../../stock/PrismCard";
 import { LabelChip, StatusChip, istTime, type ReportActions } from "./Hero";
-import { TopDisclaimer } from "./Shell";
 import "../../../styles/prism-compare.css";
 import "../../../styles/prism-card.css";
 import "../../../styles/prism-report.css";
@@ -57,7 +56,6 @@ export function CardTop({ report, actions, example = false }: { report: PrismRep
         <div className="pzr-ct-chips"><StatusChip status={r.status} />{r.status !== "NOT RATED" && <LabelChip label={r.label} />}
           {actions.onRecalculate && <button type="button" className="btn" onClick={actions.onRecalculate} disabled={actions.recalculating}><Icon name="refresh" />{actions.recalculating ? "Recalculating…" : "Recalculate"}</button>}</div>
       </header>
-      {!example && <TopDisclaimer />}
       <div className="pcx-body" role="group" aria-label={prismSummary(r as unknown as PrismLatest["rating"])}>
         <FundamentalSection r={r as unknown as PrismLatest["rating"]} parts={parts}>
           <div className="dk-words">

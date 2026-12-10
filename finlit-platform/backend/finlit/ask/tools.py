@@ -152,9 +152,10 @@ SECTIONS = {   # name -> (route, what it is)
 
 async def get_company_section(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
-    route = SECTIONS[a["section"]][0].format(s=sym)
-    path, _, q = route.partition("?")
-    params = dict(x.split("=", 1) for x in q.split("&")) if q else None
+    # Task #628: the query is split before the symbol goes in ("symbol=M&M" split on "&" failed for M&M); the symbol is a parameter value, encoded
+    path, _, q = SECTIONS[a["section"]][0].partition("?")
+    path = path.format(s=sym)
+    params = {k: v.format(s=sym) for k, v in (x.split("=", 1) for x in q.split("&"))} if q else None
     data = await gw.json(path, params, subject=f"The {a['section'].replace('_', ' ')} section for {sym}")
     if a["section"] == "prism_history" and isinstance(data, dict) and isinstance(data.get("points"), list):
         data = {**data, "points": data["points"][-60:]}                 # the latest 60 readings are plenty for a chat answer

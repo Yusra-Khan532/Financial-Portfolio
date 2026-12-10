@@ -2,7 +2,7 @@
 // Task #201: FinLit AI answers read as short points with the important figures in bold, the source and the disclaimer apart, and a small chart for a series.
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { AnswerText, seriesOf, stanceOf } from "./AnswerText";
+import { AnswerText, disclaimerOf, seriesOf, stanceOf } from "./AnswerText";
 
 afterEach(cleanup);
 const ANSWER = ["RELIANCE's revenue, last 5 years: FY22 ₹7.22 L Cr, FY23 ₹8.93 L Cr, FY24 ₹9.14 L Cr, FY25 ₹9.80 L Cr, FY26 ₹10.76 L Cr.",
@@ -10,16 +10,18 @@ const ANSWER = ["RELIANCE's revenue, last 5 years: FY22 ₹7.22 L Cr, FY23 ₹8.
   "Describes the company's financial health from its filings and prices; not a recommendation.", "Information only, not investment advice."].join("\n");
 
 describe("AnswerText (task #201)", () => {
-  it("each line is a point; the source and the disclaimer sit apart under them", () => {
+  it("each line is a point; the source sits apart under them, and the disclaimer goes to the panel's footer (task #628: shown once)", () => {
     const { container } = render(<AnswerText text={ANSWER} />);
     expect([...container.querySelectorAll(".aif-a-pts > li")]).toHaveLength(2);
     expect(container.querySelector(".aif-a-src")!.textContent).toMatch(/^Source: FinLit/);
-    expect([...container.querySelectorAll(".aif-a-disc")].map((p) => p.textContent)).toEqual(["Describes the company's financial health from its filings and prices; not a recommendation.", "Information only, not investment advice."]);
+    expect(container.querySelectorAll(".aif-a-disc")).toHaveLength(0);
+    expect(container.textContent).not.toMatch(/not investment advice|not a recommendation/);
+    expect(disclaimerOf(ANSWER)).toBe("Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.");
   });
-  it("figures with a unit are bold: money, percentages, multiples; plain years stay plain", () => {
+  it("task #628: a point's headline figure is bold (its first), the rest of its figures and plain years stay plain", () => {
     const { container } = render(<AnswerText text={ANSWER} />);
     const bold = [...container.querySelectorAll("b.aif-a-n")].map((b) => b.textContent);
-    expect(bold).toEqual(expect.arrayContaining(["₹7.22 L Cr", "₹10.76 L Cr", "10.5%", "17.2%", "24.3×"]));
+    expect(bold).toEqual(["₹7.22 L Cr", "10.5%"]);
     expect(bold).not.toContain("5");
   });
   it("a line listing three or more periods in one unit gets a small bar chart with every value", () => {
@@ -78,6 +80,7 @@ describe("task #270: the two-line stance at the end of an answer", () => {
     expect(stanceOf(["**Stance: Positive.**"])).toEqual({ at: 0, word: "Positive", why: "", sum: null });
     const { container: c } = render(<AnswerText text={"Reliance's P/E is 24.1x (15 Nov 2026).\nSources: FinLit"} />);
     expect(c.querySelector(".aif-a-st")).toBeNull();
-    expect(c.querySelectorAll(".aif-a-pts li")).toHaveLength(1);
+    expect(c.querySelectorAll(".aif-a-pts li")).toHaveLength(0);                // task #628: one line alone reads as a sentence, not a one-item list
+    expect(c.querySelector(".aif-a-one")!.textContent).toBe("Reliance's P/E is 24.1x (15 Nov 2026).");
   });
 });

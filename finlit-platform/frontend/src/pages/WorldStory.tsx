@@ -3,6 +3,7 @@
 // always. Kept out of search until the desk opens (backend finlit/seo.py PRIVATE), and no NewsArticle markup: the story is grouped by FinLit from
 // many outlets' headlines. Part 10 passes its "How this reaches India" card to ReadingPane's `impact` slot here and in the desk's pane.
 import { Link, useParams } from "react-router";
+import { ImpactCard } from "../components/world/ImpactCard";
 import { ReadingPane } from "../components/world/ReadingPane";
 import { useDocTitle } from "../lib/title";
 import { useWorldStatus } from "../lib/world";
@@ -29,7 +30,7 @@ export function WorldStoryPage() {
             <Link className="btn" to="/world/sources">See the Global Desk sources</Link></section>)
         : !ok || q.error?.status === 404 ? (
           <section className="card wdk-closed"><h1 className="ui-title">No such story</h1><p>It may have been merged into another story. <Link to="/world">Open the Global Desk</Link></p></section>)
-        : <section className="card wdk-pagecard"><ReadingPane id={id} page headingId="wdk-story-h" /></section>}
+        : <section className="card wdk-pagecard"><ReadingPane id={id} page headingId="wdk-story-h" impact={<ImpactCard storyId={id} heading={3} />} /></section>}
     </div>
   );
 }

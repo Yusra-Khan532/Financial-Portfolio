@@ -2,7 +2,7 @@
 // Global Desk Part 6 (docs/WORLD.md D69-D72, task #591): the desk (/world) and the story page (/world/story/:id). The table ranked for India with
 // its five columns, the "Updated HH:MM IST" line and the held-back counter, the breaking strip, the region tabs with counts, the filter chips kept in
 // the address, the reading pane (summary first, then the lead headline and "Read at", the official release, the outlets and the timeline), the keys,
-// the phone sheet, the watchlist chip that needs a sign-in, the "not open yet" card for members, the story page, and the empty Part 10 slot.
+// the phone sheet, the watchlist chip that needs a sign-in, the "not open yet" card for members, the story page, and Part 10's card in the pane.
 // The stories here are made up.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -56,6 +56,10 @@ const WIRE = { items: [
     publishedAt: "2032-03-10T04:00:00Z", dateOnly: true, when: "10 Mar", storyId: null, summary: null, facts: "", entities: [] }],
   count: 2, filters: {}, sources: {}, note: "", asOf: "" };
 
+// Part 10's card in the pane's slot (components/world/ImpactCard.tsx): a story with no India link, as the route answers it
+const IMPACT = { storyId: 1, title: "How this reaches India", state: "none", drivers: [], signedIn: false, companiesNote: "", caveats: [],
+  noLink: { title: "No India link found", why: "None of the driver rules matched this story's words or names." },
+  disclaimer: "Information only, not investment advice.", asOf: { taggedAt: "2032-03-10T05:00:00Z", rules: "1", library: "1" } };
 const data = vi.hoisted(() => ({ closed: false, adminOnly: false, user: null as null | { id: number }, calls: [] as string[] }));
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()), useAuthMaybe: () => (data.user ? { user: data.user } : null) }));
 vi.mock("../lib/api", async (orig) => {
@@ -66,6 +70,7 @@ vi.mock("../lib/api", async (orig) => {
     if (data.closed) throw new real.ApiError(403, { status: "desk_closed", detail: "closed" } as never);
     if (url.startsWith("/api/world/wire")) return WIRE;
     if (url.startsWith("/api/world/counts")) return COUNTS;
+    if (url === "/api/world/stories/1/impact") return IMPACT;
     if (url === "/api/world/stories/1") return { stories: [ONE], totals: TOTALS, note: "", asOf: "" };
     if (url.startsWith("/api/world/stories?")) {
       const q = new URLSearchParams(url.split("?")[1]);
@@ -271,7 +276,7 @@ describe("the Global Desk (Part 6)", () => {
 });
 
 describe("the story page (Part 6)", () => {
-  it("shows the story with a level-one heading, no story-page link, no NewsArticle markup and nothing in the Part 10 slot yet", async () => {
+  it("shows the story with a level-one heading, no story-page link, no NewsArticle markup and Part 10's card between the release and the coverage", async () => {
     show("/world/story/1");
     const h = await screen.findByRole("heading", { level: 1, name: "RBI keeps the repo rate at 6.5%" });
     const art = h.closest("article")!;
@@ -281,8 +286,12 @@ describe("the story page (Part 6)", () => {
     expect(screen.getByRole("link", { name: "← Back to the Global Desk" }).getAttribute("href")).toBe("/world");
     expect(await within(art).findByRole("region", { name: "Official release" })).toBeTruthy();
     const off = art.querySelector(".wdk-off")!, cov = art.querySelector(".wdk-cov")!;
-    expect(off.nextElementSibling).toBe(cov);                         // the Part 10 slot between them renders nothing
-    expect(art.textContent).not.toMatch(/How this reaches India/);
+    const card = await within(art).findByRole("region", { name: "How this reaches India" });   // Part 10's card fills the slot between them
+    expect(off.nextElementSibling).toBe(card);
+    expect(card.nextElementSibling).toBe(cov);
+    expect(within(card).getByRole("heading", { level: 3, name: "How this reaches India" })).toBeTruthy();
+    expect(card.textContent).toMatch(/No India link found\. None of the driver rules matched/);
+    expect(data.calls).toContain("/api/world/stories/1/impact");
     expect(document.querySelector('script[type="application/ld+json"]')).toBeNull();
     expect(document.body.innerHTML).not.toMatch(/NewsArticle/);
   });

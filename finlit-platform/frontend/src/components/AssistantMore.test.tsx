@@ -258,7 +258,7 @@ describe("written answers from FinLit AI (task #211)", () => {
     ai.events = [{ type: "meta", limit: 50, used: 13, left: 37, resets: "2026-12-01", cached: false }, { type: "status", text: "Reading the ratios (RELIANCE)" },
       { type: "text", text: "Reliance's debt to equity was " }, { type: "text", text: "0.41 in FY2026." }, { type: "done", disclaimer: "Information only, not investment advice.", sources: ["get_ratios"] }];
     open();
-    expect(screen.getByText(/FinLit AI: 38 of 50 written answers left this month/)).toBeTruthy();
+    expect(screen.getByText("38 of 50 answers left").getAttribute("title")).toMatch(/FinLit AI: 38 of 50 written answers left this month/);   // task #628: one footer line in the small panel
     await typeAndSend("Your question for FinLit AI", "Will the dividend rise much higher next year, do you think?");
     expect(ai.sent[0][0]).toBe("Will the dividend rise much higher next year, do you think?");
     expect(ai.sent[0][2]).toBe("RELIANCE");
@@ -313,7 +313,7 @@ describe("written answers from FinLit AI (task #211)", () => {
   it("with the month's questions used, the box goes back to the listed questions and says when they renew", async () => {
     ai.user = { id: "u1" }; ai.quota = { enabled: true, signedIn: true, limit: 50, used: 50, left: 0, resets: "2026-12-01" };
     open();
-    expect(screen.getByText(/0 of 50 written answers left this month; they renew on 1 Dec/)).toBeTruthy();
+    expect(screen.getByText(/0 of 50 answers left; they renew on 1 Dec/)).toBeTruthy();
     await typeAndSend("Search the listed questions", "xyzzy plugh");
     expect(ai.sent).toEqual([]);
     expect(screen.getByText(/none matches “xyzzy plugh”/)).toBeTruthy();

@@ -4,7 +4,7 @@
 // headline with its source, time and "Read at publisher", the names, driver and sectors, an official release's details, then every outlet's report
 // (its own headline as a link, its name and time; never an article's text, never a publisher's picture) and the story's timeline.
 // No NewsArticle markup: a story is grouped by FinLit from many outlets, so it carries no author's article data.
-// Part 10 (impact cards) wires "How this reaches India" into the one marked place below through the `impact` prop. Styles: styles/world-desk.css (wdk-).
+// Part 10 (impact cards, task #592): the pages pass "How this reaches India" (components/world/ImpactCard.tsx) into the one marked place below through the `impact` prop. Styles: styles/world-desk.css (wdk-).
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { afterDot } from "../../lib/dots";
@@ -45,7 +45,7 @@ export interface ReadingPaneProps {
   preview?: DeskStory;
   /** The pane's own close button (the phone sheet and the desk's pane); the story page has none. */
   onClose?: () => void;
-  /** Part 10 (impact cards, components/world/ImpactCard.tsx): the "How this reaches India" card for this story. Nothing until Part 10 passes it. */
+  /** Part 10 (impact cards, components/world/ImpactCard.tsx): the "How this reaches India" card for this story, passed in by the desk and the story page. */
   impact?: ReactNode;
   /** The story page: a level-one heading and no "Open the story page" link. */
   page?: boolean;
@@ -110,7 +110,7 @@ export function ReadingPane({ id, preview, onClose, impact, page = false, headin
         </section>
       )}
 
-      {/* Part 10: How this reaches India (components/world/ImpactCard.tsx is passed in as `impact`; nothing renders until then) */}
+      {/* Part 10: How this reaches India (components/world/ImpactCard.tsx, passed in as `impact` by pages/WorldDesk.tsx and pages/WorldStory.tsx) */}
       {impact}
 
       <section className="wdk-cov" aria-labelledby={`${headingId}-cov`}>

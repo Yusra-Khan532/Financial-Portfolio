@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { ImpactCard } from "../components/world/ImpactCard";
 import { ImportanceMark, ReadingPane } from "../components/world/ReadingPane";
 import { useMedia } from "../components/header/shared";
 import { useAuthMaybe } from "../lib/auth";
@@ -290,11 +291,11 @@ export function WorldDeskPage() {
             </section>
             {sheet ? (
               <div className="wdk-sheet" role="dialog" aria-modal="true" aria-labelledby="wdk-pane-h">
-                <ReadingPane id={storyId!} preview={preview} onClose={() => openStory(null)} />
+                <ReadingPane id={storyId!} preview={preview} onClose={() => openStory(null)} impact={<ImpactCard storyId={storyId!} heading={3} />} />
               </div>
             ) : !phone && (
               <aside className="card wdk-pane" aria-label="Reading pane">
-                {storyId ? <ReadingPane id={storyId} preview={preview} onClose={() => openStory(null)} />
+                {storyId ? <ReadingPane id={storyId} preview={preview} onClose={() => openStory(null)} impact={<ImpactCard storyId={storyId} heading={3} />} />
                   : <p className="wdk-hint">Choose a story to read it here: FinLit's one-line summary, every outlet's report with its link, and the story's timeline.</p>}
               </aside>
             )}

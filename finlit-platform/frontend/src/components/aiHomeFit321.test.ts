@@ -9,7 +9,7 @@ const tsx = readFileSync(join(__dirname, "Assistant.tsx"), "utf8");
 
 describe("FinLit AI start screen fits the window (task #321)", () => {
   it("the full window's start screen marks its body", () => {
-    expect(tsx).toContain('<div className={"ai-body" + (view === "home" && big ? " aif-homebody" : "")}>');
+    expect(tsx).toContain('className={"ai-body" + (view === "home" && big ? " aif-homebody" : "")}>');   // task #628: the body also keeps the reader's place (ref, onScroll)
   });
   it("sits in the middle with auto margins (a short window still starts at the top and scrolls)", () => {
     expect(css).toContain(".aif.full .ai-body.aif-homebody > :first-child { margin-top: auto; }");

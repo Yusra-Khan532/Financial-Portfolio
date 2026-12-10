@@ -19,7 +19,9 @@ export function KpiStrip({ items, active, filtersOpen, onFilters }: { items: Kpi
     <div className="fgx-kpis" aria-label="Summary">
       {items.map((k) => <div key={k.label} className="fgx-kpi" title={k.why}><span className="fgx-ki"><Icon name={k.icon} /></span><span className="fgx-kv"><b>{k.value}</b><small>{k.label}</small></span></div>)}
       <button type="button" className="fgx-kpi" aria-expanded={filtersOpen} onClick={onFilters} aria-label={`Active filters: ${active}. ${filtersOpen ? "Hide" : "Show"} the filters`}>
-        <span className="fgx-ki"><Funnel /></span><span className="fgx-kv"><b>{nf(active, 0)}</b><small>Active filters</small></span><span style={{ transform: filtersOpen ? "rotate(180deg)" : undefined, display: "inline-flex" }}><Chev /></span></button>
+        <span className="fgx-ki"><Funnel /></span><span className="fgx-kv"><b>{nf(active, 0)}</b><small>Active filters</small></span>
+        {/* task #624 MF-25: the chevron says what it does ("Show filters" / "Hide filters") */}
+        <span className="fgx-kshow" aria-hidden="true">{filtersOpen ? "Hide" : "Show"} filters<span style={{ transform: filtersOpen ? "rotate(180deg)" : undefined, display: "inline-flex" }}><Chev /></span></span></button>
     </div>);
 }
 
@@ -58,7 +60,9 @@ export function Toolbar({ q, setQ, searchLabel, buttons, sort }: { q: string; se
 }
 
 
-/** The Sort button and its menu (task #64, B-5 / V-8): one control in the toolbar's style instead of a wide native select. */
+/** The Sort button and its menu (task #64, B-5 / V-8): one control in the toolbar's style instead of a wide native select. Task #624 MF-31: "Sort" and
+ *  its colon are one piece, so the button's gap no longer reads "Sort : …". The srt- classes are its own (styles/sortmenu.css), for pages that do not
+ *  load the screener sheet (fgx.css), such as the Mutual funds list. */
 export function SortMenu({ value, options, onPick }: { value: string; options: { v: string; label: string }[]; onPick: (v: string) => void }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -71,9 +75,9 @@ export function SortMenu({ value, options, onPick }: { value: string; options: {
   }, [open]);
   const cur = options.find((o) => o.v === value)?.label ?? "the column picked in the table";
   return (
-    <div className="fgx-sortm" ref={box}>
-      <button type="button" className="fgx-pb" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} aria-label={`Sort: ${cur}`}>Sort<span className="fgx-sortv">: {cur}</span> <span aria-hidden="true">▾</span></button>
-      {open && <div className="fgx-sortl" role="menu" aria-label="Sort by">{options.map((o) => (
+    <div className="fgx-sortm srt-m" ref={box}>
+      <button type="button" className="fgx-pb srt-pb" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} aria-label={`Sort: ${cur}`}><span>Sort<span className="fgx-sortv srt-v">: {cur}</span></span><span aria-hidden="true">▾</span></button>
+      {open && <div className="fgx-sortl srt-l" role="menu" aria-label="Sort by">{options.map((o) => (
         <button key={o.v} type="button" role="menuitemradio" aria-checked={o.v === value} onClick={() => { onPick(o.v); setOpen(false); }}>{o.v === value && <i aria-hidden="true">&#10003;</i>}{o.label}</button>))}</div>}
     </div>);
 }

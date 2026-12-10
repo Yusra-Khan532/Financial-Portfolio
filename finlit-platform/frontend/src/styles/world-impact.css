@@ -1,0 +1,63 @@
+/* Global Desk Part 10 (task #592, docs/WORLD.md D75): the story impact card "How this reaches India" (components/world/ImpactCard.tsx). Sizes only
+   from var(--fs-*), corners only from the shared radius tokens; the effect colours match the driver library's (styles/world-drivers.css). */
+.wim { display: grid; gap: 10px; min-width: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.wim-h { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 700; }
+.wim p { margin: 0; overflow-wrap: anywhere; }
+.wim-skel { height: 120px; }
+.wim-err { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wim-none { font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wim-none b { color: var(--text); }
+.wim-list, .wim-rules, .wim-cav, .wim-because ul, .wim-co-list { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.wim-list { display: grid; gap: 14px; }
+.wim-d { display: grid; gap: 8px; min-width: 0; padding-top: 10px; border-top: 1px solid var(--border); }
+.wim-d:first-child { padding-top: 0; border-top: 0; }
+.wim-d-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.wim-d-name { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 700; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.wim-d-name:hover, .wim-d-name:focus-visible { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.wim-d-fam { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wim-pill { padding: 1px 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; }
+.wim-pill-strong { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.wim-pill-clear { color: var(--text); }
+.wim-pill-some { color: var(--muted); }
+.wim-because { display: grid; gap: 4px; padding: 8px 10px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 6%, var(--s1)); }
+.wim-because-h { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.wim-because ul { display: grid; gap: 4px; }
+.wim-because li { font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.wim-because-k { color: var(--muted); }
+.wim-chip { display: inline-block; margin: 1px 4px 1px 0; padding: 0 6px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); background: var(--s1);
+  font-size: var(--fs-12); line-height: var(--lh-12); }
+.wim-chip-code { font-family: var(--mono, ui-monospace, monospace); }
+.wim-d-move { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wim-ch { display: grid; gap: 6px; min-width: 0; }
+.wim-ch-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--fs-14); line-height: var(--lh-14); }
+.wim-ch-h span { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wim-ch-line { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wim-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.wim-r { display: grid; gap: 5px; align-content: start; min-width: 0; padding: 10px; border: 1px solid var(--border); border-left-width: 3px; border-radius: var(--r-ctl); }
+.wim-r-tailwind { border-left-color: var(--gain); }
+.wim-r-headwind { border-left-color: var(--loss); }
+.wim-r-mixed { border-left-color: var(--warn); }
+.wim-r-head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.wim-eff { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 6px; border-radius: var(--ui-r-pill); border: 1px solid;
+  font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; }
+.wim-eff i { font-style: normal; }
+.wim-eff-tailwind { color: var(--gain); border-color: color-mix(in srgb, var(--gain) 50%, transparent); }
+.wim-eff-headwind { color: var(--loss); border-color: color-mix(in srgb, var(--loss) 50%, transparent); }
+.wim-eff-mixed { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.wim-r-name { display: grid; gap: 1px; min-width: 0; }
+.wim-r-name b { font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wim-r-name span { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; }
+.wim-r-line { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; }
+.wim-r-why { font-size: var(--fs-12); line-height: var(--lh-12); }
+.wim-r-why span { font-weight: 600; color: var(--muted); margin-right: 2px; }
+.wim-r-cav { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); font-style: italic; }
+.wim-r-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wim-r-meta a, .wim-co-list a, .wim-note a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.wim-link { justify-self: start; padding: 2px 0; border: 0; background: none; color: var(--gold); font: inherit; font-size: var(--fs-12); line-height: var(--lh-12);
+  font-weight: 600; cursor: pointer; }
+.wim-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--r-ctl); }
+.wim-co { display: grid; gap: 4px; }
+.wim-co-list { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--fs-12); line-height: var(--lh-12); }
+.wim-note { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wim-cav { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
+.wim-cav li, .wim-asof { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; }
