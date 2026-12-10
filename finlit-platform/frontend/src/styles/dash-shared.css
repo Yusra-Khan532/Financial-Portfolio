@@ -25,7 +25,7 @@
 .dk-tile.is-btn:focus-visible { outline: 2px solid #F4EFE3; outline-offset: 2px; }
 .dk-t-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
 .dk-t-w { font: 600 var(--fs-12)/1.2 var(--mono, ui-monospace, monospace); color: var(--muted); padding-top: 1px; letter-spacing: .02em; }
-.dk-t-ic { width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--r-ctl); color: var(--pillar, var(--pc)); background: color-mix(in srgb, var(--pillar, var(--pc)) 18%, transparent); } .dk-t-ic svg { width: 14px; height: 14px; }
+.dk-t-ic { width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--r-ctl); color: var(--pillar, var(--pc)); background: color-mix(in srgb, var(--pillar, var(--pc)) 18%, transparent); } .dk-t-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .dk-t-name { font-size: var(--fs-13); font-weight: 600; line-height: 1.25; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-t-note { font-size: var(--fs-12); color: var(--muted); line-height: 1.35; margin-top: 2px; }
 

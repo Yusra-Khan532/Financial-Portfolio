@@ -24,7 +24,7 @@
   .mi .mi391-k em, .mi .mi391-x { display: none; }
   .mi .mi391-v { grid-column: 2; font-size: var(--fs-18); justify-self: end; text-align: right; }
   .mi .mi391-c .px-crown { width: 20px; height: 20px; top: -9px; left: 10px; }
-  .mi .mi391-c .px-crown svg { width: 12px; height: 12px; }
+  .mi .mi391-c .px-crown svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 }
 
 /* ---- Since your last visit (Top 6) and Data as of (Top 7) */

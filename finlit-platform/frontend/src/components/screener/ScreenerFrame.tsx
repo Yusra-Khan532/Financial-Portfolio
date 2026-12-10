@@ -79,8 +79,7 @@ type Props = {
   /** Task #258 (SPEC §4) / #504 (file 45, S6): the industry for the company cell's second line ("Name · Industry"), with NSE's macro sector › sector ›
    *  industry for the hover text and screen readers. */ coLine?: (r: Screener["pg"]["view"][number]) => { industry: string; path?: string | null };
 };
-/** Task #504 (file 45, S3): the action icons (24 x 24, stroke 1.8); the bookmark fills when saved (CSS). */
-const ActIcon = ({ d }: { d: string[] }) => <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d.map((x) => <path key={x} d={x} />)}</svg>;
+/** Task #504 (file 45, S3): the action icons; task #626: from the shared set (lib/icons), 16 px. The bookmark fills when saved (CSS). */
 const narrow = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width: 1000px)").matches;
 export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, screens, filters, lead, beforeTable, errorTitle, groupHead, columnHeads, cells, colSpan, plain, how, tier, sortChoices, dateLine, howTitle = "How scores work", columnsMenu, leadTag, headerFilters: hfProp = false, topFilters, coLine }: Props) {
   const headerFilters = hfProp || !!topFilters;   // the header-row layout (#257, #258)
@@ -210,9 +209,9 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
                       <td className="ss-mc">{r.market_cap != null ? <><span className="ss-mcv">₹{cr(r.market_cap)} Cr</span>{r.cap && <small className="sx-cap">{r.cap} cap</small>}</> : <Dash why="market value not available" />}</td>
                       {cells(r)}
                       <td className="ss-act fl-gs"><div className="sxp-act">{/* task #504 (S3): an ordinary cell; three icon buttons, their names in aria-label and title */}
-                        <button type="button" className="btn" onClick={() => setChart(r)} aria-label={`Open ${r.symbol} chart`} title="Chart"><ActIcon d={["M3 3v18h18", "M7 15l4-4 3 3 5-6"]} /></button>
-                        <Link className="btn" to={`/stocks/${r.symbol}`} aria-label={`Open ${r.symbol} report`} title="Report"><ActIcon d={["M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z", "M14 3v5h5", "M9 13h6M9 17h4"]} /></Link>
-                        <button type="button" className={"btn" + (watch.has(r.symbol) ? " on" : "")} aria-pressed={watch.has(r.symbol)} aria-label={`${watch.has(r.symbol) ? "Remove" : "Add"} ${r.symbol} ${watch.has(r.symbol) ? "from" : "to"} watchlist`} title={watch.has(r.symbol) ? "In your watchlist" : "Add to watchlist"} onClick={() => s.addWatch(r.symbol)}><ActIcon d={["M6 3h12v18l-6-4.5L6 21z"]} /></button></div></td>
+                        <button type="button" className="btn" onClick={() => setChart(r)} aria-label={`Open ${r.symbol} chart`} title="Chart"><Icon name="line" size={16} /></button>
+                        <Link className="btn" to={`/stocks/${r.symbol}`} aria-label={`Open ${r.symbol} report`} title="Report"><Icon name="notes" size={16} /></Link>
+                        <button type="button" className={"btn" + (watch.has(r.symbol) ? " on" : "")} aria-pressed={watch.has(r.symbol)} aria-label={`${watch.has(r.symbol) ? "Remove" : "Add"} ${r.symbol} ${watch.has(r.symbol) ? "from" : "to"} watchlist`} title={watch.has(r.symbol) ? "In your watchlist" : "Add to watchlist"} onClick={() => s.addWatch(r.symbol)}><Icon name="bookmark" size={16} /></button></div></td>
                     </tr>);
                   })}
                     {!rows.length && <tr><td colSpan={colSpan} className="empty"><div className="fgx-empty">No companies match all of these filters.{" "}{chips.length || qTrim ? <>Try removing one:{" "}

@@ -21,7 +21,7 @@ describe("task #597: no arrows beside the six marked header menus on the landing
   });
   it("the header still draws every menu's arrow (the button keeps aria-haspopup and its chevron)", () => {
     const hdr = readFileSync(join(__dirname, "..", "components", "header", "SiteHeader.tsx"), "utf8");
-    expect(hdr).toContain('{m.label}<HIcon name="chevron" size={12} sw={2.4} className="flh-chev" />');
+    expect(hdr).toContain('{m.label}<HIcon name="chevron" size={16} className="flh-chev" />');   // task #626: the set's chevronDown at 16 px
     expect(hdr).toContain('aria-haspopup="true"');
   });
 });

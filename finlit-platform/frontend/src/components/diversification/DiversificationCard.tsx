@@ -5,6 +5,7 @@ import { EachStock, GroupsBlock, Heatmap, HorizonToggle, RecentBlock, RiskBlock,
 import * as W from "./wording";
 import "./diversification.css";
 import { capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 
 export type DiversificationProps = {
   /** Share names only. The card never asks for or sends amounts, quantities, prices or dates. */
@@ -23,7 +24,7 @@ const Skeleton = () => <div className="dv-skel" role="status" aria-label="Workin
 function CurrentList({ names, count }: { names: string[]; count: number }) {
   return (
     <div className="dv-cur" aria-label="The list being analysed">
-      <span className="dv-cur-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></svg></span>
+      <span className="dv-cur-i" aria-hidden="true"><Icon name="list" size={20} /></span>
       <span className="dv-cur-t"><b>Current list</b><span title={names.join(", ")}>{names.length ? names.join(" + ") : "No names yet"}</span></span>
       <em className="dv-cur-n">{W.plural(count, "stock")}</em>
     </div>
@@ -114,7 +115,7 @@ export function DiversificationCard({ symbols, listLabel, candidates = [], whatI
       <header className="dv-head"><div><p className="dv-eyebrow">Diversification</p><h2 id="dv-title">How spread out these stocks are</h2></div><p className="dv-side">{W.SIDE_NOTE}</p></header>
       <div className="dv-listrow">
         <CurrentList names={live.map((x) => nameOf.get(x) || x)} count={live.length} />
-        {whatIf && <button type="button" className={"dv-try" + (wiOpen || removed.size > 0 || added.length > 0 ? " on" : "")} aria-expanded={wiOpen || removed.size > 0 || added.length > 0} aria-controls="dv-whatif" onClick={() => setWiOpen((o) => !o)}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg><span>Try a different list</span><svg className="dv-car" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>}
+        {whatIf && <button type="button" className={"dv-try" + (wiOpen || removed.size > 0 || added.length > 0 ? " on" : "")} aria-expanded={wiOpen || removed.size > 0 || added.length > 0} aria-controls="dv-whatif" onClick={() => setWiOpen((o) => !o)}><Icon name="shuffle" size={20} /><span>Try a different list</span><Icon name="chevronDown" size={16} className="dv-car" /></button>}
       </div>
       {whatIf && (wiOpen || removed.size > 0 || added.length > 0) && <div id="dv-whatif" className="dv-whatif"><WhatIf base={base} removed={removed} added={added} candidates={candidates} onToggle={toggle} onAdd={(s) => { if (!live.includes(s) && !added.includes(s)) { if (removed.has(s)) toggle(s); else setAdded([...added, s]); } }} onReset={reset} /></div>}
       <div className={"dv-body" + (weekly.isFetching && !weekly.isPending ? " busy" : "")} aria-busy={weekly.isFetching}>{body}</div>

@@ -155,7 +155,7 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-kv dd small{font-weight:400;color:var(--muted);font-size:var(--fs-12);display:block}
 .sx-mini{display:flex;flex-wrap:wrap;gap:4px}
 .sx-fol{display:inline-flex;align-items:center;gap:5px;font:600 var(--fs-12)/16px var(--sans);color:var(--text);background:var(--s1);border:1px solid var(--border-strong);border-radius:var(--ui-r-pill);padding:5px 10px;cursor:pointer;white-space:nowrap;min-height:30px}
-.sx-fol svg{width:14px;height:14px}
+.sx-fol svg{width:16px;height:16px;--flic-w:1.5px}
 .sx-fol[aria-pressed=true]{background:var(--ui-on-bg);border-color:var(--ui-on-bg);color:var(--ui-on-fg)}
 
 /* names grouped */

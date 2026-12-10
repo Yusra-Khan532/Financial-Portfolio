@@ -14,8 +14,9 @@ import { Dd, Ico, OptList } from "../../discovery/Toolbar";
 import { ChartZoom } from "../ChartZoom";
 import "../../styles/ipo-gmp.css";
 import { afterDot, capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 
-const CAL = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>;
+const CAL = <Icon name="calendar" size={16} />;
 export type GView = "range" | "dots" | "table";
 export type GState = GFilters & { view: GView; zoom: "most" | "all"; shown: number; hl: GRangeKey | "" };
 export const GSTATE0: GState = { ...GF0, view: "range", zoom: "most", shown: 50, hl: "" };

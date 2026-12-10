@@ -10,7 +10,7 @@ const page = readFileSync(resolve(__dirname, "../../pages/MfPortfolio.tsx"), "ut
 
 describe("MF portfolio live fixes (M1)", () => {
   it("the plan tag names the page's plan with a lock, and only for a reader whose plan does not include it (task #542 item 16), never a fixed word", () => {
-    expect(page).toContain('{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}');   // task #275: the badge sits in the compact top's title row
+    expect(page).toContain('{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" inline />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}');   // task #626: the lock sits on the tag's text line   // task #275: the badge sits in the compact top's title row
     expect(page).not.toMatch(/mfp-plan"><span>Silver</);
     expect([TIER.silver.n, TIER.gold.n, TIER.platinum.n].map((w) => w.toLowerCase())).toEqual(["gold", "gold", "platinum"]);   // task #410: an old Silver gate reads Gold
   });

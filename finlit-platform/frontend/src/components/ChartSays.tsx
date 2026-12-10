@@ -12,7 +12,7 @@ export function ChartSays({ topic, children, open = false, id }: { topic: ChartS
       <summary aria-labelledby={hid}>
         <span className="csay-ic" aria-hidden="true"><Icon name="bars" /></span>
         <span className="csay-t"><b id={hid}>{CHART_SAYS_HEADING}</b><small>{chartSaysSubtitle(topic)}</small></span>
-        <svg className="csay-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <Icon name="chevronDown" size={16} className="csay-chev" />
       </summary>
       <div className="csay-body">{children}</div>
     </details>
