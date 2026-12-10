@@ -4,6 +4,7 @@
 // - SectionFilter: the section bar as a filter (All sections, or one section alone; a Section dropdown on a phone), with "N cards hidden · Show".
 // - SectionHead: a section's heading without a number ("Step n:" is gone: they are sections, not steps).
 import type { ReactNode } from "react";
+import { Icon } from "../../lib/icons";
 import { useQuotesFor } from "../../lib/api";
 import { quoteMap } from "../../lib/globalSearch";
 import { useIndices } from "../../lib/indices";
@@ -26,7 +27,8 @@ const streakWord = (s: Streak | null | undefined) => (!s || s.side === "flat" ||
 const jump = (id: string) => (e: React.MouseEvent) => { const el = document.getElementById(id); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); el.querySelector<HTMLElement>("h2")?.focus?.(); };
 
 function Tile({ to, k, v, small }: { to: string; k: string; v: ReactNode; small: ReactNode }) {
-  return <a className="dx-td" href={`#${to}`} onClick={jump(to)}><span>{k}</span><b>{v}</b><small>{small}</small></a>;
+  // task #603: a sideways arrow (not an underline) says the figure opens its card; it slides on hover and keyboard focus
+  return <a className="dx-td" href={`#${to}`} onClick={jump(to)}><span>{k}</span><b>{v}</b><small>{small}</small><Icon name="arrow" className="dx-td-go" /></a>;
 }
 
 export function TodayStrip({ symbols, held, rows, prism, loading = false }: { symbols: string[]; held: string[]; rows: Row[]; /** the plan shows FinLit Prism */ prism: boolean;
