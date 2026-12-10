@@ -335,7 +335,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if store is None and os.environ.get("JOBS_WATCH", "1") == "1":   # the supervisor cannot report its own death: the web process watches its heartbeat (docs/JOBS.md)
             from .jobs.alerts import watch_supervisor
             jobs_watch = asyncio.create_task(watch_supervisor(app))
+        loop_watch = None
+        if store is None and os.environ.get("LOOP_WATCH", "1") == "1":   # task #631 PF1: log what holds the event loop for 2 s or more
+            from .looplag import LoopWatch
+            loop_watch = LoopWatch().start()
         yield
+        if loop_watch:
+            loop_watch.stop()
         lists.cancel()
         if jobs_watch:
             jobs_watch.cancel()
@@ -502,6 +508,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
+    app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
     app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)

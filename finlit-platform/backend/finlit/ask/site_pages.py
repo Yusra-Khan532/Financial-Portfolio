@@ -135,6 +135,12 @@ PAGES: Tuple[Page, ...] = (
           R("/api/world/calendar", rows=30), R("/api/world/drivers/{id}", needs="id")),
          r"\b(world news|global news|geopolit\w*|war|tariffs?|fed|federal reserve|opec|china|us economy|economic calendar|global events?|drivers?)\b",
          (r"^/world/(?:sources|drivers|gauges|calendar)(?:/(?P<id>[A-Za-z0-9_-]+))?/?$",), "the driver's code"),
+    Page("world_desk", "Global Desk", "/world/story/{id}",
+         "the Global Desk's feed: the world stories of the last hours with their outlets, official releases, drivers, importance and FinLit's "
+         "summary where one was made; with id, one story: its reports, its timeline and how it reaches India (the matched drivers, the channels "
+         "and the NSE sectors)", (R("/api/world/stories", hours="24", limit="30", rows=30), R("/api/world/stories/{id}", needs="id", rows=30),
+                                 R("/api/world/stories/{id}/impact", needs="id")),
+         "", (r"^/world/?$", r"^/world/story/(?P<id>[0-9]+)/?$"), "the story's number"),
     Page("news_journal", "News journal", "/news/journal/{id}",
          "FinLit's written news journal: the day's stories explained, newest first; with id, one story in full",
          (R("/api/news-journal", limit="15", rows=15), R("/api/news-journal/{id}", needs="id")),

@@ -137,12 +137,14 @@ delete EXEMPT["pages/Fundamentals.tsx.exempt"];
 EXEMPT["pages/Funds.tsx"] = "the Mutual Funds list page: only the wishlist star icon of its Wishlist button; the scheme report (/funds/<code>) moved to mf/report (task #546)";
 EXEMPT["mf/report/charts.tsx"] = "the scheme report as the FinLit-MF-Report pack draws it (task #546): the NAV line, the weekly score lines, the top-10 map and the asset ring each sit in a collapsible section with every figure written beside them (range buttons, the week table, the names list, the legend); no enlarge arrow in the pack";
 EXEMPT["mf/report/ui.tsx"] = "the scheme report's score ring (one figure) and the lock icon (task #546); no chart";
+EXEMPT["mf/report/OtherHoldings.tsx"] = "the other holdings of the scheme report (task #635): only the search box's magnifier icon; the type bar is a row of boxes whose counts are written on the buttons under it";
 EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task #501) and the icons of its steps and example cards, no chart";
 EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
 EXEMPT["components/world/GaugeTile.tsx"] = "a 64 px history line inside an opened gauge tile (task #581): the day under the pointer, the low, the high and the count are written above it, and every stored day is in the picker below it";
 EXEMPT["pages/Outlook.tsx"] = "only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
 EXEMPT["components/world/MarketTile.tsx"] = "a 120 x 28 line of the month's closes inside each world markets tile (task #588), no axis; the week's and month's moves, the figure and its as-of time are written above it";
 EXEMPT["components/world/Sparkline.tsx"] = "the Global Desk's small coverage bars (240 x 40, one bar a day) inside the How widely a story is covered card (task #579), with the day's article count and tone written beside them; nothing to enlarge";
+EXEMPT["p1/hide/HideAmounts.tsx"] = "only the eye and eye-off icons of the Hide amounts switch and its bar (task #621, pack 04), no chart";
 EXEMPT["pages/WorldCalendar.tsx"] = "the small line (100 x 28) inside each world macro tile of the Global Desk calendar (task #582), with the latest figure, its source and as-of date written beside it; nothing to enlarge";
 // task #548: the compare page as the team's design pack "FinLit-MF-Compare" draws it: the Growth of ₹100 chart has the pack's own zoom (+, −, Reset, keys
 // + and −) and every panel chart sits in the chart panel beside the table, whose rows write every figure; the pack has no enlarge arrow

@@ -92,6 +92,8 @@ const WorldDriversPage = lazy(() => import("./pages/WorldDrivers").then((m) => (
 const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ default: m.WorldGaugesPage })));   // Global Desk Part 26 (task #581)
 const WorldMarketsPage = lazy(() => import("./pages/WorldMarkets").then((m) => ({ default: m.WorldMarketsPage })));   // Global Desk Part 7 (task #588)
 const WorldCalendarPage = lazy(() => import("./pages/WorldCalendar").then((m) => ({ default: m.WorldCalendarPage })));   // Global Desk Part 8 (docs/WORLD.md, task #582)
+const WorldDeskPage = lazy(() => import("./pages/WorldDesk").then((m) => ({ default: m.WorldDeskPage })));   // Global Desk Part 6 (docs/WORLD.md, task #591)
+const WorldStoryPage = lazy(() => import("./pages/WorldStory").then((m) => ({ default: m.WorldStoryPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
@@ -211,6 +213,8 @@ export default function App() {
             <Route path="news" element={<NewsPage />} />
             <Route path="news/journal" element={<NewsJournalPage />} />
             <Route path="news/journal/:slug" element={<NewsJournalPostPage />} />
+            <Route path="world" element={<WorldDeskPage />} />{/* Global Desk Part 6: the desk itself (behind world_desk for members) */}
+            <Route path="world/story/:id" element={<WorldStoryPage />} />{/* Global Desk Part 6: one story (behind world_desk for members) */}
             <Route path="world/sources" element={<WorldSourcesPage />} />{/* Global Desk Part 0: every source the desk reads, the AI note and Report a problem */}
             <Route path="world/drivers" element={<WorldDriversPage />} />{/* Global Desk Part 9: the driver library (behind world_desk for members) */}
             <Route path="world/drivers/:code" element={<WorldDriversPage />} />

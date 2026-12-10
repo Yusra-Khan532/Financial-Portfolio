@@ -140,6 +140,7 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "discovery",      # task #260: the old address of Discover, now a redirect to /discover
            "world/drivers",  # Global Desk driver library (task #580): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
+           "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
 PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)
@@ -191,9 +192,14 @@ def clean(path: str) -> str:
     return "/".join(p for p in path.strip("/").split("/") if p)
 
 
+# Private at this exact address only: the pages under it are classified on their own. Task #591 (Global Desk Part 6): /world, the desk itself,
+# behind the world_desk switch until the desk opens, while /world/sources and /world/gauges stay public pages.
+PRIVATE_EXACT = ("world",)
+
+
 def is_private(path: str) -> bool:
     p = clean(path)
-    return any(p == x or p.startswith(x + "/") for x in PRIVATE)
+    return p in PRIVATE_EXACT or any(p == x or p.startswith(x + "/") for x in PRIVATE)
 
 
 def is_known(path: str) -> Optional[bool]:
