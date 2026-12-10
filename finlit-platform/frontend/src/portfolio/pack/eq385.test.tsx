@@ -113,20 +113,21 @@ describe("Since your last visit, Data as of, the end of the page", () => {
   it("file 38 E1 (SP11): the shared bottom, in order: the Questions fold (only the count), the Disclaimer fold, the sources line; both closed on arrival", () => {
     const { container } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/holdings"]}><PageEnd /></MemoryRouter></QueryClientProvider>);
     const end = container.querySelector(".pgb")!;
-    expect([...end.children].map((x) => x.matches("section#faq.pfq") ? "faq" : x.matches("details.sp-sec.sp-fold") ? "disc" : x.matches("p.mfp-foot") ? "src" : x.tagName)).toEqual(["faq", "disc", "src"]);
+    expect([...end.children].map((x) => x.matches("section#faq.pfq") ? "faq" : x.matches("details.mfs-disc.pgb-disc") ? "disc" : x.matches("p.mfp-foot") ? "src" : x.tagName)).toEqual(["faq", "disc", "src"]);
     const [q, d] = [...end.querySelectorAll("details")] as HTMLDetailsElement[];
     expect(q.className).toBe("pfq-fold pfq-card");
     expect(q.querySelector("summary")!.textContent).toBe("Questions about this page · 6");       // the count only, no topic line
-    expect(d.querySelector("summary")!.textContent).toBe("DisclaimerWhat this page is, and is notShow ▾");
+    // task #634: the dashboard's drop-down, "Disclaimer" written once (it was a fold titled Disclaimer around a box titled Disclaimer)
+    expect(d.querySelector("summary")!.textContent).toBe("DisclaimerInformation only, not investment advice.Details");
+    expect([...end.querySelectorAll("*")].filter((x) => x.children.length === 0 && /^disclaimer$/i.test(x.textContent!.trim()))).toHaveLength(1);
     expect(q.open).toBe(false); expect(d.open).toBe(false);
     expect(end.querySelector(".pgb-src")!.textContent).toBe(EQ_SOURCES);
     expect(EQ_SOURCES).toMatch(/Information only, not investment advice\.$/);
     // the six questions and the disclaimer text are the page's own, unchanged
     expect(q.querySelectorAll(".pfq-i")).toHaveLength(6);
-    expect(d.querySelector(".pdisc p")!.textContent).toMatch(/^This page describes the shares in your list using FinLit Prism scores/);
-    // opening shows Hide ▴
-    d.open = true; fireEvent(d, new Event("toggle"));
-    expect(d.querySelector("summary .sp-show")!.textContent).toBe("Hide ▴");
+    expect(d.querySelector(":scope > p")!.textContent).toMatch(/^This page describes the shares in your list using FinLit Prism scores/);
+    expect(d.textContent).toContain("is not registered with SEBI or AMFI");
+    expect(d.querySelector('a[href="/legal/disclosures"]')).toBeTruthy();
     expect(document.querySelector(".eqc-end, .eqc-endbtn")).toBeNull();   // the old compact row is gone
   });
   it("file 38 E1: a #faq address opens the Questions fold", () => {

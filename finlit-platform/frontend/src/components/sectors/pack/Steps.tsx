@@ -10,6 +10,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { PhoneFold } from "../../PhoneFold";
 import { prefs, usePrefs } from "../../../lib/prefs";
 import { StepNumber, useSpxHeads } from "./SecHead";
+import { useStuckBand } from "../../../lib/stuckBand";
 
 /** Task #542 (item 48): true while a sideways-scrolling row has more out of view on its right (narrower windows, a portrait monitor), so the row can fade
  *  its right edge instead of looking cut off ("Standout stocks" against "All sections"); false once it fits or is scrolled to its end. */
@@ -55,6 +56,7 @@ export function Steps({ page, view, date, steps, quick, deeper = "Go deeper" }: 
   const current = keys.includes(cur) ? cur : keys[0];
   const p = usePrefs();
   const bar = useRef<HTMLDivElement>(null), list = useRef<HTMLOListElement>(null);
+  useStuckBand(bar);   // task #625: once stuck under the site header, a solid band fills the gap above the bar and round the pill
   const key = (s: string) => seenKey(page, view, date, s);
   const viewsSeen = useMemo(() => p.viewsSeen ?? [], [p.viewsSeen]);
   const seen = useMemo(() => new Set(viewsSeen), [viewsSeen]);

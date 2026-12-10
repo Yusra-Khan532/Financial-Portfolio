@@ -62,6 +62,9 @@ def field_sources(co: S.Company, table: Optional[S.ExposureTable] = None, *, sym
             if name and k in (norm[lvl].get(S._norm(name)) or {}):
                 src = word
         out[k] = src
+    for k, where in (getattr(co.exposure, "cited", None) or {}).items():    # Global Desk Part 13a: a verified figure from the company's own report
+        if k in out:
+            out[k] = where
     return out  # calibrated settings are worded on the page from company.calibration
 
 

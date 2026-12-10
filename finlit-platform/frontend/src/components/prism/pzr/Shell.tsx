@@ -1,12 +1,12 @@
 // Task #220 (FinLit Prism report handover, 18 Nov 2026): the parts the Prism report shares with the company report, as this page needs them.
 //   PzHead        numbered section heading: number, thin rule, title, one-line description (README 1.1)
 //   PzProp        the proprietary note with a lock (README 1.4)
-//   TopDisclaimer the disclaimer as a drop-down box under the company line, closed on load (README 2.1)
+//   (TopDisclaimer, the disclaimer drop-down under the company line (README 2.1), was removed by task #634: the report wrote its Disclaimer twice,
+//   at the top and at the foot; it is now once, at the foot, as on the dashboard: ReportView's DiscDrop, the same text.)
 //   PrismSecNav   the sticky sections bar: Score · 01 … 05 · Questions, the mini chip once the score card has scrolled away, the selected item kept in
 //                 view by scrolling the bar itself (never scrollIntoView), jumps that land just under the bar (README 1.2)
 // Styles: styles/prism220.css; the trend cards' boxes (founder, 24 Nov 2026): styles/prism-trend-boxes.css.
 import { useEffect, useRef, useState } from "react";
-import { DropChev } from "../../DropChev";
 import { Icon } from "../../../lib/icons";
 import { PRISM_NAME, score1, type PrismReport } from "../../../lib/prism";
 import { LabelChip } from "./Hero";
@@ -14,7 +14,7 @@ import "../../../styles/prism220.css";
 import "../../../styles/prism-trend-boxes.css";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 
-/** The disclaimer, the same at the top and in the footer; its last sentence is the proprietary one (README 1.4). */
+/** The disclaimer, in the report's foot (task #634: once); its last sentence is the proprietary one (README 1.4). */
 export const PRISM_DISCLAIMER = "This report describes the company's financial health from its filings and market prices, with estimates where information is missing. The FinLit Prism score is calculated from many parameters, and not all of them are shown in this report. It is not an investment recommendation or a prediction of future returns. The FinLit Prism model, its parameters and how it combines them are proprietary to FinLit Ventures.";
 
 /** The five sections and the colour of each number (README 1.1). */
@@ -38,19 +38,6 @@ export function PzHead({ no, title, desc, id }: { no: string; title: string; des
 
 export function PzProp({ lead, children }: { lead: string; children: React.ReactNode }) {
   return <p className="pz-prop" role="note"><span className="pz-prop-ic" aria-hidden="true"><Icon name="lock" /></span><span><b>{lead}</b> {children}</span></p>;
-}
-
-export function TopDisclaimer() {
-  return (
-    <details className="pz-tdisc xdd" data-own-disc="">
-      <summary className="xdd-s">
-        <span className="pz-tdisc-ic" aria-hidden="true"><Icon name="shield" /></span>
-        <span className="pz-tdisc-t"><b>Disclaimer</b><span>Information only, not investment advice. Please read before using this report.</span></span>
-        <DropChev />
-      </summary>
-      <div className="pz-tdisc-b"><p>{PRISM_DISCLAIMER}</p></div>
-    </details>
-  );
 }
 
 const ITEMS = [{ id: "prism", no: "", nav: "Score" }, ...PZ_SECTIONS, { id: "faq", no: "", nav: "Questions" }];

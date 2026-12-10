@@ -15,7 +15,12 @@ export function storedVote(s: AiSurface, ref: string): Vote {
 export function rememberVote(s: AiSurface, ref: string, v: Vote) {
   try { if (v) localStorage.setItem(key(s, ref), String(v)); else localStorage.removeItem(key(s, ref)); } catch { /* storage blocked: the vote is still sent */ }
 }
-export const sendVote = (a: { surface: AiSurface; ref: string; rating: Vote; question?: string; excerpt?: string; engine?: AiEngine }) =>
+/** Task #628 (the team's UI issues PDF, issue 13): what was wrong with an answer, picked after a thumbs down. */
+export type AiReason = "wrong_data" | "outdated" | "no_answer" | "formatting";
+export const REASONS: { id: AiReason; label: string }[] = [
+  { id: "wrong_data", label: "Wrong data" }, { id: "outdated", label: "Outdated" }, { id: "no_answer", label: "Didn't answer" }, { id: "formatting", label: "Formatting" },
+];
+export const sendVote = (a: { surface: AiSurface; ref: string; rating: Vote; question?: string; excerpt?: string; engine?: AiEngine; reason?: AiReason }) =>
   apiSend<{ status: string }>("POST", "/api/ai-feedback", { ...a, question: a.question?.slice(0, 2000), excerpt: a.excerpt?.slice(0, 1500) });
 /** An Ask FinLit AI answer is named by the company it is about and its question. */
 export const askRef = (symbol: string | null | undefined, question: string) => `${symbol || "-"}|${question.replace(/\s+/g, " ").trim().toLowerCase().slice(0, 240)}`;

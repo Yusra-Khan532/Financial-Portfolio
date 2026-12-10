@@ -13,7 +13,7 @@ import { dateIN, MINUS, nf } from "../../lib/format";
 import { GROWTH_RETURNS_LABEL, PLAN_SCORE_NOTE, aumText, categoryShort, growthFigure, navText, noReturnsText, pctText, terText } from "../../lib/mf";
 import { figureOf, type ScreenRow, type SQ } from "../../lib/mfScreen";
 import { NUM_BY, unitText } from "../../lib/mfScreenDefs";
-import { PlanChip } from "../Bits";
+import { MetaLine } from "../Bits";
 import { AumDot } from "../AumWatch";   // task #497: the red dot of the AUM watch (task #636: beside the name)
 import { isEtfCategory, ScoreCell } from "../ScoreCell";
 import type { ScoreItem } from "../../lib/mfScore";
@@ -21,6 +21,7 @@ import "../../styles/task451.css";   // task #451: an IDCW row's Growth-option f
 import "../../styles/task454.css";   // task #454: the table's colour rule
 import "../../styles/score612.css";   // task #612: the score's number 20px again in the score column
 import "../../styles/task489.css";   // task #489: the heading row a step darker than the rows, so it reads as the column headings
+import "../../styles/mfaudit624c.css";   // task #624 part 3: the line under each name (MF-12), the name cell (MF-30)
 
 type Tone = "pos" | "neg" | "";
 type ToneNote = { t: Tone; note: string };
@@ -141,8 +142,7 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
               <th scope="row" className="mfs-n">
                 <span className="mfs-nrow"><input type="checkbox" className="mfs-tick" checked={pick.picked.includes(r.code)} onChange={() => pick.onPick(r.code)} aria-label={`Compare ${r.name}`} />
                 <span className="mfs-nm"><Link to={`/funds/${r.code}`}>{r.name}</Link>{r.aumWatch && <AumDot w={r.aumWatch} />}{/* task #636: the blinking red dot right after the name */}
-                <small><span className="mf-house">{r.amc}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />
-                  {!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
+                <MetaLine house={r.amc} plan={r.plan} option={r.option} category={r.category} extra={!r.active && <span className="chip ghost">Stopped publishing</span>} />
                 <small className="mfs-nav"><span className="mfs-cat" title={r.category}>{categoryShort(r.category)}</span></small></span></span>
               </th>
               <td className="mfs-hs"><ScoreCell item={score.items.get(r.code)} locked={!score.gold} why={NO_SCORE} loading={score.loading} etf={isEtfCategory(r.category)} quietInherited /></td>

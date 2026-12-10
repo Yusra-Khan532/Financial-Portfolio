@@ -631,7 +631,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
             if tid and tid in TERMS:
                 links.append(f"/glossary/{tid}")
                 links_seen.add(tid)
-            rows.append(f"<tr><th scope=\"row\">{_term_link(tid, METRIC_NAMES[k])}</th><td>{_e(_metric_value(k, m[k]['v']))}</td><td>{_e(_period(m[k]['p']))}</td></tr>")
+            per = (say_day(_day(f.get("priceDay"))) or _period(m[k]["p"])) if m[k]["p"] == "Today" else _period(m[k]["p"])   # task #631 DC1: "Today" names the quote's day
+            rows.append(f"<tr><th scope=\"row\">{_term_link(tid, METRIC_NAMES[k])}</th><td>{_e(_metric_value(k, m[k]['v']))}</td><td>{_e(per)}</td></tr>")
     if rows:
         h.append(f"<h2>{_e(short)} key figures</h2><table><thead><tr><th scope=\"col\">Figure</th><th scope=\"col\">Value</th><th scope=\"col\">Period</th></tr></thead><tbody>{''.join(rows)}</tbody></table>")
 
@@ -684,7 +685,9 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     if "pe" in m:
         qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
     if "market_cap" in m:
-        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore, the share price times the number of shares."))
+        cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
+        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
+                   + ", the share price times the number of shares."))
     if od.get("mix", {}).get("promoters"):
         qa.append((f"How much of {short} do its promoters own?", f"Promoters held {od['mix']['promoters'][0]:.2f}% of {short} in the shareholding pattern for {od['asOf']}."))
     if qa:
@@ -713,7 +716,9 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     f = facts or {}
     short = short_name(name)
     m = f.get("metrics") or {}
-    price_day = _day(f.get("priceAsOf")) or _day(f.get("priceDay"))
+    # task #631 DC1: the figures are dated by the quote they come from (its own day); the report's build day was used first, so a price
+    # refreshed on a later day read as the build day's
+    price_day = _day(f.get("priceDay")) or _day(f.get("priceAsOf"))
     year = f" {price_day.year}" if price_day and m else ""
     title = f"{short} Share Price, Financials, Results & Analysis{year} | {BRAND}"
     for alt in (f"{short} Share Price, Financials & Results{year} | {BRAND}", f"{short} Share Price & Financials{year} | {BRAND}", f"{sym} Share Price & Financials{year} | {BRAND}"):

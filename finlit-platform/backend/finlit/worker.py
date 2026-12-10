@@ -347,6 +347,21 @@ QUOTES_COMPANY_S = 30          # one company (read, live score, write); a slower
 QUOTES_PROGRESS_S = 60         # a progress line this often in a scheduled run, so the supervisor's hang check (it reads the log) sees it working
 
 
+def one_market_cap(summary: Dict[str, Any]) -> None:
+    """The stored summary's market caps follow its live quote. The profile card always did; since task #631 DC1 (UI/UX audit, 9 Dec 2026: "Reliance market
+    cap shows three values: 17.83 L Cr (page header), 17.90 L Cr (screener), 18,08,624 crore (page meta description)") the key metric marked "Today"
+    does too. It is what the company page's description and questions (seo.py), the PDF and FinLit AI's company card read, and it had kept the
+    figure of the day the report was built while the header moved with the price. A key metric with any other period is left as it is."""
+    cap = (summary.get("quote") or {}).get("marketCapCr")
+    if not cap:
+        return
+    if isinstance(summary.get("profile"), dict):
+        summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = cap, "quote"
+    for m in summary.get("keyMetrics") or []:
+        if isinstance(m, dict) and m.get("key") == "market_cap" and m.get("period") == "Today":
+            m["value"] = cap
+
+
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
                          budget_s: Optional[float] = None) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
@@ -433,8 +448,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if old.get("price") == live["price"]:   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
             return
         summary["quote"] = {**old, **{k: v for k, v in live.items() if v is not None}}
-        if summary["quote"].get("marketCapCr") and isinstance(summary.get("profile"), dict):   # one market cap on the page: the profile card follows the quote
-            summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = summary["quote"]["marketCapCr"], "quote"
+        one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
             if live.get(k) is None:
                 summary["quote"].pop(k, None)
@@ -1305,6 +1319,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_wn.add_argument("--max-minutes", type=float, default=3.0, help="ask no new source after this long; the sources not reached are due first next run")
     p_wc = sub.add_parser("refresh-world-cluster", help="every 10 minutes: the Global Desk's stories; the last 72 hours of wire and media items grouped into one story per event, each story's figures, FinLit's own summaries through the AI router (world/cluster.py; docs/WORLD.md Part 4)")
     p_wc.add_argument("--max-minutes", type=float, default=4.0, help="ask no summary after this long; the stories not reached are asked next run")
+    p_wt = sub.add_parser("refresh-world-tag", help="every 10 minutes: the Global Desk's story impact tags; each new or changed story of the last 7 days matched to the world drivers by FinLit's rules, with what matched, into story_drivers (world/impact.py; docs/WORLD.md Part 10)")
+    p_wt.add_argument("--max-minutes", type=float, default=2.0, help="start no new batch after this long; the stories not reached go first next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
@@ -1673,6 +1689,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 result = await world_media.run(store, max_minutes=args.max_minutes)
             except Exception as e:      # the database itself: a source failing is recorded on the source, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-tag":
+            from .world import impact as world_impact
+            from .mf import record_run
+            try:
+                result = await world_impact.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself; no outside service is asked
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print(result)
