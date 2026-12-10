@@ -8,7 +8,7 @@ import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { GoLiveMarkup } from "./GoLiveMarkup";
 import { initGoLive } from "./golive";
-import { AREAS, PLANS, CLIPS, TOOL_COUNT } from "./goliveData";
+import { AREAS, PLANS, CLIPS, TOOL_COUNT, roundedCount } from "./goliveData";
 import { checkText } from "../../scripts/check-ui.mjs";
 
 // task #553: prices follow lib/config SHOW_PRICES (off until paid plans launch); these tests draw the table with prices on, as the switch brings
@@ -69,7 +69,7 @@ describe("task #407: the markup", () => {
     expect(container.querySelector("h1")!.textContent).toBe("Research deeperInvest with clarity");   // 29 Nov pack, change 3: no full stops
     const tops = [...container.querySelectorAll("section")].filter((s) => !s.parentElement!.closest("section")).map((s) => s.id || [...s.classList].pop());
     expect(tops).toEqual(["hh-top", "platform", "scores", "begin", "compare", "lp-cta"]);
-    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining([`Six areas. ${TOOL_COUNT} tools. One score underneath.`, "Where would you like to begin?", "Start free. Add Prism when you need it."]));
+    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining([`Six areas. ${roundedCount(TOOL_COUNT)} tools. One score underneath.`, "Where would you like to begin?", "Start free. Add Prism when you need it."]));
     expect(container.textContent).toMatch(/Information only, not investment advice\./);
     const v = container.querySelector("video.lp-tour") as HTMLVideoElement;
     expect(v.getAttribute("preload")).toBe("none"); expect(v.hasAttribute("autoplay")).toBe(false);   // 9 Dec 2026: fetched after the page has loaded expect(v.getAttribute("poster")).toBe(TOUR.poster); expect(v.getAttribute("aria-label")).toMatch(/A tour of FinLit/);

@@ -2972,6 +2972,8 @@ export const AREA_COUNT = AREAS.length;
 export const TOOL_COUNT = AREAS.reduce((s, a) => s + a.tools.length, 0);
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
 export const countWord = (n) => WORDS[n] || String(n);
+/* task #596 (Chinmay, 7 Dec 2026: "make this 40+ tools"): the platform heading shows the tool count rounded down to the ten, with a plus (45 -> "40+"), so it stays true as tools are added; the plans table keeps the exact counts */
+export const roundedCount = (n) => (n >= 10 ? Math.floor(n / 10) * 10 + "+" : String(n));
 
 /* Task #410: the combined plan (Equity Portfolio + Mutual Fund + ETF), shown under the plans table on the landing page and on /plans: its yearly
    price and the five extras it adds from Gold (moved here from golive.js, so both pages read one source). */
