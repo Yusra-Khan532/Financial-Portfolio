@@ -39,10 +39,8 @@ Rules every part obeys:
 | 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | **Done** (task #579) |
 | 6 | Global Desk: feed, filters, reading pane, story pages (6a, 6b) | L | 1a | 3, 4 | **Done** (task #591) |
 | 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
-| 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
-| 9 | Driver library and channel rule base | M | 1a | 2 | **Done** (task #580) |
 | 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | **Done** (task #582) |
-| 9 | Driver library and channel rule base | M | 1a | 2 | To do |
+| 9 | Driver library and channel rule base | M | 1a | 2 | **Done** (task #580) |
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | **Done** (task #592) |
 | 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
 | 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | To do |
