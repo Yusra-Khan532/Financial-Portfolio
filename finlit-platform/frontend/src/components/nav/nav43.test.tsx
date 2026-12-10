@@ -446,7 +446,8 @@ describe("styles (nav43.css)", () => {
     expect(css).toMatch(/\.nv-item:hover \.nv-i[^{]*\{ border-color: var\(--ui-info-ink\);/);   // a hovered row's ring stays stronger than the resting one
   });
   it("layers: menus on the popover layer (400), toasts on 500; task #553: the old top bar, its mega menus and Upgrade are gone with it", () => {
-    expect(css).toMatch(/\.nv-fly \{ position: fixed; z-index: var\(--z-popover, 400\);/);
+    // task #630 (point 8): the flyout sits one step under the popover layer, so a page's (i) explanation (.pop, 400) opens above it
+    expect(css).toMatch(/\.nv-fly \{ position: fixed; z-index: calc\(var\(--z-popover, 400\) - 1\);/);
     expect(css).toMatch(/\.nv-toast \{[^}]*z-index: var\(--z-toast, 500\);/);
     expect(css).not.toMatch(/\.nv-topbar|\.nv-mega|\.nv-up\b|\.nv-av-btn/);
   });
