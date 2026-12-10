@@ -511,6 +511,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
+    app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
     app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)
     app.include_router(__import__("finlit.superinvestors", fromlist=["router"]).router)   # /api/superinvestors: named investors of 1% or more, by investor (task #212)
     app.include_router(__import__("finlit.superinvestors_follow", fromlist=["router"]).router)   # /api/me/superinvestors: follows, alert choices, your stocks they hold (task #289)
