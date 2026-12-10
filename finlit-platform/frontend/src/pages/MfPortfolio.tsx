@@ -41,6 +41,8 @@ import { fundName, type MfRisk } from "../lib/mfPack";
 import { type MfView } from "../mf/pack/MfPack";
 import { RiskTab } from "../mf/pack/MfRisk";
 import { FundsTable } from "../mf/pack/MfFunds";
+import { XirrTile } from "../mf/pack/MfXirr";   // task #629: the XIRR, worked out by the server on every read, in the FUNDS card and each fund's row
+import "../mf/pack/mfxirr629.css";
 import { MF_LABEL, listBox, mfStepOf, mfSteps, mfTiles, navDates, partsAverage, stepFromParam, stepParam, type MfStep } from "../lib/mfTop";
 import { mfInsideCompanies, mfInsideLine, mfKeyFigures } from "../lib/mfKeyFigs";
 import { WhatChanged, useWhatChanged } from "../components/changes/WhatChanged";
@@ -390,6 +392,7 @@ export function MfPortfolioPage() {
           </div>
           <PageTabs set="portfolios" className="pf-sibs" />{/* task #310 part D: the three portfolios as page tabs under the title */}
           {d && d.count > 0 && <TopMoney t={moneyNamed} all={all.map((h) => keyOf(h.id))} noun={["fund", "funds"]} pick={pick} onAddQty={addUnits} onAddPf={() => setAdding(true)} qtyWord="units" addLabel="Add units" todayKnown={today.known} namesFolded
+            extra={<XirrTile s={d.summary} busy={book.saving.size > 0} />}
             onRename={(id, name) => { const m = name.trim(); if (!m) return "Give the platform a name."; if (pfList.some((x) => x.id !== id && x.name.trim().toLowerCase() === m.toLowerCase())) return `You already have a platform called ${m}. Try another name, such as "${m} (joint)".`;
               book.accounts.rename(id, m, pfList); toast("Platform renamed."); return null; }}
             onRemove={(id) => { void removePf(id, "delete"); }} onRemoveTo={(id, then, to) => { void removePf(id, then, to); }} />}
@@ -431,7 +434,7 @@ export function MfPortfolioPage() {
           {view === "funds" && <>
             {rk.isError && <p className="sp-note" role="status">{errText(rk.error)}</p>}
             <Step id="mfp-funds" title="Your funds" line="">
-            <FundsTable hs={rows} rk={rk.data} sp={sp.data} listLabel={d.summary.score.label} lots={lots} stuck={inTable} lead={lead}
+            <FundsTable hs={rows} rk={rk.data} sp={sp.data} listLabel={d.summary.score.label} lots={lots} stuck={inTable} lead={lead} busy={(h) => book.saving.has(keyOf(h.id))}
               actions={(h) => { const k = keyOf(h.id); return <EditSell name={fundName(h.name) || `Scheme ${h.code}`} sell={RECORD_SALE} held={aggOf(book.rows, k, cur)?.qty ?? 0} onEdit={() => setDlg({ kind: "edit", k })} onSell={() => setDlg({ kind: "sell", k })} />; }} />
             <SoldList items={sold} all={cur === "all" && pfList.length > 1} pfName={pfName} onRemoveSale={(id) => book.store.remove(id)} noun={["fund", "funds"]} />
             {kf("funds", `What your ${all.length === 1 ? "fund adds" : `${all.length} funds add`} up to, from the table above and the sections below.`)}

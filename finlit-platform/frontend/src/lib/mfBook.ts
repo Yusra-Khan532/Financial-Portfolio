@@ -13,6 +13,8 @@ const BASE = "/api/me/mf-portfolio";
 export type RemoveResult = { status: string; movedLines: number; deletedLines: number; removedFunds: number; funds: string[]; to: string | null };
 const KEY = ["mf-portfolio"];
 export const keyOf = (holdingId: string) => holdingId.toUpperCase();
+/** The list's own query (lib/mfPortfolio useMfPortfolio: every platform, or one with "pf"), not the risk or mix readings under the same key. */
+const isList = (k: readonly unknown[]) => k.length === 1 || k[1] === "pf";
 /** A stored line as a page row: NAV = amount ÷ units. */
 export const lineRow = (hid: string, l: Line): Holding => ({ id: l.id, symbol: keyOf(hid), qty: l.units, price: l.invested != null && l.units > 0 ? Math.round((l.invested / l.units) * 10000) / 10000 : 0,
   ...(l.boughtOn ? { date: l.boughtOn } : {}), owned: true, pf: l.pf, ...(l.side === "sell" ? { side: "sell" as const } : {}) });
@@ -28,6 +30,9 @@ export const mfRows = (all: MfPortfolio, first: string): Holding[] => { const ro
 export function useMfBook(on: boolean, all: MfPortfolio | undefined) {
   const qc = useQueryClient();
   const [pfs, setPfs] = useState<Portfolio[]>([]), [rows, setRows] = useState<Holding[]>([]), [err, setErr] = useState<string | null>(null);
+  // task #629: the funds whose change is being saved and read back (their XIRR is worked out by the server on that read): the page says "Working out…"
+  const [saving, setSaving] = useState<Set<string>>(() => new Set());
+  const busy = useCallback((sym: string, on: boolean) => setSaving((c) => { if (c.has(sym) === on) return c; const n = new Set(c); if (on) n.add(sym); else n.delete(sym); return n; }), []);
   const cur = useRef(rows); cur.current = rows;
   const pending = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const ids = useMemo(() => new Map([...(all?.holdings ?? []), ...(all?.sold ?? [])].map((h) => [keyOf(h.id), h.id])), [all]);
@@ -40,14 +45,17 @@ export function useMfBook(on: boolean, all: MfPortfolio | undefined) {
   }, [all]);
   const saveFund = useCallback((sym: string) => {
     const t = pending.current.get(sym); if (t) clearTimeout(t);
+    busy(sym, true);
     pending.current.set(sym, setTimeout(async () => {
       pending.current.delete(sym);
-      const hid = ids.get(sym); if (!hid) return;
+      const hid = ids.get(sym); if (!hid) { busy(sym, false); return; }
       const lots = cur.current.filter((r) => r.symbol === sym && r.owned && r.qty > 0).map((r) => ({ units: String(r.qty), ...(r.price > 0 ? { avgCost: String(r.price) } : {}), ...(r.date ? { boughtOn: r.date } : {}), pf: r.pf ?? DEFAULT_PF, side: r.side === "sell" ? "sell" : "buy" }));
-      try { await apiSend("PUT", `${BASE}/${hid}`, { lots }); setErr(null); qc.invalidateQueries({ queryKey: KEY }); }
+      // task #629: "Working out…" lasts until the list (with the server's new XIRR) is read again; the other readings (risk, mix) refresh on their own
+      try { await apiSend("PUT", `${BASE}/${hid}`, { lots }); setErr(null); void qc.invalidateQueries({ queryKey: KEY, predicate: (x) => !isList(x.queryKey) }); await qc.invalidateQueries({ queryKey: KEY, predicate: (x) => isList(x.queryKey) }); }
       catch (e) { setErr((e as { body?: { detail?: { detail?: string } } })?.body?.detail?.detail ?? "Your change could not be saved. Please try again."); }
+      finally { if (!pending.current.has(sym)) busy(sym, false); }
     }, 900));
-  }, [ids, qc]);
+  }, [ids, qc, busy]);
   const set = (sym: string, f: (hs: Holding[]) => Holding[]) => { setRows((hs) => { const n = f(hs); cur.current = n; return n; }); saveFund(sym); };
   const symOf = (id: string) => cur.current.find((x) => x.id === id)?.symbol ?? (id.startsWith("name-") ? id.slice(5) : "");
   const store = {
@@ -72,5 +80,5 @@ export function useMfBook(on: boolean, all: MfPortfolio | undefined) {
   // a fund only followed (no lines) reads as a name in the first platform, so its row offers "add a buy"
   const first = pfs[0]?.id ?? DEFAULT_PF;
   const withNames = [...rows, ...fundNameRows(all, rows, first)];
-  return { rows: withNames, pfs, err, store, accounts, get: () => [...cur.current, ...withNames.filter((h) => !h.owned)] };
+  return { rows: withNames, pfs, err, store, accounts, saving, get: () => [...cur.current, ...withNames.filter((h) => !h.owned)] };
 }

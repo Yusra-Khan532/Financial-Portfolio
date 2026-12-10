@@ -118,6 +118,7 @@ async def holdings_of(conn, user_id: str, pf: Optional[str] = None, raw: bool = 
     for h in held:
         h["lines"] = h["lots"]
         h["lots"] = book.open_lots(h["lines"], None if not pf or pf == "all" else pf)
+        h["flows"] = book.cash_lines(h["lines"], None if not pf or pf == "all" else pf)   # task #629: the XIRR's buys and sales, in the same platform(s)
         if pf and pf != "all" and not h["lots"] and not (not h["lines"] and first in (book.pf_set(pf) or ())):
             continue
         if h["lines"] and not h["lots"]:
@@ -209,6 +210,8 @@ async def build_view(request: Request, ctx: Ctx, pf: Optional[str] = None) -> Di
         r["weight"] = num(Decimal(str(r["current"])) / total * 100, 1) if r["current"] is not None and total > 0 else None
         r["weightWhy"] = None if r["weight"] is not None else (r["currentWhy"] or "The portfolio has no value yet.")
     summary = summarize(rows, score_locked=not gold)
+    for r in rows:
+        r.pop("_flows", None)          # task #629: the XIRR's cash flows stay on the server; the page gets the rates
     return {"plan": "gold" if is_gold(ctx) else ctx.plan, "scoreLocked": not gold, "limit": cap_for(ctx), "count": len(rows), "dataDate": data_date.isoformat() if data_date else None,
             "holdings": rows, "sold": sold, "summary": summary, "allocation": allocation(rows), "concentration": concentration(rows),
             "disclaimer": DISCLAIMER, "scoreDisclaimer": SCORE_DISCLAIMER}

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Task #184: the calculator is five tabs (Inputs & scenarios, Valuation, Sensitivity, Charts, Export) instead of one long stack; Inputs & scenarios opens
-// first, a click shows only that tab's content, typed values and results carry across tabs, and a "How to use" dropdown sits beside the title.
+// Task #184: the calculator is five tabs (Inputs, Scenarios & valuation, Sensitivity, Charts, Export; task #630 renamed the first two) instead of one long
+// stack; Inputs opens first, a click shows only that tab's content, typed values and results carry across tabs, and a "How to use" dropdown sits beside the title.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -22,13 +22,13 @@ const panel = (name: RegExp) => document.getElementById(screen.getByRole("tab", 
 const kpi = (k: string) => [...document.querySelectorAll(".eps-kpis li")].find((li) => li.querySelector("span")?.textContent === k)?.querySelector("b")?.textContent;
 
 describe("EPS calculator tabs (task #184)", () => {
-  it("has the five tabs in order, opens on Inputs & scenarios and shows only that tab's content (the old page showed every section at once)", () => {
+  it("has the five tabs in order, opens on Inputs and shows only that tab's content (the old page showed every section at once)", () => {
     open();
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((t) => t.textContent)).toEqual(["1Inputs & scenarios", "2Valuation", "3Sensitivity", "4Charts", "5Export"]);
+    expect(tabs.map((t) => t.textContent)).toEqual(["1Inputs", "2Scenarios & valuation", "3Sensitivity", "4Charts", "5Export"]);
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
     expect(panel(/Inputs/).hidden).toBe(false);
-    for (const t of [/Valuation/, /Sensitivity/, /Charts/, /Export/]) expect(panel(t).hidden).toBe(true);
+    for (const t of [/Scenarios & valuation/, /Sensitivity/, /Charts/, /Export/]) expect(panel(t).hidden).toBe(true);
     // the inputs are visible; the later sections are not
     expect(screen.getByRole("heading", { name: /Company inputs/ })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: /Sensitivity/ })).toBeNull();
@@ -39,7 +39,7 @@ describe("EPS calculator tabs (task #184)", () => {
   it("a click shows that tab and hides the one before; each tab holds its own sections", () => {
     open();
     const where: [RegExp, RegExp[]][] = [
-      [/Valuation/, [/EPS growth and PEG/, /P\/E and implied price/, /Future EPS & valuation/]],
+      [/Scenarios & valuation/, [/EPS growth and PEG/, /P\/E and implied price/, /Future EPS & valuation/]],
       [/Sensitivity/, [/^Sensitivity$/]],
       [/Charts/, [/Year by year/, /Bear, Base and Bull/]],
       [/Export/, [/Save, share and export/]],
@@ -58,7 +58,7 @@ describe("EPS calculator tabs (task #184)", () => {
     open();
     expect([kpi("EPS"), kpi("P/E"), kpi("PEG"), kpi("5Y EPS")]).toEqual(["₹11.00", "27.27x", "1.95", "₹21.18"]);
     fireEvent.change((document.getElementById("eps-np") as HTMLInputElement), { target: { value: "150" } });
-    fireEvent.click(screen.getByRole("tab", { name: /Valuation/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Scenarios & valuation/ }));
     expect(kpi("EPS")).toBe("₹15.00");
     expect((document.getElementById("eps-g") as HTMLInputElement).value).toBe("14");
     fireEvent.change(document.getElementById("eps-g") as HTMLInputElement, { target: { value: "20" } });
@@ -81,8 +81,8 @@ describe("EPS calculator tabs (task #184)", () => {
   it("arrow keys move between tabs, the tab goes into the link, and a link opens on its tab", () => {
     open();
     fireEvent.keyDown(screen.getByRole("tab", { name: /Inputs/ }), { key: "ArrowRight" });
-    expect(screen.getByRole("tab", { name: /Valuation/ }).getAttribute("aria-selected")).toBe("true");
-    fireEvent.keyDown(screen.getByRole("tab", { name: /Valuation/ }), { key: "End" });
+    expect(screen.getByRole("tab", { name: /Scenarios & valuation/ }).getAttribute("aria-selected")).toBe("true");
+    fireEvent.keyDown(screen.getByRole("tab", { name: /Scenarios & valuation/ }), { key: "End" });
     expect(screen.getByRole("tab", { name: /Export/ }).getAttribute("aria-selected")).toBe("true");
     cleanup();
     open("?np=110&sh=10&px=300&tab=charts");
@@ -94,7 +94,7 @@ describe("EPS calculator tabs (task #184)", () => {
 
   it("every tab has its (i)", () => {
     open();
-    for (const t of ["Inputs & scenarios", "Valuation", "Sensitivity", "Charts", "Export"]) expect(screen.getByRole("button", { name: `What is the ${t} tab?` })).toBeTruthy();
+    for (const t of ["Inputs", "Scenarios & valuation", "Sensitivity", "Charts", "Export"]) expect(screen.getByRole("button", { name: `What is the ${t} tab?` })).toBeTruthy();
   });
 
   it("How to use sits with the title, is closed by default, opens four numbered steps and closes on a second click", () => {
