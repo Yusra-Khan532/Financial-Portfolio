@@ -106,7 +106,9 @@ PUBLIC: Dict[str, Page] = {
     "timeline": Page("News Sentiments: NSE Filings, News and Their Sentiment | FinLit", "Exchange filings, news and investor presentations of listed Indian companies, filtered by date, sentiment and type, with each one's sentiment.",
                      "News sentiments", "Corporate announcements, company updates and NSE filings, newest first, with the sentiment of their wording and of a company's newest presentation, call transcript and results filing. Information only, not investment advice.", "News sentiments"),
     "glossary": Page("Investing Glossary: 450 Terms in Plain English | FinLit", "450 investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", "443 investing terms in plain English, from A to Z, with formulas.", "Glossary"),
-    "blog": Page("Investing Insights and Explainers | FinLit Blog", "Research notes and explainers on Indian stocks, funds and financial ratios, written to inform and not to advise.", "FinLit blog", "Research notes and explainers.", "Blog"),
+    # task #594: the blog handoff's own title and description (content/blog/build.py build_home)
+    "blog": Page("FinLit Blog: Investing Explained in Plain Language", "Long-form articles on investing, finance and Indian markets: explainers, myth-busters and data reports in plain language. Never a recommendation.",
+                 "Long-form articles on investing, finance and markets", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation.", "Blog"),
     "faq": Page("FinLit FAQs: Scores, Data, Plans and Privacy | FinLit", "Answers to common questions about how FinLit scores companies, where the data comes from, plans and how your data is handled.", "Frequently asked questions", "Answers about scores, data, plans and privacy.", "FAQ"),
     "plans": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
     "pricing": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
@@ -246,19 +248,21 @@ def moved(location: str) -> Rendered:
     return Rendered(301, "", "", "noindex", "", location)
 
 
-def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website") -> str:
+def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: str = OG_IMAGE, extra: str = "") -> str:
     url = base + ("/" + path if path else "/")
     robots = "index, follow, max-image-preview:large, max-snippet:-1" if index else "noindex, nofollow"
     tags = [f"<title>{_e(title)}</title>", f'<meta name="description" content="{_e(desc)}">', f'<meta name="robots" content="{robots}">']
     if index:
         tags.append(f'<link rel="canonical" href="{_e(url)}">')
         tags.append(f'<link rel="alternate" hreflang="en-IN" href="{_e(url)}"><link rel="alternate" hreflang="x-default" href="{_e(url)}">')
-        img = base + OG_IMAGE
+        img = base + image
         tags += [f'<meta property="og:type" content="{og_type}">', f'<meta property="og:site_name" content="{SITE_NAME}">', f'<meta property="og:locale" content="en_IN">',
                  f'<meta property="og:title" content="{_e(title)}">', f'<meta property="og:description" content="{_e(desc)}">', f'<meta property="og:url" content="{_e(url)}">',
                  f'<meta property="og:image" content="{_e(img)}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
                  '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{_e(title)}">', f'<meta name="twitter:description" content="{_e(desc)}">',
                  f'<meta name="twitter:image" content="{_e(img)}">']
+    if extra:
+        tags.append(extra)
     for block in ld:
         tags.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     return "\n".join(tags)
@@ -322,6 +326,8 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
 
 def render_static(base: str, path: str) -> Rendered:
     p = clean(path)
+    if p == "blog":
+        return render_blog_home(base)
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])]
     return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, [pg.intro, pg.description, DISCLAIMER], NAV, p), "index", pg.title)
@@ -339,6 +345,8 @@ def render_generic(base: str, path: str) -> Rendered:
     if FUND_SIMILAR.match(p):   # task #473: a real page, never indexed
         title = f"All plans and similar funds | {BRAND}"
         return Rendered(200, _head(base, p, title, "Every plan and option of a mutual fund and comparable funds of other fund houses, with NAVs. Information only.", False, []), "", "noindex", title)
+    if p.startswith("blog/") and blog_article(p.split("/", 1)[1]):
+        return render_blog_article(base, blog_article(p.split("/", 1)[1]))  # type: ignore[arg-type]
     section = p.split("/")[0]
     parent = PUBLIC.get(section) or PUBLIC.get(p.rsplit("/", 1)[0])
     if p.startswith("legal/") and p in PUBLIC:
@@ -823,6 +831,67 @@ def render_journal_post(base: str, post: Dict[str, Any]) -> Rendered:
     return Rendered(200, _head(base, path, title, desc or post["title"], True, ld, "article"), body, "index", title)
 
 
+# ---------------------------------------------------------------------------------------------------------------- the blog (task #594)
+
+BLOG_PUBLISHER = {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT, "logo": {"@type": "ImageObject", "url": _SITE_ROOT + "/brand/finlit-ventures-logo-light.png"}}
+BLOG_DISCLAIMER = "Information and education only. Not investment advice and not a recommendation to buy, sell or hold any security or fund. FinLit Ventures is not registered with SEBI as an investment adviser or research analyst."
+
+
+def blog_article(slug: str) -> Optional[Dict[str, Any]]:
+    """One of the handoff's articles (finlit/blog_articles.py, written from content/blog/build.py), or None."""
+    from .blog_articles import ARTICLES
+    return next((a for a in ARTICLES if a["slug"] == slug), None)
+
+
+def _blog_time(day: str) -> str:
+    return f"{day}T09:00:00+05:30"     # the handoff's publishing time, India time
+
+
+def render_blog_home(base: str) -> Rendered:
+    """/blog: the handoff's title, description, Blog and BreadcrumbList JSON-LD, and a crawler copy that lists every article."""
+    from .blog_articles import ARTICLES
+    pg = PUBLIC["blog"]
+    arts = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "FinLit blog", "url": f"{base}/blog", "description": "Explainers, myth-busters and thought pieces on investing, in plain language.",
+           "publisher": BLOG_PUBLISHER, "inLanguage": "en-IN",
+           "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"{base}/blog/{a['slug']}", "datePublished": _blog_time(a["date"]), "image": f"{base}/blog/og/{a['slug']}.png"} for a in arts]},
+          _crumbs(base, [("Blog", "/blog")])]
+    lead = "<h2>Latest articles</h2><ul>" + "".join(
+        f'<li><a href="/blog/{_e(a["slug"])}">{_e(a["title"])}</a> · {_e(a["cat"])} · {_e(say_day(_day(a["date"])))}<br>{_e(a["description"])}</li>' for a in arts) + "</ul>"
+    extra = f'<link rel="alternate" type="application/rss+xml" title="FinLit blog" href="{_e(base)}/blog/rss.xml">'
+    body = _body(pg.h1, [pg.intro, "Information only, not investment advice. FinLit Ventures is not registered with SEBI as an investment adviser or research analyst."], NAV, "blog", lead=lead)
+    return Rendered(200, _head(base, "blog", pg.title, pg.description, True, ld, image="/blog/og/blog.png", extra=extra), body, "index", pg.title)
+
+
+def render_blog_article(base: str, a: Dict[str, Any]) -> Rendered:
+    """/blog/<slug>: the handoff's head for one article (its title, description, canonical, Open Graph and Twitter tags with its own share image,
+    and the three JSON-LD blocks: Article or Report, BreadcrumbList, FAQPage), and a crawler copy of the article's own words: the summary, every
+    section, the questions, the sources and the disclaimer."""
+    path = f"blog/{a['slug']}"
+    url = f"{base}/{path}"
+    title = f"{a['seoTitle']} | {BRAND}"
+    image = f"/blog/og/{a['slug']}.png"
+    when = _blog_time(a["date"])
+    art: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Report" if a["type"] == "report" else "Article", "headline": a["title"], "description": a["description"],
+                           "image": [base + image], "datePublished": when, "dateModified": when,
+                           "author": {"@type": "Organization", "name": "FinLit research team", "url": f"{base}/blog"}, "publisher": BLOG_PUBLISHER,
+                           "mainEntityOfPage": url, "articleSection": a["cat"], "keywords": a["keywords"], "inLanguage": "en-IN", "isAccessibleForFree": True,
+                           "citation": [s["url"] for s in a["sources"]]}
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in a["faq"]]}
+    ld = [art, _crumbs(base, [("Blog", "/blog"), (a["cat"], "/blog?cat=" + quote(a["cat"]).replace("%20", "+")), (a["title"], "/" + path)]), faq]
+    extra = (f'<meta name="keywords" content="{_e(a["keywords"])}"><meta property="article:published_time" content="{when}">'
+             f'<meta property="article:section" content="{_e(a["cat"])}"><link rel="alternate" type="application/rss+xml" title="FinLit blog" href="{_e(base)}/blog/rss.xml">')
+    lead = "<h2>In 30 seconds</h2><ul>" + "".join(f"<li>{_e(x)}</li>" for x in a["summary"]) + "</ul>"
+    for sec in a["sections"]:
+        lead += f'<h2 id="{_e(sec["id"])}">{_e(sec["heading"])}</h2>' + "".join(f"<p>{_e(x)}</p>" for x in sec["paragraphs"])
+    lead += "<h2>Questions people ask</h2>" + "".join(f"<h3>{_e(f['q'])}</h3><p>{_e(f['a'])}</p>" for f in a["faq"])
+    lead += "<h2>Sources</h2><ol>" + "".join(f'<li>{_e(s["publisher"])}, <a href="{_e(s["url"])}" rel="noopener" target="_blank">{_e(s["title"])}</a>, {_e(s["date"])}.</li>' for s in a["sources"]) + "</ol>"
+    lead += f'<p><a href="/blog/pdf/{_e(a["slug"])}.pdf">Download this article as a PDF</a> · <a href="/blog">More from the FinLit blog</a></p><p>{_e(BLOG_DISCLAIMER)}</p>'
+    byline = f"FinLit research team · {say_day(_day(a['date']))} · {a['cat']}"
+    body = _body(a["title"], [a["dek"], byline], NAV[:5], path, lead=lead, lead_links=("/blog", "more from the finlit blog"))
+    return Rendered(200, _head(base, path, title, a["description"], True, ld, "article", image=image, extra=extra), body, "index", title)
+
+
 def not_found(base: str) -> Rendered:
     return Rendered(404, _head(base, "", f"Page not found | {BRAND}", "This page does not exist.", False, []), "", "noindex", "Page not found")
 
@@ -864,6 +933,9 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     for slug, changed in journal:                     # task #535: each published News Journal post, dated by its last change
         if JOURNAL_POST.match(f"news/journal/{slug}"):
             add(f"news/journal/{slug}", changed, "monthly", "0.6")
+    from .blog_articles import ARTICLES as BLOG
+    for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
+        add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
     for code in funds:
         add(f"funds/{code}", today, "weekly", "0.5")
     for lt in letters:

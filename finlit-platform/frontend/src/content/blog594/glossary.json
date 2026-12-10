@@ -1,0 +1,82 @@
+{
+ "repo": [
+  "Repo rate",
+  "The rate at which the RBI lends money to banks for short periods. When it rises, borrowing usually gets dearer across the economy."
+ ],
+ "mpc": [
+  "Monetary Policy Committee",
+  "The six-member RBI panel that sets the repo rate: three from the RBI, including the Governor, and three outside members."
+ ],
+ "bps": [
+  "Basis points",
+  "One basis point is 0.01 percentage point. So 50 basis points is half a percentage point, such as 5.50% to 6.00%."
+ ],
+ "tight": [
+  "Calibrated tightening",
+  "The RBI signalling that it may keep raising rates step by step, watching each new set of data before it moves."
+ ],
+ "float": [
+  "Floating rate",
+  "A loan rate that moves with a benchmark such as the repo rate, so your EMI or loan tenure can change."
+ ],
+ "dur": [
+  "Duration",
+  "How sensitive a bond or debt fund is to interest rates. The higher the duration, the more its price moves when rates change."
+ ],
+ "cover": [
+  "Interest cover",
+  "How many times a company’s operating profit covers its interest bill. A low number means interest eats a big share of profit."
+ ],
+ "stop": [
+  "Stoppage ratio",
+  "SIPs stopped or completed in a month, divided by new SIPs started that month. Above 100% means more ended than began."
+ ],
+ "sip": [
+  "SIP",
+  "Systematic investment plan: investing a fixed amount in a mutual fund at regular intervals, usually every month."
+ ],
+ "aum": [
+  "AUM",
+  "Assets under management: the total market value of the money a fund, or the whole industry, manages."
+ ],
+ "netflow": [
+  "Net inflows",
+  "Money put into funds minus money taken out over the same period."
+ ],
+ "fii": [
+  "FIIs",
+  "Foreign institutional investors: overseas funds and institutions that buy and sell Indian shares and bonds."
+ ],
+ "smallcap": [
+  "Small-cap fund",
+  "A fund that mostly holds smaller listed companies. Their prices tend to swing more than those of large companies."
+ ],
+ "etf": [
+  "ETF",
+  "Exchange-traded fund: a fund that tracks something, such as gold or an index, and trades on the stock exchange like a share."
+ ],
+ "fof": [
+  "Fund of funds",
+  "A mutual fund that invests in other funds. A gold fund of funds buys units of gold ETFs, so you do not need a demat account."
+ ],
+ "te": [
+  "Tracking error",
+  "How far a fund’s returns drift from what it tracks, such as the price of gold. Smaller is better."
+ ],
+ "ter": [
+  "Expense ratio",
+  "The yearly fee a fund charges, as a percentage of your investment. It is taken out whether the fund does well or not."
+ ],
+ "folio": [
+  "Folio",
+  "An investor’s account number with a fund house. One person can hold several folios."
+ ],
+ "sdf": [
+  "Standing deposit facility",
+  "Where banks can park spare money with the RBI overnight. Its rate sets the floor for short-term rates."
+ ],
+ "ebr": [
+  "External benchmark",
+  "A rate set outside the bank, such as the repo rate, that a floating-rate loan is linked to."
+ ]
+}
