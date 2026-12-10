@@ -48,7 +48,7 @@ const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Conc
 const OFF_MENU = new Set(["/xirr-calculator"]);
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
 /** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
-const ADDED = new Set(["/news/journal", "/sip-pulse", "/world/sources", "/world/gauges"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges
+const ADDED = new Set(["/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets
 /** Task #553 (header-menus.json, 6 Dec 2026, after the pack): Sector Pulse and Sector Rotation moved from Markets & economy to their own Sectors group
  *  (shown in Research, and after Analyse a company in the side menu); Markets today (/markets) joined Markets & economy as its first page, with the
  *  group's new line. Compared here without those changes, which are checked on their own below. */
@@ -104,11 +104,11 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect(sectionById("sectors")!.pages.map((p) => [p.label, p.to, !!p.gold])).toEqual(packSectors.map((p) => [p.name, p.link, true]));
     expect(sectionById("markets")!.pages[0].to).toBe("/markets");
   });
-  it("50 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added), 52 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(50);
-    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Markets today", "Global Desk sources", "FinLit gauges", "News Journal", "SIP Pulse"]);
+  it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
+    expect(PAGES).toHaveLength(51);
+    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Markets today", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "SIP Pulse"]);
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
-    expect(SEARCHABLE).toHaveLength(52);
+    expect(SEARCHABLE).toHaveLength(53);
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
     // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe, Sortino and /timeline too
     const before = MENU.flatMap((g) => g.items.map((i) => i.to));
@@ -446,7 +446,8 @@ describe("styles (nav43.css)", () => {
     expect(css).toMatch(/\.nv-item:hover \.nv-i[^{]*\{ border-color: var\(--ui-info-ink\);/);   // a hovered row's ring stays stronger than the resting one
   });
   it("layers: menus on the popover layer (400), toasts on 500; task #553: the old top bar, its mega menus and Upgrade are gone with it", () => {
-    expect(css).toMatch(/\.nv-fly \{ position: fixed; z-index: var\(--z-popover, 400\);/);
+    // task #630 (point 8): the flyout sits one step under the popover layer, so a page's (i) explanation (.pop, 400) opens above it
+    expect(css).toMatch(/\.nv-fly \{ position: fixed; z-index: calc\(var\(--z-popover, 400\) - 1\);/);
     expect(css).toMatch(/\.nv-toast \{[^}]*z-index: var\(--z-toast, 500\);/);
     expect(css).not.toMatch(/\.nv-topbar|\.nv-mega|\.nv-up\b|\.nv-av-btn/);
   });

@@ -1,7 +1,8 @@
 // Task #205: "What Your Growth Assumption Tells You", the collapsible section under the P/E, EPS & PEG calculator's results. For each of the four results
 // (EPS, P/E, PEG, Implied 5Y EPS) it says whether the growth assumption moves it, which way it moved from the previous growth rate, by how much, and why,
 // in one short line. The comparison holds the company inputs fixed, so only the growth assumption's own effect is shown. Describes figures; never advice.
-import { MINUS, fix2, futureEps, peg as pegOf, round2 } from "./epsCalc";
+import { MINUS, futureEps, peg as pegOf, round2 } from "./epsCalc";
+import { multText, numText, rateText, ratioText, rupees } from "./epsFormat";
 import { nf } from "./format";
 
 export type Dir = "up" | "down" | "same" | "na";
@@ -12,10 +13,11 @@ export type TellRow = {
   /** the change in words ("−0.30", "+16.2%", "No change") */ change: string;
   why: string;
 };
-export type Tells = { growth: number | null; prev: number | null; moved: number; rows: TellRow[]; headline: string };
+/** `basis` (task #630, point 5): one line saying what the comparison is against (0% growth, or the previous rate). */
+export type Tells = { growth: number | null; prev: number | null; moved: number; rows: TellRow[]; headline: string; basis: string | null };
 
-const rs = (v: number) => (v < 0 ? MINUS + "₹" : "₹") + nf(Math.abs(Number(fix2(v))), 2);
-const mult = (v: number) => nf(Number(fix2(v)), 2) + "x";
+// task #630: the same figures as the cards (4 significant digits under ₹1, compact when huge, "<0.01" for a tiny ratio)
+const rs = rupees, mult = multText, fix2 = ratioText;
 const signed = (v: number, digits = 2) => { const r = round2(v); return (r > 0 ? "+" : r < 0 ? MINUS : "") + nf(Math.abs(r), digits); };
 const g1 = (g: number) => nf(g, Number.isInteger(g) ? 0 : 1) + "%";
 const dirOf = (a: number, b: number): Dir => { const d = round2(b) - round2(a); return d > 0 ? "up" : d < 0 ? "down" : "same"; };
@@ -44,7 +46,8 @@ export function growthTells(e: number | null, pe: number | null, growth: number 
   else if (!has || growth <= 0) { pegRow.change = "Not meaningful"; pegRow.why = "PEG divides the P/E by growth, so it says nothing when the growth assumed is zero or negative."; }
   else if (!cmp || pPrev == null) {
     pegRow.change = cmp ? `Now meaningful at ${g1(growth)}` : "Change the growth to compare";   // cmp here: the previous rate gave no PEG (zero or negative growth)
-    pegRow.why = `PEG = P/E ÷ growth (${fix2(pe)} ÷ ${nf(growth, 1)}). A higher growth rate gives a lower PEG: you pay fewer times earnings for each point of growth assumed.`;
+    if (cmp) pegRow.before = "Not meaningful";   // task #630: shown as a change, and counted as one
+    pegRow.why = `PEG = P/E ÷ growth (${numText(round2(pe))} ÷ ${rateText(growth)}). A higher growth rate gives a lower PEG: you pay fewer times earnings for each point of growth assumed.`;
   } else {
     pegRow.dir = dirOf(pPrev, pNow as number); pegRow.before = fix2(pPrev); pegRow.change = signed(round2(pNow as number) - round2(pPrev));   // the difference of the figures shown, so they add up
     pegRow.why = growth > prev
@@ -67,9 +70,13 @@ export function growthTells(e: number | null, pe: number | null, growth: number 
   }
   rows.push(f);
 
-  const moved = rows.filter((r) => r.dir === "up" || r.dir === "down").length;
+  // task #630 (point 5): counted from the figures the rows show, so "Not meaningful → 2.43" counts as a change ("1 of 4" was wrong when PEG became meaningful)
+  const moved = rows.filter((r) => r.before != null && r.before !== r.now).length;
+  const basis = !cmp ? null : prev === 0
+    ? "The comparison is against 0% growth: today's EPS held flat for 5 years, with today's company inputs fixed."
+    : `The comparison is against your previous rate of ${g1(prev as number)}, with today's company inputs fixed.`;
   const headline = !has ? "Enter a valid growth rate to see what it changes."
     : !cmp ? `Your growth assumption is ${g1(growth)}. It moves PEG and Implied 5Y EPS; EPS and P/E stay as they are. Change it, or pick a quick percentage, to see by how much.`
     : `Growth ${growth > prev ? "raised" : "lowered"} from ${g1(prev)} to ${g1(growth)}: ${moved} of 4 results change; EPS and P/E stay the same.`;
-  return { growth, prev: cmp ? prev : null, moved, rows, headline };
+  return { growth, prev: cmp ? prev : null, moved, rows, headline, basis };
 }

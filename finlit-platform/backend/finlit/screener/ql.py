@@ -26,13 +26,14 @@ from typing import Any, Dict, List, Optional, Tuple
 from ..auth.entitlements import part_of
 from .catalog import BY_KEY, GROUP_LABEL, allowed, offered
 from .qaliases import ALIAS, ALIAS_TEXT, PREFIXES, UNIT_WORDS, norm
+from . import qcompare   # Phase 2 pack 04 (flag p2_compare): the new fields' names and kinds, read only when `extra` is asked for
 
 MAX_CHARS = 2000
 MAX_CONDITIONS = 30
 CMP_OPS = (">", ">=", "<", "<=", "=", "!=")
 OP_WORDS = {">": "is greater than", ">=": "is at least", "<": "is less than", "<=": "is at most", "=": "is equal to", "!=": "is not equal to"}
 UNIT_NAME = {"pct": "a percentage (%)", "Cr": "an amount in ₹ crore", "Rs": "an amount in rupees (₹)", "x": "a multiple (times)", "d": "a number of days",
-             "n": "a count", "pts": "a score in points", "flag": "a yes/no answer"}
+             "n": "a count", "pts": "a score in points", "flag": "a yes/no answer", **qcompare.DIM_NAMES}
 SUFFIX_TEXT = {"pct": "%", "Cr": "Cr", "Rs": "₹", "x": "x", "d": "days", "flag": "yes/no"}
 # ownership changes are measured in percentage points: "Promoter holding change > 2%" reads naturally
 PCT_POINTS = {k for k, m in BY_KEY.items() if m.unit == "pts" and (m.group == "ownership" or k == "opm_change")}
@@ -205,24 +206,25 @@ def _is(tok: Tok, word: str) -> bool:
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ suggestions
-def suggest(phrase: str, limit: int = 3) -> List[str]:
+def suggest(phrase: str, limit: int = 3, alias: Optional[Dict[str, str]] = None) -> List[str]:
     """Up to `limit` real metric keys closest to a phrase the member typed: by spelling, and by shared words."""
+    table = ALIAS if alias is None else alias   # the Phase 2 table when the new fields are offered
     q = norm(phrase)
     if len(q) < 2:
         return []
     score: Dict[str, float] = {}
-    for n in difflib.get_close_matches(q, list(ALIAS), n=16, cutoff=0.6):
-        k = ALIAS[n]
+    for n in difflib.get_close_matches(q, list(table), n=16, cutoff=0.6):
+        k = table[n]
         score[k] = max(score.get(k, 0), difflib.SequenceMatcher(None, q, n).ratio())
     words = [w for w in re.findall(r"[a-z0-9]+", phrase.lower()) if len(w) >= 3 and w not in STOP_WORDS]
     if words:
-        for n, k in ALIAS.items():
+        for n, k in table.items():
             hit = sum(1 for w in words if w in n)
             if hit:
                 s = 0.45 + 0.4 * hit / len(words) - min(0.2, max(0, len(n) - len(q)) / 120)
                 score[k] = max(score.get(k, 0), s)
     if len(q) >= 3:   # the phrase is part of a longer name ("operating" -> operating margin)
-        for n, k in ALIAS.items():
+        for n, k in table.items():
             if q in n:
                 score[k] = max(score.get(k, 0), 0.5 + 0.3 * len(q) / len(n))
     score = {k: v for k, v in score.items() if BY_KEY[k].group != "model"}   # task #283: the retired score is never suggested
@@ -236,8 +238,9 @@ def suggestion_text(key: str) -> str:
 
 # ------------------------------------------------------------------------------------------------------------------------------ parser
 class Parser:
-    def __init__(self, text: str):
+    def __init__(self, text: str, extra: bool = False):
         self.text = text
+        self.alias, self.prefixes = (qcompare.ALIAS_X, qcompare.PREFIXES_X) if extra else (ALIAS, PREFIXES)
         self.toks, self.problems = tokenize(text)
         self.i = 0
         self.depth = 0
@@ -526,11 +529,11 @@ class Parser:
                 break
             if piece:
                 buf += piece
-                if buf not in PREFIXES:
+                if buf not in self.prefixes:
                     break
             j += 1
-            if (piece or t.kind == "RP") and depth == 0 and buf in ALIAS:
-                best = (ALIAS[buf], j)
+            if (piece or t.kind == "RP") and depth == 0 and buf in self.alias:
+                best = (self.alias[buf], j)
         return best
 
     def unknown_extent(self, i: int) -> int:
@@ -552,7 +555,7 @@ class Parser:
     def unknown_metric(self, start_tok: int, end_tok: int, shorter: Optional[str] = None) -> Err:
         s, e = self.toks[start_tok].start, self.toks[end_tok - 1].end
         phrase = self.text[s:e]
-        keys = suggest(phrase)
+        keys = suggest(phrase, alias=self.alias)
         if shorter and shorter not in keys:
             keys = [shorter] + keys[:2]
         fixes = [fix(f"Use {suggestion_text(k)}", s, e, suggestion_text(k)) for k in keys]
@@ -674,9 +677,9 @@ class Parser:
         return Num(value, unit, start, end, self.text[start:end])
 
 
-def parse(text: str) -> Tuple[Optional[Node], List[Problem]]:
-    """Text to (tree, problems). The tree is None for an empty query; a tree with problems must not be run."""
-    p = Parser(text)
+def parse(text: str, extra: bool = False) -> Tuple[Optional[Node], List[Problem]]:
+    """Text to (tree, problems). The tree is None for an empty query; a tree with problems must not be run. `extra`: also read the Phase 2 fields."""
+    p = Parser(text, extra)
     node = p.parse_query()
     if node is None and not p.problems:
         p.problems.append(Problem("empty", "Type a query, or pick an example below. For instance: Market cap > 500 AND P/E < 15.", 0, 0))
@@ -702,6 +705,8 @@ def fmt_in(x: float) -> str:
 
 
 def metric_dim(key: str) -> str:
+    if key in qcompare.DIMS:   # Piotroski F, Beneish M, Altman Z: each a kind of its own
+        return qcompare.DIMS[key]
     m = BY_KEY[key]
     if m.unit == "%":
         return "pct"
@@ -996,11 +1001,12 @@ def _back(pos: int, spans: List[Tuple[int, int, int, int]]) -> int:
     return pos
 
 
-def analyze(text: str, plan: str = "gold") -> Analysis:
-    """Parse and check a query for a member on `plan`. Every problem is returned together, sorted by position. Typed sizes are read as their ranges."""
+def analyze(text: str, plan: str = "gold", extra: bool = False) -> Analysis:
+    """Parse and check a query for a member on `plan`. Every problem is returned together, sorted by position. Typed sizes are read as their ranges.
+    `extra`: the Phase 2 pack 04 fields can be used (only while the p2_compare switch is shown to the caller)."""
     typed = text
     text, spans = expand_sizes(text) if SIZE_WORD.search(text) else (text, [])
-    a = _analyze(text, plan)
+    a = _analyze(text, plan, extra)
     if not spans:
         return a
     for p in a.problems:
@@ -1009,11 +1015,11 @@ def analyze(text: str, plan: str = "gold") -> Analysis:
     return Analysis(typed, a.root, a.problems)
 
 
-def _analyze(text: str, plan: str = "gold") -> Analysis:
+def _analyze(text: str, plan: str = "gold", extra: bool = False) -> Analysis:
     if len(text) > MAX_CHARS:
         return Analysis(text, None, [Problem("too_long", f"This query is {len(text):,} characters long; the limit is {MAX_CHARS:,}. Shorten it or split it into two baskets.",
                                              MAX_CHARS, len(text))])
-    root, problems = parse(text)
+    root, problems = parse(text, extra)
     if root is not None:
         errors = [p for p in problems if p.severity == "error"]
         # semantic checks only make sense on a tree that parsed; a tree with holes is still checked for plan locks and unit slips we can see
