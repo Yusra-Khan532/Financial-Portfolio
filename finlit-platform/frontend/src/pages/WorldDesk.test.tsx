@@ -238,6 +238,14 @@ describe("the Global Desk (Part 6)", () => {
     expect(box.value).toBe("");
   });
 
+  it("moves the cursor to a story opened from the address", async () => {
+    show("/world?story=2");
+    const t = await table();
+    const rows = within(t).getAllByRole("row").slice(1);
+    expect(rows[1].getAttribute("aria-selected")).toBe("true");
+    expect(rows[0].getAttribute("aria-selected")).toBe("false");
+  });
+
   it("opens the pane as a full-screen sheet on a phone", async () => {
     vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("max-width: 899px"), addEventListener: () => {}, removeEventListener: () => {} }));
     show("/world?story=1");

@@ -30,8 +30,8 @@
 /* the breaking strip: the official wire's newest items, scrolled sideways inside its own box */
 .wdk-brk { margin-top: 12px; display: flex; align-items: stretch; gap: 10px; min-width: 0; padding: 8px 10px; border: 1px solid var(--border);
   border-left: 3px solid var(--gold); border-radius: var(--r-card); background: var(--s1); }
-.wdk-brk-h { flex: none; display: grid; align-content: center; font-size: var(--fs-13) !important; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-.wdk-brk-h span { font-size: var(--fs-12); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.wdk .wdk-brk-h { flex: none; display: grid; align-content: center; font-family: var(--sans); font-size: var(--fs-13) !important; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.wdk .wdk-brk-h span { font-size: var(--fs-12); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }
 .wdk-brk-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; overflow-x: auto; min-width: 0; scrollbar-width: thin; }
 .wdk-brk-list li { flex: 0 0 300px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; font-size: var(--fs-13); line-height: var(--lh-13, 1.4); }
 .wdk-brk-list time { color: var(--muted); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
@@ -83,7 +83,9 @@
 .wdk-t thead th:nth-child(3) { width: 76px; text-align: center; }
 .wdk-t thead th:nth-child(4) { width: 130px; }
 .wdk-t thead th:nth-child(5) { width: 96px; }
-.wdk-t td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; font-size: var(--fs-13); }
+.wdk-t td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: var(--fs-13); white-space: normal; }
+.wdk-t td:first-child, .wdk-t th:first-child { position: static; }
+.wdk-t thead th:first-child, .wdk-t thead th:last-child { border-radius: 0; }
 .wdk-row { cursor: pointer; }
 .wdk-row:hover td { background: color-mix(in srgb, var(--text) 3%, transparent); }
 .wdk-row.wdk-on td { background: color-mix(in srgb, var(--gold) 10%, transparent); }

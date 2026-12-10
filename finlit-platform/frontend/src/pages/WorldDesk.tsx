@@ -148,15 +148,15 @@ function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
 function Row({ s, sel, onOpen, now }: { s: DeskStory; sel: boolean; onOpen: () => void; now: number }) {
   return (
     <tr className={`wdk-row${sel ? " wdk-on" : ""}`} aria-selected={sel} data-id={s.id} onClick={onOpen}>
-      <td className="wdk-c-time"><time dateTime={s.lastSeen} title={s.lastSeenFull}>{s.lastSeenText}</time><span>{ago(s.lastSeen, now)}</span></td>
-      <td className="wdk-c-story">
+      <td className="wdk-c-time fp-l"><time dateTime={s.lastSeen} title={s.lastSeenFull}>{s.lastSeenText}</time><span>{ago(s.lastSeen, now)}</span></td>
+      <td className="wdk-c-story fp-l">
         {s.entities.length > 0 && <ul className="wdk-ents" aria-label="Names">{s.entities.slice(0, 4).map((e) => <li key={e.id}>{e.name}</li>)}</ul>}
         <button type="button" className="wdk-h" onClick={(e) => { e.stopPropagation(); onOpen(); }} lang={s.lead.language}>{s.title}</button>
         {s.summary && <p className="wdk-line">{s.summary.text}</p>}
         <p className="wdk-src">{s.lead.outlet}</p>
       </td>
       <td className="wdk-c-out"><b>{s.outlets}</b><span>{s.outlets === 1 ? "outlet" : "outlets"}</span>{s.official && <span className="wdk-pill wdk-pill-off">Official</span>}</td>
-      <td className="wdk-c-drv">{s.driver ? <span className="wdk-tag">{s.driver.name}</span> : <span className="wdk-dash" aria-label="No driver">—</span>}</td>
+      <td className="wdk-c-drv">{s.driver ? <span className="wdk-tag" title={s.driver.name}>{s.driver.name}</span> : <span className="wdk-dash" aria-label="No driver">—</span>}</td>
       <td className="wdk-c-imp"><ImportanceMark s={s} /></td>
     </tr>
   );
@@ -185,6 +185,10 @@ export function WorldDeskPage() {
   const storyId = Number(params.get("story")) || null;
   const stories = useMemo(() => list.data?.stories || [], [list.data]);
   const [cursor, setCursor] = useState(0);
+  useEffect(() => {        // a story opened from the address, the breaking strip or Back: the cursor follows it when it is in the table
+    const i = storyId ? stories.findIndex((s) => s.id === storyId) : -1;
+    if (i >= 0) setCursor(i);
+  }, [storyId, stories]);
   const [showFilters, setShowFilters] = useState(false);
   const [q, setQ] = useState(params.get("q") || "");
   const search = useRef<HTMLInputElement>(null);
@@ -279,7 +283,7 @@ export function WorldDeskPage() {
               <p className="wdk-count" aria-live="polite">{list.data ? `${list.data.total} ${list.data.total === 1 ? "story" : "stories"}, most important for India first` : ""}</p>
               {!stories.length ? <p className="wdk-none">{nActive || tab !== "world" ? "No story matches these filters in this time window. Remove a filter or widen the time." : "No stories yet: reports are grouped every ten minutes, and the first stories appear after the next run."}</p> : (
                 <table className="wdk-t">
-                  <thead><tr><th scope="col">Time (IST)</th><th scope="col">Story</th><th scope="col">Outlets</th><th scope="col">Driver</th><th scope="col">Importance</th></tr></thead>
+                  <thead><tr><th scope="col" className="fp-l">Time (IST)</th><th scope="col" className="fp-l">Story</th><th scope="col">Outlets</th><th scope="col">Driver</th><th scope="col">Importance</th></tr></thead>
                   <tbody>{stories.map((s, i) => <Row key={s.id} s={s} sel={i === cursor || s.id === storyId} now={now} onOpen={() => { setCursor(i); openStory(s.id); }} />)}</tbody>
                 </table>)}
               {list.data && list.data.total > stories.length && <p className="wdk-more">Showing the first {stories.length} of {list.data.total}. Narrow the filters to see the others.</p>}
