@@ -20,7 +20,7 @@ vi.mock("../three/support", () => ({ supports3d: () => false, whenIdle: () => ()
 // the chart itself is tested on its own (ChartPanel.test.tsx): here only what the page hands it
 vi.mock("../components/screener/ChartPanel", () => ({ ChartPanel: ({ row, extra, onClose, onStep }: { row: { symbol: string }; extra?: React.ReactNode; onClose: () => void; onStep?: (d: 1 | -1) => void }) => (
   <aside aria-label="Chart panel"><h2>{row.symbol}</h2><button onClick={onClose}>Close panel</button><button onClick={() => onStep?.(1)}>Next company</button>{extra}</aside>) }));
-import { ScreenerPro } from "./ScreenerPro";
+import { bandRowShows, bandsOf, ScreenerPro } from "./ScreenerPro";
 
 const STATS = { min: 0, p10: 5, p25: 10, p50: 20, p75: 40, p90: 60, max: 100, n: 4000, hist: [1, 2, 3, 2, 1], p5: 2, p95: 80, scale: "linear" as const, hist30: Array.from({ length: 30 }, (_, i) => 30 - i) };
 const M = (key: string, label: string, o: Partial<MetricInfo> = {}): MetricInfo => ({ key, label, unit: "x", better: "lower", tier: "basic", say: `${label} explained`, digits: 1, locked: false, hidden: false, variants: null, stats: STATS, ...o });
@@ -365,6 +365,20 @@ describe("Tell me when a company joins (file 04 §9)", () => {
 });
 
 describe("the table (file 04 §5)", () => {
+  it("task #631 S1: with the standard Market cap column alone the header is one row, not 'Company · Market cap' twice", async () => {
+    mount(); await ready();
+    expect(heads()).toEqual(["Company", "Market cap"]);
+    expect(table().querySelector("thead tr.ssw-band")).toBeNull();   // before: a band row "Company | Market cap" over the same names
+    expect(table().querySelectorAll("thead tr")).toHaveLength(1);
+  });
+  it("task #631 S1: the band row shows only when it adds something (a band over 2+ columns, the technical scale, rules, custom ratios)", () => {
+    expect(bandRowShows(bandsOf(["market_cap"]), 0, 0)).toBe(false);
+    expect(bandRowShows(bandsOf(["market_cap", "prism_final"]), 0, 0)).toBe(false);   // one column a band: the band names repeat the columns
+    expect(bandRowShows(bandsOf(["market_cap", "pe", "pb"]), 0, 0)).toBe(true);      // "2 columns"
+    expect(bandRowShows(bandsOf(["market_cap", "prism_st_score"]), 0, 0)).toBe(true); // "1 technical pillar −100 to +100": the scale
+    expect(bandRowShows(bandsOf(["market_cap"]), 1, 0)).toBe(true);                   // "Your rules"
+    expect(bandRowShows(bandsOf(["market_cap"]), 0, 1)).toBe(true);                   // "Custom ratios"
+  });
   it("opens with the company and its market cap only (task #145); the other columns come from the Columns menu", async () => {
     mount(); await ready();
     expect(heads()).toEqual(["Company", "Market cap"]);
