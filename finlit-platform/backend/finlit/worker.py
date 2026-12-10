@@ -1321,6 +1321,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_wc.add_argument("--max-minutes", type=float, default=4.0, help="ask no summary after this long; the stories not reached are asked next run")
     p_wt = sub.add_parser("refresh-world-tag", help="every 10 minutes: the Global Desk's story impact tags; each new or changed story of the last 7 days matched to the world drivers by FinLit's rules, with what matched, into story_drivers (world/impact.py; docs/WORLD.md Part 10)")
     p_wt.add_argument("--max-minutes", type=float, default=2.0, help="start no new batch after this long; the stories not reached go first next run")
+    p_wgold = sub.add_parser("refresh-world-gold", help="nightly: the Global Desk's gold set; 300 labelled stories scored with the dictionary and rules the server holds, precision and recall for driver tags, entity links and India relevance into world_gold_runs (world/gold.py; docs/WORLD.md Part 12)")
+    p_wgold.add_argument("--max-minutes", type=float, default=2.0, help="kept for the supervisor's command line; one scoring takes seconds")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
@@ -1335,6 +1337,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
     p_is.add_argument("--task", choices=("factor-betas", "analog-stats"), default=None, help="only this task (with --force: default factor-betas)")
+    p_xe = sub.add_parser("exposure-extract", help="every 30 minutes on weekday nights: Global Desk cited extraction (Part 13b); reads stored annual reports (each new one within a month, then the 500 largest companies), chooses pages by keyword and table cues, asks the AI router's extract task for figures with exact quotes and keeps only quote-checked figures as waiting rows for review (world/exposure_extract.py; docs/WORLD.md Part 13b)")
+    p_xe.add_argument("--max-minutes", type=float, default=10.0, help="no new report after this long")
+    p_xe.add_argument("--limit", type=int, default=40, help="at most this many reports a run")
+    p_xe.add_argument("--symbol", action="append", default=None, help="read only this company's reports (may be given more than once)")
     p_gc = sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from their publishers' own free files (Federal Reserve Board H.15 US yields, the US Treasury's file only when the Board does not give them, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent; FRED only as the last fallback; lab/global_cues.py)")
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     p_wm = sub.add_parser("refresh-world-markets", help="every hour: the Global Desk's world data store (world_quotes_daily): the official series not fetched in the last 3 hours (world/series.py), the FBIL rupee and the market feeds (FRED index series, Twelve Data, EODHD; world/quotes.py) not fetched in the last 45 minutes, each day under its register source (world/markets.py; docs/WORLD.md Part 1)")
@@ -1706,6 +1712,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-gold":
+            from .world import gold as world_gold
+            from .mf import record_run
+            try:
+                result = await world_gold.check(store)
+            except Exception as e:      # the database itself; no outside service is asked
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-world-cluster":
             from .world import cluster as world_cluster
             from .mf import record_run
@@ -1809,6 +1825,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
             return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "exposure-extract":
+            from .world import exposure_extract
+            from .mf import record_run
+            try:
+                result = await exposure_extract.run(store, max_minutes=args.max_minutes, limit=args.limit, only=args.symbol)
+            except Exception as e:      # the database itself: a provider failing or a used-up quota is recorded per report, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-global-cues":
             from .lab import global_cues
             from .mf import record_run

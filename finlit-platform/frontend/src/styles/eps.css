@@ -28,14 +28,12 @@
 
 .eps-res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .eps-tile { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 14px 16px; background: var(--gain-soft); min-width: 0; }
-.eps-tile.alt { background: var(--gold-soft); }
 .eps-tile > div { display: grid; gap: 4px; min-width: 0; }
 .eps-tile span:not(.eps-ti) { font-size: var(--fs-14); font-weight: 600; display: flex; align-items: center; gap: 4px; }
 .eps-tile b { font: 500 var(--fs-28)/1.15 var(--mono); overflow-wrap: anywhere; }
 .eps-tile b.down { color: var(--loss); }
 .eps-tile small { font-size: var(--fs-13); color: var(--muted); overflow-wrap: anywhere; }
 .eps-ti { flex: none; color: var(--gain); margin-top: 2px; }
-.eps-tile.alt .eps-ti { color: var(--gold); }
 .eps-ti svg { width: 24px; height: 24px; --flic-w: 1.75px; }
 
 .eps-scen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -179,3 +177,68 @@
 .eps-gtw { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); }
 .eps-gtf { margin: 0; font-size: var(--fs-12); }
 @media (max-width: 640px) { .eps-gtl { grid-template-columns: minmax(0, 1fr); } .eps-gtb { padding: 0 12px; } .eps-gtp { padding: 0 12px 12px; } }
+
+/* ==========================================================================
+   Task #630: the P/E, EPS & PEG calculator's UI fixes (the team's 20 points). Scoped to .eps (and, for the side menu and the popover, to the page that
+   holds .wrap.eps), so no other page changes. Tests: pages/EpsCalculator630.test.tsx.
+   ========================================================================== */
+/* points 9, 12, 20: each field is label row / input / message line. The rows are shared across a grid row (subgrid), so an input sits level with its
+   neighbour however its label wraps; the label sits on the input; the message line is reserved, so an error never moves a field */
+.eps .eps-lab { align-self: end; min-width: 0; font-weight: 600; font-size: var(--fs-16); line-height: 1.35; }
+.eps .eps-lab > label { display: inline; }
+.eps .eps-lab > .info { vertical-align: -2px; }
+.eps .eps-msg { min-height: calc(var(--fs-13) * 1.45); }
+.eps .eps-msg > p { margin: 0; line-height: 1.45; }
+.eps .dcf-grid:has(> .eps-f) { align-items: end; }
+@supports (grid-template-rows: subgrid) {
+  .eps .dcf-grid:has(> .eps-f) { align-items: stretch; row-gap: 10px; }
+  .eps .dcf-grid > .eps-f { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 6px; }
+}
+/* point 12: an invalid field shows it (red border, also while focused), as its aria-invalid says */
+:root .eps .eps-f.has-err .dcf-in input, :root .eps .eps-f input[aria-invalid="true"] { border-color: var(--loss); box-shadow: inset 0 0 0 1px var(--loss); }
+/* point 20: the (i) keeps the site's 18 px circle (InfoButton) and has a 24 x 24 hit area */
+@media (hover: hover) and (pointer: fine) { .eps .info::after { inset: -3px; } }
+
+/* points 7, 13: one empty state (— and a short reason) and one height for the four cards; figures never break inside a number and shrink to fit */
+.eps .eps-tile { min-height: 132px; }
+.eps .eps-tile > div { flex: 1 1 auto; }
+.eps .eps-tile b { overflow-wrap: normal; word-break: normal; }   /* a figure breaks only at the space before its unit (₹1.76 / lakh cr), never inside the number */
+@media (min-width: 1101px) and (max-width: 1440px) { .eps .eps-tile b { font-size: var(--fs-24); } }   /* four narrow cards in a row */
+.eps .eps-tile b.na { color: var(--muted); }
+.eps .eps-tile small { overflow-wrap: normal; word-break: normal; }
+.eps .eps-kpis b { overflow-wrap: normal; word-break: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eps .eps-kpis b.na { white-space: normal; }
+
+/* point 4: the P/E table fits its card (fixed layout, the last header wraps); point 19: cells in the middle, one stripe, one highlight for Base and Current */
+.eps .eps-st { table-layout: fixed; }
+:root .eps .eps-st :is(th, td) { vertical-align: middle; line-height: 1.4; background: transparent; border-bottom: 1px solid var(--border); }
+:root .eps .eps-st thead th { background: var(--s2); white-space: normal; overflow-wrap: anywhere; }
+:root .eps .eps-st tbody tr:nth-child(even) > * { background: color-mix(in srgb, var(--s2) 55%, transparent); }
+:root .eps .eps-st tbody tr.cur > * { background: var(--gain-soft); font-weight: 600; }
+:root .eps .eps-st tbody tr.cur > :first-child { box-shadow: inset 3px 0 0 var(--gain); }
+.eps .eps-st .eps-pill { vertical-align: middle; line-height: 1.3; }
+
+/* point 18: the five quick picks stay on one row */
+.eps .eps-picks { flex-wrap: nowrap; gap: 6px; }
+.eps .eps-picks > span { flex: none; white-space: nowrap; }
+.eps .eps-picks button { flex: 1 1 0; min-width: 0; padding: 8px 4px; }
+
+/* point 5: the comparison's basis, under the headline */
+.eps-gtbase { margin: -6px 0 0; font-size: var(--fs-13); color: var(--muted); }
+
+/* point 11: the tab bar sticks only inside the calculator (tabs, strip and panels), not over the disclaimer or the questions; a smaller gap under the page */
+.eps .eps-calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; min-width: 0; }
+.wrap.dcf.eps { padding-bottom: 8px; }
+/* point 11: on this page the side menu stays in view down to the questions: the layout's disclaimer and questions sit outside the shell, so the shell's
+   two columns move up to <main> here (the menu spans the page, the disclaimer and the questions) and the menu's own sticky box keeps it on screen */
+@media (min-width: 861px) {
+  main:has(> .shell.is-side .wrap.eps) { display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1528px) minmax(0, 1fr); align-items: start; }
+  main:has(> .shell.is-side .wrap.eps):has(.nv-side.is-all) { grid-template-columns: minmax(0, 1fr) 320px minmax(0, 1320px) minmax(0, 1fr); }
+  main:has(> .shell.is-side .wrap.eps) > * { grid-column: 1 / -1; min-width: 0; }
+  main:has(> .shell.is-side .wrap.eps) > .shell { display: contents; }
+  main:has(> .shell.is-side .wrap.eps) > .shell .nv-panel:not(.is-float) { grid-column: 2; grid-row: span 3; }
+  main:has(> .shell.is-side .wrap.eps) > .shell > .shell-main, main:has(> .shell.is-side .wrap.eps) > :is(.pgd593, .pfq) { grid-column: 3; padding-left: 0; margin-left: 0; margin-right: 0; }   /* auto side margins would shrink a grid item to its content */
+}
+
+/* point 10: in this page's explanations the formula box uses the full width */
+:root:has(.wrap.eps) .pop .fx { display: block; width: 100%; max-width: none; box-sizing: border-box; grid-column: 1 / -1; }

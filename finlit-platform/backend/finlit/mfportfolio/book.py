@@ -16,7 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 from decimal import Decimal
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
 from fastapi import Depends, Request
 from pydantic import BaseModel, Field
@@ -51,7 +51,21 @@ def pf_set(pf: Optional[str]) -> Optional[frozenset]:
 
 def open_lots(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> List[Dict[str, Any]]:
     """What is left of each buy, first in, first out within each platform; pf None keeps every platform. A buy's cost is cut in proportion to what is left."""
+    return _fifo(lots, pf)[0]
+
+
+def cash_lines(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Task #629 (the XIRR): every buy as stored (its full amount paid) and every sale the first-in, first-out walk applies (its amount received), in the
+    platform(s) `pf` names (None: every platform). A sale larger than what was held then is left out here too, as it is from every other figure."""
+    pfs = pf_set(pf)
+    buys = [l for l in lots if (l.get("side") or "buy") == "buy" and (pfs is None or (l.get("pf") or DEFAULT_PF) in pfs)]
+    return buys + _fifo(lots, pf)[1]
+
+
+def _fifo(lots: List[Dict[str, Any]], pf: Optional[str]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """(what is left of each buy, the sales applied), first in, first out within each platform."""
     groups: Dict[str, List[Any]] = {}
+    sales: List[Dict[str, Any]] = []
     pfs = pf_set(pf)
     for i, l in enumerate(lots):
         p = l.get("pf") or DEFAULT_PF
@@ -69,6 +83,7 @@ def open_lots(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> List[Dict
                 continue
             if u > sum((b["units"] for b in live), Decimal(0)) + EPS:
                 continue                                          # larger than what was held then: left out
+            sales.append(l)
             while u > EPS and live:
                 b = live[0]
                 take = min(b["units"], u)
@@ -81,7 +96,7 @@ def open_lots(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> List[Dict
             if b["invested"] is not None and u0 > 0:
                 b["invested"] = (Decimal(str(b["invested"])) * b["units"] / u0).quantize(Decimal("0.01"))
             out.append(b)
-    return out
+    return out, sales
 
 
 async def platforms_of(conn, user_id: str) -> List[Dict[str, Any]]:

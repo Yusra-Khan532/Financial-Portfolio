@@ -48,6 +48,7 @@ import "../styles/task364c.css";   // task #364 PR C: page width, lower section,
 import { SIDE, SplitDivider, useSideWidth } from "../components/SplitDivider";
 import { CoLogo } from "../components/CoLogo";
 import { PLAN_FOR_SCREENER } from "../lib/planGates";
+import { ChecksBar, ChecksFoot, CheckCell, HeadTag, P2_KEYS, P2_UNIT, isP2, withChecks, type ChipId } from "./p2/ScreenerChecks";
 import { afterDot, capFirst } from "../lib/dots";
 import { keepParams, notHeldBy, withTraitsLink } from "../p2/traits/screenerLink";   // Phase 2 pack 03: filters from a "Stocks with similar traits" link (an option)
 import { TraitsFrom, useHeldChip } from "../p2/traits/ScreenerFrom";
@@ -187,6 +188,9 @@ export function ScreenerPro() {
   const prismOnly = data?.bandModel === "prism";
   const plan: Plan = data?.plan ?? "basic";
   const ask = (tier: Plan, why: string) => upgrade(tier, why);
+  // Phase 2 pack 05 (switch p2_checks): the three accounting-check chips, page state only (not in the address or a saved screen); none while the switch is off
+  const [acc, setAcc] = useState<ChipId[]>([]);
+  const accOn: ChipId[] = data?.p2Checks ? acc : [];
   const byKey = useMemo(() => new Map((data?.groups || []).flatMap((g) => g.metrics.map((m) => [m.key, m] as const))), [data]);
   // a Now / 3Y / 5Y / 7Y figure (P/E, P/B, Price / Sales) is one rule: every variant key leads back to the figure it belongs to
   const baseOf = useMemo(() => { const m = new Map<string, string>(); byKey.forEach((x) => x.variants && Object.values(x.variants).forEach((k) => m.set(k, x.key))); return (k: string) => m.get(k) ?? k; }, [byKey]);
@@ -199,9 +203,12 @@ export function ScreenerPro() {
   // columns: the visitor's own choice or the standard ones (company and market cap), then one for every rule (its current Now / 3Y / 5Y / 7Y figure)
   const base = useMemo(() => cols ?? standardColumns(data), [cols, data]);
   const ruleCols = rules.map((k) => chipColumn(byKey.get(k), byKey.get(k) ? periodOf(byKey.get(k)!) : undefined, byKey));
-  const columns = useMemo(() => tableColumns(base, F.ranges, ruleCols, (k) => !data || byKey.has(k)), [base, F.ranges, ruleCols.join(","), data, byKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Phase 2 pack 05: while an accounting-check chip is on, its three columns come after the live ones
+  const columns = useMemo(() => tableColumns(base, F.ranges, accOn.length ? [...ruleCols, ...P2_KEYS] : ruleCols, (k) => !data || byKey.has(k)), [base, F.ranges, ruleCols.join(","), data, byKey, accOn.length]); // eslint-disable-line react-hooks/exhaustive-deps
   // LTP carries the day's change under it: ask for it with the price, without a column of its own
-  const asked = useMemo(() => (columns.includes("price") && !columns.includes("ret_1d") && byKey.get("ret_1d") && !byKey.get("ret_1d")!.locked ? [...columns, "ret_1d"] : columns), [columns, byKey]);
+  const asked0 = useMemo(() => (columns.includes("price") && !columns.includes("ret_1d") && byKey.get("ret_1d") && !byKey.get("ret_1d")!.locked ? [...columns, "ret_1d"] : columns), [columns, byKey]);
+  // Phase 2 pack 05: M and Z say "n/a" for a lender, so the lender figure is asked for with them (no column of its own)
+  const asked = useMemo(() => ((asked0.includes("beneish_m") || asked0.includes("altman_z")) && !asked0.includes("is_bank") && byKey.get("is_bank") && !byKey.get("is_bank")!.locked ? [...asked0, "is_bank"] : asked0), [asked0, byKey]);
 
   const dq = useDebounced(f, 150), dqq = useDebounced(q, 250);
   const pkey = JSON.stringify([dq, sort, dqq]), page = pg.k === pkey ? pg.p : 0, setPage = (p: number) => setPg({ k: pkey, p });
@@ -226,11 +233,11 @@ export function ScreenerPro() {
   const dF = useMemo(() => stack(dq, ready.data?.screens), [dq, ready.data]);
   const safe = useMemo(() => ({ ...dF, ranges: Object.fromEntries(Object.entries(dF.ranges).filter(([k]) => known(k))) }), [dF, data]); // eslint-disable-line react-hooks/exhaustive-deps
   const safeSort = known(sort.key) || sort.key === "name" || sort.key === "symbol" || ratios.some((r) => r.id === sort.key) ? sort : { key: "market_cap", dir: "desc" as const };
-  const body = useMemo(() => ({ ...toBody(safe, safeSort, asked, dqq, page * PAGE, PAGE, ratios), ...(notHeld ? { not_held_by: notHeld } : {}) }), [safe, safeSort.key, safeSort.dir, asked, dqq, page, ratios, notHeld]); // eslint-disable-line react-hooks/exhaustive-deps
+  const body = useMemo(() => ({ ...withChecks(toBody(safe, safeSort, asked, dqq, page * PAGE, PAGE, ratios), accOn), ...(notHeld ? { not_held_by: notHeld } : {}) }), [safe, safeSort.key, safeSort.dir, asked, dqq, page, ratios, accOn.join(","), notHeld]); // eslint-disable-line react-hooks/exhaustive-deps
   const res = useScreen(body, !!data && asked.length > 0);
   const countWith = async (d: Draft): Promise<number> => {      // the drawer's live count: the companies the other rules leave that pass this ratio as well
     const others = ratios.filter((x) => x.id !== d.id), probe: CustomRatio = { ...d, id: ["r1", "r2", "r3", "r4"].find((x) => !others.some((r) => r.id === x)) as string };
-    const r = await apiSend<{ total: number }>("POST", "/api/screener/query", { ...toBody(safe, { key: "market_cap", dir: "desc" }, ["market_cap"], dqq, 0, 1, [...others, probe]), ...(notHeld ? { not_held_by: notHeld } : {}), funnel: false });
+    const r = await apiSend<{ total: number }>("POST", "/api/screener/query", { ...withChecks(toBody(safe, { key: "market_cap", dir: "desc" }, ["market_cap"], dqq, 0, 1, [...others, probe]), accOn), ...(notHeld ? { not_held_by: notHeld } : {}), funnel: false });
     return r.total;
   };
   const [chart, setChart] = useState<PanelRow | null>(null), [stepTo, setStepTo] = useState<"first" | "last" | null>(null);
@@ -267,7 +274,7 @@ export function ScreenerPro() {
   // Clear all (task #154: back to the normal screen): every filter, the screens that are on, the name search; a custom ratio the member built stays, as a
   // column, only its filter goes (the formula is their own work)
   const clearAll = () => {
-    setF(norm({})); setOrder([]); setFrom(null); setQ(""); setNotHeld(null);
+    setF(norm({})); setOrder([]); setFrom(null); setQ(""); setNotHeld(null); setAcc([]);
     if (ratios.some((r) => r.op !== "none")) setRatios(ratios.map((r) => (r.op === "none" ? r : { ...r, op: "none" as const })));
   };
   // task #402: the filter list's checkbox: its column, with every company's figure (no range); unticking takes the rule and its column off
@@ -392,8 +399,9 @@ export function ScreenerPro() {
   const inTopics = new Set(numGroups.flatMap((g) => g.metrics.filter((m) => !m.hidden && !m.locked).map((m) => m.key)));
   const asOfLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
   // task #542 (M9b): while the list loads the heading and lines say so in words, never "…" in place of a count
-  const sub = !data ? "Loading every listed company and its figures…" : nActive === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · Of ${listed} listed`
-    : `match all ${nActive} ${nActive === 1 ? "rule" : "rules"} · Of ${listed} listed${onScreens.length ? ` · ${capFirst(onScreens.length)} ready-made ${onScreens.length === 1 ? "screen" : "screens"} on` : ""}${from ? ` · Started from ${from}` : ""}`;
+  const nRun = nActive + accOn.length;   // Phase 2 pack 05: an accounting-check chip that is on is a rule too
+  const sub = !data ? "Loading every listed company and its figures…" : nRun === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · Of ${listed} listed`
+    : `match all ${nRun} ${nRun === 1 ? "rule" : "rules"} · Of ${listed} listed${onScreens.length ? ` · ${capFirst(onScreens.length)} ready-made ${onScreens.length === 1 ? "screen" : "screens"} on` : ""}${from ? ` · Started from ${from}` : ""}`;
   const stdCount = shown.filter((k) => base.includes(k)).length, ruleCount = shown.length - stdCount;
 
   return (
@@ -522,6 +530,8 @@ export function ScreenerPro() {
             </div>
             {chips.length > 0 && <div className="ssw-actv" aria-label="Your rules">{chips.map((c) => <span key={c.label} className={"ssw-a" + (c.label.startsWith("Screen: ") ? " is-screen" : "")} title={c.title}>{c.label}<button type="button" onClick={c.clear} aria-label={`Remove ${c.label}`}>×</button></span>)}
               {nOn >= 2 && <button type="button" className="ssw-clear" onClick={clearAll} aria-label={`Clear all ${nOn} filters`}>Clear all</button>}</div>}
+            {data?.p2Checks && <ChecksBar on={accOn} n={res.data ? total : null} of={data.total} locked={P2_KEYS.some((k) => byKey.get(k)?.locked)}
+              toggle={(id) => { if (P2_KEYS.some((k) => byKey.get(k)?.locked)) { ask(PLAN_FOR_SCREENER, "The accounting checks are part of every paid plan."); return; } setAcc((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id])); setPg({ k: "", p: 0 }); }} />}
             <div className="ssw-tbar">
               <input className="ssw-srch" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or symbol" aria-label="Search the results by name or symbol" />
               <span className="ssw-sp" />
@@ -529,7 +539,7 @@ export function ScreenerPro() {
               <span className="scr-cm"><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns{data ? ` · ${columns.length}` : ""} ▾</button>
                 {colMenu && data && <div className="scr-colmenu pl-colmenu" role="menu">
                   <label className="scr-find sm" style={{ margin: "0 0 8px" }}><Icon name="search" /><input value={colFind} onChange={(e) => setColFind(e.target.value)} placeholder="Find a column" aria-label="Find a column" /></label>
-                  {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
+                  {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || m.p2 || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
                   <button className="alx-link" onClick={() => pickCols(null)}>Back to the standard set</button></div>}</span>
             </div>
             {res.isError && err?.status !== 403 ? <div className="state"><h2>The screener is unavailable right now</h2><p>Please try again in a moment.</p><button className="btn" onClick={() => res.refetch()}>Try again</button></div>
@@ -544,7 +554,7 @@ export function ScreenerPro() {
                         b.kind === "size" ? "Market cap" : b.kind === "tech" ? <>{prismOnly ? "FinLit Prism · " : ""}{b.n} technical {b.n === 1 ? "pillar" : "pillars"}<small>−100 to +100</small></> : b.kind === "score" ? "FinLit Prism" : `${b.n} ${b.n === 1 ? "column" : "columns"}`}</th>)}{ruleCount > 0 && <th colSpan={ruleCount} className="rb">Your rules</th>}{ratios.length > 0 && <th colSpan={ratios.length} className="cr-th">Custom ratios</th>}<th aria-label="Report" /></tr>}
                       <tr className="ssw-hd"><th className="stick fp-l" aria-sort={sort.key === "name" ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}><button onClick={() => sortBy("name")}>Company <span className="ar">{sort.key === "name" ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button><small>Name · Size</small></th>
                         {shown.map((k) => { const m = byKey.get(k), isRule = !base.includes(k); return <th key={k} className={isRule ? "rb" : "xst-c-" + kindOf(k)} aria-sort={sort.key === k ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}>
-                          <button onClick={() => sortBy(k)} title={m?.say} aria-label={`Sort by ${m?.label}`}>{SHORT[k] ?? TECH_HEAD[k] ?? m?.label} <span className="ar">{sort.key === k ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button><small>{unitLine(k, m)}</small></th>; })}
+                          <button onClick={() => sortBy(k)} title={m?.say} aria-label={`Sort by ${m?.label}`}>{SHORT[k] ?? TECH_HEAD[k] ?? m?.label} <span className="ar">{sort.key === k ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button>{isP2(k) && <HeadTag k={k} />}<small>{isP2(k) ? P2_UNIT[k] : unitLine(k, m)}</small></th>; })}
                         {ratios.map((r) => <th key={r.id} className="cr-th"><button onClick={() => sortBy(r.id)} title={`${byKey.get(r.num)?.label ?? r.num} ÷ ${byKey.get(r.den)?.label ?? r.den}`} aria-label={`Sort by ${ratioLabel(r)}`}>{ratioLabel(r)} <span className="ar">{sort.key === r.id ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button></th>)}
                         <th className="ssw-rep"><span className="sr">Report</span></th></tr></thead>
                     <tbody>{rows.map((r) => (
@@ -554,12 +564,14 @@ export function ScreenerPro() {
                           if (k === "price") { const d = r.v.ret_1d; return <td key={k} className={isRule ? "rb" : ""}>{v == null ? "–" : fmtMetric(m!, v)}{d != null && <small className={"ssw-ch " + (d > 0 ? "up" : d < 0 ? "dn" : "")}>{(d > 0 ? "+" : d < 0 ? "−" : "") + nf(Math.abs(d), 1)}%</small>}</td>; }
                           if (k === "prism_final") return <td key={k} className={"ssw-iq" + (isRule ? " rb" : "")}>{v == null ? "–" : <><span className={"ssw-sc " + (PRISM_CLASS[r.pband ?? ""] ?? "")}>{Math.round(v)}</span>{r.pband && <small>{BAND_WORD[r.pband] ?? r.pband}</small>}</>}</td>;
                           if (TECH_COLS.includes(k)) { const w = trendWord(v), b = techBandOf(v); return <td key={k} className={"ssw-iq" + (isRule ? " rb" : " xst-c-tech")} title={v == null ? "No short or long price-trend reading yet for this company." : `${w} (${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(Math.abs(v), 0)} on a scale of −100 to +100), from the latest prices`}>{v == null || !w || !b ? "–" : <><span className={"ssw-sc " + TECH_PILL[b]}>{(v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 0)}</span><small>{w}</small></>}</td>; }
+                          if (isP2(k)) return <td key={k} className={isRule ? "rb" : "xst-c-" + kindOf(k)} title={v == null && !(k !== "piotroski_f" && (r.sector === "Financial Services" || r.v.is_bank === 1)) ? "Not enough figures" : undefined}><CheckCell k={k} v={v} row={r} m={m} /></td>;
                           return <td key={k} className={[tone(k, v), isRule ? "rb" : "xst-c-" + kindOf(k)].filter(Boolean).join(" ")} title={v == null ? emptyReason(k, r.full) : undefined}>{v == null || !m ? "–" : fmtMetric(m, v)}</td>; })}
                         {ratios.map((r2) => { const v = r.r?.[r2.id]; return <td key={r2.id} className="cr-td" title={v == null ? "No value: a figure is missing, or the bottom figure is zero or less" : undefined}>{v == null ? "–" : `${nf(v, Math.abs(v) >= 100 ? 1 : 2)}${r2.show === "pct" ? "%" : "×"}`}</td>; })}
                         <td className="ssw-rep"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} aria-label={`Open the report of ${r.name || r.symbol}`} title="Open the company report"><Icon name="notes" /></Link></td>
                       </tr>))}
                       {!rows.length && !tight && <tr><td colSpan={shown.length + ratios.length + 2} className="empty">No companies match all of these rules. Try loosening one, or <button className="alx-link" onClick={clearAll}>clear them all</button>.</td></tr>}
                     </tbody></table></HScroll></TableZoom>
+                  {(shown.includes("beneish_m") || shown.includes("altman_z")) && <ChecksFoot />}
                   {res.data.capped ? (
                     <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.data.limit} of {nf(total, 0)} matches.</b> Silver shows every match and unlocks every filter.</span>
                       <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match and use every filter on a paid plan.")}>Unlock with Silver</button></div>

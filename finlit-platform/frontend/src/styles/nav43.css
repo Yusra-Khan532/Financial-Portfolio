@@ -63,10 +63,11 @@
 }
 
 /* ---- flyouts (beside the side menu and All pages) ---- */
-.nv-fly { position: fixed; z-index: var(--z-popover, 400); box-sizing: border-box; background: var(--s1); color: var(--text); border: 1px solid var(--border);
+/* task #630 (point 8): one step under the popover layer, so a page's (i) explanation (.pop, 400) opens above an open flyout, never under it */
+.nv-fly { position: fixed; z-index: calc(var(--z-popover, 400) - 1); box-sizing: border-box; background: var(--s1); color: var(--text); border: 1px solid var(--border);
   font-family: var(--font-sans); letter-spacing: -.1px; box-shadow: var(--ui-nv-shadow-menu); }
 .nv-fly { width: 296px; max-height: calc(100dvh - 84px); overflow-y: auto; padding: 8px; border-radius: var(--r-card); }
-.nv-catch { position: fixed; inset: 0; z-index: calc(var(--z-popover, 400) - 1); background: transparent; }
+.nv-catch { position: fixed; inset: 0; z-index: calc(var(--z-popover, 400) - 2); background: transparent; }
 .nv-head { display: flex; align-items: flex-start; gap: 12px; padding: 8px 8px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--ui-nv-hair); }
 .nv-head-tile { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--ui-nv-gold-soft); color: var(--ui-nv-gold-text);
   box-shadow: inset 0 0 0 1px var(--ui-nv-gold-edge); }
@@ -90,9 +91,12 @@
 /* the i: a 24px circle with a serif italic i; its glyph always readable, its ring quiet until the row is hovered or focused */
 .nv-i { margin-right: 6px; cursor: pointer; background: var(--s1); border: 1px solid var(--ui-info-ring); color: var(--ui-info-ink); transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
 .nv-item:hover .nv-i, .nv-item:focus-within .nv-i, .nv-i[aria-expanded="true"] { border-color: var(--ui-info-ink); color: var(--text); }   /* task #508: still stronger than the resting ring */
-.nv-i:hover { background: var(--ui-nv-tip-bg); border-color: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg); }
+/* task #630 (point 16): on hover the i inverts to the tooltip's dark fill with a light glyph; the row's hover rule (.nv-item:hover .nv-i) used to win and
+   paint the glyph the colour of the fill, so it disappeared */
+.nv-i:hover, .nv-item:hover .nv-i:hover { background: var(--pop-bg); border-color: var(--pop-bg); color: var(--ui-nv-white); }
 @media (hover: none) { .nv-i { border-color: var(--ui-info-ring); } }
-.nv-tip { position: fixed; z-index: calc(var(--z-popover, 400) + 10); box-sizing: border-box; max-width: 240px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg);
+/* task #630 (point 16): the site's one dark tooltip (the page's .pop: --pop-bg with light text) in both themes; it was cream in the dark theme */
+.nv-tip { position: fixed; z-index: calc(var(--z-popover, 400) + 10); box-sizing: border-box; max-width: 240px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--pop-bg); color: var(--ui-nv-white);
   font: 400 13px/18px var(--font-sans); box-shadow: var(--ui-nv-shadow-menu); animation: nv-fade-in 140ms ease; }
 .nv-tip::before { content: ""; position: absolute; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); border-radius: var(--ui-r-mark); }
 .nv-tip.is-right::before { left: -4px; top: calc(50% - 5px); }
@@ -100,8 +104,8 @@
 
 /* ---- All pages: 300px, every section and page ---- */
 .nv-all { width: 300px; padding: 14px 8px 0; }
-.nv-all.is-float { position: fixed; left: 20px; top: calc(var(--shell-top-h, 65px) + 22px); margin: 0; z-index: calc(var(--z-popover, 400) - 2); box-shadow: var(--ui-nv-shadow-menu); }
-.nv-scrim { position: fixed; inset: 0; z-index: calc(var(--z-popover, 400) - 3); background: var(--ui-nv-scrim); }
+.nv-all.is-float { position: fixed; left: 20px; top: calc(var(--shell-top-h, 65px) + 22px); margin: 0; z-index: calc(var(--z-popover, 400) - 3); box-shadow: var(--ui-nv-shadow-menu); }
+.nv-scrim { position: fixed; inset: 0; z-index: calc(var(--z-popover, 400) - 4); background: var(--ui-nv-scrim); }
 .nv-all-h { display: flex; align-items: center; gap: 2px; padding: 0 2px 10px 8px; }
 .nv-all-t { flex: 1; margin: 0; font: 600 18px/24px var(--font-serif); color: var(--text); }
 .nv-sq { width: 32px; height: 32px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer;
@@ -152,13 +156,17 @@
 
 /* ---- motion: menus fade in and drop 6px over 200 ms; panels slide in 6px; nothing moves under reduced motion ---- */
 .nv-in { animation: nv-in 200ms var(--ui-nv-ease); }
+/* task #630 (point 17): a flyout is opaque from its first frame: it only drops into place (no fade, so the page never shows through it) */
+.nv-fly.nv-in { animation: nv-fly-in 200ms var(--ui-nv-ease); }
 .nv-side-in { animation: nv-side 200ms var(--ui-nv-ease); }
 @keyframes nv-in { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes nv-side { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 @keyframes nv-fade-in { from { opacity: 0; } }
+@keyframes nv-fly-in { from { transform: translateY(-6px) scale(.985); } to { transform: none; } }
 @keyframes nv-toast-in { from { opacity: 0; transform: translate(-50%, 6px); } }
 @media (prefers-reduced-motion: reduce) {
   .nv-in, .nv-side-in, .nv-tip, .nv-toast { animation: none; }
+  .nv-fly.nv-in { animation: none; }
   .nv-chev, .nv-row, .nv-rt, .nv-fade { transition: none; }
 }
 

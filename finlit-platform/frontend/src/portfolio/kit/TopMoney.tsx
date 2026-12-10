@@ -1,7 +1,7 @@
 // Task #276 (shared portfolio parts, §2 "Compact top"): the money box (value now; invested, today, gain or loss) that says what it covers, with a bar and
 // Add quantities, which turns into a green line once every holding has its buys; and Your portfolios beside it: All accounts and the three largest, "N more ▾",
 // tap to switch, + Add portfolio (Rename and Remove for the one picked). Sums: lib/ledger. Describes; never advice.
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Tip } from "../../components/sectors/pack/Common";
 import type { Money } from "../../lib/ledger";
 import { inr, lk, pct, sinr, tone } from "../money";
@@ -49,7 +49,7 @@ function CoverFolded({ t, noun, qtyWord, head, addLabel, onAddQty, open, setOpen
   );
 }
 
-export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRemove, onRemoveTo, qtyWord = "quantity", addLabel = "Add quantities", todayKnown = true, namesFolded = false }: {
+export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRemove, onRemoveTo, qtyWord = "quantity", addLabel = "Add quantities", todayKnown = true, namesFolded = false, extra }: {
   t: Money; all: string[]; noun: [string, string]; pick: Pick; onAddQty: () => void; onAddPf: () => void; /** task #275: "units" and "Add units" for funds */ qtyWord?: string; addLabel?: string;
   /** task #275: false where no change since the previous close is loaded (fund NAVs): Today shows a dash and says why, never a made-up ₹0 */ todayKnown?: boolean;
   onRename: (id: string, name: string) => string | null; onRemove: (id: string) => void;
@@ -57,6 +57,8 @@ export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRe
   onRemoveTo?: (id: string, then: "move" | "delete", to?: string) => void;
   /** Task #542 (item 36): say how many have no units or buy price, with the names behind "Show names" (the MF portfolio, whose fund names are long). */
   namesFolded?: boolean;
+  /** Task #629: a fourth figure after Gain or loss (the MF portfolio's XIRR); a page that gives none keeps its three. */
+  extra?: ReactNode;
 }) {
   const [names, setNames] = useState(false), namesId = "ptk-cvn-" + useId().replace(/[^\w-]/g, "");
   const [more, setMore] = useState(false), [mode, setMode] = useState<"" | "ren" | "rm">(""), [name, setName] = useState(""), [err, setErr] = useState("");
@@ -70,11 +72,12 @@ export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRe
       <div className="ptk-sum ptk-money">
         <div className="ptk-sum-h"><span className="ptk-k">{noun[1]}</span><AccountPicker p={pick} /></div>
         <p className="ptk-big">{t.withQty ? inr(t.now) : "—"}<small>value now</small></p>
-        <div className="ptk-sub3">
+        <div className={"ptk-sub3" + (extra ? " ptk-sub4" : "")}>
           <div><span className="ptk-k">Invested</span><b>{t.full ? inr(t.invested) : "—"}</b><small>what you paid</small></div>
           {todayKnown ? <div><span className="ptk-k">Today</span><b className={t.withQty ? tone(t.today) : ""}>{t.withQty ? sinr(t.today) : "—"}</b><small>{t.withQty && t.prev ? <><span className={tone(t.today)}>{pct((t.today / t.prev) * 100, 2)}</span> since the previous close</> : "since the previous close"}</small></div>
             : <div><span className="ptk-k">Today</span><b>—</b><small>the day's NAV change is not loaded</small></div>}
           <div><span className="ptk-k">Gain or loss</span><b className={t.full ? tone(t.gain) : ""}>{t.full ? sinr(t.gain) : "—"}</b><small>{t.full && t.invested ? <><span className={tone(t.gain)}>{pct((t.gain / t.invested) * 100)}</span> on what you invested</> : "on what you invested"}</small></div>
+          {extra}
         </div>
         {(t.nSales > 0 || t.bad > 0) && <p className="ptk-booked">Booked gain: {t.nSales && t.bookedOk ? <b className={tone(t.booked)}>{sinr(t.booked)}</b> : "add the missing prices to work it out"} from {t.nSales} {t.nSales === 1 ? "sale" : "sales"}, first in, first out{t.bad > 0 ? ` · ${capFirst(t.bad)} ${t.bad === 1 ? "sale is" : "sales are"} larger than what was held` : ""}.</p>}
         {c.full ? <p className="ptk-covok" role="status"><i aria-hidden="true">✓</i><b>{c.head}</b> {c.rest}</p>

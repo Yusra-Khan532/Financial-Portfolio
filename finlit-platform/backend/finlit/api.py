@@ -511,6 +511,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
+    app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
     app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)
     app.include_router(__import__("finlit.p2_traits", fromlist=["router"]).router)   # /api/superinvestors/{slug}/traits: Phase 2 pack 03, before the /api/superinvestors/{key} route
     app.include_router(__import__("finlit.superinvestors", fromlist=["router"]).router)   # /api/superinvestors: named investors of 1% or more, by investor (task #212)
@@ -553,6 +554,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_analogs.router)   # /api/world/analogs and /api/world/events: Part 14b, analogs and event studies (gated like /api/world/betas)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
+    from .world import quality_api as _world_quality
+    app.include_router(_world_quality.router)   # /api/world/methodology (public) and /api/world/admin/health, gold*, corrections*: Part 12's quality harness
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
