@@ -20,6 +20,10 @@ The production server has one 40 GB disk for everything: the database, its backu
 
 Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 14 days (the newest day up to 3 dumps, every earlier day its newest), about 14 GB. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
 
+## The deploy check's history copy
+
+`auto-deploy.sh` keeps a bare copy of the branch's last 20 commits in `/opt/finlit/state/git-cache` to choose the newest green commit. Each check (every 5 minutes) adds a pack of objects and git never tidies it, so by 11 Dec 2026 it had grown to **3.6 GB** (80 MB when new), a tenth of the disk. Since then the check reads its size once an hour and makes it again from nothing when it is over `HISTORY_CACHE_MAX_MB` (300, in `auto-deploy.conf`). `git-cache-root` is a copy left by a check run by hand with sudo; nothing reads it. Checked by `deploy/aws/test-auto-deploy.sh` section 13.
+
 ## Build cache
 
 The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
