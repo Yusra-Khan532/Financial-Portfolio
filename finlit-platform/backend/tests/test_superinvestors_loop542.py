@@ -101,3 +101,42 @@ async def test_the_list_and_the_tracked_tab_are_rendered_once_per_build(app, ano
     await app.state.store.redis.delete(si.CACHE_KEY)
     await anon.get("/api/superinvestors")
     assert calls["summary"] == 2
+
+
+async def test_the_redis_copy_is_compressed_kept_from_eviction_and_an_old_or_damaged_one_is_handled(app, anon, monkeypatch):  # noqa: F811
+    """After the 16:04 UTC restart on 11 Dec the copy was gone and visitors waited 29 to 40 s for a build that then hit the 10 s query limit (503).
+    The copy is now gzip-compressed, touched while it is served from memory (Redis drops the least recently used key first), and the build's big
+    read has its own limit."""
+    import gzip
+    import inspect
+    redis = app.state.store.redis
+    await _seed(app.state.store)
+    assert (await anon.get("/api/superinvestors")).status_code == 200
+    raw = await redis.get(si.CACHE_KEY)
+    assert raw[:2] == b"\x1f\x8b" and len(raw) < len(gzip.decompress(raw)) / 3     # stored compressed
+    assert si._decode(raw)["builtAt"] == si._mem[1]["builtAt"]
+
+    touched = []
+    real_touch = redis.touch
+
+    async def spy(*keys):
+        touched.append(keys)
+        return await real_touch(*keys)
+
+    monkeypatch.setattr(redis, "touch", spy)
+    si._touched[0] = 0.0
+    await anon.get("/api/superinvestors")
+    await anon.get("/api/superinvestors")
+    assert touched == [(si.CACHE_KEY,)]                                                # once per TOUCH_SECONDS, served from memory
+
+    plain = si._mem[1]                                                                 # a copy written before this change: plain JSON
+    await redis.set(si.CACHE_KEY, si.jsonx.dumps(plain), ex=600)
+    si._mem = (0.0, None)
+    r = await anon.get("/api/superinvestors")
+    assert r.status_code == 200 and r.json()["builtAt"] == plain["builtAt"]           # read as it is, no build
+    await redis.set(si.CACHE_KEY, b"\x1f\x8bnot gzip at all", ex=600)                   # a damaged copy: built again, never served
+    si._mem = (0.0, None)
+    r = await anon.get("/api/superinvestors")
+    assert r.status_code == 200 and r.json()["count"] == 2
+    assert (await redis.get(si.CACHE_KEY))[:2] == b"\x1f\x8b" and si._decode(await redis.get(si.CACHE_KEY))["builtAt"]
+    assert "timeout=BUILD_QUERY_TIMEOUT" in inspect.getsource(si._load) and si.BUILD_QUERY_TIMEOUT > 10

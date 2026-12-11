@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import asyncio
 import calendar
+import gzip
 import logging
 import re
 import time
@@ -318,7 +319,7 @@ async def _load(app) -> dict:
     async with pool.acquire() as conn:
         rows = await conn.fetch(
             "SELECT DISTINCT ON (symbol) symbol, as_of, extra->'holders' AS holders, premium_at FROM ownership_insights "
-            "WHERE premium_state = 'ok' AND extra ? 'holders' ORDER BY symbol, (statement = 'consolidated') DESC")
+            "WHERE premium_state = 'ok' AND extra ? 'holders' ORDER BY symbol, (statement = 'consolidated') DESC", timeout=BUILD_QUERY_TIMEOUT)
         names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, name FROM companies")}
         quotes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, market_cap, traded_at FROM listing_quotes")}
         classes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, industry, sector FROM company_classification WHERE symbol IS NOT NULL")}
@@ -395,13 +396,48 @@ def age_of(out: Optional[dict]) -> float:
         return float("inf")
 
 
+# 11 Dec 2026 (workspace #542: /api/superinvestors answered 503 after 29 to 40 s after the 16:04 UTC restart). The copy in Redis is what lets a
+# restarted website answer at once. It was tens of MB of JSON, read once per process start and then never touched while the process served its own
+# copy, so under Redis's memory limit (allkeys-lru) it was the first key to go; the next restart then rebuilt the answer while visitors waited, and on
+# the busy database the build's big read ran past the API's 10 s query limit (503). Now the copy is kept gzip-compressed (about 14 times smaller),
+# touched every TOUCH_SECONDS while it is served from memory so the LRU never picks it, and the build's reads have their own, longer limit.
+TOUCH_SECONDS = 600
+BUILD_QUERY_TIMEOUT = 120.0    # seconds for the build's reads (the API's own limit is 10 s); visitors never wait on it while a copy exists
+_touched = [0.0]
+
+
+def _encode(out: dict) -> bytes:
+    return gzip.compress(jsonx.dumps(out), 6)
+
+
+def _decode(raw: bytes) -> dict:
+    return jsonx.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)   # a plain JSON copy from before this change still reads
+
+
 async def _cached(app) -> Optional[dict]:
     redis = getattr(app.state.store, "redis", None)
     try:
         raw = await redis.get(CACHE_KEY) if redis is not None else None
     except Exception:   # the cache is a convenience: without it the answer is built again
         raw = None
-    return await asyncio.to_thread(jsonx.loads, raw) if raw else None   # read once per process start: not on the event loop
+    if not raw:
+        return None
+    try:
+        return await asyncio.to_thread(_decode, raw if isinstance(raw, bytes) else str(raw).encode())   # once per process start: not on the event loop
+    except Exception:   # a damaged copy is built again, never served
+        log.warning("superinvestors: the stored copy could not be read; building again", exc_info=True)
+        return None
+
+
+async def _keep_copy(app) -> None:
+    """Marks the Redis copy as used (TOUCH), at most once every TOUCH_SECONDS, so the LRU keeps it for the next restart."""
+    if time.monotonic() - _touched[0] < TOUCH_SECONDS:
+        return
+    _touched[0] = time.monotonic()
+    try:
+        await app.state.store.redis.touch(CACHE_KEY)
+    except Exception:   # nosec B110 - a convenience: the copy is written again by the next build
+        pass
 
 
 async def _rebuild(app) -> dict:
@@ -410,7 +446,7 @@ async def _rebuild(app) -> dict:
     try:
         redis = getattr(app.state.store, "redis", None)
         if redis is not None:
-            await redis.set(CACHE_KEY, await asyncio.to_thread(jsonx.dumps, out), ex=KEEP_SECONDS)   # tens of MB of JSON: not on the event loop
+            await redis.set(CACHE_KEY, await asyncio.to_thread(_encode, out), ex=KEEP_SECONDS)   # compressed in a worker thread, not on the event loop
     except Exception:
         log.warning("superinvestors: cache write failed", exc_info=True)
     _mem = (time.time(), out)
@@ -445,6 +481,7 @@ async def data(app) -> dict:
                 else:
                     await _rebuild(app)
     out = _mem[1]
+    await _keep_copy(app)
     age = age_of(out)
     if age < CACHE_SECONDS:
         return out
