@@ -148,7 +148,7 @@ PAGES: Tuple[Page, ...] = (
          "reaches, its outlets, drivers, importance and FinLit's "
          "summary where one was made; with id, one story: its reports, its timeline and how it reaches India (the matched drivers, the channels "
          "and the NSE sectors)", (R("/api/world/stories", hours="24", limit="30", rows=30), R("/api/world/stories/{id}", needs="id", rows=30),
-                                 R("/api/world/stories/{id}/impact", needs="id")),
+                                 R("/api/world/stories/{id}/impact", needs="id"), R("/api/world/stories/{id}/questions", needs="id")),
          "", (r"^/world/?$", r"^/world/story/(?P<id>[0-9]+)/?$"), "the story's number"),
     Page("world_brief", "India pre-open brief", "/world/brief",
          "the India pre-open brief (from 07:50 IST) and the evening wrap (from 20:30 IST), built from FinLit's own figures: GIFT Nifty or the "

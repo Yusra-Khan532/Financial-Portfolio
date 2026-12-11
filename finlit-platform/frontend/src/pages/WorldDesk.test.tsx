@@ -288,7 +288,10 @@ describe("the story page (Part 6)", () => {
     const off = art.querySelector(".wdk-off")!, cov = art.querySelector(".wdk-cov")!;
     const card = await within(art).findByRole("region", { name: "How this reaches India" });   // Part 10's card fills the slot between them
     expect(off.nextElementSibling).toBe(card);
-    expect(card.nextElementSibling).toBe(cov);
+    const ask = art.querySelector(".wak")!;                                                       // Part 20: "Ask FinLit AI about this story" follows the card
+    expect(card.nextElementSibling).toBe(ask);
+    expect(ask.nextElementSibling).toBe(cov);
+    expect(within(ask as HTMLElement).getByRole("heading", { level: 3, name: "Ask FinLit AI about this story" })).toBeTruthy();
     expect(within(card).getByRole("heading", { level: 3, name: "How this reaches India" })).toBeTruthy();
     expect(card.textContent).toMatch(/No India link found\. None of the driver rules matched/);
     expect(data.calls).toContain("/api/world/stories/1/impact");
