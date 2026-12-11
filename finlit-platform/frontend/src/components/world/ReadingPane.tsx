@@ -11,6 +11,7 @@ import { afterDot } from "../../lib/dots";
 import { safeUrl } from "../../lib/safe";
 import { AI_NOTE, DISCLAIMER, DOTS, MEDIA_NOTE, ago, importanceText, partsText, useDeskStory, type DeskReport, type DeskStory } from "../../lib/worldDesk";
 import { withFixed } from "../../lib/pageDisclaimer";
+import { AskAboutStory } from "./AskWorld";   // Global Desk Part 20 (task #649): FinLit AI about this story
 
 export function ImportanceMark({ s }: { s: Pick<DeskStory, "importance"> }) {
   const i = s.importance;
@@ -113,6 +114,9 @@ export function ReadingPane({ id, preview, onClose, impact, page = false, headin
 
       {/* Part 10: How this reaches India (components/world/ImpactCard.tsx, passed in as `impact` by pages/WorldDesk.tsx and pages/WorldStory.tsx) */}
       {impact}
+
+      {/* Part 20: the story's pre-answered questions and "Ask your own question", opening FinLit AI about this story */}
+      <AskAboutStory id={s.id} title={s.title} />
 
       <section className="wdk-cov" aria-labelledby={`${headingId}-cov`}>
         <h3 id={`${headingId}-cov`}>Coverage{reports ? ` · ${reports.length} report${reports.length === 1 ? "" : "s"}` : ""}</h3>

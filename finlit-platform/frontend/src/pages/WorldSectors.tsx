@@ -20,6 +20,7 @@ import {
 } from "../lib/worldSectors";
 import "../styles/world-sectors.css";
 import { withFixed } from "../lib/pageDisclaimer";
+import { AskWorldButton } from "../components/world/AskWorld";   // Global Desk Part 20 (task #649)
 
 const LINKS = ["/sectors", "/sectors/rotation"];
 /** The page header's one line (the founder's rule for the Global Desk pages: never cut by the header's two-line clamp at 390 px). The longer
@@ -68,6 +69,7 @@ export function WorldSectorsPage() {
     <div className="wrap wsh">
       <PageHeader plan="gold" title={PAGE_TITLE} eyebrow="Global Desk" description={SECTORS_HEAD} links={LINKS} learn={false} />
       {status.data?.adminOnly && <p className="wsh-admin" role="note">Administrators only: members see this page once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
+      <p className="wak-at"><AskWorldButton kind="heat" id={tab} label="Sector heat" page={tab === "analogs" ? "/world/sectors?tab=analogs" : "/world/sectors"} text="Ask FinLit AI about sector heat" /></p>{/* Part 20 */}
       <div className="wsh-tabs" role="tablist" aria-label="Sector heat views">
         <button type="button" role="tab" id="wsh-t-heat" aria-controls="wsh-p" aria-selected={tab === "heat"} onClick={() => set({ tab: "" })}>Heat map</button>
         <button type="button" role="tab" id="wsh-t-analogs" aria-controls="wsh-p" aria-selected={tab === "analogs"} onClick={() => set({ tab: "analogs" })}>Analog explorer</button>

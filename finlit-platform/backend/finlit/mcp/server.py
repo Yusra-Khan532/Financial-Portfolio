@@ -22,6 +22,13 @@ from .protocol import RpcError
 from .schema import ArgError, validate
 from .tools import BY_NAME, DISCLAIMER, TOOLS, Out
 
+
+def _world():
+    """Global Desk Part 20 (task #649): the desk's read-only tools (ask/world.py), listed only while the desk is open. Imported when first
+    needed: ask/tools.py imports this module."""
+    from ..ask import world
+    return world
+
 log = logging.getLogger("finlit.mcp")
 router = APIRouter()
 admin = APIRouter(prefix="/api/admin")
@@ -46,8 +53,18 @@ def limits() -> Dict[str, int]:
             "max_body": _int_env("MCP_MAX_BODY_BYTES", 32 * 1024), "max_result": _int_env("MCP_MAX_RESULT_BYTES", 100_000)}
 
 
-def tools_listing() -> List[Dict[str, Any]]:
-    return [t.listing() for t in TOOLS]
+def tools_listing(world: bool = False) -> List[Dict[str, Any]]:
+    """Every tool; the Global Desk's seven after them only while the world_desk switch is on (this server answers as an anonymous visitor, so an
+    administrator's early view never applies here)."""
+    return [t.listing() for t in TOOLS] + ([t.listing() for t in _world().TOOLS] if world else [])
+
+
+async def desk_open(request: Request) -> bool:
+    try:
+        from ..world.api import desk_on
+        return await desk_on(request.app.state.store)
+    except Exception:
+        return False
 
 
 # ------------------------------------------------------------------------------------------------------------- results
@@ -115,8 +132,13 @@ async def count_call(request: Request, name: str, ok: bool) -> None:
         pass
 
 
-async def run_tool(request: Request, gw: Gateway, name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+async def run_tool(request: Request, gw: Gateway, name: str, args: Dict[str, Any], world: bool = False) -> Dict[str, Any]:
     tool = BY_NAME.get(name)
+    if tool is None and name in _world().BY_NAME:
+        if not world:                        # Part 20: the desk is closed: the desk's own closed line, as the website says it
+            await count_call(request, name, False)
+            return error_result(_world().CLOSED)
+        tool = _world().BY_NAME[name]
     if tool is None:
         raise RpcError(protocol.INVALID_PARAMS, f"Unknown tool: {name[:60]}")
     try:
@@ -207,14 +229,15 @@ async def mcp_post(request: Request):
     if limited:
         return limited
     gw = Gateway(request.app, request.headers.get("host", "localhost"), ip)
+    world = await desk_open(request)
 
     async def call(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
-        return await run_tool(request, gw, name, args)
+        return await run_tool(request, gw, name, args, world)
 
     try:
         replies = []
         for m in messages:
-            r = await protocol.handle_one(m, tools_listing, call)
+            r = await protocol.handle_one(m, lambda: tools_listing(world), call)
             if r is not None:
                 replies.append(r)
     finally:
@@ -250,10 +273,11 @@ async def well_known(request: Request):
         return Response(status_code=404, headers=NO_STORE)
     proto = request.headers.get("x-forwarded-proto") or request.url.scheme
     base = f"{proto}://{request.headers.get('host') or request.url.netloc}"
+    names = [t["name"] for t in tools_listing(await desk_open(request))]
     body = {"name": protocol.SERVER_NAME, "title": "FinLit Indian stock data", "version": protocol.SERVER_VERSION,
             "description": "Free, read-only Indian stock, fund and market data for AI assistants. Describes financial health from filings and prices; not a recommendation.",
             "transport": "streamable-http", "endpoint": f"{base}/mcp", "protocolVersions": list(protocol.SUPPORTED_VERSIONS),
-            "tools": len(TOOLS), "toolNames": [t.name for t in TOOLS], "authentication": "none", "readOnly": True,
+            "tools": len(names), "toolNames": names, "authentication": "none", "readOnly": True,
             "documentation": f"{base}/mcp", "disclaimer": DISCLAIMER}
     return JSONResponse(body, headers={"Cache-Control": "public, max-age=300"})
 

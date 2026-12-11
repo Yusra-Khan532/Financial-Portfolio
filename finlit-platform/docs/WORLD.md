@@ -51,7 +51,7 @@ Rules every part obeys:
 | 17 | Sector heat from world events and the analog explorer | M | 2 | 10, 14 | **Done** (task #642) |
 | 18 | Global links on stocks, sectors and funds | M | 2 | 13, 15, 16 | **Done** (task #647) |
 | 19 | Saved feeds, alerts and exposure digests | M | 3 | 6, 18 | To do |
-| 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | To do |
+| 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | **Done** (task #649) |
 | 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
 | 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
 | 23 | Free-quota AI router | M | 1b | 0, 22 | **Done** (task #577) |
@@ -178,6 +178,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D114 | The routes, the cache and the plan cuts (Part 18) | `GET /api/world/links/stock/{symbol}`, `/links/sector/{slug}?show=sectors`, `/links/fund/{code}`, `/links/etf/{symbol}` (the plan's `/api/stocks/{SYM}/global` names moved under `/api/world/` so every Global Desk read keeps one gate, one header rule and one cache family): `desk_gate` first (403 `desk_closed`), then the page's own plan check, then 404 for an unknown name. One full view per page is built and kept in Redis for 5 minutes under the tag job's, the clusterer's and the exposure store's generations, the newest 14a and 14b snapshots and the hour, and cut per reader: Free and the Mutual Fund + ETF plan see the sector part (rules, active and quiet drivers, stories reaching the company's sector, industry or basic industry, industry defaults); the Equity Portfolio and Combined plans add stories that name the company, links through its accepted filing figures and the figures themselves; Gold adds Part 17's 7-day sector heat and FinLit's sector statistics (14a co-movement, 14b analogs); Platinum adds company statistics (14a stock betas, 14b event CARs) only while `flags.company_stats_shown()` is on, otherwise the held reason (D106). Every cut part is replaced by its lock line with "See the plans"; prices are never copied (the lines come from `ent.part_of`, which reads the plan names) | 6, 13, 14, 14b, 15, 16, 17 |
 | D115 | How a fund is linked (Part 18) | Through its latest monthly portfolio in `disclosure_portfolios` (the plan named `mf_holdings` and `mf_industry`, which hold no per-holding NSE place): each equity holding is placed by its sector and industry and, for a listed Indian share, its basic industry from `company_classification`; a channel rule on any of those reaches it. Each active driver shows the share of the fund's weight it reaches, the largest holdings it reaches with their route, and the share in companies with an accepted figure of the kind the driver touches. The coverage line says plainly what share is covered: placed Indian shares, shares listed abroad, shares FinLit cannot place yet, and bonds, cash and other assets (which channel rules do not cover). Drivers stay in the library's order, never sorted by a figure. Gate: the Mutual Fund + ETF area (MF + ETF, Combined, Gold, Platinum) and administrators; others get 403 `plan_required` with the plans | 9, 15 |
 | D116 | Sector pages and how stories are linked (Part 18) | A Sector Pulse group (industry view, or the Sectors view with `show=sectors`) is reached by a rule on its sector, any industry or basic industry inside it, or the sector above it; its figures are the accepted filing figures of its companies, largest companies first. Gate: the Gold tier, as Sector Pulse itself. A story is linked in one of three ways, each labelled: "Names the company" (the story's matched entities hold `co:SYMBOL`), "Linked through a filing" (an accepted figure of a type that the story's driver touches, quoted with its source, year and page) and "Linked through a channel rule" (a Part 9 rule reaches the page's place), only from the last 7 days, newest first. Part 15's impact card lines are added only from approved or published cards. No price move is ever explained; "Exposure, not a forecast" heads every block | 9, 10, 13, 15, 17 |
+| D121 | The desk's tools in FinLit AI, and a closed desk (Part 20) | Seven read-only tools in `ask/world.py`, each over a desk route the site already serves, read in-process as the member (FinLit AI) or as a visitor (MCP), so every plan gate, cache and switch is the route's own: `get_world_stories`, `get_world_story` (with its impact card), `get_world_driver`, `get_sector_heat`, `get_world_analogs`, `get_world_brief`, `get_global_links`. No outside call at answer time. They are offered only while the desk is open to the reader (`world_desk` on, or an administrator): the closed tool list is byte for byte the earlier one (its `TOOLS_SHA256` and the provider's prompt cache are unchanged), the open list adds the seven in a fixed order. A desk tool called by name while the desk is closed answers the desk's own closed line. A question asked on a desk page, or one naming a desk subject, has the right tool read first, as page questions already are | 20 |
+| D122 | Pre-answered story questions (Part 20) | `GET /api/world/stories/{id}/questions`: up to five questions about one story (how it reaches India, which sectors and through which channel, the driver behind it, the evidence behind the card, who reported it and when), answered at once from the story and its Part 10/15 card, with the desk page each answer comes from. No AI writes them and none is counted (D4: every plan, visitors too once the desk is open). Each line passes Part 16's desk checker or is left out; a line from Part 15's AI text keeps "AI-assisted · not reviewed". Open like the story itself (desk gate, administrators always), Redis 60 s, `Cache-Control: private` | 20 |
+| D123 | FinLit AI opened from a desk page (Part 20) | The reading pane and the story page show "Ask FinLit AI about this story" (its pre-answered questions and "Ask your own question"); sector heat, a driver card and the Global links block show "Ask FinLit AI about ...". The panel then names its subject, lists its questions, and sends the subject's page with a written question, so the server reads the desk first. The subject is kept only while the reader stays on the page it was opened from. A written question is an ordinary FinLit AI question: the same quota and the same plan allowances (D4), no new counter | 20 |
+| D124 | Labels, the checker and MCP (Part 20) | A written answer that read the desk carries "AI-assisted · not reviewed" (D5) in its done event, in its cached copy and as a chip under the answer; it is checked whole with Part 16's desk profile and the label check, and a failing answer is withheld (the stream ends `withheld`, the desk's links stay). Figures in the answer that none of the reads hold are found by the grounding check (tested on the question set). FinLit's MCP server lists the same seven tools, marked read-only, only while the desk is open (and names them in `/.well-known/mcp.json` only then); same envelope, per-key rate limits and call counter; a closed desk answers the closed line as an error result | 20 |
 
 ## Part 0: what is in place
 
@@ -1104,6 +1108,38 @@ and the Global Desk stories of the last 7 days that reach it, and how each one r
   state; each plan's cut with the company-statistics switch; the fund roll-up and its coverage; the sector group; card lines; every line through
   the strict and desk checkers; the FinLit AI pages; the routes' desk gate, plan gates, headers, cache retirement and 404s; the frontend fixture
   equal to this assembly), `frontend/src/components/world/globalLinks647.test.tsx`; `docs/tasks/647-checklist.md` and `docs/tasks/647-shots/`.
+
+## Part 20: what is in place
+
+FinLit AI and MCP on the Global Desk (task #649; D121-D124). FinLit AI answers questions about world stories, drivers, sector heat, analogs,
+the brief and a page's global links from the desk's own data, cites the desk page, labels and checks its words, and the same tools are open
+read-only through FinLit's MCP server. All of it is hidden while the desk is closed.
+
+- **The tools**, `backend/finlit/ask/world.py`: seven tools (D121) over the desk's routes, each result slimmed for the model and carrying its
+  desk page (`page: {title, link}`) and two notes (cite the page; the label and "Exposure, not a forecast"). `OPEN` (a context variable set
+  for one answer) chooses the tool list; `ask/tools.py` `definitions(world)` builds it; `ask/pages.py` turns each tool used into the link under
+  the answer. `preread` reads the right tool before the model on a desk page or for a desk subject; `note` adds the desk instructions after the
+  cached prefix; `check` (desk profile plus the label check) and `ungrounded` (figures) check the answer.
+- **The ask route**, `ask/api.py`: works out once whether the desk is open to the asker (`world_desk_open`), keys the answer cache apart when it
+  is, prereads, and after the answer labels it (`label` in the done event and the cache) or withholds it (`WITHHELD`, stop `withheld`). The
+  quota is the existing one (D4, D123).
+- **Pre-answered questions**, `world/questions.py` (pure) and `world/questions_api.py` (`GET /api/world/stories/{id}/questions`, D122);
+  `ask/site_pages.py` reads it for the story page.
+- **MCP**, `mcp/server.py`: `tools_listing(world)`, `desk_open`, the closed line for a desk tool while closed, `/.well-known/mcp.json` naming
+  the tools only while open (D124).
+- **The frontend**: `components/world/AskWorld.tsx` (`AskAboutStory` in `ReadingPane.tsx`, so the reading pane and the story page;
+  `AskWorldButton` on `WorldSectors.tsx`, `WorldDrivers.tsx` and `GlobalLinks.tsx`; `AskWorldBlock` inside the panel), `lib/worldAsk.ts`,
+  `styles/world-ask.css` (classes `wak-`), `components/assistantEvents.ts` (`openAiAbout`, the `ASK_CONTEXT` event), `components/Assistant.tsx`
+  (the subject, the at-once answers, `page` sent with a written question, the label chip), `lib/askAi.ts` (`label` on the done event).
+- **No job, no table, no migration.** Nothing is stored beyond FinLit AI's existing answer cache and usage rows.
+- **Open**: the #646 market gate (`world/market_gate.py`, PR #1418) changes the stories route itself, so `get_world_stories` follows it once
+  merged; written answers, their label chip and the quota count need a signed-in member with FinLit AI on (checked here with a mocked model);
+  the live check waits for the `world_desk` switch.
+- **Proof**: `backend/tests/test_world_ai_649.py` (the tool lists closed and open with their hashes; every tool on planted routes; the closed
+  line; the page links; the 26-question set with expected reads and grounded facts through `service.answer` with a mocked model; advice,
+  ranking, forecast and label strings withheld; the pre-answered builder; the string walk; the questions route's gate, plans and no count; MCP
+  closed and open; the ask route labelled, counted, cached and withheld), `frontend/src/components/world/askWorld649.test.tsx`;
+  `docs/tasks/649-checklist.md` and `docs/tasks/649-shots/`.
 
 ## Lab branch triage (6 Dec 2026)
 

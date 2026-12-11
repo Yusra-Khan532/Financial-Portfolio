@@ -1125,4 +1125,9 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
             add("/funds", "Mutual funds")
         elif name in ("list_etfs", "get_etf"):
             add("/etfs", "ETFs")
+        else:                                # Global Desk Part 20 (task #649): the desk page each desk tool read
+            from .world import links as world_link
+            hit = world_link(name, args)
+            if hit:
+                add(*hit)
     return out[:4]
