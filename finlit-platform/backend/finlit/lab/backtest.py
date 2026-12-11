@@ -51,7 +51,7 @@ import zlib
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -570,8 +570,8 @@ async def load(store, symbol: str) -> Tuple[Optional[Dict[str, list]], Optional[
     daily = None
     if row:
         try:
-            daily = (orjson.loads(row["body"]) or {}).get("daily")
-        except orjson.JSONDecodeError:
+            daily = (jsonx.loads(row["body"]) or {}).get("daily")
+        except jsonx.JSONDecodeError:
             daily = None
     rows = await candles.rows_for(store, symbol, days=5000)
     exch = rows[-1].get("exch") if rows else None
@@ -655,7 +655,7 @@ async def computed(app, symbol: str) -> Tuple[Optional[Dict[str, Any]], str]:
     out = {**bt, "coverage": coverage(bars, first, bt["testedFrom"], meta), "prices": {"t": bars["t"], **{k: [round(x, 2) for x in bars[k]] for k in "ohlc"}}}
     log.info("lab backtest %s: %d bars in %d ms", symbol, bt["bars"], bt["ms"])
     try:
-        await store.redis.set(key, zlib.compress(orjson.dumps(out), 6), ex=CACHE_TTL)
+        await store.redis.set(key, zlib.compress(jsonx.dumps(out), 6), ex=CACHE_TTL)
     except Exception as exc:   # noqa: BLE001 - the answer is served all the same
         log.warning("lab backtest %s: not cached (%s)", symbol, type(exc).__name__)
     return {**out, "cached": False}, ""
@@ -664,7 +664,7 @@ async def computed(app, symbol: str) -> Tuple[Optional[Dict[str, Any]], str]:
 async def _cached(store, key: str) -> Optional[Dict[str, Any]]:
     try:
         hit = await store.redis.get(key)
-        return {**orjson.loads(zlib.decompress(hit)), "cached": True} if hit else None
+        return {**jsonx.loads(zlib.decompress(hit)), "cached": True} if hit else None
     except Exception as exc:   # noqa: BLE001 - Redis down or a damaged copy: work it out again
         log.warning("lab backtest cache read failed (%s)", type(exc).__name__)
         return None
@@ -708,4 +708,4 @@ async def strategy_backtest(request: Request, symbol: str, exit: str = Query(DEF
     if why == "too_short":
         return JSONResponse({"status": "too_short", "symbol": sym, "detail": f"Only {full['bars']} sessions of daily prices are stored for {sym} "
                              f"({_fmt(full['first'])} – {_fmt(full['last'])}); the rules need at least {MIN_BARS}."}, status_code=404, headers=NO_STORE)
-    return Response(content=orjson.dumps(answer(full, sym, exit)), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(answer(full, sym, exit)), media_type="application/json", headers=NO_STORE)

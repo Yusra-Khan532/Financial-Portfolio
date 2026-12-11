@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -32,7 +32,7 @@ LANG_RE = r"^[a-z]{2,3}$"
 
 
 def _json(body: Any) -> Response:
-    return Response(content=orjson.dumps(body, default=str), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(body, default=str), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 def _iso(d) -> Optional[str]:
@@ -47,7 +47,7 @@ def _alias(r: Dict[str, Any]) -> Dict[str, Any]:
 
 def _entity(r: Dict[str, Any], aliases: List[Dict[str, Any]]) -> Dict[str, Any]:
     codes = r["codes"]
-    codes = orjson.loads(codes) if isinstance(codes, (str, bytes)) else (codes or {})
+    codes = jsonx.loads(codes) if isinstance(codes, (str, bytes)) else (codes or {})
     return {"id": r["id"], "kind": r["kind"], "name": r["name"], "country": r["country"], "codes": codes, "drivers": list(r["drivers"] or []),
             "qid": r["qid"], "wikidataAt": _iso(r.get("wikidata_at")), "source": r["source"], "status": r["status"], "aliases": aliases}
 

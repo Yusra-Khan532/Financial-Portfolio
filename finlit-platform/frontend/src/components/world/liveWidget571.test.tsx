@@ -12,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveWidget, noteFor } from "./LiveWidget";
 import { CalendarFallback, MarketsFallback } from "./LiveFallback";
 import { CONSENT_KEY, resetWidgetScripts, scriptUrl, widgetAttributes, type LiveWidgets } from "../../lib/liveWidgets";
+import { STRICT_ADVICE } from "../../lib/worldWording";
 
 const STRIP = { id: "tv-ticker-tape", slot: "strip", element: "tv-ticker-tape", name: "TradingView Ticker Tape widget", what: "Live FX, crypto and index CFD prices",
   attrs: { direction: "horizontal", "item-size": "compact", "hide-chart": true }, sections: [], fallback: ["sp500", "usdinr"],
@@ -213,7 +214,7 @@ describe("task #571 (Part 25): wording and the page", () => {
     const lines = [noteFor(STRIP as never), noteFor(BOARD as never), noteFor(CAL as never),
       "Live widget not shown: the live widget could not be loaded. FinLit's own figures are shown instead.", "They load only when you ask, so the page stays light on a phone.",
       "Show live prices", "Show the live board", "Show the live calendar", "Try the live widget again", "Live prices load when this part of the page is on screen."];
-    const ADVICE = /\b(buy|buying|sell|selling|hold|holding on|reduce|avoid|accumulate|target|best|multibagger|top pick|exit|switch|add more|book profit|recommend\w*|should)\b/i;
+    const ADVICE = STRICT_ADVICE;   // Part 16: the list lives in lib/worldWording.ts, held equal to the server's (world/wording.py)
     for (const l of lines) expect(l, l).not.toMatch(ADVICE);
     expect(noteFor(STRIP as never)).toContain("NSE, NSE IX and MCX are not in the widget; FinLit's own figures cover them.");
     expect(noteFor(STRIP as never)).toContain("A CFD is a broker's quote that follows the index or commodity");

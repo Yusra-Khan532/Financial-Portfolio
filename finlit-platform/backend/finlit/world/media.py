@@ -37,8 +37,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-import orjson
-
+from .. import jsonx
 from . import advice, register, wire
 from .adapters import SourceError, adapter_for
 from .adapters.base import Item
@@ -244,7 +243,7 @@ async def store_one(conn, row: Dict[str, Any], *, url: str, title: str, at: date
         ex["tip_rule"] = rule
     lang = detect_language(title, hint_lang)
     r = await conn.fetchrow(_INSERT, row["id"], wire.digest(key), key, url[:2000], title, wire.simhash(title), at, "day" if day else "minute", now,
-                            lang, country, region_of(country), orjson.dumps(ex).decode(), reason, name, dom or None, translated, tnorm,
+                            lang, country, region_of(country), jsonx.dumps(ex).decode(), reason, name, dom or None, translated, tnorm,
                             now if linked else None)
     if r is None:
         return "duplicate", None

@@ -93,8 +93,10 @@ const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ 
 const WorldMarketsPage = lazy(() => import("./pages/WorldMarkets").then((m) => ({ default: m.WorldMarketsPage })));   // Global Desk Part 7 (task #588)
 const WorldMethodologyPage = lazy(() => import("./pages/WorldMethodology").then((m) => ({ default: m.WorldMethodologyPage })));   // Global Desk Part 12 (task #637)
 const WorldCalendarPage = lazy(() => import("./pages/WorldCalendar").then((m) => ({ default: m.WorldCalendarPage })));   // Global Desk Part 8 (docs/WORLD.md, task #582)
+const WorldBriefPage = lazy(() => import("./pages/WorldBrief").then((m) => ({ default: m.WorldBriefPage })));   // Global Desk Part 11 (docs/WORLD.md D89-D92, task #641)
 const WorldDeskPage = lazy(() => import("./pages/WorldDesk").then((m) => ({ default: m.WorldDeskPage })));   // Global Desk Part 6 (docs/WORLD.md, task #591)
 const WorldStoryPage = lazy(() => import("./pages/WorldStory").then((m) => ({ default: m.WorldStoryPage })));
+const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => ({ default: m.WorldSectorsPage })));   // Global Desk Part 17 (docs/WORLD.md D93-D96, task #642)
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
@@ -222,7 +224,9 @@ export default function App() {
             <Route path="world/methodology" element={<WorldMethodologyPage />} />{/* Global Desk Part 12: methodology, lane freshness, the gold set's scores and the corrections log */}
             <Route path="world/gauges" element={<WorldGaugesPage />} />{/* Global Desk Part 26: the gauges FinLit works out, each with its inputs */}
             <Route path="world/markets" element={<WorldMarketsPage />} />{/* Global Desk Part 7: the world markets screen, public */}
+            <Route path="world/sectors" element={<WorldSectorsPage />} />{/* Global Desk Part 17: sector heat and the analog explorer (world_desk, then the Gold tier) */}
             <Route path="world/calendar" element={<WorldCalendarPage />} />{/* Global Desk Part 8: the economic calendar and world macro tiles (behind world_desk for members) */}
+            <Route path="world/brief" element={<WorldBriefPage />} />{/* Global Desk Part 11: the India pre-open brief and evening wrap (behind world_desk for members; full edition for Gold and Platinum) */}
             <Route path="documents" element={<DocumentsPage />} />
             {/* task #470: the Company timeline (filings, news, presentations, their filters and the Sentiment analysis), under Analyse a company */}
             <Route path="timeline" element={<CompanyTimelinePage />} />

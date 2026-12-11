@@ -1,0 +1,177 @@
+{
+ "24h": {
+  "cells": {
+   "IN0202|crude-oil": {
+    "coverage": 38.9,
+    "desk": "/world?tagged=crude-oil&reach=IN0202&hours=24",
+    "factor": 30.0,
+    "intensity": 69,
+    "named": 1,
+    "step": 4,
+    "stories": 1,
+    "storyIds": [
+     1
+    ],
+    "weight": 1.0
+   },
+   "IN0301|crude-oil": {
+    "coverage": 23.3,
+    "desk": "/world?tagged=crude-oil&reach=IN0301&hours=24",
+    "factor": 15.0,
+    "intensity": 38,
+    "named": 0,
+    "step": 2,
+    "stories": 1,
+    "storyIds": [
+     1
+    ],
+    "weight": 0.5
+   }
+  },
+  "columns": [
+   {
+    "active": "stories",
+    "code": "crude-oil",
+    "sectorsReached": 2,
+    "stories": 1
+   }
+  ],
+  "counts": {
+   "cells": 2,
+   "drivers": 1,
+   "sectors": 22,
+   "stories": 1
+  },
+  "rows": [
+   "IN0101",
+   "IN0102",
+   "IN0103",
+   "IN0104",
+   "IN0201",
+   "IN0202",
+   "IN0203",
+   "IN0204",
+   "IN0205",
+   "IN0206",
+   "IN0301",
+   "IN0401",
+   "IN0501",
+   "IN0601",
+   "IN0701",
+   "IN0702",
+   "IN0801",
+   "IN0901",
+   "IN1001",
+   "IN1101",
+   "IN1102",
+   "IN1201"
+  ],
+  "window": "24h"
+ },
+ "7d": {
+  "cells": {
+   "IN0202|crude-oil": {
+    "coverage": 22.0,
+    "desk": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+    "factor": 30.0,
+    "intensity": 52,
+    "named": 1,
+    "step": 3,
+    "stories": 2,
+    "storyIds": [
+     1,
+     2
+    ],
+    "weight": 1.0
+   },
+   "IN0301|crude-oil": {
+    "coverage": 13.5,
+    "desk": "/world?tagged=crude-oil&reach=IN0301&hours=72",
+    "factor": 15.0,
+    "intensity": 29,
+    "named": 0,
+    "step": 2,
+    "stories": 2,
+    "storyIds": [
+     1,
+     2
+    ],
+    "weight": 0.5
+   }
+  },
+  "columns": [
+   {
+    "active": "stories",
+    "code": "crude-oil",
+    "sectorsReached": 2,
+    "stories": 2
+   }
+  ],
+  "counts": {
+   "cells": 2,
+   "drivers": 1,
+   "sectors": 22,
+   "stories": 2
+  },
+  "rows": [
+   "IN0101",
+   "IN0102",
+   "IN0103",
+   "IN0104",
+   "IN0201",
+   "IN0202",
+   "IN0203",
+   "IN0204",
+   "IN0205",
+   "IN0206",
+   "IN0301",
+   "IN0401",
+   "IN0501",
+   "IN0601",
+   "IN0701",
+   "IN0702",
+   "IN0801",
+   "IN0901",
+   "IN1001",
+   "IN1101",
+   "IN1102",
+   "IN1201"
+  ],
+  "window": "7d"
+ },
+ "empty": {
+  "cells": {},
+  "columns": [],
+  "counts": {
+   "cells": 0,
+   "drivers": 0,
+   "sectors": 22,
+   "stories": 0
+  },
+  "rows": [
+   "IN0101",
+   "IN0102",
+   "IN0103",
+   "IN0104",
+   "IN0201",
+   "IN0202",
+   "IN0203",
+   "IN0204",
+   "IN0205",
+   "IN0206",
+   "IN0301",
+   "IN0401",
+   "IN0501",
+   "IN0601",
+   "IN0701",
+   "IN0702",
+   "IN0801",
+   "IN0901",
+   "IN1001",
+   "IN1101",
+   "IN1102",
+   "IN1201"
+  ],
+  "window": "24h"
+ }
+}

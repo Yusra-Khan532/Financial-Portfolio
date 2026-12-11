@@ -1,7 +1,7 @@
 """Trading Lab > OI Flow (lab/oiflow.py): how fast call and put open interest changes by strike, from snapshots of each index's chain."""
 from datetime import datetime
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import options
@@ -122,7 +122,7 @@ async def test_the_job_uses_the_sites_cached_and_paced_chain_and_skips_a_busy_in
     r = await F.refresh(store, None, now=now)
     assert r["status"] == "ok" and r["taken"] == 4 and r["skipped"] == ["SENSEX"] and not r["failed"]
     assert asked[0] == "oc:chain:NIFTY:2026-12-01"                            # the nearest unexpired expiry, the pages' own cache key
-    saved = orjson.loads(redis.lists["lab:oi:series:NIFTY:2026-11-26"][0])
+    saved = jsonx.loads(redis.lists["lab:oi:series:NIFTY:2026-11-26"][0])
     assert saved["t"] == "10:00" and saved["oi"]["25000"] == [10, 20, 5, 25]
     again = await F.refresh(store, None, now=now)                             # the same minute: not stored twice
     assert again["taken"] == 0 and len(redis.lists["lab:oi:series:NIFTY:2026-11-26"]) == 1
@@ -138,7 +138,7 @@ async def test_the_route_is_for_lab_members_and_reads_the_stored_snapshots(app):
     day = options._ist().date().isoformat()
     base = {k: (1000, 2000, 900, 2100) for k in range(24900, 25150, 50)}
     for t in ("09:15", "09:30"):
-        await app.state.store.redis.rpush(f"lab:oi:series:NIFTY:{day}", orjson.dumps(point(t, base)))
+        await app.state.store.redis.rpush(f"lab:oi:series:NIFTY:{day}", jsonx.dumps(point(t, base)))
     r = await admin.get("/api/lab/oiflow/nifty")
     b = r.json()
     assert r.status_code == 200 and b["underlying"] == "NIFTY" and b["available"] and b["snapshots"] == 2 and b["today"]

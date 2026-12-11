@@ -38,8 +38,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-import orjson
-
+from .. import jsonx
 from .. import wording
 from . import register
 from .adapters import SourceError, adapter_for
@@ -173,7 +172,7 @@ async def store_items(conn, row: Dict[str, Any], items: Iterable[Item], now: dat
         kind = item_kind(row)
         tip = wording.tip_reason(title) if kind != "official" else None     # a press release or filing headline worded as a tip is kept, never shown
         r = await conn.fetchrow(_INSERT, row["id"], digest(key), key, url, title, simhash(title), at, "day" if (it.extra or {}).get("day") else "minute",
-                                now, _country(row.get("region", "")), row.get("region"), kind, orjson.dumps(extra).decode(), tip)
+                                now, _country(row.get("region", "")), row.get("region"), kind, jsonx.dumps(extra).decode(), tip)
         if r is None:
             continue
         if r["inserted"]:
@@ -226,7 +225,7 @@ async def link_pending(store, limit: int = LINK_PER_RUN, now: Optional[datetime]
         except Exception:           # an empty or missing dictionary links nothing; the item is still shown
             pass
         extra = r["extra"]
-        extra = orjson.loads(extra) if isinstance(extra, (str, bytes)) else (extra or {})
+        extra = jsonx.loads(extra) if isinstance(extra, (str, bytes)) else (extra or {})
         pub = PUBLISHER.get(r["source_id"]) or AGENCY_ENTITY.get(str(extra.get("agency") or ""))
         if pub and pub in known:
             best[pub] = ("publisher", 1.0)
@@ -285,7 +284,7 @@ async def summarise(store, now: Optional[datetime] = None, limit: int = SUMMARY_
         for r in rows:
             ents = list(r["ents"] or [])
             prompt = Prompt(system=SUMMARY_SYSTEM, max_tokens=200,
-                            user=orjson.dumps({"headline": r["title"], "publisher": r["source"], "kind": KIND_LABEL.get(r["kind"], r["kind"]),
+                            user=jsonx.dumps({"headline": r["title"], "publisher": r["source"], "kind": KIND_LABEL.get(r["kind"], r["kind"]),
                                                "candidates": ents}).decode())
             spec = Spec(schema=SUMMARY_SCHEMA, candidates=ents, facts={"headline": r["title"]})
             res = await card(router, f"wire:{r['id']}", "1", prompt, spec, facts={"headline": r["title"]})
@@ -326,7 +325,7 @@ async def write_groups(store, groups: Dict[str, List[Dict[str, Any]]], now: date
                 "ON CONFLICT (grp) DO UPDATE SET serving = EXCLUDED.serving, serving_since = CASE WHEN world_groups.serving IS DISTINCT FROM EXCLUDED.serving "
                 "THEN EXCLUDED.serving_since ELSE COALESCE(world_groups.serving_since, EXCLUDED.serving_since) END, checked_at = EXCLUDED.checked_at, "
                 "newest_at = COALESCE(EXCLUDED.newest_at, world_groups.newest_at), items = EXCLUDED.items, tried = EXCLUDED.tried, note = EXCLUDED.note",
-                grp, serving, now, newest, orjson.dumps(js).decode(), orjson.dumps(tried).decode(), note)
+                grp, serving, now, newest, jsonx.dumps(js).decode(), jsonx.dumps(tried).decode(), note)
 
 
 async def new_generation(store) -> None:

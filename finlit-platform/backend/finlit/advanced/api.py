@@ -11,7 +11,7 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, Field, field_validator
 
@@ -48,7 +48,7 @@ def _plan(ctx) -> str:
 
 
 def _json(body: Any, headers: Optional[dict] = None) -> Response:
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=headers or PRIVATE)
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=headers or PRIVATE)
 
 
 def _need(plan: str, tier: str, what: str) -> None:
@@ -81,7 +81,7 @@ async def catalog():
         body = catalog_json()
         body["benchmarks"] = [{"code": c, "label": l} for c, l in BENCHMARKS.items()]
         body["indices"] = [{"code": c, "label": INDEX_LISTS[c][0]} for c in INDEX_LISTS]
-        _catalog_body = orjson.dumps(body)
+        _catalog_body = jsonx.dumps(body)
     return Response(content=_catalog_body, media_type="application/json", headers={"Cache-Control": "public, max-age=300"})
 
 
@@ -179,7 +179,7 @@ async def _sections(store, sym: str, st: str, names: Tuple[str, ...]) -> Tuple[D
     for nm in names:
         hit = await store.get_section(sym, st, nm)
         if hit is not None:
-            secs[nm] = orjson.loads(hit[0])
+            secs[nm] = jsonx.loads(hit[0])
             tags.append(hit[1])
     return secs, "|".join(tags)
 
@@ -190,10 +190,10 @@ async def _cached(store, key: str, ttl: int, build):
     except Exception:
         raw = None
     if raw:
-        return orjson.loads(raw)
+        return jsonx.loads(raw)
     val = build()
     try:
-        await store.redis.set(key, orjson.dumps(val), ex=ttl)
+        await store.redis.set(key, jsonx.dumps(val), ex=ttl)
     except Exception:
         pass
     return val
@@ -213,7 +213,7 @@ async def company_history(store, sym: str) -> Optional[dict]:
         try:
             raw = await store.redis.get(key)
             if raw:
-                return orjson.loads(raw)
+                return jsonx.loads(raw)
         except Exception:
             pass
     secs, _ = await _sections(store, sym, st, ("financials", "ratios", "events", "summary", "price"))
@@ -225,7 +225,7 @@ async def company_history(store, sym: str) -> Optional[dict]:
     h["isBank"] = bool(((secs.get("summary") or {}).get("dataQuality") or {}).get("isBank"))
     if key:
         try:
-            await store.redis.set(key, orjson.dumps(h), ex=HISTORY_TTL)
+            await store.redis.set(key, jsonx.dumps(h), ex=HISTORY_TTL)
         except Exception:
             pass
     return h

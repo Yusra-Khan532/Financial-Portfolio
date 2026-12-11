@@ -3,7 +3,7 @@ for every F&O stock, refreshed by the paced job `lab-rsi`. Describe-only: bands 
 import math
 from datetime import date, datetime, timedelta
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import intraday
@@ -217,8 +217,8 @@ async def test_the_job_paces_fetches_merges_and_stops_at_its_deadline_keeping_ol
     redis = FakeRedis()
     old = {"f": at(D1, 15, 40), "c": session(D1, [100.0] * 75)}
     for s in ("S00", "S01", "S02"):
-        redis.kv[R.C5_KEY + s] = orjson.dumps({**old, "f": old["f"] + int(s[1:])})
-    redis.kv[R.C5_KEY + "S02"] = orjson.dumps({"f": at(D1, 15, 42), "c": session(D1, [100.0] * 75) + session(D2, [150.0] * 3)})
+        redis.kv[R.C5_KEY + s] = jsonx.dumps({**old, "f": old["f"] + int(s[1:])})
+    redis.kv[R.C5_KEY + "S02"] = jsonx.dumps({"f": at(D1, 15, 42), "c": session(D1, [100.0] * 75) + session(D2, [150.0] * 3)})
     uni = _universe(3)
 
     async def universe(_s):
@@ -241,11 +241,11 @@ async def test_the_job_paces_fetches_merges_and_stops_at_its_deadline_keeping_ol
     assert out["status"] == "ok" and out["fetched"] == 1 and out["stopped"] == "deadline" and out["left"] == 2
     assert shares == [True] and client.calls[0][:3] == ("100", "NSE_EQ", 5)                 # least recently fetched first, a shared slot
     assert client.calls[0][3] == datetime(2026, 11, 25, 15, 25, tzinfo=IST)               # from the last stored bar
-    s0 = orjson.loads(redis.kv[R.C5_KEY + "S00"])
+    s0 = jsonx.loads(redis.kv[R.C5_KEY + "S00"])
     assert len(s0["c"]) == 78 and [c[0] for c in s0["c"]] == sorted({c[0] for c in s0["c"]})   # 75 old + 3 new, no duplicate
-    s1 = orjson.loads(redis.kv[R.C5_KEY + "S01"])
+    s1 = jsonx.loads(redis.kv[R.C5_KEY + "S01"])
     assert s1["f"] == old["f"] + 1 and len(s1["c"]) == 75                                   # not reached: kept as it was
-    snap = orjson.loads(redis.kv[R.LATEST_KEY])
+    snap = jsonx.loads(redis.kv[R.LATEST_KEY])
     assert {r["sym"]: r["bars"]["5m"] for r in snap["stocks"]} == {"S00": 78, "S01": 75, "S02": 78}
     # the next run starts with the stocks fetched longest ago; one failing stock is skipped, the others go on
     client2 = FakeClient(fail={"101"})
@@ -311,9 +311,9 @@ async def test_the_route_is_for_lab_members_only(app):  # noqa: F811
     assert r.status_code == 200 and r.json()["ready"] is False and r.headers["cache-control"] == "no-store"
     now = datetime.now(IST)
     snap = R.grid([R.stock_row({"sym": "AAA", "sector": "Banks"}, _stored({D1: [100 + i for i in range(75)]}), [], now)], now)
-    await app.state.store.redis.set(R.LATEST_KEY, orjson.dumps(snap))
+    await app.state.store.redis.set(R.LATEST_KEY, jsonx.dumps(snap))
     body = (await admin.get("/api/lab/rsi")).json()
     assert body["ready"] and body["asOf"] == snap["takenAt"] and body["stale"] is False and body["stocks"][0]["sym"] == "AAA"
     old = {**snap, "takenAt": (now - timedelta(days=5)).isoformat()}
-    await app.state.store.redis.set(R.LATEST_KEY, orjson.dumps(old))
+    await app.state.store.redis.set(R.LATEST_KEY, jsonx.dumps(old))
     assert (await admin.get("/api/lab/rsi")).json()["stale"] is True

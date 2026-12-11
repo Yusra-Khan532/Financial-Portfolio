@@ -19,8 +19,7 @@ from datetime import datetime, timezone, timedelta
 from decimal import Decimal
 from typing import Optional
 
-import orjson
-
+from . import jsonx
 from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
@@ -114,7 +113,7 @@ async def _raw_rows(store) -> list:
     state, now = None, time.time()
     try:
         raw = await store.redis.get(RAW_KEY)
-        state = orjson.loads(zlib.decompress(raw)) if raw else None
+        state = jsonx.loads(zlib.decompress(raw)) if raw else None
     except Exception:
         state = None
     async with store.pool.acquire() as conn:
@@ -144,7 +143,7 @@ async def _raw_rows(store) -> list:
         else:
             state = {"sig": sig, "full_at": now, "rows": [_rec(r) for r in await conn.fetch(QUOTES_SQL)]}
     try:
-        await store.redis.set(RAW_KEY, zlib.compress(orjson.dumps(state), 6), ex=2 * FULL_EVERY)
+        await store.redis.set(RAW_KEY, zlib.compress(jsonx.dumps(state), 6), ex=2 * FULL_EVERY)
     except Exception:   # nosec B110 - Redis down: the rows just read are used once
         pass
     return state["rows"]
@@ -238,7 +237,7 @@ async def quotes(request: Request):
         body, packed, etag = hit[0], hit[1], hit[2].decode()
     wanted = wanted_symbols(request.query_params.get("symbols"))
     if wanted is not None:   # ?symbols=A,B: only those rows (the dashboard follows a handful of stocks, not 5,000); a filtered copy is built per request from the saved one
-        doc = _only(orjson.loads(body), wanted)
+        doc = _only(jsonx.loads(body), wanted)
         doc["rows"] = with_latest(doc["rows"], await livequote.read(store.redis, sorted(wanted)))   # a handful of rows: the latest prices of this moment
         body = dumps(doc)
         packed, etag = gzip.compress(body, compresslevel=6, mtime=0), etag_for(body)

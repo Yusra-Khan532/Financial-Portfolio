@@ -10,7 +10,7 @@ weekly only. What must hold:
 from datetime import date, timedelta
 
 import httpx
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import price_sections, snapshot
@@ -215,7 +215,7 @@ async def test_save_sections_writes_only_the_price_sections_and_refreshes_a_cach
     cached = await store.redis.hgetall(key)
     for name in PRICE_SECTIONS:                                                    # the cached copies are the new ones ...
         assert cached[name.encode()].decode() == after[name][0] and cached[f"{name}:etag".encode()].decode() == after[name][1], name
-    assert orjson.loads(cached[b"summary"]) == summary                              # ... the cached summary is left as it was
+    assert jsonx.loads(cached[b"summary"]) == summary                              # ... the cached summary is left as it was
     assert 0 < await store.redis.ttl(key) <= 500                                    # and the entry still leaves when it would have
     assert await store.get_section("ZZONLY", "consolidated", "price-1M") == (cached[b"price-1M"], after["price-1M"][1])
     # a section given as None is removed, row and cached copy
@@ -254,7 +254,7 @@ async def test_the_job_skips_an_unabsorbed_split_and_counts_companies_without_ca
     res = await price_sections.refresh(store, symbols=["ZZSPLIT", "ZZBEHIND", "ZZNONE"], pause_s=0, chunk=2)
     assert res["companies"] == 3 and res["skipped_adjust"] == 1 and res["no_candles"] == 1 and res["written"] == 1 and res["behind"] == 1
     assert await store.get_section("ZZSPLIT", "consolidated", "price-MAX") == stored_split          # left for its next full rebuild
-    assert orjson.loads((await store.get_section("ZZBEHIND", "consolidated", "price-1M"))[0])["priceAsOf"] == "2026-11-18"
+    assert jsonx.loads((await store.get_section("ZZBEHIND", "consolidated", "price-1M"))[0])["priceAsOf"] == "2026-11-18"
     await _clean(store, "ZZSPLIT", "ZZBEHIND", "ZZNONE")
 
 
