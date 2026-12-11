@@ -320,14 +320,20 @@ def shape_history(payload: Any, years: int) -> Dict[str, Any]:
 
 
 def shape_levels(payload: Any, years: int) -> Dict[str, Any]:
-    """Daily closing level of an index (points), oldest first, for up to `years` back from its latest day."""
+    """Daily closing level of an index (points), oldest first, for up to `years` back from its latest day. Task #616 (pack 07, FINDINGS 53-54): the
+    provider's open, high and low of the day are kept too ("o", "h", "l") when all three are there and consistent with the close, so the dashboard can
+    draw candles; a day without them has the close only."""
     rows = (payload or {}).get("rows") if isinstance(payload, dict) else payload
     out = []
     for r in rows or []:
         d = str((r or {}).get("quote_date") or "")[:10]
         c = _num((r or {}).get("close_price"), True)
         if len(d) == 10 and c is not None:
-            out.append({"d": d, "c": c})
+            row: Dict[str, Any] = {"d": d, "c": c}
+            o, h, lo = (_num((r or {}).get(k), True) for k in ("open_price", "high_price", "low_price"))
+            if o is not None and h is not None and lo is not None and lo <= min(o, c) and h >= max(o, c):
+                row.update(o=o, h=h, l=lo)
+            out.append(row)
     out.sort(key=lambda x: x["d"])
     if out:
         cut = (date.fromisoformat(out[-1]["d"]) - timedelta(days=round(365.25 * years))).isoformat()
