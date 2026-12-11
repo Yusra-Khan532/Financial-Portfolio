@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.4"
+VERSION = "2026-12-11.5"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -50,7 +50,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "combined notice of filings", "frequently asked question", "frequently asked questions", "daily news", "factsheet", "questions and answers",
         "weekly trade focus", "trade policy review", "office space", "banknote", "banknotes", "recruitment", "vacancy", "vacancies", "tender for",
         "corrigendum", "addendum", "research paper", "working paper", "discussion paper", "study finds", "study links", "study shows", "researchers", "imes dps", "sanctions action notice",
-        "news by"), False),
+        "news by", "world in brief", "dispatch"), False),
     ("visit", "a visit or a meeting", (
         "visits", "visit to", "visited", "s visit", "nation visit", "on a visit", "state visit", "official visit", "tours", "toured", "on the road in", "calls on",
         "courtesy call", "meets", "met with", "meeting with", "holds meeting", "chairs meeting", "chairs review", "review meeting", "reviews progress",
@@ -141,7 +141,8 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "stocks showing", "stocks that rose above", "stocks with high", "stocks hitting", "stocks that gained", "stocks that can offer",
         "stocks delivered", "do you own any", "close above their", "close below their", "above their vwaps", "200 dma", "50 dma", "rsi trending",
         "positive breakout", "negative breakout", "forward upside", "stocks to buy", "stocks to watch", "picks for", "top picks", "short interest"), False),
-    ("quote-page", "a share-price quote page", ("live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
+    ("quote-page", "a share-price quote page", ("stock price and quote", "price and quote", "stock forum", "forum discussion",
+                                                "historical prices", "stock quote", "live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
                                                 "stock price and data", "stock price quote", "share price and news", "options chain", "stock forecasts", "stock forecast"),
      False),
     ("crypto", "a crypto-asset market item", ("bitcoin", "btc", "crypto", "cryptocurrency", "cryptocurrencies", "ethereum", "solana",
@@ -234,7 +235,7 @@ MOVE_WORDS = ("falls", "fall", "fell", "rises", "rise", "rose", "jumps", "jump",
               "down", "up", "hits", "hit", "mixed", "retreat", "retreats", "eases", "ease", "advances", "declines", "decline", "spike", "spikes",
               "drifts", "drift", "worst", "steadies", "wobbles", "tank", "tanks", "wipes", "wiped", "wiping out", "plummets", "skids", "sheds",
               "bounce", "sliding", "falling", "rising", "tumbling", "slipping", "gives back", "give back", "erases", "erased", "snaps", "snapped",
-              "winning streak", "losing streak", "erase", "shaking", "shakes", "rattles", "rattled", "jolts")
+              "winning streak", "losing streak", "erase", "sour", "sours", "turns sour", "shaking", "shakes", "rattles", "rattled", "jolts")
 EVENTS: Tuple[Dict, ...] = (
     dict(code="cb-rate-decision", name="central bank rate decision", official=True,
          any=("repo rate", "rate cut", "rate cuts", "rate hike", "rate hikes", "hikes rates", "hikes rate", "raises rates", "raises interest rates",
@@ -293,7 +294,7 @@ EVENTS: Tuple[Dict, ...] = (
     dict(code="tariff", name="tariff or trade measure", official=True,
          any=("tariff", "tariffs", "import duty", "import duties", "export duty", "export duties", "duty on", "duties on", "basic customs duty",
               "reciprocal tariff", "section 232", "section 301", "trade deal", "trade deals", "trade pact", "trade agreement", "free trade agreement",
-              "free trade deal", "fta", "ftas", "bta", "bilateral trade agreement", "trade talks", "trade negotiations", "trade war", "trade truce",
+              "free trade deal", "fta", "ftas", "cepa", "ceca", "bta", "bilateral trade agreement", "trade talks", "trade negotiations", "trade war", "trade truce",
               "export ban", "export bans", "export curb", "export curbs", "export restrictions", "import ban", "import curbs", "import restrictions",
               "entity list", "export controls", "export control", "tech curbs", "chip curbs", "technology curbs", "trade barriers", "trade surplus with", "market access", "kill switch",
               "minimum import price", "trade remedies", "trade defence", "trade defense", "cbam", "carbon border", "energy security pact",
@@ -341,7 +342,7 @@ EVENTS: Tuple[Dict, ...] = (
               "indian stocks", "dalal street", "bond yields", "treasury yields", "treasury yield", "10 year yield", "bond market", "bond rally",
               "bonds", "gilts", "rupee", "rupees", "dollar", "dollar index", "greenback", "yen", "euro", "yuan", "renminbi", "forwards", "usd inr",
               "market rally", "markets", "stock market", "stock markets", "share market", "equity markets", "risk assets", "safe havens",
-              "safe haven", "benchmarks", "benchmark indices", "tech stocks", "global stocks", "european stocks", "stock futures", "us futures",
+              "safe haven", "benchmarks", "benchmark indices", "global cues", "market cues", "tech stocks", "global stocks", "european stocks", "stock futures", "us futures",
               "tech futures", "equity futures", "index futures"),
          avoid=("sri lankan rupee", "lankan rupee", "pakistani rupee", "pakistan rupee", "nepalese rupee", "mauritian rupee", "indonesian rupiah", "prediction market",
                 "prediction markets", "betting", "pkr"),
