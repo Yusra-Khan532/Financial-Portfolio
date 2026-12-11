@@ -2,6 +2,23 @@
 
 The production server has one 40 GB disk for everything: the database, its backups, the app's data folders, the system, the Docker images and the swap file.
 
+## Record of changes to the server's storage
+
+Every change to what the server keeps is written here: what changed, what was removed, what moved, and where it is now (the owner's rule of 11 Dec 2026: nothing goes missing, nothing goes wrong; `CLAUDE.md`).
+
+**11 Dec 2026** (disk 86% full, 5.6 GB free, before; 63%, 15 GB free, after):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The deploy check's history copy (`/opt/finlit/state/git-cache`, 3.6 GB) | removed by hand | rebuilds itself (about 0.2 GB); capped at 300 MB since PR #1468 | nothing to undo |
+| Database backups 4 to 11 Dec (8 files, about 5 GB) | removed here **after** each was copied and its SHA-256 compared | the FinData server, `ubuntu@54.66.237.222:/srv/finlit-backups` (all 10, each with a `.sha256` note); the newest 2 stay here | `deploy.sh offsite fetch FILE` copies one back |
+| Every new backup | copied every hour by `auto-deploy.sh` (PR #1465) | the newest 2 here, 7 days on the FinData server (`BACKUP_REMOTE_KEEP_DAYS=7`) | remove `BACKUP_REMOTE` from `.env.aws` and backups stay here only |
+| Older FinEdge capture exports | only the newest of each tier kept (PR #1463) | the answers stay in the database (`finedge_raw`); the newest export file stays | a new export can be made at any time |
+| Old system log entries | `journalctl --vacuum`, 12 MB | (logs) | none needed |
+| Saved index histories in Redis (`idx:val`, `idx:px`) | kept compressed, about a fifth of the size (PR #1472) | Redis (a cache; nothing is lost if it is emptied) | revert the PR |
+| Compressed swap (`/etc/default/zramswap`) | `PERCENT=50` to `PERCENT=100`, used from the next restart | the server's settings | set it back to 50 and restart |
+| Access between the servers | key `~/.ssh/finlit_backup` on the website server, its public half in the FinData server's `authorized_keys`; FinData's Lightsail firewall opens port 22 to 54.253.190.17 only (and Lightsail's browser SSH) | both servers | remove the key line and the firewall entry |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.
