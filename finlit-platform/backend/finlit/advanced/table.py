@@ -7,6 +7,7 @@ Invariant (tested): universeTotal == n + sum(excluded counts).
 from __future__ import annotations
 
 import math
+import threading
 import time
 from collections import OrderedDict
 from typing import Dict, List, Optional, Tuple
@@ -27,6 +28,7 @@ METHOD = ("Pearson's r and an ordinary least-squares line on the points shown (o
           "but the statistics use every included point.")
 
 _cache: "OrderedDict[tuple, dict]" = OrderedDict()
+_cache_lock = threading.Lock()   # compute() runs in worker threads (advanced/api.py), so the cache is touched under a lock
 
 
 def value_of(t, metric: Metric, i: int) -> float:
@@ -118,14 +120,16 @@ def _tr(scale: str):
 def compute(t, body: dict) -> dict:
     """The highlight-independent part of a cross-section chart (cached)."""
     key = (t.loaded, _norm(body))
-    hit = _cache.get(key)
-    if hit is not None:
-        _cache.move_to_end(key)
-        return hit
+    with _cache_lock:
+        hit = _cache.get(key)
+        if hit is not None:
+            _cache.move_to_end(key)
+            return hit
     out = _compute(t, body)
-    _cache[key] = out
-    if len(_cache) > LRU_SIZE:
-        _cache.popitem(last=False)
+    with _cache_lock:
+        _cache[key] = out
+        while len(_cache) > LRU_SIZE:
+            _cache.popitem(last=False)
     return out
 
 

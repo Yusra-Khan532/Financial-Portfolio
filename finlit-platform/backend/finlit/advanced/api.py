@@ -3,6 +3,7 @@ Contract: docs/ADVANCED-CHARTS-API.md."""
 
 from __future__ import annotations
 
+import asyncio
 import csv
 import hashlib
 import io
@@ -159,7 +160,8 @@ async def cross(request: Request, body: CrossIn):
     await read_limit(request, ctx, "adv_cross", CROSS_VISITOR, CROSS_MEMBER)
     plan = _plan(ctx)
     t = await get_table(request.app.state.store)
-    core = _cross_core(t, body, plan)
+    # In a worker thread (11 Dec 2026): a full-market chart is millions of pairwise slopes; on the event loop it held every other visitor up.
+    core = await asyncio.to_thread(_cross_core, t, body, plan)
     syms = _symbols(body.highlight)
     _limit(plan, len(syms))
     out = T.public(core, T.highlights(t, core, syms))
@@ -434,7 +436,7 @@ async def export(request: Request, body: ExportIn):
     if body.mode == "cross":
         t = await get_table(request.app.state.store)
         cin = CrossIn(pair=body.pair, x=body.x, y=body.y, variant=body.variant, universe=body.universe, scale=body.scale, trim=body.trim, highlight=body.highlight)
-        core = _cross_core(t, cin, plan)
+        core = await asyncio.to_thread(_cross_core, t, cin, plan)
         syms = set(_symbols(body.highlight))
         _limit(plan, len(syms))
         name = core["pair"] or f"{core['x']['id']}-{core['y']['id']}"

@@ -153,3 +153,64 @@ def test_deterministic_and_rounding():
     assert st1 == st2
     out = S.round_sig({"a": 0.123456789, "b": [1234567.891, float("inf")]})
     assert out == {"a": 0.123457, "b": [1234570.0, None]}
+
+
+# ---------------------------------------------------------------- Theil-Sen on a whole market (11 Dec 2026)
+# Live, 79% of the website's busy time was the plain pairwise-slope list of a full-market chart (5,862 companies, about 17 million pairs),
+# 5 to 15 seconds a chart on the website's only process. From S.FAST_TS_N points the slopes are taken in numpy blocks: the same number.
+
+def _plain_theil_sen(xs, ys):
+    n = len(xs)
+    sl = [(ys[j] - ys[i]) / (xs[j] - xs[i]) for i in range(n) for j in range(i + 1, n) if xs[j] != xs[i]]
+    if not sl:
+        return None
+    b = S.median(sl)
+    return b, S.median([y - b * x for x, y in zip(xs, ys)])
+
+
+def test_theil_sen_large_charts_give_the_plain_answer_bit_for_bit():
+    import random
+    rnd = random.Random(11)
+    shapes = {
+        "normal": lambda n: [rnd.gauss(0, 1) for _ in range(n)],
+        "ties": lambda n: [float(rnd.randint(0, 20)) for _ in range(n)],
+        "heavy tail": lambda n: [rnd.paretovariate(1.2) for _ in range(n)],
+        "log10 of values": lambda n: [math.log10(rnd.uniform(1, 1e6)) for _ in range(n)],
+        "almost all equal": lambda n: [1.0] * (n - 3) + [2.0, 3.0, 4.0],
+    }
+    for name, make in shapes.items():
+        for n in (S.FAST_TS_N, S.FAST_TS_N + 1, 641):
+            xs = make(n)
+            ys = [x * rnd.uniform(-2, 2) + rnd.gauss(0, 3) for x in xs]
+            if name == "ties":
+                ys = [float(round(y)) for y in ys]
+            assert S.theil_sen(xs, ys) == _plain_theil_sen(xs, ys), (name, n)
+    assert S.theil_sen([5.0] * S.FAST_TS_N, [float(i) for i in range(S.FAST_TS_N)]) is None   # every x equal: no slope
+
+
+def test_theil_sen_band_widens_when_the_sample_misses_the_middle(monkeypatch):
+    import random
+    rnd = random.Random(3)
+    xs = [rnd.gauss(0, 1) for _ in range(500)]
+    ys = [x + rnd.gauss(0, 1) for x in xs]
+    monkeypatch.setattr(S, "TS_SAMPLE", 3)   # a tiny sample gives a band that cannot hold the middle: the second pass must widen it
+    assert S.theil_sen(xs, ys) == _plain_theil_sen(xs, ys)
+
+
+def test_theil_sen_on_the_whole_market_is_quick_and_small():
+    import random
+    import time
+    import tracemalloc
+    rnd = random.Random(5)
+    n = 5862                                  # every listed company on 11 Dec 2026
+    xs = [math.log10(rnd.uniform(1, 1e6)) for _ in range(n)]
+    ys = [x * 0.4 + rnd.gauss(0, 1) for x in xs]
+    t0 = time.perf_counter()
+    assert S.theil_sen(xs, ys) is not None
+    assert time.perf_counter() - t0 < 5.0     # about 0.3 s on a laptop; the plain list took 8 s there
+    tracemalloc.start()
+    try:
+        S.theil_sen(xs, ys)
+        assert tracemalloc.get_traced_memory()[1] < 80e6   # never the whole slope list (about 140 MB)
+    finally:
+        tracemalloc.stop()
