@@ -118,7 +118,10 @@ describe("Share becomes Equity as a kind label (pack table)", () => {
   });
   it("the Showing bar is a cell of its own just before Step 1's blocks, and Steps 2 to 5 still read every holding", () => {
     const d = read("pages", "Dashboard.tsx");
-    expect(d).toContain('<div key="dsh-show" className="dsh-cell full" data-block="show"><ShowingBar');
+    // task #616 (pack 01): the Showing bar is still its own cell in Your money, opened from the section's ⋯ menu ("Choose which accounts count"), so no
+    // portfolio or account name shows on the dashboard until the member asks (COMMON-RULES 3); the holdings it picks feed every tab
+    expect(d).toContain('{accts && <div className="dsh-grid fd-in"><div className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} />');
+    expect(d).toContain("useMoney({ pick, held: heldPick, followed: followedPick");
     expect(d).toMatch(/case "movers": return legacy\(<Movers items=\{items\} \/>\)/);   // items come from `followed`, not the picked list
     expect(d).toMatch(/case "stress": return <Stress followed=\{followed\}/);
   });

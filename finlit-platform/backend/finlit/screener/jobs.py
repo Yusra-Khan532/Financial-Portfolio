@@ -9,8 +9,7 @@ import logging
 from typing import Dict, List
 
 import httpx
-import orjson
-
+from .. import jsonx
 from .catalog import INDEX_LISTS
 from .compute import METRICS_VERSION, compute
 
@@ -36,7 +35,7 @@ async def rebuild_metrics(store, only_missing: bool = False) -> int:
             metrics = compute(sections)
             prof = sections["summary"].get("profile") or {}
             await conn.execute("UPDATE scores SET metrics = $3::jsonb, industry = COALESCE($4, industry), macro_sector = COALESCE($5, macro_sector), changed_at = now() WHERE symbol = $1 AND statement = $2",
-                               r["symbol"], r["statement"], orjson.dumps(metrics).decode(), prof.get("industry"), prof.get("macroSector"))
+                               r["symbol"], r["statement"], jsonx.dumps(metrics).decode(), prof.get("industry"), prof.get("macroSector"))
             done += 1
     log.info("screener metrics rebuilt for %d companies", done)
     return done
@@ -57,7 +56,7 @@ async def refresh_metrics_for(store, pairs) -> int:
             if not got:
                 continue
             m = compute({**inputs.get((sym, st), {}), "summary": json.loads(got[0])})
-            updates.append((sym, st, orjson.dumps(m).decode(), m.get("price"), m.get("market_cap"), m.get("ret_1d"), m.get("pe"), m.get("pb"), m.get("dividend_yield")))
+            updates.append((sym, st, jsonx.dumps(m).decode(), m.get("price"), m.get("market_cap"), m.get("ret_1d"), m.get("pe"), m.get("pb"), m.get("dividend_yield")))
         if updates:   # the flat columns the company list shows move with the quote too
             async with store.pool.acquire() as conn:
                 await conn.executemany("UPDATE scores SET metrics = $3::jsonb, price = COALESCE($4, price), market_cap = COALESCE($5, market_cap), "

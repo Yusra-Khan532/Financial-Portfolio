@@ -15,6 +15,11 @@
 
 /* insight strip */
 .mc-ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+/* task #631 MC1: no reading alone on a row. Four readings took 3 columns between about 760 and 1036px of room, leaving "GDP grew…" alone on a second row; four now take 4
+   columns when each gets 250px (1,036px), else 2 (two rows of two), else 1 */
+/* the same for three ("More readings", alone on a row from about 520 to 774px): 3 columns when each gets 250px (774px), else 1 */
+.mc-ins:has(> :nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(250px, (774px - 100%) * 1000)), 1fr)); }
+.mc-ins:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(250px, min(max(250px, (1036px - 100%) * 1000), calc(50% - 6px)))), 1fr)); }
 .mc-ins > div { padding: 14px 16px; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--s1); border-left: 4px solid var(--info); }
 .mc-ins > div.t-warn { border-left-color: var(--warn); background: linear-gradient(110deg, var(--warn-soft), transparent 70%), var(--s1); }
 .mc-ins h2 { margin: 0 0 4px; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); } .mc-ins p { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }

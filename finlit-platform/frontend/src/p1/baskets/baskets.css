@@ -1,0 +1,61 @@
+/* Task #621, pack 02 (Basket change log and alerts): the new parts of a saved basket's row on the Query builder. Only .p1- classes inside .p1-root
+   (the packs' COMMON-RULES); colours and sizes from the site's tokens, so light and dark follow the theme; no text under 12 px. */
+.p1-root[data-p1="baskets"] { display: grid; gap: 8px; min-width: 0; }
+.p1-root .p1-bkh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.p1-root .p1-meta { flex: 1 1 100%; margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.p1-root .p1-chg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; font-size: var(--fs-13); font-weight: 600; line-height: 1.3; color: var(--gold); background: var(--gold-soft); border-radius: var(--ui-r-pill); padding: 5px 10px; overflow-wrap: anywhere; }
+.p1-root .p1-btn { appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-13)/1.2 var(--sans); cursor: pointer; }
+.p1-root .p1-btn:hover { border-color: var(--gold); }
+.p1-root .p1-btn:focus-visible, .p1-root .p1-tabs button:focus-visible, .p1-root .p1-sw:focus-visible, .p1-root .p1-sel:focus-visible, .p1-root .p1-lk:focus-visible, .p1-root .p1-con:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.p1-root .p1-bkb { border-top: 1px solid var(--border); padding-top: 4px; min-width: 0; }
+.p1-root .p1-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin: 8px 0 12px; }
+.p1-root .p1-tabs button { appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; border: 0; border-bottom: 2.5px solid transparent; background: none; padding: 0 12px; font: 600 var(--fs-14)/1 var(--sans); color: var(--muted); cursor: pointer; }
+.p1-root .p1-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
+.p1-root .p1-tabp { display: grid; gap: 10px; justify-items: start; min-width: 0; }
+.p1-root .p1-note { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.p1-root .p1-mut { font-size: var(--fs-13); color: var(--muted); }
+.p1-root .p1-err { margin: 0; font-size: var(--fs-13); color: var(--loss); }
+.p1-root .p1-wait { min-height: 60px; font-size: var(--fs-13); color: var(--muted); }
+.p1-root .p1-lk { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--sp-info, var(--accent)); text-decoration: none; cursor: pointer; }
+.p1-root .p1-lk:hover { text-decoration: underline; }
+/* the log: one row a run after a close */
+.p1-root .p1-log { list-style: none; margin: 0; padding: 0; width: 100%; }
+.p1-root .p1-log > li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 18px; padding: 12px 0; border-top: 1px solid var(--border); }
+.p1-root .p1-log > li:first-child { border-top: 0; }
+.p1-root .p1m-d b { display: block; font-size: var(--fs-14); color: var(--text); }
+.p1-root .p1m-d small { display: block; margin-top: 2px; font-size: var(--fs-12); color: var(--muted); }
+.p1-root .p1-mv { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; margin: 2px 0; min-width: 0; }
+.p1-root .p1-mv > em { flex: none; width: 52px; font-style: normal; font-weight: 700; font-size: var(--fs-13); }
+.p1-root .p1-mv > ul { display: flex; flex-wrap: wrap; gap: 6px 8px; flex: 1 1 0; min-width: 0; list-style: none; margin: 0; padding: 0; }
+.p1-root .p1m-up { color: var(--gain); }
+.p1-root .p1m-dn { color: var(--loss); }
+.p1-root .p1-co { display: flex; flex-direction: column; gap: 2px; min-width: 170px; max-width: 100%; border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 6px 10px; background: var(--s1); overflow-wrap: anywhere; }
+.p1-root .p1-co.p1m-in { border-left: 3px solid var(--gain); }
+.p1-root .p1-co.p1m-out { border-left: 3px solid var(--loss); }
+.p1-root .p1-con { font-weight: 700; font-size: var(--fs-14); color: var(--text); text-decoration: none; }
+.p1-root .p1-con:hover { text-decoration: underline; }
+.p1-root .p1-co small { font-size: var(--fs-12); line-height: 1.4; color: var(--muted); }
+/* the alert switch, as the site's other switches */
+.p1-root .p1-swrow { display: flex; gap: 14px; align-items: flex-start; }
+.p1-root .p1-swrow b { font-size: var(--fs-14); color: var(--text); }
+.p1-root .p1-sw { appearance: none; position: relative; flex: none; width: 44px; height: 26px; margin-top: 2px; border: 0; border-radius: var(--ui-r-pill); background: var(--s3); cursor: pointer; }
+.p1-root .p1-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--s1); box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 25%, transparent); transition: left .15s; }
+.p1-root .p1-sw[aria-checked="true"] { background: var(--gain); }
+.p1-root .p1-sw[aria-checked="true"]::after { left: 21px; }
+.p1-root .p1-sw:disabled { opacity: .6; cursor: default; }
+.p1-root .p1-where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.p1-root .p1-where label { font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+.p1-root .p1-sel { min-height: 36px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 500 var(--fs-13) var(--sans); padding: 0 8px; }
+/* the Alerts page: "5 / 30 alerts used, 1 on saved baskets" */
+.p1-root[data-p1="baskets-alerts"] { display: inline; }
+.p1-root .p1-inc { font-size: inherit; color: inherit; }
+@media (max-width: 760px) {
+  .p1-root .p1-log > li { grid-template-columns: minmax(0, 1fr); }
+  .p1-root .p1-co { min-width: 0; flex: 1 1 100%; }
+  .p1-root .p1-mv > em { width: 100%; }
+  .p1-root .p1-btn, .p1-root .p1-sel { min-height: 40px; }
+  .p1-root .p1-sw { width: 54px; height: 32px; margin-top: 0; }                       /* a 32 px tap target on a phone */
+  .p1-root .p1-sw::after { width: 26px; height: 26px; }
+  .p1-root .p1-sw[aria-checked="true"]::after { left: 25px; }
+  .p1-root .p1-con, .p1-root .p1-lk { display: inline-block; padding: 8px 0; margin: -8px 0; }   /* a 32 px tap row on a phone, without spreading the lines */
+}

@@ -32,7 +32,7 @@ from typing import Any, Dict, List, Literal, Optional, Tuple
 
 import anthropic
 import openai
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -371,7 +371,7 @@ class EngineIn(BaseModel):
 
 
 def _reply(body: Any, status: int = 200) -> Response:
-    return Response(content=orjson.dumps(body, default=str), status_code=status, media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body, default=str), status_code=status, media_type="application/json", headers=NO_STORE)
 
 
 def problems(body: EngineIn, have: Dict[str, bool]) -> Optional[Tuple[int, Dict[str, str]]]:

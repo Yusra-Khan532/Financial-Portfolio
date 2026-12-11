@@ -8,7 +8,7 @@ today's. Registered before the generic /api/stocks/{symbol}/{section} route.
 
 from __future__ import annotations
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request, Response
 
 from . import acc_checks, p2a_flags
@@ -35,11 +35,11 @@ async def checks(request: Request, symbol: str) -> Response:
         s, f = await store.get_section(sym, st, "summary"), await store.get_section(sym, st, "financials")
         if not (s and f):
             continue
-        sections = {"summary": orjson.loads(s[0]), "financials": orjson.loads(f[0])}
+        sections = {"summary": jsonx.loads(s[0]), "financials": jsonx.loads(f[0])}
         p = await store.get_section(sym, st, "price")
         if p:
-            sections["price"] = orjson.loads(p[0])
+            sections["price"] = jsonx.loads(p[0])
         body = acc_checks.from_sections(sections)
         body["basis"] = st
-        return Response(content=orjson.dumps(body), media_type="application/json", headers=PRIVATE)
+        return Response(content=jsonx.dumps(body), media_type="application/json", headers=PRIVATE)
     raise fail(404, "not_ready", "This company's report is not stored yet.")

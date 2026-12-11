@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import httpx
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.ai.clients import Prompt
@@ -126,11 +126,11 @@ def test_the_prompt_and_the_strict_shape():
     for t in X.TYPES:
         assert f"- {t}:" in p.system
     from finlit.ai.validators import check
-    ok = check(orjson.dumps({"facts": [GOOD], "not_disclosed": ["usfda_sites"]}).decode(), XE.spec())
+    ok = check(jsonx.dumps({"facts": [GOOD], "not_disclosed": ["usfda_sites"]}).decode(), XE.spec())
     assert ok.problems == [] and ok.data["facts"][0]["page"] == 79
     for bad in ({"facts": [{**GOOD, "extra": 1}]}, {"facts": [{k: v for k, v in GOOD.items() if k != "quote"}]}, {"facts": [{**GOOD, "unit": "inr"}]},
                 {"facts": [{**GOOD, "quote": "43%"}]}, {"facts": [GOOD], "not_disclosed": ["weather"]}, {"figures": []}):
-        assert check(orjson.dumps(bad).decode(), XE.spec()).problems, bad
+        assert check(jsonx.dumps(bad).decode(), XE.spec()).problems, bad
 
 
 # ------------------------------------------------------------------------------------------------ 2. the quote check on each kind of answer
@@ -170,7 +170,7 @@ async def test_the_harness_with_a_stubbed_model():
     async def perfect(case, prompt, sent):
         facts = [{"type": f["type"], "metric": f["metric"], "value": f["value"], "value_text": None, "unit": f["unit"], "fy": f["fy"], "page": f["page"],
                   "quote": f["quote"], "confidence": 0.9, "statement": f["statement"]} for f in case["facts"]]
-        return orjson.dumps({"facts": facts, "not_disclosed": case["not_disclosed"]}).decode()
+        return jsonx.dumps({"facts": facts, "not_disclosed": case["not_disclosed"]}).decode()
 
     res = await XE.evaluate(CASES, perfect, NOW)
     reachable = sum(1 for c in CASES for f in c["facts"] if f["page"] in {e["page"] for e in XE.select_pages(XE.case_pages(c))})
@@ -181,7 +181,7 @@ async def test_the_harness_with_a_stubbed_model():
     async def careless(case, prompt, sent):
         if case["symbol"] != "OAL":
             return "not json at all"
-        return orjson.dumps(ANSWER_A).decode()
+        return jsonx.dumps(ANSWER_A).decode()
 
     res = await XE.evaluate(CASES, careless, NOW)
     oal = next(p for p in res["perCase"] if p["symbol"] == "OAL")
@@ -269,13 +269,13 @@ def _stub(seen, answers):
     def handle(req: httpx.Request) -> httpx.Response:
         seen.append(req)
         assert req.url.host == GEMINI
-        body = orjson.loads(req.content)
+        body = jsonx.loads(req.content)
         text = json.dumps(body)
         sym = SYM_A if f"Company: {SYM_A}." in text else SYM_B
         a = answers[sym]
         if isinstance(a, int):
             return httpx.Response(a, json={"error": {"message": "Resource has been exhausted (e.g. check quota).", "status": "RESOURCE_EXHAUSTED"}})
-        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": orjson.dumps(a).decode()}]}}],
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": jsonx.dumps(a).decode()}]}}],
                                          "usageMetadata": {"promptTokenCount": 9000, "candidatesTokenCount": 700}})
     return httpx.AsyncClient(transport=httpx.MockTransport(handle))
 

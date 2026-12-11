@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 import asyncpg
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -63,10 +63,10 @@ async def lib(request: Request) -> Dict[str, Any]:
     except Exception:
         raw = None
     if raw:
-        return orjson.loads(raw)
+        return jsonx.loads(raw)
     out = await C.library(store.pool)
     try:
-        await store.redis.set(CACHE_KEY, orjson.dumps(out), ex=CACHE_SECONDS)
+        await store.redis.set(CACHE_KEY, jsonx.dumps(out), ex=CACHE_SECONDS)
     except Exception:   # nosec B110 - the cache is a convenience
         pass
     return out
@@ -80,7 +80,7 @@ async def forget(store) -> None:
 
 
 def _reply(body: Any) -> Response:
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=HEADERS)
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=HEADERS)
 
 
 def _common(d: Dict[str, Any]) -> Dict[str, Any]:
@@ -256,7 +256,7 @@ async def admin_rules(request: Request, driver: str = "", ctx: Ctx = Depends(adm
                           "problems": C.card_problems(card) if card else ["No library card yet: write its move and two dated sources."],
                           "rules": {"active": n.get("active", 0), "draft": n.get("draft", 0), "retired": n.get("retired", 0)}})
     from .. import global_markets as gm
-    return Response(content=orjson.dumps({
+    return Response(content=jsonx.dumps({
         "drivers": out_cards, "channels": chans, "rules": [_admin_rule(r, cx) for r in rules],
         "companies": [_admin_company(r, cx, names.get(r["symbol"]) or (r["symbol"] if r["symbol"] else None)) for r in cos],
         "series": [{"key": s["key"], "label": s["label"]} for s in gm.SERIES],
@@ -287,7 +287,7 @@ async def admin_check(body: CheckIn, request: Request, ctx: Ctx = Depends(admin_
                 line = C.rule_line(move, node["name"], v["tends"]) if move and node else None
         except ValueError as e:
             raise fail(422, "bad_rule", str(e)[:300])
-    return Response(content=orjson.dumps({"line": line, "problems": probs}), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps({"line": line, "problems": probs}), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 async def _save(request: Request, ctx: Ctx, kind: str, values: Dict[str, Any], status: str, reason: str, rid: Optional[int]) -> Dict[str, Any]:
@@ -310,7 +310,7 @@ async def _save(request: Request, ctx: Ctx, kind: str, values: Dict[str, Any], s
             raise fail(422, "bad_rule", "Choose one of the drivers and one of the channels.", problems=probs)
         if kind == "sector" and C.ns_get(values["nse_code"]) is None:
             raise fail(422, "bad_rule", "Choose an NSE sector, industry or basic industry that exists at that level.", problems=probs)
-        vals = [orjson.dumps(values[f]).decode() if f == "sources" else values[f] for f in fields]
+        vals = [jsonx.dumps(values[f]).decode() if f == "sources" else values[f] for f in fields]
         cols = ", ".join(fields)
         try:
             async with conn.transaction():
@@ -345,25 +345,25 @@ async def _save(request: Request, ctx: Ctx, kind: str, values: Dict[str, Any], s
 
 @router.post("/admin/rules")
 async def add_rule(body: RuleIn, request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
-    return Response(content=orjson.dumps({"rule": await _save(request, ctx, "sector", _sector_values(body), body.status, body.reason, None)}),
+    return Response(content=jsonx.dumps({"rule": await _save(request, ctx, "sector", _sector_values(body), body.status, body.reason, None)}),
                     media_type="application/json")
 
 
 @router.put("/admin/rules/{rid}")
 async def edit_rule(rid: int, body: RuleIn, request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
-    return Response(content=orjson.dumps({"rule": await _save(request, ctx, "sector", _sector_values(body), body.status, body.reason, rid)}),
+    return Response(content=jsonx.dumps({"rule": await _save(request, ctx, "sector", _sector_values(body), body.status, body.reason, rid)}),
                     media_type="application/json")
 
 
 @router.post("/admin/company-rules")
 async def add_company_rule(body: CompanyRuleIn, request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
-    return Response(content=orjson.dumps({"rule": await _save(request, ctx, "company", _company_values(body), body.status, body.reason, None)}),
+    return Response(content=jsonx.dumps({"rule": await _save(request, ctx, "company", _company_values(body), body.status, body.reason, None)}),
                     media_type="application/json")
 
 
 @router.put("/admin/company-rules/{rid}")
 async def edit_company_rule(rid: int, body: CompanyRuleIn, request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
-    return Response(content=orjson.dumps({"rule": await _save(request, ctx, "company", _company_values(body), body.status, body.reason, rid)}),
+    return Response(content=jsonx.dumps({"rule": await _save(request, ctx, "company", _company_values(body), body.status, body.reason, rid)}),
                     media_type="application/json")
 
 
@@ -388,11 +388,11 @@ async def edit_card(code: str, body: CardIn, request: Request, ctx: Ctx = Depend
                    VALUES ($1, $2, $3, $4, $5::jsonb, 'editor', true, $6, now(), $6)
                    ON CONFLICT (driver) DO UPDATE SET move = EXCLUDED.move, series = EXCLUDED.series, note = EXCLUDED.note, sources = EXCLUDED.sources,
                    edited = true, version = driver_library.version + 1, reviewed_by = EXCLUDED.reviewed_by, reviewed_at = now(), updated_by = EXCLUDED.updated_by,
-                   updated_at = now() RETURNING *""", code, card["move"], series, card["note"], orjson.dumps(card["sources"]).decode(), who)
+                   updated_at = now() RETURNING *""", code, card["move"], series, card["note"], jsonx.dumps(card["sources"]).decode(), who)
             await C.write_version(conn, "driver", code, row["version"], "edit", C.snapshot(dict(row), ("move", "series", "note", "sources")), who, body.reason)
     await audit(store.pool, str(ctx.user_id), "world_driver_card_edit", code, ip_of(request), version=row["version"], reason=body.reason)
     await forget(store)
-    return Response(content=orjson.dumps({"driver": code, "version": row["version"], "reviewedAt": C._iso(row["reviewed_at"])}), media_type="application/json")
+    return Response(content=jsonx.dumps({"driver": code, "version": row["version"], "reviewedAt": C._iso(row["reviewed_at"])}), media_type="application/json")
 
 
 class ReviewedIn(BaseModel):
@@ -410,7 +410,7 @@ async def mark_reviewed(code: str, body: ReviewedIn, request: Request, ctx: Ctx 
         await C.write_version(conn, "driver", code, row["version"], "reviewed", C.snapshot(dict(row), ("move", "series", "note", "sources")), who, body.note)
     await audit(store.pool, str(ctx.user_id), "world_driver_reviewed", code, ip_of(request), note=body.note)
     await forget(store)
-    return Response(content=orjson.dumps({"driver": code, "reviewedBy": who, "reviewedAt": C._iso(row["reviewed_at"])}), media_type="application/json")
+    return Response(content=jsonx.dumps({"driver": code, "reviewedBy": who, "reviewedAt": C._iso(row["reviewed_at"])}), media_type="application/json")
 
 
 @router.get("/admin/versions")
@@ -420,6 +420,6 @@ async def versions(request: Request, kind: str, ref: str, ctx: Ctx = Depends(adm
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT * FROM driver_rule_versions WHERE kind = $1 AND ref = $2 ORDER BY id DESC LIMIT 100", kind, ref[:60])
     out = [{"version": r["version"], "action": r["action"], "actor": r["actor"], "at": C._iso(r["at"]), "reason": r["reason"],
-            "snapshot": orjson.loads(r["snapshot"]) if isinstance(r["snapshot"], (str, bytes)) else r["snapshot"]} for r in rows]
-    return Response(content=orjson.dumps({"versions": out, "asOf": datetime.now(timezone.utc).isoformat()}), media_type="application/json",
+            "snapshot": jsonx.loads(r["snapshot"]) if isinstance(r["snapshot"], (str, bytes)) else r["snapshot"]} for r in rows]
+    return Response(content=jsonx.dumps({"versions": out, "asOf": datetime.now(timezone.utc).isoformat()}), media_type="application/json",
                     headers={"Cache-Control": "no-store"})

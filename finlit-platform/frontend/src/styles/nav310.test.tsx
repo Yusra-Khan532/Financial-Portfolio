@@ -148,10 +148,11 @@ describe("ticker strip and floating dock", () => {
     for (const p of ["/", "/screener", "/stocks/RELIANCE", "/funds", "/holdings", "/plans", "/about"]) expect(showsTape(p), p).toBe(false);
     expect(read("components/Layout.tsx")).toContain("{showsTape(loc.pathname) && <Tape />}");
   });
-  it("nothing floats over content: no .pf-dock anywhere; Raise a Query and Share feedback are in the left menu, the phone menu and the footer", () => {
+  it("nothing floats over content: no .pf-dock anywhere; Raise a Query and Share feedback are in the left menu, the phone menu and the right-edge tab (task #608: not the footer)", () => {
     for (const p of files(SRC, /\.(css|tsx?)$/)) expect(readFileSync(p, "utf8"), p).not.toMatch(/pf-dock|PageFeedbackDock/);
     const layout = read("components/Layout.tsx");
-    expect(layout.match(/<HelpActions\b/g)?.length).toBe(1);                    // the footer
+    expect(layout.match(/<HelpActions\b/g)).toBeNull();                         // task #608: not in the footer any more
+    expect(layout).toContain("{!bare && <FeedbackTab />}");                    // the slim tab on the right edge (computers)
     // task #553: the phone menu (it replaced the Menu sheet); the header's account menu is the spec's (Account and plan, Settings, Page menu, Sign out)
     expect(read("components/header/PhoneMenu.tsx")).toMatch(/<HelpActions className="flh-b flh-pm-row"/);
     expect(read("lib/navMenu.ts")).toMatch(/label: "Raise a Query"[\s\S]*label: "Share feedback"/);              // the side menu's and All pages' Help

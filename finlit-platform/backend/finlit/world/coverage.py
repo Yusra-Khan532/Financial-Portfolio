@@ -41,7 +41,7 @@ from statistics import mean
 from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 import httpx
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from . import entity_data as D
@@ -576,12 +576,12 @@ async def serve_group(pool, redis: Any, now: datetime, lanes: Dict[str, Dict[str
                     "ON CONFLICT (grp) DO UPDATE SET serving = EXCLUDED.serving, serving_since = CASE WHEN world_groups.serving IS DISTINCT FROM "
                     "EXCLUDED.serving THEN EXCLUDED.serving_since ELSE COALESCE(world_groups.serving_since, EXCLUDED.serving_since) END, "
                     "checked_at = EXCLUDED.checked_at, newest_at = COALESCE(EXCLUDED.newest_at, world_groups.newest_at), tried = EXCLUDED.tried, note = EXCLUDED.note",
-                    GROUP, serving, now, newest, orjson.dumps(tried).decode(), note)
+                    GROUP, serving, now, newest, jsonx.dumps(tried).decode(), note)
             else:
                 note = "no source answered; the last figures stay" if before and before["serving"] else "no source has answered yet"
                 await conn.execute(
                     "INSERT INTO world_groups (grp, checked_at, tried, note) VALUES ($1, $2, $3::jsonb, $4) ON CONFLICT (grp) DO UPDATE SET "
-                    "checked_at = EXCLUDED.checked_at, tried = EXCLUDED.tried, note = EXCLUDED.note", GROUP, now, orjson.dumps(tried).decode(), note)
+                    "checked_at = EXCLUDED.checked_at, tried = EXCLUDED.tried, note = EXCLUDED.note", GROUP, now, jsonx.dumps(tried).decode(), note)
         if redis is not None:
             await redis.delete(PUBLIC_CACHE)
     except Exception:
@@ -854,7 +854,7 @@ async def tone(request: Request, entity: Optional[str] = None) -> Response:
         data = await (drivers_view(store.pool, now) if entity is None else entity_view(store.pool, entity, now))
         if data is None:
             raise fail(404, "not_found", "No such entity.")
-        body = orjson.dumps(data)
+        body = jsonx.dumps(data)
         try:
             await store.redis.set(key, body, ex=CACHE_S)
         except Exception:

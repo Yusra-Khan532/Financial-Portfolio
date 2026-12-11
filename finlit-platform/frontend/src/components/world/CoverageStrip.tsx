@@ -6,6 +6,7 @@ import { useState } from "react";
 import { compareText, dayText, pickDriver, toneText, useWorldTone } from "../../lib/world";
 import { Sparkline } from "./Sparkline";
 import { capFirst } from "../../lib/dots";
+import { withFixed } from "../../lib/pageDisclaimer";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
 const IST = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
@@ -47,7 +48,7 @@ export function CoverageStrip() {
       <Sparkline points={s.spark} unit="articles" label={s.basis === "doc" ? "Articles a day (GDELT DOC API)" : "Articles a day"} />
       <details className="wd-cv-about"><summary>What these figures mean</summary><p>{d.about}</p></details>
       <p className="wd-cv-credit">{s.basis === "doc" ? `${d.credit} Comparison: ${d.docCredit}` : d.credit}{d.lastFile ? ` Newest file read: ${IST.format(new Date(d.lastFile))} IST.` : ""}</p>
-      <p className="wd-cv-disc">{d.disclaimer}</p>
+      <p className="wd-cv-disc">{withFixed(d.disclaimer)}</p>
     </section>
   );
 }

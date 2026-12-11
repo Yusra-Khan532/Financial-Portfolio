@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.jobs import probes
@@ -277,7 +277,7 @@ async def _seed(app, n_stocks=60):  # noqa: F811
         daily = {"t": old, "o": [round(float(x), 2) for x in oo], "h": [round(float(x), 2) for x in hh], "l": [round(float(x), 2) for x in ll],
                  "c": [round(float(x), 2) for x in cc], "v": [5000] * 300}
         await conn.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ('SC020', 'consolidated', 'price', $1, 'x', $2) "
-                           "ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body", orjson.dumps({"daily": daily}).decode(), datetime.now(timezone.utc))
+                           "ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body", jsonx.dumps({"daily": daily}).decode(), datetime.now(timezone.utc))
     await app.state.store.redis.delete(S.LATEST_KEY, S.HISTORY_KEY)
 
 
@@ -381,7 +381,7 @@ async def test_the_route_is_for_lab_members_and_serves_the_stored_scan_with_new_
     assert body["note"] == S.NOTE and set(body["flags"]) == set(S.FLAG_TEXT) and "notReachedSymbols" not in body
     rows = [m for r in body["rules"] for m in r["matches"]]
     assert rows and all(m["new"] in (True, False) for m in rows)
-    hist = orjson.loads(__import__("zlib").decompress(await store.redis.get(S.HISTORY_KEY)))
+    hist = jsonx.loads(__import__("zlib").decompress(await store.redis.get(S.HISTORY_KEY)))
     assert [h["day"] for h in hist] == [DAY, T[-2]]
     for r in body["rules"]:
         before = set(hist[1]["rules"][r["id"]])

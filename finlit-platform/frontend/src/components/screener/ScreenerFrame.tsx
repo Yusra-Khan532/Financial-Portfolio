@@ -28,6 +28,7 @@ import { CoLogo } from "../CoLogo";
 import { ChartPanel, type PanelRow } from "./ChartPanel";
 import { HeadStrip } from "./HeadStrip";
 import { afterDot, capFirst } from "../../lib/dots";
+import { DocChip, useDocIndex } from "../../learn/EntryPoints";   // task #640 (spec 8, E2): an industry with a Learn doc links it
 
 export type Tile = [label: string, value: string, why?: string];
 
@@ -113,6 +114,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [drawer, setDrawer]);
   const qTrim = s.q.trim();
+  const docIndex = useDocIndex().data;
   /** Task #504 (file 45, S6): line 2 of the company cell, "Name · Industry" on one line (cut with "…"), the whole of it and NSE's path on hover and for
    *  screen readers. The size bucket is in the Market cap column. A company with no short symbol has its name on line 1 already. */
   const coSub = (r: Screener["pg"]["view"][number]) => {
@@ -204,7 +206,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
                     return (
                     <tr key={r.symbol} className={(on ? "sx-sel " : "") + (chart?.symbol === r.symbol ? "cp-row" : "")} onClick={(e) => { if (!(e.target as HTMLElement).closest("input,a,button,select")) setChart(r); }}>
                       <td className="fz1"><span className="sxp-n"><span className="sr">Rank </span>{pg.page * size + i + 1}</span><input type="checkbox" checked={on} onChange={() => s.togglePick(r.symbol)} aria-label={`Select ${r.symbol}`} /></td>
-                      <td className="stick fp-l fz3 fz-last"><Link to={`/stocks/${r.symbol}`} className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><span className="sxp-top"><b title={codeNote(r)}>{titleOf(r)}</b>{leadTag?.(r)}</span>{coSub(r)}</span></Link></td>
+                      <td className="stick fp-l fz3 fz-last"><Link to={`/stocks/${r.symbol}`} className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><span className="sxp-top"><b title={codeNote(r)}>{titleOf(r)}</b>{leadTag?.(r)}</span>{coSub(r)}</span></Link><DocChip industry={r.lv?.industry} index={docIndex} /></td>
                       <td className="ss-px fl-gs">{r.price != null ? nf(r.price) : <Dash why="no price yet" />}</td>
                       <td className="ss-mc">{r.market_cap != null ? <><span className="ss-mcv">₹{cr(r.market_cap)} Cr</span>{r.cap && <small className="sx-cap">{r.cap} cap</small>}</> : <Dash why="market value not available" />}</td>
                       {cells(r)}

@@ -17,12 +17,13 @@ import io
 import json
 import re
 import time
+from datetime import date
 from typing import Any, Dict, List, Literal, Optional
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, Field
 
-from ..auth.routes import NO_STORE, Ctx, fail, read_limit, secure_ctx
+from ..auth.routes import NO_STORE, Ctx, fail, limit, read_limit, secure_ctx
 from ..auth.service import current
 from ..auth.routes import limits_for
 from ..auth.entitlements import part_of
@@ -34,6 +35,7 @@ from .ql import MAX_CHARS, MAX_CONDITIONS, Analysis, Problem, analyze, canonical
 from .qeval import data_warnings, run
 from .. import p2a_flags
 from . import qcompare
+from . import basket_log as bl
 
 router = APIRouter(prefix="/api/screener")
 # Per visitor IP / per signed-in member. /ql/run is sent on Run, a sort or a page turn (not while typing: that is /ql/validate); the CSV per 10 minutes.
@@ -406,6 +408,7 @@ async def list_baskets(request: Request, ctx: Ctx = Depends(secure_ctx)):
             out.append(v)
         for bid, n in fresh:
             await conn.execute("UPDATE query_baskets SET last_count = $2, counted_at = now() WHERE id = $1", bid, n)
+        await _add_log(conn, ctx, rows, out)
     return _json({"baskets": out, "max": limits_for(ctx.plan)["baskets"], "plan": ctx.plan})
 
 
@@ -491,3 +494,140 @@ async def delete_basket(request: Request, basket_id: str, ctx: Ctx = Depends(sec
     if done.endswith(" 0"):
         raise fail(404, "not_found", "That basket was not found.")
     return {"status": "deleted"}
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ change log and alerts
+# Task #621 part F (pack 02): additions only, under this router's own basket routes (the pack's contract wrote /api/baskets; the site's baskets live under
+# /api/screener/baskets, so the new routes sit beside them). Every route is the member's own basket (_owned), so the plan gate is the saved-basket gate.
+# The job that writes the log: finlit/screener/basket_log.py (docs/JOBS.md, basket-changes).
+LOG_RUNS = 20            # runs (closes) a page of the Changes tab shows
+DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+async def _add_log(conn, ctx: Ctx, rows: List[Any], out: List[Dict[str, Any]]) -> None:
+    """Each basket's newest logged run (the change chip), its changes not seen yet and whether its alert is on."""
+    ids = [r["id"] for r in rows]
+    if not ids:
+        return
+    last = {r["basket_id"]: r for r in await conn.fetch(
+        "SELECT DISTINCT ON (basket_id) basket_id, trade_date, kind, count, joined, left_n FROM basket_runs WHERE basket_id = ANY($1::uuid[]) "
+        "ORDER BY basket_id, trade_date DESC", ids)}
+    unseen = {r["basket_id"]: r["n"] for r in await conn.fetch(
+        "SELECT c.basket_id, count(*) AS n FROM basket_changes c LEFT JOIN basket_seen s ON s.basket_id = c.basket_id AND s.user_id = $2 "
+        "WHERE c.basket_id = ANY($1::uuid[]) AND (s.seen_at IS NULL OR c.created_at > s.seen_at) GROUP BY c.basket_id", ids, ctx.user_id)}
+    alerts = {r["basket_id"]: r for r in await conn.fetch("SELECT basket_id, on_change, size_delta, drift_pts FROM basket_alerts WHERE basket_id = ANY($1::uuid[])", ids)}
+    for r, v in zip(rows, out):
+        lr = last.get(r["id"])
+        v["lastRun"] = ({"d": lr["trade_date"].isoformat(), "kind": lr["kind"], "count": lr["count"], "joined": lr["joined"], "left": lr["left_n"],
+                         "chip": bl.chip_text(lr["joined"], lr["left_n"], lr["trade_date"]) if lr["kind"] == "run" else None} if lr else None)
+        v["unseen_changes"] = int(unseen.get(r["id"], 0))
+        a = alerts.get(r["id"])
+        v["alertOn"] = bool(a and (a["on_change"] or a["size_delta"] is not None or a["drift_pts"] is not None))
+
+
+@router.get("/baskets/{basket_id}/changes")
+async def basket_changes(request: Request, basket_id: str, before: Optional[str] = None, limit_: int = Query(LOG_RUNS, alias="limit", ge=1, le=60),
+                         ctx: Ctx = Depends(secure_ctx)):
+    """The Changes tab: each logged run after a close (newest first) with the companies that joined and left at it, each left company with the rules it
+    crossed and today's value. `before` (a date) pages back. `changes` is the same list flat, in the shape of the pack's contract."""
+    bd = None
+    if before is not None:
+        try:
+            bd = date.fromisoformat(before) if DAY_RE.match(before) else None
+        except ValueError:
+            bd = None
+        if bd is None:
+            raise fail(422, "bad_date", "Give the date as YYYY-MM-DD.")
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await _owned(conn, ctx, basket_id)
+        runs = await conn.fetch("SELECT trade_date, kind, count, joined, left_n FROM basket_runs WHERE basket_id = $1 AND ($2::date IS NULL OR trade_date < $2::date) "
+                                "ORDER BY trade_date DESC LIMIT $3", b["id"], bd, limit_ + 1)
+        more = len(runs) > limit_
+        runs = runs[:limit_]
+        days = [r["trade_date"] for r in runs]
+        rows = await conn.fetch("SELECT trade_date, kind, symbol, isin, name, rules FROM basket_changes WHERE basket_id = $1 AND trade_date = ANY($2::date[]) "
+                                "ORDER BY trade_date DESC, kind, name", b["id"], days) if days else []
+        seen = await conn.fetchval("SELECT seen_at FROM basket_seen WHERE basket_id = $1 AND user_id = $2", b["id"], ctx.user_id)
+        first = await conn.fetchrow("SELECT trade_date, count FROM basket_runs WHERE basket_id = $1 AND kind IN ('start', 'run', 'rules') ORDER BY trade_date LIMIT 1", b["id"])
+    flat = []
+    by_day: Dict[Any, Dict[str, List[dict]]] = {}
+    for r in rows:
+        rules = _parse_json(r["rules"], [])
+        item = {"d": r["trade_date"].isoformat(), "kind": r["kind"], "isin": r["isin"], "symbol": r["symbol"], "name": r["name"],
+                "rules": [{"text": x.get("text", "")} for x in rules if isinstance(x, dict)]}
+        flat.append(item)
+        by_day.setdefault(r["trade_date"], {"joined": [], "left": []})[r["kind"]].append(item)
+    out_runs = [{"d": r["trade_date"].isoformat(), "kind": r["kind"], "count": r["count"], "joinedN": r["joined"], "leftN": r["left_n"],
+                 "joined": by_day.get(r["trade_date"], {}).get("joined", []), "left": by_day.get(r["trade_date"], {}).get("left", [])} for r in runs]
+    return _json({"runs": out_runs, "changes": flat, "more": more, "next": days[-1].isoformat() if more and days else None,
+                  "savedOn": b["created_at"].isoformat(), "start": ({"d": first["trade_date"].isoformat(), "count": first["count"]} if first else None),
+                  "seenAt": seen.isoformat() if seen else None, "keepMonths": 12})
+
+
+@router.post("/baskets/{basket_id}/seen")
+async def basket_seen(request: Request, basket_id: str, ctx: Ctx = Depends(secure_ctx)):
+    """The member opened the Changes tab: its changes so far no longer count as unseen."""
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await _owned(conn, ctx, basket_id)
+        await conn.execute("INSERT INTO basket_seen (basket_id, user_id, seen_at) VALUES ($1, $2, now()) ON CONFLICT (basket_id, user_id) DO UPDATE SET seen_at = now()",
+                           b["id"], ctx.user_id)
+    return _json({"status": "ok", "unseen_changes": 0})
+
+
+class BasketAlertIn(BaseModel):
+    on_change: bool
+    where_to: Literal["bell_email", "bell"] = "bell_email"
+    size_delta: Optional[int] = Field(default=None, ge=1, le=10000)
+    drift_pts: Optional[float] = Field(default=None, gt=0, le=100)
+
+
+async def _alert_room(conn, ctx: Ctx, basket_id: Any) -> Dict[str, int]:
+    """The plan's alert allowance as the Alerts page counts it (alerts not finished) plus Sector Pulse groups and the other baskets' alerts."""
+    from .. import alertengine as eng
+    from ..sector_alerts import groups_alerted
+    cap = eng.ALERT_LIMITS[ctx.plan]
+    alerts_n = int(await conn.fetchval("SELECT count(*) FROM alerts WHERE user_id = $1 AND status <> 'done'", ctx.user_id))
+    sector_n = groups_alerted(await conn.fetchval("SELECT prefs FROM user_state WHERE user_id = $1", ctx.user_id))
+    other = await bl.alert_slots_used(conn, ctx.user_id, basket_id)
+    return {"limit": cap, "used": alerts_n + sector_n + other}
+
+
+def _alert_view(a: Any, room: Dict[str, int]) -> Dict[str, Any]:
+    from .. import mailpolicy
+    return {"on_change": bool(a["on_change"]) if a else False, "where_to": a["where_to"] if a else "bell_email",
+            "size_delta": a["size_delta"] if a else None, "drift_pts": float(a["drift_pts"]) if a and a["drift_pts"] is not None else None,
+            "last_sent": a["last_sent"].isoformat() if a and a["last_sent"] else None, "limit": room["limit"], "used": room["used"],
+            "emails": mailpolicy.ALERT_EMAILS}
+
+
+@router.get("/baskets/{basket_id}/alerts")
+async def get_basket_alert(request: Request, basket_id: str, ctx: Ctx = Depends(secure_ctx)):
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await _owned(conn, ctx, basket_id)
+        a = await conn.fetchrow("SELECT * FROM basket_alerts WHERE basket_id = $1", b["id"])
+        room = await _alert_room(conn, ctx, b["id"])
+    return _json(_alert_view(a, room))
+
+
+@router.put("/baskets/{basket_id}/alerts")
+async def put_basket_alert(request: Request, basket_id: str, body: BasketAlertIn, ctx: Ctx = Depends(secure_ctx)):
+    """Switch the basket's alert on or off. On counts as one of the plan's alerts: with none left, 409 {"reason": "allowance_used"}. The allowance is
+    "alerts at a time" (alertengine.ALERT_LIMITS), so it frees when an alert is removed rather than on a date: `resets` is null."""
+    await limit(request, "alertw", ctx.user_id, 60, 600)
+    on = body.on_change or body.size_delta is not None or body.drift_pts is not None
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await _owned(conn, ctx, basket_id)
+        async with conn.transaction():
+            await conn.execute("SELECT pg_advisory_xact_lock(hashtext($1))", "alerts:" + str(ctx.user_id))     # two quick switches cannot pass the allowance
+            cur = await conn.fetchrow("SELECT * FROM basket_alerts WHERE basket_id = $1", b["id"])
+            room = await _alert_room(conn, ctx, b["id"])
+            if on and room["used"] >= room["limit"]:
+                raise fail(409, "allowance_used", f"Your plan includes {room['limit']} alerts at a time, and they are all in use. Remove one on the Alerts page first.",
+                           reason="allowance_used", resets=None, limit=room["limit"], used=room["used"])
+            drift_reset = cur is None or body.drift_pts is None or cur["drift_pts"] is None
+            a = await conn.fetchrow(
+                "INSERT INTO basket_alerts (basket_id, user_id, on_change, where_to, size_delta, drift_pts) VALUES ($1, $2, $3, $4, $5, $6) "
+                "ON CONFLICT (basket_id) DO UPDATE SET on_change = $3, where_to = $4, size_delta = $5, drift_pts = $6, updated_at = now(), "
+                "drift_from = CASE WHEN $7 THEN NULL ELSE basket_alerts.drift_from END, drift_base = CASE WHEN $7 THEN NULL ELSE basket_alerts.drift_base END "
+                "RETURNING *", b["id"], ctx.user_id, body.on_change, body.where_to, body.size_delta, body.drift_pts, drift_reset)
+    return _json(_alert_view(a, {"limit": room["limit"], "used": room["used"] + (1 if on else 0)}))
