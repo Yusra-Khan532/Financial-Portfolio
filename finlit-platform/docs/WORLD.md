@@ -49,7 +49,7 @@ Rules every part obeys:
 | 15 | Impact engine v2: classification, linking, gated reasoning | L | 2 | 10, 12, 13, 14, 23 | **Done** (task #643) |
 | 16 | Wording hardening and release flags | S | 2 | 0, 15 | **Done** (task #645) |
 | 17 | Sector heat from world events and the analog explorer | M | 2 | 10, 14 | **Done** (task #642) |
-| 18 | Global links on stocks, sectors and funds | M | 2 | 13, 15, 16 | To do |
+| 18 | Global links on stocks, sectors and funds | M | 2 | 13, 15, 16 | **Done** (task #647) |
 | 19 | Saved feeds, alerts and exposure digests | M | 3 | 6, 18 | To do |
 | 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | To do |
 | 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
@@ -174,6 +174,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D106 | `world_company_stats` and what it gates (Part 16) | Off by default (migration 214); while off, company-level statistics are left out for members and visitors, administrators still see them: Part 14a's per-company betas (`/api/world/betas?entity=stock:...` answers with no rows and the reason), Part 14b's pooled "named companies" rows and each company's own event figures in `/api/world/events` (the event's date, headline and source stay; its beta and CARs are blank with the reason), and the company rows of the statistics parts still to come (Part 18 calls `flags.company_stats_shown()`). Sector figures are never behind it. Part 15's "companies with disclosed exposure" and Part 13's exposure page are not gated: they quote a figure the company itself disclosed, with the filing link, which is a cited fact and not a statistic FinLit estimated; holding them back would hide the source of a card's company line. Part 17's sector heat has no company rows | 14, 14b, 13, 15, 17, 18 |
 | D107 | `world_public_metrics` and `world_alerts` (Part 16) | Both off by default. `world_public_metrics` covers new public figures about the desk itself: today Part 15's impact engine v2 scores on the gold set (event types, entity links after v2, impact cards: the parts of `gold.FLOORS` beyond Part 12's three), left out of `/api/world/methodology` and `/world/methodology` while off (an administrator's answer carries them, marked, with `private, no-store`); it never hides what was public before: the world markets screen, the gauges, Part 12's three gold-set scores and the sources. `world_alerts` is Part 19's: `flags.alerts_released()` is the check before an alert is sent or shown, `flags.alert_problems()` its wording check (the "alert" profile). Every switch is in Console > Data health > Feature switches and Console > World health > Release switches, with a plain line of what it releases; their state is in `/api/jobs/status` (`worldFlags`) and `/api/world/status` (`flags`, as this caller sees them) | 12, 15, 19 |
 | D108 | How long the desk keeps its records (Part 16) | Audit rows 400 days: `impact_cards` (the period its trigger already allows), the AI router's stored answers for world tasks (`ai_cards` rows keyed `story:` or `wire:`), `world_gold_runs`, `world_briefs`. Run logs 90 days: `world_classify_runs`, `ai_canary_runs`. Never deleted, whatever the age: the card a story shows now (its newest published or approved card) and every card waiting for review; the stored answer of a story's current version and of a wire item still held; the newest gold and classify run, each provider's newest canary run and the newest morning and evening brief. Enforced in the world-gold job's housekeeping step (21:40 IST, rules only, outside the sector job's 03:30-07:30 morning hours and before its Saturday 23:00 start), 5,000 rows a batch, at most 4 batches a table a night, every statement under 30 seconds; one table's failure is reported and the rest go on, and the job's own status stays the gold check's. The per-run deletes in world-classify and world-gold moved into it. Last night's result is in Console > World health and the job's run record | 11, 12, 15, 23 |
+| D113 | Where Global links sit and what a closed desk shows (Part 18) | A block, not a new tab or section: on the company report inside section 15 (Economy and sector), after the macro outlook, so the report's section list (the final design pack's) is unchanged; on an industry or sector page before its disclaimer; on a fund page under its holdings (Portfolio tab); on an ETF page under its holdings. While the Global Desk is closed to the reader (members until the owner turns `world_desk` on) the block is hidden entirely, not replaced by a closed line: the page shows nothing it cannot fill, and the closed state is already explained on the desk itself and on the Dashboard card, which hides the same way (D92). Administrators see it with an "Administrators only" chip. `components/world/GlobalLinksSlot.tsx` reads the desk status (already cached by every page that shows the menu) and only then loads the block's own code (React.lazy, a separate 13 KB file) and asks its route; on the company report it sits inside the section's Defer, so nothing is asked until the reader reaches section 15, and an error stays inside its own ErrorBoundary | 6, 16, 17 |
+| D114 | The routes, the cache and the plan cuts (Part 18) | `GET /api/world/links/stock/{symbol}`, `/links/sector/{slug}?show=sectors`, `/links/fund/{code}`, `/links/etf/{symbol}` (the plan's `/api/stocks/{SYM}/global` names moved under `/api/world/` so every Global Desk read keeps one gate, one header rule and one cache family): `desk_gate` first (403 `desk_closed`), then the page's own plan check, then 404 for an unknown name. One full view per page is built and kept in Redis for 5 minutes under the tag job's, the clusterer's and the exposure store's generations, the newest 14a and 14b snapshots and the hour, and cut per reader: Free and the Mutual Fund + ETF plan see the sector part (rules, active and quiet drivers, stories reaching the company's sector, industry or basic industry, industry defaults); the Equity Portfolio and Combined plans add stories that name the company, links through its accepted filing figures and the figures themselves; Gold adds Part 17's 7-day sector heat and FinLit's sector statistics (14a co-movement, 14b analogs); Platinum adds company statistics (14a stock betas, 14b event CARs) only while `flags.company_stats_shown()` is on, otherwise the held reason (D106). Every cut part is replaced by its lock line with "See the plans"; prices are never copied (the lines come from `ent.part_of`, which reads the plan names) | 6, 13, 14, 14b, 15, 16, 17 |
+| D115 | How a fund is linked (Part 18) | Through its latest monthly portfolio in `disclosure_portfolios` (the plan named `mf_holdings` and `mf_industry`, which hold no per-holding NSE place): each equity holding is placed by its sector and industry and, for a listed Indian share, its basic industry from `company_classification`; a channel rule on any of those reaches it. Each active driver shows the share of the fund's weight it reaches, the largest holdings it reaches with their route, and the share in companies with an accepted figure of the kind the driver touches. The coverage line says plainly what share is covered: placed Indian shares, shares listed abroad, shares FinLit cannot place yet, and bonds, cash and other assets (which channel rules do not cover). Drivers stay in the library's order, never sorted by a figure. Gate: the Mutual Fund + ETF area (MF + ETF, Combined, Gold, Platinum) and administrators; others get 403 `plan_required` with the plans | 9, 15 |
+| D116 | Sector pages and how stories are linked (Part 18) | A Sector Pulse group (industry view, or the Sectors view with `show=sectors`) is reached by a rule on its sector, any industry or basic industry inside it, or the sector above it; its figures are the accepted filing figures of its companies, largest companies first. Gate: the Gold tier, as Sector Pulse itself. A story is linked in one of three ways, each labelled: "Names the company" (the story's matched entities hold `co:SYMBOL`), "Linked through a filing" (an accepted figure of a type that the story's driver touches, quoted with its source, year and page) and "Linked through a channel rule" (a Part 9 rule reaches the page's place), only from the last 7 days, newest first. Part 15's impact card lines are added only from approved or published cards. No price move is ever explained; "Exposure, not a forecast" heads every block | 9, 10, 13, 15, 17 |
 
 ## Part 0: what is in place
 
@@ -820,8 +824,8 @@ figures and left the table open until enough typed stories exist (see "Calibrati
 - **The Stress Lab** (D64): `finlit_technicals/stress.py` `lookup(company=...)`, `finlit/stress/service.py` and `stress/page.py`'s source
   labels. This closes the Stress Lab's 50-company to-do in the code: the 50 rows are now entered as quoted figures in the Console, and the
   older CSV loader (`docs/stress/README.md`) still works for the table's company rows.
-- **No new job in 13a** (13b adds `exposure-extract`). No member page yet: the figures reach members through the Stress Lab now and through
-  Part 18's global links later.
+- **No new job in 13a** (13b adds `exposure-extract`). No member page yet: the figures reach members through the Stress Lab and, since task
+  #647, through Part 18's Global links on the company report, sector pages and fund pages.
 - **Not yet**: US FDA site status from the agency's own lists. Reading the figures out of the stored annual reports is 13b (below).
 - **Proof**: `backend/tests/test_world_exposure.py` (the catalogue and its wording; the defaults equal the Stress Lab's lookup for every
   sector, industry and basic industry; the quote and figure checks; the Stress Lab hook; the seed once and its changes; propose, accept,
@@ -1021,7 +1025,7 @@ Wording hardening and release flags (task #645; D105-D108).
   `/api/world/status` `flags`, Console > World health > Release switches (with what each releases), Data health > Feature switches.
 - **Retention**, `backend/finlit/world/retention.py`, run by the world-gold job after its gold check (`worker.py`), its last result in
   `world_meta` (`retention:last`) and Console > World health.
-- **Open**: Part 18 and Part 19 are not built; each must call `flags.company_stats_shown()` and `flags.alerts_released()` when it is. The owner
+- **Open**: Part 18 calls `flags.company_stats_shown()` since task #647; Part 19 is not built and must call `flags.alerts_released()`. The owner
   turns each switch on in the Console once the team has checked what it releases on the live site.
 - **Proof**: `backend/tests/test_world_wording.py` (the walk over every desk string, the planted-advice walk, each part's list kept word for word,
   the labels, the router's profile, the frontend copies, every disclaimer), `backend/tests/test_world_release_645.py` (migration 214, the
@@ -1063,6 +1067,43 @@ and what past episodes show. An exposure map, not a forecast; it describes, neve
   order never moved by a figure; the driver-to-series map against the driver cards; every line through Part 0's checker with no ranking or
   causal words; the route's desk_closed, plan gate, windows, cache retirement by the tag job and the desk link listing exactly the cell's
   stories; the analog route's additions), `frontend/src/pages/WorldSectors.test.tsx`; `docs/tasks/642-checklist.md` and `docs/tasks/642-shots/`.
+
+## Part 18: what is in place
+
+Global links on stocks, sectors and funds (task #647; D113-D116). The owner's goal: "by which we can understand that which sector can be
+affected, and which shares could be affected". Each company report, Sector Pulse group page, fund page and ETF page shows the world drivers
+and the Global Desk stories of the last 7 days that reach it, and how each one reaches it. Exposure, not a forecast; it describes, never advises.
+
+- **The assembly**, `backend/finlit/world/links.py` (pure: planted inputs in, one view out): the page's NSE place (sector, industry, basic
+  industry), every Part 9 rule that reaches it with its channel, strength, direction and line, Part 9's company notes, accepted filing figures
+  (Part 13/13b `status='verified'`, each quoted with its source, year and page) and the industry defaults, Part 17's 7-day heat for the page's
+  sector, and the stories of the last 7 days with how they link (D116). Active drivers first, then the quiet ones ("No story matched to this
+  driver in the last 7 days ..."), both in the library's order. Every blank carries its reason (no NSE place, no rule, no accepted figure, no
+  story, no portfolio, no placed shares, no FinLit sector for statistics, the held company statistics).
+- **The routes**, `backend/finlit/world/links_api.py` (D114): `/api/world/links/stock|sector|fund|etf/...`, the desk gate, the plan check, the
+  Redis copy for 5 minutes and the plan cut; statistics from 14a (`betas_api.describe`, window 250) and 14b (`analog_line`, horizon 5) for the
+  driver's factor (`sector_heat.DRIVER_FACTOR`); company statistics (stock betas and event CARs) only for Platinum with `world_company_stats` on.
+  Part 17's map is read through `sector_heat_api.cached_heat`, the same Redis copy the heat page uses. Every line is checked with Part 16's
+  checker (profile `sector_heat`) when a view is built; the tests check every line with the strict profile too.
+- **The block**, `frontend/src/components/world/GlobalLinks.tsx` (data and types `lib/worldLinks.ts`, styles `styles/world-links.css`, classes
+  `wgl-`), placed by `GlobalLinksSlot.tsx` (D113) in `stock/StockPage.tsx` (section 15), `pages/SectorIndustry.tsx`, `mf/report/FundReport.tsx`
+  (Portfolio tab) and `etf/Detail.tsx`. The title "Global links" with the label "Exposure, not a forecast"; "Stories in the last 7 days" (each
+  with its link label, its lines and Part 15's card lines); "Drivers that reach ..." (heat, the routes with "Show every route, why and
+  caveat", on a fund page the share of weight, the holdings reached and the disclosed share); "Disclosed exposure" or "Figures its companies
+  disclose"; "Statistics" ("Past co-movement, not a forecast. Computed by FinLit."); the plan lock lines; "How links are found"; the as-of time
+  and the page's disclaimer through `withFixed()`.
+- **FinLit AI**: `ask/site_pages.py` reads the four routes for the sector, company brief, fund and ETF pages; `TOOLS_SHA256` moved in
+  `tests/test_ask_sectors.py`. No new page, so no change in `seo.py`; the routes are behind the desk gate and sent privately.
+- **No job, no table, no migration.** Nothing is stored; everything is read from Parts 9, 13, 14, 15 and 17 on request.
+- **Open**: the live check on ten well-known exposures (Infosys, Asian Paints, ONGC, Muthoot, Sun Pharma ...) waits for the `world_desk`
+  switch and for accepted filing figures on the live site (the screenshots use sample stories and sample figures in a local database); fund and
+  ETF views read the 7-day map only to tell active drivers from quiet ones and show no sector heat; Part 15's card lines are not added on fund views; a gold or debt fund
+  shows only its coverage line and the reason (channel rules cover Indian shares); a "Global links" entry in the company report's section list
+  is left for when the desk opens (D113).
+- **Proof**: `backend/tests/test_world_links_647.py` (direct, filing and rule labelling; a sector rule reaching every company in it; the empty
+  state; each plan's cut with the company-statistics switch; the fund roll-up and its coverage; the sector group; card lines; every line through
+  the strict and desk checkers; the FinLit AI pages; the routes' desk gate, plan gates, headers, cache retirement and 404s; the frontend fixture
+  equal to this assembly), `frontend/src/components/world/globalLinks647.test.tsx`; `docs/tasks/647-checklist.md` and `docs/tasks/647-shots/`.
 
 ## Lab branch triage (6 Dec 2026)
 
