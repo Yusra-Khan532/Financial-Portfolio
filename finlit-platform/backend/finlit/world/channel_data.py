@@ -27,7 +27,7 @@ MECHANISMS = (
     ("input_cost", "Input cost", "What a business pays for what it uses"),
     ("realisation", "Realisation", "What a business gets for what it sells"),
     ("export_demand", "Export demand", "How much buyers abroad order"),
-    ("domestic_demand", "Demand at home", "How much Indian households, firms and the government buy"),
+    ("domestic_demand", "Demand at home", "How much Indian households, firms and the government spend"),
     ("flows_rates", "Money and rates", "What money costs and where investors put it"),
     ("regulation", "Rules and duties", "What governments and regulators allow, charge or check"),
 )

@@ -27,7 +27,7 @@ from datetime import datetime, timedelta
 from types import SimpleNamespace
 from typing import Dict, List, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -168,10 +168,10 @@ async def refresh(store, settings, now: Optional[datetime] = None) -> dict:
                 continue
             key = f"{SERIES_KEY}{u}:{day}"
             last = await store.redis.lindex(key, -1)
-            if last is not None and orjson.loads(last).get("t") == at:
+            if last is not None and jsonx.loads(last).get("t") == at:
                 skipped.append(u)          # this minute is already stored (a re-run inside the same minute)
                 continue
-            await store.redis.rpush(key, orjson.dumps(snap))
+            await store.redis.rpush(key, jsonx.dumps(snap))
             await store.redis.expire(key, SERIES_TTL)
             taken.append(u)
         except options.Busy:
@@ -185,7 +185,7 @@ async def refresh(store, settings, now: Optional[datetime] = None) -> dict:
 # ------------------------------------------------------------------------------------------------------------------ route
 
 async def points_for(redis, u: str, day: str) -> List[dict]:
-    return [orjson.loads(p) for p in await redis.lrange(f"{SERIES_KEY}{u}:{day}", 0, -1)]
+    return [jsonx.loads(p) for p in await redis.lrange(f"{SERIES_KEY}{u}:{day}", 0, -1)]
 
 
 @router.get("/api/lab/oiflow/{u}")
@@ -205,4 +205,4 @@ async def oi_flow(request: Request, u: str, _ctx: Ctx = Depends(lab_ctx)):
         day -= timedelta(days=1)
     out = {"status": "ok", "underlying": key, "session": day.isoformat() if pts else None,
            "today": bool(pts) and day == today.date(), "marketOpen": options.market_open(today), **flow(pts)}
-    return Response(content=orjson.dumps(out), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(out), media_type="application/json", headers=NO_STORE)

@@ -1,0 +1,140 @@
+{
+ "doc_id": "B33",
+ "title": "Trade policy and tariffs",
+ "eb": "Economy · Trade",
+ "sub": "The tariffs India faces, the duties it charges, its trade agreements and the monthly trade numbers, with the sectors each one touches.",
+ "meta": "<span><span class=\"kd-dot\"></span>Facts to <b>8 Dec 2026</b> · trade data for <b>October 2026</b></span><span>Updated when a notice or data release lands · reviewed <b><span class=\"kd-s\" title=\"Sample value in this preview\">10 Dec 2026</span></b></span>",
+ "bc": [
+  [
+   "Learn",
+   "/learn"
+  ],
+  [
+   "Indian economy",
+   "/learn/economy"
+  ]
+ ],
+ "type": null,
+ "sections": [
+  {
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "lead": "Goods exports hit a record $49.47 bn in October. A 10% US tariff is in force on Indian goods; a proposal of up to 25% is still under talks.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>US tariff on Indian goods</small><b>10%</b><span>Section 301, since Jul 2026</span></div><div class=\"kd-tile\"><small>Proposed by the US</small><b>Up to 25%</b><span>17% with a deal · not in force</span></div><div class=\"kd-tile\"><small>India–US deal</small><b>Not signed</b><span>Talks at an advanced stage · 4 Dec</span></div><div class=\"kd-tile\"><small>New agreements in force</small><b>4</b><span>EFTA, Oman, UK, New Zealand since Oct 2025</span></div><div class=\"kd-tile\"><small>Goods exports, October</small><b>$49.47 bn</b><span>Record · +45% on a year</span></div><div class=\"kd-tile\"><small>Goods trade deficit, October</small><b>$39.88 bn</b><span>Highest in a year</span></div></div>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "lead": "The US proposal, the talks that followed, and record October exports.",
+   "body_html": "<p class=\"kd-xs kh-since\"><span class=\"kh-new kh-newg\">1 new</span> since your last visit on 1 Dec (<span class=\"kd-s\" title=\"Sample value in this preview\">sample</span>)</p><ul class=\"kd-chg\"><li><time>4 Dec<span class=\"kh-new\">New</span></time><span>India said the US trade deal is at an advanced stage after US negotiators met officials in New Delhi from 30 Nov to 2 Dec. No deal has been signed. <a class=\"kd-lk2\" href=\"https://newsable.asianetnews.com/business/india-and-us-reach-advanced-stage-in-bilateral-trade-deal-talks-articleshow-cboc1eb\" target=\"_blank\" rel=\"noopener\">Report</a></span></li><li><time>25 Nov</time><span>The US Trade Representative proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade agreement. India said the notice is under examination. <a class=\"kd-lk2\" href=\"https://timesofoman.com/article/179610-us-proposes-up-to-25-tariff-on-indian-goods-may-lower-it-to-17-if-trade-agreement-is-reached\" target=\"_blank\" rel=\"noopener\">Report</a></span></li><li><time>13 Nov</time><span>Goods exports hit a record $49.47 bn in October; imports of $89.35 bn took the goods deficit to $39.88 bn. <a class=\"kd-lk2\" href=\"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2335914\" target=\"_blank\" rel=\"noopener\">Ministry of Commerce</a></span></li><li><time>20 Oct</time><span>The India–New Zealand agreement came into force: all Indian exports to New Zealand enter duty free. <a class=\"kd-lk2\" href=\"https://www.mfat.govt.nz/indiafta\" target=\"_blank\" rel=\"noopener\">NZ government</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "how",
+   "title": "Who sets what",
+   "short": null,
+   "access": "free",
+   "lead": "Five levers move trade. Each has its own office and its own notice to watch.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Lever</th><th>Who decides</th><th>Where it is published</th></tr></thead><tbody><tr><td><b>India's import duties</b></td><td>Ministry of Finance, mostly in the Union Budget</td><td>Customs notifications (CBIC)</td></tr><tr><td><b>Trade remedies</b>: anti-dumping and safeguard duties</td><td>DGTR investigates and recommends; Finance Ministry imposes</td><td>DGTR findings, then customs notifications</td></tr><tr><td><b>Export and import curbs</b></td><td>DGFT, under the Foreign Trade Policy 2023</td><td>DGFT notifications</td></tr><tr><td><b>Trade agreements</b></td><td>Ministry of Commerce negotiates; both sides ratify</td><td>Commerce Ministry releases</td></tr><tr><td><b>Tariffs other countries charge</b></td><td>The partner country (for the US: the President and the Trade Representative)</td><td>The partner's official notices</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "us",
+   "title": "US tariffs on Indian goods",
+   "short": "US tariffs",
+   "access": "paid",
+   "lead": "The US is India's largest export market. The tariff has changed several times this year; what is in force and what is only proposed are kept apart.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Date</th><th>What happened</th><th>Status</th><th>Source</th></tr></thead><tbody><tr><td style=\"white-space:nowrap\">Feb 2026</td><td class=\"kd-sm\">India and the US issue a joint statement and a framework for a trade deal.</td><td><span class=\"kd-chip \">Framework</span></td><td><a class=\"kd-lk2\" href=\"https://www.deccanherald.com/india/committed-to-mutually-beneficial-trade-deal-india-us-4241217\" target=\"_blank\" rel=\"noopener\">report</a></td></tr><tr><td style=\"white-space:nowrap\">20 Feb 2026</td><td class=\"kd-sm\">The US Supreme Court rules the emergency-powers (IEEPA) tariffs unlawful. The US then applies a temporary 10% global tariff under Section 122 for 150 days.</td><td><span class=\"kd-chip \">Ended</span></td><td><a class=\"kd-lk2\" href=\"https://www.latintimes.com/trump-proposes-new-tariffs-14-nations-vietnam-india-face-steepest-rates-601879\" target=\"_blank\" rel=\"noopener\">report</a></td></tr><tr><td style=\"white-space:nowrap\">23 Jul 2026</td><td class=\"kd-sm\">Section 122 tariff expires. A 10% tariff on India under Section 301 (forced-labour investigation) is announced as final.</td><td><span class=\"kd-chip kd-r\">In force</span></td><td><a class=\"kd-lk2\" href=\"https://www.goodreturns.in/news/17-or-25-how-much-tariff-is-trump-imposing-on-india-heres-what-you-need-to-know-1549681.html\" target=\"_blank\" rel=\"noopener\">report</a></td></tr><tr><td style=\"white-space:nowrap\">25 Nov 2026</td><td class=\"kd-sm\">The US Trade Representative proposes up to 25% on Indian goods under a second Section 301 investigation (industrial overcapacity), or 17% if India signs a trade agreement. Comments are open; it is not in force.</td><td><span class=\"kd-chip kd-a\">Proposed</span></td><td><a class=\"kd-lk2\" href=\"https://timesofoman.com/article/179610-us-proposes-up-to-25-tariff-on-indian-goods-may-lower-it-to-17-if-trade-agreement-is-reached\" target=\"_blank\" rel=\"noopener\">report</a></td></tr><tr><td style=\"white-space:nowrap\">30 Nov–2 Dec 2026</td><td class=\"kd-sm\">US negotiators in New Delhi. India says the deal is at an advanced stage; no deal signed as of 4 Dec.</td><td><span class=\"kd-chip kd-a\">Talks</span></td><td><a class=\"kd-lk2\" href=\"https://newsable.asianetnews.com/business/india-and-us-reach-advanced-stage-in-bilateral-trade-deal-talks-articleshow-cboc1eb\" target=\"_blank\" rel=\"noopener\">report</a></td></tr></tbody></table></div><p class=\"kd-sm\" style=\"margin-top:10px\"><b>How the proposal would apply:</b> up to 25% on all Indian goods \"net of\" existing Section 301 tariffs, with exemptions for some goods, so it is not simply added to the 10%. <a class=\"kd-lk2\" href=\"https://www.goodreturns.in/news/17-or-25-how-much-tariff-is-trump-imposing-on-india-heres-what-you-need-to-know-1549681.html\" target=\"_blank\" rel=\"noopener\">Explainer</a></p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "fta",
+   "title": "Trade agreements",
+   "short": null,
+   "access": "paid",
+   "lead": "Four agreements came into force between October 2025 and October 2026; the EU agreement is concluded but not in force.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th class=\"kd-frz\">Partner</th><th>Signed</th><th>In force</th><th>What changes for Indian exports</th></tr></thead><tbody><tr><td class=\"kd-frz\"><b>EFTA (Switzerland, Norway, Iceland, Liechtenstein)</b><span class=\"kd-xs kd-mut\" style=\"display:block\">TEPA</span></td><td style=\"white-space:nowrap\">Mar 2024</td><td style=\"white-space:nowrap\"><b>1 Oct 2025</b></td><td class=\"kd-sm\">Tariff cuts both ways; EFTA aims to invest $100 bn in India over 15 years.</td></tr><tr><td class=\"kd-frz\"><b>Oman</b><span class=\"kd-xs kd-mut\" style=\"display:block\">CEPA</span></td><td style=\"white-space:nowrap\">18 Dec 2025</td><td style=\"white-space:nowrap\"><b>1 Jun 2026</b></td><td class=\"kd-sm\">Duty-free entry for 99.38% of India's exports to Oman by value. <span class=\"kd-xs\">· <a class=\"kd-lk2\" href=\"https://www.deccanherald.com/amp/story/business/india-oman-cepa-comes-into-force-2-4023324\" target=\"_blank\" rel=\"noopener\">source</a></span></td></tr><tr><td class=\"kd-frz\"><b>United Kingdom</b><span class=\"kd-xs kd-mut\" style=\"display:block\">CETA</span></td><td style=\"white-space:nowrap\">24 Jul 2025</td><td style=\"white-space:nowrap\"><b>15 Jul 2026</b></td><td class=\"kd-sm\">Duty-free entry for nearly 99% of Indian exports to the UK. <span class=\"kd-xs\">· <a class=\"kd-lk2\" href=\"https://theprint.in/economy/india-uk-trade-pact-takes-effect-as-modi-says-deal-will-deepen-economic-ties-and-boost-exports/2987279/\" target=\"_blank\" rel=\"noopener\">source</a></span></td></tr><tr><td class=\"kd-frz\"><b>New Zealand</b><span class=\"kd-xs kd-mut\" style=\"display:block\">FTA</span></td><td style=\"white-space:nowrap\">27 Apr 2026</td><td style=\"white-space:nowrap\"><b>20 Oct 2026</b></td><td class=\"kd-sm\">Duty-free entry for all Indian exports; India's 17th trade pact in force. <span class=\"kd-xs\">· <a class=\"kd-lk2\" href=\"https://timesofoman.com/article/178210-india-new-zealand-fta-comes-into-force-offers-zero-duty-access-for-indian-goods-new-visa-pathways\" target=\"_blank\" rel=\"noopener\">source</a></span></td></tr><tr><td class=\"kd-frz\"><b>European Union</b><span class=\"kd-xs kd-mut\" style=\"display:block\">FTA</span></td><td style=\"white-space:nowrap\">Not yet signed</td><td style=\"white-space:nowrap\"><span class=\"kd-mut\">Not in force</span></td><td class=\"kd-sm\">Negotiations concluded 27 Jan 2026. Needs signing, European Parliament consent and India's ratification. <span class=\"kd-xs\">· <a class=\"kd-lk2\" href=\"https://cms.law/en/int/legal-updates/eu-india-fta-the-next-big-trade-shift\" target=\"_blank\" rel=\"noopener\">source</a></span></td></tr><tr><td class=\"kd-frz\"><b>United States</b><span class=\"kd-xs kd-mut\" style=\"display:block\">BTA (first part)</span></td><td style=\"white-space:nowrap\">—</td><td style=\"white-space:nowrap\"><span class=\"kd-mut\">—</span></td><td class=\"kd-sm\">In negotiation; see the US tariffs section. <span class=\"kd-xs\">· <a class=\"kd-lk2\" href=\"https://newsable.asianetnews.com/business/india-and-us-reach-advanced-stage-in-bilateral-trade-deal-talks-articleshow-cboc1eb\" target=\"_blank\" rel=\"noopener\">source</a></span></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">An agreement helps only goods that meet its rules of origin. Cuts are often phased in over several years; the live page lists each agreement's schedule from the Commerce Ministry.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "data",
+   "title": "Trade data",
+   "short": null,
+   "access": "paid",
+   "lead": "October 2026: record goods exports, but imports, swollen by costlier crude oil, still left the widest goods deficit in a year.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Goods exports</small><b>$49.47 bn</b><span>+45% on Oct 2025</span></div><div class=\"kd-tile\"><small>Goods imports</small><b>$89.35 bn</b><span>+16.5% on Oct 2025</span></div><div class=\"kd-tile\"><small>Goods deficit</small><b>$39.88 bn</b><span>Highest in a year</span></div><div class=\"kd-tile\"><small>Services exports</small><b>$40.51 bn</b><span>Estimate</span></div><div class=\"kd-tile\"><small>Services imports</small><b>$20.72 bn</b><span>Estimate</span></div><div class=\"kd-tile\"><small>Overall deficit</small><b>$20.09 bn</b><span>Goods and services</span></div></div><h3 class=\"kd-h3\">April–October 2026, goods and services</h3><div class=\"kd-tiles\" style=\"grid-template-columns:repeat(auto-fit,minmax(150px,1fr))\"><div class=\"kd-tile\"><small>Exports</small><b>$568.84 bn</b><span>7 months</span></div><div class=\"kd-tile\"><small>Imports</small><b>$662.19 bn</b><span>7 months</span></div><div class=\"kd-tile\"><small>Goods deficit</small><b>$218.15 bn</b><span>Against $199.46 bn a year earlier</span></div></div><p class=\"kd-sm\" style=\"margin-top:10px\">Petroleum product exports rose 140% on higher prices; engineering goods rose 36% to $12.74 bn. <a class=\"kd-lk2\" href=\"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2335914\" target=\"_blank\" rel=\"noopener\">Ministry of Commerce, 13 Nov</a> · <a class=\"kd-lk2\" href=\"https://www.deccanherald.com/business/trade-deficit-jumps-to-one-year-high-of-3988-billion-in-october-4217774\" target=\"_blank\" rel=\"noopener\">Report</a></p><p class=\"kd-sm\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/economy/trade-data\">Monthly trade data doc</button></p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "duties",
+   "title": "India's own duties and trade remedies",
+   "short": "India's duties",
+   "access": "paid",
+   "lead": "The steel safeguard duty is the largest trade remedy in force; anti-dumping duties cover narrower products.",
+   "body_html": "<h3 class=\"kd-h3\" style=\"margin-top:0\">Safeguard duty on flat steel imports</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Period</th><th class=\"kd-r\">Duty</th></tr></thead><tbody><tr><td>21 Apr 2025 – 20 Apr 2026</td><td class=\"kd-r\"><b>12%</b></td></tr><tr><td>21 Apr 2026 – 20 Apr 2027 <span class=\"kd-chip kd-a\">Now</span></td><td class=\"kd-r\"><b>11.5%</b></td></tr><tr><td>21 Apr 2027 – 20 Apr 2028</td><td class=\"kd-r\"><b>11%</b></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:6px\">Finance Ministry notification of 30 Dec 2025 on DGTR's recommendation. It does not apply below certain import prices or to most developing countries. <a class=\"kd-lk2\" href=\"https://www.taxscan.in/top-stories/government-shields-indian-steel-sector-with-three-year-safeguard-duty-plan-amid-import-surge-1441347\" target=\"_blank\" rel=\"noopener\">Notification, as reported</a></p><h3 class=\"kd-h3\">Anti-dumping duties and probes</h3><ul class=\"kd-sm\"><li>Electrical steel (CRNO) from China: duty of $223.82–$415 a tonne for five years, from December 2025.</li><li>Seamless tubes and pipes from China: duty extended to 27 Jan 2027.</li><li>Open probes include electrical steel and amorphous metal from China, Japan, Korea and Russia, and hot-rolled flat steel from China, Japan and Russia.</li></ul><p class=\"kd-xs kd-mut\">From customs notifications and DGTR case lists; the live page reads them as they are published.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "curbs",
+   "title": "Export and import curbs",
+   "short": "Curbs",
+   "access": "paid",
+   "lead": "Curbs change by notification and can end on a fixed date. Sugar is the main one this year.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Product</th><th>Curb</th><th>Until</th><th>Source</th></tr></thead><tbody><tr><td><b>Sugar</b> (raw, white, refined)</td><td class=\"kd-sm\">Exports moved from Restricted to Prohibited on 13 May 2026. Exempt: EU and US quota shipments, government-to-government exports, cargo already loading.</td><td>30 Sep 2026 or further orders; reverts to Restricted if not extended</td><td><a class=\"kd-lk2\" href=\"https://taxguru.in/dgft/dgft-prohibits-sugar-exports-30th-september-2026.html\" target=\"_blank\" rel=\"noopener\">DGFT notice</a></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">Whether the sugar curb was extended past 30 Sep is not confirmed in the sources used, so it is left open here. The live page shows each product's status from the latest DGFT notification.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "sect",
+   "title": "Sectors affected",
+   "short": null,
+   "access": "paid",
+   "lead": "Which industries each change touches. Each links to its doc, where the companies are listed.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th class=\"kd-frz\">Sector</th><th>What applies</th><th>Doc</th></tr></thead><tbody><tr><td class=\"kd-frz\"><b>Textiles and apparel</b></td><td class=\"kd-sm\">US: 10% now, up to 25% proposed. Zero duty into the UK, Oman and New Zealand under the new agreements.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/consumer-discretionary/textiles\">Open</button></td></tr><tr><td class=\"kd-frz\"><b>Gems and jewellery</b></td><td class=\"kd-sm\">US: 10% now, up to 25% proposed. Duty-free into Oman since 1 Jun.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/consumer-discretionary/gems-jewellery\">Open</button></td></tr><tr><td class=\"kd-frz\"><b>Marine products (shrimp)</b></td><td class=\"kd-sm\">US is the largest buyer: 10% now, up to 25% proposed. UK duty on Indian seafood removed from 15 Jul.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/fmcg/seafood\">Open</button></td></tr><tr><td class=\"kd-frz\"><b>Leather and footwear</b></td><td class=\"kd-sm\">US: 10% now, up to 25% proposed. Duty-free into the UK and New Zealand.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/consumer-discretionary/footwear\">Open</button></td></tr><tr><td class=\"kd-frz\"><b>Engineering goods</b></td><td class=\"kd-sm\">Exports up 36% to $12.74 bn in October. US: 10% now; Section 232 duties apply to some steel and aluminium goods.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/industrials/capital-goods\">Open</button></td></tr><tr><td class=\"kd-frz\"><b>Iron and steel</b></td><td class=\"kd-sm\">Flat-steel imports pay 11.5% safeguard duty until 20 Apr 2027, then 11%. Anti-dumping duties on some Chinese steel.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/commodities/iron-steel\">Open</button></td></tr><tr><td class=\"kd-frz\"><b>Steel users (autos, appliances, capital goods)</b></td><td class=\"kd-sm\">Imported flat steel costs more while the safeguard duty runs.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/consumer-discretionary/automobiles\">Open</button></td></tr><tr><td class=\"kd-frz\"><b>Sugar</b></td><td class=\"kd-sm\">Exports prohibited from 13 May to 30 Sep 2026 or further orders; EU and US quota shipments exempt.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/fmcg/sugar\">Open</button></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">FinLit describes what applies to each sector; it does not say how any company will be affected. Company exposure to the US is in each company's filings.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "cal",
+   "title": "Dates ahead",
+   "short": null,
+   "access": "paid",
+   "lead": "Next: November trade data in mid-December, comments on the US proposal close on 5 Jan 2027 (as reported), and the Union Budget on 1 Feb 2027.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>Mid-Dec 2026</time><span>November trade data <span class=\"kd-mut kd-sm\">· Ministry of Commerce</span></span></li><li><time>5 Jan 2027</time><span>Last day for comments on the US Section 301 proposal (as reported) <span class=\"kd-mut kd-sm\">· US Trade Representative</span></span></li><li><time>From 25 Jan 2027</time><span>US public hearings on the proposal (as reported) <span class=\"kd-mut kd-sm\">· US Trade Representative</span></span></li><li><time>27 Jan 2027</time><span>Anti-dumping duty on Chinese seamless pipes ends unless extended <span class=\"kd-mut kd-sm\">· Ministry of Finance</span></span></li><li><time>Sun 1 Feb 2027</time><span>Union Budget 2027-28: customs duty changes (by usual practice) <span class=\"kd-mut kd-sm\">· Ministry of Finance</span></span></li><li><time>21 Apr 2027</time><span>Steel safeguard duty steps down to 11% <span class=\"kd-mut kd-sm\">· Ministry of Finance</span></span></li></ul><p class=\"kd-xs kd-mut\">Comment and hearing dates: <a class=\"kd-lk2\" href=\"https://lapaasvoice.com/us-proposes-tariffs-of-up-to-25-on-indian-goods-17-with-trade-deal/\" target=\"_blank\" rel=\"noopener\">report</a>.</p><button type=\"button\" class=\"kd-btn\" data-toast=\"On the live site this adds trade-policy events to your alerts, within your plan's weekly limit.\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15Z\"></path><path d=\"M10 20a2 2 0 0 0 4 0\"></path></svg>Alert me before these dates</button>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "lead": "Short answers, each from a section above.",
+   "body_html": "<details class=\"kd-dd\"><summary>What tariff does the US charge on Indian goods now?</summary><div><p>A 10% tariff under Section 301 has applied since July 2026, on top of normal US duties. Up to 25% has been proposed; it is not in force.</p></div></details><details class=\"kd-dd\"><summary>Is the 25% added to the 10%?</summary><div><p>No. The proposal is \"net of\" existing Section 301 tariffs, with exemptions for some goods. If India signs a trade agreement, the proposed rate is 17%.</p></div></details><details class=\"kd-dd\"><summary>Which trade agreements are in force?</summary><div><p>Since October 2025: EFTA (1 Oct 2025), Oman (1 Jun 2026), the UK (15 Jul 2026) and New Zealand (20 Oct 2026). The EU agreement is concluded but not in force.</p></div></details><details class=\"kd-dd\"><summary>Why is the trade deficit large if exports hit a record?</summary><div><p>Imports are still far larger than exports: $89.35 bn against $49.47 bn in October, with crude oil costlier. The services surplus ($19.79 bn) offsets about half of the goods deficit.</p></div></details>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "lead": "Where each fact comes from.",
+   "body_html": "<ol class=\"kd-src\"><li>Ministry of Commerce: <a class=\"kd-lk2\" href=\"https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2335914\" target=\"_blank\" rel=\"noopener\">trade data for October 2026</a>, <a class=\"kd-lk2\" href=\"https://www.commerce.gov.in/files/2026-02/India%E2%80%93EU%20Free%20Trade%20Agreement%20Concluded%20dated%2027.01.2026.pdf\" target=\"_blank\" rel=\"noopener\">India–EU FTA concluded</a>, <a class=\"kd-lk2\" href=\"https://www.commerce.gov.in/files/d-m-y/1.pdf\" target=\"_blank\" rel=\"noopener\">India–UK CETA in force</a>; PIB, <a class=\"kd-lk2\" href=\"https://pib.gov.in/PressReleasePage.aspx?PRID=2268595\" target=\"_blank\" rel=\"noopener\">India–Oman CEPA in force</a></li><li>New Zealand government, <a class=\"kd-lk2\" href=\"https://www.mfat.govt.nz/indiafta\" target=\"_blank\" rel=\"noopener\">NZ–India FTA</a></li><li>DGFT notification 16/2026-27 on sugar, <a class=\"kd-lk2\" href=\"https://taxguru.in/dgft/dgft-prohibits-sugar-exports-30th-september-2026.html\" target=\"_blank\" rel=\"noopener\">as published</a>; Finance Ministry safeguard notification 02/2025-Customs (SG), <a class=\"kd-lk2\" href=\"https://www.taxscan.in/top-stories/government-shields-indian-steel-sector-with-three-year-safeguard-duty-plan-amid-import-surge-1441347\" target=\"_blank\" rel=\"noopener\">as reported</a></li><li>US tariff actions, as reported: <a class=\"kd-lk2\" href=\"https://www.latintimes.com/trump-proposes-new-tariffs-14-nations-vietnam-india-face-steepest-rates-601879\" target=\"_blank\" rel=\"noopener\">Supreme Court ruling and Section 301</a>, <a class=\"kd-lk2\" href=\"https://www.goodreturns.in/news/17-or-25-how-much-tariff-is-trump-imposing-on-india-heres-what-you-need-to-know-1549681.html\" target=\"_blank\" rel=\"noopener\">Section 122 and 301 rates</a>, <a class=\"kd-lk2\" href=\"https://timesofoman.com/article/179610-us-proposes-up-to-25-tariff-on-indian-goods-may-lower-it-to-17-if-trade-agreement-is-reached\" target=\"_blank\" rel=\"noopener\">25 Nov proposal</a>, <a class=\"kd-lk2\" href=\"https://newsable.asianetnews.com/business/india-and-us-reach-advanced-stage-in-bilateral-trade-deal-talks-articleshow-cboc1eb\" target=\"_blank\" rel=\"noopener\">talks</a></li></ol><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">Where the US government's own notice is published, the live page links to it in place of news reports. Information only, not investment advice.</p>",
+   "blocks": [],
+   "lenses": null
+  }
+ ]
+}

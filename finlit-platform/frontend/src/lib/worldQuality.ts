@@ -38,7 +38,8 @@ export interface Correction {
   id: number; createdAt: string; wrongSince: string | null; whatWrong: string; whatChanged: string; concernsKind: string; concernsName: string;
   concernsRef: string; concernsUrl: string; byName: string; withdrawnAt?: string | null; withdrawnReason?: string;
 }
-export interface Methodology { asOf: string; freshness: { checkedAt: string | null; lanes: LaneState[] }; gold: GoldSummary; corrections: Correction[] }
+export interface Methodology { asOf: string; freshness: { checkedAt: string | null; lanes: LaneState[] }; gold: GoldSummary; corrections: Correction[];
+  publicMetrics?: { shown: boolean; adminOnly?: boolean } }
 
 export const useMethodology = () => useQuery<Methodology, ApiError>({
   queryKey: ["world", "methodology"], queryFn: () => apiGet<Methodology>("/api/world/methodology"), staleTime: 5 * 60_000,
@@ -70,12 +71,55 @@ export function scoreLine(p: Part, s: Score): string {
   return `${s.tp} right, ${s.fp} extra, ${s.fn} missed ${unit}`;
 }
 
-/** Who wrote the first labels of a part, "claude-592: 188 · claude-637: 112", largest first. */
-export const labellerLine = (m: Record<string, number>) => Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${v}`).join(" · ");
+/** A first labeller as readers see it: "auto-592" (machine-written while building task #592) reads "task #592"; any other name as stored. */
+export const labellerName = (k: string | undefined) => { const m = /^auto-(\d+)$/.exec(k ?? ""); return m ? `task #${m[1]}` : (k ?? ""); };
+/** Who wrote the first labels of a part, "task #592: 188 · task #637: 112", largest first. */
+export const labellerLine = (m: Record<string, number>) => Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${labellerName(k)}: ${v}`).join(" · ");
 
 /** The score shown: the last live run when there is one, else the figures measured in CI; with its time, N and versions. */
 export function shownScore(g: GoldSummary): { scores: Scores; when: string; n: number; rules: string; source: "live" | "ci" } {
   if (g.live) return { scores: g.live.metrics, when: fmtDateTime(g.live.runAt), n: g.live.stories, rules: g.live.rulesVersion, source: "live" };
   const { drivers, entities, india } = g.measured;
   return { scores: { drivers, entities, india }, when: fmtDate(g.measured.on), n: g.stories, rules: g.measured.rules, source: "ci" };
+}
+
+// Global Desk Part 16 (task #645, D107): the impact engine v2's scores on the same gold set (Part 15) are a new public metric, sent by the
+// server only once the owner turns the world_public_metrics switch on (administrators always). Without them the page is exactly as before.
+export interface V2Score { accuracy?: number; n?: number; correct?: number; byRules?: number; byRouter?: number; precision?: number; recall?: number;
+  tp?: number; fp?: number; fn?: number; cases?: number; cited?: number; lint?: number }
+export type V2Part = "events" | "links" | "cards";
+export const V2_PARTS: V2Part[] = ["events", "links", "cards"];
+export const V2_NAME: Record<V2Part, string> = { events: "Event types", links: "Entity links after v2", cards: "Impact cards" };
+export const V2_LINE: Record<V2Part, string> = {
+  events: "The kind of event each story reports (a rate decision, a tariff, a regulator's action), typed by FinLit's rules first and by the AI router for the rest; the rules were written while reading this set, so their share is an in-sample figure",
+  links: "The names a headline is linked to after v2's checks (only names FinLit's dictionary offered are kept), counted per link",
+  cards: "The impact cards written in the last 30 days, or the recorded test cards: the share whose every statement cites its evidence, and the share that passes the wording linter",
+};
+
+/** The v2 scores shown (the last live run's, else the figures measured in FinLit's build checks), or null when the server sent none. */
+export function v2Shown(g: GoldSummary): { scores: Partial<Record<V2Part, V2Score>>; floors: Partial<Record<V2Part, Record<string, number>>> } | null {
+  const pick = (m: unknown) => {
+    const o = (m ?? {}) as Record<string, unknown>;
+    return Object.fromEntries(V2_PARTS.filter((p) => o[p]).map((p) => [p, o[p]])) as Partial<Record<V2Part, V2Score>>;
+  };
+  const live = pick(g.live?.metrics);
+  const scores = Object.keys(live).length ? live : pick(g.measured);
+  if (!Object.keys(scores).length) return null;
+  return { scores, floors: pick(g.floors) as Partial<Record<V2Part, Record<string, number>>> };
+}
+
+/** The two figures of a v2 part, each with its name. */
+export function v2Figures(p: V2Part, s: V2Score): [string, string][] {
+  if (p === "events") return [["Right", share(s.accuracy)], ["Stories", s.n == null ? "—" : String(s.n)]];
+  if (p === "links") return [["Precision", share(s.precision)], ["Recall", share(s.recall)]];
+  return [["Cite their evidence", share(s.cited)], ["Pass the linter", share(s.lint)]];
+}
+
+/** The floor line of a v2 part: under what the build fails. */
+export function v2Floor(p: V2Part, f?: Record<string, number>): string {
+  if (!f) return "";
+  if (p === "events") return `The build fails under ${share(f.accuracy)} of event types right.`;
+  if (p === "links") return `The build fails under ${share(f.precision)} precision.`;
+  if ((f.cited ?? 0) >= 1 && (f.lint ?? 0) >= 1) return "The build fails if a single card has a statement without its evidence or fails the linter.";
+  return `The build fails under ${share(f.cited)} citing or ${share(f.lint)} passing.`;
 }

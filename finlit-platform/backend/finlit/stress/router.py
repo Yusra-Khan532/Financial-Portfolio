@@ -10,7 +10,7 @@ import time
 from dataclasses import replace
 from typing import Any, Dict, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -45,7 +45,7 @@ async def gold_ctx(ctx: Ctx = Depends(secure_ctx)) -> Ctx:
 
 
 def _json(body: Any, status: int = 200) -> Response:
-    return Response(content=orjson.dumps(body), status_code=status, media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body), status_code=status, media_type="application/json", headers=NO_STORE)
 
 
 def _sym(raw: str) -> str:

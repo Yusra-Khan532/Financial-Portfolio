@@ -6,7 +6,7 @@ import { fmtTick, fmtValue, UNITS, type Pt, type UnitId } from "../lib/graphMetr
 
 export type Colors = { s: string[]; surface: string; text: string; muted: string; grid: string; axis: string; gain: string; loss: string; pos: string; neg: string; mid: string };
 export type PS = { key: string; label: string; unit: UnitId; pts: Pt[]; color: string; as: "bar" | "line"; periodic: boolean };
-const H = 300, M = { l: 52, r: 52, t: 14, b: 30 };
+const H = 300, M = { l: 52, r: 52, t: 14, b: 30 };   // chart text is 12px, the type scale's smallest (task #631 G1: it was 11px)
 
 export function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
@@ -47,11 +47,11 @@ export function TimeChart({ kind, series, c, w }: { kind: "line" | "area" | "col
     <div className="gx-plot" onPointerLeave={() => setHi(null)}>
       <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} tabIndex={0} role="img" aria-label={`${kind} chart of ${series.map((s) => s.label).join(", ")}. Arrow keys move through ${dates.length} dates.`} onPointerMove={move} onKeyDown={key} onBlur={() => setHi(null)}>
         <rect data-plot="" x={M.l} y={M.t} width={pw} height={H - M.t - M.b} fill="none" pointerEvents="none" />{/* the plotting area: chart drawings stay inside it (task #124) */}
-        {ticks(doms[0][0], doms[0][1]).map((t) => <g key={t}><line x1={M.l} x2={w - M.r} y1={Y(t, doms[0])} y2={Y(t, doms[0])} stroke={t === 0 ? c.axis : c.grid} /><text x={M.l - 6} y={Y(t, doms[0]) + 4} textAnchor="end" fill={c.muted} fontSize="11">{fmtTick(t, units[0])}</text></g>)}
-        {units[1] && ticks(doms[1][0], doms[1][1]).map((t) => <text key={t} x={w - M.r + 6} y={Y(t, doms[1]) + 4} fill={c.muted} fontSize="11">{fmtTick(t, units[1])}</text>)}
-        <text x={M.l - 6} y={9} textAnchor="end" fill={c.muted} fontSize="11">{UNITS[units[0]].label}</text>
-        {units[1] && <text x={w - M.r + 6} y={9} fill={c.muted} fontSize="11">{UNITS[units[1]].label}</text>}
-        {tickDates.map((t) => <text key={t} x={allPeriodic ? X(t) : Math.max(M.l, Math.min(w - M.r, X(t)))} y={H - 10} textAnchor="middle" fill={c.muted} fontSize="11">{tl(t)}</text>)}
+        {ticks(doms[0][0], doms[0][1]).map((t) => <g key={t}><line x1={M.l} x2={w - M.r} y1={Y(t, doms[0])} y2={Y(t, doms[0])} stroke={t === 0 ? c.axis : c.grid} /><text x={M.l - 6} y={Y(t, doms[0]) + 4} textAnchor="end" fill={c.muted} fontSize="12">{fmtTick(t, units[0])}</text></g>)}
+        {units[1] && ticks(doms[1][0], doms[1][1]).map((t) => <text key={t} x={w - M.r + 6} y={Y(t, doms[1]) + 4} fill={c.muted} fontSize="12">{fmtTick(t, units[1])}</text>)}
+        <text x={M.l - 6} y={9} textAnchor="end" fill={c.muted} fontSize="12">{UNITS[units[0]].label}</text>
+        {units[1] && <text x={w - M.r + 6} y={9} fill={c.muted} fontSize="12">{UNITS[units[1]].label}</text>}
+        {tickDates.map((t) => <text key={t} x={allPeriodic ? X(t) : Math.max(M.l, Math.min(w - M.r, X(t)))} y={H - 10} textAnchor="middle" fill={c.muted} fontSize="12">{tl(t)}</text>)}
         {series.filter((s) => kindOf(s) === "bar").map((s, bi) => s.pts.filter((p) => p.v != null).map((p) => { const dm = doms[ax(s)], y0 = Y(0, dm), y1 = Y(p.v as number, dm), x = X(p.t) - group / 2 + bi * (group / nBars) + 1; return <rect key={s.key + p.t} x={x} y={Math.min(y0, y1)} width={bw} height={Math.max(1, Math.abs(y1 - y0))} rx={Math.min(3, bw / 2)} fill={s.color} opacity={d && d !== p.t ? 0.55 : 1} />; }))}
         {series.filter((s) => kindOf(s) !== "bar").map((s) => {
           const dm = doms[ax(s)]; const segs: Pt[][] = []; let cur: Pt[] = [];
@@ -102,12 +102,12 @@ export function Scatter({ xs, ys, labels, xl, yl, xu, yu, r, c, w }: { xs: numbe
   return <div className="gx-plot" onPointerLeave={() => setHi(null)}><svg width={w} height={H} tabIndex={0} role="img" aria-label={`Scatter of ${yl} against ${xl}, ${xs.length} points${r != null ? `, Pearson r ${r.toFixed(2)}` : ""}`} onPointerMove={near}
     onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setHi((h) => Math.max(0, Math.min(xs.length - 1, (h ?? xs.length - 1) + (e.key === "ArrowRight" ? 1 : -1)))); } }}>
     <rect data-plot="" x={M.l} y={M.t} width={pw} height={H - M.t - M.b} fill="none" pointerEvents="none" />
-    {ticks(dy[0], dy[1]).map((t) => <g key={t}><line x1={M.l} x2={w - 16} y1={Y(t, dy)} y2={Y(t, dy)} stroke={c.grid} /><text x={M.l - 6} y={Y(t, dy) + 4} textAnchor="end" fill={c.muted} fontSize="11">{fmtTick(t, yu)}</text></g>)}
-    {ticks(dx[0], dx[1], 5).map((t) => <text key={t} x={X(t)} y={H - 12} textAnchor="middle" fill={c.muted} fontSize="11">{fmtTick(t, xu)}</text>)}
-    <text x={M.l + pw / 2} y={H - 0} textAnchor="middle" fill={c.muted} fontSize="11">{xl} ({UNITS[xu].label})</text><text x={M.l - 6} y={9} textAnchor="end" fill={c.muted} fontSize="11">{yl} ({UNITS[yu].label})</text>
+    {ticks(dy[0], dy[1]).map((t) => <g key={t}><line x1={M.l} x2={w - 16} y1={Y(t, dy)} y2={Y(t, dy)} stroke={c.grid} /><text x={M.l - 6} y={Y(t, dy) + 4} textAnchor="end" fill={c.muted} fontSize="12">{fmtTick(t, yu)}</text></g>)}
+    {ticks(dx[0], dx[1], 5).map((t) => <text key={t} x={X(t)} y={H - 12} textAnchor="middle" fill={c.muted} fontSize="12">{fmtTick(t, xu)}</text>)}
+    <text x={M.l + pw / 2} y={H - 0} textAnchor="middle" fill={c.muted} fontSize="12">{xl} ({UNITS[xu].label})</text><text x={M.l - 6} y={9} textAnchor="end" fill={c.muted} fontSize="12">{yl} ({UNITS[yu].label})</text>
     {fit && <line x1={X(dx[0])} x2={X(dx[1])} y1={Y(fit.intercept + fit.slope * dx[0], dy)} y2={Y(fit.intercept + fit.slope * dx[1], dy)} stroke={c.muted} strokeDasharray="5 4" strokeWidth="1.5" />}
     {xs.map((x, i) => <circle key={i} cx={X(x)} cy={Y(ys[i], dy)} r={hi === i ? 7 : 5} fill={c.s[0]} stroke={c.surface} strokeWidth="2" />)}
-    {xs.length > 0 && <text x={X(xs[xs.length - 1]) + 8} y={Y(ys[ys.length - 1], dy) - 8} fill={c.text} fontSize="11">{labels[labels.length - 1]}</text>}
+    {xs.length > 0 && <text x={X(xs[xs.length - 1]) + 8} y={Y(ys[ys.length - 1], dy) - 8} fill={c.text} fontSize="12">{labels[labels.length - 1]}</text>}
   </svg>{hi != null && <Tip x={X(xs[hi])} y={Y(ys[hi], dy) - 40} w={w}><b>{labels[hi]}</b><div><span>{xl}</span><strong>{fmtValue(xs[hi], xu)}</strong></div><div><span>{yl}</span><strong>{fmtValue(ys[hi], yu)}</strong></div></Tip>}</div>;
 }
 
@@ -121,13 +121,13 @@ export function Heat({ mode, labels, matrix, grid, cols, units, c, w }: { mode: 
   const n = mode === "corr" ? labels.length : cols!.length, lw = Math.min(130, w * 0.3), cw = Math.max(28, Math.min(70, (w - lw - 8) / n)), rh = 34, top = mode === "grid" ? 26 : 8;
   return <div className="gx-plot"><svg width={Math.max(w, lw + cw * n + 8)} height={labels.length * rh + top + 8} role="img" aria-label={mode === "corr" ? "Correlation matrix: " + labels.join(", ") : "Values by period: " + labels.join(", ")}>
     <rect data-plot="" x={lw} y={top} width={cw * n} height={labels.length * rh} fill="none" pointerEvents="none" />
-    {mode === "grid" && cols!.map((l, j) => <text key={l} x={lw + j * cw + cw / 2} y={16} textAnchor="middle" fill={c.muted} fontSize="11">{l.length > 8 ? l.slice(0, 8) : l}</text>)}
-    {labels.map((l, i) => <g key={l + i}><text x={lw - 8} y={top + i * rh + 21} textAnchor="end" fill={c.text} fontSize="11">{l.length > 20 ? l.slice(0, 19) + "…" : l}</text>
+    {mode === "grid" && cols!.map((l, j) => <text key={l} x={lw + j * cw + cw / 2} y={16} textAnchor="middle" fill={c.muted} fontSize="12">{l.length > 8 ? l.slice(0, 8) : l}</text>)}
+    {labels.map((l, i) => <g key={l + i}><text x={lw - 8} y={top + i * rh + 21} textAnchor="end" fill={c.text} fontSize="12">{l.length > 20 ? l.slice(0, 19) + "…" : l}</text>
       {Array.from({ length: n }, (_, j) => {
         let v: number | null, fill: string, txt: string, tip: string;
         if (mode === "corr") { v = matrix!.r[i][j]; fill = v == null ? c.grid : v >= 0 ? mix(c.mid, c.pos, v) : mix(c.mid, c.neg, -v); txt = v == null ? "n/a" : v.toFixed(2).replace("-", MINUS); tip = `${labels[i]} vs ${labels[j]}: ${v == null ? "not enough overlapping dates" : `r = ${txt} (${strength(v)}), ${matrix!.n[i][j]} dates`}`; }
         else { v = grid![i][j]; const row = grid![i].filter((x): x is number => x != null), lo = Math.min(...row), hh = Math.max(...row); fill = v == null ? c.grid : mix(c.mid, c.pos, hh === lo ? 0.5 : 0.1 + 0.8 * ((v - lo) / (hh - lo))); txt = v == null ? "—" : fmtTick(v, units![i]); tip = `${labels[i]}, ${cols![j]}: ${v == null ? "no value" : fmtValue(v, units![i])}`; }
-        return <g key={j} tabIndex={0} onPointerEnter={() => setHi(tip)} onPointerLeave={() => setHi(null)} onFocus={() => setHi(tip)} onBlur={() => setHi(null)}><title>{tip}</title><rect x={lw + j * cw + 1} y={top + i * rh + 1} width={cw - 2} height={rh - 2} rx="3" fill={fill} /><text x={lw + j * cw + cw / 2} y={top + i * rh + 21} textAnchor="middle" fontSize="11" fill={lum(fill.startsWith("#") ? mix(fill, fill, 0) : fill) > 140 ? "#111" : "#fff"}>{txt}</text></g>;
+        return <g key={j} tabIndex={0} onPointerEnter={() => setHi(tip)} onPointerLeave={() => setHi(null)} onFocus={() => setHi(tip)} onBlur={() => setHi(null)}><title>{tip}</title><rect x={lw + j * cw + 1} y={top + i * rh + 1} width={cw - 2} height={rh - 2} rx="3" fill={fill} /><text x={lw + j * cw + cw / 2} y={top + i * rh + 21} textAnchor="middle" fontSize="12" fill={lum(fill.startsWith("#") ? mix(fill, fill, 0) : fill) > 140 ? "#111" : "#fff"}>{txt}</text></g>;
       })}</g>)}
   </svg><p className="gx-hov" aria-live="polite">{hi ?? "Hover or focus a cell for details."}</p></div>;
 }
@@ -139,8 +139,8 @@ export function Candles({ pts, c, w }: { pts: Pt[]; c: Colors; w: number }) {
   return <div className="gx-plot" onPointerLeave={() => setHi(null)}><svg width={w} height={H} tabIndex={0} role="img" aria-label={`Candlestick chart, ${d.length} trading days`} onPointerMove={(e) => setHi(Math.max(0, Math.min(d.length - 1, Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left - M.l) / step))))}
     onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setHi((h) => Math.max(0, Math.min(d.length - 1, (h ?? d.length - 1) + (e.key === "ArrowRight" ? 1 : -1)))); } }}>
     <rect data-plot="" x={M.l} y={M.t} width={pw} height={H - M.t - M.b} fill="none" pointerEvents="none" />
-    {ticks(dm[0], dm[1]).map((t) => <g key={t}><line x1={M.l} x2={w - 16} y1={Y(t, dm)} y2={Y(t, dm)} stroke={c.grid} /><text x={M.l - 6} y={Y(t, dm) + 4} textAnchor="end" fill={c.muted} fontSize="11">{fmtTick(t, "inr")}</text></g>)}
-    {d.filter((_, i) => i % Math.ceil(d.length / 5) === 0).map((p) => <text key={p.t} x={X(d.indexOf(p))} y={H - 10} textAnchor="middle" fill={c.muted} fontSize="11">{dlabel(p.t).replace(/ \d{4}$/, "")}</text>)}
+    {ticks(dm[0], dm[1]).map((t) => <g key={t}><line x1={M.l} x2={w - 16} y1={Y(t, dm)} y2={Y(t, dm)} stroke={c.grid} /><text x={M.l - 6} y={Y(t, dm) + 4} textAnchor="end" fill={c.muted} fontSize="12">{fmtTick(t, "inr")}</text></g>)}
+    {d.filter((_, i) => i % Math.ceil(d.length / 5) === 0).map((p) => <text key={p.t} x={X(d.indexOf(p))} y={H - 10} textAnchor="middle" fill={c.muted} fontSize="12">{dlabel(p.t).replace(/ \d{4}$/, "")}</text>)}
     {d.map((p, i) => { const up = (p.v as number) >= (p.o as number), col = up ? c.gain : c.loss; return <g key={p.t}><line x1={X(i)} x2={X(i)} y1={Y(p.h as number, dm)} y2={Y(p.lo as number, dm)} stroke={col} strokeWidth="1.5" /><rect x={X(i) - cw / 2} y={Y(Math.max(p.o as number, p.v as number), dm)} width={cw} height={Math.max(1.5, Math.abs(Y(p.o as number, dm) - Y(p.v as number, dm)))} fill={up ? c.surface : col} stroke={col} strokeWidth="1.5" /></g>; })}
   </svg>{hi != null && d[hi] && <Tip x={X(hi)} y={M.t} w={w}><b>{dlabel(d[hi].t)}</b>{([["Open", d[hi].o], ["High", d[hi].h], ["Low", d[hi].lo], ["Close", d[hi].v]] as const).map(([k, v]) => <div key={k}><span>{k}</span><strong>{fmtValue(v, "inr")}</strong></div>)}</Tip>}
     <p className="gx-hov">Hollow candle: closed above its open. Filled: closed below.</p></div>;

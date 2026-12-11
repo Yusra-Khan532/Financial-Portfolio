@@ -157,6 +157,18 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
         None if alive else "supervisor not reporting", None if db_ok else "database unreadable", f"overdue: {', '.join(overdue)}" if overdue else None,
         "credentials refused" if cred else None, "canary mismatch" if out["canary"].get("ok") is False else None,
         "stale data" if out["data"].get("dataFresh") is False else None) if x))
+    try:   # Global Desk Part 16: the release switches (world_desk, world_company_stats, world_alerts, world_public_metrics), state only
+        from ..world.flags import states as world_flag_states
+        out["worldFlags"] = await world_flag_states(store.pool)
+    except Exception:
+        out["worldFlags"] = []
+    try:   # Global Desk Part 19 (task #648): the world-alerts job's last run, also while it is held ("held: world_alerts off"); counts for administrators
+        async with store.pool.acquire() as conn:
+            r = await conn.fetchrow("SELECT started_at, finished_at, status, reason, counts FROM world_alert_runs ORDER BY id DESC LIMIT 1")
+        out["worldAlerts"] = ({"at": _iso(r["started_at"]), "finishedAt": _iso(r["finished_at"]), "status": r["status"], "reason": r["reason"],
+                               **({"counts": json.loads(r["counts"]) if isinstance(r["counts"], str) else r["counts"]} if admin else {})} if r else None)
+    except Exception:
+        out["worldAlerts"] = None
     if not admin:
         pass
     return out

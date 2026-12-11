@@ -224,9 +224,10 @@ export const useSection = <T,>(s: string, name: string, enabled = true, basis?: 
  *  stepping with the arrows showed the previous company's candles under the new name while the next one loaded or was being prepared).
  *  `grain` "daily" asks for daily candles over a range the server keeps as weekly (3Y, 5Y), when its answer says dailyAvailable (W2). */
 export const samePricePlaceholder = (symbol: string) => (prev: PriceRange | undefined): PriceRange | undefined => (prev?.meta?.symbol === symbol.toUpperCase() ? prev : undefined);
-export const usePrice = (s: string, range: string, enabled = true, grain?: "daily") => {
+/** `keep` (task #621, pack 08, List + chart only): the answer is kept for the session, so pointing at a row again draws from the cache and never asks again. */
+export const usePrice = (s: string, range: string, enabled = true, grain?: "daily", keep = false) => {
   const b = useBasis(s);
-  return useQuery<PriceRange, ApiError>({ ...sectionQuery<PriceRange>(s, `/price?range=${range}${grain ? `&grain=${grain}` : ""}`, undefined, b), placeholderData: samePricePlaceholder(s), enabled });
+  return useQuery<PriceRange, ApiError>({ ...sectionQuery<PriceRange>(s, `/price?range=${range}${grain ? `&grain=${grain}` : ""}`, keep ? { staleTime: Infinity, gcTime: Infinity } : undefined, b), placeholderData: samePricePlaceholder(s), enabled });
 };
 
 /** While the market is open (or in pre-open) the server keeps a copy for a minute, so the chart asks again each minute. 401/403/404 are answers, not failures. */

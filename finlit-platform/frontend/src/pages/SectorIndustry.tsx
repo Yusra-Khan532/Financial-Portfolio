@@ -11,6 +11,7 @@ import { short } from "../lib/pulsePack";
 import { Blank } from "../components/sectors/Parts";
 import { SectorKindWords } from "../components/sectors/pack/Common";
 import { SectorPage, kindOf } from "../components/sectors/pack/SectorPage";
+import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
 import "../styles/sector-pages.css";
@@ -48,6 +49,7 @@ function SectorIndustryBody() {
       {p && (
         <>
           <SectorPage p={p} y={yq.data} yErr={yq.isError} rot={rot} rotNote={rq.data?.note ?? (rq.isError ? "The Sector Rotation reading could not be read just now." : null)} kind={kind} show={show} />
+          <GlobalLinksSlot kind="sector" id={slug} show={show} />{/* task #647: Global Desk Part 18 (D116), hidden while the desk is closed */}
           <p className="spx-disc sp-disclaimer">{tw(DISCLAIMER)}</p>
         </>
       )}

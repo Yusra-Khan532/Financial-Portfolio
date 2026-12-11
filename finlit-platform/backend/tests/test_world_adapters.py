@@ -231,8 +231,8 @@ async def test_the_primary_serves_and_every_item_names_its_source(app):  # noqa:
     async with store.pool.acquire() as conn:
         g = await conn.fetchrow("SELECT * FROM world_groups WHERE grp = 'rates-us'")
         s = await conn.fetchrow("SELECT * FROM world_sources WHERE id = 'fed-h15'")
-    import orjson
-    items = orjson.loads(g["items"])
+    from finlit import jsonx
+    items = jsonx.loads(g["items"])
     assert {i["source_id"] for i in items} == {"fed-h15"} and {i["key"] for i in items} == {"us10y", "us2y"}
     assert g["serving_since"] == NOW and g["newest_at"] == datetime(2026, 12, 1, tzinfo=timezone.utc)
     assert s["last_success_at"] == NOW and s["items_last"] == 2 and s["fail_count"] == 0 and register.health(dict(s), NOW) == "ok"

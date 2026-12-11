@@ -11,8 +11,14 @@ export type P1Flag = "p1_hide" | "p1_gloss" | "p1_ai_card" | "p1_season" | "p1_a
 let alone: QueryClient | null = null;
 
 export function useFeature(name: P1Flag): boolean {
+  return useFeatureState(name).on;
+}
+
+/** The switch and whether the answer has come (a new page waits for it before deciding between itself and "page not found"). A failed ask is
+ *  an answer too: the switch reads as off. */
+export function useFeatureState(name: P1Flag): { on: boolean; ready: boolean } {
   const qc = useContext(QueryClientContext);
   const client = qc ?? (alone ??= new QueryClient());
   const q = useQuery({ queryKey: ["features"], queryFn: () => apiGet<{ flags: Partial<Record<P1Flag, boolean>> }>("/api/features"), staleTime: 60_000, retry: 1 }, client);
-  return q.data?.flags?.[name] === true;
+  return { on: q.data?.flags?.[name] === true, ready: q.isSuccess || q.isError };
 }

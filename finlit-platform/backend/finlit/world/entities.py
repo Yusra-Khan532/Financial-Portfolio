@@ -30,8 +30,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
-import orjson
-
+from .. import jsonx
 from . import entity_data as D
 
 log = logging.getLogger("finlit.world.entities")
@@ -537,7 +536,7 @@ WHERE entity_aliases.source = ANY($11::text[]) AND entity_aliases.reviewed_at IS
 
 
 def _entity_args(e: Dict[str, Any]) -> tuple:
-    return (e["id"], e["kind"], e["name"], e.get("country"), orjson.dumps(e.get("codes") or {}).decode(), list(e.get("drivers") or []), e.get("wiki"), e["source"])
+    return (e["id"], e["kind"], e["name"], e.get("country"), jsonx.dumps(e.get("codes") or {}).decode(), list(e.get("drivers") or []), e.get("wiki"), e["source"])
 
 
 def _alias_args(a: Alias, own: Sequence[str]) -> tuple:
@@ -587,7 +586,7 @@ async def sync_seed(pool) -> int:
         b = build()          # everything but the listed companies, which need the companies table (refresh, the world-entities job)
         ents = [_entity_args(e) for e in b.entities.values()]
         als = [_alias_args(a, SYSTEM_SOURCES) for a in b.aliases]
-        stamp = D.VERSION + ":" + hashlib.sha1(orjson.dumps([ents, als, D.DRIVERS, D.EVENT_TYPES], default=list),     # a change stamp, not security
+        stamp = D.VERSION + ":" + hashlib.sha1(jsonx.dumps([ents, als, D.DRIVERS, D.EVENT_TYPES], default=list),     # a change stamp, not security
                                                usedforsecurity=False).hexdigest()[:16]
         async with pool.acquire() as conn:
             if await conn.fetchval("SELECT value FROM world_meta WHERE key = 'seed_version'") == stamp:
@@ -646,7 +645,7 @@ async def load_tables(pool) -> Dict[str, Any]:
             sectors[r["symbol"]] = hit["industry_code"]
     isins = pick_isins(dhan, cls)
     return {"companies": companies, "isins": isins, "sectors": sectors,
-            "renames": orjson.loads(renames) if renames else [], "symbol_changes": orjson.loads(symchanges) if symchanges else []}
+            "renames": jsonx.loads(renames) if renames else [], "symbol_changes": jsonx.loads(symchanges) if symchanges else []}
 
 
 async def refresh(pool) -> Dict[str, Any]:
@@ -667,7 +666,7 @@ async def store_changes(pool, renames: List[Dict[str, Any]], symbol_changes: Lis
         for k, v in (("nse_name_changes", renames), ("nse_symbol_changes", symbol_changes)):
             if v:
                 await conn.execute("INSERT INTO world_meta (key, value, updated_at) VALUES ($1, $2, now()) "
-                                   "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()", k, orjson.dumps(v).decode())
+                                   "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()", k, jsonx.dumps(v).decode())
 
 
 # ------------------------------------------------------------------------------------------------ the unresolved-mention log

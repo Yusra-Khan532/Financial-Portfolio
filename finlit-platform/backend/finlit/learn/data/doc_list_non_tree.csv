@@ -1,0 +1,88 @@
+doc_id,family,template,level,code,name,slug,parent_id,full_report,canonical,refresh,publisher,phase,synonyms
+B01,B,T6,economy,indian-economy-hub,Indian economy hub,/learn/economy/indian-economy-hub,,no,,On every release,All publishers below,1,economy; indicators; macro
+B02,B,T7,economy,economic-calendar,Economic calendar,/learn/economy/economic-calendar,B01,no,,Daily,Publishers' advance release calendars,1,calendar; release dates; when is
+B03,B,T3,economy,rbi-monetary-policy,RBI monetary policy,/learn/economy/rbi-monetary-policy,B01,no,,Each meeting + monthly,RBI,1,repo; repo rate; rbi; mpc; rate hike; rate cut; interest rate decision
+B04,B,T2,economy,interest-rates-and-bond-yields,Interest rates and bond yields,/learn/economy/interest-rates-and-bond-yields,B01,no,,Daily,"RBI, CCIL, FBIL",2,bond yield; g-sec; 10-year; t-bill; deposit rates; lending rates
+B05,B,T2,economy,cpi-inflation,CPI inflation (retail),/learn/economy/cpi-inflation,B01,no,,Monthly,MoSPI (NSO),1,retail inflation; inflation; cpi; food inflation; core inflation
+B06,B,T2,economy,wpi-and-producer-prices,WPI and producer prices,/learn/economy/wpi-and-producer-prices,B01,no,,Monthly,"Office of the Economic Adviser, DPIIT",2,wpi; wholesale inflation; ppi; producer prices
+B07,B,T2,economy,gdp-and-gva,GDP and GVA,/learn/economy/gdp-and-gva,B01,no,,Quarterly,MoSPI (NSO),1,gdp; growth; gva; economy growth
+B08,B,T2,economy,iip,IIP (factory output),/learn/economy/iip,B01,no,,Monthly,MoSPI (NSO),1,iip; factory output; industrial production
+B09,B,T2,economy,core-industries,Core industries,/learn/economy/core-industries,B01,no,,Monthly,"Office of the Economic Adviser, DPIIT",2,eight core; core sector
+B10,B,T2,economy,pmi,PMI,/learn/economy/pmi,B01,no,,Monthly,S&P Global for HSBC (licence: headline only until confirmed),1,pmi; purchasing managers
+B11,B,T2,economy,gst-collections,GST collections,/learn/economy/gst-collections,B01,no,,Monthly,"GSTN, Ministry of Finance",1,gst; tax collections
+B12,B,T2,economy,trade,Trade,/learn/economy/trade,B01,no,,Monthly,Ministry of Commerce,1,exports; imports; trade deficit
+B13,B,T2,economy,current-account,Current account and balance of payments,/learn/economy/current-account,B01,no,,Quarterly,RBI,2,current account deficit; cad; bop; balance of payments
+B14,B,T2,economy,rupee-and-forex-reserves,Rupee and forex reserves,/learn/economy/rupee-and-forex-reserves,B01,no,,Weekly,RBI,1,rupee; usd inr; dollar; forex reserves
+B15,B,T2,economy,bank-credit-and-deposits,Bank credit and deposits,/learn/economy/bank-credit-and-deposits,B01,no,,Fortnightly / monthly,RBI,2,credit growth; deposit growth; loans
+B16,B,T2,economy,jobs,Jobs,/learn/economy/jobs,B01,no,,Monthly,MoSPI (NSO) PLFS,2,unemployment; jobs; plfs; labour force
+B17,B,T2,economy,government-finances,Government finances,/learn/economy/government-finances,B01,no,,Monthly,Controller General of Accounts,2,fiscal deficit; tax receipts; capex
+B18,B,T5,economy,union-budget,Union Budget,/learn/economy/union-budget,B01,no,,Yearly + mid-year check,Ministry of Finance,1,budget; union budget
+B19,B,T2,economy,auto-sales,Auto sales and vehicle registrations,/learn/economy/auto-sales,B01,no,,Monthly,"FADA, SIAM, VAHAN",2,car sales; two-wheeler sales; vehicle registrations; vahan
+B20,B,T2,economy,power-demand,Power demand,/learn/economy/power-demand,B01,no,,Daily / monthly,Grid-India,2,electricity demand; peak demand; power consumption
+B21,B,T2,economy,digital-payments,Digital payments,/learn/economy/digital-payments,B01,no,,Monthly,NPCI,3,upi; digital payments
+B22,B,T2,economy,fuel-demand,Fuel demand,/learn/economy/fuel-demand,B01,no,,Monthly,PPAC,3,petrol; diesel; fuel consumption; atf
+B23,B,T2,economy,monsoon-and-farm-output,Monsoon and farm output,/learn/economy/monsoon-and-farm-output,B01,no,,"Daily in season, else monthly","IMD, Ministry of Agriculture",2,monsoon; rainfall; sowing; kharif; rabi
+B24,B,T2,economy,fpi-and-dii-flows,FPI and DII flows,/learn/economy/fpi-and-dii-flows,B01,no,,Daily,"NSDL (FPI), NSE provisional (FII/DII)",1,fii; fpi; dii; foreign investors; institutional flows; fpi by sector
+B25,B,T2,economy,mutual-fund-and-sip-flows,Mutual fund and SIP flows,/learn/economy/mutual-fund-and-sip-flows,B01,no,,Monthly,AMFI,2,sip; mutual fund flows; amfi
+B26,B,T2,economy,crude-oil-and-india,Crude oil and India,/learn/economy/crude-oil-and-india,B01,no,,Daily,PPAC; licensed price feed,2,crude; brent; oil price
+B27,B,T2,economy,gold-and-metals,Gold and metals,/learn/economy/gold-and-metals,B01,no,,Daily,Licensed price feed,3,gold; silver; copper; aluminium; steel prices
+B28,B,T2,economy,us-fed-and-global-markets,US Fed and global markets,/learn/economy/us-fed-and-global-markets,B01,no,,Each Fed meeting + daily,Federal Reserve; licensed market data,2,fed; us rates; dollar index; global markets
+B29,B,T8,economy,market-state,Market state,/learn/economy/market-state,B01,no,,Nightly,FinLit internal tables,1,is the market expensive; breadth; market valuation
+B30,B,T2,economy,results-season,Results season,/learn/economy/results-season,B01,no,,"Quarterly, daily in season",FinLit results tables; exchange filings,2,results season; earnings season; quarterly results
+B31,B,T2,economy,fdi-into-india,FDI into India,/learn/economy/fdi-into-india,B01,no,,"Quarterly (DPIIT), monthly (RBI)",DPIIT; RBI,2,fdi; foreign direct investment
+B32,B,T2,economy,private-capital,"Private capital (PE, VC and AIFs)",/learn/economy/private-capital,B01,no,,Quarterly,SEBI (AIF data); licensed deal feed for PE/VC,3,private equity; venture capital; aif; pe vc
+B33,B,T11,economy,trade-policy-and-tariffs,Trade policy and tariffs,/learn/economy/trade-policy-and-tariffs,B01,no,,When a notice or data release lands,"Ministry of Commerce, DGFT, CBIC, DGTR; partner governments' official notices",1,tariff; tariffs; us deal; section 301; fta; trade agreement; anti-dumping; safeguard duty
+B34,B,T12,economy,order-books,Order books and order wins,/learn/economy/order-books,B01,no,,Daily (filings),Exchange filings; Ministry of Defence and other buyers' releases,2,order book; order wins; orders
+B35,B,T13,economy,forecasts,Forecasts for India's economy,/learn/economy/forecasts,B01,no,,On each forecaster's release,RBI; Ministry of Finance; IMF; World Bank; ADB,1,gdp forecast; inflation forecast; outlook
+C01,C,T9,index,nifty-50,Nifty 50,/learn/indices/nifty-50,,no,,Nightly,NSE Indices; FinLit price tables,3,
+C02,C,T9,index,sensex,Sensex,/learn/indices/sensex,,no,,Nightly,BSE Index Services; FinLit price tables,3,
+C03,C,T9,index,nifty-next-50,Nifty Next 50,/learn/indices/nifty-next-50,,no,,Nightly,NSE Indices; FinLit price tables,3,
+C04,C,T9,index,nifty-bank,Nifty Bank,/learn/indices/nifty-bank,,no,,Nightly,NSE Indices; FinLit price tables,3,
+C05,C,T9,index,nifty-midcap-150,Nifty Midcap 150,/learn/indices/nifty-midcap-150,,no,,Nightly,NSE Indices; FinLit price tables,3,
+C06,C,T9,index,nifty-smallcap-250,Nifty Smallcap 250,/learn/indices/nifty-smallcap-250,,no,,Nightly,NSE Indices; FinLit price tables,3,
+C07,C,T9,index,nifty-500,Nifty 500,/learn/indices/nifty-500,,no,,Nightly,NSE Indices; FinLit price tables,3,
+D01,D,T10,tool,stock-screener,Stock screener,/learn/tools/stock-screener,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D02,D,T10,tool,advanced-stock-screener,Advanced stock screener,/learn/tools/advanced-stock-screener,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D03,D,T10,tool,query-builder-baskets,Query builder & baskets,/learn/tools/query-builder-baskets,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D04,D,T10,tool,discover,Discover,/learn/tools/discover,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D05,D,T10,tool,superinvestor-portfolios,Superinvestor portfolios,/learn/tools/superinvestor-portfolios,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D06,D,T10,tool,mutual-funds-etfs,Mutual funds & ETFs,/learn/tools/mutual-funds-etfs,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D07,D,T10,tool,mutual-fund-score,Mutual Fund Score,/learn/tools/mutual-fund-score,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D08,D,T10,tool,sip-pulse,SIP Pulse,/learn/tools/sip-pulse,,no,,When the tool changes,FinLit (from the live tool page),3,Discover
+D09,D,T10,tool,company-report,Company report,/learn/tools/company-report,,no,,When the tool changes,FinLit (from the live tool page),3,Company 360
+D10,D,T10,tool,finlit-prism,FinLit Prism,/learn/tools/finlit-prism,,no,,When the tool changes,FinLit (from the live tool page),3,Company 360
+D11,D,T10,tool,annual-reports-presentations,Annual reports & presentations,/learn/tools/annual-reports-presentations,,no,,When the tool changes,FinLit (from the live tool page),3,Company 360
+D12,D,T10,tool,news-sentiments,News sentiments,/learn/tools/news-sentiments,,no,,When the tool changes,FinLit (from the live tool page),3,Company 360
+D13,D,T10,tool,compare-companies,Compare companies,/learn/tools/compare-companies,,no,,When the tool changes,FinLit (from the live tool page),3,Company 360
+D14,D,T10,tool,chart-builder,Chart builder,/learn/tools/chart-builder,,no,,When the tool changes,FinLit (from the live tool page),3,Company 360
+D15,D,T10,tool,correlation-charts,Correlation charts,/learn/tools/correlation-charts,,no,,When the tool changes,FinLit (from the live tool page),3,Company 360
+D16,D,T10,tool,dcf-valuation-calculator,DCF valuation calculator,/learn/tools/dcf-valuation-calculator,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D17,D,T10,tool,reverse-valuation,Reverse valuation,/learn/tools/reverse-valuation,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D18,D,T10,tool,profit-and-revenue-forecasting,Profit and revenue forecasting,/learn/tools/profit-and-revenue-forecasting,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D19,D,T10,tool,p-e-eps-peg-calculator,"P/E, EPS & PEG calculator",/learn/tools/p-e-eps-peg-calculator,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D20,D,T10,tool,sip-calculator,SIP calculator,/learn/tools/sip-calculator,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D21,D,T10,tool,sharpe-ratio-calculator,Sharpe ratio calculator,/learn/tools/sharpe-ratio-calculator,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D22,D,T10,tool,sortino-ratio-calculator,Sortino ratio calculator,/learn/tools/sortino-ratio-calculator,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D23,D,T10,tool,stress-lab,Stress Lab,/learn/tools/stress-lab,,no,,When the tool changes,FinLit (from the live tool page),3,Quant Lab
+D24,D,T10,tool,all-my-investments,All my investments,/learn/tools/all-my-investments,,no,,When the tool changes,FinLit (from the live tool page),3,Track & manage
+D25,D,T10,tool,equity-portfolio,Equity portfolio,/learn/tools/equity-portfolio,,no,,When the tool changes,FinLit (from the live tool page),3,Track & manage
+D26,D,T10,tool,mf-portfolio,MF portfolio,/learn/tools/mf-portfolio,,no,,When the tool changes,FinLit (from the live tool page),3,Track & manage
+D27,D,T10,tool,etf-portfolio,ETF portfolio,/learn/tools/etf-portfolio,,no,,When the tool changes,FinLit (from the live tool page),3,Track & manage
+D28,D,T10,tool,watchlists,Watchlists,/learn/tools/watchlists,,no,,When the tool changes,FinLit (from the live tool page),3,Track & manage
+D29,D,T10,tool,alerts,Alerts,/learn/tools/alerts,,no,,When the tool changes,FinLit (from the live tool page),3,Track & manage
+D30,D,T10,tool,dashboard,Dashboard,/learn/tools/dashboard,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D31,D,T10,tool,sector-pulse,Sector Pulse,/learn/tools/sector-pulse,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D32,D,T10,tool,sector-rotation,Sector Rotation,/learn/tools/sector-rotation,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D33,D,T10,tool,market-events-index,Market events & index,/learn/tools/market-events-index,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D34,D,T10,tool,fii-dii-flows-and-india-economy,FII & DII flows and India economy,/learn/tools/fii-dii-flows-and-india-economy,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D35,D,T10,tool,results,Results,/learn/tools/results,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D36,D,T10,tool,concall-monitor,Concall monitor,/learn/tools/concall-monitor,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D37,D,T10,tool,ipo,IPO,/learn/tools/ipo,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D38,D,T10,tool,news-filings,News & filings,/learn/tools/news-filings,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D39,D,T10,tool,news-journal,News Journal,/learn/tools/news-journal,,no,,When the tool changes,FinLit (from the live tool page),3,Follow the market
+D40,D,T10,tool,glossary-guides,Glossary & guides,/learn/tools/glossary-guides,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
+D41,D,T10,tool,insights-blog,Insights & blog,/learn/tools/insights-blog,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
+D42,D,T10,tool,discussion-forums,Discussion forums,/learn/tools/discussion-forums,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
+D43,D,T10,tool,finlit-ai,FinLit AI,/learn/tools/finlit-ai,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
+D44,D,T10,tool,browser-extension,Browser extension,/learn/tools/browser-extension,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect
+D45,D,T10,tool,connect-ai-assistants,Connect AI assistants,/learn/tools/connect-ai-assistants,,no,,When the tool changes,FinLit (from the live tool page),3,Learn & connect

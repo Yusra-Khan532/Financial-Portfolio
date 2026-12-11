@@ -1,0 +1,85 @@
+/* Saved feeds, alerts and the exposure digest (Global Desk Part 19, docs/WORLD.md D117-D120, task #648): pages/WorldAlerts.tsx, pages/WorldDigest.tsx,
+   components/world/SavedFeeds.tsx (also on the desk) and components/world/WorldAlertPrefs.tsx (also in Account > Appearance). Every class starts with
+   wfa- so nothing else on the site changes. Colours, corners and sizes come from the shared tokens, so light and dark follow the site's theme.
+   One column on a phone; nothing scrolls sideways (long names and links wrap). */
+.wfa { padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
+.wfa h2 { margin: 0; font-size: var(--ui-fs-h2-compact); line-height: var(--lh-20); }
+.wfa h3 { margin: 0; font-size: var(--ui-fs-h3); line-height: var(--lh-16); }
+.wfa small, .wfa-ctl small { display: block; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wfa-admin { margin: 0; padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wfa-closed { padding: 20px; display: grid; gap: 10px; justify-items: start; }
+.wfa-closed p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); max-width: 70ch; }
+.wfa-why, .wfa-empty { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); max-width: 80ch; overflow-wrap: anywhere; }
+.wfa-empty { color: var(--text); }
+.wfa-disc { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wfa-label { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.wfa-meta { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wfa-pill { display: inline-block; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--text); white-space: nowrap; }
+.wfa-ok { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--gain); }
+.wfa-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wfa-tabs { align-self: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.wfa-tabs::-webkit-scrollbar { display: none; }
+.wfa-sec, .wfa-top { padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.wfa-sec-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.wfa-count { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wfa-locks { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wfa-foot { padding: 16px 18px; display: grid; gap: 8px; }
+.wfa-foot ul { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+
+/* the desk's control: saved-feed picker, "Save this feed" and its small form */
+.wfa-ctl { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
+.wfa-ctl .wfa-pick select { max-width: 220px; }
+.wfa-ctl > .btn { flex: none; }
+.wfa-pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); max-width: 100%; min-width: 0; }
+.wfa-pick select, .wfa-quiet select { font-size: var(--fs-16); padding: 6px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); max-width: 100%; min-width: 0; }
+.wfa-save { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; width: min(360px, calc(100vw - 32px)); padding: 14px; display: grid; gap: 10px; box-shadow: var(--ui-pop-shadow); }
+.wfa-f { display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wfa-f input, .wfa-in { font-size: var(--fs-16); padding: 7px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); min-width: 0; max-width: 100%; }
+.wfa-in { flex: 1 1 180px; }
+
+/* saved feeds */
+.wfa-feeds { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.wfa-feed { padding: 12px 0; border-top: 1px solid var(--border); display: grid; gap: 8px; min-width: 0; }
+.wfa-feed-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.wfa-feed-h h3 { overflow-wrap: anywhere; }
+.wfa-parts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wfa-parts li { padding: 2px 8px; border-radius: var(--ui-r-pill); background: var(--s2); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--text); overflow-wrap: anywhere; }
+.wfa-sw b { font-size: var(--fs-13); font-weight: 600; }
+
+/* alerts */
+.wfa-alerts { list-style: none; margin: 0; padding: 0; display: grid; }
+.wfa-alert { padding: 12px 0; border-top: 1px solid var(--border); display: grid; gap: 6px; min-width: 0; }
+.wfa-alert-h { display: grid; gap: 2px; }
+.wfa-alert-t { font-weight: 600; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wfa-alert-b { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); overflow-wrap: anywhere; }
+.wfa-reach { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wfa-kind { color: var(--muted); }
+.wfa-st-queued .wfa-alert-t, .wfa-st-capped .wfa-alert-t, .wfa-st-expired .wfa-alert-t { color: var(--muted); }
+
+/* preferences */
+.wfa-prefs { display: grid; gap: 14px; }
+.wfa-prefs h2 + .wfa-opt { margin-top: -4px; }
+.wfa-opt { display: grid; gap: 4px; justify-items: start; }
+.wfa-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wfa-quiet .wfa-why { flex-basis: 100%; }
+.wfa-l { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; color: var(--text); }
+.wfa-seg { max-width: 100%; }
+
+/* the digest */
+.wfa-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.wfa-grp { padding: 10px 0; border-top: 1px solid var(--border); display: grid; gap: 6px; min-width: 0; }
+.wfa-grp h3 small { display: inline; }
+.wfa-chan { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
+.wfa-dss { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wfa-ds { display: grid; gap: 2px; min-width: 0; }
+.wfa-ds-t { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; overflow-wrap: anywhere; }
+.wfa-ds p { margin: 2px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .wfa-save { position: static; width: 100%; }
+  .wfa-ctl { width: 100%; flex: 1 1 100%; flex-wrap: wrap; }
+  .wfa-ctl .wfa-pick select { max-width: 100%; }
+  .wfa-pick { flex: 1 1 auto; }
+  .wfa-pick select { width: 100%; }
+  .wfa-bar .wfa-pick { display: grid; gap: 4px; flex: 1 1 100%; }
+}
