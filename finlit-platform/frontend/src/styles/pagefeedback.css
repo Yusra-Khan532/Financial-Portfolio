@@ -52,6 +52,11 @@
 .pf-tab-i .ddi svg { width: 16px; height: 16px; --flic-w: 1.6px; }
 body:has(.ai.aif) .pf-tab { display: none; }   /* the FinLit AI window sits on the same edge while open */
 @media (max-width: 860px) { .pf-tab { display: none; } }
+/* 11 Dec 2026: the page's 20 px right gutter is narrower than the 28 px tab, so wherever the page reaches the window's right edge the right 8 px of
+   the content (a table's last column, a button) sat under the tab: up to 1291 px on the usual pages, up to 1631 px on the screener and at almost
+   any width in the side-menu layout (.nv-shell.is-side). While the tab shows on a computer, the page's outer container keeps a 36 px right gutter
+   (the tab and 8 px of air), whatever the layout; nested containers and the header are left alone. */
+@media (min-width: 861px) { body:has(.pf-tab):not(:has(.ai.aif)) #main .wrap:not(.wrap .wrap) { padding-right: max(36px, env(safe-area-inset-right, 0px)); } }
 
 /* the team's inbox (/admin/feedback) */
 .pfi { max-width: 880px; } .pfi h1 { margin: 4px 0 6px; }
