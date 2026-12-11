@@ -11,11 +11,19 @@ import { titleOf } from "../../../lib/companyLabel";
 import type { PresetRow } from "../../../lib/presets";
 import { chartToMark } from "../chartPanelParts";
 import { RankMark, restLine } from "./RankMark";
+import { useFeature } from "../../../lib/features";
+import { P1ListChart } from "../../../p1/listchart/ListChartP1";
 
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
-export function ListChart({ rows, pick, onPick, toPanel, figure, listDay = null, first = 0, count, topCount }: {
+/** Task #621, pack 08: with the p1_listchart switch on, the view with hover previews, the label in the header and the terminal-style chart
+ *  (p1/listchart/ListChartP1.tsx); with it off, the live view below, unchanged. */
+export function ListChart(props: Parameters<typeof ListChartLive>[0]) {
+  return useFeature("p1_listchart") ? <P1ListChart {...props} /> : <ListChartLive {...props} />;
+}
+
+function ListChartLive({ rows, pick, onPick, toPanel, figure, listDay = null, first = 0, count, topCount }: {
   /** task #504 (S13): the page's offset (page 2 starts at 26), the screen's count and how many lead it (a Top 10 screen) */ first?: number; count?: number; topCount?: number | null;
   rows: PresetRow[]; pick: string | null; onPick: (symbol: string) => void; toPanel: (r: PresetRow) => PanelRow; /** the list's day (the screen's asOf) */ listDay?: string | null;
   /** the screen's own first figure: its label and how to show a row's value */ figure: { label: string; show: (r: PresetRow) => React.ReactNode } | null }) {
