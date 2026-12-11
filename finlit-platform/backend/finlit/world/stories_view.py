@@ -266,7 +266,7 @@ async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int 
         srcs = list(dict.fromkeys([r.get("lead_source") or ""] + [m["source_id"] for m in mem if m.get("source_id")]))
         d = market_gate.decide(titles, ents + places, tags, strength, sources=srcs, official=bool(r.get("official")), india_outlet=lead_cty == "IN",
                                outlet_country=lead_cty, names=names, outlet_domain=r.get("lead_domain") or "")
-        # task #646 stage 2 (D133-D136): the learned check on the lead headline's stored vector; a no-op without the model or the vector
+        # task #646 stage 2 (D138-D141): the learned check on the lead headline's stored vector; a no-op without the model or the vector
         d = gate_model.review(d, lead, r.get("lead_vec"), vec_model=r.get("lead_vec_model"), sources=srcs, official=bool(r.get("official")),
                               outlet=r.get("lead_item_outlet") or "")
         s["market"] = market_gate.slim(market_gate.with_links(d, groups))

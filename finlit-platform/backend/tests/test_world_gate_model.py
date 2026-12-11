@@ -1,4 +1,4 @@
-"""Task #646 stage 2 (docs/WORLD.md D133-D136): the market gate's learned check (finlit/world/gate_model.py), with small fixture weights
+"""Task #646 stage 2 (docs/WORLD.md D138-D141): the market gate's learned check (finlit/world/gate_model.py), with small fixture weights
 (4-dimension vectors, a few tokens), so every number here is worked out by hand and never moves. The shipped weights file is checked for its
 shape, its embedding version and the gold set's driver stories."""
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""The market gate's learned second stage (task #646 stage 2, docs/WORLD.md D133-D136): a small linear check, read after the rule gate
+"""The market gate's learned second stage (task #646 stage 2, docs/WORLD.md D138-D141): a small linear check, read after the rule gate
 (world/market_gate.py), that leaves out a kept story whose lead headline reads like the headlines judged not market-moving.
 
 Why: the rule gate keeps a story when its words name a market driver, event or listed company. Commentary, forecasts and remarks that name a
@@ -16,9 +16,9 @@ docs/tasks/646-sample.md): logistic regression, read with plain Python, from
 
 It gives p, the chance the headline is market-moving. A kept story with p below the file's threshold is left out with the reason
 "reads as ..." (the strongest cue it shows, else "reads like headlines judged not market-moving"). It never keeps a story the rules left out:
-on the cross-validation a rescue did not hold on unseen rounds, and a story the rules left out reaches no sector to show (D134).
+on the cross-validation a rescue did not hold on unseen rounds, and a story the rules left out reaches no sector to show (D139).
 
-Never left out by it (D135): a story an official release anchors, a story with a report from a central bank's, regulator's or government's own wire (NEVER_SOURCES), and the gold
+Never left out by it (D140): a story an official release anchors, a story with a report from a central bank's, regulator's or government's own wire (NEVER_SOURCES), and the gold
 set's driver stories (Part 12; they are in its training rows and tests/test_world_gate_model.py holds their recall at 1.0), and a story whose lead has no vector
 or a vector of another embedding version. When the model file or the embedding model is missing the stage does nothing and the rule gate
 alone decides; the world-cluster job's result says so (`learnedGate`). Describes; never advises.
@@ -78,7 +78,7 @@ READS_AS = (
 READS_LIKE = "reads like headlines judged not market-moving"
 LABEL = "the learned check: reads as not market-moving"
 
-# Never left out by the learned stage (D135): an official release of a central bank or a regulator anchors the story.
+# Never left out by the learned stage (D140): an official release of a central bank or a regulator anchors the story.
 NEVER_SOURCES = frozenset(("fed-press", "rbi-press", "ecb-press", "boe-news", "boj-whatsnew", "sebi-rss", "pib-rss", "nse-announcements",
                            "bse-notices", "nse-circulars", "ustr-press", "ofac-recent", "eu-presscorner", "govuk-news", "fedreg-documents",
                            "fedreg-public-inspection", "wto-news", "eia-today-in-energy"))

@@ -520,7 +520,7 @@ async def run(store, max_minutes: float = 4.0, now: Optional[datetime] = None, e
         await new_generation(store)
     return {"status": "ok", "embedding": version if fn is not None else ("not in this image" if embedder == "model" else str(version)),
             "vectors": vectors, "vectorsDropped": _n(dropped), **placed, "open": open_n, "summaries": summary,
-            # task #646 stage 2 (D136): whether the market gate's learned check can read the vectors this run stores
+            # task #646 stage 2 (D141): whether the market gate's learned check can read the vectors this run stores
             "learnedGate": gate_model.status(version if fn is not None else None),
             "seconds": round(time.monotonic() - started, 1)}
 

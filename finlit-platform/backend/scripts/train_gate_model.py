@@ -1,4 +1,4 @@
-"""Task #646 stage 2 (docs/WORLD.md D133-D136): trains the market gate's learned check (finlit/world/gate_model.py) on the hand-judged headlines
+"""Task #646 stage 2 (docs/WORLD.md D138-D141): trains the market gate's learned check (finlit/world/gate_model.py) on the hand-judged headlines
 and writes finlit/world/gate_model.json. Numpy only; no paid service and no model call.
 
 usage: python scripts/train_gate_model.py TRAIN.jsonl[.gz] EMBED_DIR [OUT.json] [--cv-only]
@@ -32,7 +32,7 @@ SHAPE_SCALE = 1.0
 LAMBDA = 1.0
 MIN_COUNT = 2
 TARGET_P, TARGET_W = 0.90, 0.05
-GOLD_WEIGHT = 3.0      # the gold driver stories count three times in the fit: they are the stories that must never be left out (D135)
+GOLD_WEIGHT = 3.0      # the gold driver stories count three times in the fit: they are the stories that must never be left out (D140)
 PRUNE = 0.01           # token weights smaller than this are left out of the file (a smaller file; no score moves by more than a few hundredths)
 # fetch rounds in time order, one fold each block (the 48 hours, the next fetch, the next five, the next nine, then the two fresh samples
 # of the rule follow-up, then any later round on its own)
