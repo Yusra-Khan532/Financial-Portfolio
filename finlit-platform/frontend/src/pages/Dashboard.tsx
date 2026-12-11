@@ -21,6 +21,7 @@ import { NewsBody, NewsTools } from "../components/dashboard/fd/News";   // task
 import { newsNote } from "../lib/fdNews";
 import { IncomeBody, IncomeTools, useIncome } from "../components/dashboard/fd/Income";   // task #616 (pack 05): Dividends
 import { FundsBody, FundsTools, useFunds } from "../components/dashboard/fd/Funds";   // task #616 (pack 06): Your funds this week
+import { MarketBody, MarketTools, marketNote } from "../components/dashboard/fd/Market";   // task #616 (pack 07): The market
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
@@ -273,12 +274,16 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : undefined}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : undefined}
               right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
                 <a role="menuitem" href="/results">Open Results</a>
                 <a role="menuitem" href="/ipo">Open the IPO calendar</a>
                 <a role="menuitem" href="/news">Open News &amp; filings</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "news"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "market" ? <MarketTools menu={<>
+                <a role="menuitem" href="/markets">Open Markets today</a>
+                <a role="menuitem" href="/macro">Open Rates and inflation</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "market"], person: "own" })}>Hide this section</button></>} />
               : r.id === "funds" ? <FundsTools d={funds} menu={<>
                 <a role="menuitem" href="/mf-portfolio">Open MF portfolio</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "funds"], person: "own" })}>Hide this section</button></>} />
@@ -305,6 +310,7 @@ export function Dashboard() {
               {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
               {r.id === "income" && <IncomeBody d={income} />}
               {r.id === "funds" && <FundsBody d={funds} />}
+              {r.id === "market" && <MarketBody rows={rows} compact={L.density === "compact"} readings={blocks.some((b) => b.id === "marketread")} />}
               {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
                 {cellsOf(blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + (r.w === "half" ? "full" : c.size) + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>)}
               </div>}

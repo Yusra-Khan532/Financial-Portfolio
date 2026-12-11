@@ -15,6 +15,9 @@ import { FdCustomise, FdSection } from "./Sections";
 vi.mock("../../../lib/auth", async (orig) => ({ ...(await orig<typeof import("../../../lib/auth")>()),
   useAuth: () => ({ user: { id: "u1", email: "asha@example.com", name: "Asha Rao", role: "investor", plan: "gold", verified: true }, ready: true, seesAll: false }) }));
 vi.mock("../../../lib/ui", async (orig) => ({ ...(await orig<typeof import("../../../lib/ui")>()), useUI: () => ({ plan: "gold", has: () => true, theme: "light", toggleTheme: () => {} }) }));
+// The page now draws The market's chart (pack 07): jsdom has no canvas or matchMedia, so the chart library is stood in for, as in the other chart tests.
+vi.mock("lightweight-charts", () => ({ CandlestickSeries: "candles", BarSeries: "bars", LineSeries: "line", ColorType: { Solid: "solid" }, CrosshairMode: { Normal: 0 }, LineStyle: { Dashed: 2 },
+  createChart: () => ({ addSeries: () => ({ setData: () => undefined }), timeScale: () => ({ fitContent: () => undefined }), subscribeCrosshairMove: () => undefined, unsubscribeCrosshairMove: () => undefined, remove: () => undefined }) }));
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 function* walk(d: string): Generator<string> { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) yield* walk(p); else yield p; } }
