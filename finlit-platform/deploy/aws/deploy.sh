@@ -141,6 +141,9 @@ git_sync() {
 # ping_in SVC / health_in SVC: /api/ping (no database) and /api/health (database and cache) asked INSIDE that container, not through Caddy.
 ping_in()   { dcb exec -T "$1" python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ping', timeout=3)" >/dev/null 2>&1 </dev/null; }
 health_in() { dcb exec -T "$1" python -c "import json,sys,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=8)); sys.exit(0 if d.get('ok') is True else 1)" >/dev/null 2>&1 </dev/null; }
+# ready_in SVC: /api/ping?ready=1, 200 once that process has finished its start-up warm-up (finlit/ready.py: at most 60 s after its start), so it
+# gets visitors only when warm. Caddy's health check asks the same address. An older build ignores the query and answers 200.
+ready_in()  { dcb exec -T "$1" python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ping?ready=1', timeout=3)" >/dev/null 2>&1 </dev/null; }
 
 wait_app() {  # wait_app SVC -> 0 when /api/ping and then /api/health answer inside that website container (app or app-b)
   local svc="$1" start now
@@ -164,6 +167,15 @@ wait_app() {  # wait_app SVC -> 0 when /api/ping and then /api/health answer ins
     sleep "${HEALTH_POLL_S:-5}"
   done
   info "$svc: /api/health is ok"
+  # Then warm (11 Dec 2026): the first handover lost no request, but a just-started process got visitors while its warm-up held its event loop
+  # (14.5 s). Never a failure: the process reports ready by itself at most 60 s after its start; this only waits for it.
+  local rstart; rstart="$(date +%s)"
+  until ready_in "$svc"; do
+    now="$(date +%s)"
+    if [ $((now - rstart)) -ge "${READY_WAIT_S:-120}" ]; then info "$svc: not ready after ${READY_WAIT_S:-120} s; going on"; return 0; fi
+    sleep "${HEALTH_POLL_S:-5}"
+  done
+  info "$svc: warmed up and ready (/api/ping?ready=1) after $(( $(date +%s) - rstart )) s"
 }
 
 front_door() {  # the same through the front door (Caddy), asked on this server (not through the internet or Cloudflare)
@@ -284,9 +296,17 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
   retire_b
 }
 
-# Caddy reads its file at start only, so a changed Caddyfile means a new Caddy container (about a second without the front door). The new file is
-# checked first with the same image and mounts: a file this Caddy cannot read is never switched on, so the running front door stays.
+# A changed Caddyfile. The new file is checked first with the same image and mounts: a file this Caddy cannot read is never switched on, so the
+# running front door stays. Then it is handed to the RUNNING Caddy (caddy_reload: its admin socket, Caddyfile global options), which switches without
+# closing its door: no visitor sees a gap. Only when that fails (a Caddy started from an older Caddyfile has no admin socket) is Caddy recreated:
+# its door is closed while the new container starts, a few seconds (Cloudflare answers 521 meanwhile; grace_period 5s bounds the old one's stop).
 caddy_valid() { dc run --rm --no-deps -T caddy caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile >/dev/null 2>&1 </dev/null; }
+# The file is read here and given on stdin: the container's mount still shows the copy git replaced. Adapted inside the container, so {$SITE_ADDRESS}
+# and the imports in /etc/caddy/extra are its own.
+caddy_reload() {
+  svc_up caddy || return 1
+  dc exec -T caddy caddy reload --adapter caddyfile --config /dev/stdin --address unix//config/caddy-admin.sock < "$PROJ/deploy/aws/Caddyfile" >/dev/null 2>&1
+}
 
 image_id() { docker image inspect -f '{{.Id}}' "$1" 2>/dev/null || true; }
 image_commit() { docker image inspect -f '{{index .Config.Labels "finlit.commit"}}' "$1" 2>/dev/null || true; }
@@ -388,17 +408,30 @@ cmd_deploy() {
   # without a gap (handoff_app). --no-deps, because Caddy depends on `app` and compose would otherwise restart `app` in place right here.
   dcb up -d --no-deps --remove-orphans db redis caddy backup
   # Caddyfile and backup.sh are single files mounted into containers; git replaces files with new ones, so a running container would keep
-  # reading the old copy. When either changed since the last deploy, recreate those two containers (a second of downtime for the front door).
-  # Before the handover, so that Caddy already knows both website containers.
-  local files_sha
-  files_sha="$(cat "$PROJ/deploy/aws/Caddyfile" "$PROJ/deploy/aws/backup.sh" | sha256sum | cut -d' ' -f1)"
-  if [ "$files_sha" != "$(cat "$STATE/mounted_files.sha" 2>/dev/null || true)" ]; then
-    if caddy_valid; then
-      dc up -d --force-recreate --no-deps caddy backup
-      echo "$files_sha" > "$STATE/mounted_files.sha"
-    else
+  # reading the old copy. Each is followed on its own (11 Dec 2026; before, one checksum of both): a changed backup.sh recreates the backup
+  # container; a changed Caddyfile is reloaded into the running Caddy without a gap (caddy_reload), or Caddy is recreated when it cannot be.
+  # Before the handover, so that Caddy already knows both website containers and asks them /api/ping?ready=1.
+  local caddy_sha backup_sha
+  caddy_sha="$(sha256sum < "$PROJ/deploy/aws/Caddyfile" | cut -d' ' -f1)"
+  backup_sha="$(sha256sum < "$PROJ/deploy/aws/backup.sh" | cut -d' ' -f1)"
+  if [ ! -e "$STATE/caddyfile.sha" ] && [ -e "$STATE/mounted_files.sha" ]; then
+    # the first deploy after the change: when the old checksum of both files still matches, both are what the running containers read
+    if [ "$(cat "$PROJ/deploy/aws/Caddyfile" "$PROJ/deploy/aws/backup.sh" | sha256sum | cut -d' ' -f1)" = "$(cat "$STATE/mounted_files.sha")" ]; then
+      echo "$caddy_sha" > "$STATE/caddyfile.sha"; echo "$backup_sha" > "$STATE/backup_sh.sha"
+    fi
+  fi
+  if [ "$backup_sha" != "$(cat "$STATE/backup_sh.sha" 2>/dev/null || true)" ]; then
+    dc up -d --force-recreate --no-deps backup && echo "$backup_sha" > "$STATE/backup_sh.sha"
+  fi
+  if [ "$caddy_sha" != "$(cat "$STATE/caddyfile.sha" 2>/dev/null || true)" ]; then
+    if ! caddy_valid; then
       echo "WARNING: the new Caddyfile does not pass 'caddy validate' with this server's Caddy image; the running front door is kept. Check: bash $0 compose run --rm --no-deps caddy caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile" >&2
-      dc up -d --force-recreate --no-deps backup
+    elif caddy_reload; then
+      info "the new Caddyfile is live: reloaded into the running Caddy, without a gap"
+      echo "$caddy_sha" > "$STATE/caddyfile.sha"
+    else
+      info "the running Caddy cannot reload (started from an older Caddyfile): recreating it, a few seconds without the front door"
+      dc up -d --force-recreate --no-deps caddy && echo "$caddy_sha" > "$STATE/caddyfile.sha"
     fi
   fi
   if ! handoff_app; then

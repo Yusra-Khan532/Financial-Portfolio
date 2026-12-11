@@ -3,7 +3,7 @@
 #
 # Why a separate container (founder, 14 Nov 2026): the job supervisor used to run inside the website's container, so every deploy of the website
 # restarted it and killed the running job; on 12-13 Nov 2026, 77 of 93 failed job runs were killed by deploys. Now:
-#   * the website (`app`) is deployed at once, any time; Caddy holds visitors' requests while it restarts;
+#   * the website (`app`) is deployed at once, any time, without a gap: a second website container serves while `app` is replaced (deploy.sh handoff_app);
 #   * this container is only replaced when the job code itself changed (deploy.sh jobs), and then only when no long job is running
 #     (the deploy gate, backend/finlit/jobs/deploy_gate.py), so a website change never touches a job.
 #
