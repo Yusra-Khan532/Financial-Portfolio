@@ -112,6 +112,17 @@
   --ui-heat-scale: .66;
 }
 
+/* Task #642 (Global Desk Part 17, /world/sectors): the sector heat map's ONE-hue ramp, five ordinal steps from weak to strong, chosen per
+   theme and checked with the dataviz validator (--ordinal): light on the card #FCFAF5 (step 1 at 2.31:1), dark on #121317 (step 1 at 2.65:1).
+   Used only by styles/world-sectors.css. */
+:root, :root[data-theme="light"] {
+  --ui-wsh-s1: #6aabf1; --ui-wsh-s2: #338ced; --ui-wsh-s3: #2370cd; --ui-wsh-s4: #1757ac; --ui-wsh-s5: #0e3d7e;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-wsh-s1: #1757ac; --ui-wsh-s2: #2370cd; --ui-wsh-s3: #338ced; --ui-wsh-s4: #6aabf1; --ui-wsh-s5: #9dc8f7;
+}
+
 /* Task #385 (Equity portfolio, developer file 33): the small crown on the four score cards marks FinLit's own model. Gold #b8892b in light,
    #d9b96c in dark, with its ink. Used only by the crown (portfolio/pack/eq385.css). */
 :root, :root[data-theme="light"] {

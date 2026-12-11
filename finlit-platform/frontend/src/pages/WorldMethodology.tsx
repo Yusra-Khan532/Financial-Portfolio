@@ -9,9 +9,11 @@ import { COMPANY } from "../content/site";
 import { fmtDate, fmtDateTime } from "../lib/format";
 import { useDocTitle } from "../lib/title";
 import {
-  PARTS, PART_LINE, PART_NAME, hoursText, labellerLine, laneState, scoreLine, share, shownScore, useMethodology,
+  PARTS, PART_LINE, PART_NAME, V2_LINE, V2_NAME, V2_PARTS, hoursText, labellerLine, laneState, scoreLine, share, shownScore, useMethodology,
+  v2Figures, v2Floor, v2Shown,
   type Correction, type GoldSummary, type LaneState, type Methodology,
 } from "../lib/worldQuality";
+import { FIXED_DISCLAIMER } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 import "../styles/world-quality.css";
 
@@ -48,7 +50,28 @@ function Lanes({ m }: { m: Methodology }) {
   );
 }
 
-function Gold({ g }: { g: GoldSummary }) {
+/** Part 16 (D107): the impact engine v2's scores on the gold set, a public metric shown only when the server sends it (world_public_metrics). */
+function V2Scores({ g, adminOnly }: { g: GoldSummary; adminOnly?: boolean }) {
+  const v = v2Shown(g);
+  if (!v) return null;
+  return (
+    <div className="wq-v2" data-testid="wq-v2">
+      <h3 className="wq-h3" id="wq-v2-h">The impact engine v2 on the same stories</h3>
+      {adminOnly && <p className="wq-note" role="note">Shown to administrators only: the world_public_metrics switch in the Console is off, so visitors do not see this part.</p>}
+      <div className="wq-scores">
+        {V2_PARTS.filter((p) => v.scores[p]).map((p) => (
+          <article key={p} className="wq-score" aria-labelledby={`wq-v2-${p}`}>
+            <h3 id={`wq-v2-${p}`}>{V2_NAME[p]}</h3>
+            <dl>{v2Figures(p, v.scores[p]!).map(([k, val]) => <div key={k}><dt>{k}</dt><dd>{val}</dd></div>)}</dl>
+            <p>{V2_LINE[p]}.</p>
+            {v.floors[p] && <p className="wq-floor">{v2Floor(p, v.floors[p])}</p>}
+          </article>))}
+      </div>
+    </div>
+  );
+}
+
+function Gold({ g, adminOnly }: { g: GoldSummary; adminOnly?: boolean }) {
   const s = shownScore(g);
   const second = g.second;
   return (
@@ -77,6 +100,7 @@ function Gold({ g }: { g: GoldSummary }) {
             </article>);
         })}
       </div>
+      <V2Scores g={g} adminOnly={adminOnly} />
       <h3 className="wq-h3">Who labelled it</h3>
       <p>Every first label was machine-written by an AI coding session working on the desk's build tasks, not by a person, using the written rules in the file: drivers{" "}
         {labellerLine(g.labellers.drivers)}; names {labellerLine(g.labellers.entities)}; India {labellerLine(g.labellers.india)}. The name labels began from
@@ -133,6 +157,15 @@ function How() {
       <h3 className="wq-h3">Its link to India</h3>
       <p>Every driver has a card in the <Link to="/world/drivers">driver library</Link> that says how it reaches India: the sectors, industries and companies it
         touches, why, and its caveats. A story is read as concerning India when a driver is tagged or an Indian company, place or body is named in it.</p>
+      <h3 className="wq-h3" id="impact-card">Its impact card (AI-assisted)</h3>
+      <p>Each story is given an event type (a rate decision, a tariff, a drug-regulator action and so on) by FinLit's rules first; only the headlines the rules
+        cannot settle are read by the AI router, and a name it adds that FinLit's dictionary did not offer is dropped. A story gets an impact card only when it
+        concerns India and its event is a priority type, a listed company is named or the driver's own series moved well beyond its usual range. The card's
+        sentences are written with the AI router from FinLit's evidence alone: each must cite the channel rule it rests on (and may cite FinLit's statistics
+        and the facts companies disclosed in their filings), keep the rule's direction, carry no figure of its own and pass the advice-word check, or it is
+        dropped; with none left the card reads "Insufficient evidence" and the rule-based card stands alone. Every figure comes from FinLit's own tables.
+        Cards on the largest events are read by the FinLit team before anyone sees them and are labelled "AI-assisted · reviewed"; the others read
+        "AI-assisted · not reviewed". Each sector line carries a confidence tier with its written criteria.</p>
     </section>
   );
 }
@@ -151,7 +184,7 @@ export function WorldMethodologyPage() {
             <div className="wd-main">
               <How />
               <Lanes m={m} />
-              <Gold g={m.gold} />
+              <Gold g={m.gold} adminOnly={m.publicMetrics?.adminOnly} />
               <Corrections list={m.corrections} />
             </div>
             <aside className="wd-side">
@@ -174,7 +207,7 @@ export function WorldMethodologyPage() {
                 <p>If a story, a tag, a link or a figure on the Global Desk is wrong, write to us with the page and what you saw. A confirmed mistake is corrected and logged here.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Global Desk: a correction")}`}>{COMPANY.email}</a>
               </section>
-              <p className="wd-disc">Page as of {fmtDateTime(m.asOf)}. Describes how FinLit's Global Desk works; it is not a recommendation. Information only, not investment advice.</p>
+              <p className="wd-disc">Page as of {fmtDateTime(m.asOf)}. Describes how FinLit's Global Desk works; it is not a recommendation. {FIXED_DISCLAIMER}</p>
             </aside>
           </div>)}
     </div>

@@ -20,6 +20,7 @@ import {
 } from "../lib/worldCalendar";
 import "../styles/world-calendar.css";
 import { afterDot, capFirst } from "../lib/dots";
+import { withFixed } from "../lib/pageDisclaimer";
 
 export const CALENDAR_LINE = "What is released or decided in India and the world this fortnight, in IST, with the figure, what was expected, and how it can reach India.";
 const dayLong = (iso: string) => dateFormat({ weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z")).replace(",", "");
@@ -287,7 +288,7 @@ export function WorldCalendarPage() {
               <li key={s.id}><span className={`wdc-st wdc-st-${s.state}`}><i aria-hidden="true" />{STATE_WORD[s.state]}</span>
                 <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.name}</a><small>{s.credit}{s.lastSuccess ? ` · Last read ${stamp(s.lastSuccess)}` : ""}</small></li>))}</ul>
             <p className="wdc-tile-note">Importance for India, the category, the driver and the India angle are FinLit's own. RBI, MoSPI and BLS dates and global companies' results dates are entered by FinLit's editors from each official page. {v.fullAt ? `Last full read ${stamp(v.fullAt)}.` : "The calendar has not been read in full yet."}</p>
-            <p className="wdc-disc">{v.disclaimer}</p>
+            <p className="wdc-disc">{withFixed(v.disclaimer)}</p>
           </section>
         </>)}
     </div>

@@ -27,12 +27,12 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
 from .. import global_markets as gm
-from .. import wording
+from . import wording   # Part 16: the desk's one wording module
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
 from . import calendar as C
@@ -75,7 +75,7 @@ def names() -> Dict[str, str]:
 
 
 def _reply(body: Any, cache: bool = True) -> Response:
-    return Response(content=orjson.dumps(body, default=str), media_type="application/json",
+    return Response(content=jsonx.dumps(body, default=str), media_type="application/json",
                     headers=HEADERS if cache else {"Cache-Control": "no-store"})
 
 
@@ -258,7 +258,7 @@ async def calendar(request: Request) -> Response:
         raw = None
     if raw:
         return Response(content=raw, media_type="application/json", headers=HEADERS)
-    out = orjson.dumps(await build(store, a, b, now), default=str)
+    out = jsonx.dumps(await build(store, a, b, now), default=str)
     try:
         await store.redis.set(key, out, ex=CACHE_SECONDS)
     except Exception:   # nosec B110 - the cache is a convenience
@@ -341,7 +341,7 @@ def problems(e: EventIn) -> List[str]:
     if e.forecast and not (e.forecast_kind and e.forecast_source in FORECAST_SOURCES and e.forecast_as_of):
         out.append("a forecast needs its kind (survey or nowcast), its source (a forecast row of the register) and its as-of date")
     for f in ("title", "india_angle", "note"):
-        p = wording.problems(getattr(e, f) or "")
+        p = wording.check(getattr(e, f) or "", "desk")
         if p:
             out.append(f"{f.replace('_', ' ')} reads like advice ({', '.join(p)}); describe, never advise")
     return out

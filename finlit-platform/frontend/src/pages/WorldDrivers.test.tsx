@@ -102,7 +102,7 @@ describe("Driver library (Part 9)", () => {
     expect(screen.getByText(/Rupee moves change the rupee price too/)).toBeTruthy();
     expect(screen.getByText("OPEC+ meeting")).toBeTruthy();
     expect(screen.getByText(/Written and checked by the FinLit team; last reviewed 7 Dec 2026\. Never written by AI\./)).toBeTruthy();
-    expect(screen.getByText("It is not a forecast and not a recommendation.")).toBeTruthy();
+    expect(screen.getByText("It is not a forecast and not a recommendation. Information only, not investment advice.")).toBeTruthy();   // task #645: ends with the fixed line
   });
 
   it("filters by direction and keeps it in the address; a channel left empty drops out", async () => {

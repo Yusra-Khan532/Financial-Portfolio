@@ -22,7 +22,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -262,7 +262,7 @@ async def _quotes(store, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
                                 "ORDER BY symbol, (statement = 'consolidated') DESC", symbols)
     out: Dict[str, Dict[str, Any]] = {}
     for r in rows:
-        q = orjson.loads(r["q"]) if isinstance(r["q"], (str, bytes)) else (r["q"] or {})
+        q = jsonx.loads(r["q"]) if isinstance(r["q"], (str, bytes)) else (r["q"] or {})
         if isinstance(q, dict) and _num(q.get("price")):
             out[r["symbol"]] = {"price": _num(q.get("price")), "changePct": _num(q.get("changePct")), "asOf": q.get("asOf")}
     return out
@@ -326,7 +326,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     app = request.app
     allowed, retry = await app.state.limiter.hit("all_investments", ip_of(request), 30, 60, fail_open=False)
     if not allowed:
-        return Response(orjson.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
+        return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
     from .. import mf, portfolios
     from ..diversification import api as div
@@ -540,7 +540,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
         try:
             async with store.pool.acquire() as conn:
                 await conn.execute("INSERT INTO user_state (user_id, invest_list) VALUES ($1, $2::jsonb) ON CONFLICT (user_id) DO UPDATE SET invest_list = EXCLUDED.invest_list", ctx.user_id,
-                                   orjson.dumps({"at": datetime.now(timezone.utc).isoformat(), **changes}).decode())
+                                   jsonx.dumps({"at": datetime.now(timezone.utc).isoformat(), **changes}).decode())
         except Exception:   # the page never fails because the alert list could not be kept
             log.warning("myinvest: could not keep the What changed list", exc_info=True)
     have = sum(1 for s in shares if s["qty"]) + sum(1 for f in funds if f["units"]) + sum(1 for e in etfs if e["qty"])
@@ -563,4 +563,4 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                     "navsTo": max((f["navDate"] for f in funds if f.get("navDate")), default=None), "filesFrom": min(files, default=None), "filesTo": max(files, default=None)},
         "unknown": [s for s in symbols if s not in known], "gone": etf_gone, "disclaimer": DISCLAIMER,
     }
-    return Response(orjson.dumps(body_out, option=orjson.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    return Response(jsonx.dumps(body_out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)

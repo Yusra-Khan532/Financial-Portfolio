@@ -15,13 +15,14 @@ from __future__ import annotations
 from datetime import date
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.entitlements import has, sees_all
 from ..auth.routes import fail
 from ..auth.service import current
 from . import brief as B
+from . import wording as W
 from .api import desk_on
 
 router = APIRouter(prefix="/api/world")
@@ -57,7 +58,7 @@ def full_for(ctx) -> bool:
 
 
 def _json(v: Any) -> Any:
-    return orjson.loads(v) if isinstance(v, (str, bytes)) else v
+    return jsonx.loads(v) if isinstance(v, (str, bytes)) else v
 
 
 def shape(row: Dict[str, Any], past: List[Dict[str, Any]], full: bool) -> Dict[str, Any]:
@@ -72,7 +73,10 @@ def shape(row: Dict[str, Any], past: List[Dict[str, Any]], full: bool) -> Dict[s
     }
     if full:
         out["body"] = body
-        out["ai"] = _json(row["ai"]) if row["ai"] else None
+        ai = _json(row["ai"]) if row["ai"] else None
+        if isinstance(ai, dict) and ai.get("label"):       # Part 16 (D5): an edition stored before it says "AI-assisted · Not reviewed"
+            ai = {**ai, "label": W.fixed_label(ai["label"])}
+        out["ai"] = ai
         out["aiNote"] = row["ai_note"]
         out["refused"] = len(_json(row["problems"]) or [])
     else:
@@ -124,11 +128,11 @@ async def world_brief(request: Request) -> Response:
     if got is None:
         if day is not None:
             raise fail(404, "not_found", "No brief is stored for that day and edition.")
-        body = orjson.dumps({"empty": True, "why": ("No brief is stored yet: the world-brief job builds the first one at 07:50 IST (the morning "
+        body = jsonx.dumps({"empty": True, "why": ("No brief is stored yet: the world-brief job builds the first one at 07:50 IST (the morning "
                                                     "brief) or 20:30 IST (the evening wrap)."), "what": WHAT, "label": B.LABEL,
                              "disclaimer": B.DISCLAIMER, "past": [], "full": full})
     else:
-        body = orjson.dumps(shape(got["row"], got["past"], full))
+        body = jsonx.dumps(shape(got["row"], got["past"], full))
     if key:
         try:
             await store.redis.set(key, body, ex=CACHE_SECONDS)

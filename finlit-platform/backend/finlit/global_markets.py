@@ -25,7 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request, Response
 
 from .world import markets as store_
@@ -209,11 +209,11 @@ async def data(app) -> dict:
             raw = await redis.get(CACHE_KEY) if redis is not None else None
         except Exception:   # the cache is a convenience
             raw = None
-        out = orjson.loads(raw) if raw else await collect(app)
+        out = jsonx.loads(raw) if raw else await collect(app)
         if not raw:
             try:
                 if redis is not None:
-                    await redis.set(CACHE_KEY, orjson.dumps(out), ex=CACHE_SECONDS)
+                    await redis.set(CACHE_KEY, jsonx.dumps(out), ex=CACHE_SECONDS)
             except Exception:
                 log.warning("global markets: cache write failed", exc_info=True)
         _mem = (built_at(out), out)
@@ -234,4 +234,4 @@ async def global_markets(request: Request) -> Response:
     out = {**out, "rows": rows, "home": {**HOME, **(session_now(HOME, now) or {})}, "asOfIst": now.astimezone(ZoneInfo("Asia/Kolkata")).strftime("%H:%M")}
     overseas = [r for r in rows if r.get("place") and r["group"] in ("US", "Europe", "Asia")]
     out["summary"] = {**out["summary"], "open": sum(1 for r in overseas if r["place"].get("open"))}
-    return Response(content=orjson.dumps(out), media_type="application/json", headers={"Cache-Control": "public, max-age=300"})
+    return Response(content=jsonx.dumps(out), media_type="application/json", headers={"Cache-Control": "public, max-age=300"})

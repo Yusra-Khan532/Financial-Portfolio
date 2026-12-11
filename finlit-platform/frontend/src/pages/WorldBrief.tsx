@@ -18,6 +18,7 @@ import {
   type BriefBody, type BriefEvent, type BriefFigure, type BriefHeadline, type BriefPast, type BriefStory, type BriefView,
 } from "../lib/worldBrief";
 import "../styles/world-brief.css";
+import { withFixed } from "../lib/pageDisclaimer";
 
 /** The header's one line: short enough never to be cut by the header's two-line clamp on a 390 px phone (the founder's rule for the Global Desk pages). */
 export const BRIEF_HEAD = "Before the open and after the close: what touches India, from FinLit's own figures.";
@@ -214,7 +215,7 @@ export function WorldBriefPage() {
             <Link className="btn" to="/world/brief">Open the latest brief</Link></section>)
         : q.isError || !v ? <div className="formerr" role="alert">The brief could not be loaded. Please try again shortly.</div>
         : v.empty ? (
-          <section className="card wbr-closed"><h2>No brief yet</h2><p>{v.why}</p><p className="wbr-disc">{v.disclaimer}</p></section>)
+          <section className="card wbr-closed"><h2>No brief yet</h2><p>{v.why}</p><p className="wbr-disc">{withFixed(v.disclaimer)}</p></section>)
         : (<>
           <section className="card wbr-top" aria-labelledby="wbr-ed">
             <div className="wbr-top-h">
@@ -244,7 +245,7 @@ export function WorldBriefPage() {
             <p>{BRIEF_LINE}</p>
             {v.sources.length > 0 && <p><b>Sources in this edition:</b> {v.sources.join(", ")}.</p>}
             {v.full && v.aiNote && !v.ai && <p>{v.aiNote}</p>}
-            <p className="wbr-disc">{v.disclaimer}</p>
+            <p className="wbr-disc">{withFixed(v.disclaimer)}</p>
           </footer>
         </>)}
     </div>

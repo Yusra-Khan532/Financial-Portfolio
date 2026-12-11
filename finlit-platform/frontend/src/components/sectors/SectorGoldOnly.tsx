@@ -18,20 +18,25 @@ export const SECTOR_GOLD_POINTS = [
  *  header (on a phone the example is hidden and the card sits in the flow, styles/mobile-app.css). */
 export const LOCK_ROOM = 480;
 
-export function SectorGoldOnly({ title, description, children }: { title: string; description: string; children: ReactNode }) {
-  return useSectorsOpen() ? <>{children}</> : <SectorLocked title={title} description={description} />;
+/** Task #642 (Global Desk Part 17): the sector heat page uses the same lock with its own points and example; the sector pages keep the defaults. */
+type LockProps = { title: string; description: string; points?: string[]; example?: ReactNode; links?: string[] };
+
+export function SectorGoldOnly({ children, ...lock }: LockProps & { children: ReactNode }) {
+  return useSectorsOpen() ? <>{children}</> : <SectorLocked {...lock} />;
 }
 
-function SectorLocked({ title, description }: { title: string; description: string }) {
+export function SectorLocked({ title, description, points = SECTOR_GOLD_POINTS, example, links = ["/plans"] }: LockProps) {
   useDocTitle(title, `${description} Gold and Platinum plans.`);
   return (
     <div className="wrap sx-locked" data-testid="sector-locked">
-      <PageHeader plan="gold" title={title} art="chart" links={["/plans"]} description={<>{description}</>} />
-      <Gate tier="gold" title={title} points={SECTOR_GOLD_POINTS}>
+      <PageHeader plan="gold" title={title} art="chart" links={links} description={<>{description}</>} />
+      <Gate tier="gold" title={title} points={points}>
         <section className="card" aria-label={`Example of ${title}`} style={{ minHeight: LOCK_ROOM }}>
-          <p className="faint">Layout only. Example rows with no real industry or figure.</p>
-          <div className="tw"><table><thead><tr><th scope="col" className="fp-l">Industry</th><th scope="col">Reading</th><th scope="col">Stocks rising</th><th scope="col">Stocks</th></tr></thead>
-            <tbody>{["A", "B", "C", "D"].map((n) => <tr key={n}><th scope="row" className="fp-l">Example industry {n}</th><td>—</td><td>—</td><td>—</td></tr>)}</tbody></table></div>
+          {example ?? (<>
+            <p className="faint">Layout only. Example rows with no real industry or figure.</p>
+            <div className="tw"><table><thead><tr><th scope="col" className="fp-l">Industry</th><th scope="col">Reading</th><th scope="col">Stocks rising</th><th scope="col">Stocks</th></tr></thead>
+              <tbody>{["A", "B", "C", "D"].map((n) => <tr key={n}><th scope="row" className="fp-l">Example industry {n}</th><td>—</td><td>—</td><td>—</td></tr>)}</tbody></table></div>
+          </>)}
         </section>
       </Gate>
     </div>
