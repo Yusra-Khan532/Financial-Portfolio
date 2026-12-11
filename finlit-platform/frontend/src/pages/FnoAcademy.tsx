@@ -91,7 +91,7 @@ function Hub() {
   return (
     <>
       <PageHeader titleVariant="read" eyebrow="Learn" title={TITLE} learn={false}
-        description="How Indian futures and options work, in ten short modules: worked examples in rupees, a quiz after every lesson, and tools to try the numbers." />
+        description="Indian futures and options in ten modules, with rupee examples and quizzes." />
       <section className="fa-continue ui-card" aria-label="Your progress">
         <div>
           <p className="fa-eyebrow">{next?.started ? "Continue where you left off" : next ? "Start here" : "Every lesson is done"}</p>

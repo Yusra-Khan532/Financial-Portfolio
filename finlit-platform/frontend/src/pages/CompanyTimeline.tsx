@@ -100,7 +100,7 @@ export function CompanyTimelinePage() {
   return (
     <div className="wrap ctl">
       <PageHeader plan="free" title="News sentiments" art="news" links={["/research", "/news", "/documents", "/concalls"]}
-        description="Exchange filings, news and investor presentations, with filters by date, sentiment and type, and the sentiment analysis of a company's newest filings." />
+        description="Filings, news and investor presentations, with filters and filing sentiment." />
       <div className="ctl-grid">
         <button type="button" className={buttonClass("secondary", "md", "ctl-ftog")} aria-expanded={open} aria-controls="ctl-filters" onClick={() => setOpen(!open)}>
           <Icon name="layers" />Filters{nOn ? ` (${nOn} on)` : ""}</button>

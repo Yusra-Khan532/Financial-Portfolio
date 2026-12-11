@@ -574,3 +574,5 @@ from . import week as _week   # noqa: E402  task #616 (pack 02): Your week ahead
 router.add_api_route("/week-ahead", _week.week_ahead, methods=["POST"])
 from . import dividends as _dividends   # noqa: E402  task #616 (pack 05): Dividends this financial year and coming up
 router.add_api_route("/dividends", _dividends.dividends, methods=["POST"])
+from . import fundsweek as _fundsweek   # noqa: E402  task #616 (pack 06): Your funds this week, category quarter moves
+router.add_api_route("/funds-week", _fundsweek.funds_week, methods=["POST"])

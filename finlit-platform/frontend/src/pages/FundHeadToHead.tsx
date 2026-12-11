@@ -329,7 +329,7 @@ export function FundHeadToHead() {
   return (
     <>
       <PageHeader wrap plan="free" title="Mutual fund compare" art="compare" links={["/funds", "/fund-score-screener", "/etfs"]}
-        description="Two funds of one category, head to head on returns, risk, consistency and cost over 1–10 years." />
+        description="Two funds of one category on returns, risk, consistency and cost, 1–10 years." />
       <div className="wrap mf h2h">
         <section className="card mf-card h2h-setup" aria-labelledby="h2h-h">
           <div className="h2h-setup-h">

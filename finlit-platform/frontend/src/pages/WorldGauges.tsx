@@ -14,6 +14,7 @@ import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 
 export const GAUGES_LINE = "Gauges FinLit works out itself from public sources: how India's shares traded overnight in New York, the dollar, India's import prices, shipping lanes and how much the Nifty 50 moves. Each shows its inputs, so any day can be checked by hand.";
+export const GAUGES_HEAD = "Gauges FinLit works out from public sources, each with its inputs to check.";   // task #631: the header's line, two lines on a phone; the full sentence above stays the page's search description
 
 export function WorldGaugesPage() {
   useDocTitle("FinLit gauges", GAUGES_LINE);
@@ -30,7 +31,7 @@ export function WorldGaugesPage() {
 
   return (
     <div className="wrap wd">
-      <PageHeader plan="free" title="FinLit gauges" art="macro" description={GAUGES_LINE} links={["/world/sources", "/markets", "/macro"]} learn={false} />
+      <PageHeader plan="free" title="FinLit gauges" art="macro" description={GAUGES_HEAD} links={["/world/sources", "/markets", "/macro"]} learn={false} />
       {q.isLoading ? <div className="skeleton" style={{ height: 320 }} />
         : q.isError ? <div className="formerr" role="alert">The gauges could not be loaded. Please try again shortly.</div>
         : (

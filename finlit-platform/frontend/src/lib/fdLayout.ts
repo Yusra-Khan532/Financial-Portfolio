@@ -13,7 +13,7 @@ export const FD_BLOCKS = [
   { id: "global", title: "Global markets", short: "Global", note: "US, Europe, Asia, commodities and currency", half: true },
   { id: "heat", title: "Index heatmap", short: "Heatmap", note: "14 indices, every stock coloured by today's move", half: false },
   { id: "week", title: "Your week ahead", short: "Week ahead", note: "Results, analyst meets and record dates for what you hold and follow", half: false },
-  { id: "funds", title: "Your mutual funds this week", short: "Mutual funds", note: "SIP debits, fund manager changes and category slips", half: true },
+  { id: "funds", title: "Your funds this week", short: "Mutual funds", note: "SIP debits, fund manager changes and category slips", half: true },
   { id: "income", title: "Dividends", short: "Dividends", note: "Received this financial year and coming up", half: true },
   { id: "screens", title: "Your screens and baskets", short: "Screens", note: "Joined and left in the lists you follow", half: false },
   { id: "learn", title: "Learn", short: "Learn", note: "Term of the day and the next thing to learn", half: true },
@@ -146,5 +146,6 @@ export const FD_SLOTS: Record<FdId, readonly string[]> = {
  *  "Your investments today" and the three glance cards; the section always shows (its tabs say when nothing is added yet). */
 export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance"]), week: new Set<string>(), alerts: new Set(["alerts"]),
   /** pack 04: the three panels replace "Results today", "IPO open now", "Filings and news" and the old Results card */ news: new Set(["resultstoday", "ipos", "filings", "results"]),
-  /** pack 05: Dividends, a half card of its own (no older card sat here) */ income: new Set<string>() };
+  /** pack 05: Dividends, a half card of its own (no older card sat here) */ income: new Set<string>(),
+  /** pack 06: Your funds this week, a half card of its own, beside Dividends */ funds: new Set<string>() };
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);
