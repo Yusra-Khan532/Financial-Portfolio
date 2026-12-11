@@ -133,7 +133,7 @@ def test_the_tool_list_has_the_desk_tools_only_while_the_desk_is_open():
     assert hashlib.sha256(json.dumps(opened, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == OPEN_SHA256
 
 
-OPEN_SHA256 = "e7966d4eb23c1bc2e568ae04e5fcc7f5a690f7d07f4653df82302525b9ef3644"   # the list with the desk's seven tools (task #649)
+OPEN_SHA256 = "893091739b154cdd0a6dbe8fe17859ea316295653eb7e848f25c316c06e189d9"   # the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…)
 
 
 # ------------------------------------------------------------------------------------------------ the tools, on planted routes
