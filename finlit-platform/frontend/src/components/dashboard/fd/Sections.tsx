@@ -6,14 +6,15 @@ import { useDx } from "../dx";
 import { FD_BY, FD_EXPLAIN, FD_PEOPLE, FD_PERSON_IDS, fdPreset, fdWidth, type FdId, type FdLayout } from "../../../lib/fdLayout";
 
 /** One numbered section: "01" in gold before a 26 px serif title, its line, the plain-words line when switched on, and the cards inside. */
-export function FdSection({ id, n, w, explain, children, right }: { id: FdId; n: number; w: "full" | "half"; explain: boolean; children: ReactNode; right?: ReactNode }) {
+export function FdSection({ id, n, w, explain, children, right, note }: { id: FdId; n: number; w: "full" | "half"; explain: boolean; children: ReactNode; right?: ReactNode;
+  /** the line under the title when the section changes it (Your money: per tab) */ note?: string }) {
   const b = FD_BY[id];
   return (
     <section className={"fd-card " + w} id={"fd-" + id} aria-labelledby={"fd-h-" + id} data-fd={id}>
       <div className="fd-hd">
         <div className="fd-hdt">
           <h2 id={"fd-h-" + id} className="fd-serif" tabIndex={-1}><span className="fd-no" aria-hidden="true">{String(n).padStart(2, "0")}</span>{b.title}</h2>
-          <p>{b.note}</p>
+          <p>{note ?? b.note}</p>
         </div>
         {right}
       </div>

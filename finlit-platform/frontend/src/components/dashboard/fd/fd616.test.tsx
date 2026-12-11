@@ -120,7 +120,9 @@ describe("the numbered card (COMMON-RULES 1)", () => {
     const hex = css.replace(/\/\*[\s\S]*?\*\//g, "").match(/#[0-9a-f]{3,8}\b/gi) || [];
     expect(hex.filter((h) => !/^#000/i.test(h))).toEqual([]);   // only the shadows' and scrim's black
     const classes = [...new Set((css.replace(/\/\*[\s\S]*?\*\//g, "").match(/\.[a-z][a-z0-9-]*/g) || []).map((c) => c.slice(1)))];
-    const own = classes.filter((c) => !c.startsWith("fd") && !["dsh-card", "dsh-ch", "dsh-cell", "here", "cl", "cr", "l", "r", "full", "half", "pri", "sm", "closed", "off"].includes(c));
+    const own = classes.filter((c) => !c.startsWith("fd") && !["dsh-card", "dsh-ch", "dsh-cell", "here", "cl", "cr", "l", "r", "full", "half", "pri", "sm", "closed", "off",
+      // pack 01 (Your money): state and part names used only together with an fd- class, and the Hide amounts eye placed in the section
+      "n", "cv", "on", "open", "nm", "tp", "up", "down", "flat", "leader", "laggard", "p1-eye", "g-co", "g-px", "g-fl", "g-qt", "g-al"].includes(c));
     expect(own).toEqual([]);
   });
 });
