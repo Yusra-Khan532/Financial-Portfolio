@@ -102,13 +102,14 @@ async def test_ratios_lists_every_metric_with_names_and_examples(app, anon):  # 
     from finlit.screener.catalog import CATALOG
     from finlit.screener.ql import analyze
     body = (await anon.get("/api/screener/ql/ratios")).json()
-    assert len(body["ratios"]) == len([m for m in CATALOG if m.group != "model"]) and body["aliases"] > 1000 and body["plan"] == "basic"   # task #283: no retired score
+    today = [r for r in body["ratios"] if not r.get("new")]     # Phase 2 pack 04 adds 11 "new" rows while p2_compare is on (tests/test_p2_compare.py)
+    assert len(today) == len([m for m in CATALOG if m.group != "model"]) and body["aliases"] > 1000 and body["plan"] == "basic"   # task #283: no retired score
     assert not any(r["group"] == "model" or r["key"] == "overall" or r["key"].startswith("pillar_") or "FinLit IQ" in json.dumps(r) for r in body["ratios"])
     by = {r["key"]: r for r in body["ratios"]}
     assert by["pe"]["names"][0] == "P/E" and "P/E" in by["pe"]["names"] and by["pe"]["unitLabel"] == "times" and by["pe"]["definition"].startswith("The share price")
     assert by["pb"]["locked"] and by["pb"]["tier"] == "silver" and not by["pe"]["locked"]
     for r in body["ratios"]:       # every example written for a ratio is itself a valid query
-        assert analyze(r["example"], "gold").ok, (r["key"], r["example"])
+        assert analyze(r["example"], "gold", bool(r.get("new"))).ok, (r["key"], r["example"])
     assert {e["id"]: e["locked"] for e in body["examples"]}["value"] is True and {e["id"]: e["locked"] for e in body["examples"]}["quality"] is False
     assert body["limits"]["chars"] == 2000 and body["limits"]["conditions"] == 30 and body["limits"]["rows"] == 25
 

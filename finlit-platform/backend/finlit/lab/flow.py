@@ -30,7 +30,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 
 from ..auth.service import Ctx
@@ -362,10 +362,10 @@ async def refresh(store, client, now: Optional[datetime] = None, history_seconds
     point = [now.strftime("%H:%M") if day == now.date() else stamp, {r["symbol"]: [r["changePct"], r["oiChangePct"], r["price"], r["volume"]] for r in rows}]
     key = SERIES_KEY + day.isoformat()
     last = await store.redis.lindex(key, -1)
-    if last is None or orjson.loads(last)[0] != point[0]:
-        await store.redis.rpush(key, orjson.dumps(point))
+    if last is None or jsonx.loads(last)[0] != point[0]:
+        await store.redis.rpush(key, jsonx.dumps(point))
     await store.redis.expire(key, SERIES_TTL)
-    await store.redis.set(LATEST_KEY, orjson.dumps(snap))
+    await store.redis.set(LATEST_KEY, jsonx.dumps(snap))
     return {"status": "ok", "tradeDay": day.isoformat(), "stocks": len(rows), "withOi": sum(1 for r in rows if r["oi"] is not None),
             "withPivots": sum(1 for r in rows if r["pivots"]), "historyFilled": len(filled), "historyStillMissing": max(still, 0)}
 
@@ -390,8 +390,8 @@ async def flow(request: Request, ctx: Ctx = Depends(lab_ctx)) -> Dict[str, Any]:
     raw = await redis.get(LATEST_KEY)
     if not raw:
         return {"ready": False, "reason": "The first snapshot is taken in the next market session (every few minutes, 09:15 to 15:30 IST, weekdays)."}
-    snap = orjson.loads(raw)
-    pts = [orjson.loads(p) for p in await redis.lrange(SERIES_KEY + snap["tradeDay"], 0, -1)]
+    snap = jsonx.loads(raw)
+    pts = [jsonx.loads(p) for p in await redis.lrange(SERIES_KEY + snap["tradeDay"], 0, -1)]
     return {"ready": True, **snap, "lines": lines(pts)}
 
 
@@ -464,8 +464,8 @@ async def money_flow(request: Request, ctx: Ctx = Depends(lab_ctx)) -> Dict[str,
     raw = await redis.get(LATEST_KEY)
     if not raw:
         return {"ready": False, "reason": "The first snapshot is taken in the next market session (every few minutes, 09:15 to 15:30 IST, weekdays)."}
-    snap = orjson.loads(raw)
-    pts = [orjson.loads(p) for p in await redis.lrange(SERIES_KEY + snap["tradeDay"], 0, -1)]
+    snap = jsonx.loads(raw)
+    pts = [jsonx.loads(p) for p in await redis.lrange(SERIES_KEY + snap["tradeDay"], 0, -1)]
     sector_of = {r["symbol"]: r.get("sector") for r in snap.get("stocks", [])}
     m = money(pts, sector_of)
     if m["steps"] < 1 or not m["stocks"]:

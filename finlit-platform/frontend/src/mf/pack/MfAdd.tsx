@@ -140,6 +140,8 @@ export function PlanOptionDialog({ g, pf, onClose, onDone }: { g: FundGroup; /**
           <label>Bought on <small>optional</small><input type="date" value={on} onChange={(e) => setOn(e.target.value)} /></label>
         </div>
         <p className="mfa-note">{v ? `${v.plan} · ${capFirst(v.option)}${v.navDate ? ` · NAV of ${dateFormat({ day: "numeric", month: "short" }).format(new Date(v.navDate))}` : ""}.` : "This plan has no such option."} Leave the three boxes empty to follow the fund; add units any time after.</p>
+        {/* task #629: what the three boxes give at once: the fund's XIRR, worked out by FinLit when the fund is added */}
+        <p className="mfa-note mfa-xirr">With all three, FinLit works out the fund’s XIRR (a yearly return on your dated buys) as soon as you add it.</p>
         {err && <p className="cpf-err" role="alert">{err}</p>}
         <div className="cpf-row"><button type="button" className="cpf-keep" onClick={onClose}>Cancel</button><button type="button" className="cpf-go mfu-go" onClick={add} disabled={w.add.isPending}>{w.add.isPending ? "Adding…" : "Add fund"}</button></div>
       </div>

@@ -6,7 +6,7 @@ the five-fact agreement); a missing input gives null with its reason, never a gu
 open interest becomes tomorrow's baseline, a contract with no baseline is filled from Dhan's daily history; the route is for Lab members only."""
 from datetime import date, datetime
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.dhan import IST
@@ -159,7 +159,7 @@ async def test_a_snapshot_end_to_end(store):  # noqa: F811
     res = await flow.refresh(store, dh, now=datetime(2026, 11, 25, 11, 3, tzinfo=IST))
     assert res == {"status": "ok", "tradeDay": "2026-11-25", "stocks": 2, "withOi": 2, "withPivots": 2, "historyFilled": 1, "historyStillMissing": 0}
     assert dh.history_calls == [("103", "NSE_FNO", "FUTSTK", True)]          # only the contract with no earlier day stored
-    snap = orjson.loads(await store.redis.get(flow.LATEST_KEY))
+    snap = jsonx.loads(await store.redis.get(flow.LATEST_KEY))
     by = {r["symbol"]: r for r in snap["stocks"]}
     assert by["POLICYBZR"]["buildup"] == "long_buildup" and by["POLICYBZR"]["oiChange"] == 150_000 and by["POLICYBZR"]["sector"] == "Financial Services"
     assert by["TATASTEEL"]["buildup"] == "short_buildup" and by["TATASTEEL"]["oiChange"] == 1_050_000 and by["TATASTEEL"]["zone"] == "below_s2"
@@ -172,7 +172,7 @@ async def test_a_snapshot_end_to_end(store):  # noqa: F811
     # a second snapshot a few minutes later adds a point to the day's path; the same minute twice adds nothing
     await flow.refresh(store, dh, now=datetime(2026, 11, 25, 11, 6, tzinfo=IST))
     await flow.refresh(store, dh, now=datetime(2026, 11, 25, 11, 6, tzinfo=IST))
-    pts = [orjson.loads(p) for p in await store.redis.lrange(flow.SERIES_KEY + "2026-11-25", 0, -1)]
+    pts = [jsonx.loads(p) for p in await store.redis.lrange(flow.SERIES_KEY + "2026-11-25", 0, -1)]
     assert [p[0] for p in pts] == ["11:03", "11:06"] and pts[0][1]["POLICYBZR"][0] == by["POLICYBZR"]["changePct"]
     assert len(dh.history_calls) == 1                                          # the filled baseline is stored, never asked again
 

@@ -74,7 +74,8 @@ describe("MF platforms, buys and sales (pack C1, C5, C6)", () => {
   });
   it("the money box (Today says its NAV change is not loaded), the booked gain, and the Sold list names the fund sold in full", async () => {
     await show();
-    expect([...document.querySelectorAll(".ptk-sub3 .ptk-k")].map((k) => k.textContent)).toEqual(["Invested", "Today", "Gain or loss"]);
+    // task #629: the MF money box has a fourth figure, the XIRR (its tests: pages/mfXirr629.test.tsx)
+    expect([...document.querySelectorAll(".ptk-sub3 .ptk-k")].map((k) => k.firstChild!.textContent)).toEqual(["Invested", "Today", "Gain or loss", "XIRR"]);
     expect(document.querySelectorAll(".ptk-sub3 > div")[1].textContent).toBe("Today—the day's NAV change is not loaded");
     expect(document.querySelector(".ptk-booked")!.textContent).toMatch(/^Booked gain: /);
     expect(document.querySelector(".x-sold-t")!.textContent).toMatch(/1 fund sold in full.*\+₹100 booked/);

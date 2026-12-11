@@ -26,8 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
-
+from .. import jsonx
 from .adapters.base import NoAnswer
 from .adapters.http import Http
 from .series import UA   # noqa: F401  (the world data jobs' one User-Agent, product/version first: FRED and others drop requests without it)
@@ -296,8 +295,8 @@ class Got:
 async def _json(http: Http, url: str, params: Dict[str, str]) -> Any:
     a = await http.get(url, params=params, conditional=False)
     try:
-        return orjson.loads(a.text)
-    except orjson.JSONDecodeError:
+        return jsonx.loads(a.text)
+    except jsonx.JSONDecodeError:
         raise NoAnswer("answered something that is not JSON") from None
 
 

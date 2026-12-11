@@ -18,33 +18,11 @@ never shown. Its story counts it ("3 brokerage-call headlines hidden under FinLi
 """
 from __future__ import annotations
 
-import re
 from typing import Optional, Tuple
 
 from .. import wording
-
-_Q = "['\"‘’“”]"
-DESK = re.compile(
-    r"\bbroker'?s'?\s+calls?\b|\bbrokerage calls?\b|\banalyst calls?\b"
-    r"|^\s*" + _Q + r"(?:buy|sell|accumulate|hold|reduce|add)" + _Q + r"\s"                       # 'Buy' These Six Cement Stocks
-    r"|\((?:buy|sell|accumulate|hold|reduce|add|neutral|outperform|underperform)\)"                 # Broker's call: Vijaya Diagnostic (Buy)
-    r"|\b(?:maintains?|retains?|reiterates?)\s+(?:an?\s+|its\s+)?" + _Q + r"?(?:reduce|add|hold|neutral)" + _Q + r"?\s+(?:rating\s+|call\s+)?on\s+"
-    r"(?!(?:rates?|interest|repo|the\s+repo|policy|tariffs?)\b)"                                   # Nomura retains reduce on HUL (not: holds on rates)
-    r"|\b(?:stock|share|trading|technical|brokerage|analysts?'?)\s+recommendations?\b"
-    r"|\brecommend(?:s|ed)?\s+(?:\w+\s+){0,2}(?:stocks?|shares?|scrips?|picks?)\b|\brecommend(?:s|ed)?\s+(?:buy|sell|buying|selling)\b"
-    r"|\b\d+(?:\.\d+)?\s?(?:%|per ?cent)\s+upside\b|\bupside (?:potential|target)\b"
-    r"|\bis (?:bullish|bearish) on\b|\b(?:bullish|bearish) (?:bets?|calls?|picks?)\b"
-    r"|\bpenny stocks?\b|\b(?:diwali|muhurat|dhanteras|budget|new year|samvat) (?:stocks?|picks?)\b"
-    r"|\bstocks? for (?:today|tomorrow|next week|the week|this week|long[- ]term|the long term)\b|\bstocks? to (?:consider|own|pick|track)\b"
-    r"|\b(?:undervalued|overvalued) (?:stocks?|shares?|picks?|bets?)\b|\bbuy (?:the )?dips?\b|\b(?:buy|sell) signals?\b|\bbreakout stocks?\b"
-    r"|\b(?:top|best) (?:stocks?|shares?|picks?|bets?) (?:to|for)\b|\bstocks? under (?:rs\.?|₹|inr)\s?\d",
-    re.I)
-
-# FinLit's advice phrases that a third party's headline uses to describe what happened: not a call on their own (see the module note).
-_DESCRIBE = re.compile(
-    r"^(?:buy|sell|hold|reduce|avoid|accumulate|bullish|bearish|undervalued|overvalued|outperform\w*|underperform\w*|overweight|underweight|recommend\w*)$"
-    r"|^(?:you|investors|traders|readers|members|one|people|everyone) (?:should|must|need to|ought to)$",
-    re.I)
+from .wording import DESK_DESCRIBE as _DESCRIBE
+from .wording import DESK_TIP as DESK   # Part 16 (D105): the desk list lives in world/wording.py with every other wording rule
 
 
 def check(headline: str) -> Tuple[Optional[str], Optional[str]]:

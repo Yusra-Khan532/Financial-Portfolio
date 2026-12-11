@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, field_validator
 from .auth.entitlements import LIMITS, part_of
 from .auth.routes import NO_STORE, SYMBOL, fail, need_plan, read_limit, secure_ctx, user_ctx
 from .auth.service import Ctx, current
-from .screener.catalog import BY_KEY, GROUP_LABEL, allowed, offered
+from .screener.catalog import BY_KEY, GROUP_LABEL, P2_CHECK_KEYS, P2_COMPARE_KEYS, allowed, offered
 from .screener.compute import MULTIPLES
 from .screener.data import get_table
 
@@ -73,7 +73,7 @@ class MetricsIn(BaseModel):
     def clean_keys(cls, v: List[str]) -> List[str]:
         out: List[str] = []
         for k in v:
-            if not KEY.match(k) or k not in BY_KEY:
+            if not KEY.match(k) or k not in BY_KEY or k in P2_CHECK_KEYS or k in P2_COMPARE_KEYS:   # the Phase 2 fields are not compare measures
                 raise ValueError(f"unknown measure {k}")
             if k not in out:
                 out.append(k)
@@ -131,7 +131,7 @@ class SavedSet(BaseModel):
     @field_validator("keys")
     @classmethod
     def known(cls, v: List[str]) -> List[str]:
-        if any(k not in BY_KEY for k in v) or len(set(v)) != len(v):
+        if any(k not in BY_KEY or k in P2_CHECK_KEYS or k in P2_COMPARE_KEYS for k in v) or len(set(v)) != len(v):
             raise ValueError("unknown or repeated measure")
         return v
 

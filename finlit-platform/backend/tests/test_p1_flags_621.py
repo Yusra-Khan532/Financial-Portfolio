@@ -3,8 +3,7 @@ import asyncio
 from pathlib import Path
 from types import SimpleNamespace
 
-import orjson
-
+from finlit import jsonx
 from finlit import p1_flags as P
 
 
@@ -34,7 +33,7 @@ def _answer(monkeypatch, rows, role):
     P.reset()
     req, conn = _req(rows)
     res = asyncio.run(P.features(req))
-    return orjson.loads(res.body)["flags"], res, conn
+    return jsonx.loads(res.body)["flags"], res, conn
 
 
 def test_a_switch_that_is_on_shows_its_part_to_everyone_and_off_to_no_visitor(monkeypatch):

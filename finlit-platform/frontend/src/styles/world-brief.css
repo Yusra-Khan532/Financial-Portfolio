@@ -1,0 +1,104 @@
+/* The India pre-open brief and the evening wrap (/world/brief; Global Desk Part 11, docs/WORLD.md D89-D92, task #641; pages/WorldBrief.tsx) and its
+   Dashboard card (components/dashboard/WorldBriefCard.tsx). Every class starts with wbr- so nothing else on the site changes. Colours, corners and
+   sizes come from the shared tokens, so light and dark follow the site's theme. A rise or fall carries its sign as well as its colour. Figures sit two
+   or three a row on a computer and one a row on a phone; nothing scrolls sideways. */
+.wbr { padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
+.wbr h2 { margin: 0; }
+.wbr small { display: block; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wbr .up, .wbr-card .up { color: var(--gain); }
+.wbr .down, .wbr-card .down { color: var(--loss); }
+.wbr-admin { margin: 0; padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wbr-skel { height: 420px; }
+.wbr-closed, .wbr-lock { padding: 20px; display: grid; gap: 10px; justify-items: start; }
+.wbr-closed p, .wbr-lock p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); max-width: 70ch; }
+.wbr-k { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.wbr-note { margin: 0; }
+.wbr-why { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wbr-line { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); max-width: 80ch; }
+.wbr-disc { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* the edition: its name, day and label, then one line per part */
+.wbr-top { padding: 18px 20px; display: grid; gap: 14px; }
+.wbr-top-h { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.wbr-top-h h2 { font-size: var(--ui-fs-h2-compact); line-height: var(--lh-20); }
+.wbr-meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wbr-chip { padding: 0 8px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--text); }
+.wbr-pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); max-width: 100%; }
+.wbr-pick select { font-size: var(--fs-16); padding: 6px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); max-width: 100%; }
+.wbr-ai { padding: 12px 14px; border-left: 3px solid var(--gold); border-radius: var(--r-ctl); background: var(--s2); display: grid; gap: 6px; }
+.wbr-ai p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); }
+.wbr-heads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+@media (min-width: 900px) { .wbr-heads { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; } }
+.wbr-head { padding: 10px 0; border-bottom: 1px solid var(--border); display: grid; gap: 3px; min-width: 0; }
+.wbr-head p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wbr-head-t, .wbr-card .wbr-head-t { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.wbr-head-a { text-decoration: none; font-weight: 600; }
+
+/* a part of the full edition */
+.wbr-full { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1100px) { .wbr-full { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.wbr-sec { padding: 16px 18px; display: grid; gap: 10px; min-width: 0; align-content: start; }
+.wbr-sec-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.wbr-sec-h h2 { font-size: var(--ui-fs-h3); line-height: var(--lh-16); }
+.wbr-more { font-size: var(--fs-13); line-height: var(--lh-13); white-space: nowrap; }
+.wbr-h3 { margin: 4px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; color: var(--muted); }
+
+/* figures: label, value and change, then source, delay and as-of (or the reason) */
+.wbr-figs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 560px) { .wbr-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wbr-fig { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); display: grid; gap: 2px; min-width: 0; }
+.wbr-fig-l { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wbr-fig-v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.wbr-fig-v b { font-size: var(--fs-18); line-height: var(--lh-18); font-variant-numeric: tabular-nums; }
+.wbr-fig-none .wbr-fig-v b { color: var(--faint); }
+.wbr-ch { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wbr-live { padding: 0 6px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wbr-fig-s, .wbr-fig-n { overflow-wrap: anywhere; }
+.wbr-fig-n { color: var(--faint); }
+
+/* India today: the sector medians */
+.wbr-t-wrap { min-width: 0; max-width: 100%; overflow-x: auto; }
+.wbr-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wbr-t thead th:first-child { width: 42%; }
+.wbr-t th { overflow-wrap: anywhere; white-space: normal; } /* the site's th is nowrap: a long sector name ran into the next column on a phone */
+.wbr-t td { white-space: nowrap; } /* a figure never splits ("+1.21 / %") */
+.wbr-t caption { text-align: left; padding-bottom: 6px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wbr-t th, .wbr-t td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; }
+.wbr-t th:first-child { text-align: left; font-weight: 500; overflow-wrap: anywhere; }
+.wbr-t thead th { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+
+/* stories and how each reaches India */
+.wbr-stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.wbr-story { padding-bottom: 12px; border-bottom: 1px solid var(--border); display: grid; gap: 6px; min-width: 0; }
+.wbr-story:last-child { border-bottom: 0; padding-bottom: 0; }
+.wbr-story-h a { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; overflow-wrap: anywhere; }
+.wbr-story-sum { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wbr-story-sum small { display: inline; }
+.wbr-how { padding: 8px 10px; border-radius: var(--r-ctl); background: var(--s2); display: grid; gap: 6px; }
+.wbr-how-d p { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wbr-how-d p small { display: inline; }
+.wbr-how-d ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wbr-how-s { font-weight: 600; }
+
+/* the calendar */
+.wbr-cal { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wbr-ev { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.wbr-ev:last-child { border-bottom: 0; padding-bottom: 0; }
+.wbr-ev-t { display: grid; gap: 2px; font-size: var(--fs-13); line-height: var(--lh-13); font-variant-numeric: tabular-nums; }
+.wbr-ev-t abbr { text-decoration: none; color: var(--muted); }
+.wbr-ev-b { display: grid; gap: 3px; min-width: 0; }
+.wbr-ev-n { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; }
+.wbr-imp { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 500; color: var(--muted); }
+.wbr-ev-3 .wbr-imp { color: var(--gold); font-weight: 600; }
+.wbr-ev-a { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wbr-ev-a span { font-weight: 600; color: var(--muted); }
+
+.wbr-foot { padding: 14px 18px; display: grid; gap: 6px; }
+.wbr-foot p { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+
+/* the Dashboard card: the first headline lines */
+.wbr-card { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; }
+@media (min-width: 900px) { .wbr-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.wbr-card li { padding: 8px 0; border-bottom: 1px solid var(--border); display: grid; gap: 2px; min-width: 0; }
+.wbr-card p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wbr-card small { display: block; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }

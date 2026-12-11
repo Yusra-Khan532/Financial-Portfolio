@@ -19,8 +19,7 @@ import logging
 from datetime import datetime
 from typing import Any, Dict, Iterable, Optional
 
-import orjson
-
+from . import jsonx
 log = logging.getLogger(__name__)
 
 KEY = "live:quote"
@@ -57,11 +56,11 @@ async def save(redis: Any, quotes: Dict[str, dict]) -> int:
     for sym, raw in zip(syms, held):
         q = {k: quotes[sym].get(k) for k in FIELDS if quotes[sym].get(k) is not None}
         try:
-            old = orjson.loads(raw) if raw else None
-        except orjson.JSONDecodeError:
+            old = jsonx.loads(raw) if raw else None
+        except jsonx.JSONDecodeError:
             old = None
         if newer(q, old) and q != old:
-            out[sym] = orjson.dumps(q)
+            out[sym] = jsonx.dumps(q)
     if out:
         await redis.hset(KEY, mapping=out)
         await redis.expire(KEY, KEEP_S)
@@ -86,8 +85,8 @@ async def read(redis: Any, symbols: Optional[Iterable[str]] = None) -> Dict[str,
     for sym, raw in pairs:
         if raw:
             try:
-                out[sym] = orjson.loads(raw)
-            except orjson.JSONDecodeError:
+                out[sym] = jsonx.loads(raw)
+            except jsonx.JSONDecodeError:
                 continue
     return out
 

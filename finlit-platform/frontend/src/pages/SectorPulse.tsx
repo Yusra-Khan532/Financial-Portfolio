@@ -23,6 +23,7 @@ import { useAuth } from "../lib/auth";
 import { usePortfolio } from "../lib/portfolio";
 import { sharesBody } from "../lib/myInvest";
 import { failureText, useSectorBoard } from "../lib/sectors";
+import { useBreadth } from "../lib/p2breadth";
 import { useSectorHistory } from "../lib/sectorHistory";
 import { useIndustryMap } from "../lib/sectorExtra";
 import { useQuery } from "@tanstack/react-query";
@@ -81,6 +82,7 @@ function SectorPulseBody() {
     return symbols.map((sym) => ({ symbol: sym, qty: qty.get(sym) ?? 0, price: qm.get(sym)?.price ?? null, slug: mem.data?.groups[sym]?.slug ?? null }));
   }, [symbols, book, quotes.data, mem.data]);
   const b = q.data, h = hq.data;
+  const breadth = useBreadth(ready && !!b);   // Phase 2 pack 01 (flag p2_breadth): undefined while the switch is off, so the page is as it was
   const tax = useTaxonomyIndex();
   const wl = useWatchlist();
   const watchSyms = useMemo(() => [...new Set(wl.lists.flatMap((l) => l.symbols.map((x) => x.toUpperCase())))], [wl]);
@@ -103,7 +105,7 @@ function SectorPulseBody() {
   const meta = b ? <>
     {/* task #537 (T8): one fact per line, never broken inside; the date is a <time> */}
     <p className="sx-ml">Updated every morning, to the close of <time className="spx-date" dateTime={b.date}>{d ? `${WEEKDAY[d.getUTCDay()]} ${b.date_label ?? b.date}` : b.date}</time></p>
-    <p className="sx-ml">{b.universe ? b.universe.counted_in_groups_with_reading.toLocaleString("en-IN") : b.stocks_counted.toLocaleString("en-IN")} actively traded stocks<Tip text="Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading. The list is reviewed once a month." label="About “actively traded stocks”" /></p>
+    <p className="sx-ml">{breadth?.counted != null ? breadth.counted.toLocaleString("en-IN") : b.universe ? b.universe.counted_in_groups_with_reading.toLocaleString("en-IN") : b.stocks_counted.toLocaleString("en-IN")} actively traded stocks<Tip text="Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading. The list is reviewed once a month." label="About “actively traded stocks”" /></p>
     {show === "sectors"
       ? <p className="sx-ml">{sectorsLine(b)}<Tip text="Each group is one of NSE's 22 sectors, read with all its industries together. A sector with too few actively traded stocks for a steady reading is listed under Too small." label="About “NSE sectors”" /></p>
       : <p className="sx-ml">{nseInd != null ? `${nseInd} NSE industries, read as ${b.rows.length} groups` : `${b.rows.length} groups`}<Tip label="About “NSE industries”" text={`NSE sorts listed companies into ${nseInd ?? "its"} industries. Many have only a few liquid stocks, so their reading would swing on one or two names. An industry with enough stocks is read on its own (${b.rows.filter((r) => r.kind !== "sector").length} of them). In ${b.rows.filter((r) => r.kind === "sector").length} sectors, the industries too small to read alone are read together under the sector's name, for example Telecom - Services and Telecom - Equipment as Telecommunication. That gives ${b.rows.length} groups with a reading; ${few.length} ${few.length === 1 ? "group is" : "groups are"} still too small for one.`} /></p>}
@@ -143,7 +145,7 @@ function SectorPulseBody() {
       {b && view === "simple" && (
         <TtkMode.Provider value="pill"><WhyFold.Provider value={firstVisit}>
           <Steps page="sp" view={show} date={b.date} quick={hasYours ? 2 : 1} steps={[
-            { key: "today", label: "Today", line: tw("What changed in the industries, and what to keep an eye on."), dot: true, content: <TodayMinute b={b} h={h} mine={mine} noShares={!hasYours} signedIn={!!user} onLabels={() => setAskMenu("labels")} yours={yoursPct.size ? yoursPct : undefined} forYou={symbols.length > 0 ? <ForYouCard b={b} h={h} held={heldShares} labelOf={(k) => WORD[k]} /> : null} /> },
+            { key: "today", label: "Today", line: tw("What changed in the industries, and what to keep an eye on."), dot: true, content: <TodayMinute b={b} h={h} mine={mine} noShares={!hasYours} signedIn={!!user} onLabels={() => setAskMenu("labels")} yours={yoursPct.size ? yoursPct : undefined} breadth={breadth} allStep={`${hasYours ? 3 : 2} ${sectorsView ? "All sectors" : "All groups"}`} forYou={symbols.length > 0 ? <ForYouCard b={b} h={h} held={heldShares} labelOf={(k) => WORD[k]} /> : null} /> },
             ...(hasYours ? [{ key: "yours", label: tw("Your industries"), line: tw("How your industries are doing"), dot: yoursChanged, content: <YourIndustries b={b} h={h} symbols={symbols} signedIn={!!user} heldShares={heldShares} /> }] : []),
             { key: "all", label: sectorsView ? "All sectors" : "All groups", line: "By state · Map · Over time", dot: anyChanged, content: (
               <SxBox id="sx-all" store="finlit-sx-box-all" param="tab" label={allLabel} sub="3 ways to look · Press one" tabs={[

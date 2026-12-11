@@ -147,6 +147,9 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
                 if seo.JOURNAL_POST.match(p):   # task #535: a News Journal post, only while it is published
                     post = await newsjournal.published_for_seo(request.app.state.store.pool, p.rsplit("/", 1)[1])
                     return seo.render_journal_post(base, post) if post else seo.not_found(base)
+                if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
+                    from .learn.site import seo_page
+                    return await seo_page(request, base, p)
                 return seo.render_term(base, p.split("/", 1)[1]) or seo.not_found(base)
         except Exception:
             log.warning("seo lookup failed for %s", p, exc_info=True)
@@ -179,8 +182,9 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
                 journal = tuple(await newsjournal.sitemap_rows(request.app.state.store.pool))   # task #535: published News Journal posts
             except Exception:   # no journal table yet: the sitemap just leaves posts out
                 journal = ()
+            from .learn.site import sitemap_paths
             body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal)
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store))
             try:
                 await redis.set("seo:sitemap:v1", body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time

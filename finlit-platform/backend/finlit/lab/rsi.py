@@ -35,7 +35,7 @@ from datetime import date, datetime, timedelta
 from datetime import time as dtime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
@@ -269,8 +269,8 @@ async def _load(redis, syms: List[str]) -> Dict[str, dict]:
     for s, v in zip(syms, raw):
         if v:
             try:
-                out[s] = orjson.loads(v)
-            except orjson.JSONDecodeError:
+                out[s] = jsonx.loads(v)
+            except jsonx.JSONDecodeError:
                 continue
     return out
 
@@ -319,12 +319,12 @@ async def refresh(store, client, now: Optional[datetime] = None, max_minutes: fl
             continue
         new = [[int(c["at"].timestamp()), float(c["close"])] for c in got if c.get("close") is not None]
         rec = {"f": int(at.timestamp()), "c": merge((st or {}).get("c") or [], new, int(at.timestamp()))}
-        await redis.set(C5_KEY + sym, orjson.dumps(rec), ex=C5_TTL)
+        await redis.set(C5_KEY + sym, jsonx.dumps(rec), ex=C5_TTL)
         stored[sym] = rec
         fetched += 1
     left = len(order) - fetched - settled_n - busy - failed
     snap = await build(store, universe, stored, now if fixed else datetime.now(IST))
-    await redis.set(LATEST_KEY, orjson.dumps(snap), ex=LATEST_TTL)
+    await redis.set(LATEST_KEY, jsonx.dumps(snap), ex=LATEST_TTL)
     attempted = fetched + failed
     status = "failed" if attempted and not fetched else "ok"
     return {"status": status, "stocks": len(universe), "fetched": fetched, "settled": settled_n, "busy": busy, "failed": failed, "left": left,
@@ -348,6 +348,6 @@ async def rsi_heatmap(request: Request, _ctx: Ctx = Depends(lab_ctx)):
         out: Dict[str, Any] = {"ready": False, "asOf": None, "stale": False, "note": NOTE,
                                "reason": "The first RSI grid is worked out in the next market session (every 15 minutes, 09:15 to 15:30 IST, weekdays)."}
     else:
-        snap = orjson.loads(raw)
+        snap = jsonx.loads(raw)
         out = {"ready": True, **snap, "asOf": snap["takenAt"], "stale": is_stale(snap["takenAt"], datetime.now(IST))}
-    return Response(content=orjson.dumps(out), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(out), media_type="application/json", headers=NO_STORE)

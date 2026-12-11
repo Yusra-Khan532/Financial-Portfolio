@@ -118,7 +118,8 @@ describe("Share becomes Equity as a kind label (pack table)", () => {
   });
   it("the Showing bar is a cell of its own just before Step 1's blocks, and Steps 2 to 5 still read every holding", () => {
     const d = read("pages", "Dashboard.tsx");
-    expect(d).toContain('<div key="dsh-show" className="dsh-cell full" data-block="show"><ShowingBar');
+    // task #616 (pack 00): the Showing bar opens the numbered "Your money" section, before its cards
+    expect(d).toContain('{r.id === "money" && blocks.some((b) => PICKED.has(b.id)) && <div className="dsh-cell full" data-block="show"><ShowingBar');
     expect(d).toMatch(/case "movers": return legacy\(<Movers items=\{items\} \/>\)/);   // items come from `followed`, not the picked list
     expect(d).toMatch(/case "stress": return <Stress followed=\{followed\}/);
   });

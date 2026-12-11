@@ -6,7 +6,7 @@ import { viewAsHeader } from "../lib/adminView";
 import { titleOf, subOf, codeNote } from "../lib/companyLabel";
 import { PageHeader } from "../components/PageHeader";
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { Plain } from "../components/Plain";
 import { HScroll } from "../components/HScroll";
 import { Icon } from "../lib/icons";
@@ -34,6 +34,8 @@ import "../styles/qbuilder.css";
 import { CoLogo } from "../components/CoLogo";
 import { Info } from "../components/Info";
 import { afterDot, capFirst } from "../lib/dots";
+import { COMPARE_FAQ, ComparedLines, CompareFigures, FyTag, NewTag } from "./p2/CompareFigures";
+import { setFaqGroup } from "../lib/p2FaqGroups";
 
 const PAGE = 50;
 const DRAFT = "finlit-qb-draft";
@@ -165,7 +167,7 @@ function RatioDrawer({ ratios, open, onClose, seed, onAdd, onInsert, ask }: { ra
         <ul className="qb-all">
           {list.map((r) => (
             <li key={r.key} className={r.locked ? "is-locked" : ""}>
-              <div className="qb-allh"><b>{r.label}</b><span className="qb-unit">{r.unitLabel}</span>{/* task #542 item 16: a ratio's plan tag only when it is locked */}{r.tier !== "basic" && r.locked && <span className={"tier " + r.tier}><Icon name="lock" />{TIER[r.tier].n}</span>}</div>
+              <div className="qb-allh"><b>{r.label}</b><span className="qb-unit">{r.unitLabel}</span>{r.new && <NewTag />}{/* task #542 item 16: a ratio's plan tag only when it is locked */}{r.tier !== "basic" && r.locked && <span className={"tier " + r.tier}><Icon name="lock" />{TIER[r.tier].n}</span>}</div>
               {r.definition && <p>{r.definition}</p>}
               <small className="qb-names">You can also write: {r.names.slice(1, 6).join(", ") || r.label}</small>
               <div className="qb-allx"><code>{r.example}</code>
@@ -189,7 +191,7 @@ const ResultsTable = memo(function ResultsTable({ res, byKey, running, onSort, o
         {colsToShow.map((k) => { const m = byKey.get(k); return <th key={k}><button onClick={() => onSort(k)} title={m?.definition} aria-label={`Sort by ${m?.label ?? k}`}>{m?.label ?? k} {sortMark(k)}</button></th>; })}</tr></thead>
       <tbody>{res.rows.map((r) => (
         <tr key={r.symbol} tabIndex={0} onClick={() => onOpen(r.symbol)} onKeyDown={(e) => e.key === "Enter" && onOpen(r.symbol)}>
-          <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).map(afterDot).join(" · ")}</small></span></span></td>
+          <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).map(afterDot).join(" · ")}</small><FyTag fy={r.fy} /></span></span></td>
           {colsToShow.map((k) => { const m = byKey.get(k); return <td key={k}>{m ? fmtMetric(m, r.v[k]) : "—"}</td>; })}
         </tr>))}
         {!res.rows.length && <tr><td colSpan={colsToShow.length + 1} className="empty">No company matches every part of this query. Loosen one of the numbers, or switch an AND to an OR.</td></tr>}
@@ -208,6 +210,15 @@ export function QueryBuilder() {
   const ratios = useMemo(() => rat.data?.ratios ?? [], [rat.data]);   // one list for the page's memos (task #522)
   const byKey = useMemo(() => new Map(ratios.map((r) => [r.key, r])), [ratios]);
   const names = useMemo(() => nameSet(ratios), [ratios]);
+  // Phase 2 pack 04: the p2_compare switch (the server sends p2Compare and the 11 new fields only while it is shown to this reader)
+  const cmpOn = !!rat.data?.p2Compare;
+  const today = useMemo(() => ratios.filter((r) => !r.new), [ratios]);   // Add condition and Columns keep today's lists
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!cmpOn) return;
+    setFaqGroup(pathname, COMPARE_FAQ);
+    return () => setFaqGroup(pathname, null);
+  }, [cmpOn, pathname]);
   const basketId = params.get("basket");
   const loaded = useBasket(basketId);
   const baskets = useBaskets(!!user && !DEMO);
@@ -465,7 +476,10 @@ export function QueryBuilder() {
             </div>
           </div>
 
-          {helper && rat.data && <div id="qb-helper"><ConditionHelper ratios={ratios} hasText={!!text.trim()} onAdd={addLine} onClose={() => setHelper(false)} /></div>}
+          {helper && rat.data && <div id="qb-helper"><ConditionHelper ratios={today} hasText={!!text.trim()} onAdd={addLine} onClose={() => setHelper(false)} /></div>}
+
+          {cmpOn && <CompareFigures ratios={ratios} onAdd={(line) => { const next = addCondition(text, line, "AND").text; edit(next); run(0, sort, { query: next }); }}
+            onExample={(q) => { loadExample(q); run(0, sort, { query: q }); }} />}
 
           <div className="qb-box">
             <div className="qb-mirror" ref={mirrorRef} aria-hidden="true">{underline.map((s, i) => s.problem ? <mark key={i} className={"qb-m " + s.problem.severity + (hot === s.problem.code + s.problem.start ? " hot" : "")}>{s.text}</mark> : <Fragment key={i}>{s.text}</Fragment>)}{"\u200b"}</div>
@@ -484,7 +498,8 @@ export function QueryBuilder() {
           </ul>}
           {!opts.length && <div className="qb-syntax" id="qb-syntax">
             <ul>
-              <li><b>Each line is one condition</b>: a ratio, a comparison and a value, like <code className="qb-inl">ROE &gt; 15</code>.</li>
+              {cmpOn ? <li><b>Each line is one condition</b>: a figure, a comparison and a value or another figure, like <code className="qb-inl">ROE &gt; 15</code> or <code className="qb-inl">ROCE &gt; ROE</code>.</li>
+                : <li><b>Each line is one condition</b>: a ratio, a comparison and a value, like <code className="qb-inl">ROE &gt; 15</code>.</li>}
               <li><b>AND</b> requires all conditions to match.</li>
               <li><b>OR</b> allows alternative conditions.</li>
               <li><b>Use brackets</b> to group conditions, like <code className="qb-inl">(P/E &lt; 12 OR ROCE &gt; 25%)</code>.</li>
@@ -526,7 +541,7 @@ export function QueryBuilder() {
               {runWhy && <span className="qb-why" aria-live="polite">{runWhy}</span>}
               <div className="scr-cm" ref={colBox}><button ref={colBtn} className="btn" aria-expanded={colMenu} aria-controls="qb-colmenu" aria-haspopup="dialog" onClick={() => setColMenu(!colMenu)}><Icon name="grid" />Columns{cols.length ? ` · +${cols.length}` : ""}</button>
                 {colMenu && <div ref={colPop} id="qb-colmenu" className={"qb-colmenu card" + (colPlace.up ? " qb-cm-up" : "")} style={colPlace.max ? { maxHeight: colPlace.max } : undefined} role="dialog" aria-label="Add result columns"><p className="qb-sub">The table always shows market cap, price and the ratios in your query. Add more:</p>
-                  <RatioPicker ratios={ratios.filter((r) => !r.locked && !cols.includes(r.key))} onPick={(r) => { if (cols.length < 12) setCols([...cols, r.key]); else toast("You can add up to 12 extra columns."); }} placeholder="Search a column to add" label="Search columns" />
+                  <RatioPicker ratios={today.filter((r) => !r.locked && !cols.includes(r.key))} onPick={(r) => { if (cols.length < 12) setCols([...cols, r.key]); else toast("You can add up to 12 extra columns."); }} placeholder="Search a column to add" label="Search columns" />
                   <div className="qb-chips">{cols.map((k) => <button key={k} className="fchip" onClick={() => setCols(cols.filter((c) => c !== k))} aria-label={`Remove the ${byKey.get(k)?.label ?? k} column`}>{byKey.get(k)?.label ?? k}<span aria-hidden="true"> ✕</span></button>)}</div>
                   <button className="alx-link" onClick={() => { setColMenu(false); colBtn.current?.focus(); }}>Done</button></div>}</div>
               <button className={"qb-run" + (running ? " is-busy" : "") + (okFlash ? " is-ok" : "")} onClick={() => run(0)} disabled={running || !text.trim() || (!!val && !val.ok && !checking)} title={errors.length ? "Fix the problems first" : "Ctrl or Cmd + Enter"} aria-busy={running}>
@@ -540,7 +555,7 @@ export function QueryBuilder() {
           {bad && <div className="state"><h2>The query needs fixing first</h2>{bad.errors.map((e, i) => <p key={i}>{e.message}</p>)}</div>}
           {res && <>
             <div className="scr-top">
-              <div aria-live="polite"><b className="scr-count">{nf(total, 0)}</b> <span className="muted">of {nf(res.universe, 0)} listed stocks match · {res.took} ms</span></div>
+              <div aria-live="polite"><b className="scr-count">{nf(total, 0)}</b> <span className="muted">of {nf(res.universe, 0)} listed stocks match · {res.took} ms</span>{cmpOn && <ComparedLines query={ranText} />}</div>
               <div className="scr-tools"><button className="btn" onClick={exportCsv}><Icon name="table" />Download CSV</button></div>
             </div>
             {stale && <p className="qb-stale" role="status">You changed the query after this was run. <button className="lnk" onClick={() => run(0)}>Run it again</button></p>}

@@ -1,15 +1,41 @@
 // The Global Desk's reading pane (Global Desk Part 6, docs/WORLD.md D69-D72, task #591): one story, shown beside the desk's table on a computer,
 // as a full-screen sheet on a phone, and as the body of the story page (/world/story/:id). In the zero-budget design's order: FinLit's one-line
-// summary on top (labelled "AI-assisted · Not reviewed" when FinLit's AI writing help wrote it, otherwise the line of facts FinLit holds), the lead
+// summary on top (labelled "AI-assisted · not reviewed" when FinLit's AI writing help wrote it, otherwise the line of facts FinLit holds), the lead
 // headline with its source, time and "Read at publisher", the names, driver and sectors, an official release's details, then every outlet's report
 // (its own headline as a link, its name and time; never an article's text, never a publisher's picture) and the story's timeline.
 // No NewsArticle markup: a story is grouped by FinLit from many outlets, so it carries no author's article data.
 // Part 10 (impact cards, task #592): the pages pass "How this reaches India" (components/world/ImpactCard.tsx) into the one marked place below through the `impact` prop. Styles: styles/world-desk.css (wdk-).
+// Task #646 (D109): "Reaches in India": the Indian sectors (each to its Sector Pulse page, or the desk filtered on it) and listed shares (each to its
+// company page) the story reaches, with how, and the market gate's reason for keeping it; the same links, shorter, sit under each row's headline.
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { afterDot } from "../../lib/dots";
 import { safeUrl } from "../../lib/safe";
-import { AI_NOTE, DISCLAIMER, DOTS, MEDIA_NOTE, ago, importanceText, partsText, useDeskStory, type DeskReport, type DeskStory } from "../../lib/worldDesk";
+import {
+  AI_NOTE, DISCLAIMER, DOTS, MEDIA_NOTE, ago, importanceText, partsText, reachWhy, reasonText, sectorHref, shareHref, useDeskStory, type DeskReport, type DeskStory,
+  type Market,
+} from "../../lib/worldDesk";
+import { withFixed } from "../../lib/pageDisclaimer";
+
+/** The sectors and shares a story reaches, as links: `max` of each in a feed row (with "+N more"), all of them in the pane. */
+export function Reaches({ m, max, why = false }: { m?: Market; max?: number; why?: boolean }) {
+  if (!m || !m.kept || (!m.sectors.length && !m.shares.length)) return null;
+  const secs = max ? m.sectors.slice(0, max) : m.sectors;
+  const shares = max ? m.shares.slice(0, max) : m.shares;
+  const more = (m.sectors.length - secs.length) + (m.shares.length - shares.length);
+  const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
+  return (
+    <ul className={`wdk-reach${why ? " wdk-reach-full" : ""}`} aria-label="Indian sectors and shares this story reaches">
+      {secs.map((x) => (
+        <li key={x.code} className="wdk-reach-sec"><Link to={sectorHref(x)} onClick={stop} title={reachWhy(x)}>{x.name}</Link>
+          {why && <span className="wdk-reach-why">{reachWhy(x)}</span>}</li>))}
+      {shares.map((x) => (
+        <li key={x.symbol} className="wdk-reach-shr"><Link to={shareHref(x)} onClick={stop} title={x.name}>{x.symbol}</Link>
+          {why && <span className="wdk-reach-why">{x.via === "named" ? `${x.name}${x.sector ? `, ${x.sector}` : ""}` : `${x.via}${x.sector ? `, ${x.sector}` : ""}`}</span>}</li>))}
+      {more > 0 && <li className="wdk-reach-more">+{more} more</li>}
+    </ul>
+  );
+}
 
 export function ImportanceMark({ s }: { s: Pick<DeskStory, "importance"> }) {
   const i = s.importance;
@@ -95,6 +121,17 @@ export function ReadingPane({ id, preview, onClose, impact, page = false, headin
       )}
       {s.hiddenText && <p className="wdk-held">{s.hiddenText}.</p>}
 
+      {s.market && s.market.kept && (s.market.sectors.length > 0 || s.market.shares.length > 0) && (
+        <section className="wdk-reaches" aria-labelledby={`${headingId}-reach`}>
+          <h3 id={`${headingId}-reach`}>Reaches in India</h3>
+          <Reaches m={s.market} why />
+          <p className="wdk-reach-reason"><span className="wdk-label">Why it is on the desk</span> {reasonText(s.market)}.</p>
+        </section>
+      )}
+      {s.market && !s.market.kept && (
+        <p className="wdk-reach-reason wdk-reach-out" role="note"><span className="wdk-label">Not on the desk's feed</span> {reasonText(s.market)}.</p>
+      )}
+
       {official.length > 0 && (
         <section className="wdk-off" aria-labelledby={`${headingId}-off`}>
           <h3 id={`${headingId}-off`}>Official release</h3>
@@ -133,7 +170,7 @@ export function ReadingPane({ id, preview, onClose, impact, page = false, headin
       <footer className="wdk-read-foot">
         <p>{MEDIA_NOTE}</p>
         {s.summary && <p>{AI_NOTE}</p>}
-        <p className="wdk-disc">{DISCLAIMER}</p>
+        <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
       </footer>
     </article>
   );

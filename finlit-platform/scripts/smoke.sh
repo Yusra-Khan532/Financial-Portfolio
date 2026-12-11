@@ -2,7 +2,7 @@
 # Post-deploy smoke test: scripts/smoke.sh <base-url>   e.g. scripts/smoke.sh https://www.finlitventures.com
 # Prints PASS/FAIL per check; exits 1 if any failed. Read-only GETs against the AWS deployment.
 # Env: MAX_UPDATING_PCT (default 50) share of "report being updated" allowed on the latest declared day that is at least 1 day old;
-#      SMALLCAP (default SBFC) a small company that must show a price and a score; MIN_TOTAL (5000) companies in the screener catalog.
+#      SMALLCAP (default SBFC) a small company that must show a price; MIN_TOTAL (5000) companies in the screener catalog.
 set -uo pipefail
 BASE="${1:-}"; BASE="${BASE%/}"
 [ -n "$BASE" ] || { echo "usage: $0 <base-url>" >&2; exit 2; }
@@ -39,21 +39,30 @@ if [ "$CODE" = 200 ] && out="$(js "t,w=d.get('total',0),d.get('withReport',0)
 print(t,w)
 sys.exit(0 if t>$MIN_TOTAL and 0<=w<=t else 1)")"; then pass "screener catalog total/withReport = $out"; else fail "screener catalog (HTTP $CODE, ${out:-unreadable}; need total > $MIN_TOTAL)"; fi
 
-stock() {  # stock <SYMBOL>: a price and a score (a company still loading answers 202: retry)
+stock() {  # stock <SYMBOL>: a price, and none of the retired FinLit IQ (a company still loading answers 202: retry)
   local s="$1" n out=""
   for n in 1 2 3 4 5 6; do
     get "/api/stocks/$s"
     [ "$CODE" = 200 ] && break
     sleep 5
   done
-  # A visitor who is not signed in sees the score only for the free sample companies; for every other company the API answers with the
-  # band 'locked' and no number (plan gating, not a fault). So: a price is required; the score must be a number OR be locked with all pillars present.
-  if [ "$CODE" = 200 ] && out="$(js "q=(d.get('quote') or {}).get('price'); sc=d.get('score') or {}; o=sc.get('overall'); locked=(sc.get('band') or {}).get('key')=='locked' and len(sc.get('pillars') or [])>=4
-print('price',q,'score',o if o is not None else ('locked (sign in to see)' if locked else None))
-sys.exit(0 if (q or 0)>0 and (o is not None or locked) else 1)")"; then pass "$s summary: $out"; else fail "$s summary lacks a price or a score (HTTP $CODE ${out:-})"; fi
+  # Task #283 PR C (21 Nov 2026) retired the FinLit IQ: the summary no longer carries `score`, `thesis` or `iqInputs` on any plan, and FinLit Prism
+  # (checked below) is the only company score. So: a price is required, the profile must name the company, and the retired fields must stay gone.
+  if [ "$CODE" = 200 ] && out="$(js "q=(d.get('quote') or {}).get('price'); name=(d.get('profile') or {}).get('name') or (d.get('meta') or {}).get('symbol')
+gone=[k for k in ('score','thesis','iqInputs') if k in d]
+print('price',q,'name',name,'retired IQ fields',gone or 'none')
+sys.exit(0 if (q or 0)>0 and name and not gone else 1)")"; then pass "$s summary: $out"; else fail "$s summary lacks a price or a name, or sends the retired IQ (HTTP $CODE ${out:-})"; fi
 }
 stock RELIANCE
 stock "$SMALLCAP"
+
+# FinLit Prism, the company score: the service is up, and a visitor's request for scores is refused as a plan matter (never an error or a leak)
+get "/api/prism/status"
+if [ "$CODE" = 200 ] && out="$(js "print('available',d.get('available'),'model',d.get('modelVersion'))
+sys.exit(0 if d.get('available') is True else 1)")"; then pass "prism status: $out"; else fail "prism status (HTTP $CODE ${out:-unreadable}; need available true)"; fi
+get "/api/prism/scores?symbols=RELIANCE"
+if [ "$CODE" = 403 ] && out="$(js "print('status',d.get('status'),'plan',d.get('plan'))
+sys.exit(0 if d.get('status')=='plan_required' and 'scores' not in d else 1)")"; then pass "prism scores for a visitor: $out"; else fail "prism scores for a visitor (HTTP $CODE ${out:-unreadable}; need 403 plan_required and no scores)"; fi
 
 get /api/results/quarter
 if [ "$CODE" = 200 ]; then
