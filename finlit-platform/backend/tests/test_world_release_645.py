@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import worker
@@ -64,7 +64,7 @@ async def test_status_and_jobs_status_show_each_switch(app, anon):  # noqa: F811
         wf = {f["name"]: f for f in js["worldFlags"]}
         assert list(wf) == [flags.DESK, *flags.NAMES]
         assert all(not wf[n]["enabled"] and wf[n]["known"] and wf[n]["releases"] for n in flags.NAMES)
-        assert "updatedBy" not in orjson.dumps(js["worldFlags"]).decode() and "@" not in orjson.dumps(js["worldFlags"]).decode()
+        assert "updatedBy" not in jsonx.dumps(js["worldFlags"]).decode() and "@" not in jsonx.dumps(js["worldFlags"]).decode()
 
         await _set(pool, flags.COMPANY_STATS, True)
         assert (await anon.get("/api/world/status")).json()["flags"]["companyStats"] is True
@@ -113,7 +113,7 @@ async def test_public_metrics_are_absent_while_off_and_present_once_on(app, anon
         g = r.json()["gold"]
         assert r.json()["publicMetrics"] == {"shown": False, "adminOnly": False}
         assert not [k for k in V2 if k in g["measured"] or k in g["floors"]]
-        assert "accuracy" not in orjson.dumps(g).decode() and '"cited"' not in orjson.dumps(g).decode()   # nowhere in the gold part
+        assert "accuracy" not in jsonx.dumps(g).decode() and '"cited"' not in jsonx.dumps(g).decode()   # nowhere in the gold part
         assert {k for k in g["floors"]} == set(gold.FIELDS) and all(k in g["measured"] for k in gold.FIELDS)   # Part 12's three stay public
         member = await signed_in(app, "rel645-m3@example.com", plan="platinum")
         assert not [k for k in V2 if k in (await member.get("/api/world/methodology")).json()["gold"]["measured"]]
@@ -297,5 +297,5 @@ async def test_the_world_gold_job_runs_the_housekeeping_and_records_it(store):  
         assert await conn.fetchval("SELECT count(*) FROM world_classify_runs WHERE engine = $1", tag) == 0
         assert await conn.fetchval("SELECT count(*) FROM world_classify_runs WHERE engine = $1", tag + "b") == 1
         raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = 'run:refresh-world-gold'")
-    run = orjson.loads(raw) if isinstance(raw, (str, bytes)) else raw
+    run = jsonx.loads(raw) if isinstance(raw, (str, bytes)) else raw
     assert run["housekeeping"]["status"] == "ok" and run["housekeeping"]["deleted"]["world_classify_runs"] >= 1

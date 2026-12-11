@@ -4,7 +4,7 @@ next visitor waited for the build. Now an answer up to a day old is sent at once
 import asyncio
 import time
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import superinvestors as si
@@ -19,10 +19,10 @@ class Redis:
         self.value, self.sets = value, []
 
     async def get(self, key):
-        return orjson.dumps(self.value) if self.value is not None else None
+        return jsonx.dumps(self.value) if self.value is not None else None
 
     async def set(self, key, raw, ex=None):
-        self.value = orjson.loads(raw)
+        self.value = jsonx.loads(raw)
         self.sets.append((key, ex))
 
 

@@ -64,7 +64,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -177,7 +177,7 @@ async def sources(request: Request) -> Response:
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await build(store))
+        body = jsonx.dumps(await build(store))
         try:
             await store.redis.set(CACHE_KEY, body, ex=CACHE_SECONDS)
         except Exception:
@@ -200,7 +200,7 @@ async def status(request: Request) -> Response:
         body["flags"] = await flags.for_caller(request)
     except Exception:   # nosec B110 - an unreadable switch counts as off; the desk's own answer still goes out
         body["flags"] = {"companyStats": False, "alerts": False, "publicMetrics": False, "adminOnly": []}
-    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
 
 
 # ---------------------------------------------------------------- Part 3: the official wire (public once the desk is open)
@@ -246,7 +246,7 @@ async def wire_route(request: Request, region: str = "", kind: str = "official",
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await wire_view.latest(store, region=region, kind=kind, source=source, limit=limit))
+        body = jsonx.dumps(await wire_view.latest(store, region=region, kind=kind, source=source, limit=limit))
         try:
             await store.redis.set(key, body, ex=wire_view.CACHE_S)
         except Exception:
@@ -288,10 +288,10 @@ async def desk_base(request: Request, now: Optional[datetime] = None) -> Dict[st
     except Exception:
         cached = None
     if cached:
-        return orjson.loads(cached)
+        return jsonx.loads(cached)
     base = await stories_view.build_base(store, now)
     try:
-        await store.redis.set(key, orjson.dumps(base), ex=desk.BASE_S)
+        await store.redis.set(key, jsonx.dumps(base), ex=desk.BASE_S)
     except Exception:   # nosec B110 - the copy is a convenience; the next request builds it again
         pass
     return base
@@ -317,7 +317,7 @@ async def stories_route(request: Request, region: str = "", hours: int = 48, min
     base = await desk_base(request, now)
     body = await stories_view.latest(request.app.state.store, filters=f, limit=max(1, min(stories_view.MAX_LIMIT, limit)), now=now,
                                      offset=max(0, min(2000, offset)), base=base)
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
 
 
 @router.get("/counts")
@@ -329,7 +329,7 @@ async def counts_route(request: Request, hours: int = 48, tab: str = "", market:
     f = _filters(tab, "", hours, 1, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q, tagged, reach)
     now = clock()
     body = await stories_view.counts(request.app.state.store, f, now=now, base=await desk_base(request, now))
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
 
 
 @router.get("/stories/{story_id}")
@@ -350,12 +350,12 @@ async def story_route(story_id: int, request: Request) -> Response:
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await stories_view.latest(store, story_id=story_id, limit=1, members=30, now=clock()))
+        body = jsonx.dumps(await stories_view.latest(store, story_id=story_id, limit=1, members=30, now=clock()))
         try:
             await store.redis.set(key, body, ex=stories_view.CACHE_S)
         except Exception:   # nosec B110 - the copy is a convenience
             pass
-    if not orjson.loads(body).get("stories"):
+    if not jsonx.loads(body).get("stories"):
         raise fail(404, "not_found", "No such story.")
     return Response(content=body, media_type="application/json", headers=desk_headers(who))
 
@@ -384,7 +384,7 @@ async def widget_route(request: Request) -> Response:
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await widget_config(request))
+        body = jsonx.dumps(await widget_config(request))
         try:
             await store.redis.set(widgets.CACHE_KEY, body, ex=widgets.CACHE_SECONDS)
         except Exception:
@@ -427,9 +427,9 @@ async def admin_view(store) -> Dict[str, Any]:
     for name, g in groups.items():
         st = state.get(name) or {}
         items = st.get("items") or []
-        items = orjson.loads(items) if isinstance(items, (str, bytes)) else items
+        items = jsonx.loads(items) if isinstance(items, (str, bytes)) else items
         tried = st.get("tried") or []
-        tried = orjson.loads(tried) if isinstance(tried, (str, bytes)) else tried
+        tried = jsonx.loads(tried) if isinstance(tried, (str, bytes)) else tried
         built = any(s["adapter"] for s in g["sources"])
         active = any(s["status"] == "active" for s in g["sources"])
         by_job = any(s["adapter"] and s["status"] == "active" for s in g["sources"])     # served by a job: world-sources, or world-wire for a wire group (Part 3)
@@ -444,7 +444,7 @@ async def admin_view(store) -> Dict[str, Any]:
 
 @router.get("/admin/sources")
 async def admin_sources(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
-    return Response(content=orjson.dumps(await admin_view(request.app.state.store)), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(await admin_view(request.app.state.store)), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 @router.get("/admin/gate")
@@ -461,7 +461,7 @@ async def admin_gate(request: Request, hours: int = 48, ctx: Ctx = Depends(admin
                         "rows": sorted(({"source": k, "n": sum(v.values()), "reasons": [{"code": c, "label": narrow.REASONS.get(c, c), "n": n}
                                                                                          for c, n in sorted(v.items())]}
                                         for k, v in at_source.items()), key=lambda r: (-r["n"], r["source"]))}
-    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 class SourceSwitch(BaseModel):
@@ -482,7 +482,7 @@ async def admin_switch(sid: str, body: SourceSwitch, request: Request, ctx: Ctx 
         await store.redis.delete(CACHE_KEY, widgets.CACHE_KEY)      # the Sources page and (Part 25) the widget layer show the switch at once
     except Exception:
         pass
-    return Response(content=orjson.dumps({"id": sid, "enabled": row["enabled"], "group": row["grp"]}), media_type="application/json")
+    return Response(content=jsonx.dumps({"id": sid, "enabled": row["enabled"], "group": row["grp"]}), media_type="application/json")
 
 
 @router.post("/admin/groups/{grp}/check")
@@ -500,4 +500,4 @@ async def admin_check(grp: str, request: Request, ctx: Ctx = Depends(admin_ctx))
         else:
             result = await resolver.resolve_group(store, http, grp, force=True)
     await audit(store.pool, ctx.user_id, "world_group_check", grp, ip_of(request), serving=result["serving"], answered=result["answered"])
-    return Response(content=orjson.dumps(result), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(result), media_type="application/json", headers={"Cache-Control": "no-store"})

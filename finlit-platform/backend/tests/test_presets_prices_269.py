@@ -3,7 +3,7 @@ and 9,141.00 +4.61% on its company page at 10:25. A screen's list is built from 
 close all day. A screen now shows the latest price and day change, the same as the company page, the search box and the dashboard."""
 import json
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.presets import api as papi
@@ -31,7 +31,7 @@ async def test_latest_prices_reads_the_saved_search_quotes():
     class R:
         async def hget(self, key, field):
             assert (key, field) == ("search-quotes:silver", "body")
-            return orjson.dumps(doc)
+            return jsonx.dumps(doc)
 
     class A:
         class state:

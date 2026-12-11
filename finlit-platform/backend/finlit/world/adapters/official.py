@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
-import orjson
+from ... import jsonx
 from defusedxml import ElementTree as ET
 
 from . import robots
@@ -81,8 +81,8 @@ class FedRegisterAdapter(Adapter):
 
     def normalise(self, raw: Any, src: Dict[str, Any]) -> List[Item]:
         try:
-            data = orjson.loads(raw)
-        except orjson.JSONDecodeError:
+            data = jsonx.loads(raw)
+        except jsonx.JSONDecodeError:
             raise BadAnswer("answered, but not with the Federal Register's JSON") from None
         rows = data.get("results") if isinstance(data, dict) else None
         if not isinstance(rows, list):

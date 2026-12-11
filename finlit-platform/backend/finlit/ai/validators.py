@@ -19,8 +19,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
-import orjson
-
+from .. import jsonx
 from ..world import wording
 from ..world.matcher import only_candidates
 
@@ -54,15 +53,15 @@ def parse(text: str) -> Any:
     if m:
         t = m.group(1)
     try:
-        return orjson.loads(t)
-    except orjson.JSONDecodeError:
+        return jsonx.loads(t)
+    except jsonx.JSONDecodeError:
         pass
     for a, b in (("{", "}"), ("[", "]")):
         i, j = t.find(a), t.rfind(b)
         if 0 <= i < j:
             try:
-                return orjson.loads(t[i:j + 1])
-            except orjson.JSONDecodeError:
+                return jsonx.loads(t[i:j + 1])
+            except jsonx.JSONDecodeError:
                 continue
     raise ValueError("the answer is not JSON")
 

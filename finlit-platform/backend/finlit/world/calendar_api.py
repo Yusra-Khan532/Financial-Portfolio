@@ -27,7 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -75,7 +75,7 @@ def names() -> Dict[str, str]:
 
 
 def _reply(body: Any, cache: bool = True) -> Response:
-    return Response(content=orjson.dumps(body, default=str), media_type="application/json",
+    return Response(content=jsonx.dumps(body, default=str), media_type="application/json",
                     headers=HEADERS if cache else {"Cache-Control": "no-store"})
 
 
@@ -258,7 +258,7 @@ async def calendar(request: Request) -> Response:
         raw = None
     if raw:
         return Response(content=raw, media_type="application/json", headers=HEADERS)
-    out = orjson.dumps(await build(store, a, b, now), default=str)
+    out = jsonx.dumps(await build(store, a, b, now), default=str)
     try:
         await store.redis.set(key, out, ex=CACHE_SECONDS)
     except Exception:   # nosec B110 - the cache is a convenience

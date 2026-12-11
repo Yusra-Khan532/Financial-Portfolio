@@ -40,8 +40,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-import orjson
-
+from .. import jsonx
 from .coverage import DRIVER_RULES, FIPS_ISO
 from .entities import norm, phrase_in
 from .media import LANG_NAMES
@@ -336,7 +335,7 @@ class Filters:
     reach: Tuple[str, ...] = ()         # Part 17 (D95): NSE sector codes those drivers reach through Part 9's active rules
 
     def key(self) -> str:
-        return orjson.dumps(self.__dict__, option=orjson.OPT_SORT_KEYS).decode()
+        return jsonx.dumps(self.__dict__, option=jsonx.OPT_SORT_KEYS).decode()
 
     @property
     def personal(self) -> bool:
@@ -548,7 +547,7 @@ def timeline(reports: Sequence[Dict[str, Any]], limit: int = 12) -> Dict[str, An
 def official_detail(extra: Any) -> List[str]:
     """What FinLit holds about an official item beyond its headline: the agency of a Federal Register document, an SEC filing's form and items.
     FinLit keeps the headline, address and time of each release, never its text (Part 3)."""
-    x = orjson.loads(extra) if isinstance(extra, (str, bytes)) else (extra or {})
+    x = jsonx.loads(extra) if isinstance(extra, (str, bytes)) else (extra or {})
     out: List[str] = []
     if x.get("agency"):
         out.append(f"Agency: {x['agency']}")

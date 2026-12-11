@@ -16,7 +16,7 @@ import time
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel
 
@@ -65,7 +65,7 @@ def _hidden(request: Request, started: float) -> Response:
 
 
 def _reply(request: Request, payload: Dict[str, Any], started: float, cache: str = CACHE) -> Response:
-    body = orjson.dumps(payload)
+    body = jsonx.dumps(payload)
     etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
     headers = {"ETag": etag, "Cache-Control": cache, "Vary": "Cookie", "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}
     if etag_matches(request.headers.get("if-none-match"), etag):
@@ -74,7 +74,7 @@ def _reply(request: Request, payload: Dict[str, Any], started: float, cache: str
 
 
 def _bad(status: str, code: int = 400) -> Response:
-    return Response(content=orjson.dumps({"status": status}), media_type="application/json", status_code=code, headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps({"status": status}), media_type="application/json", status_code=code, headers={"Cache-Control": "no-store"})
 
 
 def shape_reliability(row: Optional[dict]) -> Dict[str, Any]:
@@ -304,7 +304,7 @@ async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT name, enabled, updated_at, updated_by FROM feature_flags ORDER BY name")
     body = {"features": [{"name": r["name"], "enabled": r["enabled"], "updatedAt": r["updated_at"].isoformat(), "updatedBy": r["updated_by"]} for r in rows]}
-    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": PRIVATE})
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": PRIVATE})
 
 
 @router.put("/api/admin/features/{name}")
@@ -324,4 +324,4 @@ async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depe
     world_api._flag["at"] = 0.0
     world_flags.reset()
     p1_reset()
-    return Response(content=orjson.dumps({"name": name, "enabled": body.enabled}), media_type="application/json", headers={"Cache-Control": PRIVATE})
+    return Response(content=jsonx.dumps({"name": name, "enabled": body.enabled}), media_type="application/json", headers={"Cache-Control": PRIVATE})

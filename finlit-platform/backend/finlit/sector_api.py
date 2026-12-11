@@ -24,7 +24,7 @@ import logging
 import time
 from typing import Any, Dict, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request, Response
 
 from . import sector_data as sd
@@ -57,7 +57,7 @@ NO_STORE = "no-store"
 
 
 def _reply(request: Request, payload: Any, started: float, status: int = 200, cache: str = PRIVATE_CACHE) -> Response:
-    body = orjson.dumps(payload)
+    body = jsonx.dumps(payload)
     headers = {"Cache-Control": cache, "Vary": "Cookie", "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}
     if status == 200:
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security

@@ -28,8 +28,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
-
+from .. import jsonx
 from . import wording as W   # Part 16: the desk's one wording module
 
 log = logging.getLogger("finlit.world.brief")
@@ -730,7 +729,7 @@ async def prose(store, heads: Sequence[Mapping[str, Any]], edition: str, router:
         router = Router(store, deadline_s=deadline_s)
     try:
         facts = {"lines": " | ".join(lines)}
-        prompt = Prompt(system=SYSTEM.format(name=EDITION_NAME[edition].lower()), user=orjson.dumps({"lines": lines}).decode(), max_tokens=300,
+        prompt = Prompt(system=SYSTEM.format(name=EDITION_NAME[edition].lower()), user=jsonx.dumps({"lines": lines}).decode(), max_tokens=300,
                         temperature=0.2)
         res = await router.call("brief", prompt, Spec(schema=SCHEMA, facts=facts, wording_profile="brief"), facts=facts)
     except Exception as e:   # the router never raises for a provider; this is the database or Redis
@@ -790,9 +789,9 @@ async def build(store, day: date, edition: str, now: datetime, router: Any = Non
             "ON CONFLICT (day, edition) DO UPDATE SET day_kind = EXCLUDED.day_kind, built_at = EXCLUDED.built_at, template_version = EXCLUDED.template_version, "
             "headlines = EXCLUDED.headlines, body = EXCLUDED.body, ai = EXCLUDED.ai, ai_note = EXCLUDED.ai_note, problems = EXCLUDED.problems, "
             "sources = EXCLUDED.sources, run = EXCLUDED.run",
-            day, edition, body["day"]["kind"], now, TEMPLATE, orjson.dumps(heads).decode(), orjson.dumps(body).decode(),
-            orjson.dumps(ai_text).decode() if ai_text else None, ai_note, orjson.dumps(found).decode(), orjson.dumps(srcs).decode(),
-            orjson.dumps(run).decode())
+            day, edition, body["day"]["kind"], now, TEMPLATE, jsonx.dumps(heads).decode(), jsonx.dumps(body).decode(),
+            jsonx.dumps(ai_text).decode() if ai_text else None, ai_note, jsonx.dumps(found).decode(), jsonx.dumps(srcs).decode(),
+            jsonx.dumps(run).decode())
     await forget(store)
     blanks = sum(1 for _ in _blank_figures(body))
     return {"day": day.isoformat(), "edition": edition, "dayKind": body["day"]["kind"], "headlines": len(heads), "blanks": blanks,

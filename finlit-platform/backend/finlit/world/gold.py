@@ -25,8 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
-import orjson
-
+from .. import jsonx
 from . import entity_data as ED
 
 log = logging.getLogger("finlit.world.gold")
@@ -239,7 +238,7 @@ async def latest(conn: Any) -> Optional[Dict[str, Any]]:
 
 
 def run_json(r: Mapping[str, Any]) -> Dict[str, Any]:
-    j = lambda v: orjson.loads(v) if isinstance(v, (str, bytes)) else v   # noqa: E731
+    j = lambda v: jsonx.loads(v) if isinstance(v, (str, bytes)) else v   # noqa: E731
     return {"id": r["id"], "runAt": r["run_at"].isoformat(), "goldVersion": r["gold_version"], "rulesVersion": r["rules_version"],
             "taxonomyVersion": r["taxonomy_version"], "dictionary": r["dictionary"], "stories": r["stories"], "metrics": j(r["metrics"]),
             "floors": j(r["floors"]), "below": list(r["below"] or []), "misses": j(r["misses"]), "seconds": r["seconds"],
@@ -270,7 +269,7 @@ async def check(store: Any, now: Optional[datetime] = None, started_by: str = "j
             "INSERT INTO world_gold_runs (run_at, gold_version, rules_version, taxonomy_version, dictionary, stories, metrics, floors, below, misses, "
             "seconds, started_by) VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9, $10::jsonb, $11, $12) RETURNING id",
             now, res["goldVersion"], res["rulesVersion"], res["taxonomyVersion"], len(getattr(dictionary, "entities", {}) or {}), res["stories"],
-            orjson.dumps(res["metrics"]).decode(), orjson.dumps(FLOORS).decode(), res["below"], orjson.dumps(res["misses"][:60]).decode(), secs,
+            jsonx.dumps(res["metrics"]).decode(), jsonx.dumps(FLOORS).decode(), res["below"], jsonx.dumps(res["misses"][:60]).decode(), secs,
             started_by[:40])
         # the 400-day retention of these runs (the newest always kept) is world/retention.py's, in the nightly housekeeping (Part 16, D108)
     m = res["metrics"]
@@ -297,7 +296,7 @@ async def v2_metrics(store: Any, stories: Sequence[Story], dictionary: Any, tagg
         cited = clean = 0
         for r in rows:
             o = r["output"]
-            o = orjson.loads(o) if isinstance(o, (str, bytes)) else o
+            o = jsonx.loads(o) if isinstance(o, (str, bytes)) else o
             ids = {e["id"] for e in o.get("evidence") or ()} | {s["id"] for s in o.get("sectors") or ()} | {c["id"] for c in o.get("companies") or ()}
             ok = all(s["id"] in (s.get("cites") or ()) for s in o.get("sectors") or ()) and \
                 all(c["id"] in (c.get("cites") or ()) and c.get("rule") in (c.get("cites") or ()) for c in o.get("companies") or ())

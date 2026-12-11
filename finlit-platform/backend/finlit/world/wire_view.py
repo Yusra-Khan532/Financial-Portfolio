@@ -18,8 +18,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
-
+from .. import jsonx
 from . import wording   # Part 16: the Global Desk's one wording module (Part 0's advice words, labels, desk rules)
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -67,7 +66,7 @@ FROM pick p WHERE p.nth <= $4 ORDER BY p.published_at DESC, p.id DESC LIMIT $5
 
 def item_json(r: Dict[str, Any]) -> Dict[str, Any]:
     ents = r["ents"]
-    ents = orjson.loads(ents) if isinstance(ents, (str, bytes)) else (ents or [])
+    ents = jsonx.loads(ents) if isinstance(ents, (str, bytes)) else (ents or [])
     day = r["time_precision"] == "day"
     names = [e["name"] for e in ents]
     summary = None
@@ -112,7 +111,7 @@ async def gate_rows(conn, rows: List[Dict[str, Any]], now: datetime) -> List[Dic
     groups = pulse_groups()
     for r in rows:
         ents = r["ents"]
-        ents = orjson.loads(ents) if isinstance(ents, (str, bytes)) else (ents or [])
+        ents = jsonx.loads(ents) if isinstance(ents, (str, bytes)) else (ents or [])
         cty = (r.get("source_region") or "").upper()
         d = market_gate.decide([r["title"]], ents, tags.get(int(r["story_id"] or 0), []), strength, sources=[r["source_id"]],
                                official=r["kind"] == "official", india_outlet=cty == "IN", outlet_country=cty if len(cty) == 2 else "", names=names)

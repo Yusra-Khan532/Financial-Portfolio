@@ -18,8 +18,7 @@ import signal
 import time
 from typing import Any, Dict, Optional
 
-import orjson
-
+from . import jsonx
 log = logging.getLogger("finlit.results_run")
 
 BUDGET_SHARE = 0.8            # a run stops by itself at this share of the job's max_runtime; the rest is the margin for the last call and for recording
@@ -77,7 +76,7 @@ class Progress:
     async def _save(self) -> None:
         self.note["updatedAt"] = self.clock()
         try:
-            await self.redis.set(PROGRESS_KEY + self.cmd, orjson.dumps(self.note).decode(), ex=PROGRESS_TTL_S)
+            await self.redis.set(PROGRESS_KEY + self.cmd, jsonx.dumps(self.note).decode(), ex=PROGRESS_TTL_S)
         except Exception:   # nosec B110 - the note is for the status page
             pass
 
@@ -98,7 +97,7 @@ async def read_progress(redis: Any, cmd: str, now: Optional[float] = None) -> Op
         return None
     if not raw:
         return None
-    note = orjson.loads(raw)
+    note = jsonx.loads(raw)
     now = now if now is not None else time.time()
     if note.get("state") == "running" and now - float(note.get("updatedAt") or 0) > STALE_PROGRESS_S:
         note["state"] = "killed"
