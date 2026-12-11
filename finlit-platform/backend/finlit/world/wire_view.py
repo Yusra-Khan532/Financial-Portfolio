@@ -14,9 +14,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
-
-from .. import wording
+from .. import jsonx
+from . import wording   # Part 16: the Global Desk's one wording module (Part 0's advice words, labels, desk rules)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 BANDS: Dict[str, List[str]] = {"in": ["IN"], "us": ["US"], "eu": ["EU", "UK", "GB", "DE", "FR", "CH"],
@@ -62,12 +61,12 @@ FROM pick p WHERE p.nth <= $4 ORDER BY p.published_at DESC, p.id DESC LIMIT $5
 
 def item_json(r: Dict[str, Any]) -> Dict[str, Any]:
     ents = r["ents"]
-    ents = orjson.loads(ents) if isinstance(ents, (str, bytes)) else (ents or [])
+    ents = jsonx.loads(ents) if isinstance(ents, (str, bytes)) else (ents or [])
     day = r["time_precision"] == "day"
     names = [e["name"] for e in ents]
     summary = None
-    if r.get("summary") and not wording.problems(r["summary"]):
-        summary = {"text": r["summary"], "label": r.get("summary_label") or "AI-assisted · Not reviewed"}
+    if r.get("summary") and wording.ok(r["summary"], "desk"):
+        summary = {"text": r["summary"], "label": wording.fixed_label(r.get("summary_label")) or wording.LABEL_AI_NOT_REVIEWED}
     return {"id": r["id"], "title": r["title"], "url": r["url"], "kind": r["kind"], "kindLabel": KIND_LABEL.get(r["kind"], r["kind"]),
             "source": {"id": r["source_id"], "name": r["source_name"], "credit": r["attribution"], "region": r["source_region"]},
             "publishedAt": r["published_at"].astimezone(timezone.utc).isoformat(), "dateOnly": day,

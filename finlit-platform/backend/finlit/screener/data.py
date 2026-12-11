@@ -20,8 +20,7 @@ from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
 import asyncpg
-import orjson
-
+from .. import jsonx
 from .. import dhan
 from ..advanced.catalog import METRIC_LIST as AX_METRICS
 from ..advanced.derive import AGG_GROWTH, COMPONENTS
@@ -539,11 +538,11 @@ async def _catch_up(store, state: dict, probe: dict, now: float) -> bool:
 
 
 def _pack(state: dict) -> bytes:
-    return zlib.compress(orjson.dumps(state), 6)
+    return zlib.compress(jsonx.dumps(state), 6)
 
 
 def _unpack(blob: bytes) -> dict:
-    return orjson.loads(zlib.decompress(blob))
+    return jsonx.loads(zlib.decompress(blob))
 
 
 def _build(state: dict) -> Table:

@@ -4,7 +4,7 @@ Between two snapshots, the value traded (new volume × the average of the two pr
 fell; no move counts as neither. Per stock and per sector, in ₹ crore; the surge is the latest step's net per minute. The route is for Lab members."""
 from datetime import datetime
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.dhan import IST
@@ -67,10 +67,10 @@ async def test_the_route_is_for_lab_members_and_reads_the_days_snapshots(app):  
     assert body["ready"] is False and "two snapshots" in body["reason"]     # one snapshot: nothing to compare yet
     # a second snapshot with more volume and a higher price for one stock
     pts = await app.state.store.redis.lrange(flow.SERIES_KEY + "2026-11-25", 0, -1)
-    t, m = orjson.loads(pts[-1])
+    t, m = jsonx.loads(pts[-1])
     sym = next(iter(m))
     m[sym] = [m[sym][0], m[sym][1], (m[sym][2] or 100) * 1.01, (m[sym][3] or 0) + 1_000_000]
-    await app.state.store.redis.rpush(flow.SERIES_KEY + "2026-11-25", orjson.dumps(["11:06", m]))
+    await app.state.store.redis.rpush(flow.SERIES_KEY + "2026-11-25", jsonx.dumps(["11:06", m]))
     body = (await admin.get("/api/lab/flow/money")).json()
     assert body["ready"] is True and body["tradeDay"] == "2026-11-25" and body["in"] > 0 and body["stocks"][0]["symbol"] == sym
     assert body["sectors"] and body["surge"]["symbol"] == sym

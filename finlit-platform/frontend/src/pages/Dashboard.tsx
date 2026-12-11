@@ -28,6 +28,8 @@ import { MarketToday } from "../components/dashboard/MarketToday";
 import { Snapshot, Sectors } from "../components/dashboard/Snapshot";
 import { MarketRead } from "../components/dashboard/MarketRead";
 import { Flows } from "../components/dashboard/Flows";
+import { WorldBriefCard } from "../components/dashboard/WorldBriefCard";   // task #641: Global Desk Part 11
+import { useWorldStatus } from "../lib/world";
 import { PortfolioGlance } from "../components/dashboard/Portfolio";
 import { EtfsGlance, FundsGlance } from "../components/dashboard/FundsGlance";
 import { Stress } from "../components/dashboard/Stress";
@@ -88,6 +90,7 @@ export function Dashboard() {
   const { user, ready, seesAll } = useAuth();
   const { plan, has } = useUI();
   const p = usePrefs();
+  const deskOpen = !!useWorldStatus().data?.desk;   // task #641: the Global Desk is open to this reader (members once the owner switches it on; administrators always)
   const wl = useWatchlist();
   const mine = useMyCompanies();
   const pf = usePortfolio();
@@ -148,7 +151,8 @@ export function Dashboard() {
   const loadingRows = uni.isLoading;
   // An administrator seeing every plan's features gets every block (founder, 14 Nov 2026), except "Gold & silver today": its prices come through Dhan,
   // whose terms do not allow showing them on the site, so it stays off until a licensed source is connected.
-  const shown = p.dashboard.filter((w) => w.on || (all && w.id !== "commodities"));
+  // Task #641: the India pre-open brief is a Global Desk card: left out while the desk is closed to this reader (members until the owner opens it)
+  const shown = p.dashboard.filter((w) => (w.on || (all && w.id !== "commodities")) && (w.id !== "worldbrief" || deskOpen));
   const groups = stepGroups(shown);
   const body = (id: string) => {
     const w = meta[id];
@@ -164,6 +168,7 @@ export function Dashboard() {
       case "sectors": return <Sectors rows={rows} loading={loadingRows} />;
       case "marketread": return <MarketRead rows={rows} loading={loadingRows} />;
       case "flows": return <Flows />;
+      case "worldbrief": return <WorldBriefCard />;
       case "portfolio": return <PortfolioGlance held={[...heldPick]} rows={rows} loading={loadingRows} />;
       case "mfglance": return <FundsGlance pf={pick.param.mf} />;
       case "etfglance": return <EtfsGlance pf={pick.param.etf} />;

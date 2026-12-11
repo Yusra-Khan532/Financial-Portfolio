@@ -29,8 +29,7 @@ from html.parser import HTMLParser
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
-
+from .. import jsonx
 from .adapters.base import NoAnswer
 from .adapters.http import Http
 from .series import UA, UA_PLAIN   # noqa: F401  (FinLit's one product/version User-Agent; UA_PLAIN for NSE IX, whose firewall drops an address)
@@ -146,10 +145,10 @@ async def yahoo(http: Http, symbols: Iterable[str], now: datetime) -> Tuple[Dict
                 if e.status != 429:
                     raise
                 a = await http.get(YAHOO_SPARK_2, params=params, conditional=False)
-            got.update(parse_spark(orjson.loads(a.text), now))
+            got.update(parse_spark(jsonx.loads(a.text), now))
         except NoAnswer as e:
             whys.append(f"{len(part)} symbols: {e}")
-        except orjson.JSONDecodeError:
+        except jsonx.JSONDecodeError:
             whys.append(f"{len(part)} symbols: answered something that is not JSON")
     missing = [s for s in syms if s not in got]
     if missing and not whys:
@@ -386,16 +385,16 @@ async def gift(http: Http, now: datetime) -> Tuple[Optional[Quote], Optional[str
     """GIFT Nifty's nearest contract and NSE IX's open or closed line (two small answers)."""
     hdr = {"User-Agent": UA_PLAIN, "Accept": "application/json"}
     try:
-        q = parse_nseix(orjson.loads((await http.get(NSEIX_WATCH, conditional=False, headers=hdr)).text), now)
+        q = parse_nseix(jsonx.loads((await http.get(NSEIX_WATCH, conditional=False, headers=hdr)).text), now)
     except NoAnswer as e:
         return None, f"NSE IX market watch: {e}"
-    except orjson.JSONDecodeError:
+    except jsonx.JSONDecodeError:
         return None, "NSE IX market watch: answered something that is not JSON"
     if q is None:
         return None, "NSE IX market watch: no Nifty futures contract in the answer"
     try:
-        state, line = parse_nseix_status(orjson.loads((await http.get(NSEIX_STATUS, conditional=False, headers=hdr)).text))
-    except (NoAnswer, orjson.JSONDecodeError):
+        state, line = parse_nseix_status(jsonx.loads((await http.get(NSEIX_STATUS, conditional=False, headers=hdr)).text))
+    except (NoAnswer, jsonx.JSONDecodeError):
         state, line = "unknown", ""
     q.state, q.extra["status"] = state, line
     return q, None
@@ -405,10 +404,10 @@ async def gift_settlement(http: Http, have: Iterable[date]) -> Tuple[List[Tuple[
     """The settlements of the bhavcopy days listed by NSE IX that the store does not hold yet (at most two files a run)."""
     hdr = {"User-Agent": UA_PLAIN}
     try:
-        links = bhavcopy_links(orjson.loads((await http.get(NSEIX_REPORTS, conditional=False, headers={**hdr, "Accept": "application/json"})).text))
+        links = bhavcopy_links(jsonx.loads((await http.get(NSEIX_REPORTS, conditional=False, headers={**hdr, "Accept": "application/json"})).text))
     except NoAnswer as e:
         return [], f"NSE IX daily reports: {e}"
-    except orjson.JSONDecodeError:
+    except jsonx.JSONDecodeError:
         return [], "NSE IX daily reports: answered something that is not JSON"
     held = set(have)
     out: List[Tuple[date, Quote]] = []
@@ -443,11 +442,11 @@ async def coinbase(http: Http, pairs: Iterable[str], now: datetime) -> Tuple[Dic
     whys: List[str] = []
     for pair in pairs:
         try:
-            got = parse_coinbase(orjson.loads((await http.get(COINBASE_STATS.format(pair=pair), conditional=False)).text))
+            got = parse_coinbase(jsonx.loads((await http.get(COINBASE_STATS.format(pair=pair), conditional=False)).text))
         except NoAnswer as e:
             whys.append(f"{pair} {e}")
             continue
-        except orjson.JSONDecodeError:
+        except jsonx.JSONDecodeError:
             whys.append(f"{pair} answered something that is not JSON")
             continue
         if not got:
@@ -468,12 +467,12 @@ async def world_bank(http: Http, codes: Iterable[str], indicators: Dict[str, str
             failed.append(key)
             continue
         try:
-            body = orjson.loads((await http.get(WORLD_BANK.format(codes=joined, ind=ind), params={"format": "json", "mrv": "6", "per_page": "500"},
+            body = jsonx.loads((await http.get(WORLD_BANK.format(codes=joined, ind=ind), params={"format": "json", "mrv": "6", "per_page": "500"},
                                                 conditional=False)).text)
             rows = body[1] if isinstance(body, list) and len(body) > 1 else None
         except NoAnswer as e:
             rows, silent = None, e.status is None
-        except orjson.JSONDecodeError:
+        except jsonx.JSONDecodeError:
             rows = None
         if not rows:
             failed.append(key)

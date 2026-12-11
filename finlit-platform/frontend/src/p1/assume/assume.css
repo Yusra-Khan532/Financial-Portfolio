@@ -1,0 +1,23 @@
+/* Task #621, pack 05 (What this number assumes): the short folding panel under or beside a tool's result. Only .p1- classes inside .p1-root
+   (the packs' COMMON-RULES); colours and sizes from the site's tokens (inherited into Stress Lab's shadow root too, with its own names as fallbacks). */
+.p1-root[data-p1="assume"] { min-width: 0; }
+.p1-root .p1-as { border: 1.5px solid color-mix(in srgb, var(--gold) 50%, var(--border, var(--line))); border-radius: var(--r-card, 14px); margin-top: 14px; background: color-mix(in srgb, var(--gold-soft, var(--card)) 55%, var(--s1, var(--card))); color: var(--text, var(--ink)); text-align: left; }
+.p1-root .p1-as > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: var(--fs-15, 15px); line-height: 1.3; border-radius: var(--r-card, 14px); }
+.p1-root .p1-as > summary::-webkit-details-marker { display: none; }
+.p1-root .p1-as > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.p1-root .p1-as .p1-ash { margin-left: auto; font-weight: 600; font-size: var(--fs-13, 13px); color: var(--sp-info, var(--teal, var(--accent))); white-space: nowrap; }
+.p1-root .p1-as .p1m-s, .p1-root .p1-as:not([open]) .p1m-h { display: none; }
+.p1-root .p1-as:not([open]) .p1m-s { display: inline; }
+.p1-root .p1-as dl { display: grid; grid-template-columns: 130px 1fr; gap: 8px 16px; margin: 0; padding: 2px 14px 12px; font-size: var(--fs-14, 14px); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.p1-root .p1-as dt { font-weight: 700; color: var(--text, var(--ink)); }
+.p1-root .p1-as dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.p1-root .p1-as dd em { font-style: normal; font-weight: 600; color: var(--text, var(--ink)); }
+.p1-root .p1-asf { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; border-top: 1px solid var(--border, var(--line)); padding: 8px 14px; font-size: var(--fs-13, 13px); color: var(--muted); }
+.p1-root .p1-asf .p1-asgo { appearance: none; border: 0; background: none; margin-left: auto; padding: 6px 0; min-height: 32px; font: inherit; font-weight: 600; color: var(--sp-info, var(--teal, var(--accent))); cursor: pointer; text-align: left; }
+.p1-root .p1-asf .p1-asgo:hover { text-decoration: underline; }
+.p1-root .p1-asf .p1-asgo:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark, 4px); }
+/* the page's own Assumptions section, lit for a moment when the panel's link takes the reader there */
+.p1-flash { animation: p1-flash 1.8s ease; }
+@keyframes p1-flash { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 70%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .p1-flash { animation: none; outline: 3px solid color-mix(in srgb, var(--gold) 70%, transparent); } }
+@media (max-width: 600px) { .p1-root .p1-as dl { grid-template-columns: 1fr; gap: 2px 0; } .p1-root .p1-as dt { margin-top: 6px; } .p1-root .p1-asf .p1-asgo { margin-left: 0; } }

@@ -4,7 +4,8 @@
                              is read, its practical limits, the credit line printed under its data, and its health ("waiting" until its part ships).
                              Fetch addresses and key names are internal and not listed. Cached in Redis for 5 minutes.
     GET /api/world/status    whether the desk is shown to this caller: on for everyone once the owner turns on the world_desk switch in the Console,
-                             always for administrators (who see it marked "Administrators only" while the switch is off).
+                             always for administrators (who see it marked "Administrators only" while the switch is off). Part 16
+                             adds `flags`: the release switches (world_company_stats, world_alerts, world_public_metrics) as this caller sees them.
 
 Part 22 (source adapters) adds the Console's World sources tab, administrators only (role, sign-in code, Origin and CSRF checked):
     GET  /api/world/admin/sources            every fallback group: the source serving it, since when, what was tried on the last check, the newest
@@ -44,6 +45,9 @@ while the desk is closed to the caller, like the driver library (Part 9):
                                              tabs' counts, "Updated HH:MM IST" and the held-back counter; cached like the list
     GET  /api/world/stories/{id}             adds the importance parts, every report's stored details (an official release's agency, form and
                                              items) and the story's timeline; 404 for a story that is not on the desk
+Part 17 (sector heat, task #642, D95) adds two filters to /stories and /counts: tagged= (Part 10's matched drivers, at the card's score) and
+reach= (NSE sector codes the story's matched drivers reach through Part 9's active rules), so a heat-map cell opens the desk on exactly its
+stories; /counts adds their chips. The base copy's generation now includes the tag job's. The heat map itself: world/sector_heat_api.py.
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -53,7 +57,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -166,7 +170,7 @@ async def sources(request: Request) -> Response:
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await build(store))
+        body = jsonx.dumps(await build(store))
         try:
             await store.redis.set(CACHE_KEY, body, ex=CACHE_SECONDS)
         except Exception:
@@ -184,7 +188,12 @@ async def status(request: Request) -> Response:
         except Exception:
             admin = False
     body = {"desk": on or admin, "adminOnly": (not on) and admin}
-    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
+    try:   # Part 16: the release switches as this caller sees them (Parts 17 to 19 read them here)
+        from . import flags
+        body["flags"] = await flags.for_caller(request)
+    except Exception:   # nosec B110 - an unreadable switch counts as off; the desk's own answer still goes out
+        body["flags"] = {"companyStats": False, "alerts": False, "publicMetrics": False, "adminOnly": []}
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
 
 
 # ---------------------------------------------------------------- Part 3: the official wire (public once the desk is open)
@@ -230,7 +239,7 @@ async def wire_route(request: Request, region: str = "", kind: str = "official",
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await wire_view.latest(store, region=region, kind=kind, source=source, limit=limit))
+        body = jsonx.dumps(await wire_view.latest(store, region=region, kind=kind, source=source, limit=limit))
         try:
             await store.redis.set(key, body, ex=wire_view.CACHE_S)
         except Exception:
@@ -256,10 +265,13 @@ def desk_headers(who: str, personal: bool = False) -> Dict[str, str]:
 
 
 async def desk_base(request: Request, now: Optional[datetime] = None) -> Dict[str, Any]:
-    """The desk's shared copy (world/desk.py via stories_view.build_base): Redis, a minute, under the clusterer's and the wire's generations."""
+    """The desk's shared copy (world/desk.py via stories_view.build_base): Redis, a minute, under the clusterer's, the wire's and (Part 17) the
+    tag job's generations, so a story's Part 10 drivers (the tagged and reach filters) are never older than the tags themselves."""
+    from .impact import GEN_KEY as TAG_GEN
     store = request.app.state.store
     try:
-        gen = f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
+        gen = (f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
+               f".{int(await store.redis.get(TAG_GEN) or 0)}")
     except Exception:
         gen = "0"
     now = now or clock()
@@ -269,45 +281,48 @@ async def desk_base(request: Request, now: Optional[datetime] = None) -> Dict[st
     except Exception:
         cached = None
     if cached:
-        return orjson.loads(cached)
+        return jsonx.loads(cached)
     base = await stories_view.build_base(store, now)
     try:
-        await store.redis.set(key, orjson.dumps(base), ex=desk.BASE_S)
+        await store.redis.set(key, jsonx.dumps(base), ex=desk.BASE_S)
     except Exception:   # nosec B110 - the copy is a convenience; the next request builds it again
         pass
     return base
 
 
 def _filters(tab: str, region: str, hours: int, min_outlets: int, market: str, corporate: str, country: str, outlet: str, driver: str, sector: str,
-             importance: str, official: str, lang: str, symbols: str, q: str) -> desk.Filters:
+             importance: str, official: str, lang: str, symbols: str, q: str, tagged: str = "", reach: str = "") -> desk.Filters:
     return desk.parse(tab=tab, region=region, hours=hours, min_outlets=min_outlets, market=market, corporate=corporate, country=country,
                       outlet=outlet, driver=driver, sector=sector, importance=importance, official=official, lang=lang, symbols=symbols, q=q,
-                      bands=tuple(wire_view.BANDS))
+                      bands=tuple(wire_view.BANDS), tagged=tagged, reach=reach)
 
 
 @router.get("/stories")
 async def stories_route(request: Request, region: str = "", hours: int = 48, min_outlets: int = 1, limit: int = 20, offset: int = 0, tab: str = "",
                         market: str = "", corporate: str = "", country: str = "", outlet: str = "", driver: str = "", sector: str = "",
-                        importance: str = "", official: str = "", lang: str = "", symbols: str = "", q: str = "") -> Response:
+                        importance: str = "", official: str = "", lang: str = "", symbols: str = "", q: str = "", tagged: str = "",
+                        reach: str = "") -> Response:
+    """Part 17 (D95): tagged= (Part 10's drivers) and reach= (NSE sectors reached through Part 9's rules) open the desk on a heat-map cell."""
     who = await desk_gate(request)
-    f = _filters(tab, region, hours, min_outlets, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q)
+    f = _filters(tab, region, hours, min_outlets, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q,
+                 tagged, reach)
     now = clock()
     base = await desk_base(request, now)
     body = await stories_view.latest(request.app.state.store, filters=f, limit=max(1, min(stories_view.MAX_LIMIT, limit)), now=now,
                                      offset=max(0, min(2000, offset)), base=base)
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
 
 
 @router.get("/counts")
 async def counts_route(request: Request, hours: int = 48, tab: str = "", market: str = "", corporate: str = "", country: str = "", outlet: str = "",
                        driver: str = "", sector: str = "", importance: str = "", official: str = "", lang: str = "", symbols: str = "",
-                       q: str = "") -> Response:
+                       q: str = "", tagged: str = "", reach: str = "") -> Response:
     """Part 6: the numbers on the desk's region tabs and filter chips, the held-back counter and "Updated HH:MM IST"."""
     who = await desk_gate(request)
-    f = _filters(tab, "", hours, 1, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q)
+    f = _filters(tab, "", hours, 1, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q, tagged, reach)
     now = clock()
     body = await stories_view.counts(request.app.state.store, f, now=now, base=await desk_base(request, now))
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
 
 
 @router.get("/stories/{story_id}")
@@ -328,12 +343,12 @@ async def story_route(story_id: int, request: Request) -> Response:
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await stories_view.latest(store, story_id=story_id, limit=1, members=30, now=clock()))
+        body = jsonx.dumps(await stories_view.latest(store, story_id=story_id, limit=1, members=30, now=clock()))
         try:
             await store.redis.set(key, body, ex=stories_view.CACHE_S)
         except Exception:   # nosec B110 - the copy is a convenience
             pass
-    if not orjson.loads(body).get("stories"):
+    if not jsonx.loads(body).get("stories"):
         raise fail(404, "not_found", "No such story.")
     return Response(content=body, media_type="application/json", headers=desk_headers(who))
 
@@ -362,7 +377,7 @@ async def widget_route(request: Request) -> Response:
     if cached:
         body = cached if isinstance(cached, bytes) else str(cached).encode()
     else:
-        body = orjson.dumps(await widget_config(request))
+        body = jsonx.dumps(await widget_config(request))
         try:
             await store.redis.set(widgets.CACHE_KEY, body, ex=widgets.CACHE_SECONDS)
         except Exception:
@@ -405,9 +420,9 @@ async def admin_view(store) -> Dict[str, Any]:
     for name, g in groups.items():
         st = state.get(name) or {}
         items = st.get("items") or []
-        items = orjson.loads(items) if isinstance(items, (str, bytes)) else items
+        items = jsonx.loads(items) if isinstance(items, (str, bytes)) else items
         tried = st.get("tried") or []
-        tried = orjson.loads(tried) if isinstance(tried, (str, bytes)) else tried
+        tried = jsonx.loads(tried) if isinstance(tried, (str, bytes)) else tried
         built = any(s["adapter"] for s in g["sources"])
         active = any(s["status"] == "active" for s in g["sources"])
         by_job = any(s["adapter"] and s["status"] == "active" for s in g["sources"])     # served by a job: world-sources, or world-wire for a wire group (Part 3)
@@ -422,7 +437,7 @@ async def admin_view(store) -> Dict[str, Any]:
 
 @router.get("/admin/sources")
 async def admin_sources(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
-    return Response(content=orjson.dumps(await admin_view(request.app.state.store)), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(await admin_view(request.app.state.store)), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 class SourceSwitch(BaseModel):
@@ -443,7 +458,7 @@ async def admin_switch(sid: str, body: SourceSwitch, request: Request, ctx: Ctx 
         await store.redis.delete(CACHE_KEY, widgets.CACHE_KEY)      # the Sources page and (Part 25) the widget layer show the switch at once
     except Exception:
         pass
-    return Response(content=orjson.dumps({"id": sid, "enabled": row["enabled"], "group": row["grp"]}), media_type="application/json")
+    return Response(content=jsonx.dumps({"id": sid, "enabled": row["enabled"], "group": row["grp"]}), media_type="application/json")
 
 
 @router.post("/admin/groups/{grp}/check")
@@ -461,4 +476,4 @@ async def admin_check(grp: str, request: Request, ctx: Ctx = Depends(admin_ctx))
         else:
             result = await resolver.resolve_group(store, http, grp, force=True)
     await audit(store.pool, ctx.user_id, "world_group_check", grp, ip_of(request), serving=result["serving"], answered=result["answered"])
-    return Response(content=orjson.dumps(result), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(result), media_type="application/json", headers={"Cache-Control": "no-store"})

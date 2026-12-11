@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
 from .background import etag_matches, spawn
@@ -57,7 +57,7 @@ def _ownership():
 def parse_body(raw: Any) -> Optional[dict]:
     """The stored `ownership` section as a dict, or None when it holds no quarters."""
     try:
-        body = orjson.loads(raw) if isinstance(raw, (bytes, str)) else raw
+        body = jsonx.loads(raw) if isinstance(raw, (bytes, str)) else raw
     except Exception:
         return None
     if not isinstance(body, dict) or not body.get("periods") or not isinstance(body.get("series"), dict):
@@ -144,7 +144,7 @@ async def mark_wanted(store: Store, symbol: str) -> None:
 
 # ---------------------------------------------------------------------------------------------- the API
 def _reply(request: Request, payload: Dict[str, Any], started: float, status: int = 200, cache: str = CACHE) -> Response:
-    body = orjson.dumps(payload)
+    body = jsonx.dumps(payload)
     etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
     headers = {"ETag": etag, "Cache-Control": cache, "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}
     if status == 200 and etag_matches(request.headers.get("if-none-match"), etag):

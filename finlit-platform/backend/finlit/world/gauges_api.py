@@ -17,7 +17,7 @@ import time
 from datetime import date, datetime, timezone
 from typing import Any, Dict, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
 from ..auth.routes import fail
@@ -71,10 +71,10 @@ async def data(app) -> Dict[str, Any]:
             raw = await redis.get(CACHE_KEY) if redis is not None else None
         except Exception:   # the cache is a convenience
             raw = None
-        out = orjson.loads(raw) if raw else await build(app)
+        out = jsonx.loads(raw) if raw else await build(app)
         if not raw and redis is not None:
             try:
-                await redis.set(CACHE_KEY, orjson.dumps(out), ex=CACHE_SECONDS)
+                await redis.set(CACHE_KEY, jsonx.dumps(out), ex=CACHE_SECONDS)
             except Exception:
                 log.warning("world gauges: cache write failed", exc_info=True)
         _mem = (time.time(), out)
@@ -84,7 +84,7 @@ async def data(app) -> Dict[str, Any]:
 @router.get("/gauges")
 async def all_gauges(request: Request) -> Response:
     """Every plan, signed in or not."""
-    return Response(content=orjson.dumps(await data(request.app)), media_type="application/json", headers=HEADERS)
+    return Response(content=jsonx.dumps(await data(request.app)), media_type="application/json", headers=HEADERS)
 
 
 @router.get("/gauges/{gauge_id}")
@@ -101,4 +101,4 @@ async def one_gauge(request: Request, gauge_id: str, day: Optional[str] = Query(
     async with request.app.state.store.pool.acquire() as conn:
         reg = await register(conn)
         out = await gauges.detail(conn, f, reg, on)
-    return Response(content=orjson.dumps(out), media_type="application/json", headers=HEADERS)
+    return Response(content=jsonx.dumps(out), media_type="application/json", headers=HEADERS)
