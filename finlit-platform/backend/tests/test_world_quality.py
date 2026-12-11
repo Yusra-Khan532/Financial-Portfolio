@@ -6,7 +6,7 @@ from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 
 import asyncpg
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.jobs import freshness as F
@@ -38,7 +38,9 @@ def lane(key):
 # ------------------------------------------------------------------------------------------------ the lanes
 def test_each_lane_has_the_promised_thresholds():
     want = {"world_wire": (0.5, 2.0), "world_news": (1.0, 3.0), "world_tone": (3.0, 6.0), "world_markets": (30.0, 54.0),
-            "world_calendar": (24.0, 30.0), "world_stories": (1.0, 3.0), "world_tags": (1.0, 3.0), "world_gauges": (3.0, 6.0)}
+            "world_calendar": (24.0, 30.0), "world_stories": (1.0, 3.0), "world_tags": (1.0, 3.0),
+            "world_events": (1.0, 3.0),   # Part 15 (task #643): the impact engine v2
+            "world_gauges": (3.0, 6.0)}
     assert {x.key: (x.fresh_h, x.stale_h) for x in F.WORLD_LANES} == want
     pub = F.lanes_public()
     assert [p["key"] for p in pub] == list(want) and all(p["promise"] and p["lane"] and p["basis"] for p in pub)
@@ -94,7 +96,8 @@ def test_every_world_dataset_in_the_report_has_a_known_status_when_data_exists()
                            src("gdelt-gkg-en", "coverage-gdelt", ok=NOW - H),
                            src("nasdaq-econ-calendar", "consensus", err=NOW - H, error="HTTP 403"), src("fomc-calendar", "calendar-official", ok=NOW - 30 * H),
                            src("yahoo-chart", "markets-global", ok=NOW - 2 * H)],
-         "world_markets_read": NOW - 5 * H, "world_stories_placed": NOW - 0.2 * H, "world_tags_run": NOW - 0.1 * H, "world_gauges_ran": NOW - 2 * H,
+         "world_markets_read": NOW - 5 * H, "world_stories_placed": NOW - 0.2 * H, "world_tags_run": NOW - 0.1 * H, "world_classify_run": NOW - 0.3 * H,
+         "world_gauges_ran": NOW - 2 * H,
          "world_calendar_data": NOW - 30 * H}
     report = {d.key: d for d in F.judge_world_lanes(f, NOW)}
     assert all(d.status != "unknown" for d in report.values()), {k: d.status for k, d in report.items() if d.status == "unknown"}
@@ -185,7 +188,7 @@ async def test_world_health_methodology_labels_and_corrections(app, anon):  # no
          "detail": "Nasdaq economic calendar has not given a good read yet (no-key: NASDAQ_SECRET missing)", "expected": None, "buckets": None},
         {"key": "world_wire", "label": "x", "jobs": ["world-wire"], "status": "fresh", "actual": "11 Dec 00:40 IST", "lag": 0.1, "lagUnit": "hours",
          "detail": "", "expected": None, "buckets": None}]}
-    await store.redis.set("jobs:freshness", orjson.dumps(report))
+    await store.redis.set("jobs:freshness", jsonx.dumps(report))
     await Q.forget(store)
     member = await signed_in(app, "quality-member@example.com")
     for c in (anon, member):
@@ -203,7 +206,7 @@ async def test_world_health_methodology_labels_and_corrections(app, anon):  # no
     assert lanes["world_calendar"]["status"] == "stale" and lanes["world_wire"]["status"] == "fresh" and lanes["world_tags"]["status"] is None
     assert "NASDAQ_SECRET" not in pub.text and p["freshness"]["checkedAt"] == NOW.isoformat()
     g = p["gold"]
-    assert g["version"] == gold.VERSION and g["stories"] == 300 and g["floors"] == gold.FLOORS and g["live"] is None
+    assert g["version"] == gold.VERSION and g["stories"] == 300 and g["floors"] == {k: v for k, v in gold.FLOORS.items() if k in gold.FIELDS} and g["live"] is None   # Part 16: v2's floors wait for world_public_metrics
     assert g["measured"]["drivers"]["precision"] == gold.MEASURED["drivers"]["precision"] and "misses" not in g
 
     admin = await _mfa_admin(app, "world-quality@example.com")
@@ -253,7 +256,7 @@ async def test_world_health_methodology_labels_and_corrections(app, anon):  # no
     async with store.pool.acquire() as conn:
         n_prov = await conn.fetchval("SELECT count(*) FROM ai_providers")
     assert len(ai["providers"]) == n_prov >= 8 and all(set(p) >= {"used", "fallbacks", "cap", "left", "stateWord"} for p in ai["providers"])
-    text = orjson.dumps(ai).decode()
+    text = jsonx.dumps(ai).decode()
     assert "keyEnv" not in text and "_API_KEY" not in text and "modelId" not in text and "Not set on the server" not in text
     assert {p["stateWord"] for p in ai["providers"]} <= set(Q.STATE_WORD.values())
     assert [o["name"] for o in h["offload"]] == list(TASKS) and all(o["title"] for o in h["offload"])
@@ -276,7 +279,7 @@ async def test_the_ai_usage_counts_fallbacks_and_facts_only(store):  # noqa: F81
     assert await q.facts_only_today(NOW) == {"card": 2, "brief": 1}
     u = await Q.ai_usage(store, NOW, env={"GROQ_API_KEY": "test-key"})
     assert u["factsOnly"] == {"card": 2, "brief": 1} and u["factsOnlyTotal"] == 3 and u["istDay"] == "2026-12-11"
-    assert "test-key" not in orjson.dumps(u).decode()
+    assert "test-key" not in jsonx.dumps(u).decode()
 
 
 @pytest.mark.asyncio

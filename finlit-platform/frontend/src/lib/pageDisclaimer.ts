@@ -13,7 +13,16 @@ export type PageDisc = { id: string; lead: string; points: string[] };
 const NOT_FEATURE = [/^\/$/, /^\/(login|unsubscribe|verify-email|forgot-password|reset-password|account|console|admin)(\/|$)/,
   /^\/(plans|pricing|faq|services|about|mcp|why-we-exist|leadership-label|contact|feedback|status|browser-extension|blog)(\/|$)/, /^\/legal(\/|$)/];
 
-const INFO = "Information only, not investment advice.";
+/** The site's fixed disclaimer: the line every feature page's Disclaimer drop-down leads with (Global Desk Part 16, task #645: the one source the
+ *  world pages print it from; backend/finlit/world/wording.py DISCLAIMER is the server's copy, held equal by backend/tests/test_world_wording.py). */
+export const FIXED_DISCLAIMER = "Information only, not investment advice.";
+const INFO = FIXED_DISCLAIMER;
+
+/** A page's own disclaimer, ending with the fixed one verbatim (it is added when the text does not already hold it, or when there is no text). */
+export function withFixed(text?: string | null): string {
+  const t = (text ?? "").trim();
+  return t.includes(FIXED_DISCLAIMER) ? t : `${t} ${FIXED_DISCLAIMER}`.trim();
+}
 const WHO = COMPANY.disclaimer;
 const LIMITS = "Market data may be delayed. Past performance does not indicate future results.";
 

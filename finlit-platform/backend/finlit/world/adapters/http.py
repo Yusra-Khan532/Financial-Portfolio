@@ -21,8 +21,7 @@ from typing import Any, Dict, Optional
 from urllib.parse import quote, urlsplit
 
 import httpx
-import orjson
-
+from ... import jsonx
 from .base import BadAnswer, NoAnswer
 
 UA = "FinLit/1.0 (+https://finlitventures.com; Global Desk)"   # product/version first: FRED drops a request without it (world/series.py)
@@ -80,7 +79,7 @@ class Http:
             return None
         try:
             raw = await self.redis.get(self._key(url))
-            return orjson.loads(raw) if raw else None
+            return jsonx.loads(raw) if raw else None
         except Exception:
             return None
 
@@ -91,7 +90,7 @@ class Http:
         if not etag and not lm:
             return
         try:
-            await self.redis.set(self._key(url), orjson.dumps({"etag": etag, "lm": lm, "text": r.text, "ct": r.headers.get("content-type", "")}), ex=KEEP_S)
+            await self.redis.set(self._key(url), jsonx.dumps({"etag": etag, "lm": lm, "text": r.text, "ct": r.headers.get("content-type", "")}), ex=KEEP_S)
         except Exception:
             pass
 

@@ -92,7 +92,9 @@ def json_response(body: Any, status: int = 200) -> Response:
 async def list_alerts(request: Request, ctx: Ctx = Depends(secure_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT * FROM alerts WHERE user_id = $1 ORDER BY created_at DESC", ctx.user_id)
-    return json_response({"alerts": [alert_json(r) for r in rows], "limit": eng.ALERT_LIMITS[ctx.plan]})
+        from .screener.basket_log import alert_slots_used   # task #621 part F: saved baskets' alerts that are on, each one of the plan's alerts
+        baskets = await alert_slots_used(conn, ctx.user_id)
+    return json_response({"alerts": [alert_json(r) for r in rows], "limit": eng.ALERT_LIMITS[ctx.plan], "basketAlerts": baskets})
 
 
 @router.get("/alerts/value")
@@ -202,6 +204,8 @@ async def create_alert(request: Request, body: AlertIn, ctx: Ctx = Depends(secur
         cap = eng.ALERT_LIMITS[ctx.plan]
         from .sector_alerts import groups_alerted   # task #333: each sector or industry with a Sector Pulse "Alert me" counts as one alert
         sector_n = groups_alerted(await conn.fetchval("SELECT prefs FROM user_state WHERE user_id = $1", ctx.user_id))
+        from .screener.basket_log import alert_slots_used   # task #621 part F: a saved basket's alert that is on counts as one alert
+        sector_n += await alert_slots_used(conn, ctx.user_id)
         if await conn.fetchval("SELECT count(*) FROM alerts WHERE user_id = $1 AND status <> 'done'", ctx.user_id) + sector_n >= cap:
             raise fail(403, "plan_limit", f"Your plan includes {cap} alerts at a time. Remove one that has finished, or upgrade.", plan="gold" if ctx.plan == "silver" else "silver")
         met, current, seen = None, None, None

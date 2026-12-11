@@ -20,7 +20,7 @@ from __future__ import annotations
 import time
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request, Response
 
 from .auth.service import current
@@ -234,7 +234,7 @@ _cache: Dict[tuple, bytes] = {}
 
 
 def _reply(body: Any, status: int = 200) -> Response:
-    raw = body if isinstance(body, bytes) else orjson.dumps(body)
+    raw = body if isinstance(body, bytes) else jsonx.dumps(body)
     return Response(content=raw, status_code=status, media_type="application/json", headers=PRIVATE)
 
 
@@ -268,7 +268,7 @@ async def traits(request: Request, slug: str) -> Response:
         prices = (getattr(t, "sig", None) or {}).get("lat") or d.get("pricesAt")
         body = {"investor": {"key": key, "name": name, "kind": kind}, "as_of_filings": _month(d.get("asOf")), "as_of_prices": str(prices)[:10] if prices else None,
                 "plan_view": "all" if len(used) == len(held) else "largest_three", "named_holdings": len(held), **body}
-        hit = orjson.dumps(body)
+        hit = jsonx.dumps(body)
         if len(_cache) > 400:
             _cache.clear()
         _cache[ck] = hit

@@ -29,7 +29,29 @@
 @media (max-width: 640px) {
   .pf-modal { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: auto; max-height: 92dvh; border-radius: var(--r-card) var(--r-card) 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
-@media print { .pf-modal, .pf-scrim { display: none !important; } }
+@media print { .pf-modal, .pf-scrim, .pf-tab { display: none !important; } }
+
+/* task #608: the right-edge tab that keeps Raise a Query and Share feedback within reach at every scroll position on a computer (PageFeedback.tsx FeedbackTab).
+   28 px wide, in the window's edge, not a dock over the page; on phones the two are in the Tools button's list instead (mobile-app.css). */
+.pf-tab { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: var(--z-tray); display: flex; align-items: center; }
+.pf-tab-b { writing-mode: vertical-rl; display: inline-flex; align-items: center; gap: 6px; width: 28px; padding: 12px 0; border: 1px solid var(--border-strong); border-right: 0;
+  border-radius: var(--r-ctl) 0 0 var(--r-ctl); background: var(--s1); color: var(--text); font: var(--ui-fw-semibold) var(--fs-12)/1 var(--font-sans); letter-spacing: .02em;
+  cursor: pointer; box-shadow: var(--ui-pop-shadow); }
+.pf-tab-b svg { width: 16px; height: 16px; --flic-w: 1.6px; flex: none; color: var(--gold); }
+.pf-tab-b:hover, .pf-tab.open .pf-tab-b { border-color: var(--gold); }
+.pf-tab-b:focus-visible, .pf-tab-i:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+.pf-tab-m { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); width: 248px; display: grid; gap: 2px; padding: 8px; background: var(--s1);
+  border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--ui-pop-shadow); }
+.pf-tab-m[hidden] { display: none; }
+.pf-tab-h { margin: 2px 8px 6px; font-size: var(--fs-12); color: var(--muted); }
+.pf-tab-i { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-radius: var(--r-ctl); background: transparent;
+  color: var(--text); font: var(--ui-fw-semibold) var(--fs-14)/1.2 var(--font-sans); text-align: left; cursor: pointer; }
+.pf-tab-i:hover { background: var(--s2); }
+.pf-tab-i b { font-weight: inherit; }
+:root .pf-tab-m .pf-tab-i .ddi { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--gold-soft); color: var(--gold); }
+.pf-tab-i .ddi svg { width: 16px; height: 16px; --flic-w: 1.6px; }
+body:has(.ai.aif) .pf-tab { display: none; }   /* the FinLit AI window sits on the same edge while open */
+@media (max-width: 860px) { .pf-tab { display: none; } }
 
 /* the team's inbox (/admin/feedback) */
 .pfi { max-width: 880px; } .pfi h1 { margin: 4px 0 6px; }
