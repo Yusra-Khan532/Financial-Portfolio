@@ -280,6 +280,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
+    "ai-h2h-check": "fixed: ends in a second when the set is not due; when due, one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 19 minutes for 13 prompts and 38 for all 26 (limit 45); each answer is kept as it comes, and a run cut short is not marked done, so the next night asks the set again",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
     "ath": "deadline: stops itself after --max-minutes 8 (limit 12)",
@@ -557,6 +558,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
                  "pause, robots.txt obeyed; starts only 21:30 to 08:30 IST and at weekends; ends its run at once when another job or a deploy waits for "
                  "it; stops downloading at 83% disk; resumable (progress: /api/jobs/doc-history)"),
+        # task #566: FinLit AI's head-to-head set re-run by the server (finlit/ask/irisjob.py). Daily; it asks the model only when the set changed or
+        # its last run is 7 days old, so most days it ends in a second
+        Job("ai-h2h-check", ("run-h2h-check",), cls="light", priority=72, max_runtime_min=45, weight_mb=300, stall_min=15, windows=(W("NIGHT", 20),),
+            sla=Sla("hours", 192), catchup=True, max_attempts=3,
+            what="FinLit AI's head-to-head set (task #566): its prompts asked through the site's own question path with the Answer check on (no "
+                 "allowance used, nothing cached or remembered) and scored, only when the set changed or the last run is 7 days old; each prompt's "
+                 "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check"),
         # task #615: FinLit AI's document search (finlit/ask/passages.py). Light: database work and short calls to Perplexity's embeddings; runs
         # round the clock in short runs, so a document kept by FinLit AI, the Concall Monitor, Discovery or doc-history is searchable by meaning soon
         Job("doc-index", ("index-documents", "--max-minutes", "20", "--limit", "400"), cls="light", priority=60, max_runtime_min=30, weight_mb=200,

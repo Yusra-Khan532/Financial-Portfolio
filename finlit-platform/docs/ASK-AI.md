@@ -819,6 +819,15 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
 - The run's page shows each prompt's verdict next to its 6 Dec grade (better in green, worse in red), the answer and notes, and the totals against
   FinLit's 7 / 9 / 10 on the same prompts and Iris's 12 / 9 / 5 on all 26.
 - Migration `184_ask_check_iris.sql` allows `qset = 'iris'`. Tests: `tests/test_ask_566.py`, `frontend/src/components/admin/AnswerCheck566.test.tsx`.
+- **Re-run by the server (job `ai-h2h-check`, `backend/finlit/ask/irisjob.py`, 11 Dec 2026):** the re-run no longer waits for an administrator's
+  click. Every night the job checks whether the set is due (its prompts, checks or rule changed since the job's last finished run, whose note keeps
+  the file's hash; or that run is 7 days old; or there is none) and otherwise ends in a second. When due, it builds the site's own app inside the
+  job's process (nothing outside can reach it) and asks each prompt through the real `POST /api/ask` with `check` on, as the first active
+  administrator account, in the answer style and engine members get, exactly as the Console's run does; only the sign-in step is skipped. The run is
+  in Console > Answer check (started by "ai-h2h-check job", answers and notes included). `GET /api/jobs/ai-h2h-check` (public, no-store) shows the
+  newest finished head-to-head run, the job's or a Console one: each prompt's verdict and score next to FinLit's 6 Dec grade, the change, the totals,
+  whether the set is due and why; never an answer's text or who started a run. `run-h2h-check --force` runs it at once. Tests:
+  `tests/test_ask_566_job.py`.
 
 ## Shareholding screen (task #561, 6 Dec 2026)
 
