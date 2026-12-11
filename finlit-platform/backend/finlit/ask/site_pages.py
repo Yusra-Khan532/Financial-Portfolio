@@ -77,6 +77,12 @@ PAGES: Tuple[Page, ...] = (
          "FinLit's world figures from its own store, each with its source, delay and time: US, European and Asian indices, bond yields, crude, gold, "
          "the dollar index and currencies", (R("/api/global-markets"),),
          r"\b(global|world|us|american|european|china|japan) (?:markets?|stocks|indices|yields?)\b|\b(crude|brent|dollar index|dxy|us 10[- ]year)\b"),
+    Page("seasonality", "Seasonality and cycles", "/markets/seasonality",
+         "how each Indian index, sector and theme has done month by month (the average and median month, how often it rose, best and worst years), "
+         "which sectors led the NIFTY 500 in a chosen month, and the leading and lagging turns of each sector over the years; it describes the past and is not a forecast",
+         (R("/api/markets/seasonality", rows=40), R("/api/markets/cycles", rows=40)),
+         r"\b(seasonality|seasonal(?:ly)?|month(?:ly)? pattern|best months?|worst months?|sector cycles?|sector rotation (?:by|over the) (?:month|years?)|which sectors? (?:lead|led) in)\b",
+         (r"^/markets/seasonality/?$",)),
     Page("world_markets", "World markets screen", "/world/markets",
          "every world market on one screen, each tile with its source, delay, time and whether its market is open: world indices, US index futures, "
          "India funds and ADRs abroad, currencies, rates, commodities, crypto and volatility, GIFT Nifty (with the overnight India proxies when its "
@@ -142,7 +148,7 @@ PAGES: Tuple[Page, ...] = (
          "reaches, its outlets, drivers, importance and FinLit's "
          "summary where one was made; with id, one story: its reports, its timeline and how it reaches India (the matched drivers, the channels "
          "and the NSE sectors)", (R("/api/world/stories", hours="24", limit="30", rows=30), R("/api/world/stories/{id}", needs="id", rows=30),
-                                 R("/api/world/stories/{id}/impact", needs="id")),
+                                 R("/api/world/stories/{id}/impact", needs="id"), R("/api/world/stories/{id}/questions", needs="id")),
          "", (r"^/world/?$", r"^/world/story/(?P<id>[0-9]+)/?$"), "the story's number"),
     Page("world_brief", "India pre-open brief", "/world/brief",
          "the India pre-open brief (from 07:50 IST) and the evening wrap (from 20:30 IST), built from FinLit's own figures: GIFT Nifty or the "
@@ -279,6 +285,7 @@ NOT_READ: Dict[str, str] = {
     "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|blog|blog/:slug": "learning pages: lookup_glossary and get_insights_and_blogs read them",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
     "alerts|watchlist|holdings|mf-portfolio|etf-portfolio|portfolio": "the member's own lists: get_my_portfolio, get_my_funds and get_my_watchlists read them",
+    "world/alerts|world/digest": "the member's own Global Desk alerts and exposure digests (task #648): built from their saved feeds, holdings and watchlists, which get_my_portfolio and get_my_watchlists read; the stories themselves are on the Global Desk's pages",
     "stocks/:symbol|compare|graphs|graphs/advanced/:section|prism|prism/:symbol|premium/report|premium/report/:symbol": "company pages: get_company_card, get_company_section, get_finlit_prism and get_financials read them",
     "advanced-score-screener|sectors|sectors/rotation|superinvestors|superinvestors/name/:key|superinvestors/:key|macro|news|documents|timeline|research/stress-lab|research/stress-lab/:symbol|outlook|outlook/:symbol|dcf|reverse-valuation":
         "read by a dedicated tool (screen_by_finlit_score, get_sector_pulse, get_sector_rotation, get_superinvestors, get_india_economy, get_news_and_filings) or a registry page",

@@ -510,6 +510,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
+    app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
     app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
@@ -543,6 +544,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
     from .world import impact_api as _world_impact
     app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India" (+ Part 15's v2 card)
+    from .world import questions_api as _world_questions
+    app.include_router(_world_questions.router)   # /api/world/stories/{id}/questions: Part 20, a story's pre-answered questions (every plan; no AI)
     from .world import impact_v2_api as _world_impact_v2
     app.include_router(_world_impact_v2.router)   # /api/world/admin/impact-cards*: Part 15, the v2 cards' review queue, spend and kill switch
     from .world import calendar_api as _world_calendar
@@ -561,8 +564,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_heat.router)   # /api/world/sector-heat: Part 17, sector heat from world events (world_desk, then Gold and Platinum)
     from .world import links_api as _world_links
     app.include_router(_world_links.router)   # /api/world/links/{stock|sector|fund|etf}/*: Part 18, Global links (world_desk, then each part's plan)
+    from .world import alerts_api as _world_alerts
+    app.include_router(_world_alerts.router)   # /api/world/feeds*, alerts*, digests* and digest/preview: Part 19, saved feeds, alerts and exposure digests (world_desk, then world_alerts)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
+    from .world import i18n as _world_i18n
+    app.include_router(_world_i18n.router)   # /api/world/i18n: Part 21, Hindi for FinLit's own desk words with an English fallback (gated like the driver library)
     from .world import quality_api as _world_quality
     app.include_router(_world_quality.router)   # /api/world/methodology (public) and /api/world/admin/health, gold*, corrections*: Part 12's quality harness
     from .macro_outlook import api as _mo

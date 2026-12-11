@@ -132,8 +132,8 @@
 :is(.sx-root, .cz-modal:has(table.sx-t)) {
   --sxp-tech: #4B4FC4;
   --ui-fs-sx45-title: 30px;   /* S9: the page title */
-  --ui-fs-sx45-tag: 11px;     /* S6: the peer label beside the ticker */
-  --ui-fs-sx45-note: 11.5px;  /* S6: "Provisional" under the Prism score */
+  --ui-fs-sx45-tag: 12px;     /* S6: the peer label beside the ticker (task #631 AS1: was 11px; 12px is the type scale's smallest) */
+  --ui-fs-sx45-note: 12px;    /* S6: "Provisional" under the Prism score (task #631 AS1: was 11.5px) */
 }
 :root[data-theme="dark"] :is(.sx-root, .cz-modal:has(table.sx-t)) {
   --sxp-tech: #A9ACFF;

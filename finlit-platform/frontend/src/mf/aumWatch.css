@@ -115,3 +115,14 @@ h1 > .mf-aw.mf-aw-h1 .mf-aw-d { width: 11px; height: 11px; }
   .mf-awp-head { margin: 0 -14px 4px; padding: 6px 4px 4px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .mf-aw-blink { animation: none; } .mf-awr.flag.mf-awp { transition: none; } }
+
+/* Task #652: Hide / Show on the flagged box (after its alert is closed); a 44px tap target, the site's own tokens in light and dark */
+section.mf-awr > h2 .mf-awr-hide { margin-left: auto; flex: none; min-height: 44px; min-width: 64px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--ui-r-pill);
+  background: var(--s1); color: var(--text); font: 600 var(--fs-13)/1 var(--sans); cursor: pointer; }
+section.mf-awr > h2 .mf-awr-hide:hover { background: color-mix(in srgb, var(--text) 8%, var(--s1)); }
+section.mf-awr > h2 .mf-awr-hide:focus-visible { outline: 2px solid var(--band-lo); outline-offset: 2px; }
+.mf-awr.mf-awr-hidden { padding-block: 10px; }
+.mf-awr.mf-awr-hidden > h2 { margin: 0; }
+.mf-awr.mf-awr-hidden .mf-awr-src { margin-top: 2px; }
+/* the chart's enlarge arrow (moved into the chart's own corner so it stays clear of Hide) gets its own strip, so it never covers the "This fund" label */
+#aum-watch.mf-awr [data-ct-panel] .cz { padding-top: 40px; }

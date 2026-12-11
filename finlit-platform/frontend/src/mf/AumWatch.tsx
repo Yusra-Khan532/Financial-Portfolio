@@ -276,18 +276,42 @@ function Src({ w }: { w: AumWatchFull }) {
   return w.source ? <p className="mf-awr-src">Source: <a href={w.sourceUrl} target="_blank" rel="noreferrer">{w.source}</a>{w.asOfLabel ? `, to ${w.asOfLabel}` : ""}.</p> : null;
 }
 
-export function AumWatchView({ w }: { w: AumWatchFull }) {
+/** Task #652 (the team, 11 Dec 2026: "give a hide button for it after alert is closed"): once the alert has popped up and been closed, the flagged
+ *  box under the fund's glance can be folded to its title line with Hide, and opened again with Show. Remembered on this device for this fund and this
+ *  alert (the month it began), so a new alert shows in full again; without storage it simply starts open. Only the flagged box has it. */
+const hideKey = (code: number | string, since: string) => `finlit.aumHide.${code}.${since}`;
+function useAumHidden(code: number | string | undefined, since: string | undefined): [boolean, (v: boolean) => void] {
+  const key = code != null && since ? hideKey(code, since) : null;
+  const [hidden, set] = useState(() => { try { return !!key && localStorage.getItem(key) === "1"; } catch { return false; } });
+  const setHidden = useCallback((v: boolean) => {
+    set(v);
+    try { if (key) { if (v) localStorage.setItem(key, "1"); else localStorage.removeItem(key); } } catch { /* storage blocked: it stays as chosen until the page reloads */ }
+  }, [key]);
+  return [hidden, setHidden];
+}
+
+export function AumWatchView({ w, code }: { w: AumWatchFull; code?: number | string }) {
+  const [hidden, setHidden] = useAumHidden(code, w.flag?.since);
   const src = <Src w={w} />;
   const row = w.figures ? <AumRow f={w.figures} judged={w.status !== "pending"} /> : null;
   if (w.status === "flag" && w.flag) {
     const f = w.flag;
+    if (hidden) return (
+      <section className="mf-awr flag mf-awr-hidden" aria-labelledby="mf-awr-h" id="aum-watch">
+        <h2 id="mf-awr-h"><span className="mf-aw-d" aria-hidden="true" />{aumTitle(f)}
+          <button type="button" className="mf-awr-hide" aria-expanded={false} onClick={() => setHidden(false)}>Show</button></h2>
+        <p className="mf-awr-src">Hidden on this device. The red dot beside the fund's name still opens the alert.</p>
+      </section>
+    );
     return (
       <section className="mf-awr flag" aria-labelledby="mf-awr-h" id="aum-watch">
-        <h2 id="mf-awr-h"><span className="mf-aw-d" aria-hidden="true" />{aumTitle(f)}</h2>
+        <h2 id="mf-awr-h"><span className="mf-aw-d" aria-hidden="true" />{aumTitle(f)}
+          {code != null && <button type="button" className="mf-awr-hide" aria-expanded onClick={() => setHidden(true)}>Hide</button>}</h2>
         <p className="mf-awr-lead">{f.text}</p>
         <FlagFigs f={f} />
         {row}
-        <AumChart w={w} />
+        {/* data-ct-panel: the chart's enlarge arrow stays in the chart's own corner, clear of the Hide button (task #652) */}
+        <div data-ct-panel=""><AumChart w={w} /></div>
         <p className="mf-awr-note">{CAVEAT}</p>
         <AumHow />
         {src}
@@ -322,5 +346,5 @@ export function AumWatchPanel({ code }: { code: number | string }) {
   // an ETF whose ISIN is not in the fund list (404) has no AUM history to show: no box, as for "none"
   if (q.error instanceof ApiError && q.error.status === 404) return null;
   if (q.isError || !q.data) return <section className="mf-awr none" aria-labelledby="mf-awr-h"><h2 id="mf-awr-h" className="mf-awr-h2">AUM watch</h2><p className="mf-awr-lead">The AUM watch could not be read right now; the fund's other figures are not affected.</p></section>;
-  return <AumWatchView w={q.data} />;
+  return <AumWatchView w={q.data} code={code} />;
 }

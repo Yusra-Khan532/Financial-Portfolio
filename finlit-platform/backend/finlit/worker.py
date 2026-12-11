@@ -1330,6 +1330,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("world-classify-record", help="by hand: replace the recorded classify answers of the gold set with a live provider's, through the AI router (world/classify.py record_gold; docs/WORLD.md Part 15)")
     p_wgold = sub.add_parser("refresh-world-gold", help="nightly: the Global Desk's gold set; 300 labelled stories scored with the dictionary and rules the server holds, precision and recall for driver tags, entity links and India relevance into world_gold_runs (world/gold.py; docs/WORLD.md Part 12)")
     p_wgold.add_argument("--max-minutes", type=float, default=2.0, help="kept for the supervisor's command line; one scoring takes seconds")
+    p_wa = sub.add_parser("refresh-world-alerts", help="every 10 minutes: Global Desk alerts and exposure digests (Part 19, world/alerts_job.py): new market-moving stories that reach members' saved feeds, holdings and watchlists, one alert a story a member, quiet hours and a daily number; the daily digest after the evening wrap and the weekly one on Sunday; opt-in e-mail through SES. Held (and recorded) while world_desk or world_alerts is off (docs/WORLD.md Part 19)")
+    p_wa.add_argument("--max-minutes", type=float, default=3.0, help="no new member after this long; the rest next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
@@ -1841,6 +1843,19 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-alerts":
+            from .world import alerts_job as world_alerts_job
+            from .mf import record_run
+            try:
+                result = await asyncio.wait_for(world_alerts_job.run(store, settings=settings, max_minutes=args.max_minutes),
+                                                timeout=(args.max_minutes + 2) * 60)
+            except asyncio.TimeoutError:
+                result = {"status": "failed", "error": f"not finished within {args.max_minutes + 2} minutes"}
+            except Exception as e:      # the database itself: a mail that cannot be sent is a reason on its row, never an exception
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial", "held") else 1
         if args.cmd == "refresh-world-entities":
             from .world import entities_job as world_entities_job
             from .mf import record_run

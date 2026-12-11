@@ -11,9 +11,16 @@ import { Navigate, useLocation, useSearchParams } from "react-router";
 import { useAuth } from "../lib/auth";
 import { RANK, useUI } from "../lib/ui";
 import { WIDGETS, prefs, usePrefs, type WidgetPref } from "../lib/prefs";
-import { FD_SLOTS, COMPACT_DROP, fdPreOpen, fdPreset, fdRows, type FdId, type FdLayout } from "../lib/fdLayout";
+import { FD_SLOTS, FD_OWN, COMPACT_DROP, fdPreOpen, fdPreset, fdRows, type FdId, type FdLayout } from "../lib/fdLayout";
 import { FdHead, FiveFigures, PreOpen, SectionBar, Tour, fdJump, useFdSize } from "../components/dashboard/fd/Frame";
 import { FdCustomise, FdSection, HiddenRestore } from "../components/dashboard/fd/Sections";
+import { MoneyBody, MoneyExpanded, MoneyTools, moneyNote, useMoney } from "../components/dashboard/fd/Money";   // task #616 (pack 01): Your money
+import { useWeek, WeekBody, weekLine, WeekTools } from "../components/dashboard/fd/Week";   // task #616 (pack 02): Your week ahead
+import { AlertsBody, AlertsFolded, AlertsTools, useAlertsSection } from "../components/dashboard/fd/Alerts";   // task #616 (pack 03): Alerts
+import { NewsBody, NewsTools } from "../components/dashboard/fd/News";   // task #616 (pack 04): News, results and IPOs
+import { newsNote } from "../lib/fdNews";
+import { IncomeBody, IncomeTools, useIncome } from "../components/dashboard/fd/Income";   // task #616 (pack 05): Dividends
+import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
 import { useWatchlist, watch } from "../lib/watchlist";
@@ -40,7 +47,7 @@ import { IndexHeatmap } from "../components/dashboard/Heatmap";
 import { AlertsScreens, Filings, Ipos, Learn, ResultsToday } from "../components/dashboard/NewsBlocks";
 import { Buckets, CommoditiesW, DcfW, Locked, Movers, Results, SecondLook } from "../components/dashboard/Legacy";
 import { WatchToday } from "../components/dashboard/Watch";
-import { Dd, DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
+import { DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
 import { useMfPortfolio } from "../lib/mfPortfolio";
 import { useEtfPortfolio } from "../lib/etfPortfolio";
 import { PLAN_FOR_PORTFOLIO } from "../lib/planGates";
@@ -54,12 +61,11 @@ import { SwotTile } from "../swot/SwotBits";   // task #551: the AI portfolio su
 import "../styles/sectors-pack.css";
 import "../styles/dashboard.css";
 import "../styles/dash316.css";
-import { HiddenAmountsBar, HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch and its bar
+import { HiddenAmountsBar } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the bar; task #616 (pack 01): the eye itself is in Your money
 /** Task #621 (pack 04): the blocks that hold the member's own money, where "Hide amounts" masks rupee amounts; market blocks keep theirs. */
 const OWN = new Set(["glance", "portfolio", "mfglance", "etfglance", "mystocks"]);
 
 /** Task #248: the Step 1 blocks that read the member's portfolios; the Showing bar sits above them when any is on. */
-const PICKED = new Set(["mystocks", "say", "portfolio", "mfglance", "etfglance"]);
 /** Task #316: blocks shown together in one cell. The first of a set that is switched on takes the place of the set. */
 const GLANCE = ["portfolio", "mfglance", "etfglance"] as const, WATCH = ["movers", "second", "buckets"] as const, STACK = ["resultstoday", "ipos"] as const, PAIR = ["flows", "globalmarkets"] as const;
 const GLANCE_KEY = { portfolio: "eq", mfglance: "mf", etfglance: "etf" } as const;
@@ -131,6 +137,22 @@ export function Dashboard() {
   const [fdRef, fdSize] = useFdSize();
   const [tour, setTour] = useState(false);
   const [forced, setForced] = useState<FdId | null>(null);   // a link to a hidden section (#dsh-learn) shows it for this visit
+  // task #616 (pack 01): Your money's figures (asked once for its five tabs), its tab (the persona's default), the expanded view and the account chooser
+  const money = useMoney({ pick, held: heldPick, followed: followedPick, watch: watchSet, rows, funds: has(PLAN_FOR_PORTFOLIO) });
+  const [mTab, setMTab] = useState<MoneyTab>(L.tab);
+  useEffect(() => setMTab(L.tab), [L.person, L.tab]);
+  const [mx, setMx] = useState(false), [accts, setAccts] = useState(false);
+  // task #616 (pack 02): Your week ahead reads the exchange filings of every company held and followed (all accounts, like Steps 2 to 5)
+  const week = useWeek(symbols);
+  // task #616 (pack 05): Dividends this financial year, from the chosen portfolios' own dated buys and sales; "of your N companies" counts the shares held now
+  const heldNow = useMemo(() => new Set(qtyPick.keys()), [qtyPick]);
+  const income = useIncome(pick.holdings, heldNow, week.d?.records);
+  // task #616 (pack 03): Alerts opens by itself on an alert since the last look; otherwise as the member left it (Hide / Show, kept with the layout)
+  const al = useAlertsSection();
+  const [alSet, setAlSet] = useState<boolean | null>(null);
+  const alOpen = alSet ?? (al.nNew > 0 || L.alertsOpen);
+  const alToggle = () => { const next = !alOpen; setAlSet(next); setL({ ...L, alertsOpen: next }); };
+  const watchOnly = useMemo(() => new Set([...watchSet].filter((s) => !pf.holdings.some((h) => h.symbol === s))), [watchSet, pf.holdings]);
   const endTour = useCallback(() => { setTour(false); if (!prefs.get().dashLayout.tour) prefs.set({ dashLayout: { ...prefs.get().dashLayout, tour: true } }); }, []);
   useEffect(() => { if (ready && user && !L.tour && !DEMO) { const t = window.setTimeout(() => { if (!prefs.get().dashLayout.tour) setTour(true); }, 1500); return () => clearTimeout(t); } }, [ready, user]);   // eslint-disable-line react-hooks/exhaustive-deps
   // task #315: Learn → Your bookmark (lib/nav.ts) and the Word of the Day panel open /dashboard#dsh-learn: bring the Learn card into view once it is drawn,
@@ -223,13 +245,13 @@ export function Dashboard() {
   };
   // task #616 (pack 00): today's cards sit in the 14 numbered sections until each section's own part is built, so nothing disappears.
   // A section with nothing to show yet (Week ahead, Funds, Dividends, Screens) is left out of the page and the section bar, and Customise says it is being built.
-  const inSlot = (id: FdId) => shown.filter((w) => (FD_SLOTS[id] as readonly string[]).includes(w.id) && !(L.density === "compact" && COMPACT_DROP.has(w.id)));
-  const hasFd = (id: FdId) => inSlot(id).length > 0;
+  const inSlot = (id: FdId) => shown.filter((w) => (FD_SLOTS[id] as readonly string[]).includes(w.id) && !FD_OWN[id]?.has(w.id) && !(L.density === "compact" && COMPACT_DROP.has(w.id)));
+  const hasFd = (id: FdId) => !!FD_OWN[id] || inSlot(id).length > 0;
   const rowsFd = fdRows(forced ? { ...L, hidden: L.hidden.filter((x) => x !== forced) } : L, hasFd);
   const shownFd = (id: FdId) => rowsFd.some((r) => r.id === id);
   const drawn = only ? rowsFd.filter((r) => r.id === only) : rowsFd;
-  const fromNews = symbols.length > 0 && inSlot("news").some((b) => b.id === "resultstoday" || b.id === "filings")
-    ? <Dd k="From" value={ui.who} onChange={(v) => setUi({ who: v })} options={[{ v: "market", label: "Market" }, { v: "mine", label: "My stocks" }]} label={`From: ${ui.who === "mine" ? "My stocks" : "Market"} (results and filings)`} /> : null;
+  // task #616 (pack 04): Your stocks · Whole market (kept with the dashboard settings, as the old "From" choice was); without stocks it is the whole market
+  const newsScope: "mine" | "market" = symbols.length > 0 ? ui.who : "market";
   return (
     <DashCardsProvider userId={user.id}>
     <DxProvider>
@@ -237,8 +259,8 @@ export function Dashboard() {
       <HiddenAmountsBar />
       {fdPreOpen() && <PreOpen />}
       <FdHead greeting={`${greetingWord(istHour())}${name ? `, ${name}` : ""}`} line={sub} open={idx.data ? idx.data.marketOpen : null} layout={L}
-        onPerson={(k) => setL(fdPreset(k, L.tour))} onDensity={(d) => setL({ ...L, density: d, person: "own" })} onCustomise={() => setEdit(true)} onTour={() => setTour(true)}
-        setup={<SetupChip steps={setup.steps} n={setup.n} />} extra={<HideAmountsButton />} />
+        onPerson={(k) => setL({ ...fdPreset(k, L.tour), alertsOpen: L.alertsOpen })} onDensity={(d) => setL({ ...L, density: d, person: "own" })} onCustomise={() => setEdit(true)} onTour={() => setTour(true)}
+        setup={<SetupChip steps={setup.steps} n={setup.n} />} />
       {edit && <FdCustomise layout={L} has={hasFd} onChange={setL} onDone={() => { setEdit(false); if (params.has("edit")) setParams({}, { replace: true }); }} />}
       <FiveFigures held={qtyPick} follow={symbols} shown={shownFd} onGo={(id) => { setOnly(null); requestAnimationFrame(() => fdJump(id)); }} />
       {/* task #551: the headline of the member's AI portfolio summary and its top "Worth reviewing first" item, linking to the card */}
@@ -249,16 +271,43 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} right={r.id === "news" ? fromNews : undefined}>
-              <div className="dsh-grid fd-in">
-                {r.id === "money" && blocks.some((b) => PICKED.has(b.id)) && <div className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} /></div>}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : undefined}
+              right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
+                <a role="menuitem" href="/results">Open Results</a>
+                <a role="menuitem" href="/ipo">Open the IPO calendar</a>
+                <a role="menuitem" href="/news">Open News &amp; filings</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "news"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "income" ? <IncomeTools d={income} menu={<>
+                <a role="menuitem" href="/holdings#dividends">Open Dividends on Equity portfolio</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "income"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "money" ? <MoneyTools tab={mTab} onTab={setMTab} counts={money.counts} onExpand={() => setMx(true)} menu={<>
+                <button type="button" role="menuitem" onClick={() => setAccts(!accts)}>{accts ? "Close the account chooser" : "Choose which accounts count"}</button>
+                <a role="menuitem" href="/my-investments">Open All my investments</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "money"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "week" ? <WeekTools d={week} menu={<>
+                <a role="menuitem" href="/results">Open the Results calendar</a>
+                <a role="menuitem" href="/news">Open News &amp; filings</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "week"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "alerts" ? <AlertsTools d={al} open={alOpen} onToggle={alToggle} menu={<>
+                <a role="menuitem" href="/alerts">Open alerts</a>
+                <a role="menuitem" href="/sectors">Open Sector Pulse</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "alerts"], person: "own" })}>Hide this section</button></>} /> : undefined}>
+              {r.id === "money" && <>
+                {accts && <div className="dsh-grid fd-in"><div className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} /></div></div>}
+                <MoneyBody d={money} tab={mTab} compact={L.density === "compact"} /></>}
+              {r.id === "week" && <WeekBody w={week} watch={watchOnly} />}
+              {r.id === "alerts" && (alOpen ? <AlertsBody d={al} /> : <AlertsFolded d={al} onOpen={alToggle} />)}
+              {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
+              {r.id === "income" && <IncomeBody d={income} />}
+              {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
                 {cellsOf(blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + (r.w === "half" ? "full" : c.size) + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>)}
-              </div>
+              </div>}
             </FdSection>);
         })}
         {!rowsFd.length && <section className="fd-card full" id="fd-empty"><h2 className="fd-serif">Nothing to show here</h2><p className="fd-note">Every section is switched off. <button type="button" className="fd-lk" onClick={() => setEdit(true)}>Open Customise</button> to turn some on.</p></section>}
       </div>
       {tour && <Tour onEnd={endTour} />}
+      {mx && <MoneyExpanded d={money} tab={mTab} onClose={() => setMx(false)} />}
       <PageFaqs inline />
       <PageDisclaimer inline />{/* task #607: the Disclaimer box straight under the questions, then the sources line, as on the Mutual fund pages */}
       <p className="dsh-fine">Describes prices, flows and company health from filings and prices; not a recommendation. Information only, not investment advice.</p>

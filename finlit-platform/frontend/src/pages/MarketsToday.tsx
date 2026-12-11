@@ -28,6 +28,7 @@ import { useDocTitle } from "../lib/title";
 import "../styles/sectors.css";
 import "../styles/markets-today.css";
 import { capFirst } from "../lib/dots";
+import { SeasonLink } from "../p1/season/SeasonLink";   // task #621, pack 03: the one link to Seasonality and cycles (p1_season)
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const dm = (iso: string | null | undefined) => (iso ? `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}` : "");
@@ -257,6 +258,7 @@ export function MarketsToday({ home = false }: { home?: boolean }) {
     <div className="mkt wrap">
       {/* task #542, items 19 and 39 (M19, M39): the site's standard page header card and the standard page width, in two columns on a wide screen */}
       <PageHeader plan="free" title="Markets today" description={DESC} meta={when || undefined} links={["/fii-dii", "/macro", "/results"]} />
+      <SeasonLink />
       <div className="mkt-cols">
         <div className="mkt-col">
           <NiftyCard />

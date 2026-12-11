@@ -2,7 +2,7 @@
 // Task #183 part 2 (MF portfolio), M6 Mix & overlap: the look-through grid (macro sector · 12 | sector · 22 × size, chips with the plan's reading, "+N more ▾",
 // totals that add up to the list's share in shares), the six readings, the three sub-tabs (opened by the sections bar), the pair reader, shared stocks,
 // company sizes with the ₹ note, the biggest stocks (5, then Show all) and the trend (Gold; a lock card below Gold).
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: null }) }));
@@ -57,7 +57,7 @@ describe("What they own (M6, step 1)", () => {
     expect(document.querySelectorAll(".mfm-g tbody tr")).toHaveLength(8);
     fireEvent.click(screen.getByRole("button", { name: "Show all 10 sectors ▾" }));
     expect(document.querySelectorAll(".mfm-g tbody tr")).toHaveLength(10);
-    expect(screen.getByText("Sector 0").parentElement!.textContent).toBe("Sector 0Financial Services");      // the macro sector named under a sector
+    expect(within(document.querySelector("table.mfm-g") as HTMLElement).getByText("Sector 0").parentElement!.textContent).toBe("Sector 0Financial Services");      // the macro sector named under a sector
   });
 });
 
