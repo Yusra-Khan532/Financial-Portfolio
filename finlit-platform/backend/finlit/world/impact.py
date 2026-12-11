@@ -31,8 +31,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
-import orjson
-
+from .. import jsonx
 from . import entity_data as ED
 from . import tag_data as T
 from .coverage import DRIVER_RULES, THEME_MIN
@@ -71,7 +70,7 @@ def _norm_all(xs: Iterable[str]) -> Tuple[str, ...]:
 
 def rules_version() -> str:
     """The version stamp of the rules: tag_data's VERSION and a hash of every rule, weight and theme it reads, so any edit retags the open stories."""
-    body = orjson.dumps([T.VERSION, T.RULES, T.PROVIDERS, T.ENTITY_KIND, [T.SURE, T.CUE_CTX, T.CUE_BARE, T.THEME, T.PROVIDER, T.SHOW_MIN,
+    body = jsonx.dumps([T.VERSION, T.RULES, T.PROVIDERS, T.ENTITY_KIND, [T.SURE, T.CUE_CTX, T.CUE_BARE, T.THEME, T.PROVIDER, T.SHOW_MIN,
                                                                            T.CTX_ENTITY, T.EXTRA_METHOD, T.EXTRA_ITEM],
                          {k: [list(v["themes"]), list(v.get("where") or ())] for k, v in sorted(DRIVER_RULES.items())}, THEME_MIN])
     return f"{T.VERSION}:{hashlib.sha1(body, usedforsecurity=False).hexdigest()[:10]}"   # a change stamp, not security
@@ -302,8 +301,8 @@ SELECT * FROM (
 def _extra(v: Any) -> Dict[str, Any]:
     if isinstance(v, (str, bytes)):
         try:
-            v = orjson.loads(v)
-        except orjson.JSONDecodeError:
+            v = jsonx.loads(v)
+        except jsonx.JSONDecodeError:
             return {}
     return v if isinstance(v, dict) else {}
 

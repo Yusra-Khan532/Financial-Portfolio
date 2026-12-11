@@ -21,8 +21,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
-import orjson
-
+from .. import jsonx
 from . import series
 
 log = logging.getLogger("finlit.world.quotes")
@@ -119,7 +118,7 @@ async def _eodhd(client, clock, key: str, code: str, start: date, redis=None) ->
     try:
         raw = await redis.get(ck) if redis is not None else None
         if raw:
-            kept = {date.fromisoformat(d): float(v) for d, v in orjson.loads(raw)}
+            kept = {date.fromisoformat(d): float(v) for d, v in jsonx.loads(raw)}
             return kept, None if kept else "EODHD returned no closes for this series."
     except Exception:   # the keep is a convenience
         pass
@@ -132,7 +131,7 @@ async def _eodhd(client, clock, key: str, code: str, start: date, redis=None) ->
         return {}, "EODHD answered with something other than its data; the next run asks again."
     if redis is not None:   # an empty answer is kept too, so a code with no closes is not asked again every run (20 calls a day)
         try:
-            await redis.set(ck, orjson.dumps([(d.isoformat(), v) for d, v in sorted(pts.items())]), ex=EODHD_KEEP)
+            await redis.set(ck, jsonx.dumps([(d.isoformat(), v) for d, v in sorted(pts.items())]), ex=EODHD_KEEP)
         except Exception:
             pass
     return pts, why

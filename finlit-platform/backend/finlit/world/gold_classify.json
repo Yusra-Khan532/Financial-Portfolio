@@ -1,0 +1,670 @@
+{
+ "version": "2026-12-10.1",
+ "engine": "2026-12-10.1",
+ "how": "Recorded answers of the classify task for the gold-set stories FinLit's rules send to the AI router (85 of 300). Written by the building session of task #643 reading each headline under the classify prompt, not by a live provider: 8 answers disagree with the gold label and 4 carry an id that was not offered, so the checks are exercised. `python -m finlit.worker world-classify-record` replaces them with a live provider's answers through the AI router.",
+ "answers": {
+  "g003": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cur:INR",
+    "cty:US",
+    "cb:rbi"
+   ],
+   "confidence": "high"
+  },
+  "g007": {
+   "type": "none",
+   "entities": [
+    "cmd:crude"
+   ],
+   "confidence": "medium"
+  },
+  "g012": {
+   "type": "regulator-rule",
+   "entities": [
+    "cmd:gold"
+   ],
+   "confidence": "high"
+  },
+  "g014": {
+   "type": "none",
+   "entities": [
+    "cty:IN"
+   ],
+   "confidence": "medium"
+  },
+  "g017": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cur:INR",
+    "cur:USD",
+    "cb:rbi"
+   ],
+   "confidence": "high"
+  },
+  "g023": {
+   "type": "none",
+   "entities": [
+    "cur:MYR",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g025": {
+   "type": "none",
+   "entities": [
+    "cty:US",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g026": {
+   "type": "none",
+   "entities": [
+    "cty:EM",
+    "cur:USD"
+   ],
+   "confidence": "medium"
+  },
+  "g027": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cmd:gold",
+    "cb:fed",
+    "cty:IN"
+   ],
+   "confidence": "high"
+  },
+  "g028": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cb:fed",
+    "cty:IN",
+    "idx:SNSXSENSEX",
+    "idx:NIF50"
+   ],
+   "confidence": "high"
+  },
+  "g030": {
+   "type": "none",
+   "entities": [
+    "cb:fed",
+    "fac:fpi-flows",
+    "idx:SNSXSENSEX",
+    "idx:NIF50"
+   ],
+   "confidence": "medium"
+  },
+  "g033": {
+   "type": "none",
+   "entities": [
+    "co:ICICIBANK",
+    "co:HDFCBANK",
+    "co:AXISBANK",
+    "xco:morgan-stanley",
+    "co:KOTAKBANK"
+   ],
+   "confidence": "medium"
+  },
+  "g035": {
+   "type": "none",
+   "entities": [
+    "cur:INR",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g038": {
+   "type": "none",
+   "entities": [
+    "co:UNIONBANK",
+    "cur:USD",
+    "cb:rbi"
+   ],
+   "confidence": "medium"
+  },
+  "g039": {
+   "type": "none",
+   "entities": [
+    "cb:rbi",
+    "sec:IN050102"
+   ],
+   "confidence": "medium"
+  },
+  "g040": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cb:rbi",
+    "fac:in-repo"
+   ],
+   "confidence": "high"
+  },
+  "g044": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "idx:SNSXSENSEX",
+    "cmd:crude",
+    "cb:rbi"
+   ],
+   "confidence": "medium"
+  },
+  "g045": {
+   "type": "none",
+   "entities": [
+    "cur:INR",
+    "cur:USD"
+   ],
+   "confidence": "medium"
+  },
+  "g047": {
+   "type": "regulator-rule",
+   "entities": [
+    "cb:rbi",
+    "sec:IN050102"
+   ],
+   "confidence": "high"
+  },
+  "g048": {
+   "type": "regulator-rule",
+   "entities": [
+    "cb:rbi"
+   ],
+   "confidence": "high"
+  },
+  "g050": {
+   "type": "none",
+   "entities": [
+    "cb:rbi"
+   ],
+   "confidence": "medium"
+  },
+  "g051": {
+   "type": "none",
+   "entities": [
+    "cb:rbi",
+    "per:nirmala-sitharaman"
+   ],
+   "confidence": "medium"
+  },
+  "g052": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cmd:gold",
+    "cb:rbi"
+   ],
+   "confidence": "low"
+  },
+  "g056": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cb:rbi"
+   ],
+   "confidence": "high"
+  },
+  "g057": {
+   "type": "none",
+   "entities": [
+    "per:sanjay-malhotra",
+    "cb:rbi"
+   ],
+   "confidence": "medium"
+  },
+  "g058": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "sec:IN0205",
+    "cb:rbi",
+    "fac:in-repo"
+   ],
+   "confidence": "high"
+  },
+  "g059": {
+   "type": "regulator-action",
+   "entities": [
+    "cb:rbi"
+   ],
+   "confidence": "high"
+  },
+  "g060": {
+   "type": "cb-rate-decision",
+   "entities": [
+    "cb:rbi",
+    "fac:in-repo"
+   ],
+   "confidence": "high"
+  },
+  "g063": {
+   "type": "none",
+   "entities": [
+    "per:donald-trump",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g071": {
+   "type": "none",
+   "entities": [
+    "cty:IN"
+   ],
+   "confidence": "medium"
+  },
+  "g072": {
+   "type": "none",
+   "entities": [
+    "cty:CN",
+    "cmd:copper"
+   ],
+   "confidence": "medium"
+  },
+  "g076": {
+   "type": "none",
+   "entities": [],
+   "confidence": "medium"
+  },
+  "g080": {
+   "type": "tariff",
+   "entities": [
+    "cty:US",
+    "cty:IN"
+   ],
+   "confidence": "high"
+  },
+  "g084": {
+   "type": "none",
+   "entities": [
+    "cmd:crude",
+    "cmd:natgas"
+   ],
+   "confidence": "medium"
+  },
+  "g093": {
+   "type": "tech-export-control",
+   "entities": [
+    "per:donald-trump",
+    "xco:nvidia",
+    "cty:CN"
+   ],
+   "confidence": "high"
+  },
+  "g096": {
+   "type": "none",
+   "entities": [
+    "xco:apple"
+   ],
+   "confidence": "medium"
+  },
+  "g099": {
+   "type": "none",
+   "entities": [
+    "cb:fed",
+    "xco:nvidia"
+   ],
+   "confidence": "medium"
+  },
+  "g102": {
+   "type": "none",
+   "entities": [],
+   "confidence": "medium"
+  },
+  "g115": {
+   "type": "none",
+   "entities": [
+    "cmd:crude",
+    "place:middle-east"
+   ],
+   "confidence": "medium"
+  },
+  "g118": {
+   "type": "none",
+   "entities": [
+    "cmd:crude"
+   ],
+   "confidence": "medium"
+  },
+  "g126": {
+   "type": "opec-decision",
+   "entities": [
+    "cmd:brent",
+    "body:opec"
+   ],
+   "confidence": "high"
+  },
+  "g134": {
+   "type": "none",
+   "entities": [
+    "co:RELIANCE",
+    "co:BHARTIARTL"
+   ],
+   "confidence": "medium"
+  },
+  "g143": {
+   "type": "trade-remedy",
+   "entities": [
+    "cmd:steel",
+    "cty:CN"
+   ],
+   "confidence": "high"
+  },
+  "g144": {
+   "type": "none",
+   "entities": [
+    "cmd:iron-ore",
+    "cty:CN",
+    "cmd:steel"
+   ],
+   "confidence": "medium"
+  },
+  "g146": {
+   "type": "none",
+   "entities": [
+    "co:HINDALCO",
+    "cmd:aluminium",
+    "cmd:aluminium-x"
+   ],
+   "confidence": "medium"
+  },
+  "g147": {
+   "type": "tariff",
+   "entities": [
+    "cty:IN",
+    "cty:EU"
+   ],
+   "confidence": "medium"
+  },
+  "g159": {
+   "type": "earnings",
+   "entities": [
+    "xco:cognizant"
+   ],
+   "confidence": "high"
+  },
+  "g163": {
+   "type": "none",
+   "entities": [
+    "fac:us10y",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g164": {
+   "type": "market-move",
+   "entities": [
+    "fac:us10y"
+   ],
+   "confidence": "high"
+  },
+  "g166": {
+   "type": "none",
+   "entities": [
+    "fac:dxy",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g170": {
+   "type": "none",
+   "entities": [
+    "body:un"
+   ],
+   "confidence": "medium"
+  },
+  "g173": {
+   "type": "none",
+   "entities": [],
+   "confidence": "medium"
+  },
+  "g176": {
+   "type": "none",
+   "entities": [
+    "co:ADANIPORTS"
+   ],
+   "confidence": "medium"
+  },
+  "g180": {
+   "type": "none",
+   "entities": [
+    "cmd:petrol",
+    "cmd:diesel"
+   ],
+   "confidence": "medium"
+  },
+  "g185": {
+   "type": "cb-guidance",
+   "entities": [
+    "per:jerome-powell",
+    "cb:fed"
+   ],
+   "confidence": "high"
+  },
+  "g189": {
+   "type": "none",
+   "entities": [
+    "co:TATACHEM",
+    "cty:CN"
+   ],
+   "confidence": "medium"
+  },
+  "g193": {
+   "type": "none",
+   "entities": [
+    "co:BHARTIARTL",
+    "co:IDEA"
+   ],
+   "confidence": "medium"
+  },
+  "g195": {
+   "type": "none",
+   "entities": [
+    "co:WIPRO",
+    "co:INFY",
+    "co:TCS",
+    "cty:US"
+   ],
+   "confidence": "low"
+  },
+  "g199": {
+   "type": "none",
+   "entities": [
+    "co:RECLTD",
+    "co:PFC",
+    "co:IRFC"
+   ],
+   "confidence": "medium"
+  },
+  "g200": {
+   "type": "none",
+   "entities": [
+    "co:IREDA"
+   ],
+   "confidence": "medium"
+  },
+  "g201": {
+   "type": "none",
+   "entities": [
+    "co:HINDCOPPER",
+    "cmd:copper"
+   ],
+   "confidence": "medium"
+  },
+  "g208": {
+   "type": "none",
+   "entities": [
+    "co:PIDILITIND"
+   ],
+   "confidence": "medium"
+  },
+  "g213": {
+   "type": "none",
+   "entities": [
+    "co:CONCOR"
+   ],
+   "confidence": "medium"
+  },
+  "g214": {
+   "type": "none",
+   "entities": [
+    "co:SHRIRAMFIN"
+   ],
+   "confidence": "medium"
+  },
+  "g216": {
+   "type": "none",
+   "entities": [
+    "co:UNIONBANK"
+   ],
+   "confidence": "medium"
+  },
+  "g222": {
+   "type": "none",
+   "entities": [
+    "co:RELIANCE"
+   ],
+   "confidence": "medium"
+  },
+  "g223": {
+   "type": "none",
+   "entities": [
+    "co:OBEROIRLTY"
+   ],
+   "confidence": "medium"
+  },
+  "g224": {
+   "type": "none",
+   "entities": [
+    "co:PRESTIGE"
+   ],
+   "confidence": "medium"
+  },
+  "g226": {
+   "type": "none",
+   "entities": [
+    "co:OLAELEC",
+    "co:ATHERENERG"
+   ],
+   "confidence": "medium"
+  },
+  "g234": {
+   "type": "none",
+   "entities": [
+    "cty:BR",
+    "cur:BRL"
+   ],
+   "confidence": "medium"
+  },
+  "g243": {
+   "type": "none",
+   "entities": [
+    "cmd:natgas"
+   ],
+   "confidence": "medium"
+  },
+  "g247": {
+   "type": "merger-acquisition",
+   "entities": [
+    "per:elon-musk"
+   ],
+   "confidence": "high"
+  },
+  "g264": {
+   "type": "none",
+   "entities": [
+    "place:hormuz"
+   ],
+   "confidence": "medium"
+  },
+  "g267": {
+   "type": "none",
+   "entities": [
+    "co:LICHSGFIN"
+   ],
+   "confidence": "medium"
+  },
+  "g270": {
+   "type": "none",
+   "entities": [
+    "sec:IN0301",
+    "cmd:crude"
+   ],
+   "confidence": "medium"
+  },
+  "g276": {
+   "type": "pmi-data",
+   "entities": [
+    "cb:ecb"
+   ],
+   "confidence": "low"
+  },
+  "g282": {
+   "type": "market-move",
+   "entities": [
+    "cty:US",
+    "cmd:crude",
+    "cty:VE"
+   ],
+   "confidence": "medium"
+  },
+  "g285": {
+   "type": "none",
+   "entities": [
+    "cmd:gold",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g286": {
+   "type": "none",
+   "entities": [
+    "cur:USD",
+    "cb:fed"
+   ],
+   "confidence": "medium"
+  },
+  "g287": {
+   "type": "none",
+   "entities": [
+    "cmd:crude",
+    "cty:US"
+   ],
+   "confidence": "medium"
+  },
+  "g291": {
+   "type": "none",
+   "entities": [
+    "cty:IN",
+    "sec:IN030103",
+    "cmd:crude"
+   ],
+   "confidence": "medium"
+  },
+  "g294": {
+   "type": "none",
+   "entities": [
+    "cmd:wheat"
+   ],
+   "confidence": "medium"
+  },
+  "g295": {
+   "type": "none",
+   "entities": [
+    "cty:AU",
+    "cty:CN",
+    "cmd:iron-ore"
+   ],
+   "confidence": "medium"
+  },
+  "g296": {
+   "type": "none",
+   "entities": [
+    "cur:USD"
+   ],
+   "confidence": "medium"
+  },
+  "g297": {
+   "type": "none",
+   "entities": [
+    "cur:CNY"
+   ],
+   "confidence": "medium"
+  }
+ }
+}

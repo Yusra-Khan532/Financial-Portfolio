@@ -227,7 +227,7 @@ async def test_a_story_summary_only_from_the_router_and_only_when_it_passes(stor
         out = await cluster.summarise(store, T, router=good)
         assert out == {"asked": 1, "written": 1} and good.calls[0][0] == "card"
         s = await _story(store, ids[EVENT[0][4]])
-        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · Not reviewed" and s["summary_version"] == s["version"]
+        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · not reviewed" and s["summary_version"] == s["version"]
         assert not wording.problems(s["summary"])
         assert (await cluster.summarise(store, T, router=good))["asked"] == 0                         # one summary a version
         prompt = good.calls[0][1]
@@ -244,7 +244,10 @@ async def test_the_stories_view_shows_headline_link_outlet_and_never_a_tip(store
         ids = await _seed(store, EVENT + OTHERS)
         await cluster.run(store, now=T, embedder=None, summaries=False)
         v = await stories_view.latest(store, now=T, limit=50)
-        top = v["stories"][0]
+        # task #646 (D111): importance v2 ranks the RBI's rate decision (a market event reaching many sectors, from its official source) above
+        # the seven-outlet joint venture of one company; both are on the desk
+        assert v["stories"][0]["title"] == "RBI keeps repo rate unchanged at 5.25 per cent"
+        top = next(s for s in v["stories"] if s["title"] == EVENT[0][4])
         assert top["title"] == EVENT[0][4] and top["official"] and top["officialSource"] == {x["id"]: x for x in register.seed()}["bse-notices"]["name"]
         assert top["lead"]["kind"] == "official" and top["lead"]["url"].startswith("https://") and top["summary"] is None
         assert top["facts"].startswith(f"Reported by {len(EVENT)} outlets since 05:30 IST. Official release from ") and "Aether Industries" in top["facts"]
@@ -344,3 +347,52 @@ def test_a_dated_daily_column_is_a_new_story_each_day_and_broad_names_count_half
     assert cluster.match(b, s2) is None                                                               # gold alone is half a name: cosine 0.83 is not enough
     b.broad = frozenset()
     assert cluster.match(b, s2) == ("entities", 0.83)
+
+
+# ------------------------------------------------------------------------------------------------ memory (10 Dec 2026: three runs killed in a row)
+def test_stored_vectors_are_kept_as_4_byte_floats_and_compare_the_same():
+    from array import array
+    a, b = [0.6, 0.8, 0.0], [0.8, 0.6, 0.0]
+    ca, cb = cluster.compact(a), cluster.compact(b)
+    assert isinstance(ca, array) and ca.typecode == "f" and len(ca) == 3
+    assert abs(embed.cosine(ca, cb) - embed.cosine(a, b)) < 1e-6 and abs(embed.cosine(ca, b) - 0.96) < 1e-6
+    assert cluster.compact(None) == () and cluster.compact([]) == () and embed.cosine(cluster.compact(None), cb) == 0.0
+
+
+def test_an_open_storys_member_takes_a_few_kb_not_a_list_of_python_floats():
+    import random
+    import tracemalloc
+    rnd = random.Random(7)
+    rows = [{"id": i, "kind": "media", "tip_flag": False, "published_at": T, "title": f"Aether and BASF form specialty chemicals venture {i}",
+             "title_simhash": rnd.getrandbits(63), "language": "en", "story_id": i // 5, "ents": [f"{i % 50}|company"],
+             "vec": [round(rnd.uniform(-0.1, 0.1), 5) for _ in range(embed.DIMS)]} for i in range(1000)]
+    tracemalloc.start()
+    try:
+        before = tracemalloc.get_traced_memory()[0]
+        its = [cluster._it(r) for r in rows]
+        per_item = (tracemalloc.get_traced_memory()[0] - before) / len(its)
+    finally:
+        tracemalloc.stop()
+    assert per_item < 5000, per_item          # a list of 384 Python floats alone is about 12 KB
+    assert all(len(it.vec) == embed.DIMS for it in its)
+
+
+@pytest.mark.asyncio
+async def test_open_stories_read_in_small_chunks_place_a_late_report_the_same_way(monkeypatch, store):  # noqa: F811
+    await _clean(store)
+
+    def fake(texts):
+        return [[1.0, 0.0] if "BASF" in t or "Aether" in t else [0.0, 1.0] for t in texts]
+    fake.version = "fake-v1"
+    try:
+        ids = await _seed(store, EVENT + OTHERS)
+        await cluster.run(store, now=T, embedder=fake, summaries=False)
+        s = await _story(store, ids[EVENT[0][4]])
+        monkeypatch.setattr(cluster, "OLD_CHUNK", 1)          # every member read on its own: the chunks must add up to the whole
+        late = await _seed(store, [(301, "scmp", "South China Morning Post", "scmp.com", "BASF picks India's Aether for specialty chemicals joint venture", "media", (AETHER, BASF), "en")])
+        out = await cluster.run(store, now=T, embedder=fake, summaries=False)
+        assert out["status"] == "ok" and out["items"] == 1
+        s2 = await _story(store, next(iter(late.values())))
+        assert s2["id"] == s["id"] and s2["outlets"] == s["outlets"] + 1
+    finally:
+        await _clean(store)

@@ -16,8 +16,7 @@ from typing import Any, Dict, List, Mapping, Optional
 from urllib.parse import quote
 
 import httpx
-import orjson
-
+from .. import jsonx
 from .. import netguard
 from .providers import Kind
 
@@ -39,6 +38,7 @@ class Reply:
     text: str
     status: int
     headers: Dict[str, str] = field(default_factory=dict)
+    usage: Dict[str, int] = field(default_factory=dict)      # {"in": prompt tokens, "out": answer tokens} when the provider says (Part 13b)
 
 
 class ProviderError(Exception):
@@ -100,8 +100,8 @@ def classify(status: int, headers: Mapping[str, str], text: str) -> ProviderErro
     """The error for a failed answer: QuotaError for a 429, a 402, or a 403/400 whose message names a quota; ProviderError for anything else."""
     h = {str(k).lower(): str(v) for k, v in (headers or {}).items()}
     try:
-        body = orjson.loads(text) if text else None
-    except orjson.JSONDecodeError:
+        body = jsonx.loads(text) if text else None
+    except jsonx.JSONDecodeError:
         body = None
     msg = _message(body, text or "")
     low = msg.lower()
@@ -165,11 +165,31 @@ def _text(kind: Kind, body: Any) -> str:
     return "".join(str(b.get("text") or "") for b in (body.get("content") or []) if isinstance(b, dict) and b.get("type", "text") == "text")
 
 
+def _int(v: Any) -> Optional[int]:
+    return int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0 else None
+
+
+def usage_of(kind: Kind, body: Any) -> Dict[str, int]:
+    """The tokens the provider says the call used: {"in": n, "out": n}, or {} when it gives none (Part 13b records them per report)."""
+    if not isinstance(body, dict):
+        return {}
+    if kind.style == "openai":
+        u = body.get("usage") or {}
+        a, b = _int(u.get("prompt_tokens")), _int(u.get("completion_tokens"))
+    elif kind.style == "gemini":
+        u = body.get("usageMetadata") or {}
+        a, b = _int(u.get("promptTokenCount")), _int(u.get("candidatesTokenCount"))
+    else:
+        u = body.get("usage") or {}
+        a, b = _int(u.get("input_tokens")), _int(u.get("output_tokens"))
+    return {"in": a, "out": b or 0} if a is not None else {}
+
+
 async def complete(http: httpx.AsyncClient, kind: Kind, model: str, prompt: Prompt, env: Mapping[str, str]) -> Reply:
     """One call. Returns the answer's text and headers, or raises QuotaError / ProviderError (never retried here)."""
     url, headers, body = _request(kind, model, prompt, env)
     try:
-        r = await http.post(url, content=orjson.dumps(body), headers={**headers, "Content-Type": "application/json"})
+        r = await http.post(url, content=jsonx.dumps(body), headers={**headers, "Content-Type": "application/json"})
     except httpx.TimeoutException:
         raise ProviderError("No answer in time") from None
     except httpx.HTTPError as e:
@@ -178,10 +198,10 @@ async def complete(http: httpx.AsyncClient, kind: Kind, model: str, prompt: Prom
     if r.status_code >= 400:
         raise classify(r.status_code, hdrs, r.text)
     try:
-        data = orjson.loads(r.content)
-    except orjson.JSONDecodeError:
+        data = jsonx.loads(r.content)
+    except jsonx.JSONDecodeError:
         raise ProviderError(f"HTTP {r.status_code}: the answer was not JSON") from None
     text = _text(kind, data if isinstance(data, dict) else {})
     if not text.strip():
         raise ProviderError("An empty answer")
-    return Reply(text=text, status=r.status_code, headers=hdrs)
+    return Reply(text=text, status=r.status_code, headers=hdrs, usage=usage_of(kind, data))

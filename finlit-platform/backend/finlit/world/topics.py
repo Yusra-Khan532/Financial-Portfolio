@@ -44,7 +44,7 @@ TOPICS: Dict[str, Tuple[str, str, str]] = {
     # markets and prices
     "px-world-indices": ("markets", "World stock indices", "Closing levels of the major indices abroad"),
     "widget-live": ("markets", "Live prices board", "Live currency, crypto and index quotes on Markets today"),
-    "gift-nifty": ("markets", "GIFT Nifty and the overnight India signal", "How India may open, from GIFT Nifty and FinLit's own estimate"),
+    "gift-nifty": ("markets", "GIFT Nifty and the overnight India signal", "India's pre-open readings: GIFT Nifty and FinLit's own overnight estimate"),
     "fx-inr": ("markets", "Rupee reference rate", "The official rupee rates against the dollar and other currencies"),
     "fx-dollar": ("markets", "Dollar and major currencies", "The dollar against the euro, yen and other major currencies"),
     "brent": ("markets", "Brent and WTI crude", "Daily crude oil prices"),
@@ -67,6 +67,7 @@ TOPICS: Dict[str, Tuple[str, str, str]] = {
     "pmi": ("economy", "Business surveys", "Purchasing managers' surveys of factories and services"),
     "macro-japan": ("economy", "Japan economic data", "Official Japanese statistics"),
     "freight": ("economy", "Shipping and freight", "Container freight rates and traffic through the main sea routes"),
+    "em-economies": ("economy", "Emerging economies beside India", "Growth, inflation, the current account and reserves of India and sixteen other emerging economies"),
     # behind the scenes
     "entities": ("scenes", "Company and place names", "The names list that links a story to the companies and places in it"),
     "ai-llm": ("scenes", "AI writing help", "Sorting stories and drafting one-line summaries, labelled AI-assisted"),

@@ -19,7 +19,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 
 from .auth.routes import NO_STORE, Ctx, admin_ctx
@@ -213,4 +213,4 @@ async def report(pool) -> Dict[str, Any]:
 
 @admin.get("/storage")
 async def storage(request: Request, ctx: Ctx = Depends(admin_ctx)):
-    return Response(content=orjson.dumps(await report(request.app.state.store.pool), default=str), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(await report(request.app.state.store.pool), default=str), media_type="application/json", headers=NO_STORE)

@@ -17,11 +17,12 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.routes import fail
 from ..auth.service import current
+from . import flags
 from .api import desk_on
 from .offload import factors as F
 
@@ -48,6 +49,9 @@ METHOD = (
     "move of more than 35 log points in a session (a rise of about 42% or a fall of about 30%) is taken as a split or bonus and left out.",
 )
 NEEDED = "at least {need} needed for the {w}-session window"
+# Part 16 (D106): company-level statistics wait for the owner's world_company_stats switch; sector figures do not.
+HELD = ("Company-level statistics are not released yet: FinLit shows them once the FinLit team has checked them (the world_company_stats "
+        "switch). Sector figures are shown.")
 
 
 def _fmt_day(d: Optional[date]) -> str:
@@ -92,7 +96,7 @@ async def _gate(request: Request) -> None:
 
 
 def _snap_json(s: Dict[str, Any]) -> Dict[str, Any]:
-    fm = s["factors"] if isinstance(s["factors"], dict) else orjson.loads(s["factors"])
+    fm = s["factors"] if isinstance(s["factors"], dict) else jsonx.loads(s["factors"])
     return {"snapshotId": s["snapshot_id"], "asOf": s["as_of"].isoformat(), "scope": s["scope"], "methodVersion": s["method_version"],
             "computedAt": s["completed_at"].isoformat() if s["completed_at"] else None, "sectors": s["sectors"], "stocks": s["stocks"],
             "factors": [{"key": k, "label": F.FACTORS[k].label, "unit": f"% per {F.FACTORS[k].unit}", "source": (fm.get(k) or {}).get("source"),
@@ -146,6 +150,11 @@ async def betas(request: Request, entity: str = "", factor: str = "", window: in
         raise fail(400, "bad_factor", "No such factor.")
     if window and window not in F.WINDOWS:
         raise fail(400, "bad_window", "window is 250 or 750.")
+    etype, code = ((m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))) if m else ("", "")
+    if etype == "stock" and not await flags.company_stats_shown(request):   # Part 16: before the shared cache, which may hold an admin's copy
+        body = {"entity": {"type": etype, "code": code, "name": code}, "caption": CAPTION, "disclaimer": DISCLAIMER, "method": list(METHOD),
+                "snapshot": None, "rows": [], "why": HELD, "companyStats": {"shown": False, "why": HELD}}
+        return Response(content=jsonx.dumps(body), media_type="application/json", headers=HEADERS)
     store = request.app.state.store
     async with store.pool.acquire() as conn:
         newest = await conn.fetchval("SELECT snapshot_id FROM factor_beta_snapshots WHERE status = 'complete' ORDER BY as_of DESC, completed_at DESC LIMIT 1")
@@ -157,11 +166,10 @@ async def betas(request: Request, entity: str = "", factor: str = "", window: in
         if raw:
             return Response(content=raw, media_type="application/json", headers=HEADERS)
         if m:
-            etype, code = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
             body = await entity_view(conn, etype, code, factor or None, window or None)
         else:
             body = await overview(conn)
-    raw = orjson.dumps(body)
+    raw = jsonx.dumps(body)
     try:
         await store.redis.set(key, raw, ex=CACHE_SECONDS)
     except Exception:   # nosec B110 - the cache is a convenience

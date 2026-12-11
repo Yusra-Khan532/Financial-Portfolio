@@ -27,7 +27,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 
 import httpx
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
@@ -145,14 +145,14 @@ async def _yahoo(app) -> tuple[list[dict], list[str]]:
     try:
         raw = await redis.get(YAHOO_KEY)
         if raw:
-            body = orjson.loads(raw)
+            body = jsonx.loads(raw)
             return body["items"], body["missing"]
     except Exception:
         pass
     async with httpx.AsyncClient(timeout=15, follow_redirects=True, headers={"User-Agent": "FinLit (finlitventures.com) market data"}) as c:
         items, missing = await yahoo_cues(c)
     try:
-        await redis.set(YAHOO_KEY, orjson.dumps({"items": items, "missing": missing}), ex=YAHOO_TTL if items else 60)
+        await redis.set(YAHOO_KEY, jsonx.dumps({"items": items, "missing": missing}), ex=YAHOO_TTL if items else 60)
     except Exception:
         pass
     return items, missing
@@ -235,7 +235,7 @@ async def _live(app, conn) -> tuple[list[dict], str | None]:
     try:
         raw = await redis.get(LIVE_KEY)
         if raw:
-            body = orjson.loads(raw)
+            body = jsonx.loads(raw)
             return body["items"], body.get("note")
     except Exception:
         pass
@@ -249,7 +249,7 @@ async def _live(app, conn) -> tuple[list[dict], str | None]:
         log.info("global cues: quotes unavailable (%s)", type(e).__name__)
         items, note = [], "Live ETF prices could not be read right now; they come back by themselves."
     try:
-        await redis.set(LIVE_KEY, orjson.dumps({"items": items, "note": note}), ex=LIVE_TTL if items else 15)
+        await redis.set(LIVE_KEY, jsonx.dumps({"items": items, "note": note}), ex=LIVE_TTL if items else 15)
     except Exception:
         pass
     return items, note
@@ -270,4 +270,4 @@ async def global_cues(request: Request, _ctx: Ctx = Depends(lab_ctx)):
     if missing:
         body["notes"].append("Not answering right now: " + ", ".join(missing) + ". They come back by themselves.")
     body["groups"] = [g for g in body["groups"] if g["items"]]
-    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})

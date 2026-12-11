@@ -12,14 +12,15 @@ import { TIMING } from "../../lib/navMenu";
 
 export type MenuState = { open: string | null; pinned: boolean };
 export type MenuIntent = MenuState & {
-  hoverIn: (id: string) => void; keep: () => void; hoverOut: () => void; click: (id: string) => void;
+  /** `force` (task #630): close after the delay even when the menu was clicked open (the side menu's flyouts). */
+  hoverIn: (id: string) => void; keep: () => void; hoverOut: (force?: boolean) => void; click: (id: string) => void;
   restIntent: (id: string, x: number, y: number) => void; leaveRow: () => void; scrolled: () => void;
   pinOpen: (id: string) => void; closeIf: (id: string) => void; closeAll: () => void;
 };
 
 const isTop = (id: string | null) => !!id && id.startsWith("top:");
 
-export function useMenuIntent(timing: typeof TIMING = TIMING): MenuIntent {
+export function useMenuIntent(timing: { readonly [K in keyof typeof TIMING]: number } = TIMING): MenuIntent {
   const [state, setState] = useState<MenuState>({ open: null, pinned: false });
   const cur = useRef(state);
   const t = useRef({ open: 0, close: 0, scrollUntil: 0, hoverAt: 0, anchor: null as null | { id: string; x: number; y: number } });
@@ -28,10 +29,10 @@ export function useMenuIntent(timing: typeof TIMING = TIMING): MenuIntent {
   useEffect(() => () => clear(), []);
   const api = useMemo(() => {
     const openNow = (id: string) => { clear(); set({ open: id }); };
-    const hoverOut = () => {
+    const hoverOut = (force = false) => {
       window.clearTimeout(t.current.open);
       const top = isTop(cur.current.open);
-      if (cur.current.pinned && !top) return;
+      if (cur.current.pinned && !top && !force) return;
       window.clearTimeout(t.current.close);
       t.current.close = window.setTimeout(() => set({ open: null, pinned: false }), top ? timing.closeTop : timing.close);
     };

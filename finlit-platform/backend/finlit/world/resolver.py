@@ -25,8 +25,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
-
+from .. import jsonx
 from . import register
 from .adapters import SourceError, adapter_for
 from .adapters.http import Http
@@ -110,12 +109,12 @@ async def resolve_group(store, http: Http, grp: str, now: Optional[datetime] = N
                 "ON CONFLICT (grp) DO UPDATE SET serving = EXCLUDED.serving, serving_since = CASE WHEN world_groups.serving IS DISTINCT FROM EXCLUDED.serving "
                 "THEN EXCLUDED.serving_since ELSE COALESCE(world_groups.serving_since, EXCLUDED.serving_since) END, checked_at = EXCLUDED.checked_at, "
                 "newest_at = EXCLUDED.newest_at, items = EXCLUDED.items, tried = EXCLUDED.tried, note = EXCLUDED.note",
-                grp, row["id"], now, newest, orjson.dumps([i.to_json() for i in items]).decode(), orjson.dumps(tried).decode(), note)
+                grp, row["id"], now, newest, jsonx.dumps([i.to_json() for i in items]).decode(), jsonx.dumps(tried).decode(), note)
         else:
             note = "no source answered; the last items stay" if before and before["serving"] else "no source has answered yet"
             await conn.execute(
                 "INSERT INTO world_groups (grp, checked_at, tried, note) VALUES ($1, $2, $3::jsonb, $4) ON CONFLICT (grp) DO UPDATE SET "
-                "checked_at = EXCLUDED.checked_at, tried = EXCLUDED.tried, note = EXCLUDED.note", grp, now, orjson.dumps(tried).decode(), note)
+                "checked_at = EXCLUDED.checked_at, tried = EXCLUDED.tried, note = EXCLUDED.note", grp, now, jsonx.dumps(tried).decode(), note)
     try:
         await store.redis.delete(PUBLIC_CACHE)
     except Exception:

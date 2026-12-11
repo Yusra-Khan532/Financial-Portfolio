@@ -9,7 +9,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.lab import backtest as B
@@ -437,7 +437,7 @@ async def _seed(app, sym="BTTEST", n=700, candles_from=300):
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', 'price', $2, 'x', $3) "
                            "ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body",
-                           sym, orjson.dumps({"daily": daily}).decode(), datetime.now(timezone.utc))
+                           sym, jsonx.dumps({"daily": daily}).decode(), datetime.now(timezone.utc))
         await conn.executemany("INSERT INTO daily_candles (symbol, day, open, high, low, close, volume, exch) VALUES ($1, $2, $3, $4, $5, $6, $7, 'NSE') "
                                "ON CONFLICT (symbol, day) DO NOTHING",
                                [(sym, date.fromisoformat(t[i]), float(o[i]), float(h[i]), float(l[i]), float(c[i]), 100_000) for i in range(candles_from, n)])

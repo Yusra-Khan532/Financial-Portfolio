@@ -5,6 +5,7 @@
 import { useContext } from "react";
 import { TabGroup } from "../components/TabGroup";
 import { Gate, LockTier, OpenAccess } from "../components/Gate";
+import { AccountingChecks, NewBadge, useAccChecks } from "./p2/AccountingChecks";
 import { Icon } from "../lib/icons";
 import { fyLabel, type ProfitReality as PrModel } from "../lib/profitReality";
 import { earningsIntel } from "../lib/earningsIntel";
@@ -87,6 +88,7 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
   const { has } = useUI(), open = useContext(OpenAccess);
   const locked = !open && !has("gold");
   const pr = useProfitReality(symbol, lender), rc = useRevenueCashModel(symbol, lender, labels);
+  const acc = useAccChecks(symbol, !locked);   // Phase 2 pack 05 (switch p2_checks): null while off, and the section is today's
   const head = <div className="ec-h"><LockTier tier="gold" /></div>;
   if (locked) {
     return (
@@ -132,7 +134,11 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
         <PrWorking r={pr} lender={lender} /></section> },
         { key: "clean", label: "Is the profit clean?", content: <section className="ec-sec" aria-labelledby="ec-3"><h3 id="ec-3"><span className="ec-n">{lender ? 1 : 3}</span>Is the profit clean?</h3>
         <PrChart r={pr} lender={lender} /><PrOneOff r={pr} lender={lender} /></section> },
+        // Phase 2 pack 05: the fourth view, only while the switch is on (Next view then counts 1 of 4); "Profit against cash" stays the first view
+        ...(acc ? [{ key: "p2-checks", label: "Accounting checks", badge: <NewBadge />, content: <AccountingChecks c={acc} /> }] : []),
       ]} />}
+      {/* a lender has no view switch: the card follows its one step, as the last part of the section's views */}
+      {lender && acc && <AccountingChecks c={acc} alone />}
 
       {intel && intel.modules.length > 0 && (<section className="ec-sec" aria-labelledby="ec-4"><h3 id="ec-4"><span className="ec-n">{lender ? 2 : 4}</span>{intel.modules.length === 6 ? "Six checks" : "The checks"}</h3>
         <ul className="ei-mods ec-checks">{intel.modules.map((mo) => (

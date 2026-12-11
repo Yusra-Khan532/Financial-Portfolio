@@ -9,6 +9,7 @@ import { Link, useLocation } from "react-router";
 import { Icon } from "../../lib/icons";
 import { HUBS, chipFor, desktopSiteOn, setDesktopSite, toolsList } from "../../lib/mobileNav";
 import { OPEN_AI } from "../assistantEvents";
+import { panel } from "../../lib/pageFeedback";
 
 export { useIsPhone as usePhone } from "../PhoneFold";
 
@@ -41,6 +42,7 @@ export function HubChips() {
 }
 
 /** Pages with their own bar of actions along the bottom: the Tools button stays off there, so two floating layers never stack. */
+const HELP = [["query", "bubble", "Raise a Query"], ["feedback", "pencil", "Share feedback"]] as const;
 const OWN_BAR = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/;
 
 /** The floating Tools button (the team's suggestion, 23 Nov 2026): bottom right, above the tabs; tap for the tools, this page's first.
@@ -88,12 +90,15 @@ export function ToolsButton() {
     return () => removeEventListener("keydown", k);
   }, [open]);
   if (!on || OWN_BAR.test(pathname)) return null;
-  const rows = toolsList(pathname);
+  const rows = toolsList(pathname), help = !/^\/admin(\/|$)/.test(pathname);
   return <>
     <div className={"ma-scrim" + (open ? " show" : "")} onClick={() => setOpen(false)} aria-hidden="true" />
     <div className={"ma-fabp" + (open ? " show" : "")} ref={list} id="ma-tools" role="menu" aria-label="Tools" hidden={!open}>
-      {rows.map((t, i) => <Link key={t.to} to={t.to} role="menuitem" className={"ma-fr" + (t.here ? " here" : "")} style={{ "--i": rows.length - i } as React.CSSProperties} onClick={() => setOpen(false)}>
+      {rows.map((t, i) => <Link key={t.to} to={t.to} role="menuitem" className={"ma-fr" + (t.here ? " here" : "")} style={{ "--i": rows.length - i + (help ? HELP.length : 0) } as React.CSSProperties} onClick={() => setOpen(false)}>
         <span><Icon name={t.icon} /></span><b>{t.label}</b></Link>)}
+      {/* task #608: Raise a Query and Share feedback within reach from any part of a page on a phone too, in this list (no second floating button) */}
+      {help && HELP.map(([k, icon, label], i) => <button key={k} type="button" role="menuitem" className="ma-fr help" style={{ "--i": HELP.length - i } as React.CSSProperties} aria-haspopup="dialog"
+        onClick={() => { setOpen(false); panel.set(k); }}><span><Icon name={icon} /></span><b>{label}</b></button>)}
       <Link to="/tools" role="menuitem" className="ma-fr all" style={{ "--i": 0 } as React.CSSProperties} onClick={() => setOpen(false)}><span><Icon name="grid" /></span><b>All tools</b></Link>
     </div>
     <button ref={btn} type="button" className={"ma-fab" + (open ? " open" : "") + ((hid || typing) && !open ? " hid" : "")} aria-expanded={open} aria-controls="ma-tools" aria-label={open ? "Close tools" : "Tools"}

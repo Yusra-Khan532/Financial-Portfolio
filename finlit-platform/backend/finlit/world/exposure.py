@@ -29,9 +29,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
 
-import orjson
-
-from ..wording import problems as wording
+from .. import jsonx
+from .wording import check as _check
+from .wording import problems as wording   # Part 0's advice words on the company's own quoted words (Part 13a)
 
 log = logging.getLogger("finlit.world.exposure")
 
@@ -51,8 +51,10 @@ STATUS_LABEL = {"pending": "Waiting for review", "verified": "Accepted", "reject
                 "default": DEFAULT_LABEL}
 QUOTE_LABEL = {"found": "Quote found on the stored page", "not_found": "Quote not found on that page", "no_document": "Report not stored by FinLit",
                "no_page": "The stored report has no such page", "no_quote": "No quoted text", "not_checked": "Not checked yet"}
-UNITS = ("pct", "inr_cr", "usd_mn", "count", "text")
-UNIT_LABEL = {"pct": "%", "inr_cr": "₹ crore", "usd_mn": "US$ million", "count": "count", "text": "words"}
+# ₹ million and ₹ lakh (Part 13b, D82; migration 205): many reports print their notes in them, and a figure is stored as the page prints it, never
+# converted (a converted figure would no longer be written in its quote).
+UNITS = ("pct", "inr_cr", "inr_mn", "inr_lakh", "usd_mn", "count", "text")
+UNIT_LABEL = {"pct": "%", "inr_cr": "₹ crore", "inr_mn": "₹ million", "inr_lakh": "₹ lakh", "usd_mn": "US$ million", "count": "count", "text": "words"}
 LEVELS = ("company", "basic_industry", "industry", "sector", "all")
 LEVEL_LABEL = {"basic_industry": "basic industry", "industry": "industry", "sector": "sector", "all": "all companies"}
 QUOTE_MAX = 2000
@@ -64,35 +66,39 @@ _METRIC = re.compile(r"^[a-z0-9][a-z0-9_]{0,47}$")
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")        # linear: one digit run, then commas and digits, then one optional decimal part
 
 SHARE = ("pct",)
-AMOUNT = ("pct", "inr_cr", "usd_mn")
+INR = ("inr_cr", "inr_mn", "inr_lakh")
+MONEY = INR + ("usd_mn",)
+AMOUNT = ("pct",) + MONEY
 
 # The eight types (the plan's list), each with its metrics: label and the units it may be given in. revenue_geo's metric is the region, any slug
 # (north_america, europe, outside_india ...): its label is the region's name.
 TYPES: Dict[str, Dict[str, Any]] = {
     "revenue_geo": {"label": "Revenue by region", "line": "Revenue from external customers by where they are (Ind AS 108 entity-wide disclosure).",
-                    "metrics": {"india": ("Revenue from India", ("pct", "inr_cr")), "outside_india": ("Revenue from outside India", ("pct", "inr_cr"))},
-                    "open": ("pct", "inr_cr")},
+                    "metrics": {"india": ("Revenue from India", ("pct",) + INR), "outside_india": ("Revenue from outside India", ("pct",) + INR)},
+                    "open": ("pct",) + MONEY},
     "export_share": {"label": "Exports", "line": "Revenue earned from customers abroad, or in foreign currency.",
-                     "metrics": {"export_revenue": ("Revenue from exports", AMOUNT), "forex_earnings": ("Earnings in foreign exchange", ("inr_cr", "usd_mn"))}},
+                     "metrics": {"export_revenue": ("Revenue from exports", AMOUNT), "forex_earnings": ("Earnings in foreign exchange", MONEY)}},
     "customer_concentration": {"label": "Customer concentration", "line": "How much of revenue comes from the largest customers.",
                                "metrics": {"largest_customer": ("Largest customer's share of revenue", SHARE),
                                            "top_5_customers": ("Five largest customers' share of revenue", SHARE),
-                                           "top_10_customers": ("Ten largest customers' share of revenue", SHARE)}},
+                                           "top_10_customers": ("Ten largest customers' share of revenue", SHARE),
+                                           # Ind AS 108 para 34 asks for the AMOUNT from each customer of 10% or more; most reports print only that
+                                           "largest_customer_revenue": ("Revenue from the largest customer", MONEY)}},
     "input_import_share": {"label": "Imported inputs", "line": "How much of what the business uses is bought abroad or priced off imports.",
                            "metrics": {"imported_materials": ("Imported raw materials, share of raw materials", SHARE),
                                        "crude_linked_materials": ("Raw materials priced off crude oil, share of raw materials", SHARE),
-                                       "imports_value": ("Imports, CIF value", ("inr_cr", "usd_mn"))}},
+                                       "imports_value": ("Imports, CIF value", MONEY)}},
     "fx_hedge": {"label": "Currency hedging", "line": "How much of the foreign-currency exposure is covered by forwards and options.",
                  "metrics": {"hedged_share": ("Share of foreign-currency exposure hedged", SHARE),
-                             "forward_contracts": ("Forward contracts outstanding", ("inr_cr", "usd_mn")),
-                             "unhedged_exposure": ("Foreign-currency exposure not hedged", ("inr_cr", "usd_mn"))}},
+                             "forward_contracts": ("Forward contracts outstanding", MONEY),
+                             "unhedged_exposure": ("Foreign-currency exposure not hedged", MONEY)}},
     "usfda_sites": {"label": "US FDA sites", "line": "Plants that supply the US market and their US FDA standing, as the company states it.",
                     "metrics": {"approved_sites": ("Sites approved by the US FDA", ("count",)),
                                 "warning_letters": ("US FDA warning letters in force", ("count",)),
                                 "import_alerts": ("US FDA import alerts in force", ("count",)),
                                 "oai_sites": ("Sites under Official Action Indicated status", ("count",))}},
     "debt_fx": {"label": "Foreign-currency debt", "line": "Borrowings that must be repaid in dollars, euros or other currencies.",
-                "metrics": {"fx_debt_share": ("Foreign-currency share of borrowings", SHARE), "fx_debt": ("Foreign-currency borrowings", ("inr_cr", "usd_mn"))}},
+                "metrics": {"fx_debt_share": ("Foreign-currency share of borrowings", SHARE), "fx_debt": ("Foreign-currency borrowings", MONEY)}},
     "pricing_regime": {"label": "How prices are set", "line": "Whether selling prices are regulated, contracted or follow a benchmark.",
                        "metrics": {"regime": ("How selling prices are set", ("text",)),
                                    "price_controlled_share": ("Revenue under price control", SHARE),
@@ -183,6 +189,10 @@ def value_text(value: Optional[float], unit: str, text: Optional[str] = None) ->
         return _plain(round(v, 2)) + "%"
     if unit == "inr_cr":
         return "₹" + _plain(round(v, 2)) + " crore"
+    if unit == "inr_mn":
+        return "₹" + _plain(round(v, 2)) + " million"
+    if unit == "inr_lakh":
+        return "₹" + _plain(round(v, 2)) + " lakh"
     if unit == "usd_mn":
         return "US$" + _plain(round(v, 2)) + " million"
     return _plain(v)
@@ -293,8 +303,8 @@ def problems(row: Dict[str, Any], *, now: Optional[datetime] = None) -> List[str
     note = clean(row.get("note"))
     if len(note) > NOTE_MAX:
         out.append(f"The note is at most {NOTE_MAX} characters.")
-    elif note and wording(note):
-        out.append("The note reads as advice: " + "; ".join(wording(note)))
+    elif note and _check(note, "desk"):   # FinLit's own note: the desk's full rules (Part 16)
+        out.append("The note reads as advice: " + "; ".join(_check(note, "desk")))
     c = row.get("confidence")
     if c is not None and not (isinstance(c, (int, float)) and 0 <= c <= 1):
         out.append("Confidence is between 0 and 1.")
@@ -363,7 +373,7 @@ def resolve_defaults(rows: Sequence[Dict[str, Any]], *, sector: str = "", indust
 
 
 def _stamp(rows: List[Dict[str, Any]]) -> str:
-    body = orjson.dumps(rows, option=orjson.OPT_SORT_KEYS)
+    body = jsonx.dumps(rows, option=jsonx.OPT_SORT_KEYS)
     return "1:" + hashlib.sha1(body, usedforsecurity=False).hexdigest()[:16]     # a change stamp, not security
 
 
@@ -377,8 +387,8 @@ def _snap(r: Any) -> Dict[str, Any]:
 
 async def write_change(conn, exposure_id: int, action: str, old: Any, new: Any, actor: str, reason: str = "") -> None:
     await conn.execute("INSERT INTO company_exposure_changes (exposure_id, action, old, new, reason, actor) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5, $6)",
-                       exposure_id, action, orjson.dumps(_snap(old)).decode() if old is not None else None,
-                       orjson.dumps(_snap(new)).decode() if new is not None else None, reason[:300], actor[:200])
+                       exposure_id, action, jsonx.dumps(_snap(old)).decode() if old is not None else None,
+                       jsonx.dumps(_snap(new)).decode() if new is not None else None, reason[:300], actor[:200])
 
 
 async def sync_seed(pool, table: Optional[dict] = None) -> int:

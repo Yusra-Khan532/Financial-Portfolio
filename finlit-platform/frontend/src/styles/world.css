@@ -329,6 +329,10 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-off-runs td.wd-off-why { min-width: 200px; }
 .wd-off-runs .muted { margin-top: 2px; font-size: var(--fs-12); line-height: var(--lh-12); }
 .wd-off-note { margin: 6px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); }
+/* Part 14b's analog-stats tables: wide enough that a phone scrolls them inside their box rather than breaking words letter by letter. */
+.wd-off-analogs, .wd-off-events { min-width: 600px; }
+.wd-off-analogs td, .wd-off-events td { overflow-wrap: normal; }
+.wd-off-analogs td:nth-child(3), .wd-off-events td:nth-child(4) { white-space: nowrap; }
 @media (max-width: 860px) {
   .wd-off-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .wd-off-actions .btn { flex: 1 1 100%; }
@@ -440,3 +444,17 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
   .wd-g-val { font-size: var(--fs-28, 28px); }
   .wd-g-rows > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Task #646: Console > World sources > "Not market-moving (last 48 h)" (components/admin/WorldGateAdmin.tsx) */
+.wd-gate { display: grid; gap: 10px; margin-top: 16px; }
+.wd-gate-sum { margin: 0; font-weight: 600; }
+.wd-gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.wd-gate-reason { padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; }
+.wd-gate-reason[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.wd-gate-src { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--fs-13); }
+.wd-gate-h4 { margin: 4px 0 0; font-size: var(--fs-14); }
+.wd-gate-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.wd-gate-list p { margin: 0; overflow-wrap: anywhere; }
+.wd-gate-t { font-weight: 600; }
+.wd-gate-why { font-size: var(--fs-13); }
+@media (max-width: 760px) { .wd-gate-grid { grid-template-columns: minmax(0, 1fr); } }

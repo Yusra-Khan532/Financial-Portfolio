@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import math
 import re
+from array import array
 import time
 import zlib
 from dataclasses import dataclass, field
@@ -39,8 +40,7 @@ from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-import orjson
-
+from .. import jsonx
 from . import embed, wire
 from .media import norm_title
 
@@ -272,6 +272,18 @@ FROM news_items i LEFT JOIN news_item_vectors v ON v.item_id = i.id
 """
 
 
+
+OLD_CHUNK = 500     # open stories' members are read in chunks of this many rows, each turned into its compact form before the next is read
+
+
+def compact(vec: Any) -> Sequence[float]:
+    """A stored headline vector as 4-byte floats (array 'f'): the column is real[] (4 bytes a number), so nothing is lost, and an item's vector
+    takes about 1.5 KB instead of about 12 KB as a list of Python floats. With every open story's members of the last 72 hours in memory at
+    once, the lists alone grew past the job's memory share as the press lane grew (10 Dec 2026: three runs in a row killed, most likely out of
+    memory, and the stories went stale); the comparison (embed.cosine) reads both forms the same way."""
+    return array("f", vec) if vec else ()
+
+
 def _it(r: Any) -> It:
     strong, comp, broad = set(), set(), set()
     for x in r["ents"] or ():
@@ -284,7 +296,7 @@ def _it(r: Any) -> It:
             comp.add(eid)
     return It(id=r["id"], kind=r["kind"], tip=bool(r["tip_flag"]), at=r["published_at"], title=r["title"], simhash=int(r["title_simhash"]),
               words=tokens(r["title"]), strong=frozenset(strong), companies=frozenset(comp), language=r["language"] or "en",
-              vec=list(r["vec"]) if r["vec"] else (), story=r["story_id"], broad=frozenset(broad))
+              vec=compact(r["vec"]), story=r["story_id"], broad=frozenset(broad))
 
 
 async def embed_pending(store, now: datetime, embedder: Optional[Callable[[List[str]], List[List[float]]]], version: str, limit: int = PER_RUN) -> int:
@@ -357,20 +369,28 @@ async def cluster_pending(store, now: datetime, limit: int = PER_RUN) -> Dict[st
         if not new_rows:
             closed = await conn.execute("UPDATE news_stories SET status = 'closed', updated_at = $1 WHERE status = 'open' AND last_seen < $2", now, since)
             return {"items": 0, "joined": 0, "stories": 0, "touched": 0, "closed": _n(closed), "aged": _n(aged)}
-        old_rows = await conn.fetch(_ITEMS + " JOIN news_stories s ON s.id = i.story_id WHERE s.status = 'open' AND s.last_seen >= $1", since)
         heads = await conn.fetch("SELECT id, first_seen, last_seen, official FROM news_stories WHERE status = 'open' AND last_seen >= $1", since)
-    stories: Dict[int, Story] = {r["id"]: Story(id=r["id"], first=r["first_seen"], last=r["last_seen"], anchored=bool(r["official"])) for r in heads}
-    index = Index()
-    for r in old_rows:
-        it = _it(r)
-        st = stories.get(it.story or -1)
-        if st is not None:
-            st.members.append(it)
-            st.strong |= it.strong
-            st.companies |= it.companies
-            st.broad |= it.broad
-            index.add(st.id, it)
+        stories: Dict[int, Story] = {r["id"]: Story(id=r["id"], first=r["first_seen"], last=r["last_seen"], anchored=bool(r["official"])) for r in heads}
+        index = Index()
+        # the open stories' members, read in chunks and kept only in their compact form (never every raw row at once)
+        async with conn.transaction():
+            cur = await conn.cursor(_ITEMS + " JOIN news_stories s ON s.id = i.story_id WHERE s.status = 'open' AND s.last_seen >= $1", since)
+            while True:
+                chunk = await cur.fetch(OLD_CHUNK)
+                if not chunk:
+                    break
+                for r in chunk:
+                    it = _it(r)
+                    st = stories.get(it.story or -1)
+                    if st is not None:
+                        st.members.append(it)
+                        st.strong |= it.strong
+                        st.companies |= it.companies
+                        st.broad |= it.broad
+                        index.add(st.id, it)
+                del chunk
     items = [_it(r) for r in new_rows]
+    del new_rows
     touched: Set[int] = set()
     created = 0
     async with store.pool.acquire() as conn:
@@ -441,7 +461,7 @@ async def summarise(store, now: datetime, limit: int = SUMMARY_PER_RUN, router: 
             lines = heads.get(r["id"]) or [{"title": r["title"], "outlet": ""}]
             facts = {"headlines": " | ".join(x["title"] for x in lines)}
             prompt = Prompt(system=SUMMARY_SYSTEM, max_tokens=220,
-                            user=orjson.dumps({"headlines": [{"headline": x["title"], "outlet": x["outlet"]} for x in lines], "candidates": ents}).decode())
+                            user=jsonx.dumps({"headlines": [{"headline": x["title"], "outlet": x["outlet"]} for x in lines], "candidates": ents}).decode())
             res = await card(router, f"story:{r['id']}", str(r["version"]), prompt, Spec(schema=SUMMARY_SCHEMA, candidates=ents, facts=facts), facts=facts)
             text = (res.data or {}).get("summary") if res.ok and isinstance(res.data, dict) else None
             async with store.pool.acquire() as conn:

@@ -100,6 +100,14 @@ PUBLIC: Dict[str, Page] = {
     # Global Desk Part 26 (task #581, docs/WORLD.md D45-D48): the gauges FinLit works out from public sources, each with its inputs and method
     "world/gauges": Page("FinLit Gauges: Overnight India, Dollar, Imports, Shipping | FinLit", "Gauges FinLit works out from public sources: overnight India, the ADR premium, the dollar, India's import basket, shipping lanes and Nifty volatility, with inputs.",
                          "FinLit gauges", "Gauges FinLit works out itself from public sources, each with its as-of date, its sources and the day's inputs worked through. Information only, not investment advice.", "FinLit gauges"),
+    # Global Desk Part 7 (task #588, docs/WORLD.md D57-D60): the world markets screen. Public and indexed: market figures with their sources, like the
+    # gauges above and Markets today's World markets section, open to every plan and signed-out readers; it is not behind the world_desk switch.
+    "world/markets": Page("World Markets: Indices, GIFT Nifty, Rupee, Crude | FinLit", "World indices, US futures, GIFT Nifty, the rupee, yields, crude, gold and crypto on one screen, each with its source, delay and time, and how it reaches India.",
+                          "World markets", "World indices, US futures, currencies, rates, commodities, crypto, GIFT Nifty and the US VIX, each with its source, delay, as-of time and a line on how it reaches India. Information only, not investment advice.", "World markets"),
+    # Global Desk Part 12 (task #637, docs/WORLD.md D80): how the desk forms, tags and links stories, its lanes and delays, the gold set's scores
+    # (a method figure, never a market claim) and the corrections log. Public and indexed.
+    "world/methodology": Page("Global Desk Methodology and Corrections | FinLit", "How FinLit's Global Desk forms stories, tags world drivers and links them to India; each lane with its delay and as-of time; the gold set's scores; corrections.",
+                              "Methodology and corrections", "How the Global Desk forms stories, tags them and links them to India, how fresh each lane is, how accurately its tags match a labelled gold set, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
@@ -137,6 +145,8 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "world/drivers",  # Global Desk driver library (task #580): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
+           "world/brief",     # Global Desk India pre-open brief and evening wrap (task #641, Part 11): members only, behind the world_desk switch
+           "world/sectors",   # Global Desk sector heat and analog explorer (task #642, Part 17): behind the world_desk switch and the Gold tier, never indexed
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
 PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)

@@ -84,6 +84,40 @@ describe("Console > Data health > Offloaded work (Part 24)", () => {
     }
   });
 
+  it("shows Part 14b's analogs and event studies: episodes per rule and events per kind, with the figures that have N of 8 or more", async () => {
+    const an = { ...VIEW.tasks[0], name: "analog-stats", title: "Analogs and event studies of sectors", workflow: "offload-analog-stats.yml", deadlineMin: 150,
+      fallback: "the 35 sectors' analogs and event studies (no single companies, 100 placebo draws)", dispatchJob: "impact-stats",
+      when: "Sent on weekday nights (Monday to Friday, from 23:00 IST; the sector job has the mornings and the weekend nights) by the impact-stats job, after the factor statistics",
+      job: { ...VIEW.tasks[0].job, name: "analog-stats", state: "degraded", reason: "the server computed the 35 sectors' analogs" },
+      runs: [run({ runId: "server-202612082330-0a1b2c", runner: "server", runnerLabel: "the server (fallback)", scope: "reduced", inputs: 35, rows: 1056 })],
+      results: { rows: 1056, companies: 0, asOf: "2026-12-04", computedAt: iso(30), fullCompanies: 0, reducedCompanies: 0, factors: {}, windows: [1, 5, 20], examples: [],
+        snapshotId: "an-20261204-0123456789ab", scope: "reduced" as const, nTooSmall: 640,
+        note: "Computed by FinLit ... Past co-movement, not a forecast. Snapshot an-20261204-0123456789ab: 71 episodes, 158 events, 35 sectors.",
+        analogs: { sectors: 35, episodes: 71, eventCount: 158,
+          triggers: [{ key: "brent_up_5pct_week", label: "Brent up 5% or more in a week", episodes: 11, open: 1, first: "2023-09-04", last: "2026-10-16", figures: 35 },
+            { key: "us10y_down_25bp_week", label: "US 10-year yield down 25 bp or more in a week", episodes: 3, open: 0, first: "2024-08-02", last: "2025-04-11", figures: 0 }],
+          events: [{ key: "tariff", label: "tariff announcements", events: 96, used: 96, first: "2023-09-12", last: "2026-12-01", figures: 35, identification: "checked" },
+            { key: "peer_guidance_cut", label: "guidance cuts by global peers", events: 0, used: 0, first: null, last: null, figures: 0, identification: "unverified" }] } } };
+    VIEW.tasks.push(an);
+    try {
+      show();
+      const box = await screen.findByRole("region", { name: "Analogs and event studies of sectors" }), g = within(box);
+      expect(g.getByText("71 episodes · 158 events · 35 sectors · 1,056 figures (640 with N too small) · Data to 2026-12-04 · Stored 30 min ago · from the server's reduced run")).toBeTruthy();
+      expect(g.getByText("offload-analog-stats.yml")).toBeTruthy();
+      expect(box.querySelector(".wd-off-runs thead")?.textContent).toContain("Sectors in");
+      const trig = box.querySelectorAll(".wd-off-analogs tbody tr");
+      expect(trig.length).toBe(2);
+      expect(trig[0].textContent).toBe("Brent up 5% or more in a week11 (+1 still open)2023-09-04 to 2026-10-1635");
+      const ev = box.querySelectorAll(".wd-off-events tbody tr");
+      expect(ev[0].textContent).toBe("tariff announcements96962023-09-12 to 2026-12-0135");
+      expect(ev[1].textContent).toContain("matching rule not yet checked by hand");
+      expect(ev[1].textContent).toContain("—");
+      expect(g.getByText(/Past co-movement, not a forecast/)).toBeTruthy();
+    } finally {
+      VIEW.tasks.pop();
+    }
+  });
+
   it("words states and actions plainly", () => {
     expect(stateText({ state: "idle", late: false, overdue: false })).toEqual({ label: "Up to date", tone: "ok" });
     expect(stateText({ state: "degraded", late: false, overdue: false }).label).toBe("Reduced (on the server)");

@@ -18,7 +18,10 @@ export interface WorldTopic { id: string; name: string; line: string; area: stri
 export interface WorldArea { id: string; name: string; line: string }
 export interface WorldSources { sources: WorldSource[]; count: number; active: number; aiNote: string; disclaimer: string; asOf: string;
   topics?: WorldTopic[]; areas?: WorldArea[] }
-export interface WorldStatus { desk: boolean; adminOnly: boolean }
+/** Part 16 (task #645): the desk's release switches as this caller sees them (true = shown; adminOnly names the switches still off that an
+ *  administrator sees anyway). Gated content is left out by the server; this only lets a page say why something is missing. */
+export interface WorldFlags { companyStats: boolean; alerts: boolean; publicMetrics: boolean; adminOnly: string[] }
+export interface WorldStatus { desk: boolean; adminOnly: boolean; flags?: WorldFlags }
 
 export const useWorldSources = () => useQuery<WorldSources, ApiError>({
   queryKey: ["world", "sources"], queryFn: () => apiGet<WorldSources>("/api/world/sources"), staleTime: 5 * 60_000,
