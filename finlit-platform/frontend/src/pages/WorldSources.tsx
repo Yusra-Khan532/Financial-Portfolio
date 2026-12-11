@@ -6,7 +6,7 @@
 // topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx; Part 5 (task #579) puts the coverage-and-tone strip
 // (components/world/CoverageStrip.tsx) inside the topic "How widely a story is covered"; Part 4 (task #587) adds "Stories in the news"
 // (components/world/StoriesLatest.tsx) under the wire. Styles: styles/world.css (every class starts with wd-).
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoverageStrip } from "../components/world/CoverageStrip";
@@ -27,6 +27,9 @@ function jump(id: string) {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+/** task #631 WS1: topics shown per area before "Show all" (an area with one more than this shows them all) */
+export const AREA_FIRST = 2;
 
 export function WorldSourcesPage() {
   useDocTitle("Global Desk sources", SOURCES_LINE);
@@ -68,6 +71,9 @@ export function WorldSourcesPage() {
     ...(f.q ? [[`“${f.q}”`, "search", { q: "" }] as [string, string, Record<string, string>]] : []),
   ];
 
+  // task #631 WS1: with every topic and its whole chain of sources open, the page ran to about 15,000px (26,000px on a phone). Each area now shows
+  // its first AREA_FIRST topics (live ones first) and a button for the rest; a search or filter shows every match.
+  const [allIn, setAllIn] = useState<ReadonlySet<string>>(new Set());
   const explore = (
     <section className="wd-explore" id="wd-explore" aria-labelledby="wd-ex-h">
       <div className="wd-sec-head">
@@ -112,13 +118,17 @@ export function WorldSourcesPage() {
               const ts = shownTopics.filter((t) => (areas.length ? t.area === a.id : true))
                 .sort((x, y) => Number(!x.sources.some((id) => byId.get(id)?.status === "active")) - Number(!y.sources.some((id) => byId.get(id)?.status === "active")) || x.name.localeCompare(y.name));
               if (!ts.length) return null;
+              const full = anyFilter || ts.length <= AREA_FIRST + 1 || allIn.has(a.id), shown = full ? ts : ts.slice(0, AREA_FIRST);
               return (
                 <section key={a.id || "all"} className="wd-area" aria-labelledby={a.id ? `wd-a-${a.id}` : undefined}>
                   {a.id && <div className="wd-area-head"><h3 id={`wd-a-${a.id}`}>{a.name}</h3><span className="wd-area-n">{ts.length} topic{ts.length === 1 ? "" : "s"}</span><p>{a.line}</p></div>}
                   <ul className="wd-topics">
-                    {ts.map((t) => <TopicCard key={t.id} t={t} area={undefined} srcs={t.sources.map((id) => byId.get(id)).filter((s): s is WorldSource => !!s)} match={match}
+                    {shown.map((t) => <TopicCard key={t.id} t={t} area={undefined} srcs={t.sources.map((id) => byId.get(id)).filter((s): s is WorldSource => !!s)} match={match}
                       extra={t.id === "coverage-gdelt" ? <CoverageStrip /> : undefined} />)}
                   </ul>
+                  {!anyFilter && ts.length > AREA_FIRST + 1 && <button type="button" className="wd-area-more" aria-expanded={full}
+                    onClick={() => setAllIn((s) => { const n = new Set(s); if (n.has(a.id)) n.delete(a.id); else n.add(a.id); return n; })}>
+                    {full ? `Show the first ${AREA_FIRST} only` : `Show all ${ts.length} topics${a.name ? ` in ${a.name}` : ""}`}</button>}
                 </section>);
             })}
           </div>}
