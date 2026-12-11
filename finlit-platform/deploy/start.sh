@@ -38,7 +38,12 @@ if [ -z "${SITE_API_URL:-}" ] && [ -d "$SITE_DIR" ] && site_api_wanted; then
         "$SITE_PY" "$HERE/../dev/site_api_dev.py" --backend "$SITE_DIR" --port 8001 2>&1 | sed -u "s/^/[site-api] /"
       else
         # SITE_API_HOST=0.0.0.0 (AWS compose) lets the separate jobs container reach it as app:8001; it is still only on the private compose network
-        MALLOC_ARENA_MAX=2 "$SITE_PY" -m uvicorn server:app --host "${SITE_API_HOST:-127.0.0.1}" --port 8001 --workers 1 --no-server-header 2>&1 | sed -u "s/^/[site-api] /"
+        # 11 Dec 2026: when the container reaches its memory limit, the kernel kills one process. If that is the research API and website below
+        # (the container's main process), the whole container restarts: migrations, imports, 15 s to 2 minutes without a website. This site backend
+        # is restarted by this loop in 3 s, so it volunteers as the first victim: its own score only (not this loop's), raised before the exec
+        # (any process may RAISE its own score; nothing here lowers one).
+        ( echo 1000 > /proc/self/oom_score_adj 2>/dev/null || true
+          MALLOC_ARENA_MAX=2 exec "$SITE_PY" -m uvicorn server:app --host "${SITE_API_HOST:-127.0.0.1}" --port 8001 --workers 1 --no-server-header ) 2>&1 | sed -u "s/^/[site-api] /"
       fi
       echo "[site-api] stopped; restarting in 3 s"; sleep 3
     done ) &

@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Tests deploy.sh's handoff_app (zero-downtime website deploys) decision by decision, with a fake docker compose: no Docker, no network, a second.
+# The functions are taken from deploy.sh as they are. The real thing, on a real Docker engine with Caddy and probes, is test-zero-downtime.sh.
+#   Run:  bash deploy/aws/test-handoff.sh
+set -u
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+fail=0; ok() { if [ "$2" = "$3" ]; then echo "PASS  $1"; else echo "FAIL  $1 (wanted '$2', got '$3')"; fail=1; fi; }
+
+# The fake engine. State: $T/run-SVC (running), $T/img-SVC (its image), $T/hash-SVC (its settings), $T/ok-SVC (answers /api/ping and /api/health).
+# Knobs: $T/new-answers-SVC (a container of SVC started now will answer), $T/want-hash (the settings the compose file asks for).
+dc() {
+  echo "dc $*" | sed -E 's/ -T / /; s/ python -c .*//' >> "$T/calls"
+  case "$1" in
+    ps) local svc="${*: -1}"; [ -e "$T/run-$svc" ] && echo "id-$svc"; return 0 ;;
+    exec) local svc="$3"; [ -e "$T/ok-$svc" ] ;;
+    config) echo "app $(cat "$T/want-hash")" ;;
+    up) local svc="${*: -1}"
+        touch "$T/run-$svc"; cp "$T/current" "$T/img-$svc"; cp "$T/want-hash" "$T/hash-$svc"; rm -f "$T/ok-$svc"
+        [ -e "$T/new-answers-$svc" ] && touch "$T/ok-$svc"; return 0 ;;
+    stop|rm) local svc="${*: -1}"; rm -f "$T/run-$svc" "$T/ok-$svc"; return 0 ;;
+    logs) return 0 ;;
+  esac
+}
+dcb() { shift 0; dc "$@"; }
+docker() {   # docker inspect -f FORMAT id-SVC
+  local svc="${*: -1}"; svc="${svc#id-}"
+  case "$*" in *config-hash*) cat "$T/hash-$svc" 2>/dev/null ;; *) cat "$T/img-$svc" 2>/dev/null ;; esac
+}
+image_id() { cat "$T/current"; }
+envval() { sed -n "s/^$1=//p" "$T/env" 2>/dev/null | tail -n 1; }   # the env file (.env.aws)
+say() { echo "say $*" >> "$T/calls"; }; info() { echo "info $*" >> "$T/calls"; }
+sleep() { :; }
+IMAGE=finlit-app HEALTH_WAIT_S=0 HEALTH_POLL_S=0 STATE="$T/state"
+eval "$(sed -n '/^ping_in()/,/^health_in()/p; /^wait_app() {/,/^}/p; /^HANDOFF_SETTLE_S=/,/^caddy_valid()/p' "$HERE/deploy.sh" | grep -v '^caddy_valid()')"
+type handoff_app >/dev/null 2>&1 || { echo "FAIL  handoff_app not found in deploy.sh"; exit 1; }
+
+# set-up: app runs build OLD with settings H1 and answers; nothing else runs
+start() {
+  rm -f "$T"/run-* "$T"/img-* "$T"/hash-* "$T"/ok-* "$T"/new-answers-* "$T/calls"
+  echo OLD > "$T/current"; echo H1 > "$T/want-hash"
+  touch "$T/run-app" "$T/ok-app"; echo OLD > "$T/img-app"; echo H1 > "$T/hash-app"
+  mkdir -p "$STATE"; echo "id-app H1" > "$STATE/app_settings"        # deploy.sh started this app with settings H1
+  touch "$T/new-answers-app" "$T/new-answers-app-b"
+  printf 'MemAvailable: 900000 kB\nSwapFree: 1000000 kB\n' > "$T/meminfo"; export MEMINFO="$T/meminfo"
+}
+ups() { grep -E '^dc (up|stop|rm) ' "$T/calls" 2>/dev/null | sed -E 's/^dc //; s/ -d//; s/ --no-deps//; s/ --no-build//; s/ --force-recreate//; s/ -t 30//; s/ -s?f / /' | tr '\n' ';' | sed 's/;$//'; }
+running() { ls "$T" | sed -n 's/^run-//p' | sort | tr '\n' ' ' | sed 's/ $//'; }
+
+# 1. the same build and settings: nothing is restarted (a rollback right after a failed deploy lands here)
+start; handoff_app; rc=$?
+ok "same build, same settings: nothing restarted" "0:" "$rc:$(ups)"
+# 2. a new build: app-b first, then app, then app-b retired
+start; echo NEW > "$T/current"; handoff_app; rc=$?
+ok "a new build: app-b starts, app is replaced, app-b goes" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...app runs the new build, alone" "NEW:app" "$(cat "$T/img-app"):$(running)"
+ok "...app-b answered before app was touched" "yes" "$(awk '/exec app-b/ {b=NR} /^dc up .* app$/ {a=NR} END {print (b && a && b < a) ? "yes" : "no"}' "$T/calls")"
+# 3. the same build, changed settings (an edited .env.aws or compose file): handed over too
+start; echo H2 > "$T/want-hash"; handoff_app; rc=$?
+ok "changed settings: handed over" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...and the new settings are recorded with the container" "id-app H2" "$(cat "$STATE/app_settings")"
+start; rm -f "$STATE/app_settings"; handoff_app; rc=$?
+ok "no settings recorded (an app started some other way): one handover" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+: > "$T/calls"; handoff_app; rc=$?
+ok "...after which the same build and settings restart nothing" "0:" "$rc:$(ups)"
+# 4. force (deploy.sh restart app): handed over although nothing changed
+start; handoff_app force; rc=$?
+ok "force: handed over" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+# 5. a broken build (app-b never answers): app is never touched, app-b removed, failure reported
+start; echo NEW > "$T/current"; rm -f "$T/new-answers-app-b"; handoff_app; rc=$?
+ok "a build that does not answer: app untouched, app-b removed, failure" "1:up app-b;rm app-b" "$rc:$(ups)"
+ok "...app still runs the old build" "OLD:app" "$(cat "$T/img-app"):$(running)"
+# 6. app-b answers but the new app does not: app-b is KEPT, serving visitors on the new build
+start; echo NEW > "$T/current"; rm -f "$T/new-answers-app"; handoff_app; rc=$?
+ok "the new app does not answer: failure, app-b kept serving" "1:up app-b;up app" "$rc:$(ups)"
+ok "...both containers are still there" "app app-b" "$(running)"
+# 7. ...and the rollback that follows (app runs but does not answer): app is started again on the old build while app-b serves, and only then app-b
+#    goes; app-b is never restarted on the old build first, which would leave nothing serving
+echo OLD > "$T/current"; touch "$T/new-answers-app"; : > "$T/calls"; handoff_app; rc=$?
+ok "a rollback with app not answering and app-b serving: app restarts, then app-b goes" "0:up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...app runs the old build, alone" "OLD:app" "$(cat "$T/img-app"):$(running)"
+# 8. a handover cut off half way (app-b on the new build answers, app still old): app-b is reused, not restarted
+start; echo NEW > "$T/current"; touch "$T/run-app-b" "$T/ok-app-b"; echo NEW > "$T/img-app-b"; handoff_app; rc=$?
+ok "a cut-off handover: the running app-b is reused" "0:up app;stop app-b;rm app-b" "$rc:$(ups)"
+# 9. too little memory and swap free: the old in-place restart, said in the log
+start; echo NEW > "$T/current"; printf 'MemAvailable: 200000 kB\nSwapFree: 100000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "little memory free: app restarted in place, no app-b" "0:up app" "$rc:$(ups)"
+ok "...and the log says why, with the figures" "1" "$(grep -c 'only 292 MB of memory and swap are free, under the 800 MB a second website container needs (its 500 MB ceiling + 300 MB)' "$T/calls")"
+# 9b. the guard needs app-b's WHOLE ceiling plus the reserve (800 MB by default), read live from /proc/meminfo: 700 MB free is not enough
+start; echo NEW > "$T/current"; printf 'MemAvailable: 400000 kB\nSwapFree: 316800 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "700 MB free (under 500 MB ceiling + 300 MB): in place, never a second container" "0:up app" "$rc:$(ups)"
+start; echo NEW > "$T/current"; printf 'MemAvailable: 500000 kB\nSwapFree: 320000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "800 MB free: the handover runs" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+# 9c. a larger APP_MEM_LIMIT in .env.aws raises what is needed (1g -> 1024 + 300)
+echo "APP_MEM_LIMIT=1g" > "$T/env"
+start; echo NEW > "$T/current"; printf 'MemAvailable: 900000 kB\nSwapFree: 300000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
+ok "APP_MEM_LIMIT=1g: 1171 MB free is under 1324 MB, in place" "0:up app:1" "$rc:$(ups):$(grep -c 'under the 1324 MB' "$T/calls")"
+for v in 600M:600 524288000:500 junk:500 '':500; do echo "APP_MEM_LIMIT=${v%%:*}" > "$T/env"; ok "APP_MEM_LIMIT=${v%%:*} reads as ${v##*:} MB" "${v##*:}" "$(app_limit_mb)"; done
+rm -f "$T/env"
+# 10. app not running at all (a new server): started directly, no app-b
+start; echo NEW > "$T/current"; rm -f "$T/run-app" "$T/ok-app"; handoff_app; rc=$?
+ok "app not running: started directly" "0:up app" "$(echo "$rc:$(ups)")"
+exit $fail

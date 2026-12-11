@@ -11,6 +11,11 @@
 		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
 		client_ip_headers CF-Connecting-IP
 	}
+	# The active health checks below ask both website containers every 2 s, and `app-b` exists only during a deploy: without this every check of
+	# the missing one wrote a line ("no such host"), 30 a minute, burying the real log lines. deploy.sh logs each handover itself.
+	log default {
+		exclude http.handlers.reverse_proxy.health_checker.active
+	}
 }
 
 {$SITE_ADDRESS::80} {
@@ -41,12 +46,29 @@
 	# Caddy puts the visitor's address into X-Forwarded-For and discards whatever the visitor sent, which is exactly what the app expects
 	# (CLIENT_IP_HEADER=x-forwarded-for): {client_ip} is the connecting address, or behind Cloudflare the real visitor (trusted_proxies above).
 	#
-	# No error page during a deploy. A deploy replaces the app container (deploy.sh: "Starting everything"); until the new one listens, the name
-	# "app" does not answer. lb_try_duration makes Caddy hold the visitor's request and try again every second for up to 90 s (the app's start:
-	# migrations, then the web server), so the page simply loads a little slower instead of showing "HTTP ERROR 502".
-	reverse_proxy app:8000 {
+	# No gap during a deploy (11 Dec 2026). Two website containers can stand behind this: `app` (always there) and `app-b` (only while a deploy
+	# replaces `app`: deploy.sh handoff_app starts it on the new build, waits until it answers, then replaces `app`, then removes `app-b`).
+	#   lb_policy first     every visitor goes to `app` while it is available, else to `app-b`; nothing is split between two builds at rest.
+	#   health_*            Caddy asks /api/ping of each every 2 s (no database, no visitor count, no rate limit, any Host); `app-b` simply reads
+	#                       as down while it does not exist. Three misses in a row mark a container down, one answer marks it up again, so a
+	#                       slow moment of a busy website is never taken for a dead one.
+	#   fail_duration       passive check: a container that refuses a connection (it is stopping or not listening yet) is skipped for 5 s at once,
+	#                       and the request goes to the other one within the same attempt; nobody waits for the active check.
+	#   lb_try_duration     if neither answers (the first start of a new server, a migration that runs long), the request is held and tried again
+	#                       every 250 ms for up to 90 s instead of failing, as before; only after that the "updating" page below shows.
+	# A GET that was already sent when its container went away is sent again to the other one (Caddy retries GET by default); a stopping container
+	# first finishes what it is answering (stop_grace_period 30s in docker-compose.aws.yml).
+	reverse_proxy app:8000 app-b:8000 {
+		lb_policy first
 		lb_try_duration 90s
-		lb_try_interval 1s
+		lb_try_interval 250ms
+		health_uri /api/ping
+		health_interval 2s
+		health_timeout 5s
+		health_fails 3
+		health_passes 1
+		fail_duration 5s
+		max_fails 1
 		header_up X-Forwarded-For {client_ip}
 		header_up X-Real-IP {client_ip}
 	}

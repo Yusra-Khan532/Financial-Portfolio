@@ -5,7 +5,7 @@
 #   bash .../deploy.sh jobs [force]                                        move the jobs container to the new code when the job code changed and no long job runs
 #   bash .../deploy.sh status                                              which commit runs, container health, disk, memory
 #   bash .../deploy.sh logs [service]                                      follow the logs (app, jobs, db, redis, caddy, backup); Ctrl+C to stop
-#   bash .../deploy.sh restart [service]                                   restart one service or all (no rebuild)
+#   bash .../deploy.sh restart [service]                                   restart one service or all (no rebuild); "restart app" hands over without a gap
 #   bash .../deploy.sh backup                                              take a database backup now
 #   bash .../deploy.sh restore FILE.dump                                   replace the database with a backup (asks first; file name as listed by "backups")
 #   bash .../deploy.sh backups                                             list the backups
@@ -45,6 +45,10 @@ dc() {
   [ -z "${EXTRA_COMPOSE_FILE:-}" ] || files+=(-f "$EXTRA_COMPOSE_FILE")
   docker compose -p finlit "${files[@]}" --env-file "$ENV_FILE" "$@"
 }
+
+# The second website container of a zero-downtime deploy (`app-b`, docker-compose.aws.yml) has the compose profile "handoff", so a plain `up` never
+# starts it. Every command that names it goes through dcb, which switches that profile on for the one command.
+dcb() { dc --profile handoff "$@"; }
 
 envval() {  # envval NAME -> the value in the env file (last assignment wins), surrounding quotes removed; the file is read, never executed
   local v
@@ -132,42 +136,156 @@ git_sync() {
   info "code is at commit $(git -C "$SRC" rev-parse --short HEAD): $(git -C "$SRC" log -1 --format=%s | cut -c1-70)"
 }
 
-wait_healthy() {  # wait_healthy -> 0 when /api/ping and then /api/health answer inside the app container
-  local start now
+# ---------------------------------------------------------------- is a website container answering?
+# ping_in SVC / health_in SVC: /api/ping (no database) and /api/health (database and cache) asked INSIDE that container, not through Caddy.
+ping_in()   { dcb exec -T "$1" python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ping', timeout=3)" >/dev/null 2>&1 </dev/null; }
+health_in() { dcb exec -T "$1" python -c "import json,sys,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=8)); sys.exit(0 if d.get('ok') is True else 1)" >/dev/null 2>&1 </dev/null; }
+
+wait_app() {  # wait_app SVC -> 0 when /api/ping and then /api/health answer inside that website container (app or app-b)
+  local svc="$1" start now
   start="$(date +%s)"
-  say "Waiting for the app (/api/ping), up to $((HEALTH_WAIT_S / 60)) minutes; the first start runs database migrations"
-  until dc exec -T app python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ping', timeout=3)" >/dev/null 2>&1; do
+  say "Waiting for $svc (/api/ping), up to $((HEALTH_WAIT_S / 60)) minutes; every start runs the database migrations first"
+  until ping_in "$svc"; do
     now="$(date +%s)"
     if [ $((now - start)) -ge "$HEALTH_WAIT_S" ]; then
-      echo "The app did not answer in time. Last log lines:" >&2; dc logs --tail 40 app >&2 || true
+      echo "$svc did not answer in time. Last log lines:" >&2; dcb logs --tail 40 "$svc" >&2 || true
       return 1
     fi
-    sleep 5
+    sleep "${HEALTH_POLL_S:-5}"
   done
-  info "/api/ping answers"
-  say "Checking /api/health (database and cache)"
-  until dc exec -T app python -c "import json,sys,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=8)); sys.exit(0 if d.get('ok') is True else 1)" >/dev/null 2>&1; do
+  info "$svc: /api/ping answers"
+  until health_in "$svc"; do
     now="$(date +%s)"
     if [ $((now - start)) -ge $((HEALTH_WAIT_S + 180)) ]; then
-      echo "/api/health does not report ok. Last log lines:" >&2; dc logs --tail 40 app >&2 || true
+      echo "$svc: /api/health does not report ok. Last log lines:" >&2; dcb logs --tail 40 "$svc" >&2 || true
       return 1
     fi
-    sleep 5
+    sleep "${HEALTH_POLL_S:-5}"
   done
-  info "/api/health is ok"
-  # the same through the front door (Caddy)
+  info "$svc: /api/health is ok"
+}
+
+front_door() {  # the same through the front door (Caddy), asked on this server (not through the internet or Cloudflare)
   local d code hosts; hosts="$(domains)"
   if [ -n "$hosts" ]; then
-    for d in $hosts; do   # each host Caddy serves, asked on this server (not through the internet or Cloudflare)
+    for d in $hosts; do   # each host Caddy serves
       code="$(curl -ks -o /dev/null -w '%{http_code}' -m 10 --resolve "$d:443:127.0.0.1" "https://$d/api/ping" || true)"
       [ "$code" = 200 ] && info "https://$d answers" || info "https://$d does not answer yet (HTTP $code): the certificate can take a minute. Check: bash $0 logs caddy"
     done
   else
     code="$(curl -s -o /dev/null -w '%{http_code}' -m 10 http://127.0.0.1:${FRONT_HTTP_PORT:-80}/api/ping || true)"
-    [ "$code" = 200 ] && info "the front door (Caddy, port 80) answers" || { echo "Caddy does not answer on port 80 (HTTP $code)" >&2; return 1; }
+    [ "$code" = 200 ] && info "the front door (Caddy, port ${FRONT_HTTP_PORT:-80}) answers" || { echo "Caddy does not answer on port ${FRONT_HTTP_PORT:-80} (HTTP $code)" >&2; return 1; }
   fi
   return 0
 }
+
+wait_healthy() {  # wait_healthy -> 0 when the website container `app` answers, and the front door too
+  wait_app app && front_door
+}
+
+# ---------------------------------------------------------------- zero-downtime website deploys (11 Dec 2026)
+# Before, a deploy replaced the one website container in place: for 14 s to 2 minutes nothing answered and Caddy held every request (measured on 11 Dec
+# 2026: /api/ping took 14.1 s at 14:39 UTC, the moment the version changed), so the uptime checks of the home page and the company report went red at
+# almost every deploy, several times a day. Now `app` is handed over:
+#   1. `app-b` starts on the new build next to `app`, which keeps serving every visitor; a build that does not answer stops here: `app-b` is
+#      removed and `app` was never touched, so a broken build costs visitors nothing.
+#   2. `app` is replaced; while it restarts, Caddy sends every request to `app-b` (Caddyfile: lb_policy first, health checks).
+#   3. once `app` answers on the new build and Caddy has seen it, `app-b` finishes what it is answering and is removed.
+# At rest only `app` runs, so every command and page that names `app` works as before.
+# Memory: the two websites overlap only during 1 to 3 (1 to 3 minutes). The server has 2 GB of RAM plus the swapfile bootstrap.sh makes (SWAP_GB, 2 GB
+# by default; an existing swap is kept as it is, so the real size is read, never assumed). Before app-b starts, the server's MemAvailable + SwapFree
+# (/proc/meminfo, now) must hold app-b's whole ceiling (APP_MEM_LIMIT, 500m) plus HANDOFF_RESERVE_MB (300): then the overlap cannot run the server out
+# of memory, so the kernel never has to pick a victim outside app-b's own limit (Postgres, protected with oom_score_adj -300, least of all). With less
+# free, the old in-place restart is used (visitors wait while app restarts) and the log says so with the figures.
+HANDOFF_SETTLE_S="${HANDOFF_SETTLE_S:-8}"   # longer than Caddy's active check (every 2 s) and its passive window (5 s): Caddy has seen the change
+
+svc_cid()   { dcb ps -q "$1" 2>/dev/null | head -n 1; }
+svc_up()    { [ -n "$(dcb ps -q --status running "$1" 2>/dev/null)" ]; }
+svc_image() { local c; c="$(svc_cid "$1")"; [ -n "$c" ] && docker inspect -f '{{.Image}}' "$c" 2>/dev/null; }
+want_hash() { dc config --hash "$1" 2>/dev/null | awk '{print $2}'; }
+# The settings `app` was started with: compose's hash of its service, as THIS compose computed it when deploy.sh started that container, kept with the
+# container's id in $STATE/app_settings. (The hash compose writes on the container is not comparable: on the CI runner's compose it never equalled
+# `config --hash`, so every check said "changed".) A container started some other way, or none recorded yet, reads as changed: one handover, no gap.
+svc_hash()  { local c h; [ "$1" = app ] || return 0; read -r c h < "$STATE/app_settings" 2>/dev/null || return 0; [ "$c" = "$(svc_cid app)" ] && printf '%s' "$h"; }
+record_settings() { mkdir -p "$STATE"; printf '%s %s\n' "$(svc_cid app)" "$(want_hash app)" > "$STATE/app_settings"; }
+
+free_mb() {   # memory and swap the server has free now, in MB (empty when it cannot be read)
+  [ -r "${MEMINFO:-/proc/meminfo}" ] || return 0
+  awk '/^MemAvailable:/ {a=$2} /^SwapFree:/ {s=$2} END {if (a != "") print int((a + s) / 1024)}' "${MEMINFO:-/proc/meminfo}"
+}
+
+app_limit_mb() {  # the website container's memory ceiling in MB: APP_MEM_LIMIT from the env file (500m, 600M, 1g or bytes), default 500
+  local v n; v="$(envval APP_MEM_LIMIT 2>/dev/null | tr 'A-Z' 'a-z')"; v="${v%b}"; n="${v%[kmg]}"
+  case "$n" in ''|*[!0-9]*) echo 500; return ;; esac
+  case "$v" in *g) echo $((n * 1024)) ;; *m) echo "$n" ;; *k) echo $((n / 1024)) ;; *) echo $((n / 1048576)) ;; esac
+}
+
+handoff_need_mb() { echo $(( $(app_limit_mb) + ${HANDOFF_RESERVE_MB:-300} )); }   # app-b's whole ceiling plus a reserve
+
+retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) and goes; only called once `app` answers
+  [ -n "$(svc_cid app-b)" ] || return 0
+  info "stopping app-b: it finishes what it is answering first, then it is removed"
+  dcb stop -t 30 app-b >/dev/null 2>&1 || true
+  dcb rm -f app-b >/dev/null 2>&1 || true
+}
+
+handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the current settings, and visitors never met a closed door on the way
+  local want free need
+  want="$(image_id "$IMAGE:current")"
+  if ! svc_up app || { [ -n "$(svc_cid app-b)" ] && ! ping_in app; }; then
+    # nothing to keep serving from `app` (a new server; it was stopped; or a handover failed at step 2 and app-b is the one serving): (re)start it.
+    # A running app-b serves visitors meanwhile and goes only once app answers.
+    say "Starting the website container (app)"
+    dc up -d --no-deps --no-build --force-recreate app || return 1
+    wait_app app || return 1
+    record_settings
+    sleep "$HANDOFF_SETTLE_S"; retire_b
+    return 0
+  fi
+  local have_img have_hash wanted_hash
+  have_img="$(svc_image app)"; have_hash="$(svc_hash app)"; wanted_hash="$(want_hash app)"
+  if [ "${1:-}" != force ] && [ "$have_img" = "$want" ] && [ "$have_hash" = "$wanted_hash" ]; then
+    info "the website container already runs this build with these settings: not restarted"
+    if [ -n "$(svc_cid app-b)" ] && ping_in app; then sleep "$HANDOFF_SETTLE_S"; retire_b; fi
+    return 0
+  fi
+  info "app runs build ${have_img:7:12} with settings ${have_hash:0:12}; wanted: build ${want:7:12} with settings ${wanted_hash:0:12}${1:+ ($1)}"
+  free="$(free_mb)"; need="$(handoff_need_mb)"
+  if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
+    info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
+    info "         no app-b; restarting app in place, so visitors wait (Caddy holds their requests) until it answers"
+    dc up -d --no-deps --no-build --force-recreate app || return 1
+    wait_app app || return 1
+    record_settings
+    return 0
+  fi
+  say "Zero-downtime handover, step 1 of 3: app-b starts on the new build; app keeps serving every visitor${free:+ ($free MB of memory and swap free, $need MB needed)}"
+  if svc_up app-b && [ "$(svc_image app-b)" = "$want" ] && ping_in app-b; then
+    info "app-b already runs this build (a handover that was cut off): using it"
+  else
+    dcb up -d --no-deps --no-build --force-recreate app-b || { dcb rm -sf app-b >/dev/null 2>&1; return 1; }
+  fi
+  if ! wait_app app-b; then
+    echo "The new build did not answer in app-b. app was NOT touched: visitors are still served by the running version." >&2
+    dcb rm -sf app-b >/dev/null 2>&1 || true
+    return 1
+  fi
+  sleep "$HANDOFF_SETTLE_S"   # Caddy's health check has seen app-b answer
+  say "Zero-downtime handover, step 2 of 3: app is replaced; visitors are served by app-b meanwhile"
+  dc up -d --no-deps --no-build --force-recreate app || return 1
+  if ! wait_app app; then
+    echo "app did not answer on the new build; app-b keeps serving visitors on it. See: bash $0 logs app" >&2
+    return 1                  # app-b is left running on purpose: the site stays up; a rollback or the next deploy hands over again
+  fi
+  record_settings
+  sleep "$HANDOFF_SETTLE_S"   # Caddy sends visitors back to app
+  say "Zero-downtime handover, step 3 of 3: app answers on the new build; app-b is retired"
+  retire_b
+}
+
+# Caddy reads its file at start only, so a changed Caddyfile means a new Caddy container (about a second without the front door). The new file is
+# checked first with the same image and mounts: a file this Caddy cannot read is never switched on, so the running front door stays.
+caddy_valid() { dc run --rm --no-deps -T caddy caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile >/dev/null 2>&1 </dev/null; }
 
 image_id() { docker image inspect -f '{{.Id}}' "$1" 2>/dev/null || true; }
 image_commit() { docker image inspect -f '{{index .Config.Labels "finlit.commit"}}' "$1" 2>/dev/null || true; }
@@ -265,26 +383,34 @@ cmd_deploy() {
   fi
   disk_guard
   say "Starting the website (the jobs container is moved separately, below)"
-  # Everything except `jobs`: a website deploy never stops a running job (founder, 14 Nov 2026). An older layout's single app container is replaced here.
-  dc up -d --remove-orphans db redis app caddy backup
+  # Everything except `jobs`: a website deploy never stops a running job (founder, 14 Nov 2026). `app` is NOT in this list: it is handed over below
+  # without a gap (handoff_app). --no-deps, because Caddy depends on `app` and compose would otherwise restart `app` in place right here.
+  dcb up -d --no-deps --remove-orphans db redis caddy backup
+  # Caddyfile and backup.sh are single files mounted into containers; git replaces files with new ones, so a running container would keep
+  # reading the old copy. When either changed since the last deploy, recreate those two containers (a second of downtime for the front door).
+  # Before the handover, so that Caddy already knows both website containers.
+  local files_sha
+  files_sha="$(cat "$PROJ/deploy/aws/Caddyfile" "$PROJ/deploy/aws/backup.sh" | sha256sum | cut -d' ' -f1)"
+  if [ "$files_sha" != "$(cat "$STATE/mounted_files.sha" 2>/dev/null || true)" ]; then
+    if caddy_valid; then
+      dc up -d --force-recreate --no-deps caddy backup
+      echo "$files_sha" > "$STATE/mounted_files.sha"
+    else
+      echo "WARNING: the new Caddyfile does not pass 'caddy validate' with this server's Caddy image; the running front door is kept. Check: bash $0 compose run --rm --no-deps caddy caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile" >&2
+      dc up -d --force-recreate --no-deps backup
+    fi
+  fi
+  if ! handoff_app; then
+    echo >&2
+    echo "The new version did not become healthy. To go back to the previous build:  bash $0 rollback" >&2
+    exit 1
+  fi
   # Monitoring (docs/MONITORING.md): the uptime checker always; Uptime Kuma only when the env file has COMPOSE_PROFILES=kuma. A monitor that
   # cannot start never stops the deploy: the site is already up at this point.
   dc up -d --no-deps gatus || echo "note: the uptime checker (gatus) did not start; the site is not affected" >&2
   if grep -qE '^COMPOSE_PROFILES=.*kuma' "$ENV_FILE" 2>/dev/null; then dc up -d --no-deps uptime-kuma || echo "note: uptime-kuma did not start" >&2; fi
   echo "$commit" > "$STATE/current_commit"
-  # Caddyfile and backup.sh are single files mounted into containers; git replaces files with new ones, so a running container would keep
-  # reading the old copy. When either changed since the last deploy, recreate those two containers (a second of downtime for the front door).
-  local files_sha
-  files_sha="$(cat "$PROJ/deploy/aws/Caddyfile" "$PROJ/deploy/aws/backup.sh" | sha256sum | cut -d' ' -f1)"
-  if [ "$files_sha" != "$(cat "$STATE/mounted_files.sha" 2>/dev/null || true)" ]; then
-    dc up -d --force-recreate --no-deps caddy backup
-    echo "$files_sha" > "$STATE/mounted_files.sha"
-  fi
-  if ! wait_healthy; then
-    echo >&2
-    echo "The new version did not become healthy. To go back to the previous build:  bash $0 rollback" >&2
-    exit 1
-  fi
+  front_door || info "WARNING: the front door did not answer on this server (see above); the website container itself answers"
   cmd_jobs || info "WARNING: the jobs container could not be moved to the new code now; auto-deploy tries again at its next check (bash $0 jobs)"
   docker image prune -f >/dev/null 2>&1 || true
   docker builder prune -af --keep-storage "${BUILD_CACHE_KEEP:-512mb}" >/dev/null 2>&1 || true   # the cache is capped by size: many automatic deploys in one day fill the disk otherwise
@@ -365,13 +491,24 @@ cmd_rollback() {
   [ -f "$PROJ/deploy/aws/docker-compose.aws.yml" ] || die "no checkout at $PROJ: nothing has been deployed here yet"
   [ -n "$(image_id "$IMAGE:previous")" ] || die "there is no previous build to go back to (only one deploy has been made)."
   say "Rolling back from commit $(image_commit "$IMAGE:current") to commit $(image_commit "$IMAGE:previous")"
-  if [ -n "$(image_id "$IMAGE:current")" ]; then docker tag "$IMAGE:current" "$IMAGE:swap"; fi
+  local bad; bad="$(image_id "$IMAGE:current")"
+  if [ -n "$bad" ]; then docker tag "$IMAGE:current" "$IMAGE:swap"; fi
   docker tag "$IMAGE:previous" "$IMAGE:current"
   if [ -n "$(image_id "$IMAGE:swap")" ]; then docker tag "$IMAGE:swap" "$IMAGE:previous"; docker rmi "$IMAGE:swap" >/dev/null 2>&1 || true; fi   # run rollback again to switch forward
-  dc up -d --no-build --remove-orphans
+  dcb up -d --no-deps --no-build --remove-orphans db redis caddy backup
+  dc up -d --no-deps gatus >/dev/null 2>&1 || true
+  # The jobs container goes back only when it runs the build rolled away from (its job code moved with it). Until 11 Dec 2026 every rollback recreated
+  # it, so the automatic rollback after a website deploy that failed stopped the running jobs although they never ran the failed build.
+  if [ -n "$bad" ] && [ "$(svc_image jobs)" = "$bad" ]; then
+    info "the jobs container runs the build rolled away from: it goes back too"
+    dc up -d --no-deps --no-build jobs
+    echo "rolled-back" > "$STATE/jobs_code"   # the next deploy moves it forward again
+  else
+    info "the jobs container does not run the build rolled away from: left alone (a website rollback never stops a job)"
+  fi
+  rm -f "$STATE/jobs_pending"
   echo "$(image_commit "$IMAGE:current")" > "$STATE/current_commit" 2>/dev/null || true
-  echo "rolled-back" > "$STATE/jobs_code"; rm -f "$STATE/jobs_pending"   # the jobs container went back too; the next deploy moves it forward again
-  wait_healthy || die "the rolled-back app is not healthy either: see: bash $0 logs app"
+  { handoff_app && front_door; } || die "the rolled-back app is not healthy either: see: bash $0 logs app"
   info "Rolled back. Database changes made by the newer version stay (migrations only go forward)."
   info "The next 'deploy.sh' pulls $REPO_BRANCH again and deploys the newest code, so fix the problem in the company repository first."
 }
@@ -385,7 +522,8 @@ cmd_status() {
   [ -d "$SRC/.git" ] && info "checkout on disk           commit $(git -C "$SRC" rev-parse --short HEAD) ($REPO_BRANCH)"
   info "jobs container             job code $(cat "$STATE/jobs_code" 2>/dev/null || echo unknown)$([ -s "$STATE/jobs_pending" ] && echo "   (waiting to move to $(cat "$STATE/jobs_pending") when no long job runs)")"
   say "Containers"
-  dc ps -a || true
+  dcb ps -a || true
+  [ -z "$(svc_cid app-b)" ] || info "NOTE: app-b (the second website container of a handover) is there: a deploy is running, or one was cut off (the next deploy or 'deploy.sh restart app' finishes it)"
   say "Memory"
   free -h | sed 's/^/    /'
   local ids; mapfile -t ids < <(dc ps -q 2>/dev/null)
@@ -400,9 +538,9 @@ cmd_logs() {
   need_docker
   [ -f "$PROJ/deploy/aws/docker-compose.aws.yml" ] || die "nothing deployed yet at $PROJ"
   if [ -n "${1:-}" ]; then
-    case "$1" in app|jobs|db|redis|caddy|backup) ;; *) die "unknown service '$1' (app, jobs, db, redis, caddy, backup)";; esac
+    case "$1" in app|app-b|jobs|db|redis|caddy|backup|gatus) ;; *) die "unknown service '$1' (app, app-b, jobs, db, redis, caddy, backup, gatus)";; esac
   fi
-  dc logs --tail 200 -f ${1:+"$1"}
+  dcb logs --tail 200 -f ${1:+"$1"}
 }
 
 need_stack() {
@@ -413,6 +551,11 @@ need_stack() {
 
 cmd_restart() {
   need_stack
+  if [ "${1:-}" = app ]; then   # the website: handed over like a deploy (also picks up a changed .env.aws), no gap for visitors
+    handoff_app force || die "the website did not come back on the restart: bash $0 logs app"
+    info "restarted the website without a gap"
+    return 0
+  fi
   dc restart ${1:+"$1"}
   info "restarted ${1:-everything}; the app needs about a minute: bash $0 status"
 }
@@ -430,6 +573,7 @@ cmd_restore() {
   echo "This ERASES the current database and loads $f. The site is stopped meanwhile. A safety backup is taken first."
   read -r -p "Type  restore  to go on: " ans
   [ "$ans" = restore ] || die "cancelled, nothing changed"
+  dcb rm -sf app-b >/dev/null 2>&1 || true
   dc stop app jobs
   dc exec -T -e CONFIRM=yes backup /bin/sh /backup.sh restore "$f" </dev/null || { echo "restore failed: starting the app again with whatever is there" >&2; dc start app jobs; exit 1; }
   dc start app jobs
@@ -439,7 +583,7 @@ cmd_restore() {
 
 main() {
   case "${1:-deploy}" in   # one deploy, rollback or restore at a time (a person and the automatic deploy must never overlap)
-    deploy|rollback|restore|jobs) mkdir -p "$STATE"; exec 9>"$STATE/deploy.lock"; flock -n 9 || die "another deploy, rollback, restore or jobs move is running right now: wait for it to finish" ;;
+    deploy|rollback|restore|jobs|restart) mkdir -p "$STATE"; exec 9>"$STATE/deploy.lock"; flock -n 9 || die "another deploy, rollback, restore, restart or jobs move is running right now: wait for it to finish" ;;
   esac
   case "${1:-deploy}" in
     deploy)   cmd_deploy ;;
