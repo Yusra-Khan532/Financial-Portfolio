@@ -1,15 +1,16 @@
 // The Global Desk (/world; Global Desk Part 6, docs/WORLD.md D69-D72, task #591): one dense table of world stories ranked for India, the official
 // wire's breaking strip, region tabs, filter chips and the reading pane. Each row: the time of its latest report (IST, and how long ago), its names,
 // the lead headline with FinLit's one-line summary where there is one, how many outlets carry it (and the official mark), its driver and its
-// importance (v1, D69: worked out on the server from the official anchor, coverage, India relevance and recency; the parts show on hover and in the
-// pane). Keys: "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. On a phone the table is one column and the pane a full-screen
+// importance (v2 since task #646, D111: worked out on the server from India reach, the market move, coverage, recency and an official release that
+// reports a market event; the parts show on hover and in the pane). Task #646 (D109): only market-moving world news is listed, each row with the
+// Indian sectors and shares it reaches as links (Reaches, components/world/ReadingPane.tsx). Keys: "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. On a phone the table is one column and the pane a full-screen
 // sheet. Behind the world_desk switch for members (403 desk_closed and the "not open yet" card), always open to administrators.
 // Data: lib/worldDesk.ts. Styles: styles/world-desk.css (wdk-). Describes; never advises.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { ImpactCard } from "../components/world/ImpactCard";
-import { ImportanceMark, ReadingPane } from "../components/world/ReadingPane";
+import { ImportanceMark, Reaches, ReadingPane } from "../components/world/ReadingPane";
 import { useMedia } from "../components/header/shared";
 import { useAuthMaybe } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
@@ -19,7 +20,7 @@ import { SaveFeedControl } from "../components/world/SavedFeeds";
 import { heldSymbols } from "../lib/worldAlerts";
 import { useWorldStatus, useWorldWire, type WireItem } from "../lib/world";
 import {
-  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
+  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, IMPORTANCE_NOTE, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
   type DeskCounts, type DeskStory, type ListKey,
 } from "../lib/worldDesk";
 import { withFixed } from "../lib/pageDisclaimer";
@@ -164,6 +165,7 @@ function Row({ s, sel, onOpen, now }: { s: DeskStory; sel: boolean; onOpen: () =
         {s.entities.length > 0 && <ul className="wdk-ents" aria-label="Names">{s.entities.slice(0, 4).map((e) => <li key={e.id}>{e.name}</li>)}</ul>}
         <button type="button" className="wdk-h" onClick={(e) => { e.stopPropagation(); onOpen(); }} lang={s.lead.language}>{s.title}</button>
         {s.summary && <p className="wdk-line">{s.summary.text}</p>}
+        <Reaches m={s.market} max={3} />
         <p className="wdk-src">{s.lead.outlet}</p>
       </td>
       <td className="wdk-c-out"><b>{s.outlets}</b><span>{s.outlets === 1 ? "outlet" : "outlets"}</span>{s.official && <span className="wdk-pill wdk-pill-off">Official</span>}</td>
@@ -321,7 +323,7 @@ export function WorldDeskPage() {
           <footer className="wdk-foot">
             <p>{MEDIA_NOTE} {list.data?.note}</p>
             <p>{AI_NOTE}</p>
-            <p>Importance is worked out by FinLit from four parts, out of 100: an official release (25), how many outlets carry the story (up to 30), how it touches India through Indian names, India itself and the world drivers (up to 30), and how recent its latest report is (up to 15, halving every 6 hours).</p>
+            <p>{IMPORTANCE_NOTE}</p>
             <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
           </footer>
         </>)}

@@ -194,3 +194,21 @@ h2.wdk-read-h { font-size: var(--ui-fs-h2); line-height: 1.35; }
 .wdk-back { margin-top: 16px; font-size: var(--fs-14); }
 .wdk-pagecard { margin-top: 12px; padding: 20px; max-width: 860px; }
 @media (max-width: 899px) { .wdk-pagecard { padding: 16px; } .wdk-tl-list li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* Task #646 (D109): the Indian sectors and shares a story reaches, under each row's headline and in the reading pane ("Reaches in India") */
+.wdk-reach { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.wdk-reach li { max-width: 100%; font-size: var(--fs-12); line-height: 18px; }
+.wdk-reach a { display: inline-block; max-width: 100%; padding: 0 8px; border-radius: var(--ui-r-pill); color: var(--text); text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
+.wdk-reach-sec a { border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: color-mix(in srgb, var(--gold) 9%, var(--s1)); }
+.wdk-reach-shr a { border: 1px solid var(--border-strong); font-variant-numeric: tabular-nums; font-weight: 600; }
+.wdk-reach a:hover, .wdk-reach a:focus-visible { text-decoration: underline; }
+.wdk-reach-more { color: var(--muted); padding: 0 2px; }
+.wdk-reach-full { display: grid; gap: 6px; }
+.wdk-reach-full li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.wdk-reach-why { color: var(--muted); font-size: var(--fs-12); overflow-wrap: anywhere; }
+.wdk-reaches { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.wdk-reaches h3 { font-size: var(--ui-fs-h3); font-weight: 600; }
+.wdk-reach-reason { margin: 0; font-size: var(--fs-12); color: var(--muted); overflow-wrap: anywhere; }
+.wdk-reach-reason .wdk-label { margin: 0 4px 0 0; }
+.wdk-reach-out { padding: 8px 10px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); }

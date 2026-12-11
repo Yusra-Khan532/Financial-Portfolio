@@ -130,14 +130,16 @@ PAGES: Tuple[Page, ...] = (
          r"\b(macro (?:outlook|impact|score|backdrop)|how (?:does|will) (?:inflation|rates?|the economy|rbi) (?:affect|impact)|tailwinds?|headwinds?)\b",
          (r"^/outlook/?$", r"^/outlook/(?P<symbol>[A-Za-z0-9&._-]+)/?$"), "the sector's name"),
     Page("world", "World news and drivers", "/world/drivers",
-         "the Global Desk: the world stories many outlets cover, official releases, the drivers (oil, rates, the dollar, China ...) and how they "
+         "the Global Desk: the market-moving world stories (each with the Indian sectors and listed shares it reaches), the drivers (oil, rates, "
+         "the dollar, China ...) and how they "
          "reach Indian sectors, the gauges and the coming events calendar",
          (R("/api/world/stories", hours="48", limit="20", rows=20), R("/api/world/drivers", rows=30), R("/api/world/gauges", rows=30),
           R("/api/world/calendar", rows=30), R("/api/world/drivers/{id}", needs="id")),
          r"\b(world news|global news|geopolit\w*|war|tariffs?|fed|federal reserve|opec|china|us economy|economic calendar|global events?|drivers?)\b",
          (r"^/world/(?:sources|drivers|gauges|calendar)(?:/(?P<id>[A-Za-z0-9_-]+))?/?$",), "the driver's code"),
     Page("world_desk", "Global Desk", "/world/story/{id}",
-         "the Global Desk's feed: the world stories of the last hours with their outlets, official releases, drivers, importance and FinLit's "
+         "the Global Desk's feed: only market-moving world news of the last hours, each story with the Indian sectors and listed shares it "
+         "reaches, its outlets, drivers, importance and FinLit's "
          "summary where one was made; with id, one story: its reports, its timeline and how it reaches India (the matched drivers, the channels "
          "and the NSE sectors)", (R("/api/world/stories", hours="24", limit="30", rows=30), R("/api/world/stories/{id}", needs="id", rows=30),
                                  R("/api/world/stories/{id}/impact", needs="id")),

@@ -158,15 +158,25 @@ def _country(region: str) -> Optional[str]:
     return r if len(r) == 2 and r not in ("EU",) else None
 
 
-async def store_items(conn, row: Dict[str, Any], items: Iterable[Item], now: datetime) -> Dict[str, int]:
-    """Writes a source's items; {"new": n, "retitled": n}. An item seen before (same key) is not stored again; a retitled one gets its new title."""
+async def store_items(conn, row: Dict[str, Any], items: Iterable[Item], now: datetime) -> Dict[str, Any]:
+    """Writes a source's items; {"new": n, "retitled": n, "narrowed": {reason: n}}. An item seen before (same key) is not stored again; a
+    retitled one gets its new title. Task #646 (D110): an item of a catch-all source that its source rule leaves out (world/narrow.py: a PIB
+    release of a non-economic ministry, a Commission release outside the economic policy areas, a filing or press release by a company that is
+    not a mapped global peer) is counted, never stored."""
+    from . import narrow
     new = retitled = 0
+    narrowed: Dict[str, int] = {}
     for it in items:
         key = item_key(it)
         url = it.url or (it.key if it.key.startswith("http") else "")
         title = (it.title or "").strip()[:600]
         if not (title and url.startswith(("http://", "https://"))):
             continue
+        if row["id"] in narrow.SOURCES:
+            ok, why = narrow.keep(row["id"], title, it.extra or {})
+            if not ok:
+                narrowed[why or "narrowed"] = narrowed.get(why or "narrowed", 0) + 1
+                continue
         extra = {k: v for k, v in (it.extra or {}).items() if k != "day"}
         at = min(it.as_of, now)
         kind = item_kind(row)
@@ -179,7 +189,7 @@ async def store_items(conn, row: Dict[str, Any], items: Iterable[Item], now: dat
             new += 1
         else:
             retitled += 1
-    return {"new": new, "retitled": retitled}
+    return {"new": new, "retitled": retitled, "narrowed": narrowed}
 
 
 # ------------------------------------------------------------------------------------------------ reading one source
@@ -199,8 +209,13 @@ async def read_source(store, http: Http, row: Dict[str, Any], now: datetime) -> 
             await _succeeded(conn, sid, now, newest, len(items))
             got = await store_items(conn, row, items, now)
     fresh = register.is_fresh(row, newest, now)
-    return {"id": sid, "outcome": "ok" if fresh else "stale", "new": got["new"], "retitled": got["retitled"],
-            "detail": f"{len(items)} item(s), {got['new']} new, newest {_ist(newest)}" + ("" if fresh else f"; older than {row['max_age_h']} h")}
+    left = sum(got["narrowed"].values())
+    if left:
+        from . import narrow
+        await narrow.count(getattr(store, "redis", None), now.astimezone(IST).date().isoformat(), sid, got["narrowed"])
+    return {"id": sid, "outcome": "ok" if fresh else "stale", "new": got["new"], "retitled": got["retitled"], "narrowed": left,
+            "detail": f"{len(items)} item(s), {got['new']} new" + (f", {left} left out by the source rule" if left else "")
+                      + f", newest {_ist(newest)}" + ("" if fresh else f"; older than {row['max_age_h']} h")}
 
 
 # ------------------------------------------------------------------------------------------------ linking
@@ -368,15 +383,16 @@ async def wire_rows(store) -> List[Dict[str, Any]]:
 async def read(store, rows: List[Dict[str, Any]], http: Http, now: datetime, max_minutes: float, started: float) -> Dict[str, Any]:
     groups: Dict[str, List[Dict[str, Any]]] = {}
     left: List[str] = []
-    new = 0
+    new = narrowed = 0
     for row in rows:
         if time.monotonic() - started > max_minutes * 60:
             left.append(row["id"])
             continue
         r = await read_source(store, http, row, now)
         new += r["new"]
+        narrowed += int(r.get("narrowed") or 0)
         groups.setdefault(row["grp"], []).append({"id": r["id"], "outcome": r["outcome"], "detail": r["detail"]})
-    return {"groups": groups, "left": left, "new": new}
+    return {"groups": groups, "left": left, "new": new, "narrowed": narrowed}
 
 
 async def run(store, max_minutes: float = 3.0, http: Optional[Http] = None, now: Optional[datetime] = None, router: Any = None,
@@ -414,7 +430,7 @@ async def run(store, max_minutes: float = 3.0, http: Optional[Http] = None, now:
     async with store.pool.acquire() as conn:
         sources_24h = int(await conn.fetchval("SELECT count(DISTINCT source_id) FROM news_items WHERE fetched_at >= $1", now - timedelta(hours=24)) or 0)
     return {"status": "ok" if not failed and not got["left"] else "partial", "sources": len(rows), "read": len(todo) - len(got["left"]),
-            "new": got["new"], "failed": failed, "notReached": got["left"], "notRead": skipped, "linked": linked, "summaries": summary,
+            "new": got["new"], "narrowed": got["narrowed"], "failed": failed, "notReached": got["left"], "notRead": skipped, "linked": linked, "summaries": summary,
             "pruned": pruned, "sourcesWithItems24h": sources_24h, "requests": http.calls, "seconds": round(time.monotonic() - started, 1)}
 
 

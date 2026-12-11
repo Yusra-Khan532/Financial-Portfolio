@@ -29,6 +29,12 @@ from . import sector_heat as H
 from .impact_v2 import DRIVER_EXPOSURE
 from .wire_view import IST
 
+
+def desk_kept(s: Mapping[str, Any]) -> bool:
+    """desk.kept, without importing the desk here: the market gate kept it, or the story was read before the gate existed."""
+    m = s.get("market")
+    return m is None or bool(m.get("kept"))
+
 TITLE = "Global links"
 LABEL = "Exposure, not a forecast"
 WINDOW = "7d"
@@ -306,6 +312,8 @@ def assemble_stock(symbol: str, name: str, cls: Mapping[str, str], library: Mapp
     drivers: List[Dict[str, Any]] = []
     stories: Dict[int, Dict[str, Any]] = {}
     for s in direct:
+        if not desk_kept(s):        # task #646 (D109): a story the market gate left out is not listed (the heat's stories are already kept)
+            continue
         _add(stories, s, "direct", f"The story's reports name {name}.")
     for code, d in lib_by.items():
         r = reach.get(code)

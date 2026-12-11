@@ -40,6 +40,7 @@ from finlit.world import impact_v2 as V2
 from finlit.world import impact_v2_api as VA
 from finlit.world import matcher as M
 from finlit.world import register, wire
+from finlit.world.offload import factors as F
 from test_auth import anon, app, make_admin, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
 
@@ -144,6 +145,10 @@ def test_the_gate_uses_the_recorded_thresholds():
     assert K.gate("earnings", 0.9, None, True, 40).gated                                      # a listed company named
     assert not K.gate("cb-rate-decision", 0.5, 3.0, True, 90).gated                           # India relevance first
     assert K.gate("tariff", 0.7, -2.4, False, 20).top and K.gate("tariff", 0.7, None, False, 60).top
+    # task #646 (D109): a story the desk's market gate drops gets no card, whatever else it has; None (no desk reading) changes nothing
+    off = K.gate("cb-rate-decision", 0.9, 3.0, True, 90, {"kept": False, "reasonLabel": "Routine government notice"})
+    assert not off.gated and not off.top and off.reasons[0] == "not on the desk: Routine government notice"
+    assert K.gate("cb-rate-decision", 0.9, None, False, 60, {"kept": True}).top and K.gate("cb-rate-decision", 0.9, None, False, 60, None).top
 
 
 def test_relevance_and_split():
@@ -171,6 +176,12 @@ def test_sigma_move():
     assert m and m["level"] == "large" and m["z"] > 2 and m["n"] == CD.SIGMA_WINDOW
     assert K.sigma_move(pts, "logret", start + timedelta(days=320)) is None                   # stale
     assert K.sigma_move(pts[:40], "logret", start + timedelta(days=41)) is None               # too short
+    # the job reads its points through offload.tasks.known_series, which gives ISO date strings (factors.known): the same answer, no TypeError
+    # (the first live runs on 11 Dec 2026 failed with "unsupported operand type(s) for -: 'datetime.date' and 'str'")
+    known = F.known(pts, start + timedelta(days=301), 1)
+    assert isinstance(known[-1][0], str)
+    assert K.sigma_move(known, "logret", start + timedelta(days=301)) == m
+    assert K.sigma_move(known, "logret", start + timedelta(days=320)) is None
 
 
 # ------------------------------------------------------------------------------------------------ spend (no database)
@@ -479,6 +490,15 @@ async def test_the_job_types_gates_and_writes_cards(store):  # noqa: F811
     await C.sync_seed(store.pool)
     ids = await _seed(store)
     calls = []
+    # a Brent series up to the day before (its publication lag is a day), read through offload.tasks.known_series exactly as on the server:
+    # the factor move must come out (the first live runs failed on the ISO dates that series gives)
+    brent = F.FACTORS["brent"].ref
+    start = NOW.date() - timedelta(days=300)
+    pts = [(start + timedelta(days=i), 80.0 * (1.004 if i % 2 else 0.996) ** (i % 5)) for i in range(299)]
+    pts.append((start + timedelta(days=299), pts[-1][1] * 1.06))
+    async with store.pool.acquire() as conn:
+        await conn.executemany("INSERT INTO macro_points (series, d, v) VALUES ($1, $2, $3) ON CONFLICT (series, d) DO UPDATE SET v = EXCLUDED.v",
+                               [(brent, d, v) for d, v in pts])
     try:
         await I.run(store, now=NOW)
         r = await K.run(store, now=NOW, ask=fake_ask(calls))
@@ -487,8 +507,11 @@ async def test_the_job_types_gates_and_writes_cards(store):  # noqa: F811
             ev = {x["story_id"]: dict(x) for x in await conn.fetch("SELECT * FROM story_events WHERE story_id = ANY($1::bigint[])", list(ids.values()))}
             assert ev[ids["opec"]]["event_type"] == "opec-decision" and ev[ids["opec"]]["method"] == "rules"
             assert ev[ids["opec"]]["gated"] and "priority event type" in json.loads(ev[ids["opec"]]["gate"])["reasons"]
+            assert json.loads(ev[ids["opec"]]["gate"])["importance"] > 0                       # the desk's importance v2 (task #646)
             assert ev[ids["opec"]]["scheduled"] and "brent" in ev[ids["opec"]]["factors"]
             assert json.loads(ev[ids["opec"]]["magnitude"])["figure"] == "4%"
+            fm = json.loads(ev[ids["opec"]]["magnitude"])["factor"]
+            assert fm and fm["key"] == "brent" and fm["date"] == pts[-1][0].isoformat() and fm["level"] == "large" and "standard deviations" in fm["line"]
             assert ev[ids["none"]]["event_type"] == "none" and not ev[ids["none"]]["gated"]
             for x in ev.values():
                 assert "co:NOTOFFERED" not in x["actors"] + x["subjects"]
@@ -511,6 +534,29 @@ async def test_the_job_types_gates_and_writes_cards(store):  # noqa: F811
         n = len(calls)
         r3 = await K.run(store, now=NOW, ask=fake_ask(calls))
         assert r3["stories"] == 1 and len(calls) == n and (r3["status"] == "ok" or "kill switch" in r3["waiting"])
+    finally:
+        await _clean(store)
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM macro_points WHERE series = $1 AND d BETWEEN $2 AND $3", brent, start, NOW.date())
+
+
+@pytest.mark.asyncio
+async def test_the_job_on_the_real_router_path(store, monkeypatch):  # noqa: F811
+    """As the server runs it (worker refresh-world-classify): no stand-in ask, the real AI router with no provider key set. The run completes
+    by the rules (ok, or waiting with the reason) and records itself; it never fails for want of the router."""
+    for k in ("WORLD_GEMINI_API_KEY", "CLOUDFLARE_AI_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "GROQ_API_KEY", "SAMBANOVA_API_KEY", "ANTHROPIC_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    await _clean(store)
+    await C.sync_seed(store.pool)
+    await _seed(store)
+    await K.set_kill(store.redis, False)
+    try:
+        await I.run(store, now=NOW)
+        r = await K.run(store, now=NOW)
+        assert r["status"] in ("ok", "waiting") and r["stories"] == 3, r
+        async with store.pool.acquire() as conn:
+            run = await conn.fetchrow("SELECT * FROM world_classify_runs WHERE run_at = $1", NOW)
+            assert run is not None and run["status"] == r["status"]
     finally:
         await _clean(store)
 

@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from finlit import jsonx
 import pytest
 
+from finlit import wording
 from finlit.jobs import freshness
 from finlit.jobs.registry import LIMIT_POLICY, build_jobs
 from finlit.world import api as wapi
@@ -255,7 +256,7 @@ async def test_an_rbi_burst_read_twice_gives_each_release_once(app):  # noqa: F8
     async with store.pool.acquire() as conn:
         await wire.store_items(conn, SEED["fedreg-public-inspection"], pi, NOW)
         got = await wire.store_items(conn, SEED["fedreg-documents"], [doc], NOW)
-    assert got == {"new": 0, "retitled": 0} and await _count(store, "SELECT count(*) FROM news_items WHERE dedup_key = 'fr:2026-24712'") == 1
+    assert got == {"new": 0, "retitled": 0, "narrowed": {}} and await _count(store, "SELECT count(*) FROM news_items WHERE dedup_key = 'fr:2026-24712'") == 1
     # a feed that corrects a headline: the item keeps its row and takes the new title (and is linked again)
     fixed = Item("rbi-press", "story", items[0].key, items[0].title + " (corrected)", items[0].as_of, "release", "c", url=items[0].url)
     async with store.pool.acquire() as conn:
@@ -301,7 +302,9 @@ async def test_the_job_reads_every_official_source_at_its_own_pace(app):  # noqa
     seen = []
     async with mock_http(all_hosts(), seen) as http:
         out = await wire.run(store, http=http, now=NOW, summaries=False)
-    assert out["status"] == "ok" and out["read"] == 20 and not out["failed"] and out["new"] > 300
+    # task #646 (D110): the catch-all sources keep only their market kinds: none of the fixtures' ten Commission releases (space, aid, awards),
+    # seven 8-Ks (no mapped global peer files one) or eighteen of the twenty PR Newswire releases are stored
+    assert out["status"] == "ok" and out["read"] == 20 and not out["failed"] and out["new"] > 260 and out["narrowed"] == 35
     assert out["sourcesWithItems24h"] >= 10                                     # the live proof's bar: items from at least ten sources
     async with store.pool.acquire() as conn:
         by = {r["source_id"]: r["n"] for r in await conn.fetch("SELECT source_id, count(*) AS n FROM news_items GROUP BY 1")}
@@ -312,8 +315,9 @@ async def test_the_job_reads_every_official_source_at_its_own_pace(app):  # noqa
                                         "WHERE i.source_id = 'rbi-press' AND e.entity_id = 'cb:rbi' AND e.method = 'publisher'")
         unlinked = await conn.fetchval("SELECT count(*) FROM news_items WHERE linked_at IS NULL")
         day_items = await conn.fetchval("SELECT count(*) FROM news_items WHERE source_id = 'sebi-rss' AND time_precision = 'day'")
-    assert len(by) == 20 and by["rbi-press"] == 10 and by["pib-rss"] == 8         # PIB: the eight newest releases dated in the first run
-    assert kinds == {"official", "filing", "press-release"} and day_items == 30
+    assert len(by) == 18 and by["rbi-press"] == 10 and by["pib-rss"] == 8         # PIB: the eight newest releases dated in the first run
+    assert "sec-8k" not in by and "eu-presscorner" not in by and by["prnewswire"] == 2
+    assert kinds == {"official", "press-release"} and day_items == 30
     assert rbi["items_last"] == 10 and rbi["last_success_at"] == NOW and register.health(rbi, NOW) == "ok"
     assert publisher == 10 and unlinked == 0                                    # every RBI release names the RBI
     tried = jsonx.loads(grp["tried"])
@@ -460,7 +464,11 @@ async def test_the_public_route_behind_the_desk_switch(app, anon):  # noqa: F811
     india = (await admin.get("/api/world/wire?region=in&limit=50")).json()["items"]
     assert india and all(i["source"]["region"] == "IN" for i in india)
     one = (await admin.get("/api/world/wire?source=rbi-press&limit=50")).json()["items"]
-    assert len(one) == 10
+    # task #646 (D109): only the items the market gate keeps; a routine notice of the RBI is left out and counted
+    assert 1 <= len(one) < 10 and all(i["market"]["kept"] and (i["market"]["sectors"] or i["market"]["shares"]) for i in one)
+    whole = (await admin.get("/api/world/wire?source=rbi-press&limit=50")).json()
+    assert whole["gate"]["on"] and whole["gate"]["leftOut"] >= 1 and "left out" in whole["gate"]["text"]
+    assert not wording.problems(whole["gate"]["text"]) and all(not wording.problems(i["market"]["reason"]) for i in one)
     alls = (await admin.get("/api/world/wire?kind=all&limit=50")).json()["items"]
     assert not any(i["title"].startswith("Buy XYZ") for i in alls)                 # a tip-worded headline is never listed
     async with store.pool.acquire() as conn:
@@ -471,7 +479,7 @@ async def test_the_public_route_behind_the_desk_switch(app, anon):  # noqa: F811
         assert r.status_code == 200 and r.headers["cache-control"] == "private, max-age=60"
         assert r.json()["filters"] == {"region": None, "kind": "official", "source": None, "limit": 20}
         gen = int(await store.redis.get(wire.GEN_KEY))
-        assert await store.redis.get(f"world:wire:v1:{gen}:::20") is None and await store.redis.get(f"world:wire:v1:{gen}::official::20")
+        assert await store.redis.get(f"world:wire:v2:{gen}:::20") is None and await store.redis.get(f"world:wire:v2:{gen}::official::20")
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'world_desk'")
@@ -517,6 +525,10 @@ async def test_check_now_on_a_wire_group_reads_each_source(app, monkeypatch):  #
     secret = (await admin.post("/api/me/mfa/setup")).json()["secret"]
     assert (await admin.post("/api/me/mfa/enable", json={"code": crypto.totp_code(secret, int(time.time()) // 30)})).status_code == 200
     monkeypatch.setattr(wapi, "Http", lambda **kw: mock_http(all_hosts()))
+    # The recorded feeds are of 7 Dec 2026, so the check runs at the fixtures' NOW, not the real clock: with the real clock the newest NSE item
+    # (07-Dec-2026 07:07 IST) passed its 96-hour freshness on 11 Dec at 01:37 UTC and "serving" became None, failing every build after it.
+    real_check = wire.check_group
+    monkeypatch.setattr(wire, "check_group", lambda store, http, grp, now=None: real_check(store, http, grp, now=now or NOW))
     c = (await admin.post("/api/world/admin/groups/wire-in-exchange/check")).json()
     assert {t["id"] for t in c["tried"]} == {"nse-announcements", "bse-notices", "nse-circulars"} and c["answered"]
     v = (await admin.get("/api/world/admin/sources")).json()
