@@ -100,3 +100,25 @@ judged blind; nothing tuned on them.
 2. **More judged headlines would help most**: the model has 3,078; the fresh items judged here (with their verdicts in `646-sample.md`) can be
    added to the training rows in a later round, measured again on new samples.
 3. The check reads only the lead headline; Part 4's peer searches still bring most of the commentary (open item 1 above).
+
+## Stage 2, round 2: retrained and measured again (D142)
+
+The coordinator's brief for round 2 (the last measure round): retrain with all judged items, including round 1's 756 fresh items; look at raising
+the out-of-fold gold recall (0.671), choosing by grouped cross-validation only; commit and record the freeze time; two new fresh samples
+(100 or more kept each) from fetches after the freeze, judged blind; then compute.
+
+| # | Point | Status | Evidence |
+|---|---|---|---|
+| R1 | Retrain with all judged items, round 1's fresh samples included | Done | `backend/scripts/gate_train.jsonl.gz` 3,834 rows (3,078 + 756, private persons' names and PANs redacted); two more folds (n2-n5, n6-n10) in `train_gate_model.py`; `gate_model.json` version `gate-lr-3995-0.35`, 178,481 bytes |
+| R2 | Raise out-of-fold gold recall: the gold weight, explainer/feature cues; choose by grouped CV only | Examined; not raised | The gold weight cannot move it (the gold stories are their own fold). Only the threshold moves it, against precision: gold 0.80 or more needs a threshold of 0.10-0.15, where precision on the newest folds falls near the rules alone. The explainer/feature cue was neutral as an input (shortfall 0.068 with, 0.066 without), so it ships as a reason ("reads as an explainer or a feature", tested). Threshold 0.35 by round 1's rule. Out of fold 106 of 161 (0.658); the shipped file 161 of 161 |
+| R3 | Commit and record the freeze time | Done | commit 457a9f023, 14:07:10 UTC 11 Dec 2026 |
+| R4 | Two new fresh samples, 100 or more kept each, from fetches after the freeze | Done | fresh #1: r1-r5 (14:19-16:05 UTC), 102 kept, 292 left out; fresh #2: r6-r13 (16:31-19:37 UTC), 103 kept, 328 left out; every new item of each block, same fetcher and 25-minute loop |
+| R5 | Judged blind as before, then computed; nothing tuned on them | Done | each fetch's new items judged from a shuffled outlet-and-headline list before its decisions were computed; no change to the model or the rules after the freeze |
+| R6 | Report kept precision, wrongly left out and gold recall; round 1 vs round 2 | **Targets not met** | round 2: kept precision 0.647 (N=102) and 0.505 (N=103), wrongly left out 0.058 (N=292) and 0.024 (N=328); rules alone 0.497 and 0.346, 0.044 and 0.018; gold recall 1.000. Round 1: 0.840 and 0.725, 0.061 and 0.045 (rules alone 0.657 and 0.607). Side by side in `646-sample.md` ("The learned check, round 2") |
+| R7 | Tests | Done | tests/test_world_[a-l]* 485 passed, 1 skipped; tests/test_world_[m-z]* 385 passed; tests/test_ask* 1,052 passed (45 files, file by file) |
+
+### What is open after round 2
+
+1. **Precision is well short of 0.90 on this stream**, for the rules and the check alike; the check's gain over the rules held (+0.150, +0.159).
+   The wrong keeps are mostly trade-deal talk, Fed speakers after a rate rise, other countries' currencies and markets, and forecast pages.
+2. This was the last measure round; any further change needs a new brief.
