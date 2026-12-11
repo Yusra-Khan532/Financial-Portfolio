@@ -28,6 +28,7 @@ import { GlobalBody, GlobalTools, useGlobalNote } from "../components/dashboard/
 import { HeatBody, HeatTools, heatNote, useHeat } from "../components/dashboard/fd/Heat";   // task #616 (pack 11): Index heatmap
 import { SCREENS_NOTE, ScreensBody, ScreensTools } from "../components/dashboard/fd/Screens";   // task #616 (pack 12): Your screens and baskets
 import { useScreens } from "../lib/fdScreens";
+import { LearnBody, MenuTools, ShortcutsBody, learnNote, useGlossary } from "../components/dashboard/fd/Learn";   // task #616 (pack 13): Learn and Shortcuts
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
@@ -174,7 +175,7 @@ export function Dashboard() {
     setOnly(null);
     if (prefs.get().dashLayout.hidden.includes("learn")) setForced("learn");
     if (ui.hidden.includes("learn")) setUi({ hidden: ui.hidden.filter((x) => x !== "learn") });
-    const go = () => document.getElementById("dsh-b-learn")?.scrollIntoView({ block: "start" });
+    const go = () => (document.getElementById("dsh-b-learn") ?? document.getElementById("fd-learn"))?.scrollIntoView({ block: "start" });   // task #616 (pack 13): Learn is its own card now
     const t = [50, 700, 1800].map((ms) => window.setTimeout(go, ms));
     return () => t.forEach(clearTimeout);
   }, [hash, ready, user]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -186,6 +187,7 @@ export function Dashboard() {
   const globalNote = useGlobalNote();   // pack 10: "3 of 7 open · 9 overseas indices: 7 down, 2 up"
   const heat = useHeat(rows);   // pack 11: the index, sort and view, shared by its tools, the line under its title and its tiles
   const screens = useScreens(!!user && (!L.hidden.includes("screens") || forced === "screens"));   // pack 12: asked only while the section is on
+  const gloss = useGlossary(!!user && (!L.hidden.includes("learn") || forced === "learn" || !L.hidden.includes("tools")));   // pack 13: the glossary, while Learn or Shortcuts is on
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fdashboard" replace />;
 
@@ -283,7 +285,7 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : r.id === "heat" ? heatNote(heat.label, heat.cells.length || null) : r.id === "screens" ? SCREENS_NOTE : undefined}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : r.id === "heat" ? heatNote(heat.label, heat.cells.length || null) : r.id === "screens" ? SCREENS_NOTE : r.id === "learn" ? learnNote(gloss.term) : undefined}
               right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
                 <a role="menuitem" href="/results">Open Results</a>
                 <a role="menuitem" href="/ipo">Open the IPO calendar</a>
@@ -293,6 +295,12 @@ export function Dashboard() {
                 <a role="menuitem" href="/markets">Open Markets today</a>
                 <a role="menuitem" href="/macro">Open Rates and inflation</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "market"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "learn" ? <MenuTools label="Learn" menu={<>
+                <a role="menuitem" href="/glossary">Open the glossary</a>
+                <a role="menuitem" href="/learn">Open FinLit Learn</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "learn"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "tools" ? <MenuTools label="Shortcuts" menu={<>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "tools"], person: "own" })}>Hide this section</button></>} />
               : r.id === "screens" ? <ScreensTools d={screens} menu={<>
                 <a role="menuitem" href="/advanced-score-screener">Open Ready-made screens</a>
                 <a role="menuitem" href="/query-builder?view=baskets">Open Your baskets</a>
@@ -338,6 +346,8 @@ export function Dashboard() {
               {r.id === "funds" && <FundsBody d={funds} />}
               {r.id === "flows" && <FlowsBody />}
               {r.id === "global" && <GlobalBody compact={L.density === "compact"} />}
+              {r.id === "learn" && <LearnBody g={gloss} person={L.person} explain={L.explain} onExplain={(v) => setL({ ...L, explain: v, person: "own" })} />}
+              {r.id === "tools" && <ShortcutsBody alerts={al.ownReady ? al.own : null} companies={rows.length || null} terms={gloss.terms.length || null} />}
               {r.id === "screens" && <ScreensBody d={screens} gold={has(PLAN_FOR_PRISM)} />}
               {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
               {r.id === "sectors" && <SectorsBody rows={rows} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}

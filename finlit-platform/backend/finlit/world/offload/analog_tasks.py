@@ -169,7 +169,7 @@ async def _ensure_bench(store: Any) -> bool:
 
 async def bench_series(store: Any, days: Sequence[date]) -> Dict[str, Any]:
     """The Nifty 500's close on each session (None where the store has none), from FinLit's index store, with the copy it came from."""
-    from ...indices import shape_levels
+    from ...indices import read_saved, shape_levels
     redis = getattr(store, "redis", None)
     payload, used = None, None
     for attempt in (0, 1):
@@ -179,7 +179,7 @@ async def bench_series(store: Any, days: Sequence[date]) -> Dict[str, Any]:
             except Exception:   # the index store unreadable: no benchmark this run, said in the snapshot
                 got = None
             if got:
-                obj = json.loads(got)
+                obj = read_saved(got)   # compressed since 11 Dec 2026; a plain copy still reads
                 payload = obj["v"] if isinstance(obj, dict) and "v" in obj and "t" in obj else obj
                 used = key
                 break

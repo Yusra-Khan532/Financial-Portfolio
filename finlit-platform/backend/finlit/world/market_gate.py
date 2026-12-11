@@ -676,7 +676,7 @@ class NameIndex:
 
 def slim(d: Mapping[str, Any]) -> Dict[str, Any]:
     """The decision as the desk's shared copy keeps it on a story (at most 8 sectors and 8 shares)."""
-    keep = ("kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "sized", "rules")
+    keep = ("kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "sized", "rules", "learned", "ruleReason")
     out = {k: d.get(k) for k in keep}
     out["sectors"] = [{k: x.get(k) for k in ("code", "name", "weight", "via", "why", "industry", "href")} for x in (d.get("sectors") or ())[:8]]
     out["shares"] = [{k: x.get(k) for k in ("symbol", "name", "sector", "via", "href")} for x in (d.get("shares") or ())[:8]]
@@ -712,6 +712,7 @@ REASON_LABEL["foreign-remedy"] = "a US trade-remedy or patent notice on another 
 REASON_LABEL["press-release"] = "a company press release or filing without a global peer"
 REASON_LABEL["foreign-currency"] = "another country's rupee or currency market"
 REASON_LABEL["forecast"] = "a bank's or analyst's forecast or call"
+REASON_LABEL["learned"] = "the learned check: reads as not market-moving"   # world/gate_model.py (task #646 stage 2)
 
 
 __all__ = ["decide", "slim", "with_links", "tld_country", "move_of", "NameIndex", "seed_reach", "reaches_text", "summary", "events_of", "notice_of", "padded_words", "REASON_LABEL"]

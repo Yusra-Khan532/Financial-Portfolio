@@ -226,6 +226,19 @@ ok "...and the copy is not downloaded again within the hour" "yes" "$([ -d "$C" 
 at HEAD green; check;                                        ok "...the newest commit turns green: it is deployed" "$(rev HEAD)" "$(cat "$D")"
 printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
 commit h5; at HEAD running; check;                           ok "the history reads again: that is logged" "1" "$(grep -c "history can be read again" "$L")"
+# 13. the history copy grows by a pack at every check and git never tidies it (3.6 GB on the live server, 11 Dec 2026): over HISTORY_CACHE_MAX_MB it is
+#     made again from nothing, at most once an hour, and the gate goes on working
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nHISTORY_CACHE_MAX_MB=1\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+head -c 3000000 /dev/zero > "$C/objects/pack/stale-pack-1"; rm -f "$FINLIT_HOME/state/history_sized"
+commit g1; at HEAD green; commit g2; at HEAD running; check
+ok "a history copy over its size limit is made again from nothing" "1" "$(grep -c 'history copy had grown to [0-9]* MB (over 1 MB): made again from nothing' "$L")"
+ok "...the stale packs are gone" "no" "$([ -e "$C/objects/pack/stale-pack-1" ] && echo yes || echo no)"
+ok "...and the older green commit is still deployed" "$(rev HEAD~1)" "$(cat "$D")"
+head -c 3000000 /dev/zero > "$C/objects/pack/stale-pack-2"; commit g3; at HEAD running; check
+ok "...its size is read at most once an hour" "yes" "$([ -e "$C/objects/pack/stale-pack-2" ] && echo yes || echo no)"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"; rm -f "$FINLIT_HOME/state/history_sized"
+commit g4; at HEAD running; check
+ok "...a copy under the default limit (300 MB) is left alone" "yes" "$([ -e "$C/objects/pack/stale-pack-2" ] && echo yes || echo no)"
 if [ "$(id -u)" = 0 ] && id nobody >/dev/null 2>&1; then       # only root can make a copy that belongs to someone else
   chown -R nobody "$C"; commit h6; at HEAD green; commit h7; at HEAD running; check
   ok "a copy owned by another user: this user keeps its own, and the older green commit is deployed" "$(rev HEAD~1)" "$(cat "$D")"
