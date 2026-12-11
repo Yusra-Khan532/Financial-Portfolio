@@ -31,6 +31,7 @@ from .. import mf
 from ..auth.entitlements import LIMITS, has, in_area, sees_all
 from ..auth.routes import Ctx, fail, limit, secure_ctx
 from ..mfscore.api import NOT_SCORED
+from ..mfscreen.spec import NAV_IN_USE
 from .. import mf_fill
 from . import book, DISCLAIMER, SCORE_DISCLAIMER
 from .calc import NO_RETURNS, allocation, concentration, num, summarize, value_holding
@@ -98,11 +99,12 @@ async def holdings_of(conn, user_id: str, pf: Optional[str] = None, raw: bool = 
     or (in the first platform) a fund only followed. A fund sold in full is left out unless `sold` (the list, for its Sold lines). `raw` keeps the stored
     lines as the lots (Clear portfolio's snapshot)."""
     rows = await conn.fetch(
-        "SELECT h.id, h.code, h.folio, h.isin, l.id AS lot_id, l.units, l.invested, l.bought_on, l.pf, l.side, l.pos FROM mf_holdings h LEFT JOIN mf_holding_lots l ON l.holding_id = h.id "
+        "SELECT h.id, h.code, h.folio, h.isin, h.first_bought, l.id AS lot_id, l.units, l.invested, l.bought_on, l.pf, l.side, l.pos FROM mf_holdings h LEFT JOIN mf_holding_lots l ON l.holding_id = h.id "
         "WHERE h.user_id = $1 ORDER BY h.created_at, h.id, l.pos, l.bought_on NULLS LAST, l.created_at, l.id", user_id)
     out: Dict[Any, Dict[str, Any]] = {}
     for r in rows:
-        h = out.setdefault(r["id"], {"id": str(r["id"]), "code": r["code"], "folio": r["folio"], "isin": r["isin"], "lots": []})
+        h = out.setdefault(r["id"], {"id": str(r["id"]), "code": r["code"], "folio": r["folio"], "isin": r["isin"],
+                                         "first_bought": r["first_bought"], "lots": []})
         if r["lot_id"] is not None:        # a fund that is only followed (no units given) has no purchase lines
             h["lots"].append({"id": str(r["lot_id"]), "units": r["units"], "invested": r["invested"], "bought_on": r["bought_on"], "pf": r["pf"], "side": r["side"], "pos": r["pos"]})
     held = list(out.values())
@@ -116,6 +118,7 @@ async def holdings_of(conn, user_id: str, pf: Optional[str] = None, raw: bool = 
     for h in held:
         h["lines"] = h["lots"]
         h["lots"] = book.open_lots(h["lines"], None if not pf or pf == "all" else pf)
+        h["flows"] = book.cash_lines(h["lines"], None if not pf or pf == "all" else pf)   # task #629: the XIRR's buys and sales, in the same platform(s)
         if pf and pf != "all" and not h["lots"] and not (not h["lines"] and first in (book.pf_set(pf) or ())):
             continue
         if h["lines"] and not h["lots"]:
@@ -187,7 +190,7 @@ async def build_view(request: Request, ctx: Ctx, pf: Optional[str] = None) -> Di
         held = [h for h in both if not h.get("soldInFull")]
         codes = sorted({h["code"] for h in both})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)} if codes else {}  # nosec B608 - fixed column list; codes are bound
-        data_date = await conn.fetchval("SELECT max(nav_date) FROM mf_schemes WHERE active")
+        data_date = await conn.fetchval(f"SELECT {NAV_IN_USE}")  # nosec B608 - a fixed SQL constant; task #542 (M62): the date of the NAV in use
         scores = await scores_for(conn, codes) if gold and codes else {}
     rows: List[Dict[str, Any]] = []
     for h in held:
@@ -197,6 +200,8 @@ async def build_view(request: Request, ctx: Ctx, pf: Optional[str] = None) -> Di
         row["isinWhy"] = None if row["isin"] else "AMFI's NAV file gives no ISIN for this scheme."
         row["score"] = scores.get(h["code"]) if gold else LOCKED_SCORE
         row["lines"] = [_line(l) for l in h.get("lines", [])]      # task #235: every buy and sale as stored, for the page's buys and Sold list
+        # task #493 (B1): the first purchase date a holdings summary gave; shown, never used as a buy date (no XIRR from it)
+        row["firstBought"] = h["first_bought"].isoformat() if h.get("first_bought") else None
         rows.append(row)
     sold = [{"id": h["id"], "code": h["code"], "folio": h["folio"], "name": (schemes.get(h["code"]) or {}).get("name"), "lines": [_line(l) for l in h["lines"]]}
             for h in both if h.get("soldInFull")]
@@ -205,6 +210,8 @@ async def build_view(request: Request, ctx: Ctx, pf: Optional[str] = None) -> Di
         r["weight"] = num(Decimal(str(r["current"])) / total * 100, 1) if r["current"] is not None and total > 0 else None
         r["weightWhy"] = None if r["weight"] is not None else (r["currentWhy"] or "The portfolio has no value yet.")
     summary = summarize(rows, score_locked=not gold)
+    for r in rows:
+        r.pop("_flows", None)          # task #629: the XIRR's cash flows stay on the server; the page gets the rates
     return {"plan": "gold" if is_gold(ctx) else ctx.plan, "scoreLocked": not gold, "limit": cap_for(ctx), "count": len(rows), "dataDate": data_date.isoformat() if data_date else None,
             "holdings": rows, "sold": sold, "summary": summary, "allocation": allocation(rows), "concentration": concentration(rows),
             "disclaimer": DISCLAIMER, "scoreDisclaimer": SCORE_DISCLAIMER}
@@ -302,11 +309,7 @@ async def diversification(request: Request, ctx: Ctx = Depends(member_ctx), pf: 
             return reply({"count": 0, "why": "Add funds to see how spread they are."})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)}  # nosec B608 - fixed column list; codes are bound
         series = await growth_series(conn, [schemes[c] for c in codes if c in schemes])
-    units: Dict[int, Decimal] = defaultdict(Decimal)
-    for h in held:
-        for l in h["lots"]:
-            if l["units"] is not None:
-                units[h["code"]] += Decimal(str(l["units"]))
+    units, rows_of = held_units(held)
     funds: List[Dict[str, Any]] = []
     for c in codes:
         s = schemes.get(c)
@@ -315,24 +318,41 @@ async def diversification(request: Request, ctx: Ctx = Depends(member_ctx), pf: 
         port = await portfolios.get_portfolio(store.pool, c)
         funds.append({"code": c, "name": s["name"], "amc": s["amc"], "category": mf.classify(s["category"])[2] if s["category"] else "", "units": float(units[c]) if units.get(c) else None,
                       "nav": float(s["nav"]) if s.get("nav") is not None else None, "holdings": (port or {}).get("holdings") or None,
-                      "assetSplit": ((port or {}).get("summary") or {}).get("assetSplit"), "series": series.get(c), "asOf": (port or {}).get("asOf")})
+                      "assetSplit": ((port or {}).get("summary") or {}).get("assetSplit"), "series": series.get(c), "asOf": (port or {}).get("asOf"),
+                      # task #493 (C4): the scheme's family groups its plans and options; holdingCount = the member's rows (folios) of this code
+                      "family": s.get("family"), "plan": s.get("plan"), "option": s.get("option_label") or s.get("option_class"), "holdingCount": rows_of.get(c, 1)})
     if not funds:
         return reply({"count": 0, "why": "None of your funds is in the fund list."})
     isins = sorted({h["isin"] for f in funds for h in (f["holdings"] or []) if h.get("isin") and h.get("assetClass") == "equity"})
     async with store.pool.acquire() as conn:
         sizes = await size_ranks(conn, isins)
         master_names(funds, await company_names(conn, isins))   # task #389 (fault 10): the listed-company master's name for every ISIN it knows
-    out = public_view(spread(funds, lambda isin, sym: sizes.get(isin or "")))
-    out["funds"] = [{"code": f["code"], "name": f["name"], "amc": f["amc"], "category": f["category"], "weight": round(f["w"] * 100, 1), "holdingsAsOf": f["asOf"], "assetSplit": f.get("assetSplit"),
-                     "why": None if f["holdings"] else "The fund house's monthly portfolio disclosure is not loaded yet."} for f in funds]
+    full = spread(funds, lambda isin, sym: sizes.get(isin or ""))
+    groups = full["_funds"]          # task #493: one row per scheme, funds with no units left out (unless none has units)
+    out = public_view(full)
+    out["funds"] = [{"code": f["code"], "codes": f["codes"], "name": f["name"], "label": f["label"], "holdingCount": f["holdingCount"], "plans": f["plans"],
+                     "amc": f["amc"], "category": f["category"], "weight": round(f["w"] * 100, 1), "holdingsAsOf": f["asOf"], "assetSplit": f.get("assetSplit"),
+                     "why": None if f["holdings"] else "The fund house's monthly portfolio disclosure is not loaded yet."} for f in groups]
     for t in out["topStocks"]:
         t["w"] = round(t["w"], 6)
     if is_gold(ctx):
-        out.update(await trend_block(request, funds, out["topStocks"]))
+        out.update(await trend_block(request, groups, out["topStocks"]))
     else:
         out["trendLocked"] = True
-    out.update(count=len(funds), disclaimer=DISCLAIMER)
+    out.update(count=len(groups), disclaimer=DISCLAIMER)
     return reply(out)
+
+
+def held_units(held: List[Dict[str, Any]]) -> Tuple[Dict[int, Decimal], Dict[int, int]]:
+    """Units still held per scheme code (open lots, every folio added up) and how many holding rows (folios) each code has."""
+    units: Dict[int, Decimal] = defaultdict(Decimal)
+    rows: Dict[int, int] = defaultdict(int)
+    for h in held:
+        rows[h["code"]] += 1
+        for l in h["lots"]:
+            if l["units"] is not None:
+                units[h["code"]] += Decimal(str(l["units"]))
+    return units, rows
 
 
 def not_compared(f: Dict[str, Any]) -> Dict[str, Any]:
@@ -351,6 +371,7 @@ async def fund_risk(request: Request, ctx: Ctx = Depends(member_ctx), pf: Option
     the NIFTY 500 (Silver and Gold, as the page). Plain figures and words only; the cut-offs behind the level stay in mfportfolio.risk."""
     from .. import indices
     from . import risk
+    from .spread import counted, distinct_names, left_out_view
     store = request.app.state.store
     raw = await indices._cached(request.app, "idx:px:NIF500", 6 * 3600, lambda: indices._fetch_levels(request.app, "NIF500"))
     rows = indices.shape_levels(raw, risk.YEARS + 1)["rows"] if raw else []
@@ -365,18 +386,21 @@ async def fund_risk(request: Request, ctx: Ctx = Depends(member_ctx), pf: Option
             return reply({"count": 0, "why": "Add funds to see their risk figures."})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)}  # nosec B608 - fixed column list; codes are bound
         hist = {c: await nav_history(conn, schemes[c]) for c in codes if c in schemes}
-    units: Dict[int, Decimal] = defaultdict(Decimal)
-    for h in held:
-        for l in h["lots"]:
-            if l["units"] is not None:
-                units[h["code"]] += Decimal(str(l["units"]))
-    valued = all(units.get(c) and schemes[c].get("nav") is not None for c in hist)
+    units, _rows = held_units(held)
+    # task #493 (C3): a fund with no units is left out of every list figure as soon as one fund has units; value weights when every fund with units has a
+    # NAV, equal weights (with the reason) otherwise. Each plan keeps its own row here (its own NAVs and costs), named apart when two share a name (C4).
+    every = [{"code": c, "name": schemes[c]["name"], "plan": schemes[c].get("plan"), "option": schemes[c].get("option_label") or schemes[c].get("option_class"),
+              "units": float(units[c]) if units.get(c) else None, "nav": float(schemes[c]["nav"]) if schemes[c].get("nav") is not None else None} for c in hist]
+    kept, left, basis, basis_why = counted(every)
+    hist = {f["code"]: hist[f["code"]] for f in kept}
+    valued = basis == "value"
+    names = distinct_names(kept)
     funds, parts = [], []
     for c, (days, navs) in hist.items():
         s = schemes[c]
         cat = mf.classify(s["category"])[2] if s["category"] else ""
         fig = risk.fund_figures(days, navs, bench, end)
-        funds.append({"code": c, "name": s["name"], "short": risk.short_name(s["name"]), "category": cat, **fig})
+        funds.append({"code": c, "name": s["name"], "short": names[c], "plan": s.get("plan"), "option": s.get("option_label") or s.get("option_class"), "category": cat, **fig})
         if fig["swing"] is not None:
             parts.append((days, navs, float(units[c] * Decimal(str(s["nav"]))) if valued else 1.0))
     ld, lv = risk.list_series(parts, end)
@@ -391,7 +415,7 @@ async def fund_risk(request: Request, ctx: Ctx = Depends(member_ctx), pf: Option
             f.update(by.get(f["code"], {}))
     for f in funds:
         not_compared(f)
-    return reply({"count": len(funds), "basis": "value" if valued else "equal", "funds": funds, "own": own,
+    return reply({"count": len(funds), "basis": "value" if valued else "equal", "basisWhy": basis_why, "leftOut": left_out_view(left, every), "funds": funds, "own": own,
                   "bench": {"name": "NIFTY 500", "swing": risk.r1(bench_swing), "worstFall": risk.r1(risk.worst_fall(bv)), "from": date.fromordinal(bd[0]).isoformat(), "to": date.fromordinal(bd[-1]).isoformat()},
                   "list": {"swing": risk.r1(list_swing), "worstFall": risk.r1(risk.worst_fall(lv)) if len(lv) >= risk.MIN_DAYS else None,
                            "level": risk.list_level(list_swing, bench_swing, funds),
@@ -467,7 +491,7 @@ class LotIn(BaseModel):
     invested: Union[str, int, float, None] = None
     avgCost: Union[str, int, float, None] = None
     boughtOn: Union[str, None] = Field(default=None, max_length=40)
-    pf: str = Field(default=book.DEFAULT_PF, pattern=r"^[a-z0-9]{1,16}$")      # task #235: the platform
+    pf: Optional[str] = Field(default=None, pattern=r"^[a-z0-9]{1,16}$")      # task #235: the platform; task #493 (A2): required and checked against the list
     side: Literal["buy", "sell"] = "buy"                                         # task #235: a sale's amount is what it was sold for (units × sell NAV)
 
     @field_validator("units", "invested", "avgCost")
@@ -516,6 +540,7 @@ async def add_holding(request: Request, body: AddIn, ctx: Ctx = Depends(member_c
         async with conn.transaction():
             await lock_member(conn, ctx.user_id)
             await ensure_scheme(conn, body.code)
+            pf = None if follow else await book.check_pf(conn, ctx.user_id, body.pf)     # task #493 (A2): "Add" and "Add several" name the platform
             hid = await conn.fetchval("SELECT id FROM mf_holdings WHERE user_id = $1 AND code = $2 AND folio = $3", ctx.user_id, body.code, folio)
             merged = hid is not None
             if hid is None:
@@ -529,7 +554,7 @@ async def add_holding(request: Request, body: AddIn, ctx: Ctx = Depends(member_c
                 raise fail(403, "plan_limit", f"A holding keeps up to {MAX_LOTS} purchases.")
             if not follow:
                 await conn.execute("INSERT INTO mf_holding_lots (holding_id, units, invested, bought_on, pf, side, pos) VALUES ($1, $2, $3, $4, $5, $6, "
-                                   "(SELECT COALESCE(max(pos) + 1, 0) FROM mf_holding_lots WHERE holding_id = $1))", hid, units, invested, bought, body.pf, body.side)
+                                   "(SELECT COALESCE(max(pos) + 1, 0) FROM mf_holding_lots WHERE holding_id = $1))", hid, units, invested, bought, pf, body.side)
             await conn.execute("UPDATE mf_holdings SET updated_at = now() WHERE id = $1", hid)
     mf_fill.fill_in_background(request.app.state.store, [body.code])    # a fund with no returns yet gets them now, not at the next nightly run
     return reply({"status": "saved", "id": str(hid), "merged": merged}, 201)
@@ -549,6 +574,15 @@ async def update_holding(request: Request, hid: str, body: UpdateIn, ctx: Ctx = 
             row = await conn.fetchrow("SELECT id, code, folio FROM mf_holdings WHERE id = $1 AND user_id = $2", h, ctx.user_id)
             if row is None:
                 raise fail(404, "not_found", "No such holding.")
+            # task #493 (A2): "Record a sale" and Edit name a platform in the list. A line sent without one (the quick units edit) stays on the platform
+            # the fund's first line is on, or goes to the member's only platform; with several platforms and no line to follow it is refused.
+            home = await conn.fetchval("SELECT pf FROM mf_holding_lots WHERE holding_id = $1 ORDER BY pos, id LIMIT 1", h)
+            if home is None:
+                ok = await book.allowed_pfs(conn, ctx.user_id)
+                home = ok[0] if len(ok) == 1 else None
+            lots = [(u, i, d, p or home, sd) for u, i, d, p, sd in lots]
+            for p in {l[3] for l in lots}:
+                await book.check_pf(conn, ctx.user_id, p)
             folio = row["folio"] if body.folio is None else clean_folio(body.folio)
             if folio != row["folio"]:
                 if await conn.fetchval("SELECT 1 FROM mf_holdings WHERE user_id = $1 AND code = $2 AND folio = $3 AND id <> $4", ctx.user_id, row["code"], folio, h):
@@ -666,6 +700,7 @@ class RawRow(BaseModel):
 
 class PreviewIn(BaseModel):
     rows: List[RawRow] = Field(max_length=MAX_IMPORT_ROWS)
+    pf: Optional[str] = Field(default=None, pattern=r"^[a-z0-9]{1,16}$")      # task #493: the platform the funds would go to
 
 
 class CommitItem(BaseModel):
@@ -674,15 +709,58 @@ class CommitItem(BaseModel):
     units: Union[str, int, float, None] = None
     invested: Union[str, int, float, None] = None
     boughtOn: Optional[str] = Field(default=None, max_length=40)
+    move: bool = False          # task #493 (C1): this folio has units in another platform: move its lines here first
 
 
 class CommitIn(BaseModel):
     items: List[CommitItem] = Field(min_length=1, max_length=MAX_IMPORT_ROWS)
     existing: Literal["skip", "replace"] = "skip"
+    pf: str = Field(pattern=r"^[a-z0-9]{1,16}$")                 # task #493 (A2): the platform the funds go to ("Add to"); required, checked against the list
+    dates: Literal["first", "buy"] = "first"                     # task #493 (B1): "buy" for a transaction-level file (a CAS PDF)
+
+
+async def units_by_pf(conn, user_id: str) -> Dict[Tuple[int, str], Dict[str, Decimal]]:
+    """The units still held of each fund and folio in each platform (task #493: B2, B4 and C1 count a fund as held only where it has units)."""
+    out: Dict[Tuple[int, str], Dict[str, Decimal]] = {}
+    for h in await holdings_of(conn, user_id, raw=True):
+        m = out.setdefault((h["code"], h["folio"]), {})
+        for l in book.open_lots(h["lots"]):
+            p = l.get("pf") or book.DEFAULT_PF
+            m[p] = m.get(p, Decimal(0)) + Decimal(str(l["units"]))
+    return out
+
+
+async def pf_names(conn, user_id: str) -> Dict[str, str]:
+    return {a["id"]: a["name"] for a in await book.platforms_of(conn, user_id)} or {book.DEFAULT_PF: "My funds"}
 
 
 def fund_view(s) -> Dict[str, Any]:
     return s.view()
+
+
+def held_notes(held: Dict[Tuple[int, str], Dict[str, Decimal]], names: Dict[str, str], target: str, code: int, folio: str, units: Decimal) -> Dict[str, Any]:
+    """Task #493. B2: "already in your portfolio" only when the fund and folio has units in the platform imported into (an entry with no units left is
+    not a holding). C1: the same folio with units in another platform is named, so the member can skip it or move it here. B4: a row with no folio
+    whose units equal (to 3 decimals) a folio of the same fund held elsewhere may be the same holding counted twice. Both default to skip."""
+    here = held.get((code, folio), {})
+    out: Dict[str, Any] = {"existing": here.get(target, Decimal(0)) > 0, "elsewhere": [], "maybeSame": None}
+    for p, u in here.items():
+        if p != target and u > 0:
+            out["elsewhere"].append({"pf": p, "name": names.get(p, "My funds"), "units": float(u),
+                                     "note": f"Folio {folio} is already in {names.get(p, 'My funds')}." if folio else f"This fund (no folio) is already in {names.get(p, 'My funds')}."})
+    if not folio:
+        want = Decimal(str(units)).quantize(Decimal("0.001"))
+        for (c2, f2), m in held.items():
+            if c2 != code or not f2:
+                continue
+            for p, u in m.items():
+                if u > 0 and u.quantize(Decimal("0.001")) == want:
+                    out["maybeSame"] = {"folio": f2, "pf": p, "name": names.get(p, "My funds"),
+                                        "note": f"This may be the same holding as folio {f2} in {names.get(p, 'My funds')}."}
+                    break
+            if out["maybeSame"]:
+                break
+    return out
 
 
 @router.post("/import-preview")
@@ -691,6 +769,9 @@ async def import_preview(request: Request, body: PreviewIn, ctx: Ctx = Depends(m
     ix = await scheme_index(request)
     async with request.app.state.store.pool.acquire() as conn:
         have = {(r["code"], r["folio"]) for r in await conn.fetch("SELECT code, folio FROM mf_holdings WHERE user_id = $1", ctx.user_id)}
+        held = await units_by_pf(conn, ctx.user_id)
+        names = await pf_names(conn, ctx.user_id)
+    target = body.pf if body.pf in names else next(iter(names))
     out: List[Dict[str, Any]] = []
     seen: Dict[Tuple, int] = {}
     counts = defaultdict(int)
@@ -713,11 +794,11 @@ async def import_preview(request: Request, body: PreviewIn, ctx: Ctx = Depends(m
                 item.update(status="duplicate", reason=f"The same line as row {seen[key]} of the file (same fund, folio, units, amount and date): counted once.", fund=None)
             else:
                 seen[key] = c.row or i + 1
-                item["existing"] = (m.scheme.code, c.folio) in have
+                item.update(held_notes(held, names, target, m.scheme.code, c.folio, c.units))
         counts[item["status"]] += 1
         out.append(item)
     used = len(have)
-    return reply({"rows": out, "counts": {k: counts.get(k, 0) for k in ("matched", "choose", "not_found", "ignored", "invalid", "duplicate")}, "total": len(out),
+    return reply({"pf": target, "pfName": names[target], "rows": out, "counts": {k: counts.get(k, 0) for k in ("matched", "choose", "not_found", "ignored", "invalid", "duplicate")}, "total": len(out),
                   "capacity": {"limit": cap_for(ctx), "used": used, "room": max(0, cap_for(ctx) - used)}, "disclaimer": DISCLAIMER})
 
 
@@ -738,31 +819,59 @@ async def import_commit(request: Request, body: CommitIn, ctx: Ctx = Depends(mem
         g.append(lot)
     if any(len(g) > MAX_LOTS for g in groups.values()):
         raise fail(422, "too_many_lots", f"A holding keeps up to {MAX_LOTS} purchases.")
-    added = replaced = skipped = 0
+    move = {(it.code, clean_folio(it.folio)) for it in body.items if it.move}
+    added = replaced = skipped = moved = lines_added = lines_removed = 0
+    funds: Dict[str, List[str]] = {"added": [], "replaced": [], "skipped": [], "moved": []}
     async with request.app.state.store.pool.acquire() as conn:
         async with conn.transaction():
             await lock_member(conn, ctx.user_id)
-            known = {r["code"] for r in await conn.fetch("SELECT code FROM mf_schemes WHERE code = ANY($1::int[])", sorted({c for c, _ in groups}))}
-            bad = sorted({c for c, _ in groups} - known)
+            pf = await book.check_pf(conn, ctx.user_id, body.pf)
+            known = {r["code"]: r["name"] for r in await conn.fetch("SELECT code, name FROM mf_schemes WHERE code = ANY($1::int[])", sorted({c for c, _ in groups}))}
+            bad = sorted({c for c, _ in groups} - set(known))
             if bad:
                 raise fail(422, "unknown_scheme", f"Unknown scheme code {bad[0]}. Every row needs a fund chosen from the review.")
             have = {(r["code"], r["folio"]): r["id"] for r in await conn.fetch("SELECT id, code, folio FROM mf_holdings WHERE user_id = $1", ctx.user_id)}
+            held = await units_by_pf(conn, ctx.user_id)
             fresh = [k for k in groups if k not in have]
             cap = cap_for(ctx)
             if len(have) + len(fresh) > cap:
                 raise fail(403, "plan_limit", f"Your plan includes {cap} funds. You hold {len(have)} and this import adds {len(fresh)} more. Remove some rows from the review.", plan="gold")
             for key, lots in groups.items():
+                name = known[key[0]] or f"Scheme {key[0]}"
                 hid = have.get(key)
-                if hid is not None and body.existing == "skip":
+                if hid is not None and key in move:
+                    n = int((await conn.execute("UPDATE mf_holding_lots SET pf = $2 WHERE holding_id = $1 AND pf <> $2", hid, pf)).split()[-1])
+                    if n:
+                        moved += 1
+                        funds["moved"].append(name)
+                        held.setdefault(key, {})[pf] = sum(held[key].values(), Decimal(0))
+                here = held.get(key, {}).get(pf, Decimal(0)) > 0          # B2: held only where it has units
+                if here and body.existing == "skip":
                     skipped += 1
+                    funds["skipped"].append(name)
                     continue
+                # B1: one dated row of a fund and folio in a holdings summary is its first purchase, not a buy date; several rows are buys (transactions)
+                first = None
+                if body.dates == "first" and len(lots) == 1 and lots[0][2] is not None:
+                    first, lots = lots[0][2], [(lots[0][0], lots[0][1], None)]
                 if hid is None:
                     hid = await conn.fetchval(INSERT_HOLDING, ctx.user_id, key[0], key[1])
                     added += 1
-                else:
-                    await conn.execute("DELETE FROM mf_holding_lots WHERE holding_id = $1", hid)
-                    await conn.execute("UPDATE mf_holdings SET updated_at = now() WHERE id = $1", hid)
+                    funds["added"].append(name)
+                elif here:
+                    lines_removed += int((await conn.execute("DELETE FROM mf_holding_lots WHERE holding_id = $1 AND pf = $2", hid, pf)).split()[-1])
                     replaced += 1
-                await conn.executemany("INSERT INTO mf_holding_lots (holding_id, units, invested, bought_on) VALUES ($1, $2, $3, $4)", [(hid, u, i, d) for u, i, d in lots])
+                    funds["replaced"].append(name)
+                else:
+                    added += 1                                            # an entry with no units here gets the file's units
+                    funds["added"].append(name)
+                if first is not None:
+                    await conn.execute("UPDATE mf_holdings SET first_bought = LEAST(COALESCE(first_bought, $2), $2) WHERE id = $1", hid, first)
+                await conn.execute("UPDATE mf_holdings SET updated_at = now() WHERE id = $1", hid)
+                await conn.executemany("INSERT INTO mf_holding_lots (holding_id, units, invested, bought_on, pf, pos) VALUES ($1, $2, $3, $4, $5, "
+                                       "(SELECT COALESCE(max(pos) + 1, 0) FROM mf_holding_lots WHERE holding_id = $1))", [(hid, u, i, d, pf) for u, i, d in lots])
+                lines_added += len(lots)
     mf_fill.fill_in_background(request.app.state.store, sorted({k[0] for k in groups}))
-    return reply({"status": "saved", "added": added, "replaced": replaced, "skipped": skipped, "duplicates": dupes}, 201)
+    # task #493 (A3): what changed, every time: funds added, replaced, moved and skipped by name, and lines added and removed
+    return reply({"status": "saved", "pf": pf, "added": added, "replaced": replaced, "skipped": skipped, "moved": moved, "duplicates": dupes,
+                  "linesAdded": lines_added, "linesRemoved": lines_removed, "funds": funds}, 201)

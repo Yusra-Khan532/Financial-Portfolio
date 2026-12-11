@@ -8,7 +8,8 @@ import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { FilterChips, FilterMenus, IndustryBoard } from "./ScreenParts";
-import { COLS_DEFAULT, shownColumns } from "./ScreenView";
+import { GROUP_TIP, listColumns } from "./ScreenView";
+import { COLS_START, SECTOR_KEYS } from "../../../lib/screenCols";
 import { ScreensStrip } from "./ScreensStrip";
 import { INFO, INFO_BAND_SECTOR, INFO_BOARD } from "./PsxInfo";
 import { NO_BAR, barCount, barParams, type BarFilter, type BoardChip, type PresetColumn, type PresetDetail, type PresetGroup } from "../../../lib/presets";
@@ -56,12 +57,12 @@ describe("The industry board", () => {
     expect(g.querySelector(".psx-optk")!.textContent).toBe("Industries on this list 3");
     const chips = within(g).getAllByRole("button").filter((b) => b.classList.contains("psx3-ind1"));
     expect(chips.map((c) => c.textContent)).toEqual(["Banks3", "Power2", "No sector reading1"]);
-    expect(chips.map((c) => c.getAttribute("title"))).toEqual(["Ahead and gaining · Rising together", "Behind but gaining · Sold off", null]);
+    expect(chips.map((c) => c.getAttribute("title"))).toEqual(["Ahead and gaining · Rising together", "Behind but gaining · Below trend", null]);
     expect((chips[2] as HTMLButtonElement).disabled).toBe(true);
     expect(within(g).queryByRole("button", { name: /more/ })).toBeNull();          // three industries: no "+N more"
     fireEvent.click(within(g).getByRole("button", { name: "About Industries on this list" }));
     expect(screen.getByRole("note").textContent).toContain("Banks: Ahead and gaining · Rising together");
-    expect(INFO_BOARD).toMatch(/Ahead and gaining.*Behind and slipping.*Sold off.*Bouncing back.*Bouncing back after a crash.*Rising together.*Losing steam/);
+    expect(INFO_BOARD).toMatch(/Ahead and gaining.*Behind and slowing.*Below trend.*Bouncing back.*Bouncing back after a deep fall.*Rising together.*Losing steam/);
   });
   it("past six industries, the rest sit under '+N more'; picking one there filters the list and names it on the button", () => {
     const many: BoardChip[] = Array.from({ length: 9 }, (_, k) => ({ slug: "i" + k, name: "Industry " + k, n: 9 - k, corner: null, rotation: "Ahead and gaining", pulse: null, pulseCode: null }));
@@ -91,20 +92,22 @@ describe("Sector reading columns", () => {
   const C = (key: string, band: string, format = "text"): PresetColumn => ({ key, label: key, format: format as PresetColumn["format"], band });
   const cols = [C("price", "Price & size", "num2"), C("prism_final", "FinLit Prism", "score"), C("sr_industry", "Sector reading"), C("sr_rotation", "Sector reading"),
     C("sr_pulse", "Sector reading"), C("sr_peer", "Sector reading"), C("sr_tailwinds", "Sector reading"), C("momentum", "This screen", "num1")];
-  it("off by default; Columns → Sector reading adds the five; each has an i; Tailwinds' i says it counts facts", () => {
-    expect(shownColumns(cols, COLS_DEFAULT, false).map((c) => c.key)).toEqual(["price", "prism_final", "momentum"]);
-    expect(shownColumns(cols, { ...COLS_DEFAULT, sector: true }, false).map((c) => c.key)).toEqual(["price", "prism_final", "sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "momentum"]);
+  it("off by default; Columns adds each one alone (task #555, A8); a Sectors list shows the five as its own; each has an i; Tailwinds' i says it counts facts", () => {
+    expect(listColumns(cols, COLS_START, { past: false }).map((c) => c.key)).toEqual(["price", "prism_final", "momentum"]);
+    expect(listColumns(cols, { ...COLS_START, on: ["rot"] }, { past: false }).map((c) => c.key)).toEqual(["price", "prism_final", "sr_rotation", "momentum"]);
+    expect(listColumns(cols, COLS_START, { past: false, own: SECTOR_KEYS }).map((c) => c.key)).toEqual(["price", "prism_final", "sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "momentum"]);
     for (const k of ["sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "sr_flag", "sr_q6m_name", "sr_rank_4w", "sr_setups"]) expect(INFO[k], k).toBeTruthy();
     expect(INFO.sr_tailwinds).toMatch(/counts facts; it is not a score and not a view/);
     expect(INFO_BAND_SECTOR).toMatch(/weekly sector run/);
   });
-  it("the band heading is blue (both themes) and names its date; no advice in any of the new words", () => {
+  it("the band heading is blue (both themes), with no date (task #555, A3); no advice in any of the new words", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles/screens243.css"), "utf8");
     expect(css).toMatch(/\.psx3-g-sector, \.psx3-g-discover \{ color: #1F5FA8;/);      // task #325 D2: From Discover shares the blue (never on the same screen)
     expect(css).toMatch(/:root\[data-theme="dark"\] \.psx3-g-sector/);
     const view = readFileSync(resolve(process.cwd(), "src/components/screener/presets/ScreenView.tsx"), "utf8");
-    expect(view).toContain('case "sector": return sectorDay ? `Sector reading · ${sectorDay}` : "Sector reading";');
-    const words = [INFO_BAND_SECTOR, INFO_BOARD, ...["sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "sr_flag", "sr_setups"].map((k) => INFO[k])].join(" ");
+    expect(view).toContain('sector: "Sector reading"');
+    expect(GROUP_TIP.sector).toBe("Each company's industry as Sector Pulse and Sector Rotation read it, and how the company compares with its peers. These come from the weekly sector run.");
+    const words = [INFO_BAND_SECTOR, INFO_BOARD, ...Object.values(GROUP_TIP), ...["sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds", "sr_flag", "sr_setups"].map((k) => INFO[k])].join(" ");
     expect(words).not.toMatch(/\b(buy|sell(?!-off)|hold|avoid|best|target|accumulate|reduce|top pick)\b/i);   // "a sell-off" (the pack Pulse words, task 258) describes a fall, not advice
   });
 });
@@ -115,12 +118,12 @@ describe("The Sectors tab", () => {
     about: { shows: "Sector Rotation places each industry against the average industry.", use: ["One", "Two", "Three"] }, presets: [P("sector-leaders-leading", "Leaders in leading sectors")] as never };
   const TOP: PresetGroup = { id: "top-rated", name: "Top rated", featured: true, presets: [P("highest-rated-large", "Highest-rated large caps")] as never };
   const route = (groups: PresetGroup[]) => ({ id: null, tab: "advanced", groups, list: { data: { asOf: "2026-11-19" }, isError: false, isLoading: false }, choose: vi.fn() }) as never;
-  it("is the fifth featured tab, crowned and marked New; its intro shows over its cards with an i", () => {
+  it("is the fifth featured tab, framed in gold (no crown, task #542) and marked New; its intro shows over its cards with an i", () => {
     render(<ScreensStrip route={route([TOP, SECTORS])} />);
     const tab = screen.getByRole("tab", { name: /Sectors/ });
     expect(tab.className).toContain("is-feat");
     expect(tab.querySelector(".rms-newtab")!.textContent).toBe("New");
-    expect(tab.querySelector(".rms-shine, svg")).toBeTruthy();
+    expect(tab.querySelector(".rms-shine, svg")).toBeNull();
     fireEvent.click(tab);
     expect(document.querySelector(".rms-intro")!.textContent).toContain("Screens that read each company's industry.");
     fireEvent.click(screen.getByRole("button", { name: "About Sectors" }));

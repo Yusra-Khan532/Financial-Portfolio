@@ -6,7 +6,7 @@ import asyncio
 import time
 
 import httpx
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import wake, worker
@@ -98,7 +98,7 @@ async def test_key_numbers_are_stored_first_then_the_complete_report(store):
     await store.redis.set("pending:TCS:consolidated", 1, ex=300)
     res, bundle = await worker.ingest_essential(c, store, "TCS", "consolidated")
     assert res["status"] in ("ok", "warnings") and bundle is not None
-    first = orjson.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
+    first = jsonx.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
     assert first["meta"]["partial"] is True and "peers" in first["meta"]["pendingParts"] and first["quote"]["price"]
     assert first["profile"]["name"] and not await store.redis.exists("pending:TCS:consolidated")   # the waiting page is released
     assert first["score"]["overall"] is not None and first["keyMetrics"] and first["returns"]       # everything the score needs was in the first load: no half-score
@@ -110,9 +110,9 @@ async def test_key_numbers_are_stored_first_then_the_complete_report(store):
         assert await conn.fetchval("SELECT count(*) FROM scores WHERE symbol = 'TCS'") == 0        # the scores table is written once, by the complete load
     done = await worker.ingest_rest(c, store, "TCS", "consolidated", bundle)
     assert done["status"] in ("ok", "warnings")
-    full = orjson.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
+    full = jsonx.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
     assert not full["meta"].get("partial") and full["score"]["overall"] is not None
-    peers = orjson.loads((await store.get_section("TCS", "consolidated", "peers"))[0])
+    peers = jsonx.loads((await store.get_section("TCS", "consolidated", "peers"))[0])
     assert peers["symbols"] and await store.get_section("TCS", "consolidated", "ownership")
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM scores WHERE symbol = 'TCS'") >= 1
@@ -309,7 +309,7 @@ async def test_limits_per_visitor_and_in_total_still_hold(ingested):
 async def test_a_partial_report_that_was_never_completed_is_queued_again(ingested):
     app, tr = await _app(ingested, ondemand_wait_seconds=0.0)
     cached = await ingested.get_section("RELIANCE", "consolidated", "summary")
-    summary = orjson.loads(cached[0]); summary["meta"]["partial"] = True
+    summary = jsonx.loads(cached[0]); summary["meta"]["partial"] = True
     summary["meta"]["generatedAt"] = "2026-01-01T00:00:00+00:00"
     await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": summary})
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
@@ -469,9 +469,9 @@ async def test_opening_a_chart_built_by_older_code_queues_the_rebuild_once_and_s
     from finlit.snapshot import SNAPSHOT_VERSION
     app, tr = await _app(ingested)
     hit = await ingested.get_section("RELIANCE", "consolidated", "price-1Y")
-    body = orjson.loads(hit[0])
+    body = jsonx.loads(hit[0])
     body["meta"]["version"] = SNAPSHOT_VERSION - 1
-    await ingested.redis.hset("stock:RELIANCE:consolidated", mapping={"price-1Y": orjson.dumps(body), "price-1Y:etag": b'"old"'})
+    await ingested.redis.hset("stock:RELIANCE:consolidated", mapping={"price-1Y": jsonx.dumps(body), "price-1Y:etag": b'"old"'})
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         first = await http.get("/api/stocks/RELIANCE/price?range=1Y")
         assert first.status_code == 200 and first.json()["series"]["c"]
@@ -522,3 +522,39 @@ async def test_queue_serves_the_newest_request_first_and_a_repeat_moves_to_the_f
     assert await store.claim(1) == [("AVANTEL", "consolidated")]           # the visitor's company, not yesterday's
     await store.enqueue("OLDA", "consolidated")                            # opened again: to the front
     assert await store.claim(2) == [("OLDA", "consolidated"), ("OLDB", "consolidated")]
+
+
+async def test_a_report_built_on_demand_draws_its_charts_from_the_exchange_candles(store):  # noqa: F811
+    """Task #394 re-check (28 Nov 2026): Hikal's report, rebuilt because it was opened, drew 1M-MAX from the provider's series (231.85, 27,834
+    shares on 27 Nov) while the list and the 3Y daily chart read the exchange candles (230.86, 3,31,721). Both on-demand steps read the candles now."""
+    from datetime import date as _d
+    from test_price_sections_394 import candle_rows
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM daily_candles WHERE symbol = 'TCS'")
+    await worker.refresh_universe(FinEdgeClient(make_settings()), store)
+    first, _ = await worker.ingest_essential(client_with(SlowTransport(0.0)), store, "TCS", "consolidated")    # the provider's series alone
+    assert first["status"] in ("ok", "warnings")
+    provider = jsonx.loads((await store.get_section("TCS", "consolidated", "price-1M"))[0])
+    assert provider["source"] is None
+    base = candle_rows()
+    rows = candle_rows(scale=provider["series"]["c"][-1] / base["c"][-1])   # candles on the company's own price scale, so the quality gate passes
+    async with store.pool.acquire() as conn:
+        await conn.executemany("INSERT INTO daily_candles (symbol, day, open, high, low, close, volume, exch) VALUES ($1, $2, $3, $4, $5, $6, $7, 'NSE')",
+                               [("TCS", _d.fromisoformat(t), o, h, lo, c, v) for t, o, h, lo, c, v in
+                                zip(rows["t"], rows["o"], rows["h"], rows["l"], rows["c"], rows["v"])])
+    try:
+        c = client_with(SlowTransport(0.0))
+        await worker.refresh_universe(FinEdgeClient(make_settings()), store)
+        res, bundle = await worker.ingest_essential(c, store, "TCS", "consolidated")
+        assert res["status"] in ("ok", "warnings") and bundle is not None
+        for step in ("first paint", "rest"):
+            for rng in ("1M", "1Y", "3Y"):
+                chart = jsonx.loads((await store.get_section("TCS", "consolidated", f"price-{rng}"))[0])
+                assert chart["source"] == "NSE", (step, rng)
+                assert chart["series"]["t"][-1] == rows["t"][-1] and chart["series"]["c"][-1] == rows["c"][-1], (step, rng)
+            if step == "first paint":
+                done = await worker.ingest_rest(c, store, "TCS", "consolidated", bundle)
+                assert done["status"] in ("ok", "warnings")
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM daily_candles WHERE symbol = 'TCS'")

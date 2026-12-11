@@ -231,10 +231,10 @@ def to_row(r: Dict[str, Any]) -> tuple:
 # never listed) read in the last week. Everything else (new pages, issues in progress, rows from before the full record) is read again.
 DONE_SQL = """SELECT ig_id FROM ipo_gmp WHERE (listed AND detail IS NOT NULL)
     OR (NOT listed AND close_date < current_date - 45 AND fetched_at > now() - interval '7 days')"""
-# Listed mainboard issues NSE has not been asked about, newest first; an issue NSE had no book for is asked again a week later while it is within 30 days
+# Listed mainboard issues NSE has not been asked about, newest first; an issue NSE had no book for is asked again the next day while it is within 30 days
 # of listing (the exchange can publish late), then left.
-NSE_TODO_SQL = """SELECT ig_id, nse FROM ipo_gmp WHERE listed AND board = 'mainboard' AND nse IS NOT NULL AND nse_book IS NULL
-    AND (nse_checked_at IS NULL OR (nse_checked_at < now() - interval '7 days' AND listing_date > current_date - 30))
+NSE_TODO_SQL = """SELECT ig_id, nse, url FROM ipo_gmp WHERE listed AND board = 'mainboard' AND nse IS NOT NULL AND nse_book IS NULL
+    AND (nse_checked_at IS NULL OR (nse_checked_at < now() - interval '1 day' AND listing_date > current_date - 30))
     ORDER BY listing_date DESC NULLS LAST LIMIT $1"""
 NSE_SAVE_SQL = "UPDATE ipo_gmp SET nse_book = $2::jsonb, nse_checked_at = now() WHERE ig_id = $1"
 
@@ -246,7 +246,7 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
     cannot be read is skipped and tried again next run; stored records are never removed."""
     import httpx
     from .iporecord import parse_detail
-    from .iponse import Nse
+    from .iponse import Nse, ig_subscription_url, parse_ig_subscription
     out = {"seen": 0, "read": 0, "stored": 0, "listed": 0, "withDetail": 0, "skipped": 0, "errors": 0, "nseAsked": 0, "nseBooks": 0, "nseErrors": 0}
     stop = time.monotonic() + max_minutes * 60
     own = http is None
@@ -299,25 +299,45 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
         async with store.pool.acquire() as conn:
             asks = [dict(r) for r in await conn.fetch(NSE_TODO_SQL, nse_limit)]
         client = nse or Nse(pause_s=pause_s)
+        ig = http if not own else httpx.AsyncClient(timeout=40, headers={"User-Agent": UA}, follow_redirects=True)
+        nse_down = False
+        out.update(igAsked=0, igBooks=0)
         try:
             for a in asks:
                 if time.monotonic() > stop:
                     break
-                try:
-                    book = await client.ipo(a["nse"])
-                except Exception:
-                    log.warning("NSE book of %s not read", a["nse"], exc_info=True)
-                    out["nseErrors"] += 1
-                    if out["nseErrors"] >= 3:                        # NSE is refusing: leave the rest for the next run
-                        break
-                    continue
-                out["nseAsked"] += 1
-                out["nseBooks"] += int(book is not None)
-                async with store.pool.acquire() as conn:
-                    await conn.execute(NSE_SAVE_SQL, a["ig_id"], json.dumps(book) if book else None)
+                book, nse_answered, ig_answered = None, False, False
+                if not nse_down:
+                    try:
+                        book = await client.ipo(a["nse"])
+                        nse_answered = True
+                        out["nseAsked"] += 1
+                        out["nseBooks"] += int(book is not None)
+                    except Exception:
+                        log.warning("NSE book of %s not read", a["nse"], exc_info=True)
+                        out["nseErrors"] += 1
+                        nse_down = out["nseErrors"] >= 3            # NSE is refusing: the rest of this run asks InvestorGain only
+                if book is None:
+                    # InvestorGain's times subscribed by category (finlit/iponse.parse_ig_subscription), named as its source on the page
+                    url = ig_subscription_url(a.get("url"))
+                    if url:
+                        await asyncio.sleep(pause_s)
+                        out["igAsked"] += 1
+                        try:
+                            res = await ig.get(url)
+                            ig_answered = res.status_code in (200, 404)
+                            book = parse_ig_subscription(res.text) if res.status_code == 200 else None
+                        except Exception:
+                            log.warning("InvestorGain subscription of %s not read", a["nse"], exc_info=True)
+                        out["igBooks"] += int(book is not None)
+                if book is not None or nse_answered or ig_answered:  # neither answered: asked again next run
+                    async with store.pool.acquire() as conn:
+                        await conn.execute(NSE_SAVE_SQL, a["ig_id"], json.dumps(book) if book else None)
         finally:
             if nse is None:
                 await client.aclose()
+            if own:
+                await ig.aclose()
     return out
 
 

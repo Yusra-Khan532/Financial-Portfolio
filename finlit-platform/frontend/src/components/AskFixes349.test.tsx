@@ -52,7 +52,8 @@ describe("C: the pinned company stays out of field answers", () => {
     expect(bot.textContent).toContain("The RBI kept the repo rate at 5.25%.");
     expect(bot.textContent).not.toContain("In your portfolio list");
     expect([...bot.querySelectorAll(".aif-acts a")].map((a) => a.getAttribute("href"))).toEqual(["/macro"]);
-    expect(bot.querySelector(".aif-disc")?.textContent).toBe(FIELD_ASK_DISCLAIMER);
+    expect(bot.querySelector(".aif-disc")).toBeNull();                                     // task #628: the disclaimer stands once, in the footer
+    expect(document.querySelector(".aif-fdisc")?.getAttribute("title")).toBe(FIELD_ASK_DISCLAIMER);
     expect(screen.queryByRole("list", { name: "Related questions" })).toBeNull();
   });
   it("a BSE answer keeps BSE's tag, link, related questions and the company disclaimer", async () => {
@@ -63,7 +64,8 @@ describe("C: the pinned company stays out of field answers", () => {
     const bot = lastBot();
     expect(bot.textContent).toContain("In your portfolio list");
     expect(bot.querySelector(".aif-acts a")?.getAttribute("href")).toBe("/stocks/BSE");
-    expect(bot.querySelector(".aif-disc")?.textContent).toBe(COMPANY_ASK_DISCLAIMER);
+    expect(bot.querySelector(".aif-disc")).toBeNull();
+    expect(document.querySelector(".aif-fdisc")?.getAttribute("title")).toBe(COMPANY_ASK_DISCLAIMER);
     expect(screen.getByRole("list", { name: "Related questions" })).toBeTruthy();
   });
   it("reads the subject safely", () => {
@@ -120,9 +122,11 @@ describe("F: a source in the middle of a line", () => {
     expect([...container.querySelectorAll(".aif-a-cite")].map((c) => c.textContent!.trim())).toEqual(["FinLit portfolio page, 24 Nov 2026", "BSE company report, 24 Nov 2026"]);
     expect(within(container).getByText(/no shares are counted/)).toBeTruthy();
   });
-  it("leaves a Markdown link and a bracket that is no source as they are", () => {
+  it("a Markdown link is a link (task #610), never a bracketed source; a bracket that is no source stays as it is", () => {
     const { container } = render(<AnswerText text={"See [the page](https://x.y) and [a note] here, then more words."} />);
-    expect(container.querySelector(".aif-a-cite")).toBeNull();
+    expect(container.querySelector(".aif-a-cite:not(.aif-a-link)")).toBeNull();
+    expect([...container.querySelectorAll("a.aif-a-link")].map((a) => a.textContent)).toEqual(["the page"]);
+    expect(container.textContent).toContain("[a note] here");
   });
 });
 

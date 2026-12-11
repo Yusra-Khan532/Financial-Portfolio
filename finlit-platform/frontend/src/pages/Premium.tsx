@@ -26,7 +26,7 @@ function PrismHubCard() {
   return (
     <Link to="/prism" className="pm-card pm-prism" aria-label="Open FinLit Prism, the advanced financial-health rating of any listed company">
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <span className="ic"><Icon name="layers" /></span><span className="chip gold new">New in Gold</span>
+        <span className="ic"><Icon name="layers" /></span>
         <h2>FinLit Prism</h2>
         <p>An advanced financial-health rating of any listed company, in four parts, with a downloadable PDF. Each company is read against its own peer group (FinEdge's list of similar companies), so a bank, an insurer and a manufacturer are each judged on the measures that fit them.</p>
         <ul>{["A score out of 100 and a plain label, from Strong to Poor", "Shows how much of the data was available, and says so when a rating is provisional", "The same report on screen and as a PDF"].map((p) => <li key={p}><Icon name="check" />{p}</li>)}</ul>
@@ -45,7 +45,7 @@ export function GoldLock({ title }: { title: string }) {
   const { upgrade } = useUI();
   return (
     <div className="wrap" style={{ padding: "56px 0" }}>
-      <div className="pm-lock"><span className="tier gold"><Icon name="crown" />Gold plan</span><h2>{title}</h2>
+      <div className="pm-lock"><span className="tier gold"><Icon name="lock" />Gold plan</span><h2>{title}</h2>
         <p>This dashboard is part of the Gold plan. Gold members get the full research tools, live market events and the complete financials of every company.</p>
         <button className="btn primary" onClick={() => upgrade("gold", `${title} is part of Gold.`)}>Unlock with Gold <Icon name="arrow" /></button>
         <p style={{ marginTop: 14 }}><Link to="/plans">Compare plans</Link></p></div>
@@ -65,7 +65,7 @@ export function PremiumHub() {
     <>
       <PremiumHead title="Gold dashboards" links={["/prism", "/premium/markets"]}>{NUM_WORD[CARDS.length + 1] ?? CARDS.length + 1} Gold research tools, kept up to date from the same sources our analysts use.</PremiumHead>
       <div className="wrap" style={{ paddingBottom: 56 }}>
-        {!gold && <p className="chip gold" style={{ height: "auto", padding: "8px 14px", whiteSpace: "normal", maxWidth: "100%", lineHeight: 1.4 }}><Icon name="crown" /> Included with the Gold plan. Open any tool to see how it works.</p>}
+        {!gold && <p className="chip gold" style={{ height: "auto", padding: "8px 14px", whiteSpace: "normal", maxWidth: "100%", lineHeight: 1.4 }}><Icon name="lock" /> Included with the Gold plan. Open any tool to see how it works.</p>}
         <PrismHubCard />
         <div className="pm-hub">
           {CARDS.map((c) => (

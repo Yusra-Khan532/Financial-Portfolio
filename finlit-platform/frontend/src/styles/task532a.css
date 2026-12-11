@@ -1,0 +1,22 @@
+/* Task #532 (developer file 44c, 4 Dec 2026), P2, P4 and P5: the pack's css §1 for every width, under .co-report (the class on .shell-main of
+   /stocks/{symbol}). Loaded after task502d.css, the last report sheet it adjusts. No colours here. The pack's ".fo-strip { display: none }" is not
+   needed: the Community strip is removed from the page itself (StockPage, CommunitySection). */
+
+/* P5 · the score history's expand button, placed from the box's own top-right corner, level with 1 week / 2 weeks / 1 month.
+   Cause: ChartZoom measured it 168 px above the charts (top: -168px from .cz), so it moved whenever anything above the charts changed height and,
+   with the section shortened, landed half outside the box. With .cz static the button is placed from the box (#scores-moved); the slot keeps
+   its own positioned children. */
+.co-report #scores-moved .cz.cz-boxed { position: static; }
+.co-report #scores-moved .cz-slot { position: relative; }
+.co-report #scores-moved .cz-btn.cz-at-box { top: 20px; right: 24px; }
+@media (min-width: 1100px) {
+  .co-report #scores-moved .cz-btn.cz-at-box { top: 16px; right: 20px; }   /* Full view, from 1,100 px: the box's padding is 18 px 20 px there */
+}
+
+/* P2 · with the Community strip gone, the ratio tiles end 24 px above the section bar (the top area's bottom padding was 40 px) */
+.co-report section.band.hero { padding-bottom: 24px !important; }
+
+/* P4 · spacing where boxes touched (the pack measured 48 page-level boxes; these three were closer than 8 px) */
+.co-report .pz-pair + #scores-moved { margin-top: 16px !important; }     /* FinLit Prism → How the scores have moved: was 0, the edges touched */
+.co-report .mtr-say + .ctabs.ct-key { margin-top: 12px !important; }     /* 08 Ratios: the P/E reading → Key view · 3 views, was 4 px */
+.co-report .ow > .ow-row + .ctabs { margin-top: 12px !important; }      /* 12 Shareholding: Owners today → 4 views, was 4 px */

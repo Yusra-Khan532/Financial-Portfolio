@@ -5,12 +5,15 @@ import type { Row } from "../lib/screener";
 import { FilterNote, SearchFilters, useRowFilter } from "./SearchFilters";
 import { hiddenRowMatches } from "../lib/searchFilters";
 import { CoLogo } from "./CoLogo";
+import { afterDot, capFirst } from "../lib/dots";
 
 const ITEM = 56, VIEW = 336;
 const POPULAR: string[][] = [["TCS", "INFY"], ["INFY", "WIPRO"], ["TCS", "HCLTECH"], ["WIPRO", "TECHM"], ["HDFCBANK", "ICICIBANK"], ["ICICIBANK", "SBIN"], ["HDFCBANK", "KOTAKBANK"], ["SBIN", "PNB"], ["AXISBANK", "KOTAKBANK"], ["RELIANCE", "ONGC"], ["MARUTI", "TATAMOTORS"], ["HINDUNILVR", "ITC"], ["SUNPHARMA", "CIPLA"], ["BAJFINANCE", "BAJAJFINSV"]];
 
 /** One field for the whole comparison: picked companies are chips with a cross, and the box beside them searches every listed company. */
-export function CompareBar({ rows, ids, max, onChange, onLimit }: { rows: Row[]; ids: string[]; max: number; onChange: (ids: string[]) => void; onLimit: () => void }) {
+// task #631 R2: `listed` is the screener's own count of companies (one per company, as the Company report and the Stock screener say it); the
+// universe has a few extra rows for one company, so `rows.length` read 5,864 where every other page said 5,859.
+export function CompareBar({ rows, ids, max, onChange, onLimit, listed }: { rows: Row[]; ids: string[]; max: number; onChange: (ids: string[]) => void; onLimit: () => void; listed?: number }) {
   const [open, setOpen] = useState(false), [q, setQ] = useState(""), [active, setActive] = useState(0), [top, setTop] = useState(0);
   const box = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null), scroller = useRef<HTMLDivElement>(null);
   const bySym = useMemo(() => new Map(rows.map((r) => [r.symbol, r])), [rows]);
@@ -63,7 +66,7 @@ export function CompareBar({ rows, ids, max, onChange, onLimit }: { rows: Row[];
           aria-activedescendant={open && list[active] ? `cb-o-${list[active].symbol}` : undefined} aria-label="Search a company to compare" placeholder={ids.length ? (ids.length >= max ? `You are comparing ${max}` : "Add another company: name or ticker") : "Search a stock: name or ticker"} />
         {ids.length > 0 && <button className="cb-clear" aria-label="Remove all companies" onClick={(e) => { e.stopPropagation(); onChange([]); }}>Clear</button>}
       </div>
-      <p className="cb-count" aria-live="polite">Compare 2 to {max} stocks · {ids.length} chosen{rows.length ? ` · ${nf(rows.length, 0)} companies to choose from` : ""}</p>
+      <p className="cb-count" aria-live="polite">Compare 2 to {max} stocks · {ids.length} chosen{rows.length ? ` · ${capFirst(nf(listed || rows.length, 0))} companies to choose from` : ""}</p>
       {open && (
         <div className="cb-menu">
           <div className="cb-tools"><SearchFilters variant="panel" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />
@@ -73,7 +76,7 @@ export function CompareBar({ rows, ids, max, onChange, onLimit }: { rows: Row[];
             <div style={{ height: list.length ? list.length * ITEM : undefined, position: "relative" }}>
               {list.slice(from, to).map((r, k) => { const i = from + k, on = ids.includes(r.symbol); return (
                 <button key={r.symbol} id={`cb-o-${r.symbol}`} role="option" aria-selected={on} className={"cb-o" + (i === active ? " act" : "") + (on ? " on" : "")} style={{ position: "absolute", top: i * ITEM, height: ITEM }} onMouseMove={() => setActive(i)} onClick={() => toggle(r.symbol)}>
-                  <CoLogo symbol={r.symbol} name={r.name} size={24} /><span className="cb-nm"><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r) ?? coLabel(r).code, r.sector].filter(Boolean).join(" · ")}</small></span>
+                  <CoLogo symbol={r.symbol} name={r.name} size={24} /><span className="cb-nm"><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r) ?? coLabel(r).code, r.sector].filter(Boolean).map(afterDot).join(" · ")}</small></span>
                   <span className="cb-mc">{r.market_cap != null ? "₹" + cr(r.market_cap) + " Cr" : ""}</span><span className="cb-st" aria-hidden="true">{on ? "✓" : "+"}</span></button>); })}
               {!list.length && (sf.on ? <FilterNote filter={sf.filter} q={q.trim()} onChange={sf.setFilter} hidden={hiddenRowMatches(all, (r) => ({ sector: r.sector, cap: r.market_cap }), q, sf.filter)} /> : <p className="muted" style={{ padding: 16 }}>No company matches “{q}”. Try the ticker, or part of the name.</p>)}
             </div>

@@ -5,9 +5,12 @@ One screen of what moved outside India that Indian markets react to, from source
   * International ETFs on NSE (Dhan quotes, the same feed as every price on the site): Nasdaq 100, NYSE FANG+, S&P 500 Top 50, Nasdaq Quality 50,
     Hang Seng, Hang Seng Tech. Shown as the ETF's own price in rupees, never as the index (index levels are licensed by their owners).
   * India VIX (Dhan).
-  * From FRED's public download (no key; the same way the macro page reads Brent): US 10-year and 2-year Treasury yields and the effective Fed
-    funds rate (Federal Reserve H.15), the broad US dollar index and EUR, JPY and CNY against the dollar (Federal Reserve H.10), WTI and Brent
-    crude (U.S. EIA). All are US government series without a copyright note, so FRED's terms let them be shown.
+  * The daily series (US 10-year and 2-year yields, the effective Fed funds rate, the broad dollar index, EUR, JPY and CNY against the dollar,
+    WTI and Brent crude), each from its official publisher's own free file, FRED only as the fallback: the fetchers and parsers live in
+    world/series.py since Global Desk Part 1 (7 Dec 2026), shared with the public pages' world data store (world/markets.py), and are imported
+    here under the names they always had. Each tile names the source of its latest download (macro_meta "glob.sources"); the stored series
+    keys (macro_points "glob.<FRED id>") stay the FRED ids of the same series, so the history and the page carry on whichever publisher
+    answered (FRED's DGS10 and DGS2 are themselves copies of H.15's Treasury constant maturities, which are the Treasury's par yields).
   * USD/INR: the FBIL reference rate the macro job already stores.
 
   * From Yahoo Finance's public chart endpoint (founder, 26 Nov 2026: the Lab is internal and invite-only, so all data is used; see
@@ -22,38 +25,26 @@ from __future__ import annotations
 
 import logging
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
 from ..auth.service import Ctx
 from ..dhan import IST, to_quote
 from .access import lab_ctx
+# The official series and their fetchers (moved to world/series.py, Part 1); every name is kept here so the Lab, its job and its tests read as before.
+from ..world.series import (BACKUP, DEADLINE_MIN, EIA, EIA_HIST, FRB_DDP, FRB_PACKAGES, FRB_PAGES, FRB_RETRY_S, FRB_TRIES, FRED, FRED_CSV,  # noqa: F401
+                            FRED_PAGE, H10, H15, NYFED_EFFR, NYFED_NOTICE, NYFED_PAGE, OWN, PUBLISHER, REQUEST_S, SERIES, SOURCES_META, TSY_CSV,
+                            TSY_PAGE, UA, BadAnswer, Deadline, Unanswered, _source_of, collect, frb_url, parse_csv, parse_eia, parse_frb, parse_nyfed,
+                            parse_treasury, refresh)
 
 log = logging.getLogger("finlit.lab.global")
 router = APIRouter()
 
-FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
-FRED_PAGE = "https://fred.stlouisfed.org/series/"
-H15, H10, EIA = "Federal Reserve (H.15)", "Federal Reserve (H.10)", "U.S. EIA"
-# key -> (FRED id, label, unit, group, what, source). Every id was checked on FRED for a copyright note: none has one.
-FRED: Dict[str, Tuple[str, str, str, str, str, str]] = {
-    "us10y": ("DGS10", "US 10-year Treasury yield", "%", "rates", "The yield on US government bonds due in 10 years; the main US long-term rate.", H15),
-    "us2y": ("DGS2", "US 2-year Treasury yield", "%", "rates", "The yield on US government bonds due in 2 years; it follows expectations for the Fed's rate.", H15),
-    "fedfunds": ("DFF", "Fed funds rate (effective)", "%", "rates", "The overnight rate US banks lend to each other at; the Federal Reserve's policy rate in practice.", H15),
-    "dxy": ("DTWEXBGS", "US dollar index (broad)", "index", "fx", "The dollar against the currencies of the United States' main trading partners (Federal Reserve's broad index, Jan 2006 = 100).", H10),
-    "eurusd": ("DEXUSEU", "Euro", "US$ per €", "fx", "US dollars for one euro (noon buying rate in New York).", H10),
-    "usdjpy": ("DEXJPUS", "Japanese yen", "¥ per US$", "fx", "Yen for one US dollar (noon buying rate in New York).", H10),
-    "usdcny": ("DEXCHUS", "Chinese yuan", "¥ per US$", "fx", "Yuan for one US dollar (noon buying rate in New York).", H10),
-    "wti": ("DCOILWTICO", "WTI crude", "US$/bbl", "oil", "US crude oil, West Texas Intermediate, spot price at Cushing, Oklahoma, US dollars a barrel.", EIA),
-    "brent": ("DCOILBRENTEU", "Brent crude", "US$/bbl", "oil", "Europe Brent crude, spot price, US dollars a barrel: the benchmark for most of India's oil imports.", EIA),
-}
-SERIES = {k: "glob." + v[0].lower() for k, v in FRED.items()}   # "glob." not "g_": an underscore is a LIKE wildcard
 # International ETFs listed on NSE: symbol -> (label, what it holds, fallback Dhan id from the instrument file of 26 Nov 2026)
-ETFS: Dict[str, Tuple[str, str, str]] = {
+ETFS: dict[str, tuple[str, str, str]] = {
     "MON100": ("Nasdaq 100 ETF", "Holds the 100 largest non-financial companies on the US Nasdaq exchange (Motilal Oswal).", "22739"),
     "MAFANG": ("NYSE FANG+ ETF", "Holds ten large US technology and internet companies (Mirae Asset).", "3507"),
     "MASPTOP50": ("S&P 500 Top 50 ETF", "Holds the 50 largest companies of the US S&P 500 (Mirae Asset).", "5782"),
@@ -64,7 +55,7 @@ ETFS: Dict[str, Tuple[str, str, str]] = {
 VIX_ID = "21"
 LIVE_KEY, LIVE_TTL = "lab:global:live", 60
 # Yahoo symbol -> (key, label, group, unit, what)
-YAHOO: Dict[str, Tuple[str, str, str, str, str]] = {
+YAHOO: dict[str, tuple[str, str, str, str, str]] = {
     "^GSPC": ("sp500", "S&P 500", "us", "pts", "The 500 largest US companies, weighted by size."),
     "^IXIC": ("nasdaq", "Nasdaq Composite", "us", "pts", "Every share on the Nasdaq exchange; heavy in technology."),
     "^DJI": ("dow", "Dow Jones", "us", "pts", "30 large US companies, weighted by share price."),
@@ -101,7 +92,7 @@ GROUPS = [("etf", "Global markets on NSE"), ("futures", "US futures (round the c
 SPARK_DAYS = 120
 
 
-def parse_chart(symbol: str, body: dict) -> Optional[dict]:
+def parse_chart(symbol: str, body: dict) -> dict | None:
     """One Yahoo chart answer (range 6mo, interval 1d) as a cue: the latest price, the previous session's close, the day's range, the 52-week
     range and a line of daily closes. None when the answer has no price."""
     try:
@@ -133,12 +124,12 @@ def parse_chart(symbol: str, body: dict) -> Optional[dict]:
             "spark": [[d.isoformat(), c] for d, c in pts[-SPARK_DAYS:]]}
 
 
-async def yahoo_cues(client: httpx.AsyncClient) -> Tuple[List[dict], List[str]]:
+async def yahoo_cues(client: httpx.AsyncClient) -> tuple[list[dict], list[str]]:
     """Every Yahoo symbol, five at a time; a symbol that does not answer is listed by name and left out, never filled in."""
     import asyncio
     sem = asyncio.Semaphore(5)
 
-    async def one(sym: str) -> Tuple[str, Optional[dict]]:
+    async def one(sym: str) -> tuple[str, dict | None]:
         async with sem:
             try:
                 r = await client.get(YAHOO_URL + sym, params={"range": "6mo", "interval": "1d"})
@@ -149,67 +140,25 @@ async def yahoo_cues(client: httpx.AsyncClient) -> Tuple[List[dict], List[str]]:
     return [c for _s, c in got if c], [YAHOO[s][1] for s, c in got if c is None]
 
 
-async def _yahoo(app) -> Tuple[List[dict], List[str]]:
+async def _yahoo(app) -> tuple[list[dict], list[str]]:
     redis = app.state.store.redis
     try:
         raw = await redis.get(YAHOO_KEY)
         if raw:
-            body = orjson.loads(raw)
+            body = jsonx.loads(raw)
             return body["items"], body["missing"]
     except Exception:
         pass
     async with httpx.AsyncClient(timeout=15, follow_redirects=True, headers={"User-Agent": "FinLit (finlitventures.com) market data"}) as c:
         items, missing = await yahoo_cues(c)
     try:
-        await redis.set(YAHOO_KEY, orjson.dumps({"items": items, "missing": missing}), ex=YAHOO_TTL if items else 60)
+        await redis.set(YAHOO_KEY, jsonx.dumps({"items": items, "missing": missing}), ex=YAHOO_TTL if items else 60)
     except Exception:
         pass
     return items, missing
 
 
-def parse_csv(text: str) -> Dict[date, float]:
-    """FRED's csv (observation_date,ID): a blank day is '.' or empty, skipped and never filled in."""
-    pts: Dict[date, float] = {}
-    for line in text.splitlines()[1:]:
-        d, _, v = line.partition(",")
-        try:
-            pts[date.fromisoformat(d.strip())] = round(float(v), 4)
-        except ValueError:
-            continue
-    return pts
-
-
-async def refresh(store, client: Optional[httpx.AsyncClient] = None, today: Optional[date] = None) -> dict:
-    """The `global-cues` job: each FRED series, about 14 months the first time and the last 45 days after; saved in macro_points."""
-    from ..macro import save_points
-    today = today or date.today()
-    own = client is None
-    client = client or httpx.AsyncClient(timeout=60, follow_redirects=True, headers={"User-Agent": "FinLit (finlitventures.com) market data"})
-    out: Dict[str, Any] = {"series": {}, "failed": []}
-    try:
-        async with store.pool.acquire() as conn:
-            for key, (fid, *_rest) in FRED.items():
-                have = await conn.fetchval("SELECT count(*) FROM macro_points WHERE series = $1", SERIES[key])
-                start = today - timedelta(days=45 if have else 430)
-                try:
-                    r = await client.get(FRED_CSV, params={"id": fid, "cosd": start.isoformat()})
-                    pts = parse_csv(r.text) if r.status_code == 200 else {}
-                except httpx.HTTPError:
-                    pts = {}
-                if not pts:
-                    out["failed"].append(fid)
-                    continue
-                out["series"][key] = await save_points(conn, SERIES[key], pts)
-    finally:
-        if own:
-            await client.aclose()
-    out["status"] = "ok" if out["series"] else "failed"
-    if not out["series"]:
-        out["error"] = "FRED did not answer for any series"
-    return out
-
-
-def cue(key: str, label: str, unit: str, group: str, what: str, source: str, url: str, pts: Dict[date, float], bp: bool = False) -> Optional[dict]:
+def cue(key: str, label: str, unit: str, group: str, what: str, source: str, url: str, pts: dict[date, float], bp: bool = False) -> dict | None:
     """The latest value with its previous one and the change; `bp`: the change of a rate in points (0.08), else also in per cent."""
     if not pts:
         return None
@@ -225,19 +174,25 @@ def cue(key: str, label: str, unit: str, group: str, what: str, source: str, url
             "spark": [[d.isoformat(), pts[d]] for d in days if d > last - timedelta(days=SPARK_DAYS)]}
 
 
-async def daily_cues(conn) -> List[dict]:
-    from ..macro import load_points
+async def daily_cues(conn) -> list[dict]:
+    from ..macro import get_meta, load_points
     got = await load_points(conn, "glob.")
+    meta = (await get_meta(conn, SOURCES_META)) or {}     # no row yet (before the first run of this version): the stored series are FRED's copy
     out = []
     for key, (fid, label, unit, group, what, source) in FRED.items():
-        c = cue(key, label, unit, group, what, source, FRED_PAGE + fid, got.get(SERIES[key], {}), bp=unit == "%")
+        m = meta.get(key) or {}
+        c = cue(key, label, unit, group, what, m.get("source") or f"{source} via FRED", m.get("sourceUrl") or FRED_PAGE + fid,
+                got.get(SERIES[key], {}), bp=unit == "%")
         if c:
+            if m.get("via") == "nyfed":
+                c["notice"] = NYFED_NOTICE
             out.append(c)
     a, b = got.get(SERIES["us10y"], {}), got.get(SERIES["us2y"], {})
     spread = {d: round(a[d] - b[d], 4) for d in a if d in b}
+    names = list(dict.fromkeys((meta.get(k) or {}).get("source") or f"{H15} via FRED" for k in ("us10y", "us2y")))
     c = cue("spread", "US 10-year minus 2-year", "% points", "rates",
             "The 10-year yield less the 2-year yield. Below zero, short-term US rates are higher than long-term ones (an inverted curve).",
-            "Derived from Federal Reserve (H.15)", FRED_PAGE + "T10Y2Y", spread, bp=True)
+            "Worked out from " + " and ".join(names), (meta.get("us10y") or {}).get("sourceUrl") or FRED_PAGE + "T10Y2Y", spread, bp=True)
     if c:
         out.append(c)
     fx = (await load_points(conn, "usdinr_d")).get("usdinr_d", {})
@@ -248,13 +203,13 @@ async def daily_cues(conn) -> List[dict]:
     return out
 
 
-async def _etf_ids(conn) -> Dict[str, str]:
+async def _etf_ids(conn) -> dict[str, str]:
     rows = await conn.fetch("SELECT symbol, security_id FROM dhan_instruments WHERE exch = 'NSE' AND symbol = ANY($1::text[])", list(ETFS))
     got = {r["symbol"]: r["security_id"] for r in rows}
     return {s: got.get(s, fallback) for s, (_l, _w, fallback) in ETFS.items()}
 
 
-def live_cues(data: Dict[str, Dict[str, dict]], ids: Dict[str, str]) -> List[dict]:
+def live_cues(data: dict[str, dict[str, dict]], ids: dict[str, str]) -> list[dict]:
     """The ETFs and India VIX from one /marketfeed/quote answer: {segment: {security id: raw}}."""
     out = []
     eq = data.get("NSE_EQ") or {}
@@ -275,12 +230,12 @@ def live_cues(data: Dict[str, Dict[str, dict]], ids: Dict[str, str]) -> List[dic
     return out
 
 
-async def _live(app, conn) -> Tuple[List[dict], Optional[str]]:
+async def _live(app, conn) -> tuple[list[dict], str | None]:
     redis = app.state.store.redis
     try:
         raw = await redis.get(LIVE_KEY)
         if raw:
-            body = orjson.loads(raw)
+            body = jsonx.loads(raw)
             return body["items"], body.get("note")
     except Exception:
         pass
@@ -294,7 +249,7 @@ async def _live(app, conn) -> Tuple[List[dict], Optional[str]]:
         log.info("global cues: quotes unavailable (%s)", type(e).__name__)
         items, note = [], "Live ETF prices could not be read right now; they come back by themselves."
     try:
-        await redis.set(LIVE_KEY, orjson.dumps({"items": items, "note": note}), ex=LIVE_TTL if items else 15)
+        await redis.set(LIVE_KEY, jsonx.dumps({"items": items, "note": note}), ex=LIVE_TTL if items else 15)
     except Exception:
         pass
     return items, note
@@ -315,4 +270,4 @@ async def global_cues(request: Request, _ctx: Ctx = Depends(lab_ctx)):
     if missing:
         body["notes"].append("Not answering right now: " + ", ".join(missing) + ". They come back by themselves.")
     body["groups"] = [g for g in body["groups"] if g["items"]]
-    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})

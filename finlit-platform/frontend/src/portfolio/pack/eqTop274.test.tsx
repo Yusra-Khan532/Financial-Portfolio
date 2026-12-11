@@ -25,7 +25,7 @@ describe("the money box (change 2)", () => {
     expect(box.textContent).toMatch(/Invested₹15,600what you paid/);
     expect(box.textContent).toMatch(/Today▲ ₹94 \+0\.58%prices: 9 up · 6 down/);
     expect(box.textContent).toMatch(/Gain or loss▲ ₹719 \+4\.6%on what you invested/);
-    expect(box.textContent).toMatch(/best ASM Technologies ▲3\.47% · worst ZENSARTECH ▼2\.36%/);
+    expect(box.textContent).toMatch(/best ASM Technologies ▲3\.47% · Worst ZENSARTECH ▼2\.36%/);
     expect(within(box).getByRole("link", { name: "ASM Technologies" }).getAttribute("href")).toBe("/stocks/526433");
   });
   it("says what the money covers: 1 of 15 with a bar, the one share named, and Add buys", () => {
@@ -121,3 +121,14 @@ describe("the score and the three views (change 16)", () => {
   });
 });
 import { useState } from "react";
+
+describe("task #542 item 16: the plan tag only where the page is locked", () => {
+  it("draws the tag with a lock when given the page's plan, and nothing when the reader's plan includes the page (null)", () => {
+    const { unmount } = wrap(<EqTitle plan="Equity" asOf={null} add={null} clear={null} />);
+    expect(document.querySelector(".eqx-plan svg")).toBeTruthy();
+    expect(document.querySelector(".eqx-plan")!.textContent).toBe("Equity");
+    unmount();
+    wrap(<EqTitle plan={null} asOf={null} add={null} clear={null} />);
+    expect(document.querySelector(".eqx-plan")).toBeNull();
+  });
+});

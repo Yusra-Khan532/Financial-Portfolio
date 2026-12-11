@@ -82,7 +82,7 @@
 .mf-list .mf-note-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .mf-list .mf-note-group { padding: 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
 .mf-list .mf-ng-h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 600 var(--fs-12)/var(--lh-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gain); }
-.mf-list .mf-ng-h i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-strong); font-style: normal; letter-spacing: 0; color: var(--muted); }
+.mf-list .mf-ng-h::before { content: attr(data-step); flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-strong); font-style: normal; letter-spacing: 0; color: var(--muted); }
 .mf-list .mf-note-group .mf-note-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .mf-list .mf-note-card { background: var(--s2); }
 .mf-list .mf-note-card h4 { margin: 0 0 6px; font: 600 var(--fs-14)/var(--lh-14) var(--sans); color: var(--text); }
@@ -117,10 +117,8 @@
 .mf-list .mf-freq-b { min-height: 34px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
 .mf-list .mf-freq-b:hover { border-color: var(--gold); }
 .mf-list .mf-freq-b[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); border-color: var(--ui-on-bg); }
-.mf-list .mf-freq-b:focus-visible, .mf-list .mf-freq-i:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.mf-list .mf-freq-i { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
-.mf-list .mf-freq-i[aria-expanded="true"] { color: var(--text); border-color: var(--gold); }
-.mf-list .mf-freq-i svg { width: 16px; height: 16px; }
+.mf-list .mf-freq-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* task #446: the round (i) after the last name is now "(i) What are these?" beside the heading (styles/task446.css) */
 .mf-list .mf-freq-info { margin-top: 12px; }
 .mf-list .mf-freq-info ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .mf-list .mf-freq-info li { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
@@ -153,7 +151,7 @@
 .mf-list .mf-side-b { display: grid; gap: 12px; }
 .mf-list .mf-showf { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 44px; min-height: 180px; padding: 12px 0; border: 1px solid var(--border-strong); border-radius: var(--r-card); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
 .mf-list .mf-showf span { writing-mode: vertical-rl; transform: rotate(180deg); }
-.mf-list .mf-showf svg { width: 18px; height: 18px; }
+.mf-list .mf-showf svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .mf-list .mf-showf:hover, .mf-list .mf-showf:focus-visible { border-color: var(--gold); }
 /* inside the panel: one column */
 .mf-list .mf-side .mf-ctl { padding: 0; border: 0; background: none; box-shadow: none; }
@@ -203,8 +201,10 @@
 .mf-list .mf-main > * { margin-top: 0; margin-bottom: 0; }
 
 /* Task #430 (team, 27 Nov 2026: "no need of write up ... just the numbers ... for all the columns"): the cells hold their figure only (FundTable.tsx).
-   A Growth option's return shown on an IDCW row (task #281) is still told apart without words: in italics with a dotted underline, named on hover. */
-.mf-list .mf-table td .mf-grf > span:first-child { font-style: italic; text-decoration: underline dotted; text-underline-offset: 3px; }
+   A Growth option's return shown on an IDCW row (task #281) is still told apart without words. Task #444 (team, 28 Nov 2026: "the boxes have different
+   colour for different filter chosen so uniformity in this aspect is still missing"): it no longer has a style of its own (it was italic, underlined and
+   on an untinted cell); the figure and its tinted cell look exactly like a Growth row's. Task #519 reopened (team, 6 Dec 2026: "G is still present like it
+   was present before"): no small "G" after it; the hover words, the screen-reader words and the note above the table say whose return it is. */
 /* the words kept for screen readers (sr-only, absolutely placed) are anchored inside their cell, so they stay inside the table's scroll box and never
    widen the page (without this the page scrolled sideways by up to 190px when the table was wider than the screen) */
 .mf-list .mf-table td .mf-rf, .mf-list .mf-table td .mfs-cell, .mf-list .mf-table td .mf-na-x { position: relative; }

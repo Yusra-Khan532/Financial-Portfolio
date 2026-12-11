@@ -43,7 +43,6 @@
 .mi .mi-pop-m { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; display: grid; min-width: 290px; padding: 6px; background: var(--s1); border: 1px solid var(--border-strong); border-radius: var(--r-ctl); box-shadow: 0 12px 28px -12px rgba(0,0,0,.3); }
 .mi .mi-pop-m a { padding: 8px 10px; border-radius: var(--r-ctl); color: var(--text); font: 500 var(--fs-small)/18px var(--sans); }
 .mi .mi-pop-m a:hover { background: var(--s2); }
-.mi .mi-skel { height: 420px; border-radius: var(--r-card); }
 
 /* ---- summary row: dark box + one tile per kind ---- */
 .mi-sum { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 16px; }
@@ -130,7 +129,7 @@
 
 /* ---- tables ---- */
 .mi .mi-tb { width: 100%; border-collapse: collapse; margin: 8px 0 0; font: 400 var(--fs-body)/20px var(--sans); font-variant-numeric: tabular-nums; }
-.mi .mi-tb thead th { background: var(--s2); border-bottom: 2px solid var(--border-strong); padding: 8px 10px; text-align: left; font: 700 var(--fs-label)/16px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.mi .mi-tb thead th { background: var(--s2); border-bottom: 2px solid var(--border-strong); padding: 8px 10px; text-align: left; font: 600 var(--fs-label)/16px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }   /* task #542 (R1): headers 12 px semibold */
 .mi .mi-tb td, .mi .mi-tb tbody th, .mi .mi-tb tfoot th { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
 .mi .mi-tb :is(th, td):not(:last-child) { border-right: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
 .mi .mi-tb .r { text-align: right; }

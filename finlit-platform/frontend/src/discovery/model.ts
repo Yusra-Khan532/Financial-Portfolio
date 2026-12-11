@@ -14,6 +14,7 @@ import { useSectorBoard } from "../lib/sectors";
 import { useLeadershipList } from "../lib/leadership";
 import { stateWord } from "../lib/sectors";
 import { SIZE_WORD, sizeOfRow, type CompanySize } from "../lib/companySize";
+import { dateFormat } from "../lib/format";
 
 export type Filing = { s: string; n: string; d: string; e: string; el: string; t: string; l: string | null };
 export type BoardRow = {
@@ -57,13 +58,13 @@ export const EVENTS: { k: string; t: string; d: string; short: string }[] = [
   { k: "legal", t: "Legal and regulatory", d: "received an order, penalty or notice", short: "legal" },
 ];
 export const BRIEF_CARDS = [{ k: "order-book", t: "Order book (₹)" }, { k: "plans", t: "Guidance and dated plans" }] as const;
-export const CORNERS: Record<Corner, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_gaining: "Behind but gaining", behind_slipping: "Behind and slipping" };
+export const CORNERS: Record<Corner, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_gaining: "Behind but gaining", behind_slipping: "Behind and slowing" };
 /** The four shared sizes (SHARED §2): Discover's own bands (₹1 lakh / 30,000 / 5,000 Cr) are retired (task #260). */
 export const SIZES: Record<CompanySize, string> = SIZE_WORD;
 /** The Sector Rotation boxes with their arrows (SHARED §3). */
 export const ARROW: Record<Corner, string> = { ahead_gaining: "↗", ahead_slowing: "→", behind_gaining: "↑", behind_slipping: "↘" };
 /** The Sector Pulse words (SHARED §3), from a stored state name or code; the old words never reach the page. */
-const PULSE_CODE_WORD: Record<string, string> = { thrust_cap: "Bouncing back after a crash", thrust_c: "Bouncing back", confirmed: "Rising together", fading: "Losing steam", washout: "Sold off", neutral: "No clear signal" };
+const PULSE_CODE_WORD: Record<string, string> = { thrust_cap: "Bouncing back after a deep fall", thrust_c: "Bouncing back", confirmed: "Rising together", fading: "Losing steam", washout: "Below trend", neutral: "No clear signal" };
 export const pulseWord = (name: string | null | undefined, code?: string | null) => (code && PULSE_CODE_WORD[code]) || stateWord(name) || null;
 /** The tone of a presentation in words (SPEC §12). */
 export const toneWord = (v: number | null | undefined) => (v == null ? null : v >= 0.6 ? "Very positive" : v >= 0.2 ? "Positive" : v > -0.2 ? "Neutral" : v > -0.6 ? "Negative" : "Very negative");
@@ -77,7 +78,7 @@ export function addMonthsLocal(day: string, m: number): Date {
   const [y, mo, d] = day.split("-").map(Number);
   return new Date(y, mo - 1 + m, d);
 }
-export const fmtLocal = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+export const fmtLocal = (d: Date) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d);
 
 export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const sizeOf = (r: Pick<DRow, "sz">): CompanySize | null => r.sz;
@@ -98,7 +99,7 @@ export const crore = (v: number | null) => (v == null ? "−" : "₹" + Math.rou
 export const fmtDate = (d: string | null | undefined) => {
   if (!d) return "";
   const x = new Date(d.length === 10 ? d + "T00:00:00" : d);
-  return Number.isNaN(x.getTime()) ? "" : x.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return Number.isNaN(x.getTime()) ? "" : dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(x);
 };
 export const codeOf = (s: string) => (/^\d{6}$/.test(s) ? "BSE " + s : s);
 /** Whole days from a reading's date to today (or to `to`); null when the date is not known. */
@@ -220,7 +221,7 @@ export function readT(sp: URLSearchParams, sort = "pr"): TState {
   t.lenses = (sp.get("v") ?? "").split(",").filter((x) => LENSES.some((l) => l.k === x));
   if (sp.get("sort")) t.sort = sp.get("sort")!;
   // a sort's own direction when the address names none (writeT leaves it out): names A–Z, figures high first (task #303: "Company A–Z" read Z–A)
-  t.dir = sp.get("dir") ? (sp.get("dir") === "asc" ? 1 : -1) : t.sort === sort ? t.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" ? 1 : -1;
+  t.dir = sp.get("dir") ? (sp.get("dir") === "asc" ? 1 : -1) : t.sort === sort ? t.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" || t.sort === "stg" ? 1 : -1;
   const pg = Number(sp.get("page")), per = Number(sp.get("per"));
   t.page = Number.isFinite(pg) && pg > 1 ? Math.floor(pg) - 1 : 0;
   t.per = [25, 50, 100].includes(per) ? per : 25;
@@ -235,7 +236,7 @@ export function writeT(t: TState, sort = "pr"): URLSearchParams {
   if (t.lenses.length) sp.set("v", t.lenses.join(","));
   if (t.cell) sp.set("theme", t.cell);
   if (t.sort !== d.sort) sp.set("sort", t.sort);
-  if (t.dir !== (t.sort === d.sort ? d.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" ? 1 : -1)) sp.set("dir", t.dir === 1 ? "asc" : "desc");
+  if (t.dir !== (t.sort === d.sort ? d.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" || t.sort === "stg" ? 1 : -1)) sp.set("dir", t.dir === 1 ? "asc" : "desc");
   if (t.page) sp.set("page", String(t.page + 1));
   if (t.per !== 25) sp.set("per", String(t.per));
   return sp;
@@ -255,6 +256,7 @@ export function sortValue(k: string, r: DRow, event?: string): number | string |
     case "co": return r.n.toLowerCase();
     case "cls": return ((r.sct ?? "~") + " " + (r.ind ?? "")).toLowerCase();
     case "th": return r.th + " " + r.st;
+    case "stg": { const i = (STAGES as readonly string[]).indexOf(r.st); return i < 0 ? STAGES.length : i; }     // task #505: a theme page's Stage column, in the stages' order
     case "ev": return event ? (r.ev[event] || 0) * 1000 + evBiz(r) : evBiz(r) * 1000 + (r.fc || 0);
     case "pr": return r.pr;
     case "lt": return r.lt ? TREND_RANK[r.lt] ?? null : null;

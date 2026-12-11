@@ -1,17 +1,18 @@
 /* Task #385 (developer file 33): the Equity portfolio's new top, steps, folds, gain-or-loss section, shares-table parts and phone list.
    Scoped to the page (.eq); tokens only; nothing under 12px. Classes: eqc-, eqf-, eqg-, eqp-, eqs-, and a few eq- parts of the shares table. */
 
-/* ===== four calm cards, a crown on each ===== */
+/* ===== four calm cards (task #542 R3: no crown on them) ===== */
 .eq .eqx-row2 { display: block; margin-top: 0; }
 .eq .eqc-strip { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
 .eq .eqc-c { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 16px 16px 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
-.eq .eqc-crown { position: absolute; top: -11px; left: 14px; z-index: 2; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-crown); color: var(--ui-crown-ink); box-shadow: 0 0 0 3px var(--bg); }
 .eq .eqc-k { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 var(--fs-12)/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--text); }
 .eq .eqc-k .eqc-ic { display: inline-flex; color: var(--vc, var(--text)); }
-.eq .eqc-k .eqc-ic svg { width: 15px; height: 15px; }
+.eq .eqc-k .eqc-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .eq .eqc-open, .eq .eqc-here { margin-left: auto; font: 600 var(--fs-12)/1.2 var(--sans); letter-spacing: 0; text-transform: none; font-style: normal; white-space: nowrap; }
 .eq .eqc-open { padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .eq .eqc-here { padding: 3px 8px; border-radius: var(--ui-r-pill); background: var(--vc, var(--text)); color: var(--s1); }
+/* task #631 PO3: in dark the pill's dark surface-colour text on the view colour read 2.6:1; as the fund and ETF cards (mf389.css), a softer pill with the page's text: 6.5:1 or more */
+:root[data-theme="dark"] .eq .eqc-here { background: color-mix(in srgb, var(--vc, var(--s3)) 70%, var(--s1)); color: var(--text); }
 .eq .eqc-v { border-top: 3px solid var(--vc); }
 .eq .eqc-v.on { background: color-mix(in srgb, var(--vc) 7%, var(--s1)); border-color: color-mix(in srgb, var(--vc) 45%, var(--border)); border-top-color: var(--vc); }
 /* task #388 reopened (developer file 38, E4): a card that opens its view looks and acts like a link: pointer, a hover edge in its colour, a focus ring */
@@ -128,7 +129,6 @@
 }
 
 /* ===== Your shares: headings, the technical view, the account split, subtotal rows, Enlarge ===== */
-.eq .eqs-hsub { display: block; margin-top: 2px; font: 500 var(--fs-12)/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .eq .eq-gpr, .eq .eq-gtv { white-space: nowrap; }
 .eq .eq-tv { display: grid; gap: 4px; min-width: 160px; }
 /* task #388 (developer file 38, A3): Short term and Long term, each a chip and its word like the Prism cell (TECH) */
@@ -136,12 +136,11 @@
 /* F3 (T5): the empty group cell over Share and Industry is the heading's colour, not the page's */
 .eq #pf-shares .x-grp thead tr:first-child > th:first-child { background: linear-gradient(var(--s1), var(--s1)), var(--bg); }
 /* F6 (T8): the column-heading row is 48px, two lines at most: no wrapped "Moves with rest" with its i on a line of its own, no empty band under short labels */
-.eq #pf-shares .x-grp .eqs-hsub { white-space: nowrap; }
 .eq #pf-shares .x-grp thead tr:last-child th { vertical-align: bottom; padding-top: 6px; padding-bottom: 8px; }
 .eq #pf-shares .x-grp thead tr:last-child th:last-child { min-width: 132px; }
 .eq #pf-shares .x-grp thead tr:last-child th:has(> .sp-i) { white-space: nowrap; }
 .eq #pf-shares .x-grp thead tr:last-child th > .pfx-sort { display: inline; white-space: normal; }
-.eq #pf-shares .x-grp thead tr:last-child th > .sp-i { display: inline-grid; vertical-align: middle; margin-left: 4px; }
+.eq #pf-shares .x-grp thead tr:last-child th > .sp-i { display: inline-grid; vertical-align: middle; }
 .eq .eq-mwr { display: inline-flex; flex-direction: column; align-items: flex-end; }
 .eq .eq-mwr small { font: 500 var(--fs-12)/1.2 var(--sans); color: var(--muted); }
 .eq .pfs-acc { display: block; font: 500 var(--fs-12)/1.3 var(--sans); color: var(--gold); }

@@ -44,7 +44,7 @@ afterEach(() => { cleanup(); who.user = null; who.plan = "basic"; try { localSto
 const inRouter = (el: React.ReactElement) => render(<MemoryRouter>{el}</MemoryRouter>);
 
 describe("the history view: the server's for Silver and Gold, the browser's for everyone else", () => {
-  it("a signed-in member sees the server's questions with their date and subject, asks one again with a tap and deletes one", async () => {
+  it("a signed-in member sees the server's questions with their date and subject, opens one with a tap (task #565: it opens the saved conversation, never asks again) and deletes one", async () => {
     const onAsk = vi.fn();
     inRouter(<AskHistoryView server recent={["only in this browser"]} onAsk={onAsk} onClearLocal={() => {}} />);
     const list = await screen.findByRole("list", { name: "Your FinLit AI questions" });
@@ -58,7 +58,7 @@ describe("the history view: the server's for Silver and Gold, the browser's for 
     expect(within(list).queryByText("only in this browser")).toBeNull();
     expect(within(screen.getByRole("list", { name: "Questions asked on this device" })).getByText("only in this browser")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Manage in Account" }).getAttribute("href")).toBe("/account/ai");
-    fireEvent.click(within(rows[1]).getByTitle("Ask again"));
+    fireEvent.click(within(rows[1]).getByTitle("Open this conversation"));
     expect(onAsk).toHaveBeenCalledWith("pharma sector outlook");
     fireEvent.click(screen.getByRole("button", { name: "Delete from history: TCS Q2 results?" }));
     await waitFor(() => expect(screen.queryByText("TCS Q2 results?")).toBeNull());
@@ -89,7 +89,7 @@ describe("the history view: the server's for Silver and Gold, the browser's for 
       .toEqual([false, false, true, true, false]);
     expect(subjectLabel({ subjectKind: "economy", subjectId: "india" })).toBe("Economy");
     expect(subjectLabel({ subjectKind: "concept", subjectId: "pe-ratio" })).toBe("Term: pe ratio");
-    expect(subjectLabel({ subjectKind: "fund", subjectId: "all" })).toBe("Funds");
+    expect(subjectLabel({ subjectKind: "fund", subjectId: "all" })).toBe("Mutual funds");
     // task #349 fix D: by subject: Economy, Sectors, Market, Funds, Your holdings; the symbol only for a company question
     expect(["sector", "market", "mine", "company"].map((k) => subjectLabel({ subjectKind: k, subjectId: k === "company" ? "BSE" : k === "sector" ? "all" : "india" }))).toEqual(["Sectors", "Market", "Your holdings", "BSE"]);
     expect(subjectLabel({ subjectKind: "sector", subjectId: "pharma" })).toBe("Pharma and healthcare sector");
@@ -165,10 +165,10 @@ describe("Chat History on phones and narrow windows (the header's History button
     fireEvent.click(screen.getByRole("button", { name: "Chat History" }));
     expect(screen.getByText("Your recent questions, kept in this browser only.")).toBeTruthy();
   });
-  it("the stylesheet hides the header button only where the full window's side menu shows (981px and up, menu open)", async () => {
+  it("task #628: the stylesheet keeps the header button in every window (it no longer hides beside the side menu)", async () => {
     const { readFileSync } = await import("node:fs");
     const css = readFileSync(`${process.cwd()}/src/styles/ask-memory.css`, "utf8");
-    expect(css).toMatch(/@media \(min-width: 981px\) \{ \.aif\.full:not\(\.nomenu\) \.aim-hist \{ display: none; \} \}/);
+    expect(css).not.toMatch(/\.aim-hist \{ display: none/);
     expect(css).not.toMatch(/:[^;{}\n]*#[0-9a-f]{3,8}\b/i);                                       // tokens only
   });
 });

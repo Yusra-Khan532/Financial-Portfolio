@@ -1,9 +1,21 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePlanModel } from "../lib/planGate";
+import { Icon } from "../lib/icons";
+import { usePlanLocked } from "./Gate";
 import { reportFaqFor } from "../content/reportFaqPlan";
 import { Link, useLocation } from "react-router";
 import type { PageFaq } from "../content/pageFaqs";
 import { faqForPath } from "../lib/pageFaqs";
+import { faqPoints } from "../lib/faqPoints";
+import { useFaqGroup } from "../lib/p2FaqGroups";
+
+/** One answer as points (task #445): its own sentences as a bulleted list across the full width of the box; an answer of one sentence stays one line.
+ *  Every Questions box on the site shows its answers through this. */
+export function FaqAnswer({ text }: { text: string }) {
+  const pts = faqPoints(text);
+  // a space between the points keeps the answer's text exactly as written when it is copied or read out as one (the list ignores it in its layout)
+  return pts.length > 1 ? <ul className="pfq-pts">{pts.flatMap((p, i) => [i ? " " : null, <li key={i}>{p}</li>])}</ul> : <p className="pfq-p1">{pts[0] ?? text}</p>;
+}
 
 /** Stable deep-link id of one question: #faq-<set id>-<number>. */
 export const faqAnchor = (setId: string, i: number) => `faq-${setId}-${i + 1}`;
@@ -48,9 +60,9 @@ export function FaqAccordion({ faq, openFirst = false, level = 3, only, force = 
           <div key={it.q} id={faqAnchor(faq.id, i)} className={"pfq-i" + (on ? " on" : "")}>
             <H><button type="button" id={bid} className="pfq-q" aria-expanded={on} aria-controls={pid} onClick={() => flip(it.q)}>
               <span>{it.q}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              <Icon name="chevronDown" size={16} />
             </button></H>
-            <div id={pid} role="region" aria-labelledby={bid} className="pfq-a"><div><p>{it.a}</p></div></div>
+            <div id={pid} role="region" aria-labelledby={bid} className="pfq-a"><div><FaqAnswer text={it.a} /></div></div>
           </div>
         );
       })}
@@ -58,11 +70,16 @@ export function FaqAccordion({ faq, openFirst = false, level = 3, only, force = 
   );
 }
 
-export const FaqPlan = ({ plan }: { plan?: string }) => plan ? <span className={"pfq-plan " + plan.split(/[ ,]/)[0].toLowerCase()}>Plan: {plan}</span> : null;
+/** Task #542 item 16: "Plan: Gold" on a questions card only for a reader whose plan does not include the page, with a lock; a Free page is open to all. */
+export function FaqPlan({ plan }: { plan?: string }) {
+  const k = plan ? plan.split(/[ ,]/)[0].toLowerCase() : "";
+  const locked = usePlanLocked(k === "gold" || k === "platinum" || k === "silver" ? k : null);
+  return plan && locked ? <span className={"pfq-plan " + k}><Icon name="lock" />Plan: {plan}</span> : null;
+}
 
 /** "Questions about this page": shown at the bottom of every page that has a set in content/pageFaqs.ts, chosen by the address. Nothing otherwise. */
 /** Pages that place their own "Questions about this page" (the dashboard puts it above its disclaimer, as the final pages pack draws it); the layout's copy skips them. */
-const OWN_PLACE = new Set(["/dashboard", "/watchlist", "/glossary", "/etf-portfolio", "/holdings", "/mf-portfolio", "/my-investments"]);   // task #391 (file 41 v4, E2): All my investments places its own questions in the shared page bottom   // task #389 (file 40 v4, D3 / E1): the MF portfolio places its questions in the shared page bottom too   // task #388 (file 38, E1): the Equity portfolio places its questions in the shared page bottom (portfolio/shared/PageBottom)   // the ETF portfolio puts its questions above its disclaimer (task #136)
+const OWN_PLACE = new Set(["/dashboard", "/watchlist", "/glossary", "/etf-portfolio", "/holdings", "/mf-portfolio", "/my-investments", "/sharpe-ratio-calculator", "/sortino-ratio-calculator"]);   // task #487: the ratio calculators place their questions under their disclaimer, as a section of their section bar   // task #391 (file 41 v4, E2): All my investments places its own questions in the shared page bottom   // task #389 (file 40 v4, D3 / E1): the MF portfolio places its questions in the shared page bottom too   // task #388 (file 38, E1): the Equity portfolio places its questions in the shared page bottom (portfolio/shared/PageBottom)   // the ETF portfolio puts its questions above its disclaimer (task #136)
 /** `fold` (task #388, developer file 38 E1 / SHARED.md SP11, the shared portfolio page bottom): the folded form at every width, "Questions about this page · N"
  *  with Show ▾ / Hide ▴, its open state kept by the caller (closed on arrival). Only the count: no topic line. Implies `inline`. */
 /** `faq` (task #391, developer file 41 v4 E2): the page's own questions in place of the set found by the address (All my investments keeps its eight). */
@@ -73,6 +90,8 @@ export function PageFaqs({ inline = false, fold, faq: own }: { inline?: boolean;
   const found = own ?? (placed && !inline && !fold ? undefined : faqForPath(pathname));
   const model = usePlanModel();
   const faq = found && found.id === "company-report" ? { ...found, items: reportFaqFor(found.items, model) } : found;   // task #216: one score per screen
+  const group = useFaqGroup(pathname);   // Phase 2: a group a page adds while its switch is on (lib/p2FaqGroups.ts); none, so today's box, otherwise
+  const count = (faq?.items.length ?? 0) + (group?.items.length ?? 0);
   useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }), 150); }, [faq, hash]);
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
@@ -82,11 +101,15 @@ export function PageFaqs({ inline = false, fold, faq: own }: { inline?: boolean;
         <header className="pfq-h">
           <div>
             <span className="pfq-k">Questions about this page</span>
-            <h2 id="pfq-h">{faq.title} <small>{faq.items.length} questions</small></h2>
+            <h2 id="pfq-h">{faq.title} <small>{count} questions</small></h2>
           </div>
           <FaqPlan plan={faq.plan} />
         </header>
         <FaqAccordion faq={faq} openFirst={wide && pathname !== "/dashboard"} />
+        {group && <>
+          <div className="p2-root" data-p2="faq-group"><h3 className="p2-fqh">{group.title}<span className="p2-new">New</span></h3></div>
+          <FaqAccordion faq={{ id: group.id, title: group.title, section: faq.section, routes: [], items: group.items }} bulk={false} />
+        </>}
         <footer className="pfq-f"><span>Information only, not investment advice.</span><Link to="/faq">All FAQs</Link></footer>
       </div>
   );
@@ -95,13 +118,13 @@ export function PageFaqs({ inline = false, fold, faq: own }: { inline?: boolean;
   if (fold) return (
     <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
       <details className="pfq-fold pfq-card" open={fold.open} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== fold.open) fold.onOpen(o); }}>
-        <summary><span><b>Questions about this page · {faq.items.length}</b></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
+        <summary><span><b>Questions about this page · {count}</b></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
     </section>
   );
   const phone = typeof matchMedia === "function" && matchMedia("(max-width: 860px)").matches;
   if (pathname === "/dashboard" || phone) return (
     <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
-      <details className="pfq-fold pfq-card" open={hash === "#faq"}><summary><span><b>Questions about this page</b><small>{faq.title} · {faq.items.length} questions</small></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
+      <details className="pfq-fold pfq-card" open={hash === "#faq"}><summary><span><b>Questions about this page</b><small>{faq.title} · {count} questions</small></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
     </section>
   );
   return (

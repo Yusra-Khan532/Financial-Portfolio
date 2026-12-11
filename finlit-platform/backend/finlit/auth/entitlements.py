@@ -91,6 +91,16 @@ LIMITS = {
     "gold": {"watchlist_lists": 50, "watchlist_symbols": 1000, "screens": 100, "baskets": 100, "compare": 4, "holdings": 500, "mf_holdings": 500, "etf_holdings": 15, "earnings_calls_per_month": 5, "ai_questions_per_month": 100, "ai_summaries_per_month": 10},
 }
 
+# Task #565 (6 Dec 2026): FinLit AI's written answers a month follow the plan itself, as the Plans page states them (landing goliveData PLANS, the
+# "FinLit AI" row: Combined 60, Gold 100, Platinum 300). LIMITS is by access tier, and Platinum opens the Gold tier and Combined the Silver one,
+# so a Platinum member was given Gold's 100 and a Combined member Silver's 50. A plan listed here overrides its tier's figure; every other plan
+# keeps its tier's (the one-area plans keep Silver's 50: the Plans page lists no FinLit AI for them, which is the team's call, not changed here).
+AI_QUESTIONS_BY_PLAN = {"combined": 60, "gold": 100, "platinum": 300}
+
+# Task #648 (Global Desk Part 19, docs/WORLD.md D117): how many Global Desk feeds a member saves, by plan, as the plan placement table sets
+# them (D4). Every plan saves at least one; an administrator keeps Platinum's figure.
+WORLD_FEEDS_BY_PLAN = {"free": 1, "mfetf": 3, "equity": 3, "combined": 5, "gold": 10, "platinum": 25}
+
 
 def has(plan: str, tier: str) -> bool:
     return RANK.get(plan, 0) >= RANK[tier]

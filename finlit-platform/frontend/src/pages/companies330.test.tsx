@@ -97,6 +97,34 @@ describe("verdict chips, column sets and the table", () => {
     fireEvent.click(screen.getByRole("button", { name: "All columns" }));
     expect(document.querySelectorAll(".cx-t tbody tr.cx-r")[0].querySelectorAll("td").length).toBe(17);
   });
+  // Task #542, item 51 (M51, 5 Dec 2026): "Results calendar view preference. The table's column set ("All columns") is remembered per browser." Confirmed:
+  // the choice is kept in this browser's storage (finlit-results-cols) and the next visit opens on it; nothing is sent to the server, so another browser opens on Key figures.
+  it("task #542 item 51: the column set is remembered in this browser; a new visit opens on it, and an unknown value or a refusing storage opens Key figures", () => {
+    const pressed = () => within(screen.getByRole("group", { name: "Columns" })).getAllByRole("button").filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
+    const first = open();
+    fireEvent.click(screen.getByRole("button", { name: "All columns" }));
+    expect(localStorage.getItem("finlit-results-cols")).toBe("all");
+    first.unmount();
+    open();                                                                                   // a later visit, same browser
+    expect(pressed()).toEqual(["All columns"]);
+    expect(document.querySelectorAll(".cx-t tbody tr.cx-r")[0].querySelectorAll("td").length).toBe(17);
+    cleanup();
+    localStorage.clear();                                                                     // another browser: nothing stored
+    open();
+    expect(pressed()).toEqual(["Key figures"]);
+    cleanup();
+    localStorage.setItem("finlit-results-cols", "everything");                                // a value it does not know
+    open();
+    expect(pressed()).toEqual(["Key figures"]);
+    cleanup();
+    const get = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
+    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
+    open();                                                                                   // private mode: opens, and a choice still works for this visit
+    expect(pressed()).toEqual(["Key figures"]);
+    fireEvent.click(screen.getByRole("button", { name: "Margins" }));
+    expect(pressed()).toEqual(["Margins"]);
+    get.mockRestore(); set.mockRestore();
+  });
   it("rows: symbol and size on line one, name and industry on line two (BSE-only: name first); growth with QoQ; margin with its change; day headings", () => {
     open();
     const r = document.querySelectorAll(".cx-t tbody tr.cx-r");
@@ -124,5 +152,28 @@ describe("verdict chips, column sets and the table", () => {
     open();
     fireEvent.click(within(screen.getByRole("group", { name: "Against its industry" })).getByRole("button", { name: "Strong" }));
     expect(st.upgrade).toHaveBeenCalled(); expect(last().verdict).toBeUndefined();
+  });
+});
+
+describe("task #542 item 44: the table has its own widths, not the Compare table's", () => {
+  it("each column set names itself on the table; companies-table.css gives each a floor, a 250 px pinned Company column and a pinned group label", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(`${process.cwd()}/src/styles/companies-table.css`, "utf8"), cmp = readFileSync(`${process.cwd()}/src/styles/compare.css`, "utf8");
+    open();
+    const t = () => document.querySelector("table.cx-t")!;
+    expect(t().getAttribute("data-set")).toBe("key");
+    fireEvent.click(screen.getByRole("button", { name: "All columns" }));
+    expect(t().getAttribute("data-set")).toBe("all");
+    for (const [set, w] of [["key", 900], ["price", 1060], ["margins", 1180], ["all", 1920]] as const) expect(css).toContain(`.cx-t[data-set="${set}"] { min-width: ${w}px; }`);
+    expect(css).toMatch(/> tbody > tr\.cx-r > td:first-child \{ width: 250px; min-width: 250px; max-width: 250px; overflow: hidden;/);
+    expect(css).toContain(".cx-t[data-set] > tbody > tr.cx-day > td > span { position: sticky; left: 12px;");
+    expect(document.querySelector(".cx-day > td > span")!.textContent).toBe("Sat, 14 Nov2 companies");
+    // the Company column and the group label stay left (fp-l), under the base rule that centres every other header and cell (item 11)
+    expect(document.querySelector(".cx-day > td")!.className).toBe("fp-l");
+    expect(document.querySelector("tr.cx-r > td")!.className).toBe("fp-l");
+    expect([...t().querySelectorAll("thead th")].find((h) => /Company/.test(h.textContent ?? ""))!.className).toContain("fp-l");
+    // Compare's floor (which needs its --n) no longer reaches this table
+    expect(cmp).not.toMatch(/(^|[,}]\s*)\.cx-t[\s{.:,]/m);
+    expect(cmp).toContain(":where(.cx-scroll) .cx-t { border-collapse: separate;");
   });
 });

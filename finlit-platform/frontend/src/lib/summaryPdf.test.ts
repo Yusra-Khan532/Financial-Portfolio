@@ -48,6 +48,15 @@ describe("task #432: the AI summary PDF", () => {
     expect(tj.some((t) => t.includes("\\(pp. 6, 7\\)"))).toBe(true);
   });
 
+  it("task #432 rework: a reference with a 'p.' for each page, '(p. 5, p. 10)' or '(p. 10 and p. 47)', also stays on one line", () => {
+    const pt = "- " + "word ".repeat(16) + "and a figure of 12.5% (p. 5, p. 10)";
+    const s = latin(summaryPdf({ ...base, text: "## A\n" + pt + "\n" + pt.replace("(p. 5, p. 10)", "(p. 10 and p. 47)") }));
+    const tj = s.split("\n").filter((l) => l.endsWith(" Tj ET"));
+    expect(tj.some((t) => t.includes("\\(p. 5, p. 10\\)"))).toBe(true);
+    expect(tj.some((t) => t.includes("\\(p. 10 and p. 47\\)"))).toBe(true);
+    expect(s).not.toContain("\x01");
+  });
+
   it("flows a long summary onto more pages, never past the footer, with the disclaimer on each page", () => {
     const long = Array.from({ length: 12 }, (_, i) => `## Topic ${i + 1}\n` + Array.from({ length: 6 }, (_, k) =>
       `- Point ${k + 1} of topic ${i + 1}: a long line that explains a figure of ${100 + k}.5 crore and what the company compared it with last year (p. ${k + 1})`).join("\n")).join("\n");

@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { TabGroup } from "../components/TabGroup";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 
 import { LineChart } from "../charts/LineChart";
-import { cr, dateIN, nf, pct, signed } from "../lib/format";
+import { cr, dateIN, datesInText, nf, pct, signed } from "../lib/format";
 import type { Events, Ratios, Segments, Summary } from "../lib/api";
 import { SectionHead } from "./Sections";
 import { BuildCard } from "./DiscoverThemes";
+import { HistoryTimeline } from "./HistoryTimeline";
 import { Plain } from "../components/Plain";
 import { ChartHelp } from "../components/ChartHelp";
 import { SegmentHistory } from "./SegmentMix";
@@ -17,8 +18,8 @@ import { useClassification } from "../lib/taxonomy";
 import { divPlain, divView } from "../lib/dividends17";
 import { ActionsTimeline } from "./MoreCharts";
 import { sectionNo } from "../lib/sectionNav";
+import { capFirst } from "../lib/dots";
 
-const v = (n: string) => `var(${n})`;
 
 /* Ownership (section 11) lives in ./own/OwnershipSection.tsx */
 export { OwnershipSection } from "./own/OwnershipSection";
@@ -27,36 +28,33 @@ export { OwnershipSection } from "./own/OwnershipSection";
 export function BusinessSection({ s }: { s: Summary }) {
   const cls = useClassification(s.profile.symbol).data;   // NSE's levels, each named (task #192): the provider's `sector` mixed levels
   const p = s.profile, [more, setMore] = useState(false);
-  const desc = (p.description || "Neither of our data sources holds a description of this company yet. The sector, the exchange codes and the announcements below are still shown.").replace(/\s+/g, " ");
+  // task #542 (item 58): a description's ISO dates ("went IPO on 2001-07-23") read as every other date on the site ("23 Jul 2001")
+  const desc = datesInText((p.description || "Neither of our data sources holds a description of this company yet. The sector, the exchange codes and the announcements below are still shown.").replace(/\s+/g, " "));
   const fromUpstox = !!p.description && s.dataQuality?.secondarySource?.profile === "upstox";
   const nseUrl = p.nse && /^[A-Z0-9&-]{1,20}$/.test(p.nse) ? `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(p.nse)}` : null;
   const bseUrl = p.bse && /^\d{6}$/.test(String(p.bse)) ? `https://www.bseindia.com/stock-share-price/x/x/${p.bse}/` : null;
   const long = desc.length > 330;
-  const stats: [string, string, string, string][] = [
-    ["cap", "Market cap", p.marketCapCr ? "₹" + cr(p.marketCapCr) + " Cr" : "—", "--gold"],   // developer file 45: the four facts are gold, like every icon of the page's structure
-    ["users", "Employees", p.employees ? nf(p.employees, 0) : "—", "--gold"],
-    ["id", "NSE code", p.nse || "—", "--gold"],
-    ["tag", "BSE code", p.bse || "—", "--gold"],
-  ];
   return (
     <section className="block">
       <SectionHead id="business" no="Company overview" icon="building" tier="basic" />
       <div className="biz2">
-        <div className="card acc biz-main">
+        <div className="card acc acc-key biz-main">
           <svg className="skyline" viewBox="0 0 400 120" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
             {[[10, 60, 36], [52, 30, 30], [88, 74, 26], [120, 20, 40], [166, 52, 30], [202, 38, 34], [244, 70, 28], [278, 14, 36], [320, 48, 30], [356, 66, 30]].map(([x, y, w], i) => <g key={i}><rect x={x} y={y} width={w} height={120 - y} rx="3" fill="var(--p-growth)" opacity={0.1 + (i % 3) * 0.05} />{Array.from({ length: 4 }, (_, j) => <rect key={j} x={x + 6 + (j % 2) * 12} y={y + 8 + Math.floor(j / 2) * 14} width="5" height="6" rx="1" fill="var(--gold)" opacity=".5" className="win" style={{ animationDelay: `${(i * 4 + j) * 140}ms` }} />)}</g>)}
           </svg>
-          <div className="biz-id"><span className="biz-av"><CoLogo symbol={p.symbol} name={p.name} size={58} /></span><div><b>{p.name}</b><div className="biz-tags">{cls?.sector && <span className="chip" title="Sector (NSE)">Sector · {cls.sector}</span>}{cls?.industry && <span className="chip" title="Industry (NSE)">Industry · {cls.industry}</span>}</div></div></div>
+          <div className="biz-id"><span className="biz-av"><CoLogo symbol={p.symbol} name={p.name} size={58} /></span><div><b>{p.name}</b><div className="biz-tags">{cls?.sector && <span className="chip" title="Sector (NSE)">Sector · {capFirst(cls.sector)}</span>}{cls?.industry && <span className="chip" title="Industry (NSE)">Industry · {capFirst(cls.industry)}</span>}</div></div></div>
           <p className={"biz-desc" + (more ? " open" : "")}>{desc}</p>
           <div className="biz-actions">{long && <button className="btn" onClick={() => setMore(!more)}>{more ? "Show less" : "Read the full description"}</button>}
-            {p.website && /^[\w.-]+\.[a-z]{2,}/i.test(p.website) && <a className="chip gold" href={`https://${p.website.replace(/^https?:\/\//, "")}`} target="_blank" rel="noopener noreferrer">{p.website} ↗</a>}
-            {nseUrl && <a className="chip" href={nseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on the National Stock Exchange">NSE: {p.nse} ↗</a>}
-            {bseUrl && <a className="chip" href={bseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on BSE, with its filings and announcements">BSE: {p.bse} ↗</a>}</div>
+            {p.website && /^[\w.-]+\.[a-z]{2,}/i.test(p.website) && <a className="chip gold" href={`https://${p.website.replace(/^https?:\/\//, "")}`} target="_blank" rel="noopener noreferrer">{p.website}<ExtMark /></a>}
+            {nseUrl && <a className="chip" href={nseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on the National Stock Exchange">NSE: {p.nse}<ExtMark /></a>}
+            {bseUrl && <a className="chip" href={bseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on BSE, with its filings and announcements">BSE: {p.bse}<ExtMark /></a>}</div>
           {fromUpstox && <p className="faint biz-src">Description from the company profile at Upstox (our second data source).</p>}
         </div>
-        <div className="bstats">{stats.map(([ic, k, val, c], i) => <div className="bs" key={k} style={{ "--bc": v(c), animationDelay: `${i * 80}ms` } as React.CSSProperties}><span className="bs-i"><Icon name={ic} /></span><div className="label">{k}</div><div className="bs-v">{val}</div></div>)}</div>
+        {/* task #532 (dev-44c P6): the Employees box goes (the description already gives the number); the Discover card takes its place beside the
+            business card, and a company Discover has not placed gets a short card saying so (task #271, change 20b: what its presentation says it is building) */}
+        <BuildCard symbol={p.symbol} name={p.name} />
       </div>
-      <BuildCard symbol={p.symbol} name={p.name} />{/* task #271 (report pack 20 Nov, change 20b): what its presentation says it is building (Discover) */}
+      <HistoryTimeline symbol={p.symbol} name={p.name} />{/* task #496: the company history timeline (milestones the team publishes, each with its sources) */}
     </section>
   );
 }
@@ -102,7 +100,7 @@ export function DividendsSection({ e, price, r }: { e?: Events; price?: number |
       <TabGroup label="Dividends" views={[
         { key: "history", label: "Dividend history", content: <>
       <div className="div3">
-        <div className="card acc">
+        <div className="card acc acc-key">
           <div className="card-h"><h3><span className="ci"><Icon name="bars" /></span>Dividend per share<ChartHelp id="div-dps" /></h3><span className="s">₹ per financial year</span></div>
           <ChartZoom label="Dividend per share by year" className="cz-top">
           <div className="dbars" data-chart style={{ "--avg": `${(d.avg / d.max) * 150}px` } as React.CSSProperties}>
@@ -156,7 +154,7 @@ export function SegmentCard({ seg }: { seg?: Segments }) {
   const colors = segmentColors(segmentNames(seg)).color;  // one colour per segment, shared by the rows, the chart and the table
   const col = (name: string) => colors[name] ?? OTHERS_COLOR;
   return (
-    <div className="card acc">
+    <div className="card acc acc-key">
       <div className="card-h"><h3 className="seg-title"><span className="ci"><Icon name="pie" /></span>Revenue by business segment<ChartHelp id="segments" /></h3><span className="s">{seg?.periods[seg.periods.length - 1] || ""}</span></div>
       {latest.length ? (
         <>

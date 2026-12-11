@@ -1,10 +1,11 @@
 // Task #289: the Tracked investors tab of /superinvestors (the developer file's screenshots 01 to 04): four tiles, the latest moves, stocks they agree on
 // and one card per tracked investor. Data: GET /api/superinvestors/tracked (Gold). Describes, never advises.
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { Link } from "react-router";
 import type { Agree, Move, Size, TrackedCard, TrackedTab as Tab } from "./types";
 import { FollowButton, type useFollows } from "./Follow";
 import { Co, MoveTag, PeersTag, PrismTag, Ret, StakeThenNow, TechCell, Who, crore, pct, signed } from "./parts";
+import { TraitsLink, openStyle, panelAfter, useTraitsGrid, type TraitsGrid } from "../p2/traits/TraitsPanel";   // Phase 2 pack 03 (flag p2_traits): an option
 
 const STEP = 15;
 const KINDS: [Move | "all", string][] = [["all", "All"], ["new", "New stakes"], ["added", "Stake up"], ["reduced", "Stake cut"], ["exited", "No longer named"]];
@@ -52,12 +53,12 @@ export function LatestMoves({ d, names, onSince }: { d: Tab; names: Record<strin
       </span></div>
       <div className="si-scroll" tabIndex={0} role="region" aria-label="Latest moves, scrolls sideways">
         <table className="si-t sx-t">
-          <thead><tr><th scope="col">Investor</th><th scope="col">Move</th><th scope="col">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n">Value of the change</th><th scope="col">FinLit Prism</th><th scope="col">Size</th></tr></thead>
+          <thead><tr><th scope="col" className="fp-l">Investor</th><th scope="col">Move</th><th scope="col" className="fp-l">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n" aria-sort="descending">Value of the change</th><th scope="col">FinLit Prism</th><th scope="col">Size</th></tr></thead>
           <tbody>{rows.slice(0, n).map((m) => (
             <tr key={m.investor + m.symbol}>
-              <td className="sx-inv"><Link to={`/superinvestors/${m.investor}`}>{names[m.investor] ?? m.investorName}</Link></td>
+              <td className="sx-inv fp-l"><Link to={`/superinvestors/${m.investor}`}>{names[m.investor] ?? m.investorName}</Link></td>
               <td><MoveTag m={m.move} /></td>
-              <th scope="row"><Co symbol={m.symbol} name={m.name} asOf={m.asOf} /></th>
+              <th scope="row" className="fp-l"><Co symbol={m.symbol} name={m.name} asOf={m.asOf} /></th>
               <td className="n"><StakeThenNow then={m.stakeThen} now={m.stakeNow} move={m.move} change={m.changePts} /></td>
               <td className="n">{m.changeAbout && m.changeValueCr != null ? "about " : ""}{crore(m.changeValueCr == null ? null : Math.abs(m.changeValueCr))}</td>
               <td><PrismTag p={m.prism} /></td>
@@ -87,10 +88,10 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
       {rows.length === 0 ? <p className="si-empty">No company has two or more tracked investors in this view.</p> : <>
         <div className="si-scroll" tabIndex={0} role="region" aria-label="Stocks they agree on, scrolls sideways">
           <table className="si-t sx-t">
-            <thead><tr><th scope="col">Company</th><th scope="col">{head}</th><th scope="col" className="n">Combined stake</th><th scope="col">This year</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">{head}</th><th scope="col" className="n">Combined stake</th><th scope="col">This year</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th></tr></thead>
             <tbody>{rows.slice(0, n).map((a) => (
               <tr key={a.symbol}>
-                <th scope="row"><Co symbol={a.symbol} name={a.name} size={a.size} /></th>
+                <th scope="row" className="fp-l"><Co symbol={a.symbol} name={a.name} size={a.size} /></th>
                 <td><Who keys={view === "held" ? a.heldBy : view === "added" ? a.addedBy : a.cutBy} names={names} /></td>
                 <td className="n">{a.stake ? pct(a.stake) : "—"}</td>
                 <td>{a.addedBy.length || a.cutBy.length ? <>{a.addedBy.length > 0 && <span className="sx-tu">{a.addedBy.length} new or up</span>}{a.addedBy.length > 0 && a.cutBy.length > 0 && " · "}{a.cutBy.length > 0 && <span className="sx-td">{a.cutBy.length} cut or out</span>}</> : <span className="sx-ts">no change</span>}</td>
@@ -109,8 +110,11 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
 
 const SORTS = [["value", "Value today"], ["moves", "Most moves this year"], ["named", "Named stakes, 1 year"], ["name", "Name"]] as const;
 
-export function Cards({ d, f }: { d: Tab; f?: ReturnType<typeof useFollows> }) {
+/** `traits` (Phase 2 pack 03, flag p2_traits): each card gets "Stocks with similar traits" at its foot and the open panel sits under its row. Without it
+ *  the cards are exactly as before. */
+export function Cards({ d, f, traits = false }: { d: Tab; f?: ReturnType<typeof useFollows>; traits?: boolean }) {
   const [sort, setSort] = useState<(typeof SORTS)[number][0]>("value");
+  const grid = useTraitsGrid(traits);
   const cards = useMemo(() => [...d.investors].sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "moves" ? b.movesTotal - a.movesTotal
     : sort === "named" ? (b.namedStakes1y.pct ?? -1e9) - (a.namedStakes1y.pct ?? -1e9) : (b.valueCr ?? 0) - (a.valueCr ?? 0)), [d.investors, sort]);
   return (
@@ -119,16 +123,18 @@ export function Cards({ d, f }: { d: Tab; f?: ReturnType<typeof useFollows> }) {
       <p className="si-lead">Each investor with every name they file under: their own, family members' and their investment companies'. Follow one to get an alert when a new filing shows a change.</p>
       <div className="sx-bar"><label className="sx-lab">Sort by <select className="sx-sel" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
         {SORTS.map(([k, w]) => <option key={k} value={k}>{w}</option>)}</select></label><span className="sx-sp" />{f?.state && <span className="sx-lab">Following {f.state.follows.length}</span>}</div>
-      <ul className="sx-grid">{cards.map((c) => <Card key={c.key} c={c} f={f} />)}</ul>
+      <ul className="sx-grid" ref={traits ? grid.ref : undefined}>{cards.map((c, i) => traits
+        ? <Fragment key={c.key}><Card c={c} f={f} traits={grid} />{panelAfter(cards, i, grid)}</Fragment>
+        : <Card key={c.key} c={c} f={f} />)}</ul>
       <p className="sx-note">“Named stakes, 1 year” is how the stocks named today moved in price over 12 months, against companies of the same size. It is not the investor's own return.</p>
     </section>
   );
 }
 
-function Card({ c, f }: { c: TrackedCard; f?: ReturnType<typeof useFollows> }) {
+function Card({ c, f, traits }: { c: TrackedCard; f?: ReturnType<typeof useFollows>; traits?: TraitsGrid }) {
   const m = c.moves;
   return (
-    <li className="sx-card">
+    <li className="sx-card" style={traits ? openStyle(traits.open === c.key) : undefined}>
       <div className="sx-card-h"><Link to={`/superinvestors/${c.key}`}>{c.name}</Link>{f && <FollowButton k={c.key} name={c.name} f={f} />}</div>
       <span className="sx-sub">{c.groupedNames === 1 ? "One filed name" : `${c.groupedNames} filed names grouped`} · {c.companies} {c.companies === 1 ? "company" : "companies"}</span>
       <dl className="sx-kv">
@@ -139,6 +145,7 @@ function Card({ c, f }: { c: TrackedCard; f?: ReturnType<typeof useFollows> }) {
       <span className="sx-mini">{c.movesTotal === 0 ? <span className="sx-mv unchanged">no change</span> : (["new", "added", "reduced", "exited"] as const).filter((k) => m[k]).map((k) => (
         <span key={k} className={"sx-mv " + k}>{m[k]} {k === "new" ? "new" : k === "added" ? "up" : k === "reduced" ? "cut" : "out"}</span>))}</span>
       <span className="si-top">{c.top.map((h) => <span key={h.symbol} className="si-chip" title={h.name}>{h.symbol}{h.weightPct != null && <small> {h.weightPct.toFixed(0)}%</small>}</span>)}</span>
+      {traits && <TraitsLink k={c.key} name={c.name} grid={traits} />}
     </li>
   );
 }

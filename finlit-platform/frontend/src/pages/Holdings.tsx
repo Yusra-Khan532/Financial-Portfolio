@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Gate } from "../components/Gate";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { limitsFor, useAuth } from "../lib/auth";
@@ -38,6 +38,7 @@ import { SharesTable } from "../portfolio/SharesTable";
 import { sectorColors, sectorOrder, plural } from "../portfolio/derive";
 import { ADD_NOTE } from "../portfolio/words";
 import type { Mode } from "../portfolio/types";
+import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI summary (SWOT) of the member's own stocks
 import "../portfolio/pf.css";
 import { buttonClass } from "../components/ui";
 import { capBucket } from "../lib/capBuckets";
@@ -73,9 +74,8 @@ import "../portfolio/pack/equity-pack.css";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { PLAN_FOR_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
 import { planName } from "../lib/planNames";   // task #388 (file 36, B2): plan names from the plan list
-import { KnowPop, closePops } from "../portfolio/pack/Round388";   // task #388 part A (developer file 36)
-import { memberPlanName } from "../lib/planNames";
-import { planKeyOf } from "../lib/auth";
+import { KnowPop, closePops } from "../portfolio/pack/Round388";
+import { HiddenAmountsBar } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the bar while amounts are hidden   // task #388 part A (developer file 36)
 
 /** Equity portfolio: give it the names of the shares you own (typed, pasted or from a broker file) and it describes the list: how strong each share is, where the list sits by
  *  sector and size, what moves together, where the risk comes from and how the list has moved against the NIFTY 50. Names are enough; task #217 adds each share's buy history
@@ -90,6 +90,7 @@ const UPLOAD_NOTE = <>
             <p>A CAS (Consolidated Account Statement) from NSDL or CDSL lists the shares in every demat account you have, at every broker, with the number of shares. NSDL or CDSL emails it to you every month in which your holdings changed (look for "Consolidated Account Statement"), and both let you ask for one on their websites. Its password is usually your PAN in capitals.</p>
             <p>Upload the PDF here. It is read on your device; only the ISINs are sent, to be looked up, and the quantities are added up across your accounts. Nothing is sent to a broker.</p></details>
 </>;
+import { afterDot, capFirst } from "../lib/dots";
 
 /** Task #385: the steps are built in the page (stepsOf), so the section bar and the steps cannot drift apart. Kept for reference: the live bar's names. */
 export const SECS_274: Record<TabKey, { label: string; secs: Sec[] }> = {
@@ -286,7 +287,7 @@ export function HoldingsPage() {
     const plainHead = amounts ? addedMessage("file", plainTake, updated, amounts.price).replace(/\.$/, "") : take.length ? `Added ${take.length} ${take.length === 1 ? "share" : "shares"}` : "Nothing new to add";
     const head = amounts?.book ? [tradesMessage({ ...tr, dated: !!amounts.book.day, kind: amounts.book.kind }).replace(/\.$/, ""), plainTake.length || updated ? plainHead : ""].filter(Boolean).join("; ") : plainHead;
     toast([head, check.length ? `${check.length} to check (listed below)` : "", skipLeft.length ? `${skipLeft.length} not added (reasons below)` : "",
-      miss.length ? `${miss.length} not recognised (listed below)` : "", fresh.length > room ? `your plan holds up to ${cap}` : ""].filter(Boolean).join(" · ") + ".");
+      miss.length ? `${miss.length} not recognised (listed below)` : "", fresh.length > room ? `your plan holds up to ${cap}` : ""].filter(Boolean).map(afterDot).join(" · ") + ".");
   };
   /** The Add shares window's rows: a row with a quantity is a buy, one without follows the share by name (rowsToChanges); the plan's limit holds. */
   const saveRows = (rows: AddRow[]) => {
@@ -384,7 +385,7 @@ export function HoldingsPage() {
   const kf = portfolioKeyFigs(shares, model === "prism"), kfTrend = kf.find((c) => c.q === "Are their prices rising?");
   const lines385 = {
     wc: !wcQ.q.data ? "Reading what your companies filed…" : `${countOf(wcQ.rows.length, "update")} from ${wcFiled} of your ${countOf(symbols.length, "company")} in the last ${wcQ.q.data.days ?? 90} days`,
-    trend: kfTrend ? `${kfTrend.big} ${kfTrend.ans}${kfTrend.sub ? ` · ${kfTrend.sub}` : ""}` : "Where each share's short-term trend sits against its long-term one",
+    trend: kfTrend ? `${kfTrend.big} ${kfTrend.ans}${kfTrend.sub ? ` · ${capFirst(kfTrend.sub)}` : ""}` : "Where each share's short-term trend sits against its long-term one",
     peers: peerSentence(shares).split(/(?<=\.)\s/)[0],
     leaders: "Your laggards against the #1 share of their peer group",
     themes: thShares ? `${thShares.placed} of ${countOf(thShares.total, "share")} ${thShares.placed === 1 ? "is" : "are"} placed in a theme; ${countOf(thShares.themes.length, "main theme")} between them.` : "Reading Discover's themes…",
@@ -436,14 +437,16 @@ export function HoldingsPage() {
     ...(view === "diversification" && page ? [`Moving together: ${togetherWindow(page.weeks)}${page.to ? ` to ${dayOf(page.to)}` : ""}`] : []),
     ...(view === "risk" && rk.data?.to ? [`Risk figures: weekly closes to ${dayOf(rk.data.to)}`] : [])].filter(Boolean);
 
+  const switcher = <StickySwitch list={pfList} cur={cur} onPick={(id) => { setCur(id); setOpenLots(new Set()); }} figs={pfFigs} defs={eqViews(lines.length)} view={view} onView={(v) => setView(v)} tabsId="eq-tabs" fresh={[]} />;
   return (
-    <HideSlim.Provider value={true}><HideButtons.Provider value={false}><KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo pfx sp eq">
+    <HideSlim.Provider value={true}><HideButtons.Provider value={false}><KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo pfx sp eq" data-p1-hide="">
       <Gate tier={PLAN_FOR_PORTFOLIO} title="Score your portfolio" points={[`FinLit Prism for every share you own (${planName(PLAN_FOR_PRISM)})`, "How spread out the list is, and what moves together", "Share of risk and the NIFTY 50 comparison", "Import Excel, CSV or PDF statements"]}>
         <div className="pfx-flow">
+        <HiddenAmountsBar />
         <section className="card eqx-top" aria-label="Equity portfolio">
           {/* task #388 reopened (developer file 38, E3): the date of the shares' own prices only; while they load, "Loading prices…" (the index's last
               close stood in for about 5 seconds and showed an older day). An empty list has no prices, so no date. */}
-          <EqTitle plan={memberPlanName(planKeyOf(), plan)} asOf={priceDay} loading={!!model && !DEMO && symbols.length > 0 && ov.isPending} add={<>
+          <EqTitle plan={has(PLAN_FOR_PORTFOLIO) ? null : planName(PLAN_FOR_PORTFOLIO)} asOf={priceDay} loading={!!model && !DEMO && symbols.length > 0 && ov.isPending} add={<>
           <form className="pfx-add" onSubmit={(e) => { e.preventDefault(); const t = one.trim(); if (!t) { setAddWin({ tab: "search", pre: null }); return; }
             const hit = suggest(index, t, isinOf)[0]; if (hit) { setOne(""); setAddWin({ tab: "search", pre: hit }); } else { void add([entryOf(t)]); setOne(""); } }}>
             <label className="pfx-input"><Icon name="search" />
@@ -483,7 +486,7 @@ export function HoldingsPage() {
               setImpNotes([]); setEtfNote(info.etf); setEtfPf(info.etfPf ?? null);
               toast(addedMessage("PDF", fresh, updated, info.price, { ...o, rateCol: info.rateCol, rateOn: info.rateOn }) + (info.etf ? ` ${info.etf}` : "")); }} />}
           {impNotes.length > 0 && <p className="pfx-note eq-imp-notes" role="note">{impNotes.join(" ")}</p>}
-          {etfNote && <p className="pfx-note eq-imp-etf" role="status">{etfNote} <Link to={etfPf ? `/etf-portfolio?pf=${encodeURIComponent(etfPf)}` : "/etf-portfolio"}>Open ETF portfolio ↗</Link></p>}
+          {etfNote && <p className="pfx-note eq-imp-etf" role="status">{etfNote} <Link to={etfPf ? `/etf-portfolio?pf=${encodeURIComponent(etfPf)}` : "/etf-portfolio"}>Open ETF portfolio<ExtMark /></Link></p>}
           {readBy && <p className="pfx-note eq-isin-src" role="status">{readBy}</p>}
           {checks.length > 0 && <div className="pf-miss eq-isin" role="status"><b>Please check {checks.length === 1 ? "this line" : `these ${checks.length} lines`} (not added yet):</b>{checks.length > 1 && <button type="button" className="pfx-btn eq-addall" onClick={() => { const room = Math.max(0, cap - allSymbols.length), take = checks.filter((c) => !inTarget.has(c.symbol)).slice(0, room); portfolio.addMany(take.map((c) => ({ ...newHolding(c, c.isin || isinOf?.get(c.symbol)), ...pfField(goTo) }))); setChecks([]); toast(`Added ${take.length} ${take.length === 1 ? "share" : "shares"}.`); }}>Add all {checks.length}</button>}
             <ul>{checks.slice(0, 20).map((c) => <li key={c.symbol + (c.isin || c.input)}><span>{c.input}{c.isin && c.input !== c.isin ? ` (${c.isin})` : ""} → <b title={coTitle(c)}>{titleOf(c)}</b> {subLine(c, c.name)}. <small>{c.note}.</small></span>
@@ -499,6 +502,10 @@ export function HoldingsPage() {
               onRename={renamePf} onRemove={(id) => { const name = pfName(id); portfolio.removePortfolio(id); setCur("all"); toast(`${name} removed.`); }} />
           </div>}
         </section>
+        {/* task #551: the AI summary card at the top, above the shares table, over every platform's shares (Overall / Mutual funds / Stocks tabs);
+            read again about 2.5 seconds after the list changes (it reaches the server about a second after a change) */}
+        {has(PLAN_FOR_PORTFOLIO) && <AiSummaryCard start="eq" sig={st.holdings.map((h) => `${h.id}:${h.qty}:${h.price}:${h.side ?? ""}`).join("|")}
+          addAction={<button type="button" className="btn" onClick={() => setAddWin({ tab: "upload", pre: null })}>Import a broker file or CAS</button>} />}
         {adding && <AddPortfolioDialog taken={pfList.map((x) => x.name)} onClose={() => setAdding(false)}
           onSave={({ name, broker, start }) => { if (!st.portfolios?.length) portfolio.replace({ ...portfolio.get(), portfolios: pfList.map((x) => ({ ...x })) });
             const id = portfolio.addPortfolio({ name, broker }); setAdding(false); setCur(id); setGoTo(id); toast(`${name} added.`);
@@ -515,8 +522,9 @@ export function HoldingsPage() {
           {data && data.unknown.length > 0 && <p className="pfx-warn" role="status">Not in FinLit's company list, so left out of the figures: {data.unknown.join(", ")}.</p>}
           {DEMO && <p className="pfx-note" role="status">The diversification figures are not available in the demo preview.</p>}
           {state === "error" && <p className="pfx-warn" role="alert">{pg.error?.body?.detail || "The figures for this list could not be loaded. Try again in a moment."}</p>}
+          {/* task #542 (item 30): the portfolio switcher and views; the shares table's stuck row starts with the same, as the page's one sticky bar */}
           <SectionsBar tab={view} all={secsLive} steps onAll={showAllSecs} step={step} onStep={(id) => goStep(id, false)} onTab={(t, then) => { setView(t); if (then) setTimeout(() => goStep(then), 120); }}
-            lead={<StickySwitch list={pfList} cur={cur} onPick={(id) => { setCur(id); setOpenLots(new Set()); }} figs={pfFigs} defs={eqViews(lines.length)} view={view} onView={(v) => setView(v)} tabsId="eq-tabs" fresh={[]} />} />
+            lead={switcher} />
           <StepCtx.Provider value={{ step, firstStep: steps[0]?.id ?? "" }}>
           <div id="eq-panel" role="region" aria-label={`${view === "portfolio" ? "Portfolio" : view === "diversification" ? "Diversification" : "Risk"} view`}>
           <DataAsOf parts={asOfParts} />
@@ -526,7 +534,7 @@ export function HoldingsPage() {
             <OrderWinNotice row={wcQ.notice} page="equity-portfolio" />
             <SharesTable chip={(sym) => <FilingChip row={wcQ.chip(sym)} />} themePill={(sym) => <ThemePill t={mainTheme.get(sym) ?? null} name={meta[sym]?.name ?? by.get(sym)?.name ?? sym} />}
               theme={themeF ? { label: thShares?.themes.find((t) => t.name === themeF)?.short ?? themeF, has: (sym) => mainTheme.get(sym)?.name === themeF, onClear: () => setThemeF(null) } : null}
-              lots={lots} editSell={{ onEdit: (sym) => setEsWin({ what: "edit", symbol: sym }), onSell: (sym) => setEsWin({ what: "sell", symbol: sym }) }} qtyOf={(sym) => qtyBySymbol.get(sym) ?? null} onQty={onQty} lines={lines} meta={meta} page={page} mode={mode} colors={colors} model={model} tab={tab} period={period} limit={cap} state={ov.isError ? "error" : ov.isPending && !DEMO ? "loading" : "ready"}
+              stuckLead={switcher} lots={lots} editSell={{ onEdit: (sym) => setEsWin({ what: "edit", symbol: sym }), onSell: (sym) => setEsWin({ what: "sell", symbol: sym }) }} qtyOf={(sym) => qtyBySymbol.get(sym) ?? null} onQty={onQty} lines={lines} meta={meta} page={page} mode={mode} colors={colors} model={model} tab={tab} period={period} limit={cap} state={ov.isError ? "error" : ov.isPending && !DEMO ? "loading" : "ready"}
               errorText={DEMO ? "Scores are not available in the demo preview." : ov.error?.body?.detail} onTab={(t) => go(t)} onPeriod={(pd) => go("financials", pd)}
               peerOf={(sym) => shareOf.get(sym)} day={day} cards={tab === "overview" ? <div className="eq-cards"><Insights items={sharesCards(shares, day).map((c) => { const m = new Map(shares.map((x) => [x.symbol, coName(x)])); return { ...c, title: namesInText(c.title, m), text: namesInText(c.text, m) }; })} scope="eq.shares" /></div> : null}
               actions={(sym) => <button className="pfx-x" aria-label={`Remove ${sym}`} title={`Remove ${sym}${cur === "all" ? "" : ` from ${pfName(cur)}`}`} onClick={() => { st.holdings.filter((h) => h.symbol === sym && (cur === "all" || pfOf(h) === cur)).forEach((h) => portfolio.remove(h.id)); toast(`${sym} removed.`); }}>×</button>} />

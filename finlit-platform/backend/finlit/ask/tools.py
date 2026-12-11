@@ -6,15 +6,21 @@ from __future__ import annotations
 
 import asyncio
 import json
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ..mcp.gateway import Gateway, ToolError
 from ..mcp.schema import SYMBOL_SCHEMA, ArgError, clean_symbol, validate
 from ..mcp.server import envelope
 from ..mcp.tools import TOOLS as MCP_TOOLS, Out, Tool
 from . import pages as P
+from . import filings as F    # task #560: a company's filing history, by period
 from . import prism_meaning   # task #382: what each FinLit Prism figure means
 from . import sectors as S   # task #349 PR 5: Sector Pulse and Sector Rotation
+from . import holdings as H   # task #561: an index screened by shareholding change
+from . import risk as R   # task #563: index and USD/INR series, portfolio risk
+from . import passages as DP     # task #615: every kept company document searched by keywords and meaning (search_documents)
+from . import site_pages as SP   # task #614: every other FinLit page, read as the member (read_finlit_page)
+from . import world as W         # Global Desk Part 20 (task #649): the desk's tools, offered only while the desk is open to the member
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
 RESULT_CAP = 12_000
@@ -147,9 +153,10 @@ SECTIONS = {   # name -> (route, what it is)
 
 async def get_company_section(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
-    route = SECTIONS[a["section"]][0].format(s=sym)
-    path, _, q = route.partition("?")
-    params = dict(x.split("=", 1) for x in q.split("&")) if q else None
+    # Task #628: the query is split before the symbol goes in ("symbol=M&M" split on "&" failed for M&M); the symbol is a parameter value, encoded
+    path, _, q = SECTIONS[a["section"]][0].partition("?")
+    path = path.format(s=sym)
+    params = {k: v.format(s=sym) for k, v in (x.split("=", 1) for x in q.split("&"))} if q else None
     data = await gw.json(path, params, subject=f"The {a['section'].replace('_', ' ')} section for {sym}")
     if a["section"] == "prism_history" and isinstance(data, dict) and isinstance(data.get("points"), list):
         data = {**data, "points": data["points"][-60:]}                 # the latest 60 readings are plenty for a chat answer
@@ -174,10 +181,13 @@ MINE = [
     Tool("get_my_funds", "My mutual funds", "This member's own mutual fund portfolio on FinLit: the funds, units, value, and how the funds are spread and overlap, as their plan shows it.", {}, get_my_funds),
     Tool("get_my_watchlists", "My watchlists", "The names of this member's watchlists on FinLit and the companies in each.", {}, get_my_watchlists),
 ]
-TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *MCP_TOOLS, *MINE]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349)
+TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS, SP.tool()]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
+TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
+TOOLS.insert(TOOLS.index(F.TOOL), DP.tool())          # task #615: search every kept document, before the filing history and the whole-document read
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
+BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
-DOING = {"search_stocks": "Finding the company", "get_stock_quote": "Reading the latest price", "get_batch_quotes": "Reading the latest prices",
+DOING = {"search_documents": "Searching the company documents", "search_stocks": "Finding the company", "get_stock_quote": "Reading the latest price", "get_batch_quotes": "Reading the latest prices",
          "get_company_profile": "Reading the company profile", "get_financials": "Reading the financial statements", "get_ratios": "Reading the ratios",
          "get_shareholding": "Reading the shareholding", "get_price_history": "Reading the price history", "get_finlit_score": "Reading FinLit Prism",
          "get_quarter_results": "Reading the results", "get_results_calendar": "Reading the results calendar", "screen_stocks": "Running the screener",
@@ -185,7 +195,8 @@ DOING = {"search_stocks": "Finding the company", "get_stock_quote": "Reading the
          "search_funds": "Finding the fund", "get_fund_details": "Reading the fund details", "list_etfs": "Reading the ETF list", "get_etf": "Reading the ETF",
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
-         "get_company_section": "Reading the company page", **P.DOING, **S.DOING}
+         "get_company_section": "Reading the company page", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
+         "search_company_filings": "Reading the filing history", **W.DOING}   # task #560; Part 20: the Global Desk's tools
 
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;
@@ -194,13 +205,15 @@ WEB_SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 2
               "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}}
 
 
-def definitions() -> List[Dict[str, Any]]:
+def definitions(world: Optional[bool] = None) -> List[Dict[str, Any]]:
     """The tool list sent to Claude: byte for byte the same for every question, member and plan, so the cached prompt prefix (tools come before
     the instructions) is one entry for all. FinLit's tools first, the web last. Task #349: the web search used to carry the question type's
     `allowed_domains` (task #253), which made one cache entry per type and re-sent the whole prefix uncached; the type's sites now go in the note
-    with the question (routing.note), after the cached part."""
+    with the question (routing.note), after the cached part.
+    Global Desk Part 20 (task #649, D121): while the desk is open to the member (`world`, else the ask route's W.OPEN for this answer) the desk's
+    seven tools come after FinLit's own and before the web; while it is closed they are not offered at all. Two fixed lists, two cache entries."""
     out: List[Dict[str, Any]] = []
-    for t in TOOLS:
+    for t in TOOLS + (W.TOOLS if (W.OPEN.get() if world is None else world) else []):
         schema = t.listing()["inputSchema"]
         out.append({"name": t.name, "description": DESCRIBE.get(t.name, t.description), "input_schema": schema})
     out.append(dict(WEB_SEARCH))
@@ -208,6 +221,8 @@ def definitions() -> List[Dict[str, Any]]:
 
 
 def label(name: str, args: Dict[str, Any]) -> str:
+    if name == "read_finlit_page":                       # task #614: which page
+        return SP.label(args if isinstance(args, dict) else {})
     what = DOING.get(name, "Reading FinLit data")
     if name == "read_company_document" and isinstance(args, dict) and args.get("document") in P.DOC_KINDS:   # task #254: which document
         what = f"Reading the {P.DOC_KINDS[args['document']].lower()}"

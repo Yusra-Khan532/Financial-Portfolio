@@ -23,6 +23,8 @@ import {
 } from "../lib/ipoHistory";
 import "../styles/ipo-all.css";
 import "../styles/ipo-all-compact.css";
+import { afterDot, capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 const PAGE = 50;
 const SORTS: SortKey[] = ["date", "name", "issuePrice", "issueSizeCr", "subscription", "gmpPct", "listingPct", "listingClosePct", "lastClose", "sinceIpoPct"];
@@ -61,11 +63,11 @@ function SubCell({ r }: { r: IpoRow }) {
 
 
 // ------------------------------------------------------------------------------------------------ the toolbar's dropdowns (task #308)
-const Chev = () => <svg className="dbx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
-const Cross = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>;
-const Tick = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>;
-const Lens = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
-const Tune = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>;
+const Chev = () => <Icon name="chevronDown" size={16} className="dbx-chev" />;
+const Cross = () => <Icon name="close" size={16} />;
+const Tick = () => <Icon name="check" size={16} />;
+const Lens = () => <Icon name="search" size={16} />;
+const Tune = () => <Icon name="sliders" size={16} />;
 
 type Opt = { v: string; t: string; c: number };
 /** A dropdown button (its label, the value chosen, a count badge) and, while open, its panel. Escape or a click outside closes it and the focus goes
@@ -205,15 +207,15 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
         <dl className="p4-kpis" aria-label="What the filters show">
           <div><dt>Issues</dt><dd>{nf(sum.count, 0)}</dd></div>
           <div><dt>Raised</dt><dd>{crore(sum.raisedCr)}</dd></div>
-          <div><dt>Listed above issue price</dt><dd><span className="up">{nf(sum.above, 0)}</span> <small>of {nf(sum.listed, 0)}{share != null ? ` · ${share}%` : ""}</small></dd></div>
+          <div><dt>Listed above issue price</dt><dd><span className="up">{nf(sum.above, 0)}</span> <small>of {nf(sum.listed, 0)}{share != null ? ` · ${capFirst(share)}%` : ""}</small></dd></div>
           <div><dt>Listed below</dt><dd><span className={sum.below ? "down" : ""}>{nf(sum.below, 0)}</span></dd></div>
           <div><dt>Median at listing</dt><dd className={tone(sum.medianGain)}>{pct(sum.medianGain)}</dd></div>
           <div><dt>Median since IPO <small>({nf(sum.sinceCount, 0)})</small></dt><dd className={tone(sum.medianSince)}>{pct(sum.medianSince)}</dd></div>
           <div><dt>Median subscription</dt><dd>{times(sum.medianSub)}</dd></div>
         </dl>
       </>}
-      <div className="p4-tools" role="search" aria-label="Filter the IPOs">
-        <label className="dbx-q"><Lens /><input type="search" placeholder="Company or symbol" value={f.q} onChange={(e) => set({ q: e.target.value })} autoComplete="off" aria-label="Search IPOs" /></label>
+      <div className="p4-tools" role="search" aria-label="Filter the IPO list">
+        <label className="dbx-q"><Lens /><input type="search" placeholder="Company or symbol" value={f.q} onChange={(e) => set({ q: e.target.value })} autoComplete="off" aria-label="Search the IPO list" /></label>
         <div className="dbx-dds">
           {list("status")}{list("board")}{list("year")}{list("gain", true)}
           <Dropdown id="ia-more" label="More filters" icon={<Tune />} badge={moreOn ? String(moreOn) : undefined} open={moreOpen} setOpen={setMoreOpen}>
@@ -236,22 +238,22 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
         <button type="button" className="dbx-lk" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear all</button></div>}
 
       {isError && <p className="formerr">The IPO list could not be loaded. Please try again shortly.</p>}
-      {isLoading && <div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading IPOs" />}
+      {isLoading && <div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading the IPO list" />}
       {data && <>
-        <div className="dbx-rbar"><span className="dbx-cnt" aria-live="polite"><b>{nf(shown.length, 0)}</b> {shown.length === 1 ? "issue" : "issues"} · sorted by {SORT_NAME[sort]}, {order}</span>
+        <div className="dbx-rbar"><span className="dbx-cnt" aria-live="polite"><b>{nf(shown.length, 0)}</b> {shown.length === 1 ? "issue" : "issues"} · Sorted by {SORT_NAME[sort]}, {order}</span>
           <span className="p4-hint">Select a company for its full report</span></div>
-        {!shown.length ? <p className="card ia-none">No IPOs match these filters. <button type="button" className="ia-link" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear filters</button></p> : <>
+        {!shown.length ? <p className="card ia-none">No IPO matches these filters. <button type="button" className="ia-link" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear filters</button></p> : <>
           <div className="card ia-tw p4-iatw">
             <table className="ia-t p4-iat">
-              <caption className="sr-only">IPOs matching the filters, {sort === "date" ? "newest first" : "sorted"}; select a company for its report</caption>
+              <caption className="sr-only">Every IPO matching the filters, {sort === "date" ? "newest first" : "sorted"}; select a company for its report</caption>
               <thead><tr>
-                <th scope="col" aria-sort={sort === "name" ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort("name")}>Company{sort === "name" ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>
+                <th scope="col" className="fp-l" aria-sort={sort === "name" ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort("name")}>Company{sort === "name" ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>
                 {COLS.map(([k, l, c]) => <th key={k} scope="col" className={c} aria-sort={sort === k ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort(k)}>{l}{sort === k ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>)}
                 {dealsCol && <th scope="col" className="r">Deals since listing (₹ Cr, net)</th>}
               </tr></thead>
               <tbody>{shown.slice(0, n).map((r) => (
                 <tr key={r.id} onClick={(e) => { if (r.id > 0 && !(e.target as HTMLElement).closest("a")) nav(`/ipo/${r.id}`, { state: from }); }}>
-                  <th scope="row">{r.id > 0 ? <Link to={`/ipo/${r.id}`} state={from}>{r.name}</Link> : r.name}<small>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol, r.sector].filter(Boolean).join(" · ")}</small></th>
+                  <th scope="row" className="fp-l">{r.id > 0 ? <Link to={`/ipo/${r.id}`} state={from}>{r.name}</Link> : r.name}<small>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol, r.sector].filter(Boolean).map(afterDot).join(" · ")}</small></th>
                   <td><When r={r} /></td>
                   <td className="r">{priceOf(r)}</td>
                   <td className="r">{crore(r.issueSizeCr)}</td>
@@ -264,9 +266,9 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
                 </tr>))}</tbody>
             </table>
           </div>
-          <ul className="ia-cards" aria-label="IPOs matching the filters">{shown.slice(0, n).map((r) => (
+          <ul className="ia-cards" aria-label="Every IPO matching the filters">{shown.slice(0, n).map((r) => (
             <li key={r.id}><IpoCardLink id={r.id} from={from}>
-              <div className="ia-ch"><b>{r.name}</b><span>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol].filter(Boolean).join(" · ")}</span></div>
+              <div className="ia-ch"><b>{r.name}</b><span>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol].filter(Boolean).map(afterDot).join(" · ")}</span></div>
               <dl>
                 <div><dt>{r.status === "listed" ? "Listed" : STATUS_LABEL[r.status]}</dt><dd>{r.status === "listed" ? dateIn(r.listingDate) : dateIn(r.openDate)}</dd></div>
                 <div><dt>Issue price</dt><dd>{priceOf(r)}</dd></div>
@@ -281,7 +283,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
         <GmpLine onOpen={onGmp} />
         <p className="muted ia-foot">
           At listing = the listing price (the listing-day open the exchange set) against the issue price. Day-1 close and latest close are the exchange's own closing prices (from NSE's and BSE's daily price files); a share that has not traded lately shows its last close and that day's date. Since IPO = the latest close against the issue price. Where the share has split or issued bonus shares since listing (from NSE's corporate actions; for BSE-only issues, Yahoo Finance's price history), the issue price is adjusted by the same factor, so the figures compare like with like. Where no such record reaches back to the listing, or the share no longer trades, since IPO is left blank rather than risk a wrong figure.
-          {" "}Issue details, overall subscription and GMP: <a href={data.sources.issue.url ?? undefined} target="_blank" rel="noopener noreferrer">{data.sources.issue.name}</a>. Subscription by category (QIB, NII, retail): NSE, for mainboard issues. GMP is an informal, unofficial grey-market price, not an exchange figure.
+          {" "}Issue details, overall subscription and GMP: <a href={data.sources.issue.url ?? undefined} target="_blank" rel="noopener noreferrer">{data.sources.issue.name}</a>. Subscription by category (QIB, NII, retail): NSE, for mainboard issues; InvestorGain where NSE's book could not be read. GMP is an informal, unofficial grey-market price, not an exchange figure.
           {" "}Describes the past; not a forecast or advice.
         </p>
       </>}

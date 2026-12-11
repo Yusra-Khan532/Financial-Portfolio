@@ -1,38 +1,18 @@
 // "Community discussions" on a company report (task #43, redesigned in task #101): the company's discussions from the forum, read, answered and started without
 // leaving the report. Everything posted here belongs to this company and shows under the same company in Discussion forums.
 // Task #101: the section is a panel with a header (what it is, how many discussions and comments, the button to start one), the list beside a "Trending" column,
-// and a one-line strip under the company header (CommunityStrip) so the discussion is seen without scrolling to the end of the report.
+// and a one-line strip under the company header (CommunityStrip), removed in task #532 (developer file 44c, P2): "17 Discussions" on the section bar, with its count, leads here.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../lib/api";
 import { BOARD_NAME, useForumMe, useStats, ago, type Page, type Post } from "../lib/forum";
 import { Disclaimer, JoinHead, ThreadList, ThreadView } from "../components/forum/ForumParts";
-import { Icon } from "../lib/icons";
 import { SectionHead } from "./Sections";
+import { capFirst } from "../lib/dots";
 
 const plural = (n: number, one: string, many = one + "s") => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 const shortName = (name: string) => name.replace(/\s+(Ltd|Limited)\.?$/i, "");
-
-/** One line under the company header: how many discussions and comments there are about this company, and the way in. A visitor is invited to sign in. */
-export function CommunityStrip({ symbol, name, jump }: { symbol: string; name: string; jump: (id: string) => void }) {
-  const { data: me } = useForumMe();
-  const stats = useStats(symbol).data;
-  if (!me) return null;
-  const short = shortName(name), threads = stats?.threads ?? 0, replies = stats?.replies ?? 0;
-  return (
-    <div className="wrap">
-      <a className="fo-strip" href="#community" onClick={(e) => { e.preventDefault(); jump("community"); }} aria-label={`Community discussions about ${short}: open`}>
-        <span className="fo-strip-ic" aria-hidden="true"><Icon name="users" /></span>
-        <span className="fo-strip-t"><b>Community</b>
-          {me.signedIn
-            ? (threads ? <span>{plural(threads, "discussion")} · {plural(replies, "comment")} about {short}</span> : <span>No discussions about {short} yet. Start the first one.</span>)
-            : <span>What members are saying about {short}. Sign in (free) to read and join.</span>}</span>
-        <span className="fo-strip-go">{me.signedIn ? (threads ? "Read the discussion" : "Start a discussion") : "Join the conversation"} <i aria-hidden="true">→</i></span>
-      </a>
-    </div>
-  );
-}
 
 /** The three discussions members valued most (upvotes, then comments): a quick way into the best ones. */
 function Trending({ symbol, onOpen }: { symbol: string; onOpen: (id: number) => void }) {
@@ -99,7 +79,7 @@ export function CommunitySection({ symbol, name }: { symbol: string; name: strin
             {open == null && <div className="fo-side">
               {n != null && n > 1 && <Trending symbol={symbol} onOpen={show} />}
               <div className="fo-notes">
-                {me?.board && <p className="fo-board fo-board-sm" role="note"><b>{BOARD_NAME[me.board]} board</b>{count ? ` · ${count}` : ""} · seen by {BOARD_NAME[me.board]} members only</p>}
+                {me?.board && <p className="fo-board fo-board-sm" role="note"><b>{BOARD_NAME[me.board]} board</b>{count ? ` · ${capFirst(count)}` : ""} · Seen by {BOARD_NAME[me.board]} members only</p>}
                 <Disclaimer compact />
               </div>
             </div>}

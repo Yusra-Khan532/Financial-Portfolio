@@ -3,7 +3,8 @@
 .ack-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
 .ack-run { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
 .ack-v { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); color: var(--text); }
-.ack-v.ok { border-color: var(--gain); }
+.ack-v.ok { border-color: var(--gain); } .ack-v ul { margin: 6px 0 0; padding-left: 18px; }
+.ack-e { display: inline-flex; align-items: center; gap: 8px; }
 .ack-t td.up { color: var(--gain); font-weight: 600; } .ack-t td.dn { color: var(--loss); font-weight: 600; }
 .ack-q { border: 0; background: none; padding: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; }
 .ack-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -11,3 +12,21 @@
 .ack-pair ul { margin: 4px 0; padding-left: 18px; color: var(--loss); font-size: var(--fs-13); }
 .ack-h { margin-top: 12px; } .ack-h ul { margin: 6px 0 0; padding-left: 18px; font-size: var(--fs-13); color: var(--muted); }
 @media (max-width: 720px) { .ack-pair { grid-template-columns: minmax(0, 1fr); } }
+/* Task #538: the question bank's scores, Claude against ChatGPT */
+.ack-bank { margin: 14px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.ack-bank h3 { margin: 0 0 4px; font-size: var(--ui-fs-h3); color: var(--text); }
+.ack-bank-o { margin: 8px 0; padding-left: 18px; color: var(--text); font-size: var(--fs-14); }
+.ack-bank pre { white-space: pre-wrap; font: var(--fs-13) var(--sans); color: var(--text); margin: 6px 0; }
+/* Task #566: the Iris head-to-head, prompt by prompt (the prompt wraps so the verdict columns stay in view; the answer reads left to right) */
+.ack-iris .ack-t td, .ack-iris .ack-t th { white-space: normal; text-align: left; vertical-align: top; }
+.ack-iris .ack-t td:first-child { min-width: 200px; width: 70%; }
+.ack-iris .ack-q { white-space: normal; text-align: left; }
+.ack-iris .ack-x td { text-align: left; }
+.ack-iris .ack-x pre { text-align: left; word-break: break-word; max-height: 320px; overflow: auto; }
+.ack-iris .ack-x ul { margin: 4px 0; padding-left: 18px; color: var(--loss); font-size: var(--fs-13); }
+.ack-iris .ack-x p { margin: 0 0 6px; padding: 0; text-indent: 0; max-width: none; text-align: left; }
+@media (max-width: 560px) {
+  .ack-iris .ack-t th:nth-child(2), .ack-iris .ack-t td:nth-child(2) { display: none; }
+  .ack-iris .ack-t td:first-child { min-width: 0; }
+  .ack-iris .ack-t td, .ack-iris .ack-t th { padding-left: 6px; padding-right: 6px; }
+}

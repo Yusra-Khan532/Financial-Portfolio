@@ -19,7 +19,10 @@ import "../styles/etf351.css";
 import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/task360.css";   // task #360: the toolbar stays in place; hidden filters leave a slim Show filters column
 import "../styles/task363.css";   // task #363: the folded Show filters fits its words
+import "../styles/task465.css";   // task #465: the Filters header fits the panel, nothing cut off
+import "../styles/task461.css";   // task #461: each Ranges label inside its box, above the from / to inputs
 import "../styles/etfvs.css";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 const COLS_KEY = "etf-cols";   // versioned by lib/persist: a different version or unknown column ids fall back to the default
 const COL_IDS: ReadonlySet<string> = new Set(Object.keys(COL_BY));
@@ -28,9 +31,13 @@ const readCols = (): ColKey[] => loadUi<ColKey[]>(COLS_KEY, 4, isIdList<ColKey>(
 const saveCols = (c: ColKey[]) => { saveUi(COLS_KEY, 4, c); };
 const TOP_CATS = 12;   // categories shown before "Show all" (the most used first, as the API sends them)
 
+/** Task #542 (R4): a figure column's heading and its i in one row (.etf-hw): a narrow heading ("5 years", "Expense ratio") wraps its words inside the
+ *  button, and the i stays on the last word's line, 6 px after it, never alone on a line below. */
+const headCell = (label: ReactNode, i: ReactNode) => (i ? <span className="etf-hw">{label}{i}</span> : label);
+
 function Cell({ c, i }: { c: Col; i: EtfItem }) {
   const v = c.get(i);
-  const k = ` etf-c-${c.key}`;
+  const k = ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "");   // task #542 (item 10): the name and Category columns are left
   if (v == null) { const why = whyBlank(i, c); return <td className={(c.num ? "num" : "") + k}><Blank why={why} short={shortWhy(why)} /></td>; }
   if (c.key === "change" || c.key.startsWith("ret") || c.key === "premium") return <td className={"num" + k}><Tone v={v as number}>{c.text(i)}</Tone></td>;
   return <td className={(c.num ? "num" : "etf-txt") + k}>{c.text(i)}</td>;
@@ -121,9 +128,10 @@ export function EtfListPage() {
       <div className="etf-side-h">
         <span className="etf-side-t" id="etf-filters-h">Filters</span>{nOn > 0 && <span className="etf-fs-n">{nOn} on</span>}
         {small ? <button type="button" className="btn sm etf-reset" onClick={() => setDrawer(false)} aria-label="Close the filters">Close</button>
-          : <>{/* task #359: Hide filters sits in the Filters box; Reset all is a link beside the title */}
-            {nOn > 0 && <button type="button" className="fgx-link etf-resetl" onClick={resetFilters}>Reset all</button>}
-            <button type="button" className="btn sm etf-hidef" aria-expanded="true" aria-controls="etf-filters" onClick={() => setFOpen(false)}><Icon name="panel" />Hide filters</button></>}
+          : <>{/* task #359: Hide filters sits in the Filters box. Task #465: it stays on the title row and Reset all takes its own row under
+                 the title (all four did not fit the 280px panel: Reset all broke over two lines and Hide filters was cut off) */}
+            <button type="button" className="btn sm etf-hidef" aria-expanded="true" aria-controls="etf-filters" onClick={() => setFOpen(false)}><Icon name="panel" />Hide filters</button>
+            {nOn > 0 && <button type="button" className="fgx-link etf-resetl" onClick={resetFilters}>Reset all</button>}</>}
       </div>
       <FSec id="type" title="Type" help={HELP.type} on={state.asset.length} {...sec("type")}>
         <ul className="fgx-list etf-opts" aria-label="Type">{(data?.groups ?? []).filter((g) => g.count || state.asset.includes(g.key)).map((g) => (
@@ -181,7 +189,7 @@ export function EtfListPage() {
 
             <div className="etf-countrow">
               <p className="etf-count" role="status" aria-live="polite">
-                {isLoading ? "Loading ETFs…" : data ? <>Showing <b>{from}–{to}</b> of <b>{data.total}</b> ETFs{data.total < data.universe ? <> (filtered from {data.universe})</> : null}{data.asOf ? <> · prices are NSE closes of {day(data.asOf)}</> : null}{isFetching ? " · updating…" : ""}</> : ""}
+                {isLoading ? "Loading ETFs…" : data ? <>Showing <b>{from}–{to}</b> of <b>{data.total}</b> ETFs{data.total < data.universe ? <> (filtered from {data.universe})</> : null}{data.asOf ? <> · Prices are NSE closes of {day(data.asOf)}</> : null}{isFetching ? " · Updating…" : ""}</> : ""}
               </p>
               {filtered && <button type="button" className="fgx-link" onClick={() => { setTyped(""); setSp(toParams({ ...DEFAULT_STATE, sort: state.sort, order: state.order }), { replace: true }); }}>Clear search and filters</button>}
             </div>
@@ -197,21 +205,21 @@ export function EtfListPage() {
                     <table className="etf-table">
                       <caption className="sr-only">Exchange-traded funds on the NSE. Returns are price returns.</caption>
                       <thead><tr>
-                        <th scope="col" className="etf-first" aria-sort={state.sort === "name" ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
+                        <th scope="col" className="etf-first fp-l" aria-sort={state.sort === "name" ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
                           <button className="etf-sort" onClick={() => update(nextSort(state, "name"))}>ETF{state.sort === "name" ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button></th>
                         {shown.map((c) => (
-                          <th key={c.key} scope="col" className={(c.num ? "num" : "") + ` etf-c-${c.key}`} aria-sort={c.sort && state.sort === c.sort ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
-                            {c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>}
-                            {c.term && <GlossInfo name={c.term} fallback={c.help} />}
+                          <th key={c.key} scope="col" className={(c.num ? "num" : "") + ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "")} aria-sort={c.sort && state.sort === c.sort ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
+                            {headCell(c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>,
+                              c.term && <GlossInfo name={c.term} fallback={c.help} />)}
                           </th>))}
                       </tr></thead>
                       <tbody>{items.map((i) => (
                         <tr key={i.symbol} className={has(i.symbol) ? "is-picked" : undefined}>
-                          <th scope="row" className="etf-first etf-name">
+                          <th scope="row" className="etf-first etf-name fp-l">
                             <div className="etf-nm">
                               <label className="etf-cbl" title={!has(i.symbol) && full ? `You can compare up to ${MAX_COMPARE} ETFs` : `Add to compare (up to ${MAX_COMPARE})`}>
                                 <input type="checkbox" className="etf-cb" checked={has(i.symbol)} disabled={!has(i.symbol) && full} onChange={() => toggle(i.symbol)} aria-label={`Compare ${i.name}`} /></label>
-                              <div><Link to={`/etfs/${encodeURIComponent(i.symbol)}`}>{i.name}</Link>
+                              <div><Link to={`/etfs/${encodeURIComponent(i.symbol)}`}>{displayName(i.name)}</Link>
                                 <div className="etf-sub"><span className="mono">{i.symbol}</span><span className="etf-pricem mono">{i.price == null ? "" : rupee(i.price)}</span></div></div>
                             </div>
                           </th>
@@ -226,12 +234,13 @@ export function EtfListPage() {
                     <button className="btn" disabled={to >= data.total} onClick={() => update({ offset: state.offset + PAGE })}>Next {PAGE} →</button>
                   </nav>)}
                 {tray.length > 0 && <CompareBar tray={tray} remove={remove} clear={clear} />}
-                <p className="etf-foot faint">— means the figure is not available; the word under it says why (hover or open the ETF for the full reason). 1 day is the change from the previous close. 1 year and 5 years are price returns; 5 years is the total change over the five years, not a yearly rate. Dividends are not included. Expense ratio: a year, from AMFI's TER file or the fund house's own figure. Price vs NAV: the last close against AMFI's NAV of the same day. Traded a day: the average over the last 20 sessions. More periods, risk and the chart are on each ETF's page.</p>
                 {data && data.excluded > 0 && <p className="etf-foot">{data.excluded} ETF{data.excluded === 1 ? " was" : "s were"} left out because {data.excluded === 1 ? "it has" : "they have"} no figure for a range you chose (for example, listed less than a year).</p>}
               </>)}
 
-            <p className="etf-foot faint">Categories are read from each fund's registered name (AMFI); where the name does not say clearly, the category is left blank rather than guessed.</p>
-            <DataNote asOf={data?.asOf} updatedAt={data?.updatedAt} source={data?.source} />
+            <DataNote asOf={data?.asOf} updatedAt={data?.updatedAt} source={data?.source} fold notes={<>   {/* task #463: the notes under the table, in the Disclaimer drop-down */}
+              <p>— means the figure is not available; the word under it says why (hover or open the ETF for the full reason). 1 day is the change from the previous close. 1 year and 5 years are price returns; 5 years is the total change over the five years, not a yearly rate. Dividends are not included. Expense ratio: a year, from AMFI's TER file or the fund house's own figure. Price vs NAV: the last close against AMFI's NAV of the same day. Traded a day: the average over the last 20 sessions. More periods, risk and the chart are on each ETF's page.</p>
+              <p>Categories are read from each fund's registered name (AMFI); where the name does not say clearly, the category is left blank rather than guessed.</p>
+            </>} />
           </div>
         </div>
       </div>

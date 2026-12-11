@@ -6,6 +6,8 @@ import { ApiError, apiGet, apiSend } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { PrismTag, Ret } from "./parts";
 import type { Move, Prism } from "./types";
+import { dateFormat } from "../lib/format";
+import { Icon } from "../lib/icons";
 
 type Prefs = Record<"new" | "added" | "reduced" | "exited", boolean>;
 export type FollowState = { follows: string[]; prefs: Prefs; feed: { title: string; body: string; link: string; at: string }[]; note: string };
@@ -26,7 +28,7 @@ export function useFollows() {
   return { state: q.data, signedIn: !!user, following: (k: string) => !!q.data?.follows.includes(k), toggle: (key: string, on: boolean) => toggle.mutate({ key, on }), setPrefs: (p: Prefs) => prefs.mutate(p) };
 }
 
-const bell = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
+const bell = <Icon name="bell" size={16} />;
 
 export function FollowButton({ k, name, f }: { k: string; name: string; f: ReturnType<typeof useFollows> }) {
   if (!f.signedIn) return null;
@@ -46,10 +48,10 @@ export function YourStocks() {
         : q.data.empty ? <p className="si-empty">Add stocks to your <Link to="/holdings">portfolio</Link> or a <Link to="/watchlist">watchlist</Link> to see who else holds them.</p>
         : <div className="si-scroll" tabIndex={0} role="region" aria-label="Your stocks they hold, scrolls sideways">
           <table className="si-t sx-t">
-            <thead><tr><th scope="col">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><th scope="col">FinLit Prism</th><th scope="col" className="n">1-year move</th></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><th scope="col">FinLit Prism</th><th scope="col" className="n">1-year move</th></tr></thead>
             <tbody>{q.data.rows.map((r) => (
               <tr key={r.symbol}>
-                <th scope="row"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></th>
+                <th scope="row" className="fp-l"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></th>
                 <td>{r.in.join(", ")}</td>
                 <td className="sx-who">{r.investors.length ? r.investors.map((i) => <span key={i.key} className="sx-ov"><Link to={`/superinvestors/${i.key}`}>{i.name}</Link> <span className={"sx-mv " + (i.sourceError ? "unchanged" : i.move)}>{i.sourceError ? "No change" : i.moveText}</span></span>)
                   : <span className="sx-ts">No tracked investor named</span>}</td>
@@ -75,7 +77,7 @@ export function FollowingAlerts({ f, names }: { f: ReturnType<typeof useFollows>
           {s.follows.length ? <span className="sx-mini">{s.follows.map((k) => <button key={k} type="button" className="sx-fol" aria-pressed aria-label={`Stop following ${names[k] ?? k}`} onClick={() => f.toggle(k, false)}>{names[k] ?? k} ×</button>)}</span>
             : <span className="sx-ts">No one yet.</span>}</div>
         <div><h3 className="sx-h3">Latest alerts</h3>
-          {s.feed.length ? <ul className="sx-feed">{s.feed.map((a) => <li key={a.at + a.title}><Link to={a.link}>{a.title}</Link><time dateTime={a.at}>{new Date(a.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</time></li>)}</ul>
+          {s.feed.length ? <ul className="sx-feed">{s.feed.map((a) => <li key={a.at + a.title}><Link to={a.link}>{a.title}</Link><time dateTime={a.at}>{dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(a.at))}</time></li>)}</ul>
             : <p className="sx-note">No alert yet. They arrive when a company files a new shareholding pattern that changes a followed investor's stake.</p>}</div>
       </div>}
     </section>

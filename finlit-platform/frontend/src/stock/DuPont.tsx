@@ -7,6 +7,7 @@ import { MINUS, nf } from "../lib/format";
 import { DecodeRoe } from "./DecodeRoe";
 import "../styles/dupont.css";
 import { DropChev } from "../components/DropChev";
+import { capFirst } from "../lib/dots";
 
 const fy = (p: string) => (/^FY\d{2}$/.test(p) ? `Mar 20${p.slice(2)}` : p);
 const arrow = (v: "up" | "down" | "flat") => (v === "up" ? "▲" : v === "down" ? "▼" : "▬");
@@ -45,6 +46,9 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
               <p className="faint dp-formula"><Icon name="info" /><span>ROE shows how efficiently a company turns equity into profit: <b>Net profit margin × Asset turnover × Equity multiplier</b></span></p>
             </div>
           </div>
+          {/* task #502 (dev-44 R19: "Dense for most members" → "Open with the one-line read and the formula cards; tables on demand"): the read comes
+              first, then the four formula cards; the year-by-year table and the factor tiles open on a click */}
+          {summary && <p className="dp-sum1 dp-lead"><span className="dp-bulb"><Icon name="spark" /></span><span>{summary}</span></p>}
           {now && (
             <div className="dp-strip" role="group" aria-label={`ROE equals ${lender ? "net profit over total income" : "net profit over revenue"} times asset turnover times equity multiplier, ${fy(now.period)}`}>
               {[
@@ -62,22 +66,24 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
               ])}
             </div>
           )}
+          <details className="dp-fold dp-years xdd"><summary><b>The figures by year</b><small>{years.length} years of each factor and the calculated ROE</small><DropChev /></summary>
           <HScroll className="dp-scroll" label="DuPont analysis">
             <table className="dp-t dp-main-t"><caption className="sr-only">DuPont components by year; the latest year is highlighted</caption>
-              <thead><tr><th scope="col">Component</th>{years.map((y, i) => <th scope="col" key={y.period} className={i === years.length - 1 ? "cur" : ""}>{fy(y.period)}</th>)}</tr></thead>
+              <thead><tr><th scope="col" className="fp-l">Component</th>{years.map((y, i) => <th scope="col" key={y.period} className={i === years.length - 1 ? "cur" : ""}>{fy(y.period)}</th>)}</tr></thead>
               <tbody>
-                <tr><th scope="row">Net profit margin<small>{lender ? "Net profit / Total income" : "Net profit / Revenue"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.netMargin == null ? <Dash why={WHY.m} /> : nf(y.netMargin, 2) + "%"}{y.flag && <sup className="dp-flag" title={y.flag}>⚑</sup>}</td>)}</tr>
-                {hasUnderlying && <tr className="sub"><th scope="row">… without discontinued operations</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.underlyingMargin == null ? MINUS : nf(y.underlyingMargin, 2) + "%"}</td>)}</tr>}
+                <tr><th scope="row" className="fp-l">Net profit margin<small>{lender ? "Net profit / Total income" : "Net profit / Revenue"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.netMargin == null ? <Dash why={WHY.m} /> : nf(y.netMargin, 2) + "%"}{y.flag && <sup className="dp-flag" title={y.flag}>⚑</sup>}</td>)}</tr>
+                {hasUnderlying && <tr className="sub"><th scope="row" className="fp-l">… without discontinued operations</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.underlyingMargin == null ? MINUS : nf(y.underlyingMargin, 2) + "%"}</td>)}</tr>}
                 {five && canFive && <>
-                  <tr className="sub"><th scope="row">… tax burden (profit after tax / before tax)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.taxBurden == null ? MINUS : nf(y.taxBurden, 2)}</td>)}</tr>
-                  <tr className="sub"><th scope="row">… interest burden (pre-tax profit / EBIT)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.interestBurden == null ? MINUS : nf(y.interestBurden, 2)}</td>)}</tr>
-                  <tr className="sub"><th scope="row">… EBIT margin</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.ebitMargin == null ? MINUS : nf(y.ebitMargin, 2) + "%"}</td>)}</tr></>}
-                <tr><th scope="row">Asset turnover<small>{lender ? "Total income / Total assets" : "Revenue / Total assets"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.turnover == null ? <Dash why={WHY.t} /> : nf(y.turnover, 2) + "×"}</td>)}</tr>
-                <tr><th scope="row">Equity multiplier<small>Total assets / Total equity</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.multiplier == null ? <Dash why={WHY.e} /> : nf(y.multiplier, 2) + "×"}</td>)}</tr>
-                <tr className="tot"><th scope="row">Calculated ROE</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.roe == null ? <Dash why={WHY.roe} /> : nf(y.roe, 2) + "%"}</td>)}</tr>
+                  <tr className="sub"><th scope="row" className="fp-l">… tax burden (profit after tax / before tax)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.taxBurden == null ? MINUS : nf(y.taxBurden, 2)}</td>)}</tr>
+                  <tr className="sub"><th scope="row" className="fp-l">… interest burden (pre-tax profit / EBIT)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.interestBurden == null ? MINUS : nf(y.interestBurden, 2)}</td>)}</tr>
+                  <tr className="sub"><th scope="row" className="fp-l">… EBIT margin</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.ebitMargin == null ? MINUS : nf(y.ebitMargin, 2) + "%"}</td>)}</tr></>}
+                <tr><th scope="row" className="fp-l">Asset turnover<small>{lender ? "Total income / Total assets" : "Revenue / Total assets"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.turnover == null ? <Dash why={WHY.t} /> : nf(y.turnover, 2) + "×"}</td>)}</tr>
+                <tr><th scope="row" className="fp-l">Equity multiplier<small>Total assets / Total equity</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.multiplier == null ? <Dash why={WHY.e} /> : nf(y.multiplier, 2) + "×"}</td>)}</tr>
+                <tr className="tot"><th scope="row" className="fp-l">Calculated ROE</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.roe == null ? <Dash why={WHY.roe} /> : nf(y.roe, 2) + "%"}</td>)}</tr>
               </tbody></table>
           </HScroll>
           {canFive && <button type="button" className="alx-link dp-more" aria-pressed={five} onClick={() => setFive(!five)}>{five ? "Show the simple three-factor view" : "Split net margin further (tax, interest, operating)"}</button>}
+          </details>
           {d.factors.length > 0 && (
             <details className="dp-fold xdd"><summary><b>Each factor explained</b><small>{d.factors.length} factors, with the last five years of each</small><DropChev /></summary>
             <div className="dp-tiles" role="list">{d.factors.map((x) => {
@@ -87,7 +93,7 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
                 <div className={"dp-tile " + x.verdict} role="listitem" key={x.key}>
                   <span className="k">{NAME[x.key]}</span><small>{lender && x.key !== "multiplier" ? x.label.replace("revenue", "total income").replace("Revenue", "Total income") : x.label}</small>
                   <b>{nf(x.first ?? 0, dig)}{unit} → {nf(x.last ?? 0, dig)}{unit}</b>
-                  <span className={"dp-pill " + x.verdict} tabIndex={0} title={shareTitle(x, d.roeFirst, d.roeLast)} aria-label={`${NAME[x.key]} ${x.verdict === "flat" ? "about the same" : x.verdict === "up" ? "rose" : "fell"}${x.changePct == null ? "" : " " + nf(Math.abs(x.changePct), 1) + " per cent"}. ${sh || roeMoveText(d.roeFirst, d.roeLast)}. ${shareTitle(x, d.roeFirst, d.roeLast)}`}>{arrow(x.verdict)} {x.changePct == null ? "" : nf(Math.abs(x.changePct), 1) + "%"}{(sh || roeMoveText(d.roeFirst, d.roeLast)) ? ` · ${sh || roeMoveText(d.roeFirst, d.roeLast)}` : ""}</span>
+                  <span className={"dp-pill " + x.verdict} tabIndex={0} title={shareTitle(x, d.roeFirst, d.roeLast)} aria-label={`${NAME[x.key]} ${x.verdict === "flat" ? "about the same" : x.verdict === "up" ? "rose" : "fell"}${x.changePct == null ? "" : " " + nf(Math.abs(x.changePct), 1) + " per cent"}. ${sh || roeMoveText(d.roeFirst, d.roeLast)}. ${shareTitle(x, d.roeFirst, d.roeLast)}`}>{arrow(x.verdict)} {x.changePct == null ? "" : nf(Math.abs(x.changePct), 1) + "%"}{(sh || roeMoveText(d.roeFirst, d.roeLast)) ? ` · ${capFirst(sh || roeMoveText(d.roeFirst, d.roeLast))}` : ""}</span>
                   <div className="dp-bars" aria-label={`${NAME[x.key]} by year: ${spark.map((y) => `${fy(y.period)} ${nf(y[x.key] as number, 2)}${unit}`).join(", ")}`} role="img">
                     {spark.map((y, i) => { const v = y[x.key] as number; return (
                       <span className={"dp-bar1" + (i === spark.length - 1 ? " last" : "")} key={y.period}><i style={{ height: top ? `${Math.max(4, (Math.abs(v) / top) * 100)}%` : "4%" }} /><em>{nf(v, dig)}</em><u>{y.period}</u></span>); })}
@@ -96,7 +102,6 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
             })}</div>
             </details>
           )}
-          {summary && <p className="dp-sum1"><span className="dp-bulb"><Icon name="spark" /></span><span>{summary}</span></p>}
           {flagged.map((y) => <p className="dp-find" key={y.period}><Icon name="alert" /><span><b>Unusual year, {fy(y.period)}:</b> {y.flag}</span></p>)}
           {/* founder, 26 Nov 2026: "too much blank space" beside the summary. The summary runs the card's width, and its notes sit side by side under it */}
           <div className="dp-foot2">

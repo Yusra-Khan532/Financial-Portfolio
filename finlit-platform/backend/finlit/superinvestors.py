@@ -30,13 +30,14 @@ Task #289 (21 Nov 2026): the whole feature is part of the Gold plan; the Silver 
 from __future__ import annotations
 
 import asyncio
+import calendar
 import logging
 import re
 import time
 from collections import Counter, defaultdict
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request, Response
 
 from . import superinvestors_tracked as tracked
@@ -322,7 +323,7 @@ async def _load(app) -> dict:
         quotes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, market_cap, traded_at FROM listing_quotes")}
         classes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, industry, sector FROM company_classification WHERE symbol IS NOT NULL")}
     total = await pool.fetchval("SELECT count(*) FROM companies")
-    filings = [{"symbol": r["symbol"], "as_of": r["as_of"], "holders": orjson.loads(r["holders"]) if isinstance(r["holders"], (str, bytes)) else r["holders"],
+    filings = [{"symbol": r["symbol"], "as_of": r["as_of"], "holders": jsonx.loads(r["holders"]) if isinstance(r["holders"], (str, bytes)) else r["holders"],
                 "premium_at": r["premium_at"].isoformat() if r["premium_at"] else None} for r in rows]
     out = build(filings, names, quotes, classes)
     out["companies"] = total
@@ -355,38 +356,92 @@ async def _load(app) -> dict:
 
 _lock = asyncio.Lock()
 _mem: Tuple[float, Optional[dict]] = (0.0, None)
+# Task #631 SI1 (UI/UX audit, 9 Dec 2026: "Superinvestors shows 'Loading the tracked investors…' on a near-empty page for about 10 seconds"; on live on
+# 10 Dec the first call after the hour took 11.8 s, the next 0.5 s): the answer was kept for an hour, then the next visitor waited while it was built
+# again. Now an answer is fresh for an hour, and for a day after it was built it is still sent at once while one rebuild runs in the background; the
+# page names when it was built (builtAt). Only with no answer at all, or one over a day old, does a visitor wait for the build.
+KEEP_SECONDS = 86400
+_refresh: Optional["asyncio.Task[None]"] = None
+
+
+def age_of(out: Optional[dict]) -> float:
+    """Seconds since the answer was built (its builtAt, UTC); infinite when it has none."""
+    try:
+        return time.time() - calendar.timegm(time.strptime(str((out or {})["builtAt"]), "%Y-%m-%dT%H:%M:%SZ"))
+    except (KeyError, TypeError, ValueError):
+        return float("inf")
+
+
+async def _cached(app) -> Optional[dict]:
+    redis = getattr(app.state.store, "redis", None)
+    try:
+        raw = await redis.get(CACHE_KEY) if redis is not None else None
+    except Exception:   # the cache is a convenience: without it the answer is built again
+        raw = None
+    return jsonx.loads(raw) if raw else None
+
+
+async def _rebuild(app) -> dict:
+    global _mem
+    out = await _load(app)
+    try:
+        redis = getattr(app.state.store, "redis", None)
+        if redis is not None:
+            await redis.set(CACHE_KEY, jsonx.dumps(out), ex=KEEP_SECONDS)
+    except Exception:
+        log.warning("superinvestors: cache write failed", exc_info=True)
+    _mem = (time.time(), out)
+    return out
+
+
+async def _refresh_in_background(app) -> None:
+    """One rebuild at a time in this process; a newer answer another process already stored is taken instead of building again."""
+    global _mem
+    try:
+        async with _lock:
+            if age_of(_mem[1]) < CACHE_SECONDS:
+                return
+            stored = await _cached(app)
+            if stored is not None and age_of(stored) < CACHE_SECONDS:
+                _mem = (time.time(), stored)
+                return
+            await _rebuild(app)
+    except Exception:   # the last answer stays in use; the next request tries again
+        log.warning("superinvestors: background rebuild failed", exc_info=True)
 
 
 async def data(app) -> dict:
-    """The whole answer, kept for an hour (Redis, then this process)."""
-    global _mem
-    if _mem[1] is not None and time.time() - _mem[0] < CACHE_SECONDS:
-        return _mem[1]
-    async with _lock:
-        if _mem[1] is not None and time.time() - _mem[0] < CACHE_SECONDS:
-            return _mem[1]
-        redis = getattr(app.state.store, "redis", None)
-        raw = None
-        try:
-            raw = await redis.get(CACHE_KEY) if redis is not None else None
-        except Exception:   # the cache is a convenience: without it the answer is built again
-            raw = None
-        if raw:
-            out = orjson.loads(raw)
-        else:
-            out = await _load(app)
-            try:
-                if redis is not None:
-                    await redis.set(CACHE_KEY, orjson.dumps(out), ex=CACHE_SECONDS)
-            except Exception:
-                log.warning("superinvestors: cache write failed", exc_info=True)
-        _mem = (time.time(), out)
+    """The whole answer (Redis, then this process): fresh for an hour; for a day after it was built it is sent at once while a newer one is built."""
+    global _mem, _refresh
+    if _mem[1] is None:
+        async with _lock:
+            if _mem[1] is None:
+                stored = await _cached(app)
+                if stored is not None:
+                    _mem = (time.time(), stored)
+                else:
+                    await _rebuild(app)
+    out = _mem[1]
+    age = age_of(out)
+    if age < CACHE_SECONDS:
         return out
+    if age < KEEP_SECONDS:
+        if _refresh is None or _refresh.done():
+            _refresh = asyncio.create_task(_refresh_in_background(app))
+        return out
+    async with _lock:   # over a day old (or no build time): build it now
+        if age_of(_mem[1]) >= KEEP_SECONDS:
+            stored = await _cached(app)
+            if stored is not None and age_of(stored) < KEEP_SECONDS:
+                _mem = (time.time(), stored)
+            else:
+                await _rebuild(app)
+        return _mem[1]
 
 
 def _reply(body: Any, status: int = 200, private: bool = False) -> Response:
     cache = "private, no-store" if private else "public, max-age=600"
-    return Response(content=orjson.dumps(body), status_code=status, media_type="application/json",
+    return Response(content=jsonx.dumps(body), status_code=status, media_type="application/json",
                     headers={"Cache-Control": cache, **({"Vary": "Cookie"} if private else {})})
 
 

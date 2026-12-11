@@ -1,4 +1,5 @@
 // The returns block of a scheme: three large figures (1 day, 1 year, 5 year per year), each with the dates behind it, or a dash and the reason.
+// Task #530 (team, 6 Dec 2026: XIRR "shall only be visibile in mf portfolio"): no SIP returns (XIRR) block here any more (it came with task #484).
 import { Icon } from "../lib/icons";
 import { dateIN } from "../lib/format";
 import { Link } from "react-router";

@@ -28,8 +28,9 @@ function coverage(box: Box, skip: Element[], own: Element | null = null, ownWeig
 /** Options for placeFloating. `whole` (task #418): a side where the whole box fits always wins over a side where it would be cut to a scrolling strip, even
  *  when it sits on another control; `own` is the field the anchor explains, kept clear first. */
 export type PlaceOpts = { whole?: boolean; own?: Element | null };
-/** Task #418: the field an (i) explains: the label, or the calculator field (.dcx-f on DCF, .rv-f on Reverse valuation) round it. */
-export const ownField = (anchor: Element): Element | null => anchor.closest(".dcx-f, .rv-f, label");
+/** Task #418: the field an (i) explains: the label, or the calculator field (.dcx-f on DCF, .rv-f on Reverse valuation, .rrc-f on the Sharpe and Sortino
+ *  calculators, task #487; .eps-f on the P/E, EPS & PEG calculator, task #630, whose (i) sits outside its label) round it. */
+export const ownField = (anchor: Element): Element | null => anchor.closest(".dcx-f, .rv-f, .rrc-f, .eps-f, label");
 
 export function placeFloating(anchor: HTMLElement, pop: HTMLElement, opts: PlaceOpts = {}): Placement {
   const a = anchor.getBoundingClientRect();

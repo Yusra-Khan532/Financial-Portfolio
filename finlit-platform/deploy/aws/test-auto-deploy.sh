@@ -42,7 +42,7 @@ runs() {
 }
 runs "Platform CI|completed|success" "Security|completed|success" "codeql|completed|success" "platform-image|completed|success"
 export DEPLOY_SH="$FINLIT_HOME/src/sub/deploy/aws/deploy.sh" IMAGE_ID_CMD="cat $T/image" DISK_PCT_CMD="echo 40" CI_RUNS_CMD="echo \$CI_SHA > $T/ci.sha; if [ -f $T/ci-\$CI_SHA.json ]; then cat $T/ci-\$CI_SHA.json; else cat $T/ci.json; fi"
-A="$HERE/auto-deploy.sh"
+A="${AUTO_DEPLOY_SH:-$HERE/auto-deploy.sh}"           # AUTO_DEPLOY_SH=<another copy> runs these tests against it (an older version, say)
 mkdir -p "$FINLIT_HOME/state"; date +%s > "$FINLIT_HOME/state/last_daily_clean"   # today's daily cleaning is done, so the tests below only see what they ask for
 fail=0; ok() { if [ "$2" = "$3" ]; then echo "PASS  $1"; else echo "FAIL  $1 (wanted '$2', got '$3')"; fail=1; fi; }
 calls() { tr '\n' ' ' < "$T/calls" | sed 's/ $//'; }
@@ -167,4 +167,60 @@ ok "a green verdict is kept: it is not added again" "$n" "$(grep -c . "$FINLIT_H
 printf 'REPO_URL=https://github.com/Owner/Repo.git\n' > "$FINLIT_HOME/auto-deploy.conf"
 got="$(bash "$A" status 2>/dev/null | sed -n 's/^checks gate:    on (asks \([^)]*\)).*/\1/p')"
 ok "CI_REPO is read from a github.com REPO_URL" "Owner/Repo" "$got"
+# 11. the order of asking (29 Nov 2026, live: the site waited about 90 minutes with 15 commits above it): the newest commit first, then the others OLDEST
+#     first, keeping the newest green one, at most CI_ASK_MAX asks per check. The fake GitHub below answers only CI_ASK_MAX (12) questions per check, as
+#     GitHub stops answering past its hourly limit; before the fix the 12 newest commits, all still running, took every answer and nothing was deployed.
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+cat > "$T/gh.sh" <<GH
+n="\$(grep -c . "$T/ci.asks" 2>/dev/null)"; echo "\$CI_SHA" >> "$T/ci.asks"
+[ "\${n:-0}" -lt "\${GH_LIMIT:-12}" ] || exit 0          # past the limit: no answer
+if [ -f "$T/ci-\$CI_SHA.json" ]; then cat "$T/ci-\$CI_SHA.json"; else cat "$T/ci.json"; fi
+GH
+asks() { grep -c . "$T/ci.asks" 2>/dev/null || echo 0; }
+check() { : > "$T/ci.asks"; reset; CI_RUNS_CMD="sh $T/gh.sh" FAKE_MODE=ok bash "$A" >/dev/null 2>&1; }
+cp "$T/running.json" "$T/ci.json"; rm -f "$FINLIT_HOME/state/auto_failed_sha" "$FINLIT_HOME/state/auto_failed_list"
+commit g0; at HEAD green; check; ok "(set-up) a green commit is deployed" "$(rev HEAD)" "$(cat "$D")"
+commit g1; at HEAD green; P=()
+for i in $(seq 1 14); do commit "p$i"; P[$i]="$(rev HEAD)"; done           # 14 commits above g1, more than CI_ASK_MAX, every one still running
+check
+ok "14 commits still running above an older green one: the green one is deployed" "$(rev "${P[1]}~1")" "$(cat "$D")"
+ok "...GitHub is asked at most CI_ASK_MAX (12) times in one check" "yes" "$([ "$(asks)" -le 12 ] && echo yes || echo no)"
+ok "...the newest commit is asked first" "${P[14]}" "$(head -n 1 "$T/ci.asks")"
+ok "...then the oldest one" "$(rev "${P[1]}~1")" "$(sed -n 2p "$T/ci.asks")"
+check;                                                       ok "...the next check, all still running: nothing more runs" "" "$(calls)"
+ok "...and nothing older is deployed again (never backwards)" "$(rev "${P[1]}~1")" "$(cat "$D")"
+# several checks with a small budget (CI_ASK_MAX=3): p1..p9 turn green; each check moves forward until the newest green one is deployed
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nCI_ASK_MAX=3\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+for i in $(seq 1 9); do cp "$T/green.json" "$T/ci-${P[$i]}.json"; done
+seen=""; back=no; last=0
+for k in 1 2 3 4 5 6; do
+  check; d="$(cat "$D")"
+  for i in $(seq 1 14); do [ "${P[$i]}" = "$d" ] && { [ "$i" -ge "$last" ] || back=yes; last=$i; seen="$seen p$i"; }; done
+  [ "$(asks)" -le 3 ] || back="asked $(asks) times"
+done
+ok "a small budget: each check moves forward to the next green ones" " p2 p4 p6 p8 p9 p9" "$seen"
+ok "...never backwards, and never more than CI_ASK_MAX asks per check" "no" "$back"
+ok "...ending at the newest green commit" "${P[9]}" "$(cat "$D")"
+cp "$T/green.json" "$T/ci-${P[14]}.json"; check
+ok "the newest commit turns green: it is deployed, past the ones still running" "${P[14]}" "$(cat "$D")"
+# 12. the branch's history copy (29 Nov 2026, live: the gate saw only the newest commit, silently): a broken copy is made again, and a history that cannot be
+#     read is logged with git's reason, once, while the gate decides on the newest commit alone (never anything older, never backwards)
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+C="$FINLIT_HOME/state/git-cache"; rm -rf "$C"; mkdir -p "$C"; echo junk > "$C/HEAD"; echo junk > "$C/config"   # a copy left broken
+commit h1; at HEAD green; commit h2; at HEAD running; check
+ok "a broken history copy: made again, and the older green commit is deployed" "$(rev HEAD~1)" "$(cat "$D")"
+ok "...and the log says so" "1" "$(grep -c 'made again from nothing, it reads now' "$L")"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nAUTO_DEPLOY_LOOKBACK=x\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"   # git refuses this depth
+commit h3; at HEAD green; commit h4; at HEAD running; check; check
+ok "the history cannot be read: only the newest commit is decided on (still running: nothing)" "" "$(calls)"
+ok "...git's reason is logged, once over two checks" "1" "$(grep -c "the branch's history could not be read (git: .*depth" "$L")"
+ok "...and the copy is not downloaded again within the hour" "yes" "$([ -d "$C" ] && echo yes || echo no)"
+at HEAD green; check;                                        ok "...the newest commit turns green: it is deployed" "$(rev HEAD)" "$(cat "$D")"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+commit h5; at HEAD running; check;                           ok "the history reads again: that is logged" "1" "$(grep -c "history can be read again" "$L")"
+if [ "$(id -u)" = 0 ] && id nobody >/dev/null 2>&1; then       # only root can make a copy that belongs to someone else
+  chown -R nobody "$C"; commit h6; at HEAD green; commit h7; at HEAD running; check
+  ok "a copy owned by another user: this user keeps its own, and the older green commit is deployed" "$(rev HEAD~1)" "$(cat "$D")"
+  ok "...and the log says why" "1" "$(grep -c 'belongs to another user' "$L")"
+fi
 exit $fail

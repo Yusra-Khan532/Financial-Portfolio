@@ -73,6 +73,30 @@ export function project(inp: SipInput): SipResult {
   return { n, i, invested, value: bal, gain: bal - invested, lumpValue: lumpBal, sipValue: bal - lumpBal, years, monthly, multiple: invested ? bal / invested : 0 };
 }
 
+// ------------------------------------------------------------------------------------------------- step-up SIP: the loop-free check
+// Task #475, from the team's note "Step-up SIP Calculator: How It Works and How to Implement It" (28 Nov 2026). The page always uses the
+// month-by-month project() above; these closed forms are the note's independent check of it (sip475.test.ts holds them to the paisa).
+//   contribution in year y (y = 0 first):  C_y = C_0 (1 + g)^y
+//   one year's 12 payments at its end:     A = ((1 + i)^12 − 1) / i × (1 + i if paid at the start of the month, else 1)
+//   FV = Σ_{y=0}^{N−1} C_y A (1 + i)^{12(N−y−1)} = C_0 A (1 + i)^{12(N−1)} (1 − q^N) / (1 − q),  q = (1 + g) / (1 + i)^12  (q ≠ 1)
+//   total invested = 12 C_0 ((1 + g)^N − 1) / g, or 12 C_0 N when g = 0
+/** Final value of a per-cent step-up SIP over whole years, by the note's geometric-series closed form. `stepUpPct` and `annualReturn` in per cent. */
+export function stepUpClosedForm(monthly: number, stepUpPct: number, annualReturn: number, years: number,
+  compounding: Compounding = "monthly", timing: Timing = "end"): number {
+  if (!(monthly > 0) || !(years > 0)) throw new RangeError("monthly amount and years must be positive");
+  if (annualReturn <= -100) throw new RangeError("annual return must be above −100%");
+  const i = monthlyRate(annualReturn, compounding), g = stepUpPct / 100, N = Math.round(years);
+  const A = (Math.abs(i) < 1e-12 ? 12 : (Math.pow(1 + i, 12) - 1) / i) * (timing === "start" ? 1 + i : 1);
+  const grow = Math.pow(1 + i, 12), q = (1 + g) / grow;
+  const series = Math.abs(1 - q) < 1e-12 ? N : (1 - Math.pow(q, N)) / (1 - q);   // q = 1: every year's term is equal, so the sum is N of them
+  return monthly * A * Math.pow(grow, N - 1) * series;
+}
+/** Total put in by a per-cent step-up SIP over whole years: 12 C_0 ((1 + g)^N − 1) / g, or 12 C_0 N with no step-up. */
+export function stepUpInvested(monthly: number, stepUpPct: number, years: number): number {
+  const g = stepUpPct / 100;
+  return Math.abs(g) < 1e-12 ? 12 * monthly * years : (12 * monthly * (Math.pow(1 + g, years) - 1)) / g;
+}
+
 /** Value in today's money: divided by (1 + inflation) for every year that passes (months counted as part years). */
 export const realValue = (value: number, inflationPct: number, months: number) => value / Math.pow(1 + inflationPct / 100, months / 12);
 

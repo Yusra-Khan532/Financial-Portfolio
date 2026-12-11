@@ -1,0 +1,82 @@
+/* Task #473: "Other plans and similar funds" on a fund's page and its full list (/funds/<code>/similar). Every class starts fsim- (checked unused
+   elsewhere); colours are the site's tokens, so light and dark follow the theme. */
+.fsim .fsim-h { margin-bottom: 10px; }
+.fsim .fsim-h h3 { flex-wrap: wrap; }
+.fsim-top { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 700; color: var(--gain); background: var(--gain-soft); border: 1px solid color-mix(in srgb, var(--gain) 40%, transparent); }
+.fsim-sub { margin: 4px 0 0; font-size: var(--fs-14); color: var(--muted); }
+
+/* the table: compact rows, the site's table head */
+.fsim-t { width: 100%; }
+.fsim-t th, .fsim-t td { padding: 8px 12px; vertical-align: middle; }
+.fsim-t thead th { text-align: left; }
+.fsim-t thead th.num, .fsim-t td.num { text-align: right; }
+.fsim-t th:first-child, .fsim-t td:first-child { position: static; }
+.fsim .fsim-t tbody th { text-transform: none; letter-spacing: 0; font-size: var(--fs-14); font-weight: 500; text-align: left; white-space: normal; background: none; color: var(--text); border-bottom: 1px solid var(--border); border-radius: 0; }
+.fsim .fsim-t tbody td { background-color: transparent; }
+/* the site's dark-theme zebra (td only, finlit.css) on the fund cell too, so a row reads as one band */
+:root:not([data-theme="light"]) .fsim .fsim-t tbody tr:nth-child(2n) > th { background-image: linear-gradient(var(--zebra), var(--zebra)); }
+.fsim .fsim-t tbody tr:hover > * { background: var(--s2); }
+.fsim-t .fsim-amc { text-align: left; white-space: normal; color: var(--muted); min-width: 120px; }
+.fsim-t .fsim-act { text-align: right; width: 1%; }
+.fsim-k { display: none; }
+.fsim .fsim-t tbody tr:last-child > * { border-bottom: 0; }
+
+.fsim-fund { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.fsim-fund > .gs-logo { flex: none; }
+.fsim-nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fsim-l1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fsim-l1 a { color: var(--text); text-decoration: none; font-weight: 600; } .fsim-l1 a:hover { color: var(--gold); }
+.fsim-nm small { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: var(--faint); font-size: var(--fs-12); }
+.fsim-rel { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: var(--ui-r-pill); font-size: var(--fs-11, 11px); font-weight: 600; white-space: nowrap; line-height: 1.6; }
+.fsim-rel.same { color: var(--gain); background: var(--gain-soft); border: 1px solid color-mix(in srgb, var(--gain) 35%, transparent); }
+.fsim-rel.self { color: var(--gold); background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
+.fsim-rel.different { color: var(--k1); background: color-mix(in srgb, var(--k1) 12%, transparent); border: 1px solid color-mix(in srgb, var(--k1) 35%, transparent); }
+
+:root .fsim a.fsim-cmp.btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; min-width: 0; padding: 0 12px; white-space: nowrap; color: var(--gain); border: 1px solid color-mix(in srgb, var(--gain) 55%, transparent); background: transparent; box-shadow: none; border-radius: var(--r-ctl); }
+:root .fsim a.fsim-cmp.btn:hover { background: var(--gain-soft); color: var(--gain); border-color: var(--gain); }
+.fsim-cmp .ico { width: 16px; height: 16px; --flic-w: 1.5px; }
+
+.fsim-skel { display: grid; gap: 8px; } .fsim-skel .skeleton { height: 52px; }
+.fsim-empty, .fsim-note { margin: 10px 0 0; font-size: var(--fs-13); }
+
+/* the wide button to the full list */
+.fsim-cta { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 14px; padding: 14px 16px; border-radius: var(--r-ctl, 12px); text-align: center; text-decoration: none;
+  color: var(--text); background: color-mix(in srgb, var(--gain) 9%, var(--s1)); border: 1px solid color-mix(in srgb, var(--gain) 45%, transparent); transition: background .15s, border-color .15s; }
+.fsim-cta:hover { background: color-mix(in srgb, var(--gain) 16%, var(--s1)); border-color: var(--gain); }
+.fsim-cta b { font-size: var(--fs-16); font-weight: 700; }
+.fsim-cta small { font-size: var(--fs-13); color: var(--muted); }
+
+/* phone: each row is a small card (fund on top, then AMC, NAV and date, then Compare): nothing scrolls sideways */
+@media (max-width: 720px) {
+  .fsim-t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fsim-t, .fsim-t tbody { display: block; }
+  .fsim-t tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .fsim .fsim-t tbody tr > * { padding: 0; border: 0; background: none !important; }
+  .fsim .fsim-t tbody tr > td { padding-left: 42px; text-align: left; font-size: var(--fs-13); }
+  .fsim .fsim-t tbody tr > td.fsim-act { padding-left: 0; text-align: right; }
+  .fsim .fsim-t tbody th { grid-column: 1 / -1; }
+  .fsim-t .fsim-amc { grid-column: 1 / -1; min-width: 0; }
+  .fsim-t .fsim-date { grid-column: 1; }
+  .fsim-t .fsim-nav { grid-column: 1; }
+  .fsim-t .fsim-act { grid-column: 2; grid-row: 3 / span 2; align-self: center; width: auto; }
+  .fsim-k { display: inline; color: var(--faint); font-size: var(--fs-12); }
+}
+
+/* the full list page */
+.fsim-page .fsim-filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 0 0 14px; }
+.fsim-page .fsim-filters label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-12); font-weight: 600; color: var(--muted); min-width: 0; }
+.fsim-page .fsim-filters select, .fsim-page .fsim-filters input { font: inherit; font-size: var(--fs-14); color: var(--text); background: var(--s1); border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl, 10px); padding: 7px 10px; max-width: 100%; }
+.fsim-page .fsim-filters .fsim-q { flex: 1 1 200px; } .fsim-page .fsim-filters .fsim-q input { width: 100%; box-sizing: border-box; }
+.fsim-page .fsim-count { margin: 0 0 8px; font-size: var(--fs-13); color: var(--muted); }
+.fsim-page .fsim-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+.fsim-page .fsim-sort[aria-pressed="true"] { color: var(--gold); }
+.fsim-page .fsim-t .fsim-size, .fsim-page .fsim-t .fsim-ret { white-space: nowrap; }
+@media (max-width: 720px) {
+  .fsim-page .fsim-filters label { flex: 1 1 140px; }
+  /* the full list's rows carry seven figures: two to a line, Compare on its own line */
+  .fsim-page .fsim-t tbody tr { grid-template-columns: 1fr 1fr; }
+  .fsim-page .fsim-t .fsim-nav, .fsim-page .fsim-t .fsim-date, .fsim-page .fsim-t .fsim-size, .fsim-page .fsim-t .fsim-ret { grid-column: auto; }
+  .fsim-page .fsim .fsim-t tbody tr > td:is(:nth-child(4), :nth-child(6)) { padding-left: 0; }   /* NAV date and 1 year sit in the second column */
+  .fsim-page .fsim .fsim-t tbody tr > td.fsim-act { grid-column: 1 / -1; grid-row: auto; padding-left: 42px; text-align: left; }
+  .fsim-page .fsim .fsim-t tbody tr > td.fsim-act:empty { display: none; }
+}

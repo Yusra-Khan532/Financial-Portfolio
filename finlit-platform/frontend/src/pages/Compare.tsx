@@ -7,7 +7,7 @@ import { Plain } from "../components/Plain";
 import { Gate } from "../components/Gate";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
-import { nf } from "../lib/format";
+import { fmtDate, nf } from "../lib/format";
 import { Radar } from "../charts/Radar";
 import { CompareBar } from "../components/CompareBar";
 import { METRICS, distOf, fmt, percentile, useUniverse, type Dist, type NumKey, type Row } from "../lib/screener";
@@ -15,12 +15,14 @@ import { ChartHelp } from "../components/ChartHelp";
 import { CompareCustom } from "../components/CompareCustom";
 import { decodeKeys, encodeKeys } from "../lib/compareSets";
 import { DiversificationCard } from "../components/diversification/DiversificationCard";
-import { LABEL_WORD, PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, toneOf, trendPos, trendText, type PrismLabel } from "../lib/scorePrism";
+import { PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, toneOf, trendPos, trendText } from "../lib/scorePrism";
 import { trendWord } from "../lib/scoreScreen";
 import { CoLogo } from "../components/CoLogo";
+import { PrismBadge } from "../components/ScoreBadge";
 import { PLAN_FOR_COMPARE, PLAN_FOR_PRISM } from "../lib/planGates";
 import { useHoverTip } from "../components/HoverTip";
 import { useClassification } from "../lib/taxonomy";
+import { afterDot, capFirst } from "../lib/dots";
 
 type TabDef = { id: string; label: string; model?: boolean; blurb: string; groups: { title: string; keys: NumKey[] }[] };
 const TABS: TabDef[] = [
@@ -134,17 +136,14 @@ export function Compare() {
             {picked.length >= 2 && <div className="cmp-acts"><button className="btn" onClick={() => { navigator.clipboard?.writeText(location.href).then(() => toast("Link to this comparison copied."), () => toast(location.href)); }}><Icon name="spark" />Copy link</button></div>}</div>
           {isLoading ? <div className="skeleton" style={{ height: 90 }} /> : (
             <>
-              <CompareBar rows={rows} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
+              <CompareBar rows={rows} listed={data?.listed} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
               {!has("gold") && <p className="cb-gold"><Icon name="lock" /> Compare up to 4 companies at once with <button className="alx-link" onClick={() => upgrade("gold", "Comparing up to four companies comes with the Gold plan.")}>Gold</button>.</p>}
             </>)}
         </div>
 
         {showPeer && (
           <div className="cmp-peer" ref={peerRef} role="region" aria-label="Companies being compared">
-            <div className="cmp-peer-t">
-              <span className="cmp-peer-ic" aria-hidden="true"><Icon name="bars" /></span>
-              <div><b>Peer Comparison</b><small>Compare key financial &amp; valuation metrics across companies</small></div>
-            </div>
+            {/* task #542 (copy, item 112): the sticky bar shows only the chosen companies; its "Peer Comparison" label and line are gone */}
             <ul className="cmp-peer-cos">{picked.map((r, i) => (
               <li key={r.symbol} className={"cmp-chip c" + i}>
                 <i className={"mk k" + i} aria-hidden="true" /><span title={r.name || r.symbol}>{r.name || r.symbol}</span>
@@ -157,7 +156,7 @@ export function Compare() {
         <p className="cmp-blurb">{T.blurb}</p>
 
         {picked.length >= 2 && !locked && tab !== "overview" && tab !== "custom" && scored > 0 && (
-          <Plain tone="info">{picked.map((r, i) => `${r.name} leads on ${tally[i]}`).join(" · ")} of {scored} measures. “Leads” means the better value: lower for P/E and debt, higher for returns and growth.</Plain>
+          <Plain tone="info">{picked.map((r, i) => `${r.name} leads on ${tally[i]}`).map(afterDot).join(" · ")} of {scored} measures. “Leads” means the better value: lower for P/E and debt, higher for returns and growth.</Plain>
         )}
 
         {picked.length < 2 && !isLoading && <div className="pm-empty" style={{ margin: "18px 0" }}><b>Pick at least two companies to compare.</b><p>Use the search box above: open it to browse every company, or try a popular comparison.</p></div>}
@@ -172,8 +171,8 @@ export function Compare() {
                   <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}<small>/100</small></b></div></div>
                 </Gate>}
                 {showPrism && <div className="cc-scores">{(hasPrism(r)
-                  ? <div className="cc-s cc-prism"><Ring v={Math.round(r.prism_final as number)} band={toneOf(r.prism_final)} /><div><span className="label">FinLit Prism</span><b>{Math.round(r.prism_final as number)}<small>/100</small></b>{r.prism_label && <span className={"vd " + toneOf(r.prism_final)}>{LABEL_WORD[r.prism_label as PrismLabel] ?? r.prism_label}</span>}{r.prism_status && r.prism_status !== "RATED" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
-                  : <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}</b><small className="faint">{r.prism_state === "none" ? "Not rated yet" : "No stored Prism rating"} · <Link to={`/prism/${encodeURIComponent(r.symbol)}`}>Open Prism</Link></small></div></div>)}
+                  ? <div className="cc-s cc-prism"><Ring v={Math.round(r.prism_final as number)} band={toneOf(r.prism_final)} /><div><span className="label">FinLit Prism</span><PrismBadge score={r.prism_final as number} label={r.prism_label} provisional={r.prism_status === "PROVISIONAL"} of100 />{r.prism_status && r.prism_status !== "RATED" && r.prism_status !== "PROVISIONAL" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
+                  : <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}</b><small className="faint">{r.prism_state === "none" ? "Not rated yet" : "No stored Prism score"} · <Link to={`/prism/${encodeURIComponent(r.symbol)}`}>Open Prism</Link></small></div></div>)}
                 {/* task #165: all three scores in the card: the Prism (fundamental) score and its two technical readings beside it, -100 to +100 */}
                 <ul className="cc-tech" aria-label={`${r.name || r.symbol}: technical scores`}>{PRISM_TREND.map((t) => { const n = r[t.col]; return (
                   <li key={t.col} title={n == null ? prismReason(r, true, t.key) : `${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from -100 to +100)${r.prism_tech_at ? `, as of ${r.prism_tech_at.slice(0, 10)}` : ""}`}>
@@ -189,12 +188,12 @@ export function Compare() {
                   <div>{PRISM_PARTS.map((x) => { const v = picked.map((r) => r[x.col]), top = Math.max(...v.map((n) => n ?? -1)); return (
                     <div className="pil-r" key={x.col}><span className="pil-l">{x.label}</span>
                       <div className="pil-bars">{picked.map((r, i) => <div key={r.symbol} className={"pb k" + i + (picked.filter((q) => q[x.col] === top).length === 1 && r[x.col] === top ? " win" : "")} tabIndex={0} {...tip.bind(r[x.col] == null ? `${r.name || r.symbol}\n${x.label}: no score` : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`)}><i style={{ width: `${r[x.col] ?? 0}%` }} /><b>{r[x.col] ?? "—"}</b></div>)}</div></div>); })}
-                    <p className="cmp-trend-h">Price trend <span>from -100 to +100 · not part of the Prism score</span></p>
+                    <p className="cmp-trend-h">Price trend <span>from -100 to +100 · Not part of the Prism score</span></p>
                     {PRISM_TREND.map((t) => { const v = picked.map((r) => r[t.col]), top = Math.max(...v.map((n) => n ?? -101)); return (
                     <div className="pil-r cmp-trend" key={t.col}><span className="pil-l">{t.label}</span>
                       <div className="pil-bars">{picked.map((r, i) => { const n = r[t.col], why = n == null ? prismReason(r, true, t.key) : null; return (
                         <div key={r.symbol} className={"pb k" + i + (n != null && picked.filter((q) => q[t.col] === top).length === 1 && n === top ? " win" : "")} tabIndex={0}
-                          {...tip.bind(n == null ? `${r.name || r.symbol}\n${t.label}: ${why}` : `${r.name || r.symbol}\n${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from -100 to +100)${r.prism_tech_at ? `\nas of ${r.prism_tech_at.slice(0, 10)}` : ""}`)}>
+                          {...tip.bind(n == null ? `${r.name || r.symbol}\n${t.label}: ${why}` : `${r.name || r.symbol}\n${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from -100 to +100)${r.prism_tech_at ? `\nas of ${fmtDate(r.prism_tech_at.slice(0, 10))}` : ""}`)}>
                           <i style={{ width: `${trendPos(n) ?? 0}%` }} /><b>{n == null ? "—" : trendText(n)}</b></div>); })}</div></div>); })}</div>
                 </div>
                 <div className="pil-key">{picked.map((r, i) => <span key={r.symbol}><i className={"mk k" + i} />{r.name}</span>)}</div>
@@ -262,7 +261,7 @@ export function Compare() {
                     </div>))}
                   <div className="mt-key"><span><i className="dt good" />Better than most companies</span><span><i className="dt mid" />Around the middle</span><span><i className="dt poor" />Weaker than most</span><span><i className="st-sw" />Range most companies fall in</span></div>
                 </div>)}
-              {picked.length === 2 && keys.length > 0 && <p className="faint cmp-foot">Gap shown as A minus B: {keys.slice(0, 3).map((k) => { const a = picked[0][k], b = picked[1][k]; return a != null && b != null ? `${METRICS[k].short} ${a - b >= 0 ? "+" : "−"}${nf(Math.abs(a - b), METRICS[k].digits ?? 2)}` : null; }).filter(Boolean).join(" · ")}</p>}
+              {picked.length === 2 && keys.length > 0 && <p className="faint cmp-foot">Gap shown as A minus B: {keys.slice(0, 3).map((k) => { const a = picked[0][k], b = picked[1][k]; return a != null && b != null ? `${METRICS[k].short} ${a - b >= 0 ? "+" : "−"}${nf(Math.abs(a - b), METRICS[k].digits ?? 2)}` : null; }).filter(Boolean).map(afterDot).join(" · ")}</p>}
             </div>
           </Gate>
         )}
@@ -279,5 +278,5 @@ export function Compare() {
 function CardLevel({ symbol }: { symbol: string }) {
   const c = useClassification(symbol).data;
   if (!c?.industry) return null;
-  return <small title={c.basic_industry ? `Basic industry: ${c.basic_industry}` : undefined}>Industry · {c.industry}</small>;
+  return <small title={c.basic_industry ? `Basic industry: ${c.basic_industry}` : undefined}>Industry · {capFirst(c.industry)}</small>;
 }

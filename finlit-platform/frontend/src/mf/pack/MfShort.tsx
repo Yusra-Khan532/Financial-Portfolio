@@ -1,7 +1,7 @@
 // Task #183 part 2 (MF portfolio, pack 02): "What this means, in short" at the end of every tab (Data, Moves together, Inside, Risk), written from the funds'
 // figures, and the sources line that ends the page. Describes; never advice.
 import type { MfSpread } from "../../lib/mfPortfolio";
-import { shortFund, type MfRisk } from "../../lib/mfPack";
+import { basisLine, leftOutLine, mixName, type MfRisk } from "../../lib/mfPack";
 import { betaRangeWord } from "../../portfolio/shared/words";
 
 const p0 = (x: number) => `${Math.round(x * 100)}%`;
@@ -9,10 +9,10 @@ const p0 = (x: number) => `${Math.round(x * 100)}%`;
 export function shortLines(sp: MfSpread | undefined, rk: MfRisk | undefined): [string, string][] {
   const out: [string, string][] = [];
   if (sp) {
-    const nm = (c: number) => shortFund(sp.funds.find((f) => f.code === c)?.name);
+    const nm = (c: number) => mixName(sp.funds.find((f) => f.code === c));
     const miss = sp.coverage.missing.map(nm);
     const data = [miss.length ? `${miss.join(" and ")}'s monthly holdings ${miss.length === 1 ? "are" : "are"} not loaded yet, so ${miss.length === 1 ? "it is" : "they are"} left out of the stock, sector and overlap readings. ${miss.length === 1 ? "Its" : "Their"} NAV is used for the risk figures.` : "Every fund's monthly holdings are loaded.",
-      sp.coverage.notMatched ? `${sp.coverage.notMatched} share ${sp.coverage.notMatched === 1 ? "ISIN is" : "ISINs are"} not matched to a listed company: shown as "Not sized".` : ""].filter(Boolean).join(" ");
+      leftOutLine(sp.leftOut), sp.coverage.notMatched ? `${sp.coverage.notMatched} share ${sp.coverage.notMatched === 1 ? "ISIN is" : "ISINs are"} not matched to a listed company: shown as "Not sized".` : ""].filter(Boolean).join(" ");
     out.push(["Data", data]);
     const t = sp.together;
     if (t.codes.length > 1) {
@@ -42,7 +42,7 @@ export function InShort({ sp, rk }: { sp: MfSpread | undefined; rk: MfRisk | und
   if (!lines.length) return null;
   return (
     <section className="sp-sec mfs-short" aria-labelledby="mfs-short-h"><h2 id="mfs-short-h">What this means, in short</h2>
-      <p className="sp-sub">Written from your funds' figures, {sp?.basis === "value" ? "each fund counting by the value of your units" : "each fund counting the same"}.</p>
+      <p className="sp-sub">Written from your funds' figures. {basisLine(sp?.basis ?? rk?.basis, sp ? sp.basisWhy : rk?.basisWhy)}</p>
       <dl>{lines.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
   );
 }

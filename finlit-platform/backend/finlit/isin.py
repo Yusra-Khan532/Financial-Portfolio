@@ -309,7 +309,8 @@ async def resolve(conn, isins: List[str]) -> Dict[str, dict]:
                              "note": f"The exchanges do not list this ISIN; the depository names its issuer {r['issuer']}, as this company is named. Please check"}
                 continue
         status, note = _explain(isin, kind, r["issuer"], r["description"], scheme, etf, listed)
-        out[isin] = {**base, "status": status, "symbol": None, "name": None, "how": None, "note": note}
+        out[isin] = {**base, "status": status, "symbol": None, "name": None, "how": None, "note": note,
+                     "etf": (etf or {}).get("symbol")}   # task #542 (item 14): an ETF's exchange symbol; its page is /etfs/<symbol>
     return out
 
 
@@ -378,6 +379,8 @@ async def security(isin: str, request: Request):
         a = (await resolve(conn, [i])).get(i) or {"isin": i, "status": "not_found", "symbol": None, "note": "No list we hold knows this ISIN."}
     if a.get("symbol") and a.get("status") in ("matched", "check"):
         a["url"] = f"/stocks/{a['symbol']}"
+    elif a.get("etf"):                                   # task #542 (item 14): an ETF opens its one page, not its AMFI scheme code
+        a["url"] = f"/etfs/{a['etf']}"
     elif a.get("scheme"):
         a["url"] = f"/funds/{a['scheme'].get('code')}" if isinstance(a["scheme"], dict) and a["scheme"].get("code") else None
     else:

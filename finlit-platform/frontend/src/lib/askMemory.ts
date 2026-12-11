@@ -3,6 +3,7 @@
 // sees them in the panel's Chat History and manages them in Account > FinLit AI. Visitors and Basic keep the browser-only list (askExplorer.loadRecent).
 import { apiGet, apiSend } from "./api";
 import { RANK, type Plan } from "./ui";
+import { dateFormat } from "./format";
 
 export type AskHistoryItem = { id: number; askedAt: string; topic: string; subjectKind: string; subjectId: string; intent: string; question: string };
 export type AskHistory = { items: AskHistoryItem[]; count: number; remember: boolean; retentionDays: number; maxRows: number };
@@ -41,7 +42,7 @@ export function subjectLabel(i: Pick<AskHistoryItem, "subjectKind" | "subjectId"
   const id = i.subjectId;
   switch (i.subjectKind) {
     case "company": return id || "A company";
-    case "fund": return id && id !== "all" ? `Fund ${id}` : "Funds";
+    case "fund": return id && id !== "all" ? `Fund ${id}` : "Mutual funds";
     case "etf": return id && id !== "all" ? `ETF ${id}` : "ETFs";
     case "sector": return !id || id === "all" ? "Sectors" : `${SECTOR[id] ?? id.replace(/[_-]/g, " ")} sector`;
     case "economy": return "Economy";
@@ -55,5 +56,5 @@ export function subjectLabel(i: Pick<AskHistoryItem, "subjectKind" | "subjectId"
 /** "23 Nov 2026" in India time. */
 export const askedOn = (iso: string): string => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  return Number.isNaN(d.getTime()) ? "" : dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(d);
 };

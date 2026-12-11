@@ -1,5 +1,5 @@
 // Account calls. Each returns plain data or throws ApiError (with the server's code in `.body.status`).
-import { apiGet, apiSend } from "./api";
+import { ApiError, apiGet, apiSend } from "./api";
 import type { Holding, Portfolio } from "./portfolio";
 import type { User } from "./auth";
 import type { Prefs } from "./prefs";
@@ -29,6 +29,12 @@ export const mfaEnable = (code: string) => apiSend("POST", "/api/me/mfa/enable",
 export const mfaDisable = (code: string) => apiSend("POST", "/api/me/mfa/disable", { code });
 export const deleteAccount = (password: string) => apiSend("DELETE", "/api/me", { password });
 export const requestPlan = (plan: "mfetf" | "equity" | "combined" | "gold" | "platinum" | "free", note?: string) => apiSend("POST", "/api/me/plan-request", { plan, note });
+/** Task #631 H11: the plan table's "Notify me" for a signed-in member registers in place (landing/golive.js notifyA): the same plan request as the
+ *  account's Plan tab, noted as coming from the table. "included" when the member's plan already has it (the server's 409); "failed" otherwise, and
+ *  the table then opens the Plan tab instead. */
+export const notifyPlan = (plan: string): Promise<"requested" | "included" | "failed"> =>
+  requestPlan(plan as Parameters<typeof requestPlan>[0], "Notify me, from the plan table")
+    .then(() => "requested" as const, (e: unknown) => (e instanceof ApiError && e.status === 409 ? "included" as const : "failed" as const));
 
 export type SavedState = { portfolio?: { holdings?: Holding[]; portfolios?: Portfolio[] }; watchlist: { lists?: { id: string; name: string; symbols: string[] }[]; meta?: Record<string, { note?: string; target?: number; added: number }> }; screens: { name: string; state: unknown }[]; prefs: Partial<Prefs> };
 export const loadState = () => apiGet<SavedState>("/api/me/state");
@@ -54,7 +60,9 @@ export type DbWake = { available: boolean; wakesToday: number | null; awakeMinut
 /** Task #281: every fund data gap of the active schemes, counted each time the Data health panel opens (null when the count could not be read). */
 export type FundGaps = { active: number; at: string; gaps: { key: string; label: string; count: number; of: number; among: string; fix: string; examples: string[] }[] };
 export type DataHealth = { fundGaps?: FundGaps | null; coverage?: { byState: Record<string, number>; mismatches: { symbol: string; lines: string[]; at: string }[]; providerEmpty: { symbol: string; name: string | null }[] }; universe: number; loaded: number; scored: number; queued: number; lastLoad: string | null; calendars?: { resultsAt: string | null; resultsThrough: string | null; ipoAt: string | null }; runs24h: Record<string, number>; /** Task #283 PR C: listed companies with the retired overall score but no FinLit Prism score (admin only). */ prismGap?: { listed: number; retiredScored: number; prismScored: number; retiredNoPrism: number } | null; recentProblems: { symbol: string; status: string; at: string; detail: string }[]; funds?: { etf: { n: number; active: number; last: string | null } | null; mf: { n: number; active: number; with_history: number; last: string | null } | null }; clientIp?: { header: string | null; chain: string | null; peer: string | null; resolved: string }; dbWake?: DbWake; resultsLight?: { days: number; declared: number; filled: number; fromFullReport: number; fromLightRow: number; awaitingProvider: number; awaitingOurs: number } | null; integrity?: { at: string; level: "green" | "amber" | "red"; sampled: number; checks: { key: string; label: string; level: "green" | "amber" | "red"; checked: number; bad: number; message: string; examples: string[] }[] } | null };
-export type MonCheck = { key: string; name: string; group: string; up: boolean | null; latencyMs: number | null; checkedAt: string | null; goodPct: number | null; checks: number; errors: string[] };
+export type MonCheck = { key: string; name: string; group: string; up: boolean | null; latencyMs: number | null; checkedAt: string | null; goodPct: number | null; checks: number; errors: string[];
+  /** false: an internal check (background jobs, the API's own health, security) the public /status page leaves out; it lists them for admins only */
+  public?: boolean };
 export type Monitoring = { checks: MonCheck[]; note: string | null; incidents: { name: string; type: string; at: string }[]; failingJobs: string[];
   outside: { ok: boolean; status: number | null; ms: number | null; version: string | null; failsInARow: number; at: string } | null;
   outsideRecent: { ok: boolean; at: string }[];

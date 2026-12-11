@@ -1,7 +1,10 @@
 // Blocks 8 to 12: Results today, Filings and news, IPOs open now, Alerts and saved screens, Term of the day (with Your bookmark, task #315).
 import { SentimentChip } from "../SentimentChip";   // task #365
+import { SENT_HELP } from "../../lib/sentiment";
+import { Icon } from "../../lib/icons";
+import "../../styles/filings609.css";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useFeed, who } from "../../lib/feed";
 import { useIpos } from "../../lib/ipo";
 import { useAlerts } from "../../lib/alerts";
@@ -15,6 +18,7 @@ import { buttonClass } from "../ui";
 import { usePrefs } from "../../lib/prefs";
 import { removeBookmark } from "../../lib/wordOfDay";
 import "../../styles/word-of-day.css";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export function ResultsToday({ symbols }: { symbols: string[] }) {
   const [scope] = useScope("resultstoday", symbols.length > 0);   // task #316: chosen with the From dropdown in the section heading
@@ -32,15 +36,43 @@ export function ResultsToday({ symbols }: { symbols: string[] }) {
   );
 }
 
+/** Task #609: the score's key, as in the team's picture: what the number is and the three colours, with the site's own edges (lib/sentiment bandOf;
+ *  the two "clearly" bands are the strong shades of the same colours). The full reading is the (i)'s tooltip. */
+export function SentKey() {
+  return (
+    <div className="dsh-fk" role="note" aria-label="Sentiment score key">
+      <span className="dsh-fk-h" title={SENT_HELP}><Icon name="info" /><b>Sentiment score:</b> AI score from −1 to +1</span>
+      <span className="dsh-fk-i p"><i aria-hidden="true" />Positive (≥ +0.10)</span>
+      <span className="dsh-fk-i n"><i aria-hidden="true" />Neutral (−0.10 to +0.10)</span>
+      <span className="dsh-fk-i m"><i aria-hidden="true" />Negative (≤ −0.10)</span>
+    </div>
+  );
+}
+
+/** Task #609 (the team's first picture): a table, Company / Update · Sentiment · Time, each filing on one row: logo, name and type tag over the one-line
+ *  summary; the score as an arrow, the signed number and its word, coloured by band; the day. On a phone each row stacks (name and day, the summary,
+ *  the score). The whole row opens News, as before. */
 export function Filings({ symbols }: { symbols: string[] }) {
   const [scope] = useScope("filings", symbols.length > 0);
   const q = useFeed("news", { symbols: scope === "mine" ? symbols : [], limit: 40 });
   const today = istToday(), items = dedupeFilings(q.data || []).slice(0, 20);
   const more = useShowMore(items, 5, scope);
+  const nav = useNavigate();
   return (
-    <Card id="filings" title="Filings and news" sub="Exchange filings, newest first">
+    <Card id="filings" title="Filings and news" sub="Exchange filings, press releases and key updates" right={items.length ? <SentKey /> : null}>
       {q.isLoading ? <Rows n={5} h={46} /> : q.isError ? <p className="dsh-note">Filings are not available right now.</p> : !items.length ? <p className="dsh-note">{scope === "mine" ? "No new filings for your stocks." : "No new exchange filings yet."}</p> :
-        <><div className="dsh-lines" id="dsh-filings-list">{more.visible.map((x) => <Link key={x.id} to="/news" className="dsh-line2 f" title={filingLine(x)}><span className="hd">{x.symbol && !/^\d+$/.test(x.symbol) && <CoLogo symbol={x.symbol} name={x.company || x.symbol} size={22} />}<b>{who(x) || "Market"}</b><i className="dsh-tag">{filingTag(x)}</i><SentimentChip s={x.sentiment} word={false} /><em>{shortDay(x.date, today)}</em></span><span className="tx dsh-1line">{filingLine(x)}</span></Link>)}</div>
+        <><table className="dsh-ft" id="dsh-filings-list">
+          <thead><tr><th className="fp-l" scope="col">Company / Update</th><th scope="col"><span className="dsh-ft-sh" title={SENT_HELP}>Sentiment <Icon name="info" /></span></th><th scope="col">Time</th></tr></thead>
+          <tbody>{more.visible.map((x) => (
+            <tr key={x.id} onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) nav("/news"); }}>
+              <td className="fp-l"><Link to="/news" className="dsh-ft-co" title={filingLine(x)}>
+                <span className="lg">{x.symbol && !/^\d+$/.test(x.symbol) ? <CoLogo symbol={x.symbol} name={x.company || x.symbol} size={28} /> : null}</span>
+                <span className="nm"><span className="hd"><b>{who(x) || "Market"}</b><i className="dsh-tag">{filingTag(x)}</i></span><span className="tx dsh-1line">{filingLine(x)}</span></span>
+              </Link></td>
+              <td className="dsh-ft-s">{x.sentiment ? <SentimentChip s={x.sentiment} /> : <span className="dsh-ft-none" title="Not read yet">—</span>}</td>
+              <td className="dsh-ft-t">{shortDay(x.date, today)}</td>
+            </tr>))}</tbody>
+        </table>
           <ShowMoreButton more={more} noun="filing" controls="dsh-filings-list" /></>}
       <Link className="dsh-link foot" to="/news">All news and filings →</Link>
     </Card>
@@ -54,18 +86,18 @@ export function Ipos() {
   const detail = (i: (typeof all)[number]) => {
     const band = i.priceHigh ? (i.priceLow && i.priceLow < i.priceHigh ? `Price band ₹${nf(i.priceLow, 0)} to ₹${nf(i.priceHigh, 0)}` : `Price band up to ₹${nf(i.priceHigh, 0)}`) : "";
     const when = i.status === "open" ? (i.closeDate ? `closes ${shortDay(i.closeDate, today)}` : "") : `opens ${shortDay(i.openDate, today)}`;
-    return [band, when].filter(Boolean).join(" · ") || "Details soon";
+    return [band, when].filter(Boolean).map(afterDot).join(" · ") || "Details soon";
   };
   // task #195: with no IPO (or no IPO data), the card is a one-line strip
   if (!q.isLoading && (q.isError || !list.length)) return (
     <section className="dsh-card dsh-strip dsh-strip1" aria-labelledby="dsh-ipos">
-      <h2 id="dsh-ipos" className="t">IPOs open now</h2>
+      <h2 id="dsh-ipos" className="t">IPO open now</h2>
       <p className="m">{q.isError ? "IPO details are not available right now." : "No IPO is open or announced right now."}</p>
       <Link className="dsh-btn" to="/ipo">IPO calendar →</Link>
     </section>
   );
   return (
-    <Card id="ipos" title="IPOs open now">
+    <Card id="ipos" title="IPO open now">
       {q.isLoading ? <Rows n={2} h={44} /> : <div className="dsh-lines">{list.map((i) => <Link key={i.id} to="/ipo" className="dsh-ipo"><b>{titleCase(i.name)}</b><span>{detail(i)}</span></Link>)}</div>}
       <Link className="dsh-link foot" to="/ipo">IPO calendar →</Link>
     </Card>
@@ -98,7 +130,7 @@ export function Learn() {
   const t = g?.termOfTheDay() ?? null;   // task #315: the same word as the header's Word of the Day (India calendar day, no repeats in a cycle)
   return (
     <section className="dsh-card dsh-term dsh-tool" aria-labelledby="dsh-learn">
-      {!t ? <Rows n={3} h={28} /> : <><div className="dsh-kicker">Term of the day · {t.topic}</div><h2 id="dsh-learn">{t.term}</h2><p className="dsh-p">{t.meaning}</p><Link className="dsh-link foot" to={"/glossary#" + t.id}>Open the glossary →</Link>
+      {!t ? <Rows n={3} h={28} /> : <><div className="dsh-kicker">Term of the day · {capFirst(t.topic)}</div><h2 id="dsh-learn">{t.term}</h2><p className="dsh-p">{t.meaning}</p><Link className="dsh-link foot" to={"/glossary#" + t.id}>Open the glossary →</Link>
         <YourBookmarks terms={g!.TERMS} /></>}
     </section>
   );

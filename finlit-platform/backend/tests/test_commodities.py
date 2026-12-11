@@ -532,7 +532,7 @@ async def test_worker_pass_writes_redis_and_the_page_builds_from_it(store):
         assert (await w.tick(NOW + timedelta(seconds=5))) == {}                                  # nothing is due again after 5 seconds
         assert len((await w.tick(NOW + timedelta(seconds=11))).keys() & {"mcx"}) == 1             # MCX again after 10 seconds, vendors not yet
     asked = fake.asked[0]
-    assert ("MCX_COMM", ids["GOLD DEC FUT"]) in asked and ("MCX_COMM", ids["GOLD FEB FUT"]) in asked and len(asked) == len(set(asked)) == 12   # six symbols, two contracts each
+    assert ("MCX_COMM", ids["GOLD DEC FUT"]) in asked and ("MCX_COMM", ids["GOLD FEB FUT"]) in asked and len(asked) == len(set(asked)) == 14   # seven symbols of the file (task #460: KAPAS too), two contracts each; GOLDM is a variant, not asked
     assert all(seg == "MCX_COMM" for seg, _ in asked)
     raw = {k: json.loads(await store.redis.get(k)) for k in (cm.K_MCX, cm.K_INTL, cm.K_CFG)}
     assert raw[cm.K_MCX]["items"]["GOLD"]["name"] == "GOLD DEC FUT" and D(raw[cm.K_INTL]["quotes"]["gold"]["usd"]) == D("4032.30")
@@ -587,3 +587,23 @@ async def test_cycle_runner_does_nothing_without_a_source_and_never_raises():
     assert await runner.run(S(), object()) == {}          # no provider configured: nothing to do, nothing asked again
     assert await runner.run(S(), object()) == {}
     await runner.close()
+
+
+def test_a_near_month_contract_nobody_traded_gives_way_to_the_next_one_that_did():
+    """Task #460 re-check (founder's check, 29 Nov): STEELREBAR, COTTON, KAPAS, COTTONOIL and SUNOIL NOV FUT showed a round reference price with no
+    trade time; the December contracts had traded. The nearer contract is kept only when it traded, or when neither did."""
+    near, nxt = {"security_id": "n", "display_name": "COTTON NOV FUT"}, {"security_id": "x", "display_name": "COTTON DEC FUT"}
+    none, fri = {"last_trade_time": "01/01/1980 00:00:00"}, {"last_trade_time": "27/11/2026 16:59:53"}
+    assert cm.choose([near, nxt], {"n": none, "x": fri}, None)["display_name"] == "COTTON DEC FUT"
+    assert cm.choose([near, nxt], {"n": fri, "x": fri}, None)["display_name"] == "COTTON NOV FUT"        # both traded: the volume rule, as before
+    assert cm.choose([near, nxt], {"n": none, "x": none}, None)["display_name"] == "COTTON NOV FUT"      # neither traded: the nearest
+
+
+def test_a_price_with_no_trade_behind_it_is_never_called_the_last_traded_price():
+    sat = at(2026, 10, 24, 12, 0)                                                         # MCX closed for the weekend
+    b = cm.build(settings(), sat, mcx_blob(COPPER=reading(price="1350.55", prev=None, traded=None, name="COPPER OCT FUT", sid="2")), intl_blob(), CFG, sat.timestamp() - 2)
+    c = item(b, "copper")["mcx"]
+    assert c["price"]["value"] == "1350.55" and c["change"] is None and c["asOf"] is None
+    assert "last traded price" not in c["note"] and c["note"] == "MCX is closed today. No trade is recorded in this contract: the exchange's previous close is shown."
+    g = item(b, "gold")["mcx"]                                                            # a contract that traded keeps the usual note
+    assert g["note"] == "MCX is closed today: the last traded price is shown."

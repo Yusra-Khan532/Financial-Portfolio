@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
-import { BarSeries, CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, LineSeries, LineStyle, PriceScaleMode, createChart, createSeriesMarkers,
+import { BarSeries, CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, LineSeries, LineStyle, PriceScaleMode, createChart, createSeriesMarkers, createTextWatermark,
   type IChartApi, type ISeriesApi, type ISeriesPrimitive, type MouseEventParams, type SeriesType, type Time } from "lightweight-charts";
 import { apiGet, useSection, usePrice, type Peers } from "../../lib/api";
 import { useQueries, useQuery } from "@tanstack/react-query";
@@ -11,8 +11,10 @@ import { ScoreChip, prismParts, scoreView, usePlanModel, usePlanPrism } from "..
 import "../../styles/chartpanel.css";
 import { DISC_EVENTS, type DiscEvent, type DiscLatest } from "../../lib/presets";
 import { themePath } from "../../discovery/model";
-import { dateIN } from "../../lib/format";
-import { EVENT_KEY, axisPrice, rightRoom, behindNote, changeTo, datedWeeks, eventLetter, factValue, factsHeading, levelTitle, legendHead, lineLabel, listClose, singleMark, todayIST, volumeLine, weekOf, weeklyEmas, type Bar } from "./chartPanelParts";
+import { dateIN, dateFormat } from "../../lib/format";
+import { EVENT_KEY, axisPrice, rightRoom, behindNote, changeTo, datedWeeks, dayLong, eventLetter, factValue, factsHeading, levelTitle, legendHead, lineLabel, listClose, singleMark, todayIST, volumeLine, weekOf, weeklyEmas, type Bar } from "./chartPanelParts";
+import { afterDot, capFirst } from "../../lib/dots";
+import { coTitle, shortLabel } from "../../lib/companyLabel";
 
 /** The chart that opens from a row of the stock screeners, built to the 11 Nov design: candles, bars or a line, daily or weekly, volume in its own pane, an Indicators menu
  *  (EMA 9/20/50/200, SMA 10/20/50, volume average, highest volume in 3 months, strength against NIFTY 500, events, the pattern), Compare, Measure and a reset.
@@ -54,6 +56,25 @@ const readInd = (screen?: string): Ind => {   // the reader's choice for this se
 };
 export const num = (n: number | null | undefined, d = 2) => (n == null || !isFinite(n) ? "–" : n.toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d }));
 const css = (v: string, fb: string) => { try { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb; } catch { return fb; } };
+/** Task #621, pack 08 (List + chart, switch p1_listchart): the trading-terminal look is passed as an option from that one view (look="terminal"); every
+ *  other chart that uses this panel draws exactly as before. A colour from the site's tokens with an alpha, for the chart's canvas (which cannot read color-mix). */
+export const withAlpha = (c: string, a: number): string => (/^#[0-9a-f]{6}$/i.test(c.trim()) ? c.trim() + Math.round(a * 255).toString(16).padStart(2, "0") : `rgba(128, 128, 128, ${a})`);
+/** The crosshair's date label on the terminal look: "26 Nov 2026". */
+export const termDay = (t: unknown): string => {
+  if (typeof t === "string") return dayLong(t);
+  if (typeof t === "number") return dayLong(new Date(t * 1000).toISOString().slice(0, 10));
+  const b = t as { year?: number; month?: number; day?: number } | null;
+  return b?.year ? dayLong(`${b.year}-${String(b.month).padStart(2, "0")}-${String(b.day).padStart(2, "0")}`) : "";
+};
+/** The terminal readout: what the bar under the crosshair (or the last bar) holds. */
+export type TermLegend = { tf: string; date: string; o: number | null; h: number | null; l: number | null; c: number; ch: number | null; up: boolean;
+  lines: { label: string; color: string; v: number }[]; vol: string | null; extra: string[] };
+/** The Measure result on the terminal look: "+70.92% · +₹184.13 · 35 sessions · 6 Oct to 26 Nov". */
+export function termMeasure(a: { t: string; p: number }, b: { t: string; p: number }, n: number, weekly: boolean): string {
+  const [x, y] = a.t <= b.t ? [a, b] : [b, a];
+  const pc = (y.p / x.p - 1) * 100, ch = y.p - x.p, sg = (v: number) => (v >= 0 ? "+" : "\u2212");
+  return `${sg(pc)}${num(Math.abs(pc))}% · ${sg(ch)}₹${num(Math.abs(ch))} · ${capFirst(n)} ${weekly ? (n === 1 ? "week" : "weeks") : n === 1 ? "session" : "sessions"} · ${candleDay(x.t)} to ${candleDay(y.t)}`;
+}
 const palette = () => ({ up: css("--gain", "#16a34a"), down: css("--loss", "#dc2626"), text: css("--muted", "#6b7280"), line: css("--border", "#e5e7eb"), strong: css("--border-strong", "#9ca3af"), fg: css("--text", "#111"), bg: css("--s1", "#fff"), gold: css("--gold", "#b8892b") });
 
 /** What a chart-pattern scan found, as the server words it: facts ([label, value]) and the drawing (level, box, pole, swings, bar, dates already worked out). The page never sees a rule. */
@@ -76,7 +97,7 @@ export function DiscBlock({ d, name }: { d: PanelDisc; name: string }) {
       <dl className="cp-facts">
         {!!d.themes?.length && <div><dt>{d.themes.length === 1 ? "Theme" : "Themes"}</dt><dd>{d.themes.join(", ")}</dd></div>}
         <div><dt>Stage it describes</dt><dd>{d.stage || "Not stated"}</dd></div>
-        <div><dt>Filings, 90 days</dt><dd>{DISC_EVENTS.map(([k, l]) => `${l} ${d.ev?.[k] ?? 0}`).join(" · ")}</dd></div>
+        <div><dt>Filings, 90 days</dt><dd>{DISC_EVENTS.map(([k, l]) => `${l} ${d.ev?.[k] ?? 0}`).map(afterDot).join(" · ")}</dd></div>
         <div><dt>Latest filing</dt><dd>{d.latest ? <>{d.latest.el}, {dateIN(d.latest.d)}: {d.latest.l ? <a href={d.latest.l} target="_blank" rel="noreferrer noopener">{d.latest.t}</a> : d.latest.t}</> : "None of these kinds in 90 days"}</dd></div>
       </dl>
       {main && <Link className="cp-dlink" to={`${themePath(main)}?q=${encodeURIComponent(name)}`}>Open in Discover ›</Link>}
@@ -84,7 +105,11 @@ export function DiscBlock({ d, name }: { d: PanelDisc; name: string }) {
 }
 
 /** The day of a candle as "20 Nov" (QA 23 Nov: the panel's price had no date, so a chart a close or two behind the list read as a wrong price). */
-export const candleDay = (t: string): string => { const d = new Date(`${String(t).slice(0, 10)}T00:00:00Z`); return Number.isNaN(d.getTime()) ? String(t) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
+/** Task #394 re-check 3 (founder's check, 29 Nov): the chart library keeps at least 0.5 px per candle by default, so a 3Y chart on daily candles
+ *  (about 745) in the panel's narrow plot showed only its newest ~15 months (HIKAL from 13 Jan 2025, SPORTKING from 2 May 2025) although all three
+ *  years were sent. A smaller minimum lets every range fit its whole history; zooming in still works as before. */
+export const MIN_BAR_SPACING = 0.05;
+export const candleDay = (t: string): string => { const d = new Date(`${String(t).slice(0, 10)}T00:00:00Z`); return Number.isNaN(d.getTime()) ? String(t) : dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(d); };
 
 /** Weekly candles from daily bars: first open, highest high, lowest low, last close, the week's volume, dated on the last trading day. */
 export function toWeekly(b: Bar[]): Bar[] {
@@ -119,8 +144,10 @@ class BoxPrimitive implements ISeriesPrimitive<Time> {
 
 /** `inline` (task #325, List + chart): the panel sits beside the list instead of over the page; it has no close button, keeps no focus trap, and Escape does not
  *  close it. Up and down arrows still move through the list. */
-export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChartEnd }: { row: PanelRow; onClose: () => void; onStep?: (dir: 1 | -1) => void; extra?: React.ReactNode; inline?: boolean;
-  /** task #394 (C11): told the day of this company's last daily candle once the chart has it, so the list can mark a row whose chart is behind */ onChartEnd?: (symbol: string, day: string) => void }) {
+export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChartEnd, look }: { row: PanelRow; onClose: () => void; onStep?: (dir: 1 | -1) => void; extra?: React.ReactNode; inline?: boolean;
+  /** task #394 (C11): told the day of this company's last daily candle once the chart has it, so the list can mark a row whose chart is behind */ onChartEnd?: (symbol: string, day: string) => void;
+  /** task #621, pack 08: "terminal" from the Advanced screener's List + chart only, with p1_listchart on (see withAlpha above) */ look?: "terminal" }) {
+  const term = look === "terminal";
   const [opt, setOpt] = useState(readOpt);
   const [ind, setInd] = useState(() => readInd(row.screen));
   const [cmp, setCmp] = useState<Cmp>({ nifty: false, peers: [] });
@@ -136,24 +163,28 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
   // ?grain=daily whenever D is chosen on 3Y (the founder: "when I click 3Y it switches to 1W"), whatever the stored flag says (it read false for
   // companies whose candles do cover 3Y). The server answers with the weekly 3Y when the candles really do not reach back; then W shows, with the note.
   const wantDaily = opt.range === "3Y" && !opt.weekly;
-  const qRange = usePrice(row.symbol, opt.range);
-  const qDaily = usePrice(row.symbol, opt.range, wantDaily, "daily");
+  const qRange = usePrice(row.symbol, opt.range, true, undefined, term);
+  const qDaily = usePrice(row.symbol, opt.range, wantDaily, "daily", term);
   const noDaily = !!qDaily.data && !qDaily.isPlaceholderData && qDaily.data.grain !== "daily";   // asked for daily, the candles do not cover 3Y: the weekly 3Y it is
   const q = wantDaily && !noDaily ? qDaily : qRange;
   const dailyAvail = opt.range === "3Y" && !noDaily;
-  const q6 = usePrice(row.symbol, "6M");
+  const q6 = usePrice(row.symbol, "6M", true, undefined, term);
   const peers = useSection<Peers>(row.symbol, "peers", menu === "cmp" || cmp.peers.length > 0).data;
   const box = useRef<HTMLDivElement>(null), host = useRef<HTMLDivElement>(null), chart = useRef<IChartApi | null>(null), main = useRef<ISeriesApi<SeriesType> | null>(null);
   const [legend, setLegend] = useState<string[]>([]);
+  const [tleg, setTleg] = useState<TermLegend | null>(null);
   useFocusTrap(box, false);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { if (menu) setMenu(null); else if (!inline) onClose(); return; }
+      if (e.key === "Escape") {
+        if (term) { setMenu(null); setMeasure({ on: false, a: null, out: null }); return; }     // pack 08: Esc closes the menus and clears Measure
+        if (menu) setMenu(null); else if (!inline) onClose(); return;
+      }
       const t = e.target as HTMLElement | null;
       if ((e.key === "ArrowDown" || e.key === "ArrowUp") && onStep && !(t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) { e.preventDefault(); onStep(e.key === "ArrowDown" ? 1 : -1); }
     };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
-  }, [onClose, onStep, menu, inline]);
+  }, [onClose, onStep, menu, inline, term]);
   useEffect(() => { if (!menu) return; const d = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest(".cp-menu")) setMenu(null); }; document.addEventListener("mousedown", d); return () => document.removeEventListener("mousedown", d); }, [menu]);
 
   const needBench = cmp.nifty || ind.rs;
@@ -174,7 +205,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
   const dailyDays = useMemo(() => (canDaily && s ? s.t : s6?.t ?? []), [canDaily, s, s6]);
   // Task #394 (QA of 26 Nov 2026): on weekly candles the lines are WEEKLY averages, worked out on the company's whole weekly history (the MAX chart)
   // and read on each week shown; the daily EMA read at a week's end (the same figure as the daily view) is never shown on a weekly chart.
-  const qMax = usePrice(row.symbol, "MAX", weekly);
+  const qMax = usePrice(row.symbol, "MAX", weekly, undefined, term);
   const maxSeries = qMax.data?.series;
   const wEma = useMemo(() => weeklyEmas(maxSeries), [maxSeries]);
   const bars = useMemo(() => {
@@ -201,21 +232,29 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
     const el = host.current;
     if (!el || !bars.length) return () => undefined;
     const pal = palette();
+    const dark = term && typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "dark";
     const c = createChart(el, {
+      ...(term ? { localization: { timeFormatter: termDay } } : {}),
       autoSize: true,
       layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: pal.text, attributionLogo: false, panes: { enableResize: true, separatorColor: pal.line, separatorHoverColor: pal.strong } },
-      grid: { vertLines: { visible: false }, horzLines: { visible: false } }, crosshair: { mode: CrosshairMode.Normal, vertLine: { color: pal.strong, labelBackgroundColor: pal.strong }, horzLine: { color: pal.strong, labelBackgroundColor: pal.strong } },
+      grid: { vertLines: { visible: false }, horzLines: term ? { visible: true, color: withAlpha(pal.line, 0.6) } : { visible: false } },
+      crosshair: term ? { mode: CrosshairMode.Normal, vertLine: { color: pal.strong, style: LineStyle.Dashed, labelBackgroundColor: pal.fg }, horzLine: { color: pal.strong, style: LineStyle.Dashed, labelBackgroundColor: pal.fg } }
+        : { mode: CrosshairMode.Normal, vertLine: { color: pal.strong, labelBackgroundColor: pal.strong }, horzLine: { color: pal.strong, labelBackgroundColor: pal.strong } },
       rightPriceScale: { borderColor: pal.line, mode: compareOn ? PriceScaleMode.Percentage : log ? PriceScaleMode.Logarithmic : PriceScaleMode.Normal },
-      timeScale: { borderColor: pal.line, rightOffset: 4, minimumHeight: 28, fixLeftEdge: true, tickMarkFormatter: dayTick },     // C7: no empty slots left of the first candle
+      timeScale: { borderColor: pal.line, rightOffset: 4, minimumHeight: 28, fixLeftEdge: true, minBarSpacing: MIN_BAR_SPACING, tickMarkFormatter: dayTick },     // C7: no empty slots left of the first candle
     });
     chart.current = c;
     const T = (t: string) => t as Time;
     const pf = compareOn ? {} : { priceFormat: { type: "custom" as const, formatter: axisPrice, minMove: 0.01 } };   // C3: "14,000", not "14000.00"; the volume scale keeps K and M
     let m: ISeriesApi<SeriesType>;
-    if (mode === "line") { m = c.addSeries(LineSeries, { ...pf, color: pal.up, lineWidth: 2, priceLineStyle: LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), value: b.c }))); }
-    else if (mode === "bars") { m = c.addSeries(BarSeries, { ...pf, upColor: pal.up, downColor: pal.down, priceLineStyle: LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
-    else { m = c.addSeries(CandlestickSeries, { ...pf, upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down, priceLineStyle: LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
+    if (mode === "line") { m = c.addSeries(LineSeries, { ...pf, color: pal.up, lineWidth: 2, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), value: b.c }))); }
+    else if (mode === "bars") { m = c.addSeries(BarSeries, { ...pf, upColor: pal.up, downColor: pal.down, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
+    else { m = c.addSeries(CandlestickSeries, { ...pf, upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
     main.current = m;
+    if (term) {      // pack 08: the company's symbol, faint (4.5%), behind the candles
+      try { const fontSize = parseFloat(getComputedStyle(el).getPropertyValue("--p1lc-wm")) || 64;   // the canvas text size comes from listchart.css (smaller on a phone)
+        createTextWatermark(c.panes()[0], { horzAlign: "center", vertAlign: "center", lines: [{ text: shortLabel(row as never), color: withAlpha(pal.fg, 0.045), fontSize, fontStyle: "800" }] }); } catch { /* the chart draws without it */ }
+    }
 
     // volume in pane 1 (its divider drags), with the 20-bar average and the highest-volume-in-3-months bars in blue
     let pane = 1;
@@ -225,7 +264,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       const lookback = weekly ? 13 : 63;
       vol.setData(bars.filter((b) => b.v != null).map((b, i, arr) => {
         const hi = ind.hiVol && arr.slice(Math.max(0, i - lookback + 1), i + 1).every((x) => (x.v as number) <= (b.v as number));
-        return { time: T(b.t), value: b.v as number, color: hi ? "#2563eb" : (b.c >= (b.o ?? b.c) ? pal.up : pal.down) + "99" };
+        return { time: T(b.t), value: b.v as number, color: hi ? "#2563eb" : (b.c >= (b.o ?? b.c) ? pal.up : pal.down) + (term ? (dark ? "73" : "52") : "99") };     // pack 08: 32% (45% dark)
       }));
       if (ind.volAvg) {
         const vs = vols.map((v) => v ?? 0), avg = smaOf(vs, 20);
@@ -256,6 +295,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
         .setData(benchRows.filter((r) => byDay.has(r.d)).map((r) => ({ time: T(r.d), value: ((byDay.get(r.d) as number) / first) / (r.c / base.c) * 100 })));
       c.priceScale("right", pane).applyOptions({ mode: PriceScaleMode.Normal });
       c.panes()[pane]?.setStretchFactor(1);
+      if (term) c.panes()[pane]?.setHeight?.(90);      // pack 08: the strength pane is 90 px
     }
     type Mk = { time: Time; position: "aboveBar" | "belowBar"; color: string; shape: "circle" | "arrowUp" | "arrowDown"; text: string };
     const marks: Mk[] = evs.map((x) => ({ time: T(x.d), position: "aboveBar" as const, color: pal.gold, shape: "circle" as const, text: x.txt }));
@@ -300,12 +340,21 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       if (!b || i == null) { setLegend([]); return; }
       const out = [legendHead(bars, i, weekly, today, num)];
       const ls = LINES.filter((L) => ind[L.k]).map((L) => { const v = L.src === "sma" ? smaOf(closes, L.n)[i] : b.e[L.k]; return v == null ? null : `${lineLabel(L.src, L.n, weekly)} ${num(v)}`; }).filter(Boolean) as string[];
-      if (ls.length) out.push(ls.join(" · "));
+      if (ls.length) out.push(ls.map(afterDot).join(" · "));
       const vl = volumeLine(bars, i, weekly, today, s6 ? { t: s6.t, v: s6.v } : null); if (vl) out.push(vl);
       if (cmp.nifty && benchRows.length) { const r = benchRows.find((x) => x.d === b.t), f = benchRows[0]; if (r && f) out.push(`NIFTY 500 ${num((r.c / f.c - 1) * 100)}% since ${f.d}`); }
       const ev = evs.filter((x) => x.d === b.t).map((x) => x.a.title || x.a.type);     // C4: the event's name on its day
       if (ev.length) out.push(`Event: ${ev.join("; ")}`);
       setLegend(out);
+      if (term) {       // pack 08: the same figures, laid out as a terminal legend over the chart
+        const prev = i > 0 ? bars[i - 1].c : null;
+        const tl = LINES.filter((L) => ind[L.k]).map((L) => { const v = L.src === "sma" ? smaOf(closes, L.n)[i] : b.e[L.k]; return v == null ? null : { label: lineLabel(L.src, L.n, weekly), color: L.color, v }; }).filter((x): x is { label: string; color: string; v: number } => x != null);
+        const extraLines: string[] = [];
+        if (cmp.nifty && benchRows.length) { const r = benchRows.find((x) => x.d === b.t), f = benchRows[0]; if (r && f) extraLines.push(`NIFTY 500 ${num((r.c / f.c - 1) * 100)}% since ${dayLong(f.d)}`); }
+        if (ev.length) extraLines.push(`Event: ${ev.join("; ")}`);
+        setTleg({ tf: weekly ? "1W" : "1D", date: weekly ? `Week to ${dayLong(b.t)}` : dayLong(b.t), o: b.o, h: b.h, l: b.l, c: b.c, ch: prev ? (b.c / prev - 1) * 100 : null,
+          up: b.c >= (b.o ?? prev ?? b.c), lines: tl, vol: vl, extra: extraLines });
+      }
     };
     c.subscribeCrosshairMove(show);
     show({} as MouseEventParams<Time>);
@@ -317,17 +366,19 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
         const pt = { t: String(p.time), p: price as number };
         if (!ms.a) return { ...ms, a: pt, out: "Click the end point" };
         const i1 = idx.get(ms.a.t) ?? 0, i2 = idx.get(pt.t) ?? 0, ch = pt.p - ms.a.p, pc = (pt.p / ms.a.p - 1) * 100;
-        return { on: false, a: null, out: `${ms.a.t} → ${pt.t}:  ${ch >= 0 ? "+" : ""}${num(pc)}%  ·  ${ch >= 0 ? "+" : "−"}₹${num(Math.abs(ch))}  ·  ${Math.abs(i2 - i1)} ${weekly ? "weeks" : "sessions"}` };
+        if (term) return { on: false, a: null, out: termMeasure(ms.a, pt, Math.abs(i2 - i1), weekly) };
+        return { on: false, a: null, out: `${ms.a.t} → ${pt.t}:  ${ch >= 0 ? "+" : ""}${num(pc)}%  ·  ${ch >= 0 ? "+" : "−"}₹${num(Math.abs(ch))}  ·  ${capFirst(Math.abs(i2 - i1))} ${weekly ? "weeks" : "sessions"}` };
       });
     });
     return () => { ro?.disconnect(); c.remove(); chart.current = null; main.current = null; };
   // the chart is drawn again when the data, the view or the choices change; colour changes on a theme switch go through applyOptions below
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bars, mode, weekly, log, ind, cmp, compareOn, bq.data, evs, row.draw, s6, pq.map((x) => x.dataUpdatedAt).join(",")]);
+  }, [bars, mode, weekly, log, ind, cmp, compareOn, bq.data, evs, row.draw, s6, term, term ? theme : null, pq.map((x) => x.dataUpdatedAt).join(",")]);
   useEffect(() => build(), [build]);
 
   // a theme switch while the panel is open: new colours through applyOptions, without redrawing or losing the zoom
   useEffect(() => {
+    if (term) return;        // the terminal look is drawn again on a theme switch (its watermark and labels take the new colours)
     const id = requestAnimationFrame(() => {
       const c = chart.current, m = main.current; if (!c) return;
       const pal = palette();
@@ -336,7 +387,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       if (m) m.applyOptions(mode === "line" ? { color: pal.up } as never : { upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down } as never);
     });
     return () => cancelAnimationFrame(id);
-  }, [theme, mode]);
+  }, [theme, mode, term]);
 
   const ret = (d: number) => {            // the change over the last 1 or 3 months, from the 6-month daily series
     const t = q6.data?.series?.t, c = q6.data?.series?.c; if (!t?.length || !c) return null;
@@ -360,27 +411,8 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
   const reset = () => { touch(defaultIndicators(row.screen)); setCmp({ nifty: false, peers: [] }); setLog(false); setOpt((o) => ({ ...o, mode: "candles", weekly: false })); setMeasure({ on: false, a: null, out: null }); chart.current?.timeScale().fitContent(); };
   const peerList = (peers?.symbols ?? []).filter((p) => p !== row.symbol).slice(0, 8);
   const pct = (v: number | null) => v == null ? null : <span className={v >= 0 ? "up" : "dn"}>{v >= 0 ? "+" : ""}{num(v)}%</span>;
-  return (
-    <aside className={"cp" + (inline ? " cp-inline" : "")} ref={box} role="complementary" aria-label={`${row.name || row.symbol} chart`}>
-      <header className="cp-h">
-        <CoLogo symbol={row.symbol} name={row.name} size={32} />
-        <div className="cp-t"><b>{row.name || row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${row.sector}` : ""}</small></div>
-        {onStep && <span className="cp-nav" role="group" aria-label="Move between companies"><button type="button" onClick={() => onStep(-1)} aria-label="Previous company (up arrow)" title="Previous company (↑)">↑</button><button type="button" onClick={() => onStep(1)} aria-label="Next company (down arrow)" title="Next company (↓)">↓</button></span>}
-        {!inline && <button type="button" className="cp-x" onClick={onClose} aria-label="Close chart">×</button>}
-      </header>
-      <div className="cp-p">{lc ? <><b>₹{num(lc.price)}</b><small className="cp-asof" title={`The list's official close of ${candleDay(lc.day)}, the same day as the list`}>{candleDay(lc.day)} close</small></>
-        : !lastBar && row.priceOn != null && row.listDay ? <><b>₹{num(row.priceOn)}</b><small className="cp-asof" title={`The list's official close of ${candleDay(row.listDay)}`}>{candleDay(row.listDay)} close</small></>
-        : <><b>₹{num(lastBar?.c ?? row.price)}</b>{!lastBar && row.price != null && <small className="cp-asof" title="The price in the list; the chart's close shows when it has loaded">list price</small>}{lastBar && <small className="cp-asof" title="The chart's last candle. The list beside it shows the latest close, which can be newer while this chart is refreshed.">close of {candleDay(lastBar.t)}</small>}</>}
-        {r1 != null && <span title={lc ? `Change over the month to ${candleDay(lc.day)}` : "Change over the last month"}>1M {pct(r1)}</span>}{r3 != null && <span title={lc ? `Change over the 3 months to ${candleDay(lc.day)}` : "Change over the last 3 months"}>3M {pct(r3)}</span>}
-        {chg != null && opt.range !== "1M" && <span className="cp-rng" title={`Change over the chart range (${opt.range})`}>{opt.range} {pct(chg)}</span>}
-        {/* task #394 re-check (28 Nov): on 1M the range's figure is the 1M one already shown; an invisible copy keeps the header the same width, so it
-            wraps the same way and the buttons below do not jump 37px between 1M and the other ranges */}
-        {chg != null && opt.range === "1M" && <span className="cp-rng cp-ghost" aria-hidden="true" data-t={`1M ${chg >= 0 ? "+" : ""}${num(chg)}%`} />}
-        {model && <ScoreChip className="cp-badge" v={scoreView(prismMap[row.symbol])} />}</div>
-      {note && <p className="cp-note" role="note"><b>{note[0]}</b> {note[1]}</p>}
-      {!!row.facts?.filter(([, v]) => v != null).length && <div className="cp-fbox" aria-label="What the chart shows"><b>{factsHeading(row.factsAsOf)}</b>
-        <dl className="cp-facts">{row.facts.filter(([, v]) => v != null).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{factValue(k, v)}</dd></div>)}</dl></div>}
-      <div className="cp-bar" role="group" aria-label="Chart range and tools">
+  // pack 08: the same two groups of controls, on one row in the terminal look and on two rows otherwise (the markup is unchanged without it)
+  const rangeTools = <>
         <span className="cp-seg" role="group" aria-label="Daily or weekly">
           <button type="button" className={!weekly ? "on" : ""} aria-pressed={!weekly} disabled={!canDaily && !dailyAvail} title={canDaily || dailyAvail ? "Daily candles" : opt.range === "3Y" ? "This company's daily candles do not reach back three years" : "5Y and MAX are shown as weekly candles"} onClick={() => setOpt((o) => ({ ...o, weekly: false }))}>D</button>
           <button type="button" className={weekly ? "on" : ""} aria-pressed={weekly} onClick={() => setOpt((o) => ({ ...o, weekly: true }))} title="Weekly candles">W</button></span>
@@ -388,8 +420,8 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
           {(["candles", "bars", "line"] as Mode[]).map((m) => <button type="button" key={m} className={mode === m ? "on" : ""} aria-pressed={mode === m} disabled={m !== "line" && bars.length > 0 && !hasOHL} onClick={() => setOpt((o) => ({ ...o, mode: m }))}>{m[0].toUpperCase() + m.slice(1)}</button>)}</span>
         <span className="cp-seg" role="group" aria-label="Range">
           {RANGES.map((r) => <button type="button" key={r} className={opt.range === r ? "on" : ""} aria-pressed={opt.range === r} onClick={() => setOpt((o) => ({ ...o, range: r }))}>{r}</button>)}</span>
-      </div>
-      <div className="cp-bar" role="group" aria-label="Lines, compare and measure">
+  </>;
+  const lineTools = <>
         <span className="cp-menu"><button type="button" className={"cp-dd" + (menu === "ind" ? " on" : "")} aria-haspopup="true" aria-expanded={menu === "ind"} onClick={() => setMenu(menu === "ind" ? null : "ind")}>Indicators ▾</button>
           {menu === "ind" && <div className="cp-pop" role="group" aria-label="Indicators">
             {LINES.map((L) => { const lock = L.k === "ema200" && hasLock("ema200"); return <label key={L.k} className={lock ? "lk" : ""}><input type="checkbox" checked={ind[L.k] && !lock} disabled={lock} onChange={() => tog(L.k)} /><i style={{ background: L.color }} />{lineLabel(L.src, L.n, weekly)}{lock ? " (paid plans)" : ""}</label>; })}
@@ -409,14 +441,48 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
         <button type="button" className={log ? "on" : ""} aria-pressed={log} disabled={compareOn} title={compareOn ? "Percent scale is on while comparing" : "Logarithmic price scale"} onClick={() => setLog((v) => !v)}>Log</button>
         <button type="button" className={measure.on ? "on" : ""} aria-pressed={measure.on} onClick={() => setMeasure((m) => ({ on: !m.on, a: null, out: m.on ? null : "Click the start point" }))}>Measure</button>
         <button type="button" onClick={reset} aria-label="Reset the chart" title="Reset the chart">↺</button>
-      </div>
+  </>;
+  const hostEl = (
+  <div className="cp-c" ref={host}>
+    {q.isLoading && <p className="cp-m">{prep ? "Preparing this company's chart…" : busy ? "Many company charts are being prepared right now. This one is next in line and opens here on its own." : "Loading the chart…"}</p>}
+    {!q.isLoading && !bars.length && <p className="cp-m">{q.isError ? (prep ? "Preparing this company's chart. It is taking longer than usual." : busy ? "Many company charts are being prepared right now, so this one is not ready yet. Please try again in a minute." : "The chart could not be loaded.") : "No price history yet for this company."}{q.isError && <button type="button" className="btn" onClick={() => q.refetch()}>Try again</button>}</p>}
+  </div>);
+  return (
+    <aside className={"cp" + (inline ? " cp-inline" : "") + (term ? " p1lc-cp" : "")} ref={box} role="complementary" aria-label={`${row.name || row.symbol} chart`}>
+      <header className="cp-h">
+        <CoLogo symbol={row.symbol} name={row.name} size={32} />
+        <div className="cp-t"><b>{row.name || row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${capFirst(row.sector)}` : ""}</small></div>
+        {onStep && <span className="cp-nav" role="group" aria-label="Move between companies"><button type="button" onClick={() => onStep(-1)} aria-label="Previous company (up arrow)" title="Previous company (↑)">↑</button><button type="button" onClick={() => onStep(1)} aria-label="Next company (down arrow)" title="Next company (↓)">↓</button></span>}
+        {!inline && <button type="button" className="cp-x" onClick={onClose} aria-label="Close chart">×</button>}
+      </header>
+      <div className="cp-p">{lc ? <><b>₹{num(lc.price)}</b><small className="cp-asof" title={`The list's official close of ${candleDay(lc.day)}, the same day as the list`}>{candleDay(lc.day)} close</small></>
+        : !lastBar && row.priceOn != null && row.listDay ? <><b>₹{num(row.priceOn)}</b><small className="cp-asof" title={`The list's official close of ${candleDay(row.listDay)}`}>{candleDay(row.listDay)} close</small></>
+        : <><b>₹{num(lastBar?.c ?? row.price)}</b>{!lastBar && row.price != null && <small className="cp-asof" title="The price in the list; the chart's close shows when it has loaded">list price</small>}{lastBar && <small className="cp-asof" title="The chart's last candle. The list beside it shows the latest close, which can be newer while this chart is refreshed.">close of {candleDay(lastBar.t)}</small>}</>}
+        {r1 != null && <span title={lc ? `Change over the month to ${candleDay(lc.day)}` : "Change over the last month"}>1M {pct(r1)}</span>}{r3 != null && <span title={lc ? `Change over the 3 months to ${candleDay(lc.day)}` : "Change over the last 3 months"}>3M {pct(r3)}</span>}
+        {chg != null && opt.range !== "1M" && <span className="cp-rng" title={`Change over the chart range (${opt.range})`}>{opt.range} {pct(chg)}</span>}
+        {/* task #394 re-check (28 Nov): on 1M the range's figure is the 1M one already shown; an invisible copy keeps the header the same width, so it
+            wraps the same way and the buttons below do not jump 37px between 1M and the other ranges */}
+        {chg != null && opt.range === "1M" && <span className="cp-rng cp-ghost" aria-hidden="true" data-t={`1M ${chg >= 0 ? "+" : ""}${num(chg)}%`} />}
+        {model && <ScoreChip className="cp-badge" v={scoreView(prismMap[row.symbol])} />}</div>
+      {note && <p className="cp-note" role="note"><b>{note[0]}</b> {note[1]}</p>}
+      {!!row.facts?.filter(([, v]) => v != null).length && <div className="cp-fbox" aria-label="What the chart shows"><b>{factsHeading(row.factsAsOf)}</b>
+        <dl className="cp-facts">{row.facts.filter(([, v]) => v != null).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{factValue(k, v)}</dd></div>)}</dl></div>}
+      {term ? <div className="cp-bar p1lc-tools" role="group" aria-label="Chart range and tools">{rangeTools}{lineTools}</div>   /* pack 08: one toolbar row */
+        : <><div className="cp-bar" role="group" aria-label="Chart range and tools">{rangeTools}</div>
+      <div className="cp-bar" role="group" aria-label="Lines, compare and measure">{lineTools}</div></>}
       {!canDaily && <p className="cp-wk">{opt.range === "3Y" && !opt.weekly ? "3Y shows weekly candles for this company: its daily candles do not reach back three years. The averages on them are weekly." : opt.range === "3Y" ? "Weekly candles; the averages on them are weekly. D shows 3Y on daily candles." : "5Y and MAX show weekly candles; the averages on them are weekly."}</p>}
       {measure.out && <div className="cp-meas" role="status">{measure.out}</div>}
-      <div className="cp-leg" aria-live="off">{legend.length ? legend.map((l, i) => <div key={i}>{l}</div>) : " "}</div>
-      <div className="cp-c" ref={host}>
-        {q.isLoading && <p className="cp-m">{prep ? "Preparing this company's chart…" : busy ? "Many company charts are being prepared right now. This one is next in line and opens here on its own." : "Loading the chart…"}</p>}
-        {!q.isLoading && !bars.length && <p className="cp-m">{q.isError ? (prep ? "Preparing this company's chart. It is taking longer than usual." : busy ? "Many company charts are being prepared right now, so this one is not ready yet. Please try again in a minute." : "The chart could not be loaded.") : "No price history yet for this company."}{q.isError && <button type="button" className="btn" onClick={() => q.refetch()}>Try again</button>}</p>}
-      </div>
+      {term ? <div className="p1lc-wrap">
+        <div className="p1lc-leg" aria-live="off" data-testid="p1lc-leg">{tleg && <>
+          <div className="p1m-l1"><b className="p1m-sy" title={coTitle(row as never)}>{shortLabel(row as never)}</b><span className="p1m-tf">{tleg.tf}</span><span className="p1m-dt">{tleg.date}</span></div>
+          <div className={"p1m-l2 " + (tleg.up ? "p1m-up" : "p1m-dn")}>{tleg.o != null && <>O <b>{num(tleg.o)}</b> H <b>{num(tleg.h)}</b> L <b>{num(tleg.l)}</b> </>}C <b>{num(tleg.c)}</b>
+            {tleg.ch != null && <b className="p1m-ch"> {tleg.ch >= 0 ? "+" : "\u2212"}{num(Math.abs(tleg.ch))}%</b>}</div>
+          {tleg.lines.length > 0 && <div className="p1m-l3">{tleg.lines.map((l) => <span key={l.label}><i style={{ background: l.color }} />{l.label} <b>{num(l.v)}</b></span>)}</div>}
+          {tleg.vol && <div className="p1m-l4">{tleg.vol}</div>}
+          {tleg.extra.map((x) => <div key={x} className="p1m-l4">{x}</div>)}</>}</div>
+  {hostEl}</div>
+      : <><div className="cp-leg" aria-live="off">{legend.length ? legend.map((l, i) => <div key={i}>{l}</div>) : " "}</div>
+      {hostEl}</>}
       {keyOn.length > 0 && <div className="cp-key" aria-label="Marks on the chart">{keyOn.map(([k, w]) => <span key={k}><i>{k}</i>{w}</span>)}</div>}
       {model === "prism" && prismParts(prismMap[row.symbol]).length > 0 && <ul className="cp-score cp-pz" aria-label="FinLit Prism scores">{prismParts(prismMap[row.symbol]).map((p) => <li key={p.key} className={"pb-" + p.band}><small>{p.label}</small><b>{p.text}</b><em>{p.word ?? (p.value == null ? "Not available" : p.key === "risk" ? "Higher means lower risk" : "Higher is better")}</em></li>)}</ul>}
       {extra}

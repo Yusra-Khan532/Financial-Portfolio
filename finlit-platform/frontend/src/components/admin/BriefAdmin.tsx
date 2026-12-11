@@ -6,6 +6,8 @@ import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { BriefBody } from "../../stock/CompanyBrief";
 import type { BriefReply, Brief } from "../../lib/companyBrief";
 import { coTitle, subLine, titleOf } from "../../lib/companyLabel";
+import { dateFormat } from "../../lib/format";
+import { afterDot } from "../../lib/dots";
 
 type Row = { symbol: string; name: string | null; status: string; asOf: string | null; writtenAt: string; writtenBy: string | null; parts: string[]; problems: string[]; flags: string[]; citations: number; passed: number;
   failed: number; unchecked: number; published: boolean; publishedAt: string | null; publishMode?: string | null; rewriteAsked: boolean; canPublish: boolean };
@@ -15,7 +17,7 @@ type Failed = { path: string; doc: string; page: number; missing: string[]; foun
 type One = Row & { brief: Brief; checks: { failed: Failed[]; date?: string; method?: string }; text: string; publishedBrief: Brief | null; source: { annual_report_url?: string | null; last_reason?: string | null } | null; reviewNote: string | null };
 type Missing = { symbol: string; name: string; annual_report_url: string | null; last_state: string | null; last_reason: string | null; ar_state: string | null; ar_detail: string | null };
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
-const when = (s: string) => new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const when = (s: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s));
 const STATUS = ["", "draft", "reviewed", "published", "rejected"] as const;
 
 function Detail({ symbol, onClose }: { symbol: string; onClose: () => void }) {
@@ -33,7 +35,7 @@ function Detail({ symbol, onClose }: { symbol: string; onClose: () => void }) {
   return (
     <section className="card acct-c">
       <h2>{o.name ?? o.symbol} ({o.symbol}) · {o.status}</h2>
-      <p className="muted">Written {when(o.writtenAt)} by {o.writtenBy ?? "the writer"} · parts: {o.parts.join(", ") || "all"} · filings to {o.asOf ?? "—"} · {o.passed} of {o.citations} citations found on their page{o.unchecked ? `, ${o.unchecked} not checked` : ""}.
+      <p className="muted">Written {when(o.writtenAt)} by {o.writtenBy ?? "the writer"} · Parts: {o.parts.join(", ") || "all"} · Filings to {o.asOf ?? "—"} · {o.passed} of {o.citations} citations found on their page{o.unchecked ? `, ${o.unchecked} not checked` : ""}.
         {o.published ? ` A reviewed copy is live on the company page (since ${o.publishedAt ? when(o.publishedAt) : "earlier"}).` : " Nothing is live on the company page yet."}</p>
       {o.problems.length > 0 && <div className="formerr" role="alert"><b>Blocking problems (it cannot be published):</b><ul>{o.problems.map((p, i) => <li key={i}>{p}</li>)}</ul></div>}
       {failed.length > 0 && <div className="formerr" role="alert"><b>Citations not found on their page:</b><ul>{failed.map((f, i) => <li key={i}>{f.path}: {f.doc} page {f.page} lacks {f.missing.join(", ")}{f.found_on.length ? ` (found on page ${f.found_on.join(", ")})` : ""}</li>)}</ul></div>}
@@ -79,7 +81,7 @@ export function BriefAdmin() {
       {open && <Detail symbol={open} onClose={() => setOpen(null)} />}
       <section className="card acct-c">
         <h2>Company briefs</h2>
-        <p className="muted">Written overnight from each company's own filings; nothing is shown on a company page until a person approves it. {Object.entries(d.counts).map(([k, v]) => `${v} ${k}`).join(" · ") || "No briefs yet."}
+        <p className="muted">Written overnight from each company's own filings; nothing is shown on a company page until a person approves it. {Object.entries(d.counts).map(([k, v]) => `${v} ${k}`).map(afterDot).join(" · ") || "No briefs yet."}
           {last ? ` Last run ${when(last.at)}: ${last.status === "not_configured" ? "not configured (no writing key on the server; nothing was written)" : `${String(last.detail.written ?? 0)} written, ${String(last.detail.nothing_new ?? 0)} with nothing new${last.detail.stopped ? `, stopped: ${String(last.detail.stopped)}` : ""}`}.` : " The job has not run yet."}</p>
         {set.data && <div className="row-gap" style={{ marginBottom: 12 }}>
           <label className="fld"><span><input type="checkbox" checked={set.data.auto_publish} disabled={setMut.isPending} onChange={(e) => setMut.mutate({ auto_publish: e.target.checked })} /> Publish automatically when every automatic check passes and nothing needs a reader's care (shown as "Checked automatically"; changes are logged)</span></label>

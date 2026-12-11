@@ -38,9 +38,9 @@ describe("task #375: the wishlist", () => {
   it("each scheme row has a star that names the scheme and says whether it is kept; pressing it toggles that scheme (an ETF too)", () => {
     const toggle = vi.fn();
     draw({ has: (c) => c === 1002, toggle });
-    const etf = screen.getByRole("button", { name: "Add SBI Nifty 50 ETF to your wishlist" });
+    const etf = screen.getByRole("button", { name: /^Add SBI Nifty 50 ETF, ETF.*, to your wishlist$/ });   // task #624 (MF-37): the plan and option are named too
     expect(etf.getAttribute("aria-pressed")).toBe("false");
-    expect(screen.getByRole("button", { name: "Remove Parag Parikh Flexi Cap Fund from your wishlist" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /^Remove Parag Parikh Flexi Cap Fund, .+, from your wishlist$/ }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(etf);
     expect(toggle).toHaveBeenCalledWith(1001, "SBI Nifty 50 ETF");
   });
@@ -57,9 +57,9 @@ describe("task #375: the wishlist", () => {
     expect(seg.indexOf("Chosen categories")).toBeLessThan(seg.indexOf("Ready list"));
     expect(seg.indexOf("Ready list")).toBeLessThan(seg.indexOf("Wishlist"));
     expect(page).toMatch(/wish=\{wishProp\}/g);
-    expect(page.match(/wish=\{wishProp\}/g)).toHaveLength(3);         // the Chosen categories, Ready list and Wishlist tables
+    expect(page.match(/wish=\{wishProp\}/g)).toHaveLength(4);         // the Chosen categories, Ready list and Wishlist tables, and (task #481) the empty table
     expect(page).toMatch(/Sign in to keep a wishlist: it is free/);
-    expect(page).toMatch(/Add to wishlist/);                           // the scheme's own page
+    expect(src("mf/report/FundReport.tsx")).toMatch(/Add to wishlist/);   // the scheme's own page (task #546: the report)
     expect(page).toMatch(/to=\{`\/login\?next=\$\{encodeURIComponent\("\/funds\?view=wish"\)\}`\}/);
   });
 });

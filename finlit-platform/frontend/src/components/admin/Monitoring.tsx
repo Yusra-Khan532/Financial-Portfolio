@@ -5,6 +5,8 @@ import * as acct from "../../lib/account";
 import { ApiError } from "../../lib/api";
 import { Chip } from "../ui";
 import { recordLine, stateTone, stateWord, when } from "../../lib/monitorText";
+import { ExtMark } from "../../lib/icons";
+import { afterDot } from "../../lib/dots";
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.message : "The monitoring summary could not be loaded.");
 const row = { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 12px", borderTop: "1px solid var(--border)", padding: "8px 0" } as const;
@@ -22,7 +24,7 @@ export function Monitoring() {
         <p className="muted">{m.note ? m.note + " Gatus may not be running yet: see docs/MONITORING.md." : down.length ? `${down.length} of ${m.checks.length} checks are failing now.` : `All ${m.checks.length} checks are passing.`} Email alerts go out on a failure and on recovery once SMTP is set.</p>
         {m.checks.map((c) => (
           <div key={c.key} style={row}>
-            <span><b>{c.name}</b> <span className="muted">· {c.group || "site"}</span>{c.errors.length > 0 && <><br /><small className="muted">{c.errors.join(" · ")}</small></>}</span>
+            <span><b>{c.name}</b> <span className="muted">· {c.group || "Site"}</span>{c.errors.length > 0 && <><br /><small className="muted">{c.errors.map(afterDot).join(" · ")}</small></>}</span>
             <span style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
               <span className="muted">{c.latencyMs != null ? `${c.latencyMs} ms` : "—"} · {recordLine(c.goodPct, c.checks)} · {when(c.checkedAt)}</span>
               <Chip tone={stateTone(c.up)}>{stateWord(c.up)}</Chip>
@@ -40,17 +42,17 @@ export function Monitoring() {
       </section>
       <section className="card acct-c">
         <h2>Outside check (GitHub, every 5 minutes)</h2>
-        {m.outside ? <p className="muted">Last: <b>{m.outside.ok ? "the site answered" : "the site did NOT answer"}</b>{m.outside.status != null ? ` (HTTP ${m.outside.status}` : " ("}{m.outside.ms != null ? `, ${m.outside.ms} ms)` : ")"}{m.outside.version ? ` · version ${m.outside.version}` : ""} · {when(m.outside.at)}. {m.outsideRecent.filter((x) => !x.ok).length} failed of the last {m.outsideRecent.length}.</p>
+        {m.outside ? <p className="muted">Last: <b>{m.outside.ok ? "the site answered" : "the site did NOT answer"}</b>{m.outside.status != null ? ` (HTTP ${m.outside.status}` : " ("}{m.outside.ms != null ? `, ${m.outside.ms} ms)` : ")"}{m.outside.version ? ` · Version ${m.outside.version}` : ""} · {when(m.outside.at)}. {m.outsideRecent.filter((x) => !x.ok).length} failed of the last {m.outsideRecent.length}.</p>
           : <p className="muted">No outside check has reported yet. It starts once MONITOR_INGEST_KEY is set on the server and in GitHub (docs/MONITORING.md).</p>}
       </section>
       <section className="card acct-c">
         <h2>Load test (k6)</h2>
-        {m.k6 ? <p className="muted">Last {m.k6.run} run {when(m.k6.at)}: <b>{m.k6.passed ? "passed its limits" : "missed its limits"}</b> · {m.k6.requests.toLocaleString("en-IN")} requests{m.k6.vus != null ? ` from ${m.k6.vus} virtual visitors` : ""} · 95% answered within {m.k6.p95Ms != null ? `${Math.round(m.k6.p95Ms)} ms` : "—"} · errors {m.k6.errorPct != null ? `${m.k6.errorPct}%` : "—"}.{m.k6.runUrl && <> <a href={m.k6.runUrl} target="_blank" rel="noreferrer">Open the run ↗</a></>}</p>
+        {m.k6 ? <p className="muted">Last {m.k6.run} run {when(m.k6.at)}: <b>{m.k6.passed ? "passed its limits" : "missed its limits"}</b> · {m.k6.requests.toLocaleString("en-IN")} requests{m.k6.vus != null ? ` from ${m.k6.vus} virtual visitors` : ""} · 95% answered within {m.k6.p95Ms != null ? `${Math.round(m.k6.p95Ms)} ms` : "—"} · Errors {m.k6.errorPct != null ? `${m.k6.errorPct}%` : "—"}.{m.k6.runUrl && <> <a href={m.k6.runUrl} target="_blank" rel="noreferrer">Open the run<ExtMark /></a></>}</p>
           : <p className="muted">No load test has reported yet. The smoke test runs every night and the fuller one on Sunday night.</p>}
       </section>
       <section className="card acct-c">
         <h2>Uptime Kuma</h2>
-        <p className="muted">{m.kumaUrl ? <>The second monitor with its own dashboard and alerts: <a href={m.kumaUrl} target="_blank" rel="noreferrer">open Uptime Kuma ↗</a> (its own sign-in).</> : "Not switched on yet. The steps are in docs/MONITORING.md."}</p>
+        <p className="muted">{m.kumaUrl ? <>The second monitor with its own dashboard and alerts: <a href={m.kumaUrl} target="_blank" rel="noreferrer">open Uptime Kuma<ExtMark /></a> (its own sign-in).</> : "Not switched on yet. The steps are in docs/MONITORING.md."}</p>
         <p className="muted">Read {when(m.asOf)}.</p>
       </section>
     </>

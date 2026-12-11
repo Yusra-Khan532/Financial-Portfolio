@@ -3,8 +3,9 @@
 import { Link } from "react-router";
 import { Gate } from "../components/Gate";
 import { Icon } from "../lib/icons";
+import { OwnModelMark } from "../components/OwnModelMark";
 import {
-  FLAG_TEXT, MF_METHOD_URL, MF_SCORE_COMPLIANCE, scoreFootLine, MF_SCORE_NAME, PILLAR_HELP, SCORE_BANDS, bandOf, wordBand, builtOnText, etfMeasures, rankText, scoreSentence, scoreText, useFundScore,
+  FLAG_TEXT, MF_METHOD_URL, MF_SCORE_COMPLIANCE, scoreFootLine, MF_SCORE_NAME, PILLAR_HELP, bandOf, wordBand, builtOnText, etfMeasures, rankText, scoreSentence, scoreText, useFundScore,
   type FundScore, type ScoreLine,
 } from "../lib/mfScore";
 import { BAND_NAME, bandVar } from "../lib/scoreBands";
@@ -121,10 +122,12 @@ export function ScoreBody({ s }: { s: FundScore }) {
       {rated && s.status === "PROVISIONAL" && s.reason && <p className="mfs-conf"><Icon name="info" /><span>{s.reason}.</span></p>}
       {s.cap && <p className="mf-note warn" role="note"><Icon name="alert" /><span>{s.cap} (the uncapped figure was {scoreText(s.rawFinal)}). A high return does not hide weak risk or weak foundations.</span></p>}
       {(s.flags || []).filter((f) => f === "NAV_BREAK" || f === "FROZEN_NAV" || f === "NEAR_IDENTICAL").map((f) => <p key={f} className="mf-note" role="note"><Icon name="info" /><span>{FLAG_TEXT[f]}</span></p>)}
-      <div className="mfs-scale" aria-hidden="true">{SCORE_BANDS.map(([w, a, b]) => <span key={w} style={{ flex: b - a }}>{w}</span>)}</div>
+      {/* Task #472 (the team, 28 Nov 2026: "remove the red box from the mutual fund score section no need of it"): the grey Poor / Weak / Average /
+          Healthy / Strong strip that sat here is gone; the score's own word (beside the ring) and "What the score means" give the bands. */}
+      {/* Task #483 (the team, 29 Nov 2026: "remove this"): the small uppercase label the team boxed above the two lists is gone; "What lifts it",
+          "What to watch" and "Gaps and notes" stay as they were, each with its own heading. */}
       {rated && r && (
         <div className="mfs-reasons">
-          <h3 className="mf-h4">Why this score</h3>
           <div className="mfs-cols"><Lines title="What lifts it" items={r.strengths} kind="good" /><Lines title="What to watch" items={r.watchouts} kind="watch" /></div>
           {r.strengths.length === 0 && r.watchouts.length === 0 && <p className="faint">No single measure stands out from the typical fund of this group.</p>}
           {(r.gaps.length > 0 || r.notApplicable.length > 0 || r.substitutions.length > 0) && (
@@ -150,7 +153,7 @@ export function FundScoreCard({ code = 0, kind = "mf", symbol = "" }: { code?: n
   return (
     <>
     <section className="card mf-card mfs-card" aria-label={MF_SCORE_NAME}>
-      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}</h3><span className="s">Describes the past; not a forecast</span></div>
+      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}<OwnModelMark /></h3><span className="s">Describes the past; not a forecast</span></div>
       {q.isLoading ? <div className="skeleton" style={{ height: 180 }} aria-busy="true" /> : q.isError || !s ? <p className="faint" role="status">The score is not available right now.</p>
         : s.locked ? (
           <Gate tier="gold" title={MF_SCORE_NAME} points={LOCK_POINTS}>

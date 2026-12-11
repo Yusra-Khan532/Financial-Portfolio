@@ -26,8 +26,7 @@ export const NUM: NumDef[] = [
   { key: "r1y", label: "1 year return", unit: "%", dec: 1, sign: true, presets: BANDS_1Y, hint: "Total change in NAV over one year." },
   { key: "r3y", label: "3 year return, per year", unit: "%", dec: 1, sign: true, presets: BANDS_LONG, hint: "Yearly rate (CAGR) over three years." },
   { key: "r5y", label: "5 year return, per year", unit: "%", dec: 1, sign: true, presets: BANDS_LONG, hint: "Yearly rate (CAGR) over five years." },
-  { key: "sip3y", label: "SIP return, 3 years", unit: "%", dec: 1, sign: true, presets: BANDS_LONG, hint: "Yearly rate (XIRR) of the same amount put in every month for three years." },
-  { key: "sip5y", label: "SIP return, 5 years", unit: "%", dec: 1, sign: true, presets: BANDS_LONG, hint: "Yearly rate (XIRR) of the same amount put in every month for five years." },
+  // task #530 (team, 5 Dec 2026): no SIP return (XIRR) filter on the screener; an old link's rng=sip3y / sip5y is dropped by parseQuery (unknown field)
   { key: "ex1y", label: "1 year, against category median", unit: "pp", dec: 1, sign: true, presets: EXCESS, hint: "The fund's return minus the median of the same category and plan (percentage points). Needs three funds with a figure." },
   { key: "ex3y", label: "3 years, against category median", unit: "pp", dec: 1, sign: true, presets: EXCESS, hint: "The fund's yearly return minus the median of the same category and plan." },
   { key: "ex5y", label: "5 years, against category median", unit: "pp", dec: 1, sign: true, presets: EXCESS, hint: "The fund's yearly return minus the median of the same category and plan." },
@@ -126,7 +125,7 @@ export const TAG_KIND_LABEL: Record<string, string> = { theme: "Sector & theme (
 
 export const SORTS: { v: string; dir: "asc" | "desc"; label: string; gold?: boolean }[] = [
   { v: "aum", dir: "desc", label: "Fund size, largest first" }, { v: "r1y", dir: "desc", label: "1 year return, high to low" }, { v: "r3y", dir: "desc", label: "3 year return, high to low" },
-  { v: "r5y", dir: "desc", label: "5 year return, high to low" }, { v: "sip3y", dir: "desc", label: "SIP return (3 years), high to low" }, { v: "sip5y", dir: "desc", label: "SIP return (5 years), high to low" },
+  { v: "r5y", dir: "desc", label: "5 year return, high to low" },   /* task #530: no SIP return (XIRR) sorts */
   { v: "ter", dir: "asc", label: "Expense ratio, low to high" }, { v: "fall", dir: "asc", label: "Biggest fall, smallest first" }, { v: "rank3y", dir: "asc", label: "Rank in category (3 years), top first" },
   { v: "age", dir: "desc", label: "Age, oldest first" }, { v: "name", dir: "asc", label: "Name, A to Z" }, { v: "score", dir: "desc", label: "Mutual Fund Score, high to low", gold: true }   /* task #131: no Gold tag on the label; Gold only, as the server allows */,
 ];
@@ -141,6 +140,6 @@ export const COMING: { id: string; label: string; why: string; route: string }[]
   { id: "capmix", label: "Large, mid and small cap share of holdings", why: "Needs the half-yearly AMFI large / mid / small list joined to holdings by ISIN.", route: "AMFI half-yearly cap list (F-D), or Nifty 100 / Midcap 150 / Smallcap 250 constituents (F-E)." },
   { id: "pe", label: "Portfolio P/E, P/B, quality and health", why: "Needs holdings joined to the stock database's ratios by ISIN.", route: "Join disclosure holdings to company ratios (F-E where a stock has none)." },
   { id: "moves", label: "Recent moves in a stock", why: "Needs two stored month-ends of holdings; only the latest is kept per fund today.", route: "Keep every month's holdings from now on (F-G)." },
-  { id: "score", label: "Rank inside group", why: "The score and its four parts are filters under FinLit Mutual Fund Score for Gold members; the rank inside the group is on the Fund score screener.", route: "Use the Fund score screener." },
+  { id: "score", label: "Rank inside group", why: "The score and its four parts are filters under FinLit Mutual Fund Score for Gold members; the rank inside the group is on the Mutual Fund Score screener.", route: "Use the Mutual Fund Score screener." },
   { id: "etfpanel", label: "ETF panel: traded value, premium or discount, 52-week range", why: "ETF price data exists but the panel is not built yet.", route: "Already stored in the ETF tables; next build." },
 ];

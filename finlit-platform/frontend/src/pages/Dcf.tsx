@@ -7,6 +7,7 @@
 // right; below 860 px everything stacks. "How this calculator works" starts closed, the section bar is gone, and a summary strip shows the value while
 // the result card is off screen. The model is unchanged. Inputs are plain controlled fields of components defined once, so typing or dragging never
 // redraws a field or moves the cursor; the result side follows every key.
+import { firstLoad } from "../lib/firstLoad";
 import { PageHeader } from "../components/PageHeader";
 import { useIndexFilter } from "../components/SearchFilters";
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -18,8 +19,8 @@ import { DEMO } from "../lib/demo";
 import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
-import { csvText, dateIN, nf } from "../lib/format";
-import { Gate } from "../components/Gate";
+import { csvText, dateIN, nf, dateFormat } from "../lib/format";
+import { Gate, LockTier } from "../components/Gate";
 import { Info } from "../components/Info";
 import { DcfIntro, useIntroOpen, useOpenPref } from "../components/DcfIntro";
 import { DcfDisclaimer } from "../components/DcfDisclaimer";
@@ -33,6 +34,7 @@ import "../styles/dcf-redesign.css";
 import { ChartZoom } from "../components/ChartZoom";
 import { codeText } from "../lib/companyLabel";
 import { CoLogo } from "../components/CoLogo";
+import { afterDot, capFirst } from "../lib/dots";
 
 
 // ------------------------------------------------------------------------------------------------------------- form state
@@ -112,7 +114,7 @@ const fcfOf = (c: Company, b: Basis) => (b === "avg3" ? c.fcf.avg3 : b === "avg5
 /** What the starting FCF is, as its badge and dropdown say it: "FY26", "3-yr avg", "5-yr avg". */
 const basisTag = (c: Company, b: Basis) => (b === "avg3" ? "3-yr avg" : b === "avg5" ? "5-yr avg" : c.fcf.latest?.period ?? "Latest");
 /** The price's day as a badge: "25 Nov". */
-const dayTag = (iso: string | null) => (iso ? new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : null);
+const dayTag = (iso: string | null) => (iso ? dateFormat({ day: "numeric", month: "short" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : null);
 /** The form with a company's figures in it (the assumptions untouched). A figure the company does not have is left empty, so no figure from another company stays. */
 function withCompany(f: Form, c: Company, b: Basis): Form {
   const fcf = fcfOf(c, b), r2 = (v: number | null | undefined) => (v != null && Number.isFinite(v) ? String(Math.round(v * 100) / 100) : "");
@@ -139,7 +141,8 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
   const company = useQuery<Company, ApiError>({ queryKey: ["dcf-company", sym], queryFn: () => apiGet(`/api/dcf/company/${encodeURIComponent(sym as string)}`), enabled: enabled && !!sym, retry: false, staleTime: 300_000 });
   useEffect(() => { if (company.data && company.data.symbol === sym) { onLoad(company.data, basis); setMore(false); } }, [company.data]);   // eslint-disable-line react-hooks/exhaustive-deps
   const c = loaded;
-  const chosen = !!c && !editing && !company.isFetching;
+  const loading = firstLoad(company);   // task #542: the first answer only, never a background refresh of figures already shown
+  const chosen = !!c && !editing && !loading;
   const pick = (s: string) => { setSym(s); setQ(""); setEditing(false); };
   const change = () => { setEditing(true); requestAnimationFrame(() => box.current?.focus()); };
   const clear = () => { setSym(null); setQ(""); onClear(); setEditing(true); requestAnimationFrame(() => box.current?.focus()); };
@@ -156,7 +159,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
     <section className="card dcx-co" aria-label="Start from a listed company">
       <div className="dcx-cor">
         <div className="dcx-cl">
-          <span className="dcx-cot">Start from a listed company <span className="tier gold">Gold</span></span>
+          <span className="dcx-cot">Start from a listed company <LockTier tier="gold" /></span>
           {chosen ? (
             <div className="dcx-pick">
               <button type="button" className="dcx-pickb" onClick={change} aria-label={`${c.name ?? c.symbol} (${codeText(c.symbol)}) selected. Press to change the company`}>
@@ -179,15 +182,15 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
               <li key={h[0]} role="option" id={`dcx-hit-${k}`} aria-selected={k === active}>
                 <button type="button" tabIndex={-1} onMouseEnter={() => setActive(k)} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(h[0])}><b>{h[1]}</b><span className="mono faint">{h[0]}</span></button></li>)}</ul>)}
           {index.data && q.trim() !== "" && hits.length === 0 && <p className="faint">No listed company matches “{q.trim()}”.</p>}
-          {company.isFetching && <p className="muted" aria-live="polite">Loading {sym}…</p>}
+          {loading && <p className="muted" aria-live="polite">Loading {sym}…</p>}
           {company.isError && <p className="formerr" role="alert">{(company.error?.body?.detail as string) || "Could not load this company's figures."}</p>}
-          {!c && !company.isFetching && <p className="dcx-h">Fills free cash flow, net debt, shares, price and market cap from the company's latest reported figures. Every field stays editable.</p>}
-          {c && !company.isFetching && (
+          {!c && !loading && <p className="dcx-h">Fills free cash flow, net debt, shares, price and market cap from the company's latest reported figures. Every field stays editable.</p>}
+          {c && !loading && (
             <div className="dcx-sum">
               <div className="dcx-sumh">
                 <div className="dcx-sumt">
                   <b>{c.name ?? c.symbol}</b>
-                  <span>{codeText(c.symbol)}{c.sector ? ` · ${c.sector}` : ""} · {c.statement === "consolidated" ? "Consolidated" : c.statement === "standalone" ? "Standalone" : c.statement} statements</span>
+                  <span>{codeText(c.symbol)}{c.sector ? ` · ${capFirst(c.sector)}` : ""} · {capFirst(c.statement === "consolidated" ? "Consolidated" : c.statement === "standalone" ? "Standalone" : c.statement)} statements</span>
                   <span className="dcx-sump">Latest reported figures: {c.fcf.latest?.period ?? c.netDebt.period ?? "—"}{c.priceAsOf ? ` · Price as of ${dateIN(c.priceAsOf.slice(0, 10))}` : ""}</span>
                 </div>
                 <span className={"dcx-got" + (n < 5 ? " part" : "")} title="Free cash flow, net debt, price, market cap and shares">{n === 5 ? <Icon name="check" /> : null}{n} of 5 figures loaded</span>
@@ -201,7 +204,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
                     <li>Net debt ({c.netDebt.period ?? "—"}): borrowings {crs(c.netDebt.borrowings)} − cash {crs(c.netDebt.cash)} = {crs(c.netDebt.value)}. Investments of {crs(c.netDebt.investments)} are not counted as cash; add the liquid part if you judge it surplus.</li>
                     <li>Price {rs(c.price)}{c.priceAsOf ? ` (${dateIN(c.priceAsOf.slice(0, 10))})` : ""}; market capitalisation {crs(c.marketCap, 0)}; shares {c.shares.diluted != null ? `${nf(c.shares.diluted, 2)} crore diluted (${c.shares.period})` : `${nf(c.shares.implied ?? NaN, 2)} crore (market cap ÷ price)`}.</li>
                   </ul>
-                  {c.fcf.history.length > 0 && <p className="faint dcf-hist">FCF history: {c.fcf.history.map((h) => `${h.period} ${crs(h.fcf, 0)}`).join(" · ")}</p>}
+                  {c.fcf.history.length > 0 && <p className="faint dcf-hist">FCF history: {c.fcf.history.map((h) => `${h.period} ${crs(h.fcf, 0)}`).map(afterDot).join(" · ")}</p>}
                   <p className="faint dcf-hist">Source: the company's {c.statement} statements as filed with the exchanges; price from the latest close.</p>
                   {c.notes.map((t) => <p key={t} className="dcf-note" role="note"><Icon name="info" />{t}</p>)}
                 </div>)}
@@ -210,7 +213,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
         <div className="dcx-dd dcx-cr2"><span className="dcx-ddl"><span id="dcx-basis-l">Starting free cash flow</span><Info g={HELP.basis} /></span>
           <select aria-labelledby="dcx-basis-l" aria-describedby="dcx-basis-h" value={basis} onChange={(e) => { const b = e.target.value as Basis; setBasis(b); if (company.data) onLoad(company.data, b); }}>
             {(["latest", "avg3", "avg5"] as const).map((b) => { const v = c ? fcfOf(c, b) : null;
-              return <option key={b} value={b}>{BASIS_LABEL[b]}{c && b === "latest" && c.fcf.latest ? ` (${c.fcf.latest.period})` : ""}{c ? ` · ${v != null ? crs(v, 0) : "not available"}` : ""}</option>; })}
+              return <option key={b} value={b}>{BASIS_LABEL[b]}{c && b === "latest" && c.fcf.latest ? ` (${c.fcf.latest.period})` : ""}{c ? ` · ${capFirst(v != null ? crs(v, 0) : "Not available")}` : ""}</option>; })}
           </select>
           <small className="dcx-h" id="dcx-basis-h">{c ? (fcfFig != null ? "Fills the starting free cash flow field. You can still type over it." : "This choice has no figure for this company; type one in the field.") : "Used once a company is loaded."}</small></div>
       </div>
@@ -401,7 +404,7 @@ function Built({ i, res }: { i: DcfInputs; res: DcfResult }) {
   ];
   return (<>
     <div className="dcx-comp">
-      <div className="dcx-ch"><span>Enterprise value <b>{crs(res.ev)}</b></span><span className="dcx-leg"><i className="dcx-k1" />Years 1–10 · {pc(near, 1)}</span><span className="dcx-leg"><i className="dcx-k2" />Beyond year 10 · {pc(100 - near, 1)}</span></div>
+      <div className="dcx-ch"><span>Enterprise value <b>{crs(res.ev)}</b></span><span className="dcx-leg"><i className="dcx-k1" />Years 1–10 · {capFirst(pc(near, 1))}</span><span className="dcx-leg"><i className="dcx-k2" />Beyond year 10 · {capFirst(pc(100 - near, 1))}</span></div>
       <div className="dcx-stack" role="img" aria-label={`${nf(100 - near, 1)}% of the enterprise value comes from beyond year 10`}><span className="dcx-k1" style={{ width: `${near}%` }} /><span className="dcx-k2" style={{ width: `${100 - near}%` }} /></div>
     </div>
     <table className="dcx-bridge"><caption className="sr-only">From the present values to the value per share</caption><tbody>
@@ -631,7 +634,7 @@ function Methodology({ member }: { member: string | null }) {
 
 // ------------------------------------------------------------------------------------------------------------- page
 export function DcfPage() {
-  useDocTitle("Fair value calculator", "Discounted cash flow (DCF) calculator: intrinsic value per share, margin of safety, sensitivity and reverse DCF, with the working shown step by step.");
+  useDocTitle("DCF valuation calculator", "Discounted cash flow (DCF) calculator: intrinsic value per share, margin of safety, sensitivity and reverse DCF, with the working shown step by step.");
   const { has, toast } = useUI();
   const { user } = useAuth();
   const gold = has("gold");
@@ -720,7 +723,7 @@ export function DcfPage() {
                 <section className="card dcx-res" aria-label="Result" ref={card}>
                   <div className="dcx-rh">
                     <div className="dcx-ivb"><span className="dcx-k">Intrinsic value per share{form.symbol ? ` · ${form.symbol}` : ""}</span><div className="dcx-v" aria-live="polite">{ok ? rs(res.iv) : "N/M"}</div>
-                      <span className="dcx-ivs">Estimated from your assumptions · not a forecast of the share price</span></div>
+                      <span className="dcx-ivs">Estimated from your assumptions · Not a forecast of the share price</span></div>
                     {note ? <div className={"dcx-pill " + (note.above ? "dcx-dn" : "dcx-up")} role="status"><b>{note.head} {note.by.replace(" on these assumptions", "")}</b><span>{note.line}</span></div>
                       : <div className="dcx-pill dcx-nm" role="status"><b>No value per share</b><span>{STATUS_TEXT["not-meaningful"].text}</span></div>}
                   </div>
@@ -729,7 +732,7 @@ export function DcfPage() {
                     <div><dt>Current price</dt><dd>{rs(inputs.price)}</dd>{loaded?.priceAsOf && form.symbol === loaded.symbol && <small>{dateIN(loaded.priceAsOf.slice(0, 10))}</small>}</div>
                     <div><dt>Upside / downside</dt><dd className={ok ? (res.upside >= 0 ? "dcx-up" : "dcx-dn") : ""}>{ok ? sgn(res.upside) : "—"}</dd><small>Value against price</small></div>
                     <div><dt>Safety price ({nf(inputs.mos, 0)}%)</dt><dd>{ok ? rs(res.buyPrice) : "—"}</dd><small>Value × {nf(1 - inputs.mos / 100, 2)}</small></div>
-                    <div><dt>Bear · base · bull</dt><dd className="dcx-bbb">{scen.rows.map((x, k) => <span key={x.s.key} className={k === 0 ? "dcx-dn" : k === 2 ? "dcx-up" : undefined}>{k ? " · " : ""}{zero(x.iv)}</span>)}</dd>
+                    <div><dt>Bear · Base · Bull</dt><dd className="dcx-bbb">{scen.rows.map((x, k) => <span key={x.s.key} className={k === 0 ? "dcx-dn" : k === 2 ? "dcx-up" : undefined}>{k ? " · " : ""}{zero(x.iv)}</span>)}</dd>
                       <small>{scen.weighted != null ? `Weighted ${rs(scen.weighted)}` : "Weights do not add to 100%"}</small></div>
                   </dl>
                   {out.warnings.length > 0 && <div className="dcx-warn" role="note"><b>Worth a second look: allowed, but unusual</b><ul>{out.warnings.map((w) => <li key={w.text}>{w.text}</li>)}</ul></div>}

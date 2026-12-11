@@ -35,8 +35,16 @@ def test_field_questions_are_not_about_the_pinned_company(q):
     assert routing.off_company(q)
 
 
+@pytest.mark.parametrize("q", ["How was the last quarter's CPI inflation?", "What was GDP growth last quarter?", "How did inflation move this quarter?",
+                               "Did the RBI change the repo rate in the last quarter?"])
+def test_economy_questions_that_mention_a_quarter_are_not_about_a_company(q):
+    # founder check 29 Nov: "last quarter's" made the CPI question look like a company's results, so it kept the conversation's company
+    assert routing.off_company(q)
+
+
 @pytest.mark.parametrize("q", ["And its margins?", "How is this company doing?", "What are the red flags here?", "how is it doing?",
-                               "What were the latest quarterly results?", "Is the stock price up?"])
+                               "What were the latest quarterly results?", "Is the stock price up?",
+                               "How did inflation hit its margins last quarter?"])
 def test_questions_about_the_company_keep_it(q):
     assert not routing.off_company(q)
 
@@ -123,3 +131,37 @@ def test_calendar_quarters_carry_their_months_and_financial_year_quarter():
                                                                      "complete": True}
     old = {"target": 4.0, "quarters": [{"q": "2026 Q3", "avg": 4.94}], "lastQuarter": "2026 Q3"}       # a payload stored before this fix
     assert P.target_watch_for_ai(old)["latestCompleteQuarter"]["financialYearQuarter"] == "Q2 FY27"
+
+
+@pg
+async def test_a_field_question_after_a_company_question_does_not_inherit_that_company(app):
+    # founder check 29 Nov (#349 D and G): CPI asked in the same chat after a WAAREERTL question got WAAREERTL's tag, link, disclaimer and History label
+    m, uid = await member(app, "fixc2@example.com")
+    await closes(app, {"RELIANCE": 2950, "TCS": 3900})
+    await put_state(app, uid, [h("TCS", 1, 0)])
+    await clear_cache(app)
+    client = FakeClient([{"text": ["Inflation in the July to September 2026 quarter averaged 4.94%."]}])
+    enable(app, client)
+    hist = [{"role": "user", "content": "How is TCS doing? Do I hold it?"}, {"role": "assistant", "content": "TCS is on your Equity portfolio."}]
+    r, ev = await asked(m, "How was the last quarter's CPI inflation?", symbol="RELIANCE", history=hist)
+    assert r.status_code == 200 and ev[-1][0] == "done", ev
+    meta, done = ev[0][1], dict(ev)["done"]
+    assert meta["subject"]["kind"] == "economy"
+    assert "relation" not in [e for e, _ in ev]
+    assert not [p for p in done["pages"] if p["to"].startswith(("/stocks/", "/prism/"))]
+    assert done["disclaimer"] == service.disclaimer_for("economy") != service.DISCLAIMER
+
+
+def test_answers_compare_like_with_like():
+    # founder check 29 Nov (#349 F): revenue and PBT were compared year on year, net profit quarter on quarter, in one list
+    assert "Never mix year on year and quarter on quarter in one list" in service.SYSTEM
+
+
+def test_economy_cards_give_each_figure_its_own_period_not_a_release_date():
+    # founder check 29 Nov (#349 C/G): October's and September's CPI were both cited "MoSPI, 31 Oct 2026" (the card's period end)
+    from finlit.ask.pages import macro_digest
+    card = {"key": "cpi", "label": "CPI inflation", "value": 6.09, "date": "2026-10-31", "period": "Oct 2026", "prev": 5.54, "prevPeriod": "Sep 2026",
+            "source": "MoSPI", "spark": [1, 2, 3]}
+    d = macro_digest({"cards": [card]})
+    assert d["headline"] == [{k: v for k, v in card.items() if k not in ("spark", "date")}]
+    assert "not release dates" in d["headlineNote"] and "MoSPI, Sep 2026" in d["headlineNote"]

@@ -8,6 +8,8 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { prefs, usePrefs, type DashUi } from "../../lib/prefs";
+import { capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 
 /* ------------------------------------------------------------------ the dashboard's saved choices */
 export function useDashUi(): [DashUi, (patch: Partial<DashUi>) => void] {
@@ -70,9 +72,9 @@ export const InCardCtx = createContext(false);
 export const CARD_NAME: Record<string, string> = { flows: "FII / DII flows", snapshot: "Market snapshot", portfolio: "Your equity at a glance", mfglance: "Your mutual funds at a glance", globalmarkets: "Global markets", heatmap: "Index heatmap" };
 
 /* ------------------------------------------------------------------ icons */
-const Chev = () => <svg className="dx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>;
-const ExpandIc = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" /></svg>;
-const Dots = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>;
+const Chev = () => <Icon name="chevronDown" size={16} className="dx-chev" />;
+const ExpandIc = () => <Icon name="expand" size={20} />;
+const Dots = () => <Icon name="more" size={20} />;
 
 /** Close a popup on a press outside it. */
 function useOutside(open: boolean, box: React.RefObject<HTMLElement | null>, close: () => void) {
@@ -199,7 +201,7 @@ export function useExpand(title: string, ownSlot = true): { open: boolean; expan
     document.addEventListener("keydown", key);
     return () => { document.body.style.overflow = prev; lifted.forEach(([el, z]) => { el.style.zIndex = z; }); document.removeEventListener("keydown", key); };
   }, [open, close]);
-  const bar = open ? <div className="dx-x-bar"><span>Expanded view · {title}</span><button ref={closeRef} type="button" className="dx-x-c" onClick={close}>Close <span aria-hidden="true">✕</span></button></div> : null;
+  const bar = open ? <div className="dx-x-bar"><span>Expanded view · {capFirst(title)}</span><button ref={closeRef} type="button" className="dx-x-c" onClick={close}>Close <span aria-hidden="true">✕</span></button></div> : null;
   const backdrop = open ? <div className="dx-x" aria-hidden="true" onClick={close} /> : null;   // beside the card, so both share one stacking context
   return { open, expand, close, hold, panelRef, btnRef, bar, backdrop };
 }

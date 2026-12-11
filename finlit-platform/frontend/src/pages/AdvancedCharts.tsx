@@ -26,7 +26,7 @@ import { useWidth } from "../components/GraphCharts";
 import { AdvScatter, type ScMark, type ScFit, type ScPt, type ScSeries } from "../components/AdvScatter";
 import {
   advSentence, ariaSummary, CAVEAT, cfoWarning, crossBody, crossCsv, decodeState, encodeState, fmtR, fmtUnit, fmtWhen, rounded, SECTIONS, sectionBySlug, SHAPES, sig3, tickUnit,
-  useAdvCatalog, useCross, indexMarkers, INDEX_COLORS, INDEX_NOTE, MAX_INDICES, type IndexMarker, useFacets, useHistory, useTech, exportCsv,
+  useAdvCatalog, useCross, indexMarkers, pairNumbers, INDEX_COLORS, INDEX_NOTE, MAX_INDICES, type IndexMarker, useFacets, useHistory, useTech, exportCsv,
   type AdvState, type AxisInfo, type Catalog, type CatMetric, type CatPair, type CrossResp, type Excluded, type HistResp, type Mode, type Scale, type Stats, type TechResp, type Tier,
 } from "../lib/advanced";
 import type { ChartHelpEntry } from "../lib/chartHelp";
@@ -34,6 +34,8 @@ import "../styles/advcharts.css";
 import { codeText } from "../lib/companyLabel";
 import { isOldSizeUniverse } from "../lib/advanced";
 import { SizeNote } from "../components/SizeNote";
+import { useMoreToTheRight } from "../components/sectors/pack/Steps";
+import { afterDot } from "../lib/dots";
 
 const PRIORITY_1 = ["1.2", "1.9", "1.13", "1.19", "1.17"];   // section 1 "Priority checks", in the doc's order
 const COLORS = ["var(--k1)", "var(--k2)", "var(--k3)", "var(--k4)", "var(--k5)", "var(--k7)"];
@@ -108,7 +110,7 @@ function Page({ slug, n }: { slug: string; n: number }) {
             </div>
           </div>}
           {c && unavailable.length > 0 && <details className="adv-na"><summary>Not available in this section ({unavailable.length})</summary>
-            <ul>{unavailable.map((p) => <li key={p.id}><b>{p.id} {pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>}
+            <ul>{unavailable.map((p) => <li key={p.id}><b>{pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>}
         </div>
         {c && <CannotChart cat={c} />}
         <p className="adv-foot faint">{c?.coverageNote ?? "Only companies with a stored full report are charted: mostly the largest listed companies."} {CAVEAT}</p>
@@ -121,10 +123,34 @@ function Page({ slug, n }: { slug: string; n: number }) {
 // The layout remounts the page on every path change (its error boundary is keyed by the path), so a tab reached with the keyboard is
 // focused again after the new section mounts.
 let refocusTab = false;
-function SectionTabs({ current }: { current: string }) {
+const TAB_EDGE = 44;   // task #631 G2: room kept at the strip's edge for its arrow button and fade when a tab is scrolled into view
+export function SectionTabs({ current }: { current: string }) {
   const nav = useNavigate();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const bar = useRef<HTMLDivElement>(null), more = useMoreToTheRight(bar, SECTIONS.length);   // task #542 R5: a fade only while tabs sit off to the right
   useEffect(() => { if (refocusTab) { refocusTab = false; refs.current[SECTIONS.findIndex((s) => s.slug === current)]?.focus(); } }, [current]);
+  // task #631 G2: the strip scrolls so the open section's tab is in view (sections 9 and 10 opened with their tab hidden off the right edge),
+  // and round arrow buttons show while tabs sit out of view on either side (the fade alone read as "no scroll hint")
+  const [back, setBack] = useState(false);
+  useEffect(() => {
+    const el = bar.current; if (!el) return;
+    const run = () => setBack(el.scrollLeft > 1);
+    run(); el.addEventListener("scroll", run, { passive: true });
+    return () => el.removeEventListener("scroll", run);
+  }, []);
+  useEffect(() => {
+    const el = bar.current, tab = refs.current[SECTIONS.findIndex((s) => s.slug === current)];
+    if (!el || !tab || el.scrollWidth <= el.clientWidth + 1) return;
+    const b = el.getBoundingClientRect(), r = tab.getBoundingClientRect();
+    if (r.right > b.right - TAB_EDGE) el.scrollLeft += r.right - b.right + TAB_EDGE;
+    else if (r.left < b.left + TAB_EDGE) el.scrollLeft -= b.left + TAB_EDGE - r.left;
+  }, [current]);
+  const slide = (dir: 1 | -1) => {
+    const el = bar.current; if (!el) return;
+    const left = dir * Math.round(el.clientWidth * 0.7);
+    if (typeof el.scrollBy === "function") el.scrollBy({ left, behavior: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    else el.scrollLeft += left;
+  };
   const go = (slug: string) => nav(`/graphs/advanced/${slug}`);
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const k = e.key, last = SECTIONS.length - 1;
@@ -133,9 +159,13 @@ function SectionTabs({ current }: { current: string }) {
     e.preventDefault(); refs.current[j]?.focus(); refocusTab = true; go(SECTIONS[j].slug);
   };
   return <>
-    <div className="adv-tabs" role="tablist" aria-label="Chart sections">
+    <div className="adv-tabwrap">
+    <div ref={bar} className={"adv-tabs" + (more ? " is-ovf" : "") + (back ? " is-back" : "")} role="tablist" aria-label="Chart sections">
       {SECTIONS.map((s, i) => <button key={s.slug} ref={(el) => { refs.current[i] = el; }} role="tab" id={`adv-tab-${s.slug}`} aria-selected={s.slug === current} aria-controls="adv-panel" tabIndex={s.slug === current ? 0 : -1}
         onClick={() => go(s.slug)} onKeyDown={(e) => onKey(e, i)}><span className="adv-tn">{s.n}</span>{s.label}</button>)}
+    </div>
+    {back && <button type="button" className="adv-more adv-more-l" tabIndex={-1} aria-label="Show earlier sections" title="Earlier sections" onClick={() => slide(-1)}><Icon name="chevronLeft" size={16} /></button>}
+    {more && <button type="button" className="adv-more adv-more-r" tabIndex={-1} aria-label="Show more sections" title="More sections" onClick={() => slide(1)}><Icon name="chevronRight" size={16} /></button>}
     </div>
     <label className="adv-tabsel"><span>Section</span>
       <select value={current} onChange={(e) => go(e.target.value)}>{SECTIONS.map((s) => <option key={s.slug} value={s.slug}>{s.n}. {s.title}</option>)}</select></label>
@@ -149,10 +179,12 @@ function PairPicker({ pairs, priority, current, onPick, alts, onAlt, cat, st, on
 }) {
   const pri = pairs.filter((p) => priority.includes(p.id)), rest = pairs.filter((p) => !priority.includes(p.id));
   const altCur = current === "custom" ? alts.find((a) => a.x === st.x && a.y === st.y) : undefined;
-  const opt = (p: CatPair) => <option key={p.id} value={p.id}>{p.id} {pairLabel(p)}{p.status !== "ready" ? ` (${STATUS_CHIP[p.status]})` : ""}</option>;
+  // task #542 item 26: the charts are numbered 1, 2, 3 in the order shown (the catalogue's ids, such as 1.2, 1.9, 1.13, stay internal)
+  const no = pairNumbers([...pri, ...rest]);
+  const opt = (p: CatPair) => <option key={p.id} value={p.id}>{no.get(p.id)}. {pairLabel(p)}{p.status !== "ready" ? ` (${STATUS_CHIP[p.status]})` : ""}</option>;
   const row = (p: CatPair) => <li key={p.id}>
     <button className={"adv-pair" + (p.status === "unavailable" ? " na" : "")} aria-current={current === p.id ? "true" : undefined} onClick={() => onPick(p.id)}>
-      <span className="adv-pid">{p.id}</span><span className="adv-pl">{pairLabel(p)}</span>
+      <span className="adv-pid">{no.get(p.id)}</span><span className="adv-pl">{pairLabel(p)}</span>
       <span className={"adv-st " + p.status}>{STATUS_CHIP[p.status]}</span></button>
     <ChartHelp id={`adv-${p.id}`} entry={helpFor(p, cat)} label={`About ${pairLabel(p)}`} />
   </li>;
@@ -162,13 +194,13 @@ function PairPicker({ pairs, priority, current, onPick, alts, onAlt, cat, st, on
         {current === "custom" && !altCur && <option value="custom">Your own pair</option>}
         {pri.length > 0 && <optgroup label="Priority checks">{pri.map(opt)}</optgroup>}
         {pri.length > 0 ? <optgroup label="All charts in this section">{rest.map(opt)}</optgroup> : rest.map(opt)}
-        {alts.length > 0 && <optgroup label="Available for lenders">{alts.map((a) => <option key={a.id} value={`alt:${a.id}`}>{a.id} {a.xLabel} vs {a.yLabel}</option>)}</optgroup>}</select></label>
+        {alts.length > 0 && <optgroup label="Available for lenders">{alts.map((a, i) => <option key={a.id} value={`alt:${a.id}`}>{no.size + i + 1}. {a.xLabel} vs {a.yLabel}</option>)}</optgroup>}</select></label>
     <div className="adv-pairlist">
       {pri.length > 0 && <><h3>Priority checks</h3><ul>{pri.map(row)}</ul><h3>All charts in this section</h3></>}
       <ul>{rest.map(row)}</ul>
     </div>
-    {alts.length > 0 && <div className="adv-alts"><h3>Available for lenders</h3><ul>{alts.map((a) => <li key={a.id}><button className="adv-pair" aria-current={current === "custom" && st.x === a.x && st.y === a.y ? "true" : undefined} onClick={() => onAlt(a)}>
-      <span className="adv-pid">{a.id}</span><span className="adv-pl">{a.xLabel} vs {a.yLabel}</span><span className="adv-st adapted">{a.label ?? "Lenders"}</span></button></li>)}</ul></div>}
+    {alts.length > 0 && <div className="adv-alts"><h3>Available for lenders</h3><ul>{alts.map((a, i) => <li key={a.id}><button className="adv-pair" aria-current={current === "custom" && st.x === a.x && st.y === a.y ? "true" : undefined} onClick={() => onAlt(a)}>
+      <span className="adv-pid">{no.size + i + 1}</span><span className="adv-pl">{a.xLabel} vs {a.yLabel}</span><span className="adv-st adapted">{a.label ?? "Lenders"}</span></button></li>)}</ul></div>}
     <CustomPair cat={cat} st={st} onPick={onCustom} />
   </aside>;
 }
@@ -214,7 +246,7 @@ function CannotChart({ cat }: { cat: Catalog }) {
   const na = cat.pairs.filter((p) => p.status === "unavailable");
   if (!na.length) return null;
   return <details className="adv-na adv-all"><summary>What we cannot chart and why ({na.length} of {cat.pairs.length})</summary>
-    <ul>{na.map((p) => <li key={p.id}><b>{p.id} {pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>;
+    <ul>{na.map((p) => <li key={p.id}><b>{pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>;
 }
 
 // ------------------------------------------------------------------ the chart card
@@ -269,8 +301,11 @@ function ChartCard({ cat, pair, xId, yId, st, set, plan, upgrade, section }: Car
   </section>;
 }
 
+/** Task #631 (G2 page): "is part of the Paid plans plan." read twice; the paid tier is named as plans, the others as one plan. */
+export const lockedLine = (tier: Tier, what: string) => `${what} is part of ${tier === "silver" ? "the paid plans" : `the ${TIER_NAME[tier]} plan`}.`;
+
 function Locked({ tier, what, upgrade }: { tier: Tier; what: string; upgrade: (t: Plan, why?: string) => void }) {
-  return <div className="adv-lock"><Icon name="lock" /><b>{what} is part of the {TIER_NAME[tier]} plan.</b>
+  return <div className="adv-lock"><Icon name="lock" /><b>{lockedLine(tier, what)}</b>
     <p>The list of charts, their help and the reasons some cannot be drawn are open to everyone. Drawing them needs {TIER_NAME[tier]}.</p>
     <button className="btn primary" onClick={() => upgrade(tier as Plan, `Advanced charts (${what})`)}>See {TIER_NAME[tier]}</button></div>;
 }
@@ -355,7 +390,7 @@ function CrossView({ cat, pair, xId, yId, st, set, scale, table, lim, plan, upgr
   const mx = cat.metrics[xId], my = cat.metrics[yId];
   const ux = unitOf(r?.x, mx), uy = unitOf(r?.y, my);
   const hiSet = new Set(r?.highlights.filter((h) => h.status === "included").map((h) => h.s) ?? []);
-  const cloud: ScPt[] = r ? r.points.filter((p) => !hiSet.has(p.s)).map((p) => ({ key: p.s, label: p.name || p.s, x: p.x, y: p.y, note: [p.sector, p.fy].filter(Boolean).join(" · ") || undefined })) : [];
+  const cloud: ScPt[] = r ? r.points.filter((p) => !hiSet.has(p.s)).map((p) => ({ key: p.s, label: p.name || p.s, x: p.x, y: p.y, note: [p.sector, p.fy].filter(Boolean).map(afterDot).join(" · ") || undefined })) : [];
   const series: ScSeries[] = r ? st.companies.map((s, i): ScSeries | null => { const h = r.highlights.find((x) => x.s === s); if (!h || h.x == null || h.y == null || (h.status !== "included" && h.status !== "outside")) return null;
     return { key: s, name: h.name || s, color: COLORS[i % COLORS.length], shape: SHAPES[i % SHAPES.length], hollow: h.status === "outside", pts: [{ key: s, label: h.name || s, x: h.x, y: h.y, note: h.status === "outside" ? "Outside the filters: not part of the statistics." : h.fy ?? undefined }] }; }).filter((x): x is ScSeries => !!x) : [];
   const fits = fitsOf(r?.stats ?? null, "all");

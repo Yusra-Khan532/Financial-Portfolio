@@ -2,7 +2,7 @@
 // financials. Plain SVG and CSS bars; each can be enlarged (ChartZoom). Describes the issue; not a forecast and not advice.
 import { useState } from "react";
 import { ChartZoom } from "../ChartZoom";
-import { MINUS, nf } from "../../lib/format";
+import { MINUS, nf, dateFormat } from "../../lib/format";
 import type { BookCategory, IpoDetail, ReservationRow } from "../../lib/ipoHistory";
 
 const COLOURS: Record<string, string> = { anchor: "var(--k1)", qib: "var(--k2)", nii: "var(--k3)", bnii: "var(--k3)", snii: "var(--k4)", retail: "var(--k5)", employee: "var(--k6)",
@@ -10,10 +10,10 @@ const COLOURS: Record<string, string> = { anchor: "var(--k1)", qib: "var(--k2)",
 const colourOf = (k: string) => COLOURS[k] ?? "var(--muted)";
 /** Rupees as the GMP log gives them: paise kept below ₹10 (₹0.70 is not ₹1), one decimal below ₹100 when it has one. */
 const rs = (v: number) => "₹" + nf(v, v % 1 === 0 ? 0 : Math.abs(v) < 10 ? 2 : 1);
-const dShort = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const dShort = (iso: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(iso));
 
 /** Times subscribed per category, on one scale; the overall figure as a line. */
-export function BookBars({ cats, total }: { cats: BookCategory[]; total: number }) {
+export function BookBars({ cats, total, source = "NSE" }: { cats: BookCategory[]; total: number; source?: "NSE" | "InvestorGain" }) {
   const max = Math.max(total, ...cats.map((c) => c.times), 1);
   return (
     <ChartZoom label="Times subscribed by investor category">
@@ -22,7 +22,7 @@ export function BookBars({ cats, total }: { cats: BookCategory[]; total: number 
           <li key={c.key}><span className="ir-bl">{c.label}</span>
             <span className="ir-bt"><i style={{ width: `${Math.max(0.6, (c.times / max) * 100)}%`, background: colourOf(c.key) }} /><em style={{ left: `${(total / max) * 100}%` }} aria-hidden="true" /></span>
             <b>{nf(c.times, 2)}x</b></li>))}
-        <li className="ir-tot"><span className="ir-bl">Overall, NSE book</span><span className="ir-bt"><i style={{ width: `${(total / max) * 100}%` }} /></span><b>{nf(total, 2)}x</b></li>
+        <li className="ir-tot"><span className="ir-bl">{source === "NSE" ? "Overall, NSE book" : "Overall"}</span><span className="ir-bt"><i style={{ width: `${(total / max) * 100}%` }} /></span><b>{nf(total, 2)}x</b></li>
       </ul>
     </ChartZoom>
   );
@@ -95,15 +95,15 @@ export function GmpLine({ points, issuePrice }: { points: { t: string; gmp: numb
           <circle cx={x(new Date(peak.t).getTime())} cy={y(peak.gmp)} r={4} className="ir-peak" />
           {h && <circle cx={x(new Date(h.t).getTime())} cy={y(h.gmp)} r={5} className="ir-hi" />}
         </svg>
-        <p className="ir-gmp-cap" aria-live="polite">{h ? <>{new Date(h.t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}: <b>{rs(h.gmp)}</b>{issuePrice ? ` (${nf((h.gmp / issuePrice) * 100, 1)}% of the issue price)` : ""}</>
-          : <>Peak <b>{rs(peak.gmp)}</b> on {dShort(peak.t)} · last <b>{rs(points[points.length - 1].gmp)}</b> on {dShort(points[points.length - 1].t)}</>}</p>
+        <p className="ir-gmp-cap" aria-live="polite">{h ? <>{dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(h.t))}: <b>{rs(h.gmp)}</b>{issuePrice ? ` (${nf((h.gmp / issuePrice) * 100, 1)}% of the issue price)` : ""}</>
+          : <>Peak <b>{rs(peak.gmp)}</b> on {dShort(peak.t)} · Last <b>{rs(points[points.length - 1].gmp)}</b> on {dShort(points[points.length - 1].t)}</>}</p>
       </div>
     </ChartZoom>
   );
 }
 
 const DATEISH = /^\d{4}-\d{2}-\d{2}$/;
-const period = (p: string) => (DATEISH.test(p) ? new Date(p + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : p);
+const period = (p: string) => (DATEISH.test(p) ? dateFormat({ month: "short", year: "numeric" }).format(new Date(p + "T00:00:00")) : p);
 
 /** The restated financials, as the offer document gives them, oldest period on the left; small bars for income and profit. */
 export function Financials({ f }: { f: NonNullable<IpoDetail["financials"]> }) {

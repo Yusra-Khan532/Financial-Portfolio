@@ -47,7 +47,7 @@ describe("the rule (companyLabel)", () => {
 
 describe("<CoName>", () => {
   const html = (el: ReactElement) => { const { container } = render(<MemoryRouter>{el}</MemoryRouter>); const h = container.innerHTML; cleanup(); return h; };
-  it("BSE with a name: <b title>name</b><small>BSE 526433 · what the line showed</small>, linked to /stocks/526433", () => {
+  it("BSE with a name: <b title>name</b><small>BSE 526433 · What the line showed</small>, linked to /stocks/526433", () => {
     render(<MemoryRouter><CoName symbol="526433" name="Asm Technologies Ltd" sub="IT - Software" to /></MemoryRouter>);
     const b = screen.getByText("Asm Technologies Ltd");
     expect(b.tagName).toBe("B"); expect(b.getAttribute("title")).toBe("Asm Technologies Ltd · BSE 526433");
@@ -92,6 +92,8 @@ describe("guard: a new list cannot print a bare BSE code as a company's label", 
     "components/AskFunds.tsx": "the ETF in context: ETF symbols are NSE tickers",
     "pages/OrderFlow.tsx": "Order Flow (Trading Lab): every stock there is an NSE F&O stock, named by its NSE ticker from the exchange's futures list (never a BSE code)",
     "components/lab/FlowTips.tsx": "Order Flow hover cards: every stock there is an NSE F&O stock, read from the exchange's futures list by its NSE ticker (never a BSE code)",
+    "components/lab/RsiHeatmap.tsx": "RSI heatmap (Trading Lab): every stock is an NSE F&O stock from the exchange's F&O list, named by its NSE ticker (never a BSE code); the name is on the line under it",
+    "components/lab/StockRadar.tsx": "Stock radar (Trading Lab): every stock is an NSE F&O stock from the Flow board's snapshot, named by its NSE ticker (never a BSE code)",
     "components/lab/TradingJournal.tsx": "Trading journal (Trading Lab): the symbol is what the member typed for their own trade, shown as they wrote it, never looked up",
     "etf/Compare.tsx": "ETF symbols are NSE tickers",
     "etf/pack/EtfInside.tsx": "the ETF bars: ETF symbols are NSE tickers",

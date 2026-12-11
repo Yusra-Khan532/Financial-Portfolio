@@ -1,0 +1,27 @@
+/* 13 Comparison with peers, "Its closest peers" (developer file 54; stock/pack/PeerBoxes.tsx). The bubble map's card is gone: the ranks on six measures,
+   then one full-width box a company. Theme tokens only, so both themes follow. The table's grid (header, group labels, rows, the ⌄ button, the score chips
+   and the stacked layouts) is in peers502.css (task #502, dev pack 44 C4), which replaced this file's earlier .pc54-head / .pc54-row grid rules. */
+.pc54 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }   /* minmax(0, 1fr): an auto column would grow to a peer line's one-line width */
+.pc54-h { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: var(--fs-16); font-weight: 600; color: var(--text); }
+.pc54-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.pc54-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.pc54-k { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pc54-me { font-size: var(--fs-20); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text); }
+.pc54-r { font-size: var(--fs-13); font-weight: 600; color: var(--gold); }
+.pc54-o { font-size: var(--fs-12); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pc54-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.pc54-sort { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--muted); }
+.pc54-sort select { min-height: 36px; padding: 0 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: inherit; }
+.pc54-src, .pc54-err { font-size: var(--fs-12); color: var(--faint); }
+.pc54-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pc54-row > .gs-logo { width: 32px !important; height: 32px !important; border-radius: var(--r-ctl) !important; }
+.pc54-nm { display: flex; flex-direction: column; min-width: 0; }
+.pc54-nm b { font-size: var(--fs-14); line-height: 1.25; overflow-wrap: anywhere; }
+.pc54-nm .tk { font-size: var(--fs-12); color: var(--faint); }
+.pc54-v { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; font-variant-numeric: tabular-nums; }
+.pc54-v b { font-size: var(--fs-14); font-weight: 600; }
+.pc54-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the column's name, said by screen readers; shown when a row stacks */
+.pc54-vsk { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: var(--r-ctl); background: var(--s2); color: var(--faint); font-size: var(--fs-12); font-weight: 600; }
+.pc54-foot { margin: 0; }
+@media (max-width: 1100px) { .pc54-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .pc54-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

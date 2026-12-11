@@ -32,8 +32,7 @@ import time
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
-
+from . import jsonx
 from . import candles
 from .analytics import indicators
 from .normalize import market
@@ -151,11 +150,18 @@ def build(stored: Dict[str, dict], rows: Dict[str, Any], meta: dict) -> Dict[str
     return out
 
 
+# task #394 re-check (29 Nov 2026): the version of the rules a chart is written by. When it changes (here: a chart drawn from the provider's own
+# series is never current, src1), the probe runs the job again at its next window, without waiting for new candles
+RULES = "src1"
+
+
 def is_current(stored: Dict[str, dict], last_candle: str) -> bool:
     """The report's charts already end on its newest candle, written by this job or by a rebuild of today's code (resumable runs skip it)."""
     one = stored.get("price-1M") or {}
+    # task #394 re-check (28 Nov 2026): a chart drawn from the provider's own series (source None: a report rebuilt on demand before the on-demand
+    # builds read the candles) is never current, even when it ends on the same day; the job writes it again from the candles
     return (one.get("priceAsOf") == last_candle and one.get("provisionalLastBar") is False and "dailyAvailable" in (stored.get("price-3Y") or {})
-            and all(name in stored for name in PRICE_SECTIONS))
+            and one.get("source") is not None and all(name in stored for name in PRICE_SECTIONS))
 
 
 # ---------------------------------------------------------------- W1: 3Y on daily candles, on demand
@@ -189,11 +195,11 @@ async def daily_3y(store, symbol: str, statement: str, weekly: Tuple[bytes, str]
     if rows:
         hist = history_from({"t": [r["day"].isoformat() for r in rows], "o": [r["open"] for r in rows], "h": [r["high"] for r in rows],
                              "l": [r["low"] for r in rows], "c": [r["close"] for r in rows], "v": [r["volume"] for r in rows]})
-        stored = orjson.loads(weekly[0])
+        stored = jsonx.loads(weekly[0])
         wt = (stored.get("series") or {}).get("t") or []
         if daily_3y_covers(hist["t"], wt[0] if wt else None):
             section = chart_section(hist, ema_lines(hist), "3Y", "daily", stored.get("meta") or {}, indicators.technical_snapshot(hist["c"]), rows[-1]["exch"])
-            body = orjson.dumps(section)
+            body = jsonx.dumps(section)
     try:
         await store.redis.set(key, body if body is not None else DAILY_3Y_NONE, ex=DAILY_3Y_TTL)
     except Exception:   # nosec B110 - the answer is still served; the next request builds it again
@@ -235,7 +241,7 @@ async def from_candles(store, symbol: str, statement: str, label: str, daily: bo
         if label == "3Y" and grain == "weekly":
             wt = section["series"]["t"]
             section["dailyAvailable"] = daily_3y_covers(hist["t"], wt[0] if wt else None)
-        body = orjson.dumps(section)
+        body = jsonx.dumps(section)
     try:
         await store.redis.set(key, body if body is not None else DAILY_3Y_NONE, ex=FROM_CANDLES_TTL)
     except Exception:   # nosec B110 - the answer is still served; the next request builds it again
@@ -267,8 +273,10 @@ async def has_work(store) -> bool:
     async with store.pool.acquire() as conn:
         recs = {r["key"]: r["at"] for r in await conn.fetch("SELECT key, value->>'at' AS at FROM mf_meta WHERE key = ANY($1::text[])",
                                                              ["run:refresh-candles", "run:refresh-price-sections"])}
+        rules = await conn.fetchval("SELECT value->>'rules' FROM mf_meta WHERE key = 'run:refresh-price-sections'")
     loaded, drawn = recs.get("run:refresh-candles"), recs.get("run:refresh-price-sections")
-    return bool(loaded) and (not drawn or loaded > drawn)
+    # a run under older rules (or none recorded) left charts the new rules would write again
+    return bool(loaded) and (not drawn or loaded > drawn or rules != RULES)
 
 
 async def _reports(store, symbols: Optional[List[str]]) -> List[Tuple[str, str]]:
@@ -290,7 +298,7 @@ async def _stored(store, symbols: List[str]) -> Dict[Tuple[str, str], Dict[str, 
                                 "FROM snapshots WHERE symbol = ANY($1::text[]) AND section = ANY($2::text[])", symbols, [*PRICE_SECTIONS, "summary"])
     for r in recs:
         try:
-            out.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = orjson.loads(r["body"])
+            out.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = jsonx.loads(r["body"])
         except Exception:   # nosec B112 - an unreadable stored section is rebuilt from the candles
             continue
     return out
@@ -308,7 +316,7 @@ async def refresh(store, symbols: Optional[List[str]] = None, chunk: int = CHUNK
         newest = await conn.fetchval("SELECT max(day) FROM daily_candles")
     newest_iso = newest.isoformat() if newest else None
     out = {"companies": len(pairs), "written": 0, "current": 0, "no_candles": 0, "behind": 0, "skipped_adjust": 0, "failed": 0, "left": 0,
-           "newestSession": newest_iso, "adjustSymbols": [], "failedSymbols": []}
+           "newestSession": newest_iso, "rules": RULES, "adjustSymbols": [], "failedSymbols": []}
     by_symbol: Dict[str, List[str]] = {}
     for sym, st in pairs:
         by_symbol.setdefault(sym, []).append(st)

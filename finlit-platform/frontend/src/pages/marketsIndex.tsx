@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { apiGet, type ApiError } from "../lib/api";
 import { Icon } from "../lib/icons";
-import { dateIN, nf, MINUS } from "../lib/format";
+import { dateIN, nf, MINUS, dateFormat } from "../lib/format";
 import { downloadCsv, usePremium } from "../lib/premium";
 import { LineChart } from "../charts/LineChart";
 import { useIndexHistory, useIndices, type IndexRow, type Stat } from "../lib/indices";
@@ -19,10 +19,11 @@ import { useLevels, useMembers } from "../lib/markets";
 import { useUniverse } from "../lib/screener";
 import { ChartZoom } from "../components/ChartZoom";
 import { ChartHelp } from "../components/ChartHelp";
-import { LogoLoader } from "../components/LogoLoader";
+import { RowSkeleton } from "../components/ui";
 import { MkDd, MkSeg, type MkOption } from "../components/MkDd";
 import { nice } from "../lib/marketEvents";
 import { subOf, titleOf } from "../lib/companyLabel";
+import { capFirst } from "../lib/dots";
 
 /* ---------------------------------------------------------------- shared bits */
 
@@ -44,7 +45,8 @@ const Chg = ({ v }: { v: number | null | undefined }) => <span style={tone(v)}>{
 /** A thin bar with a mark at p (0 to 100): where today sits in its own range. */
 export const Meter = ({ p, cls = "", label }: { p: number | null; cls?: string; label?: string }) => p == null ? <span className="faint">{MINUS}</span>
   : <span className={"mk-meter " + cls} role="img" aria-label={label ?? `Higher than on ${Math.round(p)}% of days`}><i style={{ left: `${Math.max(2, Math.min(98, p)).toFixed(0)}%` }} /></span>;
-function Loading() { return <div aria-busy="true" style={{ minHeight: 280, display: "grid", placeItems: "center" }}><LogoLoader size="lg" label="Loading" /></div>; }
+/** Task #542 (M9b): rows with the message inside while a table or chart loads, not the logo alone in an empty panel. */
+function Loading({ what }: { what: string }) { return <RowSkeleton label={`Loading ${what}…`} rows={7} rowHeight={40} />; }
 function Problem({ e, retry }: { e: unknown; retry: () => void }) {
   const status = (e as { status?: number })?.status;
   return <div className="state"><h2>{status === 403 ? "This tool is part of Gold" : "This data is not available right now"}</h2><p>{status === 403 ? "Sign in with a Gold account to use it." : "The data provider did not answer. Nothing is wrong with your account."}</p>
@@ -87,7 +89,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
   }, [items, kind, ex, band, q, sort, by]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => setPage(0), [kind, ex, band, q, sort, cols, big]);
   if (isError) return <Problem e={error} retry={() => refetch()} />;
-  if (isLoading || !data) return <Loading />;
+  if (isLoading || !data) return <Loading what="every index with its level, change and valuation" />;
   const size = big ? PAGE_BIG : PAGE, shown = rows.slice(page * size, page * size + size);
   const key = data.key.map((c) => items.find((r) => r.code === c)).filter(Boolean) as IndexRow[];
   const withHist = cnt.low + cnt.usual + cnt.high;
@@ -99,7 +101,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
     rows.map((r) => { const b = by.get(r.code); return [nice(r.name), r.code, r.exchange, r.group, r.close, r.changePct, r.pe, b?.pe?.median, b?.pe?.pctile, b?.pe ? BAND[b.pe.band] : "", b?.ret.w1, b?.ret.m1, b?.ret.m3, b?.ret.y1, b?.lo1y, b?.hi1y, r.pb, r.divYield]; }));
   return (
     <section aria-label="Indices">
-      <p className="pm-meta"><span className={"pm-live" + (data.marketOpen ? " on" : "")} />{data.marketOpen ? (data.live ? "Market open · live levels, refreshed every minute" : "Market open · showing the last close") : "Market closed · last prices"}{data.asOf ? ` · as of ${dateIN(data.asOf)}` : ""} · updated {new Date(dataUpdatedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} <ChartHelp id="idx-tiles" /></p>
+      <p className="pm-meta"><span className={"pm-live" + (data.marketOpen ? " on" : "")} />{data.marketOpen ? (data.live ? "Market open · Live levels, refreshed every minute" : "Market open · Showing the last close") : "Market closed · Last prices"}{data.asOf ? ` · As of ${dateIN(data.asOf)}` : ""} · Updated {dateFormat({ hour: "2-digit", minute: "2-digit" }).format(new Date(dataUpdatedAt))} <ChartHelp id="idx-tiles" /></p>
       <div className="pm-heat" aria-label="Key indices">{key.map((r) => {
         const c = r.changePct;
         return <button key={r.code} type="button" className="pm-tile" onClick={() => r.code !== "INDVIX" && open(r.code)} title={r.code === "INDVIX" ? nice(r.name) : `Open ${nice(r.name)} in detail`}
@@ -183,23 +185,23 @@ export function IndexDetail({ code, setCode }: { code: string; setCode: (c: stri
         <MkSeg k="Period" label="Period" value={years} onChange={setYears} options={[{ v: "1", label: "1 year" }, { v: "3", label: "3 years" }, { v: "5", label: "5 years" }]} />
         <MkSeg k="Measure" label="Measure" value={m} onChange={setM} options={[{ v: "pe", label: "P/E" }, { v: "pb", label: "P/B" }, { v: "dy", label: "Dividend yield" }]} />
       </div>
-      {main.isError ? <Problem e={main.error} retry={() => main.refetch()} /> : main.isLoading || !main.data ? <Loading /> : !st ? <div className="pm-empty">No {MEASURES[m].label} history is on file for {name}. Try P/B or another index.</div> : (() => {
+      {main.isError ? <Problem e={main.error} retry={() => main.refetch()} /> : main.isLoading || !main.data ? <Loading what={`the valuation history of ${name}`} /> : !st ? <div className="pm-empty">No {MEASURES[m].label} history is on file for {name}. Try P/B or another index.</div> : (() => {
         const b = bandOf(st.pctile);
         return <>
           <div className="pm-verdict"><span className={"chip " + (m === "dy" ? "" : b === "low" ? "up" : b === "high" ? "down" : "")}>{MEASURES[m].label} is {b === "usual" ? "in its usual range" : b} against its own {y} year{y > 1 ? "s" : ""}</span>
-            <span><b>{name} {MEASURES[m].label} {f(st.now)}</b> <span className="faint">against a {y}-year median of {f(st.median)} · higher than on {Math.round(st.pctile)}% of days</span></span></div>
+            <span><b>{name} {MEASURES[m].label} {f(st.now)}</b> <span className="faint">against a {y}-year median of {f(st.median)} · Higher than on {Math.round(st.pctile)}% of days</span></span></div>
           <div className="pm-cards mk-four" aria-label="Range over the period">
             <div className="pm-kpi"><small>Now</small><b>{f(st.now)}</b><i>{main.data.to ? dateIN(main.data.to) : ""}</i></div>
             <div className="pm-kpi"><small>{y}-year median</small><b>{f(st.median)}</b><i>Average {f(st.mean)}</i></div>
             <div className="pm-kpi"><small>Usual range</small><b>{f(Math.max(0, st.mean - st.sd))} – {f(st.mean + st.sd)}</b><i>Two days in three fall here</i></div>
-            <div className="pm-kpi"><small>Low · High</small><b>{f(st.min)} · {f(st.max)}</b><i>{nf(st.n, 0)} trading days</i></div>
+            <div className="pm-kpi"><small>Low · High</small><b>{f(st.min)} · {capFirst(f(st.max))}</b><i>{nf(st.n, 0)} trading days</i></div>
           </div>
           <ChartZoom label={`${name} ${MEASURES[m].label}${cname ? ` and ${cname}` : ""}`} className="cz-top"><div className="pm-chart card"><div className="pm-chart-h"><div><small>{MEASURES[m].say}</small><b>{name} {MEASURES[m].label}{cname ? ` and ${cname}` : ""}, last {y} year{y > 1 ? "s" : ""} <ChartHelp id="idx-valuation" /></b></div><span className="faint">Dashed: median</span></div>
-            <LineChart periods={rows.map((r) => dateIN(r.d, { day: "numeric", month: "short", year: "2-digit" }))} fmt={(x) => nf(x, MEASURES[m].d)} height={280} avg={st.median} avgLabel="Median"
+            <LineChart periods={rows.map((r) => dateIN(r.d, { day: "numeric", month: "short", year: "numeric" }))} fmt={(x) => nf(x, MEASURES[m].d)} height={280} avg={st.median} avgLabel="Median"
               series={[{ key: m, label: name, color: "var(--gold)", values: rows.map((r) => r[m]) }, ...(second ? [{ key: "cmp", label: cname, color: "var(--info, #4f8fd8)", values: second }] : [])]} /></div></ChartZoom>
           {ct && ratio && <div className="mk-cmp">
-            <div className="pm-kpi"><small>{cname} {MEASURES[m].label}</small><b>{f(ct.now)}</b><i>median {f(ct.median)} · higher than on {Math.round(ct.pctile)}% of days</i></div>
-            <div className="pm-kpi"><small>{name} ÷ {cname}</small><b>{nf(ratio.now, 2)} times</b><i>{y}-year median {nf(ratio.median, 2)} times · {ratio.now > ratio.median * 1.03 ? "higher than usual" : ratio.now < ratio.median * 0.97 ? "lower than usual" : "about usual"}</i></div>
+            <div className="pm-kpi"><small>{cname} {MEASURES[m].label}</small><b>{f(ct.now)}</b><i>median {f(ct.median)} · Higher than on {Math.round(ct.pctile)}% of days</i></div>
+            <div className="pm-kpi"><small>{name} ÷ {cname}</small><b>{nf(ratio.now, 2)} times</b><i>{y}-year median {nf(ratio.median, 2)} times · {ratio.now > ratio.median * 1.03 ? "Higher than usual" : ratio.now < ratio.median * 0.97 ? "Lower than usual" : "About usual"}</i></div>
           </div>}
           {cmp && other.isError && <p className="pm-meta">No {MEASURES[m].label} history is on file for {cname}.</p>}
           <div className="pm-tools"><button className="alx-link" type="button" onClick={() => downloadCsv(`finlit-${code}-valuation-${y}y`, ["Date", "P/E", "P/B", "Dividend yield %"], rows.map((r) => [r.d, r.pe, r.pb, r.dy]))}><Icon name="table" /> Export CSV ({nf(rows.length, 0)} days)</button></div>
@@ -221,10 +223,10 @@ function Moved({ code, now }: { code: string; now: number | null }) {
       <div className="mk-ret">
         {(["w1", "m1", "m3", "y1"] as const).map((k) => <div key={k} className="pm-kpi"><small>{{ w1: "1 week", m1: "1 month", m3: "3 months", y1: "1 year" }[k]}</small><b><Ret v={b?.ret[k]} /></b></div>)}
         <div className="pm-kpi mk-rng"><small>Between its 1-year low and high</small>{b?.pos1y != null ? <Meter p={b.pos1y * 100} cls="plain wide" label={`${Math.round(b.pos1y * 100)}% of the way from its 1-year low to its high`} /> : <span className="faint">{MINUS}</span>}
-          <i>{b?.lo1y != null ? `${nf(b.lo1y, 0)} low · ${now != null ? nf(now, 0) + " now · " : ""}${nf(b.hi1y ?? 0, 0)} high` : ""}</i></div>
+          <i>{b?.lo1y != null ? `${nf(b.lo1y, 0)} low · ${capFirst(now != null ? nf(now, 0) + " now · " : "")}${nf(b.hi1y ?? 0, 0)} high` : ""}</i></div>
       </div>
       {pts.length > 1 && <ChartZoom label="Closing level, 1 year" className="cz-top"><div className="pm-chart card"><div className="pm-chart-h"><div><small>Closing level</small><b>Last 1 year</b></div><span className="faint">Points</span></div>
-        <LineChart periods={pts.map((p) => dateIN(p.d, { day: "numeric", month: "short", year: "2-digit" }))} series={[{ key: "c", label: "Close", color: "var(--gain)", values: pts.map((p) => p.c) }]} fmt={(x) => nf(x, 0)} height={200} /></div></ChartZoom>}
+        <LineChart periods={pts.map((p) => dateIN(p.d, { day: "numeric", month: "short", year: "numeric" }))} series={[{ key: "c", label: "Close", color: "var(--gain)", values: pts.map((p) => p.c) }]} fmt={(x) => nf(x, 0)} height={200} /></div></ChartZoom>}
     </div>
   );
 }
@@ -243,7 +245,7 @@ function Inside({ idx }: { idx?: IndexRow }) {
   const li = (c: (typeof cs)[number], right: React.ReactNode) => <li key={c.symbol}><Link to={`/stocks/${encodeURIComponent(c.symbol)}`}><b>{titleOf(c)}</b><small className="faint">{subOf(c)}</small></Link>{right}</li>;
   return (
     <div className="mk-block"><h3 className="mk-h">What is inside</h3>
-      <p className="pm-meta">{list.length} companies · on the last trading day <b style={{ color: "var(--gain)" }}>{up} rose</b> and <b style={{ color: "var(--loss)" }}>{dn} fell</b></p>
+      <p className="pm-meta">{list.length} companies · On the last trading day <b style={{ color: "var(--gain)" }}>{up} rose</b> and <b style={{ color: "var(--loss)" }}>{dn} fell</b></p>
       <div className="mk-in">
         <div><h4>Largest by market value</h4><ul className="mk-list">{top.map((c) => li(c, <><span className="n">{crore(c.market_cap as number)}</span><Chg v={c.change_pct} /></>))}</ul><p className="faint mk-fine">By each company’s total market value, not its weight in the index.</p></div>
         <div><h4>Biggest rises</h4>{rises.length ? <ul className="mk-list">{rises.map((c) => li(c, <Chg v={c.change_pct} />))}</ul> : <p className="faint">None rose.</p>}</div>
@@ -309,7 +311,7 @@ export function CommodityIndices() {
         <MkDd k="Series" value={code} onChange={setCode} options={opts} search="Find a series, e.g. steel" />
         {list.isError && <span className="faint">The full list of series is not available right now.</span>}
       </div>
-      {hist.isError ? <Problem e={hist.error} retry={() => hist.refetch()} /> : hist.isLoading ? <Loading /> : rows.length > 1 ? (
+      {hist.isError ? <Problem e={hist.error} retry={() => hist.refetch()} /> : hist.isLoading ? <Loading what="the commodity index history" /> : rows.length > 1 ? (
         <>
           <div className="pm-cards mk-four">
             <div className="pm-kpi"><small>Latest ({rows[0]?.label || MINUS})</small><b>{rows[0]?.value != null ? nf(rows[0].value, 1) : MINUS}</b></div>

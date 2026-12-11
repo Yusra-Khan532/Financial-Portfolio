@@ -3,7 +3,7 @@
 .cm > * { min-width: 0; }
 .cm-sub { color: var(--muted); font-size: var(--fs-16); margin: 0; }
 .cm-disc { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); font-size: var(--fs-14); line-height: 1.55; max-width: 100ch; }
-.cm-disc svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--gold); }
+.cm-disc svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 2px; color: var(--gold); }
 
 /* status pills */
 .cm-status { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -15,7 +15,7 @@
 .cm-dot.st-closed, .cm-dot.st-off, .cm-dot.st-none { background: transparent; box-shadow: inset 0 0 0 2px var(--faint); }
 .cm-notices { display: grid; gap: 8px; }
 .cm-notices p { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 14px; border-radius: var(--r-ctl); background: var(--gold-soft); font-size: var(--fs-14); }
-.cm-notices svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.cm-notices svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 2px; }
 
 /* tabs: a segmented control on wide screens, a scrolling pill row on phones */
 .cm-tabs { overflow-x: auto; margin: 0 -2px; padding: 2px; scrollbar-width: none; }

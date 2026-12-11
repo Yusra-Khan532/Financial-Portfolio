@@ -14,7 +14,7 @@ makes companies file the schedule of an earnings call before it, the audio recor
 | Schedule of meet / intimation of a call | schedule | the call's date and time, and whether it is an earnings call (broker conferences and one-on-ones are left out) |
 | Link of Recording / audio recording | recording | the date and time the letter says the call was held, the audio file link (.mp3 ...) or the web page it names |
 | Transcript | transcript | the call's date; the whole text is kept in `document_pages` (FinLit AI reads it too) |
-| (Investor) Presentation | presentation | nothing: it is linked and shown as filed |
+| (Investor) Presentation | presentation | nothing is read from it; each company's newest one of the last 14 days has its whole text kept in `document_pages` (task #432 rework), so its AI summary does not need the exchange at that moment |
 
 Nothing is guessed. A date or time a letter does not state is shown as "Date not stated" / "Time not stated in the filings". A date the letter calls "quarter
 ended ..." is a period, never the call. A recording or transcript dated after its own filing, or more than 30 days before it, is a misread and is dropped.
@@ -25,6 +25,15 @@ ended ..." is a period, never the call. A recording or transcript dated after it
 recording and transcript letter is downloaded once (the same fetcher and relay as FinLit AI: `ask/pages._pages_of`) and read by `parse.read_letter`. Newest first,
 fresh schedules before everything else. A file the exchange does not give is tried again on later runs (three tries) with its reason in `concall_docs.why`. Results
 of every run: `/api/mf/status` (`run:refresh-concalls`).
+
+**Presentations kept ahead of a summary (task #432 rework, 3 Dec 2026).** On 29 Nov the founder pressed AI Summary on DHARARAIL's and HRHNEXT's 27 Nov calls and
+got "The exchange did not give the file to FinLit just now": a summary downloaded its presentation from the exchange at that moment, and NSE's archive refused some
+files then (fixed for later downloads by task #469: the file is asked at nsearchives.nseindia.in too). After the letters, each run now downloads each company's newest
+presentation filed in the last 14 days (`PPT_DAYS`, at most `PPT_PER_RUN` = 25 a run, newest first, within the run's minutes) and keeps its text in `document_pages`
+(kind "Investor presentation", the same copy FinLit AI and Discovery use; one already kept is not downloaded again). `concall_docs.pages` is set once it is kept
+(also for a scan, which is not downloaded again); a refusal counts a try, three in all, with the reason in `concall_docs.why`. Run results add
+`presentationsKept` / `presentationsNotKept`. The AI summary reads the kept text first, so it opens even when the exchange refuses the file at that moment.
+Tests: `backend/tests/test_concall_432_kept.py`.
 
 ## The page
 
@@ -41,5 +50,14 @@ Four buttons per card, each opening its own panel in that card only:
 - **AI Summary**: written once per document from the transcript (or the presentation when no transcript is filed), with the language model behind FinLit AI, and
   kept in `concall_summaries`. Silver and Gold; the first member to open it uses one of the plan's 10 AI summaries a month (counted with the FinLit Prism
   summaries); afterwards it opens free for everyone on those plans. A line that reads as advice is dropped. The disclaimer stays.
+
+**When the exchange does not give the file, or the summary cannot be written (task #466, 28 Nov 2026).** Cloudflare, in front of the server, puts its own page
+in place of any 502 or 504 the server sends: the AI Summary then showed "The origin web server returned an invalid or incomplete response to Cloudflare..." and the
+PPT frame Cloudflare's "Bad gateway" page. These failures of the moment now answer **503 with `Retry-After: 120`**, which Cloudflare passes through: the summary
+says FinLit's reason (no summary was used) with "Try again" and a link to the exchange's own PDF, and the PPT frame shows a short page with the reason and
+"open it from the exchange" (its one style allowed by hash in the frame's Content-Security-Policy). A final refusal (no plan, no summaries left, a scan with no
+text) is not offered again. On every page, an error body that Cloudflare wrote (its JSON carries a ray ID; or an empty 502/504/52x) reads "FinLit's server did not
+answer this just now. Please try again in a few minutes." (`frontend/src/lib/api.ts`, `GATEWAY_DETAIL`). Tests: `backend/tests/test_concall_466.py` (also
+guards that no concall route answers 502/504), `frontend/src/pages/ConcallMonitor.test.tsx`.
 
 A button with nothing to open is greyed and, when pressed, says why (for example "Companies file the transcript within 5 working days of the call (SEBI LODR)").

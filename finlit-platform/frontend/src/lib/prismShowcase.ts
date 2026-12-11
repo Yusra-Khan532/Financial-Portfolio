@@ -4,6 +4,7 @@
 // Every word describes; "not a recommendation" stays in the caption.
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
+import { dateFormat } from "./format";
 
 export type PartTone = "gold" | "red" | "green";
 export type ShowcasePart = { name: string; v: number; word: string };
@@ -47,7 +48,7 @@ const LABEL_WORD: Record<string, string> = { STRONG: "Strong", HEALTHY: "Healthy
 /** "2026-11-13" as "13 Nov 2026" (the date the reading was worked out, read as a calendar day). */
 export const dayText = (iso: string): string => {
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return Number.isNaN(d.getTime()) ? iso : dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d);
 };
 /** "Reliance Industries Ltd" as "Reliance Industries" (the short name the page uses). */
 const shortName = (n: string) => n.replace(/\s+(Ltd\.?|Limited)$/i, "").trim();

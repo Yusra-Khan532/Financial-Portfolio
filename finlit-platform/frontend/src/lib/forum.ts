@@ -1,6 +1,7 @@
 // Discussion forum: API client and the pure logic the pages use. Text is plain; links are the only thing ever made clickable, and only http(s).
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, apiSend } from "./api";
+import { dateFormat } from "./format";
 
 // Same limits as backend/finlit/forum_rules.py (a backend test checks they match; the server is what enforces them).
 export const TITLE_MIN = 8, TITLE_MAX = 140;
@@ -69,7 +70,7 @@ export function ago(iso: string, now = Date.now()): string {
   if (s < 3600) return `${Math.floor(s / 60)} min ago`;
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
   if (s < 86400 * 30) return `${Math.floor(s / 86400)} d ago`;
-  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso));
 }
 /** Page numbers to show: first, last, and two either side of the current page. */
 export function pageWindow(page: number, pages: number): (number | "…")[] {

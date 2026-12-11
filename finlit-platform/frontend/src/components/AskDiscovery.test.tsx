@@ -8,7 +8,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const CAUTION = "A keyword mention by itself is not proof of material business exposure: check the figures, orders, capacity and status in the presentation itself. Describes what the company says about itself; not a recommendation.";
-const METHOD = "The newest investor presentation each company filed with NSE, first 80 pages, matched against the 21 themes of FinLit's keyword directory.";
+const METHOD = "The newest investor presentation each company filed with NSE, first 80 pages, matched against the 35 themes of FinLit's keyword directory.";
 let empty = false;
 const asked: string[] = [];
 const co = (symbol: string, company: string, primary: string, extra: Record<string, unknown> = {}) => ({
@@ -54,7 +54,7 @@ describe("Discovery (task #221)", () => {
     const list = await screen.findByRole("list", { name: "Discovery themes" });
     const names = within(list).getAllByRole("button").map((b) => b.querySelector("b")!.textContent);
     expect(names).toEqual(["Defence & Aerospace", "Solar Technology", "Nuclear Energy"]);
-    expect(within(list).getByRole("button", { name: /Defence & Aerospace.*2 companies · 1 more mention it.*Bharat Shield Ltd, Sky Avionics Ltd.*4 filings in 90 days: 3 positive, 1 negative tone/ })).toBeTruthy();
+    expect(within(list).getByRole("button", { name: /Defence & Aerospace.*2 companies · 1 more mentions it.*Bharat Shield Ltd, Sky Avionics Ltd.*4 filings in 90 days: 3 positive, 1 negative tone/ })).toBeTruthy();
     expect((within(list).getByRole("button", { name: /Nuclear Energy/ }) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText(/3 companies placed, updated 18 Nov 2026/)).toBeTruthy();
     expect(screen.getByText(/not proof of material business exposure/)).toBeTruthy();

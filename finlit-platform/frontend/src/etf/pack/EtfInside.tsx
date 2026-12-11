@@ -25,12 +25,14 @@ import type { Card } from "../../lib/pulsePack";
 import type { EtfPortfolio, EtfRisk, Inside } from "../../lib/etfPortfolio";
 import { live, movesLike } from "../../lib/etfTop";
 import { metalGaps } from "../../lib/etfKeyFigs";
+import { dateFormat } from "../../lib/format";
+import { capFirst } from "../../lib/dots";
 
 const SIZES = ["Large", "Mid", "Small", "Micro"] as const;   // FinLit's four sizes (lib/capBuckets.ts, task #262)
 const SIZE_HEAD: Record<string, [string, string]> = { Large: ["Large", "above ₹75,000 Cr"], Mid: ["Mid", "₹25,000–75,000 Cr"], Small: ["Small", "₹10,000–25,000 Cr"], Micro: ["Micro", "below ₹10,000 Cr"], Unsized: ["Not sized", "not matched to a listed company"] };
 const p1 = (x: number) => `${(x * 100).toFixed(1)}%`;
 const p0 = (x: number) => `${Math.round(x * 100)}%`;
-const month = (iso: string | null | undefined) => (iso ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { month: "long" }) : "latest");
+const month = (iso: string | null | undefined) => (iso ? dateFormat({ month: "long" }).format(new Date(iso + "T00:00:00")) : "latest");
 const word = (n: number) => ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][n] ?? String(n);
 type Props = { d: EtfPortfolio; ins: Inside; rk: EtfRisk | undefined };
 
@@ -82,7 +84,7 @@ export function OwnSection({ d, ins, level, onLevel }: Props & { level: Level; o
         <tbody>{shown.map((r) => <tr key={r.name}><th scope="row"><b>{r.name}</b>{level === "sector" && macroOf(r.name) && macroOf(r.name) !== r.name && <small>{macroOf(r.name)}</small>}</th>
           {sizes.map((s) => <Cell key={s} c={r.cells[s]} max={max} readingOf={readingOf} link names />)}
           <td className="r mfm-tot"><b>{p1(r.total)}</b><i className="mfm-bar"><u style={{ width: `${(r.total / (rows[0]?.total || 1)) * 100}%` }} /></i><small>{p0(r.total / (known || 1))} of the shares</small></td></tr>)}</tbody>
-        <tfoot><tr><th scope="row">All {level === "macro" ? "macro sectors" : "sectors"} · {rows.length}</th>{sizes.map((s) => <td key={s}><b>{p1(colTot(s))}</b> of the list · {p0(colTot(s) / (known || 1))} of the shares</td>)}<td className="r"><b>{p1(known)}</b> in Indian shares</td></tr></tfoot>
+        <tfoot><tr><th scope="row">All {level === "macro" ? "macro sectors" : "sectors"} · {rows.length}</th>{sizes.map((s) => <td key={s}><b>{p1(colTot(s))}</b> of the list · {capFirst(p0(colTot(s) / (known || 1)))} of the shares</td>)}<td className="r"><b>{p1(known)}</b> in Indian shares</td></tr></tfoot>
       </table></Scroll> : <p className="sp-note">None of your ETFs holds Indian shares with a monthly file loaded.</p>}
       {level === "sector" && rows.length > 8 && <button type="button" className="eq-more mfm-all" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${rows.length} sectors ▾`}</button>}
       <p className="sp-note">{gold && <><i className="mfm-dot g" /> Strong or Healthy · <i className="mfm-dot m" /> Average · <i className="mfm-dot b" /> Weak. </>}Chips: the biggest holdings with a reading; "+N more" lists the rest of that cell. {restLine(d, ins)}</p>
@@ -122,7 +124,7 @@ function MoneySection({ d, ins }: Props) {
       {metalGaps(d, ins).length > 0 && <p className="sp-note" role="status">Data to check: {andList(metalGaps(d, ins))} {metalGaps(d, ins).length === 1 ? "is" : "are"} read without {metalGaps(d, ins).length === 1 ? "its" : "their"} metal in the fund house's file, so {metalGaps(d, ins).length === 1 ? "it shows" : "they show"} as debt and cash here.</p>}
       <div className="mfm-fbars">{live(d).map((e) => { const s = split(e.symbol); return <div key={e.symbol} className="mfm-fb"><b>{e.symbol}</b>
         {s ? <FitStack className="mfm-stack">{s.map((x) => <i key={x.k} className={x.c} style={{ width: `${x.v}%` }} title={`${x.k} ${Math.round(x.v)}%`}>{x.v >= 12 ? <><span className="mfm-w">{x.k} </span><span>{Math.round(x.v)}%</span></> : ""}</i>)}</FitStack> : <span className="mfm-stack etp-none">Holdings not loaded yet</span>}</div>; })}</div>
-      {abroad.map(([sym, hs]) => <div key={sym} className="etp-abroad"><p className="sp-cap">{sym}'s five largest holdings · listed abroad</p>
+      {abroad.map(([sym, hs]) => <div key={sym} className="etp-abroad"><p className="sp-cap">{sym}'s five largest holdings · Listed abroad</p>
         <ol>{hs.map((h) => <li key={h.name}><b>{h.name}</b> <span>{h.pct.toFixed(1)}%</span></li>)}</ol><p className="sp-note">Not compared with FinLit readings: listed abroad.</p></div>)}
     </Section>
   );
@@ -190,7 +192,7 @@ function MoveSection({ d, ins, rk }: Props) {
       {t && syms.length > 1 ? <>
         <div className="mfm-gxrow"><button type="button" className="eqv-gx" aria-haspopup="dialog" aria-expanded={full} onClick={() => setFull(true)}>Expand <span aria-hidden="true">⤢</span></button></div>
         <div className="mfm-pair"><Scroll label="how your ETFs move together">{grid(false)}</Scroll><Reader d={d} ins={ins} rk={rk} pick={pick} /></div>
-        {full && <GridScreen title="How your ETFs move together" line={`Every pair of your ${countOf(syms.length, "ETF")} · darker cells move together more`} onClose={() => setFull(false)}>
+        {full && <GridScreen title="How your ETFs move together" line={`Every pair of your ${countOf(syms.length, "ETF")} · Darker cells move together more`} onClose={() => setFull(false)}>
           <div className="mfm-ovl"><Reader d={d} ins={ins} rk={rk} pick={pick} big />{grid(true)}</div></GridScreen>}
       </> : <p className="sp-note">Needs a year of weekly prices for at least two ETFs that are not liquid.</p>}
     </Section>
@@ -214,14 +216,14 @@ function SharedSection({ d, ins, rk }: Props) {
   return (
     <Section id="etp-shared" hide title="Stocks they share" help="For each pair of share ETFs, the share of money both keep in the same stocks: for each stock in both, the smaller of the two weights, added up." how="Higher means the two hold more of the same. An ETF whose file is not loaded is shown with a dashed line."
       sub="For each pair of share ETFs, the share of money both keep in the same stocks.">
-      {any && <div className="mfm-cards" id="etp-pairs">{cap.shown.map((o) => <div key={`${o.a}-${o.b}`} className="mfm-card"><p className="mfm-pt">{o.a} · {o.b}</p>
+      {any && <div className="mfm-cards" id="etp-pairs">{cap.shown.map((o) => <div key={`${o.a}-${o.b}`} className="mfm-card"><p className="mfm-pt">{o.a} · {capFirst(o.b)}</p>
         <p className="mfm-rw"><b>{o.pct.toFixed(1)}%</b> <span>{byS.get(o.a)?.tracks.key && byS.get(o.a)?.tracks.key === byS.get(o.b)?.tracks.key ? `All ${o.n} stocks shared` : `in ${countOf(o.n, "stock")}`}</span></p></div>)}
         {miss.map((s) => <div key={s} className="mfm-card dashed"><p className="mfm-pt">{s} and the others</p><p className="mfm-rl">Holdings not loaded yet, so the stocks it shares are not known.</p></div>)}
         {d.repeats.map((rp) => { const [a, b] = rp.symbols, ea = byS.get(a), eb = byS.get(b), ov = pairOf(ins.overlap.pairs, a, b), v = r(a, b);
           return <div key={rp.key} className="mfm-card theme etp-twicecard"><p className="mfm-pt">Same index twice</p>
-            <p className="mfm-rl">{a} ({(ea?.fundHouse || "").replace(/\s+mutual\s+fund$/i, "")}) and {b} ({(eb?.fundHouse || "").replace(/\s+mutual\s+fund$/i, "")}){ov ? ` · same ${ov.n} stocks` : ""}{v != null ? ` · move together ${corr2(v)}` : ""} · costs and trading differ: {a} trades {traded(ea?.avgTurnover)} a day, {b} {traded(eb?.avgTurnover)}.</p></div>; })}</div>}
+            <p className="mfm-rl">{a} ({(ea?.fundHouse || "").replace(/\s+mutual\s+fund$/i, "")}) and {b} ({(eb?.fundHouse || "").replace(/\s+mutual\s+fund$/i, "")}){ov ? ` · Same ${ov.n} stocks` : ""}{v != null ? ` · Move together ${corr2(v)}` : ""} · Costs and trading differ: {a} trades {traded(ea?.avgTurnover)} a day, {b} {traded(eb?.avgTurnover)}.</p></div>; })}</div>}
       {cap.capped && <ShowAll n={cards.length} noun="pair" open={all} onToggle={() => setAll(!all)} controls="etp-pairs" className="mfm-showall" />}
-      {none.length > 0 && <p className="sp-note mfm-none">{noneLine(none.map((o) => `${o.a} · ${o.b}`))}</p>}
+      {none.length > 0 && <p className="sp-note mfm-none">{noneLine(none.map((o) => `${o.a} · ${capFirst(o.b)}`))}</p>}
       {!ins.overlap.pairs.length && !any && <p className="sp-note">Needs the holdings files of two share ETFs.</p>}
     </Section>
   );
@@ -297,7 +299,7 @@ export function LargestSection({ ins }: { ins: Inside }) {
           <th scope="row">{r.symbol ? <Link to={`/stocks/${encodeURIComponent(r.symbol)}`} title={`${holdingName(r.name) || r.symbol}. Open the company report`}>{holdingShort(r.name, r.symbol)}</Link> : <span title={holdingName(r.name)}>{holdingShort(r.name)}</span>}
             <small className="mfp-sub">{r.symbol ? codeText(r.symbol) : "Not matched to a listed company"}</small></th><td>{(r.symbol && macroOf.get(r.symbol)) ?? r.industry ?? "–"}</td><td>{r.size ? <span className="mfm-sz">{r.size[0]}</span> : "–"}</td>
           <td className="r">{r.w.toFixed(2)}%</td><td><span className="mfm-held">{r.etfs.map((s) => <span key={s}>{s}</span>)}</span></td>
-          <td>{!gold ? <Link to="/plans" className="mfm-lock">FinLit Prism · see plans</Link> : r.score?.score != null ? <span className="mff-score"><b className={"mff-num " + tone(r.score.label)}>{Math.round(r.score.score)}</b> <span className={"mff-w " + tone(r.score.label)}>{r.score.label ? r.score.label.charAt(0) + r.score.label.slice(1).toLowerCase() : ""}</span></span> : <span className="sp-note">{r.scoreWhy ?? "Not rated"}</span>}</td></tr>)}</tbody></table></Scroll>
+          <td>{!gold ? <Link to="/plans" className="mfm-lock">FinLit Prism · See plans</Link> : r.score?.score != null ? <span className="mff-score"><b className={"mff-num " + tone(r.score.label)}>{Math.round(r.score.score)}</b> <span className={"mff-w " + tone(r.score.label)}>{r.score.label ? r.score.label.charAt(0) + r.score.label.slice(1).toLowerCase() : ""}</span></span> : <span className="sp-note">{r.scoreWhy ?? "Not rated"}</span>}</td></tr>)}</tbody></table></Scroll>
       {rows.length > 5 && <button type="button" className="eq-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${rows.length} ▾`}</button>}
     </Section>
   );

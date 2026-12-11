@@ -2,6 +2,7 @@
 // the sample: "charts vagerah first"): the Nifty 50 line with its return over 1M, 3M, 6M and 1Y, then the other indices with their day range, the
 // market mood from Sector Pulse, FII and DII money, IPOs and results this week and the world's markets. Every figure is FinLit's live data with
 // its date; a block whose data is not there says why instead of showing a number. Class prefix mt- is taken (old tab bar), so this page uses mkt-.
+import { RowSkeleton } from "../components/ui";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -9,18 +10,25 @@ import { apiGet } from "../lib/api";
 import { useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
+import { srcText } from "../lib/flowsMath";
 import { useIpos, type Ipo } from "../lib/ipo";
-import { useSectorBoard } from "../lib/sectors";
+import { useSectorBoard, useSectorsOpen } from "../lib/sectors";
 import { useResultsCalendar } from "../lib/resultsCalendar";
 import { useFeed } from "../lib/feed";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, nf, dateFormat } from "../lib/format";
+import { level, names, sourceLine, splitRows, type WorldRow } from "../lib/worldRows";
 import { Icon } from "../lib/icons";
 import { ChartZoom } from "../components/ChartZoom";
+import { LiveWidget } from "../components/world/LiveWidget";
+import { CalendarFallback, MarketsFallback } from "../components/world/LiveFallback";
+import { PageHeader } from "../components/PageHeader";
 import { MOST_USED, freeAccountLine, planAddsLine } from "../lib/mobileNav";
 import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
 import "../styles/sectors.css";
 import "../styles/markets-today.css";
+import { capFirst } from "../lib/dots";
+import { SeasonLink } from "../p1/season/SeasonLink";   // task #621, pack 03: the one link to Seasonality and cycles (p1_season)
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const dm = (iso: string | null | undefined) => (iso ? `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}` : "");
@@ -83,17 +91,19 @@ function IndexChips() {
 }
 
 /** The four states that move, in Sector Pulse's own colours (sectors.css; the card wears .sx so they apply in both themes). */
-const MOOD: [string, string[], string][] = [["Bouncing back", ["Thrust C", "Thrust CAP"], "var(--sx-c-bd)"], ["Rising together", ["Confirmed"], "var(--sx-confirmed-bd)"], ["Sold off", ["Washout"], "var(--sx-washout-bd)"], ["Losing steam", ["Fading"], "var(--sx-fading-bd)"]];
+const MOOD: [string, string[], string][] = [["Bouncing back", ["Thrust C", "Thrust CAP"], "var(--sx-c-bd)"], ["Rising together", ["Confirmed"], "var(--sx-confirmed-bd)"], ["Below trend", ["Washout"], "var(--sx-washout-bd)"], ["Losing steam", ["Fading"], "var(--sx-fading-bd)"]];
 function MoodCard() {
-  const b = useSectorBoard("sectors");
-  if (b.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  // task #542, item 19 (M19): Sector Pulse's current board, its NSE industries (38 on 5 Dec 2026), not the older 19-sector view
+  const b = useSectorBoard("industries"), open = useSectorsOpen();
+  if (!open) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is part of the Gold and Platinum plans. <Link to="/plans">See plans →</Link></p></div>;   // 5 Dec 2026 (owner): Gold and Platinum only
+  if (b.isLoading) return <Loading label="Loading the sector mood from Sector Pulse…" rows={3} />;
   if (!b.data) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is not available right now.</p></div>;
   const d = b.data, total = d.rows.length, seg = MOOD.map(([l, keys, c]) => [l, keys.reduce((n, k) => n + ((d.counts as Record<string, number>)[k] ?? 0), 0), c] as const);
   const sold = (d.counts as Record<string, number>).Washout ?? 0;
   const bouncing = d.rows.filter((r) => r.state === "Thrust C" || r.state === "Thrust CAP").map((r) => r.name);
   return (
     <Link to="/sectors" className="mkt-card mkt-mood sx">
-      <div className="mkt-mh"><b>{sold} of {total} sectors sold off</b><span className="mkt-badge">Sector Pulse</span></div>
+      <div className="mkt-mh"><b>{sold} of {total} {total === 1 ? "industry" : "industries"} below trend</b><span className="mkt-badge">Sector Pulse</span></div>
       <div className="mkt-bar" aria-hidden="true">{seg.map(([l, n, c]) => n ? <i key={l} style={{ width: `${(n / total) * 100}%`, background: c }} /> : null)}</div>
       <div className="mkt-lg">{seg.map(([l, n, c]) => <span key={l}><i style={{ background: c }} />{l} {n}</span>)}</div>
       <p className="mkt-note">Bouncing now: {bouncing.length ? bouncing.join(", ") : "none"} · NSE, {d.date_label ?? dm(d.date)} close</p>
@@ -104,7 +114,7 @@ function MoodCard() {
 function FlowsCard() {
   const f = useFlows();
   const l = f.data?.latest;
-  if (f.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (f.isLoading) return <Loading label="Loading the latest FII and DII figures…" rows={2} />;
   if (!l) return <div className="mkt-card"><p className="mkt-why">FII and DII figures are not available right now.</p></div>;
   const s = f.data!.streaks;
   return (
@@ -115,22 +125,28 @@ function FlowsCard() {
         <div><small>Domestic (DII) net</small><b className={"num" + tone(l.dii?.net)}>{l.dii ? crore(l.dii.net) : "Not published yet"}</b></div>
       </div>
       {(s.fii || s.dii) && <p className="mkt-note">{s.fii && `FII ${s.fii.side} ${s.fii.days} session${s.fii.days === 1 ? "" : "s"} in a row`}{s.fii && s.dii && " · "}{s.dii && `DII ${s.dii.side} ${s.dii.days}`}</p>}
+      {srcText(l.fii) && <p className="mkt-note">₹ crore, cash market · {capFirst(srcText(l.fii) === srcText(l.dii) || !l.dii ? srcText(l.fii) : `FII ${srcText(l.fii)}, DII ${srcText(l.dii)}`)}</p>}
     </Link>
   );
 }
 
+/** Task #631 IP1 (UI/UX audit, 9 Dec 2026: "IPO cards on Markets open pages that say 'This IPO is not in our records'"): a card linked the IPO
+ *  calendar's own id (/ipo/128036), but the IPO report is found by its record's id (recordId, /ipo/1929). An IPO with a report opens it; one without a
+ *  report yet opens the IPOs page with its Details. */
+export const ipoHref = (i: Pick<Ipo, "id" | "recordId">): string => (i.recordId ? `/ipo/${i.recordId}` : `/ipo?open=${i.id}`);
+
 const ST: Record<string, [string, string]> = { open: ["Open now", "var(--gain)"], upcoming: ["Upcoming", "var(--gold)"], closed: ["Closed, listing soon", "var(--faint)"] };
-function IpoCards() {
+export function IpoCards() {   // exported for its test (task #631)
   const q = useIpos();
   const list = (q.data ?? []).filter((i: Ipo) => i.status === "open" || i.status === "upcoming").sort((a, b) => a.openDate.localeCompare(b.openDate)).slice(0, 8);
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading every IPO open or opening this week…" rows={3} />;
   if (!list.length) return <p className="mkt-why">No IPO is open or about to open right now. <Link to="/ipo">Every IPO since 2020</Link></p>;
   return (
-    <div className="mkt-hs" role="list" aria-label="IPOs">
-      {list.map((i) => <Link role="listitem" key={i.id} to={`/ipo/${i.id}`} className="mkt-card mkt-ipo">
+    <div className="mkt-hs" role="list" aria-label="IPO">
+      {list.map((i) => <Link role="listitem" key={i.id} to={ipoHref(i)} className="mkt-card mkt-ipo">
         <span className="mkt-st"><i style={{ background: ST[i.status]?.[1] }} />{ST[i.status]?.[0]}</span>
         <b>{i.name.replace(/\s+(Limited|Ltd\.?)$/i, "")}</b>
-        <small>{i.kind === "sme" ? "SME" : "Mainboard"} · {dm(i.openDate)} – {dm(i.closeDate)}</small>
+        <small>{i.kind === "sme" ? "SME" : "Mainboard"} · {capFirst(dm(i.openDate))} – {dm(i.closeDate)}</small>
         <span className="mkt-kv"><span><small>Price band</small><b className="num">{i.priceLow != null && i.priceHigh != null ? `₹${nf(i.priceLow, 0)}–${nf(i.priceHigh, 0)}` : "Not announced"}</b></span>
           <span><small>Issue size</small><b className="num">{i.issueSizeCr != null ? `₹${nf(i.issueSizeCr, 0)} Cr` : "Not announced"}</b></span></span>
       </Link>)}
@@ -143,12 +159,12 @@ function ResultsWeek() {
   const from = iso(new Date()), to = iso(new Date(Date.now() + 6 * 86_400_000));
   const q = useResultsCalendar(from, to);
   const days = (q.data?.days ?? []).filter((d) => d.n > 0).slice(0, 4);
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading the results due this week…" rows={3} />;
   if (!days.length) return <p className="mkt-why">No results are due in the next seven days. <Link to="/results">The results calendar</Link></p>;
   return (
     <div className="mkt-list">
       {days.map((d) => <Link key={d.date} to={`/results?day=${d.date}`} className="mkt-row">
-        <span className="mkt-rm"><b>{new Date(d.date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</b>
+        <span className="mkt-rm"><b>{dateFormat({ weekday: "short", day: "numeric", month: "short" }).format(new Date(d.date + "T00:00:00"))}</b>
           <small>{d.names.slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
         <span className="mkt-rv"><b className="num">{d.n}</b><small>{d.n === 1 ? "company" : "companies"}</small></span></Link>)}
     </div>
@@ -159,7 +175,7 @@ function ResultsWeek() {
 function LatestFilings() {
   const q = useFeed("news", { limit: 5 });
   const rows = (q.data ?? []).slice(0, 5);
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading the newest exchange filings…" rows={3} />;
   if (!rows.length) return <p className="mkt-why">No filings have come in yet today. <Link to="/news">News & filings</Link></p>;
   return (
     <div className="mkt-list">
@@ -170,22 +186,59 @@ function LatestFilings() {
   );
 }
 
-type Gm = { rows: { key: string; label: string; group: string; last: number | null; asOf: string | null; d1: number | null; unit: string }[] };
-function World() {
+/** World markets tiles. Global Desk Part 1 (docs/WORLD.md): the figures come from FinLit's world data store; each row names its source, its delay
+ *  and the date of its figure; markets whose data is missing (no key on the server, a failed fetch, a close older than its limit) show a dash with
+ *  the reason, one line per reason, after the rows with figures (index levels are also live in the strip just above). */
+type Gm = { rows: WorldRow[] };
+export function World() {
   const q = useQuery<Gm>({ queryKey: ["global-markets"], queryFn: () => apiGet("/api/global-markets"), staleTime: 300_000, retry: 1 });
   const [all, setAll] = useState(false);
   const rows = q.data?.rows ?? [];
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading world market prices…" rows={3} />;
   if (!rows.length) return <p className="mkt-why">World market prices are not available right now.</p>;
+  const { shown, dashes } = splitRows(rows);
   return (
-    <div className="mkt-list">
-      {(all ? rows : rows.slice(0, 6)).map((r) => <div key={r.key} className="mkt-row">
-        <span className="mkt-rm"><b>{r.label}</b><small>{r.group}{r.asOf ? ` · ${dm(r.asOf)}` : ""}</small></span>
-        <span className="mkt-rv"><b className="num">{r.last != null ? nf(r.last, 2) : "—"}</b><small className={"num" + tone(r.d1)}>{r.d1 == null ? "—" : r.unit === "%" ? sgn(r.d1, 2, " pts") : sgn(r.d1)}</small></span></div>)}
-      {rows.length > 6 && <button type="button" className="mkt-more" onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `Show all ${rows.length}`}</button>}
+    <div className="mkt-list mkt-world">
+      {(all ? shown : shown.slice(0, 6)).map((r) => <div key={r.key} className="mkt-row" data-key={r.key}>
+        <span className="mkt-rm"><b>{r.label}</b><small className="mkt-src" title={r.sourceName ?? undefined}>{sourceLine(r)}</small></span>
+        <span className="mkt-rv"><b className="num">{level(r)}</b><small className={"num" + tone(r.d1)}>{r.d1 == null ? "—" : r.unit === "%" ? sgn(r.d1, 2, " pts") : sgn(r.d1)}</small></span></div>)}
+      {shown.length > 6 && <button type="button" className="mkt-more" onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `Show all ${shown.length}`}</button>}
+      {dashes.map((g) => <div key={g.why} className="mkt-row mkt-dash" data-keys={g.rows.map((r) => r.key).join(" ")}>
+        <span className="mkt-rm"><b>{names(g.rows)}</b><small className="mkt-src">{g.why}</small></span>
+        <span className="mkt-rv"><b className="num" aria-label="No figure">—</b></span></div>)}
     </div>
   );
 }
+
+/** Global Desk Part 25 (docs/WORLD.md): the world markets section in three tabs. Prices: the Live strip (TradingView's ticker tape: live FX, crypto
+ *  and CFD world indices) above FinLit's own tiles; Live board: India ETFs and ADRs abroad, index CFDs, FX, commodities and crypto; Calendar: the
+ *  economic calendar. Each widget goes through the one wrapper (components/world/LiveWidget.tsx): it loads only when on screen, or on a tap on a phone,
+ *  follows the theme, and shows FinLit's own figures with the reason when it cannot load. Only the open tab is drawn, so a closed tab costs nothing. */
+const WTABS = [["prices", "Prices"], ["board", "Live board"], ["calendar", "Calendar"]] as const;
+type WTab = (typeof WTABS)[number][0];
+function WorldSec() {
+  const [tab, setTab] = useState<WTab>("prices");
+  const id = (k: string) => `mkt-world-${k}`;
+  return (
+    <section className="mkt-sec" aria-label="World markets">
+      <div className="mkt-sh"><h2>World markets</h2><span className="mkt-sh-links"><Link to="/world/markets">All world markets</Link><Link to="/world/sources">Sources</Link></span></div>
+      <div className="lw-tabs" role="tablist" aria-label="World markets views">
+        {WTABS.map(([k, l]) => <button key={k} type="button" role="tab" id={id(k) + "-tab"} aria-selected={tab === k} aria-controls={id(k)} tabIndex={tab === k ? 0 : -1}
+          onClick={() => setTab(k)}
+          onKeyDown={(e) => { const i = WTABS.findIndex((x) => x[0] === tab), d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            if (d) { e.preventDefault(); const n = WTABS[(i + d + WTABS.length) % WTABS.length][0]; setTab(n); document.getElementById(id(n) + "-tab")?.focus(); } }}>{l}</button>)}
+      </div>
+      <div role="tabpanel" id={id(tab)} aria-labelledby={id(tab) + "-tab"}>
+        {tab === "prices" && <><LiveWidget slot="strip" height={46} fallback={(why, keys) => <MarketsFallback why={why} keys={keys} row />} /><World /></>}
+        {tab === "board" && <LiveWidget slot="board" height={560} fallback={(why, keys) => <MarketsFallback why={why} keys={keys} />} />}
+        {tab === "calendar" && <LiveWidget slot="calendar" height={560} fallback={(why) => <CalendarFallback why={why} />} />}
+      </div>
+    </section>
+  );
+}
+
+/** Task #542 (M9b): a card that is loading shows grey rows with what is coming, in words; it was an empty box (Market mood stayed so about 5 s). */
+const Loading = ({ label, rows }: { label: string; rows: number }) => <RowSkeleton label={label} rows={rows} rowHeight={20} />;
 
 const Sec = ({ title, to, link, children }: { title: string; to?: string; link?: string; children: React.ReactNode }) => (
   <section className="mkt-sec" aria-label={title}>
@@ -194,22 +247,32 @@ const Sec = ({ title, to, link, children }: { title: string; to?: string; link?:
   </section>
 );
 
+const DESC = "Indices, sectors, FII and DII money, IPO, results and world markets, live.";   // two lines on a phone (task #631)
+
 /** The page. `home` draws it as the phone home for a visitor (a greeting line and the sign-up strip). */
 export function MarketsToday({ home = false }: { home?: boolean }) {
-  useDocTitle(home ? "FinLit: markets today" : "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week, and world markets, from FinLit's live data. Information only, not investment advice.");
+  useDocTitle(home ? "FinLit: markets today" : "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPO and results this week, and world markets, from FinLit's live data. Information only, not investment advice.");
   const ix = useIndices();
   const when = useMemo(() => ix.data?.asOf ? `${ix.data.marketOpen ? "Market open" : "Close"}, ${dm(ix.data.asOf)}` : "", [ix.data]);
   return (
     <div className="mkt wrap">
-      <div className="mkt-hello"><h1 className="ui-title">Markets today</h1>{when && <p>{when}</p>}</div>
-      <NiftyCard />
-      <IndexChips />
-      <Sec title="Market mood" to="/sectors" link="Sectors"><MoodCard /></Sec>
-      <Sec title="Money in and out" to="/fii-dii" link="FII & DII"><FlowsCard /></Sec>
-      <Sec title="IPOs this week" to="/ipo" link="All IPOs"><IpoCards /></Sec>
-      <Sec title="Results this week" to="/results" link="Calendar"><ResultsWeek /></Sec>
-      <Sec title="Latest filings" to="/news" link="All news"><LatestFilings /></Sec>
-      <Sec title="World markets"><World /></Sec>
+      {/* task #542, items 19 and 39 (M19, M39): the site's standard page header card and the standard page width, in two columns on a wide screen */}
+      <PageHeader plan="free" title="Markets today" description={DESC} meta={when || undefined} links={["/fii-dii", "/macro", "/results"]} />
+      <SeasonLink />
+      <div className="mkt-cols">
+        <div className="mkt-col">
+          <NiftyCard />
+          <IndexChips />
+          <Sec title="Market mood" to="/sectors" link="Sectors"><MoodCard /></Sec>
+          <Sec title="Money in and out" to="/fii-dii" link="FII & DII"><FlowsCard /></Sec>
+          <Sec title="IPO this week" to="/ipo" link="Every IPO"><IpoCards /></Sec>
+        </div>
+        <div className="mkt-col">
+          <Sec title="Results this week" to="/results" link="Calendar"><ResultsWeek /></Sec>
+          <Sec title="Latest filings" to="/news" link="All news"><LatestFilings /></Sec>
+          <WorldSec />
+        </div>
+      </div>
       {home && <Sec title="Explore">
         <div className="mkt-grid">{MOST_USED.map((m) => <Link key={m.to} to={m.to} className="mkt-tool"><span><Icon name={m.icon} /></span>{m.label}</Link>)}</div>
       </Sec>}

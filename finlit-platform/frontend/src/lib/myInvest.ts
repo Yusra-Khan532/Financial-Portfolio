@@ -4,9 +4,10 @@
 // only types the answer and writes numbers as words. Describes; never advises.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { apiSend, type ApiError } from "./api";
-import { MINUS, nf } from "./format";
+import { MINUS, nf, dateFormat } from "./format";
 import { DEFAULT_PF, type Holding } from "./portfolio";
 import { aggOf } from "./ledger";
+import { capFirst } from "./dots";
 
 export type Kind = "shares" | "funds" | "etfs";
 export const KINDS: Kind[] = ["shares", "funds", "etfs"];
@@ -45,14 +46,14 @@ export type BetaWindow = { index: string; grain: string; window: string; weeks?:
   /** task #391 (developer file 41 v4, A4): the holdings left out because they have no quantity (they weigh 0), apart from those with a short history */ noQty?: string[] };
 /** "vs Nifty 500 · weekly · past year"; when some holdings were left out (under most of a year of weekly prices, QA of 21 Nov), "· 69 of 71 (UTLSOLAR and TIMEX: under a year of prices)". */
 export const betaWindowTxt = (w: BetaWindow | null | undefined) => {
-  if (!w) return "vs Nifty 500 · weekly · past year";
-  const base = `vs ${w.index} · ${w.grain} · ${w.window}`;
+  if (!w) return "vs Nifty 500 · Weekly · Past year";
+  const base = `vs ${w.index} · ${capFirst(w.grain)} · ${capFirst(w.window)}`;
   if (w.counted == null || w.of == null || w.counted === w.of) return base;
   // task #391 (developer file 41 v4, A4): each one left out with its own reason: "no quantity yet" (it weighs 0) or "under a year of prices"
   const names = (l: string[]) => (l.length <= 3 ? joinWords(l) : `${l.slice(0, 2).join(", ")} and ${l.length - 2} more`);
   const noQty = (w.noQty ?? []).filter(Boolean), short = (w.short ?? []).filter(Boolean);
   const why = [noQty.length ? `${names(noQty)}: no quantity yet` : "", short.length ? `${names(short)}: under a year of prices` : ""].filter(Boolean);
-  return `${base} · ${w.counted} of ${w.of}${why.length ? ` (${why.join("; ")})` : ""}`;
+  return `${base} · ${capFirst(w.counted)} of ${w.of}${why.length ? ` (${why.join("; ")})` : ""}`;
 };
 export type KindRisk = { beta: number | null; betaWindow?: BetaWindow | null; /** task #391 PR B (fault 12): the swing window and the range key */ swingWindow?: SwingWindow | string | null; bandKey?: string | null; swing: number | null; worstFall: number | null; years: number | null; why: string | null; cover?: number; benchSwing?: number | null; benchWorstFall?: number | null };
 export type RiskPart = { kind: Kind; money: number | null; beta: number | null; band?: string | null; /** task #391 PR B: the range key (words.ts BETA_RANGE_WORD) */ bandKey?: string | null; riskShare: number | null; red: boolean };
@@ -147,7 +148,7 @@ export function splitLine(d: AllInvestments): string {
 }
 export const kindsHeld = (d: AllInvestments) => KINDS.filter((k) => d.counts[k] > 0);
 export const joinWords = (xs: string[]) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
-export const dateShort = (iso: string | null | undefined) => (iso ? new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
+export const dateShort = (iso: string | null | undefined) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : "—");
 /** A row name inside a sentence: lower case, except a proper name ("Indian shares" stays). */
 export const lower = (s: string) => (/^Indian\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 

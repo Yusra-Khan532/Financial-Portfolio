@@ -25,6 +25,7 @@ from . import MODEL_VERSION, scorehist
 from .api import DISCLAIMER, METHOD_URL, PRIVATE, _json, _sub_label, may_see, resolve_mf
 from .groups import GROUP_NAMES
 from .scorehist import PILLAR_NAME, part_scores, part_word, part_words
+from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 router = APIRouter(prefix="/api/mf")
 CACHE_SECONDS = 600
@@ -272,7 +273,7 @@ def history_body(rows: List[Dict[str, Any]], key: str) -> Dict[str, Any]:
     first = rows[0]["run_date"] if rows else None
     note = None
     if len(rows) < 2:
-        note = "Not enough history yet: the score is stored weekly" + (f" from {first.strftime('%d %b %Y')}" if first else ", starting with the next weekly run") + "."
+        note = "Not enough history yet: the score is stored weekly" + (f" from {day_text(first)}" if first else ", starting with the next weekly run") + "."
     return {"locked": False, "key": key, "points": [scorehist.point(r) for r in rows], "count": len(rows), "firstDate": first.isoformat() if first else None, "note": note,
             "changes": scorehist.changed_since(rows), "disclaimer": DISCLAIMER, "method": METHOD_URL}
 

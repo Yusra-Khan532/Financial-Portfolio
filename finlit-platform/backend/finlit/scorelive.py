@@ -29,6 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from . import snapshot
 from .analytics import indicators
 from .normalize.common import parse_date
+from .report_format import day_text
 
 log = logging.getLogger("finlit.scorelive")
 
@@ -162,7 +163,7 @@ def stale_reason(prism_generated: Optional[datetime], prism_quarter: Any, iq_qua
         return "model", "calculated by an older version of the model"
     have, want = parse_date(prism_quarter), _ymd(iq_quarter)
     if have and want and have < want - timedelta(days=QUARTER_SLACK_DAYS):
-        return "filing", f"a newer quarter ({want.isoformat()}) has been filed since this rating's latest quarter ({have.isoformat()})"
+        return "filing", f"a newer quarter (ended {day_text(want)}) has been filed since this rating's latest quarter (ended {day_text(have)})"
     from .jobs.schedule import latest_ready
     ready = latest_ready(now)[1]
     gen = prism_generated if prism_generated.tzinfo else prism_generated.replace(tzinfo=timezone.utc)

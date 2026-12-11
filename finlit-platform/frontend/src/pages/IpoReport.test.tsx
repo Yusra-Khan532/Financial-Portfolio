@@ -101,6 +101,13 @@ describe("the IPO report", () => {
     expect(document.body.textContent).toContain("The split by investor category is added once the exchange's book is read.");
   });
 
+  it("says why the split is missing once NSE and InvestorGain were both asked", () => {
+    st.rec = { ...rec, nseBook: null, bookAskedAt: "2026-11-28T19:00:00+00:00" };
+    at("/ipo/1849");
+    expect(document.body.textContent).toContain("Neither NSE's book nor InvestorGain's subscription page gives the split by investor category for this issue (last asked 29 Nov 2026).");
+    expect(document.body.textContent).not.toContain("is added once the exchange's book is read");
+  });
+
   it("says so for an IPO not in the records", () => {
     st.rec = undefined;
     at("/ipo/99");
@@ -115,19 +122,33 @@ describe("the all-IPOs view of the IPOs page (task #329)", () => {
     expect(screen.getAllByRole("link", { name: "BLS Polymers" })[0].getAttribute("href")).toBe("/ipo/1849");
   });
   it("the report's back link returns to the view the member came from", () => {
-    expect(backTo({ from: "/ipo?view=all&board=sme" })).toEqual({ to: "/ipo?view=all&board=sme", label: "IPOs: All IPOs since 2020" });
-    expect(backTo({ from: "/ipo" })).toEqual({ to: "/ipo", label: "IPOs: Open and upcoming" });
-    expect(backTo({ from: "/ipo?view=now" }).label).toBe("IPOs: Open and upcoming");
-    expect(backTo(null)).toEqual({ to: "/ipo?view=all", label: "IPOs: All IPOs since 2020" });          // opened directly: the list of every IPO
+    expect(backTo({ from: "/ipo?view=all&board=sme" })).toEqual({ to: "/ipo?view=all&board=sme", label: "IPO: Every IPO since 2020" });
+    expect(backTo({ from: "/ipo" })).toEqual({ to: "/ipo", label: "IPO: Open and upcoming" });
+    expect(backTo({ from: "/ipo?view=now" }).label).toBe("IPO: Open and upcoming");
+    expect(backTo(null)).toEqual({ to: "/ipo?view=all", label: "IPO: Every IPO since 2020" });          // opened directly: the list of every IPO
     expect(backTo({ from: "https://elsewhere.example/ipo" }).to).toBe("/ipo?view=all");                  // only an address on this page
     at("/ipo/1849", { from: "/ipo?view=now" });
-    expect(screen.getByRole("link", { name: "← IPOs: Open and upcoming" }).getAttribute("href")).toBe("/ipo?view=now");
+    expect(screen.getByRole("link", { name: "← IPO: Open and upcoming" }).getAttribute("href")).toBe("/ipo?view=now");
   });
   it("lists the issue, links to its report and uses no advice words", () => {
     at("/ipo?view=all");
     expect(screen.getAllByRole("link", { name: "BLS Polymers" })[0].getAttribute("href")).toBe("/ipo/1849");
     expect(document.body.textContent).toContain("+65.3%");
     expect(document.body.textContent).not.toMatch(ADVICE);
+  });
+});
+
+describe("subscription by category from InvestorGain when NSE could not be read (28 Nov 2026)", () => {
+  it("names InvestorGain as the source, shows no NSE wording and no bids at each price", () => {
+    st.rec = { ...rec, nseBook: { total: 1.52, demand: [], source: "InvestorGain", asOf: "19th Nov 2026 17:56/23rd Nov 2026 17:56",
+      categories: [{ key: "qib", label: "Qualified institutions", offered: null, bid: null, times: 4.95 }, { key: "retail", label: "Retail investors", offered: null, bid: null, times: 0.48 }] } };
+    at("/ipo/1849");
+    const t = document.body.textContent ?? "";
+    expect(t).toContain("Source: InvestorGain's subscription figures by investor category (23rd Nov 2026 17:56)");
+    expect(t).toContain("subscription by category from InvestorGain (NSE's book could not be read)");
+    expect(t).not.toContain("Overall, NSE book");
+    expect(t).not.toContain("Bids at each price");
+    expect(t).toContain("4.95x");
   });
 });
 

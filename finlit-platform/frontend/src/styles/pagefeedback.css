@@ -7,7 +7,7 @@
 .pf-x { width: 36px; height: 36px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: var(--fs-24); line-height: 1; cursor: pointer; }
 .pf-x:hover { color: var(--text); border-color: var(--border-strong); }
 .pf-about { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin: 10px 0 14px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); color: var(--muted); }
-.pf-about svg { width: 15px; height: 15px; flex: none; } .pf-about b { color: var(--text); }
+.pf-about svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; } .pf-about b { color: var(--text); }
 .pf-modal form { display: grid; gap: 10px; }
 .pf-modal label { font: 600 var(--fs-14) var(--sans); display: grid; gap: 6px; }
 .pf-modal textarea, .pf-modal input[type="email"] { width: 100%; font: 400 var(--fs-16)/1.5 var(--sans); padding: 10px 12px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); resize: vertical; }
@@ -17,7 +17,7 @@
 .pf-chips button.on { background: var(--gold); border-color: var(--gold); color: var(--ph-on, #1A1405); }
 .pf-stars { display: flex; align-items: center; gap: 4px; }
 .pf-stars button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; color: var(--faint); cursor: pointer; border-radius: var(--r-ctl); }
-.pf-stars button svg { width: 26px; height: 26px; } .pf-stars button.on { color: var(--gold); } .pf-stars button.on svg { fill: currentColor; }
+.pf-stars button svg { width: 24px; height: 24px; --flic-w: 1.75px; } .pf-stars button.on { color: var(--gold); } .pf-stars button.on svg { fill: currentColor; }
 .pf-rw { margin-left: 8px; font-size: var(--fs-13); color: var(--muted); }
 .pf-meta { display: flex; justify-content: space-between; font-size: var(--fs-12); color: var(--faint); margin-top: -4px; } .pf-meta .warn { color: var(--warn); }
 .pf-who { margin: 0; font-size: var(--fs-12); }
@@ -25,11 +25,33 @@
 .pf-act { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .pf-done { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 14px 4px 4px; }
 .pf-done h3 { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); } .pf-done p { margin: 0; color: var(--muted); }
-.pf-ok { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--gain); color: #0B0C0F; } .pf-ok svg { width: 22px; height: 22px; }
+.pf-ok { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--gain); color: #0B0C0F; } .pf-ok svg { width: 24px; height: 24px; --flic-w: 1.75px; }
 @media (max-width: 640px) {
   .pf-modal { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: auto; max-height: 92dvh; border-radius: var(--r-card) var(--r-card) 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
-@media print { .pf-modal, .pf-scrim { display: none !important; } }
+@media print { .pf-modal, .pf-scrim, .pf-tab { display: none !important; } }
+
+/* task #608: the right-edge tab that keeps Raise a Query and Share feedback within reach at every scroll position on a computer (PageFeedback.tsx FeedbackTab).
+   28 px wide, in the window's edge, not a dock over the page; on phones the two are in the Tools button's list instead (mobile-app.css). */
+.pf-tab { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: var(--z-tray); display: flex; align-items: center; }
+.pf-tab-b { writing-mode: vertical-rl; display: inline-flex; align-items: center; gap: 6px; width: 28px; padding: 12px 0; border: 1px solid var(--border-strong); border-right: 0;
+  border-radius: var(--r-ctl) 0 0 var(--r-ctl); background: var(--s1); color: var(--text); font: var(--ui-fw-semibold) var(--fs-12)/1 var(--font-sans); letter-spacing: .02em;
+  cursor: pointer; box-shadow: var(--ui-pop-shadow); }
+.pf-tab-b svg { width: 16px; height: 16px; --flic-w: 1.6px; flex: none; color: var(--gold); }
+.pf-tab-b:hover, .pf-tab.open .pf-tab-b { border-color: var(--gold); }
+.pf-tab-b:focus-visible, .pf-tab-i:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+.pf-tab-m { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); width: 248px; display: grid; gap: 2px; padding: 8px; background: var(--s1);
+  border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--ui-pop-shadow); }
+.pf-tab-m[hidden] { display: none; }
+.pf-tab-h { margin: 2px 8px 6px; font-size: var(--fs-12); color: var(--muted); }
+.pf-tab-i { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-radius: var(--r-ctl); background: transparent;
+  color: var(--text); font: var(--ui-fw-semibold) var(--fs-14)/1.2 var(--font-sans); text-align: left; cursor: pointer; }
+.pf-tab-i:hover { background: var(--s2); }
+.pf-tab-i b { font-weight: inherit; }
+:root .pf-tab-m .pf-tab-i .ddi { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--gold-soft); color: var(--gold); }
+.pf-tab-i .ddi svg { width: 16px; height: 16px; --flic-w: 1.6px; }
+body:has(.ai.aif) .pf-tab { display: none; }   /* the FinLit AI window sits on the same edge while open */
+@media (max-width: 860px) { .pf-tab { display: none; } }
 
 /* the team's inbox (/admin/feedback) */
 .pfi { max-width: 880px; } .pfi h1 { margin: 4px 0 6px; }

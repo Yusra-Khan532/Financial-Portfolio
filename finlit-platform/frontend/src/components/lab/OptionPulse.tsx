@@ -8,13 +8,17 @@ import { apiGet } from "../../lib/api";
 import { BUILDUP, around, compact, matchUnderlyings, price, signedNum, strikeText, type Chain, type Expiries, type Row, type Side, type Underlyings } from "../../lib/options";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { OIFlow } from "./OIFlow";
+import { isFlowUnderlying } from "../../lib/oiflow";
+import { dateFormat } from "../../lib/format";
+import { afterDot } from "../../lib/dots";
 
 const getUnderlyings = () => apiGet<Underlyings>("/api/options/lab/underlyings");
 const getExpiries = (u: string) => apiGet<Expiries>(`/api/options/lab/expiries?u=${encodeURIComponent(u)}`);
 const getChain = (u: string, e: string) => apiGet<Chain>(`/api/options/lab/chain?u=${encodeURIComponent(u)}&expiry=${encodeURIComponent(e)}`);
 
 const QUICK = ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"];
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 
 /** The strike with the largest OI on one side (null when no strike has OI on that side). */
 export function largest(rows: Row[], side: "ce" | "pe"): Row | null {
@@ -33,7 +37,7 @@ export function pulseLine(c: Chain): string {
     c.summary.pcrOi != null ? `PCR ${c.summary.pcrOi.toFixed(2)}` : null,
     c.summary.maxPain ? `max pain ${strikeText(c.summary.maxPain.strike)}` : null,
   ].filter(Boolean);
-  return parts.join(" · ");
+  return parts.map(afterDot).join(" · ");
 }
 
 function SideFacts({ s, name }: { s: Side | null; name: string }) {
@@ -165,7 +169,7 @@ export function OptionPulse() {
       {(ex.isPending || (ch.isPending && !!expiry)) && <div className="skeleton" style={{ height: 420 }} aria-label="Loading the option chain" />}
       {c && <div className="opul-grid">
         <div className="opul-main"><ChartZoom label="Option Pulse ladder"><Ladder c={c} rows={rows} /></ChartZoom>
-          <p className="muted opul-legend"><i className="sw pe" /> put OI · <i className="sw ce" /> call OI · bright: added today · dashed: left today · gold outline: the most OI on each side · <i className="sw mp" /> max pain</p></div>
+          <p className="muted opul-legend"><i className="sw pe" /> put OI · <i className="sw ce" /> call OI · Bright: added today · Dashed: left today · Gold outline: the most OI on each side · <i className="sw mp" /> max pain</p></div>
         <aside className="opul-side">
           <dl className="opul-stats">
             <div><dt>PCR (OI)</dt><dd>{c.summary.pcrOi?.toFixed(2) ?? "—"}</dd></div>
@@ -182,10 +186,11 @@ export function OptionPulse() {
                 return <li key={r.strike}><b>{strikeText(r.strike)}</b><span className={s.oiChange! >= 0 ? "gain" : "loss"}>{s.oiChange! > 0 ? "+" : ""}{compact(s.oiChange)}</span><small className="muted">{b ? b.label : ""}</small></li>;
               })}</ol></div>))}
           <div className="opul-movers"><h3>Max pain by settlement price</h3><ChartZoom label="Max pain by settlement price"><MaxPainCurve c={c} /></ChartZoom></div>
-          <p className="muted opul-asof">{c.marketOpen ? "Live" : "Last session"} · as of {new Date(c.asOf).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST{c.lotSize ? ` · lot ${c.lotSize}` : ""}</p>
+          <p className="muted opul-asof">{c.marketOpen ? "Live" : "Last session"} · As of {dateFormat({ hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(c.asOf))} IST{c.lotSize ? ` · Lot ${c.lotSize}` : ""}</p>
         </aside>
       </div>}
       {c && c.notes.map((n) => <p key={n} className="muted oflow-note">{n}</p>)}
+      {isFlowUnderlying(u) && <OIFlow u={u} />}{/* OI Flow: how fast OI changes by strike, from the 3-minute snapshots (indices only) */}
       <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">From Dhan's option chain for the chosen expiry. OI change is today's open interest against the previous session's. PCR (OI) is total put OI divided by total call OI. Max pain is the settlement price at which option buyers would receive the least, on today's OI. Build-up per side: price and OI both up is long build-up, price down and OI up short build-up, price up and OI down short covering, both down long unwinding. Where OI is largest describes where open positions are concentrated; it is not a forecast.</p></details>
     </section>
   );

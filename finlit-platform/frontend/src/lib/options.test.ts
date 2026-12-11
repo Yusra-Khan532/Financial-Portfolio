@@ -31,7 +31,7 @@ describe("option chain formatting", () => {
     expect(compact(-4500)).toBe("−4.5 K");
   });
   it("time in IST whatever the reader's zone, and age in words", () => {
-    expect(istTime("2026-10-23T15:29:58+05:30")).toMatch(/23 Oct 2026, 15:29:58 IST/);
+    expect(istTime("2026-10-23T15:29:58+05:30")).toMatch(/23 Oct 2026, 3:29:58 pm IST/);   // task #542: the house time style (12-hour, am / pm)
     expect(age(12)).toBe("12 s");
     expect(age(250)).toBe("4 min");
     expect(age(3 * 3600 + 5)).toBe("3 h");

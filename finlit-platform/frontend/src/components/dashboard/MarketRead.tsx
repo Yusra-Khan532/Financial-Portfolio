@@ -14,6 +14,7 @@ import { MINUS, nf } from "../../lib/format";
 import { Card, Rows, tone } from "./parts";
 import { useExpanded } from "./dx";
 import { coTitle, shortLabel } from "../../lib/companyLabel";
+import { Icon } from "../../lib/icons";
 
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const sgn = (v: number | null, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), d)}%`);
@@ -41,7 +42,7 @@ export function MarketRead({ rows, loading }: { rows: Row[]; loading: boolean })
   const read = useMemo(() => marketRead({ day, adv: data.adv, dec: data.dec, total: data.total, niftyChg, midChg: cards[3]?.row?.changePct ?? null, smallChg: cards[4]?.row?.changePct ?? null, big: data.big, size: data.size, board }), [data, cards, board, day]);
   // task #195: retitled "What the market adds up to", with the date in the sub-line ("Friday, 13 Nov · each reading says which stocks it is based on.")
   const asOf = idx.data?.asOf?.slice(0, 10) ?? null, title = "What the market adds up to";
-  const sub = `${asOf ? `${weekdayOf(asOf)}, ${dayMonth(asOf)} · each` : "Each"} reading says which stocks it is based on.`;
+  const sub = `${asOf ? `${weekdayOf(asOf)}, ${dayMonth(asOf)} · Each` : "Each"} reading says which stocks it is based on.`;
   const xp = useExpanded(), [fold, setFold] = useState(false);
   const tabs: [Tab, string, string][] = [["read", "The market read", "Six readings: good signs, mixed and warnings"], ["breadth", "Breadth, sizes and movers", "How many stocks rose, and which sizes led"]];
   const tops = useMemo(() => { const m = data.moves.filter((r) => (r.market_cap ?? 0) >= 1000); return { up: [...m].sort((a, b) => (b.change_pct as number) - (a.change_pct as number)).slice(0, 5), down: [...m].sort((a, b) => (a.change_pct as number) - (b.change_pct as number)).slice(0, 5) }; }, [data.moves]);
@@ -53,7 +54,7 @@ export function MarketRead({ rows, loading }: { rows: Row[]; loading: boolean })
         {/* task #316: the verdict comes first; the six readings (and the breadth tab) fold under "Show the six readings", open in the expanded view */}
         <div className="dsh-mr-sum"><b>What it adds up to</b><span className="good">{read.sum.good} good {read.sum.good === 1 ? "sign" : "signs"}</span><span className="mixed">{read.sum.mixed} mixed</span><span className="warning">{read.sum.warning} {read.sum.warning === 1 ? "warning" : "warnings"}</span><p>{read.sum.text}</p></div>
         <details className="dx-fold" open={xp || fold} onToggle={(e) => { if (!xp) setFold((e.currentTarget as HTMLDetailsElement).open); }}>
-        <summary>{fold ? "Hide the six readings" : "Show the six readings"}<svg className="dx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg></summary>
+        <summary>{fold ? "Hide the six readings" : "Show the six readings"}<Icon name="chevronDown" size={16} className="dx-chev" /></summary>
         <div className="dsh-mr-tabs" role="tablist" aria-label="Ways to read the market">{tabs.map(([k, t, s]) => <button key={k} type="button" role="tab" id={`dsh-mr-${k}`} aria-selected={tab === k} aria-controls="dsh-mr-panel" onClick={() => setTab(k)}><b>{t}</b><small>{s}</small></button>)}</div>
         <div id="dsh-mr-panel" role="tabpanel" aria-labelledby={`dsh-mr-${tab}`}>
           {tab === "read" ? <>

@@ -1,24 +1,27 @@
 // What the page header (components/PageHeader.tsx) needs from the site map: a quick link is only ever an address the site really has,
 // and it takes its name from lib/nav.ts, so a renamed page is renamed everywhere. Pages that are not in the menus are listed once in EXTRA.
-import { MORE, PRICING, SECTIONS, type NavItem } from "./nav";
+import { HEADER_ITEMS, type NavItem } from "./nav";
 
-/** Short names for the buttons ("Advanced Screener", not "Advanced stock screener"). Anything not listed uses its menu name. */
+/** Short names for the buttons ("Advanced screener", not "Advanced stock screener"). Anything not listed uses its menu name. */
 const SHORT: Record<string, string> = {
-  "/screener": "Stock Screener", "/advanced-score-screener": "Advanced Screener", "/query-builder": "Query Builder",
-  "/fund-score-screener": "Fund Screener", "/research": "Company Report", "/compare": "Compare", "/prism": "FinLit Prism", "/outlook": "Forecasting",
-  "/premium/report": "Premium Reports", "/eps-calculator": "P/E, EPS & PEG Calculator", "/dcf": "DCF Calculator", "/sip-calculator": "SIP Calculator",
-  "/graphs": "Chart Builder", "/graphs/advanced": "Correlation Charts", "/fii-dii": "FII & DII", "/macro": "India Economy",
-  "/results": "Results", "/results/quarter": "Results", "/ipo": "IPOs", "/news": "News & Filings",
-  "/funds/screener": "MF Screener", "/funds": "Mutual Funds", "/etfs": "ETFs", "/holdings": "Equity Portfolio", "/mf-portfolio": "MF Portfolio", "/etf-portfolio": "ETF Portfolio", "/watchlist": "Watchlists",
+  "/screener": "Stock screener", "/advanced-score-screener": "Advanced screener", "/query-builder": "Query builder",
+  "/fund-score-screener": "Mutual Fund Score screener", "/research": "Company report", "/compare": "Compare", "/prism": "FinLit Prism", "/outlook": "Forecasting",
+  "/premium/report": "Premium reports", "/eps-calculator": "P/E, EPS & PEG calculator", "/dcf": "DCF calculator", "/sip-calculator": "SIP calculator", "/xirr-calculator": "XIRR calculator",
+  "/graphs": "Chart builder", "/graphs/advanced": "Correlation charts", "/fii-dii": "FII & DII", "/macro": "India economy",
+  "/results": "Results", "/results/quarter": "Results", "/ipo": "IPO", "/news": "News & filings", "/news/journal": "News Journal",
+  "/funds/screener": "Mutual fund screener", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",
 };
 /** Pages that exist but are not in the menus. */
 const EXTRA: Record<string, string> = {
-  "/fund-score-screener": "Fund score screener", "/funds/compare": "Fund Compare", "/funds/insights": "Fund Trends", "/etfs/compare": "Compare ETFs",
-  "/etfs/compare-index-funds": "ETF vs Index Fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
-  "/premium": "Gold Dashboards", "/account": "Account", "/portfolio": "Portfolio Report", "/leadership-label": "Leadership Label",
+  "/fund-score-screener": "Mutual Fund Score screener", "/funds/compare": "Mutual fund compare", "/funds/insights": "Mutual fund industry trends", "/etfs/compare": "Compare ETFs",
+  "/etfs/compare-index-funds": "ETF vs index fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
+  "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
+  "/world/sectors": "Sector heat",   // task #642: Global Desk Part 17 (its name for the page header and FinLit AI)
+  "/world/alerts": "Global Desk alerts", "/world/digest": "Exposure digest",   // task #648: Global Desk Part 19 (members; behind world_desk and world_alerts)
 };
 
-const ALL: NavItem[] = [...SECTIONS, MORE].flatMap((s) => s.groups.flatMap((g) => g.items)).concat(PRICING);
+// Task #553: every page the header lists (lib/nav HEADER_ITEMS), the Plans page and FAQs among them.
+const ALL: NavItem[] = HEADER_ITEMS;
 const base = (to: string) => to.split(/[?#]/)[0].replace(/(.)\/+$/, "$1");
 
 export type PhLink = string | { to: string; label?: string; primary?: boolean; /** task #351: a Gold feature: gold border and tint with a crown */ gold?: boolean };
@@ -51,7 +54,7 @@ export function pageNameFor(pathname: string): string {
   const exact = ALL.find((x) => x.to === b);
   if (exact) return exact.label;
   if (b in EXTRA) return EXTRA[b];
-  const dyn: [RegExp, string][] = [[/^\/stocks\/[^/]+$/, "Company report"], [/^\/prism\/[^/]+$/, "Prism report"], [/^\/outlook\/[^/]+$/, "Outlook"], [/^\/funds\/[^/]+$/, "Fund page"],
+  const dyn: [RegExp, string][] = [[/^\/stocks\/[^/]+$/, "Company report"], [/^\/prism\/[^/]+$/, "Prism report"], [/^\/outlook\/[^/]+$/, "Outlook"], [/^\/funds\/[^/]+$/, "Mutual fund page"],
     [/^\/etfs\/[^/]+$/, "ETF page"], [/^\/premium\/report\/[^/]+$/, "Premium report"], [/^\/sectors\/[^/]+$/, "Sector page"], [/^\/blog\/[^/]+$/, "Blog article"], [/^\/forum(\/.*)?$/, "Discussion forums"],
     [/^\/graphs\/advanced\/[^/]+$/, "Correlation charts"], [/^\/account(\/.*)?$/, "Account"], [/^\/legal\/[^/]+$/, "Legal"]];
   for (const [re, name] of dyn) if (re.test(b)) return name;

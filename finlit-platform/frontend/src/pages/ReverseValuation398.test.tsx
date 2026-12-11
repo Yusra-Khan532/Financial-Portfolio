@@ -11,7 +11,7 @@ import { InfoProvider } from "../components/Info";
 
 const st = vi.hoisted(() => ({ fin: null as unknown }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: vi.fn(), toast: vi.fn() }), TIER: { gold: { n: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null, usePlanLocked: () => false }));
 vi.mock("../components/PageHeader", () => ({ PageHeader: () => <header /> }));
 vi.mock("../components/SearchFilters", () => ({
   SearchFilters: () => null, FilterNote: () => null,

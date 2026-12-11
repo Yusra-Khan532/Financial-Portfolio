@@ -115,9 +115,33 @@ def test_the_overall_verdict_lists_stale_datasets_with_their_owner_jobs():
 def test_every_dataset_has_an_owner_job_that_exists_in_the_registry():
     from finlit.jobs.registry import by_name
     names = set(by_name({"FUND_LOADS_ENABLED": "1"}))
-    f, now = facts()
+    f, now = facts(fund_houses=[{"title": "Axis Mutual Fund", "blocked": False, "latest": date(2026, 8, 31)}])
     for d in fr.evaluate_facts(f, now, [], disk=1.0)["datasets"]:
         assert set(d["jobs"]) <= names, d
+
+
+def test_task_493_every_fund_house_must_have_the_latest_month_loaded():
+    """C5 (seen live, 3 Dec 2026): HDFC and Kotak had no October holdings and nothing said so. A month is due by the 10th of the next month; a house
+    behind makes the dataset late, then stale ten days later, each house named; a house only an upload can fill says so and does not force the job."""
+    def H(title, latest, blocked=False):
+        return {"title": title, "blocked": blocked, "latest": latest}
+    today = date(2026, 12, 3)                                            # October is due (by 10 Nov); November is not due until 10 Dec
+    ok = fr.judge_fund_houses([H("SBI Mutual Fund", date(2026, 10, 31)), H("HDFC Mutual Fund", date(2026, 10, 31), True)], today)
+    assert ok.status == "fresh" and ok.actual == "2 of 2 fund houses" and ok.expected == "October 2026 for every fund house (due by 10 November 2026)"
+    d = fr.judge_fund_houses([H("SBI Mutual Fund", date(2026, 10, 31)), H("HDFC Mutual Fund", None, True), H("Kotak Mahindra Mutual Fund", date(2026, 9, 30), True)], today)
+    assert d.status == "stale" and d.jobs == [] and d.lag == 2 and d.actual == "1 of 3 fund houses"
+    assert d.detail.startswith("October 2026 not loaded for: HDFC Mutual Fund (none loaded; its site refuses the server, so its file is uploaded on Console")
+    assert "Kotak Mahindra Mutual Fund (latest September 2026; its site refuses" in d.detail and "SBI" not in d.detail
+    late = fr.judge_fund_houses([H("Axis Mutual Fund", date(2026, 10, 31))], date(2026, 12, 14))     # November, due by 10 Dec, four days over
+    assert late.status == "late" and late.jobs == ["portfolios"] and late.detail == "November 2026 not loaded for: Axis Mutual Fund (latest October 2026)."
+    assert fr.judge_fund_houses([H("Axis Mutual Fund", date(2026, 10, 31))], date(2026, 12, 21)).status == "stale"
+    # a file dated the month's last working day is that month (seen live 3 Dec 2026: Franklin and quant at 30 Oct were named as behind)
+    wd = fr.judge_fund_houses([H("Franklin Templeton Mutual Fund", date(2026, 10, 30)), H("quant Mutual Fund", date(2026, 10, 30)), H("360 ONE Mutual Fund", date(2026, 9, 30))], today)
+    assert wd.lag == 1 and wd.actual == "2 of 3 fund houses" and wd.detail == "October 2026 not loaded for: 360 ONE Mutual Fund (latest September 2026)."
+    f, now = facts(fund_houses=[H("Axis Mutual Fund", date(2026, 8, 31))])
+    rep = fr.evaluate_facts(f, now, [], disk=1.0)
+    assert "fund_portfolios" in rep["stale"]                             # 30 Oct 2026: September was due by 10 Oct
+    assert "fund_portfolios" not in {x["key"] for x in fr.evaluate_facts(facts()[0], now, [], disk=1.0)["datasets"]}   # no fact read: no line
 
 
 # ------------------------------------------------------------------------------------------------ value checks (canary)
@@ -185,6 +209,7 @@ async def test_the_freshness_facts_read_a_real_database_without_error(ingested):
     rep = fr.evaluate_facts(f, now, [], disk=None)
     assert rep["datasets"] and {"checkedAt", "dataFresh", "stale", "late", "system"} <= set(rep)
     assert f["tech_total"] >= 0 and "expected" in f
+    assert f["fund_houses"] is not None and len(f["fund_houses"]) >= 6     # task #493: every fund house, the six blocked ones first
 
 
 async def test_a_refused_provider_key_is_remembered_for_the_alert_and_cleared_when_a_call_works(store):
@@ -205,18 +230,22 @@ async def test_a_refused_provider_key_is_remembered_for_the_alert_and_cleared_wh
 
 
 # ------------------------------------------------------------------------------------------------ sector pulse (docs/SECTORS.md)
-def test_sector_pulse_is_judged_by_the_week_only_when_the_job_is_on():
-    # weekend nights (owner, 18 Nov 2026): the board holds the week up to Friday's close; fresh up to 9 days, late from 10 (one weekend missed), stale after 13
+def test_sector_pulse_is_judged_by_the_session_only_when_the_job_is_on():
+    # 5 Dec 2026: built every morning on the previous session's close; due by 09:30 IST the next morning, late from then, stale a day later
     f, now = facts()
     assert "sectors" not in {d["key"] for d in fr.evaluate_facts(f, now, [], disk=1.0)["datasets"]}                 # job switched off: nothing to be late
-    f["sector_enabled"], f["sector_board_date"] = True, FRI
+    f["sector_enabled"], f["sector_board_date"] = True, date(2026, 10, 29)
     sec = [d for d in fr.evaluate_facts(f, now, [], disk=1.0)["datasets"] if d["key"] == "sectors"][0]
-    assert sec["status"] == "fresh" and sec["jobs"] == ["sectors"] and sec["label"] == "Sector pulse" and "board date" in sec["detail"] and "weekend" in sec["expected"]
+    # Friday evening with Thursday's board: Friday's is built on Saturday morning, so Thursday's is what must be there now
+    assert sec["status"] == "fresh" and sec["jobs"] == ["sectors"] and sec["label"] == "Sector pulse" and "board date" in sec["detail"] and "every morning" in sec["expected"]
     status = lambda t: [d for d in fr.evaluate_facts(f, t, [], disk=1.0)["datasets"] if d["key"] == "sectors"][0]["status"]   # noqa: E731
-    assert status(ist(2026, 11, 7, 23, 0)) == "fresh"                       # the next Saturday night, before its run: 8 days old, still fresh
-    assert status(ist(2026, 11, 9, 12, 0)) == "late"                        # that weekend's run did not happen: Monday, 10 days old
-    rep = fr.evaluate_facts(f, ist(2026, 11, 13, 12, 0), [], disk=1.0)      # two weekends missed
+    assert status(ist(2026, 10, 31, 9, 0)) == "fresh"                       # Saturday 09:00: Friday's board is not due before 09:30
+    assert status(ist(2026, 10, 31, 10, 0)) == "late"                       # Saturday's morning build did not happen
+    rep = fr.evaluate_facts(f, ist(2026, 11, 1, 10, 0), [], disk=1.0)       # a day later
     assert [d for d in rep["datasets"] if d["key"] == "sectors"][0]["status"] == "stale" and "sectors" in rep["stale"]
+    f["sector_board_date"] = FRI
+    assert status(ist(2026, 11, 2, 12, 0)) == "fresh"                       # Monday: Friday's board is the latest there can be
+    assert status(ist(2026, 11, 3, 10, 0)) == "late" and status(ist(2026, 11, 4, 10, 0)) == "stale"     # Monday's session missed on Tuesday, then Wednesday
     f["sector_board_date"] = None
     assert [d for d in fr.evaluate_facts(f, now, [], disk=1.0)["datasets"] if d["key"] == "sectors"][0]["status"] == "unknown"      # enabled but no data yet: unknown, not stale
 
@@ -227,10 +256,10 @@ def test_sector_pulse_is_not_called_stale_while_the_founder_has_switched_the_sec
     now = _dt(2026, 11, 12, 17, 0, tzinfo=_tz.utc)
     off = _ev({"sector_enabled": True, "sector_job_off": "The sector job is switched off for now (founder, 7 Nov 2026)", "sector_board_date": _date(2026, 11, 6)}, now)
     assert "sectors" not in [d["key"] for d in off["datasets"]]                 # the console shows "switched off by configuration" instead
+    on = _ev({"sector_enabled": True, "sector_job_off": None, "sector_board_date": _date(2026, 11, 12)}, now)
+    assert [d for d in on["datasets"] if d["key"] == "sectors"][0]["status"] == "fresh"           # switched on: the latest session's board is fresh
     on = _ev({"sector_enabled": True, "sector_job_off": None, "sector_board_date": _date(2026, 11, 6)}, now)
-    assert [d for d in on["datasets"] if d["key"] == "sectors"][0]["status"] == "fresh"           # switched on: a Friday board is fresh until the next weekend
-    on = _ev({"sector_enabled": True, "sector_job_off": None, "sector_board_date": _date(2026, 10, 28)}, now)
-    assert [d for d in on["datasets"] if d["key"] == "sectors"][0]["status"] == "stale"           # two weekends missed
+    assert [d for d in on["datasets"] if d["key"] == "sectors"][0]["status"] == "stale"           # several mornings missed
 
 
 def test_technical_views_count_a_company_with_no_newer_trading_day_apart():

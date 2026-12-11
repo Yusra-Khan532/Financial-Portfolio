@@ -44,7 +44,7 @@
 .rs-ring { display: grid; justify-items: center; gap: 4px; text-align: center; } .rs-ring small { font-size: var(--fs-12); line-height: 1.2; color: var(--sp-mute); }
 .rs-ring-c { --c: #2F5A9E; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, var(--sp-panel) 76%, transparent 77% 100%), conic-gradient(var(--c) calc(var(--v) * 1%), var(--s2) 0); }
 .rs-ring-c.t { --c: #0E6471; } .rs-ring-c.o { --c: #B7791F; } .rs-ring-c.g { --c: #2E7D57; } .rs-ring-c b { font: 400 var(--fs-16) var(--serif); }
-.rs-typ th, .rs-typ td, .rs-big th, .rs-big td { padding: 5px 4px; font-size: var(--fs-13); } .rs-typ tbody th { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--sp-ink); text-align: left; }
+.rs-typ th, .rs-typ td, .rs-big th, .rs-big td { padding: 5px 4px; font-size: var(--fs-13); } .rs-typ thead th, .rs-big thead th { font-size: var(--fs-12); }   /* task #542 (R1): headers 12 px */ .rs-typ tbody th { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--sp-ink); text-align: left; }
 .rs-rvp { margin: 10px 0; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); } .rs-rvp p { margin: 0 0 4px; } .rs-rvp p:first-child { display: flex; align-items: center; gap: 4px; }
 .rs-big a { color: var(--sp-ink); text-decoration: none; }
 
@@ -73,7 +73,6 @@
 @media (max-width: 1300px) { .rs-q6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .rs-q6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .rs-q6 { grid-template-columns: minmax(0, 1fr); } }
-.rs-q6 .dtl-k { display: flex; align-items: center; gap: 6px; }
 .rs-qbarline { display: block; height: 6px; border-radius: var(--ui-r-pill); background: var(--s2); overflow: hidden; } .rs-qbarline i { display: block; height: 100%; border-radius: var(--ui-r-pill); background: var(--gain); }
 .rs-qnote { font-size: var(--fs-small); line-height: var(--lh-13); color: var(--muted); }
 .rs-qchev { transition: transform .15s; } .rs-qbtn[aria-expanded="true"] .rs-qchev { transform: rotate(180deg); }

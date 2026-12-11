@@ -1,4 +1,4 @@
-.plf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; font-size: var(--fs-13); color: var(--muted); }
+.plf-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; font-size: var(--fs-13); color: var(--muted); }
 .plf-chip { padding: 3px 10px; border-radius: var(--ui-r-pill); border: 1px solid var(--gold); color: var(--text); background: color-mix(in srgb, var(--gold) 14%, transparent); font-weight: 600; }
 .plf-sw { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--gold) 28%, transparent); box-shadow: inset 0 0 0 1px var(--gold); }
 .plf-btn { font: inherit; padding: 4px 10px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s1); color: var(--text); cursor: pointer; }
@@ -8,24 +8,26 @@ td[data-flag-cell] { background: color-mix(in srgb, var(--gold) 22%, transparent
 
 /* ---- the alert card: a header, the headline, two boxed comparisons (QoQ blue, YoY teal) and an Insights box of icon chips.
    Solid surface (no blur); every colour comes from the design tokens, with two local hues for the boxes that are re-tuned per theme. ---- */
+/* Task #542 (M7): the card opens only from "Show details" and hangs from the results bar, beside the quarter table (top right of 04), not fixed
+   over the page; it scrolls inside itself when it is taller than the screen allows. */
 .plf-note {
   --plf-blue: #5B9DF5; --plf-teal: #2DC4B2; --plf-mix-h: 20%; --plf-mix-b: 6%; --plf-mix-line: 52%;
-  position: fixed; z-index: 60; top: max(72px, min(96px, calc(100vh - 650px))); left: 0; right: 0; margin-inline: auto; width: min(660px, calc(100vw - 24px));
-  max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: auto; overscroll-behavior: contain; padding: 10px 14px 10px; border-radius: var(--r-card);
+  position: absolute; z-index: 60; top: calc(100% + 8px); right: 0; width: min(660px, calc(100vw - 32px));
+  max-height: min(640px, calc(100vh - 120px)); max-height: min(640px, calc(100dvh - 120px)); overflow: auto; overscroll-behavior: contain; padding: 10px 14px 10px; border-radius: var(--r-card);
   background: var(--s2, var(--s1)); color: var(--text); border: 1px solid var(--border-strong); box-shadow: 0 18px 48px rgba(0, 0, 0, .38);
-  font-size: var(--fs-13); line-height: 1.4; animation: plf-drop .5s cubic-bezier(.2, .9, .3, 1) 1 backwards;
+  font-size: var(--fs-13); line-height: 1.4; text-align: left; animation: plf-pop .2s ease-out 1 backwards;
 }
 :root[data-theme="light"] .plf-note { --plf-blue: #1F5FBF; --plf-teal: #0B7F72; --plf-mix-h: 15%; --plf-mix-b: 5%; --plf-mix-line: 50%; }
-.plf-note svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.plf-note svg:not(.flic) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .plf-top { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .plf-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); }
-.plf-ico svg { width: 18px; height: 18px; }
+.plf-ico svg { width: 20px; height: 20px; --flic-w: 1.6px; fill: none; }
 .plf-tt { flex: 1; min-width: 0; display: grid; } .plf-tt b { font-size: var(--fs-16); line-height: 1.2; } .plf-tt small { color: var(--muted); font-size: var(--fs-12); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plf-sev { flex: none; padding: 3px 12px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 600; border: 1px solid currentColor; }
 .plf-sev-caution { color: var(--warn); background: var(--warn-soft); } .plf-sev-watch { color: var(--plf-blue); background: color-mix(in srgb, var(--plf-blue) 12%, transparent); }
 .plf-x { flex: none; display: grid; place-items: center; background: none; border: 0; color: var(--text); cursor: pointer; width: 32px; height: 32px; min-height: 32px; border-radius: var(--r-ctl); }
-.plf-x svg { width: 15px; height: 15px; stroke-width: 2; } .plf-x:hover { background: var(--s3); }
+.plf-x svg { width: 16px; height: 16px; --flic-w: 1.5px; stroke-width: 2; } .plf-x:hover { background: var(--s3); }
 .plf-pager { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .plf-pager button, .plf-tabs button { font: inherit; font-size: var(--fs-13); min-height: 30px; padding: 3px 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
 .plf-pager button:hover, .plf-tabs button:hover { border-color: var(--gold); color: var(--text); }
@@ -53,7 +55,7 @@ td[data-flag-cell] { background: color-mix(in srgb, var(--gold) 22%, transparent
 .plf-tile span { flex-basis: 100%; font-size: var(--fs-12); color: var(--muted); line-height: 1.25; }
 .plf-tile b { font: 700 var(--fs-20)/1.15 var(--mono); letter-spacing: -.02em; }
 .plf-tile em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: var(--fs-12); }
-.plf-tile svg { width: 14px; height: 14px; }
+.plf-tile svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .plf-up { background: color-mix(in srgb, var(--gain) 13%, var(--s2)); border-color: color-mix(in srgb, var(--gain) 28%, transparent); }
 .plf-down { background: color-mix(in srgb, var(--loss) 13%, var(--s2)); border-color: color-mix(in srgb, var(--loss) 28%, transparent); }
 .plf-up b, .plf-up em { color: var(--gain); } .plf-down b, .plf-down em { color: var(--loss); } .plf-flat b, .plf-flat em { color: var(--muted); }
@@ -65,7 +67,7 @@ td[data-flag-cell] { background: color-mix(in srgb, var(--gold) 22%, transparent
 .plf-bar-i { display: block; height: 6px; border-radius: var(--ui-r-pill); transform-origin: left; animation: plf-grow .6s cubic-bezier(.2, .8, .2, 1) backwards; }
 .plf-bar-i.u { background: var(--gain); } .plf-bar-i.d { background: var(--loss); }
 .plf-mult { position: absolute; right: 10px; top: -1px; display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--ui-r-pill); font: 600 var(--fs-12) var(--mono); color: var(--gain); background: var(--gain-soft); border: 1px solid color-mix(in srgb, var(--gain) 35%, transparent); }
-.plf-mult svg { width: 12px; height: 12px; }
+.plf-mult svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .plf-box .plf-qoq { padding: 0 10px 7px; }
 
 /* Insights */
@@ -86,32 +88,18 @@ td[data-flag-cell] { background: color-mix(in srgb, var(--gold) 22%, transparent
 .plf-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .plf-f { margin: 0; font-size: var(--fs-12); color: var(--muted); }
 
-@keyframes plf-drop { from { opacity: 0; transform: translateY(-40px); } }
 @keyframes plf-pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes plf-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes plf-grow { from { transform: scaleX(0); } }
-@media (prefers-reduced-motion: reduce) { .plf-note, .plf-box, .plf-tile, .plf-pane, .plf-c, .plf-bar-i { animation: none; } .plf-c, .plf-edge { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .plf-note, .plf-box, .plf-tile, .plf-pane, .plf-c, .plf-bar-i { animation: none; } .plf-c { transition: none; } }
 
-/* Founder, 24 Nov 2026: the alert is a pop-up again. It drops in over the page when the reader reaches section 05, and goes when the whole of
-   section 05 has been scrolled past or by its x (PlFlagsLayer.tsx isAway). The in-page card of the QA of 23 Nov (task #328, item 9) is undone. */
-
-/* the card opened from the edge tab, while the reader is elsewhere, floats over whatever the reader is on, with a deeper shadow */
-.plf-floating { box-shadow: 0 22px 60px rgba(0, 0, 0, .5); }
-
-/* phone: the whole card is a sheet that scrolls if it must */
+/* phone: the card hangs from the bar's left edge (the bar starts the row there, task502dsec.css) and is as wide as the content column */
+@media (max-width: 860px) { .plf-note { right: auto; left: 0; } }
 @media (max-width: 560px) {
-  .plf-note { top: 8px; padding: 10px; width: calc(100vw - 16px); overscroll-behavior: auto; }
+  .plf-note { padding: 10px; width: calc(100vw - 32px); overscroll-behavior: auto; }
   .plf-box > header { flex-wrap: wrap; row-gap: 1px; } .plf-box > header p { flex-basis: 100%; margin: 0; padding: 0; border: 0; text-align: left; order: 3; }
   .plf-tiles { grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 6px; } .plf-tile { padding: 5px 7px; } .plf-tile b { font-size: var(--fs-16); } .plf-tile em { font-size: var(--fs-12); } .plf-tile span { font-size: var(--fs-12); }
   .plf-mult { position: static; grid-column: 1 / -1; justify-self: start; margin-top: 3px; }
   .plf-tt small { white-space: normal; }
   .plf-explore { gap: 4px; } .plf-explore button { font-size: var(--fs-12); padding: 2px 9px; }
 }
-
-/* the small tab on the right edge of the screen that brings the alert back */
-.plf-edge { position: fixed; z-index: 59; right: 0; top: 46%; width: 38px; height: 40px; min-height: 40px; padding: 0; display: grid; place-items: center; border: 1px solid var(--gold); border-right: 0; border-radius: var(--r-ctl) 0 0 var(--r-ctl); background: var(--s1); color: var(--gold); cursor: pointer; opacity: .75; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); transition: opacity .15s, width .15s; animation: plf-edge-in .3s ease-out backwards; }
-.plf-edge:hover, .plf-edge:focus-visible { opacity: 1; width: 44px; } .plf-edge:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.plf-edge svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.plf-dot { position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--s1); }
-@keyframes plf-edge-in { from { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .plf-edge { animation: none; } }

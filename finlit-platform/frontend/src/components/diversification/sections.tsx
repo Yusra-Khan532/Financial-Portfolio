@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import type { Diversification, Horizon, TiltPart } from "./types";
 import * as W from "./wording";
+import { capFirst } from "../../lib/dots";
 
 /** A bar whose width is a share of `max`; the value is always printed next to it, so the bar is only a picture of the number. */
 export function Bar({ value, max, tick }: { value: number; max: number; tick?: number }) {
@@ -29,7 +30,7 @@ export function ScoreBlock({ d, listLabel }: { d: Diversification; listLabel?: s
   return (
     <div className="dv-score">
       <div className="dv-score-l">
-        <p className="dv-eyebrow">Diversification score{listLabel ? ` · ${listLabel}` : ""}</p>
+        <p className="dv-eyebrow">Diversification score{listLabel ? ` · ${capFirst(listLabel)}` : ""}</p>
         <p className="dv-big"><span className="num">{s.value}</span><small>/ 100</small><span className="dv-chip">{s.band}</span></p>
         <p className="dv-headline">{W.headlineSentence(d)}</p>
         <BandScale value={s.value} />
@@ -60,7 +61,7 @@ export function Tiles({ w, v, h }: { w: Diversification; v: Diversification; h: 
       <div className="dv-tile"><span className="dv-lab">Average correlation between pairs</span><b className="num">{W.corr(v.headline!.avgCorrelation)}</b><small>0 = unrelated, 1 = move identically</small></div>
       <div className="dv-tile"><span className="dv-lab">Market sensitivity (beta to NIFTY 50)</span>
         {h === "yearly" || !m ? <><b className="num">{"–"}</b><small>Not shown on yearly returns: too few years to state a beta.</small></>
-          : <><b className="num">{W.num(m.betaEqual)}</b><small>1.00 = moves in line with the index {"·"} {W.BASIS_EQUAL}{h === "monthly" && m.benchmarkReturns ? ` · ${m.benchmarkReturns} monthly returns` : ""}{h === "weekly" && m.betaMcap != null ? ` (${W.num(m.betaMcap)} ${W.BASIS_MCAP})` : ""}</small></>}</div>
+          : <><b className="num">{W.num(m.betaEqual)}</b><small>1.00 = moves in line with the index {"·"} {W.BASIS_EQUAL}{h === "monthly" && m.benchmarkReturns ? ` · ${capFirst(m.benchmarkReturns)} monthly returns` : ""}{h === "weekly" && m.betaMcap != null ? ` (${W.num(m.betaMcap)} ${W.BASIS_MCAP})` : ""}</small></>}</div>
       <div className="dv-tile"><span className="dv-lab">In NIFTY 50's {st?.worstWeeks ?? 10} worst weeks, on average</span>
         {st ? <><b className="num">{W.pct(st.equalAvgPct, 1)} <small>vs NIFTY 50 {W.pct(st.benchmarkAvgPct, 1)}</small></b><small>These stocks {W.BASIS_EQUAL}{st.mcapAvgPct != null ? ` (${W.pct(st.mcapAvgPct, 1)} ${W.BASIS_MCAP})` : ""} {"·"} weekly returns</small></>
           : <small>Not available.</small>}</div>
@@ -172,7 +173,7 @@ export function TiltBlock({ d }: { d: Diversification }) {
   if ("locked" in t) return <Section id="tilt" title="Style tilt"><p className="dv-note dv-locked">{t.reason}</p></Section>;
   const rated = t.parts.some((p) => p.avgPercentile != null);
   return (
-    <Section id="tilt" title="Style tilt" lede={rated ? t.sentence : "None of these stocks has a Prism rating yet, so there is no style tilt to show."}>
+    <Section id="tilt" title="Style tilt" lede={rated ? t.sentence : "None of these stocks has a Prism score yet, so there is no style tilt to show."}>
       {rated && <ul className="dv-tilt">{t.parts.map((p) => <TiltRow key={p.part} p={p} />)}</ul>}
       {rated && <p className="dv-note">{W.tiltFoot(t.universe)}</p>}
       {W.notRatedNote(t.notRated) && <p className="dv-note">{W.notRatedNote(t.notRated)}</p>}

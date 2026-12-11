@@ -6,6 +6,8 @@ export type NavItem = [id: string, label: string, icon: string, hint: string];
  *  filings and the Discussions stay last. Chart lab (old 08) is merged into the sections it repeated and Gold insights (old 15) is gone. This list is the
  *  one order: the page draws its sections in it, and each section's number comes from it (a test holds the page to it). */
 export const NAV: NavItem[] = [
+  // task #532 (developer file 44c, 4 Dec 2026, P3): "the order of the report page we prepared, with Company description first"; dev-44's R3 order and
+  // its "01 Summary" are undone, and Scores stays unnumbered above the bar (it links up to the Prism card and the score history).
   ["prism", "Scores", "gauge", "The FinLit Prism score: financial health and the technical view, side by side"],
   // the company
   ["business", "Company", "building", "What the company does and how it earns"],
@@ -25,7 +27,7 @@ export const NAV: NavItem[] = [
   ["sector", "Industry", "activity", "Its industry against the others, and where the company ranks inside it"],   // developer file 47: the peers are 13's; no Risk tab
   ["macro", "Macro", "globe", "Is the economy helping its sector? The reading, its drivers and indicators"],
   // what it has filed, and what members say
-  ["news", "News & filings", "notes", "Everything the company has filed with NSE, by group; routine filings hidden"],
+  ["news", "News & filings", "notes", "Filings, news and their sentiment, on the News sentiments page"],   // task #470: the section is a button to /timeline
   ["community", "Discussions", "users", "What members are discussing about this company: read, reply or start one"],
 ];
 

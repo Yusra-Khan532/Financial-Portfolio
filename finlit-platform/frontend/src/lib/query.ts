@@ -2,7 +2,7 @@
 // "Add a condition" text). The language itself lives on the server (backend/finlit/screener/ql.py): this file only helps a person write it.
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiSend, type ApiError } from "./api";
-import { score } from "./metricSearch";
+import { prepare, scorePrepared, tokens, type Prepared } from "./metricSearch";
 import type { Plan } from "./ui";
 
 export type Fix = { label: string; start: number; end: number; text: string };
@@ -19,15 +19,19 @@ export type Validation = {
 export type Ratio = UsedRatio & {
   group: string; groupLabel: string; better: "higher" | "lower" | "none"; names: string[]; definition: string; example: string;
   stats: { min: number; p10: number; p50: number; p90: number; max: number } | null;
+  /** Phase 2 pack 04 (p2_compare): one of the 11 new fields, listed under "New fields" with a NEW tag */
+  new?: boolean;
 };
 export type Example = { id: string; title: string; about: string; query: string; plan: Plan; locked: boolean };
 export type Ratios = {
   ratios: Ratio[]; operators: { op: string; say: string }[]; examples: Example[]; plan: Plan; aliases: number; total: number; withReport: number; defaultColumns: string[];
   limits: { chars: number; conditions: number; rows: number | null; export: boolean };
   recentResults: { available: boolean; quarterEnd: number | null; companies: number };
+  /** Phase 2 pack 04: the p2_compare switch is shown to this reader (Compare two figures and the new fields) */
+  p2Compare?: boolean;
 };
 export type LeftOut = { key: string; label: string; known: number; missing: number; leftOut: number };
-export type Row = { symbol: string; name: string; sector: string | null; cap: string | null; band: string | null; full: boolean; v: Record<string, number | null> };
+export type Row = { symbol: string; name: string; sector: string | null; cap: string | null; band: string | null; full: boolean; v: Record<string, number | null>; fy?: string | null };
 export type RunOk = {
   ok: true; total: number; offset: number; limit: number; capped: boolean; columns: string[]; sort: { key: string; dir: "asc" | "desc" }; rows: Row[]; warnings: Problem[];
   reading: Reading; canonical: string; universe: number; withReport: number; leftOut: { total: number; divisionByZero: number; metrics: LeftOut[] };
@@ -124,10 +128,14 @@ export function completionAt(text: string, caret: number, names: Set<string>): C
 }
 
 /** The ratios that fit what has been typed, best first. Names, labels and short forms (P/E, mcap) all count. */
+// Task #522: the names of each ratio are split into words once and kept with the ratio, not again on every key typed in the query box.
+const prepared = new WeakMap<object, Prepared[]>();
+const namesOf = (r: { label: string; names: string[] }): Prepared[] => { let p = prepared.get(r); if (!p) { p = prepare([r.label, ...r.names]); prepared.set(r, p); } return p; };
 export function rankRatios<T extends { label: string; names: string[]; key: string }>(items: T[], query: string, limit = 8): T[] {
   const q = query.trim();
   if (!q) return items.slice(0, limit);
-  return items.map((r, i) => ({ r, i, s: score(q, r.label, r.names) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, limit).map((x) => x.r);
+  const qt = tokens(q);
+  return items.map((r, i) => ({ r, i, s: scorePrepared(qt, namesOf(r)) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, limit).map((x) => x.r);
 }
 
 /** All the names the page knows, normalised, so "ROE " is seen as a finished name. */
@@ -143,6 +151,24 @@ export function acceptCompletion(text: string, c: Completion, insert: string): {
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------ "Add a condition"
+/** Task #501: the comparisons the "Add condition" builder offers, in plain words; "between" writes the parser's BETWEEN … AND … form. */
+export const BUILDER_OPS = [{ op: ">", say: "Greater than" }, { op: ">=", say: "At least" }, { op: "<", say: "Less than" }, { op: "<=", say: "At most" }, { op: "=", say: "Equal to" }, { op: "!=", say: "Not equal to" }, { op: "between", say: "Between" }];
+/** Task #501: the builder's categories, each a set of the server's ratio groups. "All ratios" keeps every group reachable (size, trading, Prism, events). */
+export const CATEGORIES: { id: string; label: string; groups: string[] | null }[] = [
+  { id: "valuation", label: "Valuation", groups: ["valuation"] },
+  { id: "profitability", label: "Profitability", groups: ["profitability", "returns", "efficiency"] },
+  { id: "growth", label: "Growth", groups: ["growth", "quarterly"] },
+  { id: "health", label: "Financial health", groups: ["health", "solvency", "liquidity", "banks", "flags"] },
+  { id: "ownership", label: "Ownership", groups: ["ownership"] },
+  { id: "all", label: "All ratios", groups: null },
+];
+export const inCategory = (r: Ratio, cat: string) => { const c = CATEGORIES.find((x) => x.id === cat); return !c || !c.groups || c.groups.includes(r.group); };
+/** Task #501: how many conditions a query holds (one per comparison; BETWEEN … AND … is one). Shown on the example cards and the saved baskets. */
+export function conditionCount(q: string): number {
+  const t = q.replace(/\bbetween\b[^\n]*?\band\b/gi, " BETWEEN# ");
+  return (t.match(/>=|<=|!=|<>|BETWEEN#|[<>=]/gi) ?? []).length;
+}
+
 export const OPS = [{ op: ">", say: "is greater than" }, { op: ">=", say: "is at least" }, { op: "<", say: "is less than" }, { op: "<=", say: "is at most" }, { op: "=", say: "is equal to" }, { op: "!=", say: "is not equal to" }];
 
 /** What to put after the number for a ratio, so the text says what is meant: "500 Cr", "15%". Plain for everything else. */
@@ -157,7 +183,7 @@ export function cleanNumber(raw: string): string | null {
   return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? t : null;
 }
 
-export type ConditionDraft = { ratio: Ratio | null; op: string; value: string; yes?: boolean };
+export type ConditionDraft = { ratio: Ratio | null; op: string; value: string; yes?: boolean; /** task #501: the upper end when op is "between" */ value2?: string };
 /** Why the helper cannot add this condition yet, in a sentence; null when it can. */
 export function draftProblem(d: ConditionDraft): string | null {
   if (!d.ratio) return "Pick a ratio first.";
@@ -165,14 +191,25 @@ export function draftProblem(d: ConditionDraft): string | null {
   if (d.value.trim() === "") return `Type a number for ${d.ratio.label}.`;
   if (cleanNumber(d.value) == null) return `“${d.value.trim()}” is not a number. Use digits only, like 15 or 1,000.`;
   if (d.ratio.unit === "%" && /cr|crore/i.test(d.value)) return `${d.ratio.label} is a percentage, so “Cr” does not fit.`;
+  if (d.op === "between") {
+    const v2 = (d.value2 ?? "").trim();
+    if (v2 === "") return `Type the upper number for ${d.ratio.label}.`;
+    const a = cleanNumber(d.value), b = cleanNumber(v2);
+    if (b == null) return `“${v2}” is not a number. Use digits only, like 15 or 1,000.`;
+    if (a != null && b < a) return `The second number must be at least the first (${a}).`;
+  }
   return null;
 }
 /** The query text for the helper's choices: "ROE > 15%", "Market cap > 500 Cr", "Pays a dividend = yes". */
 export function conditionText(d: ConditionDraft): string {
   if (!d.ratio) return "";
   if (d.ratio.unit === "flag") return `${d.ratio.label} = ${d.yes === false ? "no" : "yes"}`;
-  const n = cleanNumber(d.value);
-  return `${d.ratio.label} ${d.op} ${n ?? d.value.trim()}${n != null ? unitSuffix(d.ratio.unit) : ""}`;
+  const n = cleanNumber(d.value), u = unitSuffix(d.ratio.unit);
+  if (d.op === "between") {   // task #501: the parser's own form, "ROE BETWEEN 15 AND 25" (backend/finlit/screener/ql.py)
+    const m = cleanNumber(d.value2 ?? "");
+    return `${d.ratio.label} BETWEEN ${n ?? d.value.trim()}${n != null ? u : ""} AND ${m ?? (d.value2 ?? "").trim()}${m != null ? u : ""}`;
+  }
+  return `${d.ratio.label} ${d.op} ${n ?? d.value.trim()}${n != null ? u : ""}`;
 }
 /** Add a condition to the query: on its own line (all must match), or joined with OR to the last line. */
 export function addCondition(text: string, cond: string, joiner: "AND" | "OR" = "AND"): { text: string; caret: number } {

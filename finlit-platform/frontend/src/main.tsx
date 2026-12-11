@@ -12,9 +12,11 @@ import { StateSync } from "./lib/sync";
 import { VisitCounter } from "./lib/visits";
 import { SplashDone } from "./lib/splash";
 import "@fontsource-variable/inter/wght.css";
+import { aliasInter } from "./lib/interAlias";
 import "@fontsource-variable/source-serif-4/wght.css";
 import "./styles/typescale.css";
 import "./styles/finlit.css";
+import "./styles/icons.css";   // task #626: the icon set's one rule set (sizes 16 / 20 / 24, one weight, whole pixels)
 import "./styles/site.css";
 import "./styles/stock2.css";
 import "./styles/ownership.css";
@@ -29,7 +31,6 @@ import "./styles/leadership.css";
 import "./styles/prism.css";
 import "./styles/pagefaqs.css";
 import "./styles/luxe.css";
-import "./styles/headerlinks.css";
 import "./styles/design-system.css";
 import { installDemo } from "./lib/demo";
 import { installResilience } from "./lib/resilience";
@@ -45,9 +46,17 @@ import "./styles/ui-tokens.css";   // task #310: the design rules as variables (
 import "./styles/ui.css";   // task #310: the shared ui- pieces (Button, Tabs, Card, PageTitle, Input, Chip in components/ui)
 import "./styles/task370.css";   // task #370: .btn.sm is the small button on every page (was only in dcf.css)
 import "./styles/phone310.css";   // task #310 part E: the phone layer under 860px (header, bottom bar, toasts, 44px taps)
-import "./styles/mobile-app.css";   // the phone app (docs/MOBILE-APP.md): tabs, section chips, Menu sheet, Tools button, slim footer, under 860px
+import "./styles/nav43.css";   // task #499 (developer file 43): the side menu and All pages (task #553: the header is styles/flh.css)
+import "./styles/mobile-app.css";   // the phone app (docs/MOBILE-APP.md): section chips, Tools button, slim footer, under 860px (task #553: the tabs and Menu sheet are the header's)
+import "./styles/social-follow.css";   // task #549: Follow on LinkedIn and Follow on Instagram in every footer (after mobile-app.css)
 import "./styles/ask-check.css";
+import "./styles/ask-engine.css";
+// Task #553: the one header (components/header), after every page sheet so the older global button, link and focus rules do not reach into it; every
+// rule is .flh-scoped. overlay.css and the premium layer stay last: they style no part of the header.
+import "./styles/flh.css";
 import "./styles/overlay.css";
+// Task #542 (R9): the shared premium layer, the last global stylesheet (after overlay.css), so its table, type and badge rules win over the sheets above.
+import "./styles/finlit-premium.css";
 import { purgeLegacy } from "./lib/persist";
 
 installDemo();
@@ -75,6 +84,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
   }
 }
 
+aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={client}>

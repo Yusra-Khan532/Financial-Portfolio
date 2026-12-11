@@ -3,6 +3,7 @@
 // "Not opened yet" tag, edge and dot, kept per user in this browser. A Next view card ends each view.
 import { useEffect, useState, type ReactNode } from "react";
 import "./kit.css";
+import { capFirst } from "../../lib/dots";
 
 const NUMW = ["no", "one", "two", "three", "four", "five", "six"];
 const read = (k: string): string[] => { try { const v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; } };
@@ -33,7 +34,7 @@ export function ViewCards<T extends string>({ score, cards, view, onView, seen, 
       <div className="ptk-vwrap" id={tabsId}>
         <div className="ptk-vhead" id="ptk-vhint"><b>Your list, seen {NUMW[cards.length] ?? cards.length} ways</b>
           <span className="ptk-vprog" aria-hidden="true">{cards.map((c) => <i key={c.id} className={seen.has(c.id) ? "on" : ""} />)}</span>
-          <span>{n === cards.length ? `All ${cards.length} views opened` : `${n} of ${cards.length} opened · ${left.join(" and ")} still to see`}</span></div>
+          <span>{n === cards.length ? `All ${cards.length} views opened` : `${n} of ${cards.length} opened · ${capFirst(left.join(" and "))} still to see`}</span></div>
         <div className="ptk-vcards" role="tablist" aria-label="Views">{cards.map((c) => {
           const on = c.id === view, unseen = !seen.has(c.id);
           return <div key={c.id} role="tab" id={`ptk-tab-${c.id}`} aria-selected={on} aria-controls={panel} tabIndex={on ? 0 : -1}

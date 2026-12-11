@@ -5,11 +5,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cellTone, chipColumn, colourColumns, colourNote, decodeState, defaultColumns, emptyReason, encodeRatios, encodeState, norm, standardColumns, tableColumns, toBody, type Catalog, type MetricInfo } from "../lib/proscreen";
 import { quickRanges, scaleOf, startRange } from "../components/screener/RuleCard";
+import { InfoProvider } from "../components/Info";
 
 const ui = vi.hoisted(() => ({ upgrade: vi.fn(), toast: vi.fn() }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ upgrade: ui.upgrade, toast: ui.toast, plan: "silver" }), TIER: { gold: { n: "Gold" }, silver: { n: "Silver" }, basic: { n: "Basic" } } }));
@@ -19,7 +20,7 @@ vi.mock("../three/support", () => ({ supports3d: () => false, whenIdle: () => ()
 // the chart itself is tested on its own (ChartPanel.test.tsx): here only what the page hands it
 vi.mock("../components/screener/ChartPanel", () => ({ ChartPanel: ({ row, extra, onClose, onStep }: { row: { symbol: string }; extra?: React.ReactNode; onClose: () => void; onStep?: (d: 1 | -1) => void }) => (
   <aside aria-label="Chart panel"><h2>{row.symbol}</h2><button onClick={onClose}>Close panel</button><button onClick={() => onStep?.(1)}>Next company</button>{extra}</aside>) }));
-import { ScreenerPro } from "./ScreenerPro";
+import { bandRowShows, bandsOf, ScreenerPro } from "./ScreenerPro";
 
 const STATS = { min: 0, p10: 5, p25: 10, p50: 20, p75: 40, p90: 60, max: 100, n: 4000, hist: [1, 2, 3, 2, 1], p5: 2, p95: 80, scale: "linear" as const, hist30: Array.from({ length: 30 }, (_, i) => 30 - i) };
 const M = (key: string, label: string, o: Partial<MetricInfo> = {}): MetricInfo => ({ key, label, unit: "x", better: "lower", tier: "basic", say: `${label} explained`, digits: 1, locked: false, hidden: false, variants: null, stats: STATS, ...o });
@@ -64,7 +65,7 @@ const ruleHeads = () => Array.from(table().querySelectorAll("thead tr.ssw-hd th.
 const colBtn = () => screen.getByRole("button", { name: /^Columns/ }).textContent;
 const ready = () => waitFor(() => expect(table()).toBeTruthy());
 const last = () => st.bodies.filter((b) => !b.q || b.q === "").at(-1)!;
-const rulesPanel = () => screen.getByRole("complementary", { name: "Score and Filters" });
+const rulesPanel = () => screen.getByRole("complementary", { name: "Filters" });
 /** Task #243 (pack S): the left panel's tabs; the ready-made screens and Custom ratio each sit in their own tab. */
 const openTab = (n: RegExp) => fireEvent.click(screen.getByRole("tab", { name: n }));
 const addRule = async (label: string) => {
@@ -82,6 +83,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
     if (String(url).includes("/api/screener/catalog")) return new Response(JSON.stringify(st.cat), { status: 200 });
     if (String(url).includes("/api/screener/ready")) return new Response(JSON.stringify(READY), { status: 200 });
+    if (String(url).includes("/api/screener/dates")) return new Response(JSON.stringify({ prismAsOf: "2026-12-05", pricesAt: "2026-12-04T10:31:38+00:00" }), { status: 200 });
     if (String(url).includes("/api/screener/ratio-stats")) return new Response(JSON.stringify({ have: 4, total: 5, p2: 1, p5: 1, p25: 2, p50: 3, p75: 4, p95: 5, p98: 5, hist30: Array(30).fill(1), scale: "linear", values: [1, 2, 3, 4], example: null }), { status: 200 });
     if (!String(url).includes("/api/screener/query")) return new Response("{}", { status: 404 });
     const body = JSON.parse(String(init?.body || "{}")) as Body; st.bodies.push(body);
@@ -146,7 +148,7 @@ describe("the head and the ready-made screens (file 04 §2, §8)", () => {
     expect(within(panel).getByRole("group", { name: "P/E" })).toBeTruthy();
     expect((within(panel).getByLabelText("P/E to") as HTMLInputElement).value).toBe("15");
     expect(screen.getByText("Screen: Value picks")).toBeTruthy();
-    expect(screen.getByText(/match all 2 rules · of 5,813 listed · 1 ready-made screen on/)).toBeTruthy();
+    expect(screen.getByText(/match all 2 rules · Of 5,813 listed · 1 ready-made screen on/)).toBeTruthy();
     fireEvent.click(within(panel).getByRole("button", { name: "Turn off the Value picks screen" }));   // the × on its pill: only its own rules go
     await waitFor(() => expect(screen.queryByText("Screen: Value picks")).toBeNull());
     expect((within(rulesPanel()).getByLabelText("P/E to") as HTMLInputElement).value).toBe("");   // (an earlier answer for no rules is served from the cache)
@@ -199,7 +201,7 @@ describe("the head and the ready-made screens (file 04 §2, §8)", () => {
   it("My screens: Save screen lists it, Open brings back the same rules, Delete removes it", async () => {
     mount(); await ready();
     await addRule("Return on equity");
-    fireEvent.click(screen.getByRole("button", { name: /Save screen/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save screen" }));   // task #500: exact, as the (i) beside it is "What is Save screen?"
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "My ROE" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     openTab(/^Ready-made/); fireEvent.click(screen.getByRole("tab", { name: /My screens/ }));
@@ -210,7 +212,7 @@ describe("the head and the ready-made screens (file 04 §2, §8)", () => {
     openTab(/^Ready-made/);
     fireEvent.click(within(screen.getByText("My ROE").closest("li") as HTMLElement).getByRole("button", { name: "Open" }));   // the card is open again: no rules are left
     await waitFor(() => expect((within(rulesPanel()).getByLabelText("Return on equity from") as HTMLInputElement).value).toBe("40"));
-    expect(screen.getByText(/started from My ROE/)).toBeTruthy();
+    expect(screen.getByText(/Started from My ROE/)).toBeTruthy();
     openTab(/^Ready-made/);                                                                       // opening it moved to Your rules (task #243)
     fireEvent.click(screen.getByRole("button", { name: "Delete My ROE" }));                // still open: the visitor opened the card themselves
     expect(screen.queryByText("My ROE")).toBeNull();
@@ -240,7 +242,7 @@ describe("task #64 Part 4: the panel and the header", () => {
   });
   it("task #364: the search narrows every group at once and opens the ones that match", async () => {
     mount(); await ready();
-    fireEvent.change(screen.getByPlaceholderText("Search filters, e.g. debt, ROE, promoter"), { target: { value: "roe" } });
+    fireEvent.change(screen.getByPlaceholderText("Search filters: debt, ROE…"), { target: { value: "roe" } });
     expect([...document.querySelectorAll(".srt-at")].map((h) => h.textContent)).toEqual(["Profitability"]);
     expect(within(document.getElementById("srt-b-profitability")!).getByRole("checkbox", { name: "Return on equity" })).toBeTruthy();
   });
@@ -298,10 +300,10 @@ describe("task #64 Part 4: the panel and the header", () => {
       await waitFor(() => expect(cards()).toEqual([{ key: "roe", inside: true }]));
     });
   });
-  it("S-9: the header names the data date in India time, in its date chip", async () => {
-    st.cat = { ...catalog(), pricesAt: "2026-11-12T10:05:00Z", scoresAt: "2026-11-12T23:00:00Z" };
+  it("S-9 / task #542 item 18: the header's date chip is the screener family's one line, from /api/screener/dates", async () => {
+    st.cat = { ...catalog(), pricesAt: "2026-12-05T21:02:01Z", scoresAt: "2026-12-05T21:17:51Z" };   // when rows were written: no longer the line's source
     mount(); await ready();
-    expect(document.querySelector(".xsh-date")?.textContent).toBe("Prices: 12 Nov close · scores: 13 Nov");   // task #243 (H): the date chip in the head bar
+    await waitFor(() => expect(document.querySelector(".xsh-date")?.textContent).toBe("Prism scores 5 Dec 2026 · Prices of the 4 Dec close"));   // task #243 (H): the date chip in the head bar
   });
   it("S-5: the results table has no First column / Last column slider", async () => {
     mount(); await ready();
@@ -314,14 +316,14 @@ describe("task #64, from task #192: each list is named by the level of its value
   const withLists = () => ({ ...catalog(), sectors: [{ name: "Financial Services", n: 708 }, { name: "Commodities", n: 573 }],
     industries: [{ name: "Banks", sector: "Financial Services", n: 41 }, { name: "Ferrous Metals", sector: "Commodities", n: 77 }],
     indices: [{ code: "NIFTY50", label: "NIFTY 50", n: 50 }] });
-  it("the box is Sector, industry and index (task #259), the filter Industry: All 2, and the results say Name · size, as each row shows", async () => {
+  it("the box is Sector, industry and index (task #259), the filter Industry: All 2, and the results say Name · Size, as each row shows", async () => {
     st.cat = withLists();
     mount(); await ready();
     expect(screen.getByRole("heading", { name: "Sector, industry and index" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Industry and index" })).toBeNull();
     expect(screen.getByRole("button", { name: "Industry: All 2" })).toBeTruthy();
     expect(screen.queryByText("All sectors")).toBeNull();
-    expect(table().querySelector("thead tr.ssw-hd th.stick small")?.textContent).toBe("Name · size");
+    expect(table().querySelector("thead tr.ssw-hd th.stick small")?.textContent).toBe("Name · Size");
     expect(table().querySelector("tbody tr td.stick small")?.textContent).toBe("Alpha · Large");      // the row: the company's name and size
   });
   it("a picked industry is counted as an industry, and no box title is read twice by a screen reader", async () => {
@@ -350,7 +352,7 @@ describe("Tell me when a company joins (file 04 §9)", () => {
     expect(screen.getByRole("group", { name: "Tell me when a company joins" }).textContent).toMatch(/joined or left/);
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Told" } });
     fireEvent.click(screen.getByRole("button", { name: "Save and tell me" }));
-    fireEvent.click(screen.getByRole("button", { name: /Save screen/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save screen" }));   // task #500: exact, as the (i) beside it is "What is Save screen?"
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Quiet" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     const kept = JSON.parse(localStorage.getItem("finlit-saved-screens") || "[]") as { name: string; notify?: boolean }[];
@@ -363,6 +365,20 @@ describe("Tell me when a company joins (file 04 §9)", () => {
 });
 
 describe("the table (file 04 §5)", () => {
+  it("task #631 S1: with the standard Market cap column alone the header is one row, not 'Company · Market cap' twice", async () => {
+    mount(); await ready();
+    expect(heads()).toEqual(["Company", "Market cap"]);
+    expect(table().querySelector("thead tr.ssw-band")).toBeNull();   // before: a band row "Company | Market cap" over the same names
+    expect(table().querySelectorAll("thead tr")).toHaveLength(1);
+  });
+  it("task #631 S1: the band row shows only when it adds something (a band over 2+ columns, the technical scale, rules, custom ratios)", () => {
+    expect(bandRowShows(bandsOf(["market_cap"]), 0, 0)).toBe(false);
+    expect(bandRowShows(bandsOf(["market_cap", "prism_final"]), 0, 0)).toBe(false);   // one column a band: the band names repeat the columns
+    expect(bandRowShows(bandsOf(["market_cap", "pe", "pb"]), 0, 0)).toBe(true);      // "2 columns"
+    expect(bandRowShows(bandsOf(["market_cap", "prism_st_score"]), 0, 0)).toBe(true); // "1 technical pillar −100 to +100": the scale
+    expect(bandRowShows(bandsOf(["market_cap"]), 1, 0)).toBe(true);                   // "Your rules"
+    expect(bandRowShows(bandsOf(["market_cap"]), 0, 1)).toBe(true);                   // "Custom ratios"
+  });
   it("opens with the company and its market cap only (task #145); the other columns come from the Columns menu", async () => {
     mount(); await ready();
     expect(heads()).toEqual(["Company", "Market cap"]);
@@ -557,7 +573,7 @@ describe("Your rules (file 04 §3, §4; task #75)", () => {
   it("each card says what it keeps, how many have no figure, and the middle of all companies; the funnel lists what is left after each rule", async () => {
     st.funnel = [{ key: "roe", before: 5813, after: 1612, missing: 1448 }];
     mount("?s=" + encodeState(norm({ ranges: { roe: { min: 40 } } }), "market_cap", "desc")); await ready();
-    await waitFor(() => expect(within(rulesPanel()).getByText(/Keeps/).textContent).toMatch(/Keeps 1,612 of 5,813 · 1,448 have no figure · middle of all companies 20\.0%/));
+    await waitFor(() => expect(within(rulesPanel()).getByText(/Keeps/).textContent).toMatch(/Keeps 1,612 of 5,813 · 1,448 have no figure · Middle of all companies 20\.0%/));
     expect(within(rulesPanel()).getByRole("list", { name: "What is left after each rule" }).textContent).toMatch(/5,813.*1,612/);
   });
 
@@ -587,7 +603,7 @@ describe("Your rules (file 04 §3, §4; task #75)", () => {
     mount(); await ready();
     await addRule("Dividend yield");
     expect(within(rulesPanel()).getByRole("status").textContent).toMatch(/1 rule has no range yet/);
-    expect(screen.getByRole("button", { name: /^Score and Filters \(1\)/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Filters \(1\)/ })).toBeTruthy();
     expect(within(rulesPanel()).getByRole("group", { name: "Dividend yield" })).toBeTruthy();
     await waitFor(() => expect(heads()).toContain("Dividend yield"));                                    // its column is there already
     fireEvent.click(within(rulesPanel()).getByRole("button", { name: "Clear all" }));
@@ -853,9 +869,9 @@ describe("task #140: Your rules can be minimized", () => {
     const work = () => document.querySelector(".ssw-work") as HTMLElement;
     expect(rulesPanel().className).toContain("open");
     expect(work().className).not.toContain("rules-min");
-    fireEvent.click(within(rulesPanel()).getByRole("button", { name: "Minimize Score and Filters" }));
+    fireEvent.click(within(rulesPanel()).getByRole("button", { name: "Minimize filters" }));
     await waitFor(() => expect(work().className).toContain("rules-min"));
-    const bar = screen.getByRole("button", { name: /^Score and Filters/ });
+    const bar = screen.getByRole("button", { name: /^Filters/ });
     expect(bar.getAttribute("aria-expanded")).toBe("false"); expect(bar.className).toContain("min");
     expect(localStorage.getItem("finlit-screener-rules-min")).toBe("1");          // remembered on a wide screen
     expect(loc()).toContain("caps=Large");                                         // minimizing never drops a rule
@@ -867,7 +883,7 @@ describe("task #140: Your rules can be minimized", () => {
     localStorage.setItem("finlit-screener-rules-min", "1");
     mount(); await ready();
     expect((document.querySelector(".ssw-work") as HTMLElement).className).toContain("rules-min");
-    fireEvent.click(screen.getByRole("button", { name: /^Score and Filters/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
     await waitFor(() => expect(rulesPanel().className).toContain("open"));
     fireEvent.click(within(rulesPanel()).getByRole("button", { name: /^Show / }));
     await waitFor(() => expect((document.querySelector(".ssw-work") as HTMLElement).className).toContain("rules-min"));
@@ -887,7 +903,7 @@ describe("task #140 (team note): the sliding bar beside Your rules, as on the ad
     fireEvent.keyDown(screen.getByRole("separator", { name: /Resize the filters panel/ }), { key: "Enter" });     // Enter or a double-click hides it, as on the advanced screeners
     await waitFor(() => expect(work().className).toContain("rules-min"));
     expect(screen.queryByRole("separator", { name: /Resize the filters panel/ })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /^Score and Filters/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
     await waitFor(() => expect(work().className).not.toContain("rules-min"));
     expect(work().style.getPropertyValue("--side-w")).toBe("240px");                 // reopens at the last width it had
   });
@@ -1020,6 +1036,69 @@ describe("task #384: the three red boxes (filter panel scrollbar, divider button
     expect(rules).toMatch(/\.cz-btn\.cz-at-box \{ width: 40px; height: 40px; top: calc\(var\(--cz-dt, 0px\) \+ 17px\); right: calc\(var\(--cz-dr, 0px\) \+ 18px\); \}/);
     mount(""); await ready();
     const pop = document.querySelector(".ssw-res .ssw-rhd .ssw-acts .ssw-pop") as HTMLElement;
-    expect([...pop.querySelectorAll(":scope > button")].map((b) => b.textContent)).toEqual(["Save screen", "Tell me when a company joins"]);   // nothing else changed
+    // task #500: Save screen now sits in its box with the (i); the two buttons are otherwise unchanged
+    expect([...pop.querySelectorAll(":scope > button, :scope > .ssw-savebx > button.btn")].map((b) => b.textContent)).toEqual(["Save screen", "Tell me when a company joins"]);
+  });
+});
+
+describe("task #500: an (i) in the Save screen box says what Save screen does (the filters are saved)", () => {
+  const css = readFileSync(join(__dirname, "../styles/task500.css"), "utf8");
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const box = () => document.querySelector(".ssw-res .ssw-rhd .ssw-acts .ssw-pop > .ssw-savebx") as HTMLElement;
+  const mountTip = () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={["/screener"]}><InfoProvider><ScreenerPro /></InfoProvider></MemoryRouter></QueryClientProvider>);
+  };
+  const tipText = () => { const p = document.querySelector(".pop[role=tooltip]") as HTMLElement; return p.hidden ? "" : p.textContent || ""; };
+
+  it("point 1: the (i) is the site's usual (i) and sits in the same box as Save screen; Tell me when a company joins has none", async () => {
+    mount(""); await ready();
+    expect(box()).toBeTruthy();
+    expect(within(box()).getByRole("button", { name: "Save screen" })).toBeTruthy();
+    const i = within(box()).getByRole("button", { name: "What is Save screen?" });
+    expect(i.className).toBe("info"); expect(i.textContent).toBe("i");
+    expect(box().contains(screen.getByRole("button", { name: "Tell me when a company joins" }))).toBe(false);
+    expect(screen.getAllByRole("button", { name: /^What is Save screen\?$/ })).toHaveLength(1);
+  });
+  it("point 4: with no rule on, Save screen waits (greyed) but its (i) still opens; with a rule on both work", async () => {
+    mountTip(); await ready();
+    expect((within(box()).getByRole("button", { name: "Save screen" }) as HTMLButtonElement).disabled).toBe(true);
+    const i = within(box()).getByRole("button", { name: "What is Save screen?" }) as HTMLButtonElement;
+    expect(i.disabled).toBe(false);
+    act(() => { fireEvent.focus(i); });
+    expect(tipText()).toMatch(/^Save screen/);
+    act(() => { fireEvent.blur(i); });
+    await addRule("Return on equity");
+    expect((within(box()).getByRole("button", { name: "Save screen" }) as HTMLButtonElement).disabled).toBe(false);
+  });
+  it("points 2 and 3: keyboard focus opens it; it says the filters are saved, what else, where, how to open it again and the plan's limit", async () => {
+    mountTip(); await ready();
+    const i = within(box()).getByRole("button", { name: "What is Save screen?" });
+    act(() => { fireEvent.focus(i); });
+    const t = tipText();
+    expect(t).toMatch(/Saves your filters under a name, so you can open them again\./);                      // task #509: shorter, with bold labels
+    expect(t).toMatch(/Saved: your rules, the ready-made screens that are on, the sort and the columns\./);
+    expect(t).toMatch(/Not saved: the name search and custom ratios\./);
+    expect(t).toMatch(/in this browser \(sign in to keep it on any device\)/);              // a visitor: lib/screens keeps it in the browser
+    expect(t).toMatch(/Open again: Ready-made tab, then My screens\./);
+    expect(t).toMatch(/up to 5 screens\./);                                                  // limitsFor(plan).screens (5 in this test's mock), never typed
+    expect([...document.querySelectorAll(".pop .pop-lines strong.pop-k")].map((b) => b.textContent)).toEqual(["Saved:", "Not saved:", "Open again:", "Kept:"]);
+    expect(t).not.toMatch(/\b(buy|sell|hold|target|best|recommend)/i);
+  });
+  it("standing rule: a signed-in member reads that it is kept with the account", async () => {
+    admin.user = { id: "u1" };
+    mountTip(); await ready();
+    act(() => { fireEvent.focus(within(box()).getByRole("button", { name: "What is Save screen?" })); });
+    expect(tipText()).toMatch(/Kept: with your account, on any device;/);
+  });
+  it("the CSS is the Stock screener's only, uses no raw colour, and is loaded after task #384's", () => {
+    const src = readFileSync(join(__dirname, "ScreenerPro.tsx"), "utf8");
+    expect(src.indexOf('import "../styles/task500.css"')).toBeGreaterThan(src.indexOf('import "../styles/task384.css"'));
+    const selectors = rules.split("}").map((b) => b.split("{")[0].trim()).filter(Boolean);
+    expect(selectors.length).toBe(4);
+    for (const s of selectors) for (const one of s.split(",")) expect(one.trim().startsWith(".wrap.ssw .ssw-savebx"), one).toBe(true);
+    expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
+    expect(rules).toMatch(/\.ssw-savebx > \.btn \{ padding-right: 40px; \}/);
+    expect(rules).toMatch(/\.ssw-savebx > \.info \{ position: absolute; top: 50%; right: 12px; transform: translateY\(-50%\); \}/);
   });
 });

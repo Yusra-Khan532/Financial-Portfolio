@@ -10,6 +10,9 @@ import { DEMO } from "../lib/demo";
 function DemoSeeder() { const { data } = useUniverse(); useAlerts(data?.rows); return null; }
 
 /** The bell in the header: unread count, the latest alerts, and a way to the full list. */
+/** Task #553: "Notifications: 9 or more new" (HEADER-SPEC "Labels"), "Notifications: 3 new", or "Notifications". */
+export const bellLabel = (n: number) => (n > 9 ? "Notifications: 9 or more new" : n > 0 ? `Notifications: ${n} new` : "Notifications");
+
 export function NotificationBell() {
   const { items, unread, markRead, clear } = useNotices();
   const [open, setOpen] = useState(false);
@@ -25,8 +28,10 @@ export function NotificationBell() {
   const go = (n: Notice) => { markRead([n.id]); setOpen(false); if (n.link) nav(n.link); };
   return (
     <div className="nt" ref={box}>
-      <button className="icon-btn nt-btn" onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open} aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}>
-        <Icon name="bell" />{unread > 0 && <span className="nt-n" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
+      {/* task #553 (HEADER-SPEC "Notifications"): the header's 40 x 40 bordered tile; the red count badge reads "9+" above 9; the label names the count */}
+      <button type="button" className="flh-b flh-tile nt-btn" onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open} aria-label={bellLabel(unread)}>
+        <Icon name="bell" size={20} />
+        {unread > 0 && <span className="flh-badge" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
       </button>
       {open && (
         <div className="nt-p" role="dialog" aria-label="Notifications">

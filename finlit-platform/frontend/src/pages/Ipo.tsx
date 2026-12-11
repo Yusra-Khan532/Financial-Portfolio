@@ -16,9 +16,9 @@ import { CalendarSync } from "../components/CalendarSync";   // task #297: Add t
 import { TabGroup } from "../components/TabGroup";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
-import { issuePriceOf, listingGain, listingMove, minInvest, useIpos, type Ipo } from "../lib/ipo";
+import { GMP_NOTE, GMP_SOURCE, issuePriceOf, listingGain, listingMove, minInvest, useIpos, type Ipo } from "../lib/ipo";
 import { firstDir, gRange, listedRecently, LSORT_COLS, sectionOrder, shortName, sortListed, titleCase, type GRangeKey, type LSortKey } from "../lib/ipoCalendar";
 import { rowFromCalendar, useIpoHistory } from "../lib/ipoHistory";
 import { asOf, IpoDrawer } from "./IpoDrawer";
@@ -34,6 +34,7 @@ import "../styles/ipo-all.css";
 import "../styles/ipo-all-compact.css";
 import "../styles/ipo-calendar.css";
 import "../styles/ipo-views.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 // the deals view is its own script, fetched the first time the view is opened (the IPO views do not wait for it)
 const DealsView = lazy(() => import("./Deals").then((m) => ({ default: m.DealsView })));
@@ -66,7 +67,7 @@ function Strip({ rows }: { rows: Ipo[] }) {
   return (
     <ChartZoom label={"Open and upcoming issues timeline"} className="cz-top">
     <div className="ipo-strip p4-strip" role="img" aria-label="Timeline of open and upcoming issues">
-      <div className="ipo-axis">{days.map((t) => <span key={t} style={{ left: `${x(t)}%` }}>{new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>)}</div>
+      <div className="ipo-axis">{days.map((t) => <span key={t} style={{ left: `${x(t)}%` }}>{dateFormat({ day: "numeric", month: "short" }).format(new Date(t))}</span>)}</div>
       <div className="ipo-rows">
         <i className="ipo-today" style={{ left: `${x(today.getTime())}%` }}><b>Today</b></i>
         {show.length ? show.map((r) => (
@@ -89,17 +90,23 @@ function Card({ r, onOpen, onGmp, from }: { r: Ipo; onOpen: () => void; onGmp: (
     { k: "Times subscribed", v: sub != null ? nf(sub, 2) + "x" : null },
   ];
   if (r.status === "listed") cells.push({ k: "Listed vs issue price", v: mv ? (mv.pct >= 0 ? "▲ +" : "▼ " + MINUS) + nf(Math.abs(mv.pct), 1) + "%" : null, cls: mv ? (mv.pct >= 0 ? "up" : "down") : undefined });
-  else cells.push({ k: "Latest GMP (unofficial)", v: gmp ? `₹${nf(gmp.rupees, gmp.rupees % 1 ? (Math.abs(gmp.rupees) < 10 ? 2 : 1) : 0)} · ${signedPct(gmp.pct)}` : null,
+  else cells.push({ k: "Latest GMP (unofficial)", v: gmp ? `₹${nf(gmp.rupees, gmp.rupees % 1 ? (Math.abs(gmp.rupees) < 10 ? 2 : 1) : 0)} · ${capFirst(signedPct(gmp.pct))}` : null,
     extra: gmp ? <button type="button" className="p4-gl" onClick={() => onGmp(r)}>How close GMP came ↓</button> : null });
-  const meta = [r.sector, r.kind === "sme" ? "SME" : "Mainboard", r.details?.exchange?.join(" / "), r.symbol].filter(Boolean).join(" · ");
+  const meta = [r.sector, r.kind === "sme" ? "SME" : "Mainboard", r.details?.exchange?.join(" / "), r.symbol].filter(Boolean).map(afterDot).join(" · ");
   const name = titleCase(r.name);
   return (
     <article className="card ui-card ui-card--sm ipo-c p4-ic" style={{ "--tc": st.colour } as React.CSSProperties}>
       <div className="ipo-h"><div><h3>{name}</h3><p>{meta}</p></div><span className="ipo-st"><i />{st.label}</span></div>
       <dl className="ipo-d p4-d">{cells.map((c) => <div key={c.k} className={c.v == null ? "na" : undefined}><dt>{c.k}</dt><dd className={c.cls || ""}>{c.v ?? "—"}{c.extra}</dd></div>)}</dl>
-      <div className="ipo-foot"><button type="button" className="ipo-more" onClick={onOpen} aria-label={`Details: ${name}`}>Details →</button>{r.recordId ? <Link className="ipo-more" to={`/ipo/${r.recordId}`} state={from} aria-label={`Full IPO report: ${name}`}>Full report ↗</Link> : null}</div>
+      <div className="ipo-foot"><button type="button" className="ipo-more" onClick={onOpen} aria-label={`Details: ${name}`}>Details →</button>{r.recordId ? <Link className="ipo-more" to={`/ipo/${r.recordId}`} state={from} aria-label={`Full IPO report: ${name}`}>Full report<ExtMark /></Link> : null}</div>
     </article>
   );
+}
+
+/** Task #631 I1: the grey-market premium on the cards and in the table, named and described where it is shown. */
+export function GmpNote() {
+  return <p className="muted ipo-gmpnote" data-testid="gmp-note"><b>GMP</b> (grey-market premium) on these cards is as{" "}
+    <a href={GMP_SOURCE.url} target="_blank" rel="noopener noreferrer">{GMP_SOURCE.name}</a> recorded it: {GMP_NOTE}</p>;
 }
 
 /** Listed in the last 30 days, as a table: company (board and sector), listed, issue price, issue size, subscribed, GMP said, at listing (with the
@@ -117,7 +124,7 @@ function ListedTable({ rows, onOpen, from }: { rows: Ipo[]; onOpen: (r: Ipo) => 
         const mv = listingMove(r), g = r.details?.gmp, ip = issuePriceOf(r), sub = r.details?.subscription?.overall, name = shortName(r.name);
         return (
           <tr key={r.id}>
-            <th scope="row">{r.recordId ? <Link to={`/ipo/${r.recordId}`} state={from}>{name}</Link> : name}<small>{[r.kind === "sme" ? "SME" : "Mainboard", r.sector].filter(Boolean).join(" · ")}</small></th>
+            <th scope="row" className="fp-l">{r.recordId ? <Link to={`/ipo/${r.recordId}`} state={from}>{name}</Link> : name}<small>{[r.kind === "sme" ? "SME" : "Mainboard", r.sector].filter(Boolean).map(afterDot).join(" · ")}</small></th>
             <td>{r.status === "listed" ? full(r.listingDate) : STATUS[r.status].label}</td>
             <td className="r">{ip != null ? money(ip) : MINUS}</td>
             <td className="r">{r.issueSizeCr != null ? `₹${nf(r.issueSizeCr, r.issueSizeCr >= 100 ? 0 : 2)} Cr` : MINUS}</td>
@@ -131,7 +138,7 @@ function ListedTable({ rows, onOpen, from }: { rows: Ipo[]; onOpen: (r: Ipo) => 
 }
 
 export function IpoPage() {
-  useDocTitle("IPOs", "Open, upcoming and recently listed IPOs in India, and every mainboard and SME IPO since 2020: dates, price band, lot size, subscription, GMP, listing price against issue price and return since IPO.");
+  useDocTitle("IPO", "Every open, upcoming and recently listed IPO in India, and every mainboard and SME IPO since 2020: dates, price band, lot size, subscription, GMP, listing price against issue price and return since IPO.");
   const { data, isLoading, isError } = useIpos();
   const hist = useIpoHistory();
   const [params, setParams] = useSearchParams();
@@ -148,6 +155,15 @@ export function IpoPage() {
   const [goRow, setGoRow] = useState(0);                                  // bumped by "How close GMP came ↓": scroll to the highlighted row once it is drawn
   const setGmP = useCallback((p: Partial<GState>) => setGm((s) => ({ ...s, ...p })), []);
   const closeDrawer = useCallback(() => setOpen(null), []);
+  // Task #631 IP1 (UI/UX audit, 9 Dec 2026): an IPO with no report yet is linked here as /ipo?open=<id> (Markets cards, the calendar feed): its
+  // Details open at once, and the parameter goes, so closing the drawer and going back do not open it again.
+  const openId = Number(params.get("open"));
+  useEffect(() => {
+    if (!openId || !data) return;
+    const hit = data.find((r) => r.id === openId);
+    if (hit) setOpen(hit);
+    setParams((p) => { const n = new URLSearchParams(p); n.delete("open"); return n; }, { replace: true });
+  }, [openId, data, setParams]);
   const setKind = (k: BoardF) => { setKindRaw(k); setGmP({ board: k }); };   // the toolbar's Board also sets the GMP section's Board
   const rows = useMemo(() => data || [], [data]);
   const by = (s: Ipo["status"]) => rows.filter((r) => r.status === s);
@@ -243,6 +259,7 @@ export function IpoPage() {
 
   const stamp = asOf(rows.map((r) => r.updatedAt).filter((v): v is string => !!v).sort().pop());
   const fromProvider = rows.some((r) => r.source === "FinEdge");
+  const gmpShown = shown.some((r) => r.details?.gmp);                   // task #631 I1: a GMP is on screen, so say where it comes from beside it
   const recentShown = sec("listed").filter((r) => listedRecently(r));
   const total = hist.data ? hist.data.items.length + extra.length : undefined;
   const liveN = by("open").length + by("upcoming").length + by("closed").length;
@@ -250,7 +267,7 @@ export function IpoPage() {
     const list = sec(s);
     return list.length ? (
       <section className="ipo-sec p4-sec" aria-label={title}>
-        <h2 className="ipo-sec-h"><i style={{ background: STATUS[s].colour }} />{title} <span>{list.length}</span>{hint ? <small>{hint}</small> : null}</h2>
+        <h2 className="ipo-sec-h"><i style={{ background: STATUS[s].colour }} />{title} <span>({list.length})</span>{hint ? <> <small>· {capFirst(hint)}</small></> : null}</h2>
         <div className="ipo-list p4-il">{list.map((r) => <Card key={r.id} r={r} onOpen={() => setOpen(r)} onGmp={goGmp} from={from} />)}</div>
       </section>) : null;
   };
@@ -258,7 +275,7 @@ export function IpoPage() {
   const nowPane = (
     <>
       <div className="p4-tools">
-        <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company" aria-label="Search IPOs" value={q} autoComplete="off" onChange={(e) => setQ(e.target.value)} /></label>
+        <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company" aria-label="Search the IPO list" value={q} autoComplete="off" onChange={(e) => setQ(e.target.value)} /></label>
         <div className="dbx-dds">
           <Dd label="Board" value={kind !== "all" ? (kind === "sme" ? "SME" : "Mainboard") : ""}>{(close) => <OptList title="Board" items={BOARD_OPTS.map(([v, t]) => ({ v, t, c: cntB(v), sel: kind === v }))} onPick={(v) => { setKind(v as BoardF); close(); }} />}</Dd>
         </div>
@@ -267,7 +284,8 @@ export function IpoPage() {
       {isError && <div className="formerr">The calendar could not be loaded. Please try again shortly.</div>}
       {isLoading && <div className="skeleton" style={{ height: 240, marginTop: 20 }} role="status" aria-label="Loading the IPO calendar" />}
       {!isLoading && !isError && !rows.length && <div className="card dw-empty"><span className="dw-ei"><Icon name="calendar" /></span><b>No issues listed yet</b><p>The calendar is updated by the FinLit team. Check back soon.</p></div>}
-      {activeSec("open", "Open now", "apply until the closing date")}
+      {gmpShown && <GmpNote />}
+      {activeSec("open", "Open now", "apply by the closing date")}
       {activeSec("upcoming", "Upcoming")}
       {activeSec("closed", "Closed, listing soon", "allotment and listing dates in each card")}
       {rows.length > 0 && (
@@ -279,19 +297,19 @@ export function IpoPage() {
       {rows.length > 0 && (
         <section className="ipo-sec p4-sec" aria-label="Listed in the last 30 days">
           <h2 className="ipo-sec-h"><i style={{ background: STATUS.listed.colour }} />Listed in the last 30 days <span>{recentShown.length}</span>
-            <small><button type="button" className="mg-link" onClick={allListed}>{total != null ? `All ${nf(total, 0)} since 2020 →` : "All IPOs since 2020 →"}</button></small></h2>
+            <small><button type="button" className="mg-link" onClick={allListed}>{total != null ? `All ${nf(total, 0)} since 2020 →` : "Every IPO since 2020 →"}</button></small></h2>
           {recentShown.length ? <ListedTable rows={recentShown} onOpen={setOpen} from={from} />
             : <p className="muted p4-pad">{recent.length ? "No listing in the last 30 days matches these filters." : "No listing in the last 30 days."}</p>}
         </section>)}
       {rows.length > 0 && !shown.some((r) => r.status !== "not_listed") && <p className="muted" style={{ padding: 24, textAlign: "center" }}>No issues match these filters.</p>}
-      {rows.length > 0 && (stamp || fromProvider) && <p className="ipo-asof muted">{stamp && <>Data as of {stamp}</>}{stamp && fromProvider && " · "}{fromProvider && "Source: FinEdge"}</p>}
+      {rows.length > 0 && (stamp || fromProvider || gmpShown) && <p className="ipo-asof muted">{stamp && <>Data as of {stamp}</>}{stamp && fromProvider && " · "}{fromProvider && "Source: FinEdge"}{gmpShown && <>{(stamp || fromProvider) && " · "}GMP: {GMP_SOURCE.name} (unofficial)</>}</p>}
     </>
   );
 
   return (
     <div className="wrap ipo p4 ipv" ref={page}>
-      <PageHeader plan="free" title="IPOs" art="calendar" links={["/results", "/news", "/premium/markets"]} actions={<CalendarSync />}
-        description="Open, upcoming and just-listed issues, and every IPO since 2020; the offer document is the final word." />
+      <PageHeader plan="free" title="IPO" art="calendar" links={["/results", "/news", "/premium/markets"]} actions={<CalendarSync />}
+        description="Current and recent issues and every IPO since 2020; the offer document is final." />
       <dl className="dw-kpis p4-kpis" aria-label="IPO counts">
         {([["open", "Open now", by("open").length], ["upcoming", "Upcoming", by("upcoming").length], ["closed", "Closed, listing soon", by("closed").length], ["listed", "Listed in the last 30 days", recent.length]] as const).map(([k, l, n]) =>
           <div key={k} style={{ "--tc": STATUS[k].colour } as React.CSSProperties}><dt><i />{l}</dt><dd>{isLoading ? "—" : n}</dd></div>)}
@@ -301,7 +319,7 @@ export function IpoPage() {
         aside={<><b>Showing:</b> {SHOWING[view]}</>}
         views={[
           { key: "now", label: "Open and upcoming", note: isLoading ? undefined : nf(liveN, 0), content: nowPane },
-          { key: "all", label: "All IPOs since 2020", note: total != null ? nf(total, 0) : undefined, content: <IpoAllView extra={extra} onGmp={openGmpBlock} /> },
+          { key: "all", label: "Every IPO since 2020", note: total != null ? nf(total, 0) : undefined, content: <IpoAllView extra={extra} onGmp={openGmpBlock} /> },
           { key: "deals", label: "Bulk & block deals", content: dealsSeen ? <Suspense fallback={<div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading the deals" />}>
             <DealsView active={view === "deals"} /></Suspense> : null },
         ]} />

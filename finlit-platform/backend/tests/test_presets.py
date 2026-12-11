@@ -37,7 +37,7 @@ def syms(body):
 # ---------------------------------------------------------------------------------------------------------------- registry
 def test_registry_shape_names_and_rules():
     live = [p for p in ADVANCED if p.status == "live" and p.kind not in ("pattern", "gainers")]       # the eleven Chart patterns screens are checked in their own test
-    assert len(live) == 34 and [p.id for p in ADVANCED if p.status == "blocked"] == ["psu-stocks"] and len(QUICK_VIEWS) == 4
+    assert len(live) == 35 and [p.id for p in ADVANCED if p.status == "blocked"] == ["psu-stocks"] and len(QUICK_VIEWS) == 4
     assert len({p.id for p in ALL}) == len(ALL)
     for p in ALL:
         text = (p.name + " " + p.card_text).lower()
@@ -55,10 +55,11 @@ def test_registry_shape_names_and_rules():
     tops = [BY_ID[f"highest-rated-{k}"] for k in ("large", "mid", "small", "micro")]   # task #262: four sizes, four top screens
     assert all(p.limit == 10 and p.top10 and p.sector_cap == 3 and abs(sum(w for _, w in p.rank_score) - 1.0) < 1e-9 for p in tops)
     assert [p.prism_filters["zrmin"] for p in tops] == [50, 50, 50, 50] and all(p.prism_filters["zmin"] == 65 and p.prism_filters["zqmin"] == 50 for p in tops)
-    assert [p.id for p in live][:4] == [p.id for p in tops] and all(p.limit == 25 for p in live[4:]) and tops[0].card_text.startswith("Large caps (above ₹75,000 Cr) with a strong Prism rating")   # task 258 (SPEC §5): the card names its range; #262's rule
+    assert [p.id for p in live][:4] == [p.id for p in tops] and all(p.limit == 25 for p in live[4:]) and tops[0].card_text.startswith("Large caps (above ₹75,000 Cr) with a strong Prism score")   # task 258 (SPEC §5): the card names its range; #262's rule
     assert [p.id for p in live][4:] == ["momentum-leaders", "at-52-week-high", "both-views-positive", "consistent-growers", "emerging-tech", "sector-themes", "quality-fair-price",
                                          "quality-off-highs", "value-with-quality", "low-risk-compounders", "low-volatility", "higher-risk-list", "setup-pre-breakout", "setup-breakout-pullback", "setup-ema9-consolidation", "rating-upgrades",
                                          "strong-results", "dividend-payers", "turnarounds", "rating-downgrades", "institutions-buying", "promoter-buying", "fresh-results", "weak-results",   # task #243 round 3a
+                                         "sector-strong-healthy",   # task #555 (pack v6, part B)
                                          "sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading"]   # round 3b
     assert [p.id for p in QUICK_VIEWS] == ["strongsafe", "fairvalue", "weakvalue", "bothtech"] and "weak valuation" in BY_ID["weakvalue"].card_text      # 14 Nov N-35: the mock-up's order
     assert [p.name for p in QUICK_VIEWS] == ["Strong and safe", "Growth at a reasonable valuation", "Growth with a stretched valuation", "Uptrend on both views"]   # task #325 (file 25, 6: renamed, approved 22 Nov)
@@ -177,7 +178,7 @@ def test_top_large_gates_each_fail_and_count_text():
     rows[5]["metrics"] = json.dumps({**json.loads(rows[5]["metrics"]), "pct_from_high": 31}); rows[5]["symbol"] = "G_HIGH"; prism["G_HIGH"] = pz()
     body = engine.run(frame(rows, prism), BY_ID["highest-rated-large"])
     got = syms(body)
-    assert not set(bad) & set(got) and "G_HIGH" not in got and len(tops(body)) == 10 and body["listText"] == f"{body['count']} pass · the top 10 first"
+    assert not set(bad) & set(got) and "G_HIGH" not in got and len(tops(body)) == 10 and body["listText"] == f"{body['count']} pass · The top 10 first"
     assert all(s.startswith("L") or s in bad or s == "G_HIGH" for s in got)
 
 
@@ -658,7 +659,7 @@ def test_a_long_screen_keeps_every_ranked_row_for_paging_and_a_top_10_is_followe
     assert body["count"] == 60 and body["shown"] == 25 and body["pageSize"] == 25 and len(body["exportRows"]) == 60 and "listText" not in body
     assert [r["position"] for r in body["exportRows"]] == list(range(1, 61)) and body["exportRows"][:25] == body["rows"]
     top = engine.run(frame(uni(), with_prism(uni())), BY_ID["highest-rated-large"])
-    assert top["pageSize"] == 25 and len(tops(top)) == 10 and top["listText"].endswith("the top 10 first") and top["rows"][0]["rank"] == 1
+    assert top["pageSize"] == 25 and len(tops(top)) == 10 and top["listText"].endswith("The top 10 first") and top["rows"][0]["rank"] == 1
     assert "pageSize" not in engine.run(frame(theme_universe(), {}, theme_eval=None), BY_ID["sector-themes"])
 
 

@@ -9,6 +9,8 @@ import { bandInk } from "../lib/scoreBands";
 import { toggleAll, toggleCat, type ListQuery, type SubCat } from "../lib/mf";
 import { CARDS, ELSS_FOOTNOTE, TABS, type Card, type TabKey } from "../lib/mfCategories";
 import "../styles/fundType427.css";   // task #427: the Fund type drop-down and the green, larger filter headings
+import { afterDot } from "../lib/dots";
+import "../styles/task446.css";   // task #446: "(i) What are these?" beside the Frequently visited funds heading
 
 /** Mutual Fund Score strip of a card (task #130): the median of the category's scored Direct-plan funds, the bar of its three bands named in words
  *  ("Healthy or strong 3% · Average 66% · Weak or poor 31%", never by colour), and a button that opens the list below on that category, by Mutual Fund Score. */
@@ -51,12 +53,18 @@ export function FrequentFunds({ q, onPick, onScore }: { q: ListQuery; onPick: (c
   const [info, setInfo] = useState(false);
   return (
     <div className="mf-freq">
-      <div className="mf-freq-row" role="group" aria-labelledby="mf-freq-k">
+      {/* task #446 (team, 28 Nov 2026: "doesnt look like a infromation box ... by seeing i dont know i need to click it to see about frequently visited
+          funds"): the lone round (i) after the last name became a labelled button beside the heading, "(i) What are these?", that opens the same box */}
+      <div className="mf-freq-head">
         <span className="mf-freq-k" id="mf-freq-k">Frequently visited funds</span>
+        <button type="button" className="mf-freq-about" aria-expanded={info} aria-controls="mf-freq-info" onClick={() => setInfo((v) => !v)}>
+          <Icon name="info" /><span>{info ? "Hide what these are" : "What are these?"}</span>
+        </button>
+      </div>
+      <div className="mf-freq-row" role="group" aria-labelledby="mf-freq-k">
         {CARDS.map((c) => { const on = cardOn(q, c); return (
           <button key={c.key} type="button" className="mf-freq-b" aria-pressed={on} onClick={() => onPick(c)}
             title={on ? `Showing ${c.title} only. Press again to show every category.` : `${c.lines[0]} ${c.lines[1]}`}>{c.title}</button>); })}
-        <button type="button" className="mf-freq-i" aria-expanded={info} aria-controls="mf-freq-info" aria-label="What these funds are" title="What these funds are" onClick={() => setInfo((v) => !v)}><Icon name="info" /></button>
       </div>
       {info && (
         <div className="mf-freq-info" id="mf-freq-info" role="region" aria-label="What these funds are">
@@ -104,7 +112,7 @@ export function CategoryPicker({ q, subs, loading, onTab, onCats, frequent, side
           <SelectAll all={q.cats === null} some={!!q.cats?.length} n={subs.length} picked={picked} onChange={() => onCats(toggleAll(q.cats))} />
           <div className="mf-subgrid">
             {subs.map((s) => (
-              <label key={s.key} className="mf-check" title={s.names.join(" · ")}>
+              <label key={s.key} className="mf-check" title={s.names.map(afterDot).join(" · ")}>
                 <input type="checkbox" checked={on(s.key)} onChange={() => onCats(toggleCat(q.cats, s.key, keys))} />
                 <span>{s.label}</span><small>{s.count.toLocaleString("en-IN")}</small>
               </label>))}

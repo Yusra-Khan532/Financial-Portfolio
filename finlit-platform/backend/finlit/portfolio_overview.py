@@ -19,7 +19,7 @@ from __future__ import annotations
 import hashlib
 from typing import Any, Dict, List, Optional
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -77,7 +77,7 @@ def _num(v: Any) -> Optional[float]:
 
 
 def _load(v: Any) -> Any:
-    return orjson.loads(v) if isinstance(v, (str, bytes)) else v
+    return jsonx.loads(v) if isinstance(v, (str, bytes)) else v
 
 
 def clean_symbols(raw: List[str]) -> List[str]:
@@ -271,7 +271,7 @@ async def overview(request: Request, body: OverviewIn, ctx: Ctx = Depends(member
             rows.append({"symbol": s, "status": "preparing", "reason": why[s]})
         else:
             rows.append({"symbol": s, "status": "unknown", "reason": "FinLit does not list a company with this symbol, so there is no report to read."})
-    payload = orjson.dumps({"model": "prism" if gold else "finlit", "plan": "gold" if gold else "silver", "count": len(rows), "holdings": rows,
+    payload = jsonx.dumps({"model": "prism" if gold else "finlit", "plan": "gold" if gold else "silver", "count": len(rows), "holdings": rows,
                             "disclaimer": DISCLAIMER})
     if not missing:      # a list with companies still being prepared is asked again soon, so it is not kept
         try:

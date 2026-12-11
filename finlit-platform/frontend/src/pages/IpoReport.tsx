@@ -11,6 +11,7 @@ import { STATUS_LABEL, useIpoRecord, type IpoRecord } from "../lib/ipoHistory";
 import { useDocTitle } from "../lib/title";
 import { crore, dateIn, pct, rupees, times, tone, windowOf } from "./IpoHistory";
 import "../styles/ipo-report.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 const above = (v: number) => (v > 0 ? "above" : "below");
 const abs1 = (v: number) => nf(Math.abs(v), 1) + "%";
@@ -75,7 +76,7 @@ const STEPS: [keyof NonNullable<IpoRecord["detail"]>["timetable"], string][] = [
 export function backTo(state: unknown): { to: string; label: string } {
   const f = (state as { from?: unknown } | null)?.from;
   const to = typeof f === "string" && /^\/ipo(\?|$)/.test(f) ? f : "/ipo?view=all";
-  return { to, label: new URLSearchParams(to.split("?")[1] ?? "").get("view") === "all" ? "IPOs: All IPOs since 2020" : "IPOs: Open and upcoming" };
+  return { to, label: new URLSearchParams(to.split("?")[1] ?? "").get("view") === "all" ? "IPO: Every IPO since 2020" : "IPO: Open and upcoming" };
 }
 
 export function IpoReportPage() {
@@ -84,12 +85,12 @@ export function IpoReportPage() {
   const { data: r, isLoading, isError } = useIpoRecord(id);
   useDocTitle(r ? `${r.name} IPO` : "IPO report", r ? `${r.name} IPO: issue price, subscription by category, reservation, timetable, listing and offer documents.` : "IPO report");
   if (isLoading) return <div className="wrap ir"><div className="skeleton" style={{ height: 520 }} role="status" aria-label="Loading the IPO report" /></div>;
-  if (isError || !r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See all IPOs since 2020</Link></p></div></div>;
+  if (isError || !r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
   const d = r.detail, i = d?.issue, today = new Date().toISOString().slice(0, 10);
   const docs = d ? ([["Draft red herring prospectus (DRHP)", d.documents.drhp], ["Red herring prospectus (RHP)", d.documents.rhp], ["Prospectus", d.documents.prospectus], ["Anchor investor list", d.documents.anchorList]] as const).filter(([, u]) => !!u) : [];
   const steps = d ? STEPS.filter(([k]) => d.timetable[k]).map(([k, l]) => ({ k, l, at: d.timetable[k] as string })) : [];
   const words = inWords(r);
-  const meta = [r.board === "sme" ? "SME" : "Mainboard", ...(r.exchanges.length ? [r.exchanges.join(", ")] : []), r.sector, r.symbol].filter(Boolean).join(" · ");
+  const meta = [r.board === "sme" ? "SME" : "Mainboard", ...(r.exchanges.length ? [r.exchanges.join(", ")] : []), r.sector, r.symbol].filter(Boolean).map(afterDot).join(" · ");
   return (
     <div className="wrap ir">
       <PageHeader plan="free" title={`${r.name} IPO`} back={<Link to={back.to}>← {back.label}</Link>}
@@ -99,11 +100,11 @@ export function IpoReportPage() {
       <section className="ir-tiles" aria-label="Headline figures">
         <Tile k={r.status === "listed" || r.status === "closed" ? "Issue price" : "Price band"} v={r.status === "listed" || r.status === "closed" ? rupees(r.issuePrice) : r.priceHigh != null ? `${r.priceLow != null && r.priceLow !== r.priceHigh ? rupees(r.priceLow) + "–" : ""}${rupees(r.priceHigh)}` : MINUS}
           s={i?.lotSize ? `Lot of ${nf(i.lotSize, 0)} shares` : undefined} />
-        <Tile k="Issue size" v={crore(r.issueSizeCr)} s={i && (i.freshCr || i.ofsCr) ? [i.freshCr ? `Fresh ${crore(i.freshCr)}` : "", i.ofsCr ? `Offer for sale ${crore(i.ofsCr)}` : ""].filter(Boolean).join(" · ") : undefined} />
+        <Tile k="Issue size" v={crore(r.issueSizeCr)} s={i && (i.freshCr || i.ofsCr) ? [i.freshCr ? `Fresh ${crore(i.freshCr)}` : "", i.ofsCr ? `Offer for sale ${crore(i.ofsCr)}` : ""].filter(Boolean).map(afterDot).join(" · ") : undefined} />
         <Tile k="Subscribed" v={times(r.subscription ?? r.nseBook?.total)} s={r.subscription != null || r.nseBook ? (r.status === "open" ? "Overall, so far" : "Overall") : undefined} />
-        <Tile k={r.status === "listed" ? "GMP before listing" : "Latest GMP"} v={r.gmp != null ? rupees(r.gmp) : MINUS} s={r.gmpPct != null ? `${nf(r.gmpPct, 1)}% of the ${r.status === "listed" ? "issue" : "upper"} price · unofficial` : undefined} />
-        {r.status === "listed" && <Tile k="Listed at" v={rupees(r.listingPrice)} s={<span className={tone(r.listingPct)}>{pct(r.listingPct)} vs issue · {dateIn(r.listingDate)}</span>} />}
-        {r.status === "listed" && r.listingClose != null && <Tile k="First-day close" v={rupees(r.listingClose)} s={r.listingClosePct != null ? <><span className={tone(r.listingClosePct)}>{pct(r.listingClosePct)} vs issue</span>{r.day1?.low != null && r.day1.high != null ? ` · range ${rupees(r.day1.low)}–${rupees(r.day1.high)}` : ""}</> : undefined} />}
+        <Tile k={r.status === "listed" ? "GMP before listing" : "Latest GMP"} v={r.gmp != null ? rupees(r.gmp) : MINUS} s={r.gmpPct != null ? `${nf(r.gmpPct, 1)}% of the ${r.status === "listed" ? "issue" : "upper"} price · Unofficial` : undefined} />
+        {r.status === "listed" && <Tile k="Listed at" v={rupees(r.listingPrice)} s={<span className={tone(r.listingPct)}>{pct(r.listingPct)} vs issue · {capFirst(dateIn(r.listingDate))}</span>} />}
+        {r.status === "listed" && r.listingClose != null && <Tile k="First-day close" v={rupees(r.listingClose)} s={r.listingClosePct != null ? <><span className={tone(r.listingClosePct)}>{pct(r.listingClosePct)} vs issue</span>{r.day1?.low != null && r.day1.high != null ? ` · Range ${rupees(r.day1.low)}–${rupees(r.day1.high)}` : ""}</> : undefined} />}
         {r.status === "listed" && r.sinceIpoPct != null && <Tile k="Since IPO" v={pct(r.sinceIpoPct)} c={tone(r.sinceIpoPct)} s={r.lastClose != null ? `${rupees(r.lastClose)} on ${dateIn(r.lastDay)}` : undefined} />}
         {r.status !== "listed" && <Tile k={r.status === "upcoming" ? "Bidding opens" : "Bidding window"} v={windowOf(r.openDate, r.closeDate)} s={r.listingDate ? `Listing ${dateIn(r.listingDate)}` : undefined} />}
       </section>
@@ -117,19 +118,21 @@ export function IpoReportPage() {
         <ol className="ir-steps">{steps.map((s) => <li key={s.k} className={s.at <= today ? "done" : ""}><b>{s.l}</b><span>{dateIn(s.at)}</span></li>)}</ol></section>}
 
       <section className="card ir-sec" aria-labelledby="ir-sub"><h2 id="ir-sub">Subscription</h2>
-        {r.nseBook ? <>
-          <p className="ir-lead">Subscribed <b>{times(r.subscription ?? r.nseBook.total)}</b> overall.{r.subscription != null && Math.abs(r.subscription - r.nseBook.total) >= 0.01 && <> NSE's consolidated book, which also counts {extra(r.nseBook.categories)}, gives <b>{times(r.nseBook.total)}</b>.</>} The thin mark on each bar is NSE's overall figure.</p>
-          <BookBars cats={r.nseBook.categories} total={r.nseBook.total} />
+        {r.nseBook ? (() => { const fromIg = r.nseBook.source === "InvestorGain"; return <>
+          <p className="ir-lead">Subscribed <b>{times(r.subscription ?? r.nseBook.total)}</b> overall.{!fromIg && r.subscription != null && Math.abs(r.subscription - r.nseBook.total) >= 0.01 && <> NSE's consolidated book, which also counts {extra(r.nseBook.categories)}, gives <b>{times(r.nseBook.total)}</b>.</>} The thin mark on each bar is {fromIg ? "the overall figure" : "NSE's overall figure"}.</p>
+          <BookBars cats={r.nseBook.categories} total={r.nseBook.total} source={fromIg ? "InvestorGain" : "NSE"} />
           {r.nseBook.demand.length > 1 && <><h3>Bids at each price</h3><p className="muted ir-small">Shares bid for at each price in the band (in lakh), as NSE published the book; cut-off bids take whatever price is set.</p><DemandBars demand={r.nseBook.demand} /></>}
-          <p className="muted ir-small">Source: NSE, the consolidated book (bids on NSE and BSE together).</p>
-        </> : r.subscription != null ? <p className="ir-lead">Subscribed <b>{times(r.subscription)}</b> overall. {r.board === "sme" ? "The exchange does not publish the split by investor category for SME issues in a form we read." : "The split by investor category is added once the exchange's book is read."}</p>
+          <p className="muted ir-small">{fromIg
+            ? <>Source: InvestorGain's subscription figures by investor category{r.nseBook.asOf ? ` (${r.nseBook.asOf.split("/").pop()})` : ""}. NSE's own book could not be read for this issue, so bids at each price are not shown.</>
+            : "Source: NSE, the consolidated book (bids on NSE and BSE together)."}</p>
+        </>; })() : r.subscription != null ? <p className="ir-lead">Subscribed <b>{times(r.subscription)}</b> overall. {r.board === "sme" ? "The exchange does not publish the split by investor category for SME issues in a form we read." : r.bookAskedAt ? `Neither NSE's book nor InvestorGain's subscription page gives the split by investor category for this issue (last asked ${dateIn(new Date(r.bookAskedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }))}).` : "The split by investor category is added once the exchange's book is read."}</p>
           : <p className="muted">No subscription figures yet.</p>}
       </section>
 
       {d?.reservation && <section className="card ir-sec" aria-labelledby="ir-res"><h2 id="ir-res">How the issue was reserved</h2>
         <Reservation rows={d.reservation.rows} total={d.reservation.total} />
-        {i && <Facts rows={[["Smallest bid (retail)", i.lotSize ? `${nf(i.lotSize, 0)} shares${i.minAmount ? ` · ${rupees(i.minAmount)}` : ""}` : null], ["Largest retail bid", i.retailMaxShares ? `${nf(i.retailMaxShares, 0)} shares` : null],
-          ["Smallest small-NII bid", i.sniiMinShares ? `${nf(i.sniiMinShares, 0)} shares${i.sniiMinAmount ? ` · ${rupees(i.sniiMinAmount)}` : ""}` : null], ["Smallest big-NII bid", i.bniiMinShares ? `${nf(i.bniiMinShares, 0)} shares${i.bniiMinAmount ? ` · ${rupees(i.bniiMinAmount)}` : ""}` : null]]} />}
+        {i && <Facts rows={[["Smallest bid (retail)", i.lotSize ? `${nf(i.lotSize, 0)} shares${i.minAmount ? ` · ${capFirst(rupees(i.minAmount))}` : ""}` : null], ["Largest retail bid", i.retailMaxShares ? `${nf(i.retailMaxShares, 0)} shares` : null],
+          ["Smallest small-NII bid", i.sniiMinShares ? `${nf(i.sniiMinShares, 0)} shares${i.sniiMinAmount ? ` · ${capFirst(rupees(i.sniiMinAmount))}` : ""}` : null], ["Smallest big-NII bid", i.bniiMinShares ? `${nf(i.bniiMinShares, 0)} shares${i.bniiMinAmount ? ` · ${capFirst(rupees(i.bniiMinAmount))}` : ""}` : null]]} />}
       </section>}
 
       {r.gmpHistory.length > 1 && <section className="card ir-sec" aria-labelledby="ir-gmp"><h2 id="ir-gmp">Grey market premium, day by day</h2>
@@ -138,9 +141,9 @@ export function IpoReportPage() {
 
       {d && <section className="card ir-sec" aria-labelledby="ir-det"><h2 id="ir-det">Issue details</h2>
         <Facts rows={[["Issue type", i?.kind], ["Face value", i?.faceValue != null ? rupees(i.faceValue) : null], ["Price band", i?.priceHigh != null ? `${i.priceLow != null && i.priceLow !== i.priceHigh ? rupees(i.priceLow) + " – " : ""}${rupees(i.priceHigh)}` : null],
-          ["Issue price", i?.issuePrice != null ? rupees(i.issuePrice) : null], ["Shares offered", i?.totalShares ? nf(i.totalShares, 0) : null], ["Fresh issue", i?.freshCr ? `${crore(i.freshCr)}${i.freshShares ? ` · ${nf(i.freshShares, 0)} shares` : ""}` : null],
-          ["Offer for sale", i?.ofsCr ? `${crore(i.ofsCr)}${i.ofsShares ? ` · ${nf(i.ofsShares, 0)} shares` : ""}` : null], ["Shares before the issue", i?.preIssueShares ? nf(i.preIssueShares, 0) : null], ["Shares after the issue", i?.postIssueShares ? nf(i.postIssueShares, 0) : null],
-          ["Promoter holding", i?.promoterPre != null ? `${nf(i.promoterPre, 2)}% before${i.promoterPost != null ? ` · ${nf(i.promoterPost, 2)}% after` : ""}` : null], ["Promoters", d.company.promoters.length ? d.company.promoters.join(", ") : null],
+          ["Issue price", i?.issuePrice != null ? rupees(i.issuePrice) : null], ["Shares offered", i?.totalShares ? nf(i.totalShares, 0) : null], ["Fresh issue", i?.freshCr ? `${crore(i.freshCr)}${i.freshShares ? ` · ${capFirst(nf(i.freshShares, 0))} shares` : ""}` : null],
+          ["Offer for sale", i?.ofsCr ? `${crore(i.ofsCr)}${i.ofsShares ? ` · ${capFirst(nf(i.ofsShares, 0))} shares` : ""}` : null], ["Shares before the issue", i?.preIssueShares ? nf(i.preIssueShares, 0) : null], ["Shares after the issue", i?.postIssueShares ? nf(i.postIssueShares, 0) : null],
+          ["Promoter holding", i?.promoterPre != null ? `${nf(i.promoterPre, 2)}% before${i.promoterPost != null ? ` · ${capFirst(nf(i.promoterPost, 2))}% after` : ""}` : null], ["Promoters", d.company.promoters.length ? d.company.promoters.join(", ") : null],
           ["Market value at the issue price", i?.marketCapCr ? crore(i.marketCapCr) : null], ["Listing at", i?.exchanges.length ? i.exchanges.join(", ") : null], ["ISIN", r.isin],
           ["Registrar", d.people.registrar ? (d.people.allotmentUrl ? <a href={d.people.allotmentUrl} target="_blank" rel="noopener noreferrer">{d.people.registrar}</a> : d.people.registrar) : null],
           ["Lead managers", d.people.leadManagers.length ? d.people.leadManagers.join(", ") : null], ["Incorporated", d.company.incorporated], ["Based in", d.company.city],
@@ -169,13 +172,13 @@ export function IpoReportPage() {
 
       {d?.anchors && <section className="card ir-sec" aria-labelledby="ir-anc"><h2 id="ir-anc">Anchor investors</h2>
         <p className="ir-lead"><b>{nf(d.anchors.count, 0)}</b> anchor investors took <b>{nf(d.anchors.shares, 0)}</b> shares for <b>{crore(d.anchors.amountCr)}</b>{d.timetable.anchorBid ? ` on ${dateIn(d.timetable.anchorBid)}` : ""}.</p>
-        <details className="ir-more"><summary>Every anchor investor</summary><ul className="ir-list">{d.anchors.investors.map((a) => <li key={a.name}><span>{a.name}</span><b>{nf(a.shares, 0)} shares{a.amountCr != null ? ` · ${crore(a.amountCr)}` : ""}</b></li>)}</ul></details>
+        <details className="ir-more"><summary>Every anchor investor</summary><ul className="ir-list">{d.anchors.investors.map((a) => <li key={a.name}><span>{a.name}</span><b>{nf(a.shares, 0)} shares{a.amountCr != null ? ` · ${capFirst(crore(a.amountCr))}` : ""}</b></li>)}</ul></details>
       </section>}
 
       {r.status === "listed" && r.nse && r.listingDate && <DealsSinceListing symbol={r.nse} listingDate={r.listingDate} timetable={d?.timetable} />}
 
       <p className="muted ir-foot">
-        Sources: issue details, overall subscription, GMP and offer-document figures from <a href={r.url} target="_blank" rel="noopener noreferrer">InvestorGain</a>{r.nseBook ? "; subscription by category and bids at each price from NSE" : ""}{r.day1 ? `; listing-day open, range and close from ${r.day1.source ?? "the exchange"}'s daily price file` : ""}{r.status === "listed" ? "; the latest close from the exchange's daily prices" : ""}.
+        Sources: issue details, overall subscription, GMP and offer-document figures from <a href={r.url} target="_blank" rel="noopener noreferrer">InvestorGain</a>{r.nseBook ? (r.nseBook.source === "InvestorGain" ? "; subscription by category from InvestorGain (NSE's book could not be read)" : "; subscription by category and bids at each price from NSE") : ""}{r.day1 ? `; listing-day open, range and close from ${r.day1.source ?? "the exchange"}'s daily price file` : ""}{r.status === "listed" ? "; the latest close from the exchange's daily prices" : ""}.
         {r.updatedAt ? ` Last read ${dateIn(r.updatedAt.slice(0, 10))}.` : ""} For information only; it describes the issue and is not advice.
       </p>
     </div>

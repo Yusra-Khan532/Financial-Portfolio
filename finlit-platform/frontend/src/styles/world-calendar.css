@@ -1,0 +1,179 @@
+/* The economic calendar (/world/calendar; Global Desk Part 8, docs/WORLD.md, task #582; pages/WorldCalendar.tsx). Every class starts with wdc-
+   so nothing else on the site changes. Colours, corners and sizes come from the shared tokens, so light and dark follow the site's theme. Importance
+   for India is written as three, two or one bars beside a word for screen readers, and a rise or fall carries its sign, so colour is never the only
+   signal. The list is a table per day from 760 px; below it each row becomes a card with its labels, so nothing scrolls sideways on a phone. */
+.wdc { padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
+.wdc h2 { margin: 0; }
+.wdc small { display: block; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc .up { color: var(--gain); }
+.wdc .down { color: var(--loss); }
+.wdc-admin { margin: 0; padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wdc-skel { height: 420px; }
+.wdc-closed { padding: 20px; display: grid; gap: 10px; justify-items: start; }
+.wdc-closed p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); max-width: 70ch; }
+.wdc-k { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.wdc-tile-note { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* a dash with its reason */
+.wdc-none { display: inline-grid; gap: 2px; color: var(--faint); }
+.wdc-none > span { font-weight: 600; }
+.wdc-none small { color: var(--muted); max-width: 26ch; }
+.wdc-v { font-variant-numeric: tabular-nums; }
+
+/* tiles: policy meetings and business surveys side by side from 900 px */
+.wdc-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) { .wdc-tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.wdc-tile { padding: 16px 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.wdc-tile ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wdc-tile li { display: grid; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--border); min-width: 0; }
+.wdc-tile li:last-child { border-bottom: 0; padding-bottom: 0; }
+.wdc-pol-n, .wdc-pmi-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.wdc-pol-n b, .wdc-pmi-n b { font-size: var(--fs-14); line-height: var(--lh-14); }
+.wdc-pol-n span, .wdc-pmi-n span { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-pol-r { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wdc-odds { margin: 0; display: grid; gap: 2px; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; }
+.wdc-pmi-v { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wdc-pmi-v > b { font-size: var(--fs-18); line-height: var(--lh-18); font-variant-numeric: tabular-nums; }
+.wdc-pmi-v small { flex-basis: 100%; }
+.wdc-side { padding: 0 8px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-spark { width: 96px; height: 24px; flex: none; overflow: visible; }
+.wdc-spark polyline { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+
+/* the world macro tiles: three a row on desktop, two on a tablet, one on a phone */
+.wdc-macro { display: grid; gap: 10px; }
+.wdc-macro ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 640px) { .wdc-macro ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .wdc-macro ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wdc-m { padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.wdc-m-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; align-items: baseline; }
+.wdc-m-h b { font-size: var(--fs-14); line-height: var(--lh-14); }
+.wdc-m-h a { font-size: var(--fs-12); line-height: var(--lh-12); }
+.wdc-m-v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wdc-m-v span { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wdc-m-v small { display: inline; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wdc-m .wdc-spark { width: 100%; height: 28px; }
+.wdc-m-a { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
+
+/* the calendar: tabs, the bar, the filters */
+.wdc-cal { display: grid; gap: 12px; min-width: 0; }
+.wdc-cal-head, .wdc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.wdc-seg { flex-wrap: wrap; }
+.wdc-seg button[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); }
+.wdc-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wdc-range { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; }
+.wdc-filters { display: grid; gap: 10px; }
+.wdc-f-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wdc-f-l { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.wdc-fchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill);
+  background: var(--s1); color: var(--text); font-size: var(--fs-13); line-height: var(--lh-13); cursor: pointer; }
+.wdc-fchip span { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); font-variant-numeric: tabular-nums; }
+.wdc-fchip[aria-pressed="true"] { border-color: var(--ui-on-bg); background: var(--ui-on-bg); color: var(--ui-on-fg); font-weight: 600; }
+.wdc-fchip[aria-pressed="true"] span { color: inherit; }
+.wdc-fchip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wdc-sel { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wdc-sel select { font-size: var(--fs-16); padding: 6px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); max-width: 100%; }
+.wdc-count { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wdc-tv { min-width: 0; }
+
+/* importance for India: bars and a word */
+.wdc-imp { flex: none; display: inline-flex; color: var(--faint); }
+.wdc-imp i { font-style: normal; font-size: var(--fs-12); line-height: var(--lh-12); letter-spacing: -1px; }
+.wdc-imp-3 { color: var(--gold); }
+.wdc-imp-2 { color: var(--text); }
+
+/* the list: one card per IST day */
+.wdc-list { display: grid; gap: 14px; }
+.wdc-day { padding: 0; overflow: hidden; }
+.wdc-day h3 { margin: 0; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.wdc-day-n { margin-left: auto; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 400; color: var(--muted); }
+.wdc-today { padding: 0 8px; border-radius: var(--ui-r-pill); background: var(--gold); color: var(--on-gold); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; }
+.wdc-t-wrap { min-width: 0; }
+.wdc-t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.wdc-t th { padding: 8px 10px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+.wdc-t th:nth-child(1) { width: 78px; } .wdc-t th:nth-child(2) { width: 64px; } .wdc-t th:nth-child(4), .wdc-t th:nth-child(6) { width: 108px; }
+.wdc-t th:nth-child(5) { width: 150px; } .wdc-t th:nth-child(7) { width: 130px; }
+.wdc-t td { padding: 10px; vertical-align: top; border-bottom: 1px solid var(--border); font-size: var(--fs-14); line-height: var(--lh-14); min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.wdc-t tr:last-child td { border-bottom: 0; }
+.wdc-r-3 td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+.wdc-r-off td { color: var(--muted); }
+.wdc-c-time b { font-variant-numeric: tabular-nums; }
+.wdc-allday { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-c-cty abbr { text-decoration: none; font-weight: 600; }
+.wdc-ev-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; justify-content: center; }
+.wdc-ev-t { font-weight: 600; }
+.wdc-cat, .wdc-cancel { padding: 0 8px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-cancel { border-color: var(--loss); color: var(--loss); }
+.wdc-angle { margin: 4px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
+.wdc-angle span { font-size: var(--fs-12); font-weight: 600; color: var(--muted); margin-right: 4px; }
+.wdc-angle-none { color: var(--muted); }
+.wdc-ev-meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-c-num .wdc-v { font-size: var(--fs-14); }
+.wdc-fc { display: grid; gap: 2px; }
+.wdc-sup { margin-top: 2px; }
+.wdc-c-src a { font-size: var(--fs-13); line-height: var(--lh-13); }
+
+@media (max-width: 759px) {
+  .wdc-t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wdc-t, .wdc-t tbody { display: block; }
+  .wdc-t tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .wdc-t tr:last-child { border-bottom: 0; }
+  .wdc-t td { display: block; padding: 0; border: 0; }
+  .wdc-t td::before { content: attr(data-l); display: block; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+  .wdc-t .wdc-c-time, .wdc-t .wdc-c-cty { grid-column: span 1; }
+  .wdc-t .wdc-c-ev, .wdc-t .wdc-c-src { grid-column: 1 / -1; }
+  .wdc-t .wdc-c-ev::before { display: none; }
+  .wdc-t .wdc-c-ev { order: -1; }
+  .wdc-r-3 td:first-child { box-shadow: none; }
+  .wdc-r-3 { box-shadow: inset 3px 0 0 var(--gold); }
+}
+
+/* the week: seven columns from 1100 px, otherwise one day under another */
+.wdc-week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 1100px) { .wdc-week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; } }
+.wdc-wd { --ui-fs-h3: var(--fs-14); padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.wdc-wd h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wdc-wd-today { border-color: var(--gold); }
+.wdc-wd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wdc-wd-none { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-chip { display: grid; gap: 2px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); min-width: 0; }
+.wdc-chip-3 { border-color: color-mix(in srgb, var(--gold) 60%, var(--border)); }
+.wdc-chip-h { display: flex; align-items: center; gap: 6px; font-size: var(--fs-12); line-height: var(--lh-12); }
+.wdc-chip-h abbr { text-decoration: none; color: var(--muted); }
+.wdc-chip-t { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; overflow-wrap: anywhere; }
+.wdc-chip-v, .wdc-chip-d { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* the sources and the disclaimer */
+.wdc-src { padding: 16px 18px; display: grid; gap: 10px; }
+.wdc-src ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wdc-src li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--fs-14); line-height: var(--lh-14); }
+.wdc-src li small { flex-basis: 100%; }
+.wdc-st { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+.wdc-st i { width: 8px; height: 8px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.wdc-st-ok { color: var(--gain); } .wdc-st-ok i { background: currentColor; }
+.wdc-st-failing { color: var(--loss); } .wdc-st-failing i { border-radius: 0; height: 3px; width: 9px; background: currentColor; box-shadow: none; }
+.wdc-disc { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* chart markers (components/world/EventMarkers.tsx) under a price chart */
+.wdc-mk { display: grid; gap: 6px; margin-top: 8px; }
+.wdc-mk-h { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+.wdc-mk-track { position: relative; height: 14px; border-top: 1px solid var(--border); }
+.wdc-mk-dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; padding: 0; border: 0; border-radius: 50%; background: var(--gold); cursor: help; }
+.wdc-mk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-mk li b { color: var(--text); font-weight: 600; }
+
+/* Console > World calendar (components/admin/WorldCalendarAdmin.tsx) */
+.wdc-adm { display: flex; flex-direction: column; gap: 16px; }
+.wdc-adm h3 { margin: 0 0 6px; }
+.wdc-adm p, .wdc-adm code { overflow-wrap: anywhere; }
+.wdc-adm-ed { display: grid; gap: 10px; }
+.wdc-adm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 12px; }
+.wdc-adm-f { display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); min-width: 0; }
+.wdc-adm-wide { grid-column: 1 / -1; }
+.wdc-adm-f input, .wdc-adm-f select, .wdc-adm-f textarea { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl);
+  background: var(--s1); color: var(--text); font-size: var(--fs-16); font-family: inherit; }
+.wdc-adm-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.wdc-adm-probs { margin: 0; padding-left: 18px; display: grid; gap: 2px; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wdc-adm-t td { vertical-align: top; }
+.wdc-adm-t th { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; }
+.wdc-adm-btns { white-space: nowrap; }
+.wdc-adm-btns .btn + .btn { margin-left: 6px; }

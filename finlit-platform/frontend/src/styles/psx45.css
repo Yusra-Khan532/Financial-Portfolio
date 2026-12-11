@@ -1,0 +1,177 @@
+/* Task #504 (developer file 45, 3 Dec 2026): an open ready-made screen on the Advanced stock screener.
+   S13 the rank in List + chart and on the chart cards (the Table's crown drawn light),
+   S14 the screen's header (the "List as on" line under the title, one strip for the facts and the options, 32 px tools),
+   S15 the screen's table (one width per frozen column so they never move, the box fits the screen, depth only when something
+       is under it, group names that ride along, a gold rule after the top 10, centred columns, headings never cut, Sideways neutral).
+   Selectors start with table.psx3-t / .psx-screen so they win over presets.css, frozen.css and screens243.css whatever order they load in. */
+
+/* ---------- S13. Rank in List + chart and on the chart cards ---------- */
+.psx-lc-list li:has(> .psx-lc-r) { grid-template-columns: 26px 22px minmax(0, 1fr) auto auto; column-gap: 9px; }
+.psx-lc-list:has(.psx-gold) li:has(> .psx-lc-r) { grid-template-columns: 40px 22px minmax(0, 1fr) auto auto; }
+.psx-lc-list li:has(> .psx-lc-r) .psx-lc-mk { grid-column: 3 / -1; }
+.psx-lc-r { justify-self: center; font: 600 var(--fs-12)/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
+.psx-lc-list:has(.psx-gold) .psx-lc-r { justify-self: stretch; text-align: center; }
+/* one width for 1-10, so the badges line up */
+.psx-lc-r .psx-gold { display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-width: 0; padding: 3px 4px; font: 700 12px/1 var(--sans); }
+
+/* the line after the top 10: drawn in the 30 px gap above the 11th row; its text is for the eye only (alt text "") */
+.psx-lc-list li.psx-lc-rest { position: relative; margin-top: 30px; border-top: 1px solid var(--border); }
+.psx-lc-list li.psx-lc-rest::before {
+  content: attr(data-sep); content: attr(data-sep) / "";
+  position: absolute; left: 0; right: 0; bottom: 100%; height: 30px; margin-bottom: 1px;
+  display: flex; align-items: center; padding: 0 12px; background: var(--s2); color: var(--muted);
+  font: 600 12px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}
+/* chart wall: the same rank before the logo in each card's top line */
+.cc-card .cc-h > .psx-lc-r { flex: 0 0 auto; min-width: 22px; text-align: center; }
+.cc-card .cc-h > .psx-lc-r .psx-gold { min-width: 34px; }
+
+
+/* ---------- S14. The screen's header ---------- */
+.psx-screen.card { padding: 16px 20px 18px; }
+.psx-screen > .psx-top { align-items: center; gap: 10px 16px; margin-bottom: 10px; }
+.psx-screen > .psx-top .psx-tt { display: grid; gap: 5px; }
+.psx-screen > .psx-top .psx-tt h2 { display: flex; flex-wrap: nowrap; align-items: center; margin: 0; font-size: var(--ui-fs-h2); line-height: 30px; gap: 10px; }
+.psx-screen > .psx-top .psx-tt h2 .psx-ib { margin-left: 0; }
+
+/* "List as on" under the title: one line, no box, the eyebrow at its start */
+.psx-tt .psx3-date.psx3-meta { margin: 0; padding: 0; border: 0; background: none; gap: 4px 10px; min-height: 28px; }
+.psx3-meta .psx-eyebrow, .psx3-meta .psx3-dk { font: 500 13px/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.psx3-meta .psx-eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.psx3-meta .psx-eyebrow::after { content: ""; width: 1px; height: 14px; background: var(--border-strong); }
+.psx3-meta .psx3-db { min-height: 28px; padding: 0 10px; font-size: var(--fs-13); }
+.psx3-meta .psx3-figs { font: 400 13px/1.3 var(--sans); }
+/* the latest list: a green dot in the date button says it, and the "Latest list" pill (which repeats the button) is hidden;
+   an older list keeps its gold "Past list · as it stood after …" pill */
+.psx3-meta:not(.is-past) .psx3-pill:not(.is-past) { display: none; }
+.psx3-meta:not(.is-past) .psx3-db::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gain); flex: 0 0 auto; }
+.psx3-meta .psx3-pill { padding: 2px 8px; font-size: var(--fs-12); }
+
+/* the facts and the options: one strip under the header (screens with and without a dated list) */
+.psx3-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0 0 10px; padding: 5px 6px 5px 14px; min-height: 40px; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--s2) 55%, var(--s1)); }
+.psx3-strip > .psx3-sum { flex: 1 1 auto; margin: 0; padding: 0; border: 0; font: 400 13px/1.4 var(--sans); }
+.psx3-strip > .psx3-sum span:first-child { padding-left: 0; }
+.psx3-strip > .psx-opts { margin: 0 0 0 auto; gap: 6px; }
+.psx3-strip > .psx-opts:only-child { margin-left: 0; }
+.psx3-strip .psx-optk { flex: 0 0 auto; margin-right: 2px; }
+.psx3-strip .psx-chip { min-height: 28px; padding: 0 12px; }
+/* screens without a dated list (Top gainers, Sector themes in play): the count line sits close under the title */
+.psx-screen > .psx-top:has(+ .psx-meta) { margin-bottom: 2px; }
+.psx-screen > .psx-meta + .psx3-strip { margin-top: 4px; }
+
+/* tools and actions: 32 px controls, the sans font everywhere */
+.psx-screen > .psx3-tools { gap: 6px; margin-bottom: 10px; }
+.psx-screen > .psx3-tools :is(.psx3-q, .psx3-ddb) { min-height: 32px; }
+.psx-screen > .psx3-tools .psx3-q { max-width: 280px; }
+.psx-screen > .psx-top > .psx-act { align-items: center; gap: 8px; }
+.psx-screen > .psx-top > .psx-act .psx3-seg2 button { min-height: 28px; }
+.psx-screen > .psx-top > .psx-act > .btn { height: 34px; min-height: 34px; padding: 0 12px; font: 600 13px var(--sans); }
+.psx-screen > :is(.psx3-dates, .psx-notes), .psx-screen > .psx-notes p { max-width: none; }
+.psx-screen > .psx3-dates { margin: 0 0 4px; }
+.psx-screen > .psx-notes { margin: 0 0 10px; }
+
+@media (max-width: 760px) {
+  .psx-screen.card { padding: 14px 14px 16px; }
+  .psx-screen > .psx-top { --ui-fs-h2: var(--fs-20); }   /* a phone: 20 px title (the scale has no 21) */
+  .psx-screen > .psx-top .psx-tt h2 { line-height: 26px; }
+  .psx-screen > .psx-top > .psx-act { width: 100%; flex-wrap: nowrap; }
+  .psx-screen > .psx-top > .psx-act .psx3-seg2 { flex: 1 1 auto; display: flex; }
+  .psx-screen > .psx-top > .psx-act .psx3-seg2 button { flex: 1 1 auto; padding: 0 8px; }
+  /* a round ✕, still named "Clear screen" (its text stays for screen readers) */
+  .psx-screen > .psx-top > .psx-act > .btn { position: relative; width: 34px; min-width: 34px; padding: 0; flex: 0 0 auto; border-radius: 50%; overflow: hidden; white-space: nowrap; color: transparent; }
+  .psx-screen > .psx-top > .psx-act > .btn::before { content: "\2715"; content: "\2715" / ""; position: absolute; inset: 0; display: grid; place-items: center; color: var(--text); font-size: var(--fs-14); }
+  .psx3-strip { padding: 8px 8px 8px 12px; }
+  .psx3-strip > .psx3-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: var(--fs-12); }
+  .psx3-strip > .psx3-sum span { border: 0; padding: 0; }
+  .psx3-strip > .psx-opts { margin: 0; }
+  .psx-screen > .psx3-tools .psx3-q { flex: 1 1 100%; max-width: none; }
+  .psx-screen > .psx3-tools :is(.psx3-q, .psx3-ddb) { min-height: 30px; }
+  .psx-screen > .psx3-tools .psx3-ddb { padding: 0 10px; }
+  .psx-screen > .psx3-tools .psx3-tr { margin-left: 0; }
+  .psx3-meta .psx-eyebrow { display: none; }   /* the category is the selected tab just above */
+}
+
+
+/* ---------- S15. The screen's table ---------- */
+.psx45-tw { display: contents; }
+/* (b) the box fits the screen, so both scroll bars stay in reach (1366 x 768 included); a sideways swipe scrolls the table, not the page history */
+.tw.psx3-tw.tw-tall { max-height: min(812px, calc(100dvh - var(--bar-h, 64px) - 24px)); overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 26%, transparent) transparent; }
+/* (b2) one width per frozen column, and the pins add up from the same variables, so nothing moves when the table scrolls sideways */
+table.psx3-t { --psx-w-sel: 40px; --psx-w-n: 54px; }
+table.psx3-t :is(td, th).psx-sel { box-sizing: border-box; width: var(--psx-w-sel); min-width: var(--psx-w-sel); max-width: var(--psx-w-sel); padding-inline: 0; text-align: center; left: 0; }
+table.psx3-t :is(td, th).psx-n { box-sizing: border-box; width: var(--psx-w-n); min-width: var(--psx-w-n); max-width: var(--psx-w-n); padding-inline: 4px; left: var(--psx-w-sel); text-align: center; }
+table.psx3-t :is(td, th).psx3-co { left: calc(var(--psx-w-sel) + var(--psx-w-n)); }
+table.psx3-t :is(td, th).psx-sel input { margin: 0; vertical-align: middle; }
+table.psx3-t td.psx-n .psx-gold { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 40px; box-sizing: border-box; padding: 2px 4px; }
+/* (c) depth only when something is under it (is-x, is-y, is-more-r from screenTable.ts, on the box's wrapper .psx45-tw or on .psx3-xbody) */
+table.psx3-t :is(td, th).psx3-co { box-shadow: none; transition: box-shadow 0.18s; }
+table.psx3-t tbody tr.is-top td.psx3-co { box-shadow: inset 3px 0 0 var(--gold); }
+:is(.psx45-tw, .psx3-xbody).is-x table.psx3-t :is(td, th).psx3-co, :is(.psx45-tw, .psx3-xbody).is-x table.psx3-t thead tr:not(.psx3-c) th.psx3-stk { box-shadow: var(--ui-p45-edge-shadow); }
+:is(.psx45-tw, .psx3-xbody).is-x table.psx3-t tbody tr.is-top td.psx3-co { box-shadow: inset 3px 0 0 var(--gold), var(--ui-p45-edge-shadow); }
+:is(.psx45-tw, .psx3-xbody).is-y table.psx3-t thead tr.psx3-c th { box-shadow: 0 1px 0 var(--col-line, var(--border)), var(--ui-p45-head-shadow); }
+:is(.psx45-tw, .psx3-xbody).is-x.is-y table.psx3-t thead tr.psx3-c th.psx3-co { box-shadow: 0 1px 0 var(--col-line, var(--border)), var(--ui-p45-edge-shadow); }
+/* (d) more columns to the right: a soft right edge until the last column is in view */
+.cz-tbl:has(> .psx3-tw) { position: relative; }
+.cz-tbl:has(> .psx3-tw)::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px; pointer-events: none; z-index: 7;
+  background: linear-gradient(to left, color-mix(in srgb, var(--text) 10%, transparent), transparent); opacity: 0; transition: opacity 0.2s; }
+.psx45-tw.is-more-r .cz-tbl:has(> .psx3-tw)::after { opacity: 1; }
+/* (e) a group's name rides along while the group is partly under the frozen columns (--psx-fz from screenTable.ts) */
+table.psx3-t thead .psx3-gl { position: sticky; left: calc(var(--psx-fz, 292px) + 10px); display: inline-flex; align-items: center; gap: 6px; }
+/* (f) a gold rule after the top 10, as in the list */
+table.psx3-t tbody tr.is-top + tr:not(.is-top) > td { border-top: 2px solid color-mix(in srgb, var(--gold) 75%, transparent); }
+/* (g) quieter sort arrows: faint until the heading is pointed at or sorted */
+table.psx3-t th .psx3-ar { opacity: 0.4; transition: opacity 0.15s; }
+table.psx3-t th:is(:hover, :focus-within, [aria-sort="ascending"], [aria-sort="descending"]) .psx3-ar { opacity: 1; }
+/* (h) every column but Company is centred, heading and cells; Company is left-aligned throughout */
+table.psx3-t thead tr.psx3-c th:not(.psx3-co), table.psx3-t tbody td:not(.psx3-co) { text-align: center; }
+table.psx3-t thead tr.psx3-c th:not(.psx3-co) button { justify-content: safe center; }
+table.psx3-t tbody td:not(.psx3-co) .psx3-spkb { margin-inline: auto; }
+table.psx3-t :is(td, th).psx3-co { text-align: left; }
+/* (i) Sideways reads neutral, as in the main table (S2) */
+table.psx3-t .psx3-tp.flat .psx3-tpn, :root[data-theme="dark"] table.psx3-t .psx3-tp.flat .psx3-tpn, .sc.flat { background: var(--s2); color: var(--muted); }
+/* (j) headings are never cut: the whole label on one line; one longer than 176 px wraps to two balanced lines */
+table.psx3-t thead tr.psx3-c th button { max-width: none; overflow: visible; justify-content: safe center; }
+table.psx3-t thead tr.psx3-c th button.psx3-hw { width: 176px; white-space: normal; text-wrap: balance; line-height: 1.25; text-align: center; }
+table.psx3-t.psx3-one thead tr.psx3-c th button.psx3-hw { width: 112px; }   /* S19: in a screen's slim table a long heading wraps at 112 px */
+@media (prefers-reduced-motion: reduce) { table.psx3-t :is(td, th).psx3-co, .cz-tbl::after, table.psx3-t .psx3-ar { transition: none; } }
+
+/* phones: 32 / 44 / 138 px frozen (214 px), the # column shown, company names cut with "…" */
+@media (max-width: 760px) {
+  table.psx3-t { --psx-w-sel: 32px; --psx-w-n: 44px; }
+  table.psx3-t :is(td, th).psx-n { display: table-cell; }
+  table.psx3-t :is(td, th).psx3-co { width: 138px; min-width: 138px; max-width: 138px; overflow: hidden; }
+  table.psx3-t td.psx3-co .psx3-cl { display: flex; min-width: 0; }
+  table.psx3-t td.psx3-co .psx3-cl b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  table.psx3-t td.psx-n .psx-gold { min-width: 36px; padding: 2px 3px; }
+}
+
+/* ---------- S19 (4 Dec). A screen's table: the columns that matter, fitting a 1440 px screen ---------- */
+/* rank and tick box share the first column (.psx3-one), as in the main table (S7): the rank shows; the box shows on row hover, keyboard focus, a ticked
+   row, and on every row once any is ticked. It stays in the tab order (opacity, not display: none). 48 px (44 on phones); Company 200 px (138 on phones). */
+table.psx3-t.psx3-one { --psx-w-sel: 0px; --psx-w-n: 48px; }
+table.psx3-t.psx3-one :is(td, th).psx-n { position: sticky; }
+table.psx3-t.psx3-one .psx-pick { position: absolute; top: 50%; left: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; opacity: 0; accent-color: var(--gold); cursor: pointer; }
+table.psx3-t.psx3-one :is(tbody tr:hover, tbody tr:focus-within, thead tr.psx3-c:hover, thead tr.psx3-c:focus-within) .psx-pick,
+table.psx3-t.psx3-one .psx-pick:checked, table.psx3-t.psx3-one:has(tbody .psx-pick:checked) .psx-pick { opacity: 1; }
+table.psx3-t.psx3-one :is(tbody tr:hover, tbody tr:focus-within) td.psx-n > :not(.psx-pick),
+table.psx3-t.psx3-one thead tr.psx3-c:is(:hover, :focus-within) th.psx-n > :not(.psx-pick),
+table.psx3-t.psx3-one td.psx-n:has(.psx-pick:checked) > :not(.psx-pick),
+table.psx3-t.psx3-one:has(tbody .psx-pick:checked) :is(td, th).psx-n > :not(.psx-pick) { visibility: hidden; }
+@media (min-width: 761px) { table.psx3-t.psx3-one :is(td, th).psx3-co { box-sizing: border-box; width: 200px; min-width: 200px; max-width: 200px; } }
+table.psx3-t.psx3-one td.psx3-co .psx-co { min-width: 0; }
+table.psx3-t.psx3-one td.psx3-co :is(.psx-cn, small) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.psx3-t.psx3-one td.psx3-co .psx3-cl { display: flex; min-width: 0; }
+table.psx3-t.psx3-one td.psx3-co .psx3-cl b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the Prism score's word under it (the Prism rating column repeated it) */
+table.psx3-t td .psx3-w { display: block; margin-top: 1px; font: 500 var(--fs-12)/1.1 var(--sans); color: var(--muted); }
+/* the two trend views: the reading, its word under it (175 px a column before) */
+table.psx3-t.psx3-one td .psx3-tp { flex-direction: column; align-items: center; gap: 3px; }
+table.psx3-t.psx3-one td .psx3-tp small { font-size: var(--fs-12); line-height: 1.2; }
+/* "Since added" holds what "Added" held: the return, then "since 11 Nov", then the NIFTY 500 for the same days */
+table.psx3-t td .psx3-since { display: inline-block; margin-left: 6px; font: 500 var(--fs-12)/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+table.psx3-t.psx3-one td .psx-bench { display: block; margin-top: 1px; }
+/* 8 px a side in the scrolling columns and the group names (was 10) */
+table.psx3-t.psx3-one tbody td:not(.psx3-stk), table.psx3-t.psx3-one thead tr:is(.psx3-c, .psx3-g, .psx3-k) th:not(.psx3-stk) { padding-inline: 8px; }
+@media (max-width: 760px) { table.psx3-t.psx3-one { --psx-w-sel: 0px; --psx-w-n: 44px; } }

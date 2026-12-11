@@ -4,11 +4,13 @@ export type Written = { text: string; link?: { to: string; label: string } };
 
 const FUNDS = { to: "/funds", label: "Open the mutual funds list" };
 const ETFS = { to: "/etfs", label: "Open the ETF list" };
-const COMPARE = { to: "/funds/compare", label: "Open Compare funds" };
+const COMPARE = { to: "/funds/compare", label: "Open Compare mutual funds" };
 const INSIGHTS = { to: "/funds/insights", label: "Open Mutual Fund Insights" };
 const SIPCALC = { to: "/sip-calculator", label: "Open the SIP calculator" };
 const GLOSSARY = { to: "/glossary", label: "Open the glossary" };
 const SCREENER = { to: "/funds/screener", label: "Open the fund screener" };
+/** Task #530 (team, 6 Dec 2026: XIRR "shall only be visibile in mf portfolio"): the one place FinLit shows an XIRR for mutual funds. */
+const MFPORT = { to: "/mf-portfolio", label: "Open my MF portfolio" };
 
 /** The fund houses left out of FinLit's lists (the same reply for each). */
 const excluded = (name: string): Written => ({
@@ -30,7 +32,7 @@ const sectorQ = (sector: string): Written => ({
 
 /** Advice-style "which fund for ..." questions. */
 const pickQ = (what: string, extra: string): Written => ({
-  text: `• FinLit describes funds from their data and does not give recommendations or predict returns, so it does not name ${what}.\n• ${extra}\n• Each fund page shows its returns, SIP return, risk card and **5-check checklist** against its category peers.`,
+  text: `• FinLit describes funds from their data and does not give recommendations or predict returns, so it does not name ${what}.\n• ${extra}\n• Each fund page shows its returns, risk card and **5-check checklist** against its category peers.`,
   link: FUNDS,
 });
 
@@ -52,12 +54,12 @@ export const FUND_TEXT: Record<string, Written> = {
   Q0517: { text: "• A fund with less than **1 year** of NAV history has no 1-year return, so FinLit leaves it blank.\n• In the same way, 3- and 5-year returns need **3** and **5** years of history.\n• You can still see its NAV and the NAV chart since launch on its fund page.", link: FUNDS },
 
   // ---------------------------------------------------------------- SIP
-  Q0578: { text: "• **XIRR** is a yearly return for money that goes in at different dates, such as monthly SIP instalments.\n• It finds the one yearly rate at which all the instalments would grow to today's value.\n• FinLit's **SIP return** is the XIRR of monthly instalments over **3** or **5** years.", link: GLOSSARY },
-  Q0579: { text: "• Yes. The **5-year return** follows one lump sum from the NAV 5 years ago (a **CAGR**).\n• The **5-year SIP return** follows monthly instalments over 5 years (an **XIRR**).\n• Later instalments spend less time invested, so the two numbers usually differ.", link: FUNDS },
-  Q0580: { text: "• FinLit does not project a fund's future value: there is no projection engine, and future returns are unknown.\n• The **SIP calculator** shows what a monthly amount becomes at a yearly rate you choose.\n• {fund}'s past **5-year SIP return** on its fund page shows what monthly instalments earned in the past.", link: SIPCALC },
-  Q0581: { text: "• Find the fund in the funds list and note its past **3-year** or **5-year SIP return**.\n• Open the **SIP calculator** and enter that figure as the yearly rate.\n• The result shows what the same rate would give; past returns are not a forecast.", link: SIPCALC },
-  Q0582: { text: "• FinLit describes funds from their data and does not say which way of investing is better.\n• On {fund}'s page you can see both the **5-year return** (one lump sum, CAGR) and the **5-year SIP return** (monthly instalments, XIRR) for the same period.\n• Which one came out higher depends on how the market moved during that period.", link: FUNDS },
-  Q0583: { text: "• No. FinLit works out the SIP return from **NAVs only**.\n• **Exit load**, stamp duty and tax are not taken out. The **expense ratio** is already inside the NAV.", link: FUNDS },
+  Q0578: { text: "• **XIRR** is a yearly return for money that goes in at different dates, such as monthly SIP instalments.\n• It finds the one yearly rate at which all the instalments would grow to today's value.\n• FinLit shows XIRR in your **MF portfolio**: the yearly rate of your own instalments, from their dates and amounts.", link: MFPORT },
+  Q0579: { text: "• Yes. The **5-year return** follows one lump sum from the NAV 5 years ago (a **CAGR**).\n• A **SIP return** follows monthly instalments (an **XIRR**); later instalments spend less time invested, so the two numbers usually differ.\n• FinLit shows SIP returns (XIRR) only in your **MF portfolio**, for your own instalments.", link: MFPORT },
+  Q0580: { text: "• FinLit does not project a fund's future value: there is no projection engine, and future returns are unknown.\n• The **SIP calculator** shows what a monthly amount becomes at a yearly rate you choose.\n• What your own SIP in {fund} has earned so far (its XIRR) is in your **MF portfolio**.", link: SIPCALC },
+  Q0581: { text: "• Find the fund in the funds list and note its past **3-year** or **5-year return** (a yearly rate).\n• Open the **SIP calculator** and enter that figure as the yearly rate.\n• The result shows what the same rate would give; past returns are not a forecast.", link: SIPCALC },
+  Q0582: { text: "• FinLit describes funds from their data and does not say which way of investing is better.\n• On {fund}'s page you can see its **5-year return** (one lump sum, CAGR); the return of your own SIP instalments (XIRR) is in your **MF portfolio**.\n• Which way came out higher depends on how the market moved during the period.", link: FUNDS },
+  Q0583: { text: "• No. FinLit works out returns, and the XIRR in your MF portfolio, from **NAVs only**.\n• **Exit load**, stamp duty and tax are not taken out. The **expense ratio** is already inside the NAV.", link: MFPORT },
 
   // ---------------------------------------------------------------- fund facts (disclosures)
   Q0662: { text: "• FinLit does not show the **minimum SIP amount** of {fund}: it is kept on file but deliberately not shown, as fund houses change it.\n• The scheme's **Key Information Memorandum** or the fund house's website lists the current minimum.", link: FUNDS },
@@ -108,8 +110,8 @@ export const FUND_TEXT: Record<string, Written> = {
 
   // ---------------------------------------------------------------- advice-style rankings (guardrail)
   Q0991: pickQ("one fund", "You can sort the funds list by **5-year return**, **expense ratio** or **checklist** within a category and plan."),
-  Q0992: pickQ("one SIP fund", "You can sort the funds list by **5-year SIP return** within a category and plan."),
-  Q0993: pickQ("one ELSS fund", "You can filter the funds list to the **ELSS** category and sort by **5-year return** or **5-year SIP return**."),
+  Q0992: pickQ("one SIP fund", "You can sort the funds list by **5-year return** within a category and plan."),
+  Q0993: pickQ("one ELSS fund", "You can filter the funds list to the **ELSS** category and sort by **5-year return**."),
   Q0994: pickQ("a fund for a 10-year period", "You can sort a category by **5-year return** and read each fund's NAV chart since launch."),
   Q0995: pickQ("a fund for beginners", "The **glossary** explains each term, and the funds list shows every category with its returns and risk figures."),
   Q0996: pickQ("a fund for monthly income", "Funds with an **IDCW** option pay out from time to time, but payouts are not fixed or guaranteed; the funds list can be filtered by option."),
@@ -196,7 +198,7 @@ export const FUND_TEXT: Record<string, Written> = {
   Q1297: { text: "• An **NFO (New Fund Offer)** is the first period when a new scheme takes money, before it starts.\n• Units are usually issued at **₹10** in the NFO; this price does not make them cheaper or dearer than other funds.", link: GLOSSARY },
   Q1298: { text: "• A **folio** is your account number with a fund house.\n• All your investments in that fund house's schemes can sit under one folio." },
   Q1299: { text: "• A **fund manager** is the professional who decides what a fund owns and when to change it, within the scheme's rules.\n• Index funds and ETFs have managers too, but they only follow the index." },
-  Q1300: { text: "• **Top**: the fund's name, plan, option, category and latest NAV.\n• **Returns**: 1-year (absolute) and 3- and 5-year (per year), each with a **since** date, plus SIP returns.\n• **Checklist** and **risk card**: 5 checks against peers, volatility and largest fall.\n• Then the NAV chart, holdings (where published), other plans of the same fund and **About the data**.", link: FUNDS },
+  Q1300: { text: "• **Top**: the fund's name, plan, option, category and latest NAV.\n• **Returns**: 1-year (absolute) and 3- and 5-year (per year), each with a **since** date.\n• **Checklist** and **risk card**: 5 checks against peers, volatility and largest fall.\n• Then the NAV chart, holdings (where published), other plans of the same fund and **About the data**.", link: FUNDS },
   Q1301: { text: "• FinLit describes funds and does not set a number of funds for anyone.\n• What matters is how much the funds overlap: two funds in the same category often own many of the same stocks.\n• You can read each fund's holdings and compare funds side by side.", link: COMPARE },
   Q1302: { text: "• FinLit describes both plans and does not choose between them.\n• The **Direct plan** has a lower expense ratio; the **Regular plan** includes the distributor's commission, which pays for their service.\n• You can see both plans' returns and expense ratios on a fund page, under other plans of the same fund.", link: FUNDS },
   Q1303: { text: "• A **SIP** in a mutual fund puts a fixed amount in each month at that day's **NAV**, through the fund house.\n• An **ETF** purchase is a trade on the exchange at the **market price**, through a broker and a demat account, for whole units.\n• ETF trades may carry brokerage and a bid-ask spread.", link: ETFS },
@@ -207,7 +209,7 @@ export const FUND_TEXT: Record<string, Written> = {
   Q1307: { text: "• Fund houses publish NAVs after the market closes, and **AMFI** collects them in the evening.\n• FinLit loads them every evening after AMFI publishes, so today's NAV appears only after that.\n• Some funds, such as international funds, publish their NAV a day later.", link: FUNDS },
   Q1308: { text: "• Yes. NAVs, AUM, expense ratios and industry flows come from **AMFI**'s official files.\n• Where AMFI's own NAV history for a scheme is not loaded yet, the page says it uses a **third-party mirror** of AMFI data.\n• Holdings come from the fund houses' monthly portfolio files.", link: FUNDS },
   Q1309: { text: "• FinLit works out the returns itself from **AMFI**'s NAV history.\n• They are not copied from fund houses or other websites." },
-  Q1310: { text: "• FinLit calculates them. AMFI publishes **NAVs**; FinLit works out 1-, 3- and 5-year returns, SIP returns, volatility and falls from that NAV history.\n• Each return shows its **since** date so you can check it." },
+  Q1310: { text: "• FinLit calculates them. AMFI publishes **NAVs**; FinLit works out 1-, 3- and 5-year returns, volatility and falls from that NAV history.\n• Each return shows its **since** date so you can check it." },
   Q1311: { text: "• AMFI publishes every scheme's daily NAV on its website, **amfiindia.com**.\n• The fund house's website and the scheme's factsheet show it too.\n• FinLit's fund page shows the NAV date, so you can match the same day." },
   Q1312: { text: "• Take the NAV on the **since** date and the latest NAV, both from AMFI.\n• **1 year**: (latest ÷ start) − 1. **3 or 5 years**: (latest ÷ start)^(1 ÷ years) − 1.\n• Small differences from other websites can come from a different start date." },
   Q1313: { text: "• AMFI publishes **average AUM** scheme-wise each quarter on **amfiindia.com**.\n• FinLit shows the period the AUM figure belongs to next to it.\n• Fund house factsheets give month-end AUM, which can differ from the quarterly average." },
@@ -246,7 +248,7 @@ export const FUND_TEXT: Record<string, Written> = {
   // ---------------------------------------------------------------- predictions and actions (guardrail)
   Q1344: { text: "• FinLit does not predict returns; no one can know what {fund} will return next year.\n• You can see its past **1-, 3- and 5-year returns** and how much it has swung on its risk card.", link: FUNDS },
   Q1345: { text: "• FinLit does not predict NAVs; a fund's NAV depends on how its holdings move.\n• You can see {fund}'s NAV history on its chart, back to launch where AMFI has it.", link: FUNDS },
-  Q1346: { text: "• FinLit describes funds from their data and does not give recommendations or tell anyone to act on a fund.\n• On {fund}'s page you can see its returns, SIP return, risk card, expense ratio and **5-check checklist** against its peers.", link: FUNDS },
+  Q1346: { text: "• FinLit describes funds from their data and does not give recommendations or tell anyone to act on a fund.\n• On {fund}'s page you can see its returns, risk card, expense ratio and **5-check checklist** against its peers.", link: FUNDS },
   Q1347: { text: "• FinLit describes funds from their data and does not give recommendations or tell anyone to exit a fund.\n• On {fund}'s page you can see how it has done against its category peers in the **5-check checklist**, plus its returns and risk card.", link: FUNDS },
   Q1348: { text: "• FinLit does not judge whether a fund is a good choice now, and does not predict prices.\n• You can see {fund}'s past returns, risk figures and how it compares with its category on its fund page.", link: FUNDS },
   Q1349: { text: "• FinLit does not predict markets.\n• A fund's risk card shows its **largest fall** in the past, which shows how much it has dropped before.", link: FUNDS },
@@ -277,10 +279,10 @@ export const FUND_TEXT: Record<string, Written> = {
   Q1373: { text: "• FinLit does not compare a fund with its benchmark yet: the index data it holds is **price-only**, so the comparison would not be fair.\n• **Compare** lets you put {fund} next to other funds, such as an index fund on the same index.", link: COMPARE },
 
   // ---------------------------------------------------------------- navigation
-  Q1374: { text: "• Open **Funds** in the top menu, then **Mutual funds**.\n• The list has filters for category, plan and fund house, a search box, and sorting by clicking a column.", link: FUNDS },
+  Q1374: { text: "• Open **Mutual funds** in the top menu, then **Mutual funds**.\n• The list has filters for category, plan and fund house, a search box, and sorting by clicking a column.", link: FUNDS },
   Q1375: { text: "• Use the link below to open **Mutual Fund Insights**.\n• It shows industry net inflows and AUM by category from AMFI, from April 2019.", link: INSIGHTS },
-  Q1376: { text: "• Use the link below, or **Compare funds** in the site footer under **Funds and Workspace**.\n• It takes **2 to 4** funds side by side.", link: COMPARE },
-  Q1377: { text: "• Open **Funds** in the top menu, then **ETFs**.\n• The ETF list can be searched and sorted by clicking a column.", link: ETFS },
+  Q1376: { text: "• Use the link below, or **Compare mutual funds** in the site footer under **Mutual funds and Workspace**.\n• It takes **2 to 4** funds side by side.", link: COMPARE },
+  Q1377: { text: "• Open **Mutual funds** in the top menu, then **ETFs**.\n• The ETF list can be searched and sorted by clicking a column.", link: ETFS },
   Q1378: { text: "• Open **Research** in the top menu, then **SIP calculator** under **Investment calculators**.\n• Enter a monthly amount, a period and a yearly rate to see how the amount grows.", link: SIPCALC },
   Q1379: { text: "• Open the **Compare** page and search for each fund to add it.\n• It takes **2 to 4** funds and shows their returns and risk side by side.", link: COMPARE },
   Q1380: { text: "• In the funds list, use the **category** filter above the table.\n• The list then shows only funds in that category.", link: FUNDS },
@@ -292,7 +294,7 @@ export const FUND_TEXT: Record<string, Written> = {
   Q1386: { text: "• **About the data** on a fund page shows how much NAV history is on file and its date range.\n• It also shows where the history came from (AMFI or a third-party mirror) and that the latest NAV is from AMFI's NAV file.", link: FUNDS },
   Q1387: { text: "• Open a fund from the funds list; the **risk card** is on its page below the returns.\n• The section links near the top of the fund page jump straight to it.", link: FUNDS },
   Q1388: { text: "• Open a fund from the funds list and go to **What it invests in** on its page.\n• Holdings appear where the fund house publishes a monthly portfolio file; FinLit reads **39** fund houses.", link: FUNDS },
-  Q1389: { text: "• Open a fund's page and go to **Other plans and options of this fund**.\n• It lists the Direct, Regular, Growth and IDCW versions with their own figures.", link: FUNDS },
+  Q1389: { text: "• Open a fund's page and go to **Other plans and similar funds**.\n• It lists the Direct, Regular, Growth and IDCW versions (Same AMC) and comparable funds of other fund houses (Different AMC), with NAVs; **View all plans and similar funds** opens the full list with filters.", link: FUNDS },
   Q1390: { text: "• Open the **Compare** page and add the three funds one by one with its search box.\n• It takes up to **4** funds at once.", link: COMPARE },
   Q1391: { text: "• Copy the fund page's address from your browser's address bar and share it.\n• The link opens the same fund page for anyone.", link: FUNDS },
 };
@@ -316,8 +318,8 @@ Object.assign(FUND_TEXT, {
   Q0696: { text: "• The **6** risk-o-meter levels, from lowest to highest: **Low**, **Low to Moderate**, **Moderate**, **Moderately High**, **High** and **Very High**.\n• SEBI requires every fund to carry one; fund houses review it every month.", link: GLOSSARY },
   ...Object.fromEntries(["Q0699", "Q0700", "Q0701", "Q0702", "Q0703", "Q0704", "Q0705", "Q0706"].map((id) => [id, riskList("this fund house's funds")])),
   Q0750: { text: "• On a fund's page, under **What it invests in**, each listed company in the holdings opens its FinLit company report.\n• Holdings show where the fund house's monthly portfolio file is read by FinLit.", link: FUNDS },
-  Q0805: { text: "• Open **Compare funds** and add up to **4** funds: their returns, risk and costs sit side by side.\n• On the mutual funds list, tick the funds you want and open the compare bar.", link: COMPARE },
+  Q0805: { text: "• Open **Compare mutual funds** and add up to **4** funds: their returns, risk and costs sit side by side.\n• On the mutual funds list, tick the funds you want and open the compare bar.", link: COMPARE },
 } satisfies Record<string, Written>);
 
 /** Pages a written answer may point to (kept here so a test can check links stay inside the app). */
-export const FUND_TEXT_PAGES = [FUNDS, ETFS, COMPARE, INSIGHTS, SIPCALC, GLOSSARY, SCREENER].map((l) => l.to);
+export const FUND_TEXT_PAGES = [FUNDS, ETFS, COMPARE, INSIGHTS, SIPCALC, GLOSSARY, SCREENER, MFPORT].map((l) => l.to);

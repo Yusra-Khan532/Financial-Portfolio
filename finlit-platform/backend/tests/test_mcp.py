@@ -35,6 +35,10 @@ async def markets(app, monkeypatch):  # noqa: F811
     await indices.warm(app)
     assert (await macro.refresh(store, transport=macro_sites(), today=D(2026, 10, 23), full=True))["status"] in ("ok", "partial")
     assert (await flows.refresh(store, transport=flows_sites()[0], today=D(2026, 10, 23), nifty=flows_nifty))["status"] == "ok"
+    # As test_mf's own fixture does: start from empty fund tables. Funds another test file stored earlier would make the recorded AMFI file look
+    # far smaller than what is stored, and the refresh would (rightly) refuse it, so the result depended on which files ran before this one.
+    async with store.pool.acquire() as conn:
+        await conn.execute("TRUNCATE mf_history, mf_backfill, mf_meta, mf_schemes CASCADE")
     async with amfi_client() as c:
         assert (await mf.refresh(store, None, client=c))["status"] == "ok"
     s = Settings(upstox_access_token="placeholder", database_url=make_settings().database_url, redis_url=make_settings().redis_url)
@@ -475,6 +479,11 @@ async def test_markets_flows_ipos_equal_their_routes(app, markets):  # noqa: F81
             fl = await site(c, "/api/flows")
             f = await ok(c, "get_fii_dii_flows", {"days": 5})
             assert f["data"]["days"] == fl["days"][-5:] and f["data"]["latest"] == fl["latest"] and f["data"]["last30"] == fl["last30"]
+            # task #564: month and period totals come with their source and basis, so an answer quotes a labelled total and never sums the days itself
+            keep = ("m", "fii", "dii", "days", "from", "to", "basis")
+            assert f["data"]["monthly"] == [{k: m.get(k) for k in keep} for m in fl["monthly"][-13:]] and all(isinstance(m["basis"], str) for m in f["data"]["monthly"])
+            assert [p["basis"] for p in f["data"]["periods"]] == [p.get("basis") for p in fl["periods"]] and f["data"]["reconcile"] is not None
+            assert any("Never add up the daily figures yourself" in n for n in f["notes"]) and any("IPO and QIP allotments are not in these figures" in n for n in f["notes"])
             ix = await site(c, "/api/indices")
             m = await ok(c, "get_market_overview")
             by = {i["code"]: i for i in ix["items"]}

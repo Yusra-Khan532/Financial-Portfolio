@@ -2,6 +2,7 @@
 import { Icon } from "../../../lib/icons";
 import { orderGroups, usePresetList } from "../../../lib/presets";
 import { useUI } from "../../../lib/ui";
+import { LockTier } from "../../Gate";
 import "../../../styles/presets.css";
 
 export function LockedPresets() {
@@ -10,7 +11,8 @@ export function LockedPresets() {
   if (!groups.length) return null;
   return (
     <section className="card psx-locked" aria-label="Prebuilt screens in Gold">
-      <h2>Prebuilt screens <span className="muted">Gold</span></h2>
+      {/* task #542 follow-up (9): the same plan tag with a lock as the page header, not plain grey text */}
+      <h2>Prebuilt screens <LockTier tier="gold" /></h2>
       <p className="muted">Ready-made screens for the questions investors ask most, each with its rules in plain words. A screen narrows a list. It is not a recommendation.</p>
       <div className="psx-lg">{groups.map((g) => (
         <div key={g.id} className="psx-lgi"><h3>{g.name}</h3>

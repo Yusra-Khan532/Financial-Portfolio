@@ -21,7 +21,10 @@ import { AlertsPage } from "./Alerts";
 import { describe as say, kindsText } from "../lib/alertCatalog";
 import { noticeLabels } from "../lib/alerts";
 
-beforeEach(() => { st.mutate.mockClear(); st.alerts = []; });
+// task #542 item 17: New shows for 14 days from the day added (20 Nov), so these tests read the page on 25 Nov
+const ON = (d: string) => vi.spyOn(Date, "now").mockReturnValue(Date.parse(d + "T12:00:00+05:30"));
+beforeEach(() => { st.mutate.mockClear(); st.alerts = []; ON("2026-11-25"); });
+afterEach(() => vi.restoreAllMocks());
 afterEach(cleanup);
 const open = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><AlertsPage /></MemoryRouter></QueryClientProvider>);
 
@@ -37,6 +40,14 @@ describe("Alerts: the 20 Nov pack's additions (task #272)", () => {
     expect(within(q).getByText("View all (13): the 11 of today plus these two.")).toBeTruthy();
     expect(within(q).getByRole("button", { name: /View all \(13\)/ })).toBeTruthy();
     expect(q.textContent).not.toMatch(/\bIQ\b/);
+  });
+  it("drops New from the Quick alerts and Applies to after 14 days from the day added (task #542 item 17)", () => {
+    ON("2026-12-05");
+    open();
+    const q = screen.getByRole("region", { name: "Quick alerts" });
+    expect(q.querySelector(".alx-qn")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Create alert/ }));
+    expect(within(screen.getByRole("dialog", { name: "Create alert" })).queryByText("New")).toBeNull();
   });
   it("Order win at my companies opens Create alert on A list with the one kind, and saves one list alert", () => {
     open();

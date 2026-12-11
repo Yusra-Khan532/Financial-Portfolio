@@ -6,6 +6,7 @@ import { MINUS, dateIN, nf } from "../lib/format";
 import { bandMonths, calBands, calendar, diiGap, grp, inr, level, type Cal, type Pt, type SideKey } from "../lib/flowsMath";
 import type { FlowDay } from "../lib/flows";
 import { ChartZoom, useZoomHeight } from "./ChartZoom";
+import { capFirst } from "../lib/dots";
 
 export function useWidth(min = 300): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = useRef<HTMLDivElement>(null), [w, setW] = useState(900);
@@ -76,7 +77,7 @@ export function LineChart({ series, height = 320, label, zero = true }: { series
       {anchor && (
         <div className="fl-tip" style={{ left: `${Math.min(86, Math.max(14, (X(anchor) / W) * 100))}%` }} role="status">
           <b>{dlabel(anchor)}</b>
-          {live.map((s, i) => { const v = m.maps[i].get(anchor); return <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{v == null ? (s.none ?? "—") : s.fmt ? s.fmt(v) : inr(v)}</em></span>; })}
+          {live.map((s, i) => { const v = m.maps[i].get(anchor); return <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{v == null ? (s.none ?? "—") : s.fmt ? s.fmt(v) : inr(v, { sign: true })}</em></span>; })}
         </div>
       )}
     </div>
@@ -116,8 +117,8 @@ export function BarChart({ rows, ma, maLabel, name, height = 300, none }: { rows
       {r && hover != null && (
         <div className="fl-tip" style={{ left: `${Math.min(86, Math.max(14, (X(hover) / W) * 100))}%` }} role="status">
           <b>{dlabel(r.d)}</b>
-          <span><i className={r.v != null && r.v >= 0 ? "up" : "dn"} />{name} net<em>{r.v == null ? (none ?? "—") : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v)}</em></span>
-          {ma && <span><i style={{ background: "var(--gold)" }} />{maLabel}<em>{ma[hover] == null ? "—" : inr(ma[hover])}</em></span>}
+          <span><i className={r.v != null && r.v >= 0 ? "up" : "dn"} />{name} net<em>{r.v == null ? (none ?? "—") : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v, { sign: true })}</em></span>
+          {ma && <span><i style={{ background: "var(--gold)" }} />{maLabel}<em>{ma[hover] == null ? "—" : inr(ma[hover], { sign: true })}</em></span>}
         </div>
       )}
     </div>
@@ -139,21 +140,24 @@ export function MiniBars({ rows, name }: { rows: { d: string; v: number | null }
         <line x1="0" x2={W} y1={mid} y2={mid} className="fl-zero" />
         {rows.map((q, i) => { if (q.v == null) return null; const h = Math.max(1, (Math.abs(q.v) / mx) * (mid - 2)); return <rect key={q.d} x={i * step + step * 0.15} width={step * 0.7} y={q.v >= 0 ? mid - h : mid} height={h} className={q.v >= 0 ? "fl-up" : "fl-dn"} opacity={hover == null || hover === i ? 1 : 0.5} />; })}
       </svg>
-      <span className="fl-mini-t" aria-live="polite">{r ? `${name} · ${dlabel(r.d)}: ${r.v == null ? "no figure" : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v)}` : `${name} · last ${n} sessions`}</span>
+      <span className="fl-mini-t" aria-live="polite">{r ? `${name} · ${capFirst(dlabel(r.d))}: ${r.v == null ? "no figure" : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v, { sign: true })}` : `${name} · Last ${n} sessions`}</span>
     </div>
   );
 }
 
 // ------------------------------------------------------------------------------------------------------------- calendar
 const WD = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+/** task #631 FD1: in the page a day square is at most 24px and at least 14px; under that the row scrolls (weekday column 28px + 6px gap, 3px between days). */
+export const CAL_MAX = 24, CAL_MIN = 14;
+export const calMinWidth = (weeks: number) => 34 + weeks * CAL_MIN + Math.max(0, weeks - 1) * 3;
 const fitFirst = (cal: Cal) => (cal.cells.length ? Math.min(...cal.cells.map((c) => c.col)) : 0);
 export function CalendarHeat({ days, side, selected, onSelect, name, publishedFrom }: { days: FlowDay[]; side: SideKey; selected: string | null; onSelect: (d: string) => void; name: string; publishedFrom?: string | null }) {
   const cal: Cal = useMemo(() => calendar(days, side), [days, side]);
   const labels = useMemo(() => new Map(cal.cells.map((c) => {
     const un = c.v == null && side === "dii" && diiGap(c.d, publishedFrom) === "unpublished";
     if (un) return [c.d, { title: `${dlabel(c.d)}: No DII figure for this day: our daily DII feed starts on ${dlabel(publishedFrom!)}`, aria: `${dlabel(c.d)}: No ${name} figure for this day, our daily DII feed starts on ${dlabel(publishedFrom!)}` }] as const;
-    const w = `${dlabel(c.d)}: ${c.v == null ? "no figure" : (c.v > 0 ? "▲ " : c.v < 0 ? "▼ " : "") + inr(c.v)}`;
-    return [c.d, { title: w, aria: `${dlabel(c.d)}: ${name} ${c.v == null ? "no figure published" : (c.v > 0 ? "net buying " : c.v < 0 ? "net selling " : "flat ") + inr(c.v)}` }] as const;
+    const w = `${dlabel(c.d)}: ${c.v == null ? "no figure" : (c.v > 0 ? "▲ " : c.v < 0 ? "▼ " : "") + inr(c.v, { sign: true })}`;
+    return [c.d, { title: w, aria: `${dlabel(c.d)}: ${name} ${c.v == null ? "no figure published" : (c.v > 0 ? "net buying " : c.v < 0 ? "net selling " : "flat ") + inr(c.v, { sign: true })}` }] as const;
   })), [cal, name, side, publishedFrom]);
   const scroller = useRef<HTMLDivElement>(null), byDate = useMemo(() => new Map(cal.cells.map((c) => [c.d, c])), [cal]);
   useEffect(() => { const el = scroller.current; if (el) el.scrollLeft = el.scrollWidth; }, [cal]);
@@ -177,8 +181,11 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
   }, [zref]);
   // the bands cover only the weeks that have days (the data can start inside the year), so no band is drawn empty
   const first = fitFirst(cal), fit = zh > 0 && zw > 0 ? calBands(cal.cols - first, zw, zh) : null;
-  const k = fit ? fit.k : cal.cols, bands = fit ? Array.from({ length: fit.n }, (_, b) => [first + b * k, Math.min(cal.cols, first + (b + 1) * k)] as const).filter(([a, z]) => z > a) : [[0, cal.cols] as const];
-  const cols = `repeat(${k}, minmax(0, 1fr))`;
+  // task #631 FD1: the page drew all 53 weeks even when the data starts inside the year (29 May 2026), so half the row was blank and each day was 11.9px
+  // at 1,023px. It now draws only the weeks that have days, as the dialog does; a day is 14 to 24px, and the row scrolls sideways (latest week in view)
+  // when the room is less than 14px a day.
+  const k = fit ? fit.k : cal.cols - first, bands = fit ? Array.from({ length: fit.n }, (_, b) => [first + b * k, Math.min(cal.cols, first + (b + 1) * k)] as const).filter(([a, z]) => z > a) : [[first, cal.cols] as const];
+  const cols = fit ? `repeat(${k}, minmax(0, 1fr))` : `repeat(${k}, minmax(0, ${CAL_MAX}px))`;
   const cell = (c: Cal["cells"][number], start: number) => {
     const l = level(c.v, cal.scale);
     return <button key={c.d} type="button" data-d={c.d} data-l={l} data-n={c.v == null ? (side === "dii" && diiGap(c.d, publishedFrom) === "unpublished" ? 2 : 1) : undefined} className={"fl-cell" + (selected === c.d ? " sel" : "")} style={{ gridColumn: c.col - start + 1, gridRow: c.row + 1 }} tabIndex={c.d === tabbable ? 0 : -1}
@@ -188,10 +195,10 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
   return (
     <ChartZoom label={`${name} flow calendar`} className="cz-top"><div className={"fl-cal" + (fit ? " fit" : "")} data-chart ref={zref} style={fit ? { ["--fl-rh" as string]: `${Math.floor(fit.rh)}px` } : undefined}>
       <div className="fl-cal-sc" ref={scroller}>
-        <div className="fl-cal-in" role="group" aria-label={`${name} flow by day for the last year. Press a day to read its figures. Arrow keys move between days.`}>
+        <div className="fl-cal-in" style={fit ? undefined : { minWidth: calMinWidth(k) }} role="group" aria-label={`${name} flow by day for the last year. Press a day to read its figures. Arrow keys move between days.`}>
           {bands.map(([start, end]) => (
             <div className="fl-cal-band" key={start}>
-              <div className="fl-cal-m" style={{ gridTemplateColumns: cols }}>{(fit ? bandMonths(cal, start, end) : cal.months).map((m) => <span key={m.col} style={{ gridColumn: `${m.col + 1} / span ${Math.max(1, Math.min(4, (fit ? end - start : cal.cols) - m.col))}` }}>{m.label}</span>)}</div>
+              <div className="fl-cal-m" style={{ gridTemplateColumns: cols }}>{bandMonths(cal, start, end).map((m) => <span key={m.col} style={{ gridColumn: `${m.col + 1} / span ${Math.max(1, Math.min(4, end - start - m.col))}` }}>{m.label}</span>)}</div>
               <div className="fl-cal-body">
                 <div className="fl-cal-wd">{WD.map((w, i) => <span key={w} style={{ visibility: i % 2 === 0 ? "visible" : "hidden" }}>{w}</span>)}</div>
                 <div className="fl-cal-g" style={{ gridTemplateColumns: cols }}>

@@ -1,0 +1,289 @@
+/* Sharpe and Sortino ratio calculators (task #474; redesigned in task #487). Scoped to .rrc-*; colours, corners, sizes and weights come only from the
+   theme tokens (ui-tokens.css, typescale.css, calm.css), so light, dark and the palettes all work. The disclaimer drop-down is the SIP calculator's
+   (.sip-dsc in sip.css); the section bar is the shared one (section-nav.css); the (i) popover is the site's (.pop).
+   Task #487 spacing scale: 4 / 8 / 12 / 16 / 24 / 32px; section gap 24px; card padding 16-20px; grid gap 12px; label to input 6px. Transitions 160ms ease. */
+.rrc-page { padding-bottom: 32px; -webkit-font-smoothing: antialiased; }
+.rrc-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.rrc-wrap > nav { margin: 0; }   /* the shared section bar (SectionNav): the grid gap spaces it */
+.rrc-page .rrc-wrap .card { margin: 0; }
+.rrc-h2 { margin: 0; font: var(--ui-fw-semibold) var(--fs-20)/var(--lh-20) var(--font-serif); color: var(--text); }
+.rrc-sec { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 140px; }
+.rrc-sec-h { display: grid; gap: 6px; }
+.rrc-sec-h p { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); max-width: 100ch; }
+.rrc-page :is(.rrc-val, .rrc-sum dd, .rrc-t, .rrc-band-s b, .rrc-box input) { font-variant-numeric: tabular-nums; }
+
+/* the header: the four related pages as navigation buttons, the page you are on marked */
+.rrc-rel { display: flex; flex-wrap: wrap; gap: 8px; }
+.rrc-page .rrc-rel-b { gap: 6px; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+.rrc-page .rrc-rel-b svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
+.rrc-page .rrc-rel-b:hover { border-color: var(--ui-field-line); }
+.rrc-page a.rrc-rel-b.here { background: var(--ui-on-bg); color: var(--ui-on-fg); border-color: var(--ui-on-bg); cursor: default; }
+
+/* the guide: what it is | how to use it */
+.rrc-page .rrc-guide { display: grid; gap: 12px; padding: 16px 20px; }
+.rrc-guide-h { display: flex; align-items: center; gap: 12px; }
+.rrc-guide-ic { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-ctl); background: var(--gain-soft); color: var(--gain); }
+.rrc-guide-ic svg, .rrc-what-ic svg, .rrc-guide-h3 svg, .rrc-learn svg, .rrc-ok svg, .rrc-acts svg, .rrc-caution svg, .rrc-mc-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
+.rrc-guide-tt { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.rrc-guide-title { margin: 0; font: var(--ui-fw-semibold) var(--fs-18)/var(--lh-18) var(--font-serif); color: var(--text); }
+.rrc-page .rrc-guide-tt p { margin: 0; font-size: var(--fs-13); color: var(--muted); }
+.rrc-page .rrc-guide-tg { flex: none; gap: 8px; border: 1px solid var(--border-strong); }
+.rrc-guide-b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; padding-top: 12px; border-top: 1px solid var(--border); animation: rrc-in 160ms ease; }
+.rrc-guide-c { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.rrc-guide-c + .rrc-guide-c { padding-left: 32px; border-left: 1px solid var(--border); margin-left: -16px; }
+.rrc-guide-h3 { display: flex; align-items: center; gap: 8px; margin: 0; font: var(--ui-fw-semibold) var(--fs-14)/var(--lh-14) var(--font-sans); color: var(--gain); }
+.rrc-what, .rrc-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.rrc-what li, .rrc-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+.rrc-what-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); }
+.rrc-step-n { display: grid; place-items: center; width: 24px; height: 24px; margin: 2px 0 0 2px; border-radius: 50%; border: 1px solid var(--gain); color: var(--gain); font: var(--ui-fw-semibold) var(--fs-12)/1 var(--font-sans); }
+.rrc-page .rrc-what p, .rrc-page .rrc-steps p { margin: 0; max-width: none; padding-top: 3px; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.rrc-what b, .rrc-steps b { color: var(--text); font-weight: var(--ui-fw-semibold); }
+.rrc-guide-f { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: var(--fs-12); color: var(--faint); }
+.rrc-learn { display: inline-flex; align-items: center; gap: 6px; font: var(--ui-fw-semibold) var(--fs-13)/1.2 var(--font-sans); color: var(--gain); text-underline-offset: 3px; }
+.rrc-learn:hover { text-decoration: underline; }
+.rrc-term { display: inline-flex; align-items: center; gap: 4px; }
+.rrc-what .rrc-term, .rrc-sec-h .rrc-term { display: inline; }
+.rrc-page .info { transition: border-color 160ms ease, color 160ms ease; }
+.rrc-page .info:hover, .rrc-page .info:focus-visible { border-color: var(--text); color: var(--text); }
+
+/* a chevron for every drop-down on the page */
+.rrc-chev { display: inline-block; width: 7px; height: 7px; margin: -3px 2px 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 160ms ease; }
+.rrc-chev.up, .rrc-mc[open] > summary .rrc-chev { transform: rotate(-135deg); margin-top: 3px; }
+
+/* the calculator: inputs (56%) | results (44%) */
+.rrc-main { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 16px; align-items: start; }
+/* on a wide, tall screen the input card stays in view beside the longer results panel while it is read (the two start level; the inputs never leave the results) */
+@media (min-width: 1101px) and (min-height: 700px) { .rrc-page .rrc-main > .rrc-in { position: sticky; top: 126px;   /* the site header (64px), the section bar (50px) and a 12px gap */ } }
+.rrc-page .rrc-in { display: flex; flex-direction: column; gap: 16px; padding: 20px; min-width: 0; }   /* a column: the actions row sits at the foot when the results panel is taller */
+.rrc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; align-items: start; }
+.rrc-f { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.rrc-f > label, .rrc-lbl { display: flex; align-items: center; gap: 6px; font: var(--ui-fw-medium) var(--fs-13)/var(--lh-13) var(--font-sans); color: var(--muted); }
+.rrc-lbl label { font: inherit; color: inherit; }
+.rrc-page .rrc-text { width: 100%; box-sizing: border-box; min-height: 108px; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text);
+  font: var(--ui-fw-regular) var(--fs-16)/1.5 var(--mono); resize: vertical; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.rrc-page .rrc-text:hover { border-color: var(--text); }
+.rrc-page .rrc-text:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rrc-page .rrc-text.bad { border-color: var(--loss); }
+.rrc-box { display: flex; align-items: center; gap: 6px; padding: 0 12px; min-height: var(--ui-ctl-h); border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.rrc-box:hover { border-color: var(--text); }
+.rrc-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.rrc-box.bad { border-color: var(--loss); }
+.rrc-box i { font: var(--ui-fw-medium) var(--fs-13) var(--font-sans); font-style: normal; color: var(--faint); white-space: nowrap; }
+.rrc-page .rrc-box input { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0; min-height: 0; height: auto; text-align: right; color: var(--text); font: var(--ui-fw-semibold) var(--fs-16) var(--mono); outline: none; }
+/* the input sits inside its own bordered box: no second box or focus ring from the site-wide input rules (as calm.css does for the other boxed inputs) */
+.rrc-page .rrc-box input, .rrc-page .rrc-box input:focus, .rrc-page .rrc-box input:focus-visible { border: 0 !important; background: none !important; box-shadow: none !important; outline: 0 !important; }
+
+.rrc-quick, .rrc-optrow { flex-wrap: wrap; }
+.rrc-opt { display: inline-flex; align-items: center; gap: 4px; }
+.rrc-err { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--loss); animation: rrc-in 160ms ease; }
+.rrc-hint { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+.rrc-hint b { color: var(--muted); font-weight: var(--ui-fw-semibold); }
+.rrc-f-msg { display: grid; gap: 4px; align-self: start; min-width: 0; }
+.rrc-ok { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--gain); }
+.rrc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* the results panel: the focal point */
+.rrc-res { display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: var(--r-card); background: var(--s1); border: 1px solid var(--border-strong); min-width: 0; }
+.rrc-kv.main { display: grid; gap: 2px; }
+.rrc-res-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rrc-res-n { font: var(--ui-fw-semibold) var(--fs-16)/var(--lh-16) var(--font-sans); color: var(--text); }
+
+
+
+
+.rrc-val { font: var(--ui-fw-semibold) var(--fs-40)/var(--lh-40) var(--mono); letter-spacing: -.01em; color: var(--text); overflow-wrap: anywhere; animation: rrc-in 160ms ease; }
+.rrc-val.pos { color: var(--gain); }
+.rrc-val.neg { color: var(--loss); }
+.rrc-val.none { color: var(--faint); }
+.rrc-kv.main small { font-size: var(--fs-13); color: var(--muted); }
+.rrc-why { margin: 0; padding: 12px 14px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); font-size: var(--fs-13); line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+/* Task #515 (the team: "give this a drop box and make heading bolder in colour"): the box is a drop-down. The whole heading row opens and closes it,
+   with Show / Hide and a chevron at its end; the heading is bold and in the accent colour (the guide's "A. What is it?" green). Tokens only. */
+.rrc-means { border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); animation: rrc-in 160ms ease; }
+.rrc-means > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; cursor: pointer; list-style: none; border-radius: var(--r-ctl); }
+.rrc-means > summary::-webkit-details-marker { display: none; }
+.rrc-means > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rrc-means-ic { display: inline-flex; color: var(--gain); }
+.rrc-means-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
+.rrc-means h3 { flex: 1 1 auto; min-width: 0; margin: 0; font: var(--ui-fw-bold) var(--fs-label)/var(--lh-12) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gain); }
+.rrc-means-tg { display: inline-flex; align-items: center; gap: 6px; flex: none; font: var(--ui-fw-semibold) var(--fs-12) var(--font-sans); color: var(--muted); transition: color 160ms ease; }
+.rrc-means > summary:hover .rrc-means-tg { color: var(--text); }
+.rrc-means-b { display: grid; gap: 6px; padding: 0 14px 12px; animation: rrc-in 160ms ease; }
+.rrc-means-b p { margin: 0; font-size: var(--fs-13); line-height: 1.55; color: var(--text); max-width: none; }
+@media (pointer: coarse), (max-width: 860px) { .rrc-means > summary { min-height: 44px; } }   /* a phone or a touch screen: the heading row is a 44px target */
+.rrc-means-b p.rrc-note { color: var(--muted); font-size: var(--fs-12); }
+.rrc-caution { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--warn-soft); color: var(--text); font-size: var(--fs-12); line-height: 1.5; }
+.rrc-caution svg { color: var(--warn); margin-top: 1px; }
+.rrc-conv { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--muted); }
+.rrc-conv b { color: var(--text); font-weight: var(--ui-fw-semibold); }
+.rrc-sum { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.rrc-m-card { display: grid; gap: 2px; align-content: start; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); min-width: 0; }
+.rrc-m-card.key { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; background: var(--bg); border-color: var(--border-strong); }
+.rrc-m-card.key dt { grid-column: 1; } .rrc-m-card.key dd:not(.rrc-m-sub) { grid-column: 2; grid-row: 1 / span 2; font-size: var(--fs-24); } .rrc-m-card.key .rrc-m-sub { grid-column: 1; grid-row: 2; }
+.rrc-sum dt { font-size: var(--fs-12); line-height: 1.35; letter-spacing: normal; text-transform: none; color: var(--muted); }
+.rrc-sum dd { margin: 0; font: var(--ui-fw-semibold) var(--fs-20)/1.25 var(--mono); color: var(--text); overflow-wrap: anywhere; animation: rrc-in 160ms ease; }
+.rrc-sum dd.pos { color: var(--gain); } .rrc-sum dd.neg { color: var(--loss); } .rrc-sum dd.warn { color: var(--warn); }
+.rrc-sum dd.rrc-m-sub { font: var(--ui-fw-regular) var(--fs-12)/1.35 var(--font-sans); color: var(--faint); animation: none; }
+.rrc-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--r-ctl); border: 1px solid var(--border); overflow: hidden; }
+.rrc-band-s { display: grid; gap: 1px; padding: 6px 8px; background: var(--s2); text-align: center; }
+.rrc-band-s + .rrc-band-s { border-left: 1px solid var(--border); }
+.rrc-band-s b { font: var(--ui-fw-semibold) var(--fs-13) var(--mono); color: var(--muted); }
+.rrc-band-s small { font-size: var(--fs-12); color: var(--faint); }
+.rrc-band-s.on { background: var(--ui-on-bg); }
+.rrc-band-s.on b, .rrc-band-s.on small { color: var(--ui-on-fg); }
+.rrc-note { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); max-width: 100ch; }
+.rrc-other { margin: 0; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); font-size: var(--fs-13); line-height: 1.55; color: var(--muted); }
+.rrc-other b { font-family: var(--mono); color: var(--text); }
+.rrc-other a { color: var(--text); font-weight: var(--ui-fw-semibold); text-underline-offset: 3px; white-space: nowrap; }
+.rrc-foot { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+
+/* the period-wise breakdown */
+.rrc-page .rrc-tpane { display: grid; gap: 12px; min-width: 0; padding: 16px 20px; }
+.rrc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-12); color: var(--muted); }
+.rrc-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.rrc-sw { width: 10px; height: 10px; border-radius: var(--ui-r-mark); border: 1px solid var(--border-strong); }
+.rrc-sw.below { background: var(--loss-soft); border-color: var(--loss); }
+.rrc-sw.pos { background: var(--gain); border-color: var(--gain); }
+.rrc-sw.neg { background: var(--loss); border-color: var(--loss); }
+.rrc-tw { overflow: auto; max-height: 380px; border-radius: var(--r-ctl); border: 1px solid var(--border); scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.rrc-tw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rrc-tw::-webkit-scrollbar { width: 8px; height: 8px; }
+.rrc-tw::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: var(--ui-r-pill); }
+.rrc-tw::-webkit-scrollbar-track { background: transparent; }
+.rrc-t { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: var(--fs-13); }
+.rrc-t th { position: sticky; top: 0; z-index: 1; background: var(--s2); text-align: right; padding: 8px 14px; font: var(--ui-fw-medium) var(--fs-12) var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; border-bottom: 1px solid var(--border-strong); }
+.rrc-t td { padding: 6px 14px; text-align: right; border-top: 1px solid var(--border); font-family: var(--mono); white-space: nowrap; color: var(--text); }
+.rrc-t tbody tr:first-child td { border-top: 0; }
+.rrc-t tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--s2) 55%, transparent); }
+.rrc-t tbody tr:hover td { background: var(--s2); }
+.rrc-t tbody tr.below td { background: var(--loss-soft); }
+.rrc-t tbody tr.below td:first-child { box-shadow: inset 3px 0 0 var(--loss); }
+.rrc-t th:first-child, .rrc-t td:first-child { text-align: left; }
+.rrc-t td.pos { color: var(--gain); }
+.rrc-t td.neg { color: var(--loss); }
+.rrc-mark { color: var(--loss); font-size: var(--fs-12); }
+.rrc-t tfoot th, .rrc-t tfoot td { position: sticky; bottom: 0; z-index: 1; border-top: 1px solid var(--border-strong); border-bottom: 0; background: var(--s2); font-weight: var(--ui-fw-semibold); padding: 8px 14px; }
+.rrc-t tfoot th { text-align: left; font-size: var(--fs-13); letter-spacing: 0; text-transform: none; color: var(--text); }
+.rrc-empty { padding: 4px 0; }
+/* the header and the sum row are one band each, whatever the site's first-column table rules say */
+.rrc-page .rrc-t thead th, .rrc-page .rrc-t tfoot th, .rrc-page .rrc-t tfoot td { background: var(--s2); }
+
+/* methodology: cards that open. Task #516 (the team: "whitespace takes over when we click on any box ... see how can everything can be aligned
+   properly"): one full-width list at every width, as on a phone and as the questions below, so a card that opens pushes the cards under it down and
+   leaves no empty block beside it. The open card's text starts under its title and keeps a readable line length; Open all / Close all sits in the head. */
+.rrc-method { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.rrc-mhead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; }
+.rrc-mhead > :not(.rrc-mall) { grid-column: 1; }
+.rrc-page .rrc-mall { grid-column: 2; grid-row: 1 / span 2; align-self: end; gap: 8px; white-space: nowrap; }
+.rrc-mc { border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s1); min-width: 0; transition: border-color 160ms ease; }
+.rrc-mc:hover { border-color: var(--border-strong); }
+.rrc-mc > summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none; color: var(--text); border-radius: var(--r-ctl); }
+.rrc-mc > summary::-webkit-details-marker { display: none; }
+.rrc-mc > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rrc-mc-ic { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); }
+.rrc-mc-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.rrc-mc-t b { font: var(--ui-fw-semibold) var(--fs-14)/var(--lh-14) var(--font-sans); }
+.rrc-mc-t small { font-size: var(--fs-12); line-height: 1.4; color: var(--muted); }
+.rrc-mc-b { display: grid; gap: 10px; padding: 0 16px 16px 56px; animation: rrc-in 160ms ease; }   /* 56px: the text lines up with the title (16 + 28 + 12) */
+.rrc-mc-b > * { max-width: 900px; }   /* one right edge for the text, the formulas and the lists: a readable line, not 1,150px */
+.rrc-mc-b p, .rrc-mc-b li { margin: 0; font-size: var(--fs-13); line-height: 1.6; color: var(--muted); }
+.rrc-mc-b ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.rrc-mc-b b { color: var(--text); }
+.rrc-ex { justify-self: start; }
+.rrc-page .rrc-mc-b p.rrc-formula { padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); font: var(--ui-fw-medium) var(--fs-14)/1.6 var(--mono); color: var(--text); overflow-x: auto; }
+.rrc-more { margin: 0; font-size: var(--fs-13); line-height: 1.6; color: var(--muted); }
+
+/* the disclaimer and the questions sit right under the methodology: no extra gap */
+.rrc-page .sip-dsc { margin: 0; }
+.rrc-faq { min-width: 0; }
+.rrc-page .rrc-faq .pfq { margin: 0; max-width: none; }
+.rrc-page .rrc-faq .pfq-q { font-size: var(--fs-14); padding: 12px 4px; }
+.rrc-page .rrc-faq .pfq-a { font-size: var(--fs-13); line-height: 1.65; }
+
+/* the (i) popover on these pages: 240px wide at most, the brief's tooltip size, fading in */
+:root:has(.rrc-page) .pop { width: min(240px, calc(100vw - 32px)); padding: 10px 12px; font-size: var(--fs-12); line-height: 1.5; }
+:root:has(.rrc-page) .pop:not([hidden]) { animation: rrc-fade 160ms ease; }
+
+@keyframes rrc-in { from { opacity: .35; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@keyframes rrc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* breakpoints 1280 / 1100 / 720 */
+@media (max-width: 1280px) {
+  .rrc-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 1100px) {
+  .rrc-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  /* the section bar sticks under the phone header (56px), and under the hub chips (51px) when the page has them, so it is never hidden behind them */
+  .rrc-wrap > nav { top: calc(56px + env(safe-area-inset-top, 0px) + 4px); }
+  :root:has(.ma-hub) .rrc-wrap > nav { top: calc(107px + env(safe-area-inset-top, 0px) + 4px); }
+}
+@media (max-width: 720px) {
+  .rrc-wrap { gap: 16px; }
+  .rrc-rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }   /* all four in view, full-width buttons, none cut off */
+  .rrc-page .rrc-rel-b { justify-content: flex-start; padding: 6px 10px; white-space: normal; text-align: left; line-height: 1.25; }
+  .rrc-grid, .rrc-guide-b { grid-template-columns: minmax(0, 1fr); }
+  .rrc-guide-c + .rrc-guide-c { padding: 12px 0 0; margin: 0; border-left: 0; border-top: 1px solid var(--border); }
+  .rrc-page .rrc-guide, .rrc-page .rrc-in, .rrc-res, .rrc-page .rrc-tpane { padding: 16px; }
+  .rrc-guide-tt p { display: none; }
+  .rrc-val { font-size: var(--fs-28); line-height: var(--lh-28); }
+  .rrc-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rrc-t th, .rrc-t td { padding: 6px 10px; }
+  .rrc-mc-b { padding-left: 16px; }   /* a phone: the full width of the card for the text */
+  .rrc-mhead { grid-template-columns: minmax(0, 1fr); }
+  .rrc-page .rrc-mall { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rrc-page *, :root:has(.rrc-page) .pop { animation: none !important; transition: none !important; }
+}
+.rrc-nw { white-space: nowrap; }
+.rrc-conv-line sup { line-height: 0; }
+
+/* Task #486 (the team's picture: "make the calculator input like this"): the inputs as a titled card, the two ways in as one wide switch with icons,
+   compact fields with an icon and an (i) on their label, Frequency (a select then; buttons since 3 Dec 2026, below), Advanced options folded, then a wide Calculate and a Clear. Tokens only. */
+.rrc-page .rrc-in { gap: 18px; padding: 22px; border-radius: var(--r-card); background: var(--s2); border: 1px solid var(--border); }
+.rrc-page .rrc-h { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h2)/1.25 var(--font-serif); }
+.rrc-page .rrc-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
+.rrc-page .rrc-modes .rrc-mode { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: var(--r-ctl); font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
+.rrc-page .rrc-modes .rrc-mode svg { width: 20px; height: 20px; --flic-w: 1.6px; flex: none; }
+/* the chosen way of entering is in the Calculate button's colour (mint on the dark site), as in the team's picture */
+.rrc-page .rrc-modes .rrc-mode[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+/* Frequency and the rate share one row for the labels, one for the boxes and one for a message, so the boxes line up even when the
+   Sortino label ("Minimum acceptable return (MAR) (annual)") takes two lines */
+.rrc-page .rrc-in .rrc-grid { row-gap: 8px; }
+.rrc-page .rrc-in .rrc-grid > .rrc-f { grid-row: span 3; grid-template-rows: subgrid; align-items: end; }
+.rrc-page .rrc-in .rrc-grid > .rrc-f > .rrc-err { align-self: start; }
+.rrc-lh { display: flex; align-items: center; gap: 8px; min-width: 0; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); color: var(--text); }
+.rrc-lh > svg { width: 20px; height: 20px; --flic-w: 1.6px; flex: none; color: var(--muted); }
+.rrc-lh label { color: var(--text); }
+.rrc-tbox { position: relative; display: block; }
+.rrc-page .rrc-tbox .rrc-text { min-height: 52px; padding: 13px 52px 13px 14px; resize: vertical; field-sizing: content; max-height: 220px; }
+.rrc-paste { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-ctl); border: 0; background: none; color: var(--muted); cursor: pointer; }
+.rrc-paste:hover, .rrc-paste:focus-visible { color: var(--text); background: var(--s3); } .rrc-paste:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rrc-paste svg { width: 20px; height: 20px; --flic-w: 1.6px; }
+/* The owner's decision of 3 Dec 2026 (follow-up to task #487): the return frequency as buttons, a segmented control reading Monthly | Weekly | Daily, in
+   place of task #486's select. A radio group; the chosen option in the Calculate button's colour, as in the returns / prices switch above it. The track's
+   line is an inset shadow, so its 4px padding and the 36px options make the same 44px as the rate box beside it; on a phone or a touch screen each
+   option is 44px tall. Tokens only. */
+.rrc-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-ctl); background: var(--s1); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.rrc-page .rrc-seg > button { min-width: 0; min-height: var(--ui-ctl-h-sm); margin: 0; padding: 0 8px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; white-space: nowrap;
+  font: var(--ui-fw-medium) var(--fs-14)/1.2 var(--font-sans); transition: background-color 160ms ease, color 160ms ease; }
+.rrc-page .rrc-seg > button:hover { background: var(--s3); color: var(--text); }
+.rrc-page .rrc-seg > button[aria-checked="true"] { background: var(--btn-bg); color: var(--btn-fg); font-weight: var(--ui-fw-semibold); cursor: default; }
+.rrc-page .rrc-seg > button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 860px), (pointer: coarse) { .rrc-page .rrc-seg > button { min-height: var(--ui-ctl-h); } }
+.rrc-page .rrc-box input { text-align: left; font-weight: var(--ui-fw-medium); }
+.rrc-adv { border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
+.rrc-adv > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; cursor: pointer; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
+.rrc-adv > summary::-webkit-details-marker { display: none; }
+.rrc-adv > summary > span { flex: 1; }
+.rrc-adv > summary > svg:first-child { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--muted); }
+.rrc-adv > summary > .rrc-chev { width: 8px; height: 8px; margin: 0 5px 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .16s; } .rrc-adv[open] > summary > .rrc-chev { transform: translateY(4px) rotate(-135deg); }
+.rrc-adv > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-ctl); }
+.rrc-adv-b { display: grid; gap: 16px; padding: 4px 16px 16px; }
+.rrc-go { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
+.rrc-page .rrc-go :is(.rrc-calc, .rrc-clear) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font: var(--ui-fw-semibold) var(--fs-16) var(--font-sans); }
+.rrc-page .rrc-go svg { width: 20px; height: 20px; --flic-w: 1.6px; }
+@media (max-width: 720px) { .rrc-page .rrc-in { padding: 16px; } .rrc-page .rrc-modes .rrc-mode { font-size: var(--fs-13); gap: 6px; padding-inline: 8px; } .rrc-go { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .rrc-adv > summary > .rrc-chev { transition: none; } }

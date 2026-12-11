@@ -80,11 +80,11 @@ describe("bands", () => {
 });
 
 describe("the combined card", () => {
-  it("has the new title, the one-line rule, the New filter badge, both sections with Any as the default and the mockup wording", () => {
+  it("has the new title, the one-line rule, no New filter badge (task #542 item 17: older than 14 days), both sections with Any as the default and the mockup wording", () => {
     open();
     expect(screen.getByRole("heading", { name: "Filter companies by growth and price position" })).toBeTruthy();
     expect(screen.getByText("Growth filters and price-position filters apply together.")).toBeTruthy();
-    expect(screen.getByText("New filter")).toBeTruthy();
+    expect(screen.queryByText("New filter")).toBeNull();
     expect(screen.getByText("Identify companies based on how far their current market price is below their highest recorded price.")).toBeTruthy();
     expect(screen.getByText("1. Distance from 52-week high")).toBeTruthy(); expect(screen.getByText("2. Distance from all-time high")).toBeTruthy();
     expect(screen.getByText("Current price compared with the highest price in the last 52 weeks.")).toBeTruthy();

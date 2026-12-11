@@ -39,7 +39,7 @@ export function PrismShowcase() {
       <div className="hpz-top">
         <div className="hpz-title">
           <p className="hpz-pill">FinLit Prism</p>
-          <h2 id="hpz-title" className="ui-h2--marketing">Beyond Ratios. A Statistical Model for Deeper Equity Analysis.</h2>
+          <h2 id="hpz-title" className="ui-h2--marketing">Beyond ratios: a statistical model for deeper equity analysis.</h2>
         </div>
         <ul className="hpz-feats" aria-label="What FinLit Prism reads">
           {FEATURES.map((f) => (
@@ -62,7 +62,7 @@ export function PrismShowcase() {
                 <div className="hpz-score">
                   <div className="hpz-score-ring"><Ring v={S.score} size={168} stroke={14} tone={partTone(S.word)} />
                     <div className="hpz-score-in"><b>{S.score.toFixed(1)}</b><span>/ 100</span><em className={"hpz-chip " + partTone(S.word)}>{S.word}</em></div></div>
-                  <p>Cumulative fundamental score</p>
+                  <p>Prism score</p>
                 </div>
                 <ul className="hpz-parts" aria-label="The four parts">
                   {S.parts.map((p) => {

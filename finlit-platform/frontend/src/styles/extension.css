@@ -16,7 +16,7 @@
 .ext-gets li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--muted); font-size: var(--fs-14); line-height: 1.45; }
 .ext-gets b { display: block; color: var(--text); font-size: var(--fs-16); margin-bottom: 1px; }
 .ext-gi { width: 34px; height: 34px; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); }
-.ext-gi svg { width: 18px; height: 18px; }
+.ext-gi svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .ext-code { display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--fs-13); background: var(--s2); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 3px 4px 3px 10px; }
 .ext-code button { border: 0; background: var(--gold-soft); color: var(--gold); font-weight: 700; font-size: var(--fs-12); border-radius: var(--r-ctl); padding: 4px 8px; cursor: pointer; }
 .ext-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -27,6 +27,7 @@
 .ext-faq details:first-of-type { border-top: 0; }
 .ext-faq summary { cursor: pointer; font-weight: 600; }
 .ext-faq p { margin: 8px 0 0; }
+.ext-faq .pfq-pts { margin-top: 8px; padding-bottom: 0; }   /* task #445: answers as points, as in every Questions box */
 .ext-fine { font-size: var(--fs-12); color: var(--muted); }
 
 /* the preview card */
@@ -56,7 +57,7 @@
 .ext-banner p { margin: 0; flex: 1; min-width: 0; font-size: var(--fs-14); max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* one line (task #106); the full sentence is the tooltip */
 .ext-banner .btn { flex: none; height: 36px; padding: 0 14px; }
 .ext-b-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctl); background: var(--gain); color: #fff; flex: none; }
-.ext-b-ic svg { width: 16px; height: 16px; }
+.ext-b-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .ext-b-x { flex: none; width: 32px; height: 32px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
 .ext-b-x:hover { background: var(--s2); }
 .ext-b-x { font-size: var(--fs-20); line-height: 1; }

@@ -9,7 +9,7 @@ import math
 import re
 from typing import Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.entitlements import has, sees_all
@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 from ..screener.data import get_table
 from . import engine, history, savedlists, service
 from .registry import ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, Preset, render_card
+from .sectorread import CORNER_NAMES
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/screener/presets")
@@ -60,16 +61,21 @@ def _list_text(p: Preset, cached: dict | None) -> str | None:
     if p.kind == "themes":
         return cached.get("listText")
     n = cached["count"]
-    return f"{n} pass · the top {p.limit} first" if p.top10 else None      # the other screens page through everything that passes: the count says it all
+    return f"{n} pass · The top {p.limit} first" if p.top10 else None      # the other screens page through everything that passes: the count says it all
 
 
 NEW_DAYS = 14      # task #243: a new screen's card carries the NEW tag ("new screen") for two weeks after its first run
 
 
-def _is_new(p: Preset, today: Optional[_date] = None) -> bool:
-    if not p.added:
+def _new_since(added: Optional[str], today: Optional[_date] = None) -> bool:
+    """Task #542 item 17: one rule for every NEW tag, the day added and the NEW_DAYS after it (the site's lib/nav newSince is the same)."""
+    if not added:
         return False
-    return 0 <= ((today or _date.today()) - _date.fromisoformat(p.added)).days <= NEW_DAYS
+    return 0 <= ((today or _date.today()) - _date.fromisoformat(added)).days <= NEW_DAYS
+
+
+def _is_new(p: Preset, today: Optional[_date] = None) -> bool:
+    return _new_since(p.added, today)
 
 
 def _about(p: Preset) -> Optional[dict]:
@@ -174,6 +180,19 @@ async def _saved_figures(store, p: Preset, active: List[str], rows: List[dict], 
             "left": len(l) if prev else None, "prev": prev.isoformat() if prev else None, "first": sl.days[0].isoformat(), "rulesUpdated": bool(sl.rules_changed.get(day))}
 
 
+def gainers_heading(n: int, session: str, page: str = "Advanced") -> Optional[str]:
+    """Task #504 (developer file 45, S14): the Top gainers note in plain words, the day as the page writes it ("2 Dec"), never the ISO date."""
+    if not n:
+        return None
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(session or ""))
+    when = f"{int(m.group(3))} {_MONTHS[int(m.group(2)) - 1]}" if m else str(session)
+    what = "The biggest rise" if n == 1 else f"The {n} biggest rises"
+    return f"{what} among companies that joined an {page} screen before {when}."
+
+
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
 async def _gainers_body(request: Request, p: Preset) -> dict:
     win = p.id.rsplit("-", 1)[-1]
     got = await history.gainers_for(request.app.state.store, p.tab, win, _as_on(request))
@@ -187,7 +206,7 @@ async def _gainers_body(request: Request, p: Preset) -> dict:
     page = "Advanced"
     return {"id": p.id, "name": p.name, "asOf": got["session"], "count": len(rows), "shown": len(rows), "columns": [{"key": c.key, "label": c.label, "format": c.format, "align": c.align} for c in p.columns],
             "rows": rows, "exportRows": rows, "chips": [], "howItWorks": [], "cardText": p.card_text, "disclaimer": DISCLAIMER, "pageSize": 25,
-            "heading": f"The 20 biggest rises · of the companies that joined a {page} screen at one of the closes before {got['session']}" if rows else None,
+            "heading": gainers_heading(len(rows), got["session"], page),
             "emptyText": "No company that joined a screen in this period has risen yet." if not rows else None}
 
 
@@ -257,7 +276,7 @@ async def latest_prices(app) -> Dict[str, tuple]:
         raw = None
     if raw is None:
         raw = (await search.build(app, "silver"))[0]
-    doc = orjson.loads(raw)
+    doc = jsonx.loads(raw)
     return {r[0]: (r[1], r[2], r[3]) for r in doc.get("rows") or [] if r[1] is not None and r[3]}
 
 
@@ -418,19 +437,54 @@ async def listing(request: Request):
                     card["rulesUpdated"] = True      # the card shows "rules updated", never "+N joined", on that day
                 else:
                     card["joined"] = j
-    return _json({"tab": tab, "asOf": as_of, "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {})}
-                                                        for g, n in GROUPS if by_group[g]]})
+    market = await _kept(store, "market_line") if gold else None      # task #555: the broad market line over the Sectors and Momentum cards (Gold, like the counts)
+    return _json({"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
+                  "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
+                              "isNew": _new_since(GROUP_ADDED.get(g))}
+                             for g, n in GROUPS if by_group[g]]})
 
 
-# Task #243 (pack v4): the Sectors tab (Advanced only) is new, and has a one-line intro over its cards with an i.
+# Task #555 (pack v6): what the nightly job keeps in preset_meta for the page (the lists each company is on, the broad market line), read at most once a minute
+_KEPT: Dict[str, tuple] = {}
+KEPT_TTL = 60.0
+NOT_ALSO_ON = ("gainers-day", "gainers-week", "gainers-month")      # A8: Top gainers is not counted in "Also on"
+
+
+async def _kept(store, key: str):
+    import time
+    hit = _KEPT.get(key)
+    if hit and time.monotonic() - hit[0] < KEPT_TTL:
+        return hit[1]
+    try:
+        v = await service.read_kept(store, key)
+    except Exception:
+        log.warning("preset_meta %s not read", key, exc_info=True)
+        return hit[1] if hit else None
+    _KEPT[key] = (time.monotonic(), v)
+    return v
+
+
+def with_also_on(rows: List[dict], pid: str, kept) -> None:
+    """Task #555 (pack v6, A8 "Also on"): each row's `also_on`, the ids of the other ready-made lists the company is on today (registry order), leaving
+    out the list shown and Top gainers; [] when none. Nothing is added while no night has kept the map (the page then shows no figure)."""
+    by = (kept or {}).get("by") if isinstance(kept, dict) else None
+    if not isinstance(by, dict):
+        return
+    for r in rows:
+        if isinstance(r, dict):
+            r["also_on"] = [x for x in by.get(r.get("symbol"), []) if x != pid and x not in NOT_ALSO_ON]
+
+
+# Task #243 (pack v4): the Sectors tab (Advanced only) has a one-line intro over its cards with an i. Task #542 item 17: its NEW tag follows the one
+# rule (the day it was added and the NEW_DAYS after it), no longer for ever.
+GROUP_ADDED: Dict[str, str] = {"sectors": "2026-11-19"}
 GROUP_EXTRA: Dict[str, dict] = {"sectors": {
-    "isNew": True,
     "intro": "Screens that read each company's industry: where it stands on Sector Rotation and Sector Pulse, and how the company compares with its peers.",
-    "about": {"shows": "Sector Rotation places each industry against the average industry: Ahead and gaining, Ahead but slowing, Behind but gaining or Behind and slipping. "
-                       "Sector Pulse reads how many of an industry's stocks are rising: Sold off, Bouncing back, Bouncing back after a crash, Rising together, Losing steam or No clear signal. "
+    "about": {"shows": "Sector Rotation places each industry against the average industry: Ahead and gaining, Ahead but slowing, Behind but gaining or Behind and slowing. "
+                       "Sector Pulse reads how many of an industry's stocks are rising: Below trend, Bouncing back, Bouncing back after a deep fall, Rising together, Losing steam or No clear signal. "
                        "The peer label compares a company with the others in its industry: Leader, In line or Laggard.",
               "use": ["Pick a screen by the question it answers: leaders in strong industries, the first stocks to rise in weak ones, or setups with the industry behind them.",
-                      "Columns, then Sector reading, adds the same five readings to any Advanced screen.",
+                      "Columns adds any of the five readings, one at a time, to any Advanced screen.",
                       "The sector reading comes from a weekly run: the page says which date it is from."]}}}
 
 
@@ -709,8 +763,9 @@ def _board(rows: List[dict], tests: Dict[str, object]) -> List[dict]:
         if not _passes(r, tests, "ind"):
             continue
         slug = r.get("sr_slug") or ""
+        # task #542 (item 67): the box is named from its code (CORNER_NAMES), so a list stored before "Behind and slipping" was renamed reads "Behind and slowing"
         b = by.setdefault(slug, {"slug": slug or None, "name": r.get("sr_industry") or "No sector reading", "n": 0, "corner": r.get("sr_corner"),
-                                 "rotation": (r.get("sr_rotation") or "").split(" · ")[0] or None, "pulse": r.get("sr_pulse"), "pulseCode": r.get("sr_pulse_code")})
+                                 "rotation": CORNER_NAMES.get(r.get("sr_corner") or "") or (r.get("sr_rotation") or "").split(" · ")[0] or None, "pulse": r.get("sr_pulse"), "pulseCode": r.get("sr_pulse_code")})
         b["n"] += 1
     return sorted(by.values(), key=lambda b: (b["slug"] is None, -b["n"], str(b["name"])))
 
@@ -839,6 +894,8 @@ async def detail(request: Request, pid: str):
     except Exception:      # the summary then reads only the screen's own rows
         table = None
     body = _page(request, body, table)
+    if p.kind not in ("themes", "gainers"):
+        with_also_on(body.get("rows") or [], p.id, await _kept(request.app.state.store, "also_on"))
     await service.log_usage(request.app.state.store, p.id, "open")
     return _json({k: v for k, v in body.items() if k not in API_ONLY})
 
@@ -902,6 +959,95 @@ async def left_route(request: Request, pid: str):
         r["sessions"] = r["lists_on"]       # the older name the page read
     counts = {m: len(savedlists.left_rows(sl, day, m)) for m in ("on", "upto", "after")}
     return _json({"id": p.id, "date": day.isoformat(), "first": sl.days[0].isoformat(), "mode": mode, "left": rows, "counts": counts})
+
+
+async def _track_on(request: Request, ctx) -> None:
+    """Task #621 (pack 01): the Track record and Changes answers exist while their switch is on (administrators see a switched-off part, as everywhere)."""
+    from .. import p1_flags
+    if not (await p1_flags.switched_on(request)).get("p1_track") and ctx.role != "admin":
+        raise fail(404, "not_found", "Not found.")
+
+
+@router.get("/{pid}/record")
+async def record_route(request: Request, pid: str):
+    """Task #621, pack 01: the screen's track record from its saved lists (presets/record.py): points, segments, the verdict's figures, each saved
+    close's changes and today's members. ?scope=top10 cuts each saved list to its top 10, on a list that has one. Cached per close."""
+    from . import record
+    p, ctx, active = await _resolve(request, pid)
+    await _track_on(request, ctx)
+    if p.kind in ("gainers", "themes"):
+        raise fail(409, "no_record", "This screen has no saved lists to keep a record of.")
+    scope = request.query_params.get("scope") or "all"
+    if scope not in ("all", "top10"):
+        raise fail(422, "bad_scope", "scope must be all or top10.")
+    if scope == "top10" and not p.top10:
+        raise fail(409, "no_top10", "This list has no top 10.")
+    store, key = request.app.state.store, engine.chip_key(active)
+    bench = await history._bench(store, _date.today())
+    async with store.pool.acquire() as conn:
+        last = await conn.fetchval("SELECT max(session) FROM screen_runs WHERE preset_id=$1 AND chips=$2", p.id, key)
+    if last is None:
+        return _json({"id": p.id, "name": p.name, "scope": scope, "top10": bool(p.top10), "first": None, "latest": None, "bench_last": None, "points": [],
+                      "segments": [], "summary": None, "changes": [], "members": [], "names": {}})
+    bench_last = max((d for d in bench if d <= last.isoformat()), default="none")
+
+    async def make():
+        return {"id": p.id, "name": p.name, **record.build_record(await record.load(store, p.id, key), bench, scope, bool(p.top10))}
+    return _json(await record.cached(store, f"{p.id}:{key}:{scope}:{last.isoformat()}:{bench_last}", make))
+
+
+async def _list_alert(request: Request, pid: str):
+    p, ctx, active = await _resolve(request, pid)
+    await _track_on(request, ctx)
+    if not ctx.user_id:
+        raise fail(401, "sign_in", "Sign in to be told when this list changes.")
+    return p, ctx, engine.chip_key(active)
+
+
+async def _alert_state(conn, ctx, p, key) -> dict:
+    from . import listalerts
+    from .. import alertengine as eng
+    from ..sector_alerts import groups_alerted
+    on = bool(await conn.fetchval("SELECT EXISTS(SELECT 1 FROM screen_list_alerts WHERE user_id=$1 AND preset_id=$2 AND chips=$3)", ctx.user_id, p.id, key))
+    used = int(await conn.fetchval("SELECT count(*) FROM alerts WHERE user_id = $1 AND status <> 'done'", ctx.user_id) or 0)
+    used += groups_alerted(await conn.fetchval("SELECT prefs FROM user_state WHERE user_id = $1", ctx.user_id)) + await listalerts.count(conn, ctx.user_id)
+    return {"id": p.id, "on": on, "used": used, "limit": eng.ALERT_LIMITS.get(ctx.plan, eng.ALERT_LIMITS["gold"])}
+
+
+@router.get("/{pid}/alert")
+async def list_alert_get(request: Request, pid: str):
+    """Task #621, pack 01: whether the member is told when this list changes, and the plan's alert allowance in use."""
+    p, ctx, key = await _list_alert(request, pid)
+    async with request.app.state.store.pool.acquire() as conn:
+        return _json(await _alert_state(conn, ctx, p, key))
+
+
+@router.put("/{pid}/alert")
+async def list_alert_on(request: Request, pid: str):
+    """Turn "Tell me when this list changes" on: one alert of the plan's allowance."""
+    from ..auth.routes import limit, secure_ctx
+    await secure_ctx(request)
+    p, ctx, key = await _list_alert(request, pid)
+    await limit(request, "alertw", ctx.user_id, 60, 600)
+    async with request.app.state.store.pool.acquire() as conn:
+        st = await _alert_state(conn, ctx, p, key)
+        if not st["on"]:
+            if st["used"] >= st["limit"]:
+                raise fail(403, "plan_limit", f"Your plan includes {st['limit']} alerts at a time. Remove one that has finished, or upgrade.")
+            await conn.execute("INSERT INTO screen_list_alerts (user_id, preset_id, chips) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING", ctx.user_id, p.id, key)
+            st = await _alert_state(conn, ctx, p, key)
+    return _json(st)
+
+
+@router.delete("/{pid}/alert")
+async def list_alert_off(request: Request, pid: str):
+    from ..auth.routes import limit, secure_ctx
+    await secure_ctx(request)
+    p, ctx, key = await _list_alert(request, pid)
+    await limit(request, "alertw", ctx.user_id, 60, 600)
+    async with request.app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM screen_list_alerts WHERE user_id=$1 AND preset_id=$2 AND chips=$3", ctx.user_id, p.id, key)
+        return _json(await _alert_state(conn, ctx, p, key))
 
 
 @router.get("/{pid}/export")

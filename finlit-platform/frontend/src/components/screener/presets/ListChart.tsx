@@ -10,11 +10,21 @@ import { nf, MINUS } from "../../../lib/format";
 import { titleOf } from "../../../lib/companyLabel";
 import type { PresetRow } from "../../../lib/presets";
 import { chartToMark } from "../chartPanelParts";
+import { RankMark, restLine } from "./RankMark";
+import { useFeature } from "../../../lib/features";
+import { P1ListChart } from "../../../p1/listchart/ListChartP1";
 
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
-export function ListChart({ rows, pick, onPick, toPanel, figure, listDay = null }: {
+/** Task #621, pack 08: with the p1_listchart switch on, the view with hover previews, the label in the header and the terminal-style chart
+ *  (p1/listchart/ListChartP1.tsx); with it off, the live view below, unchanged. */
+export function ListChart(props: Parameters<typeof ListChartLive>[0]) {
+  return useFeature("p1_listchart") ? <P1ListChart {...props} /> : <ListChartLive {...props} />;
+}
+
+function ListChartLive({ rows, pick, onPick, toPanel, figure, listDay = null, first = 0, count, topCount }: {
+  /** task #504 (S13): the page's offset (page 2 starts at 26), the screen's count and how many lead it (a Top 10 screen) */ first?: number; count?: number; topCount?: number | null;
   rows: PresetRow[]; pick: string | null; onPick: (symbol: string) => void; toPanel: (r: PresetRow) => PanelRow; /** the list's day (the screen's asOf) */ listDay?: string | null;
   /** the screen's own first figure: its label and how to show a row's value */ figure: { label: string; show: (r: PresetRow) => React.ReactNode } | null }) {
   const list = useRef<HTMLUListElement>(null);
@@ -32,11 +42,16 @@ export function ListChart({ rows, pick, onPick, toPanel, figure, listDay = null 
   return (
     <div className="psx-lc">
       <ul ref={list} className="psx-lc-list" role="listbox" aria-label="Companies on this screen">
-        {rows.map((r) => {
+        {rows.map((r, i) => {
           const on = r.symbol === cur.symbol, price = num(r.price), chg = num(r.ret_1d), mark = chartToMark(ends[r.symbol], listDay);
+          // task #504 (S13): the Table's rank; the first row after an unbroken run of top rows carries the line "Top 10 above · the other 24 that pass"
+          const top = r.top === true, rank = typeof r.rank === "number" ? r.rank : first + i + 1;
+          const rest = !top && i > 0 && rows.slice(0, i).every((x) => x.top === true);
+          const cls = [on && "is-on", top && "is-top", rest && "psx-lc-rest"].filter(Boolean).join(" ") || undefined;
           return (
-            <li key={r.symbol} role="option" aria-selected={on} className={on ? "is-on" : undefined} onClick={() => onPick(r.symbol)}
+            <li key={r.symbol} role="option" aria-selected={on} className={cls} onClick={() => onPick(r.symbol)} data-sep={rest ? restLine(topCount ?? i, count ?? rows.length) : undefined}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(r.symbol); } }} tabIndex={on ? 0 : -1}>
+              <RankMark rank={rank} top={top} />
               <CoLogo symbol={r.symbol} name={r.name} size={22} />
               <span className="psx-lc-n"><b>{titleOf(r as never)}</b><small>{(r.sector as string) || ""}</small></span>
               <span className="psx-lc-p">{price != null ? nf(price, 2) : MINUS}{chg != null && <small className={chg >= 0 ? "up" : "down"}>{signed(chg)}</small>}{chg == null && typeof r.ret_1d_note === "string" && <small title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}</span>   {/* task #394: a blank day change says why */}

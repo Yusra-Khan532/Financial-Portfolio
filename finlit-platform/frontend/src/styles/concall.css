@@ -8,7 +8,7 @@
 .ccm .ccm-seg button em { font-style: normal; font-size: var(--fs-12); color: var(--faint); font-weight: 600; }
 .ccm .ccm-seg button:focus-visible, .ccm .ccm-btn:focus-visible, .ccm .ccm-icon:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
 .ccm .ccm-icon { width: 40px; height: 40px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--muted); display: inline-grid; place-items: center; cursor: pointer; }
-.ccm .ccm-icon svg { width: 18px; height: 18px; }
+.ccm .ccm-icon svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .ccm .ccm-icon.is-on { color: var(--text); border-color: var(--text); }
 .ccm .ccm-search input { height: 40px; width: 220px; max-width: 60vw; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); padding: 0 12px; font: 400 var(--fs-14) var(--sans); }
 .ccm .ccm-list { display: flex; flex-direction: column; gap: 10px; }
@@ -28,7 +28,7 @@
 .ccm .ccm-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .ccm .ccm-btn { appearance: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--r-ctl);
   background: var(--s2); color: var(--text); font: 600 var(--fs-14)/1 var(--sans); cursor: pointer; white-space: nowrap; }
-.ccm .ccm-btn svg { width: 16px; height: 16px; flex: none; }
+.ccm .ccm-btn svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .ccm .ccm-btn:hover { border-color: var(--border-strong); }
 .ccm .ccm-btn.is-on { border-color: var(--text); }
 .ccm .ccm-btn.is-off { color: var(--faint); background: transparent; border-color: var(--border); }
@@ -51,7 +51,7 @@
   color: var(--muted); white-space: nowrap; vertical-align: 1px; }
 .ccm .ccm-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 4px; }
 .ccm .ccm-dl-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
-.ccm .ccm-dl-btn svg { width: 18px; height: 18px; }
+.ccm .ccm-dl-btn svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .ccm .ccm-dl-note { font: 400 var(--fs-12)/1.4 var(--sans); color: var(--faint); }
 @media (max-width: 600px) { .ccm .ccm-dl-btn { width: 100%; justify-content: center; } }
 .ccm .ccm-li { margin: 0 0 4px; padding-left: 14px; position: relative; font: 400 var(--fs-14)/1.55 var(--sans); color: var(--text); }
@@ -79,3 +79,20 @@
   .ccm .ccm-note { margin-left: 0; }
   .ccm .ccm-text { max-height: 360px; }
 }
+/* Task #510: a summary the member has is kept, never written again unless asked: the bar to hide or show it, and "Write it again" */
+.ccm-sumbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+.ccm-sumbar.is-hidden { margin: 10px 0 0; }
+/* Task #552: Hide / Show summary are outlined buttons with a chevron (no underline); "Not satisfied with it? Write it again" is its own row under the
+   download, at reading size, with a real button, in light and dark */
+.ccm .ccm-sumbar { padding: 6px 6px 6px 12px; }
+.ccm .ccm-sumbar .ccm-tgl { flex: none; gap: 6px; padding: 0 12px; text-decoration: none; }
+.ccm .ccm-sumbar .ccm-tgl:hover { border-color: var(--gold); }
+.ccm .ccm-chev { width: 16px; height: 16px; flex: none; }
+.ccm .ccm-chev.up { transform: rotate(180deg); }
+.ccm .ccm-redo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
+.ccm .ccm-redo-q { font: 500 var(--fs-14)/1.45 var(--sans); color: var(--text); }
+.ccm .ccm-redo.is-ask .ccm-redo-q { flex: 1 1 260px; }
+.ccm .ccm-redo-acts { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.ccm .ccm-redo .ccm-rb { gap: 6px; text-decoration: none; }
+.ccm .ccm-redo-i { width: 16px; height: 16px; flex: none; }
+@media (max-width: 560px) { .ccm .ccm-redo .ccm-rb { flex: 1 1 auto; } }

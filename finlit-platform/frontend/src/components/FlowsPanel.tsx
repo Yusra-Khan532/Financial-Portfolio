@@ -6,6 +6,7 @@ import { useFlows, type Streak } from "../lib/flows";
 import { ageLabel, availability, diiFeedText, diiState, inr } from "../lib/flowsMath";
 import { MiniBars } from "./FlowsCharts";
 import "../styles/flows.css";
+import { capFirst } from "../lib/dots";
 
 const cls = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -18,13 +19,13 @@ export function FlowsPanel({ sessions = 30, className = "" }: { sessions?: numbe
   const l = f.latest, st = diiState(f), rows = f.days.slice(-sessions);
   return (
     <section className={`flp ${className}`} aria-labelledby="flpT">
-      <div className="flp-h"><h2 id="flpT">FII / DII flows</h2><span>{dateIN(l.d)} · {ageLabel(l.d, f.today)}{l.mood ? ` · ${l.mood}` : ""}</span></div>
+      <div className="flp-h"><h2 id="flpT">FII / DII flows</h2><span>{dateIN(l.d)} · {capFirst(ageLabel(l.d, f.today))}{l.mood ? ` · ${capFirst(l.mood)}` : ""}</span></div>
       <div className="flp-two">
-        <div><span>FII / FPI net</span><b className={cls(l.fii.net)}>{arrow(l.fii.net)}{inr(l.fii.net)}</b><small>{streakText(f.streaks.fii)}</small></div>
-        <div><span>DII net</span>{l.dii?.net != null ? <><b className={cls(l.dii.net)}>{arrow(l.dii.net)}{inr(l.dii.net)}</b><small>{streakText(f.streaks.dii)}</small></> : <><b>—</b><small>Not published to us</small></>}</div>
+        <div><span>FII / FPI net</span><b className={cls(l.fii.net)}>{arrow(l.fii.net)}{inr(l.fii.net, { sign: true })}</b><small>{streakText(f.streaks.fii)}</small></div>
+        <div><span>DII net</span>{l.dii?.net != null ? <><b className={cls(l.dii.net)}>{arrow(l.dii.net)}{inr(l.dii.net, { sign: true })}</b><small>{streakText(f.streaks.dii)}</small></> : <><b>—</b><small>Not published to us</small></>}</div>
       </div>
       <div className="flp-meta">
-        <span>Last {f.last30.days} sessions: FII <b className={cls(f.last30.fii)}>{inr(f.last30.fii)}</b>{f.last30.dii != null && <> · DII <b className={cls(f.last30.dii)}>{inr(f.last30.dii)}</b></>}</span>
+        <span>Last {f.last30.days} sessions: FII <b className={cls(f.last30.fii)}>{inr(f.last30.fii, { sign: true })}</b>{f.last30.dii != null && <> · DII <b className={cls(f.last30.dii)}>{inr(f.last30.dii, { sign: true })}</b></>}</span>
       </div>
       <MiniBars rows={rows.map((d) => ({ d: d.d, v: d.fii.net }))} name="FII" />
       {st !== "none" && <MiniBars rows={rows.map((d) => ({ d: d.d, v: d.dii?.net ?? null }))} name="DII" />}

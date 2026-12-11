@@ -8,6 +8,7 @@ import type { Holding } from "../lib/portfolio";
 import { dfmt, dshort, inr, pct, qf, sinr, tone } from "./money";
 import "./holdings-kit.css";
 import { buttonClass } from "../components/ui";
+import { capFirst } from "../lib/dots";
 export { inr, pct, qf, sinr, tone };
 
 export type LotsProps = {
@@ -42,7 +43,7 @@ export function holdingFigs(p: LotsProps, symbol: string) {
 }
 
 /** The buys label read out and shown: "2 buys", "2 buys · 1 sale". */
-const buysLabel = (a: Agg) => `${a.nBuys} ${a.nBuys === 1 ? "buy" : "buys"}${a.nSales + a.bad ? ` · ${a.nSales + a.bad} ${a.nSales + a.bad === 1 ? "sale" : "sales"}` : ""}`;
+const buysLabel = (a: Agg) => `${a.nBuys} ${a.nBuys === 1 ? "buy" : "buys"}${a.nSales + a.bad ? ` · ${capFirst(a.nSales + a.bad)} ${a.nSales + a.bad === 1 ? "sale" : "sales"}` : ""}`;
 
 /** Task #249 (portfolio buys update, 19 Nov): the small drop-down next to a holding's name. It opens and closes the holding's buy and sale rows (the same
  *  state and rows the quantity button opened before). Equity and ETF: after the name link; MF: at the end of the ISIN line. */
@@ -66,7 +67,7 @@ export function HoldingRowCells({ p, symbol, priceCell, changeCell }: { p: LotsP
   return <>
     {/* task #249: the buys open from the drop-down next to the name (LotToggle); the quantity cell is plain text in the old button's box */}
     <td className="r x-qty x-c1 x-gs cg-h"><span className="x-ro x-qtyt"><b>{a.qty == null ? MINUS : uq(p, a.qty)}</b><small>{a.nBuys ? lbl : "no buys"}</small></span></td>
-    <td className="r x-avg x-c1 cg-h">{a.qty === 0 ? <span className="x-ro"><b>{MINUS}</b><small>all sold</small></span>
+    <td className="r x-avg x-c1 cg-h" data-p1-keep="">{a.qty === 0 ? <span className="x-ro"><b>{MINUS}</b><small>all sold</small></span>
       : a.avg != null ? <span className="x-ro"><b>{inr(a.avg, 2)}</b><small>{a.nSales ? "average of what is left" : `average of ${a.nBuys}`}</small></span>
       : a.nBuys ? <button type="button" className={buttonClass("quiet", "sm", "x-need-b")} onClick={() => p.onOpen(symbol, true)} title={priceMissing ? "A buy has no price yet" : undefined}>{p.mf ? "add a buy NAV" : "add a buy price"}</button>
       : <button type="button" className={buttonClass("quiet", "sm", "x-need-b")} onClick={() => { p.add(symbol, p.cur === "all" ? (a.pfs[0] ?? p.goTo) : p.cur, "buy"); p.onOpen(symbol, true); }}>add a buy</button>}</td>
@@ -98,7 +99,7 @@ export function LotRows({ p, symbol, lead, rest }: { p: LotsProps; symbol: strin
     let note = "", title = "";
     if (S && x) { note = x.err != null ? `only ${uq(p, x.err)} held then` : x.from.length === 1 ? `FIFO: buy of ${dshort(x.from[0].date)}` : x.from.length ? `FIFO: ${x.from.length} buys` : "";
       title = x.from.length ? `First in, first out: ${x.from.map((f) => `${qf(f.qty)} from the buy of ${dfmt(f.date)}`).join("; ")}` : ""; }
-    else if (b && b.sold > 0) { note = left > 1e-9 ? `${uq(p, left)} left · ${uq(p, b.sold)} sold` : "all sold"; title = `Sold first in, first out: ${b.by.map((f) => `${qf(f.qty)} on ${dfmt(f.date)}`).join("; ")}`; }
+    else if (b && b.sold > 0) { note = left > 1e-9 ? `${uq(p, left)} left · ${capFirst(uq(p, b.sold))} sold` : "all sold"; title = `Sold first in, first out: ${b.by.map((f) => `${qf(f.qty)} on ${dfmt(f.date)}`).join("; ")}`; }
     const inv = !S && row.qty > 0 && !done ? (row.price > 0 ? left * row.price : null) : null, now = !S && row.qty > 0 && !done && px != null ? left * px : null;
     const gl = inv != null && now != null ? now - inv : null, day = now != null ? now - now / (1 + ch / 100) : null;
     return <tr key={row.id} data-lsym={symbol} id={row.id === rows[0]?.row.id ? `lots-${symbol}` : undefined} className={"x-lot" + (S ? " x-sell" : "") + (done ? " x-done" : "") + (S && x?.err != null ? " x-err" : "")}>

@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional
 
 from .deploy_gate import LONG_CLASSES, hold_reason, read_hold
-from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, evaluate, retry_delay_min, sla_status
+from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, evaluate, retry_delay_min, sla_status
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
 from .schedule import fmt_ist, ist, shift_start
@@ -196,7 +196,11 @@ class Supervisor:
             # database only) did not run all night and still said 23 Nov on the 27th. A job marked deploy_hold_exempt is short and re-run by its probe if a
             # restart cuts it, so it goes on; the long ones still wait, as the gate intends (deploy_gate.py)
             return plan.deploy_hold           # the running long job finishes, the deploy goes in the gap, then this one starts on the new version
-        if job.cls == "bulk" or job.group == "funds":
+        # 6 Dec 2026: the audit lane waits too. It used to start 40 s after a restart while bulk jobs still waited for the web server; the next merge then
+        # found a long job running (finedge-capture, re-run every 5 minutes) and held its deploy, and a held deploy starts no bulk job. Restart after restart
+        # the audit capture (no time promise) took the gap and prune, late since 3 Dec, never started. Now every long job starts after the same settle,
+        # late bulk jobs first by priority, each lane at once
+        if job.cls in LONG_CLASSES or job.group == "funds":
             since = (now - self.started_at).total_seconds()
             if since < self.cfg.boot_delay_s:
                 return f"waiting for the web server to settle after the start ({int(self.cfg.boot_delay_s - since)} s)"
@@ -228,6 +232,11 @@ class Supervisor:
             return False
         if job.first_in is not None and job.first_in.ok(ist(now)):
             return False          # its own hours: it continues at once instead of going to the back of the queue
+        if continues_after_hours(job, st, now):
+            # 11 Dec 2026: the sector build needs two 90-minute slices (about 1 h 50 min) and must be done before the 09:15 open. Its morning
+            # continuation went to the back of the queue, technicals (past its own promise, so not sent back) took the one bulk lane from 07:38 to
+            # 08:54 IST, and the board stayed on the 9 Dec close past the open. The run that began in its hours keeps its place by priority instead.
+            return False
         if job.resumable and st.last_status in ("timeout", "killed"):
             return True
         return not sla_status(job, st, now).breached
@@ -238,6 +247,8 @@ class Supervisor:
         and an interval job (prism, every 10 minutes) is due almost all the time; without this rule the jobs after them waited for days
         (7 Nov 2026: presets, score-mf and mf-screen were 3 days old behind prism, ingest and portfolios)."""
         st = plan.states.get(job.name) or JobState(job=job.name, first_seen_at=now)
+        if continues_after_hours(job, st, now):
+            return False          # 11 Dec 2026: a continuation finishes the build it began on the inputs it took; the next round of `p` waits for the next build
         ps = plan.states.get(p)
         if ps and ps.last_success_at and (st.last_success_at is None or ps.last_success_at > st.last_success_at):
             # newer input is already there: use it now; the next round of `p` is picked up next time. A nightly_inputs job (score-mf) inside the night

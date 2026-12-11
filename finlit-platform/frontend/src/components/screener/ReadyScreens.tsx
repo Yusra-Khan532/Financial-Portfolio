@@ -10,6 +10,8 @@ import { nf } from "../../lib/format";
 import { activeCount, norm, useReady, type PState, type ReadyScreen } from "../../lib/proscreen";
 import type { SavedScreen } from "../../lib/screens";
 import { TIER, type Plan } from "../../lib/ui";
+import { Icon } from "../../lib/icons";
+import { capFirst } from "../../lib/dots";
 
 const ORDER: Plan[] = ["basic", "silver", "gold"];
 const GROUPS: { id: "everyday" | "silver" | "model" | "mine"; label: string }[] = [
@@ -32,7 +34,7 @@ export function ReadyScreens({ plan, prism = false, on, total, onToggle, onAllOf
   return (
     <div className="xsp-ready" aria-label="Ready-made screens">
       <p className="xsp-intro">{READY_INTRO}</p>
-      {nOn > 0 && <div className="xsp-allon" role="status"><b>{nOn} on</b>{total != null && <span> · {nf(total, 0)} {total === 1 ? "company passes" : "companies pass"} all of them</span>}
+      {nOn > 0 && <div className="xsp-allon" role="status"><b>{nOn} on</b>{total != null && <span> · {capFirst(nf(total, 0))} {total === 1 ? "company passes" : "companies pass"} all of them</span>}
         <button type="button" className="lnk" onClick={onAllOff}>Turn all off</button></div>}
       <div className="xsp-gsel" role="tablist" aria-label="Groups of ready-made screens">
         {groups.map((g) => {
@@ -95,12 +97,12 @@ export function PanelTabs({ tab, setTab, nOn, nReady }: { tab: PanelTab; setTab:
     (e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to])?.focus();
   };
   return (
-    <div className="ui-tabs xsp-tabs" role="tablist" aria-label="Score and Filters" onKeyDown={onKey}>
+    <div className="ui-tabs xsp-tabs" role="tablist" aria-label="Filters" onKeyDown={onKey}>
       {PTABS.map((t) => (
         <button key={t.id} type="button" role="tab" id={`xsp-t-${t.id}`} aria-controls={`xsp-p-${t.id}`} aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1}
           className={"ui-tab" + (t.id === "ratio" ? " xsp-t-ratio" : "")} onClick={() => setTab(t.id)}
           title={t.id === "ready" && nReady != null ? `${nReady} ready-made screens` : undefined}>
-          {t.id === "ratio" && <span className="xsp-spark" aria-hidden="true">✦</span>}{t.label}{t.id === "ready" && nOn > 0 && <b className="xsp-on">{nOn} on</b>}
+          {t.id === "ratio" && <span className="xsp-spark" aria-hidden="true"><Icon name="spark" inline /></span>}{t.label}{t.id === "ready" && nOn > 0 && <b className="xsp-on">{nOn} on</b>}
         </button>))}
     </div>
   );

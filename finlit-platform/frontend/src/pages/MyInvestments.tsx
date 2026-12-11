@@ -5,6 +5,7 @@
 // the FAQ and the sources. Plans: Silver and Gold (shares with FinLit Prism on Gold, names only on Silver; Mutual Fund Score on Gold). Describes; never advises.
 // Task #391 PR A (developer file 35, 24 Nov updated 25 Nov): four calm cards, Since your last visit, Data as of under the section bar, and All together one
 // stop at a time (7 numbered stops, Key figures inside stop 1, All sections puts them back), with &step= in the address and the member's last stop kept.
+import { RowSkeleton } from "../components/ui";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
@@ -31,6 +32,7 @@ import { planName, plansFromText } from "../lib/planNames";
 import { EQ_SECTIONS, EQ_STEPS, ETF_SECTIONS, ETF_STEPS, EquityTab, EtfTab, MF_SECTIONS, MF_STEPS, MfTab } from "../myinvest/KindTabs";
 import { StepCtx } from "../portfolio/pack/EqSteps385";
 import { QtyDialog } from "../myinvest/QtyDialog";
+import { HiddenAmountsBar } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the bar while amounts are hidden
 import "../styles/myinvest.css";
 import { PageBottom } from "../portfolio/shared/PageBottom";
 import { VisitFolds } from "../portfolio/shared/VisitFold";
@@ -42,6 +44,7 @@ import { accountFigs, accountSub, type AccountFigs } from "../lib/accountMoney";
 import { bookRows, type Book } from "../lib/etfBook";
 import { keyOf, mfRows } from "../lib/mfBook";
 import { useMfPortfolio } from "../lib/mfPortfolio";
+import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI summary (SWOT), Overall first
 
 const TABS: { id: Tab; label: string; sub: string; sections: { id: string; label: string }[] }[] = [
   { id: "all", label: "All together", sub: "Money, mix, every company, health and risk", sections: ALL_SECTIONS },
@@ -77,7 +80,7 @@ export function MyInvestmentsPage() {
     // from the `pfx` class: pf.css, bundled with the Equity page, gives every .pfx page base type (14/20), a p/h2/ul margin reset and a .tw max-width, so
     // after a visit to the Equity page 1,277 of this page's 1,350 boxes moved and the Every company frame lost its F1 bleed (measured at 1,440 px).
     // VisitFolds (K1, E2): Key figures and the bottom's two folds closed on every visit, open for the rest of the visit once opened
-    <VisitFolds><div className="wrap mi">
+    <VisitFolds><div className="wrap mi" data-p1-hide="">
       <Gate tier={PLAN_FOR_ALL_INVESTMENTS} title="See all your investments together" points={["Your shares, mutual funds and ETFs in one place, valued from your quantities", "Every company you own, counted once, looking through your funds and ETFs", "Each kind's beta against the Nifty 500, and beta together"]}>
         <Body />
       </Gate>
@@ -168,8 +171,13 @@ function Body() {
     <>
       {/* task #277 (changes 1, 2): the compact top: title row, the money box that says what it covers, Your portfolios (they replace the header card,
           the accounts bar and the dark summary box) */}
+      <HiddenAmountsBar />
       <TopCard d={d} money={money} allMoney={moneyAll} accs={accRows} cur={acc?.id ?? "all"} onPick={setAcc} openQty={() => setQty(true)} loading={q.isLoading} />
-      {q.isLoading && <div className="skeleton mi-skel" aria-busy="true" aria-label="Reading your three lists" />}
+      {/* task #551: the AI summary card, Overall (funds and stocks together) when both are held, else the side that is */}
+      {silver && <AiSummaryCard start="combined" sig={holdings.map((h) => `${h.id}:${h.qty}:${h.price}:${h.side ?? ""}`).join("|") + "#" + (mfB.dataUpdatedAt || 0)}
+        addAction={<><Link className="btn" to="/mf-portfolio">Add funds</Link><Link className="btn" to="/holdings">Add shares</Link></>} />}
+      {/* task #542 (M9b, M25): rows in the shape of the page with the message inside, not one large empty box */}
+      {q.isLoading && <RowSkeleton label="Reading your three lists (shares, mutual funds and ETFs) and today's prices… This can take about 10 seconds." rows={8} rowHeight={44} />}
       {q.isError && <div className="state" role="alert"><h2>Could not read your investments</h2><p>{q.error?.message || "Please try again in a moment."} <button className="btn" onClick={() => q.refetch()}>Try again</button></p></div>}
       {d && kindsHeld(d).length === 0 && (
         <section className="card mi-empty"><h2>Nothing to read yet</h2><p>Add shares on the <Link to="/holdings">Equity portfolio</Link>, funds on the <Link to="/mf-portfolio">MF portfolio</Link> or ETFs on the <Link to="/etf-portfolio">ETF portfolio</Link>. This page reads the three lists; it keeps no list of its own.</p></section>)}

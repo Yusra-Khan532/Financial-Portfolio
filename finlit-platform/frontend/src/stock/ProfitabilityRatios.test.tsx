@@ -16,6 +16,13 @@ vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect()
 afterEach(cleanup);
 
 describe("ProfitabilityRatios CHANGE column", () => {
+  it("task #542 (R1, seen live): the Metric column, its group rows and every metric name read from the left (fp-l)", () => {
+    const { container } = render(<ProfitabilityRatios periods={periods} rows={rows} />);
+    expect(container.querySelector(".pr-t thead th")!.classList.contains("fp-l")).toBe(true);
+    const firsts = [...container.querySelectorAll(".pr-t tbody tr")].map((r) => r.firstElementChild as HTMLElement);
+    expect(firsts.length).toBeGreaterThan(4);
+    expect(firsts.every((c) => c.classList.contains("fp-l"))).toBe(true);
+  });
   it("adds a CHANGE header after the last year, saying what it compares", () => {
     render(<ProfitabilityRatios periods={periods} rows={rows} />);
     const heads = screen.getAllByRole("columnheader").map((h) => h.textContent);

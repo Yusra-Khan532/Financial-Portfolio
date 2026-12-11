@@ -4,7 +4,8 @@
 // header: Calendar (the month, a day's list and Coming up this week, unchanged), Industries (unchanged) and Companies (every company's results).
 // The view is in the address (?view=calendar|industries|companies) and remembered; the quarter picker applies to all three; each view loads its own data the
 // first time it opens and keeps its state when the member switches away and back. /results/quarter redirects here. Figures are the server's. Never advice.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useStuckBand } from "../lib/stuckBand";
 import { useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { resultsDelayedNote, useJobsStatus } from "../lib/jobsStatus";
@@ -14,7 +15,7 @@ import { useWatchlist } from "../lib/watchlist";
 import { usePortfolio } from "../lib/portfolio";
 import { useAuth } from "../lib/auth";
 import { Icon } from "../lib/icons";
-import { pickerDays, useResultsCalendar, type CalDayOut } from "../lib/resultsCalendar";
+import { aheadRange, dueThisWeek, pickerDays, useResultsCalendar, type CalDayOut } from "../lib/resultsCalendar";
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ComingUp, DayResults, MonthCalendar, type CalDay } from "../components/results/pack/ResultsPack";
 import { CalendarSync } from "../components/CalendarSync";   // task #297: Add to Google Calendar
@@ -31,6 +32,7 @@ import "../styles/results-pack.css";
 import "../styles/results-calendar.css";
 import "../styles/merged-page.css";
 import { Link } from "react-router";
+import { capFirst } from "../lib/dots";
 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const monthOf = (iso: string) => new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 1);
@@ -67,7 +69,7 @@ function useCalendarData(kpi: QResp | undefined) {
   const lastFull = picker.find((d) => d.date < today)?.date ?? null;
   const lastQ = useQuarterResults({ date: lastFull ?? undefined, limit: 1 });
   const tomorrow = addDays(today, 1), weekEnd = addDays(today, 7);
-  const ahead = useResultsCalendar(tomorrow, addDays(today, 60));
+  const ahead = useResultsCalendar(...aheadRange(today));
   const weekQ = useQuarterResults({ from: tomorrow, to: weekEnd, status: "upcoming", sort: "marketCap", dir: "desc", limit: 100 });
   const mineList = useMemo(() => [...mine], [mine]);
   const mineCal = useResultsCalendar(q?.from ?? "", q?.to ?? "", mineList, !!q && mineList.length > 0);
@@ -75,8 +77,9 @@ function useCalendarData(kpi: QResp | undefined) {
   const mineInQuarter = sumOf("0000-01-01", "9999-12-31"), mineReported = sumOf("0000-01-01", today), dueMine = sumOf(tomorrow, weekEnd);
   const followed = watched.filter((s) => !held.includes(s)).length;
   const tiles: CalTileProps = { kpi, ahead: ahead.data?.days as CalDayOut[] | undefined, week: weekQ.data, lastDay: lastFull, lastResp: lastQ.data, today,
-    mine: { held: held.length, followed, reported: mineReported, inQuarter: mineInQuarter, dueWeek: dueMine, signedIn: !!user } };
-  const dueWeek = (ahead.data?.days ?? []).filter((d) => d.due && d.date >= tomorrow && d.date <= weekEnd).reduce((a, d) => a + d.n, 0);
+    mine: { held: held.length, followed, reported: mineReported, inQuarter: mineInQuarter, dueWeek: dueMine, signedIn: !!user,
+      state: mineCal.isError ? "error" : mineList.length > 0 && !mineCal.data ? "loading" : "ready" } };
+  const dueWeek = dueThisWeek(ahead.data?.days ?? [], today).week;   // task #542 (M21): the same count as Market events & index
   return { tiles, watched, held, mine, today, picker, weekQ, dueMine, followed, dueWeek };
 }
 type CalData = ReturnType<typeof useCalendarData>;
@@ -120,17 +123,20 @@ function CalendarView({ c, kpi }: { c: CalData; kpi: QResp | undefined }) {
 }
 
 /** The view bar (pack row 4): a bordered bar with "3 views · press one to switch", numbered buttons with a count each, and what the open view shows. It stays
- *  under the site header while the page scrolls (not on a phone). */
+ *  under the site header while the page scrolls (not on a phone): the sticky part is its wrapper (.mg-tabsw), which paints a solid band behind the bar
+ *  once it is stuck (task #625), so the calendar never shows above the bar or at its corners. */
 export function ViewBar({ view, counts, onView }: { view: ResView; counts: Record<ResView, string | null>; onView: (v: ResView) => void }) {
   const cur = RESULTS_VIEWS.find((v) => v.key === view)!;
+  const band = useRef<HTMLDivElement>(null);
+  useStuckBand(band, "mg-stuck");   // task #625: stuck under the site header, a solid band fills the gap above the bar and its rounded corners
   return (
-    <div className="mg-tabs" role="tablist" aria-label="Results views">
+    <div ref={band} className="mg-tabsw"><div className="mg-tabs" role="tablist" aria-label="Results views">
       <span className="mg-tabs-ic" aria-hidden="true"><Icon name="layers" /></span>
       <span className="mg-tabs-k">3 views<small>press one to switch</small></span>
       {RESULTS_VIEWS.map((v, i) => <button key={v.key} type="button" role="tab" id={`mg-tab-${v.key}`} aria-controls={`mg-pane-${v.key}`} aria-selected={view === v.key}
         className={view === v.key ? "on" : undefined} onClick={() => onView(v.key)}><i>{i + 1}</i>{v.title}{counts[v.key] && <span className="n">{counts[v.key]}</span>}</button>)}
       <span className="mg-tabs-d" aria-live="polite"><b>Showing:</b> {cur.desc}</span>
-    </div>
+    </div></div>
   );
 }
 
@@ -161,9 +167,9 @@ export function ResultsPage() {
       <header className="sp-head rs-head mg-head card">
         <div>
           <p className="sp-eyebrow">Markets · Results</p>
-          <h1 className="ui-title">Results{q ? ` · ${q.fiscal}` : ""}</h1>
+          <h1 className="ui-title">Results{q ? ` · ${capFirst(q.fiscal)}` : ""}</h1>
           <p className="sp-desc">Who reports when, how each industry did, and every company's results for the quarter{q ? ` ended ${dayMonth(q.periodEnd, true)}` : ""}.</p>
-          <nav className="rs-links" aria-label="Related pages">{([["/news", "News & filings"], ["/documents", "Documents"], ["/ipo", "IPOs"]] as const).map(([href, label]) => <Link key={href} to={href} className="sp-link">{label} →</Link>)}</nav>
+          <nav className="rs-links" aria-label="Related pages">{([["/news", "News & filings"], ["/documents", "Annual reports & presentations"], ["/ipo", "IPO"]] as const).map(([href, label]) => <Link key={href} to={href} className="sp-link">{label} →</Link>)}</nav>
         </div>
         <div className="mg-side">
           <div className="rs-qsel"><QuarterPicker quarters={kpi?.quarters ?? []} current={q?.key} onPick={pickQuarter} /></div>

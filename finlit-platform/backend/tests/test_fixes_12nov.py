@@ -20,7 +20,7 @@ def test_lender_on_the_cut_off_passes_and_the_rule_matches_the_equivalent_value(
 
 def test_order_notes_are_plain_and_name_no_model_detail():
     assert "basic-top-large" not in BY_ID                     # task #283: the Basic tab's lists, ordered by the retired FinLit IQ, are gone
-    assert engine.rank_order_note(BY_ID["highest-rated-large"]) == "Ordered by the FinLit Prism rating."
+    assert engine.rank_order_note(BY_ID["highest-rated-large"]) == "Ordered by the Prism score."
     assert engine.rank_order_note(BY_ID["setup-pre-breakout"]) is None and engine.rank_order_note(BY_ID["emerging-tech"]) is None
 
 
@@ -312,3 +312,43 @@ def test_the_scans_take_the_exchange_closes_first_then_the_providers():
     out = asyncio.run(candles.with_daily_closes(st, "X", {"t": ["2026-11-24"], "o": [1.0], "h": [1.0], "l": [1.0], "c": [100.0], "v": [800]}))
     assert out["t"] == ["2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"]
     assert out["c"] == [100.0, 101.0, 103.0, 104.0] and out["v"][1:3] == [900, 950]      # 25 and 26 Nov from the exchange, never the provider's 999
+
+
+def test_the_pattern_scans_take_the_day_the_official_closes_cover_not_only_dhans(monkeypatch):
+    """3 Dec 2026: the official 3 Dec closes were in daily_candles at 16:42 IST and the lists were built on 3 Dec at 17:40, but Dhan's newest session (the
+    technicals job's target) was still 2 Dec, so the 12 chart-pattern screens said 2 Dec beside every other list's 3 Dec (self-check C5 and C8)."""
+    from finlit import prism_technical
+    from finlit.presets import service
+    from finlit.prism_technical import TARGET_KEY
+    # the clock is the evening of 3 Dec, as in the case above: on the real clock, from 4 Dec's close the stored "expected 3 Dec" no longer counts and the test failed
+    monkeypatch.setattr(prism_technical, "expected_session", lambda now=None: date(2026, 12, 3))
+    d2, d3 = date(2026, 12, 2), date(2026, 12, 3)
+
+    class Pool:
+        def __init__(self, counts):
+            self.counts = counts
+
+        def acquire(self):
+            counts = self.counts
+
+            class C:
+                async def __aenter__(self):
+                    return self
+
+                async def __aexit__(self, *a):
+                    return False
+
+                async def fetch(self, sql, lo, hi):
+                    return [{"day": d, "n": n} for d, n in counts.items() if lo < d <= hi]
+            return C()
+
+    dhan_on_2 = _TargetRedis({TARGET_KEY: json.dumps({"expected": d3.isoformat(), "target": d2.isoformat(), "at": 0})})
+
+    def store(counts):
+        st = _StoreTarget({}, dhan_on_2)
+        st.pool = Pool(counts)
+        return st
+    assert asyncio.run(service.candle_day(store({d2: 5000, d3: 4900}), d3)) == d3        # the official closes cover 3 Dec: the scans move with the lists
+    assert asyncio.run(service.candle_day(store({d2: 5000, d3: 3000}), d3)) == d2        # 60% loaded (NSE only so far): Dhan's 2 Dec, as before, never a thin scan
+    assert asyncio.run(service.candle_day(store({d2: 5000, d3: 4900}), d2)) == d2        # never later than the lists' own date
+    assert asyncio.run(service.candle_day(_StoreTarget({}, dhan_on_2), d3)) == d2         # no database at hand: Dhan's session, as before

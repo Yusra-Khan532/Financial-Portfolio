@@ -92,7 +92,9 @@ def json_response(body: Any, status: int = 200) -> Response:
 async def list_alerts(request: Request, ctx: Ctx = Depends(secure_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT * FROM alerts WHERE user_id = $1 ORDER BY created_at DESC", ctx.user_id)
-    return json_response({"alerts": [alert_json(r) for r in rows], "limit": eng.ALERT_LIMITS[ctx.plan]})
+        from .screener.basket_log import alert_slots_used   # task #621 part F: saved baskets' alerts that are on, each one of the plan's alerts
+        baskets = await alert_slots_used(conn, ctx.user_id)
+    return json_response({"alerts": [alert_json(r) for r in rows], "limit": eng.ALERT_LIMITS[ctx.plan], "basketAlerts": baskets})
 
 
 @router.get("/alerts/value")
@@ -202,6 +204,10 @@ async def create_alert(request: Request, body: AlertIn, ctx: Ctx = Depends(secur
         cap = eng.ALERT_LIMITS[ctx.plan]
         from .sector_alerts import groups_alerted   # task #333: each sector or industry with a Sector Pulse "Alert me" counts as one alert
         sector_n = groups_alerted(await conn.fetchval("SELECT prefs FROM user_state WHERE user_id = $1", ctx.user_id))
+        from .screener.basket_log import alert_slots_used   # task #621 part F: a saved basket's alert that is on counts as one alert
+        sector_n += await alert_slots_used(conn, ctx.user_id)
+        from .presets.listalerts import count as lists_alerted   # task #621 (pack 01): each ready-made list with "Tell me when this list changes" counts as one alert
+        sector_n += await lists_alerted(conn, ctx.user_id)
         if await conn.fetchval("SELECT count(*) FROM alerts WHERE user_id = $1 AND status <> 'done'", ctx.user_id) + sector_n >= cap:
             raise fail(403, "plan_limit", f"Your plan includes {cap} alerts at a time. Remove one that has finished, or upgrade.", plan="gold" if ctx.plan == "silver" else "silver")
         met, current, seen = None, None, None
@@ -268,13 +274,22 @@ async def delete_alert(request: Request, aid: str, ctx: Ctx = Depends(secure_ctx
     return json_response({"status": "deleted"})
 
 
+def previewing(ctx: Ctx) -> bool:
+    """Task #631 M1 (UI/UX audit, 9 Dec 2026: "Internal job alerts ('FinLit job failing: concalls') appear as a pop-up on every page and fill the
+    bell", seen while "Previewing the Platinum plan: the site shows exactly what a Platinum member sees"): job and data-health alerts go only to
+    administrators (jobs/alerts.py, kind 'system'); a member never gets one. While an administrator previews a plan the bell, its pop-up, "mark all
+    read" and "clear" leave them out, as a member would see it. Without a preview the administrator's bell is unchanged."""
+    return bool((ctx.extra or {}).get("view_as"))
+
+
 @router.get("/notifications")
 async def list_notifications(request: Request, limit_: int = Query(30, alias="limit", ge=1, le=100), before: Optional[int] = Query(None, ge=0), unread: bool = False,
                              ctx: Ctx = Depends(secure_ctx)):
+    pv = previewing(ctx)
     async with request.app.state.store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT * FROM notifications WHERE user_id = $1 AND ($2::bigint IS NULL OR id < $2) AND (NOT $3 OR read_at IS NULL) ORDER BY id DESC LIMIT $4",
-                                ctx.user_id, before, unread, limit_)
-        count = await conn.fetchval("SELECT count(*) FROM notifications WHERE user_id = $1 AND read_at IS NULL", ctx.user_id)
+        rows = await conn.fetch("SELECT * FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND ($3::bigint IS NULL OR id < $3) AND (NOT $4 OR read_at IS NULL) ORDER BY id DESC LIMIT $5",
+                                ctx.user_id, pv, before, unread, limit_)
+        count = await conn.fetchval("SELECT count(*) FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND read_at IS NULL", ctx.user_id, pv)
     return json_response({"notifications": [notification_json(r) for r in rows], "unread": count})
 
 
@@ -284,17 +299,18 @@ class ReadIn(BaseModel):
 
 @router.post("/notifications/read")
 async def mark_read(request: Request, body: ReadIn, ctx: Ctx = Depends(secure_ctx)):
+    pv = previewing(ctx)
     async with request.app.state.store.pool.acquire() as conn:
         if body.ids is None:
-            await conn.execute("UPDATE notifications SET read_at = now() WHERE user_id = $1 AND read_at IS NULL", ctx.user_id)
+            await conn.execute("UPDATE notifications SET read_at = now() WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND read_at IS NULL", ctx.user_id, pv)
         else:
-            await conn.execute("UPDATE notifications SET read_at = now() WHERE user_id = $1 AND id = ANY($2::bigint[]) AND read_at IS NULL", ctx.user_id, body.ids)
-        count = await conn.fetchval("SELECT count(*) FROM notifications WHERE user_id = $1 AND read_at IS NULL", ctx.user_id)
+            await conn.execute("UPDATE notifications SET read_at = now() WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND id = ANY($3::bigint[]) AND read_at IS NULL", ctx.user_id, pv, body.ids)
+        count = await conn.fetchval("SELECT count(*) FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND read_at IS NULL", ctx.user_id, pv)
     return json_response({"unread": count})
 
 
 @router.delete("/notifications")
 async def clear_notifications(request: Request, ctx: Ctx = Depends(secure_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
-        await conn.execute("DELETE FROM notifications WHERE user_id = $1", ctx.user_id)
+        await conn.execute("DELETE FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system')", ctx.user_id, previewing(ctx))   # a preview keeps the job alerts
     return json_response({"unread": 0})

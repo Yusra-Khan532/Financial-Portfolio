@@ -8,7 +8,8 @@ import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { DateBar, ExpandLayer, FilterChips, FilterMenus, LeftDrop, SelectionBar, statusLine } from "./ScreenParts";
-import { COLS_DEFAULT, TechPill, emptyColumns, shownColumns } from "./ScreenView";
+import { TechPill, emptyColumns, listColumns } from "./ScreenView";
+import { COLS_START } from "../../../lib/screenCols";
 import { NO_BAR, type BarFilter, type HistorySession, type PresetColumn, type PresetDetail } from "../../../lib/presets";
 
 afterEach(cleanup);
@@ -27,14 +28,14 @@ describe("P3: List as on", () => {
     render(<Bar />);
     fireEvent.click(screen.getByRole("button", { name: /Latest · 17 Nov/ }));
     const opts = within(screen.getByRole("listbox")).getAllByRole("option");
-    expect(opts.map((o) => o.textContent)).toEqual(["Latest · 17 Nov145Latest list · built after the 17 Nov close", "16 Nov150Saved after the 16 Nov close",
+    expect(opts.map((o) => o.textContent)).toEqual(["Latest · 17 Nov145Latest list · Built after the 17 Nov close", "16 Nov150Saved after the 16 Nov close",
       "13 Nov155Rules updated this day", "12 Nov−Not saved: the night's run did not store a list for this close", "11 Nov108First saved list"]);
     expect(opts[3].getAttribute("aria-disabled")).toBe("true");
-    expect(statusLine(SESSIONS[0])).toBe("Latest list · built after the 17 Nov close");
+    expect(statusLine(SESSIONS[0])).toBe("Latest list · Built after the 17 Nov close");
   });
   it("↓ skips the day not saved, Enter picks; a past date gives the gold pill, the day's figures and Back to the latest list; Esc closes", () => {
     render(<Bar />);
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · after the 17 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · After the 17 Nov close");
     expect(document.querySelector(".psx3-figs")!.textContent).toBe("145 companies · +9 joined · 14 left since 16 Nov");
     fireEvent.click(screen.getByRole("button", { name: /Latest · 17 Nov/ }));
     const box = screen.getByRole("listbox");
@@ -42,7 +43,7 @@ describe("P3: List as on", () => {
     fireEvent.keyDown(box, { key: "Enter" });
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(document.querySelector(".psx3-date")!.className).toContain("is-past");
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Past list · as it stood after the 16 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Past list · As it stood after the 16 Nov close");
     expect(document.querySelector(".psx3-figs")!.textContent).toBe("150 companies · +7 joined · 12 left since 13 Nov");
     fireEvent.click(screen.getByRole("button", { name: /16 Nov/ }));
     const b2 = screen.getByRole("listbox");
@@ -51,7 +52,7 @@ describe("P3: List as on", () => {
     fireEvent.keyDown(b2, { key: "Escape" });
     expect(screen.queryByRole("listbox")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Back to the latest list" }));
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · after the 17 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("Latest list · After the 17 Nov close");
   });
 });
 
@@ -93,9 +94,11 @@ describe("P5: columns", () => {
   const C = (key: string, band: string, format = "score"): PresetColumn => ({ key, label: key, format: format as PresetColumn["format"], band });
   const cols = [C("price", "Price & size", "num2"), C("market_cap", "Price & size", "cr"), C("prism_final", "FinLit Prism"), C("prism_quality", "FinLit Prism"), C("prism_st_score", "Technical views"),
     C("ret_3m", "Returns", "pct"), C("added_on", "On this list", "date"), C("since_added_pct", "On this list", "since"), C("since_then_pct", "After this list", "since"), C("momentum", "This screen", "num1")];
-  it("the Columns switches: Market cap, the pillars and Returns; a past date can add Latest price after Since then; nothing else is ever dropped", () => {
-    expect(shownColumns(cols, COLS_DEFAULT, true).map((c) => c.key)).toEqual(["price", "market_cap", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
-    expect(shownColumns(cols, { ...COLS_DEFAULT, cap: false, fund: false, tech: false, returns: true, latest: true }, true).map((c) => c.key))
+  it("the Columns switches: Market cap, the pillars, the trends and each return; a past date can add Latest price after Since then; nothing else is ever dropped", () => {
+    // task #504 (S19): Market cap starts off (still in Columns); switched on it comes back in its place. Task #555 (A8): single columns
+    expect(listColumns(cols, COLS_START, { past: true }).map((c) => c.key)).toEqual(["price", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
+    expect(listColumns(cols, { ...COLS_START, on: ["mcap"] }, { past: true }).map((c) => c.key)).toEqual(["price", "market_cap", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
+    expect(listColumns(cols, { on: ["r3"], show: { ...COLS_START.show, fund: false, tech: false } }, { past: true, latest: true }).map((c) => c.key))
       .toEqual(["price", "prism_final", "ret_3m", "added_on", "since_added_pct", "since_then_pct", "price_latest", "momentum"]);
   });
   it("a column with no figure on the date is named (NOT SAVED), never dropped; the dates' own columns never count", () => {
@@ -134,12 +137,12 @@ describe("P6, P8, P10", () => {
     rerender(<MemoryRouter><LeftDrop rows={[]} counts={{ on: 0, upto: 0, after: 42 }} asOn="2026-11-11" latest="2026-11-17" first="2026-11-11" mode="on" setMode={() => {}} /></MemoryRouter>);
     expect([...document.querySelectorAll(".psx3-seg button")].map((b) => b.textContent)).toEqual(["After 11 Nov 42"]);
   });
-  it("Expand table fills the window as a dialog with the crown, name and line; Esc closes it and the page scrolls again", () => {
+  it("Expand table fills the window as a dialog with the name and line (no crown, task #542 R3); Esc closes it and the page scrolls again", () => {
     const close = vi.fn();
-    render(<ExpandLayer title="Momentum leaders" crown line="Latest · 17 Nov · 145 companies · every column" onClose={close}><table><tbody><tr><td>x</td></tr></tbody></table></ExpandLayer>);
+    render(<ExpandLayer title="Momentum leaders" line="Latest · 17 Nov · 145 companies · Every column" onClose={close}><table><tbody><tr><td>x</td></tr></tbody></table></ExpandLayer>);
     const dlg = screen.getByRole("dialog", { name: "Momentum leaders: full table" });
-    expect(dlg.querySelector(".rms-shine")).toBeTruthy();
-    expect(dlg.textContent).toContain("Latest · 17 Nov · 145 companies · every column");
+    expect(dlg.querySelector(".rms-shine, svg")).toBeNull();
+    expect(dlg.textContent).toContain("Latest · 17 Nov · 145 companies · Every column");
     expect(document.body.style.overflow).toBe("hidden");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(close).toHaveBeenCalled();

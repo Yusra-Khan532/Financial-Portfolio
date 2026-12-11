@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
 import { addDays } from "./qresults";
 import { dayShort, sp, type Verdict, VERDICTS } from "./resultsPack";
+import { afterDot, capFirst } from "./dots";
 
 export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null };
 export type CalResp = { today: string; from: string; to: string; days: CalDayOut[]; meaning?: string };
@@ -17,6 +18,19 @@ export const useResultsCalendar = (from: string, to: string, symbols: string[] |
     queryFn: () => apiGet<CalResp>(`/api/results/calendar?from=${from}&to=${to}${only ? `&symbols=${encodeURIComponent(only)}` : ""}`),
   });
 };
+
+/** Task #542 (M21): "results due this week" has one meaning and one source on every page (Results, Market events & index): the companies our results
+ *  calendar has due from tomorrow to seven days ahead. Market events counted the data provider's own list from today to six days ahead, so it
+ *  said 2 while Results said 0. `later` is those due after the week. */
+export const AHEAD_DAYS = 60;
+export function dueThisWeek(days: readonly CalDayOut[], today: string): { week: number; later: number } {
+  const tomorrow = addDays(today, 1), end = addDays(today, 7);
+  let week = 0, later = 0;
+  for (const d of days) { if (!d.due || d.date < tomorrow) continue; if (d.date <= end) week += d.n; else later += d.n; }
+  return { week, later };
+}
+/** The calendar from tomorrow to AHEAD_DAYS ahead: the one range both pages ask useResultsCalendar for, so they share one query and its cache. */
+export const aheadRange = (today: string): [string, string] => [addDays(today, 1), addDays(today, AHEAD_DAYS)];
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -38,11 +52,11 @@ export function declaredByWeek(days: { date: string; n: number }[], today: strin
 /** The days still to come between `from` and `to` (both included), soonest first. */
 export const dueDays = (days: CalDayOut[], from: string, to: string) => days.filter((d) => d.due && d.date >= from && d.date <= to).sort((a, b) => a.date.localeCompare(b.date));
 /** "Mon 16 Nov · 2, Tue 17 Nov · 2, Wed 18 Nov · 3" */
-export const byDayLine = (days: { date: string; n: number }[]) => days.map((d) => `${dayShort(d.date)} · ${n0(d.n)}`).join(", ");
+export const byDayLine = (days: { date: string; n: number }[]) => days.map((d) => `${dayShort(d.date)} · ${capFirst(n0(d.n))}`).join(", ");
 
 /** The day picker's list: every day of the quarter with companies on it, up to today, newest first: "Sat 14 Nov · 687 declared". */
 export function pickerDays(days: CalDayOut[], today: string): { date: string; label: string }[] {
-  return days.filter((d) => d.date <= today).sort((a, b) => b.date.localeCompare(a.date)).map((d) => ({ date: d.date, label: `${dayShort(d.date)} · ${n0(d.n)} declared` }));
+  return days.filter((d) => d.date <= today).sort((a, b) => b.date.localeCompare(a.date)).map((d) => ({ date: d.date, label: `${dayShort(d.date)} · ${capFirst(n0(d.n))} declared` }));
 }
 
 /** The typical profit growth chip (Coming up): green above +0.5%, red below −0.5%, grey between. */
@@ -58,24 +72,30 @@ export function industryLines(industry: string | null | undefined): { main: stri
 
 /** The one line under the tiles that keeps the quarter in view (the quarter's figures are on Latest results). Basic sees the counts and which plan opens the rest. */
 export function quarterLine(fiscal: string, t: { declared: number; companies: number; medianRevenueYoY: number | null; medianProfitYoY: number | null; beatShare?: number | null }, locked: boolean): string {
-  if (locked || t.medianRevenueYoY == null) return `Quarter so far, ${fiscal}: ${n0(t.declared)} of ${n0(t.companies)} companies declared${locked ? " · the growth figures open on a paid plan" : ""}.`;
-  const beat = t.beatShare == null ? "" : ` · ${Math.round(t.beatShare)}% beat their industry`;
-  return `Quarter so far, ${fiscal}: typical revenue ${sp(t.medianRevenueYoY)} · typical profit ${sp(t.medianProfitYoY)}${beat}.`;
+  if (locked || t.medianRevenueYoY == null) return `Quarter so far, ${fiscal}: ${n0(t.declared)} of ${n0(t.companies)} companies declared${locked ? " · The growth figures open on a paid plan" : ""}.`;
+  const beat = t.beatShare == null ? "" : ` · ${capFirst(Math.round(t.beatShare))}% beat their industry`;
+  return `Quarter so far, ${fiscal}: typical revenue ${sp(t.medianRevenueYoY)} · Typical profit ${sp(t.medianProfitYoY)}${beat}.`;
 }
 
 /** The Last full day tile's sub-line and bar: "92 Strong or Good · 187 Poor or loss · 355 without figures yet". */
 export function lastDayLine(verdicts: Record<Verdict, number> | null | undefined, total: number, withNumbers: number): { sub: string; parts: { k: Verdict; n: number }[] } | null {
   if (!verdicts) return null;
   const good = verdicts.Strong + verdicts.Good, bad = verdicts.Poor + verdicts.Loss, none = Math.max(0, total - withNumbers);
-  return { sub: `${n0(good)} Strong or Good · ${n0(bad)} Poor or loss · ${n0(none)} without figures yet`, parts: VERDICTS.map((k) => ({ k, n: verdicts[k] })) };
+  return { sub: `${n0(good)} Strong or Good · ${capFirst(n0(bad))} Poor or loss · ${capFirst(n0(none))} without figures yet`, parts: VERDICTS.map((k) => ({ k, n: verdicts[k] })) };
 }
 
-/** The Your companies tile: how many of the member's companies (held or followed) have reported this quarter, and how many are due this week. */
-export function yoursTile(held: number, followed: number, reported: number, inQuarter: number, dueThisWeek: number): { value: string; unit: string; sub: string; tone: "good" | "mixed" | "plain" } {
+/** The Your companies tile: how many of the member's companies (held or followed) have reported this quarter, and how many are due this week.
+ *  Task #631 RS2: while their dates are being read, or when they could not be read, or when none of them has a date this quarter, the tile says
+ *  so; it never reads "0 of 0 reported" above "5 you hold · 2 you follow". */
+export type DatesState = "ready" | "loading" | "error";
+export function yoursTile(held: number, followed: number, reported: number, inQuarter: number, dueThisWeek: number, state: DatesState = "ready"): { value: string; unit: string; sub: string; tone: "good" | "mixed" | "plain" } {
   const total = held + followed;
   if (!total) return { value: "None", unit: "added yet", sub: "Add shares to your portfolio or a watchlist to follow their dates here.", tone: "plain" };
   const due = dueThisWeek ? `${n0(dueThisWeek)} due this week` : "none due this week";
-  const who = [held ? `${n0(held)} you hold` : "", followed ? `${n0(followed)} you follow` : ""].filter(Boolean).join(" · ");
+  const who = [held ? `${n0(held)} you hold` : "", followed ? `${n0(followed)} you follow` : ""].filter(Boolean).map(afterDot).join(" · ");
+  if (state === "loading") return { value: "…", unit: "reading dates", sub: `${who} · Reading their result dates…`, tone: "plain" };
+  if (state === "error") return { value: "–", unit: "dates not read", sub: `${who} · Their result dates could not be read just now`, tone: "plain" };
+  if (!inQuarter) return { value: "No dates", unit: "this quarter yet", sub: `${who} · None has a results date announced for this quarter yet`, tone: "plain" };
   const all = inQuarter > 0 && reported >= inQuarter;
-  return { value: all ? `All ${n0(inQuarter)}` : `${n0(reported)} of ${n0(inQuarter)}`, unit: "reported", sub: `${who} · ${due}`, tone: all ? "good" : reported ? "mixed" : "plain" };
+  return { value: all ? `All ${n0(inQuarter)}` : `${n0(reported)} of ${n0(inQuarter)}`, unit: "reported", sub: `${who} · ${capFirst(due)}`, tone: all ? "good" : reported ? "mixed" : "plain" };
 }

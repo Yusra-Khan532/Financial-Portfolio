@@ -27,7 +27,13 @@ BROAD = ("Corporate Catalysts & Growth Signals", "Industrial Manufacturing & Cap
 DISPLAY = {"Corporate Catalysts & Growth Signals": "Corporate developments", "Industrial Manufacturing & Capex": "Industrial manufacturing & capex"}
 SHORT = {"Industrial Manufacturing & Capex": "Manufacturing", "Corporate Catalysts & Growth Signals": "Corporate", "EV & Automotive Technology": "EV & auto",
          "Renewable Energy & Power": "Renewables", "Healthcare & Life Sciences": "Healthcare", "Solar Technology": "Solar", "Battery & Energy Storage": "Batteries",
-         "Mobile & Electronics Manufacturing": "Electronics", "Financial Services & Trading": "Finance & trading", "Defence & Aerospace": "Defence"}
+         "Mobile & Electronics Manufacturing": "Electronics", "Financial Services & Trading": "Finance & trading", "Defence & Aerospace": "Defence",
+         # task #495: the Extended directory's new themes
+         "Bioenergy, Recycling & Circular Economy": "Bioenergy & recycling", "Blockchain & Digital Assets": "Blockchain", "Capital Goods & Machinery": "Capital goods",
+         "Digital Platforms & Consumer Internet": "Consumer internet", "Fintech & Digital Payments": "Fintech", "Hydrogen, Carbon & Climate Technology": "Hydrogen & climate",
+         "Immersive Media & XR": "Media & XR", "IoT & Smart Infrastructure": "IoT", "Power Equipment & Energy Infrastructure": "Power equipment",
+         "Quantum & Frontier Computing": "Quantum", "Robotics, Automation & Industry 4.0": "Robotics", "Software, SaaS & IT Services": "Software & IT",
+         "Specialty Chemicals & Industrial Inputs": "Specialty chemicals", "Telecom & Network Infrastructure": "Telecom"}
 # The events of "What changed" (signals.py sorts every filing into one): the business ones first, as the pack lists them.
 EVENTS = ("order", "capacity", "partnership", "mna", "fundraise", "rating", "management", "legal")
 NEWS_DAYS = 90
@@ -38,7 +44,7 @@ QUOTES = 2
 _PRESS = re.compile(r"^a press release dated [^,]+, \d{4}, titled\s*[\"“']?", re.I)
 _LEAD = re.compile(r"^[\s\-–—·:'\"‘“]+")
 _NUMBERED = re.compile(r"^\d+[.)]\s+")
-_TRAIL = re.compile(r"\s*['\"’”]\s*\.?\s*$")
+_TRAIL = re.compile(r"\s*['\"’”]+\s*\.?\s*$")   # task #542: doubled closing quotes too ("...2015.''")
 
 
 def theme_of(name: Optional[str]) -> Optional[str]:
@@ -174,9 +180,10 @@ async def board(store, per_event: Optional[int] = FILINGS_PER_EVENT, per_theme: 
                          "ev": {k: v for k, v in events.items() if k in EVENTS}, "mac": c.get("macro_sector"), "sc": c.get("sector"), "ind": c.get("industry"),
                          "dd": r["doc_date"].isoformat() if r["doc_date"] else None, "pg": r["pages"], "grp": groups.get(r["symbol"])})
 
-    # themes: the stored buckets, merged as shown; counts from the rows, so a merged theme adds up
+    # themes: the directory's, merged as shown; counts from the rows, so a merged theme adds up. Task #495: every theme classify() can place a company
+    # in (keywords.themes_with: THEMES, then any other stored one), so a company placed in a new theme is listed and counted, never a missing key.
     themes: Dict[str, Dict[str, Any]] = {}
-    for name in K.BUCKETS:
+    for name in K.themes_with(t for r in out_rows for t in [r["th"], *r["sec"]]):
         t = theme_of(name)
         o = themes.setdefault(t, {"name": t, "label": label_of(t), "slug": theme_slug(t), "short": SHORT.get(t, label_of(t)), "broad": t in BROAD,
                                   "n": 0, "also": 0, "news": {"filings": 0, "positive": 0, "negative": 0}, "verify": [], "merged": []})

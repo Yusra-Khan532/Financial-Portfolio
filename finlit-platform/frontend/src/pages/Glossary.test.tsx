@@ -18,11 +18,12 @@ describe("Glossary, as the pack draws it", () => {
     expect(within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByText("Glossary")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeTruthy();
     expect(screen.getByText("1,261 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
-    for (const l of ["Insights & blog →", "FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
-    expect(screen.getByPlaceholderText('Search 1,261 terms, for example "P/E", "Sold off" or "Company size"')).toBeTruthy();
+    for (const l of ["FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");   // founder, 6 Dec 2026: always listed, with or without posts
+    expect(screen.getByPlaceholderText('Search 1,261 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
-    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Updated this update")]).toEqual(["Terms1,261from A to Z", "Topics20pick one on the left", "New this update820including the team's 1,000-term glossary", "Updated this update54renamed or rewritten"]);
+    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,261from A to Z", "Topics20pick one on the left", "New this update820including the team's 1,000-term glossary", "Rewritten this update54renamed or rewritten"]);
     expect(screen.getByText("For education only; not investment, tax or legal advice.")).toBeTruthy();
     expect(screen.getByText("Definitions are for education only. FinLit Ventures is a technology company and is not registered with SEBI as an investment adviser or research analyst.")).toBeTruthy();
     expect(screen.getByRole("region", { name: "Questions about this page" })).toBeTruthy();
@@ -31,7 +32,7 @@ describe("Glossary, as the pack draws it", () => {
     open();
     expect(screen.getByRole("button", { name: /Browse A to Z/, pressed: true })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "A" })).toBeTruthy();
-    expect(screen.getByText("66 terms · select a term to open it")).toBeTruthy();
+    expect(screen.getByText("66 terms · Select a term to open it")).toBeTruthy();
     const first = screen.getByRole("button", { name: /Absolute and annualised return/ });
     expect(first.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("50% over five years is about 8.4% a year.")).toBeTruthy();
@@ -43,24 +44,24 @@ describe("Glossary, as the pack draws it", () => {
     const other = screen.getByText("Other letters").parentElement as HTMLElement;
     expect(within(other).getByRole("button", { name: "B 69" })).toBeTruthy();
     fireEvent.click(within(other).getByRole("button", { name: "S 120" }));
-    expect(screen.getByText("120 terms · select a term to open it")).toBeTruthy();
+    expect(screen.getByText("120 terms · Select a term to open it")).toBeTruthy();
   });
   it("lists the topics with their counts, and a topic narrows the letters", () => {
     open();
     const side = screen.getByRole("complementary", { name: "Topics" });
     expect(within(side).getByRole("button", { name: "All topics 1,261", pressed: true })).toBeTruthy();
-    expect(within(side).getByRole("button", { name: "Funds, bonds and derivatives 97" })).toBeTruthy();
+    expect(within(side).getByRole("button", { name: "Mutual funds, ETFs, bonds and derivatives 97" })).toBeTruthy();
     fireEvent.click(within(side).getByRole("button", { name: "Banks and lenders 88" }));
     expect(screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).every((li) => li.textContent?.includes("Banks and lenders"))).toBe(true);
   });
   it("FinLit words and New and updated show their own lists", () => {
     open();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^FinLit words/ }));
-    expect(screen.getByText("35 terms · select a term to open it")).toBeTruthy();
+    expect(screen.getByText("35 terms · Select a term to open it")).toBeTruthy();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
-    expect(screen.getByText("874 terms · select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34
+    expect(screen.getByText("874 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34
     const names = screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).map((li) => li.querySelector(".gp-badge")?.textContent);
-    expect(names.slice(0, 820).every((b) => b === "New")).toBe(true);
+    expect(names.slice(0, 820).every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them
     expect(names.slice(820).every((b) => b === "Updated")).toBe(true);
   });
   it("finds a term from the search box, and Ctrl K puts the cursor there", () => {
@@ -68,9 +69,9 @@ describe("Glossary, as the pack draws it", () => {
     const box = screen.getByRole("searchbox", { name: "Search the glossary" });
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     expect(document.activeElement).toBe(box);
-    fireEvent.change(box, { target: { value: "Sold off" } });
-    expect(screen.getByRole("heading", { level: 2, name: "Results for “Sold off”" })).toBeTruthy();
-    expect(screen.getAllByRole("button", { name: /Industry states \(Sold off/ }).length).toBeGreaterThan(0);
+    fireEvent.change(box, { target: { value: "Below trend" } });
+    expect(screen.getByRole("heading", { level: 2, name: "Results for “Below trend”" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: /Industry states \(Below trend/ }).length).toBeGreaterThan(0);
   });
   it("opens one term on its own address", () => {
     open("/glossary/company-size-bands-mega-cap-to-nano-cap");   // a renamed term keeps its old address, so links already shared still open it
@@ -80,3 +81,18 @@ describe("Glossary, as the pack draws it", () => {
   });
 });
 void rows;
+
+describe("founder, 6 Dec 2026: the Glossary's Blog link is always there", () => {
+  it("shows \"Insights & blog →\" with a live post and while every post is a draft", async () => {
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const at = (posts: { status: string }[]) => {
+      const qc = new QueryClient(); qc.setQueryData(["content"], posts);
+      return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={["/glossary"]}><Routes><Route path="/glossary" element={<GlossaryPage />} /></Routes></MemoryRouter></QueryClientProvider>);
+    };
+    at([{ status: "PUBLISHED" }]);
+    expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");
+    cleanup();
+    at([{ status: "DRAFT" }]);
+    expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");
+  });
+});

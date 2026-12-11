@@ -10,20 +10,20 @@ const T = (name: string) => TERMS.find((t) => t.term === name)!;
 describe("the pack's figures", () => {
   it("task #381: 1,261 terms, 20 topics, 820 new and 54 updated (the team's 1,000-term glossary added 812 and updated 20), 35 FinLit words", () => {
     expect(C).toEqual({ terms: 1261, topics: 20, added: 820, updated: 54, finlit: 35 });
-    expect(tiles(C)).toEqual([{ k: "Terms", v: 1261, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one on the left" }, { k: "New this update", v: 820, s: "including the team's 1,000-term glossary" }, { k: "Updated this update", v: 54, s: "renamed or rewritten" }]);
+    expect(tiles(C)).toEqual([{ k: "Terms", v: 1261, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one on the left" }, { k: "New this update", v: 820, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: 54, s: "renamed or rewritten" }]);
     expect(tabs(C).map((t) => [t.title, t.sub])).toEqual([["Browse A to Z", "All 1,261 terms, by letter or topic"], ["FinLit words", "35 terms behind the scores and labels"], ["New and updated", "874 terms added or changed"]]);
     expect(DESC(1261)).toBe("1,261 investing terms in plain words: what each means, why it matters, how to use it, and its formula.");   // one line (founder, 22 Nov 2026)
-    expect(SEARCH_HINT(1261)).toBe('Search 1,261 terms, for example "P/E", "Sold off" or "Company size"');
+    expect(SEARCH_HINT(1261)).toBe('Search 1,261 terms, for example "P/E", "Below trend" or "Company size"');
   });
   it("letter A holds 66 terms (21 as drawn, plus the 1,000-term glossary of task #381), ATR among them marked Updated; the topic counts follow the data", () => {
     const n = letterCounts(TERMS, LETTERS, {});
     expect(n.A).toBe(66);                                              // task #381: the 1,000-term glossary added 45 terms under A
     expect({ "0–9": n["0–9"], B: n.B, C: n.C, D: n.D, S: n.S, Z: n.Z }).toEqual({ "0–9": 1, B: 69, C: 139, D: 92, S: 120, Z: 3 });
-    expect(countLine(pick(TERMS, { letter: "A" }).length)).toBe("66 terms · select a term to open it");
+    expect(countLine(pick(TERMS, { letter: "A" }).length)).toBe("66 terms · Select a term to open it");
     expect(pick(TERMS, { letter: "A" })[0].term).toBe("Absolute and annualised return");
     expect(badge(T("Average true range (ATR)"))).toBe("Updated");
     const topic = (x: string) => TERMS.filter((t) => t.topic === x).length;
-    expect([topic("Banks and lenders"), topic("Funds, bonds and derivatives"), topic("FinLit words"), topic("Valuation")]).toEqual([88, 97, 35, 74]);
+    expect([topic("Banks and lenders"), topic("Mutual funds, ETFs, bonds and derivatives"), topic("FinLit words"), topic("Valuation")]).toEqual([88, 97, 35, 74]);
     expect(firstLetter({ "0–9": 0, A: 3 }, ["0–9", "A"])).toBe("A");
   });
 });
@@ -31,7 +31,7 @@ describe("the pack's figures", () => {
 describe("board 03: the change list is applied", () => {
   it("the seven new terms and the five renamed ones are there, and the old names are gone", () => {
     for (const n of ["Stock stages (Accumulation, Advancing, Distribution, Declining)", "Stocks rising (industry breadth)", "Last bounce", "Result verdict (Strong, Good, Weak, Poor)", "Moves like (independent bets)", "Moves with the rest", "Portfolio score and diversification score"]) expect(T(n)?.change, n).toBe("new");
-    for (const n of ["Company size (Large, Mid, Small, Micro)", "Industry states (Sold off, Bouncing back, Rising together, Losing steam, No clear signal)", "Bouncing back (and Bouncing back after a crash)", "Crash (capitulation)", "Standout (strong and early)"]) expect(T(n)?.change, n).toBe("updated");
+    for (const n of ["Company size (Large, Mid, Small, Micro)", "Industry states (Below trend, Bouncing back, Rising together, Losing steam, No clear signal)", "Bouncing back (and Bouncing back after a deep fall)", "Capitulation (deep fall)", "Standout (strong and early)"]) expect(T(n)?.change, n).toBe("updated");
     for (const old of ["Company size bands (mega cap to nano cap)", "Sector signal states (Washout, Thrust, Confirmed, Fading)", "Breadth thrust (C and CAP)", "Capitulation and higher-low share", "Leader flag"]) expect(TERMS.some((t) => t.term === old), old).toBe(false);
   });
   it("the three before-and-after examples read as the pack's After", () => {

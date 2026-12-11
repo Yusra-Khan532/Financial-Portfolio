@@ -6,11 +6,13 @@ import { TOOL_GROUPS } from "../lib/mobileNav";
 import { isNew, offeredTo } from "../lib/nav";
 import { useIsGold } from "../lib/planGate";
 import { useDocTitle } from "../lib/title";
+import { usePlanLocked } from "../components/Gate";
 import "../styles/all-tools.css";
 
 export function AllToolsPage() {
   useDocTitle("All tools", "Every FinLit screener, company report, chart and calculator, by what it is for.");
   const gold = useIsGold();
+  const goldLocked = usePlanLocked("gold");   // task #542 item 16: the Gold tag (with a lock) only for a reader whose plan does not include the tool
   return (
     <div className="atl wrap">
       <div className="atl-h"><h1 className="ui-title">All tools</h1><p>Every screener, report, chart and calculator on FinLit, by what it is for.</p></div>
@@ -20,8 +22,8 @@ export function AllToolsPage() {
           <div className="atl-grid">
             {g.items.filter(offeredTo(gold)).map((it) => (
               <Link key={it.to} to={it.to} className="atl-t">
-                <span className="atl-i"><Icon name={it.icon} /></span><b>{it.label}</b>
-                {it.gold ? <em className="atl-tag gold">Gold</em> : isNew(it) ? <em className="atl-tag new">New</em> : null}
+                <span className="atl-i"><Icon name={it.icon} /></span><b>{it.label}</b>{it.sub && <small className="atl-s" title={it.sub}>{it.sub}</small>}
+                {it.gold && goldLocked ? <em className="atl-tag gold"><Icon name="lock" />Gold</em> : isNew(it) ? <em className="atl-tag new">New</em> : null}
               </Link>
             ))}
           </div>

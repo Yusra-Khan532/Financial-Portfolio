@@ -139,6 +139,39 @@ describe("Order Flow > Flow board", () => {
   });
 });
 
+describe("Order Flow > Strategy backtest tab", () => {
+  beforeEach(() => { access = { access: true, reason: "granted", expiresAt: null, signals: false }; flow = SNAP; });
+  afterEach(() => { vi.unstubAllGlobals(); });
+  it("is listed after Stock zones, before Trading journal, and opens the backtest of one stock", async () => {
+    wrap("/lab/flow?view=backtest"); await settle();
+    const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
+    expect(tabs[0]).toBe("Market depth");   // other Lab tabs may sit anywhere between; this tab's own place is checked
+    expect(tabs.indexOf("Strategy backtest")).toBeGreaterThan(tabs.indexOf("Stock zones")); expect(tabs.indexOf("Strategy backtest")).toBeLessThan(tabs.indexOf("Trading journal"));
+    const tab = screen.getByRole("link", { name: "Strategy backtest" });
+    expect(tab.getAttribute("href")).toBe("/lab/flow?view=backtest");
+    expect(tab.getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("heading", { name: "Strategy backtest" })).toBeTruthy();
+    expect((fetch as unknown as { mock: { calls: string[][] } }).mock.calls.some((c) => String(c[0]).includes("/api/lab/backtest/RELIANCE?exit=trail3"))).toBe(true);
+  });
+});
+
+describe("Order Flow > Setup scanner tab", () => {
+  beforeEach(() => { access = { access: true, reason: "granted", expiresAt: null, signals: false }; flow = SNAP; });
+  afterEach(() => { vi.unstubAllGlobals(); });
+  it("is listed after Strategy backtest, before Trading journal, and opens the evening scan", async () => {
+    wrap("/lab/flow?view=scanner"); await settle();
+    const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
+    expect(tabs[0]).toBe("Market depth");   // other Lab tabs may sit anywhere between; this tab's own place is checked
+    expect(tabs.indexOf("Setup scanner")).toBeGreaterThan(tabs.indexOf("Strategy backtest")); expect(tabs.indexOf("Strategy backtest")).toBeGreaterThan(-1);
+    expect(tabs.indexOf("Setup scanner")).toBeLessThan(tabs.indexOf("Trading journal"));
+    const tab = screen.getByRole("link", { name: "Setup scanner" });
+    expect(tab.getAttribute("href")).toBe("/lab/flow?view=scanner");
+    expect(tab.getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("heading", { name: "Setup scanner" })).toBeTruthy();
+    expect((fetch as unknown as { mock: { calls: string[][] } }).mock.calls.some((c) => String(c[0]).includes("/api/lab/scanner"))).toBe(true);
+  });
+});
+
 describe("helpers", () => {
   it("formats changes with a real minus sign and a dash for unknown", () => {
     expect(pct(6.481)).toBe("+6.48%");
@@ -151,5 +184,30 @@ describe("helpers", () => {
     expect(marketLive(new Date("2026-11-25T10:10:00Z"))).toBe(true);    // 15:40 IST
     expect(marketLive(new Date("2026-11-25T10:11:00Z"))).toBe(false);
     expect(marketLive(new Date("2026-11-29T05:00:00Z"))).toBe(false);   // Sunday
+  });
+});
+
+describe("Order Flow > Stock radar", () => {
+  beforeEach(() => { access = { access: true, reason: "granted", expiresAt: null, signals: false }; flow = SNAP; });
+  it("is a tab after Stock zones (before Trading journal), and draws the stock with the most facts from the board's own snapshot", async () => {
+    wrap("/lab/flow?view=radar"); await settle();
+    const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
+    expect(tabs[0]).toBe("Market depth");   // other Lab tabs may sit anywhere between; this tab's own place is checked
+    expect(tabs.indexOf("Stock radar")).toBeGreaterThan(tabs.indexOf("Stock zones")); expect(tabs.indexOf("Stock radar")).toBeLessThan(tabs.indexOf("Trading journal"));
+    expect(screen.getByRole("link", { name: "Stock radar" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("heading", { name: "Stock radar" })).toBeTruthy();
+    expect(document.querySelector(".srad-main .srad-svg")!.getAttribute("aria-label")).toMatch(/^Stock radar\. POLICYBZR \(rising, 5 of 5 facts\)/);
+    expect((fetch as unknown as { mock: { calls: string[][] } }).mock.calls.every((c) => /\/api\/lab\/(access|flow)$/.test(String(c[0])))).toBe(true);   // no route of its own
+  });
+  it("its own method is named for the radar, so it does not read as a second copy of the page's \"How it is worked out\"", async () => {
+    wrap("/lab/flow?view=radar"); await settle();
+    const summaries = [...document.querySelectorAll("details.oflow-how summary")].map((s) => s.textContent);
+    expect(summaries).toEqual(["How the radar is worked out", "How it is worked out"]);
+  });
+  it("before the first snapshot it says when one comes", async () => {
+    flow = { ready: false, reason: "The first snapshot is taken in the next market session (every few minutes, 09:15 to 15:30 IST, weekdays)." };
+    wrap("/lab/flow?view=radar"); await settle();
+    expect(screen.getByRole("heading", { name: "No snapshot yet" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Stock radar" })).toBeNull();
   });
 });

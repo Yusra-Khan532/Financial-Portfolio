@@ -131,7 +131,8 @@ export function Chips({ chips, unset }: { chips: [string, string][]; unset: (k: 
 
 /** The search box of a list. */
 export function Search({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  return <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company in this list" aria-label="Search in this list" value={value} autoComplete="off" onChange={(e) => onChange(e.target.value)} /></label>;
+  // task #505 (D12): it filters this list (the page top's search jumps to a company anywhere in Discover), and says so
+  return <label className="dbx-q">{Ico.search}<input type="search" placeholder="Filter this list" aria-label="Filter this list by company name or ticker" value={value} autoComplete="off" onChange={(e) => onChange(e.target.value)} /></label>;
 }
 
 // ------------------------------------------------------------------------------------------------ the shared lists
@@ -167,7 +168,7 @@ export function pickIndustry(v: string, rows: Nse[]): Partial<TState> {
   const r = rows.find((x) => x.ind === v);
   return { ind: v, sct: r?.sct ?? "", mac: r?.mac ?? "", page: 0 };
 }
-const SIZE_LONG: Record<CompanySize, string> = { large: "Large · above ₹75,000 cr", mid: "Mid · ₹25,000–75,000 cr", small: "Small · ₹10,000–25,000 cr", micro: "Micro · below ₹10,000 cr" };
+const SIZE_LONG: Record<CompanySize, string> = { large: "Large · Above ₹75,000 cr", mid: "Mid · ₹25,000–75,000 cr", small: "Small · ₹10,000–25,000 cr", micro: "Micro · Below ₹10,000 cr" };
 export const sizeItems = (S: Pick<TState, "size">, cnt: (p: Partial<TState>) => number): Opt[] =>
   [{ v: "", t: "Any size", c: cnt({ size: "" }), sel: !S.size }, ...(Object.keys(SIZE_LONG) as CompanySize[]).map((k) => ({ v: k, t: SIZE_LONG[k], c: cnt({ size: k }), sel: S.size === k }))];
 export const stageItems = (S: Pick<TState, "stage">, cnt: (p: Partial<TState>) => number): Opt[] =>

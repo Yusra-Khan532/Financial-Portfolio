@@ -3,11 +3,13 @@
 // traded a day) filled and sortable, filters open with the 12 most used categories, and no price provider named anywhere.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { EtfItem, EtfList as ListOut } from "../lib/etf";
 
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
-vi.mock("../components/Info", () => ({ Info: () => null }));
+vi.mock("../components/Info", () => ({ Info: () => <button type="button" className="info" aria-label="What is it?">i</button> }));   // task #542: the i stands in, so its place in the heading is checked
 vi.mock("../components/PageHeader", () => ({ PageHeader: ({ title }: { title: string }) => <h1>{title}</h1> }));
 const listed: { data: ListOut | undefined } = { data: undefined };
 vi.mock("../lib/etf", async (orig) => ({ ...(await orig<typeof import("../lib/etf")>()), useEtfList: () => ({ data: listed.data, isLoading: false, isError: false, isFetching: false, refetch: () => undefined }) }));
@@ -110,3 +112,26 @@ describe("ETF list (task #133)", () => {
     expect(bar.compareDocumentPosition(document.querySelector(".etf-tw")!) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 });
+
+// Task #542 (live check): R1, the headings 12 px semibold, the figure columns' too (.etf-table .num set them 14 px); R4, a narrow figure heading at
+// 390 px ("5 years", "Expense ratio") put its i alone on a line below: the heading and its i now share one row (.etf-hw), the i after the last word.
+describe("task #542: the ETF table's headings", () => {
+  const css = readFileSync(join(__dirname, "../styles/etf.css"), "utf8");
+  it("every heading with an i holds the button and the i together in one row", () => {
+    open();
+    const withI = [...document.querySelectorAll(".etf-table thead th")].filter((th) => th.querySelector(".info"));
+    expect(withI.length).toBeGreaterThanOrEqual(5);
+    for (const th of withI) {
+      const hw = th.querySelector(":scope > .etf-hw")!;
+      expect(hw, th.textContent!).toBeTruthy();
+      expect([...hw.children].map((e) => e.className.split(" ")[0])).toEqual(["etf-sort", "info"]);
+    }
+    expect(css).toMatch(/\.etf-table thead \.etf-hw \{ display: inline-flex; align-items: last baseline;/);
+    expect(css).toMatch(/\.etf-table thead \.etf-hw > :first-child \{ min-width: 0; text-align: right; \}/);
+  });
+  it("headings are 12 px semibold, the figure columns' too", () => {
+    expect(css).toMatch(/\.etf-table thead th \{ font-size: var\(--fs-12\); font-weight: 600;/);
+    expect(css).toMatch(/\.etf-table thead \.num \{[^}]*font-size: var\(--fs-12\);/);
+  });
+});
+

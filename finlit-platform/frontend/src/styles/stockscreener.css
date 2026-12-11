@@ -5,7 +5,6 @@
 .ssw-eyebrow { margin: 0 0 6px; font: 700 var(--fs-12) var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .ssw-head h1 { margin: 0; font-size: var(--fs-page-title); line-height: var(--lh-32); }
 .ssw-lead { margin: 8px 0 16px; font-size: var(--fs-16, 16px); color: var(--text); max-width: 880px; line-height: 1.5; }
-.fst.fst-bare { margin: 0; width: max-content; max-width: 100%; }
 
 /* tier tags */
 .ssr-tier { display: inline-block; padding: 1px 6px; border-radius: var(--ui-r-mark); font: 700 var(--fs-12)/1.5 var(--sans); letter-spacing: .05em; border: 1px solid var(--border-strong); color: var(--muted); background: var(--s2); vertical-align: 1px; white-space: nowrap; }
@@ -77,7 +76,7 @@
 .ssw-rl { display: grid; gap: 6px; margin: 12px 0 4px; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s2); }
 .ssw-rl b { font: 600 var(--fs-14) var(--sans); } .ssw-rl small { color: var(--muted); font-size: var(--fs-13); line-height: 1.4; }
 .ssw-rb { width: 100%; justify-content: center; gap: 8px; min-height: 40px; padding-inline: 10px; font-size: var(--fs-13); white-space: nowrap; }
-.ssw-rb .ico { width: 16px; height: 16px; flex: none; }
+.ssw-rb .ico { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 
 /* a rule card */
 .ssr-rule { border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); padding: 10px 12px; margin-bottom: 10px; }
@@ -145,13 +144,13 @@
 .ssw-zero { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 12px 14px; border-radius: var(--r-ctl); background: var(--gold-soft); font-size: var(--fs-13); }
 
 /* the table */
-.ssw-t.scr-t thead tr.ssw-band th { padding: 7px 12px 3px; font: 700 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; border-bottom: 0; background: var(--s2); }
+.ssw-t.scr-t thead tr.ssw-band th { padding: 7px 12px 3px; font: 600 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; border-bottom: 0; background: var(--s2); }   /* task #542 (R1): headers 12 px semibold */
 .ssw-t.scr-t thead tr.ssw-hd th { vertical-align: bottom; background: var(--s2); white-space: normal; line-height: 1.25; }
 .ssw-t.scr-t thead th.rb, .ssw-t.scr-t td.rb { background: color-mix(in srgb, var(--gold) 9%, var(--s1)); }
 .ssw-t.scr-t thead tr.ssw-band th.rb { color: var(--gold); }
 .ssw-t.scr-t thead th button { display: inline-flex; align-items: baseline; gap: 3px; max-width: 120px; white-space: normal; text-align: inherit; }
 .ssw-t.scr-t thead th small { display: block; font: 500 var(--fs-12) var(--sans); color: var(--muted); margin-top: 2px; text-transform: none; letter-spacing: 0; }
-.ssw-t.scr-t thead tr.ssw-hd th button { text-transform: none; letter-spacing: 0; font: 600 var(--fs-13)/1.25 var(--sans); color: var(--text); }
+.ssw-t.scr-t thead tr.ssw-hd th button { text-transform: none; letter-spacing: 0; font: 600 var(--fs-12)/1.25 var(--sans); color: var(--text); }   /* task #542 (R1): headers 12 px semibold */
 .ssw-t.scr-t thead th .ar { color: var(--faint); font-size: var(--fs-12); }
 .ssw-t.scr-t thead th[aria-sort] .ar { color: var(--gold); }
 .ssw-t.scr-t td { font-variant-numeric: tabular-nums; }
@@ -200,11 +199,11 @@
 .ssf { margin: 12px 0 4px; }
 .ssf-t { width: 100%; border-collapse: collapse; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
 .ssf-t th, .ssf-t td { padding: 7px 4px; border-bottom: 1px solid var(--border); text-align: right; }
-.ssf-t thead th { font: 700 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ssf-t thead th { font: 600 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }   /* task #542 (R1): headers 12 px semibold */
 .ssf-t th[scope="row"], .ssf-t thead th:first-child { text-align: left; font-weight: 500; }
 .ssf-t th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: var(--fs-13); color: var(--text); background: none; }
 .ssf-t td { background: none; }
-.ssf-t thead th:first-child { font-weight: 700; }
+.ssf-t thead th:first-child { font-weight: 600; }   /* task #542 (R1): headers 12 px semibold */
 .ssf-t tr.is-rule th[scope="row"] { font-weight: 700; color: var(--text); }
 .ssf-ok { color: var(--gain); } .ssf-no { color: var(--loss); }
 .ssf-mid { color: var(--muted); }
@@ -277,7 +276,7 @@
 /* Minimize Your rules (task #140): the × in the panel's heading hides the panel; the toggle above brings it back (on a wide screen the results then use the full width). */
 .ssw-rmin { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 auto; border: 1px solid var(--border); border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer; }
 .ssw-rmin:hover, .ssw-rmin:focus-visible { color: var(--text); border-color: var(--text); }
-.ssw-rmin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ssw-rmin svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-linecap: round; }
 .ssw-rdone { display: none; }
 .ssw-work.rules-min { grid-template-columns: minmax(0, 1fr); }
 .ssw-work.rules-min .ssw-rules { display: none; }

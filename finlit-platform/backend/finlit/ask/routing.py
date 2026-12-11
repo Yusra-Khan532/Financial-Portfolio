@@ -73,7 +73,20 @@ _ISSUE = re.compile(r"\b(issues?|problems?|red ?flags?|risks?|concerns?|worr(?:y
 _SECTORS_Q = re.compile(r"\b(sectors?|sectoral|industries|industry groups?|sector pulse|sector rotation|rotation|breadth|washout|thrust (?:c|cap)"
                         r"|leading (?:sectors?|industries)|lagging (?:sectors?|industries))\b", re.I)
 
-TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors")
+# Task #563: a question asking for risk figures (beta, volatility, correlation, contribution to risk) of named shares, a portfolio, an index or the
+# rupee: FinLit's risk tools first (ask/risk.py), never worked out from memory. "What is beta?" alone stays a concept question.
+_RISK = re.compile(r"\b(betas?|volatility|volatile|standard deviation|std\.? dev|correlations?|correlated|correlate|co-?variance|variance"
+                   r"|risk contributions?|contribut(?:es|ion|ions) to (?:risk|variance|volatility)|diversification benefit)\b", re.I)
+_RISK_ON = re.compile(r"(\d ?%|\d ?/ ?\d|\bportfolio|\bholdings?\b|\bnifty|\bsensex|\bindex|\bindices|\busd|\binr\b|\brupee|\bdollar)", re.I)
+
+# Task #561: a screen across many companies by who owns them ("Nifty 50 stocks where MF ownership rose and FPI fell", "promoter pledge up 5 pts
+# in the Nifty 500"): the shareholding screen first. "MF ownership" there is a holder, not a fund question, so it does not make it one.
+_HOLDINGS = re.compile(
+    r"\b(?:promoters?|fiis?|fpis?|diis?|mfs?|mutual funds?|institutional|foreign|domestic|retail|public)\s+(?:holdings?|ownership|stakes?|shareholding)"
+    r"|\b(?:promoters?\s+)?pledges?d?\b|\bencumbr|\bshareholding (?:change|changes|moves?|screen|pattern)|\block-?ins?\b", re.I)
+_MANY = re.compile(r"\b(nifty|sensex|index|stocks|companies|names|which|list|screen|across)\b", re.I)
+_FUND_ONLY = re.compile(r"\b(?:mfs?|mutual funds?)\s+(?:holdings?|ownership|stakes?|shareholding)\b", re.I)
+TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors", "holdings", "risk")
 # Task #254 rework (the owner, 19 Nov): the order a company question is answered from. The system prompt states it once; the note repeats it per question.
 COMPANY_ORDER = ["the company's investor presentation", "its results (the results filing, with FinLit's results figures)",
                  "its earnings calls (the call transcript)", "news and the web pages of the team's directory (Moneycontrol first)",
@@ -116,11 +129,17 @@ def classify(question: str, named_company: bool = False, on_company_page: bool =
         got.add("concept")
     if named_company:
         got.discard("concept")
+    if _HOLDINGS.search(q) and _MANY.search(q):
+        got.add("holdings")
+        if "funds" in got and not _FUNDS.search(_FUND_ONLY.sub(" ", q)):
+            got.discard("funds")                               # "MF ownership rose" names a holder, not a fund question
     named_sectors = [f"sector:{k}" for k, rx in _SECTORS.items() if rx.search(q)]
     if not named_sectors and _SECTORS_Q.search(q):
         got.add("sectors")
+    if _RISK.search(q) and (named_company or _RISK_ON.search(q)):          # task #563
+        got.add("risk")
     # A question for a meaning inside a field ("what is the repo rate", "SIP kya hai", "what is DCF") belongs to that field: its sites explain it.
-    if "concept" in got and got & {"economy", "valuation", "regulation", "funds", "sectors"}:
+    if "concept" in got and got & {"economy", "valuation", "regulation", "funds", "sectors", "risk"}:
         got.discard("concept")
     return [t for t in TYPES if t in got] + named_sectors
 
@@ -129,7 +148,7 @@ def classify(question: str, named_company: bool = False, on_company_page: bool =
 # questions and the company disclaimer, because a question naming no other company kept the page's company. A question about a field (the economy,
 # sectors, a named sector, the market, funds, rules, valuation methods, or what a term means) is not about the pinned company unless it points at
 # it ("this company", "here", "its margins").
-_FIELDS = {"economy", "sectors", "funds", "regulation", "valuation", "concept"}
+_FIELDS = {"economy", "sectors", "funds", "regulation", "valuation", "concept", "risk"}
 _MARKET_Q = re.compile(r"\b(nifty|sensex|the market|markets|stock market|share market|bazaar|bazar|indices|bank nifty|midcap index|smallcap index"
                        r"|fii flows?|dii flows?)\b", re.I)
 _ECONOMY_WORDS = re.compile(r"\b(rbi|reserve bank|repo|inflation|mehngai|mahangai|cpi|wpi|gdp|monetary policy|union budget|fiscal|rupee|bond yields?"
@@ -144,6 +163,10 @@ def off_company(question: str) -> bool:
     if _POINTS_AT.search(q):
         return False
     kinds = classify(q)
+    # founder check 29 Nov: "How was the last quarter's CPI inflation?" is about the economy; "quarter" alone made it look like a company's results.
+    # A question that names no company (the caller checks), does not point at one, and carries an economy word is a field question.
+    if "economy" in kinds and _ECONOMY_WORDS.search(q):
+        return True
     if "financials" in kinds or "company" in kinds:
         return False
     return bool(_FIELDS & set(kinds)) or any(k.startswith("sector:") for k in kinds) or bool(_MARKET_Q.search(q) or _ECONOMY_WORDS.search(q))
@@ -152,7 +175,7 @@ def off_company(question: str) -> bool:
 # ------------------------------------------------------------------------------------------------ 2. where each kind is answered from
 ROUTES: Dict[str, Dict[str, object]] = {
     "company": {"label": "a company",
-                "finlit": ["read_company_document", "get_company_card", "get_company_section", "get_finlit_prism"],
+                "finlit": ["read_company_document", "search_company_filings", "get_company_card", "get_company_section", "get_finlit_prism"],
                 "sites": COMPANY_SITES},
     "economy": {"label": "the economy",
                 "finlit": ["get_india_economy"],
@@ -176,12 +199,20 @@ ROUTES: Dict[str, Dict[str, object]] = {
     "funds": {"label": "mutual funds",
               "finlit": ["search_funds", "get_fund_details", "get_my_funds"],
               "sites": ["amfiindia.com", "sebi.gov.in", "morningstar.com", "nism.ac.in"]},
+    "holdings": {"label": "ownership moves across an index",
+                 "finlit": ["screen_shareholding", "get_shareholding", "get_company_section"],
+                 "sites": ["nseindia.com", "bseindia.com", "trendlyne.com", "moneycontrol.com"]},
     "sectors": {"label": "sectors and industries",
-                "finlit": ["get_sector_pulse", "get_sector_rotation"],
+                "finlit": ["get_sector_pulse", "get_sector_rotation", "get_sector_history"],
                 "sites": ["nseindia.com", "business-standard.com", "economictimes.indiatimes.com", "livemint.com"]},
+    # task #563: beta, volatility and correlations are worked out by FinLit's risk tools from FinLit's own series
+    "risk": {"label": "risk figures (beta, volatility, correlation: work them out with these tools, never from memory, and give the lookback, "
+                      "frequency and as-of date the tool states)",
+             "finlit": ["portfolio_risk", "get_market_series", "get_my_portfolio"],
+             "sites": ["nseindia.com", "rbi.org.in"]},
 }
 # A sector question also reads the sector's own measures; its sites are the directory's sector sources, then the business press.
-SECTOR_FINLIT = ["get_sector_pulse", "get_sector_rotation", "get_finance_framework"]   # task #349 PR 5: the sector pages first
+SECTOR_FINLIT = ["get_sector_pulse", "get_sector_rotation", "get_sector_history", "get_finance_framework"]   # task #349 PR 5: the sector pages first; #562: their history
 SECTOR_PRESS = ["business-standard.com", "economictimes.indiatimes.com", "livemint.com"]
 SECTOR_LABEL = {"insurance": "insurance", "pharma": "pharma and healthcare", "energy_power": "power and energy", "metals_chemicals": "metals and mining",
                 "real_estate": "real estate and housing", "auto": "automobiles", "it": "IT services", "rural_agri": "rural and farm finance"}

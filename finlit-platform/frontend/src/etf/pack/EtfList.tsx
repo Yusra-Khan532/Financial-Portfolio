@@ -10,7 +10,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Tip } from "../../components/sectors/pack/Common";
-import { num } from "../../lib/format";
+import { num, dateFormat } from "../../lib/format";
 import { FrozenTable, ShowAll, andList, capRows, type CapRule } from "../../portfolio/shared";
 import { Section } from "../../portfolio/kit/KitSection";
 import { betaWindowText } from "../../lib/etfKeyFigs";
@@ -19,6 +19,7 @@ import type { Card } from "../../lib/pulsePack";
 import type { EtfPortfolio, EtfRisk, EtfRow } from "../../lib/etfPortfolio";
 import { byType } from "../../lib/etfTop";
 import { GroupBand, HoldingHeads, HoldingRowCells, TotalRow, holdingFigs, type LotsProps } from "../../portfolio/HoldingCells";
+import { capFirst } from "../../lib/dots";
 
 export type EtfView = "returns" | "trading" | "risk" | "type";
 type Risk = EtfRisk["etfs"][number];
@@ -28,7 +29,7 @@ const pc = (x: number | null | undefined, d = 1) => (x == null ? "–" : `${x < 
 const b2 = (x: number | null | undefined) => (x == null ? "–" : num(x));   // task #390 (file 39 C3): "−0.04", never a hyphen
 const rupee = (v: number | null | undefined) => (v == null ? "–" : "₹" + v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 const cr = (v: number | null | undefined) => (v == null ? null : (v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 1, minimumFractionDigits: 1 }));
-const shortDay = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const shortDay = (iso: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(iso + "T00:00:00"));
 const house = (h: string | null | undefined) => (h || "").replace(/\s+mutual\s+fund$/i, "");
 const Dash = ({ why }: { why?: string | null }) => <span className="pf-dash" title={why || undefined} aria-label={why ? `Not shown. ${why}` : "Not available"} tabIndex={why ? 0 : undefined}>–</span>;
 const Ret = ({ v, why }: { v: number | null | undefined; why?: string | null }) => (v == null ? <Dash why={why} /> : <span className={v > 0 ? "sp-good" : v < 0 ? "sp-red" : ""}>{sp(v)}</span>);
@@ -68,7 +69,7 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
   const groups = byType({ ...d, items: rows }), [open, setOpen] = useState<Set<string>>(() => new Set(byType(d).map((g) => g.key))), [capOpen, setCapOpen] = useState(false);
   const by = useMemo(() => new Map((rk?.etfs ?? []).map((r) => [r.symbol, r])), [rk]);
   const xs = rows, gone = d.items.filter((e) => e.gone);
-  const base: Col[] = [{ k: "name", label: "ETF", get: (e) => e.symbol }, { k: "tracks", label: "Tracks · type", get: (e) => e.tracks.label }];
+  const base: Col[] = [{ k: "name", label: "ETF", get: (e) => e.symbol }, { k: "tracks", label: "Tracks · Type", get: (e) => e.tracks.label }];
   const COLS: Record<Exclude<EtfView, "type">, Col[]> = {
     returns: [...base, { k: "price", label: "Price", num: true, get: (e) => e.price ?? null }, { k: "d1", label: "1 day", num: true, get: (e) => e.changePct ?? null },
       { k: "r1", label: "1 year", num: true, get: (e) => e.ret1y ?? null }, { k: "r3", label: "3 years", num: true, get: (e) => e.ret3y ?? null }, { k: "r5", label: "5 years", num: true, get: (e) => e.ret5y ?? null },
@@ -100,18 +101,18 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
   // task #390 (developer file 39 v4, T2 / T2b; check-tables.js "lines"): the group heading, the first column heading and the first body column of each
   // group after the ETF carry mff-div, so every group (Price, Price returns, Cost) has its line on the left edge, in the heading and the body
   const th = (c: Col, div = false) => { const on = sort.k === c.k;
-    return <th key={c.k} scope="col" className={[c.num ? "r" : "", div ? "mff-div" : ""].filter(Boolean).join(" ") || undefined} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+    return <th key={c.k} scope="col" className={[c.num ? "r" : "", c.k === "name" || c.k === "tracks" ? "fp-l" : "", div ? "mff-div" : ""].filter(Boolean).join(" ") || undefined} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button type="button" className="mff-sort" onClick={() => setSort({ k: c.k, dir: on && sort.dir === 1 ? -1 : 1 })}>{c.label}{on ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button>{c.help && <Tip text={c.help[0]} how={c.help[1]} label={`About “${c.label}”`} />}</th>; };
   const etfCell = (e: EtfRow) => (<>
-    <th scope="row"><span className="x-nl"><Link to={`/etfs/${encodeURIComponent(e.symbol)}`} className="mfp-fund">{e.symbol}</Link></span><small className="mfp-sub">{e.name}</small>
+    <th scope="row" className="fp-l"><span className="x-nl"><Link to={`/etfs/${encodeURIComponent(e.symbol)}`} className="mfp-fund">{e.symbol}</Link></span><small className="mfp-sub">{e.name}</small>
       <small className="mfp-isin" title="ISIN: names the exact ETF">{e.isin ?? "No ISIN"}</small>{actions(e)}</th>
-    <td className="etp-tracks">{e.tracks.label ?? "–"}{e.twice && <span className="mff-tag etp-twice" title="Two ETFs in your list follow this index">TWICE</span>}<small className="mfp-sub">{typeLine(e)}</small></td></>);
+    <td className="etp-tracks fp-l">{e.tracks.label ?? "–"}{e.twice && <span className="mff-tag etp-twice" title="Two ETFs in your list follow this index">TWICE</span>}<small className="mfp-sub">{typeLine(e)}</small></td></>);
   const sortHead = (id: string, _label: string, cls: string) => { const c = cols.find((x) => x.k === id)!, on = sort.k === id;
     return <th key={id} scope="col" className={cls} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button type="button" className="mff-sort" onClick={() => setSort({ k: id, dir: on && sort.dir === 1 ? -1 : 1 })}>{c.label}{on ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button></th>; };
   const rets = (e: EtfRow) => <><td className="r mff-div"><Ret v={e.ret1y} why={e.ret1yWhy} /></td><td className="r"><Ret v={e.ret3y} why={e.ret3yWhy} /></td><td className="r"><Ret v={e.ret5y} why={e.ret5yWhy} /></td>
     <td className="r mff-div">{e.ter?.value == null ? <Dash why={e.ter?.why} /> : `${e.ter.value.toFixed(2)}%`}</td></>;
-  const retRow = (e: EtfRow) => lots ? <tr key={e.symbol}>{etfCell(e)}<HoldingRowCells p={lots} symbol={e.symbol} priceCell={<td className="r x-c2 x-gs cg-h"><b>{rupee(e.price)}</b></td>}
+  const retRow = (e: EtfRow) => lots ? <tr key={e.symbol}>{etfCell(e)}<HoldingRowCells p={lots} symbol={e.symbol} priceCell={<td className="r x-c2 x-gs cg-h" data-p1-keep=""><b>{rupee(e.price)}</b></td>}
       changeCell={<td className="r x-c2 cg-h"><Ret v={e.changePct} /></td>} />{rets(e)}</tr>
     : <tr key={e.symbol}>{etfCell(e)}<td className="r mff-div"><b>{rupee(e.price)}</b></td><td className="r mff-div"><Ret v={e.changePct} /></td>
     <td className="r"><Ret v={e.ret1y} why={e.ret1yWhy} /></td><td className="r"><Ret v={e.ret3y} why={e.ret3yWhy} /></td><td className="r"><Ret v={e.ret5y} why={e.ret5yWhy} /></td>
@@ -119,7 +120,7 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
   const own = rk?.own?.list;
   return (
     <Section id="etp-etfs" title="Your ETFs" help="Each ETF in your list: what it tracks, its price returns and cost, how it trades against its NAV, and its risk against the Nifty 500." how="Pick a view on the right; click a heading to sort, again to reverse. A TWICE tag: two ETFs follow the same index."
-      sub={`${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${d.limit} on your plan.${d.asOf ? ` Prices of ${new Date(d.asOf + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.` : ""} Click a column heading to sort.`}>
+      sub={`${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${capFirst(d.limit)} on your plan.${d.asOf ? ` Prices of ${dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(d.asOf + "T00:00:00"))}.` : ""} Click a column heading to sort.`}>
       <div id="etp-zone">
       {tools}
       {!xs.length && <p className="sp-note" role="status">No ETF in your list matches the search and filters. Clear filters to see all {d.count}.</p>}
@@ -145,7 +146,7 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
       {view === "risk" && <Frame label="risk of each ETF"><table className="sp-tb mff-t kit-grid">
         <thead><tr className="mff-groups"><th colSpan={2} /><th colSpan={2} className="mff-gh mff-div">3 years</th><th colSpan={2} className="mff-gh mff-div">Against the Nifty 500, 1 year</th><th className="mff-gh mff-div">Share</th></tr><tr>{cols.map((c, i) => th(c, i === 2 || i === 4 || i === 6))}</tr></thead>
         <tbody>{shownRows.map((e) => { const r = by.get(e.symbol); return <tr key={e.symbol}>{etfCell(e)}
-          <td className="r mff-div">{pc(r?.swing)}</td><td className="r sp-red">{r?.worstFall == null ? "–" : pc(r.worstFall)}{r?.years != null && r.years < 2.95 && r.from ? <small className="mfp-sub">since {new Date(r.from + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</small> : null}</td>
+          <td className="r mff-div">{pc(r?.swing)}</td><td className="r sp-red">{r?.worstFall == null ? "–" : pc(r.worstFall)}{r?.years != null && r.years < 2.95 && r.from ? <small className="mfp-sub">since {dateFormat({ month: "short", year: "numeric" }).format(new Date(r.from + "T00:00:00"))}</small> : null}</td>
           <td className="r mff-div">{r?.compared === false ? <span className="sp-note">Not compared</span> : r?.betaPast == null ? <span className="sp-note">{r?.betaWhy ?? "Under a year"}</span> : <><b>{b2(r.betaPast)}</b> {r.band && <span className={"mff-rd r-" + r.band.key}>{r.band.word}</span>}<small className="mfp-sub etp-win">{betaWindowText(r.betaWindow)}</small></>}</td>
           <td className="r">{r?.explained == null ? "–" : `${r.explained}%`}</td><td className="r mff-div">{r?.riskShare == null ? "–" : `${r.riskShare.toFixed(1)}%`}</td></tr>; })}</tbody>
         <tfoot><tr><th scope="row" colSpan={2}>Your list</th><td className="r">{pc(rk?.list.swing)}<small className="mfp-sub">3 years</small></td><td className="r sp-red">{pc(rk?.list.worstFall)}<small className="mfp-sub">3 years</small></td>
@@ -154,7 +155,7 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
         <Frame label="ETFs by type"><table className={"sp-tb mff-t kit-grid" + (lots ? " x-grp" : "")}><thead>{lots ? <tr>{cols.slice(0, 2).map((c) => th(c))}<HoldingHeads sortHead={sortHead} price="Price" today="1 day" />{cols.slice(10).map((c) => th(c))}</tr> : <tr>{cols.map((c) => th(c))}</tr>}</thead>
           {groups.map((g) => { const on = open.has(g.key), a = avg(g.etfs.map((e) => e.ret1y));
             return <tbody key={g.key}><tr className="mff-grow"><th scope="rowgroup" colSpan={cols.length}><button type="button" aria-expanded={on} onClick={() => setOpen((o) => { const n = new Set(o); if (n.has(g.key)) n.delete(g.key); else n.add(g.key); return n; })}>
-              <b>{g.word}</b> · {g.n} {g.n === 1 ? "ETF" : "ETFs"} · {Math.round(g.share)}% of the list · average 1 year {a == null ? "–" : sp(a, 1)} <span aria-hidden="true">{on ? "▴" : "▾"}</span></button></th></tr>
+              <b>{g.word}</b> · {g.n} {g.n === 1 ? "ETF" : "ETFs"} · {Math.round(g.share)}% of the list · Average 1 year {a == null ? "–" : sp(a, 1)} <span aria-hidden="true">{on ? "▴" : "▾"}</span></button></th></tr>
               {on && sorted(g.etfs).map(retRow)}</tbody>; })}
         </table></Frame></div>}
       {view !== "type" && more}

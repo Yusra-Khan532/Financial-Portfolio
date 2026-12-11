@@ -27,7 +27,7 @@ import time as _time
 from datetime import datetime, time, timedelta
 from typing import Dict, List, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -116,18 +116,24 @@ def window(rng: str, now: datetime) -> Tuple[datetime, datetime]:
     return start, t
 
 
-async def slot(redis, now: Optional[float] = None) -> Optional[str]:
+async def slot(redis, now: Optional[float] = None, share: bool = False) -> Optional[str]:
     """None when a Dhan data call may be made now, else why not ("busy" or "budget"). The counters are shared by every process through
-    Redis; a call waits up to about two seconds for a free slot in a second. Without Redis no call is made (nothing else would hold the rate)."""
+    Redis; a call waits up to about two seconds for a free slot in a second. Without Redis no call is made (nothing else would hold the rate).
+    share=True is for background jobs that walk many stocks (lab.rsi): the job takes a second's slot only when no call has used that second
+    yet (an atomic set-if-absent), so it makes at most one call a second and visitors always keep the rest of the second's allowance."""
     try:
         for _ in range(10):
             sec = int(now if now is not None else _time.time())
             key = f"dhan:data:sec:{sec}"
-            n = await redis.incr(key)
-            if n == 1:
-                await redis.expire(key, 5)
-            if n <= PER_SECOND:
-                break
+            if share:
+                if await redis.set(key, 1, nx=True, ex=5):
+                    break
+            else:
+                n = await redis.incr(key)
+                if n == 1:
+                    await redis.expire(key, 5)
+                if n <= PER_SECOND:
+                    break
             if now is not None:
                 return "busy"
             await asyncio.sleep(max(0.05, sec + 1 - _time.time()))
@@ -157,7 +163,7 @@ async def _set(redis, key: str, value: bytes, ex: int) -> None:
 
 
 def _hit(raw: bytes) -> Tuple[dict, int, str]:
-    body = orjson.loads(raw)
+    body = jsonx.loads(raw)
     return (body, 404, "not_available") if body.get("status") == "not_available" else (body, 200, "")
 
 
@@ -173,7 +179,7 @@ async def load(app, symbol: str, rng: str) -> Tuple[Optional[dict], int, str]:
     async def stale(why: str, status: int) -> Tuple[Optional[dict], int, str]:
         old = await _get(redis, keep)
         if old:
-            return {**orjson.loads(old), "stale": True}, 200, why
+            return {**jsonx.loads(old), "stale": True}, 200, why
         return None, status, why
 
     if not await store.company(symbol):
@@ -187,7 +193,7 @@ async def load(app, symbol: str, rng: str) -> Tuple[Optional[dict], int, str]:
         ids = await security_map(store, [symbol])
         if symbol not in ids:
             body = {"status": "not_available", "symbol": symbol, "range": rng, "source": SOURCE}
-            await _set(redis, key, orjson.dumps(body), NOT_LISTED_TTL)
+            await _set(redis, key, jsonx.dumps(body), NOT_LISTED_TTL)
             return body, 404, "not_available"
         segment, sid = ids[symbol]
         try:
@@ -217,7 +223,7 @@ async def load(app, symbol: str, rng: str) -> Tuple[Optional[dict], int, str]:
                 await _set(redis, failed, b"1", FAIL_TTL)
                 return await stale("source_down", 503)
             body = shape(symbol, rng, segment, candles, now)
-            packed = orjson.dumps(body)
+            packed = jsonx.dumps(body)
             await _set(redis, key, packed, ttl(now))
             if body["status"] == "ok":
                 await _set(redis, keep, packed, KEEP)
@@ -271,7 +277,7 @@ async def intraday(request: Request, symbol: str, range: str = Query("1D")):
     body = {**body, "phase": phase(now), "today": now.date().isoformat()}
     if body.get("stale"):
         body["detail"] = STALE_NOTE.get(why, STALE_NOTE["source_down"])
-    payload = orjson.dumps(body)
+    payload = jsonx.dumps(body)
     etag = '"' + hashlib.sha1(payload).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
     headers = {"ETag": etag, "Cache-Control": NO_STORE["Cache-Control"] if body.get("stale") else CACHE, "Vary": "Cookie"}
     if etag_matches(request.headers.get("if-none-match"), etag):

@@ -2,56 +2,14 @@
    sheet (part D), so the header, the bottom bar and the sheet change together; between 760 and 860px there used to be no bottom bar, the full header
    and a floating Menu button over the content. Built on ui-tokens.css only (no raw colours, sizes or corners). Locked in by src/styles/phone310.test.tsx. */
 
-.mtabs, .sheet-tools { display: none; }
-
 @media (max-width: 860px) {
   body { font-size: var(--fs-14); }
 
-  /* Fixes 1 and 2. The header holds the logo, search, Ask FinLit AI (one icon: there is room at 360px), notifications and the account, each 44px.
-     The theme switch and the system controls are in the Menu sheet (SheetTools); the admin's View switch is in the strip under the header
-     (adminView.css); the Dashboard button is gone, because the bottom bar has Dashboard; the burger is the bottom bar's Menu. */
-  .top .wrap { min-height: 62px; gap: 8px; padding-block: 0; }
-  .top .lg-mark { height: 38px; }
-  :root .top > .wrap > :is(.burger, .planseg, .theme-btn, .sys-dd, .signin, .signin-ghost) { display: none !important; }   /* the bar only: the Menu sheet (.mnav) is inside the header too */
-  :root .top > .wrap > a.mob-cta[href="/dashboard"] { display: none !important; }
-  :root .top .search, :root .top.top--tool .search { flex: 0 0 var(--ui-ctl-h); width: var(--ui-ctl-h); max-width: none; height: var(--ui-ctl-h); min-width: 0; padding: 0; justify-content: center; }
-  :root .top .search .t, :root .top.top--tool .search .t { display: none; }
-  :root .top.top--tool .search + .grow { display: none; }   /* the search sits with the other buttons on the right, not in the middle */
-  :root .top :is(.icon-btn, .ai-top, .wod-top) { width: var(--ui-ctl-h); height: var(--ui-ctl-h); min-height: var(--ui-ctl-h); padding: 0; justify-content: center; }   /* the Word of the Day book (task #315) is 44px beside Ask FinLit AI */
-  :root .top > .wrap > .grow { min-width: 0; }   /* the spacers may close up at 360px; the 8px gaps stay */
-  :root .top .av-btn { height: var(--ui-ctl-h); min-width: var(--ui-ctl-h); padding: 0 6px; justify-content: center; }
-  :root .top .av-btn .tier { display: none; }
-
-  /* The theme switch and the system controls, at the foot of the Menu sheet (the site menu, or the left menu on a tool page) */
-  .sheet-tools { display: grid; gap: 2px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-  .sheet-tool { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--ui-ctl-h); padding: 0 8px; border-radius: var(--r-ctl); color: var(--text); font: var(--ui-fw-medium) var(--fs-14)/1.3 var(--font-sans); cursor: pointer; }
-  button.sheet-tool:hover { background: var(--s2); }
-  button.sheet-tool:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-  .sheet-tool > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
-  .sheet-tool-v, .sheet-sys .dd { margin-left: auto; }
-  .sheet-tool-v { color: var(--muted); }
-  .sheet-sys .icon-btn { width: var(--ui-ctl-h); height: var(--ui-ctl-h); }
-  .mnav .sheet-tools { margin-top: 0; border-top: 0; }
-  :root .mnav { max-height: calc(100dvh - 62px - var(--ui-bar-h) - env(safe-area-inset-bottom, 0px)); }   /* the site menu ends above the bottom bar */
-
-  /* Fix 3. What stays on screen: the header, this bar and a page's section bar. The bar: Dashboard, Research, Search, Screener, Menu, as drawn in
-     reference.html (flat, full width, the current page in text colour and 600). The floating Menu button is gone: Menu opens the sheet. */
-  .mtabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; margin: 0;
-    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-    background: var(--s1); border-top: 1px solid var(--border); }
-  .mt-i { all: unset; box-sizing: border-box; display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: var(--ui-bar-h); padding: 6px 2px;
-    color: var(--muted); font: var(--ui-fw-medium) var(--fs-12)/1 var(--font-sans); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .mt-i > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mt-i svg { width: 20px; height: 20px; }
-  .mt-orb { display: grid; place-items: center; }
-  .mt-i[aria-current="page"] { color: var(--text); font-weight: var(--ui-fw-semibold); }
-  .mt-i:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; border-radius: var(--r-ctl); }
-  main { padding-bottom: calc(var(--ui-bar-h) + 16px + env(safe-area-inset-bottom, 0px)); }
-  footer.band { padding-bottom: calc(var(--ui-bar-h) + 24px + env(safe-area-inset-bottom, 0px)); }
-
-  /* Nothing else floats over the content: the company report's earnings-alert tab on the right edge stays off (its Show details button is in the
-     results section, which a phone opens on tap) */
-  :root .plf-edge { display: none; }
+  /* Fixes 1 to 3 (the header, the sheet's theme and system rows, the Dashboard · Research · Search · Screener · Menu bar) are gone: task #553 gave every
+     page one header with its own phone bar, bottom bar and phone menu (components/header, styles/flh.css). The page keeps a little room at its foot;
+     the bottom bar's own room is the body's (flh.css). */
+  main { padding-bottom: 16px; }
+  footer.band { padding-bottom: 24px; }
 
   /* A table scrolls inside its own box, never the page: Sector Rotation's counts table was 356px wide in a 332px box at 360px */
   :root div:has(> table.rp-counts) { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }

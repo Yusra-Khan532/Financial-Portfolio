@@ -73,14 +73,15 @@ describe("task #351: the ETF page", () => {
     expect(css360).toMatch(/\.etf-list \.etf-tools \{ position: static; \}/);
     expect(css360).toMatch(/\.etf-list \.etf-layout\.is-shut \{ grid-template-columns: 44px minmax\(0, 1fr\); \}/);
   });
-  it("the ETF vs Index Fund card is gone; its header button stays, second, in gold with a crown", () => {
+  it("the ETF vs Index Fund card is gone; its header button stays, second, in gold (task #542 R3: no crown)", () => {
     open();
     expect(document.querySelector(".evi-promo")).toBeNull();
     expect(document.body.textContent).not.toMatch(/Pick an index such as the Nifty 50/);
     expect(hdr.links).toEqual(["/etfs/compare", { to: "/etfs/compare-index-funds", gold: true }, "/funds"]);
     expect(resolveLink({ to: "/etfs/compare-index-funds", gold: true })?.gold).toBe(true);
     const ph = readFileSync(join(__dirname, "../components/PageHeader.tsx"), "utf8");
-    expect(ph).toContain('buttonClass("secondary", "sm", "ph-lk ph-gold")}><Icon name="crown" className="ph-crown" />');
+    expect(ph).toContain('buttonClass("secondary", "sm", "ph-lk ph-gold")}>');
+    expect(ph).not.toMatch(/ph-crown|name="crown"/);   // task #542 R3: the gold edge stays, the crown is gone
   });
   it("the table: numbers centred, a line between columns, the header raised and pinned, the name pinned left, 1080px at least, 680px tall, a fade at the right", () => {
     open();

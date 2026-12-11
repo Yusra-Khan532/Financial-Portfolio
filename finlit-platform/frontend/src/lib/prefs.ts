@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { isPalette, type PaletteId } from "./palettes";
 import { PLAN_FOR_DASHBOARD, PLAN_FOR_PRISM } from "./planGates";
+import { FD_DEFAULT, normaliseFdLayout, type FdLayout } from "./fdLayout";
 
 export type Density = "comfortable" | "compact";
 export type WidgetSize = "quarter" | "third" | "half" | "full";
@@ -17,7 +18,13 @@ export type Prefs = { palette: PaletteId; density: Density; alerts: boolean; scr
 
   /** task #316: the dashboard's own choices, saved with the account like the Showing bar */ dashUi: DashUi;
   /** task #349 PR 2: FinLit AI keeps this member's questions for 180 days (Silver and Gold); false keeps nothing new. Older saved prefs: true */ aiMemory: boolean;
-  /** task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid); remembered on every device */ hiddenBlocks: string[] };
+  /** task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid); remembered on every device */ hiddenBlocks: string[];
+  /** F&O Academy (Learn, 27 Nov 2026): lessons marked done (lesson ids), quiz scores "<lesson>:<best score>:<questions>", and the lesson opened last
+   *  ("Continue where you left off"). Kept in this browser and with the account like the Word of the Day bookmarks (lib/academy.ts) */ academyDone: string[]; academyQuiz: string[]; academyLast: string;
+  /** task #499 (developer file 43, Part G): where the menu sits, the side menu (the default) or the top bar; saved with the account so it follows the member,
+   *  and kept in this browser too so the menu never flashes in the wrong place while the account loads */ navPosition: NavPosition;
+  /** task #616 (dashboard packs of 8 Dec, pack 00): the dashboard's sections, persona, width, Compact / Detailed, "In plain words" and the tour, saved with the account */ dashLayout: FdLayout };
+export type NavPosition = "side" | "top";
 /** Task #316 (dashboard file 22): the section shown, the portfolio of "Your portfolios at a glance", the Global markets region, the sort of "Your investments today",
  *  whose results and filings ("From"), and the cards hidden from each card's ⋯ menu. The server checks the same values (auth/routes.py DashUi). */
 export const DASH_SECS = ["all", "money", "watch", "market", "news", "tools"] as const;
@@ -63,6 +70,7 @@ export const WIDGETS: { id: string; label: string; nav?: string; blurb: string; 
   { id: "second", label: "Worth a second look", blurb: "Watchlist companies with a Strong or Healthy FinLit Prism score whose Prism Valuation part is 65 or more.", min: PLAN_FOR_PRISM, size: "half", step: 2 },
   { id: "buckets", label: "Watchlist by band", blurb: "How your watchlist splits across the FinLit Prism bands: Strong, Healthy, Average and Weak.", min: PLAN_FOR_PRISM, size: "full", step: 2 },
   { id: "market", label: "Market today", blurb: "Index levels, the Nifty 50 / Sensex chart, and the prices and rates that move company profits.", min: "basic", size: "full", step: 3 },
+  { id: "worldbrief", label: "India pre-open brief", blurb: "The latest pre-open brief (from 07:50 IST) or evening wrap (from 20:30 IST) of the Global Desk, in a few lines with their sources. Shown once the Global Desk opens.", min: "basic", size: "full", step: 3 },
   { id: "globalmarkets", label: "Global markets", blurb: "US, Europe and Asia indices, gold, crude, the rupee and the US 10-year yield on a world view, with 1-day, 1-week and 1-month moves (task #294).", min: "basic", size: "full", step: 3 },
   { id: "marketread", label: "What the market adds up to", nav: "What it adds up to", blurb: "Six readings of the day (breadth, big moves, which sizes lead, short and bigger trends, industries) and what they add up to.", min: "basic", size: "full", step: 3 },
   { id: "snapshot", label: "Market snapshot", blurb: "How many stocks rose and fell, and the biggest movers of Nifty 50, Nifty 500 or all stocks.", min: "basic", size: "half", step: 3 },
@@ -70,9 +78,9 @@ export const WIDGETS: { id: string; label: string; nav?: string; blurb: string; 
   { id: "flows", label: "FII / DII flows", blurb: "Net buying and selling by foreign and domestic institutions.", min: "basic", size: "full", step: 3 },
   { id: "heatmap", label: "Index heatmap", blurb: "Stocks of an index as a map or a list, coloured by today's move.", min: "basic", size: "full", step: 3 },
   { id: "resultstoday", label: "Results today", blurb: "Companies that have filed, or are due to report, results.", min: "basic", size: "half", step: 4 },
-  { id: "filings", label: "Filings and news", blurb: "The latest exchange filings, tagged and shortened to one line.", min: "basic", size: "half", step: 4 },
+  { id: "filings", label: "Filings and news", blurb: "The latest exchange filings, tagged and shortened to one line.", min: "basic", size: "full", step: 4 },   // task #609: the full row, a table
   { id: "results", label: "Latest quarter results", blurb: "Newest quarter for your stocks: year-on-year and quarter-on-quarter, with a chart.", min: "basic", size: "full", step: 4 },
-  { id: "ipos", label: "IPOs open now", nav: "IPOs", blurb: "Issues open now or opening soon, with price band and close date.", min: "basic", size: "full", step: 4 },
+  { id: "ipos", label: "IPO open now", nav: "IPO", blurb: "Issues open now or opening soon, with price band and close date.", min: "basic", size: "full", step: 4 },
   { id: "alerts", label: "Alerts and saved screens", blurb: "Your active and triggered alerts, and your saved screens.", min: "basic", size: "quarter", step: 5 },
   { id: "stress", label: "Stress Lab", blurb: "How crude, rupee, inflation and rate shocks would move a company's earnings.", min: "basic", size: "quarter", step: 5 },
   { id: "dcf", label: "DCF calculator", blurb: "Work out the value per share and the margin-of-safety price; your saved scenarios.", min: "gold", size: "quarter", step: 5 },
@@ -80,9 +88,14 @@ export const WIDGETS: { id: string; label: string; nav?: string; blurb: string; 
   { id: "commodities", label: "Gold & silver today", blurb: "MCX gold, silver and crude oil with the day change. Off until a licensed price source is connected.", min: "basic", size: "half", step: 3, off: true },
 ];
 /** The layout version this build draws (task #195). A layout saved under an older version is moved to it once (`migrateLayout`). */
-export const DASH_V = 2;
+export const DASH_V = 3;
+/** Task #609, once per member whose layout was saved under version 2: "Filings and news" saved at its old default width (half) takes the full row,
+ *  where it is drawn as a table. Nothing else changes: the order, the other widths and what is on or off stay as the member left them. */
+export function to609(dash: WidgetPref[]): WidgetPref[] {
+  return dash.map((w) => (w.id === "filings" && w.size === "half" ? { ...w, size: "full" } : w));
+}
 const defaultLayout = (): WidgetPref[] => WIDGETS.map((w) => ({ id: w.id, on: !w.off, size: w.size }));
-const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [] };
+const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "side", dashLayout: FD_DEFAULT };
 
 const KEY = "finlit-prefs-v1";
 const SIZES: readonly WidgetSize[] = ["quarter", "third", "half", "full"];
@@ -119,9 +132,12 @@ export const BLOCK_ID = /^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$/;
 /** Whether the member hid a block, and the switch that hides or shows it (saved with the account like the other prefs). */
 export const blockHidden = (id: string, p: Prefs = state) => p.hiddenBlocks.includes(id);
 export const setBlockHidden = (id: string, hidden: boolean) => { const xs = state.hiddenBlocks.filter((x) => x !== id); prefs.set({ hiddenBlocks: hidden ? [...xs, id] : xs }); };
+/** An F&O Academy lesson id, and a quiz score "<lesson>:<best>:<of>" (backend PrefsIn.academyDone / academyQuiz use the same patterns). */
+export const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+export const QUIZ_SCORE = /^[a-z0-9][a-z0-9-]{0,47}:[0-9]:[1-9]$/;
 export const SECTOR_ALERT = /^(state|box|top5):(sectors|industries):[a-z0-9][a-z0-9-]{0,79}$/;
 function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
-  return { palette: isPalette(raw?.palette) ? raw!.palette! : "gold", density: raw?.density === "compact" ? "compact" : "comfortable", alerts: raw?.alerts !== false, screenAlerts: raw?.screenAlerts !== false, profitGap: raw?.profitGap !== false, rotationCorner: raw?.rotationCorner !== false, rotationRank: raw?.rotationRank === true, digest: raw?.digest === true, dashboard: (raw?.dashV ?? 0) >= DASH_V ? normaliseLayout(raw?.dashboard) : migrateLayout(raw?.dashboard), dashV: DASH_V, sectorWatch: [...new Set((Array.isArray(raw?.sectorWatch) ? raw!.sectorWatch : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 60),
+  return { palette: isPalette(raw?.palette) ? raw!.palette! : "gold", density: raw?.density === "compact" ? "compact" : "comfortable", alerts: raw?.alerts !== false, screenAlerts: raw?.screenAlerts !== false, profitGap: raw?.profitGap !== false, rotationCorner: raw?.rotationCorner !== false, rotationRank: raw?.rotationRank === true, digest: raw?.digest === true, dashboard: (raw?.dashV ?? 0) >= DASH_V ? normaliseLayout(raw?.dashboard) : (raw?.dashV ?? 0) >= 2 ? to609(normaliseLayout(raw?.dashboard)) : migrateLayout(raw?.dashboard), dashV: DASH_V, sectorWatch: [...new Set((Array.isArray(raw?.sectorWatch) ? raw!.sectorWatch : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 60),
     dashPortfolios: { equity: pfChoice(raw?.dashPortfolios?.equity), mf: pfChoice(raw?.dashPortfolios?.mf), etf: pfChoice(raw?.dashPortfolios?.etf) } , followThemes: [...new Set((Array.isArray(raw?.followThemes) ? raw!.followThemes : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 40),
     sectorAlerts: [...new Set((Array.isArray(raw?.sectorAlerts) ? raw!.sectorAlerts : []).filter((x): x is string => typeof x === "string" && SECTOR_ALERT.test(x)))].slice(0, 180),
     viewsSeen: [...new Set((Array.isArray(raw?.viewsSeen) ? raw!.viewsSeen : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$/.test(x)))].slice(0, 60),
@@ -131,7 +147,13 @@ function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
 
     dashUi: normaliseDashUi(raw?.dashUi),
     aiMemory: raw?.aiMemory !== false,
-    hiddenBlocks: [...new Set((Array.isArray(raw?.hiddenBlocks) ? raw!.hiddenBlocks : []).filter((x): x is string => typeof x === "string" && BLOCK_ID.test(x)))].slice(0, 40) };
+    hiddenBlocks: [...new Set((Array.isArray(raw?.hiddenBlocks) ? raw!.hiddenBlocks : []).filter((x): x is string => typeof x === "string" && BLOCK_ID.test(x)))].slice(0, 40),
+    // F&O Academy: older saved prefs have none of the three; they load as nothing done yet
+    academyDone: [...new Set((Array.isArray(raw?.academyDone) ? raw!.academyDone : []).filter((x): x is string => typeof x === "string" && LESSON_ID.test(x)))].slice(0, 120),
+    academyQuiz: [...new Map((Array.isArray(raw?.academyQuiz) ? raw!.academyQuiz : []).filter((x): x is string => typeof x === "string" && QUIZ_SCORE.test(x) && +x.split(":")[1] <= +x.split(":")[2]).map((x) => [x.split(":")[0], x] as const)).values()].slice(0, 120),
+    academyLast: typeof raw?.academyLast === "string" && LESSON_ID.test(raw.academyLast) ? raw.academyLast : "",
+    navPosition: raw?.navPosition === "top" ? "top" : "side",   // task #499: older saved prefs have none: the side menu
+    dashLayout: normaliseFdLayout(raw?.dashLayout) };   // task #616: older saved prefs have none: the Long-term investor layout
 }
 /** Saved prefs (this browser's or the account's), cleaned; a field an older save does not have takes its default. */
 export const normalisePrefs = (raw: Partial<Prefs> | null | undefined): Prefs => normalise(raw);

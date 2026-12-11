@@ -1,0 +1,1017 @@
+"""The FinEdge capture (finlit/finedge_capture.py). No test calls the network: answers come from the recorded fixtures (fixture_transport) or from a
+small mock that adds throttles, refusals and an echoed key on purpose. Every test checks the key never reaches a stored row, a summary or a log."""
+import asyncio
+import gzip
+import json
+import logging
+from datetime import date, timedelta
+from types import SimpleNamespace
+
+import httpx
+import pytest
+
+from finlit import finedge_capture as fc
+from finlit.finedge import FinEdgeClient, fixture_transport
+from finlit.jobs import probes
+from finlit.jobs.registry import by_name, limit_policy
+from test_integration import make_settings, store  # noqa: F401
+
+KEY = "SECRETKEY-test-123456"
+TODAY = date(2026, 11, 29)
+
+
+def test_plan_covers_both_bases_every_endpoint_and_never_the_key():
+    rows = fc.company_rows("M&M", 1, TODAY)
+    keys = [r["req_key"] for r in rows]
+    assert len(keys) == len(set(keys))                                         # one row per request
+    assert all("token" not in json.dumps(r["params"]).lower() and "token" not in r["req_key"].lower() for r in rows)
+    eps = {(r["endpoint"], r["basis"]) for r in rows}
+    for ep in ("financials:pl:annual", "financials:bs:quarterly", "financials:cf:quarterly", "segment-revenue", "notes:annual", "ratios:pr",
+               "financial-metrics:cu", "financial-metrics:av", "basic-financials", "annual-price-ratios", "daily-price-ratios"):
+        assert (ep, "c") in eps and (ep, "s") in eps, ep
+    for ep in ("shareholdings:pattern", "shareholdings:summary", "shareholdings:distribution", "shareholdings:declaration", "shareholdings:ownership-current",
+               "dividend", "corporate-actions", "company-profile", "peers:sector", "peers:industry", "quote", "daily-quotes"):
+        assert (ep, None) in eps, ep
+    assert rows[0]["path"].endswith("/M%26M")                                  # the symbol is encoded in the path as the client does
+    tiers = {r["endpoint"]: r["tier"] for r in rows}
+    assert tiers["shareholdings:pattern"] == 1 and tiers["financials:pl:annual"] == 2 and tiers["ratios:pr"] == 3
+    assert "corp-announcements" not in tiers                                  # copied market-wide week by week (FinEdge's window rules)
+    assert tiers["company-profile"] == 4 and tiers["daily-quotes"] == 5 and tiers["daily-price-ratios"] == 5
+    dq = next(r for r in rows if r["endpoint"] == "daily-quotes")
+    assert dq["params"] == {"from": "1990", "to": "2026"}
+    ca = next(r for r in rows if r["endpoint"] == "corporate-actions")
+    assert ca["params"]["from_date"] == "1990-01-01" and ca["params"]["to_date"] == "2027-12-31"
+    assert fc.req_key("/x", {"b": 2, "a": 1, "token": "zzz"}) == "/x?a=1&b=2"
+
+
+def test_market_rows_and_derived_requests():
+    eps = {r["endpoint"] for r in fc.market_rows(TODAY)}
+    assert {"stock-symbols", "index:daily-feed", "results-calendar", "ipo-calendar", "investor-call-transcripts", "commodity-list:monthly_index",
+            "commodity-list:core_infra"} <= eps
+    feed = fc._row(0, 0, "index:daily-feed", "/index/market-price/daily-feed")
+    out = fc.derived_rows(feed, [{"index_symbol": "NIF50"}, {"index_symbol": "nifbank"}], TODAY)
+    assert {(r["endpoint"], r["params"]["index_symbol"]) for r in out} == {(e, c) for e in ("index:valuation-historical", "index:price-historical") for c in ("NIF50", "NIFBANK")}
+    com = fc._row(0, 0, "commodity-list:core_infra", "/commodity-list", {"category": "core_infra"})
+    out = fc.derived_rows(com, [{"code": "123", "name": "Coal"}, {"code": "x;drop", "name": "bad"}], TODAY)
+    assert sorted(r["path"] for r in out) == ["/commodity-pct-change/123", "/commodity-price/123"]
+
+
+def _yearly(symbol="TCS"):
+    params, meta = fc._year_chain("date", "from_date", "to_date", 1, TODAY.year)
+    return fc._row(4, 1, "yearly-test", "/yearly-test", {"symbol": symbol, **params}, symbol, volatile=True, meta=meta)
+
+
+def test_windows_walk_back_split_and_fall_back():
+    ann = _yearly()
+    assert (ann["params"]["from_date"], ann["params"]["to_date"]) == ("2026-01-01", "2026-12-31")
+    nxt = fc.next_window(ann)
+    assert (nxt["params"]["from_date"], nxt["params"]["to_date"]) == ("2025-01-01", "2025-12-31") and nxt["meta"]["chain"]
+    old = fc.next_window({**ann, "params": {**ann["params"], "from_date": "1990-01-01", "to_date": "1990-12-31"}})
+    assert old is None                                                         # never before 1990
+    halves = fc.split_window(nxt)
+    assert [(h["params"]["from_date"], h["params"]["to_date"]) for h in halves] == [("2025-01-01", "2025-07-02"), ("2025-07-03", "2025-12-31")]
+    assert all(h["parent"] == nxt["req_key"] and not h["meta"].get("chain") for h in halves)
+    dq = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "daily-quotes")
+    chain = fc.fallback_chain(dq)
+    assert chain["params"]["from"] == "2022" and chain["params"]["to"] == "2026" and chain["meta"]["chain"] and chain["meta"]["step"] == 5
+    assert fc.next_window(chain)["params"] == {"from": "2017", "to": "2021"}
+    assert fc.split_window({**dq, "params": {"from": "2026", "to": "2026"}}) is None   # one year cannot be split further
+
+
+def test_summarise_reads_every_shape_in_the_fixtures():
+    from finlit.finedge import _load_fixture
+    rows, first, last = fc.summarise(_load_fixture("financials_reliance_period_annual_statement_code_pl.json"))
+    assert rows and first and last and first <= last
+    rows, first, last = fc.summarise(_load_fixture("shareholdings_pattern_reliance_period_quarterly.json"))
+    assert rows and first and last
+    rows, first, last = fc.summarise(_load_fixture("daily_quotes_reliance.json"))
+    assert rows > 100 and first < last
+    assert fc.summarise([]) == (0, None, None)
+    assert fc._period(20250331) == "2025-03-31" and fc._period("Mar 2026") == "2026-03" and fc._period("05-Jun-2026") == "2026-06-05" and fc._period("TTM") is None
+    assert fc.error_in({"status": "Failed", "message": "Invalid date range"}).startswith("status Failed")
+    assert fc.error_in({"message": "Too many records"}) == "Too many records" and fc.error_in({"status": "Success", "financials": []}) is None
+
+
+def test_a_url_encoded_key_is_hidden_too():
+    assert fc.redact("echo: k%2Fy%2Bz and k/y+z", key="k/y+z") == "echo: *** and ***"
+    fc._KEY["value"] = "SECRETKEY123"
+    try:                                                  # hidden before the text is cut, so a cut inside the key leaves none of it
+        assert "SECRET" not in fc._said(None, b"x" * 150 + b"SECRETKEY123", 155)
+    finally:
+        fc._KEY["value"] = ""
+
+
+def test_redaction_of_text_logs_and_bodies(caplog):
+    fc.install_redaction(KEY)
+    assert fc.redact(f"GET /x?a=1&token={KEY}") == "GET /x?a=1&token=***"
+    assert KEY not in fc.clean_body(f'{{"url": "https://api/x?token={KEY}"}}'.encode()).decode()
+    with caplog.at_level(logging.WARNING):
+        logging.getLogger("finlit.test").warning("echoed %s", f"https://api?token={KEY}")
+    assert KEY not in caplog.text
+
+
+def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
+    x = by_name({})["finedge-export"]
+    assert x.priority < by_name({})["finedge-capture"].priority             # a finished tier is exported before the always-busy capture takes the lane
+    assert x.cls == "audit" and x.resumable and x.probe == "finedge-export" and "--if-due" in x.args and "finedge-export" in probes.build(SimpleNamespace())
+    j = by_name({})["finedge-capture"]
+    assert j.cls == "audit" and j.resumable and limit_policy(j) == "resume" and j.probe == "finedge-capture" and j.priority > 63
+    assert j.args == ("capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50") and j.max_runtime_min == 55 and j.stall_min == 25
+    assert "finedge-capture" in probes.build(SimpleNamespace())
+    from pathlib import Path
+    doc = (Path(__file__).parents[2] / "docs" / "JOBS.md").read_text(encoding="utf-8")
+    assert "**finedge-capture** (`capture-finedge --max-minutes 25 --night-max-minutes 50`" in doc
+    backup = (Path(__file__).parents[2] / "deploy" / "aws" / "backup.sh").read_text(encoding="utf-8")
+    assert "--exclude-table-data=finedge_raw" in backup
+
+
+def _client(handler):
+    st = make_settings(finedge_api_key=KEY, finedge_mode="live")
+    return FinEdgeClient(st, transport=httpx.MockTransport(handler))
+
+
+def _symbols_and_fixtures(extra=None):
+    """Two companies; everything else from the recorded fixtures, with optional overrides by path."""
+    fixtures = fixture_transport()
+    seen_tokens = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_tokens.append(request.url.params.get("token"))
+        path = request.url.path.replace("/api/v1", "")
+        if extra:
+            r = extra(request, path)
+            if r is not None:
+                return r
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE", "consolidated_ind": True}, {"symbol": "TCS", "consolidated_ind": False}])
+        return fixtures.handle_request(request)
+    return handler, seen_tokens
+
+
+async def _run(store, handler, minutes=0.25, **kw):  # noqa: F811
+    async with _client(handler) as client:
+        return await fc.run(store, client, max_minutes=minutes, today=TODAY, interval=0, disk=lambda: 40.0, **kw)
+
+
+async def _until_empty(store, handler, runs=6):  # noqa: F811
+    for _ in range(runs):                                                      # fixtures answer instantly
+        res = await _run(store, handler, minutes=2.0)
+        if res["stop"] == "queue empty":
+            return res
+    raise AssertionError(res["stop"])
+
+
+async def _reset(store):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await conn.execute("TRUNCATE finedge_plan, finedge_raw")
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:%'")
+        await conn.execute("DELETE FROM job_runs WHERE job = ANY($1::text[])", list(fc.YIELD_TO_JOBS))
+        await conn.execute("DELETE FROM data_source_log")          # Part 13 switches left by another test file (one database per CI shard)
+        await conn.execute("DELETE FROM data_source_mode")
+
+
+@pytest.mark.integration
+async def test_a_run_stores_answers_splits_refusals_requeues_throttles_and_never_keeps_the_key(store, tmp_path, caplog):  # noqa: F811
+    await _reset(store)
+    throttled = {"n": 0}
+
+    def extra(request, path):
+        p = request.url.params
+        if path == "/corporate-actions/all" and p.get("from_date") == "1990-01-01":
+            return httpx.Response(400, json={"message": f"range too large for {request.url}"})      # refused (and echoes the key): split
+        if path == "/dividend/TCS" and throttled["n"] == 0:
+            throttled["n"] += 1
+            return httpx.Response(429, json={"message": "slow down"})
+        if path == "/company-profile/TCS":
+            return httpx.Response(500, text="boom")
+        return None
+    handler, tokens = _symbols_and_fixtures(extra)
+    with caplog.at_level(logging.INFO):
+        res = await _run(store, handler, minutes=1.0)
+    assert set(tokens) == {KEY}                                                 # the key goes to FinEdge in every request...
+    async with store.pool.acquire() as conn:
+        dump = json.dumps([dict(r) for r in await conn.fetch("SELECT * FROM finedge_plan")], default=str)
+        raws = await conn.fetch("SELECT req_key, http_status, sha256, body_gz, rows, first_period, last_period, params FROM finedge_raw")
+        meta = json.dumps([dict(r) for r in await conn.fetch("SELECT body FROM flows_meta WHERE key LIKE 'finedge-capture:%'")], default=str)
+        states = dict(await conn.fetch("SELECT state, count(*) FROM finedge_plan GROUP BY 1"))
+        split = await conn.fetch("SELECT req_key, state, reason FROM finedge_plan WHERE endpoint = 'corporate-actions' AND symbol = 'RELIANCE' ORDER BY req_key")
+        tcs_div = await conn.fetchrow("SELECT state, next_try_at > now() + interval '10 minutes' AS later, attempts FROM finedge_plan WHERE path = '/dividend/TCS'")
+        prof = await conn.fetchrow("SELECT state, attempts, reason FROM finedge_plan WHERE path = '/company-profile/TCS'")
+    # ...and nowhere else: not in the plan, a stored answer, a summary or a log line
+    assert KEY not in dump and KEY not in meta and KEY not in caplog.text
+    assert all(KEY.encode() not in gzip.decompress(r["body_gz"]) for r in raws)
+    assert states.get("ok", 0) > 20 and states.get("split", 0) >= 1
+    assert any(s["state"] == "split" and "narrower windows" in s["reason"] for s in split) and len(split) >= 3
+    assert tcs_div["state"] == "pending" and tcs_div["later"] and tcs_div["attempts"] == 0        # throttled: back in 15 minutes, not counted
+    assert prof["state"] == "pending" and prof["attempts"] == 1 and "HTTP 500" in prof["reason"]    # a 5xx: asked again later
+    ok = [r for r in raws if r["http_status"] == 200 and r["rows"]]
+    assert ok and all(len(r["sha256"]) == 64 for r in ok) and any(r["first_period"] for r in ok)
+    assert res["run"]["throttled"] == 1 and res["report"]["totals"]["planned"] >= states.get("ok", 0)
+    assert "finedge capture:" in fc.one_line(res)
+
+
+@pytest.mark.integration
+async def test_a_refused_key_stops_at_once_and_marks_nothing_failed(store):  # noqa: F811
+    await _reset(store)
+    calls = {"n": 0}
+
+    def extra(request, path):
+        calls["n"] += 1
+        return httpx.Response(200, json=[{"symbol": "TCS"}]) if path == "/stock-symbols" else httpx.Response(401, json={"message": "invalid token"})
+    handler, _ = _symbols_and_fixtures(extra)
+    res = await _run(store, handler)
+    async with store.pool.acquire() as conn:
+        failed = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
+    # the company list, then at most MAX_INFLIGHT requests already started when the first refusal came back; nothing new after it
+    assert res["run"]["key_refused"] == 401 and "refused the key" in res["stop"] and failed == 0 and 2 <= calls["n"] <= 1 + fc.MAX_INFLIGHT
+    assert await fc.has_work(store) is False                                  # quiet for 6 hours, then one more try (not one every few minutes)
+
+
+@pytest.mark.integration
+async def test_disk_full_stops_new_requests(store):  # noqa: F811
+    await _reset(store)
+    handler, _ = _symbols_and_fixtures()
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.2, today=TODAY, interval=0, disk=lambda: 81.0)
+    assert res["stop"].startswith("disk 81.0% full") and res["run"]["calls"] == 1   # only the company list for the plan
+
+
+@pytest.mark.integration
+async def test_the_weekly_recheck_matches_and_the_export_resumes_with_matching_counts(store, tmp_path):  # noqa: F811
+    await _reset(store)
+
+    def extra(request, path):
+        return httpx.Response(200, json=[{"symbol": "RELIANCE"}]) if path == "/stock-symbols" else None
+    handler, _ = _symbols_and_fixtures(extra)
+    res = await _until_empty(store, handler)
+    assert res["report"]["totals"]["pending"] == 0
+    # the weekly re-check starts once answers exist: ~1% fetched again and compared; the requests keep their state
+    assert await fc.has_work(store) is True
+    res = await _run(store, handler, minutes=1.0)
+    async with store.pool.acquire() as conn:
+        rc = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'finedge-capture:recheck'"))
+        still = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE recheck OR state = 'pending'")
+    assert rc["picked"] >= 1 and rc["same"] == rc["picked"] and rc["changed"] == 0 and rc["unanswered"] == 0 and still == 0
+    assert await fc.has_work(store) is False                                  # quiet until next week
+    # the export: its own job, tier by tier, each with its own manifest; a stop mid-way carries on next run
+    assert await fc.export_due(store) is True
+    clock = iter([0, 0, 1e9] + [1e9] * 100)
+    roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731  (the test machine's own disk may be fuller)
+    first = await fc.export(store, str(tmp_path), max_minutes=1, clock=lambda: next(clock), disk_bytes=roomy)
+    assert first["status"] == "continues" and list(tmp_path.glob("finedge_tier*_p001_*.ndjson.gz"))   # stopped mid-way, part kept
+    (tmp_path / "junk.part").write_text("half")
+    done = await fc.export(store, str(tmp_path), max_minutes=40, disk_bytes=roomy)
+    assert done["status"] == "done" and all(w["countsMatch"] for w in done["written"]) and not list(tmp_path.glob("*.part"))
+    manifests = {json.loads(m.read_text())["tier"]: json.loads(m.read_text()) for m in tmp_path.glob("manifest_tier*_*.json")}
+    assert set(manifests) >= {2} and all(m["countsMatch"] and m["finished"] and m["lines"] == m["expected"] > 0 for m in manifests.values())
+    two = manifests[2]
+    assert two["sourceHosts"] == {"data.finedgeapi.com": two["lines"]} and two["finedge_mode_left_at"] == "" and two["fetchedFrom"] <= two["fetchedTo"]
+    from datetime import datetime as _when
+    for m in manifests.values():                                              # Part 13: every record says where and when it was fetched
+        for f in m["files"]:
+            assert f["sha256"] == fc._sha_file(tmp_path / f["file"])
+            for line in gzip.open(tmp_path / f["file"], "rt"):
+                rec = json.loads(line)
+                assert rec["source_host"] == "data.finedgeapi.com" and _when.fromisoformat(rec["fetched_at"]).tzinfo is not None
+    first_line = json.loads(gzip.open(tmp_path / two["files"][0]["file"], "rt").readline())
+    assert first_line["source"] == "finedge" and "token" not in json.dumps(first_line["params"])
+    import hashlib
+    assert hashlib.sha256(first_line["body_text"].encode("utf-8")).hexdigest() == first_line["sha256"]   # the export holds the answer exactly
+    assert await fc.export_due(store) is False                                # every tier exported: nothing due until newer answers
+
+
+@pytest.mark.integration
+async def test_chains_stop_after_two_empty_years_and_snapshots_refresh_weekly(store):  # noqa: F811
+    await _reset(store)
+    ann = _yearly()
+    stats = {k: 0 for k in ("ok", "empty", "failed", "split", "derived", "recheck_same", "recheck_changed", "recheck_unanswered")}
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, [ann])
+        row, n = ann, 0
+        while row is not None and n < 10:                                     # every year answers with no rows
+            claimed = await fc._claim(conn)
+            await fc.handle(conn, claimed, 200, b"[]", TODAY, stats)
+            row, n = claimed, n + 1
+            if not await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending')"):
+                break
+        years = sorted(r["params"] for r in await conn.fetch("SELECT params->>'from_date' AS params FROM finedge_plan"))
+        assert years == ["2025-01-01", "2026-01-01"]                          # two empty years, then the walk back stops
+        # a killed run: a request claimed MAX_ATTEMPTS times without an answer is failed with its reason
+        await conn.execute("UPDATE finedge_plan SET state = 'pending', attempts = $1, next_try_at = now() - interval '1 minute' WHERE params->>'from_date' = '2026-01-01'",
+                           fc.MAX_ATTEMPTS)
+        assert await fc.give_up_killed(conn) == 1 and await fc._claim(conn) is None
+        assert "stopped during this request" in await conn.fetchval("SELECT reason FROM finedge_plan WHERE params->>'from_date' = '2026-01-01'")
+        # a request answered "busy" again and again: back in 15 minutes each time, failed with the reason after MAX_THROTTLES
+        busy = fc._row(3, 1, "dividend", "/dividend/X", {}, "X")
+        await fc.insert_rows(conn, [busy])
+        claimed = {**dict(await conn.fetchrow("SELECT * FROM finedge_plan WHERE req_key = $1", busy["req_key"])), "meta": {}}
+        await fc._throttled(conn, claimed, 503, stats)
+        r = await conn.fetchrow("SELECT state, (meta->>'throttles')::int AS t, next_try_at > now() + interval '14 minutes' AS later FROM finedge_plan WHERE req_key = $1", busy["req_key"])
+        assert (r["state"], r["t"], r["later"]) == ("pending", 1, True)
+        await fc._throttled(conn, {**claimed, "meta": {"throttles": fc.MAX_THROTTLES - 1}}, 503, stats)
+        assert await conn.fetchval("SELECT reason FROM finedge_plan WHERE req_key = $1", busy["req_key"]) == f"HTTP 503 (busy) {fc.MAX_THROTTLES} times in a row"
+        await conn.execute("DELETE FROM finedge_plan WHERE req_key = $1", busy["req_key"])
+        # the weekly refresh asks again only what can change: the window reaching its fetch day, not the older year
+        await conn.execute("UPDATE finedge_plan SET state = 'empty', done_at = '2026-11-29'")
+        assert await fc.refresh_volatile(conn) == 1
+        assert await conn.fetchval("SELECT params->>'from_date' FROM finedge_plan WHERE state = 'pending'") == "2026-01-01"
+
+
+@pytest.mark.integration
+async def test_status_endpoints(store):  # noqa: F811
+    from finlit import finedge_capture_api
+    from fastapi import FastAPI
+    app = FastAPI()
+    app.state.store, app.state.settings = store, make_settings()
+    app.include_router(finedge_capture_api.router)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        pub = (await c.get("/api/jobs/finedge-capture")).json()
+        assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
+        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "notFinEdgeHost"}   # each run's throttles, public
+        assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons", "lastAnswerAt"} <= set(pub)
+        assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
+
+
+# ------------------------------------------------------------------------------------------------ pace (owner's decision, 29 Nov 2026)
+from datetime import datetime as _dt                                         # noqa: E402
+IST_ = fc.IST
+
+
+def _ist(y, mo, d, h, mi):
+    return _dt(y, mo, d, h, mi, tzinfo=IST_)
+
+
+def test_pace_by_time_of_day():
+    mon = (2026, 11, 30)                                                      # a Monday
+    assert fc.pace(_ist(*mon, 8, 59)) == 0.5                                  # before the market window: 2 a second
+    assert fc.pace(_ist(*mon, 9, 0)) == 2.0                                   # 09:00-16:00 IST: 1 every 2 seconds
+    assert fc.pace(_ist(*mon, 15, 59)) == 2.0
+    assert fc.pace(_ist(*mon, 16, 0)) == 0.5
+    assert fc.pace(_ist(2026, 11, 28, 11, 0)) == 0.5                          # Saturday, market time: still 2 a second
+    assert fc.pace(_ist(2026, 11, 29, 11, 0)) == 0.5                          # Sunday
+    # NSE holidays are not known in advance in this code: a weekday holiday (Christmas, 25 Dec 2026, a Friday) is paced as a market day: slower, never faster
+    assert fc.pace(_ist(2026, 12, 25, 11, 0)) == 2.0 and fc.pace(_ist(2026, 12, 25, 20, 0)) == 0.5
+    # after a throttle in the run: at most 1 a second; market hours stay at 2 seconds
+    assert fc.pace(_ist(*mon, 20, 0), throttled=True) == 1.0 and fc.pace(_ist(*mon, 10, 0), throttled=True) == 2.0
+
+
+def test_off_market_runs_get_50_minutes_ending_by_9_and_market_runs_25():
+    mon = (2026, 11, 30)
+    assert fc.run_minutes(_ist(*mon, 0, 0)) == 50 and fc.run_minutes(_ist(*mon, 6, 59)) == 50
+    assert fc.run_minutes(_ist(*mon, 7, 0)) == 50 and fc.run_minutes(_ist(*mon, 8, 30)) == 29 and fc.run_minutes(_ist(*mon, 8, 59)) == 1   # ends by 09:00
+    assert fc.run_minutes(_ist(*mon, 9, 0)) == 25 and fc.run_minutes(_ist(*mon, 15, 59)) == 25                                         # market hours
+    assert fc.run_minutes(_ist(*mon, 16, 0)) == 50 and fc.run_minutes(_ist(2026, 11, 29, 23, 59)) == 50                                # evening, Sunday
+    assert fc.run_minutes(_ist(2026, 11, 28, 11, 0)) == 50                                                                              # Saturday, market time
+    assert fc.run_minutes(_ist(*mon, 3, 0), day=25, night=40) == 40
+    from finlit.worker import build_parser
+    a = build_parser().parse_args(["capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"])
+    assert (a.max_minutes, a.night_max_minutes) == (25, 50)
+
+
+def test_the_time_left_follows_the_new_pace():
+    # 35 market hours at 0.5 a second working 25 of 30 minutes; the other 133 hours at 2 a second working 50 of 55 (owner, 1 Dec 2026)
+    per_week = 3600 * (35 * (25 / 30) / 2.0 + 133 * (50 / 55) / 0.5)
+    assert abs(fc.calls_per_hour() - per_week / 168) < 1e-6 and 5400 < fc.calls_per_hour() < 5600
+
+
+async def _paced_run(store, first_status, n_first=1, minutes=0.1):  # noqa: F811
+    """A run off market hours (Sunday 20:00 IST) whose first `n_first` answers are `first_status`; returns the request start times and the summary."""
+    await _reset(store)
+    starts, seen = [], {"n": 0}
+
+    def extra(request, path):
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        starts.append(__import__("time").monotonic())
+        seen["n"] += 1
+        return httpx.Response(first_status, json={"message": "slow down"}) if seen["n"] <= n_first else None
+    handler, _ = _symbols_and_fixtures(extra)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=minutes, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    return starts, res
+
+
+def _gaps(starts):
+    return [b - a for a, b in zip(starts, starts[1:])]
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("status", [429, 503])
+async def test_a_single_throttle_drops_the_run_to_one_call_a_second(store, status):  # noqa: F811
+    starts, res = await _paced_run(store, status)
+    assert res["run"]["throttled"] == 1 and res["run"]["throttledRun"] is True
+    after = _gaps(starts)
+    assert after and min(after) >= 0.95                                      # 1 a second from the throttle on, the gap right after it included
+    starts, res = await _paced_run(store, 200, n_first=0)                    # no throttle: 2 a second
+    gaps = _gaps(starts)
+    assert res["run"]["throttled"] == 0 and gaps and min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.8
+
+
+def test_throttles_in_a_row_back_off_to_eight_seconds_and_one_at_a_time():
+    sun = _ist(2026, 11, 29, 20, 0)
+    assert [fc.pace(sun, True, n) for n in range(6)] == [1.0, 1.0, 2.0, 4.0, 8.0, 8.0]      # never past 8 s
+    assert fc.pace(_ist(2026, 11, 30, 10, 0), True, 1) == 2.0                                 # market hours: never faster than 1 every 2 s
+    assert fc.pace(sun) == 0.5 and fc.pace(sun, True) == 1.0                                  # the owner's pace when nothing is recent
+    assert fc.overlap(sun, True, 4, 1) == 2 and fc.overlap(sun, True, 4, 2) == 1
+
+
+@pytest.mark.integration
+async def test_throttles_in_a_row_widen_the_gap_each_time(store):  # noqa: F811
+    starts, res = await _paced_run(store, 429, n_first=3, minutes=0.25)
+    gaps = _gaps(starts)
+    assert res["run"]["throttled"] == 3 and len(gaps) >= 3
+    assert gaps[0] >= 0.95 and gaps[1] >= 1.95 and gaps[2] >= 3.9                           # 1, 2, then 4 seconds
+    assert all(g >= 3.9 for g in gaps[3:])                                                    # it stays slow while the throttles are recent
+
+
+@pytest.mark.integration
+async def test_five_throttles_in_five_minutes_still_pause_ten_minutes(store):  # noqa: F811
+    await _reset(store)
+    slept, seen = [], {"n": 0}
+
+    async def fake_sleep(s):
+        slept.append(s)
+        await asyncio.sleep(0)
+
+    def extra(request, path):
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        seen["n"] += 1
+        return httpx.Response(429, json={"message": "slow down"}) if seen["n"] <= fc.THROTTLE_BURST else None
+    handler, _ = _symbols_and_fixtures(extra)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=20.0, today=TODAY, interval=0, disk=lambda: 40.0, sleep=fake_sleep, inflight=1)   # room for the pause
+    assert res["run"]["pauses"] == 1 and fc.THROTTLE_PAUSE_S in slept and res["run"]["throttled"] == fc.THROTTLE_BURST
+    async with store.pool.acquire() as conn:                                  # the throttled requests wait 15 minutes, uncounted
+        later = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending' AND attempts = 0 AND next_try_at > now() + interval '10 minutes'")   # 15 minutes from when each was throttled
+    assert later == fc.THROTTLE_BURST
+
+
+@pytest.mark.integration
+async def test_visitors_still_go_first(store):  # noqa: F811
+    await _reset(store)
+    asked = {"n": 0}
+
+    async def visitor_waiting():
+        asked["n"] += 1
+        return False
+
+    handler, _ = _symbols_and_fixtures()
+    async with _client(handler) as client:
+        client.yield_to = visitor_waiting
+        res = await fc.run(store, client, max_minutes=0.05, today=TODAY, interval=0, disk=lambda: 40.0)
+    assert res["run"]["calls"] > 1 and asked["n"] >= res["run"]["calls"]     # every request asks whether a visitor is waiting first
+
+
+def _slow(extra_status=None, delay=1.0):
+    """FinEdge answering after `delay` seconds (it takes about 1.8 s live), counting how many requests are in flight at once."""
+    fixtures = fixture_transport()
+    st = {"inflight": 0, "max": 0, "starts": []}
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path.replace("/api/v1", "")
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        st["starts"].append(__import__("time").monotonic())
+        st["inflight"] += 1
+        st["max"] = max(st["max"], st["inflight"])
+        try:
+            await asyncio.sleep(delay)
+            return fixtures.handle_request(request)
+        finally:
+            st["inflight"] -= 1
+    return handler, st
+
+
+@pytest.mark.integration
+async def test_slow_answers_overlap_up_to_four_while_starts_stay_paced(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=1.0)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    gaps = _gaps(st["starts"])
+    assert 2 <= st["max"] <= fc.MAX_INFLIGHT                                # requests overlap, never more than 4
+    assert min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.7                 # 2 starts a second although each answer takes 1 s
+    assert res["run"]["calls"] >= 8
+
+
+def test_one_request_at_a_time_in_market_hours_and_two_once_throttled():
+    mon = (2026, 11, 30)
+    assert fc.overlap(_ist(*mon, 9, 0)) == 1 and fc.overlap(_ist(*mon, 15, 59), True) == 1       # market hours: one at a time
+    assert fc.overlap(_ist(*mon, 16, 0)) == fc.MAX_INFLIGHT == 4 and fc.overlap(_ist(*mon, 16, 0), True) == 2
+    assert fc.overlap(_ist(2026, 11, 28, 11, 0)) == 4                                             # Saturday
+
+
+@pytest.mark.integration
+async def test_market_hours_keep_one_request_in_flight(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=1.0)
+    async with _client(handler) as client:
+        await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 30, 11, 0))
+    assert st["max"] == 1 and len(st["starts"]) >= 2 and min(_gaps(st["starts"])) >= 1.95   # one at a time, 1 every 2 s at most
+
+
+@pytest.mark.integration
+async def test_after_a_throttle_at_most_two_requests_are_in_flight(store):  # noqa: F811
+    await _reset(store)
+    fixtures = fixture_transport()
+    st = {"n": 0, "inflight": 0, "after": 0, "throttled": False}
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path.replace("/api/v1", "")
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        st["n"] += 1
+        if st["n"] == 1:                                    # the first request is throttled at once
+            st["throttled"] = True
+            return httpx.Response(429, json={"message": "Too many requests"})
+        st["inflight"] += 1
+        st["after"] = max(st["after"], st["inflight"])
+        try:
+            await asyncio.sleep(3.0)                        # slow answers: with 4 allowed, 3 would overlap
+            return fixtures.handle_request(request)
+        finally:
+            st["inflight"] -= 1
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.15, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    assert st["throttled"] and res["run"]["throttledRun"] and st["after"] == 2   # never more than 2 at once for the rest of the run
+
+
+@pytest.mark.integration
+async def test_a_run_crossing_16_00_switches_pace_mid_run(store):  # noqa: F811
+    await _reset(store)
+    import time as _t
+    t0 = _t.monotonic()
+    handler, st = _slow(delay=0.05)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.12, today=TODAY, disk=lambda: 40.0,
+                           now_ist=lambda: _ist(2026, 11, 30, 15, 59) + __import__("datetime").timedelta(seconds=57 + (_t.monotonic() - t0)))
+    gaps = _gaps(st["starts"])
+    assert gaps[0] >= 1.95                                                    # 15:59:57 Monday: 1 every 2 seconds
+    assert min(gaps[3:]) >= 0.45 and max(gaps[3:]) < 0.8                     # from 16:00: 2 a second, in the same run
+    assert res["run"]["calls"] >= 8
+
+
+
+# ------------------------------------------------------------------------------------------------ FinEdge's window rules (seen live, 30 Nov 2026)
+def test_market_announcements_and_transcripts_are_planned_week_by_week_for_the_last_year():
+    rows = fc.market_rows(TODAY)
+    oldest = TODAY - timedelta(days=fc.YEAR_DAYS - 1)
+    for ep in ("corp-announcements:market", "investor-call-transcripts"):
+        weeks = sorted((date.fromisoformat(r["params"]["from_date"]), date.fromisoformat(r["params"]["to_date"])) for r in rows if r["endpoint"] == ep)
+        assert len(weeks) == 52 and all((b - a).days == 6 and a.weekday() == 0 for a, b in weeks)     # calendar weeks, Monday to Sunday
+        assert weeks[-1][0] <= TODAY <= weeks[-1][1] and oldest <= weeks[0][0] < oldest + timedelta(days=7)   # this week back to FinEdge's last year
+        assert all(weeks[i][1] + timedelta(days=1) == weeks[i + 1][0] for i in range(len(weeks) - 1))     # no gap, no overlap
+        assert all("symbol" not in r["params"] for r in rows if r["endpoint"] == ep)
+    # the windows stay the same from day to day: a new day adds no request, a new week adds one (the reviewer's point: no daily pile-up)
+    keys = lambda d: {r["req_key"] for r in fc.market_rows(d) if r["endpoint"] == "corp-announcements:market"}   # noqa: E731
+    monday = date(2026, 11, 23)
+    assert all(not keys(monday + timedelta(days=i)) - keys(monday) for i in range(7))   # (the oldest week only drops out once past a year)
+    assert len(keys(monday + timedelta(days=7)) - keys(monday)) == 1
+    assert fc.limit_kind('HTTP 400: "from_date cannot be more than 7 days before to_date"') == "week"
+    assert fc.limit_kind('"from_date must be within 1 year"') == "year" and fc.limit_kind("Too many records") is None
+
+
+STATS = lambda: {k: 0 for k in ("ok", "empty", "failed", "split", "derived", "recheck_same", "recheck_changed", "recheck_unanswered")}   # noqa: E731
+
+
+@pytest.mark.integration
+async def test_a_window_wider_than_a_week_is_asked_again_in_weeks_and_one_older_than_a_year_ends_the_walk(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        # this year's window, refused as wider than 7 days: the part inside the last year again as weeks, never split in halves
+        row = _yearly()
+        await fc.insert_rows(conn, [row])
+        claimed = await fc._claim(conn)
+        st = STATS()
+        assert await fc.handle(conn, claimed, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) == "split"
+        kids = await conn.fetch("SELECT params FROM finedge_plan WHERE parent = $1", row["req_key"])
+        spans = sorted((date.fromisoformat(json.loads(k["params"])["from_date"]), date.fromisoformat(json.loads(k["params"])["to_date"])) for k in kids)
+        assert spans and all((b - a).days <= 6 for a, b in spans) and spans[0][0] == date(2026, 1, 1) and spans[-1][1] == date(2026, 12, 31)
+        # a week refused as wider than a week again: failed with the reason, never split again
+        wk = await fc._claim(conn)
+        assert wk["meta"].get("week") and await fc.handle(conn, wk, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) == "failed"
+        # a window entirely older than a year: empty with the reason, and the walk back stops (no older window planned)
+        old = {**row, "params": {**row["params"], "from_date": "2020-01-01", "to_date": "2020-12-31"}}
+        old["req_key"] = fc.req_key(old["path"], old["params"])
+        await conn.execute("TRUNCATE finedge_plan")
+        await fc.insert_rows(conn, [old])
+        c2 = await fc._claim(conn)
+        assert await fc.handle(conn, c2, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "empty"
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan") == 1
+        assert "serves the last year only" in await conn.fetchval("SELECT reason FROM finedge_plan")
+        # an old yearly transcripts window refused as wider than a week: covered by the calendar weeks, so closed, not re-asked in overlapping
+        # weeks (second review's point 1)
+        await conn.execute("TRUNCATE finedge_plan")
+        tr = {**row, "endpoint": "investor-call-transcripts", "path": "/investor-call-transcripts", "params": {"from_date": "2026-01-01", "to_date": "2026-12-31"}}
+        tr["req_key"] = fc.req_key(tr["path"], tr["params"])
+        await fc.insert_rows(conn, [tr])
+        c2 = await fc._claim(conn)
+        assert await fc.handle(conn, c2, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) == "empty"
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan") == 1
+        assert await conn.fetchval("SELECT reason FROM finedge_plan") == fc.WEEKLY_COVERED
+        # another endpoint's window older than a year refused only as wider than a week is NOT called too old (second review's point 3)
+        await conn.execute("TRUNCATE finedge_plan")
+        await fc.insert_rows(conn, [old])
+        c5 = await fc._claim(conn)
+        assert await fc.handle(conn, c5, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) != "empty"
+        # a window inside the last year refused as "within 1 year" is never called too old: the usual halves (reviewer's point 3)
+        await conn.execute("TRUNCATE finedge_plan")
+        inside = {**row, "params": {**row["params"], "from_date": "2026-01-01", "to_date": "2026-06-30"}}
+        inside["req_key"] = fc.req_key(inside["path"], inside["params"])
+        await fc.insert_rows(conn, [inside])
+        c4 = await fc._claim(conn)
+        assert await fc.handle(conn, c4, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "split"
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE parent = $1", inside["req_key"]) >= 2
+        # a window partly inside the last year: asked again for that part only
+        part = {**row, "params": {**row["params"], "from_date": "2025-01-01", "to_date": "2025-12-31"}}
+        part["req_key"] = fc.req_key(part["path"], part["params"])
+        await fc.insert_rows(conn, [part])
+        c3 = await fc._claim(conn)
+        assert await fc.handle(conn, c3, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "split"
+        kid = json.loads(await conn.fetchval("SELECT params FROM finedge_plan WHERE parent = $1", part["req_key"]))
+        assert kid["from_date"] == (TODAY - timedelta(days=fc.YEAR_DAYS - 1)).isoformat() and kid["to_date"] == "2025-12-31"
+
+
+@pytest.mark.integration
+async def test_company_announcements_waiting_are_closed_with_the_reason_and_the_weekly_rows_added(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        params, meta = fc._year_chain("date", "from_date", "to_date", 1, TODAY.year)
+        old = fc._row(4, 1, "corp-announcements", "/corp-announcements", {"symbol": "TCS", **params}, "TCS", volatile=True, meta=meta)
+        held = fc._row(4, 2, "corp-announcements", "/corp-announcements", {"symbol": "INFY", **params}, "INFY", volatile=True, meta=meta)
+        await fc.insert_rows(conn, [old, held])
+        hc = await conn.fetchrow("SELECT * FROM finedge_plan WHERE req_key = $1", held["req_key"])
+        await fc.store_answer(conn, {**dict(hc), "params": held["params"], "meta": meta}, 200, b'{"data": [{"date": "2026-01-02"}]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() - interval '8 days' WHERE req_key = $1", held["req_key"])
+        assert await fc.refresh_volatile(conn) == 0                           # the weekly refresh no longer re-opens them (reviewer's point 4)
+        await conn.execute("UPDATE finedge_plan SET state = 'pending' WHERE req_key = $1", held["req_key"])   # as an earlier refresh left it live
+        assert await fc.apply_plan_changes(conn, TODAY) == 1                  # only the never-answered one is closed ...
+        assert await conn.fetchval("SELECT state || ': ' || reason FROM finedge_plan WHERE req_key = $1", old["req_key"]) == "empty: " + fc.ANNOUNCEMENTS_RETIRED
+        assert await conn.fetchval("SELECT state FROM finedge_plan WHERE req_key = $1", held["req_key"]) == "ok"   # ... the held answer stays ok
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market'") == 52
+        assert await fc.apply_plan_changes(conn, TODAY) == 0                  # once only
+        # requests that failed on the two rules before they were known are asked again once, so the new rules decide (then never again)
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400: from_date must be within 1 year; asked again in narrower windows' "
+                           "WHERE endpoint = 'corp-announcements:market'")
+        await fc.apply_plan_changes(conn, TODAY)
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market' AND state = 'pending'") == 52
+        await conn.execute("UPDATE finedge_plan SET state = 'failed' WHERE endpoint = 'corp-announcements:market'")
+        await fc.apply_plan_changes(conn, TODAY)
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market' AND state = 'pending'") == 0
+
+
+@pytest.mark.integration
+async def test_the_time_left_uses_the_pace_the_runs_really_had(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, fc.company_rows("TCS", 1, TODAY))
+        pending = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending'")
+        rep = await fc.report(conn)
+        assert rep["observedPerHour"] is None and rep["etaHours"] == rep["etaPlannedHours"]             # no run measured yet: the planned pace
+        await fc.record_rate(conn, 600, 1500, _ist(2026, 11, 30, 3, 25), _ist(2026, 11, 30, 3, 0))      # night: 600 of the 3000 the pace allows
+        rep = await fc.report(conn)
+        assert rep["observedPerHour"] == round(0.2 * fc.calls_per_hour()) and abs(rep["etaHours"] - round(pending / (0.2 * fc.calls_per_hour()), 1)) < 0.2
+        # a market-hours run at the same share of its (slower) pace gives the same estimate: the time of day no longer swings it (reviewer's point 6)
+        await fc.record_rate(conn, 150, 1500, _ist(2026, 11, 30, 10, 25), _ist(2026, 11, 30, 10, 0))   # 150 of 750
+        assert (await fc.report(conn))["observedPerHour"] == rep["observedPerHour"]
+        await fc.record_rate(conn, 5, 30, _ist(2026, 11, 30, 3, 0))                                    # too short to count
+        assert (await fc.report(conn))["rateRuns"] == 2
+
+
+
+# ------------------------------------------------------------------------------------------------ prism first (owner, 30 Nov 2026)
+@pytest.mark.integration
+async def test_the_capture_is_not_started_while_prism_runs_and_starts_again_after(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, fc.company_rows("TCS", 1, TODAY)[:1])
+        await set_meta_plan(conn)
+        assert await fc.has_work(store) is True
+        rid = await conn.fetchval("INSERT INTO job_runs (job, status) VALUES ('prism', 'running') RETURNING id")
+        assert await fc.other_job_running(conn) == "prism" and await fc.has_work(store) is False      # prism running: the capture is quiet
+        await conn.execute("UPDATE job_runs SET started_at = now() - interval '91 minutes' WHERE id = $1", rid)
+        assert await fc.has_work(store) is True                                # a row left by a crash never holds it for ever
+        await conn.execute("UPDATE job_runs SET status = 'ok', started_at = now() WHERE id = $1", rid)
+        assert await fc.other_job_running(conn) is None and await fc.has_work(store) is True   # prism done: the capture carries on
+
+
+async def set_meta_plan(conn):
+    from finlit.flows import set_meta
+    from datetime import timezone as _tz
+    await set_meta(conn, fc.META_PLAN, {"at": __import__("datetime").datetime.now(_tz.utc).isoformat(timespec="seconds")})
+
+
+@pytest.mark.integration
+async def test_a_run_ends_at_once_when_prism_starts_and_the_requests_in_flight_finish(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=1.0)
+    state = {"prism": False}
+
+    async def busy():
+        return "prism" if state["prism"] else None
+
+    async def flip():
+        await asyncio.sleep(2.0)
+        state["prism"] = True
+    t0 = __import__("time").monotonic()
+    async with _client(handler) as client:
+        flipper = asyncio.ensure_future(flip())
+        orig = fc.BUSY_CHECK_S
+        fc.BUSY_CHECK_S = 0.2
+        try:
+            res = await fc.run(store, client, max_minutes=1.0, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
+        finally:
+            fc.BUSY_CHECK_S = orig
+            await flipper
+    took = __import__("time").monotonic() - t0
+    assert "prism is running" in res["stop"] and res["run"]["yielded"] == "prism"
+    assert took < 10 and st["inflight"] == 0                                   # ended within seconds, not the minute it had; nothing left running
+    assert all(t - t0 < 2.0 + 0.3 + 0.6 for t in st["starts"])                 # nothing new started after prism did (one check interval of slack)
+
+
+@pytest.mark.integration
+async def test_prism_already_running_means_no_request_at_all(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=0.05)
+
+    async def busy():
+        return "prism"
+    symbols = {"n": 0}
+    real = handler
+
+    async def counting(request):
+        if request.url.path.endswith("/stock-symbols"):
+            symbols["n"] += 1
+        return await real(request)
+    async with _client(counting) as client:                                    # no plan yet: the weekly plan would be due
+        res = await fc.run(store, client, max_minutes=0.5, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
+    assert st["starts"] == [] and symbols["n"] == 0 and "prism is running" in res["stop"] and res["run"]["calls"] == 0
+
+
+@pytest.mark.integration
+async def test_a_failing_prism_check_never_fails_the_run(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=0.05)
+
+    async def broken():
+        raise RuntimeError("database blinked")
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=broken)
+    assert res["run"]["calls"] > 1 and "yielded" not in res["run"]
+
+
+
+# ------------------------------------------------------------------------------------------------ Part 13 safety rule: FinEdge's own host only
+@pytest.mark.integration
+async def test_the_capture_takes_nothing_unless_it_asks_finedges_own_host(store):  # noqa: F811
+    await _reset(store)
+    asked = []
+    st = make_settings(finedge_api_key=KEY, finedge_mode="Live", finedge_base_url="https://data.finlitventures.com/compat/finedge/v1")   # any mode but fixtures
+    async with FinEdgeClient(st, transport=httpx.MockTransport(lambda r: (asked.append(r), httpx.Response(200, json=[]))[1])) as client:
+        res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0)
+    assert res["status"] == "skipped" and asked == []
+    assert res["stop"] == "FINEDGE_BASE_URL points to data.finlitventures.com, not FinEdge's own host (data.finedgeapi.com): nothing captured"
+    async with store.pool.acquire() as conn:
+        last = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'finedge-capture:last'"))
+        assert await conn.fetchval("SELECT count(*) FROM finedge_raw") == 0
+    assert last["stop"] == res["stop"] and last["run"]["skippedHost"] == "data.finlitventures.com"   # the reason is recorded
+
+
+@pytest.mark.integration
+async def test_a_dataset_on_the_platform_is_not_captured_and_says_why(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM data_source_mode")
+        await conn.execute("INSERT INTO data_source_mode (dataset, mode) VALUES ('dividends', 'platform')")
+        await fc.insert_rows(conn, [r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] in ("dividend", "company-profile")])
+        from finlit.flows import set_meta
+        now_iso = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
+        await set_meta(conn, fc.META_PLAN, {"at": now_iso})
+        await set_meta(conn, fc.META_RECHECK, {"at": now_iso})                 # the weekly re-check is not due either
+    handler, _ = _symbols_and_fixtures()
+    seen = []
+    async with _client(lambda r: (seen.append(r.url.path), handler(r))[1]) as client:
+        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, interval=0)
+    try:
+        assert seen and not any("/dividend/" in p for p in seen) and any("/company-profile/" in p for p in seen)
+        assert res["run"]["skipped"]["dividends"]["pending"] >= 1 and "platform mode" in res["run"]["skipped"]["dividends"]["why"]
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'dividend' AND state = 'pending'") >= 1   # kept for later
+            assert await conn.fetchval("SELECT count(*) FROM finedge_raw WHERE path LIKE '/dividend/%'") == 0
+        assert await fc.has_work(store) is False                               # only platform datasets left: the job stays quiet
+        async with store.pool.acquire() as conn:                               # symbols on the platform: the weekly plan (FinEdge's symbols) is not due
+            await conn.execute("INSERT INTO data_source_mode (dataset, mode) VALUES ('symbols', 'platform')")
+            await conn.execute("UPDATE flows_meta SET body = jsonb_set(body, '{at}', '\"2020-01-01T00:00:00+00:00\"') WHERE key = $1", fc.META_PLAN)
+        assert await fc.has_work(store) is False
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM data_source_mode")
+
+
+
+# ------------------------------------------------------------------------------------------------ the export, tier by tier (30 Nov 2026, the platform's loader)
+@pytest.mark.integration
+async def test_each_tier_is_exported_as_soon_as_it_is_finished_with_its_own_manifest(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM data_source_log")
+        await conn.execute("DELETE FROM data_source_mode")
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:export%'")
+        await fc.insert_rows(conn, fc.market_rows(TODAY)[:3] + fc.company_rows("TCS", 1, TODAY)[:6])
+        tiers = sorted({r["tier"] for r in await conn.fetch("SELECT DISTINCT tier FROM finedge_plan")})
+        assert 0 in tiers and len(tiers) > 1
+        for r in await conn.fetch("SELECT * FROM finedge_plan WHERE tier = 0"):            # tier 0 answered; the others still waiting
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 200,
+                                  b'{"data": [{"date": "2026-11-28", "value": 1}]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() WHERE tier = 0")
+    roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731
+    assert await fc.export_due(store) is True
+    res = await fc.export(store, str(tmp_path), disk_bytes=roomy)
+    assert [w["tier"] for w in res["written"]] == [0]                         # only tier 0: the others still have requests waiting
+    m0 = json.loads(next(tmp_path.glob("manifest_tier0_*.json")).read_text())
+    assert (m0["tier"], m0["lines"], m0["expected"], m0["finished"], m0["countsMatch"]) == (0, 3, 3, True, True)
+    assert m0["files"][0]["file"].startswith("finedge_tier0_p001_") and m0["files"][0]["sha256"] == fc._sha_file(tmp_path / m0["files"][0]["file"])
+    assert m0["sourceHosts"] == {"data.finedgeapi.com": 3} and m0["finedge_mode_left_at"] == "" and m0["finedge_mode_left"] is None
+    assert m0["finedge_served_until"] == ""
+    assert not list(tmp_path.glob("manifest_tier1_*.json")) and await fc.export_due(store) is False
+    # a dataset leaves finedge mode (Part 13): the next manifest says when; the next tier goes out as soon as it is finished
+    from finlit import data_source as dsrc
+    await dsrc.set_mode(store.pool, store.redis, "owner@example.com", "dividends", "shadow")
+    nxt = tiers[1]
+    async with store.pool.acquire() as conn:
+        for r in await conn.fetch("SELECT * FROM finedge_plan WHERE tier = $1", nxt):
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 200, b'{"data": [1]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() WHERE tier = $1", nxt)
+        left = await conn.fetchval("SELECT at FROM data_source_log ORDER BY id LIMIT 1")
+    res = await fc.export(store, str(tmp_path), disk_bytes=roomy)
+    assert [w["tier"] for w in res["written"]] == [nxt]
+    m1 = json.loads(next(tmp_path.glob(f"manifest_tier{nxt}_*.json")).read_text())
+    assert m1["finedge_mode_left_at"] == left.astimezone(__import__("datetime").timezone.utc).isoformat(timespec="seconds")
+    assert m1["finedge_mode_left"] == {"dataset": "dividends", "to": "shadow", "via": "dataset"} and m1["countsMatch"]
+    assert m1["finedge_served_until"] == ""                                   # shadow still serves FinEdge's answers
+    async with store.pool.acquire() as conn:
+        summary = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_EXPORT))
+        await conn.execute("DELETE FROM data_source_log")
+        await conn.execute("DELETE FROM data_source_mode")
+    assert set(summary["tiers"]) == {"0", str(nxt)} and summary["countsMatch"]
+    await store.redis.delete("dataplatform:modes")
+
+
+@pytest.mark.integration
+async def test_a_tier_export_never_fills_the_disk(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:export%'")
+        await fc.insert_rows(conn, fc.market_rows(TODAY)[:2])
+        for r in await conn.fetch("SELECT * FROM finedge_plan"):
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 200, b'{"data": [1]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok'")
+    full = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 800 * 10**9, "free": 200 * 10**9})
+    assert full["status"] == "disk" and not list(tmp_path.glob("manifest_*"))   # never past 80% of the disk
+    assert await fc.export_due(store) is True                                # it carries on when there is room
+
+
+
+@pytest.mark.integration
+async def test_a_tier_whose_requests_all_failed_is_still_exported(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:export%'")
+        await fc.insert_rows(conn, fc.market_rows(TODAY)[:2])
+        for r in await conn.fetch("SELECT * FROM finedge_plan"):
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 400,
+                                  b'{"message": "not available"}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400'")
+    assert await fc.export_due(store) is True                                # nothing pending, refusals held: the tier is finished
+    res = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11})
+    assert [w["tier"] for w in res["written"]] == [0] and res["written"][0]["lines"] == 2
+
+
+
+# ------------------------------------------------------------------------------------------------ owner, 1 Dec 2026: the slow period, the daily limit, the site first
+def test_the_slow_period_after_a_throttle_doubles_when_throttles_come_back():
+    until, s, st = fc.next_slow(0, float("-inf"), 0)
+    assert (until, s, st) == (300, 300, 0)                                     # 5 minutes at 1 a second
+    assert fc.next_slow(2, until, s, st) == (until, s, st)                     # the other requests already in flight: the same event
+    until, s, st = fc.next_slow(100, until, s, st)
+    assert (until, s) == (700, 600)                                            # back inside them: 10 minutes
+    until, s, st = fc.next_slow(650, until, s, st)
+    assert (until, s) == (1850, 1200)                                          # 20 minutes ...
+    until, s, st = fc.next_slow(1800, until, s, st)
+    assert s == 1200                                                           # ... never more
+    assert fc.next_slow(5000, until, s, st)[:2] == (5300, 300)                 # a throttle after it ended: 5 minutes again
+    assert fc.pace(_ist(2026, 11, 29, 20, 0), False, 0) == 0.5                 # once it has passed: the planned pace
+
+
+def test_a_daily_limit_message_is_recognised_and_alerted():
+    assert fc.limit_message(b'{"message": "Daily limit exceeded for your plan"}')
+    assert fc.limit_message(b'{"message": "Daily request limit reached"}') and fc.limit_message(b'{"error": "Quota exhausted for today"}', 403)
+    for burst in (b'{"message": "Too many requests"}', b'{"message": "API rate limit exceeded"}', b'{"message": "Limit Exceeded"}',
+                  b'{"message": "Rate limit reached"}'):
+        assert fc.limit_message(burst) is None, burst                          # a throttle, never a whole day's stop
+    assert fc.limit_message(b'{"message": "Daily limit exceeded"}', 500) is None   # only on 429, 402 or 403
+    from datetime import datetime as _d, timezone as _tz
+    at = _d(2026, 12, 1, 10, 0, tzinfo=_tz.utc)
+    alert = fc.limit_alert({"at": at.isoformat(), "status": 429, "message": "Daily limit exceeded", "day": "2026-12-01"}, now=at)
+    assert alert[0] == "finedge:limit" and "stopped" in alert[1] and fc.limit_alert(None) is None
+    assert fc.limit_alert({"at": at.isoformat(), "status": 429, "day": "2026-12-01"}, now=at + __import__("datetime").timedelta(hours=14)) is None   # next IST day
+
+
+async def test_the_site_always_goes_first_with_no_time_cap():
+    t = {"now": 0.0}
+    waits = {"n": 0}
+
+    class C:
+        async def yield_to(self):
+            waits["n"] += 1
+            return t["now"] < 60                                                # a visitor waits for a full minute (the shared helper's cap is 12 s)
+
+    async def sleep(x):
+        t["now"] += x
+    held = await fc.site_first(C(), deadline=1000, clock=lambda: t["now"], sleep=sleep)
+    assert held == 60 and waits["n"] > 200
+    t["now"] = 0.0
+    assert await fc.site_first(C(), deadline=10, clock=lambda: t["now"], sleep=sleep) == 10   # the run's own deadline still ends it
+
+
+@pytest.mark.integration
+async def test_a_daily_limit_stops_the_capture_at_once_and_it_waits_for_the_next_day(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_LIMIT)
+
+    def extra(request, path):
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        return httpx.Response(429, json={"message": "Daily limit exceeded for your plan"})
+    handler, _ = _symbols_and_fixtures(extra)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.2, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    assert "daily limit" in res["stop"] and res["run"]["dailyLimit"] == 429 and res["run"]["calls"] <= 1 + fc.MAX_INFLIGHT
+    assert res["run"]["throttled"] == 0                                         # not counted as a throttle: it stopped
+    async with store.pool.acquire() as conn:
+        lim = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_LIMIT))
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'") == 0      # nothing marked failed
+    assert lim["status"] == 429 and "Daily limit" in lim["message"] and await fc.has_work(store) is False   # quiet until the next IST day
+    lim["day"] = __import__("datetime").datetime.now(fc.IST).date().isoformat()
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE flows_meta SET body = $2::jsonb WHERE key = $1", fc.META_LIMIT, json.dumps(lim))
+    asked = []
+    async with _client(lambda r: (asked.append(r), handler(r))[1]) as client:          # a retry the same day: no FinEdge call at all
+        again = await fc.run(store, client, max_minutes=0.2, today=TODAY, disk=lambda: 40.0)
+    assert again["status"] == "limit-wait" and asked == []
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_LIMIT)
+
+
+@pytest.mark.integration
+async def test_each_day_keeps_real_calls_and_throttles_an_hour(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_DAILY)
+        await fc.record_day(conn, {"calls": 1200, "throttled": 3, "pauses": 0}, 1500, _ist(2026, 11, 30, 2, 0))
+        await fc.record_day(conn, {"calls": 800, "throttled": 1, "pauses": 1}, 1500, _ist(2026, 11, 30, 3, 0))
+        m = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_DAILY))
+    day = fc.daily_report(m, now=_ist(2026, 12, 1, 8, 0))[0]
+    assert (day["day"], day["calls"], day["throttles"], day["runs"]) == ("2026-11-30", 2000, 4, 2)
+    async with store.pool.acquire() as conn:                                    # a run from 23:35 to 00:25 is shared between the two days
+        await fc.record_day(conn, {"calls": 1000, "throttled": 0, "pauses": 0}, 3000, _ist(2026, 12, 1, 0, 25))
+        m2 = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_DAILY))
+    assert m2["2026-11-30"]["calls"] == 2000 + 500 and m2["2026-12-01"]["calls"] == 500 and m2["2026-12-01"]["runs"] == 1
+    assert day["callsPerHour"] == round(2000 / 24) and day["throttlesPerHour"] == round(4 / 24, 1) and day["callsPerWorkingHour"] == 2400
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_DAILY)
+
+
+async def test_the_nifty_500_verification_set_is_asked_first_and_nothing_is_dropped(store):  # noqa: F811
+    """Owner, 3 Dec 2026: ratios, basic financials, metrics (gr), annual price ratios and peers of the NIFTY 500 companies, and the statements of
+    their banks, first; then the tiers in their own order. Every planned request stays planned."""
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM index_members WHERE index_code IN ('NIFTY500', 'NIFTYBANK')")
+        await conn.execute("INSERT INTO index_members (index_code, symbol) VALUES ('NIFTY500', 'BIGCO'), ('NIFTY500', 'HDFCBANK'), ('NIFTYBANK', 'HDFCBANK')")
+        rows = fc.company_rows("BIGCO", 1, TODAY) + fc.company_rows("HDFCBANK", 2, TODAY) + fc.company_rows("SMALLCO", 3, TODAY)
+        await fc.insert_rows(conn, rows)
+        planned = await conn.fetchval("SELECT count(*) FROM finedge_plan")
+        v = await fc.mark_verification(conn)
+        lane0 = {(r["symbol"], r["endpoint"]) for r in await conn.fetch("SELECT symbol, endpoint FROM finedge_plan WHERE lane = 0")}
+        assert ("BIGCO", "ratios:pr") in lane0 and ("BIGCO", "financial-metrics:gr") in lane0 and ("BIGCO", "peers:industry") in lane0
+        assert ("BIGCO", "annual-price-ratios") in lane0 and ("BIGCO", "basic-financials") in lane0
+        assert ("HDFCBANK", "financials:bs:annual") in lane0 and ("BIGCO", "financials:bs:annual") not in lane0      # a bank's statements only
+        assert ("BIGCO", "financial-metrics:cu") not in lane0 and ("BIGCO", "dividend") not in lane0 and not any(s == "SMALLCO" for s, _ in lane0)
+        keys0 = {r["req_key"] for r in await conn.fetch("SELECT req_key FROM finedge_plan WHERE lane = 0")}
+        assert v["planned"] == len(keys0) == v["pending"] == 2 * len(lane0) - 4 and v["done"] == 0   # both bases (peers have one each)
+        order = []
+        for _ in range(planned):
+            c = await fc._claim(conn)
+            order.append((c["req_key"], c["tier"]))
+            await conn.execute("UPDATE finedge_plan SET state = 'ok' WHERE req_key = $1", c["req_key"])
+        assert {k for k, _t in order[:len(keys0)]} == keys0                                 # the whole set before anything else
+        rest = [t for _k, t in order[len(keys0):]]
+        assert rest == sorted(rest)                                                         # then the tiers in their own order
+        assert len(order) == planned and await conn.fetchval("SELECT count(*) FROM finedge_plan") == planned   # nothing dropped
+        assert (await fc.report(conn))["verification"]["ok"] == len(keys0)
+        await conn.execute("DELETE FROM index_members WHERE index_code IN ('NIFTY500', 'NIFTYBANK')")
+        await conn.execute("UPDATE finedge_plan SET lane = 1")
+        assert (await fc.mark_verification(conn))["planned"] == 0                          # no index list: the tiers' own order

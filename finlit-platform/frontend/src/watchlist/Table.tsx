@@ -15,10 +15,12 @@ import {
   rangeAt, rangeNote, rs, sgn1, since, sizeWord, stocksN, techBand, tone, trend, type Col, type GroupBy, type View, type WStock,
 } from "../lib/watchlistPack";
 import { PriceChart } from "./Chart";
+import { ExtMark, Icon } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
-const chev = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
+const chev = <Icon name="chevronDown" size={16} />;
 const sortI = <svg aria-hidden="true" fill="none" height="10" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 12 12" width="10"><path d="m3 4.5 3-3 3 3M3 7.5l3 3 3-3" /></svg>;
-const noteI = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="m13.5 6.5 4 4" /></svg>;
+const noteI = <Icon name="pencil" size={16} />;
 const PRISM_GOLD = `FinLit Prism comes with ${plansFromText("gold")}.`;   // the plans whose tier opens it (lib/planNames.ts)
 
 export type TableProps = {
@@ -46,7 +48,7 @@ function PrismBox({ s, why }: { s: WStock; why: string }) {
 function Th({ c, rowSpan, sort, dir, onSort }: { c: Col; rowSpan?: number; sort: string | null; dir: 1 | -1; onSort: (k: string) => void }) {
   if (c.k === "ac") return <th scope="col" rowSpan={rowSpan}><span className="sr-only">Actions</span></th>;
   const cls = c.c?.split(" ") ?? [];
-  const cc = [cls.includes("r") ? "r" : "", cls.includes("wl-dv") ? "wl-dv" : "", c.hw ? "hw" : ""].join(" ").trim() || undefined;
+  const cc = [cls.includes("r") ? "r" : "", cls.includes("wl-dv") ? "wl-dv" : "", c.hw ? "hw" : "", c.k === "co" ? "fp-l" : ""].join(" ").trim() || undefined;   // task #542 (item 10): the Company column is left
   return (
     <th scope="col" rowSpan={rowSpan} className={cc} aria-sort={c.s ? (sort === c.s ? (dir > 0 ? "ascending" : "descending") : "none") : undefined}>
       <span className="wp-th">{c.s ? <button type="button" data-sort={c.s} title={c.title || `Sort by ${c.l || c.t}`} onClick={() => onSort(c.s!)}>{c.t}{sortI}</button> : c.t}
@@ -79,7 +81,7 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
   switch (c.k) {
     case "co": {
       const lg = p.logos.get(s.s);
-      return <td className="c-co"><div className="wp-co">
+      return <td className="c-co fp-l"><div className="wp-co">
         <input type="checkbox" data-cmp={s.s} aria-label={`Select ${s.s} to compare`} checked={p.cmp.has(s.s)} onChange={(e) => p.onCmp(s.s, e.target.checked)} />
         <span className="wl-mono"><Logo src={lg?.logo} name={s.name} kind="stock" size={28} /></span>
         <div className="wl-cn"><span className="wl-sym"><Link to={`/stocks/${encodeURIComponent(s.s)}`}><b>{titleOf({ symbol: s.s, name: s.name })}</b></Link>
@@ -127,7 +129,10 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
     case "corner": return <td className="wl-dv c-stk" {...L}>{d.err.sectors ? <Retry fn={d.err.sectors} /> : s.sec?.corner ? <div><span className={"wp-chip " + s.sec.cornerTone} title={s.sec.cornerTip ?? undefined}>{s.sec.corner}</span><span className="wl-s">{s.sec.cornerNote}</span></div> : <Dash why={secWhy} />}</td>;
     case "rrank": return <td className="c-stk" {...L} title={s.sec?.rk1 && s.sec.rk4 ? `${s.sec.rk1}, ${s.sec.rk4.toLowerCase()}` : undefined}>{s.sec?.rank != null && s.sec.of ? <div><span className="wl-rk"><b className="wl-b">{s.sec.rank} of {s.sec.of}</b>{s.sec.hist.length > 1 && <Spark h={s.sec.hist} of={s.sec.of} />}</span><span className="wl-s">{s.sec.rk1}</span></div> : <Dash why={secWhy} />}</td>;
     case "vsix": return <td className="r wl-dv c-stk" {...L} title={s.vixName ? `Against ${s.vixName}` : undefined}>{el ? <Retry fn={el} /> : s.vix52 == null ? <Dash why="Not compared with its sector index yet." /> : <div><b className={"wl-b " + tone(s.vix52, 1)}>{pts(s.vix52)}</b><span className="wl-s">3 months {s.vix13 == null ? "—" : <span className={tone(s.vix13, 1)}>{sgn1(s.vix13)}</span>}</span></div>}</td>;
-    case "ac": { const o = p.open.has(s.s); return <td className="wl-ac" data-l=""><AlertButton symbol={s.s} className="wp-ib" /><button className="wl-xb" type="button" data-x={s.s} aria-expanded={o} aria-controls={`wlx-${s.s}`} aria-label={`Details for ${s.s}`} onClick={() => p.onToggle(s.s)}>{chev}<span className="wl-xl">Details</span></button></td>; }
+    case "ac": { const o = p.open.has(s.s), name = p.lists.find((l) => l.id === p.listId)?.name ?? "this list";
+      // task #542 (item 71): Remove on the row, between the bell and Details (the same onRemove as Details' Remove link; the page offers Undo)
+      return <td className="wl-ac" data-l=""><AlertButton symbol={s.s} className="wp-ib" />
+        <button type="button" className="fp-wl-rm" data-rm={s.s} aria-label={`Remove ${s.s} from ${name}`} title="Remove from this list" onClick={() => p.onRemove(s.s)}><Icon name="trash" /></button><button className="wl-xb" type="button" data-x={s.s} aria-expanded={o} aria-controls={`wlx-${s.s}`} aria-label={`Details for ${s.s}`} onClick={() => p.onToggle(s.s)}>{chev}<span className="wl-xl">Details</span></button></td>; }
     default: return <td />;
   }
 }
@@ -146,7 +151,7 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
   const ec = d.err.chart(s.s), ee = d.err.ev(s.s);
   return (
     <tr className="wl-x" id={`wlx-${s.s}`} hidden={!o}><td colSpan={span}>{o && <div className="wl-xg">
-      <section className="wl-xc d-chart"><h3>Price · last 3 months</h3>
+      <section className="wl-xc d-chart"><h3>Price · Last 3 months</h3>
         {ec ? <Retry fn={ec} /> : <PriceChart sym={s.s} series={d.chart(s.s)} px={s.px} asOf={s.quoteAsOf} addedDay={s.added ? istDay(s.added) : null} target={s.target} />}
         <ul className="wl-ret">{([["Since added", since(s), 2], ["1 month", s.m1, 1], ["3 months", s.m3, 1], ["1 year", s.y1, 1]] as const).map(([k, v, dd]) =>
           <li key={k}><span>{k}</span>{v == null ? <b>—</b> : <b className={tone(v, dd)}>{pc(v, dd)}</b>}</li>)}</ul></section>
@@ -157,9 +162,9 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
         <label className="wl-chk wl-f"><input type="checkbox" data-al={s.s} checked={s.nearAlert} onChange={(e) => p.onNearAlert(s.s, e.target.checked)} /><span>Tell me when the price is within {NEAR}% of my target</span></label>
         <div className="wl-f"><label htmlFor={`mv-${s.s}`}>Move to another list</label><select id={`mv-${s.s}`} value="" onChange={(e) => { if (e.target.value) p.onMove(s.s, e.target.value); }}>
           <option value="">Keep on {p.lists.find((l) => l.id === p.listId)?.name}</option>{p.lists.filter((l) => l.id !== p.listId).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></div>
-        <div className="wl-row2"><Link className="wl-lnk" to={`/stocks/${encodeURIComponent(s.s)}`}>Open the report ↗</Link><button type="button" className="wl-lnk bad" onClick={() => p.onRemove(s.s)}>Remove</button></div></section>
+        <div className="wl-row2"><Link className="wl-lnk" to={`/stocks/${encodeURIComponent(s.s)}`}>Open the report<ExtMark /></Link><button type="button" className="wl-lnk bad" onClick={() => p.onRemove(s.s)}>Remove</button></div></section>
       <section className="wl-xc d-files"><h3>Latest filings</h3>{ee ? <Retry fn={ee} /> : d.loading.ev(s.s) ? <span className="wl-ld" aria-label="Loading" /> : s.filings.length ? <ul className="wl-fl">{s.filings.map((f) =>
-        <li key={f.d + f.t}><span className="wl-fd">{dMon(f.d)}</span>{f.l ? <a href={f.l} rel="noopener noreferrer" target="_blank">{f.t} ↗</a> : <span>{f.t}</span>}</li>)}</ul> : <p className="wl-none2">No filings stored yet.</p>}
+        <li key={f.d + f.t}><span className="wl-fd">{dMon(f.d)}</span>{f.l ? <a href={f.l} rel="noopener noreferrer" target="_blank">{f.t}<ExtMark /></a> : <span>{f.t}</span>}</li>)}</ul> : <p className="wl-none2">No filings stored yet.</p>}
         {!ee && <p className="wl-foot2">Last results: {s.resD ? `${dMon(s.resD)}${s.resQ ? ` (${s.resQ})` : ""}` : "none among its latest filings"}</p>}</section>
       <section className="wl-xc d-peers"><h3>Prism and peers</h3>{d.err.lead(s.s) ? <Retry fn={d.err.lead(s.s)!} /> : <dl className="wl-kv">
         {kv("FinLit Prism", s.prism != null ? <PrismBox s={s} why={NO_SCORE} /> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
@@ -170,15 +175,15 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
         {s.grp1 && kv("Group #1", s.grp1)}
       </dl>}{s.pending && s.rawLabel && s.peer && s.rawLabel !== s.peer && <p className="wl-pend">{pendingNote(s.rawLabel)}</p>}</section>
       <section className="wl-xc d-ind"><h3>Industry and theme</h3>{d.err.sectors ? <Retry fn={d.err.sectors} /> : <dl className="wl-kv">
-        {kv("Industry", s.ind ? <>{s.ind}{S?.sector && <span className="wl-mut"> · {S.sector}</span>}</> : "Not in NSE’s industry lists")}
+        {kv("Industry", s.ind ? <>{s.ind}{S?.sector && <span className="wl-mut"> · {capFirst(S.sector)}</span>}</> : "Not in NSE’s industry lists")}
         {kv("Sector Pulse", S?.pulse ? <><span className={"wp-chip " + S.pulseTone}>{S.pulse}</span>{S.breadth != null && <span className="wl-sub2">{Math.round(S.breadth)}% of its {S.n} stocks rising</span>}</> : "No reading for its industry")}
-        {kv("Sector Rotation", S?.corner ? <><span className={"wp-chip " + S.cornerTone}>{S.corner}</span>{S.rank != null && <span className="wl-sub2">{S.rank} of {S.of}{S.rk1 ? ` · ${S.rk1.toLowerCase()}` : ""}</span>}</> : "No reading for its industry")}
+        {kv("Sector Rotation", S?.corner ? <><span className={"wp-chip " + S.cornerTone}>{S.corner}</span>{S.rank != null && <span className="wl-sub2">{S.rank} of {S.of}{S.rk1 ? ` · ${capFirst(S.rk1.toLowerCase())}` : ""}</span>}</> : "No reading for its industry")}
         {S?.s6 != null && kv("Vs average industry", <><span className={tone(S.s6, 1)}>{pts(S.s6)}</span> over 6 months{S.s1 != null && <span className="wl-sub2"><span className={tone(S.s1, 1)}>{pts(S.s1)}</span> last month</span>}</>)}
-        {kv("Theme", s.theme ? <>{s.theme}{s.themeStatus && <span className="wl-mut"> · {s.themeStatus}</span>}</> : "Not placed yet")}
+        {kv("Theme", s.theme ? <>{s.theme}{s.themeStatus && <span className="wl-mut"> · {capFirst(s.themeStatus)}</span>}</> : "Not placed yet")}
       </dl>}</section>
-      <section className="wl-xc d-scr" id={`wls-${s.s}`}><h3>Advanced screener{d.screensLocked ? "" : " · "}{d.screensLocked ? "" : s.scr.length ? `${s.scr.length} screen${s.scr.length === 1 ? "" : "s"}` : "no screens"}</h3>
+      <section className="wl-xc d-scr" id={`wls-${s.s}`}><h3>Advanced screener{d.screensLocked ? "" : " · "}{d.screensLocked ? "" : s.scr.length ? `${s.scr.length} screen${s.scr.length === 1 ? "" : "s"}` : "No screens"}</h3>
         {d.screensLocked ? <p className="wl-none2">The Advanced screener’s screens come with {plansFromText("gold")}.</p> : d.err.screens ? <Retry fn={d.err.screens} /> : s.scr.length ? <ul className="wl-scl">{s.scr.map((x) =>
-          <li key={x.id}><Link to={`/advanced-score-screener?preset=${encodeURIComponent(x.id)}`}>{x.name} ↗</Link><small>{x.group} · {x.added_on ? (x.baseline ? `on it since ${dMon(x.added_on)}` : `joined ${dMon(x.added_on)}`) : "on it today"}{x.position ? ` · ${x.position} of ${x.count}` : ""}</small></li>)}</ul>
+          <li key={x.id}><Link to={`/advanced-score-screener?preset=${encodeURIComponent(x.id)}`}>{x.name}<ExtMark /></Link><small>{x.group} · {capFirst(x.added_on ? (x.baseline ? `On it since ${dMon(x.added_on)}` : `Joined ${dMon(x.added_on)}`) : "On it today")}{x.position ? ` · ${capFirst(x.position)} of ${x.count}` : ""}</small></li>)}</ul>
           : <p className="wl-none2">{n != null ? `Not in any of the screener’s ${n} screens today.` : "Not in any of the screener’s screens today."}</p>}
         {!d.screensLocked && d.screens?.asOf && <p className="wl-foot2">Screens as of {dMon(d.screens.asOf)}. A screen narrows a list; it is not a recommendation.</p>}</section>
     </div>}</td></tr>

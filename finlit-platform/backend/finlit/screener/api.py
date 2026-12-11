@@ -10,7 +10,8 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from ..auth.routes import NO_STORE, fail, read_limit
 from ..auth.service import current
-from .catalog import BY_KEY, CAPS, CATALOG, GROUP_LABEL, GROUPS, GROUP_TIER, HIDDEN, INDEX_LISTS, SCALE, VARIANTS, allowed, family, offered, ratioable
+from .. import p2a_flags
+from .catalog import BY_KEY, CAPS, CATALOG, GROUP_LABEL, GROUPS, GROUP_TIER, HIDDEN, INDEX_LISTS, P2_CHECK_KEYS, P2_CHECKS, P2_CHECKS_GROUP, P2_COMPARE_KEYS, SCALE, VARIANTS, allowed, family, offered, ratioable
 from .data import get_table, nse_levels
 from .ready import BY_ID as READY_BY_ID, READY, public as ready_public, shown_to
 
@@ -98,6 +99,9 @@ class Query_(BaseModel):
     funnel: bool = False
     model_screen: Optional[str] = Field(default=None, max_length=40)   # a ready-made screen on a FinLit score, applied here by id: its cut-offs never travel
     model_screens: List[str] = Field(default_factory=list, max_length=12)   # several at once: they stack (task #64 P-4), each one narrowing the result
+    # Phase 2 pack 03 (flag p2_traits): a link from "Stocks with similar traits" leaves out that investor's named holdings, so the count is the panel's.
+    # Absent (every other caller): nothing changes.
+    not_held_by: Optional[str] = Field(default=None, max_length=200, pattern=r"^[a-z0-9-]{1,200}$")
 
     @field_validator("model_screens")
     @classmethod
@@ -161,7 +165,9 @@ async def catalog(request: Request):
         "groups": groups,
         # NSE sectors only: the ones an NSE industry sits under (task #64, file 04, data fix 2); a stray label held by one or two companies is not a sector to filter by
         "sectors": [{"name": n, "n": c} for n, c in t.sectors if n in {s for _, s, _ in t.industries if s}],
-        "industries": [{"name": n, "sector": s, "nseSector": nse_levels(n, s)[0], "n": c} for n, s, c in t.industries],
+        # task #631 R2: only industries that sit under an NSE sector are listed, so the list matches NSE's; a stray label held by one company ("Machinery &
+        # Equipment") made it read "All 60". The company keeps its label and stays in every other list.
+        "industries": [{"name": n, "sector": s, "nseSector": ns, "n": c} for n, s, c in t.industries if (ns := nse_levels(n, s)[0])],
         # task #259 (pack 03 §3): NSE's macro sectors (12) and sectors (22) for the linked lists; "sectors" above stays for older links
         "macros": [{"name": n, "n": c} for n, c in t.macros],
         "nseSectors": [{"name": n, "macro": m, "n": c} for n, m, c in t.nsectors],
@@ -175,6 +181,14 @@ async def catalog(request: Request):
         "defaultColumns": DEFAULT_COLUMNS,
         "standardColumns": standard_columns(plan),
     }
+    if await p2a_flags.shown(request, p2a_flags.CHECKS, ctx):
+        # Phase 2 pack 05: the accounting checks' group, last. `hidden` keeps the three out of the filter, rule and ratio lists (the page offers them as
+        # three chips and in Columns); `p2` marks them for the Columns menu. With the switch off this body is today's, key for key.
+        groups.append({"id": P2_CHECKS_GROUP[0], "label": P2_CHECKS_GROUP[1], "tier": "silver", "p2": True, "metrics": [
+            {"key": m.key, "label": m.label, "unit": m.unit, "better": m.better, "tier": m.tier, "say": m.say, "digits": m.digits,
+             "locked": not allowed(plan, m.tier), "stats": t.stats.get(m.key), "hidden": True, "p2": True, "variants": None,
+             "ratioable": False, "family": None, "scale": None} for m in P2_CHECKS]})
+        body["p2Checks"] = True
     return Response(content=__import__("json").dumps(body, separators=(",", ":")), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
 
 
@@ -292,6 +306,27 @@ def ready_counts(t) -> Dict[str, int]:
     return _ready_counts["counts"]  # type: ignore[return-value]
 
 
+# Task #542, item 18 (M18): the three screener pages (Stock screener, Advanced stock screener, Query builder) carry ONE date line, read from the data:
+# "Prism scores 5 Dec 2026 · prices of the 4 Dec close". The Prism date is the newest FinLit Prism rating's day in IST; the prices are the newest traded time
+# of the nightly listing quotes (a time later than the run, which a provider can send, is not counted). Public facts only (two dates), kept 5 minutes.
+DATES_SQL = """SELECT (SELECT (max(generated_at) AT TIME ZONE 'Asia/Kolkata')::date FROM prism_reports) AS prism,
+                      (SELECT max(traded_at) FROM listing_quotes WHERE traded_at <= now() + interval '1 hour') AS traded"""
+DATES_TTL = 300.0
+_dates: Dict[str, object] = {"at": 0.0, "body": None}
+
+
+@router.get("/dates")
+async def dates(request: Request):
+    """{prismAsOf: "2026-12-05", pricesAt: "2026-12-04T10:00:00+00:00"} for the screener pages' date line; either is null when nothing is stored yet."""
+    if _dates["body"] is None or time.time() - float(_dates["at"]) > DATES_TTL:   # type: ignore[arg-type]
+        async with request.app.state.store.pool.acquire() as conn:
+            r = await conn.fetchrow(DATES_SQL)
+        _dates.update(at=time.time(), body={"prismAsOf": r["prism"].isoformat() if r and r["prism"] else None,
+                                            "pricesAt": r["traded"].isoformat() if r and r["traded"] else None})
+    return Response(content=__import__("json").dumps(_dates["body"], separators=(",", ":")), media_type="application/json",
+                    headers={"Cache-Control": "public, max-age=300"})
+
+
 @router.get("/ready")
 async def ready(request: Request):
     """The ready-made screens of the Stock screener with today's count: a metric screen's rules come along (they load into Your rules);
@@ -304,11 +339,21 @@ async def ready(request: Request):
     return Response(content=__import__("json").dumps(body, separators=(",", ":"), ensure_ascii=False), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
 
 
-def _run(t, body: Query_, plan: str):
+def uses_checks(body: "Query_") -> bool:
+    """Whether a query names one of the accounting checks (Phase 2 pack 05) as a filter, a column or the sort."""
+    return bool(_keys(body) & set(P2_CHECK_KEYS))
+
+
+def _keys(body: "Query_") -> set:
+    return set(body.filters) | set(body.columns) | {body.sort.key} | {k for rt in body.ratios for k in (rt.num, rt.den)}
+
+
+def _run(t, body: Query_, plan: str, checks: bool = False, drop: Optional[set] = None):
     filters = {k: v.model_dump() for k, v in body.filters.items() if v.min is not None or v.max is not None}
     cols = [c for c in (body.columns or DEFAULT_COLUMNS)]
     bad = [c for c in cols if c not in BY_KEY]
-    if bad:
+    # the accounting checks exist only for a caller the p2_checks switch is shown to; pack 04's Query builder fields are never the screener's
+    if bad or (not checks and uses_checks(body)) or _keys(body) & set(P2_COMPARE_KEYS):
         raise fail(400, "bad_request", "Unknown column.")
     if body.ratios and not is_gold(plan):        # task #64, CR-0 (13 Nov): custom ratios are Gold and Platinum only; the page leaves them out on Silver
         raise fail(403, "plan_required", RATIO_PLAN_LINE, plan="gold")
@@ -335,6 +380,8 @@ def _run(t, body: Query_, plan: str):
     if body.sort.key not in BY_KEY and body.sort.key not in ("name", "symbol") and body.sort.key not in ids:
         raise fail(400, "bad_request", "Unknown sort.")
     idx = t.match(filters, cats_for(body, plan), body.q)
+    if drop:                                    # p2_traits: an investor's named holdings, left out (not_held_by)
+        idx = [i for i in idx if t.symbols[i] not in drop]
     vals = {rt.id: t.ratio(rt.num, rt.den, rt.show) for rt in body.ratios}
     for rt in body.ratios:                      # a ratio with a range keeps only companies where both figures exist and the result is inside it
         if rt.min is not None or rt.max is not None:
@@ -349,11 +396,11 @@ def _run(t, body: Query_, plan: str):
     return idx, cols, vals
 
 
-def _facets(t, body, plan: str) -> Dict[str, Dict[str, int]]:
+def _facets(t, body, plan: str, checks: bool = False, drop: Optional[set] = None) -> Dict[str, Dict[str, int]]:
     """Companies per macro sector, sector and industry under every other filter (a level's own picks left out, so its other options keep a count)."""
     out: Dict[str, Dict[str, int]] = {}
     for level, col in (("macro", t.macro), ("nsector", t.nsector), ("industry", t.industry)):
-        idx, _c, _v = _run(t, body.model_copy(update={"cats": body.cats.model_copy(update={level: []}), "sort": Sort()}), plan)
+        idx, _c, _v = _run(t, body.model_copy(update={"cats": body.cats.model_copy(update={level: []}), "sort": Sort()}), plan, checks, drop)
         counts: Dict[str, int] = {}
         for i in idx:
             if col[i]:
@@ -369,7 +416,12 @@ async def query(request: Request, body: Query_):
     await read_limit(request, ctx, "screener_query", READ_VISITOR, READ_MEMBER)
     plan = _plan(ctx)
     t = await _table(request)
-    idx, cols, rv = _run(t, body, plan)
+    drop = None
+    if body.not_held_by:                        # Phase 2 pack 03: only a link from the traits panel carries it
+        from ..p2_traits import excluded
+        drop = await excluded(request, body.not_held_by) or None
+    checks = uses_checks(body) and await p2a_flags.shown(request, p2a_flags.CHECKS, ctx)
+    idx, cols, rv = _run(t, body, plan, checks, drop)
     total = len(idx)
     capped = plan == "basic" and total > BASIC_ROWS
     lim = min(body.limit, BASIC_ROWS) if plan == "basic" else body.limit
@@ -384,8 +436,12 @@ async def query(request: Request, body: Query_):
     out = {"total": total, "offset": off, "limit": lim, "capped": capped, "columns": cols, "rows": rows,
            "took": round((time.perf_counter() - started) * 1000, 1)}
     if body.funnel:        # task #259 (SHARED §1): each option's count follows the other filters already set (its own level left out)
-        out["facets"] = _facets(t, body, plan)
+        out["facets"] = _facets(t, body, plan, checks, drop)
     if body.funnel:        # what is left after each rule in turn, and how many companies a rule left out for having no figure (the Stock screener's funnel)
         out["funnel"] = t.funnel({k: v.model_dump() for k, v in body.filters.items() if v.min is not None or v.max is not None}, cats_for(body, plan),
                                  model=_model_rules(screens_of(body)), ratios=[(rt.id, rv[rt.id], rt.min, rt.max) for rt in body.ratios])
+        if drop:           # p2_traits: one more step, "their named holdings left out", so the funnel ends on the same count
+            before = out["funnel"][-1]["after"] if out["funnel"] else t.n
+            gone = sum(1 for i in _run(t, body.model_copy(update={"q": ""}), plan, checks)[0] if t.symbols[i] in drop)
+            out["funnel"].append({"key": "held", "before": before, "after": before - gone, "missing": 0})
     return Response(content=__import__("json").dumps(out, separators=(",", ":")), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})

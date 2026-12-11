@@ -86,7 +86,8 @@ def test_tailwinds_counts_four_facts():
 
 # ---------------------------------------------------------------------------------------------------------------- the six screens
 def test_six_sectors_screens_on_advanced_only_with_words_and_i_notes():
-    assert [p.id for p in SECTOR_ADV] == ["sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading"]
+    assert [p.id for p in SECTOR_ADV] == ["sector-strong-healthy",      # task #555 (pack v6, part B): the first card of the group
+                                          "sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading"]
     assert [p.id for p in ALL if p.group == "sectors"] == [p.id for p in SECTOR_ADV]
     for p in SECTOR_ADV:
         assert p.group == "sectors" and p.tab == "advanced" and p.card_text and p.how_it_works and len(p.about) == 2 and len(p.about[1]) == 3, p.id
@@ -141,7 +142,7 @@ def test_the_industry_board_adds_up_to_the_list_and_a_chip_narrows_it():
     out = api._page(_req(""), body)
     board = out["industryBoard"]
     assert sum(b["n"] for b in board) == out["available"] == 2
-    assert {(b["slug"], b["rotation"], b["pulse"]) for b in board} == {("finance", "Behind and slipping", "Bouncing back after a crash"), ("power", "Behind but gaining", "Sold off")}
+    assert {(b["slug"], b["rotation"], b["pulse"]) for b in board} == {("finance", "Behind and slowing", "Bouncing back after a deep fall"), ("power", "Behind but gaining", "Below trend")}
     narrowed = api._page(_req("ind=power"), body)
     assert [r["symbol"] for r in narrowed["rows"]] == ["NTPC"] and sum(b["n"] for b in narrowed["industryBoard"]) == 2   # the board still shows every chip
     assert "industryBoard" not in api._page(_req(""), engine.run(fr, BY_ID["momentum-leaders"]))
@@ -149,7 +150,11 @@ def test_the_industry_board_adds_up_to_the_list_and_a_chip_narrows_it():
 
 def test_the_sectors_group_is_new_and_has_an_intro_with_an_i():
     g = api.GROUP_EXTRA["sectors"]
-    assert g["isNew"] and g["intro"] and len(g["about"]["use"]) == 3
+    assert g["intro"] and len(g["about"]["use"]) == 3
+    # task #542 item 17: NEW for the day it was added and the 14 days after it, then not
+    added = date.fromisoformat(api.GROUP_ADDED["sectors"])
+    assert api._new_since(api.GROUP_ADDED["sectors"], added) and api._new_since(api.GROUP_ADDED["sectors"], date(2026, 12, 3))
+    assert not api._new_since(api.GROUP_ADDED["sectors"], date(2026, 12, 4)) and not api._new_since(None, added)
     words = (g["intro"] + " " + g["about"]["shows"] + " " + " ".join(g["about"]["use"])).lower()
     for w in ("buy", "sell", "hold", "avoid", "best", "target"):
         assert f" {w} " not in f" {words} "

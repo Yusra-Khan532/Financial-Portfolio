@@ -1,5 +1,7 @@
 # Filling the Stress Lab company settings
 
+**Since 7 Dec 2026 (Global Desk Part 13a, task #589) the first way is Console > Company exposure.** Add each figure there from the company's stored annual report: the page and the sentence quoted exactly as it is printed. A figure counts only after the quote is found on that page and an administrator accepts it. The Stress Lab then reads the company's newest accepted figures before any row of `industry_exposure.json`: exports (or revenue from outside India), imported and crude-linked raw materials, and crude-linked revenue. "The assumptions behind it" names the report and page. Every change is kept with who, when and why (`docs/WORLD.md` D61–D64). The CSV route below still works for the table's own company rows.
+
 Every company already has working settings: its own industry's row, or the NSE sector's (the page says which, under "The assumptions behind it"). A company row replaces those with figures from the company's own annual report, for the settings where the report says something.
 
 1. Open `company-rows-first-50.csv` (the 50 largest covered companies) in Excel or Google Sheets. Do not rename columns.

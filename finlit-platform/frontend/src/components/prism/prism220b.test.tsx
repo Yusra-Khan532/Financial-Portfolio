@@ -3,12 +3,12 @@
 // (2.1, 2.2). The figures and screenshots that need a browser are in the pull request; these tests pin the words and the structure.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import wording from "../../lib/technicalWording.json";
 import { PAGE_FAQS as FAQS } from "../../content/pageFaqs";
 import { nearRightEdge, TIP_ROOM } from "../../stock/PrismCardView";
-import { PRISM_DISCLAIMER, PZ_SECTIONS, PzHead, PzProp, TopDisclaimer } from "./pzr/Shell";
+import { PRISM_DISCLAIMER, PZ_SECTIONS, PzHead, PzProp } from "./pzr/Shell";
 
 afterEach(cleanup);
 const src = (f: string) => readFileSync(join(__dirname, "../..", f), "utf8");
@@ -27,7 +27,7 @@ describe("removals (README 0, 3.1, 3.6)", () => {
   it("the trend alignment tip has no band cut-offs: its text (and so its aria-label) is the pack's sentence", () => {
     expect(wording.alignment.rule).toBe("Each score falls in a band: up, sideways or down.");
     expect(src("stock/PrismCardView.tsx")).toContain("<InfoTip text={al.rule} />");
-    expect(src("stock/PrismCardView.tsx")).toMatch(/role="img" aria-label=\{text\}/);
+    expect(src("stock/PrismCardView.tsx")).toMatch(/<InfoButton ref=\{ref\} className=\{"pcx-i"[^\n]*label=\{text\}/);   // task #542 M28: the one InfoButton, named by the text
   });
   it("the three copies of the wording file stay identical (page, research API, site backend)", () => {
     const a = readFileSync(join(__dirname, "../../lib/technicalWording.json"));
@@ -72,14 +72,14 @@ describe("shared parts (README 1.1, 1.2, 1.4, 1.5, 1.6)", () => {
 });
 
 describe("top of the page (README 2.1, 2.2)", () => {
-  it("the disclaimer drop-down is closed on load, opens by click, and reads the same as the footer", () => {
-    const { container } = render(<TopDisclaimer />);
-    const d = container.querySelector("details.pz-tdisc")!;
-    expect(d.hasAttribute("open")).toBe(false);
-    expect(d.querySelector("summary")!.textContent).toBe("DisclaimerInformation only, not investment advice. Please read before using this report.");
-    fireEvent.click(d.querySelector("summary")!); d.setAttribute("open", "");
-    expect(d.querySelector(".pz-tdisc-b p")!.textContent).toBe(PRISM_DISCLAIMER);
-    expect(src("components/prism/ReportView.tsx")).toContain("<p>{PRISM_DISCLAIMER}</p>");
+  it("task #634: the Disclaimer is written once, in the foot as on the dashboard (the drop-down under the company line repeated it)", () => {
+    expect(src("components/prism/pzr/CardTop.tsx")).not.toMatch(/Disclaimer/);
+    expect(src("components/prism/pzr/Shell.tsx")).not.toMatch(/export function TopDisclaimer|data-own-disc/);
+    expect(src("styles/prism220.css")).not.toMatch(/\.pz-tdisc/);
+    const view = src("components/prism/ReportView.tsx");
+    expect(view.match(/<DiscDrop /g)).toHaveLength(1);
+    expect(view).toContain("<p>{PRISM_DISCLAIMER}</p>");
+    expect(PRISM_DISCLAIMER).toMatch(/^This report describes the company's financial health/);
   });
   it("layout B from 1,000 px; the ring goes above the parts when the financial-health side is under 670 px", () => {
     const css = src("styles/prism220.css");

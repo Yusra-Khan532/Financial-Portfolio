@@ -3,18 +3,19 @@
 import { Link } from "react-router";
 import { dateIN } from "../../lib/format";
 import { useFlows, type FlowDay, type Streak } from "../../lib/flows";
-import { ageLabel, diiState, inr } from "../../lib/flowsMath";
+import { ageLabel, diiState, inr, srcText, sumText } from "../../lib/flowsMath";
 import { Card, Rows } from "./parts";
 import { flowsCard } from "../../lib/dashPack";
 import { Tip } from "../sectors/pack/Common";
 import { DashCards } from "./DashCards";
+import { capFirst } from "../../lib/dots";
 
 const cls = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
 const streak = (s: Streak | null) => (!s || s.side === "flat" || !s.days ? "No streak" : `${s.days} day${s.days === 1 ? "" : "s"} of ${s.side === "buying" ? "buying" : "selling"}`);
 
 const day = (iso: string) => dateIN(iso, { day: "numeric", month: "short" });
-const crore = (v: number | null | undefined) => (v == null ? "no figure" : inr(v));
+const crore = (v: number | null | undefined) => (v == null ? "no figure" : inr(v, { sign: true }));   // a net flow shows its sign (task #542, M63c)
 
 /** The pack's chart: per session an FII bar and a DII bar side by side, above the line for buying and below for selling. */
 export function PairBars({ days, n = 30 }: { days: FlowDay[]; n?: number }) {
@@ -25,7 +26,7 @@ export function PairBars({ days, n = 30 }: { days: FlowDay[]; n?: number }) {
   const sum = (k: "fii" | "dii") => last.reduce((a, d) => a + ((k === "fii" ? d.fii?.net : d.dii?.net) ?? 0), 0);
   return (
     <div className="dsh-pbars">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`FII and DII net flows, last ${last.length} sessions from ${day(last[0].d)} to ${day(last[last.length - 1].d)}: FII ${inr(sum("fii"))}, DII ${inr(sum("dii"))} in all.`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`FII and DII net flows, last ${last.length} sessions from ${day(last[0].d)} to ${day(last[last.length - 1].d)}: FII ${inr(sum("fii"), { sign: true })}, DII ${inr(sum("dii"), { sign: true })} in all.`}>
         <line x1={0} x2={W} y1={mid} y2={mid} className="z" />
         {last.map((d, i) => { const x = i * step + step / 2, f = d.fii?.net, g = d.dii?.net; return (
           <g key={d.d}><title>{`${day(d.d)}: FII ${crore(f)}, DII ${crore(g)}`}</title>
@@ -43,14 +44,15 @@ export function Flows() {
   const l = f?.latest;
   return (
     <Card id="flows" title={<>FII / DII flows<Tip text="FII and DII. Foreign institutional investors (FII) and domestic institutions such as mutual funds and insurers (DII). Net means buying minus selling." label="About “FII / DII flows”" /></>}
-      sub={l && f ? `${dateIN(l.d)} · ${ageLabel(l.d, f.today)} · net buying (+) or selling (−), ₹ crore` : undefined}>
+      sub={l && f ? `${dateIN(l.d)} · ${capFirst(ageLabel(l.d, f.today))} · Net buying (+) or selling (−), ₹ crore, cash market${srcText(l.fii) ? ` · ${capFirst(srcText(l.fii))}` : ""}` : undefined}>
       {q.isLoading ? <Rows n={2} h={78} /> : q.isError || !f || !l ? <p className="dsh-note">FII / DII figures are not available right now. They load after each trading day.</p> : <>
         <div className="dsh-tiles2">
-          <div className="dsh-big"><span>FII / FPI net</span><b className={cls(l.fii.net)}>{arrow(l.fii.net)}{inr(l.fii.net)}</b><small>{streak(f.streaks.fii)}</small></div>
-          <div className="dsh-big"><span>DII net</span>{l.dii?.net != null ? <><b className={cls(l.dii.net)}>{arrow(l.dii.net)}{inr(l.dii.net)}</b><small>{streak(f.streaks.dii)}</small></> : <><b>—</b><small>{diiState(f) === "none" ? "Not published by a permitted source" : "Not published for this day"}</small></>}</div>
+          <div className="dsh-big"><span>FII / FPI net</span><b className={cls(l.fii.net)}>{arrow(l.fii.net)}{inr(l.fii.net, { sign: true })}</b><small>{streak(f.streaks.fii)}</small></div>
+          <div className="dsh-big"><span>DII net</span>{l.dii?.net != null ? <><b className={cls(l.dii.net)}>{arrow(l.dii.net)}{inr(l.dii.net, { sign: true })}</b><small>{streak(f.streaks.dii)}</small></> : <><b>—</b><small>{diiState(f) === "none" ? "Not published by a permitted source" : "Not published for this day"}</small></>}</div>
         </div>
         <PairBars days={f.days} />
-        <p className="dsh-line">Last {f.last30.days} sessions: FII <b className={cls(f.last30.fii)}>{inr(f.last30.fii)}</b>{f.last30.dii != null && <> · DII <b className={cls(f.last30.dii)}>{inr(f.last30.dii)}</b></>}</p>
+        <p className="dsh-line" title={f.last30.basis}>Last {f.last30.days} sessions: FII <b className={cls(f.last30.fii)}>{inr(f.last30.fii, { sign: true })}</b>{f.last30.dii != null && <> · DII <b className={cls(f.last30.dii)}>{inr(f.last30.dii, { sign: true })}</b></>}
+          {sumText(f.days.slice(-f.last30.days)) && <small className="dsh-fbasis">{sumText(f.days.slice(-f.last30.days))}</small>}</p>
         {(() => { const c = flowsCard(f); return c ? <div className="sp dsh-cards dsh-cards-after"><DashCards items={[c]} scope="flows" /></div> : null; })()}
         <Link className="dsh-link foot" to="/fii-dii">Full FII/DII data, charts and history →</Link>
       </>}

@@ -14,8 +14,9 @@ import { BETA_RANGE_WORD } from "../portfolio/shared/words";
 import { countOf } from "../portfolio/shared/words";
 import { KIND_LOWER, SCORE_NAME, dateShort, joinWords, kindsHeld, pctOf, rupees, type AllInvestments, type Kind, type KindRisk, type NamedHolding, type Tab } from "./myInvest";
 import { namesUpTo } from "../portfolio/shared/words";
-import { nf } from "./format";
+import { nf, dateFormat } from "./format";
 import { priceStamp } from "../portfolio/pack/EqTop";
+import { afterDot, capFirst } from "./dots";
 
 // ------------------------------------------------------------------------------------------------ the seven stops
 export type MiStep = { id: string; n: number; label: string; secs: string[] };
@@ -101,26 +102,26 @@ export function viewCard(t: Tab, d: AllInvestments): ViewCard {
     // with PR B (fault 1) only a kind with no quantity at all takes the equal part: "…; ETFs ⅓ until you add quantities"
     const eq = equalKinds(d), tail = !frac || !eq.length ? "" : eq.length === kinds.length ? `, ${frac} each until you add quantities` : `; ${joinWords(eq.map((x) => KIND_LOWER[x]))} ${frac} until you add quantities`;
     return { id: t, k, v: d.byValue && d.total != null ? rupees(d.total) : countOf(n, "holding"),
-      x: `${countOf(d.counts.shares, "share")} · ${countOf(d.counts.funds, "fund")} · ${countOf(d.counts.etfs, "ETF")}${tail}` };
+      x: `${countOf(d.counts.shares, "share")} · ${capFirst(countOf(d.counts.funds, "fund"))} · ${capFirst(countOf(d.counts.etfs, "ETF"))}${tail}` };
   }
   const c = d.cards[TAB_KIND[t]], mv = movesX(c.beta);
   if (!c.count) return { id: t, k, v: "None yet", x: `Nothing on your ${t === "equity" ? "Equity" : t === "mf" ? "MF" : "ETF"} portfolio yet.` };
-  const join = (a: string, b: string | null) => (b ? `${a} · ${b}` : a);
+  const join = (a: string, b: string | null) => (b ? `${a} · ${capFirst(b)}` : a);
   if (t === "equity") {
     const model = SCORE_NAME.replace(/^FinLit /, ""), bands = (c.bands ?? []).filter((b) => b.count > 0);
-    return { id: t, k, v: join(c.scoreLocked ? `${SCORE_NAME} · see plans` : c.score != null ? `${model} ${nf(c.score, 0)}` : `${model}: not rated`, mv),
-      x: `${countOf(c.count, "share")}${bands.length ? " · " + bands.map((b) => `${b.count} ${b.label.toLowerCase()}`).join(" · ") : ""}` };
+    return { id: t, k, v: join(c.scoreLocked ? `${SCORE_NAME} · See plans` : c.score != null ? `${model} ${nf(c.score, 0)}` : `${model}: not rated`, mv),
+      x: `${countOf(c.count, "share")}${bands.length ? " · " + bands.map((b) => `${b.count} ${b.label.toLowerCase()}`).map(afterDot).join(" · ") : ""}` };
   }
   if (t === "mf") {
     const one = c.count === 1, word = one ? d.funds[0]?.label : c.scoreWord;
-    return { id: t, k, v: c.scoreLocked ? "Mutual Fund Score on Gold" : c.score != null ? `Mutual Fund Score ${nf(c.score, 0)}${word ? ` · ${word}` : ""}` : "No Mutual Fund Score yet",
-      x: `${countOf(c.count, "fund")}${mv ? ` · ${mv} the Nifty 500` : ""}` };
+    return { id: t, k, v: c.scoreLocked ? "Mutual Fund Score on Gold" : c.score != null ? `Mutual Fund Score ${nf(c.score, 0)}${word ? ` · ${capFirst(word)}` : ""}` : "No Mutual Fund Score yet",
+      x: `${countOf(c.count, "fund")}${mv ? ` · ${capFirst(mv)} the Nifty 500` : ""}` };
   }
   const types = c.types ?? [];
   // A3: the cost and the beta are weighted by value over the ETFs with a quantity (the ETF page may weigh each the same), so the card says its basis
   return { id: t, k, v: join(c.ter != null ? `${pctOf(c.ter, 2)} a year` : "Cost not published", mv),
     x: `${countOf(c.count, "ETF")}${types.length ? ": " + types.map((x) => x.label.toLowerCase()).join(", ") : ""}`,
-    b: c.valued ? `by value · ${nf(c.counted ?? c.count, 0)} of ${countOf(c.of ?? c.count, "ETF")}` : `each counts the same · ${countOf(c.count, "ETF")}` };
+    b: c.valued ? `by value · ${capFirst(nf(c.counted ?? c.count, 0))} of ${countOf(c.of ?? c.count, "ETF")}` : `each counts the same · ${capFirst(countOf(c.count, "ETF"))}` };
 }
 
 /** The kinds that count as an equal part (no quantity at all): the server's `missing` while it is not by value, the kinds held otherwise none. */
@@ -163,14 +164,14 @@ export function priceWhen(iso: string | null | undefined): PriceWhen | null {
 /** The shares' prices: their latest quote time (A1), else their latest date; an older answer without them gives the one date of all prices. */
 const sharesWhen = (d: AllInvestments) => priceWhen(d.sources.sharesAt ?? d.sources.sharesTo ?? (d.sources.etfsTo === undefined ? d.sources.pricesTo : null));
 const etfsWhen = (d: AllInvestments) => priceWhen(d.sources.etfsTo ?? (d.sources.sharesTo === undefined ? d.sources.pricesTo : null));
-const todayIst = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+const todayIst = () => dateFormat({ day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(new Date());
 const whenWord = (w: PriceWhen) => (w.time ? `at ${w.time}${w.day === todayIst() ? "" : ` on ${w.day}`}` : `close of ${w.day}`);
 
 /** The header's stamp, as the Equity page prints it: "Prices at 10:16 · 26 Nov" inside the session, "Prices at close · 25 Nov" after it. The shares'
  *  quote when there are shares (the newest prices on the page), else the ETFs' close; none with funds only (they have a NAV, said in Data as of). */
 export function headerStamp(d: AllInvestments): string | null {
   const w = (d.counts.shares ? sharesWhen(d) : null) ?? (d.counts.etfs ? etfsWhen(d) : null);
-  return w ? (w.time ? `Prices at ${w.time} · ${w.day}` : `Prices at close · ${w.day}`) : null;
+  return w ? (w.time ? `Prices at ${w.time} · ${capFirst(w.day)}` : `Prices at close · ${capFirst(w.day)}`) : null;
 }
 
 /** Data as of, "Prices": one reading when every kind is on the same close ("close of 25 Nov"); otherwise each kind its own: "Shares at 10:16 · funds NAV
@@ -182,11 +183,11 @@ export function pricesPart(d: AllInvestments): string | null {
   if (!priced.length && !nav) return null;
   const one = priced.length > 0 && priced.every((w) => !w.time && w.day === priced[0].day) && (!nav || nav === priced[0].day);
   if (one) return `close of ${priced[0].day}`;
-  if (priced.length === 1 && !nav) return priced[0].time ? `at ${priced[0].time} · ${priced[0].day}` : `close of ${priced[0].day}`;
+  if (priced.length === 1 && !nav) return priced[0].time ? `at ${priced[0].time} · ${capFirst(priced[0].day)}` : `close of ${priced[0].day}`;
   // shares and ETFs on one close, the funds' NAV on another day: "Shares and ETFs close of 14 Nov · funds NAV 13 Nov"
-  if (sh && et && !sh.time && !et.time && sh.day === et.day) return `Shares and ETFs close of ${sh.day} · funds NAV ${nav}`;
+  if (sh && et && !sh.time && !et.time && sh.day === et.day) return `Shares and ETFs close of ${sh.day} · Funds NAV ${nav}`;
   const parts = [sh ? `Shares ${whenWord(sh)}` : "", nav ? `funds NAV ${nav}` : "", et ? `ETFs ${whenWord(et)}` : ""].filter(Boolean);
-  return parts.join(" · ").replace(/^./, (c) => c.toUpperCase());
+  return parts.map(afterDot).join(" · ").replace(/^./, (c) => c.toUpperCase());
 }
 
 /** The sources line at the foot (file 41 v4, E3): the funds' part only when there are funds, with their NAV date; each kind's prices as Data as of reads
@@ -203,7 +204,7 @@ export function sourcesLine(d: AllInvestments): string {
   }
   const f = d.sources.filesFrom, t = d.sources.filesTo;
   const files = t ? ` (${f === t || !f ? dateShort(t) : `${dateShort(f)} to ${dateShort(t)}`})` : "";
-  if (d.counts.funds) out.push(`Funds: NAVs and costs from AMFI${d.sources.navsTo ? ` to ${dateShort(d.sources.navsTo)}` : ", no NAV date yet"}; holdings from each fund house's monthly portfolio file${files}.`);
+  if (d.counts.funds) out.push(`Mutual funds: NAVs and costs from AMFI${d.sources.navsTo ? ` to ${dateShort(d.sources.navsTo)}` : ", no NAV date yet"}; holdings from each fund house's monthly portfolio file${files}.`);
   else if (d.counts.etfs) out.push(`ETF holdings from each fund house's monthly portfolio file${files}.`);
   out.push("Nifty 500 from NSE. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past figures do not guarantee future returns. Information only, not investment advice.");
   return out.join(" ");
@@ -226,7 +227,7 @@ export function asOfParts(d: AllInvestments, filingDays: number | null): [string
 /** Fault 6: "Macro sectors · 12" sat over "Show all 13" (the 13th is Listed abroad). The caption counts the named sectors and says the rest. */
 export function sectorsCaption(named: number, total: number): string {
   if (total > named) return `${named} macro ${named === 1 ? "sector" : "sectors"} and shares listed abroad`;
-  return `Macro sectors · ${named}`;
+  return `Macro sectors · ${capFirst(named)}`;
 }
 
 /** Fault 12: each kind's swing and worst-fall window, said once in the column header. PR B sends `swingWindow` ("weekly, 2 years"); until then it is the
@@ -241,6 +242,6 @@ export function swingWindows(kinds: Kind[], risk: Partial<Record<Kind, KindRisk>
     if (w) by.set(w, [...(by.get(w) ?? []), k]);
   }
   const parts = [...by.entries()].map(([w, ks]) => `${ks.map((k) => name[k]).join(ks.length === 2 ? " and " : ", ")} ${w}`);
-  const s = parts.join(" · ");
+  const s = parts.map(afterDot).join(" · ");
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
 }

@@ -26,7 +26,7 @@ export const qs = (o: Record<string, string | undefined>) => {
 
 /** Start every tab's default view loading at once, so switching tabs shows data immediately. */
 export function prefetchMarkets(qc: QueryClient) {
-  for (const s of ["ipo", "results", "announcements", "transcripts", "indices"]) qc.prefetchQuery(opts(`/markets/${s}`));
+  for (const s of ["ipo", "announcements", "transcripts", "indices"]) qc.prefetchQuery(opts(`/markets/${s}`));   // results: our own calendar (task #542)
   qc.prefetchQuery(opts("/commodities?category=monthly_index"));
 }
 

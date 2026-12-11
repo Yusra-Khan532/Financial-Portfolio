@@ -179,12 +179,12 @@ async def test_rotation_in_the_sectors_view():
 def test_sector_questions_go_to_the_sector_tools_first(q):
     kinds = R.classify(q)
     assert kinds == ["sectors"]
-    assert "sectors and industries: FinLit first (get_sector_pulse, get_sector_rotation)" in R.note(kinds)
+    assert "sectors and industries: FinLit first (get_sector_pulse, get_sector_rotation, get_sector_history)" in R.note(kinds)   # #562: and their history
 
 
 def test_a_named_sector_also_reads_the_sector_pages_first():
     assert R.classify("pharma sector outlook") == ["sector:pharma"]
-    assert "pharma and healthcare: FinLit first (get_sector_pulse, get_sector_rotation, get_finance_framework)" in R.note(["sector:pharma"])
+    assert "pharma and healthcare: FinLit first (get_sector_pulse, get_sector_rotation, get_sector_history, get_finance_framework)" in R.note(["sector:pharma"])
     assert R.classify("how is TCS doing") == [] and "sectors" not in R.classify("what is the repo rate")
 
 
@@ -195,8 +195,9 @@ def test_the_answer_links_the_sector_pages():
 
 
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
-# not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "21da833e1f0c0ce63bfb92c42928562aa22fdd47c528f977e87109aaac98513f"
+# not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
+# of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
+TOOLS_SHA256 = "81fd2d3a29c51978127f1f01210f05a58a0495e10bc265c66744727943d27241"   # task #621 part D: read_finlit_page names Seasonality and cycles (/markets/seasonality); was 500c373b…, from task #640: read_finlit_page names FinLit Learn docs (/learn), on top of main (ef9b03e0…); before that, task #647: read_finlit_page names Global links on the company, sector, fund and ETF pages, on top of task #646 (eecb5698…: read_finlit_page says the Global Desk lists only market-moving world news, each story with the Indian sectors and listed shares it reaches) and task #642 (f351cecb…: read_finlit_page names Sector heat from world events (the heat map and the analog explorer), on top of task #641 (ecdac202…: the India pre-open brief) and task #637 (61137500…: the Global Desk methodology); was 8c53e25e… (task #588: read_finlit_page names the World markets screen); before that 6b359256… (task #591: read_finlit_page names the Global Desk, its feed and one story); before that 8871e2d6…; before that: task #618: search_documents narrows first (company, kind, period; a period field); was 0c908995…; before that: task #615: search_documents before the filing history; was a3c577aa…; before that: task #614: read_finlit_page (every other FinLit page) before the web; was c88dc17a… (task #562: get_sector_history (Sector Pulse history and NSDL FPI flows by sector), after the sector tools, on top of task #564 (PR #1297); was 4d2d97ee… (task #564, PR #1297: NSDL figures by trade date), ad464402… (task #563), 98812dfb… (task #561), d44de85b… (task #560), 68457827… (task #564), 8c90f4d2… (task #537), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
@@ -209,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "19e486143b18968f3b99e2cd2c3f65d68f616d892035d8ed84d0bfd934d6bf55"   # service.SYSTEM on origin/main before this PR
+SYSTEM_SHA256 = "cfc025b0b0bf625ea422dc58a51baf42a34c75de620ca7882a172f27f842f726"   # service.SYSTEM since task #628 (10 Dec 2026): bold only the headline figure and labels, one Sources line, no "supplied excerpts"; was 5be3b1bc…; before that: since task #615 (7 Dec 2026): search_documents first for anything a filing says; was 88f52c7c…; before that: service.SYSTEM since task #614 (7 Dec 2026): read_finlit_page reads any FinLit page; was 4e7dd9b4… (task #613: answering levels, no 200-word cap), 43649169… (task #601: every comparison in one table), 43cd9cb0… (task #574: formulas in plain text, never LaTeX), 1fe5de83… (task #560: search_company_filings for several quarters), 8ec11ad9… (task #564: flow totals are quoted with their source, never summed from days), ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)

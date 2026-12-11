@@ -10,6 +10,9 @@ import {
   type Direction, type LeadLabel, type LeadershipOn,
 } from "../lib/leadership";
 import { codeText } from "../lib/companyLabel";
+import { InfoButton } from "../components/InfoButton";
+import { dateFormat } from "../lib/format";
+import { afterDot } from "../lib/dots";
 
 /** Leader / In line / Laggard. Describes past relative price performance only; never a recommendation. */
 export const LEAD_NOTE = "Describes past performance; not a recommendation.";
@@ -50,7 +53,7 @@ function LeadTip({ text }: { text: string }) {
   const release = () => { clearTimeout(leave.current); leave.current = window.setTimeout(() => setOpen(false), 140); };
   return (
     <span className="ld-tipw" ref={box} onMouseEnter={hold} onMouseLeave={release}>
-      <button ref={btn} type="button" className="info" aria-label="What does this label mean?" aria-expanded={open} onClick={() => setOpen((o) => !o)} onFocus={hold}>i</button>
+      <InfoButton ref={btn} label="What does this label mean?" aria-expanded={open} onClick={() => setOpen((o) => !o)} onFocus={hold} />
       {open && createPortal(
         <span ref={tip} className="ld-tip" role="tooltip" onMouseEnter={hold} onMouseLeave={release}
           style={{ position: "fixed", left: pos?.left ?? 0, top: pos?.top ?? 0, maxHeight: pos?.maxH, overflowY: "auto", overscrollBehavior: "contain", visibility: pos ? "visible" : "hidden" }}>
@@ -107,11 +110,11 @@ export function RankingStatus({ lead }: { lead: LeadershipOn }) {
   const facts: React.ReactNode[] = [
     <>The 12-month and 3-month figures are against <b>{sectorBench(lead)}</b>{peerAvg ? ", because there is no matching sector index" : ""}{lead.benchmarks.market ? <>; the market figure is against <b>{lead.benchmarks.market.name}</b></> : ""}.</>,
     ...(slots != null && slots > 0 ? [<>The top {slots} of {g.ranked} can be Leaders (12-month figure above 0) and the bottom {slots} Laggards (below 0); the rest are In line.</>] : []),
-    ...(lead.labelSince ? [<>This label has stood since {new Date(lead.labelSince + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.</>] : []),
+    ...(lead.labelSince ? [<>This label has stood since {dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(lead.labelSince + "T00:00:00Z"))}.</>] : []),
     ...(r && r.total > 0 ? [<>Over the last 52 weeks ({r.total} {r.total === 1 ? "check" : "checks"}): Leader {r.leader} · In line {r.in_line} · Laggard {r.laggard}.</>] : []),
     <>{groupSourceLine(lead)}</>,
   ];
-  const rankLine = [p?.rank || d.line, p ? `${p.sector.pts} pts vs ${p.sector.name}` : null, p?.market ? `${p.market.pts} pts vs ${p.market.name} (12 months)` : null, p?.direction ? dirWord(p.direction) : null].filter(Boolean).join(" · ");
+  const rankLine = [p?.rank || d.line, p ? `${p.sector.pts} pts vs ${p.sector.name}` : null, p?.market ? `${p.market.pts} pts vs ${p.market.name} (12 months)` : null, p?.direction ? dirWord(p.direction) : null].filter(Boolean).map(afterDot).join(" · ");
   return (
     <div className="ld-status">
       <p className="ld-sline"><LeadChip label={lead.label} /></p>
@@ -146,7 +149,7 @@ function ChipDetails({ row, lead, own }: { row: Row; lead: LeadershipOn; own: bo
         </ul>
         {row.thisWeek && <p>This week's reading: {LABEL_WORD[row.thisWeek]}.</p>}
         {row.direction === "gaining" && <p>Gaining over the last 3 months.</p>}
-        {own && lead.labelSince && <p>This label has stood since {new Date(lead.labelSince + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.</p>}
+        {own && lead.labelSince && <p>This label has stood since {dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(lead.labelSince + "T00:00:00Z"))}.</p>}
         {own && r && r.total > 0 && <p>Last {r.total} weekly checks: Leader {r.leader} · In line {r.in_line} · Laggard {r.laggard}.</p>}
         <p className="ld-cd-n">Labels change only when two weekly runs agree. Describes the past; not a recommendation.</p>
       </div>
@@ -178,7 +181,7 @@ export function PeerRanking({ lead, self, extras }: { lead: LeadershipOn; self: 
     </th>
   );
   return (
-    <div className="card acc ld-rank-card" style={{ marginTop: 16 } as React.CSSProperties}>
+    <div className="card acc acc-key ld-rank-card" style={{ marginTop: 16 } as React.CSSProperties}>
       <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>How it ranks among {lead.peerGroup.ranked} {lead.peerGroup.short} peers</h3><span className="s">12-month return against {sectorBench(lead)}</span></div>
       <RankingStatus lead={lead} />
       <HScroll label="peer ranking">
@@ -189,7 +192,7 @@ export function PeerRanking({ lead, self, extras }: { lead: LeadershipOn; self: 
             {shown.map((r) => (
               <tr key={r.symbol} className={(r.symbol === self ? "me " : "") + (r.label ? "" : "none")} onClick={() => r.symbol !== self && nav(`/stocks/${r.symbol}`)} aria-current={r.symbol === self ? "true" : undefined}>
                 <td className="n">{r.rank ?? "—"}</td>
-                <th scope="row" className="nm">{r.symbol === self ? <b>{r.name}<span className="you"> · this company</span></b> : <Link to={`/stocks/${r.symbol}`} onClick={(e) => e.stopPropagation()}>{r.name}</Link>}<span className="tk">{codeText(r.symbol)}</span></th>
+                <th scope="row" className="nm">{r.symbol === self ? <b>{r.name}<span className="you"> · This company</span></b> : <Link to={`/stocks/${r.symbol}`} onClick={(e) => e.stopPropagation()}>{r.name}</Link>}<span className="tk">{codeText(r.symbol)}</span></th>
                 <td onClick={(e) => e.stopPropagation()}>{r.label ? <><ChipDetails row={r} lead={lead} own={r.symbol === self} />{r.direction && <span className={"ld-dir ld-dsm " + r.direction} title={dirWord(r.direction)}>{r.direction === "gaining" ? "▲" : "▼"}<span className="sr-only"> {dirWord(r.direction)}</span></span>}{r.thisWeek && <span className="ld-tw">This week: {LABEL_WORD[r.thisWeek]}</span>}</> : <span className="ld-nh">Not enough history</span>}</td>
                 <td className="r"><Pt v={r.rel52} /></td><td className="r"><Pt v={r.rel13} /></td><td className="r"><Pt v={r.rel52Market} /></td>
               </tr>

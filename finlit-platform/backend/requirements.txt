@@ -6,7 +6,6 @@ uvicorn[standard]==0.54.0
 httpx==0.28.1
 asyncpg==0.32.0
 redis==8.1.0
-orjson==3.13.0
 argon2-cffi==25.1.0
 cryptography==50.0.2
 # AMFI's expense ratio (TER) file is an Excel workbook (finlit/disclosure.py). openpyxl parses its XML with defusedxml when installed.
@@ -25,6 +24,10 @@ pandas==3.1.0
 scipy==1.18.1
 scikit-learn==1.9.1
 anthropic==2.10.0        # Ask FinLit AI (finlit/ask): the official SDK, async streaming with tools
+openai==3.58.0           # Ask FinLit AI on ChatGPT (finlit/ask/openai_engine.py): the official SDK, Responses API streaming with tools
 # News sentiment (task #365, finlit/sentiment.py): the int8 ONNX model and its tokenizer, read without PyTorch (the model is exported at image build)
 onnxruntime==1.20.1
 tokenizers==0.20.3
+# Part 13R: the company report PDFs for the Console's FinEdge vs FinLit Data platform comparison (finlit/report_pdf.py). Imported only by that job and
+# the Console download, never by a visitor's page. Fonts: DejaVu Sans (finlit/assets/fonts, Bitstream Vera licence) for ₹, − and ▲▼.
+reportlab==4.5.1

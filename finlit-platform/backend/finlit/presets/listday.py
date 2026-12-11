@@ -207,6 +207,7 @@ async def has_work(store, now=None) -> bool:
         built = await conn.fetchval("SELECT value->>'asOf' FROM preset_meta WHERE key = 'last_run'")
         had = await conn.fetchval("SELECT value->>'coverage' FROM preset_meta WHERE key = 'last_run'")
         had_sig = await conn.fetchval("SELECT value->>'closesSig' FROM preset_meta WHERE key = 'last_run'")
+        held = await conn.fetchval("SELECT jsonb_array_length(value->'heldStale') FROM preset_meta WHERE key = 'last_run' AND jsonb_typeof(value->'heldStale') = 'array'")
         day = list_day(sessions_from_counts(counts, expected), expected)
         now_sig = await closes_sig(conn, day) if day is not None and had_sig and built and built[:10] == day.isoformat() else None
     if day is None:
@@ -215,6 +216,11 @@ async def has_work(store, now=None) -> bool:
         return True
     if now_sig is not None and now_sig != had_sig:      # the same day, its closes rewritten since the build (the official close replaced the first)
         return True
+    if held and built[:10] == day.isoformat():         # task #555 (SPEC B3): a list held back for an old sector reading is built once the reading reaches its close
+        from .sectorread import board_date
+        fresh = board_date()
+        if fresh and fresh[:10] >= built[:10]:
+            return True
     # 26 Nov 2026 (the founder: work with whatever closes are loaded, and keep updating): the same day, built while its closes were still arriving,
     # is built again once clearly more of them are in (at least GROWTH_MIN companies and GROWTH_SHARE more than at the build)
     try:

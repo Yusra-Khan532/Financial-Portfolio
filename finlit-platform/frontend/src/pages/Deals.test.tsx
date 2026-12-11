@@ -99,6 +99,10 @@ describe("Bulk & Block Deals view", () => {
     const t = container.querySelector(".bbd-t") as HTMLElement;
     expect([...t.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Stock", "Date", "Client", "Action", "Qty", "Avg price", "Value ₹ Cr ▼", "% of equity", "Close now, since deal"]);
     const first = t.querySelector("tbody tr") as HTMLElement;
+    // task #542 (R1, seen live): the Stock and Client columns read from the left, header and rows (fp-l); the figures stay as they are
+    expect([...t.querySelectorAll("thead th")].filter((th) => th.classList.contains("fp-l")).map((th) => th.textContent)).toEqual(["Stock", "Client"]);
+    expect((first.querySelector("th[scope=row]") as HTMLElement).classList.contains("fp-l")).toBe(true);
+    expect((first.querySelector(".bbd-ct") as HTMLElement).classList.contains("fp-l")).toBe(true);
     expect(within(first).getByRole("link", { name: "IGIL" }).getAttribute("href")).toBe("/stocks/IGIL");
     expect(first.textContent).toContain("2,10,00,000");
     expect(first.textContent).toContain("779.63");
@@ -124,7 +128,7 @@ describe("Bulk & Block Deals view", () => {
     const { container } = page();
     fireEvent.click(within(container.querySelector(".bbd-t thead") as HTMLElement).getByRole("button", { name: "Date" }));
     expect(where()).toBe("/ipo?view=deals&sort=day");
-    expect(container.querySelector(".dbx-cnt")?.textContent).toContain("sorted by Date, newest first");
+    expect(container.querySelector(".dbx-cnt")?.textContent).toContain("Sorted by Date, newest first");
     fireEvent.click(within(container.querySelector(".bbd-t thead") as HTMLElement).getByRole("button", { name: /Date/ }));
     expect(where()).toBe("/ipo?view=deals&sort=day&dir=asc");
   });

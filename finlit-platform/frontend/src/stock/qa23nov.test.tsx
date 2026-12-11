@@ -16,14 +16,16 @@ describe("item 8: the Prism card's date says what it is", () => {
   });
 });
 
-describe("item 9, changed by the founder on 24 Nov 2026: the earnings alert is a pop-up again", () => {
+describe("item 9, changed by the team on 5 Dec 2026 (task #542, M7): the earnings card opens on click, anchored to its bar beside the table", () => {
   const css = readFileSync(resolve(__dirname, "../styles/plflags.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  it("no rule puts the card into the page: the card floats (position fixed, its own layer) from the start to the end of section 05", () => {
-    expect(css).not.toMatch(/\.plf-note:not\(\.plf-floating\)/);
+  it("the card hangs from the results bar (position absolute under it, its own layer), never fixed over the page", () => {
     const base = css.match(/^\.plf-note\s*\{([^}]*)\}/m);
     expect(base, "card rule").not.toBeNull();
-    expect(base![1]).toMatch(/position:\s*fixed/);
+    expect(base![1]).toMatch(/position:\s*absolute/);
+    expect(base![1]).toMatch(/top:\s*calc\(100% \+ 8px\)/);
     expect(base![1]).toMatch(/z-index:\s*\d+/);
+    expect(css).not.toMatch(/\.plf-note[^{]*\{[^}]*position:\s*fixed/);
+    expect(css).toMatch(/^\.plf-bar\s*\{[^}]*position:\s*relative/m);
   });
 });
 
@@ -50,7 +52,7 @@ describe("item 11: every filing row's group label fits one line", () => {
     expect(GROUP.inv.short).toBe("Calls & presentations");
   });
   it("the label never wraps: no wrap, ellipsis as a last resort", () => {
-    const css = readFileSync(resolve(__dirname, "../styles/company-report-layout.css"), "utf8");
+    const css = readFileSync(resolve(__dirname, "../styles/news-filings.css"), "utf8");   // task #470: the filings' rules moved with them to the Company timeline
     expect(css).toMatch(/\.nf-card \.nf-cl\{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}/);
   });
 });

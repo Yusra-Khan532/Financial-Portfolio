@@ -91,7 +91,7 @@ describe("#303: the frame", () => {
     await show("/discover");
     expect(document.querySelector(".dw-meta")!.textContent).toBe("4 companies placedi2 themesFilings of the last 90 days");
     expect(document.querySelector('.dw-meta .dsc-ib[data-i="placed"]')).toBeTruthy();
-    expect(screen.getByRole("combobox", { name: "Find a company in Discover" })).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: "Jump to any company in Discover" })).toBeTruthy();        // task #505 (D12)
     expect((document.querySelector(".dsc-page") as HTMLElement).style.getPropertyValue("--dw-top")).toMatch(/^\d+px$/);
     expect(document.querySelector(".dsc-mine")).toBeTruthy();
     for (const p of ["/discover/changes", "/discover/sectors", "/discover/companies"]) { cleanup(); await show(p); expect(document.querySelector(".dsc-mine"), p).toBeTruthy(); }
@@ -99,7 +99,7 @@ describe("#303: the frame", () => {
   });
   it("the finder opens the company's theme page with its row open", async () => {
     await show("/discover");
-    fireEvent.change(screen.getByRole("combobox", { name: "Find a company in Discover" }), { target: { value: "forge" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Jump to any company in Discover" }), { target: { value: "forge" } });
     fireEvent.click(screen.getByRole("option", { name: /Forge Co/ }));
     expect(loc).toBe("/discover/themes/defence-and-aerospace?q=Forge+Co+Ltd");
     expect(screen.getByRole("button", { name: "Details for Forge Co Ltd" }).getAttribute("aria-expanded")).toBe("true");
@@ -144,7 +144,7 @@ describe("#303: the company table", () => {
   it("the Columns chooser: Company always on; the choice is kept for this member and sticks across lists", async () => {
     await show("/discover/companies");
     const d = dd(/^Columns/);
-    expect(within(d).getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Sector · industry", "Theme · stage", "Filings, 90 days", "Prism",
+    expect(within(d).getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Sector · Industry", "Theme · Stage", "Filings, 90 days", "Prism",
       "Short-term trend", "Long-term trend", "3 months", "1 year", "Below 52-wk high", "Market cap", "Industry: Rotation · Pulse"]);
     expect(d.textContent).toMatch(/Company is always shown\. Your choice is kept for every Discover list\./);
     fireEvent.click(within(d).getByRole("checkbox", { name: "Market cap" }));
@@ -192,7 +192,7 @@ describe("#303: theme and event pages", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(ddBtn(/^What to check/));
   });
-  it("latest filings run full width: three lines (date · kind · company and headline · open), then 'Show all N'; the same on an event page", async () => {
+  it("latest filings run full width: three lines (date · Kind · Company and headline · Open), then 'Show all N'; the same on an event page", async () => {
     for (const [p, h] of [["/discover/themes/defence-and-aerospace", "Latest filings in this theme"], ["/discover/changes/order", "Latest of these filings"]]) {
       cleanup(); await show(p);
       const box = screen.getByRole("heading", { name: h }).closest("section")!;
@@ -221,7 +221,7 @@ describe("#303: What changed", () => {
     await show("/discover/changes");
     const acc = [...document.querySelectorAll<HTMLDetailsElement>("details.dw-acc")];
     expect(acc.map((d) => d.querySelector("summary")!.textContent)).toEqual([
-      "From company briefsiFrom briefs2 groups · no brief published yet▾",
+      "From company briefsi2 groups · No brief published yet▾",                          // task #505 (D9): it says where it comes from once
       "How each group has done since companies joined itiStarts on launchFirst figures from 19 Dec 2026▾"]);
     acc.forEach((d) => expect(d.open).toBe(false));
     acc.forEach((d) => { d.open = true; });

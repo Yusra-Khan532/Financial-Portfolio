@@ -6,11 +6,15 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../lib/api";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export type Cue = {
   key: string; label: string; unit: string; group: string; what: string; source: string; sourceUrl: string; value: number; prev: number | null;
   change: number | null; changePct: number | null; date?: string; prevDate?: string | null; asOf?: string | null; live?: boolean; symbol?: string;
   yearLow?: number; yearHigh?: number; dayLow?: number | null; dayHigh?: number | null; spark?: [string, number][];
+  /** A notice the publisher asks to be shown with its data (the New York Fed's for the EFFR). */
+  notice?: string;
 };
 export type GlobalCuesAnswer = { groups: { key: string; name: string; items: Cue[] }[]; asOf: string; notes: string[] };
 
@@ -26,20 +30,20 @@ export function changeText(c: Cue): string {
   return isRate(c) ? `${s}${nf(Math.abs(c.change), 2)} pts` : c.changePct != null ? `${s}${nf(Math.abs(c.changePct), 2)}%` : `${s}${nf(Math.abs(c.change), digits(c))}`;
 }
 const tone = (c: Cue) => (c.change == null || c.change === 0 ? "" : c.change > 0 ? "gain" : "loss");
-const day = (iso?: string | null) => (iso ? new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+const day = (iso?: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : "");
 
 /** The day in one sentence: the moves that matter most to India, as facts. */
 export function cuesLine(a: GlobalCuesAnswer): string {
   const all = Object.fromEntries(a.groups.flatMap((g) => g.items).map((c) => [c.key, c]));
   const part = (k: string, name: string) => (all[k] ? `${name} ${valueText(all[k])} (${changeText(all[k])})` : null);
   return [part("us10y", "US 10-year"), part("dxy", "dollar index"), part("brent", "Brent"), part("esf", "S&P 500 futures"), part("mon100", "Nasdaq 100 ETF"), part("indiavix", "India VIX")]
-    .filter(Boolean).join(" · ");
+    .filter(Boolean).map(afterDot).join(" · ");
 }
 
 function CuePop({ c }: { c: Cue }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{c.label}</b><small>{c.live ? `Live · ${c.asOf ? c.asOf.slice(11, 16) + " IST" : "today"}` : `${day(c.date)} close`}</small></div>
+      <header className="oflow-pop-h"><div><b>{c.label}</b><small>{c.live ? `Live · ${capFirst(c.asOf ? c.asOf.slice(11, 16) + " IST" : "Today")}` : `${day(c.date)} close`}</small></div>
         <div className="r"><small>{c.unit === "₹" || isRate(c) ? "" : c.unit}</small><b className={tone(c)}>{valueText(c)}</b></div></header>
       <dl className="oflow-pop-t">
         <div><dt>Change</dt><dd className={tone(c)}>{changeText(c)}</dd></div>
@@ -50,6 +54,7 @@ function CuePop({ c }: { c: Cue }) {
         {c.dayHigh != null && <div><dt>Day high</dt><dd>{valueText(c, c.dayHigh)}</dd></div>}
       </dl>
       <p className="muted gcue-pop-note">{c.what} Source: {c.source}.</p>
+      {c.notice && <p className="muted gcue-pop-note">{c.notice}</p>}
     </>
   );
 }
@@ -112,7 +117,7 @@ export function GlobalCues() {
         </section>
       ))}
       {a && a.notes.map((n) => <p key={n} className="muted oflow-note">{n}</p>)}
-      <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">World indices, US futures, the US VIX, metals and natural gas are from Yahoo Finance, compared with the previous session's close; futures trade almost round the clock, so they show how the US is set to open. The international ETFs are funds listed on NSE that hold foreign shares; their prices are in rupees, live in Indian market hours, so they move with their markets and with the rupee and can trade above or below the value of what they hold. US yields and the Fed funds rate (Federal Reserve H.15), the dollar index and the euro, yen and yuan (Federal Reserve H.10), and WTI and Brent crude (U.S. EIA) are daily values from FRED; the latest is usually the last US business day. A rate's change is in percentage points. USD/INR is the FBIL reference rate. These describe what moved; they are not a forecast.</p></details>
+      <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">World indices, US futures, the US VIX, metals and natural gas are from Yahoo Finance, compared with the previous session's close; futures trade almost round the clock, so they show how the US is set to open. The international ETFs are funds listed on NSE that hold foreign shares; their prices are in rupees, live in Indian market hours, so they move with their markets and with the rupee and can trade above or below the value of what they hold. The daily values come from each publisher's own file: US 2-year and 10-year yields from the Federal Reserve Board's H.15 (the US Treasury's own daily par yield curve when the Board's file does not come), the Fed funds rate from the New York Fed (the EFFR), the dollar index and the euro, yen and yuan from the Federal Reserve Board's H.10, and WTI and Brent crude from the U.S. EIA; FRED's copy of the same series is used only when a publisher does not answer, and each tile names where its latest value came from. The latest is usually the last US business day; the H.15 yields come out each US business day for the day before, and the H.10 weekly, on Mondays. The EFFR is subject to the Terms of Use posted at newyorkfed.org; the New York Fed is not responsible for publication of the EFFR by FinLit, does not sanction or endorse any particular republication, and has no liability for your use. A rate's change is in percentage points. USD/INR is the FBIL reference rate. These describe what moved; they are not a forecast.</p></details>
     </section>
   );
 }

@@ -11,7 +11,7 @@ import { ClearPortfolio } from "../components/ClearPortfolio";
 import { statementFromFile, FIELD_LABEL, type Statement } from "../lib/mfStatement";
 import { PdfPasswordError, isPdf } from "../lib/holdingsPdf";
 import {
-  STATUS_WORD, commitItems, initialDecisions, reviewCounts, rupees, searchFunds, sortHoldings,
+  STATUS_WORD, commitItems, commitWords, initialDecisions, initialSkips, reviewCounts, rupees, searchFunds, sortHoldings,
   useMfPortfolio, useMfSpread, useMfWrites, type Decision, type Fund, type Preview, type ReviewRow,
 } from "../lib/mfPortfolio";
 import { dateIN } from "../lib/format";
@@ -41,6 +41,8 @@ import { fundName, type MfRisk } from "../lib/mfPack";
 import { type MfView } from "../mf/pack/MfPack";
 import { RiskTab } from "../mf/pack/MfRisk";
 import { FundsTable } from "../mf/pack/MfFunds";
+import { XirrTile } from "../mf/pack/MfXirr";   // task #629: the XIRR, worked out by the server on every read, in the FUNDS card and each fund's row
+import "../mf/pack/mfxirr629.css";
 import { MF_LABEL, listBox, mfStepOf, mfSteps, mfTiles, navDates, partsAverage, stepFromParam, stepParam, type MfStep } from "../lib/mfTop";
 import { mfInsideCompanies, mfInsideLine, mfKeyFigures } from "../lib/mfKeyFigs";
 import { WhatChanged, useWhatChanged } from "../components/changes/WhatChanged";
@@ -69,10 +71,12 @@ import "../mf/pack/mf-pack.css";
 import "../mf/pack/spacing389.css";   // task #389 (file 40 v4, Part D): the page's spacing, after the pack CSS
 import { PLAN_FOR_FUND_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
 import { PageTabs } from "../components/PageTabs";
-import { memberPlanName } from "../lib/planNames";
-import { planKeyOf } from "../lib/auth";
+import { planName } from "../lib/planNames";
+import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI summary (SWOT) of the member's own funds
 
 const errText = (e: unknown) => ((e as { body?: { detail?: string } })?.body?.detail) || (e instanceof Error ? e.message : "Something went wrong. Please try again.");
+import { afterDot, capFirst } from "../lib/dots";
+import { HiddenAmountsBar, HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch and its bar
 
 /* --------------------------------------------------------------- fund search */
 function FundSearch({ onPick, placeholder = "Search a fund by name or ISIN…" }: { onPick: (f: Fund) => void; placeholder?: string }) {
@@ -90,29 +94,30 @@ function FundSearch({ onPick, placeholder = "Search a fund by name or ISIN…" }
         <ul role="listbox" aria-label="Funds found" aria-busy={busy}>
           {err && <li className="none">{err}</li>}
           {!err && !busy && !items.length && <li className="none">No fund matches “{q}”.</li>}
-          {items.map((f) => <li key={f.code} role="option" aria-selected="false"><button type="button" onClick={() => { onPick(f); setQ(""); setItems([]); }}><b>{f.name}</b><small>{f.amc} · {f.plan} · {f.option}{f.navDate ? ` · NAV ${dateIN(f.navDate)}` : ""}</small></button></li>)}
+          {items.map((f) => <li key={f.code} role="option" aria-selected="false"><button type="button" onClick={() => { onPick(f); setQ(""); setItems([]); }}><b>{f.name}</b><small>{f.amc} · {capFirst(f.plan)} · {capFirst(f.option)}{f.navDate ? ` · NAV ${dateIN(f.navDate)}` : ""}</small></button></li>)}
         </ul>)}
     </div>
   );
 }
 
 /* --------------------------------------------------------------- import review */
-function Review({ st, pv, onClose, onDone }: { st: Statement; pv: Preview; onClose: () => void; onDone: (msg: string) => void }) {
+function Review({ st, pv, pf, pfName, pdf, onClose, onDone }: { st: Statement; pv: Preview; pf: string; pfName: string; pdf: boolean; onClose: () => void; onDone: (msg: string, pf: string) => void }) {
   const w = useMfWrites();
   const [dec, setDec] = useState<Record<number, Decision>>(() => initialDecisions(pv.rows));
-  const [skip, setSkip] = useState<Set<number>>(new Set()), [existing, setExisting] = useState<"skip" | "replace">("skip"), [err, setErr] = useState(""), [changing, setChanging] = useState<number | null>(null);
+  const [skip, setSkip] = useState<Set<number>>(() => initialSkips(pv.rows)), [move, setMove] = useState<Set<number>>(new Set()), [existing, setExisting] = useState<"skip" | "replace">("skip"), [err, setErr] = useState(""), [changing, setChanging] = useState<number | null>(null);
   const c = reviewCounts(pv.rows, dec, skip), room = pv.capacity.room;
-  const items = commitItems(pv.rows, dec, skip);
-  const hdr = Object.entries(st.headers).map(([k, v]) => `${v} → ${FIELD_LABEL[k as keyof typeof FIELD_LABEL]}`).join(" · ");
+  const items = commitItems(pv.rows, dec, skip, move);
+  const hdr = Object.entries(st.headers).map(([k, v]) => `${v} → ${FIELD_LABEL[k as keyof typeof FIELD_LABEL]}`).map(afterDot).join(" · ");
   const pick = (r: ReviewRow, code: number | null, fund: Fund | null) => setDec((d) => ({ ...d, [r.i]: { code, fund } }));
   const go = async () => {
     setErr("");
-    try { const r = await w.commit.mutateAsync({ items, existing }); onDone(`Imported: ${r.added} added${r.replaced ? `, ${r.replaced} replaced` : ""}${r.skipped ? `, ${r.skipped} already held (skipped)` : ""}${r.duplicates ? `, ${r.duplicates} repeated line(s) counted once` : ""}.`); }
+    // task #493 (A2): the platform goes with the import; (B1) a CAS PDF's dates are buy dates, a summary's date is the first purchase only; (A3) what changed
+    try { const r = await w.commit.mutateAsync({ items, existing, pf, dates: pdf ? "buy" : "first" }); onDone(commitWords(r, pfName), r.pf ?? pf); }
     catch (x) { setErr(errText(x)); }
   };
   return (
     <section className="card mp-review" aria-label="Import review">
-      <div className="card-h"><h3>Review before importing</h3><span className="s">{pv.total} rows read</span></div>
+      <div className="card-h"><h3>Review before importing into {pfName}</h3><span className="s">{pv.total} rows read</span></div>
       <p className="muted">Columns read: {hdr}. Nothing is imported until you confirm. Rows that are not matched to a fund, and company shares, are never imported.</p>
       {st.notes?.map((n) => <p key={n} className="faint mp-note" role="note">{n}</p>)}
       <ul className="mp-counts">{(Object.keys(STATUS_WORD) as (keyof typeof STATUS_WORD)[]).filter((k) => pv.counts[k]).map((k) => <li key={k} className={"st-" + k}><b>{pv.counts[k]}</b> {STATUS_WORD[k].toLowerCase()}</li>)}</ul>
@@ -123,10 +128,10 @@ function Review({ st, pv, onClose, onDone }: { st: Statement; pv: Preview; onClo
           return (
             <tr key={r.i} className={"st-" + r.status}>
               <td data-label="Line">{r.row || r.i + 1}</td>
-              <td data-label="In your file"><b>{r.name || r.isin || "(no name)"}</b><small>{r.units != null ? `${r.units} units` : ""}{r.invested != null ? ` · ${rupees(r.invested)}` : ""}{r.boughtOn ? ` · ${dateIN(r.boughtOn)}` : ""}{r.folio ? ` · folio ${r.folio}` : ""}</small></td>
+              <td data-label="In your file"><b>{r.name || r.isin || "(no name)"}</b><small>{r.units != null ? `${r.units} units` : ""}{r.invested != null ? ` · ${capFirst(rupees(r.invested))}` : ""}{r.boughtOn ? ` · ${capFirst(dateIN(r.boughtOn))}` : ""}{r.folio ? ` · Folio ${r.folio}` : ""}</small></td>
               <td data-label="Status"><span className={"mp-chip st-" + r.status}>{STATUS_WORD[r.status]}</span></td>
               <td data-label="Fund in FinLit">
-                {can && d?.fund && changing !== r.i && <div><b>{d.fund.name}</b><small>{d.fund.amc} · {d.fund.plan} · {d.fund.option}</small> <button className="mp-link" onClick={() => setChanging(r.i)}>Change</button></div>}
+                {can && d?.fund && changing !== r.i && <div><b>{d.fund.name}</b><small>{d.fund.amc} · {capFirst(d.fund.plan)} · {capFirst(d.fund.option)}</small> <button className="mp-link" onClick={() => setChanging(r.i)}>Change</button></div>}
                 {can && (!d?.fund || changing === r.i) && (<>
                   {r.candidates.length > 0 && <select aria-label={`Choose the fund for line ${r.row || r.i + 1}`} value={d?.code ?? ""} onChange={(e) => { const f = r.candidates.find((x) => x.code === Number(e.target.value)) || null; pick(r, f ? f.code : null, f); setChanging(null); }}>
                     <option value="">Choose a fund…</option>{r.candidates.map((f) => <option key={f.code} value={f.code}>{f.name} ({f.plan}, {f.option}{f.active ? "" : ", stopped"})</option>)}</select>}
@@ -134,11 +139,15 @@ function Review({ st, pv, onClose, onDone }: { st: Statement; pv: Preview; onClo
                 </>)}
                 {!can && <span className="faint">—</span>}
               </td>
-              <td data-label="Notes"><small>{r.reason}{r.existing && d?.code === r.fund?.code ? " Already in your portfolio." : ""}{r.warnings.map((x) => " " + x)}</small></td>
+              <td data-label="Notes"><small>{r.reason}{r.existing && d?.code === r.fund?.code ? ` Already in ${pfName}.` : ""}{r.warnings.map((x) => " " + x)}
+                {d?.code === r.fund?.code && r.elsewhere?.map((x) => <span key={x.pf} className="mp-held"> {x.note}</span>)}
+                {d?.code === r.fund?.code && r.maybeSame && <span className="mp-held"> {r.maybeSame.note}</span>}</small>
+                {d?.code === r.fund?.code && !!r.elsewhere?.length && !skip.has(r.i) && <label className="mp-move"><input type="checkbox" checked={move.has(r.i)}
+                  onChange={(e) => setMove((m) => { const n = new Set(m); if (e.target.checked) n.add(r.i); else n.delete(r.i); return n; })} /> Move it here from {r.elsewhere.map((x) => x.name).join(", ")}</label>}</td>
               <td data-label="Import">{can ? <input type="checkbox" aria-label={`Import line ${r.row || r.i + 1}`} checked={!skip.has(r.i) && d?.code != null} disabled={d?.code == null} onChange={(e) => setSkip((s) => { const n = new Set(s); if (e.target.checked) n.delete(r.i); else n.add(r.i); return n; })} /> : <span className="faint">No</span>}</td>
             </tr>);
         })}</tbody></table></div>
-      {c.existing > 0 && <fieldset className="mp-ex"><legend>{c.existing} fund(s) are already in your portfolio</legend>
+      {c.existing > 0 && <fieldset className="mp-ex"><legend>{c.existing} fund(s) are already in {pfName}</legend>
         <label><input type="radio" checked={existing === "skip"} onChange={() => setExisting("skip")} /> Keep what I have (skip them; nothing is counted twice)</label>
         <label><input type="radio" checked={existing === "replace"} onChange={() => setExisting("replace")} /> Replace their purchases with the file's</label></fieldset>}
       {c.needChoice > 0 && <p className="mp-warn" role="status">{c.needChoice} row(s) still need a fund chosen and will not be imported.</p>}
@@ -149,16 +158,16 @@ function Review({ st, pv, onClose, onDone }: { st: Statement; pv: Preview; onClo
   );
 }
 
-function ImportFile({ onDone }: { onDone: (msg: string) => void }) {
+function ImportFile({ pf, pfName, onDone }: { pf: string; pfName: string; onDone: (msg: string, pf: string) => void }) {
   const w = useMfWrites(), ref = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [rev, setRev] = useState<{ st: Statement; pv: Preview } | null>(null);
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [rev, setRev] = useState<{ st: Statement; pv: Preview; pdf: boolean } | null>(null);
   const [locked, setLocked] = useState<{ file: File; wrong: boolean } | null>(null), [pw, setPw] = useState("");
   const read = async (f: File, password?: string) => {
     setBusy(true); setErr(""); setRev(null);
     try {
       const st = isPdf(f) ? await (await import("../lib/mfCas")).statementFromPdf(f, password) : await statementFromFile(f);
       setLocked(null); setPw("");
-      setRev({ st, pv: await w.preview.mutateAsync(st.rows) });
+      setRev({ st, pv: await w.preview.mutateAsync({ rows: st.rows, pf }), pdf: isPdf(f) });
     } catch (x) {
       if (x instanceof PdfPasswordError) setLocked({ file: f, wrong: x.wrong });
       else { setLocked(null); setErr(errText(x)); }
@@ -173,7 +182,7 @@ function ImportFile({ onDone }: { onDone: (msg: string) => void }) {
         <input type="password" autoComplete="off" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus /></label>
       <button className="btn primary" disabled={!pw || busy}>Open</button><button type="button" className="btn" onClick={() => { setLocked(null); setPw(""); }}>Cancel</button></form>}
     {err && <p className="mp-err" role="alert">{err}</p>}
-    {rev && <Review st={rev.st} pv={rev.pv} onClose={() => setRev(null)} onDone={(m) => { setRev(null); onDone(m); }} />}
+    {rev && <Review st={rev.st} pv={rev.pv} pf={pf} pfName={pfName} pdf={rev.pdf} onClose={() => setRev(null)} onDone={(m, to) => { setRev(null); onDone(m, to); }} />}
   </>);
 }
 
@@ -225,6 +234,14 @@ export function MfPortfolioPage() {
   const dlgPfs = pfList.map((x) => ({ id: x.id, name: x.name }));
   const pfOfFund = (k: string) => (cur !== "all" ? cur : aggOf(book.rows, k, "all")?.pfs[0] ?? goTo);
   const holdingOf = (k: string) => (qAll.data?.holdings ?? []).find((h) => keyOf(h.id) === k);
+  // task #493 (A1, A3): removing a platform moves its funds to another platform or deletes them, as the member chose, and says how many
+  const removePf = async (id: string, then: "move" | "delete", to?: string) => {
+    const name = pfName(id), r = await book.accounts.remove(id, pfList, then, to); if (!r) return;
+    setCur(then === "move" && to ? to : "all");
+    const lines = then === "move" ? r.movedLines : r.deletedLines, fundsN = r.funds.length;
+    toast(!lines ? `${name} removed.` : then === "move" ? `${name} removed. ${fundsN} ${fundsN === 1 ? "fund" : "funds"} (${lines} ${lines === 1 ? "line" : "lines"}) moved to ${pfName(to ?? "")}.`
+      : `${name} removed with ${fundsN} ${fundsN === 1 ? "fund" : "funds"} (${lines} ${lines === 1 ? "line" : "lines"} deleted).`);
+  };
   const removeFund = async (k: string, pf: string) => {
     const h = holdingOf(k); if (!h) return;
     const elsewhere = pfList.length > 1 && book.rows.some((r) => r.symbol === k && r.owned && (r.pf ?? DEFAULT_PF) !== pf);
@@ -328,11 +345,11 @@ export function MfPortfolioPage() {
     ["NAVs", `close of ${navDates(all).length ? andList(navDates(all)) : "the last trading day"}`],
     ...(view === "funds" ? [["Filings", `the last ${wc.q.data?.days ?? 90} days`] as [string, ReactNode]] : []),
     ...(view !== "risk" && holdDates.length ? [["Holdings", holdDates.length === 1 ? `each fund’s ${holdDates[0]} file` : `each fund’s latest file (${holdDates.join(", ")})`] as [string, ReactNode]] : []),
-    ...(view === "risk" ? [["Risk figures", "weekly NAVs, past year · swings and falls over 3 years"] as [string, ReactNode]] : []),
+    ...(view === "risk" ? [["Risk figures", "weekly NAVs, past year · Swings and falls over 3 years"] as [string, ReactNode]] : []),
   ];
   // task #389 (Phone): What changed folds to "N companies filed in the last 90 days · N new since D"
   const wcFiled = new Set(wc.rows.map((r) => r.s)).size;
-  const wcLine = !wc.q.data ? "Reading what the companies inside your funds filed…" : `${countOf(wcFiled, "company", "companies")} filed in the last ${wc.q.data.days ?? 90} days${wc.lastVisit ? ` · ${wc.newN} new since ${dayMonth(wc.lastVisit)}` : ""}`;
+  const wcLine = !wc.q.data ? "Reading what the companies inside your funds filed…" : `${countOf(wcFiled, "company", "companies")} filed in the last ${wc.q.data.days ?? 90} days${wc.lastVisit ? ` · ${capFirst(wc.newN)} new since ${dayMonth(wc.lastVisit)}` : ""}`;
   // the reading of a stock inside the funds (COMMON-RULES 3): FinLit Prism, on a plan that has it (task #283); none otherwise; the words are the server's
   const readingOf = (sym: string | null): Reading => { const u = sym ? byU.get(sym) : undefined; if (!u || !has(PLAN_FOR_PRISM)) return null;
     return u.prism_final != null ? { word: u.prism_label ? u.prism_label.charAt(0) + u.prism_label.slice(1).toLowerCase() : null, score: u.prism_final } : null; };
@@ -344,14 +361,16 @@ export function MfPortfolioPage() {
   return (
     // task #389 (developer file 40 v4, D1 / SHARED.md SP1): `pfx`, as on the Equity and ETF pages, so the page has their width (with funds and without);
     // A2: VisitFolds keeps Key figures (and the bottom's two folds) open for the rest of the visit once opened, closed on every new visit
-    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp pfx">
+    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp pfx" data-p1-hide="">
       <Gate tier={PLAN_FOR_FUND_PORTFOLIO} title="Track your mutual funds" points={["How healthy each fund is: the Mutual Fund Score and its four parts", "What sits inside your funds, and how alike they are", "Each fund against its own benchmark, and the list together", "Import your CAS PDF, or Excel / CSV statements, read by ISIN"]}>
         {/* task #275 (change 2): the compact top: title, plan, as-of and the add box in one row; the money box that says what it covers, and Your portfolios */}
+        <HiddenAmountsBar />
         <header className="ptk-head card" id="mfp-top">
           <div className="ptk-t1">
-            <div className="ptk-ht"><h1 className="ui-title">MF portfolio</h1><p className="ptk-plan mfp-plan"><span>{memberPlanName(planKeyOf(), plan)}</span></p>
+            <div className="ptk-ht"><h1 className="ui-title">MF portfolio</h1>{/* task #542 item 16: the plan tag only for a reader whose plan does not include the page, with a lock */}{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" inline />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}
               <Tip text="How healthy your mutual funds are, what sits inside them, how alike they are, and how risky they are together." how="Start with names; add units when you want the figures to follow your money. Each fund is read by its ISIN, which names the exact plan and option." label="About the MF portfolio" />
-              {d?.dataDate && <span className="ptk-asof">NAVs at close · {dm(d.dataDate)}</span>}</div>
+              {d?.dataDate && <span className="ptk-asof">NAVs at close · {capFirst(dm(d.dataDate))}</span>}</div>
+            <HideAmountsButton />{/* task #621 (pack 04): the eye switch, first in the header's buttons (before the add box, as on the Equity page) */}
             <AddBox placeholder="Add a fund by name or ISIN" noun={["fund", "funds"]} useResults={useFundGroupResults} full={full} fullWhy={`Your plan holds ${limit} funds. Remove one to add another.`}
               resolve={async () => null} onSeveral={async () => undefined} onSeveralOpen={() => setSeveral(true)}
               onAdd={(sg) => { const g = groupOf(sg.id); if (g) setPicked(g); }}
@@ -362,40 +381,48 @@ export function MfPortfolioPage() {
                 <MenuButton label="⋯" aria="More: other pages, units and Clear portfolio" className="ptk-btn" keep>{(close) => <>
                   <button type="button" role="menuitem" disabled={!d?.count} onClick={() => { close(); addUnits(); }}>Add units and buy NAVs</button>
                   <hr /><Link role="menuitem" to="/my-investments" onClick={close}>All my investments →</Link><Link role="menuitem" to="/holdings" onClick={close}>Equity portfolio →</Link>
-                  <Link role="menuitem" to="/etf-portfolio" onClick={close}>ETF portfolio →</Link><Link role="menuitem" to="/funds/compare" onClick={close}>Compare funds →</Link><hr />
+                  <Link role="menuitem" to="/etf-portfolio" onClick={close}>ETF portfolio →</Link><Link role="menuitem" to="/funds/compare" onClick={close}>Compare mutual funds →</Link><hr />
                   <ClearPortfolio count={d?.count ?? 0} noun="fund" kind="MF" className="btn" goes={["each fund's units, purchases and folio", "the figures worked out from them: health, mix, overlap and risk"]}
                     onClear={async () => { await w.clear.mutateAsync(); }}
                     onUndo={async () => { try { await w.undoClear.mutateAsync(); } catch (x) { if ((x as { status?: number }).status === 410) throw new Error("The clear is final: Undo is only possible for 10 seconds."); throw x; } }} />
-                  <p>{d ? `${d.count} ${d.count === 1 ? "fund" : "funds"} · ${limit} on your plan` : `${limit} on your plan`}</p></>}</MenuButton>
+                  <p>{d ? `${d.count} ${d.count === 1 ? "fund" : "funds"} · ${capFirst(limit)} on your plan` : `${limit} on your plan`}</p></>}</MenuButton>
                 {/* task #389 (developer file 32, Top 1): "Add to [select]" in the add row, after Import and ⋯ (the full-width "Funds you add or upload go to" bar goes) */}
                 {pfList.length > 1 && <label className="px-addto"><span>Add to</span><select aria-label="Funds you add go to" value={goTo} onChange={(e) => (cur === "all" ? setGoTo(e.target.value) : setCur(e.target.value))}>
                   {pfList.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>}</>} />
           </div>
           <PageTabs set="portfolios" className="pf-sibs" />{/* task #310 part D: the three portfolios as page tabs under the title */}
-          {d && d.count > 0 && <TopMoney t={moneyNamed} all={all.map((h) => keyOf(h.id))} noun={["fund", "funds"]} pick={pick} onAddQty={addUnits} onAddPf={() => setAdding(true)} qtyWord="units" addLabel="Add units" todayKnown={today.known}
+          {d && d.count > 0 && <TopMoney t={moneyNamed} all={all.map((h) => keyOf(h.id))} noun={["fund", "funds"]} pick={pick} onAddQty={addUnits} onAddPf={() => setAdding(true)} qtyWord="units" addLabel="Add units" todayKnown={today.known} namesFolded
+            extra={<XirrTile s={d.summary} busy={book.saving.size > 0} />}
             onRename={(id, name) => { const m = name.trim(); if (!m) return "Give the platform a name."; if (pfList.some((x) => x.id !== id && x.name.trim().toLowerCase() === m.toLowerCase())) return `You already have a platform called ${m}. Try another name, such as "${m} (joint)".`;
               book.accounts.rename(id, m, pfList); toast("Platform renamed."); return null; }}
-            onRemove={(id) => { const name = pfName(id); book.accounts.remove(id, pfList); setCur("all"); toast(`${name} removed.`); }} />}
+            onRemove={(id) => { void removePf(id, "delete"); }} onRemoveTo={(id, then, to) => { void removePf(id, then, to); }} />}
         </header>
-        {picked && <PlanOptionDialog g={picked} onClose={() => setPicked(null)} onDone={toast} />}
-        {several && <AddSeveralDialog room={d ? Math.max(0, limit - d.count) : undefined} onClose={() => setSeveral(false)} onDone={toast} />}
+        {picked && <PlanOptionDialog g={picked} pf={goTo} onClose={() => setPicked(null)} onDone={toast} />}
+        {several && <AddSeveralDialog pf={goTo} room={d ? Math.max(0, limit - d.count) : undefined} onClose={() => setSeveral(false)} onDone={toast} />}
         {adding && <AddPortfolioDialog taken={pfList.map((x) => x.name)} kinds={PLATFORMS}
           start={[["empty", "An empty platform", "Add funds to it by name, then their buys."], ["file", "An app statement", "Brings each fund with its units; add the buy NAVs after."], ["cas", "A CAS from CAMS, KFintech or NSDL/CDSL", "Lists every folio with units and cost."]]}
           onClose={() => setAdding(false)} onSave={({ name, broker, start }) => { const id = book.accounts.add({ name, broker }, pfList); setAdding(false); setCur(id); setGoTo(id); toast(`${name} added.`); if (start !== "empty") setImporting(true); }} />}
         {book.err && <p className="pfx-warn" role="alert">{book.err}</p>}
-        {importing && <section className="sp-sec mfp-import" aria-label="Import a file"><ImportFile onDone={(m) => { toast(m); setImporting(false); }} /></section>}
+        {/* task #493 (A2, B3): the import goes to the "Add to" platform, and the page then opens that platform with the funds just imported */}
+        {importing && <section className="sp-sec mfp-import" aria-label="Import a file"><ImportFile pf={goTo} pfName={pfName(goTo)} onDone={(m, to) => { toast(m); setImporting(false); setCur(pfList.length > 1 ? to : "all"); }} /></section>}
+        {/* task #551: the AI summary card at the top, above the funds table, over every platform's funds (Overall / Mutual funds / Stocks tabs) */}
+        {silver && <AiSummaryCard start="mf" sig={(qAll.data?.holdings ?? []).map((h) => `${h.id}:${h.units ?? ""}:${h.lots.length}`).join("|")}
+          addAction={<button type="button" className="btn" onClick={() => setImporting(true)}>Import a statement</button>} />}
 
         {q.isPending && silver && <div className="sp-sec" aria-busy="true"><b>Loading your funds…</b></div>}
         {q.isError && <div className="sp-sec" role="alert"><b>Your funds could not be loaded</b><p>{errText(q.error)}</p><button className="btn" onClick={() => q.refetch()}>Try again</button></div>}
-        {d && !d.count && <section className="sp-sec mfp-empty" aria-labelledby="mfp-empty-h"><h2 id="mfp-empty-h">Your MF portfolio is empty</h2>
-          <p className="sp-note">Add a fund by its name or ISIN, or import a statement (CAS PDF, Excel or CSV). {limit} funds fit in your plan.</p>
+        {/* task #493 (B3): an empty platform keeps the portfolio switcher (All accounts and the list), so the member is never stuck on it */}
+        {d && !d.count && <section className="sp-sec mfp-empty" aria-labelledby="mfp-empty-h">
+          {pfList.length > 1 && <div className="mfp-empty-sw"><AccountPicker p={pick} /></div>}
+          <h2 id="mfp-empty-h">{cur !== "all" && pfList.length > 1 ? `${pfName(cur)} has no funds yet` : "Your MF portfolio is empty"}</h2>
+          <p className="sp-note">{cur !== "all" && pfList.length > 1 && (qAll.data?.count ?? 0) > 0 ? `Your other platforms hold ${qAll.data?.count} ${qAll.data?.count === 1 ? "fund" : "funds"}: pick All accounts above to see them. ` : ""}Add a fund by its name or ISIN, or import a statement (CAS PDF, Excel or CSV). {limit} funds fit in your plan.</p>
           <div className="mfp-empty-b"><button type="button" className="btn primary" onClick={() => (document.querySelector(".ptk-input input") as HTMLInputElement | null)?.focus()}>Add a fund</button>
             <button type="button" className="btn" onClick={() => setImporting(true)}>Import a statement</button></div></section>}
         {d && d.count > 0 && <>
           {d.summary.notes.map((n) => <p key={n} className="sp-note" role="note">{n}</p>)}
           {/* task #389 (developer file 32, Top 2–5): four calm crowned cards (Mutual Fund Score, then the three views), the four Score parts, Since your last visit */}
           <div id="mfp-tabsbox">
-          <MfCards score={{ value: d.summary.score.value, label: d.summary.score.label, why: d.summary.score.why, valued: box.valued, n: all.length }} tiles={tiles} colors={VIEW_COLORS} view={view} onView={(v) => setView(v)}
+          <MfCards score={{ value: d.summary.score.value, label: d.summary.score.label, why: d.summary.score.why, valued: box.valued, n: all.length, left: d.summary.score.leftOut }} tiles={tiles} colors={VIEW_COLORS} view={view} onView={(v) => setView(v)}
             partsOpen={partsOpen} onParts={() => setPartsOpen((o) => !o)} hasParts={all.some((h) => h.score.parts)} />
           <MfParts parts={partsAverage(all)} open={partsOpen} />
           {sp.data && wc.q.data && <MfSince visit={wc.lastVisit ? dayMonth(wc.lastVisit) : null} fresh={wc.newN} onSee={() => openSec("mfp-wc", "funds")} />}
@@ -407,7 +434,7 @@ export function MfPortfolioPage() {
           {view === "funds" && <>
             {rk.isError && <p className="sp-note" role="status">{errText(rk.error)}</p>}
             <Step id="mfp-funds" title="Your funds" line="">
-            <FundsTable hs={rows} rk={rk.data} sp={sp.data} listLabel={d.summary.score.label} lots={lots} stuck={inTable} lead={lead}
+            <FundsTable hs={rows} rk={rk.data} sp={sp.data} listLabel={d.summary.score.label} lots={lots} stuck={inTable} lead={lead} busy={(h) => book.saving.has(keyOf(h.id))}
               actions={(h) => { const k = keyOf(h.id); return <EditSell name={fundName(h.name) || `Scheme ${h.code}`} sell={RECORD_SALE} held={aggOf(book.rows, k, cur)?.qty ?? 0} onEdit={() => setDlg({ kind: "edit", k })} onSell={() => setDlg({ kind: "sell", k })} />; }} />
             <SoldList items={sold} all={cur === "all" && pfList.length > 1} pfName={pfName} onRemoveSale={(id) => book.store.remove(id)} noun={["fund", "funds"]} />
             {kf("funds", `What your ${all.length === 1 ? "fund adds" : `${all.length} funds add`} up to, from the table above and the sections below.`)}

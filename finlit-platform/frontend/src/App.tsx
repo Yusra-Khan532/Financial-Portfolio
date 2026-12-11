@@ -8,6 +8,7 @@ import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
+const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
@@ -53,10 +54,16 @@ const SectorPulsePage = lazy(() => import("./pages/SectorPulse").then((m) => ({ 
 const SectorRotationPage = lazy(() => import("./pages/SectorRotation").then((m) => ({ default: m.SectorRotationPage })));
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
 const SectorIndustryPage = lazy(() => import("./pages/SectorIndustry").then((m) => ({ default: m.SectorIndustryPage })));
+const FnoAcademyPage = lazy(() => import("./pages/FnoAcademy").then((m) => ({ default: m.FnoAcademyPage })));   // Learn > F&O Academy
+const LearnHubPage = lazy(() => import("./learn/LearnHub").then((m) => ({ default: m.LearnHubPage })));   // task #640: FinLit Learn hub
+const LearnDocPage = lazy(() => import("./learn/LearnDoc").then((m) => ({ default: m.LearnDocPage })));   // task #640: sector, industry and economy docs
 const LearnSectorSignalsPage = lazy(() => import("./pages/LearnSectorSignals").then((m) => ({ default: m.LearnSectorSignalsPage })));
 const MacroPage = lazy(() => import("./pages/Macro").then((m) => ({ default: m.MacroPage })));
 const FiiDiiPage = lazy(() => import("./pages/FiiDii").then((m) => ({ default: m.FiiDiiPage })));
 const SipCalculator = lazy(() => import("./pages/SipCalculator").then((m) => ({ default: m.SipCalculator })));
+const XirrCalculator = lazy(() => import("./pages/XirrCalculator").then((m) => ({ default: m.XirrCalculator })));   // task #439
+const SharpeRatioCalculator = lazy(() => import("./pages/RiskRatioCalculators").then((m) => ({ default: m.SharpeRatioCalculator })));     // task #474
+const SortinoRatioCalculator = lazy(() => import("./pages/RiskRatioCalculators").then((m) => ({ default: m.SortinoRatioCalculator })));   // task #474
 const StressLabPage = lazy(() => import("./pages/StressLab").then((m) => ({ default: m.StressLabPage })));
 const SuperinvestorsPage = lazy(() => import("./pages/Superinvestors").then((m) => ({ default: m.SuperinvestorsPage })));
 const DiscoveryPage = lazy(() => import("./pages/Discovery").then((m) => ({ default: m.DiscoveryPage })));   // task #241
@@ -80,7 +87,23 @@ const ConcallMonitorPage = lazy(() => import("./pages/ConcallMonitor").then((m) 
 const ResultsPage = lazy(() => import("./pages/Results").then((m) => ({ default: m.ResultsPage })));
 const QuarterResultsPage = lazy(() => import("./pages/QuarterResults").then((m) => ({ default: m.QuarterResultsPage })));
 const NewsPage = lazy(() => import("./pages/News").then((m) => ({ default: m.NewsPage })));
+// task #535: the FinLit News Journal (world and market news written by the team, beside the live exchange feed)
+const NewsJournalPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPage })));
+const NewsJournalPostPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPostPage })));
+const WorldSourcesPage = lazy(() => import("./pages/WorldSources").then((m) => ({ default: m.WorldSourcesPage })));   // Global Desk Part 0 (docs/WORLD.md)
+const WorldDriversPage = lazy(() => import("./pages/WorldDrivers").then((m) => ({ default: m.WorldDriversPage })));   // Global Desk Part 9 (docs/WORLD.md, task #580)
+const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ default: m.WorldGaugesPage })));   // Global Desk Part 26 (task #581)
+const WorldMarketsPage = lazy(() => import("./pages/WorldMarkets").then((m) => ({ default: m.WorldMarketsPage })));   // Global Desk Part 7 (task #588)
+const WorldMethodologyPage = lazy(() => import("./pages/WorldMethodology").then((m) => ({ default: m.WorldMethodologyPage })));   // Global Desk Part 12 (task #637)
+const WorldCalendarPage = lazy(() => import("./pages/WorldCalendar").then((m) => ({ default: m.WorldCalendarPage })));   // Global Desk Part 8 (docs/WORLD.md, task #582)
+const WorldBriefPage = lazy(() => import("./pages/WorldBrief").then((m) => ({ default: m.WorldBriefPage })));   // Global Desk Part 11 (docs/WORLD.md D89-D92, task #641)
+const WorldDeskPage = lazy(() => import("./pages/WorldDesk").then((m) => ({ default: m.WorldDeskPage })));   // Global Desk Part 6 (docs/WORLD.md, task #591)
+const WorldStoryPage = lazy(() => import("./pages/WorldStory").then((m) => ({ default: m.WorldStoryPage })));
+const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => ({ default: m.WorldSectorsPage })));   // Global Desk Part 17 (docs/WORLD.md D93-D96, task #642)
+const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ default: m.WorldAlertsPage })));   // Global Desk Part 19 (docs/WORLD.md D117-D120, task #648)
+const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
+const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
 const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
 const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
@@ -92,9 +115,11 @@ const EtfDetailPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: 
 const EtfComparePage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfComparePage })));
 const EtfVsIndexPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfVsIndexPage })));
 const FundListPage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundListPage })));
-const FundDetailPage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundDetailPage })));
+const FundDetailPage = lazy(() => import("./mf/report/FundReport").then((m) => ({ default: m.FundReportPage })));   // task #546: the MF report pack
+const FundSimilarPage = lazy(() => import("./pages/FundSimilar").then((m) => ({ default: m.FundSimilarPage })));   // task #473
 const FundComparePage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundComparePage })));
 const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => ({ default: m.FundInsightsPage })));
+const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ default: m.SipPulsePage })));   // task #550
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
 const AdminLogin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.AdminLogin })));
 const FeedbackInbox = lazy(() => import("./pages/FeedbackInbox").then((m) => ({ default: m.FeedbackInbox })));
@@ -114,6 +139,7 @@ export default function App() {
             <Route path="research" element={<><Research onSearch={() => setSearch(true)} /><SearchPalette open={search} onClose={() => setSearch(false)} /></>} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="markets" element={<MarketsToday />} />
+            <Route path="markets/seasonality" element={<SeasonalityPage />} />
             <Route path="tools" element={<AllToolsPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
@@ -149,7 +175,9 @@ export default function App() {
             <Route path="funds/screener" element={<MfScreener />} />
             <Route path="funds/compare" element={<FundComparePage />} />
             <Route path="funds/insights" element={<FundInsightsPage />} />
+            <Route path="sip-pulse" element={<SipPulsePage />} />
             <Route path="funds/:id" element={<FundDetailPage />} />
+            <Route path="funds/:id/similar" element={<FundSimilarPage />} />
             <Route path="watchlist" element={<WatchlistPage />} />
             <Route path="dcf" element={<DcfPage />} />
             <Route path="reverse-valuation" element={<ReverseValuationPage />} />
@@ -164,6 +192,9 @@ export default function App() {
             <Route path="research/stress-lab/:symbol" element={<StressLabPage />} />
             <Route path="eps-calculator" element={<EpsCalculatorPage />} />
             <Route path="sip-calculator" element={<SipCalculator />} />
+            <Route path="xirr-calculator" element={<XirrCalculator />} />
+            <Route path="sharpe-ratio-calculator" element={<SharpeRatioCalculator />} />
+            <Route path="sortino-ratio-calculator" element={<SortinoRatioCalculator />} />
             <Route path="my-investments" element={<MyInvestmentsPage />} />
             <Route path="holdings" element={<HoldingsPage />} />
             <Route path="mf-portfolio" element={<MfPortfolioPage />} />
@@ -179,15 +210,40 @@ export default function App() {
             <Route path="macro" element={<MacroPage />} />
             <Route path="sectors" element={<SectorPulsePage />} />
             <Route path="sectors/rotation" element={<SectorRotationPage />} />
-            <Route path="sectors/capital-goods" element={<Navigate to="/sectors/agricultural-commercial-construction-vehicles" replace />} />
+            <Route path="sector-rotation" element={<Navigate to="/sectors/rotation" replace />} />{/* task #449 Gold check: the stock page linked here until 29 Nov 2026 */}
             <Route path="sectors/:slug" element={<SectorIndustryPage />} />
             <Route path="learn/sector-rotation" element={<LearnSectorRotationPage />} />
             <Route path="learn/sector-signals" element={<LearnSectorSignalsPage />} />
+            <Route path="learn/fno-academy" element={<FnoAcademyPage />} />   {/* Learn > F&O Academy (docs/TRADING-LAB.md "F&O Academy") */}
+            <Route path="learn/fno-academy/:slug" element={<FnoAcademyPage />} />
+            <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
+            <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
+            <Route path="learn/economy" element={<Navigate to="/learn" replace />} />
+            <Route path="learn/sectors/*" element={<LearnDocPage />} />
+            <Route path="learn/economy/*" element={<LearnDocPage />} />
             <Route path="fii-dii" element={<FiiDiiPage />} />
             <Route path="results" element={<ResultsPage />} />
             <Route path="results/quarter" element={<QuarterResultsPage />} />
             <Route path="news" element={<NewsPage />} />
+            <Route path="news/journal" element={<NewsJournalPage />} />
+            <Route path="news/journal/:slug" element={<NewsJournalPostPage />} />
+            <Route path="world" element={<WorldDeskPage />} />{/* Global Desk Part 6: the desk itself (behind world_desk for members) */}
+            <Route path="world/story/:id" element={<WorldStoryPage />} />{/* Global Desk Part 6: one story (behind world_desk for members) */}
+            <Route path="world/sources" element={<WorldSourcesPage />} />{/* Global Desk Part 0: every source the desk reads, the AI note and Report a problem */}
+            <Route path="world/drivers" element={<WorldDriversPage />} />{/* Global Desk Part 9: the driver library (behind world_desk for members) */}
+            <Route path="world/drivers/:code" element={<WorldDriversPage />} />
+            <Route path="world/methodology" element={<WorldMethodologyPage />} />{/* Global Desk Part 12: methodology, lane freshness, the gold set's scores and the corrections log */}
+            <Route path="world/gauges" element={<WorldGaugesPage />} />{/* Global Desk Part 26: the gauges FinLit works out, each with its inputs */}
+            <Route path="world/markets" element={<WorldMarketsPage />} />{/* Global Desk Part 7: the world markets screen, public */}
+            <Route path="world/sectors" element={<WorldSectorsPage />} />{/* Global Desk Part 17: sector heat and the analog explorer (world_desk, then the Gold tier) */}
+            <Route path="world/calendar" element={<WorldCalendarPage />} />{/* Global Desk Part 8: the economic calendar and world macro tiles (behind world_desk for members) */}
+            <Route path="world/brief" element={<WorldBriefPage />} />{/* Global Desk Part 11: the India pre-open brief and evening wrap (behind world_desk for members; full edition for Gold and Platinum) */}
+            <Route path="world/alerts" element={<WorldAlertsPage />} />{/* Global Desk Part 19: saved feeds, alerts and preferences (members; world_desk, then world_alerts) */}
+            <Route path="world/digest" element={<WorldDigestPage />} />{/* Global Desk Part 19: the exposure digest (members; world_desk and world_alerts) */}
             <Route path="documents" element={<DocumentsPage />} />
+            {/* task #470: the Company timeline (filings, news, presentations, their filters and the Sentiment analysis), under Analyse a company */}
+            <Route path="timeline" element={<CompanyTimelinePage />} />
+            <Route path="timeline/:symbol" element={<CompanyTimelinePage />} />
             <Route path="companies" element={<CompaniesPage />} />
             <Route path="companies/:letter" element={<CompaniesPage />} />
             <Route path="glossary" element={<GlossaryPage />} />

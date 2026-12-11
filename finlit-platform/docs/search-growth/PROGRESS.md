@@ -72,7 +72,9 @@
 - [ ] Tool page template (definition, formula, worked example, FAQ, WebApplication)
 - [ ] /dcf-calculator (301 from /dcf) upgraded
 - [ ] SIP upgraded; CAGR; XIRR; lumpsum; SWP; PE/PEG; reverse DCF; WACC; Graham; dividend yield; ROE/ROCE; EMI; retirement; goal SIP
+  - XIRR (task #439, 28 Nov 2026): `/xirr-calculator` is live with the calculator, a two-sentence definition, the formula, a worked example (Excel's own), limits and common mistakes ("About XIRR" tab), an 8-question FAQ, its own head in `backend/finlit/seo.py` `PUBLIC` (in the sitemap) and a line in `public/llms.txt`. Still open for this item: the `WebApplication` JSON-LD, which waits for the shared tool page template above.
 - [ ] Per-company DCF link: legal OK from founder? ____
+  - Sharpe and Sortino ratio calculators (task #474, 28 Nov 2026): `/sharpe-ratio-calculator` and `/sortino-ratio-calculator` are live with the calculator, a definition, the formula, the method note's worked example (Sharpe 0.4755, Sortino 0.7464), the choices that change the answer, limits and pitfalls ("How it works" tab), a 6-question FAQ each, their own heads in `backend/finlit/seo.py` `PUBLIC` (in the sitemap) and a line in `public/llms.txt`. Still open for these: the `WebApplication` JSON-LD, which waits for the shared tool page template.
 ## Phase 3 trust
 - [ ] About / Team / Editorial / Corrections / Sources / Contact + Organization sameAs (needs founder's facts)
 ## Phase 4 speed
@@ -86,7 +88,7 @@
   - The About page's crawler text opens with "FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains … 5,800+ listed companies and 1,700+ mutual funds …".
   - The About page's header line says "FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English." It is kept within the founder's 110-character rule for header lines.
   - The site's public contact email (`content/site.ts` COMPANY.email: footer, Contact and legal pages) is contact@finlitventures.com. Internal alert and feedback mail still go to the team's Gmail.
-  - `sameAs`: LinkedIn only. Crunchbase, AlternativeTo and the others are added once the owner confirms their links open (those sites refuse automated checks).
+  - `sameAs`: LinkedIn, and since task #549 (6 Dec 2026) Instagram https://www.instagram.com/finlit.ventures/ (the team gave the link for the footer's Follow buttons). Crunchbase, AlternativeTo and the others are added once the owner confirms their links open (those sites refuse automated checks).
 - [ ] M2 category hub pages (screener, research reports, mutual funds, sectors, calculators)
 - [ ] M3 comparison pages (founder OK + lawyer read: ____)
 - [ ] M4 outreach list of 30–50 cited pages + pitch draft
@@ -96,6 +98,7 @@
   - AlternativeTo: submitted, waiting for review (as "FinLit" by FinLit Ventures). None of the 7 competitors is listed there, so no "alternative to" links yet.
   - X: @FinLitVentures exists (joined Nov 2026, 0 posts); the team confirms who owns it.
   - YouTube, Instagram and the Facebook page: not created yet (founder). @finlitventures looked free on YouTube and Instagram.
+  - Instagram (6 Dec 2026, task #549): live as @finlit.ventures (not @finlitventures), https://www.instagram.com/finlit.ventures/. In every footer (Follow on Instagram), on the Contact page and in `sameAs`. Crunchbase's Instagram link can now be added (founder).
   - Nishant's own LinkedIn experience and headline, Product Hunt maker account, Quora and Reddit: Nishant does them himself (texts in PROFILE-CHECKLIST-FILLED.md).
   - Handle: finlitventures on every platform.
   - Organization `sameAs` (M1) gets the LinkedIn and Crunchbase URLs now, and the others as they go live.
@@ -148,6 +151,18 @@
   - Profiles partly done (prompt 2; see M5).
   - The founder named a target query (see M5).
   - The Phase 1 part 1 pull request opened.
+- **5 Dec 2026, task #535 (the News Journal):**
+  - New public pages `/news/journal` and `/news/journal/<address>` (posts written by the FinLit team in Console > News journal; none published yet, so the list explains itself).
+  - Crawler HTML for each published post: its own title and description, the byline with dates, the body text, its sources and `NewsArticle` JSON-LD (author, publisher, datePublished, dateModified, citation) plus breadcrumbs; a draft or unknown address answers 404.
+  - The sitemap lists `/news/journal` and every published post with its last change as lastmod (docs/NEWS-JOURNAL.md).
+- **6 Dec 2026, task #556 (Global Desk Part 0, docs/WORLD.md):**
+  - New public page `/world/sources`: every source behind the Global Desk with its use, refresh, limits and credit line. It is classified PUBLIC in `seo.py` with its own title, description and crawler lead, so it is in the sitemap (monthly). The desk pages themselves come with Part 6.
+- **10 Dec 2026, task #637 (Global Desk Part 12, docs/WORLD.md D80):**
+  - New public page `/world/methodology` ("Methodology and corrections"): how the desk forms, tags and links stories, its lanes with their delays and as-of times, the gold set's scores (a method figure) and the corrections log. Classified PUBLIC in `seo.py` with its own title, description and crawler lead, so it is in the sitemap (monthly) and indexed; linked from `/world/sources`.
+- **10 Dec 2026, task #640 (FinLit Learn, Phase 1):**
+  - New public pages: the Learn hub `/learn` and the Phase 1 docs under `/learn/sectors/...` (the 10-sub-industry pilot with the industries, sectors and macro maps above it) and `/learn/economy/...` (15 economy docs). `/learn` is classified PUBLIC in `seo.py`.
+  - Crawler HTML for each published doc (`seo.render_learn_doc`, called from `learn/site.py`): its title and description, the free sections only (title, one-line answer, text), the disclaimer, and `Article` plus `FAQPage` JSON-LD; a single-child sub-industry answers 301 to its industry; an unpublished address answers 404; nothing when the `learn_docs` switch is off.
+  - The sitemap lists every published doc (weekly, 0.7). Locked sections never reach the crawler HTML (the same rules as signed-out readers).
 ## Next step
 1. The identity pull request (M1 + M8): after it merges and deploys, check the home page JSON-LD, the About page, robots.txt and the footer email live.
 2. IndexNow + real lastmod, as designed under Phase 0 (one pull request; read docs/JOBS.md section 11 first).

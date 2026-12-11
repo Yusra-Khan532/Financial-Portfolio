@@ -49,6 +49,7 @@ from .config import MF_EXCLUDED_AMCS, MF_FEATURED_AMCS
 from .store import dumps, etag_for
 from .background import etag_matches
 from .mfscreen import spec as screen_spec
+from . import mfaum   # task #497: the AUM watch
 
 log = logging.getLogger("finlit.mf")
 router = APIRouter(prefix="/api/mf")
@@ -2082,6 +2083,20 @@ async def growth_siblings(conn, codes: Sequence[int]) -> Dict[int, dict]:
     return out
 
 
+async def attach_aum_watch(conn, items: List[dict]) -> None:
+    """Task #497: `aumWatch` on a row whose fund carries an AUM alert (mfaum.watch_for_codes): direction, since, how much, similar funds, its usual month,
+    still moving or held, and the sentence the red dot shows. Rows without an alert get nothing. A missing table (before the migration) is no alert."""
+    try:
+        got = await mfaum.watch_for_codes(conn, [i["code"] for i in items if i.get("code")])
+    except Exception:                                   # never let the watch break the list
+        log.warning("aum watch lookup failed", exc_info=True)
+        return
+    for i in items:
+        f = got.get(i.get("code"))
+        if f:
+            i["aumWatch"] = {k: f.get(k) for k in ("dir", "sinceLabel", "months", "changeCrore", "changePct", "peerPct", "group", "band", "usual", "status", "asOfLabel", "text")}
+
+
 async def attach_growth_returns(conn, items: List[dict]) -> None:
     """Put `growthReturns` on every non-Growth item (None, with `growthReturnsWhy`, when the fund has no Growth option of that plan)."""
     want = [i["code"] for i in items if i.get("optionClass") != "Growth" and i.get("code")]
@@ -2121,7 +2136,7 @@ def extra_item(r) -> dict:
             "exit": {"state": r["x_exit_state"], "pct": f("x_exit_pct"), "days": r["x_exit_days"]},
             "risk": {"vol1": f("x_vol1", 1), "vol3": f("x_vol3", 1), "worstMonth": f("x_worst_loss"), "worstYear": f("x_worst12_loss"), "negShare": f("x_neg_share", 0),
                      "belowHigh": f("x_below_high", 0), "downCapture": f("x_down_cap", 0), "sharpe": f("x_sharpe"), "consistency": f("x_consist", 0),
-                     "upMonth": f("x_up_month"), "downDev": f("x_down_dev", 1), "volRel": f("x_vol_rel")},
+                     "upMonth": f("x_up_month"), "downDev": f("x_down_dev", 1), "volRel": f("x_vol_rel"), "fallRel": f("x_fall_rel")},
             "calYears": {"1": f("x_cy1", 1), "2": f("x_cy2", 1), "3": f("x_cy3", 1)},
             "portfolio": None if r["x_port_asof"] is None else {"asOf": iso(r["x_port_asof"]), "equity": f("x_eq_pct", 1), "debt": f("x_debt_pct", 1), "cash": f("x_cash_pct", 1),
                                                                 "other": f("x_other_pct", 1), "holdings": r["x_n_hold"], "top10": f("x_top10", 1), "largest": f("x_max_hold", 1),
@@ -2131,7 +2146,7 @@ def extra_item(r) -> dict:
 
 
 EXTRA_COLS = ("x_age, x_launch, x_ckey, x_tags, x_is_etf, x_ex1y, x_ex3y, x_ex5y, x_rk1, x_rn1, x_rk3, x_rn3, x_rk5, x_rn5, x_aum_rk, x_aum_rn, x_house_aum_cr, x_ter_rel, "
-              "x_ter_gap, x_fee_share, x_exit_state, x_exit_pct, x_exit_days, x_vol1, x_vol3, x_worst_loss, x_worst12_loss, x_neg_share, x_below_high, x_down_cap, x_sharpe, x_consist, x_up_month, x_down_dev, x_vol_rel, x_cy1, x_cy2, x_cy3, "
+              "x_ter_gap, x_fee_share, x_exit_state, x_exit_pct, x_exit_days, x_vol1, x_vol3, x_worst_loss, x_worst12_loss, x_neg_share, x_below_high, x_down_cap, x_sharpe, x_consist, x_up_month, x_down_dev, x_vol_rel, x_fall_rel, x_cy1, x_cy2, x_cy3, "
               "x_port_asof, x_eq_pct, x_debt_pct, x_cash_pct, x_other_pct, x_n_hold, x_top10, x_max_hold, x_top_sector, x_top_sector_pct, x_cf_month, x_cf_flow, x_cf_streak, "
               "x_cf_aum_mom, x_cf_aum_yoy, x_cf_folio_mom, x_cf_share, x_aum_share, x_na_chg")
 
@@ -2169,9 +2184,9 @@ async def cached_json(request: Request, kind: str, key: str, build, ttl: int = 9
 
 
 async def _facts(conn) -> dict:
-    """The data date and last-updated time every page shows."""
+    """The data date and last-updated time every page shows. The data date is the date of the NAV in use (task #542, M62: see screen_spec.NAV_IN_USE)."""
     ref = await _meta(conn, "refresh") or {}
-    newest = await conn.fetchval("SELECT max(nav_date) FROM mf_schemes WHERE active")
+    newest = await conn.fetchval(f"SELECT {screen_spec.NAV_IN_USE}")  # nosec B608 - a fixed SQL constant, no input
     return {"dataDate": iso(newest) or ref.get("navDate"), "updatedAt": ref.get("at"), "source": SOURCE, "disclaimer": DISCLAIMER, "excludedAmcs": list(MF_EXCLUDED_AMCS)}
 
 
@@ -2270,6 +2285,7 @@ async def list_funds(request: Request, q: str = Query("", max_length=80), catego
             dash = await _meta(conn, "dashboard") or {}
             items = [{**list_item(r), **({"x": extra_item(r)} if extra else {})} for r in rows]
             await attach_growth_returns(conn, items)   # task #281: IDCW rows show their Growth option's returns, labelled as such
+            await attach_aum_watch(conn, items)        # task #497: the red dot of the AUM watch
         want = {i["checklist"]["peer"] for i in items if i["checklist"]}
         peers = {k: v for k, v in (dash.get("peers") or {}).items() if k in want}
         return {"total": total, "page": page, "size": size, "pages": max(1, math.ceil(total / size)), "items": items, "peers": peers,
@@ -2441,6 +2457,7 @@ async def detail_payload(app, row) -> dict:
         from .mf_lineage import notes as lineage_notes
         earlier = await lineage_notes(conn, row["code"])   # task #281: the history includes an earlier code's NAVs (a takeover gave the scheme a new code)
         gsib = (await growth_siblings(conn, [row["code"]])).get(row["code"]) if row["option_class"] != "Growth" else None
+        etf = await conn.fetchval(f"SELECT ({ETF_OF_SCHEME}) FROM mf_schemes s WHERE s.code = $1", row["code"])  # nosec B608 - a fixed sub-query; the code is bound
     empty = {"value": None, "kind": "absolute", "from": None, "why": returns_note(row, source, bool(days))}
     ret = returns_json(m) if m else {k: {**empty, "kind": "cagr" if mo > 12 else "absolute"} for k, mo, _ in HORIZONS}
     if not m:
@@ -2461,7 +2478,34 @@ async def detail_payload(app, row) -> dict:
             "family": [{"code": k["code"], "name": k["name"], "plan": k["plan"], "optionClass": k["option_class"], "option": k["option_label"], "nav": k["nav"],
                         "navDate": iso(k["nav_date"]), "active": k["active"], "isin": k["isin"] or None} for k in kin],   # task #183: each option by its ISIN
             "growthReturns": gsib, "growthReturnsWhy": NO_GROWTH_SIBLING if row["option_class"] != "Growth" and gsib is None else None,   # task #281
-            "notAvailable": await scheme_not_available(app, row), **facts}
+            "sip": sip_block(row),   # task #484: the SIP return (XIRR) on the fund's own page, the same figures as the list and the screener
+            "notAvailable": await scheme_not_available(app, row),
+            "etfSymbol": etf,   # task #542 (item 14): set for an ETF; the app opens /etfs/<symbol>, its one page
+            **facts,
+            "dataDate": iso(row["nav_date"]) or facts["dataDate"]}   # task #542 (M62): a fund's page is dated by the NAV it shows
+
+
+# Task #542 (item 14): an ETF has one page, /etfs/<symbol>. AMFI files every ETF as a scheme too (NIFTYBEES is scheme 140084), so its scheme code is
+# matched to its exchange symbol by ISIN (etf_funds holds the ETFs listed on NSE, by ISIN). Used as a sub-query on mf_schemes aliased `s`.
+ETF_OF_SCHEME = "SELECT e.symbol FROM etf_funds e WHERE e.isin IN (s.isin, s.isin_reinvest) ORDER BY e.active DESC, e.symbol LIMIT 1"
+
+
+SIP_WHY_IDCW = "Not worked out for an IDCW (payout) option: each payout lowers the NAV. See the Growth option of the same fund."
+
+
+def sip_block(row) -> dict:
+    """Task #484: a monthly SIP's yearly rate (XIRR) over 3 and 5 years, as stored by the nightly SIP job (mf_schemes.sip3y / sip5y, see the rules above
+    under "SIP returns"), valued at the scheme's latest NAV. Each blank carries its reason."""
+    def one(key: str, months: int) -> dict:
+        v = row[key]
+        if v is not None:
+            return {"value": rnd(v), "why": None}
+        if row["option_class"] != "Growth":
+            return {"value": None, "why": SIP_WHY_IDCW}
+        if not row["active"]:
+            return {"value": None, "why": "This scheme no longer publishes a NAV."}
+        return {"value": None, "why": f"Needs a month-end NAV for each of the last {months} months; younger schemes, and month-ends not loaded yet, have none."}
+    return {"3y": one("sip3y", 36), "5y": one("sip5y", 60), "asOf": iso(row["nav_date"])}
 
 
 async def _scheme(request: Request, code: int):
@@ -2617,6 +2661,7 @@ async def rows_by_code(request: Request, codes: str = Query("", max_length=900))
         by = {r["code"]: list_item(r) for r in rows}
         items = [by[c] for c in want if c in by]
         await attach_growth_returns(conn, items)
+        await attach_aum_watch(conn, items)
     peers = {k: v for k, v in (dash.get("peers") or {}).items() if k in {i["checklist"]["peer"] for i in items if i["checklist"]}}
     return Response(content=dumps({"items": items, "peers": peers, **facts}), media_type="application/json", headers={"Cache-Control": CACHE_HEADER})
 
@@ -2656,6 +2701,25 @@ async def _by_isin(request: Request, code: str, suffix: str = "") -> Optional[Re
     if hit is None:
         raise fail(404, "not_found", "No mutual fund scheme has this ISIN.")
     return RedirectResponse(f"/api/mf/{hit}{suffix}", status_code=307, headers={"Cache-Control": CACHE_HEADER})
+
+
+@router.get("/{code}/aum-watch")
+async def aum_watch_route(request: Request, code: str) -> Response:
+    """Task #497: the fund report's AUM watch: the alert (or why there is none), month-end AUM and the similar funds' median, indexed, with source and date."""
+    moved = await _by_isin(request, code, "/aum-watch")
+    if moved is not None:
+        return moved
+    try:
+        c = int(code)
+    except ValueError:
+        raise fail(404, "not_found", "No mutual fund scheme has this code.")
+    if not 0 < c < 10**7:
+        raise fail(404, "not_found", "No mutual fund scheme has this code.")
+
+    async def build():
+        async with request.app.state.store.pool.acquire() as conn:
+            return await mfaum.watch_for_code(conn, c)
+    return await cached_json(request, "aumwatch", str(c), build)
 
 
 @router.get("/{code}/facts")
@@ -2717,6 +2781,8 @@ async def detail(request: Request, code: str) -> Response:
         hot = await store.redis.get(f"mf:hot:d:{code}")   # a hot scheme: finished page, no database work
     except Exception:
         hot = None
+    if hot is not None and b'"etfSymbol"' not in (hot if isinstance(hot, bytes) else str(hot).encode()):
+        hot = None   # task #542 (item 14): a page built before the ETF link was added is rebuilt below (the nightly hot set catches up)
     if hot is not None:
         return Response(content=hot, media_type="application/json", headers={"Cache-Control": CACHE_HEADER, "ETag": etag_for(hot), "X-MF-Path": "hot"})
 

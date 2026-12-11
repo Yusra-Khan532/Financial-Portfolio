@@ -12,7 +12,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/markets", label: "Today" },
     { to: "/sectors", label: "Sectors", also: ["/learn/sector-signals"] },
     { to: "/sectors/rotation", label: "Rotation", also: ["/learn/sector-rotation"] },
-    { to: "/ipo", label: "IPOs" },
+    { to: "/ipo", label: "IPO" },
     { to: "/results", label: "Results" },
     { to: "/fii-dii", label: "FII & DII" },
     { to: "/news", label: "News", also: ["/documents"] },
@@ -25,13 +25,13 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/discover", label: "Themes" },
     { to: "/funds", label: "Mutual funds", also: ["/fund-score-screener", "/methodology/mf-score"] },
     { to: "/etfs", label: "ETFs" },
-    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/premium/report", "/premium"] },
+    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/timeline", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/premium/report", "/premium"] },
   ],
   folio: [
     { to: "/watchlist", label: "Watchlist" },
     { to: "/my-investments", label: "All" },
     { to: "/holdings", label: "Shares" },
-    { to: "/mf-portfolio", label: "Funds" },
+    { to: "/mf-portfolio", label: "Mutual funds" },
     { to: "/etf-portfolio", label: "ETFs" },
     { to: "/alerts", label: "Alerts" },
   ],
@@ -67,7 +67,7 @@ export const MOST_USED: { to: string; label: string; icon: string }[] = [
   { to: "/watchlist", label: "Watchlist", icon: "star" },
   { to: "/research", label: "Company report", icon: "search" },
   { to: "/screener", label: "Screener", icon: "table" },
-  { to: "/ipo", label: "IPOs", icon: "calendar" },
+  { to: "/ipo", label: "IPO", icon: "calendar" },
   { to: "/results", label: "Results", icon: "bars" },
   { to: "/sectors", label: "Sector Pulse", icon: "activity" },
   { to: "/funds", label: "Mutual funds", icon: "pie" },
@@ -80,7 +80,7 @@ export const TOOLS: { to: string; label: string; icon: string }[] = [
   { to: "/compare", label: "Compare companies", icon: "compare" },
   { to: "/prism", label: "FinLit Prism", icon: "prism" },
   { to: "/sectors", label: "Sector Pulse", icon: "activity" },
-  { to: "/ipo", label: "IPOs", icon: "calendar" },
+  { to: "/ipo", label: "IPO", icon: "calendar" },
   { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
   { to: "/alerts", label: "Alerts", icon: "bell" },
 ];
@@ -100,13 +100,26 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
   }
   if (/^\/funds\/[^/]+$/.test(path) && !/^\/funds\/(screener|compare|insights)$/.test(path)) return [
     { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
-    { to: "/funds/compare", label: "Compare funds", icon: "compare" },
+    { to: "/funds/compare", label: "Compare mutual funds", icon: "compare" },
     { to: "/funds/screener", label: "Mutual fund screener", icon: "layers" },
   ];
   if (/^\/etfs\/[^/]+$/.test(path) && !/^\/etfs\/compare/.test(path)) return [
     { to: "/etfs/compare", label: "Compare ETFs", icon: "compare" },
     { to: "/etfs/compare-index-funds", label: "ETF against an index fund", icon: "layers" },
   ];
+  // task #439: the mutual fund calculators, then the funds; task #484: the XIRR calculator is offered on no page (off the menus; SIP XIRR is a column)
+  if (under(path, "/sip-calculator") || under(path, "/xirr-calculator")) return [
+    { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
+    { to: "/funds", label: "Mutual funds", icon: "pie" },
+    { to: "/mf-portfolio", label: "MF portfolio", icon: "pie" },
+  ].filter((t) => t.to !== path.split(/[?#]/)[0].replace(/\/+$/, ""));
+  // task #474: the two ratio calculators point at each other, then where funds' own ratios are
+  if (under(path, "/sharpe-ratio-calculator") || under(path, "/sortino-ratio-calculator")) return [
+    { to: "/sharpe-ratio-calculator", label: "Sharpe ratio calculator", icon: "balance" },
+    { to: "/sortino-ratio-calculator", label: "Sortino ratio calculator", icon: "shield" },
+    { to: "/funds/compare", label: "Compare mutual funds", icon: "compare" },
+    { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
+  ].filter((t) => t.to !== path.split(/[?#]/)[0].replace(/\/+$/, ""));
   if (under(path, "/sectors")) return [
     { to: "/learn/sector-signals", label: "How to read Sector Pulse", icon: "book" },
     { to: "/learn/sector-rotation", label: "How to read Sector Rotation", icon: "book" },

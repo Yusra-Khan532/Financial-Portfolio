@@ -33,8 +33,7 @@ button.dsc-chip { cursor: pointer; }
 
 /* i buttons */
 .dsc-iw { position: relative; display: inline-flex; vertical-align: 1px; }
-.dsc-ib { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border); background: var(--s2); color: var(--muted);
-  font: italic 600 var(--fs-12)/1 var(--serif); cursor: pointer; margin-left: 5px; text-transform: none; letter-spacing: 0; flex: none; position: relative; }
+.dsc-ib { border: 1px solid var(--ui-info-ring); background: var(--s2); color: var(--ui-info-ink); cursor: pointer; position: relative; }
 .dsc-ib::after { content: ""; position: absolute; inset: -7px; }
 .dsc-ib:hover, .dsc-ib[aria-expanded="true"] { border-color: var(--dsc-teal, #0e6471); color: var(--dsc-teal, #0e6471); }
 .dsc-ib:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -63,7 +62,6 @@ button.dsc-chip { cursor: pointer; }
 .dsc-phone { display: none; margin-top: 8px; }
 .dsc-np { margin-top: 10px; }
 .dsc-np summary { cursor: pointer; font-weight: 600; font-size: var(--fs-14); color: var(--muted); }
-.dsc-npn { font-weight: 400; color: var(--faint); margin-left: 4px; }
 .dsc-np ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 .dsc-np li { border: 1px dashed var(--border); border-radius: var(--r-ctl); padding: 8px 10px; font-size: var(--fs-13); color: var(--text); }
 .dsc-np li small { display: block; color: var(--faint); font-size: var(--fs-12); }
@@ -79,7 +77,9 @@ button.dsc-chip { cursor: pointer; }
 .dsc-seg { display: inline-flex; gap: 4px; background: var(--s3); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 4px; flex-wrap: wrap; }
 .dsc-seg button { border: 0; background: transparent; border-radius: var(--r-ctl); padding: 6px 12px; cursor: pointer; font: 500 var(--fs-14) var(--sans); color: var(--muted); }
 .dsc-seg button[aria-pressed="true"], .dsc-seg button[aria-selected="true"] { background: var(--text); color: var(--s1); }
-.dsc-seg .n { font-size: var(--fs-12); opacity: .75; margin-left: 4px; }
+/* task #542 item 31: the count is a pill after a space ("Portfolio 114"), as the view tabs (.dw-tab span) show theirs */
+.dsc-seg .n { display: inline-block; min-width: 20px; margin-left: 2px; padding: 2px 6px; border-radius: var(--ui-r-pill); background: var(--s2); border: 1px solid var(--border); font: 700 var(--fs-12)/1 var(--sans); color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.dsc-seg button[aria-selected="true"] .n { background: var(--s1); color: var(--text); border-color: transparent; }
 
 /* cards */
 .dsc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
@@ -155,7 +155,7 @@ button.dsc-chip { cursor: pointer; }
 .dsc-tw table { border-collapse: separate; border-spacing: 0; width: 100%; }
 .dsc-tw th, .dsc-tw td { padding: 9px 8px; border-bottom: 1px solid var(--dsc-line2); vertical-align: middle; text-align: left; }
 .dsc-tw tbody tr:last-child > td, .dsc-tw tbody tr:last-child > th { border-bottom: 0; }
-.dsc-tw thead th { background: var(--s1); font: 700 var(--fs-12)/1.25 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: normal; vertical-align: bottom; }
+.dsc-tw thead th { background: var(--s1); font: 600 var(--fs-12)/1.25 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: normal; vertical-align: bottom; }   /* task #542 (R1): headers 12 px semibold */
 .dsc-tw td.r, .dsc-tw th.r { text-align: right; }
 .dsc-tb td { font-size: var(--fs-13); }
 .dsc-tb th.w-th { min-width: 100px; } .dsc-tb th.w-ev { min-width: 104px; } .dsc-tb th.w-lt { min-width: 80px; } .dsc-tb th.w-cn { min-width: 88px; }
@@ -172,7 +172,7 @@ button.dsc-chip { cursor: pointer; }
 .dsc-cow { display: flex; gap: 8px; align-items: flex-start; }
 .dsc-cv { all: unset; box-sizing: border-box; flex: none; width: 24px; height: 24px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s2); display: grid; place-items: center; cursor: pointer; color: var(--muted); margin-top: 1px; position: relative; }
 .dsc-cv::after { content: ""; position: absolute; inset: -6px; }
-.dsc-cv svg { width: 12px; height: 12px; transition: transform .15s; }
+.dsc-cv svg { width: 16px; height: 16px; --flic-w: 1.5px; transition: transform .15s; }
 .dsc-cv[aria-expanded="true"] { background: var(--text); color: var(--s1); border-color: var(--text); }
 .dsc-cv[aria-expanded="true"] svg { transform: rotate(90deg); }
 .dsc-cv:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -223,7 +223,7 @@ tr.dsc-det > td { background: var(--s3); padding: 14px 16px; white-space: normal
 .dsc-ind td, .dsc-rec td { font-size: var(--fs-13); }
 
 .dsc-caution { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-13); color: var(--faint); margin: 28px 0 0; max-width: 90ch; }
-.dsc-caution svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.dsc-caution svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; margin-top: 2px; }
 .dsc-how { margin-top: 12px; scroll-margin-top: 80px; }
 .dsc-how summary { cursor: pointer; font-weight: 600; }
 .dsc-how p { color: var(--muted); font-size: var(--fs-14); max-width: 90ch; }
@@ -389,7 +389,7 @@ tr.dsc-det > td { padding: 14px 16px; background: var(--s3); }
 .dsc-dt > b.nr { color: var(--faint); font-weight: 500; }
 .dsc-dt.dsc-lk { background: repeating-linear-gradient(135deg, var(--dsc-amber-b) 0 8px, color-mix(in srgb, var(--dsc-amber-b) 70%, var(--s1)) 8px 16px); border-style: dashed; border-color: var(--dsc-amber-e); }
 .dsc-dt.dsc-lk > b { display: flex; align-items: center; gap: 6px; font-size: var(--fs-14); color: var(--dsc-amber); }
-.dsc-dt.dsc-lk > b svg { width: 15px; height: 15px; flex: none; }
+.dsc-dt.dsc-lk > b svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .dsc-dt.dsc-lk > small a { color: var(--dsc-amber); font-weight: 600; text-decoration: none; }
 .dsc-dt.dsc-lk > small a:hover { text-decoration: underline; }
 .dsc-dl { display: grid; grid-template-columns: minmax(110px, auto) 1fr; gap: 10px 12px; margin: 0; font-size: var(--fs-14); align-items: start; }
@@ -488,7 +488,7 @@ tr.dsc-det > td { padding: 14px 16px; background: var(--s3); }
 .dw-ft b { margin-right: 6px; color: var(--text); font-weight: 600; }
 .dw-fl a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctl); color: var(--muted); }
 .dw-fl a:hover { background: var(--s2); color: var(--text); }
-.dw-fl a svg { width: 15px; height: 15px; }
+.dw-fl a svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .dw-fmore > summary { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 5px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); cursor: pointer; list-style: none; color: var(--dsc-teal); font: 600 var(--fs-13) var(--sans); }
 .dw-fmore > summary::-webkit-details-marker { display: none; }
 .dw-fmore > summary i { font-style: normal; transition: transform .15s; }
@@ -560,19 +560,19 @@ tr.dsc-det > td { padding: 14px 16px; background: var(--s3); }
 .dbx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); }
 .dbx-q { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--bg); color: var(--faint); }
 .dbx-q:focus-within { border-color: var(--dsc-teal); box-shadow: 0 0 0 3px var(--dsc-teal-b); }
-.dbx-q svg { width: 16px; height: 16px; flex: none; }
+.dbx-q svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .dbx-q input { flex: 1; min-width: 0; height: 38px; min-height: 0; margin: 0; border: 0; outline: 0; box-shadow: none; background: none; color: var(--text); font: var(--fs-16) var(--sans); padding: 0; }
 .dbx-dds { display: flex; flex-wrap: wrap; gap: 8px; }
 .dbx-dd { position: relative; }
 .dbx-ddb { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; max-width: 280px; padding: 0 11px 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-14)/1 var(--sans); white-space: nowrap; cursor: pointer; }
 .dbx-ddb:hover { border-color: var(--border-strong); }
 .dbx-ddb:focus-visible { outline: 2px solid var(--dsc-teal); outline-offset: 2px; }
-.dbx-ddb > svg:not(.dbx-chev) { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.dbx-ddb > svg:not(.dbx-chev) { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; color: var(--muted); }
 .dbx-ddv { color: var(--dsc-teal); overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
 .dbx-ddv::before { content: "·"; color: var(--faint); margin-right: 7px; }
 .dbx-ddb.on { border-color: var(--dsc-teal); background: var(--dsc-teal-b); }
 .dbx-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--s2); border: 1px solid var(--border); display: inline-grid; place-items: center; font: 700 var(--fs-12)/1 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
-.dbx-chev { width: 14px; height: 14px; flex: none; color: var(--faint); transition: transform .15s; }
+.dbx-chev { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; color: var(--faint); transition: transform .15s; }
 [aria-expanded="true"] > .dbx-chev { transform: rotate(180deg); }
 
 /* the dropdown panel */
@@ -583,9 +583,9 @@ tr.dsc-det > td { padding: 14px 16px; background: var(--s3); }
 .dbx-ph { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 8px 6px; font: 700 var(--fs-12)/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
 .dbx-x { appearance: none; border: 0; background: none; cursor: pointer; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-ctl); color: var(--muted); }
 .dbx-x:hover { background: var(--s2); }
-.dbx-x svg { width: 14px; height: 14px; }
+.dbx-x svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .dbx-ps { display: flex; align-items: center; gap: 8px; height: 36px; margin: 0 2px 6px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--bg); color: var(--faint); }
-.dbx-ps svg { width: 15px; height: 15px; flex: none; }
+.dbx-ps svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .dbx-ps input, .dbx-q input { border: 0 !important; outline: 0; box-shadow: none !important; background: none !important; border-radius: 0; }
 .dbx-ps input { flex: 1; min-width: 0; height: 34px; min-height: 0; margin: 0; padding: 0; color: var(--text); font: var(--fs-14) var(--sans); }
 .dbx-ol { max-height: 330px; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 1px; }
@@ -600,7 +600,7 @@ tr.dsc-det > td { padding: 14px 16px; background: var(--s3); }
 .dbx-ot { flex: 1; min-width: 0; }
 .dbx-oc { font: var(--fs-13) var(--sans); color: var(--faint); font-variant-numeric: tabular-nums; }
 .dbx-ok { display: flex; color: var(--dsc-teal); }
-.dbx-ok svg { width: 14px; height: 14px; }
+.dbx-ok svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .dbx-none, .dbx-pn { margin: 8px 6px 4px; font: var(--fs-13)/1.45 var(--sans); color: var(--faint); }
 
 /* More filters panel */
@@ -631,7 +631,7 @@ tr.dsc-det > td { padding: 14px 16px; background: var(--s3); }
 /* filters that are on */
 .dbx-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .dbx-chip { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 10px; border-radius: var(--ui-r-pill); border: 1px solid var(--dsc-teal); background: var(--dsc-teal-b); color: var(--text); font: 600 var(--fs-13)/1.3 var(--sans); }
-.dbx-chip svg { width: 12px; height: 12px; color: var(--muted); }
+.dbx-chip svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--muted); }
 
 /* count and sort */
 .dbx-rbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 10px; }
@@ -673,7 +673,7 @@ tr.dbx-r.open > td { background: var(--dsc-teal-b); border-bottom-color: transpa
 .dbx-exp { appearance: none; border: 0; background: none; cursor: pointer; width: 32px; height: 32px; margin: -5px -4px 0 0; display: inline-grid; place-items: center; border-radius: var(--r-ctl); color: var(--muted); }
 .dbx-exp:hover { background: var(--s2); }
 .dbx-exp:focus-visible { outline: 2px solid var(--dsc-teal); }
-.dbx-exp svg { width: 16px; height: 16px; transition: transform .15s; }
+.dbx-exp svg { width: 16px; height: 16px; --flic-w: 1.5px; transition: transform .15s; }
 .dbx-exp[aria-expanded="true"] svg { transform: rotate(180deg); }
 tr.dbx-d > td { padding: 2px 16px 20px; background: var(--dsc-teal-b); }
 .dbx-dg { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 28px; padding: 14px 16px; border-radius: var(--r-ctl); background: var(--s1); border: 1px solid var(--border); }
@@ -753,7 +753,7 @@ tr.dbx-d > td { padding: 2px 16px 20px; background: var(--dsc-teal-b); }
    makes sense"). The company table (All companies and every theme, event, sector and industry list) and the Sectors grid had one header row and no column
    dividers, so twelve columns ran together; the rows' lines were at 55% strength. ---- */
 /* the group row: a small gold label over its columns, underlined across them; the column names stay pinned under it at its measured height (--hr1) */
-.dsc-tw thead tr.dsc-grp th { padding: 7px 8px 3px; border-bottom: 0; font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); white-space: nowrap; vertical-align: bottom; }
+.dsc-tw thead tr.dsc-grp th { padding: 7px 8px 3px; border-bottom: 0; font-size: var(--fs-12); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); white-space: nowrap; vertical-align: bottom; }   /* task #542 (R1): headers 12 px semibold */
 .dsc-tw thead tr.dsc-grp th:not(:empty):not(.co):not(.rowh) { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--gold) 45%, transparent); }
 .dsc-stick thead tr.dsc-cols th { top: var(--hr1, 26px); }
 /* a group's name starts at its first column and stays in view beside the pinned first column while the table scrolls sideways (on a phone the Sectors
@@ -794,10 +794,162 @@ tr.dbx-d > td { padding: 2px 16px 20px; background: var(--dsc-teal-b); }
 .dsc-howto-chev { width: 7px; height: 7px; margin: 0 2px 3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s ease; }
 .dsc-howto[open] .dsc-howto-chev { margin-bottom: -3px; transform: rotate(-135deg); }
 .dsc-howto[open] > summary { border-bottom: 1px solid var(--border); }
-.dsc-howto-b { display: grid; gap: 8px; padding: 14px 16px 16px; max-width: 920px; color: var(--text); font-size: var(--fs-14); line-height: 1.55; }
+/* task #431 rework: the full width in two columns (what's inside | each card and how to use it), one column below 900 px */
+.dsc-howto-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 40px; padding: 14px 16px 16px; color: var(--text); font-size: var(--fs-14); line-height: 1.55; }
+.dsc-howto-lead { grid-column: 1 / -1; }
+.dsc-howto-col { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .dsc-howto-b p { margin: 0; }
-.dsc-howto-b h3 { margin: 6px 0 0; font: 700 var(--fs-label)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dsc-howto-b h3 { margin: 6px 0 0; font: 700 var(--fs-label)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }   /* task #431 rework: darker headings, in the text colour */
 .dsc-howto-ways { display: grid; gap: 6px; margin: 0; padding-left: 18px; }
 .dsc-howto-ways b { font-weight: 700; }
+@media (max-width: 900px) { .dsc-howto-b { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .dsc-howto > summary { padding: 10px 14px; } .dsc-howto-b { padding: 12px 14px 14px; } }
 @media (prefers-reduced-motion: reduce) { .dsc-howto-chev { transition: none; } }
+
+/* ================================================================================================ task #505: the team's pack of 3 Dec 2026 (dev-46)
+   Every rule is under .dsc-page, so no other page changes. Numbered as in the pack (D1 to D12). Sizes on the site's scale with this page's 12 px floor
+   (the pack's 10.5 and 11 px read 12 px, 15 px reads 16). Shadows are page tokens with a dark pair; everything else is a site token. */
+.dsc-page {
+  --dsc-edge: rgba(0, 0, 0, .28);
+  --dsc-th-bg: var(--s1);
+}
+:root[data-theme="dark"] .dsc-page {
+  --dsc-edge: rgba(0, 0, 0, .65);
+  --dsc-th-bg: color-mix(in srgb, var(--s2) 70%, var(--s1));
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dsc-page {
+  --dsc-edge: rgba(0, 0, 0, .65);
+  --dsc-th-bg: color-mix(in srgb, var(--s2) 70%, var(--s1)); } }
+
+/* D1. "Your names in Discover": one row of cards, as many as fit (3 at 1440, 2 at 1024, 4 where the grid has four columns; 3 on a phone's one column),
+   then "Show all N" / "Show fewer" at every width. The grid's own width decides it (container query on its box). */
+.dsc-page .dsc-minebody { container-type: inline-size; }
+.dsc-page .dsc-mg.clip > .dsc-mc:nth-child(n+4) { display: none; }
+@container (min-width: 610px) { .dsc-page .dsc-mg.clip > .dsc-mc:nth-child(n+3) { display: none; } }
+@container (min-width: 920px) {
+  .dsc-page .dsc-mg.clip > .dsc-mc:nth-child(3) { display: flex; }
+  .dsc-page .dsc-mg.clip > .dsc-mc:nth-child(n+4) { display: none; }
+}
+@container (min-width: 1230px) { .dsc-page .dsc-mg.clip > .dsc-mc:nth-child(4) { display: flex; } }
+.dsc-page .dsc-minebody > .dsc-phone { display: inline-flex; margin-top: 10px; }
+/* the cards of a row end level: the filings line at the bottom of each card */
+.dsc-page .dsc-mc .t4 { margin-top: auto; }
+/* "Not placed yet (n)": its count and the page's chevron; the names show when it is opened */
+.dsc-page .dsc-np > summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; font-size: var(--fs-13); }
+.dsc-page .dsc-np > summary::-webkit-details-marker { display: none; }
+.dsc-page .dsc-np > summary::after, .dsc-page .dsc-how > summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.dsc-page .dsc-np[open] > summary::after, .dsc-page .dsc-how[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+/* phones: Portfolio / Watchlist at the left of their row, Hide at its right end */
+@media (max-width: 560px) { .dsc-page .dsc-mineh .right { width: 100%; justify-content: space-between; } }
+
+/* D3. The company tables scroll with the page (CompanyTable.tsx StickyTable): the box only scrolls sideways, the real header comes down under the
+   stuck view tabs (lib/pinnedHead.ts moves it and raises it over the rows), Company stays frozen. */
+.dsc-page .dsc-tw.dsc-pg-scroll { max-height: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.dsc-page .dsc-pg-scroll .dsc-tb > thead { position: relative; z-index: 8; }
+/* the frozen edge casts a shadow once something is under it */
+.dsc-page .dsc-tw.is-x .dsc-tb :is(td, th).co { box-shadow: inset -1px 0 0 var(--dsc-line2), 10px 0 14px -10px var(--dsc-edge); }
+.dsc-page .dsc-tw.is-x .dsc-tb thead tr.dsc-cols th.co { box-shadow: inset -1px 0 0 var(--dsc-line2), 10px 0 14px -10px var(--dsc-edge), 0 -3px 0 0 var(--dsc-th-bg); }
+/* a group whose visible part is narrower than its name: the name fades instead of showing cut letters beside the frozen column */
+.dsc-page .dsc-tb thead tr.dsc-grp th > span { transition: opacity .12s; }
+.dsc-page .dsc-tb thead tr.dsc-grp th > span.is-cut { opacity: 0; }
+/* more columns to the right: the last 36 px of the rows fade a little */
+.dsc-page .dsc-tw.dsc-stick.is-more-r { -webkit-mask-image: linear-gradient(to left, color-mix(in srgb, var(--text) 35%, transparent), var(--text) 36px);
+  mask-image: linear-gradient(to left, color-mix(in srgb, var(--text) 35%, transparent), var(--text) 36px); }
+/* the sideways bar at the bottom of the window while the table's own bar is below it (above the phone's bottom bar) */
+.dsc-page .dsc-hbar { position: sticky; bottom: 0; z-index: 15; height: 14px; margin: -14px 1px 0; overflow-x: auto; overflow-y: hidden; opacity: 0; pointer-events: none;
+  transition: opacity .15s; background: color-mix(in srgb, var(--s1) 88%, transparent); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent; }
+.dsc-page .dsc-hbar.is-on { opacity: 1; pointer-events: auto; }
+.dsc-page .dsc-hbar > div { height: 1px; }
+.dsc-page .dsc-hbar::-webkit-scrollbar { height: 10px; }
+.dsc-page .dsc-hbar::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 30%, transparent); border-radius: var(--ui-r-pill); border: 2px solid transparent; background-clip: padding-box; }
+@media (max-width: 860px) { .dsc-page .dsc-hbar { bottom: calc(var(--ui-bar-h) + env(safe-area-inset-bottom, 0px)); } }
+/* the other tables that scroll in a box of their own (Sectors map, Industries) fit the window under the top bar and the tabs */
+.dsc-page .dsc-stick:not(.dsc-pg-scroll) { max-height: calc(100dvh - var(--dw-top, 64px) - var(--dsc-tabs-h, 87px) - 12px); overscroll-behavior-x: contain; }
+/* no slit between the two header rows: the second row paints 3 px of its own background upward, under the first row (raised above it) */
+.dsc-page .dsc-stick thead tr.dsc-grp th { z-index: 5; }
+.dsc-page .dsc-stick thead tr.dsc-grp th.co, .dsc-page .dsc-stick thead tr.dsc-grp th:first-child { z-index: 7; }
+.dsc-page .dsc-stick thead tr.dsc-cols th { box-shadow: inset 0 -1px 0 var(--border), 0 -3px 0 0 var(--dsc-th-bg); }
+.dsc-page .dsc-stick thead tr.dsc-cols th.co { box-shadow: inset -1px 0 0 var(--dsc-line2), 0 -3px 0 0 var(--dsc-th-bg); }
+/* rows: the Portfolio / Watchlist tag on the ticker's line; filings two tags side by side; the company column 236 px from 1100 px, 190 px below, 160 px on phones */
+.dsc-page .dsc-tb td.co .dsc-tkl { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.dsc-page .dsc-tb td.co .dsc-tkl small { flex: 0 1 auto; min-width: 0; }   /* a long ticker beside a tag in a narrow column shortens (its title holds it) */
+.dsc-page .dsc-tb td.co .dsc-tag { flex: none; margin: 0; font-size: var(--fs-12); line-height: 16px; padding: 0 6px; letter-spacing: 0; white-space: nowrap; }
+.dsc-page .dsc-tb td.co { min-width: 190px; }
+@media (min-width: 1100px) { .dsc-page .dsc-tb td.co { min-width: 236px; } }
+@media (max-width: 560px) { .dsc-page .dsc-tb td.co { min-width: 160px; } }
+.dsc-page .dsc-tb th.w-ev { min-width: 196px; }
+.dsc-page .dsc-tb td .dsc-evs { max-width: 200px; }
+/* a theme page's Stage column */
+.dsc-page .dsc-tb td.dsc-stc { white-space: nowrap; }
+
+/* D4. "What's inside & how to use", closed: the title and its line side by side on one slim line; phones keep the title only. Open, as before. */
+.dsc-page .dsc-howto:not([open]) > summary { min-height: 0; padding: 9px 16px; }
+.dsc-page .dsc-howto:not([open]) .dsc-howto-tx { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+@media (max-width: 760px) { .dsc-page .dsc-howto:not([open]) .dsc-howto-tx small { display: none; } }
+
+/* D5. Cards: each row of cards lines up (subgrid: title, count, bar, figures and last line on the same lines across a row); browsers without subgrid
+   keep the cards as before. The last line runs to two lines, then "…". */
+@supports (grid-template-rows: subgrid) {
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid { row-gap: 12px; }
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid > .dsc-cd { display: grid; grid-template-rows: subgrid; row-gap: 9px; align-content: start; }
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid:has(> .dsc-cd > :nth-child(4)) > .dsc-cd { grid-row: span 4; }
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid:has(> .dsc-cd > :nth-child(5)) > .dsc-cd { grid-row: span 5; }
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid:has(> .dsc-cd > :nth-child(6)) > .dsc-cd { grid-row: span 6; }
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid:has(> .dsc-cd > :nth-child(7)) > .dsc-cd { display: flex; grid-row: auto; }
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid > .dsc-cd > * { align-self: start; }
+  .dsc-page :is(.dsc-view, section.dsc-grp) > .dsc-grid > .dsc-cd > .dsc-ex { align-self: end; }
+}
+.dsc-page .dsc-view .dsc-cd .dsc-ex:not(.dsc-wrap) { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.45; }
+/* the count and its words never leave one word on a line of its own; on Sectors the words always take the line under the count */
+.dsc-page .dsc-cd .n { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 4px; }
+.dsc-page .dsc-cd .n small { margin: 0; }
+.dsc-page .dsc-cd:has(> .dsc-rot) .n small { flex-basis: 100%; }
+.dsc-page .dsc-cd .dsc-rot { align-content: flex-start; row-gap: 4px; }
+
+/* D6. The line above the cards: one sentence across the width; the "i" buttons on the key line under it, each with its name. The Sort select in 14 px. */
+.dsc-page .dsc-toolbar p { max-width: none; flex: 1 1 520px; }
+.dsc-page .dsc-leg { align-items: center; row-gap: 6px; }
+.dsc-page .dsc-leg .dsc-leg-k { font-weight: 600; color: var(--text); display: inline-flex; align-items: center; }
+.dsc-page .dsc-leg .dsc-leg-k .dsc-iw { margin-left: 2px; }
+.dsc-page .dsc-leg .dsc-leg-sep { width: 1px; height: 14px; background: var(--border-strong); }
+/* The Sort select takes the page's 14 px. typescale.css sets every form field to 16 px with !important so that phones do not zoom in on
+   focus; computers have no such zoom, so the 14 px applies from 761 px and a phone keeps 16 px. */
+@media (min-width: 761px) { .dsc-page .dsc-toolbar select { font-size: var(--fs-14) !important; } }
+
+/* D7. The view tabs compact once they stick (Discovery.tsx sets .is-stuck and --dsc-tabs-h): the group names give way, 87 -> 55 px at 1440.
+   A phone keeps its 44 px tap targets. */
+.dsc-page .dw-tabsbox.is-stuck .dw-glab { display: none; }
+.dsc-page .dw-tabsbox.is-stuck .dw-tabs { padding: 8px 0; align-items: center; }
+@media (min-width: 761px) { .dsc-page .dw-tabsbox.is-stuck .dw-tab { min-height: 38px; } }
+@media (max-width: 760px) { .dsc-page .dw-tabsbox.is-stuck .dw-tabs { padding: 6px 0; } }   /* phones keep 44 px tabs: 57 px stuck */
+.dsc-page .dw-tabsbox.is-stuck .dw-tsep { align-self: stretch; }
+
+/* D8. Sectors: the card's key starts with "Biggest themes"; its lines 4 px apart */
+.dsc-page .dsc-cd .dsc-leg { row-gap: 4px; column-gap: 12px; line-height: 1.4; }
+.dsc-page .dsc-cd .dsc-leg .dsc-leg-k { flex: 1 1 100%; font-size: var(--fs-12); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+/* D9. What changed: the two groups that are not live yet are quiet dashed lines in the sans */
+.dsc-page .dw-acc { background: transparent; border-style: dashed; margin-top: 12px; }
+.dsc-page .dw-acc > .dw-acch { padding: 9px 14px; }
+.dsc-page .dw-acc .dw-acct { font: 600 var(--fs-14)/1.3 var(--sans); color: var(--muted); }
+.dsc-page .dw-acc .dw-accs { flex-basis: auto; order: 0; }
+.dsc-page .dw-acc .dw-accc { width: 26px; height: 26px; }
+
+/* D10. Earnings calls: eight grey cards in the view's shape while it loads (Sources.tsx) */
+.dsc-page .dsc-skel { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.dsc-page .dsc-skel > i { display: block; height: 138px; border-radius: var(--r-ctl); border: 1px solid var(--border);
+  background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)) 0 0 / 200% 100%; animation: dsc-shim 1.2s ease-in-out infinite; }
+@keyframes dsc-shim { to { background-position: -200% 0; } }
+.dsc-page .dsc-soon { font-size: var(--fs-13); }
+
+/* D11. The end of the page: "How it is built" with the page's chevron (above, with "Not placed yet") instead of the browser's triangle */
+.dsc-page .dsc-how > summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; font-size: var(--fs-14); }
+.dsc-page .dsc-how > summary::-webkit-details-marker { display: none; }
+.dsc-page .dsc-foot { margin-top: 14px; }
+.dsc-page .dsc-caution { margin-top: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dsc-page .dsc-skel > i { animation: none; }
+  .dsc-page .dsc-np > summary::after, .dsc-page .dsc-how > summary::after, .dsc-page .dsc-hbar, .dsc-page .dsc-tb thead tr.dsc-grp th > span { transition: none; }
+}

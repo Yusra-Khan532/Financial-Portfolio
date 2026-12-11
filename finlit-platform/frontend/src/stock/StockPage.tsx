@@ -18,9 +18,10 @@ import { FinancialsSection, PriceSection } from "./Sections";
 import { PeersSection, RatiosSection, SegmentsSection } from "./Sections3";
 import { QuarterSection, TrendsSection } from "./Sections4";
 import { PlFlagsLayer } from "./PlFlagsLayer";
-import { CommunitySection, CommunityStrip } from "./CommunitySection";
+import { CommunitySection } from "./CommunitySection";
 import { useStats } from "../lib/forum";
 import { MacroOutlookSection } from "./MacroOutlook";
+import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";   // task #647: Global Desk Part 18, inside section 15 (D113)
 import { BusinessSection, DividendsSection, OwnershipSection } from "./Sections2";
 import { NewsSection } from "./NewsSection";
 import { WhereStands } from "./pack/WhereStands";
@@ -31,6 +32,9 @@ import "../styles/company-report-layout.css";   // task #328 (developer file 27)
 import "../styles/report45.css";   // developer file 45: the colour roles (gold, green and red, blue and grey, one palette)
 import "../styles/report47.css";
 import "../styles/report48.css";   // developer file 48: less white space, headings that say what a section shows
+import "../styles/task502a.css";   // task #502 (dev pack 44): dark surfaces, inner tiles, box edges and contrast, under .co-report (after every sheet it adjusts)
+import "../styles/task502d.css";   // task #502, dev pack 44 Part D: one primary style, plain tabs, quiet status cards, one gold card a section, edges and corners
+import "../styles/task532a.css";   // task #532 (developer file 44c, P2, P4, P5): the top area's bottom padding, three spacings and the score history's expand button
 import { installStickyHeads } from "../lib/stickyHeads";   // developer file 47: one plain heading per section, tighter spacing
 import { MiniBar } from "./MiniBar";
 import { useEarningsFindings } from "./EarningsCash";
@@ -41,8 +45,15 @@ import { GROUP_START, NAV, navFor, sectionNo } from "../lib/sectionNav";
 import { usePlanModel } from "../lib/planScore";
 import { SectionsMenu } from "./SectionsMenu";
 import { PhoneFold, foldAnchor, revealFold } from "../components/PhoneFold";
+import { activeSection } from "../lib/scrollSpy";
+import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
 import { coTitle, shortLabel } from "../lib/companyLabel";
+import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
+
+/** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
+ *  bar marks a section once its top passes the reading line a little below it (lib/scrollSpy), never only once the top reaches the bar. */
+export const LAND = 176;
 
 
 /** The dot on the Earnings & cash tab: it needs the section's own models, so it is a small component of its own (drawn only once the report is there). */
@@ -116,11 +127,18 @@ export function StockPage() {
   const [shown, setShown] = useState(0);
   useEffect(() => {
     if (!s) return;
-    // task #216 (README 1.8): the chosen chip is the last section whose heading top is above 230 px; a target inside a hidden tab counts by its section's
-    // heading. Read on scroll in one animation frame; nothing here scrolls the page (no scrollIntoView), so the page never jumps back while the reader scrolls.
+    // task #502 R2 (developer file 44: "The highlighted tab lags as you scroll (on DuPont it shows Ratios, on Peers it shows Shareholding), and so does All
+    // sections"): the chosen chip was the last section whose heading top had passed 230 px, so a section filling the screen below that line stayed unmarked
+    // and the previous one was shown. Now it is the last section whose top has passed the reading line of lib/scrollSpy, a little below where a click
+    // lands a heading (LAND). A target inside a hidden tab counts by its section's heading. Read on scroll in one animation frame; nothing here scrolls the
+    // page (no scrollIntoView), so the page never jumps back while the reader scrolls.
     const headOf = (id: string) => { let t = document.getElementById(id); if (t?.closest(".pfold:not(.is-open)")) return foldAnchor(t);   /* a closed phone section: its row */ if (t && (t.closest("[hidden]") || !t.getClientRects().length)) { const sec = t.closest("section.block"); t = (sec?.querySelector<HTMLElement>(".sh") ?? sec as HTMLElement | null); } return t; };
     let tick = 0;
-    const upd = () => { tick = 0; let cur: string | null = null, curH: Element | null = null; for (const [id] of navItems) { const h = headOf(id); if (h && h.getBoundingClientRect().top < 230 && h !== curH) { cur = id; curH = h; } } setActive(cur ?? navItems[0]?.[0] ?? null); };
+    const upd = () => {
+      tick = 0; const tops: { id: string; top: number }[] = [], seen = new Set<Element>();
+      for (const [id] of navItems) { const h = headOf(id); if (h && !seen.has(h)) { seen.add(h); tops.push({ id, top: h.getBoundingClientRect().top }); } }   // two ids on one heading: the first keeps it
+      setActive(activeSection(tops, LAND, innerHeight) ?? navItems[0]?.[0] ?? null);
+    };
     // The bar sticks once the identity row has gone 130 px above the top (also read here: the observer below does not fire on phones), and 200 px more folds it.
     const fold = () => { const h = document.querySelector(".idr"); const bt = h ? h.getBoundingClientRect().bottom : Infinity; setFolded(bt < -70); if (bt < 130) setStuck(true); else if (bt > 200) setStuck(false); };
     const onScroll = () => { fold(); if (!tick) tick = requestAnimationFrame(upd); };
@@ -143,7 +161,15 @@ export function StockPage() {
   }, [active]);
 
   // The Prism section hides itself when there is nothing to show; its links then open the Prism page instead.
-  const jump = (id: string, tries = 0) => { const t = document.getElementById(id); if (t && tries === 0) revealFold(t);   /* a phone: open the closed section first (PhoneFold) */ if (t && t.closest("[hidden]") && tries < 4) { requestAnimationFrame(() => requestAnimationFrame(() => jump(id, tries + 1))); return; }   /* a target inside a tab group's hidden panel (17's "Announcements"): the group opens that panel on the click; scroll once it is drawn */ if (!t && id !== "prism" && !opened.current) { opened.current = true; setOpenAll(true); setTimeout(() => jump(id), 80); setTimeout(() => jump(id), 600); return; } if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 176, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); else if (id === "prism") nav(`/prism/${encodeURIComponent(symbol)}`); };
+  const jump = (id: string, tries = 0) => { const t = document.getElementById(id); if (t && tries === 0) revealFold(t);   /* a phone: open the closed section first (PhoneFold) */ if (t && t.closest("[hidden]") && tries < 4) { requestAnimationFrame(() => requestAnimationFrame(() => jump(id, tries + 1))); return; }   /* a target inside a tab group's hidden panel (17's "Announcements"): the group opens that panel on the click; scroll once it is drawn */ if (!t && id !== "prism" && !opened.current) { opened.current = true; setOpenAll(true); setTimeout(() => jump(id), 80); setTimeout(() => jump(id), 600); return; } if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - LAND, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); else if (id === "prism") nav(`/prism/${encodeURIComponent(symbol)}`); };
+  // task #621 (pack 06): a link from the glossary's "Where to find it" (/stocks/TCS#ratios-pe) opens the report on that ratio row: the sections
+  // below the top load as they come into view, so the row is found the way a section link finds it (jump opens them all, then the tab holding it)
+  useEffect(() => {
+    const h = decodeURIComponent(location.hash.slice(1)); if (!s || !/^ratios-[a-z0-9-]+$/.test(h)) return;
+    let n = 0; const t = setTimeout(() => jump(h), 300);   // opens the sections; the ratios answer can come later, so look again until the row is there (20 s at most)
+    const iv = setInterval(() => { const el = document.getElementById(h); if (el || ++n > 50) { clearInterval(iv); if (el) { jump(h); el.setAttribute("data-hit", ""); setTimeout(() => el.removeAttribute("data-hit"), 6000); } } }, 400);   // the row a link opened is marked for 6 s (:target misses a row drawn after load)
+    return () => { clearTimeout(t); clearInterval(iv); };
+  }, [!!s]);   // eslint-disable-line react-hooks/exhaustive-deps
   const q = useMemo(() => s?.quote, [s]);
 
   const err = (sum.error ?? sum.failureReason) as ApiError | null;   // while it retries, the last answer is the failure reason (it carries the progress)
@@ -170,7 +196,9 @@ export function StockPage() {
     <OpenAccess.Provider value={showcase.includes(symbol)}>
     <>
       <Hero s={s} ratios={ratios} jump={jump} />
-      <CommunityStrip symbol={symbol} name={s.profile.name} jump={jump} />
+      <SwotStrip symbol={s.meta.symbol} wrap="wrap" />
+      {/* task #532 (developer file 44c, P1 and P2): "01 At a glance" (dev-44 R1) and the Community strip under the header are removed; "17 Discussions"
+          in the section bar, with its count, still leads to the discussions */}
       <div className={"secnav" + (stuck ? " stuck" : "")} id="secnav">
         <MiniBar s={s} on={stuck && !folded} />
         <div className="wrap">
@@ -180,9 +208,9 @@ export function StockPage() {
 
           <SectionsMenu items={navItems} active={active} onPick={jump} />
           <div className={"snav" + (edge.l ? " edge-l" : "") + (edge.r ? " edge-r" : "")}>
-          {edge.l && <button type="button" className="snav-arrow" aria-label="Earlier sections" onClick={() => slide(-1)}>‹</button>}
+          {edge.l && <button type="button" className="snav-arrow" aria-label="Earlier sections" onClick={() => slide(-1)}><Icon name="chevronLeft" inline /></button>}
           <nav ref={links} aria-label="Sections"><span className="pill" ref={pill} />{navItems.map(([id, label, ic]) => <a key={id} data-s={id} href={`#${id}`} className={(active === id ? "active" : "") + (GROUP_START.has(id) ? " grp" : "")} aria-current={active === id ? "true" : undefined} onClick={(e) => { e.preventDefault(); jump(id); }}><Icon name={ic} />{sectionNo(id) ? <span className="sn-no">{sectionNo(id)}</span> : null}{label}{id === "community" && !!talk?.threads && <b className="snav-n" aria-label={`${talk.threads} discussions`}>{talk.threads}</b>}{id === "earnings" ? <EarnDot s={s} /> : dotOf(id) && <i className={"tdot " + dotOf(id)} role="img" aria-label={dotOf(id) === "f" ? "has a red flag" : "has something to watch"} />}</a>)}</nav>
-          {edge.r && <button type="button" className="snav-arrow" aria-label="More sections" onClick={() => slide(1)}>›</button>}
+          {edge.r && <button type="button" className="snav-arrow" aria-label="More sections" onClick={() => slide(1)}><Icon name="chevronRight" inline /></button>}
           </div>
         </div>
       </div>
@@ -190,7 +218,8 @@ export function StockPage() {
         <div ref={idrow} />
         {/* What the company does comes first: someone who has never heard of it starts here, then the score, then the numbers. */}
         {/* developer file 41 (founder, 25 Nov 2026): a funnel, from the company out to its industry, its sector and the economy, in the order of lib/sectionNav NAV;
-           News and filings and the Discussions stay last. Chart lab (old 08) is merged into Price, Financials and Dividends; Gold insights (old 15) is gone. */}
+           News and filings and the Discussions stay last. Chart lab (old 08) is merged into Price, Financials and Dividends; Gold insights (old 15) is gone.
+           Task #532 (developer file 44c, P3): this order again, with Company description first; dev-44's R3 order is undone. */}
         <PhoneFold page="stock" {...foldOf("business")}><ErrorBoundary section="This section"><BusinessSection s={s} /></ErrorBoundary></PhoneFold>
         {/* developer file 44 (founder, 27 Nov 2026: "remove company brief"): the Company brief section is no longer drawn here (stock/CompanyBrief.tsx, its
            server answer and its overnight writing job are unchanged; Discover's company table still shows a published brief). */}
@@ -206,11 +235,11 @@ export function StockPage() {
         {/* its industry, its sector and the economy */}
         <PhoneFold page="stock" {...foldOf("peers")}><Defer all={openAll} height={usualHeight("peers")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><PeersSection p={peers} self={symbol} s={s} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("sector")}><Defer all={openAll} height={usualHeight("sector")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Industry"><WhereStands symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>
-        <PhoneFold page="stock" {...foldOf("macro")}><Defer all={openAll} height={usualHeight("macro")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Economy and sector"><MacroOutlookSection symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("macro")}><Defer all={openAll} height={usualHeight("macro")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Economy and sector"><MacroOutlookSection symbol={symbol} /></ErrorBoundary><ErrorBoundary section="Global links"><GlobalLinksSlot kind="stock" id={symbol} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("news")}><Defer all={openAll} height={usualHeight("news")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><NewsSection e={events} name={s.profile.name} symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("community")}><Defer all={openAll} height={usualHeight("community")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><CommunitySection symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>
       </div>
-      <div className="wrap"><p className="rp-plans" id="plans">The paid plans open more of every report: the scores, the checks and the full statements. <Link to="/pricing">Compare the plans</Link></p></div>
+      <div className="wrap"><p className="rp-plans" id="plans">The paid plans open more of every report: the scores, the checks and the full statements. <Link to="/plans">Compare the plans</Link></p></div>
       {partial && <div className="prep-toast" role="status"><i aria-hidden="true" />Ownership, peers, segments and announcements are still loading. Everything above is final.</div>}
     </>
     </OpenAccess.Provider>

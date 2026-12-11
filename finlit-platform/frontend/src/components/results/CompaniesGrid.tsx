@@ -8,11 +8,12 @@ import { SortTh } from "../SortTh";
 import type { SortState } from "../../lib/tableSort";
 import { CoLogo } from "../CoLogo";
 import { Icon } from "../../lib/icons";
-import { MINUS, nf } from "../../lib/format";
+import { MINUS, nf, dateFormat } from "../../lib/format";
 import { dayLabel } from "../../lib/feed";
 import { PRICE_WORD, awaitingNote, bandOf, bandShort, gapAlertLink, priceWhy, signedPct, type PriceKey, type QRow } from "../../lib/qresults";
 import { VerdictCell } from "./pack/ResultsPack";
 import type { VRow } from "../../lib/resultsPack";
+import { capFirst } from "../../lib/dots";
 
 export type ColSet = "key" | "margins" | "price" | "all";
 export const COL_SETS: [ColSet, string][] = [["key", "Key figures"], ["margins", "Margins"], ["price", "Price position"], ["all", "All columns"]];
@@ -63,7 +64,7 @@ function Company({ r, showDate }: { r: QRow; showDate: boolean }) {
     <Link to={`/stocks/${encodeURIComponent(r.symbol)}#quarter`} className="cx-co">
       <CoLogo symbol={r.symbol} name={r.name} size={26} />
       <span><b>{a}{r.cap && <span className="cx-sz">{r.cap}</span>}</b>
-        <small>{b}{r.industry || r.sector ? ` · ${r.industry || r.sector}` : ""}{showDate ? ` · ${dayLabel(r.date)}` : ""}</small></span>
+        <small>{b}{r.industry || r.sector ? ` · ${capFirst(r.industry || r.sector)}` : ""}{showDate ? ` · ${capFirst(dayLabel(r.date))}` : ""}</small></span>
     </Link>
   );
 }
@@ -90,7 +91,7 @@ function cell(k: ColKey, r: QRow): ReactNode {
 }
 
 const rsv = (v: number | null | undefined) => (v == null ? "" : "₹" + nf(v, 2));
-const dayOf = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const dayOf = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 /** One "Below ... high" cell (the results table's own, kept): the distance, its band, a thin 0-100% bar, the high under it, and the reason in a tooltip. A dash
  *  says why the figure is not held; a stale high reads "At 52-week high*". */
 function PriceTd({ r, k, hit, cls }: { r: QRow; k: PriceKey; hit: boolean; cls: string }) {
@@ -148,7 +149,7 @@ export function CompaniesGrid({ rows, set, sort, onSort, grouped, today, days, l
   for (const k of cols) { const b = COLS[k].band, last = runs[runs.length - 1]; if (b && last?.band === b) last.keys.push(k); else runs.push({ band: b, keys: [k] }); }
   const lone = (k: ColKey) => set === "price" && !!LONE[k];
   const th = (k: ColKey, rowSpan?: number) => {
-    const c = COLS[k], cls = [c.right ? "r" : "", c.band && !lone(k) ? `cx-c cx-b-${BAND[c.band][1]}` : "", c.band && c.band !== COLS[cols[cols.indexOf(k) - 1]]?.band ? "cx-gs" : ""].filter(Boolean).join(" ");
+    const c = COLS[k], cls = [k === "co" ? "fp-l" : "", c.right ? "r" : "", c.band && !lone(k) ? `cx-c cx-b-${BAND[c.band][1]}` : "", c.band && c.band !== COLS[cols[cols.indexOf(k) - 1]]?.band ? "cx-gs" : ""].filter(Boolean).join(" ");
     const label = lone(k) ? LONE[k]! : rowSpan && c.band ? `${BAND[c.band][0]} ${c.h}` : c.h;
     return c.sort ? <SortTh key={k} k={c.sort} label={label} className={cls || undefined} rowSpan={rowSpan} sort={sort} onSort={onSort} />
       : <th key={k} scope="col" className={cls || undefined} rowSpan={rowSpan}>{label}</th>;
@@ -156,7 +157,9 @@ export function CompaniesGrid({ rows, set, sort, onSort, grouped, today, days, l
   const flip = (s: string) => setOpen((o) => { const x = new Set(o); if (x.has(s)) x.delete(s); else x.add(s); return x; });
   let last = "", coming = false;
   return (
-    <table className="cx-t sp-tb kit-grid">
+    // task #542 item 44: data-set gives each column set its own minimum width (companies-table.css), so the card scrolls sideways instead of
+    // squeezing 8 to 17 columns; the group-row label sits in a span that stays pinned at the left while the table scrolls.
+    <table className="cx-t sp-tb kit-grid" data-set={set}>
       <thead>
         <tr className="cx-bands">
           {runs.map((g) => g.band && !(g.keys.length === 1 && lone(g.keys[0]))
@@ -169,17 +172,18 @@ export function CompaniesGrid({ rows, set, sort, onSort, grouped, today, days, l
       <tbody>
         {rows.map((r) => {
           const out: ReactNode[] = [];
-          if (grouped && !coming && r.date > today) { coming = true; out.push(<tr key="coming" className="cx-day"><td colSpan={n}><b>Still to declare</b><small>Board-meeting dates, soonest first</small></td></tr>); }
-          if (grouped && r.date !== last) { last = r.date; const c = days.get(r.date) || 0; out.push(<tr key={"d" + r.date} className="cx-day"><td colSpan={n}><b>{dayLabel(r.date)}</b><small>{c} {c === 1 ? "company" : "companies"}</small></td></tr>); }
+          if (grouped && !coming && r.date > today) { coming = true; out.push(<tr key="coming" className="cx-day"><td colSpan={n} className="fp-l"><span><b>Still to declare</b><small>Board-meeting dates, soonest first</small></span></td></tr>); }
+          if (grouped && r.date !== last) { last = r.date; const c = days.get(r.date) || 0; out.push(<tr key={"d" + r.date} className="cx-day"><td colSpan={n} className="fp-l"><span><b>{dayLabel(r.date)}</b><small>{c} {c === 1 ? "company" : "companies"}</small></span></td></tr>); }
           const isOpen = open.has(r.symbol), figs = cols.filter((k) => !["co", "v", "date", "b52", "ath"].includes(k));
           out.push(
             <tr key={r.symbol} className={"cx-r qr-r" + (r.flagged ? " flag" : "") + (isOpen ? " open" : "")}>
               {cols.map((k) => {
-                if (k === "co") return <td key={k}><Company r={r} showDate={showDate} /></td>;
+                if (k === "co") return <td key={k} className="fp-l"><Company r={r} showDate={showDate} /></td>;
                 if (k === "v") return <td key={k}><Verdict r={r} /></td>;
                 if (k === "date") return <td key={k}>{cell(k, r)}</td>;
                 if (locked && r.hasNumbers && k === figs[0]) return <td key={k} colSpan={figs.length} className="cx-lock"><button type="button" className="qr-unlock" onClick={onUnlock}><Icon name="lock" /> Figures are part of every paid plan</button></td>;
-                const c = COLS[k], base = [c.right ? "r" : "", c.band && !lone(k) ? `cx-c cx-b-${BAND[c.band][1]}` : "", c.band && c.band !== COLS[cols[cols.indexOf(k) - 1]]?.band ? "cx-gs" : ""].filter(Boolean).join(" ");
+                // task #542 item 42: the column the list is sorted by carries fp-sort (its figures at 600; the header is gold by its aria-sort)
+                const c = COLS[k], base = [c.right ? "r" : "", c.band && !lone(k) ? `cx-c cx-b-${BAND[c.band][1]}` : "", c.band && c.band !== COLS[cols[cols.indexOf(k) - 1]]?.band ? "cx-gs" : "", c.sort && sort?.key === c.sort ? "fp-sort" : ""].filter(Boolean).join(" ");
                 if (locked && (k === "b52" || k === "ath")) return <td key={k} className={base + " qr-pp"}><abbr className="qr-na" title="Price position is part of every paid plan." tabIndex={0}>—</abbr></td>;
                 if (locked && r.hasNumbers) return null;
                 if (k === "b52" || k === "ath") { const pk: PriceKey = k === "b52" ? "w52" : "ath"; return <PriceTd key={k} r={r} k={pk} hit={!!phits?.(r, pk)} cls={base} />; }

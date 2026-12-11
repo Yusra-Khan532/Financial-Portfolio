@@ -3,14 +3,8 @@
    No looping motion anywhere; reveals run once. */
 
 /* ---------- Header: logo flush with the left gutter, actions flush with the right gutter ---------- */
-.top .wrap { max-width: 1760px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); gap: 12px; }
-.top .logo { margin-left: -2px; }
-.topnav { margin-left: 14px; }
-.top .grow { min-width: 8px; }
-.top .search { flex: 0 1 280px; }
-@media (min-width: 1500px) { .top .wrap { padding-inline: 28px; } }
-@media (max-width: 1100px) { .topnav { margin-left: 6px; } }
-@media (max-width: 640px) { .top .wrap { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); gap: 6px; } .top .logo { margin-left: 0; } .lg-mark { height: 44px; } .mnav { padding-inline: max(16px, env(safe-area-inset-left, 0px)); } }
+/* Task #553: the old header's alignment rules (.top .wrap, .topnav) are gone; the one header is styles/flh.css. */
+@media (max-width: 640px) { .lg-mark { height: 44px; } }
 .ddm.wide { left: 0; }
 @media (max-width: 1000px) { .ddm.wide { left: -40px; } }
 
@@ -20,7 +14,6 @@
 }
 :root:not([data-theme="light"]) body { background: var(--page-glow), var(--bg); background-color: var(--bg); background-repeat: no-repeat; }
 :root:not([data-theme="light"]) ::selection { background: var(--sel); color: var(--text); }
-:root:not([data-theme="light"]) .top { box-shadow: 0 1px 0 rgba(255,255,255,.03), 0 10px 30px -20px rgba(0,0,0,.8); }
 :root:not([data-theme="light"]) .demo-bar { background: var(--s2); color: var(--muted); border-bottom: 1px solid var(--border); }
 :root:not([data-theme="light"]) .demo-bar b { color: var(--gold); }
 
@@ -32,7 +25,6 @@
 :root:not([data-theme="light"]) .feat,
 :root:not([data-theme="light"]) .bk,
 :root:not([data-theme="light"]) .spc,
-:root:not([data-theme="light"]) .bs,
 :root:not([data-theme="light"]) .pay,
 :root:not([data-theme="light"]) .term,
 :root:not([data-theme="light"]) .pl-card,

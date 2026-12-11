@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Gate } from "../components/Gate";
+import { Icon } from "../lib/icons";
 import { ClearPortfolio } from "../components/ClearPortfolio";
 import { Tip } from "../components/sectors/pack/Common";
 import { WhatChanged, useWhatChanged } from "../components/changes/WhatChanged";
@@ -66,8 +67,9 @@ import "../portfolio/kit/kit.css";
 import "../etf/pack/spacing390.css";   // task #390 (file 39 v4, Part D): the page's spacing, after the pack CSS
 import { PLAN_FOR_FUND_PORTFOLIO } from "../lib/planGates";
 import { PageTabs } from "../components/PageTabs";
-import { memberPlanName } from "../lib/planNames";
-import { planKeyOf } from "../lib/auth";
+import { planName } from "../lib/planNames";
+import { afterDot, capFirst } from "../lib/dots";
+import { HiddenAmountsBar, HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch and its bar
 
 const errText = (e: unknown) => ((e as { body?: { detail?: string } })?.body?.detail) || (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 
@@ -117,9 +119,9 @@ function ImportFile({ onDone, account, here }: { onDone: (items: { symbol: strin
         <thead><tr><th>Line</th><th>In your file</th><th>Status</th><th>ETF in FinLit</th><th>Quantity</th><th>Avg. buy price</th><th>Import</th></tr></thead>
         <tbody>{shown.map((r) => <tr key={r.i} className={"st-" + r.status}>
           <td data-label="Line">{r.row || r.i + 1}</td>
-          <td data-label="In your file"><b>{r.name || r.symbol || r.isin || "(blank)"}</b><small>{[r.isin, r.symbol, raws[r.i]?.trades?.length ? `${raws[r.i].trades!.length} ${raws[r.i].trades!.length === 1 ? "trade" : "trades"}` : ""].filter(Boolean).join(" · ")}</small></td>
+          <td data-label="In your file"><b>{r.name || r.symbol || r.isin || "(blank)"}</b><small>{[r.isin, r.symbol, raws[r.i]?.trades?.length ? `${raws[r.i].trades!.length} ${raws[r.i].trades!.length === 1 ? "trade" : "trades"}` : ""].filter(Boolean).map(afterDot).join(" · ")}</small></td>
           <td data-label="Status"><span className={"mp-chip st-" + r.status}>{STATUS[r.status]}</span><small>{r.reason}</small></td>
-          <td data-label="ETF in FinLit">{r.etf ? <><b>{r.etf.name}</b><small>{r.etf.symbol}{r.existing ? " · already in your list" : ""}</small></> : <span className="faint">—</span>}</td>
+          <td data-label="ETF in FinLit">{r.etf ? <><b>{r.etf.name}</b><small>{r.etf.symbol}{r.existing ? " · Already in your list" : ""}</small></> : <span className="faint">—</span>}</td>
           <td data-label="Quantity">{sold(r) ? 0 : r.qty ?? "—"}</td>
           <td data-label="Avg. buy price">{r.status === "matched" && r.etf && avgs.has(r.etf.symbol) ? "₹" + avgs.get(r.etf.symbol)!.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</td>
           <td data-label="Import">{r.status === "matched" && sold(r) ? <small>Sold in full in this file</small> : r.status === "matched" ? <input type="checkbox" aria-label={`Import line ${r.row || r.i + 1}`} checked={!skip.has(r.i)} onChange={(e) => setSkip((s) => { const n = new Set(s); if (e.target.checked) n.delete(r.i); else n.add(r.i); return n; })} /> : null}</td>
@@ -143,7 +145,7 @@ const house = (h: string | null | undefined) => (h || "").replace(/\s+mutual\s+f
 export function suggOf(e: EtfList["items"][number], q: string): Sugg {
   const t = q.trim().toLowerCase(), isin = ISIN_RE.test(q.trim().toUpperCase()) && e.isin === q.trim().toUpperCase();
   const why = isin ? "ISIN match" : e.symbol.toLowerCase().startsWith(t) ? undefined : (e.name || "").toLowerCase().includes(t) ? undefined : house(e.fundHouse).toLowerCase().includes(t) ? `Fund house: ${house(e.fundHouse)}` : e.categoryLabel?.toLowerCase().includes(t) ? `Kind: ${e.categoryLabel}` : undefined;
-  return { id: e.symbol, title: e.symbol, sub: [e.name, e.categoryLabel].filter(Boolean).join(" · "), line: [house(e.fundHouse), e.isin].filter(Boolean).join(" · "), why };
+  return { id: e.symbol, title: e.symbol, sub: [e.name, e.categoryLabel].filter(Boolean).map(afterDot).join(" · "), line: [house(e.fundHouse), e.isin].filter(Boolean).map(afterDot).join(" · "), why };
 }
 function useEtfResults(q: string) {
   const s = useEtfSearch(q);
@@ -283,21 +285,23 @@ export function EtfPortfolioPage() {
     ["Prices", lastDay ? `close of ${lastDay}` : "the last close"],
     ...(view === "etfs" ? [["Filings", `the last ${wc.q.data?.days ?? 90} days`] as [string, ReactNode]] : []),
     ...(view !== "risk" && ins.data?.asOf ? [["Holdings", `each fund house’s ${dm(ins.data.asOf)} ${ins.data.asOf.slice(0, 4)} file`] as [string, ReactNode]] : []),
-    ...(view === "risk" ? [["Risk figures", "weekly prices, past year · swings and falls over 3 years"] as [string, ReactNode]] : []),
+    ...(view === "risk" ? [["Risk figures", "weekly prices, past year · Swings and falls over 3 years"] as [string, ReactNode]] : []),
   ];
   // task #390 (P2d): What changed folds to "N companies filed in the last 90 days · N new since D"
   const wcFiled = new Set(wc.rows.map((r) => r.s)).size;
-  const wcLine = !wc.q.data ? "Reading what the companies inside your ETFs filed…" : `${countOf(wcFiled, "company", "companies")} filed in the last ${wc.q.data.days ?? 90} days${wc.lastVisit ? ` · ${wc.newN} new since ${dayMonth(wc.lastVisit)}` : ""}`;
+  const wcLine = !wc.q.data ? "Reading what the companies inside your ETFs filed…" : `${countOf(wcFiled, "company", "companies")} filed in the last ${wc.q.data.days ?? 90} days${wc.lastVisit ? ` · ${capFirst(wc.newN)} new since ${dayMonth(wc.lastVisit)}` : ""}`;
   return (
     // task #390 (developer file 39 v4, A2 / E1): VisitFolds keeps Key figures and the bottom's two folds open for the rest of the visit once opened,
     // closed on every new visit; the shared bottom (Questions fold, Disclaimer fold, sources line) as on the Equity and MF pages
-    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp efp pfx">
+    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp efp pfx" data-p1-hide="">
       <Gate tier={PLAN_FOR_FUND_PORTFOLIO} title="Track your ETFs" points={["What each ETF tracks and costs, and how close it trades to its NAV", "What sits inside them: asset mix, overlap and the largest stocks", "Each ETF against the Nifty 500, and the list together", "Import a broker file, read by ISIN, then symbol"]}>
+        <HiddenAmountsBar />
         <header className="ptk-head card" id="etp-top">
           <div className="ptk-t1">
-            <div className="ptk-ht"><h1 className="ui-title">ETF portfolio</h1><p className="ptk-plan mfp-plan"><span>{memberPlanName(planKeyOf(), plan)}</span></p>
+            <div className="ptk-ht"><h1 className="ui-title">ETF portfolio</h1>{/* task #542 item 16: the plan tag only for a reader whose plan does not include the page, with a lock */}{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" inline />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}
               <Tip text="What your ETFs track, what they cost, how close they trade to their value, what sits inside them and how risky they are together." how="Start with names; add quantities when you want the figures to follow your money. Each ETF is read by its ISIN; a row without one is matched on the NSE symbol." label="About “ETF portfolio”" />
-              {lastDay && <span className="ptk-asof">Prices at close · {lastDay}</span>}</div>
+              {lastDay && <span className="ptk-asof">Prices at close · {capFirst(lastDay)}</span>}</div>
+            <HideAmountsButton />{/* task #621 (pack 04): the eye switch, first in the header's buttons (before the add box, as on the Equity page) */}
             <AddBox placeholder="Add an ETF by name, symbol or ISIN" noun={["ETF", "ETFs"]} useResults={useResults} full={full} fullWhy={`Your plan holds ${limit} ETFs. Remove one to add another.`}
               resolve={resolveEtf}
               onAdd={async (s) => { const r = await w.add.mutateAsync({ symbol: s.id }).catch((x) => { throw new Error(errText(x)); }); toast(r.merged ? `${s.id} is already in your list.` : `${s.id} added.`); }}
@@ -318,7 +322,7 @@ export function EtfPortfolioPage() {
                   <ClearPortfolio count={d?.count ?? 0} noun="ETF" kind="ETF" className="btn" goes={["each ETF and its quantity", "the figures worked out from them: cost, what's inside and risk"]}
                     onClear={async () => { await w.clear.mutateAsync(); }}
                     onUndo={async () => { try { await w.undoClear.mutateAsync(); } catch (x) { if ((x as { status?: number }).status === 410) throw new Error("The clear is final: Undo is only possible for 10 seconds."); throw x; } }} />
-                  <p>{d ? `${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${limit} on your plan` : `${limit} on your plan`}{searchUniverse.current ? ` · ${searchUniverse.current} ETFs to choose from` : ""}</p></>}</MenuButton>
+                  <p>{d ? `${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${capFirst(limit)} on your plan` : `${limit} on your plan`}{searchUniverse.current ? ` · ${capFirst(searchUniverse.current)} ETFs to choose from` : ""}</p></>}</MenuButton>
                 {/* task #390 (developer file 34, T1): "Add to [select]" in the add row, after Import and ⋯ (the full-width "ETFs you add or upload go to" bar goes) */}
                 {pfList.length > 1 && <label className="px-addto"><span>Add to</span><select aria-label="ETFs you add go to" value={goTo} onChange={(e) => (cur === "all" ? setGoTo(e.target.value) : setCur(e.target.value))}>
                   {pfList.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>}</>} />

@@ -40,7 +40,9 @@ NOTHING_PAGES = [{"to": "/holdings", "label": "Your Equity portfolio"}, {"to": "
 INSTRUCTION = ("[The member asked what is new in the companies they hold or watch. Answer from <whats_new_for_you>: first say how many of their "
                "companies were compared, as its first line says; lead with the biggest moves, in its order, one short line each with its dates; "
                "then one line for the companies with smaller or no moves. Every figure keeps its date. A company with no quantity saved is on "
-               "their list: never say they hold it. Describe only, never advise: never say to buy, add, sell, trim, exit, hold or rebalance.]")
+               "their list: never say they hold it. Each company is compared from its own start date (the one on its line); when the first line says "
+               "the start dates differ, never sum them up as one period such as \"over the last week\". "
+               "Describe only, never advise: never say to buy, add, sell, trim, exit, hold or rebalance.]")
 
 
 # ------------------------------------------------------------------------------------------------------------------ the member's companies
@@ -274,7 +276,13 @@ def note(entries: List[Dict[str, Any]], top: int = TOP) -> str:
     shown, rest = entries[:top], entries[top:]
     head = (f"Compared all {n} of your companies ({held} on your Equity portfolio, {n - held} on watchlists only), the biggest price move first"
             + (f"; the {len(shown)} biggest are listed one by one, the other {len(rest)} on the last line." if rest else "."))
-    rows = [head]
+    # founder check 29 Nov (#349 A): the windows differ by company (since the member's last question about it, else the last 7 days), and the
+    # answer called them all "over the last week"; the first line now says when they differ, with the earliest and latest start
+    since = [e["since"] for e in entries if e.get("since")]
+    rows_head = head
+    if len({memory.day_of(x) for x in since}) > 1:
+        rows_head = head.rstrip(".") + f". The start dates differ by company, from {memory.day_of(min(since))} to {memory.day_of(max(since))}: each line gives its own."
+    rows = [rows_head]
     for e in shown:
         rows.append(f"- {e['symbol']} ({e['link']}), {e['sinceText']}:")
         rows += [f"  - {x}" for x in _lines(e)]

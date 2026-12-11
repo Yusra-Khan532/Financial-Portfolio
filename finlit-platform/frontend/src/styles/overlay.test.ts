@@ -12,7 +12,7 @@ const overlay = css("overlay.css");
 /** The class list of the one opaque-surface rule in overlay.css. */
 const surfaceRule = overlay.match(/:root:root :is\(([^{]*?)\)\s*\{\s*--s1: var\(--ov-surface\)[^}]*background: var\(--ov-surface\)/);
 const covered = new Set((surfaceRule?.[1] ?? "").match(/\.[a-zA-Z][\w-]*/g)?.map((c) => c.slice(1)));
-const BACKDROPS = ["scrim", "gs-scrim", "shell-scrim", "ipo-dr-bg", "qb-scrim", "sx-back", "gx-backdrop"];
+const BACKDROPS = ["scrim", "gs-scrim", "shell-scrim", "ipo-dr-bg", "qb-scrim", "sx-back", "sx-panel-bg", "gx-backdrop"];   // sx-panel-bg: task #448, the ⋯ menu's panel
 
 /** Rules (outside overlay.css) that float (fixed/absolute with a z-index) and have a see-through background. */
 function translucentFloaters() {
@@ -34,10 +34,10 @@ function translucentFloaters() {
 }
 
 describe("overlay surfaces", () => {
-  it("overlay.css is the last stylesheet main.tsx imports", () => {
+  it("overlay.css is the last stylesheet main.tsx imports, before only the premium layer (task #542 R9)", () => {
     const main = readFileSync(join(dir, "..", "main.tsx"), "utf8");
     const css = [...main.matchAll(/import "\.\/styles\/([\w-]+\.css)";/g)].map((m) => m[1]);
-    expect(css[css.length - 1]).toBe("overlay.css");
+    expect(css.slice(-2)).toEqual(["overlay.css", "finlit-premium.css"]);
   });
 
   it("defines the shared tokens for both themes and a z-index scale", () => {
@@ -75,7 +75,8 @@ describe("overlay surfaces", () => {
 describe("crisp dialogs", () => {
   it("centred dialogs are never placed with translate(-50%) and never blur their own content", () => {
     expect(overlay).toMatch(/:is\(\.alx-modal, \.modal\)\s*\{[^}]*margin: auto;[^}]*transform: none/);
-    expect(overlay).toMatch(/:is\(\.palette, \.gs, \.plf-note\)\s*\{[^}]*transform: none[^}]*backdrop-filter: none/);
+    expect(overlay).toMatch(/:is\(\.palette, \.gs\)\s*\{[^}]*transform: none[^}]*backdrop-filter: none/);
+    expect(overlay).not.toMatch(/:is\([^)]*\.plf-note[^)]*\)\s*\{[^}]*(margin-inline: auto|z-index: var\(--z-modal\))/);   // task #542: the earnings card hangs from its bar, not centred
     expect(css("plflags.css")).not.toMatch(/\.plf-note\s*\{[^}]*backdrop-filter/);
     expect(css("plflags.css")).not.toMatch(/animation:[^;]*\bboth\b/);
   });

@@ -4,15 +4,15 @@
 import { nseName } from "./groupNames";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
-import { MINUS } from "./format";
-import { showQuery, type CornerCode, type Locked, type PlanName, type Show, type StateName, type StateCode } from "./sectors";
+import { MINUS, dateFormat } from "./format";
+import { showQuery, useSectorsOpen, type CornerCode, type Locked, type PlanName, type Show, type StateName, type StateCode } from "./sectors";
 
 export const CORNERS: CornerCode[] = ["ahead_gaining", "ahead_slowing", "behind_slipping", "behind_gaining"];
 /** Where each corner sits on the map and in its 2x2 glyph: x = ahead (right) or behind (left) over 6 months, y = gaining (up) or slowing / slipping (down) over the last month. */
 export const CORNER_POS: Record<string, { ahead: boolean; gaining: boolean }> = {
   ahead_gaining: { ahead: true, gaining: true }, ahead_slowing: { ahead: true, gaining: false }, behind_slipping: { ahead: false, gaining: false }, behind_gaining: { ahead: false, gaining: true },
 };
-export const CORNER_WORD: Record<string, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_slipping: "Behind and slipping", behind_gaining: "Behind but gaining", middle: "Near the average" };
+export const CORNER_WORD: Record<string, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_slipping: "Behind and slowing", behind_gaining: "Behind but gaining", middle: "Near the average" };
 
 export type TailPoint = { date: string; strength: number; change: number; corner: CornerCode };
 export type RankPoint = { date: string; rank: number | null; corner: CornerCode | null };
@@ -44,9 +44,9 @@ export type RotationCard = RotationRow & { reading?: boolean; note?: string };
 
 const retry = (n: number, e: unknown) => !(e instanceof ApiError && e.status < 500) && n < 1;
 const STALE = 5 * 60_000;
-export const useRotationMap = (show: Show = "industries", enabled = true) => useQuery<RotationMap, ApiError>({ queryKey: ["rotation", "map", show], queryFn: () => apiGet<RotationMap>("/api/rotation" + showQuery(show)), staleTime: STALE, retry, enabled });
-export const useRotationCard = (slug: string, enabled = true, show: Show = "industries") =>
-  useQuery<RotationCard, ApiError>({ queryKey: ["rotation", "card", slug, show], queryFn: () => apiGet<RotationCard>(`/api/rotation/${encodeURIComponent(slug)}` + showQuery(show)), staleTime: STALE, retry, enabled: enabled && !!slug });
+export const useRotationMap = (show: Show = "industries", enabled = true) => { const open = useSectorsOpen(); return useQuery<RotationMap, ApiError>({ queryKey: ["rotation", "map", show], queryFn: () => apiGet<RotationMap>("/api/rotation" + showQuery(show)), staleTime: STALE, retry, enabled: enabled && open }); };
+export const useRotationCard = (slug: string, enabled = true, show: Show = "industries") => { const open = useSectorsOpen();
+  return useQuery<RotationCard, ApiError>({ queryKey: ["rotation", "card", slug, show], queryFn: () => apiGet<RotationCard>(`/api/rotation/${encodeURIComponent(slug)}` + showQuery(show)), staleTime: STALE, retry, enabled: open && enabled && !!slug }); };
 
 // ------------------------------------------------------------------------------------------------ words and numbers
 export const pts = (v: number | null | undefined, d = 1): string => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? MINUS : v > 0 ? "+" : "") + Math.abs(v).toFixed(d));
@@ -60,9 +60,9 @@ export function rankMove(v: number | null | undefined): { text: string; dir: "up
 }
 export const weeksText = (n: number): string => `${n} ${n === 1 ? "week" : "weeks"}`;
 export const cornerName = (c: string | null | undefined): string => (c ? CORNER_WORD[c] ?? c : "—");
-export const shortDate = (iso: string): string => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
-export const longDate = (iso: string): string => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-export const monthYear = (iso: string): string => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+export const shortDate = (iso: string): string => dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+export const longDate = (iso: string): string => dateFormat({ weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+export const monthYear = (iso: string): string => dateFormat({ month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
 
 /** A group's name for the small rank grid and the map: NSE's own, with its commas (task #192, T12: no home-made short names; lib/groupNames.ts). */
 export const shortName = (name: string): string => nseName(name);

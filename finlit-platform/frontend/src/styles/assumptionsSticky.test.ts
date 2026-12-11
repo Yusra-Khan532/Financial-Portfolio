@@ -24,8 +24,7 @@ describe("Reverse valuation: Your assumptions card (task #184)", () => {
 });
 
 describe("Outlook: assumptions panel never taller than the screen (task #184)", () => {
-  it("scrolls inside on wide screens and is plain on narrow ones", () => {
-    expect(ol).toMatch(/\.ol-top\.ol-split > \.ol-assume \{[^}]*max-height: calc\(100vh - 106px\); overflow-y: auto;/);
-    expect(ol).toMatch(/max-height: none; overflow: visible;/);
+  it("is a full-width card above the charts since task #395, so it neither sticks nor scrolls inside", () => {
+    expect(ol).not.toMatch(/\.ol-assume \{[^}]*(position: sticky|max-height: calc\(100vh)/);
   });
 });

@@ -14,7 +14,7 @@ describe("header", () => {
     for (const [label, value] of [["Macro sector", "Energy"], ["Sector", "Oil, Gas &amp; Consumable Fuels"], ["Industry", "Petroleum Products"], ["Basic industry", "Refineries &amp; Marketing"]])
       expect(h).toContain(`<span class="hs-l">${label}</span><div class="hs-c"><span class="hs-t">${value}</span>`);
     expect(h).not.toContain("Petroleum Products · Refineries");   // before: two levels joined under one "Industry" label
-    expect(h).toContain("Market cap"); expect(h).toContain("₹16,02,253 Cr · Large cap");
+    expect(h).toContain("Market cap"); expect(h).toContain("₹16.02 L Cr · Large cap");   // task #502 (dev-44 R14): the report's one format
   });
   it("a blank level says why, once; a company NSE's lists do not place says Not classified with the reason", () => {
     const happy = { symbol: "HAPPY", isin: null, macro_sector: "Industrials", sector: "Capital Goods", industry: "Industrial Manufacturing", basic_industry: null,
@@ -34,10 +34,10 @@ describe("header", () => {
     const wrap = (v: ReturnType<typeof badgeView>) => renderToStaticMarkup(<MemoryRouter><ScoreBadge view={v} symbol="RELIANCE" /></MemoryRouter>);
     for (const plan of ["basic", "silver"] as const) {
       const s = wrap(badgeView(plan, false, { kind: "report", final: 74.2, word: "Healthy", status: "RATED" }));
-      expect(s).toContain("FinLit Prism · see plans"); expect(s).toContain('href="/plans"'); expect(s).not.toContain("74.2"); expect(s).not.toMatch(/\bIQ\b/);
+      expect(s).toContain("FinLit Prism · Gold"); expect(s).toContain("See what it says"); expect(s).toContain('href="/plans"'); expect(s).not.toContain("74"); expect(s).not.toMatch(/\bIQ\b/);
     }
     const g = wrap(badgeView("gold", false, { kind: "report", final: 74.2, word: "Healthy", status: "RATED" }));
-    expect(g).toContain("FinLit Prism"); expect(g).toContain("74.2"); expect(g).toContain("band-hi"); expect(g).not.toMatch(/\bIQ\b/);
+    expect(g).toContain('aria-label="FinLit Prism 74 out of 100: Healthy"'); expect(g).toContain('<b class="sbx-n">74</b>'); expect(g).toContain('data-band="hi"'); expect(g).not.toContain("74.2"); expect(g).not.toMatch(/\bIQ\b/);
     const n = wrap(badgeView("gold", false, { kind: "none" }));
     expect(n).toContain("Prism: not rated yet"); expect(n).toContain('href="/prism/RELIANCE"');
   });

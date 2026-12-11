@@ -51,16 +51,16 @@ describe("the card (task #215)", () => {
     expect(groups).toHaveLength(2);
     for (const g of groups) expect(within(g).getAllByRole("button").map((b) => b.textContent?.slice(0, 2))).toEqual(["1Y", "3Y", "5Y"]);
     expect(within(groups[0]).getByRole("button", { pressed: true }).textContent).toMatch(/^3Y \+6\.4%$/);
-    expect(screen.getAllByText(/^FY29 · at the 3-year rate \(FY23 to FY26\)$/)).toHaveLength(2);
+    expect(screen.getAllByText(/^FY29 · At the 3-year rate \(FY23 to FY26\)$/)).toHaveLength(2);
     expect(screen.getAllByText(/₹12\.97 L Cr/)).toHaveLength(1);   // 10.76 L Cr × 1.0640³ (10.76 × 10.76 ÷ 8.93)
   });
   it("pressing 1 shows the 1st year's projection and pressing 5 the 5th; both halves follow one press", () => {
     render(<ForecastCard f={fin(PL)} />);
     fireEvent.click(within(screen.getAllByRole("group")[1]).getByRole("button", { name: /^1Y/ }));
-    expect(screen.getAllByText(/^FY27 · at the 1-year rate \(FY25 to FY26\)$/)).toHaveLength(2);
+    expect(screen.getAllByText(/^FY27 · At the 1-year rate \(FY25 to FY26\)$/)).toHaveLength(2);
     expect(screen.getByText(/₹11\.81 L Cr/)).toBeTruthy();   // 10.76 L Cr × 1.098
     fireEvent.click(within(screen.getAllByRole("group")[0]).getByRole("button", { name: /^5Y/ }));
-    expect(screen.getAllByText(/^FY31 · at the 5-year rate \(FY21 to FY26\)$/)).toHaveLength(2);
+    expect(screen.getAllByText(/^FY31 · At the 5-year rate \(FY21 to FY26\)$/)).toHaveLength(2);
     for (const g of screen.getAllByRole("group")) expect(within(g).getByRole("button", { pressed: true }).textContent).toMatch(/^5Y/);
   });
   it("a span that cannot be worked out shows a dash and its reason", () => {
@@ -74,11 +74,11 @@ describe("the card (task #215)", () => {
     expect(screen.getAllByText("Needs 4 years of figures (FY23 to FY26)")).toHaveLength(2);
     expect(screen.getAllByText("—", { selector: "b" })).toHaveLength(2);
     fireEvent.click(within(screen.getAllByRole("group")[1]).getByRole("button", { name: /^1Y/ }));
-    expect(screen.getByText(/^Profit \(Forecast\)$/).parentElement!.textContent).toContain("FY27 · at the 1-year rate (FY25 to FY26)");
+    expect(screen.getByText(/^Profit \(Forecast\)$/).parentElement!.textContent).toContain("FY27 · At the 1-year rate (FY25 to FY26)");
   });
   it("says what it is and never advises; opens section 05, above the key figures (developer file 47: it sat in the heading's right side)", () => {
     const { container } = render(<ForecastCard f={fin(PL)} />);
-    expect(container.textContent).toContain("If past growth carried on · not a prediction");
+    expect(container.textContent).toContain("If past growth carried on · Not a prediction");
     expect((container.textContent ?? "").toLowerCase()).not.toMatch(/\b(buy|sell|hold|target|avoid|accumulate|best)\b/);
     const src = readFileSync(join(__dirname, "Sections.tsx"), "utf8");
     expect(src).toContain('<div className="fin-top"><ForecastCard f={f} />');

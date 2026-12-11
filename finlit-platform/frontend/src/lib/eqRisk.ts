@@ -2,6 +2,8 @@
 // (POST /api/portfolio/risk: each share against its own size index, the three list betas, each size against its index, 3-year swing and fall) and the page
 // answer's risk shares. Pure, so every sentence is tested. Describes past prices; never advice.
 import type { Card } from "./pulsePack";
+import { dateFormat } from "./format";
+import { afterDot, capFirst } from "./dots";
 
 export type RangeKey = "less" | "defensive" | "similar" | "more" | "high" | "very_high";
 export type Band = { key: RangeKey; word: string } | null;
@@ -57,10 +59,10 @@ export function compareOf(r: RiskAnswer, bench = "NIF50") {
 export function glanceTiles(r: RiskAnswer, bench = "NIF50") {
   const g = r.glance, l = g.list, c = compareOf(r, bench), nm = c.name, ix = c.idx;
   const ratio = l?.swing != null && ix.swing ? l.swing / ix.swing : null;
-  const to = new Date(r.to + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const to = dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(r.to + "T00:00:00"));
   // task #274 (number fixes 1 and 5): the swing is annualised by each series' own spacing, and every figure says its window ("3 yrs, weekly"); the line
   // under the swing gives the ratio itself rather than "about twice", which the old 2.2-times-too-high swing produced
-  const swWin = `List: ${windowOf(l)} · ${nm}: ${windowOf(ix)}`;
+  const swWin = `List: ${windowOf(l)} · ${capFirst(nm)}: ${windowOf(ix)}`;
   return [
     { k: "Typical swing in a year · 3 yrs", v: l?.swing == null ? "–" : `${l.swing.toFixed(1)}%`, nifty: ix.swing == null ? "–" : `${ix.swing.toFixed(1)}%`, niftyWord: nm, win: swWin,
       sub: ratio == null ? "Not enough prices." : ratio >= 1.15 ? `About ${ratio.toFixed(1)} times as bumpy as the index.` : ratio <= 0.85 ? `Steadier than the index: about ${ratio.toFixed(1)} times its swing.` : "About as bumpy as the index.",
@@ -68,9 +70,9 @@ export function glanceTiles(r: RiskAnswer, bench = "NIF50") {
       how: `Higher is a bumpier ride. Set it beside the ${nm}'s figure under it.` },
     { k: "Worst fall from a high · 3 yrs", v: signed(l?.worstFall), nifty: signed(ix.worstFall), niftyWord: nm, win: swWin, sub: l?.worstFall == null || ix.worstFall == null ? "Not enough prices." : l.worstFall < ix.worstFall - 1 ? "Deeper than the index." : l.worstFall > ix.worstFall + 1 ? "Shallower than the index." : "About the same as the index.",
       help: `The largest drop from a peak to a later low, over the last 3 years (the list from ${l?.grain ?? "weekly"} closes, the ${nm} from ${ix.grain ?? "daily"} closes).`, how: `A larger minus figure is a deeper fall. Set it beside the ${nm}'s.` },
-    { k: "In the 10 worst weeks · past year", v: signed(c.w10.list), nifty: signed(c.w10.index), niftyWord: nm, win: `weekly · past year, to ${to}`, sub: c.w10.list == null || c.w10.index == null ? "Not enough prices." : c.w10.list < c.w10.index - 0.3 ? "Falls more when the market falls." : c.w10.list > c.w10.index + 0.3 ? "Falls less when the market falls." : "Falls about as much as the market.",
+    { k: "In the 10 worst weeks · Past year", v: signed(c.w10.list), nifty: signed(c.w10.index), niftyWord: nm, win: `weekly · Past year, to ${to}`, sub: c.w10.list == null || c.w10.index == null ? "Not enough prices." : c.w10.list < c.w10.index - 0.3 ? "Falls more when the market falls." : c.w10.list > c.w10.index + 0.3 ? "Falls less when the market falls." : "Falls about as much as the market.",
       help: `The list's average weekly move in the ${nm}'s 10 worst weeks of the past year.`, how: `Below the ${nm}'s figure: the list fell more in those weeks; above it, less.` },
-    { k: "Beta, size-weighted", v: b2(r.betas.weighted), nifty: b2(c.beta), niftyWord: `against the ${nm}`, win: `vs each share's size index · weekly · past year, to ${to}`, sub: r.betas.weighted == null ? "Not enough prices." : r.betas.weighted > 1.1 ? "More sensitive than its market (its own benchmarks)." : r.betas.weighted < 0.9 ? "Less sensitive than its market (its own benchmarks)." : "About as sensitive as its market (its own benchmarks).",
+    { k: "Beta, size-weighted", v: b2(r.betas.weighted), nifty: b2(c.beta), niftyWord: `against the ${nm}`, win: `vs each share's size index · Weekly · Past year, to ${to}`, sub: r.betas.weighted == null ? "Not enough prices." : r.betas.weighted > 1.1 ? "More sensitive than its market (its own benchmarks)." : r.betas.weighted < 0.9 ? "Less sensitive than its market (its own benchmarks)." : "About as sensitive as its market (its own benchmarks).",
       help: `Each share against the index of companies its size over the past year of weekly closes; the sizes combined by their share of the list. Under it, the whole list's beta against the ${nm}.`, how: "1.00 moves with its own benchmarks; above 1 more, below 1 less." },
   ];
 }
@@ -147,6 +149,6 @@ export function riskStandsOut(s: RiskShare, riskShare: number | null, listShare:
   if (m1 != null && m1 <= -10) x.push(`Fell ${Math.round(-m1)}% last month`);
   if (below52 != null && below52 >= 30) x.push("Far below its 1-year high");
   if (s.explained != null && s.explained < 20 && s.beta != null) x.push("Moves on its own news");
-  return x.join(" · ") || "—";
+  return x.map(afterDot).join(" · ") || "—";
 }
 export { cap, num };

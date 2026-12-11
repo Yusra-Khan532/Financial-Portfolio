@@ -2,6 +2,7 @@
    Colours come from the site tokens (var(--...)); the six state colours are defined here for dark (the default theme) and light, each as a background / text /
    border trio picked for contrast (text on its background is at least 7:1 in both themes). Meaning never rests on colour alone: every state is also written as a word,
    the chart's bands have patterns, and its events are letters. No motion. */
+/* Task #542 (item 3): the .sx-t and .sx-bar rules sit under :where(.sx), the sector pages' root (no added specificity), so they stay off Superinvestors and the screener, which reuse those class names. */
 .sx, .cz-modal {
   --sx-washout-bg: #4D3A10; --sx-washout-fg: #FFDC95; --sx-washout-bd: #9C7826;
   --sx-c-bg: #0F4029; --sx-c-fg: #8FE9B7; --sx-c-bd: #25895A;
@@ -101,8 +102,8 @@
 .sx-cycle-fade .arrow { text-align: center; color: var(--muted); }
 
 /* filters and the table */
-.sx-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; justify-content: space-between; margin: 0 0 12px; }
-.sx-bar h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); }
+:where(.sx) .sx-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; justify-content: space-between; margin: 0 0 12px; }
+:where(.sx) .sx-bar h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); }
 .sx-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .sx-fbtn { height: 38px; padding: 0 14px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-14) var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .sx-fbtn:hover { border-color: var(--gold); }
@@ -112,16 +113,16 @@
 .sx-sortsel select { height: 38px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--s2); color: var(--text); padding: 0 10px; font: var(--fs-14) var(--sans); }
 .sx-tablebox { border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--sx-solid); overflow: hidden; }
 .sx-scroll { overflow-x: auto; max-width: 100%; margin: 0; padding: 0; -webkit-overflow-scrolling: touch; }
-.sx-t { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; font-size: var(--fs-14); }
-.sx-t th, .sx-t td { padding: 11px 14px; text-align: right; vertical-align: middle; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; background-color: var(--sx-solid); background-image: none; white-space: nowrap; }
-.sx-t thead th { background-color: var(--sx-solid-head); color: var(--muted); font: 700 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .08em; white-space: normal; vertical-align: bottom; border-bottom: 1px solid var(--border-strong); border-radius: 0; }
-.sx-t th:first-child, .sx-t td:first-child { text-align: left; position: sticky; left: 0; z-index: 2; border-radius: 0; min-width: 196px; max-width: 250px; white-space: normal; box-shadow: 1px 0 0 var(--border); }
-.sx-t thead th:first-child { z-index: 3; background-color: var(--sx-solid-head); }
-.sx-t tbody tr:nth-child(even) td { background-color: var(--sx-solid-alt); background-image: none; }
-.sx-t tbody tr:hover td { background-color: var(--sx-solid-hover); background-image: none; }
-.sx-t tbody tr:last-child td { border-bottom: 0; }
-.sx-t td.l, .sx-t th.l { text-align: left; }
-.sx-t td.c, .sx-t th.c { text-align: center; }
+:where(.sx) .sx-t { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; font-size: var(--fs-14); }
+:where(.sx) .sx-t th, :where(.sx) .sx-t td { padding: 11px 14px; text-align: right; vertical-align: middle; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; background-color: var(--sx-solid); background-image: none; white-space: nowrap; }
+:where(.sx) .sx-t thead th { background-color: var(--sx-solid-head); color: var(--muted); font: 600 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .08em; white-space: normal; vertical-align: bottom; border-bottom: 1px solid var(--border-strong); border-radius: 0; }   /* task #542 (R1): headers 12 px semibold */
+:where(.sx) .sx-t th:first-child, :where(.sx) .sx-t td:first-child { text-align: left; position: sticky; left: 0; z-index: 2; border-radius: 0; min-width: 196px; max-width: 250px; white-space: normal; box-shadow: 1px 0 0 var(--border); }
+:where(.sx) .sx-t thead th:first-child { z-index: 3; background-color: var(--sx-solid-head); }
+:where(.sx) .sx-t tbody tr:nth-child(even) td { background-color: var(--sx-solid-alt); background-image: none; }
+:where(.sx) .sx-t tbody tr:hover td { background-color: var(--sx-solid-hover); background-image: none; }
+:where(.sx) .sx-t tbody tr:last-child td { border-bottom: 0; }
+:where(.sx) .sx-t td.l, :where(.sx) .sx-t th.l { text-align: left; }
+:where(.sx) .sx-t td.c, :where(.sx) .sx-t th.c { text-align: center; }
 .sx-sortbtn { appearance: none; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; padding: 2px 0; display: inline-flex; align-items: center; gap: 4px; text-align: inherit; }
 .sx-sortbtn:hover { color: var(--text); }
 .sx-sortbtn .ar { font-size: var(--fs-12); min-width: 10px; }
@@ -320,9 +321,9 @@
   .sx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .sx-tile { padding: 12px; } .sx-tile .n { font-size: var(--fs-24); }
   .sx-cards6, .sx-scards, .sx-flags, .sx-cards5, .sx-four, .sx-cyc4, .sx-nums, .sx-ustats { grid-template-columns: minmax(0, 1fr); }
   .sx-card, .sx-studybox, .sx-warn { padding: 16px; }
-  .sx-t th:first-child, .sx-t td:first-child { min-width: 148px; max-width: 160px; padding-left: 10px; }
-  .sx-t th, .sx-t td { padding: 9px 10px; }
-  .sx-bar { align-items: stretch; } .sx-filters .sx-fbtn { flex: 1 1 auto; justify-content: center; }
+  :where(.sx) .sx-t th:first-child, :where(.sx) .sx-t td:first-child { min-width: 148px; max-width: 160px; padding-left: 10px; }
+  :where(.sx) .sx-t th, :where(.sx) .sx-t td { padding: 9px 10px; }
+  :where(.sx) .sx-bar { align-items: stretch; } .sx-filters .sx-fbtn { flex: 1 1 auto; justify-content: center; }
   .sx-sortsel { width: 100%; } .sx-sortsel select { flex: 1; min-width: 0; }
   .sx-chart svg { min-height: 220px; }
 }
@@ -516,7 +517,7 @@
    The rule behind every cell: nothing can run over its column. Text wraps or is cut with an ellipsis (the full text is in the cell's title), chips never wrap. */
 .sx-sortrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .sx-showing { margin: 0; font-size: var(--fs-13); color: var(--muted); }
-.sx-t.sx-pulse { table-layout: fixed; width: 100%; min-width: 1096px; }
+:where(.sx) .sx-t.sx-pulse { table-layout: fixed; width: 100%; min-width: 1096px; }
 .sx-pulse col.c-name { width: 160px; } .sx-pulse col.c-state { width: 128px; } .sx-pulse col.c-bars { width: 176px; } .sx-pulse col.c-idx { width: 134px; }
 .sx-pulse col.c-thr { width: 152px; } .sx-pulse col.c-flag { width: 108px; } .sx-pulse col.c-cor { width: 134px; } .sx-pulse col.c-rk { width: 104px; }
 .sx-pulse th, .sx-pulse td { padding: 8px 10px; vertical-align: middle; overflow: hidden; }
@@ -531,7 +532,7 @@
 .sx-pulse tbody tr:nth-child(even) td { background-color: color-mix(in srgb, var(--s3) 66%, var(--s1)); }
 .sx-pulse tbody tr:hover td { background-color: color-mix(in srgb, var(--gold) 12%, var(--s3)); }
 /* headings: sentence case, up to two lines, the same alignment as the figures under them */
-.sx-pulse thead th { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; background-color: var(--sx-solid-head); color: var(--text); font: 600 var(--fs-13)/1.3 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal; }
+.sx-pulse thead th { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; background-color: var(--sx-solid-head); color: var(--text); font: 600 var(--fs-12)/1.3 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal; }   /* task #542 (R1): headers 12 px semibold */
 .sx-hd { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
 .sx-hd .chh { margin-left: 0; }
 .sx-hd-sp { flex: none; width: 18px; }
@@ -563,7 +564,7 @@
 .sx-thr b { font-size: var(--fs-13); line-height: 1.25; font-weight: 600; color: var(--text); } .sx-thr small { font-size: var(--fs-12); color: var(--muted); }
 .sx-flagpill { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 28px; padding: 0 8px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); font-weight: 700; cursor: help; font-variant-numeric: tabular-nums; }
 .sx-lockpill { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font: 600 var(--fs-12) var(--sans); color: var(--muted); }
-.sx-lockpill svg { width: 12px; height: 12px; flex: none; }
+.sx-lockpill svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 /* corner: a tinted badge whose square is big enough to read; the words wrap inside it in two short lines */
 .sx-pulse .rt-corner.pill { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 6px 10px; border-radius: var(--r-ctl); font: 600 var(--fs-12)/1.25 var(--sans); text-align: left; white-space: normal; border-color: color-mix(in srgb, currentColor 38%, transparent); }
 .sx-pulse .rt-corner.pill .rt-glyph { flex: none; }
@@ -589,9 +590,9 @@
 .sxg-head h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); }
 .sxg-head p { margin: 2px 0 0; color: var(--muted); font-size: var(--fs-13); line-height: 1.45; }
 .sxg-hi { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: var(--r-ctl); border: 1px solid color-mix(in srgb, var(--sx-c-bd) 55%, transparent); background: color-mix(in srgb, var(--sx-c-bd) 14%, transparent); color: var(--sx-c-fg); }
-.sxg-hi svg, .sxg-ic svg { width: 18px; height: 18px; }
+.sxg-hi svg, .sxg-ic svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .sxg-more { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); color: var(--text); font: 600 var(--fs-13) var(--sans); text-decoration: none; white-space: nowrap; }
-.sxg-more:hover { border-color: var(--sx-c-bd); } .sxg-more svg { width: 14px; height: 14px; }
+.sxg-more:hover { border-color: var(--sx-c-bd); } .sxg-more svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .sxg-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
 .sxg-steps li { position: relative; min-width: 0; display: flex; }
 .sxg-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); width: 18px; text-align: center; color: var(--sx-c-fg); font-size: var(--fs-16); opacity: .8; }
@@ -609,7 +610,7 @@
 .sxg-more2 { color: var(--sx-c-fg); font: 600 var(--fs-12) var(--sans); }
 .sxg-bars { display: grid; gap: 3px; width: 100%; max-width: 150px; } .sxg-bars i { display: block; height: 5px; border-radius: var(--ui-r-pill); } .sxg-bars .b9 { width: 90%; background: var(--sx-bar-9); } .sxg-bars .b20 { width: 66%; background: var(--sx-bar-20); } .sxg-bars .b50 { width: 42%; background: var(--sx-bar-50); }
 .sxg-pill, .sxg-tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); font: 600 var(--fs-12) var(--sans); color: var(--text); white-space: nowrap; }
-.sxg-pill svg { width: 13px; height: 13px; } .sxg-pill .up { color: var(--rt-up); } .sxg-pill .down { color: var(--rt-down); } .sxg-pill span { color: var(--muted); font-weight: 500; }
+.sxg-pill svg { width: 16px; height: 16px; --flic-w: 1.5px; } .sxg-pill .up { color: var(--rt-up); } .sxg-pill .down { color: var(--rt-down); } .sxg-pill span { color: var(--muted); font-weight: 500; }
 .sxg-full { margin-top: 12px; padding: 12px 16px; border-radius: var(--r-ctl); border: 1px solid color-mix(in srgb, var(--sx-c-bd) 50%, transparent); background: color-mix(in srgb, var(--sx-c-bd) 8%, var(--s1)); }
 .sxg-full[hidden] { display: none; }
 .sxg-full b { font: 600 var(--fs-16) var(--sans); } .sxg-full p { margin: 4px 0 0; color: var(--text); font-size: var(--fs-14); line-height: 1.55; max-width: 90ch; }

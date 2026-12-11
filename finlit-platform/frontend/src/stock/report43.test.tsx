@@ -57,7 +57,8 @@ describe("3 · Where it stands: each tab's notes as a ●●● pill, as on the 
     expect(ws).toContain('<Know scope="ws-industry"');   // developer file 47: the peers and risk tabs are gone, so their pills went with them
     expect(ws).toContain('import { KnowButton } from "../../portfolio/pack/Round388";');
     expect(ws).toContain('<div className="ws-know"><KnowButton items={items} scope={scope} inline /></div>');
-    expect(ws.match(/<Cards items=/g)).toHaveLength(2);                          // "May change box next week", "Not a like-for-like swap"
+    // "May change box next week" (developer file 54: in stock/pack/IndustryNow, the tab's two halves) and "Not a like-for-like swap"
+    expect((ws + read("stock/pack/IndustryNow.tsx")).match(/<Cards items=/g)).toHaveLength(2);
     expect(read("stock/pack/stands.css")).toContain(".ws-know { display: flex; justify-content: flex-end; margin: 0 0 10px; }");
   });
 });
@@ -102,7 +103,7 @@ describe("5 · Inside its industry: one strip of dots, the ranked list in a drop
     expect(me.getAttribute("aria-label")).toBe("10. RELIANCE +2.1%");
     expect(c.querySelector(".ws6-lab")!.textContent).toBe("RELIANCE +2.1% 10th of 12");
     expect(c.querySelector(".ws6-ends")!.textContent).toBe("Lowest VEEDOL −6.8%Highest GANDHAR +53.2%");
-    expect(c.querySelector(".ws-sum")!.textContent).toBe("RELIANCE 10th of 12 · +2.1% · industry median +12.0%");
+    expect(c.querySelector(".ws-sum")!.textContent).toBe("RELIANCE 10th of 12 · +2.1% · Industry median +12.0%");
     expect(c.querySelector(".ws6")!.getAttribute("aria-label")).toBe("6-month returns of the 12 counted Petroleum Products stocks, from −6.8% to +53.2%; Reliance +2.1%, 10th");
     expect(c.querySelector(".ws6-med")).not.toBeNull(); expect(c.querySelector(".ws6-zero")).not.toBeNull();
     expect(c.textContent!.toLowerCase()).not.toMatch(/\bbest\b/);

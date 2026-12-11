@@ -14,8 +14,8 @@ words the columns show:
     sr_peer        Leader | In line | Laggard (blank: no label)
     sr_flag        Full flag | Early flag (blank: none)      sr_q6m         1 = top quarter of its industry by 6-month return ... 4
     sr_ag = 1      industry Ahead and gaining                sr_bg = 1      industry Behind but gaining
-    sr_up = 1      industry bouncing back (after a crash or not) or rising together
-    sr_thrust = 1  industry bouncing back (after a crash or not)  sr_lead = 1  peer Leader      sr_flagged = 1  a Full or Early leader flag
+    sr_up = 1      industry bouncing back (after a deep fall or not) or rising together
+    sr_thrust = 1  industry bouncing back (after a deep fall or not)  sr_lead = 1  peer Leader      sr_flagged = 1  a Full or Early leader flag
     sr_on_setup=1  on a Setups or Chart patterns list tonight (set by mark_setups, once the lists are known)
     sr_tailwinds   0 to 4: sr_ag + sr_up + sr_lead + sr_on_setup. A count of facts that line up, not a score and not a view.
 
@@ -34,10 +34,10 @@ log = logging.getLogger("finlit.presets.sectors")
 UP_STATES = {"thrust_c", "thrust_cap", "confirmed"}       # bouncing back or rising together
 # Task #258 (20 Nov handoff, SHARED §3): the one set of words a reader sees for each stored Pulse state (the stored codes stay as they are). The frontend twin is
 # frontend/src/lib/pulseWords.ts; a test keeps the two the same.
-PULSE_WORDS = {"thrust_cap": "Bouncing back after a crash", "thrust_c": "Bouncing back", "confirmed": "Rising together", "fading": "Losing steam",
-               "washout": "Sold off", "neutral": "No clear signal"}
+PULSE_WORDS = {"thrust_cap": "Bouncing back after a deep fall", "thrust_c": "Bouncing back", "confirmed": "Rising together", "fading": "Losing steam",
+               "washout": "Below trend", "neutral": "No clear signal"}   # dev-47 G7 (task #537): the calmer words; the codes stay
 THRUST_STATES = {"thrust_c", "thrust_cap"}
-CORNER_NAMES = {"ahead_gaining": "Ahead and gaining", "ahead_slowing": "Ahead but slowing", "behind_gaining": "Behind but gaining", "behind_slipping": "Behind and slipping"}
+CORNER_NAMES = {"ahead_gaining": "Ahead and gaining", "ahead_slowing": "Ahead but slowing", "behind_gaining": "Behind but gaining", "behind_slipping": "Behind and slowing"}
 FLAG_NAMES = {2: "Full flag", 1: "Early flag"}
 PEERS = ("Leader", "In line", "Laggard")
 FIELDS = ("sr_industry", "sr_slug", "sr_rank", "sr_ranked", "sr_rank_4w", "sr_corner", "sr_rotation", "sr_weeks", "sr_pulse", "sr_pulse_code", "sr_above50",
@@ -139,6 +139,16 @@ def load(rel: Optional[Path] = None) -> Optional[Dict[str, Any]]:
                 "by": build(board, rotation if isinstance(rotation, dict) else None, pages)}
     except Exception:
         log.warning("the sector reading was not read: the sector screens and columns stay blank tonight", exc_info=True)
+        return None
+
+
+def board_date(rel: Optional[Path] = None) -> Optional[str]:
+    """Task #555: the date of the live Sector Pulse board alone (the presets job's probe asks it), or None. Never raises."""
+    try:
+        rel = rel or sd.live_release()
+        board = sd.read_json(rel / "sectors" / "_board.json") if rel is not None else None
+        return str(board.get("date")) if isinstance(board, dict) and board.get("date") else None
+    except Exception:
         return None
 
 

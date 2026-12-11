@@ -46,6 +46,13 @@ log = logging.getLogger("finlit.mailer")
 FROM_NAME = "FinLit Ventures"
 FROM_ADDRESS = "contact@finlitventures.com"
 DISCLAIMER = "FinLit Ventures describes companies and funds from their filings and prices; this is not a recommendation. Information only, not investment advice."
+# Task #553 (the team's developer pack of 6 Dec 2026: "replace the logo in e-mails"): the designed ("html") mail opens with the FinLit lockup, the
+# pack's PNG for mail clients (01-logo/finlit-lockup-light@1x.png, 1212 x 367, served from the site's /brand/), drawn 160 x 48 on the white mail.
+# It is the only mail with a picture: personal notes, plain mails and the sign-in mails (auth/mailer.py) are text only and stay so.
+LOGO_URL = "https://finlitventures.com/brand/finlit-lockup-light@1x.png"
+LOGO_W, LOGO_H = 160, 48
+LOGO_HTML = (f'<p style="margin:0 0 22px"><a href="https://finlitventures.com" style="text-decoration:none"><img src="{LOGO_URL}" width="{LOGO_W}" '
+             f'height="{LOGO_H}" alt="FinLit Ventures" style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px"></a></p>')
 RATE_PER_SECOND = 8            # below the account's 14 a second, so other mail from the account still has room
 MAX_BATCH = 5000
 MAX_FILE_BYTES = 5 * 1024 * 1024
@@ -379,7 +386,7 @@ def build_message(subject: str, body: str, why: str, to: str, name: Optional[str
         paras += (f'<p style="margin:22px 0 8px"><a href="{escape(button_url.strip())}" style="display:inline-block;background:#1F6F50;color:#ffffff;'
                   f'text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px">{escape(button_text.strip())}</a></p>')
     html = (f'<!doctype html><html><body style="margin:0;padding:24px;background:#ffffff;font:15px/1.6 Arial,Helvetica,sans-serif;color:#1d1d1b">'
-            f'<div style="max-width:560px;margin:0 auto">{paras}'
+            f'<div style="max-width:560px;margin:0 auto">{LOGO_HTML}{paras}'
             f'<hr style="border:0;border-top:1px solid #e3e3e3;margin:24px 0 12px">'
             f'<p style="margin:0 0 6px;font-size:12px;color:#6b6b6b">{escape(why.strip())} <a href="{escape(unsub_url)}" style="color:#6b6b6b">Unsubscribe</a></p>'
             f'<p style="margin:0 0 6px;font-size:12px;color:#6b6b6b">{escape(DISCLAIMER)}</p>'
@@ -734,6 +741,10 @@ async def save_campaign(request: Request, body: CampaignIn, id: Optional[int] = 
     return out({"id": row["id"]} if row else {"detail": "No such mail"}, 200 if row else 404)
 
 
+# the Console's preview of a mail: nothing runs; the one picture a mail carries (the logo, task #553) is allowed from the site itself
+PREVIEW_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src https://finlitventures.com"
+
+
 @router.get("/admin/mail/campaigns/{cid}/preview")
 async def preview(request: Request, cid: int, ctx=Depends(admin_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
@@ -741,7 +752,7 @@ async def preview(request: Request, cid: int, ctx=Depends(admin_ctx)):
     if not k:
         return out({"detail": "No such mail"}, 404)
     m = message_for(k, "preview@example.com", admin_name(ctx), f"{request.app.state.settings.public_site_url}/api/mail/unsubscribe?t=preview")
-    return Response(content=preview_html(m), media_type="text/html", headers={**NO_STORE, "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'"})
+    return Response(content=preview_html(m), media_type="text/html", headers={**NO_STORE, "Content-Security-Policy": PREVIEW_CSP})
 
 
 class TestIn(BaseModel):
@@ -852,6 +863,34 @@ async def record_stop(request: Request, body: StopIn, _ctx=Depends(admin_ctx)):
         dropped = await conn.fetchval("WITH d AS (UPDATE mail_sends s SET status = 'skipped', error = 'address is unsubscribed' FROM mail_contacts c "
                                       "WHERE s.contact_id = c.id AND c.email = $1 AND s.status = 'queued' RETURNING 1) SELECT count(*) FROM d", e)
     return out({"status": "unsubscribed", "email": e, "droppedFromQueue": dropped})
+
+
+BLOG_LIST = "Blog newsletter"   # task #594: the list the blog's "One clear read on the market, every week" box fills (the admin's mail screen sends to it)
+SIGNUP_LIMIT = (5, 3600)        # sign-ups a visitor's address may make in an hour
+
+
+class SignupIn(BaseModel):
+    email: str = Field(max_length=254)
+
+
+@router.post("/mail/subscribe")
+async def blog_subscribe(request: Request, body: SignupIn):
+    """Task #594: the blog's newsletter box. A valid address goes on the mail list under "Blog newsletter"; an address already there keeps its row
+    and its status, so a person who unsubscribed is never put back by someone else typing their address. The answer is the same whether the
+    address was new or not (nobody learns who is on the list). Five sign-ups an hour from one visitor."""
+    ip = getattr(request.state, "client_ip", None) or (request.client.host if request.client else "unknown")
+    allowed, _retry = await request.app.state.limiter.hit("mail-signup", ip, SIGNUP_LIMIT[0], SIGNUP_LIMIT[1], fail_open=False)
+    if not allowed:
+        return out({"detail": "Too many sign-ups from here. Please try again in an hour."}, 429)
+    c = clean([{"email": body.email}])
+    if c["typos"]:
+        return out({"detail": "That address looks misspelt. Check the part after the @."}, 422)
+    if not c["good"]:
+        return out({"detail": "Enter a full email address, like you@example.com."}, 422)
+    e = next(iter(c["good"]))
+    async with request.app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO mail_contacts (email, source) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING", e, BLOG_LIST)
+    return out({"status": "subscribed"})
 
 
 @router.post("/admin/mail/resume")

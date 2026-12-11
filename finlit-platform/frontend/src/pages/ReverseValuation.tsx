@@ -5,13 +5,15 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { RowSkeleton } from "../components/ui";
+import { firstLoad } from "../lib/firstLoad";
 import { Gate } from "../components/Gate";
 import { FilterNote, SearchFilters, useIndexFilter } from "../components/SearchFilters";
 import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { apiGet, useSection, type ApiError, type Financials, type Glossary } from "../lib/api";
-import { nf } from "../lib/format";
+import { nf, dateFormat, fmtDate } from "../lib/format";
 import { around, enterpriseValue, expectedValue, fairValue, growthMarginGrid, marketEv, missScenarios, priceOf, scenario, solve, terminalShare, tornado, upsideScenarios, validateInputs, type Miss, type RvInputs, type SolveMode } from "../lib/reverseVal";
 import "../styles/dcf.css";   // the company search bar and its result list are the DCF page's (task #111): this page showed them unstyled when opened first
 import "../styles/reverse.css";
@@ -19,6 +21,11 @@ import { Info } from "../components/Info";
 import { CoLogo } from "../components/CoLogo";
 import { QUICK_PICKS, pushRvRecent, readRvRecent, type Recent } from "../lib/rvPick";
 import { codeText } from "../lib/companyLabel";
+import { activeSection } from "../lib/scrollSpy";
+import { capFirst } from "../lib/dots";
+import { useFeature } from "../lib/features";
+import { AssumePanel } from "../p1/assume/AssumePanel";
+import { reverseRows } from "../p1/assume/rows";
 
 type Company = { symbol: string; name: string | null; sector: string | null; price: number | null; priceAsOf: string | null; marketCap: number | null; shares: { diluted: number | null; implied: number | null }; netDebt: { value: number | null; period: string | null } };
 const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
@@ -26,11 +33,18 @@ const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
 ];
 const num = (s: string) => { const t = s.replace(/[,\s%x]/g, ""); return t === "" ? NaN : Number(t); };
 const f1 = (v: number | null | undefined, d = 1) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−" : "") + nf(Math.abs(v), d));
+const dayText = (iso: string) => { const d = new Date(iso.slice(0, 10) + "T00:00:00Z"); return Number.isNaN(d.getTime()) ? iso.slice(0, 10) : dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d); };
 const rs = (v: number | null | undefined, d = 0) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d));
 const cagr = (a: number, b: number, n: number) => (a > 0 && b > 0 && n > 0 ? (Math.pow(b / a, 1 / n) - 1) * 100 : null);
 const last = (xs: (number | null)[]) => { for (let i = xs.length - 1; i >= 0; i--) if (xs[i] != null) return i; return -1; };
 
 type Hist = { rev0: number; margin0: number; margin3: number | null; cagr5: number | null; period: string; years: number };
+/** The company's own figures the fields start from (and the page's fixed starting values): one place, used to fill the fields and to tell which ones the member changed. */
+function companyDefaults(c: Company, hist: Hist) {
+  const ev = (c.marketCap ?? 0) + (c.netDebt.value ?? 0), ebitda = hist.rev0 * (hist.margin0 / 100);
+  return { rev0: String(Math.round(hist.rev0)), margin0: f1(hist.margin0, 1).replace("−", "-"), marginN: f1(hist.margin3 ?? hist.margin0, 1).replace("−", "-"), exitMultiple: ebitda > 0 && ev > 0 ? f1(Math.min(60, Math.max(3, ev / ebitda)), 1) : "12", g: f1(hist.cagr5 ?? 10, 1).replace("−", "-") };
+}
+const FIXED_START = { r: "12", years: "10", taxPct: "25", depPct: "3", capexPct: "4", nwcPct: "10" };
 function historyOf(f: Financials | undefined): Hist | null {
   const pl = f?.yearly.pl; if (!pl) return null;
   const rev = pl.rows.revenue as (number | null)[] | undefined, op = pl.rows.operating_profit as (number | null)[] | undefined; if (!rev || !op) return null;
@@ -101,12 +115,12 @@ const METHOD = ["Revenue grows at the rate you set (or fades towards a long-run 
 type NavItem = { id: string; label: string; short: string; icon: string; sel: string; need: "company" | "solved"; about: string };
 const NAV: NavItem[] = [
   { id: "as", label: "Assumptions", short: "Inputs", icon: "pencil", sel: ".rv-as", need: "company", about: "Choose what to solve for and set growth, margin, exit multiple, discount rate and the other inputs. Each field shows the company's own history beside it." },
-  { id: "res", label: "Required Growth", short: "Required", icon: "growth", sel: ".rv-res", need: "company", about: "The answer: the revenue growth (or margin, multiple or return, if you solve for that) today's price needs, then how it compares with the company's own record and the implied return." },
-  { id: "miss", label: "Miss Scenarios", short: "Misses", icon: "decline", sel: ".rv-miss", need: "solved", about: "How the value per share and the return change if growth, margin, the exit multiple or the discount rate comes in below (or above) what the price needs." },
-  { id: "torn", label: "Price Drivers", short: "Drivers", icon: "bars", sel: ".rv-torn", need: "solved", about: "Which assumption the value depends on most: one shock at a time, ranked by how far it moves the value per share." },
-  { id: "ev", label: "Weighted Outcome", short: "Weighted", icon: "balance", sel: ".rv-ev", need: "solved", about: "A value per share weighted by how likely you think each case is. The weights are yours; the tool does not know the odds." },
-  { id: "gr", label: "Sensitivity Grid", short: "Grid", icon: "grid", sel: ".rv-gr", need: "solved", about: "Value per share for each pair of revenue growth and final EBITDA margin, with the cell the price needs outlined." },
-  { id: "dr", label: "Save & Export", short: "Export", icon: "download", sel: ".rv-dr", need: "company", about: "Every assumption with its source and date, a link that opens this exact view, and the working as a CSV." },
+  { id: "res", label: "Required growth", short: "Required", icon: "growth", sel: ".rv-res", need: "company", about: "The answer: the revenue growth (or margin, multiple or return, if you solve for that) today's price needs, then how it compares with the company's own record and the implied return." },
+  { id: "miss", label: "Miss scenarios", short: "Misses", icon: "decline", sel: ".rv-miss", need: "solved", about: "How the value per share and the return change if growth, margin, the exit multiple or the discount rate comes in below (or above) what the price needs." },
+  { id: "torn", label: "Price drivers", short: "Drivers", icon: "bars", sel: ".rv-torn", need: "solved", about: "Which assumption the value depends on most: one shock at a time, ranked by how far it moves the value per share." },
+  { id: "ev", label: "Weighted outcome", short: "Weighted", icon: "balance", sel: ".rv-ev", need: "solved", about: "A value per share weighted by how likely you think each case is. The weights are yours; the tool does not know the odds." },
+  { id: "gr", label: "Sensitivity grid", short: "Grid", icon: "grid", sel: ".rv-gr", need: "solved", about: "Value per share for each pair of revenue growth and final EBITDA margin, with the cell the price needs outlined." },
+  { id: "dr", label: "Save & export", short: "Export", icon: "download", sel: ".rv-dr", need: "company", about: "Every assumption with its source and date, a link that opens this exact view, and the working as a CSV." },
 ];
 const NAV_TOP = 64;   // the site header's height: the bar sticks just under it
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -135,15 +149,16 @@ export function SectionNav({ company, solved, why }: { company: boolean; solved:
   const ok = (n: NavItem) => (n.need === "company" ? company : solved);
   const off = (n: NavItem) => (ok(n) ? null : n.need === "company" || !company ? "Choose a company first." : why);
   const offset = () => NAV_TOP + (bar.current?.offsetHeight ?? 56) + 12;
-  // the marked section: the last one whose top has passed under the bar (the last one when the page is scrolled to the end)
+  // the marked section: the one in view under the bar (lib/scrollSpy; the last one when the page is scrolled to the end)
   useEffect(() => {
     let raf = 0;
     const spy = () => { raf = 0; if (Date.now() < lock.current) return;
       const live = NAV.filter(ok).map((n) => ({ n, el: document.querySelector<HTMLElement>(".rv " + n.sel) })).filter((x) => x.el);
       if (!live.length) { setOn(null); return; }
       const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      let cur: string | null = null;
-      for (const x of live) if (x.el!.getBoundingClientRect().top <= offset() + 8) cur = x.n.id;
+      // task #398 re-check (29 Nov): mark the section the reader is looking at, i.e. the last one whose top has passed a reading line a little below the
+      // bar (lib/scrollSpy), not the last one whose top reached the bar itself (that lagged one section behind)
+      let cur = activeSection(live.map((x) => ({ id: x.n.id, top: x.el!.getBoundingClientRect().top })), offset(), window.innerHeight);
       // task #398: Assumptions and Required Growth sit side by side with the same top; the one the reader chose stays marked while its top is still at the bar
       const ch = chosen.current ? live.find((x) => x.n.id === chosen.current) : undefined;
       if (ch) { const t = ch.el!.getBoundingClientRect().top; if (Math.abs(t - offset()) <= 40) cur = ch.n.id; else chosen.current = null; }
@@ -192,6 +207,11 @@ export function ReverseValuationPage() {
   const { has } = useUI();
   const [sp, setSp] = useSearchParams();
   const [sym, setSym] = useState<string | null>(sp.get("sym"));
+  // task #398 rework (29 Nov: "no changes are done till now"): the page opened empty, a search box and a greyed section bar, so none of the redesigned
+  // sections showed until a company was chosen. A Gold reader now lands on the company last opened here, else the first quick pick (Reliance), as the
+  // forecasting page does; a link with ?sym= still opens that company. Waits for the plan, so a visitor's page asks for nothing.
+  const gold = has("gold"), landed = useRef(false);
+  useEffect(() => { if (landed.current || !gold) return; landed.current = true; if (!sym) setSym(readRvRecent()[0]?.symbol ?? QUICK_PICKS[0].symbol); }, [gold, sym]);
   const [q, setQ] = useState("");
   const sf = useIndexFilter(true), hits = useMemo(() => sf.search(q, 8), [sf.search, q]);
   const co = useQuery<Company, ApiError>({ queryKey: ["dcf-company", sym], queryFn: () => apiGet(`/api/dcf/company/${encodeURIComponent(sym as string)}`), enabled: !!sym && has("gold"), retry: false, staleTime: 300_000 });
@@ -214,6 +234,8 @@ export function ReverseValuationPage() {
   const [cell, setCell] = useState<{ ri: number; ci: number } | null>(null);   // task #398: a tapped grid cell's detail (a phone has no hover)
   const restored = useRef<Record<string, string> | null>(null);
   const [v, setV] = useState({ marginN: "", exitMultiple: "", r: "12", g: "", years: "10", margin0: "", rev0: "", taxPct: "25", depPct: "3", capexPct: "4", nwcPct: "10" });
+  const assumeOn = useFeature("p1_assume");   // task #621, pack 05: "What this number assumes" with the result (off: the page exactly as before)
+  const srcRef = useRef<HTMLDetailsElement>(null);
   const set = (k: keyof typeof v) => (x: string) => setV((s) => ({ ...s, [k]: x }));
   useEffect(() => { setSp((p) => { const n = new URLSearchParams(p); if (sym) n.set("sym", sym); else n.delete("sym"); return n; }, { replace: true }); }, [sym]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {      // a shared link brings the assumptions back
@@ -225,8 +247,7 @@ export function ReverseValuationPage() {
   useEffect(() => {
     if (!c || !hist) return;
     if (restored.current) { restored.current = null; return; }      // the first load after a shared link keeps the link's own assumptions
-    const ev = (c.marketCap ?? 0) + (c.netDebt.value ?? 0), ebitda = hist.rev0 * (hist.margin0 / 100);
-    setV((s) => ({ ...s, rev0: String(Math.round(hist.rev0)), margin0: f1(hist.margin0, 1).replace("−", "-"), marginN: f1(hist.margin3 ?? hist.margin0, 1).replace("−", "-"), exitMultiple: ebitda > 0 && ev > 0 ? f1(Math.min(60, Math.max(3, ev / ebitda)), 1) : "12", g: f1(hist.cagr5 ?? 10, 1).replace("−", "-") }));
+    setV((s) => ({ ...s, ...companyDefaults(c, hist) }));
   }, [c?.symbol, hist?.period]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const shares = c ? (c.shares.diluted ?? c.shares.implied ?? NaN) : NaN;
@@ -280,7 +301,8 @@ export function ReverseValuationPage() {
         <nav className="rv-tools" aria-label="Valuation tools"><span>Valuation tools</span><Link to="/dcf">DCF valuation</Link><Link to="/reverse-valuation" aria-current="page" className="on">Reverse valuation</Link><Link to="/compare">Compare companies</Link></nav>
         <Gate tier="gold" title="Reverse valuation" points={["Solve for the growth, margin, exit multiple or return a price assumes", "Miss scenarios and a growth × margin grid", "Every assumption on screen"]}>
           <SectionNav company={!!(inputs && hist)} solved={!!solvedInputs} why={out?.why ?? (problems.length ? "Fix the assumptions to see this section." : "Shown once today's price can be solved.")} />
-          <section className="card rv-co" aria-label="Choose a company">
+          <section className={"card rv-co" + (c ? " has-co" : "")} aria-label="Choose a company">
+            <div className="rv-co-l">
             <label className="dcf-search"><Icon name="search" /><span className="sr-only">Search a company</span>
               <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Company name or NSE symbol" autoComplete="off" spellCheck={false} maxLength={60} onKeyDown={(e) => { if (e.key === "Enter" && hits[0]) { e.preventDefault(); setSym(hits[0][0]); setQ(""); } }} /></label>
             <SearchFilters variant="panel" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />
@@ -295,12 +317,22 @@ export function ReverseValuationPage() {
                   <CoLogo symbol={r.symbol} name={r.name} size={20} inline /><b>{r.name}</b><small className="mono faint">{r.symbol}</small></button></li>)}</ul></div>}
             </div>}
             {!sym && <p className="muted rv-empty">Choose a listed company to start. Its price, market value, net debt, shares and the last years of revenue and operating profit are loaded for you; every field stays editable.</p>}
-            {(co.isFetching || fin.isFetching) && <p className="muted" aria-live="polite">Loading {sym}…</p>}
             {co.isError && <p className="formerr" role="alert">{(co.error?.body?.detail as string) || "Could not load this company's figures."}</p>}
-            {c && <div className="rv-head"><div><b>{c.name ?? c.symbol}</b> <span className="mono faint">{codeText(c.symbol)}</span>{c.sector && <small>{c.sector}</small>}</div><div className="rv-px"><b>{rs(c.price, 2)}</b><small>Mkt cap {rs(c.marketCap)} Cr · EV {rs(inputs ? marketEv(inputs) : null)} Cr{c.priceAsOf ? ` · ${c.priceAsOf.slice(0, 10)}` : ""}</small></div></div>}
             {c && !fin.isFetching && !hist && <p className="formerr" role="alert">This company has no yearly revenue and operating profit in our data, so a reverse valuation cannot be built. Banks, insurers and companies without a profit history need other models.</p>}
+            </div>
+            {/* task #398 rework: the company card beside the search, as in the brief's page (name, sector, the share price large with its date, market value
+                and enterprise value); it was a one-line strip under the quick picks */}
+            {c && <aside className="rv-cc" aria-label={`${c.name ?? c.symbol}: price and value`}>
+              <div className="rv-cc-n"><CoLogo symbol={c.symbol} name={c.name ?? c.symbol} size={28} inline /><div><b>{c.name ?? c.symbol}</b> <span className="mono faint">{codeText(c.symbol)}</span>{c.sector && <small>{c.sector}</small>}</div></div>
+              <p className="rv-cc-p"><b>{rs(c.price, 2)}</b><small>Share price{c.priceAsOf ? ` · ${capFirst(dayText(c.priceAsOf))}` : ""}</small></p>
+              <dl className="rv-cc-d"><div><dt>Market cap</dt><dd>{rs(c.marketCap)} Cr</dd></div><div><dt>Enterprise value<Tip k="ev" /></dt><dd>{rs(inputs ? marketEv(inputs) : null)} Cr</dd></div></dl>
+            </aside>}
           </section>
 
+          {/* task #542 (M9b, M25): row skeletons stand in for the result while the company's figures load (about 10 s for a report not yet built), with
+              the message inside the box; it goes the moment there is a result. It used to be a "Loading RELIANCE…" line that followed isFetching, so a
+              background refresh of figures already shown left it on screen under the result. */}
+          {sym && !(inputs && hist) && firstLoad(co, fin) && <RowSkeleton style={{ marginTop: 16 }} label={`Loading the figures for ${sym}… A company opened for the first time can take about 10 seconds.`} rows={7} rowHeight={44} />}
           {inputs && hist && (
             <>
               <div className="rv-grid">
@@ -312,13 +344,13 @@ export function ReverseValuationPage() {
                   <Field label="EBITDA margin, final year" tip="margin" hint={hist.margin3 != null ? `3Y avg ${f1(hist.margin3)}%` : undefined} unit="%" value={mode === "margin" ? f1(need) : v.marginN} onChange={set("marginN")} solved={mode === "margin"} error={problems.find((p) => p.field === "marginN")?.text} />
                   <Field label="Exit multiple (EV/EBITDA)" tip="exit" unit="x" value={mode === "multiple" ? f1(need) : v.exitMultiple} onChange={set("exitMultiple")} solved={mode === "multiple"} error={problems.find((p) => p.field === "exitMultiple")?.text} />
                   <Field label="Discount rate (required return)" tip="disc" unit="%" value={mode === "return" ? f1(need) : v.r} onChange={set("r")} solved={mode === "return"} error={problems.find((p) => p.field === "r")?.text} />
-                  <label className="rv-f"><span><span className="rv-fl">Forecast window<Tip k="window" /></span></span><span className="rv-in"><select value={v.years} onChange={(e) => set("years")(e.target.value)} aria-label="Forecast window"><option value="5">5 years</option><option value="10">10 years</option></select></span></label>
+                  <div className="rv-f"><label><span><span className="rv-fl">Forecast window<Tip k="window" /></span></span><span className="rv-in"><select value={v.years} onChange={(e) => set("years")(e.target.value)} aria-label="Forecast window"><option value="5">5 years</option><option value="10">10 years</option></select></span></label></div>
                   <button type="button" className="btn primary rv-calc" onClick={() => document.getElementById("rv-res-h")?.scrollIntoView({ behavior: "smooth", block: "start" })}><Icon name="gauge" /> Calculate reverse valuation</button>
                   <p className="rv-note">Results update as you change a field. Every field starts from the company's own reported figures.</p>
                   <details className="rv-adv"><summary>Shape of the forecast</summary>
-                    <label className="rv-f"><span>Growth path</span><span className="rv-in"><select value={opt.growthPath} onChange={(e) => setOpt((o) => ({ ...o, growthPath: e.target.value as "steady" | "fade" }))}><option value="steady">Steady every year</option><option value="fade">Fades towards the long-run rate</option></select></span></label>
-                    <label className="rv-f"><span>Margin path</span><span className="rv-in"><select value={opt.marginPath} onChange={(e) => setOpt((o) => ({ ...o, marginPath: e.target.value as "straight" | "scurve" }))}><option value="straight">Straight line</option><option value="scurve">S-curve (slow, quick, slow)</option></select></span></label>
-                    <label className="rv-f"><span>Value after the last year</span><span className="rv-in"><select value={opt.terminal} onChange={(e) => setOpt((o) => ({ ...o, terminal: e.target.value as "multiple" | "perpetuity" }))}><option value="multiple">Exit multiple</option><option value="perpetuity">Growth in perpetuity</option></select></span></label>
+                    <div className="rv-f"><label><span><span className="rv-fl">Growth path</span></span><span className="rv-in"><select value={opt.growthPath} onChange={(e) => setOpt((o) => ({ ...o, growthPath: e.target.value as "steady" | "fade" }))}><option value="steady">Steady every year</option><option value="fade">Fades towards the long-run rate</option></select></span></label></div>
+                    <div className="rv-f"><label><span><span className="rv-fl">Margin path</span></span><span className="rv-in"><select value={opt.marginPath} onChange={(e) => setOpt((o) => ({ ...o, marginPath: e.target.value as "straight" | "scurve" }))}><option value="straight">Straight line</option><option value="scurve">S-curve (slow, quick, slow)</option></select></span></label></div>
+                    <div className="rv-f"><label><span><span className="rv-fl">Value after the last year</span></span><span className="rv-in"><select value={opt.terminal} onChange={(e) => setOpt((o) => ({ ...o, terminal: e.target.value as "multiple" | "perpetuity" }))}><option value="multiple">Exit multiple</option><option value="perpetuity">Growth in perpetuity</option></select></span></label></div>
                     <Field label="Long-run growth" hint="used by the fade and the perpetuity" unit="%" value={termG} onChange={setTermG} />
                   </details>
                   <details className="rv-adv"><summary>Other assumptions and sources</summary>
@@ -344,13 +376,20 @@ export function ReverseValuationPage() {
                       <div><b>{N} years</b><small>Forecast window <Tip k="window" /></small></div>
                     </div></> : <p className="rv-none" role="status">{out?.why ?? (problems.length ? problems.map((p) => p.text).join(" ") : "Fill in the assumptions to see the result.")}</p>}
                 </section>
+                {assumeOn && c && hist && solvedInputs && need != null && (() => {
+                  const def: Record<string, string> = { ...FIXED_START, ...companyDefaults(c, hist) }, mineK = (k: keyof typeof v) => num(v[k]) !== num(def[k]);
+                  const rows = reverseRows({ name: c.name ?? c.symbol, price, priceAsOf: c.priceAsOf, marketCap: c.marketCap, netDebt: solvedInputs.netDebt, netDebtPeriod: c.netDebt.period, shares: solvedInputs.shares, period: hist.period, mode, need, reqLabel, reqUnit,
+                    s: solvedInputs, terminal: opt.terminal, termG, growthPath: opt.growthPath, marginPath: opt.marginPath, f1, rs, day: fmtDate,
+                    yours: { rev0: mineK("rev0"), margin0: mineK("margin0"), marginN: mineK("marginN"), g: mineK("g"), exitMultiple: mineK("exitMultiple"), r: mineK("r"), years: mineK("years"), taxPct: mineK("taxPct"), depPct: mineK("depPct"), capexPct: mineK("capexPct"), nwcPct: mineK("nwcPct") } });
+                  return <AssumePanel rows={rows} tool="reverse" target={() => srcRef.current} before={() => { if (srcRef.current) srcRef.current.open = true; }} />;
+                })()}
 
                 {solvedInputs && (
                   <>
                     <section className="card rv-real" aria-labelledby="rv-real-h">
                       <h3 id="rv-real-h">Is it realistic?<Tip k="required" /></h3>
                       <p className="rv-sub">The value the price needs, against what the company has done.</p>
-                      {histRef != null && need != null ? (() => { const mx = Math.max(Math.abs(histRef), Math.abs(need), 1) * 1.15; const bar = (x: number, cls: string, lab: string, tip: string) => <div className={"rv-bar " + cls} key={lab}><i style={{ height: `${Math.max(3, (Math.abs(x) / mx) * 100)}%` }} /><b>{f1(x)}%</b><span>{lab}</span><u>{tip}</u></div>;
+                      {histRef != null && need != null ? (() => { const mx = Math.max(Math.abs(histRef), Math.abs(need), 1) * 1.15; const bar = (x: number, cls: string, lab: string, tip: string) => <div className={"rv-bar " + cls} key={lab}><span className="rv-bp"><b>{f1(x)}%</b><i style={{ height: `${Math.max(3, (Math.abs(x) / mx) * 100)}%` }} /></span><span>{lab}</span><u>{tip}</u></div>;
                         return <div className="rv-bars" role="img" aria-label={`Required ${f1(need)} percent against the company's own ${f1(histRef)} percent`}>{bar(histRef, "h", mode === "growth" ? `Company (last ${hist.years}Y CAGR)` : "Company (3Y average)", "history")}{bar(need, "n", "Required", "what the price needs")}</div>; })()
                         : <p className="rv-sub">{mode === "multiple" ? `The company trades today at ${f1(marketEv(inputs) / (hist.rev0 * hist.margin0 / 100))}x its latest EBITDA.` : "No history to compare this value with."}</p>}
                       {histRef != null && need != null && <p className="rv-sub rv-verdict">{need > histRef + 2 ? `The price needs ${f1(need - histRef)} points more than the company has delivered.` : need < histRef - 2 ? `The price needs ${f1(histRef - need)} points less than the company has delivered.` : "The price needs about what the company has delivered."}</p>}
@@ -422,16 +461,16 @@ export function ReverseValuationPage() {
                 <div className="rv-share"><button type="button" className="btn primary" onClick={exportCsv} disabled={!solvedInputs}><Icon name="download" /> {saved ? "Working downloaded" : "Download working CSV"}</button>
                   <button type="button" className="btn" onClick={copy}><Icon name="clipboard" /> {copied ? "Link copied" : "Copy a link to this view"}</button>
                   <span className="sr-only" aria-live="polite">{saved ? "The working was downloaded as a CSV file." : copied ? "The link to this view was copied." : ""}</span></div>
-                <details><summary>Every assumption, its source and the date</summary>
+                <details ref={srcRef}><summary>Every assumption, its source and the date</summary>
                   <div className="tw"><table><thead><tr><th>Input</th><th className="r">Value</th><th>Source</th></tr></thead><tbody>
-                    <tr><th scope="row">Price</th><td className="r">{rs(price, 2)}</td><td>Latest price{c?.priceAsOf ? `, ${c.priceAsOf.slice(0, 10)}` : ""}</td></tr>
+                    <tr><th scope="row">Price</th><td className="r">{rs(price, 2)}</td><td>Latest price{c?.priceAsOf ? `, ${fmtDate(c.priceAsOf.slice(0, 10))}` : ""}</td></tr>
                     <tr><th scope="row">Market value</th><td className="r">{rs(c?.marketCap ?? null)} Cr</td><td>Price times shares</td></tr>
                     <tr><th scope="row">Net debt</th><td className="r">{rs(inputs.netDebt)} Cr</td><td>Borrowings less cash{c?.netDebt.period ? `, ${c.netDebt.period}` : ""}; leases are not added</td></tr>
                     <tr><th scope="row">Shares</th><td className="r">{f1(inputs.shares, 2)} crore</td><td>Diluted where reported</td></tr>
                     <tr><th scope="row">Revenue today</th><td className="r">{rs(inputs.rev0)} Cr</td><td>Reported, {hist.period}</td></tr>
                     <tr><th scope="row">EBITDA margin today</th><td className="r">{f1(inputs.margin0)}%</td><td>Operating profit over revenue, {hist.period}; before stock-based pay</td></tr>
-                    <tr><th scope="row">Tax, depreciation, capex, working capital</th><td className="r">{f1(inputs.taxPct, 0)}% · {f1(inputs.depPct, 0)}% · {f1(inputs.capexPct, 0)}% · {f1(inputs.nwcPct, 0)}%</td><td>Defaults, editable above</td></tr>
-                    <tr><th scope="row">Growth, margin, value after the last year</th><td className="r">{opt.growthPath === "fade" ? "fading" : "steady"} · {opt.marginPath === "scurve" ? "S-curve" : "straight"} · {opt.terminal === "multiple" ? "exit multiple" : `perpetuity ${termG}%`}</td><td>Your choice</td></tr></tbody></table></div></details>
+                    <tr><th scope="row">Tax, depreciation, capex, working capital</th><td className="r">{f1(inputs.taxPct, 0)}% · {capFirst(f1(inputs.depPct, 0))}% · {capFirst(f1(inputs.capexPct, 0))}% · {capFirst(f1(inputs.nwcPct, 0))}%</td><td>Defaults, editable above</td></tr>
+                    <tr><th scope="row">Growth, margin, value after the last year</th><td className="r">{opt.growthPath === "fade" ? "fading" : "steady"} · {opt.marginPath === "scurve" ? "S-curve" : "Straight"} · {capFirst(opt.terminal === "multiple" ? "Exit multiple" : `Perpetuity ${termG}%`)}</td><td>Your choice</td></tr></tbody></table></div></details>
               </section>
               <p className="faint rv-foot">Reverse valuation shows what a price assumes from the company's reported figures and the assumptions on this page. It is not a forecast, a target price or a recommendation. Information only, not investment advice. Check: the projected value at the solved inputs (intrinsic value<Tip k="intrinsic" />) is {solvedInputs ? `${rs(fairValue(solvedInputs), 2)} per share, equal to today's ${rs(price, 2)}` : "shown when a solution exists"}; enterprise value<Tip k="ev" /> {solvedInputs ? `${rs(enterpriseValue(solvedInputs))} Cr` : "—"}.</p>
             </>

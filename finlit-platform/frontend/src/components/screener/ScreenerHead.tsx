@@ -12,7 +12,7 @@ import { useIsGold } from "../../lib/planGate";
 import { faqForPath } from "../../lib/pageFaqs";
 import { tabClass } from "../ui";
 import { faqAnchor } from "../PageFaqs";
-import { TierChip } from "../Gate";
+import { LockTier } from "../Gate";
 import type { Plan } from "../../lib/ui";
 import "../../styles/sectors-pack.css";
 import "../../styles/screeners243.css";
@@ -61,7 +61,7 @@ export function ScreenerHead({ title, tier, desc, date, how, children }: {
   return (
     <header className="sp sp-head xsh card" aria-labelledby="xsh-h1">
       <p className="sp-eyebrow">Research · Find stocks</p>
-      <div className="xsh-h1"><h1 id="xsh-h1" className="ui-title">{title}</h1>{tier && tier !== "basic" ? <TierChip tier={tier} /> : null}</div>
+      <div className="xsh-h1"><h1 id="xsh-h1" className="ui-title">{title}</h1>{/* task #542 item 16: the plan tag only when this reader's plan does not include the page */}{tier && tier !== "basic" ? <LockTier tier={tier} /> : null}</div>
       <p className="sp-desc">{desc}</p>
       <ScreenerBoxes />
       <div className="sp-head-bar xsh-bar">

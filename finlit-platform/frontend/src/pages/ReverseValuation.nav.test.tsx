@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const st = vi.hoisted(() => ({ fin: null as unknown }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: vi.fn(), toast: vi.fn() }), TIER: { gold: { n: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null, usePlanLocked: () => false }));
 vi.mock("../components/PageHeader", () => ({ PageHeader: () => <header /> }));
 vi.mock("../components/Info", () => ({ Info: ({ g }: { g?: { label: string; what: string; note?: string } }) => (g ? <button type="button" className="info" aria-label={`What is ${g.label}?`} data-what={g.what} data-note={g.note ?? ""}>i</button> : null) }));
 vi.mock("../components/SearchFilters", () => ({
@@ -27,7 +27,7 @@ const years = (n: number) => Array.from({ length: n }, (_, i) => `FY${20 + i}`);
 
 const fin = (rev: number[], op: number[]) => ({ yearly: { pl: { unit: "Cr", period: "year", periods: years(rev.length), periodEnds: [], rows: { revenue: rev, operating_profit: op } } } });
 const open = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/reverse-valuation?sym=ABC"]}><ReverseValuationPage /></MemoryRouter></QueryClientProvider>);
-const NAMES = ["Assumptions", "Required Growth", "Miss Scenarios", "Price Drivers", "Weighted Outcome", "Sensitivity Grid", "Save & Export"];
+const NAMES = ["Assumptions", "Required growth", "Miss scenarios", "Price drivers", "Weighted outcome", "Sensitivity grid", "Save & export"];
 const btn = (n: string) => [...document.querySelectorAll<HTMLButtonElement>(".rv-sn .rv-snb")].find((b) => b.getAttribute("aria-label") === n) as HTMLButtonElement;
 const good = () => fin([600, 700, 820, 950, 1100, 1250], [100, 125, 150, 175, 205, 240]);
 
@@ -56,7 +56,7 @@ describe("reverse valuation section bar (task #188)", () => {
     await waitFor(() => expect(screen.getByRole("heading", { name: "Miss scenarios" })).toBeTruthy());
     const before = document.querySelector(".rv")!.innerHTML.replace(/<nav[\s\S]*?<\/nav>/, "");
     const spy = vi.fn(); window.scrollTo = spy as unknown as typeof window.scrollTo;
-    const targets: Record<string, string> = { "Assumptions": ".rv-as", "Required Growth": ".rv-res", "Miss Scenarios": ".rv-miss", "Price Drivers": ".rv-torn", "Weighted Outcome": ".rv-ev", "Sensitivity Grid": ".rv-gr", "Save & Export": ".rv-dr" };
+    const targets: Record<string, string> = { "Assumptions": ".rv-as", "Required growth": ".rv-res", "Miss scenarios": ".rv-miss", "Price drivers": ".rv-torn", "Weighted outcome": ".rv-ev", "Sensitivity grid": ".rv-gr", "Save & export": ".rv-dr" };
     for (const n of NAMES) {
       expect(document.querySelector(".rv " + targets[n])).toBeTruthy();
       expect(btn(n).getAttribute("data-target")).toBe(".rv " + targets[n]);
@@ -74,7 +74,7 @@ describe("reverse valuation section bar (task #188)", () => {
     render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/reverse-valuation"]}><ReverseValuationPage /></MemoryRouter></QueryClientProvider>);
     for (const n of NAMES) { expect(btn(n).getAttribute("aria-disabled")).toBe("true"); expect(btn(n).title).toBe("Choose a company first."); }
     const spy = vi.fn(); window.scrollTo = spy as unknown as typeof window.scrollTo;
-    fireEvent.click(btn("Miss Scenarios"));
+    fireEvent.click(btn("Miss scenarios"));
     expect(spy).not.toHaveBeenCalled();
   });
 });

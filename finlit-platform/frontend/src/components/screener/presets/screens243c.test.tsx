@@ -44,18 +44,19 @@ describe("a new screen", () => {
     expect([...container.querySelectorAll("b")].map((b) => b.textContent)).toEqual(["What it shows", "How to use it"]);
     expect(screen.getAllByRole("listitem").map((l) => l.textContent)).toEqual(about.use);
   });
-  it("its card carries a green NEW tag and 'new screen'", () => {
+  it("its card shows its NEW badge (task #555, B1.1, which brings back what task #542 item 9 took off)", () => {
     const p = { id: "promoter-buying", name: "Promoter buying, sound rating", group: "ownership", cardText: "x", count: 10, asOf: "2026-11-19", status: "live", blockedReason: null, chips: [], howItWorks: [], locked: false, isNew: true, about } as Preset;
     const g = { id: "ownership", name: "Ownership", presets: [p] } as PresetGroup;
     render(<Card p={p} group={g} on={false} planName="Gold" onPick={() => {}} />);
     const btn = screen.getByRole("button");
+    expect(btn.querySelector(".rms-m")).toBeNull();
     expect(btn.querySelector(".rms-new")!.textContent).toBe("NEW");
-    expect(btn.querySelector(".rms-m")!.textContent).toBe("10 companies");      // task #325: the NEW tag says it
+    expect(btn.querySelector(".rms-t")!.textContent).toBe("Promoter buying, sound ratingNEW");
   });
   it("its only saved list shows the first-list pill, and Left the list says none yet", () => {
     const s = [{ date: "2026-11-19", count: 10, joined: null, left: null, prev: null, rulesUpdated: false, status: "first" as const, saved: true }];
     render(<DateBar sessions={s} asOn={null} setAsOn={() => {}} list={{ date: "2026-11-19", latest: "2026-11-19", count: 10, joined: null, left: null, prev: null, first: "2026-11-19", rulesUpdated: false }} />);
-    expect(document.querySelector(".psx3-pill")!.textContent).toBe("New screen · first list, after the 19 Nov close");
+    expect(document.querySelector(".psx3-pill")!.textContent).toBe("New screen · First list, after the 19 Nov close");
     cleanup();
     render(<MemoryRouter><LeftDrop rows={[]} counts={{ on: 0, upto: 0, after: 0 }} asOn={null} latest="2026-11-19" first="2026-11-19" mode="on" setMode={() => {}} /></MemoryRouter>);
     expect(document.querySelector("details.psx3-left summary")!.textContent).toBe("Left the listNone yet. This is the screen's first list.");

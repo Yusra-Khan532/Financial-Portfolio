@@ -1,0 +1,592 @@
+{
+  "note": "Menu structure used by the prototype (developer file 43). Links and descriptions were taken from the live site on 1 Dec 2026. The info text is what the i button shows.",
+  "groups": [
+    {
+      "order": 1,
+      "id": "dash",
+      "railLabel": "Dashboard",
+      "label": "Dashboard",
+      "description": "Your day at a glance: prices, alerts and scores of what you follow",
+      "icon": "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
+      "topBar": "Dashboard",
+      "link": "/dashboard",
+      "pages": []
+    },
+    {
+      "order": 2,
+      "id": "portfolio",
+      "railLabel": "Portfolio",
+      "label": "My portfolio & watchlists",
+      "description": "Your holdings, watchlists and alerts",
+      "icon": "M4 7h16v12H4z M9 7V5h6v2 M4 12h16",
+      "topBar": "My portfolio",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "my-investments",
+          "name": "All my investments",
+          "link": "/my-investments",
+          "info": "Your shares, mutual funds and ETFs together, looked through to the companies inside",
+          "badge": "new"
+        },
+        {
+          "order": 2,
+          "id": "holdings",
+          "name": "Equity portfolio",
+          "link": "/holdings",
+          "info": "Score and mix of the shares you hold",
+          "badge": null
+        },
+        {
+          "order": 3,
+          "id": "mf-portfolio",
+          "name": "MF portfolio",
+          "link": "/mf-portfolio",
+          "info": "Score, value and returns of the mutual funds you hold",
+          "badge": null
+        },
+        {
+          "order": 4,
+          "id": "etf-portfolio",
+          "name": "ETF portfolio",
+          "link": "/etf-portfolio",
+          "info": "What your ETFs track and cost, what sits inside them and how risky they are together",
+          "badge": "new"
+        },
+        {
+          "order": 5,
+          "id": "watchlist",
+          "name": "Watchlists",
+          "link": "/watchlist",
+          "info": "Follow stocks in named lists",
+          "badge": null
+        },
+        {
+          "order": 6,
+          "id": "alerts",
+          "name": "Alerts",
+          "link": "/alerts",
+          "info": "Price, signals, scores and filings",
+          "badge": "24 new"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "find",
+      "railLabel": "Find",
+      "label": "Find stocks",
+      "description": "Screeners, themes and what big investors hold",
+      "icon": "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20 20l-4-4",
+      "topBar": "Research",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "screener",
+          "name": "Stock screener",
+          "link": "/screener",
+          "info": "Filter every listed company by size, valuation, growth and debt",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "advanced",
+          "name": "Advanced stock screener",
+          "link": "/advanced-score-screener",
+          "info": "Every listed company with its Prism score: four financial-health parts and two technical views",
+          "badge": "gold"
+        },
+        {
+          "order": 3,
+          "id": "query",
+          "name": "Query builder",
+          "link": "/query-builder",
+          "info": "Type a rule like P/E < 15, get the companies; your baskets on the same page",
+          "badge": null
+        },
+        {
+          "order": 4,
+          "id": "discover",
+          "name": "Discover",
+          "link": "/discover",
+          "info": "Companies by what they are building: themes, filings, sectors",
+          "badge": null
+        },
+        {
+          "order": 5,
+          "id": "superinvestors",
+          "name": "Superinvestor portfolios",
+          "link": "/superinvestors",
+          "info": "What named investors of 1% or more hold, from company filings",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "company",
+      "railLabel": "Company",
+      "label": "Analyse a company",
+      "description": "One company in depth: report, rating, financials, forecasts",
+      "icon": "M5 20V10 M12 20V4 M19 20v-7 M3 20h18",
+      "topBar": "Research",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "research",
+          "name": "Company report",
+          "link": "/research",
+          "info": "A report for every listed company: score, financials, ratios",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "timeline",
+          "name": "Company timeline",
+          "link": "/timeline",
+          "info": "Filings, news and presentations with filters, and their sentiment",
+          "badge": "new"
+        },
+        {
+          "order": 3,
+          "id": "prism",
+          "name": "FinLit Prism",
+          "link": "/prism",
+          "info": "A company's financial health rated in four parts",
+          "badge": "gold"
+        },
+        {
+          "order": 4,
+          "id": "outlook",
+          "name": "Profit and revenue forecasting",
+          "link": "/outlook",
+          "info": "Revenue and profit estimates from a company's own history and its sector",
+          "badge": "gold"
+        },
+        {
+          "order": 5,
+          "id": "stress",
+          "name": "Stress Lab",
+          "link": "/research/stress-lab",
+          "info": "How a shock to crude, the rupee or rates would move a company's earnings",
+          "badge": null
+        },
+        {
+          "order": 6,
+          "id": "documents",
+          "name": "Annual reports & presentations",
+          "link": "/documents",
+          "info": "Annual reports and investor presentations of listed companies",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "compare",
+      "railLabel": "Compare",
+      "label": "Compare & chart",
+      "description": "Companies side by side, and any figure on a chart",
+      "icon": "M4 17l5-5 4 3 7-8 M14 7h6v6",
+      "topBar": "Research",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "compare",
+          "name": "Compare companies",
+          "link": "/compare",
+          "info": "Two to four companies side by side, in charts",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "graphs",
+          "name": "Chart builder",
+          "link": "/graphs",
+          "info": "Combine metrics in side-by-side charts",
+          "badge": null
+        },
+        {
+          "order": 3,
+          "id": "correlation",
+          "name": "Correlation charts",
+          "link": "/graphs/advanced",
+          "info": "How two measures move together, with tested trend lines",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "id": "calc",
+      "railLabel": "Calculators",
+      "label": "Valuation & SIP calculators",
+      "description": "Fair value, P/E, DCF, SIP growth, XIRR, Sharpe and Sortino",
+      "icon": "M6 3h12v18H6z M9 7h6 M9 12h.01 M12 12h.01 M15 12h.01 M9 16h.01 M12 16h.01 M15 16h.01",
+      "topBar": "Research",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "eps",
+          "name": "P/E, EPS & PEG calculator",
+          "link": "/eps-calculator",
+          "info": "Estimate earnings per share and explore P/E and PEG",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "dcf",
+          "name": "DCF valuation calculator",
+          "link": "/dcf",
+          "info": "Estimate intrinsic value using projected future cash flows",
+          "badge": "gold"
+        },
+        {
+          "order": 3,
+          "id": "reverse",
+          "name": "Reverse valuation",
+          "link": "/reverse-valuation",
+          "info": "Solve for the growth, margin, exit multiple or return today's price assumes",
+          "badge": "gold"
+        },
+        {
+          "order": 4,
+          "id": "sip",
+          "name": "SIP calculator",
+          "link": "/sip-calculator",
+          "info": "Project potential wealth creation through monthly investments",
+          "badge": null
+        },
+        {
+          "order": 5,
+          "id": "xirr",
+          "name": "XIRR calculator",
+          "link": "/xirr-calculator",
+          "info": "The yearly return on SIPs, lump sums and withdrawals made on different dates",
+          "badge": null
+        },
+        {
+          "order": 6,
+          "id": "sharpe",
+          "name": "Sharpe ratio calculator",
+          "link": "/sharpe-ratio-calculator",
+          "info": "Return above the risk-free rate for each unit of volatility",
+          "badge": null
+        },
+        {
+          "order": 7,
+          "id": "sortino",
+          "name": "Sortino ratio calculator",
+          "link": "/sortino-ratio-calculator",
+          "info": "Return above a minimum for each unit of downside, counting only the falls",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "id": "markets",
+      "railLabel": "Markets",
+      "label": "Markets & economy",
+      "description": "Sectors, FII and DII money, the economy, commodities",
+      "icon": "M3 12h4l3-7 4 14 3-7h4",
+      "topBar": "Markets",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "sectors",
+          "name": "Sector Pulse",
+          "link": "/sectors",
+          "info": "Which NSE industries are below trend, bouncing back or losing steam",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "rotation",
+          "name": "Sector Rotation",
+          "link": "/sectors/rotation",
+          "info": "Which NSE industries are pulling ahead of the average industry, and which are falling behind",
+          "badge": null
+        },
+        {
+          "order": 3,
+          "id": "events",
+          "name": "Market events & index",
+          "link": "/premium/markets",
+          "info": "Index moves and the events behind them",
+          "badge": "gold"
+        },
+        {
+          "order": 4,
+          "id": "fiidii",
+          "name": "FII & DII flows",
+          "link": "/fii-dii",
+          "info": "Institutional buying and selling, streaks and history",
+          "badge": null
+        },
+        {
+          "order": 5,
+          "id": "macro",
+          "name": "India economy",
+          "link": "/macro",
+          "info": "Inflation, growth, interest rates and reserves",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "id": "news",
+      "railLabel": "News",
+      "label": "Results, IPOs & news",
+      "description": "Who reports when, the latest results, IPOs and filings",
+      "icon": "M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4",
+      "topBar": "Results & news",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "results",
+          "name": "Results",
+          "link": "/results",
+          "info": "Who reports when, how each industry did, every company's results",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "concalls",
+          "name": "Concall Monitor",
+          "link": "/concalls",
+          "info": "Earnings call recordings, transcripts, presentations and upcoming calls",
+          "badge": null
+        },
+        {
+          "order": 3,
+          "id": "ipo",
+          "name": "IPOs",
+          "link": "/ipo",
+          "info": "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns",
+          "badge": null
+        },
+        {
+          "order": 4,
+          "id": "newsfilings",
+          "name": "News & filings",
+          "link": "/news",
+          "info": "Exchange filings and headlines",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "id": "funds",
+      "railLabel": "Funds",
+      "label": "Mutual funds & ETFs",
+      "description": "Find, screen and compare funds and ETFs",
+      "icon": "M12 3v9h9 M20.5 14A9 9 0 1 1 10 3.5",
+      "topBar": "Funds",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "funds",
+          "name": "Mutual funds",
+          "link": "/funds",
+          "info": "NAV, returns, fund size and risk for every scheme",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "fundscreener",
+          "name": "Mutual fund screener",
+          "link": "/funds/screener",
+          "info": "Filter every fund by type, cost, returns, risk and portfolio",
+          "badge": null
+        },
+        {
+          "order": 3,
+          "id": "etfs",
+          "name": "ETFs",
+          "link": "/etfs",
+          "info": "Exchange-traded funds: price, returns and risk",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "id": "learn",
+      "railLabel": "Learn",
+      "label": "Learn",
+      "description": "Glossary, F&O lessons, bookmarks, research notes, the forum",
+      "icon": "M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z",
+      "topBar": "Learn & apps",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "glossary",
+          "name": "Glossary",
+          "link": "/glossary",
+          "info": "Terms in plain words, with formulas",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "fno",
+          "name": "F&O Academy",
+          "link": "/learn/fno-academy",
+          "info": "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator",
+          "badge": null
+        },
+        {
+          "order": 3,
+          "id": "bookmark",
+          "name": "Your bookmark",
+          "link": "/dashboard#dsh-learn",
+          "info": "The words you bookmarked from Word of the Day, on your dashboard",
+          "badge": null
+        },
+        {
+          "order": 4,
+          "id": "blog",
+          "name": "Insights & blog",
+          "link": "/blog",
+          "info": "Research notes and explainers",
+          "badge": null
+        },
+        {
+          "order": 5,
+          "id": "forum",
+          "name": "Discussion forums",
+          "link": "/forum",
+          "info": "Information and opinion only, moderated",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "id": "apps",
+      "railLabel": "Apps",
+      "label": "Apps & add-ons",
+      "description": "FinLit in your browser and in your AI assistant",
+      "icon": "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M16.5 13v7 M13 16.5h7",
+      "topBar": "Learn & apps",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "extension",
+          "name": "Browser extension",
+          "link": "/browser-extension",
+          "info": "Look up terms and scores on any web page",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "mcp",
+          "name": "Connect AI assistants",
+          "link": "/mcp",
+          "info": "Free, read-only data for Claude, ChatGPT and Cursor",
+          "badge": null
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "id": "help",
+      "railLabel": "Help",
+      "label": "Help and feedback",
+      "description": "Ask us anything, or tell us what to fix",
+      "icon": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14 M12 17.5h.01",
+      "topBar": "(not in top bar: in the account menu and the side menu)",
+      "link": null,
+      "pages": [
+        {
+          "order": 1,
+          "id": "raise",
+          "name": "Raise a Query",
+          "link": null,
+          "info": "Ask the team about your account, data or a page",
+          "badge": null
+        },
+        {
+          "order": 2,
+          "id": "feedback",
+          "name": "Share feedback",
+          "link": null,
+          "info": "Help us build a smarter FinLit",
+          "badge": null
+        }
+      ]
+    }
+  ],
+  "topBar": [
+    {
+      "id": "dash",
+      "label": "Dashboard",
+      "columns": []
+    },
+    {
+      "id": "portfolio",
+      "label": "My portfolio",
+      "columns": [
+        "My portfolio & watchlists"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "columns": [
+        "Find stocks",
+        "Analyse a company",
+        "Compare & chart",
+        "Valuation & SIP calculators"
+      ]
+    },
+    {
+      "id": "markets",
+      "label": "Markets",
+      "columns": [
+        "Markets & economy"
+      ]
+    },
+    {
+      "id": "news",
+      "label": "Results & news",
+      "columns": [
+        "Results, IPOs & news"
+      ]
+    },
+    {
+      "id": "funds",
+      "label": "Funds",
+      "columns": [
+        "Mutual funds & ETFs"
+      ]
+    },
+    {
+      "id": "more",
+      "label": "Learn & apps",
+      "columns": [
+        "Learn",
+        "Apps & add-ons"
+      ]
+    }
+  ],
+  "overflowRule": "When the top bar does not fit, the last items fold into More (Funds, Learn, Apps & add-ons). See README Part F.",
+  "searchSuggestedPages": [
+    "mf-portfolio",
+    "research",
+    "screener",
+    "results"
+  ]
+}

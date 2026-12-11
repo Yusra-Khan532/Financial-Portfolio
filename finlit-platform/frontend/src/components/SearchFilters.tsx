@@ -8,6 +8,8 @@ import { useSearchIndex, type SearchIndex, type SearchRow } from "../lib/api";
 import { searchStocks } from "../lib/globalSearch";
 import { NO_FILTER, facetsOf, filterNoun, filterOn, filterParts, filteredRows, hasFilterData, hiddenMatches, indexFacets, passes, passesValues, relaxed, type Facets, type HiddenHit, type Sized, type StockFilter } from "../lib/searchFilters";
 import "../styles/searchfilters.css";
+import { afterDot, capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 /** State for a picker that searches the search index: the filter, the facets of the real data, and the rows that pass (the index rows untouched while no filter is on). */
 export function useIndexFilter(enabled = true) {
@@ -75,7 +77,7 @@ export function FilterMenu({ name, value, options, open, onOpen, onPick, note, k
         onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); onOpen(true); } }}>
         <span className="sf-k">{name}</span>
         <b>{chosen ? chosen.label : value ?? "All"}</b>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <Icon name="chevronDown" size={16} />
       </button>
       {open && (
         <div className="sf-fp">
@@ -138,8 +140,8 @@ export function SearchFilters({ facets, value, onChange, variant = "bar", count,
   if (variant === "panel") {
     return (
       <div className={`sf-panelwrap ${className || ""}`} ref={wrap} onKeyDown={(e) => { if (e.key === "Escape" && panel) { e.preventDefault(); e.stopPropagation(); setPanel(false); btn.current?.focus(); } }}>
-        <button ref={btn} type="button" className={`sf-btn${on ? " on" : ""}`} aria-haspopup="dialog" aria-expanded={panel} aria-label={on ? `Filters: ${active} active. ${filterParts(value).join(", ")}` : "Filters: none active"} title={on ? `${filterParts(value).join(" · ")}. Click to change.` : hasInd ? "Filter companies by sector, industry or market cap" : "Filter companies by sector or market cap"} onClick={() => setPanel((p) => !p)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg><span>Filters</span>{on && <em>{active}</em>}
+        <button ref={btn} type="button" className={`sf-btn${on ? " on" : ""}`} aria-haspopup="dialog" aria-expanded={panel} aria-label={on ? `Filters: ${active} active. ${filterParts(value).join(", ")}` : "Filters: none active"} title={on ? `${filterParts(value).map(afterDot).join(" · ")}. Click to change.` : hasInd ? "Filter companies by sector, industry or market cap" : "Filter companies by sector or market cap"} onClick={() => setPanel((p) => !p)}>
+          <Icon name="filter" size={16} /><span>Filters</span>{on && <em>{active}</em>}
         </button>
         {panel && (
           <div className="sf-panel" role="dialog" aria-label="Filter companies">
@@ -156,9 +158,9 @@ export function SearchFilters({ facets, value, onChange, variant = "bar", count,
             <label>Market cap
               <select value={value.cap ?? ""} onChange={(e) => onChange({ ...value, cap: (e.target.value || null) as StockFilter["cap"] })}>
                 <option value="">Any size</option>
-                {facets.caps.map((o) => <option key={o.id} value={o.id}>{o.label} · {o.range} ({nIN(o.n)})</option>)}
+                {facets.caps.map((o) => <option key={o.id} value={o.id}>{o.label} · {capFirst(o.range)} ({nIN(o.n)})</option>)}
               </select></label>
-            {on && <p className="sf-count" data-testid="sf-active-list">On now: {filterParts(value).join(" · ")}</p>}
+            {on && <p className="sf-count" data-testid="sf-active-list">On now: {filterParts(value).map(afterDot).join(" · ")}</p>}
             {on && count != null && <p className="sf-count" role="status">{nIN(count)} {filterNoun(value, count)}</p>}
             <p className="sf-fn">{[unknownNote(value.sector ? facets.unknown.sector : 0, "sector", "a sector"), unknownNote(value.industry ? facets.unknown.industry : 0, "industry", "an industry"), unknownNote(value.cap ? facets.unknown.cap : 0, "market value", "a band")].filter(Boolean).join(" ") || (hasInd ? "Companies with no sector, industry or market value on file are left out only while that filter is chosen." : "Companies with no sector or market value on file are left out only while that filter is chosen.")}</p>
             <div className="sf-acts">{on && <button type="button" onClick={clear}>Clear filters</button>}<button type="button" className="sf-done" onClick={() => { setPanel(false); btn.current?.focus(); }}>Done</button></div>
@@ -189,7 +191,7 @@ export function ActiveFilters({ filter, onChange, className }: { filter: StockFi
   const parts = filterParts(filter);
   return (
     <p className={`sf-active ${className || ""}`} role="status" data-testid="active-filters">
-      <span>{parts.length === 1 ? "1 filter on" : `${parts.length} filters on`}: {parts.join(" · ")}. Companies outside it are hidden.</span>
+      <span>{parts.length === 1 ? "1 filter on" : `${parts.length} filters on`}: {parts.map(afterDot).join(" · ")}. Companies outside it are hidden.</span>
       <button type="button" onClick={() => onChange(NO_FILTER)}>Clear filters</button>
     </p>
   );

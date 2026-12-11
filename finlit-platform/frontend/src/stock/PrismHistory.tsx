@@ -57,7 +57,7 @@ export function HistoryChart({ points, view }: { points: HistPoint[]; view: View
         {defs.filter((l) => shown[l.s]).map((l) => <path key={l.s} d={path(l.s)} fill="none" stroke={l.color} strokeWidth={l.w} strokeLinejoin="round" strokeLinecap="round" />)}
         {defs.filter((l) => shown[l.s]).flatMap((l) => withValue(points, l.s).map((p) => <circle key={l.s + p.day} cx={x(p.day)} cy={y(valueOf(p, l.s)!)} r={(hover != null && points[hover]?.day === p.day ? 1.8 : 1) * (points.length <= 14 ? 4.6 : points.length <= 40 ? 3.6 : points.length <= 130 ? 2.4 : 1.6)} fill={l.color} stroke="var(--s1, var(--bg))" strokeWidth="1.4" />))}
         {points.map((p) => <line key={"t" + p.day} x1={x(p.day)} x2={x(p.day)} y1={H - B} y2={H - B + 4} stroke="var(--muted)" strokeWidth="1" />)}
-        {axis.map((p, i) => <text key={p.day} x={x(p.day)} y={H - 8} textAnchor={axis.length > 1 && i === 0 ? "start" : axis.length > 1 && i === axis.length - 1 ? "end" : "middle"} className="phx-ax">{dateIN(p.day, { day: "numeric", month: "short", year: "2-digit" })}</text>)}
+        {axis.map((p, i) => <text key={p.day} x={x(p.day)} y={H - 8} textAnchor={axis.length > 1 && i === 0 ? "start" : axis.length > 1 && i === axis.length - 1 ? "end" : "middle"} className="phx-ax">{dateIN(p.day, { day: "numeric", month: "short", year: "numeric" })}</text>)}
         {h && <line x1={x(h.day)} x2={x(h.day)} y1={T} y2={H - B} stroke="var(--border-strong)" strokeDasharray="3 3" />}
       </svg>
       {h && (

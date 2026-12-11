@@ -13,6 +13,8 @@ import { askBrowserPermission, browserPermission, useAlertLists, useAlerts, useC
 import { DEFAULT_FILING_KINDS, FILING_KINDS, GROUPS, LIVE_NOTE, METRICS, OP_LABEL, TIER_LABEL, describe, fixedTarget, fmtValue, isEvent, tierLocked, type Op } from "../lib/alertCatalog";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
 import "../styles/alerts272.css";
+import { newSince } from "../lib/nav";
+import { capFirst } from "../lib/dots";
 
 /** Search any listed company by name or ticker and pick one. */
 export function StockPicker({ value, onChange, id }: { value: string; onChange: (symbol: string, name?: string) => void; id?: string }) {
@@ -133,7 +135,7 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
   return (
     <form className={"alx-form" + (compact ? " is-compact" : "")} onSubmit={submit} noValidate>
       <div className="alx-row">
-        <span className="alx-lbl" id="alx-applies">Applies to <em className="alx-new">New</em></span>
+        <span className="alx-lbl" id="alx-applies">Applies to {newSince("2026-11-20") && <em className="alx-new">New</em>}</span>
         <div className="alx-seg" role="group" aria-labelledby="alx-applies">
           <button type="button" aria-pressed={scope === "stock"} onClick={() => pickScope("stock")}>One stock</button>
           <button type="button" aria-pressed={scope === "list"} onClick={() => pickScope("list")}>A list</button>
@@ -160,7 +162,7 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
           <select id="alx-metric" value={metric} onChange={(e) => pickMetric(e.target.value)} disabled={scope === "list"}>
             {scope === "list" ? <option value="discover_filing">{METRICS.discover_filing.label} (new)</option> : GROUPS.map((g) => (
               <optgroup key={g} label={g}>
-                {Object.entries(METRICS).filter(([, x]) => x.group === g).map(([k, x]) => <option key={k} value={k}>{x.label}{k === "discover_filing" ? " (new)" : ""}{tierLocked(x.tier, plan) ? ` · ${TIER_LABEL[x.tier]}` : ""}</option>)}
+                {Object.entries(METRICS).filter(([, x]) => x.group === g).map(([k, x]) => <option key={k} value={k}>{x.label}{k === "discover_filing" ? " (new)" : ""}{tierLocked(x.tier, plan) ? ` · ${capFirst(TIER_LABEL[x.tier])}` : ""}</option>)}
               </optgroup>
             ))}
           </select>

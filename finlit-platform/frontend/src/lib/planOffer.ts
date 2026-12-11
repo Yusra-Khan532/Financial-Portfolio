@@ -2,6 +2,8 @@
 // COMBINED). Nothing here is a copied number: change a price in goliveData and the landing page, /plans and the account page all follow.
 import { COMBINED, PLANS } from "../landing/goliveData.js";
 import type { PlanKey } from "./auth";
+import { SHOW_PRICES } from "./config";
+import { capFirst } from "./dots";
 
 export type PlanOffer = { key: PlanKey; name: string; yearly: number; monthly: number };
 
@@ -27,3 +29,10 @@ export function planIncludes(have: PlanKey, want: PlanKey): boolean {
 
 /** ₹ in the Indian style: "₹5,500". */
 export const rupees = (n: number): string => "₹" + Math.round(n).toLocaleString("en-IN");
+
+/** Task #553: a plan's price line on the account page. Paid plans follow the site's one price switch (lib/config SHOW_PRICES): "Launching soon"
+ *  while it is off, the yearly and monthly price (as before) when it is on. Free is always free. */
+export function offerPriceText(o: PlanOffer): string {
+  if (!o.yearly) return "Free, no card needed";
+  return SHOW_PRICES ? `${rupees(o.yearly)} a year · ${capFirst(rupees(o.monthly))} a month` : "Launching soon";
+}

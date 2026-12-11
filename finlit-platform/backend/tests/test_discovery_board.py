@@ -16,6 +16,10 @@ def test_filing_titles_lose_the_exchange_boilerplate_and_a_cut_title_ends_with_a
     assert B.clean_title('a press release dated November 12, 2026, titled "LTM Brings AI-Powered Quantum Error Mitigat') == "LTM Brings AI-Powered Quantum Error Mitigat…"
     assert B.clean_title("1. To consider and approve the raising of funds") == "To consider and approve the raising of funds"
     assert B.clean_title("HCLTech and Cohere partner to build and deliver sovereign AI '.") == "HCLTech and Cohere partner to build and deliver sovereign AI"
+    # task #542 follow-up: the HGS filing seen live, wrapped in doubled quotes, reads without them on the Discover board too
+    hgs = "HGS (India) Limited has informed the Exchange regarding ''Regulation 8(2) of the SEBI (Prohibition of Insider Trading) Regulations, 2015.''"
+    assert B.clean_title(hgs, cut=999) == "Regulation 8(2) of the SEBI (Prohibition of Insider Trading) Regulations, 2015."
+    assert B.clean_title("“Outcome of Board Meeting”") == "Outcome of Board Meeting"
     assert B.clean_title("- order received worth Rs 120 crore") == "Order received worth Rs 120 crore"
     assert B.clean_title("Short and complete.") == "Short and complete."
     assert B.clean_title("HCL Technologies Limited has informed the Exchange regarding 'HCLTech and Cohere partner to build sovereign AI'") == "HCLTech and Cohere partner to build sovereign AI"
@@ -24,7 +28,7 @@ def test_filing_titles_lose_the_exchange_boilerplate_and_a_cut_title_ends_with_a
 
 def test_renewable_power_is_shown_inside_renewable_energy_and_the_broad_groups_are_named():
     assert B.theme_of("Renewable Power") == "Renewable Energy & Power" and B.theme_of("AI & GenAI") == "AI & GenAI"
-    assert set(B.BROAD) == {"Corporate Catalysts & Growth Signals", "Industrial Manufacturing & Capex"} and set(B.BROAD) <= set(K.BUCKETS)
+    assert set(B.BROAD) == {"Corporate Catalysts & Growth Signals", "Industrial Manufacturing & Capex"} and set(B.BROAD) <= set(K.THEMES)
     assert B.DISPLAY["Industrial Manufacturing & Capex"] == "Industrial manufacturing & capex"
     assert "legal" in B.EVENTS and B.EVENTS[:4] == ("order", "capacity", "partnership", "mna")
 
@@ -58,7 +62,7 @@ async def test_the_board_lists_every_placed_company_once_with_its_theme_as_shown
     assert shield["ev"] == {"order": 1, "rating": 1} and shield["fc"] >= 2 and shield["st"] in ("Operating", "Under execution")
     assert shield["lf"]["el"] == "Order win" and shield["lf"]["t"].startswith("Bharat Shield has received orders")
     names = [t["name"] for t in d["themes"]]
-    assert "Renewable Power" not in names and len(names) == len(K.BUCKETS) - 1
+    assert "Renewable Power" not in names and len(names) == len(K.THEMES) - 1        # task #495: the directory's themes
     ren = next(t for t in d["themes"] if t["name"] == "Renewable Energy & Power")
     assert ren["n"] == 1 and ren["merged"] == ["Renewable Power"]
     assert sum(t["n"] for t in d["themes"]) == d["companies"]                       # every company counted once, under its theme as shown

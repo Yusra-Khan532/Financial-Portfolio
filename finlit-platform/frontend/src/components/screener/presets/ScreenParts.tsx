@@ -7,15 +7,19 @@
 //   P10 ExpandLayer  the whole list, every column, over the full window; Esc or "Close full table ✕"
 //   P8 LeftDrop      Left the list as a drop-down, closed by default, with On / Up to / After {date}; only from saved lists
 // Describes the lists; never advises. Styles: styles/screens243.css (psx3-).
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
-import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type ListSummary, type PresetDetail, type Rating } from "../../../lib/presets";
+import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type PresetDetail, type Rating } from "../../../lib/presets";
 import { INFO_BOARD, PsxInfo } from "./PsxInfo";
-import { Shine } from "./ScreensStrip";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
+import { CORNER_WORD } from "../../../lib/rotation";
 import "../../../styles/screens243.css";
+import { useScreenTable } from "./screenTable";
+import { SortTh } from "../../SortTh";
+import { sortRows, nextSort, type SortState, type SortVal } from "../../../lib/tableSort";
+import { afterDot, capFirst } from "../../../lib/dots";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "16 Nov" from "2026-11-16". */
@@ -25,7 +29,7 @@ const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Mat
 /** The status line of one option of the date menu (pack P3). */
 export function statusLine(s: HistorySession): string {
   switch (s.status) {
-    case "latest": return `Latest list · built after the ${day(s.date)} close`;
+    case "latest": return `Latest list · Built after the ${day(s.date)} close`;
     case "rules": return "Rules updated this day";
     case "first": return "First saved list";
     case "not_saved": return "Not saved: the night's run did not store a list for this close";   // task #325 (file 25, 2.1 row 8): say why it is missing (12 Nov)
@@ -38,19 +42,9 @@ export const INFO_RULES = "The rules of this screen were updated at this close, 
 export const INFO_PAST = "A past date shows the list as it stood after that close: its companies, their price, market cap and scores that day. Added and Since added read as they did that day. Since then shows what happened after the list, to the latest list. Joined and left compare the list with the previous saved list.";
 
 /** P3: the date bar. `sessions` latest first; `asOn` null for the latest list. */
-/** Task #325 (file 25, section 1 row 7): what kind of list it is, before reading the rows, over the rows the filters leave. */
-export function SummaryLine({ s }: { s: ListSummary | undefined }) {
-  if (!s || !s.count) return null;
-  return (
-    <div className="psx3-sum" role="group" aria-label="This list in brief">
-      {s.held > 0 && <span><b>{nf(s.up, 0)}</b> of {nf(s.held, 0)} in a long-term uptrend</span>}
-      {s.held > 0 && <span><b>{nf(s.down, 0)}</b> in a downtrend</span>}
-      {s.highHeld > 0 && <span><b>{nf(s.nearHigh, 0)}</b> within 10% of the 52-week high</span>}
-      <span><b>{nf(s.sound, 0)}</b> rated Healthy or Strong</span>
-    </div>);
-}
-
-export function DateBar({ sessions, asOn, setAsOn, list, summary }: { sessions: HistorySession[]; asOn: string | null; setAsOn: (d: string | null) => void; list: PresetDetail["list"]; summary?: ListSummary }) {
+/** Task #504 (developer file 45, S14): the bar sits under the screen's title as one line with no box (`psx3-meta`), the eyebrow at its start; the facts
+ *  ("in brief") moved to the strip under the header. For the latest list a green dot sits in the date button and the pill is hidden by CSS. */
+export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: HistorySession[]; asOn: string | null; setAsOn: (d: string | null) => void; list: PresetDetail["list"]; eyebrow?: ReactNode }) {
   const [open, setOpen] = useState(false), [act, setAct] = useState(0);
   const btn = useRef<HTMLButtonElement>(null), box = useRef<HTMLUListElement>(null), lid = useId();
   const latest = sessions.find((s) => s.status === "latest" || s.saved !== false) ?? sessions[0];
@@ -75,11 +69,12 @@ export function DateBar({ sessions, asOn, setAsOn, list, summary }: { sessions: 
     }
   };
   if (!sessions.length) return null;
-  const label = (s: HistorySession) => (s.status === "latest" ? `Latest · ${day(s.date)}` : day(s.date));
+  const label = (s: HistorySession) => (s.status === "latest" ? `Latest · ${capFirst(day(s.date))}` : day(s.date));
   const curS = sessions.find((s) => s.date === cur);
   const figs = list && list.date === cur ? list : null;
   return (
-    <div className={"psx3-date" + (past ? " is-past" : "")} role="group" aria-label="List as on">
+    <div className={"psx3-date" + (eyebrow ? " psx3-meta" : "") + (past ? " is-past" : "")} role="group" aria-label="List as on">
+      {eyebrow}
       <span className="psx3-dk">List as on</span>
       <span className="psx3-dw">
         <button ref={btn} type="button" className="psx3-db" aria-haspopup="listbox" aria-expanded={open} aria-controls={lid} onClick={() => setOpen((v) => !v)}>
@@ -92,15 +87,14 @@ export function DateBar({ sessions, asOn, setAsOn, list, summary }: { sessions: 
             </li>))}
         </ul>}
       </span>
-      <span className={"psx3-pill" + (past ? " is-past" : "")}>{past ? <>Past list · as it stood after the {day(cur)} close</> : sessions.filter((s) => s.saved).length === 1
-        ? <><i aria-hidden="true" />New screen · first list, after the {day(cur)} close</>          /* task #243 (pack R5): the screen's only saved list */
-        : <><i aria-hidden="true" />Latest list · after the {day(cur)} close</>}</span>
+      <span className={"psx3-pill" + (past ? " is-past" : "")}>{past ? <>Past list · As it stood after the {day(cur)} close</> : sessions.filter((s) => s.saved).length === 1
+        ? <><i aria-hidden="true" />New screen · First list, after the {day(cur)} close</>          /* task #243 (pack R5): the screen's only saved list */
+        : <><i aria-hidden="true" />Latest list · After the {day(cur)} close</>}</span>
       {figs && <span className="psx3-figs" aria-live="polite"><b>{nf(figs.count, 0)}</b> {figs.count === 1 ? "company" : "companies"}
-        {figs.prev && figs.rulesUpdated ? <> · rules updated on {day(cur)} <PsxInfo text={INFO_RULES} label="Rules updated" /></>
-          : figs.prev ? <> · <span className="psx3-j">+{nf(figs.joined ?? 0, 0)} joined</span> · {nf(figs.left ?? 0, 0)} left since {day(figs.prev)}</> : <> · first saved list</>}</span>}
+        {figs.prev && figs.rulesUpdated ? <> · Rules updated on {day(cur)} <PsxInfo text={INFO_RULES} label="Rules updated" /></>
+          : figs.prev ? <> · <span className="psx3-j">+{nf(figs.joined ?? 0, 0)} joined</span> · {capFirst(nf(figs.left ?? 0, 0))} left since {day(figs.prev)}</> : <> · First saved list</>}</span>}
       <PsxInfo text={INFO_PAST} label="List as on" />
       {past && <button type="button" className="fgx-link psx3-back" onClick={() => setAsOn(null)}>Back to the latest list</button>}
-      <SummaryLine s={summary} />
     </div>);
 }
 
@@ -141,11 +135,11 @@ export function FilterMenus({ d, f, onAddRule }: { d: PresetDetail; f: FilterSet
   const nMore = (bar.fresh ? 1 : 0) + (bar.ahead ? 1 : 0) + (bar.nse ? 1 : 0) + (bar.fno ? 1 : 0) + (bar.liquid ? 1 : 0) + (bar.sag ? 1 : 0) + (bar.plead ? 1 : 0);
   return (<>
     {(sizes.length > 1 || bar.sizes.length > 0) && (
-      <Dropdown label={bar.sizes.length ? `Market cap · ${bar.sizes.length === 1 ? bar.sizes[0] : bar.sizes.length}` : "Market cap"} on={bar.sizes.length > 0}>
+      <Dropdown label={bar.sizes.length ? `Market cap · ${capFirst(bar.sizes.length === 1 ? bar.sizes[0] : bar.sizes.length)}` : "Market cap"} on={bar.sizes.length > 0}>
         {sizes.map((z) => <Opt key={z} checked={bar.sizes.includes(z)} onChange={() => set({ ...bar, sizes: flip(bar.sizes, z) })} label={`${z} cap`} n={fc.sizes[z] ?? 0} />)}
       </Dropdown>)}
     <AdvScreenMenus d={d} bar={bar} set={set} />{/* task #258 (SPEC §2): Macro sector · Sector · Industry · Prism score */}
-    <Dropdown label={nMore ? `More filters · ${nMore}` : "More filters"} on={nMore > 0} wide>
+    <Dropdown label={nMore ? `More filters · ${capFirst(nMore)}` : "More filters"} on={nMore > 0} wide>
       <Opt checked={bar.fresh} onChange={() => set({ ...bar, fresh: !bar.fresh })} label="New on this list" n={fc.new} desc="Joined since the previous saved list." />
       <Opt checked={bar.ahead} onChange={() => set({ ...bar, ahead: !bar.ahead })} label="Ahead of NIFTY 500 since added" n={fc.ahead} desc="Since added is above NIFTY 500 over the same days." />
       {/* task #243 (pack v4): on every screen */}
@@ -191,7 +185,7 @@ export function FilterChips({ f }: { f: FilterSet }) {
 /** Task #325 (file 25, section 1 row 6): the industries on a sector screen's list in one row: the six largest as chips with their counts, the rest under
  *  "+N more", and every industry's Sector Rotation and Sector Pulse reading behind the i button (and on each chip's hover). Was nine cards in three rows. */
 export const BOARD_SHOWN = 6;
-const reading = (c: BoardChip) => [c.rotation, pulseWord(c.pulseCode, c.pulse)].filter(Boolean).join(" · ");
+const reading = (c: BoardChip) => [(c.corner && CORNER_WORD[c.corner]) || c.rotation, pulseWord(c.pulseCode, c.pulse)].filter(Boolean).map(afterDot).join(" · ");   // task #542 (item 67): the box named from its code
 export function IndustryBoard({ board, on, onPick }: { board: BoardChip[]; on: string | null; onPick: (c: BoardChip) => void }) {
   const total = board.reduce((a, c) => a + c.n, 0);
   const top = board.slice(0, BOARD_SHOWN), more = board.slice(BOARD_SHOWN);
@@ -226,8 +220,9 @@ export function SelectionBar({ n, maxCompare, onCompare, onWatch, onClear }: { n
 }
 
 /** P10: the whole list, every column, over the full window. Esc, the bar's button or the toolbar button close it; the page scroll is held while it is open. */
-export function ExpandLayer({ title, crown, line, onClose, children }: { title: string; crown: boolean; line: string; onClose: () => void; children: ReactNode }) {
-  const close = useRef<HTMLButtonElement>(null);
+export function ExpandLayer({ title, line, onClose, children }: { title: string; line: string; onClose: () => void; children: ReactNode }) {
+  const close = useRef<HTMLButtonElement>(null), body = useRef<HTMLDivElement>(null);
+  useScreenTable(body, ".psx3-xbody");          // task #504 (S15): the same depth cues and long headings as the page's table box
   useEffect(() => {
     const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -236,21 +231,33 @@ export function ExpandLayer({ title, crown, line, onClose, children }: { title: 
   }, [onClose]);
   return (
     <div className="psx3-x" role="dialog" aria-modal="true" aria-label={`${title}: full table`}>
-      <div className="psx3-xbar"><b>{crown && <Shine size={18} />}{title}</b><span>{line}</span>
+      <div className="psx3-xbar"><b>{title}</b><span>{line}</span>
         <button ref={close} type="button" className="btn" onClick={onClose}>Close full table ✕</button></div>
-      <div className="psx3-xbody">{children}</div>
+      <div ref={body} className="psx3-xbody">{children}</div>
     </div>);
 }
+
+/** Task #542 (item 45): Left the list sorts by any column like the site's other tables (SortTh: a button in each heading, aria-sort, the sort icons);
+ *  it opens on Left, newest first. Dates sort as dates, a blank always last. */
+const LEFT_COLS: [string, string][] = [["co", "Company"], ["joined", "Joined"], ["left", "Left"], ["lists", "Lists it was on"], ["chg", "From joining to leaving"], ["why", "Why it left"]];
+const when = (d: string | null) => (d ? Date.parse(d) : null);
+const leftVal = (r: LeftRow, k: string): SortVal => k === "co" ? r.symbol : k === "joined" ? when(r.added_on) : k === "left" ? when(r.left_on) : k === "lists" ? (r.lists_on ?? r.sessions)
+  : k === "chg" ? r.change_pct : r.reason;
+const LEFT_FIRST_SORT: SortState = { key: "left", dir: "desc" };
 
 /** P8: Left the list, closed by default; its switch follows the date picked; built only from saved lists. */
 export function LeftDrop({ rows, counts, asOn, latest, first, mode, setMode }: { rows: LeftRow[]; counts: Record<LeftMode, number> | undefined; asOn: string | null; latest: string | null;
   first: string | null | undefined; mode: LeftMode; setMode: (m: LeftMode) => void }) {
+  const [sort, setSort] = useState<SortState>(LEFT_FIRST_SORT);
+  const [why, setWhy] = useState("");                    // task #542 (item 45, a Step 5 upgrade): show one reason only
+  const reasons = useMemo(() => { const n = new Map<string, number>(); for (const r of rows) if (r.reason) n.set(r.reason, (n.get(r.reason) ?? 0) + 1); return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); }, [rows]);
+  const shown = useMemo(() => sortRows(why ? rows.filter((r) => r.reason === why) : rows, leftVal, sort), [rows, why, sort]);
   const d = asOn ?? latest, past = !!asOn && asOn !== latest, isFirst = !!d && d === first;
   const modes: LeftMode[] = isFirst ? ["after"] : past ? ["on", "upto", "after"] : ["on", "upto"];
   const m = modes.includes(mode) ? mode : modes[0];
   const word: Record<LeftMode, string> = { on: `On ${day(d)}`, upto: `Up to ${day(d)}`, after: `After ${day(d)}` };
   const c = counts ?? { on: 0, upto: 0, after: 0 };
-  const summary = <>{!isFirst && <><b>{nf(c.on, 0)}</b> left on {day(d)} · {nf(c.upto, 0)} since {day(first)}</>}{past && <>{!isFirst && " · "}{nf(c.after, 0)} of its companies left after {day(d)}</>}{isFirst && !past && "None yet. This is the screen's first list."}</>;
+  const summary = <>{!isFirst && <><b>{nf(c.on, 0)}</b> left on {day(d)} · {capFirst(nf(c.upto, 0))} since {day(first)}</>}{past && <>{!isFirst && " · "}{nf(c.after, 0)} of its companies left after {day(d)}</>}{isFirst && !past && "None yet. This is the screen's first list."}</>;
   return (
     <details className="psx3-left">
       <summary><span className="psx3-lh">Left the list</span><span className="psx3-ls">{summary}</span></summary>
@@ -258,13 +265,15 @@ export function LeftDrop({ rows, counts, asOn, latest, first, mode, setMode }: {
         {modes.map((k) => <button key={k} type="button" aria-pressed={m === k} onClick={() => setMode(k)}>{word[k]} <b>{nf(c[k], 0)}</b></button>)}
       </div>
       {rows.length === 0 ? <p className="psx3-lnone">No company left {m === "on" ? `on ${day(d)}` : m === "upto" ? `up to ${day(d)}` : `after ${day(d)}`}.</p> : (
+        <>{reasons.length > 1 && <label className="psx3-lwhy">Why it left <select value={why} onChange={(e) => setWhy(e.target.value)}>
+          <option value="">Any reason ({nf(rows.length, 0)})</option>{reasons.map(([w, n]) => <option key={w} value={w}>{w} ({nf(n, 0)})</option>)}</select></label>}
         <div className="scr-tw"><table className="scr-t psx3-lt">
-          <thead><tr><th scope="col">Company</th><th scope="col">Joined</th><th scope="col">Left</th><th scope="col">Lists it was on</th><th scope="col">From joining to leaving</th><th scope="col">Why it left</th></tr></thead>
-          <tbody>{rows.map((r) => <tr key={r.symbol + r.left_on}>
+          <thead><tr>{LEFT_COLS.map(([k, l]) => <SortTh key={k} k={k} label={l} sort={sort} onSort={(c) => setSort((s) => nextSort(s, c))} className={k === "lists" || k === "chg" ? "num" : undefined} />)}</tr></thead>
+          <tbody>{shown.map((r) => <tr key={r.symbol + r.left_on}>
             <td><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.symbol}</Link></td><td>{day(r.added_on)}</td><td>{day(r.left_on)}</td>
             <td className="num">{r.lists_on ?? r.sessions ?? MINUS}</td>
             <td className="num">{r.change_pct == null ? <span title="No saved price for one of the two days">{MINUS}</span> : <span className={r.change_pct >= 0 ? "up" : "dn"}>{signed(r.change_pct)}%</span>}</td>
             <td>{r.reason || <span className="psx3-muted">Not stated</span>}</td></tr>)}</tbody>
-        </table></div>)}
+        </table></div></>)}
     </details>);
 }

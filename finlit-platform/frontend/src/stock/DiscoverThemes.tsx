@@ -15,6 +15,8 @@ import { useUniverse } from "../lib/screener";
 import { BASE, fmtDate, joinRows, short, stat, themePath, useBoard, type BoardTheme, type DRow } from "../discovery/model";
 import { buttonClass } from "../components/ui";
 import "../styles/dth.css";
+import { InfoButton } from "../components/InfoButton";
+import { ExtMark, Icon } from "../lib/icons";
 
 export type DiscoverPassage = { t: string; kind?: string; about?: boolean };
 export type DiscoverCompany = { symbol: string; theme: string; words: string[]; passages: DiscoverPassage[]; document: { title?: string; date?: string | null; pages?: number | null; link?: string | null } | null };
@@ -38,7 +40,6 @@ export function businessPassage(ps: DiscoverPassage[] | undefined): DiscoverPass
   return all.find((p) => p.t && !NOT_BUSINESS.test(p.t)) ?? null;
 }
 /** "Tech Mahindra’s", "Apollo Micro Systems’" */
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const possessive = (n: string) => (/s$/i.test(n) ? `${n}’` : `${n}’s`);
 /** Discover's theme page with this company found: /discover/themes/ai-and-genai?q=Tech+Mahindra */
 export const themeLink = (theme: string, company: string) => `${themePath(theme)}?q=${encodeURIComponent(company).replace(/%20/g, "+")}`;
@@ -63,9 +64,9 @@ export function useDiscoverFor(symbol: string) {
 }
 
 function Spark() {
-  return <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z" /></svg>;
+  return <Icon name="sparkle" size={16} />;
 }
-const Arrow = () => <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>;
+const Arrow = () => <Icon name="chevronRight" size={16} />;
 const Stage = ({ st }: { st: string }) => <span className="dth-stg" style={{ "--stg": STAGE[st]?.[1] ?? "#6b7280" } as React.CSSProperties}>{st}</span>;
 
 /** The (i) of 20a: opens a note under it on hover, keyboard focus or a click; a second click, Escape or a click outside closes it and focus goes back to the button. */
@@ -79,8 +80,8 @@ function Tip() {
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("mousedown", out); };
   }, [open]);
   const hover = useHoverOpen(open, () => setOpen(true), () => setOpen(false));   // task #265: hover and keyboard focus open it too
-  return <span className="dth-iw"><button ref={btn} type="button" className="dth-i" aria-label="About Discover themes" aria-expanded={open} aria-controls={open ? id : undefined} {...hover.trigger}
-    onClick={() => hover.click(() => setOpen(!open))}>i</button>
+  return <span className="dth-iw"><InfoButton ref={btn} className="dth-i" label="About Discover themes" aria-expanded={open} aria-controls={open ? id : undefined} {...hover.trigger}
+    onClick={() => hover.click(() => setOpen(!open))} />
     {open && <span ref={box} id={id} role="note" className="dth-pop" {...hover.note}>{TIP}</span>}</span>;
 }
 
@@ -90,7 +91,7 @@ export function ThemeChips({ symbol, name, jump }: { symbol: string; name: strin
   if (d.company === undefined || d.failed || (d.company && !d.ready)) return null;   // loading, or Discover could not be read: nothing rather than a wrong line
   if (d.company === null) return (
     <nav className="dth dth-none" aria-label="Discover themes"><span className="dth-k"><Spark />Discover themes</span>
-      <span className="dth-nil">{co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. <Link to={BASE}>Open Discover ↗</Link></span></nav>);
+      <span className="dth-nil">{co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. <Link to={BASE}>Open Discover<ExtMark /></Link></span></nav>);
   // Task #312 (developer file 20, change 1): one line, not a heading, three chips and a stage row (162 px, 311 on a phone): ✦ Discover · the main theme
   // chip (Main theme) · "also" the other themes · the stage · What it says ↓ · (i). The counts move to the tooltips (they stay on the card below).
   const date = d.company.document?.date, mainLabel = d.mainName ?? d.company.theme;
@@ -109,10 +110,18 @@ export function ThemeChips({ symbol, name, jump }: { symbol: string; name: strin
     </nav>);
 }
 
-/** 20b, in 01 Company overview: what the company's presentation says it is building. Nothing for a company Discover has not placed. */
+/** 20b, in 01 Company overview, beside the business card: what the company's presentation says it is building. Task #532 (dev-44c P6): a company
+ *  Discover has not placed gets the same card with one line and a way into Discover. Nothing while loading, or when Discover could not be read. */
 export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
   const d = useDiscoverFor(symbol), co = short(name);
-  if (!d.company || d.failed || !d.ready) return null;
+  if (d.company === undefined || d.failed) return null;
+  if (d.company === null) return (
+    <div className="card dth-card dtc dtc-none biz-dsc">
+      <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>Not in a theme yet</h3></div>
+      <p className="dtc-lede">Discover places a company in a theme from the words of its newest investor presentation. {co} is not in one yet.</p>
+      <div className="dtc-acts"><Link className={buttonClass("secondary", "md", "dth-btn")} to={BASE}>Open Discover<Arrow /></Link></div>
+    </div>);
+  if (!d.ready) return null;
   const c = d.company, theme = d.mainName ?? c.theme, doc = c.document, words = c.words ?? [], shown = words.slice(0, 5), rest = words.slice(5);
   const q = businessPassage(c.passages), st = d.row?.st ?? null, verify = d.main?.verify?.[0];
   // Task #312 (developer file 20, change 2): compact (435 px, 862 on a phone): the header with the stage on the right; one sentence with the
@@ -120,16 +129,18 @@ export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
   // figures' date and "Information only" in one fine line. "Its presentation also mentions" goes (it is in the header line); so does the passage.
   void q;
   return (
-    <div className="card dth-card dtc" id="dth-card">
-      <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>What it is building</h3>{st && <span title={STAGE[st]?.[0] ? cap(STAGE[st][0]) : undefined}><Stage st={st} /></span>}</div>
-      <p className="dtc-lede"><b>{theme}</b> is the theme {possessive(co)} newest investor presentation talks about most{doc?.date ? <span className="dtc-src"> ({fmtDate(doc.date)}{doc.pages ? `, ${doc.pages} pages` : ""})</span> : null}.
+    <div className="card dth-card dtc biz-dsc" id="dth-card">
+      {/* task #502 (dev-44 R14, "show each fact once and link the rest"): the header's Discover line names the main theme and its stage and links here;
+          this card no longer repeats them, and says what the presentation adds (its date, its words, what to check) */}
+      <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>What it is building</h3></div>
+      <p className="dtc-lede">{possessive(co)} newest investor presentation{doc?.date ? <span className="dtc-src"> ({fmtDate(doc.date)}{doc.pages ? `, ${doc.pages} pages` : ""})</span> : null} talks most about the main theme in the header line above<span className="sr-only">: {theme}{st && STAGE[st]?.[0] ? `, ${STAGE[st][0].replace(/^its own sentences describe it as /, "")}` : ""}</span>.
         {shown.length > 0 && <span className="dtc-words"> Its words: {shown.map((w) => <i key={w}>{w}</i>)}{rest.length > 0 && <i className="dth-more" title={rest.join(", ")}>+{rest.length} more</i>}</span>}</p>
       {/* developer file 47 (founder, 27 Nov 2026: "remove the four boxes from Discover, we are already showing them on the report"): the theme's four
          figures (companies, 3-month and 1-year medians, long-term uptrend) are no longer drawn here; the header row's tooltip still counts the companies */}
       <p className="dtc-check"><b>What to check:</b> {verify ? `${verify.replace(/\.?\s*$/, ".")} ` : ""}A theme word alone is not proof of real business.</p>
       {/* developer file 50 (founder, 27 Nov 2026, 3:54 pm: "highlight this"): the card's one action is its main button, filled in the card's gold */}
       <div className="dtc-acts"><Link className={buttonClass("primary", "md", "dth-btn dth-go")} to={themeLink(d.main?.name ?? c.theme, co)}>See the theme in Discover<Arrow /></Link>
-        {doc?.link && <a className="dth-link" href={doc.link} target="_blank" rel="noopener noreferrer">Open the presentation ↗</a>}
+        {doc?.link && <a className="dth-link" href={doc.link} target="_blank" rel="noopener noreferrer">Open the presentation<ExtMark /></a>}
 </div>
     </div>);
 }

@@ -114,6 +114,13 @@ describe("report rendering", () => {
     expect(html).not.toContain("Counts for");
     expect(html).not.toContain("Technical part coming soon");
   });
+  it("task #634: a member's report writes its Disclaimer once, the drop-down in the foot (it was also under the company line)", () => {
+    const html = renderToStaticMarkup(<MemoryRouter><PrismReportView report={R} /></MemoryRouter>);
+    expect(html.match(/>Disclaimer</g)).toHaveLength(1);
+    expect(html.match(/<details[^>]*data-own-disc/g)).toHaveLength(1);
+    expect(html).toMatch(/<footer class="pzr-foot"><details class="mfs-disc pzr-disc"/);
+    expect(html).not.toContain("Please read before using this report");
+  });
   it("marks the locked preview as an example", () => {
     expect(renderToStaticMarkup(<MemoryRouter><PrismReportView report={E} example /></MemoryRouter>)).toContain("A fictional company, to show the layout");
   });

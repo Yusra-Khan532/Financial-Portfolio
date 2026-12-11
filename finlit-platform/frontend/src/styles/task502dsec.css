@@ -1,0 +1,54 @@
+/* Task #502 (dev pack 44, Part D follow-up, "D-sections"): the company report's section fixes. Every rule is scoped to its component's own classes;
+   no raw colours here (tokens only). */
+
+/* R13 (08 Ratios): the date sits on its own line under the value, never beside it. R6: the level ("Level: low, under 10%") under the date. */
+.mtr .mtr-v { margin-bottom: 2px; }
+.mtr .mtr-as { font: 500 var(--fs-12) var(--sans); color: var(--muted); letter-spacing: .04em; margin: 0 0 4px; }
+.mtr .mtr-lv { font: 500 var(--fs-12) var(--sans); color: var(--muted); margin: 0 0 10px; }
+.mtr .mtr-as + .mtr-bar { margin-top: 8px; }
+
+/* R15 (10 Earnings quality): the three tile verdicts are the Six checks' solid status pill with its icon, not big coloured words */
+/* the same solid colours as the Six checks' pills (.ec-checks in earningscash.css), so white text reads at 4.5:1 or more in both themes */
+.ec-tiles {
+  --r502-on-solid: #fff;
+  --r502-solid-ok: #14573A;
+  --r502-solid-watch: #C2410C;
+  --r502-solid-alert: #8E1F18;
+}
+.ec-tiles .ec-tile b .ei-pill { font: 700 var(--fs-14) var(--sans); padding: 5px 12px; gap: 6px; vertical-align: middle; }
+.ec-tiles .ec-tile b .ei-pill.ok { --r502-solid: var(--r502-solid-ok); }
+.ec-tiles .ec-tile b .ei-pill.watch { --r502-solid: var(--r502-solid-watch); }
+.ec-tiles .ec-tile b .ei-pill.alert { --r502-solid: var(--r502-solid-alert); }
+.ec-tiles .ec-tile b .ei-pill.ok, .ec-tiles .ec-tile b .ei-pill.watch, .ec-tiles .ec-tile b .ei-pill.alert { background: var(--r502-solid); border-color: var(--r502-solid); color: var(--r502-on-solid); }
+.ec-tiles .ec-tile b .ei-pill .m { color: inherit; }
+
+/* R14 (header): the market value is shown once, in the header; the row of key figures has seven tiles */
+.kpis.kpis-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 1180px) { .kpis.kpis-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .kpis.kpis-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* R11 (04 Quarter): the flags bar sits in 04's header row, on the right, next to the tables it controls (it floated above 04's heading) */
+.sh-r:has(> .plf-slot) { flex: 0 1 auto; min-width: 0; align-self: center; }
+.plf-slot:empty { display: none; }
+.plf-slot .plf-bar.plf-in-head { margin: 0; justify-content: flex-end; }
+@media (max-width: 860px) { .sh:has(> .sh-r > .plf-slot) { flex-wrap: wrap; } .sh-r:has(> .plf-slot) { flex: 1 1 100%; align-items: flex-start; } .plf-slot .plf-bar.plf-in-head { justify-content: flex-start; } }
+
+/* R20 (16 News and filings): the three latest filings under the card's heading, one line each: date, group, title linking to the filing */
+.nf-go-card .nf-latest3 { flex: 1 1 100%; list-style: none; margin: 4px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.nf-go-card .nf-latest3 li { display: grid; grid-template-columns: 88px minmax(84px, auto) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-14); }
+.nf-go-card .nf-latest3 time { color: var(--muted); font: 500 var(--fs-13) var(--mono); white-space: nowrap; }
+.nf-go-card .nf-l3-g { color: var(--muted); font-size: var(--fs-12); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.nf-go-card .nf-l3-t { min-width: 0; color: var(--text); }
+.nf-go-card .nf-l3-t > a, .nf-go-card .nf-l3-t > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }   /* a long filing reads in two lines; the full text is in the tooltip and the filing */
+.nf-go-card .nf-l3-t a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.nf-go-card .nf-l3-src { flex: 1 1 100%; margin: 0; font-size: var(--fs-12); }
+@media (max-width: 560px) { .nf-go-card .nf-latest3 li { grid-template-columns: auto minmax(0, 1fr); } .nf-go-card .nf-l3-t { grid-column: 1 / -1; } }
+
+/* R19 (09 DuPont): the one-line read opens the card, above the formula cards; the table by year is a drop-down like "Each factor explained" */
+.dp .dp-sum1.dp-lead { margin: 0 0 14px; }
+.dp .dp-years { margin-top: 14px; }
+
+/* R12 (04 Quarter): the latest quarter's two changes are two narrow columns after its figure */
+.qtt-chg th.qtt-c, .qtt-chg td.qtt-c { width: 1%; padding-left: 6px; padding-right: 12px; }
+.qtt-chg th.qtt-c { font-size: var(--fs-12); color: var(--muted); }
+.qtt-chg td.qtt-c .chg { font: 600 var(--fs-13) var(--mono); }

@@ -164,7 +164,7 @@ describe("F2 (T2, T9): the pinned heading is always on top, corner included, wit
 describe("F3 (T5, ETF/MF see-through group cells): the group colours exist on every grouped table", () => {
   it("the tokens are set on table.x-grp itself, in light and both dark rules", () => {
     const k = src("portfolio/holdings-kit.css");
-    expect(k).toMatch(/\.acc-bar, \.pfx-card, \.xm-row, \.x-sold, \.acc-dlg, \.x-miss, table\.x-grp \{[^}]*--xg1: #a16207; --xg2: #2f5a9e; --xg3: #0e6471; \}/);
+    expect(k).toMatch(/\.acc-bar, \.pfx-card, \.xm-row, \.x-sold, \.acc-dlg, \.x-miss, table\.x-grp \{[^}]*--xg1: #8a5206; --xg2: #2f5a9e; --xg3: #0e6471; \}/);
     expect(k).toMatch(/:root\[data-theme="dark"\] :is\([^)]*table\.x-grp\) \{[^}]*--xg1: #e0a63b;/);
     expect(k).toMatch(/:root:not\(\[data-theme="light"\]\) :is\([^)]*table\.x-grp\) \{[^}]*--xg1: #e0a63b;/);
     expect(k).toMatch(/\.x-g1, \.x-c1 \{ --gc: var\(--xg1\); \}/);
@@ -193,7 +193,7 @@ describe("F5 (T6, T7, T10): no rows between or beside the bars", () => {
 describe("F6 (T8): the column-heading row is 48px, two lines at most", () => {
   it("short sub-lines and an i never take a line of their own", () => {
     const eq = src("portfolio/pack/eq385.css");
-    expect(eq).toMatch(/\.eq #pf-shares \.x-grp \.eqs-hsub \{ white-space: nowrap; \}/);
+    expect(eq).not.toMatch(/eqs-hsub/);   // task #542 item 30: no sub-lines under the headings any more ("Strong = cheaper" is in the FinLit Prism i)
     expect(eq).toMatch(/\.eq #pf-shares \.x-grp thead tr:last-child th:has\(> \.sp-i\) \{ white-space: nowrap; \}/);
     expect(eq).toMatch(/\.eq #pf-shares \.x-grp thead tr:last-child th > \.sp-i \{ display: inline-grid;/);
   });

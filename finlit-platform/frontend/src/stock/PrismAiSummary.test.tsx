@@ -94,7 +94,7 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
       expect(ps).toHaveLength(5);                                                // the overall pointer and one for each part, no trends without a view
     }
     const nr = cardSummary("X", { final: null, label: "NOT RATED", status: "NOT RATED", parts: {} } as never, PARTS.map((p) => ({ ...p, value: null })), null);
-    expect(nr).toEqual([{ head: "Overall", band: "Cannot be interpreted", tone: "na", group: "score", text: "X has no overall FinLit Prism rating at the moment: too little of the data it needs is available." }]);
+    expect(nr).toEqual([{ head: "Overall", band: "Cannot be interpreted", tone: "na", group: "score", text: "X has no Prism score at the moment: too little of the data it needs is available." }]);
     const gap = cardSummary("X", R, [...PARTS.slice(0, 3), { ...PARTS[3], value: null }], { ...TECH, shortTerm: hz(null, "") } as never);
     expect(gap.find((p) => p.head === "Risk")).toMatchObject({ band: "Cannot be interpreted", tone: "na" });
     expect(gap.find((p) => p.head === "Risk")!.fig).toBeUndefined();          // no figure is made up for a part without a score
@@ -117,7 +117,7 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
   it("draws each figure in bold with its band, the meaning below, an (i) that opens the detail, and the business apart from the price", () => {
     show();
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
-    const box = screen.getByRole("region", { name: /summary of the FinLit Prism rating of Reliance/ });
+    const box = screen.getByRole("region", { name: /summary of FinLit Prism for Reliance/ });
     expect([...box.querySelectorAll(".pai2-g")].map((g) => g.textContent)).toEqual(["Business and finances: the FinLit Prism score", "Share price trend: the price, not the business"]);
     const items = box.querySelectorAll("ul.pai2-list > li.pai2-p");
     expect(items).toHaveLength(8);
@@ -136,7 +136,7 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
   it("a visitor gets the card summary at once, said plainly, with the plans link and the disclaimer; FinLit AI is not asked", () => {
     show();
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
-    const box = screen.getByRole("region", { name: /summary of the FinLit Prism rating of Reliance/ });
+    const box = screen.getByRole("region", { name: /summary of FinLit Prism for Reliance/ });
     expect(box.textContent).toContain("read as mixed");
     expect(box.textContent).toContain("Overall 58.1");                    // task #382: the figures are kept (replaces #228's "no numbers")
     expect(box.textContent).toContain("An AI summary from FinLit AI (10 a month) is part of the paid plans");
@@ -151,7 +151,7 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
     expect(await screen.findByText(/A few lines from FinLit AI · 7 of 10 left this month/)).toBeTruthy();
     expect(screen.queryByText(/97 of 100/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
-    const box = await screen.findByRole("region", { name: /AI summary of the FinLit Prism rating of Reliance/ });
+    const box = await screen.findByRole("region", { name: /AI summary of FinLit Prism for Reliance/ });
     await waitFor(() => expect(box.textContent).toContain("The share price looks high against its earnings."));
     expect(asked).toEqual([{ symbol: "RELIANCE" }]);                             // the summary call: the server writes what is asked
     expect(questions).toEqual([]);                                               // not a FinLit AI question
@@ -164,7 +164,7 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
     show();
     expect(await screen.findByText(/A few lines from FinLit AI · 7 of 10 left this month/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
-    const box = await screen.findByRole("region", { name: /AI summary of the FinLit Prism rating of Reliance/ });
+    const box = await screen.findByRole("region", { name: /AI summary of FinLit Prism for Reliance/ });
     await waitFor(() => expect(box.textContent).toContain("The longer price trend is down"));
     expect(box.textContent).not.toContain("58.3");                                    // the draft that restated the score is gone
     expect(box.textContent).not.toContain("Overall");
@@ -177,7 +177,7 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
     await screen.findByText(/What this card means, in a few lines$/);
     await new Promise((r) => setTimeout(r, 20));
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
-    const box = screen.getByRole("region", { name: /summary of the FinLit Prism rating of/ });
+    const box = screen.getByRole("region", { name: /summary of FinLit Prism for/ });
     expect(box.textContent).toMatch(/You have used this month's 10 AI summaries \(they renew on 1 Dec 2026\), so this summary is written from the card itself\. Your FinLit AI questions are counted separately\./);
     expect(box.textContent).toContain("read as mixed");
     expect(asked).toEqual([]);
@@ -187,14 +187,14 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
     auth = { user: { id: "u2", role: "investor" }, plan: "basic" }; quota = { enabled: true, left: 0, limit: 0, summary: { limit: 0, used: 0, left: 0, resets: "2026-12-01" } };
     show();
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
-    expect(screen.getByRole("region", { name: /summary of the FinLit Prism rating of/ }).textContent).toContain("part of the paid plans");
+    expect(screen.getByRole("region", { name: /summary of FinLit Prism for/ }).textContent).toContain("part of the paid plans");
     expect(asked).toEqual([]);
     cleanup();
     auth = { user: { id: "u4", role: "investor" }, plan: "silver" }; quota = { enabled: true, left: 3, limit: 50, summary: ALLOW(2) }; mode = "refuse";
     show();
     await screen.findByText(/2 of 10 left this month/);
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
-    const box = await screen.findByRole("region", { name: /summary of the FinLit Prism rating of/ });
+    const box = await screen.findByRole("region", { name: /summary of FinLit Prism for/ });
     expect(box.textContent).toContain("You have used all 10 AI summaries of this month. They renew on 01 Dec 2026. Your FinLit AI questions are counted separately.");
   });
 });

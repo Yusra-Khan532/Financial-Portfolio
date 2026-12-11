@@ -19,7 +19,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   apiSend: vi.fn(async (_m: string, p: string) => (p === "/api/me/all-investments" ? st.answer : p.startsWith("/api/visits/") ? { previous: null } : {})),
   apiGet: vi.fn(async (p: string) => (p.startsWith("/api/discovery/changes") ? { days: 90, events: [], notPlaced: [], companies: [] } : { holdings: [] })) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: vi.fn(), toast: vi.fn() }), TIER: { silver: { name: "Silver" }, gold: { name: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, usePlanLocked: () => false }));
 import { portfolio } from "../lib/portfolio";
 import { MyInvestmentsPage } from "../pages/MyInvestments";
 import { headerStamp, priceWhen, pricesPart, sourcesLine, viewCard } from "../lib/mi391";
@@ -70,15 +70,15 @@ describe("A1: the time of the prices, as the Equity page's priceStamp; each kind
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-26T04:50:00Z"));   // 10:20 IST
     const d = D(OPEN);
     expect(headerStamp(d)).toBe(priceStamp(OPEN.sharesAt)); expect(headerStamp(d)).toBe("Prices at 10:16 · 26 Nov");
-    expect(pricesPart(d)).toBe("Shares at 10:16 · funds NAV 25 Nov · ETFs close of 25 Nov");
-    expect(sourcesLine(d)).toMatch(/^Shares: NSE prices, the latest at 10:16 on 26 Nov\. ETFs: NSE closing prices to 25 Nov 2026\. Funds: NAVs and costs from AMFI to 25 Nov 2026;/);
+    expect(pricesPart(d)).toBe("Shares at 10:16 · Funds NAV 25 Nov · ETFs close of 25 Nov");
+    expect(sourcesLine(d)).toMatch(/^Shares: NSE prices, the latest at 10:16 on 26 Nov\. ETFs: NSE closing prices to 25 Nov 2026\. Mutual funds: NAVs and costs from AMFI to 25 Nov 2026;/);
   });
   it("after the close: \"close of <date>\", one reading when every kind is on it", () => {
     const d = D(CLOSE);
     expect(headerStamp(d)).toBe("Prices at close · 26 Nov");
     expect(pricesPart(d)).toBe("close of 26 Nov");
-    expect(sourcesLine(d)).toMatch(/^Shares and ETFs: NSE closing prices to 26 Nov 2026\. Funds:/);
-    expect(pricesPart(D({ ...CLOSE, navsTo: "2026-11-25" }))).toBe("Shares and ETFs close of 26 Nov · funds NAV 25 Nov");
+    expect(sourcesLine(d)).toMatch(/^Shares and ETFs: NSE closing prices to 26 Nov 2026\. Mutual funds:/);
+    expect(pricesPart(D({ ...CLOSE, navsTo: "2026-11-25" }))).toBe("Shares and ETFs close of 26 Nov · Funds NAV 25 Nov");
   });
   it("the next morning before the session, the last trades of the day before read as its close", () => {
     expect(priceWhen("2026-11-26T15:29:58+05:30")).toEqual({ time: null, day: "26 Nov" });
@@ -88,7 +88,7 @@ describe("A1: the time of the prices, as the Equity page's priceStamp; each kind
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-26T04:50:00Z"));
     st.answer = D(OPEN); mount(); await screen.findByText("Where your money sits");
     expect(document.querySelector(".mi7-asof")!.textContent).toBe("Prices at 10:16 · 26 Nov");
-    expect(document.querySelector(".mi391-asof")!.textContent).toContain("Prices Shares at 10:16 · funds NAV 25 Nov · ETFs close of 25 Nov");
+    expect(document.querySelector(".mi391-asof")!.textContent).toContain("Prices Shares at 10:16 · Funds NAV 25 Nov · ETFs close of 25 Nov");
   });
   it("an older answer (one date for all prices) reads as before", () => {
     expect(pricesPart(D({ navsTo: "2026-11-14" }))).toBe("close of 14 Nov");
@@ -120,8 +120,8 @@ describe("A3: the ETFs card says its basis, smaller, under the figures", () => {
 describe("A4: the reason an ETF is left out of the ETFs' beta is the real one", () => {
   it("no quantity yet, apart from under a year of prices (before: both read \"under a year of prices\")", () => {
     const w = { index: "Nifty 500", grain: "weekly", window: "past year" };
-    expect(betaWindowTxt({ ...w, counted: 3, of: 5, short: [], noQty: ["MID150X", "SMALLX"] })).toBe("vs Nifty 500 · weekly · past year · 3 of 5 (MID150X and SMALLX: no quantity yet)");
-    expect(betaWindowTxt({ ...w, counted: 2, of: 4, short: ["YOUNG"], noQty: ["NOQ"] })).toBe("vs Nifty 500 · weekly · past year · 2 of 4 (NOQ: no quantity yet; YOUNG: under a year of prices)");
+    expect(betaWindowTxt({ ...w, counted: 3, of: 5, short: [], noQty: ["MID150X", "SMALLX"] })).toBe("vs Nifty 500 · Weekly · Past year · 3 of 5 (MID150X and SMALLX: no quantity yet)");
+    expect(betaWindowTxt({ ...w, counted: 2, of: 4, short: ["YOUNG"], noQty: ["NOQ"] })).toBe("vs Nifty 500 · Weekly · Past year · 2 of 4 (NOQ: no quantity yet; YOUNG: under a year of prices)");
   });
 });
 
@@ -129,16 +129,17 @@ describe("E2 / E3: the shared bottom; the sources line names the funds only when
   it("Questions about this page · 8 (fold), then the Disclaimer fold, then the sources line; both closed; the eight questions and the text unchanged", async () => {
     mount(); await screen.findByText("Where your money sits");
     const pgb = document.querySelector(".wrap.mi .pgb")!;
-    expect([...pgb.children].map((e) => e.className.split(" ")[0])).toEqual(["pfq", "sp-sec", "mfp-foot"]);
+    expect([...pgb.children].map((e) => e.className.split(" ")[0])).toEqual(["pfq", "mfs-disc", "mfp-foot"]);
     const faq = pgb.querySelector("details.pfq-fold") as HTMLDetailsElement, disc = pgb.querySelector("details.pgb-disc") as HTMLDetailsElement;
     expect(faq.open).toBe(false); expect(disc.open).toBe(false);
     expect(faq.querySelector("summary")!.textContent).toBe("Questions about this page · 8");
     expect(faq.querySelectorAll(".pfq-q")).toHaveLength(8);
     expect(faq.textContent).toContain("Is anything sent to my broker?");
-    expect(disc.querySelector("summary")!.textContent).toBe("DisclaimerWhat this page is, and is notShow ▾");
+    expect(disc.querySelector("summary")!.textContent).toBe("DisclaimerInformation only, not investment advice.Details");   // task #634: the dashboard's drop-down, once
+    expect(disc.querySelectorAll("h2")).toHaveLength(1);
     expect(disc.textContent).toContain("This page describes your lists; it does not tell you what to do with them. Nothing is sent to a broker.");
     expect(document.querySelector(".mi-faq, details.mi-fold, .mi-src")).toBeNull();      // the page's own Questions card and round-chevron fold are gone
-    expect(pgb.querySelector(".pgb-src")!.textContent).toMatch(/Funds: NAVs and costs from AMFI to 13 Nov 2026/);
+    expect(pgb.querySelector(".pgb-src")!.textContent).toMatch(/Mutual funds: NAVs and costs from AMFI to 13 Nov 2026/);
   });
   it("no funds: no funds part (before: \"Funds: NAVs and costs from AMFI to —\")", () => {
     const d = D({ navsTo: null }); d.counts.funds = 0; d.funds = [];

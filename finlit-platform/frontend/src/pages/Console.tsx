@@ -17,17 +17,34 @@ import { AmfiImport } from "../components/admin/AmfiImport";
 import { FundFiles } from "../components/admin/FundFiles";
 import { MacroAdmin } from "../components/admin/MacroAdmin";
 import { BriefAdmin } from "../components/admin/BriefAdmin";
+import { MilestonesAdmin } from "../components/admin/MilestonesAdmin";
+import { NewsJournalAdmin } from "../components/admin/NewsJournalAdmin";   // task #535
 import { Monitoring } from "../components/admin/Monitoring";
 import { StorageAdmin } from "../components/admin/StorageAdmin";
 import { VisitorsAdmin } from "../components/admin/VisitorsAdmin";
 import { MailAdmin } from "../components/admin/MailAdmin";
+import { DataSourceAdmin } from "../components/admin/DataSourceAdmin";
 import { AnswerCheck } from "../components/admin/AnswerCheck";
+import { AskEngine } from "../components/admin/AskEngine";
+import { AskCost } from "../components/admin/AskCost";
 import { LabAccess } from "../components/admin/LabAccess";
+import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
+import { WorldGateAdmin } from "../components/admin/WorldGateAdmin";   // task #646: Not market-moving (last 48 h)
+import { WorldNamesAdmin } from "../components/admin/WorldNamesAdmin";   // Global Desk Part 2
+import { DriverRulesAdmin } from "../components/admin/DriverRulesAdmin";   // Global Desk Part 9
+import { WorldCalendarAdmin } from "../components/admin/WorldCalendarAdmin";   // Global Desk Part 8 (task #582)
+import { ExposureAdmin } from "../components/admin/ExposureAdmin";   // Global Desk Part 13a (task #589): the company exposure review queue
+import { AiQuotasAdmin } from "../components/admin/AiQuotasAdmin";   // Global Desk Part 23
+import { WorldHealthAdmin } from "../components/admin/WorldHealthAdmin";   // Global Desk Part 12 (task #637)
+import { ImpactReviewAdmin } from "../components/admin/ImpactReviewAdmin";   // Global Desk Part 15 (task #643): the impact card review queue
+import { OffloadAdmin } from "../components/admin/OffloadAdmin";   // Global Desk Part 24: offloaded work, in Data health beside the jobs
 import { fundJobLine, fundPollMs } from "../lib/fundJobs";
 import { codeText } from "../lib/companyLabel";
+import { dateFormat } from "../lib/format";
+import { afterDot, capFirst } from "../lib/dots";
 
-const day = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "2-digit" }) : "—");
-const stamp = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const day = (iso: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : "—");
+const stamp = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
 
 /** Accounts, plan requests and the audit trail. Administrators only; the server re-checks role and two-step sign-in on every call. */
@@ -56,7 +73,11 @@ function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)" };
+  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)",
+    // task #645 (Global Desk Part 16): the desk's release switches; what each releases is spelled out in Console > World health > Release switches
+    world_company_stats: "Global Desk: company-level statistics (each company's betas and event figures; sector figures are shown without it)", world_alerts: "Global Desk: alerts (Part 19; nothing is sent before this is on)", world_public_metrics: "Global Desk: new public metrics (the impact engine v2's gold-set scores on /world/methodology)",
+    // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only
+    p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)" };
   if (q.isError) return null;
   return (
     <section className="card acct-c">
@@ -65,7 +86,7 @@ function Features() {
       {!q.data ? <div className="skeleton" style={{ height: 50 }} /> : q.data.features.map((f) => (
         <div key={f.name} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 0" }}>
           <b>{LABEL[f.name] || f.name}</b>
-          <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
+          <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
           <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending} onClick={() => set.mutate({ name: f.name, enabled: !f.enabled })}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
         </div>))}
     </section>
@@ -75,10 +96,10 @@ function Features() {
 export function Console() {
   useDocTitle("Admin console", "FinLit administrators: manage members, plans and the audit log.");
   const { user, ready, isAdmin } = useAuth();
-  type Tab = "users" | "requests" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "mail" | "ai" | "audit";
+  type Tab = "users" | "requests" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "history" | "journal" | "mail" | "source" | "world" | "names" | "rules" | "wcal" | "exposure" | "whealth" | "impact" | "ai" | "aiq" | "audit";
   const [sp] = useSearchParams();   // task #281 round 7: /console?tab=data opens Data health directly (a link, or a browser assistant following steps)
   const asked = sp.get("tab");
-  const [tab, setTab] = useState<Tab>((["users", "requests", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "mail", "ai", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
+  const [tab, setTab] = useState<Tab>((["users", "requests", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "history", "journal", "mail", "source", "world", "names", "rules", "wcal", "exposure", "whealth", "impact", "ai", "aiq", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fconsole" replace />;
   if (!isAdmin) return <div className="wrap state"><h1 className="ui-title">Administrators only</h1><p className="muted">This area is for the FinLit team.</p><Link className="btn" to="/dashboard">Back to your dashboard</Link></div>;
@@ -87,20 +108,31 @@ export function Console() {
     <div className="wrap console">
       <header className="dash-h"><div><div className="eyebrow">Admin</div><h1 className="ui-title">Console</h1><p className="muted">Members, plan requests and the audit trail. Blog posts and website enquiries are in the <Link to="/admin">content tools</Link> (no second sign-in).</p></div></header>
       <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18 }}>
-        {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["mail", "Email"], ["ai", "FinLit AI"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
+        {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === "requests" && <Requests />}
       {tab === "users" && <Users />}
       {tab === "lab" && <LabAccess />}
       {tab === "content" && <ContentAdmin />}
-      {tab === "data" && <><Health /><ScoreAdminPanel /><FundLoads /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
+      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
       {tab === "storage" && <StorageAdmin />}
       {tab === "visitors" && <VisitorsAdmin />}
       {tab === "monitoring" && <Monitoring />}
       {tab === "macro" && <MacroAdmin />}
       {tab === "brief" && <BriefAdmin />}
+      {tab === "history" && <MilestonesAdmin />}
+      {tab === "journal" && <NewsJournalAdmin />}
       {tab === "mail" && <MailAdmin />}
-      {tab === "ai" && <AnswerCheck />}
+      {tab === "source" && <DataSourceAdmin />}
+      {tab === "world" && <><WorldSourcesAdmin /><WorldGateAdmin /></>}
+      {tab === "names" && <WorldNamesAdmin />}
+      {tab === "rules" && <DriverRulesAdmin />}
+      {tab === "wcal" && <WorldCalendarAdmin />}
+      {tab === "exposure" && <ExposureAdmin />}
+      {tab === "whealth" && <WorldHealthAdmin />}
+      {tab === "impact" && <ImpactReviewAdmin />}
+      {tab === "ai" && <><AskEngine /><AskCost /><AnswerCheck /></>}
+      {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>
   );
@@ -140,7 +172,7 @@ function Users() {
       {list.isError && <div className="formerr">{msg(list.error)}</div>}
       <div className="tw"><table className="qtt"><thead><tr><th>Member</th><th>Plan</th><th>Until</th><th>Status</th><th>2-step</th><th>Joined</th><th>Last sign-in</th></tr></thead>
         <tbody>{list.data?.users.map((u) => (
-          <tr key={u.id}><td><b>{u.email}</b>{u.name ? <small className="muted"> · {u.name}</small> : null}{u.role === "admin" && <span className="chip gold" style={{ marginLeft: 6 }}>Admin</span>}{!u.verified && <><span className="chip" style={{ marginLeft: 6 }}>Unverified</span> <button className="btn" style={{ marginLeft: 6, padding: "2px 10px" }} onClick={() => patch.mutate({ id: u.id, b: { verify_email: true } })}>Confirm email</button></>}</td>
+          <tr key={u.id}><td><b>{u.email}</b>{u.name ? <small className="muted"> · {capFirst(u.name)}</small> : null}{u.role === "admin" && <span className="chip gold" style={{ marginLeft: 6 }}>Admin</span>}{!u.verified && <><span className="chip" style={{ marginLeft: 6 }}>Unverified</span> <button className="btn" style={{ marginLeft: 6, padding: "2px 10px" }} onClick={() => patch.mutate({ id: u.id, b: { verify_email: true } })}>Confirm email</button></>}</td>
             <td><select aria-label={`Plan for ${u.email}`} value={keyOf(u.plan)} onChange={(e) => patch.mutate({ id: u.id, b: { plan: e.target.value as acct.AdminUser["plan"], plan_days: e.target.value === "free" ? undefined : 365 } })}>{PLAN_KEYS.map((p) => <option key={p} value={p}>{planName(p)}</option>)}</select></td>
             <td>{day(u.planUntil)}</td>
             <td><button className="btn" onClick={() => patch.mutate({ id: u.id, b: { status: u.status === "active" ? "disabled" : "active" } })}>{u.status === "active" ? "Disable" : "Enable"}</button>{" "}<button className="btn" onClick={() => { const up = u.role !== "admin"; if (window.confirm(up ? `Make ${u.email} an administrator? They will set up their own authenticator app at their next sign-in.` : `Remove administrator access from ${u.email}?`)) patch.mutate({ id: u.id, b: { role: up ? "admin" : "investor" } }); }}>{u.role === "admin" ? "Remove admin" : "Make admin"}</button></td>
@@ -175,13 +207,13 @@ function Health() {
       <p className="muted">How much of the market is loaded from FinEdge. Companies load in the background; any company a visitor opens is queued first.</p>
       <div className="hstat"><div><b>{h.universe.toLocaleString("en-IN")}</b><span>companies in the universe</span></div><div><b>{h.loaded.toLocaleString("en-IN")}</b><span>loaded ({pct}%)</span></div><div><b>{h.queued}</b><span>waiting in the queue</span></div>{h.prismGap && <div data-testid="prism-gap"><b>{h.prismGap.retiredNoPrism.toLocaleString("en-IN")}</b><span>listed companies with the retired score but no FinLit Prism score ({h.prismGap.prismScored.toLocaleString("en-IN")} have a Prism score)</span></div>}</div>
       <div className="prog" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Share of companies loaded"><i style={{ width: `${pct}%` }} /></div>
-      <p className="muted">IPO and results calendars refresh by themselves (in the morning and after the close). Results dates last refreshed: {h.calendars?.resultsAt ? stamp(h.calendars.resultsAt) : "not yet"}{h.calendars?.resultsThrough ? `, covering dates through ${h.calendars.resultsThrough}` : ""}. IPOs: {h.calendars?.ipoAt ? stamp(h.calendars.ipoAt) : "not yet"}.</p>
+      <p className="muted">IPO and results calendars refresh by themselves (in the morning and after the close). Results dates last refreshed: {h.calendars?.resultsAt ? stamp(h.calendars.resultsAt) : "not yet"}{h.calendars?.resultsThrough ? `, covering dates through ${h.calendars.resultsThrough}` : ""}. IPO calendar: {h.calendars?.ipoAt ? stamp(h.calendars.ipoAt) : "not yet"}.</p>
       {h.dbWake && (
         <div data-testid="db-wake">
           <p className="muted">
             <b>Database wake budget:</b>{" "}
             {h.dbWake.available
-              ? <>about {h.dbWake.wakesToday} wake{h.dbWake.wakesToday === 1 ? "" : "s"} today ({h.dbWake.awakeMinutesToday} min awake) · this month about {h.dbWake.monthAwakeHours} awake hours = {h.dbWake.monthCuHours} of {h.dbWake.budgetCuHours} compute-hours ({h.dbWake.pct}%). </>
+              ? <>about {h.dbWake.wakesToday} wake{h.dbWake.wakesToday === 1 ? "" : "s"} today ({h.dbWake.awakeMinutesToday} min awake) · This month about {h.dbWake.monthAwakeHours} awake hours = {h.dbWake.monthCuHours} of {h.dbWake.budgetCuHours} compute-hours ({h.dbWake.pct}%). </>
               : <>not available (the counter in Redis could not be read). </>}
             <span title={h.dbWake.assumption}>An estimate from this server's own timers and visitors; Neon's Usage page is the authority.</span>
           </p>
@@ -202,12 +234,12 @@ function Health() {
           if it is a Cloudflare or hosting address, add that range to <code>TRUSTED_PROXIES</code>.
         </p>
       )}
-      <p className="muted">Last load: {h.lastLoad ? stamp(h.lastLoad) : "never"} · last 24 hours: {Object.entries(h.runs24h).map(([k, v]) => `${v} ${k}`).join(", ") || "no runs"}.</p>
+      <p className="muted">Last load: {h.lastLoad ? stamp(h.lastLoad) : "never"} · Last 24 hours: {Object.entries(h.runs24h).map(([k, v]) => `${v} ${k}`).join(", ") || "no runs"}.</p>
       {h.universe === 0 && <div className="formerr">The company list is empty. Run <code>python -m finlit.worker refresh-universe</code>, then <code>probe</code> and <code>ingest-all</code>.</div>}
       {h.coverage && <div style={{ marginTop: 14 }}>
         <h3 style={{ margin: "0 0 6px", font: "600 16px var(--sans)" }}>What the provider sent against what the reports show</h3>
-        <p className="muted">{Object.entries(h.coverage.byState).map(([k, v]) => `${v} ${k}`).join(" · ") || "No company checked yet"}. "Provider sent it, report lacks it" must always be zero: any line below is a fault to fix, not a data gap.</p>
-        {h.coverage.mismatches.length > 0 ? <div className="formerr" role="alert"><b>{h.coverage.mismatches.length} companies where the provider sent data the report lacks:</b> {h.coverage.mismatches.map((m) => `${m.symbol} (${m.lines.join("; ")})`).join(" · ")}</div> : <p className="pos">None: every figure the provider sent is shown.</p>}
+        <p className="muted">{Object.entries(h.coverage.byState).map(([k, v]) => `${v} ${k}`).map(afterDot).join(" · ") || "No company checked yet"}. "Provider sent it, report lacks it" must always be zero: any line below is a fault to fix, not a data gap.</p>
+        {h.coverage.mismatches.length > 0 ? <div className="formerr" role="alert"><b>{h.coverage.mismatches.length} companies where the provider sent data the report lacks:</b> {h.coverage.mismatches.map((m) => `${m.symbol} (${m.lines.join("; ")})`).map(afterDot).join(" · ")}</div> : <p className="pos">None: every figure the provider sent is shown.</p>}
         {h.coverage.providerEmpty.length > 0 && <p className="muted">The provider sent nothing for: {h.coverage.providerEmpty.map((c) => `${c.symbol}${c.name ? " " + c.name : ""}`).join(", ")}.</p>}
       </div>}
       <div style={{ marginTop: 14 }}>
@@ -216,7 +248,7 @@ function Health() {
         {!h.integrity ? <p className="muted">The nightly audit has not run yet. It samples up to 40 companies a night and checks prices, latest quarter, profit and loss sums, declared results and risk figures.</p> : (
           <>
             <p className="muted">Last audit {stamp(h.integrity.at)}, {h.integrity.sampled} companies sampled.</p>
-            <ul style={{ paddingLeft: 18 }}>{h.integrity.checks.map((c) => <li key={c.key}><b style={{ color: c.level === "green" ? "var(--gain)" : c.level === "amber" ? "var(--warn, #b7791f)" : "var(--loss)" }}>{c.level === "green" ? "Green" : c.level === "amber" ? "Amber" : "Red"}</b> · {c.label}: {c.message}{c.examples.length > 0 && <span className="muted mono"> e.g. {c.examples.join(" | ")}</span>}</li>)}</ul>
+            <ul style={{ paddingLeft: 18 }}>{h.integrity.checks.map((c) => <li key={c.key}><b style={{ color: c.level === "green" ? "var(--gain)" : c.level === "amber" ? "var(--warn, #b7791f)" : "var(--loss)" }}>{c.level === "green" ? "Green" : c.level === "amber" ? "Amber" : "Red"}</b> · {capFirst(c.label)}: {c.message}{c.examples.length > 0 && <span className="muted mono"> e.g. {c.examples.join(" | ")}</span>}</li>)}</ul>
           </>
         )}
       </div>

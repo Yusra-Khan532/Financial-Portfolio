@@ -53,3 +53,16 @@ describe("task #411 bug 1: no Silver badge on the company report", () => {
     for (const k of ["basic", "gold", "platinum", "equity", "mfetf", "combined"] as const) expect(shownTier(k)).toBe(k);
   });
 });
+
+describe("task #542 follow-up: Unlock with Gold is the green main button in dark too", () => {
+  it("the lock card's action is a primary button", () => {
+    const { container } = render(<MemoryRouter><Gate tier="gold" title="Sector Pulse" points={["One"]}><p>x</p></Gate></MemoryRouter>);
+    const b = container.querySelector(".lock-card button")!;
+    expect(b.textContent).toMatch(/^Unlock with Gold/);
+    expect(b.className).toBe("btn primary");   // a plain .btn took the dark theme's .btn:not(.primary) fill, the card's own colour (rgb 20,36,29)
+  });
+  it("in dark the card keeps the site's green main-button colours, even where a page sets its own (the company report's gold)", () => {
+    const css = readFileSync(join(__dirname, "../styles/finlit.css"), "utf8");
+    expect(css).toContain(':root[data-theme="dark"] .lock-card, :root:not([data-theme="light"]) .lock-card { --btn-bg: var(--mint); --btn-fg: var(--on-mint); --btn-hover: var(--mint-hover); }');
+  });
+});

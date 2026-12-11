@@ -14,12 +14,13 @@ import { ratioSentence } from "../components/screener/CustomRatio";
 import { RatioDrawer, type Draft } from "../components/screener/RatioDrawer";
 import { EXAMPLES as RATIO_EXAMPLES, valueText } from "../lib/customRatio";
 import { apiSend } from "../lib/api";
-import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, dataLine, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen } from "../lib/proscreen";
+import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen, useScreenerDateLine } from "../lib/proscreen";
 import { screens, useSavedScreens, type SavedScreen } from "../lib/screens";
 import { CAP_BUCKETS } from "../lib/capBuckets";
 import { SizeNote } from "../components/SizeNote";
 import { useDocTitle } from "../lib/title";
 import { TIER, useUI, type Plan } from "../lib/ui";
+import { RowSkeleton } from "../components/ui";
 import { techBandOf, trendWord } from "../lib/scoreScreen";
 import { TableZoom } from "../components/TableZoom";
 import { Safe3D } from "../three/Safe3D";
@@ -35,7 +36,9 @@ import { RuleTopics } from "../components/screener/RuleTopics";
 import "../styles/task364.css";   // task #364: the Score and Filters panel
 import "../styles/task383.css";   // task #383: Show filters / Hide filters and the table's scroller, as on the Mutual Fund Screener
 import "../styles/task384.css";   // task #384: the filter panel's scrollbar, the divider's button, the results header row
+import "../styles/task500.css";   // task #500: the (i) in the Save screen box
 import { RuleFigures } from "../components/screener/RuleFigures";
+import { SaveScreenInfo } from "../components/screener/SaveScreenInfo";
 import { parseRules } from "../lib/typeRules";
 import "../styles/fgx.css";
 import "../styles/stockscreener.css";
@@ -45,6 +48,10 @@ import "../styles/task364c.css";   // task #364 PR C: page width, lower section,
 import { SIDE, SplitDivider, useSideWidth } from "../components/SplitDivider";
 import { CoLogo } from "../components/CoLogo";
 import { PLAN_FOR_SCREENER } from "../lib/planGates";
+import { ChecksBar, ChecksFoot, CheckCell, HeadTag, P2_KEYS, P2_UNIT, isP2, withChecks, type ChipId } from "./p2/ScreenerChecks";
+import { afterDot, capFirst } from "../lib/dots";
+import { keepParams, notHeldBy, withTraitsLink } from "../p2/traits/screenerLink";   // Phase 2 pack 03: filters from a "Stocks with similar traits" link (an option)
+import { TraitsFrom, useHeldChip } from "../p2/traits/ScreenerFrom";
 
 const Cloud3D = lazy(() => import("../three/Cloud3D"));
 
@@ -77,12 +84,14 @@ const useDebounced = <T,>(v: T, ms: number) => { const [d, setD] = useState(v); 
 /** Short column names and the unit line under them (file 04 §5). */
 const SHORT: Record<string, string> = { price: "LTP", market_cap: "Market cap", pe: "P/E", pb: "P/B", roe: "ROE", roce: "ROCE", sales_cagr_3y: "Sales growth 3Y", profit_cagr_3y: "Profit growth 3Y",
   debt_to_equity: "Debt to equity", ret_1y: "1 year", dividend_yield: "Dividend yield", pct_from_high: "Below 52W high" };
-const UNIT_LINE: Record<string, string> = { "%": "%", x: "×", Cr: "₹ Cr", Rs: "₹", d: "days", pts: "points", flag: "yes / no", n: "" };
+/** Task #631 S3: crore columns said "₹ Cr" above values such as "₹17.31 L Cr" (lib/format `cr` writes lakh crore over ₹1,00,000 Cr), so the line names the L. */
+export const CR_UNIT = "₹ Cr · L = lakh";
+const UNIT_LINE: Record<string, string> = { "%": "%", x: "×", Cr: CR_UNIT, Rs: "₹", d: "days", pts: "points", flag: "yes / no", n: "" };
 /** Task #141: the two technical views (Gold) run from −100 to +100; the pill is green for an uptrend, red for a downtrend, plain for sideways (same edges as the Prism card). */
 const TECH_COLS = ["prism_st_score", "prism_lt_score"];
 const TECH_HEAD: Record<string, string> = { prism_st_score: "Short term", prism_lt_score: "Long term" };   // task #243 (pack T1): the group heading names the technical pillars   // non-breaking hyphen: the head never splits "Long-" / "term"
 const TECH_PILL: Record<string, string> = { pos: "healthy", neutral: "", neg: "watch" };
-const unitLine = (k: string, m: MetricInfo | undefined) => (k === "price" ? "₹ · 1 day" : k === "prism_st_score" ? "weeks" : k === "prism_lt_score" ? "months" : k === "market_cap" ? "₹ Cr" : m ? UNIT_LINE[m.unit] ?? "" : "");
+const unitLine = (k: string, m: MetricInfo | undefined) => (k === "price" ? "₹ · 1 day" : k === "prism_st_score" ? "weeks" : k === "prism_lt_score" ? "months" : k === "market_cap" ? CR_UNIT : m ? UNIT_LINE[m.unit] ?? "" : "");
 /** Task #243 (pack T1): the standard columns in named groups, each a run of neighbouring columns of one kind (Market cap, the Prism score,
  *  the two technical pillars, anything else). */
 type Band = { kind: "size" | "score" | "tech" | "other"; n: number };
@@ -92,11 +101,17 @@ export function bandsOf(keys: string[]): Band[] {
   for (const k of keys) { const kind = kindOf(k), last = out[out.length - 1]; if (last && last.kind === kind) last.n++; else out.push({ kind, n: 1 }); }
   return out;
 }
+/** Task #631 S1 (UI/UX audit, 9 Dec 2026: "Screener results show only 2 columns at 1,023px …; the header row is duplicated"): the band row above the
+ *  column names shows only when it says something they do not: a band over two or more columns, the technical pillars' scale (−100 to +100), the
+ *  rule columns or the custom ratios. With the standard Market cap column alone it read "Company · Market cap" over "Company · Market cap". */
+export function bandRowShows(bands: Band[], ruleCount: number, ratioCount: number): boolean {
+  return ruleCount > 0 || ratioCount > 0 || bands.some((b) => b.n > 1 || b.kind === "tech");
+}
 const BAND_WORD: Record<string, string> = { strong: "Strong", healthy: "Healthy", average: "Average", weak: "Weak", poor: "Poor" };   // FinLit Prism's words (task #283)
 /** A Prism rating word on the site's three chip colours (green, amber, red). */
 const PRISM_CLASS: Record<string, string> = { strong: "strong", healthy: "healthy", average: "mixed", weak: "watch", poor: "watch" };
 // the industry step is named by its values, NSE's 59 industries (task #64, from #192); "sector" is the old filter of an older link (the company's own label)
-const STEP_NAME: Record<string, string> = { size: "Size", sector: "Sector", macro: "Macro sector", nsector: "Sector", industry: "Industry", index: "Index", band: "rating", model: "the ready-made screens on the plan's score" };
+const STEP_NAME: Record<string, string> = { held: "their named holdings left out", size: "Size", sector: "Sector", macro: "Macro sector", nsector: "Sector", industry: "Industry", index: "Index", band: "rating", model: "the ready-made screens on the plan's score" };
 
 function Checks({ items, picked, toggle, search }: { items: { key: string; label: string; n: number }[]; picked: string[]; toggle: (k: string) => void; search?: boolean }) {
   const [q, setQ] = useState(""), [all, setAll] = useState(false);
@@ -133,7 +148,8 @@ export function ScreenerPro() {
   const nav = useNavigate();
   const cat = useCatalog(), ready = useReady();
   const [params, setParams] = useSearchParams();
-  const init = useRef(decodeState(params.get("s")));
+  const init = useRef(withTraitsLink(params, decodeState(params.get("s"))));
+  const [notHeld, setNotHeld] = useState<string | null>(() => notHeldBy(params));   // p2_traits: an investor's named holdings left out (only from its link)
   const [f, setF] = useState<PState>(init.current.state);
   const [sort, setSort] = useState({ key: init.current.sort || "market_cap", dir: (init.current.dir || "desc") as "asc" | "desc" });
   const [cols, setCols] = useState<string[] | null>(loadCols);
@@ -174,6 +190,9 @@ export function ScreenerPro() {
   const prismOnly = data?.bandModel === "prism";
   const plan: Plan = data?.plan ?? "basic";
   const ask = (tier: Plan, why: string) => upgrade(tier, why);
+  // Phase 2 pack 05 (switch p2_checks): the three accounting-check chips, page state only (not in the address or a saved screen); none while the switch is off
+  const [acc, setAcc] = useState<ChipId[]>([]);
+  const accOn: ChipId[] = data?.p2Checks ? acc : [];
   const byKey = useMemo(() => new Map((data?.groups || []).flatMap((g) => g.metrics.map((m) => [m.key, m] as const))), [data]);
   // a Now / 3Y / 5Y / 7Y figure (P/E, P/B, Price / Sales) is one rule: every variant key leads back to the figure it belongs to
   const baseOf = useMemo(() => { const m = new Map<string, string>(); byKey.forEach((x) => x.variants && Object.values(x.variants).forEach((k) => m.set(k, x.key))); return (k: string) => m.get(k) ?? k; }, [byKey]);
@@ -186,9 +205,12 @@ export function ScreenerPro() {
   // columns: the visitor's own choice or the standard ones (company and market cap), then one for every rule (its current Now / 3Y / 5Y / 7Y figure)
   const base = useMemo(() => cols ?? standardColumns(data), [cols, data]);
   const ruleCols = rules.map((k) => chipColumn(byKey.get(k), byKey.get(k) ? periodOf(byKey.get(k)!) : undefined, byKey));
-  const columns = useMemo(() => tableColumns(base, F.ranges, ruleCols, (k) => !data || byKey.has(k)), [base, F.ranges, ruleCols.join(","), data, byKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Phase 2 pack 05: while an accounting-check chip is on, its three columns come after the live ones
+  const columns = useMemo(() => tableColumns(base, F.ranges, accOn.length ? [...ruleCols, ...P2_KEYS] : ruleCols, (k) => !data || byKey.has(k)), [base, F.ranges, ruleCols.join(","), data, byKey, accOn.length]); // eslint-disable-line react-hooks/exhaustive-deps
   // LTP carries the day's change under it: ask for it with the price, without a column of its own
-  const asked = useMemo(() => (columns.includes("price") && !columns.includes("ret_1d") && byKey.get("ret_1d") && !byKey.get("ret_1d")!.locked ? [...columns, "ret_1d"] : columns), [columns, byKey]);
+  const asked0 = useMemo(() => (columns.includes("price") && !columns.includes("ret_1d") && byKey.get("ret_1d") && !byKey.get("ret_1d")!.locked ? [...columns, "ret_1d"] : columns), [columns, byKey]);
+  // Phase 2 pack 05: M and Z say "n/a" for a lender, so the lender figure is asked for with them (no column of its own)
+  const asked = useMemo(() => ((asked0.includes("beneish_m") || asked0.includes("altman_z")) && !asked0.includes("is_bank") && byKey.get("is_bank") && !byKey.get("is_bank")!.locked ? [...asked0, "is_bank"] : asked0), [asked0, byKey]);
 
   const dq = useDebounced(f, 150), dqq = useDebounced(q, 250);
   const pkey = JSON.stringify([dq, sort, dqq]), page = pg.k === pkey ? pg.p : 0, setPage = (p: number) => setPg({ k: pkey, p });
@@ -213,11 +235,11 @@ export function ScreenerPro() {
   const dF = useMemo(() => stack(dq, ready.data?.screens), [dq, ready.data]);
   const safe = useMemo(() => ({ ...dF, ranges: Object.fromEntries(Object.entries(dF.ranges).filter(([k]) => known(k))) }), [dF, data]); // eslint-disable-line react-hooks/exhaustive-deps
   const safeSort = known(sort.key) || sort.key === "name" || sort.key === "symbol" || ratios.some((r) => r.id === sort.key) ? sort : { key: "market_cap", dir: "desc" as const };
-  const body = useMemo(() => toBody(safe, safeSort, asked, dqq, page * PAGE, PAGE, ratios), [safe, safeSort.key, safeSort.dir, asked, dqq, page, ratios]); // eslint-disable-line react-hooks/exhaustive-deps
+  const body = useMemo(() => ({ ...withChecks(toBody(safe, safeSort, asked, dqq, page * PAGE, PAGE, ratios), accOn), ...(notHeld ? { not_held_by: notHeld } : {}) }), [safe, safeSort.key, safeSort.dir, asked, dqq, page, ratios, accOn.join(","), notHeld]); // eslint-disable-line react-hooks/exhaustive-deps
   const res = useScreen(body, !!data && asked.length > 0);
   const countWith = async (d: Draft): Promise<number> => {      // the drawer's live count: the companies the other rules leave that pass this ratio as well
     const others = ratios.filter((x) => x.id !== d.id), probe: CustomRatio = { ...d, id: ["r1", "r2", "r3", "r4"].find((x) => !others.some((r) => r.id === x)) as string };
-    const r = await apiSend<{ total: number }>("POST", "/api/screener/query", { ...toBody(safe, { key: "market_cap", dir: "desc" }, ["market_cap"], dqq, 0, 1, [...others, probe]), funnel: false });
+    const r = await apiSend<{ total: number }>("POST", "/api/screener/query", { ...withChecks(toBody(safe, { key: "market_cap", dir: "desc" }, ["market_cap"], dqq, 0, 1, [...others, probe]), accOn), ...(notHeld ? { not_held_by: notHeld } : {}), funnel: false });
     return r.total;
   };
   const [chart, setChart] = useState<PanelRow | null>(null), [stepTo, setStepTo] = useState<"first" | "last" | null>(null);
@@ -228,7 +250,7 @@ export function ScreenerPro() {
   const total = res.data?.total ?? 0;
   const onScreens = (f.on ?? []).map((id) => ready.data?.screens.find((x) => x.id === id)).filter((x): x is ReadyScreen => !!x);
 
-  useEffect(() => { const s = encodeState(dq, sort.key, sort.dir); const n = new URLSearchParams(params); s ? n.set("s", s) : n.delete("s"); if (n.toString() !== params.toString()) setParams(n, { replace: true }); }, [dq, sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const s = encodeState(dq, sort.key, sort.dir); const n = keepParams(new URLSearchParams(params), notHeld); s ? n.set("s", s) : n.delete("s"); if (n.toString() !== params.toString()) setParams(n, { replace: true }); }, [dq, sort, notHeld]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // changing a filter a screen set makes it the reader's own: it stays when the screen is turned off, and no screen touches it any more
   const setRange = (k: string, r: Range) => setF((s) => { const ranges = { ...s.ranges }; if (r.min == null && r.max == null) delete ranges[k]; else ranges[k] = r;
@@ -254,7 +276,7 @@ export function ScreenerPro() {
   // Clear all (task #154: back to the normal screen): every filter, the screens that are on, the name search; a custom ratio the member built stays, as a
   // column, only its filter goes (the formula is their own work)
   const clearAll = () => {
-    setF(norm({})); setOrder([]); setFrom(null); setQ("");
+    setF(norm({})); setOrder([]); setFrom(null); setQ(""); setNotHeld(null); setAcc([]);
     if (ratios.some((r) => r.op !== "none")) setRatios(ratios.map((r) => (r.op === "none" ? r : { ...r, op: "none" as const })));
   };
   // task #402: the filter list's checkbox: its column, with every company's figure (no range); unticking takes the rule and its column off
@@ -281,6 +303,7 @@ export function ScreenerPro() {
     const name = SHORT[k] ?? m?.label ?? k, v = (x: number) => (m ? fmtMetric(m, x) : String(x));
     return r.min != null && r.max != null ? `${name} ${v(r.min)} to ${v(r.max)}` : r.min != null ? `${name} above ${v(r.min)}` : `${name} below ${v(r.max!)}`;
   };
+  const heldChip = useHeldChip(notHeld, () => setNotHeld(null));
   const chips: { label: string; clear: () => void; title?: string }[] = [
     ...onScreens.map((x) => ({ label: `Screen: ${x.label}`, clear: () => toggleScreen(x) })),
     ...Object.entries(F.ranges as Record<string, Range>).map(([k, r]) => ({ label: rangeText(byKey.get(k), k, r), clear: () => setRange(k, {}),
@@ -289,7 +312,8 @@ export function ScreenerPro() {
     ...(f.macros ?? []).map((s) => ({ label: `Macro sector: ${s}`, clear: () => pickLevel("macros", s) })), ...(f.nsectors ?? []).map((s) => ({ label: `Sector: ${s}`, clear: () => pickLevel("nsectors", s) })),
     ...f.sectors.map((s) => ({ label: s, clear: () => toggle("sectors", s) })), ...f.industries.map((s) => ({ label: s, clear: () => toggle("industries", s) })),
     ...f.indices.map((s) => ({ label: data?.indices.find((i) => i.code === s)?.label || s, clear: () => toggle("indices", s) })), ...F.caps.map((s) => ({ label: `${s} cap`, clear: () => toggle("caps", s) })),
-    ...F.bands.map((s) => ({ label: `Prism rating: ${BAND_WORD[s] ?? s}`, clear: () => toggle("bands", s) })),
+    ...F.bands.map((s) => ({ label: `FinLit Prism: ${BAND_WORD[s] ?? s}`, clear: () => toggle("bands", s) })),
+    ...(notHeld ? [{ label: heldChip, clear: () => setNotHeld(null) }] : []),
   ];
 
   const nFiltersOn = chips.filter((c) => !c.label.endsWith(" (column)")).length;   // task #383: the filters on, counted on the folded Show filters (the search is not a filter)
@@ -326,7 +350,7 @@ export function ScreenerPro() {
     const cs = shown.filter((k) => byKey.get(k)?.unit !== "flag" && rows.filter((r) => typeof r.v[k] === "number").length >= 5).slice(0, 3);
     if (cs.length < 3) return null;
     const pts = rows.filter((r) => cs.every((k) => typeof r.v[k] === "number" && isFinite(r.v[k] as number)))
-      .map((r) => ({ id: r.symbol, label: `${r.symbol}: ${cs.map((k) => `${byKey.get(k)?.label} ${fmtMetric(byKey.get(k)!, r.v[k])}`).join(" · ")}`, x: r.v[cs[0]] as number, y: r.v[cs[1]] as number, z: r.v[cs[2]] as number }));
+      .map((r) => ({ id: r.symbol, label: `${r.symbol}: ${cs.map((k) => `${byKey.get(k)?.label} ${fmtMetric(byKey.get(k)!, r.v[k])}`).map(afterDot).join(" · ")}`, x: r.v[cs[0]] as number, y: r.v[cs[1]] as number, z: r.v[cs[2]] as number }));
     return pts.length >= 5 ? { pts, axes: cs.map((k) => byKey.get(k)?.label || k) as [string, string, string] } : null;
   }, [rows, shown.join(","), byKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // green and red: the best and the weakest quarter of ALL listed companies on that column (file 04 §5), from the catalog's quartiles
@@ -355,7 +379,7 @@ export function ScreenerPro() {
   const funnel = res.data?.funnel ?? [];
   const stepOf = (k: string) => funnel.find((s) => s.key === k);
   const tight = funnel.find((s) => s.after === 0);
-  const removeStep = (k: string) => { if (k === "size") setF((s) => ({ ...s, caps: [] })); else if (k === "sector" || k === "industry") setF((s) => ({ ...s, sectors: [], industries: [] })); else if (k === "macro") setF((s) => ({ ...s, macros: [] })); else if (k === "nsector") setF((s) => ({ ...s, nsectors: [] })); else if (k === "index") setF((s) => ({ ...s, indices: [] })); else if (k === "band") setF((s) => ({ ...s, bands: [] })); else if (k === "model") setF((s) => ({ ...s, model: undefined })); else removeRule(baseOf(k)); };
+  const removeStep = (k: string) => { if (k === "held") setNotHeld(null); else if (k === "size") setF((s) => ({ ...s, caps: [] })); else if (k === "sector" || k === "industry") setF((s) => ({ ...s, sectors: [], industries: [] })); else if (k === "macro") setF((s) => ({ ...s, macros: [] })); else if (k === "nsector") setF((s) => ({ ...s, nsectors: [] })); else if (k === "index") setF((s) => ({ ...s, indices: [] })); else if (k === "band") setF((s) => ({ ...s, bands: [] })); else if (k === "model") setF((s) => ({ ...s, model: undefined })); else removeRule(baseOf(k)); };
   const stepName = (k: string) => STEP_NAME[k] ?? ratios.find((r) => r.id === k)?.name ?? byKey.get(k)?.label ?? k;
 
   const panelRow = (r: (typeof rows)[number]): PanelRow => ({ symbol: r.symbol, name: r.name, sector: r.sector, price: r.v.price ?? null });
@@ -375,9 +399,11 @@ export function ScreenerPro() {
   const nFilters = numGroups.reduce((a, g) => a + g.n, 0);
   // task #415: the filters the dropdown list holds with their own range (shown, not locked); their range card is drawn only there
   const inTopics = new Set(numGroups.flatMap((g) => g.metrics.filter((m) => !m.hidden && !m.locked).map((m) => m.key)));
-  const asOfLine = dataLine(data?.pricesAt, data?.scoresAt);
-  const sub = nActive === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · of ${listed} listed`
-    : `match all ${nActive} ${nActive === 1 ? "rule" : "rules"} · of ${listed} listed${onScreens.length ? ` · ${onScreens.length} ready-made ${onScreens.length === 1 ? "screen" : "screens"} on` : ""}${from ? ` · started from ${from}` : ""}`;
+  const asOfLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
+  // task #542 (M9b): while the list loads the heading and lines say so in words, never "…" in place of a count
+  const nRun = nActive + accOn.length;   // Phase 2 pack 05: an accounting-check chip that is on is a rule too
+  const sub = !data ? "Loading every listed company and its figures…" : nRun === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · Of ${listed} listed`
+    : `match all ${nRun} ${nRun === 1 ? "rule" : "rules"} · Of ${listed} listed${onScreens.length ? ` · ${capFirst(onScreens.length)} ready-made ${onScreens.length === 1 ? "screen" : "screens"} on` : ""}${from ? ` · Started from ${from}` : ""}`;
   const stdCount = shown.filter((k) => base.includes(k)).length, ruleCount = shown.length - stdCount;
 
   return (
@@ -388,17 +414,18 @@ export function ScreenerPro() {
 
 
         <button type="button" className={"btn ssw-rtoggle" + (rulesOpen ? "" : " min")} aria-expanded={rulesOpen} aria-controls="ssw-rules" onClick={() => setRulesOpen(!rulesOpen)}>
-          <span className="ssw-rt-ico" aria-hidden="true"><Icon name="layers" /></span><b>Score and Filters</b>{nActive + nWaiting ? ` (${nActive + nWaiting})` : ""}{onScreens.length ? ` · ${onScreens.length} ${onScreens.length === 1 ? "screen" : "screens"} on` : ""} · {res.data ? `${nf(total, 0)} companies` : "…"} <i aria-hidden="true">{rulesOpen ? "▴" : "▾"}</i></button>
+          <span className="ssw-rt-ico" aria-hidden="true"><Icon name="layers" /></span><b>Filters</b>{nActive + nWaiting ? ` (${nActive + nWaiting})` : ""}{onScreens.length ? ` · ${capFirst(onScreens.length)} ${onScreens.length === 1 ? "screen" : "screens"} on` : ""} · {capFirst(res.data ? `${nf(total, 0)} companies` : "Loading")} <i aria-hidden="true">{rulesOpen ? "▴" : "▾"}</i></button>
 
+        {notHeld && <TraitsFrom slug={notHeld} />}
         <div className={"ssw-work" + (rulesOpen ? "" : " rules-min")} style={{ "--side-w": `${sideW || SIDE.def}px` } as React.CSSProperties}>
           {/* task #383: hidden filters leave a slim vertical "Show filters" on the left (wide screens), as on the Mutual Fund Screener; the table takes the width */}
           {!rulesOpen && <button type="button" className="ssw-showf" onClick={() => setRulesOpen(true)} aria-expanded="false" aria-controls="ssw-rules"><Icon name="panel" /><span>Show filters</span>{nFiltersOn > 0 && <b aria-label={`${nFiltersOn} on`}>{nFiltersOn}</b>}</button>}
-          <aside id="ssw-rules" className={"card ssw-rules" + (rulesOpen ? " open" : "")} aria-label="Score and Filters">
+          <aside id="ssw-rules" className={"card ssw-rules" + (rulesOpen ? " open" : "")} aria-label="Filters">
             {/* task #243 (pack S, v3): a calm header row (the label and the minimise button), then the three tabs on their own row */}
             {/* task #383: on a wide screen "Hide filters", as on the Mutual Fund Screener; on a phone the drawer keeps its × */}
-            <div className="ssw-rh xsp-rh"><h2>Score and Filters</h2>
+            <div className="ssw-rh xsp-rh"><h2>Filters</h2>
               <button type="button" className="btn sm ssw-hidef" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} title="Hide the filters (your rules stay on)">Hide filters</button>
-              <button type="button" className="ssw-rmin" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} aria-label="Minimize Score and Filters" title="Minimize Score and Filters (your rules stay on)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+              <button type="button" className="ssw-rmin" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} aria-label="Minimize filters" title="Minimize filters (your rules stay on)"><Icon name="close" size={16} /></button></div>
             <SizeNote link={!!init.current.moved} saved={saved.some((x) => !!x.sizesMoved)} />
             <PanelTabs tab={ptab} setTab={setPtab} nOn={onScreens.length} nReady={ready.data?.screens.length ?? null} />
             <div role="tabpanel" id="xsp-p-rules" aria-labelledby="xsp-t-rules" hidden={ptab !== "rules"} className="xsp-panel">
@@ -406,18 +433,18 @@ export function ScreenerPro() {
             <ReadyOn screens={onScreens} onOff={(id) => { const x = onScreens.find((o) => o.id === id); if (x) toggleScreen(x); }} />
             {nWaiting > 0 && <p className="ssw-wait" role="status">{nWaiting} {nWaiting === 1 ? "rule has" : "rules have"} no range yet: set one on {nWaiting === 1 ? "its card" : "their cards"} to narrow the list.</p>}
             {nActive === 0 || !funnel.length
-              ? <p className="ssw-funnel-0">All {listed} companies. Each rule narrows the list; this line then shows how many are left after each one.</p>
+              ? <p className="ssw-funnel-0">{data ? `All ${listed} companies.` : "Loading the companies."} Each rule narrows the list; this line then shows how many are left after each one.</p>
               : <ol className="ssw-funnel" aria-label="What is left after each rule"><li><b>{listed}</b></li>{funnel.map((s) => <li key={s.key} title={`after ${stepName(s.key)}`}><span aria-hidden="true">→</span><b>{nf(s.after, 0)}</b><span className="sr"> after {stepName(s.key)}</span></li>)}</ol>}
             {cat.isError && <div className="state"><p>The filters are not available right now. Please try again in a moment.</p><button className="btn" onClick={() => cat.refetch()}>Try again</button></div>}
-            {cat.isLoading && <div className="skeleton" style={{ height: 320 }} />}
+            {cat.isLoading && <RowSkeleton label="Loading the filters: size, sector, valuation, growth, debt, ownership and price trend…" rows={6} rowHeight={36} />}
             {data && <>
               {/* task #364: the search over every filter, near the top; it narrows the topic groups below at once (Enter opens the full list) */}
-              <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters, e.g. debt, ROE, promoter" value={find}
+              <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters: debt, ROE…" value={find}
                 onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setPicker({ q: find }); } }} /></label>
               <p className="srt-grp">Start here</p>
               <div className="ssw-sec ssw-start"><h3>Market cap</h3>
                 <div className="ssw-chips" role="group" aria-label="Market cap">{data.caps.map((c) => <button key={c.name} type="button" className="ssw-chip" aria-pressed={F.caps.includes(c.name)} onClick={() => toggle("caps", c.name)}><b>{c.name}</b> <span>{nf(c.n, 0)}</span></button>)}</div>
-                <p className="ssw-note">{CAP_BUCKETS.map((b) => `${b.short} ${b.range.replace(/^(Above|Below)/, (w) => w.toLowerCase())}`).join(" · ")}</p></div>
+                <p className="ssw-note">{CAP_BUCKETS.map((b) => `${b.short} ${b.range.replace(/^(Above|Below)/, (w) => w.toLowerCase())}`).map(afterDot).join(" · ")}</p></div>
               <div className="ssw-sec ssw-start"><h3 className="sr">Sector, industry and index</h3>
                 {!!data.macros?.length && <Fold id="macro" named title="Macro sector" summary={pickedMacros.length ? `${pickedMacros.length} picked` : `All ${data.macros?.length ?? 12}`} open={folds.macro ?? pickedMacros.length > 0} setOpen={(o) => setFolds((x) => ({ ...x, macro: o }))}>
                   <Checks items={macroItems} picked={pickedMacros} toggle={(k) => pickLevel("macros", k)} /></Fold>}
@@ -430,8 +457,8 @@ export function ScreenerPro() {
               {/* task #364: quick shortlist: the ready-made screens and the member's saved screens, one tap from here */}
               <p className="srt-grp">Quick shortlist</p>
               <div className="srt-quick">
-                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${onScreens.length} on` : ""}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · Pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${capFirst(onScreens.length)} on` : ""}</small></span><Icon name="chevronRight" size={16} /></button>
+                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><Icon name="chevronRight" size={16} /></button>
               </div>
               <div className="ssw-sec ssw-rulesec"><h3 className="sr">Rules on numbers</h3>
                 {onScreens.filter((x) => !x.state).map((x) => <div key={x.id} className="ssr-rule ssr-model" role="group" aria-label={`Screen on FinLit Prism: ${x.label}`}><div className="ssr-rt"><b>{x.label}</b>
@@ -444,7 +471,7 @@ export function ScreenerPro() {
                     period={periodOf(m)} setPeriod={(p) => setPeriod((x) => ({ ...x, [m.key]: p }))} count={stepOf(rk)} />; })}
                 {ratios.map((r) => <div key={r.id} className="ssr-rule ssr-ratio" role="group" aria-label={`Custom ratio: ${r.name}`}><div className="ssr-rt"><b>{r.name}</b>
                   <button type="button" className="lnk" onClick={() => openRatio(r)}>Change</button><button type="button" className="ssr-x" aria-label={`Remove ${r.name}`} onClick={() => setRatios(ratios.filter((x) => x.id !== r.id))}>×</button></div>
-                  <p className="ssr-say">{byKey.get(r.num)?.label ?? r.num} ÷ {byKey.get(r.den)?.label ?? r.den} · {valueText(r)}</p>
+                  <p className="ssr-say">{byKey.get(r.num)?.label ?? r.num} ÷ {byKey.get(r.den)?.label ?? r.den} · {capFirst(valueText(r))}</p>
                   {stepOf(r.id) && <p className="ssr-cnt">keeps <b>{nf(stepOf(r.id)!.after, 0)}</b> of {nf(stepOf(r.id)!.before, 0)}</p>}</div>)}
                 <p className="srt-total"><b>{nf(nFilters, 0)} filters</b> in {numGroups.length} groups</p>
                 <RuleTopics groups={numGroups} q={find} has={(k) => rules.includes(k) || !!F.ranges[k]} show={showRule} hide={(m) => removeRule(m.key)} ask={ask}
@@ -491,9 +518,11 @@ export function ScreenerPro() {
           <section className="card ssw-res" aria-label="Results">
             {pausedRatios > 0 && <p className="ssw-crnote" role="status">This screen uses a custom ratio, which comes with Gold and Platinum. The rest of its rules are applied.</p>}
             <div className="ssw-rhd">
-              <div className="ssw-ttl"><h2 aria-live="polite"><b>{res.isLoading || !res.data ? "…" : nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</h2><p className="ssw-sub">{sub}</p></div>
+              <div className="ssw-ttl"><h2 aria-live="polite">{res.isLoading || !res.data ? "Companies" : <><b>{nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</>}</h2><p className="ssw-sub">{sub}</p></div>
               <div className="ssw-acts">
-                <span className="ssw-pop"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button>
+                <span className="ssw-pop">{/* task #500: the (i) sits in the Save screen box, beside the button (not inside it), so it still opens while the button waits for a rule */}
+                  <span className="ssw-savebx"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button>
+                    <SaveScreenInfo max={limitsFor(uiPlan).screens} signedIn={!!user} /></span>
                   <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="bell" />Tell me when a company joins</button>
                   {saveOpen && <span className="ssw-popb" role="group" aria-label={saveOpen === "tell" ? "Tell me when a company joins" : "Save screen"}>
                     {saveOpen === "tell" && <small className="ssw-popn">After each close you get a message in the site's inbox (the bell) naming the companies that joined or left this screen. Messages only; turn them off under My screens.</small>}
@@ -503,44 +532,48 @@ export function ScreenerPro() {
             </div>
             {chips.length > 0 && <div className="ssw-actv" aria-label="Your rules">{chips.map((c) => <span key={c.label} className={"ssw-a" + (c.label.startsWith("Screen: ") ? " is-screen" : "")} title={c.title}>{c.label}<button type="button" onClick={c.clear} aria-label={`Remove ${c.label}`}>×</button></span>)}
               {nOn >= 2 && <button type="button" className="ssw-clear" onClick={clearAll} aria-label={`Clear all ${nOn} filters`}>Clear all</button>}</div>}
+            {data?.p2Checks && <ChecksBar on={accOn} n={res.data ? total : null} of={data.total} locked={P2_KEYS.some((k) => byKey.get(k)?.locked)}
+              toggle={(id) => { if (P2_KEYS.some((k) => byKey.get(k)?.locked)) { ask(PLAN_FOR_SCREENER, "The accounting checks are part of every paid plan."); return; } setAcc((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id])); setPg({ k: "", p: 0 }); }} />}
             <div className="ssw-tbar">
               <input className="ssw-srch" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or symbol" aria-label="Search the results by name or symbol" />
               <span className="ssw-sp" />
               {res.data && total > 0 && <span className="ssw-pg">{nf(page * PAGE + 1, 0)}–{nf(Math.min(total, page * PAGE + rows.length), 0)} of {nf(total, 0)}</span>}
-              <span className="scr-cm"><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns · {columns.length} ▾</button>
+              <span className="scr-cm"><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns{data ? ` · ${columns.length}` : ""} ▾</button>
                 {colMenu && data && <div className="scr-colmenu pl-colmenu" role="menu">
                   <label className="scr-find sm" style={{ margin: "0 0 8px" }}><Icon name="search" /><input value={colFind} onChange={(e) => setColFind(e.target.value)} placeholder="Find a column" aria-label="Find a column" /></label>
-                  {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
+                  {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || m.p2 || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
                   <button className="alx-link" onClick={() => pickCols(null)}>Back to the standard set</button></div>}</span>
             </div>
             {res.isError && err?.status !== 403 ? <div className="state"><h2>The screener is unavailable right now</h2><p>Please try again in a moment.</p><button className="btn" onClick={() => res.refetch()}>Try again</button></div>
               : res.isError ? <div className="state"><h2>That rule is part of a higher plan</h2><p>{err?.body?.detail}</p><button className="btn primary" onClick={() => ask((err?.body?.plan as Plan) || PLAN_FOR_SCREENER, err?.body?.detail || "")}>See the plan</button></div>
-              : !res.data ? <div className="skeleton" style={{ height: 380 }} aria-busy="true" /> : (
+              : !res.data ? <RowSkeleton label="Loading the companies and their figures…" rows={9} rowHeight={44} /> : (
                 <>
                   {total === 0 && tight && <div className="ssw-zero" role="status"><b>No company passes every rule.</b> {stepName(tight.key)} is the tightest: it leaves none of the {nf(tight.before, 0)} companies before it.
                     <button type="button" className="btn" onClick={() => removeStep(tight.key)}>Remove {stepName(tight.key)}</button></div>}
                   <TableZoom label="Stock screener results"><HScroll className={"scr-tw ssw-tw" + (res.isFetching ? " is-busy" : "")} label="results table" tall><table className="scr-t ssw-t">
                     <thead>
-                      <tr className="ssw-band"><th className="stick">Company</th>{bandsOf(shown.filter((k) => base.includes(k))).map((b, i) => <th key={i} colSpan={b.n} className={"xst-b-" + b.kind}>{
-                        b.kind === "size" ? "Market cap" : b.kind === "tech" ? <>{prismOnly ? "FinLit Prism · " : ""}{b.n} technical {b.n === 1 ? "pillar" : "pillars"}<small>−100 to +100</small></> : b.kind === "score" ? "FinLit Prism" : `${b.n} ${b.n === 1 ? "column" : "columns"}`}</th>)}{ruleCount > 0 && <th colSpan={ruleCount} className="rb">Your rules</th>}{ratios.length > 0 && <th colSpan={ratios.length} className="cr-th">Custom ratios</th>}<th aria-label="Report" /></tr>
-                      <tr className="ssw-hd"><th className="stick" aria-sort={sort.key === "name" ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}><button onClick={() => sortBy("name")}>Company <span className="ar">{sort.key === "name" ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button><small>Name · size</small></th>
+                      {bandRowShows(bandsOf(shown.filter((k) => base.includes(k))), ruleCount, ratios.length) && <tr className="ssw-band"><th className="stick fp-l">Company</th>{bandsOf(shown.filter((k) => base.includes(k))).map((b, i) => <th key={i} colSpan={b.n} className={"xst-b-" + b.kind}>{
+                        b.kind === "size" ? "Market cap" : b.kind === "tech" ? <>{prismOnly ? "FinLit Prism · " : ""}{b.n} technical {b.n === 1 ? "pillar" : "pillars"}<small>−100 to +100</small></> : b.kind === "score" ? "FinLit Prism" : `${b.n} ${b.n === 1 ? "column" : "columns"}`}</th>)}{ruleCount > 0 && <th colSpan={ruleCount} className="rb">Your rules</th>}{ratios.length > 0 && <th colSpan={ratios.length} className="cr-th">Custom ratios</th>}<th aria-label="Report" /></tr>}
+                      <tr className="ssw-hd"><th className="stick fp-l" aria-sort={sort.key === "name" ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}><button onClick={() => sortBy("name")}>Company <span className="ar">{sort.key === "name" ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button><small>Name · Size</small></th>
                         {shown.map((k) => { const m = byKey.get(k), isRule = !base.includes(k); return <th key={k} className={isRule ? "rb" : "xst-c-" + kindOf(k)} aria-sort={sort.key === k ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}>
-                          <button onClick={() => sortBy(k)} title={m?.say} aria-label={`Sort by ${m?.label}`}>{SHORT[k] ?? TECH_HEAD[k] ?? m?.label} <span className="ar">{sort.key === k ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button><small>{unitLine(k, m)}</small></th>; })}
+                          <button onClick={() => sortBy(k)} title={m?.say} aria-label={`Sort by ${m?.label}`}>{SHORT[k] ?? TECH_HEAD[k] ?? m?.label} <span className="ar">{sort.key === k ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button>{isP2(k) && <HeadTag k={k} />}<small>{isP2(k) ? P2_UNIT[k] : unitLine(k, m)}</small></th>; })}
                         {ratios.map((r) => <th key={r.id} className="cr-th"><button onClick={() => sortBy(r.id)} title={`${byKey.get(r.num)?.label ?? r.num} ÷ ${byKey.get(r.den)?.label ?? r.den}`} aria-label={`Sort by ${ratioLabel(r)}`}>{ratioLabel(r)} <span className="ar">{sort.key === r.id ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button></th>)}
                         <th className="ssw-rep"><span className="sr">Report</span></th></tr></thead>
                     <tbody>{rows.map((r) => (
                       <tr key={r.symbol} data-sym={r.symbol} tabIndex={0} className={chart?.symbol === r.symbol ? "cp-row" : ""} onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,select")) setChart(panelRow(r)); }} onKeyDown={(e) => e.key === "Enter" && setChart(panelRow(r))}>
-                        <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={28} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).join(" · ")}</small></span></span></td>
+                        <td className="stick fp-l"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={28} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).map(afterDot).join(" · ")}</small></span></span></td>
                         {shown.map((k) => { const m = byKey.get(k), v = r.v[k], isRule = !base.includes(k);
                           if (k === "price") { const d = r.v.ret_1d; return <td key={k} className={isRule ? "rb" : ""}>{v == null ? "–" : fmtMetric(m!, v)}{d != null && <small className={"ssw-ch " + (d > 0 ? "up" : d < 0 ? "dn" : "")}>{(d > 0 ? "+" : d < 0 ? "−" : "") + nf(Math.abs(d), 1)}%</small>}</td>; }
                           if (k === "prism_final") return <td key={k} className={"ssw-iq" + (isRule ? " rb" : "")}>{v == null ? "–" : <><span className={"ssw-sc " + (PRISM_CLASS[r.pband ?? ""] ?? "")}>{Math.round(v)}</span>{r.pband && <small>{BAND_WORD[r.pband] ?? r.pband}</small>}</>}</td>;
                           if (TECH_COLS.includes(k)) { const w = trendWord(v), b = techBandOf(v); return <td key={k} className={"ssw-iq" + (isRule ? " rb" : " xst-c-tech")} title={v == null ? "No short or long price-trend reading yet for this company." : `${w} (${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(Math.abs(v), 0)} on a scale of −100 to +100), from the latest prices`}>{v == null || !w || !b ? "–" : <><span className={"ssw-sc " + TECH_PILL[b]}>{(v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 0)}</span><small>{w}</small></>}</td>; }
+                          if (isP2(k)) return <td key={k} className={isRule ? "rb" : "xst-c-" + kindOf(k)} title={v == null && !(k !== "piotroski_f" && (r.sector === "Financial Services" || r.v.is_bank === 1)) ? "Not enough figures" : undefined}><CheckCell k={k} v={v} row={r} m={m} /></td>;
                           return <td key={k} className={[tone(k, v), isRule ? "rb" : "xst-c-" + kindOf(k)].filter(Boolean).join(" ")} title={v == null ? emptyReason(k, r.full) : undefined}>{v == null || !m ? "–" : fmtMetric(m, v)}</td>; })}
                         {ratios.map((r2) => { const v = r.r?.[r2.id]; return <td key={r2.id} className="cr-td" title={v == null ? "No value: a figure is missing, or the bottom figure is zero or less" : undefined}>{v == null ? "–" : `${nf(v, Math.abs(v) >= 100 ? 1 : 2)}${r2.show === "pct" ? "%" : "×"}`}</td>; })}
                         <td className="ssw-rep"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} aria-label={`Open the report of ${r.name || r.symbol}`} title="Open the company report"><Icon name="notes" /></Link></td>
                       </tr>))}
                       {!rows.length && !tight && <tr><td colSpan={shown.length + ratios.length + 2} className="empty">No companies match all of these rules. Try loosening one, or <button className="alx-link" onClick={clearAll}>clear them all</button>.</td></tr>}
                     </tbody></table></HScroll></TableZoom>
+                  {(shown.includes("beneish_m") || shown.includes("altman_z")) && <ChecksFoot />}
                   {res.data.capped ? (
                     <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.data.limit} of {nf(total, 0)} matches.</b> Silver shows every match and unlocks every filter.</span>
                       <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match and use every filter on a paid plan.")}>Unlock with Silver</button></div>
@@ -553,7 +586,7 @@ export function ScreenerPro() {
                   </div>}
                 </>)}
             {coloured.length > 0 && <Plain>{colourNote(coloured, "all")}</Plain>}
-            <p className="ssw-legend">{ruleCount > 0 && <><span className="ssw-lg rb" /> Your rules: the columns your rules use · </>}– means no figure yet · the Prism chip is coloured by its rating word. FinLit scores describe a company's financial health and its price trend. They are not advice to buy, sell or hold any share.</p>
+            <p className="ssw-legend">{ruleCount > 0 && <><span className="ssw-lg rb" /> Your rules: the columns your rules use · </>}– means no figure yet · The Prism chip is coloured by its rating word. FinLit scores describe a company's financial health and its price trend. They are not advice to buy, sell or hold any share.</p>
           </section>
         </div>
         {data && data.withReport < data.total && <p className="faint scr-foot">All {nf(data.total, 0)} listed companies, with price and market cap. {nf(data.total - data.withReport, 0)} {data.total - data.withReport === 1 ? "has" : "have"} no ratios yet, so a rule on a ratio leaves {data.total - data.withReport === 1 ? "it" : "them"} out.</p>}

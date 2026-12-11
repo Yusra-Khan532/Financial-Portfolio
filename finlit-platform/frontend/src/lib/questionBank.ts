@@ -1,5 +1,5 @@
 import suggestions from "../content/questionSuggestions.json";
-import { RETIRED_SCORE_ANSWER, RETIRED_SCORE_NAME } from "./retiredScore";
+import { RETIRED_SCORE_ANSWER, RETIRED_SCORE_NAME, asksRetiredScore } from "./retiredScore";
 
 export type BankSuggestion = { id: string; text: string };
 
@@ -44,7 +44,7 @@ export const SECOND = "XYZ";
 export const STARTERS: { q: string; a: string }[] = [
   // task #283: the retired score's question stays first (its place is read by askFlow), now answered with the retirement note
   { q: `What is the ${RETIRED_SCORE_NAME}?`, a: RETIRED_SCORE_ANSWER },
-  { q: "What does the FinLit Prism rating describe?",
+  { q: "What does FinLit Prism describe?",
     a: "FinLit Prism describes a company's financial health from its filings and prices. Its main score weighs four parts: growth and profitability, valuation, quality and risk. Technical indicators are shown separately and are not part of that score. It describes the company; it is not a recommendation." },
   { q: "What is the difference between a mutual fund and an ETF?",
     a: "Both pool many investors' money into a basket of securities. A mutual fund's units are bought and redeemed from the fund house at the day's NAV (net asset value). An ETF trades on the stock exchange during market hours at the market price, usually follows an index, and needs a demat account. Costs, taxes and tracking differ by fund, so read each fund's factsheet." },
@@ -53,6 +53,9 @@ export const STARTERS: { q: string; a: string }[] = [
   { q: "What is an expense ratio in a mutual fund?",
     a: "The expense ratio is the yearly fee a fund house charges to run a fund, shown as a percentage of the fund's average assets. It is taken out of the fund's NAV a little each day, so the returns a fund reports are already after it. Direct plans have a lower expense ratio than regular plans of the same fund." },
   { q: "Which FinLit tools help me look at a company's financial health?",
-    a: "On every company page the FinLit Prism rating (Gold) goes into growth and profitability, valuation, quality and risk with the reasons, with two technical views beside it. The Advanced stock screener lists companies by their Prism score, and Compare puts companies side by side. They describe a company's financial health; they are not recommendations." },
+    a: "On every company page FinLit Prism (Gold) goes into growth and profitability, valuation, quality and risk with the reasons, with two technical views beside it. The Advanced stock screener lists companies by their Prism score, and Compare puts companies side by side. They describe a company's financial health; they are not recommendations." },
 ];
 export const STARTER_QUESTIONS: string[] = STARTERS.map((x) => x.q);
+/** Task #575 (the 7 Dec live test): the starters a member is shown (Popular Questions). The retired score's question is never offered; a member who
+ *  types it still gets its written answer from STARTERS. */
+export const SHOWN_STARTERS: { q: string; a: string }[] = STARTERS.filter((x) => !asksRetiredScore(x.q));

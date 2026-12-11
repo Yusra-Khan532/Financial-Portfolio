@@ -41,7 +41,7 @@ export type Summary = {
 };
 export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table } };
 export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null };
-export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: string[] };
+export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };
 export type Ratios = {
   meta: Meta; notes: string[]; latest: Record<string, RatioEntry>;
@@ -80,7 +80,14 @@ export type SegmentInsights = {
 };
 export type Segments = { meta: Meta; unit: string; periods: string[]; segments: Record<string, { revenue: Series; ebit: Series }>; latest: Segment[]; insights?: SegmentInsights };
 export type PeerItem = { symbol: string; name: string | null; industry?: string | null; basic_industry?: string | null; overall?: number | null; band?: string | null; price?: number | null; market_cap?: number | null; pe?: number | null; roe?: number | null };
-export type Peers = { meta: Meta; symbols: string[]; items?: PeerItem[] };
+/** Task #502 (dev pack 44, Part C D1): the screener's six figures of the company and each peer, served with the peers (no 900 KB screener list). */
+export type PeerFigures = { market_cap: number | null; pe: number | null; roe: number | null; sales_cagr: number | null; debt_to_equity: number | null; return_1y: number | null; as_of: string | null };
+/** A company's FinLit Prism as the peers table shows it: the figure on its own page (one decimal), its word, the two technical views and when it was scored. */
+export type PeerPrism = { prism_final: number | null; prism_label: string | null; prism_status: string | null; prism_st_score: number | null; prism_lt_score: number | null; prism_tech_at: string | null; scored_at: string | null };
+/** `figures` / `prism` are keyed by symbol, the company first; a missing key (an older answer) is "not read yet", null is "none" (or, for Prism, locked
+ *  to a plan: `prismLocked`). `scoresError` is set when the server could not read them. */
+export type Peers = { meta: Meta; symbols: string[]; items?: PeerItem[]; figures?: Record<string, PeerFigures | null> | null; prism?: Record<string, PeerPrism | null> | null;
+  prismLocked?: string | null; prismAsOf?: string | null; techAsOf?: string | null; scoresError?: string | null };
 export type Technical = {
   price: number; ema20: number | null; ema50: number | null; ema200: number | null; vsEma20Pct: number | null; vsEma50Pct: number | null;
   vsEma200Pct: number | null; rsi14: number | null; rsiZone: "oversold" | "overbought" | "neutral" | null;
@@ -125,10 +132,28 @@ export class ApiError extends Error {
   }
 }
 
+/** Task #466: what a member reads when the answer came from the network in front of FinLit (Cloudflare), not from FinLit's server. Cloudflare puts its
+ *  own page or JSON in place of any 502/504 the server sends, and answers 520-527 itself when it cannot reach it, so its text ("The origin web server
+ *  returned an invalid or incomplete response to Cloudflare...") was shown word for word on the Concall Monitor's AI Summary. */
+export const GATEWAY_DETAIL = "FinLit's server did not answer this just now. Please try again in a few minutes.";
+const GATEWAY_STATUSES = new Set([502, 504, 520, 521, 522, 523, 524, 525, 526, 527, 530]);
+/** True for an error body Cloudflare wrote (its JSON error carries a ray ID and a type address on cloudflare.com); FinLit's own never does. */
+export function isGatewayBody(raw: unknown): boolean {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  const r = raw as { ray_id?: unknown; rayId?: unknown; cloudflare_error?: unknown; type?: unknown };
+  return typeof r.ray_id === "string" || typeof r.rayId === "string" || r.cloudflare_error === true || (typeof r.type === "string" && /cloudflare/i.test(r.type));
+}
+/** The error body for an answer that is not FinLit's own: Cloudflare's JSON, or an empty / non-JSON body with a gateway status. */
+function gatewayOr(status: number, raw: unknown, body: ApiError["body"]): ApiError["body"] {
+  if (isGatewayBody(raw) || (GATEWAY_STATUSES.has(status) && !body.status && !body.detail)) return { status: "gateway", detail: GATEWAY_DETAIL };
+  return body;
+}
+
 /** FastAPI wraps errors as {detail: {status, detail}} (or a list for validation errors); flatten to one shape. */
 export function errorBody(raw: unknown): ApiError["body"] {
   const r = raw as { detail?: unknown; status?: string } | null;
   if (!r) return {};
+  if (isGatewayBody(r)) return { status: "gateway", detail: GATEWAY_DETAIL };
   if (r.detail && typeof r.detail === "object" && !Array.isArray(r.detail)) return r.detail as ApiError["body"];
   if (Array.isArray(r.detail)) return { status: "invalid", detail: "Please check what you entered and try again." };
   return r as ApiError["body"];
@@ -149,7 +174,7 @@ export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | 
   let data: unknown = null;
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {
-    const b = errorBody(data);
+    const b = gatewayOr(res.status, data, errorBody(data));
     b.retryAfter = Number(res.headers.get("Retry-After") || 0) || b.retryAfter;
     throw new ApiError(res.status, b);
   }
@@ -161,6 +186,7 @@ export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
   if (res.status === 202 || !res.ok) {
     let body: ApiError["body"] = {};
     try { body = errorBody(await res.json()); } catch { /* not JSON */ }
+    body = gatewayOr(res.status, null, body);
     body.retryAfter = Number(res.headers.get("Retry-After") || 0) || undefined;
     throw new ApiError(res.status, body);
   }
@@ -198,9 +224,10 @@ export const useSection = <T,>(s: string, name: string, enabled = true, basis?: 
  *  stepping with the arrows showed the previous company's candles under the new name while the next one loaded or was being prepared).
  *  `grain` "daily" asks for daily candles over a range the server keeps as weekly (3Y, 5Y), when its answer says dailyAvailable (W2). */
 export const samePricePlaceholder = (symbol: string) => (prev: PriceRange | undefined): PriceRange | undefined => (prev?.meta?.symbol === symbol.toUpperCase() ? prev : undefined);
-export const usePrice = (s: string, range: string, enabled = true, grain?: "daily") => {
+/** `keep` (task #621, pack 08, List + chart only): the answer is kept for the session, so pointing at a row again draws from the cache and never asks again. */
+export const usePrice = (s: string, range: string, enabled = true, grain?: "daily", keep = false) => {
   const b = useBasis(s);
-  return useQuery<PriceRange, ApiError>({ ...sectionQuery<PriceRange>(s, `/price?range=${range}${grain ? `&grain=${grain}` : ""}`, undefined, b), placeholderData: samePricePlaceholder(s), enabled });
+  return useQuery<PriceRange, ApiError>({ ...sectionQuery<PriceRange>(s, `/price?range=${range}${grain ? `&grain=${grain}` : ""}`, keep ? { staleTime: Infinity, gcTime: Infinity } : undefined, b), placeholderData: samePricePlaceholder(s), enabled });
 };
 
 /** While the market is open (or in pre-open) the server keeps a copy for a minute, so the chart asks again each minute. 401/403/404 are answers, not failures. */

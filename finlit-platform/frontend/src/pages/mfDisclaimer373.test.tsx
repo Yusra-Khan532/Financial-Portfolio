@@ -9,7 +9,7 @@ const block = src.slice(src.indexOf('<footer className="mfs-fine'), src.indexOf(
 
 describe("task #373: the screener disclaimer drop-down", () => {
   it("the notes sit in a closed-by-default details box under the table", () => {
-    expect(block).toMatch(/<details className="mfs-disc">/);
+    expect(block).toMatch(/<details className="mfs-disc"( data-own-disc="")?>/);   // tasks #593 / #627: marked as the page's own
     expect(block).not.toMatch(/<details[^>]*\bopen\b/);
     expect(src).toMatch(/import "\.\.\/styles\/task373\.css";/);
   });
@@ -20,7 +20,7 @@ describe("task #373: the screener disclaimer drop-down", () => {
   });
   it("every earlier note is still there, inside the box", () => {
     const body = block.slice(block.indexOf("</summary>"));
-    for (const t of ["{DISCLAIMER}", "not a recommendation", "Risk figures are to the end of last month", "Source: AMFI", "All schemes", "Fund industry trends"]) expect(body).toContain(t);
+    for (const t of ["{DISCLAIMER}", "not a recommendation", "Risk figures are to the end of last month", "Source: AMFI", "All schemes", "Mutual fund industry trends"]) expect(body).toContain(t);
   });
   it("the drop-down is a full-size tap target with a turning chevron and a visible focus ring", () => {
     expect(css).toMatch(/\.mfs-disc > summary \{[^}]*min-height: var\(--ui-ctl-h\)/);

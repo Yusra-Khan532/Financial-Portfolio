@@ -42,7 +42,8 @@ vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect()
 const Where = () => { const l = useLocation(); return <output data-testid="loc">{l.pathname + l.search}</output>; };
 const open = (qs = "") => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener" + qs]}><Routes><Route path="/advanced-score-screener" element={<AdvancedScoreScreener />} /><Route path="*" element={<div>elsewhere</div>} /></Routes><Where /></MemoryRouter></QueryClientProvider>);
 const loc = () => screen.getByTestId("loc").textContent || "";
-const symbols = () => within(screen.getByRole("table")).getAllByRole("row").slice(2).map((r) => within(r).queryAllByRole("cell")[2]?.querySelector("b")?.textContent).filter(Boolean);
+// task #504: the rank shares the first column with the tick box, and the header has a second band row, so the company is read from its own cell
+const symbols = () => [...screen.getByRole("table").querySelectorAll("tbody tr")].map((r) => r.querySelector("td.stick b")?.textContent).filter(Boolean);
 const rowOf = (s: string) => screen.getByRole("checkbox", { name: `Select ${s}` }).closest("tr")!;
 const heads = () => within(screen.getByRole("table")).getAllByRole("columnheader").map((h) => h.textContent?.replace(/[▲▼▾]/g, "").trim());
 const forbidden = /\b(buy|sell|hold|reduce|avoid|accumulate)\b/;
@@ -55,7 +56,7 @@ describe("Advanced stock screener (Gold)", () => {
     open();
     expect(screen.queryByLabelText("Summary")).toBeNull();                         // the five stat boxes are gone (task #64, V-2)
     const count = () => document.querySelector(".hf-count")!.textContent;   // the shared header-row layout (#257): the count sits on the results card with Columns and Sort
-    expect(count()).toBe("6 companies");
+    expect(count()).toBe("6 companies · No filters applied");   // task #504 (S10): the count line says it; no second line
     fireEvent.click(screen.getByRole("button", { name: "Macro sector" }));
     fireEvent.click(within(screen.getByRole("dialog", { name: /^Macro sector/ })).getByRole("checkbox", { name: /^Financial Services/ }));
     await waitFor(() => expect(symbols()).toEqual(["AAA", "BBB"]));
@@ -65,8 +66,8 @@ describe("Advanced stock screener (Gold)", () => {
     expect(loc()).toContain("macro=Financial+Services");
     expect(screen.getByRole("button", { name: "Remove filter Macro sector: Financial Services" })).toBeTruthy();
     fireEvent.click(within(screen.getByLabelText("Active filters")).getByRole("button", { name: "Clear all" }));
-    await waitFor(() => expect(count()).toBe("6 companies"));
-    expect(document.querySelector(".hf-empty")!.textContent).toBe("No filters yet: every company is listed.");
+    await waitFor(() => expect(count()).toBe("6 companies · No filters applied"));
+    expect(document.querySelector(".hf-empty")).toBeNull();
   });
 
   it("task #258 SPEC §1: no left panel; the filters sit in one header row in the pack's order, and the table takes the full width", () => {
@@ -99,13 +100,13 @@ describe("Advanced stock screener (Gold)", () => {
   it("task #258 SPEC §1: the three lists are linked; a pick that no longer fits is taken off and the page says so", async () => {
     open();
     fireEvent.click(screen.getByRole("button", { name: "Industry" }));
-    let d = within(screen.getByRole("dialog", { name: /^Industry · all 59/ }));
+    let d = within(screen.getByRole("dialog", { name: /^Industry · All 59/ }));
     expect(d.getAllByRole("checkbox")).toHaveLength(59);
     fireEvent.change(d.getByRole("searchbox", { name: "Find an industry" }), { target: { value: "bank" } });
     fireEvent.click(d.getByRole("checkbox", { name: /^Banks\s*2$/ }));
     await waitFor(() => expect(symbols()).toEqual(["AAA", "BBB"]));
     fireEvent.click(screen.getByRole("button", { name: "Macro sector" }));
-    d = within(screen.getByRole("dialog", { name: /^Macro sector · all 12/ }));
+    d = within(screen.getByRole("dialog", { name: /^Macro sector · All 12/ }));
     fireEvent.click(d.getByRole("checkbox", { name: /^Information Technology/ }));
     await waitFor(() => expect(symbols()).toEqual(["CCC", "DDD"]));
     expect(d.getByRole("status").textContent).toMatch("Banks was taken off: not inside your other choice.");
@@ -115,11 +116,14 @@ describe("Advanced stock screener (Gold)", () => {
 
   it("task #258 SPEC §4: the line under the name is the NSE industry and the size, with macro sector › sector › industry on hover", () => {
     open();
-    const line = rowOf("AAA").querySelector(".sx-nse")!;
-    expect(line.firstChild!.textContent).toBe("Banks · Micro cap");   // task #262: below ₹10,000 Cr
-    expect(line.getAttribute("title")).toBe("Financial Services › Financial Services › Banks");
-    expect(rowOf("AAA").querySelector(".pzs-bw.pzs-bw-strong")!.textContent).toBe("Strong");      // the rating word under the Prism number, in its colour
-    expect(rowOf("BBB").querySelector(".pzs-bw.pzs-bw-healthy")!.textContent).toBe("Healthy");
+    // task #504 (file 45, S6): line 2 is "Name · Industry" on one line; the size bucket left this cell; the full path stays on hover and for screen readers
+    const line = rowOf("AAA").querySelector(".sxp-sub")!;
+    expect(line.firstChild!.textContent).toMatch(/ · Banks$/);
+    expect(line.textContent).not.toMatch(/cap/);
+    expect(line.getAttribute("title")).toMatch(/\(Financial Services › Financial Services › Banks\)$/);
+    // task #542 item 54: the one score badge, the number then the word, coloured by its band
+    expect(rowOf("AAA").querySelector(".sbx[data-band='hi'] .sbx-w")!.textContent).toBe("Strong");
+    expect(rowOf("BBB").querySelector(".sbx[data-band='hi'] .sbx-w")!.textContent).toBe("Healthy");
   });
 
   it("the results table has the enlarge arrow (task #44), and the enlarged dialog holds the same table", async () => {
@@ -135,20 +139,24 @@ describe("Advanced stock screener (Gold)", () => {
   it("shows the Prism score with its word, the four parts and the two technical views in the site's words, and nothing of the FinLit IQ", () => {
     open();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Advanced stock screener");
-    const h = heads();
-    expect(h).toEqual(expect.arrayContaining(["Prism score", "Growth & Profitability", "Valuation", "Quality", "Risk", "Short term", "Long term"]));   // task #64, V-7
-    expect(h.join("|").replace("Growth & Profitability", "")).not.toMatch(/Overall|Growth|Profit|Balance|Fundamental|^Technical$|Sector/);
+    const h = heads().map((x) => x?.replace(/\s*from the 4 pillars →$/, ""));
+    expect(heads()).toContain("Prism Fundamental from the 4 pillars →");   // task #555 (A4): the line under it
+    // task #64, V-7; #504 S7: one-line headings; task #555 (A4): the total is "Prism Fundamental"
+    expect(h).toEqual(expect.arrayContaining(["Prism Fundamental", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]));
+    expect(screen.getByRole("button", { name: /^Sort by Growth & Profitability/ })).toBeTruthy();   // the full name stays the button's name
+    expect(h.join("|").replace(/\bGrowth\b/, "").replace("Prism Fundamental", "")).not.toMatch(/Overall|Growth|Profit|Balance|Fundamental|^Technical$|Sector/);
     const r = rowOf("AAA").textContent!;
-    expect(r).toMatch(/85\s*Strong/); expect(r).toMatch(/\+55\s*Strong uptrend/); expect(r).toMatch(/\+30\s*Uptrend/);       // signed number first, then the word (V-6)
-    expect(rowOf("BBB").textContent).toMatch(/\+5\s*Sideways/); expect(rowOf("BBB").textContent).toMatch(/−35\s*Downtrend/);
+    // task #555 (A6): a trend shows its label only (the reading is in the tooltip)
+    expect(r).toMatch(/85\s*Strong/); expect(r).toMatch(/▲\s*Strong uptrend/); expect(r).toMatch(/▲\s*Uptrend/); expect(r).not.toMatch(/\+55|\+30/);
+    expect(rowOf("BBB").textContent).toMatch(/►\s*Sideways/); expect(rowOf("BBB").textContent).toMatch(/▼\s*Downtrend/);
     expect(rowOf("FFF").textContent).toMatch(/30\s*PoorProvisional/);
     expect(document.body.textContent?.toLowerCase()).not.toMatch(forbidden);   // the model's own "Buy" / "Hold" never reach the screen
     expect(screen.queryByRole("group", { name: "Growth & Profitability score" })).toBeNull();
-    // 14 Nov N-37: Short term and Long term sit under their own "Technical views" band, after the Prism parts (the bands no longer start one column late)
+    // task #504 (file 45, S17): FinLit Prism is one band over the score, the four parts and the two technical views (was a separate "Technical views" band)
     const cols = [...document.querySelectorAll("thead tr:not(.gh) th")];
     const under = (label: string) => { let at = 0; for (const th of document.querySelectorAll(".gh.tg-row th")) { const n = Number(th.getAttribute("colspan") || 1); if (th.textContent?.startsWith(label)) return cols.slice(at, at + n).map((c) => c.textContent?.replace(/[▲▼▾]/g, "").trim()); at += n; } return []; };
-    expect(under("FinLit Prism")).toEqual(["Prism score", "Growth & Profitability", "Valuation", "Quality", "Risk"]);
-    expect(under("Technical views")).toEqual(["Short term", "Long term"]);
+    expect(under("FinLit Prism")).toEqual(["Prism Fundamental from the 4 pillars →", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]);
+    expect(under("Technical views")).toEqual([]);
   });
 
   it("no coverage note or bar above the table (V-2): How FinLit Prism works says how many are rated; a company without a rating says why, with a Rate now link", () => {
@@ -168,7 +176,7 @@ describe("Advanced stock screener (Gold)", () => {
 
   it("SPEC §3: the Prism score panel filters by the rating words (with counts, zero greyed) and writes them to the address", async () => {
     open();
-    const p = prismPanel(), rating = within(p.getByRole("group", { name: "Prism fundamental rating" }));
+    const p = prismPanel(), rating = within(p.getByRole("group", { name: "FinLit Prism" }));
     expect(rating.getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Strong1", "Healthy1", "Average1", "Weak0", "Poor1", "Not rated2"]);
     expect((rating.getByRole("checkbox", { name: /^Weak/ }) as HTMLInputElement).disabled).toBe(true);
     fireEvent.click(rating.getByRole("checkbox", { name: /^Strong/ })); fireEvent.click(rating.getByRole("checkbox", { name: /^Healthy/ }));
@@ -176,7 +184,7 @@ describe("Advanced stock screener (Gold)", () => {
     expect(loc()).toBe("/advanced-score-screener?pl=strong%2Chealthy");
     expect(screen.getByRole("button", { name: "Prism score, 2 on" })).toBeTruthy();
     expect(p.getByText("2 on")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Remove filter Prism rating: Strong, Healthy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove filter FinLit Prism: Strong, Healthy" }));
     await waitFor(() => expect(symbols()).toHaveLength(6));
   });
 
@@ -237,9 +245,9 @@ describe("Advanced stock screener (Gold)", () => {
 
   it("sorts on the Prism score, each part and each technical view, companies without a value last", () => {
     open("?size=50");
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism score" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism Fundamental" }));
     expect(symbols()).toEqual(["AAA", "BBB", "CCC", "FFF", "DDD", "EEE"]);
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism score" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism Fundamental" }));
     expect(symbols()).toEqual(["FFF", "CCC", "BBB", "AAA", "DDD", "EEE"]);
     fireEvent.click(screen.getByRole("button", { name: "Sort by Long term" }));
     expect(loc()).toContain("sort=prism_lt_score"); expect(symbols().slice(-2)).toEqual(["DDD", "EEE"]);
@@ -250,7 +258,7 @@ describe("Advanced stock screener (Gold)", () => {
   it("ignores FinLit-score parameters in the address", () => {
     open("?f=high&omin=90&sort=overall");
     expect(symbols()).toHaveLength(6);
-    expect(document.querySelector(".hf-empty")).toBeTruthy();   // no filter read from the FinLit-score parameters
+    expect(document.querySelector(".hf-count")!.textContent).toMatch(/· No filters applied$/);   // no filter read from the FinLit-score parameters (#504 S10: said on the count line)
   });
 
   it("selects, compares up to 4 and adds to the watchlist", () => {
@@ -295,7 +303,9 @@ describe("Advanced stock screener: every plan below Gold gets the upgrade page",
     it(`${plan}: explanation, a labelled static example, the benefits and an Unlock with Gold button; no request, no real value`, () => {
       st.plan = plan; open();
       nothing();
-      expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/FinLit Prism/);
+      // task #542 item 18: the screener family's header, as on the Gold view (it was a page header saying "Screen every company with FinLit Prism.")
+      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Advanced stock screener");
+      expect(document.querySelector(".sp-head")!.textContent).toMatch(/Prism score/);
       expect(screen.getByText("Example")).toBeTruthy();
       expect(screen.getByText(/Sample companies and figures, only to show the layout/)).toBeTruthy();
       expect(screen.getByRole("table", { hidden: true, name: /Example of the advanced stock screener/ }).textContent).toMatch(/Example Company A/);
@@ -328,11 +338,13 @@ describe("Advanced stock screener: every plan below Gold gets the upgrade page",
     expect(rowOf("CCC").querySelector(".sxl-tag")).toBeNull();
   });
 
-  it("V-6: a technical cell leads with the signed number in a pill and a bar from the centre", () => {
+  // task #555 (A6) replaces V-6 (the signed number in a pill and a bar from the centre): the main table's trend cells show the same chip as every list
+  it("A6: a technical cell is the trend's label as a chip; the reading is in its tooltip", () => {
     open();
     const cell = rowOf("BBB").querySelectorAll(".pzs-tv")[1]!;
-    expect(cell.querySelector(".pzs-tp")!.textContent).toBe("−35");
-    const bar = cell.querySelector<HTMLElement>(".pzs-tb i")!;
-    expect(bar.style.left).toBe("32.5%"); expect(bar.style.width).toBe("17.5%");     // −35: from 32.5% up to the centre
+    expect(cell.querySelector(".fl-tl")!.className).toBe("fl-tl lo");
+    expect(cell.textContent).toBe("▼ Downtrend");
+    expect(cell.getAttribute("title")).toMatch(/^Long term: Downtrend \(reading −35 on a scale of −100 to \+100\)/);
+    expect(cell.querySelector(".pzs-tb")).toBeNull();
   });
 });

@@ -21,6 +21,10 @@ COPY backend/scripts/export_sentiment_model.py /tmp/export_sentiment_model.py
 # A failed export (the model host down, a network fault) must never stop a deploy: the image then ships without the model, the nightly
 # news-sentiment job scores nothing (finlit/sentiment.py returns None) and the next build tries again.
 RUN mkdir -p /models/sentiment && (python /tmp/export_sentiment_model.py /models/sentiment || (echo "sentiment model export failed; shipping without it" && rm -f /models/sentiment/*))
+# Global Desk Part 4 (task #587, D55): the headline-embedding model of the story clustering (bge-small, int8 ONNX, about 34 MB), made the same
+# way and just as fail-soft: without it the world-cluster job uses its first two steps only (finlit/world/embed.py returns None).
+COPY backend/scripts/export_embed_model.py /tmp/export_embed_model.py
+RUN mkdir -p /models/embed && (python /tmp/export_embed_model.py /models/embed || (echo "embedding model export failed; shipping without it" && rm -f /models/embed/*))
 
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
@@ -37,6 +41,7 @@ COPY backend/tests/fixtures ./tests/fixtures
 COPY site-api/backend ./site-api/backend
 COPY --from=web /web/dist ./web
 COPY --from=sentiment /models/sentiment ./models/sentiment
+COPY --from=sentiment /models/embed ./models/embed
 COPY deploy/start.sh deploy/scheduler.sh deploy/jobs.sh ./
 RUN chmod +x start.sh scheduler.sh jobs.sh && useradd --create-home finlit && chown -R finlit /app
 # task #326: the scores export folder; a new named volume mounted here takes this owner, so the job (user finlit) can write it

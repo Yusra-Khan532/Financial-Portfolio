@@ -21,6 +21,8 @@ import "../../../styles/table-grid.css";   // the shared grid table (kit-grid / 
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 import { coTitle, subLine, titleOf } from "../../../lib/companyLabel";
+import { dateFormat } from "../../../lib/format";
+import { capFirst } from "../../../lib/dots";
 const cr = (v: number | null | undefined) => (v == null ? "–" : Math.abs(v) >= 100 ? n0(Math.round(v)) : v.toFixed(1));
 const tone = (v: number | null | undefined) => (v == null ? "" : v > 0 ? "sp-good" : v < 0 ? "sp-red" : "");
 
@@ -44,7 +46,7 @@ export function ResultsHead({ title, desc, links, view, actions }: { title: stri
       {actions}
       {/* task #224 (results pack of 18 Nov, A3): the three views as cards that stand out, each in its own colour; they stay links to the same pages */}
       <div className="xvr-w">
-        <p className="eqv-k" id="rs-views-k">Choose a view <small>· 3 views · tap one</small></p>
+        <p className="eqv-k" id="rs-views-k">Choose a view <small>· 3 views · Tap one</small></p>
         <nav className="sp-view xvr" aria-labelledby="rs-views-k">
           {VIEWS.map((v) => <Link key={v.key} to={to[v.key]} className={"sp-vbtn" + (view === v.key ? " on" : "")} aria-current={view === v.key ? "page" : undefined} style={{ "--va": v.color } as React.CSSProperties}>
             <span className="eqv-ic" aria-hidden="true"><Icon name={v.icon} /></span><b>{v.title}</b><small>{v.desc}</small></Link>)}
@@ -56,12 +58,12 @@ export function ResultsHead({ title, desc, links, view, actions }: { title: stri
 export function KpiTiles({ r }: { r: QResp | undefined }) {
   if (!r?.quarter) return <div className="sx-skel sp-sec" role="status" aria-label="Loading the quarter's figures" />;
   const t = r.totals as VSummary, q = r.quarter;
-  const upd = r.updatedAt ? new Date(r.updatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : null;
+  const upd = r.updatedAt ? dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(r.updatedAt)) : null;
   return (
     <section className="rs-kpis" aria-label="The quarter so far">
       <div className="rs-tiles">{kpiTiles(t, !!r.locked).map((x) => <div key={x.k} className="ip-tile"><p className="sp-cap">{x.k}{x.help && <Tip text={x.help} label={`About “${x.k}”`} />}</p><b>{x.v}</b><small>{x.sub}</small></div>)}</div>
       {r.locked && <p className="sp-note">The growth figures, shares and verdicts are part of every paid plan. <Link to="/plans">See plans</Link>.</p>}
-      <p className="sp-note">Quarter ended {longDate(q.periodEnd)} ({q.fiscal}){upd ? ` · updated ${upd} IST` : ""} · figures in ₹ crore · "typical" is the middle company (the median), so a few extreme results cannot distort it.</p>
+      <p className="sp-note">Quarter ended {longDate(q.periodEnd)} ({q.fiscal}){upd ? ` · Updated ${upd} IST` : ""} · Figures in ₹ crore · "typical" is the middle company (the median), so a few extreme results cannot distort it.</p>
     </section>
   );
 }
@@ -76,7 +78,7 @@ export function MonthCalendar({ month, setMonth, days, today, pick, onPick, only
   const cells = Array.from({ length: Math.ceil((pad + nDays) / 7) * 7 }, (_, i) => (i < pad || i >= pad + nDays ? null : new Date(month.getFullYear(), month.getMonth(), i - pad + 1)));
   return (
     <section className="sp-sec" aria-labelledby="rs-cal" id="rsc-cal">
-      <div className="sp-sec-h"><div><h2 id="rs-cal">{month.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}</h2><p className="sp-sub">Board-meeting dates for quarterly results, as announced to the exchanges. Select a day to see its companies.</p></div>
+      <div className="sp-sec-h"><div><h2 id="rs-cal">{dateFormat({ month: "long", year: "numeric" }).format(month)}</h2><p className="sp-sub">Board-meeting dates for quarterly results, as announced to the exchanges. Select a day to see its companies.</p></div>
         <div className="rs-calnav"><label className="sw"><input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} /><span aria-hidden="true" /><b>Only my watchlist{mineCount ? ` (${mineCount})` : ""}</b></label>
           <button type="button" className="sp-fbtn" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>←</button>
           <button type="button" className="sp-fbtn" onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>Today</button>
@@ -131,11 +133,11 @@ export function ResultsTable({ rows, label, mine }: { rows: VRow[]; label: strin
     <Scroll label={label}><table className="sp-tb rs-t kit-grid">
       <thead>
         <tr className="kit-bands"><th colSpan={3} aria-hidden="true" /><th colSpan={3} scope="colgroup" className="kit-band kit-b-blue"><span>Revenue<Tip text={YOY} /></span></th><th colSpan={3} scope="colgroup" className="kit-band kit-b-green"><span>Net profit<Tip text={YOY} /></span></th><th colSpan={2} scope="colgroup" className="kit-band kit-b-gold"><span>Profit margin<Tip text="Margin change. Net profit as a share of revenue, compared with a year ago, in percentage points. Up means each ₹100 of sales left more profit." /></span></th><th scope="colgroup" className="kit-band kit-b-dark"><span>Vs its industry<Tip text={HOW_JUDGED} /></span></th></tr>
-        <tr>{H("company", "Company")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`Company size. FinLit uses four sizes everywhere, by market value: ${SIZE_RULE_TEXT}.`} />)}
+        <tr>{H("company", "Company", "fp-l")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`Company size. FinLit uses four sizes everywhere, by market value: ${SIZE_RULE_TEXT}.`} />)}
           {H("rev", "₹ Cr", "r")}{H("revYoY", "YoY", "r")}{H("revQoQ", "QoQ", "r")}{H("np", "₹ Cr", "r")}{H("npYoY", "YoY", "r")}{H("npQoQ", "QoQ", "r")}{H("npm", "Now", "r")}{H("npmChg", "Change", "r")}{H("verdict", "Verdict")}</tr>
       </thead>
       <tbody>{sorted.map((r) => (
-        <tr key={r.symbol}><td><Link to={`/stocks/${r.symbol}#quarter`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine?.has(r.symbol) && <em className="rp-yours"> · Yours</em>}</td>
+        <tr key={r.symbol}><td className="fp-l"><Link to={`/stocks/${r.symbol}#quarter`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine?.has(r.symbol) && <em className="rp-yours"> · Yours</em>}</td>
           <td className="rs-ind"><IndustryCell name={r.industry} /></td><td>{r.cap ?? "–"}</td>
           <td className="r">{cr(r.revenue)}</td><td className={"r " + tone(r.revenueYoY)}>{sp(r.revenueYoY)}</td><td className={"r " + tone(r.revenueQoQ)}>{sp(r.revenueQoQ)}</td>
           <td className="r">{r.loss ? <span className="sp-red">{cr(r.netProfit)}</span> : cr(r.netProfit)}</td><td className={"r " + tone(r.profitYoY)}>{r.loss && r.profitYoY == null ? "loss" : sp(r.profitYoY)}</td><td className={"r " + tone(r.profitQoQ)}>{sp(r.profitQoQ)}</td>
@@ -148,7 +150,7 @@ export function ResultsTable({ rows, label, mine }: { rows: VRow[]; label: strin
 export type PickDay = { date: string; label: string };
 /** The declared table's own day picker (task #193, B1): ← older day, every day of the quarter with its count, newer day →, Today, and back up to the calendar. */
 export function DayPicker({ day, days, today, onDay }: { day: string; days: PickDay[]; today: string; onDay: (d: string) => void }) {
-  const list = days.some((d) => d.date === day) ? days : [{ date: day, label: `${dayShort(day)} · ${day > today ? "still to come" : "none declared"}` }, ...days].sort((a, b) => b.date.localeCompare(a.date));
+  const list = days.some((d) => d.date === day) ? days : [{ date: day, label: `${dayShort(day)} · ${day > today ? "Still to come" : "None declared"}` }, ...days].sort((a, b) => b.date.localeCompare(a.date));
   const i = list.findIndex((d) => d.date === day);
   const older = list[i + 1]?.date, newer = list[i - 1]?.date;
   return (
@@ -173,7 +175,7 @@ export function DayResults({ day, resp, week, locked, mine, picker, today, onDay
   return (
     <section className="sp-sec" aria-labelledby="rs-day" id="rsc-day">
       <div className="rsc-dayhead">
-        <h2 id="rs-day">{dayShort(day)} · {n0(total)} {total === 1 ? "company" : "companies"} {past ? "declared" : "due"}</h2>
+        <h2 id="rs-day">{dayShort(day)} · {capFirst(n0(total))} {total === 1 ? "company" : "companies"} {past ? "declared" : "due"}</h2>
         <DayPicker day={day} days={picker} today={today} onDay={(d) => { setF("all"); setAll(false); onDay(d); }} />
       </div>
       <p className="sp-sub">Biggest companies first. Each verdict compares the company with similar companies in its industry.</p>
@@ -222,14 +224,16 @@ export function ComingUp({ resp, inds, dueMine, followed, mine, locked }: { resp
   });
   const H = (k: string, l: React.ReactNode, cls?: string, after?: React.ReactNode) => <SortTh k={k} label={l} sort={sort} onSort={toggle} className={cls} after={after} />;
   return (
-    <Section id="rs-week" title={`Coming up this week · ${n0(total)} ${total === 1 ? "company" : "companies"}`} help="Coming up this week. Every company whose board meets on results in the next seven days, as announced to the exchanges: the same companies the calendar shows as due."
+    <Section id="rs-week" title={`Coming up this week · ${capFirst(n0(total))} ${total === 1 ? "company" : "companies"}`} help="Coming up this week. Every company whose board meets on results in the next seven days, as announced to the exchanges: the same companies the calendar shows as due."
       sub={`The largest companies due, by day. The last two columns show how their industry has done so far: a yardstick for what to expect.${total > shown.length ? ` The ${shown.length} largest of ${n0(total)} are listed.` : ""}`}
       right={<Link to="/results?view=companies&status=due" className="sp-link">See all {n0(total)} →</Link>}>
       {!resp ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label="Loading the week ahead" /> : !shown.length ? <p className="sp-empty">No board meetings on results are announced for the next seven days.</p> : <>
         {cards.length > 0 && <div className="rsc-cards">{cards.length > 1 && <div className="rsc-openall"><OpenAll scope="rsc-week" n={cards.length} /></div>}<DashCards items={cards} scope="rsc-week" /></div>}
         <Scroll label="results due this week"><table className="sp-tb rs-t kit-grid rsc-week-t">
-          <colgroup><col style={{ width: 112 }} /><col /><col style={{ width: 200 }} /><col style={{ width: 72 }} /><col style={{ width: 120 }} /><col style={{ width: 230 }} /><col style={{ width: 150 }} /></colgroup>
-          <thead><tr>{H("day", "Day")}{H("company", "Company")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`FinLit's four sizes, by market value: ${SIZE_RULE_TEXT}.`} />)}
+          {/* task #542 (R4 and the follow-up): each heading with an i is one line, the word, its i 6 px after it, then the sort arrow; the widths make
+              room for that line (Size 92, Market value 140, Typical profit growth 190); Company takes the rest, at least 200 px (results-calendar.css) */}
+          <colgroup><col style={{ width: 112 }} /><col /><col style={{ width: 200 }} /><col style={{ width: 92 }} /><col style={{ width: 140 }} /><col style={{ width: 230 }} /><col style={{ width: 190 }} /></colgroup>
+          <thead><tr>{H("day", "Day")}{H("company", "Company", "fp-l")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`FinLit's four sizes, by market value: ${SIZE_RULE_TEXT}.`} />)}
             {H("mcap", "Market value", "r", <Tip text="Market value. The price of one share times the number of shares: what the whole company is worth on the stock market." />)}
             {H("sofar", "Industry so far", undefined, <Tip text="So far. How many of the industry's companies have already declared this quarter. The picture can change as more of them report." />)}
             {H("typ", "Typical profit growth", "r", <Tip text="The middle company of the industry's declared results (the median), net profit against a year ago. Green above +0.5%, red below −0.5%, grey between." />)}</tr></thead>
@@ -237,7 +241,7 @@ export function ComingUp({ resp, inds, dueMine, followed, mine, locked }: { resp
             const x = industryLines(r.industry).set ? by.get(r.industry ?? "") : undefined;
             const v = x?.medianProfitYoY;
             return <tr key={r.symbol}><td className="rs-day">{dayShort(r.date)}</td>
-              <td><Link to={`/stocks/${r.symbol}`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine.has(r.symbol) && <em className="rp-yours"> · Yours</em>}
+              <td className="fp-l"><Link to={`/stocks/${r.symbol}`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine.has(r.symbol) && <em className="rp-yours"> · Yours</em>}
                 {r.hasNumbers && <small className="rsc-early" title="The company's figures for the quarter are already filed, ahead of the board-meeting date it announced">Figures already filed</small>}</td>
               <td className="rs-ind"><ComingIndustry name={r.industry} /></td><td>{r.cap ?? <span className="sp-nil" title="The size follows the market value, which is not known for this company yet">–</span>}</td><td className="r">{!r.marketCap ? <span className="sp-nil" title="No market value is known for this company yet (no traded price in our data)">–</span> : `₹${n0(Math.round(r.marketCap))} Cr`}</td>
               <td className="rs-sofar">{x && x.companies ? <span className="rsc-sofar"><i aria-hidden="true"><u style={{ width: `${Math.min(100, (x.declared / x.companies) * 100)}%` }} /></i>{n0(x.declared)} of {n0(x.companies)} reported</span> : <span className="sp-nil">Too few results to compare yet</span>}</td>

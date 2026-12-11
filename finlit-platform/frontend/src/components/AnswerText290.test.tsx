@@ -32,7 +32,7 @@ describe("task #290: answers in numbered sections", () => {
     const first = secs[0].querySelector("li")!;
     expect(first.textContent).toBe("Net profit rose 20.1% year on year to ₹14,843 crore results filing, 17 Oct 2026, p.26");
     expect(first.querySelector(".aif-a-cite")!.textContent).toBe(" results filing, 17 Oct 2026, p.26");          // the source, small, without its brackets
-    expect([...first.querySelectorAll(".aif-a-n")].map((b) => b.textContent)).toEqual(["20.1%", "₹14,843 crore"]);   // figures still bold
+    expect([...first.querySelectorAll(".aif-a-n")].map((b) => b.textContent)).toEqual(["20.1%"]);   // task #628: the point's headline figure only
     expect(secs[0].querySelectorAll("li")[1].textContent).toMatch(/excluding FCNR\(B\)/);                             // brackets inside a point stay
     expect(container.querySelector(".aif-a-st")!.textContent).toMatch(/Stance: Mixed.*Profit, deposits and asset quality improved/);   // task #270 kept
   });

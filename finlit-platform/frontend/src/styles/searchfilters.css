@@ -6,7 +6,7 @@
 .sf-fb:hover { color: var(--text); border-color: var(--border-strong); }
 .sf-fb:focus-visible, .sf-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .sf-fb b { font: 600 var(--fs-13) var(--sans); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.sf-fb svg { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sf-fb svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .sf-fb[aria-expanded="true"] svg { transform: rotate(180deg); }
 .sf-fm.on .sf-fb { border-color: var(--gold); background: var(--gold-soft); }
 .sf-fm.on .sf-fb .sf-k { color: var(--gold); }
@@ -35,7 +35,7 @@
 .sf-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); background: transparent; color: var(--muted); font: 500 var(--fs-13) var(--sans); cursor: pointer; }
 .sf-btn:hover { color: var(--text); border-color: var(--border-strong); }
 .sf-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.sf-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.sf-btn svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-linecap: round; }
 .sf-btn.on { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
 .sf-btn em { font: 700 var(--fs-12) var(--sans); font-style: normal; min-width: 18px; text-align: center; border-radius: var(--ui-r-pill); padding: 1px 5px; background: var(--gold); color: var(--on-gold); }
 .sf-panel { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 290px; max-width: calc(100vw - 32px); display: grid; gap: 10px; padding: 12px; background: var(--s1); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--r-ctl); box-shadow: 0 24px 50px -18px rgba(0,0,0,.55); text-align: left; }

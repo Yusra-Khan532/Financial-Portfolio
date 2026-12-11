@@ -9,6 +9,7 @@ import { SplitDivider, useSideWidth } from "../SplitDivider";
 import { Plain } from "../Plain";
 import { ChartHelp } from "../ChartHelp";
 import { Icon } from "../../lib/icons";
+import { OwnModelMark } from "../OwnModelMark";
 import { cr, nf } from "../../lib/format";
 import { watch } from "../../lib/watchlist";
 import { SizeNote } from "../SizeNote";
@@ -25,28 +26,35 @@ import { ScreenerHead } from "./ScreenerHead";
 import type { Screener } from "./useScreener";
 import { CoLogo } from "../CoLogo";
 import { ChartPanel, type PanelRow } from "./ChartPanel";
+import { HeadStrip } from "./HeadStrip";
+import { afterDot, capFirst } from "../../lib/dots";
+import { DocChip, useDocIndex } from "../../learn/EntryPoints";   // task #640 (spec 8, E2): an industry with a Learn doc links it
 
 export type Tile = [label: string, value: string, why?: string];
 
 /** The coloured group row above the column names. Only the one-column "Company" band is sticky (a band over six columns used to stay pinned at the left
  *  and cover every other group's label). The checkbox and # columns, and the Action column, have no band. */
-export function GroupRow({ groups }: { groups: { g: string; n: number; label: string; sub?: string }[] }) {
+export type SubGroup = { k: string; n: number; label: string; sub?: string };
+/** `own`: the band names one of FinLit's own models, so the "FinLit's own model" mark follows its name (task #542 item 56). `info`: the group's (i) (task #555,
+ *  A3). Task #555 (A3): one row of groups over the column names; the second row naming the parts of FinLit Prism (task #504, S17) went. */
+export function GroupRow({ groups }: { groups: { g: string; n: number; label: string; sub?: string; own?: boolean; info?: ReactNode }[] }) {
+  // task #504 (file 45, A4/S7): the rank shares the first column with the tick box, so the band row starts with one empty cell (was two)
   return (
     <tr className="gh tg-row">
-      <th colSpan={2} aria-hidden="true" className="tg-none fz1" />
-      <th scope="colgroup" data-g="company" className="stick fz3 fz-last">Company</th>
+      <th aria-hidden="true" className="tg-none fz1" />
+      <th scope="colgroup" data-g="company" className="stick fp-l fz3 fz-last">Company</th>
       {/* LTP and Market cap: two columns (a span of 3 pushed every band one column right, 14 Nov N-25 / N-37) */}<th scope="colgroup" colSpan={2} data-g="price"><span className="gh-lab">Price &amp; size</span></th>
-      {groups.map((x) => <th key={x.g} scope="colgroup" colSpan={x.n} data-g={x.g}><span className="gh-lab">{x.label}{x.sub && <span className="gh-sub">{x.sub}</span>}</span></th>)}
+      {groups.map((x) => <th key={x.g} scope="colgroup" colSpan={x.n} data-g={x.g}><span className="gh-lab">{x.label}{x.own && <OwnModelMark />}{x.sub && <span className="gh-sub">{x.sub}</span>}{x.info}</span></th>)}
       <th aria-hidden="true" className="tg-none" />
-    </tr>
-  );
+    </tr>);
 }
 
-export function SortTh({ s, k, label, cls = "", help, title, of }: { s: Screener; k: SortKey; label: string; cls?: string; help?: string; title?: string; of?: string }) {
+export function SortTh({ s, k, label, short, cls = "", help, title, of, after }: { s: Screener; k: SortKey; label: string; /** task #504 (S7): the heading on one line ("Growth"); `label` stays the sort button's name */ short?: string; cls?: string; help?: string; title?: string; of?: string;
+  /** task #555 (A4): a line under the heading ("from the 4 pillars →") */ after?: ReactNode }) {
   const { sort } = s;
   return (
     <th scope="col" className={cls} data-of={of} title={title} aria-sort={sort.key === k ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
-      <button type="button" onClick={() => s.sortBy(k)} aria-label={`Sort by ${label}`}>{label} <span aria-hidden="true">{sort.key === k ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</span></button>{help && <ChartHelp id={help} />}
+      <button type="button" onClick={() => s.sortBy(k)} aria-label={`Sort by ${label}`}>{short ?? label} <span aria-hidden="true">{sort.key === k ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</span></button>{help && <ChartHelp id={help} />}{after}
     </th>);
 }
 
@@ -69,8 +77,10 @@ type Props = {
   headerFilters?: boolean;
   /** Task #258 (Advanced SPEC §1): the header row's own filters (the Advanced page's Market cap · Macro sector · Sector · Industry · Prism score · Technical view · 52-week high);
    *  given, the page uses the header-row layout (#257) with these filters. */ topFilters?: ReactNode;
-  /** Task #258 (SPEC §4): the line under the company name, in place of the NSE industry alone (Advanced: industry · size). */ coLine?: (r: Screener["pg"]["view"][number]) => ReactNode;
+  /** Task #258 (SPEC §4) / #504 (file 45, S6): the industry for the company cell's second line ("Name · Industry"), with NSE's macro sector › sector ›
+   *  industry for the hover text and screen readers. */ coLine?: (r: Screener["pg"]["view"][number]) => { industry: string; path?: string | null };
 };
+/** Task #504 (file 45, S3): the action icons; task #626: from the shared set (lib/icons), 16 px. The bookmark fills when saved (CSS). */
 const narrow = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width: 1000px)").matches;
 export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, screens, filters, lead, beforeTable, errorTitle, groupHead, columnHeads, cells, colSpan, plain, how, tier, sortChoices, dateLine, howTitle = "How scores work", columnsMenu, leadTag, headerFilters: hfProp = false, topFilters, coLine }: Props) {
   const headerFilters = hfProp || !!topFilters;   // the header-row layout (#257, #258)
@@ -104,6 +114,14 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [drawer, setDrawer]);
   const qTrim = s.q.trim();
+  const docIndex = useDocIndex().data;
+  /** Task #504 (file 45, S6): line 2 of the company cell, "Name · Industry" on one line (cut with "…"), the whole of it and NSE's path on hover and for
+   *  screen readers. The size bucket is in the Market cap column. A company with no short symbol has its name on line 1 already. */
+  const coSub = (r: Screener["pg"]["view"][number]) => {
+    const c = coLine ? coLine(r) : { industry: r.lv?.industry ?? r.sector ?? "Sector not listed", path: r.lv ? `${r.lv.macro} › ${r.lv.sector} › ${r.lv.industry}` : null };
+    const text = [subOf(r), c.industry].filter(Boolean).map(afterDot).join(" · ");
+    return <small className="sxp-sub" title={text + (c.path ? ` (${c.path})` : "")}>{text}{c.path && <span className="sr"> ({c.path})</span>}</small>;
+  };
   const sortVal = `${sort.key}:${sort.dir}`;
   const choices: { key: SortKey; label: string; asc: string; desc: string }[] = [
     { key: "name", label: "Stock name", asc: "A to Z", desc: "Z to A" }, { key: "market_cap", label: "Market cap", asc: "low to high", desc: "high to low" },
@@ -121,12 +139,12 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
         {/* 14 Nov file N-24 / N-33: no "not scored yet" ring and no sector box above the list (they were drawn for admin accounts); "Not scored yet" stays on each row */}
         {headerFilters ? (<>
           <div className="sx-stick hf-bar"><div className="fgx-tool hf-tool" role="search"><SearchBox value={s.q} onChange={s.setQ} placeholder="Company name or symbol" label="Search company name or symbol" />{topFilters}</div></div>
-          <div className="hf-chips" aria-label="Active filters">
-            {!chips.length && !qTrim ? <p className="hf-empty">No filters yet: every company is listed.</p> : <>
+          {(chips.length > 0 || !!qTrim) && <div className="hf-chips" aria-label="Active filters">
+            {<>
               {qTrim && <button type="button" className="fchip" onClick={() => s.setQ("")} aria-label={`Remove search ${qTrim}`}>Search: {qTrim}<span aria-hidden="true">×</span></button>}
               {chips.map((c) => <button type="button" key={c.id} className="fchip" onClick={() => s.drop(c.id)} aria-label={`Remove filter ${c.label}`}>{c.label}<span aria-hidden="true">×</span></button>)}
               <button type="button" className="hf-clear" onClick={() => { s.setQ(""); s.clear(); }}>Clear all</button></>}
-          </div>
+          </div>}
           {!topFilters && <SizeNote link={s.sizeMoved} />}   {/* task #262: with the header row, an old link's Small-now-Micro note sits under the filters */}
         </>) : (
         <div className="sx-stick"><Toolbar q={s.q} setQ={s.setQ} searchLabel="Search company name, sector or keyword" buttons={[
@@ -143,7 +161,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
             <button type="button" className="sx-close btn" onClick={() => setDrawer(false)}>Close filters</button>
             <form onSubmit={(e) => { e.preventDefault(); s.apply(s.draft, true); }} onBlurCapture={(e) => { if ((e.target as HTMLElement).matches?.('input[type="number"]') && dirty && !bad) s.apply(); }} noValidate>
               <FgxFocus.Provider value={want}>
-              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${filterCount} active` : ""}</span><span className="fgx-tl"><button type="button" className="fgx-link" onClick={() => s.setHow(true)}><Icon name="info" /> {howTitle}</button></span></div>
+              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${capFirst(filterCount)} active` : ""}</span><span className="fgx-tl"><button type="button" className="fgx-link" onClick={() => s.setHow(true)}><Icon name="info" /> {howTitle}</button></span></div>
               {presets && <FilterGroup id="quick" title="Quick views" defaultOpen hint={<>Ready-made score combinations. <ChartHelp id="score-filter" /></>}>{presets}</FilterGroup>}
               <FilterGroup id="cap" title="Market cap" defaultOpen active={draft.caps.length}>
                 <div role="group" aria-label="Market cap size">{CAPS.map((c) => <CheckRow key={c} label={`${c} cap`} count={facets.caps[c]} checked={draft.caps.includes(c)} onChange={() => setDraft((d) => ({ ...d, caps: s.toggle(d.caps, c) }))} />)}</div>
@@ -164,7 +182,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
           </>}
 
           <section className="scr-main card" aria-label="Results">
-            {headerFilters ? <div className="hf-top"><p className="hf-count" aria-live="polite">{isLoading ? "Loading companies…" : `${nf(rows.length, 0)} ${rows.length === 1 ? "company" : "companies"}${chips.length || qTrim ? " match these filters" : ""}`}</p>
+            {headerFilters ? <div className="hf-top"><p className="hf-count" aria-live="polite">{isLoading ? "Loading companies…" : <>{nf(rows.length, 0)} {rows.length === 1 ? "company" : "companies"}{chips.length || qTrim ? " match these filters" : <span className="hf-none"> · No filters applied</span>}</>}</p>
               <div className="hf-tools">{columnsMenu}<SortMenu value={sortVal} options={sortOpts.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} onPick={(v) => { const [k, d] = v.split(":"); s.go({ sort: { key: k as SortKey, dir: Number(d) as 1 | -1 }, page: 0 }); }} /></div></div> :
             <div className="sx-top">
               <button type="button" className="btn sx-fbtn" onClick={() => setDrawer(true)} aria-haspopup="dialog">Filters{filterCount > 0 && <span className="dotn">{filterCount}</span>}{dirty && <span className="sr"> (unsaved changes)</span>}</button>
@@ -175,28 +193,27 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
             {isError ? <div className="state"><h2>{errorTitle}</h2><p>Please try again in a moment.</p></div> : isLoading ? <div className="skeleton" style={{ height: 380 }} /> : (
               <>
                 {!headerFilters && <p className="sx-count" aria-live="polite">{sel.length ? `${nf(sel.length, 0)} selected` : `${nf(rows.length, 0)} ${rows.length === 1 ? "company" : "companies"} in this result`}</p>}
-                <TableZoom label="Score screener results"><HScroll className="scr-tw" label="results table" controls={false} pinBelow=".sx-stick"><table className={"scr-t ss-t sx-t" + (headerFilters ? " sx-hfix" : "")} ref={tableRef}>
+                <TableZoom label="Score screener results"><HScroll className="scr-tw" label="results table" controls={false} head={<HeadStrip table={tableRef} />}><table className={"scr-t ss-t sx-t fl-two" + (headerFilters ? " sx-hfix" : "")} ref={tableRef}>
                   <caption className="sr">Companies matching the filters, sorted by {(choices.find((c) => c.key === sort.key)?.label ?? String(sort.key).replace(/_/g, " ")).toLowerCase()}. Select a column heading to sort.</caption>
                   <thead>{groupHead}
                   <tr>
-                    <th scope="col" className="fz1"><input ref={s.headBox} type="checkbox" checked={s.allOnPage} onChange={s.toggleAll} aria-label="Select all companies on this page" disabled={!pg.view.length} /></th>
-                    <th scope="col" className="sx-n fz2">#</th>
-                    <SortTh s={s} k="name" label="Stock" cls="stick fz3 fz-last" /><SortTh s={s} k="price" label="LTP (₹)" cls="ss-px" /><SortTh s={s} k="market_cap" label="Market cap" cls="ss-mc" />
+                    <th scope="col" className="fz1"><span className="sxp-n" aria-hidden="true">#</span><span className="sr">Rank</span><input ref={s.headBox} type="checkbox" checked={s.allOnPage} onChange={s.toggleAll} aria-label="Select all companies on this page" disabled={!pg.view.length} /></th>
+                    <SortTh s={s} k="name" label="Stock" cls="stick fp-l fz3 fz-last" /><SortTh s={s} k="price" label="LTP (₹)" cls="ss-px fl-gs" /><SortTh s={s} k="market_cap" label="Market cap" cls="ss-mc" />
                     {columnHeads}
-                    <th scope="col">Chart</th></tr></thead>
+                    <th scope="col" className="ss-act fl-gs"><span className="sr">Actions</span></th></tr></thead>
                   <tbody>{pg.view.map((r, i) => {
                     const on = sel.includes(r.symbol);
                     return (
                     <tr key={r.symbol} className={(on ? "sx-sel " : "") + (chart?.symbol === r.symbol ? "cp-row" : "")} onClick={(e) => { if (!(e.target as HTMLElement).closest("input,a,button,select")) setChart(r); }}>
-                      <td className="fz1"><input type="checkbox" checked={on} onChange={() => s.togglePick(r.symbol)} aria-label={`Select ${r.symbol}`} /></td>
-                      <td className="sx-n fz2">{pg.page * size + i + 1}</td>
-                      <td className="stick fz3 fz-last"><Link to={`/stocks/${r.symbol}`} className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b>{leadTag?.(r)}{subOf(r) && <small>{subOf(r)}</small>}{coLine ? coLine(r) : <small className="sx-secn" title={r.lv ? `${r.lv.macro} › ${r.lv.sector} › ${r.lv.industry}` : undefined}>{r.lv?.industry ?? r.sector ?? "Sector not listed"}</small>}</span></Link></td>
-                      <td className="ss-px">{r.price != null ? nf(r.price) : <Dash why="no price yet" />}</td>
+                      <td className="fz1"><span className="sxp-n"><span className="sr">Rank </span>{pg.page * size + i + 1}</span><input type="checkbox" checked={on} onChange={() => s.togglePick(r.symbol)} aria-label={`Select ${r.symbol}`} /></td>
+                      <td className="stick fp-l fz3 fz-last"><Link to={`/stocks/${r.symbol}`} className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><span className="sxp-top"><b title={codeNote(r)}>{titleOf(r)}</b>{leadTag?.(r)}</span>{coSub(r)}</span></Link><DocChip industry={r.lv?.industry} index={docIndex} /></td>
+                      <td className="ss-px fl-gs">{r.price != null ? nf(r.price) : <Dash why="no price yet" />}</td>
                       <td className="ss-mc">{r.market_cap != null ? <><span className="ss-mcv">₹{cr(r.market_cap)} Cr</span>{r.cap && <small className="sx-cap">{r.cap} cap</small>}</> : <Dash why="market value not available" />}</td>
                       {cells(r)}
-                      <td className="ss-act"><button type="button" className="btn" onClick={() => setChart(r)} aria-label={`Open ${r.symbol} chart`}>Chart</button>
-                        <Link className="btn" to={`/stocks/${r.symbol}`} aria-label={`Open ${r.symbol} report`}>Report</Link>
-                        <button type="button" className={"btn" + (watch.has(r.symbol) ? " on" : "")} aria-pressed={watch.has(r.symbol)} aria-label={`${watch.has(r.symbol) ? "Remove" : "Add"} ${r.symbol} ${watch.has(r.symbol) ? "from" : "to"} watchlist`} onClick={() => s.addWatch(r.symbol)}><Icon name="wallet" /></button></td>
+                      <td className="ss-act fl-gs"><div className="sxp-act">{/* task #504 (S3): an ordinary cell; three icon buttons, their names in aria-label and title */}
+                        <button type="button" className="btn" onClick={() => setChart(r)} aria-label={`Open ${r.symbol} chart`} title="Chart"><Icon name="line" size={16} /></button>
+                        <Link className="btn" to={`/stocks/${r.symbol}`} aria-label={`Open ${r.symbol} report`} title="Report"><Icon name="notes" size={16} /></Link>
+                        <button type="button" className={"btn" + (watch.has(r.symbol) ? " on" : "")} aria-pressed={watch.has(r.symbol)} aria-label={`${watch.has(r.symbol) ? "Remove" : "Add"} ${r.symbol} ${watch.has(r.symbol) ? "from" : "to"} watchlist`} title={watch.has(r.symbol) ? "In your watchlist" : "Add to watchlist"} onClick={() => s.addWatch(r.symbol)}><Icon name="bookmark" size={16} /></button></div></td>
                     </tr>);
                   })}
                     {!rows.length && <tr><td colSpan={colSpan} className="empty"><div className="fgx-empty">No companies match all of these filters.{" "}{chips.length || qTrim ? <>Try removing one:{" "}
@@ -207,10 +224,10 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
                   <label className="muted">Rows per page <select value={size} onChange={(e) => s.go({ size: Number(e.target.value), page: 0 })} aria-label="Rows per page">{PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
                   <span className="muted" aria-live="polite">{pg.from}–{pg.to} of {nf(rows.length, 0)}</span>
                   <nav className="sx-pager" aria-label="Pages">
-                    <button type="button" className="btn" disabled={pg.page <= 0} onClick={() => s.go({ page: pg.page - 1 })} aria-label="Previous page">‹</button>
+                    <button type="button" className="btn" disabled={pg.page <= 0} onClick={() => s.go({ page: pg.page - 1 })} aria-label="Previous page"><Icon name="chevronLeft" inline /></button>
                     {pageList(pg.page, pg.pages).map((n, i) => n == null ? <span key={"g" + i} aria-hidden="true">…</span> :
                       <button type="button" key={n} className={"btn" + (n === pg.page ? " on" : "")} aria-current={n === pg.page ? "page" : undefined} aria-label={`Page ${n + 1}`} onClick={() => s.go({ page: n })}>{n + 1}</button>)}
-                    <button type="button" className="btn" disabled={pg.page >= pg.pages - 1} onClick={() => s.go({ page: pg.page + 1 })} aria-label="Next page">›</button>
+                    <button type="button" className="btn" disabled={pg.page >= pg.pages - 1} onClick={() => s.go({ page: pg.page + 1 })} aria-label="Next page"><Icon name="chevronRight" inline /></button>
                   </nav>
                 </div>
               </>

@@ -106,8 +106,11 @@ describe("flowsMath", () => {
     const n = sortDays([mk("1", 1, null as never), mk("2", 2, 5), mk("3", 3, 1)], "dii", false); expect(n.map((x) => x.d)).toEqual(["2", "3", "1"]);
   });
   it("csv has every session, blanks for missing, and a header", () => {
-    const c = toCsv(F.days).trim().split("\n"); expect(c.length).toBe(F.days.length + 1); expect(c[0]).toMatch(/^Date,FII buy/);
-    expect(toCsv([mk("2026-01-01", 5)])).toBe(toCsv([mk("2026-01-01", 5)])); expect(toCsv([mk("2026-01-01", 5)]).split("\n")[1]).toBe("2026-01-01,,,5,,,,");
+    const c = toCsv(F.days).trim().split("\n"); expect(c.length).toBe(F.days.length + 1); expect(c[0]).toMatch(/^Date \(trade day\),FII buy.*,FII source,DII source$/);
+    expect(toCsv([mk("2026-01-01", 5)])).toBe(toCsv([mk("2026-01-01", 5)])); expect(toCsv([mk("2026-01-01", 5)]).split("\n")[1]).toBe("2026-01-01,,,5,,,,,,");
+    // task #564: each figure's source travels with it
+    const nsdl: FlowDay = { d: "2026-11-25", fii: { buy: null, sell: null, net: 2866.91, src: "nsdl", rep: "2026-11-26" }, dii: { buy: null, sell: null, net: 2750.11, src: "nsdl", rep: "2026-11-26" } };
+    expect(toCsv([nsdl]).split("\n")[1]).toBe("2026-11-25,,,2866.91,,,2750.11,5617.02,NSDL (reported 2026-11-26),NSDL (reported 2026-11-26)");
     expect(combined(mk("a", 1, 2))).toBe(3); expect(combined(mk("a", 1))).toBeNull();
   });
   it("summary is descriptive, covers both shapes, and never advises", () => {

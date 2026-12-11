@@ -111,7 +111,7 @@ async def build(conn, scr: Screen, ctx: spec.Ctx, classify, fields: Optional[Set
     out["inst"] = {"fund": inst.get("fund", 0), "etf": inst.get("etf", 0)}
     st = await _grouped(conn, scr, ["status"], "CASE WHEN active THEN 'active' ELSE 'stopped' END")
     out["status"] = {"active": st.get("active", 0), "stopped": st.get("stopped", 0)}
-    newest = "(SELECT max(nav_date) FROM mf_schemes WHERE active)"
+    newest = spec.NAV_IN_USE   # task #542 (M62): not the newest date of any scheme (liquid funds' weekend NAVs run ahead)
     out["fresh"] = await _each(conn, scr, ["fresh"], {"today": f"nav_date >= {newest}", "week": f"nav_date >= {newest} - 7"})
     basis = await _grouped(conn, scr, ["aumbasis"], "aum_kind")
     out["aumbasis"] = {"q": basis.get("q", 0), "m": basis.get("m", 0)}

@@ -21,10 +21,10 @@ export const CYCLE: Box[] = ["behind_gaining", "ahead_gaining", "ahead_slowing",
 /** How strong a box is: a move up this scale is "a better box". */
 export const LEVEL: Record<Box, number> = { behind_slipping: 0, behind_gaining: 1, ahead_slowing: 2, ahead_gaining: 3 };
 export const BOX_MEANING: Record<Box, string> = {
-  ahead_gaining: "Doing better than the average group over the longer run, and still pulling ahead lately.",
-  ahead_slowing: "Still ahead over the longer run, but lately it has done worse than the average.",
-  behind_gaining: "Behind over the longer run, but lately it has done better than the average.",
-  behind_slipping: "Doing worse than the average over the longer run, and still falling further behind.",
+  ahead_gaining: "Ahead of the average group over 6 months, and still gaining on it over the last month.",
+  ahead_slowing: "Ahead of the average group over 6 months, but behind it over the last month.",
+  behind_gaining: "Behind the average group over 6 months, but ahead of it over the last month.",
+  behind_slipping: "Behind the average group over 6 months, and still losing ground over the last month.",
 };
 /** The (i) text of each box: its name and the same definition as The four boxes and the page guide, word for word (task #192, SECTOR-PAGES.md section 8). */
 export const BOX_HELP: Record<Box, string> = Object.fromEntries((Object.keys(BOX_MEANING) as Box[]).map((b) => [b, `${BOX[b].word}. ${BOX_MEANING[b]}`])) as Record<Box, string>;
@@ -58,7 +58,7 @@ export const nextBox = (r: RotationRow): Box | null => { const t = r.tail[r.tail
 export function lastWeekBox(m: RotationMap, r: RotationRow): Box | null {
   const mv = m.moved_this_week.find((x) => x.slug === r.slug);
   if (!mv) return boxOf(r.corner);
-  return BOXES.find((b) => BOX[b].word === mv.from) ?? null;
+  return BOXES.find((b) => BOX[b].word === mv.from) ?? boxOf(r.previous_corner);   // by name, or by the row's code when the name is an older one (dev-47 G7 renamed a box)
 }
 /** The rank four weekly closes ago, from its rank history. */
 export const rankAgo = (r: RotationRow, weeks: number): number | null => r.rank_history[r.rank_history.length - 1 - weeks]?.rank ?? null;
@@ -82,7 +82,7 @@ export function pulseAgrees(from: Box, to: Box, g: GroupRow | undefined): Agree 
     if (bounced) return { word: "Agrees", tone: "good", why: "its stocks just bounced" };
     if (k === "rising") return { word: "Agrees", tone: "good", why: "its stocks are rising together" };
     if (k === "sold_off" && isEarly(g)) return { word: "Partly", tone: "watch", why: "most stocks are rising, no broad bounce yet" };
-    if (k === "sold_off") return { word: "Not yet", tone: "bad", why: "its stocks are still sold off" };
+    if (k === "sold_off") return { word: "Not yet", tone: "bad", why: "its stocks are still below trend" };
     if (k === "losing") return { word: "Not yet", tone: "bad", why: "its stocks are losing steam" };
     return { word: "Mixed", tone: "watch", why: "no clear signal from its stocks" };
   }
@@ -99,22 +99,22 @@ export function changeMeaning(from: Box, to: Box, r: RotationRow): Mean {
   const s = r.strength_pts, c = r.change_pts;
   const key = `${from}>${to}`;
   switch (key) {
-    case "ahead_slowing>ahead_gaining": return { kind: "good", lead: "Lead widening again.", text: `The pause is over: it beat the average again lately (${vs(c)}), on top of a longer-run lead (${vs(s)}).` };
+    case "ahead_slowing>ahead_gaining": return { kind: "good", lead: "Lead widening again.", text: `The pause is over: it beat the average again over the last month (${vs(c)}), on top of a 6-month lead (${vs(s)}).` };
     case "behind_slipping>ahead_gaining": return { kind: "good", lead: "Turnaround.", text: `A strong last month (${vs(c)}) lifted it from falling behind to leading. A new lead is fragile: watch whether it holds for a few weeks.` };
-    case "behind_gaining>ahead_gaining": return { kind: "good", lead: "Caught up.", text: `It beat the average lately (${vs(c)}) and is now ahead over the longer run too (${vs(s)}).` };
-    case "ahead_gaining>ahead_slowing": return { kind: "watch", lead: "Lead pausing.", text: `Still ahead over the longer run (${vs(s)}), but it trailed the average lately (${vs(c)}). Often a pause; more weak weeks would erode the lead.` };
-    case "behind_gaining>ahead_slowing": case "behind_slipping>ahead_slowing": return { kind: "watch", lead: "Ahead, but not lately.", text: `It is now ahead over the longer run (${vs(s)}), though it trailed the average lately (${vs(c)}).` };
-    case "ahead_slowing>behind_slipping": return { kind: "warning", lead: "Lead lost.", text: `Its longer-run lead is gone (${vs(s)}) and it keeps trailing lately (${vs(c)}).` };
-    case "ahead_gaining>behind_slipping": return { kind: "warning", lead: "Lead lost quickly.", text: `It trailed the average lately (${vs(c)}) and its longer-run lead is gone (${vs(s)}).` };
-    case "behind_gaining>behind_slipping": return { kind: "warning", lead: "Bounce faded.", text: `The catch-up did not last: it trailed again lately (${vs(c)}) and is still behind over the longer run (${vs(s)}).` };
-    case "behind_slipping>behind_gaining": return { kind: "insight", lead: "Catching up.", text: `It beat the average lately (${vs(c)}) but is still behind over the longer run (${vs(s)}). Until that turns, treat it as a bounce.` };
-    case "ahead_gaining>behind_gaining": case "ahead_slowing>behind_gaining": return { kind: "insight", lead: "Longer-run lead gone.", text: `It is now behind over the longer run (${vs(s)}), though it beat the average lately (${vs(c)}).` };
-    default: return { kind: "insight", lead: "Changed box.", text: `${vs(s)} over the longer run, ${vs(c)} lately.` };
+    case "behind_gaining>ahead_gaining": return { kind: "good", lead: "Caught up.", text: `It beat the average over the last month (${vs(c)}) and is now ahead over 6 months too (${vs(s)}).` };
+    case "ahead_gaining>ahead_slowing": return { kind: "watch", lead: "Lead pausing.", text: `Still ahead over 6 months (${vs(s)}), but it trailed the average over the last month (${vs(c)}). Often a pause; more weak weeks would erode the lead.` };
+    case "behind_gaining>ahead_slowing": case "behind_slipping>ahead_slowing": return { kind: "watch", lead: "Ahead, but not over the last month.", text: `It is now ahead over 6 months (${vs(s)}), though it trailed the average over the last month (${vs(c)}).` };
+    case "ahead_slowing>behind_slipping": return { kind: "warning", lead: "Lead lost.", text: `Its 6-month lead is gone (${vs(s)}) and it keeps trailing over the last month (${vs(c)}).` };
+    case "ahead_gaining>behind_slipping": return { kind: "warning", lead: "Lead faded quickly.", text: `It trailed the average over the last month (${vs(c)}) and its 6-month lead is gone (${vs(s)}).` };
+    case "behind_gaining>behind_slipping": return { kind: "warning", lead: "Bounce faded.", text: `The catch-up did not last: it trailed again over the last month (${vs(c)}) and is still behind over 6 months (${vs(s)}).` };
+    case "behind_slipping>behind_gaining": return { kind: "insight", lead: "Catching up.", text: `It beat the average over the last month (${vs(c)}) but is still behind over 6 months (${vs(s)}). Until that turns, treat it as a bounce.` };
+    case "ahead_gaining>behind_gaining": case "ahead_slowing>behind_gaining": return { kind: "insight", lead: "6-month lead gone.", text: `It is now behind over 6 months (${vs(s)}), though it beat the average over the last month (${vs(c)}).` };
+    default: return { kind: "insight", lead: "Changed box.", text: `${vs(s)} over 6 months, ${vs(c)} over the last month.` };
   }
 }
 /** The pack's sentence for an industry whose newest weekly reading already sits in another box. */
 export function mayMoveMeaning(from: Box, to: Box): Mean {
-  const tail = " Its newest weekly reading already sits in the new box. One more week like it, and it moves.";
+  const tail = " Its latest reading is already in the new box. If next week's close agrees, it moves.";
   const key = `${from}>${to}`;
   const lead =
     key === "ahead_gaining>ahead_slowing" ? "If it moves: its lead would pause." :
@@ -136,7 +136,8 @@ export function boxCounts(m: RotationMap): { box: Box; now: number; last: number
 }
 type Moved = { r: RotationRow; from: Box; to: Box };
 export function movedRows(m: RotationMap): Moved[] {
-  return m.moved_this_week.map((x) => ({ r: m.rows.find((r) => r.slug === x.slug)!, from: BOXES.find((b) => BOX[b].word === x.from)!, to: BOXES.find((b) => BOX[b].word === x.to)! }))
+  return m.moved_this_week.map((x) => { const r = m.rows.find((y) => y.slug === x.slug)!;   // by name, or by the row's codes when a name is an older one (dev-47 G7 renamed a box)
+    return { r, from: (BOXES.find((b) => BOX[b].word === x.from) ?? boxOf(r?.previous_corner))!, to: (BOXES.find((b) => BOX[b].word === x.to) ?? boxOf(r?.corner))! }; })
     .filter((x) => x.r && x.from && x.to).sort((a, b) => (a.r.rank ?? 99) - (b.r.rank ?? 99));
 }
 export function mayMoveRows(m: RotationMap): { r: RotationRow; from: Box; to: Box }[] {
@@ -180,7 +181,7 @@ export function rotationTodayCards(m: RotationMap, mine: Set<string>, pulse: Map
   const fall = [...rk].filter((r) => (r.rank_change_4w ?? 0) < 0).sort((a, b) => a.rank_change_4w! - b.rank_change_4w! || b.rank! - a.rank!);   // equal falls: the one now lower first
   if (fall[0] && fall[0].rank_change_4w! <= -10) {
     const also = fall.slice(1).filter((r) => r.rank_change_4w! <= -15).map((r) => short(r.name));
-    out.push({ kind: "warning", title: `${short(fall[0].name)} is sliding fast`, text: `Down ${-fall[0].rank_change_4w!} places in 4 weeks to rank ${fall[0].rank}.${also.length ? ` ${list(also)} also fell more than 15 places.` : ""}` });
+    out.push({ kind: "warning", title: `${short(fall[0].name)} is losing ground fast`, text: `Down ${-fall[0].rank_change_4w!} places in 4 weeks to rank ${fall[0].rank}.${also.length ? ` ${list(also)} also fell more than 15 places.` : ""}` });
   }
   return out;
 }
@@ -188,8 +189,8 @@ export function rotationTodayCards(m: RotationMap, mine: Set<string>, pulse: Map
 // ------------------------------------------------------------------------------------------------ How your industries compare (pack 08)
 export const MEANS_FOR_YOU: Record<Box, { text: string; tone: "good" | "watch" | "info" }> = {
   ahead_gaining: { text: "Leading the market, and the lead is growing.", tone: "good" },
-  ahead_slowing: { text: "Still ahead, but it lagged the average lately.", tone: "watch" },
-  behind_gaining: { text: "Behind, but catching up lately.", tone: "info" },
+  ahead_slowing: { text: "Still ahead, but it lagged the average group over the last month.", tone: "watch" },
+  behind_gaining: { text: "Behind, but catching up over the last month.", tone: "info" },
   behind_slipping: { text: "Behind, and falling further back.", tone: "watch" },
 };
 export function meansForYou(r: RotationRow): { text: string; tone: "good" | "watch" | "info" } | null {
@@ -212,10 +213,10 @@ export function yourRotationCards(rows: RotationRow[], held: Map<string, string[
   if (jump) {
     const g = pulse.get(jump.slug), syms = shares.get(jump.slug) ?? [];
     const rising = g && (keyOf(g) === "crash" || keyOf(g) === "bouncing" || keyOf(g) === "rising" || isEarly(g));
-    out.push({ kind: "watch", title: `${short(jump.name)} is behind, but may jump next week`, text: `${syms.length === 1 ? rw(`${syms[0]}'s industry is`) : syms.length ? rw(`The industry of ${list(syms)} is`) : "It is"} in Behind and slipping, yet its newest reading points to Ahead and gaining.${rising ? ` Sector Pulse shows ${noun(short(jump.name))} stocks rising too.` : ""}` });
+    out.push({ kind: "watch", title: `${short(jump.name)} is behind, but may jump next week`, text: `${syms.length === 1 ? rw(`${syms[0]}'s industry is`) : syms.length ? rw(`The industry of ${list(syms)} is`) : "It is"} in Behind and slowing, yet its newest reading points to Ahead and gaining.${rising ? ` Sector Pulse shows ${noun(short(jump.name))} stocks rising too.` : ""}` });
   } else {
     const bs = rows.filter((r) => r.corner === "behind_slipping");
-    if (bs.length) out.push({ kind: "watch", title: rw(`${bs.length} of your industries ${bs.length === 1 ? "is" : "are"} behind and slipping`), text: `${list(bs.map((r) => short(r.name)))}: behind the average group over the longer run, and still falling further back.` });
+    if (bs.length) out.push({ kind: "watch", title: rw(`${bs.length} of your industries ${bs.length === 1 ? "is" : "are"} behind and slowing`), text: `${list(bs.map((r) => short(r.name)))}: behind the average group over 6 months, and still falling further back.` });
   }
   return out;
 }
@@ -224,7 +225,7 @@ export function yourRotationCards(rows: RotationRow[], held: Map<string, string[
 export function mapCards(m: RotationMap): Card[] {
   const rk = ranked(m), out: Card[] = [];
   const lead = [...rk].filter((r) => (r.change_pts ?? 0) > 0).sort((a, b) => (b.strength_pts ?? -99) - (a.strength_pts ?? -99))[0];
-  if (lead) out.push({ kind: "good", title: `${short(lead.name)} is furthest ahead`, text: `${pc(lead.strength_pts)} against the average over the longer run, and still gaining. The clearest leader on the map.` });
+  if (lead) out.push({ kind: "good", title: `${short(lead.name)} is furthest ahead`, text: `${pc(lead.strength_pts)} against the average group over 6 months, and still gaining. The clearest leader on the map.` });
   // the length of the climb: from the point of its 8-week path furthest from where it is now
   const path = (r: RotationRow) => { const t = r.tail.slice(-8); const a = t[0], z = t[t.length - 1]; return a && z ? { a, z, d: Math.max(...t.map((p) => Math.hypot(z.strength - p.strength, z.change - p.change))) } : null; };
   const steep = [...rk].map((r) => ({ r, p: path(r) })).filter((x) => x.p && boxOf(x.p.a.corner) && boxOf(x.p.z.corner) && LEVEL[x.p.z.corner as Box] > LEVEL[x.p.a.corner as Box]).sort((a, b) => (LEVEL[b.p!.z.corner as Box] - LEVEL[b.p!.a.corner as Box]) - (LEVEL[a.p!.z.corner as Box] - LEVEL[a.p!.a.corner as Box]) || b.p!.d - a.p!.d)[0];   // the biggest jump in box first, then the longest path
@@ -243,7 +244,7 @@ export function aheadCards(m: RotationMap): Card[] {
   if (gained.length) out.push({ kind: "good", title: `${plural(gained.length, "laggard")} gained last month`, text: "Behind over 6 months, but ahead of the average group over the last month." });
   const rk = ranked(m).filter((r) => lastMonth(r) != null);
   const best = [...rk].sort((a, b) => lastMonth(b)! - lastMonth(a)! || a.rank! - b.rank!)[0], worst = [...rk].sort((a, b) => lastMonth(a)! - lastMonth(b)! || a.rank! - b.rank!)[0];
-  if (best && worst) out.push({ kind: "insight", title: `Biggest move last month: ${short(best.name)}`, text: `${pt(lastMonth(best))} points against the average group; the weakest was ${short(worst.name)} at ${pt(lastMonth(worst))}.` });
+  if (best && worst) out.push({ kind: "insight", title: `Biggest move last month: ${short(best.name)}`, text: `${pc(lastMonth(best))} against the average group; the weakest was ${short(worst.name)} at ${pt(lastMonth(worst))}.` });
   return out;
 }
 
@@ -268,7 +269,7 @@ export function fullCards(m: RotationMap): Card[] {
     text: `In ${broad.length} of the ${gw(ag.length)} ahead and gaining, most stocks are taking part. A lead that many stocks share is sturdier.` });
   if (few.length) out.push({ kind: "watch", title: "Some leads rest on a few stocks", text: rw(`${few.map((r) => short(r.name)).join(", ")}: ahead and gaining, but only a few of their stocks are in an uptrend. One or two big shares may be carrying the industry.`) });
   const long = m.rows.filter((r) => r.corner === "behind_slipping" && r.weeks_in_corner >= 15).sort((a, b) => a.weeks_in_corner - b.weeks_in_corner);
-  if (long.length) out.push({ kind: "warning", title: "Long stays at the bottom", text: `${list(long.map((r) => short(r.name)))} ${long.length === 1 ? "has" : "have"} been behind and slipping for ${list(long.map((r) => String(r.weeks_in_corner)))} weeks. A long stay shows a steady trend, not a quick bounce.` });
+  if (long.length) out.push({ kind: "warning", title: "Long stays at the bottom", text: `${list(long.map((r) => short(r.name)))} ${long.length === 1 ? "has" : "have"} been behind and slowing for ${list(long.map((r) => String(r.weeks_in_corner)))} weeks. A long stay shows a steady trend, not a quick bounce.` });
   return out;
 }
 export type RotFilter = "all" | Box | "next" | "yours";

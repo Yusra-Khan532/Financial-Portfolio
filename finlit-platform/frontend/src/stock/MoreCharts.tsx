@@ -8,13 +8,14 @@ import { Gate } from "../components/Gate";
 import { Box, HeatGrid, Histo, Timeline, Waterfall, type BoxRow, type Step } from "../charts/Atlas";
 import { RiskLine } from "../charts/RiskLine";
 import { useSection, type Events, type Financials, type Meta, type Table } from "../lib/api";
-import { MINUS, cr, nf } from "../lib/format";
+import { MINUS, cr, nf, dateFormat } from "../lib/format";
 import { TabGroup } from "../components/TabGroup";
 import { ChartHelp } from "../components/ChartHelp";
 import { ChartZoom } from "../components/ChartZoom";
 import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
 import { HundredChart, ProfitBridge } from "./ProfitCharts";
 import { bridge, type PlRows } from "./plBridge";
+import { capFirst } from "../lib/dots";
 
 type N = number | null;
 export type Stats = {
@@ -31,8 +32,8 @@ const crf = (v: number) => (v < 0 ? MINUS : "") + (Math.abs(v) >= 1000 ? cr(Math
 const pc = (v: number, d = 1) => (v < 0 ? MINUS : "") + nf(v, d) + "%";
 const sg = (v: number, d = 0) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%";
 const row = (t: Table | undefined, k: string) => (t?.rows[k] || []) as N[];
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-const mon = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
+const mon = (iso: string) => dateFormat({ month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 /** Developer file 47: a statistic stored before the server kept the last session ends its line a few days early; end it on the last session's own value
  *  (`current`, which is that day's), so the line's end and the figure above it agree. */
 export function toLast(t: string[], v: N[], to: string | undefined, current: number | null | undefined): { t: string[]; v: N[] } {
@@ -46,7 +47,7 @@ function DrawdownChart({ s }: { s: Stats }) {
   const dd = s.drawdown!, { t, v } = toLast(dd.t, dd.dd, s.to, dd.current);
   const at = dd.max.date ? t.indexOf(dd.max.date) : -1, deep = at >= 0 ? at : lowest(v), cur = dd.current, end = t.length - 1;
   const today = cur == null ? null : cur >= 0 ? "at a new high" : `${pc(Math.abs(cur))} below its high`;
-  const marks = [...(deep >= 0 && deep < end - 2 ? [{ i: deep, text: `${pc(dd.max.pct ?? (v[deep] as number))} · ${mon(dd.max.date ?? t[deep])}` }] : []),
+  const marks = [...(deep >= 0 && deep < end - 2 ? [{ i: deep, text: `${pc(dd.max.pct ?? (v[deep] as number))} · ${capFirst(mon(dd.max.date ?? t[deep]))}` }] : []),
     ...(cur != null ? [{ i: end, text: `Today ${cur >= 0 ? "0%" : pc(cur)}` }] : [])];
   return <RiskLine t={t} v={v} fmt={(x) => pc(x, 0)} color="var(--loss)" ceil={0} marks={marks}
     label={`Distance from the running high, ${t[0].slice(0, 4)} to ${t[end].slice(0, 4)}.${today ? ` Today ${today}.` : ""}${dd.max.pct != null ? ` Deepest fall ${pc(dd.max.pct)}${dd.max.date ? ` on ${day(dd.max.date)}` : ""}.` : ""}`}
@@ -60,7 +61,7 @@ function VolatilityChart({ s }: { s: Stats }) {
   const vo = s.volatility!, { t, v } = toLast(vo.t, vo.vol, s.to, vo.current);
   const top = vo.high?.v != null ? { v: vo.high.v, date: vo.high.date } : (() => { const i = highest(v); return i >= 0 ? { v: v[i] as number, date: t[i] } : null; })();
   const ti = top ? (t.indexOf(top.date) >= 0 ? t.indexOf(top.date) : highest(v)) : -1, end = t.length - 1;
-  const marks = [...(ti >= 0 && ti < end - 2 ? [{ i: ti, text: `${pc(v[ti] as number, 0)} · ${mon(t[ti])}` }] : []), ...(vo.current != null ? [{ i: end, text: `Now ${pc(vo.current, 0)}` }] : [])];
+  const marks = [...(ti >= 0 && ti < end - 2 ? [{ i: ti, text: `${pc(v[ti] as number, 0)} · ${capFirst(mon(t[ti]))}` }] : []), ...(vo.current != null ? [{ i: end, text: `Now ${pc(vo.current, 0)}` }] : [])];
   return <RiskLine t={t} v={v} fmt={(x) => pc(x, 0)} color="var(--c1)" floor={0} marks={marks}
     usual={vo.median != null ? { y: vo.median, text: `usual ${pc(vo.median, 0)}` } : undefined}
     label={`Volatility over ${vo.window} sessions, a year, ${t[0].slice(0, 4)} to ${t[end].slice(0, 4)}.${vo.current != null ? ` Now ${pc(vo.current, 0)}` : ""}${vo.median != null ? `; usually ${pc(vo.median, 0)}.` : "."}`}
@@ -153,7 +154,7 @@ export function PlCharts({ f }: { f?: Financials }) {
       </Card>
         </> },
         { key: "walk", label: "Revenue to net profit", content: <>
-      <Card help="pl-waterfall" title={`From ${pl.periods[last]} revenue to net profit`} sub={`₹ Crore · ${pl.periods[last]}`} icon="profit" full note="Blue rows are totals, green adds to profit and red takes away. Revenue and operating costs are much larger than the later steps, so their bars are cut short (the slanted break) and the scale fits the steps after them; their full amounts are on the right.">
+      <Card help="pl-waterfall" title={`From ${pl.periods[last]} revenue to net profit`} sub={`₹ Crore · ${capFirst(pl.periods[last])}`} icon="profit" full note="Blue rows are totals, green adds to profit and red takes away. Revenue and operating costs are much larger than the later steps, so their bars are cut short (the slanted break) and the scale fits the steps after them; their full amounts are on the right.">
         {steps ? <ProfitBridge steps={steps} year={pl.periods[last]} /> : <Soon>A figure this walk needs is missing for {pl.periods[last]}.</Soon>}
       </Card>
         </> },

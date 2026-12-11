@@ -1,6 +1,6 @@
 // Mutual funds: API types and hooks, the list's URL state, number text, column choices, the compare tray, search and chart geometry.
 // Everything pure lives here so it is tested without the page (mf.test.ts). Data comes from AMFI via /api/mf; see backend/finlit/mf.py.
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 import { apiGet, type ApiError } from "./api";
 import { DEMO } from "./demo";
@@ -20,10 +20,16 @@ export type Facts = { dataDate: string | null; updatedAt: string | null; source:
 export type Checklist = { pass: number; of: number; bits: number; mask: number; peer: string };
 /** Category medians a peer group's checklist used ("small-cap|Direct"): returns, expense ratio and month-end fall, with how many schemes had each. */
 export type PeerStats = { r5y: number | null; n5: number; r3y: number | null; n3: number; ter: number | null; nTer: number; fall: number | null; nFall: number; n: number };
+/** Task #497: a fund's AUM alert (finlit/mfaum.py): its AUM moved far more than its own history and similar funds explain. Only flagged rows carry it. */
+export type AumWatch = { dir: "up" | "down"; sinceLabel: string; months: number; changeCrore: number; changePct: number; peerPct: number | null; group: string;
+  band: number; status: "still moving" | "moved, then held" | "moved, then reversed"; asOfLabel: string; text: string;
+  /** task #497 check (11 Dec 2026): the fund's usual monthly gap to similar funds, in %; said when 0.5 or more either way (absent before the next nightly run) */
+  usual?: number | null };
 export type FundRow = {
   code: number; name: string; amc: string; category: string; plan: string; option: string; optionClass: "Growth" | "IDCW" | "Other"; nav: number | null; navDate: string | null;
   change: number | null; changeSince?: string | null; active: boolean; r1y: number | null; r3y?: number | null; r5y: number | null; retDate?: string | null;
   noReturns: "stopped" | "idcw" | "unstated" | "no_history" | "short" | null; rank?: number;
+  /** task #497: the red dot of the AUM watch */ aumWatch?: AumWatch;
   // the category table's figures (an older cached answer may not carry them yet: treated as missing)
   sip3y?: number | null; sip5y?: number | null; fall3y?: number | null; aum?: number | null; aumAsOf?: string | null; aumKind?: "q" | "m" | null;
   ter?: number | null; terDate?: string | null; checklist?: Checklist | null;
@@ -59,6 +65,9 @@ export type Change = { abs: number; pct: number; since: string | null };
 /** `earlier`: the scheme's AMFI code changed in a takeover and its history includes the earlier code's NAVs (task #281). */
 export type HistoryInfo = { source: "amfi" | "mirror" | null; from: string | null; to?: string | null; points?: number; complete?: boolean; note: string | null;
   earlier?: { oldCode: number; oldName: string; joinedOn: string; note: string } | null };
+/** Task #542 (item 14): an ETF opens at /etfs/<symbol> only. Its AMFI scheme address (/funds/<code>) moves there, keeping the query and the hash. */
+export const etfAddress = (symbol: string, search = "", hash = "") => `/etfs/${encodeURIComponent(symbol)}${search}${hash}`;
+
 export type FundDetail = Facts & {
   code: number; name: string; isin: string | null; isinReinvest: string | null; amc: string; category: string; categoryGroup: string; schemeType: string; plan: string;
   optionClass: FundRow["optionClass"]; option: string; active: boolean; nav: number | null; navDate: string | null; prevNav: number | null; prevDate: string | null; change: Change | null;
@@ -66,7 +75,11 @@ export type FundDetail = Facts & {
   family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; navDate: string | null; active: boolean }[];
   notAvailable?: { items: string[]; reasons?: Record<string, string>; why: string } | null;   // task #281: only what is missing for this scheme; null when nothing is
   growthReturns?: GrowthReturns | null; growthReturnsWhy?: string | null;   // task #281: an IDCW option's same-plan Growth option, labelled
+  etfSymbol?: string | null;   // task #542 (item 14): set when this scheme is an ETF; its one page is /etfs/<symbol>
+  /** task #484: the SIP return (XIRR) over 3 and 5 years, each blank with its reason; absent in an older cached page. Task #530: still sent by the server, shown on no fund page (XIRR only in the MF portfolio) */
+  sip?: { "3y": SipFig; "5y": SipFig; asOf: string | null } | null;
 };
+export type SipFig = { value: number | null; why: string | null };
 export type CompareFund = {
   code: number; name: string; amc: string; category: string; plan: string; option: string; optionClass: string; nav: number | null; navDate: string | null; change: Change | null;
   active: boolean; returns: FundDetail["returns"]; retDate?: string | null; risk: Risk; history: HistoryInfo;
@@ -154,11 +167,12 @@ export const terText = (v: number | null | undefined) => (v == null ? "—" : nf
 
 // ------------------------------------------------------------------------------------------------ list columns
 
-export type SortKey = "name" | "amc" | "category" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "sip3y" | "sip5y" | "aum" | "ter" | "checklist" | "score";
-export type ColId = "amc" | "category" | "plan" | "option" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "sip3y" | "sip5y" | "aum" | "ter" | "checklist" | "score";
-/** `group` puts neighbouring columns under one heading in the table ("Returns", "SIP returns"). */
-export type ColDef = { id: ColId; label: string; hint: string; sort: SortKey | null; num: boolean; group?: "ret" | "sip" };
-export const COL_GROUPS = { ret: "Returns", sip: "SIP returns (XIRR)" } as const;
+export type SortKey = "name" | "amc" | "category" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "aum" | "ter" | "checklist" | "score";
+export type ColId = "amc" | "category" | "plan" | "option" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "aum" | "ter" | "checklist" | "score";
+/** `group` puts neighbouring columns under one heading in the table ("Returns"). Task #530 (team, 6 Dec 2026: XIRR "shall only be visibile in mf portfolio"):
+ *  no "SIP returns (XIRR)" columns; a saved column choice or an old link that names sip3y / sip5y drops them (readCols, parseList keep known ids only). */
+export type ColDef = { id: ColId; label: string; hint: string; sort: SortKey | null; num: boolean; group?: "ret" };
+export const COL_GROUPS = { ret: "Returns" } as const;
 /** The name column (with the fund house, plan and option under it) is always shown and is the link; these can be switched on and off. */
 export const COLUMNS: ColDef[] = [
   { id: "amc", label: "Fund house", hint: "The company that runs the scheme (also shown under the scheme's name)", sort: "amc", num: false },
@@ -172,13 +186,11 @@ export const COLUMNS: ColDef[] = [
   { id: "r1y", label: "1 year", hint: "Total change in NAV over 1 year (not per year)", sort: "r1y", num: true, group: "ret" },
   { id: "r3y", label: "3 yrs p.a.", hint: "Yearly rate (CAGR) over 3 years, not the three-year total", sort: "r3y", num: true, group: "ret" },
   { id: "r5y", label: "5 yrs p.a.", hint: "Yearly rate (CAGR) over 5 years: the rate that, compounded for five years, gives the total change", sort: "r5y", num: true, group: "ret" },
-  { id: "sip3y", label: "3 yrs", hint: "Yearly rate (XIRR) of a monthly SIP of equal amounts over the last 3 years, valued at the latest NAV", sort: "sip3y", num: true, group: "sip" },
-  { id: "sip5y", label: "5 yrs", hint: "Yearly rate (XIRR) of a monthly SIP of equal amounts over the last 5 years, valued at the latest NAV", sort: "sip5y", num: true, group: "sip" },
   { id: "aum", label: "Fund size", hint: "Assets under management (AUM), all plans of the scheme together, rupees crore", sort: "aum", num: true },
   { id: "ter", label: "Expense ratio", hint: "Total expense ratio (TER) of this plan, percent a year", sort: "ter", num: true },
   { id: "checklist", label: "Checklist", hint: "How many of five plain checks the scheme passes against its category (see the legend below the table)", sort: "checklist", num: true },
 ];
-export const DEFAULT_COLS: ColId[] = ["category", "score", "nav", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum", "ter", "checklist"];
+export const DEFAULT_COLS: ColId[] = ["category", "score", "nav", "r1y", "r3y", "r5y", "aum", "ter", "checklist"];
 const COLS_KEY = "mf-cols";   // v4: Mutual Fund Score column moved up next to the scheme; older saved choices are not carried over, so everyone sees it where the eye lands
 const ALL_IDS = new Set<string>(COLUMNS.map((c) => c.id));
 
@@ -395,13 +407,25 @@ export function useTray(replace = false): [number[], (code: number) => boolean, 
 }
 /** The names of the funds ticked for comparison (task #130 C-9: the compare bar names them), kept for the visit as they are ticked. */
 const TRAY_NAMES_KEY = "finlit-mf-compare-names-v1";
+// Task #624 (the Mutual funds QA audit, MF-17): the names are kept as long as the tray itself (localStorage, as TRAY_KEY), so a fund ticked on an earlier
+// visit is still named on the next one (it read "Scheme 120334"); names kept for this visit only before are still read.
 export function rememberName(code: number, name: string) {
-  try { const m = JSON.parse(sessionStorage.getItem(TRAY_NAMES_KEY) || "{}"); m[code] = name; sessionStorage.setItem(TRAY_NAMES_KEY, JSON.stringify(m)); } catch { /* private mode */ }
+  try { const m = JSON.parse(localStorage.getItem(TRAY_NAMES_KEY) || "{}"); m[code] = name; localStorage.setItem(TRAY_NAMES_KEY, JSON.stringify(m)); } catch { /* private mode */ }
 }
 export function trayName(code: number): string | null {
-  try { const m = JSON.parse(sessionStorage.getItem(TRAY_NAMES_KEY) || "{}"); return typeof m[code] === "string" ? m[code] : null; } catch { return null; }
+  for (const store of [() => localStorage, () => sessionStorage]) {
+    try { const m = JSON.parse(store().getItem(TRAY_NAMES_KEY) || "{}"); if (typeof m[code] === "string") return m[code]; } catch { /* private mode */ }
+  }
+  return null;
 }
 export const compareUrl = (codes: number[]) => `/funds/compare?ids=${codes.join(",")}`;
+/** Task #452 (team, 28 Nov 2026: "after clicking in check box just give a small alert that it is added in compare list"): the short, polite message
+ *  shown for a moment (the app's toast, a live region) when a fund is ticked or unticked for comparison. `count` is the number in the list afterwards. */
+export function compareToast(added: boolean, name: string | null | undefined, count: number): string {
+  const who = name?.trim() || "The fund";
+  return added ? `${who} added to the compare list (${count} of ${TRAY_MAX}).${count < 2 ? " Tick one more to compare." : ""}`
+    : `${who} removed from the compare list.`;
+}
 /** ?ids=1,2,3 -> up to 4 distinct positive whole numbers. */
 export function parseIds(s: string | null): number[] {
   return [...new Set((s || "").split(",").map((x) => Number(x.trim())).filter((n) => Number.isInteger(n) && n > 0 && n < 1e7))].slice(0, TRAY_MAX);
@@ -422,12 +446,13 @@ export function niceTicks(lo: number, hi: number, n = 4): number[] {
 }
 const dayNum = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86_400_000;
 /** Lines for a time-scaled chart (x by date, not by index, so funds with different start days line up). Pure: no DOM. */
-export function buildLines(series: LineSeries[], W: number, H: number, pad = { l: 52, r: 16, t: 14, b: 28 }) {
+export function buildLines(series: LineSeries[], W: number, H: number, pad = { l: 52, r: 16, t: 14, b: 28 }, domain?: [number, number]) {
   const pts = series.flatMap((s) => s.t.map((t, i) => [dayNum(t), s.v[i]] as const));
   if (pts.length < 2) return null;
   const x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0]));
   let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
-  const padv = (hi - lo || Math.abs(hi) * 0.02 || 1) * 0.08; lo -= padv; hi += padv;
+  if (domain) { lo = Math.min(lo, domain[0]); hi = Math.max(hi, domain[1]); }   // task #514: a fixed scale (the score history's 0-100 steps), never cutting a point off
+  else { const padv = (hi - lo || Math.abs(hi) * 0.02 || 1) * 0.08; lo -= padv; hi += padv; }
   const yt = niceTicks(lo, hi, 4);
   const X = (d: number) => pad.l + ((d - x0) / (x1 - x0 || 1)) * (W - pad.l - pad.r), Y = (v: number) => pad.t + (1 - (v - lo) / (hi - lo || 1)) * (H - pad.t - pad.b);
   const lines = series.map((s) => {
@@ -462,6 +487,9 @@ export const useFundList = (q: ListQuery, names?: string[] | null, enabled = tru
 export const useHotList = (enabled: boolean) => useQuery<HotList, ApiError>({ queryKey: ["mf", "hot"], queryFn: () => mfGet<HotList>("/api/mf/hot"), staleTime: STALE, enabled });
 export const useFundFacts = (code: number) => useQuery<FundFacts, ApiError>({ queryKey: ["mf", "facts", code], queryFn: () => mfGet<FundFacts>(`/api/mf/${code}/facts`), staleTime: 3_600_000, retry: 1 });
 export const useFundPortfolio = (code: number) => useQuery<PortfolioResult, ApiError>({ queryKey: ["mf", "portfolio", code], queryFn: () => mfGet<PortfolioResult>(`/api/mf/${code}/portfolio`), staleTime: 3_600_000, retry: 1 });
+/** Task #491: the latest disclosed portfolio of every compared scheme, one request each and the same cache as each scheme's own page (useFundPortfolio). */
+export const useFundPortfolios = (codes: number[]) =>
+  useQueries({ queries: codes.map((code) => ({ queryKey: ["mf", "portfolio", code], queryFn: () => mfGet<PortfolioResult>(`/api/mf/${code}/portfolio`), staleTime: 3_600_000, retry: 1 })) });
 export const useFundFilters = () => useQuery<FundFilters, ApiError>({ queryKey: ["mf", "filters"], queryFn: () => mfGet<FundFilters>("/api/mf/filters"), staleTime: 3_600_000 });
 export const useFundDetail = (code: number) =>
   useQuery<FundDetail, ApiError>({ queryKey: ["mf", "detail", code], queryFn: () => mfGet<FundDetail>(`/api/mf/${code}`), staleTime: STALE, retry: (n, e) => e.status >= 500 && n < 2 });

@@ -31,8 +31,8 @@ describe("Today in one minute", () => {
   });
   it("has the pack's four cards", () => {
     const c = rotationTodayCards(M, mine, pulse);
-    expect(c.map((x) => x.title)).toEqual(["Automobiles made the biggest jump", "The leaders are steady", "7 groups may change box next week", "Electrical Equipment is sliding fast"]);
-    expect(c[0].text).toBe("From Behind and slipping to Ahead and gaining in one week, and up 23 places in 4 weeks to rank 4. It beat the average group by 10.8% last month.");
+    expect(c.map((x) => x.title)).toEqual(["Automobiles made the biggest jump", "The leaders are steady", "7 groups may change box next week", "Electrical Equipment is losing ground fast"]);
+    expect(c[0].text).toBe("From Behind and slowing to Ahead and gaining in one week, and up 23 places in 4 weeks to rank 4. It beat the average group by 10.8% last month.");
     expect(c[1].text).toBe("Pharmaceuticals & Biotechnology, Petroleum Products and Aerospace & Defense take the top 3 places. Pharmaceuticals & Biotechnology has stayed in the top 8 for all of the last 26 weeks.");
     expect(c[2].text).toBe("Banks, Finance and Realty are among them, all moving towards gaining. It fits what Sector Pulse shows: their stocks have started rising.");
     expect(c[3].text).toBe("Down 21 places in 4 weeks to rank 32. IT - Services and Chemicals & Petrochemicals also fell more than 15 places.");
@@ -45,7 +45,7 @@ describe("Your industries", () => {
     const c = yourRotationCards(rows, new Map(), new Map([["banks", ["YESBANK"]]]), pulse);
     expect(c[0].title).toBe("5 of your 9 groups are ahead and gaining");
     expect(c[1].title).toBe("Banks is behind, but may jump next week");
-    expect(c[1].text).toBe("YESBANK's industry is in Behind and slipping, yet its newest reading points to Ahead and gaining. Sector Pulse shows bank stocks rising too.");
+    expect(c[1].text).toBe("YESBANK's industry is in Behind and slowing, yet its newest reading points to Ahead and gaining. Sector Pulse shows bank stocks rising too.");
   });
 });
 
@@ -54,12 +54,12 @@ describe("Changed box this week and May change box next week", () => {
     const mv = movedRows(M);
     expect(mv.map((x) => short(x.r.name))).toEqual(["Pharmaceuticals & Biotechnology", "Automobiles", "Commercial Services & Supplies", "Agricultural, Commercial & Construction Vehicles", "Oil, Gas & Consumable Fuels", "Beverages", "Ferrous Metals", "Power"]);
     const p = mv[0];
-    expect(changeMeaning(p.from, p.to, p.r)).toEqual({ kind: "good", lead: "Lead widening again.", text: "The pause is over: it beat the average again lately (+1.2% vs average), on top of a longer-run lead (+18.4% vs average)." });
+    expect(changeMeaning(p.from, p.to, p.r)).toEqual({ kind: "good", lead: "Lead widening again.", text: "The pause is over: it beat the average again over the last month (+1.2% vs average), on top of a 6-month lead (+18.4% vs average)." });   // task #449 (05 §3)
     expect(changeMeaning(mv[1].from, mv[1].to, mv[1].r).lead).toBe("Turnaround.");
-    expect(changeMeaning(mv[4].from, mv[4].to, mv[4].r).text).toBe("Its longer-run lead is gone (−1.5% vs average) and it keeps trailing lately (−3.1% vs average).");
-    expect(changeMeaning(mv[7].from, mv[7].to, mv[7].r).text).toBe("It beat the average lately (+0.2% vs average) but is still behind over the longer run (−18.3% vs average). Until that turns, treat it as a bounce.");
+    expect(changeMeaning(mv[4].from, mv[4].to, mv[4].r).text).toBe("Its 6-month lead is gone (−1.5% vs average) and it keeps trailing over the last month (−3.1% vs average).");
+    expect(changeMeaning(mv[7].from, mv[7].to, mv[7].r).text).toBe("It beat the average over the last month (+0.2% vs average) but is still behind over 6 months (−18.3% vs average). Until that turns, treat it as a bounce.");
     const agree = mv.map((x) => { const a = pulseAgrees(x.from, x.to, pulse.get(x.r.slug)); return a && `${a.word}: ${a.why}`; });
-    expect(agree).toEqual(["Not yet: its stocks are still sold off", "Agrees: its stocks just bounced", "Agrees: its stocks are not rising together", "Agrees: its stocks are not rising together",
+    expect(agree).toEqual(["Not yet: its stocks are still below trend", "Agrees: its stocks just bounced", "Agrees: its stocks are not rising together", "Agrees: its stocks are not rising together",
       "Agrees: its stocks are not rising together", "Agrees: its stocks are not rising together", "Mixed: its stocks just bounced", "Agrees: its stocks just bounced"]);
   });
   it("finds the 7 newest readings in another box", () => {
@@ -74,14 +74,14 @@ describe("Changed box this week and May change box next week", () => {
 describe("The map, Who is ahead, rank moves", () => {
   it("map cards", () => {
     const c = mapCards(M);
-    expect(c[0]).toEqual({ kind: "good", title: "Pharmaceuticals & Biotechnology is furthest ahead", text: "+18.4% against the average over the longer run, and still gaining. The clearest leader on the map." });
+    expect(c[0]).toEqual({ kind: "good", title: "Pharmaceuticals & Biotechnology is furthest ahead", text: "+18.4% against the average group over 6 months, and still gaining. The clearest leader on the map." });   // task #449 (05 §3)
     expect(c[1].title).toBe("Automobiles took the steepest path");
     expect(c[1].text).toBe("Its 8-week path climbs from the bottom-left box to the top-right one. Turn on the paths to see it.");
   });
   it("who is ahead: 8 leaders slipped, 6 laggards gained, the biggest move", () => {
     expect(M.rows.filter(turned).length).toBe(14);
     expect(aheadCards(M).map((c) => c.title)).toEqual(["8 leaders slipped last month", "6 laggards gained last month", "Biggest move last month: Automobiles"]);
-    expect(aheadCards(M)[2].text).toBe("+10.8 points against the average group; the weakest was Industrial Manufacturing at −7.7.");
+    expect(aheadCards(M)[2].text).toBe("+10.8% against the average group; the weakest was Industrial Manufacturing at −7.7.");   // task #449 (05 §4): %
   });
   it("rank moves in 4 weeks", () => {
     const c = rankMoveCards(M);
@@ -95,7 +95,7 @@ describe("Full table (pack 09)", () => {
     const c = fullCards(M);
     expect(c[0]).toEqual({ kind: "good", title: "Most leaders are broad", text: "In 6 of the 10 groups ahead and gaining, most stocks are taking part. A lead that many stocks share is sturdier." });
     expect(c[1].text.startsWith("Transport Services, Consumer Durables: ahead and gaining")).toBe(true);
-    expect(c[2].text).toBe("Construction and Fertilizers & Agrochemicals have been behind and slipping for 16 and 26 weeks. A long stay shows a steady trend, not a quick bounce.");
+    expect(c[2].text).toBe("Construction and Fertilizers & Agrochemicals have been behind and slowing for 16 and 26 weeks. A long stay shows a steady trend, not a quick bounce.");
   });
   it("groups by box, strongest rank first, Oil last in its box", () => {
     const g = byBox(M.rows);

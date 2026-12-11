@@ -13,7 +13,7 @@ export const PAGE_FAQS: PageFaq[] = [
   "items": [
    {
     "q": "What does the dashboard show?",
-    "a": "Five numbered steps, with a sections bar to jump between them. 1 Your money: Your investments today (your shares, watchlist and mutual funds in one table, the biggest moves first), What your stocks say, and your shares, mutual funds and ETFs at a glance. 2 Your watchlist: movers, Worth a second look and the watchlist by band. 3 The market: index levels and chart, what the market adds up to, the snapshot, sectors, FII/DII flows and the heatmap. 4 Results and news: results, filings, the latest quarter results and IPOs. 5 Tools: alerts and saved screens, Stress Lab, the DCF calculator and the term of the day, with Your bookmark (the words you bookmarked from Word of the Day in the top bar)."
+    "a": "Five numbered steps, with a sections bar to jump between them. 1 Your money: Your investments today (your shares, watchlist and mutual funds in one table, the biggest moves first), What your stocks say, and your shares, mutual funds and ETFs at a glance. 2 Your watchlist: movers, Worth a second look and the watchlist by band. 3 The market: index levels and chart, what the market adds up to, the snapshot, sectors, FII/DII flows and the heatmap. 4 Results and news: results, filings, the latest quarter results and IPO open now. 5 Tools: alerts and saved screens, Stress Lab, the DCF calculator and the term of the day, with Your bookmark (the words you bookmarked from Word of the Day in the top bar)."
    },
    {
     "q": "How do I change the layout or colours?",
@@ -117,12 +117,12 @@ export const PAGE_FAQS: PageFaq[] = [
     "a": "They say how complete the data was. Rated means a full rating; Provisional is a rating with limited history; Not rated means Prism looked and the filed data was not enough. “Not rated yet” is different: the company simply has not been calculated."
    },
    {
-    "q": "Why don't all companies have a Prism rating yet?",
+    "q": "Why don't all companies have a Prism score yet?",
     "a": "Each rating takes about 30 seconds to calculate, so they are added in steps, largest companies first, with more every night. For a company that is not rated yet, select Rate now on its row: its Prism page starts the calculation."
    },
    {
     "q": "Which screener should I use?",
-    "a": "Use this Advanced stock screener (Gold) to sort and filter every company by the FinLit Prism rating, its four parts and its two technical views, or to open a ready-made screen. The Stock screener combines many rules on figures such as P/E, debt and returns, and the Query builder lets you type rules such as P/E < 15 instead of clicking."
+    "a": "Use this Advanced stock screener (Gold) to sort and filter every company by the Prism score, its four parts and its two technical views, or to open a ready-made screen. The Stock screener combines many rules on figures such as P/E, debt and returns, and the Query builder lets you type rules such as P/E < 15 instead of clicking."
    }
   ]
  },
@@ -404,7 +404,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "What are Bear, Base and Bull?",
-    "a": "Three scenarios side by side. Base uses the growth and target P/E you entered in section 3; Bear and Bull are yours to set."
+    "a": "Three scenarios side by side. Base uses the growth and target P/E you entered in the Scenarios & valuation tab; Bear and Bull are yours to set."
    },
    {
     "q": "How do I read the sensitivity table?",
@@ -412,11 +412,11 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "What is PEG here?",
-    "a": "P/E ÷ the 5-year EPS growth rate you assumed (section 2). It says nothing when growth is zero or negative. FinLit's PEG on company pages uses 5-year profit growth instead."
+    "a": "P/E ÷ the 5-year EPS growth rate you assumed in the Inputs tab. It says nothing when growth is zero or negative, or outside −50% to 100% a year. FinLit's PEG on company pages uses 5-year profit growth instead."
    },
    {
     "q": "What do the two scenario tables show?",
-    "a": "EPS growth and PEG: the EPS in 5 years and the PEG at 5%, 10%, 15%, 20% and 25% growth plus your own rate, with the P/E held at today's. P/E and implied price: today's EPS × 15x to 35x and today's P/E, with the difference from today's price. Both are arithmetic on your inputs, not forecasts."
+    "a": "Both are in the Scenarios & valuation tab. EPS growth and PEG: the EPS in 5 years and the PEG at 5%, 10%, 15%, 20% and 25% growth plus your own rate, with the P/E held at today's. P/E and implied price: today's EPS × 15x to 35x and today's P/E (marked Current), with the difference from today's price. Both are arithmetic on your inputs, not forecasts."
    },
    {
     "q": "Can I save or share my numbers?",
@@ -468,6 +468,76 @@ export const PAGE_FAQS: PageFaq[] = [
   ]
  },
  {
+  "id": "sharpe-ratio-calculator",
+  "title": "Sharpe ratio calculator",
+  "section": "Investment calculators",
+  "routes": [
+   "/sharpe-ratio-calculator"
+  ],
+  "plan": "Free, no sign-in",
+  "items": [
+   {
+    "q": "What does the Sharpe ratio calculator work out?",
+    "a": "The return a series earned above the risk-free rate for each unit of volatility, made yearly: the mean excess return divided by the standard deviation of the excess returns, times the square root of the periods in a year. Higher means more return for the same swing; it is a plain number with no unit."
+   },
+   {
+    "q": "What do I enter?",
+    "a": "Returns in per cent, one per period and oldest first (1.5 means 1.5%), or prices and NAVs, which are turned into simple returns. Then how often they are (monthly, weekly or daily), and the risk-free rate a year, which is turned into a rate for each period before it is taken off."
+   },
+   {
+    "q": "Which risk-free rate should I use?",
+    "a": "A short-term government bill yield in your market for the same period as the returns, such as India's 91-day Treasury bill. FinLit's fund pages use 6% a year. A higher rate lowers the ratio."
+   },
+   {
+    "q": "Why can my answer differ from a fund factsheet?",
+    "a": "The ratio changes with the frequency of the returns, the period, the risk-free rate and whether the standard deviation divides by n − 1 or n. The result card states all of them, so two ratios can be compared only when they match."
+   },
+   {
+    "q": "Why do I see no Sharpe ratio?",
+    "a": "It needs at least two returns that are not all the same. When every return is equal, the standard deviation is zero and the ratio is undefined, not infinite; the result card says why instead of showing a number, as it does for an entry it cannot read."
+   },
+   {
+    "q": "How is the number usually read?",
+    "a": "A common rule of thumb calls a ratio below 1 weak, 1 to 2 decent and above 2 strong. These are conventions, not standards, and a ratio from fewer than about 30 returns is very noisy."
+   }
+  ]
+ },
+ {
+  "id": "sortino-ratio-calculator",
+  "title": "Sortino ratio calculator",
+  "section": "Investment calculators",
+  "routes": [
+   "/sortino-ratio-calculator"
+  ],
+  "plan": "Free, no sign-in",
+  "items": [
+   {
+    "q": "What does the Sortino ratio calculator work out?",
+    "a": "The return a series earned above a minimum acceptable return (MAR) for each unit of downside, made yearly. Only returns below the MAR count as risk, so upward swings are not penalised."
+   },
+   {
+    "q": "How is the downside deviation worked out?",
+    "a": "Each return less the MAR; every shortfall is squared and the periods above the MAR count as zero; the sum is divided by all n periods, the standard, and square-rooted. You can choose to divide by only the periods below the MAR, which gives a larger downside deviation and a lower ratio."
+   },
+   {
+    "q": "What minimum acceptable return (MAR) should I use?",
+    "a": "0, the risk-free rate, or a return you require. A higher MAR raises the downside deviation and lowers the ratio, and a Sortino ratio means little unless its MAR is stated, so the result card states it."
+   },
+   {
+    "q": "Why is the Sortino ratio higher than the Sharpe ratio for the same returns?",
+    "a": "When part of the swing is upward, Sortino does not count it as risk while Sharpe does. The result card shows the Sharpe ratio on the same returns beside it."
+   },
+   {
+    "q": "Why do I see no Sortino ratio?",
+    "a": "It needs at least two returns and at least one below the MAR. With no return below the MAR the downside deviation is zero and the ratio is undefined, not infinite; the result card says why instead of showing a number."
+   },
+   {
+    "q": "Can I use prices or NAVs instead of returns?",
+    "a": "Yes. Choose Enter prices / NAVs and enter them oldest first, one per line, or paste a date column and a price column from a spreadsheet. They are turned into simple returns: each price divided by the one before, less 1."
+   }
+  ]
+ },
+ {
   "id": "sip-calculator",
   "title": "SIP calculator",
   "section": "Investment calculators",
@@ -486,7 +556,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Can I raise my SIP every year or add a lump sum?",
-    "a": "Yes. Under More options, raise the SIP each year by a percentage or a fixed amount, and add a one-time amount on day one."
+    "a": "Yes. Choose Step-up SIP at the top of the calculator to raise the SIP each year by a percentage or a fixed amount; the box above the calculator says what the Normal SIP and the Step-up SIP each do. Add a one-time amount on day one under More options."
    },
    {
     "q": "What does “In today's money” mean?",
@@ -507,6 +577,49 @@ export const PAGE_FAQS: PageFaq[] = [
    {
     "q": "Can I use a real fund's return?",
     "a": "Yes. Use a real fund's past return fills in a Direct plan return from AMFI's NAV history. A past return is a reference point, not a forecast."
+   }
+  ]
+ },
+ {
+  "id": "xirr-calculator",
+  "title": "XIRR calculator",
+  "section": "Investment calculators",
+  "routes": [
+   "/xirr-calculator"
+  ],
+  "plan": "Free, no sign-in",
+  "items": [
+   {
+    "q": "What does the XIRR calculator work out?",
+    "a": "The one yearly rate of return that explains money put in and taken out on different dates: SIP instalments, lump sums, top-ups, withdrawals and what the investment is worth now. It is the rate at which every cash flow, brought back to the first date, adds up to zero."
+   },
+   {
+    "q": "How do I enter a SIP?",
+    "a": "Choose Monthly SIP and enter the instalment and the dates of the first and last instalments; each instalment falls on the same day of the month (the month's last day when it is shorter). Then enter the value now and its date."
+   },
+   {
+    "q": "How do I add a top-up or a withdrawal?",
+    "a": "Choose Any cash flows, or select Add a top-up or a withdrawal under a SIP or a lump sum to turn it into one row per cash flow. Each row has a date, whether money was put in or taken out, and the amount. You can also paste dates and amounts from a spreadsheet."
+   },
+   {
+    "q": "Why is XIRR different from the absolute return?",
+    "a": "The absolute return is the gain divided by what was put in, however long it took. XIRR is a yearly rate that counts how long each rupee was invested, so money put in last month weighs less than money put in five years ago."
+   },
+   {
+    "q": "Will it match Excel or Google Sheets?",
+    "a": "Yes. It uses the same convention: calendar days divided by 365, money put in as negative, and Newton's method from a starting guess of 10%. Download CSV gives the cash flows with an =XIRR() formula to check it in a spreadsheet."
+   },
+   {
+    "q": "What does Weighted average days mean?",
+    "a": "The average number of days the money put in has been invested up to the value date, with each instalment weighted by its amount."
+   },
+   {
+    "q": "Why do I see no XIRR?",
+    "a": "XIRR needs at least one amount put in and one taken out or still held, on real dates. When every cash flow goes the same way, or no rate balances them, the result card says why instead of showing a number."
+   },
+   {
+    "q": "Why does a short period show a very high or very low XIRR?",
+    "a": "Under a year, XIRR scales the return up to a yearly rate, so a small move looks large. The absolute return beside it is what actually happened over the period."
    }
   ]
  },
@@ -803,7 +916,7 @@ export const PAGE_FAQS: PageFaq[] = [
  {
   "id": "mutual-funds",
   "title": "Mutual funds",
-  "section": "Funds",
+  "section": "Mutual funds & ETFs",
   "routes": [
    "/funds"
   ],
@@ -818,7 +931,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "How are the returns calculated?",
-    "a": "1 year is the total change in NAV. 3 and 5 years are yearly rates (CAGR), not totals. SIP returns are the yearly rate (XIRR) of investing the same amount every month for 3 or 5 years at each month-end NAV."
+    "a": "1 year is the total change in NAV. 3 and 5 years are yearly rates (CAGR), not totals."
    },
    {
     "q": "What do the small words under a return mean?",
@@ -845,7 +958,7 @@ export const PAGE_FAQS: PageFaq[] = [
  {
   "id": "etfs",
   "title": "ETFs",
-  "section": "Funds",
+  "section": "Mutual funds & ETFs",
   "routes": [
    "/etfs"
   ],
@@ -878,8 +991,8 @@ export const PAGE_FAQS: PageFaq[] = [
  },
  {
   "id": "fund-industry-trends",
-  "title": "Fund industry trends",
-  "section": "Funds",
+  "title": "Mutual fund industry trends",
+  "section": "Mutual funds & ETFs",
   "routes": [
    "/funds/insights"
   ],

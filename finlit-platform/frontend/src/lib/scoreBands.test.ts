@@ -29,8 +29,9 @@ describe("plan badge (task #283: FinLit Prism is the only company score)", () =>
   });
 });
 describe("header facts", () => {
-  it("formats market cap in Indian units", () => {
-    expect(marketCapLine(123456)).toBe("Market cap ₹1,23,456 Cr · Large cap");
+  it("formats market cap in Indian units, in the report's one format (task #502, dev-44 R14: lakh crore above ₹1,00,000 Cr)", () => {
+    expect(marketCapLine(123456)).toBe("Market cap ₹1.23 L Cr · Large cap");
+    expect(marketCapLine(4063)).toBe("Market cap ₹4,063 Cr · Micro cap");
     expect(marketCapLine(null)).toBeNull();
   });
   it("says higher is better for the four fundamental parts, Risk explained", () => {
@@ -48,9 +49,9 @@ describe("Gold header dots (FinLit Prism)", () => {
     expect(d.map((x) => x.letter).join("")).toBe("G&PVQRSL");
     expect(d.map((x) => x.group)).toEqual(["fund", "fund", "fund", "fund", "tech", "tech"]);
   });
-  it("0-100 dots use the shared band rule and the Prism words", () => {
+  it("0-100 dots are coloured by their Prism word (task #502 D2: a healthy 69 is green, not orange)", () => {
     const d = goldDots(rep())!;
-    expect(d[0]).toMatchObject({ band: "mid", label: "Growth & Profitability 69: orange, healthy" });
+    expect(d[0]).toMatchObject({ band: "hi", label: "Growth & Profitability 69: green, healthy" });
     expect(d[1]).toMatchObject({ band: "lo", label: "Valuation 42: red, weak" });
     expect(d[2]).toMatchObject({ band: "hi", label: "Quality 73: green, healthy" });
     expect(d[3].band).toBe("lo");

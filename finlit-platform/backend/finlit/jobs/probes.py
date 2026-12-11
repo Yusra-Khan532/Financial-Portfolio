@@ -19,7 +19,9 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
 
     async def prism() -> Optional[bool]:
         from .. import prism as prism_mod
-        return bool(await prism_mod._pending(store, "consolidated", 7, 1, []))
+        # 1 Dec 2026: the companies left out after a failed calculation are left out here too (it used to pass [], so one company that could not be
+        # rated kept the probe true and the job restarting every few minutes, each time making the FinEdge capture step aside)
+        return bool(await prism_mod._pending(store, "consolidated", 7, 1, await prism_mod.failed_skip(store.redis, "consolidated")))
 
     async def ath() -> Optional[bool]:
         async with store.pool.acquire() as conn:   # a company with a stored report but no stored all-time high
@@ -70,6 +72,18 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import scores_export as sx   # the presets job has finished a day that has no export file yet (or, at night, a back-fill day waits)
         return await sx.has_work(store)
 
+    async def basket_changes() -> Optional[bool]:
+        from ..screener import basket_log   # task #621 part F: the presets job has finished a day that some saved basket has no run for yet
+        return await basket_log.has_work(store)
+
+    async def commodity_history() -> Optional[bool]:
+        from .. import commodity_history as ch   # task #460: a commodity with a listed MCX contract not brought up to date in this job day
+        return await ch.has_work(store)
+
+    async def lab_scanner() -> Optional[bool]:
+        from ..lab import scanner   # the candle store holds a newer session than the latest Setup scanner run was made on
+        return await scanner.has_work(store)
+
     async def sectors_view() -> Optional[bool]:
         # task #192: the live sector set was built before the Sectors view existed; the sector job adds it in a few minutes (only in its weekend-night hours)
         import asyncio
@@ -77,4 +91,54 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         rel = await asyncio.to_thread(sd.live_release)
         return bool(rel) and not await asyncio.to_thread(lambda: (rel / sd.LEVELS_DIR / "sectors" / "_board.json").is_file())
 
-    return {"sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "scores-export": scores_export}
+    async def breadth() -> Optional[bool]:
+        from .. import breadth as br   # Phase 2 pack 01: the live sector board holds a session the market-breadth tables do not
+        return await br.has_work(store)
+
+    async def rotation_sets() -> Optional[bool]:
+        from .. import rotation_sets as rs   # Phase 2 pack 02: the live sector board holds a session the rotation-set tables do not
+        return await rs.has_work(store)
+
+    async def finedge_capture() -> Optional[bool]:
+        from .. import finedge_capture as fc   # a FinEdge request is waiting, or the weekly plan refresh or 1% re-check is due
+        return await fc.has_work(store)
+
+    async def finedge_export() -> Optional[bool]:
+        from .. import finedge_capture as fc   # an export is half-way, or the capture queue is empty with answers newer than the last export
+        return await fc.export_due(store)
+
+    async def doc_history() -> Optional[bool]:
+        from .. import dochistory   # task #560: a history filing waits to be read, or the stored feed holds filings the index has not read
+        return await dochistory.has_work(store)
+
+    async def data_shadow() -> Optional[bool]:
+        from .. import data_source   # Part 13: a dataset is in shadow, the platform key is set, it is night and tonight's comparison is not finished
+        return await data_source.has_work(store)
+
+    async def report_pdfs() -> Optional[bool]:
+        from .. import report_job   # Part 13R: an administrator queued a company's report PDFs
+        return await report_job.has_work(store)
+
+    async def flows() -> Optional[bool]:
+        from .. import flows as flows_mod   # task #564: one catch-up run keeps NSDL's own figures beside NSE's; afterwards the probe says no for good
+        return await flows_mod.needs_refill(store)
+
+    async def world_calendar() -> Optional[bool]:
+        from ..world import calendar as world_cal   # Part 8: a scheduled release is inside its 35-minute window and its figure is not stored yet
+        return await world_cal.has_work(store)
+
+    async def world_brief() -> Optional[bool]:
+        from ..world import brief as world_brief_mod   # Part 11: an edition is owed now (morning 07:50-15:30, evening from 20:30 IST) and not stored
+        return await world_brief_mod.has_work(store)
+
+    async def doc_index() -> Optional[bool]:
+        from ..ask import passages   # task #615: a kept document without passages, or (with the key) a passage without its meaning
+        from ..config import get_settings
+        return await passages.has_work(store, getattr(get_settings(), "perplexity_api_key", ""))
+
+    async def doc_articles() -> Optional[bool]:
+        from ..ask import articles   # task #620: a kept document without its article, within today's cap (and with the key)
+        from ..config import get_settings
+        return await articles.has_work(store, getattr(get_settings(), "anthropic_api_key", ""))
+
+    return {"breadth": breadth, "rotation-sets": rotation_sets, "doc-articles": doc_articles, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes}

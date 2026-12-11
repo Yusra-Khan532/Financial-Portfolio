@@ -4,16 +4,15 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
-import orjson
-
+from .. import jsonx
 from .. import prism_screen
 from ..prism_candles import expected_session
 from ..screener.data import get_table
-from . import derive, engine, history as hist_mod, industry as ind_mod, listday, patterns as pat_mod, sectorread, theme_map, themes
+from . import derive, engine, history as hist_mod, industry as ind_mod, listday, modellists, patterns as pat_mod, sectorread, theme_map, themes
 from .registry import ALL, REGISTRY_VERSION, Preset
 
 log = logging.getLogger("finlit.presets")
@@ -74,6 +73,11 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     reading = sectorread.load()          # task #243 (pack v4): the Sector reading, from the live Sector Pulse and Rotation release (the job runs on weekend nights)
     sectorread.apply_labels(reading, await _record_labels(store, reading))   # task #409: the peer label from the weekly record, as on every page
     sectorread.mark(prism, reading)
+    # task #555 (pack v6, part B): the readings of Strong stocks in healthy sectors and the broad market line, from the exchange candles and the same sector reading
+    nse_syms = [s for s in table.symbols if listed.get(s) == "NSE"]
+    model = await _model_fields(store, nse_syms, as_of, (reading or {}).get("by") or {}, (reading or {}).get("date"), persist)
+    for sym, f in model.items():
+        prism.setdefault(sym, {}).update(f)
     clean = ind_mod.derive(zip(table.symbols, table.industry), overrides)
     nse = nse_industries()
     industry = {s: nse[s] for s in table.symbols if s in nse}      # NSE industry, one level (task 64, fix 6); the site's own cleaned label is still stored in industry_clean
@@ -84,10 +88,34 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     fr.market = market
     fr.history_days = history_days
     fr.sector_dates = {"sectors": (reading or {}).get("date"), "rotation": (reading or {}).get("rotationDate")}
+    fr.market_line = modellists.market_line(model, as_of.isoformat())      # task #555: the broad market line (None when no counted stock has a 3-month return)
     fr.patterns = await pat_mod.load(store)          # the nightly chart-pattern run (None until the first one has been made)
     if persist:
         await _persist(store, fr, clean, ev, pos)
     return fr
+
+
+async def _model_fields(store, symbols: List[str], as_of: date, sector: Dict[str, dict], sectors_day: Optional[str], persist: bool) -> Dict[str, dict]:
+    """Task #555: symbol -> the readings of presets/modellists.py. The nightly build (persist) works them out from the candles and keeps them (preset_meta
+    'model_fields'); a list built on demand reads the kept ones when they are of the same close and sector reading, else works them out again."""
+    if not persist:
+        try:
+            async with store.pool.acquire() as conn:
+                v = await conn.fetchval("SELECT value FROM preset_meta WHERE key = 'model_fields'")
+            kept = (json.loads(v) if isinstance(v, str) else v) if v is not None else None
+            if isinstance(kept, dict) and kept.get("asOf") == as_of.isoformat() and kept.get("sectors") == sectors_day and isinstance(kept.get("by"), dict):
+                return kept["by"]
+        except Exception:
+            log.warning("the kept readings of Strong stocks in healthy sectors were not read; working them out again", exc_info=True)
+    by = await modellists.load(store, symbols, as_of, sector)
+    if persist and by:
+        try:
+            async with store.pool.acquire() as conn:
+                await conn.execute("INSERT INTO preset_meta (key, value) VALUES ('model_fields', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value=$1::jsonb, updated_at=now()",
+                                   json.dumps({"asOf": as_of.isoformat(), "sectors": sectors_day, "by": by}))
+        except Exception:
+            log.warning("the readings of Strong stocks in healthy sectors were not kept", exc_info=True)
+    return by
 
 
 BANDS = ((80, 4), (65, 3), (50, 2), (35, 1))     # Strong, Healthy, Average, Weak; under 35 is Poor (0)
@@ -225,7 +253,7 @@ def _rkey(pid: str, ckey: str) -> str:
 
 async def store_result(store, preset: Preset, body: dict) -> None:
     ckey = engine.chip_key(body["chips"])
-    raw = orjson.dumps(body, default=str)
+    raw = jsonx.dumps(body, default=str)
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO preset_results (preset_id, chips, registry, as_of, body, computed_at) VALUES ($1,$2,$3,$4,$5::jsonb,now()) "
                            "ON CONFLICT (preset_id, chips, registry) DO UPDATE SET as_of=$4, body=$5::jsonb, computed_at=now()",
@@ -240,7 +268,7 @@ async def read_cached(store, pid: str, ckey: str) -> Optional[dict]:
     try:
         hit = await store.redis.get(_rkey(pid, ckey))
         if hit:
-            return orjson.loads(hit)
+            return jsonx.loads(hit)
     except Exception:
         pass
     async with store.pool.acquire() as conn:
@@ -249,7 +277,7 @@ async def read_cached(store, pid: str, ckey: str) -> Optional[dict]:
         return None
     body = json.loads(v) if isinstance(v, str) else v
     try:
-        await store.redis.set(_rkey(pid, ckey), orjson.dumps(body), ex=REDIS_TTL)
+        await store.redis.set(_rkey(pid, ckey), jsonx.dumps(body), ex=REDIS_TTL)
     except Exception:
         pass
     return body
@@ -319,6 +347,34 @@ async def log_usage(store, preset_id: str, event: str, plan: str = "gold") -> No
         log.warning("preset usage not logged")
 
 
+def also_on_map(lists) -> Dict[str, List[str]]:
+    """Task #555 (pack v6, A8 "Also on"): symbol -> the ids of tonight's lists the company is on, in registry order, from each list's default answer
+    [(preset, body)]: every company that passes (exportRows). Theme views, Top gainers and the page's own quick views are not lists of this kind."""
+    order = {p.id: n for n, p in enumerate(ALL)}
+    out: Dict[str, List[str]] = {}
+    for p, body in sorted(lists, key=lambda x: order.get(x[0].id, 0)):
+        if p.kind in ("themes", "gainers", "quickview", "blocked"):
+            continue
+        for r in body.get("exportRows") or body.get("rows") or []:
+            sym = r.get("symbol") if isinstance(r, dict) else None
+            if sym and (not out.get(sym) or out[sym][-1] != p.id):
+                out.setdefault(sym, []).append(p.id)
+    return out
+
+
+async def _keep(store, key: str, value) -> None:
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO preset_meta (key, value) VALUES ($1, $2::jsonb) ON CONFLICT (key) DO UPDATE SET value=$2::jsonb, updated_at=now()",
+                           key, json.dumps(value, default=str))
+
+
+async def read_kept(store, key: str):
+    """A value the nightly job kept in preset_meta (also_on, market_line), or None."""
+    async with store.pool.acquire() as conn:
+        v = await conn.fetchval("SELECT value FROM preset_meta WHERE key = $1", key)
+    return (json.loads(v) if isinstance(v, str) else v) if v is not None else None
+
+
 def live_presets() -> List[Preset]:
     return [p for p in ALL if p.status == "live"]
 
@@ -327,12 +383,40 @@ async def candle_day(store, as_of):
     """The close the chart-pattern scans can be built on: the newest completed session Dhan has, as the technicals job found it (it fetches these candles), never
     later than the screens' own date. 13 Nov 2026: in the evening Dhan's newest session was still 12 Nov, so a scan that demanded the 13 Nov candle found it for
     only 232 of 1275 companies, held every run back and the presets job failed four times in a row; the technicals job was already working to 12 Nov."""
+    days = []
     try:
         from ..prism_technical import current_target
-        return min(await current_target(store.redis), as_of)
+        days.append(await current_target(store.redis))
     except Exception:
         log.warning("the technicals job's session is not readable; the pattern scans use the screens' date", exc_info=True)
-        return as_of
+    # 3 Dec 2026: the scans read the exchange's official closes first (daily_candles, loaded by eod-candles within minutes of NSE's and BSE's end-of-day
+    # files), so the newest day those closes cover for (nearly) every company counts too. On 3 Dec the closes were in at 16:42 IST and the lists were built
+    # on 3 Dec at 17:40, but Dhan's newest session was still 2 Dec, so the 12 chart-pattern screens said 2 Dec beside every other list's 3 Dec.
+    try:
+        closes = await closes_day(store, as_of)
+        if closes is not None:
+            days.append(closes)
+    except Exception:
+        log.warning("the exchange closes' day is not readable; the pattern scans use Dhan's session", exc_info=True)
+    return min(max(days), as_of) if days else as_of
+
+
+CLOSES_SHARE = 0.9      # closes_day: a day counts once this share of the busiest day of the last three weeks has its official close (the scans need 98%)
+
+
+async def closes_day(store, upto: date) -> Optional[date]:
+    """The newest weekday on or before `upto` whose official closes are in daily_candles for at least CLOSES_SHARE of the busiest recent day, or None."""
+    pool = getattr(store, "pool", None)
+    if pool is None:
+        return None
+    async with pool.acquire() as conn:
+        rows = await conn.fetch("SELECT day, count(*) AS n FROM daily_candles WHERE day > $1 AND day <= $2 GROUP BY day", upto - timedelta(days=21), upto)
+    counts = {r["day"]: r["n"] for r in rows}
+    if not counts:
+        return None
+    top = max(counts.values())
+    full = [d for d, n in counts.items() if d.weekday() < 5 and n >= CLOSES_SHARE * top and n >= listday.MIN_COMPANIES]
+    return max(full) if full else None
 
 
 async def refresh_presets(store, settings=None) -> dict:
@@ -366,18 +450,38 @@ async def refresh_presets(store, settings=None) -> dict:
         pattern_note = {"patternsError": type(exc).__name__}
     done, failed = 0, ([pattern_failed] if pattern_failed else [])
     kept: list = []
+    on_lists: list = []         # task #555: each list's default answer tonight, for the "Also on" of every row
+    held: List[str] = []        # task #555 (SPEC B3): lists kept as they were, their sector reading older than tonight's prices
+    sectors_stale = modellists.stale(fr.sector_dates.get("sectors"), fr.as_of)
     for p in live_presets():
         if p.kind == "gainers":
             continue            # read from the gainers table the history step fills
         for combo in nightly_combos(p):
             try:
+                if p.fresh_sectors and sectors_stale:
+                    last = await read_cached(store, p.id, engine.chip_key(combo or [engine.NO_CHIPS]))
+                    if last is not None:            # the last list stays, with its own date ("List as on"); nothing is written to its history tonight
+                        held.append(p.id)
+                        if combo == nightly_combos(p)[0]:
+                            on_lists.append((p, last))
+                        continue
+                    log.warning("%s: the sector reading (%s) is older than the %s prices and no earlier list is kept: built on it as it is", p.id,
+                                fr.sector_dates.get("sectors"), fr.as_of)
                 body = engine.run(fr, p, combo or [engine.NO_CHIPS])
                 await store_result(store, p, body)
                 kept.append((p, combo or [engine.NO_CHIPS], body))
+                if combo == nightly_combos(p)[0]:
+                    on_lists.append((p, body))
                 done += 1
             except Exception as exc:
                 log.exception("preset %s %s failed", p.id, combo)
                 failed.append(f"{p.id}:{type(exc).__name__}")
+    try:        # task #555: which lists each company is on tonight ("Also on") and the broad market line, kept for the API; never stops the lists
+        await _keep(store, "also_on", {"asOf": fr.as_of.isoformat(), "by": also_on_map(on_lists)})
+        if fr.market_line is not None:
+            await _keep(store, "market_line", fr.market_line)
+    except Exception:
+        log.exception("the lists each company is on, or the broad market line, were not kept tonight")
     history_note: dict = {}
     try:        # its own guard again: the history of the lists never stops the lists
         dropped = await hist_mod.drop_off_session_lists(store, getattr(fr, "market", None))   # task #394: a list saved for a holiday is never the "Latest"
@@ -394,7 +498,8 @@ async def refresh_presets(store, settings=None) -> dict:
     if fr.not_traded_off:        # F8: the companies left off a list for no trade in the last five sessions, counted here and named in the log
         log.info("ready-made lists: %d companies left off for no trade in the last %d sessions: %s", len(fr.not_traded_off), listday.NO_TRADE_SESSIONS, sorted(fr.not_traded_off)[:50])
     summary = {"asOf": fr.as_of.isoformat(), "listDayFromCandles": fr.market.day is not None, "coverage": fr.market.loaded, "closesSig": fr.market.sig, "busiest": fr.market.busiest, "notTradedLeftOff": len(fr.not_traded_off), "results": done, "failed": failed, "themeTagged": len(fr.tags), "themeLabelsUnmatched": theme_map.unmatched_labels(fr.t.sector_label),
-            "benchReady": bench_ready, "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **history_note}
+            "benchReady": bench_ready, "sectorsAsOf": fr.sector_dates.get("sectors"), "heldStale": sorted(set(held)), "marketLine": fr.market_line,
+               "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **history_note}
     try:        # the night's summary (counts and notes only) for the self-check page: why a pattern run was held, how many companies were left out, ...
         async with store.pool.acquire() as conn:
             await conn.execute("INSERT INTO preset_meta (key, value) VALUES ('last_run', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value=$1::jsonb, updated_at=now()",

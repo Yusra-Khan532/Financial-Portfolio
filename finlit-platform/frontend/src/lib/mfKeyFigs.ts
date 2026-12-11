@@ -6,13 +6,12 @@ import type { Holding, MfSpread } from "./mfPortfolio";
 import type { MfRisk } from "./mfPack";
 import { fundName } from "./mfPack";
 import { betaRangeWord, namesUpTo, shortCo } from "../portfolio/shared/words";
+import { displayName } from "./displayName";
+import { capFirst } from "./dots";
 
 /** A company name as a fund file writes it, tidied for reading ("EQ - BHARTI AIRTEL LTD." → "Bharti Airtel Ltd."): the prefix goes and capitals become
  *  normal case, abbreviations kept (ITC, NTPC, HDFC). Used only where FinLit's company list has no name for the holding. */
-const ABBR = /^(ITC|NHPC|NTPC|SRF|ONGC|SAIL|TCS|HPCL|BPCL|IOC|HDFC|ICICI|SBI|LIC|BHEL|GAIL|IRCTC|NMDC|ABB|MRF|UPL|ACC|BEL|IGL|MGL|DLF|PVR|IRFC|REC|PFC|BSE|CDSL|MCX|CAMS|HAL|BDL|TVS|PNB|IDBI|UCO|KIMS|HCL|LTIMINDTREE|IDFC|RBL|AU|PI|KPR|CG|KEI|JSW|SKF|IPCA|IIFL|HSBC|NLC|SJVN|RVNL|HUDCO|NBCC|IREDA|CESC|GMR|IEX|JK|GE|LTD\.?)$/;
-export const tidyName = (raw: string) => { const n = String(raw ?? "").replace(/^EQ\s*-\s*/i, "").replace(/\s+/g, " ").trim();
-  if (n !== n.toUpperCase() || !/[A-Z]{3}/.test(n)) return n;
-  return n.split(" ").map((w) => (ABBR.test(w) && !/^LTD/.test(w) ? w : w.toLowerCase().replace(/(^|[-(&.'])(\w)/g, (_m, a: string, c: string) => a + c.toUpperCase()))).join(" "); };
+export const tidyName = (raw: string) => displayName(String(raw ?? "").replace(/^EQ\s*-\s*/i, ""));   // task #542 (item 12): the one display helper
 
 export type MfKfCtx = { hs: Holding[]; sp?: MfSpread; rk?: MfRisk; /** the server's list score and band (the score card's), used over a local average */ list?: { value: number | null; label: string | null };
   /** task #389 (developer file 32, Key figures): a company's short name from FinLit's company list (HDFCBANK → HDFC Bank); a share code never stands for a name */
@@ -66,7 +65,7 @@ export const weakestPart: Cand = ({ hs }) => {
     q: "Which part is weakest?", big: `${Math.round(low.v)} of 100`, ans: hs.length === 1 ? `${low.w}, the lowest of its four parts` : `${low.w}, ${short(low.h)}'s lowest of four`,
     lead: `${low.w}: ${Math.round(low.v)} of 100`, rest: hs.length === 1 ? ", the lowest of its four parts." : `, ${short(low.h)}'s lowest of four.`,
     rows: parts.map((x) => ({ label: x.w, value: x.v, max: 100, text: String(Math.round(x.v)), neg: x.v < 40 })),
-    note: "Each part is read against funds of the same category; a strong risk part means lower risk.", from: "the four Score parts", go: go("See the four parts", "jump", "mfp-funds") };
+    note: "Each part is read against funds of the same category, and higher is better on all four: a strong Risk part means a calmer ride, smaller falls.", from: "the four Score parts", go: go("See the four parts", "jump", "mfp-funds") };
 };
 /** What your money buys: shares, debt and money market, gold and other, and what is not loaded, from the fund files; companies inside and the top sector. */
 export const whatMoneyBuys: Cand = ({ sp }) => {
@@ -183,7 +182,7 @@ export type MfInsideCo = { symbol: string; name: string; w: number; funds: strin
  *  that hold it ("7.2% of your funds · ICICI Prudential FMCG"). The server's "mf" alert list uses the same 0.3% rule. Exported for tests. */
 export function mfInsideCompanies(sp: MfSpread | undefined, min = 0.3): MfInsideCo[] {
   if (!sp?.lookThrough) return [];
-  const nm = new Map((sp.funds ?? []).map((f) => [f.code, (fundName(f.name) || f.name).replace(/ Fund$/, "")]));
+  const nm = new Map((sp.funds ?? []).map((f) => [f.code, f.label || (fundName(f.name) || f.name).replace(/ Fund$/, "")]));   // task #493 (C4): one row per scheme, "HDFC Flexi Cap (3 holdings)"
   const held = new Map((sp.topStocks ?? []).filter((t) => t.symbol).map((t) => [t.symbol as string, t.funds]));
   // a company outside the top list: with one fund, or one fund that holds shares, it is that fund's
   const eq = (sp.funds ?? []).filter((f) => (f.assetSplit?.equity ?? 0) > 0), one = sp.count === 1 && sp.funds?.length ? [sp.funds[0].code] : eq.length === 1 ? [eq[0].code] : [];
@@ -198,4 +197,4 @@ export function mfInsideCompanies(sp: MfSpread | undefined, min = 0.3): MfInside
   return [...m.values()].filter((x) => x.w >= min - 1e-9).sort((a, b) => b.w - a.w);
 }
 /** Task #389 (developer file 32, Your funds 11): the funds that hold a company, at most two names, then "and N more". */
-export const mfInsideLine = (c: MfInsideCo) => `${c.w < 1 ? c.w.toFixed(2) : c.w.toFixed(1)}% of your funds${c.funds.length ? ` · ${namesUpTo(c.funds, 2)}` : ""}`;
+export const mfInsideLine = (c: MfInsideCo) => `${c.w < 1 ? c.w.toFixed(2) : c.w.toFixed(1)}% of your funds${c.funds.length ? ` · ${capFirst(namesUpTo(c.funds, 2))}` : ""}`;

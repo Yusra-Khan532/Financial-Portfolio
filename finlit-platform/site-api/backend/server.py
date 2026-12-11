@@ -132,7 +132,15 @@ async def database_unavailable(_request: Request, exc: ConnectionFailure):
 
 # Kept on the server so provider symbols and credentials never reach the browser.
 NIFTY_50_CONSTITUENTS_URL = "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv"
-FINEDGE_BASE_URL = "https://data.finedgeapi.com/api/v1"
+FINEDGE_BASE_URL = os.environ.get("FINEDGE_BASE_URL", "https://data.finedgeapi.com/api/v1").strip().rstrip("/") or "https://data.finedgeapi.com/api/v1"
+# Part 13 (30 Nov 2026): the FinLit Data Platform answers FinEdge's requests at the same paths. Its key goes only in the Authorization header, never
+# a URL. Used here only when FINEDGE_ROUTE=platform, when FINEDGE_BASE_URL itself points at the platform, or once FinEdge has refused the key on
+# PLATFORM_FALLBACK_PATHS different requests within 10 minutes (FinEdge ends on 20 Dec 2026); never before.
+DATA_PLATFORM_BASE_URL = os.environ.get("DATA_PLATFORM_BASE_URL", "https://data.finlitventures.com/compat/finedge/v1").strip().rstrip("/")
+PLATFORM_FALLBACK_PATHS = 3          # different endpoints (company-profile, ratios, peers ...), not three companies of one endpoint
+PLATFORM_FALLBACK_HOLD_S = 3600      # then FinEdge is tried again (a refusal that was not the key ends by itself)
+_finedge_refusals = {"paths": {}, "platform": False, "since": 0.0, "recheck": False}
+_finedge_refusals_lock = threading.Lock()
 MARKET_TICKER_INDEX_INSTRUMENTS = [
     {"name": "NIFTY 50", "symbol": "NIFTY 50", "instrument_key": "NSE_INDEX|Nifty 50", "category": "Index", "currency": "INR"},
 ]
@@ -1777,14 +1785,71 @@ def _finedge_get_retrying(path: str, params: Optional[Dict[str, Any]] = None):
 _finedge_get._handles_transient_retries = True
 
 
-def _finedge_get_once(path: str, params: Optional[Dict[str, Any]] = None):
-    request_params = {**(params or {}), "token": _finedge_api_key()}
-    response = requests.get(
-        f"{FINEDGE_BASE_URL}{path}",
-        params=request_params,
-        headers={"Accept": "application/json", "User-Agent": "financial-portfolio-local/1.0"},
+def _platform_key() -> str:
+    return os.environ.get("DATA_PLATFORM_API_KEY", "").strip()
+
+
+def _use_platform() -> bool:
+    if not _platform_key():
+        return False
+    host = urlparse(FINEDGE_BASE_URL).hostname or ""
+    if os.environ.get("FINEDGE_ROUTE", "").strip().lower() == "platform" or host == (urlparse(DATA_PLATFORM_BASE_URL).hostname or "-"):
+        return True
+    with _finedge_refusals_lock:
+        if _finedge_refusals["platform"] and time() - _finedge_refusals["since"] > PLATFORM_FALLBACK_HOLD_S:
+            _finedge_refusals.update(platform=False, recheck=True)      # an hour on: ask FinEdge again; one more refusal goes straight back
+        return _finedge_refusals["platform"]
+
+
+def _note_finedge_refusal(path: str) -> bool:
+    """A FinEdge 401/403: once PLATFORM_FALLBACK_PATHS different endpoints are refused within 10 minutes (the key, not one endpoint the plan
+    lacks, however many companies ask it), this process asks the platform for the next hour. True when that is now the case."""
+    now = time()
+    endpoint = "/".join(path.split("?")[0].strip("/").split("/")[:1]) or path   # /company-profile/TCS and /company-profile/INFY: one endpoint
+    with _finedge_refusals_lock:
+        seen = _finedge_refusals["paths"]
+        seen[endpoint] = now
+        for k in [k for k, t in list(seen.items()) if now - t > 600]:
+            del seen[k]
+        if (len(seen) >= PLATFORM_FALLBACK_PATHS or _finedge_refusals["recheck"]) and _platform_key() and not _finedge_refusals["platform"]:
+            _finedge_refusals.update(platform=True, since=now)
+        return _finedge_refusals["platform"]
+
+
+def _note_finedge_answer() -> None:
+    """FinEdge answered: whatever was counted against the key is forgotten."""
+    if _finedge_refusals["paths"] or _finedge_refusals["recheck"]:
+        with _finedge_refusals_lock:
+            _finedge_refusals.update(paths={}, recheck=False)
+
+
+def _platform_get(path: str, params: Optional[Dict[str, Any]] = None):
+    if not DATA_PLATFORM_BASE_URL.startswith("https://"):
+        raise HTTPException(status_code=503, detail="The FinLit Data platform address must be https.")
+    return requests.get(
+        f"{DATA_PLATFORM_BASE_URL}{path}",
+        params={k: v for k, v in (params or {}).items() if str(k).lower() != "token"},
+        headers={"Accept": "application/json", "User-Agent": "financial-portfolio-local/1.0", "Authorization": f"Bearer {_platform_key()}"},
         timeout=18,
+        allow_redirects=False,
     )
+
+
+def _finedge_get_once(path: str, params: Optional[Dict[str, Any]] = None):
+    if _use_platform():
+        response = _platform_get(path, params)
+    else:
+        request_params = {**(params or {}), "token": _finedge_api_key()}
+        response = requests.get(
+            f"{FINEDGE_BASE_URL}{path}",
+            params=request_params,
+            headers={"Accept": "application/json", "User-Agent": "financial-portfolio-local/1.0"},
+            timeout=18,
+        )
+        if response.status_code in {401, 403} and _note_finedge_refusal(path):
+            response = _platform_get(path, params)
+        elif response.status_code < 400:
+            _note_finedge_answer()
     try:
         payload = response.json()
     except ValueError as exc:

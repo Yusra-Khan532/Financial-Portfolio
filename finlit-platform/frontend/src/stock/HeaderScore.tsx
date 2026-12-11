@@ -7,9 +7,14 @@ import { Icon } from "../lib/icons";
 import { bandLegend } from "../lib/prismTechnical";
 import "../styles/dash-shared.css";
 import "../styles/headerscore.css";
-import { BAND_NAME, GOLD_DOTS, LEGEND, badgeFor, badgeView, goldDots, marketCapLine, type BadgeView, type Plan, type PrismInput } from "../lib/scoreBands";
+import { BAND_NAME, GOLD_DOTS, PRISM_EDGES, PRISM_LEGEND, badgeFor, badgeView, goldDots, marketCapLine, prismWordBand, type BadgeView, type Plan, type PrismInput } from "../lib/scoreBands";
+import { PrismBadge } from "../components/ScoreBadge";
+import { OwnModelMark } from "../components/OwnModelMark";
+import { TIER } from "../lib/ui";
+import { PLAN_FOR_PRISM } from "../lib/planGates";
 import { LEVELS, LEVEL_LABEL, useClassification, type Classification } from "../lib/taxonomy";
 import type { Profile } from "../lib/api";
+import { capFirst } from "../lib/dots";
 
 /** "What do the dots mean?" popover: the six FinLit Prism dots and the colour rule. Closes on Escape or a click elsewhere. */
 function DotsLegend() {
@@ -31,7 +36,7 @@ function DotsLegend() {
           <p><b>Six dots from FinLit Prism:</b> four financial-health, then (after the gap) two technical.</p>
           <ul className="hs-leg-g">{GOLD_DOTS.map((d) => <li key={d.key}><span className="hs-dot band-na" data-wide={d.letter.length > 1 || undefined} aria-hidden="true">{d.letter}</span><span><b>{d.name}</b>{": "}{d.what}</span></li>)}</ul>
           <p><b>Financial-health dots (0 to 100):</b></p>
-          <ul className="hs-leg-c">{LEGEND.map((l) => <li key={l.band}><span className={"hs-sw band-" + l.band} aria-hidden="true" /><b>{BAND_NAME[l.band][0].toUpperCase() + BAND_NAME[l.band].slice(1)}</b>{": "}{l.rule}</li>)}</ul>
+          <ul className="hs-leg-c">{PRISM_LEGEND.map((l) => <li key={l.band}><span className={"hs-sw band-" + l.band} aria-hidden="true" /><b>{BAND_NAME[l.band][0].toUpperCase() + BAND_NAME[l.band].slice(1)}</b>{": "}{l.rule}</li>)}</ul>
           <p><b>Technical dots (−100 to +100):</b> green is a positive trend, orange neutral, red negative, grey not available. {bandLegend()}</p>
           <p>Higher is better for all four financial-health dots; a high Risk score means lower risk. The technical dots describe recent price behaviour and are not part of the Prism score.</p>
           <p className="hs-leg-n">Research summary, not a recommendation.</p>
@@ -53,23 +58,30 @@ export function PrismDots({ prism }: { prism: PrismInput }) {
   );
 }
 
-/** For a plan without FinLit Prism: a locked chip that says where the score is. */
-export function PrismLock() {
-  return <Link className="hs-badge band-na hs-lock" to="/plans" title="FinLit Prism, FinLit's only company score, comes with a plan that has it."><Icon name="lock" /><span className="hs-bk">FinLit Prism · see plans</span></Link>;
-}
-
-export function ScoreBadge({ view, symbol }: { view: BadgeView; symbol: string }) {
-  if (view.kind === "none") return null;
-  if (view.kind === "locked") return <PrismLock />;
-  if (view.kind === "prism-none") return <div className="hs-badge band-na"><span className="hs-bk">FinLit Prism</span><span className="hs-bw">Prism: not rated yet</span><Link className="hs-bl" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page</Link></div>;
-  const n = view.score.toFixed(1);
-  const text = `FinLit Prism ${n} out of 100: ${view.word}${view.provisional ? ", provisional" : ""}`;
+/** The five words FinLit Prism rates with, strongest first (lib/scoreBands PRISM_EDGES), each in its band's colour (prismWordBand). */
+export const PRISM_WORDS = PRISM_EDGES.map(([, w]) => w);
+/** Task #542 (item 52, P1): what a plan without FinLit Prism sees where the score is, the first box a new visitor reads: a locked teaser, "FinLit Prism ·
+ *  Gold", the five rating words and "See what it says" to the plans (it was "—" on the open example company, and a bare "see plans" chip elsewhere).
+ *  `compact` (the slim company bar): the lock line alone. Nothing of the company's own score is in the page. */
+export function PrismLock({ compact = false }: { compact?: boolean }) {
+  const tip = `FinLit Prism, FinLit's only company score, is part of the ${TIER[PLAN_FOR_PRISM].n} plan.`;
+  if (compact) return <Link className="hs-badge band-na hs-lock" to="/plans" title={tip}><Icon name="lock" /><span className="hs-bk">FinLit Prism · {capFirst(TIER[PLAN_FOR_PRISM].n)}</span></Link>;
   return (
-    <div className={"hs-badge band-" + view.band} role="group" aria-label={text} title={text}>
-      <span className="hs-bk">FinLit Prism</span>
-      <span className="hs-bn">{n}</span><span className="hs-bw">{view.word}{view.provisional ? " · provisional" : ""}</span>
+    <div className="hs-tz" role="group" aria-label={`FinLit Prism, locked: part of the ${TIER[PLAN_FOR_PRISM].n} plan`}>
+      <span className="hs-tz-h"><Icon name="lock" />FinLit Prism · {capFirst(TIER[PLAN_FOR_PRISM].n)}</span>
+      <span className="hs-tz-w" aria-label={`It rates every company ${PRISM_WORDS.join(", ")}`}>{PRISM_WORDS.map((w) => <i key={w} data-band={prismWordBand(null, w)}>{w}</i>)}</span>
+      <Link className="hs-tz-go" to="/plans" title={tip}>See what it says<Icon name="arrow" /></Link>
     </div>
   );
+}
+
+/** The company's FinLit Prism score in the header: the one score badge (task #542, item 54) with "/100", as a whole number (it said 57.9 here and 58 in
+ *  the screener for the same score). `compact` is the slim company bar: no "/100", the lock line alone. */
+export function ScoreBadge({ view, symbol, compact = false }: { view: BadgeView; symbol: string; compact?: boolean }) {
+  if (view.kind === "none") return null;
+  if (view.kind === "locked") return <PrismLock compact={compact} />;
+  if (view.kind === "prism-none") return <div className="hs-badge band-na"><span className="hs-bk">FinLit Prism</span><span className="hs-bw">Prism: not rated yet</span><Link className="hs-bl" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page</Link></div>;
+  return <PrismBadge score={view.score} label={view.word} provisional={view.provisional} of100={!compact} size={compact ? "md" : "lg"} />;
 }
 
 /** Labelled facts shown to every plan (public): NSE's four levels, each under its own name (task #192: Macro sector, Sector, Industry, Basic
@@ -101,8 +113,8 @@ export function CompanyFacts({ p, cls }: { p: Profile; cls?: Classification | nu
 }
 
 /** One labelled row of the company's header block: a fixed label column, the content beside it. */
-export function Row({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
-  return <div className={"hs-r" + (className ? " " + className : "")}><span className="hs-l">{label}</span><div className="hs-c">{children}</div></div>;
+export function Row({ label, children, className = "", mark }: { label: string; children: ReactNode; className?: string; /** after the label (the own-model mark) */ mark?: ReactNode }) {
+  return <div className={"hs-r" + (className ? " " + className : "")}><span className="hs-l">{label}{mark}</span><div className="hs-c">{children}</div></div>;
 }
 
 /** Next to the company name: the six FinLit Prism dots for a plan with Prism (and an administrator); none for other plans (the header's Prism chip is locked). */
@@ -116,7 +128,7 @@ export function SubLine({ profile, plan, admin, prism }: { profile: Profile; pla
   const cls = useClassification(profile.symbol).data;
   return (
     <>
-      <Row label="Fundamental rating"><ScoreBadge view={view} symbol={profile.symbol} /></Row>
+      <Row label="FinLit Prism" mark={<OwnModelMark />}><ScoreBadge view={view} symbol={profile.symbol} /></Row>
       <CompanyFacts p={profile} cls={cls} />
     </>
   );

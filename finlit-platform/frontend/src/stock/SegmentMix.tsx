@@ -9,6 +9,7 @@ import {
 } from "../lib/segmentMix";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { TabGroup, type TabView } from "../components/TabGroup";
+import { capFirst } from "../lib/dots";
 
 type Mode = "revenue" | "share";
 const rs = (n: number | null | undefined) => (n == null ? "—" : "₹" + cr(n) + " Cr");
@@ -87,8 +88,8 @@ function MixLines({ model, mode, hl }: { model: ChartModel; mode: Mode; hl: stri
       </svg>
       {hv != null && (
         <div className="mb-tip mx-tip" role="status" style={{ left: `${Math.min(Math.max((X(hv) / w) * 100, 22), 78)}%` }}>
-          <b>{model.years[hv]} · segment revenue {rs(model.totals[hv])}</b>
-          {model.series.filter((s) => s.values[hv] != null).sort((a, b) => (b.values[hv] ?? 0) - (a.values[hv] ?? 0)).map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{rs(s.values[hv])} · {s.shares[hv] == null ? "—" : nf(s.shares[hv] as number, 1) + "%"}</em></span>)}
+          <b>{model.years[hv]} · Segment revenue {rs(model.totals[hv])}</b>
+          {model.series.filter((s) => s.values[hv] != null).sort((a, b) => (b.values[hv] ?? 0) - (a.values[hv] ?? 0)).map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{rs(s.values[hv])} · {capFirst(s.shares[hv] == null ? "—" : nf(s.shares[hv] as number, 1) + "%")}</em></span>)}
         </div>
       )}
     </div>
@@ -100,7 +101,7 @@ function MixLines({ model, mode, hl }: { model: ChartModel; mode: Mode; hl: stri
 function MixKey({ model, mode, hl, setHl }: { model: ChartModel; mode: Mode; hl: string | null; setHl: (k: string | null) => void }) {
   const n = model.years.length;
   return (<>
-    <p className="mx-key-h">{mode === "revenue" ? "Latest revenue, and its growth" : "Latest share, and its change"} since {model.years[0]} (or since a segment's first year) · point at one to pick out its line</p>
+    <p className="mx-key-h">{mode === "revenue" ? "Latest revenue, and its growth" : "Latest share, and its change"} since {model.years[0]} (or since a segment's first year) · Point at one to pick out its line</p>
     <ul className="mx-leg mx-key" aria-label="Segments">{model.series.map((s) => {
       const idx = model.years.map((_, i) => i).filter((i) => s.values[i] != null), f = idx[0], l = idx[idx.length - 1];
       const now = l == null ? null : mode === "revenue" ? s.values[l] : s.shares[l];
@@ -142,14 +143,14 @@ function TrendTable({ rows, latest, sort, setSort }: { rows: TableRow[]; latest:
     <div className="mx-tw">
       <table className="mx-t">
         <thead><tr>
-          <th scope="col">Segment</th><th scope="col">Revenue {latest}</th>
+          <th scope="col" className="fp-l">Segment</th><th scope="col">Revenue {latest}</th>
           {th("share", "Share now")}<th scope="col">Share change</th>
           {th("growth", "Growth a year")}<th scope="col">Last year</th><th scope="col">Margin</th><th scope="col">Trend</th><th scope="col"><span className="sr-only">Revenue history</span></th>
         </tr></thead>
         <tbody>
           {sorted.map((r) => (
             <tr key={r.name} className={r.notReported ? "gone" : ""} style={{ "--bc": r.color } as React.CSSProperties}>
-              <th scope="row" data-l="Segment"><i className="mx-dot" aria-hidden="true" /><span>{r.name}</span>{r.flag && <small className="mx-fl" title={r.flag}><Icon name="alert" /> Definition may have changed</small>}</th>
+              <th scope="row" className="fp-l" data-l="Segment"><i className="mx-dot" aria-hidden="true" /><span>{r.name}</span>{r.flag && <small className="mx-fl" title={r.flag}><Icon name="alert" /> Definition may have changed</small>}</th>
               {r.notReported ? (
                 <td className="mx-gone" colSpan={7} data-l=""><span className="chip ghost">{r.trendLabel || "Discontinued / merged"}</span> Not reported in {latest}{r.lastReported ? `. Last reported in ${r.lastReported}${r.lastRevenue != null ? ` (${rs(r.lastRevenue)})` : ""}` : ""}.</td>
               ) : (<>
@@ -195,8 +196,8 @@ export function SegmentHistory({ seg }: { seg?: Segments }) {
           <MixKey model={model} mode={mode} hl={hl} setHl={setHl} />
           <div className="sr-only"><table>
             <caption>Revenue by segment and fiscal year, ₹ crore, with share of the sum of segment revenues</caption>
-            <thead><tr><th scope="col">Segment</th>{model.years.map((y) => <th scope="col" key={y}>{y}</th>)}</tr></thead>
-            <tbody>{model.series.map((s) => <tr key={s.key}><th scope="row">{s.label}</th>{model.years.map((y, i) => <td key={y}>{s.values[i] == null ? "not reported" : `${nf(s.values[i] as number, 0)} Cr, ${s.shares[i] == null ? "—" : nf(s.shares[i] as number, 1) + "%"}`}</td>)}</tr>)}</tbody>
+            <thead><tr><th scope="col" className="fp-l">Segment</th>{model.years.map((y) => <th scope="col" key={y}>{y}</th>)}</tr></thead>
+            <tbody>{model.series.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th>{model.years.map((y, i) => <td key={y}>{s.values[i] == null ? "not reported" : `${nf(s.values[i] as number, 0)} Cr, ${s.shares[i] == null ? "—" : nf(s.shares[i] as number, 1) + "%"}`}</td>)}</tr>)}</tbody>
           </table></div>
         </>
       ) : null}

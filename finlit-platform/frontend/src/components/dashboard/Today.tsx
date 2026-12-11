@@ -4,11 +4,12 @@
 // - SectionFilter: the section bar as a filter (All sections, or one section alone; a Section dropdown on a phone), with "N cards hidden · Show".
 // - SectionHead: a section's heading without a number ("Step n:" is gone: they are sections, not steps).
 import type { ReactNode } from "react";
+import { Icon } from "../../lib/icons";
 import { useQuotesFor } from "../../lib/api";
 import { quoteMap } from "../../lib/globalSearch";
 import { useIndices } from "../../lib/indices";
 import { useFlows, type Streak } from "../../lib/flows";
-import { inr } from "../../lib/flowsMath";
+import { inr, srcText } from "../../lib/flowsMath";
 import { MINUS, dateIN, nf } from "../../lib/format";
 import { dayWord } from "../../lib/dashPack";
 import { DASH_SECS } from "../../lib/prefs";
@@ -17,6 +18,7 @@ import { bandWord } from "../ScoreRing";
 import { glance } from "./Portfolio";
 import { tone } from "./parts";
 import { Dd, useDashUi, useDx } from "./dx";
+import { capFirst } from "../../lib/dots";
 
 const pct = (v: number | null | undefined) => (v == null ? MINUS : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), 2) + "%");
 const signedCr = (v: number | null | undefined) => (v == null ? MINUS : (v > 0 ? "+" : v < 0 ? MINUS : "") + inr(Math.abs(v)));
@@ -25,7 +27,8 @@ const streakWord = (s: Streak | null | undefined) => (!s || s.side === "flat" ||
 const jump = (id: string) => (e: React.MouseEvent) => { const el = document.getElementById(id); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); el.querySelector<HTMLElement>("h2")?.focus?.(); };
 
 function Tile({ to, k, v, small }: { to: string; k: string; v: ReactNode; small: ReactNode }) {
-  return <a className="dx-td" href={`#${to}`} onClick={jump(to)}><span>{k}</span><b>{v}</b><small>{small}</small></a>;
+  // task #603: a sideways arrow (not an underline) says the figure opens its card; it slides on hover and keyboard focus
+  return <a className="dx-td" href={`#${to}`} onClick={jump(to)}><span>{k}</span><b>{v}</b><small>{small}</small><Icon name="arrow" className="dx-td-go" /></a>;
 }
 
 export function TodayStrip({ symbols, held, rows, prism, loading = false }: { symbols: string[]; held: string[]; rows: Row[]; /** the plan shows FinLit Prism */ prism: boolean;
@@ -55,14 +58,14 @@ export function TodayStrip({ symbols, held, rows, prism, loading = false }: { sy
         v={big ? <>{name(big.s)} <i className={tone(big.c)}>{pct(big.c)}</i></> : MINUS}
         small={big ? `biggest move of your ${symbols.length} ${symbols.length === 1 ? "stock" : "stocks"}` : !symbols.length ? "Follow or add stocks to see this" : q.isLoading ? "Loading prices…" : "No price move held yet"} />
       <Tile to="dsh-b-glance" k="Your equity, FinLit Prism"
-        v={!prism ? MINUS : g?.avgPrism != null ? <>{g.avgPrism} · {bandWord(g.avgPrism).word}</> : MINUS}
+        v={!prism ? MINUS : g?.avgPrism != null ? <>{g.avgPrism} · {capFirst(bandWord(g.avgPrism).word)}</> : MINUS}
         small={!held.length ? "Add the shares you hold to see this" : !prism ? "FinLit Prism is part of Gold" : g?.avgPrism == null && loading ? "Loading scores…" : g?.avgPrism == null ? "No Prism score is stored yet for these shares" : weak ? `${weak.label} is the weak spot` : `${g.scored} of ${g.count} shares scored`} />
       <Tile to="dsh-b-market" k="Nifty 50"
         v={nifty?.close != null ? <>{nf(nifty.close)} <i className={tone(nifty.changePct)}>{pct(nifty.changePct)}</i></> : MINUS}
         small={nifty?.close != null ? breadth : idx.isLoading ? "Loading…" : "Not in today's index feed"} />
       <Tile to="dsh-b-flows" k={`FII · DII${l ? `, ${dateIN(l.d).replace(/ \d{4}$/, "")}` : ""}`}
         v={l ? <><i className={tone(l.fii.net)}>{signedCr(l.fii.net)}</i> · <i className={tone(l.dii?.net)}>{l.dii?.net != null ? signedCr(l.dii.net) : MINUS}</i></> : MINUS}
-        small={l ? (fiiRun ? `FII: ${fiiRun}` : "₹ crore, net") : "Loads after each trading day"} />
+        small={l ? `${fiiRun ? `FII: ${fiiRun}` : "₹ crore, net"}${srcText(l.fii) ? ` · ${capFirst(srcText(l.fii))}` : ""}` : "Loads after each trading day"} />
     </nav>
   );
 }

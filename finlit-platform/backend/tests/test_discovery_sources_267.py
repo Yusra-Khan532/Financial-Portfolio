@@ -31,8 +31,8 @@ def test_part_2_and_part_3_are_read_with_the_pdfs_own_counts():
     calls, results = S.SOURCE_JSON["calls"]["buckets"], S.SOURCE_JSON["results"]["buckets"]
     assert list(calls) == CALLS and list(results) == RESULTS                          # all 8 and all 7, in the PDF's order
     assert [len(v) for v in calls.values()] == [10, 12, 12, 12, 11, 12, 10, 8] and sum(map(len, calls.values())) == 87
-    assert [len(v) for v in results.values()] == [18, 10, 14, 12, 21, 10, 16] and sum(map(len, results.values())) == 101
-    assert 87 + 101 + 166 == 354                                                      # the PDF: 354 keywords in 36 buckets
+    assert [len(v) for v in results.values()] == [18, 10, 14, 12, 21, 10, 28] and sum(map(len, results.values())) == 113     # task #495: 12 more sector KPIs
+    assert 413 + 87 + 113 == 613                                                      # task #495: the Extended PDF, 613 keywords in 50 buckets
     for part in (calls, results):
         for ks in part.values():
             for k in ks:
@@ -43,8 +43,8 @@ def test_part_2_and_part_3_are_read_with_the_pdfs_own_counts():
     hosp = {k["keyword"]: k for k in results["Results: Sector-Specific KPIs Reported in Filings"]}
     assert "Hospitality and healthcare metrics" in hosp and "ALOS" in hosp["Hospitality and healthcare metrics"]["related"]   # a row over a page break
     assert hosp["Hospitality and healthcare metrics"]["verify"] == "Check occupancy trend and unit economics."
-    # Part 1 (the presentations) is unchanged: 21 themes, 166 keywords with what to verify
-    assert len(K.DIRECTORY) == 21 and sum(1 for cs in K.DIRECTORY.values() for c in cs if c["verify"]) == 166
+    # Part 1 (the presentations): 35 themes, 413 keywords of the PDF with related terms, merged with the earlier directory (task #495)
+    assert len(K.DIRECTORY) == 35 and sum(1 for cs in K.DIRECTORY.values() for c in cs if c.get("related")) == 413
 
 
 def test_the_build_stops_unless_the_counts_match():
@@ -54,6 +54,8 @@ def test_the_build_stops_unless_the_counts_match():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     good = {src: [{"name": b, "keywords": ks} for b, ks in S.SOURCE_JSON[src]["buckets"].items()] for src in ("calls", "results")}
+    good["presentations"] = [{"name": b, "keywords": [{"keyword": c["keyword"], "related": c["related"], "verify": c["verify"]} for c in cs if c.get("related")]}
+                             for b, cs in K.DIRECTORY.items()]
     mod.check(good)
     short = json.loads(json.dumps(good))
     short["calls"][0]["keywords"].pop()
@@ -303,5 +305,57 @@ async def test_a_run_from_before_the_call_and_results_step_makes_the_probe_run_n
     await store.redis.set(SG.VERSION_KEY, SG.TAG_VERSION)
     await store.redis.set(D.RUN_KEY, _json.dumps({"read": 3, "unreached": 0}))            # a presentations-only run (before #267)
     assert await D.has_work(store) is True
-    await store.redis.set(D.RUN_KEY, _json.dumps({"read": 3, "unreached": 0, "sourcesUnreached": 0}))
+    await store.redis.set(D.RUN_KEY, _json.dumps({"read": 3, "unreached": 0, "sourcesUnreached": 0, "rules": D.rules()}))
     assert await D.has_work(store) is False                                               # a run with the step, nothing left: up to date
+
+
+async def test_a_run_under_older_matching_rules_makes_the_probe_run_now(store):  # noqa: F811
+    """Task #495 (live, 4 Dec): RULES_VERSION went to 3 (presentations) and 2 (calls and results), but the last run had read everything, so the probe
+    said "up to date" and the 23:30 window was skipped. A last run recorded under other rules (or before rules were recorded) now asks for a run."""
+    import json as _json
+    from finlit.discovery import signals as SG
+    from finlit.discovery import sources as SRC
+    await store.redis.set(SG.VERSION_KEY, SG.TAG_VERSION)
+    done = {"read": 3, "unreached": 0, "sourcesUnreached": 0}
+    await store.redis.set(D.RUN_KEY, _json.dumps(done))                                                       # recorded before task #495
+    assert await D.has_work(store) is True
+    await store.redis.set(D.RUN_KEY, _json.dumps({**done, "rules": {"presentations": 2, "sources": SRC.RULES_VERSION}}))
+    assert await D.has_work(store) is True                                                                    # the presentations' rules changed
+    await store.redis.set(D.RUN_KEY, _json.dumps({**done, "rules": {"presentations": K.RULES_VERSION, "sources": 1}}))
+    assert await D.has_work(store) is True                                                                    # the calls' and results' rules changed
+    await store.redis.set(D.RUN_KEY, _json.dumps({**done, "rules": D.rules()}))
+    assert await D.has_work(store) is False                                                                   # read under today's rules: up to date
+    assert D.rules() == {"presentations": 3, "sources": 2}
+
+
+async def test_without_the_redis_record_the_database_says_whether_rows_wait_for_today_s_rules(store):  # noqa: F811
+    """Task #495 (live, 4 Dec): the live Redis is a cache with LRU eviction; with discovery:last_run gone the probe said "unknown" and the job waited for
+    its clock, so the re-read under the new rules did not start. Postgres now answers: rows of the last 400 days read under older rules are work."""
+    from finlit.discovery import signals as SG
+    try:
+        await store.redis.set(SG.VERSION_KEY, SG.TAG_VERSION)
+        await store.redis.delete(D.RUN_KEY)
+        r = D.rules()
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM discovery_companies WHERE symbol LIKE 'T495%'")
+            await conn.execute("DELETE FROM discovery_documents WHERE symbol LIKE 'T495%'")
+            await conn.execute("UPDATE discovery_companies SET rules = $1", r["presentations"])
+            await conn.execute("UPDATE discovery_documents SET rules = $1", r["sources"])
+        assert await D.has_work(store) is None                                                    # nothing waits: the clock decides, as before
+        async with store.pool.acquire() as conn:
+            await conn.execute("INSERT INTO discovery_companies (symbol, doc_date, doc_link, status, rules, read_at) VALUES ('T495A', current_date - 500, "
+                               "'https://x/a.pdf', 'ok', $1, now())", r["presentations"] - 1)
+        assert await D.has_work(store) is None                                                    # older than the reading window: never read again
+        async with store.pool.acquire() as conn:
+            await conn.execute("INSERT INTO discovery_documents (symbol, source, doc_date, doc_link, status, rules, read_at) VALUES ('T495B', 'results', "
+                               "current_date - 30, 'https://x/b.pdf', 'ok', $1, now())", r["sources"] - 1)
+        assert await D.has_work(store) is True                                                    # a results filing read under older rules
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM discovery_documents WHERE symbol = 'T495B'")
+            await conn.execute("INSERT INTO discovery_companies (symbol, doc_date, doc_link, status, rules, read_at) VALUES ('T495C', current_date - 10, "
+                               "'https://x/c.pdf', 'ok', $1, now())", r["presentations"] - 1)
+        assert await D.has_work(store) is True                                                    # a presentation read under older rules
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM discovery_companies WHERE symbol LIKE 'T495%'")
+            await conn.execute("DELETE FROM discovery_documents WHERE symbol LIKE 'T495%'")

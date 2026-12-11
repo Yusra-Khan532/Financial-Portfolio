@@ -1,0 +1,5 @@
+# Built by build.py / pdfbuild.py (see port_to_site.py); the site's copies are written to frontend/ and backend/
+blog/
+assets/og/
+assets/pdf/
+__pycache__/

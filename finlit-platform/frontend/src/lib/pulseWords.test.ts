@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MORE, SECTIONS } from "./nav";
+import { HEADER_MENUS } from "./nav";
 import { PULSE_SAY, PULSE_TOOLTIP, PULSE_WORDS, pulseSay, pulseWord } from "./pulseWords";
 
 const SRC = resolve(__dirname, "..");
@@ -10,25 +10,25 @@ const OLD = /Thrust CAP|Thrust C\b|\bConfirmed\b|\bFading\b|\bWashout\b|\bNeutra
 
 describe("Sector Pulse words", () => {
   it("map each stored state to the pack's word, the same as the server's map", () => {
-    expect(PULSE_WORDS).toEqual({ thrust_cap: "Bouncing back after a crash", thrust_c: "Bouncing back", confirmed: "Rising together", fading: "Losing steam", washout: "Sold off", neutral: "No clear signal" });
+    expect(PULSE_WORDS).toEqual({ thrust_cap: "Bouncing back after a deep fall", thrust_c: "Bouncing back", confirmed: "Rising together", fading: "Losing steam", washout: "Below trend", neutral: "No clear signal" });
     const py = readFileSync(resolve(SRC, "../../backend/finlit/presets/sectorread.py"), "utf-8");
     for (const [code, word] of Object.entries(PULSE_WORDS)) expect(py).toContain(`"${code}": "${word}"`);
   });
   it("the five tooltip lines, word for word", () => {
     expect(PULSE_SAY.map((x) => `${PULSE_WORDS[x.code]}: ${x.say}`)).toEqual([
-      "Sold off: most stocks below their trend, no broad bounce yet.",
-      "Bouncing back: after a sell-off, most stocks turned up together in a short space of time.",
-      "Bouncing back after a crash: the same broad bounce, after a deeper fall in which almost every stock hit a new low.",
+      "Below trend: most stocks below their trend, no broad bounce yet.",
+      "Bouncing back: after a fall, most stocks turned up together in a short space of time.",
+      "Bouncing back after a deep fall: the same broad bounce, after a deeper fall in which almost every stock hit a new low.",
       "Rising together: most stocks trending up together.",
       "Losing steam: a bounce or rise lost support; fewer stocks are still rising.",
     ]);
     expect(PULSE_TOOLTIP).not.toMatch(OLD);
-    expect(pulseWord("thrust_cap", "Thrust CAP")).toBe("Bouncing back after a crash"); expect(pulseWord("new_state", "Some word")).toBe("Some word");
+    expect(pulseWord("thrust_cap", "Thrust CAP")).toBe("Bouncing back after a deep fall"); expect(pulseWord("new_state", "Some word")).toBe("Some word");
     expect(pulseSay("neutral")).toBeNull();
   });
   it("Research › Sector Pulse reads the new line in the menu", () => {
-    const item = JSON.stringify([SECTIONS, MORE]);
-    expect(item).toContain("Which NSE industries are sold off, bouncing back or losing steam");
+    const item = JSON.stringify(HEADER_MENUS);
+    expect(item).toContain("Which NSE industries are below trend, bouncing back or losing steam");
     expect(item).not.toContain("in a washout, a rebound or fading");
   });
   it("no old Pulse word in the Advanced screener's code a reader sees (screens, boards, tooltips, filters)", () => {

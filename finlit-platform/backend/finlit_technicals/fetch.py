@@ -124,6 +124,7 @@ class Fetcher:
         self.relay_base = (os.environ.get("EXCHANGE_RELAY_URL") or os.environ.get("AMFI_RELAY_URL") or "").strip().rstrip("/")
         self.relay_key = (os.environ.get("EXCHANGE_RELAY_KEY") or os.environ.get("AMFI_RELAY_KEY") or "").strip()
         self.via_relay = False
+        self.relay_note = None    # why the last relay request did not bring NSE's answer (shown in the sector run's status)
 
     def _relayable(self, url):
         host = urllib.parse.urlsplit(url).hostname or ""
@@ -132,14 +133,24 @@ class Fetcher:
     def _relay(self, url, referer):
         """GET through the relay. A refusal by the relay itself (X-Relay-Error: host not allowed, bad key, exchange unreachable) is never read as
         NSE's own answer: it counts as a failed attempt (-1), so a relay 404 cannot be mistaken for "NSE has no file for this day"."""
+        # FinLit patch (4 Dec 2026): the request to the relay carries a browser User-Agent of its own. Without it urllib sends "Python-urllib/3.x", which
+        # Cloudflare's checks in front of the relay refuse with a 403 of their own (no X-Relay-Error), so every sector run since 29 Nov read the relay as
+        # "did not reach NSE" while httpx clients (eod-candles, the company brief) went through. A 403 that is not the relay's own answer is kept apart.
         req = urllib.request.Request(self.relay_base + "/fetch?" + urllib.parse.urlencode({"u": url}),
-                                     headers={"X-Relay-Key": self.relay_key, "X-Fwd-User-Agent": UA, "X-Fwd-Referer": referer, "X-Fwd-Accept": "*/*"})
+                                     headers={"User-Agent": UA, "Accept": "*/*", "X-Relay-Key": self.relay_key, "X-Fwd-User-Agent": UA, "X-Fwd-Referer": referer,
+                                              "X-Fwd-Accept": "*/*"})
         try:
             with self.opener.open(req, timeout=90) as r:
+                self.relay_note = None
                 return r.status, r.read()
         except urllib.error.HTTPError as e:
             if e.headers.get("X-Relay-Error"):
+                self.relay_note = "the relay said: " + e.headers.get("X-Relay-Error", "")[:120]
                 return -1, ("relay: " + e.headers.get("X-Relay-Error", "")).encode()
+            if not e.headers.get("X-Relay"):          # not passed through by the relay: something in front of it refused (Cloudflare), not NSE
+                self.relay_note = f"HTTP {e.code} before the relay (server: {(e.headers.get('Server') or '?')[:40]}), not NSE's answer"
+                return -1, f"relay: HTTP {e.code} before the relay".encode()
+            self.relay_note = f"NSE answered the relay with HTTP {e.code}"
             return e.code, b""
 
     def _pace(self):

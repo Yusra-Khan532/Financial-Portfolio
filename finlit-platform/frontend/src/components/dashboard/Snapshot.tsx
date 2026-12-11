@@ -7,7 +7,7 @@ import { MINUS, dateIN, nf } from "../../lib/format";
 import { gainers, losers, sectorBoard, useMembers, weightedMove, MAX_MOVE } from "../../lib/markets";
 import { scopeStocks, type Scope } from "../../lib/dashboard";
 import type { Row } from "../../lib/screener";
-import { useSectorBoard, type Board } from "../../lib/sectors";
+import { useSectorBoard, useSectorsOpen, type Board } from "../../lib/sectors";
 import { Card, Rows, tone, useIsPhone } from "./parts";
 import { Dd } from "./dx";
 import { CoLogo } from "../CoLogo";
@@ -41,7 +41,7 @@ export function Snapshot({ rows, loading }: { rows: Row[]; loading: boolean }) {
       {list.length ? list.map((r) => <Link key={r.symbol} to={`/stocks/${r.symbol}`} className="dsh-mv"><b><CoLogo symbol={r.symbol} name={r.name} size={20} inline />{titleOf(r)}</b><span className={cls}>{sgn(r.change_pct)}</span></Link>) : <p className="dsh-note">{pick.note ?? `No ${title} in this group today.`}</p>}</div>
   );
   return (
-    <Card id="snapshot" title={<>Market snapshot<Tip text="Market snapshot. How many listed companies rose, fell or did not move on the latest trading day, the move of all of them weighted by company size, and the biggest movers in the Nifty 50, the Nifty 500 or all stocks." label="About “Market snapshot”" /></>} right={<Dd k="Movers in" value={scope} onChange={setScope} options={SCOPES.map(([v, label]) => ({ v, label }))} />} sub={m.n ? <>{m.n.toLocaleString("en-IN")} companies{m.all != null ? <> · cap-weighted move <b className={tone(m.all)}>{sgn(m.all)}</b></> : null}</> : undefined}>
+    <Card id="snapshot" title={<>Market snapshot<Tip text="Market snapshot. How many listed companies rose, fell or did not move on the latest trading day, the move of all of them weighted by company size, and the biggest movers in the Nifty 50, the Nifty 500 or all stocks." label="About “Market snapshot”" /></>} right={<Dd k="Movers in" value={scope} onChange={setScope} options={SCOPES.map(([v, label]) => ({ v, label }))} />} sub={m.n ? <>{m.n.toLocaleString("en-IN")} companies{m.all != null ? <> · Cap-weighted move <b className={tone(m.all)}>{sgn(m.all)}</b></> : null}</> : undefined}>
       {loading || !m.n ? <Rows n={4} h={34} /> : <>
         <div className="dsh-lh first">Breadth</div>
         <div className="dsh-breadth" role="img" aria-label={`${m.adv} rising, ${m.dec} falling, ${m.flat} unchanged`}><i className="up" style={{ flex: m.adv || 0.01 }} /><i style={{ flex: Math.max(m.flat, 0.01) }} /><i className="down" style={{ flex: m.dec || 0.01 }} /></div>
@@ -66,7 +66,8 @@ const EDGE = 5;
 export function Sectors({ rows, loading }: { rows: Row[]; loading: boolean }) {
   const [open, setOpen] = useState(false);
   const board = useMemo(() => [...sectorBoard(rows)].sort((a, b) => b.move - a.move), [rows]);
-  const pulse = pulseLine(useSectorBoard().data);
+  const sectorsOpen = useSectorsOpen(), boardData = useSectorBoard().data;
+  const pulse = sectorsOpen ? pulseLine(boardData) : { locked: true as const };   // 5 Dec 2026 (owner): Sector Pulse is Gold and Platinum only; below that, the plans line
   const max = Math.max(0.01, ...board.map((s) => Math.abs(s.move)));
   const middle = Math.max(0, board.length - EDGE * 2);
   const top = open || !middle ? board : [...board.slice(0, EDGE), ...board.slice(board.length - EDGE)], bottom: typeof board = [];   // pack 04: the top 5 and the bottom 5 together, the rest behind the button below
@@ -76,7 +77,7 @@ export function Sectors({ rows, loading }: { rows: Row[]; loading: boolean }) {
       <span className={"v " + tone(s.move)}>{Math.abs(s.move) < 0.005 ? "0.00%" : sgn(s.move)}</span></div>
   );
   return (
-    <Card id="sectors" title="Sectors today" sub={middle ? `Top ${EDGE} and bottom ${EDGE} by cap-weighted move · companies above ₹100 crore` : "Cap-weighted move, ranked · companies above ₹100 crore"}>
+    <Card id="sectors" title="Sectors today" sub={middle ? `NSE's sectors · Top ${EDGE} and bottom ${EDGE} by cap-weighted move · Companies above ₹100 crore` : "NSE's sectors · Cap-weighted move, ranked · Companies above ₹100 crore"}>
       {loading || !board.length ? <Rows n={8} h={26} /> : <>
         <div className="dsh-sec" id="dsh-sec-list">
           {top.map(row)}
@@ -84,8 +85,8 @@ export function Sectors({ rows, loading }: { rows: Row[]; loading: boolean }) {
         </div>
         {middle > 0 && <button type="button" className="dsh-sec-more" aria-expanded={open} aria-controls="dsh-sec-list" onClick={() => setOpen(!open)}>{open ? "Show fewer sectors ▴" : `Show ${middle} more sector${middle === 1 ? "" : "s"} ▾`}</button>}
         {pulse && (pulse.locked
-          ? <p className="dsh-callout dsh-pulse"><b>Sector Pulse</b> shows which NSE industries are sold off, bouncing back or losing steam. <Link to="/plans">See plans →</Link></p>
-          : <p className="dsh-callout dsh-pulse"><b>Sector Pulse, {dateIN(pulse.date, { day: "numeric", month: "short" })}:</b> {pulse.thrust} {pulse.thrust === 1 ? "industry" : "industries"} bouncing back · {pulse.confirmed} rising together · {pulse.fading} losing steam · {pulse.washout} sold off. <Link to="/sectors">Open Sector Pulse →</Link></p>)}
+          ? <p className="dsh-callout dsh-pulse"><b>Sector Pulse</b> shows which NSE industries are below trend, bouncing back or losing steam. <Link to="/plans">See plans →</Link></p>
+          : <p className="dsh-callout dsh-pulse"><b>Sector Pulse, {dateIN(pulse.date, { day: "numeric", month: "short" })}:</b> {pulse.thrust} {pulse.thrust === 1 ? "industry" : "industries"} bouncing back · {pulse.confirmed} rising together · {pulse.fading} losing steam · {pulse.washout} below trend. <Link to="/sectors">Open Sector Pulse →</Link></p>)}
       </>}
     </Card>
   );

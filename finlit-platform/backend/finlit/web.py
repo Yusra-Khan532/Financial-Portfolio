@@ -17,7 +17,8 @@ from typing import Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import sector_api, seo
+from . import newsjournal, sector_api, seo
+from .mf import ETF_OF_SCHEME
 from .auth.entitlements import redact_section
 from .auth.service import ANON
 
@@ -31,9 +32,13 @@ SITE_HEADERS = {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), usb=()",
     "Cross-Origin-Opener-Policy": "same-origin",
-    "Content-Security-Policy": ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-                                "img-src 'self' data: https:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; "
-                                "object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
+    # Global Desk Part 25 (world/widgets.py): the TradingView widgets' ES modules and data frame come from widgets.tradingview-widget.com, the
+    # economic calendar's frame from www.tradingview-widget.com, and the widgets post their usage count to snowplow-pixel.tradingview.com (blocked,
+    # it leaves a console error on every load). Their logos are images (https: already). Seen with a browser on 6 Dec 2026; nothing else is needed.
+    "Content-Security-Policy": ("default-src 'self'; script-src 'self' https://widgets.tradingview-widget.com; style-src 'self' 'unsafe-inline'; "
+                                "font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://snowplow-pixel.tradingview.com; "
+                                "frame-src 'self' https://widgets.tradingview-widget.com https://www.tradingview-widget.com; worker-src 'self'; "
+                                "manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
 }
 
 
@@ -129,7 +134,8 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
                     hit, row = seo.recall(f"mf:{code}")
                     if not hit:
                         async with request.app.state.store.pool.acquire() as conn:
-                            rec = await conn.fetchrow("SELECT name, amc, category, plan, option_class, nav, nav_date, active, r1y, r3y, r5y FROM mf_schemes WHERE code = $1", code)
+                            rec = await conn.fetchrow("SELECT name, amc, category, plan, option_class, nav, nav_date, active, r1y, r3y, r5y, "
+                                                      f"({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - a fixed sub-query; the code is a bound parameter
                         row = dict(rec) if rec else None
                         seo.remember(f"mf:{code}", row, 3600.0)  # type: ignore[arg-type]
                     return seo.render_fund(base, code, row) if row else seo.not_found(base)  # type: ignore[arg-type]
@@ -138,6 +144,12 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
                 if p.startswith("stocks/"):
                     c = await company(request, p.split("/", 1)[1])
                     return seo.render_company(base, p.split("/", 1)[1], c[0], c[1], c[2] if len(c) > 2 else None, c[3] if len(c) > 3 else None) if c else seo.not_found(base)
+                if seo.JOURNAL_POST.match(p):   # task #535: a News Journal post, only while it is published
+                    post = await newsjournal.published_for_seo(request.app.state.store.pool, p.rsplit("/", 1)[1])
+                    return seo.render_journal_post(base, post) if post else seo.not_found(base)
+                if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
+                    from .learn.site import seo_page
+                    return await seo_page(request, base, p)
                 return seo.render_term(base, p.split("/", 1)[1]) or seo.not_found(base)
         except Exception:
             log.warning("seo lookup failed for %s", p, exc_info=True)
@@ -163,11 +175,16 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
             groups = await directory(request)
             try:
                 async with request.app.state.store.pool.acquire() as conn:
-                    fund_codes = tuple(r["code"] for r in await conn.fetch("SELECT code FROM mf_schemes WHERE active AND plan = 'Direct' AND option_class = 'Growth' ORDER BY code"))
+                    fund_codes = tuple(r["code"] for r in await conn.fetch(f"SELECT code FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
             except Exception:   # nosec B110 - no fund table yet: the sitemap just leaves funds out
                 fund_codes = ()
+            try:
+                journal = tuple(await newsjournal.sitemap_rows(request.app.state.store.pool))   # task #535: published News Journal posts
+            except Exception:   # no journal table yet: the sitemap just leaves posts out
+                journal = ()
+            from .learn.site import sitemap_paths
             body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes)
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store))
             try:
                 await redis.set("seo:sitemap:v1", body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time
@@ -190,6 +207,9 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
         else:
             r = await rendered(request, path)
+            if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
+                q = request.url.query
+                return RedirectResponse(r.location + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
             headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
             if r is None:
                 return FileResponse(index, headers=headers)

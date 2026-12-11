@@ -52,7 +52,7 @@
 .si-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .si-t { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
 .si-t th, .si-t td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; white-space: nowrap; }
-.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--muted); }
+table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }   /* task #542 (item 122): headings as written, in sentence case ("Tracked investors and their latest move"), not set in capitals */
 .si-t tbody th { font-weight: 600; white-space: normal; min-width: 150px; }
 .si-t tbody th a { color: var(--text); }
 .si-t tbody th small { display: block; font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
@@ -96,8 +96,8 @@
    on the site's own tokens; markup: pages/Superinvestors.tsx and superinvestors/*.tsx (sx-). ---- */
 .sx-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sx-sec h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.sx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
-.sx-bar .sx-sp{flex:1 1 0}
+:where(.si-sec) .sx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+:where(.si-sec) .sx-bar .sx-sp{flex:1 1 0}
 .sx-chips{display:inline-flex;flex-wrap:wrap;gap:6px}
 .sx-chips button{font:500 var(--fs-13)/18px var(--sans);color:var(--text);background:var(--s1);border:1px solid var(--border-strong);border-radius:var(--ui-r-pill);padding:5px 11px;cursor:pointer;min-height:32px}
 .sx-chips button small{color:var(--muted);font-size:var(--fs-12)}
@@ -117,9 +117,9 @@
 .sx-mv.reduced,.sx-mv.exited{background:var(--loss-soft);color:var(--loss)}
 .sx-mv.unchanged{background:var(--s3);color:var(--muted)}
 .si-t td small,.si-t td .sx-sub{display:block;color:var(--muted);font-size:var(--fs-12);white-space:normal}
-.sx-t td:nth-child(2){color:inherit;min-width:0;white-space:nowrap}
-.sx-t tbody th{min-width:170px}
-.sx-t .sx-inv a{color:var(--text);font-weight:600}
+:where(.si-t).sx-t td:nth-child(2){color:inherit;min-width:0;white-space:nowrap}
+:where(.si-t).sx-t tbody th{min-width:170px}
+:where(.si-t).sx-t .sx-inv a{color:var(--text);font-weight:600}
 .sx-who{white-space:normal!important;min-width:180px}
 .sx-who a{color:var(--text)}
 
@@ -155,7 +155,7 @@
 .sx-kv dd small{font-weight:400;color:var(--muted);font-size:var(--fs-12);display:block}
 .sx-mini{display:flex;flex-wrap:wrap;gap:4px}
 .sx-fol{display:inline-flex;align-items:center;gap:5px;font:600 var(--fs-12)/16px var(--sans);color:var(--text);background:var(--s1);border:1px solid var(--border-strong);border-radius:var(--ui-r-pill);padding:5px 10px;cursor:pointer;white-space:nowrap;min-height:30px}
-.sx-fol svg{width:14px;height:14px}
+.sx-fol svg{width:16px;height:16px;--flic-w:1.5px}
 .sx-fol[aria-pressed=true]{background:var(--ui-on-bg);border-color:var(--ui-on-bg);color:var(--ui-on-fg)}
 
 /* names grouped */

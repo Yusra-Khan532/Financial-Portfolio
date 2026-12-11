@@ -8,6 +8,7 @@ import { Link } from "react-router";
 import { Tip } from "../../components/sectors/pack/Common";
 import type { KeyCard, TabKey, TopTile } from "../../lib/equityTop";
 import "./pagetop.css";
+import { Icon } from "../../lib/icons";
 
 export function jumpTo(id: string, retry = true) {
   // a section inside a sub-tab (Diversification analytics) opens its sub-tab first, then it is scrolled to
@@ -42,7 +43,7 @@ export function ScoreLocked() {
     <div className="eqt-score eqt-locked">
       <p className="eqt-score-k">Your portfolio score</p>
       <p className="eqt-score-v"><b>—</b> / 100</p>
-      <p className="eqt-score-x">Worked out from FinLit Prism, part of the Gold plan. <Link to="/plans">FinLit Prism · see plans</Link></p>
+      <p className="eqt-score-x">Worked out from FinLit Prism, part of the Gold plan. <Link to="/plans">FinLit Prism · See plans</Link></p>
     </div>
   );
 }
@@ -177,9 +178,9 @@ export function SectionsBar<T extends string = TabKey>({ tab, all, onTab, lead, 
         {lead}
         {stepMode ? <button type="button" className="eqt-all" aria-pressed={step === "all"} onClick={() => { setOn(secs[0]?.[0] ?? ""); onStep!("all"); }} title="Every section of this view on one page">All sections</button>
           : <button type="button" className="eqt-all" onClick={() => { setOn(secs[0]?.[0] ?? ""); onAll?.(); }} title="Show every hidden section again and go to the top of the view">All sections</button>}
-        {over.any && <button type="button" className="eqt-sa" aria-label="Earlier sections" disabled={!over.l} onClick={() => nudge(-1)}>‹</button>}
+        {over.any && <button type="button" className="eqt-sa" aria-label="Earlier sections" disabled={!over.l} onClick={() => nudge(-1)}><Icon name="chevronLeft" inline /></button>}
         <span ref={stepsBox} className={"eqt-steps" + (over.l ? " f-l" : "") + (over.r ? " f-r" : "")}>{chips}</span>
-        {over.any && <button type="button" className="eqt-sa" aria-label="Later sections" disabled={!over.r} onClick={() => nudge(1)}>›</button>}
+        {over.any && <button type="button" className="eqt-sa" aria-label="Later sections" disabled={!over.r} onClick={() => nudge(1)}><Icon name="chevronRight" inline /></button>}
       </nav>);
   }
   return (
@@ -208,7 +209,7 @@ export function SectionsMenu({ secs, here, isHidden, show, onAll }: { secs: Sec[
   return <span className="eqt-secw" ref={box}><button type="button" className="eqt-secb" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Sections <i aria-hidden="true">▾</i></button>
     {open && <span className="eqt-secm" role="menu">{secs.map(([id, label, badge], i) => { const h = isHidden(id);
       return <button key={id} type="button" role="menuitem" onClick={() => { setOpen(false); if (h) show(id); setTimeout(() => jumpTo(id), h ? 120 : 0); }}>
-        <span className="eqt-n">{i + 1}</span><b>{label}{badge && <span className="eqt-badge">{badge}</span>}</b>{id === here ? <small>You are here</small> : h ? <small>Hidden · opens it</small> : null}</button>; })}
+        <span className="eqt-n">{i + 1}</span><b>{label}{badge && <span className="eqt-badge">{badge}</span>}</b>{id === here ? <small>You are here</small> : h ? <small>Hidden · Opens it</small> : null}</button>; })}
       <button type="button" role="menuitem" className="eqt-secall" onClick={() => { setOpen(false); onAll(); }}>All sections</button></span>}</span>;
 }
 

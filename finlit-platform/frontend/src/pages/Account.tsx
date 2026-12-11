@@ -4,7 +4,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "../lib/api";
 import * as acct from "../lib/account";
 import { keyOf, tierOf, useAuth, type PlanKey } from "../lib/auth";
-import { planIncludes, planOffers, rupees } from "../lib/planOffer";
+import { offerPriceText, planIncludes, planOffers } from "../lib/planOffer";
+import { SHOW_PRICES } from "../lib/config";
 import { planName } from "../lib/planNames";
 import { useUI } from "../lib/ui";
 import { PALETTES, PALETTE_IDS } from "../lib/palettes";
@@ -14,10 +15,14 @@ import { useDocTitle } from "../lib/title";
 import { PasswordField } from "./PasswordField";
 import { DEMO } from "../lib/demo";
 import { AccountAiHistory } from "../components/AccountAiHistory";   // task #349 PR 2: FinLit AI history
+import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
+import { useWorldStatus } from "../lib/world";
+import { WorldAlertPrefs } from "../components/world/WorldAlertPrefs";   // task #648: Global Desk Part 19
 
 const TABS = [["", "Profile", "users"], ["security", "Security", "lock"], ["appearance", "Appearance", "spark"], ["ai", "FinLit AI", "chat"], ["plan", "Plan", "crown"]] as const;
 const msg = (e: unknown) => e instanceof ApiError ? e.body.detail || "Something went wrong." : "We could not reach FinLit. Check your connection.";
-const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const when = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
 function Status({ m, ok }: { m: { isError: boolean; error: unknown; isSuccess: boolean }; ok?: string }) {
   return <>{m.isError && <div className="formerr" role="alert">{msg(m.error)}</div>}{m.isSuccess && ok && <div className="formok" role="status">{ok}</div>}</>;
@@ -133,7 +138,7 @@ function Security() {
         <div className="row between"><h2>Where you are signed in</h2>{(sessions.data?.sessions.length || 0) > 1 && <button className="btn" onClick={() => others.mutate()} disabled={others.isPending}>Sign out everywhere else</button>}</div>
         <ul className="sess">{sessions.data?.sessions.map((s) => (
           <li key={s.id}><span className="sess-i"><Icon name={/mobile|android|iphone/i.test(s.agent) ? "phone" : "table"} /></span>
-            <span><b>{browser(s.agent)}</b>{s.current && <span className="chip gain" style={{ marginLeft: 8 }}>This device</span>}<small>Active {when(s.lastSeenAt)} · {s.ip || "unknown IP"}</small></span>
+            <span><b>{browser(s.agent)}</b>{s.current && <span className="chip gain" style={{ marginLeft: 8 }}>This device</span>}<small>Active {when(s.lastSeenAt)} · {capFirst(s.ip || "Unknown IP")}</small></span>
             {!s.current && <button className="btn" onClick={() => end.mutate(s.id)}>Sign out</button>}</li>))}</ul>
         {sessions.isError && <div className="formerr">{msg(sessions.error)}</div>}
       </section>
@@ -190,7 +195,21 @@ export function Appearance() {
         <p className="muted" style={{ marginTop: 16 }}>Choose which widgets your dashboard shows, and in what order, from the <Link to="/dashboard?edit=1">dashboard</Link>.</p>
         <button className="btn" onClick={() => prefs.reset()}>Reset to the FinLit default</button>
       </section>
+      {!DEMO && <WorldAlertsCard />}
     </>
+  );
+}
+
+/** Task #648 (Global Desk Part 19): the Global Desk alert and digest choices, shown only while the desk and its alerts are open to this reader. */
+function WorldAlertsCard() {
+  const status = useWorldStatus();
+  if (!status.data?.desk || !status.data.flags?.alerts) return null;
+  return (
+    <section className="card acct-c" aria-labelledby="acct-wfa-h">
+      <h2 id="acct-wfa-h">Global Desk alerts and digest</h2>
+      <p className="muted">Alerts when a market-moving world story reaches your saved feeds, holdings or watchlists, and the daily or weekly exposure digest. Your saved feeds and every alert are on <Link to="/world/alerts">Global Desk alerts</Link>.</p>
+      <WorldAlertPrefs compact />
+    </section>
   );
 }
 
@@ -205,13 +224,13 @@ function PlanTab() {
   return (
     <section className="card acct-c">
       <h2>Your plan: {planName(planKey)}</h2>
-      <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. Prices are yearly, before GST; <Link to="/plans">see what each plan includes</Link>.</p>
+      <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. {SHOW_PRICES ? "Prices are yearly, before GST" : "Paid plans are launching soon; their prices are announced when they launch"}{/* task #553: the site's one price switch */}; <Link to="/plans">see what each plan includes</Link>.</p>
       <ul className="lim"><li>Watchlists <b>{limits.watchlist_lists}</b></li><li>Stocks in watchlists <b>{limits.watchlist_symbols}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li></ul>
       <div className="pgrid2">
         {offers.map((o) => (
           <div key={o.key} className={"plan2" + (planKey === o.key ? " cur" : "") + (want === o.key ? " want" : "")}>
             <b>{o.name}</b>
-            <p className="muted" style={{ margin: "4px 0 10px" }}>{o.yearly ? `${rupees(o.yearly)} a year · ${rupees(o.monthly)} a month` : "Free, no card needed"}</p>
+            <p className="muted" style={{ margin: "4px 0 10px" }}>{offerPriceText(o)}</p>
             {planKey === o.key ? <span className="chip gold">Your plan</span>
               : o.key !== "free" && !planIncludes(planKey, o.key) ? <button className="btn" disabled={req.isPending || (req.isSuccess && req.variables === o.key)} onClick={() => req.mutate(o.key)}>{req.isSuccess && req.variables === o.key ? "Requested" : `Ask for ${o.name}`}</button>
               : o.key !== "free" ? <span className="muted" style={{ fontSize: "var(--fs-13)" }}>Included in your plan</span> : null}

@@ -49,9 +49,42 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
             out.append(("disk", "FinLit server disk is almost full", f"The server disk is {disk:.0f}% full (alert at {freshness.DISK_ALERT_PCT:.0f}%). On the server run: bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh clean "
                         "(it caps the build cache and removes unused images; the server also does this by itself from 78% full). Then check the backups volume and /var/log: "
                         "docker system df; du -xh / --max-depth=2 | sort -h | tail. The nightly prune job only clears old database rows, not Docker."))
+        from .. import data_source
+        ds_state = await data_source.sync(store.pool, store.redis)   # Part 13: a refused key found by any process is kept; the modes reach every process
+        refused = (ds_state or {}).get("refused")
+        alert = data_source.fallback_alert(ds_state)
+        if alert:   # one alert for the safety net, instead of "update the FinEdge key" (FinEdge ends on 20 Dec 2026)
+            out.append(alert)
         for p, detail in (await signals.credential_refused()).items():
-            name = {"dhan": "Dhan", "finedge": "FinEdge"}.get(p, p)
-            out.append((f"cred:{p}", f"The {name} key is not accepted", f"The {name} key is not accepted ({detail}). Update it in /opt/finlit/.env.aws and run: docker compose up -d app (see docs/JOBS.md, failure table)."))
+            if p == "finedge" and refused:
+                continue
+            name = {"dhan": "Dhan", "finedge": "FinEdge", "dataplatform": "FinLit Data platform"}.get(p, p)
+            key = {"dataplatform": "DATA_PLATFORM_API_KEY"}.get(p, "it")
+            out.append((f"cred:{p}", f"The {name} key is not accepted", f"The {name} key is not accepted ({detail}). Update {key} in /opt/finlit/.env.aws and run: docker compose up -d app (see docs/JOBS.md, failure table)."))
+        try:   # owner, 1 Dec 2026: FinEdge's daily limit stopped the capture: an alert at once
+            from .. import finedge_capture as fc
+            from ..flows import get_meta
+            async with store.pool.acquire() as conn:
+                lim = fc.limit_alert(await get_meta(conn, fc.META_LIMIT))
+            if lim:
+                out.append(lim)
+        except Exception:   # nosec B110 - an alert check never stops the supervisor
+            pass
+        try:   # Global Desk Part 24: an offloaded run that failed, was refused, expired or could not be sent (the previous results stay in place)
+            from ..world.offload.ledger import alerts as offload_alerts
+            out += await offload_alerts(store.pool, now)
+        except Exception:   # nosec B110 - an alert check never stops the supervisor
+            pass
+        try:   # Global Desk Part 12: the gold set's last live score is under a floor
+            from ..world.gold import alerts as gold_alerts
+            out += await gold_alerts(store.pool, now)
+        except Exception:   # nosec B110 - an alert check never stops the supervisor
+            pass
+        try:   # Global Desk Part 9: a driver card not reviewed for 180 days (the review reminder for stale rules)
+            from ..world.channels import alerts as driver_review_alerts
+            out += await driver_review_alerts(store.pool, now)
+        except Exception:   # nosec B110 - an alert check never stops the supervisor
+            pass
         c = await signals.get_json(CANARY_KEY)
         if c and c.get("ok") is False:
             ms = canary_mod.alert_text(c)
@@ -142,7 +175,7 @@ async def run_canary(settings: Any, store: Any) -> int:
         previous = json.loads(raw) if raw else None
     except Exception:   # nosec B110 - without it every mismatch is 'watching' once more
         pass
-    async with FinEdgeClient(settings) as client:
+    async with FinEdgeClient(settings, routed=False) as client:   # it checks FinEdge itself (Part 13)
         result = await canary_mod.run(store, client, now, previous)
     await store.redis.set(CANARY_KEY, json.dumps(result, default=str), ex=7 * 86400)
     from ..mf import record_run
@@ -150,4 +183,6 @@ async def run_canary(settings: Any, store: Any) -> int:
     print(json.dumps(result, default=str))
     if result["checked"]:
         await clear_credential(store.redis, "finedge")      # a call went through: the key is accepted
+        from .. import data_source
+        await data_source.clear_refused(store.pool, store.redis, "canary")   # Part 13: FinEdge answers again, so the safety net steps back
     return 0 if result["ok"] is not None else 1

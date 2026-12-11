@@ -4,6 +4,7 @@
 // finlit/feed.py TOPICS), shown as chips with their counts for the dates chosen (GET /api/feed/counts). The exchange's own category stays on
 // every row and in the Category dropdown. The list comes 60 at a time; "Show more" continues from the last item's date and id.
 // Toolbar parts are Discover's (discovery/Toolbar.tsx, .dbx-); page classes start .p4- (styles/news-page.css).
+import { RowSkeleton } from "../components/ui";
 import { SentimentChip } from "../components/SentimentChip";   // task #365
 import { safeUrl } from "../lib/safe";   // security: only http(s) links from the feed
 import { useMemo, useState } from "react";
@@ -11,39 +12,26 @@ import { Link } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoLogo } from "../components/CoLogo";
 import { Chips, Dd, Ico, OptList, Sw, type Opt } from "../discovery/Toolbar";
-import { FEED_TOPICS, dayLabel, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
+import { FEED_TOPICS, dayLabel, headline, isoMinus, shortName, todayIST, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
 import { useDocTitle } from "../lib/title";
 import { useWatchlist } from "../lib/watchlist";
 import { usePortfolio } from "../lib/portfolio";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import "../discovery/discover.css";
 import "../styles/news-page.css";
+import { JournalStrip } from "./NewsJournal";   // task #535: the newest News Journal posts above the filings
+import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 const KIND = "news,result" as const;
 const PAGE = 60;
 const TL: Record<string, string> = Object.fromEntries(FEED_TOPICS);
 const WIN: Record<string, string> = { 7: "Last 7 days", 30: "Last 30 days" };
-const DAY = 86_400_000;
-/** The Indian market day today, as YYYY-MM-DD. */
-export const todayIST = (now = new Date()) => now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-export const isoMinus = (iso: string, days: number) => new Date(Date.parse(iso + "T00:00:00Z") - days * DAY).toISOString().slice(0, 10);
+// task #470: the date and headline helpers moved to lib/feed.ts, which the Company timeline shares; re-exported here for the page's tests
+export { headline, isoMinus, shortName, todayIST };
 const nf = (n: number) => n.toLocaleString("en-IN");
-const md = (iso: string, year = true) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: year ? "numeric" : undefined });
-
-/** The headline as the company filed it, without the repeated parts: a leading "Category:" and "X Limited has informed the Exchange about/that". */
-export function headline(e: Pick<FeedItem, "title" | "category">): string {
-  let t = String(e.title || "").trim();
-  if (e.category && t.toLowerCase().startsWith(e.category.toLowerCase() + ":")) t = t.slice(e.category.length + 1).trim();
-  const m = t.match(/^(.{2,120}?)\s+(?:Limited|Ltd\.?|LIMITED)\s+has\s+(?:informed|submitted to)\s+the\s+Exchange\s*(?:,\s*)?(?:regarding|about|that|of)?\s*/i);
-  if (m) t = t.slice(m[0].length);
-  return t ? t.charAt(0).toUpperCase() + t.slice(1) : e.title;
-}
-/** A company name as the row writes it: title case for names filed in capitals, without "Limited". */
-export const shortName = (s: string | null) => {
-  const x = String(s || "");
-  const tc = /[a-z]/.test(x) ? x : x.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\b(Of|And|The|For|In|On)\b/g, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
-  return tc.replace(/\s+(Limited|Ltd\.?)$/i, "");
-};
+const md = (iso: string, year = true) => dateFormat({ day: "numeric", month: "short", year: year ? "numeric" : undefined }).format(new Date(iso + "T00:00:00"));
 
 type F = { q: string; topic: FeedTopic | ""; cat: string; win: "7" | "30"; day: string; mine: boolean };
 const START: F = { q: "", topic: "", cat: "", win: "7", day: "", mine: false };
@@ -100,8 +88,9 @@ export function NewsPage() {
 
   return (
     <div className="wrap ipo p4 p4-news">
-      <PageHeader plan="free" title="News & filings" art="news" links={["/results", "/documents", "/ipo"]}
+      <PageHeader plan="free" title="News & filings" art="news" links={["/news/journal", "/results", "/documents", "/ipo"]}
         description="Exchange announcements and results filings sorted into topics, plus market news we pick." />
+      <JournalStrip />
       <div className="p4-tools">
         <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company or headline" aria-label="Search news" value={f.q} autoComplete="off" onChange={(e) => set({ q: e.target.value })} /></label>
         <div className="dbx-dds">
@@ -116,14 +105,15 @@ export function NewsPage() {
         </div>
       </div>
       <div className="p4-quick p4-topics" role="group" aria-label="Topics">
-        <button type="button" className={"ui-tab chip-b" + (!f.topic ? " on" : "")} aria-pressed={!f.topic} onClick={() => set({ topic: "" })}>All<span>{nf(tAll)}</span></button>
+        <button type="button" className={"ui-tab chip-b" + (!f.topic ? " on" : "")} aria-pressed={!f.topic} onClick={() => set({ topic: "" })}>All{c && <>{" "}<span>{nf(tAll)}</span></>}</button>
         {FEED_TOPICS.filter(([k]) => tN[k] || f.topic === k).map(([k, l]) => (
-          <button key={k} type="button" className={"ui-tab chip-b" + (f.topic === k ? " on" : "")} aria-pressed={f.topic === k} onClick={() => set({ topic: k, cat: "" })}>{l}<span>{nf(tN[k] || 0)}</span></button>))}
+          <button key={k} type="button" className={"ui-tab chip-b" + (f.topic === k ? " on" : "")} aria-pressed={f.topic === k} onClick={() => set({ topic: k, cat: "" })}>{l}{c && <>{" "}<span>{nf(tN[k] || 0)}</span></>}</button>))}
       </div>
       <Chips chips={chips} unset={unset} />
-      <div className="dbx-rbar"><span className="dbx-cnt"><b>{nf(total)}</b> {noun} · {span}</span><span className="p4-hint">Exchange news and results filings · newest first</span></div>
+      <div className="dbx-rbar"><span className="dbx-cnt">{c ? <><b>{nf(total)}</b> {noun} · {capFirst(span)}</> : "Counting the filings…"}</span><span className="p4-hint">Exchange news and results filings · Newest first</span></div>
       {failed && <div className="formerr">News could not be loaded. Please try again shortly.</div>}
-      {loading && <div className="skeleton" style={{ height: 240 }} />}
+      {/* task #542 (M9b): rows with the message inside while the filings load, and no "0 filings" or 0 on the chips before the count is in */}
+      {loading && <RowSkeleton label="Loading the exchange filings, newest first…" rows={8} rowHeight={48} />}
       {empty && <div className="card dw-empty"><b>{f.mine && !mine.length ? "No names yet" : "Nothing here yet"}</b>
         <p>{f.mine && !mine.length ? "Add companies to a watchlist or your portfolio to follow their filings." : `No filing matches these filters${f.day || f.win === "7" ? " on these dates. Try “Last 30 days”." : "."}`}</p></div>}
       {groups.map((g) => (
@@ -148,5 +138,5 @@ export function NewsPage() {
 }
 
 function CalIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></svg>;
+  return <Icon name="calendar" size={16} />;
 }

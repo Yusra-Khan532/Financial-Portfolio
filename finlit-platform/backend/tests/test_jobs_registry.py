@@ -17,6 +17,11 @@ def test_score_all_stops_by_itself_before_the_supervisor_limit():
     assert float(j.args[i + 1]) <= j.max_runtime_min - 15        # its own budget ends well before the watchdog (both were 90: every run was killed as a timeout)
 
 
+def test_prism_starts_at_most_every_two_hours_outside_its_windows():
+    j = {x.name: x for x in build_jobs({})}["prism"]
+    assert j.interval_min == 120 and j.min_gap_min == 120 and j.probe == "prism"     # each start makes the FinEdge capture step aside (1 Dec 2026)
+
+
 def test_names_are_unique_priorities_sane_and_prerequisites_exist():
     jobs = build_jobs(ENV)
     names = [j.name for j in jobs]
@@ -105,7 +110,7 @@ def test_every_old_time_slot_is_covered_by_the_same_job_at_or_before_that_time()
         ("calendars", FRI, (10, 5), 1.0), ("calendars", SAT, (6, 45), 12), ("calendars", FRI, (23, 30), 2),
         ("listing", FRI, (15, 50), 5), ("listing", FRI, (19, 10), 3), ("listing", SAT, (19, 10), 3),
         ("technicals", FRI, (18, 30), 24, True), ("technicals", FRI, (21, 10), 3, True), ("technicals", SAT, (6, 45), 12, True),
-        ("flows-nse", FRI, (19, 10), 24), ("flows", FRI, (19, 10), 24), ("flows", FRI, (21, 10), 2), ("macro", FRI, (19, 10), 24), ("industry", FRI, (19, 10), 24),
+        ("flows", FRI, (19, 10), 24), ("flows", FRI, (21, 10), 2), ("macro", FRI, (19, 10), 24), ("industry", FRI, (19, 10), 24),
         ("mf", FRI, (21, 10), 24), ("mf", FRI, (23, 30), 2.5), ("facts", FRI, (21, 10), 24), ("etf", FRI, (21, 10), 24), ("etf", FRI, (23, 30), 2.5),
         ("instruments", SAT, (6, 45), 24), ("screens", FRI, (6, 45), 24),
         ("alerts-daily", FRI, (19, 10), 24), ("digest", SUN, (19, 10), 24 * 7),
@@ -140,35 +145,44 @@ def _sec_due(t, last_success_hours_ago, env=SEC_ENV, technicals_ok=True):
     return evaluate(j, st, Ctx(now=t, env=env, probes={}))
 
 
-def test_the_sector_job_is_a_weekend_bulk_job_after_technicals_at_the_lowest_priority_and_off_until_switched_on():
-    # owner, 18 Nov 2026: market data changes only on weekdays and the build is heavy, so it runs once a week on the weekend nights, after every other job
+def test_the_sector_job_is_a_daily_bulk_job_after_technicals_and_the_nights_daily_jobs_and_on_unless_switched_off():
+    # 5 Dec 2026: it reads FinLit's own price store (finlit/sector_feed.py), so it builds every morning on the previous session's close, after the night's daily jobs
+    from finlit.jobs.registry import SECTOR_HOURS, WEEKEND_NIGHTS
     j = JOBS["sectors"]
     assert j.cls == "bulk" and j.command == "refresh-sectors" and j.prerequisites == ("technicals",) and j.owns == ("sectors",)
-    assert j.sla.kind == "hours" and j.sla.hours == 192 and j.max_runtime_min == 90 and 364 <= j.weight_mb <= 600 and j.honours_pause
-    assert [(w.window, w.min_age_h) for w in j.windows] == [("NIGHT", 120), ("MORNING", 120)] and j.time_rule is not None
+    assert j.sla.kind == "session" and j.sla.hours == 16 and j.max_runtime_min == 90 and 364 <= j.weight_mb <= 600 and j.honours_pause
+    assert [(w.window, w.min_age_h) for w in j.windows] == [("NIGHT", 0), ("MORNING", 0)] and j.time_rule is SECTOR_HOURS and j.first_in is WEEKEND_NIGHTS
     assert j.resumable                                                        # longer than one run on the server: it continues where it stopped
-    assert all(o.priority < j.priority for o in JOBS.values() if o.cls == "bulk" and o.name != "sectors")    # every other bulk job of the night goes first
-    assert disabled_reason(j, {}) is None and disabled_reason(j, SEC_ENV) is None    # on since the owner's decision of 18 Nov 2026, no server step needed
+    # 8 Dec 2026 (owner: "it should be updated daily"): in its morning hours it is the one long job with a hard deadline (last start 07:30), so only the
+    # session chain it reads (or jobs that never run in the morning) go before it; everything that can still start later in the day waits for it
+    bulk = [o for o in JOBS.values() if o.cls == "bulk" and o.name != "sectors"]
+    ahead = [o for o in bulk if o.priority < j.priority]
+    assert {"technicals", "candles"} <= {o.name for o in ahead}
+    assert all(o.sla.kind == "session" or "MORNING" not in [w.window for w in o.windows] for o in ahead)
+    assert {"ingest", "score", "prism", "portfolios", "score-mf", "mf-screen", "discovery", "backfill-mf", "backfill-history", "doc-history"} <= {o.name for o in bulk if o.priority > j.priority}
+    assert disabled_reason(j, {}) is None and disabled_reason(j, SEC_ENV) is None
     assert "SECTORS_JOB=off" in disabled_reason(j, {"SECTORS_JOB": "off"})         # the line still switches it off
     assert evaluate(j, JobState(job="sectors", first_seen_at=ist(2026, 10, 1)), Ctx(now=ist(*SAT, 23, 30), env={"SECTORS_JOB": "off"}, probes={})).state == "disabled"
     assert evaluate(j, JobState(job="sectors", first_seen_at=ist(2026, 10, 1)), Ctx(now=ist(*SAT, 23, 30), env=SEC_ENV, probes={})).state != "disabled"
 
 
 MON = (2026, 11, 2)
+TUE, WED = (2026, 11, 3), (2026, 11, 4)
 
 
-def test_the_sector_job_runs_only_on_weekend_nights_and_never_on_a_weekday():
-    week = 168
-    assert not _sec_due(ist(*FRI, 19, 5), week).due and "weekend nights" in _sec_due(ist(*FRI, 19, 5), week).reason     # weekday evening: no
-    assert not _sec_due(ist(*SAT, 6, 0), week).due                            # Saturday morning (Friday's night shift): no
-    assert not _sec_due(ist(*SAT, 22, 59), week).due
-    assert _sec_due(ist(*SAT, 23, 5), week).due                               # Saturday 23:00: the weekly build
-    assert _sec_due(ist(*SUN, 6, 0), week).due                                # still running through the night shift to 08:00
-    assert not _sec_due(ist(*SUN, 6, 0), 3).due                               # once it has succeeded, nothing more that weekend
-    assert not _sec_due(ist(*SUN, 8, 30), week).due                           # Sunday daytime: no
-    assert _sec_due(ist(*SUN, 23, 30), week).due                              # Sunday night: catch-up when Saturday's did not finish
-    assert _sec_due(ist(*MON, 3, 0), week).due and not _sec_due(ist(*MON, 3, 31), week).due     # last start 03:30, so a 90-minute run ends by 05:00
-    assert not _sec_due(ist(2026, 11, 4, 2, 0), 300).due                      # a weekday night, even with the SLA long past: it waits for the weekend
+def test_the_sector_job_builds_every_morning_on_the_previous_session_before_the_market_opens():
+    assert not _sec_due(ist(*FRI, 19, 5), 14).due and "every morning" in _sec_due(ist(*FRI, 19, 5), 14).reason     # weekday evening: no
+    assert not _sec_due(ist(*SAT, 2, 0), 21).due                              # before 03:30: the night's daily jobs first
+    assert _sec_due(ist(*SAT, 4, 0), 23).due                                  # Saturday morning: Friday's session
+    assert not _sec_due(ist(*SAT, 4, 0), 1).due                               # Friday's session already built
+    assert not _sec_due(ist(*SUN, 6, 0), 25).due                              # built on Saturday morning: no newer session on the weekend
+    assert not _sec_due(ist(*MON, 4, 0), 47).due                              # Monday morning: still Friday's session, already built
+    assert _sec_due(ist(*TUE, 4, 0), 23).due                                  # Tuesday morning: Monday's session
+    assert _sec_due(ist(*TUE, 7, 29), 23).due and not _sec_due(ist(*TUE, 7, 31), 23).due     # last start 07:30, so a 90-minute run ends by 09:00
+    assert not _sec_due(ist(*WED, 2, 0), 300).due                             # never in the night's daily-job hours, even with the SLA long past
+    assert not _sec_due(ist(*WED, 12, 0), 300).due                            # nor in market hours
+    assert _sec_due(ist(*SAT, 23, 5), 168).due                                # the weekend nights stay as a catch-up
+    assert _sec_due(ist(*MON, 3, 0), 168).due
 
 
 def test_a_retry_or_a_continuation_of_the_sector_job_waits_for_the_weekend_night():
@@ -181,6 +195,38 @@ def test_a_retry_or_a_continuation_of_the_sector_job_waits_for_the_weekend_night
     st.forced_at = t                                                          # a freshness force waits too
     assert not evaluate(j, st, Ctx(now=t, env=SEC_ENV, probes={})).due
     assert evaluate(j, st, Ctx(now=ist(*SUN, 23, 1), env=SEC_ENV, probes={})).due
+
+
+def test_the_sector_run_that_reached_its_time_cap_continues_after_the_last_start_until_the_close():
+    # 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): the morning's run started at 06:42 IST, reached its 90-minute cap at 08:12 and its
+    # continuation (due 08:14) waited for the next morning, so the board kept the older session all day (as on 8 Dec). It now continues until 15:30.
+    from finlit.jobs.due import continues_after_hours
+    from finlit.jobs.registry import SECTOR_HOURS
+    assert SECTOR_HOURS.continue_until == (15, 30) and "continues until 15:30" in SECTOR_HOURS.text
+    j = by_name(SEC_ENV)["sectors"]
+    day = (2026, 12, 10)
+    def st(status, started, retry_in_min=2, failures=0):
+        return JobState(job="sectors", first_seen_at=ist(*day, 0, 0) - timedelta(days=30), last_success_at=ist(*day, 0, 0) - timedelta(hours=21),
+                        last_attempt_at=started, last_status=status, consecutive_failures=failures, retry_at=started + timedelta(minutes=90 + retry_in_min))
+    capped = st("timeout", ist(*day, 6, 42))                                  # 06:42 start, cap at 08:12, continuation due at 08:14
+    v = evaluate(j, capped, Ctx(now=ist(*day, 8, 20), env=SEC_ENV, probes={}))
+    assert v.due and "retrying after timeout" in v.reason
+    assert continues_after_hours(j, capped, ist(*day, 15, 29)) and evaluate(j, capped, Ctx(now=ist(*day, 15, 29), env=SEC_ENV, probes={})).due
+    assert not continues_after_hours(j, capped, ist(*day, 15, 30))           # the close: the next session's build takes over the next morning
+    v = evaluate(j, capped, Ctx(now=ist(*day, 15, 31), env=SEC_ENV, probes={}))
+    assert not v.due and v.next_due_at == ist(2026, 12, 11, 3, 30)
+    again = st("timeout", ist(*day, 8, 14))                                   # the continuation reached the cap too: it goes on again
+    assert evaluate(j, again, Ctx(now=ist(*day, 9, 50), env=SEC_ENV, probes={})).due
+    restarted = st("killed", ist(*day, 7, 10))                                # stopped by a restart (a deploy): continues as well
+    assert evaluate(j, restarted, Ctx(now=ist(*day, 9, 0), env=SEC_ENV, probes={})).due
+    failed = st("failed", ist(*day, 6, 42), failures=1)                       # a failure is not a continuation: it waits for the next hours
+    assert not evaluate(j, failed, Ctx(now=ist(*day, 8, 20), env=SEC_ENV, probes={})).due
+    yesterday = st("timeout", ist(2026, 12, 9, 6, 42))                        # only today's run continues
+    assert not continues_after_hours(j, yesterday, ist(*day, 8, 20))
+    # a new build still starts only in the hours: no run today, after 07:30, is not due however old the board is
+    assert not _sec_due(ist(*day, 8, 20), 30).due and not _sec_due(ist(*day, 12, 0), 300).due
+    # every other job with a time rule keeps the old behaviour (no continue_until)
+    assert all(o.time_rule.continue_until is None for o in JOBS.values() if o.time_rule is not None and o.name != "sectors")
 
 
 def test_the_presets_job_always_has_time_to_finish_after_waiting_for_candles():

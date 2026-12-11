@@ -25,16 +25,29 @@ import { useGold } from "../../lib/premium";
 import { usePrismScores, type PrismScoreMap } from "../../lib/prismScores";
 import { PrismChips, PrismPreviewScores, stateOf } from "./prismParts";
 import { FlagIN, Hl, Logo, PriceChange, Range52, ScoreRing, Spark } from "./parts";
+import { SECTIONS, SUGGESTED_PAGES, findPages, nameHit, sectionTitle, type MenuPage } from "../../lib/navMenu";
+import { isNew } from "../../lib/nav";
+import { SectionIcon } from "../nav/parts";
 import "../../styles/search.css";
 import "../../styles/mfup.css";   // task #287: the score chip's band colours (the chip was drawn unstyled in the search box)
 
 type News = { id: number; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; sentiment?: Sentiment | null };
+import { afterDot, capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 const PLACEHOLDER: Record<Tab, string> = {
-  all: "Search stocks, mutual funds, ETFs and news", stocks: "Company name, NSE symbol or BSE code", mf: "Fund name or fund house, e.g. flexi cap, SBI",
+  all: "Search stocks, mutual funds, ETFs, news and pages", stocks: "Company name, NSE symbol or BSE code", mf: "Fund name or fund house, e.g. flexi cap, SBI",
+  pages: "Find a page: screener, XIRR, results…",   // task #499 (developer file 43, Part I)
   etf: "ETF name or symbol, e.g. NIFTYBEES, gold", news: "Company or headline (3 letters or more)", global: "Global markets are coming soon",
 };
 
 const PAGE = 40;
+/** Task #499: the Pages tab carries a NEW tag for 30 days from launch (the site's rule for new things, task #136). */
+const PAGES_ADDED = "2026-12-04";   // task #542 item 17: the Pages tab's "New" shows for 14 days from the day it was added
+/** A page as a search row: under its section's heading (Pages tab, nothing typed) its line is the second line; elsewhere its section is, with the PAGE tag. */
+const pageItem = (p: MenuPage, grouped = false): Item => ({ kind: "page", key: "page:" + p.to, title: p.label, sub: grouped ? p.sub : sectionTitle(p.gid), href: p.to, gid: p.gid, desc: p.sub, grouped, tag: "Page" });
+/** Task #640 (E6): a Learn doc as a search row: a page row in the Learn section, tagged Doc, its line the doc's family and level. */
+const docItems = (rows: { kind: string; title: string; to: string | null; sub: string }[] | undefined): Item[] =>
+  (rows || []).filter((r) => r.kind === "doc" && r.to).map((r) => ({ kind: "page", key: "doc:" + r.to, title: r.title, sub: r.sub, href: r.to!, gid: "learn", desc: r.sub, tag: "Doc" }));
 /** Every listed company, largest first, those with a price ahead of those without (a preview build holds quotes for only a few). */
 function allStocks(rows: readonly SearchRow[] | undefined, q: Map<string, { price: number | null }>): SearchRow[] {
   const all = (rows || []).filter((r) => !r[0].startsWith("^"));
@@ -74,26 +87,26 @@ function fundItems(rows: FundRow[] | undefined, logos: Quotes["amcLogos"] | unde
     const stem = fundStem(r.name);
     if (seen.has(stem) && r.plan !== "Direct") continue;
     seen.set(stem, {
-      kind: "mf", key: "mf:" + r.code, title: stem, sub: [r.amc?.replace(/ Mutual Fund$/i, ""), r.category?.replace(/^.*?-\s*/, "")].filter(Boolean).join(" · "),
-      href: `/funds/${r.code}`, price: r.nav, chg: r.change, date: r.navDate, logo: amcLogo(r.amc, logos), tag: "Fund", meta: `${r.plan} · ${r.option || r.optionClass}`,
+      kind: "mf", key: "mf:" + r.code, title: stem, sub: [r.amc?.replace(/ Mutual Fund$/i, ""), r.category?.replace(/^.*?-\s*/, "")].filter(Boolean).map(afterDot).join(" · "),
+      href: `/funds/${r.code}`, price: r.nav, chg: r.change, date: r.navDate, logo: amcLogo(r.amc, logos), tag: "Fund", meta: `${r.plan} · ${capFirst(r.option || r.optionClass)}`,
       metrics: [{ label: "1Y return", value: r.r1y }, { label: "5Y a year", value: r.r5y }],
     });
   }
   return [...seen.values()];
 }
 const etfItems = (rows: EtfItem[] | undefined, logos: Quotes["amcLogos"] | undefined): Item[] => (rows || []).map((r) => ({
-  kind: "etf", key: "etf:" + r.symbol, title: r.name, sub: [r.symbol, r.categoryLabel].filter(Boolean).join(" · "), href: `/etfs/${encodeURIComponent(r.symbol)}`,
+  kind: "etf", key: "etf:" + r.symbol, title: r.name, sub: [r.symbol, r.categoryLabel].filter(Boolean).map(afterDot).join(" · "), href: `/etfs/${encodeURIComponent(r.symbol)}`,
   price: r.price, chg: r.changePct, date: r.priceDate, logo: amcLogo(r.fundHouse, logos), tag: "ETF", meta: r.fundHouse || undefined,
   metrics: [{ label: "1Y return", value: r.ret1y }, { label: "From 52W high", value: r.from52 }],
 }));
 const newsItems = (rows: News[] | undefined): Item[] => (rows || []).map((n) => ({
-  kind: "news", key: "news:" + n.id, title: n.title, sub: [n.company, dateIN(n.date, { day: "numeric", month: "short" }), n.sentiment ? (isReading(n.sentiment) ? `Sentiment ${fmtScore(n.sentiment.score)} ${SENT_WORD[n.sentiment.band]}` : ROUTINE_WORD) : null].filter(Boolean).join(" · "),   // task #365
+  kind: "news", key: "news:" + n.id, title: n.title, sub: [n.company, dateIN(n.date, { day: "numeric", month: "short" }), n.sentiment ? (isReading(n.sentiment) ? `Sentiment ${fmtScore(n.sentiment.score)} ${SENT_WORD[n.sentiment.band]}` : ROUTINE_WORD) : null].filter(Boolean).map(afterDot).join(" · "),   // task #365
   href: n.link || (n.symbol ? `/stocks/${encodeURIComponent(n.symbol)}` : "/news"), external: !!n.link, tag: n.category || "News", meta: n.source || undefined,
 }));
 
-export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { open: boolean; onClose: () => void; startTab?: "all" | "pages"; req?: number }) {
   const [q, setQ] = useState("");
-  const [tab, setTab] = useState<Tab>("all");
+  const [tab, setTab] = useState<Tab>(startTab);
   const [sel, setSel] = useState(0);
   const [filter, setFilter] = useState<StockFilter>(NO_FILTER);   // sector and market-cap choices: they narrow the stock rows of the All and Stocks tabs
   const [menu, setMenu] = useState<"sector" | "cap" | "industry" | null>(null);
@@ -133,6 +146,8 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   const wants = (k: Tab) => open && tab !== "global" && (tab === "all" || tab === k);
   const mfQ = useQuery<FundList>({ queryKey: ["gs", "mf", dq], queryFn: () => mfGet(`/api/mf?q=${encodeURIComponent(dq)}&size=12`), enabled: wants("mf") && dq.length >= 2, staleTime: 120_000, placeholderData: keepPreviousData, retry: 0 });
   const etfQ = useQuery<EtfList>({ queryKey: ["gs", "etf", dq], queryFn: () => etfGet(`/api/etf?q=${encodeURIComponent(dq)}&limit=8&sort=turnover&order=desc`), enabled: wants("etf") && dq.length >= 2, staleTime: 120_000, placeholderData: keepPreviousData, retry: 0 });
+  // task #640 (spec 8, E6): the Learn docs sit next to the companies; the server maps plain words to docs ("retail inflation" -> CPI)
+  const docQ = useQuery<{ results: { kind: string; title: string; to: string | null; sub: string }[] }>({ queryKey: ["gs", "learn", dq], queryFn: () => apiGet(`/api/learn/search?q=${encodeURIComponent(dq)}`), enabled: wants("pages") && dq.length >= 2, staleTime: 300_000, placeholderData: keepPreviousData, retry: 0 });
   const newsQ = useQuery<{ items: News[] }>({ queryKey: ["gs", "news", dq], queryFn: () => apiGet(`/api/feed?kind=news&q=${encodeURIComponent(dq)}&limit=8`), enabled: wants("news") && dq.length >= 3, staleTime: 120_000, placeholderData: keepPreviousData, retry: 0 });
   // what each tab shows before anything is typed
   const hotMf = useQuery<HotList>({ queryKey: ["mf", "hot"], queryFn: () => mfGet("/api/mf/hot"), enabled: open && tab === "mf" && !q, staleTime: 300_000, retry: 0 });
@@ -142,21 +157,29 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   useEffect(() => {
     if (!open) return;
     back.current = document.activeElement as HTMLElement | null;
-    setQ(""); setSel(0); setTab("all"); setFilter(NO_FILTER); setMenu(null);
+    setQ(""); setSel(0); setTab(startTab); setFilter(NO_FILTER); setMenu(null);
     const t = window.setTimeout(() => input.current?.focus(), 20);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { window.clearTimeout(t); document.body.style.overflow = prev; back.current?.focus?.(); };
-  }, [open]);
+  }, [open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Ctrl / (or Ctrl K) while the box is already open: switch to that tab
+  useEffect(() => { if (open && req) { setTab(startTab); input.current?.focus(); } }, [req]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const sections = useMemo<Section[]>(() => {
     const rows = idx.data?.rows;
     const s = q.trim();
     if (tab === "global") return [];
+    // task #499: the Pages tab: every page under its section's heading, or the pages matching what is typed (name, line, section)
+    if (tab === "pages") {
+      if (!s) return SECTIONS.map((g) => ({ id: "pg-" + g.id, title: g.title, items: g.pages.map((pg) => pageItem(pg, true)) }));
+      const hit = findPages(s), docs = dq.length >= 2 ? docItems(docQ.data?.results) : [];
+      return [...(hit.length ? [{ id: "pages", title: "Pages", items: hit.map((pg) => pageItem(pg)) }] : []), ...(docs.length ? [{ id: "docs", title: "Learn docs", items: docs }] : [])];
+    }
     const stockHits = (n: number) => searchStocks(rows, s, n, mineSet, keep, idx.data?.isin);
     if (!s && fOn) {          // a filter replaces recent visits and movers: the list is the filtered companies, largest market value first
       const got = filterStocks(idx.data, "", filter, cap, mineSet);
-      return got.rows.length ? [{ id: "filtered", title: `${filterNoun(filter)} · largest first`, items: got.rows.map((r) => stockItem(r, qmap, mineSet)) }] : [];
+      return got.rows.length ? [{ id: "filtered", title: `${filterNoun(filter)} · Largest first`, items: got.rows.map((r) => stockItem(r, qmap, mineSet)) }] : [];
     }
     if (!s) {
       const vs = (JSON.parse(recent) as Visit[]).filter((v) => tab === "all" || (tab === "stocks" && v.k === "stock") || v.k === tab).map((v): Item | null => {
@@ -167,9 +190,10 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
       if (vs.length) out.push({ id: "recent", title: "Recently visited", items: vs });
       if (tab === "all" || tab === "stocks") {
         const movers = moversToday(rows, qmap, today, 6).map((r) => stockItem(r, qmap, mineSet));
-        if (movers.length) out.push({ id: "movers", title: "Moving most today · largest 200 companies", items: movers });
+        if (movers.length) out.push({ id: "movers", title: "Moving most today · Largest 200 companies", items: movers });
+        if (tab === "all") out.push({ id: "pages", title: "Pages", items: SUGGESTED_PAGES.map((pg) => pageItem(pg)), more: { tab: "pages", label: "All pages" } });   // task #499: four suggested pages
         const every = allStocks(rows, qmap);
-        out.push({ id: "largest", title: `All listed companies · largest first`, items: every.slice(0, cap).map((r) => stockItem(r, qmap, mineSet)) });
+        out.push({ id: "largest", title: `All listed companies · Largest first`, items: every.slice(0, cap).map((r) => stockItem(r, qmap, mineSet)) });
       }
       if (tab === "mf") out.push({ id: "hot", title: "Largest funds by assets", items: fundItems(hotMf.data?.items, logos).slice(0, 8) });
       if (tab === "etf") out.push({ id: "hot", title: "Most traded ETFs", items: etfItems(hotEtf.data?.items, logos) });
@@ -185,8 +209,16 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
     if (tab === "news") return news.length ? [{ id: "news", title: "News", items: news }] : [];
     const hits = stockHits(8);
     const best = hits[0] && hits[0].rank >= 880 ? stockItem(hits[0].row, qmap, mineSet) : null;
-    return allSections(hits.map((h) => stockItem(h.row, qmap, mineSet)), best, funds, etfs, news);
-  }, [idx.data, q, dq, tab, cap, filter, fOn, keep, qmap, mineSet, recent, bySym, logos, today, mfQ.data, etfQ.data, newsQ.data, hotMf.data, hotEtf.data, latest.data]);
+    const secs = allSections(hits.map((h) => stockItem(h.row, qmap, mineSet)), best, funds, etfs, news);
+    const docs = dq.length >= 2 ? docItems(docQ.data?.results) : [];
+    const at = secs.findIndex((x) => x.id !== "best" && x.id !== "stocks");     // right after the companies
+    if (docs.length) secs.splice(at < 0 ? secs.length : at, 0, { id: "docs", title: "Learn docs", items: docs.slice(0, 4) });
+    // task #499: up to 6 matching pages; when a page's own name holds the words and no stock is a clear hit, the pages come first ("xirr" + Enter opens it)
+    const pg = findPages(s).slice(0, 6);
+    if (!pg.length) return secs;
+    const pageSec: Section = { id: "pages", title: "Pages", items: pg.map((x) => pageItem(x)), more: { tab: "pages", label: "All page matches" } };
+    return !best && pg.some((x) => nameHit(s, x)) ? [pageSec, ...secs] : [...secs, pageSec];
+  }, [idx.data, q, dq, tab, cap, filter, fOn, keep, qmap, mineSet, recent, bySym, logos, today, mfQ.data, etfQ.data, newsQ.data, docQ.data, hotMf.data, hotEtf.data, latest.data]);
 
   useEffect(() => { setCap(PAGE); }, [q, tab, open, filter]);
   const total = useMemo(() => {
@@ -235,17 +267,17 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   const n = items.length;
   const phrase = filterPhrase(filter), noun = filterNoun(filter, total), asked = q.trim() ? ` matching “${q.trim()}”` : "";
   const filteredList = fOn && (tab === "stocks" || !q.trim());
-  const status = fOn && filteredList && total > 0 && !waiting ? (more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} ${noun}${asked} · keep scrolling` : `Showing all ${total.toLocaleString("en-IN")} ${noun}${asked}`)
-    : fOn && !filteredList && n && !waiting && !busy ? `${n} result${n === 1 ? "" : "s"} · stocks limited to ${phrase}`
-    : tab === "global" ? "Global markets are coming soon." : more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} companies · keep scrolling` : !q ? "" : waiting || busy ? "Searching…" : n ? `${n} result${n === 1 ? "" : "s"}` : "No matches";
+  const status = fOn && filteredList && total > 0 && !waiting ? (more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} ${noun}${asked} · Keep scrolling` : `Showing all ${total.toLocaleString("en-IN")} ${noun}${asked}`)
+    : fOn && !filteredList && n && !waiting && !busy ? `${n} result${n === 1 ? "" : "s"} · Stocks limited to ${phrase}`
+    : tab === "global" ? "Global markets are coming soon." : tab === "pages" ? `${n} page${n === 1 ? "" : "s"}` : more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} companies · Keep scrolling` : !q ? "" : waiting || busy ? "Searching…" : n ? `${n} result${n === 1 ? "" : "s"}` : "No matches";
   let i = -1;
   return (
     <>
       <div className="scrim gs-scrim" onClick={onClose} />
-      <div className="gs" role="dialog" aria-modal="true" aria-label="Search stocks, funds, ETFs and news" onKeyDown={(e) => { if (e.key === "Escape" && e.target !== input.current) onClose(); }}>
+      <div className="gs" role="dialog" aria-modal="true" aria-label="Search stocks, funds, ETFs, news and pages" onKeyDown={(e) => { if (e.key === "Escape" && e.target !== input.current) onClose(); }}>
         <div className="gs-top">
           <div className="gs-in">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <Icon name="search" size={20} />
             <input ref={input} className="gs-q" value={q} placeholder={PLACEHOLDER[tab]} autoComplete="off" spellCheck={false} readOnly={tab === "global"}
               role="combobox" aria-expanded={n > 0} aria-controls="gsList" aria-autocomplete="list" aria-activedescendant={cur ? `gs-o-${sel}` : undefined}
               onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} />
@@ -257,8 +289,8 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
             {TABS.map((t) => (
               <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? "on" : ""} tabIndex={-1}
                 onClick={() => { setTab(t.key); input.current?.focus(); }}>
-                {t.key === "global" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>}
-                {t.label}{t.key === "global" && <em>Soon</em>}
+                {t.key === "global" && <Icon name="globe" size={16} />}
+                {t.label}{t.key === "global" && <em>Soon</em>}{t.key === "pages" && isNew({ added: PAGES_ADDED }) && <em className="gs-tab-new">New</em>}
               </button>
             ))}
           </div>
@@ -267,9 +299,9 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
         <div className="gs-body">
           <div className="gs-list" id="gsList" role="listbox" aria-label="Results" ref={list} onScroll={grow}>
             {tab === "global" ? <GlobalSoon /> : null}
-            {tab !== "global" && idx.isLoading && <Skeleton />}
-            {tab !== "global" && idx.isError && <p className="gs-empty">Search is unavailable right now. Please try again in a moment.</p>}
-            {tab !== "global" && !idx.isLoading && !n && (
+            {tab !== "global" && tab !== "pages" && idx.isLoading && <Skeleton />}
+            {tab !== "global" && tab !== "pages" && idx.isError && <p className="gs-empty">Search is unavailable right now. Please try again in a moment.</p>}
+            {tab !== "global" && (tab === "pages" || !idx.isLoading) && !n && (
               fOn && !(q && (waiting || busy)) ? <FilterEmpty q={q.trim()} noun={filterNoun(filter, 2)} filter={filter} onFilter={(f) => { setFilter(f); input.current?.focus(); }} />
                 : q ? (waiting || busy ? <Skeleton rows={3} /> : <NoMatch q={q} tab={tab} onTab={setTab} />)
                 : tab === "mf" || tab === "etf" || tab === "news" ? <Skeleton rows={4} /> : <p className="gs-empty">Type a company, fund or ETF name.</p>
@@ -285,11 +317,12 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               </div>
             ))}
           </div>
-          {cur && tab !== "global" && <Preview it={cur} gold={gold} prism={prism} today={today} onOpen={() => pick(cur)} onClose={onClose} />}
+          {cur && tab !== "global" && cur.kind === "page" && <PagePreview it={cur} onOpen={() => pick(cur)} />}
+          {cur && tab !== "global" && cur.kind !== "page" && <Preview it={cur} gold={gold} prism={prism} today={today} onOpen={() => pick(cur)} onClose={onClose} />}
         </div>
         <div className="gs-foot">
           <span className="gs-keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open <kbd>Tab</kbd> switch filter <kbd>Esc</kbd> {q ? "clear" : "close"}</span>
-          <span className="gs-src" role="status" aria-live="polite">{status || (idx.data ? `${idx.data.rows.length.toLocaleString("en-IN")} listed companies · information only, not advice` : "")}</span>
+          <span className="gs-src" role="status" aria-live="polite">{status || (tab === "pages" ? "" : idx.data ? `${idx.data.rows.length.toLocaleString("en-IN")} listed companies · Information only, not advice` : "")}</span>
         </div>
       </div>
     </>
@@ -297,6 +330,15 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 }
 
 function Row({ fs, fsBusy = false, it, gold, prism, q, today, id, active, index, best, onHover, onPick }: { fsBusy?: boolean; it: Item; gold: boolean; prism: PrismScoreMap; q: string; today: string; id: string; active: boolean; index: number; best: boolean; onHover: () => void; onPick: (it: Item, newTab?: boolean) => void; fs?: import("../../lib/mfScore").ScoreItem }) {
+  // task #499: a page: its section's tile, its name and one line (its line under its section's heading, else its section with the PAGE tag)
+  if (it.kind === "page") return (
+    <div id={id} data-i={index} role="option" aria-selected={active} className={`gs-row k-page${it.grouped ? " is-grouped" : ""}${active ? " on" : ""}`} onMouseMove={active ? undefined : onHover}
+      onClick={(e) => onPick(it, e.ctrlKey || e.metaKey)} onAuxClick={(e) => { if (e.button === 1) onPick(it, true); }}>
+      <span className="gs-ptile" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={16} /></span>
+      <span className="gs-main"><span className="gs-t"><Hl text={it.title} q={q} /></span><span className="gs-s"><span className="gs-sub">{it.sub}</span></span></span>
+      {!it.grouped && <span className="gs-tag t-page">{it.tag || "Page"}</span>}
+    </div>
+  );
   return (
     <div id={id} data-i={index} data-sym={gold && it.kind === "stock" ? it.sub : undefined} role="option" aria-selected={active} className={`gs-row k-${it.kind}${gold && it.kind === "stock" ? " pz" : ""}${gold && it.kind === "mf" ? " fsc" : ""}${active ? " on" : ""}${best ? " best" : ""}`} onMouseMove={active ? undefined : onHover}
       onClick={(e) => onPick(it, e.ctrlKey || e.metaKey)} onAuxClick={(e) => { if (e.button === 1) onPick(it, true); }}>
@@ -313,7 +355,7 @@ function Row({ fs, fsBusy = false, it, gold, prism, q, today, id, active, index,
       {it.kind !== "news" && <PriceChange price={it.price} chg={it.chg} date={it.date} today={today} unit={it.kind === "mf" ? "NAV ₹" : "₹"} />}
       {gold && it.kind === "mf" && <FundScoreCol item={fs} busy={fsBusy} />}
       {it.kind === "stock" ? (gold ? <PrismChips state={stateOf(prism, it.sub)} /> : <ScoreRing band="locked" />) : it.kind !== "news" ? <span className="gs-score gs-none gs-metric">{metricBadge(it)}</span> : null}
-      <span className={`gs-tag t-${it.kind}`}>{it.kind === "news" ? (it.tag || "News") : KIND_LABEL[it.kind]}{it.external && <svg viewBox="0 0 24 24" aria-label="opens the source"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>}</span>
+      <span className={`gs-tag t-${it.kind}`}>{it.kind === "news" ? (it.tag || "News") : KIND_LABEL[it.kind]}{it.external && <Icon name="external" size={16} title="opens the source" />}</span>
     </div>
   );
 }
@@ -344,7 +386,7 @@ function Preview({ it, gold, prism, today, onOpen, onClose }: { it: Item; gold: 
     <aside className="gs-pre" aria-label="Preview">
       <div className="gs-pre-h">
         <Logo src={it.logo} name={it.title} kind={it.kind} size={56} />
-        <div><b>{it.title}</b><small>{it.kind === "stock" ? [it.sub, sum?.profile.sector].filter(Boolean).join(" · ") : it.sub}</small></div>
+        <div><b>{it.title}</b><small>{it.kind === "stock" ? [it.sub, sum?.profile.sector].filter(Boolean).map(afterDot).join(" · ") : it.sub}</small></div>
       </div>
       {it.kind !== "news" && <div className="gs-pre-px"><PriceChange price={sum?.quote.price ?? it.price} chg={sum?.quote.changePct ?? it.chg} date={it.date} today={today} unit={it.kind === "mf" ? "NAV ₹" : "₹"} /></div>}
       {sum && <Spark values={sum.sparkline.c} up={up} />}
@@ -367,6 +409,16 @@ function Preview({ it, gold, prism, today, onOpen, onClose }: { it: Item; gold: 
   );
 }
 
+/** Task #499: a page's preview: its tile, name, section and full line, and the gold "Open {page}" button. */
+function PagePreview({ it, onOpen }: { it: Item; onOpen: () => void }) {
+  return (
+    <aside className="gs-pre gs-pre-page" aria-label="Preview">
+      <div className="gs-pre-h"><span className="gs-ptile is-big" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={24} /></span><div><b>{it.title}</b><small>{sectionTitle(it.gid ?? "")}</small></div></div>
+      <p className="gs-pre-desc">{it.desc}</p>
+      <button type="button" className="gs-open" onClick={onOpen}>Open {it.title} <span aria-hidden="true">→</span></button>
+    </aside>
+  );
+}
 function Skeleton({ rows = 5 }: { rows?: number }) {
   return <div className="gs-skel" aria-hidden="true">{Array.from({ length: rows }, (_, k) => <div key={k} className="gs-sk"><i /><span><b /><em /></span><u /></div>)}</div>;
 }

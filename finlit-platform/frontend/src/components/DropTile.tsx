@@ -8,8 +8,9 @@ import "../styles/droptile.css";
 export type TileTone = "good" | "mixed" | "bad" | "plain";
 export type TileAccent = "green" | "blue" | "gold" | "red" | "ink";
 
-export function DropTile({ label, value, unit, sub, tone = "plain", accent = "ink", pill, bar, more, moreLabel, testId }: {
-  label: ReactNode; value: ReactNode; unit?: ReactNode; sub?: ReactNode; tone?: TileTone; accent?: TileAccent;
+export function DropTile({ label, info, value, unit, sub, tone = "plain", accent = "ink", pill, bar, more, moreLabel, testId }: {
+  /** The tile's name; `info` is its i (an InfoButton), kept 6 px after the name's last word and on that word's line (task #542 follow-up). */
+  label: ReactNode; info?: ReactNode; value: ReactNode; unit?: ReactNode; sub?: ReactNode; tone?: TileTone; accent?: TileAccent;
   pill?: { text: string; tone: TileTone } | null; bar?: ReactNode; more?: ReactNode; moreLabel?: string; testId?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -25,7 +26,7 @@ export function DropTile({ label, value, unit, sub, tone = "plain", accent = "in
   }, [open]);
   return (
     <div className={"dtl dtl-" + accent + (open ? " open" : "")} ref={box} data-testid={testId}>
-      <p className="dtl-k">{label}</p>
+      <p className="dtl-k">{label}{info && <span className="dtl-ke">{info}</span>}</p>
       <p className="dtl-v"><b className={"dtl-n dtl-" + tone}>{value}</b>{unit && <span className="dtl-u">{unit}</span>}{pill && <span className={"dtl-pill dtl-" + pill.tone}>{pill.text}</span>}</p>
       {bar}
       {sub && <p className="dtl-sub">{sub}</p>}

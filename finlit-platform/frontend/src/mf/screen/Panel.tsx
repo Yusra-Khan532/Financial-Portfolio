@@ -5,7 +5,7 @@
 // choices are on (task #369: none on arrival), the first five open; on a phone the groups fold behind one button, "Show the 17 filter groups".
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Icon } from "../../lib/icons";
-import { nf } from "../../lib/format";
+import { fmtMonth, nf } from "../../lib/format";
 import { isBoolMap, loadUi, saveUi } from "../../lib/persist";
 import { CheckRow, FilterGroup, SearchBox } from "../../components/screener/FilterGroup";
 import {
@@ -16,6 +16,7 @@ import { rangeOf, toggleIn, useStockSearch, withRange, withScore, type SQ, type 
 import { RangeFilter } from "./RangeFilter";
 import "../../styles/task358.css";   // task #358: the section headings and the score sliders
 import "../../styles/task372.css";   // task #372: section headings above the group titles, the score group's crown
+import "../../styles/task455.css";   // task #455: the section headings in green, as on every other filter panel
 import { ScoreFilters, scoreOn } from "./ScoreFilter";
 
 
@@ -28,7 +29,7 @@ export const GROUPS: { id: string; title: string; words: string }[] = [
   { id: "subcat", title: "Sub-category", words: "sub-category subcategory category index funds sectoral thematic fof fund of funds liquid flexi cap elss tax saver gilt overnight arbitrage" },
   { id: "plan", title: "Plan, option and status", words: "plan direct regular option growth idcw dividend instrument etf mutual fund status still publishing stopped freshness family" },
   { id: "risk", title: "Risk", words: "risk volatility downside deviation biggest fall worst fall worst month worst 12 months falling month time below high downside capture sharpe" },
-  { id: "returns", title: "Returns", words: "returns return 1 year 3 years 5 years sip xirr category median rank short-term change calendar year monthly gain months ahead track record" },
+  { id: "returns", title: "Returns", words: "returns return 1 year 3 years 5 years category median rank short-term change calendar year monthly gain months ahead track record" },
   { id: "cost", title: "Cost", words: "cost expense expense ratio ter regular direct gap fee share exit load" },
   { id: "size", title: "Size and age", words: "size aum fund size assets age launch date net assets rank by size share" },
   { id: "house", title: "Fund house", words: "fund house amc asset management company fund house size" },
@@ -75,7 +76,6 @@ const calendarFig = (run: string | null | undefined): Fig => {
 };
 const RETURN_FIGS: Fig[] = [
   { field: "", label: "Return", tabs: [{ v: "1y", label: "1Y", field: "r1y" }, { v: "3y", label: "3Y", field: "r3y" }, { v: "5y", label: "5Y", field: "r5y" }] },
-  { field: "", label: "SIP return (XIRR)", tabs: [{ v: "3y", label: "3Y", field: "sip3y" }, { v: "5y", label: "5Y", field: "sip5y" }] },
   { field: "", label: "Against category median", tabs: [{ v: "1y", label: "1Y", field: "ex1y" }, { v: "3y", label: "3Y", field: "ex3y" }, { v: "5y", label: "5Y", field: "ex5y" }] },
   { field: "", label: "Short-term change", tabs: [{ v: "1d", label: "1 day", field: "r1d" }, { v: "1m", label: "1M", field: "r1m" }, { v: "6m", label: "6M", field: "r6m" }] },
   calendarFig(null),   // the panel relabels the tabs with the years of the latest run
@@ -121,6 +121,17 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
   };
   const nr = (fields: string[]) => fields.filter((f) => f in q.rng).length;
   const [fig, setFig] = useUiState<Record<string, string>>("mfscreen.figs", {});
+  /** Task #459 (team, 28 Nov 2026): picking a figure chip (Asset split "Other", Risk "Worst month" …) swaps the slider under the chips, and in a short
+   *  page that slider landed below the filter box's bottom edge with its heading cut in half. Once it has drawn, the box scrolls just enough to show the
+   *  whole slider block ("nearest": nothing moves when it is already in view). */
+  const revealSlider = (chip: HTMLElement) => {
+    const chips = chip.closest(".mfs-chips");
+    window.setTimeout(() => {
+      let el = chips?.nextElementSibling ?? null;
+      while (el && !el.classList.contains("mfs-rf")) el = el.nextElementSibling;
+      el?.scrollIntoView?.({ block: "nearest" });
+    }, 0);
+  };
   /** A group whose chips pick the figure the slider works on, and whose tabs pick the period (spec section 1). */
   const figured = (id: string, figs: Fig[], tabLabel = "Period") => {
     const cur = figs.find((f) => f.label === fig[id]) ?? figs[0];
@@ -130,7 +141,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
       <>
         <div className="fgx-chips mfs-chips" role="group" aria-label="Which figure the slider works on">
           {figs.map((f) => { const on = f.label === cur.label, act = fieldsOf([f]).some((x) => x in q.rng); return (
-            <button key={f.label} type="button" className={"fgx-chip" + (on ? " is-on" : "") + (act && !on ? " has-set" : "")} aria-pressed={on} onClick={() => setFig({ ...fig, [id]: f.label })}>{on && <i aria-hidden="true">&#10003;</i>}{f.label}{act && <b className="mfs-dot" aria-label="has a range set" />}</button>); })}
+            <button key={f.label} type="button" className={"fgx-chip" + (on ? " is-on" : "") + (act && !on ? " has-set" : "")} aria-pressed={on} onClick={(e) => { setFig({ ...fig, [id]: f.label }); if (!on) revealSlider(e.currentTarget); }}>{on && <i aria-hidden="true">&#10003;</i>}{f.label}{act && <b className="mfs-dot" aria-label="has a range set" />}</button>); })}
         </div>
         {cur.tabs && <Tabs label={tabLabel} value={tab!.v} items={cur.tabs.map((t) => ({ v: t.v, label: t.label }))} onPick={(v) => setFig({ ...fig, [id + ":t"]: v })} />}
         {rf(field)}
@@ -155,7 +166,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
     <div className="mfs-panel" ref={box}>
       <div className="mfs-find" role="search">
         <label className="sr-only" htmlFor="mfs-find-in">Find a filter</label>
-        <input id="mfs-find-in" type="search" className="mfs-find-in" placeholder="Find a filter, e.g. expense, ELSS, worst fall…" value={find} autoComplete="off"
+        <input id="mfs-find-in" type="search" className="mfs-find-in" placeholder="Find a filter, e.g. ELSS" value={find} autoComplete="off"
           onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hit) { e.preventDefault(); reveal(hit.id, true); } }} aria-describedby="mfs-find-say" />
         <p id="mfs-find-say" className="mfs-find-say" role="status">{find.trim().length >= 2 ? (hit ? <>Opened <b>{hit.title}</b>. Press Enter to go to it.</> : <>No filter matches “{find.trim()}”.</>) : null}</p>
       </div>
@@ -167,7 +178,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
       <FilterGroup id="score" icon="crown" title="FinLit Mutual Fund Score" active={scoreOn(q.sc)} meta={canScore ? undefined : <span className="mfs-soon-n"><Icon name="lock" /> Gold</span>} {...og("score")}>
         <ScoreFilters sc={q.sc} canScore={canScore} onSet={(f, lo, hi) => set((s) => withScore(s, f, lo, hi))} />
       </FilterGroup>
-      <p className="mfs-sec" id="mfs-sec-start">Start here · what and how</p>
+      <p className="mfs-sec" id="mfs-sec-start">Start here · What and how</p>
       <FilterGroup id="type" title="Type and category" active={q.group ? 1 : 0} {...og("type")}>
         <Tabs label="Type" value={q.group} onPick={(v) => upd({ group: v === q.group ? "" : v, subs: v === q.group ? q.subs : [] })}
           items={[{ v: "", label: "All" }, ...TYPE_OPTS.map((t) => ({ v: t.v, label: `${t.label}${fac ? ` ${nf(typeCounts[t.v] ?? 0, 0)}` : ""}`, off: (typeCounts[t.v] ?? 1) === 0 && q.group !== t.v }))]} />
@@ -301,7 +312,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
         {fac && !fac.tags.some((t) => t.n > 0) && <p className="fgx-note">No tagged fund in this result{fac.built.rows === 0 ? ": the nightly job that works tags out has not run yet" : ""}.</p>}
       </FilterGroup>
       <FilterGroup id="market" title="Category market view" active={nr(fieldsOf(MARKET_FIGS)) + q.cflow.length + q.cstreak.length + q.csize.length} {...og("market")}>
-        <p className="fgx-hint">What the fund's whole category is doing, from AMFI's monthly category report{fac?.built.flowMonth ? ` (${fac.built.flowMonth.slice(0, 7)})` : ""}. It says nothing about the fund itself.</p>
+        <p className="fgx-hint">What the fund's whole category is doing, from AMFI's monthly category report{fac?.built.flowMonth ? ` (${fmtMonth(fac.built.flowMonth.slice(0, 7))})` : ""}. It says nothing about the fund itself.</p>
         <Sub>Category net flow, last month</Sub>
         <Chips opts={CFLOW_OPTS} sel={q.cflow} counts={fac?.cflow} onToggle={tog("cflow")} label="Category net flow, last month" />
         <Sub>Inflow streak</Sub>

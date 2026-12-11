@@ -9,6 +9,10 @@
 /* Corners, type, widths and controls. `:root[data-theme]` gives these the same weight as the older theme layers' blocks, and
    loading later makes them win (calm.css used to set --r-card: 16px here). */
 :root, :root[data-theme] {
+  /* Task #508: every (i) button, wherever it is, reads clearly: the letter in the secondary text colour, the ring in the same colour at 72%
+     (about 4.5:1 on the light site and 7:1 on the dark one, against 2.1:1 and 2.5:1 before). --muted changes with the theme, so these follow it. */
+  --ui-info-ink: var(--muted);
+  --ui-info-ring: color-mix(in srgb, var(--muted) 72%, transparent);
   /* Corners: four values, nothing else (plus 50% for round icon buttons and avatars) */
   --ui-r-mark: 4px;      /* marks under 32px tall: heat squares, tags inside table rows */
   --r-ctl: 12px;         /* buttons, inputs, small cards */
@@ -26,6 +30,7 @@
   --ui-fs-title-marketing: var(--ui-fs-64);  /* home, about, plans, services */
   --ui-fs-h2: var(--fs-24);
   --ui-fs-h2-marketing: var(--fs-40);
+  --ui-fs-h2-compact: var(--fs-20);         /* a block's own title inside a tool page (Ready-made screens, task #504) */
   --ui-fs-h3: var(--fs-16);
   --ui-fw-regular: 400;  --ui-fw-medium: 500;  --ui-fw-semibold: 600;  --ui-fw-bold: 700;   /* no 300, 650, 800, 900 */
 
@@ -54,6 +59,7 @@
   --btn-fg: #FFFDF7;
   --btn-hover: #1F6B49;  /* the site's existing darker step of the same green (light --gain), not a new colour */
   --bg-elevated: var(--s1);   /* was #fff. Light only: in dark it is already --s3 (site-green.css), used for pop-ups */
+  --ui-c1-ink: #1f5fae;          /* task #502 C6: the chart blue (--c1) as small text on a light card; --c1 itself is 3.5:1, this is 6.1:1 */
 }
 :root[data-theme="dark"],
 :root:not([data-theme="light"]) {
@@ -106,6 +112,17 @@
   --ui-heat-scale: .66;
 }
 
+/* Task #642 (Global Desk Part 17, /world/sectors): the sector heat map's ONE-hue ramp, five ordinal steps from weak to strong, chosen per
+   theme and checked with the dataviz validator (--ordinal): light on the card #FCFAF5 (step 1 at 2.31:1), dark on #121317 (step 1 at 2.65:1).
+   Used only by styles/world-sectors.css. */
+:root, :root[data-theme="light"] {
+  --ui-wsh-s1: #6aabf1; --ui-wsh-s2: #338ced; --ui-wsh-s3: #2370cd; --ui-wsh-s4: #1757ac; --ui-wsh-s5: #0e3d7e;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-wsh-s1: #1757ac; --ui-wsh-s2: #2370cd; --ui-wsh-s3: #338ced; --ui-wsh-s4: #6aabf1; --ui-wsh-s5: #9dc8f7;
+}
+
 /* Task #385 (Equity portfolio, developer file 33): the small crown on the four score cards marks FinLit's own model. Gold #b8892b in light,
    #d9b96c in dark, with its ink. Used only by the crown (portfolio/pack/eq385.css). */
 :root, :root[data-theme="light"] {
@@ -116,6 +133,57 @@
 :root:not([data-theme="light"]) {
   --ui-crown: #d9b96c;
   --ui-crown-ink: #1c1a15;
+}
+
+/* Task #631 PL3: the plan table's Platinum and Equity Portfolio colour marks on the dark theme. #3e4a5c and #6b43b0 read 1.97:1 and 2.58:1 on the
+   dark page (#0d1b15); these are the header menu's dark plan colours (flh.css), 9.6:1 and 7.0:1. Used only under :root[data-theme="dark"]. */
+:root {
+  --ui-plan-platinum-dk: #aab6c8;
+  --ui-plan-equity-dk: #b79ae8;
+}
+
+/* Task #504 (Advanced stock screener, developer file 45, S13-S15): an open screen's crown drawn light on the gold badge and in the title's gold medallion
+   (the selected "Top rated" tab's colours), and the table's depth cues (the frozen edge and the header, only once something is under them).
+   Used only by styles/psx45.css. */
+:root, :root[data-theme="light"] {
+  --ui-p45-crown-fill: #fffbea;
+  --ui-p45-crown-edge: #7a5a12;
+  --ui-p45-medal-top: #fbe08a;
+  --ui-p45-medal-bot: #eebd45;
+  --ui-p45-medal-ring: #b8891f;
+  --ui-p45-medal-glow: 0 2px 8px rgba(238, 189, 69, .35);
+  --ui-p45-edge-shadow: 10px 0 14px -10px rgba(0, 0, 0, .3);
+  --ui-p45-head-shadow: 0 8px 12px -10px rgba(0, 0, 0, .28);
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-p45-medal-top: #f3d272;
+  --ui-p45-medal-bot: #e3b23c;
+  --ui-p45-medal-ring: #f5c84c;
+  --ui-p45-medal-glow: 0 0 0 transparent;
+  --ui-p45-edge-shadow: 10px 0 14px -10px rgba(0, 0, 0, .7);
+}
+
+/* Task #449 (Sector Rotation, developer file 43, 04 and 07): the wallet mark (the side menu's Portfolio icon, #6b4e08 in light, #f1cd6b in dark), the peer-label
+   pills, the technical chips, the filter-count ink (#5e5a50 / #c9c3b4), the watch ink and the "new" dot. Used only by styles/rotation-449.css (r49-). */
+:root, :root[data-theme="light"] {
+  --ui-r49-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4e08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-r49-wal-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-r49-count: #5e5a50;
+  --ui-r49-lead-bg: #cdeeda; --ui-r49-lead-ink: #0c4f2b; --ui-r49-line-bg: #ece6d6; --ui-r49-line-ink: #3a362c; --ui-r49-lag-bg: #f8d0d2; --ui-r49-lag-ink: #70111b;
+  --ui-r49-up2-bg: rgba(31, 138, 76, .22); --ui-r49-up-bg: rgba(31, 138, 76, .12); --ui-r49-dn-bg: rgba(192, 57, 43, .12); --ui-r49-dn2-bg: rgba(192, 57, 43, .22);
+  --ui-r49-up2-ink: #0c4f2b; --ui-r49-up-ink: #145c35; --ui-r49-dn-ink: #8a2a22; --ui-r49-dn2-ink: #70111b;
+  --ui-r49-ink-light: #ffffff; --ui-r49-ink-dark: #132226;   /* heat-map figures, the same in both themes (the cell is the background) */
+  --ui-r49-good: #1f8a4c; --ui-r49-bad: #c0392b; --ui-r49-watch: #b7791f; --ui-r49-info: #2f5a9e; --ui-r49-watch-ink: #7f5507; --ui-r49-new: #d0342c;
+  --ui-r49-hl-bad: #fbeeee; --ui-r49-hl-watch: #fdf3dc; --ui-r49-hl-good: #e8f5ec;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-r49-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1cd6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-r49-count: #c9c3b4;
+  --ui-r49-up2-ink: #9fe0b8; --ui-r49-up-ink: #9fe0b8; --ui-r49-dn-ink: #f4a9a2; --ui-r49-dn2-ink: #f4a9a2;
+  --ui-r49-watch-ink: #e3b55c;
+  --ui-r49-hl-bad: rgba(192, 57, 43, .16); --ui-r49-hl-watch: rgba(183, 121, 31, .16); --ui-r49-hl-good: rgba(31, 138, 76, .16);
 }
 
 /* Task #390 (ETF portfolio, developer file 34): the cost card's teal (its tint and its bars) and the dark ink on the gold and silver badges (Update 25 Nov
@@ -170,6 +238,12 @@
   --ui-eqp-on-gl: #fff;
   --ui-eqp-weak: #a2761f;
   --ui-pop-shadow: 0 22px 50px -20px rgba(0, 0, 0, .45);
+  /* task #542 (M48, R5): the fade on a row of tabs or steps while more of it is off to the right (useMoreToTheRight adds .is-ovf). A mask: only its opacity counts. */
+  --ui-more-right-mask: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  /* task #631 G2: the same fade on the left edge once a tab strip is scrolled, and on both edges; the strip's round arrow buttons' shadow */
+  --ui-more-left-mask: linear-gradient(90deg, transparent, #000 40px);
+  --ui-more-both-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  --ui-more-btn-shadow: 0 1px 4px rgb(0 0 0 / .14);
   /* task #388 reopened (file 38, E1): the stuck tools row's own shadow (add-shares.css), named so round388.css can add the 6px page-coloured strip above it */
   --ui-row-shadow: 0 10px 18px -16px rgba(0, 0, 0, .45);
 }
@@ -194,3 +268,124 @@
   --ui-sort-accent: #e0bd6e;
   --ui-sort-ink: #e0bd6e;
 }
+
+/* Task #448 (Sector Pulse, developer file 42, 04 §1, 07 Dark mode): the wallet mark for "in your portfolio" (the side menu's Portfolio icon, 13 px, on a 20 px
+   gold circle; icon #6b4e08 in light, #f1cd6b in dark), the peer-label and technical chip colours, and the filter-count ink (#5e5a50 / #c9c3b4).
+   Used only by styles/sectors-pack.css (sp-wal, sp-peer, sp-tech, sx-fl counts). */
+:root, :root[data-theme="light"] {
+  --ui-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4e08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-wal-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-wal-bg: color-mix(in srgb, var(--gold) 30%, transparent);
+  --ui-count-ink: #5e5a50;
+  --ui-peer-lead-bg: #cdeeda; --ui-peer-lead-ink: #0c4f2b;
+  --ui-peer-line-bg: #ece6d6; --ui-peer-line-ink: #3a362c;
+  --ui-peer-lag-bg: #f8d0d2; --ui-peer-lag-ink: #70111b;
+  --ui-tech-up2-ink: #0c4f2b; --ui-tech-up-ink: #145c35; --ui-tech-dn-ink: #8a2a22; --ui-tech-dn2-ink: #70111b;
+  --ui-tech-green: #1f8a4c; --ui-tech-red: #c0392b;
+  --ui-watch-ink: #7f5507;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1cd6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-count-ink: #c9c3b4;
+  --ui-tech-up2-ink: #9fe0b8; --ui-tech-up-ink: #9fe0b8; --ui-tech-dn-ink: #f4a9a2; --ui-tech-dn2-ink: #f4a9a2;
+  --ui-watch-ink: #e3b55c;
+}
+
+/* Task #504 (developer file 45, S16 / S18): the Advanced screener's Ready-made screens. The "Top 10" tag in the bright gold of the selected "Top rated" tab
+   (its gradient, edge and light crown), and the metallic gold frame and soft glow of a featured tab that is not picked. Used only by styles/rms45.css. */
+:root, :root[data-theme="light"] {
+  --ui-rms-tag-ink: rgb(42, 29, 2); --ui-rms-tag-top: rgb(251, 224, 138); --ui-rms-tag-bot: rgb(238, 189, 69);
+  --ui-rms-tag-shadow: inset 0 0 0 1px rgb(184, 137, 31), 0 1px 4px rgba(238, 189, 69, .4);
+  --ui-rms-crown-fill: rgb(255, 251, 234); --ui-rms-crown-line: rgb(122, 90, 18);
+  --ui-rms-frame: linear-gradient(135deg, #e2b84f 0%, #b8891f 42%, #ecc865 64%, #b8891f 100%);
+  --ui-rms-frame-hover: linear-gradient(135deg, #eec65e 0%, #c39531 42%, #f6d77c 64%, #c39531 100%);
+  --ui-rms-glow: 0 2px 10px -6px rgba(184, 137, 31, .6); --ui-rms-glow-hover: 0 4px 16px -6px rgba(184, 137, 31, .75);
+  --ui-rms-count-ink: #7a5a12;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-rms-tag-ink: rgb(26, 20, 5); --ui-rms-tag-top: rgb(243, 210, 114); --ui-rms-tag-bot: rgb(227, 178, 60);
+  --ui-rms-tag-shadow: inset 0 0 0 1px rgb(245, 200, 76);
+  --ui-rms-frame: linear-gradient(135deg, #f3d272 0%, #9c7419 42%, #f5d98a 64%, #b8891f 100%);
+  --ui-rms-frame-hover: linear-gradient(135deg, #f8e08e 0%, #b8891f 42%, #fbe7a6 64%, #d4ac4c 100%);
+  --ui-rms-glow: 0 3px 14px -8px rgba(245, 200, 76, .5); --ui-rms-glow-hover: 0 4px 18px -6px rgba(245, 200, 76, .6);
+  --ui-rms-count-ink: var(--gold);
+}
+
+/* Task #502 (dev pack 44, C6): the company report's contrast fixes in light, each at 4.5:1 or more on its background (measured on 2 Dec):
+   the GOLD pill on the Prism card (1.8 -> 5.7), amber "In simple words" and "Macro backdrop" (2.1 / 3.2 -> 5.7), and the Prism component chips Healthy / Strong (3.6 -> 5.5), Average (4.1 -> 5.8) and Poor (3.9 -> 5.6). Used by styles/task502a.css. */
+:root[data-theme="light"] {
+  --ui-cr-ink-gold: #7A5B16; --ui-cr-line-gold: #C9A24E; --ui-cr-ink-amber: #8A5A10;
+  --ui-cr-ink-green: #0B5A39; --ui-cr-ink-ochre: #6F4100; --ui-cr-ink-red: #8F1F25;
+}
+
+/* Task #499 (developer file 43, 1 Dec 2026: the navigation menus): the pack's new colours (css/finlit-nav-tokens.css, prefixed --ui-nv- so nothing else
+   changes), the plan avatars' and chips' colours (reference/plan-avatar.css) and the badges'. Used only by styles/nav43.css (nv-). */
+:root {
+  --ui-nv-hair: #e9e1cf; --ui-nv-gold-line: #b8892b; --ui-nv-gold-soft: #f6ecd2; --ui-nv-gold-edge: #e3c98a; --ui-nv-ink: #1c1a15; --ui-nv-ink-fg: #f0d58c;
+  --ui-nv-tip-bg: #1c1a15; --ui-nv-tip-fg: #f5f0e4; --ui-nv-new-fg: #17663a; --ui-nv-new-bg: #e3f1e7; --ui-nv-open-bg: #e4dbc6; --ui-nv-scrim: rgba(28, 26, 21, .07);
+  --ui-nv-hi: rgba(255, 255, 255, .8); --ui-nv-gold-text: #7a5b16;
+  --ui-nv-shadow-menu: 0 1px 0 var(--ui-nv-hi) inset, 0 2px 6px rgba(28, 26, 21, .05), 0 22px 50px -12px rgba(28, 26, 21, .28);
+  --ui-nv-shadow-panel: 0 1px 0 var(--ui-nv-hi) inset, 0 10px 30px -18px rgba(28, 26, 21, .35);
+  --ui-nv-ease: cubic-bezier(.2, .8, .2, 1);
+  --ui-nv-dot: #c2412d; --ui-nv-count-bg: #b3261e; --ui-nv-white: #fff; --ui-nv-gold-dot: #c9a24e; --ui-nv-tile-shadow: rgba(28, 26, 21, .35);
+  --ui-nv-green: #2f8a5f; --ui-nv-blue: #2a78d6; --ui-nv-wod-ink: #2f8a5f; --ui-nv-face-ink: #1c1a15; --ui-nv-letter-gold: #f0d58c; --ui-nv-letter-plat: #eef0f3;
+  --ui-nv-badge-gold: #d9b96c; --ui-nv-badge-plat-bg: #1c1a15; --ui-nv-badge-plat-fg: #e9ebee;
+  --ui-nv-ring-split: conic-gradient(#2f8a5f 0 50%, #2a78d6 50% 100%); --ui-nv-badge-split: linear-gradient(135deg, #2f8a5f 50%, #2a78d6 50%);
+  --ui-nv-ring-gold: conic-gradient(from 210deg, #8a6a25, #f0d58c, #b8892b, #f6e3a8, #8a6a25); --ui-nv-ring-plat: conic-gradient(from 210deg, #5f656e, #e9ebee, #8d949d, #f7f8f9, #5f656e);
+  --ui-nv-chip-mf: #1f7a55; --ui-nv-chip-mf-bg: #e3f1e7; --ui-nv-chip-mf-edge: #b9dcc5; --ui-nv-chip-eq: #1f5fae; --ui-nv-chip-eq-bg: #e6eef9; --ui-nv-chip-eq-edge: #b9cdea;
+  --ui-nv-chip-comb: #1c1a15; --ui-nv-chip-comb-bg: #efe8d7; --ui-nv-chip-comb-edge: #bcb093; --ui-nv-chip-gold: #7a5b16; --ui-nv-chip-gold-bg: #fbf3df; --ui-nv-chip-gold-edge: #e3c98a;
+  --ui-nv-chip-plat: #eef0f3; --ui-nv-chip-plat-bg: #1c1a15; --ui-nv-chip-plat-edge: #a9afb7;
+  --ui-nv-up-bg: #e2c272; --ui-nv-up-edge: #8a6a25; --ui-nv-up-fg: #1a1405;
+}
+:root[data-theme="dark"] {
+  --ui-nv-hair: #1f382d; --ui-nv-gold-line: #d9b96c; --ui-nv-gold-soft: rgba(217, 185, 108, .14); --ui-nv-gold-edge: rgba(217, 185, 108, .4); --ui-nv-ink: #d9b96c; --ui-nv-ink-fg: #0d1b15;
+  --ui-nv-tip-bg: #f3eee2; --ui-nv-tip-fg: #0d1b15; --ui-nv-new-fg: #5fd09a; --ui-nv-new-bg: rgba(95, 208, 154, .14); --ui-nv-open-bg: rgba(243, 238, 226, .1); --ui-nv-scrim: rgba(0, 0, 0, .3);
+  --ui-nv-hi: rgba(255, 255, 255, .04); --ui-nv-gold-text: #e8c46a;
+  --ui-nv-wod-ink: #5fd09a; --ui-nv-badge-plat-bg: #e9ebee; --ui-nv-badge-plat-fg: #1c1a15;   /* the ink Platinum badge would sink into the dark page: it turns light */
+}
+
+/* Task #502, dev pack 44 Part D (D-style): the company report's edge for a box that sits on the page in light (B1: #CEC1A4, the tiles and lines inside a
+   box keep --border #DDD3BD), the one status edge (B3: 3px on the left) and the corner of a control (B7: 8px). Used only under .co-report (task502d.css). */
+:root { --ui-ds-edge: 3px; --ui-ds-r-ctl: 8px; }
+:root[data-theme="light"] { --ui-ds-box: #CEC1A4; }
+
+/* task #537 (dev pack 47, Sector Pulse and Sector Rotation): the pack's own sizes between the scale's steps (verdicts 19 and 21, the step
+   headline 22, section titles 26, figures 30, the page title 34), and 0 for text a control hides on purpose (an icon-only button, a collapsed header) */
+:root { --ui-fs-0: 0px; --ui-fs-13-5: 13.5px; --ui-fs-14-5: 14.5px; --ui-fs-16-5: 16.5px; --ui-fs-19: 19px; --ui-fs-21: 21px; --ui-fs-22: 22px; --ui-fs-26: 26px; --ui-fs-30: 30px; --ui-fs-34: 34px; }
+/* task #537 (dev pack 47 v4.4, G3): a stock cell's logo tile has 5 px corners (the pack's one stock cell). Read only through --ui-r-mark on that tile
+   (sectors-premium.css, .gs-logo.spx-lg), so every corner on the page still comes from the four corner values. */
+:root { --ui-r-logo: 5px; }
+
+/* Task #553 (the team's developer pack of 6 Dec 2026): the landing page's opening animation (landing/opening-animation.css, --ui-fli-*) and the
+   Launching soon pop-up (landing/launch-soon.css, --ui-fls-*), in the pack's own colours. The animation has a light and a dark set (the page's theme
+   when it starts); the pop-up is the same deep green card in both themes. The pop-up's corners (card 20, mark tile 16 / 14 on a phone, close 8,
+   countdown line 2) are read only through --r-card, --r-ctl and --ui-r-mark on its own parts, as --ui-r-logo above. */
+:root {
+  --ui-fli-bg-l: #f7f3ea; --ui-fli-glow-l: rgba(201, 162, 78, .30); --ui-fli-sheen-l: #e9c977;
+  --ui-fli-1-l: #4FAE7F; --ui-fli-2-l: #2B8A5E; --ui-fli-3-l: #1F6B49; --ui-fli-a-l: #C9A24E; --ui-fli-t-l: #1C1A15; --ui-fli-v-l: #1F6B49;
+  --ui-fli-bg-d: radial-gradient(90% 70% at 70% 10%, rgba(93, 153, 127, .28), rgba(23, 49, 37, 0) 70%), #173125; --ui-fli-glow-d: rgba(212, 178, 106, .34); --ui-fli-sheen-d: #fff3cf;
+  --ui-fli-1-d: #8EDDB2; --ui-fli-2-d: #4FAE7F; --ui-fli-3-d: #2B8A5E; --ui-fli-a-d: #D4B26A; --ui-fli-t-d: #F3EEE2; --ui-fli-v-d: #8EDDB2;
+  --ui-fli-comet: #fff5d6;
+  --ui-fls-gold: #e2c27a; --ui-fls-ink: #f6f1e4; --ui-fls-mute: #c3cfc6; --ui-fls-btn-ink: #1d1608;
+  --ui-fls-m1: #8EDDB2; --ui-fls-m2: #4FAE7F; --ui-fls-m3: #2B8A5E; --ui-fls-ma: #E2C27A;
+  --ui-fls-card: radial-gradient(120% 140% at 0% 0%, rgba(226, 194, 122, .16), rgba(226, 194, 122, 0) 46%) padding-box, linear-gradient(160deg, #18352a 0%, #0e1f17 62%, #0b1812 100%) padding-box, linear-gradient(125deg, rgba(233, 201, 119, .95), rgba(233, 201, 119, .18) 38%, rgba(233, 201, 119, .1) 60%, rgba(233, 201, 119, .7)) border-box;
+  --ui-fls-shadow: 0 30px 70px -18px rgba(6, 18, 12, .6), 0 10px 24px -10px rgba(6, 18, 12, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --ui-fls-sheen: linear-gradient(100deg, rgba(255, 240, 200, 0), rgba(255, 240, 200, .16), rgba(255, 240, 200, 0));
+  --ui-fls-mark-bg: radial-gradient(circle at 50% 40%, rgba(226, 194, 122, .22), rgba(226, 194, 122, 0) 70%), rgba(255, 255, 255, .04); --ui-fls-mark-edge: inset 0 0 0 1px rgba(226, 194, 122, .28);
+  --ui-fls-btn: linear-gradient(180deg, #f0d692, #d9b25e); --ui-fls-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 16px -6px rgba(217, 178, 94, .7);
+  --ui-fls-btn-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 22px -8px rgba(217, 178, 94, .85); --ui-fls-x-hover: rgba(255, 255, 255, .08);
+  --ui-fls-track: rgba(226, 194, 122, .14); --ui-fls-time: linear-gradient(90deg, #b8892b, #f0d692);
+  --ui-fls-r-card: 20px; --ui-fls-r-mark: 16px; --ui-fls-r-mark-ph: 14px; --ui-fls-r-x: 8px; --ui-fls-r-bar: 2px;
+}
+
+/* task #537 (T9, K9): text on a Today bar segment, the same in both themes (white on the dark state colours and every box colour, near-black on the rest) */
+:root { --ui-on-seg-light: #ffffff; --ui-on-seg-dark: #10140f; }
+/* Task #551 (AI portfolio summary, the brief's UI rules): the four SWOT quadrant colours, the same in both themes, each always shown with its icon and
+   its name, so colour is never the only signal: Strengths #39B77C, Weaknesses #DB7D4F, Opportunities #8FD9B5, Threats #E8B65C. --ui-swot-ink is the dark
+   ink drawn on them (5:1 or better on all four). Used only by src/swot/swot.css. */
+:root { --ui-swot-s: #39B77C; --ui-swot-w: #DB7D4F; --ui-swot-o: #8FD9B5; --ui-swot-t: #E8B65C; --ui-swot-ink: #10231A; }
+/* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
+   Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
+:root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

@@ -23,7 +23,7 @@ Engine: `backend/finlit_technicals/stress.py` (v2.1.1, vendored; the 2.1.1 patch
 - **Quick picks (SL-5).** `GET /api/stress/quick-picks` returns the largest covered companies that have a stored page.
 - **Compare (SL-7).** `/compare` has a "Stress test" tab (Gold) that opens the Gold compare view for the two companies.
 - **Look (SL-8).** The page has a dark palette (`stresslab.css`, switched by `data-theme` on the host); i buttons open on hover, focus or tap and stay inside the screen; the public payload no longer carries calibration weights or the year-by-year working.
-- **Still the owner's:** the EIA key (`EIA_API_KEY` in `/opt/finlit/.env.aws`) and the 50 company rows (`docs/stress/company-rows-first-50.csv`, loader `scripts/stress_company_rows.py`).
+- **Still the owner's:** the EIA key (`EIA_API_KEY` in `/opt/finlit/.env.aws`) and the 50 company rows (`docs/stress/company-rows-first-50.csv`, loader `scripts/stress_company_rows.py`). Since 7 Dec 2026 (Global Desk Part 13a, task #589) these are entered in Console > Company exposure instead, each figure with its report, page and quoted sentence. The Stress Lab reads a company's accepted figures before its industry's row, and the page names their source (`docs/WORLD.md` D64). The code side of this to-do is done; what is left is entering the figures, and 13b will read them out of the reports.
 - **After every deploy:** run the team's `live_check.py --only stress`; S1, S2 and S3 must pass, and S4 shows `FinLit usdinr` once the archive step has filled the months.
 
 ## How the nightly run behaves (12 Nov 2026 fix)

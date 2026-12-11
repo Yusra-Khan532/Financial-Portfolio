@@ -10,7 +10,7 @@ weekly only. What must hold:
 from datetime import date, timedelta
 
 import httpx
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import price_sections, snapshot
@@ -215,7 +215,7 @@ async def test_save_sections_writes_only_the_price_sections_and_refreshes_a_cach
     cached = await store.redis.hgetall(key)
     for name in PRICE_SECTIONS:                                                    # the cached copies are the new ones ...
         assert cached[name.encode()].decode() == after[name][0] and cached[f"{name}:etag".encode()].decode() == after[name][1], name
-    assert orjson.loads(cached[b"summary"]) == summary                              # ... the cached summary is left as it was
+    assert jsonx.loads(cached[b"summary"]) == summary                              # ... the cached summary is left as it was
     assert 0 < await store.redis.ttl(key) <= 500                                    # and the entry still leaves when it would have
     assert await store.get_section("ZZONLY", "consolidated", "price-1M") == (cached[b"price-1M"], after["price-1M"][1])
     # a section given as None is removed, row and cached copy
@@ -254,7 +254,7 @@ async def test_the_job_skips_an_unabsorbed_split_and_counts_companies_without_ca
     res = await price_sections.refresh(store, symbols=["ZZSPLIT", "ZZBEHIND", "ZZNONE"], pause_s=0, chunk=2)
     assert res["companies"] == 3 and res["skipped_adjust"] == 1 and res["no_candles"] == 1 and res["written"] == 1 and res["behind"] == 1
     assert await store.get_section("ZZSPLIT", "consolidated", "price-MAX") == stored_split          # left for its next full rebuild
-    assert orjson.loads((await store.get_section("ZZBEHIND", "consolidated", "price-1M"))[0])["priceAsOf"] == "2026-11-18"
+    assert jsonx.loads((await store.get_section("ZZBEHIND", "consolidated", "price-1M"))[0])["priceAsOf"] == "2026-11-18"
     await _clean(store, "ZZSPLIT", "ZZBEHIND", "ZZNONE")
 
 
@@ -264,7 +264,23 @@ async def test_the_probe_runs_the_job_again_when_candles_were_stored_after_it(st
     assert await price_sections.has_work(store) is False                  # nothing loaded yet
     await record_run(store, "refresh-candles", {"status": "ok"})
     assert await price_sections.has_work(store) is True
-    await record_run(store, "refresh-price-sections", {"status": "ok"})
+    await record_run(store, "refresh-price-sections", {"status": "ok", "rules": price_sections.RULES})
+    assert await price_sections.has_work(store) is False
+    await _clean(store)
+
+
+async def test_the_probe_runs_the_job_again_when_its_rules_changed_without_new_candles(store):  # noqa: F811
+    """The bug of 29 Nov 2026: the provider-series charts (source None) waited for Monday's candles, as the last run was under the old rules."""
+    from finlit.mf import record_run
+    await _clean(store)
+    await record_run(store, "refresh-candles", {"status": "ok"})
+    await record_run(store, "refresh-price-sections", {"status": "ok"})                # written before the rules were recorded
+    assert await price_sections.has_work(store) is True
+    await record_run(store, "refresh-price-sections", {"status": "ok", "rules": "older"})
+    assert await price_sections.has_work(store) is True
+    res = await price_sections.refresh(store, symbols=["ZZNONE"])                        # a run records the rules it wrote by
+    assert res["rules"] == price_sections.RULES
+    await record_run(store, "refresh-price-sections", res)
     assert await price_sections.has_work(store) is False
     await _clean(store)
 
@@ -467,3 +483,15 @@ async def test_a_company_with_no_report_gets_its_chart_from_the_candles_at_once(
         none = await api.get("/api/stocks/ZZNONE/price", params={"range": "1Y"})
         assert none.status_code != 200 or "series" not in none.json()                        # no candles: the usual path (the report is queued)
     await _clean(store, "ZZNOREP")
+
+
+def test_a_chart_from_the_providers_series_is_never_current_so_the_job_rewrites_it():
+    """Task #394 re-check (28 Nov 2026): a report rebuilt on demand before the fix kept the provider's charts (source None) ending on the same
+    day as the candles; the job took them for current and left them. Now only a chart written from the candles is current."""
+    stored = {name: body for name, body in stored_report().items()}
+    last = stored["price-1M"]["priceAsOf"]
+    assert stored["price-1M"]["source"] is None
+    assert price_sections.is_current(stored, last) is False
+    for body in stored.values():
+        body["source"] = "NSE"
+    assert price_sections.is_current(stored, last) is True

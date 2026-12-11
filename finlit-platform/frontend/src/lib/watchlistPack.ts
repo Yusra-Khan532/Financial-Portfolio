@@ -4,6 +4,7 @@
 // Every figure comes from the sources in the pack's 03-data.md (lib/watchlistData.ts); nothing here works out a peer label. Describes, never advises.
 import { capBucket, type SizeShort } from "./capBuckets";
 import { trendReading, trendSide, type TrendReading } from "../portfolio/shared/words";
+import { dateFormat } from "./format";
 
 export type LeadLabel = "leader" | "in_line" | "laggard";
 /** One stock's answer from /api/leadership/list. */
@@ -43,7 +44,7 @@ export function dMon(iso: string | null | undefined): string {
 /** India's calendar day of a millisecond time. */
 export const istDay = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
 /** "Thursday" from "2026-11-26". */
-export const weekday = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-IN", { weekday: "long", timeZone: "UTC" });
+export const weekday = (iso: string) => dateFormat({ weekday: "long", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
 /** "3:28 pm, 26 Nov" from a quote's time ("2026-11-26T15:28:00+05:30"). */
 export function pricesAt(iso: string): string {
   const t = new Date(new Date(iso).getTime() + 330 * 60_000);
@@ -127,7 +128,7 @@ const LABEL_A: Record<LeadLabel, string> = { leader: "A Leader", in_line: "In li
 export const PULSE_ORDER = ["thrust_cap", "thrust_c", "confirmed", "fading", "washout", "neutral"];
 export const PULSE_TONE: Record<string, string> = { thrust_cap: "mid", thrust_c: "mid", confirmed: "good", fading: "warn", washout: "bad", neutral: "" };
 export const CORNER_ORDER = ["ahead_gaining", "ahead_slowing", "behind_gaining", "behind_slipping"];
-export const CORNER_WORDS = ["Ahead and gaining", "Ahead but slowing", "Behind but gaining", "Behind and slipping"];
+export const CORNER_WORDS = ["Ahead and gaining", "Ahead but slowing", "Behind but gaining", "Behind and slowing"];
 export const CORNER_TONE: Record<string, string> = { ahead_gaining: "good", ahead_slowing: "warn", behind_gaining: "mid", behind_slipping: "bad" };
 /** "Up 2 this week", "Down 3 in 4 weeks", "No change this week". */
 export function rankMove(n: number | null | undefined, span: "this week" | "in 4 weeks"): string | null {
@@ -147,7 +148,7 @@ export const GROUP_BTNS: { id: Exclude<GroupBy, "none">; label: string }[] = [{ 
 export const PEERS_I = "The share price over the last 12 months against similar companies and the sector index, with its place among them.";
 export const COLS: Col[] = [
   { k: "co", t: "Company", c: "c-co", s: "s", v: "all" },
-  { k: "px", t: "Price · today", c: "c-px r", s: "chgp", v: "price", title: "Sort by today's move" },
+  { k: "px", t: "Price · Today", c: "c-px r", s: "chgp", v: "price", title: "Sort by today's move" },
   { k: "since", t: "Since added", c: "r", s: "since", v: "price" },
   { k: "tg", t: "Your target", c: "c-tg", s: "dist", v: "price" },
   { k: "m1", t: "1 month", c: "r", s: "m1", v: "price" },

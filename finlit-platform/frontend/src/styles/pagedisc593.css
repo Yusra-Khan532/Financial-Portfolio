@@ -1,0 +1,21 @@
+/* Tasks #593 / #627: the layout's Disclaimer drop-down under every feature page (components/PageDisclaimer.tsx). The box itself is the Mutual fund
+   screener's (.mfs-disc, styles/task373.css); this file only places it: in the page's content column, the same edges as "Questions about this page"
+   (styles/pagefaqs.css: max 1220px with a 20px gutter, 14px on a phone, after the side menu when there is one), above the questions. */
+.pgd593 { margin: 32px auto 0; padding: 0; max-width: 1640px; box-sizing: border-box; font-size: var(--fs-13); color: var(--muted); }
+.pgd593-in { width: min(1220px, calc(100% - 40px)); margin: 0 auto; box-sizing: border-box; }
+.pgd593 .mfs-disc { border-radius: var(--r-card, var(--r-ctl)); }
+.pgd593 .mfs-disc-l { color: var(--text); }
+.pgd593 .mfs-disc > p a { color: var(--text); font-weight: 600; }
+main:has(.shell.is-side) > .pgd593 { padding-left: 112px; }
+main:has(.nv-side.is-all) > .pgd593 { padding-left: 320px; }
+@media (max-width: 860px) { main:has(.shell) > .pgd593 { padding-left: 0; } }
+@media (max-width: 760px) { .pgd593 { margin-top: 24px; } .pgd593-in { width: calc(100% - 28px); } }
+/* a page with its own disclaimer (data-own-disc) keeps only its own; one inside a locked plan gate does not count (the locked preview is faded to 16%
+   and hidden on a phone, so a visitor could not read it), and the layout's box shows there */
+main:has([data-own-disc]:not(.gate.is-locked [data-own-disc])) > .pgd593 { display: none; }
+/* no questions panel below it: clear space so the box never touches the footer */
+main > .pgd593:last-child { margin-bottom: 48px; }
+/* Task #607: on the dashboard the box is drawn by the page, straight under its questions and the same width (the column's), 16px apart (the
+   dashboard's gap), as the Mutual fund and portfolio pages' bottom; the layout's copy below the page hides (data-own-disc, above). */
+.pgd593.is-in { margin: 0; max-width: none; }
+.pgd593.is-in .pgd593-in { width: auto; }

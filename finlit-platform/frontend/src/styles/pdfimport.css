@@ -19,7 +19,7 @@
 .pdfi-opt { margin: 10px 0 8px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border)); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 6%, transparent); }
 .pdfi-optl { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 var(--fs-14) var(--sans); }
 .pdfi-optl input { width: 17px; height: 17px; accent-color: var(--gold); }
-.pdfi-opt .sp-i { vertical-align: middle; margin-left: 6px; }
+.pdfi-opt .sp-i { vertical-align: middle; }
 .pdfi-opt .pdfi-note { margin: 6px 0 0; color: var(--muted); }
 .pdfi-h { display: flex; align-items: center; gap: 6px; margin: 16px 0 0; font: 700 var(--fs-14) var(--sans); }
 .pdfi.no-rate .pdfi-rate { display: none; }

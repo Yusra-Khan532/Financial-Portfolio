@@ -16,6 +16,9 @@ import { CROWN } from "../mf/pack/MfTop";
 import { I } from "./parts";
 import "../styles/mi7.css";
 import "../styles/mi391.css";
+import { capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
+import { HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch, first in the header's buttons
 
 export const VIEW_ORDER: Tab[] = ["all", "equity", "mf", "etf"];
 export const VIEW_NAME: Record<Tab, string> = { all: "All together", equity: "Equity", mf: "Mutual funds", etf: "ETFs" };
@@ -52,7 +55,7 @@ export function TopCard({ d, money, allMoney, accs, cur, onPick, openQty, loadin
   /** developer file 33: every account together, for the All accounts row (money is the picked account's when one is picked) */ allMoney?: Record<Kind | "all", KindMoney> | null;
   accs: AccRow[]; cur: string; onPick: (id: string) => void; openQty: () => void; loading: boolean }) {
   const m = money?.all, [moreOpen, setMoreOpen] = useState(false);
-  const counts = d ? `${nf(d.counts.shares, 0)} share${d.counts.shares === 1 ? "" : "s"} · ${nf(d.counts.funds, 0)} fund${d.counts.funds === 1 ? "" : "s"} · ${nf(d.counts.etfs, 0)} ETF${d.counts.etfs === 1 ? "" : "s"}` : loading ? "Reading your three lists…" : "";
+  const counts = d ? `${nf(d.counts.shares, 0)} share${d.counts.shares === 1 ? "" : "s"} · ${capFirst(nf(d.counts.funds, 0))} fund${d.counts.funds === 1 ? "" : "s"} · ${capFirst(nf(d.counts.etfs, 0))} ETF${d.counts.etfs === 1 ? "" : "s"}` : loading ? "Reading your three lists…" : "";
   const n = m?.n ?? 0, have = m ? m.n - m.missing.length : 0, all = n > 0 && have === n;
   const split = !!m && m.full > 0 && m.full < m.withQty;
   const haveNames = d && m ? [...d.shares.map((s) => ({ code: s.symbol, name: coLabel(s), link: true })), ...d.funds.map((f) => ({ code: f.short || f.name, name: f.short || f.name, link: false })), ...d.etfs.map((e) => ({ code: e.symbol, name: e.symbol, link: false }))].filter((x) => !m.missing.includes(x.code)) : [];
@@ -79,6 +82,7 @@ export function TopCard({ d, money, allMoney, accs, cur, onPick, openQty, loadin
           {d && headerStamp(d) && <span className="mi7-asof">{headerStamp(d)}</span>}
         </div>
         <div className="mi7-acts">
+          <HideAmountsButton />
           <button type="button" className="btn primary" disabled={!d} onClick={openQty}>{d?.byValue ? "Edit quantities" : "Add quantities"}</button>
           <Menu label="Import ▾" items={[{ to: "/holdings", text: "Shares: broker file on the Equity portfolio" }, { to: "/mf-portfolio?tab=import", text: "Mutual funds: CAS or statement on the MF portfolio" }, { to: "/etf-portfolio?tab=import", text: "ETFs: broker file on the ETF portfolio" }]} />
           <Menu label="⋯" more items={[{ to: "/holdings", text: "Equity portfolio" }, { to: "/mf-portfolio", text: "MF portfolio" }, { to: "/etf-portfolio", text: "ETF portfolio" }, { to: "#faq", text: "How it is counted" }]} />
@@ -94,7 +98,7 @@ export function TopCard({ d, money, allMoney, accs, cur, onPick, openQty, loadin
           <div className="mi7-sub3">
             <div><span className="mi7-k">Invested</span><b>{have ? rupees(m.invested) : "—"}</b><small>what you paid</small></div>
             <div><span className="mi7-k">Gain or loss</span>{have && m.invested ? <b className={m.gain >= 0 ? "x-up" : "x-dn"}><span aria-hidden="true">{m.gain >= 0 ? "▲ " : "▼ "}</span>{rupees(Math.abs(m.gain))} <span className="mi7-pp">{chg((m.gain / m.invested) * 100)}</span></b> : <b>—</b>}<small>on what you invested</small></div>
-            <div><span className="mi7-k">Holdings</span><b>{d.counts.shares} · {d.counts.funds} · {d.counts.etfs}</b><small>shares · funds · ETFs</small></div>
+            <div><span className="mi7-k">Holdings</span><b>{d.counts.shares} · {d.counts.funds} · {d.counts.etfs}</b><small>shares · Funds · ETFs</small></div>
           </div>
           {split && <p className="mi391-allv"><span className="mi7-k">Value now of all {nf(m.withQty, 0)} with a quantity</span><b>{rupees(m.now)}</b></p>}
           {all ? <p className="mi7-cov ok" role="note">All {n} holdings have a quantity and buy price, so the money figures cover the whole list.</p>
@@ -107,7 +111,7 @@ export function TopCard({ d, money, allMoney, accs, cur, onPick, openQty, loadin
             </div>}
         </section>
         <section className="mi7-box mi7-ports" aria-label="Your portfolios">
-          <p className="mi7-k">Your portfolios{accs.length ? ` · ${accs.length}` : ""}<I k="Your portfolios" what="Every account from your three portfolio pages, by name. Picking one shows only its shares, funds and ETFs." read="Add, rename or remove an account on its portfolio page." /></p>
+          <p className="mi7-k">Your portfolios{accs.length ? ` · ${capFirst(accs.length)}` : ""}<I k="Your portfolios" what="Every account from your three portfolio pages, by name. Picking one shows only its shares, funds and ETFs." read="Add, rename or remove an account on its portfolio page." /></p>
           <div className="mi7-plist" role="radiogroup" aria-label="Portfolio">
             {row(allRow)}
             {shown.map(row)}
@@ -146,7 +150,7 @@ export function NextView({ d, view, onView }: { d: AllInvestments; view: Tab; on
     <div className="mi7-next">
       <button type="button" className={"mi7-nextb v-" + next} onClick={() => onView(next)}>
         <span className="mi7-k">Next view</span><b>{VIEW_NAME[next]}</b><small>Inside: {insideOf(next, d)}</small>
-        <span className="mi7-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+        <span className="mi7-go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
       </button>
     </div>);
 }

@@ -3,7 +3,9 @@
 // its 11 px labels shrank to about 5 px), put ticks at odd values (−22%, −44%, 79%), filled the whole drawdown in red, and let "usual" sit on the line.
 // This one draws at the width it is given, with round ticks, a light fill, the points that matter marked on the line, and a few facts above it.
 import { useEffect, useId, useRef, useState } from "react";
+import { dateFormat } from "../lib/format";
 import "../styles/riskline.css";
+import { capFirst } from "../lib/dots";
 
 type N = number | null;
 /** A point to mark on the line: its index and the words beside it. */
@@ -21,7 +23,7 @@ export function niceTicks(lo: number, hi: number, n = 5): number[] {
   return out;
 }
 
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 const CH = 6.7;   // a character's width at the chart's 12 px type, for placing labels
 
 export function RiskLine({ t, v, fmt, color, floor, ceil, marks = [], usual, facts, label }: {
@@ -87,10 +89,10 @@ export function RiskLine({ t, v, fmt, color, floor, ceil, marks = [], usual, fac
     const x = X(m.i), y = Y(v[m.i] as number), tw = m.text.length * CH;
     return { m, p: spot(m.text, [[x + 10, y + 4], [x - 10 - tw, y + 4], [x + 8, y - 10], [x - 8 - tw, y - 10], [x + 8, y + 19], [x - 8 - tw, y + 19], [x - tw / 2, y - 11], [x - tw / 2, y + 20]]) };
   });
-  const tip = hv == null ? null : `${day(t[hv])} · ${fmt(v[hv] as number)}`;
+  const tip = hv == null ? null : `${day(t[hv])} · ${capFirst(fmt(v[hv] as number))}`;
   return (
     <div className="rl">
-      {facts?.length ? <dl className="rl-facts">{facts.map((f) => <div key={f.k}><dt>{f.dash && <i className="rl-dash" aria-hidden="true" />}{f.k}</dt><dd><b>{f.v}</b>{f.note && <span> · {f.note}</span>}</dd></div>)}</dl> : null}
+      {facts?.length ? <dl className="rl-facts">{facts.map((f) => <div key={f.k}><dt>{f.dash && <i className="rl-dash" aria-hidden="true" />}{f.k}</dt><dd><b>{f.v}</b>{f.note && <span> · {capFirst(f.note)}</span>}</dd></div>)}</dl> : null}
       <div className="rl-box" ref={box}>
         <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} role="img" aria-label={label} onPointerMove={pick} onPointerLeave={() => setHv(null)}>
           <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity=".16" /><stop offset="1" stopColor={color} stopOpacity=".02" /></linearGradient></defs>

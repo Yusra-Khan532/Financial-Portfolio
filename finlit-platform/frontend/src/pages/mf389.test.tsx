@@ -109,7 +109,7 @@ describe("Top of the page (T1–T5, S1–S2)", () => {
     render(<MfCards score={{ value: 59, label: "AVERAGE", valued: true, n: 2 }} tiles={mfTiles(hs, undefined, undefined)} colors={{ funds: "x", mix: "y", risk: "z" }} view="funds" onView={() => {}} partsOpen={false} onParts={() => {}} hasParts />);
     expect(screen.getByRole("button", { name: /See the four parts/ }).getAttribute("aria-expanded")).toBe("false");
     expect(document.querySelector(".px-vw .px-v")!.textContent).toBe("Average · 65");
-    expect(document.querySelector(".px-vw .px-x")!.textContent).toMatch(/· each fund counted equally$/);
+    expect(document.querySelector(".px-vw .px-x")!.textContent).toMatch(/· Each fund counted equally$/);
   });
 });
 
@@ -196,12 +196,15 @@ describe("The funds table (F3–F6)", () => {
     expect(document.body.textContent).not.toMatch(/Dynamic Asset Allocation/);
     expect(document.body.textContent).toMatch(/Balanced Advantage/);
   });
-  it("F3: a line under Risk and Cost", () => {
+  it("F3 + task #403: each Score part's heading carries the same 'Higher is better: …' line as the fund page's Score card", () => {
     table([fund(1, 60, "AVERAGE")]);
-    const heads = [...document.querySelectorAll(".mff-t thead tr:last-child th")].map((t) => t.textContent);
-    expect(heads.find((h) => /^Risk/.test(h!))).toMatch(/Strong = lower risk$/);
-    expect(heads.find((h) => /^Cost/.test(h!))).toMatch(/Strong = cheaper$/);
-    expect(document.querySelector(".mff-t .px-hint")).toBeTruthy();
+    const heads = [...document.querySelectorAll(".mff-t thead tr:last-child th")].map((t) => t.textContent ?? "");
+    expect(heads.find((h) => /^Performance/.test(h))).toMatch(/Higher is better: did better than similar funds$/);
+    expect(heads.find((h) => /^Risk/.test(h))).toMatch(/Higher is better: a calmer ride, smaller falls$/);
+    expect(heads.find((h) => /^Cost/.test(h))).toMatch(/Higher is better: lower costs$/);
+    expect(heads.find((h) => /^Quality/.test(h))).toMatch(/Higher is better: proven, large enough, soundly built$/);
+    expect(document.querySelectorAll(".mff-t .px-hint.mff-pl403")).toHaveLength(4);
+    expect(document.querySelector(".mff-t thead")!.textContent).not.toMatch(/Strong = (lower risk|cheaper)/);   // the old wording the founder found (29 Nov 2026)
   });
   it("F4: words sort by rank, not alphabet, and a dash sorts last both ways", () => {
     table([fund(1, 70, "HEALTHY"), fund(2, null, null), fund(3, 30, "POOR"), fund(4, 45, "WEAK"), fund(5, 55, "AVERAGE")]);

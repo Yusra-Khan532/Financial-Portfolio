@@ -15,6 +15,11 @@
 
 /* insight strip */
 .mc-ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+/* task #631 MC1: no reading alone on a row. Four readings took 3 columns between about 760 and 1036px of room, leaving "GDP grew…" alone on a second row; four now take 4
+   columns when each gets 250px (1,036px), else 2 (two rows of two), else 1 */
+/* the same for three ("More readings", alone on a row from about 520 to 774px): 3 columns when each gets 250px (774px), else 1 */
+.mc-ins:has(> :nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(250px, (774px - 100%) * 1000)), 1fr)); }
+.mc-ins:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(250px, min(max(250px, (1036px - 100%) * 1000), calc(50% - 6px)))), 1fr)); }
 .mc-ins > div { padding: 14px 16px; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--s1); border-left: 4px solid var(--info); }
 .mc-ins > div.t-warn { border-left-color: var(--warn); background: linear-gradient(110deg, var(--warn-soft), transparent 70%), var(--s1); }
 .mc-ins h2 { margin: 0 0 4px; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); } .mc-ins p { margin: 0; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
@@ -75,7 +80,7 @@
 
 /* heat-map */
 .mc-hw { overflow-x: auto; border-radius: var(--r-ctl); border: 1px solid var(--border); } .mc-heat { width: 100%; border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; font-size: var(--fs-13); }
-.mc-heat th { font: 600 var(--fs-12) var(--mono); color: var(--faint); padding: 8px 4px; text-align: center; white-space: nowrap; } .mc-heat th small { display: block; font-weight: 400; }
+.mc-heat th { font: 600 var(--fs-12) var(--mono); color: var(--faint); padding: 8px 4px; text-align: center; white-space: nowrap; text-transform: none; letter-spacing: 0; }   /* task #542: months as written, "Sep 26" (not "SEPT 26") */ .mc-heat th small { display: block; font-weight: 400; }
 .mc-heat th:first-child, .mc-heat th[scope="row"] { text-align: left; padding-left: 12px; position: sticky; left: 0; background: var(--s1); font: 500 var(--fs-13) var(--sans); color: var(--text); min-width: 190px; z-index: 1; }
 .mc-heat td { text-align: center; padding: 9px 4px; border-radius: var(--ui-r-mark); font: 500 var(--fs-13) var(--mono); min-width: 44px; color: var(--text); } .mc-heat td.s { font-weight: 700; } .mc-heat tr.on th[scope="row"] { color: var(--gold); }
 
@@ -110,6 +115,8 @@
 
 /* the site styles table headers as small caps; row headers here are labels */
 .mc-heat th[scope="row"], .mc-t tbody th { text-transform: none; letter-spacing: 0; border: 0; font: 500 var(--fs-14) var(--sans); color: var(--text); background: var(--s1); }
-.mc-t tbody th { border-bottom: 1px solid var(--border); background: none; } .mc-heat th[scope="row"] { font-size: var(--fs-13); }
+/* task #542 item 43: the row name is pinned (the base first-column rule), so it takes the card's colour and a hairline at its inner edge; with no
+   background the figures scrolling under it showed through */
+.mc-t tbody th { border-bottom: 1px solid var(--border); background: var(--s1); box-shadow: inset -1px 0 0 var(--border); } .mc-heat th[scope="row"] { font-size: var(--fs-13); }
 .mc-heat tbody tr { border: 0; } .mc-heat td, .mc-heat th { border: 0; }
 .mc-hw.fit { overflow: auto; } .mc-hw.fit .mc-heat { height: 100%; }   /* task #167: rows stretch to fill the enlarged dialog */

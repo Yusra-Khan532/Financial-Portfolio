@@ -17,7 +17,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from ..discovery.keywords import BUCKETS as DISCOVERY_THEMES
+from ..discovery.keywords import THEMES as DISCOVERY_THEMES
 from . import docstore
 from .knowledge import TOPICS as FINANCE_TOPICS
 from ..mcp.gateway import Gateway, ToolError
@@ -109,8 +109,14 @@ def macro_digest(m: Dict[str, Any]) -> Dict[str, Any]:
         if pts:
             divs.append({"group": d.get("label"), "latest": pts[-1][1], "month": pts[-1][0], "yearBefore": pts[-13][1] if len(pts) >= 13 else None})
     res = (m.get("reserves") or {})
-    cards = [{k: v for k, v in c.items() if k != "spark"} for c in m.get("cards") or []]     # the cards' small charts are long histories; the reading is enough
-    return {"updatedAt": m.get("updatedAt"), "headline": cards, "insights": m.get("insights"), "inflationTarget": target_watch_for_ai(m.get("targetWatch")),
+    # the cards' small charts are long histories; the reading is enough. Founder check 29 Nov (#349): a card's `date` is the END of the period its
+    # figure covers (31 Oct for October CPI), not a release date, and FinLit AI cited it as the date of both October's and September's figure; the
+    # model gets each figure's own period instead, and the note says how to cite them
+    cards = [{k: v for k, v in c.items() if k not in ("spark", "date")} for c in m.get("cards") or []]
+    return {"updatedAt": m.get("updatedAt"),
+            "headlineNote": ("Each headline figure is for its own period: `value` is for `period` and `prev` for `prevPeriod`. Cite each figure with "
+                             "its own period and source (for example \"MoSPI, Oct 2026\" and \"MoSPI, Sep 2026\"); these are not release dates."),
+            "headline": cards, "insights": m.get("insights"), "inflationTarget": target_watch_for_ai(m.get("targetWatch")),
             "policyAndFx": m.get("rates"), "recentRateDecisions": (m.get("decisions") or [])[-4:], "brentCrude": m.get("brent"),
             "reserves": {k: res.get(k) for k in ("reserves", "m3_yoy", "asOf", "week", "link") if k in res},
             "cpiBySpendingGroup": divs, "dataIssues": m.get("issues"), "sources": m.get("sources")}
@@ -337,6 +343,10 @@ SYNONYMS: List[Tuple[str, ...]] = [
     ("gnpa", "gross npa", "gross non-performing", "nnpa", "net npa", "net non-performing", "asset quality", "slippage", "slippages", "npa", "npas",
      "provision coverage", "pcr", "credit cost", "credit costs", "stage 3", "gs3", "ns3"),
     ("nim", "net interest margin", "net interest income", "nii", "core nim", "spread", "spreads", "cost of funds"),
+    # Task #559 (the 6 Dec head-to-head, S10): an NBFC's or a bank's staging of its loans and the provisions held against each stage (Ind AS 109)
+    ("stage 1", "stage 2", "stage 3", "stage-1", "stage-2", "stage-3", "stage i", "stage ii", "stage iii", "stage one", "stage two", "stage three"),
+    ("ecl", "expected credit loss", "expected credit losses", "impairment allowance", "loss allowance", "impairment on financial instruments"),
+    ("coverage", "coverage ratio", "coverage ratios", "provision coverage", "pcr"),
     ("casa", "current account", "savings account", "deposits", "deposit", "retail deposits"),
     ("crar", "capital adequacy", "car", "cet1", "cet-1", "tier 1", "tier i", "tier-1", "solvency", "solvency ratio"),
     ("advances", "loan book", "loans", "credit growth", "aum", "disbursement", "disbursements", "loan growth"),
@@ -423,6 +433,59 @@ def bank_pages(pages: List[str], chars: int) -> Tuple[List[Tuple[int, str]], Dic
     out.sort()
     kept = {n for n, _ in out}
     return out, {m: i + 1 for m, i in best.items() if i + 1 in kept}
+# Task #559 (the 6 Dec head-to-head, prompt S10): asked for Bajaj Finance's Stage 1, 2 and 3 assets and ECL provisions, FinLit AI said the filing does
+# not give them; the table was on page 56 of the investor presentation. The page choice counted every word of the question, and the company's name
+# and the quarter ("Bajaj", "Finance", "Q2", "FY27") sit on every page, so they outweighed the words that mattered. Now every page is searched for
+# the question's key terms (those on few pages: "Stage 1", "ECL", "coverage"), the pages that name the most of them are read first, and the result
+# says on which pages each key term appears (termsOnPages), so a figure is never called "not disclosed" while a page names it.
+TERMS_NOTE = ("termsOnPages lists every page of this document that names each key term of the question; the pages that name the most of them are "
+              "in the text. Never say the document does not give a figure while a page listed there names it.")
+KEY_SHARE = 0.35            # a term on more than this share of the pages (the name, the quarter) is not a key term
+KEY_PAGES = 3               # the pages read first for the key terms
+KEY_CHARS = 3200            # at most this much of each such page (a table's rows sit under its heading)
+_BANK_WORDS = {w.lower() for w in BANK_TERMS.split()}
+
+
+def _hits(page: str, grp: Tuple[str, ...]) -> int:
+    p = page.lower()
+    return sum(len(re.findall(rf"(?<![a-z0-9]){re.escape(g)}(?![a-z0-9])", p)) for g in grp)
+
+
+def key_terms(pages: List[str], question: str) -> List[Tuple[str, Tuple[str, ...]]]:
+    """The question's key terms: each of its words or synonym groups that some page names but no more than KEY_SHARE of the pages do, with the
+    name the question gives it. The bank measures the pre-fetch adds to a bank's question (BANK_TERMS) are not key terms on their own."""
+    q = (question or "").lower().replace(BANK_TERMS.lower(), " ")
+    n = len(pages)
+    out: List[Tuple[str, Tuple[str, ...]]] = []
+    for grp in _terms(q):
+        if all(g in _BANK_WORDS for g in grp) or re.fullmatch(r"(fy|q)?\d{1,4}", grp[0]):
+            continue
+        df = sum(1 for p in pages if _hits(p, grp))
+        if 0 < df <= max(2, int(n * KEY_SHARE)):
+            said = next((g for g in grp if re.search(rf"(?<![a-z0-9]){re.escape(g)}(?![a-z0-9])", q)), grp[0])
+            out.append((said, grp))
+    return out
+
+
+def term_pages(pages: List[str], keys: List[Tuple[str, Tuple[str, ...]]]) -> Dict[str, List[int]]:
+    """Every page (numbered from 1) that names each key term, searched over the whole document."""
+    return {said: [i + 1 for i, p in enumerate(pages) if _hits(p, grp)] for said, grp in keys}
+
+
+def key_pages(pages: List[str], keys: List[Tuple[str, Tuple[str, ...]]], n: int = KEY_PAGES) -> List[int]:
+    """The pages (0-based) that name the most key terms (then the most often), best first: the page that holds the table asked about."""
+    scored = [(sum(1 for _, g in keys if _hits(p, g)), sum(_hits(p, g) for _, g in keys), i) for i, p in enumerate(pages)]
+    return [i for k, h, i in sorted(scored, key=lambda x: (-x[0], -x[1], x[2])) if k][:n]
+
+
+def key_text(page: str, keys: List[Tuple[str, Tuple[str, ...]]], chars: int = KEY_CHARS) -> str:
+    """A key page's text: whole when it fits, else the lines around the key terms with room for the table under them."""
+    t = re.sub(r"[ \t]+", " ", page).strip()
+    if len(t) <= chars:
+        return t
+    return _measure_lines(page, tuple(g for _, grp in keys for g in grp), keep=6)[:chars]
+
+
 SUMMARY_WORDS = ("highlights", "highlight", "key", "summary", "at a glance", "performance", "overview", "snapshot")
 GENERAL = re.compile(r"\b(what (does|did) (the |its |their )?(investor )?(presentation|deck|ppt|document|annual report|transcript|concall)\s*(say|says|tell|show)?"
                      r"|summari[sz]e|summary|overview|highlights|key points|main points|kya (bola|kaha|likha))\b", re.I)
@@ -649,8 +712,12 @@ async def _locate(gw: Gateway, sym: str, want: str, store: Any, window: Optional
             more = [f for f in (await docstore.discovery_presentation(store, sym), await docstore.feed_presentation(store, sym)) if f and f.get("link")]
         else:
             more = await docstore.feed_documents(store, sym, want)
+        more += await docstore.history_documents(store, sym, want)     # task #560: the 8 quarters of history kept or found by the doc-history job
         seen = {d["link"] for d in docs}
-        docs += [f for f in more if f.get("link") and f["link"] not in seen]
+        for f in more:
+            if f.get("link") and f["link"] not in seen:
+                docs.append(f)
+                seen.add(f["link"])
         docs.sort(key=lambda d: str(d.get("date") or ""), reverse=True)
     if not docs:
         return None, rows, None
@@ -804,6 +871,14 @@ async def read_company_document(gw: Gateway, a: Dict[str, Any]) -> Out:
     budget = int(a.get("max_chars") or 9000)                           # task #254 rework: several documents read at once share the room
     q = a.get("question") or ""
     measures: Dict[str, int] = {}
+    keys = key_terms(pages, q)                                          # task #559: every page searched for the question's key terms
+    first: List[Tuple[int, str]] = []
+    if keys:
+        for i in key_pages(pages, keys):
+            t = key_text(pages[i], keys, min(KEY_CHARS, max(600, budget // 2 - sum(len(x) for _, x in first))))
+            if t and sum(len(x) for _, x in first) + len(t) <= budget * 0.7:
+                first.append((i + 1, t))
+        budget -= sum(len(t) for _, t in first)
     if bank_lens(q) and want in ("Results filing", "Investor presentation", "Annual report"):
         # a bank, an NBFC or an insurer: the best page for each core measure first (cut to its lines), then the question's own pages in the room left
         chosen, measures = bank_pages(pages, budget)
@@ -814,7 +889,11 @@ async def read_company_document(gw: Gateway, a: Dict[str, Any]) -> Out:
             chosen = sorted(chosen + extra[:2])
     else:
         chosen = best_pages(pages, q, n=6 if budget >= 6000 else 4, chars=budget, kind=want)
+    have = {n for n, _ in first}
+    chosen = sorted(first + [(n, t) for n, t in chosen if n not in have])
     text: List[Dict[str, Any]] = [{"page": n, "text": t} for n, t in chosen]
+    if keys:
+        base["termsOnPages"] = term_pages(pages, keys)              # task #559: where each key term appears, over every page
     if measures:
         base["measuresOnPages"] = measures                              # which page carries each bank measure
     if want == "Call transcript":                                      # who speaks on each page, as the page names them
@@ -827,7 +906,7 @@ async def read_company_document(gw: Gateway, a: Dict[str, Any]) -> Out:
             base["management"] = [f"{n} ({t})" for n, t in mgmt.items()]
     return Out({**base, "text": text, "read": origin}, as_of=doc["date"], source=src, routes=["/api/feed", doc["link"]],
                notes=lead + [f"Quote what the document says and name its page, the date it was filed and its link. {KIND_NOTES[want]} "
-                             f"This is the document's text: never say the {want.lower()} could not be read."])
+                             f"This is the document's text: never say the {want.lower()} could not be read."] + ([TERMS_NOTE] if keys else []))
 
 
 # ------------------------------------------------------------------------------------------------ the Advanced stock screener (FinLit Prism)
@@ -952,7 +1031,7 @@ TOOLS: List[Tool] = [
                         "description": "Optional: at most this many characters of pages (smaller when several documents are read together)"}},
          read_company_document, ["symbol"]),
     Tool("get_discovery", "Discovery", "FinLit AI's Discovery section: companies grouped by the themes their newest investor presentation talks about (AI, defence, "
-         "solar, batteries, data centres, semiconductors, EV, nuclear, space and drones, and more: 21 themes), each with its keywords, the sentences that hold figures "
+         "solar, batteries, data centres, semiconductors, EV, nuclear, space and drones, fintech, software and more: " f"{len(DISCOVERY_THEMES)} themes), each with its keywords, the sentences that hold figures "
          "and the presentation's link, the stage (operating, under execution, planned, MoU / pilot), the tone of its words, its NSE sector, and the "
          "company's recent exchange filings by event and tone. Without arguments: the themes and their counts, sectors and filings. With `theme`: that theme's companies. With `symbol`: one company's themes. "
          "Use it for 'which companies are into ...', 'companies working on ...', theme or sector-trend questions.",
@@ -1007,13 +1086,25 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
         elif name == "get_insights_and_blogs":
             add("/blog", "Insights & blog")
         elif name == "get_news_and_filings":
-            add("/documents" if args.get("kind") == "documents" else "/news", "Documents" if args.get("kind") == "documents" else "News & filings")
-        elif name == "read_company_document":
-            add("/documents", "Documents")
+            add("/documents" if args.get("kind") == "documents" else "/news", "Annual reports & presentations" if args.get("kind") == "documents" else "News & filings")
+        elif name in ("read_company_document", "search_company_filings", "search_documents"):     # task #560 / #615: the same Documents page
+            add("/documents", "Annual reports & presentations")
+        elif name == "read_finlit_page":     # task #614: any FinLit page, linked by its own address
+            from .site_pages import BY_KEY, link_of
+            pg = BY_KEY.get(str(args.get("page") or ""))
+            if pg and pg.key == "learn_docs":     # task #640 (E5): citation chips that open the exact section of the doc
+                from ..learn.api import chips
+                for c in chips(args):
+                    add(c["to"], c["label"])
+            elif pg:
+                add(link_of(pg, {**args, "symbol": sym}), pg.title)
         elif name == "get_sector_pulse":     # task #349 PR 5
             add("/sectors" + ("?show=sectors" if args.get("show", "sectors") == "sectors" else "?show=industries"), "Sector Pulse")
         elif name == "get_sector_rotation":
             add("/sectors/rotation" + ("?show=sectors" if args.get("show", "sectors") == "sectors" else "?show=industries"), "Sector Rotation")
+        elif name == "get_sector_history":   # task #562: the history charts are on Sector Pulse; the market-wide flows on FII & DII
+            add("/sectors" + ("?show=sectors" if args.get("show", "sectors") == "sectors" else "?show=industries"), "Sector Pulse")
+            add("/fii-dii", "FII & DII flows")
         elif name == "get_discovery":
             add("/discover", "Discover")   # task #241: Discovery is a page now; task #260: its address is /discover
         elif name == "screen_by_finlit_score":
@@ -1038,4 +1129,9 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
             add("/funds", "Mutual funds")
         elif name in ("list_etfs", "get_etf"):
             add("/etfs", "ETFs")
+        else:                                # Global Desk Part 20 (task #649): the desk page each desk tool read
+            from .world import links as world_link
+            hit = world_link(name, args)
+            if hit:
+                add(*hit)
     return out[:4]

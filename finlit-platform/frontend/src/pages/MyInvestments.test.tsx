@@ -16,7 +16,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   apiSend: vi.fn(async (m: string, p: string, body: unknown) => { st.sends.push([m, p, body]); if (p === "/api/me/all-investments") { st.body = body; return st.answer; } return {}; }),
   apiGet: vi.fn(async () => ({ holdings: [] })) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (p: string) => (p === "silver" ? st.plan !== "basic" : p === "gold" ? st.plan === "gold" : true), upgrade: vi.fn(), toast: vi.fn() }), TIER: { silver: { name: "Silver" }, gold: { name: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children, title }: { children: React.ReactNode; title: string }) => (st.plan === "basic" ? <div data-testid="gate">{title}</div> : <>{children}</>) }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children, title }: { children: React.ReactNode; title: string }) => (st.plan === "basic" ? <div data-testid="gate">{title}</div> : <>{children}</>), usePlanLocked: () => false }));
 import { portfolio } from "../lib/portfolio";
 import { MyInvestmentsPage } from "./MyInvestments";
 import { filterRows } from "../myinvest/AllTogether";
@@ -51,7 +51,7 @@ describe("task #137: All my investments (15 Nov pack)", () => {
   });
   it("B6: ETFs are counted, never \"coming\"", async () => {
     mount(); await screen.findByText("Where your money sits");
-    expect(text()).not.toMatch(/ETF portfolio · coming|ETFs join once/);
+    expect(text()).not.toMatch(/ETF portfolio · Coming|ETFs join once/);
     expect(screen.getAllByText("ETFs").length).toBeGreaterThan(0);
   });
   it("D2: with quantities, the dark box gives the total, the 1-year change and each kind's share and ₹", async () => {
@@ -141,7 +141,7 @@ describe("task #137: All my investments (15 Nov pack)", () => {
     mount("/my-investments?step=all"); await screen.findByText("How healthy it is");
     for (const c of document.querySelectorAll(".mi-hc .mi-hv")) expect(c.textContent).not.toMatch(/\d+\s*·\s*\d+/);    // never two scores in one number
     expect(text()).toContain("Shares · FinLit Prism");
-    expect(text()).toContain("Funds · Mutual Fund Score");
+    expect(text()).toContain("Mutual funds · Mutual Fund Score");
     const one = withQty(); one.funds = [one.funds[2]]; one.counts.funds = 1; one.cards.funds.count = 1;
     cleanup(); st.answer = one; mount("/my-investments?step=all"); await screen.findByText("How healthy it is");
     expect(text()).toContain("Mutual Fund Score");

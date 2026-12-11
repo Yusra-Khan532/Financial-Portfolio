@@ -9,14 +9,20 @@ import {
   type ColDef, type ColId, type FundRow, type ListQuery, type PeerStats, type SortKey,
 } from "../lib/mf";
 import { dateIN } from "../lib/format";
-import { Fig, PlanChip } from "./Bits";
+import { Fig, MetaLine, planWords } from "./Bits";
 import { tintOf } from "../lib/mfSummary";
 import { useUI } from "../lib/ui";
 import { useScores, type ScoreItem } from "../lib/mfScore";
 import { isEtfCategory, ScoreCell } from "./ScoreCell";
 import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
+import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
+import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot (task #636: beside the name)
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
+import "../styles/mfaudit624.css";   // task #624 (MF-10): the pinned column names
+import "../styles/mfaudit624c.css";   // task #624 part 3: the header rows (MF-11)
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
+import { Icon } from "../lib/icons";
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
 
 /** "3/5": checks passed of those that could be worked out. Hover, focus or tap shows each check with the figures behind it. */
@@ -59,13 +65,17 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
     case "plan": return r.plan === "Unspecified" ? "—" : r.plan;
     case "option": return r.option || "—";
     case "nav": return r.nav == null ? <span className="mf-na" aria-label="No NAV">—</span> : <span title={navFull(r.nav)}>{navText(r.nav)}</span>;
-    case "navDate": return r.navDate ? dateIN(r.navDate, { day: "numeric", month: "short", year: "2-digit" }) : "—";
+    case "navDate": return r.navDate ? dateIN(r.navDate, { day: "numeric", month: "short", year: "numeric" }) : "—";
     case "change": return <span className="mf-rf"><Fig v={r.change} why={r.active ? "No previous NAV: it is not on file yet." : tipOf("Stopped", why)} /></span>;
     case "r1y": case "r3y": case "r5y": {
       const years = c.id === "r1y" ? 1 : c.id === "r3y" ? 3 : 5;
       const own = r[c.id] ?? null;
       const g = own == null ? growthFigure(r, c.id) : null;   // task #281: an IDCW row shows its Growth option's return, labelled; never as its own
-      if (g != null && r.growthReturns) {   // task #281: never shown as the IDCW option's own figure: in italics, dotted underline, named on hover and to screen readers
+      if (g != null && r.growthReturns) {   // task #281: never shown as the IDCW option's own figure: named on hover and to screen readers
+        // task #444 (team, 28 Nov 2026: "the boxes have different colour for different filter chosen so uniformity in this aspect is still missing"): the
+        // figure looks exactly like a Growth row's (same tinted cell, weight and colour; see tint() below).
+        // Task #519 reopened (team, 6 Dec 2026: "G is still present like it was present before"): no small "G" after it on this list either, as on the
+        // screener; the hover words, the screen-reader words and the note above the table say whose figure it is.
         return <span className="mf-rf mf-grf" title={`${GROWTH_RETURNS_LABEL}: ${r.growthReturns.name} (${r.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
           <Fig v={g} why="" /><span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
       }
@@ -74,16 +84,12 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
       return <span className="mf-rf" title={v == null ? undefined : tipOf(band && `Band: ${band.label} (a screening band, not a performance standard; compare a fund with its own category)`)}>
         <Fig v={v} why={tipOf(shortWhy(r.noReturns, "Insufficient history"), why || `Younger than ${years} year${years > 1 ? "s" : ""}, or no NAV near the start date.`)} /></span>;
     }
-    case "sip3y": case "sip5y": {
-      const years = c.id === "sip3y" ? 3 : 5;
-      const v = r[c.id] ?? null;
-      return <span className="mf-rf"><Fig v={v} why={tipOf(shortWhy(r.noReturns, "Insufficient history"), why || `Needs a month-end NAV for each of the last ${years * 12} months; younger schemes, and month-ends not loaded yet, have none.`)} /></span>;
-    }
     case "aum": {
       if (r.aum == null) return <span className="mf-na" title="Fund size is not in AMFI's latest quarterly AUM report or the fund house's month-end portfolio file loaded." aria-label="No fund size">—</span>;
       const when = r.aumAsOf ? dateIN(r.aumAsOf, { month: "short", year: "numeric" }) : "";
       const src = r.aumKind === "m" ? `Net assets at the end of ${when}, all plans together (fund house's portfolio file)` : `Average for the quarter to ${when}, all plans together (AMFI)`;
       const size = aumBucket(r.aum);
+      // task #636: the AUM watch's red dot moved from here to beside the fund's name
       return <span className="mf-aum" title={tipOf(src, size && `Size: ${size.label} (${size.range}); size says how big the fund is, not how good it is`)}>{aumText(r.aum)}</span>;
     }
     case "ter": return r.ter == null
@@ -123,7 +129,8 @@ function useSnapColumns(tref: React.RefObject<HTMLTableElement | null>, rows: un
     const t = tref.current, sc = t?.parentElement;
     if (!t || !sc || typeof ResizeObserver === "undefined") return;
     const fit = () => {
-      const heads = [...t.querySelectorAll<HTMLElement>("thead tr:last-child > th")];
+      // task #624 MF-11: the columns outside a group span both header rows, so every column heading is read (not only the last row's), left to right
+      const heads = [...t.querySelectorAll<HTMLElement>("thead th[scope=col]")].filter((h) => h.offsetParent !== null).sort((a, b) => a.offsetLeft - b.offsetLeft);   // hidden on a phone: left out
       if (heads.length < 2) return;
       const fz = heads[0].getBoundingClientRect().width;
       sc.style.setProperty("--mf-fz", `${fz}px`);
@@ -139,29 +146,45 @@ function useSnapColumns(tref: React.RefObject<HTMLTableElement | null>, rows: un
   }, [tref, rows, cols]);   // the columns and the rows decide the widths
 }
 
-export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish }: {
+export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, empty }: {
   rows: FundRow[]; cols: ColId[]; q: ListQuery; onSort: (s: SortKey) => void; picked: number[]; onPick: (code: number, name?: string) => void; peers?: Record<string, PeerStats>;
   /** Task #375: the Mutual Funds page's wishlist star on each scheme (left out where the table is drawn elsewhere). */
   wish?: { has: (code: number) => boolean; toggle: (code: number, name: string) => void };
+  /** Task #481: what to say when there are no rows; the table keeps its column names and its card, and the words sit under the head. */
+  empty?: React.ReactNode;
 }) {
   const defs = COLUMNS.filter((c) => cols.includes(c.id));
   const { has } = useUI();
   const showScore = defs.some((c) => c.id === "score");
   const sq = useScores(rows.map((r) => r.code), has("gold"));   // one batch request for the score column
   const scores: Scores = { map: new Map((sq.data?.items || []).map((i) => [i.code, i])), locked: showScore && (!has("gold") || !!sq.data?.locked), loading: sq.isLoading };
-  // the heading row above: neighbouring columns of one group share a heading ("Returns", "SIP returns")
+  // the heading row above: neighbouring columns of one group share a heading ("Returns"; task #530: no SIP returns (XIRR) group)
   const runs: { group?: ColDef["group"]; n: number }[] = [];
   for (const c of defs) { const last = runs[runs.length - 1]; if (last && last.group === c.group) last.n++; else runs.push({ group: c.group, n: 1 }); }
+  // task #624 MF-37: a row's name for screen readers is its name and plan; where two rows on the page still read the same (AMFI lists some old plans,
+  // such as SBI Liquid Fund's two "Regular · Growth" schemes, with nothing else to tell them apart), the scheme code is added so each label is its own
+  const baseLabel = (r: FundRow) => `${displayName(r.name)}, ${planWords(r.plan, r.option, r.category)}`;
+  const seen = new Map<string, number>(); for (const r of rows) seen.set(baseLabel(r), (seen.get(baseLabel(r)) ?? 0) + 1);
+  const rowLabel = (r: FundRow) => (seen.get(baseLabel(r))! > 1 ? `${baseLabel(r)}, scheme ${r.code}` : baseLabel(r));
   const sorted = (key: SortKey | null) => (key && q.sort === key ? (q.dir === "asc" ? "ascending" : "descending") : key ? "none" : undefined);
   const scale: Scale = {};
-  for (const id of ["r1y", "r3y", "r5y", "sip3y", "sip5y"] as const) scale[id] = Math.max(0, ...rows.map((r) => Math.abs(r[id] ?? 0)));
+  // task #444: the figure a cell shows (an IDCW row's 1, 3 and 5-year cells show its Growth option's return), so that cell is tinted like a Growth row's
+  const shownFig = (r: FundRow, id: "r1y" | "r3y" | "r5y") => r[id] ?? growthFigure(r, id);
+  for (const id of ["r1y", "r3y", "r5y"] as const) scale[id] = Math.max(0, ...rows.map((r) => Math.abs(shownFig(r, id) ?? 0)));
   const tint = (c: ColDef, r: FundRow): React.CSSProperties | undefined => {
-    if (c.id !== "r1y" && c.id !== "r3y" && c.id !== "r5y" && c.id !== "sip3y" && c.id !== "sip5y") return undefined;
-    const t = tintOf(r[c.id], scale[c.id] ?? 0);
+    if (c.id !== "r1y" && c.id !== "r3y" && c.id !== "r5y") return undefined;
+    const t = tintOf(shownFig(r, c.id), scale[c.id] ?? 0);
     // task #310 G: the share runs through --ui-heat-scale (1 in light, .66 in dark), so green figures on the green tint keep 4.5:1 in dark (were 3.8 to 4.4)
     return t ? ({ "--tint": `color-mix(in srgb, var(${t.tone === "pos" ? "--gain" : "--loss"}) calc(${Math.round(8 + t.k * 22)}% * var(--ui-heat-scale)), transparent)` } as React.CSSProperties) : undefined;
   };
-  const cls = (c: ColDef) => (c.num ? "num" : "txt") + (c.group ? ` mf-retcol mf-g-${c.group}` : "") + ` mf-c-${c.id}`;
+  // task #542 (item 10): the scheme name and the category are left (fp-l); every other column is centred by the site's table style
+  const cls = (c: ColDef) => (c.num ? "num" : "txt") + (c.id === "category" ? " fp-l" : "") + (c.group ? ` mf-retcol mf-g-${c.group}` : "") + ` mf-c-${c.id}`;
+  // one header cell: the Scheme heading (c null) or a column's; rowSpan 2 when the header has a group row and this column is outside any group
+  const head = (c: ColDef | null, rowSpan?: number) => c == null
+    ? <th key="scheme" scope="col" rowSpan={rowSpan} className="fp-l" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
+    : <th key={c.id} scope="col" rowSpan={rowSpan} aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
+        {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
+      </th>;
   // task #310 part E (05-phone.md, fix 6): on a phone the list shows its first 5 schemes and a Show all button; desktop shows every row
   const tref = useRef<HTMLTableElement>(null);
   useSnapColumns(tref, rows, cols);
@@ -172,39 +195,45 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish }
   const shown = cut ? rows.slice(0, PHONE_ROWS) : rows;
   return (
     <>
-    <HScroll label="schemes table" controls={false} tall>{/* task #341: the header stays in view while the list scrolls down (styles/frozen.css) */}
+    <HScroll label="schemes table" className="mf-tw" pinBelow="header.top, .ma-hub" pinCells>{/* task #341: the header stays in view while the list scrolls down. Task #624 (MF-10): it now follows the
+      page under the site's top bar (pinBelow) instead of a 712px inner scroll box, so there is one scroll; the ◀ ▶ buttons and the slider show when the
+      columns do not fit (at 1150px only Scheme to NAV fitted and the return columns were cut at the edge with no cue) */}
       <table className="mf-table" ref={tref}>
         <caption className="sr-only">Mutual fund schemes. Use the column buttons to sort.</caption>
         <thead>
-          {runs.some((r) => r.group) && (
-            <tr className="mf-grouprow" aria-hidden="true"><th />{runs.map((r, i) => (r.group ? <th key={i} colSpan={r.n} className={`mf-retgrp mf-g-${r.group}`}>{COL_GROUPS[r.group]}</th> : <th key={i} colSpan={r.n} />))}</tr>)}
-          <tr>
-            <th scope="col" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
-            {defs.map((c) => (
-              <th key={c.id} scope="col" aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
-                {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
-              </th>))}
-          </tr>
+          {/* task #624 MF-11: the group heading ("Returns") sits only over its own columns; Scheme and every column outside a group span both rows, so
+              there is no empty band above them (it read as a broken row while "Returns" was off to the side) */}
+          {runs.some((r) => r.group) ? <>
+            <tr className="mf-grouprow mf-g2">
+              {head(null, 2)}
+              {runs.map((r, i, all) => { const start = all.slice(0, i).reduce((n, x) => n + x.n, 0); return r.group
+                ? <th key={"g" + i} colSpan={r.n} scope="colgroup" aria-hidden="true" className={`mf-retgrp mf-g-${r.group}`}><span className="mf-retgrp-t">{COL_GROUPS[r.group]}</span></th>
+                : defs.slice(start, start + r.n).map((c) => head(c, 2)); })}
+            </tr>
+            <tr className="mf-sub">{defs.filter((c) => c.group).map((c) => head(c))}</tr>
+          </> : <tr>{head(null)}{defs.map((c) => head(c))}</tr>}
         </thead>
         <tbody>
           {shown.map((r) => (
             <tr key={r.code} className={r.active ? "" : "mf-stopped"}>
-              <th scope="row" className="mf-name">
+              <th scope="row" className="mf-name fp-l">
                 {/* task #426: the cell stays a table cell (it was display:flex, so it was only as tall as its own text and its row's lines did not meet);
                     the tick, the star and the name sit side by side in this box instead */}
                 <span className="mf-namein">
                 <span className="mf-rowacts">{/* task #375: the compare tick and, under it, the wishlist star */}
                 <label className="mf-pickbox" title={picked.includes(r.code) ? "Remove from comparison" : "Add to comparison"}>
-                  <input type="checkbox" checked={picked.includes(r.code)} onChange={() => onPick(r.code, r.name)} aria-label={`Compare ${r.name}`} />
+                  <input type="checkbox" checked={picked.includes(r.code)} onChange={() => onPick(r.code, `${displayName(r.name)} · ${planWords(r.plan, r.option, r.category)}`)} aria-label={`Compare ${rowLabel(r)}`} />
                 </label>
                   {wish && <button type="button" className="mf-wish" aria-pressed={wish.has(r.code)} onClick={() => wish.toggle(r.code, r.name)}
-                    aria-label={wish.has(r.code) ? `Remove ${r.name} from your wishlist` : `Add ${r.name} to your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg></button>}
+                    aria-label={`${wish.has(r.code) ? "Remove" : "Add"} ${rowLabel(r)}, ${wish.has(r.code) ? "from" : "to"} your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
+                    <Icon name="star" size={16} /></button>}
                 </span>
                 <span className="mf-nm">
                   {/* task #304 (the team, 22 Nov 2026): no score chip beside the name: the Mutual Fund Score column already gives it ("2 times score") */}
-                  <Link to={`/funds/${r.code}`} title={r.name}>{r.name}</Link>
-                  <small><span className="mf-house">{shortAmc(r.amc)}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />{!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
+                  {r.aumWatch /* task #636: the blinking red dot of the AUM watch sits right after the name */
+                    ? <span className="mf-awn"><Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link><AumDot w={r.aumWatch} /></span>
+                    : <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>}
+                  <MetaLine house={shortAmc(r.amc)} plan={r.plan} option={r.option} category={r.category} extra={!r.active && <span className="chip ghost">Stopped publishing</span>} />
                   {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span></small>}
                 </span>
                 </span>
@@ -213,8 +242,9 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish }
             </tr>))}
         </tbody>
       </table>
-      {defs.some((c) => c.id === "score") && <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE}</p>}
+      {rows.length > 0 && defs.some((c) => c.id === "score") && <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE}</p>}{/* task #481: no score note over an empty list */}
     </HScroll>
+    {rows.length === 0 && empty && <div className="mf-emptyin" role="status">{empty}</div>}
     {cut && <button type="button" className="ui-btn ui-btn--secondary mf-showall" onClick={() => setAll(true)}>Show all {rows.length} schemes</button>}
     </>
   );

@@ -1,7 +1,7 @@
 // The one colour rule for every company score on the site, as the founder set it: green from 70, orange from 50 to under 70, red under 50,
 // grey when there is no score. Colour only decorates; the model's own word (Strong / Healthy / Average / Weak) and the number carry the meaning,
 // and the model's thresholds and labels are not changed here. Also: the market-cap line, and which score badge a plan may see.
-import { capSize, nf } from "./format";
+import { capSize, cr, nf } from "./format";
 import { scoreTone } from "./prism";
 import { fmtScore, ratingWord, type TrendTone } from "./prismTechnical";
 import { FUND_PART_NAME } from "./prismNames";
@@ -15,6 +15,18 @@ export const BAND_NAME: Record<ScoreBand, string> = { hi: "green", mid: "orange"
 export const bandVar = (b: ScoreBand) => (b === "na" ? "var(--faint)" : `var(--band-${b})`);
 /** The same colour for TEXT (a word or number on the card), tuned per theme for contrast. */
 export const bandInk = (b: ScoreBand) => (b === "na" ? "var(--faint)" : `var(--band-${b}-ink)`);
+/** Task #502 (dev pack 44, Part C D2): a FinLit Prism score is coloured by its WORD, so a score and its word never disagree (before, "Healthy" 66.7 was
+ *  orange and "Healthy" 71.6 green, because the colour used 70 and the word 65). Strong and Healthy green, Average orange, Weak and Poor red, grey when
+ *  there is no score. The stored label is used when there is one; otherwise the word comes from the score by the model's own edges (PRISM_EDGES). Every
+ *  place that shows a Prism score with its word uses this; other scores keep the shared 70 / 50 rule (scoreBand). */
+export function prismWordBand(v: number | null | undefined, label?: string | null): ScoreBand {
+  const w = prismBandWord(v, label);
+  return w == null || w === "Not rated" ? "na" : w === "Strong" || w === "Healthy" ? "hi" : w === "Average" ? "mid" : "lo";
+}
+/** The colour key of the Prism dots and badges (task #502 D2): by the word. */
+export const PRISM_LEGEND: { band: ScoreBand; rule: string }[] = [
+  { band: "hi", rule: "Strong or Healthy, 65 or more" }, { band: "mid", rule: "Average, 50 to 64" }, { band: "lo", rule: "Weak or Poor, under 50" }, { band: "na", rule: "not enough data" },
+];
 export const LEGEND: { band: ScoreBand; rule: string }[] = [
   { band: "hi", rule: "70 or more" }, { band: "mid", rule: "50 to 69" }, { band: "lo", rule: "under 50" }, { band: "na", rule: "not enough data" },
 ];
@@ -35,9 +47,12 @@ export const badgeFor = (plan: Plan, admin = false): BadgeKind => (planHasPrism(
 
 /** "₹1,23,456 Cr" in Indian grouping; null when the market value is not known. */
 export const marketCapText = (cr: number | null | undefined) => (cr == null || !Number.isFinite(cr) || cr <= 0 ? null : `₹${nf(cr, 0)} Cr`);
-/** "Market cap ₹4,063 Cr · Small cap" (the size word is the site's own capSize rule). */
-export function marketCapLine(cr: number | null | undefined): string | null {
-  const t = marketCapText(cr), size = capSize(cr);
+/** "₹18.08 L Cr" above ₹1,00,000 Cr, "₹4,063 Cr" below: the one format the company report uses for a market value (task #502, dev-44 R14). */
+export const marketCapShort = (v: number | null | undefined) => (marketCapText(v) == null ? null : `₹${cr(v as number)} Cr`);
+/** "Market cap ₹18.08 L Cr · Large cap" (the size word is the site's own capSize rule). Task #502 (dev-44 R14): the company report showed the market
+ *  value in two formats (₹18,52,740 Cr in the header, ₹18.53 L Cr below); the line uses the lakh-crore form of the rest of the page now. */
+export function marketCapLine(v: number | null | undefined): string | null {
+  const t = marketCapShort(v), size = capSize(v);
   return t ? `Market cap ${t}${size ? " · " + size : ""}` : null;
 }
 
@@ -55,9 +70,11 @@ export type BadgeView =
 export function badgeView(plan: Plan, admin: boolean, prism: PrismInput): BadgeView {
   if (badgeFor(plan, admin) === "none") return { kind: "locked" };
   if (prism.kind === "none") return { kind: "prism-none" };
+  // task #542 (item 52): the server refused the score (the open example company shows the report, not its score): the locked teaser, never a bare "—"
+  if (prism.kind === "locked") return { kind: "locked" };
   if (prism.kind !== "report") return { kind: "none" };
   if (prism.final == null || prism.status === "NOT RATED") return { kind: "prism-none" };
-  return { kind: "prism", score: prism.final, word: prism.word, band: scoreBand(prism.final), provisional: prism.status === "PROVISIONAL" };
+  return { kind: "prism", score: prism.final, word: prism.word, band: prismWordBand(prism.final, prism.word), provisional: prism.status === "PROVISIONAL" };
 }
 
 /** The reading direction of a Prism financial-health part: every one of the four is "higher is better". Risk is the one people misread: a HIGH Risk score means LOW risk. */
@@ -97,7 +114,8 @@ export function goldDots(prism: PrismInput): GoldDot[] | null {
       const v = prism.parts?.[d.key] ?? null;
       if (v == null || !Number.isFinite(v)) return { ...base, value: null, band: "na" as ScoreBand, label: `${d.name}: grey, not available` };
       const word = scoreTone(v);
-      return { ...base, value: v, band: scoreBand(v), label: `${d.name} ${Math.round(v)}: ${BAND_NAME[scoreBand(v)]}, ${word}` };
+      const band = prismWordBand(v);   // task #502 D2: the dot's colour follows its word
+      return { ...base, value: v, band, label: `${d.name} ${Math.round(v)}: ${BAND_NAME[band]}, ${word}` };
     }
     const t = d.key === "shortTerm" ? prism.short : prism.long, v = t?.score ?? null;
     if (v == null || !Number.isFinite(v)) return { ...base, value: null, band: "na" as ScoreBand, label: `${d.name}: grey, not available` };

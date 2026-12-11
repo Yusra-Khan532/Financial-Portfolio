@@ -8,7 +8,7 @@ export const FINLIT_WORDS = "FinLit words";
 /** A count as the page writes it: 1,260 (task #381: the glossary passed a thousand terms). */
 export const fmtCount = (n: number) => n.toLocaleString("en-IN");
 export const DESC = (n: number) => `${fmtCount(n)} investing terms in plain words: what each means, why it matters, how to use it, and its formula.`;
-export const SEARCH_HINT = (n: number) => `Search ${fmtCount(n)} terms, for example "P/E", "Sold off" or "Company size"`;
+export const SEARCH_HINT = (n: number) => `Search ${fmtCount(n)} terms, for example "P/E", "Below trend" or "Company size"`;
 export const EDU = "For education only; not investment, tax or legal advice.";
 export const FOOT = "Definitions are for education only. FinLit Ventures is a technology company and is not registered with SEBI as an investment adviser or research analyst.";
 
@@ -21,7 +21,7 @@ export function counts(terms: Term[], topics: string[]): Counts {
 /** The four tiles under the search box. */
 export const tiles = (c: Counts) => [
   { k: "Terms", v: c.terms, s: "from A to Z" }, { k: "Topics", v: c.topics, s: "pick one on the left" },
-  { k: "New this update", v: c.added, s: "including the team's 1,000-term glossary" }, { k: "Updated this update", v: c.updated, s: "renamed or rewritten" },
+  { k: "New this update", v: c.added, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: c.updated, s: "renamed or rewritten" },
 ];
 /** The three big buttons: Browse A to Z, FinLit words, New and updated. */
 export const tabs = (c: Counts): { id: Tab; title: string; sub: string }[] => [
@@ -41,6 +41,6 @@ export function letterCounts(terms: Term[], letters: string[], o: { topic?: stri
 /** The first letter that has any term, so the page never opens on an empty letter. */
 export const firstLetter = (n: Record<string, number>, letters: string[]) => letters.find((l) => n[l] > 0) ?? letters[0];
 /** "21 terms · select a term to open it". */
-export const countLine = (n: number) => `${fmtCount(n)} term${n === 1 ? "" : "s"} · select a term to open it`;
+export const countLine = (n: number) => `${fmtCount(n)} term${n === 1 ? "" : "s"} · Select a term to open it`;
 /** The badge beside a changed term. */
 export const badge = (t: Term): string | null => (t.change === "new" ? "New" : t.change === "updated" ? "Updated" : null);

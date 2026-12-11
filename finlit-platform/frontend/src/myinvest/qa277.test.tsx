@@ -20,10 +20,10 @@ const D = () => structuredClone(demo) as unknown as AllInvestments;
 describe("QA of 21 Nov", () => {
   it("1: the beta's window says how many were counted and names the ones with under a year of prices", () => {
     const w = { index: "Nifty 500", grain: "weekly", window: "past year" };
-    expect(betaWindowTxt(w)).toBe("vs Nifty 500 · weekly · past year");
-    expect(betaWindowTxt({ ...w, counted: 69, of: 71, short: ["UTLSOLAR", "TIMEX"] })).toBe("vs Nifty 500 · weekly · past year · 69 of 71 (UTLSOLAR and TIMEX: under a year of prices)");
-    expect(betaWindowTxt({ ...w, counted: 66, of: 71, short: ["A", "B", "C", "D", "E"] })).toBe("vs Nifty 500 · weekly · past year · 66 of 71 (A, B and 3 more: under a year of prices)");
-    expect(betaWindowTxt({ ...w, counted: 3, of: 3, short: [] })).toBe("vs Nifty 500 · weekly · past year");
+    expect(betaWindowTxt(w)).toBe("vs Nifty 500 · Weekly · Past year");
+    expect(betaWindowTxt({ ...w, counted: 69, of: 71, short: ["UTLSOLAR", "TIMEX"] })).toBe("vs Nifty 500 · Weekly · Past year · 69 of 71 (UTLSOLAR and TIMEX: under a year of prices)");
+    expect(betaWindowTxt({ ...w, counted: 66, of: 71, short: ["A", "B", "C", "D", "E"] })).toBe("vs Nifty 500 · Weekly · Past year · 66 of 71 (A, B and 3 more: under a year of prices)");
+    expect(betaWindowTxt({ ...w, counted: 3, of: 3, short: [] })).toBe("vs Nifty 500 · Weekly · Past year");
   });
   it("7: the through count is the 0.1% rule, and the foot line says how many smaller ones are left out", () => {
     const d = D(); const only = d.companies.filter((c) => c.symbol && !c.abroad && c.direct === 0).length;
@@ -39,7 +39,7 @@ describe("QA of 21 Nov", () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(<QueryClientProvider client={qc}><MemoryRouter><InvestChanges d={d} /></MemoryRouter></QueryClientProvider>);
     const row = (await screen.findByRole("link", { name: "HDFC Bank" })).closest("li")!;
-    for (const a of [within(row).getByRole("link", { name: "Details in Discover ↗" }), screen.getByRole("link", { name: "What changed in Discover ↗" })]) {
+    for (const a of [within(row).getByRole("link", { name: "Details in Discover" }), screen.getByRole("link", { name: "What changed in Discover" })]) {
       expect(a.getAttribute("target")).toBe("_blank"); expect(a.getAttribute("rel")).toContain("noopener");
     }
   });

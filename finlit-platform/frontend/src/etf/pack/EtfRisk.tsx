@@ -23,9 +23,11 @@ import type { Band, EtfPortfolio, EtfRisk, Inside } from "../../lib/etfPortfolio
 import { live } from "../../lib/etfTop";
 import { benchText, benchWindow, betaWindowText, swingCheck } from "../../lib/etfKeyFigs";
 import type { ReactNode } from "react";
+import { dateFormat } from "../../lib/format";
 import "../../portfolio/pack/risk-pack.css";
 import "../../mf/pack/mf-risk389.css";
 import "./etf390.css";
+import { afterDot, capFirst } from "../../lib/dots";
 
 type R = EtfRisk["etfs"][number];
 /** A beta with two decimals and a real minus ("−0.04"). */
@@ -39,7 +41,7 @@ const Chip = ({ band }: { band: Band | null | undefined }) => (band ? <span clas
 const BAR = ["#1f6b6b", "#b8892f", "#2E7D57", "#8fa8a6", "#B4362B", "#6b5ea8"];
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
 const num = (n: number) => NUM[n] ?? String(n);
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 const TYPE_ORDER = ["indian", "gold", "silver", "abroad", "debt", "liquid"];
 const TYPE_LINE: Record<string, string> = { gold: "moves on the gold price", silver: "moves on the silver price", abroad: "moves on markets abroad", debt: "moves on interest rates", liquid: "overnight rate, counts as 0" };
 type P = { rk: EtfRisk; d: EtfPortfolio; ins?: Inside; value?: { now: number; name?: string } | null };
@@ -79,7 +81,7 @@ export function glanceTiles(rk: EtfRisk) {
       help: "How much the list's value has moved up and down in a typical year, from daily prices over 3 years.", how: "Higher is a bumpier ride. Set it beside the Nifty 500's." },
     { k: "Worst fall from a high · 3 yrs", v: sp(l.worstFall), vs: `Nifty 500: ${sp(b.worstFall)}`, sub: l.worstFall == null || b.worstFall == null ? "Not enough prices." : l.worstFall > b.worstFall / 2 ? "Less than half as deep." : l.worstFall > b.worstFall ? "Shallower than the index." : "Deeper than the index.",
       help: "The largest drop of the list from a high to a later low, over 3 years of daily prices.", how: "A larger minus figure is a deeper fall." },
-    { k: "In the 10 worst weeks · past year", v: sp(o?.worst10.list), vs: `Nifty 500: ${sp(o?.worst10.nifty500)}`, sub: o?.worst10.list == null || o.worst10.nifty500 == null ? "Not enough prices." : o.worst10.list > o.worst10.nifty500 + 0.3 ? "Falls less when the market falls." : o.worst10.list < o.worst10.nifty500 - 0.3 ? "Falls more when the market falls." : "Falls about as much as the market.",
+    { k: "In the 10 worst weeks · Past year", v: sp(o?.worst10.list), vs: `Nifty 500: ${sp(o?.worst10.nifty500)}`, sub: o?.worst10.list == null || o.worst10.nifty500 == null ? "Not enough prices." : o.worst10.list > o.worst10.nifty500 + 0.3 ? "Falls less when the market falls." : o.worst10.list < o.worst10.nifty500 - 0.3 ? "Falls more when the market falls." : "Falls about as much as the market.",
       help: "The list's average weekly change in the Nifty 500's 10 worst weeks of the past year.", how: "Above the Nifty 500's figure: the list fell less in those weeks." },
     // file 34 (R2a, W11): "Beta, Nifty 500" reads "Moves with the Nifty 500", the figure "0.58×"
     { k: "Moves with the Nifty 500", v: beta == null ? "–" : `${b2(beta)}×`, vs: "market: 1.00×", sub: beta == null ? "Not enough prices." : `${beta < 0.9 ? "Moves less than the market." : beta > 1.1 ? "Moves more than the market." : "Moves about with the market."} ${betaWindowText(rk.etfs.find((e) => e.betaWindow)?.betaWindow)}.`,
@@ -103,7 +105,7 @@ export function GlanceSection({ rk }: { rk: EtfRisk }) {
   const lede = riskLede(rk), to = rk.own?.to ?? rk.bench.to;
   return (
     <Section id="etp-glance" hide title="Risk at a glance" help="Four figures, each against the Nifty 500: the swing and the worst fall over 3 years of daily prices, the 10 worst weeks of the past year, and how much the list moves with the Nifty 500." how="Each figure sits beside the Nifty 500's; the line under it says whether the list has been calmer or bumpier."
-      sub={`${rk.basis === "value" ? "ETFs weighted by the value of your quantities" : "Each ETF counts the same until quantities are added"} · swing and worst fall: 3 years of daily prices; beta and weekly figures: the past year, to ${day(to)}.`}>
+      sub={`${rk.basis === "value" ? "ETFs weighted by the value of your quantities" : "Each ETF counts the same until quantities are added"} · Swing and worst fall: 3 years of daily prices; beta and weekly figures: the past year, to ${day(to)}.`}>
       {lede && <p className="eqr-lede"><b>{lede.lead}</b> {lede.rest}</p>}
       {rk.list.level && <p className="sp-note etp-level"><b>{rk.list.level.word}</b> than {rk.list.level.vs}{rk.list.level.because ? `, ${rk.list.level.because}` : ""}.</p>}
       {swingCheck(rk).over && <p className="sp-note" role="status">Data to check: the list's swing ({pc(rk.list.swing)}) is above the {pc(swingCheck(rk).cap)} average of its ETFs' swings, which a mix of them cannot be.</p>}
@@ -134,7 +136,7 @@ export function EtfRangeBoxes({ ranges, total, pin, onPin }: { ranges: Range[]; 
   const item = (e: R, close = false) => <li key={e.symbol}><span className={"etp-badge etp-b-" + e.type?.key} title={e.type?.word}>{e.type?.badge}</span>
     <button type="button" className="eqr-nm mfr-nm" aria-pressed={pin === e.symbol} title={e.symbol} onClick={() => { onPin(e.symbol); if (close) setPop(null); }}><span>{e.symbol}</span></button><b>{b2(e.betaPast)}</b></li>;
   return <div className="eqr-ranges mfr-ranges">{ranges.map((x) => {
-    const word = BETA_RANGE_WORD[x.key], pct = total ? Math.round((x.who.length / total) * 100) : 0, head = `${word} · ${countOf(x.who.length, "ETF")} · ${pct}%`;
+    const word = BETA_RANGE_WORD[x.key], pct = total ? Math.round((x.who.length / total) * 100) : 0, head = `${word} · ${capFirst(countOf(x.who.length, "ETF"))} · ${capFirst(pct)}%`;
     return <div key={x.key} className={"eqr-range r-" + x.key}><Chip band={{ key: x.key, word }} />
       <p className="eqr-mute">{rangeText(x)}</p>
       <p className="eqr-n"><b>{x.who.length}</b> {x.who.length === 1 ? "ETF" : "ETFs"} · {pct}%</p>
@@ -183,7 +185,7 @@ export function BuildSection({ rk, d }: P) {
         <BetaScale pins={pins} fmt={(b) => b2(b)} />
         <p className="sp-cap">How your {compared.length} ETFs spread across the ranges</p>
         <div className="eqr-spread">{ranges.filter((x) => x.who.length).map((x) => <span key={x.key} className={"r-" + x.key} style={{ flexGrow: x.who.length }}><b>{x.who.length}</b><small>{BETA_RANGE_WORD[x.key]}</small></span>)}</div>
-        <p className="eqr-hint">{picked ? <>{picked.symbol}: {b2(picked.betaPast)} against the Nifty 500, {bandWord(picked.band).toLowerCase()}; {picked.explained}% of its moves explained by it.{picked.differentAsset ? " A different asset: the beta says little." : ""} <button type="button" className="eqd-link" onClick={() => setPin(null)}>Clear</button></> : `Tap an ETF below to place it on the scale. ${[...new Set(compared.map((e) => `${e.type?.badge}: ${e.type?.word.toLowerCase()}`))].join(" · ")}.${liq.length ? ` The liquid ${liq.length === 1 ? "ETF is" : "ETFs are"} left out.` : ""}`}</p>
+        <p className="eqr-hint">{picked ? <>{picked.symbol}: {b2(picked.betaPast)} against the Nifty 500, {bandWord(picked.band).toLowerCase()}; {picked.explained}% of its moves explained by it.{picked.differentAsset ? " A different asset: the beta says little." : ""} <button type="button" className="eqd-link" onClick={() => setPin(null)}>Clear</button></> : `Tap an ETF below to place it on the scale. ${[...new Set(compared.map((e) => `${e.type?.badge}: ${e.type?.word.toLowerCase()}`))].map(afterDot).join(" · ")}.${liq.length ? ` The liquid ${liq.length === 1 ? "ETF is" : "ETFs are"} left out.` : ""}`}</p>
         <EtfRangeBoxes ranges={ranges} total={compared.length} pin={pin} onPin={setPin} />
         {/* file 34, fault 2 and Build these too 7: "Without the liquid ETF" and "Liquid counts as 0" only when the list holds a liquid ETF */}
         <div className={"eqr-b3" + (liq.length ? "" : " etp-b2")}>
@@ -284,7 +286,7 @@ export function standsOut(e: R, d: EtfPortfolio, ins?: Inside) {
   if (row?.twice) out.push("Same index as another ETF");
   if (ins?.files.find((f) => f.symbol === e.symbol)?.why) out.push("Holdings file not loaded");
   if (e.years != null && e.years < 2.95) out.push(`Under 3 years of prices (${e.years} years)`);
-  return out.join(" · ") || "–";
+  return out.map(afterDot).join(" · ") || "–";
 }
 export function EachEtfSection({ rk, d, ins }: P) {
   const row = (s: string) => live(d).find((x) => x.symbol === s);
@@ -302,7 +304,7 @@ export function EachEtfSection({ rk, d, ins }: P) {
         <SortHead id="share" label="Share of risk" num sort={sort} /><SortHead id="notes" label="What stands out" sort={sort} /></tr></thead>
         <tbody>{c.shown.map((e) => <tr key={e.symbol}><th scope="row">{e.symbol}<small className="mfp-sub">{row(e.symbol)?.tracks.label}</small></th>
           <td>{e.compared === false ? <span className="sp-note">Not compared</span> : e.betaPast == null ? <span className="sp-note">Under a year</span> : <><b>{b2(e.betaPast)}×</b> <Chip band={e.band} /><small className="mfp-sub etp-win">{betaWindowText(e.betaWindow)}</small></>}</td>
-          <td className="r">{pc(e.swing)}</td><td className="r sp-red">{sp(e.worstFall)}{e.years != null && e.years < 2.95 && e.from ? <small className="mfp-sub">since {new Date(e.from + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</small> : null}</td>
+          <td className="r">{pc(e.swing)}</td><td className="r sp-red">{sp(e.worstFall)}{e.years != null && e.years < 2.95 && e.from ? <small className="mfp-sub">since {dateFormat({ month: "short", year: "numeric" }).format(new Date(e.from + "T00:00:00"))}</small> : null}</td>
           <td className="r">{sp(row(e.symbol)?.premium, 2)}</td><td className="r">{pc(e.riskShare)}</td><td>{standsOut(e, d, ins)}</td></tr>)}</tbody></table></Scroll>
       {c.capped && <ShowAll n={rk.etfs.length} noun="ETF" open={open} onToggle={() => setOpen(!open)} controls="etp-each-t" />}
       <p className="sp-note">"What stands out" describes the figures; it is not advice.</p>

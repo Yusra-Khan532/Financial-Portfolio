@@ -9,6 +9,11 @@ Two halves, joined only through Redis, as for the index strip but with a worker 
 
 Every contract id is resolved from Dhan's instrument file (dhan_commodity_contracts), never written into code: ids change at each expiry.
 
+Task #460: every MCX commodity the instrument file lists has a card (commodity_specs.py: name, group precious / energy / base metals / agri, MCX
+symbol, quote unit); the answer carries `groups` beside the flat `items`. All near-month and next contracts go in the same single quote call (about 40
+of the 1,000 a call allows, one call a second). GET /api/commodity-prices/history?code=&range=1M|6M|1Y|3Y reads the stored daily candles
+(commodity_history.py, table commodity_daily, filled by the nightly job `commodity-history`).
+
 DECISIONS PENDING (the founder has not answered; each default is marked "decision pending" where it is used):
   1. metals.dev / MetalpriceAPI plans and keys: with no key the page shows the MCX price alone and says the international price is not connected.
   2. Public display of MCX prices (Dhan and MCX written permission): no MCX logo, the figure is labelled "MCX futures price (via Dhan)",
@@ -30,10 +35,11 @@ from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 import httpx
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Query, Request, Response
 
 from . import commodity_calc as calc
 from .commodity_calc import D, dec, q
+from .commodity_specs import BY_CODE, BY_SYMBOL, CARDS, GROUPS, MCX_SYMBOLS, listed_cards, unmapped
 from .commodity_feeds import FeedError, Snapshot, fetch_metalprice, fetch_metals_dev
 from .dhan import DhanClient, DhanError, _trade_time
 
@@ -43,29 +49,12 @@ IST = ZoneInfo("Asia/Kolkata")
 NY = ZoneInfo("America/New_York")
 MCX_SEGMENT = "MCX_COMM"
 KEEP = 7 * 24 * 3600
-K_CONTRACTS, K_MCX, K_INTL, K_CFG, K_HB, K_REF = "cmd:contracts", "cmd:mcx", "cmd:intl", "cmd:cfg", "cmd:hb", "cmd:ref"
+K_CONTRACTS, K_MCX, K_INTL, K_CFG, K_HB, K_REF = "cmd:contracts:all", "cmd:mcx", "cmd:intl", "cmd:cfg", "cmd:hb", "cmd:ref"
 K_TICK = "cmd:tick"   # a 5-second lock: one polling pass at a time across processes
 
 # ------------------------------------------------------------------------------------------------------------------ what is shown
-# code: name, tab group, MCX symbol and how its quote converts to the displayed unit, international lines, duty row.
-#   mcx_div  the quote is rupees per `mcx_div` of the displayed unit's base (GOLD: Rs per 10 g -> per gram: / 10; SILVER: per kg -> per gram: / 1000)
-#   dp       decimals of the displayed MCX price; intl: (code, label, unit text, decimals)
-CARDS: List[Dict[str, Any]] = [
-    {"code": "gold", "name": "Gold", "group": "precious", "mcx": "GOLD", "mcx_unit": "per 10 g", "div": D(10), "per": "gram", "dp": 2,
-     "intl": [("gold", "Spot gold", "per troy oz", 2)], "duty": "gold"},
-    {"code": "silver", "name": "Silver", "group": "precious", "mcx": "SILVER", "mcx_unit": "per kg", "div": D(1000), "per": "gram", "dp": 2,
-     "intl": [("silver", "Spot silver", "per troy oz", 2)], "duty": "silver"},
-    {"code": "platinum", "name": "Platinum", "group": "precious", "mcx": None, "intl": [("platinum", "Spot platinum", "per troy oz", 2)], "duty": "platinum"},
-    {"code": "crude", "name": "Crude oil", "group": "energy", "mcx": "CRUDEOIL", "mcx_unit": "per barrel", "div": D(1), "per": "barrel", "dp": 0,
-     "intl": [("wti", "WTI crude", "per barrel", 2), ("brent", "Brent crude", "per barrel", 2)], "duty": None},
-    {"code": "natgas", "name": "Natural gas", "group": "energy", "mcx": "NATURALGAS", "mcx_unit": "per mmBtu", "div": D(1), "per": "mmBtu", "dp": 1,
-     "intl": [("natgas", "Henry Hub gas", "per mmBtu", 3)], "duty": None},
-    {"code": "copper", "name": "Copper", "group": "industrial", "mcx": "COPPER", "mcx_unit": "per kg", "div": D(1), "per": "kg", "dp": 2,
-     "intl": [("copper", "Spot copper", "per tonne", 2)], "duty": None},
-    {"code": "aluminium", "name": "Aluminium", "group": "industrial", "mcx": "ALUMINIUM", "mcx_unit": "per kg", "div": D(1), "per": "kg", "dp": 2,
-     "intl": [("aluminium", "Spot aluminium", "per tonne", 2)], "duty": None},
-]
-MCX_SYMBOLS = [c["mcx"] for c in CARDS if c["mcx"]]
+# The cards (code, name, group, MCX symbol, quote unit and display conversion, international lines, duty row) live in commodity_specs.py (task #460):
+# every MCX commodity Dhan's instrument file lists, grouped precious / energy / base metals / agri.
 METALS_DEV_CODES = {"gold", "silver", "platinum", "copper", "aluminium"}
 ENERGY_CODES = {"wti", "brent", "natgas"}
 DEFAULT_HOURS = {"open": "09:00", "close": "23:30", "confirmed": False}
@@ -132,6 +121,11 @@ def choose(cands: List[dict], raw: Dict[str, dict], sticky: Optional[str]) -> Op
     if len(cands) == 1:
         return cands[0]
     if sticky == cands[1]["security_id"]:
+        return cands[1]
+    # Task #460 re-check (founder's check, 29 Nov): a near-month contract nobody traded (STEELREBAR, COTTON, KAPAS, COTTONOIL, SUNOIL NOV in the
+    # last days before expiry) showed only its reference close; the next contract, which did trade, is the price people see on the exchange
+    traded = lambda c: _trade_time((raw.get(c["security_id"]) or {}).get("last_trade_time")) is not None   # noqa: E731
+    if not traded(cands[0]) and traded(cands[1]):
         return cands[1]
     vol = lambda c: dec((raw.get(c["security_id"]) or {}).get("volume")) or D(0)   # noqa: E731
     return cands[1] if vol(cands[1]) > vol(cands[0]) else cands[0]
@@ -225,7 +219,8 @@ async def load_contracts(store) -> List[dict]:
     except Exception:
         pass
     async with store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT security_id, symbol, display_name, expiry, upper_limit, lower_limit FROM dhan_commodity_contracts WHERE symbol = ANY($1::text[])", MCX_SYMBOLS)
+        # every MCX future of the file (about 170 rows): the cards follow the symbols it lists, and a symbol with no card is reported (task #460)
+        rows = await conn.fetch("SELECT security_id, symbol, display_name, expiry, upper_limit, lower_limit FROM dhan_commodity_contracts")
     out = [{"security_id": r["security_id"], "symbol": r["symbol"], "display_name": r["display_name"], "expiry": r["expiry"].isoformat(),
             "upper": str(r["upper_limit"]) if r["upper_limit"] is not None else None, "lower": str(r["lower_limit"]) if r["lower_limit"] is not None else None} for r in rows]
     try:
@@ -330,7 +325,12 @@ class Worker:
             ask = [(MCX_SEGMENT, c["security_id"]) for sym in MCX_SYMBOLS for c in candidates(rows, sym, today)]
             raw = await self.dhan.quotes(ask)
             items = mcx_update(rows, raw, self.mcx.get("items") or {}, today, time.time())
-            self.mcx = {"t": time.time(), "err": None, "items": {**(self.mcx.get("items") or {}), **items}}
+            in_file = {r["symbol"] for r in rows}
+            odd = unmapped(in_file)
+            if odd and odd != self.mcx.get("unmapped"):
+                log.warning("MCX symbols in Dhan's instrument file with no commodity card (not shown until their unit is recorded): %s", ", ".join(odd))
+            self.mcx = {"t": time.time(), "err": None, "items": {**(self.mcx.get("items") or {}), **items},
+                        "listed": sorted(s for s in in_file if s in BY_SYMBOL), "unmapped": odd}
             self.report["mcx"] = len(items)
         except DhanError as e:
             log.warning("MCX prices not updated: %s", e)
@@ -499,7 +499,11 @@ def build(settings, now: datetime, mcx: Optional[dict], intl: Optional[dict], cf
     usdinr = dec(fx["usdinr"]) if fx and fx_state in ("fresh", "closed") else None
     items: List[dict] = []
     values: Dict[str, Decimal] = {}
-    for card in CARDS:
+    held = mcx.get("items") or {}
+    # Task #460: the cards follow Dhan's instrument file (the symbols the worker saw in it). Before the worker has said, the cards with an international
+    # line or an MCX reading are shown, as before.
+    cards = listed_cards(mcx["listed"]) if isinstance(mcx.get("listed"), list) else [c for c in CARDS if c["mcx"] is None or c["intl"] or c["mcx"] in held]
+    for card in cards:
         item: Dict[str, Any] = {"code": card["code"], "name": card["name"], "group": card["group"], "mcx": None, "intl": [], "parity": None, "notes": []}
         # ---- MCX
         if card["mcx"]:
@@ -524,12 +528,14 @@ def build(settings, now: datetime, mcx: Optional[dict], intl: Optional[dict], cf
                                   {"label": "18K, per gram", "value": q(calc.k18(per_unit), 2), "unit": "₹"}]
                 elif card["code"] == "silver":
                     m["extra"] = [{"label": "Exchange quote, per kg", "value": q(raw, 0), "unit": "₹"}]
-                if st == "closed":
+                if r.get("noTrade"):
+                    # a reading with no trade behind it is the contract's previous close from the exchange, never called a traded price (29 Nov)
+                    m["note"] = ("MCX is closed" + (" today" if sess["why"] in ("holiday", "weekend") else "") + ". " if st == "closed" else "") + \
+                        "No trade is recorded in this contract: the exchange's previous close is shown."
+                elif st == "closed":
                     m["note"] = "MCX is closed" + (" today" if sess["why"] in ("holiday", "weekend") else "") + ": the last traded price is shown."
                 elif st == "delayed":
                     m["note"] = "Delayed: the last trade is more than 15 minutes old, or the feed is not updating. The day change is hidden."
-                elif r.get("noTrade"):
-                    m["note"] = "No trades yet today: the previous close is shown."
                 prev = dec(r.get("prev"))
                 if st in ("live", "recent", "closed") and not r.get("noTrade") and prev is not None and r.get("rolledOn") != today.isoformat():
                     c = calc.day_change(raw, prev)
@@ -583,7 +589,7 @@ def build(settings, now: datetime, mcx: Optional[dict], intl: Optional[dict], cf
         "asOf": now.astimezone(IST).isoformat(timespec="seconds"),
         "status": "ok" if (mcx.get("items") or quotes) else "waiting",
         "market": {"mcx": {"open": sess["open"], "opens": sess["opens"], "closes": sess["closes"], "hoursConfirmed": sess["confirmed"], "why": sess["why"]}, "global": {"open": gopen}},
-        "sources": {"mcx": {"connected": dhan_on, "label": "MCX futures price (via Dhan)", "error": mcx.get("err")},
+        "sources": {"mcx": {"connected": dhan_on, "label": "MCX futures price (via Dhan)", "error": mcx.get("err"), "unmapped": mcx.get("unmapped") or []},
                     "intl": {"connected": md_on or mp_on, "metals": "metals.dev" if md_on else "MetalpriceAPI" if mp_on else None, "energy": "MetalpriceAPI" if mp_on else None,
                              "errors": intl.get("err") or {}}},
         "fx": {"state": fx_state if (md_on or mp_on) else "off", "usdinr": q(dec(fx["usdinr"]), 4) if fx and fx_state in ("fresh", "closed", "stale") else None,
@@ -591,6 +597,7 @@ def build(settings, now: datetime, mcx: Optional[dict], intl: Optional[dict], cf
         "assumptions": {"k22": calc.K22_CONVENTION, "mcxGoldFineness": str(calc.MCX_GOLD_FINENESS), "fineFineness": str(calc.FINE_FINENESS), "parity": "market value, simple formula"},
         "ratio": {"goldSilver": ratio},
         "items": items,
+        "groups": [{**g, "codes": [i["code"] for i in items if i["group"] == g["key"]]} for g in GROUPS if any(i["group"] == g["key"] for i in items)],
         "worker": {"ageSeconds": round(hb_age) if hb_age is not None else None},
     }
 
@@ -669,6 +676,23 @@ async def commodities(request: Request) -> Response:
     body = build(app.state.settings, now, mcx, intl, cfg, hb, await _load_eia(app))
     age = 10 if body["market"]["mcx"]["open"] else 60
     return Response(json.dumps(body), media_type="application/json", headers={"Cache-Control": f"public, max-age={age}"})
+
+
+@router.get("/history")
+async def commodity_history(request: Request, code: str = Query(..., max_length=32), range: str = Query("1Y", max_length=4)) -> Response:   # noqa: A002 - the public parameter name
+    """Daily candles of one MCX commodity from the stored history (task #460): read-only, no provider call, cached like the other price endpoints."""
+    from . import commodity_history as ch
+    from .auth.routes import fail
+    card = BY_CODE.get(code.strip().lower())
+    rng = range.strip().upper()
+    if card is None:
+        raise fail(404, "not_found", "Unknown commodity.")
+    if not card["mcx"]:
+        raise fail(404, "not_found", f"{card['name']} has no MCX contract, so there is no stored daily history.")
+    if rng not in ch.RANGES:
+        raise fail(400, "bad_request", "range must be one of " + ", ".join(ch.RANGES) + ".")
+    body = await ch.read(request.app.state.store, card["code"], rng)
+    return Response(json.dumps(body), media_type="application/json", headers={"Cache-Control": "public, max-age=300"})
 
 
 class CycleRunner:

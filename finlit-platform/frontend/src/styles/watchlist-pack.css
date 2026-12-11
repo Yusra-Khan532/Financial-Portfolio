@@ -45,7 +45,7 @@
 .wp-tw { margin-top: 12px; }
 .wp-tw .sp-scroll { position: relative; }   /* keeps the visually hidden header label inside the scrolling box, so the page never scrolls sideways */
 .wp-t { width: 100%; min-width: 1060px; border-collapse: collapse; font-size: var(--fs-14); color: var(--sp-ink); }
-.wp-t thead th { padding: 0 6px 8px; text-align: left; font: 700 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--sp-mute); white-space: nowrap; vertical-align: bottom; }
+.wp-t thead th { padding: 0 6px 8px; text-align: left; font: 600 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--sp-mute); white-space: nowrap; vertical-align: bottom; }   /* task #542 (R1): headers 12 px semibold */
 .wp-t thead th.r { text-align: right; }
 .wp-th { display: inline-flex; align-items: center; gap: 4px; }
 .wp-th button { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
@@ -81,7 +81,7 @@
 .wp-ac { white-space: nowrap; text-align: right; }
 .wp-ac > * { vertical-align: middle; }
 .wp-ib { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 2px; border: 1px solid transparent; border-radius: var(--r-ctl); background: transparent; color: var(--sp-mute); cursor: pointer; }
-.wp-ib:hover { border-color: var(--sp-line); color: var(--sp-ink); } .wp-ib svg { width: 16px; height: 16px; }
+.wp-ib:hover { border-color: var(--sp-line); color: var(--sp-ink); } .wp-ib svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .wp-mv { height: 32px; max-width: 110px; padding: 0 6px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); background: var(--sp-panel); color: var(--sp-ink); font: 400 var(--fs-13) var(--sans); }
 .wp-empty { margin: 12px 0 0; padding: 16px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-16); color: var(--sp-ink); }
 .wp-empty div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

@@ -1,0 +1,7 @@
+/* Task #489 (team, 1 Dec 2026, red box on the Mutual Fund Screener's heading row): "make this darker and it shall feel that it is column".
+   The row sat on var(--s2), in dark #14241D over rows of #0D1B15, so it read as one more fund row. It now has its own colour, one clear step
+   darker than the rows in both themes, and the whole row is one band: the pinned Compare / Fund cell too, stuck at the top or scrolled sideways.
+   Opaque colours only: the header is sticky and the figures scroll under it. Only .mfs-table thead (grep: the screener's own table). */
+.mfs-table { --mfs-head: var(--s3); }                                          /* light: #E4DBC6 under rows of #FDFBF6 (was #EFE8D7) */
+:root:not([data-theme="light"]) .mfs-table { --mfs-head: var(--thead-deep, var(--s2)); }   /* dark: #07100C (site-green.css) under rows of #0D1B15 */
+.mfs-table.mfs-table thead th, .mfs-table.mfs-table thead th.mfs-n { background: var(--mfs-head); border-bottom-color: var(--border-strong); }

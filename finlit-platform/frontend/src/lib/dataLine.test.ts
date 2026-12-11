@@ -1,21 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { dataLine } from "./proscreen";
+import { closeDayOf, screenerDateLine } from "./proscreen";
 
-// task #64 S-9: the header names the data it shows, in India time (UTC + 5:30)
-describe("dataLine", () => {
-  const now = new Date("2026-11-13T06:00:00Z");      // 13 Nov, 11:30 IST
-  it("a price written after the close, and scores of the same day, read as one close", () => {
-    expect(dataLine("2026-11-12T10:30:00Z", "2026-11-12T12:00:00Z", now)).toBe("Prices and scores: 12 Nov close");
+// Task #542, item 18 (M18): the screener family's ONE date line, from the data, in India time (UTC + 5:30):
+// "Prism scores 5 Dec 2026 · prices of the 4 Dec close". It replaced the Stock screener's own "Prices: … · scores: …" line (task #64 S-9), which named
+// when rows were written ("Prices: 6 Dec, 02:32 IST" for the 4 Dec close, live on 6 Dec), not the close the prices are of.
+describe("screenerDateLine", () => {
+  const now = new Date("2026-12-05T06:00:00Z");      // 5 Dec, 11:30 am IST
+  it("the pack's own example: Prism scores of 5 Dec, prices traded at the 4 Dec close", () => {
+    expect(screenerDateLine("2026-12-05", "2026-12-04T10:31:38+00:00", now)).toBe("Prism scores 5 Dec 2026 · Prices of the 4 Dec close");
   });
-  it("a price of an earlier day is that day's close; scores of another day are named apart", () => {
-    expect(dataLine("2026-11-12T10:05:00Z", "2026-11-12T23:00:00Z", now)).toBe("Prices: 12 Nov close · scores: 13 Nov");
-  });
-  it("a price written during today's session shows its time", () => {
-    expect(dataLine("2026-11-13T05:45:00Z", "2026-11-12T23:00:00Z", now)).toBe("Prices: 13 Nov, 11:15 IST · scores: 13 Nov");
+  it("a price traded during today's session shows its time, as 3:59 pm IST", () => {
+    expect(screenerDateLine("2026-12-05", "2026-12-05T05:45:00Z", now)).toBe("Prism scores 5 Dec 2026 · Prices of 5 Dec, 11:15 am IST");
+    expect(screenerDateLine(null, "2026-12-05T06:00:00Z", new Date("2026-12-05T09:00:00Z"))).toBe("Prices of 5 Dec, 11:30 am IST");
+    expect(screenerDateLine(null, "2026-12-05T09:59:00Z", new Date("2026-12-05T10:05:00Z"))).toBe("Prices of 5 Dec, 3:29 pm IST");   // before the 3:30 pm close
+    expect(screenerDateLine(null, "2026-12-05T10:00:00Z", new Date("2026-12-05T10:05:00Z"))).toBe("Prices of the 5 Dec close");     // at or after it
   });
   it("nothing known: no line (never a made-up date); one known: only that one", () => {
-    expect(dataLine(null, undefined, now)).toBeNull();
-    expect(dataLine("bad", null, now)).toBeNull();
-    expect(dataLine(null, "2026-11-12T23:00:00Z", now)).toBe("Scores: 13 Nov");
+    expect(screenerDateLine(null, undefined, now)).toBeNull();
+    expect(screenerDateLine("bad", "bad", now)).toBeNull();
+    expect(screenerDateLine("2026-12-05", null, now)).toBe("Prism scores 5 Dec 2026");
+  });
+  it("the close day of a traded time, in India time", () => {
+    expect(closeDayOf("2026-12-04T20:00:00Z")).toBe("5 Dec");       // 1:30 am IST on 5 Dec
+    expect(closeDayOf(null)).toBeNull();
   });
 });

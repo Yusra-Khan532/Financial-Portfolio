@@ -9,11 +9,12 @@ import { FundamentalSection, TechnicalSection } from "../../../stock/PrismCardVi
 import { partsOf } from "../../../stock/PrismCompare";
 import { STATUS, prismSummary, type PrismLatest } from "../../../stock/PrismCard";
 import { LabelChip, StatusChip, istTime, type ReportActions } from "./Hero";
-import { TopDisclaimer } from "./Shell";
 import "../../../styles/prism-compare.css";
 import "../../../styles/prism-card.css";
 import "../../../styles/prism-report.css";
 import { coLabel } from "../../../lib/companyLabel";
+import { planName } from "../../../lib/planNames";
+import { capFirst } from "../../../lib/dots";
 
 const STATUS_NOTE: Record<PrismReport["rating"]["status"], string> = {
   RATED: "Enough of the data was available for a full rating.",
@@ -21,7 +22,6 @@ const STATUS_NOTE: Record<PrismReport["rating"]["status"], string> = {
   "NOT RATED": "The overall rating is withheld.",
 };
 
-const PLAN_WORD: Record<string, string> = { basic: "Basic member", silver: "Silver member", gold: "Gold member", bronze: "Bronze member" };
 /** A short, stable reference for one calculation: FL-<first four letters of the symbol>-<day and month>-<four characters of its id>. */
 export function reportRef(report: Pick<PrismReport, "id" | "company" | "createdAt">): string {
   const d = new Date(report.createdAt), dm = Number.isNaN(d.getTime()) ? "0000" : `${String(d.getUTCDate()).padStart(2, "0")}${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -34,10 +34,11 @@ function useViewer(): ReturnType<typeof useAuth> | null {
 }
 /** "Prepared for Pranjal · Gold member · Report FL-RELI-0611-7Q2K · for personal use" under the header. Nothing for a visitor. */
 export function Viewer({ report }: { report: PrismReport }) {
-  const auth = useViewer(), user = auth?.user, plan = auth?.plan ?? "basic";
+  // task #542 follow-up (10): the member's own plan (Platinum, Combined...), not the access tier it opens (a Platinum account's tier is gold)
+  const auth = useViewer(), user = auth?.user, plan = auth?.planKey ?? auth?.plan ?? "free";
   if (!user) return null;
   const who = user.name?.trim() || user.email.split("@")[0];
-  return <p className="pzr-viewer">Prepared for <b>{who}</b> · {user.role === "admin" ? "Administrator" : PLAN_WORD[plan] ?? "Member"} · Report <b>{reportRef(report)}</b> · for personal use</p>;
+  return <p className="pzr-viewer">Prepared for <b>{who}</b> · {capFirst(user.role === "admin" ? "Administrator" : `${planName(plan)} member`)} · Report <b>{reportRef(report)}</b> · For personal use</p>;
 }
 
 export function CardTop({ report, actions, example = false }: { report: PrismReport; actions: ReportActions; example?: boolean }) {
@@ -55,13 +56,12 @@ export function CardTop({ report, actions, example = false }: { report: PrismRep
         <div className="pzr-ct-chips"><StatusChip status={r.status} />{r.status !== "NOT RATED" && <LabelChip label={r.label} />}
           {actions.onRecalculate && <button type="button" className="btn" onClick={actions.onRecalculate} disabled={actions.recalculating}><Icon name="refresh" />{actions.recalculating ? "Recalculating…" : "Recalculate"}</button>}</div>
       </header>
-      {!example && <TopDisclaimer />}
       <div className="pcx-body" role="group" aria-label={prismSummary(r as unknown as PrismLatest["rating"])}>
         <FundamentalSection r={r as unknown as PrismLatest["rating"]} parts={parts}>
           <div className="dk-words">
             <div className="dk-chips"><span className={"pz-status " + r.status.toLowerCase().replace(" ", "-")}>{STATUS[r.status as PrismLatest["rating"]["status"]]}</span></div>
             {r.status !== "RATED" && <p className={"dk-note" + (r.status === "NOT RATED" ? " why" : "")}>{r.status === "NOT RATED" ? notRatedLede(r) : STATUS_NOTE[r.status]}</p>}
-            {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {inp.note}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link></p>}
+            {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {capFirst(inp.note)}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link></p>}
           </div>
         </FundamentalSection>
         <TechnicalSection a={parseTechnical(report.technicalAssessment)} report={rep} onRecalculate={actions.onRecalculate} busy={actions.recalculating} />

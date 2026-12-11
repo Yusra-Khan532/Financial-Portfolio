@@ -169,3 +169,75 @@ a.ws-cell:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 
 .ws-box.ws-wide { max-width: 760px; }
 @media (max-width: 900px) { .ws-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .ws-headtop { flex-direction: column; } .ws-headtop .ws-know { margin: 0; } }
+
+/* ---- Developer file 54 (founder, 29 Nov 2026: "the Sector Pulse and Rotation are leaving a lot of black/white space and don't feel impressive"): the first
+   two tabs of 14 were one 760 px card each; now two halves that fill the width, the reading and its picture (stock/pack/IndustryNow.tsx). ---- */
+.ws54 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: stretch; }
+.ws54 > .ws-box { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+.ws54-read .sp-link { margin-top: auto; padding-top: 10px; }
+.ws54-since { font-size: var(--fs-13); color: var(--sp-mute); }
+.ws54-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 10px; }
+.ws54-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); background: var(--s2); }
+.ws54-tile .ws54-k { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-12); font-weight: 600; color: var(--sp-mute); }
+.ws54-tile b { font-size: var(--fs-18); font-weight: 600; color: var(--sp-ink); font-variant-numeric: tabular-nums; }
+.ws54-tile small { font-size: var(--fs-12); color: var(--sp-faint); }
+.ws54-sub { margin: 0 0 8px; font-size: var(--fs-13); line-height: 1.45; color: var(--sp-mute); }
+.ws54-chart { width: 100%; height: auto; display: block; }
+.ws54-up { fill: var(--gain); opacity: .1; } .ws54-dn { fill: var(--loss); opacity: .1; }
+.ws54-half { stroke: var(--sp-faint); stroke-dasharray: 3 4; stroke-width: 1; }
+.ws54-line { stroke: var(--gold); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ws54-dot { fill: var(--gold); } .ws54-now { font-size: var(--fs-12); font-weight: 700; fill: var(--sp-ink); paint-order: stroke; stroke: var(--s1); stroke-width: 4px; stroke-linejoin: round; }   /* a halo, so a label over the line stays readable */
+.ws54-tk { font-size: var(--fs-12); fill: var(--sp-mute); } .ws54-tup { fill: var(--gain); } .ws54-tdn { fill: var(--loss); }
+.ws54-lgd { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; padding: 0; font-size: var(--fs-12); color: var(--sp-mute); }
+.ws54-lgd i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--ui-r-mark); vertical-align: -1px; }
+.ws54-cyc-cap { display: flex; align-items: center; gap: 4px; margin-top: 14px; }
+.ws54-cycle { --ws54-gap: 16px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px var(--ws54-gap); }
+.ws54-cycle li { position: relative; display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 9px 10px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); color: var(--sp-mute); }
+.ws54-cycle li b { font-size: var(--fs-13); color: var(--sp-ink); font-weight: 600; }
+.ws54-cycle li small { font-size: var(--fs-12); color: var(--sp-faint); min-height: 1em; }
+.ws54-cycle li.on { border-color: var(--gold); background: var(--gold-soft); }
+.ws54-cycle li.on small { color: var(--gold); font-weight: 700; }
+/* task #542 (item 59f): each arrow is centred in the gap between two stages, as wide as the gap; it sat half under the next stage (a 12px arrow in an 8px gap) */
+.ws54-cycle li:not(:last-child)::after { content: "→"; position: absolute; right: calc(-1 * var(--ws54-gap) - 1px); width: var(--ws54-gap); top: 50%; transform: translateY(-50%); text-align: center; line-height: 1; font-size: var(--fs-12); color: var(--sp-faint); }
+/* task #542 (item 59a): the way back from the last stage to the first, a line under the four from the last one's middle to the first one's, its arrow
+   pointing up at the first; the words under it. On a phone (two by two) the words alone, with a loop sign. */
+.ws54-loop { position: relative; height: 12px; margin: 0 12.5% 22px; border: 1.5px solid var(--sp-faint); border-top: 0; border-radius: 0 0 var(--r-ctl) var(--r-ctl); }
+.ws54-loop::before { content: ""; position: absolute; left: -6px; top: -1px; border: 5px solid transparent; border-top: 0; border-bottom: 7px solid var(--sp-faint); }
+.ws54-loop span { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); white-space: nowrap; font-size: var(--fs-12); color: var(--sp-mute); }
+.ws54-btw { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--sp-mute); }
+.ws54-btw b { color: var(--sp-ink); font-weight: 600; }
+.ws54-dotc { width: 10px; height: 10px; border-radius: 50%; }
+.ws54-map { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 14px; align-items: center; }
+.ws54-quad { width: 100%; height: auto; display: block; border-radius: var(--r-ctl); }
+.ws54-q { opacity: .1; } .ws54-q.ag { fill: var(--gain); } .ws54-q.as { fill: var(--gold); } .ws54-q.bs { fill: var(--loss); } .ws54-q.bg { fill: var(--info); }
+.ws54-ax { stroke: var(--sp-line); stroke-width: 1; }
+.ws54-ql { font-size: var(--fs-12); font-weight: 600; fill: var(--sp-mute); }
+.ws54-trail { stroke: var(--sp-mute); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ws54-tdot { fill: var(--sp-mute); } .ws54-tnow { fill: var(--gold); stroke: var(--s1); stroke-width: 2; }
+.ws54-mapnote { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--sp-ink); }
+.ws54-rank { width: 100%; height: auto; display: block; }
+@media (max-width: 1000px) { .ws54 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .ws54-map { grid-template-columns: minmax(0, 1fr); } .ws54-cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ws54-cycle li:nth-child(2)::after { display: none; }
+  .ws54-loop { height: auto; margin: 6px 0 10px; border: 0; } .ws54-loop::before { content: "\21BB"; position: static; margin-right: 6px; border: 0; color: var(--sp-faint); }
+  .ws54-loop span { position: static; transform: none; white-space: normal; } }
+.ws54-mean { margin: 0 0 8px; font-size: var(--fs-13); line-height: 1.45; color: var(--sp-mute); }
+.ws54-mean span { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: var(--r-ctl); background: var(--s2); color: var(--sp-faint); font-size: var(--fs-12); font-weight: 600; }
+/* file 54, the Rotation tab: where the box sits in the usual order, the weekly readings box by box beside the map, and each enlarge arrow in a strip of its
+   own (cz-r) so it never covers the newest point. Each half sizes to its own width (a container), so a narrow half stacks rather than squeezes. */
+.ws54 > .ws-box { container-type: inline-size; }
+.ws54 .ws-chiprow { flex-wrap: wrap; }
+.ws54-since { flex: 1 1 15em; }
+.ws54-boxm { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: var(--ui-r-mark); font-size: var(--fs-12); font-weight: 700; line-height: 1; }
+.ws54-boxm.mid { background: var(--s2); color: var(--sp-mute); }
+.ws54-order { margin-bottom: 10px; }
+.ws54-watch { margin: 0 0 10px; }
+.ws54-mapside { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ws54-runs-h { margin: 8px 0 0; font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sp-mute); }
+.ws54-runs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ws54-runs li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.ws54-runs li > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.ws54-runs b { font-size: var(--fs-13); font-weight: 600; color: var(--sp-ink); }
+.ws54-runs small { font-size: var(--fs-12); color: var(--sp-faint); }
+@container (max-width: 460px) { .ws54-order { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ws54-order li:nth-child(2)::after { display: none; } }
+@container (max-width: 560px) { .ws54-map { grid-template-columns: minmax(0, 1fr); } .ws54-mapside { padding-top: 4px; } }
+@media (max-width: 640px) { .ws54 .cz-r:not(.cz-boxed) > .cz-slot { padding-top: 52px; } }   /* the phone's arrow strip, a little clear of the map's edge */

@@ -24,7 +24,7 @@ const growth = { code: 122639, name: "Parag Parikh Flexi Cap Fund", amc: "PPFAS 
   ter: 0.63, noReturns: null } as unknown as FundRow;
 const idcw = { ...growth, code: 153964, option: "Monthly IDCW Payout", optionClass: "IDCW", r1y: null, r3y: null, r5y: null, sip3y: null, sip5y: null, noReturns: "idcw", growthReturns: G } as unknown as FundRow;
 const young = { ...growth, code: 150001, name: "Young Fund", r3y: null, r5y: null, sip5y: null, noReturns: "young" } as unknown as FundRow;
-const COLS: ColId[] = ["nav", "change", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum", "ter"];
+const COLS: ColId[] = ["nav", "change", "r1y", "r3y", "r5y", "aum", "ter"];
 
 beforeEach(() => { vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ items: [] }), { status: 200, headers: { "content-type": "application/json" } }))); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -53,20 +53,21 @@ describe("task #430: numbers only in the Mutual funds table", () => {
     expect(titles).toMatch(/Insufficient history/);                   // the young fund's dashes
     expect(titles).toContain(GROWTH_RETURNS_LABEL);                    // the IDCW row's figures are its Growth option's, named on hover
   });
-  it("an IDCW row still shows its Growth option's return, never as its own: marked (italics, dotted underline) and named for screen readers", () => {
+  it("an IDCW row still shows its Growth option's return, never as its own: named on hover and for screen readers, with no small G (task #519 reopened)", () => {
     const { container } = draw();
     const row = container.querySelectorAll("tbody tr")[1];
     const g = row.querySelector("td.mf-c-r3y .mf-grf")!;
     expect(g.textContent).toContain("+12.98%");
+    expect(g.querySelector(".mf-gmark, sup")).toBeNull();
+    expect(g.textContent).not.toMatch(/%G/);
     expect(g.querySelector(".sr-only")!.textContent).toContain(GROWTH_RETURNS_LABEL);
-    expect(src("styles/mf341.css")).toMatch(/\.mf-list \.mf-table td \.mf-grf > span:first-child \{ font-style: italic; text-decoration: underline dotted;/);
   });
   it("the score cell on the list shows the figure and the four part letters, the word only for screen readers", () => {
     const item = { code: 153964, symbol: null, plan: "Direct", group: "EQ-BROAD", final: 58.7, label: "Average", status: "RATED", reason: null, rank: null, rankOf: null, flags: [], confidence: 0.9,
       pillars: { performance: "Fair", risk: "Strong", cost: "Fair", quality: "Weak" }, inherited: { code: 122639, name: "Parag Parikh Flexi Cap Fund", label: GROWTH_SCORE_LABEL, why: "This option pays out." } };
     const { container } = render(<ScoreCell item={item} locked={false} why="" bare />);
     expect(container.querySelector("small")).toBeNull();
-    expect(container.querySelector(".mfs-pv")!.textContent).toBe("58.7");
+    expect(container.querySelector(".mfs-pv")!.textContent).toBe("59");   // task #542 item 54: whole numbers everywhere
     expect(container.querySelectorAll(".mfs-part")).toHaveLength(4);
     expect(container.querySelector(".sr-only")!.textContent).toContain(GROWTH_SCORE_LABEL);
     expect(container.querySelector(".mfs-cell")!.getAttribute("title")).toContain("Average");
@@ -74,13 +75,15 @@ describe("task #430: numbers only in the Mutual funds table", () => {
   });
   it("elsewhere (ETF list, screener) the score cell keeps its word", () => {
     const { container } = render(<ScoreCell item={{ code: 1, symbol: null, plan: "Direct", group: "EQ-BROAD", final: 70, label: "Healthy", status: "RATED", reason: null, pillars: null, rank: null, rankOf: null, flags: [], confidence: 1 }} locked={false} why="" />);
-    expect(container.querySelector("small")!.textContent).toBe("Healthy");
+    expect(container.querySelector(".sbx .sbx-w")!.textContent).toBe("Healthy");   // task #542 item 54: the one score badge
+    expect(container.querySelector(".sbx .sbx-n")!.textContent).toBe("70");
   });
   it("How to read this table says the bands and the Growth option's figure are on hover, not under the figures", () => {
     const page = src("pages/Funds.tsx");
     expect(page).not.toContain("The small word under");
     expect(page).not.toContain("The word under the fund size");
     expect(page).toContain("The table shows figures only; hover or tap a return to see its band");
-    expect(page).toContain("in italics with a dotted underline");
+    expect(page).toContain("on an IDCW (payout) row, the returns and the score shown are the same plan's Growth option's, before payouts, named on hover.");
+    expect(page).not.toMatch(/small <b>G<\/b>/);   // task #519 reopened
   });
 });

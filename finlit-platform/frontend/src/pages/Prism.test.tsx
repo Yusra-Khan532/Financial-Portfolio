@@ -21,7 +21,7 @@ vi.mock("../lib/prism", async (orig) => {
   };
 });
 vi.mock("../lib/premium", () => ({ useGold: () => state.gold, useSlashFocus: () => undefined, pushRecent: () => undefined, readRecent: () => [] }));
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ showcase: state.showcase, isAdmin: state.admin, ready: state.ready, prismReportsPerDay: state.perDay }) }));
+vi.mock("../lib/auth", () => ({ useAuth: () => ({ showcase: state.showcase, isAdmin: state.admin, ready: state.ready, prismReportsPerDay: state.perDay }), useAuthMaybe: () => ({ isAdmin: state.admin, seesAll: true }) }));
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), useSearchIndex: () => ({ data: undefined }), useQuotesFor: () => ({ data: undefined }) }));
 vi.mock("../lib/screener", () => ({ useUniverse: () => ({ data: undefined, isLoading: false, isError: false }) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => state.gold, upgrade: () => undefined }), TIER: { gold: { n: "Gold", ic: "crown", tc: "--t-gold" } } }));
@@ -30,7 +30,8 @@ import { PrismPage } from "./Prism";
 import { PrismReportView } from "../components/prism/ReportView";
 
 const page = (path: string) => renderToStaticMarkup(<StaticRouter location={path}><Routes><Route path="/prism" element={<PrismPage />} /><Route path="/prism/:symbol" element={<PrismPage />} /></Routes></StaticRouter>);
-const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+// &amp; is decoded last, so "&amp;quot;" reads as "&quot;" (text), never as a quote mark (no double unescaping)
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
 // The PDF window is real time; keep it open for the tests that look at the download button.
 const R = { ...(report as unknown as PrismReport), pdfAvailableUntil: "2999-01-01T00:00:00+00:00" };
 const V = variants as unknown as { limited: PrismReport; notRated: PrismReport };
@@ -52,7 +53,7 @@ describe("Prism report", () => {
     expect(t).not.toContain("Technical indicators assess price trend and momentum separately");   // task #311: the grey note is gone
     expect(t).toContain("Price trend and momentum, shown separately from the score.");
     expect(t).not.toContain("Data completeness and freshness");
-    for (const k of ["Growth & Profitability", "Valuation", "Quality", "Risk"]) expect(html).toContain(`aria-label="${k.replace("&", "&amp;")} factors"`);
+    for (const k of ["Growth & Profitability", "Valuation", "Quality", "Risk"]) expect(html).toContain(`aria-label="${k.replaceAll("&", "&amp;")} factors"`);
     for (const w of ["Strengths", "Concerns", "Estimated or missing", "Reading", "Strongest first"]) expect(t).toContain(w);
     expect(t).not.toContain("What moved the score");
     expect(t).toContain("Period used: 2021 to 2026.");
@@ -61,7 +62,7 @@ describe("Prism report", () => {
     expect(t).toContain("Valuation against the benchmark");
     expect(t).toContain("Industry P/E median 38.00×");
     expect(t).toContain("Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.");
-    expect((html.match(/class="pzr-disc"/g) || []).length).toBe(1);
+    expect((html.match(/class="mfs-disc pzr-disc"/g) || []).length).toBe(1);   // tasks #593 / #627: the Disclaimer drop-down
     expect(t).toContain("not all of them are shown in this report");
     expect(t).toContain("Show as table");
   });
@@ -70,7 +71,7 @@ describe("Prism report", () => {
     expect(html).not.toContain("is the sum of");
     expect(html).toContain("Growth &amp; Profitability 69 of 100: Healthy.");
     expect(html).not.toContain("Counts for");
-    expect(html).toMatch(/aria-label="FinLit Prism rating: Average, 54\.5 out of 100, rated\."/);
+    expect(html).toMatch(/aria-label="FinLit Prism: Average, 54\.5 out of 100, rated\."/);
   });
   it("does not leak internals", () => {
     for (const w of ["calculationTrace", "inputHash", "snapshotReceipt", R.id]) expect(html).not.toContain(w);
@@ -117,7 +118,7 @@ describe("Prism page", () => {
   it("shows a clear generate button when nothing is stored", () => {
     state.latest = null; state.gold = true;
     const t = text(page("/prism/TCS"));
-    expect(t).toContain("Generate the Prism rating");
+    expect(t).toContain("Generate the Prism score");
     expect(t).toContain("under half a minute");
   });
   it("while a calculation runs it shows a plain progress bar with the real elapsed seconds, not a spinner", () => {
@@ -130,7 +131,7 @@ describe("Prism page", () => {
     expect(t).toContain("Calculating the rating");
     expect(t).toMatch(/\b[6-8] seconds so far/);
     expect(t).toContain("about 14 seconds");
-    expect(t).not.toContain("Generate the Prism rating");      // the empty card does not sit beside a running calculation
+    expect(t).not.toContain("Generate the Prism score");      // the empty card does not sit beside a running calculation
     expect(t).not.toContain("two minutes");
   });
   it("a failed calculation says why and offers Retry, and is never left as a spinner", () => {
@@ -225,13 +226,13 @@ describe("Prism report top: the card pair (fundamental analysis and technical an
 
   it("rated with technical: the report's own numbers, words, horizons and the separation note", () => {
     const { html, t } = top(withTech);
-    expect(t).toContain("Cumulative fundamental score"); expect(t).toContain(score1(R.rating.final)); expect(t).toContain("Average");
+    expect(t).toContain("Prism score"); expect(t).toContain(score1(R.rating.final)); expect(t).toContain("Average");
     expect(t).toContain("Technical short term"); expect(t).toContain("Technical long term");
     expect(t).toContain(th.shortTerm.horizon!); expect(t).toContain(th.longTerm.horizon!);
     expect(t).not.toContain("Technical analysis is not included in the financial-health score");   // task #311
     expect(t).toContain("Price trend and momentum, shown separately from the score.");
     expect(t).toContain(ratingWord(th.shortTerm.rating, th.shortTerm.score).word);
-    expect(html).toContain(`aria-label="FinLit Prism rating: Average, ${score1(R.rating.final)} out of 100`);
+    expect(html).toContain(`aria-label="FinLit Prism: Average, ${score1(R.rating.final)} out of 100`);
   });
   it("provisional keeps the number and says it is provisional", () => {
     const { t } = top({ ...withTech, rating: { ...R.rating, status: "PROVISIONAL" } });

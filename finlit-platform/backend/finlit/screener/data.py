@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import math
+import re
 import time
 import zlib
 from datetime import datetime, timedelta, timezone
@@ -19,12 +20,11 @@ from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
 import asyncpg
-import orjson
-
+from .. import jsonx
 from .. import dhan
 from ..advanced.catalog import METRIC_LIST as AX_METRICS
 from ..advanced.derive import AGG_GROWTH, COMPONENTS
-from .catalog import BY_KEY, CAPS, CATALOG, INDEX_LISTS
+from .catalog import BY_KEY, CAPS, CATALOG, INDEX_LISTS, P2_CHECKS, P2_COMPARE
 from .compute import METRICS_VERSION, MULTIPLES
 from .listing import metrics_of
 from ..presets.industry import sector_map
@@ -52,6 +52,9 @@ LEGACY = {"market_cap": "market_cap", "price": "price", "pe": "pe", "pb": "pb", 
           "debt_to_equity": "debt_to_equity", "sales_cagr_5y": "sales_cagr", "profit_cagr_5y": "profit_cagr", "operating_margin": "operating_margin",
           "ret_1d": "change_pct", "ret_1m": "return_1m", "ret_1y": "return_1y", "overall": "overall", "pillar_quality": "pillar_quality",
           "pillar_growth": "pillar_growth", "pillar_profitability": "pillar_profitability", "pillar_balance": "pillar_balance", "pillar_technical": "pillar_technical"}
+
+
+_ZERO = re.compile(r'"(?:price|market_cap)": ?0(?:\.0+)?[,}]')   # a stored report's price or market cap of 0: a missing figure (task #542)
 
 
 def _num(v: Any) -> float:
@@ -150,7 +153,7 @@ class Table:
         self.industry: List[Optional[str]] = []
         self.band: List[Optional[str]] = []
         self.full: List[bool] = []   # True: the company's full report is stored; False: only the light listing row (quote figures)
-        self.cols: Dict[str, List[float]] = {m.key: [] for m in CATALOG}
+        self.cols: Dict[str, List[float]] = {m.key: [] for m in CATALOG + P2_CHECKS + P2_COMPARE}   # Phase 2: pack 05's three scores (flag p2_checks), pack 04's eight fields (p2_compare)
         # advanced charts: ax_* columns, the financial year they are for, why a value is missing, and whether the row has them at all
         self.ax: Dict[str, List[float]] = {c: [] for c in AX_COLS}
         self.ax_fy: List[Optional[str]] = []
@@ -158,6 +161,7 @@ class Table:
         self.ax_miss: List[Dict[str, str]] = []
         self.ax_ready: List[bool] = []
         self.q_end: List[float] = []   # the quarter-end (yyyymmdd) the company's q_* figures are for; NaN when not stored
+        self.p2_fy: List[float] = []   # Phase 2 pack 04: the year FY means for the company (2026 for FY26); NaN when not stored
         for r in rows:
             raw = r.get("metrics")
             m: Dict[str, Any] = json.loads(raw) if isinstance(raw, str) else (raw or {})
@@ -182,6 +186,7 @@ class Table:
                 v = m.get(k)
                 col.append(NAN if v is None else _num(v))
             self.q_end.append(_num(m.get("q_period_end")))
+            self.p2_fy.append(_num(m.get("p2_fy")))
             self.ax_fy.append(m.get("ax_fy") if isinstance(m.get("ax_fy"), str) else None)
             self.ax_sig_fy.append(m.get("ax_sig_fy") if isinstance(m.get("ax_sig_fy"), str) else None)
             self.ax_miss.append(m.get("ax_miss") if isinstance(m.get("ax_miss"), dict) else {})
@@ -533,11 +538,11 @@ async def _catch_up(store, state: dict, probe: dict, now: float) -> bool:
 
 
 def _pack(state: dict) -> bytes:
-    return zlib.compress(orjson.dumps(state), 6)
+    return zlib.compress(jsonx.dumps(state), 6)
 
 
 def _unpack(blob: bytes) -> dict:
-    return orjson.loads(zlib.decompress(blob))
+    return jsonx.loads(zlib.decompress(blob))
 
 
 def _build(state: dict) -> Table:
@@ -545,11 +550,14 @@ def _build(state: dict) -> Table:
     lq = state["lq"]
     for i, r in enumerate(rows):   # a stored report that lacks the price or market cap (half-loaded) takes them from the listing row, where we hold them
         q, raw = lq.get(r["symbol"]), r.get("metrics")
-        if not q or not raw or (isinstance(raw, str) and '"price"' in raw and '"market_cap"' in raw and "null" not in raw):
-            continue   # (a report that holds both figures, and no null, needs no parsing to know it needs nothing)
+        if not raw or (isinstance(raw, str) and '"price"' in raw and '"market_cap"' in raw and "null" not in raw and not _ZERO.search(raw)):
+            continue   # (a report that holds both figures, no null and no 0, needs no parsing to know it needs nothing)
         m = json.loads(raw) if isinstance(raw, str) else raw
-        if m and any(m.get(k) is None and q.get(k) is not None for k in ("price", "market_cap")):
-            rows[i] = {**r, "metrics": {**m, **{k: float(q[k]) for k in ("price", "market_cap") if m.get(k) is None and q.get(k) is not None}}}
+        # task #542 (M70): a 0 is a missing figure too (the provider's profile sends market cap 0.0); with no listing figure it is None, never 0
+        fill = {k: (float(q[k]) if q and q.get(k) else None) for k in ("price", "market_cap") if m and not m.get(k)} if m else {}
+        fill = {k: v for k, v in fill.items() if v is not None or m.get(k) is not None}    # only what changes: a listing figure, or a 0 made None
+        if fill:
+            rows[i] = {**r, "metrics": {**m, **fill}}
     light = [with_listing({**r, **{k: lq.get(r["symbol"], {}).get(k) for k in QUOTE_COLS}}) for r in state["light"].values()]
     t = Table(rows + light, state["mem"], state["move"], state["fno"], state.get("prism"))
     t.sig = state.get("sig") or {}      # when the newest quote and the newest score were written: the page header names them (task #64, S-9)

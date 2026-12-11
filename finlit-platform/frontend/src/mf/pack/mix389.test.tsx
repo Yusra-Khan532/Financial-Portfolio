@@ -178,7 +178,7 @@ describe("How your funds move together (Mix 7, Update 25 Nov row 6)", () => {
     const ex = screen.getByRole("button", { name: "Expand" });
     fireEvent.click(ex);
     const dlg = screen.getByRole("dialog", { name: "How your funds move together" });
-    expect(within(dlg).getByText("Every pair of your 30 funds · darker cells move together more")).toBeTruthy();
+    expect(within(dlg).getByText("Every pair of your 30 funds · Darker cells move together more")).toBeTruthy();
     expect(dlg.querySelectorAll("table.mfm-cg-big tbody tr")).toHaveLength(30);
     expect(dlg.querySelector(".mfm-reader")).toBeTruthy();
     fireEvent.click(within(dlg).getAllByRole("button", { name: /Made Up Fund 3 and Made Up Fund 9/ })[0]);

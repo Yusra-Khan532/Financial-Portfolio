@@ -253,7 +253,7 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
     m = await signed_in(app, "b0@example.com")
     r, _ = await ask(m)
     d = r.json()["detail"]
-    assert r.status_code == 403 and d["status"] == "plan_required" and d["plan"] == "silver" and "every paid plan (50 a month" in d["detail"] and "100 a month on Gold and Platinum" in d["detail"]
+    assert r.status_code == 403 and d["status"] == "plan_required" and d["plan"] == "silver" and "60 a month on Combined, 100 on Gold and 300 on Platinum" in d["detail"]   # task #565: as the Plans page states them
     assert client.calls == []                                                    # nothing reached the model
     q = (await m.get("/api/ask/quota")).json()
     assert q["enabled"] and (q["limit"], q["used"], q["left"]) == (0, 0, 0)
@@ -262,7 +262,7 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
 @pg
 async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
     enable(app, FakeClient([{"text": ["Answer 49."]}, {"text": ["Answer 50."]}]))
-    m = await signed_in(app, "s49@example.com", plan="silver")
+    m = await signed_in(app, "s49@example.com", plan="equity")   # task #565: a one-area plan keeps Silver's 50 (a stored "silver" reads as Combined: 60)
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
     async with app.state.store.pool.acquire() as conn:          # 48 already asked this month
         await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 48)", uid, quota.month_of())
@@ -281,10 +281,15 @@ async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
 @pg
 async def test_silver_and_gold_allowances(app):
     enable(app, FakeClient([]))
-    s = await signed_in(app, "s50@example.com", plan="silver")
+    s = await signed_in(app, "s50@example.com", plan="equity")   # task #565: a stored "silver" reads as Combined, which has 60
     g = await signed_in(app, "g100@example.com", plan="gold")
     assert (await s.get("/api/ask/quota")).json()["limit"] == 50
     assert (await g.get("/api/ask/quota")).json()["limit"] == 100
+    # task #565: a Platinum member was shown (and given) Gold's 100; the Plans page states 300 for Platinum and 60 for Combined
+    p = await signed_in(app, "p300@example.com", plan="platinum")
+    c = await signed_in(app, "c60@example.com", plan="combined")
+    assert (await p.get("/api/ask/quota")).json()["limit"] == 300
+    assert (await c.get("/api/ask/quota")).json()["limit"] == 60
 
 
 async def summary(c, symbol="RELIANCE"):
@@ -532,13 +537,15 @@ def test_the_web_is_one_of_the_tools_last_with_two_searches_at_most_and_india_fi
 def test_the_instructions_answer_every_question_shortly_and_never_pass_on_ratings():
     s = service.SYSTEM
     for must in ("Always give a real answer", "Never reply only that something is \"not available\"", "find it on the web",
-                 "future prospects", "2 to 4 numbered sections", "ends with its source in square brackets", "Sources: ", "never pass on analysts'",
+                 "future prospects", "Then numbered sections", "ends with its source in square brackets", "Sources: ", "never pass on analysts'",
                  "target prices"):
         assert must in s, must
     assert "say briefly that FinLit AI answers questions about those" not in s                  # no more turning questions away
     assert "Under 90 words" not in s and "at most 4 short bullet points" not in s                # the owner, 19 Nov 2026: prose, not points
     # task #349: max_tokens is room for thinking, tool calls and the answer, not the answer's length (which the instructions set)
-    assert service.MAX_TOKENS == 6000 and "Length: the whole answer at most about 200 words" in s
+    assert service.MAX_TOKENS == 6000
+    # the owner, 7 Dec 2026 (ask/depth.py): no 200-word cap; every part of the question is answered, at the level the note gives
+    assert "200 words" not in s and "Cover the whole question" in s and "The note with the question gives the answer level" in s
 
 
 async def test_a_web_search_shows_searching_and_a_paused_turn_carries_on():

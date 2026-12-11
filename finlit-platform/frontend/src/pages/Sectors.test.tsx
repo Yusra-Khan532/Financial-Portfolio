@@ -72,7 +72,7 @@ describe("stock page section", () => {
     vi.mocked(rotationCard).mockReturnValue({ corner: "ahead_slowing", corner_name: "Ahead but slowing", weeks_in_corner: 1, this_week_reading_name: "Ahead and gaining", rank: 7, ranked: 37, rank_change_1w: 1, rank_change_4w: -3, strength_pts: 7.8, change_pts: -2.1 });
     where();
     const t = screen.getByTestId("where-stands").textContent ?? "";
-    expect(t).toContain("Sector Rotation · the last few months"); expect(t).toContain("7 of 37 ▲1"); expect(t).toContain("+7.8 pts"); expect(t).toContain("−2.1 pts");
+    expect(t).toContain("Sector Rotation · The last few months"); expect(t).toContain("7 of 37 ▲1"); expect(t).toContain("+7.8 pts"); expect(t).toContain("−2.1 pts");
     expect(t).toContain("May change box next week"); expect(t).toContain("This week's reading is Ahead and gaining");
     vi.mocked(rotationCard).mockReturnValue(undefined);
   });
@@ -80,7 +80,7 @@ describe("stock page section", () => {
     where();
     const t = screen.getByTestId("where-stands").textContent ?? "";
     expect(t).toContain("Sambhv Steel Tubes's place inside it, and the industry in numbers");   // developer files 47 and 52: 14 is Industry, one heading and its line expect(t).toContain("20th of 105");
-    expect(t).toContain("Inside its industry: 6-month return"); expect(t).toContain("Sector Pulse · the last few days");
+    expect(t).toContain("Inside its industry: 6-month return"); expect(t).toContain("Sector Pulse · The last few days");
     expect(screen.getByRole("link", { name: /Open the .* page/ }).getAttribute("href")).toBe("/sectors/industrial-products");
     expect(t).toContain("not a recommendation");
   });
@@ -124,7 +124,7 @@ describe("Learn page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "How to use Sector Pulse" })).toBeTruthy();
     for (const h of ["What Sector Pulse shows", "The four things to read", "On an industry page", "Good habits"]) expect(screen.getByRole("heading", { name: h })).toBeTruthy();
     const t = document.body.textContent ?? "";
-    expect(t).toContain("Sold off"); expect(t).toContain("Bouncing back after a crash"); expect(t).not.toMatch(/Washout|Thrust|Fading/); expect(t).toMatch(/not a recommendation/i);
+    expect(t).toContain("Below trend"); expect(t).toContain("Bouncing back after a deep fall"); expect(t).not.toMatch(/Washout|Thrust|Fading/); expect(t).toMatch(/not a recommendation/i);
     expect(t).not.toMatch(/\b(study|threshold|40%|70%|126-session|252-session)\b/i);
   });
 });

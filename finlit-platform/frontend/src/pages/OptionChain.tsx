@@ -10,7 +10,7 @@ import { DEMO } from "../lib/demo";
 import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
-import { nf } from "../lib/format";
+import { nf, dateFormat } from "../lib/format";
 import { Gate } from "../components/Gate";
 import {
   BUILDUP, age, around, compact, count, istTime, matchUnderlyings, price, signedNum, strikeText, ticks,
@@ -18,6 +18,7 @@ import {
 } from "../lib/options";
 import "../styles/options.css";
 import { ChartZoom } from "../components/ChartZoom";
+import { capFirst } from "../lib/dots";
 
 type Pick = { key: string; name: string; kind: "index" | "stock" };
 
@@ -37,7 +38,7 @@ function Picker({ list, value, onPick }: { list: Pick[]; value: Pick | null; onP
         <ul id="oc-hits" className="oc-hits" role="listbox" aria-label="Matching underlyings">
           {hits.map((h) => <li key={h.key} role="option" aria-selected={value?.key === h.key}>
             <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { onPick(h); setOpen(false); }}>
-              <b>{h.name}</b><span className="mono faint">{h.key}{h.kind === "index" ? " · index" : ""}</span></button></li>)}
+              <b>{h.name}</b><span className="mono faint">{h.key}{h.kind === "index" ? " · Index" : ""}</span></button></li>)}
           {hits.length === 0 && <li className="faint oc-none">No index or F&amp;O stock matches “{q.trim()}”.</li>}
         </ul>)}
     </div>
@@ -106,7 +107,7 @@ function ChainTable({ rows, unit, lot, sel, onSel, maxPain, spot }: { rows: Row[
                 <Cells s={r.ce} side="ce" unit={unit} lot={lot} itm={r.ceItm} sc={sc} />
                 <th scope="row" className="oc-k">
                   <button type="button" onClick={() => onSel(sel === r.strike ? null : r.strike)} aria-pressed={sel === r.strike} aria-label={`Strike ${strikeText(r.strike)}: show details`}>{strikeText(r.strike)}</button>
-                  {r.atm && <small>ATM{spot != null ? ` · ${nf(spot, 2)}` : ""}</small>}
+                  {r.atm && <small>ATM{spot != null ? ` · ${capFirst(nf(spot, 2))}` : ""}</small>}
                   {sc.maxCeOi === r.strike && <small className="wall ce" title="The strike with the most call open interest">Most call OI</small>}
                   {sc.maxPeOi === r.strike && <small className="wall pe" title="The strike with the most put open interest">Most put OI</small>}
                   {maxPain === r.strike && <small className="wall mp" title="Max pain: lowest total payout to option buyers">Max pain</small>}
@@ -135,8 +136,8 @@ function StrikeDetail({ row, unit, lot, onClose }: { row: Row; unit: Unit; lot: 
           <dt>Implied volatility</dt><dd>{s.iv == null ? "—" : nf(s.iv, 2) + "%"}</dd>
           <dt>Best bid / ask</dt><dd>{price(s.bid)} × {count(s.bidQty, "units", null)} / {price(s.ask)} × {count(s.askQty, "units", null)}</dd>
           <dt>Average price</dt><dd>{price(s.avgPrice)}</dd>
-          <dt>Delta · Gamma</dt><dd>{g(s.delta)} · {g(s.gamma, 5)}</dd>
-          <dt>Theta · Vega</dt><dd>{g(s.theta)} · {g(s.vega)}</dd>
+          <dt>Delta · Gamma</dt><dd>{g(s.delta)} · {capFirst(g(s.gamma, 5))}</dd>
+          <dt>Theta · Vega</dt><dd>{g(s.theta)} · {capFirst(g(s.vega))}</dd>
         </dl>)}
     </div>);
   return (
@@ -274,7 +275,7 @@ export function OptionChainPage() {
             <div className="oc-ctl"><label className="oc-lab" htmlFor="oc-e">Expiry</label>
               <select id="oc-e" value={expiry} onChange={(e) => setExpiry(e.target.value)} disabled={!exp.data?.expiries.length}>
                 {!exp.data && <option value="">Loading…</option>}
-                {exp.data?.expiries.map((e) => <option key={e} value={e}>{new Date(e + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</option>)}
+                {exp.data?.expiries.map((e) => <option key={e} value={e}>{dateFormat({ weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(e + "T00:00:00"))}</option>)}
               </select></div>
             <div className="oc-ctl"><label className="oc-lab" htmlFor="oc-s">Strikes shown</label>
               <select id="oc-s" value={span} onChange={(e) => setSpan(Number(e.target.value))}>
@@ -302,13 +303,13 @@ export function OptionChainPage() {
               <Stat k="Total call OI" v={count(t?.ce.oi ?? null, unit, lot)} sub={`change ${count(t?.ce.oiChange ?? null, unit, lot, true)}`} />
               <Stat k="Total put OI" v={count(t?.pe.oi ?? null, unit, lot)} sub={`change ${count(t?.pe.oiChange ?? null, unit, lot, true)}`} />
               <Stat k="Lot size" v={lot ? nf(lot, 0) : "—"} sub={c.lotMixed ? "some contracts differ" : lot ? "units per lot" : "not in the instrument list"} />
-              <Stat k="Data as of" v={istTime(c.asOf).replace(/^\d+ \w+ \d+, /, "")} sub={`${istTime(c.asOf).replace(/, .*$/, "")} · ${c.marketOpen ? "market open" : "market closed"} · ${c.daysToExpiry} day${c.daysToExpiry === 1 ? "" : "s"} to expiry`} />
+              <Stat k="Data as of" v={istTime(c.asOf).replace(/^\d+ \w+ \d+, /, "")} sub={`${istTime(c.asOf).replace(/, .*$/, "")} · ${c.marketOpen ? "Market open" : "Market closed"} · ${capFirst(c.daysToExpiry)} day${c.daysToExpiry === 1 ? "" : "s"} to expiry`} />
             </section>
 
             <OiChart rows={rows} spot={c.spot} atm={c.atm} unit={unit} lot={lot} />
 
             <section className="card oc-tablecard" aria-labelledby="oc-t-h">
-              <h2 id="oc-t-h">Chain <span className="faint">{c.underlying.key} · {new Date(c.expiry + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span></h2>
+              <h2 id="oc-t-h">Chain <span className="faint">{c.underlying.key} · {capFirst(dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(c.expiry + "T00:00:00")))}</span></h2>
               <div className="oc-key" aria-label="Key"><span><i className="atmk" />ATM row</span><span><i className="itmk" />In the money</span><span><i className="barc" />Bar = share of the busiest strike</span><span><i className="splitk" />Strike line: puts (right) vs calls (left) share of OI</span>
                 {Object.values(BUILDUP).map((b) => <span key={b.tag}><b>{b.tag}</b> {b.label.toLowerCase()}</span>)}</div>
               <ChainTable rows={rows} unit={unit} lot={lot} sel={sel} onSel={setSel} maxPain={c.summary.maxPain?.strike ?? null} spot={c.spot} />

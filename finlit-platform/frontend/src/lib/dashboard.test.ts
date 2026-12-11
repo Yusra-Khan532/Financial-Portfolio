@@ -87,15 +87,16 @@ describe("customise layout (task #195: five numbered steps)", () => {
   const ids = (l: { id: string }[]) => l.map((w) => w.id);
   it("starts in the order of the pack's flow table, every block on except Gold & silver", () => {
     const d = normaliseLayout(null);
-    expect(ids(d)).toEqual(["mystocks", "say", "portfolio", "mfglance", "etfglance", "movers", "second", "buckets", "market", "globalmarkets", "marketread", "snapshot", "sectors", "flows", "heatmap",
+    expect(ids(d)).toEqual(["mystocks", "say", "portfolio", "mfglance", "etfglance", "movers", "second", "buckets", "market", "worldbrief", "globalmarkets", "marketread", "snapshot", "sectors", "flows", "heatmap",
       "resultstoday", "filings", "results", "ipos", "alerts", "stress", "dcf", "learn", "commodities"]);
     expect(d.filter((w) => !w.on).map((w) => w.id)).toEqual(["commodities"]);
     expect(d).toHaveLength(WIDGETS.length);
   });
   it("gives each block the pack's width: glance halves, strips and FII / DII full, four quarter tools", () => {
     const size = Object.fromEntries(normaliseLayout(null).map((w) => [w.id, w.size]));
-    expect([size.portfolio, size.mfglance, size.movers, size.second, size.snapshot, size.sectors, size.resultstoday, size.filings]).toEqual(Array(8).fill("half"));
-    expect([size.etfglance, size.ipos, size.flows, size.buckets, size.say, size.marketread]).toEqual(Array(6).fill("full"));
+    expect([size.portfolio, size.mfglance, size.movers, size.second, size.snapshot, size.sectors, size.resultstoday]).toEqual(Array(7).fill("half"));
+    // task #609: Filings and news takes the full row (a table, as the team's picture)
+    expect([size.etfglance, size.ipos, size.flows, size.buckets, size.say, size.marketread, size.filings]).toEqual(Array(7).fill("full"));
     expect([size.alerts, size.stress, size.dcf, size.learn]).toEqual(Array(4).fill("quarter"));
   });
   it("groups blocks into the five steps in the flow's order, leaves out an empty step and keeps the member's order inside a step", () => {

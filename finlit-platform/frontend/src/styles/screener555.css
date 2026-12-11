@@ -1,0 +1,193 @@
+/* Task #555 (advanced-screener v6, 7 Dec 2026): /advanced-score-screener after the update. From the pack's screener-page/page-changes.css (S20-S24), on top
+   of today's styles, with the pack's raw colours as variables (the UI check, task #310) and the selectors matched to the React markup.
+     S20  one FinLit Prism group; "Prism Fundamental", built from its 4 pillars; two header rows; clearer group lines (A3-A5)
+     S21  the cards say "Open list" and light up when their group is picked; first load lights no group (A1, A2)
+     S22  a trend shows its label only (A6)
+     S23  no "in brief" strip; Include provisional in the toolbar (A7)
+     S24  the Columns panel and the three new cells (A8)
+     B1   the broad market line above the Sectors and Momentum cards; NEW on a card */
+:root {
+  --fl-sep: color-mix(in srgb, var(--text) 50%, var(--s1));
+  --fl-sep-in: color-mix(in srgb, var(--text) 20%, var(--s1));
+  --fl-gold: #c9a24e;
+  --fl-gold-ring: #d4a537;
+  --fl-gold-ink: #7a5a12;
+  --fl-gold-from: #8a6512;
+  --fl-gold-head: #6b4e0f;
+  --fl-glow-0: rgba(226, 184, 79, 0);
+  --fl-glow-1: rgba(226, 184, 79, 0.38);
+  --fl-glow-2: rgba(201, 146, 30, 0.6);
+  --fl-glow-3: rgba(201, 146, 30, 0.45);
+  --fl-ping-0: rgba(212, 165, 55, 0.6);
+  --fl-ping-1: rgba(212, 165, 55, 0);
+  --fl-cta-on-ink: #2a1d02;
+  --fl-cta-on-a: #fbe08a;
+  --fl-cta-on-b: #eebd45;
+  --fl-cta-on-edge: #b8891f;
+  --fl-tip-bg: #1f1d18;
+  --fl-tip-ink: #f6f1e4;
+  --fl-tip-shadow: rgba(28, 26, 21, 0.45);
+  --fl-cp-shadow: rgba(28, 26, 21, 0.35);
+  --fl-up-ink: #1f6b49;
+  --fl-up-bg: #e1f2e7;
+  --fl-up2-ink: #155a3b;
+  --fl-up2-bg: #c8e8d4;
+  --fl-dn-ink: #a12e26;
+  --fl-dn-bg: #fbe4e4;
+  --fl-dn2-ink: #8e221b;
+  --fl-dn2-bg: #f6cfcd;
+  --fl-warn-ink: #a12e26;
+  --fl-mkt-up: #2e9e6b;
+  --fl-mkt-weak: #d99a1e;
+}
+:root[data-theme="dark"] {
+  --fl-cta-on-ink: #1a1405;
+  --fl-cta-on-a: #f3d272;
+  --fl-cta-on-b: #e3b23c;
+  --fl-tip-bg: #f4f0e6;
+  --fl-tip-ink: #1f1d18;
+  --fl-up-ink: #7fd8a6;
+  --fl-up-bg: #2e7d5738;
+  --fl-up2-ink: #9fe8bf;
+  --fl-up2-bg: #2e7d575c;
+  --fl-dn-ink: #f2a0a6;
+  --fl-dn-bg: #d9727c2e;
+  --fl-dn2-ink: #f7b9bd;
+  --fl-dn2-bg: #d9727c4d;
+  --fl-warn-ink: #f2a0a6;
+}
+
+/* ---------- S20. Two header rows, one FinLit Prism group, Prism Fundamental, the group lines ---------- */
+.psx3-t.fl-two thead tr.psx3-c th { border-bottom: 2px solid var(--fl-sep); }
+.psx3-t :is(th, td).fl-gs { border-left: 2px solid var(--fl-sep) !important; }
+.psx3-t :is(th, td).fl-ss { border-left: 1px solid var(--fl-sep-in) !important; }
+.sx-t :is(tbody td, thead tr:not(.gh) th).fl-gs { border-left: 2px solid var(--fl-sep) !important; }
+.sx-t :is(tbody td, thead tr:not(.gh) th).fl-ss { border-left: 1px solid var(--fl-sep-in) !important; }
+.sx-t.fl-two thead tr:not(.gh) th { border-bottom: 2px solid var(--fl-sep); }
+.sxp-head .sx-t.fl-two thead tr:last-child th { box-shadow: inset 0 -2px 0 var(--fl-sep); }
+:is(.psx3-t, .sx-t) thead th.fl-pf { background: color-mix(in srgb, var(--fl-gold) 16%, var(--s1)) !important; }
+:is(.psx3-t, .sx-t) thead th.fl-pf button { color: var(--fl-gold-head); }
+:root[data-theme="dark"] :is(.psx3-t, .sx-t) thead th.fl-pf button { color: var(--gold); }
+.fl-from { display: block; margin-top: 2px; font: 600 var(--ui-fs-11-5)/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--fl-gold-from); white-space: nowrap; }
+.fl-from span { display: inline-block; margin-left: 2px; animation: fl-nudge 2.4s ease-in-out infinite; }
+:root[data-theme="dark"] .fl-from { color: color-mix(in srgb, var(--gold) 80%, var(--text)); }
+@keyframes fl-nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(3px); } 90% { transform: translateX(0); } }
+:is(.psx3-t, .sx-t) thead th.fl-pil { background: color-mix(in srgb, var(--fl-gold) 8%, var(--s1)) !important; }
+.psx3-t thead tr.psx3-c th.fl-pil { box-shadow: inset 0 2px 0 var(--fl-gold) !important; }
+.psx3-t thead tr.psx3-c th.fl-pil-a { box-shadow: inset 0 2px 0 var(--fl-gold), inset 2px 0 0 var(--fl-gold) !important; }
+.psx3-t thead tr.psx3-c th.fl-pil-z { box-shadow: inset 0 2px 0 var(--fl-gold), inset -2px 0 0 var(--fl-gold) !important; }
+.psx3-t thead tr.psx3-c th.fl-pil-a.fl-pil-z { box-shadow: inset 0 2px 0 var(--fl-gold), inset 2px 0 0 var(--fl-gold), inset -2px 0 0 var(--fl-gold) !important; }
+.sx-t thead th.fl-pil { box-shadow: inset 0 2px 0 var(--fl-gold), inset 0 -2px 0 var(--fl-sep) !important; }
+.sx-t thead th.fl-pil-a { box-shadow: inset 0 2px 0 var(--fl-gold), inset 2px 0 0 var(--fl-gold), inset 0 -2px 0 var(--fl-sep) !important; }
+.sx-t thead th.fl-pil-z { box-shadow: inset 0 2px 0 var(--fl-gold), inset -2px 0 0 var(--fl-gold), inset 0 -2px 0 var(--fl-sep) !important; }
+.sx-t thead th.fl-pf { vertical-align: middle; }
+.sx-t thead .gh-lab .psx-ib { margin-left: 8px; text-transform: none; letter-spacing: 0; }
+.psx3-t thead .psx3-gl .fl-gtip { margin-left: 6px; text-transform: none; letter-spacing: 0; }
+
+/* the (i) notes: one at a time, under the (i); a sheet from the bottom on a phone */
+.fl-tip { position: fixed; z-index: 400; padding: 10px 12px; border-radius: var(--r-card); background: var(--fl-tip-bg); color: var(--fl-tip-ink);
+  font: 500 var(--fs-13)/1.45 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal; text-align: left;
+  box-shadow: 0 16px 34px -12px var(--fl-tip-shadow); }
+.fl-tip.is-sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 60vh; overflow: auto; padding: 16px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--r-card) var(--r-card) 0 0; font-size: var(--fs-14); }
+
+/* ---------- S22. A trend shows its label only ---------- */
+.fl-tl { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: var(--ui-r-mark);
+  font: 600 var(--ui-fs-12-5)/1.3 var(--sans); white-space: nowrap; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--muted); }
+.fl-tl > span { font-size: var(--ui-fs-11); }
+.fl-tl.hi { color: var(--fl-up-ink); background: var(--fl-up-bg); }
+.fl-tl.hi.is-strong { color: var(--fl-up2-ink); background: var(--fl-up2-bg); }
+.fl-tl.lo { color: var(--fl-dn-ink); background: var(--fl-dn-bg); }
+.fl-tl.lo.is-strong { color: var(--fl-dn2-ink); background: var(--fl-dn2-bg); }
+.fl-trn { display: inline; font-style: normal; font-weight: 500; margin-left: 2px; opacity: 0.72; font-variant-numeric: tabular-nums; }
+.psx3-t td.fl-trc { padding-inline: 6px !important; text-align: center; }
+.sx-t .fl-tl { margin: 0 auto; }
+
+/* ---------- S21. The cards say "Open list" and light up when their group is picked ---------- */
+.rms .rms-card { position: relative; grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+.rms .rms-go.fl-cta { grid-column: 1; justify-self: start; display: inline-flex; align-items: center; gap: 4px; margin: 0;
+  padding: 2px 9px; border-radius: var(--ui-r-pill); font: 600 var(--fs-12)/1.35 var(--sans); white-space: nowrap;
+  color: var(--fl-gold-ink); background: color-mix(in srgb, var(--fl-gold) 16%, transparent); transition: background 0.15s, color 0.15s; }
+.rms .rms-go.fl-cta .fl-cta-a { font-size: var(--fs-13); transition: transform 0.15s; }
+.rms .rms-go.fl-cta .fl-cta-s { display: none; }
+.rms .rms-card:hover .rms-go.fl-cta, .rms .rms-card:focus-visible .rms-go.fl-cta,
+.rms.fl-invite .rms-card:not(.is-on):not(.is-empty):not(.is-blocked) .rms-go.fl-cta { color: var(--fl-cta-on-ink); background: linear-gradient(var(--fl-cta-on-a), var(--fl-cta-on-b)); box-shadow: inset 0 0 0 1px var(--fl-cta-on-edge); }
+.rms .rms-card:hover .rms-go.fl-cta .fl-cta-a { transform: translateX(2px); }
+.rms .rms-card.is-on .rms-go.fl-cta { color: var(--gain); background: color-mix(in srgb, var(--gain) 12%, transparent); box-shadow: none; }
+.rms .rms-card.is-on .rms-go.fl-cta :is(.fl-cta-o, .fl-cta-a) { display: none; }
+.rms .rms-card.is-on .rms-go.fl-cta .fl-cta-s { display: inline; }
+.rms .rms-card.is-on .rms-go.fl-cta .fl-cta-s::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 0; border-radius: 50%; background: currentColor; }
+.rms .rms-card:is(.is-empty, .is-blocked) .rms-go.fl-cta { color: var(--muted); background: var(--s2); box-shadow: none; }
+.rms .rms-card:is(.is-empty, .is-blocked) .rms-go.fl-cta .fl-cta-a { display: none; }
+:root[data-theme="dark"] .rms .rms-go.fl-cta { color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); }
+:root[data-theme="dark"] .rms :is(.rms-card:hover, .rms-card:focus-visible) .rms-go.fl-cta,
+:root[data-theme="dark"] .rms.fl-invite .rms-card:not(.is-on):not(.is-empty):not(.is-blocked) .rms-go.fl-cta { color: var(--fl-cta-on-ink); background: linear-gradient(var(--fl-cta-on-a), var(--fl-cta-on-b)); }
+:root[data-theme="dark"] .rms .rms-card.is-on .rms-go.fl-cta { color: var(--fl-up-ink); background: var(--fl-up-bg); }
+:root[data-theme="dark"] .rms .rms-card:is(.is-empty, .is-blocked) .rms-go.fl-cta { color: var(--muted); background: var(--s2); }
+/* the light-up: a gold ring and glow runs across the cards, one after another, twice; then they keep a gold edge until a list is picked */
+.rms .rms-card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; border: 1.5px solid transparent; }
+.rms .rms-cards.fl-lit .rms-card::after { animation: fl-lit 1.05s cubic-bezier(.3, .7, .4, 1) calc(var(--i, 0) * 110ms) 2 both; }
+.rms.fl-invite .rms-card:not(.is-on):not(.is-empty):not(.is-blocked)::after { border-color: color-mix(in srgb, var(--fl-gold) 85%, transparent); }
+@keyframes fl-lit {
+  0% { border-color: transparent; box-shadow: 0 0 0 0 var(--fl-glow-0); }
+  35% { border-color: var(--fl-gold-ring); box-shadow: 0 0 0 4px var(--fl-glow-1), 0 8px 24px -8px var(--fl-glow-2); }
+  100% { border-color: color-mix(in srgb, var(--fl-gold) 85%, transparent); box-shadow: 0 0 0 0 var(--fl-glow-0), 0 2px 10px -6px var(--fl-glow-3); }
+}
+/* first load: no group lit, no cards row (A1) */
+.rms.fl-none .rms-tabs { border-bottom: 0 !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+/* the line above the cards: "Top rated has 5 lists: the first is open below. Pick another here." */
+.rms .fl-hint { display: flex; align-items: center; gap: 0; margin: 2px 0 8px; font: 500 var(--fs-13)/1.4 var(--sans); color: var(--text); animation: fl-in 0.35s ease-out both; }
+.rms .fl-hint b { font-weight: 700; }
+.rms .fl-hint-d { flex: 0 0 auto; margin-right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--fl-gold-ring); animation: fl-ping 1.6s ease-out 3; }
+@keyframes fl-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@keyframes fl-ping { 0% { box-shadow: 0 0 0 0 var(--fl-ping-0); } 100% { box-shadow: 0 0 0 9px var(--fl-ping-1); } }
+/* B1: NEW on a new list's card */
+.rms .rms-card .rms-new { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: var(--ui-r-pill); vertical-align: 2px;
+  font: 700 var(--ui-fs-11)/1.4 var(--sans); letter-spacing: 0.06em; color: var(--on-gold, var(--fl-cta-on-ink)); background: var(--gold); }
+/* B1.2: the broad market line above the Sectors and Momentum cards */
+.rms .fl-mkt { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; margin: 2px 0 10px; font: 500 var(--fs-13)/1.4 var(--sans); color: var(--text); }
+.rms .fl-mkt-d { width: 9px; height: 9px; border-radius: 50%; background: var(--fl-mkt-weak); transform: translateY(-1px); }
+.rms .fl-mkt-d.is-up { background: var(--fl-mkt-up); }
+.rms .fl-mkt b { font-weight: 700; }
+.rms .fl-mkt small { grid-column: 2; font: 400 var(--fs-12)/1.4 var(--sans); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .rms .rms-cards.fl-lit .rms-card::after, .rms .fl-hint, .rms .fl-hint-d, .fl-from span { animation: none; }
+}
+
+/* ---------- S23. No "in brief" strip; Include provisional sits in the toolbar ---------- */
+.psx3-tools .psx3-tr .psx-opt1 { display: inline-flex; align-items: center; margin-right: 4px; }
+.psx3-tools .psx3-tr .psx-opt1 .psx-chip { min-height: 32px; padding: 0 12px; }
+
+/* ---------- S24. The Columns panel ---------- */
+.fl-cp { position: fixed; z-index: 380; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--r-card);
+  background: var(--ov-surface, var(--s1)); color: var(--text); box-shadow: 0 22px 48px -16px var(--fl-cp-shadow); font: 400 var(--ui-fs-13-5)/1.4 var(--sans); }
+.fl-cp-h { display: flex; align-items: center; gap: 10px; padding: 12px 12px 6px 16px; }
+.fl-cp-h > b { font: 700 var(--ui-fs-15)/1.2 var(--sans); }
+.fl-cp-n { flex: 1; color: var(--muted); font-size: var(--ui-fs-12-5); }
+.fl-cp-x { width: 30px; height: 30px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--s2); color: var(--muted); font: 500 var(--fs-18)/30px var(--sans); cursor: pointer; }
+.fl-cp-x:hover { color: var(--text); }
+.fl-cp-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fl-cp-body { flex: 1; min-height: 0; overflow: auto; padding: 0 8px 6px; overscroll-behavior: contain; }
+.fl-cp-sec { padding: 4px 4px 6px; }
+.fl-cp-sec + .fl-cp-sec { border-top: 1px solid var(--border); padding-top: 8px; }
+.fl-cp-k { margin: 4px; font: 700 var(--ui-fs-11)/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fl-cp-i { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 10px; align-items: start; padding: 6px 8px; border-radius: var(--r-ctl); cursor: pointer; }
+.fl-cp-i:hover { background: var(--s2); }
+.fl-cp-i input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--fl-up-ink); cursor: pointer; }
+.fl-cp-i b { display: block; font: 600 var(--ui-fs-13-5)/1.3 var(--sans); }
+.fl-cp-i small { display: block; color: var(--muted); font: 400 var(--fs-12)/1.35 var(--sans); }
+.fl-cp-i.is-has { cursor: default; }
+.fl-cp-i.is-has b { color: var(--muted); }
+.fl-cp-foot { margin: 0; padding: 9px 16px 11px; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--fs-12); line-height: 1.4; }
+.fl-cp.is-sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 82vh; border-radius: var(--r-card) var(--r-card) 0 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+td .fl-na { color: var(--faint, var(--muted)); }
+
+/* the three new cells: Prism change, Sector, Also on */
+.psx3-t td .fl-sub { display: block; margin-top: 2px; font: 500 var(--fs-12)/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+.psx3-t td .fl-steady { font: 500 var(--ui-fs-12-5)/1.3 var(--sans); color: var(--muted); white-space: nowrap; }
+.psx3-t td.fl-also { max-width: 220px; }
+.psx3-t td.fl-also b { display: block; font: 600 var(--fs-13)/1.3 var(--sans); }
+.psx3-t td.fl-also small { display: block; max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
+.psx3-t td.fl-also small.fl-warn { color: var(--fl-warn-ink); font-weight: 600; }
+.psx3-t td.fl-secc b { display: block; font: 600 var(--fs-13)/1.3 var(--sans); }
+.psx3-t td.fl-secc small { display: block; font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); white-space: nowrap; }

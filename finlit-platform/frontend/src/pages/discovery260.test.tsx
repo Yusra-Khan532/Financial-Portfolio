@@ -14,6 +14,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { newSince } from "../lib/nav";
 import type { Board, BoardRow } from "../discovery/model";
 
 const st = vi.hoisted(() => ({ user: { id: 1 } as { id: number } | null, plan: "gold", toast: [] as string[], pagesKept: true }));
@@ -93,15 +94,15 @@ describe("#260: the page and its addresses", () => {
     expect(cards.indexOf("Industrial manufacturing & capex")).toBeGreaterThan(cards.indexOf("Defence & Aerospace"));
     expect(screen.getByRole("heading", { name: "Broad groups" })).toBeTruthy();
     expect(document.body.textContent).toMatch(/“Renewable Power” is shown inside “Renewable Energy & Power”/);
-    expect(document.body.textContent).toMatch(/Corporate developments: no company has it as its main theme yet; 1 mentions it/);
+    expect(document.body.textContent).toMatch(/Corporate developments: no company has it as its main theme yet; 1 company mentions it\./);   // task #505 (D11)
   });
   it("§1 the head: eyebrow, Discover with a New tag, the as-of pill, the two FAQ links, the line of figures", async () => {
     await show();
     const h = document.querySelector(".dsc-head")!;
     expect(h.querySelector(".sp-eyebrow")!.textContent).toBe("Research · Find stocks");
     expect(h.querySelector("h1")!.textContent).toBe("Discover");
-    expect(h.querySelector(".dsc-new")!.textContent).toBe("New");
-    expect(h.querySelector(".xsh-date")!.textContent).toMatch(/^Presentations to 19 Nov 2026 · prices and scores: 19 Nov 2026 close$/);
+    expect(h.querySelector(".xsh-h1 > h1 + .dsc-new")?.textContent ?? null).toBe(newSince("2026-11-20") ? "New" : null);   // task #542 items 17 and 38: by the title, 14 days from the day added
+    expect(h.querySelector(".xsh-date")!.textContent).toMatch(/^Presentations to 19 Nov 2026 · Prices and scores: 19 Nov 2026 close$/);
     const links = [...h.querySelectorAll("a.xsh-link")].map((a) => [a.textContent, a.getAttribute("href")]);
     expect(links).toEqual([["How is a company placed? →", "/discover#faq-discover-1"], ["Does Discover tell me what to buy? →", "/discover#faq-discover-7"]]);
     expect([...document.querySelectorAll(".dw-meta > span")].map((c) => c.textContent)).toEqual(["5 companies placedi", "4 themes", "Filings of the last 90 days"]);
@@ -109,8 +110,8 @@ describe("#260: the page and its addresses", () => {
   it("§3 the views in one tab bar (task #303), each a real path; §14 every page has its own path and Back-able address", async () => {
     await show();
     const ways = [...views().querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(ways).toEqual([["Themes4", "/discover"], ["What changed8", "/discover/changes"], ["Sectors3", "/discover/sectors"], ["All companies5", "/discover/companies"],
-      ["Earnings calls8", "/discover/calls"]]);   // founder, 25 Nov 2026: Results filings is gone
+    expect(ways).toEqual([["Themes 4", "/discover"], ["What changed 8", "/discover/changes"], ["Sectors 3", "/discover/sectors"], ["All companies 5", "/discover/companies"],
+      ["Earnings calls 8", "/discover/calls"]]);   // task #542 item 31: a space before the count; founder, 25 Nov 2026: Results filings is gone
     fireEvent.click(within(views()).getByRole("link", { name: /Sectors/ }));
     expect(loc).toBe("/discover/sectors");
     cleanup(); await show("/discover/themes/defence-and-aerospace");
@@ -131,7 +132,7 @@ describe("#260: the page and its addresses", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Aerospace & Defense" })).toBeTruthy();
     expect([...screen.getByRole("navigation", { name: "Breadcrumb" }).querySelectorAll("a")].map((a) => a.textContent)).toEqual(["Sectors", "Industrials", "Capital Goods"]);
     expect(screen.getByRole("heading", { name: "This industry today" })).toBeTruthy();
-    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Sector · industry/);   // hidden on industry pages
+    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Sector · Industry/);   // hidden on industry pages
     cleanup(); await show("/discover/changes/order");
     expect(screen.getByRole("heading", { level: 2, name: "Order wins" })).toBeTruthy();
     expect(parseRoute("/discover/nothing", { themes: ["A"], macros: ["B"], sectors: [], industries: [] })).toEqual({ view: "themes" });
@@ -162,7 +163,7 @@ describe("#260: the page and its addresses", () => {
     expect(loc).toBe("/discover/themes/defence-and-aerospace?ind=Aerospace+%26+Defense");
     expect(dd(/^What to check/).textContent).toMatch(/A theme word or a filing alone is not proof of real business\. Check the figures, orders and status in the company’s own documents\./);
     expect(screen.getByRole("heading", { name: "Latest filings in this theme" }).closest("section")!.textContent).toMatch(/Bharat Shield Order worth Rs 400 crore for radar systems/);
-    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Theme · stage/);   // hidden on theme pages
+    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Theme · Stage/);   // hidden on theme pages
   });
   it("§6 an event page lists three of its filings, then 'Show all N' (task #303, version 3)", async () => {
     await show("/discover/changes/order");
@@ -178,7 +179,7 @@ describe("#260: the page and its addresses", () => {
     const row = [...document.querySelectorAll(".dsc-ind tbody tr")].find((r) => /Aerospace & Defense/.test(r.textContent || ""))!;
     expect(row.querySelector(".dsc-rc")!.textContent).toBe("↗Ahead and gaining");
     expect(row.textContent).toMatch(/rank 13 of 37 · 2 wks/);
-    expect(row.querySelector(".sx-chip")!.textContent).toBe("Bouncing back"); expect(row.querySelector(".dsc-pn")!.textContent).toBe("after a crash");
+    expect(row.querySelector(".sx-chip")!.textContent).toBe("Bouncing back"); expect(row.querySelector(".dsc-pn")!.textContent).toBe("after a deep fall");
     expect(document.body.textContent).not.toMatch(/Thrust|Washout|Confirmed|Fading/);
     expect(document.querySelector(".dsc-stale")!.textContent).toMatch(/^\d+ days old$/);  // the 6 Nov reading is more than a week old
     expect(document.body.textContent).toMatch(/Sector Rotation \(weekly\) and Sector Pulse \(daily\) readings of 6 Nov 2026\./);
@@ -190,7 +191,9 @@ describe("#251/#260: your names", () => {
     await show();
     expect(document.querySelector(".dsc-minesum")!.textContent).toBe("1 of your 2 portfolio holdings and 1 of your 1 watchlist names are placed in a theme.");
     const np = document.querySelector(".dsc-np")!;
-    expect(np.querySelector("summary")!.textContent).toMatch(/^Not placed yet \(1\) Not Here/);
+    // task #505 (D1): the line counts the names and no longer writes them into itself; they are in the list that opens under it
+    expect(np.querySelector("summary")!.textContent).toBe("Not placed yet (1)");
+    expect(np.querySelector("li")!.textContent).toMatch(/^Not Here/);
     expect(np.textContent).toMatch(/No theme found in its newest investor presentation, or none read yet\./);
     fireEvent.click(screen.getByRole("tab", { name: /Watchlist/ }));
     expect(document.querySelector(".dsc-mc .t1 b")!.textContent).toBe("Solar X");
@@ -207,7 +210,7 @@ describe("#251/#260: your names", () => {
     expect(watch.has("BSHIELD")).toBe(true);
     expect(screen.getByRole("button", { name: "★ On your watchlist" }).getAttribute("aria-pressed")).toBe("true");
     expect(document.querySelector(".dsc-minesum")!.textContent).toMatch(/2 of your 2 watchlist names/);
-    expect((await screen.findByText(/“We won radar orders worth Rs 400 crore\.”/)).textContent).toMatch(/page 7/);
+    expect((await screen.findByText(/“We won radar orders worth Rs 400 crore\.”/)).textContent).toMatch(/Page 7/);
     fireEvent.click(screen.getByRole("button", { name: "★ On your watchlist" }));
     expect(watch.has("BSHIELD")).toBe(false);
   });
@@ -293,14 +296,14 @@ describe("#251/#260: the table", () => {
 describe("#260: the rev 4 filter box, the columns and the company panel", () => {
   it("task #303: the toolbar: search, Theme, Stage, Sector, Industry, Size, More filters, My names; Sector and Industry linked, 'Any industry in Industrials'", async () => {
     await show("/discover/companies");
-    expect((screen.getByRole("searchbox", { name: "Search in this list" }) as HTMLInputElement).placeholder).toBe("Search a company in this list");
+    expect((screen.getByRole("searchbox", { name: "Filter this list by company name or ticker" }) as HTMLInputElement).placeholder).toBe("Filter this list");   // task #505 (D12)
     expect([...screen.getByRole("group", { name: "Filters" }).querySelectorAll(".dbx-ddb .dbx-ddl")].map((b) => b.textContent))
       .toEqual(["Theme", "Stage", "Sector", "Industry", "Size", "More filters", "My names"]);
-    expect(within(dd(/^Size/)).getAllByRole("option").map((o) => o.textContent)).toEqual(["Any size5", "Large · above ₹75,000 cr1", "Mid · ₹25,000–75,000 cr1",
-      "Small · ₹10,000–25,000 cr0", "Micro · below ₹10,000 cr3"]);
+    expect(within(dd(/^Size/)).getAllByRole("option").map((o) => o.textContent)).toEqual(["Any size5", "Large · Above ₹75,000 cr1", "Mid · ₹25,000–75,000 cr1",
+      "Small · ₹10,000–25,000 cr0", "Micro · Below ₹10,000 cr3"]);
     fireEvent.keyDown(document, { key: "Escape" });
     expect([...(within(dd(/^More filters/)).getByRole("combobox", { name: "Sector Rotation" }) as HTMLSelectElement).options].map((o) => o.text))
-      .toEqual(["Any box", "↗ Ahead and gaining (2)", "→ Ahead but slowing (0)", "↑ Behind but gaining (0)", "↘ Behind and slipping (0)"]);
+      .toEqual(["Any box", "↗ Ahead and gaining (2)", "→ Ahead but slowing (0)", "↑ Behind but gaining (0)", "↘ Behind and slowing (0)"]);
     fireEvent.keyDown(document, { key: "Escape" });
     pickOpt(/^Sector/, /^All of Industrials/);
     expect(loc).toBe("/discover/companies?mac=Industrials");
@@ -322,7 +325,7 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
   it("twelve columns (task #303: Short-term trend after Prism); filings as two chips then a dashed '+N more' with the rest in its hover text; sizes on the shared scale", async () => {
     await show("/discover/companies");
     // developer file 53: under a group a column keeps a short name ("Short term" under "FinLit's reading"); its full name is its hover text
-    expect([...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.textContent)).toEqual(["Company", "Sector · industry", "Theme · stage", "Last 90 days", "Prism",
+    expect([...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.textContent)).toEqual(["Company", "Sector · Industry", "Theme · Stage", "Last 90 days", "Prism",
       "Short term", "Long term", "3 months", "1 year", "Below 52-wk high", "Market cap", "Rotation · Pulse"]);
     expect([...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.getAttribute("title")).filter(Boolean)).toEqual(["Filings, 90 days", "Short-term trend", "Long-term trend", "Industry: Rotation · Pulse"]);
     const forge = [...document.querySelectorAll(".dsc-tb tbody tr")].find((r) => /Forge Co/.test(r.textContent || ""))!;
@@ -333,7 +336,7 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
     const bs = [...document.querySelectorAll(".dsc-tb tbody tr")].find((r) => /Bharat Shield/.test(r.textContent || ""))!;
     expect(bs.querySelector(".dsc-sz")!.textContent).toBe("Mid");                             // ₹40,000 Cr (was "Mid" on the old bands only by chance: 30,000–1,00,000)
     expect(bs.querySelector(".dsc-clsc")!.textContent).toBe("Capital GoodsAerospace & Defense");
-    expect(bs.querySelector(".dsc-cnc")!.textContent).toBe("↗Ahead and gainingBouncing backafter a crash");   // the Pulse page's cell: "after a crash" under the chip
+    expect(bs.querySelector(".dsc-cnc")!.textContent).toBe("↗Ahead and gainingBouncing backafter a deep fall");   // the Pulse page's cell: "after a deep fall" under the chip
   });
   it("the company panel: the three path chips, the quote with its page, every other passage tagged, the words, tone in words, eight reading tiles, the PDF buttons", async () => {
     await show("/discover/companies");
@@ -343,11 +346,11 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
     expect([...px.querySelectorAll(".dsc-path a")].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["Macro sectorIndustrials", "/discover/sectors/industrials"],
       ["SectorCapital Goods", "/discover/sectors/industrials/capital-goods"], ["IndustryAerospace & Defense", "/discover/industries/aerospace-and-defense"]]);
     expect(px.querySelector(".dsc-pmore summary")!.textContent).toMatch(/^1 more passage from this presentation/);
-    expect(px.querySelector(".dsc-pmore li em")!.textContent).toBe("Does not name the theme · page 9");
+    expect(px.querySelector(".dsc-pmore li em")!.textContent).toBe("Does not name the theme · Page 9");
     expect([...px.querySelectorAll(".dsc-words .dsc-chip")].map((x) => x.textContent)).toEqual(["Defence orders", "Radar"]);
     expect(px.textContent).toMatch(/Tone of the presentation.*Positive\+0\.40 on −1 to \+1/);
-    expect(within(px as HTMLElement).getByRole("link", { name: "Read the presentation ↗" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/x.pdf");
-    expect(within(px as HTMLElement).getByRole("link", { name: "Open the filing ↗" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/o.pdf");
+    expect(within(px as HTMLElement).getByRole("link", { name: "Read the presentation" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/x.pdf");
+    expect(within(px as HTMLElement).getByRole("link", { name: "Open the filing" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/o.pdf");
     expect([...px.querySelectorAll(".dsc-read .dsc-dt > span")].map((x) => x.textContent!.replace(/i$/, "").trim())).toEqual(["FinLit Prism", "Against peers", "Short term", "Long term", "P/E", "ROCE", "1 month", "1 year"]);
     expect(px.textContent).toMatch(/Prices and scores of the 19 Nov 2026 close/);
     expect(px.textContent).toMatch(/2 order wins/);                                         // filings in words

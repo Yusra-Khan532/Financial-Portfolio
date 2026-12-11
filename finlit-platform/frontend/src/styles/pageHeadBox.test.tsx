@@ -19,13 +19,13 @@ const HEADS: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", 'className="sp sp-head xsh card"'],
   ["pages/Discovery.tsx", 'className="sp sp-head xsh dsc-head card"'],
   ["components/sectors/pack/PulseHead.tsx", 'className="sp-head card"'],
-  ["components/sectors/pack/IndustryPack.tsx", 'className="sp-head ip-head card"'],
+  ["components/sectors/pack/SectorPage.tsx", 'className="spx-sh card"'],   // task #537: the sector and industry pages (dev-47 4.4)
   ["components/results/pack/ResultsPack.tsx", 'className="sp-head rs-head card"'],
   ["pages/MfPortfolio.tsx", 'className="ptk-head card"'],
   ["pages/EtfPortfolio.tsx", 'className="ptk-head card"'],
   ["pages/Watchlist.tsx", 'className="wp-head card"'],
   ["pages/Glossary.tsx", 'className="gp-head card"'],
-  ["pages/Dashboard.tsx", 'className="dsh-head card"'],
+  ["components/dashboard/fd/Frame.tsx", '<header className="fd-head">'],   // task #616 (pack 00): the dashboard's header is its own boxed card (fd-head)
   ["pages/Forum.tsx", 'className="fo-intro card"'],
   ["pages/Faqs.tsx", 'className="pfq-hub-h card"'],
   ["pages/Account.tsx", 'className="acct-h card"'],
@@ -50,7 +50,7 @@ const LINES: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", "Filter every listed company by size, valuation, growth, debt, ownership and price trend."],
   ["components/screener/ScreenerHead.tsx", "Every company's Prism score, its four health parts and two trend views: filter, sort, compare."],
   ["pages/Discovery.tsx", "Companies grouped by what they are building, from their newest investor presentations."],
-  ["pages/QueryBuilder.tsx", "</code>; we check it as you type and list every match."],
+  ["pages/QueryBuilder.tsx", "Find companies that match your investment criteria."],   // task #501: the brief's description
   // pages/Baskets.tsx's line went with the page: My baskets is a drop-down on the Query builder page (founder, 25 Nov 2026)
   ["pages/Premium.tsx", "Gold research tools, kept up to date from the same sources our analysts use."],
   ["pages/Markets.tsx", "This week's company disclosures, and every index against its own history, with commodity indices."],
@@ -63,9 +63,9 @@ const LINES: [string, string][] = [
   ["etf/CompareIndex.tsx", "An index's ETFs and index funds, compared on returns, costs, tracking and risk."],
   ["pages/FundScoreScreener.tsx", "Every scored fund's {MF_SCORE_NAME}, with its four parts."],
   ["pages/MfScoreMethod.tsx", "Describes a fund's health from its past NAVs, costs and holdings; not a recommendation."],
-  ["pages/Funds.tsx", "Funds in your chosen categories by returns, SIP returns, latest NAV, checklist and more."],
+  ["pages/Funds.tsx", "Mutual funds in your chosen categories by returns, latest NAV, checklist and more."],
   ["pages/MfScreener.tsx", "Filter every mutual fund and ETF by category, fund house, size, returns, cost, risk and portfolio."],
-  ["pages/FundHeadToHead.tsx", "Two funds of one category, head to head on returns, risk, consistency and cost over 1–10 years."],
+  ["pages/FundHeadToHead.tsx", "Two funds of one category on returns, risk, consistency and cost, 1–10 years."],
   ["pages/FundInsights.tsx", "Where India's fund money sits and where it moved last month, from AMFI's monthly report."],
   ["lib/watchlistPack.ts", "The companies you follow: what moved, what is near your target, and what is new."],
   ["pages/Dcf.tsx", "A company's intrinsic value from its projected cash flows, with every step shown and checked."],
@@ -77,10 +77,10 @@ const LINES: [string, string][] = [
   ["pages/SipCalculator.tsx", "What a monthly investment could grow to, year by year, with goals, delay and tax."],
   ["pages/Alerts.tsx", "Be told in the app or browser when a stock meets your price, technical, ratio, score or news rule."],
   ["pages/Forum.tsx", "Discuss, ask and share what you find in Indian companies' filings."],
-  ["pages/Ipo.tsx", "Open, upcoming and just-listed issues, and every IPO since 2020; the offer document is the final word."],   // task #329: one page, IPOs
+  ["pages/Ipo.tsx", "Current and recent issues and every IPO since 2020; the offer document is final."],   // task #329: one page, IPOs
   ["pages/ConcallMonitor.tsx", "Earnings call investor presentations, AI summaries and upcoming result meets."],   // task #339
   ["pages/Macro.tsx", "Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."],
-  ["pages/SectorPulse.tsx", "Which industries are being sold, bouncing back or rising together, as of each Friday's close."],
+  ["pages/SectorPulse.tsx", "Which industries are below trend, bouncing back or rising together, as of the latest close."],
   ["pages/SectorRotation.tsx", "Which industries lead the market, which lag, and which are changing places over the months."],
   ["pages/LearnSectorRotation.tsx", "What the corners, breadth and rotation rank mean, and how to use them."],
   ["pages/LearnSectorSignals.tsx", "What each Sector Pulse reading means for an NSE industry, and how to use it."],
@@ -98,8 +98,8 @@ const LINES: [string, string][] = [
   ["pages/ConnectAI.tsx", "A free, read-only connection that lets AI assistants look up FinLit's Indian market data."],
   ["pages/LeadershipLabel.tsx", "How a stock's last 12 months compare with similar companies. It looks back; it does not predict."],
   ["pages/Contact.tsx", "Tell us what you need. A person reads every message; we usually reply within one working day."],
-  ["pages/Blog.tsx", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation."],
-  ["pages/Plans.tsx", "Free to start; Mutual Fund + ETF and Equity Portfolio open one area each; Gold and Platinum open everything."],   // task #410
+  ["pages/Blog594.tsx", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation."],   // task #594: the handoff's blog home
+  ["pages/Plans.tsx", "<p className=\"pl410-lede\">{plansLede()}</p>"],   // task #410; since task #631 PL2 the line is written from the plan data
 ];
 
 describe("page headers are boxed again (founder, 22 Nov 2026)", () => {
@@ -175,7 +175,7 @@ describe("the one-line descriptions (founder, 22 Nov 2026)", () => {
       expect(t).toMatch(/useDocTitle\(TITLE, ((?:tw|rw)\()?DESC\)?\)/);     // rw(): Sector Rotation's own words for its two views (task #332)
       expect(t).toMatch(/desc(ription)?=\{((?:tw|rw)\()?HEAD_DESC\)?\}/);
     }
-    expect(read("pages/ConcallMonitor.tsx")).toContain('useDocTitle("Concall Monitor", SUBTITLE)');
+    expect(read("pages/ConcallMonitor.tsx")).toContain('useDocTitle("Concall monitor", SUBTITLE)');
     expect(read("pages/ConcallMonitor.tsx")).toContain("description={HEAD_DESC}");
   });
 });

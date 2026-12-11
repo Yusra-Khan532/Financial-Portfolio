@@ -20,6 +20,7 @@ import type { Share } from "../../lib/equityPack";
 import { coTitle } from "../../lib/companyLabel";
 import { MINUS, coName, indexName } from "../shared";
 import "./round388.css";
+import { Icon } from "../../lib/icons";
 
 // ------------------------------------------------------------------------------------------------ the section bar's bottom (F1)
 /** Keeps --eq-bar-b on <html>: the section bar's sticky top + its height + 6px (the place just under the bar), measured on the page. */
@@ -158,9 +159,9 @@ export function PeersChart({ shares }: { shares: Share[] }) {
       </div>}
       {compared.length > 0 ? <>
         <div className="eq8p-tools">
-          <label className="eq8p-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <label className="eq8p-q"><Icon name="search" size={16} />
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a share or peer group" aria-label="Find a share or peer group" /></label>
-          <span className="eq8p-hint">{big ? `Top ${PEERS_FIRST} in each group shown · tap a colour for one group` : "Tap a colour for one group"}</span>
+          <span className="eq8p-hint">{big ? `Top ${PEERS_FIRST} in each group shown · Tap a colour for one group` : "Tap a colour for one group"}</span>
           <label className="eq8p-sel"><span>Sort</span><select aria-label="Sort the shares" value={key} onChange={(e) => { setKey(e.target.value as SortKey); setDir(-1); }}>
             <option value="pos">Rank in peer group</option><option value="pts">Points ahead or behind</option><option value="n">Name</option></select></label>
         </div>

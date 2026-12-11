@@ -5,11 +5,16 @@
 //   FlowBars    AMFI's net flow of each category in the result: its latest month in the six months held (the pack's figures: Liquid +₹70,534 Cr is
 //               October's), as diverging bars from a centre line (in to the right in green, out to the left in red), largest first, all on one scale.
 //               A category far above the rest is drawn to the edge and marked "bar cut".
+// Task #450 (team, 28 Nov 2026): "hide the red boxes ... we need to show but we need to hide": the two reading notes under the pictures (the scatter's
+// axes and "does not rank it" line, the flow bars' months and "bar cut" line) are kept but folded behind an (i) on each heading (RISK_RETURN_HELP,
+// flowHelp); the enlarged scatter still shows its note in full, as it has the room. The flow rows then fill the card's height beside the scatter.
 import { useState } from "react";
 import { Link } from "react-router";
-import { MINUS, nf } from "../../lib/format";
+import { MINUS, nf, dateFormat } from "../../lib/format";
 import type { FundType, ScreenFacets } from "../../lib/mfScreen";
-import { ChartZoom } from "../../components/ChartZoom";
+import { ChartZoom, useChartZoomed } from "../../components/ChartZoom";
+import type { Glossary } from "../../lib/api";
+import { keyLabel } from "../../lib/mfCategories";
 
 /** About `count` round tick values covering [lo, hi]. */
 export function niceTicks(lo: number, hi: number, count = 4): number[] {
@@ -27,6 +32,14 @@ const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Mat
 
 export const TYPE_LABEL: Record<FundType, string> = { equity: "Equity", hybrid: "Hybrid", debt: "Debt", other: "Other" };
 const TYPES: FundType[] = ["equity", "hybrid", "debt", "other"];
+
+/** Task #450: the scatter's reading note, behind the (i) on "Return against risk" (and shown in full in the enlarged view). */
+export const RISK_RETURN_HELP: Glossary = { key: "mfs-risk-return", label: "Return against risk",
+  what: "Across: volatility, 3 years · Up: return, 3 years a year.", read: "Past figures from month-end NAVs. The picture describes the result; it does not rank it." };
+/** In the enlarged view the note is shown under the picture (the page keeps it behind the (i)). */
+function ZoomNote() {
+  return useChartZoomed() ? <figcaption className="faint">{RISK_RETURN_HELP.what} {RISK_RETURN_HELP.read}</figcaption> : null;
+}
 
 const W = 420, H = 240, L = 44, R = 12, T = 12, B = 30;
 export function RiskReturn({ data }: { data?: ScreenFacets["scatter"] }) {
@@ -60,7 +73,7 @@ export function RiskReturn({ data }: { data?: ScreenFacets["scatter"] }) {
           </div>)}
       </div>
       <ul className="mfs-sc-key" aria-label="Fund type">{present.map((t) => <li key={t}><i className={"t-" + t} aria-hidden="true" />{TYPE_LABEL[t]}</li>)}</ul>
-      <figcaption className="faint">Across: volatility, 3 years · Up: return, 3 years a year. Past figures from month-end NAVs. The picture describes the result; it does not rank it.</figcaption>
+      <ZoomNote />
     </figure>
     </ChartZoom>
   );
@@ -71,7 +84,7 @@ export type FlowRow = { key: string; label: string; total: number; month: string
  *  When the largest is more than three times the next, the scale is set by the next one and the largest is drawn to the edge and marked cut, so one
  *  large category does not flatten the others. `width` is the share of half the track, 0 to 1. */
 export function flowRows(flows: ScreenFacets["flows"]): FlowRow[] {
-  const rows = flows.map((f) => { let i = f.net.length - 1; while (i >= 0 && !(f.net[i] != null && Number.isFinite(f.net[i] as number))) i--; return i < 0 ? null : { key: f.key, label: f.label, total: f.net[i] as number, month: f.months[i] ?? "" }; })
+  const rows = flows.map((f) => { let i = f.net.length - 1; while (i >= 0 && !(f.net[i] != null && Number.isFinite(f.net[i] as number))) i--; return i < 0 ? null : { key: f.key, label: !f.label || f.label === f.key ? keyLabel(f.key) : f.label, total: f.net[i] as number, month: f.months[i] ?? "" }; })
     .filter((r): r is { key: string; label: string; total: number; month: string } => r != null).sort((a, b) => b.total - a.total);
   const abs = rows.map((r) => Math.abs(r.total)).sort((a, b) => b - a);
   const scale = abs.length > 1 && abs[1] > 0 && abs[0] > 3 * abs[1] ? abs[1] * 1.25 : abs[0] || 1;
@@ -80,13 +93,22 @@ export function flowRows(flows: ScreenFacets["flows"]): FlowRow[] {
 const crore = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "") + "₹" + nf(Math.abs(v), 0) + " Cr";
 
 /** "2026-10" as "Oct 2026" (other labels are returned as they are). */
-export const monthText = (m: string) => { const x = /^(\d{4})-(\d{2})$/.exec(m); return x ? new Date(Date.UTC(+x[1], +x[2] - 1, 1)).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }) : m; };
+export const monthText = (m: string) => { const x = /^(\d{4})-(\d{2})$/.exec(m); return x ? dateFormat({ month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(+x[1], +x[2] - 1, 1))) : m; };
+
+/** Task #450: the flow bars' reading note (which months, and why a bar is cut), behind the (i) on "Where the money is moving"; null while there are no bars. */
+export function flowHelp(flows?: ScreenFacets["flows"]): Glossary | null {
+  const rows = flows ? flowRows(flows.slice(0, 6)) : [];
+  if (!rows.length) return null;
+  const cut = rows.filter((r) => r.cut);
+  return { key: "mfs-flows", label: "Where the money is moving",
+    what: `Money in on the right, money out on the left. Each bar is the category's latest month (${[...new Set(rows.map((r) => monthText(r.month)))].join(", ")}).`,
+    note: cut.map((r) => `${/funds?$/i.test(r.label) ? r.label : r.label + " funds"} ${r.total >= 0 ? "take in" : "pay out"} far more than any other category, so ${cut.length > 1 ? "their bars are" : "its bar is"} cut.`).join(" ") || undefined };
+}
 
 export function FlowBars({ flows }: { flows?: ScreenFacets["flows"] }) {
   if (!flows) return <p className="muted mfs-gl-none">Loading…</p>;
   const rows = flowRows(flows.slice(0, 6));
   if (!rows.length) return <p className="muted mfs-gl-none">AMFI's monthly category report has no rows for the categories in this result yet.</p>;
-  const cut = rows.filter((r) => r.cut);
   return (
     <>
       <ul className="mfs-flows" aria-label="Net flow by category, last six months">
@@ -100,7 +122,6 @@ export function FlowBars({ flows }: { flows?: ScreenFacets["flows"] }) {
             <span className={"mfs-fl-v " + (r.total >= 0 ? "up" : "down")} title={monthText(r.month)}>{crore(r.total)}</span>
           </li>))}
       </ul>
-      <p className="faint mfs-fl-note">Money in on the right, money out on the left. Each bar is the category's latest month ({[...new Set(rows.map((r) => monthText(r.month)))].join(", ")}).{cut.map((r) => ` ${/funds?$/i.test(r.label) ? r.label : r.label + " funds"} ${r.total >= 0 ? "take in" : "pay out"} far more than any other category, so ${cut.length > 1 ? "their bars are" : "its bar is"} cut.`).join("")}</p>
     </>
   );
 }

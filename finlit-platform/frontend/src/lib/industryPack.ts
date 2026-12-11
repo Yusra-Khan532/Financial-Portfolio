@@ -7,6 +7,7 @@ import type { RotationCard } from "./rotation";
 import type { StateKey } from "./sectorHistory";
 import { BOX, WORD, keyOf, short, type Card } from "./pulsePack";
 import { tw } from "./groupWords";
+import { afterDot } from "./dots";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -27,11 +28,11 @@ const isBounce = (k: StateKey | null | undefined) => k === "crash" || k === "bou
 export function happening(p: IndustryPage): { lead: string; rest: string; watch: string } {
   const k = keyOf(p), n = short(p.name), lc = lower(n), since = p.since ? dm(p.since) : null;
   switch (k) {
-    case "crash": return { lead: `${n} bounced back after a crash${since ? ` on ${since}` : ""}.`, rest: ` In the sell-off almost every ${lc} stock kept falling; then most of them turned up together within days.`, watch: "Watch whether the bounce holds for a few weeks and more stocks climb above their longer trend." };
-    case "bouncing": return { lead: `${n} bounced back${since ? ` on ${since}` : ""}.`, rest: ` After a sell-off, most ${lc} stocks turned up together within days.`, watch: "Watch whether the bounce holds for a few weeks and more stocks climb above their longer trend." };
+    case "crash": return { lead: `${n} bounced back after a deep fall${since ? ` on ${since}` : ""}.`, rest: ` In the fall almost every ${lc} stock kept falling; then most of them turned up together within days.`, watch: "Watch whether the bounce holds for a few weeks and more stocks climb above their longer trend." };
+    case "bouncing": return { lead: `${n} bounced back${since ? ` on ${since}` : ""}.`, rest: ` After a fall, most ${lc} stocks turned up together within days.`, watch: "Watch whether the bounce holds for a few weeks and more stocks climb above their longer trend." };
     case "rising": return { lead: `${n} is rising together.`, rest: ` Most ${lc} stocks are above their short, medium and longer trend.`, watch: "Watch whether the rise keeps its breadth, or fewer stocks keep rising." };
-    case "losing": return { lead: `${n} is losing steam.`, rest: ` A bounce or rise has lost support: fewer ${lc} stocks are still rising.`, watch: "Watch whether it is sold off again, or most of its stocks turn up together." };
-    case "sold_off": return { lead: `${n} is sold off.`, rest: ` Most ${lc} stocks have fallen below their trend, and no broad bounce has followed yet.`, watch: "Watch for most of its stocks turning up together within a few days: that would be a bounce." };
+    case "losing": return { lead: `${n} is losing steam.`, rest: ` A bounce or rise has lost support: fewer ${lc} stocks are still rising.`, watch: "Watch whether it is below trend again, or most of its stocks turn up together." };
+    case "sold_off": return { lead: `${n} is below trend.`, rest: ` Most ${lc} stocks have fallen below their trend, and no broad bounce has followed yet.`, watch: "Watch for most of its stocks turning up together within a few days: that would be a bounce." };
     default: return { lead: `${n} has no clear signal.`, rest: ` Its stocks are split between rising and falling.`, watch: "Watch for most of its stocks moving the same way." };
   }
 }
@@ -71,13 +72,21 @@ export function topCards(p: IndustryPage, y: IndustryYear | undefined, rot: Rota
 
 // ------------------------------------------------------------------------------------------------ Where it is in the cycle
 export const CYCLE_STEPS: StateKey[] = ["sold_off", "bouncing", "rising", "losing"];
-/** Each step's note: "· FINANCE IS HERE", "· next in the cycle", "· if the bounce breaks". */
+/** Task #542 (item 59b): the stage after the current one, worded the same on the company page and the industry page. It is a stage that can follow, not a
+ *  forecast ("next in the cycle" read as one on a stock's page, and the industry page said "usually next"). */
+export const CAN_COME_NEXT = "can come next";
+/** Task #542 (item 59e): the states in the cycle's order, as Sector Pulse lists them: Below trend, the deep fall and Bouncing back (a kind of it), Rising
+ *  together, Losing steam, then No clear signal. The legends of the company page and the industry page both use it. */
+export const STATE_LEGEND: StateKey[] = ["sold_off", "crash", "bouncing", "rising", "losing", "no_signal"];
+/** Task #542 (item 59d): the cycle stage a state sits on. The bounce after a deep fall is a kind of Bouncing back; No clear signal is between stages (null). */
+export const cycleStep = (k: StateKey): StateKey | null => (k === "crash" ? "bouncing" : CYCLE_STEPS.includes(k) ? k : null);
+/** Each step's note: "· FINANCE IS HERE", "· can come next", "· if the bounce breaks". */
 export function cycleNotes(p: IndustryPage): Record<string, string> {
-  const k = keyOf(p), here = k === "crash" ? "bouncing" : k, i = CYCLE_STEPS.indexOf(here as StateKey), name = short(p.name).toUpperCase();
+  const here = cycleStep(keyOf(p)), i = here ? CYCLE_STEPS.indexOf(here) : -1, name = short(p.name).toUpperCase();
   const out: Record<string, string> = {};
-  if (i < 0) return out;
+  if (!here || i < 0) return out;
   out[here] = `${name} IS HERE`;
-  out[CYCLE_STEPS[(i + 1) % 4]] = "next in the cycle";
+  out[CYCLE_STEPS[(i + 1) % 4]] = CAN_COME_NEXT;
   if (here === "bouncing") out.losing = "if the bounce breaks";
   if (here === "rising") out.sold_off = out.sold_off ?? "";
   return out;
@@ -107,17 +116,17 @@ export function story(y: IndustryYear, unit: "industry" | "sector" = "industry")
       bounces++;
       const nth = bounces === 1 ? "A bounce" : `A ${ORD[bounces] ?? bounces + "th"} bounce`;
       if (x.b === last) {   // going on now
-        out.push({ n: 0, label: dm(d[x.a]), i: x.a, text: `${nth}${x.k === "crash" ? " after a crash" : ""}: ${Math.round(val(x.a))} in 100 were rising that day, and ${Math.round(val(last))} at the latest close (${dm(d[last])}).` });
+        out.push({ n: 0, label: dm(d[x.a]), i: x.a, text: `${nth}${x.k === "crash" ? " after a deep fall" : ""}: ${Math.round(val(x.a))} in 100 were rising that day, and ${Math.round(val(last))} at the latest close (${dm(d[last])}).` });
         year = false; continue;
       }
       // what became of it: the runs after it, up to the next long sell-off or the next bounce
       const after: Run[] = [];
       let q = j + 1;
       for (; q < R.length; q++) { const z = R[q]; if (isBounce(z.k) || (z.k === "sold_off" && z.b - z.a + 1 >= LONG)) break; if (z.b - z.a + 1 >= 5 && (z.k === "sold_off" || z.k === "losing") && (!after.length || after[after.length - 1].k !== z.k)) after.push(z); }
-      const tail = after.map((z, t) => z.k === "sold_off" ? `${t ? "then was" : "was"} sold off again in ${partOf(d[z.a])}` : `${t ? "then " : ""}lost steam${t ? "" : ` in ${MONTH[+d[z.a].slice(5, 7) - 1]}`}`);
+      const tail = after.map((z, t) => z.k === "sold_off" ? `${t ? "then was" : "was"} below trend again in ${partOf(d[z.a])}` : `${t ? "then " : ""}lost steam${t ? "" : ` in ${MONTH[+d[z.a].slice(5, 7) - 1]}`}`);
       if (x.k === "crash") {
         const pk = argmax(x.a, x.b);
-        out.push({ n: 0, label: lab(x.a, x.a), i: pk, text: `${nth} after a crash: by ${dm(d[pk])}, ${Math.round(val(pk))} in 100 were rising.${tail.length ? ` It ${tail.join(", ")}.` : ""}` });
+        out.push({ n: 0, label: lab(x.a, x.a), i: pk, text: `${nth} after a deep fall: by ${dm(d[pk])}, ${Math.round(val(pk))} in 100 were rising.${tail.length ? ` It ${tail.join(", ")}.` : ""}` });
       } else {
         out.push({ n: 0, label: lab(x.a, x.a), i: argmax(x.a, x.b), text: `${nth} on ${dm(d[x.a])}${tail.length ? `; it ${tail.join(", ")}` : ""}.` });
       }
@@ -133,7 +142,7 @@ export function story(y: IndustryYear, unit: "industry" | "sector" = "industry")
     }
     soldOffs++;
     const lo = argmin(x.a, x.b), cal = days(d[x.a], d[x.b]), months = Math.round(cal / 30.4);
-    const head = months >= 3 ? `${cap(NUM[months] ?? String(months))} months sold off.` : `Sold off${soldOffs > 1 ? " again" : ""} for about ${Math.max(1, Math.round(cal / 7))} weeks.`;
+    const head = months >= 3 ? `${cap(NUM[months] ?? String(months))} months below trend.` : `Below trend${soldOffs > 1 ? " again" : ""} for about ${Math.max(1, Math.round(cal / 7))} weeks.`;
     const deep = lo === lowAll && val(lo) <= 5 ? ` On ${dm(d[lo])} only ${Math.round(val(lo))} stock${Math.round(val(lo)) === 1 ? "" : "s"} in 100 ${Math.round(val(lo)) === 1 ? "was" : "were"} rising: almost the whole ${unit} was falling.` : "";
     out.push({ n: 0, label: lab(x.a, x.b), i: lo, text: head + deep });
   }
@@ -150,12 +159,12 @@ export function yearCards(p: IndustryPage, y: IndustryYear): { top: Card[]; bott
   }
   top.push(isBounce(k) ? { kind: "good", title: "What would confirm it", text: "The line staying above half for several weeks, and more stocks climbing above their longer trend too." }
     : k === "sold_off" ? { kind: "good", title: "What a bounce would look like", text: "Most of its stocks turning up together within a few days: the line jumping well above half." }
-    : k === "rising" ? { kind: "watch", title: "What would show it fading", text: "Fewer stocks above their medium trend: the line slipping back towards half." }
+    : k === "rising" ? { kind: "watch", title: "What would show it fading", text: "Fewer stocks above their medium trend: the line falling back towards half." }
     : { kind: "watch", title: "What to watch", text: "Whether the line falls back towards the bottom, or most stocks turn up together again." });
   const total = y.dates.length, d = y.days_in_state, keys = Object.keys(d) as StateKey[];
   const most = keys.sort((a, b) => d[b] - d[a])[0], least = (["rising", "bouncing", "crash"] as StateKey[]).filter((x) => x !== most).sort((a, b) => d[a] - d[b])[0];
   if (most) bottom.push({ kind: most === "sold_off" || most === "losing" ? "warning" : "insight", title: `${WORD[most]} on ${d[most]} of ${total} days`, text: `${name} spent more of the year ${WORD[most].toLowerCase()} than in any other state; it was ${WORD[least].toLowerCase()} on only ${d[least]} ${d[least] === 1 ? "day" : "days"}.` });
-  if (e.length) { const avg = e.reduce((s, b) => s + b.days, 0) / e.length; bottom.push({ kind: "insight", title: avg <= 25 ? "Bounces have been short" : "How long bounces lasted", text: `${e.length === 1 ? "The earlier bounce" : e.length === 2 ? "Both earlier bounces" : "The earlier bounces"} ran for about ${avg <= 25 ? "a month" : `${Math.round(avg / 5)} weeks`} before the ${unitOf(p)} lost steam or was sold off again.` }); }
+  if (e.length) { const avg = e.reduce((s, b) => s + b.days, 0) / e.length; bottom.push({ kind: "insight", title: avg <= 25 ? "Bounces have been short" : "How long bounces lasted", text: `${e.length === 1 ? "The earlier bounce" : e.length === 2 ? "Both earlier bounces" : "The earlier bounces"} ran for about ${avg <= 25 ? "a month" : `${Math.round(avg / 5)} weeks`} before the ${unitOf(p)} lost steam or was below trend again.` }); }
   return { top, bottom };
 }
 
@@ -166,7 +175,7 @@ export function rotationTiles(r: RotationCard, counted: number, unit: "industry"
   const up = r.breadth_above_50 == null ? null : Math.round((r.breadth_above_50 * counted) / 100);
   const mv = (n: number | null | undefined, w: string) => (n == null ? null : n > 0 ? `▲${n} ${w}` : n < 0 ? `▼${-n} ${w}` : `same ${w}`);
   return [
-    { k: "Rank", help: tw("Its place among all ranked groups this week (NSE industries and sector groups), 1 the strongest."), v: r.rank == null ? "Not ranked yet" : rankOf(r.rank, r.ranked), sub: [mv(r.rank_change_1w, "on the week"), mv(r.rank_change_4w, "in 4 weeks")].filter(Boolean).join(" · ") },
+    { k: "Rank", help: tw("Its place among all ranked groups this week (NSE industries and sector groups), 1 the strongest."), v: r.rank == null ? "Not ranked yet" : rankOf(r.rank, r.ranked), sub: [mv(r.rank_change_1w, "on the week"), mv(r.rank_change_4w, "in 4 weeks")].filter(Boolean).map(afterDot).join(" · ") },
     { k: "Longer run vs average", help: `How many percentage points better (+) or worse (−) the ${unit} did than the average group over the last several months.`, v: s == null ? "–" : `${s >= 0 ? "+" : "−"}${Math.abs(s).toFixed(1)}`, sub: s == null ? "" : `points ${s >= 0 ? "ahead of" : "behind"} the average group` },
     { k: "Lately vs average", help: "The same over the last month.", v: c == null ? "–" : `${c >= 0 ? "+" : "−"}${Math.abs(c).toFixed(1)}`, sub: c == null ? "" : `points ${c >= 0 ? "ahead" : "behind"} last month` },
     { k: "Stocks taking part", help: "How many of its stocks are above their longer (50-day) average: Most, Some or Few. A lead most stocks share is broad.", v: b, sub: up == null ? "" : `${up} of ${counted} in an uptrend` },
@@ -174,7 +183,7 @@ export function rotationTiles(r: RotationCard, counted: number, unit: "industry"
 }
 export function twoPages(p: IndustryPage, r: RotationCard): Card {
   const k = keyOf(p), name = short(p.name), behind = r.corner === "behind_slipping" || r.corner === "behind_gaining";
-  const pulse = isBounce(k) ? `Sector Pulse says ${name} stocks have just bounced` : k === "rising" ? `Sector Pulse says ${name} stocks are rising together` : k === "sold_off" ? `Sector Pulse says ${name} stocks are sold off` : k === "losing" ? `Sector Pulse says ${name} stocks are losing steam` : `Sector Pulse shows no clear signal for ${name} stocks`;
+  const pulse = isBounce(k) ? `Sector Pulse says ${name} stocks have just bounced` : k === "rising" ? `Sector Pulse says ${name} stocks are rising together` : k === "sold_off" ? `Sector Pulse says ${name} stocks are below trend` : k === "losing" ? `Sector Pulse says ${name} stocks are losing steam` : `Sector Pulse shows no clear signal for ${name} stocks`;
   const rot = `Sector Rotation says the ${unitOf(p)} is ${behind ? "still behind" : "ahead"}`;
   const end = isBounce(k) && behind ? "A bounce that also lifts its rank would be the sign of a real turn." : !isBounce(k) && k !== "rising" && !behind ? "A lead that its stocks stop sharing can fade; watch both pages." : "When both pages point the same way, the picture is clearer.";
   return { kind: "insight", title: "Reading the two pages together", text: `${pulse}; ${rot}. ${end}` };

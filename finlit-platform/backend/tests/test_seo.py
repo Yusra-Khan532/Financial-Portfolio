@@ -40,6 +40,14 @@ def test_every_route_in_the_app_is_classified_so_none_is_a_soft_404_by_accident(
         assert seo.is_known(concrete) is not False, f"route {raw} is not known to seo.py: add it to PUBLIC, PRIVATE or PARAM_PREFIXES"
 
 
+def test_the_fno_academy_is_public_and_its_lessons_are_known_addresses():
+    """Learn > F&O Academy (27 Nov 2026): the hub is a public page with its own head; each lesson and tool is one address under it."""
+    assert "learn/fno-academy" in seo.PUBLIC and not seo.is_private("learn/fno-academy")
+    assert seo.is_known("learn/fno-academy/delta") is True and seo.is_known("learn/fno-academy/a/b") is False
+    page = seo.PUBLIC["learn/fno-academy"]
+    assert "not investment advice" in page.intro and "high risk of loss" in page.intro
+
+
 def test_unknown_addresses_are_not_known_and_params_need_a_real_parent():
     for bad in ("this-page-does-not-exist", "stocks", "stocks/a/b", "funds/x/y/z", "docs", "wp-admin"):
         assert seo.is_known(bad) is False, bad
@@ -99,12 +107,13 @@ def site(tmp_path):
             if "mf_schemes" in q:
                 import datetime as _d
                 return {"name": "Example Banking and PSU Debt Fund", "amc": "Example Mutual Fund", "category": "Income/Debt Oriented Schemes - Banking and PSU Debt Fund", "plan": "Direct",
-                        "option_class": "Growth", "nav": 107.4135, "nav_date": _d.date(2026, 11, 9), "active": sym == 119551, "r1y": 7.5, "r3y": None, "r5y": None}
+                        "option_class": "Growth", "nav": 107.4135, "nav_date": _d.date(2026, 11, 9), "active": sym == 119551, "r1y": 7.5, "r3y": None, "r5y": None,
+                        "etf": "NIFTYBEES" if sym == 140084 and "etf_funds" in q else None}   # task #542 (item 14): scheme 140084 is an ETF
             return {"name": "Tata Consultancy Services Ltd", "sector": "Information Technology"} if sym == "TCS" else None
 
         async def fetch(self, q, *a):
             if "mf_schemes" in q:
-                return [{"code": 119551}]
+                return [{"code": 119551}] + ([{"code": 140084}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
             return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "updated_at": None}, {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "updated_at": None}]
 
     class Acq:
@@ -172,7 +181,7 @@ async def test_head_requests_are_answered_like_get(site):
 def test_static_pages_carry_real_text_and_many_links_without_scripts():
     """Audit tools that do not run scripts judge the page by this block: enough words, section headings and internal links."""
     import re
-    for path in ("", "screener", "sip-calculator"):
+    for path in ("", "screener", "sip-calculator", "xirr-calculator", "sharpe-ratio-calculator", "sortino-ratio-calculator"):   # task #474: the two ratio calculators too
         body = seo.render_static(BASE, path).body
         words = len(re.sub(r"<[^>]+>", " ", body).split())
         assert words >= 450 and body.count("<h2") >= 3 and body.count("<a ") >= 30, (path, words)
@@ -214,7 +223,7 @@ def test_every_link_text_and_address_is_used_once_and_the_heading_words_are_in_t
 async def test_a_fund_page_has_its_own_head_and_facts_and_only_active_funds_are_offered(site):
     seo._cache.clear()
     r = await site.get("/funds/119551")
-    assert r.status_code == 200 and "Example Banking and PSU Debt Fund NAV, Returns and Details | FinLit" in r.text and "Latest NAV Rs 107.4135 on 2026-11-09." in r.text
+    assert r.status_code == 200 and "Example Banking and PSU Debt Fund NAV, Returns and Details | FinLit" in r.text and "Latest NAV Rs 107.4135 on 9 Nov 2026." in r.text and "on 2026-11-09" not in r.text
     assert f'<link rel="canonical" href="{BASE}/funds/119551">' in r.text and "1 year 7.50%" in r.text and '"@type": "InvestmentFund"' in r.text
     seo._cache.clear()
     gone = await site.get("/funds/42")                       # the stand-in database answers every code; an inactive scheme is kept out of search engines
@@ -222,10 +231,38 @@ async def test_a_fund_page_has_its_own_head_and_facts_and_only_active_funds_are_
     assert f"{BASE}/funds/119551</loc>" in (await site.get("/sitemap.xml")).text
 
 
+async def test_an_etfs_fund_address_moves_for_good_to_its_one_etf_page(site):
+    """Task #542, item 14: an ETF opened at /funds/<code> and at /etfs/<symbol> with two layouts. Its AMFI scheme address now answers a 301 to /etfs/<symbol>,
+    the query string kept, and only the ETF page is offered in the sitemap. Before the fix /funds/140084 answered 200 with the fund layout."""
+    seo._cache.clear()
+    r = await site.get("/funds/140084?range=3Y", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/etfs/NIFTYBEES?range=3Y"
+    seo._cache.clear()
+    assert (await site.get("/funds/140084", follow_redirects=False)).headers["location"] == "/etfs/NIFTYBEES"
+    assert (await site.get("/funds/119551", follow_redirects=False)).status_code == 200      # a mutual fund keeps its page
+    assert f"{BASE}/funds/140084</loc>" not in (await site.get("/sitemap.xml")).text
+    assert seo.render_fund(BASE, 1, {"etf": "A&B"}).location == "/etfs/A%26B"
+
+
 def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_phone():
     org = seo.organization(BASE)[0]
-    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/"] and org["founder"]["name"] == "Nishant Jain"
+    # task #549: the footer's Follow on LinkedIn and Follow on Instagram name the same two profiles (frontend/src/content/site.ts COMPANY)
+    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"]["name"] == "Nishant Jain"
+    site = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "content" / "site.ts").read_text(encoding="utf-8")
+    assert all(f'"{u}"' in site for u in org["sameAs"])
     assert "telephone" not in json.dumps(org) and "0000000" not in json.dumps(org)
+
+
+def test_the_company_timeline_is_a_public_page_and_each_company_timeline_is_known():
+    """Task #470: the Company timeline (/timeline) holds the filings, news and presentations with their filters and the Sentiment analysis that left the
+    company report; /timeline/<SYMBOL> is one company's. Both must be known, or the server answers 404, and neither is private."""
+    assert seo.is_known("timeline") is True and seo.is_known("timeline/RELIANCE") is True
+    assert seo.is_known("timeline/RELIANCE/extra") is False
+    assert not seo.is_private("timeline") and not seo.is_private("timeline/TCS")
+    page = seo.inject(INDEX, seo.render_static(BASE, "timeline"))
+    assert f'<link rel="canonical" href="{BASE}/timeline">' in page and "<h1>News sentiments</h1>" in page
+    assert 'path="timeline"' in APP_TSX and 'path="timeline/:symbol"' in APP_TSX
+    assert seo.render_generic(BASE, "timeline/TCS").status == 200
 
 
 def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
@@ -233,6 +270,25 @@ def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
     row = {"name": "Aditya Birla Sun Life Banking & PSU Debt Fund", "amc": "A", "category": "Debt - Banking", "plan": "Direct", "option_class": "Growth", "nav": 1.0, "nav_date": datetime.date(2026, 11, 9), "active": True}
     t = seo.render_fund(BASE, 1, row).title
     assert len(t) <= 70 and "Debt NAV and Returns" in t and "Fun " not in t
+
+
+def test_task_474_the_sharpe_and_sortino_calculators_are_public_indexed_pages_in_the_sitemap():
+    """Task #474: /sharpe-ratio-calculator and /sortino-ratio-calculator are real addresses (not a 404 to crawlers), each with its own head, and both in the sitemap."""
+    from datetime import date as _d
+    sitemap = seo.sitemap_xml(BASE, [], _d(2026, 11, 28))
+    for path, title, h1 in (("sharpe-ratio-calculator", "Sharpe Ratio Calculator: Return per Unit of Risk | FinLit", "Sharpe ratio calculator"),
+                            ("sortino-ratio-calculator", "Sortino Ratio Calculator: Return per Unit of Downside | FinLit", "Sortino ratio calculator")):
+        assert seo.is_known(path) is True and not seo.is_private(path)
+        r = seo.render_static(BASE, path)
+        assert r.status == 200 and f"<title>{title}</title>" in r.head and "noindex" not in r.head and f'<link rel="canonical" href="{BASE}/{path}"' in r.head
+        assert f"<h1>{h1}</h1>" in r.body
+        assert f"<loc>{BASE}/{path}</loc>" in sitemap
+
+
+async def test_task_474_the_server_answers_200_for_both_calculators(site):
+    """The React routes exist; without the PUBLIC entries the server would answer 404 to the same addresses."""
+    for path in ("/sharpe-ratio-calculator", "/sortino-ratio-calculator"):
+        assert (await site.get(path)).status_code == 200, path
 
 
 async def test_the_retired_addresses_answer_301_with_the_query_dropped(site):
@@ -243,3 +299,13 @@ async def test_the_retired_addresses_answer_301_with_the_query_dropped(site):
         for r in (await site.get(path), await site.head(path)):
             assert r.status_code == 301 and r.headers["location"] == to, path
     assert (await site.get("/advanced-score-screener")).status_code == 200
+
+
+def test_task_439_the_xirr_calculator_is_a_public_indexed_page_in_the_sitemap():
+    """Task #439: /xirr-calculator is a real address (not a 404 to crawlers), with its own head and listed in the sitemap beside the SIP calculator."""
+    assert seo.is_known("xirr-calculator") is True and not seo.is_private("xirr-calculator")
+    r = seo.render_static(BASE, "xirr-calculator")
+    assert r.status == 200 and "<title>XIRR Calculator: SIP and Mutual Fund Returns by Date | FinLit</title>" in r.head and "noindex" not in r.head
+    assert "<h1>XIRR calculator</h1>" in r.body
+    from datetime import date as _d
+    assert f"<loc>{BASE}/xirr-calculator</loc>" in seo.sitemap_xml(BASE, [], _d(2026, 11, 28))

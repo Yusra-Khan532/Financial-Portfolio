@@ -2,7 +2,7 @@
 // Task #183 part 2 (MF portfolio), M6 Mix & overlap: the look-through grid (macro sector · 12 | sector · 22 × size, chips with the plan's reading, "+N more ▾",
 // totals that add up to the list's share in shares), the six readings, the three sub-tabs (opened by the sections bar), the pair reader, shared stocks,
 // company sizes with the ₹ note, the biggest stocks (5, then Show all) and the trend (Gold; a lock card below Gold).
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: null }) }));
@@ -57,13 +57,13 @@ describe("What they own (M6, step 1)", () => {
     expect(document.querySelectorAll(".mfm-g tbody tr")).toHaveLength(8);
     fireEvent.click(screen.getByRole("button", { name: "Show all 10 sectors ▾" }));
     expect(document.querySelectorAll(".mfm-g tbody tr")).toHaveLength(10);
-    expect(screen.getByText("Sector 0").parentElement!.textContent).toBe("Sector 0Financial Services");      // the macro sector named under a sector
+    expect(within(document.querySelector("table.mfm-g") as HTMLElement).getByText("Sector 0").parentElement!.textContent).toBe("Sector 0Financial Services");      // the macro sector named under a sector
   });
 });
 
 describe("Spread, the sub-tabs and the pair reader (M6, steps 2 to 7)", () => {
   it("words the six readings as figure and line", () => {
-    expect(readingTiles(SP).map((t) => `${t.label}: ${t.word} ${t.fig}`)).toEqual(["Funds that move together: Move as one 1.3 of 2", "Stocks underneath: Widely spread 235", "Overlap between funds: Low 10%",
+    expect(readingTiles(SP).map((t) => `${t.label}: ${t.word} ${t.fig}`)).toEqual(["Mutual funds that move together: Move as one 1.3 of 2", "Stocks underneath: Widely spread 235", "Overlap between funds: Low 10%",
       "Same theme: Repeated MNC", "Fund houses: Leans on one 2 of 3", "Asset mix: Mostly equity 70%"]);
   });
   it("reads a pair: its correlation, the stocks they share, and category and fund house", () => {
@@ -89,7 +89,7 @@ describe("Biggest stocks and the trend (M6, steps 8 and 9)", () => {
     wrap(<BiggestSection rows={big} sp={SP} readingOf={() => ({ word: "Healthy", score: 70 })} gold={false} />);
     expect(document.querySelectorAll(".mfm-big tbody tr")).toHaveLength(5);
     expect(screen.getAllByRole("columnheader").map((c) => c.textContent)).toContain("FinLit Prism");
-    expect(screen.getAllByText("🔒 FinLit Prism · see plans").length).toBe(5);   // task #283: names only below Gold, never another score
+    expect(screen.getAllByText("🔒 FinLit Prism · See plans").length).toBe(5);   // task #283: names only below Gold, never another score
     fireEvent.click(screen.getByRole("button", { name: "Show all 10 ▾" }));
     expect(document.querySelectorAll(".mfm-big tbody tr")).toHaveLength(10);
   });

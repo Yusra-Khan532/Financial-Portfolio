@@ -54,9 +54,26 @@ describe("askAi (task #349: never an empty or silent answer)", () => {
   it("an answer still running after the time limit is stopped and said so", async () => {
     const sent = serve([sse("text", { text: "Half" })], true);
     const got: AskEvent[] = [];
-    await askAi("q?", [], null, (e) => got.push(e), undefined, 60);
+    await askAi("q?", [], null, (e) => got.push(e), undefined, 60, { writingMs: 150 });
     expect(got.at(-1)).toEqual({ type: "error", code: TIMED_OUT, text: "The answer took too long and was stopped. Ask again." });
     expect(sent[0].signal?.aborted).toBe(true);                                   // the request itself is stopped
+  });
+
+  it("task #613: once the answer is being written it may run past the first limit, up to the writing limit", async () => {
+    serve([sse("text", { text: "Half" })], true);
+    const got: AskEvent[] = [];
+    const t0 = Date.now();
+    await askAi("q?", [], null, (e) => got.push(e), undefined, 40, { writingMs: 250 });
+    expect(Date.now() - t0).toBeGreaterThanOrEqual(200);                         // not stopped at 40 ms: the words had started
+    expect(got.at(-1)).toMatchObject({ type: "error", code: TIMED_OUT });
+  });
+
+  it("task #613: the member's answer level goes with the question; Auto sends nothing", async () => {
+    const sent = serve([sse("done", { disclaimer: "x", sources: [], level: "deep" })]);
+    await askAi("How is TCS doing?", [], "TCS", () => undefined, undefined, undefined, { depth: "deep" });
+    await askAi("How is TCS doing?", [], "TCS", () => undefined, undefined, undefined, { depth: "auto" });
+    expect(sent[0].body.depth).toBe("deep");
+    expect("depth" in sent[1].body).toBe(false);
   });
 
   it("Stop ends the answer at once: the abort reaches the caller and no error event is made up", async () => {
@@ -69,7 +86,7 @@ describe("askAi (task #349: never an empty or silent answer)", () => {
     expect(sent[0].signal?.aborted).toBe(true);
   });
 
-  it("each earlier turn is cut to 3,500 characters, so a follow-up after a long answer is never refused", async () => {
+  it("each earlier turn is cut to 6,000 characters (task #613; was 3,500), so a follow-up after a long answer is never refused", async () => {
     const sent = serve([sse("done", { disclaimer: "x", sources: [] })]);
     const long = "- Sales rose 12%. ".repeat(400);
     await askAi("And its debt?", [{ role: "user", content: "How is TCS doing?" }, { role: "assistant", content: long }], "TCS", () => undefined);

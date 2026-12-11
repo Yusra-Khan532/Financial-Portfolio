@@ -77,8 +77,10 @@ describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => 
     const order = [screen.getByRole("region", { name: "Open now" }), screen.getByRole("region", { name: "Upcoming" }), screen.getByRole("region", { name: "Closed, listing soon" }),
       screen.getByText("Next seven weeks").closest("section")!, document.querySelector("#p4-gmp")!, screen.getByRole("region", { name: "Listed in the last 30 days" }), document.querySelector(".ipo-asof")!];
     for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("region", { name: "Open now" }).textContent).toContain("apply until the closing date");
-    expect(screen.getByRole("region", { name: "Closed, listing soon" }).textContent).toContain("allotment and listing dates in each card");
+    expect(screen.getByRole("region", { name: "Open now" }).textContent).toContain("Apply by the closing date");
+    // task #542 (item 121): "Open now (6) · apply by the closing date", not "Open now 6 apply until the closing date"
+    expect(screen.getByRole("region", { name: "Open now" }).querySelector("h2")!.textContent).toMatch(/^Open now \(\d+\) · Apply by the closing date$/);
+    expect(screen.getByRole("region", { name: "Closed, listing soon" }).textContent).toContain("Allotment and listing dates in each card");
   });
   it("cards: the same fields in a fixed order; a field with no value shows a grey —; title case; Details → and Full report ↗", () => {
     st.data = [bare, { ...rich, name: "RICH FOODS LIMITED", recordId: 9 }];
@@ -90,7 +92,7 @@ describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => 
     expect([...b.querySelectorAll(".na dd")].map((d) => d.textContent)).toEqual(["—", "—", "—", "—", "—", "—", "—"]);
     expect(within(r).getByText("₹15,000")).toBeTruthy(); expect(within(r).getByText("6.10x")).toBeTruthy();
     expect(within(r).getByRole("button", { name: "Details: Rich Foods Limited" }).textContent).toBe("Details →");
-    expect(within(r).getByRole("link", { name: "Full IPO report: Rich Foods Limited" }).textContent).toBe("Full report ↗");
+    expect(within(r).getByRole("link", { name: "Full IPO report: Rich Foods Limited" }).textContent).toBe("Full report ");
   });
   it("Listed in the last 30 days: a table, newest first, a link to the second view; the company name links to the IPO report", () => {
     const old = mk({ id: 5, name: "OLD LISTING LIMITED", status: "listed", openDate: "2026-08-01", closeDate: "2026-08-05", listingDate: "2026-08-10", priceHigh: 50, listingPrice: 40, recordId: 77 });
@@ -113,11 +115,11 @@ describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => 
     const many = Array.from({ length: 30 }, (_, i) => mk({ id: 100 + i, name: `Older ${i}`, status: "listed", openDate: "2026-06-01", closeDate: "2026-06-03", listingDate: `2026-07-${String(1 + i).padStart(2, "0")}` }));
     st.data = [bare, rich, listed, ...many];
     render(<IpoPage />, { wrapper: MemoryRouter });
-    fireEvent.change(screen.getByRole("searchbox", { name: "Search IPOs" }), { target: { value: "older 1" } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search the IPO list" }), { target: { value: "older 1" } });
     let sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
     expect(within(sec).queryAllByRole("row")).toHaveLength(0);
     expect(sec.textContent).toContain("No listing in the last 30 days matches these filters.");
-    fireEvent.change(screen.getByRole("searchbox", { name: "Search IPOs" }), { target: { value: "listed" } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search the IPO list" }), { target: { value: "listed" } });
     sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
     expect(within(sec).getAllByRole("row")).toHaveLength(2);
     expect(within(sec).queryByRole("button", { name: /^Show \d+ more/ })).toBeNull();
@@ -169,12 +171,12 @@ describe("What GMP said vs what actually listed (task #307)", () => {
     const rows = [...gmpSec().querySelectorAll(".p4-grr")];
     expect(rows.map((r) => r.querySelector(".p4-grl b")!.textContent)).toEqual(["Below 0%", "0%", "0–10%", "10–25%", "25–50%", "50–90%", "90% and above"]);
     const r25 = gmpSec().querySelector('.p4-grr[data-grow="r25"]')!;
-    expect(r25.classList.contains("thin")).toBe(true); expect(r25.textContent).toContain("2 issues · few");
+    expect(r25.classList.contains("thin")).toBe(true); expect(r25.textContent).toContain("2 issues · Few");
     expect(r25.textContent).toContain("Current issues at this GMP: Rich Co +30.0%");
     expect(r25.querySelector(".p4-grw")!.textContent).toBe("0%within 5 pts");
     expect(gmpSec().querySelector('.p4-grr[data-grow="r90"] .s-cap')).toBeTruthy();
     fireEvent.click(within(r25 as HTMLElement).getByRole("button", { name: "See the 2 →" }));
-    expect(screen.getByRole("tab", { name: /All IPOs since 2020/ }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tab", { name: /Every IPO since 2020/ }).getAttribute("aria-selected")).toBe("true");
     expect(screen.getAllByRole("button", { name: /^Remove filter/ }).map((b) => b.textContent)).toEqual(["Status: Listed", "GMP said: 25–50%"]);
   });
   it("Table: Issue · Listed · GMP said · Listed vs issue · Gap (pts) · Subscribed · Result; the cap and the ring", () => {
@@ -230,3 +232,21 @@ describe("What GMP said vs what actually listed (task #307)", () => {
     expect(screen.getByText(/No listed issues with a GMP on record yet\./)).toBeTruthy();
   });
 });
+
+// Task #631 IP1 (UI/UX audit, 9 Dec 2026: "IPO cards on the Markets page open pages that say 'This IPO is not in our records'"): an IPO with no report
+// yet is linked as /ipo?open=<id> (Markets cards, the calendar feed); its Details open at once, and the parameter goes.
+describe("task #631: /ipo?open=<id> opens that IPO's Details", () => {
+  it("opens the drawer for the IPO named in the link", () => {
+    render(<MemoryRouter initialEntries={["/ipo?open=2"]}><IpoPage /></MemoryRouter>);
+    const dr = screen.getByRole("dialog");
+    expect(dr.textContent).toContain("Rich Co");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();                  // closed, and not opened again (the parameter is gone)
+  });
+  it("an IPO that is not in the list leaves the page as it was, with no drawer and no error", () => {
+    render(<MemoryRouter initialEntries={["/ipo?open=999"]}><IpoPage /></MemoryRouter>);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Details: Rich Co" })).toBeTruthy();
+  });
+});
+

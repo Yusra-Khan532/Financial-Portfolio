@@ -28,7 +28,7 @@ from datetime import date, datetime, timedelta
 from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 
-JOBS_RULE = ('Background jobs NEVER stop. Every scheduled job runs every day and completes every day. Never switch off, pause, skip, disable or weaken a job, its schedule, its time limit or its retries, and never ship a change that leaves a job stopped or unfinished. If a job cannot complete, the cause is fixed the same day. One job stopping, failing or being switched off never stops any other job: the others keep running on the data that is there. Only the founder can make an exception, in writing, for a named job (now: the sector job, which runs only on weekend nights by the owner\'s decision of 18 Nov 2026).')
+JOBS_RULE = ('Background jobs NEVER stop. Every scheduled job runs every day and completes every day. Never switch off, pause, skip, disable or weaken a job, its schedule, its time limit or its retries, and never ship a change that leaves a job stopped or unfinished. If a job cannot complete, the cause is fixed the same day. One job stopping, failing or being switched off never stops any other job: the others keep running on the data that is there. Only the founder can make an exception, in writing, for a named job (now: the sector job, which runs every morning before the market opens and on weekend nights by the owner\'s decisions of 18 Nov and 5 Dec 2026).')
 """The founder's rule for every background job, shown on GET /api/jobs/status and in the Admin Console. Do not weaken it."""
 
 
@@ -71,6 +71,10 @@ class TimeRule:
     ok: Callable[[datetime], bool]
     next_start: Callable[[datetime], datetime]
     text: str
+    # 10 Dec 2026: the CONTINUATION of a resumable run that started in these hours today and was cut by its time cap or a restart (status timeout or
+    # killed) may still start until this IST time the same day (due.continues_after_hours). New runs, retries after a failure, freshness forces and
+    # breached SLAs still wait for the hours. None: continuations wait too.
+    continue_until: Optional[tuple[int, int]] = None
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -95,6 +99,73 @@ def _weekend_nights_next(t: datetime) -> datetime:
 
 WEEKEND_NIGHTS = TimeRule(_weekend_nights, _weekend_nights_next,
                           "runs only on weekend nights, after every other job of the night: Saturday 23:00 to Sunday 08:00 IST, and Sunday 23:00 to Monday 03:30 as a catch-up")
+
+
+# 5 Dec 2026 (owner: "it can be daily updated as well"): the sector job now reads FinLit's own price store (finlit/sector_feed.py) instead of waiting on NSE's
+# archive, so it builds every morning on the previous session's close: from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so a 90-minute
+# run ends by 09:00, before the market opens at 09:15. The weekend nights stay as before (they also give it the long-job lane to itself first, first_in).
+SECTOR_MORNING = ((3, 30), (7, 30))
+
+
+def _sector_hours(t: datetime) -> bool:
+    return _weekend_nights(t) or SECTOR_MORNING[0] <= (t.hour, t.minute) < SECTOR_MORNING[1]
+
+
+def _sector_hours_next(t: datetime) -> datetime:
+    if _sector_hours(t):
+        return t
+    morning = t.replace(hour=SECTOR_MORNING[0][0], minute=SECTOR_MORNING[0][1], second=0, microsecond=0)
+    if morning < t:
+        morning += timedelta(days=1)
+    return min(morning, _weekend_nights_next(t))
+
+
+# 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): a run takes 77 to 95 minutes, so one that started after about 06:00 reached its 90-minute cap
+# after 07:30 and its continuation could not start: on 8 and 10 Dec the board stayed on the older session all day. The run that started in its hours may
+# now continue until the 15:30 close (SECTOR_CONTINUE_UNTIL); a new build still starts only from 03:30 to 07:30 (or on the weekend nights).
+SECTOR_CONTINUE_UNTIL = (15, 30)
+SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
+                        "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens "
+                        "(a run that reached its time limit continues until 15:30); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
+                        continue_until=SECTOR_CONTINUE_UNTIL)
+
+
+# Task #560 (6 Dec 2026): the filing history's downloads start only off-peak: every night from 21:30 IST (after the evening's results) to 08:30 (before
+# the market opens), and all of Saturday and Sunday.
+def _doc_hours(t: datetime) -> bool:
+    hm = (t.hour, t.minute)
+    return t.weekday() >= 5 or hm >= (21, 30) or hm < (8, 30)
+
+
+def _doc_hours_next(t: datetime) -> datetime:
+    if _doc_hours(t):
+        return t
+    return t.replace(hour=21, minute=30, second=0, microsecond=0)
+
+
+DOC_HOURS = TimeRule(_doc_hours, _doc_hours_next, "starts only off-peak: every night 21:30 to 08:30 IST, and all of Saturday and Sunday")
+
+
+# Global Desk Part 14a (task #590): the factor statistics are dispatched on weekday nights only, Monday to Friday from 23:00 IST until 03:30 the next
+# morning, so the sector job keeps its mornings (from 03:30) and its weekend nights (Saturday 23:00 to Monday 03:30) to itself (section 4b).
+def _weekday_nights(t: datetime) -> bool:
+    wd, hm = t.weekday(), (t.hour, t.minute)
+    return (wd <= 4 and hm >= (23, 0)) or (1 <= wd <= 5 and hm < (3, 30))
+
+
+def _weekday_nights_next(t: datetime) -> datetime:
+    if _weekday_nights(t):
+        return t
+    for k in range(8):
+        c = (t + timedelta(days=k)).replace(hour=23, minute=0, second=0, microsecond=0)
+        if c >= t and c.weekday() <= 4:
+            return c
+    return t + timedelta(days=7)
+
+
+WEEKDAY_NIGHTS = TimeRule(_weekday_nights, _weekday_nights_next,
+                          "starts only on weekday nights, Monday to Friday from 23:00 IST to 03:30 the next morning (the sector job has the mornings "
+                          "and the weekend nights)")
 
 
 @dataclass(frozen=True)
@@ -196,6 +267,8 @@ class JobsConfig:
 
 
 SECTORS_WEIGHT_MB = 450         # measured on a synthetic folder of the real size (docs/SECTORS.md, section 8): the staged job's largest moment was 364 MB (job process + the stage working), 450 leaves a margin for real NSE files having more securities
+BREADTH_WEIGHT_MB = 400        # the sector job's prepare stage (panel memory-mapped + the universe: 268 MB measured, docs/SECTORS.md section 8) plus the counted stocks' prices for two years
+ROTATION_SETS_WEIGHT_MB = 600   # measured on big_fixture.py's real-size folder (2,820 stocks): 459 MB at its peak and 98 s on a busy machine (the industry rotation as the sector job builds it, the four size groups, then 300 one-stock groups at a time); 600 leaves a margin
 FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: set FUND_LOADS_ENABLED=1 in /opt/finlit/.env.aws and restart", wants="1", default="1", forced=True)
 
 
@@ -207,6 +280,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
+    "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
     "ath": "deadline: stops itself after --max-minutes 8 (limit 12)",
     "coverage": "deadline: stops itself after --max-minutes 13 and records what it checked (limit 22)",
@@ -216,15 +290,42 @@ LIMIT_POLICY: Dict[str, str] = {
     "ipo-gmp": "deadline: no new page or NSE request after --max-minutes 10, at most --limit 300 pages and --nse-limit 80 NSE books a run, one a second (limit 14)",
     "quotes": "deadline: no new slice after --max-minutes 7 (each slice followed up inside it), Dhan phase 90 s, a company 30 s (limit 10)",
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
-    "global-cues": "fixed: nine small FRED downloads (one series each); measured about 10 s",
+    "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
+    "world-entities": "deadline: no new Wikidata batch and no GDELT step after --max-minutes 12 (limit 18); each request has 15 s, at least 5 s apart to a host, at most 300 to a host a run; NSE's two rename files through the relay, the dictionary rebuilt from FinLit's own tables (seconds), Wikidata in batches of 100 codes and 80 items (the first nights about 140 queries each until every entity was tried, continuing where the last run stopped; then only entities not read in 30 days; a 429 ends the Wikidata step for that run), one GDELT file of about 2 MB",
+    "world-gdelt": "deadline: no new file and no DOC API call after --max-minutes 5 (limit 10); each request has 15 s, one at a time to a host, at least 1 s apart; per lane (English, translingual) one manifest and at most 4 files a run, newest first, only files from the last 12 hours not counted yet and never one newer than GDELT's manifest names (about 2.5 MB and 4 to 8 MB zipped, streamed to a temporary file and read line by line; measured 0.2 s and 0.3 s of counting a file on 7 Dec 2026); then at most 2 drivers' DOC API timelines (2 calls each, 7 s apart, one 30 s pause after a 429, then the rest wait for the next run); with each new file, the media lane's GDELT articles picked in the same pass (at most 60 English and 30 translingual a file) written as media items (Part 4)",
+    "world-gold": "deadline: --max-minutes 2 (limit 5); 300 headlines through the dictionary and the rules held in memory (measured on 10 Dec 2026 with the offline dictionary: 0.1 s to score, plus loading the dictionary), one insert; no outside request at all; then the desk's housekeeping (Part 16, world/retention.py): six tables, at most 4 deletes of 5,000 rows each a table, every statement under 30 s (an empty night: six small index reads)",
+    "ai-canary": "deadline: no new provider after --max-minutes 4 (limit 8); one call per enabled provider with its key and model id (8 rows in the table, so at most 8 calls), each with 30 s; with no key set it records 'no provider configured' in a second",
+    "world-alerts": "deadline: no new member after --max-minutes 3 (limit 6); no outside request except the opt-in e-mails through Amazon SES (at most one a member a run, at most 200 a run, each 20 s); while world_desk or world_alerts is off, one run row and its own 90-day housekeeping only; otherwise the stories of the last 6 hours (and, once an evening, of the day or the week) read once, the driver library and the members' followed companies read once, every match in memory; measured on 11 Dec 2026 on a local copy: 4.6 s and a peak of 159 MB for the whole worker process, held or not",
+    "world-brief": "deadline: the whole run stops after --max-minutes 3 (limit 8; the AI summary is given what is left, less 30 s); no outside request except at most one call per AI provider through the router's brief task; reads FinLit's own tables only (the screen's store, the gauges, flows, the index store, one day's candles, the calendar, the desk's stories and their impact cards); one row upserted; measured peak 161 MB for the whole worker process, 7.1 s (0.34 s for the brief itself)",
+    "world-calendar": "deadline: nothing more is asked after --max-minutes 3 (limit 6); each request has 15 s, at least 1 s apart to a host, at most 20 to a host a run, and a Nasdaq day that does not answer ends the Nasdaq step for that run; a release-window run asks one Nasdaq day (one small JSON); the full read asks 15 Nasdaq days, the three meeting pages once a week and the Cleveland Fed file (about 8 MB, of which only the last three months are decoded) once a day",
+    "world-news": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 12 media sources, each only when its own interval has passed (10 minutes for the ten publisher feeds, 30 for Google News, whose 16 searches go one at a time, 6 for Currents when its key is set; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 10 small feeds (an unchanged one answers 304); then linking (at most 400 items against the in-memory dictionary) and, once a day, the 30-day prune of media items in batches of 5,000",
+    "world-cluster": "deadline: no summary is asked after --max-minutes 4 (limit 9); one pass over at most 3,000 unclustered items of the last 72 hours against the open stories' members, in memory (measured on 7 Dec 2026 feeds: about 600 items a day; the headline model embeds 14 headlines in 0.04 s and holds about 130 MB), then at most 6 story summaries through the AI router, each call under the router's own time limit",
+    "world-classify": "deadline: no new step after --max-minutes 4 (limit 8); at most 400 stories of the last 72 hours a run (only those new or changed, or read by an older engine, or waiting for the router), the rules in memory (the 300-story gold set in about 0.2 s), then at most 2 batched classify calls and 6 impact-card calls through the AI router, under the engine's own day caps (40 and 60, Redis, IST day) and the kill switch; each call has the router's 90-second deadline; one transaction for the events; the dictionary is the one the matcher keeps in memory (shared with the gold check)",
+    "world-tag": "deadline: no new batch after --max-minutes 2 (limit 5); no outside request at all; at most 600 stories of the last 7 days a run (only those new or changed since they were last read, or read by an older version of the rules), 50 to a batch, each batch one read of at most 40 reports a story and one transaction; the rules are held in memory (27 drivers, the dictionary's names that carry a driver; measured on 7 Dec 2026: the 188-headline gold set in about 0.1 s)",
+    "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 1 group (US yields from H.15, the Treasury second; the wire groups moved to world-wire with Part 3), about 2 small downloads, an unchanged feed answers 304",
+    "world-wire": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 23 official sources, each only when its own interval has passed (5 minutes for the RBI, SEBI, PIB, NSE, the Fed, ECB, BoE, BoJ and SEC, 10 to 60 for the rest; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 8 small feeds (an unchanged one answers 304) plus up to 8 PIB release pages read once each for their time; then linking (at most 400 items against the in-memory dictionary), at most 6 one-line summaries through the AI router (none when no provider is ready) and, once a day, the 180-day prune in batches of 5,000",
+    "offload-dispatch": "deadline: no new task after --max-minutes 3 (limit 8); per task a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (world betas of the 100 largest companies: one export of about 25,000 closes and the arithmetic, measured in seconds)",
+    "impact-stats": "deadline: no new task after --max-minutes 3 (limit 8); a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (the 35 sectors and the 100 largest companies over 751 sessions: one export and the arithmetic; measured on 7 Dec 2026 with a production-sized store of 1,200 companies over 1,150 sessions: 7.2 s and a peak of 164 MB for the whole job process); Part 14b adds analog-stats to the same pass, after factor-betas (its reduced run: the 35 sectors over 1,200 calendar days, 280 logged events and 100 placebo draws; the Nifty 500 from the index store, else at most one FinEdge call to make that copy): measured on 10 Dec 2026 on a copy of the same store, both reduced runs in one job process took 9.5 s with a peak of 176 MB (analog-stats alone 5.9 s and 164 MB)",
+    "exposure-extract": "deadline: no new report after --max-minutes 10 (limit 15); at most 40 annual reports a run, each one database read of its stored pages (at most 120), the page pre-selection in memory (no model; measured on 16 real reports: under 0.1 s each) and one AI router call of at most 60,000 characters (12 pages), under the router's own time limit and the provider's daily and minute caps; when a cap is reached the run stops and says it waits for the next window, never a failed run",
+    "global-cues": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run, so a publisher that hangs costs 15 s, not 9 x 60 s as on 28 Nov 2026 when FRED stopped answering; about 6 small downloads from the Federal Reserve Board (H.15 and H.10), New York Fed and EIA (the US Treasury's yearly yield file, 1 or 2 more, only when the Board did not give the yields; FRED only for a series no publisher gave); measured from a cloud machine on 28 Nov 2026: about 1 s, 13 s while the Board was building its file",
+    "world-gauges": "deadline: nothing more is asked after --max-minutes 3 (limit 8); each request has 15 s, one request at a time per host at least 1 s apart and at most 20 a host a run; Yahoo Finance (9 small answers) every run, the ECB, Bank of England and Bank of Japan rates and IMF PortWatch and Drewry twice a day, the World Bank Pink Sheet (one 0.6 MB workbook, read-only) once a day; then six formulas over at most 400 days each from tables already held, an unchanged row not rewritten",
+    "world-screen": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s, one request at a time per host at least 1 s apart and at most 20 a host a run; every run NSE IX (2 small JSON answers) and Coinbase (2), every 10 minutes Yahoo Finance (4 spark answers of at most 20 symbols), when a trading day is missing NSE IX's report list and at most 2 bhavcopy files, every 6 hours Cboe's VIX history (one CSV) and CCIL's yields page (through the relay), weekly the World Bank (6 calls); then at most a few hundred rows written, an unchanged daily row not rewritten",
+    "world-markets": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run; the official series global-cues did not fetch in the last 3 hours (often none: about 6 small downloads at most) and the market series not asked in the last 45 minutes (11 at most: 5 FRED downloads, then Twelve Data or EODHD, EODHD answers kept 12 hours) are asked at the same time, then about 4,000 rows are written to world_quotes_daily from tables already held, an unchanged row not rewritten",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
+    "lab-rsi": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 9: the contract wants 3 minutes of room) and builds the grid from what is stored; stocks not reached keep their candles. Budget: about 27 runs a weekday x 210 F&O stocks, about 5,700 candle calls a day (about 6% of the 90,000 daily cap), at most 1 a second through the shared pacer (intraday.slot share=True); the 09:00 run and the runs after the closing pass make no call",
+    "lab-candles": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 10) and keeps what it stored; shares not reached go first next run (the fewest stored sessions, then the oldest last bar). Budget: about 210 calls for the first fill (one 89-day call per F&O share), then about 210 a weekday (one per share, the 19:30 run only for shares the 15:55 run missed), at most 1 a second through the shared pacer (intraday.slot share=True), well inside the 90,000 daily cap",
+    "lab-oi-flow": "fixed: at most five option-chain calls (one per index), each in the site-wide chain turn of 3.1 s, an index whose turn is more than 15 s away skipped until the next run; about 20 s (limit 4)",
+    "rotation-sets": "fixed: one pass of the rotation engine on the sector job's cached price panel: the industry rotation (the yardstick), four size groups and every stock with a close as its own group, 300 at a time; no provider calls; an unchanged board ends at once",
+    "breadth": "fixed: one pass over the stocks Sector Pulse scans (about 1,300) on the sector job's cached price panel, two years of sessions each, then only the sessions not stored yet are written; no provider calls; an unchanged board ends at once",
     "listing": "fixed: two provider calls for the whole market list; measured about 13 s",
+    "lab-scanner": "deadline: no new batch of stocks after --max-minutes 12 (limit 16); what it checked is stored with a 'stopped early after N of M stocks' note; stored candles only; measured 26 s and 229 MB at its peak for 2,300 stocks on one core",
     "alerts-flag": "fixed: one flag in Redis; measured about 4 s",
     "alerts-daily": "fixed: members' own alerts only; measured about 4 s",
     "screens": "fixed: members' saved screens only; measured about 2 s",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
     "prune": "database: deletes old rows; measured about 9 s",
+    "basket-changes": "database: each saved Query builder basket run once on the in-memory screener table (one table load, then a few milliseconds a basket) and its last run read and written; at most one bell alert a basket a day",
     "scores-export": "database: reads stored scores and screen lists only, at most one new day plus 3 back-fill days a run; measured in seconds",
     "presets": "database: builds the prebuilt screens from tables already held and runs the eleven chart-pattern scans on the stored daily candles; screens about 4 s, scans a few minutes (its own guard, so a scan problem never stops the screens)",
     "leadership": "database: weekly labels from stored prices, Saturdays only",
@@ -240,8 +341,8 @@ LIMIT_POLICY: Dict[str, str] = {
     "logos": "measured: about 132 s against a 30-minute limit; the early warning watches it",
     "macro": "measured: about 50 s against a 20-minute limit; the early warning watches it",
     "macro-outlook": "database: scores 35 sectors from tables already held, no provider calls; measured about 5 s",
-    "flows-nse": "fixed: one request for the latest session; measured about 3 s",
     "flows": "measured: about 20 s against a 20-minute limit; the early warning watches it",
+    "fpi-sectors": "deadline: no new request after --max-minutes 4 and at most --max-reports 8 report pages a run (plus the list page), two seconds apart (limit 8)",
     "history-probe": "measured: a read-only count per source; the early warning watches it",
     "dhan-check": "fixed: a handful of calls that prove the credentials; limit 5 minutes",
     "canary": "fixed: a few reference companies; measured about 6 s",
@@ -307,6 +408,18 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Order Flow: change, futures open interest and build-up, VWAP and pivot zone of every F&O stock, every 3 minutes in market hours plus the closing snapshot (docs/TRADING-LAB.md)"),
+        Job("lab-rsi", ("refresh-lab-rsi", "--max-minutes", "6"), priority=6, max_runtime_min=9, weight_mb=90, honours_pause=False, stall_min=9,
+            interval_min=15, interval_market=True, daily_at=(15, 45), day_rule=_weekdays, catchup=False,
+            gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
+            what="Trading Lab RSI heatmap: RSI(14) of every F&O stock on 5-minute, 15-minute, hourly and daily bars, every 15 minutes in market hours plus a closing pass (docs/TRADING-LAB.md)"),
+        Job("lab-candles", ("refresh-lab-candles", "--max-minutes", "6"), priority=7, max_runtime_min=10, weight_mb=90, honours_pause=False, stall_min=10,
+            daily_at=(15, 55), windows=(W("AFTER_CLOSE", 3, not_before=(19, 30)),), day_rule=_weekdays, catchup=True,
+            gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
+            what="Trading Lab Time Machine: 5-minute candles of every F&O share into candles_5m (about 100 days), weekdays from 15:55 IST and again from 19:30 for shares not reached (docs/TRADING-LAB.md)"),
+        Job("lab-oi-flow", ("refresh-lab-oi-flow",), priority=6, max_runtime_min=4, weight_mb=80, honours_pause=False, stall_min=4,
+            interval_min=3, interval_market=True, day_rule=_weekdays, catchup=False,
+            gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
+            what="Trading Lab OI Flow: call and put open interest by strike of each index's nearest expiry, every 3 minutes in market hours (docs/TRADING-LAB.md)"),
         Job("listing", ("refresh-listing", "--force"), priority=6, max_runtime_min=15, weight_mb=100, honours_pause=False, stall_min=10,
             interval_min=30, interval_market=True, daily_at=(15, 50), windows=(W("AFTER_CLOSE", 2), W("MORNING", 6)),
             sla=Sla("hours", 6), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
@@ -343,13 +456,46 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             prerequisites=("candles",), probe="price-sections", min_gap_min=30,
             windows=(W("AFTER_CLOSE", 0), W("MORNING", 0)), sla=Sla("session", 12), owns=("price_sections",),
             deploy_hold_exempt=True, what="the price charts (1M to MAX, and 3Y on daily candles) of every stored report from daily_candles, after the candles job: every chart ends on the latest close, no part-day candle; no provider calls"),
-        # weekend nights only, at the lowest bulk priority (owner, 18 Nov 2026; docs/JOBS.md "The sector job on weekend nights"): one full build a week on the
-        # week's data up to Friday's close; every daily and weekly job of the night goes first; never on a weekday night
-        Job("sectors", ("refresh-sectors",), cls="bulk", priority=95, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
-            windows=(W("NIGHT", 120), W("MORNING", 120)), time_rule=WEEKEND_NIGHTS, first_in=WEEKEND_NIGHTS, sla=Sla("hours", 192), owns=("sectors",), catchup=False,
+        # task #460: the daily history of every MCX commodity (Dhan's near-month futures candles) into commodity_daily. A few dozen calls a night, one every
+        # 1.5 s; three years on first sight, then only new sessions. Probe: a commodity not brought up to date in the job day (05:00 to 05:00 IST, after
+        # MCX's late close); resumable (a run that stops at its time box, or with a refused call, exits partial and those commodities go first next time)
+        Job("commodity-history", ("refresh-commodity-history", "--max-minutes", "12"), cls="bulk", priority=14, max_runtime_min=20, weight_mb=80, stall_min=10,
+            resumable=True, probe="commodity-history", min_gap_min=60, windows=(W("MORNING", 12),), sla=Sla("hours", 30),
+            gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
+            what="daily candles of every MCX commodity on the site (Dhan, near-month futures, three years) into commodity_daily, with the contract of each day; the commodity charts read them (task #460)"),
+        # Trading Lab > Setup scanner (docs/TRADING-LAB.md): every NSE stock's latest daily bar against the 23 fixed rules of the Strategy backtest. Weekday
+        # evenings once the session's candles are stored: AFTER_CLOSE from 19:40 IST (NSE's end-of-day file is in daily_candles from about 17:00), never while
+        # the candle jobs it reads are running or due (prerequisites), and again when a newer session reaches the candle store later (probe, e.g. the next
+        # morning). In the bulk lane, right after price-sections, so it never runs beside a heavier bulk job; database and Redis only, no provider calls
+        Job("lab-scanner", ("refresh-lab-scanner", "--max-minutes", "12"), cls="bulk", priority=12, max_runtime_min=16, weight_mb=260, stall_min=10,
+            prerequisites=("eod-candles", "candles"), probe="lab-scanner", min_gap_min=60, day_rule=_weekdays,
+            windows=(W("AFTER_CLOSE", 0, (19, 40)), W("MORNING", 0)), sla=Sla("session", 14), catchup=False,
+            what="Trading Lab Setup scanner: the NSE stocks whose latest daily bar matches each of the 23 fixed rules, with each rule's past results on the stock (stored candles only; docs/TRADING-LAB.md)"),
+        # every morning on the previous session's close (5 Dec 2026; docs/JOBS.md "The sector job"): it reads FinLit's own price store (finlit/sector_feed.py),
+        # so it no longer waits for NSE's archive; every daily job of the night goes first (SECTOR_HOURS). Weekend nights as before.
+        # Priority 13 (owner, 8 Dec 2026: "it should be updated daily"): in its morning hours it is the one long job with a hard deadline (last start 07:30, done
+        # before the 09:15 open), so it goes right after the session chain it reads (candles, technicals, price-sections, lab-scanner: 9 to 12) and before
+        # every job that can still start later in the day (ingest, score, prism, the fund jobs: 26 to 30 hours; the back-fills: a week or more). At 95 (the
+        # lowest) it waited behind them all: on the first weekday morning, 8 Dec, a deploy hold had pushed the night's jobs back, nine long jobs were queued
+        # ahead of it at 05:00 and its 07:30 last start would have passed, leaving the board on Friday's close all day. Weekday nights are untouched (it may
+        # start only from 03:30) and on weekend nights it has the lane first anyway (first_in).
+        Job("sectors", ("refresh-sectors",), cls="bulk", priority=13, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
+            windows=(W("NIGHT", 0), W("MORNING", 0)), time_rule=SECTOR_HOURS, first_in=WEEKEND_NIGHTS, sla=Sla("session", 16), owns=("sectors",), catchup=False,
             probe="sectors-view", min_gap_min=60,   # task #192: a live set without the Sectors view gets it added (minutes, same files), in these hours only
-            gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the weekend build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026 (weekend nights only); SECTORS_JOB=off still switches it off
-            what="Sector Pulse: NSE's daily files, then every industry's breadth state, leader flags and ranked stocks, swapped in whole (docs/SECTORS.md)"),
+            gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the daily build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026; daily since 5 Dec 2026; SECTORS_JOB=off still switches it off
+            what="Sector Pulse: the day's prices from FinLit's own store (NSE's end-of-day file and Dhan), then every industry's breadth state, leader flags and ranked stocks, swapped in whole (docs/SECTORS.md)"),
+        # Phase 2 pack 01 (task #632): market breadth for Sector Pulse, counted from the panel the sector job has just cached and the live board's groups, right
+        # after each sector build (probe: the board holds a session the breadth tables do not; prerequisite: never beside a running sector build). A new job:
+        # no existing job's schedule, limit or retries changed. Bulk, so it never runs beside another heavy job; about the sector job's prepare stage in memory.
+        Job("breadth", ("refresh-breadth",), cls="bulk", priority=16, max_runtime_min=30, weight_mb=BREADTH_WEIGHT_MB, stall_min=20, prerequisites=("sectors",),
+            probe="breadth", min_gap_min=30, windows=(W("MORNING", 20),),
+            what="Market breadth on Sector Pulse: how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, each session of the past year and by company size (finlit/breadth_job.py; new sessions only, a stored one is never recounted)"),
+        # Phase 2 pack 02 (task #632): Company size and My stocks on the rotation map. The rotation engine run on four size groups and on every stock as a group
+        # of one, against the Industries view's average group, right after each sector build (probe: the board holds a session the tables do not; prerequisite:
+        # never beside a running sector build). A new job: no existing job's schedule, limit or retries changed.
+        Job("rotation-sets", ("refresh-rotation-sets",), cls="bulk", priority=17, max_runtime_min=45, weight_mb=ROTATION_SETS_WEIGHT_MB, stall_min=30,
+            prerequisites=("sectors",), probe="rotation-sets", min_gap_min=30, windows=(W("MORNING", 25),),
+            what="Sector Rotation map, Company size and My stocks: the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py); the website draws a person's portfolio, watchlist or basket from the stored rows"),
         Job("ingest-flagship", ("ingest", "RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "BHARTIARTL", "HINDUNILVR"), cls="bulk",
             priority=15, max_runtime_min=30, weight_mb=300, windows=(W("NIGHT", 144),), sla=Sla("hours", 400), boot=True, resumable=True,
             what="the ten flagship companies first (first start: visitors see them before the long load)"),
@@ -359,7 +505,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,
             boot=True, prerequisites=("ingest",), owns=("scores",), what="The retired overall score of every listed company (kept running, not shown, task #283)"),
         Job("prism", ("precompute-prism", "--max-minutes", "55", "--limit", "800"), cls="bulk", priority=40, max_runtime_min=60, weight_mb=250 * prism_workers,
-            shards=prism_workers, resumable=True, probe="prism", interval_min=10, windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 26), boot=True, prerequisites=("ingest", "score"),
+            # 1 Dec 2026 (owner): at most one start every 2 hours, day and night (was every 10-30 minutes while the probe said work was waiting): each start
+            # makes the FinEdge capture step aside. The NIGHT/MORNING windows fire only when the last success is 20/14 hours old, so in practice the
+            # 2-hour gap rules: about 12 runs a day of up to 55 minutes (about 220 companies a run on 2 workers, some 2,600 a day: the weekly re-rating of
+            # about 540 fits easily; a model change that makes every company stale takes a day and a half)
+            shards=prism_workers, resumable=True, probe="prism", interval_min=120, min_gap_min=120, windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 26), boot=True, prerequisites=("ingest", "score"),
             gate=Gate("PRISM_PRECOMPUTE_ENABLED", "Prism pre-compute is switched off: PRISM_PRECOMPUTE_ENABLED is not 1", forced=True), owns=("prism",),
             what="FinLit Prism rating of every company with a full report (resumable, one company at a time per worker)"),
         # task #394 (developer file 37, F4): the ready-made lists are built only after the charts are brought up to the newest candles (price-sections,
@@ -373,6 +523,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # a few a run, only in the night shift. A run with nothing to do is a success (weekends, holidays).
         Job("scores-export", ("export-scores",), priority=44, max_runtime_min=10, weight_mb=250, stall_min=8, probe="scores-export", min_gap_min=5,
             prerequisites=("presets",), sla=Sla("hours", 30), owns=(), what="the day's scores and every ready-made screen, one file a market day, for the owner's archive (/internal/export/scores)"),
+        # task #621 part F (pack 02): each saved Query builder basket compared with its last run after every close (joined / left, the rules crossed),
+        # and the day's basket alerts. Started by the presets job finishing a day that some basket has no run for (probe; presets is its prerequisite, so
+        # it reads the day's table once the lists are built). Runs whatever the page switch p1_baskets_log says, so no record day is lost (RELEASE.md).
+        Job("basket-changes", ("log-baskets",), priority=45, max_runtime_min=15, weight_mb=300, stall_min=10, probe="basket-changes", min_gap_min=5,
+            prerequisites=("presets",), sla=Sla("hours", 30), owns=(), what="saved Query builder baskets: what joined and left after each close, and the basket alerts (docs/JOBS.md)"),
         Job("stress", ("refresh-stress", "--max-minutes", "40"), cls="bulk", priority=43, max_runtime_min=50, weight_mb=300, stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)),
             sla=Sla("hours", 30), resumable=True, prerequisites=("ingest", "macro"), catchup=True, max_attempts=5, probe="stress", min_gap_min=5,
             what="Stress Lab: builds and stores the page and the company pack of every covered company (₹10,000 Cr or more: large, mid and small caps that are not banks, NBFCs or insurers), companies with no "
@@ -384,7 +539,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="earnings-call summaries: finds the latest transcripts of the largest companies, reads their text and answers ten fixed questions with the language model, quote by quote (bounded per run, free tier)"),
         Job("discovery", ("refresh-discovery", "--max-minutes", "40", "--limit", "300"), cls="bulk", priority=48, max_runtime_min=50, weight_mb=250, stall_min=25,
             windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5, probe="discovery", min_gap_min=5,
-            what="Discovery (task #221): reads each company's newest investor presentation from Documents (first 80 pages) and puts the company in the founder's 21 "
+            what="Discovery (task #221): reads each company's newest investor presentation from Documents (first 80 pages) and puts the company in the founder's 35 "
                  "themes by their keywords, with the sentences that hold figures; only companies with a new presentation (or a failed read a day old); resumable: a run "
                  "that stops with presentations left is run again a few minutes later (probe); a file the exchange does not give is recorded with the reason (docs/DISCOVERY.md)"),
         Job("concalls", ("refresh-concalls", "--max-minutes", "20", "--limit", "160"), priority=49, max_runtime_min=30, weight_mb=150, stall_min=20,
@@ -392,11 +547,43 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Concall Monitor (task #278): new earnings-call filings (schedule, recording, transcript, presentation) from the stored announcements; reads each "
                  "letter once from the exchange (the call's date and time, the audio link), keeps a transcript's text for the page and FinLit AI; 160 letters a run, "
                  "newest first, none started after 20 min; a file the exchange does not give is tried again on later runs (three tries, the reason kept) (docs/CONCALLS.md)"),
+        # task #560: FinLit AI's filing history (finlit/dochistory.py). The last of the bulk jobs before the sector job, off-peak only, short runs that end
+        # at once when another job or a deploy waits for it: it fills the gaps and never holds anything up
+        Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=250,
+            stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), time_rule=DOC_HOURS, sla=Sla("hours", 30), resumable=True, catchup=True,
+            max_attempts=5, probe="doc-history", min_gap_min=10,
+            what="FinLit AI's filing history (task #560): the last 8 quarters of results filings, investor presentations and call transcripts, plus annual "
+                 "reports and investor-day / analyst-meet decks, of the 500 largest companies, found in the filings FinLit stores (and NSE's list for older "
+                 "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
+                 "pause, robots.txt obeyed; starts only 21:30 to 08:30 IST and at weekends; ends its run at once when another job or a deploy waits for "
+                 "it; stops downloading at 78% disk; resumable (progress: /api/jobs/doc-history)"),
+        # task #615: FinLit AI's document search (finlit/ask/passages.py). Light: database work and short calls to Perplexity's embeddings; runs
+        # round the clock in short runs, so a document kept by FinLit AI, the Concall Monitor, Discovery or doc-history is searchable by meaning soon
+        Job("doc-index", ("index-documents", "--max-minutes", "20", "--limit", "400"), cls="light", priority=60, max_runtime_min=30, weight_mb=200,
+            stall_min=15, interval_min=60, sla=Sla("hours", 12), resumable=True, catchup=True, max_attempts=5, probe="doc-index", min_gap_min=30,
+            what="FinLit AI's document search (task #615): every kept document (results filings, presentations, call transcripts, annual reports) "
+                 "split into page passages searchable by keyword, then each passage's meaning from Perplexity's contextual embeddings "
+                 "(pplx-embed-v2-context-0.6b, about $0.02 per million words of text; skipped until the Perplexity key is set); newest documents first; resumable"),
+        Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=150,
+            stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
+            what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
+                 "by keywords, keywords and meaning, the funnel and the funnel re-ranked; how often that page comes first and within six, by kind of "
+                 "document, at /api/mf/status (run:eval-doc-search) with the last 26 runs' summaries; skipped without the Anthropic key"),
+        Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
+            stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
+            what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
+                 "(results filings, presentations, call transcripts, annual reports) in fixed sections by kind, every point's quote checked on its page "
+                 "and every figure found there; newest documents first, within a daily cap (DOC_ARTICLES_PER_DAY, DOC_ARTICLES_USD_PER_DAY); skipped until "
+                 "the Anthropic key is set; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
                  "(finlit/sentiment.py: an int8 ONNX DistilRoBERTa, one thread, about 300 MB), newest first, up to 40,000 a run; the score is "
                  "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped"),
+        Job("market-mood", ("refresh-market-mood",), priority=30, max_runtime_min=10, weight_mb=350, stall_min=10,
+            interval_min=30, active_hours=(6, 23), sla=Sla("active", 2.0), catchup=False,
+            what="Trading Lab Market mood: world headlines from Google News for eight topics that move Indian markets (the Fed, crude, the rupee, "
+                 "US and Chinese markets, foreign investors, ...), each scored by the news-sentiment model; the last 48 hours kept (lab/mood.py)"),
         # task #365 re-check (28 Nov 2026): the filings' own words for the sentiment job, which until then read only the exchange's subject line. Light
         # (network-bound, one small PDF at a time, about 120 MB), its own lane beside the bulk jobs; resumable: every outcome is kept, the next run continues.
         Job("filing-text", ("read-filings", "--max-minutes", "20", "--limit", "300"), priority=45, max_runtime_min=30, weight_mb=150, stall_min=20,
@@ -458,20 +645,212 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="NIFTY index membership"),
         Job("coverage", ("audit-coverage", "--sample", "60", "--max-minutes", "13", "--record"), cls="audit", priority=62, max_runtime_min=22, weight_mb=100, ok_exit=(0, 1), windows=night_morning,
             sla=Sla("hours", 30), what="compares what the provider sends with what the reports show (exit 1 = mismatches found, recorded)"),
+        # FinEdge capture (29 Nov 2026, before the FinEdge subscription ends): a raw copy of every FinEdge answer (finlit/finedge_capture.py). The audit
+        # lane's last place (priority 90): coverage and integrity, with their 30-hour promise, always go first. About 25 minutes of every 30 while
+        # requests are waiting; quiet (the probe says no) once every request is ok, empty or failed, until the weekly plan refresh and 1% re-check.
+        # Owner, 29 Nov 2026: a run starting 00:00-07:00 IST works 50 minutes instead of 25 (the limit is 55, so the run in hand and its summary fit). The
+        # audit lane runs one job at a time without pre-emption: coverage or integrity, if due meanwhile, waits at most one such run, far inside
+        # their 30-hour promise. stall_min stays 25: the worker's heartbeat (every 20 s) keeps a long run alive.
+        Job("finedge-capture", ("capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"), cls="audit", priority=90, max_runtime_min=55,
+            weight_mb=120, stall_min=25,
+            resumable=True, probe="finedge-capture", min_gap_min=5, sla=Sla("none"),
+            what="the raw copy of every FinEdge answer, every company and market-wide endpoint, both bases, the longest history FinEdge gives (finedge_capture.py)"),
+        # 30 Nov 2026 (owner, for the platform's loader): each tier is exported as soon as it has nothing left to capture, with its own manifest, so the
+        # export goes before the capture in the audit lane (88): a tier export is rare (once, then at most daily when it holds newer answers) and short.
+        Job("finedge-export", ("export-finedge-capture", "--if-due", "--max-minutes", "40"), cls="audit", priority=88, max_runtime_min=55, weight_mb=150,
+            stall_min=25, resumable=True, probe="finedge-export", min_gap_min=30, sla=Sla("none"),
+            what="writes each FinEdge capture tier to the exports volume (gzipped NDJSON parts and the tier's own manifest) as soon as the tier has nothing left to capture; continues where it stopped"),
+        # Part 13 (30 Nov 2026): the nightly shadow comparison for the FinEdge -> FinLit Data platform switch. Quiet unless the platform key is set
+        # and a dataset is in shadow mode (Console > Data source); then once a night, 00:00-07:00 IST, ahead of the capture (it asks the platform
+        # only, never FinEdge). Resumable: a night it does not finish in one run continues in the next.
+        Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=120, stall_min=25,
+            resumable=True, probe="data-shadow", min_gap_min=10, sla=Sla("none"),
+            what="compares the FinLit Data platform with FinEdge's stored answers for the datasets in shadow mode (Console > Data source)"),
+        # Part 13R (1 Dec 2026): the company report PDFs an administrator asked for (Console > Data source > Download PDFs): FinEdge's report, the
+        # FinLit Data platform's and the comparison, one company at a time (about 25 FinEdge calls and 25 platform calls a basis). Quiet unless a
+        # company is queued; resumable (a company stays queued until its PDFs are written). A visitor's report goes first on FinEdge's limit.
+        Job("report-pdfs", ("report-pdfs", "--max-minutes", "20"), cls="light", priority=60, max_runtime_min=30, weight_mb=250, stall_min=15,
+            resumable=True, probe="report-pdfs", min_gap_min=1, catchup=False, sla=Sla("none"),
+            what="the company report PDFs an administrator asked for in Console > Data source: FinEdge, the FinLit Data platform and the comparison (report_job.py)"),
         Job("integrity", ("audit-integrity",), cls="audit", priority=63, max_runtime_min=25, weight_mb=100, ok_exit=(0, 1), windows=night_morning, sla=Sla("hours", 30),
             what="nightly data integrity sample"),
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=100, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),
         Job("macro", ("refresh-macro",), priority=20, max_runtime_min=20, weight_mb=100, windows=(W("AFTER_CLOSE", 18, (19, 10)), W("MORNING", 14)),
             sla=Sla("hours", 30), owns=("macro",), what="India macro data (MoSPI, RBI)"),
-        Job("global-cues", ("refresh-global-cues",), priority=21, max_runtime_min=5, weight_mb=60, windows=(W("MORNING", 6), W("AFTER_CLOSE", 6)),
-            sla=Sla("hours", 30), what="Trading Lab Global cues: US yields, Fed funds, dollar index, EUR/JPY/CNY and WTI/Brent crude from FRED's public download (docs/GLOBAL-MARKETS.md)"),
+        Job("global-cues", ("refresh-global-cues", "--max-minutes", "2"), priority=21, max_runtime_min=5, weight_mb=60, windows=(W("MORNING", 6), W("AFTER_CLOSE", 6)),
+            sla=Sla("hours", 30), what="Trading Lab Global cues: US 10-year and 2-year yields (Federal Reserve Board H.15; the US Treasury's file when the Board does not give them), Fed funds (New York Fed), dollar index and EUR/JPY/CNY (Federal Reserve Board H.10), WTI/Brent crude (EIA); FRED only as the last fallback (docs/TRADING-LAB.md)"),
+        # Global Desk Part 1 (docs/WORLD.md): the world data store that the public world tracker reads (Dashboard, Markets today), every hour as the
+        # tracker read its feeds before (an hour's cache); it asks only for the official series global-cues did not fetch in the last 3 hours, so
+        # the two jobs never download the same file twice in a morning, and each market series at most once an hour.
+        Job("world-markets", ("refresh-world-markets", "--max-minutes", "2"), priority=21, max_runtime_min=5, weight_mb=60, interval_min=60,
+            sla=Sla("hours", 3), catchup=False, owns=("world_rates", "world_crude", "world_indices"),
+            what="Global Desk world data store (world_quotes_daily): S&P 500, Nasdaq, Dow and Nikkei 225 (FRED), FTSE 100, DAX, CAC 40, Hang Seng, "
+                 "Shanghai and gold (Twelve Data, else EODHD; the FTSE 100 through a tracker fund), US yields (Federal Reserve Board H.15, the US "
+                 "Treasury second), dollar index and euro, yen, yuan (H.10), Fed funds (New York Fed), WTI and Brent (EIA), FRED as their fallback, "
+                 "and the FBIL rupee, each day under its register source; read by /api/global-markets (world/markets.py)"),
+        # Global Desk Part 26 (docs/WORLD.md): FinLit-computed gauges. Hourly, as the overnight India signal and the ADR premium follow New York's
+        # session; the slower inputs (rates abroad, PortWatch, Drewry twice a day; the Pink Sheet once a day, the monthly basket) are asked only when due.
+        Job("world-gauges", ("refresh-world-gauges", "--max-minutes", "3"), priority=25, max_runtime_min=8, weight_mb=150, interval_min=60,
+            sla=Sla("hours", 3), catchup=False,
+            what="Global Desk computed gauges (world_gauges): the overnight India signal and the Indian ADR premium (India funds and ADRs from Yahoo "
+                 "Finance, the rupee, NSE closes), the dollar gauge (Fed funds less the ECB, Bank of England and Bank of Japan rates, beside the broad "
+                 "dollar index), the India import basket (World Bank Pink Sheet, monthly), shipping-lane stress (IMF PortWatch, Drewry) and the Nifty "
+                 "50's realised volatility, each with its inputs (world/gauges.py)"),
+        # Global Desk Part 7 (docs/WORLD.md): the world markets screen. Every 5 minutes, as GIFT Nifty and crypto trade almost round the clock; Yahoo
+        # Finance only every 10 minutes (4 calls), the slow sources (Cboe, CCIL every 6 hours; the World Bank weekly) only when due.
+        Job("world-screen", ("refresh-world-screen", "--max-minutes", "2"), priority=26, max_runtime_min=5, weight_mb=70, interval_min=5,
+            sla=Sla("hours", 1), catchup=False,
+            what="Global Desk world markets screen (world_quotes_live, world_quotes_daily): world indices, US index futures, US and India funds, "
+                 "Indian ADRs, currencies, commodity futures and the US VIX (Yahoo Finance, delayed 15 min), GIFT Nifty (NSE IX market watch, its "
+                 "daily settlement), bitcoin and ether (Coinbase), the VIX close (Cboe), India's 10-year yield (CCIL) and India beside sixteen "
+                 "emerging economies (World Bank); read by /api/world/markets (world/screen.py)"),
+        # Global Desk Part 22 (docs/WORLD.md): each fallback group served from its first healthy source; a failing source is recorded on the source
+        # (Console > World sources) and the next one serves, so a source failing never fails the run.
+        Job("world-sources", ("refresh-world-sources", "--max-minutes", "3"), priority=24, max_runtime_min=8, weight_mb=80, interval_min=15,
+            sla=Sla("hours", 2), catchup=False,
+            what="Global Desk sources: each fallback group outside the official wire (US 2-year and 10-year yields from the Federal Reserve "
+                 "Board's H.15, the US Treasury's file second) served from its first healthy source, every source's health recorded (world/resolver.py)"),
+        # Global Desk Part 3 (docs/WORLD.md, task #578): the official wire. Every official source in use is read on its own pace into news_items
+        # (each new item linked to the entity dictionary); a source failing is recorded on the source and the run is "partial", never failed.
+        Job("world-wire", ("refresh-world-wire", "--max-minutes", "3"), priority=23, max_runtime_min=8, weight_mb=150, interval_min=5,
+            sla=Sla("hours", 1), catchup=False, owns=("world_wire",),
+            what="Global Desk official wire: the RBI, SEBI, PIB, NSE and BSE, the Fed, US trade and sanctions (Federal Register, USTR, OFAC), "
+                 "SEC 8-Ks, EIA, the ECB and European Commission, the Bank of England and GOV.UK, the Bank of Japan, the WTO and PR Newswire, each "
+                 "at its own pace, into news_items with their names linked (world/wire.py)"),
+        # Global Desk Part 4 (docs/WORLD.md, task #587): the media lane beside the wire (publisher feeds, Google News searches, Currents) and the
+        # story clusterer. A source failing is recorded on the source and the run is "partial"; the model missing only skips the third step.
+        Job("world-news", ("refresh-world-news", "--max-minutes", "3"), priority=24, max_runtime_min=8, weight_mb=120, interval_min=10,
+            sla=Sla("hours", 1), catchup=False, owns=("world_news",),
+            what="Global Desk media lane (Part 4): ten publisher feeds (The Economic Times, Mint, The Hindu, BusinessLine, NDTV Profit, the BBC, "
+                 "the FT, Bloomberg, SCMP, Al Jazeera), 16 Google News searches (India and US editions) and Currents, each at its own pace, into "
+                 "news_items as media items (headline, link, outlet, time), tip and brokerage-call headlines held back with their reason, names "
+                 "linked (world/media.py)"),
+        Job("world-cluster", ("refresh-world-cluster", "--max-minutes", "4"), priority=26, max_runtime_min=9, weight_mb=250, interval_min=10,
+            sla=Sla("hours", 1), catchup=False, owns=("world_stories",),
+            what="Global Desk stories (Part 4): the wire's and the press's items of the last 72 hours grouped into one story per event "
+                 "(near-duplicates, shared names, then a small headline-embedding model on the server), each story's outlets, first and last "
+                 "seen and official anchor, and FinLit's own one-line summary through the AI router for at most 6 stories a run (world/cluster.py)"),
+        # Global Desk Part 10 (docs/WORLD.md D74): the story impact tags. Rules only, no outside request, so light; it follows the clusterer's pace.
+        Job("world-tag", ("refresh-world-tag", "--max-minutes", "2"), priority=26, max_runtime_min=5, weight_mb=120, interval_min=10,
+            sla=Sla("hours", 1), catchup=False, owns=("world_tags",),
+            what="Global Desk story impact tags (Part 10): the world drivers each new or changed story of the last 7 days is about, by FinLit's rules "
+                 "(headline words with their context, the names linked in its reports, GDELT's article themes, the publisher's own topic), each "
+                 "with what matched, into story_drivers for the card \"How this reaches India\" (world/impact.py)"),
+        # Global Desk Part 15 (docs/WORLD.md D97-D104, task #643): the impact engine v2. Rules first; the AI router only for the headlines the rules
+        # cannot type and for the gated cards, under the engine's own day caps and kill switch. Light: a few small calls a run, the dictionary shared
+        # with the matcher's cache; it follows the tagger (a story is read once Part 10 has tagged its version).
+        Job("world-classify", ("refresh-world-classify", "--max-minutes", "4"), priority=26, max_runtime_min=8, weight_mb=180, interval_min=30,
+            sla=Sla("hours", 2), catchup=False, owns=("world_events",),
+            what="Global Desk impact engine v2 (Part 15): each new or changed story of the last 72 hours typed by event (FinLit's rules first, the "
+                 "AI router's batched classification for the rest), its names linked only among Part 2's candidates, the factor move in standard "
+                 "deviations, novelty and India relevance into story_events; the importance gate; for gated stories an evidenced card (rules, "
+                 "statistics, disclosed company facts, every statement cited and checked) into impact_cards, top-tier ones for review in Console "
+                 "(world/classify.py, world/impact_v2.py)"),
+        # Global Desk Part 5 (docs/WORLD.md): GDELT coverage and tone. GDELT writes a file every 15 minutes, so the job reads at that pace; a file
+        # GDELT names before it is up (the translingual one is about an hour behind) is asked again next run, and a missed hour is caught up in
+        # about two runs. Light: files are streamed, never held whole.
+        Job("world-gdelt", ("refresh-world-gdelt", "--max-minutes", "5"), priority=25, max_runtime_min=10, weight_mb=120, interval_min=15,
+            sla=Sla("hours", 2), catchup=False,
+            what="Global Desk coverage and tone (Part 5): GDELT's 15-minute Global Knowledge Graph files, English and translingual, streamed; each "
+                 "article linked to the entities and drivers; articles, outlets and tone per entity, driver and IST day (world_coverage_daily); the "
+                 "DOC API's 90-day context for two drivers a run; the day's India-story organisation names for the world-entities job; the media "
+                 "lane's GDELT articles from the same pass (Part 4, world/media.py) (world/coverage.py)"),
+        # Global Desk Part 8 (docs/WORLD.md D52): the economic calendar. A full read twice a day (MORNING and AFTER_CLOSE: Nasdaq's 15 days, the
+        # official meeting pages once a week, the nowcast file once a day); between them the probe wakes it only while a scheduled release is in its
+        # 35-minute window without its figure, at most every 5 minutes, one small request per day in a window: light on the 2 GB server.
+        Job("world-calendar", ("refresh-world-calendar", "--max-minutes", "3"), priority=25, max_runtime_min=6, weight_mb=120,
+            windows=(W("MORNING", 6), W("AFTER_CLOSE", 6)), probe="world-calendar", min_gap_min=5, sla=Sla("hours", 30), owns=("world_calendar",),
+            what="Global Desk economic calendar (Part 8): Nasdaq's economic calendar (yesterday and the next 14 days, actual, consensus and prior), the "
+                 "Fed, ECB and Bank of Japan meeting dates from their own pages, and the Cleveland Fed's inflation nowcast, into econ_events; "
+                 "release-day reads for the figures as they come (world/calendar.py)"),
+        # Global Desk Part 11 (docs/WORLD.md D89-D92, task #641): the India pre-open brief and the evening wrap. Light: FinLit's own tables only and at
+        # most one AI call per provider. Two editions a day, every day (weekends and holidays too, marked as such): from 07:50 IST, after the sector
+        # job's last start (07:30) and before NSE's 09:00 pre-open, and from 20:30 IST, after the flows job's evening run. The probe owes a morning
+        # edition until 15:30 (a busy or restarted server) and an evening one until midnight; an edition already stored is kept.
+        # weight_mb 170: the whole worker process peaked at 161 MB (7.1 s, most of it imports; the brief itself 0.34 s) on a local copy (LIMIT_POLICY).
+        Job("world-brief", ("refresh-world-brief", "--max-minutes", "3"), priority=24, max_runtime_min=8, weight_mb=170,
+            windows=(W("MORNING", 6, not_before=(7, 50)), W("AFTER_CLOSE", 6, not_before=(20, 30))), probe="world-brief", min_gap_min=10,
+            sla=Sla("hours", 14), catchup=False, owns=("world_brief",),
+            what="Global Desk India pre-open brief and evening wrap (Part 11): GIFT Nifty or the overnight India signal, the US close and India's funds "
+                 "and ADRs in New York, Asia, Brent, the FBIL rupee and the US 10-year, the prior session's FPI and DII flows, the night's top stories "
+                 "with how each reaches India and the day's calendar (evening: the Nifty 50 close, breadth and sector medians from FinLit's own "
+                 "stores, what the world did and the next day's calendar), each figure with its source and as-of, into world_briefs; an optional "
+                 "AI-assisted summary through the router's brief task, checked, the template its floor (world/brief.py)"),
+        # Global Desk Part 19 (docs/WORLD.md D117-D120, task #648): alerts on new market-moving stories that reach a member's saved feeds, holdings
+        # and watchlists, and the daily (from 21:00 IST, after the evening wrap) and Sunday weekly exposure digests. Rules only; it follows the tagger's
+        # 10-minute pace. While world_desk or world_alerts is off it still runs and records "held: ... off", and sends or stores nothing else.
+        Job("world-alerts", ("refresh-world-alerts", "--max-minutes", "3"), priority=28, max_runtime_min=6, weight_mb=170, interval_min=10,
+            sla=Sla("hours", 1), catchup=False,
+            what="Global Desk alerts and exposure digests (Part 19): each new story the market gate keeps that reaches a member's saved feed, holding or "
+                 "watchlist stock (Part 18's links, Part 13's figures, Part 9's channel rules), one alert a story a member, quiet hours and a daily "
+                 "number, every text through the alert wording check; the daily and weekly digests by holding and by driver; opt-in e-mail through "
+                 "the designed mail (world/alerts_job.py). Held while world_desk or world_alerts is off"),
+        Job("world-entities", ("refresh-world-entities", "--max-minutes", "12"), priority=27, max_runtime_min=18, weight_mb=250, windows=(W("NIGHT", 20),),
+            sla=Sla("hours", 30),
+            what="Global Desk entity dictionary (Part 2): NSE's company rename files, the entities and aliases rebuilt from FinLit's tables and the curated "
+                 "file, Wikidata's names in 16 languages, GDELT's organisation names into the unresolved log (world/entities_job.py)"),
+        # Global Desk Part 23 (docs/WORLD.md): the AI router's daily canary. 14:10 IST is early in every provider's day (Gemini turns over at 13:30 IST
+        # in winter, 12:30 in summer; Workers AI at 05:30) and after the morning brief, so the one call a provider costs never touches the brief's reserve.
+        Job("ai-canary", ("run-ai-canary", "--max-minutes", "4"), priority=62, max_runtime_min=8, weight_mb=60, daily_at=(14, 10),
+            sla=Sla("hours", 30),
+            what="AI router canary: a fixed set of five headlines through each enabled provider (one batched call each), scored; a provider whose "
+                 "score drops is demoted to the end of every order (ai/canary.py). With no key set it records \"no provider configured\""),
+        # Global Desk Part 12 (docs/WORLD.md D77, task #637): the gold set scored nightly with the dictionary and rules the server holds, so a change
+        # in the names, the aliases or the driver taxonomy that loses tags shows in Console > World health and the admin bell the same evening.
+        # Rules only, no outside request; 21:40 IST is before the NIGHT window and outside the sector job's morning hours.
+        Job("world-gold", ("refresh-world-gold", "--max-minutes", "2"), priority=62, max_runtime_min=5, weight_mb=120, daily_at=(21, 40),
+            sla=Sla("hours", 30),
+            what="Global Desk gold set (Part 12): the 300 labelled stories of finlit/world/gold_set.txt run through the entity dictionary and the "
+                 "impact rules the server holds now; precision and recall for driver tags, entity links and India relevance stored in world_gold_runs "
+                 "with the versions (world/gold.py). A score under a floor is an admin alert, never a failed run. Then the desk's housekeeping (Part 16, "
+                 "world/retention.py): audit rows kept 400 days, run logs 90 days, rows a published card or story still needs never deleted"),
+        # Global Desk Part 24 (docs/WORLD.md): heavy batch work offloaded to free runners. This job only decides and asks: in the NIGHT window it
+        # sends each offloaded task to its runner (GitHub's workflow_dispatch), expires runs that miss their deadline and, when the runner had its
+        # chance and did not deliver (or no key is set), computes the task's reduced version here (world betas: the 100 largest companies, seconds).
+        # The offloaded tasks themselves show in /api/jobs/status beside this one (class "offload", world/offload/ledger.py).
+        Job("offload-dispatch", ("offload-dispatch", "--max-minutes", "3"), priority=26, max_runtime_min=8, weight_mb=150, interval_min=30,
+            sla=Sla("hours", 2), catchup=False, deploy_hold_exempt=True, honours_pause=False,
+            what="Global Desk offloaded compute: sends each offloaded task (world betas of Indian companies) to GitHub Actions in the NIGHT window, "
+                 "expires runs past their deadline and, when the runner did not deliver, computes the reduced version on the server (world/offload/dispatch.py)"),
+        # Global Desk Part 14a (docs/WORLD.md D65-D68, task #590): factor statistics. Like offload-dispatch it only decides and asks, for one task,
+        # factor-betas: on weekday nights it sends the task to GitHub Actions, expires a run past its deadline and, when the runner did not deliver,
+        # computes the reduced version here (the 35 sectors and the 100 largest companies). Its promise is one snapshot after each trading day.
+        # weight_mb 200: the reduced run's measured peak was 164 MB for the whole job process (7.2 s) on a production-sized store (LIMIT_POLICY).
+        # Part 14b (docs/WORLD.md D85-D88, task #639) adds analog-stats (analogs and event studies) to the same job: both reduced runs in one
+        # process peaked at 176 MB (9.5 s), so the weight stays 200.
+        Job("impact-stats", ("impact-stats", "--max-minutes", "3"), priority=26, max_runtime_min=8, weight_mb=200, interval_min=30,
+            time_rule=WEEKDAY_NIGHTS, sla=Sla("session", 16), catchup=False, deploy_hold_exempt=True, honours_pause=False,
+            what="Global Desk factor statistics (Part 14a): sends the factor-betas task (how the 35 sectors and the 500 largest companies moved with "
+                 "15 world series over 250 and 750 sessions, with Newey-West errors, R squared, sign stability, N and sample period) to GitHub Actions "
+                 "on weekday nights, expires a run past its deadline and, when the runner did not deliver, computes the sectors and the 100 largest "
+                 "companies on the server (world/offload/factors.py); and, after it, the analog-stats task (Part 14b: what the 35 sectors did against the Nifty 500 after past episodes of sharp moves in Brent, the US 10-year yield, the rupee and the broad dollar, and around US FDA alerts, tariff announcements and peers' guidance cuts), the same way, with the 35 sectors on the server (world/offload/analogs.py)"),
+        # Global Desk Part 13b (docs/WORLD.md D81-D84, task #638): cited extraction. On weekday nights it reads stored annual reports (new ones
+        # first, within a month of being stored, then the 500 largest companies by market value), chooses the pages by keyword and table cues,
+        # asks the AI router's extract task for figures with exact quotes, and stores only the quote-checked ones as waiting rows for review.
+        # A used-up free quota makes it wait for the next window (status "waiting"), never a failed run. weight_mb 150: pages and one answer.
+        Job("exposure-extract", ("exposure-extract", "--max-minutes", "10"), priority=27, max_runtime_min=15, weight_mb=150, interval_min=30,
+            time_rule=WEEKDAY_NIGHTS, sla=Sla("hours", 96), catchup=False, deploy_hold_exempt=True, honours_pause=False,
+            what="Global Desk cited extraction (Part 13b): reads stored annual reports on weekday nights (each new one within a month, then the "
+                 "500 largest companies), chooses pages by keyword and table cues for segment and geographic revenue, exports, imports, FX and "
+                 "hedging, customer concentration, US FDA sites, foreign-currency borrowings and pricing, asks the AI router for figures with "
+                 "exact quotes and keeps only quote-checked figures as waiting rows for review (world/exposure_extract.py)"),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
-            interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows-nse", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
+            interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
             what="Macro & Sector Outlook: sector scores from the stored macro, flows and commodity series (database only; also when new data arrives)"),
-        Job("flows-nse", ("refresh-flows", "--only", "nse"), priority=19, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 1.5, (19, 10)), W("MORNING", 6)),
-            sla=Sla("hours", 30), owns=("flows",), what="the exchange's own FII/DII figures for the latest session"),
+        # flows-nse (the exchange's same-day FII/DII report on its own) was retired by the owner's written decision of 28 Nov 2026: NSE's Akamai refuses
+        # AWS and Cloudflare, so it failed every run. The `flows` job below keeps asking NSE on every run (its `nse` step: the same-day figure whenever
+        # NSE answers) and NSDL gives the official figures every day; a refused NSE step leaves `flows` "partial", which is a success. docs/JOBS.md.
         Job("flows", ("refresh-flows",), priority=21, max_runtime_min=20, weight_mb=100, windows=(W("AFTER_CLOSE", 1.5, (19, 10)), W("MORNING", 6)),
-            sla=Sla("hours", 30), owns=("flows",), what="FII/DII flows (NSDL, NSE archive files)"),
+            sla=Sla("hours", 30), owns=("flows",), what="FII/DII flows: NSDL (official, every day), NSE's same-day report whenever NSE answers, NSE archive files",
+            # task #564: one extra run as soon as this code reaches the jobs container, to keep NSDL's own figures beside NSE's (probe "flows" says yes
+            # only until that run has succeeded); the windows above are unchanged
+            probe="flows", min_gap_min=30),
+        # Task #562 (6 Dec 2026): NSDL's fortnightly sector-wise FPI report, for FinLit AI's "which sector turned, and who bought". Its own small job so
+        # the `flows` job's daily run is never longer or riskier: one list page and at most 8 report pages a run, newest first, two seconds apart,
+        # none already read; after the evening flows run and again in the morning. A failure leaves every other job (flows included) untouched.
+        Job("fpi-sectors", ("refresh-fpi-sectors", "--max-reports", "8", "--max-minutes", "4"), priority=84, max_runtime_min=8, weight_mb=80,
+            windows=(W("AFTER_CLOSE", 20, (20, 30)), W("MORNING", 20)), sla=Sla("hours", 72),
+            what="FPI flows by sector: NSDL's fortnightly sector-wise report, the fortnights not yet read (about 13 months kept), newest first, a few pages a run"),
         Job("history-probe", ("history-probe",), priority=85, max_runtime_min=15, weight_mb=100, windows=(W("NIGHT", 144),), sla=Sla("hours", 400),
             what="read-only count of yearly statements per source"),
         Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=60, windows=(W("NIGHT", 144), W("MORNING", 144)), sla=Sla("hours", 400),

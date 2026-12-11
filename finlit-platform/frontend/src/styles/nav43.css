@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Task #499: the navigation of developer file 43 (1 Dec 2026): the side menu with hover flyouts, All pages, the top bar with mega menus, the i tooltips,
+   the toast, the plan avatars and the account menu, and the signed-in header (Part C). Colours are the site's own tokens (--bg, --s1, --s2, --s3, --text,
+   --muted, --faint, --border, --border-strong, --gold: the pack's first ten) plus the pack's new ones (css/finlit-nav-tokens.css), prefixed --ui-nv- so
+   nothing else on the site is touched. Type sizes: the site's one scale (docs/TYPE-SCALE.md, task #227: no text under 12px) wins over the pack's
+   11px labels and 9.5 to 12.5px badges and lines, each taken to the nearest step (12, 13); the serif titles 17 and 15 to 18 and 16. Class prefix nv- (checked unused before). Markup: components/nav/*. Tests: components/nav/nav43.test.tsx.
+   Layers: the header 40, menus, the account menu and the search panel the popover layer (400), toasts 500.
+   ========================================================================== */
+/* The tokens (light and dark) are in styles/ui-tokens.css, the one place a raw colour may be written (task #310's UI check). */
+
+/* ---- the shell's columns: the side menu 92px (+20px margin), All pages 300px, the top bar none ---- */
+@media (min-width: 861px) {
+  .shell.nv-shell { grid-template-columns: minmax(0, 1fr); }
+  .shell.nv-shell.is-side { grid-template-columns: 112px minmax(0, 1fr); }
+  .shell.nv-shell.is-side:has(> .nv-side.is-all) { grid-template-columns: 320px minmax(0, 1fr); }
+}
+.nv-side { display: contents; }
+
+/* ---- the panels (side menu and All pages): 22px under the header (styles/sidebar.css), radius 18, --s1, a hairline and --shadow-panel; they scroll inside ---- */
+.nv-panel { position: sticky; z-index: 30; align-self: start; box-sizing: border-box; margin: 22px 0 22px 20px; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--ui-nv-shadow-panel); font-family: var(--font-sans); }
+.nv-scroll { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.nv-fade { position: absolute; left: 1px; right: 1px; bottom: 1px; height: 30px; border-radius: 0 0 var(--r-card) var(--r-card); pointer-events: none; opacity: 0;
+  background: linear-gradient(to bottom, transparent, var(--s1)); transition: opacity 140ms ease; }
+.nv-fade.is-on { opacity: 1; }
+.nv-rail { width: 92px; }
+.nv-rail .nv-scroll { display: flex; flex-direction: column; gap: 2px; padding: 10px 8px 12px; scrollbar-width: none; }
+.nv-rail .nv-scroll::-webkit-scrollbar { display: none; }
+
+/* the pill on top: Open All pages, Move the menu to the top bar (32 x 28 each) */
+.nv-pill { display: flex; justify-content: center; gap: 2px; padding: 3px; margin: 0 0 8px; border-radius: var(--r-ctl); background: var(--s2); }
+.nv-pill-b { width: 32px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease; }
+.nv-pill-b:hover, .nv-pill-b[aria-expanded="true"] { background: var(--s1); color: var(--text); }
+
+/* the 12 items: 56px, a 42 x 32 tile with a 19px stroke icon, the word under it at 11/13 */
+.nv-ri { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; padding: 2px 0 3px; cursor: pointer;
+  color: var(--muted); font: 500 12px/14px var(--font-sans); text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.nv-rt { position: relative; width: 42px; height: 32px; flex: none; display: grid; place-items: center; border-radius: var(--r-ctl); transition: background-color 140ms ease, color 140ms ease; }
+.nv-rl { max-width: 100%; white-space: nowrap; }
+.nv-ri:hover .nv-rt { background: var(--s2); color: var(--text); }
+.nv-ri.is-open .nv-rt, .nv-ri[aria-expanded="true"] .nv-rt { background: var(--s3); color: var(--text); }
+.nv-ri.is-here .nv-rt { background: var(--ui-nv-ink); color: var(--ui-nv-ink-fg); box-shadow: 0 2px 6px -1px var(--ui-nv-tile-shadow); }
+.nv-ri.is-here { color: var(--text); font-weight: 600; }
+.nv-dot { position: absolute; top: 1px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--ui-nv-dot); box-shadow: 0 0 0 2px var(--s1); }
+/* task #624 MF-03: the rail holds 13 items (Help is the 13th), so it steps down with the window's height and all 13 show to about 740px; shorter still,
+   the menu scrolls inside with its fade. Measured at 1366 wide: 900px high was 20px over (Help cut), 762px was 26px over. */
+@media (min-width: 861px) and (max-height: 959px) {
+  .nv-rail .nv-scroll { gap: 0; }
+  .nv-ri { min-height: 52px; }
+}
+/* a short window: 48px items with no gap and a 28px tile */
+@media (min-width: 861px) and (max-height: 859px) {
+  .nv-rail .nv-scroll { gap: 0; padding-top: 8px; }
+  .nv-ri { min-height: 48px; gap: 2px; padding: 2px 0 4px; }
+  .nv-rt { height: 28px; }
+}
+/* shorter: 44px items and a 24px tile (the 19px icon still fits) */
+@media (min-width: 861px) and (max-height: 799px) {
+  .nv-rail .nv-scroll { padding: 6px 8px 8px; }
+  .nv-ri { min-height: 44px; gap: 1px; padding: 1px 0 2px; }
+  .nv-rt { height: 24px; }
+}
+
+/* ---- flyouts (beside the side menu and All pages) ---- */
+/* task #630 (point 8): one step under the popover layer, so a page's (i) explanation (.pop, 400) opens above an open flyout, never under it */
+.nv-fly { position: fixed; z-index: calc(var(--z-popover, 400) - 1); box-sizing: border-box; background: var(--s1); color: var(--text); border: 1px solid var(--border);
+  font-family: var(--font-sans); letter-spacing: -.1px; box-shadow: var(--ui-nv-shadow-menu); }
+.nv-fly { width: 296px; max-height: calc(100dvh - 84px); overflow-y: auto; padding: 8px; border-radius: var(--r-card); }
+.nv-catch { position: fixed; inset: 0; z-index: calc(var(--z-popover, 400) - 2); background: transparent; }
+.nv-head { display: flex; align-items: flex-start; gap: 12px; padding: 8px 8px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--ui-nv-hair); }
+.nv-head-tile { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--ui-nv-gold-soft); color: var(--ui-nv-gold-text);
+  box-shadow: inset 0 0 0 1px var(--ui-nv-gold-edge); }
+.nv-head-t { min-width: 0; display: grid; gap: 2px; }
+.nv-head-t b { font: 600 18px/22px var(--font-serif); color: var(--text); }
+.nv-head-t small { font: 400 13px/17px var(--font-sans); color: var(--faint); }
+.nv-head.is-small { align-items: center; gap: 10px; padding: 2px 2px 10px; margin: 0; border: 0; }
+.nv-head.is-small .nv-head-tile { width: 26px; height: 26px; border-radius: var(--r-ctl); }
+.nv-head.is-small .nv-head-t b { font-size: var(--fs-16); line-height: 20px; }
+.nv-rows { display: grid; gap: 2px; }
+.nv-item { display: flex; align-items: center; min-width: 0; }
+.nv-row { all: unset; box-sizing: border-box; flex: 1 1 auto; min-width: 0; min-height: 38px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--r-ctl);
+  color: var(--text); font: 500 14px/20px var(--font-sans); letter-spacing: -.1px; cursor: pointer; text-decoration: none; transition: background-color 140ms ease; }
+.nv-row:hover { background: var(--s2); }
+.nv-row[aria-current="page"] { background: var(--ui-nv-gold-soft); box-shadow: inset 2px 0 0 var(--ui-nv-gold-line); font-weight: 600; }
+.nv-row-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nv-new, .nv-count { flex: none; font-style: normal; font-weight: 600; line-height: 1; }
+.nv-new { padding: 2px 5px; border-radius: var(--ui-r-mark); background: var(--ui-nv-new-bg); color: var(--ui-nv-new-fg); font-size: var(--fs-12); letter-spacing: .06em; text-transform: uppercase; }
+.nv-count { padding: 2px 7px; border-radius: var(--ui-r-pill); background: var(--ui-nv-count-bg); color: var(--ui-nv-white); font-size: var(--fs-12); letter-spacing: .2px; }
+.nv-gold { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ui-nv-gold-dot); }
+/* the i: a 24px circle with a serif italic i; its glyph always readable, its ring quiet until the row is hovered or focused */
+.nv-i { margin-right: 6px; cursor: pointer; background: var(--s1); border: 1px solid var(--ui-info-ring); color: var(--ui-info-ink); transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+.nv-item:hover .nv-i, .nv-item:focus-within .nv-i, .nv-i[aria-expanded="true"] { border-color: var(--ui-info-ink); color: var(--text); }   /* task #508: still stronger than the resting ring */
+/* task #630 (point 16): on hover the i inverts to the tooltip's dark fill with a light glyph; the row's hover rule (.nv-item:hover .nv-i) used to win and
+   paint the glyph the colour of the fill, so it disappeared */
+.nv-i:hover, .nv-item:hover .nv-i:hover { background: var(--pop-bg); border-color: var(--pop-bg); color: var(--ui-nv-white); }
+@media (hover: none) { .nv-i { border-color: var(--ui-info-ring); } }
+/* task #630 (point 16): the site's one dark tooltip (the page's .pop: --pop-bg with light text) in both themes; it was cream in the dark theme */
+.nv-tip { position: fixed; z-index: calc(var(--z-popover, 400) + 10); box-sizing: border-box; max-width: 240px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--pop-bg); color: var(--ui-nv-white);
+  font: 400 13px/18px var(--font-sans); box-shadow: var(--ui-nv-shadow-menu); animation: nv-fade-in 140ms ease; }
+.nv-tip::before { content: ""; position: absolute; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); border-radius: var(--ui-r-mark); }
+.nv-tip.is-right::before { left: -4px; top: calc(50% - 5px); }
+.nv-tip.is-below::before { top: -4px; right: 13px; }
+
+/* ---- All pages: 300px, every section and page ---- */
+.nv-all { width: 300px; padding: 14px 8px 0; }
+.nv-all.is-float { position: fixed; left: 20px; top: calc(var(--shell-top-h, 65px) + 22px); margin: 0; z-index: calc(var(--z-popover, 400) - 3); box-shadow: var(--ui-nv-shadow-menu); }
+.nv-scrim { position: fixed; inset: 0; z-index: calc(var(--z-popover, 400) - 4); background: var(--ui-nv-scrim); }
+.nv-all-h { display: flex; align-items: center; gap: 2px; padding: 0 2px 10px 8px; }
+.nv-all-t { flex: 1; margin: 0; font: 600 18px/24px var(--font-serif); color: var(--text); }
+.nv-sq { width: 32px; height: 32px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease; }
+.nv-sq:hover { background: var(--s2); color: var(--text); }
+.nv-find { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; box-sizing: border-box; margin: 0 0 10px; padding: 0 8px 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl);
+  background: var(--s1); color: var(--faint); font: 400 14px/1 var(--font-sans); cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; }
+.nv-find:hover { border-color: var(--border-strong); background: var(--s2); }
+.nv-find span { flex: 1; text-align: left; }
+.nv-find kbd { flex: none; padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--ui-r-mark); background: var(--s1); color: var(--muted); font: 500 12px/1.3 var(--font-sans); }
+.nv-all .nv-scroll { padding: 0 0 16px; }
+.nv-all-list { display: grid; gap: 2px; }
+.nv-sec-b { all: unset; box-sizing: border-box; width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-radius: var(--r-ctl); cursor: pointer;
+  color: var(--text); font: 500 14px/20px var(--font-sans); letter-spacing: -.1px; text-decoration: none; transition: background-color 140ms ease; }
+.nv-sec-b:hover, .nv-sec-b.is-preview { background: var(--s2); }
+.nv-st { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); }
+.nv-sec-b.is-here { font-weight: 600; }
+.nv-sec-b.is-here .nv-st { background: var(--ui-nv-ink); color: var(--ui-nv-ink-fg); }
+.nv-sn { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nv-chev { flex: none; color: var(--faint); transition: transform 200ms var(--ui-nv-ease); }
+.nv-sec.is-open .nv-chev { transform: rotate(90deg); }
+.nv-sec-p { display: grid; gap: 2px; margin: 2px 0 8px 15px; padding-left: 2px; border-left: 1px solid var(--border); }
+.nv-sec-p .nv-row { padding: 6px 8px; }
+.nv-sec-p .nv-row[aria-current="page"] { margin-left: -3px; }
+
+/* ---- Task #553: the top bar (.nv-topbar), its menus (.nv-mega), the plan avatar and chip, the account menu (.nv-acct), the Upgrade button and the
+   signed-in header (.top.nv-hd) are gone with the old header: the one header of every page is components/header (styles/flh.css). ---- */
+/* ---- the toast: bottom centre, 340px, --tip-bg, a gold tick, Undo ---- */
+.nv-toast { position: fixed; left: 50%; bottom: 26px; z-index: var(--z-toast, 500); transform: translateX(-50%); width: 340px; max-width: calc(100vw - 32px); box-sizing: border-box;
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--r-ctl); background: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg); font: 500 14px/20px var(--font-sans);
+  box-shadow: var(--ui-nv-shadow-menu); animation: nv-toast-in 200ms var(--ui-nv-ease); }
+.nv-toast span { flex: 1; }
+.nv-toast-tick { color: var(--ui-nv-gold-line); flex: none; }
+.nv-toast button { border: 0; background: none; padding: 2px 4px; color: var(--ui-nv-gold-line); font: 600 14px/1 var(--font-sans); cursor: pointer; border-radius: var(--ui-r-mark); }
+@media (max-width: 860px) { .nv-toast { bottom: calc(var(--ui-bar-h, 56px) + 16px); } }
+
+/* ---- search: a page row (task #499, Part I): a 40px tile with the section's icon, the name (15/600), one line ---- */
+.gs-row.k-page { grid-template-columns: auto minmax(0, 1fr) auto; }
+.gs-row.k-page.is-grouped { grid-template-columns: auto minmax(0, 1fr); }
+.gs-row.k-page .gs-t { font-size: var(--fs-16); font-weight: 600; }
+.gs-row.k-page .gs-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gs-ptile { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--ui-nv-gold-soft); color: var(--ui-nv-gold-text); box-shadow: inset 0 0 0 1px var(--ui-nv-gold-edge); }
+.gs-ptile.is-big { width: 52px; height: 52px; border-radius: var(--r-ctl); }
+.gs-tag.t-page { color: var(--ui-nv-gold-text); border-color: var(--ui-nv-gold-edge); }
+.gs-pre-desc { margin: 0; font-size: var(--fs-14); line-height: 1.45; color: var(--muted); }
+.gs-pre-page .gs-open { margin-top: 4px; }
+.gs-tabs em.gs-tab-new { background: var(--ui-nv-new-bg); color: var(--ui-nv-new-fg); margin-left: 4px; }
+
+/* ---- motion: menus fade in and drop 6px over 200 ms; panels slide in 6px; nothing moves under reduced motion ---- */
+.nv-in { animation: nv-in 200ms var(--ui-nv-ease); }
+/* task #630 (point 17): a flyout is opaque from its first frame: it only drops into place (no fade, so the page never shows through it) */
+.nv-fly.nv-in { animation: nv-fly-in 200ms var(--ui-nv-ease); }
+.nv-side-in { animation: nv-side 200ms var(--ui-nv-ease); }
+@keyframes nv-in { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes nv-side { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@keyframes nv-fade-in { from { opacity: 0; } }
+@keyframes nv-fly-in { from { transform: translateY(-6px) scale(.985); } to { transform: none; } }
+@keyframes nv-toast-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .nv-in, .nv-side-in, .nv-tip, .nv-toast { animation: none; }
+  .nv-fly.nv-in { animation: none; }
+  .nv-chev, .nv-row, .nv-rt, .nv-fade { transition: none; }
+}
+
+/* ---- focus: every control shows a 2px gold outline, 2px off ---- */
+:is(.nv-ri, .nv-pill-b, .nv-row, .nv-i, .nv-sq, .nv-find, .nv-sec-b, .nv-toast button):focus-visible {
+  outline: 2px solid var(--ui-nv-gold-line); outline-offset: 2px; }
+.nv-ri:focus-visible { outline-offset: -2px; border-radius: var(--r-ctl); }
+
+/* ---- print: no menu, no flyout, no tooltip, no toast; the page takes the whole width ---- */
+@media print {
+  .nv-panel, .nv-fly, .nv-tip, .nv-toast, .nv-scrim, .nv-catch { display: none !important; }
+  .shell.nv-shell { grid-template-columns: minmax(0, 1fr) !important; }
+}

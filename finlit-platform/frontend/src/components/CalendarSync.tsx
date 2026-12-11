@@ -9,6 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiSend } from "../lib/api";
 import { useAuthMaybe } from "../lib/auth";
 import { Icon } from "../lib/icons";
+import { dateFormat } from "../lib/format";
 import "../styles/calendar-sync.css";
 
 export type CalFeed = { url: string; webcal: string; google: string; email: string | null; name: string; lastReadAt: string | null; holds: string[]; note: string };
@@ -54,7 +55,7 @@ function MemberCalendar() {
           <a href={d.webcal}>Open in my calendar app</a>
           <button type="button" onClick={reset} disabled={busy}>{busy ? "Replacing…" : "Replace the address"}</button>
         </div>
-        <p className="cs-note">{d.note}{d.lastReadAt ? ` Last read by your calendar ${new Date(d.lastReadAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}.` : ""}</p>
+        <p className="cs-note">{d.note}{d.lastReadAt ? ` Last read by your calendar ${dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(d.lastReadAt))}.` : ""}</p>
         {err && <p className="cs-err" role="alert">{err}</p>}
       </div>}
     </div>

@@ -2,6 +2,8 @@
 // a count or a range of the page's own figures. No React here. Information only, not investment advice.
 import { ordinal } from "../components/diversification/wording";
 import type { Meta, Mode, PageObject, Reading, SizeCode } from "./types";
+import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 export { ordinal };
 export const MINUS = "−";
@@ -49,7 +51,7 @@ export function sizeLine(page: PageObject, metas: Meta[], compact = false): stri
   const absent = compact ? [] : (["L", "M", "S", "X"] as const).filter((k) => !c[k]).map((k) => `no ${SIZE_PLURAL[k]}`);
   const bits = [...present, ...absent];
   if (c.U) bits.push(`${c.U} of unknown size`);
-  return `${plural(sectors, "sector")} · ${bits.join(", ")}`;
+  return `${plural(sectors, "sector")} · ${capFirst(bits.join(", "))}`;
 }
 
 /** Share of the list (percent) held by one cell of the sector and size table. */
@@ -95,4 +97,4 @@ export function squarify<T>(items: Item<T>[], box: Rect): (Rect & { data: T })[]
 }
 
 /** "30 Oct 2026" from an ISO date. */
-export const dateText = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export const dateText = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));

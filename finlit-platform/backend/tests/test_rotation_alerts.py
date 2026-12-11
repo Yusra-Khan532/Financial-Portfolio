@@ -63,13 +63,14 @@ def release(tmp_path, monkeypatch):
     sd.clear_cache()
 
 
-async def test_alerts_go_to_silver_watchlists_once_per_week_and_follow_the_preferences(app, release):  # noqa: F811
-    on = await signed_in(app, "rot1@example.com", plan="silver")
+async def test_alerts_go_to_gold_watchlists_once_per_week_and_follow_the_preferences(app, release):  # noqa: F811
+    on = await signed_in(app, "rot1@example.com", plan="gold")
     basic = await signed_in(app, "rot2@example.com", plan="basic")
-    off = await signed_in(app, "rot3@example.com", plan="silver")
+    off = await signed_in(app, "rot3@example.com", plan="platinum")
+    below = await signed_in(app, "rot4@example.com", plan="combined")    # 5 Dec 2026: Sector Rotation is Gold and Platinum only, so no alert below Gold
     await off.put("/api/me/prefs", json={"palette": "gold", "rotationCorner": False})
     lists = {"lists": [{"id": "main", "name": "Main", "symbols": ["SAMBHV"]}], "meta": {}}
-    for m in (on, off):
+    for m in (on, off, below):
         assert (await m.put("/api/me/watchlist", json=lists)).status_code == 200
     pool = app.state.store.pool
     async with pool.acquire() as conn:
@@ -97,7 +98,7 @@ async def test_an_industry_watched_from_its_page_gets_its_alert_once(app, releas
     """"Add to watch" on an industry page (final pages pack 07) saves the industry in prefs.sectorWatch; its weekly alert comes even with no stock of it on a
     watchlist, links to the industry's page, and is not sent twice when a watchlist stock is in the same industry."""
     slug = next(r["slug"] for r in json.loads((release / "rotation" / "_map.json").read_text())["rows"] if r["name"] == "Industrial Products")
-    only = await signed_in(app, "rotw1@example.com", plan="silver")
+    only = await signed_in(app, "rotw1@example.com", plan="platinum")
     both = await signed_in(app, "rotw2@example.com", plan="gold")
     for m in (only, both):
         assert (await m.put("/api/me/prefs", json={"palette": "gold", "sectorWatch": [slug]})).status_code == 200

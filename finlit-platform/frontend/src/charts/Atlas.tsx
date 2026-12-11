@@ -1,13 +1,14 @@
 // The chart lab's drawing kit: hand-built SVG/HTML charts that read the theme tokens, so they follow the light/dark theme and
 // the member's colour palette. Each takes plain arrays; none fetches anything.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, nf, dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 type N = number | null;
 const GRID = "var(--border)", AX = "var(--faint)";
 const W = 720;
 const sgn = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d);
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 
 function Readout({ children }: { children: ReactNode }) { return <div className="rd" aria-live="polite">{children}</div>; }
 
@@ -45,7 +46,7 @@ export function Candles({ t, o, h, l, c, v, ema50, ema200, w: W = 1000 }: { t: s
       <Readout><b>{day(t[i])}</b> <span>O {o[i] != null ? nf(o[i] as number) : "—"}</span> <span>H {h[i] != null ? nf(h[i] as number) : "—"}</span> <span>L {l[i] != null ? nf(l[i] as number) : "—"}</span> <span>C {nf(c[i])}</span> <span>Vol {v[i] != null ? nf(v[i] as number, 0) : "—"}</span></Readout>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Candlestick chart with 50 and 200 day averages and volume" onMouseLeave={() => setHv(null)}>
         {ticks.map((x) => <g key={x}><line x1={pl} x2={W - pr} y1={Y(x)} y2={Y(x)} stroke={GRID} /><text x={pl - 6} y={Y(x) + 3.5} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{nf(x, 0)}</text></g>)}
-        {t.map((d, k) => { if (k % every) return null; return <text key={d} x={X(k)} y={H - 4} textAnchor="middle" fontSize="11" fill={AX}>{new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</text>; })}
+        {t.map((d, k) => { if (k % every) return null; return <text key={d} x={X(k)} y={H - 4} textAnchor="middle" fontSize="11" fill={AX}>{dateFormat({ day: "numeric", month: "short" }).format(new Date(d + "T00:00:00"))}</text>; })}
         {t.map((_, k) => { const up = (c[k] ?? 0) >= (o[k] ?? c[k]), col = up ? "var(--gain)" : "var(--loss)"; const top = Y(Math.max(o[k] ?? c[k], c[k])), bot = Y(Math.min(o[k] ?? c[k], c[k]));
           return <g key={k} opacity={hv == null || hv === k ? 1 : 0.55}>{h[k] != null && l[k] != null && <line x1={X(k)} x2={X(k)} y1={Y(h[k] as number)} y2={Y(l[k] as number)} stroke={col} strokeWidth="1" />}
             <rect x={X(k) - bw / 2} y={top} width={bw} height={Math.max(1, bot - top)} fill={col} />
@@ -71,7 +72,7 @@ export function Histo({ counts, from, binWidth }: { counts: number[]; from: numb
   const label = (i: number) => { const a = from + i * binWidth; return `${i === 0 ? "≤ " : i === n - 1 ? "≥ " : ""}${sgn(i === n - 1 ? a : i === 0 ? a + binWidth : a, 2)}%`; };
   return (
     <div className="mb">
-      <Readout>{hv == null ? <span>Each bar is how many sessions ended in that range.</span> : <><b>{label(hv)}</b> <span>{counts[hv]} sessions · {nf((counts[hv] / total) * 100, 1)}%</span></>}</Readout>
+      <Readout>{hv == null ? <span>Each bar is how many sessions ended in that range.</span> : <><b>{label(hv)}</b> <span>{counts[hv]} sessions · {capFirst(nf((counts[hv] / total) * 100, 1))}%</span></>}</Readout>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Distribution of daily price moves" onMouseLeave={() => setHv(null)}>
         {[0, 0.5, 1].map((k) => <g key={k}><line x1={pl} x2={W - pr} y1={Y(max * k)} y2={Y(max * k)} stroke={GRID} /><text x={pl - 6} y={Y(max * k) + 3.5} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{Math.round(max * k)}</text></g>)}
         {counts.map((x, i) => { const mid = from + (i + 0.5) * binWidth; return <rect key={i} x={X(i) + 0.5} y={Y(x)} width={Math.max(1, bw - 1)} height={H - pb - Y(x)} fill={mid < 0 ? "var(--loss)" : "var(--gain)"} opacity={hv == null || hv === i ? 0.9 : 0.45} onMouseEnter={() => setHv(i)} />; })}

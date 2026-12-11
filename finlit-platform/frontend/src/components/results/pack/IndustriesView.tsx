@@ -24,6 +24,7 @@ import { VerdictCell } from "./ResultsPack";
 import { useNseName } from "../../../lib/taxonomy";
 import "../../../styles/table-grid.css";
 import { coTitle, shortLabel, sortLabel } from "../../../lib/companyLabel";
+import { Icon } from "../../../lib/icons";
 
 export type Ind = { name: string; companies: number; declared: number; withNumbers?: number; medianRevenueYoY?: number | null; medianProfitYoY?: number | null; medianNpmChange?: number | null;
   revenueUpShare?: number | null; profitUpShare?: number | null; marginUpShare?: number | null; beat?: number; judged?: number; beatShare?: number | null; vsMarket?: "Ahead" | "In line" | "Behind" | null;
@@ -98,8 +99,8 @@ function Drawer({ i, rot, pulse }: { i: Ind; rot: RotationRow | undefined; pulse
       <div>
         <p className="sp-cap">Biggest companies that declared</p>
         {q.data?.locked ? <p className="sp-note">Each company's verdict is part of every paid plan.</p> : !rows.length ? <p className="sp-note">{q.isLoading ? "Loading…" : "No company has declared yet."}</p> :
-          <div className="rs-dr-scroll" role="region" aria-label="Biggest companies that declared" tabIndex={0}><table className="sp-tb rs-big kit-grid"><thead><tr>{(["company:Company", "size:Size", "rev:Rev.:r", "profit:Profit:r", "verdict:Verdict"]).map((c) => { const [k, l, cls] = c.split(":"); return <SortTh key={k} k={k} label={l} className={cls} sort={big.sort} onSort={big.toggle} />; })}</tr></thead>
-            <tbody>{big.sorted.map((r) => <tr key={r.symbol}><td><Link to={`/stocks/${r.symbol}#quarter`}><b title={coTitle(r)}>{shortLabel(r)}</b></Link></td><td>{r.cap ?? "–"}</td><td className={"r " + tone(r.revenueYoY)}>{sp(r.revenueYoY)}</td><td className={"r " + tone(r.profitYoY)}>{r.loss && r.profitYoY == null ? "loss" : sp(r.profitYoY)}</td><td>{r.verdict ? <span className={"rs-v rs-v-" + r.verdict.toLowerCase().replace(" ", "")}>{r.verdict}</span> : <VerdictCell r={r} />}</td></tr>)}</tbody></table></div>}
+          <div className="rs-dr-scroll" role="region" aria-label="Biggest companies that declared" tabIndex={0}><table className="sp-tb rs-big kit-grid"><thead><tr>{(["company:Company:fp-l", "size:Size", "rev:Rev.:r", "profit:Profit:r", "verdict:Verdict"]).map((c) => { const [k, l, cls] = c.split(":"); return <SortTh key={k} k={k} label={l} className={cls} sort={big.sort} onSort={big.toggle} />; })}</tr></thead>
+            <tbody>{big.sorted.map((r) => <tr key={r.symbol}><td className="fp-l"><Link to={`/stocks/${r.symbol}#quarter`}><b title={coTitle(r)}>{shortLabel(r)}</b></Link></td><td>{r.cap ?? "–"}</td><td className={"r " + tone(r.revenueYoY)}>{sp(r.revenueYoY)}</td><td className={"r " + tone(r.profitYoY)}>{r.loss && r.profitYoY == null ? "loss" : sp(r.profitYoY)}</td><td>{r.verdict ? <span className={"rs-v rs-v-" + r.verdict.toLowerCase().replace(" ", "")}>{r.verdict}</span> : <VerdictCell r={r} />}</td></tr>)}</tbody></table></div>}
         <Link className="sp-link" to={`/results?view=companies&industry=${encodeURIComponent(i.name)}`}>All {i.declared} companies in {nse(i.name)} →</Link>
       </div>
     </div>
@@ -147,11 +148,11 @@ export function IndustriesView({ inds }: { inds: Ind[] }) {
         <DashCards items={cards} scope="results.groups" cols={4} />
       </DashCardsProvider>}
       {/* task #224 (A2): say that every row opens */}
-      <p className="rs-openhint"><span className="rs-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span><span><b>Every row opens.</b> Click an industry to see how its companies did, the typical company against the market, and its biggest results. Click a heading to sort.</span></p>
+      <p className="rs-openhint"><span className="rs-chev" aria-hidden="true"><Icon name="chevronDown" size={16} /></span><span><b>Every row opens.</b> Click an industry to see how its companies did, the typical company against the market, and its biggest results. Click a heading to sort.</span></p>
       <Scroll label="groups"><table className="sp-tb rs-it kit-grid">
         <thead>
           <tr className="kit-bands"><th aria-hidden="true" /><th colSpan={4} scope="colgroup" className="kit-band kit-b-green">Results this quarter</th><th colSpan={2} scope="colgroup" className="kit-band kit-b-blue">Share prices now</th><th scope="colgroup" className="kit-band kit-b-dark">Together</th></tr>
-          <tr>{H("name", "Group")}{H("vs", "Vs market", undefined, <Tip text="Ahead: its typical company grew revenue and profit faster than the typical listed company. Behind: both slower. In line: in between." />)}
+          <tr>{H("name", "Group", "fp-l")}{H("vs", "Vs market", undefined, <Tip text="Ahead: its typical company grew revenue and profit faster than the typical listed company. Behind: both slower. In line: in between." />)}
             {H("rev", "Revenue growth", "r", <Tip text="The typical company's revenue growth on a year ago." />)}{H("profit", "Profit growth", "r", <Tip text="The typical company's net profit growth on a year ago." />)}
             {H("beat", "Beat their industry", undefined, <Tip text="The share of its declared companies with a Strong or Good result against their industry." />)}
             {H("rot", "Sector Rotation", undefined, <Tip text="Its box on Sector Rotation: its price strength over the last few months and in recent weeks, against the average industry." />)}
@@ -162,7 +163,7 @@ export function IndustriesView({ inds }: { inds: Ind[] }) {
           <Fragment key={i.name}>
             <tr className={"rs-ir" + (on ? " on" : "")} tabIndex={0} aria-expanded={on} aria-controls={on ? id : undefined} aria-label={`${nse(i.name)}: ${on ? "close" : "open"} its details`}
               onClick={(e) => { if (!(e.target as HTMLElement).closest("button, a")) flip(i.name); }} onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(i.name); } }}>
-              <td><span className="rs-iname"><span className="rs-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span><b>{nse(i.name)}</b>{yours.has(nameKey(i.name)) && <em className="rs-yours" title="You hold or follow a company in this group">Yours</em>}</span><small>{i.declared} of {i.companies} declared</small></td>
+              <td className="fp-l"><span className="rs-iname"><span className="rs-chev" aria-hidden="true"><Icon name="chevronDown" size={16} /></span><b>{nse(i.name)}</b>{yours.has(nameKey(i.name)) && <em className="rs-yours" title="You hold or follow a company in this group">Yours</em>}</span><small>{i.declared} of {i.companies} declared</small></td>
               <td>{i.vsMarket === undefined ? "Silver" : i.vsMarket ? <span className={"rs-vm rs-vm-" + i.vsMarket.toLowerCase().replace(" ", "")}>{i.vsMarket}</span> : <span className="rs-na">Too few figures</span>}</td>
               <td className={"r " + signTone(i.medianRevenueYoY)}>{i.medianRevenueYoY === undefined ? "Silver" : sp(i.medianRevenueYoY)}</td><td className={"r " + signTone(i.medianProfitYoY)}>{i.medianProfitYoY === undefined ? "Silver" : sp(i.medianProfitYoY)}</td>
               <td>{i.beatShare === undefined ? "Silver" : i.beatShare == null ? <span className="rs-na">Too few figures</span> : <span className="rs-dw"><span className="t" aria-hidden="true"><i style={{ width: `${Math.min(100, i.beatShare)}%` }} /></span><b>{Math.round(i.beatShare)}%</b></span>}</td>

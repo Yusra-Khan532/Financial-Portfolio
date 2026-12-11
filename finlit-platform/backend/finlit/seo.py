@@ -20,6 +20,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 from .normalize.glossary import TERMS
+from .report_format import day_text
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -59,29 +60,66 @@ PUBLIC: Dict[str, Page] = {
     "compare": Page("Compare Stocks India: Side-by-Side Analysis | FinLit", "Compare listed Indian companies side by side on financials, ratios, growth and FinLit scores to see how they differ.", "Compare stocks", "Put two or more listed Indian companies side by side.", "Compare stocks"),
     "prism": Page("FinLit Prism: Financial Health Rating for Stocks | FinLit", "FinLit Prism rates a company's financial health in four parts from its filings, with the working shown. Information only, not advice.", "FinLit Prism", "A four-part financial health rating for listed companies, from their filings.", "FinLit Prism"),
     "sip-calculator": Page("SIP Calculator: Plan SIP Returns and Step-Up SIPs | FinLit", "Work out what a monthly SIP could grow to, with step-ups, a goal and inflation. A free calculator with clear working. Not a forecast.", "SIP calculator", "Estimate what a monthly SIP could grow to under the rate and years you enter.", "SIP calculator"),
+    # task #439: the XIRR calculator, beside the SIP calculator (free, no sign-in)
+    "xirr-calculator": Page("XIRR Calculator: SIP and Mutual Fund Returns by Date | FinLit", "Work out the yearly return (XIRR) on SIPs, lump sums, top-ups and withdrawals made on different dates, as Excel does. Free, with every cash flow shown.",
+                            "XIRR calculator", "The yearly return on money put in and taken out on different dates, worked out the way Excel's XIRR does.", "XIRR calculator"),
+    # task #474: the Sharpe and Sortino ratio calculators, in the Valuation & SIP calculators group (free, no sign-in)
+    "sharpe-ratio-calculator": Page("Sharpe Ratio Calculator: Return per Unit of Risk | FinLit", "Work out the annualised Sharpe ratio from monthly, weekly or daily returns or prices, with the risk-free rate stated and every step shown. Free.",
+                                    "Sharpe ratio calculator", "The return a series earned above the risk-free rate for each unit of volatility, from its returns or prices, made yearly.", "Sharpe ratio calculator"),
+    "sortino-ratio-calculator": Page("Sortino Ratio Calculator: Return per Unit of Downside | FinLit", "Work out the annualised Sortino ratio from returns or prices: the return above a minimum acceptable return per unit of downside, every step shown. Free.",
+                                     "Sortino ratio calculator", "The return a series earned above a minimum acceptable return for each unit of downside, counting only the falls below it, made yearly.", "Sortino ratio calculator"),
     "eps-calculator": Page("P/E, EPS & PEG Calculator: EPS, P/E and PEG | FinLit", "Work out earnings per share, the P/E ratio and the PEG ratio from profit, share count and price, with every formula shown. Free.", "P/E, EPS & PEG calculator", "Earnings per share, P/E and PEG from profit, share count and price, with the formula shown.", "P/E, EPS & PEG calculator"),
     "dcf": Page("DCF Calculator: Estimate a Company's Value | FinLit", "Build a simple discounted cash flow from the numbers you enter and see how the value changes with each assumption. A scenario tool, not a forecast.", "DCF calculator", "A discounted cash flow calculator where every assumption is yours.", "DCF calculator"),
     "macro": Page("India Macro Indicators: CPI, GDP, Repo Rate Data | FinLit", "India's inflation, growth, interest rates, reserves and more in one place, from MoSPI and RBI releases, with plain-English readings.", "India macro indicators", "Inflation, growth, interest rates and reserves from official releases.", "Macro"),
     "fii-dii": Page("FII and DII Data: Daily Institutional Flows | FinLit", "Daily FII and DII buying and selling in Indian equities, with trends over time and what the flows describe. Information only.", "FII and DII activity", "Daily institutional flows in Indian equities.", "FII and DII"),
     "sectors": Page("Sector Performance India: Sector Pulse and Rotation | FinLit", "See which Indian sectors are strengthening or weakening, how breadth is changing and which companies lead each sector.", "Indian sectors", "Sector states, breadth and leaders across Indian markets.", "Sectors"),
     # task #329 (developer file 29): one page, IPOs, in place of the IPO calendar and All IPOs; /ipo/all redirects to /ipo?view=all (KEEP_QUERY)
-    "ipo": Page("IPOs India: Upcoming IPOs and Every IPO since 2020 | FinLit", "Open, upcoming and recently listed Indian IPOs, and every mainboard and SME IPO since 2020 with listing, subscription and GMP. Information only.", "IPOs",
-                "Open and upcoming Indian IPOs, and every IPO since 2020 with listing and subscription figures.", "IPOs"),
+    "ipo": Page("IPO India: Upcoming IPO and Every IPO since 2020 | FinLit", "Every open, upcoming and recently listed Indian IPO, and every mainboard and SME IPO since 2020 with listing, subscription and GMP. Information only.", "IPO",
+                "The open and upcoming IPO calendar for India, and every IPO since 2020 with listing and subscription figures.", "IPO"),
     # the phone app (docs/MOBILE-APP.md, 25 Nov 2026): the Markets tab's first page, and every tool by group
-    "markets": Page("Markets Today: Nifty 50, Sectors, FII and DII | FinLit", "The Nifty 50 with its returns, India's main indices, sector mood, FII and DII money, IPOs and results this week, the latest filings and world markets.",
-                    "Markets today", "The day's market on one page: indices, sector mood, institutional flows, IPOs, results, filings and world markets. Information only, not investment advice.", "Markets today"),
+    "markets": Page("Markets Today: Nifty 50, Sectors, FII and DII | FinLit", "The Nifty 50 with its returns, India's main indices, sector mood, FII and DII money, IPO and results this week, the latest filings and world markets.",
+                    "Markets today", "The day's market on one page: indices, sector mood, institutional flows, IPO, results, filings and world markets. Information only, not investment advice.", "Markets today"),
     "tools": Page("All FinLit Tools: Screeners, Reports and Calculators | FinLit", "Every FinLit tool in one place: stock and fund screeners, company reports, FinLit Prism, charts, comparisons, and the valuation and SIP calculators.",
                   "All tools", "Every screener, report, chart and calculator on FinLit, grouped by what it is for.", "All tools"),
     "status": Page("Is FinLit Up? Live Status of the Website and Data | FinLit", "Whether FinLit's website and its main data pages are answering right now, checked every minute, with each check's recent record of good answers.", "FinLit status", "Live checks of the website and its main data pages, run every minute.", "Status"),
     "concalls": Page("Concall Monitor: Earnings Call Recordings and Transcripts | FinLit", "Indian companies' earnings calls from their own exchange filings: the date and time, the recording, the transcript and the investor presentation.", "Concall Monitor", "Earnings call recordings, transcripts and investor presentations, from the companies' own filings.", "Concall Monitor"),
     "results": Page("Quarterly Results Calendar: Company Results India | FinLit", "Which Indian companies report results and when, with the numbers once they are out and how they compare with the year before.", "Quarterly results", "Company results calendar and the numbers as they arrive.", "Results"),
-    "funds": Page("Mutual Fund Screener India: Compare Fund Returns | FinLit", "Search and compare Indian mutual funds on returns, cost, size and risk, with Mutual Fund Score. Information only.", "Mutual funds", "Search and compare Indian mutual funds.", "Funds"),
-    "fund-score-screener": Page("Mutual Fund Score: Filter Funds by Score | FinLit", "Filter Indian mutual funds by Mutual Fund Score and the four parts behind it: performance, risk, cost and quality.", "Fund score screener", "Filter mutual funds by Mutual Fund Score and its four parts.", "Fund score screener"),
+    "funds": Page("Mutual Fund Screener India: Compare Fund Returns | FinLit", "Search and compare Indian mutual funds on returns, cost, size and risk, with Mutual Fund Score. Information only.", "Mutual funds", "Search and compare Indian mutual funds.", "Mutual funds"),
+    "fund-score-screener": Page("Mutual Fund Score: Filter Mutual Funds by Score | FinLit", "Filter Indian mutual funds by Mutual Fund Score and the four parts behind it: performance, risk, cost and quality.", "Mutual Fund Score screener", "Filter mutual funds by Mutual Fund Score and its four parts.", "Mutual Fund Score screener"),
     "etfs": Page("ETF List India: Compare ETFs and Index Funds | FinLit", "Indian ETFs and index funds with tracking difference, cost and size, and how each compares with its index.", "ETFs", "Indian ETFs with tracking, cost and size.", "ETFs"),
+    # task #550: SIP Pulse, AMFI's monthly flows and FinLit's sector fund groups (free)
+    "sip-pulse": Page("SIP Pulse: Mutual Fund Flows and Sector Funds | FinLit", "Where India's mutual fund money went last month, which equity categories gained or lost buyers, and how sector fund groups have done. AMFI data.",
+                      "SIP Pulse", "Where India's mutual fund money went last month and how every group of sector funds has done, from AMFI's data. Information only, not investment advice.", "SIP Pulse"),
     "news": Page("Market News: Indian Stocks and Economy | FinLit", "Market news for Indian stocks and the economy, collected in one place with links to the original sources.", "Market news", "Market news with links to the sources.", "News"),
+    # task #535: the FinLit News Journal, world and market news written by the FinLit team; each post is /news/journal/<slug> (render_journal_post)
+    "news/journal": Page("News Journal: World and Market News Explained | FinLit", "World and Indian market news written by the FinLit team in plain English, each post with its sources and dates, beside the live exchange filings.",
+                         "FinLit News Journal", "World and market news written by the FinLit team, each post with its sources and dates. It describes events and markets; it is not a recommendation. Information only, not investment advice.", "News Journal"),
+    # Global Desk Part 0 (task #556, docs/WORLD.md): every source the Global Desk reads, with its credit line, the AI note and Report a problem
+    "world/sources": Page("Global Desk Sources: World News and Market Data | FinLit", "Every source behind FinLit's Global Desk: central banks, exchanges, news coverage and world market data, how often each is read, its limits and its credit line.",
+                          "Global Desk sources", "Every source behind FinLit's Global Desk, with what it is used for, how often it is read, its limits and the credit shown with its data. Information only, not investment advice.", "Global Desk sources"),
+    # Global Desk Part 26 (task #581, docs/WORLD.md D45-D48): the gauges FinLit works out from public sources, each with its inputs and method
+    "world/gauges": Page("FinLit Gauges: Overnight India, Dollar, Imports, Shipping | FinLit", "Gauges FinLit works out from public sources: overnight India, the ADR premium, the dollar, India's import basket, shipping lanes and Nifty volatility, with inputs.",
+                         "FinLit gauges", "Gauges FinLit works out itself from public sources, each with its as-of date, its sources and the day's inputs worked through. Information only, not investment advice.", "FinLit gauges"),
+    # Global Desk Part 7 (task #588, docs/WORLD.md D57-D60): the world markets screen. Public and indexed: market figures with their sources, like the
+    # gauges above and Markets today's World markets section, open to every plan and signed-out readers; it is not behind the world_desk switch.
+    "world/markets": Page("World Markets: Indices, GIFT Nifty, Rupee, Crude | FinLit", "World indices, US futures, GIFT Nifty, the rupee, yields, crude, gold and crypto on one screen, each with its source, delay and time, and how it reaches India.",
+                          "World markets", "World indices, US futures, currencies, rates, commodities, crypto, GIFT Nifty and the US VIX, each with its source, delay, as-of time and a line on how it reaches India. Information only, not investment advice.", "World markets"),
+    # Global Desk Part 12 (task #637, docs/WORLD.md D80): how the desk forms, tags and links stories, its lanes and delays, the gold set's scores
+    # (a method figure, never a market claim) and the corrections log. Public and indexed.
+    "world/methodology": Page("Global Desk Methodology and Corrections | FinLit", "How FinLit's Global Desk forms stories, tags world drivers and links them to India; each lane with its delay and as-of time; the gold set's scores; corrections.",
+                              "Methodology and corrections", "How the Global Desk forms stories, tags them and links them to India, how fresh each lane is, how accurately its tags match a labelled gold set, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
+    # task #621 part D (pack 03): Seasonality and cycles under Markets, public index figures with their source (behind p1_season, on from migration 210)
+    "markets/seasonality": Page("Seasonality and Cycles: Indian Indices by Month | FinLit", "How each Indian index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership turned. Not a forecast.",
+                                "Seasonality and cycles", "Month-by-month returns of Indian indices, sectors and themes, which sectors led in which months, and how leadership turned year to year. It describes the past; it is not a forecast.", "Seasonality and cycles"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
+    # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
+    # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
+    "timeline": Page("News Sentiments: NSE Filings, News and Their Sentiment | FinLit", "Exchange filings, news and investor presentations of listed Indian companies, filtered by date, sentiment and type, with each one's sentiment.",
+                     "News sentiments", "Corporate announcements, company updates and NSE filings, newest first, with the sentiment of their wording and of a company's newest presentation, call transcript and results filing. Information only, not investment advice.", "News sentiments"),
     "glossary": Page("Investing Glossary: 450 Terms in Plain English | FinLit", "450 investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", "443 investing terms in plain English, from A to Z, with formulas.", "Glossary"),
-    "blog": Page("Investing Insights and Explainers | FinLit Blog", "Research notes and explainers on Indian stocks, funds and financial ratios, written to inform and not to advise.", "FinLit blog", "Research notes and explainers.", "Blog"),
+    # task #594: the blog handoff's own title and description (content/blog/build.py build_home)
+    "blog": Page("FinLit Blog: Investing Explained in Plain Language", "Long-form articles on investing, finance and Indian markets: explainers, myth-busters and data reports in plain language. Never a recommendation.",
+                 "Long-form articles on investing, finance and markets", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation.", "Blog"),
     "faq": Page("FinLit FAQs: Scores, Data, Plans and Privacy | FinLit", "Answers to common questions about how FinLit scores companies, where the data comes from, plans and how your data is handled.", "Frequently asked questions", "Answers about scores, data, plans and privacy.", "FAQ"),
     "plans": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
     "pricing": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
@@ -94,6 +132,11 @@ PUBLIC: Dict[str, Page] = {
     "methodology/mf-score": Page("What the Mutual Fund Score Means | FinLit", "What Mutual Fund Score describes, which parts it has and how to read it. Information only, not a recommendation.", "Mutual Fund Score: how to read it", "What Mutual Fund Score describes and how to read it.", "Fund score method"),
     "leadership-label": Page("What the FinLit Leadership Labels Mean | FinLit", "What each leadership label on a company page means and how to read it. Describes price strength; not a recommendation.", "What the leadership labels mean", "The meaning of each label.", "Leadership labels"),
     "learn/sector-signals": Page("How to Read Sector Pulse: States and Breadth | FinLit", "A step-by-step guide to the sector states, the breadth bars and the leader flags on the FinLit sector pages, and what each one describes.", "How to use Sector Pulse", "Reading the states, breadth bars and leader flags.", "Sector Pulse guide"),
+    "learn/fno-academy": Page("F&O Academy: Futures and Options Lessons with Quizzes | FinLit", "Free lessons on Indian futures and options: margins, option Greeks, open interest, volatility, payoff diagrams, costs, taxes and SEBI's F&O rules, with quizzes.",
+                              "F&O Academy", "Ten short modules on how exchange-traded futures and options work in India, each lesson with a worked example in rupees and a quiz. Education only; F&O carries a high risk of loss. Information only, not investment advice.", "F&O Academy"),
+    # task #640: FinLit Learn, the hub of the sector, industry and economy docs; each doc is /learn/sectors/... or /learn/economy/... (render_learn_doc)
+    "learn": Page("FinLit Learn: Sector, Industry and Economy Docs | FinLit", "Living docs on India's sectors, industries and economy: what each business is, the numbers that move it, what changed and its sources, each dated.",
+                  "FinLit Learn", "Docs on Indian sectors, industries and the economy, each section opening with a one-line answer and every number with its date and source. Information only, not investment advice.", "Learn"),
     "learn/sector-rotation": Page("How to Read Sector Rotation: Four Corners | FinLit", "A step-by-step guide to the four corners of the sector rotation chart and the rotation rank, and what each position describes.", "How to use Sector Rotation", "Reading the four corners and the rotation rank.", "Sector Rotation guide"),
     "legal/terms": Page("Terms of Use of the FinLit Website | FinLit Ventures", "The terms for using the FinLit Ventures website: who we are, what the information is and is not, accuracy, plans and liability.", "Terms of use", "The terms for using this website.", "Terms"),
     "legal/privacy": Page("Privacy Notice: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy notice", "What we collect and why.", "Privacy"),
@@ -105,9 +148,25 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "query-builder", "premium", "portfolio", "feedback", "forum", "graphs", "advanced-score-screener", "outlook", "results/quarter", "funds/screener", "funds/compare",
            "funds/insights", "etfs/compare", "etfs/compare-index-funds", "sectors/rotation", "sectors/capital-goods", "research/stress-lab", "reverse-valuation",
            "discovery",      # task #260: the old address of Discover, now a redirect to /discover
+           "world/drivers",  # Global Desk driver library (task #580): behind the world_desk switch until the desk opens (Part 6), never indexed before
+           "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
+           "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
+           "world/brief",     # Global Desk India pre-open brief and evening wrap (task #641, Part 11): members only, behind the world_desk switch
+           "world/sectors",   # Global Desk sector heat and analog explorer (task #642, Part 17): behind the world_desk switch and the Gold tier, never indexed
+           "world/alerts",    # Global Desk saved feeds, alerts and preferences (task #648, Part 19): members only, behind world_desk and world_alerts
+           "world/digest",    # Global Desk exposure digest (task #648, Part 19): a member's own digest, never indexed
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
-PARAM_PREFIXES = ("ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name")   # superinvestors/name: one filed name as written (task #289)
+PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)
+
+# Task #473: a fund's full list of its plans and similar funds (/funds/<code>/similar). A real address, kept out of search results: it is a list made from
+# the fund's own page and the scheme list, not content of its own.
+FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the code itself, as for /funds/<code>
+# Task #535: a News Journal post (/news/journal/<slug>); a real page only while the post is published.
+JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>); a real page only
+# while the doc is published (web.py asks finlit.learn).
+LEARN_DOC = re.compile(r"^learn/(?:sectors|economy)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
 
 
 # Addresses that moved for good: answered with a 301 to the new address before anything else (web.py), and never listed in the sitemap. The query string is
@@ -124,6 +183,11 @@ REDIRECTS: Dict[str, str] = {
     # task #317 (developer file 23, 22 Nov 2026): two pages taken off the site
     "commodities": "/macro",                 # Commodity prices -> India economy (free; it still shows crude and the rupee)
     "premium/fundamentals": "/research",     # Company financials -> the Company report (its Financials section carries a company's financials)
+    # task #449 Gold check (29 Nov 2026): the stock page's "Open Sector Rotation" link (task #390, PR #963) pointed here; the page is /sectors/rotation
+    "sector-rotation": "/sectors/rotation",
+    # task #640: the two Learn doc families have no page of their own; their bare addresses open the Learn hub
+    "learn/sectors": "/learn",
+    "learn/economy": "/learn",
 }
 
 
@@ -148,9 +212,14 @@ def clean(path: str) -> str:
     return "/".join(p for p in path.strip("/").split("/") if p)
 
 
+# Private at this exact address only: the pages under it are classified on their own. Task #591 (Global Desk Part 6): /world, the desk itself,
+# behind the world_desk switch until the desk opens, while /world/sources and /world/gauges stay public pages.
+PRIVATE_EXACT = ("world",)
+
+
 def is_private(path: str) -> bool:
     p = clean(path)
-    return any(p == x or p.startswith(x + "/") for x in PRIVATE)
+    return p in PRIVATE_EXACT or any(p == x or p.startswith(x + "/") for x in PRIVATE)
 
 
 def is_known(path: str) -> Optional[bool]:
@@ -161,6 +230,12 @@ def is_known(path: str) -> Optional[bool]:
     if p.startswith("stocks/") and p.count("/") == 1 or p.startswith("glossary/") and p.count("/") == 1:
         return None
     if p.startswith("funds/") and p.count("/") == 1 and p.split("/")[1].isdigit():
+        return None
+    if FUND_SIMILAR.match(p):
+        return True
+    if JOURNAL_POST.match(p):           # task #535: one News Journal post; answered only when it is published (web.py looks it up)
+        return None
+    if LEARN_DOC.match(p):              # task #640: one Learn doc; answered only when it is published (web.py looks it up)
         return None
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
@@ -182,7 +257,7 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
     org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "areaServed": {"@type": "Country", "name": "India"},
-                           "sameAs": ["https://www.linkedin.com/company/finlitventures/"],
+                           "sameAs": ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"],   # task #549: the footer's two profiles
                            "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     if (today or date.today()) >= FOUNDED:
@@ -197,21 +272,29 @@ class Rendered:
     body: str
     robots: str
     title: str
+    location: Optional[str] = None   # task #542 (item 14): set on a 301; web.py answers with a redirect to it, the query string kept
 
 
-def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website") -> str:
+def moved(location: str) -> Rendered:
+    """Task #542 (item 14): this address moved for good to `location` (a 301; the query string is kept by web.py)."""
+    return Rendered(301, "", "", "noindex", "", location)
+
+
+def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: str = OG_IMAGE, extra: str = "") -> str:
     url = base + ("/" + path if path else "/")
     robots = "index, follow, max-image-preview:large, max-snippet:-1" if index else "noindex, nofollow"
     tags = [f"<title>{_e(title)}</title>", f'<meta name="description" content="{_e(desc)}">', f'<meta name="robots" content="{robots}">']
     if index:
         tags.append(f'<link rel="canonical" href="{_e(url)}">')
         tags.append(f'<link rel="alternate" hreflang="en-IN" href="{_e(url)}"><link rel="alternate" hreflang="x-default" href="{_e(url)}">')
-        img = base + OG_IMAGE
+        img = base + image
         tags += [f'<meta property="og:type" content="{og_type}">', f'<meta property="og:site_name" content="{SITE_NAME}">', f'<meta property="og:locale" content="en_IN">',
                  f'<meta property="og:title" content="{_e(title)}">', f'<meta property="og:description" content="{_e(desc)}">', f'<meta property="og:url" content="{_e(url)}">',
                  f'<meta property="og:image" content="{_e(img)}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
                  '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{_e(title)}">', f'<meta name="twitter:description" content="{_e(desc)}">',
                  f'<meta name="twitter:image" content="{_e(img)}">']
+    if extra:
+        tags.append(extra)
     for block in ld:
         tags.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     return "\n".join(tags)
@@ -275,6 +358,8 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
 
 def render_static(base: str, path: str) -> Rendered:
     p = clean(path)
+    if p == "blog":
+        return render_blog_home(base)
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])]
     return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, [pg.intro, pg.description, DISCLAIMER], NAV, p), "index", pg.title)
@@ -289,6 +374,11 @@ def render_private(base: str, path: str) -> Rendered:
 def render_generic(base: str, path: str) -> Rendered:
     """An address with a value in it whose content is checked inside the app (a fund, a blog post, a legal document): a real head from the section, no content block."""
     p = clean(path)
+    if FUND_SIMILAR.match(p):   # task #473: a real page, never indexed
+        title = f"All plans and similar funds | {BRAND}"
+        return Rendered(200, _head(base, p, title, "Every plan and option of a mutual fund and comparable funds of other fund houses, with NAVs. Information only.", False, []), "", "noindex", title)
+    if p.startswith("blog/") and blog_article(p.split("/", 1)[1]):
+        return render_blog_article(base, blog_article(p.split("/", 1)[1]))  # type: ignore[arg-type]
     section = p.split("/")[0]
     parent = PUBLIC.get(section) or PUBLIC.get(p.rsplit("/", 1)[0])
     if p.startswith("legal/") and p in PUBLIC:
@@ -350,14 +440,17 @@ def _pct(v: Any) -> str:
 
 
 def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
-    """One mutual fund plan: its name, AMC, category and the latest NAV and returns the stored data holds. Only an active scheme is offered to search engines."""
+    """One mutual fund plan: its name, AMC, category and the latest NAV and returns the stored data holds. Only an active scheme is offered to search engines.
+    Task #542 (item 14): an ETF has one page, /etfs/<symbol>; its AMFI scheme code (/funds/<code>) moves there for good."""
+    if row.get("etf"):
+        return moved(f"/etfs/{quote(str(row['etf']), safe='')}")
     name, amc, cat = row["name"], row["amc"], row["category"]
     plan = " ".join(x for x in (row.get("plan") if row.get("plan") != "Unspecified" else "", row.get("option_class") if row.get("option_class") != "Other" else "") if x)
     title = f"{name} NAV, Returns and Details | {BRAND}"
     if len(title) > 70:
         title = f"{name[:46].rsplit(' ', 1)[0].rstrip(' &,-')} NAV and Returns | {BRAND}"      # cut at a whole word
     nav = row.get("nav")
-    nav_txt = f"Latest NAV Rs {nav:,.4f} on {row['nav_date'].isoformat()}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
+    nav_txt = f"Latest NAV Rs {nav:,.4f} on {day_text(row['nav_date'])}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
     desc = f"{name}: {cat} from {amc}. {nav_txt} Returns, risk and holdings described from public data. Information only, not investment advice."
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "..."
@@ -570,7 +663,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
             if tid and tid in TERMS:
                 links.append(f"/glossary/{tid}")
                 links_seen.add(tid)
-            rows.append(f"<tr><th scope=\"row\">{_term_link(tid, METRIC_NAMES[k])}</th><td>{_e(_metric_value(k, m[k]['v']))}</td><td>{_e(_period(m[k]['p']))}</td></tr>")
+            per = (say_day(_day(f.get("priceDay"))) or _period(m[k]["p"])) if m[k]["p"] == "Today" else _period(m[k]["p"])   # task #631 DC1: "Today" names the quote's day
+            rows.append(f"<tr><th scope=\"row\">{_term_link(tid, METRIC_NAMES[k])}</th><td>{_e(_metric_value(k, m[k]['v']))}</td><td>{_e(per)}</td></tr>")
     if rows:
         h.append(f"<h2>{_e(short)} key figures</h2><table><thead><tr><th scope=\"col\">Figure</th><th scope=\"col\">Value</th><th scope=\"col\">Period</th></tr></thead><tbody>{''.join(rows)}</tbody></table>")
 
@@ -623,7 +717,9 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     if "pe" in m:
         qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
     if "market_cap" in m:
-        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore, the share price times the number of shares."))
+        cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
+        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
+                   + ", the share price times the number of shares."))
     if od.get("mix", {}).get("promoters"):
         qa.append((f"How much of {short} do its promoters own?", f"Promoters held {od['mix']['promoters'][0]:.2f}% of {short} in the shareholding pattern for {od['asOf']}."))
     if qa:
@@ -652,7 +748,9 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     f = facts or {}
     short = short_name(name)
     m = f.get("metrics") or {}
-    price_day = _day(f.get("priceAsOf")) or _day(f.get("priceDay"))
+    # task #631 DC1: the figures are dated by the quote they come from (its own day); the report's build day was used first, so a price
+    # refreshed on a later day read as the build day's
+    price_day = _day(f.get("priceDay")) or _day(f.get("priceAsOf"))
     year = f" {price_day.year}" if price_day and m else ""
     title = f"{short} Share Price, Financials, Results & Analysis{year} | {BRAND}"
     for alt in (f"{short} Share Price, Financials & Results{year} | {BRAND}", f"{short} Share Price & Financials{year} | {BRAND}", f"{sym} Share Price & Financials{year} | {BRAND}"):
@@ -725,6 +823,152 @@ def render_term(base: str, term_id: str) -> Optional[Rendered]:
     return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"), _body(t["term"], paras + [DISCLAIMER], [("All glossary terms", "/glossary")] + NAV[:5]), "index", title)
 
 
+JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "
+                      "Information only, not investment advice.")
+
+
+def render_journal_post(base: str, post: Dict[str, Any]) -> Rendered:
+    """A published News Journal post (task #535): its own title, standfirst, writer, dates, body text and sources, the same words the page shows.
+    `post` is finlit.newsjournal.published_for_seo()."""
+    path = f"news/journal/{post['slug']}"
+    title = f"{post['title']} | FinLit News Journal"
+    if len(title) > 75:
+        title = f"{post['title'][:66].rstrip()}... | {BRAND}" if len(post["title"]) > 66 else f"{post['title']} | {BRAND}"
+    summary = post.get("summary") or ""
+    desc = summary if len(summary) <= 160 else summary[:157].rsplit(" ", 1)[0] + "..."
+    published, updated = post.get("publishedAt"), post.get("updatedAt")
+    article: Dict[str, Any] = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": post["title"][:110], "description": desc, "url": f"{base}/{path}",
+                               "mainEntityOfPage": f"{base}/{path}", "author": {"@type": "Person", "name": post.get("author") or SITE_NAME},
+                               "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/", "logo": {"@type": "ImageObject", "url": base + OG_IMAGE}},
+                               "image": base + OG_IMAGE, "isAccessibleForFree": True, "articleSection": post.get("region") or "Global"}
+    if published:
+        article["datePublished"] = published
+    if updated:
+        article["dateModified"] = updated
+    if post.get("tags"):
+        article["keywords"] = ", ".join(post["tags"])
+    srcs = [s for s in post.get("sources") or [] if s.get("url")]
+    if srcs:
+        article["citation"] = [{"@type": "CreativeWork", "name": s.get("title") or s["url"], "url": s["url"]} for s in srcs[:10]]
+    ld = [_crumbs(base, [("News", "/news"), ("News Journal", "/news/journal"), (post["title"], "/" + path)]), article]
+
+    def day(iso: Any) -> str:
+        return say_day(_day(str(iso)[:10])) if iso else ""
+    parts = [f"By {post['author']}" if post.get("author") else "", f"Published {day(published)}" if published else "",
+             f"updated {day(updated)}" if updated and str(updated)[:10] != str(published or "")[:10] else "", post.get("region") or ""]
+    byline = " · ".join(x for x in parts if x)
+    lead = "".join(f"<p>{_e(p)}</p>" for p in post.get("paragraphs") or [])
+    if srcs:
+        lead += "<h2>Sources</h2><ul>" + "".join(
+            f'<li><a href="{_e(s["url"])}" rel="noopener nofollow" target="_blank">{_e(s.get("title") or s["url"])}</a>'
+            f'{_e(" · " + s["publisher"]) if s.get("publisher") else ""}{_e(" · " + s["date"]) if s.get("date") else ""}</li>' for s in srcs) + "</ul>"
+    lead += '<p><a href="/news/journal">More from the FinLit News Journal</a> · <a href="/news">News and filings</a></p>' + f"<p>{_e(JOURNAL_DISCLAIMER)}</p>"
+    body = _body(post["title"], [summary, byline] if summary else [byline], NAV[:5], path, lead=lead,
+                 lead_links=("/news/journal", "/news", "more from the finlit news journal", "news and filings"))
+    return Rendered(200, _head(base, path, title, desc or post["title"], True, ld, "article"), body, "index", title)
+
+
+# ---------------------------------------------------------------------------------------------------------------- FinLit Learn docs (task #640)
+
+def _plain(html: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", html or "").split())
+
+
+def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
+    """A published Learn doc as a signed-out visitor receives it (finlit.learn.api.doc_payload): the free sections in full, each opening with its one-line
+    answer; a paid section's text is never in this HTML (spec 3: paid sections are not sent to crawlers). "Questions people ask" carries FAQPage data."""
+    path = clean(page["to"])
+    name = page["title"]
+    title = f"{name}: {page.get('eb') or 'FinLit Learn'} | FinLit"
+    if len(title) > 75:
+        title = f"{name} | FinLit Learn"
+    first = next((s for s in page["sections"] if not s.get("locked") and s.get("lead")), None)
+    desc = _plain(first["lead"]) if first else f"{name}: a FinLit Learn doc."
+    desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0] + "..."
+    trail = [(c["name"], c["to"]) for c in page.get("breadcrumb") or [] if c.get("to")] + [(name, "/" + path)]
+    ld: List[Dict[str, Any]] = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "Article", "headline": name[:110], "description": desc,
+                                                        "url": f"{base}/{path}", "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"},
+                                                        **({"dateModified": page["as_of"]} if page.get("as_of") else {})}]
+    faq = next((s for s in page["sections"] if s["key"] == "faq" and not s.get("locked") and s.get("body_html")), None)
+    if faq:
+        qa = re.findall(r"<summary>([\s\S]*?)</summary>([\s\S]*?)</details>", faq["body_html"])
+        if qa:
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage",
+                       "mainEntity": [{"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in qa[:10]]})
+    lead = ""
+    for s in page["sections"]:
+        if s.get("locked") or s.get("held") or s.get("writing"):
+            continue
+        lead += f'<h2 id="{_e(s["key"])}">{_e(s["title"])}</h2>' + (f"<p><b>{_e(_plain(s.get('lead')))}</b></p>" if s.get("lead") else "")
+        text = _plain(s.get("body_html") or "")
+        if text:
+            lead += f"<p>{_e(text[:1500])}</p>"
+    lead += f'<p><a href="/learn">FinLit Learn</a></p><p>{_e(page.get("disclaimer") or "Information only, not investment advice.")}</p>'
+    body = _body(name, [page.get("eb") or "", desc], NAV[:5], path, lead=lead, lead_links=("/learn", "finlit learn"))
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), body, "index", title)
+
+
+# ---------------------------------------------------------------------------------------------------------------- the blog (task #594)
+
+BLOG_PUBLISHER = {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT, "logo": {"@type": "ImageObject", "url": _SITE_ROOT + "/brand/finlit-ventures-logo-light.png"}}
+BLOG_DISCLAIMER = "Information and education only. Not investment advice and not a recommendation to buy, sell or hold any security or fund. FinLit Ventures is not registered with SEBI as an investment adviser or research analyst."
+
+
+def blog_article(slug: str) -> Optional[Dict[str, Any]]:
+    """One of the handoff's articles (finlit/blog_articles.py, written from content/blog/build.py), or None."""
+    from .blog_articles import ARTICLES
+    return next((a for a in ARTICLES if a["slug"] == slug), None)
+
+
+def _blog_time(day: str) -> str:
+    return f"{day}T09:00:00+05:30"     # the handoff's publishing time, India time
+
+
+def render_blog_home(base: str) -> Rendered:
+    """/blog: the handoff's title, description, Blog and BreadcrumbList JSON-LD, and a crawler copy that lists every article."""
+    from .blog_articles import ARTICLES
+    pg = PUBLIC["blog"]
+    arts = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "FinLit blog", "url": f"{base}/blog", "description": "Explainers, myth-busters and thought pieces on investing, in plain language.",
+           "publisher": BLOG_PUBLISHER, "inLanguage": "en-IN",
+           "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"{base}/blog/{a['slug']}", "datePublished": _blog_time(a["date"]), "image": f"{base}/blog/og/{a['slug']}.png"} for a in arts]},
+          _crumbs(base, [("Blog", "/blog")])]
+    lead = "<h2>Latest articles</h2><ul>" + "".join(
+        f'<li><a href="/blog/{_e(a["slug"])}">{_e(a["title"])}</a> · {_e(a["cat"])} · {_e(say_day(_day(a["date"])))}<br>{_e(a["description"])}</li>' for a in arts) + "</ul>"
+    extra = f'<link rel="alternate" type="application/rss+xml" title="FinLit blog" href="{_e(base)}/blog/rss.xml">'
+    body = _body(pg.h1, [pg.intro, "Information only, not investment advice. FinLit Ventures is not registered with SEBI as an investment adviser or research analyst."], NAV, "blog", lead=lead)
+    return Rendered(200, _head(base, "blog", pg.title, pg.description, True, ld, image="/blog/og/blog.png", extra=extra), body, "index", pg.title)
+
+
+def render_blog_article(base: str, a: Dict[str, Any]) -> Rendered:
+    """/blog/<slug>: the handoff's head for one article (its title, description, canonical, Open Graph and Twitter tags with its own share image,
+    and the three JSON-LD blocks: Article or Report, BreadcrumbList, FAQPage), and a crawler copy of the article's own words: the summary, every
+    section, the questions, the sources and the disclaimer."""
+    path = f"blog/{a['slug']}"
+    url = f"{base}/{path}"
+    title = f"{a['seoTitle']} | {BRAND}"
+    image = f"/blog/og/{a['slug']}.png"
+    when = _blog_time(a["date"])
+    art: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Report" if a["type"] == "report" else "Article", "headline": a["title"], "description": a["description"],
+                           "image": [base + image], "datePublished": when, "dateModified": when,
+                           "author": {"@type": "Organization", "name": "FinLit research team", "url": f"{base}/blog"}, "publisher": BLOG_PUBLISHER,
+                           "mainEntityOfPage": url, "articleSection": a["cat"], "keywords": a["keywords"], "inLanguage": "en-IN", "isAccessibleForFree": True,
+                           "citation": [s["url"] for s in a["sources"]]}
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in a["faq"]]}
+    ld = [art, _crumbs(base, [("Blog", "/blog"), (a["cat"], "/blog?cat=" + quote(a["cat"]).replace("%20", "+")), (a["title"], "/" + path)]), faq]
+    extra = (f'<meta name="keywords" content="{_e(a["keywords"])}"><meta property="article:published_time" content="{when}">'
+             f'<meta property="article:section" content="{_e(a["cat"])}"><link rel="alternate" type="application/rss+xml" title="FinLit blog" href="{_e(base)}/blog/rss.xml">')
+    lead = "<h2>In 30 seconds</h2><ul>" + "".join(f"<li>{_e(x)}</li>" for x in a["summary"]) + "</ul>"
+    for sec in a["sections"]:
+        lead += f'<h2 id="{_e(sec["id"])}">{_e(sec["heading"])}</h2>' + "".join(f"<p>{_e(x)}</p>" for x in sec["paragraphs"])
+    lead += "<h2>Questions people ask</h2>" + "".join(f"<h3>{_e(f['q'])}</h3><p>{_e(f['a'])}</p>" for f in a["faq"])
+    lead += "<h2>Sources</h2><ol>" + "".join(f'<li>{_e(s["publisher"])}, <a href="{_e(s["url"])}" rel="noopener" target="_blank">{_e(s["title"])}</a>, {_e(s["date"])}.</li>' for s in a["sources"]) + "</ol>"
+    lead += f'<p><a href="/blog/pdf/{_e(a["slug"])}.pdf">Download this article as a PDF</a> · <a href="/blog">More from the FinLit blog</a></p><p>{_e(BLOG_DISCLAIMER)}</p>'
+    byline = f"FinLit research team · {say_day(_day(a['date']))} · {a['cat']}"
+    body = _body(a["title"], [a["dek"], byline], NAV[:5], path, lead=lead, lead_links=("/blog", "more from the finlit blog"))
+    return Rendered(200, _head(base, path, title, a["description"], True, ld, "article", image=image, extra=extra), body, "index", title)
+
+
 def not_found(base: str) -> Rendered:
     return Rendered(404, _head(base, "", f"Page not found | {BRAND}", "This page does not exist.", False, []), "", "noindex", "Page not found")
 
@@ -748,7 +992,8 @@ def inject(index_html: str, r: Rendered) -> str:
 
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
-def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = ()) -> str:
+def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
+                journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = ()) -> str:
     seen = set()
     rows: List[str] = []
 
@@ -761,7 +1006,16 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     for p in PUBLIC:
         if p == "pricing":
             continue                                  # the same page as /plans, which is the one listed
-        add(p, today, "weekly" if p in ("", "news", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
+        add(p, today, "weekly" if p in ("", "news", "news/journal", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
+    for slug, changed in journal:                     # task #535: each published News Journal post, dated by its last change
+        if JOURNAL_POST.match(f"news/journal/{slug}"):
+            add(f"news/journal/{slug}", changed, "monthly", "0.6")
+    for slug in learn:                                # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
+        if LEARN_DOC.match(clean(slug)):
+            add(clean(slug), today, "weekly", "0.7")
+    from .blog_articles import ARTICLES as BLOG
+    for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
+        add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
     for code in funds:
         add(f"funds/{code}", today, "weekly", "0.5")
     for lt in letters:

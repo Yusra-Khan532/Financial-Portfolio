@@ -4,9 +4,12 @@ For one holding (its lots and its scheme's latest figures):
   invested   sum of the lots' money paid. A lot with no cost makes the holding's cost UNKNOWN (None with the reason), never 0.
   current    units x latest NAV, with the NAV's own date shown; a scheme with no NAV has no current value (reason given).
   gain       current - invested, and gain / invested in percent; only when the cost is known and above zero.
-  xirr       the yearly rate that sets the dated cash flows to zero (finlit.mf.xirr: the spreadsheet's XIRR): every lot's money out on its purchase date,
-             the current value in on the NAV date. Needs every lot dated and costed, no date after the NAV date, and the earliest purchase at least a year
-             before the NAV date (an annualised rate over a few weeks says nothing). With one lot it is the compound annual growth rate (CAGR).
+  xirr       the yearly rate that sets the dated cash flows to zero (finlit.mf.xirr: the spreadsheet's XIRR). Task #629: every buy's money out on its date,
+             every sale's money in on its date (the sales first in, first out applies, in the platform(s) shown), and the value now in on the NAV date.
+             Worked out on every read of the list, so it follows each add, edit or delete of a buy at once. Needs every buy and sale dated and priced, a
+             NAV, no date after the NAV date, and the first buy at least MIN_XIRR_DAYS before the NAV date (a few days' move, annualised, reads as hundreds
+             of percent); under a year it is still shown, with `xirrDays` so the page can say it is annualised from a short time. With one buy and no
+             sale it is the compound annual growth rate (CAGR). The list's XIRR puts the cash flows of every fund that has them together.
 Every figure that is missing carries its reason in a sibling `...Why` field so the page never shows a bare blank.
 """
 
@@ -19,7 +22,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from ..mf import xirr as mf_xirr
 from .parse import q_money
 
-MIN_XIRR_DAYS = 365
+MIN_XIRR_DAYS = 7          # task #629: was 365, so a fund bought this year never showed one; under a week no yearly rate is shown
 NAV_STALE_DAYS = 7
 
 NO_RETURNS = {
@@ -43,28 +46,52 @@ def pct(numer: Decimal, denom: Decimal, dp: int = 2) -> Optional[float]:
     return None if denom <= 0 else num(numer / denom * 100, dp)
 
 
-def xirr_of(lots: Sequence[Tuple[Decimal, Optional[Decimal], Optional[date]]], current: Optional[Decimal], nav_date: Optional[date]) -> Tuple[Optional[float], Optional[str], str]:
-    """(rate in percent a year, why not, kind 'cagr' | 'xirr')."""
-    kind = "cagr" if len(lots) == 1 else "xirr"
+XirrLine = Tuple[str, Optional[Decimal], Optional[date]]     # (side "buy" | "sell", the amount paid or received, its date)
+
+
+def xirr_of(lines: Sequence[XirrLine], current: Optional[Decimal], nav_date: Optional[date]) -> Dict[str, Any]:
+    """{xirr: percent a year | None, xirrWhy, xirrKind 'cagr' | 'xirr', xirrDays: first buy to the NAV date, _flows: the dated cash flows when every one is
+    known (the list's XIRR adds them up; never sent to the page)}."""
+    buys = [l for l in lines if l[0] == "buy"]
+    sales = [l for l in lines if l[0] != "buy"]
+    out: Dict[str, Any] = {"xirr": None, "xirrWhy": None, "xirrCode": None, "xirrKind": "cagr" if len(buys) == 1 and not sales else "xirr", "xirrDays": None,
+                           "_flows": None}
+
+    def no(code: str, why: str) -> Dict[str, Any]:
+        out.update(xirrCode=code, xirrWhy=why)
+        return out
+    if not buys:
+        return no("no_buy", "No buy is recorded for this fund, so no XIRR can be worked out.")
     if current is None or nav_date is None:
-        return None, "There is no current value yet, so no annual return can be worked out.", kind
-    if any(l[2] is None for l in lots):
-        return None, "Add the purchase date of every purchase to see the XIRR." if len(lots) > 1 else "Add the purchase date to see the XIRR.", kind
-    if any(l[1] is None for l in lots):
-        return None, "The amount paid is not known for every purchase, so no XIRR can be worked out.", kind
-    if any(l[2] > nav_date for l in lots):
-        return None, "A purchase date is after the latest NAV date, so no XIRR can be worked out yet.", kind
-    first = min(l[2] for l in lots)
-    if (nav_date - first).days < MIN_XIRR_DAYS:
-        return None, "Held for under a year: an annualised rate over a short time says little, so only the gain is shown.", kind
-    paid = sum((l[1] for l in lots), Decimal(0))
+        return no("no_nav", "This fund has no value now (no NAV), so no XIRR can be worked out.")
+    if any(l[2] is None for l in lines):
+        return no("no_date", "Add the date of this buy to see the XIRR." if len(lines) == 1 else
+                  "Add the date of every buy" + (" and sale" if sales else "") + " to see the XIRR.")
+    if any(l[1] is None for l in lines):
+        return no("no_price", "Add the buy NAV of this buy to see the XIRR." if len(lines) == 1 else
+                  "Add the buy NAV of every buy" + (" and the NAV of every sale" if sales else "") + " to see the XIRR.")
+    if any(l[2] > nav_date for l in lines):
+        return no("future", "A buy or sale is dated after the latest NAV date, so no XIRR can be worked out yet.")
+    paid = sum((l[1] for l in buys), Decimal(0))
     if paid <= 0:
-        return None, "Nothing was paid for these units, so no XIRR can be worked out.", kind
-    flows = [(l[2].toordinal(), -float(l[1])) for l in lots if l[1] > 0] + [(nav_date.toordinal(), float(current))]
+        return no("nothing_paid", "Nothing was paid for these units, so no XIRR can be worked out.")
+    first = min(l[2] for l in buys)
+    out["xirrDays"] = (nav_date - first).days
+    out["_flows"] = ([(l[2].toordinal(), -float(l[1])) for l in buys if l[1] > 0] + [(l[2].toordinal(), float(l[1])) for l in sales if l[1] > 0]
+                     + [(nav_date.toordinal(), float(current))])
+    x, code, why = _rate(out["_flows"], out["xirrDays"])
+    out.update(xirr=x, xirrCode=code, xirrWhy=why)
+    return out
+
+
+def _rate(flows: List[Tuple[int, float]], days: int) -> Tuple[Optional[float], Optional[str], Optional[str]]:
+    """The yearly rate of dated cash flows, in percent to two places, or None with a short code and the reason."""
+    if days < MIN_XIRR_DAYS:
+        return None, "short", "The first buy is under a week before the latest NAV: too short a time for a yearly rate."
     r = mf_xirr(flows)
     if r is None or r <= -1:
-        return None, "No annual rate fits these cash flows (for example the current value is nil).", kind
-    return round(r * 100, 2), None, kind
+        return None, "no_fit", "No yearly rate fits these buys and the value now."
+    return round(r * 100, 2), None, None
 
 
 def _followed(h: Dict[str, Any], s: Optional[Dict[str, Any]], data_date: Optional[date]) -> Dict[str, Any]:
@@ -78,7 +105,7 @@ def _followed(h: Dict[str, Any], s: Optional[Dict[str, Any]], data_date: Optiona
         "invested": None, "investedWhy": why, "current": None, "currentWhy": why,
         "nav": num(nav, 4) if nav is not None else None, "navDate": nav_date.isoformat() if nav_date else None, "navStale": stale,
         "navNote": ("This NAV is older than the other funds' (from " + nav_date.strftime("%d %b %Y") + ").") if stale and nav_date else None,
-        "gain": None, "gainPct": None, "gainWhy": why, "xirr": None, "xirrWhy": why, "xirrKind": "cagr",
+        "gain": None, "gainPct": None, "gainWhy": why, "xirr": None, "xirrWhy": why, "xirrCode": "no_units", "xirrKind": "cagr", "xirrDays": None,
     }
 
 
@@ -110,8 +137,11 @@ def value_holding(h: Dict[str, Any], s: Optional[Dict[str, Any]], data_date: Opt
         out.update(gain=num(gain), gainPct=pct(gain, invested), gainWhy=None)
     else:
         out.update(gain=None, gainPct=None, gainWhy=(out["currentWhy"] if current is None else out["investedWhy"] if not cost_known else "Nothing was paid for these units, so a percentage gain is not meaningful."))
-    x, why, kind = xirr_of(lots, current, nav_date)
-    out.update(xirr=x, xirrWhy=why, xirrKind=kind)
+    # task #629: the buys and sales in the platform(s) shown (api.holdings_of, book.cash_lines); without them (a direct call) what is left of each buy
+    flows = h.get("flows")
+    lines = ([("sell" if (l.get("side") or "buy") == "sell" else "buy", l["invested"], l["bought_on"]) for l in flows] if flows is not None
+             else [("buy", l[1], l[2]) for l in lots])
+    out.update(xirr_of(lines, current, nav_date))
     return out
 
 
@@ -140,34 +170,44 @@ def summarize(rows: List[Dict[str, Any]], score_locked: bool) -> Dict[str, Any]:
     if valued and len(both) < len(valued):
         notes.append(f"The gain covers {len(both)} of {len(valued)} valued funds: the others have no amount paid.")
     out["notes"] = notes
-    # portfolio XIRR over the funds that can have one (every lot dated and costed, held a year)
+    # task #629: the list's XIRR puts together the cash flows of every fund that has all of them (each buy and sale dated and priced, a NAV), whether or not
+    # that fund alone is old enough for its own; it says how many of the funds with units that is (xirrOf)
     flows: List[Tuple[int, float]] = []
     used = 0
-    for r in valued:
-        if r["xirr"] is None:
-            continue
-        used += 1
-        for l in r["lots"]:
-            if l["invested"] and l["boughtOn"]:
-                flows.append((date.fromisoformat(l["boughtOn"]).toordinal(), -float(l["invested"])))
-        flows.append((date.fromisoformat(r["navDate"]).toordinal(), float(r["current"])))
-    px = mf_xirr(flows) if used else None
-    out["xirr"] = round(px * 100, 2) if px is not None and px > -1 else None
-    out["xirrFunds"] = used
-    out["xirrWhy"] = None if out["xirr"] is not None else ("No fund has a purchase date on every purchase and a year of holding, so no portfolio XIRR is shown." if n else None)
+    for r in rows:
+        if r.get("_flows"):
+            used += 1
+            flows += r["_flows"]
+    out["xirrFunds"], out["xirrOf"] = used, n - followed
+    out["xirrDays"] = (max(d for d, a in flows if a > 0) - min(d for d, a in flows if a < 0)) if used else None
+    if used:
+        out["xirr"], out["xirrCode"], out["xirrWhy"] = _rate(flows, out["xirrDays"])
+    elif not n:
+        out["xirr"], out["xirrCode"], out["xirrWhy"] = None, None, None
+    elif not out["xirrOf"]:
+        out["xirr"], out["xirrCode"], out["xirrWhy"] = None, "no_units", "Add units, a buy NAV and a date to see the XIRR."
+    else:
+        codes = {r.get("xirrCode") for r in rows if not r.get("followed")}
+        one = next(iter(codes)) if len(codes) == 1 else None      # every fund misses the same thing: say that thing
+        out["xirr"], out["xirrCode"] = None, one or "mixed"
+        out["xirrWhy"] = {"no_date": "Add the date of each buy to see the XIRR.", "no_price": "Add the buy NAV of each buy to see the XIRR.",
+                          "no_nav": "Your funds have no NAV yet, so no XIRR can be worked out.",
+                          "future": "A buy or sale is dated after the latest NAV date, so no XIRR can be worked out yet."}.get(
+                              one or "", "No fund has every buy dated and priced, with a NAV, yet: add the dates and buy NAVs to see the XIRR.")
     if score_locked:
         out["score"] = {"locked": True, "value": None, "label": None, "why": None}
     else:
         finals = [(r["score"]["final"], dec(r["current"]) if r["current"] is not None else Decimal(1)) for r in rows if r.get("score") and r["score"].get("final") is not None and (r["current"] is not None or not valued)]   # followed funds only: every fund counts the same
         scored = len(finals)
         n_eff = n if not valued else n - followed       # beside funds that have a value, followed ones stay out of the weighted score
+        left = n - n_eff                                 # task #493 (C3): how many funds with no units the score leaves out, said on the page
         if n_eff and scored == n_eff and sum(w for _, w in finals) > 0:
             tot = sum(w for _, w in finals)
             val = round(float(sum(Decimal(str(f)) * w for f, w in finals) / tot), 1)
-            out["score"] = {"locked": False, "value": val, "label": label_of(val), "why": None, "funds": n_eff}
+            out["score"] = {"locked": False, "value": val, "label": label_of(val), "why": None, "funds": n_eff, "leftOut": left}
         else:
             missing = n_eff - scored
-            out["score"] = {"locked": False, "value": None, "label": None, "funds": scored,
+            out["score"] = {"locked": False, "value": None, "label": None, "funds": scored, "leftOut": left,
                             "why": f"{missing} of {n_eff} funds {'has' if missing == 1 else 'have'} no score, so a portfolio score is not shown." if n_eff else None}
     return out
 

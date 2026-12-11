@@ -1,31 +1,60 @@
 // Mutual Fund Score cell of a table row (funds list, ETF list): the number with its colour band and label; a lock below Gold; the specific reason where there is no score.
+import { useRef } from "react";
+import { useInfoPop } from "../components/Info";
 import { Icon } from "../lib/icons";
 import "../styles/task374.css";   // task #374: the "i" on a missing score
 import { GROWTH_SCORE_LABEL, PLAN_SCORE_NOTE } from "../lib/mf";
 import { bandOf, partTip, scoreText, wordBand, type ScoreItem } from "../lib/mfScore";
+import { FundScoreBadge, fundBadgeParts } from "../components/ScoreBadge";
 import "../styles/mf.css";
 import "../styles/task358.css";   // task #358: the four parts in the score cell
 import "../styles/task371.css";   // task #371: a bigger score and parts; each part names itself on hover, focus or tap (task #378: its figure too, below the letters)
 
 /** Task #374 (team, 24 Nov 2026): a missing score shows an "i"; hovering, focusing or tapping it names why, in the team's words first ("Missing data from
  *  AMFI", or for an ETF "Scoring not available"), then the specific reason. */
-export const missingScoreTip = (etf: boolean, reason: string) => `${etf ? "Scoring not available" : "Missing data from AMFI"}. ${reason}`;
+export const missingScoreHead = (etf: boolean) => (etf ? "Scoring not available" : "Missing data from AMFI");
+import { InfoButton } from "../components/InfoButton";
+import { capFirst } from "../lib/dots";
+export const missingScoreTip = (etf: boolean, reason: string) => `${missingScoreHead(etf)}. ${reason}`;
+
+/** Task #440 (team, 28 Nov 2026: "'i' box is getting hidden inside the columns"): the explanation was a CSS box drawn inside the score's table cell. A
+ *  stopped scheme's cells are faded with opacity (mf.css, mfscreen.css), and opacity makes every cell its own layer, so the next cells (NAV, returns) and
+ *  the frozen Scheme column were painted over the box, the box was faded too, and on a phone the table's sideways-scroll box cut it off. The i now opens
+ *  the site's shared explanation popover (components/Info.tsx: drawn once at the page's top level, fixed, placed whole inside the window by
+ *  lib/floating.ts), so no cell, column or scroll box can cover or cut it. Hover, keyboard focus and a tap open it, as for every other i; Escape closes it;
+ *  a tap keeps it open until a tap outside it (task #398). */
+function NoScoreI({ head, reason }: { head: string; reason: string }) {
+  const show = useInfoPop();
+  const touch = useRef(false);
+  const g = { key: "mf-noscore", label: head, what: reason };
+  return <InfoButton className="mf-na-i" data-tip={`${head}. ${reason}`} label={`No score. ${head}. ${reason}`}
+    onPointerDown={(e) => { touch.current = e.pointerType === "touch"; }}
+    onMouseEnter={(e) => show(g, e.currentTarget)} onMouseLeave={() => show(null)} onFocus={(e) => show(g, e.currentTarget)} onBlur={() => show(null)}
+    onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }} />;
+}
 export const isEtfCategory = (category?: string | null) => /\bETFs?\b/i.test(category ?? "");
 
-export function ScoreCell({ item, locked, why, loading = false, etf = false, bare = false }: { item?: ScoreItem; locked: boolean; why: string; loading?: boolean; etf?: boolean;
+export function ScoreCell({ item, locked, why, loading = false, etf = false, bare = false, quietInherited = false }: { item?: ScoreItem; locked: boolean; why: string; loading?: boolean; etf?: boolean;
+  /** task #451 (the Mutual Fund Screener): no "Growth option's score" line under an IDCW row's score (upright like every figure, founder 3 Dec 2026: "Put in a
+   *  uniform way"); task #519 (team, 5 Dec 2026): no small "G" after it either. The words stay in the hover text and for screen readers, and the note under the
+   *  screener's table says an IDCW row's score is its Growth option's. */ quietInherited?: boolean;
   /** task #430 (the Mutual funds list): the figure only, no words under it ("Average", "Growth option's score", "provisional", "not rated"); the words stay
    *  in the cell's hover text and are read out to screen readers. The four part letters stay (the team asked for them, tasks #358 and #378). */ bare?: boolean }) {
   if (locked) return <span className="mf-na" title="The Mutual Fund Score is part of the Gold plan."><Icon name="lock" /><span className="sr-only">Locked: Gold plan</span></span>;
   if (loading && !item) return <span className="mf-na" aria-busy="true"><span className="sr-only">Loading</span>…</span>;
-  if (!item || item.final == null) { const tip = missingScoreTip(etf || !!item?.symbol, item?.reason || why);
+  if (!item || item.final == null) { const isEtf = etf || !!item?.symbol;
     return <span className="mf-na mf-na-x"><span aria-hidden="true">—</span>{item?.status === "NOT RATED" && (bare ? <span className="sr-only">not rated</span> : <small>not rated</small>)}
-      <i className="mf-na-i" tabIndex={0} role="img" data-tip={tip} aria-label={`No score. ${tip}`}>i</i></span>; }
+      <NoScoreI head={missingScoreHead(isEtf)} reason={item?.reason || why} /></span>; }
   const band = bandOf(item.final);
   const inh = item.inherited;   // task #281: an IDCW row shows its same-plan Growth option's score, labelled as that option's
   return <span className="mfs-cell" title={`${inh ? `${GROWTH_SCORE_LABEL} (${inh.name}). ${inh.why} ` : ""}${item.label}${item.status === "PROVISIONAL" ? ", provisional" : ""}. ${PLAN_SCORE_NOTE} Describes the past; not a recommendation.`}>
-    <b className={"mfs-pv b-" + band}>{scoreText(item.final)}</b>
-    {bare ? <span className="sr-only">{item.label}{item.status === "PROVISIONAL" ? ", provisional" : ""}{inh ? `, ${GROWTH_SCORE_LABEL}` : ""}</span>
-      : <><small>{item.label}{item.status === "PROVISIONAL" ? " · provisional" : ""}</small>{inh && <small className="mfs-inh">{GROWTH_SCORE_LABEL}</small>}</>}
+    {/* task #542 (item 54): the one score badge, number then word, a whole number; the Mutual funds list keeps the figure alone (task #430), the same
+        whole number in the same band colour. The badge takes no hover text of its own, so the cell's (which names an IDCW row's Growth option) shows on
+        the number too; an IDCW row's stand-in score keeps its marker (mfs-pv-inh, task #451: upright like every figure). */}
+    {bare ? <><b className={"mfs-pv b-" + band + (inh && quietInherited ? " mfs-pv-inh" : "")}>{fundBadgeParts(item.final, item.label).n}</b>
+      <span className="sr-only">{item.label}{item.status === "PROVISIONAL" ? ", provisional" : ""}{inh ? `, ${GROWTH_SCORE_LABEL}` : ""}</span></>
+      : <><FundScoreBadge score={item.final} label={item.label} provisional={item.status === "PROVISIONAL"} size="sm" title={null}
+        className={inh && quietInherited ? "mfs-pv-inh" : undefined} />{inh && (quietInherited ? <span className="sr-only">, {GROWTH_SCORE_LABEL}</span> : <small className="mfs-inh">{GROWTH_SCORE_LABEL}</small>)}</>}
     <Parts parts={item.pillars} scores={item.pillarScores} /></span>;
 }
 
@@ -40,7 +69,7 @@ export function Parts({ parts, scores }: { parts?: Record<string, string | null>
   if (!parts || !PARTS.some((p) => parts[p.key])) return null;
   const tips = PARTS.map((p) => partTip(p.name, parts[p.key], scores?.[p.key]));
   // the box shows the same words on two lines, the figure on its own ("Performance · Weak" / "42.0 / 100"), so it never breaks inside "42.0 / 100"
-  const tipLines = (t: string) => { const m = /^(\S+) ([\d.]+ \/ 100) · (.+)$/.exec(t); return m ? `${m[1]} · ${m[3]}\n${m[2]}` : t; };
+  const tipLines = (t: string) => { const m = /^(\S+) ([\d.]+ \/ 100) · (.+)$/.exec(t); return m ? `${m[1]} · ${capFirst(m[3])}\n${m[2]}` : t; };
   // title="" keeps the whole cell's long tooltip from stacking on top; focusable, so a keyboard or a tap on a phone shows the box too.
   return (
     <span className="mfs-parts mfs-tip-below" role="group" aria-label={`The four parts. ${tips.join("; ")}.`}>
@@ -52,5 +81,5 @@ export function Parts({ parts, scores }: { parts?: Record<string, string | null>
 export function ScoreChip({ item }: { item?: Pick<ScoreItem, "final" | "label" | "status" | "inherited"> }) {
   if (!item || item.final == null) return null;
   const band = bandOf(item.final);
-  return <span className={"mfs-chip b-" + band} title={`${item.inherited ? GROWTH_SCORE_LABEL : "Mutual Fund Score"} ${scoreText(item.final)}: ${item.label}${item.status === "PROVISIONAL" ? ", provisional" : ""}. ${PLAN_SCORE_NOTE} Describes the past; not a recommendation.`}>{Math.round(item.final)}<span className="sr-only"> {item.label}</span></span>;
+  return <span className={"mfs-chip b-" + band} title={`${item.inherited ? GROWTH_SCORE_LABEL : "Mutual Fund Score"} ${scoreText(item.final)}: ${item.label}${item.status === "PROVISIONAL" ? ", provisional" : ""}. ${PLAN_SCORE_NOTE} Describes the past; not a recommendation.`}>{fundBadgeParts(item.final, item.label).n}<span className="sr-only"> {item.label}</span></span>;
 }

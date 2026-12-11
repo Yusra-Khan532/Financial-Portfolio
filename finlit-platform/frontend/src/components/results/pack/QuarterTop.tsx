@@ -7,6 +7,8 @@ import { Tip } from "../../sectors/pack/Common";
 import { useQuarterResults, type QResp } from "../../../lib/qresults";
 import { longDate, type VSummary } from "../../../lib/resultsPack";
 import { PARTIAL_UNDER, months, quarterTiles, type BySize, type KitTileData, type KitTone, type Prev } from "../../../lib/quarterTiles";
+import { dateFormat } from "../../../lib/format";
+import { capFirst } from "../../../lib/dots";
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 type QItem = QResp["quarters"][number];
@@ -39,10 +41,10 @@ export function QuarterTileSet({ tiles, keys }: { tiles: KitTileData[] | null; k
 export function QuarterNote({ r }: { r: QResp | undefined }) {
   const q = r?.quarter;
   if (!q) return null;
-  const upd = r!.updatedAt ? new Date(r!.updatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : null;
+  const upd = r!.updatedAt ? dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(r!.updatedAt)) : null;
   return <>
     {r!.locked && <p className="sp-note">The growth figures, shares and verdicts are part of every paid plan. <Link to="/plans">See plans</Link>.</p>}
-    <p className="sp-note">Quarter ended {longDate(q.periodEnd)} ({q.fiscal}){upd ? ` · updated ${upd} IST` : ""} · figures in ₹ crore · "typical" is the middle company (the median), so a few extreme results cannot distort it.</p>
+    <p className="sp-note">Quarter ended {longDate(q.periodEnd)} ({q.fiscal}){upd ? ` · Updated ${upd} IST` : ""} · Figures in ₹ crore · "typical" is the middle company (the median), so a few extreme results cannot distort it.</p>
   </>;
 }
 
@@ -62,7 +64,7 @@ const ACCENT: Record<KitTone, TileAccent> = { good: "green", bad: "red", mid: "g
 const PILL: Record<"up" | "down" | "flat", TileTone> = { up: "good", down: "bad", flat: "plain" };
 /** One quarter tile on the shared DropTile (task #193's tile with a dropdown): the (i), the bar, the pill and the By size table. */
 function QTile({ t }: { t: KitTileData }) {
-  return <DropTile testId={"qt-" + t.key} label={<>{t.label}{t.help && <Tip text={t.help} label={`About “${t.label}”`} />}</>} value={t.value} unit={t.of} sub={t.sub}
+  return <DropTile testId={"qt-" + t.key} label={t.label} info={t.help && <Tip text={t.help} label={`About “${t.label}”`} />} value={t.value} unit={t.of} sub={t.sub}
     tone={TONE[t.tone]} accent={ACCENT[t.tone]} pill={t.pill ? { text: t.pill.text, tone: PILL[t.pill.dir] } : null}
     bar={t.bar != null ? <span className="rs-qbarline" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, t.bar))}%` }} /></span> : undefined}
     moreLabel={t.detailLabel} more={t.detail ? <>
@@ -85,7 +87,7 @@ function useDismiss(open: boolean, close: () => void, refs: React.RefObject<HTML
 const Chevron = () => <svg className="rs-qchev" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" /></svg>;
 
 /** "5,165 out · 10 due" */
-const counts = (x: QItem) => `${n0(x.declared)} out${x.due ? ` · ${n0(x.due)} due` : ""}`;
+const counts = (x: QItem) => `${n0(x.declared)} out${x.due ? ` · ${capFirst(n0(x.due))} due` : ""}`;
 
 /** The quarter: one button showing the chosen quarter; its menu lists every quarter with a bar for how many companies it has, and "Partial" under 500.
  *  Escape or a click outside closes it; the arrow keys move between quarters. */
@@ -114,7 +116,7 @@ export function QuarterPicker({ quarters, current, onPick }: { quarters: QItem[]
           const on = x.key === cur.key, partial = x.total < PARTIAL_UNDER;
           return <button key={x.key} type="button" role="option" aria-selected={on} className={"rs-qo" + (on ? " on" : "")} onKeyDown={(e) => key(e, i)}
             onClick={() => { setOpen(false); if (!on) onPick(x.key); btn.current?.focus(); }}>
-            <span className="f"><b>{x.fiscal}</b> · {months(x.label)}</span>
+            <span className="f"><b>{x.fiscal}</b> · {capFirst(months(x.label))}</span>
             <span className="rs-qbar" aria-hidden="true"><i style={{ width: `${Math.max(2, (x.total / max) * 100)}%` }} /></span>
             <span className="c">{counts(x)}</span><span className="pt">{partial ? "Partial" : ""}</span>
           </button>;

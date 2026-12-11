@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 // The Results calendar as the final pages pack draws it (docs/design/finlit-final-pages/10): the view switch, the six KPI tiles, the calendar with declared and due
 // counts, one day's results with the verdict filter and cards, and the week ahead with each company's industry so far.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -56,6 +58,28 @@ describe("Results, the Calendar view (pack 10, 15 Nov changes: task #193; one pa
     expect(within(document.getElementById("rsc-day")!).getByText("Strong").closest(".rs-vd")?.textContent).toBe("StrongRev ▲Profit ▲Margin ▲");
     fireEvent.click(screen.getByRole("button", { name: "Loss · 1" }));
     expect([...document.querySelectorAll("section[aria-labelledby='rs-day'] .rs-t tbody tr")].map((r) => r.querySelector("b")?.textContent)).toEqual(["TATACHEM"]);
+    // task #542 (R1): in every results table (declared and coming up this week) the Company column reads from the left: fp-l on its header and its cells
+    const rsTables = [...document.querySelectorAll("table.rs-t")];
+    expect(rsTables.length).toBeGreaterThan(1);
+    for (const tb of rsTables) {
+      expect([...tb.querySelectorAll("thead th")].find((th) => th.textContent!.startsWith("Company"))!.classList.contains("fp-l")).toBe(true);
+      for (const a of tb.querySelectorAll("tbody .ip-sym")) expect(a.closest("td")!.classList.contains("fp-l")).toBe(true);
+    }
+    // task #542 (R4): in the week table the Size column is wide enough for the word, its sort arrow and its i 6 px after it (72 px put the i over the arrow)
+    const week = document.querySelector("table.rsc-week-t")!;
+    const sizeAt = [...week.querySelectorAll("thead th")].findIndex((th) => th.textContent!.startsWith("Size"));
+    expect(parseInt((week.querySelectorAll("colgroup col")[sizeAt] as HTMLElement).style.width)).toBeGreaterThanOrEqual(92);
+    // task #542 follow-up: each heading with an i is one line (word, i, arrow), so Market value and Typical profit growth get room for it; Company keeps
+    // at least 200 px (the table scrolls sideways on a phone instead of squeezing names to 100 px), and a name never breaks inside a word ("HAMP / TON")
+    const widthOf = (name: string) => parseInt((week.querySelectorAll("colgroup col")[[...week.querySelectorAll("thead th")].findIndex((th) => th.textContent!.startsWith(name))] as HTMLElement).style.width);
+    expect(widthOf("Market value")).toBeGreaterThanOrEqual(140);
+    expect(widthOf("Typical profit growth")).toBeGreaterThanOrEqual(190);
+    const cal = readFileSync(join(process.cwd(), "src", "styles", "results-calendar.css"), "utf8");
+    const set = [...week.querySelectorAll("colgroup col")].reduce((t, c) => t + (parseInt((c as HTMLElement).style.width) || 0), 0);
+    const min = Number(/\.rsc \.rsc-week-t \{ table-layout: fixed; width: 100%; min-width: (\d+)px; \}/.exec(cal)![1]);
+    expect(min - set).toBeGreaterThanOrEqual(200);
+    expect(cal).toMatch(/\.rsc \.rsc-week-t td \{ overflow-wrap: normal; word-break: normal; \}/);
+    expect(cal).not.toMatch(/overflow-wrap: anywhere/);
     expect((document.body.textContent ?? "").replace(document.querySelector(".sp-disclaimer")?.textContent ?? "", "")).not.toMatch(/\b(buy|sell|hold|best|target)\b/i);
     expect(document.querySelector(".sp-disclaimer")?.textContent).toContain("Not a recommendation");
   });
@@ -128,6 +152,6 @@ describe("the words", () => {
     expect(w[0]).toEqual({ kind: "insight", title: "Your stocks have all reported", text: "All 14 shares in your portfolio and the 3 you follow have already declared. Nothing of yours is due this week." });
     expect(w[1]).toEqual({ kind: "watch", title: "The heaviest days are Friday and Saturday", text: "428 companies on Thursday, 604 companies on Friday and 445 companies on Saturday, including HAL." });
     expect(soFar(undefined)).toBe("No industry figures to compare");
-    expect(soFar({ name: "Power", companies: 35, declared: 23, medianProfitYoY: 38.7 })).toBe("23 of 35 have reported · typical profit +38.7%");
+    expect(soFar({ name: "Power", companies: 35, declared: 23, medianProfitYoY: 38.7 })).toBe("23 of 35 have reported · Typical profit +38.7%");
   });
 });

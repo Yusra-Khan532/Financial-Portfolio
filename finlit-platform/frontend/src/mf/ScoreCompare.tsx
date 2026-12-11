@@ -3,13 +3,16 @@
 import { Link } from "react-router";
 import { useUI } from "../lib/ui";
 import { Icon } from "../lib/icons";
+import { OwnModelMark } from "../components/OwnModelMark";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE, MF_SCORE_NAME, bandOf, scoreText, wordBand, wordPos, useScores, type ScoreItem } from "../lib/mfScore";
 import { LEVEL_TOLERANCE, PILLARS, compareTo, compareWords, useManyHistory } from "../lib/mfScoreUp";
 import { Radar } from "./Radar";
 import { ScoreRing } from "./ScoreCard";
 import { dateIN } from "../lib/format";
 import "../styles/mfup.css";
-import { ChartZoom } from "../components/ChartZoom";
+import { FundChart, SERIES_STYLE, type LineStyle } from "./FundChart";
+import type { LineSeries } from "../lib/mf";
+import { capFirst } from "../lib/dots";
 
 const COLORS = ["var(--gold)", "var(--k1)", "var(--k2)", "var(--k3)"];
 const WORD = { ahead: "ahead", level: "level", behind: "behind", na: "" } as const;
@@ -20,24 +23,30 @@ const cellOf = (locked: boolean, v: number | null | undefined, why?: string | nu
   locked ? <span className="mf-na" title="Part of the Gold plan"><Icon name="lock" /><span className="sr-only">Locked: Gold plan</span></span>
     : v == null ? <span className="mf-na" title={why || "No score"}>—</span> : <b className={"mfs-pv b-" + bandOf(v)}>{scoreText(v)}</b>;
 
-function Lines({ codes, names }: { codes: number[]; names: string[] }) {
+/** Task #514 ("we dont know what graph is it, where are the grid lines, when we hover over line it shall show some data"): the score history is drawn by
+ *  the NAV chart (FundChart), so it has a title, dashed grid lines with the score on the left and dates below, and a hover / arrow-key read-out of each
+ *  scheme's score and label for that week. `styles` keeps each scheme's colour and dash the same as elsewhere on the page. */
+export function Lines({ codes, names, styles, heading = "h3" }: { codes: number[]; names: string[]; styles?: LineStyle[]; heading?: "h3" | "h4" }) {
   const h = useManyHistory(codes);
-  const series = codes.map((c) => (h.data?.series?.[`mf:${c}`] || []).filter((p) => p.final != null));
-  const all = series.flat();
-  if (!h.data || all.length < 2 || series.every((s) => s.length < 2)) return <p className="mfu-empty" role="status">Score history: not enough history yet. The score is stored weekly{all.length ? ` from ${dateIN(all[0].date)}` : ""}.</p>;
-  const t = all.map((p) => Date.parse(p.date)), t0 = Math.min(...t), t1 = Math.max(...t);
-  const lo = Math.max(0, Math.floor(Math.min(...all.map((p) => p.final!)) / 10) * 10 - 5), hi = Math.min(100, Math.ceil(Math.max(...all.map((p) => p.final!)) / 10) * 10 + 5);
-  const X = (d: string) => 30 + (t1 === t0 ? 280 : ((Date.parse(d) - t0) / (t1 - t0)) * 560), Y = (v: number) => 10 + (1 - (v - lo) / (hi - lo)) * 140;
+  const raw = codes.map((c) => (h.data?.series?.[`mf:${c}`] || []).filter((p) => p.final != null));
+  const all = raw.flat();
+  if (!h.data || all.length < 2 || raw.every((s) => s.length < 2)) return <p className="mfu-empty" role="status">Score history: not enough history yet. The score is stored weekly{all.length ? ` from ${dateIN(all.map((p) => p.date).sort()[0])}` : ""}.</p>;
+  const shown = codes.map((_, i) => i).filter((i) => raw[i].length > 0), none = codes.map((_, i) => i).filter((i) => !raw[i].length);
+  const style = (i: number) => styles?.[i] ?? SERIES_STYLE[i % SERIES_STYLE.length];
+  const series: LineSeries[] = shown.map((i) => ({ key: String(codes[i]), label: names[i], t: raw[i].map((p) => p.date), v: raw[i].map((p) => p.final!) }));
+  const weeks = new Set(all.map((p) => p.date)).size, dates = all.map((p) => p.date).sort();
+  const vs = all.map((p) => p.final!), domain: [number, number] = [Math.max(0, Math.floor((Math.min(...vs) - 5) / 10) * 10), Math.min(100, Math.ceil((Math.max(...vs) + 5) / 10) * 10)];   // whole steps of 10, so a small move looks small
+  const H = heading;
   return (
-    <ChartZoom label={"Fund score over time, compared"}>
     <figure className="mfu-lines">
-      <svg viewBox="0 0 600 170" role="img" aria-label={`Score over time. ${codes.map((_, i) => `${names[i]}: ${scoreText(series[i][series[i].length - 1]?.final)}`).join("; ")}`}>
-        {[lo, (lo + hi) / 2, hi].map((g) => <g key={g}><line x1="30" x2="590" y1={Y(g)} y2={Y(g)} stroke="var(--border)" strokeWidth="0.6" /><text x="25" y={Y(g) + 3} textAnchor="end" className="mfu-ax">{Math.round(g)}</text></g>)}
-        {series.map((s, i) => <path key={codes[i]} d={s.map((p, k) => `${k ? "L" : "M"}${X(p.date).toFixed(1)},${Y(p.final!).toFixed(1)}`).join("")} fill="none" stroke={COLORS[i]} strokeWidth="2.2" strokeLinejoin="round" />)}
-      </svg>
-      <figcaption className="mfu-leg">{codes.map((c, i) => <span key={c}><i style={{ background: COLORS[i] }} aria-hidden="true" />{names[i]}</span>)}</figcaption>
+      <H className="mfu-lt">Score over time</H>
+      <p className="mfu-ld">Each scheme&apos;s Mutual Fund Score, 0 to 100, as stored every week. Point at the chart, or focus it and use the arrow keys, to read a week&apos;s score and its label.</p>
+      <FundChart series={series} label="Score over time" zoomLabel="Fund score over time, compared" format={(v) => String(Math.round(v))} domain={domain} styles={shown.map(style)}
+        tip={(si, k, v) => { const l = raw[shown[si]][k]?.label; return `${scoreText(v)} / 100${l ? ` · ${capFirst(l)}` : ""}`; }}
+        idle={`${weeks} weekly ${weeks === 1 ? "reading" : "readings"} from ${dateIN(dates[0])} to ${dateIN(dates[dates.length - 1])}. Point at the chart, or focus it and use the arrow keys, to read each scheme's score.`} />
+      <figcaption className="mfu-leg">{shown.map((i) => <span key={codes[i]}><i className="mfu-sw" style={{ borderTopColor: style(i).color, borderTopStyle: style(i).dash ? "dashed" : "solid" }} aria-hidden="true" />{names[i]}</span>)}</figcaption>
+      {none.length > 0 && <p className="mfu-ld">No score history yet: {none.map((i) => names[i]).join(", ")}.</p>}
     </figure>
-    </ChartZoom>
   );
 }
 
@@ -52,7 +61,7 @@ export function ScoreCompare({ codes, names = [] }: { codes: number[]; names?: s
   const passive = !locked && its.some((i) => i?.group === "OT-PASSIVE");
   return (
     <section className="card mf-card mfs-cmpcard mfu" aria-label={`${MF_SCORE_NAME}, side by side`}>
-      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}</h3><Link className="mf-linkbtn" to={MF_METHOD_URL}>What the score means</Link></div>
+      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}<OwnModelMark /></h3><Link className="mf-linkbtn" to={MF_METHOD_URL}>What the score means</Link></div>
       {!locked && its.some((i) => i?.final != null) && (
         <div className="mfu-cmptop">
           <div className="mfu-rings">{codes.map((c, i) => <div key={c}><ScoreRing score={its[i]?.final ?? null} label={its[i]?.label ?? null} size={92} /><small style={{ color: COLORS[i] }}>{nm[i]}</small></div>)}</div>
@@ -66,7 +75,7 @@ export function ScoreCompare({ codes, names = [] }: { codes: number[]; names?: s
           <tr><th scope="row">Rank in its category</th>{codes.map((c, i) => { const it = its[i]; return <td key={c}>{locked ? <Icon name="lock" /> : it?.rank ? `${it.rank} of ${it.rankOf}` : "—"}</td>; })}</tr>
         </tbody></table></div>
       {!locked && <p className="faint mf-fine">Ahead, level or behind compares each fund with the first one, part by part. The four parts are shown as words: a higher word is ahead and the same word is level. The total score is level within {LEVEL_TOLERANCE} points. These are readings, not a verdict.</p>}
-      {!locked && <Lines codes={codes} names={nm} />}
+      {!locked && <Lines codes={codes} names={nm} heading="h4" styles={COLORS.map((color) => ({ color, dash: "" }))} />}
       {passive && <p className="mf-fine"><Link to="/etfs/compare-index-funds">ETF vs index fund</Link>: see an ETF and an index fund on the same index side by side.</p>}
       <p className="faint mf-fine">{MF_SCORE_COMPLIANCE} Compare funds of the same category and plan: a score is measured against funds of the same kind.</p>
     </section>

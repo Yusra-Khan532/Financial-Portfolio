@@ -11,21 +11,40 @@ import hashlib
 import json
 import math
 import logging
+import re
 import time
 import asyncio
 import zlib
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Tuple
 
 import asyncpg
 import os
 
-import orjson
+from . import jsonx
 import redis.asyncio as aioredis
 
 from .snapshot import SNAPSHOT_VERSION
 from .config import Settings, get_settings
+
+
+# Task #542: the house date is "4 Dec 2026". Company sections stored before it was fixed in snapshot.py say "As of 04 Dec 2026" (the
+# P/E and P/B date in the summary's keyMetrics and the ratios' latest). Every read of a stored section passes through here, so the
+# page, the SEO page, the PDF and the assistant all read the house date until the section is next rebuilt. The validator changes
+# with the text, so a browser holding the old copy is sent the new one, not "not modified".
+_OLD_AS_OF = re.compile(rb"As of 0([1-9]) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})")
+
+
+def house_dates(body: bytes, etag: str) -> Tuple[bytes, str]:
+    """A stored section with any "As of 04 Dec 2026" read as "As of 4 Dec 2026"; unchanged (same bytes, same etag) when there is none."""
+    if b"As of 0" not in body:
+        return body, etag
+    fixed = _OLD_AS_OF.sub(rb"As of \1 \2 \3", body)
+    if fixed == body:
+        return body, etag
+    return fixed, (etag[:-1] + '-d"') if etag.endswith('"') else etag + "-d"
+
 
 log = logging.getLogger("finlit.store")
 MIGRATIONS = Path(__file__).parent / "migrations"
@@ -97,7 +116,7 @@ return 1
 
 
 def dumps(value: Any) -> bytes:
-    return orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS | orjson.OPT_SERIALIZE_NUMPY)
+    return jsonx.dumps(value, option=jsonx.OPT_NON_STR_KEYS | jsonx.OPT_SERIALIZE_NUMPY)
 
 
 def etag_for(body: bytes) -> str:
@@ -151,6 +170,24 @@ async def _upstox_health(redis) -> dict:
 IDLE_CONNECTION_SECONDS = 30.0   # a pooled connection unused for this long is closed (see Store.connect)
 REDIS_MAX_CONNECTIONS = int(os.getenv("REDIS_MAX_CONNECTIONS", "40"))   # below Render Key Value's connection cap; the worker opens its own
 REDIS_TIMEOUT = 3.0   # seconds: a hung Redis must fail a request quickly (it is a cache: callers fall back to Postgres), not hold it for 15 s
+
+
+POOL_MAX = 10   # connections the website's pool may hold
+
+
+def pool_size() -> int:
+    """The pool's size: POOL_MAX, or less where FINLIT_DB_POOL_MAX says so. The job runner sets it for every job process (finlit/jobs/runner.py,
+    job_env) so the jobs share the database with the website instead of crowding it (9 Dec 2026). Never more than POOL_MAX, never below 2."""
+    raw = os.getenv("FINLIT_DB_POOL_MAX", "").strip()
+    try:
+        return max(2, min(POOL_MAX, int(raw))) if raw else POOL_MAX
+    except ValueError:
+        return POOL_MAX
+
+
+def connection_label() -> str:
+    """application_name of each connection, so the database's own activity view shows which job (or the website) runs a query."""
+    return ("finlit-job:" + os.getenv("FINLIT_JOB_NAME", "").strip())[:63] if os.getenv("FINLIT_JOB_NAME", "").strip() else "finlit"
 
 
 class _Pool(asyncpg.pool.Pool):
@@ -217,8 +254,9 @@ class Store:
         # min_size=0 and a 30 s idle lifetime: asyncpg never closes the last "floor" connection of a pool (min_size>=1), so a web server or a job pool with
         # min_size=1 kept one connection open for ever and a serverless database (Neon) could not suspend. Now the pool holds no connection while nothing runs,
         # and nothing connects at start-up (the first query does).
-        pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=10, max_queries=50000,
-                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=10, timeout=15, **extra)
+        pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=pool_size(), max_queries=50000,
+                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=10, timeout=15,
+                     server_settings={**extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
         await pool
         redis = _redis(settings.redis_url)
@@ -249,6 +287,16 @@ class Store:
         # One-time data changes that need Python, after every SQL file, recorded in schema_migrations by their own version (they never raise)
         from . import iq_retire
         await iq_retire.run_once(self.pool, applied)   # task #283 PR D: members' saved items on the retired FinLit IQ, converted to FinLit Prism
+        from .world import register as world_register
+        await world_register.sync(self.pool)   # Global Desk Part 0: world_sources kept in step with world/register_data.py (never raises)
+        from .world import entities as world_entities
+        await world_entities.sync_seed(self.pool)   # Global Desk Part 2: drivers, event types and the curated entities (never raises)
+        from .world import channels as world_channels
+        await world_channels.sync_seed(self.pool)   # Global Desk Part 9: channels, driver cards and the seeded rules; an editor's rule stands (never raises)
+        from .world import exposure as world_exposure
+        await world_exposure.sync_seed(self.pool)   # Global Desk Part 13a: the Stress Lab's industry table as labelled industry defaults (never raises)
+        from .learn import loader as learn_loader
+        await learn_loader.sync(self.pool)   # FinLit Learn docs (task #640): the doc list, Phase 1 sections, checks, What changed and AI chunks (never raises)
 
     async def _enable_timescale(self, conn) -> bool:
         available = await conn.fetchval("SELECT count(*) FROM pg_available_extensions WHERE name = 'timescaledb'")
@@ -258,7 +306,32 @@ class Store:
         await conn.execute("CREATE EXTENSION IF NOT EXISTS timescaledb")
         await conn.execute("SELECT create_hypertable('price_daily', 'day', if_not_exists => TRUE, migrate_data => TRUE)")
         await self._compress_prices(conn)
+        await self._candles_5m_hypertable(conn)
         return True
+
+    async def _candles_5m_hypertable(self, conn) -> None:
+        """The Trading Lab's 5-minute candles (migration 156, lab/candles5m.py) as a hypertable: 7-day chunks, compressed after 7 days (one segment per
+        share, newest bar first), chunks older than 100 days dropped by TimescaleDB's retention job. Idempotent. A failure is logged and the table stays
+        a plain one: the fill job then deletes rows older than 100 days itself (it checks which it is on every run)."""
+        try:
+            await conn.execute("SELECT create_hypertable('candles_5m', 'at', chunk_time_interval => INTERVAL '7 days', if_not_exists => TRUE, migrate_data => TRUE)")
+            on = await conn.fetchval("SELECT compression_enabled FROM timescaledb_information.hypertables WHERE hypertable_name = 'candles_5m'")
+            if not on:
+                await conn.execute("ALTER TABLE candles_5m SET (timescaledb.compress, timescaledb.compress_segmentby = 'security_id', "
+                                   "timescaledb.compress_orderby = 'at DESC')")
+            await conn.execute("SELECT add_compression_policy('candles_5m', INTERVAL '7 days', if_not_exists => TRUE)")
+            await conn.execute("SELECT add_retention_policy('candles_5m', INTERVAL '100 days', if_not_exists => TRUE)")
+        except Exception:
+            log.exception("candles_5m: the hypertable could not be set up; it stays a plain table and lab-candles prunes it")
+
+    @staticmethod
+    async def _plan_per_call(conn) -> None:
+        """For the rest of this transaction every statement is planned with its own values (6 Dec 2026). asyncpg runs each SQL text as a prepared
+        statement, and after five runs Postgres may switch it to a generic plan, where `symbol = $1` is no longer a known value: TimescaleDB then cannot
+        narrow a DELETE on compressed price_daily days to that company's segments and unpacks the whole table. Past 100,000 rows it refuses
+        (tuple decompression limit). The prune's sixth batch of companies failed this way every night (445,389 rows unpacked). With a plan per call,
+        only the companies named are unpacked. SET LOCAL: it ends with the transaction, nothing else on the connection changes."""
+        await conn.execute("SET LOCAL plan_cache_mode = force_custom_plan")
 
     async def _compress_prices(self, conn) -> None:
         """Daily prices older than COMPRESS_AFTER days are kept compressed (TimescaleDB columnstore, one segment per company, newest day first): usually
@@ -451,7 +524,7 @@ class Store:
             return
         try:
             if all(k in sections for k in INPUT_SECTIONS):
-                packed = zlib.compress(orjson.dumps({k: cut_input(k, sections[k]) for k in INPUT_SECTIONS}), 6)
+                packed = zlib.compress(jsonx.dumps({k: cut_input(k, sections[k]) for k in INPUT_SECTIONS}), 6)
                 await self.redis.set(inputs_key(symbol, statement), packed, ex=INPUT_TTL)
                 await self.redis.delete(QUOTE_SYMBOLS_KEY)   # a company that was not being quoted may be now
             else:
@@ -464,12 +537,12 @@ class Store:
         try:
             raw = await self.redis.get(QUOTE_SYMBOLS_KEY)
             if raw:
-                return [(s, st) for s, st in orjson.loads(raw)]
+                return [(s, st) for s, st in jsonx.loads(raw)]
         except Exception:
             pass
         items = await self.snapshot_symbols()
         try:
-            await self.redis.set(QUOTE_SYMBOLS_KEY, orjson.dumps(items), ex=QUOTE_SYMBOLS_TTL)
+            await self.redis.set(QUOTE_SYMBOLS_KEY, jsonx.dumps(items), ex=QUOTE_SYMBOLS_TTL)
         except Exception:
             pass
         return items
@@ -488,7 +561,7 @@ class Store:
         miss = []
         for p, h in zip(pairs, hits):
             try:
-                out[p] = orjson.loads(zlib.decompress(h)) if h else None  # type: ignore[assignment]
+                out[p] = jsonx.loads(zlib.decompress(h)) if h else None  # type: ignore[assignment]
             except Exception:
                 out[p] = None  # type: ignore[assignment]
             if out[p] is None:
@@ -503,11 +576,11 @@ class Store:
                     "WHERE (symbol, statement) IN (SELECT * FROM unnest($1::text[], $2::text[])) AND section = ANY($3::text[])) x",
                     [s for s, _ in miss], [st for _, st in miss], list(INPUT_SECTIONS))
             for r in rows:
-                grouped.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = orjson.loads(r["body"])
+                grouped.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = jsonx.loads(r["body"])
             for p, sec in grouped.items():
                 out[p] = sec
                 try:
-                    await self.redis.set(inputs_key(*p), zlib.compress(orjson.dumps(sec), 6), ex=INPUT_TTL)
+                    await self.redis.set(inputs_key(*p), zlib.compress(jsonx.dumps(sec), 6), ex=INPUT_TTL)
                 except Exception:
                     pass
         return out
@@ -529,7 +602,7 @@ class Store:
 
     async def _upsert_score(self, conn, row: dict):
         vals = [row.get(c) for c in SCORE_COLUMNS]
-        vals[-1] = orjson.dumps(vals[-1]).decode() if vals[-1] else None
+        vals[-1] = jsonx.dumps(vals[-1]).decode() if vals[-1] else None
         await conn.execute(SCORE_UPSERT, *vals)
         if row.get("overall") is not None:
             await conn.execute(
@@ -583,7 +656,7 @@ class Store:
         keys = [k.strip().split(" AS ")[-1] for k in LIST_COLUMNS.split(",") if k.strip() not in ("statement", "model", "updated_at")] + list(EXTRA_KEYS)
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
-                "SELECT c.symbol, c.name, c.sector, l.price, l.change_pct, l.market_cap FROM companies c LEFT JOIN listing_quotes l ON l.symbol = c.symbol "
+                "SELECT c.symbol, c.name, c.sector, l.price, l.change_pct, NULLIF(l.market_cap, 0) AS market_cap FROM companies c LEFT JOIN listing_quotes l ON l.symbol = c.symbol "
                 "WHERE NOT EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1')")
         return [{**{k: None for k in keys}, **dict(r)} for r in rows]    # every column present (None where unknown), like a scored row
 
@@ -666,6 +739,7 @@ class Store:
                 for i, t in enumerate(daily["t"]) if (d := date.fromisoformat(t)) >= since]
         if not rows:
             return 0
+        await self._plan_per_call(conn)   # the look-up and delete below name one company: only its compressed days are touched, on every save
         await conn.execute("CREATE TEMP TABLE IF NOT EXISTS _prices (LIKE price_daily) ON COMMIT DROP")
         await conn.copy_records_to_table("_prices", records=rows)
         written = await conn.execute(
@@ -859,7 +933,7 @@ class Store:
         def load(v):
             if isinstance(v, str):
                 try:
-                    return orjson.loads(v)
+                    return jsonx.loads(v)
                 except ValueError:
                     return {}
             return v or {}
@@ -932,7 +1006,7 @@ class Store:
     PRUNE_BUDGET_S = 20 * 60         # no new batch after this long: the job's limit is 30 minutes; what is left goes the next night
 
     async def prune(self, keep_top: int, keep_viewed_days: int = 21, price_days: int = 0, feed_days: int = 400,
-                    budget_s: Optional[float] = None) -> Dict[str, int]:
+                    budget_s: Optional[float] = None) -> Dict[str, Any]:
         """Keep the free database inside its storage limit: drop the stored reports and daily prices of companies outside the top `keep_top` that
         nobody opened in `keep_viewed_days` (they are rebuilt in seconds if someone asks again), daily prices older than `price_days`, old feed rows
         and the ingest log. A company's small score row stays (the screeners list and score every company); only scores of companies that left the
@@ -950,26 +1024,53 @@ class Store:
             await self.redis.zremrangebyscore(VIEWED_KEY, "-inf", cutoff)
         except Exception:
             recent = []
-        recent = list({*recent, *await self.pinned_symbols()})   # what members follow or opened lately stays, whatever its rank
-        out: Dict[str, int] = {"snapshots": 0, "companies": 0}
+        out: Dict[str, Any] = {"snapshots": 0, "companies": 0}
+        failed: Dict[str, str] = {}
+        ok_steps = [0]
         T = self.PRUNE_STMT_S
+
+        async def step(name: str, work: Callable[[], Awaitable[Any]], default: Any = 0) -> Any:
+            """One clean-up on its own (3 to 5 Dec 2026: one step's error ended the whole run, every night, so nothing at all was removed and the job was
+            held after 16 failures). A failed step is logged, named in `failed` with its reason (the worker stores it for /api/mf/status and exits degraded),
+            and the other steps still run; it is tried again the next run."""
+            try:
+                res = await work()
+                ok_steps[0] += 1
+                return res
+            except Exception as exc:
+                log.exception("prune: the %s step failed; the other steps go on", name)
+                failed[name] = (type(exc).__name__ + (": " + " ".join(str(exc).split())[:120] if str(exc).strip() else "")).rstrip(" :")
+                return default
+
+        done: List[str] = []
         async with self.pool.acquire() as conn:
-            drop = [r["symbol"] for r in await conn.fetch(
-                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
-                "SELECT DISTINCT s.symbol FROM snapshots s LEFT JOIN ranked r ON r.symbol = s.symbol "
-                "WHERE (r.rn IS NULL OR r.rn > $1) AND NOT (s.symbol = ANY($2::text[]))", keep_top, recent, timeout=T)]
-            done: List[str] = []
-            for i in range(0, len(drop), self.PRUNE_CHUNK):
-                if over():
-                    break
-                chunk = drop[i:i + self.PRUNE_CHUNK]
-                async with conn.transaction():   # per company the report and its prices go together; the small score row stays, so the screeners keep every company scored
-                    out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
-                    await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
-                done += chunk
+            async def companies() -> List[str]:
+                drop = [r["symbol"] for r in await conn.fetch(
+                    f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                    "SELECT DISTINCT s.symbol FROM snapshots s LEFT JOIN ranked r ON r.symbol = s.symbol "
+                    "WHERE (r.rn IS NULL OR r.rn > $1) AND NOT (s.symbol = ANY($2::text[]))", keep_top, recent, timeout=T)]
+                gone: List[str] = []
+                try:
+                    for i in range(0, len(drop), self.PRUNE_CHUNK):
+                        if over():
+                            break
+                        chunk = drop[i:i + self.PRUNE_CHUNK]
+                        async with conn.transaction():   # per company the report and its prices go together; the small score row stays, so the screeners keep every company scored
+                            await self._plan_per_call(conn)   # only these companies' compressed days are unpacked, on every batch, not just the first five
+                            out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
+                            await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
+                        gone += chunk
+                finally:
+                    done.extend(gone)   # what went before a failure stays gone, and its cached copies are cleared below
+                    if len(gone) < len(drop):
+                        out["left"] = len(drop) - len(gone)
+                return gone
+
+            pinned = await step("pinned", self.pinned_symbols, None)
+            if pinned is not None:   # what members follow or opened lately stays, whatever its rank; without that list no company is dropped this run
+                recent = list({*recent, *pinned})
+                await step("companies", companies, [])
             out["companies"] = len(done)
-            if len(done) < len(drop):
-                out["left"] = len(drop) - len(done)
 
             async def batched(table: str, where: str, *args: Any) -> int:
                 """Rows of `table` matching `where`, deleted PRUNE_ROWS at a time (each its own statement and commit) until none is left or time is up."""
@@ -983,28 +1084,26 @@ class Store:
                         break
                 return n
             # scores of companies that are no longer in the symbol list (delisted or renamed)
-            out["orphan_scores"] = await batched("scores", "NOT EXISTS (SELECT 1 FROM companies c WHERE c.symbol = scores.symbol)")
+            out["orphan_scores"] = await step("orphan_scores", lambda: batched("scores", "NOT EXISTS (SELECT 1 FROM companies c WHERE c.symbol = scores.symbol)"))
             price_days = price_days or PRICE_DAYS
             if getattr(self, "timescale", False):   # whole chunks older than the window: instant, and the only way for compressed days
-                out["price_days"] = 0 if over() else await self._drop_old_price_chunks(conn, price_days, T)
+                out["price_days"] = 0 if over() else await step("price_days", lambda: self._drop_old_price_chunks(conn, price_days, T))
             else:
-                out["price_days"] = await batched("price_daily", "day < current_date - $1::int", price_days)
+                out["price_days"] = await step("price_days", lambda: batched("price_daily", "day < current_date - $1::int", price_days))
             # exchange candles: the readers look back at most candles.DEFAULT_DAYS (1150, the weekly bars of the chart patterns); older ones go
-            out["candle_days"] = await batched("daily_candles", "day < current_date - $1::int", CANDLE_DAYS)
-            out["feed"] = await batched("feed_items", "item_date < current_date - $1::int", feed_days)
-            out["runs"] = await batched("ingest_runs", "started_at < now() - interval '30 days'")
-            out["history"] = await batched("score_history", "day < current_date - 800")
+            out["candle_days"] = await step("candle_days", lambda: batched("daily_candles", "day < current_date - $1::int", CANDLE_DAYS))
+            out["feed"] = await step("feed", lambda: batched("feed_items", "item_date < current_date - $1::int", feed_days))
+            out["runs"] = await step("runs", lambda: batched("ingest_runs", "started_at < now() - interval '30 days'"))
+            out["history"] = await step("history", lambda: batched("score_history", "day < current_date - 800"))
             from .mfscore.scorehist import prune as prune_mf_score_history   # Mutual Fund Score history: three years
-            out["mf_score_history"] = 0 if over() else await prune_mf_score_history(conn, timeout=T)
+            out["mf_score_history"] = 0 if over() else await step("mf_score_history", lambda: prune_mf_score_history(conn, timeout=T))
             # accounts that never confirmed their email, older than 7 days and with nothing else on them: they cannot sign in and would hold their
             # mobile for ever (one account per mobile, migration 138). A few rows a night, so it runs even when the time budget is spent; a failure
             # here is logged and counted, and never fails the rest of the prune.
             from .auth.service import prune_unverified_accounts
-            try:
-                out["unverified_accounts"] = await prune_unverified_accounts(conn, timeout=T)
-            except Exception:
-                log.exception("prune: removing never-confirmed accounts failed; the rest of the prune is kept")
-                out["unverified_accounts"], out["unverified_accounts_failed"] = 0, 1
+            out["unverified_accounts"] = await step("unverified_accounts", lambda: prune_unverified_accounts(conn, timeout=T))
+            if "unverified_accounts" in failed:
+                out["unverified_accounts_failed"] = 1
         for sym in done:
             for st in ("consolidated", "standalone"):
                 try:
@@ -1012,8 +1111,12 @@ class Store:
                 except Exception:
                     pass
         if done:
-            await self.invalidate_search()
-            await self.redis.delete(QUOTE_SYMBOLS_KEY)
+            async def caches() -> None:
+                await self.invalidate_search()
+                await self.redis.delete(QUOTE_SYMBOLS_KEY)
+            await step("caches", caches, None)
+        if failed:
+            out["failed"], out["okSteps"] = failed, ok_steps[0]
         return out
 
     # ------------------------------------------------------------ reads (API)
@@ -1026,7 +1129,7 @@ class Store:
             log.warning("redis read failed (%s): reading %s from Postgres", type(exc).__name__, _loggable(key))
             body = etag = None
         if body is not None and etag is not None:
-            return body, etag.decode()
+            return house_dates(body, etag.decode())
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
                 "SELECT body, etag FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = $3",
@@ -1044,7 +1147,7 @@ class Store:
                 pass             # the cache is busy or down: the page is served from Postgres all the same
             except Exception:    # never fail a read over the cache, but a fault that is not Redis's must be seen, not swallowed
                 log.exception("cache write-back of %s failed", _loggable(key))
-        return body, row["etag"]
+        return house_dates(body, row["etag"])
 
     async def get_etag(self, symbol: str, statement: str, section: str) -> Optional[str]:
         try:
@@ -1081,7 +1184,7 @@ class Store:
                             ORDER BY b.symbol LIMIT 1) AS bse_id
                    FROM companies c
                    LEFT JOIN listing_quotes l ON l.symbol = c.symbol
-                   LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) x ON true
+                   LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap > 0 ORDER BY updated_at DESC LIMIT 1) x ON true
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
                    ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""")  # biggest companies first: the order of the list is the ranking the search shows
@@ -1155,7 +1258,16 @@ class Store:
             rows = await conn.fetch(
                 f"SELECT DISTINCT ON (symbol) {LIST_COLUMNS}, {PRICE_EXTRAS} FROM scores WHERE model = $1 "  # nosec B608 - fixed column lists
                 "ORDER BY symbol, (statement = $2) DESC, updated_at DESC LIMIT $3", model, statement, limit)
-        return [dict(r) for r in rows]
+            out = [dict(r) for r in rows]
+            # Task #542 (M70): a report stored without a market cap (None, or the provider's 0) takes the nightly listing's, as the full screener's
+            # table does (screener.data._build); with neither it is None, never 0, which no size class can read (SWARAJ: market_cap 0).
+            need = [r["symbol"] for r in out if not r.get("market_cap")]
+            listed = {q["symbol"]: float(q["market_cap"]) for q in await conn.fetch(
+                "SELECT symbol, market_cap FROM listing_quotes WHERE symbol = ANY($1::text[]) AND market_cap > 0", need)} if need else {}
+        for r in out:
+            if not r.get("market_cap"):
+                r["market_cap"] = listed.get(r["symbol"])
+        return out
 
     async def prism_cards(self, symbols: Optional[List[str]] = None, statement: str = "consolidated") -> List[dict]:
         """The newest FinLit Prism rating per company for the screener (consolidated if there is one, else standalone): one query that reads the

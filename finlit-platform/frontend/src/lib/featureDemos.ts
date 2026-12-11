@@ -32,7 +32,7 @@ export const DEMOS: Record<string, Demo> = {
   compare: v("compare", "Compare companies", "Two companies side by side (four on Gold): financials, charts, a spider view of the scores and valuation.", "/compare", "Open Compare"),
   alerts: v("alerts", "Alerts", "Get a message when a price, a ratio, a score or a new filing reaches the level you set.", "/alerts", "Open alerts"),
   watchlists: v("watchlists", "Watchlists", "Keep the companies you follow in lists, with your notes and price levels, grouped by industry and size.", "/watchlist", "Open watchlists"),
-  calendars: v("calendars", "Results, IPO and news calendars", "Result dates, open and upcoming IPOs and company filings, in one place.", "/results", "Open the calendars"),
+  calendars: v("calendars", "Results, IPO and news calendars", "Result dates, the open and upcoming IPO calendar and company filings, in one place.", "/results", "Open the calendars"),
   outlook: v("outlook", "Revenue and profit forecasting", "Estimates of revenue and profit from the company's own history and its sector, with the weights you choose.", "/outlook", "Open the outlook"),
   downloads: v("downloads", "Downloads", "Save a company's report as a PDF note or an offline copy, and download tables as CSV.", "/stocks/RELIANCE", "Open a company report"),
   segments: v("segments", "Revenue by segment", "Where the company's revenue and profit come from, segment by segment, over the years.", "/research", "Open the company report"),

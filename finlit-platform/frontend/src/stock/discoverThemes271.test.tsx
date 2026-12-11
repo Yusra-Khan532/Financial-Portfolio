@@ -64,11 +64,16 @@ describe("20a: the header's themes", () => {
     expect(within(nav).getByRole("link", { name: "What it says ↓" }).getAttribute("href")).toBe("#dth-card");
     expect(within(nav).getByRole("button", { name: "About Discover themes" })).toBeTruthy();
   });
-  it("a company Discover has not placed: the Not placed line and a link to Discover; no card", () => {
+  it("a company Discover has not placed: the Not placed line and a link to Discover; task #532 (dev-44c P6): the short card, not no card", () => {
     mount(<><ThemeChips symbol="TECHM" name="Infosys Ltd" /><BuildCard symbol="TECHM" name="Infosys Ltd" /></>, null);
     expect(screen.getByRole("navigation", { name: "Discover themes" }).textContent)
-      .toBe("Discover themesInfosys is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ↗");
-    expect(document.getElementById("dth-card")).toBeNull();
+      .toBe("Discover themesInfosys is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ");
+    expect(document.getElementById("dth-card")).toBeNull();      // the header's "What it says ↓" is not drawn, so nothing links to an id
+    const card = document.querySelector(".dtc-none")!;
+    expect(card.className).toBe("card dth-card dtc dtc-none biz-dsc");
+    expect(card.querySelector("h3")!.textContent).toBe("Not in a theme yet");
+    expect(card.textContent).toBe("From DiscoverNot in a theme yetDiscover places a company in a theme from the words of its newest investor presentation. Infosys is not in one yet.Open Discover");
+    expect(within(card as HTMLElement).getByRole("link", { name: "Open Discover" }).getAttribute("href")).toBe("/discover");
   });
 });
 
@@ -76,16 +81,22 @@ describe("20b: What it is building", () => {
   it("task #312 and developer file 47: compact: the header with the stage, one sentence with its words, what to check, the actions (no figures)", () => {
     mount(<BuildCard symbol="TECHM" name="Tech Mahindra Ltd" />, TECHM);
     const card = document.getElementById("dth-card")!;
-    expect(card.className).toBe("card dth-card dtc");
-    expect(card.querySelector(".dtc-h")!.textContent).toBe("From DiscoverWhat it is buildingOperating");
-    expect(card.querySelector(".dtc-lede")!.textContent).toBe("AI & GenAI is the theme Tech Mahindra’s newest investor presentation talks about most (15 Oct 2026, 61 pages). Its words: Generative AILarge language modelsArtificial intelligenceab+3 more");
+    expect(card.className).toBe("card dth-card dtc biz-dsc");
+    // task #502 (dev-44 R14, "show each fact once and link the rest"): the theme's name and stage are in the header line, which links here; the card
+    // does not repeat them on screen (a screen reader still hears both)
+    expect(card.querySelector(".dtc-h")!.textContent).toBe("From DiscoverWhat it is building");
+    const lede = card.querySelector(".dtc-lede")!;
+    expect(lede.textContent).toMatch(/^Tech Mahindra’s newest investor presentation \(15 Oct 2026, 61 pages\) talks most about the main theme in the header line above: AI & GenAI/);
+    expect(lede.textContent).toContain(". Its words: Generative AILarge language modelsArtificial intelligenceab+3 more");
+    expect(lede.querySelector(".sr-only")!.textContent).toMatch(/^: AI & GenAI/);
+    expect(lede.querySelector("b")).toBeNull();
     expect(card.querySelector(".dth-more")!.getAttribute("title")).toBe("c, d, e");
     expect(card.querySelector(".dth-q")).toBeNull();                                               // the passage goes
     expect(card.querySelector(".dth-also")).toBeNull();                                            // "also mentions" is in the header line
     expect(card.querySelector("dl.dtc-ctx")).toBeNull();   // developer file 47: the four theme figures are not drawn (founder, 27 Nov 2026)
     expect(card.querySelector(".dtc-check")!.textContent).toBe("What to check: Look for quantified revenue contribution, order value and management commentary. A theme word alone is not proof of real business.");
     expect(screen.getByRole("link", { name: /See the theme in Discover/ }).getAttribute("href")).toBe("/discover/themes/ai-and-genai?q=Tech+Mahindra");
-    expect(screen.getByRole("link", { name: "Open the presentation ↗" }).getAttribute("href")).toBe("https://example.com/p.pdf");
+    expect(screen.getByRole("link", { name: "Open the presentation" }).getAttribute("href")).toBe("https://example.com/p.pdf");
     expect(card.querySelector(".dth-fine")).toBeNull();                                               // no figures, so no "as on Discover" line
     expect(card.textContent).not.toContain("Information only, not a recommendation.");   // task #311: said once, at the Prism card
   });

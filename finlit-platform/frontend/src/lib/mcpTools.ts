@@ -1,7 +1,7 @@
 // The tools the public MCP server offers, kept in step with the server by a backend test (backend/tests/test_mcp_page.py reads this file
 // and compares it with the server's own tools/list), so the page never lists a tool that does not exist or hides one that does.
 
-export type McpTool = { name: string; what: string; group: "Stocks" | "Markets" | "Funds" | "System" };
+export type McpTool = { name: string; what: string; group: "Stocks" | "Markets" | "Mutual funds & ETFs" | "System" };
 
 export const MCP_TOOLS: McpTool[] = [
   { name: "search_stocks", what: "Find a company by name or symbol", group: "Stocks" },
@@ -20,10 +20,10 @@ export const MCP_TOOLS: McpTool[] = [
   { name: "get_fii_dii_flows", what: "Daily FII and DII cash-market flows", group: "Markets" },
   { name: "get_ipo_calendar", what: "Upcoming, open, closed and listed issues", group: "Markets" },
   { name: "get_bulk_block_deals", what: "NSE's bulk, block and short-selling deals, each trade once", group: "Markets" },
-  { name: "search_funds", what: "Find mutual fund schemes by name", group: "Funds" },
-  { name: "get_fund_details", what: "One scheme: NAV, returns, fees, size", group: "Funds" },
-  { name: "list_etfs", what: "Exchange-traded funds with price, NAV and returns", group: "Funds" },
-  { name: "get_etf", what: "One ETF in full", group: "Funds" },
+  { name: "search_funds", what: "Find mutual fund schemes by name", group: "Mutual funds & ETFs" },
+  { name: "get_fund_details", what: "One scheme: NAV, returns, fees, size", group: "Mutual funds & ETFs" },
+  { name: "list_etfs", what: "Exchange-traded funds with price, NAV and returns", group: "Mutual funds & ETFs" },
+  { name: "get_etf", what: "One ETF in full", group: "Mutual funds & ETFs" },
   { name: "get_data_freshness", what: "How recent each dataset is", group: "System" },
 ];
 

@@ -61,6 +61,7 @@ describe("fields: one edge token", () => {
     const bad: string[] = [];
     for (const f of cssFiles()) {
       if (f.endsWith("ui-tokens.css")) continue;
+      if (f.endsWith("blog594.css")) continue;   // task #594: the blog sets its own --border-strong under .blg (the handoff's field edge; the dark one in blog594-site.css)
       for (const [sel, body] of rules(readFileSync(f, "utf8"))) {
         const sels = sel.split(",").map((s) => s.trim()).filter((s) => s && !/::?(placeholder|-webkit|-moz)/.test(s));
         if (!sels.length || !sels.every((s) => FIELD.test(s) && !/type=["']?(checkbox|radio|range)/.test(s.split(/\s+/).pop() ?? ""))) continue;
@@ -88,9 +89,8 @@ describe("heat maps and tinted cells run through --ui-heat-scale", () => {
     for (const [l, p] of [["1", 18], ["2", 36], ["3", 58], ["4", 82], ["-1", 18], ["-2", 36], ["-3", 58], ["-4", 82]] as const)
       expect(fl).toContain(`.fl-mg td[data-l="${l}"] { background: color-mix(in srgb, var(${l.startsWith("-") ? "--loss" : "--gain"}) calc(${p}% * var(--ui-heat-scale)), var(--s1)); }`);
   });
-  it("the funds table: in dark a tinted cell's figure takes --text and its band word --muted (the tint is the signal)", () => {
+  it("the funds table: in dark a tinted cell's band word takes --muted (the figure keeps its sign colour since task #443: returnColours443.test.tsx)", () => {
     const mf = noComments(read("styles/mf.css"));
-    expect(mf).toContain(':root[data-theme="dark"] .mf-table td.mf-tinted :is(.pos, .neg) { color: var(--text); }');
     expect(mf).toContain(':root[data-theme="dark"] .mf-table td.mf-tinted .mf-band { color: var(--muted); }');
   });
   it("the funds table's return tint", () => {

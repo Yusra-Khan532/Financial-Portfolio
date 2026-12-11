@@ -3,7 +3,9 @@
 // /diversification, /risk); this file only counts and words them. Words describe; never advice.
 import type { KeyCard } from "./equityTop";
 import { typeOf, type Holding, type MfSpread } from "./mfPortfolio";
-import { shortFund, type MfRisk } from "./mfPack";
+import { mixName, shortFund, type MfRisk } from "./mfPack";
+import { dateFormat } from "./format";
+import { afterDot, capFirst } from "./dots";
 
 
 export type MfTab = "funds" | "mix" | "risk";
@@ -23,17 +25,26 @@ export const fundKind = (h: Holding) => {
 };
 export const isLiquid = (h: Holding) => /liquid|overnight|money market/i.test(h.categoryLabel || "");
 
+/** Task #493 (C3): the funds the list's readings count. A fund with no units (only followed, or every line removed) is left out as soon as one fund has
+ *  units; only when no fund has units does every fund count. `left` is how many are left out, for the words. */
+export function countedFunds(hs: Holding[]): { hs: Holding[]; left: number } {
+  const held = hs.filter((h) => (h.units ?? 0) > 0);
+  return held.length ? { hs: held, left: hs.length - held.length } : { hs, left: 0 };
+}
+const leftWords = (left: number) => (left ? `${left === 1 ? "1 fund" : `${left} funds`} with no units ${left === 1 ? "is" : "are"} left out.` : "");
+
 export function listBox(hs: Holding[], sp: MfSpread | undefined) {
   const kinds = new Map<string, number>(); hs.forEach((h) => kinds.set(fundKind(h), (kinds.get(fundKind(h)) ?? 0) + 1));
   const grp = (k: string) => { const h = hs.find((x) => fundKind(x) === k); const t = typeOf(h?.category ?? null); return ["Equity", "Hybrid", "Debt"].indexOf(t) < 0 ? 3 : ["Equity", "Hybrid", "Debt"].indexOf(t); };
-  const parts = [...kinds].sort((a, b) => b[1] - a[1] || grp(a[0]) - grp(b[0]) || a[0].localeCompare(b[0])).map(([k, n]) => `${n} ${k}`).join(" · ");
+  const parts = [...kinds].sort((a, b) => b[1] - a[1] || grp(a[0]) - grp(b[0]) || a[0].localeCompare(b[0])).map(([k, n]) => `${n} ${k}`).map(afterDot).join(" · ");
   const stocks = sp?.readings.underneath.stocks;
-  const valued = hs.length > 0 && hs.every((h) => h.current != null && h.current > 0);
-  return { n: hs.length, line: `${parts}${stocks ? `, with ${stocks} stocks inside them` : ""}.`, weights: valued ? "Each fund counts by the value of your units." : "Every fund counts the same until you add units.", valued };
+  const c = countedFunds(hs), valued = c.hs.length > 0 && c.hs.every((h) => h.current != null && h.current > 0);
+  const weights = valued ? "Each fund counts by the value of your units." : c.hs.some((h) => (h.units ?? 0) > 0) ? "Each fund with units counts the same: one has no NAV yet." : "Every fund counts the same until you add units.";
+  return { n: hs.length, line: `${parts}${stocks ? `, with ${stocks} stocks inside them` : ""}.`, weights: [weights, leftWords(c.left)].filter(Boolean).join(" "), valued, left: c.left };
 }
 
-export function mfTiles(hs: Holding[], sp: MfSpread | undefined, rk: MfRisk | undefined): MfTile[] {
-  const scored = hs.filter((h) => h.score.final != null);
+export function mfTiles(all: Holding[], sp: MfSpread | undefined, rk: MfRisk | undefined): MfTile[] {
+  const { hs, left } = countedFunds(all), scored = hs.filter((h) => h.score.final != null);   // task #493 (C3)
   const avg = scored.length ? Math.round(scored.reduce((a, h) => a + (h.score.final as number), 0) / scored.length) : null;
   const words = new Map<string, number>(); scored.forEach((h) => { const w = (h.score.label || "").toLowerCase(); if (w) words.set(w, (words.get(w) ?? 0) + 1); });
   const t = sp?.readings.together, top = sp?.readings.overlap.top, own = rk?.own?.list;
@@ -41,15 +52,15 @@ export function mfTiles(hs: Holding[], sp: MfSpread | undefined, rk: MfRisk | un
   // task #389 (developer file 32, Two score averages and Words): "Average · 60 … each fund counted equally" (the plain mean; the Mutual Fund Score card weights
   // by value), "the closest pair shares 61%" (was "the most two share"), "Lower · moves 0.84×" (no β)
   return [
-    { id: "funds", k: "Your funds", v: avg == null ? "Not scored yet" : `Average · ${avg}`, tone: "good", link: "Open Your funds",
-      sub: avg == null ? "None of your funds has a Mutual Fund Score yet" : `${ORDER.filter((w) => words.get(w)).map((w) => `${words.get(w)} ${w}`).join(" · ")}${hs.length - scored.length ? ` · ${hs.length - scored.length} not scored` : ""} · each fund counted equally`,
+    { id: "funds", k: "Your funds", v: avg == null ? "Not scored yet" : `Average · ${capFirst(avg)}`, tone: "good", link: "Open Your funds",
+      sub: avg == null ? "None of your funds has a Mutual Fund Score yet" : `${ORDER.filter((w) => words.get(w)).map((w) => `${words.get(w)} ${w}`).map(afterDot).join(" · ")}${hs.length - scored.length ? ` · ${capFirst(hs.length - scored.length)} not scored` : ""}${left ? ` · ${capFirst(left)} with no units left out` : ""} · Each fund counted equally`,
       help: "The plain average of your funds' Mutual Fund Scores, from 0 to 100 (each fund counted equally), and how many read Strong, Healthy, Average, Weak or Poor.", how: "Higher reads healthier. Each fund's own score and its four Score parts are in the Your funds view." },
     { id: "mix", k: "Mix & overlap", v: t && t.of ? `Moves like ${t.independent.toFixed(1)} of ${t.of}` : "–", tone: "info", link: "Open Mix & overlap",
       // task #389 (file 32, Mix 10, W16, fault 11): "the most two share is 61%" → "Equity-type funds move almost as one; the closest pair shares 61%"
       sub: t && t.of ? `Equity-type funds ${t.word === "Move as one" ? "move almost as one" : t.word === "Move partly together" ? "move partly together" : "move on their own"}${top ? `; the closest pair shares ${pct(top.pct)}` : ""}` : "Needs two or more equity-type funds with a year of NAVs",
       help: "How many truly separate funds your equity-type funds behave like, from their weekly NAV changes over the past year, and how much of their money the closest pair keeps in the same stocks.",
       how: "Moves like 1.3 of 4: the four rise and fall almost as one. Closer to the count of funds: they move more on their own." },
-    { id: "risk", k: "Risk analytics", v: own?.betaOwn != null ? `${word} · moves ${b2(own.betaOwn)}×` : "–", tone: "watch", link: "Open Risk analytics",
+    { id: "risk", k: "Risk analytics", v: own?.betaOwn != null ? `${word} · Moves ${b2(own.betaOwn)}×` : "–", tone: "watch", link: "Open Risk analytics",
       sub: own?.betaOwn != null ? `Each fund against its own benchmark; swings ${rk?.list.swing != null ? `${rk.list.swing.toFixed(1)}% a year vs ${rk.bench.swing?.toFixed(1)}%` : "–"}` : rk?.list.why ?? "Working out the risk figures",
       help: "How much the list moves with its markets, each fund against its own category's benchmark (past year of weekly NAVs), and how much it swings in a typical year against the Nifty 500 (3 years).",
       how: "Below 1× it has moved less than its markets, above 1× more. The swing sits beside the Nifty 500's." },
@@ -57,7 +68,8 @@ export function mfTiles(hs: Holding[], sp: MfSpread | undefined, rk: MfRisk | un
 }
 
 /** Task #389 (developer file 32, Top 3): the four Score parts as the plain average of the funds that have them (the score card above weights by value). */
-export function partsAverage(hs: Holding[]): { k: (typeof PARTS)[number][0]; label: string; v: number | null }[] {
+export function partsAverage(all: Holding[]): { k: (typeof PARTS)[number][0]; label: string; v: number | null }[] {
+  const { hs } = countedFunds(all);   // task #493 (C3): funds with no units stay out once one fund has units
   return PARTS.map(([k, label]) => { const xs = hs.map((h) => h.score.parts?.[k]).filter((x): x is number => x != null);
     return { k, label, v: xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null }; });
 }
@@ -65,7 +77,7 @@ export function partsAverage(hs: Holding[]): { k: (typeof PARTS)[number][0]; lab
 /** Task #389 (Top 6, Data as of): the NAV dates of the funds, newest first ("23 Nov", "20 Nov"), from each row's own NAV date. */
 export function navDates(hs: Holding[]): string[] {
   const ds = [...new Set(hs.map((h) => h.navDate).filter((d): d is string => !!d))].sort().reverse();
-  return ds.map((d) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }));
+  return ds.map((d) => dateFormat({ day: "numeric", month: "short" }).format(new Date(d + "T00:00:00")));
 }
 
 // ------------------------------------------------------------------------------------------------ Key figures, one row per tab
@@ -73,14 +85,14 @@ export function fundsCards(hs: Holding[], sp: MfSpread | undefined): KeyCard[] {
   const out: KeyCard[] = [];
   const th = sp?.readings.theme;
   if (th && th.theme && th.funds.length > 1) {
-    const nm = new Map((sp?.funds ?? []).map((f) => [f.code, shortFund(f.name)]));
+    const nm = new Map((sp?.funds ?? []).map((f) => [f.code, mixName(f)]));
     out.push({ tone: "watch", k: "One theme twice", v: `${th.theme} × ${th.funds.length}`, text: `${th.funds.map((c) => nm.get(c)).filter(Boolean).join(" and ")} follow the same theme from ${new Set((sp?.funds ?? []).filter((f) => th.funds.includes(f.code)).map((f) => f.amc)).size === 1 ? "one fund house" : "two fund houses"}.`, go: "See how they move", to: "mfp-move" });
   }
   let low: { h: Holding; part: string; v: number } | null = null;
   for (const h of hs) for (const [k, w] of PARTS) { const v = h.score.parts?.[k]; if (v != null && (!low || v < low.v)) low = { h, part: w, v }; }
   if (low) out.push({ tone: "warn", k: "Weakest Score part", v: `${low.part} ${Math.round(low.v)}`, text: `${shortFund(low.h.name)}'s ${low.part.toLowerCase()} part is the lowest in the list.`, go: `Show ${(low.h.score.label || "its").toString()} funds`, to: "mfp-funds" });
-  const liq = hs.filter(isLiquid), valued = hs.every((h) => h.current != null && h.current > 0);
-  if (liq.length && !valued) out.push({ tone: "info", k: "Liquid counts as a fund", v: pct((liq.length / hs.length) * 100), text: `Until units are added, the liquid ${liq.length === 1 ? "fund weighs" : "funds weigh"} as much as each equity fund.`, go: "Add units", to: "mfp-units" });
+  const c = countedFunds(hs).hs, liq = c.filter(isLiquid), valued = c.every((h) => h.current != null && h.current > 0);
+  if (liq.length && !valued) out.push({ tone: "info", k: "Liquid counts as a fund", v: pct((liq.length / c.length) * 100), text: `Until units are added, the liquid ${liq.length === 1 ? "fund weighs" : "funds weigh"} as much as each equity fund.`, go: "Add units", to: "mfp-units" });
   return out;
 }
 

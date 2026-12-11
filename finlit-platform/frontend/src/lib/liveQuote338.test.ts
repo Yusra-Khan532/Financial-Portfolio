@@ -31,8 +31,8 @@ describe("latest price (task #338)", () => {
   });
   it("shows the trade time beside the price", () => {
     const now = new Date("2026-11-23T06:00:00Z");
-    expect(tradeTime(live.asOf, now)).toBe("10:47 IST");
-    expect(tradeTime("2026-11-21T15:29:58+05:30", now)).toBe("21 Nov, 15:29 IST");
+    expect(tradeTime(live.asOf, now)).toBe("10:47 am IST");
+    expect(tradeTime("2026-11-21T15:29:58+05:30", now)).toBe("21 Nov, 3:29 pm IST");
     expect(tradeTime(null, now)).toBeNull();
   });
 });

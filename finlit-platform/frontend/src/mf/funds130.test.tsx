@@ -30,7 +30,7 @@ beforeEach(() => { st.plan = "gold"; st.routes = { "/api/mf/scores/categories": 
 afterEach(cleanup);
 
 describe("frequently visited funds (task #344; the C-1 to C-4 card content behind the (i))", () => {
-  const openInfo = () => fireEvent.click(screen.getByRole("button", { name: "What these funds are" }));
+  const openInfo = () => fireEvent.click(screen.getByRole("button", { name: "What are these?" }));   // task #446: the labelled info button by the heading
   it("one row of the six names; a name hands its category to the page and shows pressed when it is the one shown", () => {
     const onPick = vi.fn();
     wrap(<FrequentFunds q={{ ...q, cats: ["flexi-cap"] } as typeof q} onPick={onPick} onScore={() => {}} />);
@@ -94,12 +94,12 @@ describe("page layout (C-5, C-6, C-12)", () => {
     expect(d).toBeGreaterThan(0);
     expect(src.slice(d, src.indexOf("/>", d))).toContain("frequent={{ onPick:");
   });
-  it("task #345: Fund industry trends and Import my funds are the header's first two buttons, gold-edged with a crown (list page only)", () => {
+  it("task #345: Fund industry trends and Import my funds are the header's first two buttons, gold-edged, no crown (list page only; task #542 R3)", () => {
     const lead = src.slice(src.indexOf("const GOLD_LEAD"), src.indexOf("const HEAD ="));
     const order = [...lead.matchAll(/to="([^"]+)"/g)].map((m) => m[1]);
     expect(order).toEqual(["/funds/insights", "/mf-portfolio?tab=import"]);
     expect((lead.match(/ph-lk ph-gold/g) || []).length).toBe(2);
-    expect((lead.match(/<Icon name="crown"/g) || []).length).toBe(2);
+    expect((lead.match(/<Icon name="crown"|ph-crown/g) || []).length).toBe(0);   // task #542 R3
     expect(src).toMatch(/lead=\{gold \? GOLD_LEAD : undefined\}/);
     expect(src).toMatch(/label: "With return history" \}\], true\)\}/);   // the list page asks for them; Fund compare keeps its own header
     expect(src).toMatch(/\{ to: "\/fund-score-screener", primary: true \}/);   // the score screener stays reachable from the header

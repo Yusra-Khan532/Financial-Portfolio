@@ -8,6 +8,8 @@ import { DISC_EVENTS, SCORE_RANGE_KEYS, barScoreCount, type BarFilter, type Pres
 import { LABEL_WORD, PRISM_LABELS, PRISM_PARTS } from "../../../lib/scorePrism";
 import { TREND5, TREND5_WORD, pickNse, screenLevel, type Level } from "../../../lib/scoreScreen";
 import { Dropdown, Opt } from "./ScreenParts";
+import { OwnModelMark } from "../../OwnModelMark";
+import { capFirst } from "../../../lib/dots";
 
 type Set = (b: BarFilter) => void;
 const LEVELS: { level: Level; key: "macros" | "nsecs" | "indus"; facet: "macros" | "nsecs" | "industries"; title: string; one: string; all: number }[] = [
@@ -37,14 +39,14 @@ function LevelMenu({ d, bar, set, def, taken, setTaken }: { d: PresetDetail; bar
     set({ ...bar, macros: r.sel.macros, nsecs: r.sel.nsecs, indus: r.sel.industries });
   };
   return (
-    <Dropdown label={picked.length ? `${def.title} · ${picked.length === 1 ? picked[0] : picked.length}` : def.title} on={picked.length > 0} wide>
-      <h4 className="psx3-lvh">{def.title} · {all === def.all ? `all ${def.all}` : `${all} of ${def.all}`} <span>— {nf(on.length, 0)} on this list</span></h4>
+    <Dropdown label={picked.length ? `${def.title} · ${capFirst(picked.length === 1 ? picked[0] : picked.length)}` : def.title} on={picked.length > 0} wide>
+      <h4 className="psx3-lvh">{def.title} · {capFirst(all === def.all ? `All ${def.all}` : `${all} of ${def.all}`)} <span>— {nf(on.length, 0)} on this list</span></h4>
       {taken && <p className="psx3-taken" role="status">{taken}</p>}
       <input className="psx3-find" type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder={`Find ${def.one}`} aria-label={`Find ${def.one}`} />
       <div className="psx3-optl" role="group" aria-label={def.title}>
         {onList.map((o) => (
           <label key={o.name} className="psx3-opt"><input type="checkbox" checked={picked.includes(o.name)} onChange={() => tick(o.name)} /><span><b>{o.name}</b></span><em>{nf(o.n, 0)}</em></label>))}
-        {offList.length > 0 && <p className="psx3-offh">Not on this list · {nf(offList.length, 0)}</p>}
+        {offList.length > 0 && <p className="psx3-offh">Not on this list · {capFirst(nf(offList.length, 0))}</p>}
         {offList.map((x) => (
           <label key={x} className="psx3-opt is-off" title="No company on this list"><input type="checkbox" checked={false} disabled onChange={() => undefined} /><span><b>{x}</b></span><em>0</em></label>))}
         {!onList.length && !offList.length && <p className="psx3-none">No {def.title.toLowerCase()} matches “{find.trim()}”.</p>}
@@ -60,10 +62,10 @@ function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set 
     set({ ...bar, rg: { ...(bar.rg ?? {}), [k]: next } });
   };
   return (
-    <Dropdown label={n ? `Prism score · ${n}` : "Prism score"} on={n > 0} wide>
+    <Dropdown label={n ? `Prism score · ${capFirst(n)}` : "Prism score"} on={n > 0} wide>
       <div className="afx afx-in">
-        <section className="afx-sfs"><h4>Fundamental rating</h4>
-          <div className="afx-bands" role="group" aria-label="Prism fundamental rating">
+        <section className="afx-sfs"><h4>FinLit Prism<OwnModelMark /></h4>
+          <div className="afx-bands" role="group" aria-label="FinLit Prism">
             {PRISM_LABELS.map((l) => { const s = SLUG[l], on = (bar.pl ?? []).includes(s), c = fc?.ratings?.[s] ?? 0;
               return <label key={l} className={"afx-bchk" + (!c && !on ? " fx-zero" : "")}><input type="checkbox" checked={on} disabled={!c && !on} onChange={() => set({ ...bar, pl: flip(bar.pl, s) })} />
                 <span className={"afx-bw afx-bw-" + s}>{LABEL_WORD[l]}</span><small>{nf(c, 0)}</small></label>; })}
@@ -109,7 +111,7 @@ export function AdvScreenMenus({ d, bar, set }: { d: PresetDetail; bar: BarFilte
 export function FilingMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set }) {
   const on = bar.filing ?? [], fc = d.facets?.filings;
   return (
-    <Dropdown label={on.length ? `Filings, 90 days · ${on.length}` : "Filings, 90 days"} on={on.length > 0}>
+    <Dropdown label={on.length ? `Filings, 90 days · ${capFirst(on.length)}` : "Filings, 90 days"} on={on.length > 0}>
       {DISC_EVENTS.map(([k, label]) => <Opt key={k} checked={on.includes(k)} onChange={() => set({ ...bar, filing: flip(on, k) })} label={label} n={fc?.[k] ?? null} />)}
       <p className="psx3-ddn">Exchange filings of the last 90 days, as Discover reads them. ESOP allotments, ESG ratings and tax notices are not counted.</p>
     </Dropdown>);
@@ -122,7 +124,7 @@ export function advChips(bar: BarFilter, set: Set): { k: string; label: string; 
     ...(bar.macros ?? []).map((x) => ({ k: "m" + x, label: `Macro sector: ${x}`, off: () => set({ ...bar, macros: (bar.macros ?? []).filter((y) => y !== x) }) })),
     ...(bar.nsecs ?? []).map((x) => ({ k: "c" + x, label: `Sector: ${x}`, off: () => set({ ...bar, nsecs: (bar.nsecs ?? []).filter((y) => y !== x) }) })),
     ...(bar.indus ?? []).map((x) => ({ k: "d" + x, label: `Industry: ${x}`, off: () => set({ ...bar, indus: (bar.indus ?? []).filter((y) => y !== x) }) })),
-    ...(bar.pl?.length ? [{ k: "pl", label: `Prism rating: ${bar.pl.map((s) => RW[s] ?? s).join(", ")}`, off: () => set({ ...bar, pl: [] }) }] : []),
+    ...(bar.pl?.length ? [{ k: "pl", label: `FinLit Prism: ${bar.pl.map((s) => RW[s] ?? s).join(", ")}`, off: () => set({ ...bar, pl: [] }) }] : []),
     ...SCORE_RANGE_KEYS.filter((k) => bar.rg?.[k] && (bar.rg[k]![0] != null || bar.rg[k]![1] != null)).map((k) => {
       const [lo, hi] = bar.rg![k]!, name = RANGES.find((x) => x.k === k)?.label ?? k;
       return { k: "rg" + k, label: `${name}: ${lo != null && hi != null ? `${lo} to ${hi}` : lo != null ? `${lo} or more` : `${hi} or less`}`, off: () => set({ ...bar, rg: { ...(bar.rg ?? {}), [k]: [null, null] } }) };

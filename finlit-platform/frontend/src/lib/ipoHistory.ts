@@ -155,7 +155,7 @@ export function toCsv(rows: IpoRow[]): string {
 
 // ------------------------------------------------------------------------------------------------ one IPO in full (the IPO report)
 export type ReservationRow = { key: string; label: string; shares: number; pct: number; maxAllottees?: number };
-export type BookCategory = { key: string; label: string; offered: number; bid: number | null; times: number };
+export type BookCategory = { key: string; label: string; offered: number | null; bid: number | null; times: number };
 export type IpoDetail = {
   company: { fullName: string | null; incorporated: string | null; city: string | null; sector: string | null; website: string | null; promoters: string[] };
   issue: {
@@ -177,7 +177,10 @@ export type IpoDetail = {
 };
 export type IpoRecord = IpoRow & {
   url: string; isin: string | null; detail: IpoDetail | null; updatedAt: string | null; sources: IpoHistory["sources"]; note: string;
-  nseBook: { total: number; categories: BookCategory[]; demand: { price: string; lakhShares: number }[] } | null;
+  /** NSE's consolidated book; `source` "InvestorGain" when NSE could not be read (28 Nov 2026): times by category only, no bids or demand. */
+  /** When NSE, then InvestorGain, were last asked for the split by investor category (null: not asked yet). */
+  bookAskedAt?: string | null;
+  nseBook: { total: number; categories: BookCategory[]; demand: { price: string; lakhShares: number }[]; source?: "NSE" | "InvestorGain"; asOf?: string | null } | null;
   gmpHistory: { t: string; gmp: number }[];
 };
 export const useIpoRecord = (id: number) =>

@@ -10,11 +10,13 @@ import { aggOf, pfOf, rowsOf, type BuyFig, type SaleFig } from "../lib/ledger";
 import { DEFAULT_PF, type Holding } from "../lib/portfolio";
 import type { LotsProps } from "./HoldingCells";
 import { inr, qf, sinr, tone } from "./money";
+import { dateFormat } from "../lib/format";
 import "./add-shares.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const plural = (n: number, w: string) => `${qf(n)} ${w}${n === 1 ? "" : "s"}`;
-const dfmt = (d?: string) => (d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "no date");
+const dfmt = (d?: string) => (d ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(d + "T00:00:00")) : "no date");
 
 /** The live dialog (acc-dlg) with focus kept inside, Esc to close and focus given back to the opener. */
 function Win({ title, sub, logo, wide, onClose, children, first = "input, select, button.go" }: { title: ReactNode; sub?: ReactNode; logo?: ReactNode; wide?: boolean; onClose: () => void; children: ReactNode;
@@ -41,7 +43,7 @@ export function EditWindow({ p, symbol, title, name, onClose, onRemove }: { p: L
   useEffect(() => { if (!opened.current && !buys.length) { opened.current = true; p.add(symbol, target, "buy"); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const where = p.cur === "all" ? (p.nPortfolios > 1 ? "all your portfolios" : p.pfName(DEFAULT_PF)) : p.pfName(p.cur);
   const left = a?.qty ?? 0;
-  const summary = a && a.nBuys ? `${plural(left, "share")} · ${a.avg != null ? `average ${inr(a.avg, 2)}` : "add the buy prices for an average"} · ${a.invested != null ? `invested ${inr(a.invested)}` : "invested not known yet"}` : "No buys yet.";
+  const summary = a && a.nBuys ? `${plural(left, "share")} · ${a.avg != null ? `Average ${inr(a.avg, 2)}` : "Add the buy prices for an average"} · ${a.invested != null ? `Invested ${inr(a.invested)}` : "Invested not known yet"}` : "No buys yet.";
   if (confirm) return <Win key="remove" title={`Remove ${title}?`} onClose={() => setConfirm(false)}>
     <p className="acc-dlg-p">{name} leaves {where}, and its buys and sales there are deleted. You can add it again later.</p>
     <div className="acc-dlg-b"><button type="button" onClick={() => setConfirm(false)}>Cancel</button><button type="button" className="go" onClick={() => { onRemove(p.cur); onClose(); }}>Remove</button></div>
@@ -55,7 +57,7 @@ export function EditWindow({ p, symbol, title, name, onClose, onRemove }: { p: L
           <td data-l="Date bought"><input className="pfa-in" type="date" max={today()} value={row.date ?? ""} aria-label={`Date of buy ${i + 1} of ${title}`} onChange={(e) => p.edit(row.id, { date: e.target.value || undefined })} /></td>
           <td data-l="Quantity"><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" placeholder="Qty" defaultValue={row.qty > 0 ? row.qty : ""} aria-label={`Quantity in buy ${i + 1} of ${title}`}
             onChange={(e) => { const n = Number(e.target.value); p.edit(row.id, { qty: e.target.value.trim() === "" ? 0 : Number.isFinite(n) && n >= 0 ? n : row.qty }); }} />
-            {sold && <small className="pfe-n">{qf(b!.left)} left · {qf(b!.sold)} sold</small>}</td>
+            {sold && <small className="pfe-n">{qf(b!.left)} left · {capFirst(qf(b!.sold))} sold</small>}</td>
           <td data-l="Price (₹)"><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" placeholder="Buy price" defaultValue={row.price > 0 ? row.price : ""} aria-label={`Buy price in buy ${i + 1} of ${title}`}
             onChange={(e) => { const n = Number(e.target.value); p.edit(row.id, { price: e.target.value.trim() === "" ? 0 : Number.isFinite(n) && n >= 0 ? n : row.price }); }} /></td>
           <td data-l="Portfolio">{p.pfName(pfOf(row))}</td>
@@ -64,7 +66,7 @@ export function EditWindow({ p, symbol, title, name, onClose, onRemove }: { p: L
         </tr>; })}</tbody></table></div>
     <div className="pfa-row2"><button type="button" className="pfx-btn" onClick={() => p.add(symbol, target, "buy")}>+ Add a buy</button><span className="pfx-note">A sale uses up the earliest buys first (first in, first out). The average buy price is worked out from what is left.</span></div>
     {sales.length > 0 && <div className="pfe-sales"><p className="pfa-lab">Past sales</p><ul>{sales.map(({ row, fig }) => { const x = fig as SaleFig | null;
-      return <li key={row.id}>{dfmt(row.date)} · {plural(row.qty, "share")} at {row.price > 0 ? inr(row.price, 2) : "no price"}{x?.gain != null && x.err == null ? <> · <b className={tone(x.gain)}>{sinr(x.gain)}</b> booked</> : null}</li>; })}</ul></div>}
+      return <li key={row.id}>{dfmt(row.date)} · {capFirst(plural(row.qty, "share"))} at {row.price > 0 ? inr(row.price, 2) : "no price"}{x?.gain != null && x.err == null ? <> · <b className={tone(x.gain)}>{sinr(x.gain)}</b> booked</> : null}</li>; })}</ul></div>}
     <p className="pfe-sum">{summary}</p>
     <div className="acc-dlg-b pfa-df"><button type="button" className="pfe-rm" onClick={() => setConfirm(true)}>Remove from {p.cur === "all" ? "your list" : "this portfolio"}</button>
       <span className="pfa-btns"><button type="button" className="go" onClick={onClose}>Done</button></span></div>
@@ -111,7 +113,7 @@ export function SellWindow({ p, symbol, title, name, onClose, onSave }: {
       <p className="pfa-lab">What this sale does</p>
       <dl>
         <dt>Uses</dt><dd>{plan.from.map((f, i) => <span key={i}>{qf(f.qty)} from the buy of {dfmt(f.date)}{f.price > 0 ? ` at ${inr(f.price, 2)}` : ""}</span>)}<small>first in, first out</small></dd>
-        <dt>Realised</dt><dd>{plan.gain == null ? "Add the buy prices to see it" : <><b className={tone(plan.gain)}>{sinr(plan.gain)}</b><small>{[plan.shortGain ? `short term ${sinr(plan.shortGain)}` : "", plan.longGain ? `long term ${sinr(plan.longGain)}` : ""].filter(Boolean).join(" · ")}</small></>}</dd>
+        <dt>Realised</dt><dd>{plan.gain == null ? "Add the buy prices to see it" : <><b className={tone(plan.gain)}>{sinr(plan.gain)}</b><small>{[plan.shortGain ? `short term ${sinr(plan.shortGain)}` : "", plan.longGain ? `long term ${sinr(plan.longGain)}` : ""].filter(Boolean).map(afterDot).join(" · ")}</small></>}</dd>
         <dt>Left</dt><dd>{plural(plan.left, "share")}</dd>
       </dl></div>}
     <div className="acc-dlg-b pfa-df"><span className="pfx-note">Charges and taxes are not included.</span>

@@ -19,8 +19,10 @@
 /* header rows: even heights, the group line in small caps above the column names; long names wrap on two lines */
 .wrap.ssw .ssw-t.scr-t thead tr.ssw-band th { height: 34px; padding: 6px 12px; vertical-align: middle; font: 600 var(--fs-12)/1.25 var(--sans); }
 .wrap.ssw .ssw-t.scr-t thead tr.ssw-hd th:not(.stick):not(.ssw-rep) { min-width: 92px; }
-.wrap.ssw .ssw-t.scr-t thead tr.ssw-hd th { height: 56px; padding: 6px 12px; vertical-align: middle; font-weight: 500; }
+.wrap.ssw .ssw-t.scr-t thead tr.ssw-hd th { height: 56px; padding: 6px 12px; vertical-align: middle; font-weight: 600; }   /* task #542 (R1): headers 12 px semibold */
 .wrap.ssw .ssw-t.scr-t thead tr.ssw-hd th button { white-space: normal; max-width: 140px; line-height: 1.25; font: 600 var(--fs-12)/1.25 var(--sans); text-align: center; }
+/* task #631 S4: a one-line sort button was 17px tall; 24px is the smallest target the site allows (the header row stays 56px, the text is centred in the button) */
+.wrap.ssw .ssw-t.scr-t thead tr.ssw-hd th button { min-height: 24px; }
 .wrap.ssw .ssw-t.scr-t thead tr.ssw-hd th.stick button { text-align: left; margin: 0; }
 .wrap.ssw .ssw-t.scr-t thead tr.ssw-hd th small { font: 400 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
 

@@ -75,9 +75,10 @@ async def auto_rotation_alerts(pool, mailer: Mailer, site_url: str, release=None
         return 0
     sent = 0
     async with pool.acquire() as conn:
+        # Gold and Platinum only since 5 Dec 2026 (owner: the sector feature, Sector Rotation included, is for Gold and Platinum)
         users = await conn.fetch(
             "SELECT u.id, u.email, s.watchlist, s.prefs FROM users u JOIN user_state s ON s.user_id = u.id "
-            "WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.plan IN ('silver', 'gold', 'mfetf', 'equity', 'combined', 'platinum') "
+            "WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.plan IN ('gold', 'platinum') "
             "AND (u.plan_until IS NULL OR u.plan_until > now())")
         group_of: Dict[str, Optional[str]] = {}
         for u in users:

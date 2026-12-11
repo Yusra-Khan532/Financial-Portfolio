@@ -11,7 +11,7 @@
 .aif header { gap: 10px; justify-content: flex-start; }
 .aif header .aif-title { flex: 1; min-width: 0; } .aif header .aif-title span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aif header .aif-title + * { margin-left: auto; }
-.aif .aif-back { transform: rotate(180deg); display: grid; place-items: center; } .aif .aif-back svg { width: 16px; height: 16px; }
+.aif .aif-back { transform: rotate(180deg); display: grid; place-items: center; } .aif .aif-back svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif .aif-change { width: auto; height: 32px; padding: 0 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; white-space: nowrap; }
 .aif .aif-change:hover { border-color: var(--gold); }
 .aif-hi { display: grid; gap: 2px; } .aif-hi b { font: 400 var(--fs-20)/1.2 var(--serif); } .aif-hi span { color: var(--muted); }
@@ -20,13 +20,13 @@
 .aif-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .aif-cat { width: 100%; height: 100%; display: grid; gap: 4px; justify-items: start; text-align: left; padding: 12px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); color: var(--text); cursor: pointer; }
 .aif-cat:hover, .aif-seg:hover, .aif-q:hover { border-color: var(--gold); background: var(--gold-soft); }
-.aif-cat svg { width: 20px; height: 20px; color: var(--gold); } .aif-cat b { font-size: var(--fs-14); } .aif-cat small { color: var(--muted); font-size: var(--fs-12); line-height: 1.35; }
+.aif-cat svg { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--gold); } .aif-cat b { font-size: var(--fs-14); } .aif-cat small { color: var(--muted); font-size: var(--fs-12); line-height: 1.35; }
 .aif-h h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); } .aif-h p { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-13); }
 .aif-segs, .aif-qs { display: grid; gap: 8px; }
 .aif-seg, .aif-q { width: 100%; display: grid; grid-template-columns: 22px minmax(0, 1fr) 16px; align-items: center; gap: 10px; text-align: left; padding: 11px 12px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); color: var(--text); cursor: pointer; font: var(--fs-14)/1.4 var(--sans); }
 .aif-seg.on { border-color: var(--gold); }
 .aif-seg b { display: block; font-size: var(--fs-14); } .aif-seg small { display: block; color: var(--muted); font-size: var(--fs-12); }
-.aif-seg > svg:first-child, .aif-q > svg:first-child { width: 18px; height: 18px; color: var(--gold); } .aif-seg > svg:last-child, .aif-q > svg:last-child { width: 14px; height: 14px; color: var(--muted); }
+.aif-seg > svg:first-child, .aif-q > svg:first-child { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--gold); } .aif-seg > svg:last-child, .aif-q > svg:last-child { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--muted); }
 .aif-q span { min-width: 0; }
 .aif-find { display: grid; gap: 6px; } .aif-find label { font: 700 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .aif-find input { padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--s2); color: var(--text); font: var(--fs-14) var(--sans); }
@@ -41,7 +41,7 @@
 .aif-qchips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .aif-qchips button { display: grid; gap: 1px; justify-items: center; padding: 8px 4px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); color: var(--text); cursor: pointer; } .aif-qchips button:hover { border-color: var(--gold); background: var(--gold-soft); }
 .aif-qchips b { font-size: var(--fs-16); } .aif-qchips small { color: var(--muted); font-size: var(--fs-12); }
-.aif-qtrend { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 6px 2px; border: 0; background: none; color: var(--gold-deep, var(--gold)); font: 600 var(--fs-13) var(--sans); cursor: pointer; } .aif-qtrend svg { width: 14px; height: 14px; }
+.aif-qtrend { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 6px 2px; border: 0; background: none; color: var(--gold-deep, var(--gold)); font: 600 var(--fs-13) var(--sans); cursor: pointer; } .aif-qtrend svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif-rel { display: grid; gap: 6px; margin-top: 4px; }
 .aif button:focus-visible, .aif input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 560px) { .aif { right: 12px; left: 12px; width: auto; } .aif-cats { grid-template-columns: 1fr 1fr; } }
@@ -56,21 +56,21 @@
 .aif-side { display: flex; flex-direction: column; gap: 10px; padding: 18px 14px; border-right: 1px solid var(--border); background: color-mix(in srgb, var(--aif-g) 5%, var(--s1)); overflow-y: auto; min-height: 0; }
 .aif-brand { display: flex; align-items: center; gap: 8px; padding: 4px 8px 10px; font: 700 var(--fs-20) var(--sans); } .aif-brand svg { width: 24px; height: 24px; color: var(--aif-g); } .aif-brand span { padding: 1px 8px; border-radius: var(--r-ctl); background: var(--aif-g); color: #06180F; font-size: var(--fs-14); }
 .aif-side nav { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-.aif-side nav button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--text); font: 500 var(--fs-16) var(--sans); text-align: left; cursor: pointer; } .aif-side nav button svg { width: 18px; height: 18px; color: var(--muted); }
+.aif-side nav button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--text); font: 500 var(--fs-16) var(--sans); text-align: left; cursor: pointer; } .aif-side nav button svg { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--muted); }
 .aif-side nav button:hover { background: var(--aif-gs); } .aif-side nav button.on { background: var(--aif-gs); font-weight: 600; } .aif-side nav button.on svg { color: var(--aif-g); }
-.aif-sl { display: flex; align-items: center; gap: 8px; margin: 8px 4px 0; font: 700 var(--fs-16) var(--sans); } .aif-sl svg { width: 18px; height: 18px; color: var(--aif-g); }
-.aif-pop { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .aif-pop button { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--text); font: var(--fs-14)/1.35 var(--sans); text-align: left; cursor: pointer; } .aif-pop button:hover { background: var(--aif-gs); } .aif-pop svg { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--muted); }
-.aif-va { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; background: none; color: var(--muted); font: var(--fs-14) var(--sans); cursor: pointer; } .aif-va svg { width: 13px; height: 13px; }
-.aif-pro { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid color-mix(in srgb, var(--aif-g) 45%, var(--border)); border-radius: var(--r-ctl); background: var(--aif-gs); color: var(--text); text-decoration: none; } .aif-pro > svg:first-child { width: 22px; height: 22px; color: #e8b84a; flex: none; } .aif-pro span { flex: 1; min-width: 0; } .aif-pro b { display: block; font-size: var(--fs-14); } .aif-pro em { font-style: normal; padding: 1px 8px; border-radius: var(--r-ctl); background: var(--aif-g); color: #06180F; font-size: var(--fs-12); } .aif-pro small { color: var(--muted); font-size: var(--fs-12); } .aif-pro > svg:last-child { width: 14px; height: 14px; color: var(--muted); }
+.aif-sl { display: flex; align-items: center; gap: 8px; margin: 8px 4px 0; font: 700 var(--fs-16) var(--sans); } .aif-sl svg { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--aif-g); }
+.aif-pop { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .aif-pop button { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--text); font: var(--fs-14)/1.35 var(--sans); text-align: left; cursor: pointer; } .aif-pop button:hover { background: var(--aif-gs); } .aif-pop svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 3px; color: var(--muted); }
+.aif-va { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; background: none; color: var(--muted); font: var(--fs-14) var(--sans); cursor: pointer; } .aif-va svg { width: 16px; height: 16px; --flic-w: 1.5px; }
+.aif-pro { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid color-mix(in srgb, var(--aif-g) 45%, var(--border)); border-radius: var(--r-ctl); background: var(--aif-gs); color: var(--text); text-decoration: none; } .aif-pro > svg:first-child { width: 24px; height: 24px; --flic-w: 1.75px; color: #e8b84a; flex: none; } .aif-pro span { flex: 1; min-width: 0; } .aif-pro b { display: block; font-size: var(--fs-14); } .aif-pro em { font-style: normal; padding: 1px 8px; border-radius: var(--r-ctl); background: var(--aif-g); color: #06180F; font-size: var(--fs-12); } .aif-pro small { color: var(--muted); font-size: var(--fs-12); } .aif-pro > svg:last-child { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--muted); }
 .aif-hero { text-align: center; padding: 8px 0 4px; color: var(--aif-g); } .aif-hero h2 { margin: 6px 0 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); color: var(--text); } .aif-hero h2 em { font-style: normal; color: var(--aif-g); } .aif-hero p { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-18); }
 .aif.full .aif-cats { margin: 18px 0 8px; gap: 14px; }
 .aif.full .aif-cat { position: relative; min-height: 118px; padding: 18px 16px; border-radius: var(--r-card); border: 1px solid color-mix(in srgb, var(--aif-g) 40%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--aif-g) 16%, var(--s1)), var(--s1)); text-align: left; }
-.aif.full .aif-cat > svg { width: 28px; height: 28px; color: var(--aif-g); margin-bottom: 10px; } .aif.full .aif-cat b { display: block; font-size: var(--fs-18); } .aif.full .aif-cat small { display: block; color: var(--muted); font-size: var(--fs-14); margin-top: 2px; }
-.aif-go { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--aif-gs); } .aif-go svg { width: 14px; height: 14px; }
-.aif-exs { flex: 1 1 320px; max-width: 460px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s2); } .aif-exs svg { width: 16px; height: 16px; color: var(--muted); } .aif-exs input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: var(--fs-14) var(--sans); }
+.aif.full .aif-cat > svg { width: 24px; height: 24px; --flic-w: 1.75px; color: var(--aif-g); margin-bottom: 10px; } .aif.full .aif-cat b { display: block; font-size: var(--fs-18); } .aif.full .aif-cat small { display: block; color: var(--muted); font-size: var(--fs-14); margin-top: 2px; }
+.aif-go { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--aif-gs); } .aif-go svg { width: 16px; height: 16px; --flic-w: 1.5px; }
+.aif-exs { flex: 1 1 320px; max-width: 460px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s2); } .aif-exs svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--muted); } .aif-exs input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: var(--fs-14) var(--sans); }
 .aif-clear { margin-top: 12px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; }
 .aif-sv { display: flex; gap: 6px; align-items: stretch; } .aif-sv .aif-q { flex: 1; } .aif-unsave { width: 40px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: none; color: var(--muted); font-size: var(--fs-18); cursor: pointer; }
-.aif-save { margin-left: 8px; padding: 0; border: 0; background: none; color: inherit; opacity: .6; cursor: pointer; vertical-align: middle; } .aif-save svg { width: 14px; height: 14px; } .aif-save:hover, .aif-save.on { opacity: 1; color: #e8b84a; }
+.aif-save { margin-left: 8px; padding: 0; border: 0; background: none; color: inherit; opacity: .6; cursor: pointer; vertical-align: middle; } .aif-save svg { width: 16px; height: 16px; --flic-w: 1.5px; } .aif-save:hover, .aif-save.on { opacity: 1; color: #e8b84a; }
 @media (max-width: 980px) { .aif.full { grid-template-columns: minmax(0, 1fr); } .aif.full > .aif-side { display: none; } .aif.full > header, .aif.full > .ai-body, .aif.full > .aif-inw, .aif.full > .ai-fine { grid-column: 1; } .aif-expane { grid-template-columns: minmax(0, 1fr); } .aif-ext { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 0; border-right: 0; } }
 .aif.full .ai-body { padding-top: 28px; }
 
@@ -82,9 +82,9 @@
 .aif.full > header.aif-hd { position: absolute; top: 0; right: 0; left: 272px; z-index: 3; background: none; border: 0; padding: 14px 24px; justify-content: flex-end; pointer-events: none; }
 .aif.full.nomenu > header.aif-hd { left: 0; }
 .aif.full > header.aif-hd > * { pointer-events: auto; } .aif.full > header.aif-hd .aif-title { display: none; }
-.aif .aif-help { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--text); background: color-mix(in srgb, var(--s1) 70%, transparent); } .aif .aif-help svg { width: 16px; height: 16px; }
+.aif .aif-help { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--text); background: color-mix(in srgb, var(--s1) 70%, transparent); } .aif .aif-help svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif.full.nomenu { grid-template-columns: minmax(0, 1fr); } .aif.full.nomenu > header, .aif.full.nomenu > .ai-body, .aif.full.nomenu > form, .aif.full.nomenu > .ai-fine { grid-column: 1; }
-.aif-fold, .aif-unfold { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 1px solid var(--border); border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; } .aif-fold svg, .aif-unfold svg { width: 16px; height: 16px; }
+.aif-fold, .aif-unfold { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 1px solid var(--border); border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; } .aif-fold svg, .aif-unfold svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif-brand .aif-fold { margin-left: auto; } .aif-unfold { position: absolute; left: 14px; top: 14px; z-index: 4; }
 .aif-hero { padding-top: 22px; } .aif-bot { color: var(--aif-g); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--aif-g) 55%, transparent)); }
 .aif.full .ai-body { padding-top: 56px; }
@@ -123,12 +123,12 @@
    match what is typed, above the box; the closest questions offered when a typed text matches none exactly. */
 .aif-ans-link { display: flex; width: fit-content; align-items: center; gap: 6px; margin-top: 10px; font-size: var(--fs-13); font-weight: 600; color: var(--aif-g, var(--gold)); text-decoration: none; white-space: normal; }
 .aif-ans-link:hover, .aif-ans-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.aif-ans-link svg { width: 14px; height: 14px; }
+.aif-ans-link svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif-sugq { margin: 10px 0 0; white-space: normal; }
 .aif-typed { list-style: none; margin: 0; padding: 6px 10px 0; display: grid; gap: 4px; max-height: 210px; overflow: auto; border-top: 1px solid var(--border); }
 .aif-typed button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border-radius: var(--r-ctl); font-size: var(--fs-13); line-height: 1.35; color: var(--text); }
 .aif-typed button:hover, .aif-typed button:focus-visible { background: var(--s2); outline: none; }
-.aif-typed svg { flex: none; width: 14px; height: 14px; color: var(--muted); }
+.aif-typed svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; color: var(--muted); }
 
 /* FinLit AI's written answers (task #211): what is being read while the words have not come yet, the disclaimer under a finished answer, a refusal, and the
    questions left this month under the box. Scoped to the panel's own classes. */
@@ -144,11 +144,11 @@
 .aif-askw { display: grid; gap: 10px; margin: 6px 0 14px; }
 .ai form.aif-ask { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 6px 0 16px; border-top-width: 1.5px; border: 1.5px solid color-mix(in srgb, var(--aif-g, var(--gold)) 55%, var(--border)); border-radius: var(--r-card); background: var(--s1); box-shadow: 0 10px 28px -20px color-mix(in srgb, var(--aif-g, var(--gold)) 70%, transparent); }
 .ai form.aif-ask:focus-within { border-color: var(--aif-g, var(--gold)); }
-.ai form.aif-ask > svg { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.ai form.aif-ask > svg { flex: none; width: 20px; height: 20px; --flic-w: 1.6px; color: var(--muted); }
 .ai form.aif-ask input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0 !important; border-radius: 0; outline: 0; box-shadow: none !important; background: none !important; color: var(--text); font: var(--fs-16) var(--sans); }   /* the panel's own ".ai form input" box is not drawn inside this one */
 .ai form.aif-ask button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--r-ctl); background: var(--aif-g, var(--gold)); color: var(--bg); cursor: pointer; }
 .ai form.aif-ask button:disabled { opacity: .45; cursor: default; }
-.ai form.aif-ask button svg { width: 16px; height: 16px; }
+.ai form.aif-ask button svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif-typed.aif-typed-top { border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 6px; background: var(--s1); }
 .aif-try { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--fs-13); color: var(--muted); }
 .aif-try span, .aif-more span { margin-right: 2px; }
@@ -156,14 +156,14 @@
 .aif-try button:hover, .aif-more button:hover { border-color: var(--aif-g, var(--gold)); }
 .aif-try button:focus-visible, .aif-more button:focus-visible, .aif-ask button:focus-visible, .aif-pops button:focus-visible { outline: 2px solid var(--aif-g, var(--gold)); outline-offset: 2px; }
 .aif-more { margin: 10px 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--fs-13); color: var(--muted); }
-.aif-more button { display: inline-flex; align-items: center; gap: 6px; } .aif-more button svg { width: 15px; height: 15px; color: var(--aif-g, var(--gold)); }
+.aif-more button { display: inline-flex; align-items: center; gap: 6px; } .aif-more button svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--aif-g, var(--gold)); }
 .aif.full .aif-cat small { padding-right: 38px; }   /* the corner arrow never sits on the sub-line */
 .aif-pops { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .aif-pops button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 6px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
 .aif-pops button:hover { border-color: var(--aif-g, var(--gold)); }
 .aif-acts { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .aif-acts a { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); color: var(--text); font: 600 var(--fs-13) var(--sans); text-decoration: none; }
-.aif-acts a:hover, .aif-acts a:focus-visible { border-color: var(--aif-g, var(--gold)); } .aif-acts svg { width: 13px; height: 13px; }
+.aif-acts a:hover, .aif-acts a:focus-visible { border-color: var(--aif-g, var(--gold)); } .aif-acts svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif-acts-l { flex-basis: 100%; font: 600 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }   /* task #218: "Read on FinLit" over the pages a written answer read */
 .aif-a { display: grid; gap: 6px; }
 .aif-a-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -208,12 +208,12 @@
 .aid-themes b { font-weight: 700; }
 .aid-themes .aid-n { color: var(--aif-g, var(--gold)); font-size: var(--fs-12); font-weight: 600; }
 .aid-themes small { color: var(--muted); font-size: var(--fs-12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.aid-themes svg { position: absolute; right: 10px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--muted); }
+.aid-themes svg { position: absolute; right: 10px; top: 50%; width: 16px; height: 16px; --flic-w: 1.5px; transform: translateY(-50%); color: var(--muted); }
 .aid-note { margin: 0; display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); font-size: var(--fs-12); }
-.aid-note svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.aid-note svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 1px; }
 .aid-crumb { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .aid-crumb button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s2); color: var(--text); font: 500 var(--fs-13) var(--sans); cursor: pointer; }
-.aid-crumb button svg { width: 14px; height: 14px; transform: rotate(180deg); }
+.aid-crumb button svg { width: 16px; height: 16px; --flic-w: 1.5px; transform: rotate(180deg); }
 .aid-crumb b { font: 400 var(--fs-18)/1.2 var(--serif); }
 .aid-cos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .aid-co { padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); display: grid; gap: 6px; min-width: 0; }
@@ -225,7 +225,7 @@
 .aid-ev { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: var(--fs-13); color: var(--text); overflow-wrap: anywhere; }
 .aid-nofig, .aid-sec, .aid-also small, .aid-doc small { color: var(--muted); font-size: var(--fs-12); }
 .aid-doc a { display: inline-flex; align-items: center; gap: 4px; color: var(--aif-g, var(--gold)); font-size: var(--fs-13); font-weight: 600; }
-.aid-doc a svg { width: 14px; height: 14px; }
+.aid-doc a svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aid-also { margin: 0; font-size: var(--fs-13); overflow-wrap: anywhere; }
 .aid-also a { color: var(--text); }
 /* Discovery upgrade: by sector, stage, tone, filings, what to verify */
@@ -304,9 +304,9 @@
 /* Task #349 fix B: "New chat" in the panel header (the full window's side menu has its own from 981px) */
 .aif .aif-new { display: inline-flex; align-items: center; gap: 6px; width: auto; height: 32px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill);
   background: var(--s1); color: var(--text); font: 600 var(--fs-12) var(--sans); white-space: nowrap; cursor: pointer; }
-.aif .aif-new:hover { border-color: var(--gold); } .aif .aif-new svg { width: 14px; height: 14px; }
+.aif .aif-new:hover { border-color: var(--gold); } .aif .aif-new svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif .aif-new:focus-visible { outline: 2px solid var(--aif-g, var(--gold)); outline-offset: 2px; }
-@media (min-width: 981px) { .aif.full:not(.nomenu) .aif-new { display: none; } }
+/* task #628 (issue 10): "New chat" stays in the header in every mode (the side menu has its own too) */
 @media (max-width: 480px) { .aif .aif-new { height: 44px; min-width: 44px; padding: 0 10px; } }
 /* Task #349 fix G: the financial-year choice reads whole ("FY26 (Apr 2025 to Mar 2026)" was cut before its closing bracket) */
 .aif-cp select { text-overflow: ellipsis; }
@@ -322,6 +322,26 @@
 .aif-a-sec { display: grid; gap: 6px; padding: 10px 12px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--s2) 60%, transparent); }
 .aif-a-h { margin: 0; font: 700 var(--fs-16, 16px)/1.3 var(--sans); color: var(--text); letter-spacing: 0; }
 .aif-a-cite { font-size: var(--fs-12); color: var(--muted); white-space: normal; }
+/* Task #538: a comparison drawn as a small table; it scrolls on its own when wider than the panel (never the page) */
+.aif-a-tw { overflow-x: auto; margin: 6px 0; border: 1px solid var(--border); border-radius: var(--r-ctl); -webkit-overflow-scrolling: touch; }
+.aif-a-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-13, 13px); line-height: 1.4; }
+.aif-a-tbl th, .aif-a-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; white-space: normal; color: var(--text); min-width: 9em; }
+/* task #601: a column of figures stays right-aligned on one line; a column of words wraps and reads left to right; every row is set off by a light band */
+.aif-a-tbl th.num, .aif-a-tbl td.num { text-align: right; white-space: nowrap; min-width: 0; }
+.aif .aif-a-tbl tbody tr:nth-child(even) > th, .aif .aif-a-tbl tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--s2) 55%, transparent); }
+.aif-a-tblw { position: relative; margin: 6px 0 10px; min-width: 0; max-width: 100%; }   /* a grid item: may shrink below the table, which then scrolls inside .aif-a-tw */
+.aif .bub.bot:has(.aif-a-tblw) { width: 100%; }   /* task #601: an answer with a table takes the bubble's whole allowed width (78% to 92%), so its columns have room */
+.aif-a-tblw .aif-a-tw { margin: 0; }
+.aif-a-tcopy { display: inline-flex; align-items: center; margin-top: 4px; padding: 2px 8px; min-height: 26px; border: 1px solid var(--border); border-radius: var(--r-ctl);
+  background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-12, 12px); cursor: pointer; }
+.aif-a-tcopy:hover, .aif-a-tcopy:focus-visible { color: var(--text); border-color: var(--text); }
+.aif-a-tbl thead th { background: var(--s2); font-weight: 600; }   /* task #542 (R1): headers 12 px semibold */
+.aif-a-tbl th[scope="row"], .aif-a-tbl thead th:first-child { text-align: left; font-weight: 600; white-space: normal; min-width: 8em; }
+.aif-a-tbl tbody tr:last-child th, .aif-a-tbl tbody tr:last-child td { border-bottom: 0; }
+/* the site's table headings are capitals with wide spacing: in an answer they read as plain words, and the row headings sit on the panel */
+.aif .aif-a-tbl th, .aif .aif-a-tbl td { text-transform: none; letter-spacing: normal; font-size: inherit; font-family: inherit; }
+.aif .aif-a-tbl tbody th { background: transparent; }
+@media (max-width: 520px) { .aif-a-tbl th, .aif-a-tbl td { padding: 6px 8px; white-space: normal; min-width: 0; } .aif-a-tbl th[scope="row"], .aif-a-tbl thead th:first-child { min-width: 5.5em; } .aif-a-tbl th.num, .aif-a-tbl td.num, .aif-a-tbl .aif-a-n { white-space: normal; } }   /* task #601: a three-column comparison fits a phone without sideways scrolling */
 
 /* ---- Task #305 (the team, 22 Nov 2026: "no need to scroll in order to see those 4 preset list ... use better colours and adjustments so to ease out
    the UI/UX of the bot"). The four "Questions about this page" now come right under the ask box (Assistant.tsx), and the hero, the ask row and the theme
@@ -340,7 +360,7 @@
 .aif-pq .aif-qs { gap: 6px; }
 .aif-pq .aif-q { padding: 8px 10px; gap: 10px; grid-template-columns: 28px minmax(0, 1fr) 14px; border-color: color-mix(in srgb, var(--aif-g, var(--gold)) 32%, var(--border));
   background: color-mix(in srgb, var(--aif-g, var(--gold)) 6%, var(--s1)); font-weight: 500; }
-.aif-pq .aif-q > svg:first-child { box-sizing: border-box; width: 28px; height: 28px; padding: 6px; border-radius: var(--r-ctl); color: var(--aif-g, var(--gold));
+.aif-pq .aif-q > svg:first-child { box-sizing: border-box; width: 24px; height: 24px; --flic-w: 1.75px; padding: 6px; border-radius: var(--r-ctl); color: var(--aif-g, var(--gold));
   background: color-mix(in srgb, var(--aif-g, var(--gold)) 16%, transparent); }
 .aif-pq .aif-q:hover { border-color: var(--aif-g, var(--gold)); background: color-mix(in srgb, var(--aif-g, var(--gold)) 12%, var(--s1)); }
 .aif-pq .aif-q:hover > svg:last-child { color: var(--aif-g, var(--gold)); }
@@ -392,8 +412,8 @@
 .aif.full > .ai-fine { padding-bottom: 8px; }
 .aif.full > .aif-side { gap: 8px; padding: 14px 12px; }
 .aif.full .aif-brand { padding: 2px 6px 8px; font-size: var(--fs-18); } .aif.full .aif-brand svg { width: 20px; height: 20px; } .aif.full .aif-brand span { font-size: var(--fs-13); }
-.aif.full .aif-side nav button { min-height: 38px; gap: 10px; font-size: var(--fs-14); } .aif.full .aif-side nav button svg { width: 16px; height: 16px; }
-.aif.full .aif-sl { margin-top: 6px; font-size: var(--fs-14); } .aif.full .aif-sl svg { width: 16px; height: 16px; }
+.aif.full .aif-side nav button { min-height: 38px; gap: 10px; font-size: var(--fs-14); } .aif.full .aif-side nav button svg { width: 16px; height: 16px; --flic-w: 1.5px; }
+.aif.full .aif-sl { margin-top: 6px; font-size: var(--fs-14); } .aif.full .aif-sl svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aif.full .aif-pop button { padding: 6px 8px; font-size: var(--fs-13); }
 .aif.full .aif-hist button { padding: 6px 8px; }
 .aif.full .aif-pro { padding: 10px; }
@@ -446,7 +466,7 @@
 .aif-quota.low > i > i { background: var(--loss); }
 .aif-quota + .aif-pro { margin-top: 0; }
 @media (max-width: 640px) { .aif.full { padding-top: 12px; } }   /* the grab bar clear of the top row's buttons */
-@media (min-width: 981px) { .aif.full:not(.nomenu) .aif-left { display: none; } }   /* the meter in the left column says it; not twice */
+/* task #628 (issue 10): the answers left stay in the footer in every mode, beside the meter in the left column */
 
 /* A History chat's ⋯ menu (owner, 25 Nov 2026): Pin, Rename, Save, Copy, Delete */
 .aif-hist .aif-hi { position: relative; display: flex; align-items: center; border-radius: var(--r-ctl); }
@@ -455,9 +475,9 @@
 .aif-hist .aif-hi .aif-hq:hover, .aif-hist .aif-hi .aif-hq:focus-visible { background: none; }
 .aif-hist .aif-hq span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aif-hist .aif-hi.pinned .aif-hq { color: var(--text); }
-.aif-pin-i { flex: 0 0 auto; width: 13px; height: 13px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aif-pin-i { flex: 0 0 auto; width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; }
 .aif-hist .aif-hm { flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px; margin-right: 3px; padding: 0; border-radius: var(--ui-r-pill); color: var(--muted); opacity: 0; }
-.aif-hm-i { width: 18px; height: 18px; fill: currentColor; }
+.aif-hm-i { width: 20px; height: 20px; --flic-w: 1.6px; fill: currentColor; }
 .aif-hist .aif-hi:hover .aif-hm, .aif-hist .aif-hi:focus-within .aif-hm, .aif-hist .aif-hi.open .aif-hm { opacity: 1; }
 .aif-hist .aif-hm:hover, .aif-hist .aif-hm:focus-visible, .aif-hist .aif-hi.open .aif-hm { color: var(--text); background: color-mix(in srgb, var(--text) 10%, transparent); }
 @media (hover: none) { .aif-hist .aif-hm { opacity: 1; } }
@@ -471,7 +491,7 @@
   background: none; color: var(--text); font: 500 var(--fs-14)/1.3 var(--sans); text-align: left; white-space: nowrap; cursor: pointer; }
 .aif-hmenu button:hover, .aif-hmenu button:focus-visible { background: var(--s2); outline: none; }
 .aif-hmenu button:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); }
-.aif-hmenu-i { width: 17px; height: 17px; color: var(--muted); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aif-hmenu-i { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--muted); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .aif-hmenu button:hover .aif-hmenu-i, .aif-hmenu button:focus-visible .aif-hmenu-i { color: var(--text); }
 .aif-hmenu button.is-danger { position: relative; margin-top: 7px; color: var(--loss); }
 .aif-hmenu button.is-danger::before { content: ""; position: absolute; left: 6px; right: 6px; top: -5px; height: 1px; background: var(--border); }
@@ -485,3 +505,112 @@
 .aif-hist-page .aif-hi { border: 1px solid var(--border); background: var(--s1); }
 .aif-hist-page .aif-hq { padding: 10px 12px; font-size: var(--fs-14); color: var(--text); }
 .aif-hist-page .aif-hm { opacity: 1; width: 40px; min-height: 40px; }
+/* task #610: a web source in an answer is a small muted label that opens the page, never a raw Markdown link */
+.aif-a-link { margin-left: 4px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 2px; white-space: nowrap; }
+.aif-a-link:hover, .aif-a-link:focus-visible { color: var(--text); text-decoration-color: currentColor; }
+/* Task #613 (the owner, 7 Dec 2026): the answer level (Auto / Brief / Detailed) above the question box, and "Go deeper" under an answer */
+.aif-depth { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 12px 0; }
+.aif-depth-l { color: var(--muted); font: 600 var(--fs-12) var(--sans); margin-right: 2px; }
+.aif-depth button { padding: 4px 10px; min-height: 28px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; }
+.aif-depth button.on { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.aif-depth button:focus-visible, .aif-deeper button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.aif-deeper { margin: 8px 0 0; }
+.aif-deeper button { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: var(--ui-r-pill); border: 1px solid var(--gold); background: var(--gold-soft); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; }
+.aif-deeper button:hover { background: var(--gold); color: var(--on-gold); }
+/* Task #613: a Detailed answer's "Key takeaways" box, above its numbered sections */
+.aif .aif-a-sec.aif-a-key { border-color: var(--gold); background: var(--gold-soft); }
+
+/* ---- Task #628 (the team's "FinLit AI Chatbot UI Issues" PDF, 8 Dec 2026). Every rule is scoped to the panel's own classes. ---- */
+/* issue 3: an answer uses about 90% of the conversation's width in the full window (it was 78% and sized to its words), the whole bubble width in the
+   small panel and on a phone, so tables and points have room */
+.aif.full .bub.bot:has(.aif-a) { box-sizing: border-box; width: 90%; max-width: 90%; }
+.aif:not(.full) .bub.bot:has(.aif-a) { box-sizing: border-box; width: 100%; max-width: 100%; }
+@media (max-width: 720px) { .aif.full .bub.bot:has(.aif-a) { width: 100%; max-width: 100%; } }
+/* issue 12: one sentence alone (a refusal, "could you rephrase?") reads as a sentence, not a one-item list */
+.aif-a-one { margin: 0; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+/* issues 4 and 7: a source label runs on in the sentence's line and wraps like the words around it */
+.aif .aif-a-cite { display: inline; white-space: normal; overflow-wrap: normal; word-break: normal; }
+/* issue 1: scrolled up while an answer arrives, a button at the bottom edge takes the reader to it */
+.aif-newpill { position: sticky; bottom: 8px; z-index: 2; align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
+  border: 1px solid var(--aif-g, var(--gold)); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer;
+  box-shadow: var(--ui-pop-shadow); }
+.aif-newpill svg { width: 16px; height: 16px; transform: rotate(90deg); color: var(--aif-g, var(--gold)); }
+.aif-newpill:focus-visible { outline: 2px solid var(--aif-g, var(--gold)); outline-offset: 2px; }
+/* issue 2: the boxes are text areas that grow with the question (Shift+Enter for a new line), up to about six lines, then scroll */
+.aif .aif-in { flex: 1; min-width: 0; box-sizing: border-box; resize: none; overflow-y: auto; max-height: 160px; margin: 0; padding: 10px 12px; border: 1px solid var(--ui-field-line);
+  border-radius: var(--r-ctl); background: var(--s2); color: var(--text); font: var(--fs-14)/1.4 var(--sans); }
+.aif .aif-in::placeholder { color: var(--faint); }
+.ai form.aif-ask .aif-in { padding: 13px 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; font-size: var(--fs-16); }
+.aif.full > .aif-inw > form .aif-in { padding: 8px 0; border: 0; outline: 0; box-shadow: none; background: none; font-size: var(--fs-16); }
+@media (max-width: 720px) { .aif .aif-in { font-size: var(--fs-16); } }   /* 16px: a phone does not zoom into the box */
+.aif-count { flex: none; align-self: center; font: 600 var(--fs-12) var(--sans); color: var(--muted); white-space: nowrap; }
+.aif-count.full { color: var(--loss); }
+/* issue 2: the suggestions of the bottom box sit in the panel's flow above the box (the conversation moves up), never over the last answer; the
+   line for the words as typed shows two lines of them at most */
+.aif-inw > .aif-sg-up { position: static; max-height: min(220px, 30vh); margin: 0 10px 6px; box-shadow: none; }
+.aif.full > .aif-inw > .aif-sg-up { margin: 0 0 6px; }
+.aif-sgai .aif-sgq { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+/* issues 3, 6, 8, 10: one footer line in every mode: the latest answer's disclaimer, the answers left, and ⓘ for the rest */
+.aif .aif-foot { padding: 4px 14px 8px; }
+.aif-foot-l { margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; white-space: nowrap; }
+.aif-fdisc { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.aif-foot-l .aif-left { flex: none; white-space: nowrap; }
+.aif-foot-l .aif-left::before { content: "·"; margin-right: 6px; }
+.aif.full .aif-foot-l { flex-wrap: wrap; white-space: normal; }
+.aif.full .aif-foot-l .aif-left { white-space: normal; }
+.aif.full .aif-foot-l .aif-fdisc { flex-basis: 100%; text-align: center; white-space: normal; }   /* the full window: the disclaimer, then the answers left and ⓘ */
+.aif.full .aif-foot-l .aif-left::before { content: none; }
+.aif-finfo { all: unset; box-sizing: border-box; flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--muted); cursor: pointer; }
+.aif-finfo svg { width: 16px; height: 16px; }
+.aif-finfo:hover, .aif-finfo[aria-expanded="true"] { color: var(--text); background: var(--s2); }
+.aif-finfo:focus-visible { outline: 2px solid var(--aif-g, var(--gold)); outline-offset: 1px; }
+.aif-fpop { margin: 6px 0 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); font-size: var(--fs-12);
+  line-height: 1.45; text-align: left; white-space: normal; }
+.aif-fpop p { margin: 0 0 4px; }
+.aif-fpop p:last-child { margin-bottom: 0; }
+@media (max-width: 480px) { .aif-finfo { width: 32px; height: 32px; } }
+/* issue 8: the small panel's header keeps "FinLit AI" and the company whole: New chat and History are icons there, with their names as labels
+   and tooltips (beside "Change company" their words pushed the name under the buttons) */
+.aif:not(.full) header .aif-new-l, .aif:not(.full) header .aim-hist-l { display: none; }
+.aif:not(.full) header .aif-new, .aif:not(.full) header .aim-hist { min-width: 32px; padding: 0; justify-content: center; }
+@media (max-width: 480px) {
+  .aif:not(.full) header .aif-new, .aif:not(.full) header .aim-hist { min-width: 44px; }
+  /* a phone: "Change company" stays under the answer (and on the company screen), so the header has room for the name */
+  .aif:not(.full) header .aif-change { display: none; }
+  /* a phone's footer is two short lines, never a cut disclaimer: the disclaimer, then the answers left and ⓘ */
+  .aif:not(.full) .aif-foot-l { flex-wrap: wrap; row-gap: 0; }
+  .aif:not(.full) .aif-foot-l .aif-fdisc { flex-basis: 100%; text-align: center; white-space: normal; overflow: visible; }
+  .aif:not(.full) .aif-foot-l .aif-left::before { content: none; }
+}
+.aif header .aif-title b { white-space: nowrap; }
+/* issue 10: the page behind the full window is dimmed and blurred, so none of its words ("SCROLL TO EXPLORE") read through */
+.aif-scrim { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* issue 11: the meter and the plan card are pinned to the bottom edge of the side menu, whole, however long the lists above */
+.aif-side-ft { position: sticky; bottom: -14px; z-index: 1; margin: auto -12px -14px; padding: 10px 12px 14px; display: grid; gap: 8px;
+  background: color-mix(in srgb, var(--aif-bg2, var(--s1)) 92%, transparent); border-top: 1px solid var(--border); }
+.aif-side-ft > .aif-quota, .aif-side-ft > .aif-pro { margin-top: 0; }
+/* issue 14: three cards to a row leave the last two centred (3 + 2), never an empty slot */
+@media (min-width: 721px) and (max-width: 1180px) {
+  .aif.full .aif-cats.five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .aif.full .aif-cats.five > li { grid-column: span 2; }
+  .aif.full .aif-cats.five > li:nth-child(4) { grid-column: 2 / span 2; }
+}
+/* issue 7: tables read left to right, the first column keeps room for its label, and in a narrow panel (under 480px) each row is a card:
+   the row's name, then one line per column ("TCS  18.65×"), so nothing is cut off and nothing scrolls sideways */
+/* (the site-wide `:where(.shell, .lp, body) :is(th, td) { text-align: center !important }` in finlit-premium.css centred these, so the label
+   cells wrapped to 3 or 4 lines: this table is text first, so it says left with the same weight) */
+.aif .aif-a-tbl th, .aif .aif-a-tbl td { text-align: left !important; }
+.aif .aif-a-tbl th.num, .aif .aif-a-tbl td.num { text-align: right !important; }
+.aif .aif-a-tbl tbody th[scope="row"], .aif .aif-a-tbl thead th:first-child { min-width: 8.5em; }
+.aif-a-tblw { container: aif-tbl / inline-size; }
+@container aif-tbl (max-width: 480px) {
+  .aif .aif-a-tw { overflow: visible; border: 0; border-radius: 0; }
+  .aif .aif-a-tbl, .aif .aif-a-tbl tbody, .aif .aif-a-tbl tr, .aif .aif-a-tbl th, .aif .aif-a-tbl td { display: block; width: auto; min-width: 0; }
+  .aif .aif-a-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .aif .aif-a-tbl tbody { display: grid; gap: 8px; }
+  .aif .aif-a-tbl tbody tr { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--s2) 55%, transparent); }
+  .aif .aif-a-tbl tbody tr:nth-child(even) > th, .aif .aif-a-tbl tbody tr:nth-child(even) > td { background: transparent; }
+  .aif .aif-a-tbl tbody th[scope="row"] { min-width: 0; padding: 0 0 4px; border: 0; font-weight: 600; text-align: left; }
+  .aif .aif-a-tbl td, .aif .aif-a-tbl td.num { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 10px; padding: 3px 0; border: 0; text-align: left !important; white-space: normal; }
+  .aif .aif-a-tbl td::before { content: attr(data-label); color: var(--muted); }
+}

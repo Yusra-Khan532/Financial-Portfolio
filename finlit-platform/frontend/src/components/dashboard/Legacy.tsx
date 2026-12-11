@@ -13,6 +13,9 @@ import { DEMO } from "../../lib/demo";
 import { Icon } from "../../lib/icons";
 import { MINUS, cr, nf } from "../../lib/format";
 import { CoLogo } from "../CoLogo";
+import { useExpanded } from "./dx";
+import { QuarterWide } from "./QuarterWide604";
+import { capFirst } from "../../lib/dots";
 
 const sgn = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%");
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
@@ -53,13 +56,15 @@ function ResultRow({ symbol, name }: { symbol: string; name: string | null }) {
   const code = /^\d+$/.test(symbol);
   return (
     <tr>
-      <th scope="row"><Link to={`/stocks/${symbol}#quarter`}>{code && name ? name : symbol}</Link><small>{code ? `BSE ${symbol}` : name ?? ""} · {q.periods[last]}</small></th>
+      <th scope="row"><Link to={`/stocks/${symbol}#quarter`}>{code && name ? name : symbol}</Link><small>{code ? `BSE ${symbol}` : name ?? ""} · {capFirst(q.periods[last])}</small></th>
       {cells(q.rows.revenue as (number | null)[])}{cells(q.rows.net_profit as (number | null)[])}
     </tr>
   );
 }
 export function Results({ symbols, names }: { symbols: string[]; names: Map<string, string | null> }) {
+  const expanded = useExpanded();
   if (!symbols.length) return <><Empty icon="notes" title="Pick stocks to follow" text="Your watchlist's newest quarterly results appear here, compared with last quarter and last year." to="/watchlist" cta="Build a watchlist" /><p className="rcs-all"><Link to="/results?view=companies">See all quarter results <Icon name="arrow" /></Link></p></>;
+  if (expanded) return <QuarterWide symbols={symbols} names={names} />;   // task #604: the expanded view as the team's picture
   return <>
     <div className="dx-tw"><table className="dx-t dx-rt">
       <caption className="dx-sr">The newest quarter of the companies you follow</caption>
@@ -108,7 +113,7 @@ export function CommoditiesW() {
   if (!q.data) return <div className="skeleton" style={{ height: 120 }} />;
   return <><ul className="sl">{rows.map((i) => { const m = i.mcx!; const d = direction(m.change?.pct);
     return <li key={i.code}><span className="sl-n"><b>{i.name}</b>{m.change ? <span className={"chip " + (d === "up" ? "up" : d === "down" ? "down" : "gold")}>{signedPct(m.change.pct)}</span> : null}</span>
-      <span>{inr(m.price!.value)} {m.price!.unit.replace(/^₹\s*/, "")} · {m.contract}{m.asOf ? ` · ${m.state === "closed" ? "last trade" : "trade at"} ${istTime(m.asOf)} IST` : ""}</span></li>; })}</ul></>;
+      <span>{inr(m.price!.value)} {m.price!.unit.replace(/^₹\s*/, "")} · {capFirst(m.contract)}{m.asOf ? ` · ${m.state === "closed" ? "Last trade" : "Trade at"} ${istTime(m.asOf)} IST` : ""}</span></li>; })}</ul></>;
 }
 
 type SavedDcf = { name: string; symbol: string | null; updatedAt: string; inputs: DcfInputs };

@@ -16,12 +16,13 @@ import { BENCHMARKS, GOALS, HORIZONS, RISKS, type Choices, type ScoreAnswer } fr
 import { VIEW_COLOR, VIEW_ICON } from "../ViewKit";
 import type { View } from "./EquityPack";
 import { PageBottom } from "../shared/PageBottom";
+import { dateFormat } from "../../lib/format";
 import "./eq385.css";
 import "./spacing388.css";   // task #388 reopened (developer file 38 v4, Part D): the page's spacing system
 
-const CROWN = <span className="eqc-crown" title="FinLit's own model"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 8.2l4.6 3.9L12 5l4.4 7.1L21 8.2 19.3 18H4.7z" fill="currentColor" /></svg></span>;
 /** Prism's five words, to the band each colours: good (Strong, Healthy), middle (Average), bad (Weak, Poor). */
 export const bandOf = (w: string | null | undefined): "hi" | "mid" | "lo" | "na" => { const x = (w ?? "").toLowerCase(); return /strong|healthy/.test(x) ? "hi" : /average|fair/.test(x) ? "mid" : /weak|poor/.test(x) ? "lo" : "na"; };
+import { afterDot, capFirst } from "../../lib/dots";
 const ACCENT: Record<View, string> = { portfolio: VIEW_COLOR.first, diversification: VIEW_COLOR.second, risk: VIEW_COLOR.risk };
 const ICON: Record<View, ReactNode> = { portfolio: VIEW_ICON.case, diversification: VIEW_ICON.pie, risk: VIEW_ICON.pulse };
 const VIEW_NAME: Record<View, string> = { portfolio: "Portfolio", diversification: "Diversification", risk: "Risk" };
@@ -37,7 +38,7 @@ export type CardsInput = {
 /** The pill of the Risk card: how the list's beta sits against 1 (Above, Below, In line) and how its yearly swing sits beside the index's. */
 export function riskPill(beta: number, swing: number, swingIndex: number) {
   const b = beta > 1.1 ? "Above" : beta < 0.9 ? "Below" : "In line", r = swingIndex ? swing / swingIndex : 1;
-  return `${b} · ${r > 1.1 ? "swings more" : r < 0.9 ? "swings less" : "swings about the same"}`;
+  return `${b} · ${r > 1.1 ? "Swings more" : r < 0.9 ? "Swings less" : "Swings about the same"}`;
 }
 
 export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput; view: View; onView: (v: View) => void; sixOpen: boolean; onSix: () => void }) {
@@ -52,7 +53,6 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
       {...(on ? {} : { role: "link", tabIndex: 0, "aria-label": `Open the ${vn} view (${name} card)` })}
       onClick={on ? undefined : (e) => { if (inner(e.target)) return; onView(id); }}
       onKeyDown={on ? undefined : (e) => { if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); onView(id); }}>
-      {CROWN}
       <p className="eqc-k"><span className="eqc-ic">{ICON[id]}</span>{name}<Info about={name} text={about} />
         {on ? <em className="eqc-here">You are here</em> : <button type="button" className="eqc-open" id={`eq-tab-${id}`} tabIndex={-1} onClick={() => onView(id)} aria-label={`Open the ${vn} view`}>Open →</button>}</p>
       {body}</div>; };
@@ -60,8 +60,7 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
   return (
     <section className="eqc-strip" aria-label="Your portfolio score and the three views">
       <div className={"eqc-c eqc-sc b-" + b}>
-        {CROWN}
-        {c.locked ? <><p className="eqc-k">Your portfolio score<Info about="Your portfolio score" text="One number from 0 to 100 that sums up how strong the shares are, how well spread, how risky against the index, the price trend, valuation and concentration." /></p>
+          {c.locked ? <><p className="eqc-k">Your portfolio score<Info about="Your portfolio score" text="One number from 0 to 100 that sums up how strong the shares are, how well spread, how risky against the index, the price trend, valuation and concentration." /></p>
           <p className="eqc-x">Worked out from FinLit Prism, part of the Gold plan. <Link to="/plans">See plans</Link></p></>
         : <>
           <div className="eqc-ring" role="img" aria-label={total == null ? "Score being worked out" : `${Math.round(total)} of 100`}>
@@ -75,23 +74,23 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
           </div></>}
       </div>
       {card("portfolio", "Strength", "The average FinLit Prism of your shares, by their value now once every share has a quantity. FinLit Prism is the fundamental score: it reads the company's own figures, not the price trend. The bar splits your shares by Prism band.",
-        c.locked || !c.strength ? <><p className="eqc-fs">FinLit Prism · fundamental score</p><p className="eqc-x">FinLit Prism scores each share on Gold. <Link to="/plans">See plans</Link></p></>
+        c.locked || !c.strength ? <><p className="eqc-fs">FinLit Prism · Fundamental score</p><p className="eqc-x">FinLit Prism scores each share on Gold. <Link to="/plans">See plans</Link></p></>
         : <><p className="eqc-v1"><b>{c.strength.avg == null ? MINUS : Math.round(c.strength.avg)}</b>{c.strength.word && <span className={"eqc-pill " + bandOf(c.strength.word)}>{c.strength.word}</span>}</p>
-          <p className="eqc-fs">FinLit Prism · fundamental score</p>
+          <p className="eqc-fs">FinLit Prism · Fundamental score</p>
           {tot > 0 && <span className="eqc-seg" aria-hidden="true">{c.strength.counts.filter(([, n]) => n).map(([w, n]) => <i key={w} className={bandOf(w)} style={{ flex: n }} />)}</span>}
-          <p className="eqc-x">{c.strength.counts.filter(([, n]) => n).map(([w, n]) => `${n} ${w.toLowerCase()}`).join(" · ") || "No share scored yet"}</p></>)}
+          <p className="eqc-x">{c.strength.counts.filter(([, n]) => n).map(([w, n]) => `${n} ${w.toLowerCase()}`).map(afterDot).join(" · ") || "No share scored yet"}</p></>)}
       {card("diversification", "Diversification", "The diversification score, 0 to 100: how widely the shares spread across NSE's macro sectors and how independently they move. It measures how spread out the list is, not how safe it is.",
         !c.spread ? <p className="eqc-x">Needs at least two shares with a year of weekly prices.</p>
         : <><p className="eqc-v1"><b>{c.spread.score}</b><span className="eqc-pill n">{c.spread.word}</span></p>
           <span className="eqc-track" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, c.spread.score))}%` }} /></span>
-          <p className="eqc-x">{c.spread.byCount != null ? `By what you hold now · ${c.spread.byCount} counting each share equally` : "Counting each share equally"}</p></>)}
+          <p className="eqc-x">{c.spread.byCount != null ? `By what you hold now · ${capFirst(c.spread.byCount)} counting each share equally` : "Counting each share equally"}</p></>)}
       {card("risk", "Risk", `How much your list moves when the ${indexName(c.risk?.bench ?? "NIFTY 50")} moves, and its typical swing in a year beside the index's, both from the same weekly closes. Open the Risk view for falls, the risk split and each share.`,
         !c.risk ? <p className="eqc-x">Needs shares with a year of weekly prices.</p>
         : (() => { const r = c.risk, mx = Math.max(r.swing, r.swingIndex) || 1;
           return <><p className="eqc-v1"><b>{times(r.beta)}</b><span className="eqc-pill n">{riskPill(r.beta, r.swing, r.swingIndex)}</span></p>
             <p className="eqc-fs">as much as the {indexName(r.bench)} moves</p>
             <span className="eqc-two" aria-hidden="true"><span><em>Your list</em><i style={{ width: `${(r.swing / mx) * 100}%` }} /><b>{r.swing.toFixed(1)}%</b></span><span className="ix"><em>Index</em><i style={{ width: `${(r.swingIndex / mx) * 100}%` }} /><b>{r.swingIndex.toFixed(1)}%</b></span></span>
-            <p className="eqc-x">Typical swing in a year{r.byValue ? ", by what you hold now" : ", each share counted equally"}{r.to ? ` · past year of weekly closes to ${dayOf(r.to)}` : ""}</p></>; })())}
+            <p className="eqc-x">Typical swing in a year{r.byValue ? ", by what you hold now" : ", each share counted equally"}{r.to ? ` · Past year of weekly closes to ${dayOf(r.to)}` : ""}</p></>; })())}
     </section>);
 }
 
@@ -120,7 +119,7 @@ export function SixParts({ s, choices, onChoices, nameOf, open }: { s: ScoreAnsw
   return (
     <section className="eqc-six" id="eqc-six" aria-labelledby="eqc-six-h" hidden={!open}>
       <div className="eqc-sh"><h3 id="eqc-six-h">What makes up your score of {s.total ?? MINUS}<Info about="What makes up your score" text="Six readings of your whole list. Strength, spread and risk are the same readings as the three cards above; price trend, valuation and concentration show only here." /></h3>
-        <p>{s.basis === "value" ? `All ${countOf(s.of ?? 0, "share")} counted, by value now` : `${countOf(s.of ?? 0, "share")}, each counted equally until every share has a quantity`} · set for {HZ[choices.horizon] ?? choices.horizon}, {choices.risk} risk, {GL[choices.goal] ?? choices.goal}, against the {indexName(BENCHMARKS.find((b) => b[0] === choices.benchmark)?.[1] ?? "NIFTY 50")}
+        <p>{s.basis === "value" ? `All ${countOf(s.of ?? 0, "share")} counted, by value now` : `${countOf(s.of ?? 0, "share")}, each counted equally until every share has a quantity`} · Set for {HZ[choices.horizon] ?? choices.horizon}, {choices.risk} risk, {GL[choices.goal] ?? choices.goal}, against the {indexName(BENCHMARKS.find((b) => b[0] === choices.benchmark)?.[1] ?? "NIFTY 50")}
           {" "}<button type="button" className="eqc-lnk" aria-expanded={edit} onClick={() => setEdit(!edit)}>{edit ? "Done" : "Make the score yours"}</button></p>
         {edit && <div className="eqc-mine" role="group" aria-label="Make the score yours">
           <label>Horizon<select value={choices.horizon} onChange={(e) => onChoices({ ...choices, horizon: e.target.value })}>{HORIZONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
@@ -132,20 +131,20 @@ export function SixParts({ s, choices, onChoices, nameOf, open }: { s: ScoreAnsw
       <ol className="eqc-sg">
         {row("strength", "Strength", "The same reading as the Strength card: the average FinLit Prism, the fundamental score, of your shares by value.",
           <><b className="eqc-num">{st.figure ?? MINUS}</b>{st.figure != null && <small>of 100</small>}{st.word && <span className={"eqc-pill " + bandOf(st.word)}>{st.word}</span>}</>,
-          st.figure != null ? `Average FinLit Prism of the shares, by value · ${st.scoredShare === 1 ? `all ${s.of} rated` : `${pc(st.scoredShare)} of the value rated`}` : st.why, "Same as the Strength card")}
+          st.figure != null ? `Average FinLit Prism of the shares, by value · ${st.scoredShare === 1 ? `All ${s.of} rated` : `${pc(st.scoredShare)} of the value rated`}` : st.why, "Same as the Strength card")}
         {row("spread", "Spread", "The same reading as the Diversification card. Moves like counts shares that rise and fall together as one bet.",
           <><b className="eqc-num">{sp.figure ?? MINUS}</b>{sp.figure != null && <small>of 100</small>}<span className="eqc-pill n">{sp.word}</span></>,
-          sp.figure != null ? (sv ? `Moves like ${sv.effective_stocks.toFixed(1)} of ${s.of} shares · spread like ${sv.effective_sectors.toFixed(1)} sectors` : "Counting each share equally") : sp.why, "Same as the Diversification card")}
+          sp.figure != null ? (sv ? `Moves like ${sv.effective_stocks.toFixed(1)} of ${s.of} shares · Spread like ${sv.effective_sectors.toFixed(1)} sectors` : "Counting each share equally") : sp.why, "Same as the Diversification card")}
         {row("risk", "Risk against the index", "How bumpy the list has been against the index, and whether that sits within the risk level the score is set for.",
           <>{W("risk", rk.against ? String(rk.against).replace(/ with the index$/, "") : rk.word)}{rk.against && <span className={"eqc-pill t-" + wordTone("risk", rk.word)}>{rk.word}</span>}</>,
-          rk.beta != null ? `Past year: moves ${times(rk.beta)} as much as the ${bench} · swing ${Number(rk.swing).toFixed(1)}% a year vs ${Number(rk.swingIndex).toFixed(1)}% · worst fall ${MINUS}${Math.abs(rk.worstFall).toFixed(1)}% vs ${MINUS}${Math.abs(rk.worstFallIndex).toFixed(1)}%` : rk.why, "Same as the Risk card")}
+          rk.beta != null ? `Past year: moves ${times(rk.beta)} as much as the ${bench} · Swing ${Number(rk.swing).toFixed(1)}% a year vs ${Number(rk.swingIndex).toFixed(1)}% · Worst fall ${MINUS}${Math.abs(rk.worstFall).toFixed(1)}% vs ${MINUS}${Math.abs(rk.worstFallIndex).toFixed(1)}%` : rk.why, "Same as the Risk card")}
         {row("trend", "Price trend", "How much of the list's value is in a long-term uptrend or downtrend, from FinLit Prism's technical view. The only part that reads price trends.",
           <>{W("trend", tr.word)}<span className="eqc-tech">Technical view</span></>,
           tr.upShare != null ? <>{up}% of the value in uptrends, {dn}% in downtrends<span className="eqc-ud" aria-hidden="true"><i className="u" style={{ flex: up }} /><i style={{ flex: Math.max(0, 100 - up - dn) }} /><i className="d" style={{ flex: dn }} /></span></> : tr.why,
           `Uses FinLit Prism's technical view, ${tr.term === "short" ? "short" : "long"} term`)}
         {row("valuation", "Valuation", "How richly the list is priced, read across your shares by value. The score sends this part as a word only.", W("valuation", va.word), va.why ?? "A word only: FinLit Prism's valuation part, read across your shares by value")}
         {row("concentration", "Concentration", "How much of the list sits in the largest holding and in the top five.", W("concentration", co.word),
-          co.largest != null ? `Largest: ${nameOf(co.largestName)} ${pc(co.largest)}${(s.of ?? 0) <= 5 ? ` · ${countOf(s.of ?? 0, "share")} in all` : ` · top five ${pc(co.topFive)}`}` : co.why)}
+          co.largest != null ? `Largest: ${nameOf(co.largestName)} ${pc(co.largest)}${(s.of ?? 0) <= 5 ? ` · ${capFirst(countOf(s.of ?? 0, "share"))} in all` : ` · Top five ${pc(co.topFive)}`}` : co.why)}
       </ol>
     </section>);
 }
@@ -169,7 +168,7 @@ export function DataAsOf({ parts }: { parts: string[] }) {
 export const dayOf = (iso: string | null | undefined, year = false) => {
   if (!iso) return null;
   const d = new Date(iso.length <= 10 ? iso + "T00:00:00" : iso);
-  return Number.isNaN(+d) ? null : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), timeZone: "Asia/Kolkata" });
+  return Number.isNaN(+d) ? null : dateFormat({ day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), timeZone: "Asia/Kolkata" }).format(d);
 };
 
 // ------------------------------------------------------------------------------------------------ the end of the page

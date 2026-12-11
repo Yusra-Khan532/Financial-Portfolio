@@ -1,9 +1,9 @@
 /* "Questions about this page" panel at the bottom of each page, and the All FAQs hub */
 /* The panel lines up with the page's content column: the same left and right edges as a .wrap (max 1260 with a 20px gutter, 14px on a phone), centred.
-   On a page with the workspace sidebar the column starts after the sidebar (280px, 96px when it is collapsed), exactly like the page's own content. */
+   On a page with the side menu the column starts after it (112px; 320px while All pages is open; none with the top bar), exactly like the page's own content. */
 .pfq { margin: 40px auto 64px; padding: 0; max-width: 1640px; box-sizing: border-box; }   /* clear space below: the panel never touches the footer */
-main:has(.shell:not(.is-collapsed)) > .pfq { padding-left: 280px; }
-main:has(.shell.is-collapsed) > .pfq { padding-left: 96px; }
+main:has(.shell.is-side) > .pfq { padding-left: 112px; }   /* task #499: the side menu (92px and its 20px margin), as the page column */
+main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px and its 20px margin); the top bar leaves none */
 .pfq-in { width: min(1220px, calc(100% - 40px)); margin: 0 auto; box-sizing: border-box; padding: 26px 28px 20px; border: 1.5px solid var(--frame); border-radius: var(--r-card); background: var(--s1);
   box-shadow: inset 0 3px 0 var(--gold), var(--lift); }   /* clearer boundary: a thin gold top edge and a soft lift */
 .pfq-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
@@ -11,6 +11,7 @@ main:has(.shell.is-collapsed) > .pfq { padding-left: 96px; }
 .pfq-h h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); color: var(--text); } .pfq-hub h1 { margin: 0; color: var(--text); }   /* the hub title is ui-title--read (task #310) */
 .pfq-h h2 small, .pfq-pgh h3 small { font: 500 var(--fs-13) var(--sans); color: var(--faint); margin-left: 6px; white-space: nowrap; }
 .pfq-plan { flex: none; font: 700 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--ui-r-pill); background: var(--s3); color: var(--muted); white-space: nowrap; }
+.pfq-plan svg { width: 16px; height: 16px; --flic-w: 1.5px; margin-right: 5px; vertical-align: -1px; }   /* task #542 item 16: the lock (the tag shows only when locked) */
 .pfq-plan.gold { background: var(--gold-soft); color: var(--gold); } .pfq-plan.free { background: var(--gain-soft); color: var(--gain); }
 .pfq-plan.silver { background: color-mix(in srgb, var(--t-silver, #8A8F98) 18%, var(--s1)); }
 .pfq-list { border-top: 1px solid var(--border); }
@@ -19,12 +20,15 @@ main:has(.shell.is-collapsed) > .pfq { padding-left: 96px; }
 .pfq-q { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px; cursor: pointer; font: 600 var(--fs-16)/1.4 var(--sans); color: var(--text); }
 .pfq-q:hover { color: var(--gold); }
 .pfq-q:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--ui-r-mark); }
-.pfq-q svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.pfq-q svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 .pfq-i.on .pfq-q svg { transform: rotate(180deg); }
 .pfq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
 .pfq-a > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .25s; }
 .pfq-i.on .pfq-a { grid-template-rows: 1fr; } .pfq-i.on .pfq-a > div { visibility: visible; transition-delay: 0s; }
-.pfq-a p { margin: 0; padding: 0 4px 18px; font: 400 var(--fs-16)/1.7 var(--sans); color: var(--muted); max-width: 72ch; }
+/* Task #445: an answer is its sentences as points across the box's full width (no 72ch cap leaving the right half empty); one sentence stays one line. */
+.pfq-a p { margin: 0; padding: 0 4px 18px; font: 400 var(--fs-16)/1.6 var(--sans); color: var(--muted); }
+.pfq-pts { margin: 0; padding: 0 4px 18px 26px; display: grid; gap: 6px; list-style: disc; font: 400 var(--fs-16)/1.6 var(--sans); color: var(--muted); }
+.pfq-pts li { padding-left: 2px; } .pfq-pts li::marker { color: var(--gold); }
 .pfq-f { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; font: 400 var(--fs-13) var(--sans); color: var(--faint); }
 .pfq-f a { color: var(--gold); font-weight: 600; text-decoration: none; } .pfq-f a:hover { text-decoration: underline; }
 .pfq-bulk { display: flex; justify-content: flex-end; padding: 6px 0 0; }
@@ -45,12 +49,18 @@ main:has(.shell.is-collapsed) > .pfq { padding-left: 96px; }
 .pfq-pgh h3 { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); } .pfq-pgh h3 a { color: var(--text); text-decoration: none; } .pfq-pgh h3 a:hover { color: var(--gold); }
 @media (max-width: 860px) { main:has(.shell) > .pfq { padding-left: 0 !important; } }
 @media (max-width: 760px) { .pfq-in { width: calc(100% - 28px); } }   /* the phone gutter of .wrap */
+/* Task #445: on a phone every page folds its questions into one card (PageFaqs); the box inside it drops its own frame and gutter, as the portfolio pages'
+   page bottom already does (portfolio/shared/shared.css), so the answers use the card's width instead of a second inset box.
+   Task #607: at every width, not only on a phone. The dashboard folds its questions on a computer too, and there the inner box kept its frame: inset
+   from the card at the sides but not at the bottom, so its bottom line sat on the card's (a box in a box). One box now: the card is the frame. */
+.pfq-fold.pfq-card .pfq-in { width: auto; margin: 4px 0 0; padding: 0 0 16px; border: 0; border-radius: 0; background: none; box-shadow: none; }
 @media (max-width: 720px) {
   .pfq { margin-top: 28px; margin-bottom: 24px; }
   .pfq-in { padding: 20px 16px 16px; border-radius: var(--r-card); }
   .pfq-h { flex-direction: column; gap: 8px; }
   .pfq-h h2 small { display: block; margin: 2px 0 0; }
   .pfq-q { padding: 14px 2px; min-height: 48px; }
+  .pfq-pts { padding-left: 20px; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .pfq-a, .pfq-a > div, .pfq-q svg { transition: none !important; } }
 @media print {

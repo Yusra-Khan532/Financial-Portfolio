@@ -4,6 +4,7 @@
 import type { Card, CardChip, CardGroup } from "./pulsePack";
 import type { Flows } from "./flows";
 import type { Board } from "./sectors";
+import { capFirst } from "./dots";
 
 const MINUS = "−";
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -49,14 +50,14 @@ export function myStockSignals(items: MyStock[], day: string, quarterEnd: string
     out.push({ kind: down ? "warning" : "good", title: `${big.length} of your stocks ${down ? "fell" : "rose"} 10% or more ${on}`,
       line: `A move of 10% or more in one session${same ? `; ${big.length === 1 ? "it is a" : "all are"} ${same} ${big.length === 1 ? "company" : "companies"}` : ""}. News and filings often explain such moves.`,
       meter: [{ n: big.length, word: down ? "fell 10% or more" : "rose 10% or more", tone: down ? "down" : "up" }, { n: Math.max(0, priced - big.length), word: "moved less", tone: "none" }],
-      more: `See the ${big.length}`, groups: [{ label: `${down ? "Fell" : "Rose"} 10% or more · ${big.length}`, tone: down ? "down" : "up", chips: big.map((s) => chip(s, sp(s.chg!))) }] });
+      more: `See the ${big.length}`, groups: [{ label: `${down ? "Fell" : "Rose"} 10% or more · ${capFirst(big.length)}`, tone: down ? "down" : "up", chips: big.map((s) => chip(s, sp(s.chg!))) }] });
   }
   const rep = items.filter((s) => s.reported), up = rep.filter((s) => (s.profit != null && s.profit > 0) || s.profitText === "Turned profit" || s.profitText === "Loss narrowed");
   if (rep.length) {
     const dn = rep.filter((s) => !up.includes(s)), q = quarterEnd ? `the ${MONTH[+quarterEnd.slice(5, 7) - 1]} quarter` : "the latest quarter";
     const fig = (s: MyStock) => (s.profit != null ? sp(s.profit) : s.profitText ?? undefined);
-    const fellG: CardGroup = { label: `Profit fell, against a year ago · ${dn.length}`, tone: "down", chips: dn.map((s) => chip(s, fig(s))) };
-    const grewG: CardGroup = { label: `Profit grew, against a year ago · ${up.length}`, tone: "up", chips: up.map((s) => chip(s, fig(s))) };
+    const fellG: CardGroup = { label: `Profit fell, against a year ago · ${capFirst(dn.length)}`, tone: "down", chips: dn.map((s) => chip(s, fig(s))) };
+    const grewG: CardGroup = { label: `Profit grew, against a year ago · ${capFirst(up.length)}`, tone: "up", chips: up.map((s) => chip(s, fig(s))) };
     const goodNews = up.length * 2 >= rep.length;
     out.push({ kind: goodNews ? "good" : "watch", title: goodNews ? `Profit grew at ${up.length} of ${rep.length}` : `Profit fell at ${dn.length} of ${rep.length}`,
       line: `of your shares that have reported ${q}, against a year ago.`,
@@ -68,7 +69,7 @@ export function myStockSignals(items: MyStock[], day: string, quarterEnd: string
     line: "Price strength against companies in the same peer group, over the last 12 months.",
     meter: [{ n: leadS.length, word: "lead", tone: "up" }, { n: lagS.length, word: "lag", tone: "down" }, ...(none ? [{ n: none, word: "not ranked", tone: "none" as const }] : [])],
     more: "See the names",
-    groups: [...(leadS.length ? [{ label: `Lead · ${leadS.length}`, tone: "up" as const, chips: leadS.map((s) => chip(s)) }] : []), ...(lagS.length ? [{ label: `Lag · ${lagS.length}`, tone: "down" as const, chips: lagS.map((s) => chip(s)) }] : [])],
+    groups: [...(leadS.length ? [{ label: `Lead · ${capFirst(leadS.length)}`, tone: "up" as const, chips: leadS.map((s) => chip(s)) }] : []), ...(lagS.length ? [{ label: `Lag · ${capFirst(lagS.length)}`, tone: "down" as const, chips: lagS.map((s) => chip(s)) }] : [])],
     note: none ? `${none} ${none === 1 ? "is" : "are"} not ranked: too new, or too thinly traded to compare fairly.` : undefined });
   return out;
 }
@@ -104,7 +105,7 @@ export function flowsCard(f: Flows | undefined): Card | null {
   if (s.side === "selling" && s.days >= 3 && s.since) return { kind: "watch", title: "Foreign money is leaving", text: `FIIs sold in each of the last ${NUM[s.days] ?? s.days} sessions, since ${dm(s.since)}${d?.side === "buying" ? ", while Indian institutions bought" : ""}.` };
   const a = f.last30.fii, b = f.last30.dii;
   if (a == null || b == null) return null;
-  return { kind: "insight", title: a < 0 && b > 0 ? "Indian institutions have been the buyers" : a > 0 && b < 0 ? "Foreign money has been the buyer" : "Both sides in step", text: `Over the last ${f.last30.days} sessions FIIs ${a >= 0 ? "bought" : "sold"} a net ₹${n0(Math.round(Math.abs(a)))} Cr and DIIs ${b >= 0 ? "bought" : "sold"} ₹${n0(Math.round(Math.abs(b)))} Cr.` };
+  return { kind: "insight", title: a < 0 && b > 0 ? "Indian institutions have been the buyers" : a > 0 && b < 0 ? "Foreign money has been the buyer" : "Both sides in step", text: `Over the last ${f.last30.days} sessions${f.last30.from && f.last30.to ? ` (${dm(f.last30.from)} to ${dm(f.last30.to)})` : ""} FIIs ${a >= 0 ? "bought" : "sold"} a net ₹${n0(Math.round(Math.abs(a)))} Cr and DIIs ${b >= 0 ? "bought" : "sold"} ₹${n0(Math.round(Math.abs(b)))} Cr, the sum of each session's net.` };
 }
 export type Parts = { growth: number | null; valuation: number | null; quality: number | null; risk: number | null };
 const PART_NAME = { growth: "growth", valuation: "valuation", quality: "quality", risk: "risk" } as const;
@@ -176,8 +177,8 @@ export function marketRead(x: ReadIn): { lead: string; rest: string; tail: strin
     const crash = c["Thrust CAP"] || 0, bounce = (c["Thrust C"] || 0) + crash, rising = c.Confirmed || 0, sold = c.Washout || 0, fading = c.Fading || 0;
     const b2 = `the ${all} NSE industries on Sector Pulse`;
     R.push(rising * 10 >= all * 3 ? { k: "Industries", badge: "Rising together", tone: "good", head: `${rising} of ${all} rising together`, text: `${rising} industries have most of their stocks rising together.`, base: b2 }
-      : bounce * 10 >= all * 3 ? { k: "Industries", badge: "Rebuilding", tone: "good", head: `${bounce} of ${all} bouncing`, text: `The industry sell-off is easing: ${bounce} industries bounced${crash ? `, ${crash} of them after a crash` : ""}.`, base: b2 }
-      : sold * 2 >= all ? { k: "Industries", badge: "Sold off", tone: "warning", head: `${sold} of ${all} sold off`, text: `Most industries are sold off${bounce ? `; ${bounce} have bounced` : ""}.`, base: b2 }
+      : bounce * 10 >= all * 3 ? { k: "Industries", badge: "Rebuilding", tone: "good", head: `${bounce} of ${all} bouncing`, text: `Fewer industries are below trend: ${bounce} bounced${crash ? `, ${crash} of them after a deep fall` : ""}.`, base: b2 }
+      : sold * 2 >= all ? { k: "Industries", badge: "Below trend", tone: "warning", head: `${sold} of ${all} below trend`, text: `Most industries are below trend${bounce ? `; ${bounce} have bounced` : ""}.`, base: b2 }
       : { k: "Industries", badge: "Mixed", tone: "mixed", head: `${bounce} bouncing, ${fading} losing steam`, text: "The industries point different ways.", base: b2 });
   }
   const good = R.filter((r) => r.tone === "good").length, warning = R.filter((r) => r.tone === "warning").length, mixed = R.length - good - warning;

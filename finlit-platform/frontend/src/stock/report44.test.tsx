@@ -30,7 +30,7 @@ import { TabGroup } from "../components/TabGroup";
 afterEach(cleanup);
 const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 
-describe("1 · the Company brief is not in the report", () => {
+describe("1 · The Company brief is not in the report", () => {
   it("the report draws no Company brief section and asks for no brief; the component, its server answer and Discover's use of it stay", () => {
     const page = read("stock/StockPage.tsx");
     expect(page).not.toContain('foldOf("company-brief")');
@@ -58,16 +58,17 @@ describe("3 · What drives return on equity: no How it is calculated, a crown ov
     expect(read("styles/dupont.css")).not.toMatch(/\.dp-how(body|-t)?\b/);
     expect(roe).toContain('{ key: "whatif", label: "What-if calculator", crown: "Key view", content:');
   });
-  it("a crowned tab has a crown over its top edge, its words read out after the name; the list leaves room above the tabs", () => {
+  it("task #542 item 47: the key view's tab has a small gold dot after its name (no crown), its words read out after the name", () => {
     const { container } = render(<TabGroup label="Decoding ROE" views={[{ key: "a", label: "Extended DuPont", content: <p>a</p> }, { key: "whatif", label: "What-if calculator", crown: "Key view", content: <p>b</p> }]} />);
-    expect(container.querySelector(".ct-list")!.className).toBe("ct-list crowned");
+    expect(container.querySelector(".ct-list")!.className).toBe("ct-list");
     const tab = screen.getByRole("tab", { name: /What-if calculator/ });
     expect(tab.querySelector(".ct-tcrown")!.getAttribute("title")).toBe("Key view");
+    expect(tab.querySelector(".ct-tcrown svg")).toBeNull();
     expect(tab.textContent).toBe("2What-if calculator, Key view");
     expect(screen.getByRole("tab", { name: /Extended DuPont/ }).querySelector(".ct-tcrown")).toBeNull();
     const css = read("styles/tabgroup.css");
-    expect(css).toContain(".ct-list.crowned { padding-top: 14px; }");
-    expect(css).toMatch(/\.ct-tcrown \{ position: absolute; top: -14px; left: 50%;[^}]*background: var\(--ui-on-bg\); color: var\(--ui-on-fg\)/);   // the bar's one ink colour (task #310)
+    expect(css).not.toContain(".ct-list.crowned");
+    expect(css).toContain(".ct-tcrown { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }");
     cleanup();
     expect(render(<TabGroup label="x" views={[{ key: "a", label: "A", content: <p>a</p> }]} />).container.querySelector(".ct-list")!.className).toBe("ct-list");
   });

@@ -17,7 +17,7 @@ vi.mock("../../lib/api", async (orig) => {
     const syms = body.symbols as string[];
     if (syms.length < 3) return needsThree;
     const f = (body.horizon === "monthly" ? monthly : body.horizon === "yearly" ? yearly : weekly) as Record<string, unknown>;
-    return st.gold ? f : { ...f, styleTilt: { locked: "gold", reason: "The style tilt is built from FinLit Prism ratings, which are part of the Gold plan." } };
+    return st.gold ? f : { ...f, styleTilt: { locked: "gold", reason: "The style tilt is built from Prism scores, which are part of the Gold plan." } };
   }) };
 });
 import { DiversificationCard } from "./DiversificationCard";
@@ -38,7 +38,7 @@ describe("the card shows the sample list as the addendum's sample report does", 
     expect(screen.getByText("Co-movement")).toBeTruthy(); expect(screen.getByText("Sector spread")).toBeTruthy();
     expect(screen.getByText("Moves like about 7 independent stocks out of 15. TCS, Infosys and HCL Technologies move almost as one.")).toBeTruthy();
     expect(screen.getByText("About 4.4 effective sectors out of 8 that score in full. 6 of the 15 stocks are in financial services.")).toBeTruthy();
-    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(expect.arrayContaining(["Weekly · 3 years", "Monthly · 5 years", "Yearly · indicative"]));
+    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(expect.arrayContaining(["Weekly · 3 years", "Monthly · 5 years", "Yearly · Indicative"]));
     expect(screen.getByText("Weekly prices, Nov 2023 – Oct 2026. Describes how these stocks have moved together in the past; it is information, not a recommendation, and these relationships can change.")).toBeTruthy();
     expect(screen.getByText("Size: 15 large caps · 0 mid · 0 small · 0 micro")).toBeTruthy();
     expect(screen.getByText("Business groups: Tata 2 (TCS, Tata Steel)")).toBeTruthy();
@@ -58,7 +58,7 @@ describe("the card shows the sample list as the addendum's sample report does", 
     await screen.findByText("On monthly returns over 5 years, these stocks have moved like about 6 independent ones.");
     expect(screen.getAllByText("0.28").length).toBeGreaterThan(0); expect(screen.getByText("0.91")).toBeTruthy(); expect(screen.getByText(/59 monthly returns/)).toBeTruthy();
     expect(screen.getByText("Fairly spread")).toBeTruthy(); expect(screen.getAllByText("72").length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole("radio", { name: "Yearly · indicative" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Yearly · Indicative" }));
     await screen.findByText(/Indicative: about 7 years of data/);
     expect(screen.getAllByText("0.49").length).toBeGreaterThan(0); expect(screen.queryByText("Groups that move together")).toBeNull(); expect(screen.getByText("Most and least related pairs")).toBeTruthy();
     expect(screen.getAllByText("72").length).toBeGreaterThan(0);

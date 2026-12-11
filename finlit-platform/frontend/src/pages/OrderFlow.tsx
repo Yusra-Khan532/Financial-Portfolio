@@ -20,11 +20,21 @@ import { ChartZoom } from "../components/ChartZoom";
 import { OptionPulse } from "../components/lab/OptionPulse";
 import { GlobalCues } from "../components/lab/GlobalCues";
 import { StockZones } from "../components/lab/StockZones";
+import { StrategyBacktest } from "../components/lab/StrategyBacktest";
+import { RsiHeatmap } from "../components/lab/RsiHeatmap";
+import { RiskReadout } from "../components/lab/RiskReadout";
+import { StockRadar } from "../components/lab/StockRadar";
+import { TimeMachine } from "../components/lab/TimeMachine";
 import { TradingJournal } from "../components/lab/TradingJournal";
+import { MarketMood } from "../components/lab/MarketMood";
+import { SetupScanner } from "../components/lab/SetupScanner";
 import { BucketPop, Candles, DirectionPop, SectorPop, StockPop, TipLayer, tiltHandlers, useTip } from "../components/lab/FlowTips";
+import { dateFormat } from "../lib/format";
 import "../styles/portfolio-disc.css";
 import "../styles/tradinglab.css";
 import "../styles/orderflow.css";
+import { DiscDrop } from "../components/DiscDrop";
+import { afterDot, capFirst } from "../lib/dots";
 
 export const FLOW_TABS = [
   { id: "depth", name: "Market depth", ready: true },
@@ -32,11 +42,19 @@ export const FLOW_TABS = [
   { id: "money", name: "Money Flow", ready: true },
   { id: "options", name: "Option Pulse", ready: true },
   { id: "global", name: "Global cues", ready: true },
+  { id: "mood", name: "Market mood", ready: true },
   { id: "zones", name: "Stock zones", ready: true },
+  { id: "backtest", name: "Strategy backtest", ready: true },
+  { id: "scanner", name: "Setup scanner", ready: true },
+  { id: "rsi", name: "RSI heatmap", ready: true },
+  { id: "risk", name: "Risk read-out", ready: true },
+  { id: "radar", name: "Stock radar", ready: true },
+  { id: "timemachine", name: "Time Machine", ready: true },
   { id: "journal", name: "Trading journal", ready: true },
 ];
 
 const DISCLAIMER = "Order Flow describes how F&O stocks are moving from exchange prices and futures open interest, worked out by fixed formulas and shown with a delay of a few minutes. It does not tell anyone to buy, sell or hold, it never places an order, and a build-up or a count of facts is not a forecast. Intraday and F&O trading carry a high risk of loss; most people who trade them lose money. Information only, not investment advice.";
+const FNO_RISK = "Intraday and F&O trading carry a high risk of loss; most people who trade them lose money.";
 
 // ------------------------------------------------------------------------------------------------------------------ charts
 
@@ -100,7 +118,7 @@ export function DepthCurve({ stocks, lines }: { stocks: FlowStock[]; lines?: Flo
           <b className="loss">← {down} falling</b><i /><b className="gain">{up} rising →</b></span>}
         {h && !lines && <div className="oflow-tip" style={{ left: `${(hover! / (pts.length - 1)) * 100}%` }}><b>{h.s}</b> <span className={tone(h.v)}>{pct(h.v)}</span></div>}
       </div></ChartZoom>
-      <figcaption className="oflow-axis"><span className="loss">{pct(pts[0].v)} · {pts[0].s}</span><span className="muted">Each point is one stock, lowest change to highest. Point at the curve for its detail.</span><span className="gain">{pts[pts.length - 1].s} · {pct(pts[pts.length - 1].v)}</span></figcaption>
+      <figcaption className="oflow-axis"><span className="loss">{pct(pts[0].v)} · {capFirst(pts[0].s)}</span><span className="muted">Each point is one stock, lowest change to highest. Point at the curve for its detail.</span><span className="gain">{pts[pts.length - 1].s} · {capFirst(pct(pts[pts.length - 1].v))}</span></figcaption>
     </figure>
   );
 }
@@ -172,7 +190,7 @@ export function StockCard({ s, lines }: { s: FlowStock; lines: FlowLines }) {
       onPointerMove={(e) => { tilt.onPointerMove(e); tip.show(e, <StockPop s={s} lines={lines} />); }}
       onPointerLeave={(e) => { tilt.onPointerLeave(e); tip.hide(); }}>
       <header>
-        <div><h3 id={`oflow-c-${s.symbol}`}><Link to={`/stocks/${encodeURIComponent(s.symbol)}`}>{s.symbol}</Link></h3><small className="muted">{s.name}{s.sector ? ` · ${s.sector}` : ""}</small></div>
+        <div><h3 id={`oflow-c-${s.symbol}`}><Link to={`/stocks/${encodeURIComponent(s.symbol)}`}>{s.symbol}</Link></h3><small className="muted">{s.name}{s.sector ? ` · ${capFirst(s.sector)}` : ""}</small></div>
         <div className="oflow-px"><b>{inr(s.price)}</b><span className={`oflow-chg ${tone(s.changePct)}`}>{pct(s.changePct)}</span></div>
       </header>
       <Spark values={lines.change[s.symbol]} positive={(s.changePct ?? 0) >= 0} />
@@ -265,7 +283,7 @@ function useNarrow(px: number) {
   return narrow;
 }
 
-const describeFocus = (f: Focus) => [f.up == null ? null : f.up ? "Rising" : "Falling", f.sector, f.bucket ? BUCKET_NAME[f.bucket] : null].filter(Boolean).join(" · ");
+const describeFocus = (f: Focus) => [f.up == null ? null : f.up ? "Rising" : "Falling", f.sector, f.bucket ? BUCKET_NAME[f.bucket] : null].filter(Boolean).map(afterDot).join(" · ");
 
 /** One stock's feature card on the Flow board (the most facts lined up): big change, build-up, a ring of the facts, 15-minute candles with levels. */
 function FeatureCard({ s, lines, onHot }: { s: FlowStock; lines: FlowLines; onHot: (sym: string | null) => void }) {
@@ -415,7 +433,7 @@ export function FlowBoard({ d }: { d: Ready }) {
               <text x={t.x + 14} y={t.y + 96} className="oflow-big-px">{inr(s.price)} {s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</text>
               <text x={t.x + 14} y={t.y + 114} className="oflow-big-bu">{b ? b.name : "No build-up"} · OI {pct(s.oiChangePct, 1)}</text>
               {t.h >= 196 ? <Candles s={s} lines={d.lines} h={140} at={{ x: t.x + 8, y: t.y + 122, w: t.w - 16, h: t.h - 150 }} /> : <Candles s={s} lines={d.lines} h={150} at={{ x: t.x + t.w * 0.54, y: t.y + 42, w: t.w * 0.46 - 8, h: t.h - 66 }} />}
-              <text x={t.x + 14} y={t.y + t.h - 10} className="oflow-big-l">{pv ? `S1 ${pv.s1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   R1 ${pv.r1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   ${s.zone ? ZONE[s.zone] : ""}` : "Pivots not available"}</text>
+              <text x={t.x + 14} y={t.y + t.h - 10} className="oflow-big-l">{pv ? `S1 ${pv.s1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   R1 ${pv.r1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   ${capFirst(s.zone ? ZONE[s.zone] : "")}` : "Pivots not available"}</text>
             </> : t.h >= 42 && t.w >= 66 ? <>
               <text x={t.x + 7} y={t.y + 14} className="oflow-tile-s">{sym(fitChars)}</text>
               <text x={t.x + t.w - 5} y={t.y + 13} textAnchor="end" className="oflow-tile-r">{t.w >= 110 && t.symbol.length <= 8 ? String(t.rank).padStart(2, "0") : ""}</text>
@@ -640,9 +658,15 @@ function Depth({ d }: { d: Ready }) {
 
 function Flow({ view }: { view: string }) {
   if (view === "options") return <TipLayer><OptionPulse /></TipLayer>;   // its own data (the option chain), not the Order Flow snapshot
-  if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (FRED series and the international ETFs on NSE)
+  if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (the daily US series from their publishers and the international ETFs on NSE)
   if (view === "zones") return <TipLayer><StockZones /></TipLayer>;       // its own data (5-minute candles of one stock)
+  if (view === "backtest") return <TipLayer><StrategyBacktest /></TipLayer>;   // its own data (one stock's stored daily prices)
+  if (view === "scanner") return <TipLayer><SetupScanner /></TipLayer>;        // its own data (the evening scan of every NSE stock's latest daily bar)
+  if (view === "rsi") return <TipLayer><RsiHeatmap /></TipLayer>;         // its own data (the RSI grid of lab-rsi)
+  if (view === "risk") return <TipLayer><RiskReadout /></TipLayer>;       // its own data (stored daily closes of one stock and the Nifty 50)
+  if (view === "timemachine") return <TipLayer><TimeMachine /></TipLayer>;   // its own data (the member's plan replayed on candles_5m)
   if (view === "journal") return <TipLayer><TradingJournal /></TipLayer>; // the member's own trades
+  if (view === "mood") return <TipLayer><MarketMood /></TipLayer>;        // its own data (scored news and headlines)
   return <FlowSnapshotView view={view} />;
 }
 
@@ -655,15 +679,15 @@ function FlowSnapshotView({ view }: { view: string }) {
   if (!d.ready) return <div className="card oflow-wait" role="status"><span className="tlab-ic" aria-hidden="true"><Icon name="activity" /></span><div><h2>No snapshot yet</h2><p className="muted">{d.reason}</p></div></div>;
   const taken = new Date(d.takenAt);
   const today = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60_000).toISOString().slice(0, 10);
-  const day = new Date(d.tradeDay + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const day = dateFormat({ weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(d.tradeDay + "T00:00:00"));
   return (
     <TipLayer>
       <div className="oflow-stamp" role="status">
-        <span className={`oflow-live ${live && d.tradeDay === today ? "on" : ""}`}><i aria-hidden="true" />{live && d.tradeDay === today ? "Live · every 3 minutes" : "Last session"}</span>
-        <span className="muted">{day} · snapshot at {taken.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST · {d.summary.stocks} F&O stocks</span>
+        <span className={`oflow-live ${live && d.tradeDay === today ? "on" : ""}`}><i aria-hidden="true" />{live && d.tradeDay === today ? "Live · Every 3 minutes" : "Last session"}</span>
+        <span className="muted">{day} · Snapshot at {dateFormat({ hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(taken)} IST · {d.summary.stocks} F&O stocks</span>
       </div>
       {d.notes.map((n) => <p key={n} className="oflow-note muted">{n}</p>)}
-      {view === "board" ? <FlowBoard d={d} /> : view === "money" ? <MoneyFlowView /> : <Depth d={d} />}
+      {view === "board" ? <FlowBoard d={d} /> : view === "money" ? <MoneyFlowView /> : view === "radar" ? <StockRadar stocks={d.stocks} lines={d.lines} /> : <Depth d={d} />}
       <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">Change against the previous close; open interest summed over the current and next futures contract against their previous close; VWAP is the day's average traded price; pivots are the classic floor pivots from the previous session's high, low and close. Facts: open interest rose with the move, price on the move's side of VWAP, price beyond R1 or S1, open interest changed 5% or more, price in the top or bottom quarter of the day's range. Source: exchange prices and open interest through Dhan, FinLit's daily prices.</p></details>
     </TipLayer>
   );
@@ -691,7 +715,8 @@ export function OrderFlowPage() {
             <Link key={t.id} to={t.id === "depth" ? "/lab/flow" : `/lab/flow?view=${t.id}`} className="oflow-tab" aria-current={view === t.id ? "page" : undefined}>{t.name}</Link>)}</nav>
           <Flow view={view} />
         </>}
-        <div className="pdisc tlab-disc" role="note" aria-labelledby="oflow-disc-h"><h2 id="oflow-disc-h">Disclaimer</h2><p>{DISCLAIMER}</p></div>
+        {/* tasks #593 / #627: the Disclaimer drop-down of every page; the F&O risk line stays in view in its closed row */}
+        <DiscDrop className="tlab-disc" tag="h2" lead={FNO_RISK}><p>{DISCLAIMER}</p></DiscDrop>
       </div></section>
     </>
   );

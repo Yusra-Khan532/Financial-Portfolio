@@ -1,0 +1,12 @@
+/* Task #624 MF-09 / MF-31: the Sort button and menu (components/screener/PageParts.tsx SortMenu) on pages that do not load the whole screener sheet
+   (fgx.css, 28 KB), such as the Mutual funds list. Its own srt- classes, with the same look as the screeners' toolbar, so the control is alike everywhere. */
+.srt-pb { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-14) var(--sans); cursor: pointer; }
+.srt-pb:hover { border-color: var(--gold); } .srt-pb:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.srt-m { position: relative; }
+.srt-l { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; min-width: 240px; max-height: 60vh; overflow: auto; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); box-shadow: var(--ov-shadow); display: grid; }
+.srt-l > button { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 28px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--text); font: var(--fs-14) var(--sans); text-align: left; cursor: pointer; position: relative; }
+.srt-l > button i { position: absolute; left: 10px; font-style: normal; color: var(--gold); }
+.srt-l > button:hover, .srt-l > button:focus-visible { background: var(--s2); }
+@media (max-width: 760px) { .srt-v { display: none; } .srt-m { flex: 1 1 auto; } .srt-m > .srt-pb { width: 100%; justify-content: center; } .srt-l { left: 0; right: auto; } }
+/* on the Mutual funds list the menu opens from the left edge (the button sits at the toolbar's left) */
+.mf-pills .srt-l { left: 0; right: auto; }

@@ -3,12 +3,13 @@
 // listing price, sorted into what the GMP said (ranges) and how the listing compared with it (categories). Everything is worked out from
 // /api/ipos/gmp-record?board=all; nothing is a forecast and nothing is advice.
 import { issuePriceOf, listingMove, type GmpPoint, type Ipo } from "./ipo";
+import { displayName } from "./displayName";
 
-const SMALL = /\b(Of|And|The|For|In|On)\b/g;
-/** "MAHANADI COALFIELDS LIMITED" → "Mahanadi Coalfields Limited". A name with any lower-case letter is the company's own spelling and is kept. */
+/** "MAHANADI COALFIELDS LIMITED" → "Mahanadi Coalfields Limited". A name with any lower-case letter is the company's own spelling and is kept. The case is
+ *  lib/displayName's (task #542 item 12: one helper, short forms such as SBI and ICICI kept); "for", "in" and "on" inside a name read lower case as well. */
 export function titleCase(s: string): string {
   if (!s || /[a-z]/.test(s)) return s;
-  return s.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(SMALL, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
+  return displayName(s).replace(/(?<=\S\s+)\b(For|In|On)\b(?=\s)/g, (w) => w.toLowerCase());
 }
 /** The name in a table or the timeline: title case, without "Limited" / "Ltd" at the end. */
 export const shortName = (s: string | null | undefined): string => titleCase(String(s ?? "")).replace(/\s+(Limited|Ltd\.?)$/i, "");
@@ -28,7 +29,8 @@ export function sectionOrder(status: Ipo["status"]) {
 /** The seven columns of "Listed in the last 30 days", sortable the way the all-IPOs table is (developer files 28 and 29): figures high to low first,
  *  text A to Z first, blanks last whichever way, and issues still in the market (no listing date) on top when sorted by Listed. */
 export type LSortKey = "name" | "date" | "issuePrice" | "issueSizeCr" | "subscription" | "gmp" | "listing";
-export const LSORT_COLS: [LSortKey, string, string?][] = [["name", "Company"], ["date", "Listed"], ["issuePrice", "Issue price", "r"], ["issueSizeCr", "Issue size", "r"],
+// task #542 (line 21, R1): the name column is fp-l, so it reads from the left like every other name column
+export const LSORT_COLS: [LSortKey, string, string?][] = [["name", "Company", "fp-l"], ["date", "Listed"], ["issuePrice", "Issue price", "r"], ["issueSizeCr", "Issue size", "r"],
   ["subscription", "Subscribed", "r"], ["gmp", "GMP said", "r"], ["listing", "At listing", "r"]];
 /** The direction a column sorts in on its first press: text A to Z, figures and dates high to low. */
 export const firstDir = (k: LSortKey): "asc" | "desc" => (k === "name" ? "asc" : "desc");

@@ -12,9 +12,11 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, time, timedelta, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
 
 from .resources import disk_percent
 from .schedule import IST, active_elapsed, expected_session, fmt_ist, ist, is_weekday, market_open, session_ready_at
@@ -93,6 +95,177 @@ def judge_age(key: str, label: str, jobs: List[str], newest: Optional[datetime],
     ds.actual, ds.lag, ds.lagUnit = fmt_ist(n), round(age, 1), "hours"
     ds.status = "fresh" if age <= fresh_h else "late" if age <= stale_h else "stale"
     return ds
+
+
+def _us_close(d: Any) -> Optional[datetime]:
+    """A US trading day's close (16:00 New York is 21:00 UTC in winter; an hour of difference in summer does not change a judgement in days)."""
+    d = _d(d)
+    return datetime.combine(d, time(21, 0), timezone.utc) if d else None
+
+
+def judge_world(rates: Any, crude: Any, now: datetime, indices: Any = None) -> List[Dataset]:
+    """Global Desk Part 1: the world data store (world_quotes_daily) that the public world tracker reads. The US 10-year yield: the Federal Reserve
+    Board publishes a day's yield the next US business day, and the hourly world-markets job stores it within the hour, so a Friday close is the newest
+    until about Wednesday morning IST (about 102 h), a US holiday adds a day: fresh within 120 h of the close, stale after 168 h. Brent: EIA publishes
+    its daily spot prices once a week, so the newest close can be about 12 days old: fresh within 312 h, stale after 408 h. The S&P 500 (FRED's
+    daily close, posted the next US business day; the job asks every hour): the same rhythm as the yields, fresh within 120 h, stale after 168 h."""
+    return [judge_age("world_indices", "World markets: index levels (end of day)", ["world-markets"], _us_close(indices), now, 120.0, 168.0,
+                      "newest S&P 500 close in world_quotes_daily (FRED)"),
+            judge_age("world_rates", "World markets: US yields and dollar (official, end of day)", ["world-markets"], _us_close(rates), now, 120.0, 168.0,
+                      "newest US 10-year close in world_quotes_daily (Federal Reserve H.15)"),
+            judge_age("world_crude", "World markets: Brent and WTI crude (EIA, end of day)", ["world-markets"], _us_close(crude), now, 312.0, 408.0,
+                      "newest Brent close in world_quotes_daily (EIA publishes weekly)")]
+
+
+# ------------------------------------------------------------------------------------------------ Global Desk lanes (Part 12, docs/WORLD.md D79)
+@dataclass(frozen=True)
+class Lane:
+    """One world lane: how new its last good read must be (fresh_h; stale after stale_h), the job that keeps it, the register rows it reads
+    (`groups` / `ids`; their own health names the late ones) and, for a lane one source decides (the calendar: Nasdaq's figures), that source."""
+    key: str
+    label: str
+    jobs: Tuple[str, ...]
+    fresh_h: float
+    stale_h: float
+    basis: str                              # what the age is measured from (the detail line)
+    lane: str                               # the lane in plain words (Console, methodology page)
+    promise: str                            # how often it should be read, in plain words
+    groups: Tuple[str, ...] = ()
+    prefix: str = ""
+    ids: Tuple[str, ...] = ()
+    primary: Tuple[str, ...] = ()
+    fact: str = ""                          # a fact of gather() that gives the lane's last good read, when the register does not
+
+    def has(self, row: Dict[str, Any]) -> bool:
+        g = str(row.get("grp") or "")
+        return (bool(self.prefix) and g.startswith(self.prefix)) or g in self.groups or row.get("id") in self.ids
+
+
+WORLD_LANES: Tuple[Lane, ...] = (
+    Lane("world_wire", "Global Desk: official wire (central banks, regulators, exchanges)", ("world-wire",), 0.5, 2.0,
+         "the last time an official wire source answered (world_sources)", "Official wire", "every 30 minutes", prefix="wire-"),
+    Lane("world_news", "Global Desk: media lane (publisher feeds, Google News, Currents)", ("world-news",), 1.0, 3.0,
+         "the last time a media source answered (world_sources)", "Media", "every hour", groups=("news-india-media", "news-global-media", "news-discovery")),
+    Lane("world_tone", "Global Desk: GDELT coverage and tone", ("world-gdelt",), 3.0, 6.0,
+         "the last GDELT file counted (world_sources)", "GDELT coverage and tone", "every 3 hours", groups=("coverage-gdelt",),
+         primary=("gdelt-gkg-en", "gdelt-gkg-translingual")),
+    Lane("world_markets", "World markets: end-of-day reads (FRED, the Federal Reserve, Treasury, EIA, market feeds)", ("world-markets",), 30.0, 54.0,
+         "the last market or official series fetched with figures (macro_meta glob.sources, world.quotes)", "Markets, end of day", "every 30 hours",
+         fact="world_markets_read"),
+    Lane("world_calendar", "World economic calendar (Nasdaq, Fed, ECB, BoJ)", ("world-calendar",), 24.0, 30.0,
+         "the last full read of Nasdaq's economic calendar", "Economic calendar", "daily", groups=("calendar-official", "consensus"),
+         primary=("nasdaq-econ-calendar",), fact="world_calendar_full"),
+    Lane("world_stories", "Global Desk: stories (clustering)", ("world-cluster",), 1.0, 3.0,
+         "the last item placed in a story or checked by the clusterer (news_items)", "Story clusters", "every hour", fact="world_stories_placed"),
+    Lane("world_tags", "Global Desk: story impact tags", ("world-tag",), 1.0, 3.0,
+         "the last run of the story tagger (world_meta)", "Driver tags", "every hour", fact="world_tags_run"),
+    Lane("world_events", "Global Desk: impact engine v2 (event types, gate, cards)", ("world-classify",), 1.0, 3.0,
+         "the last run of the impact engine v2 (world_meta)", "Event types", "every hour", fact="world_classify_run"),
+    Lane("world_gauges", "Global Desk: FinLit gauges", ("world-gauges",), 3.0, 6.0,
+         "the last run of the gauges job (macro_meta world.gauges)", "FinLit gauges", "every 3 hours",
+         ids=("yahoo-chart", "imf-portwatch", "drewry-wci", "worldbank-pinksheet", "ecb-policy-rates", "boe-bank-rate", "boj-api"), fact="world_gauges_ran"),
+)
+
+_ADDR = re.compile(r"https?://[^\s;,)]+")
+_CAPS = re.compile(r"\b[A-Z][A-Z0-9_]*\b")
+_KEY_ENDS = ("_KEY", "_TOKEN", "_SECRET")
+
+
+def _plain(text: Any, n: int = 120) -> str:
+    """A source's last error, fit for the public /api/jobs/status: no address (only its host), no key name, one short line."""
+    t = str(text or "").replace("\n", " ").strip()
+    t = _ADDR.sub(lambda m: urlparse(m.group(0)).hostname or "an address", t)
+    t = _CAPS.sub(lambda m: "a key" if m.group(0).endswith(_KEY_ENDS) else m.group(0), t)   # one pass over each capitals word, no backtracking
+    return t[:n] + ("…" if len(t) > n else "")
+
+
+def _late_sources(rows: List[Dict[str, Any]], now: datetime) -> List[str]:
+    """The lane's sources that are failing or behind their own staleness threshold (register.health), each with when it last answered."""
+    from ..world.register import health
+    out = []
+    for r in sorted(rows, key=lambda r: (r.get("last_success_at") or datetime.min.replace(tzinfo=timezone.utc))):
+        h = health(r, now)
+        if h not in ("failing", "stale"):
+            continue
+        ok = r.get("last_success_at")
+        since = f"last answered {fmt_ist(ok)}" if ok else "has not answered yet"
+        why = f": {_plain(r.get('last_error'))}" if h == "failing" and r.get("last_error") else ""
+        out.append(f"{r.get('name') or r.get('id')} ({'not answering' if h == 'failing' else 'behind'}, {since}{why})")
+    return out
+
+
+def judge_lane(lane: Lane, f: Dict[str, Any], now: datetime) -> Dataset:
+    """A world lane: its age is the last good read (the lane's own fact, else the newest answer of its register rows; for a lane with a deciding
+    source, that source's). The detail names every late source. A lane whose deciding source never answered while its other sources hold data
+    is stale with the reason, never "unknown" (the world_calendar line while Nasdaq's calendar fails, seen live on 10 Dec 2026)."""
+    rows = [r for r in (f.get("world_sources") or []) if lane.has(r) and r.get("enabled", True)]
+    prim = [r for r in rows if r.get("id") in lane.primary]
+    oks = [r["last_success_at"] for r in rows if r.get("last_success_at")]
+    newest = f.get(lane.fact) if lane.fact else None
+    if lane.primary:
+        p_ok = [r["last_success_at"] for r in prim if r.get("last_success_at")]
+        newest = max([x for x in (newest, *p_ok) if x is not None], default=None)
+    elif newest is None and oks:
+        newest = max(oks)
+    late = _late_sources(rows, now) if rows else []
+    extra = list(f.get(lane.key + "_late") or [])
+    note = ("; late: " + "; ".join(late[:3]) + (f"; and {len(late) - 3} more" if len(late) > 3 else "")) if late else ""
+    if extra:
+        note += "; not read on the last try: " + "; ".join(extra[:3]) + (f"; and {len(extra) - 3} more" if len(extra) > 3 else "")
+    ds = judge_age(lane.key, lane.label, list(lane.jobs), newest, now, lane.fresh_h, lane.stale_h, lane.basis + note)
+    if newest is None:
+        others = max(oks, default=None) if oks else f.get(lane.key + "_data")
+        if others is not None or (lane.primary and prim):
+            who = ", ".join(str(r.get("name") or r.get("id")) for r in prim) or "its sources"
+            why = "; ".join(_plain(r.get("last_error")) for r in prim if r.get("last_error"))
+            ds.status = "stale"
+            ds.actual = fmt_ist(others) if isinstance(others, datetime) else None
+            ds.detail = (f"{who} has not given a good read yet" + (f" ({why})" if why else "") +
+                         (f"; the lane's other sources last answered {fmt_ist(others)}" if isinstance(others, datetime) else "") + note)
+        else:
+            ds.detail = f"no read yet: {lane.basis}" + note
+    elif ds.status == "fresh" and lane.primary and prim and all((r.get("last_error_at") and (not r.get("last_success_at") or r["last_error_at"] > r["last_success_at"])) for r in prim):
+        ds.status = "late"     # the deciding source's last attempt failed: the figures shown are from its last good read
+    return ds
+
+
+def _when_of(v: Any) -> Optional[datetime]:
+    try:
+        t = datetime.fromisoformat(str(v)) if v else None
+    except ValueError:
+        return None
+    return t.replace(tzinfo=timezone.utc) if t and not t.tzinfo else t
+
+
+def _markets_facts(glob: Any, quotes: Any, now: datetime) -> Dict[str, Any]:
+    """The markets lane from the world-markets job's own notes: glob.sources (an official series' last download, only when it came) and
+    world.quotes (a market series' last attempt and, when it did not come, why)."""
+    load = lambda v: (json.loads(v) if isinstance(v, str) else v) or {}   # noqa: E731
+    got: List[datetime] = []
+    late: List[str] = []
+    for k, v in load(glob).items():
+        t = _when_of(v.get("fetchedAt")) if isinstance(v, dict) else None
+        if t:
+            got.append(t)
+    for k, v in load(quotes).items():
+        if not isinstance(v, dict):
+            continue
+        t = _when_of(v.get("fetchedAt"))
+        if t and not v.get("why"):
+            got.append(t)
+        elif v.get("why"):
+            late.append(f"{k} ({_plain(v['why'], 80)})")
+    return {"world_markets_read": max(got, default=None), "world_markets_late": sorted(late)}
+
+
+def judge_world_lanes(f: Dict[str, Any], now: datetime) -> List[Dataset]:
+    return [judge_lane(lane, f, now) for lane in WORLD_LANES]
+
+
+def lanes_public() -> List[Dict[str, Any]]:
+    """The lanes and their promises, for the Console and the methodology page."""
+    return [{"key": x.key, "lane": x.lane, "label": x.label, "promise": x.promise, "freshH": x.fresh_h, "staleH": x.stale_h, "basis": x.basis,
+             "jobs": list(x.jobs)} for x in WORLD_LANES]
 
 
 def judge_score_lag(lag: Dict[str, Any], now: datetime, visitors: bool) -> Dataset:
@@ -257,6 +430,39 @@ def judge_weekly(key: str, label: str, jobs: List[str], newest: Any, today: date
     return ds
 
 
+FUND_HOUSE_STALE_DAYS = 10    # a house's month is due by the 10th of the next month (SEBI); HDFC's factsheet comes two to three weeks after the month end
+
+
+def judge_fund_houses(houses: List[Dict[str, Any]], today: date) -> Dataset:
+    """Task #493 (C5): has every fund house's monthly portfolio for the latest month due been loaded? houses: [{title, blocked, latest}] (fund_files.
+    latest_by_house). A month is due by the 10th of the next month; from then a house behind makes the dataset late, and stale ten days later. HDFC and
+    Kotak were missing for October 2026 and nothing said so: their sites refuse the server (the owner's rule: the job never goes around a block), so a
+    person uploads their files (Console > Data health > Fund house files). The job owns the dataset only while a house it can read is behind; a house that
+    only an upload can fill is named with that step instead (forcing the job again would not fetch it)."""
+    from ..fund_files import month_due, month_label
+    due = month_due(today)
+    due_by = (due + timedelta(days=1)).replace(day=10)
+    # by month, not by day: a house's file is dated its last working day (Franklin and quant: 30 Oct 2026), which is the month due all the same
+    behind = [h for h in houses if not h.get("latest") or (_d(h["latest"]).year, _d(h["latest"]).month) < (due.year, due.month)]
+    ds = Dataset("fund_portfolios", "Fund house portfolios", ["portfolios"] if any(not h.get("blocked") for h in behind) else [],
+                 expected=f"{month_label(due)} for every fund house (due by {due_by.day} {month_label(due_by)})",
+                 actual=f"{len(houses) - len(behind)} of {len(houses)} fund houses")
+    if not houses:
+        ds.status, ds.detail = "unknown", "no fund house list"
+        return ds
+    if not behind:
+        ds.lag, ds.lagUnit = 0, "fund houses"
+        return ds
+
+    def word(h: Dict[str, Any]) -> str:
+        have = f"latest {month_label(_d(h['latest']))}" if h.get("latest") else "none loaded"
+        return f"{h['title']} ({have}{'; its site refuses the server, so its file is uploaded on Console > Data health > Fund house files' if h.get('blocked') else ''})"
+    ds.lag, ds.lagUnit = len(behind), "fund houses"
+    ds.status = "late" if (today - due_by).days <= FUND_HOUSE_STALE_DAYS else "stale"
+    ds.detail = f"{month_label(due)} not loaded for: " + "; ".join(word(h) for h in behind) + "."
+    return ds
+
+
 def judge_index(newest_t: Optional[float], now: datetime, visitors: bool) -> Dataset:
     ds = Dataset("index_levels", "Index levels", [], expected="fetched on demand while a visitor is looking")
     if newest_t is None:
@@ -308,6 +514,41 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
                 pass
         f["results_upcoming"] = int(await _one(conn, "SELECT count(*) FROM feed_items WHERE kind = 'result' AND item_date >= $1", today) or 0)
         f["ipo_updated"] = await _one(conn, "SELECT max(updated_at) FROM ipos")
+        # Global Desk Part 1: the world data store's newest close of the US 10-year yield (H.15), of Brent (EIA) and of the S&P 500 (FRED)
+        f["world_rates_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'us10y'")
+        f["world_crude_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'brent'")
+        f["world_indices_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'sp500'")
+        # Global Desk Part 8: the economic calendar's last full read of Nasdaq's calendar (macro_meta world.calendar, set only when Nasdaq answered)
+        raw = await _one(conn, "SELECT body->>'full' FROM macro_meta WHERE key = 'world.calendar'")
+        try:
+            f["world_calendar_full"] = datetime.fromisoformat(raw) if raw else None
+        except ValueError:
+            f["world_calendar_full"] = None
+        # Global Desk Parts 3, 4, 5, 8 and 26 (lanes, Part 12): every source in use with its health columns; each lane takes its own rows
+        # (official wire: wire-*; media: the media groups; GDELT; the calendar; the gauges' feeds) and names the late ones
+        try:
+            f["world_sources"] = [dict(r) for r in await conn.fetch(
+                "SELECT id, name, grp, delay, max_age_h, enabled, last_success_at, last_error_at, last_error, newest_item_at FROM world_sources "
+                "WHERE status = 'active'")]
+        except Exception as exc:
+            log.warning("freshness fact failed (%s): world_sources", type(exc).__name__)
+            f["world_sources"] = None
+        # the clusterer's last placed item (world/cluster.py, job world-cluster; the press publishes around the clock, so a quiet hour means the
+        # job is not running)
+        f["world_stories_placed"] = await _one(conn, "SELECT max(clustered_at) FROM news_items WHERE clustered_at IS NOT NULL")
+        # Global Desk Part 10: the last run of the story tagger (world/impact.py, job world-tag), kept in world_meta
+        f["world_tags_run"] = await _one(conn, "SELECT updated_at FROM world_meta WHERE key = 'world_tag_run'")
+        # Global Desk Part 11: the newest edition of the India pre-open brief or evening wrap (world/brief.py, job world-brief)
+        f["world_brief_built"] = await _one(conn, "SELECT max(built_at) FROM world_briefs")
+        # Part 15: the last run of the impact engine v2 (world/classify.py, job world-classify)
+        f["world_classify_run"] = await _one(conn, "SELECT updated_at FROM world_meta WHERE key = 'world_classify_run'")
+        # Part 12: the markets lane (Part 1's world-markets job): the newest series fetched with figures, and the series not read (the reason);
+        # the gauges lane (Part 26): the gauges job's last run
+        f.update(_markets_facts(await _one(conn, "SELECT body FROM macro_meta WHERE key = 'glob.sources'"),
+                                await _one(conn, "SELECT body FROM macro_meta WHERE key = 'world.quotes'"), now))
+        g = await _one(conn, "SELECT body FROM macro_meta WHERE key = 'world.gauges'")
+        f["world_gauges_ran"] = _when_of((json.loads(g) if isinstance(g, str) else g or {}).get("ran"))
+        f["world_calendar_data"] = await _one(conn, "SELECT max(updated_at) FROM econ_events")
         f["macro_outlook_run"] = await _one(conn, "SELECT max(finished_at) FROM macro_run_log WHERE status IN ('ok', 'partial')")
         f["flows_newest"] = await _one(conn, "SELECT max(d) FROM flows_daily")
         f["mf_nav"] = await _one(conn, "SELECT max(nav_date) FROM mf_schemes WHERE active")
@@ -374,7 +615,21 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["sector_board_date"] = sector_data.board_date()
     except Exception:    # the sector pages must never break the freshness report
         f["sector_enabled"], f["sector_board_date"] = False, None
+    try:   # task #493 (C5): the newest month of holdings stored for each fund house
+        from ..fund_files import BLOCKED, latest_by_house
+        async with store.pool.acquire() as conn:
+            f["fund_houses"] = [{"title": h.title, "blocked": h in BLOCKED, "latest": d} for h, d in await latest_by_house(conn)]
+    except Exception as exc:     # the freshness report never breaks on one fact
+        log.warning("fund-house months fact failed: %s", type(exc).__name__)
+        f["fund_houses"] = None
     f["expected"] = expected
+    try:   # Global Desk Part 24: the results of each offloaded task (the run ledger)
+        from ..world.offload.ledger import freshness_facts
+        async with store.pool.acquire() as conn:
+            f["offload"] = await freshness_facts(conn)
+    except Exception as exc:     # the freshness report never breaks on one fact
+        log.warning("offload fact failed: %s", type(exc).__name__)
+        f["offload"] = None
     try:
         raw = await store.redis.get("prism:tech:target")
         got = json.loads(raw) if raw else None
@@ -415,10 +670,12 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     # only while the sector pages AND the sector job are switched on: with the job switched off by the founder's written exception (SECTORS_JOB), the board keeps the
     # last published data on purpose, and the console already says so as "switched off by configuration" (not a second, red "stale" line)
     if f.get("sector_enabled") and not f.get("sector_job_off"):
-        # the sector job runs on weekend nights (owner, 18 Nov 2026): the board holds the week up to Friday's close. Fresh up to 9 days old (a Friday board
-        # until the next weekend's run), late from 10 (one weekend missed), stale after 13 (two missed)
-        sec = judge_weekly("sectors", "Sector pulse", ["sectors"], f.get("sector_board_date"), today, 9, 13)
-        sec.expected, sec.detail = "the week up to the last Friday's close, built on weekend nights", "board date (the last session it holds)"
+        # the sector job builds every morning on the previous session (5 Dec 2026, finlit/sector_feed.py): a session's board is due by 09:30 IST the next
+        # morning (15 hours after its data is final at 18:30), late from then, stale a day later (a second morning missed)
+        sec = judge_session("sectors", "Sector pulse", ["sectors"], f.get("sector_board_date"), exp, now, 15.0, 24.0, "board date (the last session it holds)")
+        if sec.status == "late" and sec.actual and sec.expected and date.fromisoformat(sec.actual) < _prev_weekday(date.fromisoformat(sec.expected)):
+            sec.status = "stale"      # two or more sessions missing: a second morning was missed, whichever session is due now
+        sec.expected = f"{sec.expected}: the previous session's close, built every morning before the market opens"
         ds.append(sec)
     ds.append(judge_age("prism", "Prism ratings", ["prism"], f.get("prism_newest"), now, 30.0, 60.0))
     ds.append(judge_age("scores", "Retired overall scores (not shown)", ["score"], f.get("scores_newest"), now, 30.0, 60.0))
@@ -429,12 +686,21 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.append(judge_calendar(int(f.get("results_upcoming") or 0), f.get("calendars_ran"), now))
     ipo = judge_age("ipo_calendar", "IPO calendar", ["calendars"], f.get("ipo_updated"), now, 30.0, 96.0)
     ds.append(ipo)
-    flows = judge_session("flows", "FII / DII flows", ["flows", "flows-nse"], f.get("flows_newest"), exp, now, 3.0, 16.0)
+    flows = judge_session("flows", "FII / DII flows", ["flows"], f.get("flows_newest"), exp, now, 3.0, 16.0)
     ds.append(flows)
     ds.append(judge_age("macro_outlook", "Macro & Sector Outlook", ["macro-outlook"], f.get("macro_outlook_run"), now, 30.0, 54.0, "last successful scoring run"))
+    ds.extend(judge_world(f.get("world_rates_newest"), f.get("world_crude_newest"), now, f.get("world_indices_newest")))
+    # Part 12 (D79): every world lane against its promise (official wire 30 min, media 1 h, GDELT tone 3 h, markets 30 h, calendar daily, stories
+    # and tags 1 h, gauges 3 h), naming the late sources; world_wire, world_news, world_calendar, world_stories and world_tags keep their keys
+    ds.extend(judge_world_lanes(f, now))
+    # Part 11: two editions a day (07:50 and 20:30 IST), at most 12 h 40 apart; a day without one is stale
+    ds.append(judge_age("world_brief", "Global Desk: India pre-open brief and evening wrap", ["world-brief"], f.get("world_brief_built"), now, 14.0, 30.0,
+                        "the newest edition built (world_briefs)"))
     ds.append(judge_nav(f.get("mf_nav"), now))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))
+    if f.get("fund_houses") is not None:
+        ds.append(judge_fund_houses(f["fund_houses"], today))
     # the day's official closes for (nearly) every company: due by 19:30 IST, an hour after the exchanges' end-of-day files normally appear; stale at 22:30
     ds.append(judge_session("closing_prices", "Closing prices (every company)", ["eod-candles", "candles"], f.get("closes_day"), exp, now, 1.0, 3.0,
                             "the newest day with official closes for at least 90% of companies"))
@@ -448,6 +714,9 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ticker = judge_quotes(f.get("listing_newest"), now, f.get("found_target"), exp)
     ticker.key, ticker.label = "ticker", "Ticker quotes"
     ds.append(ticker)
+    if f.get("offload"):   # Global Desk Part 24: offloaded results (a failed run keeps the previous results and makes the dataset late at once)
+        from ..world.offload.ledger import judge as judge_offload
+        ds.extend(judge_offload(f["offload"], now))
     sysd = judge_system(disk if disk is not None else disk_percent(), f.get("db_mb"))
     return assemble(ds, sysd, credentials or [], now)
 

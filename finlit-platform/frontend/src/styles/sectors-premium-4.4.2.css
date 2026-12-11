@@ -1,0 +1,50 @@
+/* Task #542 (R10, items 43 and 61): the team's sector pages patch 4.4.2 (sectors-patch-4.4.2/sectors-premium-4.4.2.css of premium pass 5.4.2),
+   imported right after sectors-premium.css by pages/SectorPulse.tsx, SectorRotation.tsx and SectorIndustry.tsx. It replaces 4.4.1, which was never added. */
+/* FinLit · Sector Pulse and Sector Rotation · patch 4.4.2 (5 Dec 2026)
+   Load after sectors-premium.css. Replaces 4.4.1 (its two fixes are kept below).
+
+   1. Pinned columns keep a solid background (the bug in 4.4).
+      Section 6 of sectors-premium.css clears every table cell's background with
+      !important, to remove the old stripes. That also cleared the pinned columns:
+      the Sector name on the left, the Alert column on the right and their headers.
+      When a table scrolls sideways (narrow window, portrait monitor, zoomed in),
+      the State pills and figures slid under the sector names and showed through. */
+html .wrap.sx.sp.sx-new table :is(td, th):is(.sx-ftn, .sx-sorth:first-child, .sx-alc, .sx-alh, .spx-st-n, .rp-band:first-child, .rp-w:first-child):not(.fp-x),
+html .wrap.sx.sp.sx-new .sp-scroll table tbody td:first-child {
+  background-color: var(--spx-card, var(--s1)) !important;
+}
+/* rows of sectors you hold keep their gold tint on the pinned cells too */
+html .wrap.sx.sp.sx-new table tr.sx-mine > :is(td:first-child, .sx-alc) {
+  background-image: linear-gradient(color-mix(in srgb, var(--spx-gold) 5%, transparent), color-mix(in srgb, var(--spx-gold) 5%, transparent)) !important;
+}
+/* a hairline shows where the pinned Sector column ends once the table scrolls */
+html .wrap.sx.sp.sx-new .sp-scroll table :is(td, th):is(.sx-ftn, .sx-sorth:first-child, .spx-st-n) { box-shadow: inset -1px 0 0 var(--spx-line) !important; }
+html .wrap.sx.sp.sx-new .sp-scroll table :is(td, th):is(.sx-alc, .sx-alh) { box-shadow: inset 1px 0 0 var(--spx-line) !important; }
+
+/* 2. The Sector column holds its name, the you-hold mark and the stock count.
+      The name ran on one line past the column's fixed 180 px, with the count
+      inline after it, so on narrower windows "Telecommunication", "Metals &
+      Mining" and "41 stocks" ran into the State pill. Now the column is 200 px,
+      the name wraps inside it and the count sits on its own line. */
+html .wrap.sx.sp.sx-new .sx-ft :is(td.sx-ftn, th.sx-sorth:first-child) { width: 200px !important; min-width: 200px !important; max-width: 200px !important; }
+html .wrap.sx.sp.sx-new .sx-ft td.sx-ftn .sp-exp { max-width: 100% !important; min-width: 0 !important; }
+html .wrap.sx.sp.sx-new .sx-ft td.sx-ftn .sx-ftn-t { min-width: 0 !important; overflow-wrap: break-word; }
+html .wrap.sx.sp.sx-new .sx-ft td.sx-ftn .sx-ftn-t small { display: block !important; margin-top: 2px; }
+
+/* 3. (from 4.4.1) Phones: an opened row's cards fit the screen */
+@media (max-width: 860px) {
+  html .wrap.sx.sp.sx-new .sp-xrow > td > .sp-open > * { max-width: 100% !important; min-width: 0 !important; box-sizing: border-box; }
+  html .wrap.sx.sp.sx-new .sp-xrow .sp-cards { width: 100% !important; grid-template-columns: minmax(0, 1fr) !important; }
+  html .wrap.sx.sp.sx-new .sp-xrow .sp-card { min-width: 0 !important; }
+  html .wrap.sx.sp.sx-new .sp-xrow .spx-indl ul { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* 4. (from 4.4.1) Rotation, "What changed": the rank stays on one line */
+html .wrap.sx.sp.sx-new table.rp-chg td:nth-child(3) { white-space: nowrap; }
+
+/* 5. Sector Pulse, "Today in one minute": one column below 960 px. In two
+      columns on a tablet or narrow window, the state pills broke over two
+      lines and "changed" ran into the share figure. */
+@media (max-width: 960px) {
+  html .wrap.sx.sp.sx-new .spx-cols { grid-template-columns: minmax(0, 1fr) !important; }
+}
+

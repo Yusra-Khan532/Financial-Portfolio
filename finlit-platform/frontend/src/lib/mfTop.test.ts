@@ -23,13 +23,13 @@ const RK = { list: { swing: 9.6 }, bench: { swing: 14.3 }, own: { list: { betaOw
 
 describe("MF portfolio top (M4)", () => {
   it("opens with the list box: count, types (equity first), stocks inside and the weighting", () => {
-    expect(listBox(HS, SP)).toEqual({ n: 5, line: "2 thematic · 1 small cap · 1 multi asset · 1 liquid, with 235 stocks inside them.", weights: "Every fund counts the same until you add units.", valued: false });
+    expect(listBox(HS, SP)).toEqual({ n: 5, line: "2 thematic · 1 small cap · 1 multi asset · 1 liquid, with 235 stocks inside them.", weights: "Every fund counts the same until you add units.", valued: false, left: 0 });
   });
   it("has one tile per tab, as the pack writes them", () => {
     expect(mfTiles(HS, SP, RK).map((t) => [t.id, t.k, t.v, t.sub])).toEqual([
-      ["funds", "Your funds", "Average · 62", "2 healthy · 3 average · each fund counted equally"],
+      ["funds", "Your funds", "Average · 62", "2 healthy · 3 average · Each fund counted equally"],
       ["mix", "Mix & overlap", "Moves like 1.3 of 4", "Equity-type funds move almost as one; the closest pair shares 10%"],
-      ["risk", "Risk analytics", "Lower · moves 0.71×", "Each fund against its own benchmark; swings 9.6% a year vs 14.3%"]]);
+      ["risk", "Risk analytics", "Lower · Moves 0.71×", "Each fund against its own benchmark; swings 9.6% a year vs 14.3%"]]);
     expect(mfTiles(HS, SP, RK).every((t) => t.help && t.how)).toBe(true);
   });
   it("has three Key figures cards on each tab, each jumping to its section", () => {

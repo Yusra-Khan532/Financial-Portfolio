@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 import asyncpg
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Query, Request, Response
 
 from .auth.entitlements import has
@@ -364,7 +364,7 @@ async def _declarations(store) -> Dict[str, Dict[str, Decl]]:
     sig = [p["day"], p["fn"], p["fid"]]
     try:
         raw = await store.redis.get(DECL_KEY)
-        got = orjson.loads(zlib.decompress(raw)) if raw else None
+        got = jsonx.loads(zlib.decompress(raw)) if raw else None
         if got and got["sig"] == sig:
             return {qk: {sym: Decl(date.fromisoformat(d[0]), d[1], d[2]) for sym, d in by.items()} for qk, by in got["decls"].items()}
     except Exception:   # nosec B110 - an unreadable copy is read again from the feed
@@ -375,7 +375,7 @@ async def _declarations(store) -> Dict[str, Dict[str, Decl]]:
     out = assign([dict(r) for r in rows])
     try:
         packed = {qk: {sym: [d.date.isoformat(), d.confirmed, d.company] for sym, d in by.items()} for qk, by in out.items()}
-        await store.redis.set(DECL_KEY, zlib.compress(orjson.dumps({"sig": sig, "decls": packed}), 6), ex=86400)
+        await store.redis.set(DECL_KEY, zlib.compress(jsonx.dumps({"sig": sig, "decls": packed}), 6), ex=86400)
     except Exception:   # nosec B110 - Redis down: the rows just read are used
         pass
     return out
@@ -934,6 +934,19 @@ def majority_quarter(decls: Dict[str, Dict[str, Decl]], lo: date, hi: date) -> O
     return best[0] if best[1] else None
 
 
+def day_quarters(decls: Dict[str, Dict[str, Decl]], lo: date, hi: date) -> Dict[date, str]:
+    """majority_quarter(decls, day, day) for every day of [lo, hi] that has announcements, in one pass (task #631 RS1). Calling majority_quarter once per
+    announcement re-counted every announcement each time: about 3,000 x 10,000 steps for a three-month calendar, 8 s with the server's event loop held, so
+    every other request waited. Same rule and tie-break: the quarter with the most announcements that day, ties to the later quarter."""
+    per: Dict[date, Dict[str, int]] = {}
+    for qk, by_sym in decls.items():
+        for d in by_sym.values():
+            if lo <= d.date <= hi:
+                c = per.setdefault(d.date, {})
+                c[qk] = c.get(qk, 0) + 1
+    return {day: max(c.items(), key=lambda kv: (kv[1], kv[0]))[0] for day, c in per.items()}
+
+
 def date_facts(decls: Dict[str, Dict[str, Decl]], rng: Tuple[date, date], qkey: Optional[str]) -> Dict[str, Any]:
     """What the date filter found in the declarations (before any other filter): per quarter in range, and the nearest days with results around it."""
     lo, hi = rng
@@ -1087,10 +1100,10 @@ def calendar_days(decls: Dict[str, Dict[str, Decl]], entries: Dict[str, "Entry"]
     """Each day of [lo, hi] with companies on it: how many, the three biggest by market value, and whether the date has passed. A day's companies are the rows
     its list (`/quarter?date=<day>`) shows, from the same quarter chosen by the same rule (majority_quarter), so the two counts agree by construction.
     `entries`: quarter key -> its rows (get_entry); a quarter missing from it is skipped. `symbols`: only these companies (the watchlist switch)."""
-    days = sorted({d.date for by in decls.values() for d in by.values() if lo <= d.date <= hi})
+    by_day = day_quarters(decls, lo, hi)   # task #631 RS1: each day's quarter in one pass
     out: List[Dict[str, Any]] = []
-    for day in days:
-        qk = majority_quarter(decls, day, day)
+    for day in sorted(by_day):
+        qk = by_day[day]
         entry = entries.get(qk or "")
         if entry is None:
             continue
@@ -1121,7 +1134,7 @@ async def results_calendar(request: Request, from_: str = Query(..., alias="from
         if len(own) > 500 or not all(re.fullmatch(r"[A-Z0-9&_.-]{1,20}", s) for s in own):
             raise fail(400, "bad_request", "symbols is a comma-separated list of up to 500 NSE symbols or BSE codes.")
         syms = own if syms is None else syms & own
-    wanted = {majority_quarter(decls, d.date, d.date) for by in decls.values() for d in by.values() if lo <= d.date <= hi}
+    wanted = set(day_quarters(decls, lo, hi).values())   # task #631 RS1: was majority_quarter once per announcement (8 s for three months)
     entries = {qk: await get_entry(store, qk) for qk in sorted(k for k in wanted if k and parse_quarter(k) is not None)}
     return _dump({"today": today.isoformat(), "from": lo.isoformat(), "to": hi.isoformat(), "days": calendar_days(decls, entries, lo, hi, today, syms),
                   "meaning": "Board-meeting dates for quarterly results as announced to the exchanges; a passed date counts as declared."})
@@ -1165,14 +1178,14 @@ async def pipeline_status(store, today: Optional[date] = None) -> Dict[str, Any]
         for job in NOTE_JOBS:
             raw = await store.redis.get("wake:note:" + job)
             if raw:
-                skipped[job] = orjson.loads(raw)
+                skipped[job] = jsonx.loads(raw)
     except Exception:   # nosec B110 - Redis down: the notes are simply not shown
         pass
     failed_syms: List[Dict[str, Any]] = []
     try:   # companies the full rebuild could not store (quality gate / provider did not answer): the reason per symbol; each is asked again on the next run
         raw_fail = await store.redis.hgetall("results:fail")
         for k, v in raw_fail.items():
-            d = orjson.loads(v)
+            d = jsonx.loads(v)
             failed_syms.append({"symbol": k.decode() if isinstance(k, bytes) else k, "status": d.get("status"), "reason": d.get("reason"), "attempts": d.get("attempts"),
                                 "lastTriedAt": datetime.fromtimestamp(float(d["at"]), timezone.utc).isoformat(timespec="seconds") if d.get("at") else None})
         failed_syms.sort(key=lambda x: (x["lastTriedAt"] or "", x["symbol"]), reverse=True)

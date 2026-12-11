@@ -26,6 +26,7 @@ import type { TrendRead } from "../../lib/mfPortfolio";
 import { VIEW_COLOR, VIEW_ICON, ViewTabsKit, type ViewDef } from "../ViewKit";
 import { coTitle, shortLabel } from "../../lib/companyLabel";
 import { KnowButton, KnowPop, PeersChart } from "./Round388";
+import { afterDot, capFirst } from "../../lib/dots";
 
 
 // ------------------------------------------------------------------------------------------------ the score
@@ -83,7 +84,7 @@ export function CoChips({ syms, shares, show = 4, why, empty = "–", named = fa
   if (!syms.length) return <>{empty}</>;
   const by = new Map(shares.map((s) => [s.symbol, s])), rest = syms.length - show;
   const chip = (sym: string) => { const s = by.get(sym) ?? { symbol: sym, name: null }, w = why?.(sym);
-    return <Link key={sym} to={`/stocks/${encodeURIComponent(sym)}`} className="eq-co" title={coTitle(s)}>{named ? coName(s) : shortLabel(s)}{w && <span> · {w}</span>}</Link>; };
+    return <Link key={sym} to={`/stocks/${encodeURIComponent(sym)}`} className="eq-co" title={coTitle(s)}>{named ? coName(s) : shortLabel(s)}{w && <span> · {capFirst(w)}</span>}</Link>; };
   return <span className="eq-cos">{syms.slice(0, show).map(chip)}{rest > 0 && <><span id={id} className="eq-cos" hidden={!open}>{syms.slice(show).map(chip)}</span>
     <button type="button" className="eq-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{open ? "Show fewer ▴" : `+${rest} more ▾`}</button></>}</span>;
 }
@@ -107,7 +108,7 @@ export function TrendSection({ t, shares, voice = "own" }: { t: TrendRead; share
   // so "RELIANCE · Prism 58" agrees with the table's 58; the trend answer's figure is the fallback for a share the page has no score for yet.
   const own = new Map(shares.map((s) => [s.symbol, s.prism]));
   const mid = t.betweenList, why = new Map((mid?.items ?? []).map((x) => { const v = own.get(x.symbol) ?? x.prism;
-    return [x.symbol, [v != null ? `Prism ${prismShown(v)}` : "not scored", x.flat ? "flat trend" : ""].filter(Boolean).join(" · ")]; }));
+    return [x.symbol, [v != null ? `Prism ${prismShown(v)}` : "not scored", x.flat ? "flat trend" : ""].filter(Boolean).map(afterDot).join(" · ")]; }));
   return (
     <Section id="eq-trend" hide title="Short- and long-term trend" help={`Where each ${one}'s short-term price trend sits against its long-term one, from FinLit Prism's technical view.`} how="Across: the short-term trend, up to down. Down the side: the long-term trend, up to down. Rising on both is top-left. It describes past prices, not what comes next."
       sub={<>{t.rated} of {t.n} {t.n === 1 ? "stock" : "stocks"} rated, from FinLit Prism's technical views. Where each {one}'s short-term trend sits against its long-term one.{none.length ? <> <CoChips named={!L} syms={none} shares={shares} show={6} /> {none.length === 1 ? "has" : "have"} no long-term reading yet.</> : null}</>}>
@@ -125,7 +126,7 @@ export function TrendSection({ t, shares, voice = "own" }: { t: TrendRead; share
         <div className="eq-bp" role="group" aria-label="Business and price">
           <p className="eq-bp-h"><b>Business and price</b><Tip text="The business, from the FinLit Prism score, beside the price, from the long-term trend." how="A Strong or Healthy Prism is a strong business, a Weak Prism a weak one. Where the two disagree, the price has run ahead of the business or fallen behind it. Shares in neither, an Average Prism or a flat long-term trend, are In between." label="About Business and price" /></p>
           {BIZ.map(([k, tone, label, rule]) => { const b = t.business[k]; return <div key={k} className={"eq-bpr " + tone + (b.n ? "" : " e")}>
-            <p className="eq-bpr-t"><b>{label}</b><b>{pc0(b.share)}</b></p><small>{stocks(b.n)} · {rule}</small><div className="eq-bpr-n"><CoChips named={!L} syms={b.symbols} shares={shares} empty={L ? "None on this list right now." : "None of your shares right now."} /></div></div>; })}
+            <p className="eq-bpr-t"><b>{label}</b><b>{pc0(b.share)}</b></p><small>{stocks(b.n)} · {capFirst(rule)}</small><div className="eq-bpr-n"><CoChips named={!L} syms={b.symbols} shares={shares} empty={L ? "None on this list right now." : "None of your shares right now."} /></div></div>; })}
           {mid ? <div className={"eq-bpr n" + (mid.n ? "" : " e")}>
             <p className="eq-bpr-t"><b>In between</b><b>{pc0(mid.share)}</b></p><small>{stocks(mid.n)} · Average Prism, or a flat long-term trend</small>
             <div className="eq-bpr-n"><CoChips named={!L} syms={mid.items.map((x) => x.symbol)} shares={shares} show={8} why={(s) => why.get(s) ?? null} /></div></div>
@@ -144,7 +145,7 @@ function named(cards: Card[], shares: { symbol: string; name?: string | null }[]
   return cards.map((c) => ({ ...c, title: namesInText(c.title, m), text: namesInText(c.text, m) }));
 }
 /** "Beat the Nifty Auto by 46.6 points over 12 months · weakening lately" (task #385: no "pts"). */
-const peerWords = (s: Share) => (!s.peer ? "" : [s.peer.vs == null ? "" : pointsLine(s.peer.vs, s.peer.bench), s.peer.direction ? `${s.peer.direction === "gaining" ? "gaining" : "weakening"} lately` : ""].filter(Boolean).join(" · "));
+const peerWords = (s: Share) => (!s.peer ? "" : [s.peer.vs == null ? "" : pointsLine(s.peer.vs, s.peer.bench), s.peer.direction ? `${s.peer.direction === "gaining" ? "gaining" : "weakening"} lately` : ""].filter(Boolean).map(afterDot).join(" · "));
 const list2 = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
 // ------------------------------------------------------------------------------------------------ Against their peers (Gold)
@@ -252,11 +253,11 @@ export function StyleTiltPack({ tilt, nameOf = (s) => s }: { tilt: StyleTilt | u
   const rated = tilt.parts.some((p) => p.avgPercentile != null);
   return (
     <Section id="eq-style" hide title="Style tilt" help="Where the average share in your list ranks among all the companies FinLit Prism rates, part by part: size, value, quality and momentum." how="The darker band in the middle reads as typical; each part says which way is higher." sub="Where the list's average share ranks among all companies FinLit Prism rates. The darker band, 35th to 65th, reads as typical.">
-      {!rated ? <p className="sp-note">None of these shares has a Prism rating yet, so there is no style tilt to show.</p> : <>
+      {!rated ? <p className="sp-note">None of these shares has a Prism score yet, so there is no style tilt to show.</p> : <>
         <ul className="eq-tilt">{tilt.parts.map((p) => { const at = p.avgPercentile; return (
           <li key={p.part}><span>{p.part.replace(/ technical view$/i, " trend").replace(/^Short-term trend|^Long-term trend/, (x) => x)}{/^valuation/i.test(p.part) ? <small className="eqv-tilt-h">higher = cheaper</small> : /^risk/i.test(p.part) ? <small className="eqv-tilt-h">higher = safer</small> : null}</span>
             <span className="eq-tt" aria-hidden="true"><i className="band" />{at != null && <b style={{ left: `${at}%` }} />}</span>
-            <span className="eq-tv">{at == null ? tiltRead(p) : <><b>{ordinal(Math.round(at))}</b> · {tiltRead(p)}</>}</span></li>); })}</ul>
+            <span className="eq-tv">{at == null ? tiltRead(p) : <><b>{ordinal(Math.round(at))}</b> · {capFirst(tiltRead(p))}</>}</span></li>); })}</ul>
         <p className="sp-note">{tilt.sentence ? tilt.sentence + " " : ""}Valuation: higher means cheaper. Risk: higher means lower risk.</p>
         {tilt.notRated.length > 0 && <p className="sp-note">Not rated by Prism yet, so left out: {tilt.notRated.map(nameOf).join(", ")}.</p>}
       </>}

@@ -3,9 +3,12 @@
 // Task #243 (screeners update pack v4, 18 Nov 2026), section P: one order of parts (P1): the header (P2, a shining crown on a featured group's screens), the date
 // bar (P3), the toolbar and the filters that are on (P4), the notes line, the table with three heading rows (P5), the selection bar (P6, only with a selection),
 // the pager (P7), Left the list (P8, a drop-down) and the disclaimer; Expand table opens the whole list over the window (P10).
+// Task #555 (advanced-screener v6): the table has two heading rows (groups without dates, each with an (i); the column names), "Prism Fundamental" built
+// from its 4 pillars, a line where each group starts, trends as labels only (TrendChip), no "in brief" strip (Include provisional joins the toolbar) and a
+// Columns panel of single columns (ColumnsPanel, lib/screenCols) with three new ones: Prism change, Sector and Also on.
 import { capBucket } from "../../../lib/capBuckets";
 import { titleOf, subOf, codeNote, exchangeTag } from "../../../lib/companyLabel";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, cloneElement, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChartPanel, type PanelDisc, type PanelRow } from "../ChartPanel";
 import { ChartCards, MiniChart } from "../ChartCards";
@@ -14,6 +17,8 @@ import { NO_BAR, barCount, detailPath, readScreenView, saveScreenView, useAsOn, 
 import { Link, useNavigate } from "react-router";
 import { ApiError, apiGet } from "../../../lib/api";
 import { pulseSay, pulseWord } from "../../../lib/pulseWords";
+import { COLOUR, OF_CODE } from "../../../lib/pulsePack";
+import { CORNER_WORD } from "../../../lib/rotation";
 import { Icon } from "../../../lib/icons";
 import { cr, dateIN, nf, MINUS } from "../../../lib/format";
 import { useUI } from "../../../lib/ui";
@@ -25,13 +30,26 @@ import {
   type ColFormat, type PresetColumn, type PresetDetail, type PresetRow, type SortState, type Theme,
 } from "../../../lib/presets";
 import type { PresetRoute } from "./usePresetRoute";
+import { P1Track, type TrackView } from "../../../p1/track/TrackViews";
 import { PLAN_FOR_WATCHLIST } from "../../../lib/planGates";
 import "../../../styles/presets.css";
 import "../../../styles/advfx.css";   // task #258: the Advanced screen header fix (.psx3-hfix) and the header-row filters
+import "../../../styles/psx45.css";   // task #504 (developer file 45, S13-S15): rank in the list and chart wall, the screen's header, its table
+import { formatSigned, trendTone } from "../../../lib/trendTone";
+import { useScreenTable } from "./screenTable";
 import { CoLogo } from "../../CoLogo";
-import { INFO, INFO_ASON_GAINERS, INFO_BAND_DISCOVER, INFO_BAND_LIST, INFO_BAND_SCREEN, INFO_BAND_SECTOR, PsxInfo } from "./PsxInfo";
-import { isFeatured, Shine } from "./ScreensStrip";
-import { DateBar, Dropdown, SummaryLine, ExpandLayer, FilterChips, FilterMenus, IndustryBoard, LeftDrop, Opt, SelectionBar, day } from "./ScreenParts";
+import { PrismBadge } from "../../ScoreBadge";
+import { INFO, INFO_ASON_GAINERS, INFO_BAND_DISCOVER, PsxInfo } from "./PsxInfo";
+import { DateBar, ExpandLayer, FilterChips, FilterMenus, IndustryBoard, LeftDrop, SelectionBar, day } from "./ScreenParts";
+import { GroupTip, PRISM_TIP } from "../GroupTip";
+import { TrendChip, trendTitle } from "../TrendChip";
+import { ColumnsButton, type ColItem, type ColSection } from "./ColumnsPanel";
+import { OPT_COLS, SECTOR_KEYS, optOfKey, toggleOpt, toggleShow, useScreenCols, type OptCol, type OptDef, type ScreenCols, type ShowCol } from "../../../lib/screenCols";
+import { afterDot, capFirst } from "../../../lib/dots";
+// Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
+// with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
+// list stored before the box was renamed still reads "Behind and slowing".
+export const pulseInk = (code: unknown): CSSProperties | undefined => { const k = OF_CODE[String(code) as keyof typeof OF_CODE]; return k ? ({ "--pls": COLOUR[k] } as CSSProperties) : undefined; };
 
 /** What Top gainers says while fewer than two closes are stored (task #64, D-2: the handover's words). */
 export const GAINERS_EMPTY = "No company has joined a list since FinLit began storing lists on 11 Nov 2026. Top gainers fills in from the next close.";
@@ -65,16 +83,18 @@ export function CellValue({ v, f, k }: { v: unknown; f: ColFormat; k?: string })
 /** A score as a High, Middle or Low pill: 78 and above High (green), 45 up to 78 Middle (amber), under 45 Low (red), with a 3 px bar for its level (pack P5.5).
  *  A technical view runs from -100 to +100: +20 or more High, -20 or less Low. */
 export function ScorePill({ v, signed: sg = false }: { v: number; signed?: boolean }) {
-  const cls = sg ? (v >= 20 ? "hi" : v <= -20 ? "lo" : "mid") : v >= 78 ? "hi" : v >= 45 ? "mid" : "lo";
+  // task #504 (S15 i, S2/S4): a technical view takes its view's colour (Sideways neutral) and the one signed formatter (no "−0")
+  const cls = sg ? trendTone(v) ?? "flat" : v >= 78 ? "hi" : v >= 45 ? "mid" : "lo";
   const level = sg ? (v + 100) / 2 : v;
-  return <span className={"sc " + cls} title={cls === "hi" ? "High" : cls === "mid" ? "Middle" : "Low"}>{v < 0 ? MINUS : sg && v > 0 ? "+" : ""}{nf(Math.abs(Math.round(v)), 0)}
+  return <span className={"sc " + cls} title={sg ? trendWord(v) ?? undefined : cls === "hi" ? "High" : cls === "mid" ? "Middle" : "Low"}>{sg ? formatSigned(v) : <>{v < 0 ? MINUS : ""}{nf(Math.abs(Math.round(v)), 0)}</>}
     {!sg && <i className="psx3-lvl" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, level))}%` }} /></i>}</span>;
 }
 
 /** A technical pillar (pack P5.5, v3): ▲ ► ▼ with the number, then the site's word for it (Strong uptrend, Uptrend, Sideways, Downtrend, Strong downtrend). */
+/** Task #504 (S15 i): the colour follows the view's word (Sideways neutral, as in the main table) and the number the S2/S4 formatter (-0.3 reads 0). */
 export function TechPill({ v }: { v: number }) {
-  const cls = v >= 20 ? "hi" : v <= -20 ? "lo" : "mid", arrow = v >= 20 ? "▲" : v <= -20 ? "▼" : "►";
-  return <span className={"psx3-tp " + cls}><span className="psx3-tpn"><span aria-hidden="true">{arrow}</span> {v < 0 ? MINUS : v > 0 ? "+" : ""}{nf(Math.abs(Math.round(v)), 0)}</span><small>{trendWord(v)}</small></span>;
+  const cls = trendTone(v) ?? "flat", arrow = cls === "hi" ? "▲" : cls === "lo" ? "▼" : "►";
+  return <span className={"psx3-tp " + cls}><span className="psx3-tpn"><span aria-hidden="true">{arrow}</span> {formatSigned(v)}</span><small>{trendWord(v)}</small></span>;
 }
 
 const alignOf = (c: PresetColumn) => c.align ?? (c.format === "text" || c.format === "label" || c.format === "badge" ? "left" : "right");
@@ -108,73 +128,183 @@ const groupOf = (c: PresetColumn): Group => {
     : b === "on this list" ? "list" : b === "after this list" ? "after" : b === "sector reading" ? "sector" : b === "from discover" ? "discover" : "screen";
 };
 type Kind = "score" | "fund" | "tech";
-const kindOf = (c: PresetColumn): Kind | null => groupOf(c) !== "score" ? null : c.key === "prism_final" ? "score" : /_(st|lt)_score$/.test(c.key) ? "tech" : "fund";
+const kindOf = (c: PresetColumn): Kind | null => groupOf(c) !== "score" || c.key.startsWith("fl_") ? null : c.key === "prism_final" ? "score" : /_(st|lt)_score$/.test(c.key) ? "tech" : "fund";
 const TECH_KEYS = /_(st|lt)_score$/;
 const runs = <T,>(xs: T[], key: (x: T) => string) => xs.reduce<{ k: string; n: number }[]>((acc, x) => { const k = key(x); if (acc.length && acc[acc.length - 1].k === k) acc[acc.length - 1].n++; else acc.push({ k, n: 1 }); return acc; }, []);
 
-/** `sector`: the Sector reading band (task #243 round 3b, Advanced only): off by default, on when a Sectors screen opens. */
-export type ColsOn = { cap: boolean; fund: boolean; tech: boolean; returns: boolean; latest: boolean; sector?: boolean };
-export const COLS_DEFAULT: ColsOn = { cap: true, fund: true, tech: true, returns: false, latest: false, sector: false };
+/** Task #504 (S19): the columns that only repeat something already in the row leave the screen's table (they stay in the CSV and the "every column" view):
+ *  Added (its date goes inside Since added), Prism rating and Rating status (under the Prism score) when the score is a column. */
+export function tableColumns(cols: PresetColumn[]): PresetColumn[] {
+  const score = cols.some((c) => c.key === "prism_final"), since = cols.some((c) => c.key === "since_added_pct");
+  return cols.filter((c) => !(since && c.key === "added_on") && !(score && (c.key === "prism_label" || c.key === "prism_status")));
+}
+/** The word under a Prism score: the rating, and the status when it is not "Rated" ("Average · provisional"); "Rated" says nothing. */
+export function scoreWord(r: PresetRow): string | null {
+  const w = typeof r.prism_label === "string" && r.prism_label.trim() ? r.prism_label.trim() : null;
+  const st = typeof r.prism_status === "string" && r.prism_status.trim() && !/^rated$/i.test(r.prism_status.trim()) ? r.prism_status.trim().toLowerCase().replace(/_/g, " ") : null;
+  return w && st ? `${w} · ${capFirst(st)}` : w ?? (st ? st[0].toUpperCase() + st.slice(1) : null);
+}
+/** Task #542 (item 54): a row's FinLit Prism as the one score badge ("81 Strong"), with the status beside it when it is not "Rated"; null without a score. */
+export function prismBadgeOf(r: PresetRow): ReactNode {
+  if (typeof r.prism_final !== "number") return null;
+  const st = typeof r.prism_status === "string" && r.prism_status.trim() && !/^rated$/i.test(r.prism_status.trim()) ? r.prism_status.trim().toLowerCase().replace(/_/g, " ") : null;
+  return <PrismBadge score={r.prism_final} label={typeof r.prism_label === "string" ? r.prism_label : null} provisional={st === "provisional"} size="sm" />;
+}
+const PRISM_KEYS = new Set(["prism_final", "prism_label"]);
+/** The screen's own first figure, as the list and the chart cards show it: a Prism column is the score badge under "Prism score" (task #542, items 54
+ *  and 55: it read "Prism rating Strong"); any other column its own label and format. */
+export function ownFigure(c: PresetColumn, r: PresetRow): [string, ReactNode] | null {
+  if (PRISM_KEYS.has(c.key)) { const b = prismBadgeOf(r); return b ? ["Prism score", b] : null; }
+  return r[c.key] != null ? [c.label, <CellValue key="f" v={r[c.key]} f={c.format} k={c.key} />] : null;
+}
+const SHORT_HEAD: Record<string, string> = { prism_fundamental: "Growth" };   // S19, as in the main table (S7): the full name in title and aria-label
 
-/** The columns shown (pack P4.5): the screen's columns less those switched off; the Returns group and Latest price only when switched on. */
-export function shownColumns(cols: PresetColumn[], on: ColsOn, past: boolean): PresetColumn[] {
-  const out = cols.filter((c) => !HIDDEN.has(c.key)).filter((c) => {
-    if (c.key === "market_cap") return on.cap;
+/** Task #555 (A8): the three columns the page works out from each row's fields: Prism change, Sector and Also on. */
+export const OWN_COLS: Record<"fl_pchg" | "fl_sec" | "fl_also", PresetColumn> = {
+  fl_pchg: { key: "fl_pchg", label: "Prism change", format: "num1", align: "right", band: "FinLit Prism" },
+  fl_sec: { key: "fl_sec", label: "Sector", format: "text", align: "left", band: "Sector reading" },
+  fl_also: { key: "fl_also", label: "Also on", format: "num0", align: "left", band: "On this list" },
+};
+/** A8: the warning lists come first in Also on, in red with ⚠. */
+export const WARN_LISTS = new Set(["higher-risk-list", "rating-downgrades", "weak-results"]);
+/** The other ready-made lists a company is on today: the list shown and the Top gainers lists are not counted. */
+export const alsoOn = (r: PresetRow, self: string | null): string[] =>
+  (Array.isArray(r.also_on) ? (r.also_on as unknown[]) : []).filter((x): x is string => typeof x === "string" && x !== self && !x.startsWith("gainers-"));
+/** Each row with the fields the three columns show and sort by: fl_pchg the 30-day change, fl_sec the sector, fl_also how many other lists. */
+export function withOwnFields(rows: PresetRow[], self: string | null): PresetRow[] {
+  return rows.map((r) => ({ ...r, fl_pchg: typeof r.prism_change === "number" ? r.prism_change : null, fl_sec: typeof r.cls_sector === "string" && r.cls_sector.trim() ? r.cls_sector.trim() : null,
+    fl_also: Array.isArray(r.also_on) ? alsoOn(r, self).length : null }));
+}
+
+export type ColsOpts = { past: boolean; /** Latest price, on a past list */ latest?: boolean; /** the sector columns that are the list's own (a Sectors list's) */ own?: string[]; /** the expanded view: every column */ every?: boolean };
+const GROUP_RANK: Partial<Record<Group, number>> = { price: 0, score: 1, returns: 2, sector: 3 };
+/** Task #555 (A8): the columns of a list's table. The list's own columns stay. Rank score, the 4 pillars and the 2 trends follow "In this table". A column
+ *  the reader can add shows only when ticked, in its group: Market cap in Price after Close, Prism change at the end of FinLit Prism, the returns in
+ *  Returns after FinLit Prism, Sector first in Sector reading after Returns, Also on after Since added. Latest price (a past list) after "Since then". */
+export function listColumns(cols: PresetColumn[], sc: ScreenCols, o: ColsOpts): PresetColumn[] {
+  const own = new Set(o.own ?? []), on = (k: OptCol) => !!o.every || sc.on.includes(k);
+  const base = cols.filter((c) => !HIDDEN.has(c.key) && !c.key.startsWith("fl_")).filter((c) => {
+    if (c.key === "rank_score") return !!o.every || sc.show.rank;
     const k = kindOf(c);
-    if (k === "fund") return on.fund;
-    if (k === "tech") return on.tech;
-    if (groupOf(c) === "returns") return on.returns;
-    if (groupOf(c) === "sector") return !!on.sector;
+    if (k === "fund") return !!o.every || sc.show.fund;
+    if (k === "tech") return !!o.every || sc.show.tech;
+    const g = groupOf(c), opt = optOfKey(c.key);
+    if (opt && (g === "price" || g === "returns" || g === "sector") && !own.has(c.key)) return on(opt);
     return true;
   });
-  if (past && on.latest && !out.some((c) => c.key === "price_latest")) {
+  const order: Group[] = [], by = new Map<Group, PresetColumn[]>();
+  const put = (g: Group, c: PresetColumn, at?: number) => { if (!by.has(g)) { by.set(g, []); order.push(g); } const xs = by.get(g)!; xs.splice(at ?? xs.length, 0, c); };
+  base.forEach((c) => put(groupOf(c), c));
+  if (cols.some((c) => groupOf(c) === "score") && on("pchg")) put("score", OWN_COLS.fl_pchg);
+  if (on("sec")) put("sector", OWN_COLS.fl_sec, 0);
+  if (cols.some((c) => groupOf(c) === "list") && on("also")) { const i = (by.get("list") ?? []).findIndex((c) => c.key === "since_added_pct"); put("list", OWN_COLS.fl_also, i < 0 ? undefined : i + 1); }
+  const first = new Map(order.map((g, i) => [g, i] as const)), rank = (g: Group) => GROUP_RANK[g] ?? 10 + first.get(g)!;
+  const out = [...order].sort((a, b) => rank(a) - rank(b)).flatMap((g) => by.get(g)!);
+  if (o.past && o.latest && !out.some((c) => c.key === "price_latest")) {
     const at = out.findIndex((c) => c.key === "since_then_pct");
     out.splice(at < 0 ? out.length : at + 1, 0, { key: "price_latest", label: "Latest price", format: "num2", align: "right", band: "After this list" });
   }
   return out;
 }
 
-/** Group heading words, each naming its date (pack P5, L1). */
-function groupLabel(g: Group, onDay: string, latest: string, sectorDay = ""): string {
-  switch (g) {
-    case "price": return `Price · ${onDay}`;
-    case "score": return `FinLit Prism · ${onDay}`;
-    case "returns": return `Returns · ${onDay}`;
-    case "list": return `On this list · as on ${onDay}`;
-    case "after": return `After this list · to ${latest}`;
-    case "sector": return sectorDay ? `Sector reading · ${sectorDay}` : "Sector reading";
-    case "discover": return "From Discover";
-    default: return "This screen";
-  }
-}
-const kindLabel = (k: Kind, n: number) => (k === "score" ? "Score" : k === "fund" ? `${n} fundamental ${n === 1 ? "pillar" : "pillars"}` : n === 1 ? "Technical pillar" : `${n} technical pillars`);
+/** Task #555 (A3): the group names, without dates (the date is at the top of the page and in "List as on"). */
+const GROUP_NAME: Record<Group, string> = { price: "Price", score: "FinLit Prism", returns: "Returns", list: "On this list", after: "After this list", sector: "Sector reading", discover: "From Discover", screen: "This screen" };
+/** A3: the (i) on each group but Company and Returns (From Discover keeps its own). */
+export const GROUP_TIP: Partial<Record<Group, string>> = {
+  price: "The last close, and that day's change.",
+  score: PRISM_TIP,
+  sector: "Each company's industry as Sector Pulse and Sector Rotation read it, and how the company compares with its peers. These come from the weekly sector run.",
+  list: "When the company joined this list, and how its price has moved since, beside the NIFTY 500 over the same days.",
+  screen: "What puts the company on this screen. Rank score is the order of the list: the highest comes first.",
+};
+/** A8: the (i) of the three new columns. */
+const COL_TIP: Record<string, string> = {
+  fl_pchg: "How the company's Prism Fundamental score moved over the last month, in points. “No big change”: it neither moved a band nor rose or fell sharply.",
+  fl_sec: "The broad sector the company belongs to, with its macro sector under it. Industry, beside it, is the narrower group that Sector Pulse reads.",
+  fl_also: "The other ready-made lists the company is on today (Top gainers not counted). A warning list, such as Higher-risk list or Rating downgrades, shows in red first.",
+};
+/** A3/A4: the headings that change name in a list's table (the full name is in the sort label). */
+const HEAD_NAME: Record<string, string> = { price: "Close (₹)", prism_final: "Prism Fundamental" };
+const groupLabel = (g: Group, latest: string) => (g === "after" && latest ? `${GROUP_NAME.after} · To ${latest}` : GROUP_NAME[g]);
+const groupInfo = (g: Group) => (GROUP_TIP[g] ? <GroupTip name={GROUP_NAME[g]} text={GROUP_TIP[g]!} /> : g === "discover" ? <PsxInfo text={INFO_BAND_DISCOVER} label="From Discover" /> : null);
 
 /** Every column with no figure on this date (pack P5.2, L4, L10): the heading says NOT SAVED, the cells are hatched, the notes line says so once. */
 export const emptyColumns = (cols: PresetColumn[], rows: PresetRow[]) => (rows.length ? cols.filter((c) => !["added_on", "since_added_pct", "since_then_pct", "price_latest"].includes(c.key) && rows.every((r) => r[c.key] == null || r[c.key] === "")).map((c) => c.key) : []);
 
 type TableProps = { d: PresetDetail; cols: PresetColumn[]; rows: PresetRow[]; sort: SortState; setSort: (k: string, first: 1 | -1) => void; onDay: string; latest: string;
   picked: string[]; setPicked: (f: (p: string[]) => string[]) => void; openChart: (r: PresetRow) => void; chartOn?: string | null; first: number; newDay: string | null; empty: Set<string>;
-  /** task #325 (file 25, 1 row 3): the 3-month line beside the company, from one prices call per page */ spark?: Record<string, ScreenSeries | null> };
+  /** task #325 (file 25, 1 row 3): the 3-month line beside the company, from one prices call per page */ spark?: Record<string, ScreenSeries | null>;
+  /** task #504 (S19): the screen's own table (not the "every column" view): the columns that repeat the row leave */ slim?: boolean;
+  /** task #555 (A6): the reading after each trend's label (Columns › Trend readings) */ trnum?: boolean; /** task #555 (A8, Also on): list names by id */ names?: Record<string, string> };
 
-function Table({ d, cols, rows, sort, setSort, onDay, latest, picked, setPicked, openChart, chartOn, first, newDay, empty, spark }: TableProps) {
+/** Task #555 (A8): Prism change, the move of Prism Fundamental over 30 days: a signed chip and "from 80 Healthy" under it; "No big change" when it neither
+ *  moved a band nor rose or fell sharply (prism_big 0, the server's one rule). */
+function pchgCell(r: PresetRow): ReactNode {
+  const ch = r.prism_change;
+  if (typeof ch !== "number") return <CellValue v={null} f="num1" />;
+  if (r.prism_big === 0) return <span className="fl-steady">No big change</span>;
+  const before = typeof r.prism_before === "number" ? `from ${nf(Math.round(r.prism_before), 0)}${typeof r.prism_before_rating === "string" && r.prism_before_rating ? " " + r.prism_before_rating : ""}` : null;
+  return <><span className={"psx3-ret " + (ch > 0 ? "up" : ch < 0 ? "dn" : "flat")}>{signed(ch)}</span>{before && <small className="fl-sub">{before}</small>}</>;
+}
+function pchgTitle(r: PresetRow): string | undefined {
+  const ch = r.prism_change;
+  if (typeof ch !== "number") return undefined;
+  if (r.prism_big === 0) return `Prism Fundamental ${signed(ch)} points in the last month: no band change and no sharp move`;
+  const on = typeof r.prism_before_day === "string" ? ` on ${day(r.prism_before_day)}` : "";
+  return `Prism Fundamental ${signed(ch)} points in the last month` + (typeof r.prism_before === "number" ? `: from ${nf(Math.round(r.prism_before), 0)}${typeof r.prism_before_rating === "string" ? " " + r.prism_before_rating : ""}${on}` : "");
+}
+/** Task #555 (A8): Also on, "3 lists", the warning lists first in red with ⚠, then up to two other names and "+k"; "Only this list" with none. */
+function alsoCell(r: PresetRow, self: string, names: Record<string, string>): ReactNode {
+  if (!Array.isArray(r.also_on)) return <td key="fl_also" className="psx-a-left"><CellValue v={null} f="text" /></td>;
+  const ids = alsoOn(r, self), name = (x: string) => names[x] ?? x;
+  if (!ids.length) return <td key="fl_also" className="psx-a-left"><span className="fl-steady">Only this list</span></td>;
+  const warn = ids.filter((x) => WARN_LISTS.has(x)).map(name), calm = ids.filter((x) => !WARN_LISTS.has(x)).map(name);
+  return <td key="fl_also" className="psx-a-left fl-also" title={`Also on: ${[...warn, ...calm].map(afterDot).join(" · ")}`}><b>{ids.length} {ids.length === 1 ? "list" : "lists"}</b>
+    {warn.length > 0 && <small className="fl-warn"><span aria-hidden="true">⚠ </span>{warn.map(afterDot).join(" · ")}</small>}
+    {calm.length > 0 && <small>{calm.slice(0, 2).map(afterDot).join(" · ")}{calm.length > 2 ? ` · +${calm.length - 2}` : ""}</small>}</td>;
+}
+
+function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked, openChart, chartOn, first, newDay, empty, spark, slim, trnum = false, names = {} }: TableProps) {
+  const cols = slim ? tableColumns(given) : given, sinceIn = slim && given.some((c) => c.key === "since_added_pct");
+  const sparkOn = !!spark;          // task #504 (S19): the 3-month column only when switched on in Columns (it was an empty column wherever no prices were asked for)
   const syms = rows.map((r) => r.symbol), allOn = syms.length > 0 && syms.every((x) => picked.includes(x)), someOn = !allOn && syms.some((x) => picked.includes(x));
-  const groups = runs(cols, (c) => groupOf(c)), kinds = runs(cols, (c) => (groupOf(c) === "score" ? kindOf(c)! : "x" + groupOf(c)));
+  const groups = runs(cols, (c) => groupOf(c));
+  const sparkInPrice = sparkOn && groups[0]?.k === "price";
+  // task #555 (A4, A5): the 4 pillars as one set under "from the 4 pillars"; a 2 px line where each group starts (fl-gs), 1 px where the trends start (fl-ss)
+  const banded = given.some((c) => c.band), pil = cols.filter((c) => kindOf(c) === "fund").map((c) => c.key);
+  const gs = new Set<string>(), ss = new Set<string>();
+  groups.reduce((i, g, gi) => { if (banded && !(gi === 0 && sparkInPrice)) gs.add(cols[i].key); return i + g.n; }, 0);
+  const t0 = cols.find((c) => kindOf(c) === "tech");
+  if (banded && t0 && !gs.has(t0.key)) ss.add(t0.key);
+  const lines = (key: string) => (gs.has(key) ? " fl-gs" : "") + (ss.has(key) ? " fl-ss" : "");
+  const headCls = (c: PresetColumn) => (c.key === "prism_final" && banded ? " fl-pf" : "") + (pil.includes(c.key) ? " fl-pil" + (pil[0] === c.key ? " fl-pil-a" : "") + (pil[pil.length - 1] === c.key ? " fl-pil-z" : "") : "") + lines(c.key);
   const head = (key: string, label: string, align: string, firstDir: 1 | -1 = -1, cls = "", extra?: ReactNode) => {
-    const on = sort?.key === key;
+    const on = sort?.key === key, short = SHORT_HEAD[key], tip = key === "since_added_pct" && banded ? null : COL_TIP[key] ?? INFO[key];   // A3: the group's (i) explains Since added
     return (
       <th scope="col" className={"psx-a-" + align + (cls ? " " + cls : "")} aria-sort={on ? (sort!.dir === 1 ? "ascending" : "descending") : "none"}>
-        <button type="button" onClick={() => setSort(key, firstDir)} aria-label={`Sort by ${label}`}>{label} <span aria-hidden="true" className="psx3-ar">{on ? (sort!.dir > 0 ? "▲" : "▼") : "↕"}</span></button>
-        {INFO[key] && <PsxInfo text={INFO[key]} label={label} />}{extra}</th>);
+        <button type="button" onClick={() => setSort(key, firstDir)} aria-label={`Sort by ${label}`} title={short ? label : undefined}>{short ?? label} <span aria-hidden="true" className="psx3-ar">{on ? (sort!.dir > 0 ? "▲" : "▼") : "↕"}</span></button>
+        {tip && <PsxInfo text={tip} label={label} />}{extra}</th>);
   };
-  const cell = (r: PresetRow, c: PresetColumn) => {
+  const cell = (r: PresetRow, c: PresetColumn) => { const td = cell0(r, c), l = lines(c.key);
+    return l ? cloneElement(td as ReactElement<{ className?: string }>, { className: ((td as ReactElement<{ className?: string }>).props.className ?? "") + l }) : td; };
+  const cell0 = (r: PresetRow, c: PresetColumn): ReactNode => {
     const v = r[c.key], hatch = empty.has(c.key) ? " psx3-hatch" : "";
     if (c.key === "price") return <td key={c.key} className={"psx-a-right" + hatch}><b>{typeof r.price === "number" ? nf(r.price, 2) : MINUS}</b>{typeof r.ret_1d === "number" && <small className={"psx-chg " + (r.ret_1d >= 0 ? "up" : "dn")}>{signed(r.ret_1d)}%</small>}{typeof r.ret_1d !== "number" && typeof r.ret_1d_note === "string" && <small className="psx-chg" title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}</td>;
-    if (TECH_KEYS.test(c.key) || c.key === "pillar_technical") return <td key={c.key} className={"psx-a-left" + hatch}>{typeof v === "number" ? (TECH_KEYS.test(c.key) ? <TechPill v={v} /> : <ScorePill v={v} />) : <CellValue v={v} f={c.format} />}</td>;
+    // task #555 (A6): a trend shows its label only; the reading is in the tooltip, and after the label with Columns › Trend readings
+    if (TECH_KEYS.test(c.key)) return <td key={c.key} className={"psx-a-left fl-trc" + hatch} title={trendTitle(c.label, typeof v === "number" ? v : null)}><TrendChip v={typeof v === "number" ? v : null} num={trnum} /></td>;
+    if (c.key === "pillar_technical") return <td key={c.key} className={"psx-a-left" + hatch}>{typeof v === "number" ? <ScorePill v={v} /> : <CellValue v={v} f={c.format} />}</td>;
+    if (c.key === "fl_pchg") return <td key={c.key} className="psx-a-right" title={pchgTitle(r)}>{pchgCell(r)}</td>;
+    if (c.key === "fl_sec") return <td key={c.key} className="psx-a-left psx3-sr fl-secc">{typeof v === "string" ? <><b>{v}</b>{typeof r.cls_macro === "string" && r.cls_macro.trim() && r.cls_macro.trim() !== v && <small>{r.cls_macro.trim()}</small>}</> : <CellValue v={null} f="text" />}</td>;
+    if (c.key === "fl_also") return alsoCell(r, d.id, names);
     if (c.format === "pct" || c.format === "since") {
       const bench = c.key === "since_added_pct" ? r.bench_since_added_pct : c.key === "since_then_pct" ? r.bench_since_then_pct : null;
       const from = c.key === "since_added_pct" ? [r.price_added, r.added_on, r.price_on, d.list?.date ?? null] : c.key === "since_then_pct" ? [r.price_on, d.list?.date ?? null, r.price_latest, d.list?.latest ?? null] : null;
       const sum = from && typeof from[0] === "number" && typeof from[2] === "number" ? `₹${nf(from[0] as number, 2)} on ${day(from[1] as string)} → ₹${nf(from[2] as number, 2)} on ${day(from[3] as string)}` : undefined;
-      return <td key={c.key} className={"psx-a-right" + hatch} title={sum}>{typeof v === "number" ? <span className={"psx3-ret " + (v > 0.05 ? "up" : v < -0.05 ? "dn" : "flat")}>{signed(v)}%</span> : <CellValue v={v} f={c.format} />}
+      // task #504 (S19): Since added holds what Added held: "since 11 Nov", and "first saved list" in the title
+      const inside = sinceIn && c.key === "since_added_pct" && typeof r.added_on === "string" ? r.added_on : null;
+      const lead = inside ? `On the list since ${r.added_baseline === true ? "the first saved list, " : ""}${day(inside)}.` : "";
+      return <td key={c.key} className={"psx-a-right" + hatch} title={[lead, sum].filter(Boolean).join(" ") || undefined}>{typeof v === "number" ? <span className={"psx3-ret " + (v > 0.05 ? "up" : v < -0.05 ? "dn" : "flat")}>{signed(v)}%</span> : <CellValue v={v} f={c.format} />}
+        {inside && <small className="psx3-since">since {day(inside)}</small>}
         {typeof bench === "number" && <small className="psx-bench">NIFTY 500 {signed(bench)}%</small>}</td>;
     }
     if (c.key === "disc_latest_d") {      // task #325 (file 25, section 4): the latest of the four filing kinds, from Discover
@@ -185,55 +315,65 @@ function Table({ d, cols, rows, sort, setSort, onDay, latest, picked, setPicked,
     if (c.key === "disc_stage") return <td key={c.key} className="psx-a-left">{r.disc_placed === false ? <span className="psx3-mute">Not placed</span> : <CellValue v={v} f={c.format} />}</td>;
     if (c.key === "sr_industry" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><b>{v}</b>
       {typeof r.sr_rank === "number" && <small>rank {nf(r.sr_rank, 0)}{typeof r.sr_ranked === "number" ? ` of ${nf(r.sr_ranked, 0)}` : ""}{typeof r.sr_rank_4w === "number" && r.sr_rank_4w !== 0 ? ` · ${r.sr_rank_4w > 0 ? "▲" : "▼"}${nf(Math.abs(r.sr_rank_4w), 0)} in 4 wk` : ""}</small>}</td>;
-    if (c.key === "sr_rotation" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-rot is-" + String(r.sr_corner ?? "")}>{v.split(" · ")[0]}</span>{v.includes(" · ") && <small>{v.split(" · ")[1]} in it</small>}</td>;
-    if (c.key === "sr_pulse" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-pls is-" + String(r.sr_pulse_code ?? "")} title={pulseSay(r.sr_pulse_code as string) ?? undefined}>{pulseWord(r.sr_pulse_code as string, v)}</span>
-      <small>{[typeof r.sr_above50 === "number" ? `${nf(r.sr_above50, 0)}% above 50-day` : null, typeof r.sr_rebound === "string" ? `last broad bounce ${r.sr_rebound}` : null].filter(Boolean).join(" · ")}</small></td>;
+    if (c.key === "sr_rotation" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-rot is-" + String(r.sr_corner ?? "")}>{CORNER_WORD[String(r.sr_corner)] ?? v.split(" · ")[0]}</span>{v.includes(" · ") && <small>{v.split(" · ")[1]} in it</small>}</td>;
+    if (c.key === "sr_pulse" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-pls is-" + String(r.sr_pulse_code ?? "")} style={pulseInk(r.sr_pulse_code)} title={pulseSay(r.sr_pulse_code as string) ?? undefined}>{pulseWord(r.sr_pulse_code as string, v)}</span>
+      <small>{[typeof r.sr_above50 === "number" ? `${nf(r.sr_above50, 0)}% above 50-day` : null, typeof r.sr_rebound === "string" ? `last broad bounce ${r.sr_rebound}` : null].filter(Boolean).map(afterDot).join(" · ")}</small></td>;
     if (c.key === "sr_peer" && typeof v === "string") return <td key={c.key} className="psx-a-left"><span className={"psx3-peer is-" + v.toLowerCase().replace(/\s+/g, "-")}>{v}</span></td>;
     if (c.key === "sr_tailwinds" && typeof v === "number") return <td key={c.key} className="psx-a-right"><span className={"psx3-twn is-" + Math.round(v)} title={`${nf(v, 0)} of the 4 facts line up`}>{nf(v, 0)}<small> of 4</small></span></td>;
+    if (slim && c.key === "prism_final") { const b = prismBadgeOf(r), w = b ? null : scoreWord(r);   // task #504 (S19) and #542 (item 54): the score badge, number then word
+      return <td key={c.key} className={"psx-a-" + alignOf(c) + hatch}>{b ?? <CellValue v={v} f={c.format} k={c.key} />}{w && <small className="psx3-w">{w}</small>}</td>; }
+    if (c.key === "joined" && typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return <td key={c.key} className={"psx-a-left" + hatch}>{day(v)}</td>;   // task #504 (S14): "1 Dec", as the Added column
     if (c.key === "added_on") return <td key={c.key} className="psx-a-left">{typeof v === "string" ? day(v) : <CellValue v={v} f="text" />}{r.added_baseline === true && <small className="psx3-sub">first saved list</small>}</td>;
     return <td key={c.key} className={"psx-a-" + alignOf(c) + hatch}><CellValue v={v} f={c.format} k={c.key} /></td>;
   };
   return (
-    <table className="scr-t psx-t psx3-t psx3-hfix">
+    <table className={"scr-t psx-t psx3-t psx3-hfix psx3-one fl-two" + (banded && !pil.length ? " fl-nopil" : "")}>
       <caption className="sr">{d.name}: {rows.length} {rows.length === 1 ? "company" : "companies"} shown{first ? `, from number ${first + 1}` : ""}. Select a column heading to sort the shown rows.</caption>
       <thead>
+        {/* task #504 (S15 a): the Company group spans the three frozen columns only, and "3 months" joins the price group (a separate cell when the
+            first group is not the price); each group's name rides along beside the frozen columns (span.psx3-gl). Task #555 (A3): two rows, the groups
+            without dates, each with its (i) */}
         <tr className="psx3-g">
-          <th scope="colgroup" colSpan={4} className="psx3-stk psx3-gc">Company</th>
-          {groups.map((g, i) => <th key={g.k + i} scope="colgroup" colSpan={g.n} className={"psx3-g-" + g.k}>{groupLabel(g.k as Group, onDay, latest, day(d.dataDates?.sectors ?? null))}
-            {g.k === "list" && <PsxInfo text={INFO_BAND_LIST} label="On this list" />}{g.k === "sector" && <PsxInfo text={INFO_BAND_SECTOR} label="Sector reading" />}{g.k === "screen" && <PsxInfo text={INFO_BAND_SCREEN} label="This screen" />}{g.k === "discover" && <PsxInfo text={INFO_BAND_DISCOVER} label="From Discover" />}</th>)}
-          <th scope="colgroup" aria-label="Chart and report" /></tr>
-        <tr className="psx3-k">
-          <th colSpan={4} className="psx3-stk" aria-hidden="true" />
-          {kinds.map((k, i) => k.k.startsWith("x") ? <th key={i} colSpan={k.n} aria-hidden="true" /> : <th key={i} colSpan={k.n} scope="colgroup" className={"psx3-k-" + k.k}>{kindLabel(k.k as Kind, k.n)}</th>)}
-          <th aria-hidden="true" /></tr>
+          <th scope="colgroup" colSpan={2} className="psx3-stk psx3-gc">Company</th>
+          {sparkOn && !sparkInPrice && <th scope="colgroup" aria-label="3 months" className={banded ? "fl-gs" : undefined} />}
+          {groups.map((g, i) => <th key={g.k + i} scope="colgroup" colSpan={g.n + (sparkInPrice && i === 0 ? 1 : 0)} className={"psx3-g-" + g.k + (banded ? " fl-gs" : "")}><span className="psx3-gl">{groupLabel(g.k as Group, latest)}
+            {groupInfo(g.k as Group)}</span></th>)}
+</tr>
         <tr className="psx3-c">
-          <th scope="col" className="psx3-stk psx-sel"><input type="checkbox" checked={allOn} ref={(el) => { if (el) el.indeterminate = someOn; }}
-            onChange={() => setPicked((p) => (allOn ? p.filter((x) => !syms.includes(x)) : [...new Set([...p, ...syms])]))} aria-label="Select all companies on this page" /></th>
-          {head("position", "#", "right", 1, "psx3-stk psx-n")}
+          {/* task #504 (S19): rank and tick box share the first column, as in the main table (S7); the box stays in the tab order */}
+          {head("position", "#", "right", 1, "psx3-stk psx-n", <input type="checkbox" className="psx-pick" checked={allOn} ref={(el) => { if (el) el.indeterminate = someOn; }}
+            onChange={() => setPicked((p) => (allOn ? p.filter((x) => !syms.includes(x)) : [...new Set([...p, ...syms])]))} aria-label="Select all companies on this page" />)}
           {head("symbol", "Company", "left", 1, "psx3-stk psx3-co psx-stock")}
-          <th scope="col" className="psx-a-left psx3-spk">3 months</th>
-          {cols.map((c) => <Fragment key={c.key}>{head(c.key, c.label, TECH_KEYS.test(c.key) ? "left" : alignOf(c), c.format === "text" || c.format === "label" || c.format === "date" ? 1 : -1,
-            "psx3-c-" + groupOf(c) + (kindOf(c) === "tech" ? " psx3-c-tech" : ""), empty.has(c.key) ? <span className="psx3-ns">Not saved</span> : null)}</Fragment>)}
-          <th scope="col" className="psx-a-left">Report</th></tr>
+          {sparkOn && <th scope="col" className={"psx-a-left psx3-spk" + (banded ? " fl-gs" : "")}>3 months</th>}
+          {cols.map((c) => <Fragment key={c.key}>{head(c.key, (c.band && HEAD_NAME[c.key]) || c.label, TECH_KEYS.test(c.key) ? "left" : alignOf(c), c.format === "text" || c.format === "label" || c.format === "date" ? 1 : -1,
+            "psx3-c-" + groupOf(c) + (kindOf(c) === "tech" ? " psx3-c-tech" : "") + headCls(c), <>{c.key === "prism_final" && banded && pil.length > 0 && <small className="fl-from">from the 4 pillars <span aria-hidden="true">→</span></small>}
+              {empty.has(c.key) && <span className="psx3-ns">Not saved</span>}</>)}</Fragment>)}
+</tr>
       </thead>
       <tbody>{rows.map((r, i) => {
         const top = r.top === true, isNew = !!newDay && r.added_on === newDay && !r.added_baseline;
         return (
           <tr key={r.symbol} className={(chartOn === r.symbol ? "cp-row" : "") + (picked.includes(r.symbol) ? " is-picked" : "") + (top ? " is-top" : "")}
             onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,select")) openChart(r); }}>
-            <td className="psx3-stk psx-sel"><input type="checkbox" checked={picked.includes(r.symbol)} onChange={() => setPicked((p) => (p.includes(r.symbol) ? p.filter((y) => y !== r.symbol) : [...p, r.symbol]))} aria-label={`Select ${r.symbol}`} /></td>
-            <td className="psx3-stk psx-n">{top ? <b className="psx-gold"><Shine size={12} /> {typeof r.rank === "number" ? r.rank : first + i + 1}</b> : (typeof r.rank === "number" ? r.rank : first + i + 1)}</td>
-            <td className="psx3-stk psx3-co psx-stock"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} className="psx-co"><CoLogo symbol={r.symbol} name={r.name} size={24} />
+            <td className="psx3-stk psx-n">{top ? <b className="psx-gold">{typeof r.rank === "number" ? r.rank : first + i + 1}</b> : <span>{typeof r.rank === "number" ? r.rank : first + i + 1}</span>}
+              <input type="checkbox" className="psx-pick" checked={picked.includes(r.symbol)} onChange={() => setPicked((p) => (p.includes(r.symbol) ? p.filter((y) => y !== r.symbol) : [...p, r.symbol]))} aria-label={`Select ${r.symbol}`} /></td>
+            <td className="psx3-stk psx3-co psx-stock"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} className="psx-co" title={[r.symbol, [subOf(r), sizeOf(r) && `${sizeOf(r)} cap`].filter(Boolean).map(afterDot).join(" · ")].filter(Boolean).join(" ")}><CoLogo symbol={r.symbol} name={r.name} size={24} />
               <span className="psx-cn"><span className="psx3-cl"><b title={codeNote(r)}>{titleOf(r)}</b>{isNew && <span className="psx3-tag new">New</span>}{(r.badges ?? []).some((b) => b.toLowerCase() === "provisional") && <span className="psx3-tag prov">Provisional</span>}
                 {(r.badges ?? []).filter((b) => b.toLowerCase() !== "provisional").map((b) => <Badge key={b} text={b} />)}</span>
-                <small>{[subOf(r), sizeOf(r) && `${sizeOf(r)} cap`, exchangeTag(r)].filter(Boolean).join(" · ")}</small></span></Link></td>
-            <td className="psx-a-left psx3-spk"><button type="button" className="psx3-spkb" aria-label={`Open the ${r.symbol} chart`} title="Open the chart" onClick={() => openChart(r)}>
-              {spark?.[r.symbol] ? <MiniChart series={spark[r.symbol]} line height={32} /> : <span className="psx3-spk0" aria-hidden="true">{spark ? "–" : ""}</span>}<Icon name="line" /></button></td>
+                <small>{[sizeOf(r) && `${sizeOf(r)} cap`, subOf(r), exchangeTag(r)].filter(Boolean).map(afterDot).join(" · ")}</small></span></Link></td>{/* S19: the size first, so the "…" cuts the name's end, not the size */}
+            {sparkOn && <td className={"psx-a-left psx3-spk" + (banded ? " fl-gs" : "")}><button type="button" className="psx3-spkb" aria-label={`Open the ${r.symbol} chart`} title="Open the chart" onClick={() => openChart(r)}>
+              {spark?.[r.symbol] ? <MiniChart series={spark[r.symbol]} line height={32} /> : <span className="psx3-spk0" aria-hidden="true">{spark ? "–" : ""}</span>}<Icon name="line" /></button></td>}
             {cols.map((c) => cell(r, c))}
-            <td className="psx-a-left psx-act"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} className="psx-ci" aria-label={`Open the ${r.symbol} report`}><Icon name="notes" /></Link></td>
           </tr>);
       })}</tbody>
     </table>);
+}
+
+/** Task #504 (S15): the table's scroll box, with the depth cues, the long headings marked and the frozen width for the group names (screenTable.ts). */
+function TableBox({ children }: { children: ReactNode }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  useScreenTable(wrap, ".psx3-tw");
+  return <div ref={wrap} className="psx45-tw"><HScroll className="scr-tw psx3-tw" label="results table" tall controls={false}>{children}</HScroll></div>;
 }
 
 /** Previous / next 25 (pack P7): "Showing 26–50 of 145", with "(of 150 on the list)" when filters narrow it. */
@@ -264,49 +404,56 @@ function Misses({ d }: { d: PresetDetail }) {
 }
 
 /** P2: the header. The eyebrow names the page and the group; a screen in a featured group has the shining crown before its name. */
-function Frame({ route, name, cardText, children, how, tools }: { route: PresetRoute; name: string; cardText?: string; children: ReactNode; how?: string[]; /** task #325: the view switch, in the screen header */ tools?: ReactNode }) {
+function Frame({ route, name, cardText, children, how, tools, meta, ason }: { route: PresetRoute; name: string; cardText?: string; children: ReactNode; how?: string[]; /** task #325: the view switch, in the screen header */ tools?: ReactNode;
+  /** task #504 (S14): the "List as on" line under the title, given the eyebrow to start it */ meta?: (eyebrow: ReactNode) => ReactNode; /** task #504 (S14): Top gainers' "As on" note, in the title's i */ ason?: string }) {
   const group = route.groups.find((g) => g.presets.some((p) => p.id === route.id));
-  const eyebrow = `Advanced · ${group?.name ?? "Prebuilt screen"}`;
   const card = group?.presets.find((p) => p.id === route.id);
-  const note = !!(cardText || card?.about || how?.length);
+  const eyebrow = <span className="psx-eyebrow">{`Advanced · ${capFirst(group?.name ?? "Prebuilt screen")}`}{card?.isNew && <span className="psx3-new">NEW</span>}</span>;
+  const note = !!(cardText || card?.about || how?.length || ason);
   return (
     <section className="psx-screen card" aria-label={`Prebuilt screen: ${name}`}>
       <header className="psx-top psx3-top">
-        <div className="psx-tt"><span className="psx-eyebrow">{eyebrow}{card?.isNew && <span className="psx3-new">NEW</span>}</span>
+        <div className="psx-tt">{!meta && eyebrow}
           {/* task #325 (file 25, section 1 row 8): the description and "How this screen works" sit behind the i beside the name: one line less in every header */}
-          <h2>{group && isFeatured(group) && <Shine size={26} />}{name}{note && <PsxInfo label={name} text={<ScreenNote text={cardText} about={card?.about ?? null} how={how ?? []} />} />}</h2></div>
+          <h2>{name}{note && <PsxInfo label={name} text={<ScreenNote text={cardText} about={card?.about ?? null} how={how ?? []} ason={ason} />} />}</h2>
+          {meta?.(eyebrow)}</div>
         <div className="psx-act">{tools}<button type="button" className="btn" onClick={route.clear}>Clear screen ✕</button></div>
       </header>
       {children}
     </section>);
 }
 /** Task #325 (file 25, section 1 row 5): a screen's options in one line, each description behind an i button (they were two lines under every option, 240 px
- *  on Emerging tech). Emerging tech's sub-themes are one group, with their counts on this list and one i for the group. */
+ *  on Emerging tech). Emerging tech's sub-themes are one group, with their counts on this list and one i for the group. Task #555 (A7): no "Options" label;
+ *  in a list with a toolbar the options that are not sub-themes sit in the toolbar (OptChips) and this line keeps the sub-themes. */
 export function ScreenOptions({ chips, on, toggle, counts }: { chips: PresetChip[]; on: string[]; toggle: (id: string) => void; counts?: Record<string, number> }) {
   const subs = chips.filter((c) => c.sub), rest = chips.filter((c) => !c.sub);
-  const chip = (c: PresetChip, n?: number) => {
-    const pressed = on.includes(c.id);
-    return <button key={c.id} type="button" className={"fgx-chip psx-chip" + (pressed ? " is-on" : "")} aria-pressed={pressed} onClick={() => toggle(c.id)}>
-      {pressed && <i aria-hidden="true">&#10003;</i>}{c.label}{n != null && n > 0 && <small className="psx-chipn">{nf(n, 0)}</small>}</button>;
-  };
   const bySize = [...subs].sort((a, b) => (counts?.[b.label] ?? 0) - (counts?.[a.label] ?? 0));
   return (
     <div className="psx-opts" role="group" aria-label="Screen options">
-      {subs.length > 0 && <><span className="psx-optk">Sub-theme</span><span className="psx-optrow" role="presentation">{bySize.map((c) => chip(c, counts?.[c.label]))}</span>
+      {subs.length > 0 && <><span className="psx-optk">Sub-theme</span><span className="psx-optrow" role="presentation">{bySize.map((c) => <OptChip key={c.id} c={c} on={on} toggle={toggle} n={counts?.[c.label]} />)}</span>
         <PsxInfo label="Sub-themes" text="Pick one or several sub-themes to see only those companies. With none picked, every sub-theme is listed." />
         {rest.length > 0 && <span className="psx-optsep" aria-hidden="true" />}</>}
-      {subs.length === 0 && <span className="psx-optk">Options</span>}
-      {rest.map((c) => <span key={c.id} className="psx-opt1">{chip(c)}{c.description && <PsxInfo label={c.label} text={c.description} />}</span>)}
+      <OptChips chips={rest} on={on} toggle={toggle} />
     </div>);
+}
+function OptChip({ c, on, toggle, n }: { c: PresetChip; on: string[]; toggle: (id: string) => void; n?: number }) {
+  const pressed = on.includes(c.id);
+  return <button type="button" className={"fgx-chip psx-chip" + (pressed ? " is-on" : "")} aria-pressed={pressed} onClick={() => toggle(c.id)}>
+    {pressed && <i aria-hidden="true">&#10003;</i>}{c.label}{n != null && n > 0 && <small className="psx-chipn">{nf(n, 0)}</small>}</button>;
+}
+/** Task #555 (A7): the options that are not sub-themes (Include provisional, Top 10 only…), each with its i. */
+export function OptChips({ chips, on, toggle }: { chips: PresetChip[]; on: string[]; toggle: (id: string) => void }) {
+  return <>{chips.map((c) => <span key={c.id} className="psx-opt1"><OptChip c={c} on={on} toggle={toggle} />{c.description && <PsxInfo label={c.label} text={c.description} />}</span>)}</>;
 }
 
 /** Task #325 (file 25, section 1 row 8): the i beside a screen's name: what the screen lists, what a new screen shows and how to use it, and how it works. */
-export function ScreenNote({ text, about, how }: { text?: string; about: ScreenAbout | null; how: string[] }) {
+export function ScreenNote({ text, about, how, ason }: { text?: string; about: ScreenAbout | null; how: string[]; ason?: string }) {
   return (
     <span className="psx3-about">
       {text && <><b>What it lists</b><span>{text}</span></>}
       {about && <><b>What it shows</b><span>{about.shows}</span><b>How to use it</b><span role="list">{about.use.map((u) => <span role="listitem" key={u}>{u}</span>)}</span></>}
       {how.length > 0 && <><b>How this screen works</b><span role="list">{how.map((h) => <span role="listitem" key={h}>{h}</span>)}</span></>}
+      {ason && <><b>As on</b><span>{ason}</span></>}
     </span>);
 }
 /** Task #243 (pack v4, i notes): what a new screen shows, then three points on how to use it. Spans only: it sits inside the heading's popover. */
@@ -320,8 +467,31 @@ export function AboutNote({ a }: { a: ScreenAbout }) {
 }
 const Disclaimer = ({ text }: { text?: string }) => <p className="psx-disc" role="note">{text || DISCLAIMER}</p>;
 
+/** Task #555 (A8): the Columns panel of a list: what the table shows, then one check box per column the list can show, by the group it joins. */
+export function columnSections(cols: PresetColumn[], sc: ScreenCols, set: (f: (c: ScreenCols) => ScreenCols) => void, own: string[],
+  latest: { on: boolean; set: (on: boolean) => void; day: string } | null): ColSection[] {
+  const has = (o: OptDef) => o.k === "spark" || o.k === "sec" || (o.k === "pchg" ? cols.some((c) => groupOf(c) === "score") : o.k === "also" ? cols.some((c) => groupOf(c) === "list") : cols.some((c) => c.key === o.key));
+  const item = (o: OptDef): ColItem => ({ id: o.k, label: o.label, say: o.say, checked: sc.on.includes(o.k), own: own.includes(o.key), set: (v) => set((c) => toggleOpt(c, o.k, v)) });
+  const show = (k: ShowCol, label: string, say: string): ColItem => ({ id: k, label, say, checked: sc.show[k], set: (v) => set((c) => toggleShow(c, k, v)) });
+  const of = (sec: OptDef["section"]) => OPT_COLS.filter((o) => o.section === sec && has(o)).map(item);
+  const tech = cols.some((c) => kindOf(c) === "tech"), fund = cols.some((c) => kindOf(c) === "fund");
+  return [
+    { title: "In this table", items: [
+      ...(cols.some((c) => c.key === "rank_score") ? [show("rank", "Rank score", "The list is already in this order")] : []),
+      ...(tech ? [show("trnum", "Trend readings", `The number, ${MINUS}100 to +100, after each trend`)] : []),
+      ...(fund ? [show("fund", "4 fundamental pillars", "Growth, Valuation, Quality, Risk")] : []),
+      ...(tech ? [show("tech", "Short and long-term trend", "Which way the price has been moving")] : [])] },
+    { title: "FinLit Prism", items: of("prism") },
+    { title: "Sector reading", items: of("sector") },
+    { title: "On this list", items: of("list") },
+    { title: "Price and returns", items: [...of("price"), ...(latest ? [{ id: "latest", label: `Latest price (${latest.day})`, say: "The price on the latest list, beside the price on this one", checked: latest.on, set: latest.set }] : [])] },
+  ];
+}
+
 /** The screen named in the address. `route` is the shared route state (list, chips, choose, clear). */
-export function ScreenView({ route }: { route: PresetRoute }) {
+/** Task #621 (pack 01): `track` adds the Track record and Changes views after Table · List + chart · Charts (switch p1_track, passed by the
+ *  Advanced stock screener's page); without it the screen is exactly as before. */
+export function ScreenView({ route, track = false }: { route: PresetRoute; track?: boolean }) {
   const { id, preset, chips, list } = route;
   const { upgrade, has, toast } = useUI();
   const nav = useNavigate();
@@ -338,14 +508,16 @@ export function ScreenView({ route }: { route: PresetRoute }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [sort, setSortState] = useState<SortState>(null);
   const groupId = route.groups.find((g) => g.presets.some((p) => p.id === id))?.id ?? null;
-  const [cols, setCols] = useState<ColsOn>({ ...COLS_DEFAULT, sector: groupId === "sectors" }), [view, setViewState] = useState<ScreenViewMode>(readScreenView), [cardPage, setCardPage] = useState(0);
+  const [sc, setSc] = useScreenCols(), [latestOn, setLatestOn] = useState(false);   // task #555 (A8): one choice of columns for the page, kept for the next visit
+  const [view, setViewState] = useState<ScreenViewMode>(readScreenView), [cardPage, setCardPage] = useState(0);
   const [perRow, setPerRow] = useState<2 | 3 | 4>(3), [period, setPeriod] = useState<"3M" | "6M">("6M"), [pick, setPick] = useState<string | null>(null);
-  const setView = (v: ScreenViewMode) => { setViewState(v); saveScreenView(v); };
+  const setView = (v: ScreenViewMode) => { setViewState(v); saveScreenView(v); setP1(null); };
+  const [p1, setP1] = useState<TrackView | null>(null);      // task #621: Track record or Changes, kept apart from the site's remembered view
   const [expand, setExpand] = useState(false), [leftMode, setLeftMode] = useState<LeftMode>("on");
   const [theme, setTheme] = useState<string | null>(null);
   const [chart, setChart] = useState<PanelRow | null>(null);
   const top = useRef<HTMLDivElement>(null);
-  useEffect(() => { setCols((c) => ({ ...c, sector: groupId === "sectors" })); setBarState((b) => (b.ind ? { ...b, ind: null } : b)); }, [id, groupId]);   // a Sectors screen opens with the Sector reading on
+  useEffect(() => { setBarState((b) => (b.ind ? { ...b, ind: null } : b)); }, [id, groupId]);
   const enabled = listReady && !unknown && !blocked && !lockedList;
   const q = usePresetDetail(id, chips, enabled, offset, asOn, bar);
   const hist = usePresetHistory(id, chips, enabled && preset?.kind !== "themes");
@@ -362,12 +534,15 @@ export function ScreenView({ route }: { route: PresetRoute }) {
   const past = !!d?.list && d.list.date !== d.list.latest;
   const allCols = useMemo(() => (d?.columns ?? []).filter((c) => !["symbol", "name", "stock", "badges", "rank", "position"].includes(c.key)), [d]);
   const banded = allCols.some((c) => c.band);       // every list of both pages has the bands; Top gainers and the theme view keep their own layout
-  const shown = useMemo(() => (banded ? shownColumns(allCols, cols, past) : allCols.filter((c) => !HIDDEN.has(c.key))), [allCols, cols, past, banded]);
-  const rows = useMemo(() => sortPresetRows(rowsForTheme(d?.rows ?? [], activeTheme), sort), [d, activeTheme, sort]);
+  // S19: Top gainers and the theme view have no Columns menu; their Market cap goes too, as the company line says the size (the expanded view keeps it)
+  // task #555 (A8): a Sectors list's sector columns are its own (ticked and greyed in the panel); the new Sectors screen names its own two
+  const ownSector = useMemo(() => (Array.isArray(d?.ownSector) ? d.ownSector : groupId === "sectors" ? SECTOR_KEYS : []), [d, groupId]);
+  const shown = useMemo(() => (banded ? listColumns(allCols, sc, { past, latest: latestOn, own: ownSector }) : allCols.filter((c) => !HIDDEN.has(c.key) && c.key !== "market_cap")), [allCols, sc, past, latestOn, ownSector, banded]);
+  const rows = useMemo(() => sortPresetRows(rowsForTheme(withOwnFields(d?.rows ?? [], d?.id ?? null), activeTheme), sort), [d, activeTheme, sort]);
   const empty = useMemo(() => new Set(emptyColumns(shown, rows)), [shown, rows]);
   const CARDS = 12;
   const wallRows = view === "charts" ? rows.slice(cardPage * CARDS, cardPage * CARDS + CARDS) : [];
-  const priceSyms = view === "charts" ? wallRows.map((r) => r.symbol) : view === "table" ? rows.map((r) => r.symbol) : [];
+  const priceSyms = view === "charts" ? wallRows.map((r) => r.symbol) : view === "table" && sc.on.includes("spark") ? rows.map((r) => r.symbol) : [];   // S19: no prices call for a column that is off
   const prices = useScreenPrices(d?.id ?? null, priceSyms, view === "charts" ? period : "3M", !!d && banded);
   const ownCol = allCols.find((c) => c.band === "This screen" && c.format !== "text") ?? null;      // a figure, not a word (Emerging tech's sub-theme would squeeze the list)      // the screen's own first figure, on the list and the cards
   useEffect(() => { setCardPage(0); }, [pageKey, bar, sort]);
@@ -416,53 +591,59 @@ export function ScreenView({ route }: { route: PresetRoute }) {
   const onDay = day(d?.list?.date ?? d?.asOn ?? d?.asOf ?? null), latestDay = day(d?.list?.latest ?? null);
   const newDay = d?.list?.prev ? d.list.date : null;
   const sessions = hist.data?.sessions ?? [];
+  const dated = !gainers && sessions.length > 0;           // a screen with saved lists: "List as on" under the title (task #504, S14)
   const emptyNames = shown.filter((c) => empty.has(c.key)).map((c) => c.label);
-  const fullCols = shownColumns(allCols, { cap: true, fund: true, tech: true, returns: true, latest: past, sector: true }, past);
+  const fullCols = listColumns(allCols, sc, { every: true, past, latest: past, own: ownSector });
+  const names = Object.fromEntries(route.groups.flatMap((g) => g.presets.map((p) => [p.id, p.name] as const)));
+  const subChips = preset?.chips.filter((c) => c.sub) ?? [], restChips = preset?.chips.filter((c) => !c.sub) ?? [];
+  const restInBar = d ? banded : preset?.kind !== "themes" && !gainers;   // A7: Include provisional and the other options join the toolbar
+  const stripChips = restInBar ? subChips : preset?.chips ?? [];
+  const sections = banded ? columnSections(allCols, sc, setSc, ownSector, past ? { on: latestOn, set: setLatestOn, day: latestDay } : null) : [];
+  const added = banded ? sections.slice(1).flatMap((x) => x.items).filter((x) => !x.own && x.checked).length : 0;
   const dates = d?.dataDates, sectorsScreen = groupId === "sectors";
   const nOn = barCount(bar);
-  const tableProps = { d: d!, sort, setSort, onDay, latest: latestDay, picked, setPicked, openChart: (r: PresetRow) => setChart(openRow(r)), chartOn: chart?.symbol, newDay, empty } as const;
+  const p1On = track && banded && !gainers && preset?.kind !== "themes" && !!d && !!id ? p1 : null;
+  const tableProps = { d: d!, sort, setSort, onDay, latest: latestDay, picked, setPicked, openChart: (r: PresetRow) => setChart(openRow(r)), chartOn: chart?.symbol, newDay, empty, trnum: sc.show.trnum, names } as const;
   return (
-    <Frame route={route} name={name} cardText={d?.cardText ?? preset?.cardText} how={how}
-      tools={banded ? <span className="psx3-seg2 psx-views" role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
-        <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>)}</span> : undefined}>
-      {!gainers && sessions.length > 0 && <DateBar sessions={sessions} asOn={asOn} setAsOn={setAsOn} list={d?.list ?? null} summary={d?.summary} />}
-      {(gainers || sessions.length === 0) && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
-        <p className="psx-meta">{d ? <><b>{d.topCount ? `${nf(d.count, 0)} pass · the top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
-          {!d.listText && !d.topCount && !paged && d.shown !== d.count && <span>showing {nf(d.shown, 0)}</span>}{d.asOf && <span>as of {dateIN(d.asOf)}</span>}{d.priceDay && d.asOf && d.priceDay > d.asOf.slice(0, 10) && <span>price and day change: latest, {dateIN(d.priceDay)}</span>}</>
+    <Frame route={route} name={name} cardText={d?.cardText ?? preset?.cardText} how={how} ason={gainers && sessions.length > 0 ? INFO_ASON_GAINERS : undefined}
+      meta={dated ? (eyebrow) => <DateBar sessions={sessions} asOn={asOn} setAsOn={setAsOn} list={d?.list ?? null} eyebrow={eyebrow} /> : undefined}
+      tools={banded ? <span className={"psx3-seg2 psx-views" + (track && !gainers && preset?.kind !== "themes" ? " p1-views" : "")} role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
+        <button key={v} type="button" aria-pressed={!p1On && view === v} onClick={() => setView(v)}>{l}</button>)}
+        {track && !gainers && preset?.kind !== "themes" && ([["track", "Track record"], ["changes", "Changes"]] as const).map(([v, l]) =>
+          <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <span className="p1-new">New</span></span></button>)}</span> : undefined}>
+      {!dated && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
+        <p className="psx-meta">{d ? <><b>{gainers ? `${nf(d.count, 0)} ${d.count === 1 ? "company" : "companies"}` : d.topCount ? `${nf(d.count, 0)} pass · The top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
+          {!gainers && !d.listText && !d.topCount && !paged && d.shown !== d.count && <span>showing {nf(d.shown, 0)}</span>}
+          {d.asOf && <span>{gainers ? `as of the ${day(d.asOf)} close` : `as of ${dateIN(d.asOf)}`}</span>}{d.priceDay && d.asOf && d.priceDay > d.asOf.slice(0, 10) && <span>price and day change: latest, {dateIN(d.priceDay)}</span>}</>
           : preset?.count != null ? <><b>{preset.listText || `${nf(preset.count, 0)} match`}</b>{preset.asOf && <span>as of {dateIN(preset.asOf)}</span>}</> : null}</p>)}
-      {(gainers || sessions.length === 0) && <SummaryLine s={d?.summary} />}
-      {gainers && (hist.data?.sessions?.length ?? 0) > 0 && <p className="psx-notes"><PsxInfo text={INFO_ASON_GAINERS} label="As on" /> Top gainers as they stood after the {onDay} close.</p>}
-      {!!preset?.chips.length && <ScreenOptions chips={preset.chips} on={chips} toggle={route.toggleChip} counts={d?.subCounts} />}
-      {d && (banded || d.facets) && (
+      {/* task #555 (A7): the "in brief" strip goes; the line keeps the sub-themes (and the options of a list with no toolbar) */}
+      {stripChips.length > 0 && <div className="psx3-strip">
+        <ScreenOptions chips={stripChips} on={chips} toggle={route.toggleChip} counts={d?.subCounts} /></div>}
+      {p1On && d && <P1Track view={p1On} id={d.id} chips={chips} name={name} hasTop={!!d.topCount} />}
+      {!p1On && d && (banded || d.facets) && (
         <div className="psx3-tools" role="toolbar" aria-label="Filter and view this screen">
           <input className="psx3-q" type="search" value={bar.q} onChange={(e) => setBar({ ...bar, q: e.target.value })} placeholder="Search company or sector" aria-label="Search this screen" />
           <FilterMenus d={d} f={{ bar, set: setBar }} onAddRule={route.clear} />
           {banded && <span className="psx3-tr">
+            {restInBar && <OptChips chips={restChips} on={chips} toggle={route.toggleChip} />}
             <button type="button" className="psx3-ddb" onClick={() => setExpand(true)}><Icon name="expand" /> Expand table</button>
-            <Dropdown label="Columns" on={false}>
-              <Opt checked={cols.cap} onChange={() => setCols({ ...cols, cap: !cols.cap })} label="Market cap" />
-              <Opt checked={cols.fund} onChange={() => setCols({ ...cols, fund: !cols.fund })} label="4 fundamental pillars" />
-              <Opt checked={cols.tech} onChange={() => setCols({ ...cols, tech: !cols.tech })} label="2 technical pillars" />
-              <Opt checked={cols.returns} onChange={() => setCols({ ...cols, returns: !cols.returns })} label="Returns and 52-week high" desc="+4 columns" />
-              <Opt checked={!!cols.sector} onChange={() => setCols({ ...cols, sector: !cols.sector })} label="Sector reading" desc="+5 columns" />
-              {past && <Opt checked={cols.latest} onChange={() => setCols({ ...cols, latest: !cols.latest })} label={`Latest price (${latestDay})`} />}
-            </Dropdown>
+            <ColumnsButton sections={sections} added={added} />
           </span>}
         </div>)}
-      {(banded || d?.facets) && <FilterChips f={{ bar, set: setBar }} />}
-      {!!d?.industryBoard?.length && <IndustryBoard board={d.industryBoard} on={bar.ind?.slug ?? null}
+      {!p1On && (banded || d?.facets) && <FilterChips f={{ bar, set: setBar }} />}
+      {!p1On && !!d?.industryBoard?.length && <IndustryBoard board={d.industryBoard} on={bar.ind?.slug ?? null}
         onPick={(c) => setBar({ ...bar, ind: !c.slug || bar.ind?.slug === c.slug ? null : { slug: c.slug, name: c.name } })} />}
-      {sectorsScreen && dates && <p className="psx3-dates" role="note">Data as of: prices and scores {day(dates.prices)}{dates.setups ? ` · Setups and Chart patterns lists ${day(dates.setups)}` : ""}
+      {!p1On && sectorsScreen && dates && <p className="psx3-dates" role="note">Data as of: prices and scores {day(dates.prices)}{dates.setups ? ` · Setups and Chart patterns lists ${day(dates.setups)}` : ""}
         {dates.sectors ? ` · Sector Pulse ${day(dates.sectors)}` : " · Sector Pulse not loaded"}{dates.rotation ? ` · Sector Rotation ${day(dates.rotation)}` : ""}</p>}
-      {(d?.heading || !!d?.notes?.length || emptyNames.length > 0 || (past && typeof d?.benchSincePct === "number")) && (
+      {!p1On && (d?.heading || !!d?.notes?.length || emptyNames.length > 0 || (past && typeof d?.benchSincePct === "number")) && (
         <div className="psx-notes" role="note">
           {d?.heading && <p>{d.heading}</p>}
           {d?.notes?.map((n) => <p key={n}>{n}</p>)}
           {emptyNames.length > 0 && <p>Not saved for {onDay}: {emptyNames.join(", ")}. The columns stay; their cells are hatched.</p>}
           {past && typeof d?.benchSincePct === "number" && <p>Since the {onDay} list, NIFTY 500 has moved {signed(d.benchSincePct)}% to {latestDay}.</p>}
         </div>)}
-      {themes.length > 0 && <ThemeCards themes={themes} on={theme} onPick={(i) => setTheme((t) => (t === i ? null : i))} />}
-      <div ref={top} className={"psx-res" + (q.isFetching && d ? " is-busy" : "")} aria-busy={q.isFetching}>
+      {!p1On && themes.length > 0 && <ThemeCards themes={themes} on={theme} onPick={(i) => setTheme((t) => (t === i ? null : i))} />}
+      {!p1On && <div ref={top} className={"psx-res" + (q.isFetching && d ? " is-busy" : "")} aria-busy={q.isFetching}>
         {!d ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label={`Loading ${name || "the screen"}`} />
           : d.count === 0 || (!d.rows.length && !nOn) ? <Misses d={d} />
           : !rows.length ? <p className="psx-filt" role="status">No company on this list passes the filters that are on. <button type="button" className="fgx-link" onClick={() => setBar(NO_BAR)}>Clear all</button></p>
@@ -475,26 +656,26 @@ export function ScreenView({ route }: { route: PresetRoute }) {
                 <span className="psx3-seg2" role="group" aria-label="Period">{(["3M", "6M"] as const).map((x) => <button key={x} type="button" aria-pressed={period === x} onClick={() => setPeriod(x)}>{x === "3M" ? "3 months" : "6 months"}</button>)}</span>
                 <span className="psx-wallc">{nf(cardPage * CARDS + 1, 0)}–{nf(Math.min(rows.length, cardPage * CARDS + CARDS), 0)} of {nf(rows.length, 0)}</span></div>
               <ChartCards perRow={perRow} series={prices.data} loading={prices.isLoading} onOpen={(r) => setChart(r)}
-                rows={wallRows.map((r) => ({ ...openRow(r), change: typeof r.ret_1d === "number" ? r.ret_1d : null, prism: typeof r.prism_final === "number" ? r.prism_final : null,
+                rows={wallRows.map((r, i) => ({ ...openRow(r), rank: typeof r.rank === "number" ? r.rank : (d.offset ?? 0) + cardPage * CARDS + i + 1, top: r.top === true, change: typeof r.ret_1d === "number" ? r.ret_1d : null, prism: typeof r.prism_final === "number" ? r.prism_final : null,
                   ret3m: typeof r.ret_3m === "number" ? r.ret_3m : null, lt: trendWord(typeof r.prism_lt_score === "number" ? r.prism_lt_score : null),
-                  figure: ownCol && r[ownCol.key] != null ? [ownCol.label, <CellValue key="f" v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} />] : null }))} />
+                  figure: ownCol ? ownFigure(ownCol, r) : null }))} />
               {rows.length > CARDS && <div className="pm-pager psx-wallpg"><button type="button" className="btn" disabled={cardPage === 0} onClick={() => setCardPage((p) => p - 1)}>Previous</button>
                 <span>Page {cardPage + 1} of {Math.ceil(rows.length / CARDS)}</span><button type="button" className="btn" disabled={(cardPage + 1) * CARDS >= rows.length} onClick={() => setCardPage((p) => p + 1)}>Next</button></div>}</>
-              : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null}
-                  figure={ownCol ? { label: ownCol.label, show: (r) => <CellValue v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} /> } : null} />
-              : <HScroll className="scr-tw psx3-tw" label="results table" tall controls={false}><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={prices.data} /></HScroll>}
+              : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null} first={d.offset ?? 0} count={d.count} topCount={d.topCount}
+                  figure={ownCol ? { label: PRISM_KEYS.has(ownCol.key) ? "Prism score" : ownCol.label, show: (r) => (PRISM_KEYS.has(ownCol.key) ? prismBadgeOf(r) : null) ?? <CellValue v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} /> } : null} />
+              : <TableBox><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={banded && sc.on.includes("spark") ? prices.data ?? {} : undefined} slim /></TableBox>}
             <SelectionBar n={picked.length} maxCompare={maxCompare} onCompare={() => nav(`/compare?c=${picked.join(",")}`)} onWatch={addPicked} onClear={() => setPicked([])} />
             {paged && range && <Pager d={d} range={range} busy={q.isFetching} goTo={goTo} />}
           </>}
-      </div>
-      {!gainers && preset?.kind !== "themes" && leftQ.data && <LeftDrop rows={leftQ.data.left ?? []} counts={leftQ.data.counts} asOn={asOn} latest={d?.list?.latest ?? null} first={leftQ.data.first} mode={leftMode} setMode={setLeftMode} />}
-      {d?.rankScoreNote && !!d.rows.length && <p className="psx-notes" role="note">{d.rankScoreNote}</p>}
+      </div>}
+      {!p1On && !gainers && preset?.kind !== "themes" && leftQ.data && <LeftDrop rows={leftQ.data.left ?? []} counts={leftQ.data.counts} asOn={asOn} latest={d?.list?.latest ?? null} first={leftQ.data.first} mode={leftMode} setMode={setLeftMode} />}
+      {!p1On && d?.rankScoreNote && !!d.rows.length && <p className="psx-notes" role="note">{d.rankScoreNote}</p>}
       <Disclaimer text={d?.disclaimer} />
       {expand && d && (
-        <ExpandLayer title={name} crown={!!route.groups.find((g) => g.presets.some((p) => p.id === route.id) && isFeatured(g))} onClose={() => setExpand(false)}
-          line={`${past ? onDay : `Latest · ${onDay}`} · ${nf(fullQ.data?.available ?? d.available ?? d.count, 0)} companies · every column${nOn ? ` · ${nOn} ${nOn === 1 ? "filter" : "filters"} on` : ""}`}>
+        <ExpandLayer title={name} onClose={() => setExpand(false)}
+          line={`${past ? onDay : `Latest · ${capFirst(onDay)}`} · ${capFirst(nf(fullQ.data?.available ?? d.available ?? d.count, 0))} companies · Every column${nOn ? ` · ${capFirst(nOn)} ${nOn === 1 ? "filter" : "filters"} on` : ""}`}>
           {!fullQ.data ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label="Loading the full table" />
-            : <Table {...tableProps} cols={fullCols} rows={sortPresetRows(fullQ.data.rows, sort)} first={0} />}
+            : <Table {...tableProps} cols={fullCols} rows={sortPresetRows(withOwnFields(fullQ.data.rows, d.id), sort)} first={0} />}
         </ExpandLayer>)}
       {chart && <ChartPanel key={chart.symbol} row={chart} onClose={() => setChart(null)} onStep={step} />}
     </Frame>);

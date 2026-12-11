@@ -449,11 +449,11 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     why: "It shows at a glance which issues are open now and which are coming up, so you do not miss a window.",
   },
   "pulse-map": { title: "Industry map", what: "Every NSE industry with a reading as one dot: how many of every 100 of its stocks are rising, against how far the industry is below its 1-year high.", x: "Stocks rising, of every 100 in the industry.", y: "How far the industry is below its 1-year high; the top line is at the high.", why: "To see at a glance which industries are broadly rising and which are still far from their highs.", read: "Dots to the right have more stocks rising; dots near the top are close to their 1-year high. The colour is the state today. It describes the market, it is not advice." },
-  "pulse-year": { title: "A year of an industry", what: "How many of every 100 stocks in the industry were rising on each trading day of the last year, with its state each day.", x: "Trading days, oldest on the left.", y: "Stocks rising, of every 100.", why: "To see how often the industry was sold off, how long its bounces lasted and where it stands at the latest close.", read: "Green band: almost all rising; red band: almost all falling; the dashed line is half. The strip under the line is the state each day and the numbers mark the moments told below the chart. It describes what happened, it is not advice." },
-  "pulse-mood": { title: "The market's mood, day by day", what: "How many NSE industries were in each state on each trading day of the last six months.", x: "Trading days, oldest on the left.", y: "The share of industries, stacked by state.", read: "A wide band of one colour means many industries were in the same state at once. Sold off means most of an industry's stocks have fallen, Bouncing back means most turned up together, Rising together means most are moving up together.", why: "It shows whether the market is moving as a whole or industry by industry." },
+  "pulse-year": { title: "A year of an industry", what: "How many of every 100 stocks in the industry were rising on each trading day of the last year, with its state each day.", x: "Trading days, oldest on the left.", y: "Stocks rising, of every 100.", why: "To see how often the industry was below trend, how long its bounces lasted and where it stands at the latest close.", read: "Green band: almost all rising; red band: almost all falling; the dashed line is half. The strip under the line is the state each day and the numbers mark the moments told below the chart. It describes what happened, it is not advice." },
+  "pulse-mood": { title: "The market's mood, day by day", what: "How many NSE industries were in each state on each trading day of the last six months.", x: "Trading days, oldest on the left.", y: "The share of industries, stacked by state.", read: "A wide band of one colour means many industries were in the same state at once. Below trend means most of an industry's stocks have fallen, Bouncing back means most turned up together, Rising together means most are moving up together.", why: "It shows whether the market is moving as a whole or industry by industry." },
   "pulse-strip": { title: "Six months of every industry", what: "Each industry's state on every trading day of the last six months, one strip per industry.", x: "Trading days, oldest on the left.", y: "One strip for each industry.", read: "Each coloured block is the state on that day. A change of colour is a change of state.", why: "It shows how long an industry has stayed in a state and which ones changed lately." },
   "rotation-ahead": { title: "Who is ahead, and which way they are moving", what: "How far each industry's return is ahead of or behind the average industry, over six months and over the last month.", x: "Percentage points against the average industry; the centre line is the average.", y: "Industries, the furthest ahead over six months first.", read: "A filled dot is the six-month figure and a ring is the last month. A ring on the other side of the line from the dot, marked ↺, means the direction changed last month.", why: "It shows whether an industry's lead or lag is holding or turning." },
-  "rotation-ranks": { title: "Six months of ranks", what: "Each industry's rank among all the industries at every weekly close of the last 26 weeks.", x: "Weeks, oldest on the left.", y: "Rank: 1 at the top.", read: "A line falling towards the top is an industry moving up the ranking; a line rising is one slipping down.", why: "It shows which ranks have lasted and which are recent." },
+  "rotation-ranks": { title: "Six months of ranks", what: "Each industry's rank among all the industries at every weekly close of the last 26 weeks.", x: "Weeks, oldest on the left.", y: "Rank: 1 at the top.", read: "A line falling towards the top is an industry moving up the ranking; a line rising is one moving down.", why: "It shows which ranks have lasted and which are recent." },
   "results-calendar": {
     title: "Results calendar",
     what: "A month calendar showing the days on which companies hold board meetings to announce quarterly results.",
@@ -594,7 +594,7 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
   "sx-col-state": {
     title: "Cycle state",
     what: "Where the industry is in its cycle, in one phrase, from how many of its counted stocks are above their 9, 20 and 50-day averages and how that has moved.",
-    read: "The usual order is Sold off, then Bouncing back (after a crash when almost every stock had kept falling to the end), then Rising together, then Losing steam. No clear signal means none of these fit today.",
+    read: "The usual order is Below trend, then Bouncing back (after a deep fall when almost every stock had kept falling to the end), then Rising together, then Losing steam. No clear signal means none of these fit today.",
     why: "It is the industry's reading in a word. It describes price data only.",
   },
   "sx-col-bars": {
@@ -611,8 +611,8 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
   },
   "sx-col-thrust": {
     title: "Last bounce",
-    what: "The latest session on which most of the group's stocks turned up together after a sell-off.",
-    read: "After a crash (CAP) means almost every stock had kept falling to the end of that sell-off; a plain bounce means a smaller one. “1 session ago” counts trading sessions, the days the market was open, so a weekend or a holiday does not count.",
+    what: "The latest session on which most of the group's stocks turned up together after a fall.",
+    read: "After a deep fall (CAP) means almost every stock had kept falling to the end of that fall; a plain bounce means a smaller one. “1 session ago” counts trading sessions, the days the market was open, so a weekend or a holiday does not count.",
     why: "It shows how recent the last turn was, and how deep the fall before it had been.",
   },
   "sx-col-flags": {
@@ -624,7 +624,7 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
   "sx-col-corner": {
     title: "Corner",
     what: "Where the group sits on Sector Rotation: ahead of or behind the market, and gaining or slowing. The small square in the badge marks the corner.",
-    read: "The top row is gaining, the bottom row slowing or slipping; the left is behind the market, the right ahead of it. Select the badge to open Sector Rotation on that corner.",
+    read: "The top row is gaining, the bottom row slowing; the left is behind the market, the right ahead of it. Select the badge to open Sector Rotation on that corner.",
     why: "It shows the group's strength against the market and which way it is moving.",
   },
   "sx-col-rotation": {

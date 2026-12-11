@@ -89,7 +89,7 @@ describe("developer file 53: the company table's column groups", () => {
     // a group's name stays in view beside the pinned first column while the table scrolls sideways; the grid's names start at their first column
     expect(c).toContain(".dsc-tw thead tr.dsc-grp th > span { position: sticky; left: calc(var(--c1w, 0px) + 8px); display: inline-block; }");
     expect(c).toContain(".dsc-map thead tr.dsc-grp th { text-align: left !important; padding-left: 8px !important; }");
-    expect(readFileSync(join(__dirname, "..", "discovery", "CompanyTable.tsx"), "utf8")).toContain('el.style.setProperty("--c1w", `${(c1 as HTMLElement).offsetWidth}px`)');
+    expect(readFileSync(join(__dirname, "..", "discovery", "CompanyTable.tsx"), "utf8")).toContain('el.style.setProperty("--c1w", `${(c1 as HTMLElement).getBoundingClientRect().width}px`)');   // task #505: exact widths
   });
   it("the new classes are Discover's own: the bare 'gs' is the site search's pop-up (position: fixed), which first pulled the group cells out of the table", () => {
     const src = ["CompanyTable.tsx", "Views.tsx"].map((f) => readFileSync(join(__dirname, "..", "discovery", f), "utf8")).join("\n");

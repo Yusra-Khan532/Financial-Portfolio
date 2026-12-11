@@ -1,15 +1,33 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Financials } from "../lib/api";
 import { highlightMap, insightChip, plInsights, type Growth, type Insight, type PeriodView, type Scope } from "../lib/plFlags";
 import type { PlFlag } from "../lib/plFlags";
-import { PLF_START, plfCardShown, plfEdgeShown, plfMode, plfReduce } from "./plfState";
 import "../styles/plflags.css";
+import { capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 const KEY = "finlit.plflags.highlight";
 const LABEL: Record<string, string> = { revenue: "revenue", "net profit": "net_profit", "operating profit": "operating_profit" };
 const read = () => { try { return localStorage.getItem(KEY) !== "off"; } catch { return true; } };
 const write = (on: boolean) => { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch { /* private mode */ } };
-const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+/** Task #502 (dev-44 R11): the place in 04's header row where the flags bar sits. QuarterSection draws it; it says so when it appears and goes. */
+const SLOT_ID = "plf-slot", SLOT_EVENT = "finlit:plf-slot";
+export function PlfSlot() {
+  useEffect(() => { window.dispatchEvent(new Event(SLOT_EVENT)); return () => { window.dispatchEvent(new Event(SLOT_EVENT)); }; }, []);
+  return <div className="plf-slot" id={SLOT_ID} />;
+}
+function usePlfSlot(): HTMLElement | null {
+  const find = () => (typeof document === "undefined" ? null : document.getElementById(SLOT_ID));
+  const [slot, setSlot] = useState<HTMLElement | null>(find);
+  useEffect(() => {
+    const upd = () => setSlot(find());
+    upd(); window.addEventListener(SLOT_EVENT, upd);
+    return () => window.removeEventListener(SLOT_EVENT, upd);
+  }, []);
+  return slot && slot.isConnected ? slot : null;
+}
 
 /** Marks flagged rows and cells of the P&L tables on the page (data attributes only; the table files are not touched). */
 function apply(flags: PlFlag[], on: boolean) {
@@ -196,19 +214,19 @@ export function Insights({ x }: { x: Insight }) {
   );
 }
 
-function FlagCard({ items, onClose, floating, onAnimationEnd }: { items: Insight[]; onClose: () => void; floating: boolean; onAnimationEnd: () => void }) {
+function FlagCard({ items, onClose, id }: { items: Insight[]; onClose: () => void; id: string }) {
   const [i, setI] = useState(0), [pick_, setPick] = useState<Scope | null>(null);
   const x = items[Math.min(i, items.length - 1)];
   const scopes = (["quarterly", "annual"] as const).filter((sc) => x.views[sc]);
   const sc: Scope = pick_ && x.views[pick_] ? pick_ : x.headline, v = x.views[sc]!, hv = x.views[x.headline]!;
   const pick = (n: number) => { setI(n); setPick(null); };
   return (
-    <aside className={`plf-note${floating ? " plf-floating" : ""}`} role="status" aria-label="Flags from the latest results" onAnimationEnd={onAnimationEnd}>
+    <aside className="plf-note" id={id} role="dialog" aria-label="Flags from the latest results">
       <div className="plf-top">
-        <span className="plf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5M4 8V5a1 1 0 011-1h3M20 8V5a1 1 0 00-1-1h-3" /></svg></span>
-        <div className="plf-tt"><b>{items.length === 1 ? "Worth a closer look" : `${items.length} things worth a closer look`}</b><small>Earnings intelligence · {hv.period} {x.headline === "quarterly" ? "quarter" : "year"}</small></div>
+        <span className="plf-ico" aria-hidden="true"><Icon name="search" size={20} /></span>
+        <div className="plf-tt"><b>{items.length === 1 ? "Worth a closer look" : `${items.length} things worth a closer look`}</b><small>Earnings intelligence · {capFirst(hv.period)} {x.headline === "quarterly" ? "quarter" : "year"}</small></div>
         <span className={`plf-sev plf-sev-${x.severity}`}>{SEV[x.severity]}</span>
-        <button type="button" className="plf-x" aria-label={floating ? "Close, the alert tab stays on the edge" : "Dismiss"} title={floating ? "Close" : "Dismiss"} onClick={onClose}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg></button>
+        <button type="button" className="plf-x" aria-label="Close" title="Close" onClick={onClose}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg></button>
       </div>
       {items.length > 1 && (
         <div className="plf-pager" role="tablist" aria-label="Flags">
@@ -219,7 +237,7 @@ function FlagCard({ items, onClose, floating, onAnimationEnd }: { items: Insight
         <h3>{x.title}</h3>
         {scopes.length > 1 && (
           <div className="plf-tabs plf-views" role="tablist" aria-label="Period">
-            {scopes.map((k) => <button key={k} type="button" role="tab" aria-selected={sc === k} className={sc === k ? "on" : ""} onClick={() => setPick(k)}>{x.views[k]!.label} · {x.views[k]!.period}{x.views[k]!.triggered ? "" : " (no flag)"}</button>)}
+            {scopes.map((k) => <button key={k} type="button" role="tab" aria-selected={sc === k} className={sc === k ? "on" : ""} onClick={() => setPick(k)}>{x.views[k]!.label} · {capFirst(x.views[k]!.period)}{x.views[k]!.triggered ? "" : " (no flag)"}</button>)}
           </div>
         )}
         {scopes.length === 1 && <p className="plf-lbl">{v.label}</p>}
@@ -231,93 +249,49 @@ function FlagCard({ items, onClose, floating, onAnimationEnd }: { items: Insight
   );
 }
 
-/** Founder, 24 Nov 2026: the alert pops up when the reader reaches the Latest quarter section (05 then, 04 since developer file 41) and goes once the
- *  whole of it has been scrolled past (or by its x). `top` is the top of the results bar (just above the section), `bottom` the bottom of the section;
- *  both from the top of the screen, `vh` its height. The reader is on the section once its start has come up into the top 35% of the screen (REACH),
- *  and leaves it when its end has gone up into the top 20% (END), under the page header. Scrolling back above the section is "away" too.
- *  Founder, 26 Nov 2026: "why is there a pop on section 3, it opens when we reach section 5 and closes when section 5 ends". At 70% (before) the card
- *  came up while the section above still filled most of the screen, and stayed over it on the way back up; at 35% the section fills the screen first. */
-export const REACH = 0.35, END = 0.2;
-export function isAway(top: number, bottom: number, vh: number): boolean {
-  return top > vh * REACH || bottom < vh * END;
-}
-
-/** Where the alert's own part of the page starts and ends on screen: from the results bar to the bottom of section 05 (or of the placeholder that
- *  stands for it until it loads). A section folded shut on a phone measures 0 and 0, which reads as away. */
-export function zoneOf(bar: HTMLElement): [number, number] {
-  let next = bar.nextElementSibling;
-  while (next?.matches(".plf-note, .plf-edge")) next = next.nextElementSibling;   // the card and the edge tab sit between the bar and the section
-  const sec = document.getElementById("quarter")?.closest("section") ?? next ?? bar;
-  return [bar.getBoundingClientRect().top, sec.getBoundingClientRect().bottom];
-}
-
+/** Task #542 (the team's dev pack 5.4.2, M7, 5 Dec 2026): the "Worth a closer look" card opens only when the reader clicks "Show details" in the
+ *  results bar, and it is anchored to that bar beside the quarter table (it used to pop up by itself, fixed over the page, when the quarter table
+ *  came into view, and covered the numbers; the edge tab that brought it back went with it). It closes by its x, Esc, a click outside it or the
+ *  button again. The row and column highlights do not wait for the card: they follow the "Turn highlights" switch alone. */
 export function PlFlagsLayer({ f, lender = false }: { f?: Financials; lender?: boolean }) {
   // both series come from the same stored financials report as the results tables and the quarter section, so a new quarter shows after a refresh
   const items = useMemo(() => plInsights({ annual: f?.yearly?.pl, quarterly: f?.quarterly?.pl, lender }), [f, lender]);
   const flags = useMemo(() => items.flatMap((x) => x.flags), [items]);
-  const [on, setOn] = useState(read), [shown, setShown] = useState(false), [landed, setLanded] = useState(false);
-  const [st, dispatch] = useReducer(plfReduce, PLF_START);
-  const mode = plfMode(st), card = plfCardShown(mode), edge = plfEdgeShown(mode), gone = !card;
-  const bar = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(read), [open, setOpen] = useState(false);
+  const bar = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null);
+  const slot = usePlfSlot();
   const toggle = () => { setOn((v) => { write(!v); return !v; }); };
-  // a different alert (another company, a new quarter) starts fresh: an earlier x does not carry over
+  // a different alert (another company, a new quarter) starts closed
   const sig = items.map((x) => x.key).join("|");
-  useEffect(() => { dispatch({ type: "reset" }); }, [sig]);
-  // the alert belongs to section 05: it first pops up when the reader reaches the section (however they got there: scrolling, the sections bar,
-  // a reload part-way down), and every scroll then gives a fresh reading of where the reader is; the state machine does the rest
-  const seen = useRef(false);
+  useEffect(() => { setOpen(false); }, [sig]);
+  const close = useCallback((focus: boolean) => { setOpen(false); if (focus) btn.current?.focus(); }, []);
   useEffect(() => {
-    if (!flags.length) return;
-    const check = () => {
-      const b = bar.current; if (!b) return;
-      const [top, bottom] = zoneOf(b), a = isAway(top, bottom, window.innerHeight);
-      if (!a && !seen.current) { seen.current = true; setShown(true); }
-      if (!seen.current) return;
-      dispatch({ type: "scroll", away: a });
-      if (a) setLanded(true);
-    };
-    check();
-    // a phone's folded section opening (no scroll happens) is seen here
-    const io = typeof IntersectionObserver !== "undefined" && bar.current ? new IntersectionObserver(check) : null;
-    if (io && bar.current) io.observe(bar.current);
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    return () => { io?.disconnect(); window.removeEventListener("scroll", check); window.removeEventListener("resize", check); };
-  }, [flags.length]);
-  useEffect(() => { if (shown && reduced()) setLanded(true); }, [shown]);
-  // the floating card (opened from the edge tab) also closes by Esc or a click outside it
-  useEffect(() => {
-    if (mode !== "opened") return;
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") dispatch({ type: "close" }); };
-    const down = (e: PointerEvent) => { if (!(e.target as Element | null)?.closest?.(".plf-note, .plf-edge")) dispatch({ type: "close" }); };
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(true); };
+    const down = (e: PointerEvent) => { if (!bar.current?.contains(e.target as Node)) close(false); };
     document.addEventListener("keydown", key); document.addEventListener("pointerdown", down, true);
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", down, true); };
-  }, [mode]);
-  const land = useCallback(() => setLanded(true), []);
+  }, [open, close]);
   useEffect(() => {
     if (!flags.length) return;
-    const run = () => apply(flags, on && (landed || gone));
+    const run = () => apply(flags, on);
     run();
     const root = document.getElementById("financials")?.parentElement;
     const mo = root ? new MutationObserver(run) : null;
     mo?.observe(root!, { childList: true, subtree: true });
     return () => { mo?.disconnect(); apply([], false); };
-  }, [flags, on, landed, gone]);
+  }, [flags, on]);
   if (!flags.length) return null;
-  return (
-    <>
-      <div className="plf-bar" ref={bar}>
-        <span className="plf-chip" title="Revenue and profit comparisons worth a closer look">Flags · {items.length}</span>
-        <span className="plf-legend"><i className="plf-sw" />highlighted rows and columns in the results tables</span>
-        <button type="button" className="plf-btn" aria-pressed={on} onClick={toggle}>{on ? "Turn highlights off" : "Turn highlights on"}</button>
-        <button type="button" className="plf-btn" onClick={() => { seen.current = true; dispatch({ type: "show" }); dispatch({ type: "open" }); setShown(true); }}>Show details</button>
-      </div>
-      {shown && card && <FlagCard items={items} floating={mode === "opened"} onClose={() => { dispatch({ type: mode === "opened" ? "close" : "dismiss" }); setLanded(true); }} onAnimationEnd={land} />}
-      {shown && edge && (
-        <button type="button" className="plf-edge" aria-label={`Open alert: ${items[0].title}`} title="Open the earnings alert" onClick={() => dispatch({ type: "open" })}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5M4 8V5a1 1 0 011-1h3M20 8V5a1 1 0 00-1-1h-3" /></svg><i className="plf-dot" aria-hidden="true" />
-        </button>
-      )}
-    </>
+  const barEl = (
+    <div className={"plf-bar" + (slot ? " plf-in-head" : "")} ref={bar}>
+      <span className="plf-chip" title="Revenue and profit comparisons worth a closer look">Flags · {items.length}</span>
+      <span className="plf-legend"><i className="plf-sw" />highlighted rows and columns in the results tables</span>
+      <button type="button" className="plf-btn" aria-pressed={on} onClick={toggle}>{on ? "Turn highlights off" : "Turn highlights on"}</button>
+      <button type="button" className="plf-btn" ref={btn} aria-expanded={open} aria-controls="plf-card" onClick={() => setOpen((v) => !v)}>{open ? "Hide details" : "Show details"}</button>
+      {open && <FlagCard items={items} id="plf-card" onClose={() => close(true)} />}
+    </div>
   );
+  // task #502 (dev-44 R11): the bar sits in 04's header row, next to the tables it controls (a portal into the slot QuarterSection draws). Until 04
+  // has drawn (it opens as it nears the screen) the bar stays here, so it is never lost; the card goes wherever the bar is.
+  return slot ? createPortal(barEl, slot) : barEl;
 }

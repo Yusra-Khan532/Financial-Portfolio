@@ -20,7 +20,8 @@ describe("the main button", () => {
     }
   });
   it("Ask FinLit AI is the shared second button with its icon; the navy of --action-primary is gone from it", () => {
-    expect(read("components/Layout.tsx")).toMatch(/<button type="button" className=\{buttonClass\("secondary", "md", "ai-top"\)\}.*aria-label="Ask FinLit AI"[^\n]*<Icon name="spark" \/><span>Ask FinLit AI<\/span><\/button>/);
+    // task #553: Ask FinLit AI is the one header's own button (components/header/SiteHeader.tsx AskAI, styles/flh.css), "AI" at 1430px and narrower
+    expect(read("components/header/SiteHeader.tsx")).toMatch(/className=\{"flh-b flh-ai" \+ \(member \? " is-member" : ""\)[^\n]*aria-label="Ask FinLit AI"/);
     // task #320 made the box golden: its colours may come from the gold tokens only; never --action-primary, a typed colour or its own corners
     for (const r of rules(strip(read("styles/ai-top.css"))).filter((x) => /\.ai-top/.test(x.sel))) {
       expect(r.body, r.sel).not.toMatch(/--action-primary|border-radius|#[0-9a-f]{3,8}\b|rgba?\(/i);
@@ -55,6 +56,9 @@ describe("the one selected look", () => {
     const bad: string[] = [];
     for (const { p, css } of ALL_CSS) for (const r of rules(css)) {
       if (!SELECTED.test(r.sel) || !/(btn|button|tab|pill|chip|seg|toggle|\ba\b|vbtn|\[role)/.test(r.sel) || /:not\(\[aria-(pressed|selected)/.test(r.sel)) continue;
+      // the one named exception: task #504 (developer file 45, S3 point 12) asks for "Saved: gold tint, gold edge, filled bookmark" on the Advanced screener's
+      // watchlist button, a saved mark rather than a selected tab
+      if (p.endsWith("styles/sx45.css") && /^:is\(\.sx-root \.scr-main, \.cz-modal:has\(table\.sx-t\)\) \.sxp-act \.btn\[aria-pressed="true"\]$/.test(r.sel.trim())) continue;
       const bg = r.body.match(/(?:^|;|\s)background(?:-color)?\s*:\s*([^;]+)/);
       if (bg && /var\(--(k\d|c\d|p-|pz-|pzr-|band-|ld-|x-tab|x-blue|va\b|rt-ag|mi-shares|dsc-teal|gp-teal|aq\b|gold\b|gold-soft)|#0e6471|#2a78d6/i.test(bg[1])) bad.push(`${p}: ${r.sel}`);
     }

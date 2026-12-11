@@ -14,6 +14,7 @@ import { HistoryCharts, HistoryTables } from "./pzr/History";
 import { Technical } from "./pzr/Technical";
 import "../../styles/prism-technical.css";
 import type { PrismReport } from "../../lib/prism";
+import { DiscDrop } from "../DiscDrop";
 
 export { istTime, LabelChip, StatusChip };
 export type { ReportActions };
@@ -60,8 +61,9 @@ export function PrismReportView({ report, actions = {}, example = false }: { rep
       <Peers report={report} />
       <Notes report={report} notes={review.notes} />
       <footer className="pzr-foot">
-        <div className="pzr-disc" role="note" aria-labelledby="pzr-disc-h"><h4 id="pzr-disc-h">Disclaimer</h4>
-          <p>{PRISM_DISCLAIMER}</p><p className="pzr-disc-n">{PRISM_NOTE} Information only, not investment advice.</p></div>
+        {/* tasks #593 / #627: the Disclaimer drop-down of every page (it was an open box); the text is unchanged, and printing opens it */}
+        <DiscDrop className="pzr-disc" tag="h4" lead="Information only, not investment advice.">
+          <p>{PRISM_DISCLAIMER}</p><p className="pzr-disc-n">{PRISM_NOTE} Information only, not investment advice.</p></DiscDrop>
       </footer>
     </article>
   );

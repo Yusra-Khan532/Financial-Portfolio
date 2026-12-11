@@ -1320,7 +1320,8 @@ async def _members_busy(redis) -> bool:
         return bool(await redis.exists(MEMBER_ACTIVE_KEY)) or bool(await redis.exists(VISITOR_WAITING_KEY))
     except Exception:
         return True                    # cannot tell: stay out of the members' way
-PRE_RETRY_SECONDS = 45 * 60         # a company whose calculation failed upstream (502) is tried again after this
+PRE_RETRY_SECONDS = 150 * 60        # a company whose calculation failed upstream (502) is tried again after this (1 Dec 2026: longer than the job's
+                                    # 2-hour gap, so one company that keeps failing never starts the job by itself)
 PRE_FAIL_SECONDS = 20 * 3600       # a company the data cannot rate is not tried again until the next night
 PRE_PAUSE_TRIES = 40               # times the nightly job waits for a member's calculation to finish before it gives that company up
 PRE_PROGRESS_KEY = "prism:pre:last"
@@ -1336,6 +1337,19 @@ STALE_REVENUE_SQL = ("(COALESCE(NULLIF(regexp_replace(COALESCE(p.report->'inputM
                      + " AND (p.report->'rating'->>'group' = 'INSURANCE' OR (p.status = 'NOT RATED' AND COALESCE(p.report->>'statementType', p.report->'inputMeta'->>'statementType') = 'consolidated')))")
 STALE_MAX = 300                    # --stale-not-rated recalculates at most this many companies per run (run it again for more)
 STALE_PAUSE = 1.0                  # seconds between two companies of that run, so the data provider is never hammered
+
+
+async def failed_skip(redis, statement: str) -> list:
+    """The companies left out for now because their calculation failed (prism:pre:fail:*: the data cannot rate them until the next night, or an upstream
+    failure retried after PRE_RETRY_SECONDS). The run and the job's probe use the same list, so a company that cannot be rated never keeps the job
+    starting again and again."""
+    skip: list = []
+    try:
+        async for key in redis.scan_iter(match=f"prism:pre:fail:{statement}:*", count=200):
+            skip.append((key.decode() if isinstance(key, bytes) else key).rsplit(":", 1)[1])
+    except Exception:
+        return []
+    return skip
 
 
 async def _pending(store, statement: str, days: int, limit: int, skip: list, stale_only: bool = False) -> list:
@@ -1411,12 +1425,7 @@ async def precompute(store, settings, *, limit: int = 800, max_minutes: float = 
     if not connected(settings):
         return {"status": "skipped", "reason": not_configured_reason(settings) or "not_configured"}
     redis = store.redis
-    skip: list = []
-    try:
-        async for key in redis.scan_iter(match=f"prism:pre:fail:{statement}:*", count=200):
-            skip.append((key.decode() if isinstance(key, bytes) else key).rsplit(":", 1)[1])
-    except Exception:
-        skip = []
+    skip = await failed_skip(redis, statement)
     if stale_not_rated:
         limit = min(limit, STALE_MAX)
     symbols = await _pending(store, statement, days, limit, skip, stale_only=stale_not_rated)

@@ -273,7 +273,7 @@ async def test_db_usage_endpoint_is_admin_only(app):  # noqa: F811
 
 
 async def test_metrics_after_a_quote_patch_are_the_same_from_redis_the_database_or_the_full_sections(ingested, monkeypatch):  # noqa: F811
-    import orjson
+    from finlit import jsonx
     from finlit.screener.compute import compute
     from finlit.screener.jobs import SECTIONS, refresh_metrics_for
     st = ingested
@@ -294,7 +294,7 @@ async def test_metrics_after_a_quote_patch_are_the_same_from_redis_the_database_
     assert from_pg == {k: json.loads(json.dumps(cut_input(k, full[k]))) for k in INPUT_SECTIONS}      # the cut made in SQL is the cut made in Python
     await st.redis.delete("mi:RELIANCE:consolidated")
     assert await refresh_metrics_for(st, [("RELIANCE", "consolidated")]) == 1                     # inputs from Postgres (price history cut inside the database)
-    assert await stored() == orjson.loads(orjson.dumps(want))
+    assert await stored() == jsonx.loads(jsonx.dumps(want))
     assert await st.redis.exists("mi:RELIANCE:consolidated")
 
     calls, real = [], type(st.pool).acquire
@@ -303,7 +303,7 @@ async def test_metrics_after_a_quote_patch_are_the_same_from_redis_the_database_
     monkeypatch.undo()
     assert not calls and set(got[("RELIANCE", "consolidated")]) == {"financials", "ratios", "ownership", "events", "stats", "price"}
     assert await refresh_metrics_for(st, [("RELIANCE", "consolidated")]) == 1
-    assert await stored() == orjson.loads(orjson.dumps(want))
+    assert await stored() == jsonx.loads(jsonx.dumps(want))
 
 
 async def test_a_full_load_stores_the_cached_inputs_and_a_prune_drops_them(ingested):  # noqa: F811
@@ -380,17 +380,17 @@ async def test_results_declarations_come_from_redis_while_the_feed_is_unchanged_
 
 async def test_search_quotes_rows_are_kept_in_redis_and_only_changed_companies_are_read(ingested):  # noqa: F811
     from finlit import search
-    import orjson
+    from finlit import jsonx
     import zlib
     st = ingested
     await st.redis.delete(search.RAW_KEY)
     first = await search._raw_rows(st)
-    state = orjson.loads(zlib.decompress(await st.redis.get(search.RAW_KEY)))
+    state = jsonx.loads(zlib.decompress(await st.redis.get(search.RAW_KEY)))
     assert len(first) > 5000
     async with st.pool.acquire() as conn:
         await conn.execute("UPDATE scores SET price = 123.45, changed_at = now() WHERE symbol = 'RELIANCE'")
     second = await search._raw_rows(st)
-    after = orjson.loads(zlib.decompress(await st.redis.get(search.RAW_KEY)))
+    after = jsonx.loads(zlib.decompress(await st.redis.get(search.RAW_KEY)))
     assert after["full_at"] == state["full_at"]                                                    # a delta, not a rebuild of everything
     assert {r["symbol"]: r for r in second}["RELIANCE"]["sp"] == 123.45 and [r["symbol"] for r in second] == [r["symbol"] for r in first]
     await st.redis.delete(search.RAW_KEY)

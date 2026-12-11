@@ -363,6 +363,25 @@ class DashUi(BaseModel):
     hidden: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]{1,24}$")]] = Field(default_factory=list, max_length=30)
 
 
+# task #616 (dashboard packs of 8 Dec 2026, pack 00): the dashboard's 14 numbered sections in the member's order, which are hidden, which half sections
+# are made full width, the "Set up for" persona ("own" once changed by hand), Compact / Detailed, "In plain words", the tab Your money opens on and
+# whether the first-visit tour was seen. The frontend uses the same names (lib/fdLayout.ts).
+FdId = Literal["money", "alerts", "news", "market", "sectors", "flows", "global", "heat", "week", "funds", "income", "screens", "learn", "tools"]
+
+
+class DashLayout(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    person: Literal["start", "long", "daily", "funds", "research", "income", "own"] = "long"
+    order: List[FdId] = Field(default_factory=list, max_length=14)
+    hidden: List[FdId] = Field(default_factory=list, max_length=14)
+    wide: List[FdId] = Field(default_factory=list, max_length=14)
+    density: Literal["compact", "detailed"] = "detailed"
+    explain: bool = False
+    tab: Literal["all", "eq", "mf", "etf", "watch"] = "all"
+    tour: bool = False
+    alertsOpen: bool = False   # task #616 (pack 03): Alerts left open by the member (it opens by itself on a new alert either way)
+
+
 class PrefsIn(BaseModel):
     theme: Optional[Literal["light", "dark"]] = None
     palette: Literal["gold", "champagne", "bronze", "graphite", "midnight", "emerald"] = "gold"
@@ -392,6 +411,14 @@ class PrefsIn(BaseModel):
     aiMemory: bool = True   # task #349 PR 2: FinLit AI keeps the member's questions for 180 days (ask/memory.py); false writes nothing new
     # task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid), so it stays hidden on every device
     hiddenBlocks: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$")]] = Field(default_factory=list, max_length=40)
+    # F&O Academy (Learn, 27 Nov 2026): lessons marked done (lesson ids), quiz scores "<lesson>:<highest score>:<questions>" and the lesson opened
+    # last, so progress and "Continue where you left off" follow the member to every device (frontend lib/academy.ts uses the same patterns)
+    academyDone: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9-]{0,47}$")]] = Field(default_factory=list, max_length=120)
+    academyQuiz: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9-]{0,47}:[0-9]:[1-9]$")]] = Field(default_factory=list, max_length=120)
+    academyLast: Optional[Annotated[str, StringConstraints(pattern=r"^(?:[a-z0-9][a-z0-9-]{0,47})?$")]] = None
+    # task #499 (developer file 43, Part G): where the menu sits for this member, the side menu (the default) or the top bar, so it follows them to every device
+    navPosition: Literal["side", "top"] = "side"
+    dashLayout: Optional[DashLayout] = None   # task #616: the dashboard's sections, persona, width, density, "In plain words" and the tour
 
 
 # ------------------------------------------------------------------ helpers
@@ -1338,6 +1365,18 @@ async def feed(request: Request, kind: str = Query("news", pattern=FEED_KINDS), 
     `kind` may name several kinds (`news,result`: the News & filings page). `filed=true` leaves out the results calendar's dates, so only
     filings are returned. `topic` keeps one or more FinLit topics (`orders,deals`); `category` one exchange category. `before` with
     `before_id` continues a list from its last item (date and id), so a busy day cut by `limit` is not skipped."""
+    if not manual:   # the same public list for every visitor: one database read per FEED_TTL seconds (finlit/hotcache.py, 9 Dec 2026)
+        from ..hotcache import CACHE, FEED_STALE, FEED_TTL, query_key
+        body = await CACHE.get(query_key("feed", request.query_params.multi_items()), FEED_TTL,
+                               lambda: _feed_body(request, kind, symbol, q, upcoming, manual, limit, before, before_id, filed, topic, category, from_date, to_date),
+                               stale=FEED_STALE)
+    else:            # the console's own list of what administrators added: always read fresh
+        body = await _feed_body(request, kind, symbol, q, upcoming, manual, limit, before, before_id, filed, topic, category, from_date, to_date)
+    return Response(content=body, media_type="application/json", headers={"Cache-Control": "public, max-age=60, stale-while-revalidate=300"})
+
+
+async def _feed_body(request: Request, kind: str, symbol: str, q: str, upcoming: bool, manual: bool, limit: int, before: Optional[_date],
+                     before_id: Optional[int], filed: bool, topic: str, category: str, from_date: Optional[_date], to_date: Optional[_date]) -> bytes:
     where, args = _feed_filters(kind, symbol, q, filed, topic, category)
     windowed = from_date is not None and to_date is not None and 0 <= (to_date - from_date).days <= 62
     if limit > 200 and not windowed:
@@ -1362,23 +1401,27 @@ async def feed(request: Request, kind: str = Query("news", pattern=FEED_KINDS), 
            + " AND ".join(where) + f" ORDER BY {order} LIMIT ${len(args)}")
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch(sql, *args)
-    return Response(content=json.dumps({"items": [feed_json(r) for r in rows]}), media_type="application/json",
-                    headers={"Cache-Control": "public, max-age=60, stale-while-revalidate=300"})
+    return json.dumps({"items": [feed_json(r) for r in rows]}).encode()
 
 
 @router.get("/feed/sentiment")
 async def feed_sentiment(request: Request, symbol: str = Query(..., max_length=20)):
     """Public. Task #365: the sentiment of one company's scored filings and news of the last two years (date, link, title, score, band, state; a routine
-    filing has no score and the band "routine"; an item with no words to read is left out), so the
+    filing has no score and the band "routine"; a Not scored item has status "not_scored" and no score or band), so the
     company report's News and filings section can show each item's score next to its own announcements (matched by link, else date and title)."""
     sym = symbol.strip().upper()
     if not SYMBOL.match(sym):
         raise fail(400, "invalid_symbol")
     async with request.app.state.store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT f.item_date, f.link, f.title, s.score AS s_score, s.state AS s_state FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id "
-                                "WHERE f.symbol = $1 AND f.item_date >= current_date - 730 AND s.state <> 'empty' ORDER BY f.item_date DESC, f.id DESC LIMIT 1500", sym)
-    items = [{"date": r["item_date"].isoformat(), "link": r["link"], "title": r["title"], **(_sentiment_json(r) or {})} for r in rows]
-    return Response(content=json.dumps({"items": items}), media_type="application/json",
+        rows = await conn.fetch("SELECT f.item_date, f.link, f.title, s.score AS s_score, s.state AS s_state, s.content_source AS s_source, s.pos AS s_pos, "
+                                "s.neu AS s_neu, s.neg AS s_neg, s.facts AS s_facts FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id "
+                                "WHERE f.symbol = $1 AND f.item_date >= current_date - 730 ORDER BY f.item_date DESC, f.id DESC LIMIT 1500", sym)
+    # Task #469 (v1.1 Section 11): every item is a document block with its status and content source; label, probs and confidence are null unless
+    # it was Scored; a Not scored item has no score and no band (the page shows no chip). The aggregate counts Scored items only (n_scored, n_total).
+    from ..sentiment import aggregate, document_block
+    blocks = [document_block(r) for r in rows]
+    items = [{"date": r["item_date"].isoformat(), "link": r["link"], "title": r["title"], **b} for r, b in zip(rows, blocks)]
+    return Response(content=json.dumps({"items": items, "aggregate": aggregate(blocks)}), media_type="application/json",
                     headers={"Cache-Control": "public, max-age=300, stale-while-revalidate=900"})
 
 
@@ -1431,6 +1474,7 @@ async def feed_create(request: Request, body: FeedIn, ctx: Ctx = Depends(admin_c
         from ..feed import topic_of
         new_id = await conn.fetchval(f"INSERT INTO feed_items ({FEED_COLS}, topic) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id",  # nosec B608
                                      *[getattr(body, c) for c in FEED_COLS.split(", ")], topic_of(body.kind, body.category, body.title))
+    _drop_cached("feed")
     await audit(request.app.state.store.pool, ctx.user_id, "feed_added", str(new_id), ip_of(request), kind=body.kind)
     return {"id": new_id}
 
@@ -1439,6 +1483,7 @@ async def feed_create(request: Request, body: FeedIn, ctx: Ctx = Depends(admin_c
 async def feed_delete(request: Request, fid: int, ctx: Ctx = Depends(admin_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("DELETE FROM feed_items WHERE id = $1", fid)
+    _drop_cached("feed")
     await audit(request.app.state.store.pool, ctx.user_id, "feed_removed", str(fid), ip_of(request))
     return {"status": "deleted"}
 
@@ -1514,7 +1559,13 @@ IPO_COLS = "name, symbol, kind, sector, open_date, close_date, listing_date, pri
 
 @router.get("/ipos")
 async def list_ipos(request: Request):
-    """Public. Nearest first: open and upcoming issues, then the recent past."""
+    """Public. Nearest first: open and upcoming issues, then the recent past. One database read per IPOS_TTL seconds for every visitor (finlit/hotcache.py)."""
+    from ..hotcache import CACHE, IPOS_STALE, IPOS_TTL
+    body = await CACHE.get("ipos", IPOS_TTL, lambda: _ipos_body(request), stale=IPOS_STALE)
+    return Response(content=body, media_type="application/json", headers={"Cache-Control": "public, max-age=120, stale-while-revalidate=600"})
+
+
+async def _ipos_body(request: Request) -> bytes:
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT id, name, symbol, kind, sector, open_date, close_date, listing_date, price_low, price_high, lot_size, issue_size_cr, listing_price, note, link, details, updated_at, source "
                                 "FROM ipos ORDER BY open_date DESC LIMIT 300")   # not `raw`: it is for later features, not for the page
@@ -1527,8 +1578,13 @@ async def list_ipos(request: Request):
             logging.getLogger("finlit.ipos").warning("IPO calendar not completed from the IPO record", exc_info=True)
         from ..ipoapi import settle                # task #329: closed 15 days or more with no listing date -> not listed
         items = settle(items, today)
-    return Response(content=json.dumps({"ipos": items}, default=str), media_type="application/json",
-                    headers={"Cache-Control": "public, max-age=120, stale-while-revalidate=600"})
+    return json.dumps({"ipos": items}, default=str).encode()
+
+
+def _drop_cached(prefix: str) -> None:
+    """An administrator changed a public list: its cached answers go at once, so the next visit reads the change (finlit/hotcache.py)."""
+    from ..hotcache import CACHE
+    CACHE.drop(prefix)
 
 
 @router.post("/admin/ipos", status_code=201)
@@ -1536,6 +1592,7 @@ async def ipo_create(request: Request, body: IpoIn, ctx: Ctx = Depends(admin_ctx
     async with request.app.state.store.pool.acquire() as conn:
         new_id = await conn.fetchval(f"INSERT INTO ipos ({IPO_COLS}) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id",  # nosec B608 - fixed column list
                                      *[getattr(body, c) for c in IPO_COLS.split(", ")])
+    _drop_cached("ipos")
     await audit(request.app.state.store.pool, ctx.user_id, "ipo_added", str(new_id), ip_of(request), name=body.name)
     return {"id": new_id}
 
@@ -1548,6 +1605,7 @@ async def ipo_update(request: Request, iid: int, body: IpoIn, ctx: Ctx = Depends
         done = await conn.fetchval(f"UPDATE ipos SET {sets}, updated_at = now() WHERE id = $1 RETURNING id", iid, *[getattr(body, c) for c in cols])  # nosec B608 - fixed column list
     if done is None:
         raise fail(404, "not_found")
+    _drop_cached("ipos")
     await audit(request.app.state.store.pool, ctx.user_id, "ipo_changed", str(iid), ip_of(request), name=body.name)
     return {"status": "saved"}
 
@@ -1556,6 +1614,7 @@ async def ipo_update(request: Request, iid: int, body: IpoIn, ctx: Ctx = Depends
 async def ipo_delete(request: Request, iid: int, ctx: Ctx = Depends(admin_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("DELETE FROM ipos WHERE id = $1", iid)
+    _drop_cached("ipos")
     await audit(request.app.state.store.pool, ctx.user_id, "ipo_removed", str(iid), ip_of(request))
     return {"status": "deleted"}
 

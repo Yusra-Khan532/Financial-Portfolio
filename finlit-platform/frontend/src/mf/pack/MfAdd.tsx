@@ -6,7 +6,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { apiGet } from "../../lib/api";
 import { useMfWrites, type Fund } from "../../lib/mfPortfolio";
+import { dateFormat } from "../../lib/format";
 import "../../components/clearportfolio.css";
+import { capFirst } from "../../lib/dots";
 
 export type FundHit = Fund & { category?: string | null };
 export type FundGroup = { key: string; name: string; amc: string; category: string; variants: FundHit[]; plans: string[]; options: string[] };
@@ -20,7 +22,7 @@ export const searchFunds = (q: string): Promise<{ groups: FundGroup[]; total: nu
   apiGet<FundSearch>(`/api/mf/search?q=${encodeURIComponent(q)}&limit=${SEARCH_FUNDS}`)
     .then((r) => ({ groups: groupFunds(r.items.flatMap((f) => f.variants)), total: r.total }));
 /** "30 of 112 funds shown · keep typing to narrow" when the box shows fewer than match; nothing when every match is shown. Exported for tests. */
-export const moreLine = (shown: number, total: number) => (total > shown ? `${shown} of ${total} funds shown · keep typing to narrow` : "");
+export const moreLine = (shown: number, total: number) => (total > shown ? `${shown} of ${total} funds shown · Keep typing to narrow` : "");
 
 const PLAN_ORDER = ["Regular", "Direct"];
 const optionRank = (o: string) => (/^growth$/i.test(o) ? 0 : /growth/i.test(o) ? 1 : /payout/i.test(o) ? 2 : /reinvest/i.test(o) ? 3 : 4);
@@ -48,8 +50,8 @@ export function groupFunds(items: FundHit[]): FundGroup[] {
 /** "8 plans and options: Regular or Direct · Growth or IDCW" (the options folded to Growth / IDCW for the line). Exported for tests. */
 export function variantsLine(g: FundGroup): string {
   const n = g.variants.length, kinds = [...new Set(g.options.map((o) => (/idcw|dividend|payout|reinvest/i.test(o) ? "IDCW" : /growth/i.test(o) ? "Growth" : o)))];
-  if (n === 1) return `${g.plans[0]} · ${g.options[0]}`;
-  return `${n} plans and options: ${g.plans.join(" or ")} · ${kinds.join(" or ")}`;
+  if (n === 1) return `${g.plans[0]} · ${capFirst(g.options[0])}`;
+  return `${n} plans and options: ${g.plans.join(" or ")} · ${capFirst(kinds.join(" or "))}`;
 }
 
 /** The scheme for a plan and option, if AMFI lists it. Exported for tests. */
@@ -93,7 +95,7 @@ export function FundGroupSearch({ onPick, label = "Search a mutual fund by name 
           {err && <li className="none">{err}</li>}
           {!err && !busy && !groups.length && <li className="none">No fund matches “{q}”.</li>}
           {groups.map((g) => <li key={g.key} role="option" aria-selected="false"><button type="button" onClick={() => { onPick(g); setQ(""); setGroups([]); }}>
-            <b>{g.name}</b><small>{g.amc}{g.category ? ` · ${g.category}` : ""}</small><small className="mfa-vars">{variantsLine(g)}</small></button></li>)}
+            <b>{g.name}</b><small>{g.amc}{g.category ? ` · ${capFirst(g.category)}` : ""}</small><small className="mfa-vars">{variantsLine(g)}</small></button></li>)}
           {!err && more && <li className="none">{more}</li>}
         </ul>)}
     </div>
@@ -109,7 +111,7 @@ function Choice({ name, legend, values, value, onChange }: { name: string; legen
 }
 
 /** The small step after a pick: plan, option, and the optional buy. */
-export function PlanOptionDialog({ g, onClose, onDone }: { g: FundGroup; onClose: () => void; onDone: (msg: string) => void }) {
+export function PlanOptionDialog({ g, pf, onClose, onDone }: { g: FundGroup; /** task #493 (A2): the platform the buy goes to */ pf: string; onClose: () => void; onDone: (msg: string) => void }) {
   const w = useMfWrites(), id = useId();
   const [pick, setPick] = useState(() => firstPick(g)), [qty, setQty] = useState(""), [nav, setNav] = useState(""), [on, setOn] = useState(""), [err, setErr] = useState("");
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose]);
@@ -121,7 +123,7 @@ export function PlanOptionDialog({ g, onClose, onDone }: { g: FundGroup; onClose
     const b = buyOf(qty, nav, on);
     if (!b.ok) { setErr(b.why); return; }
     try {
-      const r = await w.add.mutateAsync(b.lot ? { code: v.code, ...b.lot } : { code: v.code, follow: true });
+      const r = await w.add.mutateAsync(b.lot ? { code: v.code, ...b.lot, pf } : { code: v.code, follow: true });
       onDone(r.merged ? "That fund is already in your list." : `${g.name} (${v.plan}, ${v.option}) added.`); onClose();
     } catch (x) { setErr(errText(x)); }
   };
@@ -129,7 +131,7 @@ export function PlanOptionDialog({ g, onClose, onDone }: { g: FundGroup; onClose
     <div className="cpf-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="cpf-dlg mfa-dlg" role="dialog" aria-modal="true" aria-labelledby={id}>
         <h2 id={id}>Add {g.name}</h2>
-        <p>{g.amc}{g.category ? ` · ${g.category}` : ""}. Pick the plan and option you hold; each is its own ISIN.</p>
+        <p>{g.amc}{g.category ? ` · ${capFirst(g.category)}` : ""}. Pick the plan and option you hold; each is its own ISIN.</p>
         {g.plans.length > 1 ? <Choice name={id + "p"} legend="Plan" values={g.plans} value={pick.plan} onChange={setPlan} /> : <p className="mfa-one"><b>Plan</b> {pick.plan}</p>}
         {opts.length > 1 ? <Choice name={id + "o"} legend="Option" values={opts} value={pick.option} onChange={(option) => setPick((p) => ({ ...p, option }))} /> : <p className="mfa-one"><b>Option</b> {pick.option}</p>}
         <div className="mfa-buy">
@@ -137,7 +139,9 @@ export function PlanOptionDialog({ g, onClose, onDone }: { g: FundGroup; onClose
           <label>Average buy NAV <small>optional</small><input inputMode="decimal" placeholder="₹" value={nav} onChange={(e) => setNav(e.target.value)} /></label>
           <label>Bought on <small>optional</small><input type="date" value={on} onChange={(e) => setOn(e.target.value)} /></label>
         </div>
-        <p className="mfa-note">{v ? `${v.plan} · ${v.option}${v.navDate ? ` · NAV of ${new Date(v.navDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : ""}.` : "This plan has no such option."} Leave the three boxes empty to follow the fund; add units any time after.</p>
+        <p className="mfa-note">{v ? `${v.plan} · ${capFirst(v.option)}${v.navDate ? ` · NAV of ${dateFormat({ day: "numeric", month: "short" }).format(new Date(v.navDate))}` : ""}.` : "This plan has no such option."} Leave the three boxes empty to follow the fund; add units any time after.</p>
+        {/* task #629: what the three boxes give at once: the fund's XIRR, worked out by FinLit when the fund is added */}
+        <p className="mfa-note mfa-xirr">With all three, FinLit works out the fund’s XIRR (a yearly return on your dated buys) as soon as you add it.</p>
         {err && <p className="cpf-err" role="alert">{err}</p>}
         <div className="cpf-row"><button type="button" className="cpf-keep" onClick={onClose}>Cancel</button><button type="button" className="cpf-go mfu-go" onClick={add} disabled={w.add.isPending}>{w.add.isPending ? "Adding…" : "Add fund"}</button></div>
       </div>
@@ -150,7 +154,7 @@ const blank = (n: number): Row => ({ n, g: null, plan: "", option: "", qty: "" }
 export const SEVERAL_ROWS = 5, SEVERAL_MAX = 20;
 
 /** "Add several": a table, one fund a row, each with its plan, option and optional units; added together, one after another. */
-export function AddSeveralDialog({ onClose, onDone, room }: { onClose: () => void; onDone: (msg: string) => void; room?: number }) {
+export function AddSeveralDialog({ pf, onClose, onDone, room }: { /** task #493 (A2) */ pf: string; onClose: () => void; onDone: (msg: string) => void; room?: number }) {
   const w = useMfWrites(), id = useId(), next = useRef(SEVERAL_ROWS);
   const [rows, setRows] = useState<Row[]>(() => Array.from({ length: SEVERAL_ROWS }, (_, i) => blank(i))), [busy, setBusy] = useState(false), [err, setErr] = useState("");
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape" && !busy) onClose(); }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose, busy]);
@@ -166,7 +170,7 @@ export function AddSeveralDialog({ onClose, onDone, room }: { onClose: () => voi
     for (const r of filled) {
       const v = variantOf(r.g!, r.plan, r.option);
       if (!v) { failed.push(`${r.g!.name}: pick a plan and option`); continue; }
-      try { const q = numOf(r.qty); const x = await w.add.mutateAsync(q != null ? { code: v.code, units: String(q) } : { code: v.code, follow: true }); if (x.merged) merged++; else added++; }
+      try { const q = numOf(r.qty); const x = await w.add.mutateAsync(q != null ? { code: v.code, units: String(q), pf } : { code: v.code, follow: true }); if (x.merged) merged++; else added++; }
       catch (e) { failed.push(`${r.g!.name}: ${errText(e)}`); }
     }
     setBusy(false);
@@ -219,6 +223,6 @@ export function useFundGroupResults(q: string): { items: { id: string; title: st
     return () => { live = false; clearTimeout(t); };
   }, [q]);
   // the box's own last line says "30 of 112 funds shown · keep typing to narrow"; given only when some matches are not shown
-  return { items: st.groups.map((g) => ({ id: g.key, title: g.name, sub: `${g.amc}${g.category ? ` · ${g.category}` : ""}`, line: variantsLine(g) })), loading, error: st.error,
+  return { items: st.groups.map((g) => ({ id: g.key, title: g.name, sub: `${g.amc}${g.category ? ` · ${capFirst(g.category)}` : ""}`, line: variantsLine(g) })), loading, error: st.error,
     total: st.total > st.groups.length ? st.total : null };
 }

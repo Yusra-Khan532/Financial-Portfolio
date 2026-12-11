@@ -24,10 +24,13 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
       <div className="lock" style={{ "--tc": `var(${t.tc})` } as React.CSSProperties}>
         <div className="lock-card">
           <div className="lk-ic"><Icon name="lock" /></div>
-          <span className={"tier " + look}><Icon name={t.ic} />{t.n} plan</span>
+          {/* task #542 R3 and item 16: a plan tag carries a lock, never a crown */}
+          <span className={"tier " + look}><Icon name="lock" />{t.n} plan</span>
           <h4 aria-level={2}>{title}</h4>
           <ul>{points.map((p) => <li key={p}><Icon name="check" /><span>{p}</span></li>)}</ul>
-          <button className="btn" onClick={() => upgrade(tier, `${title} is part of ${t.n}.`)}>
+          {/* task #542 follow-up: the card's one action is the main (primary) button, so dark mode keeps its green fill; as a plain .btn the dark theme's
+              .btn:not(.primary) rule painted it the card's own colour */}
+          <button type="button" className="btn primary" onClick={() => upgrade(tier, `${title} is part of ${t.n}.`)}>
             Unlock with {t.n} <Icon name="arrow" />
           </button>
           <span className="sub">Pricing at launch · <Link to="/plans">Compare plans</Link></span>
@@ -39,4 +42,21 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
 
 export function TierChip({ tier }: { tier: PlanGate }) {
   return <span className={"tier " + shownTier(tier)}>{TIER[tier]?.n ?? planName(tier)}</span>;
+}
+
+/** Task #542 item 16: true when what a plan tag labels is locked for this reader (the rule of Gate and LockTier: not the free example company, and a
+ *  plan the reader does not have). Every plan tag on a tool asks this, so a member whose plan includes the tool never sees "Gold" on it. */
+export function usePlanLocked(tier: PlanGate | null | undefined): boolean {
+  let ui: ReturnType<typeof useUI> | null = null;
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- called once on every render; the try only catches a missing provider
+  try { ui = useUI(); } catch { ui = null; }   // a part a test renders on its own has no plan: it reads as a visitor's
+  const open = useContext(OpenAccess);
+  return !!tier && !open && !(typeof ui?.has === "function" && ui.has(tier));   // no plan to ask (a test's partial mock): read as a visitor's
+}
+
+/** Task #502 (dev pack 44, R8: "Show tier labels only where something is locked"): the company report's plan label, drawn only when what it labels is
+ *  locked for this reader, with the same rule as Gate (not the free example company, and a plan the reader does not have). Who sees what is unchanged. */
+export function LockTier({ tier }: { tier: PlanGate }) {
+  // task #542 item 16: the tag carries a lock, since it is only ever drawn on something locked
+  return usePlanLocked(tier) ? <span className={"tier " + shownTier(tier)}><Icon name="lock" />{TIER[tier]?.n ?? planName(tier)}</span> : null;
 }

@@ -23,7 +23,8 @@ describe("page titles (task #310)", () => {
     for (const f of walk(SRC, /\.tsx$/)) {
       const t = readFileSync(f, "utf8");
       for (const m of t.matchAll(/<h1\b[^>]*>/g)) {
-        if (/sr-only|ui-title|titleCls/.test(m[0])) continue;
+        // p1-h1: a Phase 1 page's title (task #621), the same page-title size and serif from the tokens (p1/*/*.css); Phase 1 parts carry only p1 classes
+        if (/sr-only|ui-title|titleCls|"p1-h1"/.test(m[0])) continue;
         bad.push(`${relative(SRC, f)}: ${m[0].slice(0, 80)}`);
       }
       // a title never sets its own size inline again
@@ -61,11 +62,12 @@ describe("page titles (task #310)", () => {
 describe("H2 and H3 (task #310)", () => {
   // every rule whose selectors all end in an h2 or h3 element and that sets a size uses the role tokens (the print layout .pp keeps pt sizes)
   const END = /(?:^|[\s>+~(])(h2|h3)(?:[.#:[][^\s>+~]*)?\)?\s*$/;
-  const ROLE = /var\(--ui-fs-h2\)|var\(--ui-fs-h2-marketing\)|var\(--ui-fs-h3\)|var\(--fs-label\)/;
+  const ROLE = /var\(--ui-fs-h2\)|var\(--ui-fs-h2-marketing\)|var\(--ui-fs-h2-compact\)|var\(--ui-fs-h3\)|var\(--fs-label\)/;
   it("every heading rule sizes its h2 / h3 with the role tokens", () => {
     const bad: string[] = [];
     for (const f of walk(SRC, /\.css$/)) {
       if (/stress\/stresslab\.css$/.test(f)) continue;   // the Stress Lab's own document styles (scoped to its frame)
+      if (/content\/blog594\/blog594\.css$/.test(f)) continue;   // the blog's own sheet from the 7 Dec handoff (task #594, scoped under .blg): its print sheet keeps pt sizes
       const t = noComments(readFileSync(f, "utf8"));
       for (const m of t.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
         const sels = m[1].trim().split(/,(?![^()]*\))/).map((s) => s.trim()).filter(Boolean);

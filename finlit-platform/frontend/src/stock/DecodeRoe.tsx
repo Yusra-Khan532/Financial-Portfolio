@@ -14,6 +14,7 @@ import {
   type Basis, type TableRow, type View, type Why,
 } from "../lib/dupontDeep";
 import { MINUS, nf } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 const sg = (v: number, d: number) => (v < 0 ? MINUS : "") + nf(v, d);
 const DIGITS: Record<string, number> = { margin: 2, turnover: 2, multiplier: 2, roa: 1, roe: 1, normRoe: 1, oneOff: 0 };
@@ -137,14 +138,14 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         </> },
         { key: "roa", label: "ROE and ROA", content: <>
       <div className="card dp-card">
-        <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>ROE and ROA by year</h3><span className="s">{basis === "average" ? "Average balances" : "Year-end balances"} · {view} figures</span></div>
+        <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>ROE and ROA by year</h3><span className="s">{basis === "average" ? "Average balances" : "Year-end balances"} · {capFirst(view)} figures</span></div>
         <HScroll className="" label="ROE and ROA table">
           <table className="dp-t">
             <caption className="sr-only">Net margin, asset turnover, equity multiplier, ROA, reported and normalized ROE and one-off share, by year</caption>
-            <thead><tr><th scope="col">Measure</th>{years.map((y) => <th scope="col" key={y.period}>{y.label}{y.fellBack ? <sup title="Average balances are not possible for this year, so its year-end figures are used">†</sup> : ""}</th>)}</tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Measure</th>{years.map((y) => <th scope="col" key={y.period}>{y.label}{y.fellBack ? <sup title="Average balances are not possible for this year, so its year-end figures are used">†</sup> : ""}</th>)}</tr></thead>
             <tbody>{rows.map((row) => (
               <tr key={row.key} className={(row.emphasis ? "tot " : "") + (row.sub ? "sub" : "")}>
-                <th scope="row">{row.label}</th>{row.values.map((v, i) => <td key={years[i].period}>{fmtCell(row, v, i)}</td>)}
+                <th scope="row" className="fp-l">{row.label}</th>{row.values.map((v, i) => <td key={years[i].period}>{fmtCell(row, v, i)}</td>)}
               </tr>))}</tbody>
           </table>
         </HScroll>
@@ -178,7 +179,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         </> },
         { key: "say", label: "What the figures say", content: <>
       <div className="card dp-card">
-        <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>What the ROE figures say</h3><span className="s">Descriptive only · reported figures</span></div>
+        <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>What the ROE figures say</h3><span className="s">Descriptive only · Reported figures</span></div>
         {ins.cards.length ? <div className="dp-ins" role="list">{ins.cards.map((c) => (
           <details className="dp-insc xdd" role="listitem" key={c.id}><summary><b>{c.text}</b><DropChev /></summary><ul>{c.evidence.map((e, i) => <li key={i}>{e}</li>)}</ul></details>))}</div>
           : <p className="faint">{mv ? "None of the observation rules applies to this range." : "Needs at least two years with margin, turnover, multiplier and a meaningful ROE."}</p>}
@@ -187,7 +188,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         </> },
         { key: "ext", label: "Extended DuPont", content: <>
       <div className="card dp-card">
-        <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Extended DuPont: tax, interest or operations?</h3><span className="s">{wf.ok ? `${wf.from} to ${wf.to} · reported figures` : "Five factors"}</span></div>
+        <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Extended DuPont: tax, interest or operations?</h3><span className="s">{wf.ok ? `${wf.from} to ${wf.to} · Reported figures` : "Five factors"}</span></div>
         {wf.ok ? (<>
           <p className="dp-eq"><b>ROE</b> = <span className="dp-ch">Tax burden</span> × <span className="dp-ch">Interest burden</span> × <span className="dp-ch">EBIT margin</span> × <span className="dp-ch">Asset turnover</span> × <span className="dp-ch">Equity multiplier</span></p>
           <Waterfall ariaLabel={`ROE bridge from ${wf.from} to ${wf.to}: ${nf(wf.start, 1)} per cent to ${nf(wf.end, 1)} per cent. ${wf.steps.map((s) => `${s.label} ${s.pp >= 0 ? "adds" : "takes away"} ${nf(Math.abs(s.pp), 1)} percentage points`).join(", ")}`}
@@ -198,9 +199,9 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
           <HScroll className="" label="ROE bridge table">
             <table className="dp-t">
               <caption className="sr-only">Contribution of each factor to the change in ROE from {wf.from} to {wf.to}</caption>
-              <thead><tr><th scope="col">Factor</th><th scope="col">{wf.from}</th><th scope="col">{wf.to}</th><th scope="col">Adds to ROE</th></tr></thead>
-              <tbody>{wf.steps.map((s) => <tr key={s.key}><th scope="row">{s.label}</th><td>{s.key === "ebitMargin" ? nf(s.first * 100, 2) + "%" : nf(s.first, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td>{s.key === "ebitMargin" ? nf(s.last * 100, 2) + "%" : nf(s.last, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td className={"ch " + (s.pp > 0 ? "up" : s.pp < 0 ? "down" : "")}>{s.pp > 0 ? "▲ +" : s.pp < 0 ? "▼ " + MINUS : ""}{nf(Math.abs(s.pp), 1)} pp</td></tr>)}
-                <tr className="tot"><th scope="row">Change in ROE</th><td>{sg(wf.start, 1)}%</td><td>{sg(wf.end, 1)}%</td><td>{wf.end - wf.start > 0 ? "+" : wf.end - wf.start < 0 ? MINUS : ""}{nf(Math.abs(wf.end - wf.start), 1)} pp</td></tr></tbody>
+              <thead><tr><th scope="col" className="fp-l">Factor</th><th scope="col">{wf.from}</th><th scope="col">{wf.to}</th><th scope="col">Adds to ROE</th></tr></thead>
+              <tbody>{wf.steps.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th><td>{s.key === "ebitMargin" ? nf(s.first * 100, 2) + "%" : nf(s.first, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td>{s.key === "ebitMargin" ? nf(s.last * 100, 2) + "%" : nf(s.last, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td className={"ch " + (s.pp > 0 ? "up" : s.pp < 0 ? "down" : "")}>{s.pp > 0 ? "▲ +" : s.pp < 0 ? "▼ " + MINUS : ""}{nf(Math.abs(s.pp), 1)} pp</td></tr>)}
+                <tr className="tot"><th scope="row" className="fp-l">Change in ROE</th><td>{sg(wf.start, 1)}%</td><td>{sg(wf.end, 1)}%</td><td>{wf.end - wf.start > 0 ? "+" : wf.end - wf.start < 0 ? MINUS : ""}{nf(Math.abs(wf.end - wf.start), 1)} pp</td></tr></tbody>
             </table>
           </HScroll>
           <p className="faint dp-note">{wf.note} Pre-tax profit includes exceptional items. Contributions are rounded to one decimal, so they can differ from the total by 0.1.</p>
@@ -209,7 +210,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         </> },
         { key: "whatif", label: "What-if calculator", crown: "Key view", content: <>
       <div className="card dp-card">
-        <div className="card-h"><h3><span className="ci"><Icon name="gauge" /></span>What-if calculator</h3><span className="s">{start ? `Starts at ${start.year.label} · ${basis === "average" ? "average" : "year-end"} balances` : "Needs a year with all three factors"}</span></div>
+        <div className="card-h"><h3><span className="ci"><Icon name="gauge" /></span>What-if calculator</h3><span className="s">{start ? `Starts at ${start.year.label} · ${basis === "average" ? "Average" : "Year-end"} balances` : "Needs a year with all three factors"}</span></div>
         {cur && start && rng ? (<>
           <div className="dp-sliders">
             <Slider id={uid + "-m"} label="Net margin" value={cur.m} min={rng.m[0]} max={rng.m[1]} step={0.1} fmt={(v) => `${nf(v, 1)}%`} onChange={(v) => setSim({ ...cur, m: clampTo(v, rng.m) })} />

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #407 (26 Nov 2026): the landing page from the team's go-live pack (finlit-landing-golive-26nov.zip). These tests hold the page to the pack:
-// its sections in order, its data (six areas, 40 tools, five plans and their prices), links that all lead to real pages, the interactive parts working
+// its sections in order, its data (six areas, 42 tools since task #527, 43 since task #528 added News sentiments, 44 since task #553 added News Journal, five plans and their prices), links that all lead to real pages, the interactive parts working
 // on the site's own data, and nothing left behind when the visitor leaves the page.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -8,8 +8,12 @@ import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { GoLiveMarkup } from "./GoLiveMarkup";
 import { initGoLive } from "./golive";
-import { AREAS, PLANS, CLIPS } from "./goliveData";
+import { AREAS, PLANS, CLIPS, TOOL_COUNT, roundedCount } from "./goliveData";
 import { checkText } from "../../scripts/check-ui.mjs";
+
+// task #553: prices follow lib/config SHOW_PRICES (off until paid plans launch); these tests draw the table with prices on, as the switch brings
+// them back (golive553.test.tsx holds the off state)
+vi.mock("../lib/config", () => ({ SHOW_PRICES: true }));
 
 const src = (p: string) => readFileSync(join(__dirname, p), "utf8");
 const TOUR = { src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" };
@@ -30,15 +34,16 @@ beforeAll(() => {
 afterEach(() => cleanup());
 
 describe("task #407: the pack's data", () => {
-  it("six areas and 40 tools, each with a name, a plan, a line and a page", () => {
+  it("six areas and every tool (40 + the Sharpe and Sortino ratio calculators, task #527, News sentiments, task #528, SIP Pulse, task #550, and News Journal, task #553), each with a name, a plan, a line and a page", () => {
     expect(AREAS.map((a) => a.name)).toEqual(["Discover", "Company 360", "Quant Lab", "Track & manage", "Follow the market", "Learn & connect"]);
     const tools = AREAS.flatMap((a) => a.tools);
-    expect(tools).toHaveLength(40);
+    expect(tools).toHaveLength(TOOL_COUNT);   // counted, never typed (45 with SIP Pulse and News Journal)
+    expect(tools.map((t) => t[1])).toEqual(expect.arrayContaining(["SIP Pulse", "News Journal"]));
     for (const t of tools) { expect(t[1], "name").toBeTruthy(); expect(t[2], t[1]).toMatch(/^(Free|Gold|Platinum|MF \+ ETF|Equity Portfolio)$/); expect(t[3], t[1]).toBeTruthy(); expect(t[6], t[1]).toMatch(/^\//); }
   });
   it("five plans with the pack's yearly prices, and every recording file named after a tool", () => {
     expect(PLANS.P.map((p) => [p[0], p[4]?.y ?? 0])).toEqual([["Free", 0], ["Mutual Fund + ETF", 1700], ["Equity Portfolio", 3300], ["Gold", 5500], ["Platinum", 10000]]);
-    expect(PLANS.n).toBe(40);
+    expect(PLANS.n).toBe(TOOL_COUNT);
     const names = new Set(AREAS.flatMap((a) => a.tools.map((t) => t[1])));
     for (const [n, f] of Object.entries(CLIPS)) { expect(names.has(n) || n === "Discover" || n === "Query builder", n).toBe(true); expect(f).toMatch(/^\/landing\/golive\/clips\/[a-z0-9-]+\.mp4$/); }
   });
@@ -61,13 +66,13 @@ describe("task #407: the markup", () => {
   it("one h1, the pack's sections in order, the disclaimer, and the tour with its poster and label", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(container.querySelector("h1")!.textContent).toBe("Research deeper.Invest with clarity.");
+    expect(container.querySelector("h1")!.textContent).toBe("Research deeperInvest with clarity");   // 29 Nov pack, change 3: no full stops
     const tops = [...container.querySelectorAll("section")].filter((s) => !s.parentElement!.closest("section")).map((s) => s.id || [...s.classList].pop());
     expect(tops).toEqual(["hh-top", "platform", "scores", "begin", "compare", "lp-cta"]);
-    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining(["Six areas. 40 tools. One score underneath.", "Where would you like to begin?", "Start free. Add Prism when you need it."]));
-    expect(container.textContent).toMatch(/Information only, not investment advice\./);
+    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining([`Six areas. ${roundedCount(TOOL_COUNT)} tools. One score underneath.`, "Where would you like to begin?", "Start free. Add Prism when you need it."]));
+    expect(container.textContent).toMatch(/Information only · Not investment advice/);
     const v = container.querySelector("video.lp-tour") as HTMLVideoElement;
-    expect(v.getAttribute("preload")).toBe("metadata"); expect(v.getAttribute("poster")).toBe(TOUR.poster); expect(v.getAttribute("aria-label")).toMatch(/A tour of FinLit/);
+    expect(v.getAttribute("preload")).toBe("none"); expect(v.hasAttribute("autoplay")).toBe(false);   // 9 Dec 2026: fetched after the page has loaded expect(v.getAttribute("poster")).toBe(TOUR.poster); expect(v.getAttribute("aria-label")).toMatch(/A tour of FinLit/);
     for (const img of container.querySelectorAll("img")) expect(img.hasAttribute("alt"), img.getAttribute("src") ?? "").toBe(true);
   });
   it("shows the phone doors at the top of the hero when given", () => {
@@ -82,8 +87,7 @@ describe("task #407: the interactive parts on the site's data", () => {
     const navigate = vi.fn(), quote = vi.fn(async (s: string) => ({ price: s === "INFY" ? 1183 : 400, changePct: 0.82, priceDate: "2026-11-26" }));
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
     let stop = () => {};
-    // task #436: prices are hidden on the landing page (FL_PRICES_LIVE); these tests draw the table with prices on, as the switch brings them back
-    act(() => { stop = initGoLive({ navigate, searchIndex: async () => index, quote, pricesLive: true }); });
+    act(() => { stop = initGoLive({ navigate, searchIndex: async () => index, quote }); });
     return { container, navigate, quote, stop: () => stop() };
   };
   // task #411 (pack of 27 Nov 2026): the tour's chapter buttons and the separate combined-plan card are gone from the landing page; the combined
@@ -93,7 +97,7 @@ describe("task #407: the interactive parts on the site's data", () => {
     expect(container.querySelectorAll(".lp-ex-a button")).toHaveLength(6);
     expect(container.querySelectorAll(".lp-vid-c button")).toHaveLength(0);
     const cq = container.querySelector("#lp-cq")!.textContent!;
-    for (const t of ["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined", "₹458", "₹833", "₹142", "₹275", "₹375", "40 tools in 6 areas", "Payments open soon. Start on Free today."]) expect(cq, t).toContain(t);
+    for (const t of ["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined", "₹458", "₹833", "₹142", "₹275", "₹375", `${TOOL_COUNT} tools in 6 areas`, "Payments open soon. Start on Free today."]) expect(cq, t).toContain(t);
     expect(container.querySelector(".lq-bun")).toBeNull();
     stop();
   });
@@ -122,12 +126,13 @@ describe("task #407: the interactive parts on the site's data", () => {
     expect(navigate).toHaveBeenCalledWith("/stocks/RELIANCE");
     stop();
   });
-  it("leaves nothing behind: the recording window and the hover preview go, and the page's classes come off", () => {
+  it("leaves nothing behind: the recording window, the video player (task #553) and the hover preview go, and the page's classes come off", () => {
     const { stop } = start();
     expect(document.querySelectorAll("body > .lp-rec").length).toBe(1);
     stop();
-    expect(document.querySelectorAll("body > .lp-rec, body > .lp-pop")).toHaveLength(0);
+    expect(document.querySelectorAll("body > .lp-rec, body > .lp-pop, body > .fl-vm")).toHaveLength(0);
     expect(document.documentElement.classList.contains("lp-rec-on")).toBe(false);
+    expect(document.documentElement.hasAttribute("data-fl-player")).toBe(false);
   });
 });
 

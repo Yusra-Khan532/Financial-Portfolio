@@ -13,7 +13,7 @@ const c = (o: Partial<Cue>): Cue => ({ key: "k", label: "L", unit: "index", grou
   value: 1, prev: 1, change: 0, changePct: 0, date: "2026-11-24", prevDate: "2026-11-21", ...o });
 const A: GlobalCuesAnswer = { asOf: "2026-11-26T18:00:00+05:30", notes: [], groups: [
   { key: "etf", name: "Global markets on NSE", items: [c({ key: "mon100", symbol: "MON100", label: "Nasdaq 100 ETF", unit: "₹", group: "etf", value: 231.5, prev: 229, change: 2.5, changePct: 1.09, live: true, dayLow: 229, dayHigh: 232, asOf: "2026-11-26T15:29:00+05:30", source: "NSE via Dhan" })] },
-  { key: "rates", name: "US interest rates", items: [c({ key: "us10y", label: "US 10-year Treasury yield", unit: "%", group: "rates", value: 4.33, prev: 4.41, change: -0.08, changePct: null, yearLow: 3.9, yearHigh: 4.8, spark: spark(4.41, 4.33), source: "Federal Reserve (H.15)" })] },
+  { key: "rates", name: "US interest rates", items: [c({ key: "us10y", label: "US 10-year Treasury yield", unit: "%", group: "rates", value: 4.33, prev: 4.41, change: -0.08, changePct: null, yearLow: 3.9, yearHigh: 4.8, spark: spark(4.41, 4.33), source: "Federal Reserve Board (H.15)" })] },
   { key: "fx", name: "Dollar and currencies", items: [c({ key: "dxy", label: "US dollar index (broad)", value: 121.4, prev: 121.16, change: 0.24, changePct: 0.2, yearLow: 118, yearHigh: 128, spark: spark(121.16, 121.4) })] },
   { key: "oil", name: "Crude oil", items: [c({ key: "brent", label: "Brent crude", unit: "US$/bbl", group: "oil", value: 91.8, prev: 91.2, change: 0.6, changePct: 0.66, spark: spark(91.2, 91.8), source: "U.S. EIA" })] },
   { key: "india", name: "India", items: [c({ key: "indiavix", label: "India VIX", group: "india", value: 13.2, prev: 13.6, change: -0.4, changePct: -2.94, live: true, source: "NSE via Dhan" })] },
@@ -34,7 +34,7 @@ describe("Global cues, the words", () => {
     expect(changeText(c({ change: null }))).toBe("—");
   });
   it("says the day in one line of facts", () => {
-    expect(cuesLine(A)).toBe("US 10-year 4.33% (−0.08 pts) · dollar index 121.4 (+0.20%) · Brent $91.80 (+0.66%) · Nasdaq 100 ETF ₹231.50 (+1.09%) · India VIX 13.20 (−2.94%)");
+    expect(cuesLine(A)).toBe("US 10-year 4.33% (−0.08 pts) · Dollar index 121.4 (+0.20%) · Brent $91.80 (+0.66%) · Nasdaq 100 ETF ₹231.50 (+1.09%) · India VIX 13.20 (−2.94%)");
   });
 });
 
@@ -51,7 +51,23 @@ describe("Global cues, the tab", () => {
     point(screen.getByRole("article", { name: /US 10-year Treasury yield/ }));
     const pop = screen.getByRole("tooltip");
     expect(within(pop).getByText("−0.08 pts")).toBeTruthy(); expect(within(pop).getByText("4.80%")).toBeTruthy();
-    expect(pop.textContent).toContain("Source: Federal Reserve (H.15).");
+    expect(pop.textContent).toContain("Source: Federal Reserve Board (H.15).");
+  });
+  it("names each daily series' publisher and shows the New York Fed's notice with the EFFR", async () => {
+    const withFed: GlobalCuesAnswer = { ...A, groups: A.groups.map((g) => g.key !== "rates" ? g : { ...g, items: [...g.items,
+      c({ key: "fedfunds", label: "Fed funds rate (effective)", unit: "%", group: "rates", value: 3.88, prev: 3.88, change: 0, changePct: null,
+        source: "Federal Reserve Bank of New York (EFFR)", notice: "The Effective Federal Funds Rate (EFFR) is subject to the Terms of Use posted at newyorkfed.org." })] }) };
+    vi.stubGlobal("fetch", vi.fn(async () => json(withFed)));
+    wrap(); await settle();
+    const tile = screen.getByRole("article", { name: /Fed funds rate/ });
+    expect(tile.textContent).toContain("Federal Reserve Bank of New York (EFFR)");
+    point(tile);
+    expect(screen.getByRole("tooltip").textContent).toContain("subject to the Terms of Use posted at newyorkfed.org");
+    point(screen.getByRole("article", { name: /US 10-year Treasury yield/ }));
+    expect(screen.getByRole("tooltip").textContent).not.toContain("newyorkfed.org");
+    expect(document.querySelector(".oflow-method")?.textContent).toContain("US 2-year and 10-year yields from the Federal Reserve Board's H.15");
+    expect(document.querySelector(".oflow-method")?.textContent).toContain("US Treasury's own daily par yield curve when the Board's file does not come");
+    expect(document.querySelector(".oflow-method")?.textContent).toContain("FRED's copy of the same series is used only when a publisher does not answer");
   });
   it("pointing along a line shows that day's value", async () => {
     wrap(); await settle();

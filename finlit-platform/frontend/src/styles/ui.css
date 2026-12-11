@@ -32,6 +32,7 @@
 /* Task #310 part D: sibling pages as page tabs (components/PageTabs.tsx), left-aligned directly under the title block. */
 .page-tabs { justify-content: flex-start; margin: 0; }
 .page-tabs.pf-sibs { margin: 12px 0 4px; }
+.page-tabs.fc-sibs { margin: 14px 0 0; }   /* task #439: the SIP and XIRR calculators, inside the title card */
 /* Task #310 part D: section bars (dashboard and all my investments: StepsBar; Sector Pulse and Rotation: SectionsBar; the three portfolios: eqt-chip;
    long calculators and funds: SectionNav, in section-nav.css with the same tokens). The section in view takes the same selected colour as ui-tab, on a pill, marked by aria-current. */
 :root :is(.stb-chip[aria-current="step"], .sp-secbar-c[aria-current="location"], .eqt-chip[aria-current="true"]) {
@@ -77,3 +78,10 @@
   .ui-h2--marketing, h2.ui-h2--marketing { font-size: var(--fs-28); line-height: var(--lh-28); }
   .ui-card { padding: 16px; }
 }
+
+/* Task #542 (M9b, M25): rows that stand in for what is loading, with the message inside the box (components/ui/RowSkeleton.tsx) */
+.ui-rows { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.ui-rows-msg { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.ui-rows-body { display: grid; gap: 8px; }
+.ui-rows-row { display: block; min-width: 0; }
+.ui-rows--tiles .ui-rows-body { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }

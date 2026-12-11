@@ -35,7 +35,7 @@
 .rcx-tl { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-13); }
 .rcx-tv { font: 600 var(--fs-24) var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .rcx-tile small { color: var(--muted); font-size: var(--fs-13); }
 .rcx-tile.good .rcx-tv { color: var(--gain); } .rcx-tile.bad .rcx-tv { color: var(--loss); } .rcx-tile.warn .rcx-tv { color: var(--gold); }
-.rcx-i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-strong); background: transparent; color: var(--muted); font: italic 600 var(--fs-12) var(--serif); cursor: help; padding: 0; line-height: 1; }
+.rcx-i { border: 1px solid var(--ui-info-ring); background: transparent; color: var(--ui-info-ink); cursor: help; }
 .rcx-i:hover, .rcx-i:focus-visible { border-color: var(--gold); color: var(--gold); }
 .rcx-tt { position: absolute; left: 8px; right: 8px; top: 38px; z-index: 4; padding: 9px 11px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s2); color: var(--text); font-size: var(--fs-13); line-height: 1.4; box-shadow: 0 8px 22px -10px rgba(0,0,0,.55); visibility: hidden; opacity: 0; transition: opacity .12s; pointer-events: none; }
 .rcx-tl:has(.rcx-i:hover) .rcx-tt, .rcx-tl:has(.rcx-i:focus-visible) .rcx-tt { visibility: visible; opacity: 1; }

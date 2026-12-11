@@ -38,7 +38,7 @@
 .psx3-ddb { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1);
   color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; white-space: nowrap; }
 .psx3-ddb.is-on { background: color-mix(in srgb, var(--gold) 16%, var(--s1)); border-color: var(--gold-deep, var(--gold)); }
-.psx3-ddb svg { width: 15px; height: 15px; }
+.psx3-ddb svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .psx3-ddb:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .psx3-ddp { position: absolute; z-index: var(--z-dropdown, 200); top: calc(100% + 6px); left: 0; display: grid; gap: 2px; min-width: 220px; max-width: min(340px, 86vw); padding: 8px;
   border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--ov-surface, var(--s1)); box-shadow: var(--ov-shadow, 0 12px 30px rgba(0, 0, 0, .25)); }
@@ -66,7 +66,7 @@
 .psx3-tw { max-height: min(78vh, 900px); }
 .psx3-t { border-collapse: separate; border-spacing: 0; }
 .psx3-t thead th { position: sticky; z-index: 2; background: var(--s1); }
-.psx3-t thead tr.psx3-g th { top: 0; height: 30px; padding: 6px 10px; font: 700 var(--fs-12)/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-align: left; white-space: nowrap; }
+.psx3-t thead tr.psx3-g th { top: 0; height: 30px; padding: 6px 10px; font: 600 var(--fs-12)/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-align: left; white-space: nowrap; }   /* task #542 (R1): headers 12 px semibold */
 .psx3-t thead tr.psx3-k th { top: 30px; height: 22px; padding: 2px 10px; font: 600 var(--fs-12)/1.2 var(--sans); font-style: italic; color: var(--muted); text-align: left; white-space: nowrap; }
 .psx3-t thead tr.psx3-c th { top: 52px; }
 .psx3-t .psx3-stk { position: sticky; left: 0; z-index: 3; }
@@ -149,6 +149,9 @@
 .psx3-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .psx3-left .scr-tw { margin: 0 14px 14px; }
 .psx3-lt td { padding: 6px 10px; } .psx3-lt .up { color: var(--gain); } .psx3-lt .dn { color: var(--loss); }
+/* task #542 (item 45): the reason filter above Left the list (a Step 5 upgrade); the headings are the shared SortTh (tablesort.css) */
+.psx3-lwhy { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0; font-size: var(--fs-13); color: var(--muted); }
+.psx3-lwhy select { max-width: min(100%, 360px); padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: inherit; }
 .psx3-lnone { margin: 0 14px 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); font-size: var(--fs-13); color: var(--muted); }
 .psx3-muted { color: var(--muted); }
 
@@ -183,18 +186,16 @@
 .psx3-rot.is-ahead_slowing { color: #7A5B16; background: rgba(201, 162, 78, .16); }
 .psx3-rot.is-behind_gaining { color: #1F5FA8; background: rgba(47, 111, 192, .12); }
 .psx3-rot.is-behind_slipping { color: #A33A44; background: rgba(217, 114, 124, .14); }
-.psx3-pls { color: var(--text); background: var(--s2); }
-.psx3-pls.is-thrust_c, .psx3-pls.is-thrust_cap, .psx3-pls.is-confirmed { color: #1F6B49; background: rgba(46, 139, 87, .12); }
-.psx3-pls.is-washout { color: #A33A44; background: rgba(217, 114, 124, .14); }
-.psx3-pls.is-fading { color: #7A5B16; background: rgba(201, 162, 78, .16); }
+/* task #542 (item 67): the Pulse chip in Sector Pulse's colour (--pls, set from lib/pulsePack COLOUR by ScreenView): a dot of the colour, a wash of it, the text in ink */
+.psx3-pls { --pls: var(--faint); color: var(--text); background: color-mix(in srgb, var(--pls) 20%, transparent); border-color: color-mix(in srgb, var(--pls) 55%, transparent); }
+.psx3-pls::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--pls); vertical-align: 0; }
 .psx3-peer.is-leader { color: #1F6B49; background: rgba(46, 139, 87, .12); }
 .psx3-peer.is-in-line { color: var(--muted); border-color: var(--border); }
 .psx3-peer.is-laggard { color: #A33A44; background: rgba(217, 114, 124, .14); }
-:root[data-theme="dark"] .psx3-rot.is-ahead_gaining, :root[data-theme="dark"] .psx3-pls.is-thrust_c, :root[data-theme="dark"] .psx3-pls.is-thrust_cap,
-:root[data-theme="dark"] .psx3-pls.is-confirmed, :root[data-theme="dark"] .psx3-peer.is-leader { color: #7FD8A6; background: rgba(46, 125, 87, .22); }
-:root[data-theme="dark"] .psx3-rot.is-ahead_slowing, :root[data-theme="dark"] .psx3-pls.is-fading { color: var(--gold); background: rgba(233, 185, 73, .16); }
+:root[data-theme="dark"] .psx3-rot.is-ahead_gaining, :root[data-theme="dark"] .psx3-peer.is-leader { color: #7FD8A6; background: rgba(46, 125, 87, .22); }
+:root[data-theme="dark"] .psx3-rot.is-ahead_slowing { color: var(--gold); background: rgba(233, 185, 73, .16); }
 :root[data-theme="dark"] .psx3-rot.is-behind_gaining { color: #9CC3FF; background: rgba(47, 111, 192, .22); }
-:root[data-theme="dark"] .psx3-rot.is-behind_slipping, :root[data-theme="dark"] .psx3-pls.is-washout, :root[data-theme="dark"] .psx3-peer.is-laggard { color: #F2A0A6; background: rgba(217, 114, 124, .18); }
+:root[data-theme="dark"] .psx3-rot.is-behind_slipping, :root[data-theme="dark"] .psx3-peer.is-laggard { color: #F2A0A6; background: rgba(217, 114, 124, .18); }
 .psx3-twn { display: inline-flex; align-items: baseline; gap: 2px; min-width: 46px; justify-content: flex-end; font: 700 var(--fs-14)/1.4 var(--sans); }
 .psx3-twn small { font: 400 var(--fs-12) var(--sans); color: var(--muted); }
 .psx3-twn.is-3, .psx3-twn.is-4 { color: #1F6B49; } :root[data-theme="dark"] .psx3-twn.is-3, :root[data-theme="dark"] .psx3-twn.is-4 { color: #7FD8A6; }
@@ -221,7 +222,7 @@
 .psx3-spk { width: 120px; }
 .psx3-spkb { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: var(--r-ctl); cursor: pointer; color: var(--muted); }
 .psx3-spkb:hover { background: var(--s2); color: var(--text); } .psx3-spkb:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.psx3-spkb svg { width: 15px; height: 15px; flex: none; }
+.psx3-spkb svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .psx3-spk0 { display: inline-block; width: 96px; text-align: center; color: var(--faint); }
 .psx-wallbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 10px; }
 .psx-wallbar .psx3-seg2 button { min-height: 36px; }

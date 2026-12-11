@@ -23,19 +23,23 @@ Kinds: rules (prism_filters + ql + derived), tags (rules among theme-tagged comp
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace as _replace
 from types import MappingProxyType
 from typing import Dict, List, Mapping, Optional, Tuple
 
 from .seed import slug
 from .theme_map import SUBTHEMES as THEME_SUBS
 
-REGISTRY_VERSION = 17      # 17: task #283 (the Basic tab, built on the retired FinLit IQ, removed; Sector themes ranks unrated companies by market cap, not by the IQ); 16: task #243 round 3a (13 new screens; F&O and liquidity on every row); 15: no "breakout" (the group is New highs, task #64 14 Nov N-12), "parts" not "pillars", the screen-score line without how it is built (N-36); 14: Prism basics served, Sector themes on the NSE industries, plain order notes, lender cut-off at or above; 13: Top gainers; 12: the Chart patterns group (11 scans, both tabs); 11: fixes 9 to 14 (each input ranked once, every company that passes, Quality for lenders, FinLit IQ on Basic); 10: the Breakouts group on the version 2 rules (task #64); 9: sizes by rupee market cap, a Rs 1,000 Cr floor on every Advanced list, Sector themes on NSE industries, full ratings only by default on Rating upgrades; 7: the Setups group (pre-breakout; breakout then pulled back); 6: caps, tags and sector themes read the Sector LABEL (not the macro sector or the Industry); the two valuation views split at 50; the screens page by 25
+REGISTRY_VERSION = 18      # 18: task #555 (pack v6: Strong stocks in healthy sectors; Prism change and the other lists on every row); 17: task #283 (the Basic tab, built on the retired FinLit IQ, removed; Sector themes ranks unrated companies by market cap, not by the IQ); 16: task #243 round 3a (13 new screens; F&O and liquidity on every row); 15: no "breakout" (the group is New highs, task #64 14 Nov N-12), "parts" not "pillars", the screen-score line without how it is built (N-36); 14: Prism basics served, Sector themes on the NSE industries, plain order notes, lender cut-off at or above; 13: Top gainers; 12: the Chart patterns group (11 scans, both tabs); 11: fixes 9 to 14 (each input ranked once, every company that passes, Quality for lenders, FinLit IQ on Basic); 10: the Breakouts group on the version 2 rules (task #64); 9: sizes by rupee market cap, a Rs 1,000 Cr floor on every Advanced list, Sector themes on NSE industries, full ratings only by default on Rating upgrades; 7: the Setups group (pre-breakout; breakout then pulled back); 6: caps, tags and sector themes read the Sector LABEL (not the macro sector or the Industry); the two valuation views split at 50; the screens page by 25
 DISCLAIMER = "A screen narrows a list. It is not a recommendation."
 BANNED_WORDS = ("best", "buy", "multibagger", "sell", "top pick", "undervalued gem")   # in names and card text, never (spec p2: names describe, never advise)
 MCAP1000 = ("market_cap >= 1000", "Market cap Rs 1,000 Cr or more")
 RUN_GUARD = ("coalesce(ret_1y, 0) <= 300", "1-year return no more than 300%")   # a stock that has run far past that is not a steady leader: kept out of the Top 10 and momentum lists
 LIQUIDITY_FLOOR_CR = 1000   # market cap, until the average-volume data is fixed (spec p2-3)
+# Task #555 (pack v6, A8 "Prism change"): what counts as a sharp move of the Prism score over 30 days. The two rating lists use these numbers, and every row's
+# prism_big (engine.prism_big: a band changed, or a sharp move) is worked out from them, so "No big change" on the page and the two lists can never disagree.
+SHARP_RISE = 8              # Rating upgrades: the score up 8 points or more
+SHARP_FALL = 10             # Rating downgrades: the score down 10 points or more
 
 
 def _m(**kw) -> Mapping:
@@ -48,6 +52,7 @@ class Col:
     label: str
     format: str = "text"      # text | num1 | pct | pct_down | score | cr | label | badge
     align: str = "right"
+    band: str = ""            # task #555: the group the column is shown in when it is not "This screen" (the new Sectors screen's "6 months" sits in Sector reading)
 
 
 @dataclass(frozen=True)
@@ -91,6 +96,12 @@ class Preset:
     about: Tuple[str, Tuple[str, ...]] = ()
     notes: Tuple[str, ...] = ()
     added: str = ""
+    # Task #555 (pack v6, part B): `floor` False = no Rs 1,000 Cr market-cap floor (the screen counts its own stocks by value traded); `own_sector` = the
+    # standard Sector reading columns that are this list's own (the page shows them ticked and greyed in Columns); `fresh_sectors` = the list is built only on
+    # a sector reading as new as its prices, else the last list stays with its date (SPEC B3)
+    floor: bool = True
+    own_sector: Tuple[str, ...] = ()
+    fresh_sectors: bool = False
 
     @property
     def status(self) -> str:
@@ -108,8 +119,8 @@ FEATURED_GROUPS = ("top-rated", "trend", "growth", "themes", "sectors")
 # ------------------------------------------------------------------------------------------------------------------------------ columns
 RANK = Col("rank", "#", "text", "right")
 STOCK = Col("name", "Stock", "text", "left")
-PRISM = Col("prism_final", "Prism Fundamental score", "score")
-PLABEL = Col("prism_label", "Prism rating", "label", "left")
+PRISM = Col("prism_final", "Prism score", "score")
+PLABEL = Col("prism_label", "FinLit Prism", "label", "left")
 PSTATUS = Col("prism_status", "Rating status", "badge", "left")
 FUND = Col("prism_fundamental", "Growth & Profitability", "score")
 VAL = Col("prism_valuation", "Valuation", "score")
@@ -134,7 +145,7 @@ TOP_COLS = (RANK, STOCK, SECTOR, PRISM, PLABEL, FUND, VAL, QUAL, RISK, STS, LTS,
 with_status = lambda cols: tuple(cols) + (PSTATUS,)   # noqa: E731
 VIEWS = (STS, LTS)
 
-PROVISIONAL = Chip("include-provisional", "Include provisional", "Also lists companies with a Provisional Prism rating (a rating built on limited history), each with its badge.", False,
+PROVISIONAL = Chip("include-provisional", "Include provisional", "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge.", False,
                    _m(prism_set={"status": None}), ("Provisional ratings are included, with a Provisional badge.",))
 TURNING_UP = Chip("turning-up", "Turning up", "Keeps only names where the short-term technical view is no longer negative: the price has stopped falling.", False,
                   _m(derived_add=(("prism_st_score >= 0", "Short-term technical view 0 or more"),)), ("Turning up: the short-term technical view must be 0 or more.",))
@@ -172,11 +183,11 @@ def has_size(bucket: str) -> bool:
 def _top(n: int, bucket: str, label: str) -> Preset:
     filters = {"cap": bucket, "rated": 1, "status": "RATED", "zmin": 65, "zqmin": 50, "zrmin": 50}      # fix 12: Healthy or Strong only; one Risk minimum for every size
     how = [f"Only {label} caps: a market value {size_range(bucket)}, as the site sizes companies.",
-           "Only companies with a full Prism rating (Provisional ratings appear only with the Include provisional chip, with their badge). Market cap Rs 1,000 Cr or more.",
+           "Only companies with a full Prism score (Provisional scores appear only with the Include provisional chip, with their badge). Market cap Rs 1,000 Cr or more.",
            "Healthy or Strong on Prism, with sound quality and risk, a firm long-term trend and a price not far below its 52-week high.",
            "The strongest ten come first, at most three from one Sector label, then every other company that passes, ranked by the same score.",
            "If fewer than 10 pass, the list is filled with the next names that fail only the trend or the 52-week gate, badged Trend not confirmed."]
-    return Preset(f"highest-rated-{label}", f"Highest-rated {label} caps", "top-rated", f"{label.title()} caps ({size_range(bucket)}) with a strong Prism rating and a firm long-term trend. The 10 strongest come first, then every other company that passes.", "rules",
+    return Preset(f"highest-rated-{label}", f"Highest-rated {label} caps", "top-rated", f"{label.title()} caps ({size_range(bucket)}) with a strong Prism score and a firm long-term trend. The 10 strongest come first, then every other company that passes.", "rules",
                   _m(**filters), "Below 52-week high <= 30", (("prism_lt_score > -20", "Long-term technical view above -20"), RUN_GUARD, MCAP1000), TOP_ORDER, 10, TOP_COLS, (PROVISIONAL,), tuple(how), True, None, ("provisional",),
                   f"p4 (Top 10, {label})", "advanced", TOP_RANK, 3, ("technical view", "52-week high"))
 
@@ -273,10 +284,10 @@ PRESETS: List[Preset] = [
            False, None, ("provisional",), "p14 (Higher-risk list)"),
 
     # ---- not built: the data does not exist yet. Listed so the cards can say so in plain words, never computed.
-    Preset("rating-upgrades", "Rating upgrades", "top-rated", "Companies whose Prism rating moved up a band, or whose score rose 8 points or more, over the last 30 days.", "rules",
-           _m(rated=1, status="RATED"), "", (("prism_band_up = 1 or prism_rise_30d >= 8", "Prism rating up a band, or score up 8 points or more"),), (("prism_rise_30d", "desc"), ("prism_final", "desc")), 25,
+    Preset("rating-upgrades", "Rating upgrades", "top-rated", "Companies whose Prism score moved up a band, or whose score rose 8 points or more, over the last 30 days.", "rules",
+           _m(rated=1, status="RATED"), "", ((f"prism_band_up = 1 or prism_rise_30d >= {SHARP_RISE}", f"Prism score up a band, or score up {SHARP_RISE} points or more"),), (("prism_rise_30d", "desc"), ("prism_final", "desc")), 25,
            with_status((STOCK, SECTOR, PRISM, PLABEL, Col("prism_rise_30d", "Score change", "num1"), MCAP)), (PROVISIONAL,),
-           ("Only companies with a full Prism rating, compared over the last 30 days of the site's own daily Prism history. The Include provisional chip adds the provisional ones, badged.",
+           ("Only companies with a full Prism score, compared over the last 30 days of the site's own daily Prism history. The Include provisional chip adds the provisional ones, badged.",
             "Listed when the rating moved up a band (Poor under 35, Weak 35 to 49, Average 50 to 64, Healthy 65 to 79, Strong 80 or more) or the score rose 8 points or more.",
             "Ranked by the size of the rise. A company with fewer than two days of history is left out; while the history is shorter than 30 days the card says how many days it covers."),
            False, None, ("provisional",), "p9 (Rating upgrades)", "advanced"),
@@ -441,7 +452,7 @@ NEW_ADV: List[Preset] = [
     _new("dividend-payers", "Dividend payers, sound rating", "value-income", "advanced", R_DIVIDEND + (MCAP1000,), (("dividend_yield", "desc"), ("prism_final", "desc")), (C_DY, C_DYRS), SOUND_ADV),
     _new("turnarounds", "Turnarounds", "value-income", "advanced", (("prism_lt_score < 20", "Long-term technical pillar Sideways or lower (a company with no long-term view is left out)"), MCAP1000),
          (("prism_st_score", "desc"), ("prism_final", "desc")), (W52,), _m(rated=1, zmin=65, st=20)),
-    _new("rating-downgrades", "Rating downgrades", "safety", "advanced", (("prism_band_down = 1 or prism_change <= -10", "Prism rating down a band, or score down 10 points or more"), MCAP1000),
+    _new("rating-downgrades", "Rating downgrades", "safety", "advanced", ((f"prism_band_down = 1 or prism_change <= -{SHARP_FALL}", f"Prism score down a band, or score down {SHARP_FALL} points or more"), MCAP1000),
          (("prism_change", "asc"), ("prism_final", "desc")), (C_PB, C_PBR, C_PBD, C_PCH), _m(rated=1)),
     _new("institutions-buying", "Institutions buying, sound rating", "ownership", "advanced", R_INST + (MCAP1000,), (("inst_chg_1q", "desc"), ("prism_final", "desc")), (C_FII, C_DII), SOUND_ADV),
     _new("promoter-buying", "Promoter buying, sound rating", "ownership", "advanced", R_PROMOTER + (MCAP1000,), (("own_promoters_chg_1q", "desc"), ("prism_final", "desc")), (C_PC, C_PS), SOUND_ADV),
@@ -459,14 +470,29 @@ C_SFLAG = Col("sr_flag", "Leader flag", "text", "left")
 C_SQ = Col("sr_q6m_name", "Place in its industry by 6-month return", "text", "left")
 C_SR4 = Col("sr_rank_4w", "Industry ranks climbed in 4 weeks", "num1")
 C_SSET = Col("sr_setups", "List it is on", "text", "left")
-R_SEC_LEADING = ("sr_ag = 1 or sr_up = 1", "Industry Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a crash or Rising together on Sector Pulse")
+R_SEC_LEADING = ("sr_ag = 1 or sr_up = 1", "Industry Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a deep fall or Rising together on Sector Pulse")
 R_SEC_LEADER = ("sr_lead = 1", "Peer label Leader")
+# Task #555 (pack v6, part B): Strong stocks in healthy sectors, the first card of the group. Its readings (presets/modellists.py) come from each company's
+# exchange candles and the site's own Sector Pulse groups and Rotation ranks; no market-cap floor (it counts stocks by value traded), and it is rebuilt only on a
+# sector reading as new as its prices. "Top 10 only" keeps the 10 with the highest 6-month return.
+R126 = Col("r126", "6 months", "pct", "right", "Sector reading")
+TOP10_6M = Chip("top-10", "Top 10 only", "Only the 10 companies with the highest 6-month return.", False, _m(top=10), ("Only the 10 companies with the highest 6-month return.",))
+STRONG_HEALTHY = _replace(
+    _new("sector-strong-healthy", "Strong stocks in healthy sectors", "sectors", "advanced",
+         (("sh_counted = 1", "An NSE stock trading Rs 1.5 Cr or more a day on average over 20 sessions, priced Rs 30 or more, with 260 sessions of prices or more"),
+          ("sh_trend = 1", "Close above its 200-day average, and the 50-day average above the 200-day"),
+          ("sh_near_high = 1", "Close within 25% of its 52-week high"),
+          ("sh_q6 <= 2", "In the top half of its industry by 6-month return (an industry with 8 or more such stocks)"),
+          ("sh_rp <= 0.7", "Its industry not in the bottom 30% on Sector Rotation")),
+         (("r126", "desc"),), (R126,), _m()),
+    chips=(TOP10_6M,), floor=False, own_sector=("sr_industry", "sr_rotation"), fresh_sectors=True, added="2026-12-07")
 SECTOR_ADV: List[Preset] = [
+    STRONG_HEALTHY,
     _new("sector-leaders-leading", "Leaders in leading sectors", "sectors", "advanced",
          (("sr_ag = 1", "Industry Ahead and gaining on Sector Rotation"), R_SEC_LEADER, ("prism_lt_score >= 20", "Long-term technical pillar +20 or more")),
          (("sr_tailwinds", "desc"), ("prism_lt_score", "desc")), (), _m()),
     _new("sector-rebound-leaders", "Rebound leaders", "sectors", "advanced",
-         (("sr_thrust = 1", "Industry Bouncing back or Bouncing back after a crash on Sector Pulse"), ("sr_q6m = 1", "Top quarter of its industry by 6-month return"),
+         (("sr_thrust = 1", "Industry Bouncing back or Bouncing back after a deep fall on Sector Pulse"), ("sr_q6m = 1", "Top quarter of its industry by 6-month return"),
           ("prism_st_score >= 20", "Short-term technical pillar +20 or more")),
          (("prism_st_score", "desc"), ("sr_tailwinds", "desc")), (C_SQ,), _m()),
     _new("sector-early-leaders", "Early leaders in weak sectors", "sectors", "advanced",
@@ -500,7 +526,6 @@ PRESETS = PRESETS + GAINERS
 # fix 11 (no model rules on the page): the card text and the "How this screen works" lines come from plain.json (the handover's data/screens.json): words only, never a
 # weight, a cut-off or a formula. A screen without plain lines shows its card text only. The rule lists above stay on the server, in the presets job.
 import json as _json
-from dataclasses import replace as _replace
 from pathlib import Path as _Path
 _PLAIN: Dict[str, dict] = _json.loads((_Path(__file__).with_name("plain.json")).read_text(encoding="utf-8"))
 

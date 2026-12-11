@@ -330,3 +330,17 @@ def test_deploy_scripts_parse(tmp_path):
     import subprocess
     for f in ("scheduler.sh", "start.sh", "jobs.sh"):
         assert subprocess.run(["bash", "-n", str(ROOT / "deploy" / f)]).returncode == 0
+
+
+async def test_health_checks_the_database_on_a_machine_booted_moments_ago(store, swap_pool, monkeypatch):  # noqa: F811
+    """time.monotonic() counts from boot. On a runner or server up for under 10 minutes the health cache must still count as never checked,
+    so a visitor's first health call asks Postgres (it did not: the 4-shard CI failed test_health_answers_fast_when_the_database_refuses)."""
+    monkeypatch.setattr(time, "monotonic", lambda: 30.0)        # booted 30 seconds ago
+    app = create_app(make_settings(), store=store)
+    async with app.router.lifespan_context(app):
+        swap_pool(DownPool())
+        DownPool.calls = 0
+        await wake.touch_visit(store.redis)                      # a visitor is on the site
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+            r = await c.get("/api/health")
+        assert r.status_code == 503 and DownPool.calls >= 1     # Postgres was asked (the frozen clock also freezes the loop's own timers)

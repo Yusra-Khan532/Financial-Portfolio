@@ -13,10 +13,12 @@ import { useIndices } from "../../lib/indices";
 import { useGold } from "../../lib/premium";
 import { CoLogo } from "../CoLogo";
 import { coTitle, shortLabel } from "../../lib/companyLabel";
+import { newSince } from "../../lib/nav";
 import {
   GROUPS, MOVE_COLOURS, PINNED, PREF_KEY, breadth, byId, mapItems, mapLabel, moveColour, priceDay, readPrefs, resolve, sortCells,
   type Cell, type HPrefs, type HSort, type HView, type MapItem,
 } from "./heatmapLogic";
+import { capFirst } from "../../lib/dots";
 
 const sgn = (v: number | null | undefined, d = 2) => (v == null ? MINUS : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d) + "%");
 const crore = (v: number) => "₹" + Math.round(v).toLocaleString("en-IN") + " Cr";
@@ -166,7 +168,7 @@ export function IndexHeatmap({ rows, loading, asOf }: { rows: Row[]; loading: bo
   // task #316: Index, View and Sort dropdowns; the ten pinned indices first, then the rest of the pack's indices, then the markets page with every index
   const pinned = new Set(PINNED);
   const idxOptions: DdOption<string>[] = [
-    ...PINNED.map((id) => { const x = byId(id); return { v: id, label: x.label, small: x.isNew ? <em className="hmx-new">New</em> : count(x.code) }; }),
+    ...PINNED.map((id) => { const x = byId(id); return { v: id, label: x.label, small: newSince(x.added) ? <em className="hmx-new">New</em> : count(x.code) }; }),
     ...GROUPS.flatMap((g) => g.items.filter((x) => !pinned.has(x.id)).map((x) => ({ v: x.id, label: x.label, small: count(x.code) ?? "list loading" }))),
     ...(gold ? [{ v: "__all", label: `All ${nIdx ?? ""} indices…`.replace("  ", " "), href: "/premium/markets#indices" }] : []),
   ];
@@ -193,9 +195,9 @@ export function IndexHeatmap({ rows, loading, asOf }: { rows: Row[]; loading: bo
       {tip && <TipCard tip={tip} onClose={() => setTip(null)} />}
       <div className="dsh-hfoot">
         {res.cells.length > 0 ? (
-          <span><b className="up">{b.up} up</b> · <b className="down">{b.down} down</b>{b.none ? ` · ${b.none} not readable` : ""}
-            {b.weighted != null && <> · move weighted by market value <b className={tone(b.weighted)}>{sgn(b.weighted)}</b></>}{day ? ` · ${day}` : ""}
-            {pref.view !== "list" ? " · hover or tap a tile for price and market value" : ""}{basis ? <span className="hmx-basis"> {basis}</span> : null}</span>
+          <span><b className="up">{b.up} up</b> · <b className="down">{b.down} down</b>{b.none ? ` · ${capFirst(b.none)} not readable` : ""}
+            {b.weighted != null && <> · Move weighted by market value <b className={tone(b.weighted)}>{sgn(b.weighted)}</b></>}{day ? ` · ${capFirst(day)}` : ""}
+            {pref.view !== "list" ? " · Hover or tap a tile for price and market value" : ""}{basis ? <span className="hmx-basis"> {basis}</span> : null}</span>
         ) : <span />}
         <span className="dsh-legend" aria-hidden="true">−2% {MOVE_COLOURS.map((c) => <i key={c} style={{ background: c }} />)} +2%</span>
       </div>

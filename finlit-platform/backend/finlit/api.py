@@ -18,7 +18,7 @@ from datetime import datetime
 from contextlib import asynccontextmanager
 from typing import Optional
 
-import orjson
+from . import jsonx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -31,6 +31,7 @@ from . import alertapi, commodities, feedback, indices, intraday, leadership_api
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
+from . import peer_scores   # task #502: the peers section carries its figures and Prism scores
 from . import isin as isin_mod
 from .screener import api as screener_api
 from .screener import qapi as screener_qapi
@@ -40,6 +41,7 @@ from . import etf as etf_api
 from . import mf as mf_api
 from .mfscreen import api as mf_screen_api
 from . import mf_insights
+from . import sip_pulse
 from .mfscore import api as mf_score_api
 from .mfscore import upgrade_api as mf_score_upgrade
 from .mfscore import admin as mf_score_admin
@@ -58,6 +60,7 @@ from . import clienterrors as clienterrors_api
 from . import visits as visits_api
 from . import markets as markets_api
 from . import flows as flows_api
+from . import flows_sectors   # task #562: NSDL's fortnightly FPI flows by sector
 from . import fundjobs, sysctl, wake
 from . import options as options_api
 from .auth import routes as auth_routes
@@ -94,6 +97,8 @@ ADMIN_FILE_PREFIXES = ("/api/admin/amfi/", "/api/admin/fund-files")
 MAX_ADMIN_FILE_BODY = 36 * 1024 * 1024
 LOGO_MANUAL_PATH = "/api/logos/admin/manual"
 MAX_LOGO_BODY = 192 * 1024   # logos.ManualLogoIn: a file of at most 128 KB, as base64 in JSON
+OFFLOAD_RESULTS_PREFIX = "/api/world/offload/results/"   # Global Desk Part 24: a runner's signed results (gzip JSON); the route checks the signature
+MAX_OFFLOAD_BODY = 8 * 1024 * 1024
 CACHE_PRIVATE = "private, no-cache"  # the browser keeps a copy but asks (cheap 304) every time, so a new plan shows at once
 
 
@@ -144,6 +149,8 @@ class BodyLimitMiddleware:
             limit = MAX_ADMIN_FILE_BODY
         elif scope["method"] == "POST" and scope.get("path", "") == LOGO_MANUAL_PATH and headers.get(b"cookie"):
             limit = MAX_LOGO_BODY   # an administrator's hand-set logo: a 128 KB image is about 175 KB as base64, over the 64 KB JSON cap
+        elif scope["method"] == "POST" and scope.get("path", "").startswith(OFFLOAD_RESULTS_PREFIX) and headers.get(b"x-offload-signature"):
+            limit = MAX_OFFLOAD_BODY   # Part 24: an offloaded run's results; the route refuses an unsigned or out-of-window post before reading it
         too_big = JSONResponse({"status": "too_large", "detail": "Request is too large."}, status_code=413,
                                headers={"Cache-Control": "no-store"})
         if declared and declared.isdigit() and int(declared) > limit:
@@ -201,6 +208,11 @@ def install_error_handlers(app: FastAPI) -> None:
         return JSONResponse({"status": "bad_request", "detail": "That request has a value we cannot read."}, status_code=400, headers={"Cache-Control": "no-store"})
 
 
+UNIVERSE_FRESH_S = 180      # the screener list is rebuilt when a request finds it older than this (in the background: see `universe`)
+UNIVERSE_KEEP_S = 1800      # an unused copy goes after half an hour: the next visitor then waits for a build
+UNIVERSE_LOCK_S = 120       # one background rebuild per access level at a time
+
+
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
     settings = settings or get_settings()
     problems = settings.validate()
@@ -208,16 +220,18 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         raise RuntimeError("Unsafe production configuration: " + "; ".join(problems))
 
     async def build_universe(level: str):
-        """Build the screener list for one access level and keep it in Redis (3 minutes)."""
+        """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`)."""
         rows = await app.state.store.screener_rows()
         scored = {r["symbol"] for r in rows if r.get("overall") is not None}
         stamps = [r["updated_at"] for r in rows if r.get("overall") is not None and hasattr(r.get("updated_at"), "date")]
         as_of = max(stamps).date().isoformat() if stamps else None     # when the newest score in this list was computed
         rows = rows + await app.state.store.light_rows()      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
+        from .screener.data import dedupe
+        listed = len(dedupe(rows))   # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page
         showcase = set(settings.showcase_symbols)
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
             stored = prism_screen.cards(await app.state.store.prism_cards(None if level == "gold" else sorted(showcase)))
-            cover = prism_screen.coverage(await app.state.store.prism_coverage(), len(rows))
+            cover = prism_screen.coverage(await app.state.store.prism_coverage(), listed)
             cover["as_of"] = max((v["prism_at"] for v in stored.values() if v.get("prism_at")), default=None) if level == "gold" else None
             cover["tech_as_of"] = max((v["prism_tech_at"] for v in stored.values() if v.get("prism_tech_at")), default=None) if level == "gold" else None   # newest bar date the technical columns hold
             cover["per_night"] = prism.widen_per_night()
@@ -271,11 +285,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
             out.append(r)
         out = redact_universe(out, level, showcase)
-        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover})
+        body = jsonx.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
         try:
-            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag})
-            await app.state.store.redis.expire(f"universe:{level}", 180)
+            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
+            await app.state.store.redis.expire(f"universe:{level}", UNIVERSE_KEEP_S)
         except Exception:
             pass
         return body, etag
@@ -283,6 +297,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = store or await Store.connect(settings, acquire_timeout=5)
+        from .hotcache import CACHE
+        CACHE.clear()   # answers kept by an earlier start (another database in the tests) are never served
+        from . import dataplatform
+        dataplatform.set_pool(app.state.store.pool)   # Part 13: the stored copy (frozen) and the shadow results use the API's pool
         app.state.limiter = RateLimiter(app.state.store.redis)
         app.state.settings = settings
         if settings.mail_mode == "resend" and settings.resend_api_key:
@@ -317,7 +335,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if store is None and os.environ.get("JOBS_WATCH", "1") == "1":   # the supervisor cannot report its own death: the web process watches its heartbeat (docs/JOBS.md)
             from .jobs.alerts import watch_supervisor
             jobs_watch = asyncio.create_task(watch_supervisor(app))
+        loop_watch = None
+        if store is None and os.environ.get("LOOP_WATCH", "1") == "1":   # task #631 PF1: log what holds the event loop for 2 s or more
+            from .looplag import LoopWatch
+            loop_watch = LoopWatch().start()
         yield
+        if loop_watch:
+            loop_watch.stop()
         lists.cancel()
         if jobs_watch:
             jobs_watch.cancel()
@@ -341,6 +365,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                   docs_url="/api/docs" if docs else None, redoc_url=None,
                   openapi_url="/api/openapi.json" if docs else None)
     install_error_handlers(app)
+    app.state.universe_builds = set()     # background rebuilds of the screener list (see `universe`)
     # Last added runs first: headers wrap everything, then host check, CORS, rate limit, gzip.
     app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
     app.add_middleware(ModelGuardMiddleware, cookie=cookie_name(settings), header=settings.client_ip_header)
@@ -483,8 +508,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
+    app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
+    app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
+    app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
+    app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
+    app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)
+    app.include_router(__import__("finlit.p2_traits", fromlist=["router"]).router)   # /api/superinvestors/{slug}/traits: Phase 2 pack 03, before the /api/superinvestors/{key} route
     app.include_router(__import__("finlit.superinvestors", fromlist=["router"]).router)   # /api/superinvestors: named investors of 1% or more, by investor (task #212)
     app.include_router(__import__("finlit.superinvestors_follow", fromlist=["router"]).router)   # /api/me/superinvestors: follows, alert choices, your stocks they hold (task #289)
     app.include_router(__import__("finlit.global_markets", fromlist=["router"]).router)   # /api/global-markets: overseas indices, gold, crude, rupee, US yield (task #294)
@@ -493,6 +524,54 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from .company_brief import api as _cb
     app.include_router(_cb.router)   # /api/stocks/{symbol}/brief: before the generic section route too
     app.include_router(_cb.admin)   # /api/admin/company-brief/*
+    from . import milestones as _ms
+    app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
+    app.include_router(_ms.admin)   # /api/admin/milestones/*
+    from . import newsjournal as _nj
+    app.include_router(_nj.router)   # /api/news-journal: the FinLit News Journal, world and market news written by the team (task #535)
+    app.include_router(_nj.admin)   # /api/admin/news-journal*
+    from .world import api as _world
+    app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
+    from .world import gauges_api as _world_gauges
+    app.include_router(_world_gauges.router)   # /api/world/gauges: Part 26, FinLit-computed gauges (public)
+    from .world import screen_api as _world_screen
+    app.include_router(_world_screen.router)   # /api/world/markets: Part 7, the world markets screen (public, one cached answer)
+    from .world import entities_api as _world_entities
+    app.include_router(_world_entities.router)   # /api/world/admin/entities, aliases, mentions, taxonomy: Part 2's Console tab World names
+    from .world import coverage as _world_coverage
+    app.include_router(_world_coverage.router)   # /api/world/tone: Part 5, GDELT coverage and tone per driver and entity (public, Redis 5 min)
+    from .world import channels_api as _world_channels
+    app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
+    from .world import impact_api as _world_impact
+    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India" (+ Part 15's v2 card)
+    from .world import questions_api as _world_questions
+    app.include_router(_world_questions.router)   # /api/world/stories/{id}/questions: Part 20, a story's pre-answered questions (every plan; no AI)
+    from .world import impact_v2_api as _world_impact_v2
+    app.include_router(_world_impact_v2.router)   # /api/world/admin/impact-cards*: Part 15, the v2 cards' review queue, spend and kill switch
+    from .world import calendar_api as _world_calendar
+    app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
+    from .world import brief_api as _world_brief
+    app.include_router(_world_brief.router)   # /api/world/brief: Part 11, the India pre-open brief and evening wrap (behind world_desk; full edition for Gold and Platinum)
+    from .world import exposure_api as _world_exposure
+    app.include_router(_world_exposure.router)   # /api/world/exposure/{symbol} and /api/world/admin/exposure*: Part 13a, company exposure and its review queue
+    from .ai import api as _ai_router
+    app.include_router(_ai_router.admin)   # /api/admin/ai-router*: Console > AI quotas, the free-quota AI router (Global Desk Part 23)
+    from .world import betas_api as _world_betas
+    app.include_router(_world_betas.router)   # /api/world/betas: Part 14a, factor statistics of sectors and companies (behind world_desk; administrators always)
+    from .world import analogs_api as _world_analogs
+    app.include_router(_world_analogs.router)   # /api/world/analogs and /api/world/events: Part 14b, analogs and event studies (gated like /api/world/betas)
+    from .world import sector_heat_api as _world_heat
+    app.include_router(_world_heat.router)   # /api/world/sector-heat: Part 17, sector heat from world events (world_desk, then Gold and Platinum)
+    from .world import links_api as _world_links
+    app.include_router(_world_links.router)   # /api/world/links/{stock|sector|fund|etf}/*: Part 18, Global links (world_desk, then each part's plan)
+    from .world import alerts_api as _world_alerts
+    app.include_router(_world_alerts.router)   # /api/world/feeds*, alerts*, digests* and digest/preview: Part 19, saved feeds, alerts and exposure digests (world_desk, then world_alerts)
+    from .world.offload import api as _offload
+    app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
+    from .world import i18n as _world_i18n
+    app.include_router(_world_i18n.router)   # /api/world/i18n: Part 21, Hindi for FinLit's own desk words with an English fallback (gated like the driver library)
+    from .world import quality_api as _world_quality
+    app.include_router(_world_quality.router)   # /api/world/methodology (public) and /api/world/admin/health, gold*, corrections*: Part 12's quality harness
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
@@ -501,7 +580,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         """Always-cheap liveness check: touches no database, so platform health checks and keep-alive pings cannot keep a metered (serverless) database awake."""
         return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
 
-    health_cache = {"t": 0.0, "postgres": True}
+    # "t" starts as "never checked" (-inf), not 0: time.monotonic() counts from the machine's boot, so with 0 a machine up for less than 10 minutes
+    # (a fresh CI runner, the server right after a restart) took the first answer as fresh and never asked Postgres, even with a visitor on the site
+    health_cache = {"t": float("-inf"), "postgres": True}
 
     async def health_status() -> dict:
         """Redis is checked every time. Postgres only when it matters: a monitor polling this URL must not keep the metered database awake, so the last
@@ -626,7 +707,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         """True for a stored summary that is unusable (no price) or built by older code, and a rebuild has just been queued or is under way.
         False once the rebuild has been tried and the stored report is all that exists, so a company the provider has no price for still opens."""
         try:
-            meta = orjson.loads(body)
+            meta = jsonx.loads(body)
             price = (meta.get("quote") or {}).get("price")
             stale = price in (None, 0) or int((meta.get("meta") or {}).get("version") or 0) < SNAPSHOT_VERSION
         except Exception:
@@ -669,11 +750,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if not code:
             return hit
         try:
-            body = orjson.loads(hit[0])
+            body = jsonx.loads(hit[0])
             body.setdefault("meta", {})["isin"] = code
         except Exception:
             return hit
-        return orjson.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        return jsonx.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     @app.get("/api/stocks/{symbol}")
     async def summary(request: Request, symbol: str, statement: str = Query("consolidated")):
@@ -730,7 +811,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = None
         if body is None:
             from .dhan import instrument_rows, trading_facts
-            body = orjson.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
+            body = jsonx.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
             try:
                 await redis.set(key, body, ex=1800)
             except Exception:
@@ -779,16 +860,37 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     def without_retired(name: str, hit):
         """Task #283 PR C: the stored section without the retired FinLit IQ (for every plan); the stored report itself is left as the IQ job wrote it."""
         try:
-            body = orjson.dumps(strip_retired_score(name, orjson.loads(hit[0])))
+            body = jsonx.dumps(strip_retired_score(name, jsonx.loads(hit[0])))
         except Exception:
             return hit
         return body, '"' + hashlib.sha1(f"{hit[1]}|noiq".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+
+    async def peers_with_scores(request: Request, hit, started: float) -> Response:
+        """Task #502 (dev pack 44, Part C D1): the peers section with the six companies' screener figures and FinLit Prism scores (finlit/peer_scores.py),
+        read at request time from the same rows as the Screener and the company page's Prism badge, so the table never shows an older or rounded copy.
+        Prism follows the plan (Gold; the showcase companies for everyone), so the answer is private and never kept. A failed read serves the stored
+        section as before (the page then says the figures could not be loaded)."""
+        ctx = await current(request)
+        try:
+            body = await peer_scores.augment(app.state.store, jsonx.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
+            content = jsonx.dumps(body)
+        except Exception:
+            logging.getLogger("finlit.api").exception("peers: figures and Prism scores not read")
+            try:      # the stored section as before, saying why its figures and scores are blank
+                content = jsonx.dumps({**jsonx.loads(hit[0]), "figures": None, "prism": None,
+                                        "scoresError": "The peers' figures and FinLit Prism scores could not be read just now. Try again in a moment."})
+            except (ValueError, TypeError):   # a stored section that is not a JSON object: serve it exactly as stored
+                content = hit[0]
+        timing = f"app;dur={(time.perf_counter() - started) * 1000:.2f}"
+        return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
 
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
         if name in RETIRED_SECTIONS:
             hit = without_retired(name, hit)
+        if name == "peers":
+            return await peers_with_scores(request, hit, started)
         if not varies_by_plan(name):
             return cached(request, hit[0], hit[1], CACHE_STOCK, started)
         # Plan-dependent: the showcase company is fully open; everything else is trimmed to the caller's plan on the server.
@@ -810,7 +912,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         except Exception:
             body = None
         if body is None:
-            body = orjson.dumps(redact_section(name, orjson.loads(hit[0]), plan))
+            body = jsonx.dumps(redact_section(name, jsonx.loads(hit[0]), plan))
             try:
                 await redis.set(key, body, ex=3600)
             except Exception:
@@ -823,22 +925,56 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         stock screener (/api/screener/universe, Gold)."""
         return JSONResponse(RETIRED_SCORE, status_code=410, headers={"Cache-Control": "no-store"})
 
+    def universe_stale(built) -> bool:
+        try:
+            return time.time() - float(built) > UNIVERSE_FRESH_S
+        except (TypeError, ValueError):   # a copy from before the build time was kept: rebuild it once
+            return True
+
+    async def rebuild_universe_later(level: str) -> None:
+        """One rebuild of a stale copy, after this answer, by one request at a time (a Redis lock that lapses by itself)."""
+        try:
+            if not await app.state.store.redis.set(f"universe:{level}:building", "1", nx=True, ex=UNIVERSE_LOCK_S):
+                return
+        except Exception:
+            return       # the cache is busy: the stored copy is served and the next request tries again
+
+        async def run() -> None:
+            try:
+                await build_universe(level)
+            except Exception:
+                logging.getLogger("finlit.api").exception("screener universe: background rebuild (%s) failed; the stored copy stays", level)
+            finally:
+                try:
+                    await app.state.store.redis.delete(f"universe:{level}:building")
+                except Exception:
+                    pass
+        task = asyncio.create_task(run())
+        app.state.universe_builds.add(task)          # kept until done, so the task is not collected half-way
+        task.add_done_callback(app.state.universe_builds.discard)
+
     @app.get("/api/screener/universe")
     async def universe(request: Request):
         """Every scored company in one response; the website filters and compares in the browser.
-        Built once per few minutes and kept in Redis, one copy per access level (FinLit Prism is a Gold feature; the retired FinLit IQ's fields go to no plan)."""
+        Kept in Redis, one copy per access level (FinLit Prism is a Gold feature; the retired FinLit IQ's fields go to no plan).
+        Task #542 (item 1): the copy is fresh for UNIVERSE_FRESH_S; an older one is served at once and rebuilt after the answer (stale while
+        revalidate). It used to expire after 3 minutes, so a visitor (and the status page's check, every 5 minutes) usually found no copy and waited
+        6 to 9 seconds for a full build: the "Stock screener data" check (8 s) failed about a third of the time. Only a missing copy is built while
+        the visitor waits."""
         started = time.perf_counter()
         ctx = await current(request)
         level = "gold" if has(ctx.plan, "gold") or sees_all(ctx) else "silver" if has(ctx.plan, "silver") else "basic"     # FinLit Prism is a Gold feature
         redis = app.state.store.redis
         try:
-            hit = await redis.hmget(f"universe:{level}", ["body", "etag"])
+            hit = await redis.hmget(f"universe:{level}", ["body", "etag", "built"])
         except Exception:
-            hit = [None, None]
-        if hit[0] is None:
+            hit = [None, None, None]
+        if hit[0] is None or hit[1] is None:
             body, etag = await build_universe(level)
         else:
             body, etag = hit[0], hit[1].decode()
+            if universe_stale(hit[2]):
+                await rebuild_universe_later(level)
         response = cached(request, body, etag, CACHE_PRIVATE, started)
         response.headers["Vary"] = "Cookie"
         return response
@@ -867,6 +1003,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(mf_score_api.router)   # /api/mf/scores and /api/mf/{code}/score: before mf_api, whose /api/mf/{code} would otherwise claim /api/mf/scores
     app.include_router(mf_screen_api.router)   # /api/mf/screen/*: before mf_api, whose /api/mf/{code} would otherwise claim it
     app.include_router(mf_insights.router)   # before mf_api: its /api/mf/{code} would otherwise claim /api/mf/insights
+    app.include_router(sip_pulse.router)     # task #550 SIP Pulse: before mf_api too, for the same reason (/api/mf/sip-pulse)
     app.include_router(mf_api.router)
     app.include_router(search_api.router)
     app.include_router(__import__("finlit.isin", fromlist=["router"]).router)   # POST /api/isin/resolve: holdings files are read by ISIN (task #128)
@@ -881,6 +1018,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(clienterrors_api.router)
     app.include_router(visits_api.router)   # POST /api/visits (cookie-free page counter) and GET /api/admin/visitors (Console > Visitors)
     app.include_router(flows_api.router)
+    app.include_router(flows_sectors.router)
     app.include_router(flows_api.admin)
     app.include_router(fundjobs.router)
     app.include_router(sysctl.router)   # /api/admin/system: loads switch, restart, status
@@ -888,7 +1026,18 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.flow", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.global_cues", fromlist=["router"]).router)  # /api/lab/global: Trading Lab > Global cues (docs/GLOBAL-MARKETS.md)
     app.include_router(__import__("finlit.lab.zones", fromlist=["router"]).router)  # /api/lab/zones/{symbol}: Trading Lab > Stock zones (docs/TRADING-LAB.md)
+    app.include_router(__import__("finlit.lab.backtest", fromlist=["router"]).router)  # /api/lab/backtest/{symbol}: Trading Lab > Strategy backtest (docs/TRADING-LAB.md)
+    app.include_router(__import__("finlit.lab.rsi", fromlist=["router"]).router)    # /api/lab/rsi: Trading Lab > RSI heatmap (docs/TRADING-LAB.md)
+    app.include_router(__import__("finlit.lab.walls", fromlist=["router"]).router)  # /api/lab/zones/{symbol}/walls: Stock zones > Liquidity map (option walls)
+    app.include_router(__import__("finlit.lab.timemachine", fromlist=["router"]).router)   # POST /api/lab/timemachine: Trading Lab > Time Machine (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.journal", fromlist=["router"]).router)  # /api/lab/journal: Trading Lab > Trading journal, private to each member
+    app.include_router(__import__("finlit.lab.mood", fromlist=["router"]).router)  # /api/lab/mood: Trading Lab > Market mood (docs/GLOBAL-MARKETS.md)
+    app.include_router(__import__("finlit.lab.oiflow", fromlist=["router"]).router)   # /api/lab/oiflow/{u}: OI Flow, Lab members only
+    app.include_router(__import__("finlit.lab.risk", fromlist=["router"]).router)   # /api/lab/risk/{symbol}: Trading Lab > Risk read-out (docs/TRADING-LAB.md)
+    app.include_router(__import__("finlit.lab.scanner", fromlist=["router"]).router)   # /api/lab/scanner: Trading Lab > Setup scanner (docs/TRADING-LAB.md)
+    app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
+    app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
+    app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
     app.include_router(__import__("finlit.jobs.status", fromlist=["router"]).router)   # GET /api/jobs/status: public, read-only (every job, every dataset's freshness, the pause)
     app.include_router(__import__("finlit.dbusage", fromlist=["admin"]).admin)   # /api/admin/db-usage: top statements by rows returned
     app.include_router(__import__("finlit.storage", fromlist=["admin"]).admin)   # /api/admin/storage: disk, database by table, backups, growth
@@ -907,16 +1056,20 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(mcp_server.router)   # POST /mcp (MCP for AI assistants) and /.well-known/mcp.json: before the site-backend catch-all and the website
     app.include_router(mcp_server.admin)   # /api/admin/mcp-stats
     app.include_router(__import__("finlit.prism_technical", fromlist=["router"]).router)   # GET /api/technicals/status: public, read-only (when the technical views were last refreshed, and the bar dates held)
+    app.include_router(__import__("finlit.breadth", fromlist=["router"]).router)   # GET /api/sectors/breadth (Phase 2 pack 01, flag p2_breadth): before sector_api, whose /api/sectors/{slug} would otherwise claim it
+    app.include_router(__import__("finlit.rotation_sets", fromlist=["router"]).router)   # GET /api/rotation?show=size|list (Phase 2 pack 02, flag p2_rotation_sets): before sector_api; every other show is handed to sector_api.rotation_map unchanged
     app.include_router(__import__("finlit.sector_api", fromlist=["router"]).router)   # /api/sectors, /api/sectors/{slug}, /api/sectors/status, /api/technicals/{symbol}/sector: static JSON the nightly refresh-sectors job writes
     app.include_router(prism.router)   # /api/prism/*: the members' door to the site backend's administrator-only /api/premium-reports
     app.include_router(__import__("finlit.outlook.router", fromlist=["router"]).router)   # /api/outlook/{symbol}: Gold profit and revenue forecasting
     app.include_router(__import__("finlit.mfportfolio.api", fromlist=["router"]).router)   # /api/me/mf-portfolio: My mutual funds (before the site-backend catch-all)
     app.include_router(__import__("finlit.myinvest.api", fromlist=["router"]).router)   # POST /api/me/all-investments: All my investments (task #137)
+    app.include_router(__import__("finlit.swot.api", fromlist=["router"]).router)   # /api/me/portfolio-summary: the AI portfolio summary (SWOT), task #551
     app.include_router(__import__("finlit.etfportfolio.api", fromlist=["router"]).router)   # /api/me/etf-portfolio: ETF portfolio, task #136 (before the site-backend catch-all)
     app.include_router(__import__("finlit.calendar_feed", fromlist=["router"]).router)   # /api/me/calendar and /api/calendar/<token>.ics: task #297, Google Calendar
     app.include_router(__import__("finlit.portfolio_overview", fromlist=["router"]).router)   # POST /api/portfolio/overview: Equity portfolio page, before the site-backend catch-all
     app.include_router(__import__("finlit.portfolio_page.api", fromlist=["router"]).router)
     app.include_router(__import__("finlit.ask.check", fromlist=["admin"]).admin)   # /api/admin/ask-check: the Answer check (Console > FinLit AI)
+    app.include_router(__import__("finlit.ask.engine", fromlist=["admin"]).admin)   # /api/admin/ask-engine: Claude, ChatGPT or both (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.api", fromlist=["router"]).router)   # /api/ask: Ask FinLit AI, answered from FinLit's data (before the site-backend catch-all)   # POST /api/portfolio/page: the new Equity portfolio page figures (names only)
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all

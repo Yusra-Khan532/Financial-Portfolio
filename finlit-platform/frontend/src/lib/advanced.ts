@@ -6,7 +6,7 @@ import { viewAsHeader } from "./adminView";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, apiSend, apiUrl, API_BASE, ApiError, type Financials } from "./api";
 import { DEMO } from "./demo";
-import { MINUS, nf } from "./format";
+import { MINUS, nf, dateFormat } from "./format";
 import { csvRow, ticks } from "./graphData";
 import { priorIndex } from "./plFlags";
 import { migrateSmall } from "./sizeMigration";
@@ -28,6 +28,8 @@ export const SECTIONS = [
 export type SectionSlug = (typeof SECTIONS)[number]["slug"];
 export const sectionBySlug = (slug: string | undefined) => SECTIONS.find((s) => s.slug === slug);
 export const sectionByNumber = (n: number) => SECTIONS.find((s) => s.n === n);
+/** Task #542 (item 26): each chart's number as the picker shows it, 1, 2, 3 in the order listed (the catalogue's ids, such as 1.2, 1.9, 1.13, stay internal). */
+export const pairNumbers = (shown: readonly { id: string }[]): Map<string, number> => new Map(shown.map((p, i) => [p.id, i + 1]));
 
 // ------------------------------------------------------------------ URL state (the address is the source of truth, so a link shares the chart)
 
@@ -411,7 +413,7 @@ export function advSentence(st: Stats | null, c: SentenceCtx): string {
 /** "22 Oct 2026, 15:45 IST" for an ISO timestamp; the raw text if it is not a date. */
 export function fmtWhen(iso: string): string {
   const t = Date.parse(iso); if (!Number.isFinite(t)) return iso;
-  return new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) + " IST";
+  return dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date(t)) + " IST";
 }
 
 /** One-line chart summary for screen readers (the svg's aria-label). */

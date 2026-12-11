@@ -1,8 +1,9 @@
 // FII / DII page maths: pure functions over the Flows payload (ranges, cumulative lines, moving averages, percentile of a day, streak
 // history, absorption of selling, calendar grids, monthly tables, plain-language summary, CSV). Nothing here estimates a missing figure:
 // a null stays null, and every function says what it did with gaps. Tested in flowsMath.test.ts.
-import type { Flows, FlowDay, Period } from "./flows";
-import { MINUS, dateIN } from "./format";
+import type { Flows, FlowDay, Mix, Period, Side, Src } from "./flows";
+import { MINUS, dateIN, dateFormat, fmtDate } from "./format";
+import { capFirst } from "./dots";
 
 export type SideKey = "fii" | "dii";
 export type Pt = [string, number];
@@ -27,11 +28,21 @@ export const diiGap = (d: string, publishedFrom: string | null | undefined): "un
 
 /** The sessions where FII and DII both exist, with the dates they run over and their totals. FII is also given over exactly those sessions, so the two are
  *  compared like for like; the whole-range FII total is a different period. Null when no session has both. */
-export function commonSpan(days: FlowDay[]): { from: string; to: string; n: number; fii: number; dii: number; overall: number } | null {
+/** `gaps`: the sessions inside from..to with an FII figure and no DII figure. They are left out of the sums, so the FII figure here differs from the
+ *  whole range's although the dates read the same (task #542, M63b: 1 Jun to 4 Dec, 126 sessions against 125; 17 Jul 2026 had no DII report). */
+export function commonSpan(days: FlowDay[]): { from: string; to: string; n: number; fii: number; dii: number; overall: number; gaps: string[] } | null {
   const w = days.filter((d) => d.fii.net != null && d.dii?.net != null);
   if (!w.length) return null;
   const fii = sumOf(w.map((d) => d.fii.net!)), dii = sumOf(w.map((d) => d.dii!.net!));
-  return { from: w[0].d, to: w[w.length - 1].d, n: w.length, fii, dii, overall: fii + dii };
+  const from = w[0].d, to = w[w.length - 1].d;
+  const gaps = days.filter((d) => d.d > from && d.d < to && d.fii.net != null && d.dii?.net == null).map((d) => d.d);
+  return { from, to, n: w.length, fii, dii, overall: fii + dii, gaps };
+}
+/** The days a commonSpan leaves out, named: "no DII figure for 17 Jul 2026"; more than three are counted, the first three named. Empty when none. */
+export function gapText(gaps: readonly string[]): string {
+  if (!gaps.length) return "";
+  const named = gaps.slice(0, 3).map((d) => longDay(d)), more = gaps.length - named.length;
+  return `no DII figure for ${named.length === 1 ? named[0] : named.slice(0, -1).join(", ") + (more ? ", " + named[named.length - 1] : " and " + named[named.length - 1])}${more ? ` and ${more} more day${more === 1 ? "" : "s"}` : ""}`;
 }
 
 /** Which sessions each series has, as first/last date and count, for the rows given. `diiFeed` is the sentence every DII view uses for the start of the feed. */
@@ -40,8 +51,37 @@ export function availability(days: FlowDay[]): { fii: Window | null; dii: Window
   const win = (f: (d: FlowDay) => boolean): Window | null => { const w = days.filter(f); return w.length ? { from: w[0].d, to: w[w.length - 1].d, n: w.length } : null; };
   return { fii: win((d) => d.fii.net != null), dii: win((d) => d.dii?.net != null), both: win((d) => d.fii.net != null && d.dii?.net != null) };
 }
-const dshort = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "2-digit" });
+const dshort = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "numeric" });
 export const windowText = (w: Window | null) => (w ? `${dshort(w.from)} to ${dshort(w.to)}, ${w.n.toLocaleString("en-IN")} sessions` : "no sessions");
+
+// ------------------------------------------------------------------------------------------------------------- source and basis (task #564)
+export const SRC_SHORT: Record<Src, string> = { nse: "NSE provisional", nsdl: "NSDL", manual: "entered by FinLit" };
+/** "NSE provisional" / "NSDL, reported 26 Nov 2026" / "" (an older payload, or no figure). */
+export function srcText(s: Side | null | undefined): string {
+  if (!s || s.net == null || !s.src) return "";
+  return s.src === "nsdl" && s.rep ? `NSDL, reported ${dshort(s.rep)}` : SRC_SHORT[s.src];
+}
+/** Sessions per source, for each side, over some days (the client-side twin of the server's `mix`). */
+export function mixOf(days: FlowDay[]): Mix {
+  const out: Mix = { fii: {}, dii: {} };
+  for (const d of days) for (const k of ["fii", "dii"] as const) { const s = d[k]; if (s?.net != null && s.src) out[k][s.src] = (out[k][s.src] ?? 0) + 1; }
+  return out;
+}
+const countText = (m: Partial<Record<Src, number>>) => (["nse", "nsdl", "manual"] as const).filter((k) => m[k]).map((k) => `${m[k]} ${SRC_SHORT[k]}`).join(", ");
+/** "18 NSE provisional, 2 NSDL" when both sides agree, else "FII …; DII …"; "" when the payload says nothing about sources. */
+export function mixText(m: Mix | null | undefined): string {
+  if (!m) return "";
+  const f = countText(m.fii), d = countText(m.dii);
+  if (!f && !d) return "";
+  return f === d ? f : [f && `FII ${f}`, d && `DII ${d}`].filter(Boolean).join("; ");
+}
+/** The one-line label of a total over some days: "Sum of 30 sessions, 19 Oct to 4 Dec 2026 · 28 NSE provisional, 2 NSDL". */
+export function sumText(days: FlowDay[]): string {
+  if (!days.length) return "";
+  const span = days.length === 1 ? dshort(days[0].d) : `${dateIN(days[0].d, { day: "numeric", month: "short" })} to ${dshort(days[days.length - 1].d)}`;
+  const m = mixText(mixOf(days));
+  return `Sum of ${days.length.toLocaleString("en-IN")} session${days.length === 1 ? "" : "s"}, ${span}${m ? ` · ${capFirst(m)}` : ""}`;
+}
 /** The one sentence that says where the daily DII series begins (derived from the data, never typed in). */
 export const longDay = (iso: string) => dateIN(iso, { day: "numeric", month: "short", year: "numeric" });
 export const diiFeedText = (from: string | null | undefined) => (from ? `DII daily figures start on ${longDay(from)}.` : "No daily DII figures are available yet.");   // task #311
@@ -235,7 +275,7 @@ export function indexCorrelation(days: FlowDay[], index: { d: string; close: num
 export type SortKey = "d" | "fii" | "dii" | "all";
 export function filterDays(days: FlowDay[], q: string): FlowDay[] {
   const toks = q.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return days;
-  return days.filter((d) => { const t = new Date(day(d.d)), hay = `${d.d} ${t.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} ${MON[t.getUTCMonth()]}`.toLowerCase(); return toks.every((k) => hay.includes(k)); });
+  return days.filter((d) => { const t = new Date(day(d.d)), hay = `${d.d} ${dateFormat({ weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(t)} ${MON[t.getUTCMonth()]}`.toLowerCase(); return toks.every((k) => hay.includes(k)); });
 }
 export function sortDays(days: FlowDay[], key: SortKey, asc: boolean): FlowDay[] {
   const val = (d: FlowDay) => (key === "d" ? day(d.d) : key === "all" ? combined(d) : netOf(d, key));
@@ -244,8 +284,9 @@ export function sortDays(days: FlowDay[], key: SortKey, asc: boolean): FlowDay[]
 }
 export function toCsv(days: FlowDay[]): string {
   const c = (v: number | null | undefined) => (v == null ? "" : String(v));
-  const rows = days.map((d) => [d.d, c(d.fii.buy), c(d.fii.sell), c(d.fii.net), c(d.dii?.buy), c(d.dii?.sell), c(d.dii?.net), c(combined(d))].join(","));
-  return ["Date,FII buy (Rs crore),FII sell (Rs crore),FII net (Rs crore),DII buy (Rs crore),DII sell (Rs crore),DII net (Rs crore),Combined net (Rs crore)", ...rows].join("\n") + "\n";
+  const src = (s: Side | null | undefined) => (s?.net == null || !s.src ? "" : s.src === "nsdl" && s.rep ? `NSDL (reported ${s.rep})` : SRC_SHORT[s.src]);   // task #564
+  const rows = days.map((d) => [d.d, c(d.fii.buy), c(d.fii.sell), c(d.fii.net), c(d.dii?.buy), c(d.dii?.sell), c(d.dii?.net), c(combined(d)), src(d.fii), src(d.dii)].join(","));
+  return ["Date (trade day),FII buy (Rs crore),FII sell (Rs crore),FII net (Rs crore),DII buy (Rs crore),DII sell (Rs crore),DII net (Rs crore),Combined net (Rs crore),FII source,DII source", ...rows].join("\n") + "\n";
 }
 
 // ------------------------------------------------------------------------------------------------------------- plain-language summary
@@ -256,6 +297,13 @@ export const inr = (v: number | null | undefined, o: { sign?: boolean; d?: numbe
   v == null ? "—" : `${v < 0 ? MINUS : o.sign && v > 0 ? "+" : ""}₹${grp(v, o.d ?? 0)}${o.unit === "" ? "" : " " + (o.unit ?? "Cr")}`;
 const money = (v: number) => `₹${grp(v)} crore`;
 const verb = (v: number, pos: string, neg: string) => (v > 0 ? pos : neg);
+/** Task #542 (item 63a): the financial-year window, named honestly. When our data starts inside the year (the FII feed from 1 Jun 2026; the year from 1 Apr),
+ *  the sentence says so with the first session's date, read from the data: "Since 1 Jun 2026, when our data starts"; otherwise "For this financial year". */
+export function fySpan(fy: { label: string; from: string; to: string }, dataFrom: string | null | undefined): string {
+  const end = fy.to.slice(0, 10), y = +end.slice(0, 4), fyStart = `${+end.slice(5, 7) >= 4 ? y : y - 1}-04-01`;
+  const first = (dataFrom ?? "").slice(0, 10);
+  return first && first > fyStart && first >= fy.from.slice(0, 10) ? `Since ${fmtDate(fy.from)}, when our data starts` : `For ${fy.label.toLowerCase()}`;
+}
 /** Rule-based readings of what the figures say. Describes the past only: no advice, no forecast. Without DII data it speaks of FII only. */
 export function summarize(f: Flows): string[] {
   const out: string[] = [], l = f.latest, st = diiState(f);
@@ -276,7 +324,8 @@ export function summarize(f: Flows): string[] {
     out.push(s + ".");
   }
   if (f.last30.fii != null) {
-    let s = `Over the last ${f.last30.days} sessions FIIs were net ${verb(f.last30.fii, "buyers", "sellers")} of ${money(f.last30.fii)}`;
+    const span = f.last30.from && f.last30.to ? ` (${dateIN(f.last30.from, { day: "numeric", month: "short" })} to ${dshort(f.last30.to)}, the sum of each session's net)` : "";
+    let s = `Over the last ${f.last30.days} sessions${span} FIIs were net ${verb(f.last30.fii, "buyers", "sellers")} of ${money(f.last30.fii)}`;
     if (f.last30.dii != null) s += ` and DIIs net ${verb(f.last30.dii, "buyers", "sellers")} of ${money(f.last30.dii)}`;
     out.push(s + ".");
   }
@@ -289,7 +338,7 @@ export function summarize(f: Flows): string[] {
     if (a && a.ratio != null && a.sellDays >= 5) out.push(`On the ${a.sellDays} days in the last ${a.sessions} sessions when FIIs sold, DIIs were net buyers on ${a.diiBoughtDays} of them and bought ${Math.round(a.ratio * 100)}% as much as the FIIs sold.`);
   }
   const fy = f.periods.find((p) => p.key === "fy" || /financial year/i.test(p.label));
-  if (fy && fy.fii != null) out.push(`For ${fy.label.toLowerCase()} (${fy.days} sessions) FIIs are net ${verb(fy.fii, "buyers", "sellers")} of ${money(fy.fii)}${fy.diiNet != null ? ` and DIIs net ${verb(fy.diiNet, "buyers", "sellers")} of ${money(fy.diiNet)}` : ""}.`);
+  if (fy && fy.fii != null) out.push(`${fySpan(fy, f.coverage.from)} (${fy.days} sessions) FIIs are net ${verb(fy.fii, "buyers", "sellers")} of ${money(fy.fii)}${fy.diiNet != null ? ` and DIIs net ${verb(fy.diiNet, "buyers", "sellers")} of ${money(fy.diiNet)}` : ""}.`);
   const c = f.correlation;
   if (c && c.fiiVsIndex != null) out.push(`Across ${c.days.toLocaleString("en-IN")} sessions, daily FII flow and the ${c.label} have had ${corrWords(c.fiiVsIndex)} (${c.fiiVsIndex.toFixed(2).replace("-", MINUS)}). Moving together does not mean one causes the other.`);
   if (st === "none") out.push("DII figures are not available from the sources we can use, so this reading covers FII/FPI flows only.");

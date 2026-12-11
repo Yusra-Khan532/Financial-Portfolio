@@ -6,10 +6,11 @@ const css = readFileSync(join(process.cwd(), "src/styles/scorescreen.css"), "utf
 
 describe("Basic and Advanced stock screener tables: a line between every two columns", () => {
   it("draws a vertical rule between all neighbouring cells, in the heading row and in every body row, in the strong border colour", () => {
-    expect(css).toMatch(/\.sx-t thead tr:not\(\.gh\) th \+ th, \.sx-t tbody td \+ td \{ border-left: 1px solid var\(--border-strong, var\(--border\)\); \}/);
+    // task #542 item 3: scoped to the screener's own tables (scr-t), so pages that reuse sx-t keep their look
+    expect(css).toMatch(/:where\(\.scr-t\)\.sx-t thead tr:not\(\.gh\) th \+ th, :where\(\.scr-t\)\.sx-t tbody td \+ td \{ border-left: 1px solid var\(--border-strong, var\(--border\)\); \}/);
   });
   it("keeps the heavier rule where a score group starts (Basic at column 7, Advanced at columns 7 and 12)", () => {
-    expect(css).toMatch(/th:nth-child\(7\), \.sx-t tbody td:nth-child\(7\) \{ border-left: 2px solid/);
+    expect(css).toMatch(/th:nth-child\(7\), :where\(\.scr-t\)\.sx-t tbody td:nth-child\(7\) \{ border-left: 2px solid/);
     expect(css).toMatch(/th:nth-child\(12\), [^{]*td:nth-child\(12\) \{ border-left: 2px solid/);
   });
 });

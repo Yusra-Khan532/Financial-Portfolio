@@ -12,6 +12,7 @@ POST /api/concalls/summary         the AI summary of a call, written once from i
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import logging
@@ -26,6 +27,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..auth.routes import NO_STORE, fail, ip_of, limit, secure_ctx
 from ..auth.service import Ctx, current
 from . import service
+from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.concall.api")
 router = APIRouter(prefix="/api/concalls")
@@ -34,6 +36,19 @@ CACHE_SECONDS = 300
 PAGE_MAX = 60
 DISCLAIMER = "Describes what the company said on its call, from its own filings; not a recommendation. Information only, not investment advice."
 SUMMARY_CHARS = 60000
+
+
+# Task #466: Cloudflare, in front of this server, puts its own page in place of any 502 or 504 the server sends ("The origin web server returned an
+# invalid or incomplete response to Cloudflare..."), so a member never read the reason below and the Concall Monitor showed Cloudflare's words. A
+# failure of the moment (the exchange did not give the file, the summary could not be written) is answered 503 with Retry-After, which reaches the page.
+AGAIN = 503
+RETRY_AFTER = "120"
+
+
+def _again(code: str, detail: str) -> Exception:
+    e = fail(AGAIN, code, detail)
+    e.headers = {**NO_STORE, "Retry-After": RETRY_AFTER}
+    return e
 
 
 def _json(body: Any, status: int = 200, headers: Optional[Dict[str, str]] = None) -> Response:
@@ -206,6 +221,38 @@ async def transcript(request: Request, link: str = Query(..., max_length=600)):
                   "source": "The transcript the company filed with NSE"})
 
 
+# The frame page's one style, allowed by its hash in the page's Content-Security-Policy (no other style or script can run there).
+FRAME_STYLE = "body{margin:20px;font:15px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}a{color:inherit;text-underline-offset:2px}"
+FRAME_CSP = ("default-src 'none'; style-src 'sha256-" + base64.b64encode(hashlib.sha256(FRAME_STYLE.encode()).digest()).decode()
+             + "'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
+
+
+def _not_given_page(link: str, why: str) -> str:
+    """The page the presentation's frame shows when the exchange did not give the file: the reason and the exchange's own link (opens in a new tab)."""
+    from html import escape
+    return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"color-scheme\" content=\"light dark\">"
+            f"<title>File not available just now</title><style>{FRAME_STYLE}</style></head><body><p>The exchange did not give this file to FinLit just now"
+            f"{' (' + escape(why[:160]) + ')' if why else ''}. Try again in a few minutes, or "
+            f"<a href=\"{escape(link, quote=True)}\" target=\"_blank\" rel=\"noopener noreferrer\">open it from the exchange</a>.</p></body></html>")
+
+
+def _plain_reason(e: Exception) -> str:
+    """FinLit's own words for why the exchange did not give a file. The fetcher's message (a status line, a host, a robots.txt path, a network
+    error's class name) stays in the server log only: the reader sees one of these fixed sentences, never text that came from the exception."""
+    from ..earnings.transcripts import Blocked
+    if isinstance(e, Blocked):
+        return "the exchange's site turned the request away"
+    msg = str(e)
+    if msg == "HTTP 404":
+        return "the exchange's site says the file is not there"
+    if msg.startswith("HTTP "):
+        return "the exchange's site answered with an error"
+    if msg == "not a PDF":
+        return "the exchange's site sent a page instead of the PDF"
+    if "larger than the cap" in msg:
+        return "the file is larger than FinLit opens"
+    return "the exchange's site did not answer"
+
 @router.get("/file")
 async def file(request: Request, link: str = Query(..., max_length=600)):
     from ..earnings.transcripts import DOC_PDF_BYTES, Blocked, FetchFailed, Fetcher
@@ -215,7 +262,10 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
     try:
         pdf = await f.pdf(link, DOC_PDF_BYTES)
     except (Blocked, FetchFailed) as e:
-        raise fail(502, "not_given", f"The exchange did not give the file just now ({e}). Open it from the exchange instead.") from None
+        # Shown inside the page's frame, so a short page that says why and links the exchange's own copy (never Cloudflare's 502 page, see AGAIN).
+        log.info("concall file not given for %s: %s", link[-60:].replace("\r", " ").replace("\n", " "), str(e)[:200].replace("\r", " ").replace("\n", " "))
+        return Response(content=_not_given_page(link, _plain_reason(e)), status_code=AGAIN, media_type="text/html; charset=utf-8", headers={
+            **NO_STORE, "Retry-After": RETRY_AFTER, "X-Frame-Options": "SAMEORIGIN", "Content-Security-Policy": FRAME_CSP})
     finally:
         await f.aclose()
     # Shown inside this site's own page only: this response may be framed by the same site (the API's default refuses every frame).
@@ -227,6 +277,21 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
 class SummaryIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     link: str = Field(..., max_length=600)
+    again: bool = False   # task #510: "Write it again" (the member is not satisfied): a new summary, one of the month's, replacing the stored one
+
+
+class ShownIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    link: str = Field(..., max_length=600)
+    shown: bool
+
+
+async def _mine(store, user_id: Optional[str], link: str) -> None:
+    """Task #510: the member has this call's summary; on every login its row shows it at once (never written again unless asked)."""
+    if not user_id:
+        return
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO concall_summary_mine (user_id, link) VALUES ($1, $2) ON CONFLICT (user_id, link) DO NOTHING", user_id, link)
 
 
 PROMPT = ("You are reading the {what} of {name} ({symbol}), filed with the exchange on {filed}. Write a detailed, well-organised summary for an "
@@ -245,6 +310,10 @@ PROMPT = ("You are reading the {what} of {name} ({symbol}), filed with the excha
           "nothing that is not in the document, and no figure the document does not state; no repetition, no generic lines; name who said a thing "
           "when the page names the speaker. Between 350 and 900 words.")
 SUMMARY_TOKENS = 2600   # task #432: 4-8 headings of points (was 900 tokens for a 220-word summary)
+# Task #432 rework: added to the instructions for the one retry after an answer was cut off by its length (kept at 2,600 tokens: a summary that fits
+# is asked for instead of a bigger allowance, so the cost of a summary does not rise; the retry costs one more call only when a cut happens).
+SHORTER = ("\nYour previous answer was too long and was cut off. Write a shorter summary that fits: 4 or 5 headings, 2 to 4 points under each, "
+           "at most 600 words, every point finished and ending with its page reference.")
 
 
 def is_sectioned(text: str) -> bool:
@@ -252,9 +321,16 @@ def is_sectioned(text: str) -> bool:
     return any(ln.startswith("## ") for ln in (text or "").splitlines())
 
 
+async def _model(request: Request) -> str:
+    """The Claude model that writes summaries: the one FinLit AI answers with (Console > FinLit AI > Engine, else ASK_MODEL)."""
+    from ..ask.engine import claude_model_now
+    return await claude_model_now(request)
+
+
 async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str], name: str) -> str:
     from ..ask.api import client_for
     st = request.app.state.settings
+    model = await _model(request)
     body, used, sent = [], 0, {}
     for i, p in enumerate(pages, start=1):
         t = (p or "").strip()
@@ -266,19 +342,36 @@ async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str]
         sent[i] = t
         used += len(t)
     what = "earnings-call transcript" if row["kind"] == "transcript" else "investor presentation"
-    msg = await client_for(st.anthropic_api_key).messages.create(
-        model=st.ask_model, max_tokens=SUMMARY_TOKENS,
-        system=PROMPT.format(what=what, name=name, symbol=row["symbol"], filed=row["filed"].strftime("%d %b %Y")),
-        messages=[{"role": "user", "content": "\n\n".join(body)}])
-    return clean_summary("".join(getattr(b, "text", "") for b in msg.content), sent)
+    system = PROMPT.format(what=what, name=name, symbol=row["symbol"], filed=day_text(row["filed"]))
+
+    async def ask(extra: str = "") -> tuple:
+        msg = await client_for(st.anthropic_api_key).messages.create(
+            # effort medium: Haiku's own default, kept on Sonnet and Opus too so the thinking does not take the summary's room
+            model=model, max_tokens=SUMMARY_TOKENS, system=system + extra, output_config={"effort": "medium"},
+            messages=[{"role": "user", "content": "\n\n".join(body)}])
+        checked = clean_summary("".join(getattr(b, "text", "") for b in msg.content), sent)
+        text = trim_cut(checked)
+        # task #432 rework: an answer stopped by its length ends mid-point ("... costs and SA"); that point is dropped, never stored or shown
+        return text, getattr(msg, "stop_reason", None) == "max_tokens" or text != checked
+
+    text, cut = await ask()
+    if cut:   # the headings after the cut were never written: ask once more for a shorter summary that fits (one extra call, only when this happens)
+        again, cut2 = await ask(SHORTER)
+        if again and (not cut2 or not text):
+            text = again
+    return text
 
 
-PAGE_REF = re.compile(r"\(pp?\.\s*([\d,\s\-–and]+)\)")
+# Task #432 rework (29 Nov 2026): a reference may repeat "p." for each page, "(p. 5, p. 10)" or "(p. 10 and p. 47)"; the old pattern allowed one
+# "p." only, so such a point was treated as having no reference (its figures went unchecked) and the page showed it as plain text. The website's
+# chips and PDF (frontend/src/lib/pageRefs.ts) read the same forms.
+_PITEM = r"(?:pp?\.\s*)?\d+(?:\s*[-–]\s*\d+)?"
+PAGE_REF = re.compile(r"\((pp?\.\s*\d+(?:\s*[-–]\s*\d+)?(?:\s*(?:,|and|&)\s*" + _PITEM + r")*)\)")
 FIGURE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
 def _refs(line: str) -> List[int]:
-    """The pages a point cites: "(p. 5)", "(pp. 5, 7)", "(pp. 5-7)" -> [5], [5, 7], [5, 6, 7]."""
+    """The pages a point cites: "(p. 5)", "(pp. 5, 7)", "(pp. 5-7)", "(p. 5, p. 10)" -> [5], [5, 7], [5, 6, 7], [5, 10]."""
     out: List[int] = []
     for grp in PAGE_REF.findall(line):
         for lo, hi, one in re.findall(r"(\d+)\s*[-–]\s*(\d+)|(\d+)", grp):
@@ -312,6 +405,24 @@ def _cited_ok(line: str, sent: Dict[int, str]) -> bool:
 def _is_heading(ln: str) -> bool:
     s = ln.strip()
     return s.startswith("#") or (s.startswith("**") and s.rstrip(":").endswith("**"))
+
+
+_ENDS = (".", "!", "?", ")", "”", '"', "’", "'", "%")
+
+
+def _complete(ln: str) -> bool:
+    """Task #432 rework: a point is finished when it ends like a sentence or with its page reference. One cut off by the answer's length ends
+    mid-word ("... High logistics costs and SA", the founder's check of 29 Nov 2026) and is never shown."""
+    return ln.rstrip().rstrip("*").rstrip().endswith(_ENDS)
+
+
+def trim_cut(text: str) -> str:
+    """A summary whose last point stops mid-sentence loses that point, and any heading left with no point under it. Used on a fresh answer and on a
+    summary already stored (those written before this check, e.g. RELIANCE Q2 FY27): only the trailing point can be cut, so only it is looked at."""
+    lines = [ln.rstrip() for ln in (text or "").strip().splitlines() if ln.strip()]
+    while lines and not _is_heading(lines[-1]) and not _complete(lines[-1]):
+        lines.pop()
+    return clean_summary("\n".join(lines))
 
 
 def clean_summary(text: str, sent: Optional[Dict[int, str]] = None) -> str:
@@ -437,7 +548,7 @@ async def _rewrite_old(request: Request, row: Dict[str, Any], kept: Any, name: s
             return None
         async with store.pool.acquire() as conn:   # only over the old text
             await conn.execute("UPDATE concall_summaries SET text = $2, source_kind = $3, pages = $4, model = $5, created_at = now() "
-                               "WHERE link = $1 AND text = $6", link, text, row["kind"], len(pages), st.ask_model, kept["text"])
+                               "WHERE link = $1 AND text = $6", link, text, row["kind"], len(pages), await _model(request), kept["text"])
         return text
     finally:
         await _upgrade_unlock(store, link, token)
@@ -456,14 +567,28 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         kept = await conn.fetchrow("SELECT text, source_kind, created_at FROM concall_summaries WHERE link = $1", body.link)
         name = await conn.fetchval("SELECT name FROM companies WHERE symbol = $1", row["symbol"]) or row["symbol"]
     month = quota.month_of()
+    if kept and body.again:   # task #510: the member is not satisfied with the stored summary and asks for a new one
+        return await _write_again(request, ctx, row, kept, name, cap, month)
     if kept:      # written before: opens free, for everyone on the plan
+        await _mine(store, ctx.user_id, body.link)
         n = await quota.used(store.pool, ctx.user_id, month, "summary")
-        if not is_sectioned(kept["text"]) and st.anthropic_api_key:   # task #432: the old short form, rewritten once (guarded, see _rewrite_old)
+        shown, rewrite = kept["text"], not is_sectioned(kept["text"])
+        if not rewrite:   # task #432 rework: one stored with its last point cut off mid-word never shows that point
+            fixed = trim_cut(kept["text"])
+            if fixed != kept["text"]:
+                shown = fixed or kept["text"]
+                # nothing complete left, or one heading only (RELIANCE Q2 FY27 keeps 3 points under one heading): written again once at FinLit's cost,
+                # like an old summary (guarded, see _rewrite_old: one at a time, 24 h back-off after a failure); the trimmed one is shown meanwhile
+                rewrite = sum(ln.startswith("## ") for ln in fixed.splitlines()) < 2
+                if not rewrite:   # trimmed for good, only over the cut text so a newer write is never overwritten
+                    async with store.pool.acquire() as conn:
+                        await conn.execute("UPDATE concall_summaries SET text = $2 WHERE link = $1 AND text = $3", body.link, fixed, kept["text"])
+        if rewrite and st.anthropic_api_key:   # task #432: the old short form (or a cut one too thin to keep), rewritten once (guarded, see _rewrite_old)
             text = await _rewrite_old(request, row, kept, name, ctx.user_id)
             if text:
                 return _json({"text": text, "source": row["kind"], "link": body.link, "written": None, "cached": True, "rewritten": True,
                               **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
-        return _json({"text": kept["text"], "source": kept["source_kind"], "link": body.link, "written": kept["created_at"].isoformat(), "cached": True,
+        return _json({"text": shown, "source": kept["source_kind"], "link": body.link, "written": kept["created_at"].isoformat(), "cached": True,
                       **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
     if not st.anthropic_api_key:
         raise fail(503, "not_enabled", "AI summaries are not switched on yet.")
@@ -473,14 +598,16 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         try:
             pages, _ = await _read_pages(store, {"link": body.link, "title": row["title"], "date": row["filed"]}, row["symbol"],
                                          "Call transcript" if row["kind"] == "transcript" else "Investor presentation")
-        except (DamagedFile, ToolError, TimeoutError):
-            raise fail(502, "not_given", "The exchange did not give the file just now, so no summary was written and none of your summaries was used. "
-                       "Try again in a few minutes.") from None
+        except (DamagedFile, ToolError, TimeoutError) as e:
+            log.info("concall summary: file not given for %s: %s", body.link[-60:].replace("\r", " ").replace("\n", " "),
+                     str(e)[:200].replace("\r", " ").replace("\n", " "))
+            raise _again("not_given", "The exchange did not give the file to FinLit just now, so no summary was written and none of your summaries "
+                         "was used. Try again in a few minutes.") from None
     if not any(p.strip() for p in pages or []):
         raise fail(422, "no_text", "The file is a scan with no text, so FinLit cannot summarise it; none of your summaries was used.")
     n = await quota.take(store.pool, ctx.user_id, cap, month, "summary")
     if n is None:
-        nxt = quota.next_month(month).strftime("%d %b %Y")
+        nxt = day_text(quota.next_month(month))
         raise fail(429, "quota_used", f"You have used all {cap} AI summaries of this month. They renew on {nxt}. Summaries other members already opened "
                    "stay free.", **quota.status(cap, cap, month))
     try:
@@ -490,8 +617,60 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         text = ""
     if not text:
         await quota.give_back(store.pool, ctx.user_id, month, "summary")
-        raise fail(502, "not_written", "The summary could not be written just now; none of your summaries was used. Try again in a few minutes.")
+        raise _again("not_written", "The summary could not be written just now; none of your summaries was used. Try again in a few minutes.")
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO concall_summaries (link, symbol, source_kind, text, pages, model) VALUES ($1,$2,$3,$4,$5,$6) "
-                           "ON CONFLICT (link) DO NOTHING", body.link, row["symbol"], row["kind"], text, len(pages), st.ask_model)
+                           "ON CONFLICT (link) DO NOTHING", body.link, row["symbol"], row["kind"], text, len(pages), await _model(request))
+    await _mine(store, ctx.user_id, body.link)
     return _json({"text": text, "source": row["kind"], "link": body.link, "written": None, "cached": False, **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
+
+
+async def _write_again(request: Request, ctx: Ctx, row, kept, name: str, cap: int, month) -> Response:
+    """Task #510: "Write it again". One of the member's month's summaries; the new one replaces the stored one only when it is complete (sectioned).
+    If it cannot be written, or comes out worse, the stored summary stays and the summary is given back."""
+    from ..ask import docstore, quota
+    store, st = request.app.state.store, request.app.state.settings
+    if not st.anthropic_api_key:
+        raise fail(503, "not_enabled", "AI summaries are not switched on yet.")
+    await limit(request, "concall:sum", f"u:{ctx.user_id}", 4, 60)
+    pages = await docstore.get_pages(store, row["link"])
+    if not pages or not any(p.strip() for p in pages):
+        raise _again("not_given", "The file is not at hand just now, so no new summary was written and none of your summaries was used. Your summary is unchanged.")
+    n = await quota.take(store.pool, ctx.user_id, cap, month, "summary")
+    if n is None:
+        nxt = day_text(quota.next_month(month))
+        raise fail(429, "quota_used", f"You have used all {cap} AI summaries of this month, so it cannot be written again until {nxt}. Your summary is unchanged.",
+                   **quota.status(cap, cap, month))
+    try:
+        text = await _write_summary(request, row, pages, name)
+    except Exception:
+        log.warning("concall summary rewrite (asked) failed for %s", row["link"][-60:], exc_info=True)
+        text = ""
+    if not text or not is_sectioned(text):
+        await quota.give_back(store.pool, ctx.user_id, month, "summary")
+        raise _again("not_written", "A new summary could not be written just now; none of your summaries was used. Your summary is unchanged.")
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE concall_summaries SET text = $2, source_kind = $3, pages = $4, model = $5, created_at = now() WHERE link = $1",
+                           row["link"], text, row["kind"], len(pages), await _model(request))
+    await _mine(store, ctx.user_id, row["link"])
+    return _json({"text": text, "source": row["kind"], "link": row["link"], "written": None, "cached": False, "again": True, **quota.status(cap, n, month),
+                  "disclaimer": DISCLAIMER})
+
+
+@router.get("/summary/mine")
+async def summary_mine(request: Request):
+    """Task #510: the calls whose AI summary this member has, and whether they left each shown or hidden. A visitor has none."""
+    ctx = await current(request)
+    if not ctx.authed:
+        return _json({"items": []})
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT link, shown FROM concall_summary_mine WHERE user_id = $1 ORDER BY opened_at DESC LIMIT 500", ctx.user_id)
+    return _json({"items": [{"link": r["link"], "shown": r["shown"]} for r in rows]})
+
+
+@router.post("/summary/shown")
+async def summary_shown(request: Request, body: ShownIn, ctx: Ctx = Depends(secure_ctx)):
+    """Task #510: the member shows or hides a summary they have; kept with the account, so the next login opens it the same way."""
+    async with request.app.state.store.pool.acquire() as conn:
+        done = await conn.execute("UPDATE concall_summary_mine SET shown = $3 WHERE user_id = $1 AND link = $2", ctx.user_id, body.link, body.shown)
+    return _json({"ok": done.endswith(" 1"), "shown": body.shown})

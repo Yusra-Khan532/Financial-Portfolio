@@ -2,9 +2,9 @@
 // Every figure comes from the API (finlit/etf.py); nothing is computed here except layout and wording. A blank is "—" with its reason.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { apiGet, type ApiError } from "./api";
+import { apiGet, ApiError } from "./api";
 import { DEMO } from "./demo";
-import { MINUS, dateIN, nf } from "./format";
+import { MINUS, dateIN, nf, dateFormat } from "./format";
 import type { PortfolioResult } from "../holdings/types";
 
 export const DISCLAIMER = "Information only. Not investment advice. Past returns do not guarantee future returns.";
@@ -74,7 +74,7 @@ export const day = (iso: string | null | undefined): string => (iso ? dateIN(iso
 export function stamp(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
+  return Number.isNaN(d.getTime()) ? "—" : dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(d) + " IST";
 }
 export const tone = (v: number | null | undefined): "up" | "down" | "flat" => (v == null || v === 0 ? "flat" : v > 0 ? "up" : "down");
 
@@ -240,13 +240,21 @@ export function useTray() {
 }
 
 // ------------------------------------------------------------------------------------------------ data
-export async function etfGet<T>(path: string): Promise<T> {
+/** Task #624 (MF-33): an ETF request that has not answered in 10 seconds stops, so the page shows "not available" with Retry instead of loading for ever. */
+export const ETF_TIMEOUT_MS = 10_000;
+export async function etfGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   if (DEMO) return (await import("../etf/demo")).demoGet<T>(path);
-  return apiGet<T>(path);
+  const timer = AbortSignal.timeout(ETF_TIMEOUT_MS);
+  try {
+    return await apiGet<T>(path, { signal: signal ? AbortSignal.any([signal, timer]) : timer });
+  } catch (e) {
+    if (timer.aborted && !(signal?.aborted)) throw new ApiError(408, { detail: "The ETF data took too long to answer." });
+    throw e;
+  }
 }
 const retry = (n: number, e: ApiError) => e.status >= 500 && n < 1;
 export const useEtfList = (s: ListState) => useQuery<EtfList, ApiError>({
-  queryKey: ["etf", "list", apiQuery(s)], queryFn: () => etfGet<EtfList>("/api/etf?" + apiQuery(s)), placeholderData: keepPreviousData, staleTime: 60_000, retry,
+  queryKey: ["etf", "list", apiQuery(s)], queryFn: ({ signal }) => etfGet<EtfList>("/api/etf?" + apiQuery(s), signal), placeholderData: keepPreviousData, staleTime: 60_000, retry,
 });
 export const useEtf = (symbol: string, range: RangeKey) => useQuery<EtfDetail, ApiError>({
   queryKey: ["etf", "detail", symbol, range], queryFn: () => etfGet<EtfDetail>(`/api/etf/${encodeURIComponent(symbol)}?range=${range}`), placeholderData: keepPreviousData, staleTime: 60_000, retry,
@@ -329,7 +337,7 @@ export function dateTicks(f: Frame, max: number, gap = 70): string[] {
 }
 export function axisDate(iso: string, spanDays: number): string {
   const d = new Date(iso + "T00:00:00Z");
-  return spanDays <= 200 ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" }) : d.toLocaleDateString("en-IN", { month: "short", year: "2-digit", timeZone: "UTC" });
+  return spanDays <= 200 ? dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(d) : dateFormat({ month: "short", year: "2-digit", timeZone: "UTC" }).format(d);
 }
 export const spanDays = (f: Frame): number => (f.tMax - f.tMin) / MS;
 

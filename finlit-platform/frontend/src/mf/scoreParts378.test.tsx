@@ -20,7 +20,7 @@ describe("task #378 (reopened): each part shows its score and name, below the le
     expect(partTip("Performance", "Weak", 42)).toBe("Performance 42.0 / 100 · Weak");
     expect(partTip("Risk", "Strong", 81.46)).toBe("Risk 81.5 / 100 · Strong");
     expect(partTip("Quality", "Not scored", null)).toBe("Quality · Not scored");
-    expect(partTip("Cost", "Fair", undefined)).toBe("Cost · Fair · figure not available");   // never a made-up figure
+    expect(partTip("Cost", "Fair", undefined)).toBe("Cost · Fair · Figure not available");   // never a made-up figure
     expect(partTip("Cost", null, 12)).toBe("Cost 12.0 / 100 · Weak");                       // the word follows the stored figure when none is sent
   });
   it("every chip in the funds list's score cell carries the same text for hover, focus and screen readers", () => {
@@ -33,7 +33,9 @@ describe("task #378 (reopened): each part shows its score and name, below the le
     expect(chips.map((c) => c.getAttribute("aria-label"))).toEqual(say);
     chips.forEach((c) => expect(c.getAttribute("tabindex")).toBe("0"));
     expect(document.querySelector(".mfs-parts")!.getAttribute("aria-label")).toBe(`The four parts. ${say.join("; ")}.`);
-    expect(document.querySelector(".mfs-cell .mfs-pv")!.textContent).toBe("59.0");   // the total score is still drawn
+    // the total score is still drawn: task #542 (item 54) as the one score badge, a whole number then the word
+    expect(document.querySelector(".mfs-cell .sbx .sbx-n")!.textContent).toBe("59");
+    expect(document.querySelector(".mfs-cell .sbx .sbx-w")!.textContent).toBe("Average");
   });
   it("the box opens below the letters, never over the total score, and wraps inside a phone screen", () => {
     render(<Parts parts={{ performance: "Weak" }} scores={{ performance: 42 }} />);

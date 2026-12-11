@@ -37,7 +37,8 @@ const LISTS: ListKey[] = ["subs", "cap", "style", "struct", "mat", "amcs", "hous
 /** URL / API parameter name of each list (the same on both). */
 const PARAM: Record<ListKey, string> = { subs: "subs", cap: "cap", style: "style", struct: "struct", mat: "mat", amcs: "amcs", house: "house", plans: "plans", options: "options", inst: "inst",
   aumbasis: "aumbasis", aumrank: "aumrank", nd: "nd", rk: "rk", chkEach: "chk_each", exit: "exit", tick: "tick", tags: "tags", pfdate: "pfdate", cflow: "cflow", cstreak: "cstreak", csize: "csize" };
-const SORT_KEYS = new Set(["name", "amc", "nav", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum", "ter", "fall", "age", "launch", "ex3y", "rank3y", "rank1y", "rank5y", "vol", "sharpe", "r1m", "r6m", "gap", "consist", "aumrank", "worst", "negshare", "cy1", "downdev", "score", "checklist"]);
+// task #530: no "sip3y" / "sip5y": the screener has no SIP return (XIRR) any more, so an old link's sort falls back to the default (with its direction)
+const SORT_KEYS = new Set(["name", "amc", "nav", "r1y", "r3y", "r5y", "aum", "ter", "fall", "age", "launch", "ex3y", "rank3y", "rank1y", "rank5y", "vol", "sharpe", "r1m", "r6m", "gap", "consist", "aumrank", "worst", "negshare", "cy1", "downdev", "score", "checklist"]);
 const NUM_RE = /^-?\d+(\.\d+)?$/;
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
@@ -63,7 +64,8 @@ export function parseQuery(p: URLSearchParams): SQ {
   q.sector = (p.get("sector") || "").slice(0, 60); q.sectorMin = cleanNum(p.get("sector_min") || "");
   q.holds = (p.get("holds") || "").toUpperCase().replace(/[^A-Z0-9&-]/g, "").slice(0, 20);
   const sort = p.get("sort") || ""; q.sort = SORT_KEYS.has(sort) ? sort : DEFAULTS.sort;
-  q.dir = p.get("dir") === "asc" ? "asc" : p.get("dir") === "desc" ? "desc" : (sort && SORT_KEYS.has(sort) ? (sort === "name" || sort === "ter" || sort === "fall" || sort === "rank3y" ? "asc" : "desc") : DEFAULTS.dir);
+  // task #530: a sort the screener no longer has (an old link's sort=sip3y&dir=asc) takes the default sort AND its direction, not the old direction
+  q.dir = sort && !SORT_KEYS.has(sort) ? DEFAULTS.dir : p.get("dir") === "asc" ? "asc" : p.get("dir") === "desc" ? "desc" : (sort ? (sort === "name" || sort === "ter" || sort === "fall" || sort === "rank3y" ? "asc" : "desc") : DEFAULTS.dir);
   const pg = Number(p.get("page")); q.page = Number.isInteger(pg) && pg >= 1 && pg <= 2000 ? pg : 1;
   return q;
 }
@@ -87,6 +89,15 @@ export function apiParams(q: SQ): URLSearchParams {
   if (q.sector) { p.set("sector", q.sector); if (q.sectorMin) p.set("sector_min", q.sectorMin); }
   if (q.holds) p.set("holds", q.holds);
   return p;
+}
+
+/** Task #530 (team, 5 Dec 2026: "remove xirr from mutual fund screener and it shall only be visibile in mf portfolio"): whether an address (an old link or a
+ *  screen saved in this browser before the change) still asks for the SIP return (XIRR) filter or sort, which the screener no longer has. parseQuery already
+ *  leaves them out; the page then cleans the address bar and says so once. */
+export const XIRR_GONE_NOTE = "SIP return (XIRR) is no longer on the Mutual Fund Screener, so that part of the link was left out; the other filters are kept.";
+export function asksForXirr(p: URLSearchParams): boolean {
+  const sip = (f: string) => f === "sip3y" || f === "sip5y";
+  return sip(p.get("sort") || "") || p.getAll("rng").some((r) => sip(r.split(":")[0])) || p.getAll("nd").flatMap((v) => v.split(",")).some((f) => sip(f.trim()));
 }
 
 /** The address bar: only what differs from the defaults, so a fresh page has a clean address. */
@@ -119,7 +130,7 @@ export type ExtraFigs = {
   age: number | null; launch: string | null; ckey: string | null; tags: string[]; isEtf: boolean; r1m: number | null; r6m: number | null;
   ex: Record<"1y" | "3y" | "5y", number | null>; rank: Record<"1y" | "3y" | "5y", { rank: number; of: number } | null>; aumRank: { rank: number; of: number } | null; aumShare: number | null; naChg: number | null;
   houseAum: number | null; terRel: number | null; terGap: number | null; feeShare: number | null; exit: { state: string | null; pct: number | null; days: number | null };
-  risk: { vol1: number | null; vol3: number | null; worstMonth: number | null; worstYear: number | null; negShare: number | null; belowHigh: number | null; downCapture: number | null; sharpe: number | null; consistency: number | null; upMonth?: number | null; downDev?: number | null; volRel?: number | null };
+  risk: { vol1: number | null; vol3: number | null; worstMonth: number | null; worstYear: number | null; negShare: number | null; belowHigh: number | null; downCapture: number | null; sharpe: number | null; consistency: number | null; upMonth?: number | null; downDev?: number | null; volRel?: number | null; fallRel?: number | null };
   /** Calendar-year returns: "1" is the year before the screener's run year, "2" and "3" the years before that. */
   calYears?: { "1": number | null; "2": number | null; "3": number | null };
   portfolio: { asOf: string; equity: number | null; debt: number | null; cash: number | null; other: number | null; holdings: number | null; top10: number | null; largest: number | null; sector: string | null; sectorPct: number | null } | null;
@@ -298,7 +309,7 @@ export function figureOf(r: ScreenRow, f: string): number | null {
   const x = r.x;
   switch (f) {
     case "aum": return r.aum ?? null; case "r1d": return r.change; case "r1y": return r.r1y; case "r3y": return r.r3y ?? null; case "r5y": return r.r5y;
-    case "sip3y": return r.sip3y ?? null; case "sip5y": return r.sip5y ?? null; case "ter": return r.ter ?? null; case "fall": return r.fall3y == null ? null : -r.fall3y;
+    case "ter": return r.ter ?? null; case "fall": return r.fall3y == null ? null : -r.fall3y;
   }
   if (!x) return null;
   switch (f) {

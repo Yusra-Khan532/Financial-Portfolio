@@ -17,6 +17,8 @@ _BULLET = re.compile(r"^\s*(?:[•*·▪–]|-(?=\S))\s*")
 _SOURCES = re.compile(r"^\s*sources?\s*:", re.I)
 _FIG = re.compile(r"(?:₹\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|×|x\b|crore|cr\b|lakh|bps|pts?\b))", re.I)
 _CITE = re.compile(r"\[[^\]\n]{3,120}\]\s*\.?\s*$")
+_TROW = re.compile(r"^\s*\|.*\|\s*$")                                  # task #601: a comparison table's line ("| aspect | A | B |", "|---|")
+_TRULE = re.compile(r"^\s*\|(?:\s*:?-{2,}:?\s*\|)+\s*$")
 
 
 def tidy(text: str) -> str:
@@ -44,8 +46,76 @@ def tidy(text: str) -> str:
     return "\n".join(out)
 
 
+# Task #610 (owner, 7 Dec 2026: "why the links are been showing into chat ... seems too bad"): the ChatGPT engine's web search writes each source
+# into the text as a Markdown link in brackets, "([federalreserve.gov](https://www.federalreserve.gov/...pdf?utm_source=openai))", and the panel showed
+# it raw. clean_links() keeps the link (the panel draws it as a small clickable source label, components/AnswerText.tsx) and drops what is noise:
+# the brackets around it, tracking parameters, and the same link again in the same line. Every answer goes through it, whichever engine wrote it.
+_MDLINK = r"\[([^\]\n]{1,120})\]\((https?://[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)"
+_WRAPPED = re.compile(r"\(\s*((?:" + _MDLINK + r"[\s,;]*)+)\s*\)")
+_LINK = re.compile(_MDLINK)
+_TRACKING = re.compile(r"^(?:utm_[a-z_]+|fbclid|gclid|mc_[a-z]+|ref|ref_src|srsltid)$", re.I)
+
+
+def _plain_url(url: str) -> str:
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    try:
+        u = urlsplit(url)
+    except ValueError:
+        return url
+    q = [(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True) if not _TRACKING.match(k)]
+    return urlunsplit((u.scheme, u.netloc, u.path, urlencode(q), u.fragment))
+
+
+def clean_links(text: str) -> str:
+    def one_line(line: str) -> str:
+        line = _WRAPPED.sub(lambda m: " " + m.group(1).strip().rstrip(",;"), line)
+        seen: set = set()
+
+        def link(m: "re.Match[str]") -> str:
+            url = _plain_url(m.group(2))
+            if url in seen:
+                return ""
+            seen.add(url)
+            return f"[{m.group(1).strip()}]({url})"
+        line = _LINK.sub(link, line)
+        return re.sub(r"[ \t]{2,}", " ", line).rstrip()
+    return "\n".join(one_line(l) for l in (text or "").split("\n"))
+
+
+# Task #628 (the team's chatbot review of 8 Dec 2026, issues 4 and 5): words about how the model was given its facts reached members ("The supplied
+# excerpts substantiate …"), and a Brief comparison printed "Sources: FinLit company pages, 8 Dec 2026." twice. plain_words() names FinLit's
+# sources instead and keeps one copy of a repeated "Sources:" line. Every answer goes through it, whichever engine and style wrote it.
+_INNER = re.compile(r"\b(?:the|these|those)\s+(?:(?:supplied|provided|given|retrieved|attached|shared)\s+)"
+                    r"(excerpts?|passages?|snippets?|chunks?|extracts?|documents?|data|context|tool (?:results?|outputs?)|cards?)\b", re.I)
+_INNER_BARE = re.compile(r"\b(?:the|these|those)\s+(excerpts|snippets|chunks|tool (?:results|outputs))\b", re.I)
+
+
+def plain_words(text: str) -> str:
+    def name(m: "re.Match[str]") -> str:
+        word = m.group(1).lower()
+        if word in ("data", "context"):
+            return "FinLit's data"
+        return "FinLit's sources" if word.endswith("s") else "FinLit's source"
+    out: List[str] = []
+    seen: set = set()
+    for line in (text or "").split("\n"):
+        if _SOURCES.match(line):
+            k = re.sub(r"[\s.]+", " ", line.lower()).strip()
+            if k in seen:
+                continue                                                 # the same "Sources:" line twice
+            seen.add(k)
+        out.append(_INNER_BARE.sub(name, _INNER.sub(name, line)))
+    return "\n".join(out)
+
+
 def measure(text: str) -> Dict[str, Any]:
-    lines = [l.strip() for l in (text or "").split("\n") if l.strip()]
+    """Task #601: a comparison table counts as one block ("tables", its rows in "tableRows"); its cells are not counted as words, points or
+    paragraphs, so a comparison answer is measured on the lead line and the points around the table."""
+    every = [l.strip() for l in (text or "").split("\n") if l.strip()]
+    trows = [l for l in every if _TROW.match(l)]
+    tables = sum(1 for i, l in enumerate(every) if _TROW.match(l) and (i == 0 or not _TROW.match(every[i - 1])))
+    lines = [l for l in every if not _TROW.match(l)]
+    text = "\n".join(lines)
     heads = [l for l in lines if re.match(r"^\d{1,2}\.\s+\S", l) and not _FIG.search(l)]
     points = [l for l in lines if l.startswith("- ")]
     body = [l for l in lines if l not in heads and not _SOURCES.match(l)]
@@ -54,30 +124,45 @@ def measure(text: str) -> Dict[str, Any]:
     cited = [p for p in with_fig if _CITE.search(p) or "[" in p]
     words = len(re.findall(r"\S+", text or ""))
     longest = max((len(p.split()) for p in points), default=0)
-    paras = [l for l in body if not l.startswith("- ") and l != lead and len(l.split()) > 35]
+    paras = [l for l in body if not l.startswith("- ") and l != lead and len(l.split()) > 70]
     return {"words": words, "lead": bool(lead), "leadWords": len(lead.split()) if lead else 0, "sections": len(heads), "points": len(points),
-            "figures": len(with_fig), "citedFigures": len(cited), "longestPoint": longest, "paragraphs": len(paras)}
+            "figures": len(with_fig), "citedFigures": len(cited), "longestPoint": longest, "paragraphs": len(paras),
+            "tables": tables, "tableRows": sum(1 for l in trows if not _TRULE.match(l)) - tables}
 
 
-def problems(m: Dict[str, Any], kind: str | None) -> List[str]:
-    """What is off in the shape, in words (empty when the shape is right for its blueprint)."""
+SHORT_KINDS = (None, "lookup", "concept", "howto", "greeting")
+
+
+def problems(m: Dict[str, Any], kind: str | None, level: str | None = None) -> List[str]:
+    """What is off in the shape, in words (empty when the shape is right for its blueprint). `level` is the answering level (ask/depth.py; the
+    owner, 7 Dec 2026: no 200-word cap, every part of the question covered): its limits replace the old 200 words in 2 to 4 sections."""
+    from .depth import LIMITS
+    level = level if level in LIMITS else ("brief" if kind in SHORT_KINDS else "standard")
+    lim = LIMITS[level]
     out: List[str] = []
-    sectioned = kind not in (None, "lookup", "concept", "howto", "greeting")
+    sectioned = level != "brief" and kind not in (None, "lookup", "howto", "greeting")
+    compare = kind in ("compare", "compare_concept")             # task #601: a comparison is a table first
     if sectioned:
         if not m["lead"]:
             out.append("no lead line")
-        elif m["leadWords"] > 30:
-            out.append(f"lead line of {m['leadWords']} words (at most 25)")
-        if m["sections"] < 2:
-            out.append(f"{m['sections']} sections (2 to 4 expected)")
-        elif m["sections"] > 4:
-            out.append(f"{m['sections']} sections (at most 4)")
+        elif m["leadWords"] > 40:
+            out.append(f"lead line of {m['leadWords']} words (at most 30)")
+        if compare:
+            if not m.get("tables"):
+                out.append("no comparison table")
+            elif m.get("tableRows", 0) < 3:
+                out.append(f"a table of {m.get('tableRows', 0)} rows (4 to 8 expected)")
+        least = 4 if level == "deep" else (0 if compare else 2)
+        if m["sections"] < least:
+            out.append(f"{m['sections']} sections (at least {least} at this level)")
+        elif m["sections"] > lim["sections"]:
+            out.append(f"{m['sections']} sections (at most {lim['sections']} at this level)")
     if m["figures"] and m["citedFigures"] < m["figures"]:
         out.append(f"{m['figures'] - m['citedFigures']} of {m['figures']} lines with a figure have no source")
-    if m["longestPoint"] > 30:
-        out.append(f"a point of {m['longestPoint']} words (at most 20)")
-    if m["paragraphs"]:
-        out.append(f"{m['paragraphs']} paragraph(s) instead of points")
-    if m["words"] > (260 if sectioned else 90):
-        out.append(f"{m['words']} words (at most {'200' if sectioned else '60'})")
+    if m["longestPoint"] > 60:
+        out.append(f"a point of {m['longestPoint']} words (one or two sentences expected)")
+    if m["paragraphs"] and sectioned:
+        out.append(f"{m['paragraphs']} long paragraph(s) instead of points")
+    if m["words"] > lim["words"]:
+        out.append(f"{m['words']} words (about {lim['words'] * 4 // 5} at most at this level)")
     return out

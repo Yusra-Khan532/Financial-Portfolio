@@ -2,7 +2,6 @@
 .rv { display: grid; gap: 16px; padding-bottom: 48px; }
 .rv-co { display: grid; gap: 10px; } .rv-empty { margin: 0; }
 .rv-co .dcf-search { min-height: 48px; padding-inline: 14px; }   /* a proper full-width search bar, the same as on the DCF page (task #111) */
-.rv-head { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; align-items: center; padding-top: 6px; border-top: 1px solid var(--border); } .rv-head b { font-size: var(--fs-18); } .rv-head small { display: block; color: var(--muted); } .rv-px { text-align: right; } .rv-px b { font: 600 var(--fs-24) var(--sans); }
 .rv-grid { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 16px; align-items: start; }
 .rv-grid > .card { min-width: 0; } .rv-miss, .rv-gr { grid-column: 1 / -1; }
 /* "Your assumptions" stays in view while the results scroll (task #69). Task #184 rework (Chinmay, 16 Nov: "your assumptions box is moving below every other
@@ -18,7 +17,7 @@
 .rv-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; } .rv-modes button { min-height: 40px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; } .rv-modes button.on { background: var(--gain-soft); border-color: var(--gain); color: var(--gain); }
 .rv-f { display: grid; gap: 5px; margin-bottom: 10px; font-size: var(--fs-13); color: var(--muted); } .rv-f > span:first-child { display: flex; justify-content: space-between; gap: 8px; color: var(--text); font-weight: 600; } .rv-f small { color: var(--faint); font-weight: 400; }
 .rv-in { display: flex; align-items: center; gap: 8px; } .rv-in input, .rv-in select { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s2); color: var(--text); font: 600 var(--fs-16) var(--mono); text-align: right; } .rv-in select { text-align: left; font-family: var(--sans); } .rv-in em { font-style: normal; color: var(--muted); min-width: 22px; }
-.rv-f.solved .rv-in input { border-color: var(--gain); background: var(--gain-soft); color: var(--gain); } .rv-lock { font-style: normal; color: var(--gain); font-size: var(--fs-12); } .rv-lock svg { width: 12px; height: 12px; } .rv-err { color: var(--loss); }
+.rv-f.solved .rv-in input { border-color: var(--gain); background: var(--gain-soft); color: var(--gain); } .rv-lock { font-style: normal; color: var(--gain); font-size: var(--fs-12); } .rv-lock svg { width: 16px; height: 16px; --flic-w: 1.5px; } .rv-err { color: var(--loss); }
 .rv-adv summary { cursor: pointer; padding: 8px 0; font-weight: 600; font-size: var(--fs-14); } .rv-note, .rv-sub { margin: 6px 0 0; color: var(--muted); font-size: var(--fs-13); line-height: 1.5; }
 .rv-head-s { margin: 0 0 14px; font-size: var(--fs-16); line-height: 1.5; }
 .rv-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; } .rv-tiles > div { padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); } .rv-tiles .hl { border-color: var(--gain); background: var(--gain-soft); } .rv-tiles b { display: block; font: 600 var(--fs-24) var(--serif); } .rv-tiles small { color: var(--muted); font-size: var(--fs-12); }
@@ -26,7 +25,7 @@
 .rv-real h3, .rv-irr h3, .rv-miss h3, .rv-gr h3 { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); }
 .rv-bars { display: flex; align-items: flex-end; gap: 28px; height: 190px; padding: 18px 8px 0; margin-top: 8px; } .rv-bar { position: relative; flex: 1; max-width: 120px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; } .rv-bar i { width: 100%; border-radius: var(--r-ctl) var(--r-ctl) 0 0; background: var(--s3); border: 1px solid var(--border-strong); } .rv-bar.n i { background: var(--gain); border-color: var(--gain); } .rv-bar b { position: absolute; top: -2px; font-size: var(--fs-14); } .rv-bar span { margin-top: 6px; font-size: var(--fs-12); color: var(--muted); text-align: center; } .rv-bar u { display: none; }
 .rv-big { margin: 8px 0 0; font: 600 var(--fs-32) var(--serif); color: var(--gain); } .rv-big small { font: 500 var(--fs-14) var(--sans); color: var(--muted); }
-.rv-miss table, .rv-heat { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: var(--fs-14); } .rv-miss th, .rv-miss td, .rv-heat th, .rv-heat td { padding: 10px 12px; border-top: 1px solid var(--border); text-align: left; } .rv-miss th.r, .rv-miss td.r { text-align: right; font-variant-numeric: tabular-nums; } .rv-miss thead th, .rv-heat thead th { font: 700 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-top: 0; } .rv-miss .neg { color: var(--loss); font-weight: 600; } .rv-dn { color: var(--loss); font-size: var(--fs-12); }
+.rv-miss table, .rv-heat { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: var(--fs-14); } .rv-miss th, .rv-miss td, .rv-heat th, .rv-heat td { padding: 10px 12px; border-top: 1px solid var(--border); text-align: left; } .rv-miss th.r, .rv-miss td.r { text-align: right; font-variant-numeric: tabular-nums; } .rv-miss thead th, .rv-heat thead th { font: 600 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-top: 0; }   /* task #542 (R1): headers 12 px semibold */ .rv-miss .neg { color: var(--loss); font-weight: 600; } .rv-dn { color: var(--loss); font-size: var(--fs-12); }
 .rv-heat td, .rv-heat th { text-align: center; font-variant-numeric: tabular-nums; } .rv-heat th[scope="row"] { font-weight: 600; } .rv-heat .corner { text-align: left; } .rv-heat td.hi { background: color-mix(in srgb, var(--gain) 22%, var(--s1)); } .rv-heat td.lo { background: color-mix(in srgb, var(--loss) 16%, var(--s1)); } .rv-heat td.eq { background: var(--s2); } .rv-heat td.mid { outline: 2px solid var(--gain); outline-offset: -2px; font-weight: 700; }
 .rv-foot { font-size: var(--fs-13); line-height: 1.5; }
 @media (max-width: 980px) { .rv-grid { grid-template-columns: minmax(0, 1fr); } .rv-as-col { grid-row: auto; } .rv-as { position: static; max-height: none; overflow: visible; } .rv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -39,7 +38,7 @@
 .rv-ash { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .rv-ash h2 { margin: 0 0 10px; } .rv-def { margin-bottom: 8px; padding: 4px 10px; border: 0; background: none; color: var(--gain); font-size: var(--fs-13); cursor: pointer; }
 .rv-f { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 8px; } .rv-f > label { display: grid; gap: 5px; } .rv-f .rv-lock, .rv-f .rv-err { grid-column: 1 / -1; }
 .rv-step { display: inline-flex; gap: 4px; } .rv-step button { width: 34px; height: 42px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-18); cursor: pointer; } .rv-step button:hover { border-color: var(--gain); }
-.rv-calc { width: 100%; justify-content: center; margin: 6px 0 4px; } .rv-calc svg { width: 16px; height: 16px; }
+.rv-calc { width: 100%; justify-content: center; margin: 6px 0 4px; } .rv-calc svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .rv-mh { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; } .rv-mh h3 { margin: 0; }
 .rv-seg { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s2); } .rv-seg button { height: 32px; padding: 0 14px; border: 0; border-radius: var(--ui-r-pill); background: transparent; color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; } .rv-seg button.on { background: var(--gain); color: var(--on-gain, #fff); }
 .rv-miss .tw { margin-top: 10px; } .rv-miss .pos { color: var(--gain); } .rv-up { color: var(--gain); } .rv-miss .r { text-align: right; font-variant-numeric: tabular-nums; }
@@ -54,13 +53,19 @@
 @media (max-width: 720px) { .rv-info { margin-left: 0; } .rv-tor li { grid-template-columns: minmax(0, 1fr) 60px; } .rv-tor li > i { grid-column: 1 / -1; grid-row: 2; } }
 /* Task #188: the section bar under the header. It sticks under the site header (64px); the section in view is marked in emerald. */
 .rv .gate, .rv .gate > div { min-width: 0; }   /* the gate wraps the bar: without this the bar's row of buttons widens the page on a phone */
+/* Task #477 (team, 29 Nov 2026: "there is a ui issue in reverse valuation", the strip between the section bar and the company card marked): the bar and the
+   card sit inside the gate's box, which the page's 16 px grid gap did not reach, so they touched. The gate's box is now a grid with the same gap. */
+.rv .gate > div:first-child { display: grid; gap: 16px; }
+/* With a company loaded the same box also holds the company card, the assumptions and result columns and the drivers card (all 0 px apart before; the
+   company strip on the cards below is task #478's mark), and the footnote, whose own top margin would now add to the gap (28 px): it sits 16 px under too. */
+.rv .gate > div:first-child > .rv-foot { margin: 0; }
 .rv-sn { position: sticky; top: 64px; z-index: 6; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); box-shadow: 0 8px 18px -16px #000; min-width: 0; }
 .rv-sn-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .rv-sn-row::-webkit-scrollbar { display: none; }
 .rv-sni { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 2px; padding-right: 6px; border: 1px solid transparent; border-radius: var(--r-ctl); transition: background .18s ease, border-color .18s ease; }
 .rv-sni:hover { background: var(--s2); }
 .rv-snb { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 4px 0 10px; border: 0; background: transparent; color: var(--muted); font: 600 var(--fs-13)/1.2 var(--sans); white-space: nowrap; cursor: pointer; }
-.rv-snb svg { width: 16px; height: 16px; flex: none; }
+.rv-snb svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .rv-snb:hover { color: var(--text); }
 .rv-snb:focus-visible { outline: 2px solid var(--gain); outline-offset: 2px; border-radius: var(--r-ctl); }
 .rv-sni.on { background: var(--gain-soft); border-color: var(--gain); }
@@ -70,7 +75,7 @@
 .rv-sn-row.fl { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
 .rv-sn-row.fl.fr { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 @media (max-width: 1180px) { .rv-sni { flex: none; } }
-@media (max-width: 760px) { .rv-sn { padding: 4px; } .rv-snb { gap: 6px; min-height: 36px; padding: 0 2px 0 8px; } .rv-snb svg { width: 14px; height: 14px; } }
+@media (max-width: 760px) { .rv-sn { padding: 4px; } .rv-snb { gap: 6px; min-height: 36px; padding: 0 2px 0 8px; } .rv-snb svg { width: 16px; height: 16px; --flic-w: 1.5px; } }
 @media (prefers-reduced-motion: reduce) { .rv-sni { transition: none; } }
 @media print { .rv-sn { display: none !important; } }
 
@@ -191,12 +196,12 @@
 
 /* Save & export: one primary action, one secondary, the sources underneath */
 .rv-dr .rv-share { margin: 12px 0; } .rv-dr .rv-share .btn { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
-.rv-dr .rv-share svg { width: 16px; height: 16px; }
+.rv-dr .rv-share svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .rv-dr details > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font: 600 var(--fs-14) var(--sans); }
 .rv-dr .tw { overflow-x: auto; }
 /* About this tool: How it works, Why use it? and Methodology, at the end of the page */
 .rv-ab .rv-info { margin: 10px 0 0; } .rv-ab .rv-info button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
-.rv-ab .rv-info svg { width: 14px; height: 14px; } .rv-ab .rv-ip { margin-top: 12px; }
+.rv-ab .rv-info svg { width: 16px; height: 16px; --flic-w: 1.5px; } .rv-ab .rv-ip { margin-top: 12px; }
 .rv-foot { font-size: var(--fs-12); line-height: 1.6; }
 @media (max-width: 760px) {
   .rv .card { padding: 14px; }
@@ -230,3 +235,39 @@
 .rv-heat td.edge { outline: 1.5px dashed var(--gain); outline-offset: -3px; }
 .rv-heat td.mid, .rv-heat td.mid.edge { outline: 2px solid var(--gain); outline-offset: -3px; }
 .rv-lge i { border-style: dashed !important; }
+
+/* task #398 rework: the company card beside the search (the brief's page: name, sector, the price large, market cap and enterprise value); it stacks under
+   the search below 1024px */
+.rv-co-l { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.rv-cc { display: grid; gap: 12px; align-content: start; padding: 16px; border: 1px solid var(--border-strong); border-radius: var(--r-card); background: var(--s1); min-width: 0; }
+.rv-cc-n { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.rv-cc-n b { font: 600 var(--fs-16)/1.3 var(--sans); }
+.rv-cc-n small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-12); }
+.rv-cc-p { margin: 0; display: grid; gap: 2px; }
+.rv-cc-p b { font: 700 var(--fs-28)/1.15 var(--sans); font-variant-numeric: tabular-nums; }
+.rv-cc-p small { color: var(--muted); font-size: var(--fs-12); }
+.rv-cc-d { margin: 0; display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); font-size: var(--fs-13); }
+.rv-cc-d > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rv-cc-d dt { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+.rv-cc-d dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+@media (min-width: 1024px) { .rv-co.has-co { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 16px 24px; align-items: start; } }
+/* Task #479 (team, 29 Nov 2026: "we see UI issues are present across the red boxes. rightmost red box has colour issues. your assumption box has major issues
+   and also boxes are colliding"). The assumptions card: the unit (%, x) sat under the − button (the field's own box was as wide as the input's natural
+   width, so it ran into the buttons' column); a solved field and the select fields had no buttons' column, so they were wider than the rest; the hint
+   (last 5Y …) sat glued to the (i); the Forecast window and the Shape of the forecast rows were laid out differently (bold, side by side). Every field is
+   now the same: label line with the hint at the right, the box, the unit, and a 72 px column for − and + (empty when there are none). */
+.rv-f { grid-template-columns: minmax(0, 1fr) 72px; }
+.rv-f > label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.rv-f > label > span:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.rv-f > label > span:first-child > small { margin-left: auto; white-space: nowrap; }
+.rv-f .rv-in em { flex: none; }
+/* "Is it realistic?": each value sits on its own bar (both sat at the top of the chart, the 7.0% far above its bar and the 17.2% inside its bar); the
+   two bars share one baseline (a two-line name pushed the company bar up); the company bar has a colour of its own (it was the card's colour in dark,
+   pale beige in light, so it hardly showed). */
+.rv-bars { height: 236px; }   /* the value line and a two-line name now sit inside the bar column, so the plot keeps its earlier height */
+.rv-bar .rv-bp { flex: 1; min-height: 0; width: 100%; padding-top: 24px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.rv-bar b { position: static; }
+.rv-bar > span:not(.rv-bp) { min-height: calc(2 * 1.45 * var(--fs-12)); line-height: 1.45; }
+.rv-bar.h i { background: color-mix(in srgb, var(--muted) 45%, transparent); border-color: var(--muted); }
+/* The result tiles: the (i) follows the label's last word (it dropped to a line of its own when the label wrapped, so the tiles did not line up). */
+.rv-tiles small { display: block; } .rv-tiles small .info, .rv-tiles small button { vertical-align: middle; }

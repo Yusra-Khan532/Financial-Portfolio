@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { WordOfDayButton, WordOfDayMenuItem } from "./WordOfDay";
+import { OPEN_WOD, WordOfDayButton } from "./WordOfDay";
 import { WordPanel } from "./WordOfDayPanel";
 import { YourBookmarks } from "./dashboard/NewsBlocks";
 import { TERMS, termOfTheDay } from "../lib/glossary";
@@ -24,17 +24,20 @@ beforeEach(() => { prefs.set({ wordBookmarks: [], wordSeen: "" }); authState.val
 afterEach(cleanup);
 
 describe("the header button (checklist 1)", () => {
-  it("is a green main button with a book icon, the words Word of the Day and a gold dot until today's word is opened", async () => {
+  // task #553 (HEADER-SPEC "Word of the Day"): a 40 x 40 tile with the book icon on every page (solid green on a phone), the gold dot until today's word
+  // is opened, and a label that says so
+  it("is a 40 x 40 tile with a book icon and a gold dot until today's word is opened; its label names the new word", async () => {
     render(<MemoryRouter><WordOfDayButton /></MemoryRouter>);
-    const b = screen.getByRole("button", { name: "Word of the Day" });
-    expect(b.className).toContain("ui-btn ui-btn--primary");
-    expect(b.textContent).toContain("Word of the Day");
+    const b = screen.getByRole("button", { name: "Word of the Day: a new word is waiting" });
+    expect(b.className).toBe("flh-b flh-tile flh-wod");
+    expect(b.getAttribute("title")).toBe("Word of the Day");
     expect(b.querySelector("svg")).not.toBeNull();
     expect(b.getAttribute("aria-haspopup")).toBe("dialog");
     expect(screen.getByTestId("wod-dot")).toBeTruthy();
     fireEvent.click(b);
     expect(prefs.get().wordSeen).toBe(istDate());
     expect(screen.queryByTestId("wod-dot")).toBeNull();                         // opened today: the dot goes
+    expect(b.getAttribute("aria-label")).toBe("Word of the Day");
     const dlg = await screen.findByRole("dialog", { name: "FinLit Word of the Day" });
     expect(dlg.getAttribute("aria-modal")).toBe("true");
     expect(within(dlg).getByRole("heading", { level: 3 }).textContent).toBe(termOfTheDay().term);   // the same helper as the dashboard card
@@ -45,7 +48,7 @@ describe("the header button (checklist 1)", () => {
   });
   it("closes with the X and with a click outside", async () => {
     render(<MemoryRouter><WordOfDayButton /></MemoryRouter>);
-    const b = screen.getByRole("button", { name: "Word of the Day" });
+    const b = screen.getByRole("button", { name: /^Word of the Day/ });
     fireEvent.click(b);
     fireEvent.click(await screen.findByRole("button", { name: "Close Word of the Day" }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -55,23 +58,18 @@ describe("the header button (checklist 1)", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByRole("button", { name: "Word of the Day" }).getAttribute("aria-expanded")).toBe("false");
   });
-  it("where the row has no room even for the book, the 'More' menu item opens the same panel", async () => {
-    let picked = 0;
-    render(<MemoryRouter><WordOfDayButton /><WordOfDayMenuItem onPick={() => { picked++; }} /></MemoryRouter>);
-    const item = screen.getByRole("menuitem", { name: /Word of the Day/ });
-    expect(item.textContent).toContain("New today");
-    fireEvent.click(item);
-    expect(picked).toBe(1);
+  it("task #553: the phone menu's Word of the Day opens the same panel (OPEN_WOD)", async () => {
+    render(<MemoryRouter><WordOfDayButton /></MemoryRouter>);
+    act(() => { dispatchEvent(new Event(OPEN_WOD)); });
     expect(await screen.findByRole("dialog", { name: "FinLit Word of the Day" })).toBeTruthy();
     expect(prefs.get().wordSeen).toBe(istDate());
-    const src = readFileSync(resolve(__dirname, "Layout.tsx"), "utf8");
-    expect(src).toContain("extra={wodInMenu && <WordOfDayMenuItem onPick={() => setOpen(null)} />}");
+    expect(readFileSync(resolve(__dirname, "header/PhoneMenu.tsx"), "utf8")).toContain("dispatchEvent(new Event(OPEN_WOD))");
   });
-  it("sits in Header(), just before Ask FinLit AI, on every page but the sign-in pages", () => {
-    const src = readFileSync(resolve(__dirname, "Layout.tsx"), "utf8");
-    expect(src).toContain('const wod = !onAuth && <WordOfDayButton resetKey=');
-    expect(src).toContain("{tool ? <><div className=\"grow\" />{find}<div className=\"grow\" />{wod}{ai}</> : <>");   // a tool page (task #310 D)
-    expect(src).toMatch(/\{wod\}\n\s*\{ai\}\n\s*\{find\}<\/>\}/);                                                      // a page with the seven menus
+  it("task #553: sits in the one header on every page, the sign-in pages included: after Ask FinLit AI on a computer, after the logo on a phone", () => {
+    const src = readFileSync(resolve(__dirname, "header/SiteHeader.tsx"), "utf8");
+    expect(src).toMatch(/<AskAI phone=\{false\} member=\{member\} \/>\n\s*<WordOfDayButton \/>/);
+    expect(src).toMatch(/<Logo phone \/>\n\s*<WordOfDayButton phone \/>/);
+    expect(readFileSync(resolve(__dirname, "WordOfDay.tsx"), "utf8")).not.toMatch(/WordOfDayMenuItem/);
   });
 });
 
@@ -128,7 +126,7 @@ describe("bookmark (checklist 5)", () => {
     expect(prefs.get().wordBookmarks).toEqual(["dupont-analysis", "ebitda"]);
     const on = screen.getByRole("button", { name: "Bookmarked" });
     expect(on.getAttribute("aria-pressed")).toBe("true");
-    expect(on.querySelector("svg")!.getAttribute("fill")).toBe("currentColor");   // the filled icon
+    expect(on.querySelector("svg.flic.wod-bm-i")!.classList.contains("on")).toBe(true);   // the filled icon (task #626: the set's bookmark, filled by word-of-day.css .wod-bm-i.on)
     act(() => { fireEvent.click(on); });
     expect(prefs.get().wordBookmarks).toEqual(["ebitda"]);
   });

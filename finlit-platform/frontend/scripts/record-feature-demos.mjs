@@ -88,7 +88,7 @@ const CLIPS = {
     await cap(p, 3, "Add notes and price levels to any stock"); await scrollBy(p, 520, 2200); await sleep(2400); } },
   calendars: { url: "/results", run: async (p) => {
     await cap(p, 1, "When companies report results"); await sleep(2600);
-    await cap(p, 2, "Open IPOs and upcoming issues"); await go(p, BASE + "/ipo"); await cap(p, 2, "Open IPOs and upcoming issues"); await sleep(2600);
+    await cap(p, 2, "IPO open now and upcoming issues"); await go(p, BASE + "/ipo"); await cap(p, 2, "IPO open now and upcoming issues"); await sleep(2600);
     await cap(p, 3, "And company filings as they land"); await go(p, BASE + "/news"); await cap(p, 3, "And company filings as they land"); await sleep(2600); } },
   "iq-table": { url: "/score-screener", run: async (p) => {
     await cap(p, 1, "Every listed company with its FinLit IQ"); await sleep(2400);

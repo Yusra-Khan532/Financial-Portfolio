@@ -35,7 +35,7 @@ describe("task #431: What's inside & how to use, on Discover", () => {
   });
 
   it("names every tab by its real name, in the tab bar's order, each with its line", () => {
-    const tabs = src.slice(src.indexOf("function Tabs()"), src.indexOf("function Body()"));
+    const tabs = src.slice(src.indexOf("function Tabs("), src.indexOf("function Body()"));
     const four = [...tabs.matchAll(/\["[a-z-]+", "([^"]+)",/g)].map((m) => m[1]);
     expect(four).toEqual(["Themes", "What changed", "Sectors", "All companies"]);
     expect(HOWTO_WAYS.map(([k]) => k)).toEqual([...four, SOURCES.calls.label]);
@@ -49,7 +49,7 @@ describe("task #431: What's inside & how to use, on Discover", () => {
     const { container } = render(<HowTo />);
     const t = container.textContent!;
     for (const s of ["investor presentations", "earnings calls", "how many companies", "3 months and 1 year", "filings", "highest Prism reading",
-      "filters", "sort", "watchlist", "Find a company in Discover"]) expect(t).toContain(s);
+      "filters", "sort", "watchlist", "Jump to any company in Discover"]) expect(t).toContain(s);   // task #505: the page search's new words
   });
 
   it("describes, never advises: no pick, opportunity or advice words, and it says it is not a recommendation", () => {
@@ -66,4 +66,17 @@ describe("task #431: What's inside & how to use, on Discover", () => {
     expect(block).toMatch(/@media \(max-width: 760px\)/);
     expect(block.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/#[0-9a-f]{3,6}\b/i);   // only theme tokens, so it follows light and dark
   });
+
+  it("rework (28 Nov): headings in the text colour, a little less to read, and the body across the full width in two columns", () => {
+    const rule = (sel: string) => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\{([^}]*)\\}")) ?? [])[1] ?? "";
+    expect(rule(".dsc-howto-b h3")).toContain("color: var(--text)");
+    expect(rule(".dsc-howto-b h3")).not.toContain("var(--muted)");
+    expect(rule(".dsc-howto-b")).not.toContain("max-width");
+    expect(rule(".dsc-howto-b")).toContain("grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)");
+    expect(css).toMatch(/@media \(max-width: 900px\) \{ \.dsc-howto-b \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
+    const { container } = render(<HowTo />);
+    expect([...container.querySelectorAll(".dsc-howto-col")].map((c) => [...c.querySelectorAll("h3")].map((h) => h.textContent))).toEqual([["What’s inside"], ["What each card shows", "How to use it"]]);
+    expect(container.querySelector(".dsc-howto-b")!.textContent!.length).toBeLessThan(1180);   // was about 1,300 characters before the rework
+  });
 });
+

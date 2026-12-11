@@ -1,0 +1,11 @@
+/* Task #488 (team, 1 Dec 2026, Mutual funds page /funds: "darken these headings so they are visible as columns name and increase their size a bit").
+   The column names of the funds table (Scheme, Category, Mutual Fund Score, NAV, 1 year, 3 yrs p.a. ...) were 12px in the faint or muted grey on a band
+   one shade off the rows, and in dark the theme's "th { color: muted }" also greyed the RETURNS group heading. Now the whole head is a band one step
+   deeper (--s3) with a firm rule under it, and the names are in the strongest text colour, bold, 13px. The group heading keeps its colour (gold for
+   Returns; task #530 removed the SIP returns group), at the same size and weight. Scoped to the funds table (.mf-list .mf-table); the fund screener is not touched. */
+:root .mf-list .mf-table thead { background: var(--s3); }   /* fills the sub-pixel gap between the two heading rows */
+:root .mf-list .mf-table thead th { background: var(--s3); color: var(--text); font-size: var(--fs-12); font-weight: 600; border-bottom: 2px solid var(--border-strong); }
+:root .mf-list .mf-table thead .mf-grouprow th { border-bottom: 0; }
+:root .mf-list .mf-table thead th.mf-retgrp { color: var(--gold); border-bottom: 2px solid var(--gold-deep); }
+/* the frozen Scheme heading (mf341.css / fundRows426.css give the first heading cell its own background) takes the same band */
+:root .mf-list .mf-table thead tr > th:first-child { background: var(--s3); }

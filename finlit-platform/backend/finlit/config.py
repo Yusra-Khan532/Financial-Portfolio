@@ -54,7 +54,11 @@ def site_api_url_default(env=None) -> str:
 @dataclass(frozen=True)
 class Settings:
     finedge_base_url: str = field(default_factory=lambda: os.getenv("FINEDGE_BASE_URL", "https://data.finedgeapi.com/api/v1"))
-    finedge_api_key: str = field(default_factory=lambda: os.getenv("FINEDGE_API_KEY", ""))
+    finedge_api_key: str = field(default_factory=lambda: os.getenv("FINEDGE_API_KEY", ""), repr=False)
+    # Part 13 (30 Nov 2026): the FinLit Data Platform's FinEdge-compatible API. The key goes only in the Authorization header (never a URL); it is
+    # set only in the server's /opt/finlit/.env.aws. Empty = the platform is never asked (every dataset stays on FinEdge or the stored copy).
+    data_platform_api_key: str = field(default_factory=lambda: os.getenv("DATA_PLATFORM_API_KEY", "").strip(), repr=False)
+    data_platform_base_url: str = field(default_factory=lambda: os.getenv("DATA_PLATFORM_BASE_URL", "https://data.finlitventures.com/compat/finedge/v1").rstrip("/"))
     # "live" calls FinEdge; "fixtures" serves the recorded payloads in tests/fixtures (offline dev + CI).
     finedge_mode: str = field(default_factory=lambda: os.getenv("FINEDGE_MODE", "live"))
     finedge_concurrency: int = field(default_factory=lambda: int(os.getenv("FINEDGE_CONCURRENCY", "8")))
@@ -77,6 +81,9 @@ class Settings:
     metalprice_api_key: str = field(default_factory=lambda: os.getenv("METALPRICEAPI_KEY", "").strip())
     twelvedata_api_key: str = field(default_factory=lambda: os.getenv("TWELVEDATA_API_KEY", "").strip())       # task #294: the global markets card's Europe and Asia indices, gold and same-day moves (optional; set in .env.aws)
     eodhd_api_key: str = field(default_factory=lambda: os.getenv("EODHD_API_KEY", "").strip())             # task #298: the free EODHD plan for the Europe and Asia indices and gold (set in .env.aws)
+    # Global Desk Part 25 (world/widgets.py): the TradingView partner referral id carried by the live widgets' symbol links (not a secret; optional,
+    # set in .env.aws once FinLit has joined the partner programme). Empty = the widgets keep TradingView's own links.
+    tradingview_referral_id: str = field(default_factory=lambda: os.getenv("TRADINGVIEW_REFERRAL_ID", "").strip())
     metals_dev_poll_seconds: int = field(default_factory=lambda: max(30, int(os.getenv("METALS_DEV_POLL_SECONDS", "60"))))        # $19.99 plan: 60 s fits 50,000 requests a month
     metalprice_poll_seconds: int = field(default_factory=lambda: max(30, int(os.getenv("METALPRICEAPI_POLL_SECONDS", "600"))))   # $12 plan: 10-minute data
     # DECISION PENDING: set to 1 only after Dhan and MCX have said in writing that prices may be shown publicly. Until then the page never says "Live".
@@ -127,7 +134,15 @@ class Settings:
     # Ask FinLit AI (finlit/ask, docs/ASK-AI.md): the chat that answers from FinLit's own data. Empty key = the chat says it is not switched on and the panel
     # keeps its instant listed answers. The key lives only in /opt/finlit/.env.aws. ASK_MODEL changes the model (founder's choice: Haiku, for cost).
     anthropic_api_key: str = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY", "").strip())
-    ask_model: str = field(default_factory=lambda: os.getenv("ASK_MODEL", "").strip() or "claude-haiku-5-5")
+    ask_model: str = field(default_factory=lambda: os.getenv("ASK_MODEL", "").strip() or "claude-sonnet-5-5")
+    # FinLit AI on ChatGPT (ask/openai_engine.py, ask/engine.py): OpenAI's key, only in /opt/finlit/.env.aws. Empty = Claude only, whatever the
+    # Console's switch says. ASK_OPENAI_MODEL is the default ChatGPT model (gpt-6-luna: the same price as Haiku); the Console can pick another.
+    openai_api_key: str = field(default_factory=lambda: os.getenv("OPENAI_API_KEY", "").strip())
+    ask_openai_model: str = field(default_factory=lambda: os.getenv("ASK_OPENAI_MODEL", "").strip() or "gpt-6-luna")
+    # FinLit AI on Perplexity (ask/perplexity_engine.py; the owner, 7 Dec 2026): Perplexity's API key, only in /opt/finlit/.env.aws. Empty = the
+    # Console offers Claude and ChatGPT only. ASK_PERPLEXITY_MODEL is the default Perplexity model (perplexity/sonar); the Console can pick another.
+    perplexity_api_key: str = field(default_factory=lambda: os.getenv("PERPLEXITY_API_KEY", "").strip())
+    ask_perplexity_model: str = field(default_factory=lambda: os.getenv("ASK_PERPLEXITY_MODEL", "").strip() or "perplexity/sonar")
     # Task #349: the room for one request's output (the model's thinking, its tool calls and the answer; not the answer's length, which the
     # instructions set). Optional ASK_MAX_TOKENS, kept between 2,000 and 16,000; default 6,000.
     ask_max_tokens: int = field(default_factory=lambda: _ask_max_tokens(os.getenv("ASK_MAX_TOKENS", "")))
@@ -172,8 +187,8 @@ class Settings:
         if not self.is_production:
             return []
         problems = []
-        if self.finedge_mode != "live" or not self.finedge_api_key:
-            problems.append("FINEDGE_MODE must be live with FINEDGE_API_KEY set")
+        if self.finedge_mode != "live" or not (self.finedge_api_key or self.data_platform_api_key):
+            problems.append("FINEDGE_MODE must be live with FINEDGE_API_KEY (or, after FinEdge, DATA_PLATFORM_API_KEY) set")
         if "finlit:finlit@" in self.database_url or "change-me" in self.database_url:
             problems.append("DATABASE_URL uses a default password")
         redis_host = self.redis_url.split("://", 1)[-1].split("/", 1)[0].rsplit("@", 1)[-1].split(":", 1)[0]

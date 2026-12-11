@@ -8,7 +8,7 @@
 .qr-tile b em { font: 500 var(--fs-13) var(--sans); color: var(--muted); font-style: normal; }
 .qr-tile b.up { color: var(--gain); } .qr-tile b.down { color: var(--loss); }
 .qr-tile > span { font-size: var(--fs-12); color: var(--muted); }
-.qr-lock { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--fs-14) var(--sans); color: var(--muted); } .qr-lock svg { width: 15px; height: 15px; }
+.qr-lock { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--fs-14) var(--sans); color: var(--muted); } .qr-lock svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .qr-cover { grid-column: 1 / -1; margin: 0; font-size: var(--fs-13); }
 .qr-cap { margin: 0 0 16px; }
 .qr-filters { display: grid; gap: 12px; padding: 14px 16px; margin-bottom: 16px; }
@@ -37,7 +37,7 @@
 .qr-t td.qr-note { text-align: left; white-space: normal; color: var(--muted); font-size: var(--fs-13); }
 /* a block as wide as the screen, pinned to the left, so notes and summary lines stay readable while the table slides under them */
 .qr-sticky { position: sticky; left: 0; display: block; width: var(--qr-w); max-width: 100%; white-space: normal; text-align: left; }
-.qr-unlock { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font: 600 var(--fs-13) var(--sans); cursor: pointer; padding: 0; } .qr-unlock:hover { color: var(--gold); } .qr-unlock svg { width: 14px; height: 14px; }
+.qr-unlock { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font: 600 var(--fs-13) var(--sans); cursor: pointer; padding: 0; } .qr-unlock:hover { color: var(--gold); } .qr-unlock svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .qr-day td { padding-top: 18px; padding-bottom: 8px; text-align: left; border-top: 2px solid var(--border-strong); }
 .qr-day .qr-sticky { display: flex; gap: 12px; align-items: baseline; } .qr-day b { font: 400 var(--fs-18) var(--serif); } .qr-day span { color: var(--muted); font-size: var(--fs-13); }
 .qr-up td { padding: 22px 0 6px; text-align: left; border-top: 2px solid var(--gold); background: var(--s1); } .qr-up .qr-sticky { display: flex; gap: 12px; align-items: baseline; } .qr-up b { font: 700 var(--fs-12) var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); } .qr-up span { color: var(--muted); font-size: var(--fs-13); }
@@ -45,7 +45,7 @@
 .qr-line { display: flex; gap: 10px; align-items: flex-start; margin: 0; } .qr-line code { flex: 1; min-width: 0; font: 500 var(--fs-12)/1.5 var(--mono); color: var(--text); background: var(--s2); padding: 7px 10px; border-radius: var(--ui-r-mark); word-break: break-word; white-space: normal; text-align: left; }
 .qr-copy { height: 30px; padding: 0 12px; font-size: var(--fs-13); flex: none; }
 .qr-flag { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; margin: 0; font-size: var(--fs-13); color: var(--muted); } .qr-flag a { font-weight: 600; color: var(--gold); }
-.qr-flag .chip svg { width: 13px; height: 13px; }
+.qr-flag .chip svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .qr-foot { font-size: var(--fs-13); margin: 10px 2px 8px; max-width: 90ch; }
 /* the pager, above and below the table: where the reader is, page numbers, rows per page (22 Nov 2026). The site's shared enlarge arrow opens the table with it. */
 .qr-pg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; font-size: var(--fs-13); }
@@ -112,7 +112,7 @@ abbr.qr-na:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
 .qr-detail > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; list-style: none; padding: 9px 12px; font: 600 var(--fs-13) var(--sans); color: var(--gold); }
 .qr-detail > summary::-webkit-details-marker { display: none; }
 .qr-detail > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
-.qr-detail .qr-chev { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .15s; }
+.qr-detail .qr-chev { width: 16px; height: 16px; --flic-w: 1.5px; transform: rotate(90deg); transition: transform .15s; }
 .qr-detail[open] .qr-chev { transform: rotate(-90deg); }
 .qr-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; padding: 4px 12px 12px; }
 .qr-group { background: var(--s1); border: 1px solid var(--line, rgba(0,0,0,.08)); border-radius: var(--ui-r-mark); padding: 10px 12px; }
@@ -175,7 +175,7 @@ abbr.qr-na:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
 .qr-t thead tr.qr-grp th.qg1 { color: var(--qg1); border-bottom: 2px solid var(--qg1); }
 .qr-t thead tr.qr-grp th.qg2 { color: var(--qg2); border-bottom: 2px solid var(--qg2); }
 .qr-t thead tr.qr-grp th.qg3 { color: var(--qg3); border-bottom: 2px solid var(--qg3); }
-.qr-t thead tr.qr-grp th { font-size: var(--fs-12); font-weight: 700; letter-spacing: .08em; }
+.qr-t thead tr.qr-grp th { font-size: var(--fs-12); font-weight: 600; letter-spacing: .08em; }   /* task #542 (R1): headers 12 px semibold */
 /* every column gets its own divider; the group starts keep the stronger one, and every second column in a group is a shade deeper */
 .qr-t thead tr:not(.qr-grp) th:not(:first-child), .qr-t tr.qr-r td.qg1, .qr-t tr.qr-r td.qg2, .qr-t tr.qr-r td.qg3, .qr-t tr.qr-r td.qgs { border-left: 1px solid var(--border); }
 .qr-t thead tr:not(.qr-grp) th.qgs, .qr-t tr.qr-r td.qgs { border-left: 2px solid var(--border-strong); }
@@ -218,7 +218,7 @@ abbr.qr-na:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
 /* ---- table redesign: one solid pinned company column, no see-through strip, clear groups, readable chips, row hover ---- */
 .qr-scroll.tw { margin: 0; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); scrollbar-gutter: stable; }
 .qr-t { border-collapse: separate; border-spacing: 0; }
-.qr-t thead th { color: var(--muted); font-weight: 700; padding-top: 10px; padding-bottom: 10px; background: var(--s2); border-bottom: 1px solid var(--border-strong); }
+.qr-t thead th { color: var(--muted); font-weight: 600; padding-top: 10px; padding-bottom: 10px; background: var(--s2); border-bottom: 1px solid var(--border-strong); }   /* task #542 (R1): headers 12 px semibold */
 .qr-t td:first-child, .qr-t th:first-child { z-index: 3; background: var(--s1); padding-left: 18px; box-shadow: 10px 0 14px -10px rgba(0,0,0,.28); }
 .qr-t thead th:first-child { z-index: 4; background: var(--s2); }
 .qr-t tr.qr-day td:first-child, .qr-t tr.qr-up td:first-child { box-shadow: none; }
@@ -231,7 +231,7 @@ abbr.qr-na:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
 .qr-t td.qg2, .qr-t th.qg2 { background-color: color-mix(in srgb, var(--qg2) 11%, var(--s1)); }
 .qr-t td.qg3, .qr-t th.qg3 { background-color: color-mix(in srgb, var(--qg3) 11%, var(--s1)); }
 .qr-t td.qg4, .qr-t th.qg4 { background-color: color-mix(in srgb, var(--qg4) 11%, var(--s1)); }
-.qr-t thead tr.qr-grp th { font-size: var(--fs-13); background-color: color-mix(in srgb, currentColor 14%, var(--s1)); border-bottom-width: 3px; }
+.qr-t thead tr.qr-grp th { font-size: var(--fs-12); background-color: color-mix(in srgb, currentColor 14%, var(--s1)); border-bottom-width: 3px; }
 .qr-t thead tr.qr-grp th:first-child { background: var(--s2); }
 .qr-t thead tr:not(.qr-grp) th { color: var(--text); }
 .qr-t td { font-size: var(--fs-14); }

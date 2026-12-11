@@ -14,7 +14,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from ..screener.ql import analyze, canonical
 from ..screener.qeval import Evaluator
 from . import derive, expr, listday, themes
-from .registry import Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, STD_ADVANCED, STD_RETURNS, STD_SECTOR, Preset, render_card
+from .registry import Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, Preset, render_card
 from .seed import THEME
 
 EXPORT_MAX = 2000        # rows kept per screen for paging (25 at a time) and for the CSV export; a screen that passes more says so
@@ -27,6 +27,9 @@ CONFIRMED = 20.0            # "Prism-confirmed": both technical views at +20 or 
 NO_CHIPS = "none"           # ?chip=none is the explicit empty set
 SECTOR_ROW_KEYS = ("sr_slug", "sr_corner", "sr_weeks", "sr_pulse_code", "sr_rank", "sr_ranked", "sr_rank_4w", "sr_above50", "sr_rebound", "sr_ag", "sr_up", "sr_lead")
 SETUP_GROUPS = ("setups", "chart-patterns")
+# Task #555 (pack v6, A8 "Prism change"): every row of a list carries the Prism score's move over the last 30 days (service._score_moves puts these on each
+# company), so the page's Prism change column can be switched on in any list; prism_big says whether it is a big change (prism_big below)
+PRISM_MOVE_KEYS = ("prism_before", "prism_before_rating", "prism_before_day", "prism_change")
 
 
 class Blocked(Exception):
@@ -64,6 +67,7 @@ class Frame:
         # task #394 (developer file 37, F3, F8): every company's close of the list day from the exchange candles (presets/listday.py; set by build_frame)
         self.market = listday.Market()
         self.not_traded_off: set = set()             # the companies F8 left off a list in this frame (for the job's result)
+        self.market_line: Optional[dict] = None      # task #555: the broad market line (presets/modellists.py; set by build_frame)
         self._r3: Dict[str, float] = {}
         if theme_eval is not None:
             for ind, v in theme_eval.industries.items():
@@ -202,6 +206,7 @@ class Config:
         self.rank: Tuple[Tuple[str, str], ...] = preset.rank
         self.subs: List[str] = []
         self.small_groups = False
+        self.top = 0        # task #555: a chip that keeps only the first N of the ranked list ("Top 10 only")
         self.how: List[str] = list(preset.how_it_works)
         if needs_floor(self):
             self.how.append("Market cap Rs 1,000 Cr or more.")
@@ -224,6 +229,8 @@ class Config:
             if e.get("sub"):
                 self.subs.append(e["sub"])
             self.small_groups = self.small_groups or bool(e.get("small_groups"))
+            if e.get("top"):
+                self.top = int(e["top"])
             self.how += list(c.how)
 
 
@@ -253,7 +260,7 @@ def prism_rules(fr: Frame, pf: Dict[str, Any]) -> List[Rule]:
         out.append(Rule("Rated by Prism", [fr.has_prism(i) for i in range(n)]))
     if pf.get("status"):
         want = pf["status"]
-        out.append(Rule(f"Prism rating status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
+        out.append(Rule(f"Prism score status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
     if pf.get("cap"):
         from ..sizes import RANGE
         out.append(Rule(f"{pf['cap']} cap (market value {RANGE[pf['cap']]})", [fr.t.cap[i] == pf["cap"] for i in range(n)]))   # task #262: the ₹ rule, not ranks
@@ -298,7 +305,7 @@ FLOOR_RULE = ("market_cap >= 1000", "Market cap Rs 1,000 Cr or more")
 def needs_floor(cfg: "Config") -> bool:
     """Every Advanced list has a floor of Rs 1,000 Cr (task 64, fix 5): a screen that already names a market-cap rule keeps its own; the Basic screens keep theirs."""
     p = cfg.preset
-    if p.tab != "advanced" or p.kind not in ("rules", "tags"):
+    if p.tab != "advanced" or p.kind not in ("rules", "tags") or not p.floor:      # task #555: a screen that counts its stocks by value traded has no floor
         return False
     return not any("market_cap" in r or "Market cap" in r for r in [x for x, _ in cfg.derived] + list(cfg.ql))
 
@@ -363,7 +370,7 @@ def rank_order_note(preset: Preset) -> Optional[str]:
     """What a list is ordered by, in plain words (no model detail): the Highest-rated lists by the Prism rating. A screen ordered by something
     else says nothing here (its own notes and columns carry it)."""
     if preset.id.startswith("highest-rated-"):
-        return "Ordered by the FinLit Prism rating."
+        return "Ordered by the Prism score."
     return None
 
 
@@ -462,6 +469,17 @@ def own_columns(preset: Preset) -> list:
     return [c for c in preset.columns if c.key not in std and c.key not in IDENTITY_KEYS]
 
 
+def prism_big(z: dict) -> Optional[float]:
+    """Task #555 (pack v6, A8): 1.0 when the Prism score's move over the last 30 days is a big one (it changed band, up or down, or it rose by SHARP_RISE or fell by
+    SHARP_FALL points or more: the two rating lists' own thresholds, registry.py), 0.0 when it is not ("No big change" on the page), None with no earlier score."""
+    ch = z.get("prism_change")
+    if not isinstance(ch, (int, float)):
+        return None
+    if z.get("prism_band_up") == 1.0 or z.get("prism_band_down") == 1.0 or ch >= SHARP_RISE or ch <= -SHARP_FALL:
+        return 1.0
+    return 0.0
+
+
 def _row(fr: Frame, preset: Preset, i: int, pos: int, extra: Sequence[str] = ()) -> dict:
     row: Dict[str, Any] = {"symbol": fr.symbols[i], "name": fr.t.name[i], "exchange": fr.listed.get(fr.symbols[i]), "position": pos,
                            # task #243 (pack v4): the open screen's "F&O stocks only" and "Liquid only" filters read these (not shown as columns)
@@ -470,6 +488,11 @@ def _row(fr: Frame, preset: Preset, i: int, pos: int, extra: Sequence[str] = ())
         z = fr.pz[i]
         for k in SECTOR_ROW_KEYS:
             row[k] = _fmt(z.get(k), "num1") if isinstance(z.get(k), float) else z.get(k)
+    if preset.kind not in ("themes", "gainers"):
+        z = fr.pz[i]
+        for k in PRISM_MOVE_KEYS:
+            row[k] = _fmt(z.get(k), "num1") if isinstance(z.get(k), float) else z.get(k)
+        row["prism_big"] = prism_big(z)
     cols = list(preset.columns) + [Col(k, l, f, a) for k, l, f, a, _ in standard_columns(preset) if k not in {c.key for c in preset.columns}]
     for c in cols:
         if c.key == "rank":
@@ -535,7 +558,7 @@ def _columns(preset: Preset) -> List[dict]:
         return [{"key": c.key, "label": c.label, "format": c.format, "align": c.align} for c in preset.columns]
     ident = [{"key": c.key, "label": c.label, "format": c.format, "align": c.align, "band": "Company"} for c in preset.columns if c.key in IDENTITY_KEYS]
     std = [{"key": k, "label": l, "format": f, "align": a, "band": b} for k, l, f, a, b in standard_columns(preset)]
-    own = [{"key": c.key, "label": c.label, "format": c.format, "align": c.align, "band": "This screen"} for c in own_columns(preset)]
+    own = [{"key": c.key, "label": c.label, "format": c.format, "align": c.align, "band": c.band or "This screen"} for c in own_columns(preset)]
     return ident + std + own
 
 
@@ -570,6 +593,8 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
         idx = []      # no reporting quarter can be told: say nothing rather than guess (the Query builder's recent check refuses the same way)
     key = sort_key(fr, cfg.rank)
     idx.sort(key=key)
+    if cfg.top:
+        idx = idx[:cfg.top]
     listed = apply_sector_cap(fr, idx, preset.sector_cap)
     filled: List[int] = []
     if preset.fill and len(listed) < preset.limit:
@@ -604,6 +629,8 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if preset.tab != "basic":       # task #243 (pack v4): which date each kind of data is from, said on the page
         out["dataDates"] = {"prices": fr.as_of.isoformat(), "setups": (fr.patterns or {}).get("as_of"), "sectors": fr.sector_dates.get("sectors"),
                             "rotation": fr.sector_dates.get("rotation")}
+    if preset.own_sector:
+        out["ownSector"] = list(preset.own_sector)      # task #555: the standard Sector reading columns that are this list's own
     note = rank_order_note(preset)
     if note:
         out["rankScoreNote"] = note
@@ -614,7 +641,7 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if notes:
         out["notes"] = notes
     if preset.top10:
-        out["listText"] = f"{len(idx)} pass · the top {preset.limit} first"     # the top ten, then every other company that passes: paged like every screen
+        out["listText"] = f"{len(idx)} pass · The top {preset.limit} first"     # the top ten, then every other company that passes: paged like every screen
         out["topCount"] = min(preset.limit, len(listed))
     out["pageSize"] = PAGE                                                       # the API serves ?offset=25, 50 ... from exportRows
     out["cardText"] = render_card(preset, sum(1 for i in range(n) if fr.t.cap[i] == preset.prism_filters.get("cap") and fr.pz[i].get("prism_status") == "RATED") or None) if "{n}" in preset.card_text else preset.card_text

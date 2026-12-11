@@ -2,10 +2,11 @@
 import { Icon } from "../lib/icons";
 import { TERMS, type Term } from "../lib/glossary";
 import { Info } from "../components/Info";
-import { dateIN } from "../lib/format";
+import { dateIN, dateFormat } from "../lib/format";
 import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
 import "../styles/task373.css";   // task #377: the Disclaimer drop-down shares the screener's look (task #373)
 import "../styles/task377.css";   // task #377: the folded footer box on the Mutual funds list
+import { capFirst } from "../lib/dots";
 
 const termById = (id: string): Term | undefined => TERMS.find((t) => t.id === id);
 
@@ -28,13 +29,16 @@ export function Fig({ v, why, d = 2, plus = true, plain = false }: { v: number |
 /** Source, data date, last update and the standing disclaimer: on every page of the section. */
 /** Task #377 (team, 24 Nov 2026): with `fold` (the Mutual funds list), the box is named "Disclaimer" and is a drop-down, closed at first, the same as
  *  the screener's (task #373, styles/task373.css): the statutory mutual fund line stays in view in the closed row, the rest opens below. */
-export function Foot({ facts, history, fold = false }: { facts?: Facts | null; history?: FundDetail["history"] | null; fold?: boolean }) {
+/** Task #542 (M62): the data date is the date of the NAV in use: `nav` (a fund's own NAV date, on its pages) or the server's facts, which give the day most
+ *  schemes' latest NAV is for (liquid funds' NAVs dated a day ahead no longer set it). */
+export function Foot({ facts, history, fold = false, nav }: { facts?: Facts | null; history?: FundDetail["history"] | null; fold?: boolean; nav?: string | null }) {
+  const dataDate = nav || facts?.dataDate;
   const rest = (<>
       <p><b>{DISCLAIMER}</b></p>
       <p>
         Source: {facts?.source || "AMFI (Association of Mutual Funds in India), official NAV files"}.
-        {facts?.dataDate && <> Data date: {dateIN(facts.dataDate)}.</>}
-        {facts?.updatedAt && <> Last updated: {new Date(facts.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}.</>}
+        {dataDate && <> Data date: {dateIN(dataDate)} (the NAV in use).</>}
+        {facts?.updatedAt && <> Last updated: {dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(facts.updatedAt))}.</>}
         {history?.source === "mirror" && <> {MIRROR_LABEL}.</>}
       </p>
       {history?.earlier && <p className="mf-earlier">{history.earlier.note} Earlier NAVs: AMFI data via its public mirror (api.mfapi.in), scheme code {history.earlier.oldCode}.</p>}
@@ -42,14 +46,14 @@ export function Foot({ facts, history, fold = false }: { facts?: Facts | null; h
   </>);
   if (fold) return (
     <footer className="mf-foot mf-foot-fold" aria-label="Source and disclaimer">
-      <details className="mfs-disc">
+      <details className="mfs-disc" data-own-disc="">
         <summary><span className="mfs-disc-k">Disclaimer</span><b className="mfs-disc-l">{AMFI_RISK_LINE}</b>
           <span className="mfs-disc-more" aria-hidden="true">Details<i className="mfs-disc-chev" /></span></summary>
         {rest}
       </details>
     </footer>);
   return (
-    <footer className="mf-foot" aria-label="Source and disclaimer">
+    <footer className="mf-foot" data-own-disc="" aria-label="Source and disclaimer">
       <p className="mf-amfi">{AMFI_RISK_LINE}</p>
       {rest}
     </footer>
@@ -73,4 +77,24 @@ const ETF_CATEGORY = /\bETFs?\b|exchange\s+traded/i;
 export const isEtfCategory = (category?: string | null): boolean => ETF_CATEGORY.test(category ?? "");
 export const planLabel = (plan: string, category?: string | null): string =>
   plan === "Unspecified" ? (isEtfCategory(category) ? "ETF" : "Plan not stated") : plan;
-export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planLabel(plan, category)}{option && option !== "Not stated" ? ` · ${option.replace(/\s*option$/i, "")}` : ""}</span>;
+/** The plan and option words a row shows ("Regular · IDCW"); task #624 (MF-37) gives the same words to the row's compare and wishlist buttons. */
+export const planWords = (plan: string, option: string, category?: string | null): string =>
+  planLabel(plan, category) + (option && option !== "Not stated" ? ` · ${optionWords(option)}` : "");
+/** Task #624 (the Mutual funds QA audit, MF-38): AMFI's long IDCW wording as short parts, the payout frequency kept: "Monthly IDCW Payout" reads
+ *  "IDCW · Monthly · Payout", and "IDCW - Payout & Re-investment of Income Distribution cum capital withdrawal optio" (AMFI's own text, cut at 80
+ *  letters) reads "IDCW · Payout & Reinvestment". Any other option reads as before, without a trailing "option". */
+const FREQ = /\b(daily|weekly|fortnightly|monthly|quarterly|half[- ]?yearly|annual|annually|yearly)\b/i;
+export function optionWords(option: string): string {
+  if (!/idcw|idwc|income distribution|dividend/i.test(option)) return capFirst(option.replace(/\s*option$/i, ""));
+  const f = option.match(FREQ)?.[1], pay = /payout/i.test(option), re = /re-?invest/i.test(option);
+  return ["IDCW", f && capFirst(f.toLowerCase().replace(/^half[- ]?yearly$/, "half-yearly")), pay && re ? "Payout & Reinvestment" : pay ? "Payout" : re ? "Reinvestment" : null]
+    .filter(Boolean).join(" · ");
+}
+/** Task #624 MF-12: the line under a scheme's name (fund house · plan · option …). Each piece is kept whole, and the dot in front of each piece is
+ *  hidden when that piece starts a line (the row is moved left by a dot's width inside a clipping box), so no line ends or starts with a "·"
+ *  ("PPFAS ·" stood alone on its line before). The words are the same as before. */
+export function MetaLine({ house, plan, option, category, extra }: { house?: string | null; plan: string; option: string; category?: string | null; extra?: React.ReactNode }) {
+  const parts = [house, ...planWords(plan, option, category).split(" · ")].filter(Boolean) as string[];
+  return <small className="mf-meta"><span className="mf-meta-in">{parts.map((w, i) => <span key={i} className={"mf-mp" + (i === 0 && house ? " mf-mp-house" : " mf-plan")}>{w}</span>)}{extra && <span className="mf-mp mf-mp-x">{extra}</span>}</span></small>;
+}
+export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planWords(plan, option, category)}</span>;

@@ -3,10 +3,11 @@
 // (GET /api/prism/scores, batched); nothing is calculated here. A company with no stored rating says "Prism: not rated yet", never a made-up number.
 import { usePlanModel, type ScoreModel } from "./planGate";
 import { MINUS } from "./format";
-import { scoreBand, type ScoreBand } from "./scoreBands";
+import { prismWordBand, scoreBand, type ScoreBand } from "./scoreBands";
 import { LABEL_WORD, type PrismLabel } from "./scorePrism";
 import { PART_LABEL, PRISM_PARTS, TECH_LABEL, usePrismScores, type PrismScore, type PrismScoreMap } from "./prismScores";
 import "../styles/planScore.css";
+import { PrismBadge } from "../components/ScoreBadge";
 
 export { usePlanModel, type ScoreModel };
 
@@ -43,7 +44,7 @@ export function scoreView(prism: PrismScore | null | "error" | undefined): Score
   if (prism === null) return { model, name: "Prism", score: null, word: null, band: "na", why: "FinLit Prism has not rated this company yet.", pending: false };
   if (!prism.rated || prism.final == null) return { model, name: "Prism", score: null, word: "Not rated", band: "na", why: "FinLit Prism could not rate this company: the evidence is too thin.", pending: false };
   const v = Math.round(prism.final);
-  return { model, name: "Prism", score: v, word: prismWord(prism), band: scoreBand(v), why: null, pending: false };
+  return { model, name: "Prism", score: v, word: prismWord(prism), band: prismWordBand(prism.final, prism.label), why: null, pending: false };   // task #502 D2: colour by the word
 }
 
 /** The parts Prism shows on a card: the four Prism parts and the two technical views. */
@@ -62,20 +63,16 @@ export function prismParts(p: PrismScore | null | "error" | undefined): PartView
   return out;
 }
 
-/** "Prism 78 · Healthy" / "Prism: not rated yet": the chip used wherever one company's score is shown in a line. */
+/** "78 Healthy" (the one score badge, task #542 item 54; it read "Prism 78 · Healthy") / "Prism: not rated yet": wherever one company's score is shown in a line. */
 export function ScoreChip({ v, className = "" }: { v: ScoreView; className?: string }) {
   if (v.pending) return null;
-  const title = v.why ?? `FinLit Prism ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`;
-  return (
-    <span className={`plan-chip b-${v.band}${className ? " " + className : ""}`} title={title}>
-      {v.score == null ? <>{v.name}: {v.word ? v.word.toLowerCase() : "not rated yet"}</> : <>{v.name} <b>{v.score}</b>{v.word && <small>{v.word}</small>}</>}
-    </span>
-  );
+  if (v.score != null) return <PrismBadge score={v.score} label={v.word} size="sm" className={className || undefined} title={`FinLit Prism ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`} />;
+  return <span className={`plan-chip b-${v.band}${className ? " " + className : ""}`} title={v.why ?? undefined}>{v.name}: {v.word ? v.word.toLowerCase() : "not rated yet"}</span>;
 }
 
 /** For a plan without Prism: a locked chip that says where the score is ("FinLit Prism · see plans"). */
 export function PrismLockChip({ className = "" }: { className?: string }) {
-  return <a className={`plan-chip b-na plan-lock${className ? " " + className : ""}`} href="/plans" title="FinLit Prism, FinLit's only company score, comes with a plan that has it.">FinLit Prism · see plans</a>;
+  return <a className={`plan-chip b-na plan-lock${className ? " " + className : ""}`} href="/plans" title="FinLit Prism, FinLit's only company score, comes with a plan that has it.">FinLit Prism · See plans</a>;
 }
 
 /** The Prism score straight from a screener-universe row (Prism fields are absent for a plan without Prism). */
@@ -85,7 +82,7 @@ export function rowView(r: UniRow): ScoreView {
   if (r.prism_final == null) return { model, name: "Prism", score: null, word: r.prism_status === "NOT RATED" ? "Not rated" : null, band: "na", pending: false,
     why: r.prism_status === "NOT RATED" ? "FinLit Prism could not rate this company: the evidence is too thin." : "FinLit Prism has not rated this company yet." };
   const v = Math.round(r.prism_final);
-  return { model, name: "Prism", score: v, word: r.prism_label ? LABEL_WORD[r.prism_label as PrismLabel] ?? r.prism_label : null, band: scoreBand(v), why: null, pending: false };
+  return { model, name: "Prism", score: v, word: r.prism_label ? LABEL_WORD[r.prism_label as PrismLabel] ?? r.prism_label : null, band: prismWordBand(r.prism_final, r.prism_label), why: null, pending: false };
 }
 /** The number to sort or average by: the Prism score of a universe row, or null. */
 export const rowScore = (r: UniRow): number | null => r.prism_final ?? null;

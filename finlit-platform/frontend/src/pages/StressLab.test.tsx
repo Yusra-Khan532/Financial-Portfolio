@@ -9,7 +9,7 @@ import fixture from "../../public/demo/stress-page.json";
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 const st = vi.hoisted(() => ({ gold: true, silver: true, status: 200, body: null as unknown, hang: false, draw: false, picks: [] as { symbol: string; name: string }[], peerStatus: 200, hits: [] as string[][], plan: "", covered: null as string[] | null, bodyStatus: "" }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (t: string) => (t === "gold" ? st.gold : st.silver), upgrade: vi.fn(), toast: vi.fn() }), TIER: { gold: { n: "Gold" }, silver: { n: "Silver" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null, usePlanLocked: () => false }));
 vi.mock("../components/OutlookPicker", () => ({ OutlookPicker: ({ picks, recents }: { picks?: { symbol: string }[] | null; recents?: boolean }) => <ul aria-label="picker" data-recents={String(recents)}>{(picks ?? []).map((p) => <li key={p.symbol}>{p.symbol}</li>)}</ul> }));
 vi.mock("../stress/stressLab", async (orig) => { const m = await orig<typeof import("../stress/stressLab")>(); return { ...m, mountStressLab: (...a: Parameters<typeof m.mountStressLab>) => { if (st.draw) throw new Error("boom"); return m.mountStressLab(...a); } }; });
 vi.mock("../components/PageHeader", () => ({ PageHeader: () => <header /> }));
@@ -110,7 +110,7 @@ describe("Stress Lab page", () => {
     st.status = 200; open();
     await waitFor(() => expect(document.querySelector(".sl-host")?.shadowRoot?.getElementById("head")?.textContent).toMatch(/earnings per share/));
     const root = document.querySelector(".sl-host")!.shadowRoot!;
-    expect(root.textContent).toMatch(/In the latest quarter the model put the margin at 13\.9% and Asian Paints reported 15\.6% \(from 17\.6%\)/);
+    expect(root.textContent).toMatch(/Latest quarter: margin 13\.9% by the model, 15\.6% reported \(from 17\.6%\), the right direction, over-stated\./);   // task #482: the shorter wording
     expect(root.textContent).toMatch(/about 120 days of inventory/);
     expect(root.querySelector(".costrip small")?.textContent).toBe("ASIANPAINT · Paints · Large cap");
     expect(root.querySelector(".costrip .logo")?.textContent).toBe("A");   // no logo on file: the initial shows

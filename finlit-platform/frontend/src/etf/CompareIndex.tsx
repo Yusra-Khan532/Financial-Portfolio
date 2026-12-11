@@ -6,7 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
-import { nf } from "../lib/format";
+import { nf, dateFormat } from "../lib/format";
 import {
   DISCLAIMER, MAX_PRODUCTS, TILES, day, downloadCsv, parsePage, readyToCompare, rtShort, sectionRows, toParams, useEviCompare, useEviOptions,
   type Compare, type EtfOpt, type FundOpt, type PageState, type PlanMode, type RangeKey, type SectionId,
@@ -14,6 +14,7 @@ import {
 import { ErrorState, Skeleton } from "./common";
 import { COLORS, DASHES, Calculator, Cost, Performance, RiskBlock, Summary, TrackingBlock } from "./CompareIndexSections";
 import "../styles/etfvs.css";
+import { capFirst } from "../lib/dots";
 
 type Opt = { id: string; title: string; sub: string; tag: string };
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -98,7 +99,7 @@ export function EtfVsIndexPage() {
   const etfs = useMemo(() => (data?.etfs ?? []).filter((e) => e.index === draft.index), [data, draft.index]);
   const funds = useMemo(() => (data?.funds ?? []).filter((f) => f.index === draft.index), [data, draft.index]);
   const etfItems: Opt[] = etfs.map((e: EtfOpt) => ({ id: e.symbol, title: e.name, sub: `${e.symbol}${e.fundHouse ? " · " + e.fundHouse : ""}`, tag: rtShort(e.returnType) }));
-  const fundItems: Opt[] = funds.map((f: FundOpt) => ({ id: String(f.code), title: f.name.replace(/\s*-\s*(Direct|Regular) Plan\s*-\s*Growth( Option)?/i, "").replace(/\s*-\s*Growth( Option)?$/i, ""), sub: `${f.amc} · ${f.plan} plan`, tag: rtShort(f.returnType) }));
+  const fundItems: Opt[] = funds.map((f: FundOpt) => ({ id: String(f.code), title: f.name.replace(/\s*-\s*(Direct|Regular) Plan\s*-\s*Growth( Option)?/i, "").replace(/\s*-\s*Growth( Option)?$/i, ""), sub: `${f.amc} · ${capFirst(f.plan)} plan`, tag: rtShort(f.returnType) }));
   const have = (xs: Opt[], c: string[]) => c.filter((x) => xs.some((i) => i.id === x));
   // drop chosen products that this index/plan does not list (after the lists load)
   useEffect(() => {
@@ -155,7 +156,7 @@ export function EtfVsIndexPage() {
                 <label className="evi-label" htmlFor="evi-index">Select benchmark</label>
                 <select id="evi-index" className="evi-sel evi-native" value={draft.index} onChange={(e) => setIndex(e.target.value)}>
                   {!data.indices.some((i) => i.key === draft.index) && <option value={draft.index}>{draft.index}</option>}
-                  {data.indices.map((i) => <option key={i.key} value={i.key} disabled={!i.ready}>{i.label.toUpperCase()} · {plural(i.etfCount, "ETF")} · {plural(i.fundCount, "index fund")}{i.ready ? "" : " (needs both kinds)"}</option>)}
+                  {data.indices.map((i) => <option key={i.key} value={i.key} disabled={!i.ready}>{i.label.toUpperCase()} · {capFirst(plural(i.etfCount, "ETF"))} · {capFirst(plural(i.fundCount, "index fund"))}{i.ready ? "" : " (needs both kinds)"}</option>)}
                 </select>
               </div>
               <Picker label="Select ETF" placeholder="Choose ETF" items={etfItems} chosen={draft.etf} room={MAX_PRODUCTS - used}
@@ -191,7 +192,7 @@ export function EtfVsIndexPage() {
                     <span className="evi-tic" aria-hidden="true"><Icon name={t.icon} /></span><span><b>{t.title}</b><small>{t.sub}</small></span><span className="evi-go2" aria-hidden="true">→</span></a></li>))}</ul>
                 <ul className="evi-prods">{d.products.map((p, i) => (
                   <li key={p.id}><svg width="26" height="8" aria-hidden="true"><line x1="1" x2="25" y1="4" y2="4" stroke={COLORS[i]} strokeWidth="3" strokeDasharray={DASHES[i]} /></svg>
-                    <div><b>{p.label}</b><small>{p.kind === "etf" ? "ETF" : "Index fund"} · measured on {p.basis === "nav" ? "NAV" : "closing price"} ({p.source}) · {day(p.first)} to {day(p.last)}</small></div></li>))}</ul>
+                    <div><b>{p.label}</b><small>{p.kind === "etf" ? "ETF" : "Index fund"} · Measured on {p.basis === "nav" ? "NAV" : "closing price"} ({p.source}) · {capFirst(day(p.first))} to {day(p.last)}</small></div></li>))}</ul>
               </div>
               {d.common.why && <div className="etf-state small" role="status"><p>{d.common.why}</p></div>}
               {d.notes.length > 0 && <ul className="evi-notes" aria-label="Notes on how the products are measured">{d.notes.map((n) => <li key={n}><Icon name="info" />{n}</li>)}</ul>}
@@ -208,7 +209,7 @@ export function EtfVsIndexPage() {
                 <p><b>{DISCLAIMER}</b></p>
                 <p>Products are measured on the dates they all have a price or NAV for, from {day(d.common.from)} to {day(d.common.to)}. ETFs: NSE closing prices through our market-data providers (or the AMFI NAV where we store its history); index funds: AMFI NAV; the index line: a price index, dividends not included. Expense ratio, exit load and benchmark: AMFI and fund-house disclosures, each with its date. Figures marked — are not available; the reason is shown beside them.</p>
                 <p>The summary describes which product was ahead on a measure over past dates. It is not advice, a rating or a forecast. Brokerage, taxes and the bid-ask spread of an ETF are not included. See the <Link to="/glossary">glossary</Link> for the words used and <Link to="/etfs/compare">compare ETFs</Link> for ETF against ETF.</p>
-                <p className="faint">{nf(d.common.days, 0)} common dates · generated {new Date(d.generatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST</p>
+                <p className="faint">{nf(d.common.days, 0)} common dates · Generated {dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(d.generatedAt))} IST</p>
               </aside>
             </>)}
         </div>

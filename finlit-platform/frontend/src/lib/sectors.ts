@@ -4,7 +4,10 @@
 // The pages describe price and breadth data; they never advise.
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
+import { useSectorsOpen } from "./sectorAccess";
+export { useSectorsOpen };
 import { MINUS, dateIN } from "./format";
+import { capFirst } from "./dots";
 
 export type StateName = "Thrust C" | "Thrust CAP" | "Confirmed" | "Washout" | "Fading" | "Neutral";
 export type StateCode = "thrust_c" | "thrust_cap" | "confirmed" | "washout" | "fading" | "neutral";
@@ -13,11 +16,11 @@ export type PlanName = "basic" | "silver" | "gold";
 export type Locked = Record<string, PlanName>;
 
 /** The words people see for an industry's state (9 Nov 2026 pages update): plain names replace Washout, Thrust, Confirmed and Fading. The server's state codes and names are unchanged. */
-export const STATE_WORD: Record<string, string> = { "Thrust C": "Bouncing back", "Thrust CAP": "Bouncing back after a crash", Confirmed: "Rising together", Washout: "Sold off", Fading: "Losing steam", Neutral: "No clear signal" };
+export const STATE_WORD: Record<string, string> = { "Thrust C": "Bouncing back", "Thrust CAP": "Bouncing back after a deep fall", Confirmed: "Rising together", Washout: "Below trend", Fading: "Losing steam", Neutral: "No clear signal" };
 export const stateWord = (s: string | null | undefined): string | null | undefined => (s ? STATE_WORD[s] ?? s : s);
-/** The state word split for a table cell (task #86): the chip carries the main words and, for "Bouncing back after a crash", the rest sits under it, so a chip always fits its column. Same words as `stateWord`. */
+/** The state word split for a table cell (task #86): the chip carries the main words and, for "Bouncing back after a deep fall", the rest sits under it, so a chip always fits its column. Same words as `stateWord`. */
 export function stateParts(s: string | null | undefined): { main: string; note?: string } {
-  const w = stateWord(s) ?? "No reading", m = /^(.+?) (after a crash)$/.exec(w);
+  const w = stateWord(s) ?? "No reading", m = /^(.+?) (after a deep fall)$/.exec(w);
   return m ? { main: m[1], note: m[2] } : { main: w };
 }
 
@@ -105,11 +108,13 @@ const STALE = 5 * 60_000;
 /** "Show: Sectors | Industries" (task #192): which grouping a Sector Pulse / Rotation view reads. The API takes ?show=sectors for NSE's 22 sectors; Industries is its default. */
 export type Show = "sectors" | "industries";
 export const showQuery = (show: Show, first = true): string => (show === "sectors" ? `${first ? "?" : "&"}show=sectors` : "");
-export const useSectorBoard = (show: Show = "industries", enabled = true) => useQuery<Board, ApiError>({ queryKey: ["sectors", "board", show], queryFn: () => apiGet<Board>("/api/sectors" + showQuery(show)), staleTime: STALE, retry, enabled });
-export const useSectorPage = (slug: string, show: Show = "industries") => useQuery<IndustryPage, ApiError>({ queryKey: ["sectors", "page", slug, show], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(slug)}` + showQuery(show)), staleTime: STALE, retry, enabled: !!slug });
+/** 5 Dec 2026 (owner): Sector Pulse and Sector Rotation are for the Gold and Platinum plans (and administrators) only; the server answers 403 plan_required
+ *  below that, so no sector reading is asked for there. Outside the app's provider (a part a test renders on its own) it reads as open, as before. */
+export const useSectorBoard = (show: Show = "industries", enabled = true) => { const open = useSectorsOpen(); return useQuery<Board, ApiError>({ queryKey: ["sectors", "board", show], queryFn: () => apiGet<Board>("/api/sectors" + showQuery(show)), staleTime: STALE, retry, enabled: enabled && open }); };
+export const useSectorPage = (slug: string, show: Show = "industries") => { const open = useSectorsOpen(); return useQuery<IndustryPage, ApiError>({ queryKey: ["sectors", "page", slug, show], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(slug)}` + showQuery(show)), staleTime: STALE, retry, enabled: open && !!slug }); };
 export const useSectorStatus = () => useQuery<SectorStatus, ApiError>({ queryKey: ["sectors", "status"], queryFn: () => apiGet<SectorStatus>("/api/sectors/status"), staleTime: 60_000, retry });
-export const useStockSector = (symbol: string, enabled = true) =>
-  useQuery<StockSector, ApiError>({ queryKey: ["sectors", "stock", symbol], queryFn: () => apiGet<StockSector>(`/api/technicals/${encodeURIComponent(symbol)}/sector`), staleTime: STALE, retry, enabled: enabled && !!symbol });
+export const useStockSector = (symbol: string, enabled = true) => { const open = useSectorsOpen();
+  return useQuery<StockSector, ApiError>({ queryKey: ["sectors", "stock", symbol], queryFn: () => apiGet<StockSector>(`/api/technicals/${encodeURIComponent(symbol)}/sector`), staleTime: STALE, retry, enabled: open && enabled && !!symbol }); };
 
 /** The sentence a blank shows when a request failed: the server's own reason when it gave one ("Sector data is not loaded yet: ..."), else a plain line. */
 export function failureText(e: unknown): string {
@@ -134,19 +139,19 @@ export const plural = (n: number, one: string, many = one + "s") => `${count(n)}
 export const ordinal = (n: number): string => `${n}${n % 100 >= 10 && n % 100 <= 20 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] || "th"}`;
 export const stateClass = (s: string | null | undefined): string => (s ? "st-" + s.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "") : "st-na");
 
-export const thrustText = (t: Thrust): string => (t ? `${/cap/i.test(t.type) ? "After a crash" : "Bounce"} · ${t.sessions_ago} ${t.sessions_ago === 1 ? "session" : "sessions"} ago` : "None in the past year");
+export const thrustText = (t: Thrust): string => (t ? `${/cap/i.test(t.type) ? "After a deep fall" : "Bounce"} · ${capFirst(t.sessions_ago)} ${t.sessions_ago === 1 ? "session" : "sessions"} ago` : "None in the past year");
 /** What "CAP" and "1 session ago" mean, for the tooltip on the Last bounce cell (task #86). */
 export const thrustHelp = (t: Thrust): string => t
-  ? `${/cap/i.test(t.type) ? "After a crash: most stocks turned up together after a sell-off in which almost every stock kept falling to the end. " : "Bounce: most stocks turned up together after a sell-off. "}${t.sessions_ago === 0 ? "It happened on the latest trading session." : `It happened ${t.sessions_ago} trading ${t.sessions_ago === 1 ? "session" : "sessions"} ago (days the market was open, not calendar days).`}${t.date ? ` Date: ${fullDate(t.date)}.` : ""}`
+  ? `${/cap/i.test(t.type) ? "After a deep fall: most stocks turned up together after a fall in which almost every stock kept falling to the end. " : "Bounce: most stocks turned up together after a fall. "}${t.sessions_ago === 0 ? "It happened on the latest trading session." : `It happened ${t.sessions_ago} trading ${t.sessions_ago === 1 ? "session" : "sessions"} ago (days the market was open, not calendar days).`}${t.date ? ` Date: ${fullDate(t.date)}.` : ""}`
   : "No bounce in the past year.";
 /** What the leader-flag number counts, for its tooltip. */
 export const FLAGS_HELP = "Leader flags: stocks that closed at a 52-week high while their industry is still well below its own high. A full flag means the industry is further down, an early flag less far. About the share price only.";
-export const thrustLong = (t: Thrust): string => (t ? `${t.type} · ${fullDate(t.date)}` : "None");
+export const thrustLong = (t: Thrust): string => (t ? `${t.type} · ${capFirst(fullDate(t.date))}` : "None");
 /** "80 stocks counted (1 did not trade today)": members with no price on the last session are said, never hidden. */
 export const countedText = (r: Pick<GroupRow, "stocks_counted" | "members_not_traded_today">): string =>
   `${plural(r.stocks_counted, "stock")} counted${r.members_not_traded_today ? ` (${r.members_not_traded_today} did not trade today)` : ""}`;
 export const groupKindText = (r: Pick<GroupRow, "kind" | "industries" | "stocks_counted" | "members_not_traded_today">): string =>
-  `${countedText(r)}${r.kind === "sector" ? ` · sector group of ${r.industries.length} small ${r.industries.length === 1 ? "industry" : "industries"}` : ""}`;
+  `${countedText(r)}${r.kind === "sector" ? ` · Sector group of ${r.industries.length} small ${r.industries.length === 1 ? "industry" : "industries"}` : ""}`;
 export const QUARTER = ["", "Top quarter", "2nd quarter", "3rd quarter", "Bottom quarter"];
 /** "Full flag" or "Early flag" (the server names the tier; an older answer with the two level names is still read). */
 export const flagText = (f: { tier: string } | null | undefined): string => (f ? (/full|early/i.test(f.tier) ? f.tier : f.tier === "15%+" ? "Full flag" : "Early flag") : "None");
@@ -156,7 +161,7 @@ export const signedPct = (v: number | null | undefined, d = 1): string => pct(v,
 /** Filter buttons above the table. */
 export type FilterKey = "all" | "thrust" | "washout" | "fading" | "flags";
 export const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All" }, { key: "thrust", label: "Bouncing back" }, { key: "washout", label: "Sold off" }, { key: "fading", label: "Losing steam" }, { key: "flags", label: "With leader flags" },
+  { key: "all", label: "All" }, { key: "thrust", label: "Bouncing back" }, { key: "washout", label: "Below trend" }, { key: "fading", label: "Losing steam" }, { key: "flags", label: "With leader flags" },
 ];
 export const inFilter = (r: GroupRow, f: FilterKey): boolean =>
   f === "all" ? true : f === "thrust" ? r.state_code === "thrust_c" || r.state_code === "thrust_cap" : f === "washout" ? r.state_code === "washout" : f === "fading" ? r.state_code === "fading" : (r.leader_flags ?? 0) > 0;
@@ -188,7 +193,7 @@ export function sortRows(rows: GroupRow[], key: SortKey | null, dir: "asc" | "de
 
 /** Group counts for the sentence under the board's title: "37 groups with a reading (31 NSE industries and 6 sector groups)". */
 export const groupsLine = (b: Pick<Board, "groups" | "industries" | "stocks_counted" | "date">): string =>
-  `Data as of ${fullDate(b.date)}, after the close · ${count(b.stocks_counted)} stocks counted · ${b.groups} groups with a reading (${b.industries} NSE industries and ${b.groups - b.industries} sector groups) · industries as classified by NSE`;
+  `Data as of ${fullDate(b.date)}, after the close · ${capFirst(count(b.stocks_counted))} stocks counted · ${capFirst(b.groups)} groups with a reading (${b.industries} NSE industries and ${b.groups - b.industries} sector groups) · Industries as classified by NSE`;
 
 // ------------------------------------------------------------------------------------------------ the breadth chart
 export type ChartGeo = { x: (i: number) => number; y: (v: number) => number; path: (vals: (number | null)[]) => string; bandRects: { x: number; w: number; state: StateName; code: StateCode; from: string; to: string }[]; marks: { x: number; kind: SectorEvent["kind"]; date: string }[] };

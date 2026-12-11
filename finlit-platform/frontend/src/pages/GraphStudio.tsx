@@ -24,6 +24,7 @@ import { BY_ID, extract, GROUPS, IDX, indexCode, isIndexSym, metricFor, metricsI
 import { graphLimits, chartTier, type ChartKind } from "../lib/graphLimits";
 import { CHART_LABEL, LAYOUTS, LAYOUT_BUTTONS, MAX_CHARTS, nextFreeCell, placeFor, cellCount, layoutAbove, withoutCell, chartCheck, decodeView, defaultView, encodeView, sanitize, type CellFacts, type CellSpec, type SeriesSpec, type View } from "../lib/graphState";
 import "../styles/graphs.css";
+import { capFirst } from "../lib/dots";
 
 const CHARTS = Object.keys(CHART_LABEL) as ChartKind[];
 const LKEY = "finlit-graph-views";
@@ -85,7 +86,7 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
     let ex = unsupportedWhy(sp.s, mt) ? { status: "unsupported" as const, pts: [], note: unsupportedWhy(sp.s, mt)! } : extract(mt, bd?.b ?? {}, view.basis, plan, st !== "loading");
     if (st === "error") ex = { status: "error", pts: [] };
     if (st === "locked" || (src === "ixv" && RANK[plan] < RANK[mt.tier])) ex = { status: "locked", pts: [] };
-    return { sp, mt, ex: { ...ex, pts: mt.grain === "composition" ? ex.pts : windowPts(ex.pts, view.range, view.from) }, label: multi ? `${sname} · ${mt.label}` : mt.label, color: c.s[k % 8], sym: sp.s, err: bd?.err };
+    return { sp, mt, ex: { ...ex, pts: mt.grain === "composition" ? ex.pts : windowPts(ex.pts, view.range, view.from) }, label: multi ? `${sname} · ${capFirst(mt.label)}` : mt.label, color: c.s[k % 8], sym: sp.s, err: bd?.err };
   });
   const bad = rs.find((r) => r.ex.status !== "ok");
   const ok = rs.filter((r) => r.ex.status === "ok");
@@ -317,7 +318,7 @@ export function GraphStudio() {
   const exportPng = async () => {
     const cells = [...(gridRef.current?.querySelectorAll<HTMLElement>(".gx-cell") ?? [])]; if (!cells.length) return;
     const cols = LAYOUTS[view.layout].cols, cw = 640, ch = 420, rowsN = Math.ceil(cells.length / cols), cv = document.createElement("canvas"); cv.width = cols * cw; cv.height = rowsN * ch + 36;
-    const g = cv.getContext("2d")!; g.fillStyle = colors.surface; g.fillRect(0, 0, cv.width, cv.height); g.font = "12px system-ui, sans-serif"; g.fillStyle = colors.muted; g.fillText("FinLit Graph Studio · information only, not investment advice", 14, 22);
+    const g = cv.getContext("2d")!; g.fillStyle = colors.surface; g.fillRect(0, 0, cv.width, cv.height); g.font = "12px system-ui, sans-serif"; g.fillStyle = colors.muted; g.fillText("FinLit Graph Studio · Information only, not investment advice", 14, 22);
     for (let n = 0; n < cells.length; n++) {
       const x0 = (n % cols) * cw, y0 = Math.floor(n / cols) * ch + 36, svg = cells[n].querySelector<SVGSVGElement>(".gx-body svg");
       g.fillStyle = colors.text; g.font = "600 16px system-ui, sans-serif"; g.fillText((cells[n].querySelector("h3")?.textContent ?? "").slice(0, 70), x0 + 14, y0 + 20);
@@ -349,20 +350,22 @@ export function GraphStudio() {
           <div hidden={!panel}>
             <h2>1. Companies</h2>
             <div className="gx-chips">{companies.map((s) => <span key={s} className="gx-chip">{name(rows, s)}{isIndexSym(s) && <small> Index</small>}<button aria-label={`Remove ${name(rows, s)}`} onClick={() => removeCompany(s)}>×</button></span>)}</div>
-            <div className="gx-search sf-host"><label className="sr" htmlFor="gx-co">Add a company or index</label><input id="gx-co" value={cq} onChange={(e) => setCq(e.target.value)} placeholder={`Add a company or index (${nCo(companies)}/${lim.companies} companies)`} autoComplete="off" />
+            {/* task #631 G1: the count had sat in the placeholder, cut off at "(1/2"; it is its own line, and the placeholder fits */}
+            <p className="faint gx-hint" id="gx-co-n">{nCo(companies)} of {lim.companies} companies</p>
+            <div className="gx-search sf-host"><label className="sr" htmlFor="gx-co">Add a company or index</label><input id="gx-co" value={cq} onChange={(e) => setCq(e.target.value)} placeholder="Add a company or index" aria-describedby="gx-co-n" autoComplete="off" />
               <SearchFilters variant="panel" className="sf-inline" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />
               {sf.on && !hits.length && idx.data && <FilterNote filter={sf.filter} q={cq.trim()} onChange={sf.setFilter} hidden={sf.hidden(cq)} />}
               {hits.length > 0 && <ul role="listbox" aria-label="Companies and indices">{hits.map((r) => <li key={r[0]} role="option" aria-selected={false}><button onClick={() => addCompany(r[0])}>{r[1]} <small>{isIndexSym(r[0]) ? "Index" : r[0]}</small></button></li>)}</ul>}</div>
             <h2>2. Measures</h2>
             <div className="gx-seg" role="tablist" aria-label="How to pick">{([["list", "Choose from list"], ["drag", "Drag & drop"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
             <p className="faint gx-hint">{tab === "list" ? <>Ticks apply to <b>Chart {active + 1}</b> (click a chart to change it).</> : <>Drag a measure onto a chart, or use the Add menu on each row. <b>One measure per chart:</b> a measure dropped on a chart that already shows another gets a chart of its own.</>}</p>
-            <label className="sr" htmlFor="gx-q">Search measures</label><input id="gx-q" className="gx-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search measures (revenue, P/E, ROE…)" />
+            <label className="sr" htmlFor="gx-q">Search measures</label><input id="gx-q" className="gx-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: revenue, P/E, ROE…" />
             {!q && <div className="gx-groups">{GROUPS.map((g) => <button key={g.id} aria-pressed={group === g.id} onClick={() => setGroup(g.id)}>{g.label}</button>)}</div>}
             <ul className="gx-list">{list.map((m) => { const on = activeCell.series.some((s) => s.m === m.id); return (
               <li key={m.id} draggable={!whyOff(m)} className={whyOff(m) ? "off" : undefined} onDragStart={(e) => { e.dataTransfer.setData("text/plain", m.id); e.dataTransfer.effectAllowed = "copy"; }} title={m.hint}>
                 {tab === "list" ? <label><input type="checkbox" checked={on} disabled={!!whyOff(m)} onChange={() => toggle(m.id)} /><span>{m.label}</span></label> : <><span className="grip" aria-hidden="true">⋮⋮</span><span>{m.label}</span></>}
                 {whyOff(m) && <small className="faint">{whyOff(m)}</small>}<small>{UNITS[m.unit].label}{m.tier !== "basic" && <> · {m.tier === "gold" ? "Gold" : "Silver"}</>}</small>
-                {tab === "drag" && <select aria-label={`Add ${m.label} to a chart`} disabled={!!whyOff(m)} value="" onChange={(e) => { const v = e.target.value; if (v === "new") { placeNew(m.id); return; } const n = +v; if (v !== "" && !Number.isNaN(n)) place(n, m.id, undefined, true); }}><option value="">Add to…</option>{Array.from({ length: count }, (_, n) => <option key={n} value={n}>Chart {n + 1} · {chartHolds(n)}</option>)}<option value="new">An empty chart</option></select>}
+                {tab === "drag" && <select aria-label={`Add ${m.label} to a chart`} disabled={!!whyOff(m)} value="" onChange={(e) => { const v = e.target.value; if (v === "new") { placeNew(m.id); return; } const n = +v; if (v !== "" && !Number.isNaN(n)) place(n, m.id, undefined, true); }}><option value="">Add to…</option>{Array.from({ length: count }, (_, n) => <option key={n} value={n}>Chart {n + 1} · {capFirst(chartHolds(n))}</option>)}<option value="new">An empty chart</option></select>}
               </li>); })}{!list.length && <li className="faint">No measure matches.</li>}</ul>
           </div>
         </aside>

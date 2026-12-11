@@ -25,6 +25,9 @@ import { AnswerText } from "../components/AnswerText";
 import { partWord, type CardPart } from "./prismCardLogic";
 import { type PrismLatest, type PrismReviewItem } from "./PrismCard";
 import { figure, OVERALL, OVERALL_DETAIL, PARTS, partDetail, trendAlignment, trendDetail, trendMeaning, type Tone } from "./prismMeaning";
+import { InfoButton } from "../components/InfoButton";
+import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 const DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.";
 
@@ -56,7 +59,7 @@ export function reasonOf(item: PrismReviewItem | undefined): string | undefined 
 export function cardSummary(name: string, r: PrismLatest["rating"], parts: CardPart[], a: TechAssessment | null, review?: PrismLatest["review"]): Pointer[] {
   const out: Pointer[] = [];
   const o = OVERALL[r.label];
-  if (r.status === "NOT RATED" || r.final == null || !o) out.push({ head: "Overall", band: FLAG, tone: "na", group: "score", text: `${name} has no overall FinLit Prism rating at the moment: too little of the data it needs is available.` });
+  if (r.status === "NOT RATED" || r.final == null || !o) out.push({ head: "Overall", band: FLAG, tone: "na", group: "score", text: `${name} has no Prism score at the moment: too little of the data it needs is available.` });
   else out.push({ head: "Overall", fig: figure(r.final), band: `${LABEL_WORD[r.label]} · ${r.status === "PROVISIONAL" ? "Provisional" : "Rated"}`,
     tone: toneOf(r.final), group: "score", more: OVERALL_DETAIL,
     text: `${name}'s business and finances read as ${o[0]}: ${o[1]}.${r.status === "PROVISIONAL" ? " A first view: some of the data it needs is missing." : ""}`, key: `read as ${o[0]}` });
@@ -96,7 +99,7 @@ function PointerText({ p }: { p: Pointer }) {
     <li className="pai2-p" data-tone={p.tone}>
       <span className="pai2-h"><b>{p.head}{p.fig ? <> <span className="pai2-num">{p.fig}</span></> : null}</b>
         <span className="pai2-bi">{p.band ? <span className="pai2-band">{p.band}</span> : null}
-        {p.more ? <button type="button" className="pai2-i" aria-expanded={open} aria-label={`What ${p.head} means`} onClick={() => setOpen((x) => !x)}>i</button> : null}</span></span>
+        {p.more ? <InfoButton className="pai2-i" aria-expanded={open} label={`What ${p.head} means`} onClick={() => setOpen((x) => !x)} /> : null}</span></span>
       <span className="pai2-m">{i < 0 ? p.text : <>{p.text.slice(0, i)}<b>{p.key}</b>{p.text.slice(i + (p.key as string).length)}</>}</span>
       {p.reason ? <span className="pai2-r">Main reason: {p.reason}</span> : null}
       {open && p.more ? <span className="pai2-more">{p.more}</span> : null}
@@ -128,9 +131,9 @@ type State = { kind: "idle" } | { kind: "writing"; text: string; status: string 
 /** No event for 30 s (the server sends a keep-alive every 10 s), or 90 s in all: the summary is given up and said so. */
 export const QUIET_MS = 30_000, TOTAL_MS = 90_000;
 
-const renews = (iso: string) => { const d = new Date(`${iso}T00:00:00`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
-const dayOf = (iso?: string | null) => { if (!iso) return null; const d = new Date(iso); return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
-const stamp = (d: Date) => d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const renews = (iso: string) => { const d = new Date(`${iso}T00:00:00`); return Number.isNaN(d.getTime()) ? iso : dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d); };
+const dayOf = (iso?: string | null) => { if (!iso) return null; const d = new Date(iso); return Number.isNaN(d.getTime()) ? null : dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d); };
+const stamp = (d: Date) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
 
 /** Read the summary's stream safely (the pack's reference/ai-summary-stream.ts): a stream that ends without "done", a "done" with no text, an "error"
  *  or silence all end in "empty" with a plain reason, never a box stuck on "Writing the summary…". The server gives back the summary in every one of
@@ -204,7 +207,7 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
     void quota.refetch();
   };
   const writing = state.kind === "writing";
-  const left = canAi && sq ? ` · ${sq.left} of ${sq.limit} left this month` : "";
+  const left = canAi && sq ? ` · ${capFirst(sq.left)} of ${sq.limit} left this month` : "";
   const own = (note: string, warn: boolean) => (
     <>
       <p className={warn ? "pai2-msg" : "pai2-note"} role={warn ? "alert" : undefined}>{note}{!warn && (!user || !paid) ? <> <Link to="/plans">Compare plans</Link></> : null}</p>
@@ -226,11 +229,11 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
             {state.kind === "done" || state.kind === "empty" ? "Summarise again" : "Summarise"}</button>}
       </div>
       {!hidden && state.kind !== "idle" && (
-        <div className="pai2-out" role="region" aria-label={`AI summary of the FinLit Prism rating of ${name}`}>
+        <div className="pai2-out" role="region" aria-label={`AI summary of FinLit Prism for ${name}`}>
           {state.kind === "writing" && (state.text ? <AnswerText text={state.text} plain /> : null)}
           {state.kind === "done" && <>
             <AnswerText text={state.text} plain />
-            <p className="pai2-meta"><span>Written by FinLit AI from this card{day ? ` (scores of ${day})` : ""} · {stamp(state.at)}{state.cached ? " · written earlier today, opened free" : ""} · {DISCLAIMER}</span>
+            <p className="pai2-meta"><span>Written by FinLit AI from this card{day ? ` (scores of ${day})` : ""} · {capFirst(stamp(state.at))}{state.cached ? " · Written earlier today, opened free" : ""} · {DISCLAIMER}</span>
               <button type="button" className="pai2-x" onClick={() => setHidden(true)}>Hide</button></p>
             <AiFeedback surface="prism_summary" refKey={`${symbol}|${scoredAt?.slice(0, 10) || "-"}`} text={state.text} label="this summary" /></>}
           {state.kind === "empty" && own(state.reason, true)}

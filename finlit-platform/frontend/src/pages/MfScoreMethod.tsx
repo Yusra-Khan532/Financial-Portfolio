@@ -1,6 +1,7 @@
 // /methodology/mf-score: what the Mutual Fund Score means, in plain language (task #311, developer file 21: cut to what the score means; how it is
 // built, its settings, weights and missing-data rules are not shown). Describes; it never advises.
 import { PageHeader } from "../components/PageHeader";
+import { FaqAnswer } from "../components/PageFaqs";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { apiGet } from "../lib/api";
@@ -57,10 +58,10 @@ export function MfScoreMethodPage() {
 
       <section className="card mf-card"><h2 className="mf-h4">Freshness</h2>
         <p>Scores are worked out every night after the portfolios load and stored once a week for the history chart.{runDate ? ` The latest run was on ${runDate}.` : " The date of the latest run shows here for Gold members once the first run is stored."}</p>
-        <p>Gold members can screen every scored fund in the <Link to="/fund-score-screener">Fund score screener</Link>.</p></section>
+        <p>Gold members can screen every scored fund in the <Link to="/fund-score-screener">Mutual Fund Score screener</Link>.</p></section>
 
       <section className="card mf-card" id="faq"><h2 className="mf-h4">Questions</h2>
-        {FAQ.map(([q, a]) => <details key={q} className="mfu-faq"><summary>{q}</summary><p>{a}</p></details>)}</section>
+        {FAQ.map(([q, a]) => <details key={q} className="mfu-faq"><summary>{q}</summary><FaqAnswer text={a} /></details>)}</section>
 
       <section className="card mf-card"><h2 className="mf-h4">Labels and colours</h2>
         <p>Labels: {SCORE_BANDS.map(([w, a, b]) => `${w} (${a}${b === 100 ? " to 100" : " to under " + b})`).join(", ")}. Colour is green from 70, orange from 50 and red under 50.</p>

@@ -16,6 +16,10 @@ import { ReturnsBlock } from "./Returns";
 import { ChartZoom } from "../components/ChartZoom";
 import { Glance, SectionLinks, TrackingSection } from "./Tracking";
 import { useEtfTracking } from "../lib/etf";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
+import { AumWatchPanel } from "../mf/AumWatch";      // task #497 rework: the AUM watch on the ETF report too, found by the ETF's ISIN
+import { capFirst } from "../lib/dots";
+import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";
 
 const isRange = (v: string | null): v is RangeKey => !!v && (RANGES as readonly string[]).includes(v);
 
@@ -26,7 +30,7 @@ export function EtfDetailPage() {
   const rangeParam = sp.get("range")?.toUpperCase() ?? null;
   const range: RangeKey = isRange(rangeParam) ? rangeParam : "1Y";
   const { data, isLoading, isError, error, refetch } = useEtf(sym, range);
-  useDocTitle(data ? `${data.name} (${data.symbol})` : `${sym} ETF`, data ? `${data.name}: price, returns and risk. Information only, not investment advice.` : undefined);
+  useDocTitle(data ? `${displayName(data.name)} (${data.symbol})` : `${sym} ETF`, data ? `${displayName(data.name)}: price, returns and risk. Information only, not investment advice.` : undefined);
   const tray = useTray();
   const tq = useEtfTracking(sym);   // task #134: the index it follows, tracking and the others on that index
   useEffect(() => { if (data?.symbol) visits.add({ k: "etf", id: data.symbol, name: data.name, sub: data.fundHouse || undefined }); }, [data?.symbol]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -44,7 +48,7 @@ export function EtfDetailPage() {
       <nav className="etf-crumb" aria-label="Breadcrumb"><Link to="/etfs">← All ETFs</Link></nav>
       <header className="etf-head">
         <div>
-          <h1 className="ui-title">{d.name}</h1>
+          <h1 className="ui-title">{displayName(d.name)}</h1>
           <div className="etf-ids">
             <span className="chip ghost mono">{d.symbol}</span><span className="chip ghost mono" title="ISIN">{d.isin}</span>
             {d.categoryLabel ? <span className="chip gold">{d.categoryLabel}{termKey && <GlossInfo name={termKey} fallback={d.categoryLabel} />}</span> : <span className="chip ghost" title="The fund's name does not say clearly what it follows">Category not clear from the name</span>}
@@ -54,7 +58,7 @@ export function EtfDetailPage() {
         <div className="etf-quote">
           <div className="etf-price">{rupee(d.price)}</div>
           <div className={"etf-chg"}><Tone v={d.changePct}>{move(d.changePct)}</Tone><span className="faint"> vs previous close {rupee(d.previousClose)}</span></div>
-          <div className="faint etf-asof">Close on {day(d.priceDate)}{d.priceNote ? ` · ${d.priceNote}` : ""}</div>
+          <div className="faint etf-asof">Close on {day(d.priceDate)}{d.priceNote ? ` · ${capFirst(d.priceNote)}` : ""}</div>
           <button className={"btn" + (tray.has(d.symbol) ? " on" : "")} aria-pressed={tray.has(d.symbol)} disabled={!tray.has(d.symbol) && tray.full} onClick={() => tray.toggle(d.symbol)}>
             <Icon name="compare" />{tray.has(d.symbol) ? "In your comparison" : tray.full ? `Compare is full (${MAX_COMPARE})` : "Add to compare"}</button>
           {tray.tray.length >= 2 && tray.has(d.symbol) && <Link className="etf-link" to={`/etfs/compare?symbols=${tray.tray.join(",")}`}>Compare {tray.tray.length} ETFs →</Link>}
@@ -62,6 +66,7 @@ export function EtfDetailPage() {
       </header>
 
       <Glance d={d} t={tq.data} failed={tq.isError} />
+      {d.isin && <AumWatchPanel code={d.isin} />}
       <SectionLinks hasTracking={tq.isLoading || !!tq.data} />
 
       <ReturnsBlock head={d.headline} asOf={d.priceDate} />
@@ -87,6 +92,7 @@ export function EtfDetailPage() {
       <TrackingSection d={d} t={tq.data} loading={tq.isLoading} />
 
       <EtfHoldings symbol={d.symbol} />
+      <GlobalLinksSlot kind="etf" id={d.symbol} />{/* task #647: Global Desk Part 18 (D115), hidden while the desk is closed */}
 
       <section className="etf-risk" aria-labelledby="h-risk">
         <h2 id="h-risk" className="etf-h2">Risk, in plain words</h2>
@@ -146,7 +152,7 @@ export function EtfDetailPage() {
       </div>
 
 
-      <DataNote asOf={d.asOf} updatedAt={d.updatedAt} source={d.source} />
+      <DataNote asOf={d.asOf} updatedAt={d.updatedAt} source={d.source} fold />   {/* tasks #593 / #627: the Disclaimer drop-down, as on every page */}
     </div>
   );
 }

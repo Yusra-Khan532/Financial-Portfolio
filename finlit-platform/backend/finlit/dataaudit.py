@@ -615,7 +615,7 @@ async def check_calendars(ctx: Ctx) -> None:
                 ctx.add("OK", "news", "Results calendar (upcoming)", f"{n:,} upcoming result dates", n)
         if await ctx.table_exists("ipos"):
             n = (await ctx.q("SELECT count(*) AS n FROM ipos WHERE close_date >= current_date"))[0]["n"]
-            ctx.add("OK" if n else "MISSING", "news", "IPO calendar (upcoming)", f"{n:,} IPOs open or upcoming" if n else "no open or upcoming IPO held (true on a quiet week)", n, cause="" if n else (ctx.job_hint("calendars") or "run refresh-calendars"))
+            ctx.add("OK" if n else "MISSING", "news", "IPO calendar (upcoming)", f"IPO open or upcoming: {n:,}" if n else "no open or upcoming IPO held (true on a quiet week)", n, cause="" if n else (ctx.job_hint("calendars") or "run refresh-calendars"))
     except Exception as exc:
         ctx.cannot("news", "Calendars", "upcoming dates", exc)
 

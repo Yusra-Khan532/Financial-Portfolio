@@ -28,6 +28,7 @@ GROUPS = [
     ("model", "Retired score"), ("prism", "FinLit Prism"),
 ]
 GROUP_LABEL = dict(GROUPS)
+GROUP_LABEL["checks"] = "Accounting checks"   # Phase 2 pack 05, flag p2_checks (P2_CHECKS below); not in GROUPS, so no list shows it while the flag is off
 # Task #283 (21 Nov 2026): FinLit Prism ("prism", Gold and up) is FinLit's only company score. The retired FinLit IQ's group ("model": overall, its five pillars,
 # its change and report counts) is offered to no plan: no filter list, column, sort, query or ratio list shows it. Its figures stay in the table (the universe and
 # the members' saved items still carry them until the data change), so they are kept below, unoffered.
@@ -287,6 +288,32 @@ CATALOG: List[Metric] = [
     M("prism_lt_score", "Long-term technical", "prism", "pts", "higher", "gold", "Prism's long-term price trend, -100 to +100 (months). It describes past prices only.", 0),
 ]
 BY_KEY: Dict[str, Metric] = {m.key: m for m in CATALOG}
+# Phase 2 pack 05 (flag p2_checks): the three published accounting scores (finlit/acc_checks.py). They sit outside CATALOG, so the catalogue, the
+# filter lists, the ratio lists and the glossary are today's while the flag is off; screener/api.py adds their group to /catalog, and lets a query
+# use them, only for a caller the flag is shown to (p2a_flags). Each score is the study's own index: no unit, compared only with itself.
+P2_CHECKS: List[Metric] = [
+    M("piotroski_f", "Piotroski F", "checks", "n", "none", "silver", "Nine yes-or-no checks on profit, debt and efficiency against the year before; 0 to 9.", 0),
+    M("beneish_m", "Beneish M", "checks", "n", "none", "silver", "Whether the accounts look like those of companies that later restated profit. The study’s line is −1.78; higher looks more like them.", 2),
+    M("altman_z", "Altman Z", "checks", "n", "none", "silver", "How stretched the balance sheet is. In the study, below 1.81 often meant trouble within two years; above 2.99 rarely did.", 2),
+]
+P2_CHECK_KEYS = tuple(m.key for m in P2_CHECKS)  # gitleaks:allow
+P2_CHECKS_GROUP = ("checks", "Accounting checks")
+BY_KEY.update({m.key: m for m in P2_CHECKS})
+# Phase 2 pack 04 (flag p2_compare): eight new Query builder fields (finlit/compare_fields.py), also outside CATALOG for the same reason. With the three
+# scores above they are the Query builder's "New fields" (screener/qcompare.py), offered only while the flag is shown to the caller.
+P2_COMPARE: List[Metric] = [
+    M("sales_fy", "Sales FY", "p2new", "Cr", "none", "silver", "Sales (revenue from operations) in the latest full financial year in the statements.", 0),
+    M("sales_fy1", "Sales FY-1", "p2new", "Cr", "none", "silver", "Sales in the financial year before FY.", 0),
+    M("sales_fy2", "Sales FY-2", "p2new", "Cr", "none", "silver", "Sales two financial years before FY.", 0),
+    M("profit_fy", "Net profit FY", "p2new", "Cr", "none", "silver", "Net profit in the latest full financial year in the statements.", 0),
+    M("profit_fy1", "Net profit FY-1", "p2new", "Cr", "none", "silver", "Net profit in the financial year before FY.", 0),
+    M("profit_fy2", "Net profit FY-2", "p2new", "Cr", "none", "silver", "Net profit two financial years before FY.", 0),
+    M("avg50", "50-day average", "p2new", "Rs", "none", "silver", "The plain average of the share's closing prices over the past 50 sessions.", 2),
+    M("avg200", "200-day average", "p2new", "Rs", "none", "silver", "The plain average of the share's closing prices over the past 200 sessions.", 2),
+]
+P2_COMPARE_KEYS = tuple(m.key for m in P2_COMPARE)  # gitleaks:allow
+BY_KEY.update({m.key: m for m in P2_COMPARE})
+GROUP_LABEL["p2new"] = "New fields"   # not in GROUPS, so no list shows it while the flag is off
 # The fixed scale of each score (task #144): the page's From and To boxes keep a value inside it, and say so. A score never leaves its scale, so a range
 # outside it would only ever find nothing.
 SCALE: Dict[str, Tuple[float, float]] = {
@@ -298,6 +325,7 @@ SCALE: Dict[str, Tuple[float, float]] = {
 VARIANTS: Dict[str, Dict[str, str]] = {b: {"now": b, "3y": f"{b}_avg_3y", "5y": f"{b}_avg_5y", "7y": f"{b}_avg_7y"} for b in ("pe", "pb", "ps")}
 # Stored beside the filters in `scores.metrics` but not a filter: which quarter q_revenue and the other q_* figures are for (yyyymmdd).
 INTERNAL_KEYS = {"q_period_end", "m_ver", "volume_vs_avg_on"}   # volume_vs_avg_on: the session the volume ratio is measured at (task #243, D4)
+INTERNAL_KEYS.add("p2_fy")   # Phase 2 pack 04: the year FY means for the company (2026 for FY26), shown under its symbol in Query builder results
 HIDDEN = {v for tabs in VARIANTS.values() for k, v in tabs.items() if k != "now"}   # shown only through their tabs
 RANK = {"basic": 0, "silver": 1, "gold": 2}
 

@@ -13,8 +13,10 @@ import { GF0, GR, GS, GV, GY, GZ, gCat, gPass, gRange, gTally, isCap, share, sho
 import { Dd, Ico, OptList } from "../../discovery/Toolbar";
 import { ChartZoom } from "../ChartZoom";
 import "../../styles/ipo-gmp.css";
+import { afterDot, capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 
-const CAL = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>;
+const CAL = <Icon name="calendar" size={16} />;
 export type GView = "range" | "dots" | "table";
 export type GState = GFilters & { view: GView; zoom: "most" | "all"; shown: number; hl: GRangeKey | "" };
 export const GSTATE0: GState = { ...GF0, view: "range", zoom: "most", shown: 50, hl: "" };
@@ -115,7 +117,7 @@ function ByRange({ base, cap, current, hl, onSee }: { base: GmpPoint[]; cap: boo
         const seg = (c: GCat) => { const w = t.n ? (t[c] / t.n) * 100 : 0; return w ? <i key={c} className={"s-" + c} style={{ width: `${w.toFixed(2)}%` }} title={`${GV[c]}: ${nf(t[c], 0)} of ${nf(t.n, 0)} (${share(t[c], t.n)})`}>{w >= 11 ? share(t[c], t.n) : ""}</i> : null; };
         return (
           <div key={k} className={"p4-grr" + (few ? " thin" : "") + (hl === k ? " hl" : "")} role="row" data-grow={k}>
-            <span className="p4-grl" role="rowheader"><b>{label}</b><small>{t.n ? pl(t.n, "issue", "issues") : "no issues"}{few ? " · few" : ""}</small></span>
+            <span className="p4-grl" role="rowheader"><b>{label}</b><small>{t.n ? pl(t.n, "issue", "issues") : "no issues"}{few ? " · Few" : ""}</small></span>
             <span className="p4-grb" role="cell">{t.n ? <span className="p4-gbar">{seg("short")}{seg("band")}{seg("beat")}{seg("cap")}</span> : <span className="p4-gbar empty" />}
               {now.length > 0 && <span className="p4-gnow">Current issues at this GMP: {now.map((e, i) => <span key={e.id}>{i ? " · " : ""}<b>{shortName(e.name)}</b> {pct(e.details!.gmp!.pct)}</span>)}</span>}</span>
             <span className="r p4-grw" role="cell"><b>{share(t.band, t.n)}</b><small>within 5 pts</small></span>
@@ -215,8 +217,8 @@ function Dots({ items, board, zoom, setZoom, cap }: { items: GmpPoint[]; board: 
               <div><dt>Listed at</dt><dd className={tone(e.listingPct)}>{pct(e.listingPct)}<small>{rup(e.listingPrice)}</small></dd></div>
               {e.day1ClosePct != null && e.day1Close != null && <div><dt>Day-1 close</dt><dd className={tone(e.day1ClosePct)}>{pct(e.day1ClosePct)}<small>{rup(e.day1Close)}</small></dd></div>}
             </dl>
-            <span className="ipo-gmp-tm">{[e.listingDate ? day(e.listingDate) : null, e.board === "sme" ? "SME" : "Mainboard", e.subscription != null ? `${nf(e.subscription, 2)}x subscribed` : null].filter(Boolean).join(" · ")}</span>
-            <span className={"p4-gv-t g-" + c}>{GV[c]} · {pts(e.listingPct - e.gmpPct)}{isCap(e) && c !== "cap" ? " · opened at the +90% cap" : ""}</span>
+            <span className="ipo-gmp-tm">{[e.listingDate ? day(e.listingDate) : null, e.board === "sme" ? "SME" : "Mainboard", e.subscription != null ? `${nf(e.subscription, 2)}x subscribed` : null].filter(Boolean).map(afterDot).join(" · ")}</span>
+            <span className={"p4-gv-t g-" + c}>{GV[c]} · {capFirst(pts(e.listingPct - e.gmpPct))}{isCap(e) && c !== "cap" ? " · Opened at the +90% cap" : ""}</span>
             {tip?.pinned ? <Link className="p4-tipa" to={`/ipo/${e.id}`} state={from}>Open the IPO report →</Link> : <small className="p4-tiph">Select the dot to open its report</small>}
           </div>);
       })()}
@@ -224,6 +226,6 @@ function Dots({ items, board, zoom, setZoom, cap }: { items: GmpPoint[]; board: 
     </ChartZoom>
     <div className="ipo-gmp-key p4-gkey2">{(["short", "band", "beat", "cap"] as GCat[]).filter((k) => k !== "cap" || cap).map((k) => <span key={k}><i style={{ background: C[k] }} />{GV[k]}</span>)}
       <span><i className="g-bandk" />The band: within 5 points</span><span><i className="k-exact" />GMP exactly right</span>{showCap && <span><i className="g-capk" />Ring: opened at the +90% cap</span>}</div>
-    <p className="muted ipo-gmp-foot">Dot size = issue size · select a dot for its IPO report.</p>
+    <p className="muted ipo-gmp-foot">Dot size = issue size · Select a dot for its IPO report.</p>
   </>;
 }

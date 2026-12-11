@@ -2,7 +2,7 @@
 way we did and use the keywords mentioned in pdf").
 
 The keywords: Part 2 ("Earnings Call Transcript Keywords", 8 "Call: ..." buckets, 87 keywords) and Part 3 ("Results Filing Keywords", 7 "Results: ..."
-buckets, 101 keywords) of the Investor Presentation Keyword Directory v3, read from the PDF's tables into sources.json by
+buckets, 113 keywords since task #495's Extended directory; 101 before) of the Investor Presentation Keyword Directory, read from the PDF's tables into sources.json by
 scripts/build_discovery_sources.py; every keyword with its related terms (10 or more) and what to verify.
 
 The documents, per company, the newest in the last 400 days (the same window as the presentations):
@@ -37,7 +37,7 @@ from . import fit as F
 log = logging.getLogger("finlit.discovery.sources")
 LOOKBACK_DAYS = 400
 RETRY_FAILED_H = 24
-RULES_VERSION = 1           # bump when the matching of calls or results changes: every stored document is read again (bounded per run)
+RULES_VERSION = 2           # 2: task #495, 12 more results KPIs. Bump when the matching of calls or results changes: every stored document is read again (bounded per run)
 LIMIT = 400                 # documents per run, both sources together (time is the main bound: the run's own minutes)
 FETCH_BUDGET = 600          # exchange requests per run for the files no text is kept for
 MAX_EVIDENCE = 2
@@ -76,7 +76,7 @@ METHOD = {
               "finance words of the transcript."),
     "results": ("The newest results filing each company filed with NSE in the last 400 days (financial results, the outcome of the board meeting that "
                 "approved them, the results press release), first 80 pages, matched against the 7 results-filing buckets of FinLit's keyword directory "
-                "(101 keywords, each with its related terms). A bucket counts when 2 different keywords or 5 mentions appear. Evidence: up to 2 sentences "
+                "(113 keywords, each with its related terms). A bucket counts when 2 different keywords or 5 mentions appear. Evidence: up to 2 sentences "
                 "that name a keyword and hold a figure; a table row of figures alone is not quoted. Tone: positive minus negative finance words."),
 }
 
@@ -99,7 +99,7 @@ WITH docs AS (
       AND ($8::text[] IS NULL OR f.symbol = ANY($8::text[]))
     ORDER BY f.symbol, f.item_date DESC, f.id DESC
 )
-SELECT d.*, (c.symbol IS NOT NULL AND c.doc_link = d.link) AS reread FROM docs d
+SELECT d.*, (c.symbol IS NOT NULL AND c.doc_link = d.link) AS reread, c.status AS prev_status FROM docs d
 LEFT JOIN discovery_documents c ON c.symbol = d.symbol AND c.source = $7
 WHERE c.symbol IS NULL OR c.doc_link <> d.link
    OR (c.status = 'error' AND c.read_at < now() - make_interval(hours => $2::int))
@@ -120,21 +120,7 @@ ON CONFLICT (symbol, source) DO UPDATE SET company = EXCLUDED.company, doc_title
 
 
 # ------------------------------------------------------------------------------------------------ the directory and its patterns
-def aliases_of(keyword: str, related: List[str]) -> List[str]:
-    """A keyword's own words and its related terms: "Profit before tax (PBT)" -> "Profit before tax", "PBT"; "Debt-free / net cash position" ->
-    "Debt-free", "net cash position"; then each related term. Duplicates (any case) once."""
-    out: List[str] = []
-    for m in re.finditer(r"\(([^)]+)\)", keyword):
-        if len(m.group(1).split()) <= 3:
-            out.append(m.group(1).strip())
-    main = re.sub(r"\s*\([^)]*\)", "", keyword).strip()
-    out = [p.strip() for p in main.split(" / ") if p.strip()] + out + list(related)
-    seen, uniq = set(), []
-    for a in out:
-        if a.lower() not in seen:
-            seen.add(a.lower())
-            uniq.append(a)
-    return uniq
+aliases_of = K.aliases_of          # task #495: one rule for presentations, calls and results (keywords.py)
 
 
 def directory(source: str) -> Dict[str, List[Dict[str, Any]]]:
@@ -330,7 +316,7 @@ async def run(store, max_minutes: float, limit: int = LIMIT, symbols: Optional[L
     counts: Dict[str, Dict[str, int]] = {s: {} for s in LABEL}
     origin = {"stored": 0, "fetched": 0}
     errors: List[str] = []
-    done = 0
+    done = kept_previous = 0
     try:
         for doc in todo:
             if done >= limit or (time.monotonic() - started) / 60 >= max_minutes:
@@ -345,6 +331,12 @@ async def run(store, max_minutes: float, limit: int = LIMIT, symbols: Optional[L
                 result, n, came = {"status": "error", "reason": type(e).__name__}, None, None
             if result["status"] == "error" and len(errors) < 20:
                 errors.append(f"{doc['source']} {doc['symbol']}: {result.get('reason')}")
+            if result["status"] == "error" and doc.get("reread") and doc.get("prev_status") not in (None, "error"):
+                async with store.pool.acquire() as conn:   # task #495: a re-read that cannot get the file keeps the earlier result; only its rules move on
+                    await conn.execute("UPDATE discovery_documents SET rules = $3 WHERE symbol = $1 AND source = $2", doc["symbol"], doc["source"], RULES_VERSION)
+                kept_previous += 1
+                done += 1
+                continue
             await save(store, doc, result, n, came)
             if came:
                 origin[came] += 1
@@ -353,7 +345,7 @@ async def run(store, max_minutes: float, limit: int = LIMIT, symbols: Optional[L
     finally:
         if own:
             await client.aclose()
-    return {"pending": len(todo), "read": done, "unreached": max(0, len(todo) - done), "statuses": counts, "text": origin, "errors": errors,
+    return {"pending": len(todo), "read": done, "unreached": max(0, len(todo) - done), "statuses": counts, "text": origin, "errors": errors, "keptPrevious": kept_previous,
             "minutes": round((time.monotonic() - started) / 60, 1)}
 
 

@@ -38,9 +38,7 @@ h1 { font-weight: var(--ui-fw-medium); } h2 { font: var(--ui-fw-medium) var(--ui
 p { text-wrap: pretty; }
 
 /* ---- header: solid paper with a gold hairline under it (never translucent: charts and labels must not show through) ---- */
-.top { background: var(--header); border-bottom: 0; isolation: isolate; }
-.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--paper-line) 12%, color-mix(in srgb, var(--gold) 45%, transparent) 50%, var(--paper-line) 88%, transparent); }
-.topnav a, .topnav button { transition: color .15s; }
+/* Task #553: the old header's fill and gold hairline (.top, .top::after) are gone with it (styles/flh.css). */
 
 /* ---- cards: soft layered shadow, finer corners, a gentle lift when they are links or have links ---- */
 .card { border-radius: var(--r-card); box-shadow: var(--card-shadow); border-color: color-mix(in srgb, var(--border) 85%, var(--gold)); transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
@@ -61,7 +59,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visib
 .chip { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 
 /* ---- tables: quiet header, hairlines, a gold marker on the row you point at ---- */
-table th { font-size: var(--fs-12); letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--faint); }
+table th { font-size: var(--fs-12); letter-spacing: .01em; text-transform: none; font-weight: 600; color: var(--faint); }   /* task #542 item 11: sentence case (was capitals, .09em) */
 table tbody tr { transition: background-color .12s; }
 table tbody tr:hover > td:first-child, table tbody tr:hover > th:first-child { box-shadow: inset 3px 0 0 var(--gold); }
 table td, table th { border-color: color-mix(in srgb, var(--border) 75%, transparent); }
@@ -81,7 +79,7 @@ main > *:nth-child(2) { animation-delay: .05s; } main > *:nth-child(3) { animati
 /* ---- scrollbars and details ---- */
 * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--gold) 40%, var(--s3)) transparent; }
 hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); }
-@media print { body::before { display: none; } .top { position: static; backdrop-filter: none; } }
+@media print { body::before { display: none; } }
 
 /* ---- hero bands: the first thing on every page is a deep forest-ink panel with gold type accents ---- */
 :root .hh-hero, :root .pagehead, :root .dash-h, :root .sip-hero, :root .fl-hero, :root .mc-hero {
@@ -172,7 +170,7 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
   /* cards, buttons, fields */
   .card { padding: 14px 14px !important; border-radius: var(--r-card); }
   .card-h { margin-bottom: 12px; padding-bottom: 10px; } .card-h .ci { width: 28px; height: 28px; }
-  .btn { height: 38px; padding: 0 13px; font-size: var(--fs-14); border-radius: var(--r-ctl); gap: 6px; } .btn svg { width: 15px; height: 15px; }
+  .btn { height: 38px; padding: 0 13px; font-size: var(--fs-14); border-radius: var(--r-ctl); gap: 6px; } .btn svg { width: 16px; height: 16px; --flic-w: 1.5px; }
   .btn.lg { height: 44px; padding: 0 18px; font-size: var(--fs-14); border-radius: var(--r-ctl); }
   .cta-row { gap: 8px; } .hh .cta-row .btn { flex: 1 1 auto; }
   .chip { height: 22px; font-size: var(--fs-12); padding: 0 8px; }
@@ -198,15 +196,10 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
 
 /* ---- navigation: the Gold tag, the group heading inside menus, a solo menu and the page you are on ---- */
 .gtag { font: 700 var(--fs-12)/1 var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; margin-left: 7px; padding: 2px 6px; border-radius: var(--ui-r-pill); color: var(--gold); background: var(--gold-soft); vertical-align: 1px; }
+.gtag .ico { width: 16px; height: 16px; --flic-w: 1.5px; margin-right: 3px; vertical-align: -1px; }   /* task #542 item 16: a plan tag shows only where locked, with a lock */
 .ddm .here { background: var(--gold-soft); } .ddm .here b { color: var(--text); }
 .ddm.solo { width: 340px; }
 .ddm.wide { width: min(980px, calc(100vw - 48px)); }
-.mnav .mt2 { font: 600 var(--fs-12) var(--sans); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; padding: 10px 4px 2px; }
-:root .topnav { gap: 0; margin-left: 10px; flex-wrap: nowrap; }
-:root .topnav > a, :root .topnav .ddb { padding: 8px 10px; font-size: var(--fs-14); white-space: nowrap; }
-:root .topnav .ddb svg { width: 11px; height: 11px; margin-left: 4px; }
-@media (max-width: 1500px) { :root .top .search { flex: 0 0 44px; justify-content: center; padding: 0; } :root .top .search .t, :root .top .search .kbd { display: none; } }
-@media (max-width: 1320px) { :root .topnav > a, :root .topnav .ddb { padding: 8px 8px; font-size: var(--fs-13); } }
 /* menu rows wrap inside their column instead of running into the next one */
 .ddm a { min-width: 0; } .ddm a > span:last-child { min-width: 0; } .ddm a small { white-space: normal; overflow-wrap: anywhere; }
 :root .ddm.wide.right { left: auto; right: -300px; width: min(800px, calc(100vw - 48px)); }

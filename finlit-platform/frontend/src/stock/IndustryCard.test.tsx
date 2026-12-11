@@ -29,7 +29,7 @@ describe("the key read (v2)", () => {
     expect(c.querySelector("#aiq .aiq-eye")).toBeNull();   // developer file 47: no eyebrow over the card's title
     expect(c.querySelector(".aiq-lead")!.textContent).toBe("Reliance grew about as fast as the typical Petroleum Products company.");
     expect(c.querySelector(".aiq-lead b")!.textContent).toBe("about as fast as");
-    expect(c.querySelector(".aiq-sub")!.textContent).toBe("Petroleum Products · 22 of 22 companies have declared · revenue and net profit, Sep 2026 quarter against a year ago");
+    expect(c.querySelector(".aiq-sub")!.textContent).toBe("Petroleum Products · 22 of 22 companies have declared · Revenue and net profit, Sep 2026 quarter against a year ago");
     const vb = c.querySelector(".aiq-vb")!;
     expect(vb.className).toContain("v-inline"); expect(vb.textContent).toBe("Its verdict on ResultsIn line");
     expect([...c.querySelectorAll(".aiq-big b")].map((b) => b.textContent)).toEqual(["+28.6%", "+40.6%"]);
@@ -68,8 +68,10 @@ describe("the key read (v2)", () => {
   });
   it("a Basic reader gets the counts and the Silver lock; a company without a comparable group says why", () => {
     const { container: c } = draw({ ...read("RELIANCE"), state: "locked" });
-    expect(c.querySelector(".sx-lock")!.textContent).toContain("part of every paid plan");
-    expect(c.querySelector(".sx-lock")!.textContent).toContain("22 of 22 companies in Petroleum Products have declared");
+    // task #502 (dev pack 44, R8): the lock is one line with its link, not a full-row box; the counts stay open
+    expect(c.querySelector(".sx-lock")).toBeNull();
+    expect(c.querySelector(".aiq-lock1")!.textContent).toContain("22 of 22 companies in Petroleum Products have declared");
+    expect(c.querySelector(".aiq-lock1 button.up-line")!.textContent).toContain("comes with every paid plan");
     expect(c.querySelector(".aiq-kp")).toBeNull();
     cleanup();
     const { container: d } = draw({ ...read("RELIANCE"), state: "nogroup", ind: undefined });

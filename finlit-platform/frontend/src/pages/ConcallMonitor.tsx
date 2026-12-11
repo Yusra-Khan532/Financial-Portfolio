@@ -11,20 +11,25 @@
 // its reason), and "Show more" that adds the next 30 (it used to ask the server for 90, beyond its cap of 60, and the list disappeared).
 // Styles: styles/concall-compact.css (p4-), discovery/discover.css (dbx-).
 import { AiFeedback } from "../components/AiFeedback";   // task #366
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoLogo } from "../components/CoLogo";
 import { useAuth } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { ApiError } from "../lib/api";
-import { dayLabel, fileUrl, filedDay, shortDay, summaryBlocks, timeText, useCalls, writeSummary,
+import { dayLabel, fileUrl, filedDay, setSummaryShown, shortDay, summaryBlocks, timeText, useCalls, useMySummaries, writeSummary,
   type Call, type CallList, type Has, type Scope, type Sort, type Summary, type Tab } from "../lib/concalls";
 import { downloadSummaryPdf } from "../lib/summaryPdf";
+import { PAGE_REF, pageItems } from "../lib/pageRefs";
 import { Chips, Dd, Ico, OptList, Sw, type Opt } from "../discovery/Toolbar";
+import { dateFormat } from "../lib/format";
 import "../styles/concall.css";
 import "../discovery/discover.css";
 import "../styles/concall-compact.css";
+import { ExtMark, Icon } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
 const SUBTITLE = "Earnings call investor presentations and AI summaries, and upcoming result meets.";   // task #339: no recordings or transcripts   // the page's search description
 const HEAD_DESC = "Earnings call investor presentations, AI summaries and upcoming result meets.";   // the header's one line (founder, 22 Nov 2026)
@@ -36,10 +41,10 @@ const nf = (n: number) => n.toLocaleString("en-IN");
 type Panel = "ppt" | "summary";
 
 const ICON: Record<Panel, ReactNode> = {
-  ppt: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4z M12 15v4 M8 19h8 M8 12l3-3 2 2 3-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" /></svg>,
-  summary: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>,
+  ppt: <Icon name="monitor" size={16} />,
+  summary: <Icon name="sparkle" size={16} />,
 };
-const LABEL: Record<Panel, string> = { ppt: "PPT", summary: "AI Summary" };
+const LABEL: Record<Panel, string> = { ppt: "PPT", summary: "AI summary" };
 
 function useNarrow(px = 640) {
   const [n, setN] = useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(`(max-width: ${px}px)`).matches);
@@ -53,7 +58,7 @@ function useNarrow(px = 640) {
   return n;
 }
 
-const Ext = ({ href, children }: { href: string; children: ReactNode }) => <a className="ccm-ext" href={href} target="_blank" rel="noopener noreferrer">{children} ↗</a>;
+const Ext = ({ href, children }: { href: string; children: ReactNode }) => <a className="ccm-ext" href={href} target="_blank" rel="noopener noreferrer">{children}<ExtMark /></a>;
 const Why = ({ text }: { text: string }) => <p className="ccm-why" role="note">{text}</p>;
 
 function PptPanel({ c }: { c: Call }) {
@@ -68,24 +73,44 @@ function PptPanel({ c }: { c: Call }) {
     </div>);
 }
 
-function SummaryPanel({ c }: { c: Call }) {
+/** Task #552: Hide / Show summary are small outlined buttons with a chevron, never an underlined link. */
+const TGL = "ui-btn ui-btn--secondary ui-btn--sm ccm-tgl";
+const Chev = ({ up = false }: { up?: boolean }) => <Icon name="chevronDown" size={16} className={"ccm-chev" + (up ? " up" : "")} />;
+const Redo = () => <Icon name="refresh" size={16} className="ccm-redo-i" />;
+
+function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; onHide?: () => void }) {
   const { user, plan } = useAuth();
-  const [state, setState] = useState<{ s?: Summary; err?: string; busy?: boolean }>({});
+  const [state, setState] = useState<{ s?: Summary; err?: string; again?: boolean; busy?: boolean }>({});
   const [pdf, setPdf] = useState<"" | "busy" | "failed">("");
   const asked = useRef(false);
   const link = c.summary.link;
   const allowed = !!user && plan !== "basic";
+  const qc = useQueryClient();
+  const [redo, setRedo] = useState<"" | "ask" | "busy" | string>("");   // task #510: "Write it again" (the member is not satisfied)
+  const ask = useCallback((l: string) => {
+    setState({ busy: true });
+    // Task #466: a refusal that is final (no plan, no summaries left, a scan with no text) is not offered again; a failure of the moment is.
+    writeSummary(l).then((s) => { setState({ s }); qc.invalidateQueries({ queryKey: ["concall-my-summaries"] }); },   // task #510: now one of the member's summaries
+      (e: ApiError) => setState({ err: e.body?.detail || e.message, again: !(e.status === 403 || e.status === 404 || e.status === 422 || e.status === 429) }));
+  }, [qc]);
+  const writeAgain = (l: string) => {
+    setRedo("busy");
+    // the stored summary stays on screen while the new one is written; if it cannot be written, it stays and nothing is used
+    writeSummary(l, true).then((s) => { setState({ s }); setRedo(""); }, (e: ApiError) => setRedo(e.body?.detail || e.message));
+  };
   useEffect(() => {
     if (!link || !allowed || asked.current) return;
     asked.current = true;
-    setState({ busy: true });
-    writeSummary(link).then((s) => setState({ s }), (e: ApiError) => setState({ err: e.body?.detail || e.message }));
-  }, [link, allowed]);
+    ask(link);
+  }, [link, allowed, ask]);
   if (!link) return <Why text={c.summary.why || "Nothing to summarise yet."} />;
   if (!user) return <p className="ccm-why">AI summaries are for signed-in members on a paid plan. <Link to="/login">Sign in</Link></p>;
   if (!allowed) return <p className="ccm-why">AI summaries are part of the paid plans (10 a month). <Link to="/plans">See the plans</Link></p>;
-  if (state.busy) return <p className="ccm-why">Writing the summary from the {c.summary.source}…</p>;
-  if (state.err) return <Why text={state.err} />;
+  if (state.busy) return <p className="ccm-why">{mine ? "Opening your saved summary…" : `Writing the summary from the ${c.summary.source}…`}</p>;
+  if (state.err) return (
+    <p className="ccm-why" role="note">{state.err}
+      {state.again ? <> <button type="button" className="ccm-link" onClick={() => ask(link)}>Try again</button></> : null}
+      {" · "}<Ext href={link}>Open the {c.summary.source === "transcript" ? "transcript" : "presentation"} PDF</Ext></p>);
   const s = state.s;
   if (!s) return null;
   const download = () => {
@@ -96,25 +121,36 @@ function SummaryPanel({ c }: { c: Call }) {
   };
   return (
     <div className="ccm-sum">
+      {onHide && <div className="ccm-sumbar"><span>{s.cached || mine ? "Your saved AI summary" : "Your AI summary"}</span>
+        <button type="button" className={TGL} aria-expanded="true" onClick={onHide}>Hide summary <Chev up /></button></div>}
       {summaryBlocks(s.text).map((b, i) => "h" in b ? (b.sub ? <h5 key={i}>{b.h}</h5> : <h4 key={i}>{b.h}</h4>)
         : <p key={i} className="ccm-li" dangerouslySetInnerHTML={{ __html: pageRefs(bold(b.li)) }} />)}
       <div className="ccm-dl">
         <button type="button" className="btn primary ccm-dl-btn" disabled={pdf === "busy"} onClick={download}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          {pdf === "busy" ? "Preparing the PDF…" : "Download AI Summary"}</button>
-        <span className="ccm-dl-note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · the whole summary with its page references"}</span>
+          <Icon name="download" size={20} />
+          {pdf === "busy" ? "Preparing the PDF…" : "Download AI summary"}</button>
+        <span className="ccm-dl-note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · The whole summary with its page references"}</span>
       </div>
+      {/* Task #552: "Not satisfied with it?" is its own clear row right under the download, with a real button (it was 12px faint text with an underlined link) */}
+      {link && <div className={"ccm-redo" + (redo === "ask" ? " is-ask" : "")} role="group" aria-label="Write this summary again">{redo === "busy" ? <span className="ccm-redo-q" role="status">Writing a new summary…</span>
+        : redo === "ask" ? <><span className="ccm-redo-q">A new summary uses one of your {s.limit} this month ({s.left} left) and replaces this one.</span>
+            <span className="ccm-redo-acts"><button type="button" className="ui-btn ui-btn--primary ui-btn--sm ccm-rb" onClick={() => writeAgain(link)}><Redo />Write it again</button>
+              <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm ccm-rb" onClick={() => setRedo("")}>Keep this one</button></span></>
+        : redo ? <span className="ccm-redo-q" role="note">{redo}</span>
+        : <><span className="ccm-redo-q">Not satisfied with it?</span><button type="button" className="ui-btn ui-btn--secondary ui-btn--sm ccm-rb" onClick={() => setRedo("ask")}><Redo />Write it again</button></>}</div>}
       <p className="ccm-src">Written by FinLit AI from the {s.source === "transcript" ? "call's transcript" : "investor presentation (no transcript filed yet)"}
-        {s.rewritten ? " · rewritten in the new, fuller form; none of your summaries was used"
-          : s.cached ? " · opened free (written earlier)" : ` · ${s.used} of ${s.limit} AI summaries used this month`}</p>
+        {s.rewritten ? " · Rewritten in the new, fuller form; none of your summaries was used"
+          : s.again ? ` · Written again at your request · ${capFirst(s.used)} of ${s.limit} AI summaries used this month`
+          : s.cached ? " · Opened free (written earlier)" : ` · ${capFirst(s.used)} of ${s.limit} AI summaries used this month`}</p>
       <p className="ccm-disc">{s.disclaimer}</p>
       {link && <AiFeedback surface="concall_summary" refKey={link} text={s.text} label="this summary" />}
     </div>);
 }
 
-/** Task #432: a point's page reference, "(p. 5)" or "(pp. 5, 7)", as a small chip (the text is already escaped). */
-function pageRefs(html: string) {
-  return html.replace(/\((pp?\.\s*[\d,\s\-–and]+)\)/g, '<span class="ccm-pg">$1</span>');
+/** Task #432: a point's page reference as small chips, one per page (the text is already escaped): "(p. 5)", "(pp. 5, 7)" and, since the rework of
+ *  29 Nov 2026, "(p. 5, p. 10)" and "(p. 10 and p. 47)" too (the founder saw those as plain text). */
+export function pageRefs(html: string) {
+  return html.replace(PAGE_REF, (_m, inner: string) => pageItems(inner).map((t) => `<span class="ccm-pg">${t}</span>`).join(""));
 }
 
 /** **word** -> <b>word</b>, the rest escaped. */
@@ -131,6 +167,17 @@ const whyOf = (c: Call, p: Panel) => (p === "summary" ? c.summary.why : c.ppt.wh
  *  company, so the row shows its date (there are no day headings then). */
 export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
   const [open, setOpen] = useState<Panel | null>(null);
+  // Task #510: a call whose AI summary the member already has opens with it shown (or hidden, as they left it) on every login; never written again
+  const { user, plan } = useAuth();
+  const mineMap = useMySummaries(!!user && plan !== "basic");
+  const link = c.summary.link;
+  const mine = link ? mineMap.get(link) : undefined;
+  const seeded = useRef(false);
+  useEffect(() => { if (mine !== undefined && !seeded.current) { seeded.current = true; if (mine) setOpen((o) => o ?? "summary"); } }, [mine]);
+  const showSummary = (on: boolean) => {
+    setOpen(on ? "summary" : null);
+    if (link && mine !== undefined) void setSummaryShown(link, on).catch(() => {});   // kept with the account; the page works on if it fails
+  };
   const id = `ccm-${c.id.replace(/[^A-Za-z0-9]/g, "-")}`;
   const time = timeText(c.timeLabel);
   return (
@@ -140,13 +187,15 @@ export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
           <CoLogo symbol={c.symbol} name={c.name} size={34} />
           <div className="ccm-names">
             <Link id={`${id}-n`} className="ccm-name" to={`/stocks/${encodeURIComponent(c.symbol)}`}>{c.name}</Link>
-            <span className="ccm-tick">{c.symbol}<span className="ccm-kind"> · {c.kind}{c.quarter ? ` · ${c.quarter}` : ""}</span>
+            <span className="ccm-tick">{c.symbol}<span className="ccm-kind"> · {c.kind}{c.quarter ? ` · ${capFirst(c.quarter)}` : ""}</span>
               {c.mine === "portfolio" ? <span className="p4-tag pf">Portfolio</span> : c.mine === "watchlist" ? <span className="p4-tag wl">Watchlist</span> : null}</span>
           </div>
         </div>
         <div className={"p4-when" + (time ? "" : " none")}>
           {az ? <b title={c.dateNote || undefined}>{shortDay(c.date) || "Date not stated"}</b> : null}
-          <span title={time ? "IST, as the company's letter states it" : c.timeNote || undefined}>{time ? `${time} IST` : (c.timeNote || "Time not stated in the filings")}</span>
+          {/* task #542 item 32: no time on the filings reads as a dash, with the reason in its tooltip and for screen readers (not repeated on every row) */}
+          {time ? <span title="IST, as the company's letter states it">{time} IST</span>
+            : <span className="ccm-nt" title={c.timeNote || "Time not stated in the filings"}><span aria-hidden="true">—</span><span className="sr">{c.timeNote || "Time not stated in the filings"}</span></span>}
           {c.upcoming ? <i className="ccm-up">Upcoming</i> : null}
         </div>
         <div className="p4-acts" role="group" aria-label={`${c.name}: presentation, AI summary`}>
@@ -155,15 +204,17 @@ export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
             return (
               <button key={p} type="button" className={"p4-ab p4-ab-" + p + (ok ? "" : " off") + (open === p ? " on" : "")} aria-expanded={open === p} aria-controls={`${id}-p`}
                 aria-disabled={!ok} aria-label={ok ? undefined : `${LABEL[p]}: ${whyOf(c, p) || "not available"}`} title={ok ? undefined : whyOf(c, p)}
-                onClick={() => setOpen(open === p ? null : p)}>{ICON[p]}<span>{LABEL[p]}</span></button>);
+                onClick={() => (p === "summary" ? showSummary(open !== "summary") : setOpen(open === p ? null : p))}>{ICON[p]}<span>{LABEL[p]}</span></button>);
           })}
         </div>
       </div>
       {c.dateNote && !c.date ? <p className="ccm-note">{c.dateNote}</p> : null}
       {open ? (
         <div className="ccm-panel" id={`${id}-p`} role="region" aria-label={`${LABEL[open]}: ${c.name}`}>
-          {open === "ppt" ? <PptPanel c={c} /> : <SummaryPanel c={c} />}
-        </div>) : null}
+          {open === "ppt" ? <PptPanel c={c} /> : <SummaryPanel c={c} mine={mine !== undefined} onHide={() => showSummary(false)} />}
+        </div>) : mine !== undefined ? (
+        <div className="ccm-sumbar is-hidden"><span>Your AI summary is saved</span>
+          <button type="button" className={TGL} aria-expanded="false" aria-controls={`${id}-p`} onClick={() => showSummary(true)}>Show summary <Chev /></button></div>) : null}
     </article>
   );
 }
@@ -182,7 +233,7 @@ function Days({ items, days, az }: { items: Call[]; days: Record<string, number>
 }
 
 export function ConcallMonitorPage() {
-  useDocTitle("Concall Monitor", SUBTITLE);
+  useDocTitle("Concall monitor", SUBTITLE);
   const { user } = useAuth();
   const [sp, setSp] = useSearchParams();
   const scope = (SCOPES.some(([k]) => k === sp.get("scope")) ? sp.get("scope") : "all") as Scope;
@@ -230,7 +281,7 @@ export function ConcallMonitorPage() {
   const have = d?.have;
   return (
     <div className="page ccm p4 ui-page">
-      <PageHeader title="Concall Monitor" description={HEAD_DESC} art="calendar" links={["/results", "/news"]} learn={false} />
+      <PageHeader title="Concall monitor" description={HEAD_DESC} art="calendar" links={["/results", "/news"]} learn={false} />
       <div className="p4-tools">
         <div className="ccm-seg" role="tablist" aria-label="Latest or upcoming calls">
           {(["latest", "upcoming"] as Tab[]).map((k) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "is-on" : ""} onClick={() => set({ tab: k === "latest" ? null : k })}>
@@ -260,8 +311,8 @@ export function ConcallMonitorPage() {
       {d && !d.signIn && total ? (
         <div className="dbx-rbar p4-rbar">
           <span className="dbx-cnt"><b>{nf(total)}</b> {tab === "upcoming" ? (total === 1 ? "upcoming call" : "upcoming calls") : (total === 1 ? "call" : "calls")}{filtered ? " match" : ""}
-            {shown < total ? ` · showing the ${sort === "new" ? (tab === "upcoming" ? "soonest" : "newest") : sort === "old" ? (tab === "upcoming" ? "furthest" : "oldest") : "first"} ${nf(shown)}` : ""}
-            {have ? <span className="p4-have">{nf(have.ppt)} {have.ppt === 1 ? "presentation" : "presentations"} · {nf(have.summary)} with an AI summary possible</span> : null}</span>
+            {shown < total ? ` · Showing the ${sort === "new" ? (tab === "upcoming" ? "soonest" : "newest") : sort === "old" ? (tab === "upcoming" ? "furthest" : "oldest") : "first"} ${nf(shown)}` : ""}
+            {have ? <span className="p4-have">{nf(have.ppt)} {have.ppt === 1 ? "presentation" : "presentations"} · {capFirst(nf(have.summary))} with an AI summary possible</span> : null}</span>
           <div className="p4-sort"><span className="dbx-sl">Sort</span>
             <Dd label={SORTS.find(([k]) => k === sort)![1]} title="Sort by" right>
               {(close) => <OptList title="Sort by" items={SORTS.map(([v, t]) => ({ v, t, sel: sort === v }))} onPick={(v) => { set({ sort: v === "new" ? null : v }); close(); }} />}
@@ -279,7 +330,7 @@ export function ConcallMonitorPage() {
             {r.hasNextPage ? <button className="ccm-more" onClick={() => r.fetchNextPage()} disabled={r.isFetchingNextPage}>{r.isFetchingNextPage ? "Loading…" : `Show more (${nf(total - shown)} left)`}</button> : null}
             {r.isFetchNextPageError ? <p className="ccm-why" role="alert">The next calls could not be loaded just now. The ones above stay; press Show more again.</p> : null}
           </>) : null}
-      {d ? <p className="ccm-foot">Source: {d.source}{d.readAt ? `, read ${new Date(d.readAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}. Dates and times are as the companies' letters state them (IST). {d.disclaimer}</p> : null}
+      {d ? <p className="ccm-foot">Source: {d.source}{d.readAt ? `, read ${dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(d.readAt))}` : ""}. Dates and times are as the companies' letters state them (IST). {d.disclaimer}</p> : null}
     </div>
   );
 }

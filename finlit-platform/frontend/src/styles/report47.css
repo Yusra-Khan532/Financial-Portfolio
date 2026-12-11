@@ -28,14 +28,14 @@ section.block .sh .sh-desc { margin: 2px 0 0; }
 .fin-top .fcst .fcst-g { grid-area: g; }
 .fin-top .fcst .fcst-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
 .fin-top .fcst .fcst-l { flex: 1 1 100%; order: 0; }
-.fin-top .fcst .fcst-v { order: 1; margin: 0; } .fin-top .fcst .fcst-v b { font-size: var(--fs-22, 22px); }
+.fin-top .fcst .fcst-v { order: 1; margin: 0; } .fin-top .fcst .fcst-v b { font-size: var(--fs-24); }   /* task #542 (item 40): 24 px, on the scale (was 22) */
 .fin-top .fcst .fcst-chips { order: 2; margin-left: auto; }
 .fin-top .fcst .fcst-y { order: 3; flex: 1 1 100%; margin: 0; }
 .fstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
 .fstrip .fs-c { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k k" "v s"; align-content: start; align-items: start; gap: 4px 8px; min-width: 0; padding: 9px 14px; }
 .fstrip .fs-c + .fs-c { border-left: 1px solid var(--border); }
 .fstrip .fs-k { grid-area: k; display: flex; align-items: center; gap: 6px; margin: 0; font: 600 var(--fs-12)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.fstrip .fs-k svg { width: 14px; height: 14px; color: var(--gold); }
+.fstrip .fs-k svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--gold); }
 .fstrip .fs-v { grid-area: v; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; min-width: 0; }
 .fstrip .fs-v b { font: 700 var(--fs-18)/1.25 var(--sans); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fstrip .fs-v .chip { font-size: var(--fs-12); }
@@ -68,7 +68,7 @@ section.block .dvk .dk { --dc: var(--gold); gap: 12px; padding: 12px 14px; borde
 section.block .dvk .dk::before, section.block .dvk .dk::after { content: none; }
 section.block .dvk .dk + .dk { border-left: 1px solid var(--border); }
 section.block .dvk .dk-i { width: 30px; height: 30px; color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); box-shadow: none; }
-section.block .dvk .dk-i svg { width: 16px; height: 16px; }
+section.block .dvk .dk-i svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 section.block .dvk .dk-v { font: var(--ui-fw-semibold) var(--fs-20)/1.2 var(--sans); margin: 2px 0; color: var(--text); background: none; -webkit-text-fill-color: currentColor; }
 section.block .dvk .dk p { margin: 4px 0 0; font-size: var(--fs-12); line-height: 1.4; }
 section.block .dvk .dk-ring { width: 62px; height: 62px; flex: 0 0 62px; }
@@ -88,15 +88,6 @@ section.block .dvk .dk-dots i.on { background: var(--gold); box-shadow: none; }
   section.block .dvk .dk-v { font-size: var(--fs-18); }
   section.block .dvk .dk .label { display: block; line-height: 1.3; letter-spacing: .04em; } }
 
-/* 11: 16 News & filings' "Latest in each group", four plain cards: the group named in ink with a small dot in its colour (the palette stays where groups
-   must be told apart), the title in two lines (they were four tinted cards, each in its group's colour, with a coloured top edge) */
-section.block .nf-hl { gap: 10px; margin-bottom: 12px; }
-section.block .nf-h { gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-top: 1px solid var(--border); background: var(--s1); box-shadow: none; }
-section.block a.nf-h:hover { border-color: var(--border-strong); transform: none; }
-section.block .nf-hk { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
-section.block .nf-hk::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gc); }
-section.block .nf-h > b { font-size: var(--fs-13); -webkit-line-clamp: 2; }
-section.block .nf-hd i { color: var(--muted); }
 
 /* 10: "What if you had owned the group leader?" in 13 Peers (moved from 14): the pack's tokens without its page padding; this company's line blue, the
    leader's grey (blue is this company, grey a comparison); the two amounts keep green and red for above or below the ₹1 lakh they started at */
@@ -120,7 +111,7 @@ section.block.ws .ws-head { padding: 14px 16px; }
    every section repeats, a little tighter each. Measured at 1440 px on Reliance: 8 plain-words notes, 10 tab bars, 8 "Next view" rows, 27 cards. */
 section.block .plain { gap: 10px; margin: 0 0 12px; padding: 10px 14px; align-items: center; }
 section.block .plain .plain-i { width: 28px; height: 28px; }
-section.block .plain .plain-i svg { width: 15px; height: 15px; }
+section.block .plain .plain-i svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 section.block .plain > div > b { margin-bottom: 1px; letter-spacing: .1em; }
 section.block .plain p { line-height: 1.5; max-width: 120ch; }
 section.block .card { padding: 16px 18px; }

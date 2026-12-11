@@ -153,6 +153,12 @@ async def get_company_profile(gw: Gateway, a: Dict[str, Any]) -> Out:
                routes=[f"/api/stocks/{sym}"])
 
 
+# Task #557: the per-share figures come adjusted for every later split, bonus and rights issue (compare_classify: FinEdge's way), so FY21 and FY26
+# compare directly. Said with every financials result, so a model never halves or doubles them again for a bonus the figures already reflect.
+PER_SHARE = ("Per-share figures (eps) are already adjusted for every later split, bonus and rights issue, so any two periods compare directly. "
+             "Never adjust them again for a split or bonus.")
+
+
 async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
     period, n = a["period"], a["limit"]
@@ -165,12 +171,13 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             continue
         out[label] = {"periods": _tail(st.get("periods"), n), "periodEnds": _tail(st.get("periodEnds"), n),
                       "rows": {k: _tail(v, n) for k, v in (st.get("rows") or {}).items()}}
-    notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period."]
+    notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
     missing = [name for code, name in (("pl", "profit and loss"), ("bs", "balance sheet"), ("cf", "cash flow")) if not block.get(code)]
     if missing:
         notes.append(f"Not available for the {period} view: {', '.join(missing)}.")
     last = ((out.get("profitAndLoss") or {}).get("periodEnds") or [None])[-1]
-    return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": (f.get("meta") or {}).get("statement"), **out},
+    return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": (f.get("meta") or {}).get("statement"),
+                "perShareBasis": "adjusted for every later split, bonus and rights issue", **out},
                as_of=last, routes=[f"/api/stocks/{sym}/financials"], notes=notes)
 
 
@@ -360,14 +367,41 @@ async def get_market_overview(gw: Gateway, a: Dict[str, Any]) -> Out:
 
 
 async def get_fii_dii_flows(gw: Gateway, a: Dict[str, Any]) -> Out:
+    """Task #564: every figure says where it comes from and every total what it sums. The page's own month and period totals are passed as they are,
+    each with its basis (sessions, dates, sources), so a total is quoted, never added up from the daily list by the model."""
     f = await gw.json("/api/flows", subject="Institutional flows")
     days = _tail(f.get("days") or [], a["days"])
-    notes = ["Rs crore, cash market. NSDL's daily figures are provisional and are revised."]
+    months = f.get("monthly") or []
+    want = a.get("month")
+    notes = ["Rs crore, cash market (trades on the exchanges only; IPO and QIP allotments are not in these figures).",
+             "Each day's figure is NSE's provisional FII/DII report for that trade day where FinLit could read it ('src': 'nse'), otherwise NSDL's figure for "
+             "the same trades ('src': 'nsdl', 'rep' = the day NSDL reported it, the working day after the trades). Both are provisional and revised.",
+             "Quote totals from 'monthly', 'periods' and 'last30' exactly as given, with their 'basis' (what is summed, the sessions and dates, the sources). "
+             "Never add up the daily figures yourself. A total that is null has a session without a figure; say so and give the reason, never a part-sum.",
+             "These totals can differ from NSDL's own monthly FPI figure (dated by reporting day, and it can include IPO and QIP allotments) and from NSE's "
+             "published month on the sessions not taken from NSE ('reconcile' lists them); name the source when comparing with a figure in the news."]
+    if want:
+        months = [m for m in months if m.get("m") == want]
+        if not months:
+            notes.append(f"No session of {want} is held: FinLit's flows start on {(f.get('coverage') or {}).get('from') or 'a later date'}.")
+        else:
+            days = [d for d in f.get("days") or [] if d.get("d", "").startswith(want)]
+    else:
+        months = months[-13:]
     if not days:
         notes.append("No daily flow figures are loaded right now.")
-    return Out({"unit": "Rs crore", "latest": f.get("latest"), "last30": f.get("last30"), "days": days,
+    keep = ("m", "fii", "dii", "days", "from", "to", "basis")
+    rec = [r for r in f.get("reconcile") or [] if not want or r.get("m") == want][:3]
+    return Out({"unit": "Rs crore", "latest": f.get("latest"), "last30": f.get("last30"),
+                "monthly": [{k: m.get(k) for k in keep} for m in months],
+                "periods": [{k: p.get(k) for k in ("label", "from", "to", "days", "fii", "diiNet", "basis")} for p in f.get("periods") or []],
+                "days": days, "method": f.get("method"),
+                "bases": {k: v.get("basis") for k, v in (f.get("bases") or {}).items()},
+                "reconcile": [{k: r.get(k) for k in ("m", "sessions", "matchesNse", "note")} for r in rec],
+                "pending": {k: (f.get("coverage") or {}).get(k) for k in ("awaited", "awaitedReason", "gaps")},
                 "sources": [{k: s.get(k) for k in ("label", "status", "lastDate")} for s in f.get("sources", [])]},
-               as_of=(f.get("latest") or {}).get("d") or f.get("updatedAt"), source="NSDL FPI Monitor and NSE archives, as shown on the FinLit flows page",
+               as_of=(f.get("latest") or {}).get("d") or f.get("updatedAt"),
+               source="FinLit FII & DII flows page: NSE's provisional FII/DII report (by trade date), and NSDL's daily FPI and DII reports where NSE's is missing",
                routes=["/api/flows"], notes=notes)
 
 
@@ -515,8 +549,11 @@ def build_tools() -> List[Tool]:
               "sort_by": {"type": "string", "enum": ["market_cap", "price", "pe", "roe", "roce", "name", "symbol", *[k for k in keys if k not in ("market_cap", "price", "pe", "roe", "roce")]], "default": "market_cap"},
               "order": {"type": "string", "enum": ["asc", "desc"], "default": "desc"}, "limit": lim(10, 25, "How many rows (the free screener shows at most 25)")}, screen_stocks),
         Tool("get_market_overview", "Market overview", "Index levels and day change (Nifty, Sensex, sector indices) with their P/E and P/B, and the India economy headline figures (inflation, GDP, and others) the website shows.", {}, get_market_overview),
-        Tool("get_fii_dii_flows", "FII and DII flows", "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore.",
-             {"days": {"type": "integer", "minimum": 1, "maximum": 90, "default": 10, "description": "How many recent sessions"}}, get_fii_dii_flows),
+        Tool("get_fii_dii_flows", "FII and DII flows", "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore, "
+             "with ready month and period totals; each figure names its source (NSE provisional or NSDL) and each total what it sums.",
+             {"days": {"type": "integer", "minimum": 1, "maximum": 90, "default": 10, "description": "How many recent sessions"},
+              "month": {"type": "string", "pattern": r"^\d{4}-(0[1-9]|1[0-2])$", "maxLength": 7, "description": "One calendar month, for example 2026-11: its total and every session in it"}},
+             get_fii_dii_flows),
         Tool("get_ipo_calendar", "IPO calendar", "Upcoming, open, closed and listed public issues with price band, dates and issue size.",
              {"status": {"type": "string", "enum": ["upcoming", "open", "closed", "listed", "all"], "default": "all", "description": "Which issues"}, "limit": lim(20, 50)}, get_ipo_calendar),
         Tool("get_bulk_block_deals", "Bulk and block deals", "NSE's bulk, block and short-selling deals: one share's deals (give symbol), or the largest deals in the market over the last N days. Each trade counted once.",

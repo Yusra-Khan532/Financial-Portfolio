@@ -39,7 +39,7 @@ describe("All IPOs, compact layout (task #308)", () => {
   it("one toolbar: search, Status, Board, Year, At listing, More filters and Download CSV; no filter card of labelled selects", () => {
     const { container } = page();
     const bar = container.querySelector(".p4-tools") as HTMLElement;
-    expect(within(bar).getByRole("searchbox", { name: "Search IPOs" })).toBeTruthy();
+    expect(within(bar).getByRole("searchbox", { name: "Search the IPO list" })).toBeTruthy();
     expect([...bar.querySelectorAll(".dbx-ddl")].map((e) => e.textContent)).toEqual(["Status", "Board", "Year", "At listing", "More filters"]);
     expect(within(bar).getByRole("button", { name: "Download CSV" })).toBeTruthy();
     expect(container.querySelector(".ia-bar, .ia-f, .ia-sum")).toBeNull();
@@ -54,10 +54,10 @@ describe("All IPOs, compact layout (task #308)", () => {
 
   it("the count line names the sort, and says what a row does", () => {
     page();
-    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · sorted by Listed, newest first");
+    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · Sorted by Listed, newest first");
     expect(screen.getByText("Select a company for its full report")).toBeTruthy();
     fireEvent.click(document.querySelector("thead") ? within(document.querySelector("thead") as HTMLElement).getByRole("button", { name: "At listing" }) : document.body);
-    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · sorted by At listing, highest first");
+    expect(document.querySelector(".dbx-cnt")?.textContent).toBe("4 issues · Sorted by At listing, highest first");
   });
 
   it("each option shows how many issues it would leave with the other filters applied; picking one adds a chip with ×, and Clear all removes every filter", () => {
@@ -96,6 +96,14 @@ describe("All IPOs, compact layout (task #308)", () => {
     expect(container.querySelectorAll(".ia-t tbody tr").length).toBe(4);
     expect(container.querySelectorAll(".ia-cards li").length).toBe(4);
     expect(container.querySelector(".ia-foot")?.textContent).toMatch(/Describes the past; not a forecast or advice\./);
+  });
+
+  it("task #542 (R1, seen live): the Company column reads from the left, header and every row (fp-l)", () => {
+    const { container } = page();
+    expect(container.querySelector(".ia-t thead th")!.classList.contains("fp-l")).toBe(true);
+    const names = [...container.querySelectorAll(".ia-t tbody th[scope=row]")];
+    expect(names.length).toBe(4);
+    expect(names.every((th) => th.classList.contains("fp-l"))).toBe(true);
   });
 
   it("the table is part of the page: no box of its own, the header row sticks under the top nav, the first column is not pinned or shaded, the grid never pushes the page sideways", () => {

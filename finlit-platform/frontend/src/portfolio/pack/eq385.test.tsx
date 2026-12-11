@@ -36,31 +36,31 @@ const CARDS: CardsInput = { locked: false, score: { total: 61, band: "Average" }
   strength: { avg: 64, word: "Average", byValue: true, counts: [["Strong", 1], ["Healthy", 3], ["Average", 4], ["Weak", 2], ["Poor", 0]] },
   spread: { score: 58, word: "Fairly spread", byCount: 63 }, risk: { beta: 1.12, swing: 19.5, swingIndex: 14.2, bench: "NIFTY 50", byValue: true } };
 describe("Top of the page: four calm cards (file 33)", () => {
-  it("Score, Strength, Spread and Risk, each with a crown and its own i; the open view says You are here, the others Open →", () => {
+  it("Score, Strength, Spread and Risk, each with its own i and no crown (task #542 R3); the open view says You are here, the others Open →", () => {
     const onView = vi.fn();
     wrap(<ScoreCards c={CARDS} view="portfolio" onView={onView} sixOpen={false} onSix={() => {}} />);
     expect(document.querySelectorAll(".eqc-c")).toHaveLength(4);
-    expect(document.querySelectorAll(".eqc-crown")).toHaveLength(4);
+    expect(document.querySelectorAll(".eqc-crown, path[d^=\"M3 8.2\"]")).toHaveLength(0);   // task #542 R3
     const labels = [...document.querySelectorAll(".sp-i")].map((b) => b.getAttribute("aria-label"));
     expect(labels).toEqual(["About “Your portfolio score”", "About “Strength”", "About “Diversification”", "About “Risk”"]);   // task #388 (file 36, change 7): Spread is Diversification again
     expect(screen.getByText("You are here").closest(".eqc-c")!.textContent).toMatch(/Strength/);
     fireEvent.click(screen.getByRole("button", { name: "Open the Risk view" })); expect(onView).toHaveBeenCalledWith("risk");
     expect(document.querySelector(".eqc-sc")!.className).toMatch(/b-mid/);   // the score card takes its band's colour
   });
-  it("the cards read the pack's lines: the score's six parts, FinLit Prism · fundamental score with its counts, By what you hold now, 1.12× with no β", () => {
+  it("the cards read the pack's lines: the score's six parts, FinLit Prism · Fundamental score with its counts, By what you hold now, 1.12× with no β", () => {
     wrap(<ScoreCards c={CARDS} view="portfolio" onView={() => {}} sixOpen={false} onSix={() => {}} />);
     const t = document.querySelector(".eqc-strip")!.textContent!;
     expect(t).toContain("Six parts together: strength, spread, risk, price trend, valuation and concentration.");
-    expect(t).toContain("FinLit Prism · fundamental score");
+    expect(t).toContain("FinLit Prism · Fundamental score");
     expect(t).toContain("1 strong · 3 healthy · 4 average · 2 weak");
     expect(t).toContain("By what you hold now · 63 counting each share equally");
-    expect(t).toContain("1.12×"); expect(t).toContain("Above · swings more"); expect(t).toContain("as much as the Nifty 50 moves");
+    expect(t).toContain("1.12×"); expect(t).toContain("Above · Swings more"); expect(t).toContain("as much as the Nifty 50 moves");
     expect(t).toContain("Typical swing in a year, by what you hold now");
     expect(t).not.toMatch(/β/);
     expect(screen.getByRole("button", { name: /See the six parts/ }).getAttribute("aria-expanded")).toBe("false");
   });
   it("the Risk pill reads the beta against 1 and the swing against the index's", () => {
-    expect(riskPill(1.08, 21.2, 14.3)).toBe("In line · swings more"); expect(riskPill(0.8, 10, 14)).toBe("Below · swings less"); expect(riskPill(1.3, 14, 14)).toBe("Above · swings about the same");
+    expect(riskPill(1.08, 21.2, 14.3)).toBe("In line · Swings more"); expect(riskPill(0.8, 10, 14)).toBe("Below · Swings less"); expect(riskPill(1.3, 14, 14)).toBe("Above · Swings about the same");
   });
   it("Silver: the score and Strength say Gold, never a figure", () => {
     wrap(<ScoreCards c={{ ...CARDS, locked: true, score: null, strength: null }} view="portfolio" onView={() => {}} sixOpen={false} onSix={() => {}} />);
@@ -68,7 +68,7 @@ describe("Top of the page: four calm cards (file 33)", () => {
   });
   it("open item 1: the Risk card names the last weekly close its figures run to", () => {
     wrap(<ScoreCards c={{ ...CARDS, risk: { ...CARDS.risk!, to: "2026-11-20" } }} view="risk" onView={() => {}} sixOpen={false} onSix={() => {}} />);
-    expect(document.querySelector(".eqc-strip")!.textContent).toContain("Typical swing in a year, by what you hold now · past year of weekly closes to 20 Nov");   // task #388 (file 36, B7)
+    expect(document.querySelector(".eqc-strip")!.textContent).toContain("Typical swing in a year, by what you hold now · Past year of weekly closes to 20 Nov");   // task #388 (file 36, B7)
   });
   it("Added in this check 1: Style tilt has its own i", () => {
     wrap(<StyleTiltPack tilt={{ parts: [{ part: "Value", avgPercentile: 50, band: "typical" }], notRated: [], sentence: "" } as never} />);
@@ -113,20 +113,21 @@ describe("Since your last visit, Data as of, the end of the page", () => {
   it("file 38 E1 (SP11): the shared bottom, in order: the Questions fold (only the count), the Disclaimer fold, the sources line; both closed on arrival", () => {
     const { container } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/holdings"]}><PageEnd /></MemoryRouter></QueryClientProvider>);
     const end = container.querySelector(".pgb")!;
-    expect([...end.children].map((x) => x.matches("section#faq.pfq") ? "faq" : x.matches("details.sp-sec.sp-fold") ? "disc" : x.matches("p.mfp-foot") ? "src" : x.tagName)).toEqual(["faq", "disc", "src"]);
+    expect([...end.children].map((x) => x.matches("section#faq.pfq") ? "faq" : x.matches("details.mfs-disc.pgb-disc") ? "disc" : x.matches("p.mfp-foot") ? "src" : x.tagName)).toEqual(["faq", "disc", "src"]);
     const [q, d] = [...end.querySelectorAll("details")] as HTMLDetailsElement[];
     expect(q.className).toBe("pfq-fold pfq-card");
     expect(q.querySelector("summary")!.textContent).toBe("Questions about this page · 6");       // the count only, no topic line
-    expect(d.querySelector("summary")!.textContent).toBe("DisclaimerWhat this page is, and is notShow ▾");
+    // task #634: the dashboard's drop-down, "Disclaimer" written once (it was a fold titled Disclaimer around a box titled Disclaimer)
+    expect(d.querySelector("summary")!.textContent).toBe("DisclaimerInformation only, not investment advice.Details");
+    expect([...end.querySelectorAll("*")].filter((x) => x.children.length === 0 && /^disclaimer$/i.test(x.textContent!.trim()))).toHaveLength(1);
     expect(q.open).toBe(false); expect(d.open).toBe(false);
     expect(end.querySelector(".pgb-src")!.textContent).toBe(EQ_SOURCES);
     expect(EQ_SOURCES).toMatch(/Information only, not investment advice\.$/);
     // the six questions and the disclaimer text are the page's own, unchanged
     expect(q.querySelectorAll(".pfq-i")).toHaveLength(6);
-    expect(d.querySelector(".pdisc p")!.textContent).toMatch(/^This page describes the shares in your list using FinLit Prism scores/);
-    // opening shows Hide ▴
-    d.open = true; fireEvent(d, new Event("toggle"));
-    expect(d.querySelector("summary .sp-show")!.textContent).toBe("Hide ▴");
+    expect(d.querySelector(":scope > p")!.textContent).toMatch(/^This page describes the shares in your list using FinLit Prism scores/);
+    expect(d.textContent).toContain("is not registered with SEBI or AMFI");
+    expect(d.querySelector('a[href="/legal/disclosures"]')).toBeTruthy();
     expect(document.querySelector(".eqc-end, .eqc-endbtn")).toBeNull();   // the old compact row is gone
   });
   it("file 38 E1: a #faq address opens the Questions fold", () => {
@@ -213,13 +214,47 @@ const table = (tab: "overview" | "sector" | "ratios" = "overview", lines = LINES
 const order = () => [...document.querySelectorAll("#pf-panel tbody tr[data-sym]")].map((r) => r.getAttribute("data-sym"));
 
 describe("Your shares (file 33)", () => {
+  // Task #542, item 30 (M30, 5 Dec 2026): "Equity portfolio. One sticky bar, not two (portfolio switcher and section nav stack). Move header hints (Val.
+  // Strong = cheaper, Risk Strong = safer …) into the info tooltip." Before: inside the table the stuck tools row stuck under the section bar, two bars.
+  it("task #542 item 30: inside the table the stuck row is the one bar: it starts with the portfolio switcher, and the section bar steps up until the row lets go", () => {
+    const rect = (r: Partial<DOMRect>) => ({ top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}), ...r }) as DOMRect;
+    let above = 300;
+    const spy = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return this.classList.contains("pfx-h") ? rect({ bottom: above }) : this.id === "pf-shares" ? rect({ bottom: 3000 }) : rect({}); });
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 900 });
+    wrap(<SharesTable stuckLead={<div className="x-sw" data-testid="switch">Main account · Portfolio</div>} lots={lots()} editSell={{ onEdit: () => {}, onSell: () => {} }} lines={LINES} meta={{}} page={null}
+      mode="eq" colors={{}} model="prism" tab="overview" period="year" limit={50} state="ready" onTab={() => {}} onPeriod={() => {}} actions={() => null} qtyOf={() => null} onQty={() => {}} peerOf={peerOf} day="Monday" />);
+    const row = document.querySelector(".pfx-tools.pfh")!;
+    expect(row.classList.contains("stuck")).toBe(false); expect(screen.queryByTestId("switch")).toBeNull();
+    expect(document.documentElement.classList.contains("eq-rowup")).toBe(false);
+    above = 40; act(() => { dispatchEvent(new Event("scroll")); });                              // the row's place reaches the section bar's line
+    expect(row.classList.contains("stuck")).toBe(true);
+    expect(row.firstElementChild).toBe(screen.getByTestId("switch"));                             // the switcher leads the one bar
+    expect(document.documentElement.classList.contains("eq-rowup")).toBe(true);                   // the section bar steps up (add-shares.css)
+    above = 300; act(() => { dispatchEvent(new Event("scroll")); });                             // back above the table: the bar returns
+    expect(row.classList.contains("stuck")).toBe(false);
+    expect(document.documentElement.classList.contains("eq-rowup")).toBe(false);
+    spy.mockRestore(); Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    const css = (f: string) => readFileSync(join(__dirname, "..", f), "utf8");
+    expect(css("add-shares.css")).toMatch(/html\.eq-rowup \.eq \.eqt-bar \{ transform: translateY\(-160%\); opacity: 0; pointer-events: none; \}/);
+    expect(css("pack/round388.css")).toMatch(/html\.eq-rowup \.eq #pf-shares:not\(\.eqs-full\) \.pfx-tools\.pfh\.stuck \{ top: calc\(var\(--top-h, 63px\) - 6px\); \}/);
+  });
+  it("task #542 item 30: Strong = cheaper and Strong = safer are in the FinLit Prism heading's i, not under the headings", () => {
+    table();
+    expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = /);
+    const i = within(document.querySelector(".eq-gpr") as HTMLElement).getByRole("button", { hidden: true, name: "About “FinLit Prism”" });   // the band row is aria-hidden; the i is still a button
+    fireEvent.click(i);
+    expect(document.body.textContent).toContain("Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Risk part means it is safer.");
+  });
   it("the count reads up to the plan's limit; one heading over the score and its four parts; Strong = cheaper / safer; Technical view as Short term and Long term (file 38, A3)", () => {
     table();
-    expect(document.querySelector(".pfx-count")!.textContent).toBe("3 shares · up to 50");
+    expect(document.querySelector(".pfx-count")!.textContent).toBe("3 shares · Up to 50");
     const band = [...document.querySelectorAll(".eq-band th")].map((t) => t.textContent).filter(Boolean);
-    expect(band).toContain("FinLit Prism · fundamental scorei"); expect(band).toContain("Technical viewi");
+    expect(band).toContain("FinLit Prism · Fundamental scorei"); expect(band).toContain("Technical viewi");
     expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("5");
-    expect(document.querySelector("#pf-panel thead")!.textContent).toMatch(/Val\.[^]*Strong = cheaper/); expect(document.querySelector("#pf-panel thead")!.textContent).toMatch(/Risk[^]*Strong = safer/);
+    // task #542 item 30: "Strong = cheaper" and "Strong = safer" moved from under the Val. and Risk headings into the FinLit Prism heading's i
+    expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = cheaper|Strong = safer/);
+    expect(document.querySelector("#pf-panel thead .eqs-hsub")).toBeNull();
     // task #388 (developer file 38, A3): two columns with a chip and its word; the pair word and the 1-year high left this table (A3a)
     expect(document.querySelector("#pf-panel thead")!.textContent).toMatch(/Short term[^]*Long term/);
     expect([...document.querySelectorAll('tr[data-sym="AAA"] td.eq-tvx')].map((c) => c.textContent)).toEqual(["+30Uptrend", "+60Strong uptrend"]);
@@ -282,7 +317,7 @@ describe("the phone list (file 33, Phone)", () => {
     expect(within(screen.getByRole("group", { name: "Sort the list" })).getAllByRole("button").map((b) => b.textContent)).toEqual(["Value", "Today", "Gain or loss", "Prism"]);
     expect([...document.querySelectorAll(".eqp-sym")].map((b) => b.textContent)).toEqual(["AAA", "CCC", "BBB"]);         // by value
     const first = document.querySelector(".eqp-row")!.textContent!;
-    expect(first).toMatch(/Alpha Gears Ltd · 50 shares/); expect(first).toContain("₹6,000"); expect(first).toContain("+₹800 · +15.4%"); expect(first).toMatch(/Prism 70/); expect(first).toContain("Rising");
+    expect(first).toMatch(/Alpha Gears Ltd · 50 shares/); expect(first).toContain("₹6,000"); expect(first).toContain("+₹800 · +15.4%"); expect(first).toMatch(/70Healthy/);   /* task #542 item 54: the one score badge */ expect(first).toContain("Rising");
     fireEvent.click(screen.getByRole("button", { name: "Gain or loss" })); expect([...document.querySelectorAll(".eqp-sym")].map((b) => b.textContent)[0]).toBe("AAA");
     fireEvent.click(document.querySelector(".eqp-row")!);
     const d = document.querySelector(".eqp-d")!.textContent!;

@@ -34,11 +34,12 @@ WITH docs AS (
       AND (coalesce(f.category, '') || ' ' || f.title) !~* 'annual report|integrated report|transcript|concall|earnings call'
     ORDER BY f.symbol, f.item_date DESC, f.id DESC
 )
-SELECT d.* FROM docs d
+SELECT d.*, c.status AS prev_status, (c.symbol IS NOT NULL AND c.doc_link = d.link) AS reread FROM docs d
 LEFT JOIN discovery_companies c ON c.symbol = d.symbol
 WHERE c.symbol IS NULL OR c.doc_link <> d.link
    OR (c.status = 'error' AND c.read_at < now() - make_interval(hours => $2::int))
    OR c.rules < $4
+   OR (c.status = 'error' AND EXISTS (SELECT 1 FROM document_pages p WHERE p.link = d.link))   -- task #495: its text is kept, so no download is needed
 ORDER BY (c.symbol IS NOT NULL AND c.doc_link = d.link), d.item_date DESC, d.symbol   -- new presentations before re-reads
 LIMIT $3
 """
@@ -110,14 +111,19 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
     f = fetcher or Fetcher(budget=limit * 2 + 10)
     counts: Dict[str, int] = {}
     errors: List[str] = []
-    done = kept = 0
+    done = kept = from_kept = kept_previous = 0
     try:
         for doc in todo[:limit]:
             if (time.monotonic() - started) / 60 >= max_minutes:
                 break
             texts: List[str] = []
             try:
-                result, n = await read_one(f, doc["link"], texts)
+                stored = await kept_text(store, doc["link"])
+                if stored:                               # task #495: the kept text first (as calls and results do); the exchange only when none is kept
+                    result, n = K.classify("\n".join(stored[:K.MAX_PAGES])), len(stored)
+                    from_kept += 1
+                else:
+                    result, n = await read_one(f, doc["link"], texts)
             except BudgetSpent:
                 break
             except Exception as e:                       # a broken file never stops the run: recorded with the reason, tried again after a day
@@ -125,6 +131,11 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
                 result, n = {"status": "error", "reason": type(e).__name__}, None
             if result["status"] == "error" and len(errors) < 20:
                 errors.append(f"{doc['symbol']}: {result.get('reason')}")
+            if result["status"] == "error" and doc.get("reread") and doc.get("prev_status") not in (None, "error"):
+                await keep_previous(store, doc["symbol"])      # task #495: a re-read that cannot get the file never wipes the themes already shown
+                kept_previous += 1
+                done += 1
+                continue
             await save(store, doc, result, n)
             if await keep_pages(store, doc, texts):
                 kept += 1
@@ -140,19 +151,64 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
     except Exception as e:                 # a fault here never stops the run or the presentations' result
         log.exception("discovery: calls and results not read")
         docs = {"error": type(e).__name__, "unreached": 0}
-    try:                                   # kept texts older than 400 days go, a bounded batch per run; a fault never stops the run
+    try:                                   # kept texts older than 800 days go (task #560), a bounded batch per run; a fault never stops the run
         from ..ask import docstore
         pruned = await docstore.prune(store)
     except Exception:
         log.warning("discovery: kept texts not pruned", exc_info=True)
         pruned = 0
     res = {"filings": tagged, "pending": len(todo), "read": done, "textsKept": kept, "textsPruned": pruned, "unreached": max(0, len(todo) - done), "statuses": counts, "errors": errors,
-           "callsAndResults": docs, "sourcesUnreached": int(docs.get("unreached") or 0), "minutes": round((time.monotonic() - started) / 60, 1)}
+           "fromKeptText": from_kept, "keptPrevious": kept_previous,
+           "callsAndResults": docs, "sourcesUnreached": int(docs.get("unreached") or 0), "minutes": round((time.monotonic() - started) / 60, 1),
+           "rules": rules()}
     try:
         await store.redis.set(RUN_KEY, json.dumps(res), ex=7 * 86400)
     except Exception:   # nosec B110 - the probe then falls back to the clock
         pass
     return res
+
+
+def rules() -> Dict[str, int]:
+    """The matching rules a run reads with: presentations (keywords.RULES_VERSION) and calls and results (sources.RULES_VERSION)."""
+    from . import sources as SRC
+    return {"presentations": K.RULES_VERSION, "sources": SRC.RULES_VERSION}
+
+
+STALE_SQL = """SELECT EXISTS (SELECT 1 FROM discovery_companies WHERE rules < $1 AND doc_date >= current_date - $3::int)
+    OR EXISTS (SELECT 1 FROM discovery_documents WHERE rules < $2 AND doc_date >= current_date - $3::int)"""
+# task #495: the presentations the job would take now for a rules change or a recovery from kept text (the same documents as PENDING_SQL, so the probe
+# never asks for a run that finds nothing). New presentations are not counted here: they keep their night and morning windows.
+REREAD_TAIL = """SELECT 1 FROM docs d JOIN discovery_companies c ON c.symbol = d.symbol AND c.doc_link = d.link
+WHERE c.rules < $2 OR (c.status = 'error' AND EXISTS (SELECT 1 FROM document_pages p WHERE p.link = d.link))
+LIMIT 1"""
+REREAD_SQL = PENDING_SQL.split("SELECT d.*")[0] + REREAD_TAIL   # nosec B608 - fixed SQL text only; every value is a bound parameter
+
+
+async def read_under_older_rules(store) -> bool:
+    """A stored presentation, call or results filing of the reading window (the last 400 days) was read under older matching rules than the deployed ones."""
+    r = rules()
+    async with store.pool.acquire() as conn:
+        return bool(await conn.fetchval(STALE_SQL, r["presentations"], r["sources"], LOOKBACK_DAYS))
+
+
+async def reread_waiting(store) -> bool:
+    """Task #495: a stored presentation waits to be read again from what the job can take now (see REREAD_SQL)."""
+    async with store.pool.acquire() as conn:
+        return bool(await conn.fetchval(REREAD_SQL, LOOKBACK_DAYS, K.RULES_VERSION))
+
+
+async def kept_text(store, link: str) -> Optional[List[str]]:
+    """The presentation's page text the site already keeps (task #255, document_pages); None when none is kept."""
+    from ..ask import docstore
+    pages = await docstore.get_pages(store, link)
+    return pages if pages and any(p.strip() for p in pages) else None
+
+
+async def keep_previous(store, symbol: str) -> None:
+    """Task #495: the stored result stays as it was (its themes, stage, tone); only its rules mark it as gone through this re-read, so the job does
+    not ask the exchange again on every run. The company's next new presentation is read in full."""
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE discovery_companies SET rules = $2 WHERE symbol = $1", symbol, K.RULES_VERSION)
 
 
 async def has_work(store) -> Optional[bool]:
@@ -166,12 +222,16 @@ async def has_work(store) -> Optional[bool]:
         ver = None
     if ver is not None and (ver.decode() if isinstance(ver, bytes) else str(ver)) != S.TAG_VERSION:
         return True
+    if await reread_waiting(store):         # task #495: Postgres first: a re-read or a recovery from kept text waits (the Redis record may be gone or older)
+        return True
     raw = await store.redis.get(RUN_KEY)
-    if not raw:
-        return None
+    if not raw:                            # task #495 (live, 4 Dec): Redis is a cache (no snapshots, LRU eviction), so the record can be gone; Postgres
+        return True if await read_under_older_rules(store) else None      # then says whether stored rows wait for today's rules, else the clock decides
     last = json.loads(raw)
     if "sourcesUnreached" not in last:     # task #267: the last run predates the call and results step (a deploy added it): run now, not at the next window
         return True
+    if last.get("rules") != rules():       # task #495: a deploy changed the matching rules; the stored documents wait to be read again. Without this the
+        return True                        # probe said "up to date" and the 23:30 window was skipped until the 30-hour deadline
     return int(last.get("unreached") or 0) > 0 or int(last.get("sourcesUnreached") or 0) > 0     # task #267: calls and results left too
 
 
@@ -263,7 +323,8 @@ async def overview(store, theme: Optional[str] = None, symbol: Optional[str] = N
         rows = [r for r in rows if (sec.get(r["symbol"]) or {}).get("macro_sector") == sector]
     names = {s: (r.get("company") or s) for r in rows for s in [r["symbol"]]}
     themes = []
-    for name in K.BUCKETS:
+    # task #495 (reopened): the directory's themes, the ones classify() places companies in (was the 21 of the notes: the 14 new ones never showed)
+    for name in K.themes_with(t for r in rows for t in [r["primary_bucket"], *(r["secondary"] or [])]):
         prim = [_row(r, sec, news) for r in rows if r["primary_bucket"] == name]
         also = [_row(r, sec, news, bucket=name) for r in rows if name in (r["secondary"] or [])]
         prim.sort(key=lambda x: -(x["score"] or 0))
@@ -301,7 +362,8 @@ async def overview(store, theme: Optional[str] = None, symbol: Optional[str] = N
 GENERIC_VERIFY = "Look for quantified revenue contribution"
 # the directory's "what to verify" per theme: the specific checks first, the generic one ("Look for quantified revenue ...") last
 DIRECTORY_VERIFY = {b: sorted({c["verify"] for c in cs if c.get("verify")}, key=lambda v: (v.startswith(GENERIC_VERIFY), v)) for b, cs in K.DIRECTORY.items()}
-METHOD = ("The newest investor presentation each company filed with NSE, first 80 pages, matched against the 21 themes of FinLit's keyword directory "
+# task #495 (reopened): the count is the directory's own (35 since the Extended directory), never written by hand
+METHOD = ("The newest investor presentation each company filed with NSE, first 80 pages, matched against the " f"{len(K.THEMES)} themes of FinLit's keyword directory "
           "(each keyword with its related terms). A theme counts when 2 different keywords or 5 mentions appear; the primary theme scores highest, a "
           "secondary one at least half of it. Stage: the most advanced the company's own sentences on the theme show (operating, under execution, "
           "planned, MoU / pilot). Tone: positive minus negative finance words. Filings: every exchange filing of the last 90 days, by event type, "

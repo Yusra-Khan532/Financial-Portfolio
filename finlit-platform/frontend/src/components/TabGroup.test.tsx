@@ -52,9 +52,10 @@ describe("TabGroup", () => {
     fireEvent.keyDown(screen.getAllByRole("tab")[0], { key: "ArrowLeft" });
     expect(screen.getAllByRole("tab")[2].getAttribute("aria-selected")).toBe("true");
   });
-  it("Key view: the badge with the crown sits inside the bar header", () => {
+  it("Key view: the sentence-case tag (no crown, task #542 item 47) sits inside the bar header", () => {
     const { container } = render(<TabGroup label="Ratios" views={views} variant="key" />);
-    expect(container.querySelector(".ctabs .ctabs-h .ct-crown")!.textContent).toBe("KEY VIEW");
+    expect(container.querySelector(".ctabs .ctabs-h .ct-crown")!.textContent).toBe("Key view");
+    expect(container.querySelector(".ct-crown svg")).toBeNull();
   });
   it("wrapping an existing switch: no panels, no Next view, the parent decides", () => {
     const pick = vi.fn();
@@ -68,6 +69,8 @@ describe("TabGroup", () => {
     expect(readFileSync(join(__dirname, "../styles/finlit.css"), "utf8")).toMatch(/--k1: #2a78d6;[\s\S]*--c1: var\(--k1\)/);
     expect(css).toMatch(/\.ct-list button\[aria-selected="true"\] \{ background: var\(--ui-on-bg\); border-color: var\(--ui-on-bg\); color: var\(--ui-on-fg\);/);
     expect(css).not.toMatch(/var\(--c1\)|#2a78d6/i);   // chart colours stay in the charts
-    expect(css).not.toMatch(/--gold|navy/);
+    // task #542 item 47: gold marks only the "Key view" tag and the key view's dot, never a tab's own look
+    expect(css.replace(/\.ct-(crown|tcrown) \{[^}]*\}/g, "")).not.toMatch(/--gold|navy/);
+    expect(css).not.toMatch(/navy/);
   });
 });

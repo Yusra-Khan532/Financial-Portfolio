@@ -3,6 +3,7 @@
 // each (MfCards): the Mutual Fund Score (ring, its word as a pill, how it is weighted, "See the four parts ▾"), then Your funds, Mix & overlap and Risk
 // analytics, the open one saying "You are here", the others "Open →". The four Score parts open under them (MfParts). One line says what is new since the
 // last visit (MfSince) and one line under the section bar says which date each kind of figure runs to (MfAsOf). Describes; never advice. Classes: px-.
+import { OwnModelMark } from "../../components/OwnModelMark";
 import { type ReactNode } from "react";
 import { Tip } from "../../components/sectors/pack/Common";
 import { Info } from "../../portfolio/shared";
@@ -23,13 +24,14 @@ export function ListBox({ box, onUnits }: { box: ReturnType<typeof listBox>; onU
   );
 }
 
-export const CROWN = <span className="px-crown" title="FinLit’s own model"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 8.2l4.6 3.9L12 5l4.4 7.1L21 8.2 19.3 18H4.7z" fill="currentColor" /></svg></span>;
+export const CROWN = <OwnModelMark inline={false} />;   // task #542 (item 56): the one "FinLit's own model" mark
 /** The band a score word colours: good (Strong, Healthy), middle (Average, Fair), bad (Weak, Poor). */
 export const bandOfWord = (w: string | null | undefined): "hi" | "mid" | "lo" | "na" => { const x = (w ?? "").toLowerCase(); return /strong|healthy/.test(x) ? "hi" : /average|fair/.test(x) ? "mid" : /weak|poor/.test(x) ? "lo" : "na"; };
 const wordCase = (w: string | null | undefined) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : null);
 export const SCORE_TIP = "The Mutual Fund Score of each fund, from four parts (performance, risk, cost and quality) read against funds of the same category, from 0 to 100.";
 
-export type MfScoreIn = { value: number | null; label: string | null; why?: string | null; valued: boolean; n: number };
+/** `left` (task #493, C3): the funds with no units the score leaves out because other funds have units. */
+export type MfScoreIn = { value: number | null; label: string | null; why?: string | null; valued: boolean; n: number; left?: number };
 /** The score card and the three view cards. `colors`: each view's accent. */
 export function MfCards({ score, tiles, colors, view, onView, partsOpen, onParts, hasParts }: { score: MfScoreIn; tiles: MfTile[]; colors: Record<MfView, string>; view: MfView; onView: (v: MfView) => void;
   partsOpen: boolean; onParts: () => void; hasParts: boolean }) {
@@ -44,7 +46,7 @@ export function MfCards({ score, tiles, colors, view, onView, partsOpen, onParts
         <div className="px-sb">
           <p className="px-k">Mutual Fund Score<Info about="Mutual Fund Score" text={`${SCORE_TIP} ${score.valued ? "Your funds are averaged by the value of your units." : "Until units are added, every fund counts the same."}`} how="Higher reads healthier. The four Score parts open under the cards; each fund's own score is in the Your funds table." /></p>
           {w ? <span className={"px-pill " + b}>{w}</span> : <span className="px-pill">{v == null ? "Not scored" : "No band"}</span>}
-          <p className="px-x">{v == null ? score.why || "None of your funds has a Mutual Fund Score yet." : score.valued ? "Each fund counts by the value of your units." : "Each fund counts the same until you add units."}</p>
+          <p className="px-x">{v == null ? score.why || "None of your funds has a Mutual Fund Score yet." : `${score.valued ? "Each fund counts by the value of your units." : "Each fund counts the same until you add units."}${score.left ? ` ${score.left === 1 ? "1 fund" : `${score.left} funds`} with no units ${score.left === 1 ? "is" : "are"} left out.` : ""}`}</p>
           {hasParts && <button type="button" className="px-partsb" aria-expanded={partsOpen} aria-controls="px-parts" onClick={onParts}>{partsOpen ? "Hide the four parts" : "See the four parts"} <span aria-hidden="true">{partsOpen ? "▴" : "▾"}</span></button>}
         </div>
       </div>

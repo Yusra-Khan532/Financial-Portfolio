@@ -33,7 +33,7 @@ vi.mock("../../lib/api", async (orig) => ({
 }));
 vi.mock("../../lib/ui", () => ({ useUI: () => ({ has: (p: string) => (p === "gold" ? st.gold : true), upgrade: vi.fn(), toast: vi.fn() }), TIER: {} }));
 import { MfScreenerPage } from "../../pages/MfScreener";
-import { flowRows, axisPct } from "./Graphics";
+import { flowRows, axisPct, flowHelp, RISK_RETURN_HELP } from "./Graphics";
 import { GROUPS, findGroup, planOn } from "./Panel";
 import { DEFAULTS } from "../../lib/mfScreen";
 import { SORTS } from "../../lib/mfScreenDefs";
@@ -42,6 +42,8 @@ vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect()
 const Where = () => <output data-testid="loc">{useLocation().search}</output>;
 const mount = (at = "/funds/screener") => { const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } }); return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={[at]}><Routes><Route path="*" element={<><MfScreenerPage /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>); };
 const panel = () => screen.getByRole("complementary", { name: "Filters" });
+/** Task #533: Result at a glance is closed on arrival; Show opens it. */
+const openGlance = () => fireEvent.click(screen.getByRole("button", { name: "Show" }));
 const setNarrow = (on: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: on && q.includes("max-width: 900px"), media: q, addEventListener() {}, removeEventListener() {} }));
 const css = readFileSync(join(__dirname, "..", "..", "styles", "mfscreen.css"), "utf8");
 beforeEach(() => { st.calls = []; st.gold = true; setNarrow(false); try { localStorage.clear(); } catch { /* none */ } });
@@ -63,7 +65,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
   });
   it("C-2 'Find a filter' at the top of the panel jumps to the matching group and opens it", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const find = within(panel()).getByPlaceholderText("Find a filter, e.g. expense, ELSS, worst fall…");
+    const find = within(panel()).getByPlaceholderText("Find a filter, e.g. ELSS");
     expect(panel().querySelector(".mfs-find")!.compareDocumentPosition(panel().querySelector('[data-fgx="type"]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const costBtn = () => within(panel()).getByRole("button", { name: /^Cost/ });
     expect(costBtn().getAttribute("aria-expanded")).toBe("false");
@@ -78,7 +80,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     const heads = [...panel().querySelectorAll(".fgx-g .fgx-t")].map((x) => x.textContent);
     expect(heads).toEqual(GROUPS.map((g) => g.title)); expect(heads).toHaveLength(17);
-    expect([...panel().querySelectorAll(".mfs-sec")].map((x) => x.textContent)).toEqual(["Quick shortlist", "Start here · what and how", "Risk, returns and cost", "Narrow down"])   // task #372: the score first
+    expect([...panel().querySelectorAll(".mfs-sec")].map((x) => x.textContent)).toEqual(["Quick shortlist", "Start here · What and how", "Risk, returns and cost", "Narrow down"])   // task #372: the score first
     const first = panel().querySelector("#mfs-groups .fgx-g")!; expect(first.getAttribute("data-fgx")).toBe("score");   // task #372: the topmost filter, with a crown
     expect(first.querySelector(".fgx-gi")).not.toBeNull();
     expect(heads.slice(0, 4)).toEqual(["FinLit Mutual Fund Score", "Type and category", "Sub-category", "Plan, option and status"]);   // task #372
@@ -97,7 +99,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     expect(document.querySelector(".fgx-sort select")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Sort: fund size, largest first/i }));
     const items = within(screen.getByRole("menu", { name: "Sort by" })).getAllByRole("menuitemradio").map((b) => b.textContent!.replace("✓", ""));
-    expect(items).toHaveLength(SORTS.length); expect(items).toContain("Mutual Fund Score, high to low"); expect(items).toContain("SIP return (3 years), high to low");
+    expect(items).toHaveLength(SORTS.length); expect(items).toContain("Mutual Fund Score, high to low"); expect(items.join(" ")).not.toMatch(/SIP|XIRR/);   // task #530: no SIP return (XIRR) sort
     expect(document.body.textContent).not.toMatch(/\(Gold\)/);
     fireEvent.click(screen.getByRole("menuitemradio", { name: /expense ratio, low to high/i }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toContain("sort=ter"));
@@ -124,10 +126,11 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     fireEvent.click(within(screen.getByLabelText("Active filters")).getByRole("button", { name: "Remove filter: Still publishing" }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toBe(""));
   });
-  it("C-6 Result at a glance is open on arrival with both parts, and Hide hides it", async () => {
-    try { localStorage.setItem("finlit.ui.mfscreen.glance", JSON.stringify({ v: 1, d: false })); } catch { /* none */ }
+  it("C-6 Result at a glance has both parts behind Show / Hide (task #533: closed on arrival, Show opens it, Hide closes it)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     expect(screen.getByRole("heading", { name: "Result at a glance" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Return against risk" })).toBeNull();
+    openGlance();
     expect(screen.getByRole("heading", { name: "Return against risk" })).toBeTruthy(); expect(screen.getByRole("heading", { name: "Where the money is moving" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Hide" }));
     expect(screen.queryByRole("heading", { name: "Return against risk" })).toBeNull();
@@ -135,7 +138,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     expect(screen.getByRole("heading", { name: "Return against risk" })).toBeTruthy();
   });
   it("C-7 dots coloured by type with a legend, a dashed 0% line, signed axis labels and a label on hover or focus; the 'does not rank it' note stays", async () => {
-    mount(); await screen.findAllByText("Alpha Mid Cap Fund");
+    mount(); await screen.findAllByText("Alpha Mid Cap Fund"); openGlance();
     const fig = document.querySelector(".mfs-fig")!;
     expect([...fig.querySelectorAll(".dot")].map((d) => d.getAttribute("class"))).toEqual(["dot t-equity", "dot t-debt", "dot t-hybrid"]);
     expect([...fig.querySelectorAll(".mfs-sc-key li")].map((l) => l.textContent)).toEqual(["Equity", "Hybrid", "Debt"]);
@@ -145,15 +148,23 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     fireEvent.focus(fig.querySelectorAll("a")[0]);
     expect(within(fig as HTMLElement).getByRole("status").textContent).toMatch(/Alpha Mid Cap Fund.*Return, 3 years a year: \+10\.0%.*Volatility, 3 years: 12\.0%/);
     expect(fig.textContent).toMatch(/the 400 largest of the 1,137 that have both figures/);
-    expect(fig.textContent).toMatch(/does not rank it/);
+    // task #450: the reading note is kept behind the (i) on the heading, not printed under the picture
+    expect(fig.querySelector("figcaption")).toBeNull(); expect(fig.textContent).not.toMatch(/does not rank it/);
+    expect(screen.getByRole("button", { name: "What is Return against risk?" })).toBeTruthy();
+    expect(RISK_RETURN_HELP.what! + " " + RISK_RETURN_HELP.read!).toMatch(/Across: volatility, 3 years · Up: return, 3 years a year\. .*does not rank it/);
   });
   it("C-8 flow bars diverge from a centre line on one scale, largest first; a category far above the rest is drawn to the edge and marked 'bar cut'", async () => {
-    mount(); await screen.findAllByText("Alpha Mid Cap Fund");
+    mount(); await screen.findAllByText("Alpha Mid Cap Fund"); openGlance();
     const list = screen.getByRole("list", { name: /Net flow by category/ });
     expect([...list.querySelectorAll(".mfs-fl-n")].map((x) => x.textContent)).toEqual(["Liquid", "Flexi Cap", "FoF Overseas"]);
     expect([...list.querySelectorAll(".mfs-fl-v")].map((x) => x.textContent)).toEqual(["+₹70,534 Cr", "+₹4,980 Cr", "−₹370 Cr"]);
     expect(list.querySelectorAll("em")).toHaveLength(1); expect(list.querySelector("em")!.textContent).toBe("bar cut");
-    expect(document.body.textContent).toMatch(/Money in on the right, money out on the left\. Each bar is the category's latest month \(Oct 2026\)\. Liquid funds take in far more than any other category, so its bar is cut\./);
+    // task #450: the note is behind the (i) on "Where the money is moving", not printed under the bars
+    expect(document.querySelector(".mfs-fl-note")).toBeNull(); expect(document.body.textContent).not.toMatch(/Money in on the right/);
+    expect(screen.getByRole("button", { name: "What is Where the money is moving?" })).toBeTruthy();
+    const help = flowHelp([{ key: "liquid", label: "Liquid", months: ["2026-09", "2026-10"], net: [-95743, 70534] }, { key: "flexi", label: "Flexi Cap", months: ["2026-09", "2026-10"], net: [6702, 4980] }])!;
+    expect(`${help.what} ${help.note}`).toBe("Money in on the right, money out on the left. Each bar is the category's latest month (Oct 2026). Liquid funds take in far more than any other category, so its bar is cut.");
+    expect(flowHelp([])).toBeNull(); expect(flowHelp(undefined)).toBeNull();
     const rows = flowRows([{ key: "a", label: "A", months: ["2026-10"], net: [100] }, { key: "b", label: "B", months: ["2026-09", "2026-10"], net: [50, null] }, { key: "c", label: "C", months: ["2026-10"], net: [null] }]);
     expect(rows.map((r) => [r.key, r.month, r.cut, r.width])).toEqual([["a", "2026-10", false, 1], ["b", "2026-09", false, 0.5]]);   // the latest month with a figure; none at all: dropped
   });
@@ -161,11 +172,13 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.trim());
     expect(heads[0]).toMatch(/Fund/); expect(heads[1]).toMatch(/^Mutual Fund Score/);
-    await waitFor(() => expect(document.querySelector(".mfs-table tbody tr td.mfs-hs")!.textContent).toMatch(/72\.1.*Healthy/));
+    // task #542 (item 54): the one score badge, a whole number (72.1 reads 72) then the word
+    await waitFor(() => expect(document.querySelector(".mfs-table tbody tr td.mfs-hs .sbx")!.textContent).toBe("72Healthy"));
     cleanup(); st.gold = false; st.calls = [];
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     expect(document.querySelector(".mfs-table tbody tr td.mfs-hs .ico, .mfs-table tbody tr td.mfs-hs svg")).toBeTruthy();
     expect(document.querySelector(".mfs-table tbody")!.textContent).not.toMatch(/72\.1/);
+    expect(document.querySelector(".mfs-table tbody .sbx")).toBeNull();   // task #542: no badge, so no value, below Gold
     expect(st.calls.some((c) => c.startsWith("/api/mf/scores"))).toBe(false);
   });
   it("C-10 a tick box before each fund name; the compare bar appears under the table (up to 4)", async () => {
@@ -191,13 +204,16 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     expect((p.querySelector("#mfs-groups") as HTMLElement).hidden).toBe(false);
     expect(screen.queryByRole("dialog")).toBeNull();                     // in place, not a sheet
   });
-  it("the table's columns carry the pack's names, and each fund reads 'house · plan · option' then 'category · NAV ₹… on <date>'", async () => {
+  it("the table's columns carry the pack's names, and each fund reads 'house · Plan · Option' then its category (task #453: the NAV has its own column)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.replace(/[▲▼]/g, "").trim());
-    expect(heads.slice(2)).toEqual(["1 year", "3 yrs a year", "5 yrs a year", "Expense", "Size", "Volatility 3 yrs", "Biggest fall", "Rank 3 yrs"]);
+    expect(heads.slice(1)).toEqual(["Mutual Fund Score", "NAV", "1 year", "3 yrs a year", "5 yrs a year", "Expense", "Size", "Volatility 3 yrs", "Biggest fall", "Rank 3 yrs"]);   // task #530: no SIP XIRR columns (task #484 had added them)
     const cell = document.querySelector(".mfs-table tbody th.mfs-n")!;
     expect(cell.querySelectorAll("small")[0].textContent).toMatch(/^Alpha Mutual Fund/);
-    expect(cell.querySelector(".mfs-nav")!.textContent).toMatch(/^Mid Cap.* · NAV ₹?10(\.0+)? on 20 Oct$/);
+    expect(cell.querySelector(".mfs-nav")!.textContent).toMatch(/^Mid Cap/);
+    expect(cell.textContent).not.toMatch(/NAV/);                                   // moved, not duplicated
+    const nav = document.querySelector(".mfs-table tbody td.mfs-navc")!;
+    expect(nav.textContent).toMatch(/^₹?10(\.0+)?20 Oct$/);                         // the value, then the day it is for
   });
   it("carries the AMFI risk line with the disclaimer (the pack's common rules)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");

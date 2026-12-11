@@ -1,5 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
-import { prismBandOf, rowScore, rowView, usePlanModel } from "../lib/planScore";
+import { rowScore, usePlanModel } from "../lib/planScore";
+import { PrismBadge } from "../components/ScoreBadge";
 import { titleOf, subOf, codeNote } from "../lib/companyLabel";
 import { Link } from "react-router";
 import { useMemo, useState } from "react";
@@ -14,15 +15,6 @@ import { CoLogo } from "../components/CoLogo";
 
 const FEATURED = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "BPCL", "ITC"];
 const TABS = [["score", "Highest FinLit Prism", "prism"], ["size", "Largest companies", ""], ["up", "Top gainers today", ""], ["down", "Top decliners today", ""]] as const;
-
-/** The market view lives at the top of the dashboard; Stock research points there. */
-function MarketLink() {
-  return (
-    <section className="sec" style={{ paddingBlock: "22px 0" }}><div className="wrap">
-      <p className="muted" style={{ margin: 0 }}>Index levels, the daily Nifty 50 and Sensex chart, heatmaps and FII/DII flows are now at the top of your <Link to="/dashboard">dashboard</Link>.</p>
-    </div></section>
-  );
-}
 
 export function Research({ onSearch }: { onSearch: () => void }) {
   useDocTitle("Company report", "A FinLit research report for every listed Indian stock: the FinLit Prism score, financials, ratios, ownership and peers.");
@@ -41,11 +33,11 @@ export function Research({ onSearch }: { onSearch: () => void }) {
   return (
     <>
       <PageHeader wrap plan="free" title="Company report" art="report" links={["/screener", "/compare", "/prism"]}
-        description={<>Prism score, statements, ratios, ownership and peers for {rows.length > 0 ? <><b>{nf(rows.length, 0)}</b> listed Indian companies</> : "every listed Indian company"}.</>}
-        stats={[{ icon: "building", value: rows.length > 0 ? nf(rows.length, 0) : null, label: "Companies" }, { icon: "quality", value: scored ? nf(rows.filter((r) => rowScore(r) != null).length, 0) : null, label: "Rated by Prism" }]}>
+        description={<>Prism score, statements, ratios, ownership and peers for {rows.length > 0 && data ? <><b>{nf(data.listed, 0)}</b> listed Indian companies</> : "every listed Indian company"}.</>}
+        stats={[{ icon: "building", value: rows.length > 0 && data ? nf(data.listed, 0) : null, label: "Companies" }, { icon: "quality", value: scored ? nf(rows.filter((r) => rowScore(r) != null).length, 0) : null, label: "Rated by Prism" }]}>
         <button className="bigsearch" onClick={onSearch}><Icon name="table" /><span>Search any company or ticker</span><span className="kbd">Ctrl K</span></button>
       </PageHeader>
-      <MarketLink />
+      {/* task #542 item 8: the notice that the market view moved to the dashboard is gone; the dashboard is one click away in the menu */}
       <section className="sec" style={{ paddingTop: 28 }}><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">Start exploring</div><h2>{rows.length ? "Where to look today" : "Popular reports"}</h2></Reveal>
         {rows.length > 0 && (
@@ -58,8 +50,7 @@ export function Research({ onSearch }: { onSearch: () => void }) {
           {(rows.length ? list : FEATURED.map((s) => ({ symbol: s, name: s, band: null, overall: null, price: null, sector: null, change_pct: null, market_cap: null } as unknown as Row))).map((r) => (
             <Link className="scard" key={r.symbol} to={`/stocks/${r.symbol}`}><b title={codeNote(r)}><CoLogo symbol={r.symbol} name={r.name} size={24} inline />{titleOf(r)}</b><span>{subOf(r) && subOf(r) !== r.symbol ? subOf(r) : r.sector || "Open the report"}</span>
               <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                {model === "prism" ? (() => { const v = rowView(r), b = prismBandOf(v.score); return v.score != null && <span className={"vd " + (b === "strong" ? "strong" : b === "healthy" ? "healthy" : b === "average" ? "mixed" : "weak")} title={`FinLit Prism ${v.score} out of 100`}>Prism {v.word} {v.score}</span>; })()
-                  : null}
+                {model === "prism" && r.prism_final != null ? <PrismBadge score={r.prism_final} label={r.prism_label} size="sm" /> : null}{/* task #542 (item 54): the one score badge; it read "Prism Average 58" */}
                 {r.price != null && <span className="mono">₹{nf(r.price)}</span>}
                 {r.change_pct != null && <span className={"mono " + (r.change_pct >= 0 ? "up" : "down")}>{(r.change_pct >= 0 ? "▲ +" : "▼ −") + nf(Math.abs(r.change_pct), 2)}%</span>}
               </span></Link>

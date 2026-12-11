@@ -1,3 +1,4 @@
+import { unwrapQuotes } from "./format";
 // Task #322 (developer file 24, 22 Nov 2026): Market events & index. The page's formatting in one place, as the pack's reference asks:
 // dates, index and company names in one style, the exchange boilerplate taken off an announcement, the routine notices, and the two
 // counts the top tiles show (worked out from the dates, not from the supplier's status word).
@@ -39,11 +40,26 @@ export const ROUTINE = /Analysts\/Institutional|Newspaper Publication|Trading Wi
 export function split(r: { description?: unknown; category?: unknown; symbol?: unknown }): { co: string; what: string } {
   const desc = String(r.description ?? "").trim(), cat = String(r.category ?? "").trim();
   const m = /^(.*?) has (?:informed|submitted to) the Exchange(?: about| regarding| that)?\s*(.*)$/is.exec(desc);
-  let what = m ? m[2].trim() : desc;
+  let what = unwrapQuotes(m ? m[2].trim() : desc);   // task #542: no wrapping quote marks
   const c = cat.toLowerCase();
   if (c && what.toLowerCase().startsWith(c) && what.length > c.length) what = what.slice(c.length).replace(/^[\s:,.-]+/, "");
   if (!what || what.toLowerCase() === c) what = "";
   return { co: m ? m[1].trim() : String(r.symbol ?? ""), what: what ? what.charAt(0).toUpperCase() + what.slice(1) : "" };
+}
+
+/** Task #542 (M24): a BSE-only company is filed under its six-digit BSE scrip code (530201, 538742), often with no name in the filing's text. */
+export const isBseCode = (s: unknown) => /^\d{6}$/.test(String(s ?? "").trim());
+/** Code (NSE symbol or BSE scrip code) to company name, from the site's company list (/api/stocks/search-index rows: [symbol, name, bse, ...]). */
+export function nameByCode(rows: readonly (readonly [string, string, string | null, ...unknown[]])[] | undefined): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const r of rows ?? []) { if (r[1]) { m.set(String(r[0]).toUpperCase(), r[1]); if (r[2]) m.set(String(r[2]), r[1]); } }
+  return m;
+}
+/** The company a filing is about: the name in its text, else the company list's name for its code ("" when neither knows it). */
+export function companyOf(r: { description?: unknown; category?: unknown; symbol?: unknown }, names: ReadonlyMap<string, string>): string {
+  const sym = String(r.symbol ?? "").trim(), co = split(r).co;
+  if (co && co !== sym) return co;
+  return names.get(sym.toUpperCase()) ?? "";
 }
 
 type Ipo = { start_date?: unknown; end_date?: unknown; ipo_status?: unknown };
@@ -60,21 +76,13 @@ export function ipoCounts(rows: readonly Ipo[], today: string): { open: number; 
   return { open, soon };
 }
 
-/** Results due in the next seven days (today included), and those after that. */
-export function resultCounts(rows: readonly { expected_result_date?: unknown }[], today: string): { week: number; later: number } {
-  const end = new Date(Date.parse(today + "T00:00:00Z") + 6 * 864e5).toISOString().slice(0, 10);
-  let week = 0, later = 0;
-  for (const r of rows) { const x = iso(r.expected_result_date); if (x.length !== 10 || x < today) continue; if (x <= end) week++; else later++; }
-  return { week, later };
-}
-
 /** Today in India, as yyyy-mm-dd. */
 export const todayIST = (now = new Date()) => new Date(now.getTime() + 5.5 * 3600e3).toISOString().slice(0, 10);
 
 /** The five sections, in the pack's order; the page opens on Announcements. Old addresses of the two removed calendars lead to their pages. */
 export const MK_TABS = [
   { id: "announcements", label: "Announcements" }, { id: "transcripts", label: "Call transcripts" }, { id: "indices", label: "Indices" },
-  { id: "valuations", label: "Index in detail" }, { id: "commodities", label: "Commodity indices" },
+  { id: "valuations", label: "Index in detail" }, { id: "commodities", label: "Commodities" },
 ] as const;
 export type MkTab = (typeof MK_TABS)[number]["id"];
 export const MOVED: Record<string, string> = { ipo: "/ipo", results: "/results" };

@@ -16,7 +16,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   apiSend: vi.fn(async (_m: string, p: string) => (p === "/api/me/all-investments" ? st.answer : p.startsWith("/api/visits/") ? { previous: st.visit } : {})),
   apiGet: vi.fn(async (p: string) => (p.startsWith("/api/discovery/changes") ? st.changes : { holdings: [] })) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (p: string) => (p === "gold" ? st.plan === "gold" : true), upgrade: vi.fn(), toast: vi.fn() }), TIER: { silver: { name: "Silver" }, gold: { name: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, usePlanLocked: () => false }));
 import { portfolio } from "../lib/portfolio";
 import { MyInvestmentsPage } from "../pages/MyInvestments";
 import { MI_STEPS, asOfParts, coLabel, miSince, moneyNote, miStepFromParam, miStepParam, movesX, riskSays, riskWord, sectorsCaption, swingWindows, viewCard } from "../lib/mi391";
@@ -109,9 +109,9 @@ describe("Top: four calm cards, Since your last visit, Data as of, the money box
   it("T2–T5: the cards' words", () => {
     const d = D();
     expect(viewCard("all", d)).toMatchObject({ k: "All together", x: "6 shares · 3 funds · 3 ETFs" });
-    expect(viewCard("equity", d).v).toBe("Prism 57 · moves 1.18×");
-    expect(viewCard("mf", d)).toMatchObject({ v: "Mutual Fund Score 66 · Average", x: "3 funds · moves 0.71× the Nifty 500" });
-    expect(viewCard("etf", d).v).toBe("0.31% a year · moves 0.86×");
+    expect(viewCard("equity", d).v).toBe("Prism 57 · Moves 1.18×");
+    expect(viewCard("mf", d)).toMatchObject({ v: "Mutual Fund Score 66 · Average", x: "3 funds · Moves 0.71× the Nifty 500" });
+    expect(viewCard("etf", d).v).toBe("0.31% a year · Moves 0.86×");
     const n = D(); n.byValue = false; n.missing = ["shares", "funds", "etfs"];
     const e = D(); e.byValue = false; e.missing = ["etfs"];
     expect(viewCard("all", e).x).toBe("6 shares · 3 funds · 3 ETFs; ETFs ⅓ until you add quantities");
@@ -136,11 +136,11 @@ describe("Top: four calm cards, Since your last visit, Data as of, the money box
   });
   it("T7: Data as of under the section bar", async () => {
     // developer file 41 v4 (A1): the sample's funds are on the NAV of 13 Nov, its shares and ETFs on the close of 14 Nov, so Data as of says each
-    expect(asOfParts(D(), 90)).toEqual([["Prices", "Shares and ETFs close of 14 Nov · funds NAV 13 Nov"], ["Fund and ETF holdings", "each file of 31 Oct 2026"], ["Filings", "the last 90 days"], ["Risk", "weekly prices, past year"]]);
+    expect(asOfParts(D(), 90)).toEqual([["Prices", "Shares and ETFs close of 14 Nov · Funds NAV 13 Nov"], ["Fund and ETF holdings", "each file of 31 Oct 2026"], ["Filings", "the last 90 days"], ["Risk", "weekly prices, past year"]]);
     mount(); await screen.findByText("Where your money sits");
     const p = document.querySelector(".mi391-asof")!;
     expect(p.previousElementSibling!.className).toContain("stb-wrap");
-    expect(p.textContent).toBe("Data as ofPrices Shares and ETFs close of 14 Nov · funds NAV 13 Nov·Fund and ETF holdings each file of 31 Oct 2026·Filings the last 90 days·Risk weekly prices, past year");
+    expect(p.textContent).toBe("Data as ofPrices Shares and ETFs close of 14 Nov · Funds NAV 13 Nov·Fund and ETF holdings each file of 31 Oct 2026·Filings the last 90 days·Risk weekly prices, past year");
   });
   it("T8, F3, F4: the big figure covers the holdings with a buy price; every holding with a quantity on its own line; the note in three sentences", async () => {
     const d = D(); d.byValue = false; d.missing = ["shares", "funds", "etfs"];
@@ -225,7 +225,7 @@ describe("Sections: names, Key figures questions, What changed, risk words, plan
     expect(fall.querySelector("h2 button.info")!.getAttribute("aria-label")).toBe("What is the fall picture?");
     expect(fall.querySelector(".sp-i")).toBeNull();
     // fault 12: the windows stated once, under the table (file 41, founder 26 Nov), never in the heading
-    expect(sec.querySelector(".mi391-win")!.textContent).toBe("Swing a year and worst fall from a high: Shares weekly, 2 years · funds and ETFs daily, 3 years");
+    expect(sec.querySelector(".mi391-win")!.textContent).toBe("Swing a year and worst fall from a high: Shares weekly, 2 years · Funds and ETFs daily, 3 years");
     expect(sec.querySelector("table thead .mi391-win")).toBeNull();
     expect(sec.querySelector("table")!.compareDocumentPosition(sec.querySelector(".mi391-win")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(sec.querySelector("tbody")!.textContent).not.toMatch(/\(\d\.\d y\)/);

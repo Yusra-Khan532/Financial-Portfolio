@@ -1,6 +1,7 @@
 """FII / DII flows: parsers against recorded real answers (tests/fixtures/flows), streaks, moods, periods, correlation, publish-time checks,
 the nightly job end to end against a fake of NSDL and the NSE archive serving the recordings, manual entry and the admin route."""
 import json
+import re
 import time
 from datetime import date
 from pathlib import Path
@@ -124,9 +125,11 @@ def test_periods_sum_only_what_every_session_has():
     assert p["r30"]["fii"] is None and p["r30"]["days"] == 5 and p["r365"]["fii"] is None            # fewer sessions than the window: counted, not summed
     assert flows.periods([], D(2026, 10, 7))[0]["days"] == 0
     m = flows.grouped(rows, "%Y-%m", "m")
-    assert m[0] == {"m": "2026-09", "fii": -50.0, "dii": None, "days": 2} and m[1]["days"] == 3
+    assert {k: m[0][k] for k in ("m", "fii", "dii", "days")} == {"m": "2026-09", "fii": -50.0, "dii": None, "days": 2} and m[1]["days"] == 3
     only_dii = [row(D(2026, 10, 1), -10.0, 20.0), row(D(2026, 10, 5), 30.0, 5.0)]
-    assert flows.grouped(only_dii, "%Y", "y") == [{"y": "2026", "fii": 20.0, "dii": 25.0, "days": 2}]
+    y = flows.grouped(only_dii, "%Y", "y")
+    assert len(y) == 1 and {k: y[0][k] for k in ("y", "fii", "dii", "days", "from", "to")} == {"y": "2026", "fii": 20.0, "dii": 25.0, "days": 2, "from": "2026-10-01", "to": "2026-10-05"}
+    assert y[0]["basis"].startswith("Sum of the daily net figures over 2 sessions, 1 Oct 2026 to 5 Oct 2026 (trade dates; cash market")      # task #564: every total says what it sums
 
 
 def test_a_window_that_starts_before_the_dii_report_gives_the_common_period_and_never_a_part_sum():
@@ -186,7 +189,7 @@ def fake_sites(down=False):
             return httpx.Response(503)
         state["gets" if req.method == "GET" else "posts"].append(str(req.url))
         u = req.url
-        if u.host == "www.nseindia.com":
+        if u.host == "www.nseindia.in":                                  # NSE serves the report from .in since Nov 2026
             return httpx.Response(200, text=text("nse_fiidii_2026-10-23.json")) if u.path == "/api/fiidiiTradeReact" else httpx.Response(403)
         assert req.headers["user-agent"].startswith("FinLit-data/1.0 (+https://finlitventures.com)")
         if u.host == "archives.nseindia.com":
@@ -233,6 +236,7 @@ async def fstore(monkeypatch):
         await conn.execute("DROP TABLE IF EXISTS flows_daily, flows_oi, flows_index, flows_meta")
         await conn.execute(sql)
         await conn.execute((Path(flows.__file__).parent / "migrations" / "058_flows_nse_source.sql").read_text())
+        await conn.execute((Path(flows.__file__).parent / "migrations" / "186_flows_nsdl_reporting.sql").read_text())
     await st.redis.flushdb()
     monkeypatch.setattr(flows, "PAUSE", 0)
     monkeypatch.setattr(flows, "OI_PAUSE", 0)
@@ -263,7 +267,7 @@ async def test_nightly_refresh_builds_and_serves_the_page(fstore):
             body = r.json()
             assert (await api.get("/api/flows", headers={"If-None-Match": r.headers["etag"]})).status_code == 304
     lt = body["latest"]
-    assert lt["d"] == "2026-10-23" and lt["fii"] == {"buy": 14445.54, "sell": 13557.89, "net": 887.65} and lt["dii"] == {"buy": 19232.31, "sell": 15996.95, "net": 3235.36}      # the exchange's figures win over NSDL's for the day
+    assert lt["d"] == "2026-10-23" and lt["fii"] == {"buy": 14445.54, "sell": 13557.89, "net": 887.65, "src": "nse"} and lt["dii"] == {"buy": 19232.31, "sell": 15996.95, "net": 3235.36, "src": "nse"}      # the exchange's figures win over NSDL's for the day
     assert lt["combinedNet"] == 4123.01 and lt["fiiShareOfSelling"] == round(13557.89 / (13557.89 + 15996.95), 4) and lt["mood"] == "Mild inflow"
     assert body["days"][-1]["d"] == "2026-10-23" and body["days"][0]["d"] == "2026-10-14"       # FII and DII start on the same day, NSDL's first DII report: earlier FII days are stored but not shown
     assert body["streaks"]["fii"]["side"] in ("selling", "buying") and body["streaks"]["dii"]["days"] >= 1
@@ -280,6 +284,33 @@ async def test_nightly_refresh_builds_and_serves_the_page(fstore):
     src = {s["id"]: s for s in body["sources"]}
     assert src["fii"]["status"] == "ok" and src["fii"]["lastDate"] == "2026-10-23" and src["dii"]["status"] == "ok" and src["participant-oi"]["status"] == "ok"
     assert src["nse-cash"]["status"] == "ok" and "manual" not in src and "not investment advice" in body["disclaimer"]
+    # task #542 item 91 and the follow-up: both source cards read "126 sessions from 1 Jun 2026 to 4 Dec 2026", the house date, never ISO ("2026-06-01"),
+    # which the live page still showed on the FPI Monitor and DII report cards
+    for k in ("fii", "dii"):
+        assert re.search(r"^\d+ sessions from \d{1,2} [A-Z][a-z]{2} \d{4} to 23 Oct 2026\. ", src[k]["note"]), src[k]["note"]
+        assert not re.search(r"\d{4}-\d{2}-\d{2}", src[k]["note"])
+    assert body["format"] == flows.FORMAT
+
+
+@pytest.mark.integration
+async def test_a_payload_stored_in_the_old_text_format_is_rebuilt_when_served(fstore):
+    """The fault seen live after the fix shipped: the page served the payload stored before it, with "126 sessions from 2026-06-01"."""
+    await flows.refresh(fstore, transport=fake_sites()[0], today=D(2026, 10, 23), nifty=nifty)
+    async with fstore.pool.acquire() as conn:
+        old = await flows.get_meta(conn, "payload")
+        old.pop("format")
+        for s_ in old["sources"]:
+            if s_["id"] in ("fii", "dii"):
+                s_["note"] = "126 sessions from 2026-06-01. NSDL compiles the day's figures."
+        await flows.set_meta(conn, "payload", old)
+    await fstore.redis.delete(flows.KEY)
+    app = client(fstore)
+    async with app.router.lifespan_context(app):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as api:
+            body = (await api.get("/api/flows")).json()
+    notes = [s_["note"] for s_ in body["sources"] if s_["id"] in ("fii", "dii")]
+    assert body["format"] == flows.FORMAT and len(notes) == 2
+    assert all(not re.search(r"\d{4}-\d{2}-\d{2}", n) and " to 23 Oct 2026. " in n for n in notes), notes
 
 
 @pytest.mark.integration

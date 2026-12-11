@@ -10,6 +10,8 @@ import { Insights, More } from "./EquityPack";
 import { averageLinkage, divKeyCards, effective, groupCard, heatOf, looserFamilies, pairsOf, sameVsDiff, sectorCards, sizeCards, sizeFigures, tiesOf, two, whereGrid, SIZES3, type Level, type Size3 } from "../../lib/eqDiv";
 import type { PageObject } from "../types";
 import "./div-pack.css";
+import { Icon } from "../../lib/icons";
+import { capFirst } from "../../lib/dots";
 
 /** A cell's shade: deeper with a closer link (0 to 1). Task #388 (file 36, F3): its figure takes the ink that reads better on that shade, dark #10201c or
  *  white, worked out for the light and the dark heat colours (--eqd-ink-l, --eqd-ink-d; div385.css picks one by theme). */
@@ -40,7 +42,7 @@ export function WideBox({ title, children }: { title: string; children: ReactNod
         {(wide || big) && <button type="button" className="eqd-xbtn" onClick={() => setBig(!big)}>{big ? "Close ✕" : "Expand ⤢"}</button>}
       </div>
       <div ref={box} className="eqd-wide-box" tabIndex={0} role="region" aria-label={title} onScroll={(e) => { const el = e.currentTarget; const m = el.scrollWidth - el.clientWidth; setPos(m > 0 ? (el.scrollLeft / m) * 100 : 0); }}>{children}</div>
-      {wide && !big && <label className="eqd-slide"><span className="sr-only">Scroll {title} sideways</span><span aria-hidden="true">◀</span><input type="range" min={0} max={100} value={Math.round(pos)} onChange={(e) => slide(+e.target.value)} /><span aria-hidden="true">▶</span></label>}
+      {wide && !big && <label className="eqd-slide"><span className="sr-only">Scroll {title} sideways</span><Icon name="chevronLeft" inline /><input type="range" min={0} max={100} value={Math.round(pos)} onChange={(e) => slide(+e.target.value)} /><Icon name="chevronRight" inline /></label>}
     </div>
   );
 }
@@ -71,11 +73,11 @@ export function WhereSitsGrid({ d, worth, onLine }: { d: DivInput; worth?: (s: s
           {r.cells.map((c) => { const m = mg?.cell(r.name, c.k), key = r.name + "|" + c.k, many = c.who.length > 5, open = openCells.has(key), shown = many && !open ? c.who.slice(0, 4) : c.who;
             const pct = money && m ? m.pct : c.pct, shade = money && m ? m.shade : Math.round(15 + (c.who.length / g.max) * 55);
             return <td key={c.k} className={c.who.length ? "" : "e"} style={c.who.length ? { background: `color-mix(in srgb, var(--eqd-sit) ${shade}%, var(--s1))` } : undefined}>
-              {c.who.length > 0 && <><span className="eqd-chips">{shown.map((s) => <span key={s} className="eqd-chip" title={`${d.nameOf(s)} · ${d.levelOf(s, "industry")}`}><i className={"b-" + (d.band(s) ?? "n")} aria-hidden="true" />{shortCo(d.nameOf(s), s)}</span>)}
+              {c.who.length > 0 && <><span className="eqd-chips">{shown.map((s) => <span key={s} className="eqd-chip" title={`${d.nameOf(s)} · ${capFirst(d.levelOf(s, "industry"))}`}><i className={"b-" + (d.band(s) ?? "n")} aria-hidden="true" />{shortCo(d.nameOf(s), s)}</span>)}
                 {many && <button type="button" className="eqd-chip eqv-chm" aria-expanded={open} onClick={() => toggleCell(key)}>{open ? "Fewer ▴" : `+${c.who.length - 4} more`}</button>}</span><small>{shareText(pct)}</small></>}</td>; })}
           <td className="eqd-of">{money && mg ? (() => { const x = mg.row(r.name); return <><b>{shareText(x.pct)}</b><span className="eqd-ob" aria-hidden="true"><i style={{ width: `${x.pct}%` }} /></span><small>{rowMoneyLine(r.n, x.v)}</small></>; })()
             : <><b>{shareText(r.pct)}</b><span className="eqd-ob" aria-hidden="true"><i style={{ width: `${r.pct}%` }} /></span><small>{countOf(r.n, "share")}</small></>}</td></tr>)}</tbody>
-        <tfoot><tr><th scope="row">All macro sectors</th>{g.cols.map((c) => <td key={c.k}><b>{countOf(c.n, "share")}</b> · {shareText(money && mg ? mg.col(c.k) : c.pct)}</td>)}<td><b>100%</b></td></tr></tfoot>
+        <tfoot><tr><th scope="row">All macro sectors</th>{g.cols.map((c) => <td key={c.k}><b>{countOf(c.n, "share")}</b> · {capFirst(shareText(money && mg ? mg.col(c.k) : c.pct))}</td>)}<td><b>100%</b></td></tr></tfoot>
       </table></FrozenTable>
       {d.gold && <p className="eqd-key"><span><i className="b-g" />Strong or Healthy Prism</span><span><i className="b-m" />Average</span><span><i className="b-b" />Weak</span><span><i className="b-n" />Not scored yet</span></p>}
       {g.noSize.length > 0 && <p className="sp-note">No size band yet for {g.noSize.map((s) => shortCo(d.nameOf(s), s)).join(", ")}: counted in the row total, not in a size column.</p>}
@@ -140,7 +142,7 @@ export function DivSubTabs({ d }: { d: DivInput }) {
   useEffect(() => { const on = (e: Event) => { const id = (e as CustomEvent<string>).detail, hit = SUBS.find((x) => x[1] === id); if (hit) setSub(hit[0]); }; addEventListener("eq-jump", on); return () => removeEventListener("eq-jump", on); }, []);
   return (
     <div className="eqd-subs" id="eq-moves">   {/* task #274 (change 17): one step, "How the list moves together", with the three ways as tabs */}
-      <p className="x2-k" aria-hidden="true">How the list moves together <small>{SUBS.length} ways to look · tap one</small></p>
+      <p className="x2-k" aria-hidden="true">How the list moves together <small>{SUBS.length} ways to look · Tap one</small></p>
       <div className="eqd-subbar" role="tablist" aria-label="How the list moves together">{SUBS.map(([k, , t, s], i) => <button key={k} type="button" role="tab" aria-selected={sub === k} aria-controls={"eqd-p-" + k} id={"eqd-t-" + k} onClick={() => setSub(k)}><span className="xn" aria-hidden="true">{i + 1}</span><b>{t}</b><small>{s}</small></button>)}</div>
       <div role="tabpanel" id={"eqd-p-" + sub} aria-labelledby={"eqd-t-" + sub}>
         {sub === "sectors" ? <SectorsPanel d={d} /> : sub === "groups" ? <GroupsPanel d={d} /> : <SizesPanel d={d} />}
@@ -170,8 +172,8 @@ function SectorsPanel({ d }: { d: DivInput }) {
       <div className="eqd-tools"><div className="eqd-seg" role="group" aria-label="Level"><button type="button" aria-pressed={lv === "macro"} onClick={() => { setLv("macro"); setPick(null); }}>Macro sector · {nMacro}</button><button type="button" aria-pressed={lv === "sector"} onClick={() => { setLv("sector"); setPick(null); }}>Sector · {nSec}</button></div></div>
       <div className="eqd-k3">
         <div className="eqd-kpi"><p className="sp-cap">Shares in the same {word}<Info about={`Shares in the same ${word}`} text={`The average correlation of every pair of your shares in the same ${word}.`} how="0 means no link; 1 means they move as one. Compare it with the next figure." /></p><b>{two(sd.same.avg)}</b>{cw(sd.same.avg)}<small>{countOf(sd.same.pairs, "pair")}</small></div>
-        <div className="eqd-kpi"><p className="sp-cap">Shares in different {word}s<Info about={`Shares in different ${word}s`} text={`The average correlation of every pair of your shares in two different ${word}s.`} how={`Well below the same-${word} figure: the ${word}s spread the list. Close to it: they move much alike.`} /></p><b>{two(sd.diff.avg)}</b>{cw(sd.diff.avg)}<small>{countOf(sd.diff.pairs, "pair")}{sd.same.avg != null && sd.diff.avg != null ? (Math.abs(sd.same.avg - sd.diff.avg) < 0.1 ? ` · close to the same-${word} figure` : ` · well below the same-${word} figure`) : ""}</small></div>
-        <div className="eqd-kpi"><p className="sp-cap">Goes its own way most<Info about={`The ${word} that goes its own way most`} text={`The ${word} whose shares move least with the rest of your list.`} how="The figure under it is its average correlation with the rest: the lower, the more it goes its own way." /></p><b className="eqd-serif">{ties[0]?.name ?? "–"}</b><small>{ties[0] ? `${two(ties[0].avg)} with the rest of the list · ${corrWord(ties[0].avg)} linked` : `Needs two or more ${word}s.`}</small></div>
+        <div className="eqd-kpi"><p className="sp-cap">Shares in different {word}s<Info about={`Shares in different ${word}s`} text={`The average correlation of every pair of your shares in two different ${word}s.`} how={`Well below the same-${word} figure: the ${word}s spread the list. Close to it: they move much alike.`} /></p><b>{two(sd.diff.avg)}</b>{cw(sd.diff.avg)}<small>{countOf(sd.diff.pairs, "pair")}{sd.same.avg != null && sd.diff.avg != null ? (Math.abs(sd.same.avg - sd.diff.avg) < 0.1 ? ` · Close to the same-${word} figure` : ` · Well below the same-${word} figure`) : ""}</small></div>
+        <div className="eqd-kpi"><p className="sp-cap">Goes its own way most<Info about={`The ${word} that goes its own way most`} text={`The ${word} whose shares move least with the rest of your list.`} how="The figure under it is its average correlation with the rest: the lower, the more it goes its own way." /></p><b className="eqd-serif">{ties[0]?.name ?? "–"}</b><small>{ties[0] ? `${two(ties[0].avg)} with the rest of the list · ${capFirst(corrWord(ties[0].avg))} linked` : `Needs two or more ${word}s.`}</small></div>
       </div>
       <div className="eqd-two">
         <div>
@@ -184,8 +186,8 @@ function SectorsPanel({ d }: { d: DivInput }) {
                   : <button type="button" style={self ? undefined : shade(x.avg)} aria-pressed={!!pick && ((pick[0] === r && pick[1] === c) || (pick[0] === c && pick[1] === r))} aria-label={corrCellLabel(r, c, x.avg)} title={corrCellLabel(r, c, x.avg)} onClick={() => setPick([r, c])}>{two(x.avg)}</button>}</td>; })}</tr>)}</tbody></table></FrozenTable>
           </GridFold>
           <div className="eqd-reader" aria-live="polite"><h3 className="eqd-h3">Read a cell<Info about={`Read a cell of the ${word} grid`} text="The pair you tapped in the grid, in words." how="Tap any cell in the grid; this box says how closely those two move and how many pairs of shares the figure rests on." /></h3>
-            {pick && sel?.avg != null ? <p><b>{pick[0] === pick[1] ? `Inside ${pick[0]}` : `${pick[0]} · ${pick[1]}`}: {two(sel.avg)}</b>. Across {countOf(sel.pairs, "pair")} of shares, they are {corrWord(sel.avg)} linked.</p> : null}
-            <dl><div><dt>Strongest link</dt><dd>{hi[0] ? `${hi[0].a} · ${hi[0].b} ${corrText(hi[0].avg)}` : "–"}</dd></div><div><dt>Weakest link</dt><dd>{hi.length ? `${hi[hi.length - 1].a} · ${hi[hi.length - 1].b} ${corrText(hi[hi.length - 1].avg)}` : "–"}</dd></div><div><dt>Typical pair in your list</dt><dd>{typical == null ? "–" : corrText(typical)}</dd></div></dl></div>
+            {pick && sel?.avg != null ? <p><b>{pick[0] === pick[1] ? `Inside ${pick[0]}` : `${pick[0]} · ${capFirst(pick[1])}`}: {two(sel.avg)}</b>. Across {countOf(sel.pairs, "pair")} of shares, they are {corrWord(sel.avg)} linked.</p> : null}
+            <dl><div><dt>Strongest link</dt><dd>{hi[0] ? `${hi[0].a} · ${capFirst(hi[0].b)} ${corrText(hi[0].avg)}` : "–"}</dd></div><div><dt>Weakest link</dt><dd>{hi.length ? `${hi[hi.length - 1].a} · ${capFirst(hi[hi.length - 1].b)} ${corrText(hi[hi.length - 1].avg)}` : "–"}</dd></div><div><dt>Typical pair in your list</dt><dd>{typical == null ? "–" : corrText(typical)}</dd></div></dl></div>
         </div>
         <div>
           <h3 className="eqd-h3">Tied to the rest of your list<Info about={`Each ${word} tied to the rest of your list`} text={`Each ${word}'s shares against every share outside it: their average correlation.`} how="A short bar moves least with the rest and steadies the list most; a long bar moves with it." /></h3>
@@ -220,15 +222,15 @@ function GroupsPanel({ d }: { d: DivInput }) {
           <div className="eqd-kpi"><p className="sp-cap">{countOf(inGroup, "grouped share")} count as</p><b>about {Math.round(bets)} {Math.round(bets) === 1 ? "bet" : "bets"}</b><small>for spreading risk</small></div>
         </div>
         <div className="eqd-gcards">{first.map((g) => <div key={g.letter} className={"eqd-gcard" + (g.cross ? " x" : "")}>
-          <p className="eqd-gh"><b>{countOf(g.members.length, "share")} · {corrText(g.avg_corr)} on average</b><span className={"eqd-xb" + (g.cross ? "" : " s")}>{g.cross ? "Crosses sectors" : "One sector"}</span></p>
-          <p className="eqd-gchips">{g.members.map((m) => <span key={m} className="eqd-chip" title={`${d.nameOf(m)} · ${d.levelOf(m, "industry")}`}><i className={"b-" + (d.band(m) ?? "n")} aria-hidden="true" />{lab(m)}</span>)}</p>
+          <p className="eqd-gh"><b>{countOf(g.members.length, "share")} · {capFirst(corrText(g.avg_corr))} on average</b><span className={"eqd-xb" + (g.cross ? "" : " s")}>{g.cross ? "Crosses sectors" : "One sector"}</span></p>
+          <p className="eqd-gchips">{g.members.map((m) => <span key={m} className="eqd-chip" title={`${d.nameOf(m)} · ${capFirst(d.levelOf(m, "industry"))}`}><i className={"b-" + (d.band(m) ?? "n")} aria-hidden="true" />{lab(m)}</span>)}</p>
           <p className="eqd-gsec">{g.name}</p>
           <p className="eqd-gfacts"><span>Counts as about <b>{g.bets.toFixed(1)}</b> {g.bets < 1.95 ? "bet" : "bets"}</span>{g.cross && g.withOwn != null && <span>With own sector: <b>{corrText(g.withOwn)}</b></span>}{g.sizeWord && <span>{g.sizeWord}</span>}</p>
         </div>)}</div>
         {shown.length > 6 && <button type="button" className="eq-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? "Show fewer groups ▴" : `Show ${shown.length - 6} more ${shown.length - 6 === 1 ? "group" : "groups"} ▾`}</button>}
         {!shown.length && <p className="sp-note">{f === "cross" ? "No group crosses sectors." : "No group sits inside one sector."}</p>}
         <details className="eqd-fam"><summary><b>Looser families</b><Info about="Looser families" text="Wider groups that join up when the net widens: shares that average 0.35 or more with each other." how="Each family joins two or more of the groups above, or a group and other shares. They move together less tightly than a group." /><span className="eqd-mute">{fam.length ? `${fam.length} wider ${fam.length === 1 ? "group" : "groups"} that join up when the net widens` : "None: the groups stay apart even with a wider net"} · Show ▾</span></summary>
-          {fam.map((x, i) => <p key={i} className="eqd-famr"><b>{countOf(x.members.length, "share")}</b> · <More names={x.members.map(lab)} show={8} /> <span className="eqd-mute">· joins {x.joins} {x.joins === 1 ? "group" : "groups"}</span></p>)}</details>
+          {fam.map((x, i) => <p key={i} className="eqd-famr"><b>{countOf(x.members.length, "share")}</b> · <More names={x.members.map(lab)} show={8} /> <span className="eqd-mute">· Joins {x.joins} {x.joins === 1 ? "group" : "groups"}</span></p>)}</details>
       </>}
     </Section>
   );
@@ -287,8 +289,8 @@ export function ShareGrid({ d, eff }: { d: DivInput; /** task #385 (open item 7)
         <label className="eqd-tgl"><input type="checkbox" checked={crossOnly} onChange={(e) => setCrossOnly(e.target.checked)} /> Only pairs across sectors</label></div>
       {/* task #388 (file 36, change 9): open at any size unless the member hid it (remembered with the account); Expand ⤢ shows it on its own screen */}
       <GridFold rows={N} what={`every pair of your ${countOf(N, "share")}, ${P.toLocaleString("en-IN")} in all`} remember="eq:grid"
-        expand={{ title: "Share by share", line: `Every pair of your ${countOf(N, "share")} · darker cells move together more` }} big={grid(true)}>
-        <FrozenTable label={`Share by share · ${countOf(N, "share")}`} className="eqv-frz">{grid(false)}</FrozenTable>
+        expand={{ title: "Share by share", line: `Every pair of your ${countOf(N, "share")} · Darker cells move together more` }} big={grid(true)}>
+        <FrozenTable label={`Share by share · ${capFirst(countOf(N, "share"))}`} className="eqv-frz">{grid(false)}</FrozenTable>
         <p className="eqd-key2"><span>Independent</span><i aria-hidden="true" /><span>Move as one</span><span>· Tap a cell for the pair, or a name for that share</span></p>
       </GridFold>
       <ReadPanel order={p.order} corrOf={c} rest={rest} sectorOf={of} label={lab} pick={pick} onPick={setPick} secRows={secRows} typical={typical} dot={dot} weeks={p.weeks} />
