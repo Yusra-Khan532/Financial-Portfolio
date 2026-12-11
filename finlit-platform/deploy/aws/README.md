@@ -78,8 +78,8 @@ Then upload the NSE folder and switch the job on (`SECTORS_ENABLED=1` in `/opt/f
 
 The dumps are copies for recovery only, and they were the largest thing on the live disk that the site never reads (7 GB of 33 GB on 11 Dec 2026). Once
 `BACKUP_REMOTE` is set, `auto-deploy.sh` copies every dump to the other server once an hour (also while deploys are paused), checks each copy's SHA-256 there,
-and only then removes it here, always keeping the newest `BACKUP_LOCAL_KEEP` (2) here so a quick restore needs no network. The other server keeps 30 days
-(`BACKUP_REMOTE_KEEP_DAYS`); its newest dump is never removed. A copy there that no longer matches is never a reason to remove anything here: it is copied again.
+and only then removes it here, always keeping the newest `BACKUP_LOCAL_KEEP` (2) here so a quick restore needs no network. The other server keeps 14 days
+(`BACKUP_REMOTE_KEEP_DAYS`): the newest day up to 3 dumps, every earlier day only its newest; its newest dump is never removed. A copy there that no longer matches is never a reason to remove anything here: it is copied again.
 
 Once, in this order (`ubuntu` on both servers):
 1. Live server: `ssh-keygen -t ed25519 -N "" -C finlit-backup -f ~/.ssh/finlit_backup`, then `cat ~/.ssh/finlit_backup.pub`.

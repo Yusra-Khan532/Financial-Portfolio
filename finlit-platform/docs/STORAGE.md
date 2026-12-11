@@ -18,7 +18,7 @@ The production server has one 40 GB disk for everything: the database, its backu
 
 `deploy/aws/backup.sh` takes a backup every night at 02:00 IST and before every automatic deploy. **Today keeps its newest 3** (each deploy of the day can still be undone); **every earlier day keeps only its newest 1**; nothing older than 7 days stays; at most 14 in all; the newest is never removed. Checked by `deploy/aws/test-backup-prune.sh` (CI). The backups are copies for recovery only: nothing on the site or in the jobs reads them.
 
-Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 30 days. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
+Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 14 days (the newest day up to 3 dumps, every earlier day its newest), about 14 GB. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
 
 ## Build cache
 

@@ -9,7 +9,8 @@
 #   BACKUP_REMOTE=ubuntu@10.0.0.5:/srv/finlit-backups   the other server and its folder (made once: deploy/aws/README.md, "Backups on another server")
 #   BACKUP_SSH_KEY=/home/ubuntu/.ssh/finlit_backup      the key that may log in there (the default)
 #   BACKUP_LOCAL_KEEP=2                                 the newest dumps that always stay here as well (the default; at least 1)
-#   BACKUP_REMOTE_KEEP_DAYS=30                          the other server keeps 30 days (the default); its newest dump is never removed
+#   BACKUP_REMOTE_KEEP_DAYS=14                          the other server keeps 14 days (the default): the newest day up to 3 dumps, every earlier
+#                                                       day its newest only (as backup.sh does here); its newest dump is never removed
 #
 # Safety: a dump is streamed to a .part file there, its SHA-256 is compared with the one here, and only then renamed and given a .sha256 file. A dump is
 # removed here only when its copy there is read again and has the same SHA-256 at that moment, and never one of the newest BACKUP_LOCAL_KEEP. A dump that is
@@ -37,9 +38,9 @@ envval() {  # a setting: the environment first (tests), else the env file (last 
 REMOTE="$(envval BACKUP_REMOTE)"
 KEY="$(envval BACKUP_SSH_KEY)"; KEY="${KEY:-$HOME/.ssh/finlit_backup}"
 KEEP="$(envval BACKUP_LOCAL_KEEP)"; KEEP="${KEEP:-2}"
-RDAYS="$(envval BACKUP_REMOTE_KEEP_DAYS)"; RDAYS="${RDAYS:-30}"
+RDAYS="$(envval BACKUP_REMOTE_KEEP_DAYS)"; RDAYS="${RDAYS:-14}"
 [[ "$KEEP" =~ ^[0-9]+$ ]] && [ "$KEEP" -ge 1 ] || KEEP=2
-[[ "$RDAYS" =~ ^[0-9]+$ ]] && [ "$RDAYS" -ge 1 ] || RDAYS=30
+[[ "$RDAYS" =~ ^[0-9]+$ ]] && [ "$RDAYS" -ge 1 ] || RDAYS=14
 
 if [ -z "$REMOTE" ]; then
   [ "${1:-copy}" = status ] && echo "off: BACKUP_REMOTE is not set in $ENV_FILE (deploy/aws/README.md, \"Backups on another server\")"
@@ -82,7 +83,7 @@ cmd_copy() {
   mkdir -p "$STATE"; exec 7>"$STATE/offsite.lock"; flock -n 7 || { log "another copy is running"; exit 0; }
   R "mkdir -p '$RDIR'" </dev/null || die "cannot reach $RHOST (key $KEY): see deploy/aws/README.md, \"Backups on another server\""
   local here n=0 f kept=0 freed=0
-  here="$(dumps_here)"; [ -n "$here" ] || { log "no dumps here yet"; return 0; }
+  here="$(dumps_here)"; [ -n "$here" ] || log "no dumps here yet"
   # oldest first: the space the oldest copies hold here is given back first
   for f in $(printf '%s\n' "$here" | sort); do copy_one "$f" || true; done
   # thin here: keep the newest KEEP; remove an older one only when its copy there, read again now, has the same checksum
@@ -98,10 +99,11 @@ cmd_copy() {
       if [ -n "$b" ] && [ "$a" != "$b" ]; then R "rm -f '$RDIR/$f.sha256'" </dev/null || true; log "$f: the copy there no longer matches; copied again next run"; fi
     fi
   done
-  # the other server keeps RDAYS days; its newest dump is never removed
-  local newest old; newest="$(dumps_there | head -n 1)"
-  old="$(R "find '$RDIR' -maxdepth 1 -name 'finlit-*.dump' -mtime +$((RDAYS - 1))" </dev/null 2>/dev/null | sed 's#.*/##' | grep -E '^finlit-[0-9_-]+\.dump$' || true)"
-  for f in $old; do [ "$f" = "$newest" ] || R "rm -f '$RDIR/$f' '$RDIR/$f.sha256'" </dev/null; done
+  # the other server, by the date in each name: the newest day keeps up to 3, every earlier day only its newest (the state at the end of that day, as
+  # backup.sh does here), nothing older than RDAYS days; its newest dump is never removed. A day of deploys can make 5 dumps of about 1 GB each.
+  local cutoff; cutoff="$(date -u -d "$RDAYS days ago" +%F)"
+  dumps_there | awk -v cut="$cutoff" '{ d = substr($0, 8, 10); if (NR == 1) { top = d; next } if (d < cut || ++c[d] > (d == top ? 2 : 1)) print }' |
+    while read -r f; do R "rm -f '$RDIR/$f' '$RDIR/$f.sha256'" </dev/null || true; done
   log "done: $kept kept here, $freed removed here, $(dumps_there | wc -l | tr -d ' ') on the other server"
 }
 
