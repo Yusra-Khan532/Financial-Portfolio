@@ -263,7 +263,8 @@ async def test_merge_keeps_editors_values_and_folds_official_meetings(store):  #
 
 
 def _transport(calls, nasdaq=None, pages=True, nasdaq_fail=False):
-    """Recorded answers by exact host; Nasdaq's day from the `date` query (the 4 Dec file, or `nasdaq` {day: rows}); empty days otherwise."""
+    """Recorded answers by exact host; Nasdaq's day from the `date` query (the 4 Dec file, or `nasdaq` {day: rows}); empty days otherwise; the
+    stand-in calendar's week of 6-12 Dec (task #654) from nfs.faireconomy.media."""
     def h(req: httpx.Request):
         host = req.url.host
         calls.append((host, req.url.params.get("date")))
@@ -278,6 +279,8 @@ def _transport(calls, nasdaq=None, pages=True, nasdaq_fail=False):
             return httpx.Response(200, json={"data": {"rows": []}})
         if not pages:
             return httpx.Response(503)
+        if host == "nfs.faireconomy.media":
+            return httpx.Response(200, text=_fix("ff_thisweek_20261211.json"))
         if host == "www.federalreserve.gov":
             return httpx.Response(200, text=_fix("fomc.html"))
         if host == "www.ecb.europa.eu":
@@ -299,7 +302,7 @@ async def test_the_job_full_read_then_a_release_window(store):  # noqa: F811
     async with httpx.AsyncClient(transport=_transport(calls)) as c:
         out = await C.refresh(store, now=now, http=Http(client=c, gap_s=0))
     assert out["status"] == "ok" and out["days"] == 15 and out["official"] == {"fomc-calendar": 10, "ecb-mpm-calendar": 17, "boj-mpm-schedule": 10}, out   # meetings from 60 days back
-    assert out["nowcasts"] == 12 and out["requests"] == 19
+    assert out["nowcasts"] == 12 and out["requests"] == 20 and out["standin"] == 102 and out["via"] == "direct"
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM econ_events WHERE source_id = 'nasdaq-econ-calendar'") == 54
         health = {r["id"]: r for r in await conn.fetch("SELECT id, last_success_at, last_error FROM world_sources WHERE id = ANY($1::text[])",
@@ -326,7 +329,7 @@ async def test_the_job_full_read_then_a_release_window(store):  # noqa: F811
         out = await C.refresh(store, now=due + timedelta(minutes=10), http=Http(client=c, gap_s=0))
     assert calls == [("api.nasdaq.com", "2026-12-08")] and out["windows"] == ["2026-12-08"]
     async with store.pool.acquire() as conn:
-        r = await conn.fetchrow("SELECT * FROM econ_events WHERE code = 'us-core-cpi'")
+        r = await conn.fetchrow("SELECT * FROM econ_events WHERE code = 'us-core-cpi' AND key LIKE 'nasdaq:%'")   # the stand-in's week has its own CPI rows
         assert r["actual"] == "0.4%" and r["status"] == "released" and r["values_at"] == due + timedelta(minutes=10)
     assert await C.has_work(store, due + timedelta(minutes=15)) is False
     await _reset(store)

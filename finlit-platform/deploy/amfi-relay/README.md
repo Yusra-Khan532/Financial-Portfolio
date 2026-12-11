@@ -58,3 +58,21 @@ The held job tries again by itself. Run it at once on the server:
 ```bash
 docker exec finlit-jobs-1 python -m finlit.worker refresh-flows --only nse
 ```
+
+## 11 Dec 2026: Nasdaq's economic calendar (task #654)
+
+`api.nasdaq.com` gives the AWS server no answer at all (the `world_calendar` lane read "Nasdaq economic calendar has not given a good read yet
+(no answer within 15 s)"), so the economic calendar had no actual, consensus or previous figures from it. Now:
+- **The worker** also answers `GET /fetch?u=https://api.nasdaq.com/api/calendar/economicevents?date=<day>`: that exact host (no other
+  subdomain), that one path, GET only, same `X-Relay-Key`. It sends the server's own User-Agent (`FinLit/1.0 ...`, forwarded as
+  `X-Fwd-User-Agent`), never a browser's, and follows a redirect only to the same host and path. Every other Nasdaq address answers 404.
+- **The server** (`world/calendar.py`) asks Nasdaq directly first; when a day gets no answer (or 403 / 429) and the relay is set, it asks the
+  same address through the relay, and the rest of that run's days go to the relay at once. An answer counts only when the worker wrote it
+  (`X-Relay`) without `X-Relay-Error`; the rows stay Nasdaq's. The calendar also has a stand-in that needs no relay (the ForexFactory weekly
+  calendar), so the lane does not wait on this step.
+
+**Owner step (once):** Cloudflare > Workers & Pages > `finlit-amfi-relay` > Edit code > replace everything with the new `worker.js` > Deploy.
+No server change: it uses `EXCHANGE_RELAY_URL` / `EXCHANGE_RELAY_KEY`, else `AMFI_RELAY_URL` / `AMFI_RELAY_KEY`, as before.
+Until then the relay answers Nasdaq addresses with 404 "host not allowed", which the server reads as the relay not reaching Nasdaq.
+**Not guaranteed:** Nasdaq may refuse Cloudflare's addresses or a non-browser User-Agent too; the job then says so on the register row
+`nasdaq-econ-calendar` and the stand-in keeps the calendar's forecasts and priors current.

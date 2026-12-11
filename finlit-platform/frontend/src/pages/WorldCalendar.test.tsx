@@ -31,6 +31,10 @@ const EVENTS: CalEvent[] = [
     prior: null, priorWhy: "Not given by the source", forecast: null, forecastWhy: "No consensus from Nasdaq and no nowcast for this release" }),
   ev({ id: 5, key: "e", country: "IN", countryName: "India", code: "in-cpi", title: "CPI (YoY)", day: "2026-12-12", ist: "Sat 12 Dec, 16:00 IST", time: "16:00",
     forecast: null, forecastWhy: "No consensus from Nasdaq, and no survey median entered for this release yet", prior: null, priorWhy: "Not given by the source" }),
+  // task #654: a Nasdaq row whose forecast and prior Nasdaq left blank, filled from the ForexFactory stand-in, each naming its source
+  ev({ id: 6, key: "f", code: "us-claims", title: "Initial Jobless Claims", importance: 2, importanceLabel: "Medium for India", category: "jobs", categoryLabel: "Jobs",
+    actual: "188K", actualWhy: null, prior: "181K", priorSource: "ForexFactory",
+    forecast: { value: "192K", kind: "consensus", label: "Forecast", source: "ForexFactory", asOf: "2026-12-09", url: null } }),
 ];
 const VIEW: CalendarView = {
   from: "2026-12-08", to: "2026-12-21", today: "2026-12-09", events: EVENTS,
@@ -56,7 +60,7 @@ const VIEW: CalendarView = {
         why: "No close stored yet; the world-markets job loads the figures every hour.", driver: "gold", driverName: "Gold", driverHref: "/world/drivers/gold", angle: "India imports most of its gold." }],
   },
   sources: [{ id: "nasdaq-econ-calendar", name: "Nasdaq economic calendar", credit: "Source: Nasdaq economic calendar.", url: "https://www.nasdaq.com/", state: "failing", lastSuccess: null }],
-  ran: "2026-12-09T01:00:00+00:00", fullAt: "2026-12-09T01:00:00+00:00", problems: [], timeNote: "Times are in IST (India Standard Time), converted from each source's own clock.",
+  ran: "2026-12-09T01:00:00+00:00", fullAt: "2026-12-09T01:00:00+00:00", fullBy: "the ForexFactory weekly calendar (standing in for Nasdaq)", problems: [], timeNote: "Times are in IST (India Standard Time), converted from each source's own clock.",
   disclaimer: "It is not a recommendation. Information only, not investment advice.", builtAt: "2026-12-09T02:00:00+00:00",
 };
 
@@ -121,6 +125,12 @@ describe("Economic calendar (Part 8)", () => {
     const sat = screen.getByRole("heading", { name: /Saturday 12 Dec/ }).closest("section")!;
     expect(within(sat).getByText(/no survey median entered for this release yet/)).toBeTruthy();
     expect(within(sat).getByText("Not given by the source")).toBeTruthy();
+    // task #654: the stand-in's figures on a Nasdaq row name their own source, and the page says which calendar gave the last full read
+    const claims = within(thu).getByText("Initial Jobless Claims").closest("tr")!;
+    expect(within(claims).getByText("from ForexFactory")).toBeTruthy();
+    expect(within(claims).getByText("192K")).toBeTruthy();
+    expect(within(claims).getAllByText(/ForexFactory/).length).toBe(2);                  // the forecast cell's source and the prior's
+    expect(screen.getByText(/Last full read .*, from the ForexFactory weekly calendar \(standing in for Nasdaq\)\./)).toBeTruthy();
     // by default only medium and high for India: the South African row (low) waits behind "All"
     expect(screen.queryByText("S&P Global Manufacturing PMI")).toBeNull();
   });

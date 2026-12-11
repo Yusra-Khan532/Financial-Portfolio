@@ -79,6 +79,7 @@ A = dict(
 EVENTS: Tuple[Tuple, ...] = (
     # ------------------------------------------------------------------ central banks
     ("US", ("interest rate decision",), (), "us-fomc", "policy", 3, "us-fed", "cb-rate-decision", A["fed"], None),
+    ("US", ("federal funds rate",), (), "us-fomc", "policy", 3, "us-fed", "cb-rate-decision", A["fed"], None),    # the stand-in's name (task #654)
     ("US", ("fomc", "minutes"), (), "us-fomc-minutes", "policy", 2, "us-fed", "cb-guidance", A["fed_speech"], None),
     ("US", ("fomc", "statement"), (), "us-fomc", "policy", 3, "us-fed", "cb-rate-decision", A["fed"], None),
     ("US", ("fed chair",), (), "us-fed-speech", "speech", 2, "us-fed", "cb-guidance", A["fed_speech"], None),
@@ -91,10 +92,13 @@ EVENTS: Tuple[Tuple, ...] = (
     ("IN", ("cash reserve ratio",), (), "in-rbi-crr", "policy", 2, "rbi-policy", "cb-liquidity", A["rbi_crr"], None),
     ("IN", ("rbi", "minutes"), (), "in-rbi-minutes", "policy", 2, "rbi-policy", "cb-guidance", A["rbi"], None),
     ("EA", ("deposit facility rate",), (), "ea-ecb", "policy", 3, "broad-dollar", "cb-rate-decision", A["ecb"], None),
+    ("EA", ("main refinancing rate",), (), "ea-ecb", "policy", 3, "broad-dollar", "cb-rate-decision", A["ecb"], None),   # the stand-in's name
     ("EA", ("interest rate decision",), (), "ea-ecb", "policy", 3, "broad-dollar", "cb-rate-decision", A["ecb"], None),
     ("EA", ("ecb", "press conference"), (), "ea-ecb-press", "policy", 2, "broad-dollar", "cb-guidance", A["ecb"], None),
     ("EA", ("lagarde",), (), "ea-ecb-speech", "speech", 1, "broad-dollar", "cb-guidance", A["ecb"], None),
+    ("GB", ("official bank rate",), (), "gb-boe", "policy", 2, "broad-dollar", "cb-rate-decision", A["boe"], None),   # the stand-in's name
     ("GB", ("interest rate decision",), (), "gb-boe", "policy", 2, "broad-dollar", "cb-rate-decision", A["boe"], None),
+    ("JP", ("boj policy rate",), (), "jp-boj", "policy", 3, "broad-dollar", "cb-rate-decision", A["boj"], None),   # the stand-in's name
     ("JP", ("interest rate decision",), (), "jp-boj", "policy", 3, "broad-dollar", "cb-rate-decision", A["boj"], None),
     ("JP", ("boj", "outlook report"), (), "jp-boj-outlook", "policy", 2, "broad-dollar", "cb-guidance", A["boj"], None),
     ("CN", ("loan prime rate",), ("5y",), "cn-lpr", "policy", 2, "base-metals", "cb-rate-decision", A["pboc"], None),
@@ -139,12 +143,14 @@ EVENTS: Tuple[Tuple, ...] = (
     ("DE", ("pmi",), (), "de-pmi", "pmi", 1, "it-peers", "pmi-data", A["ea_data"], None),
     ("FR", ("pmi",), (), "fr-pmi", "pmi", 1, "it-peers", "pmi-data", A["ea_data"], None),
     # ------------------------------------------------------------------ jobs
+    ("US", ("non-farm employment change",), ("adp",), "us-payrolls", "jobs", 3, "us-fed", "jobs-data", A["us_jobs"], None),   # the stand-in's name
     ("US", ("nonfarm payrolls",), (), "us-payrolls", "jobs", 3, "us-fed", "jobs-data", A["us_jobs"], None),
     ("US", ("unemployment rate",), (), "us-unemployment", "jobs", 3, "us-fed", "jobs-data", A["us_jobs"], None),
     ("US", ("average hourly earnings",), (), "us-earnings", "jobs", 2, "us-fed", "jobs-data", A["us_jobs"], None),
     ("US", ("jolts",), (), "us-jolts", "jobs", 2, "us-fed", "jobs-data", A["us_jobs"], None),
     ("US", ("adp",), (), "us-adp", "jobs", 2, "us-fed", "jobs-data", A["us_jobs"], None),
     ("US", ("initial jobless claims",), (), "us-claims", "jobs", 2, "us-yields", "jobs-data", A["us_claims"], None),
+    ("US", ("unemployment claims",), (), "us-claims", "jobs", 2, "us-yields", "jobs-data", A["us_claims"], None),   # the stand-in's name
     ("US", ("jobless claims",), (), "us-claims-other", "jobs", 1, "us-yields", "jobs-data", A["us_claims"], None),
     ("US", ("challenger",), (), "us-challenger", "jobs", 1, "us-yields", "jobs-data", A["us_claims"], None),
     # ------------------------------------------------------------------ growth and output
