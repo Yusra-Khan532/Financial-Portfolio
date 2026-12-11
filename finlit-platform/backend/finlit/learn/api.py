@@ -28,7 +28,7 @@ from .. import flows as flows_mod
 from .. import p2a_flags
 from ..auth.routes import Ctx, fail, secure_ctx
 from ..auth.service import current
-from . import access, chunker, content, live, tree
+from . import access, chunker, content, live, loader, tree
 
 router = APIRouter(prefix="/api/learn")
 FLAG = "learn_docs"
@@ -57,6 +57,16 @@ async def _open(request: Request) -> Ctx:
 def _published(d: Dict[str, Any]) -> Optional[str]:
     """The address a doc opens at, or None when it is not published yet (Phase 2 and 3)."""
     return (d.get("canonical") or d["slug"]) if d.get("phase") == 1 else None
+
+
+def _coming(d: Dict[str, Any]) -> bool:
+    """A published sector-family doc whose text is not loaded yet (rework point 3): the hub lists it as "Coming", without a link."""
+    return d["family"] == "A" and d.get("phase") == 1 and not content.written(d["doc_id"])
+
+
+def _hub_to(d: Dict[str, Any]) -> Optional[str]:
+    """The address the hub links a doc to: none for a doc that is not published, or is "Coming"."""
+    return None if _coming(d) else _published(d)
 
 
 def _nearest(doc_id: str) -> Optional[Dict[str, Any]]:
@@ -133,6 +143,14 @@ class Sources:
         self._f: Any = ...
         self.b = live.board()
         self.rot = live.rotation()
+        self._sb: Any = ...
+
+    @property
+    def sb(self):
+        """Sector Pulse's Sectors view, read once and only when a sector doc asks (rework point 4)."""
+        if self._sb is ...:
+            self._sb = live.sector_board()
+        return self._sb
 
     async def macro(self):
         if self._m is ...:
@@ -172,8 +190,12 @@ async def counts_by_doc(conn) -> Dict[str, int]:
 async def block(kind: str, d: Dict[str, Any], src: Sources, plan: str, ctx: Ctx, last: Optional[datetime]) -> Any:
     conn = src.conn
     if kind == "t1_glance":
-        return {"companies": await live.company_count(conn, d), "state": live.state_for(d, src.b), "rotation": live.rotation_point(d, src.rot),
-                "level": d["level"]}
+        out = {"companies": await live.company_count(conn, d), "state": live.state_for(d, src.b, src.sb if d["level"] == "sector" else None),
+               "rotation": live.rotation_point(d, src.rot), "level": d["level"]}
+        if d["level"] == "sector":             # rework point 4: a sector reads its own Pulse row and lists its industries' rotation positions
+            out["rotations"] = live.rotation_industries(d, src.rot)
+            out["rotation_date"] = (src.rot or {}).get("date")
+        return out
     if kind == "changes":
         rows = await _changes(conn, [d["doc_id"]], last)
         return {"rows": rows, "new": sum(r["new"] for r in rows), "last_visit": last.date().isoformat() if last else None}
@@ -181,7 +203,8 @@ async def block(kind: str, d: Dict[str, Any], src: Sources, plan: str, ctx: Ctx,
         rows = await live.companies(conn, d)
         return {"rows": rows, "total": len(rows), "shown": 5 if d["level"] == "sub" else len(rows)} if rows else None
     if kind == "now":
-        rows = live.pulse_rows(d, src.b)
+        rows = live.sector_rows(d, src.b, src.sb) if d["level"] == "sector" else []
+        rows = rows or live.pulse_rows(d, src.b)
         if not rows:
             return None
         r = rows[0]
@@ -222,7 +245,7 @@ async def block(kind: str, d: Dict[str, Any], src: Sources, plan: str, ctx: Ctx,
         rows = [r for r in await _changes(conn, [x["doc_id"] for x in tree.phase1()], last, 80) if r["importance"] == 1]
         return {"rows": rows[:8]} if rows else None
     if kind == "calendar":
-        return live.calendar(date.today())
+        return live.calendar(date.today(), await live.official_dates(conn, date.today()))
     if kind == "market_glance":
         return live.market_glance(src.b, await src.flows())
     if kind == "flows_detail":
@@ -308,12 +331,12 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
         return None
     plan = access.doc_plan(ctx)
     last = await _last_visit(conn, ctx.user_id, d["doc_id"])
-    out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx))
+    out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx), admin=access.is_admin(ctx))
     src = Sources(conn)
     dates: List[str] = []
     for s in out["sections"]:
         kind = s.pop("live", None)
-        if not kind or s.get("locked") or s.get("held"):
+        if not kind or s.get("locked"):
             continue
         data = await block(kind, d, src, plan, ctx, last)
         s["kind"] = kind
@@ -322,14 +345,16 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
             s["loading"] = True
         if not s.get("lead"):
             s["lead"] = access.signin_lead(doc) if (kind == "for_you" and not ctx.user_id) else live.lead_for(kind, data, d)
-        dates += live.as_of_dates({"x": data} if data else {})
+        if kind not in ("changes", "hub_feed", "calendar"):         # event days, not data dates
+            dates += live.as_of_dates({"x": data} if data else {})
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
     out.update({
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
-        "as_of": max(dates) if dates else None, "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
+        "as_of": live.data_date() or (max(dates) if dates else None),        # rework point 5: one data date, the hub's and every doc's
+        "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
         "reading": reading(out["sections"]), "questions": questions(doc, d) if out["ai_on"] else [], "related": related(d),
         "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER,
     })
@@ -375,6 +400,7 @@ async def hub(request: Request):
             seen = visits.get(r["doc_id"])
             r["new"] = bool(seen and date.fromisoformat(r["date"]) > seen.date())
         feed = [r for r in feed_all if r["importance"] == 1]
+        cal = live.calendar(date.today(), await live.official_dates(conn, date.today()))
         tiles = live.econ_tiles(await src.macro(), await src.flows())
         mine: List[Dict[str, Any]] = []
         followed = set()
@@ -395,7 +421,8 @@ async def hub(request: Request):
                 near = _nearest(sid) if sid else None
                 if not near:
                     continue
-                e = by.setdefault(near["doc_id"], {"doc_id": near["doc_id"], "name": near["name"], "to": _published(near), "holdings": 0, "watchlist": 0,
+                e = by.setdefault(near["doc_id"], {"doc_id": near["doc_id"], "name": near["name"], "to": _hub_to(near), "coming": _coming(near),
+                                                   "holdings": 0, "watchlist": 0,
                                                    "state": live.state_for(near, src.b) or live.state_for(tree.by_id()[sid], src.b),
                                                    "rotation": (live.rotation_point(tree.by_id()[sid], src.rot) or {}).get("corner"),
                                                    "new": sum(1 for c in feed_all if c["doc_id"] == near["doc_id"] and c["new"])})
@@ -405,8 +432,7 @@ async def hub(request: Request):
     for g, ids in content.ECON_GROUPS:
         econ.append({"group": g, "docs": [{"doc_id": i, "name": tree.by_id()[i]["name"], "to": _published(tree.by_id()[i]),
                                            "freq": _freq(tree.by_id()[i].get("refresh") or ""), "synonyms": tree.by_id()[i].get("synonyms") or []} for i in ids]})
-    cal = live.calendar(date.today())
-    week = {r["doc"] for r in cal["rows"] if (date.fromisoformat(r["date"]) - date.today()).days < 7}
+    week = {r["doc"] for r in cal["rows"] if r.get("doc") and (date.fromisoformat(r["date"]) - date.today()).days < 7}
     for g in econ:
         for x in g["docs"]:
             x["this_week"] = x["to"] in week
@@ -416,29 +442,33 @@ async def hub(request: Request):
         for s in (x for x in docs if x["level"] == "sector" and x["parent_id"] == m["doc_id"]):
             inds = []
             for i in (x for x in docs if x["level"] == "industry" and x["parent_id"] == s["doc_id"]):
-                subs = [{"doc_id": b["doc_id"], "name": b["name"], "to": _published(b), "companies": counts.get(b["doc_id"], 0)}
+                subs = [{"doc_id": b["doc_id"], "name": b["name"], "to": _hub_to(b), "coming": _coming(b), "companies": counts.get(b["doc_id"], 0)}
                         for b in docs if b["level"] == "sub" and b["parent_id"] == i["doc_id"]]
                 st = live.state_for(i, src.b)
-                inds.append({"doc_id": i["doc_id"], "name": i["name"], "to": _published(i), "companies": counts.get(i["doc_id"], 0),
+                inds.append({"doc_id": i["doc_id"], "name": i["name"], "to": _hub_to(i), "coming": _coming(i), "companies": counts.get(i["doc_id"], 0),
                              "state": {"code": st["code"], "word": st["word"]} if st else None, "subs": subs})
-            sectors.append({"doc_id": s["doc_id"], "name": s["name"], "to": _published(s), "industries": inds})
-        macros.append({"doc_id": m["doc_id"], "name": m["name"], "to": _published(m), "companies": counts.get(m["doc_id"], 0), "sectors": sectors})
+            sectors.append({"doc_id": s["doc_id"], "name": s["name"], "to": _hub_to(s), "coming": _coming(s), "industries": inds})
+        macros.append({"doc_id": m["doc_id"], "name": m["name"], "to": _hub_to(m), "coming": _coming(m), "companies": counts.get(m["doc_id"], 0), "sectors": sectors})
     if plan == "plat":           # spec 9: doc_tree_by_state is sent to Platinum only
         groups: Dict[str, List[Dict[str, Any]]] = {}
         for m in macros:
             for s in m["sectors"]:
                 for i in s["industries"]:
                     if i["state"]:
-                        groups.setdefault(i["state"]["code"], []).append({"doc_id": i["doc_id"], "name": i["name"], "to": i["to"], "sector": s["name"]})
+                        groups.setdefault(i["state"]["code"], []).append({"doc_id": i["doc_id"], "name": i["name"], "to": i["to"], "coming": i["coming"],
+                                                                         "sector": s["name"]})
         moving = {"locked": False, "groups": [{"code": k, "word": live.PULSE_WORD.get(k, k), "industries": v} for k, v in groups.items()]}
     else:
         moving = {"locked": True, "opens_on": "Platinum", "line": "Every industry grouped by its Sector Pulse state."}
     dates = [x for x in [((src.b or {}).get("date"))] + [t.get("date") for t in (tiles or {}).get("tiles", [])] if x]
+    as_of = live.data_date() or (max(dates) if dates else None)         # rework point 5: the same data date as every doc
     fam = {"industries": sum(1 for x in docs if x["family"] == "A"), "economy": sum(1 for x in docs if x["family"] == "B"),
            "indices": sum(1 for x in docs if x["family"] == "C"), "tools": sum(1 for x in docs if x["family"] == "D")}
-    live_n = {"industries": sum(1 for x in tree.phase1() if x["family"] == "A"), "economy": sum(1 for x in tree.phase1() if x["family"] == "B")}
+    sector_pages = [x for x in tree.phase1() if x["family"] == "A" and not x.get("canonical")]
+    live_n = {"industries": sum(1 for x in sector_pages if not _coming(x)), "economy": sum(1 for x in tree.phase1() if x["family"] == "B"),
+              "coming": sum(1 for x in sector_pages if _coming(x))}
     body = {
-        "plan": plan, "signed_in": bool(ctx.user_id), "ai_on": access.ai_on(ctx), "as_of": max(dates) if dates else None, "families": fam, "published": live_n,
+        "plan": plan, "signed_in": bool(ctx.user_id), "ai_on": access.ai_on(ctx), "as_of": as_of, "families": fam, "published": live_n,
         "for_you": {"signed_in": bool(ctx.user_id), "docs": mine[:8], "economy": [{"name": tree.by_id()[e]["name"], "to": _published(tree.by_id()[e])} for e in ("B03", "B05", "B24")],
                     "followed": sorted(followed)},
         "changes": feed_all[:60], "feed": feed[:8], "calendar": cal, "tiles": tiles, "tiles_lead": live.lead_for("econ_tiles", tiles, {"name": "India"}) if tiles else "",
@@ -487,8 +517,8 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             tm = 0
         else:
             continue
-        hits.append((tm, GROUP_RANK[d["level"]], d["name"], {"kind": "doc", "level": d["level"], "title": d["name"], "to": _published(d),
-                                                            "sub": content.eyebrow(d, "quick")}))
+        hits.append((tm, GROUP_RANK[d["level"]], d["name"], {"kind": "doc", "level": d["level"], "title": d["name"], "to": _hub_to(d),
+                                                            "sub": content.eyebrow(d, "quick"), "coming": _coming(d)}))
     for c in companies:
         tm = 0 if c["name"].lower().startswith(first) or c["symbol"].lower().startswith(first) else 1
         hits.append((tm, GROUP_RANK["company"], c["name"], c))
@@ -512,8 +542,9 @@ async def search(request: Request, q: str = ""):
             sid = _sub_id(dict(r))
             near = _nearest(sid) if sid else None
             if near:
-                comps.append({"kind": "company", "symbol": r["symbol"], "name": r["name"], "title": r["name"], "to": _published(near),
-                              "sub": f"Opens its doc: {near['name']}"})
+                coming = _coming(near)
+                comps.append({"kind": "company", "symbol": r["symbol"], "name": r["name"], "title": r["name"], "to": _hub_to(near), "coming": coming,
+                              "sub": f"Its doc, {near['name']}, is coming" if coming else f"Opens its doc: {near['name']}"})
     return _json({"q": q, "results": rank_docs(q, comps)}, headers={"Cache-Control": "private, max-age=60", "Vary": "Cookie"})
 
 
@@ -597,7 +628,9 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
         pick = [s["key"] for s in out["sections"] if any(n.lower() == s["title"].lower() for n in named)] or [k for k in hint if any(s["key"] == k for s in out["sections"])]
         rows = []
         for s in out["sections"]:
-            opened = not s.get("locked") and not s.get("held") and not s.get("writing")
+            if s.get("held"):
+                continue                       # rework point 2: a held section is never read, cited or listed (only an administrator's page carries it)
+            opened = not s.get("locked") and not s.get("writing")
             cite = cite_label(out["title"], s["title"], out.get("as_of"))
             item = {"key": s["key"], "section": s["title"], "answer_line": re.sub(r"<[^>]+>", "", s.get("lead") or ""), "cite": cite, "link": f"{out['to']}#{s['key']}"}
             if not opened:
@@ -647,9 +680,12 @@ def chips(args: Dict[str, Any]) -> List[Dict[str, str]]:
     d = tree.by_slug()[d["canonical"]] if d.get("canonical") else d
     q = str(args.get("query") or "")
     named = re.findall(r"[‘'\"“]([^’'\"”]{3,80})[’'\"”]", q)
-    built = content.stored(d["doc_id"], "quick") or {"sections": [], "title": d["name"]}
+    built = content.stored(d["doc_id"], "quick")
+    built = loader.checked(built)[0] if built else {"sections": [], "title": d["name"]}
     out = []
     for s in built["sections"]:
+        if s.get("held"):
+            continue                           # rework point 2: never a chip to a section members do not see
         if any(n.lower() == s["title"].lower() for n in named):
             to = f"{d['slug']}#{s['key']}"
             out.append({"to": to, "label": cite_label(built["title"], s["title"], CITES.get(to))})

@@ -22,24 +22,27 @@ export type DocPayload = {
 };
 export type DocAnswer = DocPayload | { redirect: string };
 
-export type HubIndustry = { doc_id: string; name: string; to: string | null; companies: number; state: { code: string; word: string } | null;
-  subs: { doc_id: string; name: string; to: string | null; companies: number }[] };
-export type HubMacro = { doc_id: string; name: string; to: string | null; companies: number; sectors: { doc_id: string; name: string; to: string | null; industries: HubIndustry[] }[] };
+// coming: a published sector-family doc whose text is not loaded yet (task #640 rework, point 3): listed as "Coming", never linked (`to` is null)
+export type HubIndustry = { doc_id: string; name: string; to: string | null; coming?: boolean; companies: number; state: { code: string; word: string } | null;
+  subs: { doc_id: string; name: string; to: string | null; coming?: boolean; companies: number }[] };
+export type HubMacro = { doc_id: string; name: string; to: string | null; coming?: boolean; companies: number;
+  sectors: { doc_id: string; name: string; to: string | null; coming?: boolean; industries: HubIndustry[] }[] };
 export type EconDoc = { doc_id: string; name: string; to: string | null; freq: string; this_week: boolean; synonyms: string[] };
 export type Tile = { key: string; label: string; value: number; unit: string; period: string; date: string; source: string; sourceUrl?: string; to: string | null; prev?: number | null; prevPeriod?: string | null };
-export type CalendarRow = { date: string; title: string; doc: string };
-export type ForYouDoc = { doc_id: string; name: string; to: string; holdings: number; watchlist: number; state: PulseState | null; rotation: string | null; new: number };
+/** Coming up (rework point 6): basis "calendar" is a date the publisher (or FinLit's economic calendar) gives; "usual" is the publisher's usual day. */
+export type CalendarRow = { date: string; title: string; doc: string | null; kind?: string; basis?: "calendar" | "usual" };
+export type ForYouDoc = { doc_id: string; name: string; to: string | null; coming?: boolean; holdings: number; watchlist: number; state: PulseState | null; rotation: string | null; new: number };
 export type Hub = {
   plan: DocPayload["plan"]; signed_in: boolean; ai_on: boolean; as_of: string | null; families: { industries: number; economy: number; indices: number; tools: number };
-  published: { industries: number; economy: number };
+  published: { industries: number; economy: number; coming?: number };
   for_you: { signed_in: boolean; docs: ForYouDoc[]; economy: { name: string; to: string | null }[]; followed: string[] };
   changes: ChangeRow[]; feed: ChangeRow[]; calendar: { rows: CalendarRow[]; more: boolean; note: string }; tiles: { tiles: Tile[] } | null; tiles_lead: string;
   economy: { group: string; docs: EconDoc[] }[]; macros: HubMacro[];
-  moving_now: { locked: true; opens_on: string; line: string } | { locked: false; groups: { code: string; word: string; industries: { doc_id: string; name: string; to: string | null; sector: string }[] }[] };
+  moving_now: { locked: true; opens_on: string; line: string } | { locked: false; groups: { code: string; word: string; industries: { doc_id: string; name: string; to: string | null; coming?: boolean; sector: string }[] }[] };
   pulse_date: string | null; indices: { name: string; to: string | null }[]; tools: { name: string; group: string; to: string | null }[];
   also: { name: string; to: string }[]; starters: string[]; disclaimer: string;
 };
-export type SearchResult = { kind: "doc" | "company"; title: string; to: string | null; sub: string; level?: string; symbol?: string; name?: string };
+export type SearchResult = { kind: "doc" | "company"; title: string; to: string | null; sub: string; level?: string; symbol?: string; name?: string; coming?: boolean };
 export type EntityAnswer = { doc: null } | { doc: { doc_id: string; name: string; level: string; to: string; exact: boolean }; line: string; companies: number;
   state: PulseState | null; change: { date: string; text: string } | null };
 

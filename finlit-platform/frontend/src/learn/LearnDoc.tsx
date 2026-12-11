@@ -12,7 +12,9 @@ import { PeerFilters } from "./PeerFilters";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
 
-const HELD = "This section is being checked before it is shown.";
+// Rework point 2: a held section (a pre-publish check failed) never reaches a member; an administrator receives it in full, tagged "Held".
+export const HELD_TAG = "Held";
+const Held = () => <span className="lk-acc lk-held" title="Held by a pre-publish check: only administrators see this">{HELD_TAG}</span>;
 const WRITING = "This section is being written. It appears here once it has been written and checked; nothing is shown in its place until then.";
 // The Full report's "Read as" row (spec 4, T1-D): a reader folds the sections the doc does not tag for them (doc_section.lenses).
 export const LENSES: [string, string][] = [["all", "Everyone"], ["long", "Long-term investor"], ["active", "Active investor"], ["analyst", "Research analyst"], ["fund", "Fund manager"], ["new", "New to the industry"]];
@@ -42,7 +44,6 @@ function Body({ s, doc }: { s: DocSection; doc: DocPayload }) {
     return () => el.removeEventListener("click", on);
   }, [html]);
   if (s.locked) return <p className="lk-opens"><Icon name="lock" size={16} /> Opens on {s.opens_on || "Gold"}. <Link to="/plans">See plans</Link></p>;   // Gold and up: one locked section in its own place
-  if (s.held) return <p className="lk-note">{HELD}</p>;
   if (s.writing) return <p className="lk-note lk-writing">{WRITING}</p>;
   const peer = doc.view === "full" && s.key === "peer" ? (doc.doc_id.includes("--banks") ? "banks" : /aerospace|construction|electrical|industrial-manufacturing|transport-infrastructure/.test(doc.doc_id) ? "order" : null) : null;
   return (
@@ -52,7 +53,7 @@ function Body({ s, doc }: { s: DocSection; doc: DocPayload }) {
       {html && <div ref={box} className="lk-html" dangerouslySetInnerHTML={{ __html: html }} />}
       {(s.blocks || []).map((b) => (
         <div key={b.id} className={"lk-blk" + (b.locked ? " is-locked" : "")}>
-          {b.held ? <p className="lk-note">{b.title}: this part is being checked before it is shown.</p>
+          {b.held ? <><div className="lk-bh"><b>{b.title}</b><Held /></div><div dangerouslySetInnerHTML={{ __html: cleanHtml(b.html) }} /></>
             : b.locked ? <><div className="lk-bh"><b>{b.title}</b><span className="lk-acc lk-acc-plat">Platinum</span></div><p className="lk-opens">Opens on {b.opens_on || "Platinum"}</p></>
               : <div dangerouslySetInnerHTML={{ __html: cleanHtml(b.html) }} />}
         </div>))}
@@ -67,6 +68,7 @@ function Section({ s, n, doc, skim, open, fold, unfold }: { s: DocSection; n: nu
         <span className="lk-no">{s.no} of {n}{fold && !skim ? ` · folded for ${fold}` : ""}</span>
         <h2 id={`lk-h-${s.key}`}>{skim ? <button type="button" className="lk-open" onClick={() => open(s.key)}>{s.title}</button> : s.title}</h2>
         <Access s={s} />
+        {s.held && <Held />}
         {s.ask && doc.ai_on && !skim && <button type="button" className="lk-ask" onClick={() => askAi(`Explain '${s.title}' in plain words`)} title={`Ask FinLit AI about "${s.title}"`}><Icon name="sparkle" size={16} />Ask</button>}
       </header>
       {s.lead && (skim ? <button type="button" className="lk-lead lk-open" onClick={() => open(s.key)}>{s.lead}</button>
@@ -141,9 +143,9 @@ export function DocView({ doc }: { doc: DocPayload }) {
         {LENSES.map(([k, name]) => <button key={k} type="button" className="lk-chip" aria-pressed={lens === k} onClick={() => { setLens(k); setUnf({}); }}>{name}</button>)}
         {lens !== "all" && <p className="lk-sm">{reader}: {mine.length} sections open, the other {doc.sections.filter((s) => folds(s, lens)).length} folded. Each folded one keeps its title and one-line answer.</p>}</div>}
       <nav className="lk-bar" aria-label="Sections"><div className="lk-bar-in">{doc.sections.map((s) => (
-        <button key={s.key} type="button" onClick={() => jump(s.key)}>{s.no} {s.short || s.title}{s.locked && <Icon name="lock" size={16} />}</button>))}</div></nav>
+        <button key={s.key} type="button" onClick={() => jump(s.key)}>{s.no} {s.short || s.title}{s.locked && <Icon name="lock" size={16} />}{s.held && <Held />}</button>))}</div></nav>
       <label className="lk-jump"><span>Jump to a section</span>
-        <select value="" onChange={(e) => e.target.value && jump(e.target.value)}><option value="">Choose…</option>{doc.sections.map((s) => <option key={s.key} value={s.key}>{s.no}. {s.title}{s.locked ? " (locked)" : ""}</option>)}</select></label>
+        <select value="" onChange={(e) => e.target.value && jump(e.target.value)}><option value="">Choose…</option>{doc.sections.map((s) => <option key={s.key} value={s.key}>{s.no}. {s.title}{s.locked ? " (locked)" : ""}{s.held ? ` (${HELD_TAG})` : ""}</option>)}</select></label>
       <div className={"lk-secs" + (skim ? " is-skim" : "")}>
         {parts.map((p, i) => (p.locked ? <LockGroup key={"g" + i} items={p.items} n={n} signedIn={doc.signed_in} skim={skim} /> : <Section key={p.s.key} s={p.s} n={n} doc={doc} skim={skim} open={open}
           fold={folded(p.s) ? reader.toLowerCase() : undefined} unfold={() => setUnf((u) => ({ ...u, [p.s.key]: true }))} />))}

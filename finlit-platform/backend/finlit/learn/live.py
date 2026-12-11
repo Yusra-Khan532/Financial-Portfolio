@@ -9,7 +9,8 @@ returns None, and the page shows its section as not loaded yet. Each value carri
     macro_glance, children   the tree and its Sector Pulse states
     series_*, policy_*, econ_tiles   the India economy page's stored payload (macro_meta 'payload', the same one /api/macro sends)
     market_glance, flows_detail      the institutional flows page's payload (flows_meta 'payload', /api/flows)
-    calendar           the pack's dated events (data/event_docs_fy27.csv: RBI meetings, the Union Budget) still ahead
+    calendar           the pack's dated events (data/event_docs_fy27.csv: RBI meetings, the Union Budget) still ahead, and the monthly CPI, WPI, IIP,
+                       GST and trade releases (FinLit's economic calendar, econ_events, else each publisher's usual day)
 The Platinum part of "Where it stands now" (the rotation trail and the Pulse detail) is built only for a Platinum request.
 """
 from __future__ import annotations
@@ -50,6 +51,19 @@ def rotation() -> Optional[Dict[str, Any]]:
     return sector_data.read_json(rel / "rotation" / "_map.json") if rel else None
 
 
+def sector_board() -> Optional[Dict[str, Any]]:
+    """Sector Pulse's Sectors view (one row per NSE sector, the release's by-sector/ folder, task #192): what a sector doc reads (rework point 4)."""
+    rel = sector_data.live_release()
+    return sector_data.read_json(rel / sector_data.LEVELS_DIR / "sectors" / "_board.json") if rel else None
+
+
+def data_date() -> Optional[str]:
+    """The one data date of FinLit Learn (rework point 5): the session of the nightly Sector Pulse build the docs read (sector_data.board_date). The
+    hub and every doc say "Data as of" this day; each figure still carries its own period and source."""
+    d = sector_data.board_date()
+    return d.isoformat() if d else None
+
+
 def _key(s: Any) -> str:
     return tree.slug(s or "")
 
@@ -64,10 +78,20 @@ def pulse_rows(d: Dict[str, Any], b: Optional[Dict[str, Any]]) -> List[Dict[str,
         want = _key(d.get("industry"))
         return [r for r in rows if want in {_key(i) for i in r.get("industries") or []} or _key(r.get("name")) == want][:1]
     if d["level"] == "sector":
-        own = [r for r in rows if r.get("kind") == "sector" and _key(r.get("name")) == _key(d.get("sector"))]
-        return own or [r for r in rows if r.get("kind") == "industry" and _key(r.get("sector")) == _key(d.get("sector"))]
+        return sector_rows(d, b) or [r for r in rows if r.get("kind") == "industry" and _key(r.get("sector")) == _key(d.get("sector"))]
     sectors = {_key(x["sector"]) for x in tree.doc_list() if x.get("macro") == d.get("macro") and x.get("sector")}
     return [r for r in rows if _key(r.get("sector")) in sectors]
+
+
+def sector_rows(d: Dict[str, Any], b: Optional[Dict[str, Any]], sb: Any = ...) -> List[Dict[str, Any]]:
+    """A sector doc's own Sector Pulse row: the board's sector row, else the Sectors view's (rework point 4: Metals & Mining read "Not read" while
+    Sector Pulse reads it)."""
+    want = _key(d.get("sector"))
+    for board_ in (b, sector_board() if sb is ... else sb):
+        own = [r for r in (board_ or {}).get("rows") or [] if r.get("kind") == "sector" and _key(r.get("name")) == want]
+        if own:
+            return own[:1]
+    return []
 
 
 def state_of(r: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
@@ -76,8 +100,11 @@ def state_of(r: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return {"code": r["state_code"], "word": PULSE_WORD.get(r["state_code"], r.get("state")), "date": r.get("date"), "source": PULSE_SOURCE}
 
 
-def state_for(d: Dict[str, Any], b: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-    """The one Pulse state a doc shows (industries and sub-industries only: a sector or macro map shows its industries' states)."""
+def state_for(d: Dict[str, Any], b: Optional[Dict[str, Any]], sb: Any = ...) -> Optional[Dict[str, Any]]:
+    """The one Pulse state a doc shows: an industry's or sub-industry's industry row, a sector's own sector row (a macro map shows its parts' states)."""
+    if d["level"] == "sector":
+        rows = sector_rows(d, b, sb)
+        return state_of(rows[0]) if rows else None
     if d["level"] not in ("industry", "sub"):
         return None
     rows = pulse_rows(d, b)
@@ -93,6 +120,24 @@ def rotation_point(d: Dict[str, Any], rot: Optional[Dict[str, Any]]) -> Optional
         return None
     return {"corner": r.get("corner_name"), "since": r.get("corner_since"), "rank": r.get("rank"), "ranked": r.get("ranked"), "date": rot.get("date"),
             "source": "FinLit Sector Rotation, against the average industry"}
+
+
+def rotation_industries(d: Dict[str, Any], rot: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """A sector doc's Sector Rotation (rework point 4): the position of each of its industries on the rotation map, best rank first, each linked to
+    its doc when that doc is published."""
+    if not rot or d["level"] != "sector":
+        return []
+    want = _key(d.get("sector"))
+    docs = {(_key(x.get("sector")), _key(x["name"])): x for x in tree.doc_list() if x["family"] == "A" and x["level"] == "industry"}
+    out = []
+    for r in rot.get("rows") or []:
+        if r.get("kind") != "industry" or _key(r.get("sector")) != want:
+            continue
+        doc = docs.get((want, _key(r.get("name"))))
+        out.append({"name": r.get("name"), "corner": r.get("corner_name"), "since": r.get("corner_since"), "rank": r.get("rank"), "ranked": r.get("ranked"),
+                    "to": (doc.get("canonical") or doc["slug"]) if doc and doc.get("phase") == 1 else None})
+    out.sort(key=lambda x: (x["rank"] is None, x["rank"] or 0, x["name"] or ""))
+    return out
 
 
 # ----------------------------------------------------------------------------------------------------------- tree blocks
@@ -242,9 +287,82 @@ def market_glance(b: Optional[Dict[str, Any]], flows: Optional[Dict[str, Any]]) 
     return out or None
 
 
-def calendar(today: date, n: int = 6) -> Dict[str, Any]:
-    """The dated events still ahead, from the pack's event list (RBI meetings, the Union Budget). Release dates of monthly data are not in FinLit's
-    tables yet: the page says so instead of guessing them."""
+# Rework point 6: the monthly releases Coming up lists beside the pack's dated events. The date is the publisher's own as FinLit's economic calendar
+# holds it (econ_events, world/calendar.py: Nasdaq's economic calendar and the dates FinLit's editors enter from the official page), and otherwise the
+# day each publisher's own release calendar fixes: MoSPI's CPI on the 12th at 4 pm and IIP on the 28th, the Office of the Economic Adviser's WPI on
+# the 14th, the Ministry of Commerce's trade figures on the 15th (each on the next working day when that day is a Saturday or Sunday), and the GST
+# collections on the 1st. Such a date is marked as the publisher's usual day, never as a confirmed one.
+#   (key, econ_events code, name, publisher, day of the month, moves off a weekend, months between the data month and the release, doc)
+RELEASES = (
+    ("cpi", "in-cpi", "CPI inflation", "MoSPI", 12, True, 1, "B05"),
+    ("wpi", "in-wpi", "WPI inflation", "Office of the Economic Adviser, DPIIT", 14, True, 1, "B06"),
+    ("trade", "in-trade", "India's trade in goods and services", "Ministry of Commerce", 15, True, 1, "B12"),
+    ("iip", "in-iip", "Index of Industrial Production (IIP)", "MoSPI", 28, True, 2, "B08"),
+    ("gst", None, "GST collections", "Ministry of Finance", 1, False, 1, "B11"),
+)
+RELEASE_DAYS = 62          # the monthly releases of about the next two months
+CALENDAR_MAX = 14
+CALENDAR_NOTE = ("Monthly release dates are the publisher's own where FinLit's economic calendar holds them; otherwise the publisher's usual day "
+                 "(CPI on the 12th, WPI on the 14th, trade on the 15th, IIP on the 28th, the next working day after a weekend; GST collections on the "
+                 "1st), marked “usual day”.")
+
+
+def _month_add(y: int, m: int, k: int) -> tuple:
+    t = y * 12 + (m - 1) + k
+    return t // 12, t % 12 + 1
+
+
+def usual_day(y: int, m: int, day: int, off_weekend: bool) -> date:
+    d = date(y, m, day)
+    while off_weekend and d.weekday() >= 5:
+        d = date.fromordinal(d.toordinal() + 1)
+    return d
+
+
+def _doc_to(doc_id: str) -> Optional[str]:
+    d = tree.by_id().get(doc_id)
+    return (d.get("canonical") or d["slug"]) if d and d.get("phase") == 1 else None
+
+
+def monthly_releases(today: date, official: Optional[Dict[str, List[date]]] = None, days: int = RELEASE_DAYS) -> List[Dict[str, Any]]:
+    """The CPI, WPI, IIP, GST and trade releases from today to `days` ahead. `official`: econ_events code -> the IST days FinLit's economic calendar
+    holds; one within 10 days of the usual day stands for that release."""
+    official = official or {}
+    rows: List[Dict[str, Any]] = []
+    horizon = date.fromordinal(today.toordinal() + days)
+    for key, code, name, publisher, day, off_weekend, lag, doc in RELEASES:
+        for k in range(0, 4):
+            y, m = _month_add(today.year, today.month, k)
+            usual = usual_day(y, m, day, off_weekend)
+            near = [x for x in official.get(code or "", []) if abs((x - usual).days) <= 10]
+            when = near[0] if near else usual
+            if when < today or when > horizon:
+                continue
+            dy, dm = _month_add(y, m, -lag)
+            rows.append({"date": when.isoformat(), "title": f"{name} for {date(dy, dm, 1).strftime('%B %Y')} ({publisher})", "doc": _doc_to(doc),
+                         "kind": key, "basis": "calendar" if near else "usual"})
+    return rows
+
+
+async def official_dates(conn, today: date) -> Dict[str, List[date]]:
+    """FinLit's economic calendar's Indian release days ahead (econ_events, IST), by code. {} when the calendar is not there."""
+    codes = [c for _k, c, *_ in RELEASES if c]
+    try:
+        rows = await conn.fetch("""SELECT code, (scheduled_at AT TIME ZONE 'Asia/Kolkata')::date AS day FROM econ_events
+                                   WHERE country = 'IN' AND code = ANY($1::text[]) AND status <> 'cancelled' AND scheduled_at >= $2::date - 1
+                                   ORDER BY scheduled_at""", codes, today)
+    except Exception:            # the Global Desk tables are optional for Learn: the usual days stand
+        log.exception("learn calendar: econ_events")
+        return {}
+    out: Dict[str, List[date]] = {}
+    for r in rows:
+        if r["day"] not in out.setdefault(r["code"], []):
+            out[r["code"]].append(r["day"])
+    return out
+
+
+def calendar(today: date, official: Optional[Dict[str, List[date]]] = None, n: int = CALENDAR_MAX) -> Dict[str, Any]:
+    """Coming up: the pack's dated events still ahead (RBI meetings, the Union Budget) and the monthly CPI, WPI, IIP, GST and trade releases."""
     rows = []
     with (DATA / "event_docs_fy27.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -254,9 +372,11 @@ def calendar(today: date, n: int = 6) -> Dict[str, Any]:
                 continue
             if day >= today:
                 rows.append({"date": day.isoformat(), "title": r["title"].replace("RBI meeting note: ", "RBI policy decision, meeting of "),
-                             "doc": "/learn/economy/rbi-monetary-policy" if r["doc_id"].startswith("E-RBI") else "/learn/economy/union-budget"})
-    rows.sort(key=lambda x: x["date"])
-    return {"rows": rows[:n], "more": len(rows) > n, "note": "Monthly release dates (CPI, IIP, GST, trade) are added when the publishers' calendars are loaded."}
+                             "doc": "/learn/economy/rbi-monetary-policy" if r["doc_id"].startswith("E-RBI") else "/learn/economy/union-budget",
+                             "kind": "rbi" if r["doc_id"].startswith("E-RBI") else "budget", "basis": "calendar"})
+    events = sorted(rows, key=lambda x: x["date"])[:6]
+    rows = sorted(events + monthly_releases(today, official), key=lambda x: (x["date"], x["title"]))
+    return {"rows": rows[:n], "more": len(rows) > n, "note": CALENDAR_NOTE}
 
 
 # ----------------------------------------------------------------------------------------------------------- sources
@@ -336,6 +456,13 @@ def lead_for(kind: str, data: Any, d: Dict[str, Any]) -> str:
             bits = [f"{name} has {data.get('companies', 0)} listed companies in FinLit's records"]
             if st:
                 bits.append(f"Sector Pulse reads “{st['word']}” as of {_day(st.get('date'))}")
+            rot = data.get("rotation") or {}
+            if rot.get("corner"):
+                bits.append(f"Sector Rotation places it “{rot['corner']}”, rank {rot.get('rank')} of {rot.get('ranked')}")
+            inds = [x for x in data.get("rotations") or [] if x.get("corner")]
+            if inds:
+                bits.append(f"on Sector Rotation its {len(inds)} industr{'y is' if len(inds) == 1 else 'ies are'} led by {inds[0]['name']} "
+                            f"(“{inds[0]['corner']}”, rank {inds[0].get('rank')} of {inds[0].get('ranked')})")
             return "; ".join(bits) + "."
         if kind == "changes":
             rows = data.get("rows") or []

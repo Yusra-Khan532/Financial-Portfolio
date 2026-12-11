@@ -181,3 +181,33 @@ def plain(text: str) -> str:
 def sample_marks(text: str) -> int:
     """How many sample values the pack's preview marked (class kd-s / kd-sk): each one holds the section (spec section 11)."""
     return len(re.findall(r'class="kd-s"|class="kd-sk"', text or ""))
+
+
+# Task #640 rework (point 1): the pack's sample docs were written for its preview, and some of their sentences talk about the preview itself ("Values
+# with a dashed underline are sample values in this preview", "On the live page this list holds ...", "this page shows it on the live site ...").
+# They are not true of the site, so they are deleted when a doc is stored (whole sentences; a clause after a semicolon goes with its semicolon).
+# A sentence ends at the first full stop followed by a space, a tag or the end, and never crosses a tag.
+_SENT_END = r"[^<]*?\.(?=\s|<|$)"
+PREVIEW_SENTENCES = (
+    re.compile(r"\s*Values with a dashed underline are sample values in this preview\."),
+    re.compile(r"\s*[^<.>]*\bin this preview\."),                                  # "Tracked investors: sample values in this preview."
+    re.compile(r"\s*On the live (?:page|site)" + _SENT_END),
+    re.compile(r"\s*The live (?:page|site)" + _SENT_END),
+    re.compile(r"\s*Where [^<.]*?, the live (?:page|site)" + _SENT_END),
+    re.compile(r";\s*(?:the live (?:page|site)|this page shows it on the live site)[^<]*?(?=\.(?:\s|<|$))"),
+    re.compile(r"\s*·\s*(?:<span class=\"kd-term\">[^<]*</span>\s*)?[^<·]*\bon the live (?:page|site)"),       # a tile's note: "Largest 5 · P/B on the live page"
+)
+PREVIEW_WORDS = re.compile(r"\blive (?:page|site)\b|\bin this preview\b|\bdashed underline\b", re.I)
+
+
+def drop_preview(text: str) -> str:
+    """The HTML with the preview's own sentences deleted, and a paragraph or list item they leave empty removed."""
+    out = text or ""
+    for rx in PREVIEW_SENTENCES:
+        out = rx.sub("", out)
+    return re.sub(r"<(p|li)(?: [^>]*)?>\s*</\1>", "", out)
+
+
+def preview_words(text: str) -> bool:
+    """True when the words of a fragment still talk about the preview (the tests run this over every stored doc)."""
+    return bool(PREVIEW_WORDS.search(plain(text)))

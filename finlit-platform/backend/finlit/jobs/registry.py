@@ -280,6 +280,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
+    "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due, one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 19 minutes for 13 prompts and 38 for all 26 (limit 45); each answer is kept as it comes, and a run cut short is not marked done, so the next night asks the set again",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
@@ -491,6 +492,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("breadth", ("refresh-breadth",), cls="bulk", priority=16, max_runtime_min=30, weight_mb=BREADTH_WEIGHT_MB, stall_min=20, prerequisites=("sectors",),
             probe="breadth", min_gap_min=30, windows=(W("MORNING", 20),),
             what="Market breadth on Sector Pulse: how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, each session of the past year and by company size (finlit/breadth_job.py; new sessions only, a stored one is never recounted)"),
+        # Task #640 rework (point 5): FinLit Learn's docs follow the nightly data. Right after each sector build (probe: the board holds a session the docs
+        # are not stamped with; prerequisite: never beside a running sector build), the docs are written again with that session as their data date.
+        # A new job: no existing job's schedule, limit or retries changed. Light: database work only, seconds.
+        Job("learn-docs", ("refresh-learn-docs",), cls="light", priority=55, max_runtime_min=10, weight_mb=150, stall_min=8, prerequisites=("sectors",),
+            probe="learn-docs", min_gap_min=30, windows=(W("MORNING", 20),), sla=Sla("hours", 30), catchup=True, max_attempts=5,
+            what="FinLit Learn's docs written again after each Sector Pulse build (task #640): the pre-publish checks, FinLit AI's chunks and the "
+                 "data date of every section that reads FinLit's data, so the hub and every doc show the same nightly data date (finlit/learn/loader.py)"),
         # Phase 2 pack 02 (task #632): Company size and My stocks on the rotation map. The rotation engine run on four size groups and on every stock as a group
         # of one, against the Industries view's average group, right after each sector build (probe: the board holds a session the tables do not; prerequisite:
         # never beside a running sector build). A new job: no existing job's schedule, limit or retries changed.

@@ -52,6 +52,13 @@ LIVE: Dict[str, Dict[str, str]] = {
 # In the sample docs, these sections are always the live block, whatever the sample holds: For you shows the member's own data (spec 6.9, never a
 # sample), What changed is the doc_change rows with "New" marks (spec 6.8).
 SAMPLE_LIVE = {"you": "for_you", "changed": "changes"}
+# Task #640 rework (point 5): in a sector-family sample (T1), the sections that show FinLit's own nightly data read it on every request, like any other
+# T1 doc, so their figures and dates move with the nightly data instead of staying at the day the sample was written (its tiles said "9 Dec close"
+# while the page said 8 Dec and the hub 11 Dec). At a glance and Where it stands now are the live blocks alone (the sample's frozen tiles and its
+# Platinum sample blocks are not kept); Sources and dates keeps the official sources the analyst listed and takes FinLit's own data rows, with their
+# nightly date, from the live block (the sample's own "FinLit price ... data, 9 Dec 2026 close" line is dropped).
+SAMPLE_LIVE_T1 = {"glance": "t1_glance", "now": "now", "src": "sources"}
+FINLIT_DATA_LINE = re.compile(r"<li>(?:(?!</li>)[\s\S])*?\bFinLit (?:price|company pages)(?:(?!</li>)[\s\S])*?</li>")
 
 # The hub feed (importance 1, spec 11 step 5): the preview's FEED, by sample doc and date; and two lines for docs that have no sample, in the
 # preview's own words with the official source the samples give for the same fact.
@@ -92,7 +99,8 @@ def go_for(key: str) -> Optional[str]:
 
 
 def clean(h: str) -> str:
-    return sanitize.clean(h or "", link_for, go_for)
+    """The pack's HTML made safe (sanitize.clean), without the sentences that talk about its preview (sanitize.drop_preview, rework point 1)."""
+    return sanitize.drop_preview(sanitize.clean(h or "", link_for, go_for))
 
 
 def day_of(text: str) -> Optional[date]:
@@ -186,6 +194,12 @@ def _sample_doc(key: str, d: Dict[str, Any], view: str) -> Dict[str, Any]:
                 sec["lead"], sec["body_html"], sec["blocks"] = "", "", []     # never a sample or another member's data
             else:
                 sec["body_html"] = ""          # the lines are doc_change rows, with "New" marks for this member (the sample's marks were a preview)
+        elif view == "quick" and tpl == "T1" and s["key"] in SAMPLE_LIVE_T1:
+            sec["live"] = SAMPLE_LIVE_T1[s["key"]]
+            if s["key"] == "src":
+                sec["body_html"] = FINLIT_DATA_LINE.sub("", sec["body_html"])
+            else:
+                sec["lead"], sec["body_html"], sec["blocks"] = "", "", []     # the one-line answer is written from the nightly data (live.lead_for)
         secs.append(sec)
     meta = clean(raw.get("meta") or "")
     return {"doc_id": d["doc_id"], "title": raw.get("title") or d["name"], "eb": raw.get("eb") or eyebrow(d, view), "sub": raw.get("sub"),
@@ -204,6 +218,20 @@ def stored(doc_id: str, view: str = "quick") -> Optional[Dict[str, Any]]:
         if sid == doc_id and sview == view:
             return _sample_doc(key, d, view)
     return _template_doc(d, view)
+
+
+@lru_cache(maxsize=None)
+def written(doc_id: str) -> bool:
+    """Whether a doc's own text is loaded (rework point 3): at least one section of its Quick view holds written words, not only FinLit's live data
+    and "being written" places. Only the six sample docs have text in this package, so of the 29 sector-family pages only Private Sector Bank and
+    Aerospace & Defense are written; the others show on the hub as "Coming" until their text is loaded."""
+    d = tree.by_id().get(doc_id)
+    if d and d.get("canonical"):
+        d = tree.by_slug().get(d["canonical"])
+    built = stored(d["doc_id"], "quick") if d else None
+    if not built:
+        return False
+    return any(not s.get("writing") and not s.get("live") and sanitize.plain(s.get("body_html") or "") for s in built["sections"])
 
 
 def every_view() -> List[Tuple[str, str]]:
@@ -227,5 +255,5 @@ def content_hash() -> str:
     h.update(jsonx.dumps(tree.PILOT))
     h.update(jsonx.dumps(tree.PHASE1_ECONOMY))
     h.update(jsonx.dumps(EXTRA_CHANGES, default=str))
-    h.update(b"v1")
+    h.update(b"v2")                    # v2: the rework of 11 Dec (preview sentences dropped, the sample's data sections read the nightly data)
     return h.hexdigest()[:16]

@@ -105,6 +105,12 @@ a.lk-etile:hover { border-color: var(--text); }
 .lk-cal time { min-width: 96px; color: var(--muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
 .lk-srcs li { padding: 3px 0; font-size: var(--fs-13); }
 .lk-soon { color: var(--muted); font-size: var(--fs-12); }
+/* Task #640 rework: a held section's tag (administrators only), the hub's "Coming" docs, Coming up's "usual day" and a sector's rotation list */
+.lk .lk-held { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+.lk .lk-coming { color: var(--muted); }
+.lk .lk-usual { color: var(--muted); font-size: var(--fs-12); }
+.lk .lk-rotl { list-style: none; padding: 0; margin: 4px 0 0; font-size: var(--fs-13); }
+.lk .lk-rotl li { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 2px 0; }
 
 /* Sector Pulse state dots: styles/learn640e.css (shared with the entry points) */
 

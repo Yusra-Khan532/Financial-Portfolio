@@ -1269,6 +1269,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sec.add_argument("--force", action="store_true", help="build even when the NSE files are the ones the live set was built from")
     p_sec.add_argument("--symbols", nargs="*", default=None, help="only these stocks (testing; never replaces the live set unless the checks pass)")
     p_sec.add_argument("--import", dest="import_dir", default=None, metavar="FOLDER", help="do not build: check and swap in a batch output folder built elsewhere (python -m finlit_technicals batch --out ...) and uploaded to the server")
+    sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
     p_br = sub.add_parser("refresh-breadth", help="after each sector build: market breadth for Sector Pulse (Phase 2 pack 01): how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, for each session of the past year and by company size (finlit/breadth_job.py); new sessions only")
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
     p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
@@ -2097,6 +2098,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 return sector_job.exit_code(await sector_job.import_release(store, args.import_dir, force=args.force))
             res = await sector_job.refresh(store, force=args.force, fetch=False if args.no_fetch else None, symbols=[x.upper() for x in args.symbols] if args.symbols else None)
             return sector_job.exit_code(res)
+        if args.cmd == "refresh-learn-docs":
+            from .learn import loader as learn_loader
+            from .mf import record_run
+            res = await learn_loader.nightly(store)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0 if res.get("status") == "ok" else 1
         if args.cmd == "refresh-breadth":
             from . import breadth_job
             from .mf import record_run
