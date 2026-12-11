@@ -12,7 +12,7 @@ import { ApiError, apiGet } from "../lib/api";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import "../styles/superinvestors.css";
-import { coTitle, shortLabel } from "../lib/companyLabel";
+import { codeText, coTitle, shortLabel } from "../lib/companyLabel";
 import { PLAN_FOR_SUPERINVESTORS } from "../lib/planGates";
 import type { Moved, TrackedPage, TrackedTab } from "../superinvestors/types";
 import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedTab";
@@ -242,7 +242,7 @@ function Portfolio({ p, brief }: { p?: SiPortfolio; brief?: SiSummary }) {
             <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Industry</th><th scope="col" className="n">Stake</th><th scope="col" className="n">A year ago</th><th scope="col" className="n">Change</th><th scope="col" className="n" aria-sort="descending">Value today</th><th scope="col" className="n">Weight</th></tr></thead>
             <tbody>{(p?.holdings ?? brief?.top.map((t) => ({ symbol: t.symbol, name: t.name, weightPct: t.weightPct } as SiHolding)) ?? []).map((h) => (
               <tr key={h.symbol}>
-                <th scope="row" className="fp-l"><Link to={`/stocks/${h.symbol}`}>{shortName(h.name)}</Link><small>{h.symbol}{h.asOf ? ` · Filing ${h.asOf}` : ""}</small></th>
+                <th scope="row" className="fp-l"><Link to={`/stocks/${h.symbol}`}>{shortName(h.name)}</Link><small>{codeText(h.symbol)}{h.asOf ? ` · Filing ${h.asOf}` : ""}</small></th>
                 <td title={h.sectorWhy ?? undefined}>{h.industry ?? (p ? <span className="si-why">Not classified</span> : "—")}</td>
                 <td className="n">{pct(h.stakeNow)}</td>
                 <td className="n">{h.stakeYearAgo == null && p ? <span className="si-why" title="The filing a year ago did not name this investor">not named</span> : pct(h.stakeYearAgo)}</td>
