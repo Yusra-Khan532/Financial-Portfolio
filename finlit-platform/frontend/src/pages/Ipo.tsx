@@ -309,7 +309,7 @@ export function IpoPage() {
   return (
     <div className="wrap ipo p4 ipv" ref={page}>
       <PageHeader plan="free" title="IPO" art="calendar" links={["/results", "/news", "/premium/markets"]} actions={<CalendarSync />}
-        description="Open, upcoming and just-listed issues, and every IPO since 2020; the offer document is the final word." />
+        description="Current and recent issues and every IPO since 2020; the offer document is final." />
       <dl className="dw-kpis p4-kpis" aria-label="IPO counts">
         {([["open", "Open now", by("open").length], ["upcoming", "Upcoming", by("upcoming").length], ["closed", "Closed, listing soon", by("closed").length], ["listed", "Listed in the last 30 days", recent.length]] as const).map(([k, l, n]) =>
           <div key={k} style={{ "--tc": STATUS[k].colour } as React.CSSProperties}><dt><i />{l}</dt><dd>{isLoading ? "—" : n}</dd></div>)}

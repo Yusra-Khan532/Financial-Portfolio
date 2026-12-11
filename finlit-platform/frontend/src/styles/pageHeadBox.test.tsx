@@ -65,7 +65,7 @@ const LINES: [string, string][] = [
   ["pages/MfScoreMethod.tsx", "Describes a fund's health from its past NAVs, costs and holdings; not a recommendation."],
   ["pages/Funds.tsx", "Mutual funds in your chosen categories by returns, latest NAV, checklist and more."],
   ["pages/MfScreener.tsx", "Filter every mutual fund and ETF by category, fund house, size, returns, cost, risk and portfolio."],
-  ["pages/FundHeadToHead.tsx", "Two funds of one category, head to head on returns, risk, consistency and cost over 1–10 years."],
+  ["pages/FundHeadToHead.tsx", "Two funds of one category on returns, risk, consistency and cost, 1–10 years."],
   ["pages/FundInsights.tsx", "Where India's fund money sits and where it moved last month, from AMFI's monthly report."],
   ["lib/watchlistPack.ts", "The companies you follow: what moved, what is near your target, and what is new."],
   ["pages/Dcf.tsx", "A company's intrinsic value from its projected cash flows, with every step shown and checked."],
@@ -77,7 +77,7 @@ const LINES: [string, string][] = [
   ["pages/SipCalculator.tsx", "What a monthly investment could grow to, year by year, with goals, delay and tax."],
   ["pages/Alerts.tsx", "Be told in the app or browser when a stock meets your price, technical, ratio, score or news rule."],
   ["pages/Forum.tsx", "Discuss, ask and share what you find in Indian companies' filings."],
-  ["pages/Ipo.tsx", "Open, upcoming and just-listed issues, and every IPO since 2020; the offer document is the final word."],   // task #329: one page, IPOs
+  ["pages/Ipo.tsx", "Current and recent issues and every IPO since 2020; the offer document is final."],   // task #329: one page, IPOs
   ["pages/ConcallMonitor.tsx", "Earnings call investor presentations, AI summaries and upcoming result meets."],   // task #339
   ["pages/Macro.tsx", "Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."],
   ["pages/SectorPulse.tsx", "Which industries are below trend, bouncing back or rising together, as of the latest close."],

@@ -247,7 +247,7 @@ const Sec = ({ title, to, link, children }: { title: string; to?: string; link?:
   </section>
 );
 
-const DESC = "The Nifty 50, India's indices, sector mood, FII and DII money, IPO and results this week, and world markets, from FinLit's live data.";
+const DESC = "Indices, sectors, FII and DII money, IPO, results and world markets, live.";   // two lines on a phone (task #631)
 
 /** The page. `home` draws it as the phone home for a visitor (a greeting line and the sign-up strip). */
 export function MarketsToday({ home = false }: { home?: boolean }) {
