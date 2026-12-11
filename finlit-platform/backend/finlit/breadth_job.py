@@ -23,7 +23,7 @@ import logging
 import time
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from . import sector_data as sd
 from . import sizes as site_sizes
@@ -153,8 +153,11 @@ def size_rows(dates, flags, act, band_of: Sequence[Optional[str]], month_ago_i: 
 
 
 # ------------------------------------------------------------------------------------------------ the engine side
-def compute(nse: Path, group_names: List[str], as_of: str, mcaps: Dict[str, float]) -> Dict[str, Any]:
-    """Opens the sector engine on the NSE folder (the panel the sector job cached), checks it ends on `as_of`, and counts the past year."""
+def compute(nse: Path, group_names: List[str], as_of: str, mcaps: Dict[str, float], progress: Optional[Callable[[str], None]] = None) -> Dict[str, Any]:
+    """Opens the sector engine on the NSE folder (the panel the sector job cached), checks it ends on `as_of`, and counts the past year. `progress` is told
+    each stage as it starts (11 Dec 2026: a run reached its time limit and nothing said where; the job records the stage so the next one says)."""
+    step = progress or (lambda _s: None)
+    step("opening the sector engine on the price files")
     import sys
     import numpy as np
     backend = str(Path(__file__).resolve().parents[1])           # the folder that holds both finlit/ and finlit_technicals/ (as sector_job.py does)
@@ -165,6 +168,7 @@ def compute(nse: Path, group_names: List[str], as_of: str, mcaps: Dict[str, floa
     eng = SectorEngine(src, lean=True)          # the sector job's own settings (finlit_technicals/staged.py _open)
     eng._build()
     p = eng.panel
+    step("counting the stocks")
     dates = [d.date() for d in p.dates]
     pos = next((i for i in range(len(dates) - 1, -1, -1) if str(dates[i]) == as_of), None)
     if pos is None:
@@ -187,6 +191,7 @@ def compute(nse: Path, group_names: List[str], as_of: str, mcaps: Dict[str, floa
     dates = dates[lo_t:]
     start -= lo_t
     res = count_sessions(np.array(dates, dtype="datetime64[D]"), close, high, low, member, start)
+    step("sorting the stocks by company size")
     caps = eng.universe.inputs.get("caps")
     band_of: List[Optional[str]] = []
     unsized = 0
@@ -210,11 +215,14 @@ MCAP_SQL = ("SELECT upper(c.nse_code) AS sym, COALESCE(NULLIF(l.market_cap, 0), 
             "WHERE c.nse_code <> ''")
 
 
+MCAP_TIMEOUT_S = 120.0
+
+
 async def market_caps(store) -> Dict[str, float]:
     """Each NSE symbol's market value at the latest close (Rs crore), as the rest of the site reads it (search, screener)."""
     try:
         async with store.pool.acquire() as conn:
-            rows = await conn.fetch(MCAP_SQL)
+            rows = await conn.fetch(MCAP_SQL, timeout=MCAP_TIMEOUT_S)     # 11 Dec 2026: bounded, so a slow database falls back to AMFI's figure
     except Exception as exc:  # noqa: BLE001 - without them the sizes come from AMFI's figure alone
         log.warning("breadth: market values not read (%s)", type(exc).__name__)
         return {}
@@ -272,9 +280,25 @@ async def refresh(store, env: Optional[Dict[str, str]] = None, rebuild: bool = F
     except Exception as exc:  # noqa: BLE001 - a database fault is returned with its reason so the run is recorded, not lost (11 Dec 2026)
         log.exception("breadth: could not read the stored session")
         return {"status": "error", "reason": f"reading the stored session: {type(exc).__name__}: {exc}"[:300], "asOf": as_of}
+    loop = asyncio.get_running_loop()
+    notes: List[Any] = []
+
+    def progress(stage: str) -> None:   # called from the counting thread: the stage is recorded (at /api/mf/status) so a run that is stopped says where it was
+        loop.call_soon_threadsafe(lambda: notes.append(loop.create_task(_note(store, stage, as_of, t0, notes[-1] if notes else None))))   # in order
+
+    try:
+        return await _count(store, env, rebuild, compute_fn, as_of, names, progress, t0)
+    finally:
+        await asyncio.sleep(0)                               # a stage noted just before the end is scheduled before it is awaited
+        await asyncio.gather(*notes, return_exceptions=True)  # every stage note is written before the caller records the result, never after it
+
+
+async def _count(store, env, rebuild: bool, compute_fn, as_of: str, names: List[str], progress, t0: float) -> Dict[str, Any]:
+    progress("reading market values")
     mcaps = await market_caps(store)
     try:
-        res = await asyncio.to_thread(compute_fn, sd.nse_dir(env), names, as_of, mcaps)
+        args = (sd.nse_dir(env), names, as_of, mcaps)
+        res = await asyncio.to_thread(compute_fn, *args, progress=progress) if compute_fn is compute else await asyncio.to_thread(compute_fn, *args)
     except Behind as exc:
         return {"status": "behind", "reason": str(exc), "asOf": as_of}
     except Exception as exc:  # noqa: BLE001 - recorded with its reason; the supervisor retries
@@ -288,6 +312,17 @@ async def refresh(store, env: Optional[Dict[str, str]] = None, rebuild: bool = F
     last = res["rows"][-1] if res["rows"] else {}
     return {"status": "ok", "asOf": as_of, "sessions": len(res["rows"]), "written": written, "stocks": res.get("stocks"), "traded": res["traded"],
             "rising": last.get("a20"), "unsized": res.get("unsized", 0), "seconds": round(time.monotonic() - t0, 1)}
+
+
+async def _note(store, stage: str, as_of: str, t0: float, after=None) -> None:
+    """The stage the run is at, as its run record (the final result replaces it), written after the previous stage's note. Best effort: never stops the count."""
+    if after is not None:
+        await asyncio.gather(after, return_exceptions=True)
+    try:
+        from .mf import record_run
+        await record_run(store, "refresh-breadth", {"status": "running", "stage": stage, "asOf": as_of, "seconds": round(time.monotonic() - t0, 1)})
+    except Exception:  # noqa: BLE001  # nosec B110
+        pass
 
 
 def exit_code(res: Dict[str, Any]) -> int:

@@ -343,3 +343,34 @@ async def test_a_failure_reading_the_stored_session_is_returned_as_an_error(app,
     monkeypatch.setattr(bj, "stored_as_of", broken)
     res = await bj.refresh(app.state.store, compute_fn=fake_compute())
     assert res["status"] == "error" and "TimeoutError" in res["reason"] and bj.exit_code(res) == 1
+
+
+@pytest.mark.integration
+async def test_a_real_run_records_each_stage_and_the_result_is_written_last(app, out, nse_engine, monkeypatch):  # noqa: F811
+    # 11 Dec 2026: a run reached its 30-minute limit and nothing said where; each stage is now the run record until the result replaces it
+    root, _, board = nse_engine
+    await _clean(app)
+    seen = []
+    from finlit import mf
+    real_record = mf.record_run
+
+    async def spy(store, cmd, info):
+        seen.append(info.get("stage") or info.get("status"))
+        await real_record(store, cmd, info)
+    monkeypatch.setattr(mf, "record_run", spy)
+    monkeypatch.setattr(bj.sd, "nse_dir", lambda env=None: root)
+    monkeypatch.setattr(bj, "board_groups", lambda rel: (board["date"], [r["name"] for r in board["rows"]]))
+    res = await bj.refresh(app.state.store)
+    assert res["status"] == "ok", res
+    assert seen == ["reading market values", "opening the sector engine on the price files", "counting the stocks", "sorting the stocks by company size"]
+    await real_record(app.state.store, "refresh-breadth", res)               # the worker's final record, after refresh returns
+    async with app.state.store.pool.acquire() as conn:
+        assert (await mf._meta(conn, "run:refresh-breadth"))["status"] == "ok"
+
+
+@pytest.mark.integration
+async def test_the_market_values_query_is_bounded_and_falls_back(app, monkeypatch):  # noqa: F811
+    assert bj.MCAP_TIMEOUT_S <= 300
+    monkeypatch.setattr(bj, "MCAP_SQL", "SELECT pg_sleep(2), 'X'::text AS sym, 1.0::float8 AS mcap")
+    monkeypatch.setattr(bj, "MCAP_TIMEOUT_S", 0.2)
+    assert await bj.market_caps(app.state.store) == {}
