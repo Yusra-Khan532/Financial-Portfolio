@@ -348,6 +348,8 @@ def sigma_move(points: Sequence[Sequence[Any]], kind: str, today: date) -> Optio
     last_d, last = moves[-1]
     if isinstance(last_d, datetime):
         last_d = last_d.date()
+    elif isinstance(last_d, str):     # known_series gives ISO dates ("2026-12-10"), as factors.known keeps them; the tests gave date objects
+        last_d = date.fromisoformat(last_d[:10])
     if (today - last_d).days > CD.SIGMA_STALE_DAYS:
         return None
     window = [m for _, m in moves[-(CD.SIGMA_WINDOW + 1):-1]]
@@ -595,7 +597,11 @@ async def _factor_moves(conn: Any, keys: Iterable[str], today: date) -> Dict[str
     keys = [k for k in keys if k in F.FACTORS]
     if not keys:
         return {}
-    series = await known_series(conn, today, today - timedelta(days=420))
+    # Every stored figure up to today, as sector_heat does: the gate reads the latest move, and 14a's look-ahead rule (D67) is for past as-of
+    # dates. With as_of = today, a factor with a publication lag (Brent: 12 days, EIA posts weekly) lost its newest days and could never be
+    # within SIGMA_STALE_DAYS; sigma_move's own staleness check is the limit.
+    lag = max(f.pub_lag for f in F.FACTORS.values())
+    series = await known_series(conn, today + timedelta(days=lag), today - timedelta(days=420))
     out: Dict[str, Dict[str, Any]] = {}
     for k in keys:
         s = series.get(k) or {}
