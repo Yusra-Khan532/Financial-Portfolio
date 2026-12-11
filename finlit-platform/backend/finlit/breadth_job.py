@@ -166,8 +166,11 @@ def compute(nse: Path, group_names: List[str], as_of: str, mcaps: Dict[str, floa
     eng._build()
     p = eng.panel
     dates = [d.date() for d in p.dates]
-    if not dates or str(dates[-1]) != as_of:
+    pos = next((i for i in range(len(dates) - 1, -1, -1) if str(dates[i]) == as_of), None)
+    if pos is None:
         raise Behind(f"the price files end on {dates[-1] if dates else 'no day'} but the sector board is for {as_of}")
+    end = pos + 1     # the files can already hold a newer session (a sector run that refreshed the prices and has not published its board yet): count to the board's
+    dates = dates[:end]
     cols = sorted({j for nm in group_names for j in eng.groups.get(nm, [])})
     if not cols:
         raise LookupError("none of the board's groups is in the price files")
@@ -175,12 +178,12 @@ def compute(nse: Path, group_names: List[str], as_of: str, mcaps: Dict[str, floa
     last = dates[-1]
     start = next(i for i, d in enumerate(dates) if d > year_before(last))
     lo_t = max(0, start - LOOK_BACK)          # enough sessions before the year for a 200-day average and a 52-week high; the older ones are never read
-    close = np.column_stack([p.adj_col(j)[lo_t:] for j in cols]).astype(float)
-    cum = np.column_stack([np.asarray(p.cum[lo_t:, j], float) for j in cols])
-    high = np.asarray(p.high[lo_t:, cols], float) * cum
-    low = np.asarray(p.low[lo_t:, cols], float) * cum
+    close = np.column_stack([p.adj_col(j)[lo_t:end] for j in cols]).astype(float)
+    cum = np.column_stack([np.asarray(p.cum[lo_t:end, j], float) for j in cols])
+    high = np.asarray(p.high[lo_t:end, cols], float) * cum
+    low = np.asarray(p.low[lo_t:end, cols], float) * cum
     del cum
-    member = np.asarray(eng.member[lo_t:, cols], bool)
+    member = np.asarray(eng.member[lo_t:end, cols], bool)
     dates = dates[lo_t:]
     start -= lo_t
     res = count_sessions(np.array(dates, dtype="datetime64[D]"), close, high, low, member, start)

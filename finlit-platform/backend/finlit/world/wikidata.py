@@ -27,8 +27,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-import orjson
-
+from .. import jsonx
 from . import entity_data as D
 from .entities import Alias, alnum_len, norm
 
@@ -77,7 +76,7 @@ def _qid(uri: str) -> Optional[str]:
 
 def parse_qids(payload: Any) -> Dict[str, str]:
     """{code: qid} from a qid_query or wiki_query answer; a code that found two items is left out (it cannot pick one)."""
-    data = orjson.loads(payload) if isinstance(payload, (str, bytes)) else payload
+    data = jsonx.loads(payload) if isinstance(payload, (str, bytes)) else payload
     found: Dict[str, set] = {}
     for b in (data or {}).get("results", {}).get("bindings", []):
         q = _qid(b.get("item", {}).get("value", ""))
@@ -91,7 +90,7 @@ def choices(e: Dict[str, Any]) -> List[Tuple[str, str]]:
     """The (property, code) pairs that can find an entity's item, in the order they are tried."""
     codes = e.get("codes") or {}
     if isinstance(codes, (str, bytes)):
-        codes = orjson.loads(codes)
+        codes = jsonx.loads(codes)
     out = [(prop, codes[key]) for key, prop in CODE_PROPS if isinstance(codes.get(key), str) and codes[key]]
     if e.get("wiki"):
         out.append(("wiki", e["wiki"]))
@@ -124,7 +123,7 @@ def labels_query(qids: Sequence[str], langs: Sequence[str] = LANGS) -> str:
 
 def parse_labels(payload: Any) -> Dict[str, List[Tuple[str, str, bool]]]:
     """{qid: [(name, language, is "also known as")]} from a labels_query answer."""
-    data = orjson.loads(payload) if isinstance(payload, (str, bytes)) else payload
+    data = jsonx.loads(payload) if isinstance(payload, (str, bytes)) else payload
     out: Dict[str, List[Tuple[str, str, bool]]] = {}
     for b in (data or {}).get("results", {}).get("bindings", []):
         q = _qid(b.get("item", {}).get("value", ""))
@@ -171,7 +170,7 @@ def label_aliases(entity_id: str, kind: str, names: Iterable[Tuple[str, str, boo
 async def _sparql(http, query: str) -> Any:
     ans = await http.get(ENDPOINT, params={"query": query, "format": "json"}, conditional=False,
                          headers={"Accept": "application/sparql-results+json"})
-    return orjson.loads(ans.text)
+    return jsonx.loads(ans.text)
 
 
 def _chunks(xs: Sequence[Any], n: int) -> Iterable[Sequence[Any]]:

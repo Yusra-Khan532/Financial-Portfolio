@@ -18,7 +18,7 @@ from datetime import datetime
 from contextlib import asynccontextmanager
 from typing import Optional
 
-import orjson
+from . import jsonx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -285,7 +285,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
             out.append(r)
         out = redact_universe(out, level, showcase)
-        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
+        body = jsonx.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
         try:
             await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
@@ -508,7 +508,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
+    app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
+    app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
     app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
@@ -541,7 +543,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from .world import channels_api as _world_channels
     app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
     from .world import impact_api as _world_impact
-    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India"
+    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India" (+ Part 15's v2 card)
+    from .world import questions_api as _world_questions
+    app.include_router(_world_questions.router)   # /api/world/stories/{id}/questions: Part 20, a story's pre-answered questions (every plan; no AI)
+    from .world import impact_v2_api as _world_impact_v2
+    app.include_router(_world_impact_v2.router)   # /api/world/admin/impact-cards*: Part 15, the v2 cards' review queue, spend and kill switch
     from .world import calendar_api as _world_calendar
     app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
     from .world import brief_api as _world_brief
@@ -554,6 +560,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_betas.router)   # /api/world/betas: Part 14a, factor statistics of sectors and companies (behind world_desk; administrators always)
     from .world import analogs_api as _world_analogs
     app.include_router(_world_analogs.router)   # /api/world/analogs and /api/world/events: Part 14b, analogs and event studies (gated like /api/world/betas)
+    from .world import sector_heat_api as _world_heat
+    app.include_router(_world_heat.router)   # /api/world/sector-heat: Part 17, sector heat from world events (world_desk, then Gold and Platinum)
+    from .world import links_api as _world_links
+    app.include_router(_world_links.router)   # /api/world/links/{stock|sector|fund|etf}/*: Part 18, Global links (world_desk, then each part's plan)
+    from .world import alerts_api as _world_alerts
+    app.include_router(_world_alerts.router)   # /api/world/feeds*, alerts*, digests* and digest/preview: Part 19, saved feeds, alerts and exposure digests (world_desk, then world_alerts)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
     from .world import quality_api as _world_quality
@@ -693,7 +705,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         """True for a stored summary that is unusable (no price) or built by older code, and a rebuild has just been queued or is under way.
         False once the rebuild has been tried and the stored report is all that exists, so a company the provider has no price for still opens."""
         try:
-            meta = orjson.loads(body)
+            meta = jsonx.loads(body)
             price = (meta.get("quote") or {}).get("price")
             stale = price in (None, 0) or int((meta.get("meta") or {}).get("version") or 0) < SNAPSHOT_VERSION
         except Exception:
@@ -736,11 +748,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if not code:
             return hit
         try:
-            body = orjson.loads(hit[0])
+            body = jsonx.loads(hit[0])
             body.setdefault("meta", {})["isin"] = code
         except Exception:
             return hit
-        return orjson.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        return jsonx.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     @app.get("/api/stocks/{symbol}")
     async def summary(request: Request, symbol: str, statement: str = Query("consolidated")):
@@ -797,7 +809,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = None
         if body is None:
             from .dhan import instrument_rows, trading_facts
-            body = orjson.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
+            body = jsonx.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
             try:
                 await redis.set(key, body, ex=1800)
             except Exception:
@@ -846,7 +858,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     def without_retired(name: str, hit):
         """Task #283 PR C: the stored section without the retired FinLit IQ (for every plan); the stored report itself is left as the IQ job wrote it."""
         try:
-            body = orjson.dumps(strip_retired_score(name, orjson.loads(hit[0])))
+            body = jsonx.dumps(strip_retired_score(name, jsonx.loads(hit[0])))
         except Exception:
             return hit
         return body, '"' + hashlib.sha1(f"{hit[1]}|noiq".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
@@ -858,12 +870,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         section as before (the page then says the figures could not be loaded)."""
         ctx = await current(request)
         try:
-            body = await peer_scores.augment(app.state.store, orjson.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
-            content = orjson.dumps(body)
+            body = await peer_scores.augment(app.state.store, jsonx.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
+            content = jsonx.dumps(body)
         except Exception:
             logging.getLogger("finlit.api").exception("peers: figures and Prism scores not read")
             try:      # the stored section as before, saying why its figures and scores are blank
-                content = orjson.dumps({**orjson.loads(hit[0]), "figures": None, "prism": None,
+                content = jsonx.dumps({**jsonx.loads(hit[0]), "figures": None, "prism": None,
                                         "scoresError": "The peers' figures and FinLit Prism scores could not be read just now. Try again in a moment."})
             except (ValueError, TypeError):   # a stored section that is not a JSON object: serve it exactly as stored
                 content = hit[0]
@@ -898,7 +910,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         except Exception:
             body = None
         if body is None:
-            body = orjson.dumps(redact_section(name, orjson.loads(hit[0]), plan))
+            body = jsonx.dumps(redact_section(name, jsonx.loads(hit[0]), plan))
             try:
                 await redis.set(key, body, ex=3600)
             except Exception:

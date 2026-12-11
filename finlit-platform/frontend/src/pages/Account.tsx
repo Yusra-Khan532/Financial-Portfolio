@@ -17,6 +17,8 @@ import { DEMO } from "../lib/demo";
 import { AccountAiHistory } from "../components/AccountAiHistory";   // task #349 PR 2: FinLit AI history
 import { dateFormat } from "../lib/format";
 import { capFirst } from "../lib/dots";
+import { useWorldStatus } from "../lib/world";
+import { WorldAlertPrefs } from "../components/world/WorldAlertPrefs";   // task #648: Global Desk Part 19
 
 const TABS = [["", "Profile", "users"], ["security", "Security", "lock"], ["appearance", "Appearance", "spark"], ["ai", "FinLit AI", "chat"], ["plan", "Plan", "crown"]] as const;
 const msg = (e: unknown) => e instanceof ApiError ? e.body.detail || "Something went wrong." : "We could not reach FinLit. Check your connection.";
@@ -193,7 +195,21 @@ export function Appearance() {
         <p className="muted" style={{ marginTop: 16 }}>Choose which widgets your dashboard shows, and in what order, from the <Link to="/dashboard?edit=1">dashboard</Link>.</p>
         <button className="btn" onClick={() => prefs.reset()}>Reset to the FinLit default</button>
       </section>
+      {!DEMO && <WorldAlertsCard />}
     </>
+  );
+}
+
+/** Task #648 (Global Desk Part 19): the Global Desk alert and digest choices, shown only while the desk and its alerts are open to this reader. */
+function WorldAlertsCard() {
+  const status = useWorldStatus();
+  if (!status.data?.desk || !status.data.flags?.alerts) return null;
+  return (
+    <section className="card acct-c" aria-labelledby="acct-wfa-h">
+      <h2 id="acct-wfa-h">Global Desk alerts and digest</h2>
+      <p className="muted">Alerts when a market-moving world story reaches your saved feeds, holdings or watchlists, and the daily or weekly exposure digest. Your saved feeds and every alert are on <Link to="/world/alerts">Global Desk alerts</Link>.</p>
+      <WorldAlertPrefs compact />
+    </section>
   );
 }
 

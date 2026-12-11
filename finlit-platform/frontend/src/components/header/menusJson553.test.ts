@@ -19,7 +19,7 @@ const ROUTE: Record<string, string> = {
   "Insights & blog": "/blog",   // no address in the json ("no page yet: give it a URL or drop it"): /blog, always listed (founder, 6 Dec 2026)
 };
 /** Pages added to the site after the json was written, each by its own task: they are in the menus but not in the json (checked on their own below). */
-const AFTER_JSON = new Set(["SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026)
+const AFTER_JSON = new Set(["SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges", "Sector and industry docs", "Economy docs", "Sector and economy docs"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026); task #640 (10 Dec 2026)
 
 describe("task #553: the header menus are header-menus.json's", () => {
   it("the same seven menus, in the same order, with the same names, one-liners and panel widths", () => {
@@ -60,7 +60,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
   });
   it("task #568's Global Desk sources, added after the json, ends the Markets group (so in the phone menu too) with task #581's FinLit gauges after it, New for 14 days from 7 Dec", () => {
     const mk = site("markets").cols.flat().flatMap((g) => g.items);
-    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #581 adds the gauges after it; task #588 puts World markets before the sources
+    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #581 adds the gauges after it; task #588 puts World markets before the sources; task #640 puts Economy docs after India economy
     const gd = mk.find((it) => it.label === "Global Desk sources")!;
     expect([gd.to, gd.icon, !!gd.gold]).toEqual(["/world/sources", "globe", false]);
     expect(gd.sub).toBe("Where FinLit's world news and market data come from, and how often each is read");
@@ -79,5 +79,18 @@ describe("task #553: the header menus are header-menus.json's", () => {
     const jsonNew = J.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).filter((it) => it.isNew).map((it) => it.label);
     const siteNew = HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).filter((it) => isNew(it, packDay)).map((it) => it.label);
     for (const l of jsonNew) expect(siteNew, l).toContain(l);
+  });
+  it("task #640 (FinLit Learn, spec 8 Menus): Sectors gets Sector and industry docs, Markets gets Economy docs, Learn starts with Sector and economy docs; New for 14 days from 10 Dec", () => {
+    const rows = HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items.map((it) => ({ ...it, group: g.title }))));
+    const pick = (l: string) => rows.find((it) => it.label === l)!;
+    expect([pick("Sector and industry docs").to, pick("Sector and industry docs").group]).toEqual(["/learn#industries", "Sectors"]);
+    expect([pick("Economy docs").to, pick("Economy docs").group]).toEqual(["/learn#economy", "Markets & economy"]);
+    const learn = site("more").cols.flat().find((g) => g.title === "Learn")!;
+    expect(learn.items[0].label).toBe("Sector and economy docs");
+    expect(learn.items[0].to).toBe("/learn");
+    for (const l of ["Sector and industry docs", "Economy docs", "Sector and economy docs"]) {
+      expect(isNew(pick(l), Date.parse("2026-12-10T12:00:00+05:30")), l).toBe(true);
+      expect(isNew(pick(l), Date.parse("2026-12-25T12:00:00+05:30")), l).toBe(false);
+    }
   });
 });

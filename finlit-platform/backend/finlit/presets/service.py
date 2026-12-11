@@ -8,8 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
-import orjson
-
+from .. import jsonx
 from .. import prism_screen
 from ..prism_candles import expected_session
 from ..screener.data import get_table
@@ -254,7 +253,7 @@ def _rkey(pid: str, ckey: str) -> str:
 
 async def store_result(store, preset: Preset, body: dict) -> None:
     ckey = engine.chip_key(body["chips"])
-    raw = orjson.dumps(body, default=str)
+    raw = jsonx.dumps(body, default=str)
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO preset_results (preset_id, chips, registry, as_of, body, computed_at) VALUES ($1,$2,$3,$4,$5::jsonb,now()) "
                            "ON CONFLICT (preset_id, chips, registry) DO UPDATE SET as_of=$4, body=$5::jsonb, computed_at=now()",
@@ -269,7 +268,7 @@ async def read_cached(store, pid: str, ckey: str) -> Optional[dict]:
     try:
         hit = await store.redis.get(_rkey(pid, ckey))
         if hit:
-            return orjson.loads(hit)
+            return jsonx.loads(hit)
     except Exception:
         pass
     async with store.pool.acquire() as conn:
@@ -278,7 +277,7 @@ async def read_cached(store, pid: str, ckey: str) -> Optional[dict]:
         return None
     body = json.loads(v) if isinstance(v, str) else v
     try:
-        await store.redis.set(_rkey(pid, ckey), orjson.dumps(body), ex=REDIS_TTL)
+        await store.redis.set(_rkey(pid, ckey), jsonx.dumps(body), ex=REDIS_TTL)
     except Exception:
         pass
     return body

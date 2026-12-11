@@ -437,7 +437,7 @@ export function ScreenerPro() {
             {cat.isLoading && <RowSkeleton label="Loading the filters: size, sector, valuation, growth, debt, ownership and price trend…" rows={6} rowHeight={36} />}
             {data && <>
               {/* task #364: the search over every filter, near the top; it narrows the topic groups below at once (Enter opens the full list) */}
-              <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters, e.g. debt, ROE, promoter" value={find}
+              <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters: debt, ROE…" value={find}
                 onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setPicker({ q: find }); } }} /></label>
               <p className="srt-grp">Start here</p>
               <div className="ssw-sec ssw-start"><h3>Market cap</h3>

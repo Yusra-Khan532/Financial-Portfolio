@@ -20,7 +20,7 @@ import time
 from datetime import date, timedelta
 from typing import Any, Dict, Optional
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request, Response
 
 from . import sector_data as sd
@@ -59,7 +59,7 @@ async def shown_to(request: Request) -> Optional[str]:
 
 
 def _reply(request: Request, payload: Any, started: float, status: int = 200, cache: str = PRIVATE) -> Response:
-    body = orjson.dumps(payload)
+    body = jsonx.dumps(payload)
     headers = {"Cache-Control": cache, "Vary": "Cookie", "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}
     if status == 200:
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
@@ -101,7 +101,7 @@ async def payload(store) -> Optional[Dict[str, Any]]:
         rows = await conn.fetch("SELECT d, n, a20, a50, a200, n200, rose, fell, hi52, lo52 FROM market_breadth_days WHERE d > $1 AND d <= $2 ORDER BY d", since, a)
     sizes = run["sizes"]
     if isinstance(sizes, str):
-        sizes = orjson.loads(sizes)
+        sizes = jsonx.loads(sizes)
     counted, board_date = counted_now()
     return {"as_of": a.isoformat(), "counted": counted, "board_date": board_date, "traded": run["traded"], "days": [day_row(r) for r in rows],
             "month_ago": run["month_ago"].isoformat() if run["month_ago"] else None, "sizes": sizes, "unsized": run["unsized"]}

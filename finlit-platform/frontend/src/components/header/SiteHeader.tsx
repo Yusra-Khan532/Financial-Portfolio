@@ -74,7 +74,7 @@ function NavMenu({ m, open, here, intent, btnRef, counts, myPlan }: { m: HeaderM
       aria-haspopup="true" aria-expanded={open} aria-current={cur ? "true" : undefined}
       onClick={(e) => { warm(); kb.current = e.detail === 0; intent.click(key); }}
       onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); warm(); kb.current = true; if (!open) intent.click(key); else btn.current?.parentElement?.querySelector<HTMLElement>("[role=menuitem]")?.focus(); } }}>
-      {m.label}<HIcon name="chevron" size={16} className="flh-chev" />
+      {m.label}{m.arrow && <HIcon name="chevron" size={16} className="flh-chev" />}
     </button>
     {open && <MenuPanel m={m} btn={btn.current} here={here?.to ?? null} counts={counts} myPlan={myPlan} onPick={intent.closeAll} onKeys={(e) => panelKeys(e, e.currentTarget)} />}
   </div>;

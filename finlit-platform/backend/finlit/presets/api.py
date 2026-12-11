@@ -9,7 +9,7 @@ import math
 import re
 from typing import Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.entitlements import has, sees_all
@@ -276,7 +276,7 @@ async def latest_prices(app) -> Dict[str, tuple]:
         raw = None
     if raw is None:
         raw = (await search.build(app, "silver"))[0]
-    doc = orjson.loads(raw)
+    doc = jsonx.loads(raw)
     return {r[0]: (r[1], r[2], r[3]) for r in doc.get("rows") or [] if r[1] is not None and r[3]}
 
 
@@ -959,6 +959,95 @@ async def left_route(request: Request, pid: str):
         r["sessions"] = r["lists_on"]       # the older name the page read
     counts = {m: len(savedlists.left_rows(sl, day, m)) for m in ("on", "upto", "after")}
     return _json({"id": p.id, "date": day.isoformat(), "first": sl.days[0].isoformat(), "mode": mode, "left": rows, "counts": counts})
+
+
+async def _track_on(request: Request, ctx) -> None:
+    """Task #621 (pack 01): the Track record and Changes answers exist while their switch is on (administrators see a switched-off part, as everywhere)."""
+    from .. import p1_flags
+    if not (await p1_flags.switched_on(request)).get("p1_track") and ctx.role != "admin":
+        raise fail(404, "not_found", "Not found.")
+
+
+@router.get("/{pid}/record")
+async def record_route(request: Request, pid: str):
+    """Task #621, pack 01: the screen's track record from its saved lists (presets/record.py): points, segments, the verdict's figures, each saved
+    close's changes and today's members. ?scope=top10 cuts each saved list to its top 10, on a list that has one. Cached per close."""
+    from . import record
+    p, ctx, active = await _resolve(request, pid)
+    await _track_on(request, ctx)
+    if p.kind in ("gainers", "themes"):
+        raise fail(409, "no_record", "This screen has no saved lists to keep a record of.")
+    scope = request.query_params.get("scope") or "all"
+    if scope not in ("all", "top10"):
+        raise fail(422, "bad_scope", "scope must be all or top10.")
+    if scope == "top10" and not p.top10:
+        raise fail(409, "no_top10", "This list has no top 10.")
+    store, key = request.app.state.store, engine.chip_key(active)
+    bench = await history._bench(store, _date.today())
+    async with store.pool.acquire() as conn:
+        last = await conn.fetchval("SELECT max(session) FROM screen_runs WHERE preset_id=$1 AND chips=$2", p.id, key)
+    if last is None:
+        return _json({"id": p.id, "name": p.name, "scope": scope, "top10": bool(p.top10), "first": None, "latest": None, "bench_last": None, "points": [],
+                      "segments": [], "summary": None, "changes": [], "members": [], "names": {}})
+    bench_last = max((d for d in bench if d <= last.isoformat()), default="none")
+
+    async def make():
+        return {"id": p.id, "name": p.name, **record.build_record(await record.load(store, p.id, key), bench, scope, bool(p.top10))}
+    return _json(await record.cached(store, f"{p.id}:{key}:{scope}:{last.isoformat()}:{bench_last}", make))
+
+
+async def _list_alert(request: Request, pid: str):
+    p, ctx, active = await _resolve(request, pid)
+    await _track_on(request, ctx)
+    if not ctx.user_id:
+        raise fail(401, "sign_in", "Sign in to be told when this list changes.")
+    return p, ctx, engine.chip_key(active)
+
+
+async def _alert_state(conn, ctx, p, key) -> dict:
+    from . import listalerts
+    from .. import alertengine as eng
+    from ..sector_alerts import groups_alerted
+    on = bool(await conn.fetchval("SELECT EXISTS(SELECT 1 FROM screen_list_alerts WHERE user_id=$1 AND preset_id=$2 AND chips=$3)", ctx.user_id, p.id, key))
+    used = int(await conn.fetchval("SELECT count(*) FROM alerts WHERE user_id = $1 AND status <> 'done'", ctx.user_id) or 0)
+    used += groups_alerted(await conn.fetchval("SELECT prefs FROM user_state WHERE user_id = $1", ctx.user_id)) + await listalerts.count(conn, ctx.user_id)
+    return {"id": p.id, "on": on, "used": used, "limit": eng.ALERT_LIMITS.get(ctx.plan, eng.ALERT_LIMITS["gold"])}
+
+
+@router.get("/{pid}/alert")
+async def list_alert_get(request: Request, pid: str):
+    """Task #621, pack 01: whether the member is told when this list changes, and the plan's alert allowance in use."""
+    p, ctx, key = await _list_alert(request, pid)
+    async with request.app.state.store.pool.acquire() as conn:
+        return _json(await _alert_state(conn, ctx, p, key))
+
+
+@router.put("/{pid}/alert")
+async def list_alert_on(request: Request, pid: str):
+    """Turn "Tell me when this list changes" on: one alert of the plan's allowance."""
+    from ..auth.routes import limit, secure_ctx
+    await secure_ctx(request)
+    p, ctx, key = await _list_alert(request, pid)
+    await limit(request, "alertw", ctx.user_id, 60, 600)
+    async with request.app.state.store.pool.acquire() as conn:
+        st = await _alert_state(conn, ctx, p, key)
+        if not st["on"]:
+            if st["used"] >= st["limit"]:
+                raise fail(403, "plan_limit", f"Your plan includes {st['limit']} alerts at a time. Remove one that has finished, or upgrade.")
+            await conn.execute("INSERT INTO screen_list_alerts (user_id, preset_id, chips) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING", ctx.user_id, p.id, key)
+            st = await _alert_state(conn, ctx, p, key)
+    return _json(st)
+
+
+@router.delete("/{pid}/alert")
+async def list_alert_off(request: Request, pid: str):
+    from ..auth.routes import limit, secure_ctx
+    await secure_ctx(request)
+    p, ctx, key = await _list_alert(request, pid)
+    await limit(request, "alertw", ctx.user_id, 60, 600)
+    async with request.app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM screen_list_alerts WHERE user_id=$1 AND preset_id=$2 AND chips=$3", ctx.user_id, p.id, key)
+        return _json(await _alert_state(conn, ctx, p, key))
 
 
 @router.get("/{pid}/export")

@@ -17,7 +17,9 @@ import {
   DAY_KIND, useWorldBrief,
   type BriefBody, type BriefEvent, type BriefFigure, type BriefHeadline, type BriefPast, type BriefStory, type BriefView,
 } from "../lib/worldBrief";
+import "../styles/world-desk.css";   // task #646: the reached sectors and shares (wdk-reach)
 import "../styles/world-brief.css";
+import { withFixed } from "../lib/pageDisclaimer";
 
 /** The header's one line: short enough never to be cut by the header's two-line clamp on a 390 px phone (the founder's rule for the Global Desk pages). */
 export const BRIEF_HEAD = "Before the open and after the close: what touches India, from FinLit's own figures.";
@@ -88,6 +90,11 @@ function Story({ x }: { x: BriefStory }) {
         <small>{[x.outlet, x.official && x.officialSource ? `Official: ${x.officialSource}` : null, `${x.outlets} ${x.outlets === 1 ? "outlet" : "outlets"}`, x.when,
           `importance ${Math.round(x.importance.score)} of 100`].filter(Boolean).join(" · ")}</small></div>
       {x.summary && <p className="wbr-story-sum">{x.summary}{x.summaryLabel && <small> {x.summaryLabel}</small>}</p>}
+      {x.reaches && (x.reaches.sectors.length > 0 || x.reaches.shares.length > 0) && (       // task #646: the sectors and shares it reaches
+        <ul className="wdk-reach wbr-reach" aria-label="Indian sectors and shares this story reaches">
+          {x.reaches.sectors.map((r) => <li key={r.code} className="wdk-reach-sec"><Link to={r.href}>{r.name}</Link></li>)}
+          {x.reaches.shares.map((r) => <li key={r.symbol} className="wdk-reach-shr"><Link to={r.href} title={r.name}>{r.symbol}</Link></li>)}
+        </ul>)}
       <div className="wbr-how">
         <span className="wbr-k">How it reaches India</span>
         {x.how.drivers.length ? x.how.drivers.map((d) => (
@@ -214,7 +221,7 @@ export function WorldBriefPage() {
             <Link className="btn" to="/world/brief">Open the latest brief</Link></section>)
         : q.isError || !v ? <div className="formerr" role="alert">The brief could not be loaded. Please try again shortly.</div>
         : v.empty ? (
-          <section className="card wbr-closed"><h2>No brief yet</h2><p>{v.why}</p><p className="wbr-disc">{v.disclaimer}</p></section>)
+          <section className="card wbr-closed"><h2>No brief yet</h2><p>{v.why}</p><p className="wbr-disc">{withFixed(v.disclaimer)}</p></section>)
         : (<>
           <section className="card wbr-top" aria-labelledby="wbr-ed">
             <div className="wbr-top-h">
@@ -244,7 +251,7 @@ export function WorldBriefPage() {
             <p>{BRIEF_LINE}</p>
             {v.sources.length > 0 && <p><b>Sources in this edition:</b> {v.sources.join(", ")}.</p>}
             {v.full && v.aiNote && !v.ai && <p>{v.aiNote}</p>}
-            <p className="wbr-disc">{v.disclaimer}</p>
+            <p className="wbr-disc">{withFixed(v.disclaimer)}</p>
           </footer>
         </>)}
     </div>

@@ -1,30 +1,35 @@
 // The Global Desk (/world; Global Desk Part 6, docs/WORLD.md D69-D72, task #591): one dense table of world stories ranked for India, the official
 // wire's breaking strip, region tabs, filter chips and the reading pane. Each row: the time of its latest report (IST, and how long ago), its names,
 // the lead headline with FinLit's one-line summary where there is one, how many outlets carry it (and the official mark), its driver and its
-// importance (v1, D69: worked out on the server from the official anchor, coverage, India relevance and recency; the parts show on hover and in the
-// pane). Keys: "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. On a phone the table is one column and the pane a full-screen
+// importance (v2 since task #646, D111: worked out on the server from India reach, the market move, coverage, recency and an official release that
+// reports a market event; the parts show on hover and in the pane). Task #646 (D109): only market-moving world news is listed, each row with the
+// Indian sectors and shares it reaches as links (Reaches, components/world/ReadingPane.tsx). Keys: "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. On a phone the table is one column and the pane a full-screen
 // sheet. Behind the world_desk switch for members (403 desk_closed and the "not open yet" card), always open to administrators.
 // Data: lib/worldDesk.ts. Styles: styles/world-desk.css (wdk-). Describes; never advises.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { ImpactCard } from "../components/world/ImpactCard";
-import { ImportanceMark, ReadingPane } from "../components/world/ReadingPane";
+import { ImportanceMark, Reaches, ReadingPane } from "../components/world/ReadingPane";
 import { useMedia } from "../components/header/shared";
 import { useAuthMaybe } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { watch } from "../lib/watchlist";
+import { portfolio } from "../lib/portfolio";
+import { SaveFeedControl } from "../components/world/SavedFeeds";
+import { heldSymbols } from "../lib/worldAlerts";
 import { useWorldStatus, useWorldWire, type WireItem } from "../lib/world";
 import {
-  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
+  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, IMPORTANCE_NOTE, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
   type DeskCounts, type DeskStory, type ListKey,
 } from "../lib/worldDesk";
+import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world-desk.css";
 
 const PHONE = "(max-width: 899px)";
 const SYMBOL = /^[A-Z0-9][A-Z0-9&_.-]{0,19}$/;
 const GROUP_LABEL: Record<ListKey, string> = { market: "Market", corporate: "Corporate activity", country: "Country", outlet: "Provider", driver: "Driver",
-  sector: "Indian sector", lang: "Language" };
+  sector: "Indian sector", lang: "Language", tagged: "Matched driver", reach: "Sector reached" };
 
 function Breaking({ on, onOpen }: { on: boolean; onOpen: (id: number) => void }) {
   const q = useWorldWire(on, 6);
@@ -53,9 +58,9 @@ function ChipButton({ on, n, label, onClick }: { on: boolean; n?: number; label:
   );
 }
 
-function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym }: {
+function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym, hold, setHold, holdSize }: {
   params: URLSearchParams; set: (p: URLSearchParams) => void; counts?: DeskCounts; wl: boolean; setWl: (v: boolean) => void; signedIn: boolean;
-  wlSize: number; sym: string; setSym: (v: string) => void;
+  wlSize: number; sym: string; setSym: (v: string) => void; hold: boolean; setHold: (v: boolean) => void; holdSize: number;
 }) {
   const [draft, setDraft] = useState(sym);
   useEffect(() => setDraft(sym), [sym]);
@@ -93,9 +98,12 @@ function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym
       <div className="wdk-fg" role="group" aria-label="Watchlist">
         <span className="wdk-fg-l">Watchlist</span>
         <div className="wdk-fg-chips">
-          {signedIn ? (wlSize ? <ChipButton on={wl} label={`My watchlists (${wlSize} ${wlSize === 1 ? "stock" : "stocks"})`} onClick={() => setWl(!wl)} />
-            : <span className="wdk-fg-none">Your watchlists are empty. <Link to="/watchlist">Add stocks to a watchlist</Link></span>)
-            : <span className="wdk-fg-none"><Link to="/login?next=%2Fworld">Sign in</Link> to see stories about the stocks on your watchlists.</span>}
+          {signedIn ? (<>
+            {wlSize ? <ChipButton on={wl} label={`My watchlists (${wlSize} ${wlSize === 1 ? "stock" : "stocks"})`} onClick={() => setWl(!wl)} />
+              : <span className="wdk-fg-none">Your watchlists are empty. <Link to="/watchlist">Add stocks to a watchlist</Link></span>}
+            {holdSize ? <ChipButton on={hold} label={`My holdings (${holdSize} ${holdSize === 1 ? "stock" : "stocks"})`} onClick={() => setHold(!hold)} />
+              : <span className="wdk-fg-none">No shares in your <Link to="/holdings">equity portfolio</Link> yet.</span>}{/* task #648: Part 19 */}
+          </>) : <span className="wdk-fg-none"><Link to="/login?next=%2Fworld">Sign in</Link> to see stories about the stocks on your watchlists and holdings.</span>}
         </div>
       </div>
       <form className="wdk-fg" role="group" aria-label="Instrument" onSubmit={(e) => { e.preventDefault(); const v = draft.trim().toUpperCase(); setSym(SYMBOL.test(v) ? v : ""); }}>
@@ -115,9 +123,9 @@ function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym
   );
 }
 
-function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
+function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ, hold, setHold }: {
   params: URLSearchParams; set: (p: URLSearchParams) => void; counts?: DeskCounts; wl: boolean; setWl: (v: boolean) => void; sym: string; setSym: (v: string) => void;
-  clearQ: () => void;
+  clearQ: () => void; hold: boolean; setHold: (v: boolean) => void;
 }) {
   const names = useMemo(() => {
     const m = new Map<string, string>([["country:TOP20", "Top 20 economies"]]);
@@ -127,6 +135,8 @@ function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
     counts?.drivers.forEach((x) => m.set(`driver:${x.code}`, x.name));
     counts?.sectors.forEach((x) => m.set(`sector:${x.code}`, x.name));
     counts?.languages.forEach((x) => m.set(`lang:${x.code}`, x.name));
+    counts?.tagged?.forEach((x) => m.set(`tagged:${x.code}`, `Matched: ${x.name}`));
+    counts?.reach?.forEach((x) => m.set(`reach:${x.code}`, `Reaches: ${x.name}`));
     return m;
   }, [counts]);
   const chips: { key: string; label: string; drop: () => void }[] = [];
@@ -136,6 +146,7 @@ function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
   if (params.get("official")) chips.push({ key: "off", label: "Official releases only", drop: drop("official") });
   if (params.get("q")) chips.push({ key: "q", label: `"${params.get("q")}"`, drop: () => { clearQ(); drop("q")(); } });
   if (wl) chips.push({ key: "wl", label: "My watchlists", drop: () => setWl(false) });
+  if (hold) chips.push({ key: "hold", label: "My holdings", drop: () => setHold(false) });
   if (sym) chips.push({ key: "sym", label: sym, drop: () => setSym("") });
   if (!chips.length) return null;
   return (
@@ -154,6 +165,7 @@ function Row({ s, sel, onOpen, now }: { s: DeskStory; sel: boolean; onOpen: () =
         {s.entities.length > 0 && <ul className="wdk-ents" aria-label="Names">{s.entities.slice(0, 4).map((e) => <li key={e.id}>{e.name}</li>)}</ul>}
         <button type="button" className="wdk-h" onClick={(e) => { e.stopPropagation(); onOpen(); }} lang={s.lead.language}>{s.title}</button>
         {s.summary && <p className="wdk-line">{s.summary.text}</p>}
+        <Reaches m={s.market} max={3} />
         <p className="wdk-src">{s.lead.outlet}</p>
       </td>
       <td className="wdk-c-out"><b>{s.outlets}</b><span>{s.outlets === 1 ? "outlet" : "outlets"}</span>{s.official && <span className="wdk-pill wdk-pill-off">Official</span>}</td>
@@ -176,7 +188,9 @@ export function WorldDeskPage() {
   const wl = params.get("wl") === "1" && signedIn;
   const sym = SYMBOL.test(params.get("sym") || "") ? params.get("sym")! : "";
   const wlSyms = useMemo(() => [...new Set(watch.get().lists.flatMap((l) => l.symbols))], []);
-  const symbols = sym ? [sym] : wl ? wlSyms : [];
+  const hold = params.get("hold") === "1" && signedIn;            // task #648 (Part 19): "My holdings", the shares still held in the equity portfolio
+  const holdSyms = useMemo(() => heldSymbols(portfolio.get().holdings), []);
+  const symbols = sym ? [sym] : [...new Set([...(wl ? wlSyms : []), ...(hold ? holdSyms : [])])];
   const qs = apiQuery(params, symbols);
   const list = useDeskStories(open, qs);
   const counts = useDeskCounts(open, qs);
@@ -238,6 +252,7 @@ export function WorldDeskPage() {
   }, [closed, stories, cursor, storyId, showFilters, phone, openStory]);
 
   const setWl = (v: boolean) => patch({ wl: v ? "1" : "", story: "" });
+  const setHold = (v: boolean) => patch({ hold: v ? "1" : "", story: "" });
   const setSym = (v: string) => patch({ sym: v, story: "" });
   const totals = list.data?.totals || counts.data?.totals;
   const preview = stories.find((s) => s.id === storyId);
@@ -261,6 +276,7 @@ export function WorldDeskPage() {
               {totals?.updatedText && <span className="wdk-upd-t">{totals.updatedText}</span>}
               {totals && <span className="wdk-held-n" title={totals.heldBackText}><b>{totals.heldBack24h}</b> {totals.heldBack24h === 1 ? "tip headline" : "tip headlines"} held back in 24 hours</span>}
               <Link className="wdk-brief" to="/world/brief">India pre-open brief <span aria-hidden="true">→</span></Link>{/* task #641: Part 11 */}
+              {signedIn && <Link className="wdk-brief" to="/world/alerts">Alerts and saved feeds <span aria-hidden="true">→</span></Link>}{/* task #648: Part 19 */}
             </p>
             <div className="wdk-tools">
               <label className="wdk-search"><span className="sr-only">Search the stories</span>
@@ -268,6 +284,7 @@ export function WorldDeskPage() {
                 <kbd aria-hidden="true">/</kbd></label>
               <button type="button" className="btn sm wdk-fbtn" aria-expanded={showFilters} aria-controls="wdk-filters" aria-keyshortcuts="Alt+Shift+F"
                 onClick={() => setShowFilters((v) => !v)}>Filters{nActive ? ` (${nActive})` : ""}</button>
+              {signedIn && <SaveFeedControl params={params} />}{/* task #648: Part 19, saved feeds */}
             </div>
           </div>
           <Breaking on={open} onOpen={(id) => openStory(id)} />
@@ -276,8 +293,9 @@ export function WorldDeskPage() {
               <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => patch({ tab: t.id === "world" ? "" : t.id, story: "" })}>
                 {t.label}<span className="wdk-tab-n">{t.n}</span></button>))}
           </div>
-          {showFilters && <Filters params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} signedIn={signedIn} wlSize={wlSyms.length} sym={sym} setSym={setSym} />}
-          <Active params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} sym={sym} setSym={setSym} clearQ={() => setQ("")} />
+          {showFilters && <Filters params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} signedIn={signedIn} wlSize={wlSyms.length} sym={sym} setSym={setSym}
+            hold={hold} setHold={setHold} holdSize={holdSyms.length} />}
+          <Active params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} sym={sym} setSym={setSym} clearQ={() => setQ("")} hold={hold} setHold={setHold} />
 
           <div className={`wdk-grid${storyId ? " wdk-has-pane" : ""}`}>
             <section className="card wdk-feed" aria-labelledby="wdk-feed-h">
@@ -305,8 +323,8 @@ export function WorldDeskPage() {
           <footer className="wdk-foot">
             <p>{MEDIA_NOTE} {list.data?.note}</p>
             <p>{AI_NOTE}</p>
-            <p>Importance is worked out by FinLit from four parts, out of 100: an official release (25), how many outlets carry the story (up to 30), how it touches India through Indian names, India itself and the world drivers (up to 30), and how recent its latest report is (up to 15, halving every 6 hours).</p>
-            <p className="wdk-disc">{DISCLAIMER}</p>
+            <p>{IMPORTANCE_NOTE}</p>
+            <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
           </footer>
         </>)}
     </div>

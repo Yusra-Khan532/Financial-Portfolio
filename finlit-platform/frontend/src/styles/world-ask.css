@@ -1,0 +1,23 @@
+/* FinLit AI from the Global Desk (Global Desk Part 20, docs/WORLD.md D121-D124, task #649; components/world/AskWorld.tsx). Every class starts
+   with wak- so nothing else on the site changes. Sizes, corners and colours from the theme tokens, so light and dark follow the site's theme.
+   The question buttons wrap their words; nothing scrolls sideways at 390 px. */
+.wak { display: grid; gap: 8px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.wak-h { margin: 0; font-size: var(--ui-fs-h3, var(--fs-16)); font-weight: 600; }
+.wak-qs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.wak-qs li { min-width: 0; max-width: 100%; }
+.wak-q { max-width: 100%; padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--bg, transparent);
+  color: var(--text); font: inherit; font-size: var(--fs-13); line-height: var(--lh-13); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.wak-q:hover, .wak-q:focus-visible { border-color: var(--gold); }
+.wak-row { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.wak-own, .wak-open { white-space: normal; }
+.wak-at { margin: 0; min-width: 0; }   /* the line holding "Ask FinLit AI about ..." on the heat page and a driver card */
+.wak-note { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.wak-skel { height: 34px; border-radius: var(--r-ctl); background: var(--s2); }
+.wak-panel { display: grid; gap: 8px; min-width: 0; padding: 10px 12px; margin: 8px 0; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: var(--r-ctl); }
+.wak-panel .wak-note { margin: 0; }
+.wak-about { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.wak-leave { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--fs-12); text-decoration: underline; cursor: pointer; }
+.wak-leave:hover, .wak-leave:focus-visible { color: var(--gold); }
+.wak-tag { display: inline-block; margin: 6px 0 0; padding: 0 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong);
+  font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
