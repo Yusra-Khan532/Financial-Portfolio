@@ -151,3 +151,14 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 /* Task #631 DS5 (same cause elsewhere): the "New" badge is white 12px text on the dark theme's mint (#4fc08c), 2.27:1; the dark theme's text on
    its mint buttons (--action-on-primary, #0D1B15) reads 7.8:1 on it (AA needs 4.5:1). The light theme's badge already passes and is unchanged. */
 :root[data-theme="dark"] .lp-new{color:var(--action-on-primary)}
+/* Task #631 PL3: "Launching soon" was 11.5px; it is 12px, the type scale's smallest. In the table's header it keeps 6px sides and no extra letter
+   spacing (about 106px; 117px with its dot over 1180px), and from 1000px to 1099px it stays on one line: the plan columns there are 113-127px on the landing page
+   (six plans) and 130-147px on /plans. Under 1000px the columns are narrower and the wrap of the rule above stays. */
+.lq-pr-soon em{font-size:var(--fs-12)}
+.lq-head .lq-pr-soon em{padding:4px 6px;letter-spacing:0}
+@media (min-width:1000px) and (max-width:1099px){.lq-head .lq-pr-soon em{white-space:nowrap;max-width:none}}
+/* Task #631 PL3: Platinum's and Equity Portfolio's colour marks were 1.97:1 and 2.58:1 on the dark page; the header menu's dark plan colours */
+:root[data-theme="dark"] .lq-head .lq-p i[style*="3e4a5c"]{background:var(--ui-plan-platinum-dk)!important}
+:root[data-theme="dark"] .lq-head .lq-p i[style*="6b43b0"]{background:var(--ui-plan-equity-dk)!important}
+:root[data-theme="dark"] :is(.lq-pv, .lq-bun-pl span)[style*="3e4a5c"]{--pc:var(--ui-plan-platinum-dk)!important}   /* !important: the plan colour is set inline on the element */
+:root[data-theme="dark"] :is(.lq-pv, .lq-bun-pl span)[style*="6b43b0"]{--pc:var(--ui-plan-equity-dk)!important}
