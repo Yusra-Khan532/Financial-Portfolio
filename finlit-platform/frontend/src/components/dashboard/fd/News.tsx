@@ -106,7 +106,7 @@ function Reported({ scope, symbols, week, today }: { scope: Scope; symbols: read
     <section className="fd-wp" data-p="rep" aria-label="Results this week">
       <Head icon="calculator" title="Results this week" n={week.marketState === "ok" && !mktQ.isLoading ? n : null} sub="Board meetings due and the latest filed" link={<Go to="/results">Results</Go>} />
       {week.marketState === "loading" ? <p className="fd-wnone">Loading the results calendar…</p>
-        : week.marketState === "failed" ? <p className="fd-wnone">The results calendar could not be loaded. Try again in a moment.</p>
+        : week.marketState === "failed" ? <p className="fd-wnone">The results calendar could not be loaded just now. This tries again by itself every 30 seconds.</p>
           : !due.length && !mkt.length ? <p className="fd-wnone">No company has a results date this week, and none filed results in the last three days.</p> : <>
             <ul className="fd-wl">
               {dueShown.map(({ r, p: pl }) => (

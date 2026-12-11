@@ -17,6 +17,7 @@ import hashlib
 import json
 import logging
 import re
+from calendar import monthrange
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -26,6 +27,25 @@ N500_KEY = "swot:n500w:v1"
 NIFTY_GROWTH_KEY = "swot:n50g:v1"
 DAY = 24 * 3600
 
+
+
+def quarter_end_iso(v: Any) -> Optional[str]:
+    """A shareholding date as an ISO day (task #616 rework, 11 Dec 2026). The ownership store keeps the filing's quarter label ("Sep 2026"), which
+    the summary read as an ISO date: date.fromisoformat("Sep 2026") failed and GET /api/me/portfolio-summary answered 500 for every member holding
+    a company with a high or rising pledge. "Sep 2026" -> "2026-09-30"; an ISO day stays; anything unreadable is None (the line then says why)."""
+    if v is None:
+        return None
+    s = str(v).strip()
+    try:
+        return date.fromisoformat(s[:10]).isoformat()
+    except ValueError:
+        pass
+    from ..holdings_screen import quarter_key
+    k = quarter_key(s)
+    if not k:
+        return None
+    y, mo = k
+    return date(y, mo, monthrange(y, mo)[1]).isoformat()
 
 def _f(v: Any) -> Optional[float]:
     try:
@@ -477,7 +497,7 @@ async def eq_inputs(app, user_id: str, goal: Dict[str, Any]) -> Dict[str, Any]:
             body = own[sym]["body"]
             body = json.loads(body) if isinstance(body, str) else body
             pledge = _f(((body or {}).get("facts") or {}).get("promoter_pledged_pct"))
-            p_asof = (body or {}).get("as_of") or own[sym]["as_of"]
+            p_asof = quarter_end_iso((body or {}).get("as_of") or own[sym]["as_of"])
             for sg in (body or {}).get("signals") or []:
                 if sg.get("id") == "P7":
                     mm = _PLEDGE_AGO.search(sg.get("text") or "")

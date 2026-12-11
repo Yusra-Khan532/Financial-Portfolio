@@ -16,10 +16,12 @@ page never asked again. Now:
 from __future__ import annotations
 
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, Optional
 
 from . import jsonx
+
+IST = timezone(timedelta(hours=5, minutes=30))
 log = logging.getLogger(__name__)
 
 KEY = "live:quote"
@@ -100,6 +102,8 @@ def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
     if not live or not newer(live, base) or not plausible(live, base):
         return None
     q = {**base, **{k: v for k, v in live.items() if v is not None}}
+    if live.get("changePct") is None:   # task #616 rework: a latest price with no day's change (Dhan after the close) keeps a consistent change
+        keep_change(q, base, live)
     if base.get("marketCapCr") and base.get("price"):
         q["marketCapCr"] = round(base["marketCapCr"] * live["price"] / base["price"], 2)
     if base.get("high52") and live.get("high") and live["high"] > base["high52"]:
@@ -110,3 +114,24 @@ def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
         if live.get(k) is None:
             q.pop(k, None)
     return q
+
+
+def _ist_day(at: Any) -> Optional[str]:
+    try:
+        return datetime.fromisoformat(str(at)).astimezone(IST).date().isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def keep_change(q: dict, base: dict, live: dict) -> None:
+    """The latest quote came without a day's change (Dhan after the close sends the day's close as its previous close). With the held quote from the
+    same trading day, its previous close still holds, so the change is worked out from it against the latest price. Otherwise the held change
+    belongs to another day, so no change, previous close or change in rupees is shown beside the newer price: a dash, never another day's move."""
+    prev = base.get("previousClose")
+    if prev and float(prev) > 0 and base.get("asOf") and _ist_day(base.get("asOf")) == _ist_day(live.get("asOf")):
+        q["previousClose"] = prev
+        q["change"] = round(float(live["price"]) - float(prev), 2)
+        q["changePct"] = round((float(live["price"]) / float(prev) - 1) * 100, 2)
+    else:
+        for k in ("change", "changePct", "previousClose"):
+            q.pop(k, None)

@@ -4,13 +4,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Icon } from "../../../lib/icons";
-import { apiGet, useQuotesFor } from "../../../lib/api";
-import { quoteMap } from "../../../lib/globalSearch";
+import { apiGet } from "../../../lib/api";
 import { useIndices } from "../../../lib/indices";
 import { useFlows } from "../../../lib/flows";
 import { inr } from "../../../lib/flowsMath";
 import { useIpos } from "../../../lib/ipo";
-import { useAlerts, useNotices } from "../../../lib/alerts";
 import { useFeed, who } from "../../../lib/feed";
 import type { WorldRow } from "../../../lib/worldRows";
 import { useUniverse } from "../../../lib/screener";
@@ -137,28 +135,30 @@ type CloseRow = { d: string; c: number };
 export const useIndexCloses = (code: string) =>
   useQuery({ queryKey: ["index-closes", code], queryFn: () => apiGet<{ rows: CloseRow[] }>(`/api/indices/${encodeURIComponent(code)}/history`).then((r) => r.rows), staleTime: 600_000, retry: 1 });
 
-export function FiveFigures({ held, follow, shown, onGo }: {
-  /** shares held: symbol → quantity left */ held: Map<string, number>; /** every symbol held or followed */ follow: string[];
+/** Task #616 rework (11 Dec 2026): the money tile reads section 01's own figures and the alerts tile section 03's own count, so a tile and its
+ *  section can never disagree (the live check found "−₹385, 1 of your 114 shares rose" beside section 01's −₹57,081, and "79 new" beside "0 new"). */
+export type TileMoney = { today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean };
+export type TileAlerts = { nNew: number; own: number; ready: boolean; failed?: boolean };
+/** "52 of your 114 shares rose", with how many have no figure for the day when some are missing; the reason when nothing is known. */
+export function moneySub(m: TileMoney): string {
+  if (!m.shares) return m.today != null ? "Your funds and ETFs" : "Add your investments to see this";
+  if (!m.known) return m.loading ? "Loading prices…" : "No price for your shares yet";
+  const base = `${m.rose} of your ${m.shares} ${m.shares === 1 ? "share" : "shares"} rose`;
+  return m.known < m.shares ? `${base} · ${m.shares - m.known} without a figure today` : base;
+}
+
+export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
+  /** section 01's total for today (shares, funds and ETFs) and its shares' count that rose */ money: TileMoney; /** section 03's "new" count and the alerts set */ alerts: TileAlerts;
+  /** every symbol held or followed */ follow: string[];
   /** whether a section is on the page (a tile for a hidden section is left out) */ shown: (id: FdId) => boolean; onGo: (id: FdId) => void;
 }) {
-  const syms = [...held.keys()];
-  const q = useQuotesFor(syms), qm = quoteMap(q.data);
-  const idx = useIndices(), f = useFlows().data, ipos = useIpos().data, notices = useNotices(), { alerts } = useAlerts();
+  const idx = useIndices(), f = useFlows().data, ipos = useIpos().data;
   const today = istToday();
   const res = useFeed("result", { symbols: follow, scoped: true, limit: 40, upcoming: true });
   const resAll = useFeed("result", { limit: 40, upcoming: true });
   const closes = useIndexCloses("NIF50").data;
-  // 1. your shares today: the day's change in rupees on what you hold (quantity × the day's change per share), and how many rose
-  let chg = 0, prev = 0, rose = 0, priced = 0;
-  for (const [s, n] of held) {
-    const x = qm.get(s); if (x?.chg == null || x.price == null) continue;
-    const before = x.price / (1 + x.chg / 100);   // the previous close, from the price and the day's % change
-    priced++; chg += n * (x.price - before); prev += n * before; if (x.chg > 0) rose++;
-  }
-  const money = priced ? <><span className={tone(chg)}>{rupees(chg)}</span> <em className={tone(chg)}>{prev ? pct((chg / prev) * 100) : ""}</em></> : MINUS;
-  const moneySub = !held.size ? "Add your shares to see this" : !priced ? (q.isLoading ? "Loading prices…" : "No price for your shares yet") : <><b>{rose}</b> of your {held.size} {held.size === 1 ? "share" : "shares"} rose</>;
-  // 2. alerts: notices not yet read, and the alerts set
-  const fresh = notices.unread;
+  // 1. your money today: section 01's total row (shares, funds and ETFs), and how many of your shares rose
+  const money = m.today != null ? <><span className={tone(m.today)}>{rupees(m.today)}</span> <em className={tone(m.today)}>{m.todayPct != null ? pct(m.todayPct) : ""}</em></> : MINUS;
   // 3. results today (yours first, then the whole market) and IPOs closing today
   const todayRes = (list: typeof res.data) => (list || []).filter((i) => i.date === today);
   const mineRes = todayRes(res.data), anyRes = mineRes.length ? mineRes : todayRes(resAll.data);
@@ -172,8 +172,8 @@ export function FiveFigures({ held, follow, shown, onGo }: {
   return (
     <nav className="fd-brief" id="fd-brief" aria-label="Today in five figures">
       <span className="fd-bh">Today in five figures</span>
-      {shown("money") && <Tile to="money" on={onGo} hide label="Your shares today" value={money} sub={moneySub} />}
-      {shown("alerts") && <Tile to="alerts" on={onGo} label="Alerts" value={<><b>{fresh}</b> new</>} sub={notices.loading ? "Loading…" : `${alerts.length} ${alerts.length === 1 ? "alert" : "alerts"} set`} />}
+      {shown("money") && <Tile to="money" on={onGo} hide label="Your money today" value={money} sub={moneySub(m)} />}
+      {shown("alerts") && <Tile to="alerts" on={onGo} label="Alerts" value={al.ready && !al.failed ? <><b>{al.nNew}</b> new</> : MINUS} sub={!al.ready ? "Loading…" : al.failed ? "Could not be loaded" : `${al.own} ${al.own === 1 ? "alert" : "alerts"} set`} />}
       {shown("news") && <Tile to="news" on={onGo} label="Results and IPO"
         value={anyRes.length ? <>{who(anyRes[0])} <em className="fd-hot">today</em></> : res.isLoading || resAll.isLoading ? MINUS : "No results today"}
         sub={closing.length ? <>IPO closing today: <b>{closing.length}</b></> : open.length ? <>IPO open now: <b>{open.length}</b></> : ipos ? "No IPO open now" : "Loading IPO…"} />}

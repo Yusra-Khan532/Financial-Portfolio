@@ -17,7 +17,7 @@ import time
 import zlib
 from datetime import datetime, timezone, timedelta
 from decimal import Decimal
-from typing import Optional
+from typing import Any, Optional
 
 from . import jsonx
 from fastapi import APIRouter, Request
@@ -164,8 +164,27 @@ def with_latest(rows: list, latest: dict) -> list:
             continue
         if r[1] and not plausible(q, {"price": r[1]}):   # a wrong company match: the row keeps its own price
             continue
-        r[1], r[2], r[3] = _num(q["price"]), _num(q.get("changePct")), day.isoformat()
+        r[1], r[2], r[3] = _num(q["price"]), latest_change(q, r[1], r[2], r[3], day.isoformat()), day.isoformat()
     return rows
+
+
+def latest_change(q: dict, price: Any, chg: Any, on: Optional[str], day: str) -> Optional[float]:
+    """The day's % change to show beside the latest price (task #616 rework, 11 Dec 2026). The latest quote's own figure when it has one. After the
+    close Dhan sends the day's close as its "previous close", so its change is unknown (None, dhan.to_quote); then the change is worked out against
+    the previous close the row's own figure implies, when the row is from the same trading day, so a price never loses its day's move (the live check
+    found 113 of a member's 114 shares with a price and no change at 21:40 IST). A row from an earlier day gives no figure: never another day's move."""
+    if q.get("changePct") is not None:
+        return _num(q["changePct"])
+    p = q.get("previousClose")
+    try:
+        if p and float(p) > 0:
+            return round((float(q["price"]) / float(p) - 1) * 100, 2)
+        if on == day and price and chg is not None and float(chg) > -100:
+            prev = float(price) / (1 + float(chg) / 100)
+            return round((float(q["price"]) / prev - 1) * 100, 2) if prev > 0 else None
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    return None
 
 
 # Companies whose Logo.dev image is wrong or poor, from a by-eye review of the 400 largest companies (owner, 25 Nov 2026: "the TCS logo is the

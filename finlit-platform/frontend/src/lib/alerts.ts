@@ -199,6 +199,20 @@ export function useNotices() {
   return { items, unread, markRead, clear, loading: !DEMO && q.isLoading };
 }
 
+/** Task #616 rework (11 Dec 2026): the member's triggered alerts only (GET /api/notifications?kind=alert), for the dashboard's Alerts section and its
+ *  tile. The bell's list mixes every kind (screens, and for an administrator the jobs' system notices), so its latest 50 could hold no alert at all
+ *  while alerts had fired, and its unread count is not the alerts' count. Shares the bell's cache prefix, so anything that refreshes the bell refreshes this. */
+export function useAlertNotices() {
+  const { user } = useAuth();
+  const d = useDemoStore();
+  const q = useQuery({
+    queryKey: [...alertKeys.notices, "alert"], enabled: !!user && !DEMO, refetchInterval: POLL, refetchOnWindowFocus: true, staleTime: 10_000, retry: 1,
+    queryFn: () => apiGet<{ notifications: Notice[]; unread: number }>("/api/notifications?limit=50&kind=alert", { cache: "reload" }),
+  });
+  const items = DEMO ? d.notices.filter((n) => n.kind === "alert") : q.data?.notifications ?? NO_NOTICES;
+  return { items, loading: !DEMO && q.isLoading, failed: !DEMO && q.isError };
+}
+
 /** Task #272: the lists "Applies to: A list" offers, resolved by the server from the member's saved portfolio and watchlists. */
 export function useAlertLists(enabled = true) {
   const { user } = useAuth();

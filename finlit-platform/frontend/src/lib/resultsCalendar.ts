@@ -11,11 +11,17 @@ export type CalDayOut = { date: string; n: number; names: string[]; due: boolean
 export type CalResp = { today: string; from: string; to: string; days: CalDayOut[]; meaning?: string };
 
 /** The calendar's days from `from` to `to`; `symbols` (the member's or visitor's own watchlist) keeps only those companies. */
+/** Task #616 rework (11 Dec 2026): how long a results request may take before the page says it could not be loaded (the live check saw one hang 40 s+). */
+export const WAIT_MS = 20_000;
+export const RETRY_MS = 30_000;
 export const useResultsCalendar = (from: string, to: string, symbols: string[] | null = null, enabled = true) => {
   const only = symbols ? [...symbols].sort().join(",") : "";
   return useQuery({
-    queryKey: ["results-calendar", from, to, only], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length),
-    queryFn: () => apiGet<CalResp>(`/api/results/calendar?from=${from}&to=${to}${only ? `&symbols=${encodeURIComponent(only)}` : ""}`),
+    queryKey: ["results-calendar", from, to, only], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length), retry: 1,
+    // A busy answer (503 while the server prepares a quarter after an update) or a timeout is asked again by itself every RETRY_MS, so the page fills in
+    // without a reload.
+    refetchInterval: (q) => (q.state.status === "error" ? RETRY_MS : false),
+    queryFn: () => apiGet<CalResp>(`/api/results/calendar?from=${from}&to=${to}${only ? `&symbols=${encodeURIComponent(only)}` : ""}`, { signal: AbortSignal.timeout(WAIT_MS) }),
   });
 };
 

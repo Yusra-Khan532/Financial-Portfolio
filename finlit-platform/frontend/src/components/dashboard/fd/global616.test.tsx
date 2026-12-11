@@ -57,14 +57,14 @@ describe("task #616 pack 10 · the helpers", () => {
     expect(regionAvg([])).toBeNull();
   });
   it("the line under the title and the chip come from the answer", () => {
-    expect(globalLine(DATA())).toBe("3 of 7 open · 9 overseas indices: 7 down, 2 up");
+    expect(globalLine(DATA())).toBe("3 of 7 open now · 9 overseas indices at their last close: 7 down, 2 up");
     expect(globalLine(undefined)).toBe("US, Europe, Asia, commodities and currency");
     expect(chip(DATA())).toBe("15:16 IST");
   });
   it("each index says where, open or closed and how old its figure is; a row without one says why", () => {
     const r = DATA().rows;
-    expect(placeLine(r[0])).toBe("New York · closed · as of 9 Dec");
-    expect(placeLine(r[3])).toBe("London · open · as of 10 Dec · via ISF fund");
+    expect(placeLine(r[0])).toBe("New York · closed · close of 9 Dec");
+    expect(placeLine(r[3])).toBe("London · open now · figure is the 10 Dec close · via ISF fund");
     expect(placeLine(r[8])).toBe("The source has not sent a close for 6 days");
     expect(monthLine(r[0])).toBe("1 month ago 7,541.40 on 10 Nov · now 7,258.07");
     expect(sparkPath(r[0].line)).toMatch(/^M1\.0 2\.0L44\.0 13\.0L87\.0 24\.0$/);
@@ -98,7 +98,7 @@ describe("task #616 pack 10 · the section", () => {
     expect(within(tiles).getByRole("button", { name: /US/ }).getAttribute("aria-pressed")).toBe("true");
     expect([...document.querySelectorAll(".fd-gm-t th")].map((t) => t.textContent)).toEqual(["US", "Last", "1D", "1W", "1M", "1 month"]);
     const first = document.querySelector(".fd-gm-t tbody tr")!;
-    expect([...first.querySelectorAll("td")].slice(0, 5).map((t) => t.textContent)).toEqual(["S&P 500New York · closed · as of 9 Dec", "7,258.07", "+0.01%", "−1.93%", "−3.87%"]);
+    expect([...first.querySelectorAll("td")].slice(0, 5).map((t) => t.textContent)).toEqual(["S&P 500New York · closed · close of 9 Dec", "7,258.07", "+0.01%", "−1.93%", "−3.87%"]);
     expect(first.getAttribute("title")).toBe("1 month ago 7,541.40 on 10 Nov · now 7,258.07");
     expect(document.querySelectorAll(".fd-gm-t svg.fd-gm-sk")).toHaveLength(3);
     expect(first.querySelector("svg")!.getAttribute("class")).toContain("fd-dn");

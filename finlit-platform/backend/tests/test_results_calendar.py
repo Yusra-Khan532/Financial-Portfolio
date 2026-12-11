@@ -89,3 +89,37 @@ async def test_calendar_endpoint_matches_the_list_and_is_open_to_every_plan(app,
     await silver.put("/api/me/watchlist", json={"lists": [{"id": "a1", "name": "Mine", "symbols": ["NOSCORE"]}], "meta": {}})
     mine = (await silver.get(f"/api/results/calendar?from={lo.isoformat()}&to={hi.isoformat()}&scope=watchlist")).json()
     assert sum(x["n"] for x in mine["days"]) == 1
+
+
+@pytest.mark.integration
+async def test_a_slow_quarter_build_answers_busy_and_carries_on_in_the_background(app, seeded, monkeypatch):  # noqa: F811
+    """Task #616 rework (11 Dec 2026): after a restart the calendar took 40 s+ and the dashboard showed "Loading the results calendar…" with no end.
+    A build that takes longer than CAL_WAIT_S answers 503 with a reason and Retry-After; the build goes on, and the next request gets the calendar."""
+    import asyncio
+
+    real, gate, calls = R.get_entry, asyncio.Event(), []
+
+    async def slow(store, qk, force=False):
+        calls.append(qk)
+        await gate.wait()
+        return await real(store, qk, force)
+
+    monkeypatch.setattr(R, "get_entry", slow)
+    monkeypatch.setattr(R, "CAL_WAIT_S", 0.2)
+    when = seeded["when"]
+    url = f"/api/results/calendar?from={(when - timedelta(days=10)).isoformat()}&to={(when + timedelta(days=10)).isoformat()}"
+    async with new_client(app) as anon:
+        r = await anon.get(url)
+        assert r.status_code == 503 and r.headers["retry-after"] == "30" and "no-store" in r.headers["cache-control"]
+        assert "being prepared" in r.json()["detail"]
+        n = len(calls)
+        again = await anon.get(url)                   # still building: the same build is awaited, not a second one
+        assert again.status_code == 503 and len(calls) == n
+        gate.set()
+        for _ in range(50):
+            ok = await anon.get(url)
+            if ok.status_code == 200:
+                break
+            await asyncio.sleep(0.05)
+        assert ok.status_code == 200 and ok.json()["days"]
+        assert not R._cal_jobs                         # finished builds are not kept

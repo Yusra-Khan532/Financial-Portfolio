@@ -14,7 +14,7 @@ import { useGlobalMarkets } from "../GlobalMarkets";
 const KEY = "fd-global-v1";
 const readRegion = (): Region => { try { const v = localStorage.getItem(KEY); return isRegion(v) ? v : "US"; } catch { return "US"; } };
 
-/** The line under the title, from the answer ("3 of 7 open · 9 overseas indices: 7 down, 2 up"). */
+/** The line under the title, from the answer ("3 of 7 open now · 9 overseas indices at their last close: 7 down, 2 up"). */
 export function useGlobalNote(): string {
   return globalLine(useGlobalMarkets().data);
 }
