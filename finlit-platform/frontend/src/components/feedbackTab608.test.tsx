@@ -71,6 +71,8 @@ describe("task #608: the right-edge tab on a computer", () => {
     expect(css).toMatch(/@media \(max-width: 860px\) \{ \.pf-tab \{ display: none; \} \}/);
     expect(css).toMatch(/@media print \{[^}]*\.pf-tab \{ display: none !important; \}/);
     expect(css).toContain("body:has(.ai.aif) .pf-tab { display: none; }");
+    // 11 Dec 2026: wherever the page reaches the window's edge (any layout, any width), its right gutter makes room for the 28 px tab
+    expect(css).toContain("@media (min-width: 861px) { body:has(.pf-tab):not(:has(.ai.aif)) #main .wrap:not(.wrap .wrap) { padding-right: max(36px, env(safe-area-inset-right, 0px)); } }");
     expect(css).not.toMatch(/pf-dock|pf-fab/);                          // task #310 part D: still no dock
   });
 });
