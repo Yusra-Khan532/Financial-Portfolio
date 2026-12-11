@@ -385,9 +385,10 @@ def record_of(h: Dict[str, Any], s: Any) -> Dict[str, Any]:
 
 async def _bench_map(store, code: str) -> Optional[Dict[str, float]]:
     """{ISO day: close} of an index from the saved copy the site keeps (`idx:px:<code>`), or None."""
+    from .. import indices
     try:
         raw = await store.redis.get(f"idx:px:{code}")
-        rows = (json.loads(raw)["v"] or {}).get("rows") if raw else None
+        rows = (indices.read_saved(raw)["v"] or {}).get("rows") if raw else None
     except Exception:
         return None
     pts = {str((r or {}).get("quote_date") or "")[:10]: (r or {}).get("close_price") for r in rows or []}

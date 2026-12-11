@@ -58,14 +58,13 @@ async def ensure_bench(store, settings) -> bool:
     if settings is None:
         return False
     try:
-        import time
         from types import SimpleNamespace
         from .. import indices
         app = SimpleNamespace(state=SimpleNamespace(settings=settings))
         raw = await indices._fetch_levels(app, "NIF500")
         if raw is None:
             return False
-        await store.redis.set("idx:px:NIF500", json.dumps({"t": time.time(), "v": raw}), ex=indices.KEEP)
+        await store.redis.set("idx:px:NIF500", indices.pack_saved(raw), ex=indices.KEEP)
         return True
     except Exception:
         log.warning("NIFTY 500 history could not be fetched for the screen history", exc_info=True)
@@ -80,6 +79,7 @@ async def baseline_session(store) -> Optional[date]:
 
 async def _bench(store, as_of: date) -> Dict[str, float]:
     """NIFTY 500 closes kept night by night in preset_meta('bench'), topped up from the saved index history when it is there."""
+    from .. import indices
     try:
         async with store.pool.acquire() as conn:
             row = await conn.fetchval("SELECT value FROM preset_meta WHERE key = 'bench'")
@@ -90,7 +90,7 @@ async def _bench(store, as_of: date) -> Dict[str, float]:
         raw = await store.redis.get("idx:px:NIF500")
         # The provider's rows are not in date order (the index page sorts them too, indices.shape_levels): sort first, then keep the last 90 sessions. Taking the last 90
         # rows as sent kept the OLDEST closes, so no NIFTY 500 close reached the day a company joined and the NIFTY 500 change was blank on almost every row (task #64, C4).
-        for r in bench_rows((json.loads(raw)["v"] if raw else None) or {})[-90:]:
+        for r in bench_rows((indices.read_saved(raw)["v"] if raw else None) or {})[-90:]:
             have[r[0]] = r[1]
     except Exception:
         log.warning("NIFTY 500 history not read for the screen history", exc_info=True)
