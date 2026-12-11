@@ -17,7 +17,7 @@
 .wdk-upd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: var(--fs-13); color: var(--muted); }
 .wdk-upd-t { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 .wdk-held-n b { color: var(--text); font-variant-numeric: tabular-nums; }
-.wdk-tools { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 280px; justify-content: flex-end; }
+.wdk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1 1 280px; justify-content: flex-end; }
 .wdk-search { position: relative; flex: 1 1 220px; max-width: 360px; min-width: 0; }
 .wdk-search input { width: 100%; min-height: 36px; padding: 6px 34px 6px 12px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1);
   color: var(--text); font-size: var(--fs-14); }

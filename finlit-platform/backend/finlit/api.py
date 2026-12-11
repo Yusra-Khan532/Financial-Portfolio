@@ -560,6 +560,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_heat.router)   # /api/world/sector-heat: Part 17, sector heat from world events (world_desk, then Gold and Platinum)
     from .world import links_api as _world_links
     app.include_router(_world_links.router)   # /api/world/links/{stock|sector|fund|etf}/*: Part 18, Global links (world_desk, then each part's plan)
+    from .world import alerts_api as _world_alerts
+    app.include_router(_world_alerts.router)   # /api/world/feeds*, alerts*, digests* and digest/preview: Part 19, saved feeds, alerts and exposure digests (world_desk, then world_alerts)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
     from .world import quality_api as _world_quality

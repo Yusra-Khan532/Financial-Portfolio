@@ -97,6 +97,8 @@ const WorldBriefPage = lazy(() => import("./pages/WorldBrief").then((m) => ({ de
 const WorldDeskPage = lazy(() => import("./pages/WorldDesk").then((m) => ({ default: m.WorldDeskPage })));   // Global Desk Part 6 (docs/WORLD.md, task #591)
 const WorldStoryPage = lazy(() => import("./pages/WorldStory").then((m) => ({ default: m.WorldStoryPage })));
 const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => ({ default: m.WorldSectorsPage })));   // Global Desk Part 17 (docs/WORLD.md D93-D96, task #642)
+const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ default: m.WorldAlertsPage })));   // Global Desk Part 19 (docs/WORLD.md D117-D120, task #648)
+const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
@@ -227,6 +229,8 @@ export default function App() {
             <Route path="world/sectors" element={<WorldSectorsPage />} />{/* Global Desk Part 17: sector heat and the analog explorer (world_desk, then the Gold tier) */}
             <Route path="world/calendar" element={<WorldCalendarPage />} />{/* Global Desk Part 8: the economic calendar and world macro tiles (behind world_desk for members) */}
             <Route path="world/brief" element={<WorldBriefPage />} />{/* Global Desk Part 11: the India pre-open brief and evening wrap (behind world_desk for members; full edition for Gold and Platinum) */}
+            <Route path="world/alerts" element={<WorldAlertsPage />} />{/* Global Desk Part 19: saved feeds, alerts and preferences (members; world_desk, then world_alerts) */}
+            <Route path="world/digest" element={<WorldDigestPage />} />{/* Global Desk Part 19: the exposure digest (members; world_desk and world_alerts) */}
             <Route path="documents" element={<DocumentsPage />} />
             {/* task #470: the Company timeline (filings, news, presentations, their filters and the Sentiment analysis), under Analyse a company */}
             <Route path="timeline" element={<CompanyTimelinePage />} />
