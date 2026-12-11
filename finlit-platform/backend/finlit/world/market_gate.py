@@ -82,7 +82,8 @@ def compiled() -> Dict[str, Any]:
             "ai_dc": _norm(G.AI_DC_WORDS), "ai_dc_pair": _norm(G.AI_DC_PAIR), "ai_share": _norm(G.AI_SHARE_WORDS),
             "foreign_rupee": _norm(G.FOREIGN_RUPEE_WORDS), "corp": _norm(G.CORP_CUES), "foreign_listing": _norm(FOREIGN_LISTING),
             "major": _norm(G.MAJOR_ECONOMIES), "currency": _norm(CURRENCY_WORDS), "move": _norm(G.MOVE_WORDS),
-            "peer_shares": _norm(G.PEER_SHARE_WORDS), "peer_avoid": _norm(G.PEER_AVOID), "c_strong": _norm(G.COMMENTARY_STRONG), "cb_event": _norm(G.CB_EVENT_WORDS),
+            "peer_shares": _norm(G.PEER_SHARE_WORDS), "peer_avoid": _norm(G.PEER_AVOID), "c_strong": _norm(G.COMMENTARY_STRONG), "value_moves": _norm(G.VALUE_MOVES),
+            "peer_chip_pair": _norm(G.PEER_CHIP_PAIR + G.AI_CHIP_PAIR), "cb_event": _norm(G.CB_EVENT_WORDS), "major_cb": _norm(G.MAJOR_CBS), "enso": _norm(("el nino", "el niño", "la nina", "la niña")),
             "forecasters": _norm(G.FORECASTERS), "forecast_words": _norm(G.FORECAST_WORDS),
             "peer_name_avoid": {k: _norm(v) for k, v in G.PEER_NAME_AVOID.items()}}
 
@@ -200,6 +201,21 @@ def notice_of(padded: str, raw: Sequence[str], sources: Sequence[str], company: 
     return None
 
 
+def share_move(padded: str) -> bool:
+    """A share's move in the headline: a share word with a move word within the next four words ("Nvidia shares fall", "stock gives back its
+    bump"); "Arctic Wolf shares more details" and "shares of China's NEV exports" are not."""
+    c = compiled()
+    ws = padded.split()
+    moves = set(w for w in c["move"] if " " not in w)
+    multi = [w for w in c["move"] if " " in w]
+    for i, w in enumerate(ws):
+        if w in ("shares", "stock", "stocks"):
+            nxt = ws[i + 1:i + 6]
+            if any(x in moves for x in nxt) or any(f" {m} " in " " + " ".join(nxt) + " " for m in multi):
+                return True
+    return False
+
+
 def ai_market(padded: str, raw: Sequence[str]) -> bool:
     """Part 10's AI capex driver is market news only with market substance (task #646): a spending or earnings word or a money figure, a chip
     word beside an export or supply word, a data-centre word beside a power or building word, or a share word beside a move word."""
@@ -261,6 +277,8 @@ def events_of(padded: str, raw: Sequence[str], flags: Mapping[str, Any]) -> List
         codes: List[str] = list(e.get("sectors") or ())
         code = e["code"]
         if code == "cb-rate-decision":
+            if not any_of(padded, c["major_cb"]) and not flags.get("@cb_source"):
+                continue                     # another central bank's decision reaches India only from its own release (MAJOR_CBS)
             drivers = _driver_sets(c["cb_driver"], padded) or list(G.CB_OTHER)
         elif code in G.DATA_DRIVERS:
             m = G.DATA_DRIVERS[code]
@@ -304,7 +322,7 @@ def _join(names: Sequence[str], n: int = 4) -> str:
 
 def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), tagged: Sequence[Mapping[str, Any]] = (),
            reach: Optional[Mapping[str, Mapping[str, str]]] = None, sources: Sequence[str] = (), official: bool = False,
-           india_outlet: bool = False, outlet_country: str = "", names: Optional["NameIndex"] = None) -> Dict[str, Any]:
+           india_outlet: bool = False, outlet_country: str = "", names: Optional["NameIndex"] = None, outlet_domain: str = "") -> Dict[str, Any]:
     """The gate's decision for one story (or one wire item): kept or dropped, the reason, and what it reaches.
 
     titles      the lead headline first, then the other English headlines of the story
@@ -317,6 +335,8 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     outlet_country  the lead outlet's or publisher's country (ISO alpha-2), when known
     names       the Indian listed companies by the first words of their names (NameIndex), to find a company Part 2's careful matcher leaves out
                 ("Trident shares jump", "Aurionpro wins order"); read only beside a company event's words
+    outlet_domain  the lead report's outlet's web address (host), when known: an item of a commentary outlet (COMMENTARY_OUTLETS) is read as
+                commentary
     """
     reach = seed_reach() if reach is None else reach
     raw = [_TICKER.sub(" ", t) for t in titles if t]       # "(NASDAQ:TSLA)" names a share's exchange, not a market move
@@ -330,6 +350,8 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
         have = {e["id"] for e in shares_e}
         shares_e += [_ent(e) for e in names.find(raw[:1]) if e["id"] not in have]
     peers_e = [e for e in ents if e["id"] in G.PEERS and not any_of(padded, c["peer_name_avoid"].get(e["id"], ()))]
+    money = any(G.MONEY.search(t or "") for t in raw)
+    sized = any(G.MOVE_FIGURE.search(t or "") for t in raw)
     named_sectors = [e for e in ents if e["kind"] == "sector"]
     india_named = bool(any_of(padded, c["in"])) or any(e["id"] in ("cty:IN", "cur:INR") or (e["country"] == "IN" and e["kind"] not in ("place",))
                                                        for e in ents)
@@ -343,13 +365,18 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     flags = {"@india": india_named or india_outlet, "@india_named": india_named, "@india_ipo": india_named or (india_outlet and not foreign_named),
              "@us": us, "@num": any(G.NUMBER.search(t) for t in raw), "@major": bool(any_of(padded, c["major"])),
              "@cb": bool(any_of(padded, c["cb"])) or any(e["kind"] == "central_bank" for e in ents) or bool(set(sources) & CB_SOURCES),
+             "@cb_source": bool(set(sources) & CB_SOURCES),
              # a data story with no country named is read as its outlet's country's, unless another country is named ("Australia unveils ...")
              "@outlet_cty": "" if other_country else (outlet_country or "").upper()}
     strong = [w for w in any_of(padded, c["peer_events"]) if w not in c["peer_weak"]]
-    weak_ok = bool(any_of(padded, c["peer_weak"])) and (any(G.NUMBER.search(t) for t in raw) or bool(any_of(padded, c["move"])))
-    peer_event = bool(strong) or weak_ok or bool(any_of(padded, c["peer_shares"]) and any_of(padded, c["move"]))
-    if any_of(padded, c["peer_avoid"]) and not any(G.MOVE_FIGURE.search(t or "") for t in raw):
-        peer_event = False                   # a layoff is not a peer's market event (PEER_AVOID)
+    if any_of(padded, c["forecasters"]) and any_of(padded, c["forecast_words"]):
+        peers_e = [e for e in peers_e if e["id"] not in G.BANK_PEERS]     # the bank is the analyst here, not the story
+    weak_ok = bool(any_of(padded, c["peer_weak"])) and (money or (sized and bool(any_of(padded, c["move"]))))
+    # a value move in money is a share move too ("Nvidia set to erase $952 billion jump")
+    chips = bool(any_of(padded, c["ai_chip"]) and any_of(padded, c["peer_chip_pair"]))
+    peer_event = bool(strong) or weak_ok or share_move(padded) or (money and bool(any_of(padded, c["value_moves"]))) or chips
+    if (any_of(padded, c["peer_avoid"]) or any(G.FAR_YEAR.search(t or "") for t in raw)) and not (sized and share_move(padded)):
+        peer_event = False                   # a layoff, a hearing or a far-off target is not a peer's market event (PEER_AVOID, FAR_YEAR)
     company = bool(shares_e) or (bool(peers_e) and peer_event)
     events = events_of(padded, raw, flags)
     # A routine notice is read from the lead headline: one explainer among a story's twelve reports does not make the story a notice.
@@ -372,7 +399,9 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
         tagged = [t for t in tagged if t.get("code") != G.AI_DRIVER]
     # India's own economy drivers reach a story about India only (INDIA_ONLY_DRIVERS).
     if not flags["@india"]:
-        tagged = [t for t in tagged if t.get("code") not in G.INDIA_ONLY_DRIVERS]
+        # El Nino and La Nina are the monsoon's risk wherever they are reported
+        keep = {"monsoon"} if any_of(padded, c["enso"]) else set()
+        tagged = [t for t in tagged if t.get("code") not in G.INDIA_ONLY_DRIVERS or t.get("code") in keep]
     if (not notice or not notice[2]) and any(G.VIDEO.search(t or "") for t in raw[:1]):
         notice = ("video", "a video or live page", True)
     base = {"rules": G.VERSION, "notice": None, "event": None, "events": [], "drivers": [], "sectors": [], "shares": [], "officialEvent": False, "move": 0.0}
@@ -380,6 +409,10 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     # A commentary, preview or explainer stays only beside a market figure or a fresh market event (COMMENTARY_KEEPS); otherwise it is dropped
     # even beside a market event's words ("What to expect from the Fed" is not the decision; "Fed cuts rates: what it means" is).
     lead = padded_words(raw[:1])
+    host = (outlet_domain or "").lower().removeprefix("www.")
+    if host and any(host == d or host.endswith("." + d) for d in G.COMMENTARY_OUTLETS) and (not notice or not notice[2]) \
+            and not any(G.NEWS_TICKER.search(t or "") for t in raw[:1]):
+        notice = ("commentary", "a commentary, preview or explainer without a market figure", False, "outlet")
     # a central bank's meeting or decision named in the headline is a fresh market event; "What to expect from the Fed" alone is not
     cb_event = flags["@cb"] and bool(any_of(lead, c["cb_event"]))
     sized = any(G.MOVE_FIGURE.search(t or "") for t in raw[:1])
@@ -388,7 +421,9 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     if forecast and not sized and not shares_e and not india_named and (not notice or not notice[2]):
         notice = ("forecast", "a bank's or analyst's forecast or call", True)
     elif notice and notice[0] == "commentary":
-        if any_of(lead, c["c_strong"]) or any(G.COMMENTARY_STRONG_HEAD.match(t or "") for t in raw[:1]):
+        if len(notice) > 3:                  # a commentary outlet: a market figure, a fresh event or a share move keeps it
+            fresh = sized or cb_event or share_move(lead) or any(ev["code"] in G.COMMENTARY_KEEPS for ev in events)
+        elif any_of(lead, c["c_strong"]) or any(G.COMMENTARY_STRONG_HEAD.match(t or "") for t in raw[:1]):
             fresh = sized or cb_event or any(ev["code"] in G.COMMENTARY_DATA for ev in events)
         else:
             fresh = (sized or cb_event or any(ev["code"] in G.COMMENTARY_KEEPS for ev in events)

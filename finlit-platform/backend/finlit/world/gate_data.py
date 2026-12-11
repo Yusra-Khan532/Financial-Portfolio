@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.3"
+VERSION = "2026-12-11.4"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -128,7 +128,8 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "opinion", "better buy", "a buy", "wouldn t buy", "would not buy", "should you buy", "should i buy",
         "what you should know", "what investors need to know", "some facts to know", "here s what a",
         "could end its", "commentaries", "i m buying", "i m selling", "millionaire maker", "worth buying", "outperforms competitors",
-        "underperforms competitors", "than broader market", "stock moves", "outpaces stock market", "lags stock market", "trails stock market"),
+        "underperforms competitors", "than broader market", "stock moves", "outpaces stock market", "lags stock market", "trails stock market",
+        "bargain", "good upside", "too expensive", "could be worth", "i d own", "one stock", "stock i d", "worth owning"),
      False),
     ("analyst-call", "an analyst's call or rating on a share", (
         "stark warning on", "price target", "target price", "initiates coverage", "urges investors", "reiterates", "overweight", "underweight",
@@ -139,7 +140,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
     ("screener", "a stock-screener list", (
         "stocks showing", "stocks that rose above", "stocks with high", "stocks hitting", "stocks that gained", "stocks that can offer",
         "stocks delivered", "do you own any", "close above their", "close below their", "above their vwaps", "200 dma", "50 dma", "rsi trending",
-        "positive breakout", "negative breakout", "forward upside", "stocks to buy", "stocks to watch", "picks for", "top picks"), False),
+        "positive breakout", "negative breakout", "forward upside", "stocks to buy", "stocks to watch", "picks for", "top picks", "short interest"), False),
     ("quote-page", "a share-price quote page", ("live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
                                                 "stock price and data", "stock price quote", "share price and news", "options chain", "stock forecasts", "stock forecast"),
      False),
@@ -153,7 +154,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "is it enough", "too much", "live updates", "live blog", "podcast", "column", "strategies to", "ways to", "lessons from", "takeaways",
         "preview", "week ahead", "quote on", "technical analyst", "unintended consequences", "conventional wisdom", "timeline of", "market outlook",
         "2027 outlook", "outlook 2027", "year ahead", "technical view", "explainer", "inside the", "why the", "why investors",
-        "what investors"), False),
+        "what investors", "earnings bar", "high bar", "ahead of earnings", "earnings preview", "into earnings", "before earnings"), False),
     ("household", "a household or small-business angle", (
         "small businesses", "small business", "mortgage rates", "mortgage rate", "homebuyers", "home buyers", "savers", "retirees",
         "warning consumers", "families", "payment strategies", "your wallet"), False),
@@ -194,7 +195,7 @@ FORECASTERS = ("goldman", "goldman sachs", "goldman s", "jpmorgan", "jp morgan",
                "bank of america", "ubs", "barclays", "nomura", "jefferies", "bernstein", "hsbc", "macquarie", "clsa", "wells fargo", "deutsche bank",
                "analyst", "analysts", "strategist", "strategists", "economist", "economists", "brokerage", "brokerages")
 FORECAST_WORDS = ("sees", "see", "expects", "expect", "predicts", "predict", "thinks", "think", "warns", "warn", "downgrade", "downgrades",
-                  "downgraded", "upgrade", "upgrades", "upgraded", "bets", "forecasts", "flags", "leaves", "says", "likes", "favours", "favors",
+                  "downgraded", "upgrade", "upgrades", "upgraded", "bets", "forecasts", "flags", "likes", "favours", "favors",
                   "is bullish", "is bearish", "turns bullish", "turns bearish")
 # The size of a market move: "2.1%", "40 bps", "500 points".
 MOVE_FIGURE = re.compile(r"\d[\d,.]*\s?(?:%|per\s?cent\b|bps\b|basis points\b|pts\b|points\b)", re.I)
@@ -233,7 +234,7 @@ MOVE_WORDS = ("falls", "fall", "fell", "rises", "rise", "rose", "jumps", "jump",
               "down", "up", "hits", "hit", "mixed", "retreat", "retreats", "eases", "ease", "advances", "declines", "decline", "spike", "spikes",
               "drifts", "drift", "worst", "steadies", "wobbles", "tank", "tanks", "wipes", "wiped", "wiping out", "plummets", "skids", "sheds",
               "bounce", "sliding", "falling", "rising", "tumbling", "slipping", "gives back", "give back", "erases", "erased", "snaps", "snapped",
-              "winning streak", "losing streak")
+              "winning streak", "losing streak", "erase", "shaking", "shakes", "rattles", "rattled", "jolts")
 EVENTS: Tuple[Dict, ...] = (
     dict(code="cb-rate-decision", name="central bank rate decision", official=True,
          any=("repo rate", "rate cut", "rate cuts", "rate hike", "rate hikes", "hikes rates", "hikes rate", "raises rates", "raises interest rates",
@@ -434,6 +435,11 @@ CB_DRIVER: Tuple[Tuple[Tuple[str, ...], Tuple[str, ...]], ...] = (
     (("fed", "federal reserve", "fomc", "federal open market committee", "powell", "warsh", "fed funds", "dot plot"), ("us-fed",)),
 )
 CB_OTHER = ("broad-dollar", "fpi-flows")
+# The central banks whose decisions move India's markets; another central bank's decision (Peru's, Switzerland's) reaches India only when its
+# own release is read (CB_SOURCES), as the Bank of England's is.
+MAJOR_CBS = ("fed", "federal reserve", "fomc", "rbi", "reserve bank", "mpc", "ecb", "european central bank", "boj", "bank of japan", "boe",
+             "bank of england", "pboc", "people s bank of china", "powell", "lagarde", "ueda", "malhotra", "warsh", "monetary policy committee",
+             "repo rate")
 # Data releases: India's own reach India's drivers; the United States' the Fed's and US yields'; others the dollar and foreign money.
 DATA_DRIVERS = {
     "inflation-data": {"IN": ("india-cpi",), "US": ("us-fed", "us-yields"), "": ("fpi-flows",)},
@@ -517,7 +523,7 @@ PEERS: Dict[str, Tuple[str, ...]] = {
     "xco:accenture": ("IN0801",), "xco:cognizant": ("IN0801",), "xco:ibm": ("IN0801",), "xco:oracle": ("IN0801",), "xco:microsoft": ("IN0801",),
     "xco:alphabet": ("IN0801",), "xco:amazon": ("IN0801",), "xco:meta": ("IN0801",), "xco:openai": ("IN0801",), "xco:apple": ("IN0801",),
     "xco:nvidia": ("IN0801", "IN0702"), "xco:tsmc": ("IN0801", "IN0702"), "xco:micron": ("IN0801",), "xco:asml": ("IN0801",),
-    "xco:samsung": ("IN0202", "IN0801"), "xco:intel": ("IN0801",), "xco:qualcomm": ("IN0801",), "xco:foxconn": ("IN0202", "IN0801"),
+    "xco:samsung": ("IN0202", "IN0801"), "xco:intel": ("IN0801",), "xco:broadcom": ("IN0801",), "xco:amd": ("IN0801",), "xco:qualcomm": ("IN0801",), "xco:foxconn": ("IN0202", "IN0801"),
     "xco:aramco": ("IN0301",), "xco:exxonmobil": ("IN0301",), "xco:chevron": ("IN0301",), "xco:shell": ("IN0301",), "xco:totalenergies": ("IN0301",),
     "xco:bp": ("IN0301",), "xco:glencore": ("IN0103",), "xco:bhp": ("IN0103",), "xco:rio-tinto": ("IN0103",), "xco:vale": ("IN0103",),
     "xco:arcelormittal": ("IN0103",), "xco:toyota": ("IN0201",), "xco:volkswagen": ("IN0201",), "xco:tesla": ("IN0201",), "xco:byd": ("IN0201",),
@@ -539,17 +545,39 @@ PEER_EVENTS = ("results", "earnings", "net profit", "profit", "profits", "revenu
                "market cap", "valuation", "bankruptcy", "default", "debt", "deliveries", "shipments",
                "demand", "prices", "tariff", "tariffs", "ban", "probe", "antitrust", "results of operations",
                "completed acquisition", "material agreement", "deal wins", "client spending", "ai spending", "data centre", "data center",
-               "chips", "chip", "chip sales", "export", "exports", "supply", "listing", "bid", "bids", "drilling")
+               "chips", "chip", "chip sales", "export", "exports", "supply", "listing", "bid", "bids", "drilling", "beats estimates",
+               "tops estimates", "misses estimates")
 PEER_SHARE_WORDS = ("shares", "stock", "stocks")       # a peer's shares count as its event only beside a move word ("Nvidia stock falls 5%")
 # A peer's weak event words count only beside a figure or a move word (fresh sample #2, 11 Dec 2026): "Mamdani strikes Amazon deal" is city
 # news, "Amazon signs $10 billion deal" and "Boeing deliveries fall" are not.
 # A takeover or listing word is weak too (task #646, precision): "Is a Tesla-SpaceX merger coming?" is talk, "Pfizer to acquire Metsera for $4.9
 # billion" is a deal. A layoff alone is not a peer's market event.
 PEER_WEAK_EVENTS = ("deal", "stake", "contract", "contracts", "bid", "bids", "deliveries", "plant", "acquire", "acquires", "acquired",
-                    "acquisition", "merger", "takeover", "buyout", "listing")
+                    "acquisition", "merger", "takeover", "buyout", "listing", "export", "exports", "supply", "demand", "investment",
+                    "invest", "invests", "capacity", "valuation", "market cap", "orders", "ban", "probe", "spending", "data centre",
+                    "data center", "chips", "chip", "production", "output", "shipments", "debt")
 # A layoff is not a peer's market event, even beside production or supply words ("Boeing lays off hundreds as it struggles to ramp up 737
 # production"), unless a share figure comes with it.
-PEER_AVOID = ("layoff", "layoffs", "lay off", "lays off", "laid off", "job cuts", "cuts jobs", "to cut jobs", "workforce reduction")
+PEER_AVOID = ("layoff", "layoffs", "lay off", "lays off", "laid off", "job cuts", "cuts jobs", "to cut jobs", "workforce reduction", "jobs",
+              "workforce", "workers", "employees", "staff", "vulnerability", "vulnerabilities", "flaw", "exploited", "cve", "lockup", "lock up",
+              "short interest", "affair", "hearing", "lawmakers", "lawmaker", "unlocks", "long term", "heiress", "heir")
+# A target or a forecast years away is not a peer's market event ("Amazon targets 10% of India's textile exports by 2030").
+FAR_YEAR = re.compile(r"\b20(2[89]|[3-9]\d)\b")
+# Outlets that publish mostly commentary and stock-picking pieces: their items are read as commentary of the strong kind (D109).
+COMMENTARY_OUTLETS = frozenset(("seekingalpha.com", "tikr.com", "simplywall.st", "247wallst.com", "fool.com", "kalkine.ca", "kalkine.com",
+                                "kalkinemedia.com", "trefis.com", "zacks.com", "investorplace.com", "marketbeat.com", "insidermonkey.com",
+                                "gurufocus.com", "nasdaq.com", "finimize.com", "tipranks.com", "stocktwits.com"))
+# The global banks that are also brokers: named with a forecast word they are the analyst, not the story ("SIA shares rebound on JPMorgan upgrade").
+# A peer's value moving in money ("Nvidia set to erase $952 billion jump"): these words beside a money figure; "hits a $1 trillion target" is not.
+VALUE_MOVES = ("jump", "jumps", "erase", "erases", "erased", "wipes", "wiped", "wiping out", "sheds", "slumps", "plunges", "surges", "soars",
+               "tumbles", "sinks", "loses", "lost", "gains", "rallies", "slides", "drops", "falls", "rises", "market value", "market cap")
+# A peer's chips beside an export, control or supply word are its market news ("Nvidia proposes renting its chips to foreign customers to limit
+# smuggling", "Huang lays out sweeping export controls"), as for the AI driver.
+PEER_CHIP_PAIR = ("smuggling", "diversion", "diverted", "renting", "rent", "control", "safeguards", "flowing", "export controls", "sweeping")
+# An SEC-style news brief names its ticker after the headline ("(CAT:NYSE)"): news, even from a commentary outlet.
+NEWS_TICKER = re.compile(r"\([A-Z][A-Z.]{0,6}:(NYSE|NASDAQ|NYSEARCA|NYSEAMERICAN|OTC|TSX|LSE)\)\s*$")
+BANK_PEERS = frozenset(("xco:goldman-sachs", "xco:jpmorgan", "xco:morgan-stanley", "xco:citigroup", "xco:bank-of-america", "xco:hsbc",
+                        "xco:blackrock"))
 # A peer's name that is also a place or a thing: the peer does not count beside these words.
 PEER_NAME_AVOID = {"xco:amazon": ("rainforest", "amazon oil", "amazon basin", "deforestation", "amazon river", "amazon region", "ecuador",
                                   "brazilian amazon", "indigenous")}
@@ -577,7 +605,7 @@ AI_STRONG_WORDS = ("capex", "ai risk", "ai risks", "big tech", "ai spending", "a
                    "funding", "financing", "export controls", "export curbs", "chip exports", "chip curbs", "chip ban", "hyperscaler",
                    "hyperscalers", "it services", "it stocks", "outsourcing")
 AI_CHIP_WORDS = ("ai hardware", "hardware", "chip", "chips", "chipmaker", "chipmakers", "gpu", "gpus", "semiconductor", "semiconductors", "nvidia", "h20", "h200")
-AI_CHIP_PAIR = ("export", "exports", "curbs", "controls", "ban", "sales", "shortage", "tariff", "tariffs", "orders", "demand", "supply", "prices")
+AI_CHIP_PAIR = ("export", "exports", "curbs", "controls", "ban", "smuggling", "transfers", "sales", "shortage", "tariff", "tariffs", "orders", "demand", "supply", "prices")
 AI_DC_WORDS = ("data centre", "data center", "data centres", "data centers", "datacenter", "datacenters", "data centre s", "data center s")
 AI_DC_PAIR = ("power", "electricity", "grid", "pause", "pauses", "halt", "halts", "construction", "buildout", "build out", "financing", "capacity",
               "investment", "investments", "debt", "bonds", "credit")
@@ -629,7 +657,7 @@ consolidated amid after before against over under about across around despite ah
 """.split())
 # Drivers about India's own economy: a story reaches them only when it is about India (India named, or an Indian publisher), so an Australian
 # budget's inflation words do not reach India's CPI driver.
-INDIA_ONLY_DRIVERS = frozenset(("india-cpi", "india-gdp", "rbi-policy", "union-budget", "sebi-rules"))
+INDIA_ONLY_DRIVERS = frozenset(("india-cpi", "india-gdp", "rbi-policy", "union-budget", "sebi-rules", "monsoon"))
 
 # Importance v2's market-move part (D111): how strongly the kind of market event a story reports moves prices, 0 to 1. Decisions and data
 # that reprice a whole market (a rate decision, inflation, a tariff, an OPEC+ decision, sanctions) count in full; one company's or one sector's
