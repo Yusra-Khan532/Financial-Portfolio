@@ -1,0 +1,103 @@
+"""Workspace #542 (reopened 11 Dec 2026): /api/superinvestors/tracked took 9 s at 08:30 UTC and gave up with a 503 after 35 s at 14:45 UTC. The
+Superinvestors answer (every named holder of every company, grouped by investor, plus the tracked investors) is rebuilt in the website process every
+hour and after each restart, and its pure-Python steps (reading 5,000+ holder lists, grouping, the tracked builds, tens of MB of JSON) ran on the
+website's one event loop: while they ran, every request on the site waited. They now run in a worker thread, and the list and the tracked tab are
+rendered once per build instead of for every request."""
+import asyncio
+import json
+import threading
+import time
+
+import pytest
+
+from finlit import superinvestors as si
+from test_auth import anon, app, signed_in  # noqa: F401  (fixtures)
+from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
+from test_superinvestors import NAMES, QUOTES, ROWS
+
+pytestmark = pytest.mark.integration
+
+
+async def _seed(st):
+    async with st.pool.acquire() as conn:
+        await conn.execute("TRUNCATE ownership_insights")
+        for r in ROWS:
+            await conn.execute("INSERT INTO companies (symbol, name) VALUES ($1, $2) ON CONFLICT (symbol) DO NOTHING", r["symbol"], NAMES[r["symbol"]])
+            await conn.execute("INSERT INTO ownership_insights (symbol, statement, as_of, rules_version, body, extra, premium_state, premium_at) "
+                               "VALUES ($1, 'consolidated', $2, 't', '{}'::jsonb, $3::jsonb, 'ok', now())", r["symbol"], r["as_of"], json.dumps({"holders": r["holders"]}))
+        for s, q in QUOTES.items():
+            await conn.execute("INSERT INTO listing_quotes (symbol, market_cap) VALUES ($1, $2) ON CONFLICT (symbol) DO UPDATE SET market_cap = $2", s, q["market_cap"])
+    await st.redis.delete(si.CACHE_KEY)
+    si._mem = (0.0, None)
+
+
+async def test_the_rebuilds_python_work_runs_off_the_event_loop_and_the_site_keeps_answering(app, anon, monkeypatch):  # noqa: F811
+    await _seed(app.state.store)
+    real_build, real_tracked = si.build, si.tracked.build
+    threads = []
+
+    def busy(seconds):   # pure Python CPU, as on the small server: holds the GIL in slices, never yields to the loop by itself
+        end = time.perf_counter() + seconds
+        while time.perf_counter() < end:
+            sum(range(200))
+
+    def slow_build(*a, **k):
+        threads.append(threading.current_thread() is threading.main_thread())
+        busy(0.6)
+        return real_build(*a, **k)
+
+    def slow_tracked(*a, **k):
+        threads.append(threading.current_thread() is threading.main_thread())
+        busy(0.3)
+        return real_tracked(*a, **k)
+
+    monkeypatch.setattr(si, "build", slow_build)
+    monkeypatch.setattr(si.tracked, "build", slow_tracked)
+    gaps, stop = [], asyncio.Event()
+
+    async def ticker():   # how long the event loop goes without running anything else
+        last = time.perf_counter()
+        while not stop.is_set():
+            await asyncio.sleep(0.01)
+            now = time.perf_counter()
+            gaps.append(now - last)
+            last = now
+
+    tick = asyncio.create_task(ticker())
+    r = await anon.get("/api/superinvestors")
+    stop.set()
+    await tick
+    assert r.status_code == 200 and r.json()["count"] == 2
+    assert threads and not any(threads)                     # every heavy step ran in a worker thread
+    assert max(gaps) < 0.25, max(gaps)                      # before: the loop stood still for the whole build (0.6 s + 0.3 s per tracked build here)
+
+
+async def test_the_list_and_the_tracked_tab_are_rendered_once_per_build(app, anon, monkeypatch):  # noqa: F811
+    await _seed(app.state.store)
+    calls = {"summary": 0, "tracked": 0}
+    real_summary, real_body = si.summary, si._tracked_body
+
+    def counted_summary(d):
+        calls["summary"] += 1
+        return real_summary(d)
+
+    def counted_body(d, since):
+        calls["tracked"] += 1
+        return real_body(d, since)
+
+    monkeypatch.setattr(si, "summary", counted_summary)
+    monkeypatch.setattr(si, "_tracked_body", counted_body)
+    first = await anon.get("/api/superinvestors")
+    again = await anon.get("/api/superinvestors")
+    assert first.content == again.content and calls["summary"] == 1
+    gold = await signed_in(app, "gold542si@example.com", plan="gold")
+    t1, t2 = await gold.get("/api/superinvestors/tracked"), await gold.get("/api/superinvestors/tracked")
+    y = await gold.get("/api/superinvestors/tracked?since=year")
+    assert t1.status_code == 200 and t1.content == t2.content and t1.headers["cache-control"].startswith("private")
+    assert y.status_code == 200 and y.json()["since"] == "year"
+    assert calls["tracked"] == (1 if t1.json()["since"] == "year" else 2)     # one rendering per view of this build
+    assert (await anon.get("/api/superinvestors/tracked")).status_code == 403   # still Gold only: the rendering is shared, the check is per request
+    si._mem = (0.0, None)                                                        # a new build: rendered again from it
+    await app.state.store.redis.delete(si.CACHE_KEY)
+    await anon.get("/api/superinvestors")
+    assert calls["summary"] == 2
