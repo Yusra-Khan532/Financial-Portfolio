@@ -564,3 +564,9 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
         "unknown": [s for s in symbols if s not in known], "gone": etf_gone, "disclaimer": DISCLAIMER,
     }
     return Response(jsonx.dumps(body_out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+
+
+# task #616 (pack 01): the dashboard's Your money asks for each holding's change this week, this month and over a year (myinvest/periods.py); any signed-in
+# member, since it reads only prices and NAVs of the symbols and fund codes given
+from . import periods as _periods   # noqa: E402
+router.add_api_route("/money-periods", _periods.periods, methods=["POST"])
