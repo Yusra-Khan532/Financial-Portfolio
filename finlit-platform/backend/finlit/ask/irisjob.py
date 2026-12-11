@@ -1,0 +1,205 @@
+"""Task #566: the head-to-head set re-run by the server itself (job `ai-h2h-check`), so the re-run never waits for an administrator's click.
+
+The Answer check's head-to-head set (ask/iris_h2h.json, ask/irischeck.py) was a Console button: an administrator signed in with an authenticator code
+presses it and the server asks every prompt as that administrator. The re-run after each round of fixes waited on that press. This job does the
+same run on its own:
+
+  * when it is due: the set changed since the job's last finished run (its hash is kept in the run's note), or that run is 7 days old, or there is
+    none; otherwise it ends at once ("current");
+  * how: exactly the Console's path. It builds the site's own app in this process (never reachable from outside) and asks each prompt through the
+    real POST /api/ask with `check` on (no allowance used, nothing cached, nothing kept in the question memory), as the first administrator account,
+    in the answer style and engine members get today; then the same scoring (bankcheck + irischeck). Only the sign-in step is skipped: inside this
+    private app the request is that administrator's, as the Console run's is;
+  * where it shows: Console > FinLit AI > Answer check (the run, its answers and notes, started by "ai-h2h-check job"), and GET
+    /api/jobs/ai-h2h-check: each prompt's verdict and score next to FinLit's 6 Dec grade, and the totals. Never an answer's text, never who
+    started a Console run.
+"""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import logging
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
+from fastapi import Request
+
+from . import irischeck
+
+log = logging.getLogger("finlit.ask.irisjob")
+
+JOB = "ai-h2h-check"
+STARTED_BY = "ai-h2h-check job"
+EVERY_DAYS = 7
+
+
+def set_hash() -> str:
+    """The set's fingerprint: a new or changed prompt, check or rule makes the job due at once."""
+    return hashlib.sha256(irischeck._FILE.read_bytes()).hexdigest()[:12]
+
+
+def note_of(h: str) -> str:
+    return f"set {h}"
+
+
+async def last_job_run(pool) -> Optional[Dict[str, Any]]:
+    async with pool.acquire() as conn:
+        r = await conn.fetchrow("SELECT id, status, started_at, finished_at, note FROM ask_check_runs WHERE qset = 'iris' AND started_by = $1 "
+                                "AND status = 'done' ORDER BY id DESC LIMIT 1", STARTED_BY)
+    return dict(r) if r else None
+
+
+async def due(pool, now: Optional[datetime] = None) -> Tuple[bool, str]:
+    now = now or datetime.now(timezone.utc)
+    last = await last_job_run(pool)
+    if not last:
+        return True, "no finished run by this job yet"
+    if (last.get("note") or "") != note_of(set_hash()):
+        return True, "the set changed since run %s" % last["id"]
+    done = last.get("finished_at") or last["started_at"]
+    if done < now - timedelta(days=EVERY_DAYS):
+        return True, "run %s is more than %s days old" % (last["id"], EVERY_DAYS)
+    return False, "run %s of %s is current (the set is unchanged and it is under %s days old)" % (last["id"], done.date().isoformat(), EVERY_DAYS)
+
+
+async def admin_ctx(pool):
+    """The first administrator account, as the request's member (the Console's run is an administrator's too). None when there is none."""
+    from ..auth.service import Ctx
+    async with pool.acquire() as conn:
+        r = await conn.fetchrow("SELECT id, email, name, plan FROM users WHERE role = 'admin' AND status = 'active' ORDER BY created_at, id LIMIT 1")
+    if not r:
+        return None
+    return Ctx(user_id=str(r["id"]), session_id=None, email=r["email"], name=r["name"], role="admin", plan="gold", plan_key=r["plan"] or "gold",
+               verified=True, mfa_ok=True, totp=True, csrf="ai-h2h-check")
+
+
+def private_app(settings, store, ctx):
+    """The site's own app in this process, with its state set as the web process sets it (store, settings, limiter) but none of its warm-ups, and the
+    sign-in step answered with `ctx`. Nothing outside this process can reach it."""
+    from .. import dataplatform
+    from ..api import create_app
+    from ..auth import routes as auth_routes
+    from ..auth.mailer import ConsoleMailer
+    from ..security import RateLimiter
+    app = create_app(settings, store=store)
+    app.state.store, app.state.settings = store, settings
+    app.state.limiter = RateLimiter(store.redis)
+    app.state.mailer = ConsoleMailer(store.pool)
+    dataplatform.set_pool(store.pool)
+
+    async def as_admin() -> Any:
+        return ctx
+    app.dependency_overrides[auth_routes.secure_ctx] = as_admin
+    app.dependency_overrides[auth_routes.user_ctx] = as_admin
+    return app
+
+
+async def _progress(pool, run_id: int, total: int, every_s: float = 180.0) -> None:
+    """A line every few minutes while the prompts are asked (each takes a minute or two): the job's log moves, so the supervisor never takes a
+    long run for a hung one."""
+    while True:
+        await asyncio.sleep(every_s)
+        try:
+            async with pool.acquire() as conn:
+                n = await conn.fetchval("SELECT done FROM ask_check_runs WHERE id = $1", run_id)
+            print(f"{JOB}: run {run_id}, {n or 0} of {total} prompts asked", flush=True)
+        except Exception as e:          # a progress line is never worth failing the run for
+            print(f"{JOB}: run {run_id} still running ({type(e).__name__})", flush=True)
+
+
+def _host(settings) -> str:
+    hosts = [h for h in (settings.allowed_hosts or []) if h and h != "*" and not h.startswith("*")]
+    return hosts[0] if hosts else "localhost"
+
+
+async def run(settings, store, force: bool = False, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """One job run: the set when it is due (or `force`), else nothing. Returns what /api/mf/status and the job's log keep."""
+    from . import check
+    from . import engine as engines
+    from .variant import answer_v2_on
+    pool = store.pool
+    ok, why = await due(pool, now)
+    if not ok and not force:
+        return {"status": "ok", "ran": False, "reason": why}
+    async with pool.acquire() as conn:
+        if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
+            return {"status": "ok", "ran": False, "reason": "another Answer check is running; the set runs on the next try"}
+    ctx = await admin_ctx(pool)
+    if ctx is None:
+        return {"status": "failed", "ran": False, "reason": "no active administrator account to ask as"}
+    keys = engines.keys(settings)
+    eng = "claude" if keys.get("claude") else "openai" if keys.get("openai") else None
+    if not eng:
+        return {"status": "failed", "ran": False, "reason": "FinLit AI has no model key on this server"}
+    style = "v2" if await answer_v2_on(pool) else "v1"
+    model = engines.model_of(eng, settings, await engines.setting(pool))
+    rows = irischeck.rows()
+    async with pool.acquire() as conn:
+        run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset, note) "
+                                     "VALUES ($1, $2, $3, $4, $5, 'iris', $6) RETURNING id", style, STARTED_BY, len(rows), eng, model, note_of(set_hash()))
+    app = private_app(settings, store, ctx)
+    log.info("%s: run %s, %s prompts, %s %s (%s)", JOB, run_id, len(rows), eng, style, why if not force else "asked for")
+    beat = asyncio.create_task(_progress(pool, run_id, len(rows)))
+    try:
+        await check.run(app, run_id, style, ("ai-h2h-check", ""), ctx.csrf, settings.public_site_url, _host(settings), None, eng, "iris")
+    finally:
+        beat.cancel()
+    body = await public(pool)
+    async with pool.acquire() as conn:
+        st = await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id)
+    return {"status": "ok" if st == "done" else "failed", "ran": True, "run": run_id, "reason": why if not force else "asked for", "runStatus": st,
+            "now": (body.get("totals") or {}).get("now"), "baselineSame": (body.get("totals") or {}).get("baselineSame")}
+
+
+async def public(pool) -> Dict[str, Any]:
+    """GET /api/jobs/ai-h2h-check: the newest finished head-to-head run (the job's or a Console run), prompt by prompt; never an answer's text or who
+    pressed the button."""
+    async with pool.acquire() as conn:
+        r = await conn.fetchrow("SELECT id, style, engine, model, started_by, started_at, finished_at, questions, done, score, status FROM ask_check_runs "
+                                "WHERE qset = 'iris' AND status IN ('done', 'stopped') AND done > 0 ORDER BY id DESC LIMIT 1")
+        answers: List[Dict[str, Any]] = []
+        if r:
+            answers = [dict(a) for a in await conn.fetch("SELECT qid, question, answer, score, checks, error FROM ask_check_answers WHERE run_id = $1 "
+                                                          "ORDER BY at", r["id"])]
+    ok, why = await due(pool)
+    out: Dict[str, Any] = {"job": JOB, "task": "#566", "set": {"hash": set_hash(), "prompts": len(irischeck.rows()),
+                                                                "inHeadToHead": irischeck.data()["baseline"]["prompts"]},
+                           "due": ok, "dueReason": why, "everyDays": EVERY_DAYS}
+    if not r:
+        out["run"] = None
+        return out
+    for a in answers:
+        a["checks"] = json.loads(a["checks"]) if isinstance(a["checks"], str) else (a["checks"] or {})
+    b = irischeck.breakdown(answers)
+    out["run"] = {"id": r["id"], "by": "job" if r["started_by"] == STARTED_BY else "Console", "style": r["style"], "engine": r["engine"],
+                  "model": r["model"], "startedAt": r["started_at"], "finishedAt": r["finished_at"], "asked": r["done"], "of": r["questions"],
+                  "score": r["score"], "status": r["status"]}
+    out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes")}
+                      for p in b["prompts"]]
+    out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
+                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}}
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ GET /api/jobs/ai-h2h-check (public verdicts)
+def _router() -> Any:
+    from fastapi import APIRouter
+    from fastapi.responses import Response
+
+    from ..auth.routes import NO_STORE
+    r = APIRouter(prefix="/api")
+
+    @r.get("/jobs/" + JOB)
+    async def public_status(request: Request) -> Response:
+        try:
+            body = await public(request.app.state.store.pool)
+        except Exception as e:          # a database fault: said plainly, never a 500 page
+            log.warning("%s status not read: %s", JOB, type(e).__name__)
+            body = {"job": JOB, "error": f"the head-to-head status could not be read just now ({type(e).__name__})"}
+        return Response(content=json.dumps(body, default=str), media_type="application/json", headers=NO_STORE)
+
+    return r
+
+
+router = _router()
