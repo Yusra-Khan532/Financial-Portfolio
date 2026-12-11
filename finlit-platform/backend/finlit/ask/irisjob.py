@@ -63,6 +63,28 @@ async def due(pool, now: Optional[datetime] = None) -> Tuple[bool, str]:
     return False, "run %s of %s is current (the set is unchanged and it is under %s days old)" % (last["id"], done.date().isoformat(), EVERY_DAYS)
 
 
+# A live Answer check writes an answer at least every QUESTION_SECONDS + GAP_SECONDS (about 90 s). A run marked running with nothing new for this long was
+# cut short (a deploy restarts the web process and ends a Console run where it stood; 11 Dec 2026: such a row kept this job from asking at all)
+LIVE_MIN = 10
+
+
+async def busy(pool) -> bool:
+    """True while another Answer check is really asking: marked running, started in the last 2 hours, with an answer or its start in the last
+    LIVE_MIN minutes."""
+    async with pool.acquire() as conn:
+        return bool(await conn.fetchval(
+            "SELECT count(*) FROM ask_check_runs r WHERE r.status = 'running' AND r.started_at > now() - interval '2 hours' "
+            "AND GREATEST(r.started_at, COALESCE((SELECT max(a.at) FROM ask_check_answers a WHERE a.run_id = r.id), r.started_at)) "
+            "> now() - make_interval(mins => $1)", LIVE_MIN))
+
+
+async def has_work(store) -> bool:
+    """The supervisor's probe: the set is due and nothing else is asking. The job then starts within the probe's gap, at any hour, so a changed set
+    is asked again the same day (the clock alone gave it one try a night, and a try that found the Console busy counted as that night's run)."""
+    ok, _ = await due(store.pool)
+    return ok and not await busy(store.pool)
+
+
 async def admin_ctx(pool):
     """The first administrator account, as the request's member (the Console's run is an administrator's too). None when there is none."""
     from ..auth.service import Ctx
@@ -122,9 +144,8 @@ async def run(settings, store, force: bool = False, now: Optional[datetime] = No
     ok, why = await due(pool, now)
     if not ok and not force:
         return {"status": "ok", "ran": False, "reason": why}
-    async with pool.acquire() as conn:
-        if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
-            return {"status": "ok", "ran": False, "reason": "another Answer check is running; the set runs on the next try"}
+    if await busy(pool):
+        return {"status": "ok", "ran": False, "reason": "another Answer check is running; the set runs on the next try"}
     ctx = await admin_ctx(pool)
     if ctx is None:
         return {"status": "failed", "ran": False, "reason": "no active administrator account to ask as"}

@@ -42,6 +42,9 @@ async def clean(app):
 
 def test_the_job_is_registered_daily_and_named_in_the_docs():
     job = {j.name: j for j in build_jobs()}["ai-h2h-check"]
+    assert job.probe == "ai-h2h-check" and job.min_gap_min == 30
+    from finlit.jobs.probes import build
+    assert "ai-h2h-check" in build(None)
     assert job.args == ("run-h2h-check",) and job.module == "finlit.worker" and job.catchup and job.max_runtime_min >= 40
     assert job.stall_min and job.stall_min * 60 > 180            # the progress line comes every 3 minutes, inside the stall limit
     assert "Iris" not in job.what and "Multibagg" not in job.what
@@ -136,3 +139,21 @@ async def test_the_job_asks_every_prompt_scores_it_and_then_waits(app, monkeypat
     busy = await irisjob.run(st, store_, force=True)
     assert busy["ran"] is False and "running" in busy["reason"]
     await clean(app)                                     # no "running" row is left for the next test
+
+
+@pg
+async def test_a_run_cut_short_does_not_block_and_the_probe_says_when_to_ask(app):  # noqa: F811
+    await clean(app)
+    store_ = app.state.store
+    assert await irisjob.has_work(store_) is True                    # never asked by the job: due, nothing else asking
+    async with store_.pool.acquire() as conn:
+        live = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset) "
+                                   "VALUES ('v1', 'x', 5, 'claude', 'm', 'bank') RETURNING id")
+    assert await irisjob.busy(store_.pool) is True and await irisjob.has_work(store_) is False
+    async with store_.pool.acquire() as conn:                        # cut short by a deploy: marked running, nothing for 30 minutes
+        await conn.execute("UPDATE ask_check_runs SET started_at = now() - interval '30 minutes' WHERE id = $1", live)
+    assert await irisjob.busy(store_.pool) is False and await irisjob.has_work(store_) is True
+    async with store_.pool.acquire() as conn:                        # ... unless an answer came in the last minutes
+        await conn.execute("INSERT INTO ask_check_answers (run_id, qid, question, answer, score) VALUES ($1, 'Q1', 'q', 'a', 50)", live)
+    assert await irisjob.busy(store_.pool) is True
+    await clean(app)

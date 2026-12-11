@@ -115,6 +115,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import dochistory   # task #560: a history filing waits to be read, or the stored feed holds filings the index has not read
         return await dochistory.has_work(store)
 
+    async def ai_h2h_check() -> Optional[bool]:
+        from ..ask import irisjob   # task #566: the head-to-head set is due (changed, 7 days old, or never asked by the job) and no other check is asking
+        return await irisjob.has_work(store)
+
     async def data_shadow() -> Optional[bool]:
         from .. import data_source   # Part 13: a dataset is in shadow, the platform key is set, it is night and tonight's comparison is not finished
         return await data_source.has_work(store)
@@ -145,4 +149,4 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..config import get_settings
         return await articles.has_work(store, getattr(get_settings(), "anthropic_api_key", ""))
 
-    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "doc-articles": doc_articles, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes}
+    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "doc-articles": doc_articles, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "ai-h2h-check": ai_h2h_check, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes}
