@@ -12,7 +12,12 @@ The rule (the team's brief of 1 Dec 2026, "How an alert is decided"):
     up (a one-sided cumulative sum of the gaps in yardsticks, less half a yardstick a month, reaching 5);
   * "since when" is the month that run began; "how much" is the change in AUM from the month before it began to the latest month;
   * an alert stays on for six months after the last unusual month: "still moving" if the latest two months together are still out of line (their
-    gaps add up to 2 yardsticks or more in the same direction, scaled by the square root of 2), "moved, then held" when AUM has settled.
+    gaps add up to 2 yardsticks or more in the same direction, scaled by the square root of 2), "moved, then held" when AUM has settled near its new
+    level, and "moved, then reversed" when it has since given most of the move back (task #497 check, 11 Dec 2026: the run's gaps, from its first month
+    to the latest, add up to less than half the CUSUM limit, so "held" would be untrue);
+  * the sentence says the fund's usual pace against similar funds when it is 0.5% a month or more (task #497 check, 11 Dec 2026): a fund that usually
+    outgrows similar funds by 1.8% a month is flagged when it only keeps pace with them, and "+25.3% while similar funds moved +27.7%" alone read as
+    in line.
 A fund is not judged (and the reason is stored) with fewer than 12 judged months, fewer than 4 similar funds in a month, or under Rs 100 crore (one
 investor can move a fund that small). AUM alone cannot separate money flowing in or out from performance, a merger, a new offer or a reclassification;
 the words say so. Describes; never advice.
@@ -38,6 +43,7 @@ SPIKE = 4.0                       # one month this many yardsticks out is unusua
 CUSUM_K, CUSUM_H = 0.5, 5.0       # smaller same-direction moves that add up
 STILL = 2.0                       # the latest two months together, in yardsticks (/ sqrt 2), to read "still moving"
 HOLD_MONTHS = 6                   # an alert stays on this long after the last unusual month
+USUAL_SHOWN = 0.005               # a usual pace against similar funds of 0.5% a month or more is said in the sentence
 MIN_MONTHS, MIN_PEERS, MIN_CRORE = 12, 4, 100.0
 MIN_MONTH_FUNDS = 500             # a month with fewer funds matched is refused, never stored (AMFI lists about 1,500 families)
 SOURCE = "AMFI fund performance (Daily AUM, month end)"
@@ -70,6 +76,10 @@ def months_between(a: date, b: date) -> List[date]:
         out.append(m)
         m = add_months(m, 1)
     return out
+
+
+def capfirst(s: str) -> str:
+    return s[:1].upper() + s[1:]
 
 
 def crore(x: float) -> str:
@@ -200,15 +210,20 @@ def detect(rows: Sequence[Tuple[str, date, float, str, str]], asof: Optional[dat
         t1, t0 = ms[-1], ms[-2] if len(ms) > 1 else None
         two = (z[t1] + (z[t0] if t0 else 0.0)) / math.sqrt(2 if t0 else 1)
         still = t1 == asof and d * two >= STILL
+        # what is left of the move: the run's gaps against its usual pace, from its first month to the latest; under half the CUSUM limit it was given back
+        held = d * sum(z[m] for m in ms if since <= m <= asof) >= CUSUM_H / 2
+        status = "still moving" if still else ("moved, then held" if held else "moved, then reversed")
         n = (asof.year * 12 + asof.month) - (since.year * 12 + since.month) + 1
         word = "rose" if a1 >= a0 else "fell"
+        usual = (f"its usual month runs {abs(mid) * 100:.1f}% {'ahead of' if mid > 0 else 'behind'} similar funds, give or take {sigma * 100:.1f}%"
+                 if abs(mid) >= USUAL_SHOWN else f"its usual month is within ±{sigma * 100:.1f}%")
         text = (f"AUM {word} ₹{crore(a1 - a0)} Cr ({pct(chg)}) since {month_label(since)}"
                 + (f" while similar funds ({f.grp_name}) moved {pct(peer)}" if peer is not None else "")
-                + f"; its usual month is within ±{sigma * 100:.1f}%. " + ("Still moving." if still else "Moved, then held."))
+                + f"; {usual}. {capfirst(status)}.")
         v.flag = {"dir": "up" if d > 0 else "down", "since": since.isoformat(), "sinceLabel": month_label(since), "months": n,
                   "fromMonth": base_m.isoformat(), "aumFrom": round(a0, 2), "aumNow": round(a1, 2), "changeCrore": round(a1 - a0, 2), "changePct": round(chg * 100, 2),
                   "peerPct": None if peer is None else round(peer * 100, 2), "peers": len(peers), "group": f.grp_name, "band": round(sigma * 100, 2),
-                  "status": "still moving" if still else "moved, then held", "lastUnusual": last.isoformat(), "asOf": asof.isoformat(),
+                  "usual": round(mid * 100, 2), "status": status, "lastUnusual": last.isoformat(), "asOf": asof.isoformat(),
                   "asOfLabel": month_label(asof), "text": text}
     return out
 

@@ -6,7 +6,7 @@ export const EXTENSION = {
   chromeStoreUrl: "https://chromewebstore.google.com/detail/kbhfebaigibcikomgkommpgfhgkmbkbo",   // the Chrome Web Store listing (item kbhfebaigibcikomgkommpgfhgkmbkbo)
   edgeStoreUrl: "",                    // e.g. https://microsoftedge.microsoft.com/addons/detail/<id>
   zipUrl: "/extension/finlit-extension.zip",
-  version: "1.5.0",                    // the version inside the zip (a test keeps it equal to extension/manifest.json)
+  version: "1.5.1",                    // the version inside the zip (a test keeps it equal to extension/manifest.json)
   page: "/browser-extension",
 } as const;
 

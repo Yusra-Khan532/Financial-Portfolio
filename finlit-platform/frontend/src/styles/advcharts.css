@@ -15,6 +15,15 @@
 /* task #542 R5: the section tabs stay on one line and scroll sideways (they wrapped to two rows), with a fade while more tabs sit off to the right */
 .adv-tabs.is-ovf { -webkit-mask-image: var(--ui-more-right-mask); mask-image: var(--ui-more-right-mask); }
 .adv-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; padding: 4px; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); margin: 0 0 16px; }
+/* task #631 G2: round arrow buttons at the strip's ends while tabs sit out of view (beside the strip, so its fade does not dim them); the left edge fades too once scrolled */
+.adv-tabwrap { position: relative; margin: 0 0 16px; }
+.adv-tabwrap > .adv-tabs { margin: 0; }
+.adv-tabs.is-back { -webkit-mask-image: var(--ui-more-left-mask); mask-image: var(--ui-more-left-mask); }
+.adv-tabs.is-back.is-ovf { -webkit-mask-image: var(--ui-more-both-mask); mask-image: var(--ui-more-both-mask); }
+.adv-tabwrap .adv-more { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--s1); color: var(--text); box-shadow: var(--ui-more-btn-shadow); cursor: pointer; }
+.adv-tabwrap .adv-more:hover { background: var(--s2); }
+.adv-tabwrap .adv-more-r { right: 5px; }
+.adv-tabwrap .adv-more-l { left: 5px; }
 .adv-tabs [role=tab] { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); padding: 7px 11px; border-radius: var(--r-ctl); font-size: var(--fs-13); font-weight: 600; cursor: pointer; }
 .adv-tabs [role=tab]:hover { background: var(--s2); color: var(--text); }
 .adv-tabs [role=tab][aria-selected=true] { background: var(--ui-on-bg); color: var(--ui-on-fg); box-shadow: none; }
@@ -218,6 +227,8 @@ line.adv-gl { stroke: var(--border); stroke-width: 1; }
 }
 @media (max-width: 600px) {
   .adv-tabs { display: none; }
+  .adv-tabwrap { margin: 0; }
+  .adv-tabwrap .adv-more { display: none; }
   .adv-tabsel { display: block; margin-bottom: 12px; }
   .adv-card { padding: 10px; }
   .adv-controls { gap: 6px; }

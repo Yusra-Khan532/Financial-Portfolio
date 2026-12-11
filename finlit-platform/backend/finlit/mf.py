@@ -2094,7 +2094,7 @@ async def attach_aum_watch(conn, items: List[dict]) -> None:
     for i in items:
         f = got.get(i.get("code"))
         if f:
-            i["aumWatch"] = {k: f.get(k) for k in ("dir", "sinceLabel", "months", "changeCrore", "changePct", "peerPct", "group", "band", "status", "asOfLabel", "text")}
+            i["aumWatch"] = {k: f.get(k) for k in ("dir", "sinceLabel", "months", "changeCrore", "changePct", "peerPct", "group", "band", "usual", "status", "asOfLabel", "text")}
 
 
 async def attach_growth_returns(conn, items: List[dict]) -> None:

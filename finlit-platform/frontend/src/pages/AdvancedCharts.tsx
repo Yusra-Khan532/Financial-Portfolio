@@ -123,11 +123,34 @@ function Page({ slug, n }: { slug: string; n: number }) {
 // The layout remounts the page on every path change (its error boundary is keyed by the path), so a tab reached with the keyboard is
 // focused again after the new section mounts.
 let refocusTab = false;
-function SectionTabs({ current }: { current: string }) {
+const TAB_EDGE = 44;   // task #631 G2: room kept at the strip's edge for its arrow button and fade when a tab is scrolled into view
+export function SectionTabs({ current }: { current: string }) {
   const nav = useNavigate();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const bar = useRef<HTMLDivElement>(null), more = useMoreToTheRight(bar, SECTIONS.length);   // task #542 R5: a fade only while tabs sit off to the right
   useEffect(() => { if (refocusTab) { refocusTab = false; refs.current[SECTIONS.findIndex((s) => s.slug === current)]?.focus(); } }, [current]);
+  // task #631 G2: the strip scrolls so the open section's tab is in view (sections 9 and 10 opened with their tab hidden off the right edge),
+  // and round arrow buttons show while tabs sit out of view on either side (the fade alone read as "no scroll hint")
+  const [back, setBack] = useState(false);
+  useEffect(() => {
+    const el = bar.current; if (!el) return;
+    const run = () => setBack(el.scrollLeft > 1);
+    run(); el.addEventListener("scroll", run, { passive: true });
+    return () => el.removeEventListener("scroll", run);
+  }, []);
+  useEffect(() => {
+    const el = bar.current, tab = refs.current[SECTIONS.findIndex((s) => s.slug === current)];
+    if (!el || !tab || el.scrollWidth <= el.clientWidth + 1) return;
+    const b = el.getBoundingClientRect(), r = tab.getBoundingClientRect();
+    if (r.right > b.right - TAB_EDGE) el.scrollLeft += r.right - b.right + TAB_EDGE;
+    else if (r.left < b.left + TAB_EDGE) el.scrollLeft -= b.left + TAB_EDGE - r.left;
+  }, [current]);
+  const slide = (dir: 1 | -1) => {
+    const el = bar.current; if (!el) return;
+    const left = dir * Math.round(el.clientWidth * 0.7);
+    if (typeof el.scrollBy === "function") el.scrollBy({ left, behavior: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    else el.scrollLeft += left;
+  };
   const go = (slug: string) => nav(`/graphs/advanced/${slug}`);
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const k = e.key, last = SECTIONS.length - 1;
@@ -136,9 +159,13 @@ function SectionTabs({ current }: { current: string }) {
     e.preventDefault(); refs.current[j]?.focus(); refocusTab = true; go(SECTIONS[j].slug);
   };
   return <>
-    <div ref={bar} className={"adv-tabs" + (more ? " is-ovf" : "")} role="tablist" aria-label="Chart sections">
+    <div className="adv-tabwrap">
+    <div ref={bar} className={"adv-tabs" + (more ? " is-ovf" : "") + (back ? " is-back" : "")} role="tablist" aria-label="Chart sections">
       {SECTIONS.map((s, i) => <button key={s.slug} ref={(el) => { refs.current[i] = el; }} role="tab" id={`adv-tab-${s.slug}`} aria-selected={s.slug === current} aria-controls="adv-panel" tabIndex={s.slug === current ? 0 : -1}
         onClick={() => go(s.slug)} onKeyDown={(e) => onKey(e, i)}><span className="adv-tn">{s.n}</span>{s.label}</button>)}
+    </div>
+    {back && <button type="button" className="adv-more adv-more-l" tabIndex={-1} aria-label="Show earlier sections" title="Earlier sections" onClick={() => slide(-1)}><Icon name="chevronLeft" size={16} /></button>}
+    {more && <button type="button" className="adv-more adv-more-r" tabIndex={-1} aria-label="Show more sections" title="More sections" onClick={() => slide(1)}><Icon name="chevronRight" size={16} /></button>}
     </div>
     <label className="adv-tabsel"><span>Section</span>
       <select value={current} onChange={(e) => go(e.target.value)}>{SECTIONS.map((s) => <option key={s.slug} value={s.slug}>{s.n}. {s.title}</option>)}</select></label>
@@ -274,8 +301,11 @@ function ChartCard({ cat, pair, xId, yId, st, set, plan, upgrade, section }: Car
   </section>;
 }
 
+/** Task #631 (G2 page): "is part of the Paid plans plan." read twice; the paid tier is named as plans, the others as one plan. */
+export const lockedLine = (tier: Tier, what: string) => `${what} is part of ${tier === "silver" ? "the paid plans" : `the ${TIER_NAME[tier]} plan`}.`;
+
 function Locked({ tier, what, upgrade }: { tier: Tier; what: string; upgrade: (t: Plan, why?: string) => void }) {
-  return <div className="adv-lock"><Icon name="lock" /><b>{what} is part of the {TIER_NAME[tier]} plan.</b>
+  return <div className="adv-lock"><Icon name="lock" /><b>{lockedLine(tier, what)}</b>
     <p>The list of charts, their help and the reasons some cannot be drawn are open to everyone. Drawing them needs {TIER_NAME[tier]}.</p>
     <button className="btn primary" onClick={() => upgrade(tier as Plan, `Advanced charts (${what})`)}>See {TIER_NAME[tier]}</button></div>;
 }

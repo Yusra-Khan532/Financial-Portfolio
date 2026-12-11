@@ -152,9 +152,10 @@ WORLD_LANES: Tuple[Lane, ...] = (
     Lane("world_markets", "World markets: end-of-day reads (FRED, the Federal Reserve, Treasury, EIA, market feeds)", ("world-markets",), 30.0, 54.0,
          "the last market or official series fetched with figures (macro_meta glob.sources, world.quotes)", "Markets, end of day", "every 30 hours",
          fact="world_markets_read"),
-    Lane("world_calendar", "World economic calendar (Nasdaq, Fed, ECB, BoJ)", ("world-calendar",), 24.0, 30.0,
-         "the last full read of Nasdaq's economic calendar", "Economic calendar", "daily", groups=("calendar-official", "consensus"),
-         primary=("nasdaq-econ-calendar",), fact="world_calendar_full"),
+    # task #654: either calendar decides; a full read of Nasdaq's (directly or through FinLit's relay) or of the ForexFactory stand-in keeps it fresh
+    Lane("world_calendar", "World economic calendar (Nasdaq or its stand-in, Fed, ECB, BoJ)", ("world-calendar",), 24.0, 30.0,
+         "the last full read of the release figures (Nasdaq's economic calendar, or the ForexFactory weekly calendar standing in)", "Economic calendar",
+         "daily", groups=("calendar-official", "consensus"), primary=("nasdaq-econ-calendar", "ff-weekly-calendar"), fact="world_calendar_full"),
     Lane("world_stories", "Global Desk: stories (clustering)", ("world-cluster",), 1.0, 3.0,
          "the last item placed in a story or checked by the clusterer (news_items)", "Story clusters", "every hour", fact="world_stories_placed"),
     Lane("world_tags", "Global Desk: story impact tags", ("world-tag",), 1.0, 3.0,
@@ -212,15 +213,17 @@ def judge_lane(lane: Lane, f: Dict[str, Any], now: datetime) -> Dataset:
     note = ("; late: " + "; ".join(late[:3]) + (f"; and {len(late) - 3} more" if len(late) > 3 else "")) if late else ""
     if extra:
         note += "; not read on the last try: " + "; ".join(extra[:3]) + (f"; and {len(extra) - 3} more" if len(extra) > 3 else "")
-    ds = judge_age(lane.key, lane.label, list(lane.jobs), newest, now, lane.fresh_h, lane.stale_h, lane.basis + note)
+    by = f.get(lane.key + "_by")      # which source gave the last full read (the calendar: Nasdaq, Nasdaq through the relay, or the stand-in)
+    ds = judge_age(lane.key, lane.label, list(lane.jobs), newest, now, lane.fresh_h, lane.stale_h,
+                   lane.basis + (f"; last full read from {by}" if by and newest is not None else "") + note)
     if newest is None:
         others = max(oks, default=None) if oks else f.get(lane.key + "_data")
         if others is not None or (lane.primary and prim):
-            who = ", ".join(str(r.get("name") or r.get("id")) for r in prim) or "its sources"
+            who = " and ".join(str(r.get("name") or r.get("id")) for r in prim) or "its sources"
             why = "; ".join(_plain(r.get("last_error")) for r in prim if r.get("last_error"))
             ds.status = "stale"
             ds.actual = fmt_ist(others) if isinstance(others, datetime) else None
-            ds.detail = (f"{who} has not given a good read yet" + (f" ({why})" if why else "") +
+            ds.detail = (f"{who} {'have' if len(prim) > 1 else 'has'} not given a good read yet" + (f" ({why})" if why else "") +
                          (f"; the lane's other sources last answered {fmt_ist(others)}" if isinstance(others, datetime) else "") + note)
         else:
             ds.detail = f"no read yet: {lane.basis}" + note
@@ -256,6 +259,21 @@ def _markets_facts(glob: Any, quotes: Any, now: datetime) -> Dict[str, Any]:
         elif v.get("why"):
             late.append(f"{k} ({_plain(v['why'], 80)})")
     return {"world_markets_read": max(got, default=None), "world_markets_late": sorted(late)}
+
+
+def calendar_facts(body: Any) -> Dict[str, Any]:
+    """The calendar lane's last full read from the world-calendar job's notes (task #654): Nasdaq's ("full", "full_via") or the ForexFactory
+    stand-in's ("standin_full"), the newer of the two, and a name for it."""
+    try:
+        m = (json.loads(body) if isinstance(body, str) else body) or {}
+    except ValueError:
+        m = {}
+    nas, ff = _when_of(m.get("full")), _when_of(m.get("standin_full"))
+    if nas is None and ff is None:
+        return {"world_calendar_full": None, "world_calendar_by": None}
+    if ff is None or (nas is not None and nas >= ff):
+        return {"world_calendar_full": nas, "world_calendar_by": "Nasdaq through FinLit's relay" if m.get("full_via") == "relay" else "Nasdaq"}
+    return {"world_calendar_full": ff, "world_calendar_by": "the ForexFactory weekly calendar (standing in for Nasdaq)"}
 
 
 def judge_world_lanes(f: Dict[str, Any], now: datetime) -> List[Dataset]:
@@ -518,12 +536,10 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["world_rates_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'us10y'")
         f["world_crude_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'brent'")
         f["world_indices_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'sp500'")
-        # Global Desk Part 8: the economic calendar's last full read of Nasdaq's calendar (macro_meta world.calendar, set only when Nasdaq answered)
-        raw = await _one(conn, "SELECT body->>'full' FROM macro_meta WHERE key = 'world.calendar'")
-        try:
-            f["world_calendar_full"] = datetime.fromisoformat(raw) if raw else None
-        except ValueError:
-            f["world_calendar_full"] = None
+        # Global Desk Part 8: the economic calendar's last full read of the release figures (macro_meta world.calendar): Nasdaq's 15 days
+        # ("full", set only when Nasdaq answered every day, directly or through the relay: "full_via") or the stand-in's week ("standin_full",
+        # task #654), whichever is newer, and which one it was
+        f.update(calendar_facts(await _one(conn, "SELECT body FROM macro_meta WHERE key = 'world.calendar'")))
         # Global Desk Parts 3, 4, 5, 8 and 26 (lanes, Part 12): every source in use with its health columns; each lane takes its own rows
         # (official wire: wire-*; media: the media groups; GDELT; the calendar; the gauges' feeds) and names the late ones
         try:

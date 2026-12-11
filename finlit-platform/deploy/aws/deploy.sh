@@ -322,18 +322,32 @@ cmd_jobs() {
     verdict="$(jobs_gate check "jobs-$want")"
     case "$verdict" in
       wait:*)
+        rm -f "$STATE/jobs_gate_silent_since"
         echo "$want" > "$STATE/jobs_pending"
         info "the jobs container moves to the new code when the running long job is done: ${verdict#wait: }"
         return 0 ;;
       go:*) info "no long job is running: moving the jobs container now" ;;
-      *) info "the deploy gate did not answer (${verdict:-no reply}): moving the jobs container now" ;;
+      *)
+        # 11 Dec 2026: a gate that did not answer used to mean "move now", and the gate is asked right after the website restarts, when the CPU is
+        # busiest, so a slow answer could stop a long job in the middle. Now it is asked again at every check and the move waits, at most the same
+        # DEPLOY_HOLD_MAX_MIN (150) minutes a held deploy waits, so a code fix still always ships.
+        local silent_since max_s
+        silent_since="$(cat "$STATE/jobs_gate_silent_since" 2>/dev/null || true)"
+        [ -n "$silent_since" ] || { silent_since="$(date +%s)"; echo "$silent_since" > "$STATE/jobs_gate_silent_since"; }
+        max_s=$(( ${DEPLOY_HOLD_MAX_MIN:-150} * 60 ))
+        if [ $(( $(date +%s) - silent_since )) -lt "$max_s" ]; then
+          echo "$want" > "$STATE/jobs_pending"
+          info "the deploy gate did not answer (${verdict:-no reply}): the jobs container moves at a later check (at most ${DEPLOY_HOLD_MAX_MIN:-150} minutes from the first silence)"
+          return 0
+        fi
+        info "the deploy gate has not answered for ${DEPLOY_HOLD_MAX_MIN:-150} minutes: moving the jobs container now" ;;
     esac
   else
     info "${running:+forced: }starting the jobs container on the new code now"
   fi
   dc up -d --no-deps --no-build --force-recreate jobs
   echo "$want" > "$STATE/jobs_code"
-  rm -f "$STATE/jobs_pending"
+  rm -f "$STATE/jobs_pending" "$STATE/jobs_gate_silent_since"
   jobs_gate release >/dev/null 2>&1 || true   # long jobs may start again (the flag also expires by itself)
   info "the jobs container runs the new code (job code $want)"
 }

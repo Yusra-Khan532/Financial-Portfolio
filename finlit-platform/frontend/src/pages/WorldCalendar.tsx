@@ -77,7 +77,7 @@ function EventCells({ e }: { e: CalEvent }) {
       </td>
       <td className="wdc-c-num" data-l="Actual"><Val v={e.actual} why={e.actualWhy} strong />{e.surprise && <small className={`wdc-sup ${e.surprise.diff > 0 ? "up" : e.surprise.diff < 0 ? "down" : ""}`}>{e.surprise.text}</small>}</td>
       <td className="wdc-c-num" data-l="Forecast"><Forecast e={e} /></td>
-      <td className="wdc-c-num" data-l="Prior"><Val v={e.prior} why={e.priorWhy} /></td>
+      <td className="wdc-c-num" data-l="Prior"><Val v={e.prior} why={e.priorWhy} />{e.prior && e.priorSource && <small>from {e.priorSource}</small>}</td>
       <td className="wdc-c-src" data-l="Source">
         {e.source.url ? <a href={e.source.url} target="_blank" rel="noopener noreferrer nofollow">{e.source.name}</a> : e.source.name}
         {e.valuesAt && <small>Figures {e.valuesSource && e.valuesSource !== e.source.name ? `from ${e.valuesSource}, ` : ""}read {stamp(e.valuesAt)}</small>}
@@ -288,7 +288,7 @@ export function WorldCalendarPage() {
             <ul>{v.sources.map((s) => (
               <li key={s.id}><span className={`wdc-st wdc-st-${s.state}`}><i aria-hidden="true" />{STATE_WORD[s.state]}</span>
                 <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.name}</a><small>{s.credit}{s.lastSuccess ? ` · Last read ${stamp(s.lastSuccess)}` : ""}</small></li>))}</ul>
-            <p className="wdc-tile-note">Importance for India, the category, the driver and the India angle are FinLit's own. RBI, MoSPI and BLS dates and global companies' results dates are entered by FinLit's editors from each official page. {v.fullAt ? `Last full read ${stamp(v.fullAt)}.` : "The calendar has not been read in full yet."}</p>
+            <p className="wdc-tile-note">Importance for India, the category, the driver and the India angle are FinLit's own. RBI, MoSPI and BLS dates and global companies' results dates are entered by FinLit's editors from each official page. {v.fullAt ? `Last full read ${stamp(v.fullAt)}${v.fullBy ? `, from ${v.fullBy}` : ""}.` : "The calendar has not been read in full yet."}</p>
             <p className="wdc-disc">{withFixed(v.disclaimer)}</p>
           </section>
         </>)}

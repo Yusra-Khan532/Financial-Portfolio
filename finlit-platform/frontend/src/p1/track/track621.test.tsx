@@ -189,6 +189,13 @@ describe("switch on: Changes", () => {
     expect(within(r).getByRole("status").textContent).toContain("No joins or leaves for “zzz” since 11 Nov.");
   });
 
+  it("?view=changes (the dashboard's followed lists, task #616 pack 12) opens the screen on Changes, with no click", async () => {
+    mount("?preset=hr&view=changes");
+    expect((await screen.findByText(/Since you last looked/)).textContent).toBe("Since you last looked (5 Dec)");
+    expect((await screen.findByRole("button", { name: /Changes/ })).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /Track record/ }).getAttribute("aria-pressed")).toBe("false");
+  });
+
   it("a first visit shows the latest close; Tell me when this list changes turns on as one alert", async () => {
     prev = null;
     mount();

@@ -56,3 +56,38 @@ describe("set logos from links (owner, 25 Nov 2026)", () => {
       { symbol: "TCS", url: "https://a.example/tcs.png" }, { symbol: "LTTS", url: "https://b.example/l.png" }, { symbol: "M&M", url: "https://c.example/m.webp" }]);
   });
 });
+
+describe("add a logo for any company (owner, 11 Dec 2026)", () => {
+  it("sends the image for the typed symbol, upper-cased, even one not in the list", async () => {
+    wrap();
+    await screen.findByText("SBIN");
+    const btn = screen.getByRole("button", { name: "Choose image" }) as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText(/Add a logo for any company/), { target: { value: " tatatech " } });
+    expect(btn.disabled).toBe(false);
+    fireEvent.change(screen.getByLabelText("Logo file for the symbol above"), { target: { files: [file(3000)] } });
+    await waitFor(() => expect(st.sent.length).toBe(1));
+    const b = st.sent[0].body as { symbol: string; image: string };
+    expect(st.sent[0].path).toBe("/api/logos/admin/manual"); expect(b.symbol).toBe("TATATECH"); expect(b.image.length).toBeGreaterThan(100);
+    await waitFor(() => expect(st.toast).toHaveBeenCalledWith("Logo saved for TATATECH."));
+  });
+  it("refuses a malformed symbol and sends nothing", async () => {
+    wrap();
+    await screen.findByText("SBIN");
+    fireEvent.change(screen.getByLabelText(/Add a logo for any company/), { target: { value: "TATA TECH" } });
+    expect(screen.getByText(/letters, digits/)).toBeTruthy();
+    expect((screen.getByRole("button", { name: "Choose image" }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText("Logo file for the symbol above"), { target: { files: [file(3000)] } });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(st.sent.length).toBe(0);
+  });
+  it("shows the server's reason when the symbol is not a listed company", async () => {
+    const api = await import("../../lib/api");
+    vi.mocked(api.apiSend).mockRejectedValueOnce(new api.ApiError(404, { detail: "No listed company has this symbol." }));
+    wrap();
+    await screen.findByText("SBIN");
+    fireEvent.change(screen.getByLabelText(/Add a logo for any company/), { target: { value: "NOPE" } });
+    fireEvent.change(screen.getByLabelText("Logo file for the symbol above"), { target: { files: [file(3000)] } });
+    await screen.findByText("No listed company has this symbol.");
+  });
+});

@@ -44,6 +44,37 @@ function Row({ r, onDone }: { r: Missing["items"][number]; onDone: () => void })
   );
 }
 
+/** Owner, 11 Dec 2026: set the logo of any listed company by its symbol, also one that is not in the list below (the list shows the 50 largest
+ *  without a logo, and a company can have a wrong logo or sit lower down, as TATATECH and HDBFS did). The same rules as "Add logo" in a row. */
+export const SYMBOL_RE = /^[A-Za-z0-9&._-]{1,24}$/;
+function AnyCompany({ onDone }: { onDone: () => void }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const { toast } = useUI();
+  const [sym, setSym] = useState("");
+  const [err, setErr] = useState("");
+  const symbol = sym.trim().toUpperCase();
+  const ok = SYMBOL_RE.test(symbol);
+  const send = useMutation({
+    mutationFn: async ({ s, f }: { s: string; f: File }) => apiSend("POST", "/api/logos/admin/manual", { symbol: s, image: await readImage(f) }).then(() => s),
+    onSuccess: (s) => { toast(`Logo saved for ${s}.`); setSym(""); onDone(); },
+    onError: (e) => setErr(e instanceof ApiError ? msg(e) : (e as Error).message),
+  });
+  return (
+    <div className="lg-any">
+      <label htmlFor="lg-any-sym"><b>Add a logo for any company</b> · The NSE symbol (or BSE code), then choose the official image. It replaces any logo the company has now.</label>
+      <div className="lg-any-row">
+        <input id="lg-any-sym" value={sym} maxLength={24} placeholder="TATATECH" autoComplete="off" spellCheck={false}
+          onChange={(e) => { setSym(e.target.value); setErr(""); }} aria-invalid={!!sym && !ok} />
+        <button type="button" className="btn primary" disabled={!ok || send.isPending} onClick={() => ref.current?.click()}>{send.isPending ? "Saving…" : "Choose image"}</button>
+        <input ref={ref} type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon" aria-label="Logo file for the symbol above"
+          onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; setErr(""); if (f && ok) send.mutate({ s: symbol, f }); }} />
+      </div>
+      {sym && !ok && <div className="formerr" role="alert">A symbol has letters, digits and &amp; . _ - only, up to 24.</div>}
+      {err && <div className="formerr" role="alert">{err}</div>}
+    </div>
+  );
+}
+
 type LinkResult = { symbol: string; ok: boolean; path?: string; why?: string };
 /** "SYMBOL link" lines (a symbol, a space or tab or comma, then an https link), as a browser assistant or a person pastes them. */
 export function parseLinks(text: string): { symbol: string; url: string }[] {
@@ -86,6 +117,7 @@ export function LogoCoverage() {
         <>
           <p className="muted">{d.withLogo.toLocaleString("en-IN")} of {d.companies.toLocaleString("en-IN")} companies have a logo. Of the {d.top500} largest, {d.top500WithLogo} do. The others show their initials.
             Logos come from each company's own website; a site that blocks automated requests or has no usable icon stays blank. Add an official image (PNG, JPEG, WebP, GIF or ICO, square or a wordmark up to 4:1, at most 128 KB) for the largest ones first. A logo set here always wins over every other source.</p>
+          <AnyCompany onDone={() => qc.invalidateQueries({ queryKey: ["admin-logos"] })} />
           <FromLinks onDone={() => qc.invalidateQueries({ queryKey: ["admin-logos"] })} />
           {d.items.length === 0 ? <p className="muted">Every company has a logo.</p> : (
             <div className="tw"><table className="qtt"><thead><tr><th>Company</th><th>Market cap (₹ Cr)</th><th>Why there is no logo</th><th /></tr></thead>

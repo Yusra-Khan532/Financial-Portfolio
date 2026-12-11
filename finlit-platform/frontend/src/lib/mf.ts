@@ -22,7 +22,9 @@ export type Checklist = { pass: number; of: number; bits: number; mask: number; 
 export type PeerStats = { r5y: number | null; n5: number; r3y: number | null; n3: number; ter: number | null; nTer: number; fall: number | null; nFall: number; n: number };
 /** Task #497: a fund's AUM alert (finlit/mfaum.py): its AUM moved far more than its own history and similar funds explain. Only flagged rows carry it. */
 export type AumWatch = { dir: "up" | "down"; sinceLabel: string; months: number; changeCrore: number; changePct: number; peerPct: number | null; group: string;
-  band: number; status: "still moving" | "moved, then held"; asOfLabel: string; text: string };
+  band: number; status: "still moving" | "moved, then held" | "moved, then reversed"; asOfLabel: string; text: string;
+  /** task #497 check (11 Dec 2026): the fund's usual monthly gap to similar funds, in %; said when 0.5 or more either way (absent before the next nightly run) */
+  usual?: number | null };
 export type FundRow = {
   code: number; name: string; amc: string; category: string; plan: string; option: string; optionClass: "Growth" | "IDCW" | "Other"; nav: number | null; navDate: string | null;
   change: number | null; changeSince?: string | null; active: boolean; r1y: number | null; r3y?: number | null; r5y: number | null; retDate?: string | null;

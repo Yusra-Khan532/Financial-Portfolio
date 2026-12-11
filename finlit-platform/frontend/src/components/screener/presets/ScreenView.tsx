@@ -14,7 +14,7 @@ import { ChartPanel, type PanelDisc, type PanelRow } from "../ChartPanel";
 import { ChartCards, MiniChart } from "../ChartCards";
 import { ListChart } from "./ListChart";
 import { NO_BAR, barCount, detailPath, readScreenView, saveScreenView, useAsOn, usePresetHistory, usePresetLeft, useScreenPrices, type BarFilter, type DiscLatest, type PresetChip, type LeftMode, type ScreenAbout, type ScreenSeries, type ScreenViewMode } from "../../../lib/presets";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { ApiError, apiGet } from "../../../lib/api";
 import { pulseSay, pulseWord } from "../../../lib/pulseWords";
 import { COLOUR, OF_CODE } from "../../../lib/pulsePack";
@@ -494,7 +494,7 @@ export function columnSections(cols: PresetColumn[], sc: ScreenCols, set: (f: (c
 export function ScreenView({ route, track = false }: { route: PresetRoute; track?: boolean }) {
   const { id, preset, chips, list } = route;
   const { upgrade, has, toast } = useUI();
-  const nav = useNavigate();
+  const nav = useNavigate(), { search } = useLocation();
   useWatchlist();
   const plan = PLAN_OF[route.tab], planName = plan === "gold" ? "Gold" : "Silver";
   const listReady = list.isSuccess || list.isError;
@@ -512,7 +512,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const [view, setViewState] = useState<ScreenViewMode>(readScreenView), [cardPage, setCardPage] = useState(0);
   const [perRow, setPerRow] = useState<2 | 3 | 4>(3), [period, setPeriod] = useState<"3M" | "6M">("6M"), [pick, setPick] = useState<string | null>(null);
   const setView = (v: ScreenViewMode) => { setViewState(v); saveScreenView(v); setP1(null); };
-  const [p1, setP1] = useState<TrackView | null>(null);      // task #621: Track record or Changes, kept apart from the site's remembered view
+  // task #621: Track record or Changes, kept apart from the site's remembered view. Task #616 (pack 12): ?view=changes (the dashboard's followed lists) opens Changes
+  const [p1, setP1] = useState<TrackView | null>(() => (new URLSearchParams(search).get("view") === "changes" ? "changes" : null));
   const [expand, setExpand] = useState(false), [leftMode, setLeftMode] = useState<LeftMode>("on");
   const [theme, setTheme] = useState<string | null>(null);
   const [chart, setChart] = useState<PanelRow | null>(null);

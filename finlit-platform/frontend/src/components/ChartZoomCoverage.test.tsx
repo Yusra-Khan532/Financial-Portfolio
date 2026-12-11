@@ -135,6 +135,8 @@ const EXEMPT: Record<string, string> = {
 };
 delete EXEMPT["pages/Fundamentals.tsx.exempt"];
 EXEMPT["pages/Funds.tsx"] = "the Mutual Funds list page: only the wishlist star icon of its Wishlist button; the scheme report (/funds/<code>) moved to mf/report (task #546)";
+EXEMPT["components/dashboard/fd/Flows.tsx"] = "the 30-session FII and DII bars inside the dashboard's FII / DII flows card, with a hover, tap and arrow-key readout (task #616, pack 09); the full charts are on the FII / DII page, which the card's menu opens";
+EXEMPT["components/dashboard/fd/Global.tsx"] = "an 88 x 26 one-month line in each row of the dashboard's Global markets table, with the month's start and end written in the row's tooltip (task #616, pack 10); the full lines are on World markets, which the card opens";
 EXEMPT["mf/report/charts.tsx"] = "the scheme report as the FinLit-MF-Report pack draws it (task #546): the NAV line, the weekly score lines, the top-10 map and the asset ring each sit in a collapsible section with every figure written beside them (range buttons, the week table, the names list, the legend); no enlarge arrow in the pack";
 EXEMPT["mf/report/ui.tsx"] = "the scheme report's score ring (one figure) and the lock icon (task #546); no chart";
 EXEMPT["mf/report/OtherHoldings.tsx"] = "the other holdings of the scheme report (task #635): only the search box's magnifier icon; the type bar is a row of boxes whose counts are written on the buttons under it";

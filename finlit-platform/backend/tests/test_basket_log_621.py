@@ -150,6 +150,7 @@ async def test_job_logs_changes_and_the_endpoints_show_them(app):  # noqa: F811
 
     lst = (await c.get("/api/screener/baskets")).json()["baskets"][0]
     assert lst["lastRun"]["chip"] == "+1 joined · 2 left after the 7 Dec close" and lst["lastRun"]["count"] == 4 and lst["unseen_changes"] == 3
+    assert (lst["unseen_joined"], lst["unseen_left"]) == (1, 2)       # task #616 (pack 12): the same changes, split for the dashboard
     ch = (await c.get(f"/api/screener/baskets/{bid}/changes")).json()
     assert [r["d"] for r in ch["runs"]] == ["2026-12-07", "2026-12-04"] and ch["runs"][1]["kind"] == "start" and ch["start"]["count"] == 5
     run = ch["runs"][0]
@@ -157,7 +158,8 @@ async def test_job_logs_changes_and_the_endpoints_show_them(app):  # noqa: F811
     assert run["left"][0]["rules"] == [{"text": "P/E rose to 15.4 (rule: P/E < 15)"}]
     assert {"d", "kind", "isin", "name", "rules"} <= set(ch["changes"][0])          # the pack's flat shape too
     assert (await c.post(f"/api/screener/baskets/{bid}/seen")).status_code == 200
-    assert (await c.get("/api/screener/baskets")).json()["baskets"][0]["unseen_changes"] == 0
+    seen = (await c.get("/api/screener/baskets")).json()["baskets"][0]
+    assert seen["unseen_changes"] == 0 and (seen["unseen_joined"], seen["unseen_left"]) == (0, 0)
     assert (await c.get(f"/api/screener/baskets/{bid}/changes?before=2026-12-05")).json()["runs"][0]["d"] == "2026-12-04"
     assert (await c.get(f"/api/screener/baskets/{bid}/changes?before=7-12-2026")).status_code == 422
 

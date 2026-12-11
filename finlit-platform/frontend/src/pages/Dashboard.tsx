@@ -21,6 +21,13 @@ import { NewsBody, NewsTools } from "../components/dashboard/fd/News";   // task
 import { newsNote } from "../lib/fdNews";
 import { IncomeBody, IncomeTools, useIncome } from "../components/dashboard/fd/Income";   // task #616 (pack 05): Dividends
 import { FundsBody, FundsTools, useFunds } from "../components/dashboard/fd/Funds";   // task #616 (pack 06): Your funds this week
+import { MarketBody, MarketTools, marketNote } from "../components/dashboard/fd/Market";   // task #616 (pack 07): The market
+import { SECTORS_NOTE, SectorsBody, SectorsTools } from "../components/dashboard/fd/Sectors";   // task #616 (pack 08): Sectors and industries
+import { FLOWS_NOTE, FlowsBody, FlowsTools } from "../components/dashboard/fd/Flows";   // task #616 (pack 09): FII / DII flows
+import { GlobalBody, GlobalTools, useGlobalNote } from "../components/dashboard/fd/Global";   // task #616 (pack 10): Global markets
+import { HeatBody, HeatTools, heatNote, useHeat } from "../components/dashboard/fd/Heat";   // task #616 (pack 11): Index heatmap
+import { SCREENS_NOTE, ScreensBody, ScreensTools } from "../components/dashboard/fd/Screens";   // task #616 (pack 12): Your screens and baskets
+import { useScreens } from "../lib/fdScreens";
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
@@ -51,7 +58,7 @@ import { WatchToday } from "../components/dashboard/Watch";
 import { DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
 import { useMfPortfolio } from "../lib/mfPortfolio";
 import { useEtfPortfolio } from "../lib/etfPortfolio";
-import { PLAN_FOR_PORTFOLIO } from "../lib/planGates";
+import { PLAN_FOR_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
 import { SetupChip, useSetup } from "../components/dashboard/Setup";
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
@@ -176,6 +183,9 @@ export function Dashboard() {
   const etfN = useEtfPortfolio(has(PLAN_FOR_PORTFOLIO), pick.param.etf).data?.items.filter((e) => !e.gone).length ?? null;
   // In the demo there is no server: the first nine largest companies stand in for a watchlist.
   useEffect(() => { if (DEMO && !wl.seeded && rows.length) watch.seed([...rows].sort((a, b) => (b.market_cap || 0) - (a.market_cap || 0)).slice(0, 9).map((r) => r.symbol)); }, [rows, wl.seeded]);
+  const globalNote = useGlobalNote();   // pack 10: "3 of 7 open · 9 overseas indices: 7 down, 2 up"
+  const heat = useHeat(rows);   // pack 11: the index, sort and view, shared by its tools, the line under its title and its tiles
+  const screens = useScreens(!!user && (!L.hidden.includes("screens") || forced === "screens"));   // pack 12: asked only while the section is on
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fdashboard" replace />;
 
@@ -273,12 +283,33 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : undefined}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : r.id === "heat" ? heatNote(heat.label, heat.cells.length || null) : r.id === "screens" ? SCREENS_NOTE : undefined}
               right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
                 <a role="menuitem" href="/results">Open Results</a>
                 <a role="menuitem" href="/ipo">Open the IPO calendar</a>
                 <a role="menuitem" href="/news">Open News &amp; filings</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "news"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "market" ? <MarketTools menu={<>
+                <a role="menuitem" href="/markets">Open Markets today</a>
+                <a role="menuitem" href="/macro">Open Rates and inflation</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "market"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "screens" ? <ScreensTools d={screens} menu={<>
+                <a role="menuitem" href="/advanced-score-screener">Open Ready-made screens</a>
+                <a role="menuitem" href="/query-builder?view=baskets">Open Your baskets</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "screens"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "heat" ? <HeatTools s={heat} menu={<>
+                <a role="menuitem" href="/markets">Open Markets today</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "heat"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "global" ? <GlobalTools menu={<>
+                <a role="menuitem" href="/world/markets">Open World markets</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "global"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "flows" ? <FlowsTools menu={<>
+                <a role="menuitem" href="/fii-dii">Open FII / DII flows</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "flows"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "sectors" ? <SectorsTools menu={<>
+                <a role="menuitem" href="/sectors">Open Sector Pulse</a>
+                <a role="menuitem" href="/sectors/rotation">Open Sector Rotation</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "sectors"], person: "own" })}>Hide this section</button></>} />
               : r.id === "funds" ? <FundsTools d={funds} menu={<>
                 <a role="menuitem" href="/mf-portfolio">Open MF portfolio</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "funds"], person: "own" })}>Hide this section</button></>} />
@@ -305,6 +336,12 @@ export function Dashboard() {
               {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
               {r.id === "income" && <IncomeBody d={income} />}
               {r.id === "funds" && <FundsBody d={funds} />}
+              {r.id === "flows" && <FlowsBody />}
+              {r.id === "global" && <GlobalBody compact={L.density === "compact"} />}
+              {r.id === "screens" && <ScreensBody d={screens} gold={has(PLAN_FOR_PRISM)} />}
+              {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
+              {r.id === "sectors" && <SectorsBody rows={rows} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
+              {r.id === "market" && <MarketBody rows={rows} compact={L.density === "compact"} readings={blocks.some((b) => b.id === "marketread")} />}
               {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
                 {cellsOf(blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + (r.w === "half" ? "full" : c.size) + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>)}
               </div>}

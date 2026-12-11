@@ -58,7 +58,7 @@ LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
-EXPORTS_KEPT = 2
+EXPORTS_KEPT = 1                            # 11 Dec 2026 (the owner: clear what is waste): the newest complete, checksummed export per tier is the durable copy; an older one is superseded
 META_RATE = "finedge-capture:rate"          # the measured pace of the latest runs (calls and seconds), for a true time-left estimate
 RATE_RUNS = 12
 WEEK_DAYS = 7                               # FinEdge: "from_date cannot be more than 7 days before to_date" (announcements, transcripts)
