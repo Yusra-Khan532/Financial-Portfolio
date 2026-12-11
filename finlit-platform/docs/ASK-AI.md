@@ -826,7 +826,7 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   administrator account, in the answer style and engine members get, exactly as the Console's run does; only the sign-in step is skipped. The run is
   in Console > Answer check (started by "ai-h2h-check job", answers and notes included). `GET /api/jobs/ai-h2h-check` (public, no-store) shows the
   newest finished head-to-head run, the job's or a Console one: each prompt's verdict and score next to FinLit's 6 Dec grade, the change, the totals,
-  whether the set is due and why; never an answer's text or who started a run. `run-h2h-check --force` runs it at once. Tests:
+  whether the set is due and why; never an answer's text or who started a run. While the set is due and no other check is asking, the job's probe starts it at any hour (at most every 30 minutes); a Console run cut short by a deploy (marked running, no answer for 10 minutes) no longer blocks it. `run-h2h-check --force` runs it at once. Tests:
   `tests/test_ask_566_job.py`.
 
 ## Shareholding screen (task #561, 6 Dec 2026)
