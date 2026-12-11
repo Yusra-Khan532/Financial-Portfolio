@@ -374,12 +374,15 @@ async def cluster_pending(store, now: datetime, limit: int = PER_RUN) -> Dict[st
         if not new_rows:
             closed = await conn.execute("UPDATE news_stories SET status = 'closed', updated_at = $1 WHERE status = 'open' AND last_seen < $2", now, since)
             return {"items": 0, "joined": 0, "stories": 0, "touched": 0, "closed": _n(closed), "aged": _n(aged)}
-        heads = await conn.fetch("SELECT id, first_seen, last_seen, official FROM news_stories WHERE status = 'open' AND last_seen >= $1", since)
+        # only stories a new item can still join (match: within JOIN_GAP_H of the story's last item) are read: with 7,900 items a day (11 Dec
+        # 2026) the 72-hour window held about 24,000 open members, and those last seen more than 48 hours before the oldest new item can never match
+        floor = max(since, min(r["published_at"] for r in new_rows) - timedelta(hours=JOIN_GAP_H))
+        heads = await conn.fetch("SELECT id, first_seen, last_seen, official FROM news_stories WHERE status = 'open' AND last_seen >= $1", floor)
         stories: Dict[int, Story] = {r["id"]: Story(id=r["id"], first=r["first_seen"], last=r["last_seen"], anchored=bool(r["official"])) for r in heads}
         index = Index()
         # the open stories' members, read in chunks and kept only in their compact form (never every raw row at once)
         async with conn.transaction():
-            cur = await conn.cursor(_ITEMS + " JOIN news_stories s ON s.id = i.story_id WHERE s.status = 'open' AND s.last_seen >= $1", since)
+            cur = await conn.cursor(_ITEMS + " JOIN news_stories s ON s.id = i.story_id WHERE s.status = 'open' AND s.last_seen >= $1", floor)
             while True:
                 chunk = await cur.fetch(OLD_CHUNK)
                 if not chunk:

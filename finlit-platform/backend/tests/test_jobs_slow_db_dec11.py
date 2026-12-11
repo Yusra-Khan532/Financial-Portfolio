@@ -245,3 +245,30 @@ async def test_a_job_start_runs_the_seed_syncs_once_per_release_and_hour(monkeyp
     await store.migrate()
     await store.migrate()
     assert len(calls) == 4
+
+
+@pg
+async def test_world_cluster_reads_only_the_stories_a_new_item_can_still_join(monkeypatch, store):  # noqa: F811
+    from test_world_cluster import _clean, _seed, _story, T, AETHER, BASF
+    from finlit.world import cluster
+    await _clean(store)
+    try:
+        # a story last seen 55 hours before the new report (more than JOIN_GAP_H): never read, and the report starts its own story, as before
+        old = await _seed(store, [(-55 * 60 + 360, "et-markets", "The Economic Times", "economictimes.indiatimes.com",
+                                   "BASF and Aether Industries form joint venture for specialty chemicals in India", "media", (AETHER, BASF), "en")])
+        await cluster.run(store, now=T - timedelta(hours=55), embedder=None, summaries=False)
+        new = await _seed(store, [(0, "mint-markets", "Mint", "livemint.com", "Aether Industries, BASF sign JV pact to make specialty chemicals",
+                                   "media", (AETHER, BASF), "en")])
+        seen = []
+        real = cluster._it
+
+        def spy(r):
+            seen.append(r["id"])
+            return real(r)
+        monkeypatch.setattr(cluster, "_it", spy)
+        await cluster.run(store, now=T, embedder=None, summaries=False)
+        o, n = next(iter(old.values())), next(iter(new.values()))
+        assert o not in seen and n in seen                             # the old story's member was not read
+        assert (await _story(store, n))["id"] != (await _story(store, o))["id"]
+    finally:
+        await _clean(store)
