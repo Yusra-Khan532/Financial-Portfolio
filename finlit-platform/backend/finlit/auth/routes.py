@@ -1355,6 +1355,30 @@ def _feed_filters(kind: str, symbol: str, q: str, filed: bool, topic: str, categ
     return where, args
 
 
+FEED_LIST_COLS = "id, kind, title, symbol, company, source, link, item_date, category, period, summary, auto, topic"   # what feed_json reads (never `lead`, the filing text)
+FEED_KIND_NAMES = ("news", "result", "document")
+
+
+def feed_list_sql(kinds: List[str], where: List[str], limit_arg: int, upcoming: bool) -> str:
+    """The feed list's SQL (11 Dec 2026, the status page's "News and filings" check): one ordered index read per kind, merged, then the sentiment of
+    only the rows kept.
+
+    It was one `WHERE kind = ANY(...) ORDER BY item_date DESC, id DESC LIMIT n` with feed_sentiment joined first. Postgres could not read
+    `kind = ANY` in date order from (kind, item_date DESC) (no id), so every cold read scanned all of feed_items, hash-joined all of
+    feed_sentiment and sorted, even for limit=1 (17,394 buffers, 93 ms idle; 5 to 15 s on the busy live server). Now each kind is its own branch
+    with the kind written out (the regex FEED_KINDS allows only three names), so each branch walks feed_kind_newest_idx (migration 237) newest
+    first and stops after n rows; Merge Append keeps the order; feed_sentiment is looked up by its key for the n rows left (LIMIT 1 keeps that a
+    per-row lookup even under a generic plan). `lead` (the filing's text, often kilobytes) is no longer read: the list never sent it."""
+    if not kinds or any(k not in FEED_KIND_NAMES for k in kinds):
+        raise fail(400, "bad_request", "Unknown kind.")
+    order = "item_date ASC, id ASC" if upcoming else "item_date DESC, id DESC"
+    cond = " AND ".join(where)
+    branches = [f"(SELECT {FEED_LIST_COLS} FROM feed_items WHERE kind = '{k}' AND {cond} ORDER BY {order} LIMIT ${limit_arg})" for k in kinds]  # nosec B608 - kinds from a fixed list; values are bound
+    outer = order.replace("item_date", "f.item_date").replace("id ", "f.id ")
+    return (f"SELECT f.*, s.score AS s_score, s.state AS s_state FROM (SELECT * FROM ({' UNION ALL '.join(branches)}) u ORDER BY {order} LIMIT ${limit_arg}) f "  # nosec B608
+            f"LEFT JOIN LATERAL (SELECT fs.score, fs.state FROM feed_sentiment fs WHERE fs.feed_id = f.id LIMIT 1) s ON true ORDER BY {outer}")
+
+
 @router.get("/feed")
 async def feed(request: Request, kind: str = Query("news", pattern=FEED_KINDS), symbol: str = Query("", max_length=1200), q: str = Query("", max_length=80),
                upcoming: bool = False, manual: bool = False, limit: int = Query(60, ge=1, le=3000), before: Optional[_date] = None,
@@ -1396,9 +1420,7 @@ async def _feed_body(request: Request, kind: str, symbol: str, q: str, upcoming:
         args.append(before)
         where.append(f"item_date < ${len(args)}")
     args.append(limit)
-    order = "item_date ASC, id" if upcoming else "item_date DESC, id DESC"
-    sql = ("SELECT feed_items.*, fs.score AS s_score, fs.state AS s_state FROM feed_items LEFT JOIN feed_sentiment fs ON fs.feed_id = feed_items.id WHERE "   # nosec B608 - fragments are fixed; values are bound
-           + " AND ".join(where) + f" ORDER BY {order} LIMIT ${len(args)}")
+    sql = feed_list_sql(list(dict.fromkeys(kind.split(","))), where, len(args), upcoming)
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch(sql, *args)
     return json.dumps({"items": [feed_json(r) for r in rows]}).encode()
