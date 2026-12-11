@@ -31,7 +31,7 @@ image_id() { cat "$T/current"; }
 envval() { sed -n "s/^$1=//p" "$T/env" 2>/dev/null | tail -n 1; }   # the env file (.env.aws)
 say() { echo "say $*" >> "$T/calls"; }; info() { echo "info $*" >> "$T/calls"; }
 sleep() { :; }
-IMAGE=finlit-app HEALTH_WAIT_S=0 HEALTH_POLL_S=0
+IMAGE=finlit-app HEALTH_WAIT_S=0 HEALTH_POLL_S=0 STATE="$T/state"
 eval "$(sed -n '/^ping_in()/,/^health_in()/p; /^wait_app() {/,/^}/p; /^HANDOFF_SETTLE_S=/,/^caddy_valid()/p' "$HERE/deploy.sh" | grep -v '^caddy_valid()')"
 type handoff_app >/dev/null 2>&1 || { echo "FAIL  handoff_app not found in deploy.sh"; exit 1; }
 
@@ -40,6 +40,7 @@ start() {
   rm -f "$T"/run-* "$T"/img-* "$T"/hash-* "$T"/ok-* "$T"/new-answers-* "$T/calls"
   echo OLD > "$T/current"; echo H1 > "$T/want-hash"
   touch "$T/run-app" "$T/ok-app"; echo OLD > "$T/img-app"; echo H1 > "$T/hash-app"
+  mkdir -p "$STATE"; echo "id-app H1" > "$STATE/app_settings"        # deploy.sh started this app with settings H1
   touch "$T/new-answers-app" "$T/new-answers-app-b"
   printf 'MemAvailable: 900000 kB\nSwapFree: 1000000 kB\n' > "$T/meminfo"; export MEMINFO="$T/meminfo"
 }
@@ -57,6 +58,11 @@ ok "...app-b answered before app was touched" "yes" "$(awk '/exec app-b/ {b=NR} 
 # 3. the same build, changed settings (an edited .env.aws or compose file): handed over too
 start; echo H2 > "$T/want-hash"; handoff_app; rc=$?
 ok "changed settings: handed over" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...and the new settings are recorded with the container" "id-app H2" "$(cat "$STATE/app_settings")"
+start; rm -f "$STATE/app_settings"; handoff_app; rc=$?
+ok "no settings recorded (an app started some other way): one handover" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+: > "$T/calls"; handoff_app; rc=$?
+ok "...after which the same build and settings restart nothing" "0:" "$rc:$(ups)"
 # 4. force (deploy.sh restart app): handed over although nothing changed
 start; handoff_app force; rc=$?
 ok "force: handed over" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"

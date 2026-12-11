@@ -202,8 +202,12 @@ HANDOFF_SETTLE_S="${HANDOFF_SETTLE_S:-8}"   # longer than Caddy's active check (
 svc_cid()   { dcb ps -q "$1" 2>/dev/null | head -n 1; }
 svc_up()    { [ -n "$(dcb ps -q --status running "$1" 2>/dev/null)" ]; }
 svc_image() { local c; c="$(svc_cid "$1")"; [ -n "$c" ] && docker inspect -f '{{.Image}}' "$c" 2>/dev/null; }
-svc_hash()  { local c; c="$(svc_cid "$1")"; [ -n "$c" ] && docker inspect -f '{{index .Config.Labels "com.docker.compose.config-hash"}}' "$c" 2>/dev/null; }
 want_hash() { dc config --hash "$1" 2>/dev/null | awk '{print $2}'; }
+# The settings `app` was started with: compose's hash of its service, as THIS compose computed it when deploy.sh started that container, kept with the
+# container's id in $STATE/app_settings. (The hash compose writes on the container is not comparable: on the CI runner's compose it never equalled
+# `config --hash`, so every check said "changed".) A container started some other way, or none recorded yet, reads as changed: one handover, no gap.
+svc_hash()  { local c h; [ "$1" = app ] || return 0; read -r c h < "$STATE/app_settings" 2>/dev/null || return 0; [ "$c" = "$(svc_cid app)" ] && printf '%s' "$h"; }
+record_settings() { mkdir -p "$STATE"; printf '%s %s\n' "$(svc_cid app)" "$(want_hash app)" > "$STATE/app_settings"; }
 
 free_mb() {   # memory and swap the server has free now, in MB (empty when it cannot be read)
   [ -r "${MEMINFO:-/proc/meminfo}" ] || return 0
@@ -234,6 +238,7 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     say "Starting the website container (app)"
     dc up -d --no-deps --no-build --force-recreate app || return 1
     wait_app app || return 1
+    record_settings
     sleep "$HANDOFF_SETTLE_S"; retire_b
     return 0
   fi
@@ -250,8 +255,9 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
     info "         no app-b; restarting app in place, so visitors wait (Caddy holds their requests) until it answers"
     dc up -d --no-deps --no-build --force-recreate app || return 1
-    wait_app app
-    return
+    wait_app app || return 1
+    record_settings
+    return 0
   fi
   say "Zero-downtime handover, step 1 of 3: app-b starts on the new build; app keeps serving every visitor${free:+ ($free MB of memory and swap free, $need MB needed)}"
   if svc_up app-b && [ "$(svc_image app-b)" = "$want" ] && ping_in app-b; then
@@ -271,6 +277,7 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     echo "app did not answer on the new build; app-b keeps serving visitors on it. See: bash $0 logs app" >&2
     return 1                  # app-b is left running on purpose: the site stays up; a rollback or the next deploy hands over again
   fi
+  record_settings
   sleep "$HANDOFF_SETTLE_S"   # Caddy sends visitors back to app
   say "Zero-downtime handover, step 3 of 3: app answers on the new build; app-b is retired"
   retire_b
