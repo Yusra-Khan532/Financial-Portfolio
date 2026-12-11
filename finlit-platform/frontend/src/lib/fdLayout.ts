@@ -149,5 +149,6 @@ export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new S
   /** pack 05: Dividends, a half card of its own (no older card sat here) */ income: new Set<string>(),
   /** pack 06: Your funds this week, a half card of its own, beside Dividends */ funds: new Set<string>(),
   /** pack 07: the chart, indices table and breadth replace "Markets today" (index tiles and chart) and the Breadth snapshot; the six readings and the
-   *  world brief stay under it */ market: new Set(["market", "snapshot"]) };
+   *  world brief stay under it */ market: new Set(["market", "snapshot"]),
+  /** pack 08: today's move by sector and Sector Pulse for the member's sectors replace the old Sectors card */ sectors: new Set(["sectors"]) };
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);
