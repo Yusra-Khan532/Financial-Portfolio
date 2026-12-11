@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -69,7 +69,7 @@ def _iso(v: Optional[datetime]) -> Optional[str]:
 
 
 def _reply(body: Any, status: int = 200, headers: Optional[Dict[str, str]] = None) -> Response:
-    return Response(content=orjson.dumps(body, default=str), status_code=status, media_type="application/json", headers=headers or NO_STORE)
+    return Response(content=jsonx.dumps(body, default=str), status_code=status, media_type="application/json", headers=headers or NO_STORE)
 
 
 # ------------------------------------------------------------------------------------------------ the parts
@@ -82,7 +82,7 @@ async def freshness_report(store: Any) -> Optional[Dict[str, Any]]:
         raw = await redis.get("jobs:freshness")
     except Exception:   # the report is a convenience; the page says "not checked yet"
         return None
-    return orjson.loads(raw) if raw else None
+    return jsonx.loads(raw) if raw else None
 
 
 def lanes(report: Optional[Dict[str, Any]], public_view: bool) -> Dict[str, Any]:
@@ -198,10 +198,10 @@ async def data(app: Any) -> Dict[str, Any]:
             raw = await redis.get(CACHE_KEY) if redis is not None else None
         except Exception:   # the cache is a convenience
             raw = None
-        out = orjson.loads(raw) if raw else await build(app)
+        out = jsonx.loads(raw) if raw else await build(app)
         if not raw and redis is not None:
             try:
-                await redis.set(CACHE_KEY, orjson.dumps(out), ex=CACHE_SECONDS)
+                await redis.set(CACHE_KEY, jsonx.dumps(out), ex=CACHE_SECONDS)
             except Exception:
                 log.warning("world methodology: cache write failed", exc_info=True)
         _mem = (time.time(), out)

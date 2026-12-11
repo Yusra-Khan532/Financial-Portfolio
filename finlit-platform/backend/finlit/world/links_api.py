@@ -21,9 +21,9 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Set
 
-import orjson
 from fastapi import APIRouter, Request, Response
 
+from .. import jsonx
 from ..auth.routes import fail
 from ..auth.service import current
 from . import cluster
@@ -94,14 +94,14 @@ async def cached_view(request: Request, kind: str, key: str, now: datetime, buil
     except Exception:
         cached = None
     if cached:
-        v = orjson.loads(cached)
+        v = jsonx.loads(cached)
         return None if v == _MISSING else v
     view = await build()
     for s in L.lines(view or {}):
         if wording_check(s, "sector_heat"):     # FinLit's own lines are fixed and tested; this only reports a slip (Part 16: the one checker)
             I.log.warning("world links: a line breaks the desk's wording rules: %s", s[:80])
     try:
-        await store.redis.set(rkey, orjson.dumps(view if view is not None else _MISSING), ex=CACHE_S)
+        await store.redis.set(rkey, jsonx.dumps(view if view is not None else _MISSING), ex=CACHE_S)
     except Exception:   # nosec B110 - the copy is a convenience
         pass
     return view
@@ -348,7 +348,7 @@ async def build_fund(request: Request, kind: str, key: str, now: datetime) -> Op
 
 # ------------------------------------------------------------------------------------------------ the routes
 def _reply(body: Dict[str, Any], who: str) -> Response:
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=_headers(who))
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=_headers(who))
 
 
 @router.get("/links/stock/{symbol}")

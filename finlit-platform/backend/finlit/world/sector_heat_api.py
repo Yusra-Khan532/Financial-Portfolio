@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.entitlements import has, sees_all
@@ -87,7 +87,7 @@ async def cached_body(request: Request, window: str, now: datetime) -> bytes:
         cached = None
     if cached:
         return cached if isinstance(cached, bytes) else str(cached).encode()
-    body = orjson.dumps(await build(request, window, now))
+    body = jsonx.dumps(await build(request, window, now))
     try:
         await store.redis.set(key, body, ex=CACHE_S)
     except Exception:   # nosec B110 - the copy is a convenience
@@ -96,7 +96,7 @@ async def cached_body(request: Request, window: str, now: datetime) -> bytes:
 
 
 async def cached_heat(request: Request, window: str, now: datetime) -> dict:
-    return orjson.loads(await cached_body(request, window, now))
+    return jsonx.loads(await cached_body(request, window, now))
 
 
 @router.get("/sector-heat")

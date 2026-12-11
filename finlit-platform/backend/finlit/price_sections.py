@@ -32,8 +32,7 @@ import time
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
-
+from . import jsonx
 from . import candles
 from .analytics import indicators
 from .normalize import market
@@ -196,11 +195,11 @@ async def daily_3y(store, symbol: str, statement: str, weekly: Tuple[bytes, str]
     if rows:
         hist = history_from({"t": [r["day"].isoformat() for r in rows], "o": [r["open"] for r in rows], "h": [r["high"] for r in rows],
                              "l": [r["low"] for r in rows], "c": [r["close"] for r in rows], "v": [r["volume"] for r in rows]})
-        stored = orjson.loads(weekly[0])
+        stored = jsonx.loads(weekly[0])
         wt = (stored.get("series") or {}).get("t") or []
         if daily_3y_covers(hist["t"], wt[0] if wt else None):
             section = chart_section(hist, ema_lines(hist), "3Y", "daily", stored.get("meta") or {}, indicators.technical_snapshot(hist["c"]), rows[-1]["exch"])
-            body = orjson.dumps(section)
+            body = jsonx.dumps(section)
     try:
         await store.redis.set(key, body if body is not None else DAILY_3Y_NONE, ex=DAILY_3Y_TTL)
     except Exception:   # nosec B110 - the answer is still served; the next request builds it again
@@ -242,7 +241,7 @@ async def from_candles(store, symbol: str, statement: str, label: str, daily: bo
         if label == "3Y" and grain == "weekly":
             wt = section["series"]["t"]
             section["dailyAvailable"] = daily_3y_covers(hist["t"], wt[0] if wt else None)
-        body = orjson.dumps(section)
+        body = jsonx.dumps(section)
     try:
         await store.redis.set(key, body if body is not None else DAILY_3Y_NONE, ex=FROM_CANDLES_TTL)
     except Exception:   # nosec B110 - the answer is still served; the next request builds it again
@@ -299,7 +298,7 @@ async def _stored(store, symbols: List[str]) -> Dict[Tuple[str, str], Dict[str, 
                                 "FROM snapshots WHERE symbol = ANY($1::text[]) AND section = ANY($2::text[])", symbols, [*PRICE_SECTIONS, "summary"])
     for r in recs:
         try:
-            out.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = orjson.loads(r["body"])
+            out.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = jsonx.loads(r["body"])
         except Exception:   # nosec B112 - an unreadable stored section is rebuilt from the candles
             continue
     return out

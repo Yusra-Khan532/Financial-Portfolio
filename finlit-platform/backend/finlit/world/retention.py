@@ -29,8 +29,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
-
+from .. import jsonx
 log = logging.getLogger("finlit.world.retention")
 
 BATCH = 5000
@@ -122,7 +121,7 @@ async def prune(pool: Any, now: Optional[datetime] = None, batch: int = BATCH, m
     try:
         async with pool.acquire() as conn:
             await conn.execute("INSERT INTO world_meta (key, value, updated_at) VALUES ($1, $2, now()) ON CONFLICT (key) DO UPDATE SET "
-                               "value = EXCLUDED.value, updated_at = now()", META_KEY, orjson.dumps(out).decode())
+                               "value = EXCLUDED.value, updated_at = now()", META_KEY, jsonx.dumps(out).decode())
     except Exception:   # nosec B110 - the record of the last prune is a convenience for the Console
         pass
     return out
@@ -132,6 +131,6 @@ async def last(pool: Any) -> Optional[Dict[str, Any]]:
     try:
         async with pool.acquire() as conn:
             raw = await conn.fetchval("SELECT value FROM world_meta WHERE key = $1", META_KEY)
-        return orjson.loads(raw) if raw else None
+        return jsonx.loads(raw) if raw else None
     except Exception:
         return None

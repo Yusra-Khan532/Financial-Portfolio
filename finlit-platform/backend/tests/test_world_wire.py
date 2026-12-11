@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.jobs import freshness
@@ -316,9 +316,9 @@ async def test_the_job_reads_every_official_source_at_its_own_pace(app):  # noqa
     assert kinds == {"official", "filing", "press-release"} and day_items == 30
     assert rbi["items_last"] == 10 and rbi["last_success_at"] == NOW and register.health(rbi, NOW) == "ok"
     assert publisher == 10 and unlinked == 0                                    # every RBI release names the RBI
-    tried = orjson.loads(grp["tried"])
+    tried = jsonx.loads(grp["tried"])
     assert {t["id"] for t in tried} == {"fedreg-public-inspection", "fedreg-documents", "ustr-press", "ofac-recent"}   # every publisher, not the first
-    assert grp["serving"] == "fedreg-public-inspection" and len(orjson.loads(grp["items"])) > 10
+    assert grp["serving"] == "fedreg-public-inspection" and len(jsonx.loads(grp["items"])) > 10
     assert max(sum(1 for r in seen if r.url.host == h) for h in {r.url.host for r in seen}) <= 20     # the per-host cap
     # two minutes later nothing is due; five minutes later only the sources read every five minutes are
     async with mock_http(all_hosts()) as http:

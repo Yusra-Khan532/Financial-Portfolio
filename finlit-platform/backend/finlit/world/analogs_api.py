@@ -22,7 +22,7 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.routes import fail
@@ -121,7 +121,7 @@ def _d(x: Optional[date]) -> Optional[str]:
 
 
 def _snap(s: Dict[str, Any]) -> Dict[str, Any]:
-    meta = s["meta"] if isinstance(s["meta"], dict) else orjson.loads(s["meta"])
+    meta = s["meta"] if isinstance(s["meta"], dict) else jsonx.loads(s["meta"])
     return {"snapshotId": s["snapshot_id"], "asOf": s["as_of"].isoformat(), "scope": s["scope"], "methodVersion": s["method_version"],
             "computedAt": s["completed_at"].isoformat() if s["completed_at"] else None, "episodes": s["episodes"], "events": s["events"],
             "sectors": s["sectors"], "benchmark": meta.get("benchmark"), "placeboDraws": meta.get("placeboDraws"),
@@ -277,7 +277,7 @@ async def _cached(request: Request, key_tail: str, build) -> Response:
         if raw:
             return Response(content=raw, media_type="application/json", headers=HEADERS)
         body = await build(conn)
-    raw = orjson.dumps(body)
+    raw = jsonx.dumps(body)
     try:
         await store.redis.set(key, raw, ex=CACHE_SECONDS)
     except Exception:   # nosec B110 - the cache is a convenience

@@ -6,7 +6,7 @@ import hashlib
 import json
 from typing import Dict, Literal, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel
 
@@ -89,13 +89,13 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
     except Exception:
         payload = None
     if payload is None:
-        sections = {n: (orjson.loads(hits[n][0]) if hits[n] else None) for n in SECTIONS}
+        sections = {n: (jsonx.loads(hits[n][0]) if hits[n] else None) for n in SECTIONS}
         table = None
         try:
             table = await get_table(store)
         except Exception:   # the sector table is optional: the sector inputs then say why they are blank
             table = None
-        payload = orjson.dumps(build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values))
+        payload = jsonx.dumps(build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values))
         try:
             await redis.set(key, payload, ex=CACHE_SECONDS)
         except Exception:
