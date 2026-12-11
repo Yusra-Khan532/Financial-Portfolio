@@ -1,0 +1,163 @@
+"""Load the docs into the database: the publish step of spec 11 (steps 5 and 7) for the content this package holds.
+
+sync(pool) runs after the migrations (Store.migrate) and whenever the package's data changes (content.content_hash). One transaction:
+  1. every doc of the list (377: 12 + 22 + 59 + 197 tree docs and the others) into `doc`; Phase 1 docs are 'live', the rest 'draft';
+  2. each Phase 1 view's sections into `doc_section`, run through the checks first: an error holds its section (or its Platinum block), a warning is
+     kept for review; every issue goes to `check_result`. A section whose text changed gets a new version; the old one stays, not current;
+  3. the dated "What changed" lines into `doc_change` (once each, by line_key), held when a line fails the checks;
+  4. FinLit AI's chunks (`ai_chunk`), rebuilt in the same transaction with the page's version, so the page and the AI never disagree.
+It never raises: a failure is logged and the site keeps the docs it had.
+"""
+from __future__ import annotations
+
+import logging
+from collections import Counter
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Tuple
+
+from .. import jsonx
+from . import checks, chunker, content, templates, tree
+
+log = logging.getLogger(__name__)
+
+
+def checked(doc: Dict[str, Any]) -> Tuple[Dict[str, Any], List[checks.Issue]]:
+    """The doc with its failing sections and blocks held, and the issues found."""
+    issues = checks.run_doc(doc)
+    bad = {i.key for i in issues if i.level == "error"}
+    for s in doc["sections"]:
+        if s["key"] in bad:
+            s["held"] = True
+        for b in s.get("blocks") or []:
+            if f"{s['key']}/{b['id']}" in bad:
+                b["held"] = True
+    return doc, issues
+
+
+def views() -> List[Tuple[str, str, Dict[str, Any], List[checks.Issue]]]:
+    out = []
+    for doc_id, view in content.every_view():
+        doc, issues = checked(content.stored(doc_id, view))
+        out.append((doc_id, view, doc, issues))
+    return out
+
+
+def change_rows() -> List[Dict[str, Any]]:
+    rows = content.all_changes()
+    for r in rows:
+        errs = [i for i in checks.check_words("change", r["text_html"]) + checks.check_samples("change", r["text_html"]) + checks.check_links("change", r["text_html"])
+                if i.level == "error"]
+        r["held"] = bool(errs)
+    return rows
+
+
+def _layer(tpl: str, key: str) -> str:
+    for s in templates.all_templates().get(tpl, {}).get("sections", []):
+        if s["key"] == key:
+            return s.get("layer") or "primer"
+    return "primer"
+
+
+def _same(row, s: Dict[str, Any], no: int) -> bool:
+    return (row["section_no"] == no and row["title"] == s["title"] and row["access"] == s["access"] and row["answer_line"] == (s.get("lead") or "")
+            and row["body_html"] == (s.get("body_html") or "") and jsonx.loads(row["blocks"]) == (s.get("blocks") or [])
+            and row["writing"] == bool(s.get("writing")) and row["held"] == bool(s.get("held"))
+            and list(row["live_block_ids"]) == ([s["live"]] if s.get("live") else []) and (row["short_title"] or None) == (s.get("short") or None))
+
+
+async def _write(conn, stamp: str) -> Dict[str, int]:
+    now = datetime.now(timezone.utc)
+    docs = tree.doc_list()
+    slugs = Counter(d["slug"] for d in docs)
+    dup = [s for s, n in slugs.items() if n > 1]
+    if dup:
+        raise ValueError(f"duplicate doc addresses: {dup[:5]}")        # spec 3: the loader stops on any duplicate address
+    built = {(doc_id, view): (doc, issues) for doc_id, view, doc, issues in views()}
+    first = {doc_id: doc for (doc_id, view), (doc, _) in built.items() if view == "quick"}
+    for d in docs:
+        page = first.get(d["doc_id"]) or {}
+        status = "live" if d.get("phase") == 1 else "draft"
+        await conn.execute(
+            """INSERT INTO doc (doc_id, family, template, level, code, name, slug, canonical_slug, parent_ids, has_full_report, order_driven, synonyms, phase,
+                                status, title, eyebrow, sub, meta_html, group_name, refresh, publisher, classification_version, content_hash, updated_at)
+               VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23, now())
+               ON CONFLICT (doc_id) DO UPDATE SET family = EXCLUDED.family, template = EXCLUDED.template, level = EXCLUDED.level, code = EXCLUDED.code,
+                   name = EXCLUDED.name, slug = EXCLUDED.slug, canonical_slug = EXCLUDED.canonical_slug, parent_ids = EXCLUDED.parent_ids,
+                   has_full_report = EXCLUDED.has_full_report, order_driven = EXCLUDED.order_driven, synonyms = EXCLUDED.synonyms, phase = EXCLUDED.phase,
+                   status = EXCLUDED.status, title = EXCLUDED.title, eyebrow = EXCLUDED.eyebrow, sub = EXCLUDED.sub, meta_html = EXCLUDED.meta_html,
+                   group_name = EXCLUDED.group_name, refresh = EXCLUDED.refresh, publisher = EXCLUDED.publisher,
+                   classification_version = EXCLUDED.classification_version, content_hash = EXCLUDED.content_hash, updated_at = now()""",
+            d["doc_id"], d["family"], d["template"], d["level"], d.get("code") or d["doc_id"], d["name"], d["slug"], d.get("canonical"),
+            [d["parent_id"]] if d.get("parent_id") else [], bool(d.get("full_report")), bool(d.get("order_driven")), list(d.get("synonyms") or []),
+            d.get("phase"), status, page.get("title") or d["name"], page.get("eb") or content.eyebrow(d, "quick"), page.get("sub"), page.get("meta"),
+            content.GROUP_OF.get(d["doc_id"]), d.get("refresh"), d.get("publisher"), d.get("classification_version"), stamp)
+    counts = {"docs": len(docs), "sections": 0, "new_versions": 0, "held": 0, "changes": 0, "chunks": 0}
+    for (doc_id, view), (doc, issues) in built.items():
+        current = {r["section_key"]: r for r in await conn.fetch(
+            "SELECT * FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view)}
+        keys = []
+        for no, s in enumerate(doc["sections"], 1):
+            keys.append(s["key"])
+            counts["sections"] += 1
+            counts["held"] += bool(s.get("held"))
+            row = current.get(s["key"])
+            if row and _same(row, s, no):
+                continue
+            version = (row["version"] + 1) if row else 1
+            if row:
+                await conn.execute("UPDATE doc_section SET is_current = false WHERE doc_id = $1 AND view = $2 AND section_key = $3 AND is_current", doc_id, view, s["key"])
+            await conn.execute(
+                """INSERT INTO doc_section (doc_id, view, section_key, version, section_no, title, short_title, layer, access, answer_line, body_html, blocks,
+                                            live_block_ids, lenses, as_of, sources, word_count, writing, held, is_current)
+                   VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,'[]'::jsonb,$16,$17,$18,true)
+                   ON CONFLICT (doc_id, view, section_key, version) DO NOTHING""",
+                doc_id, view, s["key"], version, no, s["title"], s.get("short"), s.get("layer") or _layer(doc["template"], s["key"]), s["access"],
+                s.get("lead") or "", s.get("body_html") or "", jsonx.dumps(s.get("blocks") or []).decode(), [s["live"]] if s.get("live") else [],
+                list(s.get("lenses") or []), now, len((s.get("body_html") or "").split()), bool(s.get("writing")), bool(s.get("held")))
+            counts["new_versions"] += 1
+        # a section the template no longer has stops being current
+        await conn.execute("UPDATE doc_section SET is_current = false WHERE doc_id = $1 AND view = $2 AND is_current AND NOT (section_key = ANY($3::text[]))",
+                           doc_id, view, keys)
+        await conn.execute("DELETE FROM check_result WHERE doc_id = $1 AND view = $2 AND resolved_at IS NULL", doc_id, view)
+        for i in issues:
+            await conn.execute("INSERT INTO check_result (doc_id, view, section_key, level, rule, detail) VALUES ($1,$2,$3,$4,$5,$6)",
+                               doc_id, view, i.key, i.level, i.rule or "", i.what)
+        # FinLit AI's chunks: the same sections, the same version (spec 10.1)
+        page_version = int(await conn.fetchval("SELECT coalesce(max(version), 1) FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view))
+        prefix = doc_id if view == "quick" else f"{doc_id}:full"
+        await conn.execute("DELETE FROM ai_chunk WHERE doc_id = $1 AND view = $2", doc_id, view)
+        for c in chunker.chunks(doc, now.isoformat()):
+            if c["access"] not in ("free", "paid"):
+                continue
+            await conn.execute(
+                """INSERT INTO ai_chunk (chunk_id, doc_id, view, section_key, access, as_of, answer_line, text, table_rows, sources, tokens_est, page_version)
+                   VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'[]'::jsonb,$10,$11)""",
+                f"{prefix}#{c['section_key']}", doc_id, view, c["section_key"], c["access"], now, c["answer_line"], c["text"], c["table_rows"],
+                c["tokens_est"], page_version)
+            counts["chunks"] += 1
+    for r in change_rows():
+        res = await conn.execute(
+            """INSERT INTO doc_change (doc_id, happened_on, text_html, kind, importance, source, held, line_key, published_at)
+               VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7,$8, CASE WHEN $7 THEN NULL ELSE now() END)
+               ON CONFLICT (doc_id, line_key) DO UPDATE SET held = EXCLUDED.held, importance = EXCLUDED.importance, text_html = EXCLUDED.text_html""",
+            r["doc_id"], r["happened_on"], r["text_html"], r["kind"], r["importance"], jsonx.dumps(r["source"]).decode(), r["held"], r["line_key"])
+        counts["changes"] += res.endswith("1")
+    return counts
+
+
+async def sync(pool, force: bool = False) -> Dict[str, Any]:
+    """Write the docs when the package's content changed (or `force`). Never raises."""
+    try:
+        stamp = content.content_hash()
+        async with pool.acquire() as conn:
+            if not force:
+                have = await conn.fetchval("SELECT count(*) FROM doc WHERE content_hash = $1", stamp)
+                if have == len(tree.doc_list()):
+                    return {"skipped": True}
+            async with conn.transaction():
+                counts = await _write(conn, stamp)
+        log.info("learn docs loaded: %s", counts)
+        return counts
+    except Exception:
+        log.exception("learn docs: load failed; the docs already stored stay as they were")
+        return {"error": True}
