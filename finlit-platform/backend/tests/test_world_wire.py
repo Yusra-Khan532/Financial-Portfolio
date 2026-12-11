@@ -525,6 +525,10 @@ async def test_check_now_on_a_wire_group_reads_each_source(app, monkeypatch):  #
     secret = (await admin.post("/api/me/mfa/setup")).json()["secret"]
     assert (await admin.post("/api/me/mfa/enable", json={"code": crypto.totp_code(secret, int(time.time()) // 30)})).status_code == 200
     monkeypatch.setattr(wapi, "Http", lambda **kw: mock_http(all_hosts()))
+    # The recorded feeds are of 7 Dec 2026, so the check runs at the fixtures' NOW, not the real clock: with the real clock the newest NSE item
+    # (07-Dec-2026 07:07 IST) passed its 96-hour freshness on 11 Dec at 01:37 UTC and "serving" became None, failing every build after it.
+    real_check = wire.check_group
+    monkeypatch.setattr(wire, "check_group", lambda store, http, grp, now=None: real_check(store, http, grp, now=now or NOW))
     c = (await admin.post("/api/world/admin/groups/wire-in-exchange/check")).json()
     assert {t["id"] for t in c["tried"]} == {"nse-announcements", "bse-notices", "nse-circulars"} and c["answered"]
     v = (await admin.get("/api/world/admin/sources")).json()
