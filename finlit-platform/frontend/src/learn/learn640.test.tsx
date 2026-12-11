@@ -7,7 +7,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
-import { DocView } from "./LearnDoc";
+import { DocView, plainText } from "./LearnDoc";
 import { HubView } from "./LearnHub";
 import { DocLine } from "./EntryPoints";
 import { PEER_FILTERS, passes } from "./PeerFilters";
@@ -236,5 +236,15 @@ describe("entry points and menus (spec 8)", () => {
       expect(css, f).not.toMatch(/border-radius:\s*(?!50%)\d/);   // 50% (a dot) is allowed
       expect(css, f).not.toMatch(/font-size:\s*\d/);
     }
+  });
+});
+
+
+describe("page description from a lead (CodeQL, PR #1423)", () => {
+  it("keeps only the text: tags, even broken or nested ones, never survive", () => {
+    expect(plainText("Banks <b>lend</b> money.")).toBe("Banks lend money.");
+    expect(plainText("a <scr<script>ipt>alert(1)</script> b")).not.toMatch(/<script/i);
+    expect(plainText("<img src=x onerror=alert(1)>words")).toBe("words");
+    expect(plainText(undefined)).toBeUndefined();
   });
 });

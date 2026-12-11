@@ -406,3 +406,14 @@ def test_the_bare_family_addresses_open_the_hub_and_never_a_soft_404():
         assert f'<Route path="{p}" element={{<Navigate to="/learn" replace />}} />' in (ROOT / "frontend" / "src" / "App.tsx").read_text()
     assert seo.is_known("learn/sectors/financial-services/banks/private-sector-bank") is None     # a doc: looked up, not redirected
     assert seo.redirect_for("learn/sectors/financial-services") is None
+
+
+def test_slug_drops_brackets_and_stays_fast_on_many_open_brackets():
+    # CodeQL (PR #1423): the bracket rule must not backtrack on input that is all "(" (an address is user input)
+    import time
+    assert tree.slug("Residential, Commercial Projects") == "residential-commercial-projects"
+    assert tree.slug("Gems, Jewellery And Watches (incl. clocks)") == "gems-jewellery-and-watches"
+    assert tree.slug("Aerospace & Defense") == "aerospace-defense"
+    t0 = time.monotonic()
+    assert tree.slug("(" * 50000 + "x") == "x"
+    assert time.monotonic() - t0 < 1.0

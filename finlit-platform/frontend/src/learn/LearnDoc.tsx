@@ -159,6 +159,12 @@ export function DocView({ doc }: { doc: DocPayload }) {
   );
 }
 
+/** A lead's words for the page description: the browser's own parser reads the markup (nothing runs: a parsed document is inert), and only its text is kept. */
+export function plainText(html: string | undefined): string | undefined {
+  if (!html) return html;
+  return (new DOMParser().parseFromString(html, "text/html").body.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+
 export function LearnDocPage() {
   const loc = useLocation();
   const path = loc.pathname.replace(/\/+$/, "");
@@ -166,7 +172,7 @@ export function LearnDocPage() {
   const q = useLearnDoc(path, view);
   const d = q.data;
   const doc = d && "sections" in d ? d : null;
-  useDocTitle(doc ? `${doc.title}: ${doc.eb ?? "FinLit Learn"}` : "FinLit Learn", doc?.sections.find((s) => !s.locked && s.lead)?.lead.replace(/<[^>]+>/g, ""));
+  useDocTitle(doc ? `${doc.title}: ${doc.eb ?? "FinLit Learn"}` : "FinLit Learn", plainText(doc?.sections.find((s) => !s.locked && s.lead)?.lead));
   useEffect(() => {          // a link to a section (#key) opens there once the doc is drawn
     if (!doc || !loc.hash) return;
     const t = window.setTimeout(() => document.getElementById(decodeURIComponent(loc.hash.slice(1)))?.scrollIntoView({ block: "start" }), 60);

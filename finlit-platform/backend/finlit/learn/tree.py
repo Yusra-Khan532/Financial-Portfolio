@@ -51,7 +51,7 @@ ORDER_DRIVEN = {"Aerospace & Defense", "Construction", "Electrical Equipment", "
 
 def slug(s: Any) -> str:
     """Lower case, '&' and brackets dropped, other characters to '-' (the pack's reference slug rule)."""
-    s = re.sub(r"\(.*?\)", " ", str(s).lower().replace("&", " "))
+    s = re.sub(r"\([^()]*\)", " ", str(s).lower().replace("&", " "))     # [^()]: linear on any input (no backtracking on many "(")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
