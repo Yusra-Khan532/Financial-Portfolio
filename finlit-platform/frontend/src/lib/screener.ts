@@ -3,9 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
 import { MINUS, cr, nf } from "./format";
 
-/** FinLit Prism figures on a row (Gold; null when locked, not stored yet or not calculated). prism_state "stored" means a rating row exists, "none" that none does. */
+/** FinLit Prism figures on a row (Gold; null when locked, not stored yet or not calculated). prism_state "stored" means a rating row exists, "none" that none does, "error" that the ratings could not be read (task #621 rework). */
 export type PrismFields = {
-  prism_state?: "stored" | "none" | null; prism_final?: number | null; prism_label?: string | null; prism_status?: string | null; prism_at?: string | null;
+  prism_state?: "stored" | "none" | "error" | null; prism_final?: number | null; prism_label?: string | null; prism_status?: string | null; prism_at?: string | null;
   prism_fundamental?: number | null; prism_valuation?: number | null; prism_quality?: number | null; prism_risk?: number | null;
   prism_st?: string | null; prism_lt?: string | null; prism_st_score?: number | null; prism_lt_score?: number | null; prism_tech_at?: string | null;
 };

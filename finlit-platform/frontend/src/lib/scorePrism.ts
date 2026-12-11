@@ -42,12 +42,13 @@ export const prismRangeValue = (r: Row, k: PrismRangeKey): number | null | undef
 /** A rating exists with a number (RATED or PROVISIONAL). */
 export const hasPrism = (r: Row) => r.prism_final != null;
 
-export type PrismCell = "rated" | "locked" | "model-declined" | "not-yet";
+export type PrismCell = "rated" | "locked" | "model-declined" | "not-yet" | "error";
 /** Why a Prism cell shows what it shows. */
 export function prismCell(r: Row, gold: boolean): PrismCell {
   if (hasPrism(r)) return "rated";
   if (!gold) return "locked";
   if (r.prism_state === "stored") return "model-declined";
+  if (r.prism_state === "error") return "error";     // task #621 (rework): the ratings could not be read; never "not rated yet"
   return "not-yet";
 }
 const NOW = "Open its Prism page to rate it now (about 30 seconds).";
@@ -56,6 +57,7 @@ export function prismReason(r: Row, gold: boolean, col: "final" | "part" | "st" 
   const cell = prismCell(r, gold);
   if (cell === "locked") return "FinLit Prism is part of the Gold plan";
   if (cell === "not-yet") return `Not rated yet. Ratings are added every night, largest companies first. ${NOW}`;
+  if (cell === "error") return "The Prism scores could not be loaded just now. Reload the page in a moment.";
   if (cell === "model-declined") return "Prism could not rate this company: its filed history or data is not enough for a rating. Open its Prism page for the detail.";
   if (col === "st" || col === "lt") return "The short and long term technical reading was not calculated for this rating (an older rating, or price history is incomplete). Recalculate on its Prism page.";
   if (col === "part") return "This category was not scored for this company";

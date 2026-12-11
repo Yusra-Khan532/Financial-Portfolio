@@ -40,9 +40,10 @@ def cards(rows: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     return {r["symbol"]: shape(r) for r in rows}
 
 
-def blank() -> Dict[str, Any]:
-    """The fields of a company with no stored rating: present and empty, state 'none' (the page explains and offers to start one)."""
-    return {"prism_state": "none", "prism_final": None, "prism_label": None, "prism_status": None, "prism_at": None, "prism_fundamental": None,
+def blank(state: str = "none") -> Dict[str, Any]:
+    """The fields of a company with no stored rating: present and empty, state 'none' (the page explains and offers to start one). Task #621 (rework):
+    state 'error' when the ratings could not be read at all, so the page says they could not load instead of "not rated yet"."""
+    return {"prism_state": "error" if state == "error" else "none", "prism_final": None, "prism_label": None, "prism_status": None, "prism_at": None, "prism_fundamental": None,
             "prism_valuation": None, "prism_quality": None, "prism_risk": None, "prism_st": None, "prism_lt": None, "prism_st_score": None, "prism_lt_score": None, "prism_tech_at": None}
 
 

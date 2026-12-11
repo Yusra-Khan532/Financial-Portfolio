@@ -1,6 +1,8 @@
 // One company score everywhere a company's score is shown. Task #283: the old overall score is retired; FinLit Prism is FinLit's only company score. A plan with
 // Prism (and an administrator) sees it; any other plan sees no score (the page's own lock says which plan shows it). Prism comes from the stored reports
 // (GET /api/prism/scores, batched); nothing is calculated here. A company with no stored rating says "Prism: not rated yet", never a made-up number.
+// Task #621 (rework): when the scores could not be read (the request failed, or the server could not read the ratings), the chip says "Prism: could not
+// load", in the chip itself and not only in its tooltip, so a rated company is never shown as "not rated yet".
 import { usePlanModel, type ScoreModel } from "./planGate";
 import { MINUS } from "./format";
 import { prismWordBand, scoreBand, type ScoreBand } from "./scoreBands";
@@ -16,8 +18,12 @@ export function usePlanPrism(symbols: readonly string[], model: ScoreModel | nul
   return usePrismScores(symbols, model === "prism");
 }
 
-/** What one company's score reads as. `pending` while the Prism score is on its way (nothing is drawn yet: no flicker). */
-export type ScoreView = { model: ScoreModel; name: string; score: number | null; word: string | null; band: ScoreBand; why: string | null; pending: boolean };
+/** What one company's score reads as. `pending` while the Prism score is on its way (nothing is drawn yet: no flicker). `failed`: the score could not
+ *  be read (never the same as "not rated yet"). */
+export type ScoreView = { model: ScoreModel; name: string; score: number | null; word: string | null; band: ScoreBand; why: string | null; pending: boolean; failed?: boolean };
+/** Task #621 (rework): the words of a score that could not be read, in the chip and in its tooltip. */
+export const COULD_NOT_LOAD = "could not load";
+export const COULD_NOT_LOAD_WHY = "The Prism score could not be loaded. Try again in a moment.";
 
 export function prismWord(p: PrismScore): string | null {
   return p.label ? (LABEL_WORD[p.label as PrismLabel] ?? p.label.charAt(0) + p.label.slice(1).toLowerCase()) : null;
@@ -40,7 +46,7 @@ export function prismBandOf(v: number | null | undefined): PrismBand | null {
 export function scoreView(prism: PrismScore | null | "error" | undefined): ScoreView {
   const model = "prism" as const;
   if (prism === undefined) return { model, name: "Prism", score: null, word: null, band: "na", why: null, pending: true };
-  if (prism === "error") return { model, name: "Prism", score: null, word: null, band: "na", why: "The Prism score could not be loaded. Try again in a moment.", pending: false };
+  if (prism === "error") return { model, name: "Prism", score: null, word: null, band: "na", why: COULD_NOT_LOAD_WHY, pending: false, failed: true };
   if (prism === null) return { model, name: "Prism", score: null, word: null, band: "na", why: "FinLit Prism has not rated this company yet.", pending: false };
   if (!prism.rated || prism.final == null) return { model, name: "Prism", score: null, word: "Not rated", band: "na", why: "FinLit Prism could not rate this company: the evidence is too thin.", pending: false };
   const v = Math.round(prism.final);
@@ -63,11 +69,12 @@ export function prismParts(p: PrismScore | null | "error" | undefined): PartView
   return out;
 }
 
-/** "78 Healthy" (the one score badge, task #542 item 54; it read "Prism 78 · Healthy") / "Prism: not rated yet": wherever one company's score is shown in a line. */
+/** "78 Healthy" (the one score badge, task #542 item 54; it read "Prism 78 · Healthy") / "Prism: not rated yet" / "Prism: could not load": wherever one
+ *  company's score is shown in a line. */
 export function ScoreChip({ v, className = "" }: { v: ScoreView; className?: string }) {
   if (v.pending) return null;
   if (v.score != null) return <PrismBadge score={v.score} label={v.word} size="sm" className={className || undefined} title={`FinLit Prism ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`} />;
-  return <span className={`plan-chip b-${v.band}${className ? " " + className : ""}`} title={v.why ?? undefined}>{v.name}: {v.word ? v.word.toLowerCase() : "not rated yet"}</span>;
+  return <span className={`plan-chip b-${v.band}${v.failed ? " plan-chip-failed" : ""}${className ? " " + className : ""}`} title={v.why ?? undefined}>{v.name}: {v.failed ? COULD_NOT_LOAD : v.word ? v.word.toLowerCase() : "not rated yet"}</span>;
 }
 
 /** For a plan without Prism: a locked chip that says where the score is ("FinLit Prism · see plans"). */
@@ -76,9 +83,10 @@ export function PrismLockChip({ className = "" }: { className?: string }) {
 }
 
 /** The Prism score straight from a screener-universe row (Prism fields are absent for a plan without Prism). */
-type UniRow = { prism_final?: number | null; prism_label?: string | null; prism_status?: string | null };
+type UniRow = { prism_final?: number | null; prism_label?: string | null; prism_status?: string | null; prism_state?: string | null };
 export function rowView(r: UniRow): ScoreView {
   const model = "prism" as const;
+  if (r.prism_final == null && r.prism_state === "error") return { model, name: "Prism", score: null, word: null, band: "na", pending: false, failed: true, why: COULD_NOT_LOAD_WHY };
   if (r.prism_final == null) return { model, name: "Prism", score: null, word: r.prism_status === "NOT RATED" ? "Not rated" : null, band: "na", pending: false,
     why: r.prism_status === "NOT RATED" ? "FinLit Prism could not rate this company: the evidence is too thin." : "FinLit Prism has not rated this company yet." };
   const v = Math.round(r.prism_final);

@@ -19,7 +19,7 @@ export const PrismScore = ({ r, gold }: { r: Item; gold: boolean }) => {
   }
   const why = prismReason(r, gold), cell = prismCell(r, gold);
   if (cell === "locked") return <span className="ssp na" title={why}><Icon name="lock" /><span className="sr">Not available: {why}</span></span>;
-  return (<span className="pzs-no" title={why}>{cell === "not-yet" ? "Not rated yet" : "Not rated"}<span className="pzs-i" aria-hidden="true"><Icon name="info" /></span><span className="sr">: {why}</span>
+  return (<span className={"pzs-no" + (cell === "error" ? " pzs-err" : "")} title={why}>{cell === "not-yet" ? "Not rated yet" : cell === "error" ? "Could not load" : "Not rated"}<span className="pzs-i" aria-hidden="true"><Icon name="info" /></span><span className="sr">: {why}</span>
     {cell === "not-yet" && <Link to={`/prism/${encodeURIComponent(r.symbol)}`} className="pzs-go" aria-label={`Rate ${r.symbol} with Prism now`}>Rate now</Link>}</span>);
 };
 export const PrismPart = ({ r, v, gold }: { r: Item; v: number | null | undefined; gold: boolean }) => {
