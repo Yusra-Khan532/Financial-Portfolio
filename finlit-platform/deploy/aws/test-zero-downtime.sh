@@ -184,7 +184,7 @@ ok "the jobs container was never stopped or replaced" "$jobs_id:true:0" "$(docke
 ok "...the rollbacks left it alone" "2" "$(grep -c 'left alone (a website rollback never stops a job)' "$T/deploy.log")"
 
 if [ "$fail" != 0 ]; then
-  echo "---- deploy.log (last 120 lines)"; tail -n 120 "$T/deploy.log"
+  echo "---- deploy.log"; cat "$T/deploy.log"
   echo "---- failed probe lines"; awk '$2 != 200' "$T/probe" 2>/dev/null | head -20
 fi
 exit $fail

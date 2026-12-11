@@ -237,11 +237,14 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     sleep "$HANDOFF_SETTLE_S"; retire_b
     return 0
   fi
-  if [ "${1:-}" != force ] && [ "$(svc_image app)" = "$want" ] && [ "$(svc_hash app)" = "$(want_hash app)" ]; then
+  local have_img have_hash wanted_hash
+  have_img="$(svc_image app)"; have_hash="$(svc_hash app)"; wanted_hash="$(want_hash app)"
+  if [ "${1:-}" != force ] && [ "$have_img" = "$want" ] && [ "$have_hash" = "$wanted_hash" ]; then
     info "the website container already runs this build with these settings: not restarted"
     if [ -n "$(svc_cid app-b)" ] && ping_in app; then sleep "$HANDOFF_SETTLE_S"; retire_b; fi
     return 0
   fi
+  info "app runs build ${have_img:7:12} with settings ${have_hash:0:12}; wanted: build ${want:7:12} with settings ${wanted_hash:0:12}${1:+ ($1)}"
   free="$(free_mb)"; need="$(handoff_need_mb)"
   if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
     info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
