@@ -1747,6 +1747,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result = await world_gold.check(store)
             except Exception as e:      # the database itself; no outside service is asked
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            # Global Desk Part 16 (D108): the nightly housekeeping, the desk's retention (world/retention.py). Its own failures are reported,
+            # never the job's: the gold check is the job's work.
+            from .world import retention as world_retention
+            try:
+                result["housekeeping"] = await world_retention.prune(store.pool)
+            except Exception as e:      # nosec B110 - reported in the run, the job's status stays the gold check's
+                result["housekeeping"] = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:200]}
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1

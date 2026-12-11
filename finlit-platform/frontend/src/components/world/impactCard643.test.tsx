@@ -12,6 +12,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ImpactV2Card, ImpactV2Insufficient, StoryImpact } from "../../lib/worldImpact";
 import { filingHref, filingWords } from "../../lib/worldImpact";
+import { STRICT_ADVICE } from "../../lib/worldWording";
 
 const calls: string[] = [];
 const sent: { method: string; url: string; body: unknown }[] = [];
@@ -75,7 +76,7 @@ const INSUF: ImpactV2Insufficient = { engine: "2026-12-10.1", title: "Insufficie
   why: "FinLit could not write an evidenced card for this story: no statement passed every check. The rule-based card below is complete.",
   reason: "the direction of a statement differs from FinLit's rule for this move", disclaimer: GOLD_CARD.disclaimer };
 
-const ADVICE = /\b(buy|sell|hold|target|best|accumulate|avoid|reduce|multibagger|top pick)\b/i;
+const ADVICE = STRICT_ADVICE;   // Part 16: the shared list (lib/worldWording.ts, held equal to the server's); it holds every word this test had
 const wrap = (ui: React.ReactNode) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>{ui}</MemoryRouter></QueryClientProvider>);
 
@@ -132,7 +133,8 @@ describe("the impact card v2 (task #643)", () => {
     // and the v1 card follows, unchanged
     expect(screen.getByRole("heading", { level: 3, name: "How this reaches India" })).toBeTruthy();
     expect(container.querySelector(".wim2-stack")!.children).toHaveLength(2);
-    expect(ADVICE.test(card.textContent ?? "")).toBe(false);
+    const said = (card.textContent ?? "").replace(GOLD_CARD.disclaimer, "");   // the fixed disclaimer ("not a recommendation") is the one allowed mention
+    expect(said, said.match(ADVICE)?.[0]).not.toMatch(ADVICE);
   });
 
   it("shows an Equity plan the company rows; the evidence detail names Gold and Platinum", async () => {

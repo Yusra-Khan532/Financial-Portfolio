@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional
 
 import orjson
 
-from .. import wording
+from . import wording   # Part 16: the Global Desk's one wording module (Part 0's advice words, labels, desk rules)
 from . import desk
 from .media import mt_label
 from .wire_view import BANDS, IST, KIND_LABEL
@@ -30,7 +30,7 @@ from .wire_view import BANDS, IST, KIND_LABEL
 MAX_LIMIT = 50
 MAX_HOURS = 72
 CACHE_S = 60
-AI_LABEL = "AI-assisted · Not reviewed"
+AI_LABEL = wording.LABEL_AI_NOT_REVIEWED   # D5 (Part 16: the one copy is finlit/world/wording.py)
 FACTS_LABEL = "Facts only"
 EPOCH = datetime(2000, 1, 1, tzinfo=timezone.utc)     # one story by its id: whenever it was seen
 KIND_LABEL = {**KIND_LABEL, "media": "News report"}
@@ -142,8 +142,8 @@ def story_json(r: Dict[str, Any]) -> Dict[str, Any]:
     names = [e["name"] for e in ents if e.get("kind") not in ("country", "place")] or [e["name"] for e in ents]
     official = (r.get("anchor_source") or r.get("anchor_outlet")) if r.get("official") else None
     summary = None
-    if r.get("summary") and not wording.problems(r["summary"]):
-        summary = {"text": r["summary"], "label": r.get("summary_label") or AI_LABEL}
+    if r.get("summary") and wording.ok(r["summary"], "desk"):
+        summary = {"text": r["summary"], "label": wording.fixed_label(r.get("summary_label")) or AI_LABEL}
     lead_outlet = r["lead_outlet"] or ""
     return {"id": r["id"], "title": r["lead_title"] or r["title"],
             "lead": {"url": r["lead_url"], "outlet": lead_outlet, "kind": r["lead_kind"], "kindLabel": KIND_LABEL.get(r["lead_kind"], r["lead_kind"]),

@@ -46,7 +46,7 @@ import orjson
 from .. import taxonomy as tx
 from ..ai import validators
 from ..ai.clients import Prompt
-from ..wording import problems as wording_problems
+from . import wording as W
 from . import classify_data as CD
 from . import entity_data as ED
 
@@ -62,8 +62,8 @@ CARD_REFRESH_H = 12                 # a new card for a story at most this often,
 T_MIN = 2.0                         # |t| of a co-movement that counts as agreeing (D101)
 STABLE_MIN = 0.8                    # the sign held in at least 4 of 5 blocks
 ANALOG_N_MIN = 8                    # Part 14's own N floor
-LABEL_NOT_REVIEWED = "AI-assisted · not reviewed"
-LABEL_REVIEWED = "AI-assisted · reviewed"
+LABEL_NOT_REVIEWED = W.LABEL_AI_NOT_REVIEWED   # D5, from the one wording module (Part 16)
+LABEL_REVIEWED = W.LABEL_AI_REVIEWED
 TITLE = "Impact card"
 INSUFFICIENT = "Insufficient evidence"
 INSUFFICIENT_WHY = ("FinLit could not write an evidenced card for this story: no statement passed every check (each must cite FinLit's evidence, "
@@ -100,12 +100,14 @@ DRIVER_EXPOSURE: Dict[str, Tuple[str, ...]] = {
     "eu-cbam": ("revenue_geo", "export_share"), "shipping-chokepoints": ("export_share", "input_import_share"),
 }
 
-# Causal and forecast words a model's sentence may not use (D100: no causal claim beyond the rule's mechanism, no direction call).
-CAUSAL = re.compile(
-    r"\b(will|would|shall|going to|likely|unlikely|expected to|expects?|set to|poised|bound to|certain(ly)?|definitely|surely|caused?|causes|"
-    r"causing|led to|leads? to|result(s|ed)? in|forecasts?|predicts?|predicted|projected|projections?|rall(y|ies|ied)|crash(es|ed)?|surg(e|es|ed)|"
-    r"plung(e|es|ed)|soar(s|ed)?|skyrocket\w*|boom\w*|bullish|bearish|upside|downside|opportunit(y|ies)|attractive|undervalued|overvalued|"
-    r"cheap|expensive|multibagger|top pick|must|guarantee\w*)\b", re.I)
+# Causal and forecast words a model's sentence may not use (D100: no causal claim beyond the rule's mechanism, no direction call). Part 16
+# (D105) moved the list to world/wording.py (MODEL_CAUSAL), word for word.
+CAUSAL = W.MODEL_CAUSAL
+
+
+def wording_problems(text: str) -> List[str]:
+    """The desk's wording rules (Part 0's advice words, opening calls and forecasts, ranking words) on a string of the card (Part 16)."""
+    return W.check(text, "desk")
 FIGURE = re.compile(r"\d")
 
 CARD_SCHEMA: Dict[str, Any] = {
@@ -338,7 +340,7 @@ def strings(v: Any, skip: Tuple[str, ...] = ("id", "cites", "rule", "fact", "ref
 
 
 def lint(card: Mapping[str, Any], ai_texts: Sequence[str], names: Sequence[str] = ()) -> Dict[str, Any]:
-    """Part 0's advice-word linter on every string of the card, and the causal and figure checks on the model's own sentences (D100)."""
+    """The desk's wording linter (world/wording.py: advice, opening calls and forecasts, ranking) on every string of the card, and the causal and figure checks on the model's own sentences (D100)."""
     texts = strings(card)
     probs: List[Dict[str, str]] = []
     for t in texts:

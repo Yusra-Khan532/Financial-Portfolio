@@ -22,6 +22,7 @@ from finlit.world import channels_api as CA
 from finlit.world import desk
 from finlit.world import impact as I
 from finlit.world import register, wire
+from finlit.world import wording as W
 from finlit.world import sector_heat as H
 from finlit.world import sector_heat_api as HA
 from finlit.world.offload import factors as F
@@ -32,10 +33,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SNAP = Path(__file__).parent / "fixtures" / "world" / "sector_heat_642.json"
 NOW = datetime(2026, 12, 10, 6, 0, tzinfo=timezone.utc)
 PAINTS = C.find("basic_industry", "Paints")["code"]           # IN020201015, in NSE's Consumer Durables sector (IN0202)
-CAUSAL = ("because", "caused", "causes", "due to", "drives", "driven", "driver of", "impact", "effect", "leads to", "results in", "sensitiv",
-          "responds", "response", "reacts", "explains", "will move", "forecast of", "predict")
-RANKING = ("most impacted", "most affected", "best placed", "best-placed", "worst placed", "winners", "losers", "top sectors", "biggest gain",
-           "expected gain", "expected return", "outperform", "underperform", "rank", "favour", "favor")
+# Part 16 (D105): both lists live in finlit/world/wording.py with every other wording rule of the desk, word for word
+CAUSAL = W.STATS_CAUSAL
+RANKING = W.SECTOR_RANKING
 
 
 def rule(code, name, strength, level="Industry", line=None):
@@ -232,6 +232,7 @@ def test_every_line_finlit_writes_describes_never_advises_and_never_ranks():
         low = t.lower()
         assert not [w for w in RANKING if re.search(rf"\b{re.escape(w)}", low)], t
         assert not [w for w in CAUSAL if w in low], t
+        assert W.check(t, "sector_heat") == [], (W.check(t, "sector_heat"), t)
     assert out["label"] == "Exposure map, not a forecast" and out["disclaimer"].endswith("Information only, not investment advice.")
     assert any("not which way" in x or "no direction" in x for x in out["legend"] + [out["line"]])
 

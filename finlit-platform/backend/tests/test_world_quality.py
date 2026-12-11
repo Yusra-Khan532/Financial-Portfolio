@@ -206,7 +206,7 @@ async def test_world_health_methodology_labels_and_corrections(app, anon):  # no
     assert lanes["world_calendar"]["status"] == "stale" and lanes["world_wire"]["status"] == "fresh" and lanes["world_tags"]["status"] is None
     assert "NASDAQ_SECRET" not in pub.text and p["freshness"]["checkedAt"] == NOW.isoformat()
     g = p["gold"]
-    assert g["version"] == gold.VERSION and g["stories"] == 300 and g["floors"] == gold.FLOORS and g["live"] is None
+    assert g["version"] == gold.VERSION and g["stories"] == 300 and g["floors"] == {k: v for k, v in gold.FLOORS.items() if k in gold.FIELDS} and g["live"] is None   # Part 16: v2's floors wait for world_public_metrics
     assert g["measured"]["drivers"]["precision"] == gold.MEASURED["drivers"]["precision"] and "misses" not in g
 
     admin = await _mfa_admin(app, "world-quality@example.com")

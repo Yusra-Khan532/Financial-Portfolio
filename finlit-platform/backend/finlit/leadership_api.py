@@ -310,7 +310,8 @@ async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
 @router.put("/api/admin/features/{name}")
 async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from .p1_flags import P1_FLAGS, reset as p1_reset   # task #621: the phase 1 packs' switches
-    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "world_desk") + P1_FLAGS:
+    from .world import flags as world_flags             # Global Desk Part 16: the desk's release switches
+    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "world_desk") + P1_FLAGS + world_flags.NAMES:
         return _bad("unknown_feature", 404)
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
@@ -321,5 +322,6 @@ async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depe
     ask_variant.reset()
     from .world import api as world_api   # the Global Desk switch (docs/WORLD.md)
     world_api._flag["at"] = 0.0
+    world_flags.reset()
     p1_reset()
     return Response(content=orjson.dumps({"name": name, "enabled": body.enabled}), media_type="application/json", headers={"Cache-Control": PRIVATE})
