@@ -20,6 +20,7 @@ import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 
 export const SOURCES_LINE = "Every source behind FinLit's Global Desk: what it is read for, whether it is working now, the backups behind it and the credit shown with its data.";
+export const SOURCES_HEAD = "Every Global Desk source: its use, whether it is working, and its backups.";   // task #631: the header's line, two lines on a phone; the full sentence above stays the page's search description
 const nf = (n: number) => n.toLocaleString("en-IN");
 const STATE_WORD = { live: "Live now", coming: "Coming" } as const;
 
@@ -137,7 +138,7 @@ export function WorldSourcesPage() {
 
   return (
     <div className="wrap wd">
-      <PageHeader plan="free" title="Global Desk sources" art="news" description={SOURCES_LINE} links={["/markets", "/news", "/news/journal"]} learn={false} />
+      <PageHeader plan="free" title="Global Desk sources" art="news" description={SOURCES_HEAD} links={["/markets", "/news", "/news/journal"]} learn={false} />
       {q.isLoading ? <div className="skeleton" style={{ height: 320 }} />
         : q.isError ? <div className="formerr" role="alert">The list of sources could not be loaded. Please try again shortly.</div>
         : !all.length ? <div className="card wd-empty"><h2>No sources listed yet</h2><p>The register is filled when the server starts; please try again in a minute.</p></div>
