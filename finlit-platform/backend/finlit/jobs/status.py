@@ -15,6 +15,7 @@ from .due import JobState, sla_status
 from .pause import KEY as PAUSE_KEY, interpret
 from .registry import JOBS_RULE, Job, build_jobs, disabled_reason
 from .schedule import fmt_ist, ist
+from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, calibrate, recent_peaks
 from .signals import BEAT_KEY, CANARY_KEY, FRESH_KEY
 from .alerts import HEARTBEAT_STALE_S
 
@@ -31,6 +32,30 @@ def short(reason: Optional[str]) -> Optional[str]:
     if not reason:
         return None
     return public_reason(reason.split(": ", 1)[0][:140] if reason.startswith(("failed", "exit code")) else reason[:200])
+
+
+async def memory_weights(store: Any, redis: Any, jobs: list, cap: Optional[float]) -> Dict[str, Any]:
+    """The memory weight the supervisor's gate counts for each job (11 Dec 2026): what the supervisor published at its last calibration
+    (resources.WEIGHTS_KEY), or, when it has not published one (older jobs code, Redis emptied), the same calculation from job_runs here."""
+    pub: Optional[Dict[str, Any]] = None
+    try:
+        raw = await redis.get(WEIGHTS_KEY)
+        pub = json.loads(raw) if raw else None
+    except Exception:   # nosec B110 - computed below instead
+        pub = None
+    base = {"percentile": WEIGHT_PERCENTILE, "headroom": WEIGHT_HEADROOM, "runs": WEIGHT_RUNS, "days": WEIGHT_DAYS, "refreshMinutes": int(WEIGHTS_REFRESH_S // 60),
+            "note": "each job's weight is the larger of the one declared in registry.py and the 95th percentile of the peak memory of its recent good and "
+                    "out-of-memory runs (plus 10%), at most the jobs container's size; a job bigger than the container has free with no job running "
+                    "runs alone, never skipped"}
+    if isinstance(pub, dict) and isinstance(pub.get("jobs"), dict):
+        return {**base, "calibratedAt": pub.get("at"), "capMb": pub.get("capMb"), "idleFreeMb": pub.get("idleFreeMb"), "by": "supervisor", "jobs": pub["jobs"]}
+    try:
+        peaks = await recent_peaks(store.pool)
+    except Exception:
+        peaks = {}
+    ws = calibrate({j.name: j.weight_mb for j in jobs if j.cls != "ondemand"}, peaks, int(cap) if cap else None)
+    return {**base, "calibratedAt": None, "capMb": int(cap) if cap else None, "by": "status",
+            "jobs": {n: w.public() for n, w in ws.items()}}
 
 
 def job_row(job: Job, st: JobState, now: datetime, env: Mapping[str, str], paused: bool) -> Dict[str, Any]:
@@ -128,6 +153,12 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
                          "running": beat.get("running", []), "dbOk": beat.get("dbOk"), "startedAt": _iso(datetime.fromtimestamp(beat["startedAt"], timezone.utc)) if beat.get("startedAt") else None,
                          "version": beat.get("version")}   # the commit the jobs container runs (11 Dec 2026: is a fix already running there?)
     rows = [job_row(j, states.get(j.name) or JobState(job=j.name), now, env, bool(pause)) for j in jobs]
+    gate = await memory_weights(store, redis, jobs, cap if isinstance(cap, (int, float)) and cap > 0 else None)
+    for r in rows:
+        w = gate["jobs"].get(r["name"])
+        if w:
+            r.update(w)
+    out["memoryGate"] = {k: v for k, v in gate.items() if k != "jobs"}
     try:   # Global Desk Part 24: each offloaded task is a row like any other (class "offload"), from the run ledger; a failed read only leaves them out
         from ..world.offload.ledger import status_rows
         rows += await status_rows(store.pool, now)

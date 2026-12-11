@@ -59,6 +59,20 @@ class MemoryState:
         rows = [dict(r) for r in reversed(self.runs) if job is None or r["job"] == job]
         return rows[:limit]
 
+    async def recent_peaks(self, days: int = 14, runs: int = 20) -> Dict[str, List[int]]:
+        """{job: [peak MB, newest first]} of the runs that say how much memory a job takes (resources.PEAKS_SQL, the same rule)."""
+        out: Dict[str, List[int]] = {}
+        newest = max((r["started_at"] for r in self.runs), default=None)
+        for r in reversed(self.runs):
+            counts, peak = r.get("counts") or {}, r.get("peak_rss_mb")
+            if not peak or peak <= 0 or (newest and r["started_at"] <= newest - timedelta(days=days)):
+                continue
+            oom = r["status"] == "killed" and (counts.get("cause") == "oom" or (counts.get("cause") is None and "out of memory" in (r.get("reason") or "")
+                                                                                and (r.get("reason") or "").startswith("killed by SIGKILL")))
+            if (r["status"] in ("ok", "partial") or oom) and len(out.setdefault(r["job"], [])) < runs:
+                out[r["job"]].append(int(peak))
+        return {k: v for k, v in out.items() if v}
+
 
 class PgState:
     def __init__(self, pool: Any) -> None:
@@ -112,6 +126,10 @@ class PgState:
     async def running_runs(self) -> List[Dict[str, Any]]:
         async with self.pool.acquire() as conn:
             return [dict(r) for r in await conn.fetch("SELECT id, job, pid, started_at, attempt FROM job_runs WHERE status = 'running'")]
+
+    async def recent_peaks(self, days: int = 14, runs: int = 20) -> Dict[str, List[int]]:
+        from .resources import recent_peaks
+        return await recent_peaks(self.pool, days, runs)
 
     async def recent_runs(self, limit: int = 40, job: Optional[str] = None) -> List[Dict[str, Any]]:
         async with self.pool.acquire() as conn:
