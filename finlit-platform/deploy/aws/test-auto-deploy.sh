@@ -83,6 +83,14 @@ reset; DISK_PCT_CMD="echo 90" bash "$A" >/dev/null 2>&1; ok "...but not again wi
 reset; rm -f "$FINLIT_HOME/state/last_clean"; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; ok "a disk with room is left alone (already cleaned today)" "" "$(calls)"
 reset; rm -f "$FINLIT_HOME/state/last_daily_clean"; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; ok "a day without cleaning: waste is cleared even with room" "clean" "$(calls | cut -d" " -f1)"
 reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; ok "...and only once a day" "" "$(calls)"
+# the backups off the server (backup-offsite.sh): once an hour, only once BACKUP_REMOTE is set in .env.aws, also while deploys are paused
+reset; echo 'BACKUP_REMOTE=ubuntu@10.0.0.5:/srv/finlit-backups' > "$FINLIT_HOME/.env.aws"
+DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;          ok "BACKUP_REMOTE set: the backups are copied off the server" "offsite" "$(calls)"
+reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;   ok "...at most once an hour" "" "$(calls)"
+reset; rm -f "$FINLIT_HOME/state/last_offsite"; bash "$A" pause >/dev/null 2>&1; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; bash "$A" resume >/dev/null 2>&1
+ok "...also while deploys are paused" "offsite" "$(calls)"
+rm -f "$FINLIT_HOME/.env.aws" "$FINLIT_HOME/state/last_offsite"
+reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;   ok "without BACKUP_REMOTE nothing is copied" "" "$(calls)"
 # 8. a website deploy never waits for a job (founder, 14 Nov 2026): the jobs container moves separately (deploy.sh jobs), and a move that has to wait for a
 #    long job is asked again at every check, also when nothing new was committed or GitHub cannot be reached; force moves it at once
 printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
@@ -218,6 +226,19 @@ ok "...and the copy is not downloaded again within the hour" "yes" "$([ -d "$C" 
 at HEAD green; check;                                        ok "...the newest commit turns green: it is deployed" "$(rev HEAD)" "$(cat "$D")"
 printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
 commit h5; at HEAD running; check;                           ok "the history reads again: that is logged" "1" "$(grep -c "history can be read again" "$L")"
+# 13. the history copy grows by a pack at every check and git never tidies it (3.6 GB on the live server, 11 Dec 2026): over HISTORY_CACHE_MAX_MB it is
+#     made again from nothing, at most once an hour, and the gate goes on working
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nHISTORY_CACHE_MAX_MB=1\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+head -c 3000000 /dev/zero > "$C/objects/pack/stale-pack-1"; rm -f "$FINLIT_HOME/state/history_sized"
+commit g1; at HEAD green; commit g2; at HEAD running; check
+ok "a history copy over its size limit is made again from nothing" "1" "$(grep -c 'history copy had grown to [0-9]* MB (over 1 MB): made again from nothing' "$L")"
+ok "...the stale packs are gone" "no" "$([ -e "$C/objects/pack/stale-pack-1" ] && echo yes || echo no)"
+ok "...and the older green commit is still deployed" "$(rev HEAD~1)" "$(cat "$D")"
+head -c 3000000 /dev/zero > "$C/objects/pack/stale-pack-2"; commit g3; at HEAD running; check
+ok "...its size is read at most once an hour" "yes" "$([ -e "$C/objects/pack/stale-pack-2" ] && echo yes || echo no)"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"; rm -f "$FINLIT_HOME/state/history_sized"
+commit g4; at HEAD running; check
+ok "...a copy under the default limit (300 MB) is left alone" "yes" "$([ -e "$C/objects/pack/stale-pack-2" ] && echo yes || echo no)"
 if [ "$(id -u)" = 0 ] && id nobody >/dev/null 2>&1; then       # only root can make a copy that belongs to someone else
   chown -R nobody "$C"; commit h6; at HEAD green; commit h7; at HEAD running; check
   ok "a copy owned by another user: this user keeps its own, and the older green commit is deployed" "$(rev HEAD~1)" "$(cat "$D")"

@@ -18,12 +18,11 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-from .resources import disk_percent
+from .resources import DISK_ALERT_PCT, disk_percent  # noqa: F401  (DISK_ALERT_PCT is read from here by storage.py and the alerts: the disk ladder in resources.py)
 from .schedule import IST, active_elapsed, expected_session, fmt_ist, ist, is_weekday, market_open, session_ready_at
 
 log = logging.getLogger("finlit.jobs.freshness")
 REFERENCE = ("RELIANCE", "TCS", "HDFCBANK", "INFY", "ICICIBANK", "SBIN")     # the large companies that trade every session: the Nifty 50 proxy for "did the market print a bar"
-DISK_ALERT_PCT = 85.0
 
 
 @dataclass

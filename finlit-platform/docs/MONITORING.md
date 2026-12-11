@@ -21,6 +21,14 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
 - **Only the outside check fails, Gatus is fine**: the server works but the path to it does not (Cloudflare, DNS, AWS network). Check Cloudflare's dashboard.
 - **"Company report data / Mutual fund page data / News and filings / Stock screener data"**: the site is up but one data area fails. Open the
   same link in a browser; the admin console's Data health tab and `/api/jobs/status` show which job feeds it.
+- **Why the data checks used to go red, and what holds them now (11 Dec 2026, PR #1473 and the Superinvestors PR after it).** Measured causes:
+  News and filings (44% good) read the whole `feed_items` table for one row (now `feed_kind_newest_idx`, migration 237: 8 buffers instead of
+  17,394); Stock screener data (61%) compressed its 5 MB answer again for every ask (now compressed once per build, the `gz` field of the
+  `universe:<level>` Redis hash); Mutual fund page data (69%) expired after 15 minutes while the check asks every 5 (now served at once past its
+  ttl and rebuilt after the answer, kept 6 h, `mf:<version>:*` hashes); Superinvestors rebuilt its answer on the website's event loop (now in a
+  worker thread, list and tracked tab rendered once per build). All of these are caches that rebuild themselves: nothing stored was removed.
+  Home page and Company report data fail only while a deploy restarts the website (about 15 s; /api/ping took 14.1 s during the 14:39 UTC deploy
+  on 11 Dec), and the status page then may say the uptime checker is not answering. A zero-downtime deploy is the open fix for that.
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
 - **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)

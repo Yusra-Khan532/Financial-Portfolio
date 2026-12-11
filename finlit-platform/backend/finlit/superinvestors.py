@@ -323,15 +323,36 @@ async def _load(app) -> dict:
         quotes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, market_cap, traded_at FROM listing_quotes")}
         classes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, industry, sector FROM company_classification WHERE symbol IS NOT NULL")}
     total = await pool.fetchval("SELECT count(*) FROM companies")
+    # 11 Dec 2026 (workspace #542, /api/superinvestors/tracked 9 s, then a 503 after 35 s): reading every company's holder list, grouping it by name
+    # and the tracked builds are seconds of pure Python on the small server; they ran on the website's one event loop, so while the hourly rebuild
+    # (or the one after each restart) ran, every request on the site waited. They now run in a worker thread; only the database reads stay here.
+    filings, out, stakes, cfg, mine = await asyncio.to_thread(_base, rows, names, quotes, classes)
+    out["companies"] = total
+    universe, leaders, med = await _finlit_view(app, mine)
+    first = await asyncio.to_thread(_tracked_first, out, cfg, stakes, universe, leaders, med, quotes, classes, names, mine)
+    if first is not None:   # quarter-on-quarter moves: the stake's first named quarter needs the stored prices
+        prices = await _first_named_moves(app, first)
+        await asyncio.to_thread(_tracked_quarter, out, cfg, stakes, universe, leaders, med, quotes, mine, prices)
+    traded = [q["traded_at"] for q in quotes.values() if q.get("traded_at")]
+    out["pricesAt"] = max(traded).isoformat() if traded else None
+    return out
+
+
+def _base(rows, names, quotes, classes):
+    """The named holders of every stored filing, grouped by investor (runs in a worker thread)."""
     filings = [{"symbol": r["symbol"], "as_of": r["as_of"], "holders": jsonx.loads(r["holders"]) if isinstance(r["holders"], (str, bytes)) else r["holders"],
                 "premium_at": r["premium_at"].isoformat() if r["premium_at"] else None} for r in rows]
     out = build(filings, names, quotes, classes)
-    out["companies"] = total
     # task #289: the tracked investors, each grouped with every name they file under, with FinLit's own view of each stock
     cfg = tracked.load_config()
     stakes = stakes_by_name(filings)
     mine = sorted({sym for inv in cfg for fn in inv["filed_names"] for sym in (stakes.get(fn["key"]) or {})})
-    universe, leaders, med = await _finlit_view(app, mine)
+    return filings, out, stakes, cfg, mine
+
+
+def _tracked_first(out, cfg, stakes, universe, leaders, med, quotes, classes, names, mine):
+    """The tracked build since a year ago, and the quarter cover; the (symbol, quarter) pairs whose prices the quarter build needs, or None
+    (runs in a worker thread)."""
     for s in mine:
         universe[s]["name"] = names.get(s) or universe[s].get("name") or s
         c = classes.get(s) or {}
@@ -343,15 +364,17 @@ async def _load(app) -> dict:
     held = [h for inv in out["tracked"]["investors"].values() for h in inv["holdings"] if (h["stakeNow"] or 0) > 0]
     cover = round(sum(1 for h in held if h.get("quarters")) / len(held) * 100) if held else 0
     out["quarterCover"] = cover
-    if cover > 0:
-        q = tracked.build(cfg, stakes, universe, leaders, med, qmc, since="quarter")
-        wanted = {(h["symbol"], h["sinceFirstNamed"]["from"]) for inv in q["investors"].values() for h in inv["holdings"] if h.get("sinceFirstNamed")}
-        prices = await _first_named_moves(app, wanted)
-        out["trackedQ"] = tracked.build(cfg, stakes, universe, leaders, med, qmc, since="quarter", first_named=prices)
-        out["tracked"] = tracked.build(cfg, stakes, universe, leaders, med, qmc, first_named=prices)
-    traded = [q["traded_at"] for q in quotes.values() if q.get("traded_at")]
-    out["pricesAt"] = max(traded).isoformat() if traded else None
-    return out
+    if cover <= 0:
+        return None
+    q = tracked.build(cfg, stakes, universe, leaders, med, qmc, since="quarter")
+    return {(h["symbol"], h["sinceFirstNamed"]["from"]) for inv in q["investors"].values() for h in inv["holdings"] if h.get("sinceFirstNamed")}
+
+
+def _tracked_quarter(out, cfg, stakes, universe, leaders, med, quotes, mine, prices) -> None:
+    """Both tracked builds with each stake's move since it was first named (runs in a worker thread)."""
+    qmc = {s: _num((quotes.get(s) or {}).get("market_cap")) for s in mine if s in quotes}
+    out["trackedQ"] = tracked.build(cfg, stakes, universe, leaders, med, qmc, since="quarter", first_named=prices)
+    out["tracked"] = tracked.build(cfg, stakes, universe, leaders, med, qmc, first_named=prices)
 
 
 _lock = asyncio.Lock()
@@ -378,7 +401,7 @@ async def _cached(app) -> Optional[dict]:
         raw = await redis.get(CACHE_KEY) if redis is not None else None
     except Exception:   # the cache is a convenience: without it the answer is built again
         raw = None
-    return jsonx.loads(raw) if raw else None
+    return await asyncio.to_thread(jsonx.loads, raw) if raw else None   # read once per process start: not on the event loop
 
 
 async def _rebuild(app) -> dict:
@@ -387,7 +410,7 @@ async def _rebuild(app) -> dict:
     try:
         redis = getattr(app.state.store, "redis", None)
         if redis is not None:
-            await redis.set(CACHE_KEY, jsonx.dumps(out), ex=KEEP_SECONDS)
+            await redis.set(CACHE_KEY, await asyncio.to_thread(jsonx.dumps, out), ex=KEEP_SECONDS)   # tens of MB of JSON: not on the event loop
     except Exception:
         log.warning("superinvestors: cache write failed", exc_info=True)
     _mem = (time.time(), out)
@@ -441,8 +464,26 @@ async def data(app) -> dict:
 
 def _reply(body: Any, status: int = 200, private: bool = False) -> Response:
     cache = "private, no-store" if private else "public, max-age=600"
-    return Response(content=jsonx.dumps(body), status_code=status, media_type="application/json",
+    return Response(content=body if isinstance(body, bytes) else jsonx.dumps(body), status_code=status, media_type="application/json",
                     headers={"Cache-Control": cache, **({"Vary": "Cookie"} if private else {})})
+
+
+_bodies: Dict[str, bytes] = {}         # the list and the tracked tab, rendered once per build
+_bodies_of: List[Optional[dict]] = [None]   # the build those renderings were made from (the object itself, never a copy)
+
+
+async def _rendered(d: dict, view: str, make) -> bytes:
+    """`make()` as JSON bytes, worked out once per build in a worker thread (11 Dec 2026): the list's summary of every named investor and the
+    tracked tab were sorted and serialised again for every request, on the event loop."""
+    if _bodies_of[0] is not d:   # a newer build: the older renderings go
+        _bodies.clear()
+        _bodies_of[0] = d
+    body = _bodies.get(view)
+    if body is None:
+        body = await asyncio.to_thread(lambda: jsonx.dumps(make()))
+        if _bodies_of[0] is d:
+            _bodies[view] = body
+    return body
 
 
 def summary(d: dict) -> dict:
@@ -458,7 +499,8 @@ def summary(d: dict) -> dict:
 
 @router.get("/api/superinvestors")
 async def list_investors(request: Request) -> Response:
-    return _reply(summary(await data(request.app)))
+    d = await data(request.app)
+    return _reply(await _rendered(d, "list", lambda: summary(d)))
 
 
 PLAN = "gold"
@@ -502,15 +544,19 @@ async def tracked_tab(request: Request, since: Optional[str] = None) -> Response
     if not _allowed(await current(request)):
         return _locked()
     d = await data(request.app)
+    _, use, _ = _pick(d, since)
+    return _reply(await _rendered(d, f"tracked:{use}", lambda: _tracked_body(d, since)), private=True)
+
+
+def _tracked_body(d: dict, since: Optional[str]) -> dict:
     t, use, info = _pick(d, since)
     invs = t.get("investors") or {}
-    body = {"tiles": t.get("tiles"), "moveCounts": t.get("moveCounts"), "sourceErrors": t.get("sourceErrors"), "medians": t.get("medians"),
+    return {"tiles": t.get("tiles"), "moveCounts": t.get("moveCounts"), "sourceErrors": t.get("sourceErrors"), "medians": t.get("medians"),
             "investors": sorted((_card(i) for i in invs.values()), key=lambda c: -(c["valueCr"] or 0)), "moves": t.get("moves") or [],
             "agree": {v: tracked.agree_view(t.get("agree") or [], v) for v in ("held", "added", "cut")},
             "allCount": {"names": len(d["investors"]), "people": sum(1 for i in d["investors"].values() if i["kind"] == "person"),
                          "firms": sum(1 for i in d["investors"].values() if i["kind"] == "firm")},
             "trackedSource": TRACKED_SOURCE, "namedStakesNote": NAMED_STAKES_NOTE, **info, **{k: d.get(k) for k in META}}
-    return _reply(body, private=True)
 
 
 @router.get("/api/superinvestors/name/{key}")

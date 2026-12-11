@@ -105,6 +105,16 @@ housekeeping() {
   bash "$DEPLOY_SH" clean >> "$LOG" 2>&1 || log "the cleaning did not finish (see above)"
 }
 housekeeping
+# The database backups off this server (deploy/aws/backup-offsite.sh, the owner, 11 Dec 2026): once an hour, also while deploys are paused, and only once
+# BACKUP_REMOTE is set in .env.aws. Each dump is copied and checked there; then this server keeps only the newest BACKUP_LOCAL_KEEP (2).
+offsite() {
+  grep -qE '^[[:space:]]*BACKUP_REMOTE=[^[:space:]]' "$FINLIT_HOME/.env.aws" 2>/dev/null || return 0
+  local now last; now="$(date +%s)"; last="$(cat "$STATE/last_offsite" 2>/dev/null || echo 0)"
+  [ $((now - last)) -ge "$(conf OFFSITE_EVERY_SECONDS 3600)" ] || return 0
+  echo "$now" > "$STATE/last_offsite"
+  timeout 3000 bash "$DEPLOY_SH" offsite >> "$LOG" 2>&1 || log "the backup copy to the other server did not finish (see above); tried again in an hour"
+}
+offsite
 [ ! -e "$STATE/auto_paused" ] || exit 0
 GIT_TOKEN_FILE="$FINLIT_HOME/git-token"
 if [ -r "$GIT_TOKEN_FILE" ]; then
@@ -212,12 +222,23 @@ history_read() {   # history_read CACHE N: fetch the branch's last N commits int
   git -c safe.directory="$1" -C "$1" rev-list --first-parent -n "$2" FETCH_HEAD 2> "$STATE/history_err"
 }
 history_why() { tail -n 2 "$STATE/history_err" 2>/dev/null | tr '\n' ' ' | sed -E 's/[[:space:]]+$//'; }
+# The copy gains a pack of objects at every check and git never tidies it: on the live server it had grown to 3.6 GB by 11 Dec 2026 (about 300 MB a day;
+# 80 MB when new). Once an hour its size is read, and a copy over HISTORY_CACHE_MAX_MB (default 300) is made again from nothing at that check.
+history_trim() {   # history_trim CACHE
+  local now last mb max; now="$(date +%s)"; last="$(cat "$STATE/history_sized" 2>/dev/null || echo 0)"
+  [ -d "$1" ] && [ $((now - last)) -ge 3600 ] || return 0
+  echo "$now" > "$STATE/history_sized"
+  mb="$(du -sm "$1" 2>/dev/null | cut -f1)"; max="$(conf HISTORY_CACHE_MAX_MB 300)"
+  [ -n "$mb" ] && [ "$mb" -gt "$max" ] || return 0
+  rm -rf "$1" 2>/dev/null && log "the history copy had grown to ${mb} MB (over ${max} MB): made again from nothing"
+}
 candidates() {
   local cache="$STATE/git-cache" n revs c why now last; n="$(conf AUTO_DEPLOY_LOOKBACK 20)"
   if [ -e "$cache" ] && [ ! -O "$cache" ]; then      # made by another user (a check run by hand with sudo): git will not write to it, so keep one of our own
     history_note "the history copy $cache belongs to another user, not $(id -un): using $cache-$(id -un) (to tidy up: sudo rm -rf $cache)"
     cache="$cache-$(id -un)"
   fi
+  history_trim "$cache"
   # read the whole list before the loop below: a loop that stopped early on a pipe from git made git fail (SIGPIPE, under pipefail) now and then
   if ! revs="$(history_read "$cache" "$n")" || [ -z "$revs" ]; then
     why="$(history_why)"; now="$(date +%s)"; last="$(cat "$STATE/history_rebuilt" 2>/dev/null || echo 0)"

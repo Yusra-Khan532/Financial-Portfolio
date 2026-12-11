@@ -154,5 +154,7 @@ export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new S
   /** pack 09: the two nets, the 30-session bars with a readout and the totals replace the old FII / DII card */ flows: new Set(["flows"]),
   /** pack 10: region tiles, the region's table and the two boxes replace the old Global markets card (its globe stays on /world/markets) */ global: new Set(["globalmarkets"]),
   /** pack 11: the Grid · List heatmap with its pickers, fold and footer replaces the old Index heatmap card */ heat: new Set(["heatmap"]),
-  /** pack 12: Your screens and baskets, a card of its own (no older card sat here); off by default except for "Researches stocks" */ screens: new Set<string>() };
+  /** pack 12: Your screens and baskets, a card of its own (no older card sat here); off by default except for "Researches stocks" */ screens: new Set<string>(),
+  /** pack 13: Learn (term of the day, formula, where to find it, next to learn, the bookmarks) replaces the old Learn card; Shortcuts' six tiles replace the
+   *  Stress Lab, DCF and commodities cards (commodities are in Global markets' boxes) */ learn: new Set(["learn"]), tools: new Set(["stress", "dcf", "commodities"]) };
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);

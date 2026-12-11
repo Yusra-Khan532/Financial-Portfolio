@@ -190,6 +190,76 @@ def connection_label() -> str:
     return ("finlit-job:" + os.getenv("FINLIT_JOB_NAME", "").strip())[:63] if os.getenv("FINLIT_JOB_NAME", "").strip() else "finlit"
 
 
+# How long one statement may take before asyncpg gives up on it (command_timeout) and how long opening a connection may take (11 Dec 2026).
+# The website keeps 10 s and 15 s: a visitor must get an answer or an error quickly. A job process (the runner sets FINLIT_JOB_NAME for every job)
+# gets 120 s and 60 s: its own time limit (max_runtime_min, at least 8 minutes) is what bounds it. On 11 Dec 2026, with the server busy (load
+# 5.9 per core), statements that take one or two seconds on a quiet server passed 10 s, asyncpg cancelled them and the jobs ended with a bare
+# "TimeoutError" (doc-articles, results) or, when the cancel itself was not answered within the same 10 s and asyncpg closed the connection,
+# "InterfaceError: connection is closed" (world-cluster); lab-rsi and price-sections ended the same way before recording anything.
+# FINLIT_DB_COMMAND_TIMEOUT overrides both (seconds).
+WEB_COMMAND_TIMEOUT_S = 10.0
+JOB_COMMAND_TIMEOUT_S = 120.0
+WEB_CONNECT_TIMEOUT_S = 15.0
+JOB_CONNECT_TIMEOUT_S = 60.0
+
+
+def is_job_process() -> bool:
+    return bool(os.getenv("FINLIT_JOB_NAME", "").strip())
+
+
+def command_timeout() -> float:
+    raw = os.getenv("FINLIT_DB_COMMAND_TIMEOUT", "").strip()
+    try:
+        if raw and float(raw) > 0:
+            return float(raw)
+    except ValueError:
+        pass
+    return JOB_COMMAND_TIMEOUT_S if is_job_process() else WEB_COMMAND_TIMEOUT_S
+
+
+def connect_timeout() -> float:
+    return JOB_CONNECT_TIMEOUT_S if is_job_process() else WEB_CONNECT_TIMEOUT_S
+
+
+# Postgres's JIT compiler is off for FinLit's connections (11 Dec 2026). It compiles a query with LLVM whenever the planner's cost estimate is
+# above jit_above_cost, and a query over a TimescaleDB hypertable with an array of symbols is estimated in the millions (every chunk, a generic
+# row count) however few rows it reads. Measured on a copy of the production shape (price_daily of 5,000 companies over 500 days, compressed
+# after 30 days, PostgreSQL 16 + TimescaleDB 2.17): lab-rsi's daily closes of the 218 F&O shares took 1.21 s with JIT (1.0 s of it LLVM
+# compiling, every run, nothing cached) and 0.12 s without. On the 2-CPU server that compile is CPU every job pays again on every run.
+SERVER_SETTINGS = {"jit": "off"}
+
+# Errors that say the database (or Redis) was slow or the connection dropped, not that the query or the data is wrong: a job tries the step
+# again after a pause (retry_transient) instead of ending the whole run.
+TRANSIENT_DB_ERRORS: Tuple[type, ...] = (asyncio.TimeoutError, TimeoutError, ConnectionError, asyncpg.exceptions.InterfaceError,
+                                        asyncpg.exceptions.ConnectionDoesNotExistError, asyncpg.exceptions.CannotConnectNowError,
+                                        asyncpg.exceptions.TooManyConnectionsError, asyncpg.exceptions.QueryCanceledError,
+                                        asyncpg.exceptions.DeadlockDetectedError, asyncpg.exceptions.LockNotAvailableError,
+                                        aioredis.ConnectionError, aioredis.TimeoutError)
+
+
+async def retry_transient(step: Callable[[], Awaitable[Any]], what: str, tries: int = 3, pause_s: float = 5.0) -> Any:
+    """Run `step` (a coroutine function, called afresh each try), trying again after a pause when it ends with one of TRANSIENT_DB_ERRORS.
+    The step must be safe to repeat (a read, or a write inside its own transaction). The last error is raised as it was."""
+    for attempt in range(1, tries + 1):
+        try:
+            return await step()
+        except TRANSIENT_DB_ERRORS as exc:
+            if attempt == tries:
+                raise
+            log.warning("%s: %s (try %d of %d); trying again in %g s", what, describe_error(exc), attempt, tries, pause_s * attempt)
+            await asyncio.sleep(pause_s * attempt)
+
+
+def describe_error(exc: BaseException) -> str:
+    """One line for a run's record: the error, and the one it happened while handling (asyncpg's "connection is closed" hides the timeout
+    that closed it), e.g. "InterfaceError: cannot perform operation: connection is closed (after TimeoutError)"."""
+    text = f"{type(exc).__name__}: {exc}".rstrip(": ").strip()
+    cause = exc.__cause__ or exc.__context__
+    if cause is not None and cause is not exc:
+        text += f" (after {type(cause).__name__}" + (f": {cause}" if str(cause) else "") + ")"
+    return text[:300]
+
+
 class _Pool(asyncpg.pool.Pool):
     """asyncpg's pool, but a request waiting for a free connection gives up after `acquire_timeout` seconds instead of waiting forever."""
     __slots__ = ("acquire_timeout",)
@@ -255,8 +325,8 @@ class Store:
         # min_size=1 kept one connection open for ever and a serverless database (Neon) could not suspend. Now the pool holds no connection while nothing runs,
         # and nothing connects at start-up (the first query does).
         pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=pool_size(), max_queries=50000,
-                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=10, timeout=15,
-                     server_settings={**extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
+                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(), timeout=connect_timeout(),
+                     server_settings={**SERVER_SETTINGS, **extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
         await pool
         redis = _redis(settings.redis_url)
@@ -285,6 +355,8 @@ class Store:
                         applied.add(path.stem)
             self.timescale = await self._enable_timescale(conn)
         # One-time data changes that need Python, after every SQL file, recorded in schema_migrations by their own version (they never raise)
+        if not await self._seeds_due():
+            return
         from . import iq_retire
         await iq_retire.run_once(self.pool, applied)   # task #283 PR D: members' saved items on the retired FinLit IQ, converted to FinLit Prism
         from .world import register as world_register
@@ -297,6 +369,38 @@ class Store:
         await world_exposure.sync_seed(self.pool)   # Global Desk Part 13a: the Stress Lab's industry table as labelled industry defaults (never raises)
         from .learn import loader as learn_loader
         await learn_loader.sync(self.pool)   # FinLit Learn docs (task #640): the doc list, Phase 1 sections, checks, What changed and AI chunks (never raises)
+        await self._seeds_done()
+
+    # Every job process starts with Store.connect(migrate=True). The syncs above import the Global Desk's wording checks, which import FinLit
+    # AI's tools and the Discover keyword directory (about 900 regular expressions compiled at import) and the model SDK: measured on 11 Dec
+    # 2026, 3.5 s of CPU on a fast desktop core for every job start, of which 3.3 s are those imports, while the syncs themselves find nothing
+    # to change once a release has run them. With up to about 200 job starts an hour in market hours (quotes every minute, the lab and Global
+    # Desk lanes every 3 to 15 minutes) that was a large share of the 2-CPU server, the load behind the 11 Dec timeouts. Now they run once per
+    # release and hour (a Redis key per APP_VERSION, SEED_SYNC_TTL_S): the first process of a new release runs them, the others skip them, and
+    # they run again within the hour if one failed. Without a known version (tests, a hand run) or without Redis they run every time, as before.
+    SEED_SYNC_TTL_S = 3600
+
+    def _seed_key(self) -> Optional[str]:
+        v = code_version()
+        return None if v in ("", "unknown") else f"store:seeds-synced:{v}"
+
+    async def _seeds_due(self) -> bool:
+        key = self._seed_key()
+        if key is None:
+            return True
+        try:
+            return not await self.redis.exists(key)
+        except Exception:
+            return True
+
+    async def _seeds_done(self) -> None:
+        key = self._seed_key()
+        if key is None:
+            return
+        try:
+            await self.redis.set(key, datetime.now(timezone.utc).isoformat(timespec="seconds"), ex=self.SEED_SYNC_TTL_S)
+        except Exception:   # nosec B110 - without Redis the syncs simply run again at the next start
+            pass
 
     async def _enable_timescale(self, conn) -> bool:
         available = await conn.fetchval("SELECT count(*) FROM pg_available_extensions WHERE name = 'timescaledb'")

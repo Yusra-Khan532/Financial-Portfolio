@@ -1219,6 +1219,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("--limit", type=int, default=300, help="filings read in this run")
     p_dh.add_argument("--max-minutes", type=float, default=25.0, help="start no new filing after this many minutes; the next run continues")
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
+    p_hh = sub.add_parser("run-h2h-check", help="daily: FinLit AI's head-to-head set (task #566; finlit/ask/irisjob.py), asked and scored only when due (the set changed, or the last run is 7 days old)")
+    p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
     p_di = sub.add_parser("index-documents", help="FinLit AI's document search (task #615; finlit/ask/passages.py): passages of every kept document, then their meaning (Perplexity embeddings)")
     p_di.add_argument("--limit", type=int, default=400, help="documents indexed and embedded in this run")
     p_di.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
@@ -1424,6 +1426,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_dg = sub.add_parser("deploy-gate", help="asked by auto-deploy.sh before a deploy: 'go' (exit 0) when no long job runs, or 'wait' (exit 3) while one does, holding new long jobs so the gap comes soon (finlit/jobs/deploy_gate.py); 'release' after the deploy")
     p_dg.add_argument("action", choices=["check", "release"])
     p_dg.add_argument("sha", nargs="?", default="")
+    p_dg.add_argument("--since", type=float, default=None, help="when this move was first pending (seconds since 1970; deploy.sh's jobs_pending_since): the batching clock")
     p_ad = sub.add_parser("audit-data", help="read-only data audit of the whole site: what is missing, stale or the wrong kind of data, per feature; prints a table and writes JSON (docs/DATA-AUDIT.md); not scheduled; exit code 0 always")
     p_ad.add_argument("--only", nargs="+", metavar="FEATURE", help="check only these feature groups: stocks screeners funds etfs indices commodities macro flows news logos dhan jobs keys")
     p_ad.add_argument("--quick", action="store_true", help="smaller samples and no heavy checks (about half the time)")
@@ -1457,7 +1460,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await deploy_gate.release(store)
                 print("released")
                 return 0
-            d = await deploy_gate.check(store, args.sha)
+            d = await deploy_gate.check(store, args.sha, pending_since=args.since)
             print(("go: " if d.go else "wait: ") + d.reason)
             return 0 if d.go else 3
         finally:
@@ -1662,6 +1665,9 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     result = await lab_rsi.refresh(store, dc, max_minutes=args.max_minutes)
                 except DhanError as e:
                     result = {"status": "failed", "error": str(e)}
+                except Exception as e:      # the database or Redis after its retries (11 Dec 2026: four runs ended unrecorded): recorded, then failed
+                    from .store import describe_error
+                    result = {"status": "failed", "error": describe_error(e)}
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
@@ -1765,7 +1771,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 result = await world_cluster.run(store, max_minutes=args.max_minutes)
             except Exception as e:      # the database itself: the model or the AI router missing never fails the run
-                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+                from .store import describe_error
+                result = {"status": "failed", "error": describe_error(e)}
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
@@ -2230,6 +2237,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
+        if args.cmd == "run-h2h-check":
+            from .ask import irisjob
+            from .mf import record_run
+            try:
+                res = await irisjob.run(settings, store, force=args.force)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0 if res.get("status") != "failed" else 1
         if args.cmd == "index-documents":
             from .ask import passages
             from .mf import record_run
@@ -2523,7 +2541,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             elif args.cmd == "refresh-price-sections":
                 from . import price_sections
                 from .mf import record_run
-                res = await price_sections.refresh(store, symbols=[x.upper() for x in args.symbols] or None, force=args.force, max_minutes=args.max_minutes)
+                try:
+                    res = await price_sections.refresh(store, symbols=[x.upper() for x in args.symbols] or None, force=args.force, max_minutes=args.max_minutes)
+                except Exception as exc:     # the database after its retries (11 Dec 2026: a run ended unrecorded): recorded so /api/mf/status says why
+                    from .store import describe_error
+                    await record_run(store, args.cmd, {"status": "failed", "error": describe_error(exc)})
+                    raise
                 print(json.dumps(res, default=str)[:3000])
                 if res["left"]:   # stopped at its time box: recorded as partial and tried again (it continues: current charts are skipped)
                     from .jobs.reasons import PARTIAL_EXIT

@@ -2,6 +2,23 @@
 
 The production server has one 40 GB disk for everything: the database, its backups, the app's data folders, the system, the Docker images and the swap file.
 
+## Record of changes to the server's storage
+
+Every change to what the server keeps is written here: what changed, what was removed, what moved, and where it is now (the owner's rule of 11 Dec 2026: nothing goes missing, nothing goes wrong; `CLAUDE.md`).
+
+**11 Dec 2026** (disk 86% full, 5.6 GB free, before; 63%, 15 GB free, after):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The deploy check's history copy (`/opt/finlit/state/git-cache`, 3.6 GB) | removed by hand | rebuilds itself (about 0.2 GB); capped at 300 MB since PR #1468 | nothing to undo |
+| Database backups 4 to 11 Dec (8 files, about 5 GB) | removed here **after** each was copied and its SHA-256 compared | the FinData server, `ubuntu@54.66.237.222:/srv/finlit-backups` (all 10, each with a `.sha256` note); the newest 2 stay here | `deploy.sh offsite fetch FILE` copies one back |
+| Every new backup | copied every hour by `auto-deploy.sh` (PR #1465) | the newest 2 here, 7 days on the FinData server (`BACKUP_REMOTE_KEEP_DAYS=7`) | remove `BACKUP_REMOTE` from `.env.aws` and backups stay here only |
+| Older FinEdge capture exports | only the newest of each tier kept (PR #1463) | the answers stay in the database (`finedge_raw`); the newest export file stays | a new export can be made at any time |
+| Old system log entries | `journalctl --vacuum`, 12 MB | (logs) | none needed |
+| Saved index histories in Redis (`idx:val`, `idx:px`) | kept compressed, about a fifth of the size (PR #1472) | Redis (a cache; nothing is lost if it is emptied) | revert the PR |
+| Compressed swap (`/etc/default/zramswap`) | `PERCENT=50` to `PERCENT=100`, used from the next restart | the server's settings | set it back to 50 and restart |
+| Access between the servers | key `~/.ssh/finlit_backup` on the website server, its public half in the FinData server's `authorized_keys`; FinData's Lightsail firewall opens port 22 to 54.253.190.17 only (and Lightsail's browser SSH) | both servers | remove the key line and the firewall entry |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.
@@ -18,6 +35,12 @@ The production server has one 40 GB disk for everything: the database, its backu
 
 `deploy/aws/backup.sh` takes a backup every night at 02:00 IST and before every automatic deploy. **Today keeps its newest 3** (each deploy of the day can still be undone); **every earlier day keeps only its newest 1**; nothing older than 7 days stays; at most 14 in all; the newest is never removed. Checked by `deploy/aws/test-backup-prune.sh` (CI). The backups are copies for recovery only: nothing on the site or in the jobs reads them.
 
+Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 14 days (the newest day up to 3 dumps, every earlier day its newest), about 14 GB. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
+
+## The deploy check's history copy
+
+`auto-deploy.sh` keeps a bare copy of the branch's last 20 commits in `/opt/finlit/state/git-cache` to choose the newest green commit. Each check (every 5 minutes) adds a pack of objects and git never tidies it, so by 11 Dec 2026 it had grown to **3.6 GB** (80 MB when new), a tenth of the disk. Since then the check reads its size once an hour and makes it again from nothing when it is over `HISTORY_CACHE_MAX_MB` (300, in `auto-deploy.conf`). `git-cache-root` is a copy left by a check run by hand with sudo; nothing reads it. Checked by `deploy/aws/test-auto-deploy.sh` section 13.
+
 ## Build cache
 
 The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
@@ -26,6 +49,6 @@ The app image is built on GitHub and pulled, so the server seldom builds. The da
 
 1. **Compress the price history.** `price_daily` is a TimescaleDB table with no compression. TimescaleDB compression usually makes past days 80–90% smaller and they read the same. It is not switched on yet because the price writer (`store._upsert_prices`) rewrites a company's whole six-year series on every report save, since splits and bonuses change past prices. With old days compressed, every save would unpack and repack them and slow the nightly jobs. First the writer must update only the recent days, rewriting old days only when the series changed (a split or bonus). Then a compression policy for days older than 30 days can be added.
 2. **Store each daily price once.** The same daily prices are in `price_daily`, in `daily_candles` (Dhan, since 22 Nov 2026), and in each company's stored price section (`snapshots`, section `price`). Once `daily_candles` covers every company, keep one table and let the price section point at it.
-3. **Copy backups off the server** (Amazon S3), which keeps them safe if the server is lost; then the server itself could keep fewer.
+3. **Copy backups off the server**: built on 11 Dec 2026 (`deploy/aws/backup-offsite.sh`, to another server over SSH; README "Backups on another server"). Once `BACKUP_REMOTE` is set, each dump is copied and checked there within the hour and the live server keeps only the newest 2 (7 GB of dumps on 11 Dec 2026 becomes about 1.8 GB). An S3 copy in another region (launch readiness item 2) is still open.
 4. **Give back the space of dead rows** in the tables rewritten every day (the "Dead rows" column) with `pg_repack`, outside market hours.
 5. **Clean up run logs** older than 180 days in tables with no clean-up rule (`ingest_runs`, `macro_run_log`, `macro_audit_log`, `digest_log`, `disclosure_runs`).

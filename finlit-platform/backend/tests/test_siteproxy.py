@@ -107,3 +107,19 @@ async def test_a_streamed_answer_is_passed_on_as_events_not_held_back():
     r = await client(make_app(upstream)).post("/api/chat/stream", json={"message": "hi"})
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
     assert r.headers["x-accel-buffering"] == "no" and r.content == events
+
+
+async def test_forwarded_answers_are_never_shared_between_visitors_by_a_cache():
+    """Cloudflare keeps GET answers marked public for visitors with no session cookie (11 Dec 2026). A site-backend answer depends on the CMS token,
+    which a shared cache does not see: with a token or a cookie it is never public, and an answer with no rule at all is not stored."""
+    def upstream(request: httpx.Request):
+        rule = {"/api/content/public": "public, max-age=300", "/api/content/plain": None}.get(request.url.path, "public, max-age=60")
+        return httpx.Response(200, json={"p": request.url.path}, headers={"cache-control": rule} if rule else {})
+
+    c = client(make_app(upstream))
+    r = await c.get("/api/content/items", headers={"Authorization": "Bearer t"})
+    assert r.headers["cache-control"] == "private, no-store"
+    r = await c.get("/api/content/items", headers={"Cookie": "__Host-fl_session=x"})
+    assert r.headers["cache-control"] == "private, no-store"
+    assert (await c.get("/api/content/plain")).headers["cache-control"] == "no-store"
+    assert (await c.get("/api/content/public")).headers["cache-control"] == "public, max-age=300"   # a plain request keeps the backend's own rule

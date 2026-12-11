@@ -664,3 +664,29 @@
 @media (max-width: 420px) {
   .fd .fd-sb-p { white-space: normal; }   /* a long chip wraps under the name on a phone, never past the card */
 }
+
+/* ---------- Task #616 (pack 13): Learn and Shortcuts ---------- */
+.fd .fd-lr .fd-wsh { display: block; }
+.fd .fd-lr-t { margin: 2px 0 6px; font-family: var(--fd-serif); font-size: var(--fs-20); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.fd .fd-lr-t a { color: var(--text); text-decoration: none; }
+.fd .fd-lr-t a:hover { text-decoration: underline; }
+.fd .fd-lr-fc { display: block; font-size: var(--fs-13); overflow-wrap: anywhere; }
+.fd .fd-lr-w .fd-wsh { margin-bottom: 4px; }
+.fd .fd-lr-wl { margin: 0; padding-left: 18px; font-size: var(--fs-14); line-height: 1.55; }
+.fd .fd-lr-code { padding: 1px 5px; border-radius: var(--ui-r-mark); background: var(--s2); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.fd .fd-lr-wl a { color: var(--gold); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.fd .fd-lr-nx a { color: var(--gold); font-weight: 600; font-size: var(--fs-14); text-decoration: none; }
+.fd .fd-lr-nx a:hover, .fd .fd-lr-wl a:hover { text-decoration: underline; }
+.fd .fd-lr-ex { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: var(--fs-13); }
+.fd .fd-sk { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.fd .fd-sk-t { display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--s2); color: var(--text); text-decoration: none; }
+.fd .fd-sk-t:hover { border-color: var(--gold); }
+.fd .fd-sk-t:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fd .fd-sk-i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-card); color: var(--muted); }
+.fd .fd-sk-n { display: grid; gap: 2px; min-width: 0; }
+.fd .fd-sk-n b { font-size: var(--fs-14); font-weight: 600; overflow-wrap: anywhere; }
+.fd .fd-sk-n small { font-size: var(--fs-13); color: var(--muted); overflow-wrap: anywhere; }
+.fd .fd-sk + .fd-wfine { margin-top: 10px; }
+@media (max-width: 420px) {
+  .fd .fd-sk { grid-template-columns: 1fr 1fr; gap: 8px; }
+}

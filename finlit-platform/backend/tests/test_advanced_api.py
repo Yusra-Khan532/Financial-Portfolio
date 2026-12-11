@@ -265,3 +265,27 @@ async def test_rebuild_only_missing_picks_up_old_versions(ingested):  # noqa: F8
     async with store.pool.acquire() as conn:
         m = json.loads(await conn.fetchval("SELECT metrics FROM scores WHERE symbol = 'RELIANCE'"))
     assert m["m_ver"] == METRICS_VERSION and m["ax_fy"] == "FY26"
+
+
+async def test_a_chart_is_worked_out_off_the_event_loop(app, monkeypatch):  # noqa: F811
+    """11 Dec 2026: a full-market chart's statistics ran on the website's event loop and held every other visitor up (20 to 60 s waits live).
+    The chart is now worked out in a worker thread: the cross route and the export both."""
+    import threading
+    import finlit.advanced.api as A
+    t = fake_table()
+
+    async def fake_get_table(_store, force=False):
+        return t
+    monkeypatch.setattr(A, "get_table", fake_get_table)
+    T.reset()
+    seen = []
+    real = T.compute
+
+    def spy(tab, body):
+        seen.append(threading.current_thread() is threading.main_thread())
+        return real(tab, body)
+    monkeypatch.setattr(T, "compute", spy)
+    silver = await signed_in(app, "adv-thread@example.com", plan="silver")
+    assert (await silver.post("/api/advanced/cross", json={"pair": "1.9"})).status_code == 200
+    assert (await silver.post("/api/advanced/export", json={"pair": "1.9"})).status_code == 200
+    assert seen == [False, False]

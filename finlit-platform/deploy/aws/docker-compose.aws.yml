@@ -81,6 +81,10 @@ services:
       # the site backend in the app container, for EVERY process here, not only the supervisor jobs.sh starts: on 26 Nov 2026 a command run by hand
       # (docker exec finlit-jobs-1 python -m finlit.worker ...) had no SITE_API_URL, fell back to 127.0.0.1:8001 and failed with ConnectError
       SITE_API_URL: "http://app:8001"
+      # 11 Dec 2026: docker's init (tini) passed the stop signal only to its direct child (the shell of jobs.sh), so the supervisor never heard it: 30 s
+      # later every job was SIGKILLed with nothing saved, and the next supervisor could only write "the supervisor restarted". With this, tini signals the
+      # whole process group: the supervisor stops its jobs politely (they save and continue after the move), records why, and frees its lock at once.
+      TINI_KILL_PROCESS_GROUP: "1"
     command: ["sh", "-c", "if [ -x ./jobs.sh ]; then exec ./jobs.sh; fi; echo 'this image runs its jobs in the app container'; exec sleep infinity"]
     volumes: *app_volumes
     depends_on:
