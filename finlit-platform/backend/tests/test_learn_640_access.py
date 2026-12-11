@@ -57,16 +57,17 @@ def test_the_leak_test_catches_a_leak():
 
 def test_a_locked_section_keeps_its_title_and_answer_and_names_the_plan():
     p = access.payload(checked(content.PSB), "free")
-    money = next(s for s in p["sections"] if s["key"] == "money")
-    assert money["title"] and money["locked"] and money["opens_on"] == "Gold" and "body_html" not in money
+    res = next(s for s in p["sections"] if s["key"] == "res")
+    assert res["title"] and res["locked"] and res["opens_on"] == "Gold" and "body_html" not in res
 
 
 def test_platinum_blocks_are_stubbed_for_gold():
-    d = checked(content.PSB, "full")
+    d = checked(content.AD, "full")
     p = access.payload(d, "gold")
     blocks = [b for s in p["sections"] for b in s.get("blocks", [])]
-    assert blocks and all((b.get("locked") and b.get("opens_on") == "Platinum") or b.get("held") for b in blocks)
+    assert blocks and all(b.get("locked") and b.get("opens_on") == "Platinum" for b in blocks)
     assert all("html" not in b for b in blocks)
+    assert not any(b.get("held") for b in blocks)                 # a held block is not sent to a member at all (rework point 2)
 
 
 def test_for_you_signed_out_asks_to_sign_in_and_never_shows_sample_data():
@@ -105,15 +106,17 @@ def test_plans_come_from_the_landing_page_and_finlit_ai_follows_its_row():
     assert access.doc_plan(None) == "out"
 
 
-def test_held_sections_send_nothing_of_their_body_to_any_plan():
+def test_held_sections_are_not_sent_to_any_member_plan():
+    """Rework point 2: a held section is hidden from members (no title, no place in the section bar, nothing for FinLit AI); see
+    test_learn_640_rework.py for the administrator's view."""
     d = checked(PSB)
     held = [s["key"] for s in d["sections"] if s.get("held")]
     assert held == ["money", "ind", "read", "buy"]          # sample values left in the pack's preview text (CHECKS_ON_PREVIEW_DOCS.md)
     for plan in PLANS:
         p = access.payload(d, plan)
-        for s in p["sections"]:
-            if s["key"] in held:
-                assert s.get("held") and "body_html" not in s and s["lead"] == access.HELD_LEAD
+        assert not set(held) & {s["key"] for s in p["sections"]}
+        assert not any(s.get("held") for s in p["sections"])
+        assert [s["no"] for s in p["sections"]] == list(range(1, len(d["sections"]) - len(held) + 1))
 
 
 def test_the_full_report_sends_its_read_as_readers_on_every_plan_as_tags_only():
@@ -122,6 +125,6 @@ def test_the_full_report_sends_its_read_as_readers_on_every_plan_as_tags_only():
     assert any(s.get("lenses") for s in d["sections"])
     for plan in PLANS:
         p = access.payload(d, plan)
-        assert [s["lenses"] for s in p["sections"]] == [list(s.get("lenses") or []) for s in d["sections"]]
+        assert [s["lenses"] for s in p["sections"]] == [list(s.get("lenses") or []) for s in d["sections"] if not s.get("held")]
         assert {x for s in p["sections"] for x in s["lenses"]} <= {"all", "long", "active", "analyst", "fund", "new"}
         assert access.leaked(d, p) == []

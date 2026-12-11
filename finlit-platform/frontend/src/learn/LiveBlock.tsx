@@ -40,11 +40,22 @@ export function LiveBlock({ kind, data, level }: { kind: string; data: unknown; 
     case "changes": return <Changes data={d as never} />;
     case "t1_glance": {
       const st = d.state as PulseState | null, rot = d.rotation as Rec | null;
+      // a sector (rework point 4): its own Sector Pulse row, and the rotation position of each of its industries
+      const inds = Array.isArray(d.rotations) ? (d.rotations as Rec[]) : null;
       return (
         <div className="lk-tiles">
           <div className="lk-tile"><small>Companies</small><b>{num(d.companies, 0)}</b><span className="lk-src">FinLit's company records</span></div>
           <div className="lk-tile"><small>Sector Pulse</small><b>{st ? <StateDot s={st} /> : "Not read"}</b>{st && <span className="lk-src">{st.source} · {day(st.date)}</span>}</div>
-          <div className="lk-tile"><small>Sector Rotation</small><b>{rot?.corner ? String(rot.corner) : "Not read"}</b>{rot && <span className="lk-src">Rank {String(rot.rank)} of {String(rot.ranked)} · {day(String(rot.date))}</span>}</div>
+          {inds ? (
+            <div className="lk-tile"><small>Sector Rotation, its industries</small>
+              {inds.length ? <ul className="lk-rotl">{inds.map((x) => (
+                <li key={String(x.name)}>{x.to ? <Link to={String(x.to)}>{String(x.name)}</Link> : <span>{String(x.name)}</span>}
+                  <b>{x.corner ? String(x.corner) : "Not read"}</b>{x.rank != null && <span className="lk-src">Rank {String(x.rank)} of {String(x.ranked)}</span>}</li>))}</ul>
+                : <b>Not read</b>}
+              {inds.length > 0 && typeof d.rotation_date === "string" && <span className="lk-src">FinLit Sector Rotation · {day(d.rotation_date)}</span>}</div>
+          ) : (
+            <div className="lk-tile"><small>Sector Rotation</small><b>{rot?.corner ? String(rot.corner) : "Not read"}</b>{rot && <span className="lk-src">Rank {String(rot.rank)} of {String(rot.ranked)} · {day(String(rot.date))}</span>}</div>
+          )}
         </div>
       );
     }
@@ -143,7 +154,7 @@ export function LiveBlock({ kind, data, level }: { kind: string; data: unknown; 
     case "hub_feed": return <Changes data={{ rows: (d.rows as ChangeRow[]) || [], new: 0, last_visit: null }} />;
     case "calendar": {
       const rows = (d.rows as Rec[]) || [];
-      return <><ul className="lk-cal">{rows.map((r, i) => <li key={i}><time>{day(String(r.date))}</time><Link to={String(r.doc)}>{String(r.title)}</Link></li>)}</ul>
+      return <><ul className="lk-cal">{rows.map((r, i) => <li key={i}><CalendarItem r={r as never} /></li>)}</ul>
         <p className="lk-note">{String(d.note ?? "")}</p></>;
     }
     case "market_glance":
@@ -162,6 +173,12 @@ export function LiveBlock({ kind, data, level }: { kind: string; data: unknown; 
     }
     default: return null;
   }
+}
+
+/** One Coming up row (rework point 6): its day, its title (a link when its doc is published) and "usual day" when the date is the publisher's usual one. */
+export function CalendarItem({ r }: { r: { date: string; title: string; doc: string | null; basis?: string } }) {
+  return <><time dateTime={r.date}>{day(r.date)}</time>{r.doc ? <Link to={r.doc}>{r.title}</Link> : <span>{r.title}</span>}
+    {r.basis === "usual" && <small className="lk-usual" title="The publisher's usual release day; the publisher confirms the exact date">usual day</small>}</>;
 }
 
 export function EconTiles({ tiles }: { tiles: { key: string; label: string; value: number; unit: string; period: string; date: string; source: string; to: string | null }[] }) {

@@ -99,6 +99,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import rotation_sets as rs   # Phase 2 pack 02: the live sector board holds a session the rotation-set tables do not
         return await rs.has_work(store)
 
+    async def learn_docs() -> Optional[bool]:
+        from ..learn import loader as learn_loader   # task #640 rework: the sector board holds a session the Learn docs are not stamped with yet
+        return await learn_loader.has_work(store)
+
     async def finedge_capture() -> Optional[bool]:
         from .. import finedge_capture as fc   # a FinEdge request is waiting, or the weekly plan refresh or 1% re-check is due
         return await fc.has_work(store)
@@ -141,4 +145,4 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..config import get_settings
         return await articles.has_work(store, getattr(get_settings(), "anthropic_api_key", ""))
 
-    return {"breadth": breadth, "rotation-sets": rotation_sets, "doc-articles": doc_articles, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes}
+    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "doc-articles": doc_articles, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes}

@@ -26,7 +26,6 @@ PLAN_NAME = {2: "Gold", 3: "Platinum"}
 NO_AI_SECTIONS = {"faq", "src", "gloss", "meth"}
 DOC_PLAN = {"free": "free", "mfetf": "free", "equity": "free", "combined": "free", "gold": "gold", "platinum": "plat"}
 AI_PLANS = ("combined", "gold", "platinum")       # goliveData PLANS: the FinLit AI row's paid cells
-HELD_LEAD = "This section is being checked before it is shown."
 
 
 def doc_plan(ctx: Any) -> str:
@@ -36,6 +35,11 @@ def doc_plan(ctx: Any) -> str:
     if sees_all(ctx):
         return "plat"
     return DOC_PLAN.get(str(getattr(ctx, "plan_key", "") or "free"), "free")
+
+
+def is_admin(ctx: Any) -> bool:
+    """An administrator (not previewing a plan with "view as"): the only reader who receives a held section, tagged "Held" (rework point 2)."""
+    return bool(ctx is not None and getattr(ctx, "user_id", None) and sees_all(ctx))
 
 
 def ai_on(ctx: Any) -> bool:
@@ -49,13 +53,21 @@ def signin_lead(doc: Dict[str, Any]) -> str:
     return f"Sign in to see your holdings, watchlist and funds in this {level}, with alerts when it changes."
 
 
-def payload(doc: Dict[str, Any], plan: str, last_visit: Optional[str] = None, ai: Optional[bool] = None) -> Dict[str, Any]:
-    """The JSON the page (and FinLit AI for this member) may receive. `ai`: whether this member has FinLit AI (default: Gold and up)."""
+def payload(doc: Dict[str, Any], plan: str, last_visit: Optional[str] = None, ai: Optional[bool] = None, admin: bool = False) -> Dict[str, Any]:
+    """The JSON the page (and FinLit AI for this member) may receive. `ai`: whether this member has FinLit AI (default: Gold and up).
+
+    A held section (an error-level check holds it, spec 11) is not sent to a member at all: no title, no place in the section bar, no number, nothing
+    FinLit AI can read (rework point 2). An administrator (`admin`) receives it in full, marked held, so the page can tag it "Held" for review; a held
+    Platinum block likewise. Sections are numbered among those sent."""
     r = RANK[plan]
     ai = (r >= 2) if ai is None else ai
     out = {k: doc.get(k) for k in ("doc_id", "title", "eb", "sub", "meta", "bc", "type")}
     out.update({"plan": plan, "ai_on": bool(ai), "last_visit": last_visit, "sections": []})
-    for i, s in enumerate(doc["sections"], 1):
+    i = 0
+    for s in doc["sections"]:
+        if s.get("held") and not admin:
+            continue
+        i += 1
         need = NEED[s["access"]]
         lead = signin_lead(doc) if (s["key"] == "you" and plan == "out") else s.get("lead") or ""
         base = {"no": i, "key": s["key"], "title": s["title"], "short": s.get("short"), "access": s["access"], "lead": lead,
@@ -64,16 +76,20 @@ def payload(doc: Dict[str, Any], plan: str, last_visit: Optional[str] = None, ai
             out["sections"].append(dict(base, lead="", locked=r < need, writing=True, **({"opens_on": PLAN_NAME[need]} if r < need else {})))
             continue
         if s.get("held"):
-            # an error-level check holds the section: nothing of its body is sent to any plan (spec 11: an error holds the publish)
-            out["sections"].append(dict(base, lead=s.get("held_lead") or HELD_LEAD, locked=r < need, held=True,
-                                        **({"opens_on": PLAN_NAME[need]} if r < need else {})))
+            # only an administrator gets here: the whole section, for review, never offered to FinLit AI
+            sec = dict(base, locked=False, held=True, body_html=s.get("body_html", ""), ask=False, blocks=copy.deepcopy(s.get("blocks") or []))
+            for k in ("live", "rows"):
+                if k in s:
+                    sec[k] = copy.deepcopy(s[k])
+            out["sections"].append(sec)
             continue
         if r >= need:
             sec = dict(base, locked=False, body_html=s.get("body_html", ""), ask=bool(ai) and s["key"] not in NO_AI_SECTIONS)
             blocks = []
             for b in s.get("blocks", []) or []:
                 if b.get("held"):
-                    blocks.append({"id": b["id"], "title": b["title"], "access": b["access"], "held": True, "locked": r < NEED[b["access"]]})
+                    if admin:
+                        blocks.append(dict(copy.deepcopy(b), held=True))
                 elif r >= NEED[b["access"]]:
                     blocks.append(copy.deepcopy(b))
                 else:

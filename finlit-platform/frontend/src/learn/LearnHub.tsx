@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
-import { EconTiles, StateDot } from "./LiveBlock";
+import { CalendarItem, EconTiles, StateDot } from "./LiveBlock";
 import { ECON_FILTERS, STATE_CHIPS, askAi, cleanHtml, day, useLearnHub, useLearnSearch, type ChangeRow, type Hub, type HubIndustry, type SearchResult } from "./learnApi";
 import "../styles/learn640.css";
 
@@ -27,6 +27,7 @@ export function HubSearch() {
   const nav = useNavigate();
   const r = useLearnSearch(q);
   const rows: SearchResult[] = (r.data?.results || []).filter((x) => x.to);
+  const coming: SearchResult[] = (r.data?.results || []).filter((x) => !x.to && x.coming);      // rework point 3: listed, never linked
   const show = !shut && q.trim().length >= 2;
   useEffect(() => { setSel(0); setShut(false); }, [q]);
   const go = (x?: SearchResult) => { if (x?.to) nav(x.to); };
@@ -46,12 +47,18 @@ export function HubSearch() {
           {rows.map((x, i) => (
             <li key={x.kind + (x.symbol || x.to)} id={`kh-r-${i}`} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)}>
               <Link to={x.to!}><b>{x.title}</b><small>{x.sub}</small><span className="lk-tag">{x.kind === "company" ? "Company" : "Doc"}</span></Link></li>))}
-          {!r.isFetching && rows.length === 0 && <li className="kh-none">No doc or company matches “{q.trim()}”.</li>}
+          {coming.map((x) => <li key={"c" + x.kind + (x.symbol || x.title)} className="kh-none"><b>{x.title}</b> <Coming /></li>)}
+          {!r.isFetching && rows.length === 0 && coming.length === 0 && <li className="kh-none">No doc or company matches “{q.trim()}”.</li>}
         </ul>)}
       <p className="kh-try">Try {TRY.map((t) => <button key={t} type="button" className="lk-chip" onClick={() => setQ(t)}>{t}</button>)}</p>
     </div>
   );
 }
+
+/** Rework point 3: a published doc whose text is not loaded yet is listed by name with this tag, without a link. */
+export const Coming = () => <small className="lk-soon lk-coming" title="This doc's text is being loaded; it opens here once it is">Coming</small>;
+const Name = ({ to, name, coming }: { to: string | null; name: string; coming?: boolean }) =>
+  to ? <Link to={to}>{name}</Link> : <span>{name}{coming && <> <Coming /></>}</span>;
 
 function InPageNav() {
   const [on, setOn] = useState<string>(BLOCKS[0][0]);
@@ -93,7 +100,7 @@ function Today({ h }: { h: Hub }) {
             <p><Link className="lk-btn" to="/login">Sign in</Link></p></>
             : h.for_you.docs.length === 0 ? <p className="lk-lead">None of your holdings or watchlist names is in a published doc yet.</p>
               : <ul className="kh-mine">{h.for_you.docs.map((d) => (
-                <li key={d.doc_id}><Link to={d.to}>{d.name}</Link><StateDot s={d.state} />{d.rotation && <small>{d.rotation}</small>}{d.new > 0 && <span className="lk-new">{d.new} new</span>}
+                <li key={d.doc_id}><Name to={d.to} name={d.name} coming={d.coming} /><StateDot s={d.state} />{d.rotation && <small>{d.rotation}</small>}{d.new > 0 && <span className="lk-new">{d.new} new</span>}
                   <small>{d.holdings} held · {d.watchlist} watched</small></li>))}</ul>}
           {h.for_you.signed_in && <p className="lk-sm">Economy docs that move them: {h.for_you.economy.map((e, i) => <span key={e.name}>{i > 0 && " · "}{e.to ? <Link to={e.to}>{e.name}</Link> : e.name}</span>)}</p>}
         </div>
@@ -108,7 +115,7 @@ function Today({ h }: { h: Hub }) {
           <h3>Coming up</h3>
           <Chips all={["All", "This week"] as const} on={cal} set={setCal} label="Filter coming up" />
           <p className="lk-count">{calRows.length} of {h.calendar.rows.length}</p>
-          {calRows.length ? <ul className="lk-cal">{calRows.map((r) => <li key={r.date + r.title}><time>{day(r.date)}</time><Link to={r.doc}>{r.title}</Link></li>)}</ul>
+          {calRows.length ? <ul className="lk-cal">{calRows.map((r) => <li key={r.date + r.title}><CalendarItem r={r} /></li>)}</ul>
             : <p className="lk-empty">Nothing dated this week. <button type="button" className="lk-clear" onClick={() => setCal("All")}>Clear</button></p>}
           <p className="lk-sm">{h.calendar.note}</p>
           <p><Link to="/learn/economy/economic-calendar">Full economic calendar</Link></p>
@@ -163,14 +170,14 @@ function Industries({ h }: { h: Hub }) {
   const filtering = !!(words || hold || big || state);
   const clear = () => { setQ(""); setHold(false); setBig(false); setState(null); };
   const ind = (i: HubIndustry) => (
-    <li key={i.doc_id}>{i.to ? <Link to={i.to}>{i.name}</Link> : <span>{i.name}</span>}<StateDot s={i.state} label={false} /><small>{i.companies} companies</small>
-      {i.subs.some((s) => s.to && s.to !== i.to) && <ul className="kh-subs">{i.subs.filter((s) => s.to && s.to !== i.to).map((s) => <li key={s.doc_id}><Link to={s.to!}>{s.name}</Link></li>)}</ul>}</li>);
+    <li key={i.doc_id}><Name to={i.to} name={i.name} coming={i.coming} /><StateDot s={i.state} label={false} /><small>{i.companies} companies</small>
+      {i.subs.some((s) => (s.to && s.to !== i.to) || s.coming) && <ul className="kh-subs">{i.subs.filter((s) => (s.to && s.to !== i.to) || s.coming).map((s) => <li key={s.doc_id}><Name to={s.to} name={s.name} coming={s.coming} /></li>)}</ul>}</li>);
   return (
     <section id="industries" className="kh-block" aria-labelledby="industries-h">
       <div className="kh-bhead"><h2 id="industries-h">Industries</h2>
         <div className="lk-filt kh-views" role="group" aria-label="View">{(["Map", "Moving now", "A to Z"] as View[]).map((v) => (
           <button key={v} type="button" className="lk-seg" aria-pressed={view === v} onClick={() => setView(v)}>{v}{v === "Moving now" && !plat && <Icon name="lock" size={16} />}</button>))}</div></div>
-      <p className="lk-lead">{h.published.industries} of {h.families.industries} sector and industry docs are out; each industry shows its Sector Pulse state{h.pulse_date ? ` as of ${day(h.pulse_date)}` : ""}.</p>
+      <p className="lk-lead">{h.published.industries} of {h.families.industries} sector and industry docs are out{h.published.coming ? `, ${h.published.coming} more are coming` : ""}; each industry shows its Sector Pulse state{h.pulse_date ? ` as of ${day(h.pulse_date)}` : ""}.</p>
       <p className="kh-legend">{STATE_CHIPS.map((c) => <StateDot key={c.word} s={{ code: c.codes[0], word: c.word }} />)}<StateDot s={{ code: "neutral", word: "No clear signal" }} /></p>
       <div className="lk-filt kh-ifilt" role="group" aria-label="Filter the industries">
         <label className="kh-tf"><span className="lk-sr">Filter by name</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type to filter: industry, sector, macro-sector" /></label>
@@ -189,9 +196,9 @@ function Industries({ h }: { h: Hub }) {
           if (!secs.length) return null;          // a macro card with no match hides
           return (
             <details key={m.doc_id} className="kh-mc" open={filtering || !narrow()}>
-              <summary><span className="kh-mt">{m.to ? <Link to={m.to}>{m.name}</Link> : m.name}</span><small>{m.companies} companies</small>
+              <summary><span className="kh-mt"><Name to={m.to} name={m.name} coming={m.coming} /></span><small>{m.companies} companies</small>
                 <span className="kh-dots" aria-hidden="true">{secs.flatMap((x) => x.inds).map((i) => <i key={i.doc_id} className={"lk-st-" + (i.state?.code || "none")} />)}</span></summary>
-              {secs.map(({ s, inds }) => <div key={s.doc_id} className="kh-sx"><h4>{s.to ? <Link to={s.to}>{s.name}</Link> : s.name}</h4><ul>{inds.map(ind)}</ul></div>)}
+              {secs.map(({ s, inds }) => <div key={s.doc_id} className="kh-sx"><h4><Name to={s.to} name={s.name} coming={s.coming} /></h4><ul>{inds.map(ind)}</ul></div>)}
             </details>);
         })}</div>)}
       {view === "Moving now" && (h.moving_now.locked ? (
@@ -199,7 +206,7 @@ function Industries({ h }: { h: Hub }) {
       ) : (
         <div className="kh-cols3">{h.moving_now.groups.map((g) => {
           const keep = g.industries.filter((x) => hits.some((hh) => hh.i.doc_id === x.doc_id));
-          return keep.length ? <div key={g.code} className="kh-card"><h3><StateDot s={{ code: g.code, word: g.word }} /></h3><ul>{keep.map((x) => <li key={x.doc_id}>{x.to ? <Link to={x.to}>{x.name}</Link> : x.name}<small>{x.sector}</small></li>)}</ul></div> : null;
+          return keep.length ? <div key={g.code} className="kh-card"><h3><StateDot s={{ code: g.code, word: g.word }} /></h3><ul>{keep.map((x) => <li key={x.doc_id}><Name to={x.to} name={x.name} coming={x.coming} /><small>{x.sector}</small></li>)}</ul></div> : null;
         })}</div>))}
       {view === "A to Z" && <ul className="kh-az">{[...hits].sort((a, b) => a.i.name.localeCompare(b.i.name)).map((x) => ind(x.i))}</ul>}
     </section>

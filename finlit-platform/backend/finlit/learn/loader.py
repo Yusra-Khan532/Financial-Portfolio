@@ -7,13 +7,17 @@ sync(pool) runs after the migrations (Store.migrate) and whenever the package's 
   3. the dated "What changed" lines into `doc_change` (once each, by line_key), held when a line fails the checks;
   4. FinLit AI's chunks (`ai_chunk`), rebuilt in the same transaction with the page's version, so the page and the AI never disagree.
 It never raises: a failure is logged and the site keeps the docs it had.
+
+Rework point 5: the nightly job `learn-docs` (command refresh-learn-docs, after the morning's Sector Pulse build) calls sync(force=True) with the
+nightly data date, so the checks run again, FinLit AI's chunks carry the same date as the page, and every section that reads FinLit's data is
+stamped with that night's date (doc_section.as_of).
 """
 from __future__ import annotations
 
 import logging
 from collections import Counter
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Tuple
+from datetime import date, datetime, time, timezone
+from typing import Any, Dict, List, Optional, Tuple
 
 from .. import jsonx
 from . import checks, chunker, content, templates, tree
@@ -65,8 +69,16 @@ def _same(row, s: Dict[str, Any], no: int) -> bool:
             and list(row["live_block_ids"]) == ([s["live"]] if s.get("live") else []) and (row["short_title"] or None) == (s.get("short") or None))
 
 
-async def _write(conn, stamp: str) -> Dict[str, int]:
-    now = datetime.now(timezone.utc)
+def stamp_of(data_date: Optional[str]) -> datetime:
+    """The as-of time stored with the sections and chunks: the nightly data date (its close, 15:30 IST = 10:00 UTC), else now."""
+    try:
+        return datetime.combine(date.fromisoformat(str(data_date)[:10]), time(10, 0), tzinfo=timezone.utc) if data_date else datetime.now(timezone.utc)
+    except ValueError:
+        return datetime.now(timezone.utc)
+
+
+async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str, int]:
+    now = stamp_of(data_date)
     docs = tree.doc_list()
     slugs = Counter(d["slug"] for d in docs)
     dup = [s for s, n in slugs.items() if n > 1]
@@ -135,6 +147,8 @@ async def _write(conn, stamp: str) -> Dict[str, int]:
                 f"{prefix}#{c['section_key']}", doc_id, view, c["section_key"], c["access"], now, c["answer_line"], c["text"], c["table_rows"],
                 c["tokens_est"], page_version)
             counts["chunks"] += 1
+    # the sections that read FinLit's data carry the night's data date, written or not this time (rework point 5)
+    await conn.execute("UPDATE doc_section SET as_of = $1 WHERE is_current AND cardinality(live_block_ids) > 0 AND as_of IS DISTINCT FROM $1", now)
     for r in change_rows():
         res = await conn.execute(
             """INSERT INTO doc_change (doc_id, happened_on, text_html, kind, importance, source, held, line_key, published_at)
@@ -145,8 +159,8 @@ async def _write(conn, stamp: str) -> Dict[str, int]:
     return counts
 
 
-async def sync(pool, force: bool = False) -> Dict[str, Any]:
-    """Write the docs when the package's content changed (or `force`). Never raises."""
+async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Dict[str, Any]:
+    """Write the docs when the package's content changed (or `force`), stamped with `data_date` (the nightly data date) when given. Never raises."""
     try:
         stamp = content.content_hash()
         async with pool.acquire() as conn:
@@ -155,9 +169,40 @@ async def sync(pool, force: bool = False) -> Dict[str, Any]:
                 if have == len(tree.doc_list()):
                     return {"skipped": True}
             async with conn.transaction():
-                counts = await _write(conn, stamp)
+                counts = await _write(conn, stamp, data_date)
         log.info("learn docs loaded: %s", counts)
         return counts
     except Exception:
         log.exception("learn docs: load failed; the docs already stored stay as they were")
         return {"error": True}
+
+
+# ------------------------------------------------------------------------------------------------ the nightly job (rework point 5)
+async def stamped(pool) -> Optional[date]:
+    """The data date the docs' live sections were last stamped with (doc_section.as_of), or None."""
+    async with pool.acquire() as conn:
+        v = await conn.fetchval("SELECT max(as_of) FROM doc_section WHERE is_current AND cardinality(live_block_ids) > 0")
+    return v.astimezone(timezone.utc).date() if v else None
+
+
+async def has_work(store) -> Optional[bool]:
+    """The probe of `learn-docs`: the nightly Sector Pulse build holds a session the docs are not stamped with yet. None when it cannot tell."""
+    from . import live
+    want = live.data_date()
+    if not want:
+        return None
+    try:
+        return await stamped(store.pool) != date.fromisoformat(want)
+    except Exception:
+        log.exception("learn docs probe")
+        return None
+
+
+async def nightly(store) -> Dict[str, Any]:
+    """`refresh-learn-docs`: the docs written again with the nightly data date (checks, versions, FinLit AI's chunks, the live sections' as-of)."""
+    from . import live
+    data_date = live.data_date()
+    counts = await sync(store.pool, force=True, data_date=data_date)
+    if counts.get("error"):
+        return {"status": "failed", "error": "the docs could not be written; the stored docs stay as they were", "data_date": data_date}
+    return {"status": "ok", "data_date": data_date, **counts}
