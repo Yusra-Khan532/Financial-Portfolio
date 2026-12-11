@@ -39,7 +39,7 @@ const pct = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v > 0
 /** Plans with Prism: the Prism score and its word (task #283: FinLit's only company score). Its colour uses the same pill classes: green 70+, orange 50-69, red under 50. */
 function PrismPill({ v }: { v: ScoreView }) {
   if (v.pending) return <i className="skeleton sk-p" />;
-  if (v.score == null) return <span className="dsh-pill none" title={v.why ?? "Not rated yet"}>{v.word === "Not rated" ? "Not rated" : "Not rated yet"}</span>;
+  if (v.score == null) return <span className="dsh-pill none" title={v.why ?? "Not rated yet"}>{v.failed ? "Could not load" : v.word === "Not rated" ? "Not rated" : "Not rated yet"}</span>;
   return <PrismBadge score={v.score} label={v.word} size="sm" />;   // task #542 (item 54): the one score badge; it read "59 · Average"
 }
 /** Plans without Prism: a locked pill that says where the score is. */

@@ -53,6 +53,7 @@
 .pzs { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; } :where(.scr-t).sx-t .pzs-c .ssp { min-width: 40px; }
 .pzs-l { display: grid; text-align: left; font-family: var(--sans); line-height: 1.15; } .pzs-l b { font-size: var(--fs-13); font-weight: 700; } .pzs-l small { color: var(--faint); font-size: var(--fs-12); }
 .pzs-no { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 8px; font: var(--fs-13) var(--sans); color: var(--muted); }
+.pzs-no.pzs-err { font-style: italic; }   /* task #621 (rework): the scores could not be read, not "not rated yet" */
 .pzs-go { font-size: var(--fs-13); color: var(--gold); text-decoration: underline; text-underline-offset: 2px; } .pzs-go:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 .pzs-w { display: inline-grid; justify-items: end; line-height: 1.15; font-family: var(--sans); } .pzs-w b { font-size: var(--fs-13); font-weight: 600; } .pzs-w small { color: var(--faint); font: var(--fs-12) var(--mono); }
 :where(.scr-t).sx-t .gh th { border-left: 1px solid var(--border); text-align: left; } :where(.scr-t).sx-t .gh th:first-child { border-left: 0; } :where(.scr-t).sx-t .gh .sr-only-th { padding: 0; }

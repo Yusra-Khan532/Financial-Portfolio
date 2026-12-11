@@ -241,6 +241,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         from .screener.data import dedupe
         listed = len(dedupe(rows))   # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page
         showcase = set(settings.showcase_symbols)
+        prism_read = True
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
             stored = prism_screen.cards(await app.state.store.prism_cards(None if level == "gold" else sorted(showcase)))
             cover = prism_screen.coverage(await app.state.store.prism_coverage(), listed)
@@ -249,7 +250,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             cover["per_night"] = prism.widen_per_night()
         except Exception:
             logging.getLogger("finlit.api").exception("screener universe: Prism ratings not read")
-            stored, cover = {}, None
+            stored, cover, prism_read = {}, None, False
         lead: dict = {}
         if level == "gold":    # Leader / In line / Laggard after the name on the Advanced screener (task #64, V-5), only while the label is switched on for everyone
             try:
@@ -282,7 +283,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             r["nse_sector"], r["nse_industry"] = sec or None, ind or None
             cm, cs, ci = cls.get(r["symbol"], (None, None, None))
             r["cls_macro"], r["cls_sector"], r["cls_industry"] = cm or None, cs or None, ci or None     # task #258: the three NSE levels (null: not classified)
-            r.update(stored.get(r["symbol"]) or prism_screen.blank())
+            r.update(stored.get(r["symbol"]) or prism_screen.blank("none" if prism_read else "error"))   # task #621 (rework): unread is not "not rated yet"
             ld = lead.get(r["symbol"])
             if ld:
                 r["lead"] = ld["label"]
@@ -303,7 +304,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         # GZip middleware (0.3 to 3 s of CPU on the small server, more while the jobs ran). It is now compressed once here, in a thread, and served as is.
         gz = await asyncio.to_thread(gzip.compress, body, UNIVERSE_GZIP_LEVEL)
         try:
-            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "gz": gz, "etag": etag, "built": f"{time.time():.0f}"})
+            # task #621 (rework): a copy built while the Prism ratings could not be read counts as stale at once, so the next request rebuilds it
+            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "gz": gz, "etag": etag, "built": f"{time.time():.0f}" if prism_read else "0"})
             await app.state.store.redis.expire(f"universe:{level}", UNIVERSE_KEEP_S)
         except Exception:
             pass
