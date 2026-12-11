@@ -51,12 +51,15 @@ def test_swap_is_created_only_when_missing_and_jobs_are_the_first_oom_victims():
 
 
 def test_a_deploy_never_shows_visitors_a_502():
-    """While deploy.sh replaces the app container, Caddy holds each request and retries until the new app answers; past that, a page that reloads
-    itself (and JSON for the API), never the browser's raw "HTTP ERROR 502"."""
+    """Zero-downtime deploys (11 Dec 2026): two website containers stand behind Caddy, `app` and, during a deploy only, `app-b`; Caddy sends everyone to
+    the first that answers (active and passive health checks), and if neither does it holds the request and retries; past that, a page that reloads
+    itself (and JSON for the API), never the browser's raw "HTTP ERROR 502". The real thing runs in deploy/aws/test-zero-downtime.sh (CI)."""
     caddy = (ROOT / "deploy/aws/Caddyfile").read_text()
-    proxy = caddy[caddy.index("reverse_proxy app:8000 {"):]
+    proxy = caddy[caddy.index("reverse_proxy app:8000 app-b:8000 {"):]
     proxy = proxy[:proxy.index("}") + 1]
-    assert "lb_try_duration 90s" in proxy and "lb_try_interval 1s" in proxy
+    assert "lb_try_duration 90s" in proxy and "lb_try_interval 250ms" in proxy and "lb_policy first" in proxy
+    assert "health_uri /api/ping" in proxy and "health_fails 3" in proxy and "fail_duration 5s" in proxy and "max_fails 1" in proxy
+    assert "exclude http.handlers.reverse_proxy.health_checker.active" in caddy[:caddy.index("{$SITE_ADDRESS")]   # no log line per check of a missing app-b
     assert "header_up X-Forwarded-For {client_ip}" in proxy                         # the visitor's real address still reaches the app
     errors = caddy[caddy.index("handle_errors 502 503 504 {"):]
     assert "@api path /api/*" in errors and '"status":"updating"' in errors
@@ -81,7 +84,11 @@ def test_jobs_run_in_their_own_container_so_a_website_deploy_never_stops_one():
     assert "finlit.worker migrate" in jobs_sh and "./scheduler.sh" in jobs_sh and "SITE_API_PEER:-app" in jobs_sh
     assert "deploy/jobs.sh" in (ROOT / "Dockerfile").read_text()
     deploy = (ROOT / "deploy/aws/deploy.sh").read_text()
-    assert "dc up -d --remove-orphans db redis app caddy backup" in deploy and "dc up -d --remove-orphans\n" not in deploy
+    assert "dcb up -d --no-deps --remove-orphans db redis caddy backup" in deploy and "dc up -d --remove-orphans\n" not in deploy
+    assert "if ! handoff_app; then" in deploy                              # the website is handed over without a gap (test-handoff.sh, test-zero-downtime.sh)
+    b = svc["app-b"]                                                       # the second website container: only during a handover, never on its own
+    assert b["profiles"] == ["handoff"] and b["restart"] == "no" and b["image"] == app["image"] and b["environment"] == app["environment"]
+    assert b["volumes"] == app["volumes"] and b["mem_limit"] == app["mem_limit"] and "ports" not in b
     assert "dc up -d --no-deps --no-build --force-recreate jobs" in deploy and "cmd_jobs ||" in deploy
     assert "dc stop app jobs" in deploy                                    # a restore stops the jobs too: nothing writes while the database is replaced
     auto = (ROOT / "deploy/aws/auto-deploy.sh").read_text()

@@ -88,6 +88,23 @@ jobs:
       - name: Off-server backup checks (backup-offsite.sh)
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-backup-offsite.sh
+      - name: Zero-downtime handover decisions (deploy.sh handoff_app)
+        if: matrix.shard == 0
+        run: bash ../deploy/aws/test-handoff.sh
+
+  # Zero-downtime website deploys (11 Dec 2026), for real: deploy.sh, docker-compose.aws.yml and the Caddyfile on the runner's Docker engine with a
+  # stand-in website, probes asking through Caddy all the time; every request must succeed across deploys, a broken release, rollbacks and a restart.
+  # Also checks the Caddyfile with `caddy validate`. Images come from mirror.gcr.io (no Docker Hub pull limit). About 4 minutes.
+  deploy-zero-downtime:
+    name: deploy (zero downtime, real Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Deploy, broken release, rollback and restart with probes through Caddy
+        run: REQUIRE_DOCKER=1 bash finlit-platform/deploy/aws/test-zero-downtime.sh
 
   backend:
     needs: backend-shard

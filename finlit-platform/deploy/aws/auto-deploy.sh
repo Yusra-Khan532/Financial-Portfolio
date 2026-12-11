@@ -36,9 +36,16 @@
 # only when no long job is running (the deploy gate, backend/finlit/jobs/deploy_gate.py, at most DEPLOY_HOLD_MAX_MIN = 150 minutes). While that move waits,
 # $STATE/jobs_pending is there and every check here asks again; nothing else waits for it.
 #
+# Website deploys are batched (11 Dec 2026): at most one every AUTO_DEPLOY_MIN_GAP_MIN minutes (default 15; 0 = no limit). Merges that arrive meanwhile
+# wait for the next slot and go out together, as the newest green commit. This is acceptable only because a website deploy no longer drops a request
+# (deploy.sh handoff_app: a second website container serves while the first restarts). What it saves is the cost of each deploy on this 2-CPU, 2 GB
+# server: two website starts (CPU for about a minute) and two website containers in memory for a minute or two, which used to come 30 to 60 times a
+# day. What it costs: a merged fix can reach the site up to that many minutes later. `now`, `force` and `skip-ci` never wait for the slot.
+#
 # Configuration: $FINLIT_HOME/auto-deploy.conf, lines NAME=value (read, never executed): REPO_URL, REPO_BRANCH, REPO_SUBDIR; for the checks: CI_GATE (on/off,
 # default on), CI_REPO (owner/name, default read from a github.com REPO_URL), CI_REQUIRE (comma-separated workflow names that must have run, default
-# "Platform CI,Security"), CI_IGNORE (default "platform-image"), CI_WAIT_WARN_MIN, AUTO_DEPLOY_LOOKBACK (default 20), CI_ASK_MAX (default 12).
+# "Platform CI,Security"), CI_IGNORE (default "platform-image"), CI_WAIT_WARN_MIN, AUTO_DEPLOY_LOOKBACK (default 20), CI_ASK_MAX (default 12),
+# AUTO_DEPLOY_MIN_GAP_MIN (default 15).
 # A private repository: put a read-only token alone in $FINLIT_HOME/git-token (chmod 600); it is handed to git for this run only, never printed.
 set -uo pipefail
 
@@ -71,6 +78,7 @@ case "${1:-check}" in
     echo "deployed sha:   $(cat "$STATE/auto_deployed_sha" 2>/dev/null || echo none)   (the running image: $(cat "$STATE/current_commit" 2>/dev/null || echo unknown))"
     echo "failed sha:     $(cat "$STATE/auto_failed_sha" 2>/dev/null || echo none)"
     echo "checks gate:    $(conf CI_GATE on) (asks ${CI_REPO:-no GitHub repository}); last verdict: $(cat "$STATE/ci_note" 2>/dev/null || echo none)"
+    echo "deploy slot:    at most one website deploy every ${AUTO_DEPLOY_MIN_GAP_MIN:-$(conf AUTO_DEPLOY_MIN_GAP_MIN 15)} minutes; last one started $(d="$(cat "$STATE/last_deploy_at" 2>/dev/null)"; [ -n "$d" ] && date -d "@$d" '+%F %T' 2>/dev/null || echo never)"
     echo "jobs container: $([ -s "$STATE/jobs_pending" ] && echo "waiting to move to the new job code: $(cat "$STATE/jobs_note" 2>/dev/null)" || echo "up to date")"
     command -v systemctl >/dev/null && systemctl list-timers finlit-auto-deploy.timer --no-pager 2>/dev/null | head -3
     echo "--- last log lines"; tail -n 12 "$LOG" 2>/dev/null
@@ -207,6 +215,20 @@ if [ "$remote" = "$deployed" ]; then
 fi
 [ -x "$DEPLOY_SH" ] || [ -f "$DEPLOY_SH" ] || { log "cannot deploy $remote: $DEPLOY_SH not found (a first deploy by hand is needed)"; exit 0; }
 
+# The deploy slot (see the header): within AUTO_DEPLOY_MIN_GAP_MIN minutes of the last website deploy nothing new is deployed, and GitHub is not asked either;
+# a waiting jobs move is still asked at every check. Said once per waiting commit.
+gap_min="${AUTO_DEPLOY_MIN_GAP_MIN:-$(conf AUTO_DEPLOY_MIN_GAP_MIN 15)}"
+case "$gap_min" in ''|*[!0-9]*) gap_min=15 ;; esac
+last_at="$(cat "$STATE/last_deploy_at" 2>/dev/null || true)"; case "$last_at" in ''|*[!0-9]*) last_at=0 ;; esac
+if [ "${1:-check}" = check ] && [ "$gap_min" -gt 0 ] && [ $(( $(date +%s) - last_at )) -lt $(( gap_min * 60 )) ]; then
+  if [ "$(cat "$STATE/slot_note" 2>/dev/null)" != "$remote" ]; then
+    echo "$remote" > "$STATE/slot_note"
+    log "new commit $remote waits for the next deploy slot at $(date -d "@$(( last_at + gap_min * 60 ))" '+%H:%M' 2>/dev/null || echo soon) (at most one website deploy every $gap_min minutes; commits merged meanwhile go out together)"
+  fi
+  jobs_pending
+  exit 0
+fi
+
 # The commits newer than the deployed one, newest first (first-parent: the merges on the branch), at most AUTO_DEPLOY_LOOKBACK of them. A small bare copy of
 # the branch's recent history is kept in $STATE/git-cache; it never touches the checkout that runs the site.
 # When it cannot be read, the reason is logged (once, until it changes) and the gate decides on the newest commit alone, as before. Until 29 Nov 2026 git's
@@ -317,6 +339,7 @@ if [ "$target" = "$remote" ]; then rm -f "$STATE/ci_wait_since" "$STATE/ci_wait_
 rm -f "$STATE/deploy_wait_note" "$STATE/deploy_now" "$STATE/jobs_note"   # deploy_* are notes of the old whole-deploy hold; nothing writes them now
 
 log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying"
+date +%s > "$STATE/last_deploy_at"                  # the deploy slot starts now (a failed deploy took its slot too)
 DEPLOY_SHA="$target"
 export REPO_URL REPO_BRANCH REPO_SUBDIR FINLIT_HOME DEPLOY_SHA
 log "backup before the deploy"

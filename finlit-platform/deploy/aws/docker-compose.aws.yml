@@ -8,6 +8,13 @@
 # together 1300 MB, the 1200 MB the single container had plus room for the second Python process. APP_MEM_LIMIT / JOBS_MEM_LIMIT in the env file override them.
 # Caddy about 40 MB; the rest is the OS and the 2 GB swapfile.
 # The limits are ceilings, not reservations: normal use is well below them.
+# Zero-downtime website deploys (11 Dec 2026, deploy.sh handoff_app): for the minute or two of a deploy a second website container, `app-b`, runs the new
+# build beside `app` (another 500 MB ceiling: the ceilings together are then 3.1 GB, more than the 2 GB of RAM, so the overlap leans on the swapfile
+# bootstrap.sh makes, 2 GB by default; an older server keeps whatever swap it had). It is never assumed: before app-b starts, deploy.sh reads the
+# server's MemAvailable + SwapFree and needs app-b's whole ceiling plus 300 MB (HANDOFF_RESERVE_MB), so the overlap can never run the server out of
+# memory and make the kernel kill anything outside app-b's own limit (Postgres least of all, oom_score_adj -300); with less free, `app` is restarted
+# in place as before. Caddy sends visitors to `app` and, while `app` restarts, to `app-b`; once `app` answers on the new build, `app-b` is stopped.
+# At rest only `app` runs, exactly as before. `app-b` never starts on its own (profile "handoff", no restart policy) and never touches the jobs.
 # Only Caddy publishes ports (80 and 443). The database, Redis and the app are reachable only on the private compose network.
 name: finlit
 
@@ -63,12 +70,18 @@ services:
     init: true
     restart: unless-stopped
     logging: *logging
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ping', timeout=3)"]
+    # 11 Dec 2026: the check is a few bytes over bash's /dev/tcp instead of a Python process: Python cost about 23 MB and 0.15 s of CPU every 15 s
+    # INSIDE the website's 500 MB limit, the extra that can tip a busy website into the out-of-memory killer (a restart and a gap for visitors).
+    # Docker only reports the result (no restart on "unhealthy": this engine has no autoheal); deploy.sh asks /api/ping and /api/health itself.
+    healthcheck: &app_healthcheck
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8000 && printf 'GET /api/ping HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && timeout 4 head -c 12 <&3 | grep -q ' 200'"]
       interval: 15s
       timeout: 5s
       retries: 5
       start_period: 180s             # database migrations run first on every start
+    # A stopped website finishes the requests it is answering first (uvicorn drains on SIGTERM); 30 s instead of docker's 10 s, so a slow page or an
+    # AI answer is not cut off when a deploy hands the visitors over to the other container.
+    stop_grace_period: 30s
 
   # The background jobs, in their own container from the SAME image (deploy/jobs.sh): the job supervisor, the on-demand report lane and the commodity loop.
   # deploy.sh replaces it only when the job code changed, and only when no long job is running (deploy.sh jobs, the deploy gate); a website deploy leaves it alone.
@@ -184,6 +197,29 @@ services:
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
     logging: *logging
+
+  # The second website container of a zero-downtime deploy (deploy.sh handoff_app; see the memory plan at the top). The same image, settings, volumes
+  # and limit as `app`; it runs only while `app` is being replaced, and deploy.sh removes it once `app` answers on the new build. Caddy lists it as
+  # the second upstream (Caddyfile), so whichever of the two answers gets the visitor. Never started by `up` without its name (profile "handoff"),
+  # never restarted by Docker (restart "no": after a reboot only `app` comes back).
+  app-b:
+    image: finlit-app:current
+    profiles: ["handoff"]
+    env_file: ${ENV_FILE:-../../.env.aws}
+    environment: *app_env
+    expose: ["8000"]
+    volumes: *app_volumes
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    mem_limit: ${APP_MEM_LIMIT:-500m}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    restart: "no"
+    logging: *logging
+    healthcheck: *app_healthcheck
+    stop_grace_period: 30s
 
   # Nightly dump of the database at 20:30 UTC (02:00 IST) into the "backups" volume, newest 7 kept. Restore: see backup.sh and the README.
   backup:

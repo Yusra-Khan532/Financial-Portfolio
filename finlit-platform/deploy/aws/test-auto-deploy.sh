@@ -42,6 +42,7 @@ runs() {
 }
 runs "Platform CI|completed|success" "Security|completed|success" "codeql|completed|success" "platform-image|completed|success"
 export DEPLOY_SH="$FINLIT_HOME/src/sub/deploy/aws/deploy.sh" IMAGE_ID_CMD="cat $T/image" DISK_PCT_CMD="echo 40" CI_RUNS_CMD="echo \$CI_SHA > $T/ci.sha; if [ -f $T/ci-\$CI_SHA.json ]; then cat $T/ci-\$CI_SHA.json; else cat $T/ci.json; fi"
+export AUTO_DEPLOY_MIN_GAP_MIN=0                       # every section but 14 deploys back to back: the deploy slot (one deploy every N minutes) is off
 A="${AUTO_DEPLOY_SH:-$HERE/auto-deploy.sh}"           # AUTO_DEPLOY_SH=<another copy> runs these tests against it (an older version, say)
 mkdir -p "$FINLIT_HOME/state"; date +%s > "$FINLIT_HOME/state/last_daily_clean"   # today's daily cleaning is done, so the tests below only see what they ask for
 fail=0; ok() { if [ "$2" = "$3" ]; then echo "PASS  $1"; else echo "FAIL  $1 (wanted '$2', got '$3')"; fail=1; fi; }
@@ -244,4 +245,30 @@ if [ "$(id -u)" = 0 ] && id nobody >/dev/null 2>&1; then       # only root can m
   ok "a copy owned by another user: this user keeps its own, and the older green commit is deployed" "$(rev HEAD~1)" "$(cat "$D")"
   ok "...and the log says why" "1" "$(grep -c 'belongs to another user' "$L")"
 fi
+# 14. the deploy slot (11 Dec 2026): at most one website deploy every AUTO_DEPLOY_MIN_GAP_MIN minutes (default 15); what is merged meanwhile goes out together
+#     at the next slot, as the newest green commit; `now` never waits; a waiting jobs move is still asked at every check
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+rm -f "$FINLIT_HOME/state/jobs_pending" "$FINLIT_HOME/state/last_deploy_at"            # no deploy yet: the first one never waits
+slot() { reset; env -u AUTO_DEPLOY_MIN_GAP_MIN FAKE_MODE=ok "$@" >/dev/null 2>&1; }
+commit s1; at HEAD green; slot bash "$A"
+ok "(set-up) a deploy: its slot starts" "backup deploy" "$(calls)"
+ok "...the time is kept" "yes" "$([ -s "$FINLIT_HOME/state/last_deploy_at" ] && echo yes || echo no)"
+commit s2; at HEAD green; commit s3; at HEAD green; slot bash "$A"
+ok "two green commits within 15 minutes of the last deploy: they wait" "" "$(calls)"
+slot bash "$A"
+ok "...still waiting at the next check" "" "$(calls)"
+ok "...said once in the log, with the time of the next slot" "1" "$(grep -c "waits for the next deploy slot at [0-9][0-9]:[0-9][0-9] (at most one website deploy every 15 minutes" "$L")"
+echo jobcodeZ > "$FINLIT_HOME/state/jobs_pending"; FAKE_JOBS=pending slot bash "$A"
+ok "...a waiting jobs move is still asked meanwhile" "jobs" "$(calls)"; rm -f "$FINLIT_HOME/state/jobs_pending"
+echo $(( $(date +%s) - 16 * 60 )) > "$FINLIT_HOME/state/last_deploy_at"; slot bash "$A"
+ok "the slot is free: both go out together, as the newest" "backup deploy:$(rev HEAD)" "$(calls):$(cat "$D")"
+commit s4; at HEAD green; slot bash "$A" now
+ok "'now' does not wait for the slot" "backup deploy:$(rev HEAD)" "$(calls):$(cat "$D")"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nAUTO_DEPLOY_MIN_GAP_MIN=0\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+commit s5; at HEAD green; slot bash "$A"
+ok "AUTO_DEPLOY_MIN_GAP_MIN=0: no slot" "backup deploy" "$(calls)"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nAUTO_DEPLOY_MIN_GAP_MIN=40\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+echo $(( $(date +%s) - 30 * 60 )) > "$FINLIT_HOME/state/last_deploy_at"; commit s6; at HEAD green; slot bash "$A"
+ok "a longer slot from the configuration file is kept" "" "$(calls)"
+ok "status shows the slot" "1" "$(env -u AUTO_DEPLOY_MIN_GAP_MIN bash "$A" status 2>/dev/null | grep -c '^deploy slot:    at most one website deploy every 40 minutes')"
 exit $fail

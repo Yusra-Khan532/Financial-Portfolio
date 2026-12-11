@@ -15,7 +15,7 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
 ## What each alert means and the first steps
 
 - **"FinLit check failed: Home page / Site health (API)"** (Gatus) or **"FinLit is DOWN (outside check)"**: visitors cannot use the site.
-  1. Open https://finlitventures.com/api/health. If it answers `{"ok":true,...}` the site is back (a deploy restart lasts about a minute).
+  1. Open https://finlitventures.com/api/health. If it answers `{"ok":true,...}` the site is back (since 11 Dec 2026 a deploy no longer restarts the site in front of visitors; see below).
   2. If not, in the server window (prompt `ubuntu@ip-`): `bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose ps` — every service should say `Up` / `healthy`.
   3. Then `bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose logs --tail=80 app` and send the last lines.
 - **Only the outside check fails, Gatus is fine**: the server works but the path to it does not (Cloudflare, DNS, AWS network). Check Cloudflare's dashboard.
@@ -27,8 +27,18 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   `universe:<level>` Redis hash); Mutual fund page data (69%) expired after 15 minutes while the check asks every 5 (now served at once past its
   ttl and rebuilt after the answer, kept 6 h, `mf:<version>:*` hashes); Superinvestors rebuilt its answer on the website's event loop (now in a
   worker thread, list and tracked tab rendered once per build). All of these are caches that rebuild themselves: nothing stored was removed.
-  Home page and Company report data fail only while a deploy restarts the website (about 15 s; /api/ping took 14.1 s during the 14:39 UTC deploy
-  on 11 Dec), and the status page then may say the uptime checker is not answering. A zero-downtime deploy is the open fix for that.
+  Home page and Company report data failed while a deploy restarted the website: /api/ping took 14.1 s during the 14:39 UTC deploy on 11 Dec, and
+  during the 18:02 UTC deploy (d6708fc) a probe asking every second got no answer for 2 minutes (62 requests timed out at 60 s, the rest waited up
+  to 55 s). **Fixed the same day: zero-downtime deploys** (`deploy.sh handoff_app`): a second website container (`app-b`) starts on the new build,
+  must answer, and serves while `app` is replaced; Caddy picks whichever answers (Caddyfile: `lb_policy first`, health checks). A build that does
+  not answer never reaches visitors (`app` is not touched). Tested on a real Docker engine with probes through Caddy (`deploy/aws/test-zero-downtime.sh`,
+  CI): not one failed or held request across deploys, a broken release, rollbacks and `deploy.sh restart app`. The checks' limits are unchanged.
+- **A website restart without a deploy** (the same version, a gap of 15 s to 2 minutes): Docker restarts `app` only when its main process ends; the
+  health check never restarts it (Docker only reports it). The causes that can end it: the out-of-memory killer at the 500 MB limit (since 11 Dec the
+  site backend inside the container volunteers as the first victim and restarts by itself in 3 s, and the health check no longer starts a 23 MB
+  Python process every 15 s), the console's "Restart site" button (recorded as `admin_restart` in `audit_events`), a crash, or a restart by hand.
+  To see which one it was, in the server window: `docker inspect finlit-app-1 -f '{{.State.StartedAt}} restarts={{.RestartCount}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}}'`
+  and `sudo journalctl -k --since "1 day ago" | grep -iE 'out of memory|oom-kill|killed process'`. A planned restart is gap-free: `deploy.sh restart app`.
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
 - **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)
