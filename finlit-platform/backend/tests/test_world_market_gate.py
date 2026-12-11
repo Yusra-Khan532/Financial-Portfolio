@@ -236,6 +236,40 @@ def test_a_layoff_or_a_takeover_word_alone_is_not_a_peers_event():
         if MG.decide(["New Risk Assessment Warns Against Investment in Ecuador’s Planned Amazon Oil Auctions"], [AMAZON])["kept"] else True
 
 
+NVIDIA = {"id": "xco:nvidia", "kind": "company", "country": "US", "name": "Nvidia"}
+JPM = {"id": "xco:jpmorgan", "kind": "company", "country": "US", "name": "JPMorgan Chase"}
+
+
+def test_rules_4_a_peers_news_needs_market_substance():
+    """Rules 2026-12-11.4 (the first fresh items after 2026-12-11.3, real headlines of 11 Dec 2026)."""
+    assert not MG.decide(["Amazon India targets 10% of India's textile exports by 2030, expands AI and rail logistics push"], [AMAZON])["kept"]
+    assert not MG.decide(["Amazon unveils new initiatives to boost India’s exports"], [AMAZON])["kept"]          # a weak word without a figure
+    assert not MG.decide(["Critical Microsoft vulnerability – Arctic Wolf shares more details and guidance"],
+                         [{"id": "xco:microsoft", "kind": "company", "country": "US", "name": "Microsoft"}])["kept"]
+    assert not MG.decide(["SIA shares rebound almost 7% on JPMorgan upgrade"], [JPM])["kept"]                    # the bank is the analyst
+    assert not MG.decide(["US lawmakers blast Nvidia CEO after classified hearing"], [NVIDIA])["kept"]
+    assert MG.decide(["Nvidia Set to Erase $952 Billion Jump From Huang’s Return as CEO"], [NVIDIA])["kept"]
+    assert MG.decide(["Nvidia proposes renting its chips to foreign customers to limit smuggling"], [NVIDIA])["kept"]
+    assert MG.decide(["Microsoft shares fall 4% in worst daily drop since June"],
+                     [{"id": "xco:microsoft", "kind": "company", "country": "US", "name": "Microsoft"}])["kept"]
+    assert MG.share_move(MG.padded_words(["Nvidia stock gives back its Huang bump entirely"]))
+    assert not MG.share_move(MG.padded_words(["Automakers' November shares of China's NEV exports"]))
+    assert "xco:broadcom" in G.PEERS and "xco:amd" in G.PEERS
+
+
+def test_rules_4_commentary_outlets_minor_central_banks_and_the_monsoon():
+    opinion = MG.decide(["Boeing: A Slow Recovery, But Good Upside As Production And Margins Normalize"], [BOEING],
+                        outlet_domain="seekingalpha.com")
+    assert not opinion["kept"]
+    news = MG.decide(["Microsoft shares fall as Cleveland Research highlights Microsoft 365, Copilot concerns (MSFT:NASDAQ)"],
+                     [{"id": "xco:microsoft", "kind": "company", "country": "US", "name": "Microsoft"}], outlet_domain="seekingalpha.com")
+    assert news["kept"]
+    assert not MG.decide(["Swiss National Bank keeps interest rates at zero despite rising inflation"])["kept"]
+    assert MG.decide(["Fed raises rates by 25 basis points"])["kept"]
+    monsoon = [{"code": "monsoon", "score": 0.9}]
+    assert not MG.decide(["Hong Kong braces for heavy rain and thunderstorms as monsoon brings chill"], [], monsoon)["kept"]
+
+
 def test_a_sector_the_headline_names_leads_the_chips():
     """The owner: a China chip-curbs story leads with IT and electronics, not the tariff's textiles; the strongest rule comes next."""
     d = MG.decide(["US tariffs and new China curbs hit chipmakers"], [], [{"code": "us-tariffs", "score": 0.9}])

@@ -61,7 +61,9 @@ MEASURED: Dict[str, Any] = {
     "rules": "2026-12-07.1:48735aa798",
     "how": "tests/test_world_gold.py, offline dictionary from tests/fixtures/finedge/stock_symbols.json.gz",
     "drivers": {"tp": 173, "fp": 9, "fn": 22, "precision": 0.951, "recall": 0.887},
-    "entities": {"tp": 439, "fp": 22, "fn": 9, "precision": 0.952, "recall": 0.98},
+    # task #646 (11 Dec 2026): Broadcom and AMD became global peers; g025 names Broadcom, which its labels (made before Broadcom was an entity)
+    # do not hold, so that correct link counts as the 23rd false one
+    "entities": {"tp": 439, "fp": 23, "fn": 9, "precision": 0.95, "recall": 0.98},
     "india": {"tp": 227, "fp": 4, "fn": 26, "precision": 0.983, "recall": 0.897},
     # Part 15, measured on 10 Dec 2026 by tests/test_world_impact_v2.py (engine 2026-12-10.1): 215 stories typed by rules (all 215 right; the
     # rules were written while reading this set, so this is an in-sample figure) and 85 by the recorded router answers (78 right).
