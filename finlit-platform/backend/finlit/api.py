@@ -510,6 +510,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
+    app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
     app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
