@@ -16,6 +16,7 @@ import { FdHead, FiveFigures, PreOpen, SectionBar, Tour, fdJump, useFdSize } fro
 import { FdCustomise, FdSection, HiddenRestore } from "../components/dashboard/fd/Sections";
 import { MoneyBody, MoneyExpanded, MoneyTools, moneyNote, useMoney } from "../components/dashboard/fd/Money";   // task #616 (pack 01): Your money
 import { useWeek, WeekBody, weekLine, WeekTools } from "../components/dashboard/fd/Week";   // task #616 (pack 02): Your week ahead
+import { AlertsBody, AlertsFolded, AlertsTools, useAlertsSection } from "../components/dashboard/fd/Alerts";   // task #616 (pack 03): Alerts
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
@@ -140,6 +141,11 @@ export function Dashboard() {
   const [mx, setMx] = useState(false), [accts, setAccts] = useState(false);
   // task #616 (pack 02): Your week ahead reads the exchange filings of every company held and followed (all accounts, like Steps 2 to 5)
   const week = useWeek(symbols);
+  // task #616 (pack 03): Alerts opens by itself on an alert since the last look; otherwise as the member left it (Hide / Show, kept with the layout)
+  const al = useAlertsSection();
+  const [alSet, setAlSet] = useState<boolean | null>(null);
+  const alOpen = alSet ?? (al.nNew > 0 || L.alertsOpen);
+  const alToggle = () => { const next = !alOpen; setAlSet(next); setL({ ...L, alertsOpen: next }); };
   const watchOnly = useMemo(() => new Set([...watchSet].filter((s) => !pf.holdings.some((h) => h.symbol === s))), [watchSet, pf.holdings]);
   const endTour = useCallback(() => { setTour(false); if (!prefs.get().dashLayout.tour) prefs.set({ dashLayout: { ...prefs.get().dashLayout, tour: true } }); }, []);
   useEffect(() => { if (ready && user && !L.tour && !DEMO) { const t = window.setTimeout(() => { if (!prefs.get().dashLayout.tour) setTour(true); }, 1500); return () => clearTimeout(t); } }, [ready, user]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -247,7 +253,7 @@ export function Dashboard() {
       <HiddenAmountsBar />
       {fdPreOpen() && <PreOpen />}
       <FdHead greeting={`${greetingWord(istHour())}${name ? `, ${name}` : ""}`} line={sub} open={idx.data ? idx.data.marketOpen : null} layout={L}
-        onPerson={(k) => setL(fdPreset(k, L.tour))} onDensity={(d) => setL({ ...L, density: d, person: "own" })} onCustomise={() => setEdit(true)} onTour={() => setTour(true)}
+        onPerson={(k) => setL({ ...fdPreset(k, L.tour), alertsOpen: L.alertsOpen })} onDensity={(d) => setL({ ...L, density: d, person: "own" })} onCustomise={() => setEdit(true)} onTour={() => setTour(true)}
         setup={<SetupChip steps={setup.steps} n={setup.n} />} />
       {edit && <FdCustomise layout={L} has={hasFd} onChange={setL} onDone={() => { setEdit(false); if (params.has("edit")) setParams({}, { replace: true }); }} />}
       <FiveFigures held={qtyPick} follow={symbols} shown={shownFd} onGo={(id) => { setOnly(null); requestAnimationFrame(() => fdJump(id)); }} />
@@ -259,7 +265,7 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : undefined}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : undefined}
               right={r.id === "news" ? fromNews : r.id === "money" ? <MoneyTools tab={mTab} onTab={setMTab} counts={money.counts} onExpand={() => setMx(true)} menu={<>
                 <button type="button" role="menuitem" onClick={() => setAccts(!accts)}>{accts ? "Close the account chooser" : "Choose which accounts count"}</button>
                 <a role="menuitem" href="/my-investments">Open All my investments</a>
@@ -267,11 +273,16 @@ export function Dashboard() {
               : r.id === "week" ? <WeekTools d={week} menu={<>
                 <a role="menuitem" href="/results">Open the Results calendar</a>
                 <a role="menuitem" href="/news">Open News &amp; filings</a>
-                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "week"], person: "own" })}>Hide this section</button></>} /> : undefined}>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "week"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "alerts" ? <AlertsTools d={al} open={alOpen} onToggle={alToggle} menu={<>
+                <a role="menuitem" href="/alerts">Open alerts</a>
+                <a role="menuitem" href="/sectors">Open Sector Pulse</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "alerts"], person: "own" })}>Hide this section</button></>} /> : undefined}>
               {r.id === "money" && <>
                 {accts && <div className="dsh-grid fd-in"><div className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} /></div></div>}
                 <MoneyBody d={money} tab={mTab} compact={L.density === "compact"} /></>}
               {r.id === "week" && <WeekBody w={week} watch={watchOnly} />}
+              {r.id === "alerts" && (alOpen ? <AlertsBody d={al} /> : <AlertsFolded d={al} onOpen={alToggle} />)}
               {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
                 {cellsOf(blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + (r.w === "half" ? "full" : c.size) + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>)}
               </div>}

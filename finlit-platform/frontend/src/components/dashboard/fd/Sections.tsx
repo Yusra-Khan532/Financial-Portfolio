@@ -14,7 +14,7 @@ export function FdSection({ id, n, w, explain, children, right, note }: { id: Fd
       <div className="fd-hd">
         <div className="fd-hdt">
           <h2 id={"fd-h-" + id} className="fd-serif" tabIndex={-1}><span className="fd-no" aria-hidden="true">{String(n).padStart(2, "0")}</span>{b.title}</h2>
-          <p>{note ?? b.note}</p>
+          {(note ?? b.note) ? <p>{note ?? b.note}</p> : null}
         </div>
         {right}
       </div>
