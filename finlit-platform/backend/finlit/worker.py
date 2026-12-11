@@ -24,8 +24,7 @@ import time
 from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-import orjson
-
+from . import jsonx
 from . import scorelive, snapshot, wake
 from .calendars import why as fail_reason
 from .config import Settings, get_settings
@@ -422,7 +421,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         cached = await store.get_section(symbol, statement, "summary")
         if not cached:
             return
-        summary = orjson.loads(cached[0])
+        summary = jsonx.loads(cached[0])
         old = summary.get("quote") or {}
         live = batch.get(symbol)
         if live is not None:
@@ -571,7 +570,7 @@ async def _usable_report(store: Store, symbol: str, statement: str) -> bool:
         hit = await store.get_section(symbol, statement, "summary")
         if hit is None:
             return False
-        meta = orjson.loads(hit[0])
+        meta = jsonx.loads(hit[0])
         return bool((meta.get("quote") or {}).get("price")) and int((meta.get("meta") or {}).get("version") or 0) >= snapshot.SNAPSHOT_VERSION and not (meta.get("meta") or {}).get("partial")
     except Exception:
         return False
@@ -998,8 +997,8 @@ def result_failure_reason(r: dict) -> str:
 async def note_result_failure(store: Store, symbol: str, status: str, reason: str) -> None:
     try:
         raw = await store.redis.hget(FAIL_KEY, symbol)
-        attempts = (orjson.loads(raw).get("attempts", 0) if raw else 0) + 1
-        await store.redis.hset(FAIL_KEY, symbol, orjson.dumps({"status": status, "reason": reason, "attempts": attempts, "at": time.time()}).decode())
+        attempts = (jsonx.loads(raw).get("attempts", 0) if raw else 0) + 1
+        await store.redis.hset(FAIL_KEY, symbol, jsonx.dumps({"status": status, "reason": reason, "attempts": attempts, "at": time.time()}).decode())
         await store.redis.expire(FAIL_KEY, FAIL_TTL_S)
         if status != "rejected" or attempts <= QUALITY_RETRIES:
             await store.redis.delete(f"results:try:{symbol}")   # asked again on the next run, not after the usual wait
@@ -1239,6 +1238,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_st.add_argument("--limit", type=int, default=None, help="at most this many companies in this run")
     p_st.add_argument("--force", action="store_true", help="rebuild companies already built today")
     p_st.add_argument("symbols", nargs="*", help="only these companies")
+    sub.add_parser("log-baskets", help="after the presets job: each saved Query builder basket run on the day's table, compared with its last run; joined / left with the rules crossed, and the day's basket alerts (task #621 part F)")
     sub.add_parser("export-scores", help="after the presets job: the day's scores and every ready-made screen into one file for the owner's archive (task #326); stored results only")
     sub.add_parser("refresh-presets", help="nightly, after the Prism batch: momentum and growth scores, industry breadth and theme states, theme-tag top-up, and every prebuilt screen into the cache (database only)")
     p_ld = sub.add_parser("refresh-leadership", help="weekly: Leader / In line / Laggard labels from the stored weekly prices and the sector and market indices (database and cached index levels only)")
@@ -1267,6 +1267,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_sec.add_argument("--force", action="store_true", help="build even when the NSE files are the ones the live set was built from")
     p_sec.add_argument("--symbols", nargs="*", default=None, help="only these stocks (testing; never replaces the live set unless the checks pass)")
     p_sec.add_argument("--import", dest="import_dir", default=None, metavar="FOLDER", help="do not build: check and swap in a batch output folder built elsewhere (python -m finlit_technicals batch --out ...) and uploaded to the server")
+    p_br = sub.add_parser("refresh-breadth", help="after each sector build: market breadth for Sector Pulse (Phase 2 pack 01): how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, for each session of the past year and by company size (finlit/breadth_job.py); new sessions only")
+    p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
+    p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
+    p_rs.add_argument("--force", action="store_true", help="work the rows out again even when the board's session is already stored")
     p_ap = sub.add_parser("audit-prism", help="why are companies NOT RATED or PROVISIONAL? Buckets by reason (classification label, low confidence, thin history), one database query, no provider calls; stores the summary in mf_meta ('prism-audit:last')")
     p_ap.add_argument("--statement", default="consolidated", choices=("consolidated", "standalone"))
     p_fr = sub.add_parser("fill-mf-returns", help="fill the 1, 3 and 5 year returns of every fund that has none, from the public mirror of AMFI's data (held funds first; each fund's newest NAV is checked against AMFI's)")
@@ -1321,6 +1325,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_wc.add_argument("--max-minutes", type=float, default=4.0, help="ask no summary after this long; the stories not reached are asked next run")
     p_wt = sub.add_parser("refresh-world-tag", help="every 10 minutes: the Global Desk's story impact tags; each new or changed story of the last 7 days matched to the world drivers by FinLit's rules, with what matched, into story_drivers (world/impact.py; docs/WORLD.md Part 10)")
     p_wt.add_argument("--max-minutes", type=float, default=2.0, help="start no new batch after this long; the stories not reached go first next run")
+    p_wcls = sub.add_parser("refresh-world-classify", help="every 30 minutes: the Global Desk's impact engine v2; new and changed stories typed by event (rules first, then the AI router's batched classification), linked, gated, and evidenced cards for the gated ones (world/classify.py, world/impact_v2.py; docs/WORLD.md Part 15)")
+    p_wcls.add_argument("--max-minutes", type=float, default=4.0)
+    sub.add_parser("world-classify-record", help="by hand: replace the recorded classify answers of the gold set with a live provider's, through the AI router (world/classify.py record_gold; docs/WORLD.md Part 15)")
+    p_wgold = sub.add_parser("refresh-world-gold", help="nightly: the Global Desk's gold set; 300 labelled stories scored with the dictionary and rules the server holds, precision and recall for driver tags, entity links and India relevance into world_gold_runs (world/gold.py; docs/WORLD.md Part 12)")
+    p_wgold.add_argument("--max-minutes", type=float, default=2.0, help="kept for the supervisor's command line; one scoring takes seconds")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
@@ -1335,15 +1344,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
     p_is.add_argument("--task", choices=("factor-betas", "analog-stats"), default=None, help="only this task (with --force: default factor-betas)")
+    p_xe = sub.add_parser("exposure-extract", help="every 30 minutes on weekday nights: Global Desk cited extraction (Part 13b); reads stored annual reports (each new one within a month, then the 500 largest companies), chooses pages by keyword and table cues, asks the AI router's extract task for figures with exact quotes and keeps only quote-checked figures as waiting rows for review (world/exposure_extract.py; docs/WORLD.md Part 13b)")
+    p_xe.add_argument("--max-minutes", type=float, default=10.0, help="no new report after this long")
+    p_xe.add_argument("--limit", type=int, default=40, help="at most this many reports a run")
+    p_xe.add_argument("--symbol", action="append", default=None, help="read only this company's reports (may be given more than once)")
     p_gc = sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from their publishers' own free files (Federal Reserve Board H.15 US yields, the US Treasury's file only when the Board does not give them, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent; FRED only as the last fallback; lab/global_cues.py)")
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     p_wm = sub.add_parser("refresh-world-markets", help="every hour: the Global Desk's world data store (world_quotes_daily): the official series not fetched in the last 3 hours (world/series.py), the FBIL rupee and the market feeds (FRED index series, Twelve Data, EODHD; world/quotes.py) not fetched in the last 45 minutes, each day under its register source (world/markets.py; docs/WORLD.md Part 1)")
     p_wm.add_argument("--max-minutes", type=float, default=2.0, help="the fetch's deadline: nothing more is asked after this long, what came is stored (each request has 15 s)")
     p_wg = sub.add_parser("refresh-world-gauges", help="every hour: FinLit-computed gauges (Global Desk Part 26, world/gauges.py): reads the inputs that are due (Yahoo Finance every run; ECB, Bank of England, Bank of Japan, IMF PortWatch and Drewry twice a day; the World Bank Pink Sheet once a day) into world_quotes_daily, then works out every gauge with its inputs into world_gauges (docs/WORLD.md Part 26)")
     p_wg.add_argument("--max-minutes", type=float, default=3.0, help="the fetch's deadline: nothing more is asked after this long, what came is stored and the gauges are worked out")
+    p_ws = sub.add_parser("refresh-world-screen", help="every 5 minutes: the world markets screen (Global Desk Part 7, world/screen.py): GIFT Nifty (NSE IX) and bitcoin and ether (Coinbase) every run, about 64 Yahoo Finance symbols every 10 minutes in 4 calls, the NSE IX settlement when a trading day is missing, Cboe's VIX and CCIL's India 10-year every 6 hours, the World Bank's emerging-market figures weekly; latest prices into world_quotes_live, finished sessions into world_quotes_daily (docs/WORLD.md Part 7)")
+    p_ws.add_argument("--max-minutes", type=float, default=2.0, help="the reads' deadline: nothing more is asked after this long, what came is stored")
     p_wc = sub.add_parser("refresh-world-calendar", help="twice a day and in each release's 35-minute window: the Global Desk's economic calendar (econ_events): Nasdaq's economic calendar, the Fed, ECB and Bank of Japan meeting pages, the Cleveland Fed's inflation nowcast (world/calendar.py; docs/WORLD.md Part 8)")
     p_wc.add_argument("--max-minutes", type=float, default=3.0, help="nothing more is asked after this long; what came is stored")
     p_wc.add_argument("--full", action="store_true", help="do the full read now (Nasdaq's 15 days, the meeting pages and the nowcast when they are due)")
+    p_wb = sub.add_parser("refresh-world-brief", help="at 07:50 and 20:30 IST: the India pre-open brief and the evening wrap (Global Desk Part 11, world/brief.py), built from FinLit's own stored figures, stories and calendar into world_briefs; the optional AI-assisted summary through the AI router's brief task; releases the router's morning reserve (docs/WORLD.md Part 11)")
+    p_wb.add_argument("--max-minutes", type=float, default=3.0, help="the whole run's deadline (the AI summary is given what is left, less 30 s)")
+    p_wb.add_argument("--edition", choices=("auto", "morning", "evening"), default="auto", help="auto: the edition owed now (morning from 07:50 IST, evening from 20:30 IST)")
+    p_wb.add_argument("--date", default=None, help="the IST day of the edition (YYYY-MM-DD; default today)")
+    p_wb.add_argument("--force", action="store_true", help="build the edition again even when it is already stored")
+    p_wb.add_argument("--no-ai", action="store_true", help="the template only; the AI router is not asked")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_ls = sub.add_parser("refresh-lab-scanner", help="weekday evenings, after the day's candles: which NSE stocks' latest daily bar matches each of the Trading Lab's 23 fixed rules (lab/scanner.py; stored candles only)")
     p_ls.add_argument("--max-minutes", type=float, default=12.0, help="no new batch of stocks after this long; the result says it stopped early, after how many of how many")
@@ -1704,6 +1725,38 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-classify":
+            from .world import classify as world_classify
+            from .mf import record_run
+            try:
+                result = await world_classify.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: the AI router missing or refusing never fails the run (the rules carry on)
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "waiting", "partial") else 1
+        if args.cmd == "world-classify-record":
+            from .world import classify as world_classify
+            result = await world_classify.record_gold(store)
+            print(result)
+            return 0 if result["status"] in ("ok", "waiting") else 1
+        if args.cmd == "refresh-world-gold":
+            from .world import gold as world_gold
+            from .mf import record_run
+            try:
+                result = await world_gold.check(store)
+            except Exception as e:      # the database itself; no outside service is asked
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            # Global Desk Part 16 (D108): the nightly housekeeping, the desk's retention (world/retention.py). Its own failures are reported,
+            # never the job's: the gold check is the job's work.
+            from .world import retention as world_retention
+            try:
+                result["housekeeping"] = await world_retention.prune(store.pool)
+            except Exception as e:      # nosec B110 - reported in the run, the job's status stays the gold check's
+                result["housekeeping"] = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:200]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-world-cluster":
             from .world import cluster as world_cluster
             from .mf import record_run
@@ -1754,12 +1807,36 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "why"})
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-screen":
+            from .world import screen as world_screen
+            from .mf import record_run
+            try:
+                result = await world_screen.refresh(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: a source not answering is a reason in the result, never an exception
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "why"}, result.get("why") or "")
         if args.cmd == "refresh-world-calendar":
             from .world import calendar as world_calendar
             from .mf import record_run
             try:
                 result = await world_calendar.refresh(store, max_minutes=args.max_minutes, full=True if args.full else None)
             except Exception as e:      # the database itself: a source not answering is recorded on its register row, never an exception
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-brief":
+            from datetime import date as _date
+            from .world import brief as world_brief
+            from .mf import record_run
+            try:
+                result = await asyncio.wait_for(world_brief.refresh(store, edition=args.edition, day=_date.fromisoformat(args.date) if args.date else None,
+                                                                    force=args.force, max_minutes=args.max_minutes, ai=not args.no_ai),
+                                                timeout=args.max_minutes * 60)
+            except asyncio.TimeoutError:
+                result = {"status": "failed", "error": f"not finished within {args.max_minutes} minutes"}
+            except Exception as e:      # the database itself: a part that cannot be read is a reason in the edition, never an exception
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print(result)
@@ -1798,6 +1875,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
             return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "exposure-extract":
+            from .world import exposure_extract
+            from .mf import record_run
+            try:
+                result = await exposure_extract.run(store, max_minutes=args.max_minutes, limit=args.limit, only=args.symbol)
+            except Exception as e:      # the database itself: a provider failing or a used-up quota is recorded per report, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-global-cues":
             from .lab import global_cues
             from .mf import record_run
@@ -1993,6 +2080,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 return sector_job.exit_code(await sector_job.import_release(store, args.import_dir, force=args.force))
             res = await sector_job.refresh(store, force=args.force, fetch=False if args.no_fetch else None, symbols=[x.upper() for x in args.symbols] if args.symbols else None)
             return sector_job.exit_code(res)
+        if args.cmd == "refresh-breadth":
+            from . import breadth_job
+            from .mf import record_run
+            res = await breadth_job.refresh(store, rebuild=args.rebuild)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return breadth_job.exit_code(res)
+        if args.cmd == "refresh-rotation-sets":
+            from . import rotation_sets_job
+            from .mf import record_run
+            res = await rotation_sets_job.refresh(store, force=args.force)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return rotation_sets_job.exit_code(res)
         if args.cmd == "refresh-technicals":
             from . import prism_technical
             shard = None
@@ -2167,6 +2268,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             # Companies that are not ready yet, or that the data provider answered slowly, are waiting, not a fault: they are tried again next run. Only a run in which nothing at all
             # could be built (the provider or the macro inputs are down) is a fault the supervisor retries with its back-off.
             return 1 if res["tried"] >= 10 and res["built"] == 0 and res["not_covered"] == 0 else 0
+        if args.cmd == "log-baskets":
+            from .screener import basket_log
+            from .mf import record_run
+            from .auth.mailer import ConsoleMailer, ResendMailer
+            mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
+            res = await basket_log.run(store, mailer=mailer, site_url=settings.public_site_url)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 1 if res.get("failed") else 0
         if args.cmd == "export-scores":
             from . import scores_export
             from .mf import record_run

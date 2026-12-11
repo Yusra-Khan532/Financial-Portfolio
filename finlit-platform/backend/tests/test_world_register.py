@@ -129,19 +129,24 @@ async def test_sources_route_is_public_and_lists_the_register(app, anon):  # noq
     assert {"name", "uses", "region", "method", "refresh", "delay", "limits", "attribution", "health", "status"} <= set(b["sources"][0])
 
 
+def _st(r):
+    """The desk's own two fields of /api/world/status (Part 16 adds the release switches beside them, tests/test_world_release_645.py)."""
+    return {k: r.json()[k] for k in ("desk", "adminOnly")}
+
+
 @pytest.mark.asyncio
 async def test_the_desk_switch(app, anon):  # noqa: F811
     admin = await make_admin(app, "world-boss@example.com")
     async with app.state.store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = 'world_desk'") is False
     wapi._flag["at"] = 0.0
-    assert (await anon.get("/api/world/status")).json() == {"desk": False, "adminOnly": False}
-    assert (await admin.get("/api/world/status")).json() == {"desk": True, "adminOnly": True}
+    assert _st(await anon.get("/api/world/status")) == {"desk": False, "adminOnly": False}
+    assert _st(await admin.get("/api/world/status")) == {"desk": True, "adminOnly": True}
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE feature_flags SET enabled = true WHERE name = 'world_desk'")
     wapi._flag["at"] = 0.0
     try:
-        assert (await anon.get("/api/world/status")).json() == {"desk": True, "adminOnly": False}
+        assert _st(await anon.get("/api/world/status")) == {"desk": True, "adminOnly": False}
     finally:
         async with app.state.store.pool.acquire() as conn:
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'world_desk'")

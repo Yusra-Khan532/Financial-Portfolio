@@ -24,6 +24,7 @@ import { AreaChart } from "./charts";
 import { fact, useReport, type Report } from "./data";
 import { GTip, LockIcon, Ring, Seg, BAND_COLOR, labelCls, tip } from "./ui";
 import { ScoreSec, TrendSec, ReturnsSec, RiskSec, CostSec, peekScore, peekTrend, peekReturns, peekRisk, peekCost } from "./sectionsA";
+import { GlobalLinksSlot } from "../../components/world/GlobalLinksSlot";
 import { HoldingsSec, MovesSec, CompareSec, FactsSec, Disclaimer, peekHoldings, peekMoves, peekCompare, peekFacts } from "./sectionsB";
 import "../../styles/mfreport546.css";
 import "../../styles/mfaudit624b.css";   // task #624 (MF-21): the glance points fill their row
@@ -127,7 +128,8 @@ function Report({ r }: { r: Report }) {
   };
   const body: Record<SecKey, ReactNode> = {
     score: <ScoreSec r={r} />, trend: <TrendSec r={r} />, returns: <ReturnsSec r={r} />, risk: <RiskSec r={r} />, cost: <CostSec r={r} />,
-    portfolio: <HoldingsSec r={r} />, moves: <MovesSec r={r} />, compare: <CompareSec r={r} />, facts: <FactsSec r={r} />,
+    portfolio: <><HoldingsSec r={r} /><GlobalLinksSlot kind="fund" id={String(r.d.code)} /></>,   // task #647: Global Desk Part 18 (D115)
+    moves: <MovesSec r={r} />, compare: <CompareSec r={r} />, facts: <FactsSec r={r} />,
   };
   return (
     <div className="msr" ref={root} data-report="mf">

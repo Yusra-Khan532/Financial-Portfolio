@@ -15,7 +15,7 @@ import re
 from decimal import Decimal
 from typing import Any, Dict, Optional
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -94,13 +94,13 @@ async def company(request: Request, symbol: str):
     except Exception:
         hit = None
     if hit:
-        body = orjson.loads(hit)
+        body = jsonx.loads(hit)
     else:
         body = await build(request, sym, level)
         if body is None:
             return JSONResponse({"status": "not_found", "detail": "No such company."}, status_code=404, headers={"Cache-Control": "public, max-age=300"})
         try:
-            await store.redis.set(key, orjson.dumps(body), ex=TTL)
+            await store.redis.set(key, jsonx.dumps(body), ex=TTL)
         except Exception:   # nosec B110 - Redis down: answered from the database, just not kept
             pass
     body = {**body, "signedIn": bool(who.user_id)}      # never cached: it lets the card say "sign in" or "see plans", whichever is true for this person

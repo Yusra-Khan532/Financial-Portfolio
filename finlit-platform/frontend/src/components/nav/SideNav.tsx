@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router";
 import { DASHBOARD } from "../../lib/nav";
 import {
-  RAIL, UI_ICON, WIDE_Q, currentPage, isSectionOpen, placeFlyout, readAllPages, readOpenSections, sectionById, sectionOf, writeAllPages, writeOpenSections,
+  RAIL, TIMING, UI_ICON, WIDE_Q, currentPage, isSectionOpen, placeFlyout, readAllPages, readOpenSections, sectionById, sectionOf, writeAllPages, writeOpenSections,
 } from "../../lib/navMenu";
 import { useMenuIntent } from "./useMenuIntent";
 import { MenuHead, PageRow, SectionIcon, Svg, closeTip, openSearch, reducedMotion, tipOpen, useCloseOnSearch, useMoreBelow, useNavPosition } from "./parts";
@@ -23,6 +23,14 @@ function useMedia(q: string, d: boolean) {
   }, [q]);
   return v;
 }
+
+/** Task #630 (point 8): a flyout closes 150 ms after the pointer leaves it or its item, even when it was clicked open (it used to stay open over the page while
+ *  its item kept the focus), and on a click anywhere outside it. The keyboard still opens it with Enter, Space or an arrow and closes it with Esc. */
+export const SIDE_TIMING = { ...TIMING, close: 150 };
+
+/** Task #630 (point 8): the flyout goes into the app's own layer (#root, a stacking context of its own), not straight into <body>: from <body> it sat above
+ *  everything in the app, the page's (i) explanations included, whatever their z-index. In #root it is one step under them (styles/nav43.css). */
+const flyLayer = () => document.getElementById("root") ?? document.body;
 
 /** A flyout beside the side menu or All pages: the section's head and its pages, placed by the item's real position (the panel can scroll). */
 function Flyout({ id, anchor, current, counts, onEnter, onLeave, onPick }: { id: string; anchor: HTMLElement | null; current: string | null; counts: Record<string, number>; onEnter: () => void; onLeave: () => void; onPick: () => void }) {
@@ -40,7 +48,7 @@ function Flyout({ id, anchor, current, counts, onEnter, onLeave, onPick }: { id:
       onPointerEnter={onEnter} onPointerLeave={(e) => { if (e.pointerType === "mouse") onLeave(); }}>
       <MenuHead id={id} title={s.title} line={s.line} hid={hid} />
       <div className="nv-rows">{s.pages.map((p) => <PageRow key={p.to} p={p} ctx="fly" current={current === p.to} counts={counts} onPick={onPick} />)}</div>
-    </div>, document.body);
+    </div>, flyLayer());
 }
 
 export function SideNav({ unread }: { unread: number }) {
@@ -49,8 +57,36 @@ export function SideNav({ unread }: { unread: number }) {
   const wide = useMedia(WIDE_Q, true);
   const here = sectionOf(pathname), page = currentPage(pathname);
   const counts = { "/alerts": unread };
-  const menu = useMenuIntent();
+  const menu = useMenuIntent(SIDE_TIMING);
   const triggers = useRef<Record<string, HTMLElement | null>>({});
+  // task #630: a click (or tap) outside the open flyout and its item closes it, whether it was opened by hover or by a click
+  useEffect(() => {
+    if (!menu.open || menu.open.startsWith("top:")) return;
+    const id = menu.open;
+    const away = (e: PointerEvent) => {
+      const t = e.target as Element | null;
+      if (!t || t.closest?.(".nv-fly, .nv-tip") || triggers.current[id]?.contains(t)) return;
+      menu.closeAll();
+    };
+    addEventListener("pointerdown", away, true);
+    return () => removeEventListener("pointerdown", away, true);
+  }, [menu.open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // a clicked-open flyout lays a clear layer over the page (.nv-catch: a click outside closes it without clicking through), so the pointer is over that
+  // layer, not the item: "left the item" is read from the layer's pointer moves instead
+  const overTrig = useRef(true);
+  const onCatchMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || !menu.open) return;
+    const r = triggers.current[menu.open]?.getBoundingClientRect();
+    const over = !!r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (over === overTrig.current) return;
+    overTrig.current = over;
+    if (over) menu.keep(); else menu.hoverOut(true);
+  };
+  const leaveTrig = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    if ((e.relatedTarget as Element | null)?.classList?.contains("nv-catch")) { overTrig.current = true; return; }   // the layer appeared under a still pointer
+    menu.hoverOut(true);
+  };
   const openBtn = useRef<HTMLButtonElement>(null);
 
   // All pages: open or closed is remembered per device on wide windows; below 1280px it always starts closed (it floats and closes after a pick)
@@ -132,7 +168,7 @@ export function SideNav({ unread }: { unread: number }) {
             <button key={s.id} type="button" ref={(el) => { triggers.current[key] = el; }} data-group={s.id}
               className={"nv-ri" + (on ? " is-here" : "") + (open ? " is-open" : "")} aria-label={s.title + (dot ? ", new alerts" : "")} aria-haspopup="true" aria-expanded={open}
               aria-current={on ? "true" : undefined}
-              onPointerEnter={(e) => { if (e.pointerType === "mouse") menu.hoverIn(key); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") menu.hoverOut(); }}
+              onPointerEnter={(e) => { if (e.pointerType === "mouse") menu.hoverIn(key); }} onPointerLeave={leaveTrig}
               onClick={() => menu.click(key)}>
               <span className="nv-rt"><SectionIcon id={s.id} size={20} />{dot && <i className="nv-dot" aria-hidden="true" />}</span><span className="nv-rl" aria-hidden="true">{s.short}</span>
             </button>);
@@ -189,8 +225,8 @@ export function SideNav({ unread }: { unread: number }) {
       {(!all || floating) && rail}
       {floating && <div className="nv-scrim" aria-hidden="true" onClick={() => setAllPages(false, true)} />}
       {allPanel}
-      {menu.pinned && flyId && <div className="nv-catch" aria-hidden="true" onClick={() => menu.closeAll()} />}
-      {flyId && <Flyout id={flyId} anchor={flyAnchor} current={page} counts={counts} onEnter={menu.keep} onLeave={menu.hoverOut} onPick={() => { menu.closeAll(); if (!wide) setAll(false); }} />}
+      {menu.pinned && flyId && <div className="nv-catch" aria-hidden="true" onClick={() => menu.closeAll()} onPointerMove={onCatchMove} />}
+      {flyId && <Flyout id={flyId} anchor={flyAnchor} current={page} counts={counts} onEnter={menu.keep} onLeave={() => menu.hoverOut(true)} onPick={() => { menu.closeAll(); if (!wide) setAll(false); }} />}
     </div>
   );
 }

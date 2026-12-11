@@ -1,0 +1,13 @@
+/* Task #621, pack 07 (FinLit AI card): the can / cannot card and the line under a fixed reply. Only .p1- classes inside .p1-root (the packs'
+   COMMON-RULES); colours and sizes from the site's tokens, so light and dark follow the theme. */
+.p1-root[data-p1="ai"] { min-width: 0; }
+.p1-root .p1-can { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; border: 1.5px solid color-mix(in srgb, var(--gold) 45%, var(--border)); border-radius: var(--r-card, 14px); padding: 12px 16px; margin: 12px 0 10px; background: color-mix(in srgb, var(--gold-soft) 40%, var(--s1)); text-align: left; }
+.p1-root .p1-can.p1m-narrow { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; margin: 8px 0; }
+.p1-root .p1-canh { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: var(--fs-14, 14px); font-weight: 700; color: var(--text); }
+.p1-root .p1-can ul { list-style: none; margin: 0; padding: 0; font-size: var(--fs-14, 14px); line-height: 1.6; color: var(--muted); }
+.p1-root .p1-can li { display: flex; align-items: baseline; gap: 8px; }
+.p1-root .p1-cani { flex: none; position: relative; top: 2px; color: var(--gain); stroke-width: 2.6; }
+.p1-root .p1m-no .p1-cani { color: var(--loss); }
+.p1-root .p1-fixed { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 8px 0 0; font-size: var(--fs-12, 12px); line-height: 1.5; color: var(--muted); }
+.p1-root .p1-fixed b { font-weight: 600; color: var(--text); }
+@media (max-width: 600px) { .p1-root .p1-can { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; } }

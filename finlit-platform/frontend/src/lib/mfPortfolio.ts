@@ -32,6 +32,8 @@ export type Holding = {
   invested: number | null; investedWhy: string | null; current: number | null; currentWhy: string | null;
   gain: number | null; gainPct: number | null; gainWhy: string | null;
   xirr: number | null; xirrWhy: string | null; xirrKind: "cagr" | "xirr";
+  /** task #629: a short code for the reason (the table's words), and the days from the first buy to the NAV date (under a year the page says so) */
+  xirrCode?: string | null; xirrDays?: number | null;
   returns: { r1y: number | null; r3y: number | null; r5y: number | null; asOf: string | null; why: string | null; partialWhy?: string | null };
   ter: number | null; terDate: string | null; terWhy: string | null; aum: number | null; aumAsOf: string | null; aumKind?: "q" | "m" | null; aumWhy: string | null;
   weight: number | null; weightWhy: string | null; score: ScoreBlock;
@@ -42,6 +44,8 @@ export type SoldFund = { id: string; code: number; folio: string; name: string |
 export type Summary = {
   funds: number; valued: number; withCost: number; gainFunds: number; invested: number | null; current: number | null; gain: number | null; gainPct: number | null;
   navFrom: string | null; navTo: string | null; notes: string[]; xirr: number | null; xirrFunds: number; xirrWhy: string | null;
+  /** task #629: the funds with units (the XIRR covers xirrFunds of them), the reason's code, and the days from the first buy to the latest NAV */
+  xirrOf?: number; xirrCode?: string | null; xirrDays?: number | null;
   /** leftOut (task #493, C3): the funds with no units the score leaves out because other funds have units */
   score: { locked: boolean; value: number | null; label: string | null; why: string | null; funds?: number; leftOut?: number };
 };

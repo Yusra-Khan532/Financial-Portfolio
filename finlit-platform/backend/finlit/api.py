@@ -18,7 +18,7 @@ from datetime import datetime
 from contextlib import asynccontextmanager
 from typing import Optional
 
-import orjson
+from . import jsonx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -285,7 +285,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
             out.append(r)
         out = redact_universe(out, level, showcase)
-        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
+        body = jsonx.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
         try:
             await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
@@ -511,7 +511,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
+    app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
     app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)
+    app.include_router(__import__("finlit.p2_traits", fromlist=["router"]).router)   # /api/superinvestors/{slug}/traits: Phase 2 pack 03, before the /api/superinvestors/{key} route
     app.include_router(__import__("finlit.superinvestors", fromlist=["router"]).router)   # /api/superinvestors: named investors of 1% or more, by investor (task #212)
     app.include_router(__import__("finlit.superinvestors_follow", fromlist=["router"]).router)   # /api/me/superinvestors: follows, alert choices, your stocks they hold (task #289)
     app.include_router(__import__("finlit.global_markets", fromlist=["router"]).router)   # /api/global-markets: overseas indices, gold, crude, rupee, US yield (task #294)
@@ -530,6 +532,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
     from .world import gauges_api as _world_gauges
     app.include_router(_world_gauges.router)   # /api/world/gauges: Part 26, FinLit-computed gauges (public)
+    from .world import screen_api as _world_screen
+    app.include_router(_world_screen.router)   # /api/world/markets: Part 7, the world markets screen (public, one cached answer)
     from .world import entities_api as _world_entities
     app.include_router(_world_entities.router)   # /api/world/admin/entities, aliases, mentions, taxonomy: Part 2's Console tab World names
     from .world import coverage as _world_coverage
@@ -537,9 +541,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from .world import channels_api as _world_channels
     app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
     from .world import impact_api as _world_impact
-    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India"
+    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India" (+ Part 15's v2 card)
+    from .world import impact_v2_api as _world_impact_v2
+    app.include_router(_world_impact_v2.router)   # /api/world/admin/impact-cards*: Part 15, the v2 cards' review queue, spend and kill switch
     from .world import calendar_api as _world_calendar
     app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
+    from .world import brief_api as _world_brief
+    app.include_router(_world_brief.router)   # /api/world/brief: Part 11, the India pre-open brief and evening wrap (behind world_desk; full edition for Gold and Platinum)
     from .world import exposure_api as _world_exposure
     app.include_router(_world_exposure.router)   # /api/world/exposure/{symbol} and /api/world/admin/exposure*: Part 13a, company exposure and its review queue
     from .ai import api as _ai_router
@@ -548,8 +556,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_betas.router)   # /api/world/betas: Part 14a, factor statistics of sectors and companies (behind world_desk; administrators always)
     from .world import analogs_api as _world_analogs
     app.include_router(_world_analogs.router)   # /api/world/analogs and /api/world/events: Part 14b, analogs and event studies (gated like /api/world/betas)
+    from .world import sector_heat_api as _world_heat
+    app.include_router(_world_heat.router)   # /api/world/sector-heat: Part 17, sector heat from world events (world_desk, then Gold and Platinum)
+    from .world import links_api as _world_links
+    app.include_router(_world_links.router)   # /api/world/links/{stock|sector|fund|etf}/*: Part 18, Global links (world_desk, then each part's plan)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
+    from .world import quality_api as _world_quality
+    app.include_router(_world_quality.router)   # /api/world/methodology (public) and /api/world/admin/health, gold*, corrections*: Part 12's quality harness
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
@@ -685,7 +699,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         """True for a stored summary that is unusable (no price) or built by older code, and a rebuild has just been queued or is under way.
         False once the rebuild has been tried and the stored report is all that exists, so a company the provider has no price for still opens."""
         try:
-            meta = orjson.loads(body)
+            meta = jsonx.loads(body)
             price = (meta.get("quote") or {}).get("price")
             stale = price in (None, 0) or int((meta.get("meta") or {}).get("version") or 0) < SNAPSHOT_VERSION
         except Exception:
@@ -728,11 +742,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if not code:
             return hit
         try:
-            body = orjson.loads(hit[0])
+            body = jsonx.loads(hit[0])
             body.setdefault("meta", {})["isin"] = code
         except Exception:
             return hit
-        return orjson.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        return jsonx.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     @app.get("/api/stocks/{symbol}")
     async def summary(request: Request, symbol: str, statement: str = Query("consolidated")):
@@ -789,7 +803,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = None
         if body is None:
             from .dhan import instrument_rows, trading_facts
-            body = orjson.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
+            body = jsonx.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
             try:
                 await redis.set(key, body, ex=1800)
             except Exception:
@@ -838,7 +852,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     def without_retired(name: str, hit):
         """Task #283 PR C: the stored section without the retired FinLit IQ (for every plan); the stored report itself is left as the IQ job wrote it."""
         try:
-            body = orjson.dumps(strip_retired_score(name, orjson.loads(hit[0])))
+            body = jsonx.dumps(strip_retired_score(name, jsonx.loads(hit[0])))
         except Exception:
             return hit
         return body, '"' + hashlib.sha1(f"{hit[1]}|noiq".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
@@ -850,12 +864,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         section as before (the page then says the figures could not be loaded)."""
         ctx = await current(request)
         try:
-            body = await peer_scores.augment(app.state.store, orjson.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
-            content = orjson.dumps(body)
+            body = await peer_scores.augment(app.state.store, jsonx.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
+            content = jsonx.dumps(body)
         except Exception:
             logging.getLogger("finlit.api").exception("peers: figures and Prism scores not read")
             try:      # the stored section as before, saying why its figures and scores are blank
-                content = orjson.dumps({**orjson.loads(hit[0]), "figures": None, "prism": None,
+                content = jsonx.dumps({**jsonx.loads(hit[0]), "figures": None, "prism": None,
                                         "scoresError": "The peers' figures and FinLit Prism scores could not be read just now. Try again in a moment."})
             except (ValueError, TypeError):   # a stored section that is not a JSON object: serve it exactly as stored
                 content = hit[0]
@@ -890,7 +904,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         except Exception:
             body = None
         if body is None:
-            body = orjson.dumps(redact_section(name, orjson.loads(hit[0]), plan))
+            body = jsonx.dumps(redact_section(name, jsonx.loads(hit[0]), plan))
             try:
                 await redis.set(key, body, ex=3600)
             except Exception:
@@ -1034,6 +1048,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(mcp_server.router)   # POST /mcp (MCP for AI assistants) and /.well-known/mcp.json: before the site-backend catch-all and the website
     app.include_router(mcp_server.admin)   # /api/admin/mcp-stats
     app.include_router(__import__("finlit.prism_technical", fromlist=["router"]).router)   # GET /api/technicals/status: public, read-only (when the technical views were last refreshed, and the bar dates held)
+    app.include_router(__import__("finlit.breadth", fromlist=["router"]).router)   # GET /api/sectors/breadth (Phase 2 pack 01, flag p2_breadth): before sector_api, whose /api/sectors/{slug} would otherwise claim it
+    app.include_router(__import__("finlit.rotation_sets", fromlist=["router"]).router)   # GET /api/rotation?show=size|list (Phase 2 pack 02, flag p2_rotation_sets): before sector_api; every other show is handed to sector_api.rotation_map unchanged
     app.include_router(__import__("finlit.sector_api", fromlist=["router"]).router)   # /api/sectors, /api/sectors/{slug}, /api/sectors/status, /api/technicals/{symbol}/sector: static JSON the nightly refresh-sectors job writes
     app.include_router(prism.router)   # /api/prism/*: the members' door to the site backend's administrator-only /api/premium-reports
     app.include_router(__import__("finlit.outlook.router", fromlist=["router"]).router)   # /api/outlook/{symbol}: Gold profit and revenue forecasting

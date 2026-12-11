@@ -19,6 +19,7 @@ import { useEtfTracking } from "../lib/etf";
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 import { AumWatchPanel } from "../mf/AumWatch";      // task #497 rework: the AUM watch on the ETF report too, found by the ETF's ISIN
 import { capFirst } from "../lib/dots";
+import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";
 
 const isRange = (v: string | null): v is RangeKey => !!v && (RANGES as readonly string[]).includes(v);
 
@@ -91,6 +92,7 @@ export function EtfDetailPage() {
       <TrackingSection d={d} t={tq.data} loading={tq.isLoading} />
 
       <EtfHoldings symbol={d.symbol} />
+      <GlobalLinksSlot kind="etf" id={d.symbol} />{/* task #647: Global Desk Part 18 (D115), hidden while the desk is closed */}
 
       <section className="etf-risk" aria-labelledby="h-risk">
         <h2 id="h-risk" className="etf-h2">Risk, in plain words</h2>

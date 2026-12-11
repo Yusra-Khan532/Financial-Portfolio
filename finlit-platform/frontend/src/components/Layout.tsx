@@ -22,7 +22,7 @@ import { useAuth } from "../lib/auth";
 import { HEADER_MENUS, offeredTo, showsTape } from "../lib/nav";
 import { useIsGold } from "../lib/planGate";
 import { versionLine } from "../lib/version";
-import { HelpActions, PageFeedbackHost } from "./PageFeedback";
+import { FeedbackTab, PageFeedbackHost } from "./PageFeedback";
 import "../styles/ai-top.css";   // the footer's help button and the dashboard's questions (task #553: its header rules are gone)
 import { HubChips, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
 import { desktopSiteOn, setDesktopSite } from "../lib/mobileNav";
@@ -81,7 +81,7 @@ function Footer() {
       <div className="wrap">
         <div className="fcta">
           <div><FootLogo /><h2>Follow the numbers, not the noise</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}</div>
-          <div className="cta-row">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button><HelpActions className="btn foot-help" /></div>
+          <div className="cta-row">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button></div>
         </div>
         <div className="fcols fcols5">
           <div className="fbrand"><b>{COMPANY.name}</b><p>Research and tools for Indian stocks and funds.</p>
@@ -153,6 +153,7 @@ export function Layout() {
         {/* task #553: the sign-in pages have the same visitor bar, Ask FinLit AI included, so the assistant is there too (it draws nothing until asked) */}
         <AssistantLauncher />
         {!bare && <PageFeedbackHost />}
+        {!bare && <FeedbackTab />}
         {!bare && <ToolsButton />}
         {/* task #553: on a phone the bottom bar is on every page, the sign-in pages too, and its Menu opens the full-screen phone menu */}
         <BottomBar />

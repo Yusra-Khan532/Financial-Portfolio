@@ -142,12 +142,15 @@ EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task 
 EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
 EXEMPT["components/world/GaugeTile.tsx"] = "a 64 px history line inside an opened gauge tile (task #581): the day under the pointer, the low, the high and the count are written above it, and every stored day is in the picker below it";
 EXEMPT["pages/Outlook.tsx"] = "only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
+EXEMPT["components/world/MarketTile.tsx"] = "a 120 x 28 line of the month's closes inside each world markets tile (task #588), no axis; the week's and month's moves, the figure and its as-of time are written above it";
 EXEMPT["components/world/Sparkline.tsx"] = "the Global Desk's small coverage bars (240 x 40, one bar a day) inside the How widely a story is covered card (task #579), with the day's article count and tone written beside them; nothing to enlarge";
 EXEMPT["p1/hide/HideAmounts.tsx"] = "only the eye and eye-off icons of the Hide amounts switch and its bar (task #621, pack 04), no chart";
 EXEMPT["pages/WorldCalendar.tsx"] = "the small line (100 x 28) inside each world macro tile of the Global Desk calendar (task #582), with the latest figure, its source and as-of date written beside it; nothing to enlarge";
+EXEMPT["p1/track/RecordChart.tsx"] = "Screen track record (task #621, pack 01): every figure of the record chart is in the tiles above it, the Period by period table under it and its pointer tooltip; it draws at the box's real width so its 12px labels stay readable on a phone, and Phase 1 parts carry only p1 classes (the pack's own check), so no site enlarge arrow";
 // task #548: the compare page as the team's design pack "FinLit-MF-Compare" draws it: the Growth of ₹100 chart has the pack's own zoom (+, −, Reset, keys
 // + and −) and every panel chart sits in the chart panel beside the table, whose rows write every figure; the pack has no enlarge arrow
 for (const f of ["mf/compare548/charts.tsx", "mf/compare548/ui.tsx", "mf/compare548/Matrix.tsx", "mf/compare548/Page.tsx", "mf/compare548/Panel.tsx"]) EXEMPT[f] = "the compare page as the design pack FinLit-MF-Compare draws it (task #548): its own zoom on the ₹100 chart, the panel charts beside a table that writes every figure; no enlarge arrow in the pack";
+EXEMPT["components/p2/breadth/BreadthBand.tsx"] = "Sector Pulse's market breadth band as Phase 2 pack 01 draws it (task #632): the year chart has its own Chart, Average and Period switches and a tooltip on every day, the five figures and the size table write every number beside it; no enlarge arrow in the pack";
 
 const files = (() => {
   const out: string[] = [];

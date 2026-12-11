@@ -16,7 +16,8 @@ import { capFirst } from "../lib/dots";
 /** `chip`: a small score or count after the label (task #220: 01 "Growth & Profitability 58.1", 02 "Every signal 27"); `note`: a short muted
  *  addition after it (01's "N of M" while a filter is on). */
 /** `crown` (developer file 44): a gold crown sits over the tab's top edge; the text is its hover title and is read out after the tab's name. */
-export type TabView = { key: string; label: string; content?: ReactNode; chip?: ReactNode; note?: ReactNode; crown?: string };
+/** `badge` (Phase 2, optional): a small tag after the tab's name, such as a NEW tag; the Next view button keeps the plain name. */
+export type TabView = { key: string; label: string; content?: ReactNode; chip?: ReactNode; note?: ReactNode; crown?: string; badge?: ReactNode };
 
 /** Task #220 (Prism report, README 1.3): `tools` puts a row of controls inside the bar, under the tabs (01's filters and sort); `sticky` freezes the
  *  bar under the page's sections bar while its section is on screen (top = --pzn-stick, set by the sections bar), with a shadow and a page-colour band
@@ -111,7 +112,7 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
             <button key={v.key} type="button" role="tab" id={`${uid}-t-${v.key}`} aria-selected={cur === v.key} className={(seen.has(v.key) ? "" : "unseen") + (v.key === nextUnseen ? " up-next" : "") || undefined} aria-controls={hasPanels ? `${uid}-p-${v.key}` : undefined}
               tabIndex={cur === v.key ? 0 : -1} onClick={() => pick(v.key)}
               onKeyDown={(e) => { const m = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (m) { e.preventDefault(); const k = views[(j + m + n) % n].key; pick(k); document.getElementById(`${uid}-t-${k}`)?.focus(); } }}>
-              {numbered && <span className="ct-n" aria-hidden="true">{j + 1}</span>}{v.label}
+              {numbered && <span className="ct-n" aria-hidden="true">{j + 1}</span>}{v.label}{v.badge}
               {v.chip != null && <em className="ct-sc">{v.chip}</em>}{v.note != null && v.note !== "" && <small className="ct-cnt">{v.note}</small>}
               {/* task #542 item 47: a small gold dot marks the key view's tab (no crown) */}
               {v.crown && <span className="ct-tcrown" title={v.crown}><span className="sr-only">, {v.crown}</span></span>}

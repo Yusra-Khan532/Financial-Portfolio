@@ -1,5 +1,6 @@
 // The Global Desk itself (/world and /world/story/:id; Global Desk Part 6, docs/WORLD.md D69-D72, task #591). Backend: finlit/world/desk.py (what
-// each story is about, importance v1, the filters and the chip counts) and finlit/world/stories_view.py (GET /api/world/stories, /stories/{id},
+// each story is about, importance (v2 since task #646, D111), the filters and the chip counts), finlit/world/market_gate.py (task #646, D109: only
+// market-moving world news, each story with the Indian sectors and shares it reaches) and finlit/world/stories_view.py (GET /api/world/stories, /stories/{id},
 // /counts). Behind the world_desk switch like the driver library: members get 403 desk_closed until the owner opens the desk; administrators always.
 // The filters live in the page's address (one comma list per filter), so a filtered desk can be shared and Back works; the member's own watchlist
 // is sent as NSE symbols only when the member turns the Watchlist chip on (it never leaves the browser otherwise).
@@ -8,13 +9,29 @@ import { apiGet, type ApiError } from "./api";
 import type { Story, StoryReport } from "./world";
 
 export type Level = "high" | "medium" | "low";
-export interface Importance { score: number; level: Level; label: string; parts: { official: number; coverage: number; india: number; recency: number } }
+/** Importance (D111, task #646): v2's parts are reach, move, coverage, recency and official (an official release that reports a market event);
+ *  v1's (D69) were official, coverage, india and recency. Both shapes are read, so a copy cached before the change still shows. */
+export interface Importance {
+  score: number; level: Level; label: string;
+  parts: { reach?: number; move?: number; coverage: number; recency: number; official: number; india?: number };
+}
+/** One Indian sector a story reaches (market_gate.py): its NSE sector, how (a driver's channel rule, a market event, a named company, a global
+ *  peer), and its page: the Sector Pulse group where the live board has one, else the desk filtered on the sector. */
+export interface ReachSector { code: string; name: string; weight: number; via: "driver" | "event" | "company" | "peer" | "named"; why: string; industry: string | null; href?: string }
+export interface ReachShare { symbol: string; name: string; sector: string | null; via: string; href?: string }
+/** The market gate's decision on a story (D109): kept or dropped, the reason in plain words, and what it reaches. */
+export interface Market {
+  kept: boolean; code: string; reason: string; reasonLabel?: string | null; notice: string | null; event: Named | null; drivers?: string[];
+  sectors: ReachSector[]; shares: ReachShare[]; officialEvent: boolean; move: number; rules?: string;
+}
 export interface Named { code: string; name: string }
 export interface DeskReport extends StoryReport { detail?: string[] }
 export interface TimelineStep { at: string; when: string; text: string; outlet: string; kind: string; outlets: number; reportId: number }
 export interface DeskStory extends Omit<Story, "reports"> {
   importance: Importance; driver: Named | null; drivers: Named[]; sectors: Named[]; countries: string[]; tabs: string[]; markets: string[];
   corporate: string[]; outletNames: string[]; lastSeenText: string; lastSeenFull: string;
+  /** Task #646: the market gate's decision and whether the story is about India alone ("domestic") or the world ("global", D112) */
+  market?: Market; scope?: "global" | "domestic";
   reports?: DeskReport[]; timeline?: { steps: TimelineStep[]; more: number; moreText: string | null };
 }
 export interface DeskTotals { open: number; mediaItems24h: number; outlets24h: number; heldBack24h: number; heldBackText: string; updated: string | null; updatedText: string | null }
@@ -25,10 +42,13 @@ export interface DeskCounts {
   total: number; tabs: Chip[]; markets: Chip[]; corporate: Chip[]; countries: { code: string; name: string; n: number }[]; top20: number;
   outlets: { name: string; n: number }[]; drivers: (Named & { n: number })[]; sectors: (Named & { n: number })[]; importance: Chip[]; official: number;
   languages: (Named & { n: number })[]; top20Codes: string[]; totals: DeskTotals; asOf: string;
+  /** Part 17 (task #642, D95): Part 10's matched drivers and the NSE sectors they reach through Part 9's rules (a heat-map cell's link sets both) */
+  tagged?: (Named & { n: number })[]; reach?: (Named & { n: number })[];
 }
 
 /** The filters the address carries, exactly as the routes read them. */
-export const LIST_KEYS = ["market", "corporate", "country", "outlet", "driver", "sector", "lang"] as const;
+// tagged and reach (Part 17, task #642): a sector heat cell opens the desk on its driver's matched stories that reach its sector
+export const LIST_KEYS = ["market", "corporate", "country", "outlet", "driver", "sector", "lang", "tagged", "reach"] as const;
 export type ListKey = (typeof LIST_KEYS)[number];
 export const FILTER_KEYS = ["tab", ...LIST_KEYS, "importance", "official", "q", "hours"] as const;
 export const HOURS = [6, 24, 48, 72] as const;
@@ -103,5 +123,18 @@ export function ago(iso: string, now = Date.now()): string {
 /** Filled dots out of three for an importance level, with the words for a screen reader. */
 export const DOTS: Record<Level, number> = { high: 3, medium: 2, low: 1 };
 export const importanceText = (i: Importance) => `Importance ${i.label.toLowerCase()}, ${Math.round(i.score)} of 100`;
-export const partsText = (i: Importance) =>
-  `Official release ${i.parts.official} · Coverage ${i.parts.coverage} · India ${i.parts.india} · Recency ${i.parts.recency} = ${i.score} of 100`;
+export const partsText = (i: Importance) => i.parts.reach != null
+  ? `India reach ${i.parts.reach} · Market move ${i.parts.move ?? 0} · Coverage ${i.parts.coverage} · Recency ${i.parts.recency} · Official market event ${i.parts.official} = ${i.score} of 100`
+  : `Official release ${i.parts.official} · Coverage ${i.parts.coverage} · India ${i.parts.india} · Recency ${i.parts.recency} = ${i.score} of 100`;
+
+/** The footer's line on how importance is worked out (v2, D111) and how the World tab orders stories (D112). */
+export const IMPORTANCE_NOTE = "Only world news that moves a market and reaches an Indian sector or listed share is on the desk. Importance is worked out by FinLit from five parts, out of 100: how widely it reaches Indian sectors and shares (up to 35), the kind of market move it reports (up to 20), how many outlets carry it (up to 25), how recent its latest report is (up to 10, halving every 6 hours), and an official release that itself reports a market event (10). On the World tab a global story comes before a domestic one of the same level.";
+
+/** A reached sector's address: its Sector Pulse page where FinLit has one, else the desk filtered on that sector. */
+export const sectorHref = (x: Pick<ReachSector, "code" | "href">) => x.href || `/world?reach=${encodeURIComponent(x.code)}`;
+export const shareHref = (x: Pick<ReachShare, "symbol" | "href">) => x.href || `/stocks/${encodeURIComponent(x.symbol)}`;
+const VIA: Record<string, string> = { driver: "through the world driver", event: "through the event:", company: "named company", peer: "through the global peer", named: "named in the story" };
+/** "Oil, Gas & Consumable Fuels: through the world driver Crude oil" (the pane's line for one reached sector). */
+export const reachWhy = (x: ReachSector) => (x.via === "company" || x.via === "named" ? `${VIA[x.via]} ${x.why}` : `${VIA[x.via] || ""} ${x.why}`.trim());
+/** The gate's reason without its "kept: " or "dropped: " word, with a capital first letter. */
+export const reasonText = (m: Pick<Market, "reason">) => { const r = (m.reason || "").replace(/^(kept|dropped):\s*/, ""); return r ? r[0].toUpperCase() + r.slice(1) : ""; };
