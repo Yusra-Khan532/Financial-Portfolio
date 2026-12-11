@@ -272,6 +272,7 @@ NOT_READ: Dict[str, str] = {
     "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|blog|blog/:slug": "learning pages: lookup_glossary and get_insights_and_blogs read them",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
     "alerts|watchlist|holdings|mf-portfolio|etf-portfolio|portfolio": "the member's own lists: get_my_portfolio, get_my_funds and get_my_watchlists read them",
+    "world/alerts|world/digest": "the member's own Global Desk alerts and exposure digests (task #648): built from their saved feeds, holdings and watchlists, which get_my_portfolio and get_my_watchlists read; the stories themselves are on the Global Desk's pages",
     "stocks/:symbol|compare|graphs|graphs/advanced/:section|prism|prism/:symbol|premium/report|premium/report/:symbol": "company pages: get_company_card, get_company_section, get_finlit_prism and get_financials read them",
     "advanced-score-screener|sectors|sectors/rotation|superinvestors|superinvestors/name/:key|superinvestors/:key|macro|news|documents|timeline|research/stress-lab|research/stress-lab/:symbol|outlook|outlook/:symbol|dcf|reverse-valuation":
         "read by a dedicated tool (screen_by_finlit_score, get_sector_pulse, get_sector_rotation, get_superinvestors, get_india_economy, get_news_and_filings) or a registry page",
