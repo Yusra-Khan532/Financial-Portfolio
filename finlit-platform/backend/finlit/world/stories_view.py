@@ -82,7 +82,8 @@ def hidden_text(n: int) -> Optional[str]:
 
 _STORIES = """
 SELECT s.*, li.title AS lead_title, li.url AS lead_url, li.kind AS lead_kind, li.published_at AS lead_at, li.language AS lead_lang, li.translated AS lead_tl,
-       li.country AS lead_country, li.region AS lead_region, li.outlet_domain AS lead_domain,
+       li.country AS lead_country, li.region AS lead_region, li.outlet_domain AS lead_domain, li.outlet AS lead_item_outlet,
+       lv.vec AS lead_vec, lv.model AS lead_vec_model,
        COALESCE(li.outlet, ls.name) AS lead_outlet, ls.attribution AS lead_attribution, ls.id AS lead_source, ai.outlet AS anchor_outlet,
        COALESCE((SELECT json_agg(json_build_object('id', e.id, 'name', e.name, 'kind', e.kind, 'country', e.country, 'drivers', e.drivers,
                                                    'industry', e.codes->>'industry', 'nse', e.codes->>'nse', 'level', e.codes->>'level',
@@ -92,6 +93,7 @@ SELECT s.*, li.title AS lead_title, li.url AS lead_url, li.kind AS lead_kind, li
 FROM news_stories s
 JOIN news_items li ON li.id = s.lead_item
 JOIN world_sources ls ON ls.id = li.source_id
+LEFT JOIN news_item_vectors lv ON lv.item_id = s.lead_item
 LEFT JOIN news_items ai ON ai.id = s.anchor_item
 WHERE s.status IN ('open', 'closed') AND s.last_seen >= $1 AND NOT li.tip_flag
   AND ($2::bigint IS NULL OR s.id = $2) AND ($4::bigint[] IS NULL OR s.id = ANY($4::bigint[]))
@@ -222,7 +224,7 @@ async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int 
     if not rows:
         return []
     ctx = ctx or await desk.load_context(conn)
-    from . import market_gate
+    from . import gate_model, market_gate
     from .tag_data import SHOW_MIN
     tagged: Dict[int, List[Dict[str, Any]]] = {}
     strength: Dict[str, Dict[str, str]] = {}
@@ -262,9 +264,12 @@ async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int 
         s["reach"] = [{"code": c, "name": sec_names.get(c, c)} for c in sorted({c for t in tags for c in reach_of.get(t["code"], ())})]
         lead_cty = str(r.get("lead_country") or "").upper() or market_gate.tld_country(r.get("lead_domain"))
         srcs = list(dict.fromkeys([r.get("lead_source") or ""] + [m["source_id"] for m in mem if m.get("source_id")]))
-        s["market"] = market_gate.slim(market_gate.with_links(market_gate.decide(titles, ents + places, tags, strength, sources=srcs, official=bool(r.get("official")),
-                                                          india_outlet=lead_cty == "IN", outlet_country=lead_cty, names=names,
-                                                          outlet_domain=r.get("lead_domain") or ""), groups))
+        d = market_gate.decide(titles, ents + places, tags, strength, sources=srcs, official=bool(r.get("official")), india_outlet=lead_cty == "IN",
+                               outlet_country=lead_cty, names=names, outlet_domain=r.get("lead_domain") or "")
+        # task #646 stage 2 (D133-D136): the learned check on the lead headline's stored vector; a no-op without the model or the vector
+        d = gate_model.review(d, lead, r.get("lead_vec"), vec_model=r.get("lead_vec_model"), sources=srcs, official=bool(r.get("official")),
+                              outlet=r.get("lead_item_outlet") or "")
+        s["market"] = market_gate.slim(market_gate.with_links(d, groups))
         s["scope"] = desk.scope_of(s["countries"])
         s["leadSource"] = r.get("lead_source")
         out.append(s)
