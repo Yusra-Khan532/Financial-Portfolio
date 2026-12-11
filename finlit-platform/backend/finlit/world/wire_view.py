@@ -114,7 +114,8 @@ async def gate_rows(conn, rows: List[Dict[str, Any]], now: datetime) -> List[Dic
         ents = jsonx.loads(ents) if isinstance(ents, (str, bytes)) else (ents or [])
         cty = (r.get("source_region") or "").upper()
         d = market_gate.decide([r["title"]], ents, tags.get(int(r["story_id"] or 0), []), strength, sources=[r["source_id"]],
-                               official=r["kind"] == "official", india_outlet=cty == "IN", outlet_country=cty if len(cty) == 2 else "", names=names)
+                               official=r["kind"] == "official", india_outlet=cty == "IN", outlet_country=cty if len(cty) == 2 else "", names=names,
+                               outlet_domain=r.get("outlet_domain") or "")
         r["market"] = market_gate.slim(market_gate.with_links(d, groups))
     return rows
 

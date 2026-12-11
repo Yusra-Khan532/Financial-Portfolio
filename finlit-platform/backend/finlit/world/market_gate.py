@@ -77,10 +77,16 @@ def compiled() -> Dict[str, Any]:
     return {"notices": notices, "events": events, "launch": _norm(G.LAUNCH_WORDS), "scheme": _norm(G.SCHEME_WORDS), "mou": _norm(G.MOU_WORDS),
             "officials": _norm(G.KEEP_OFFICIALS), "cb": _norm(G.CB_WORDS), "cb_driver": pairs(G.CB_DRIVER), "market": pairs(G.MARKET_DRIVERS),
             "commodity": pairs(G.COMMODITY_DRIVERS), "sector_words": pairs(G.SECTOR_WORDS), "regulators": pairs(G.REGULATOR_SECTORS),
-            "peer_events": _norm(G.PEER_EVENTS), "us": _norm(COUNTRY_US), "in": _norm(COUNTRY_IN), "geo": _norm(G.GEO_MARKET_WORDS), "ai": _norm(G.AI_MARKET_WORDS), "peer_weak": _norm(G.PEER_WEAK_EVENTS),
+            "peer_events": _norm(G.PEER_EVENTS), "us_data": _norm(G.US_DATA_CUES), "c_hypo": _norm(G.COMMENTARY_HYPO),
+            "driver_avoid": {k: _norm(v) for k, v in G.DRIVER_AVOID.items()}, "us": _norm(COUNTRY_US), "in": _norm(COUNTRY_IN), "geo": _norm(G.GEO_MARKET_WORDS), "peer_weak": _norm(G.PEER_WEAK_EVENTS),
+            "ai_strong": _norm(G.AI_STRONG_WORDS), "ai_chip": _norm(G.AI_CHIP_WORDS), "ai_chip_pair": _norm(G.AI_CHIP_PAIR),
+            "ai_dc": _norm(G.AI_DC_WORDS), "ai_dc_pair": _norm(G.AI_DC_PAIR), "ai_share": _norm(G.AI_SHARE_WORDS),
             "foreign_rupee": _norm(G.FOREIGN_RUPEE_WORDS), "corp": _norm(G.CORP_CUES), "foreign_listing": _norm(FOREIGN_LISTING),
             "major": _norm(G.MAJOR_ECONOMIES), "currency": _norm(CURRENCY_WORDS), "move": _norm(G.MOVE_WORDS),
-            "peer_shares": _norm(G.PEER_SHARE_WORDS)}
+            "peer_shares": _norm(G.PEER_SHARE_WORDS), "peer_avoid": _norm(G.PEER_AVOID), "c_strong": _norm(G.COMMENTARY_STRONG), "value_moves": _norm(G.VALUE_MOVES),
+            "peer_chip_pair": _norm(G.PEER_CHIP_PAIR + G.AI_CHIP_PAIR), "cb_event": _norm(G.CB_EVENT_WORDS), "major_cb": _norm(G.MAJOR_CBS), "enso": _norm(("el nino", "el niño", "la nina", "la niña")),
+            "forecasters": _norm(G.FORECASTERS), "forecast_words": _norm(G.FORECAST_WORDS),
+            "peer_name_avoid": {k: _norm(v) for k, v in G.PEER_NAME_AVOID.items()}}
 
 
 def has(padded: str, phrase: str) -> bool:
@@ -185,11 +191,43 @@ def notice_of(padded: str, raw: Sequence[str], sources: Sequence[str], company: 
             hit = bool(any_of(padded, phrases)) or (bool(set(sources) & SPEAKER_SOURCES) and any(_SPEAKER.match(t or "") for t in raw[:1]))
         elif code == "opinion":
             hit = bool(any_of(padded, phrases)) or any(G.OPINION_HEAD.match(t or "") for t in raw[:1])
+        elif code == "commentary":
+            # a question counts only when it has no market move word ("Is the AI bubble about to burst?"; "Why is Caterpillar stock down?" is news)
+            ask = any("?" in (t or "") for t in raw[:1]) and not any_of(padded, c["move"])
+            hit = bool(any_of(padded, phrases)) or ask or any(G.COMMENTARY_HEAD.match(t or "") for t in raw[:1])
         else:
             hit = bool(any_of(padded, phrases))
         if hit:
             return code, label, code in G.HARD
     return None
+
+
+def share_move(padded: str) -> bool:
+    """A share's move in the headline: a share word with a move word within the next four words ("Nvidia shares fall", "stock gives back its
+    bump"); "Arctic Wolf shares more details" and "shares of China's NEV exports" are not."""
+    c = compiled()
+    ws = padded.split()
+    moves = set(w for w in c["move"] if " " not in w)
+    multi = [w for w in c["move"] if " " in w]
+    for i, w in enumerate(ws):
+        if w in ("shares", "stock", "stocks"):
+            nxt = ws[i + 1:i + 6]
+            if any(x in moves for x in nxt) or any(f" {m} " in " " + " ".join(nxt) + " " for m in multi):
+                return True
+    return False
+
+
+def ai_market(padded: str, raw: Sequence[str]) -> bool:
+    """Part 10's AI capex driver is market news only with market substance (task #646): a spending or earnings word or a money figure, a chip
+    word beside an export or supply word, a data-centre word beside a power or building word, or a share word beside a move word."""
+    c = compiled()
+    if any_of(padded, c["ai_strong"]) or any(G.MONEY.search(t or "") for t in raw):
+        return True
+    if any_of(padded, c["ai_chip"]) and any_of(padded, c["ai_chip_pair"]):
+        return True
+    if any_of(padded, c["ai_dc"]) and any_of(padded, c["ai_dc_pair"]):
+        return True
+    return bool(any_of(padded, c["ai_share"]) and any_of(padded, c["move"]))
 
 
 def _driver_sets(pairs, padded: str) -> List[str]:
@@ -240,12 +278,18 @@ def events_of(padded: str, raw: Sequence[str], flags: Mapping[str, Any]) -> List
         codes: List[str] = list(e.get("sectors") or ())
         code = e["code"]
         if code == "cb-rate-decision":
+            if not any_of(padded, c["major_cb"]) and not flags.get("@cb_source"):
+                continue                     # another central bank's decision reaches India only from its own release (MAJOR_CBS)
             drivers = _driver_sets(c["cb_driver"], padded) or list(G.CB_OTHER)
         elif code in G.DATA_DRIVERS:
             m = G.DATA_DRIVERS[code]
-            if not country and not flags.get("@major"):
+            cty = country
+            if not cty and not flags.get("@major") and not flags.get("@other") and flags.get("@outlet_cty") == "" \
+                    and any_of(padded, c["us_data"]):
+                cty = "US"                   # no country named, an outlet of no known country, a US data word (US_DATA_CUES)
+            if not cty and not flags.get("@major"):
                 continue                     # another economy's data reaches India only when it is a large one (MAJOR_ECONOMIES)
-            drivers = list(m.get(country) or m[""])
+            drivers = list(m.get(cty) or m[""])
         elif code == "market-move":
             drivers = _driver_sets(c["market"], padded) or list(G.MARKET_OTHER)
         elif e.get("commodity"):
@@ -261,6 +305,8 @@ def events_of(padded: str, raw: Sequence[str], flags: Mapping[str, Any]) -> List
             words_ = _sector_words(padded)
             if words_:
                 codes, drivers = words_, []
+        if code == G.AI_DRIVER and not ai_market(padded, raw):
+            continue                         # AI news without market substance (ai_market), as for Part 10's AI driver
         if not (drivers or codes):
             continue
         out.append({"code": code, "name": e["name"], "official": bool(e.get("official")), "drivers": drivers, "codes": codes, "words": hit[:3]})
@@ -281,7 +327,7 @@ def _join(names: Sequence[str], n: int = 4) -> str:
 
 def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), tagged: Sequence[Mapping[str, Any]] = (),
            reach: Optional[Mapping[str, Mapping[str, str]]] = None, sources: Sequence[str] = (), official: bool = False,
-           india_outlet: bool = False, outlet_country: str = "", names: Optional["NameIndex"] = None) -> Dict[str, Any]:
+           india_outlet: bool = False, outlet_country: str = "", names: Optional["NameIndex"] = None, outlet_domain: str = "") -> Dict[str, Any]:
     """The gate's decision for one story (or one wire item): kept or dropped, the reason, and what it reaches.
 
     titles      the lead headline first, then the other English headlines of the story
@@ -294,6 +340,8 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     outlet_country  the lead outlet's or publisher's country (ISO alpha-2), when known
     names       the Indian listed companies by the first words of their names (NameIndex), to find a company Part 2's careful matcher leaves out
                 ("Trident shares jump", "Aurionpro wins order"); read only beside a company event's words
+    outlet_domain  the lead report's outlet's web address (host), when known: an item of a commentary outlet (COMMENTARY_OUTLETS) is read as
+                commentary
     """
     reach = seed_reach() if reach is None else reach
     raw = [_TICKER.sub(" ", t) for t in titles if t]       # "(NASDAQ:TSLA)" names a share's exchange, not a market move
@@ -306,7 +354,9 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     if corp_cue and names is not None:
         have = {e["id"] for e in shares_e}
         shares_e += [_ent(e) for e in names.find(raw[:1]) if e["id"] not in have]
-    peers_e = [e for e in ents if e["id"] in G.PEERS]
+    peers_e = [e for e in ents if e["id"] in G.PEERS and not any_of(padded, c["peer_name_avoid"].get(e["id"], ()))]
+    money = any(G.MONEY.search(t or "") for t in raw)
+    sized = any(G.MOVE_FIGURE.search(t or "") for t in raw)
     named_sectors = [e for e in ents if e["kind"] == "sector"]
     india_named = bool(any_of(padded, c["in"])) or any(e["id"] in ("cty:IN", "cur:INR") or (e["country"] == "IN" and e["kind"] not in ("place",))
                                                        for e in ents)
@@ -320,11 +370,18 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     flags = {"@india": india_named or india_outlet, "@india_named": india_named, "@india_ipo": india_named or (india_outlet and not foreign_named),
              "@us": us, "@num": any(G.NUMBER.search(t) for t in raw), "@major": bool(any_of(padded, c["major"])),
              "@cb": bool(any_of(padded, c["cb"])) or any(e["kind"] == "central_bank" for e in ents) or bool(set(sources) & CB_SOURCES),
+             "@cb_source": bool(set(sources) & CB_SOURCES),
              # a data story with no country named is read as its outlet's country's, unless another country is named ("Australia unveils ...")
-             "@outlet_cty": "" if other_country else (outlet_country or "").upper()}
+             "@outlet_cty": "" if other_country else (outlet_country or "").upper(), "@other": other_country}
     strong = [w for w in any_of(padded, c["peer_events"]) if w not in c["peer_weak"]]
-    weak_ok = bool(any_of(padded, c["peer_weak"])) and (any(G.NUMBER.search(t) for t in raw) or bool(any_of(padded, c["move"])))
-    peer_event = bool(strong) or weak_ok or bool(any_of(padded, c["peer_shares"]) and any_of(padded, c["move"]))
+    if any_of(padded, c["forecasters"]) and any_of(padded, c["forecast_words"]):
+        peers_e = [e for e in peers_e if e["id"] not in G.BANK_PEERS]     # the bank is the analyst here, not the story
+    weak_ok = bool(any_of(padded, c["peer_weak"])) and (money or (sized and bool(any_of(padded, c["move"]))))
+    # a value move in money is a share move too ("Nvidia set to erase $952 billion jump")
+    chips = bool(any_of(padded, c["ai_chip"]) and any_of(padded, c["peer_chip_pair"]))
+    peer_event = bool(strong) or weak_ok or share_move(padded) or (money and bool(any_of(padded, c["value_moves"]))) or chips
+    if (any_of(padded, c["peer_avoid"]) or any(G.FAR_YEAR.search(t or "") for t in raw)) and not (sized and share_move(padded)):
+        peer_event = False                   # a layoff, a hearing or a far-off target is not a peer's market event (PEER_AVOID, FAR_YEAR)
     company = bool(shares_e) or (bool(peers_e) and peer_event)
     events = events_of(padded, raw, flags)
     # A routine notice is read from the lead headline: one explainer among a story's twelve reports does not make the story a notice.
@@ -342,16 +399,49 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     # A war or security report that Part 10 reads only as a geopolitical shock reaches a market when it names one (GEO_MARKET_WORDS).
     if tagged and all(t.get("code") == "geopolitical-shock" for t in tagged) and not any_of(padded, c["geo"]):
         tagged = []
-    # Part 10's AI capex driver reaches a market only beside a market or spending word (AI_MARKET_WORDS), like the geopolitical one.
-    if not any_of(padded, c["ai"]):
+    # Part 10's AI capex driver reaches a market only with market substance (ai_market), like the geopolitical one.
+    if not ai_market(padded, raw):
         tagged = [t for t in tagged if t.get("code") != G.AI_DRIVER]
+    # a campaign or a hardship story is not the driver's data (DRIVER_AVOID)
+    tagged = [t for t in tagged if not any_of(padded, c["driver_avoid"].get(t.get("code"), ()))]
     # India's own economy drivers reach a story about India only (INDIA_ONLY_DRIVERS).
     if not flags["@india"]:
-        tagged = [t for t in tagged if t.get("code") not in G.INDIA_ONLY_DRIVERS]
-    if not notice and any(G.VIDEO.match(t or "") for t in raw[:1]):
+        # El Nino and La Nina are the monsoon's risk wherever they are reported
+        keep = {"monsoon"} if any_of(padded, c["enso"]) else set()
+        tagged = [t for t in tagged if t.get("code") not in G.INDIA_ONLY_DRIVERS or t.get("code") in keep]
+    if (not notice or not notice[2]) and any(G.VIDEO.search(t or "") for t in raw[:1]):
         notice = ("video", "a video or live page", True)
     base = {"rules": G.VERSION, "notice": None, "event": None, "events": [], "drivers": [], "sectors": [], "shares": [], "officialEvent": False, "move": 0.0}
 
+    # A commentary, preview or explainer stays only beside a market figure or a fresh market event (COMMENTARY_KEEPS); otherwise it is dropped
+    # even beside a market event's words ("What to expect from the Fed" is not the decision; "Fed cuts rates: what it means" is).
+    lead = padded_words(raw[:1])
+    host = (outlet_domain or "").lower().removeprefix("www.")
+    if host and any(host == d or host.endswith("." + d) for d in G.COMMENTARY_OUTLETS) and (not notice or not notice[2]) \
+            and not any(G.NEWS_TICKER.search(t or "") for t in raw[:1]):
+        notice = ("commentary", "a commentary, preview or explainer without a market figure", False, "outlet")
+    # a central bank's meeting or decision named in the headline is a fresh market event; "What to expect from the Fed" alone is not
+    cb_event = flags["@cb"] and bool(any_of(lead, c["cb_event"]))
+    sized = any(G.MOVE_FIGURE.search(t or "") for t in raw[:1])
+    forecast = bool(any_of(lead, c["forecasters"]) and any_of(lead, c["forecast_words"]))
+    # an Indian company's news stays for its own checks; a broker's call on India's market is the desk's own news ("Macquarie sees Nifty at 29,000")
+    if forecast and not sized and not shares_e and not india_named and (not notice or not notice[2]):
+        notice = ("forecast", "a bank's or analyst's forecast or call", True)
+    elif notice and not notice[2] and any_of(lead, c["c_hypo"]):
+        # a hypothetical or a trading plan, as commentary or a question: only the size of a move keeps it (COMMENTARY_HYPO)
+        notice = None if sized else ("commentary", "a commentary, preview or explainer without a market figure", True)
+    elif notice and notice[0] == "commentary":
+        if len(notice) > 3:                  # a commentary outlet: a market figure, a fresh event or a share move keeps it
+            fresh = sized or cb_event or share_move(lead) or any(ev["code"] in G.COMMENTARY_KEEPS for ev in events)
+        elif any_of(lead, c["c_strong"]) or any(G.COMMENTARY_STRONG_HEAD.match(t or "") for t in raw[:1]):
+            fresh = sized or cb_event or any(ev["code"] in G.COMMENTARY_DATA for ev in events)
+        else:
+            fresh = (sized or cb_event or any(ev["code"] in G.COMMENTARY_KEEPS for ev in events)
+                     or any(G.MONEY.search(t or "") for t in raw[:1]))
+        notice = None if fresh else (notice[0], notice[1], True)
+    # A household angle on another country's news is left out always; on India's, unless the story reports a market event (a soft notice).
+    if notice and notice[0] == "household" and not flags["@india"]:
+        notice = (notice[0], notice[1], True)
     if notice and (notice[2] or not events):
         why = f"{notice[1]}, no market event" if not events else f"{notice[1]}"
         return {**base, "kept": False, "code": "notice", "notice": notice[0], "reason": f"dropped: {why}"}
@@ -378,7 +468,7 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
             for sc, strength in reach[d].items():
                 add(sc, STRENGTH_W.get(strength, 0.5) * min(1.0, float(t.get("score") or 1.0) + 0.2), "driver", names.get(d, d))
     if drivers_used:
-        reached = [x["name"] for x in sorted(sectors.values(), key=lambda x: (-x["weight"], x["code"]))]
+        reached = [x["name"] for x in _order(sectors, padded)]
         paths.append(f"driver {_join([names.get(d, d) for d in drivers_used], 2)} → {_join(reached)}")
     # 3. market events
     ev_used = []
@@ -393,7 +483,7 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
             ev_used.append(ev)
     if ev_used and not drivers_used:
         ev = ev_used[0]
-        reached = [x["name"] for x in sorted(sectors.values(), key=lambda x: (-x["weight"], x["code"]))]
+        reached = [x["name"] for x in _order(sectors, padded)]
         if reached:
             paths.append(f"market event: {ev['name']} → {_join(reached)}")
     # 4. companies and peers
@@ -434,7 +524,7 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
             why = f"names {peers_e[0]['name']} without a result, deal or output"
         return {**base, "kept": False, "code": "none", "reason": f"dropped: no market link ({why})"}
 
-    ordered = sorted(sectors.values(), key=lambda s: (-s["weight"], s["code"]))
+    ordered = _order(sectors, padded)
     first = paths[0] if paths else "reaches " + _join([s["name"] for s in ordered])
     via = "driver" if drivers_used else "event" if ev_used else "company" if shares_e else "peer"
     off_event = bool(official and any(ev["official"] for ev in ev_used))
@@ -443,7 +533,15 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
             "events": [{"code": ev["code"], "name": ev["name"]} for ev in ev_used],
             "drivers": drivers_used, "sectors": [{k: v for k, v in s.items()} for s in ordered], "shares": shares,
             "officialEvent": off_event, "peers": peer_used,
-            "move": move_of(ev_used, [t for t in tagged if t.get("code") in drivers_used], bool(shares or peer_used), raw, padded)}
+            "move": move_of(ev_used, [t for t in tagged if t.get("code") in drivers_used], bool(shares or peer_used), raw, padded),
+            "sized": sized_move(raw, padded)}
+
+
+def _order(sectors: Mapping[str, Mapping[str, Any]], padded: str) -> List[Mapping[str, Any]]:
+    """The sectors strongest first (task #646): a sector the headline names itself ("chipmakers", "steel") leads, then the rule's strength,
+    so a China chip-curbs story shows IT and electronics before a tariff's textiles."""
+    direct = {s[0] for s in (sector_of(code) for code in _sector_words(padded)) if s}
+    return sorted(sectors.values(), key=lambda s: (s["code"] not in direct, -s["weight"], s["code"]))
 
 
 _FIGURE = re.compile(r"\d[\d,.]*\s?(?:%|per\s?cent|pts|points|bps|basis points)|(?:₹|\$|€|£|rs\.?\s?)\s?\d", re.I)
@@ -454,8 +552,12 @@ def move_of(events: Sequence[Mapping[str, Any]], tagged: Sequence[Mapping[str, A
     score times MOVE_DRIVER) and a company's own news (MOVE_COMPANY), plus MOVE_FIGURE_BONUS when a headline gives the size of a move."""
     m = max([G.MOVE_POWER.get(str(ev.get("code")), 0.6) for ev in events]
             + [G.MOVE_DRIVER * min(1.0, float(t.get("score") or 0.0)) for t in tagged] + ([G.MOVE_COMPANY] if company else []) + [0.0])
-    sized = any(_FIGURE.search(t or "") for t in raw) and bool(any_of(padded, compiled()["move"]))
-    return round(min(1.0, m + (G.MOVE_FIGURE_BONUS if sized and m else 0.0)), 2)
+    return round(min(1.0, m + (G.MOVE_FIGURE_BONUS if sized_move(raw, padded) and m else 0.0)), 2)
+
+
+def sized_move(raw: Sequence[str], padded: str) -> bool:
+    """A headline gives the size of a market move: a figure beside a move word ("Rupee rises 2%", "Dow drops 1,500 points")."""
+    return any(_FIGURE.search(t or "") for t in raw) and bool(any_of(padded, compiled()["move"]))
 
 
 def reaches_text(d: Mapping[str, Any]) -> Optional[str]:
@@ -574,7 +676,7 @@ class NameIndex:
 
 def slim(d: Mapping[str, Any]) -> Dict[str, Any]:
     """The decision as the desk's shared copy keeps it on a story (at most 8 sectors and 8 shares)."""
-    keep = ("kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "rules")
+    keep = ("kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "sized", "rules")
     out = {k: d.get(k) for k in keep}
     out["sectors"] = [{k: x.get(k) for k in ("code", "name", "weight", "via", "why", "industry", "href")} for x in (d.get("sectors") or ())[:8]]
     out["shares"] = [{k: x.get(k) for k in ("symbol", "name", "sector", "via", "href")} for x in (d.get("shares") or ())[:8]]
@@ -609,6 +711,7 @@ REASON_LABEL["none"] = "no market link"
 REASON_LABEL["foreign-remedy"] = "a US trade-remedy or patent notice on another country's goods"
 REASON_LABEL["press-release"] = "a company press release or filing without a global peer"
 REASON_LABEL["foreign-currency"] = "another country's rupee or currency market"
+REASON_LABEL["forecast"] = "a bank's or analyst's forecast or call"
 
 
 __all__ = ["decide", "slim", "with_links", "tld_country", "move_of", "NameIndex", "seed_reach", "reaches_text", "summary", "events_of", "notice_of", "padded_words", "REASON_LABEL"]

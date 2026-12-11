@@ -52,8 +52,10 @@ export const LIST_KEYS = ["market", "corporate", "country", "outlet", "driver", 
 export type ListKey = (typeof LIST_KEYS)[number];
 export const FILTER_KEYS = ["tab", ...LIST_KEYS, "importance", "official", "q", "hours"] as const;
 export const HOURS = [6, 24, 48, 72] as const;
-export const DESK_LINE = "World news grouped into stories and ranked for India: official releases first, then how widely a story is covered, how it touches India and how recent it is.";
-export const DESK_HEAD = "World news grouped into stories and ranked for India, official releases first.";   // task #631: the header's line, two lines on a phone; DESK_LINE stays the page's search description
+// Task #646 (D111): the ranking is importance v2 (an official release is 10 of 100 points), so neither line says "official releases first";
+// both name the ranking's parts. DESK_HEAD (task #631) is the header's line, two lines on a phone; DESK_LINE stays the page's search description.
+export const DESK_LINE = "Market-moving world news, ranked by how a story reaches Indian sectors and shares, then its market move, how widely it is covered and how recent it is.";
+export const DESK_HEAD = "Market-moving world news, ranked by how it reaches Indian sectors and shares.";
 export const DISCLAIMER = "FinLit's Global Desk describes world events and how they are reported. It is not a recommendation. Information only, not investment advice.";
 export const AI_NOTE = "A one-line summary marked \"AI-assisted\" was written with FinLit's AI writing help from the outlets' headlines only, checked against FinLit's no-advice word list, and not reviewed by a person; otherwise the line of facts FinLit holds is shown.";
 export const MEDIA_NOTE = "Each outlet's report shows its own headline, its name, the time and a link to read it at the publisher; FinLit never copies an article's text.";

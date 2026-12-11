@@ -144,6 +144,13 @@ OUTLETS: Dict[str, Tuple[str, str]] = {
 # last day. Read every 30 minutes (the register's refresh), one search at a time.
 IN_EDITION = ("en-IN", "IN", "IN:en")
 US_EDITION = ("en-US", "US", "US:en")
+# The US-edition searches for the global peers ask only for market substance (task #646, D110): a peer's results, guidance, share move, deal,
+# capex, output, plant, sanctions or tariffs. Asked for the company's name alone, Google News answered mostly its products, city news and
+# lawsuits ("Amazon delivery robot spotted in Austin"), which the market gate then had to leave out.
+# "stock" and "shares" alone brought in "Is Amazon stock a buy?" pieces, so a share move is asked for in words, and opinion and prediction
+# pieces are excluded in the query (" -opinion -prediction").
+_MARKET_TERMS = ("(earnings OR revenue OR guidance OR capex OR billion OR output OR production OR plant OR sanctions OR tariffs OR exports OR "
+                 "\"shares fall\" OR \"shares rise\" OR \"stock falls\" OR \"stock rises\" OR slump OR surge)")
 SEARCHES: Tuple[Tuple[str, str, str, Tuple[str, str, str]], ...] = (
     ("india", "Indian markets", "Sensex OR Nifty OR \"Indian stock market\"", IN_EDITION),
     ("fii", "Foreign investors in India", "FII OR FPI India equities", IN_EDITION),
@@ -153,12 +160,12 @@ SEARCHES: Tuple[Tuple[str, str, str, Tuple[str, str, str]], ...] = (
     ("china", "China economy and markets", "China economy OR \"China stocks\"", IN_EDITION),
     ("global", "Global economy", "\"global economy\" OR recession OR inflation", IN_EDITION),
     ("trade", "Tariffs and trade", "tariffs OR \"trade deal\" India", IN_EDITION),
-    ("us_tech", "US technology", "Nvidia OR Apple OR Microsoft OR \"tech stocks\"", US_EDITION),
-    ("us_banks", "US banks and finance", "JPMorgan OR \"bank stocks\" OR \"Goldman Sachs\"", US_EDITION),
-    ("us_energy", "US energy", "Exxon OR Chevron OR \"energy stocks\"", US_EDITION),
-    ("us_health", "US healthcare", "\"Eli Lilly\" OR UnitedHealth OR \"healthcare stocks\"", US_EDITION),
-    ("us_consumer", "US consumer", "Amazon OR Walmart OR \"consumer stocks\"", US_EDITION),
-    ("us_industrials", "US industrials", "Boeing OR Caterpillar OR \"industrial stocks\"", US_EDITION),
-    ("us_auto", "Electric vehicles and autos", "Tesla OR \"electric vehicles\" OR \"auto stocks\"", US_EDITION),
+    ("us_tech", "US technology", "(Nvidia OR Apple OR Microsoft OR \"tech stocks\") " + _MARKET_TERMS + " -opinion -prediction", US_EDITION),
+    ("us_banks", "US banks and finance", "(JPMorgan OR \"bank stocks\" OR \"Goldman Sachs\") " + _MARKET_TERMS + " -opinion -prediction", US_EDITION),
+    ("us_energy", "US energy", "(Exxon OR Chevron OR \"energy stocks\") " + _MARKET_TERMS + " -opinion -prediction", US_EDITION),
+    ("us_health", "US healthcare", "(\"Eli Lilly\" OR UnitedHealth OR \"healthcare stocks\") " + _MARKET_TERMS + " -opinion -prediction", US_EDITION),
+    ("us_consumer", "US consumer", "(Amazon OR Walmart OR \"consumer stocks\") " + _MARKET_TERMS + " -opinion -prediction", US_EDITION),
+    ("us_industrials", "US industrials", "(Boeing OR Caterpillar OR \"industrial stocks\") " + _MARKET_TERMS + " -opinion -prediction", US_EDITION),
+    ("us_auto", "Electric vehicles and autos", "(Tesla OR \"electric vehicles\" OR \"auto stocks\") " + _MARKET_TERMS + " -opinion -prediction", US_EDITION),
     ("us_crypto", "Crypto", "Bitcoin OR crypto", US_EDITION),
 )

@@ -263,7 +263,8 @@ async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int 
         lead_cty = str(r.get("lead_country") or "").upper() or market_gate.tld_country(r.get("lead_domain"))
         srcs = list(dict.fromkeys([r.get("lead_source") or ""] + [m["source_id"] for m in mem if m.get("source_id")]))
         s["market"] = market_gate.slim(market_gate.with_links(market_gate.decide(titles, ents + places, tags, strength, sources=srcs, official=bool(r.get("official")),
-                                                          india_outlet=lead_cty == "IN", outlet_country=lead_cty, names=names), groups))
+                                                          india_outlet=lead_cty == "IN", outlet_country=lead_cty, names=names,
+                                                          outlet_domain=r.get("lead_domain") or ""), groups))
         s["scope"] = desk.scope_of(s["countries"])
         s["leadSource"] = r.get("lead_source")
         out.append(s)

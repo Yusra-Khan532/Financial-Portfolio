@@ -28,7 +28,7 @@ EXEMPT_TEXTS = {
 _GATE_LOOKS_FOR = "a phrase the market gate looks for in third-party headlines to leave the story off the desk (task #646, D109); never shown"
 EXEMPT_TEXTS.update({("finlit/world/gate_data.py", s): _GATE_LOOKS_FOR for s in (
     "all you need to know", "would not buy", "should you buy", "what you should know", "what investors need to know", "analysts are bullish",
-    "analysts are bearish", "stocks to buy", "stocks to watch", "buy sell swap")})
+    "analysts are bearish", "stocks to buy", "stocks to watch", "buy sell swap", "set to fall", "set to rise")})
 
 
 def _exempt(rel, s, name):

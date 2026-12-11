@@ -18,7 +18,7 @@ const HEADS: [string, string, string][] = [   // page, file, the header's line
   ["/world/drivers", "pages/WorldDrivers.tsx", "How world and India drivers reach Indian sectors: channel, direction and why."],
   ["/world/gauges", "pages/WorldGauges.tsx", "Gauges FinLit works out from public sources, each with its inputs to check."],
   ["/world/markets", "pages/WorldMarkets.tsx", "World indices, US futures, currencies, rates, commodities and crypto, sourced."],
-  ["/world (Global Desk)", "lib/worldDesk.ts", "World news grouped into stories and ranked for India, official releases first."],
+  ["/world (Global Desk)", "lib/worldDesk.ts", "Market-moving world news, ranked by how it reaches Indian sectors and shares."],
   ["/world/sources", "pages/WorldSources.tsx", "Every Global Desk source: its use, whether it is working, and its backups."],
   ["/xirr-calculator", "pages/XirrCalculator.tsx", "The yearly return on money put in and taken out on different dates."],
 ];

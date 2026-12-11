@@ -659,6 +659,8 @@ FOREIGN_COMPANIES = (
     _xco("tsmc", "TSMC", "TW", ("Taiwan Semiconductor Manufacturing", "Taiwan Semiconductor"), (), "TSMC", ("ai-capex",)),
     _xco("samsung", "Samsung Electronics", "KR", ("Samsung",), (), "Samsung Electronics"),
     _xco("intel", "Intel", "US", (), (), "Intel"),
+    _xco("broadcom", "Broadcom", "US", ("AVGO",), (), "Broadcom", ("ai-capex",)),
+    _xco("amd", "AMD", "US", ("Advanced Micro Devices", {"t": "AMD", "case": True}), (), "AMD", ("ai-capex",)),
     _xco("qualcomm", "Qualcomm", "US", ("QCOM",), (), "Qualcomm", ("ai-capex",)),
     _xco("sony", "Sony Group", "JP", ({"t": "Sony", "case": True},), (), "Sony"),
     _xco("volkswagen", "Volkswagen Group", "DE", ("Volkswagen", "VW Group", {"t": "VW", "ctx": ("cars", "carmaker", "skoda", "audi", "porsche", "recall", "@corp")}), (), "Volkswagen Group"),
