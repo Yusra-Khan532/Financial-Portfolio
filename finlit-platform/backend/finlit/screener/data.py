@@ -441,6 +441,10 @@ async def _score_rows(store, symbols: Optional[List[str]] = None, since: Optiona
         args = [symbols]
     async with store.pool.acquire() as conn:
         rows = await conn.fetch(sql + " ORDER BY symbol, (statement = 'consolidated') DESC, updated_at DESC", *args)
+    return await asyncio.to_thread(_plain_by_symbol, rows)   # 11 Dec 2026: every company's row made plain in a worker thread, not on the event loop
+
+
+def _plain_by_symbol(rows: Any) -> Dict[str, dict]:
     return {r["symbol"]: _plain(r) for r in rows}
 
 
@@ -450,8 +454,11 @@ async def _listing(store, state: dict) -> None:
         light = await conn.fetch("SELECT c.symbol, c.name, c.sector, c.industry FROM companies c "
                                  "WHERE NOT EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol")
         lq = await conn.fetch(f"SELECT symbol, {', '.join(QUOTE_COLS)} FROM listing_quotes")  # nosec B608 - fixed column names
-    state["light"] = {r["symbol"]: _plain(r) for r in light}
-    state["lq"] = {r["symbol"]: {k: v for k, v in _plain(r).items() if k != "symbol"} for r in lq}
+    state["light"], state["lq"] = await asyncio.to_thread(_listing_maps, light, lq)
+
+
+def _listing_maps(light: Any, lq: Any) -> Tuple[Dict[str, dict], Dict[str, dict]]:
+    return {r["symbol"]: _plain(r) for r in light}, {r["symbol"]: {k: v for k, v in _plain(r).items() if k != "symbol"} for r in lq}
 
 
 async def _extras(store, state: dict) -> None:
@@ -467,7 +474,7 @@ async def _extras(store, state: dict) -> None:
             move[r["symbol"]] = float(r["d"])
     state["mem"], state["move"] = mem, move
     try:        # FinLit Prism (Gold): the newest stored rating of every company, the small card only (prism_screen); refreshed with the other day-at-a-time rows
-        state["prism"] = prism_screen.cards(await store.prism_cards(None))
+        state["prism"] = await asyncio.to_thread(prism_screen.cards, await store.prism_cards(None))
     except Exception:   # nosec B110 - no Prism ratings yet (or the table is missing): the Prism columns stay empty, every other figure is unaffected
         state.setdefault("prism", {})
     await _listing(store, state)

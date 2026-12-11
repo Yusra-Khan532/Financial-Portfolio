@@ -320,9 +320,10 @@ async def _load(app) -> dict:
         rows = await conn.fetch(
             "SELECT DISTINCT ON (symbol) symbol, as_of, extra->'holders' AS holders, premium_at FROM ownership_insights "
             "WHERE premium_state = 'ok' AND extra ? 'holders' ORDER BY symbol, (statement = 'consolidated') DESC", timeout=BUILD_QUERY_TIMEOUT)
-        names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, name FROM companies")}
-        quotes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, market_cap, traded_at FROM listing_quotes")}
-        classes = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, industry, sector FROM company_classification WHERE symbol IS NOT NULL")}
+        name_rows = await conn.fetch("SELECT symbol, name FROM companies")
+        quote_rows = await conn.fetch("SELECT symbol, market_cap, traded_at FROM listing_quotes")
+        class_rows = await conn.fetch("SELECT symbol, industry, sector FROM company_classification WHERE symbol IS NOT NULL")
+    names, quotes, classes = await asyncio.to_thread(_maps, name_rows, quote_rows, class_rows)   # 11 Dec 2026: three maps of every company, built off the event loop
     total = await pool.fetchval("SELECT count(*) FROM companies")
     # 11 Dec 2026 (workspace #542, /api/superinvestors/tracked 9 s, then a 503 after 35 s): reading every company's holder list, grouping it by name
     # and the tracked builds are seconds of pure Python on the small server; they ran on the website's one event loop, so while the hourly rebuild
@@ -337,6 +338,10 @@ async def _load(app) -> dict:
     traded = [q["traded_at"] for q in quotes.values() if q.get("traded_at")]
     out["pricesAt"] = max(traded).isoformat() if traded else None
     return out
+
+
+def _maps(name_rows, quote_rows, class_rows):
+    return ({r["symbol"]: r["name"] for r in name_rows}, {r["symbol"]: dict(r) for r in quote_rows}, {r["symbol"]: dict(r) for r in class_rows})
 
 
 def _base(rows, names, quotes, classes):

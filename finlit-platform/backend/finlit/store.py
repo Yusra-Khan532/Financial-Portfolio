@@ -1274,6 +1274,17 @@ class Store:
             cached = [None, None, None]
         if cached[0] is not None and cached[1] is not None:
             return cached[0], cached[1], cached[2].decode()
+        lock = self.__dict__.setdefault("_search_lock", asyncio.Lock())
+        async with lock:    # one build at a time: visitors who arrive meanwhile get that build's copy instead of starting another
+            try:
+                cached = await self.redis.hmget(SEARCH_KEY, ["body", "gzip", "etag"])
+                if cached[0] is not None and cached[1] is not None:
+                    return cached[0], cached[1], cached[2].decode()
+            except aioredis.RedisError:
+                pass
+            return await self._build_search_index()
+
+    async def _build_search_index(self) -> Tuple[bytes, bytes, str]:
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
                 """SELECT c.symbol, c.name, c.nse_code, c.bse_code,
@@ -1292,37 +1303,8 @@ class Store:
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
                    ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""")  # biggest companies first: the order of the list is the ranking the search shows
-        counts: dict = {}
-        for r in rows:
-            if r["sector"]:
-                counts[r["sector"]] = counts.get(r["sector"], 0) + 1
-        sectors = sorted(counts, key=lambda k: (-counts[k], k))      # code 0 = the sector with most companies
-        code = {name: i for i, name in enumerate(sectors)}
-        # task #336: each company's NSE industry (NSE's quote pages, the classification Sector Pulse groups by), as a table of names and a code per row
-        from .taxonomy import quote_pages
-        nse_ind = quote_pages()
-        ind_of = [nse_ind.get(str(r["symbol"]).upper()) or nse_ind.get(str(r["nse_code"] or "").upper()) for r in rows]
-        icount: dict = {}
-        for v in ind_of:
-            if v:
-                icount[v] = icount.get(v, 0) + 1
-        industries = sorted(icount, key=lambda k: (-icount[k], k))
-        icode = {name: i for i, name in enumerate(industries)}
-        ind = [icode.get(v, -1) if v else -1 for v in ind_of]     # -1: industry not known
-        out, sec, mc, isin, bse_id = [], [], [], [], []
-        for r in rows:
-            isin.append(r["isin"] or "")
-            bid = (r["bse_id"] or "").strip().upper()
-            bse_id.append(bid if bid and bid not in (r["symbol"], r["nse_code"], r["bse_code"]) else "")   # only when it adds a name the row lacks      # the current ISIN: the exchanges' (NSE, else BSE), else the funds' disclosure files ("" when none knows it); task #128
-            row = [r["symbol"], r["name"], r["bse_code"], int(r["ready"])]
-            if r["nse_code"] and r["nse_code"] != r["symbol"]:
-                row.append(r["nse_code"])
-            out.append(row)
-            sec.append(code.get(r["sector"], -1))                       # -1: sector not known
-            mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
-        body = dumps({"fields": ["symbol", "name", "bse", "ready", "nse"], "rows": out, "sectors": sectors, "sec": sec, "mc": mc, "isin": isin, "bseId": bse_id,
-                      "industries": industries, "ind": ind})
-        packed = gzip.compress(body, compresslevel=9, mtime=0)
+        # 11 Dec 2026 (website-wide stalls): the list's shaping, its JSON and the level-9 gzip run in a worker thread, not on the event loop
+        body, packed = await asyncio.to_thread(_search_body, rows)
         etag = etag_for(body)
         try:
             await self.redis.hset(SEARCH_KEY, mapping={"body": body, "gzip": packed, "etag": etag.encode()})
@@ -1415,3 +1397,41 @@ class Store:
         except Exception:  # pragma: no cover
             log.exception("redis ping failed")
         return status
+
+
+def _search_body(rows) -> Tuple[bytes, bytes]:
+    """The search list's JSON and its gzip copy from the companies query (runs in a worker thread: Store.search_index)."""
+    from .looplag import off_loop
+    off_loop("search index body")
+    counts: dict = {}
+    for r in rows:
+        if r["sector"]:
+            counts[r["sector"]] = counts.get(r["sector"], 0) + 1
+    sectors = sorted(counts, key=lambda k: (-counts[k], k))      # code 0 = the sector with most companies
+    code = {name: i for i, name in enumerate(sectors)}
+    # task #336: each company's NSE industry (NSE's quote pages, the classification Sector Pulse groups by), as a table of names and a code per row
+    from .taxonomy import quote_pages
+    nse_ind = quote_pages()
+    ind_of = [nse_ind.get(str(r["symbol"]).upper()) or nse_ind.get(str(r["nse_code"] or "").upper()) for r in rows]
+    icount: dict = {}
+    for v in ind_of:
+        if v:
+            icount[v] = icount.get(v, 0) + 1
+    industries = sorted(icount, key=lambda k: (-icount[k], k))
+    icode = {name: i for i, name in enumerate(industries)}
+    ind = [icode.get(v, -1) if v else -1 for v in ind_of]     # -1: industry not known
+    out, sec, mc, isin, bse_id = [], [], [], [], []
+    for r in rows:
+        isin.append(r["isin"] or "")
+        bid = (r["bse_id"] or "").strip().upper()
+        bse_id.append(bid if bid and bid not in (r["symbol"], r["nse_code"], r["bse_code"]) else "")   # only when it adds a name the row lacks      # the current ISIN: the exchanges' (NSE, else BSE), else the funds' disclosure files ("" when none knows it); task #128
+        row = [r["symbol"], r["name"], r["bse_code"], int(r["ready"])]
+        if r["nse_code"] and r["nse_code"] != r["symbol"]:
+            row.append(r["nse_code"])
+        out.append(row)
+        sec.append(code.get(r["sector"], -1))                       # -1: sector not known
+        mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
+    body = dumps({"fields": ["symbol", "name", "bse", "ready", "nse"], "rows": out, "sectors": sectors, "sec": sec, "mc": mc, "isin": isin, "bseId": bse_id,
+                  "industries": industries, "ind": ind})
+    packed = gzip.compress(body, compresslevel=9, mtime=0)
+    return body, packed

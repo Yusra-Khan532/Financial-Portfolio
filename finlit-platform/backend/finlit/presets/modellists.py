@@ -153,7 +153,8 @@ async def load(store, symbols: Iterable[str], as_of: date, sector: Dict[str, Dic
     except Exception:
         log.warning("the candles were not read: Strong stocks in healthy sectors and the broad market line stay blank tonight", exc_info=True)
         return {}
-    return build(series, sector, as_of)
+    import asyncio
+    return await asyncio.to_thread(build, series, sector, as_of)   # 11 Dec 2026: every company's year of candles is counted in a worker thread, not on the event loop
 
 
 def stale(sectors_day: Optional[str], as_of: date) -> bool:

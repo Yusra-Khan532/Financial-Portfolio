@@ -19,6 +19,7 @@ The slug is checked against the board (a fixed list), the symbol against NSE's c
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import logging
 import time
@@ -128,7 +129,7 @@ async def status(request: Request) -> Response:
     rel = sd.live_release(out)
     meta = sd.sector_meta(rel)
     last = sd.read_last_run(out)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     body: Dict[str, Any] = {
         "enabled": sd.enabled(), "loaded": bool(board),
         "dataDate": board.get("date") if board else None,
@@ -149,7 +150,7 @@ async def board(request: Request, show: Optional[str] = None) -> Response:
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    data = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    data = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not data:
         return _no_board(request, started, show)
     out = redact_sector_board(public_board(data), await _plan(request))
@@ -178,6 +179,40 @@ def with_every_industry(board: Dict[str, Any]) -> Dict[str, Any]:
     return {**board, "rows": rows}
 
 
+# 11 Dec 2026 (website-wide stalls): the state history, "What happened next" and the map's playback read every group's page (dozens of files, several
+# MB) and count over a year of readings. They were built on the website's one event loop, once per release and view, and the whole answer (MB of
+# JSON) was written out again for every request. Now each is built in a worker thread (one build at a time per view; other requests wait for it,
+# not for the loop), and its answer is rendered once per build. The bytes served are the same as before.
+_memo_locks: Dict[str, asyncio.Lock] = {}
+
+
+def _pages_value(rel: Any, board: Dict[str, Any], build: Any) -> Any:
+    from .looplag import off_loop
+    off_loop("sector_api pages build")
+    pages = [sd.read_json(rel / "sectors" / f"{r['slug']}.json") for r in board.get("rows", []) if isinstance(r, dict) and sd.SLUG.match(str(r.get("slug", "")))]
+    value = build([p for p in pages if isinstance(p, dict)])
+    if not value:
+        return value, None, None
+    body = jsonx.dumps({**value, "date": board.get("date")})
+    return value, body, '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
+
+
+async def _memo_reply(request: Request, started: float, name: str, memo: Dict[str, Any], rel: Any, board: Dict[str, Any], build: Any, reason: str) -> Response:
+    key = str(rel) + ":" + str((rel / "sectors" / "_board.json").stat().st_mtime_ns) + ":" + str(board.get("date"))
+    if memo.get("key") != key:
+        async with _memo_locks.setdefault(name, asyncio.Lock()):
+            if memo.get("key") != key:
+                value, body, etag = await asyncio.to_thread(_pages_value, rel, board, build)
+                memo.clear()
+                memo.update(key=key, value=value, body=body, etag=etag)
+    if not memo.get("value") or memo.get("body") is None:
+        return _reply(request, {"available": False, "status": "not_loaded", "reason": reason, "detail": reason}, started, status=503, cache=NO_STORE)
+    headers = {"Cache-Control": PRIVATE_CACHE, "Vary": "Cookie", "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}", "ETag": memo["etag"]}
+    if etag_matches(request.headers.get("if-none-match"), memo["etag"]):
+        return Response(status_code=304, headers=headers)
+    return Response(content=memo["body"], media_type="application/json", status_code=200, headers=headers)
+
+
 _history_memo: Dict[bool, Dict[str, Any]] = {}
 
 
@@ -188,20 +223,12 @@ async def sector_state_history(request: Request, show: Optional[str] = None) -> 
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
         return _no_board(request, started, show)
-    key = str(rel) + ":" + str((rel / "sectors" / "_board.json").stat().st_mtime_ns)
     memo = _history_memo.setdefault(show == "sectors", {})         # one memo per view
-    if memo.get("key") != key:
-        pages = [sd.read_json(rel / "sectors" / f"{r['slug']}.json") for r in board.get("rows", []) if isinstance(r, dict) and sd.SLUG.match(str(r.get("slug", "")))]
-        memo.clear()
-        memo.update(key=key, value=sector_history.build([p for p in pages if isinstance(p, dict)]))
-    data = memo.get("value")
-    if not data:
-        reason = "The state history is not loaded yet: the current data set has too few sessions of history. It is rebuilt at the next nightly run."
-        return _reply(request, {"available": False, "status": "not_loaded", "reason": reason, "detail": reason}, started, status=503, cache=NO_STORE)
-    return _reply(request, {**data, "date": board.get("date")}, started)
+    return await _memo_reply(request, started, "_history_memo:" + str(show == "sectors"), memo, rel, board, sector_history.build,
+                             "The state history is not loaded yet: the current data set has too few sessions of history. It is rebuilt at the next nightly run.")
 
 
 _next_memo: Dict[bool, Dict[str, Any]] = {}
@@ -215,20 +242,12 @@ async def sector_next_route(request: Request, show: Optional[str] = None) -> Res
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
         return _no_board(request, started, show)
-    key = str(rel) + ":" + str((rel / "sectors" / "_board.json").stat().st_mtime_ns)
-    memo = _next_memo.setdefault(show == "sectors", {})
-    if memo.get("key") != key:
-        pages = [sd.read_json(rel / "sectors" / f"{r['slug']}.json") for r in board.get("rows", []) if isinstance(r, dict) and sd.SLUG.match(str(r.get("slug", "")))]
-        memo.clear()
-        memo.update(key=key, value=sector_next.build([p for p in pages if isinstance(p, dict)]))
-    data = memo.get("value")
-    if not data:
-        reason = "What happened next is not loaded yet: the current data set has too little history. It is rebuilt at the next weekly run."
-        return _reply(request, {"available": False, "status": "not_loaded", "reason": reason, "detail": reason}, started, status=503, cache=NO_STORE)
-    return _reply(request, {**data, "date": board.get("date")}, started)
+    memo = _next_memo.setdefault(show == "sectors", {})         # one memo per view
+    return await _memo_reply(request, started, "_next_memo:" + str(show == "sectors"), memo, rel, board, sector_next.build,
+                             "What happened next is not loaded yet: the current data set has too little history. It is rebuilt at the next weekly run.")
 
 
 _play_memo: Dict[bool, Dict[str, Any]] = {}
@@ -241,20 +260,12 @@ async def sector_playback(request: Request, show: Optional[str] = None) -> Respo
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
         return _no_board(request, started, show)
-    key = str(rel) + ":" + str((rel / "sectors" / "_board.json").stat().st_mtime_ns)
-    memo = _play_memo.setdefault(show == "sectors", {})
-    if memo.get("key") != key:
-        pages = [sd.read_json(rel / "sectors" / f"{r['slug']}.json") for r in board.get("rows", []) if isinstance(r, dict) and sd.SLUG.match(str(r.get("slug", "")))]
-        memo.clear()
-        memo.update(key=key, value=sector_next.playback([p for p in pages if isinstance(p, dict)]))
-    data = memo.get("value")
-    if not data:
-        reason = "The map's playback is not loaded yet: the current data set has too little history. It is rebuilt at the next weekly run."
-        return _reply(request, {"available": False, "status": "not_loaded", "reason": reason, "detail": reason}, started, status=503, cache=NO_STORE)
-    return _reply(request, {**data, "date": board.get("date")}, started)
+    memo = _play_memo.setdefault(show == "sectors", {})         # one memo per view
+    return await _memo_reply(request, started, "_play_memo:" + str(show == "sectors"), memo, rel, board, sector_next.playback,
+                             "The map's playback is not loaded yet: the current data set has too little history. It is rebuilt at the next weekly run.")
 
 
 _NSE_FULL: Dict[str, Any] = {}
@@ -307,7 +318,7 @@ async def sector_membership(request: Request, symbols: str = "", show: Optional[
     in a group with a reading; the others are left out (no NSE industry, or a group with too few stocks). Names only, open to every plan, at most 200 symbols."""
     started = time.perf_counter()
     rel = _base(sd.live_release(), show)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
         return _no_board(request, started, show)
     want = [s.strip().upper() for s in symbols.split(",") if s.strip()][:200]
@@ -331,7 +342,7 @@ async def sector_map(request: Request, show: Optional[str] = None) -> Response:
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
         return _no_board(request, started, show)
     data = sector_extra.industry_map(public_board(board))
@@ -348,13 +359,13 @@ async def industry_year(slug: str, request: Request, show: Optional[str] = None)
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
         return _no_board(request, started, show)
     slug = sd.resolve_slug(slug, sd.board_slugs(board))
     if not sd.SLUG.match(slug) or slug not in sd.board_slugs(board):
         return _not_found(request, started, "There is no industry or sector group with this address. The groups that are read are listed on Sector Pulse.")
-    page = sd.read_json(rel / "sectors" / f"{slug}.json")
+    page = await sd.aread_json(rel / "sectors" / f"{slug}.json")
     data = sector_extra.industry_year(page) if isinstance(page, dict) else None
     if not data:
         reason = "A year of this industry is not loaded yet: its page has too little history in the current data set."
@@ -379,7 +390,7 @@ async def small_group(slug: str, request: Request, show: Optional[str] = None) -
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    board = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
         return _no_board(request, started, show)
     g = next((x for x in board.get("too_few_stocks", []) if isinstance(x, dict) and x.get("slug") == slug), None)
@@ -413,13 +424,13 @@ async def industry(slug: str, request: Request, top: Optional[int] = None, show:
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    data = sd.read_json(rel / "sectors" / "_board.json") if rel else None
+    data = await sd.aread_json(rel / "sectors" / "_board.json") if rel else None
     if not data:
         return _no_board(request, started, show)
     slug = sd.resolve_slug(slug, sd.board_slugs(data))
     if not sd.SLUG.match(slug) or slug not in sd.board_slugs(data):       # only a slug the board lists is ever turned into a file name
         return _not_found(request, started, "There is no industry or sector group with this address. The groups that are read are listed on Sector Pulse.")
-    page = sd.read_json(rel / "sectors" / f"{slug}.json")
+    page = await sd.aread_json(rel / "sectors" / f"{slug}.json")
     if not page:
         reason = "Sector data is not loaded yet: this industry's page is missing from the current data set. It is rebuilt at the next nightly run."
         return _reply(request, {"available": False, "status": "not_loaded", "reason": reason, "detail": reason}, started, status=503, cache=NO_STORE)
@@ -458,7 +469,7 @@ async def stock_sector(symbol: str, request: Request) -> Response:
     path = rel / f"{sym}.json"
     if path.parent != rel:      # belt and braces: the file must sit directly in the release folder
         return _not_found(request, started, "This is not an NSE symbol.")
-    doc = sd.read_json(path)
+    doc = await sd.aread_json(path)
     if not isinstance(doc, dict):
         return _not_found(request, started, f"No sector reading for {sym}. It did not trade on the last session, or NSE has not classified its industry yet.")
     return _reply(request, redact_sector_stock(public_stock_sector(doc.get("sector")) if isinstance(doc.get("sector"), dict) else doc.get("sector"), sym, await _plan(request)), started)
@@ -480,7 +491,7 @@ async def rotation_map(request: Request, show: Optional[str] = None) -> Response
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    data = sd.read_json(rel / "rotation" / "_map.json") if rel else None
+    data = await sd.aread_json(rel / "rotation" / "_map.json") if rel else None
     if not data:
         return _sectors_missing(request, started) if show == "sectors" else _rotation_missing(request, started)
     payload = redact_rotation_map(public_rotation(data), await _plan(request))
@@ -497,14 +508,14 @@ async def rotation_card(slug: str, request: Request, show: Optional[str] = None)
     if (locked := await _locked(request, started)) is not None:
         return locked
     rel = _base(sd.live_release(), show)
-    data = sd.read_json(rel / "rotation" / "_map.json") if rel else None
+    data = await sd.aread_json(rel / "rotation" / "_map.json") if rel else None
     if not data:
         return _sectors_missing(request, started) if show == "sectors" else _rotation_missing(request, started)
     slug = sd.resolve_slug(slug, {r.get("slug") for r in data.get("rows", [])})
     if not sd.SLUG.match(slug) or slug not in {r.get("slug") for r in data.get("rows", [])}:       # only a slug the map lists is ever turned into a file name
         why = "This group has no rotation reading: it has fewer than 8 counted stocks, or there is no group with this address."
         return _not_found(request, started, why)
-    card = sd.read_json(rel / "rotation" / f"{slug}.json")
+    card = await sd.aread_json(rel / "rotation" / f"{slug}.json")
     if not card:
         reason = "Rotation data is not loaded yet: this group's rotation card is missing from the current data set. It is rebuilt at the next nightly run."
         return _reply(request, {"available": False, "status": "not_loaded", "reason": reason, "detail": reason}, started, status=503, cache=NO_STORE)

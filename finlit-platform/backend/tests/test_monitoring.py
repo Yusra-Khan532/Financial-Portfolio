@@ -204,4 +204,5 @@ async def test_endpoints(app, monkeypatch):  # noqa: F811
                                                              "Background jobs": False}   # the Status page lists the private ones for admins only
     assert m["outside"]["ok"] is True and m["outside"]["ms"] == 312 and m["outsideRecent"][0]["version"] == "abc1234"
     assert m["k6"]["p95Ms"] == 512.3 and m["k6"]["run"] == "smoke"
+    assert set(m["eventLoop"]) >= {"worst", "recent", "worstRecent", "gc"}   # 11 Dec 2026: the event loop's holds and the collector, for admins
     M._cache.clear()

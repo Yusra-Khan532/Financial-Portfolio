@@ -225,29 +225,94 @@ def accepts_gzip(header: Optional[str]) -> bool:
     return False
 
 
+def _universe_head(rows: list, light: list) -> tuple:
+    """The screener list's scored set, score date, all rows and the screener's own count (runs in a worker thread: build_universe)."""
+    from .looplag import off_loop
+    off_loop("screener universe head")
+    scored = {r["symbol"] for r in rows if r.get("overall") is not None}
+    stamps = [r["updated_at"] for r in rows if r.get("overall") is not None and hasattr(r.get("updated_at"), "date")]
+    as_of = max(stamps).date().isoformat() if stamps else None     # when the newest score in this list was computed
+    rows = rows + light
+    from .screener.data import dedupe
+    listed = len(dedupe(rows))   # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page
+    return scored, as_of, rows, listed
+
+
+def _universe_prism(cards: list, coverage: list, listed: int, level: str) -> tuple:
+    """FinLit Prism's fields per company and the 'rated X of Y' counts (runs in a worker thread: build_universe)."""
+    from .looplag import off_loop
+    off_loop("screener universe prism")
+    stored = prism_screen.cards(cards)
+    cover = prism_screen.coverage(coverage, listed)
+    cover["as_of"] = max((v["prism_at"] for v in stored.values() if v.get("prism_at")), default=None) if level == "gold" else None
+    cover["tech_as_of"] = max((v["prism_tech_at"] for v in stored.values() if v.get("prism_tech_at")), default=None) if level == "gold" else None   # newest bar date the technical columns hold
+    cover["per_night"] = prism.widen_per_night()
+    return stored, cover
+
+
+def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, level, showcase, as_of, cover, listed) -> tuple:
+    """The screener list's rows shaped for one access level, as JSON bytes, their ETag and the gzip copy (runs in a worker thread: build_universe)."""
+    from .looplag import off_loop
+    off_loop("screener universe body")
+    out = []
+    for r in rows:
+        r = {k: v for k, v in r.items() if k not in ("statement", "model", "updated_at")}
+        r["isin"] = isins.get(r["symbol"])
+        sec, ind = nse.get(r["symbol"], (None, None))
+        r["nse_sector"], r["nse_industry"] = sec or None, ind or None
+        cm, cs, ci = cls.get(r["symbol"], (None, None, None))
+        r["cls_macro"], r["cls_sector"], r["cls_industry"] = cm or None, cs or None, ci or None     # task #258: the three NSE levels (null: not classified)
+        r.update(stored.get(r["symbol"]) or prism_screen.blank("none" if prism_read else "error"))   # task #621 (rework): unread is not "not rated yet"
+        ld = lead.get(r["symbol"])
+        if ld:
+            r["lead"] = ld["label"]
+            r["lead_line"] = f"{ld['rank']} of {ld['ranked']} {ld['group_short'] or ''} peers".replace("  ", " ") if ld["rank"] and ld["ranked"] else None
+        r["scored"] = r["symbol"] in scored        # decided before a plan's redaction removes the score, so the page can say how many are scored
+        for k, v in list(r.items()):
+            if hasattr(v, "isoformat"):
+                r[k] = v.isoformat()    # scored_at: when the score was last worked out
+            elif v is not None and not isinstance(v, (int, str, bool, float)):
+                r[k] = float(v)
+            if isinstance(r[k], float):
+                r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
+        out.append(r)
+    out = redact_universe(out, level, showcase)
+    body = jsonx.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
+    etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
+    # 11 Dec 2026 (the status page's "Stock screener data" check): the list is about 5 MB of JSON, and every answer used to be compressed again by the
+    # GZip middleware (0.3 to 3 s of CPU on the small server, more while the jobs ran). It is now compressed once here, in a thread, and served as is.
+    gz = gzip.compress(body, UNIVERSE_GZIP_LEVEL)
+    return body, etag, gz
+
+
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
     settings = settings or get_settings()
     problems = settings.validate()
     if problems:
         raise RuntimeError("Unsafe production configuration: " + "; ".join(problems))
 
+    universe_flights: dict = {}   # level -> the build in progress: concurrent first visitors share ONE build (single flight)
+
     async def build_universe(level: str):
-        """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`)."""
+        """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`).
+        One build per level at a time in this process: a caller that arrives while one runs waits for it instead of starting another."""
+        flight = universe_flights.get(level)
+        if flight is None or flight.done():
+            flight = universe_flights[level] = asyncio.ensure_future(_build_universe(level))
+        return await asyncio.shield(flight)
+
+    async def _build_universe(level: str):
         rows = await app.state.store.screener_rows()
-        scored = {r["symbol"] for r in rows if r.get("overall") is not None}
-        stamps = [r["updated_at"] for r in rows if r.get("overall") is not None and hasattr(r.get("updated_at"), "date")]
-        as_of = max(stamps).date().isoformat() if stamps else None     # when the newest score in this list was computed
-        rows = rows + await app.state.store.light_rows()      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
-        from .screener.data import dedupe
-        listed = len(dedupe(rows))   # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page
+        light = await app.state.store.light_rows()      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
+        # 11 Dec 2026 (website-wide stalls): the list's Python work (about 5,800 rows shaped, the 5 MB of JSON written and compressed) runs in a
+        # worker thread; only the database and Redis reads stay on the event loop. The bytes are the same as before.
+        scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light)
         showcase = set(settings.showcase_symbols)
         prism_read = True
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
-            stored = prism_screen.cards(await app.state.store.prism_cards(None if level == "gold" else sorted(showcase)))
-            cover = prism_screen.coverage(await app.state.store.prism_coverage(), listed)
-            cover["as_of"] = max((v["prism_at"] for v in stored.values() if v.get("prism_at")), default=None) if level == "gold" else None
-            cover["tech_as_of"] = max((v["prism_tech_at"] for v in stored.values() if v.get("prism_tech_at")), default=None) if level == "gold" else None   # newest bar date the technical columns hold
-            cover["per_night"] = prism.widen_per_night()
+            cards = await app.state.store.prism_cards(None if level == "gold" else sorted(showcase))
+            coverage = await app.state.store.prism_coverage()
+            stored, cover = await asyncio.to_thread(_universe_prism, cards, coverage, listed, level)
         except Exception:
             logging.getLogger("finlit.api").exception("screener universe: Prism ratings not read")
             stored, cover, prism_read = {}, None, False
@@ -265,7 +330,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from .screener.data import get_table
             t = await get_table(app.state.store)
             from .screener.data import nse_pairs
-            nse = nse_pairs(t)
+            nse = await asyncio.to_thread(nse_pairs, t)
         except Exception:
             logging.getLogger("finlit.api").exception("screener universe: NSE sectors not read")
         cls: dict = {}
@@ -275,34 +340,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         except Exception:
             logging.getLogger("finlit.api").exception("screener universe: NSE classification not read")
         isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN (null when the exchanges' lists do not have it)
-        out = []
-        for r in rows:
-            r = {k: v for k, v in r.items() if k not in ("statement", "model", "updated_at")}
-            r["isin"] = isins.get(r["symbol"])
-            sec, ind = nse.get(r["symbol"], (None, None))
-            r["nse_sector"], r["nse_industry"] = sec or None, ind or None
-            cm, cs, ci = cls.get(r["symbol"], (None, None, None))
-            r["cls_macro"], r["cls_sector"], r["cls_industry"] = cm or None, cs or None, ci or None     # task #258: the three NSE levels (null: not classified)
-            r.update(stored.get(r["symbol"]) or prism_screen.blank("none" if prism_read else "error"))   # task #621 (rework): unread is not "not rated yet"
-            ld = lead.get(r["symbol"])
-            if ld:
-                r["lead"] = ld["label"]
-                r["lead_line"] = f"{ld['rank']} of {ld['ranked']} {ld['group_short'] or ''} peers".replace("  ", " ") if ld["rank"] and ld["ranked"] else None
-            r["scored"] = r["symbol"] in scored        # decided before a plan's redaction removes the score, so the page can say how many are scored
-            for k, v in list(r.items()):
-                if hasattr(v, "isoformat"):
-                    r[k] = v.isoformat()    # scored_at: when the score was last worked out
-                elif v is not None and not isinstance(v, (int, str, bool, float)):
-                    r[k] = float(v)
-                if isinstance(r[k], float):
-                    r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
-            out.append(r)
-        out = redact_universe(out, level, showcase)
-        body = jsonx.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
-        etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
-        # 11 Dec 2026 (the status page's "Stock screener data" check): the list is about 5 MB of JSON, and every answer used to be compressed again by the
-        # GZip middleware (0.3 to 3 s of CPU on the small server, more while the jobs ran). It is now compressed once here, in a thread, and served as is.
-        gz = await asyncio.to_thread(gzip.compress, body, UNIVERSE_GZIP_LEVEL)
+        body, etag, gz = await asyncio.to_thread(_universe_body, rows, isins, nse, cls, stored, prism_read, lead, scored, level, showcase, as_of, cover, listed)
         try:
             # task #621 (rework): a copy built while the Prism ratings could not be read counts as stale at once, so the next request rebuilds it
             await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "gz": gz, "etag": etag, "built": f"{time.time():.0f}" if prism_read else "0"})
@@ -347,7 +385,21 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             else:
                 logging.getLogger("finlit.api").info("list warm-up skipped: no visitor in the last 15 minutes")
 
-        lists = asyncio.create_task(start_warm_ups())
+        gc_tasks: list = []
+        if store is None and os.environ.get("LOOP_WATCH", "1") == "1":
+            from . import looplag
+
+            async def warm_then_freeze():
+                """11 Dec 2026: once the warm-up is done, what is alive is moved out of the garbage collector's sight (looplag.py, the collector)."""
+                try:
+                    await start_warm_ups()
+                finally:
+                    looplag.freeze_after_start()
+            looplag.gc_watch_install()
+            lists = asyncio.create_task(warm_then_freeze())
+            gc_tasks.append(asyncio.create_task(looplag.freeze_maintainer()))
+        else:
+            lists = asyncio.create_task(start_warm_ups())
         jobs_watch = None
         if store is None and os.environ.get("JOBS_WATCH", "1") == "1":   # the supervisor cannot report its own death: the web process watches its heartbeat (docs/JOBS.md)
             from .jobs.alerts import watch_supervisor
@@ -355,11 +407,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         loop_watch = None
         if store is None and os.environ.get("LOOP_WATCH", "1") == "1":   # task #631 PF1: log what holds the event loop for 2 s or more
             from .looplag import LoopWatch
-            loop_watch = LoopWatch().start()
+            loop_watch = LoopWatch(redis=app.state.store.redis).start()   # holds of 0.5 s or more are kept for /api/admin/monitoring ("eventLoop")
+        app.state.loop_watch = loop_watch
         yield
         if loop_watch:
             loop_watch.stop()
         lists.cancel()
+        for t in gc_tasks:
+            t.cancel()
         if jobs_watch:
             jobs_watch.cancel()
         if getattr(app.state, "index_client", None):
@@ -394,6 +449,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                        expose_headers=["ETag", "Server-Timing", "Retry-After"], allow_credentials=True, max_age=600)
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
+    from .looplag import RequestTag
+    app.add_middleware(RequestTag)   # outermost: names the route a held event loop was answering (looplag.py); reads nothing else
 
     @app.middleware("http")
     async def note_visit(request: Request, call_next):
