@@ -572,3 +572,5 @@ from . import periods as _periods   # noqa: E402
 router.add_api_route("/money-periods", _periods.periods, methods=["POST"])
 from . import week as _week   # noqa: E402  task #616 (pack 02): Your week ahead's meets and record dates
 router.add_api_route("/week-ahead", _week.week_ahead, methods=["POST"])
+from . import dividends as _dividends   # noqa: E402  task #616 (pack 05): Dividends this financial year and coming up
+router.add_api_route("/dividends", _dividends.dividends, methods=["POST"])

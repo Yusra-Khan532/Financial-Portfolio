@@ -145,5 +145,6 @@ export const FD_SLOTS: Record<FdId, readonly string[]> = {
 /** Task #616 (pack 01): the cards a section's own rebuilt card now draws. Your money's tabs (All, Equity, Mutual funds, ETFs, Watchlist) replace
  *  "Your investments today" and the three glance cards; the section always shows (its tabs say when nothing is added yet). */
 export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance"]), week: new Set<string>(), alerts: new Set(["alerts"]),
-  /** pack 04: the three panels replace "Results today", "IPO open now", "Filings and news" and the old Results card */ news: new Set(["resultstoday", "ipos", "filings", "results"]) };
+  /** pack 04: the three panels replace "Results today", "IPO open now", "Filings and news" and the old Results card */ news: new Set(["resultstoday", "ipos", "filings", "results"]),
+  /** pack 05: Dividends, a half card of its own (no older card sat here) */ income: new Set<string>() };
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);
