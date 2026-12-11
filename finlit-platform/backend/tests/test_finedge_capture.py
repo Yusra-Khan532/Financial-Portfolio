@@ -1015,3 +1015,20 @@ async def test_the_nifty_500_verification_set_is_asked_first_and_nothing_is_drop
         await conn.execute("DELETE FROM index_members WHERE index_code IN ('NIFTY500', 'NIFTYBANK')")
         await conn.execute("UPDATE finedge_plan SET lane = 1")
         assert (await fc.mark_verification(conn))["planned"] == 0                          # no index list: the tiers' own order
+
+
+# ------------------------------------------------------------------------------------------------ disk: one export per tier (11 Dec 2026)
+def test_only_the_newest_complete_export_of_each_tier_stays_on_the_disk(tmp_path):
+    """The owner (11 Dec 2026): clear what is waste on the server disk. Each tier keeps its newest complete export (manifest + files, checksummed);
+    the older one of the same tier and any half-written file are removed; another tier's newest export is never touched."""
+    for stamp in ("20261201T0000", "20261208T0000"):
+        (tmp_path / f"manifest_tier0_{stamp}.json").write_text("{}")
+        (tmp_path / f"finedge_tier0_p1_{stamp}.ndjson.gz").write_bytes(b"x")
+    (tmp_path / "manifest_tier1_20261201T0000.json").write_text("{}")
+    (tmp_path / "finedge_tier1_p1_20261201T0000.ndjson.gz").write_bytes(b"x")
+    (tmp_path / "finedge_tier0_p2_20261209T0000.ndjson.gz.part").write_bytes(b"x")
+    fc._prune_exports(tmp_path)
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "finedge_tier0_p1_20261208T0000.ndjson.gz", "finedge_tier1_p1_20261201T0000.ndjson.gz",
+        "manifest_tier0_20261208T0000.json", "manifest_tier1_20261201T0000.json"]
+    assert fc.EXPORTS_KEPT == 1
