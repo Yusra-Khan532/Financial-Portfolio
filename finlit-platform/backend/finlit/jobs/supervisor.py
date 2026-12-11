@@ -36,6 +36,11 @@ FORCE_MAX_ATTEMPTS = 2
 # ALONE_SETTLE_S with nothing running (memory a moment ago in use by the report lane or the page cache gets the chance to come back first). Never
 # skipped, never waiting for ever (11 Dec 2026).
 ALONE_SETTLE_S = 600.0
+# ... but a job that needs more than the whole container, with nothing running and the free memory already back near that most (within
+# ALONE_NEAR_MB), starts at once: waiting cannot free more.
+# Measured on the server on 11 Dec 2026: prism (p95 692 MB) and presets (717 MB) can never have their weight plus the bulk reserve free in the 800 MB
+# container, so they always run alone; without this every one of their runs began with ten idle minutes.
+ALONE_NEAR_MB = 50
 IDLE_WINDOW_S = 6 * 3600.0
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
@@ -289,7 +294,9 @@ class Supervisor:
                 return f"{head}; {', '.join(busy)} first finish, nothing new starts beside it"
             since = self._alone_since.setdefault(job.name, now.timestamp())
             left = ALONE_SETTLE_S - (now.timestamp() - since)
-            if left > 0:
+            cap = self.capacity_mb()
+            never_fits = cap is not None and need > cap            # more than the whole container: waiting can only free memory up to `most`
+            if left > 0 and not (never_fits and avail >= most - ALONE_NEAR_MB):
                 return f"{head}; starts in {int(left // 60) + 1} min if memory does not free up first"
             log.warning("%s starts alone: needs about %s MB, %s MB free, at most %s MB with no job running", job.name, need, int(avail), most)
         self._alone_since.pop(job.name, None)

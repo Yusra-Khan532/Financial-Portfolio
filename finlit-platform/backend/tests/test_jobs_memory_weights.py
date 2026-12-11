@@ -14,7 +14,7 @@ from finlit.jobs import resources
 from finlit.jobs.registry import build_jobs, disabled_reason
 from finlit.jobs.resources import WEIGHTS_KEY, WEIGHTS_REFRESH_S, Weight, calibrate, effective_weight, percentile
 from finlit.jobs.state import MemoryState
-from finlit.jobs.supervisor import ALONE_SETTLE_S
+from finlit.jobs.supervisor import ALONE_NEAR_MB, ALONE_SETTLE_S
 from test_jobs_supervisor import NOON, bulk, light, make
 
 
@@ -155,6 +155,7 @@ async def test_a_job_bigger_than_the_container_ever_has_free_runs_alone_and_is_n
     # quick finishes: nothing runs. 600 MB is still below 900, so big gives the memory ALONE_SETTLE_S to come back, then starts anyway.
     # quick is due again every minute and has the better priority, but the job waiting to run alone is looked at first: it is never starved.
     sup.runner.of("quick").finish(0)
+    sup.resources.free_mb = 450                                               # something outside our jobs still holds 150 MB
     for _ in range(int(ALONE_SETTLE_S // 61)):
         clock.advance(seconds=61)
         await sup.step()
@@ -175,6 +176,19 @@ async def test_a_job_bigger_than_the_container_ever_has_free_runs_alone_and_is_n
     assert set(sup.runner.started[3:]) == {"quick", "other"}                  # the others go on
     # it is never reported as "can never start here": its declared weight (300 + 100) fits the 800 MB container
     assert disabled_reason(big, {"JOBS_CAPACITY_MB": "800"}) is None
+
+
+@pytest.mark.asyncio
+async def test_a_job_that_always_runs_alone_starts_at_once_when_the_container_is_back_at_its_idle_free_memory():
+    """prism (p95 692 MB, weight 770 + the 100 MB bulk reserve) can never have 870 MB free in the 800 MB container: with nothing running and the
+    usual idle memory free, waiting cannot free more, so it starts at once instead of after ten idle minutes."""
+    sup, clock = make([bulk("prism", 40, weight_mb=500)], free=640)
+    sup.resources.capacity_mb = lambda: 800
+    await _history(sup, "prism", [692] * 20)
+    sup._idle_free.append((NOON.timestamp() - 600, 650))
+    await sup.step()
+    assert sup.weight_mb(sup.jobs["prism"]) == 770 and sup.runner.started == ["prism"]      # 640 free, within ALONE_NEAR_MB of 650
+    assert 650 - 640 < ALONE_NEAR_MB
 
 
 @pytest.mark.asyncio
