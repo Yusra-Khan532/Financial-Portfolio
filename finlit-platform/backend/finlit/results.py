@@ -1089,6 +1089,12 @@ async def quarter_export(request: Request, quarter: str = Query("", max_length=7
 
 # ------------------------------------------------------------------ the month calendar (task #193)
 CAL_MAX_DAYS = 92   # one request covers at most a quarter
+CAL_WAIT_S = 12     # task #616 rework: the longest a calendar request waits for a quarter being built
+_cal_jobs: Dict[Tuple[str, ...], "asyncio.Future[Dict[str, Entry]]"] = {}
+
+
+async def _entries_of(store, keys: List[str]) -> Dict[str, "Entry"]:
+    return {qk: await get_entry(store, qk) for qk in keys}
 
 
 def day_label(r: dict) -> str:
@@ -1135,7 +1141,21 @@ async def results_calendar(request: Request, from_: str = Query(..., alias="from
             raise fail(400, "bad_request", "symbols is a comma-separated list of up to 500 NSE symbols or BSE codes.")
         syms = own if syms is None else syms & own
     wanted = set(day_quarters(decls, lo, hi).values())   # task #631 RS1: was majority_quarter once per announcement (8 s for three months)
-    entries = {qk: await get_entry(store, qk) for qk in sorted(k for k in wanted if k and parse_quarter(k) is not None)}
+    keys = sorted(k for k in wanted if k and parse_quarter(k) is not None)
+    # Task #616 rework (11 Dec 2026): after a restart the first request builds each quarter (6 to 21 s measured, more while the server is busy) and the
+    # dashboard waited 40 s+ on "Loading…". The build now goes on in the background and this answer stops after CAL_WAIT_S with a reason and a
+    # Retry-After; the next request finds the quarter ready.
+    job = _cal_jobs.get(tuple(keys))
+    if job is None or job.done() and (job.cancelled() or job.exception() is not None):
+        job = _cal_jobs[tuple(keys)] = asyncio.ensure_future(_entries_of(store, keys))
+    try:
+        entries = await asyncio.wait_for(asyncio.shield(job), CAL_WAIT_S)
+    except asyncio.TimeoutError:
+        return Response(content=jsonx.dumps({"status": "busy", "detail": "The results calendar is being prepared after an update. Try again in a minute."}),
+                        status_code=503, media_type="application/json", headers={"Retry-After": "30", "Cache-Control": "no-store"})
+    finally:
+        if job.done():
+            _cal_jobs.pop(tuple(keys), None)
     return _dump({"today": today.isoformat(), "from": lo.isoformat(), "to": hi.isoformat(), "days": calendar_days(decls, entries, lo, hi, today, syms),
                   "meaning": "Board-meeting dates for quarterly results as announced to the exchanges; a passed date counts as declared."})
 

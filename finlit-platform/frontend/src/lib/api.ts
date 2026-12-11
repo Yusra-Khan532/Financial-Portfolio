@@ -165,12 +165,14 @@ export const setCsrf = (t: string | null) => { csrf = t; };
 /** The current CSRF token, for the few requests that cannot go through apiSend (the streamed Ask FinLit AI answer). */
 export const csrfToken = () => csrf;
 
-/** POST/PUT/PATCH/DELETE with the session cookie and CSRF header. */
-export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | "PATCH" | "DELETE", path: string, body?: unknown): Promise<T> {
+/** POST/PUT/PATCH/DELETE with the session cookie and CSRF header. `opts.timeoutMs` (task #616 rework): give up after that long, so a page can say the
+ *  answer did not come instead of waiting for ever; without it, no limit, as before. */
+export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | "PATCH" | "DELETE", path: string, body?: unknown, opts?: { timeoutMs?: number }): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json", ...viewAsHeader() };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (csrf) headers["X-CSRF-Token"] = csrf;
-  const res = await fetch(apiUrl(path), { method, headers, credentials: API_BASE ? "include" : "same-origin", body: body === undefined ? undefined : JSON.stringify(body) });
+  const res = await fetch(apiUrl(path), { method, headers, credentials: API_BASE ? "include" : "same-origin", body: body === undefined ? undefined : JSON.stringify(body),
+    ...(opts?.timeoutMs ? { signal: AbortSignal.timeout(opts.timeoutMs) } : {}) });
   let data: unknown = null;
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {

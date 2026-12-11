@@ -250,3 +250,31 @@ async def test_the_assistant_answers_the_swot_question_from_the_same_summary_and
     finally:
         app.state.settings = dataclasses.replace(app.state.settings, anthropic_api_key="")
         ask_api._clients.pop("sk-swot", None)
+
+
+async def test_a_pledge_dated_by_its_quarter_label_does_not_fail_the_summary(app):  # noqa: F811
+    """Task #616 rework (11 Dec 2026): GET /api/me/portfolio-summary?kind=combined answered 500 on the live site. The ownership store dates a
+    company's shareholding by its quarter label ("Sep 2026"); the pledge line read it as an ISO date and date.fromisoformat failed, for kind=eq and
+    kind=combined, for any member holding a company with a high or rising pledge. The label is now the quarter's last day."""
+    from finlit.swot.data import quarter_end_iso
+    assert quarter_end_iso("Sep 2026") == "2026-09-30" and quarter_end_iso("2026-09-30") == "2026-09-30" and quarter_end_iso("Q4 FY26") == "2026-03-31"
+    assert quarter_end_iso("not a date") is None and quarter_end_iso(None) is None
+    assert w.day("Sep 2026") == "Sep 2026" and w.day("2026-09-30") == "30 Sep 2026"   # never raises on a date it cannot read
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO ownership_insights (symbol, statement, as_of, rules_version, body) VALUES ('SWOTB', 'consolidated', 'Sep 2026', 't', $1) "
+                           "ON CONFLICT (symbol, statement) DO UPDATE SET as_of = EXCLUDED.as_of, body = EXCLUDED.body",
+                           json.dumps({"as_of": "Sep 2026", "facts": {"promoter_pledged_pct": 15.0}, "signals": []}))
+    try:
+        asha = await signed_in(app, "pledge616@example.com", plan="platinum")
+        await add_fund(asha, BASE + 1)
+        await put_stocks(asha, [("SWOTA", 10, 1200, "2024-01-10"), ("SWOTB", 30, 300, "2023-05-02"), ("SWOTC", 100, 80, "2022-03-01")])
+        for kind in ("eq", "combined"):
+            r = await asha.get(URL, params={"kind": kind})
+            assert r.status_code == 200, (kind, r.text)
+            assert r.json()["status"] == "ok"
+        eq = (await asha.get(URL, params={"kind": "eq"})).json()
+        assert "30 Sep 2026" in all_text(eq)                                   # the pledge line's date
+        assert any(d["key"] == "ownership" for d in eq["dates"])              # the Shareholding date is no longer dropped
+    finally:
+        async with app.state.store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM ownership_insights WHERE symbol LIKE 'SWOT%'")

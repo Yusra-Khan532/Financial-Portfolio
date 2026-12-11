@@ -124,7 +124,7 @@ describe("Your week ahead (README, qa)", () => {
   it("says which results list is still loading or could not be loaded", () => {
     draw({ ...DATA, mineState: "loading", marketState: "failed" });
     expect(screen.getByText("Loading your companies' results dates…")).toBeTruthy();
-    expect(screen.getByText("The results calendar could not be loaded. Try again in a moment.")).toBeTruthy();
+    expect(screen.getByText("The results calendar could not be loaded just now. This tries again by itself every 30 seconds.")).toBeTruthy();
   });
   it("says why when nothing loads, and asks a member with no companies to add some", () => {
     draw({ ...DATA, d: undefined, failed: true });

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, useSearchQuotes, type ApiError } from "../../../lib/api";
-import { useAlerts, useNotices } from "../../../lib/alerts";
+import { useAlertNotices, useAlerts } from "../../../lib/alerts";
 import { useLastVisit } from "../../../lib/whatChanged";
 import { usePortfolio } from "../../../lib/portfolio";
 import { sharesBody } from "../../../lib/myInvest";
@@ -21,11 +21,11 @@ import { codeLabel } from "../../../lib/fdWeek";
 import { badge, counts, fired, isNew, SHOWN, whenWord, type AlertPanel, type Fired } from "../../../lib/fdAlerts";
 
 export type Inds = { state: "locked" | "loading" | "failed" | "none" | "ok"; n: number; changed: YourGroup[]; total: number; week: string | null };
-export type AlertsData = { list: Fired[]; nNew: number; own: number; ready: boolean; inds: Inds; /** task #616 (pack 13): the member's own alerts have arrived */ ownReady?: boolean };
+export type AlertsData = { list: Fired[]; nNew: number; own: number; ready: boolean; /** task #616 rework: the alerts could not be loaded */ failed?: boolean; inds: Inds; /** task #616 (pack 13): the member's own alerts have arrived */ ownReady?: boolean };
 
 /** The member's triggered alerts, how many are new since the last look, and their industries that changed state. */
 export function useAlertsSection(): AlertsData {
-  const notes = useNotices(), previous = useLastVisit("dash-alerts"), { alerts, loading: alertsLoading, error: alertsError } = useAlerts();
+  const notes = useAlertNotices(), previous = useLastVisit("dash-alerts"), { alerts, loading: alertsLoading, error: alertsError } = useAlerts();
   const list = useMemo(() => fired(notes.items), [notes.items]);
   const nNew = list.filter((f) => isNew(f, previous)).length;
   // the member's industries, exactly as Sector Pulse reads them (pages/SectorPulse.tsx): shares held, their quantity, last close and industry
@@ -50,7 +50,7 @@ export function useAlertsSection(): AlertsData {
     const h = hist.data, last = h.week_ends?.length ? h.week_ends[h.week_ends.length - 1] : h.dates.length - 1;
     return { state: groups.length ? "ok" : "none", n: groups.length, changed: f.changed, total: f.total, week: h.dates[last] ?? null };
   }, [open, symbols, book, board.data, board.isError, hist.data, hist.isError, mem.data, mem.isError, quotes.data]);
-  return { list, nNew, own: alerts.length, ready: !notes.loading, inds, ownReady: !alertsLoading && !alertsError };
+  return { list, nNew, own: alerts.length, ready: !notes.loading, failed: notes.failed && !notes.items.length, inds, ownReady: !alertsLoading && !alertsError };
 }
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -89,7 +89,7 @@ function FiredList({ d }: { d: AlertsData }) {
   return (
     <div className="fd-ac" data-p="fired">
       <p className="fd-wsh">Triggered</p>
-      {!d.ready ? <p className="fd-wnone">Loading your alerts…</p> : d.list.length ? <>
+      {!d.ready ? <p className="fd-wnone">Loading your alerts…</p> : d.failed ? <p className="fd-wnone">Your triggered alerts could not be loaded. Try again in a moment.</p> : d.list.length ? <>
         <ul className="fd-al">{rows.map((f) => (
           <li key={f.id}><Link to={f.link || "/alerts"}>
             <span className="fd-al-h"><span className="fd-tg">{f.tag}</span>{f.symbol && <b>{codeLabel(f.symbol, null)}</b>}<em className="fd-pill">{whenWord(f.at)}</em></span>
@@ -129,7 +129,7 @@ export function AlertsFolded({ d, onOpen }: { d: AlertsData; onOpen: () => void 
   return (
     <button type="button" className="fd-a-sum" aria-expanded="false" aria-controls="fd-alerts-body" onClick={onOpen}>
       {d.list.length ? d.list.slice(0, 3).map((f) => <span key={f.id}><span className="fd-tg">{f.tag}</span>{f.symbol && <b>{codeLabel(f.symbol, null)}</b>}<small>{whenWord(f.at)}</small></span>)
-        : <span><small>No alert has triggered yet</small></span>}
+        : <span><small>{d.failed ? "Your alerts could not be loaded" : "No alert has triggered yet"}</small></span>}
       {d.inds.state === "ok" && <span><span><b>{d.inds.changed.length}</b> of your {d.inds.n} industries changed state</span></span>}
     </button>
   );

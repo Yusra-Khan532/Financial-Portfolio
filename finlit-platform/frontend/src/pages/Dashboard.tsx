@@ -12,7 +12,7 @@ import { useAuth } from "../lib/auth";
 import { RANK, useUI } from "../lib/ui";
 import { WIDGETS, prefs, usePrefs, type WidgetPref } from "../lib/prefs";
 import { FD_SLOTS, FD_OWN, COMPACT_DROP, fdPreOpen, fdPreset, fdRows, type FdId, type FdLayout } from "../lib/fdLayout";
-import { FdHead, FiveFigures, PreOpen, SectionBar, Tour, fdJump, useFdSize } from "../components/dashboard/fd/Frame";
+import { FdHead, FiveFigures, PreOpen, SectionBar, Tour, fdJump, useFdSize, type TileMoney } from "../components/dashboard/fd/Frame";
 import { FdCustomise, FdSection, HiddenRestore } from "../components/dashboard/fd/Sections";
 import { MoneyBody, MoneyExpanded, MoneyTools, moneyNote, useMoney } from "../components/dashboard/fd/Money";   // task #616 (pack 01): Your money
 import { useWeek, WeekBody, weekLine, WeekTools } from "../components/dashboard/fd/Week";   // task #616 (pack 02): Your week ahead
@@ -159,6 +159,9 @@ export function Dashboard() {
   const funds = useFunds(has(PLAN_FOR_PORTFOLIO), pick.param.mf);   // task #616 (pack 06): the same cached fund list Your money reads
   // task #616 (pack 03): Alerts opens by itself on an alert since the last look; otherwise as the member left it (Hide / Show, kept with the layout)
   const al = useAlertsSection();
+  // task #616 rework (11 Dec 2026): the money tile shows section 01's own total for today and its shares' moves, never a second count
+  const tileMoney: TileMoney = { today: money.classes.total.today, todayPct: money.classes.total.todayPct, rose: money.eq.filter((r) => (r.today ?? 0) > 0).length,
+    shares: money.eq.length, known: money.eq.filter((r) => r.today != null).length, loading: money.loading };
   const [alSet, setAlSet] = useState<boolean | null>(null);
   const alOpen = alSet ?? (al.nNew > 0 || L.alertsOpen);
   const alToggle = () => { const next = !alOpen; setAlSet(next); setL({ ...L, alertsOpen: next }); };
@@ -276,7 +279,7 @@ export function Dashboard() {
         onPerson={(k) => setL({ ...fdPreset(k, L.tour), alertsOpen: L.alertsOpen })} onDensity={(d) => setL({ ...L, density: d, person: "own" })} onCustomise={() => setEdit(true)} onTour={() => setTour(true)}
         setup={<SetupChip steps={setup.steps} n={setup.n} />} />
       {edit && <FdCustomise layout={L} has={hasFd} onChange={setL} onDone={() => { setEdit(false); if (params.has("edit")) setParams({}, { replace: true }); }} />}
-      <FiveFigures held={qtyPick} follow={symbols} shown={shownFd} onGo={(id) => { setOnly(null); requestAnimationFrame(() => fdJump(id)); }} />
+      <FiveFigures money={tileMoney} alerts={{ nNew: al.nNew, own: al.own, ready: al.ready, failed: al.failed }} follow={symbols} shown={shownFd} onGo={(id) => { setOnly(null); requestAnimationFrame(() => fdJump(id)); }} />
       {/* task #551: the headline of the member's AI portfolio summary and its top "Worth reviewing first" item, linking to the card */}
       <div className="p1-root p1-inline" data-p1="hide" data-p1-hide=""><SwotTile /></div>
       {rowsFd.length > 0 && <SectionBar list={rowsFd} only={only} onOnly={(id) => { setOnly(id); if (id) requestAnimationFrame(() => window.scrollTo({ top: Math.max(0, (document.getElementById("fd-sbar")?.offsetTop ?? 0) - 70), behavior: "smooth" })); }} />}

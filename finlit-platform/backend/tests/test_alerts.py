@@ -179,3 +179,21 @@ async def test_members_own_companies_are_remembered_kept_and_refreshed(app):
 def app_anon(app):
     from test_auth import new_client
     return new_client(app)
+
+
+async def test_notifications_of_one_kind_keep_alerts_from_being_pushed_out(app):
+    """Task #616 rework (11 Dec 2026): the dashboard's Alerts tile said "79 new" while its section said "0 new · No alert has triggered yet": the tile
+    counted every unread notice (an administrator's job notices too) and the section looked for alerts among the latest 50 of every kind. With
+    ?kind=alert both read the alerts alone, and the count is the alerts' own."""
+    c = await signed_in(app, "kinds@example.com")
+    async with app.state.store.pool.acquire() as conn:
+        uid = await conn.fetchval("SELECT id FROM users WHERE lower(email) = 'kinds@example.com'")
+        await conn.execute("INSERT INTO notifications (user_id, symbol, kind, title) VALUES ($1, 'RELIANCE', 'alert', 'RELIANCE – Price is now ₹1,250')", uid)
+        for i in range(60):   # newer notices of other kinds: more than the 50 the dashboard asks for
+            await conn.execute("INSERT INTO notifications (user_id, kind, title) VALUES ($1, $2, $3)", uid, "screen" if i % 2 else "system", f"notice {i}")
+    every = (await c.get("/api/notifications?limit=50")).json()
+    assert every["unread"] == 61 and all(n["kind"] != "alert" for n in every["notifications"])    # the alert is not among the latest 50 of every kind
+    only = (await c.get("/api/notifications?limit=50&kind=alert")).json()
+    assert only["unread"] == 1 and [n["title"] for n in only["notifications"]] == ["RELIANCE – Price is now ₹1,250"]
+    assert (await c.get("/api/notifications?kind=Alert;drop")).status_code == 422                 # only a plain kind name is accepted
+    await c.aclose()

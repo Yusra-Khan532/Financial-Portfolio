@@ -40,6 +40,33 @@ def test_the_search_list_rows_take_the_latest_price_of_the_same_day_or_later():
     assert out[4][1:4] == [12.0, -1.75, "2026-11-23"]           # a company with no listed price gets the latest one
 
 
+# Task #616 rework (11 Dec 2026): at 21:40 IST the dashboard said "1 of your 114 shares rose" because Dhan's after-close quotes carry a price and no
+# day's change (its "previous close" is the day's close), and the latest price replaced the row's change with nothing.
+EVE = {"price": 1284.7, "change": None, "changePct": None, "previousClose": None, "asOf": "2026-12-11T15:29:59+05:30"}
+
+
+def test_a_latest_price_without_a_change_keeps_the_days_move_of_the_same_day():
+    rows = [["RELIANCE", 1280.0, -0.5, "2026-12-11", None, None, None], ["TCS", 2600.0, 1.2, "2026-12-10", None, None, None],
+            ["INFY", 1200.0, 0.8, "2026-12-11", None, None, None]]
+    latest = {"RELIANCE": EVE, "TCS": {**EVE, "price": 2646.6}, "INFY": {**EVE, "price": 1204.0, "previousClose": 1190.0}}
+    out = with_latest(rows, latest)
+    prev = 1280.0 / (1 - 0.005)                                   # the previous close the row's own −0.50% implies
+    assert out[0][1:4] == [1284.7, round((1284.7 / prev - 1) * 100, 2), "2026-12-11"]
+    assert out[0][2] is not None and -0.2 < out[0][2] < 0         # a day's move, never a dash, against the same previous close
+    assert out[1][1:4] == [2646.6, None, "2026-12-11"]           # the row's 1.2% was the 10 Dec move: never shown beside the 11 Dec price
+    assert out[2][2] == round((1204.0 / 1190.0 - 1) * 100, 2)     # a previous close in the latest quote is used first
+
+
+def test_overlay_keeps_a_consistent_change_when_the_latest_quote_has_none():
+    base = {"price": 1280.0, "change": -6.43, "changePct": -0.5, "previousClose": 1286.43, "asOf": "2026-12-11T14:00:00+05:30"}
+    q = livequote.overlay(base, EVE)
+    assert q["price"] == 1284.7 and q["previousClose"] == 1286.43
+    assert q["change"] == round(1284.7 - 1286.43, 2) and q["changePct"] == round((1284.7 / 1286.43 - 1) * 100, 2)
+    old = {**base, "asOf": "2026-12-10T15:30:00+05:30"}           # the held quote is from the day before
+    q = livequote.overlay(old, EVE)
+    assert q["price"] == 1284.7 and "changePct" not in q and "change" not in q and "previousClose" not in q
+
+
 async def _store():
     from finlit.config import Settings
     from finlit.store import Store

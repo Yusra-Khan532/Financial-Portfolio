@@ -51,7 +51,7 @@ export function SectorsTools({ menu }: { menu: ReactNode }) {
   const wk = open ? weekOf(h.data, b.data?.date) : null;
   return (
     <div className="fd-m-tools fd-w-tools fd-sc-tools">
-      {wk && <Link className="fd-asof" to="/sectors" title="Open Sector Pulse">Sector Pulse · week to {dm(wk)}</Link>}
+      {wk && <Link className="fd-asof" to="/sectors" title={`Figures to the close of ${dm(wk)}, from the latest Sector Pulse build (the same week Sector Pulse shows). Open Sector Pulse`}>Sector Pulse · week to {dm(wk)}</Link>}
       <div className="fd-m-more" ref={box}>
         <button type="button" className="fd-ib" aria-label="More for Sectors and industries" aria-haspopup="menu" aria-expanded={m} onClick={() => setM(!m)}><Icon name="more" size={16} /></button>
         {m && <div className="fd-menu fd-m-menu" role="menu" onClick={() => setM(false)}>{menu}</div>}

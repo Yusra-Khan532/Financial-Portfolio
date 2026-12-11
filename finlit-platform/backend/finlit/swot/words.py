@@ -83,7 +83,10 @@ def day(d: Any) -> str:
     if not d:
         return "–"
     if isinstance(d, str):
-        d = date.fromisoformat(d[:10])
+        try:
+            d = date.fromisoformat(d[:10])
+        except ValueError:      # task #616 rework: one unreadable date never fails a whole summary; it is shown as the source wrote it
+            return d.strip()[:20] or "–"
     return f"{d.day} {d.strftime('%b %Y')}"
 
 

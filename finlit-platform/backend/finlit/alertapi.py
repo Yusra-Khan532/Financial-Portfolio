@@ -284,12 +284,15 @@ def previewing(ctx: Ctx) -> bool:
 
 @router.get("/notifications")
 async def list_notifications(request: Request, limit_: int = Query(30, alias="limit", ge=1, le=100), before: Optional[int] = Query(None, ge=0), unread: bool = False,
-                             ctx: Ctx = Depends(secure_ctx)):
+                             kind: Optional[str] = Query(None, pattern=r"^[a-z_]{1,20}$"), ctx: Ctx = Depends(secure_ctx)):
+    """`kind` (task #616 rework, 11 Dec 2026): only that kind, and the unread count of that kind (the dashboard's Alerts section asks for kind=alert, so
+    newer screen or system notices never push its alerts out of the list, and its count is the alerts' own). Without it, every kind, as before."""
     pv = previewing(ctx)
     async with request.app.state.store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT * FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND ($3::bigint IS NULL OR id < $3) AND (NOT $4 OR read_at IS NULL) ORDER BY id DESC LIMIT $5",
-                                ctx.user_id, pv, before, unread, limit_)
-        count = await conn.fetchval("SELECT count(*) FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND read_at IS NULL", ctx.user_id, pv)
+        rows = await conn.fetch("SELECT * FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND ($3::bigint IS NULL OR id < $3) AND (NOT $4 OR read_at IS NULL) "
+                                "AND ($6::text IS NULL OR kind = $6) ORDER BY id DESC LIMIT $5", ctx.user_id, pv, before, unread, limit_, kind)
+        count = await conn.fetchval("SELECT count(*) FROM notifications WHERE user_id = $1 AND (NOT $2 OR kind <> 'system') AND read_at IS NULL AND ($3::text IS NULL OR kind = $3)",
+                                    ctx.user_id, pv, kind)
     return json_response({"notifications": [notification_json(r) for r in rows], "unread": count})
 
 

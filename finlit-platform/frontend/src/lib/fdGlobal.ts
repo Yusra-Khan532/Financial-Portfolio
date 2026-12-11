@@ -1,6 +1,6 @@
 // Task #616 (pack 10): Global markets on the dashboard. Pure functions over GET /api/global-markets (the world data store, components/dashboard/
-// GlobalMarkets): the region tiles' average day move, the line under the title ("3 of 7 open · 9 overseas indices: 7 down, 2 up"), each index row's
-// place line ("New York · closed · as of 9 Dec"), the sort of the region's table, the two boxes (commodities; currency and yields) and the chip's time.
+// GlobalMarkets): the region tiles' average day move, the line under the title ("3 of 7 open now · 9 overseas indices at their last close: 7 down, 2 up"), each index row's
+// place line ("New York · closed · close of 9 Dec"), the sort of the region's table, the two boxes (commodities; currency and yields) and the chip's time.
 // A row without a figure keeps its reason; nothing is estimated. Describes past moves; never advice.
 import type { GmData, GmRow } from "../components/dashboard/GlobalMarkets";
 import { MINUS, nf } from "./format";
@@ -27,22 +27,26 @@ export function regionAvg(rows: readonly GmRow[]): number | null {
   return xs.length ? Math.round((xs.reduce((a, v) => a + v, 0) / xs.length) * 100) / 100 : null;
 }
 
-/** The line under the title: "3 of 7 open · 9 overseas indices: 7 down, 2 up" (the server's own count). */
+/** The line under the title: "3 of 7 open now · 9 overseas indices at their last close: 7 down, 2 up" (the server's own count). */
 export function globalLine(d: Pick<GmData, "summary"> | undefined): string {
   const s = d?.summary;
   if (!s) return "US, Europe, Asia, commodities and currency";
   const parts = [s.down ? `${s.down} down` : "", s.up ? `${s.up} up` : ""].filter(Boolean).join(", ");
-  return `${s.open} of ${s.markets} open · ${s.indices} overseas ${s.indices === 1 ? "index" : "indices"}${parts ? `: ${parts}` : ""}`;
+  // Task #616 rework (11 Dec 2026): the figures are each source's last daily close, so the moves are said to be at the close (the team saw "3 of 7 open"
+  // beside US figures dated the day before and read them as live).
+  return `${s.open} of ${s.markets} open now · ${s.indices} overseas ${s.indices === 1 ? "index" : "indices"} at their last close${parts ? `: ${parts}` : ""}`;
 }
 
 /** The chip: the time in India the figures were read ("15:16 IST"). */
 export const chip = (d: Pick<GmData, "asOfIst"> | undefined): string | null => (d?.asOfIst ? `${d.asOfIst} IST` : null);
 
-/** Under an index's name: "New York · closed · as of 9 Dec", "London · open · as of 10 Dec · via ISF fund"; a row without a figure gives its reason. */
+/** Under an index's name: "New York · closed · close of 9 Dec", "London · open now · figure is the 10 Dec close · via ISF fund"; a row without a figure
+ *  gives its reason. Task #616 rework: every figure is a daily close, so an open market says its figure is the last close, not a live level. */
 export function placeLine(r: GmRow): string {
   if (r.last == null) return r.why ?? "No figure from the source";
-  const when = r.as_of ?? r.asOf;
-  return [r.place?.city, r.place ? (r.place.open ? "open" : "closed") : "", when ? `as of ${dm(when)}` : "", r.tracker ? `via ${r.tracker.code} fund` : ""].filter(Boolean).join(" · ");
+  const when = r.as_of ?? r.asOf, open = !!r.place?.open;
+  const date = when ? (open ? `figure is the ${dm(when)} close` : `close of ${dm(when)}`) : "";
+  return [r.place?.city, r.place ? (open ? "open now" : "closed") : "", date, r.tracker ? `via ${r.tracker.code} fund` : ""].filter(Boolean).join(" · ");
 }
 
 /** A row's hover line: "1 month ago 7,541.40 on 10 Nov · now 7,258.07" (the first and last points of its 1-month line). */
