@@ -309,6 +309,14 @@ def test_rules_8_predictions_anchor_rounds_and_labour_data(reader):
     assert MG.decide(["News Wrap: Labor Department says inflation remains high"])["kept"]
 
 
+def test_rules_9_option_pages_hypotheticals_and_analysts_saying(reader):
+    """Rules 2026-12-11.9 (real headlines of 11 Dec 2026)."""
+    assert reader("Nifty 26000 CE 15 DEC 2026: Option Premium, OI & Price", india=True)["notice"] == "quote-page"
+    assert reader("Crude Oil Dec 37 (CLZ37.NYM) Futures Chain - Yahoo Finance")["notice"] == "quote-page"
+    assert not reader("What happens to US dollar if AI bubble bursts? 3 reasons a bank is worried", india=True)["kept"]
+    assert reader("China's Bond Rally to Extend After Key Meeting, Analysts Say")["notice"] == "forecast"
+
+
 def test_a_sector_the_headline_names_leads_the_chips():
     """The owner: a China chip-curbs story leads with IT and electronics, not the tariff's textiles; the strongest rule comes next."""
     d = MG.decide(["US tariffs and new China curbs hit chipmakers"], [], [{"code": "us-tariffs", "score": 0.9}])

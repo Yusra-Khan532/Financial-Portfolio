@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.8"
+VERSION = "2026-12-11.9"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -144,7 +144,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "stocks delivered", "do you own any", "close above their", "close below their", "above their vwaps", "200 dma", "50 dma", "rsi trending",
         "positive breakout", "negative breakout", "forward upside", "stocks to buy", "stocks to watch", "picks for", "top picks", "short interest"), False),
     ("quote-page", "a share-price quote page", ("stock price and quote", "price and quote", "stock forum", "forum discussion",
-                                                "historical prices", "stock quote", "sec filings", "live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
+                                                "historical prices", "stock quote", "sec filings", "option premium", "futures chain", "oi price", "live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
                                                 "stock price and data", "stock price quote", "share price and news", "options chain", "stock forecasts", "stock forecast"),
      False),
     ("crypto", "a crypto-asset market item", ("bitcoin", "btc", "crypto", "cryptocurrency", "cryptocurrencies", "ethereum", "solana",
@@ -192,7 +192,7 @@ COMMENTARY_STRONG = ("chart of the day", "chart of the week", "chart master", "c
 COMMENTARY_STRONG_HEAD = re.compile(r"^\s*(([\w&' ]{0,30}\b)?(outlook|analysis|opinion|column|view|commentary|editorial)\s*[:|]|inside\b)", re.I)
 # A hypothetical or a trading plan is commentary that only the size of a move keeps: a central bank's words in it are the scenario, not news
 # ("How does Vietnam's stock market perform when the Fed raises interest rates?").
-COMMENTARY_HYPO = ("trading plan", "perform when", "performs when", "perform during", "performs during", "what happens when", "what happens if")
+COMMENTARY_HYPO = ("what happens to", "trading plan", "perform when", "performs when", "perform during", "performs during", "what happens when", "what happens if")
 # Part 10's driver read beside these words is a campaign or a hardship story, not the data ("anti-inflation campaign").
 DRIVER_AVOID = {"india-cpi": ("campaign", "families")}
 CB_EVENT_WORDS = ("meeting", "decision", "rate", "rates", "hike", "hikes", "hiked", "cut", "cuts", "policy", "minutes")
@@ -204,7 +204,7 @@ COMMENTARY_DATA = frozenset(("cb-rate-decision", "inflation-data", "growth-data"
 FORECASTERS = ("goldman", "goldman sachs", "goldman s", "jpmorgan", "jp morgan", "morgan stanley", "citi", "citigroup", "bofa",
                "bank of america", "ubs", "barclays", "nomura", "jefferies", "bernstein", "hsbc", "macquarie", "clsa", "wells fargo", "deutsche bank",
                "analyst", "analysts", "strategist", "strategists", "economist", "economists", "brokerage", "brokerages")
-FORECAST_WORDS = ("sees", "see", "expects", "expect", "predicts", "predict", "thinks", "think", "warns", "warn", "downgrade", "downgrades",
+FORECAST_WORDS = ("say", "sees", "see", "expects", "expect", "predicts", "predict", "thinks", "think", "warns", "warn", "downgrade", "downgrades",
                   "downgraded", "upgrade", "upgrades", "upgraded", "bets", "forecasts", "flags", "likes", "favours", "favors",
                   "is bullish", "is bearish", "turns bullish", "turns bearish")
 # The size of a market move: "2.1%", "40 bps", "500 points".
