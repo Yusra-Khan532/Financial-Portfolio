@@ -135,7 +135,7 @@ describe("the numbered card (COMMON-RULES 1)", () => {
     const clash: string[] = [];
     for (const c of bare) {
       if (shared.has(c)) continue;
-      const lead = new RegExp(`(?:^|[,}])\\s*(?:span|div|button|a|li|ul|ol|td|th|tr|table|p|b|small|section|nav|header)?\\.${c.replace(/-/g, "\\-")}(?![\\w-])`, "m");
+      const lead = new RegExp(`(?:^|[,}])\\s*(?:span|div|button|a|li|ul|ol|td|th|tr|table|p|b|small|section|nav|header)?\\.${c.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&")}(?![\\w-])`, "m");
       for (const [f, t] of sheets) if (lead.test(t)) clash.push(`${c} in ${f.split("src")[1]}`);
     }
     expect(clash).toEqual([]);
