@@ -30,6 +30,7 @@ import {
   type ColFormat, type PresetColumn, type PresetDetail, type PresetRow, type SortState, type Theme,
 } from "../../../lib/presets";
 import type { PresetRoute } from "./usePresetRoute";
+import { P1Track, type TrackView } from "../../../p1/track/TrackViews";
 import { PLAN_FOR_WATCHLIST } from "../../../lib/planGates";
 import "../../../styles/presets.css";
 import "../../../styles/advfx.css";   // task #258: the Advanced screen header fix (.psx3-hfix) and the header-row filters
@@ -488,7 +489,9 @@ export function columnSections(cols: PresetColumn[], sc: ScreenCols, set: (f: (c
 }
 
 /** The screen named in the address. `route` is the shared route state (list, chips, choose, clear). */
-export function ScreenView({ route }: { route: PresetRoute }) {
+/** Task #621 (pack 01): `track` adds the Track record and Changes views after Table · List + chart · Charts (switch p1_track, passed by the
+ *  Advanced stock screener's page); without it the screen is exactly as before. */
+export function ScreenView({ route, track = false }: { route: PresetRoute; track?: boolean }) {
   const { id, preset, chips, list } = route;
   const { upgrade, has, toast } = useUI();
   const nav = useNavigate();
@@ -508,7 +511,8 @@ export function ScreenView({ route }: { route: PresetRoute }) {
   const [sc, setSc] = useScreenCols(), [latestOn, setLatestOn] = useState(false);   // task #555 (A8): one choice of columns for the page, kept for the next visit
   const [view, setViewState] = useState<ScreenViewMode>(readScreenView), [cardPage, setCardPage] = useState(0);
   const [perRow, setPerRow] = useState<2 | 3 | 4>(3), [period, setPeriod] = useState<"3M" | "6M">("6M"), [pick, setPick] = useState<string | null>(null);
-  const setView = (v: ScreenViewMode) => { setViewState(v); saveScreenView(v); };
+  const setView = (v: ScreenViewMode) => { setViewState(v); saveScreenView(v); setP1(null); };
+  const [p1, setP1] = useState<TrackView | null>(null);      // task #621: Track record or Changes, kept apart from the site's remembered view
   const [expand, setExpand] = useState(false), [leftMode, setLeftMode] = useState<LeftMode>("on");
   const [theme, setTheme] = useState<string | null>(null);
   const [chart, setChart] = useState<PanelRow | null>(null);
@@ -598,12 +602,15 @@ export function ScreenView({ route }: { route: PresetRoute }) {
   const added = banded ? sections.slice(1).flatMap((x) => x.items).filter((x) => !x.own && x.checked).length : 0;
   const dates = d?.dataDates, sectorsScreen = groupId === "sectors";
   const nOn = barCount(bar);
+  const p1On = track && banded && !gainers && preset?.kind !== "themes" && !!d && !!id ? p1 : null;
   const tableProps = { d: d!, sort, setSort, onDay, latest: latestDay, picked, setPicked, openChart: (r: PresetRow) => setChart(openRow(r)), chartOn: chart?.symbol, newDay, empty, trnum: sc.show.trnum, names } as const;
   return (
     <Frame route={route} name={name} cardText={d?.cardText ?? preset?.cardText} how={how} ason={gainers && sessions.length > 0 ? INFO_ASON_GAINERS : undefined}
       meta={dated ? (eyebrow) => <DateBar sessions={sessions} asOn={asOn} setAsOn={setAsOn} list={d?.list ?? null} eyebrow={eyebrow} /> : undefined}
-      tools={banded ? <span className="psx3-seg2 psx-views" role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
-        <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>)}</span> : undefined}>
+      tools={banded ? <span className={"psx3-seg2 psx-views" + (track && !gainers && preset?.kind !== "themes" ? " p1-views" : "")} role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
+        <button key={v} type="button" aria-pressed={!p1On && view === v} onClick={() => setView(v)}>{l}</button>)}
+        {track && !gainers && preset?.kind !== "themes" && ([["track", "Track record"], ["changes", "Changes"]] as const).map(([v, l]) =>
+          <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <span className="p1-new">New</span></span></button>)}</span> : undefined}>
       {!dated && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
         <p className="psx-meta">{d ? <><b>{gainers ? `${nf(d.count, 0)} ${d.count === 1 ? "company" : "companies"}` : d.topCount ? `${nf(d.count, 0)} pass · The top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
           {!gainers && !d.listText && !d.topCount && !paged && d.shown !== d.count && <span>showing {nf(d.shown, 0)}</span>}
@@ -612,7 +619,8 @@ export function ScreenView({ route }: { route: PresetRoute }) {
       {/* task #555 (A7): the "in brief" strip goes; the line keeps the sub-themes (and the options of a list with no toolbar) */}
       {stripChips.length > 0 && <div className="psx3-strip">
         <ScreenOptions chips={stripChips} on={chips} toggle={route.toggleChip} counts={d?.subCounts} /></div>}
-      {d && (banded || d.facets) && (
+      {p1On && d && <P1Track view={p1On} id={d.id} chips={chips} name={name} hasTop={!!d.topCount} />}
+      {!p1On && d && (banded || d.facets) && (
         <div className="psx3-tools" role="toolbar" aria-label="Filter and view this screen">
           <input className="psx3-q" type="search" value={bar.q} onChange={(e) => setBar({ ...bar, q: e.target.value })} placeholder="Search company or sector" aria-label="Search this screen" />
           <FilterMenus d={d} f={{ bar, set: setBar }} onAddRule={route.clear} />
@@ -622,20 +630,20 @@ export function ScreenView({ route }: { route: PresetRoute }) {
             <ColumnsButton sections={sections} added={added} />
           </span>}
         </div>)}
-      {(banded || d?.facets) && <FilterChips f={{ bar, set: setBar }} />}
-      {!!d?.industryBoard?.length && <IndustryBoard board={d.industryBoard} on={bar.ind?.slug ?? null}
+      {!p1On && (banded || d?.facets) && <FilterChips f={{ bar, set: setBar }} />}
+      {!p1On && !!d?.industryBoard?.length && <IndustryBoard board={d.industryBoard} on={bar.ind?.slug ?? null}
         onPick={(c) => setBar({ ...bar, ind: !c.slug || bar.ind?.slug === c.slug ? null : { slug: c.slug, name: c.name } })} />}
-      {sectorsScreen && dates && <p className="psx3-dates" role="note">Data as of: prices and scores {day(dates.prices)}{dates.setups ? ` · Setups and Chart patterns lists ${day(dates.setups)}` : ""}
+      {!p1On && sectorsScreen && dates && <p className="psx3-dates" role="note">Data as of: prices and scores {day(dates.prices)}{dates.setups ? ` · Setups and Chart patterns lists ${day(dates.setups)}` : ""}
         {dates.sectors ? ` · Sector Pulse ${day(dates.sectors)}` : " · Sector Pulse not loaded"}{dates.rotation ? ` · Sector Rotation ${day(dates.rotation)}` : ""}</p>}
-      {(d?.heading || !!d?.notes?.length || emptyNames.length > 0 || (past && typeof d?.benchSincePct === "number")) && (
+      {!p1On && (d?.heading || !!d?.notes?.length || emptyNames.length > 0 || (past && typeof d?.benchSincePct === "number")) && (
         <div className="psx-notes" role="note">
           {d?.heading && <p>{d.heading}</p>}
           {d?.notes?.map((n) => <p key={n}>{n}</p>)}
           {emptyNames.length > 0 && <p>Not saved for {onDay}: {emptyNames.join(", ")}. The columns stay; their cells are hatched.</p>}
           {past && typeof d?.benchSincePct === "number" && <p>Since the {onDay} list, NIFTY 500 has moved {signed(d.benchSincePct)}% to {latestDay}.</p>}
         </div>)}
-      {themes.length > 0 && <ThemeCards themes={themes} on={theme} onPick={(i) => setTheme((t) => (t === i ? null : i))} />}
-      <div ref={top} className={"psx-res" + (q.isFetching && d ? " is-busy" : "")} aria-busy={q.isFetching}>
+      {!p1On && themes.length > 0 && <ThemeCards themes={themes} on={theme} onPick={(i) => setTheme((t) => (t === i ? null : i))} />}
+      {!p1On && <div ref={top} className={"psx-res" + (q.isFetching && d ? " is-busy" : "")} aria-busy={q.isFetching}>
         {!d ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label={`Loading ${name || "the screen"}`} />
           : d.count === 0 || (!d.rows.length && !nOn) ? <Misses d={d} />
           : !rows.length ? <p className="psx-filt" role="status">No company on this list passes the filters that are on. <button type="button" className="fgx-link" onClick={() => setBar(NO_BAR)}>Clear all</button></p>
@@ -659,9 +667,9 @@ export function ScreenView({ route }: { route: PresetRoute }) {
             <SelectionBar n={picked.length} maxCompare={maxCompare} onCompare={() => nav(`/compare?c=${picked.join(",")}`)} onWatch={addPicked} onClear={() => setPicked([])} />
             {paged && range && <Pager d={d} range={range} busy={q.isFetching} goTo={goTo} />}
           </>}
-      </div>
-      {!gainers && preset?.kind !== "themes" && leftQ.data && <LeftDrop rows={leftQ.data.left ?? []} counts={leftQ.data.counts} asOn={asOn} latest={d?.list?.latest ?? null} first={leftQ.data.first} mode={leftMode} setMode={setLeftMode} />}
-      {d?.rankScoreNote && !!d.rows.length && <p className="psx-notes" role="note">{d.rankScoreNote}</p>}
+      </div>}
+      {!p1On && !gainers && preset?.kind !== "themes" && leftQ.data && <LeftDrop rows={leftQ.data.left ?? []} counts={leftQ.data.counts} asOn={asOn} latest={d?.list?.latest ?? null} first={leftQ.data.first} mode={leftMode} setMode={setLeftMode} />}
+      {!p1On && d?.rankScoreNote && !!d.rows.length && <p className="psx-notes" role="note">{d.rankScoreNote}</p>}
       <Disclaimer text={d?.disclaimer} />
       {expand && d && (
         <ExpandLayer title={name} onClose={() => setExpand(false)}
