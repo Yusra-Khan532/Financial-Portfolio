@@ -40,13 +40,16 @@ _WORD = re.compile(r"[^\W_]+", re.U)
 _SPEAKER = re.compile(r"^[A-Z][\w.'\- ]{2,40}: ")      # the ECB's "Philip R. Lane: Interview with Le Monde"
 SPEAKER_SOURCES = frozenset(("ecb-press",))
 CB_SOURCES = frozenset(("fed-press", "rbi-press", "ecb-press", "boe-news", "boj-whatsnew"))   # a central bank's own release
-COUNTRY_US = ("us", "u s", "united states", "america", "american", "washington", "trump", "wall street")
+COUNTRY_US = ("us", "u s", "united states", "america", "american", "americans", "washington", "trump", "wall street")
 COUNTRY_IN = ("india", "indian", "indians", "sensex", "nifty", "rbi", "sebi", "rupee", "dalal street", "new delhi", "delhi", "mumbai",
               "union cabinet", "gift nifty", "nse", "bse", "d street")
 CURRENCY_WORDS = ("rupee", "rupees", "dollar", "usd", "currency", "exchange rate", "exchange rates", "forex", "interbank", "open market")
 # An Indian publisher's listing story is about an Indian listing unless it names a foreign market ("DeepSeek weighs $250 billion IPO").
 FOREIGN_LISTING = ("hong kong", "nasdaq", "nyse", "wall street", "us listing", "u s listing", "london listing", "people say", "shanghai", "shenzhen",
                    "star market", "deepseek", "tokyo")
+
+
+_TICKER = re.compile(r"\(?\b(?:NASDAQ|NYSE|NYSEARCA|AMEX|NSE|BSE|LSE|TSX|ASX|OTC|HKEX|TSE)\s*:\s*[A-Z0-9.\-]{1,12}\b\)?")
 
 
 def words(text: str) -> str:
@@ -76,7 +79,8 @@ def compiled() -> Dict[str, Any]:
             "commodity": pairs(G.COMMODITY_DRIVERS), "sector_words": pairs(G.SECTOR_WORDS), "regulators": pairs(G.REGULATOR_SECTORS),
             "peer_events": _norm(G.PEER_EVENTS), "us": _norm(COUNTRY_US), "in": _norm(COUNTRY_IN), "geo": _norm(G.GEO_MARKET_WORDS),
             "foreign_rupee": _norm(G.FOREIGN_RUPEE_WORDS), "corp": _norm(G.CORP_CUES), "foreign_listing": _norm(FOREIGN_LISTING),
-            "major": _norm(G.MAJOR_ECONOMIES), "currency": _norm(CURRENCY_WORDS), "move": _norm(G.MOVE_WORDS)}
+            "major": _norm(G.MAJOR_ECONOMIES), "currency": _norm(CURRENCY_WORDS), "move": _norm(G.MOVE_WORDS),
+            "peer_shares": _norm(G.PEER_SHARE_WORDS)}
 
 
 def has(padded: str, phrase: str) -> bool:
@@ -179,6 +183,8 @@ def notice_of(padded: str, raw: Sequence[str], sources: Sequence[str], company: 
             hit = bool(any_of(padded, phrases)) or any(G.SCREENER.search(t or "") for t in raw[:1])
         elif code == "speech":
             hit = bool(any_of(padded, phrases)) or (bool(set(sources) & SPEAKER_SOURCES) and any(_SPEAKER.match(t or "") for t in raw[:1]))
+        elif code == "opinion":
+            hit = bool(any_of(padded, phrases)) or any(G.OPINION_HEAD.match(t or "") for t in raw[:1])
         else:
             hit = bool(any_of(padded, phrases))
         if hit:
@@ -290,7 +296,7 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
                 ("Trident shares jump", "Aurionpro wins order"); read only beside a company event's words
     """
     reach = seed_reach() if reach is None else reach
-    raw = [t for t in titles if t]
+    raw = [_TICKER.sub(" ", t) for t in titles if t]       # "(NASDAQ:TSLA)" names a share's exchange, not a market move
     padded = padded_words(raw)
     c = compiled()
     ents = [_ent(e) for e in entities]
@@ -316,7 +322,7 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
              "@cb": bool(any_of(padded, c["cb"])) or any(e["kind"] == "central_bank" for e in ents) or bool(set(sources) & CB_SOURCES),
              # a data story with no country named is read as its outlet's country's, unless another country is named ("Australia unveils ...")
              "@outlet_cty": "" if other_country else (outlet_country or "").upper()}
-    peer_event = bool(any_of(padded, c["peer_events"]))
+    peer_event = bool(any_of(padded, c["peer_events"])) or bool(any_of(padded, c["peer_shares"]) and any_of(padded, c["move"]))
     company = bool(shares_e) or (bool(peers_e) and peer_event)
     events = events_of(padded, raw, flags)
     # A routine notice is read from the lead headline: one explainer among a story's twelve reports does not make the story a notice.
@@ -428,7 +434,7 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     via = "driver" if drivers_used else "event" if ev_used else "company" if shares_e else "peer"
     off_event = bool(official and any(ev["official"] for ev in ev_used))
     return {**base, "kept": True, "code": via, "reason": f"kept: {first}",
-            "event": {"code": ev_used[0]["code"], "name": ev_used[0]["name"]} if ev_used else None,
+            "event": {"code": ev_used[0]["code"], "name": ev_used[0]["name"], "type": G.PART15_TYPE.get(ev_used[0]["code"], ev_used[0]["code"])} if ev_used else None,
             "events": [{"code": ev["code"], "name": ev["name"]} for ev in ev_used],
             "drivers": drivers_used, "sectors": [{k: v for k, v in s.items()} for s in ordered], "shares": shares,
             "officialEvent": off_event, "peers": peer_used,

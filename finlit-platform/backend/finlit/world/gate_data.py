@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-10.2"
+VERSION = "2026-12-11.1"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -99,7 +99,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "what it means for you", "what it means for your", "how to", "your loans", "your emis", "your savings", "your money", "first salary", "tax saving", "personal finance",
         "retirement planning", "what to do with your", "what to prioritise", "who foots the bill", "check features", "check price",
         "newsletter", "how much 1 000 invested", "years ago would be worth", "history says", "what history shows", "how a", "a long term look",
-        "since 1872", "decodes", "podcast", "impact on your", "impact on you"), True),
+        "since 1872", "decodes", "podcast", "impact on your", "impact on you", "charted", "visual capitalist", "infographic"), True),
     ("question", "a question piece without a market event", ("what is", "why did", "who is", "how does", "who s who", "here s how", "here is how",
                                                                  "should you", "check status", "check other details", "explained", "explain",
                                                                  "things to know", "all you need to know"), True),
@@ -107,7 +107,10 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
     ("fx-technical", "a chart-reading note", ("downside momentum", "upside momentum", "key support", "key resistance", "technical weakness",
                                               "bearish move", "bullish move", "weekly analysis", "consolidation persists", "momentum persists",
                                               "support level", "support levels", "resistance level", "resistance levels", "bearish trend", "bullish trend", "negative momentum", "positive momentum", "bearish pressures", "bullish pressures", "price forecast",
-                                              "technical analysis", "elliott wave", "fibonacci"), False),
+                                              "technical analysis", "elliott wave", "fibonacci", "technical view", "trendline", "trend line",
+                                              "hour ma", "day ma", "moving average", "chart image", "seasonals chart", "options research",
+                                              "research recommendation", "key support", "usd jpy", "eur usd", "gbp usd", "aud usd", "usd cad",
+                                              "usd chf", "nzd usd", "eur jpy", "gbp jpy", "eur gbp"), False),
     ("retrospective", "a look back, not news", ("years after", "years since", "long term look", "decades of", "since independence",
                                                  "year in review", "look back at", "looking back", "journey", "marks 25 years",
                                                  "years in wto", "anniversary"), False),
@@ -115,6 +118,23 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
      False),
     ("product", "a product launch or refresh", ("lineup", "line up", "refreshes", "engine oil", "engine oils", "new model", "launched check",
                                                 "smartphone launch", "glasses pro", "check other features"), False),
+    ("consumer", "a shopping, deal or store piece", (
+        "deals to shop", "best deals", "trending deals", "deal of the day", "deals on", "sale includes", "on sale", "for just", "price tag",
+        "coupon", "coupons", "discount code", "promo code", "gift guide", "gifts for", "christmas gifts", "holiday gifts", "shoppers", "shop this",
+        "christmas sales", "black friday deals", "cyber monday deals", "prime day deals", "last minute christmas", "toy shop", "toy convoy",
+        "off at walmart", "off at amazon", "off at target"), False),
+    ("opinion", "an opinion, a prediction or a buy-or-not piece", (
+        "opinion", "better buy", "a buy", "wouldn t buy", "would not buy", "should you buy", "should i buy",
+        "what you should know", "what investors need to know", "some facts to know", "here s what a",
+        "could end its", "commentaries", "i m buying", "i m selling", "millionaire maker", "worth buying", "outperforms competitors",
+        "underperforms competitors", "than broader market", "stock moves", "outpaces stock market", "lags stock market", "trails stock market"),
+     False),
+    ("analyst-call", "an analyst's call or rating on a share", (
+        "stark warning on", "price target", "target price", "initiates coverage", "urges investors", "reiterates", "overweight", "underweight",
+        "outperform rating", "neutral rating", "sell rating", "buy rating", "to underweight", "to overweight", "focus list", "analysts are bullish",
+        "analysts are bearish"), False),
+    ("fund-launch", "a fund launch", ("nfo", "nfos", "new fund offer", "index fund", "index funds", "launches fund", "fund launch",
+                                       "introduces nifty"), False),
     ("screener", "a stock-screener list", (
         "stocks showing", "stocks that rose above", "stocks with high", "stocks hitting", "stocks that gained", "stocks that can offer",
         "stocks delivered", "do you own any", "close above their", "close below their", "above their vwaps", "200 dma", "50 dma", "rsi trending",
@@ -122,18 +142,21 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
     ("quote-page", "a share-price quote page", ("live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
                                                 "stock price and data", "stock price quote", "share price and news", "options chain", "stock forecasts", "stock forecast"),
      False),
-    ("crypto", "a crypto-asset market item", ("bitcoin", "btc", "crypto", "cryptocurrency", "cryptocurrencies", "ethereum", "ether", "solana",
+    ("crypto", "a crypto-asset market item", ("bitcoin", "btc", "crypto", "cryptocurrency", "cryptocurrencies", "ethereum", "solana",
                                                "dogecoin", "stablecoin", "stablecoins", "memecoin", "xrp", "blockchain", "blockchains", "web3"), False),
     ("small-cap-pr", "a small foreign company's release", ("tsxv", "otcqb", "otcqx", "otc pink", "cse", "asx", "tsx venture", "nasdaq first north"),
      False),
 )
-HARD = frozenset(("enforcement", "penalty", "co-op", "admin", "culture", "parliament", "explainer", "foreign-currency", "screener", "quote-page", 
+HARD = frozenset(("enforcement", "penalty", "co-op", "admin", "culture", "parliament", "explainer", "foreign-currency", "screener", "quote-page",
+                  "consumer", "opinion", "analyst-call",
                   "small-cap-pr", "foreign-remedy", "press-release", "crypto", "fx-technical", "retrospective", "protest", "video"))
 VIDEO = re.compile(r"^\s*(watch|video|live)\s*[:|]", re.I)
+OPINION_HEAD = re.compile(r"^\s*(prediction|predictions|opinion)\s*[:|]", re.I)      # "Prediction: These Will Be ..." (a headline that opens so)
 # A share-price quote page: an aggregator's page title that is only the company's name and "Share Price".
 QUOTE_PAGE = re.compile(r"^[\w&.,()\-' ]{2,70} (share|stock) price\s*$", re.I)
 # A list of stocks ("Inox Wind among 6 stocks hitting 52-week low", "These 9 stocks delivered gains").
-SCREENER = re.compile(r"\b(among|these|top)\s+\d+\s+([\w-]+\s+){0,3}(stocks|shares|smallcaps?|midcaps?)\b|\blists?\s+\d+\s+stocks\b", re.I)
+SCREENER = re.compile(r"\b(among|these|top)\s+\d+\s+([\w-]+\s+){0,3}(stocks|shares|smallcaps?|midcaps?)\b|\blists?\s+\d+\s+stocks\b"
+                      r"|^\s*\d{1,2}\s+([\w.&'-]+\s+){0,3}(stocks|shares)\b", re.I)
 LAUNCH_WORDS = ("launches", "launched", "launch", "unveils", "unveiled", "rolls out", "rolled out", "introduces", "kicks off", "starts", "begins",
                 "organises", "organizes", "organised", "organized", "hosts", "hosted", "holds", "held")
 SCHEME_WORDS = ("scheme", "portal", "app", "campaign", "initiative", "mission", "abhiyan", "yojana", "programme", "program", "drive", "website",
@@ -160,7 +183,8 @@ MOVE_WORDS = ("falls", "fall", "fell", "rises", "rise", "rose", "jumps", "jump",
               "slips", "slip", "edges", "edge", "dips", "dip", "steady", "flat", "weak", "weaker", "strong", "stronger", "firm", "firmer", "recover",
               "recovers", "rebound", "rebounds", "extends", "extend", "is back", "comeback", "strengthens", "weakens", "strength", "weakness", "pares", "trims", "crash", "crashes", "volatile", "pressure", "losses", "loss",
               "down", "up", "hits", "hit", "mixed", "retreat", "retreats", "eases", "ease", "advances", "declines", "decline", "spike", "spikes",
-              "drifts", "drift", "worst", "steadies", "wobbles", "tank", "tanks", "wipes", "wiped", "plummets", "skids", "sheds")
+              "drifts", "drift", "worst", "steadies", "wobbles", "tank", "tanks", "wipes", "wiped", "wiping out", "plummets", "skids", "sheds",
+              "bounce")
 EVENTS: Tuple[Dict, ...] = (
     dict(code="cb-rate-decision", name="central bank rate decision", official=True,
          any=("repo rate", "rate cut", "rate cuts", "rate hike", "rate hikes", "hikes rates", "hikes rate", "raises rates", "raises interest rates",
@@ -267,7 +291,7 @@ EVENTS: Tuple[Dict, ...] = (
               "indian stocks", "dalal street", "bond yields", "treasury yields", "treasury yield", "10 year yield", "bond market", "bond rally",
               "bonds", "gilts", "rupee", "rupees", "dollar", "dollar index", "greenback", "yen", "euro", "yuan", "renminbi", "forwards", "usd inr",
               "market rally", "markets", "stock market", "stock markets", "share market", "equity markets", "risk assets", "safe havens",
-              "safe haven"),
+              "safe haven", "benchmarks", "benchmark indices"),
          avoid=("sri lankan rupee", "lankan rupee", "pakistani rupee", "pakistan rupee", "nepalese rupee", "mauritian rupee", "indonesian rupiah", "prediction market",
                 "prediction markets", "betting", "pkr"),
          ctx=MOVE_WORDS + ("@num", "points", "pts", "per cent", "percent", "bets", "fears", "worries", "cues", "setup", "trade setup",
@@ -457,12 +481,13 @@ PEERS: Dict[str, Tuple[str, ...]] = {
 }
 PEER_EVENTS = ("results", "earnings", "net profit", "profit", "profits", "revenue", "revenues", "sales", "quarter", "quarterly", "q1", "q2", "q3",
                "q4", "guidance", "outlook", "forecast", "forecasts", "acquire", "acquires", "acquired", "acquisition", "merger", "takeover", "buyout",
-               "stake", "deal", "deals", "orders", "order book", "contract", "contracts", "capex", "spend", "spending", "investment", "invest",
+               "stake", "deal", "orders", "order book", "contract", "contracts", "capex", "spending", "investment", "invest",
                "invests", "plant", "capacity", "output", "production", "layoffs", "job cuts", "cuts jobs", "buyback", "buy back", "dividend",
-               "shares", "stock", "market cap", "valuation", "bankruptcy", "default", "debt", "downgrade", "upgrade", "deliveries", "shipments",
-               "demand", "prices", "price", "tariff", "tariffs", "ban", "probe", "fine", "antitrust", "results of operations",
+               "market cap", "valuation", "bankruptcy", "default", "debt", "deliveries", "shipments",
+               "demand", "prices", "tariff", "tariffs", "ban", "probe", "antitrust", "results of operations",
                "completed acquisition", "material agreement", "deal wins", "client spending", "ai spending", "data centre", "data center",
-               "chips", "export", "exports", "supply", "listing")
+               "chips", "chip", "chip sales", "export", "exports", "supply", "listing", "bid", "bids")
+PEER_SHARE_WORDS = ("shares", "stock", "stocks")       # a peer's shares count as its event only beside a move word ("Nvidia stock falls 5%")
 GLOBAL_COMPANY_WORDS = PEER_EVENTS
 
 # The figures that make a scheme, an MoU or a policy step a money matter: ₹500 crore, Rs 1.2 lakh crore, $30 billion, £1.2bn, €150,000, 12%.
@@ -539,3 +564,13 @@ MOVE_POWER: Dict[str, float] = {
 MOVE_DRIVER = 0.6           # a world driver of Part 10 alone, times its match score
 MOVE_COMPANY = 0.5          # a listed company's or a global peer's own news
 MOVE_FIGURE_BONUS = 0.2
+
+# Part 15's event taxonomy (world/entity_data.EVENT_TYPES, D97): twenty of the gate's event codes are Part 15's own codes with the same meaning;
+# the other ten are mapped here to Part 15's nearest type, carried as `event.type` on the decision, so the desk's gate and the impact engine
+# name an event the same way (D109). The gate's codes stay finer where the desk needs them (a sector rotation, an Indian market rule). Every
+# value must be a Part 15 code (tests/test_world_market_gate.py).
+PART15_TYPE: Dict[str, str] = {
+    "ai-capex": "capex-plant", "china-policy": "policy-announcement", "commodity-move": "market-move", "conflict": "armed-conflict",
+    "fuel-policy": "fuel-price-change", "india-rates": "cb-rate-decision", "market-rule": "regulator-rule", "policy-money": "policy-announcement",
+    "sector-move": "market-move", "sector-rotation": "market-move",
+}
