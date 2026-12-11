@@ -61,6 +61,12 @@ _MOVE = re.compile(r"\b(rises?|rose|falls?|fell|jumps?|jumped|surges?|surged|slu
                    r"slides?|slid|tumbles?|tumbled|soars?|soared|climbs?|climbed|declines?|declined|rallies|rallied|rally|sinks?|sank|hikes?|"
                    r"hiked|cuts?|raises?|raised|lowers?|lowered|crash|crashes|crashed|extends?|snaps?|hits?|record|high|low)\b", re.I)
 _COLON = re.compile(r"^[^:]{2,40}:")
+# an explainer or a feature on a real topic (round 2, D142; a reason only: as a model input it did not help the grouped cross-validation): "Explained", "What it means", "Key takeaways", "How India's trade has changed",
+# "Why India fits ...", a carry-trade or yield-edge feature
+_FEATURE = re.compile(r"(\b(explained|explainer|explains|decoded|what it means|what we know|what's next|what happens next|key takeaways|takeaways|"
+                      r"things to know|here's (why|how|what)|deep dive|in charts|the story of|a new chapter|path forward|lessons?|carry[- ]trade|"
+                      r"yield edge)\b|^(how|why|what|inside|explained)\b|\b(how|why) .{3,60}\b(changed|fits|matters|works|became|is building)\b)",
+                      re.I)
 
 SHAPES = ("question", "modal-question", "modal", "says", "forecast", "quote-page", "household", "event", "plans", "figure", "move", "name-colon",
           "length")
@@ -71,6 +77,7 @@ READS_AS = (
     ("household", _HOUSE, "reads as a household or personal-finance angle"),
     ("event", _EVENT, "reads as a conference, an award or an event"),
     ("question", _Q, "reads as a question or a what-if"),
+    ("feature", _FEATURE, "reads as an explainer or a feature"),
     ("says", _SAYS, "reads as commentary, a forecast or a remark"),
     ("forecast", _FORECAST, "reads as commentary, a forecast or an explainer"),
     ("plans", _PLANS, "reads as a plan or talks, not a step taken"),

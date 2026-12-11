@@ -37,7 +37,8 @@ PRUNE = 0.01           # token weights smaller than this are left out of the fil
 # fetch rounds in time order, one fold each block (the 48 hours, the next fetch, the next five, the next nine, then the two fresh samples
 # of the rule follow-up, then any later round on its own)
 FOLDS = {"a": 0, "b1": 1, "b2": 2, "b3": 2, "c0": 2, "c1": 2, "c2": 3, "c3": 3, "d0": 3, "d1": 3, "d2": 3, "d3": 3, "d4": 3, "e0": 3,
-         "e1": 4, "e2": 4, "e3": 4, "f0": 4, "f1": 4, "f2": 4, "f3": 5, "f4": 5, "g0": 5, "g1": 5, "h0": 5, "h1": 5}
+         "e1": 4, "e2": 4, "e3": 4, "f0": 4, "f1": 4, "f2": 4, "f3": 5, "f4": 5, "g0": 5, "g1": 5, "h0": 5, "h1": 5,
+         "n2": 6, "n3": 6, "n4": 6, "n5": 6, "n6": 7, "n7": 7, "n8": 7, "n9": 7, "n10": 7}
 
 
 def read(path: str) -> List[Dict[str, Any]]:
