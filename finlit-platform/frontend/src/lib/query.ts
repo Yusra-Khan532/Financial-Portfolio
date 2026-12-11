@@ -19,15 +19,19 @@ export type Validation = {
 export type Ratio = UsedRatio & {
   group: string; groupLabel: string; better: "higher" | "lower" | "none"; names: string[]; definition: string; example: string;
   stats: { min: number; p10: number; p50: number; p90: number; max: number } | null;
+  /** Phase 2 pack 04 (p2_compare): one of the 11 new fields, listed under "New fields" with a NEW tag */
+  new?: boolean;
 };
 export type Example = { id: string; title: string; about: string; query: string; plan: Plan; locked: boolean };
 export type Ratios = {
   ratios: Ratio[]; operators: { op: string; say: string }[]; examples: Example[]; plan: Plan; aliases: number; total: number; withReport: number; defaultColumns: string[];
   limits: { chars: number; conditions: number; rows: number | null; export: boolean };
   recentResults: { available: boolean; quarterEnd: number | null; companies: number };
+  /** Phase 2 pack 04: the p2_compare switch is shown to this reader (Compare two figures and the new fields) */
+  p2Compare?: boolean;
 };
 export type LeftOut = { key: string; label: string; known: number; missing: number; leftOut: number };
-export type Row = { symbol: string; name: string; sector: string | null; cap: string | null; band: string | null; full: boolean; v: Record<string, number | null> };
+export type Row = { symbol: string; name: string; sector: string | null; cap: string | null; band: string | null; full: boolean; v: Record<string, number | null>; fy?: string | null };
 export type RunOk = {
   ok: true; total: number; offset: number; limit: number; capped: boolean; columns: string[]; sort: { key: string; dir: "asc" | "desc" }; rows: Row[]; warnings: Problem[];
   reading: Reading; canonical: string; universe: number; withReport: number; leftOut: { total: number; divisionByZero: number; metrics: LeftOut[] };

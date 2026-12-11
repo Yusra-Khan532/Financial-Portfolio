@@ -27,7 +27,7 @@ import time as _time
 from datetime import datetime, time, timedelta
 from typing import Dict, List, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -163,7 +163,7 @@ async def _set(redis, key: str, value: bytes, ex: int) -> None:
 
 
 def _hit(raw: bytes) -> Tuple[dict, int, str]:
-    body = orjson.loads(raw)
+    body = jsonx.loads(raw)
     return (body, 404, "not_available") if body.get("status") == "not_available" else (body, 200, "")
 
 
@@ -179,7 +179,7 @@ async def load(app, symbol: str, rng: str) -> Tuple[Optional[dict], int, str]:
     async def stale(why: str, status: int) -> Tuple[Optional[dict], int, str]:
         old = await _get(redis, keep)
         if old:
-            return {**orjson.loads(old), "stale": True}, 200, why
+            return {**jsonx.loads(old), "stale": True}, 200, why
         return None, status, why
 
     if not await store.company(symbol):
@@ -193,7 +193,7 @@ async def load(app, symbol: str, rng: str) -> Tuple[Optional[dict], int, str]:
         ids = await security_map(store, [symbol])
         if symbol not in ids:
             body = {"status": "not_available", "symbol": symbol, "range": rng, "source": SOURCE}
-            await _set(redis, key, orjson.dumps(body), NOT_LISTED_TTL)
+            await _set(redis, key, jsonx.dumps(body), NOT_LISTED_TTL)
             return body, 404, "not_available"
         segment, sid = ids[symbol]
         try:
@@ -223,7 +223,7 @@ async def load(app, symbol: str, rng: str) -> Tuple[Optional[dict], int, str]:
                 await _set(redis, failed, b"1", FAIL_TTL)
                 return await stale("source_down", 503)
             body = shape(symbol, rng, segment, candles, now)
-            packed = orjson.dumps(body)
+            packed = jsonx.dumps(body)
             await _set(redis, key, packed, ttl(now))
             if body["status"] == "ok":
                 await _set(redis, keep, packed, KEEP)
@@ -277,7 +277,7 @@ async def intraday(request: Request, symbol: str, range: str = Query("1D")):
     body = {**body, "phase": phase(now), "today": now.date().isoformat()}
     if body.get("stale"):
         body["detail"] = STALE_NOTE.get(why, STALE_NOTE["source_down"])
-    payload = orjson.dumps(body)
+    payload = jsonx.dumps(body)
     etag = '"' + hashlib.sha1(payload).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
     headers = {"ETag": etag, "Cache-Control": NO_STORE["Cache-Control"] if body.get("stale") else CACHE, "Vary": "Cookie"}
     if etag_matches(request.headers.get("if-none-match"), etag):

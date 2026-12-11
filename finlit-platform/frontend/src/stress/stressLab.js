@@ -2,6 +2,7 @@
 /* Adapted from the design team's reference page (stress-lab handover, 11 Nov 2026): mounted in a shadow root, listeners removed on destroy, the second company a real peer. */
 /* Stress Lab page (task 79). Draws into a ShadowRoot from the payload of GET /api/stress/SYM/page with StressEngine (the JavaScript port of
    finlit_technicals/stress.py). Every number on the page is computed by the engine from the data; nothing is typed in. */
+import { LEAVES_OUT, YOURS, panelHtml, flash as p1Flash } from '../p1/assume/assume';
 export function mountStressLab(root, E, D, opts) {
   'use strict';
   /* root: the ShadowRoot the page is drawn in. opts: { view, peer, logoUrl(symbol), search(q), onCompany(symbol), onPeer(symbol), requestPeer(), peerStatus, peerReason, onUpgrade(), upgradeUrl }. */
@@ -140,8 +141,7 @@ export function mountStressLab(root, E, D, opts) {
     if (k === 'wpi') return s.wpi === null || s.wpi === undefined ? s.cpi : s.wpi;
     return s[k] || 0;
   }
-  function shockPills(s, co) {
-    var q = co.exposure.demand_beta;
+  function shockItems(s) {
     var items = [
       ['Crude oil', pct(s.crude), s.crude],
       ['Rupee', Math.abs(E.rupeeFromUsdinr(s.usdinr)) < 0.05 ? 'no change' : Math.abs(E.rupeeFromUsdinr(s.usdinr)).toFixed(1) + '% ' + (s.usdinr > 0 ? 'weaker' : 'stronger'), s.usdinr],
@@ -151,6 +151,10 @@ export function mountStressLab(root, E, D, opts) {
     if (s.agri !== null && s.agri !== undefined) items.push(['Farm prices', pt(s.agri), s.agri]);
     items.push(['Interest rates', bps(s.rate_bp), s.rate_bp], ['Demand', pct(s.demand), s.demand]);
     if (SHOWV) items.push(['Investor caution', bps(s.erp_bp), s.erp_bp]);   // it moves only the value move: hidden with it
+    return items;
+  }
+  function shockPills(s, co) {
+    var items = shockItems(s);
     return items.map(function (i) { return '<span class="shock' + (Math.abs(i[2]) < 0.005 ? ' z' : '') + '">' + i[0] + ' <b>' + i[1] + '</b></span>'; }).join('');
   }
   function todayTable() {
@@ -345,6 +349,22 @@ export function mountStressLab(root, E, D, opts) {
       kpi('Interest cover', xx(s.interest_cover), s.interest_cover !== null && s.interest_cover < 1.5 ? -1 : 0, 'from ' + xx(b.interest_cover), 'How many times operating profit (EBITDA plus other income, less depreciation) covers interest. Under 1.5× is labelled <b>Debt cover at risk</b>.') +
       (SHOWV ? kpi('Value move', r.value ? pct(r.value.move_pct) : '–', r.value ? r.value.move_pct : 0, r.value && other ? (S.persistence === 'one_year' ? 'if the shock lasts: ' : 'if it lasts a year: ') + pct(other.move_pct) : r.value ? '' : 'not worked out: loss in the base period', valTip, 'rt') : '') +
       '</div>' + sureHtml(co, sc, r) + editedHtml() + '</div></div>';
+    if (opts.assume) $('head').insertAdjacentHTML('beforeend', panelHtml(assumeRows(r, co, sc), 'stress', S.p1as !== false, true));
+  }
+  /* Task #621 (pack 05): "What this number assumes", under the result. Every figure comes from the same run the result above shows (r, co, sc);
+     the fixed words are in p1/assume/assume.ts. It never shows a setting's source window or the calibration, only what the reader sees on the page. */
+  function assumeRows(r, co, sc) {
+    var b = r.base, mine = sc.id === 'custom';
+    var moves = shockItems(sc).filter(function (i) { return Math.abs(i[2]) >= 0.005; }).map(function (i) { return i[0].toLowerCase() + ' ' + i[1]; });
+    var edits = Object.keys(S.edits).filter(function (k) { return FIELD[k]; }).map(function (k) { return FIELD[k][0].toLowerCase() + ' ' + FIELD[k][1](S.edits[k]); });
+    var shares = fin(co.shares) ? co.shares.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Cr' : '–';
+    return [
+      { label: 'Starts from', value: poss(co) + ' four reported quarters, ' + winWords(D.base_window) + ', ' + basis().toLowerCase() + ': revenue ' + cr(b.revenue) + ', EBITDA ' + cr(b.ebitda) + ' (' + pc(b.ebitda_margin_pct) + ' margin), earnings per share ' + rs(b.eps) + '.' },
+      { label: 'Changes', value: (mine ? 'Your custom shock ' + YOURS : 'The ‘' + sc.name + '’ shock') + ': ' + (moves.length ? moves.join(', ') : 'no change') + ', held ' + (S.persistence === 'permanent' ? 'for good' : 'for a year') + '.' + (edits.length ? ' Your settings ' + YOURS + ': ' + edits.join(', ') + '.' : '') },
+      { label: 'Holds the same', value: 'The share count (' + shares + '), the tax rate (' + (fin(co.tax_rate) ? pc(co.tax_rate * 100) : '–') + '), debt (' + cr(co.debt) + ') and the company’s mix of costs in the base quarters' + (edits.length ? ', apart from your settings' : '') + '.' },
+      { label: 'Leaves out', value: LEAVES_OUT.stress },
+      { label: 'Data to', value: dt(D.as_of) + (co.price_as_of ? ' · share price of the ' + dt(co.price_as_of) + ' close' : '') }
+    ];
   }
   /** task #196 (bug 1): earnings and the value move can point opposite ways, because the value also moves with interest rates and investor caution.
    *  Said in words for both directions, so "Gains under this shock" never sits unexplained beside a value move of −1.2%. */
@@ -954,6 +974,10 @@ export function mountStressLab(root, E, D, opts) {
   function toggleTip(x) { var on = !x.classList.contains('open'); closeTips(x); x.classList.toggle('open', on); x.setAttribute('aria-expanded', String(on)); if (on) fitInfo({ target: x }); }
   listen(document, 'click', function (ev) { var path = ev.composedPath ? ev.composedPath() : []; if (!path.some(function (n) { return n.classList && n.classList.contains('ib'); })) closeTips(null); });
   listen(document, 'keydown', function (ev) { if (ev.key === 'Escape') { closeTips(null); var f = root.activeElement; if (f && f.closest && f.closest('.ib')) f.blur(); } });
+  if (opts.assume) {
+    listen(root, 'toggle', function (ev) { var d = ev.target; if (d && d.hasAttribute && d.hasAttribute('data-p1as')) S.p1as = d.open; }, true);   // the reader's open/closed choice survives a new result
+    listen(root, 'click', function (ev) { if (!ev.target.closest('[data-p1go]')) return; ev.preventDefault(); goTo('st-7'); p1Flash($('sx-asm')); });
+  }
   listen(root, 'click', function (ev) {
     var ibx = ev.target.closest('.ib');
     if (ibx) { ev.preventDefault(); toggleTip(ibx); return; }

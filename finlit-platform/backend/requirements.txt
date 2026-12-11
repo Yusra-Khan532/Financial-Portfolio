@@ -6,7 +6,6 @@ uvicorn[standard]==0.54.0
 httpx==0.28.1
 asyncpg==0.32.0
 redis==8.1.0
-orjson==3.13.0
 argon2-cffi==25.1.0
 cryptography==50.0.2
 # AMFI's expense ratio (TER) file is an Excel workbook (finlit/disclosure.py). openpyxl parses its XML with defusedxml when installed.

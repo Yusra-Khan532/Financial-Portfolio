@@ -137,8 +137,8 @@ class FakeStore:
         self.pool, self.sections = FakePool(), sections
 
     async def get_section(self, symbol, statement, name):
-        import orjson
-        return (orjson.dumps(self.sections[name]), "etag")
+        from finlit import jsonx
+        return (jsonx.dumps(self.sections[name]), "etag")
 
 
 def test_run_stores_result_and_counts_mismatches(reliance_sections):

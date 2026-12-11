@@ -227,7 +227,7 @@ async def test_a_story_summary_only_from_the_router_and_only_when_it_passes(stor
         out = await cluster.summarise(store, T, router=good)
         assert out == {"asked": 1, "written": 1} and good.calls[0][0] == "card"
         s = await _story(store, ids[EVENT[0][4]])
-        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · Not reviewed" and s["summary_version"] == s["version"]
+        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · not reviewed" and s["summary_version"] == s["version"]
         assert not wording.problems(s["summary"])
         assert (await cluster.summarise(store, T, router=good))["asked"] == 0                         # one summary a version
         prompt = good.calls[0][1]
@@ -244,7 +244,10 @@ async def test_the_stories_view_shows_headline_link_outlet_and_never_a_tip(store
         ids = await _seed(store, EVENT + OTHERS)
         await cluster.run(store, now=T, embedder=None, summaries=False)
         v = await stories_view.latest(store, now=T, limit=50)
-        top = v["stories"][0]
+        # task #646 (D111): importance v2 ranks the RBI's rate decision (a market event reaching many sectors, from its official source) above
+        # the seven-outlet joint venture of one company; both are on the desk
+        assert v["stories"][0]["title"] == "RBI keeps repo rate unchanged at 5.25 per cent"
+        top = next(s for s in v["stories"] if s["title"] == EVENT[0][4])
         assert top["title"] == EVENT[0][4] and top["official"] and top["officialSource"] == {x["id"]: x for x in register.seed()}["bse-notices"]["name"]
         assert top["lead"]["kind"] == "official" and top["lead"]["url"].startswith("https://") and top["summary"] is None
         assert top["facts"].startswith(f"Reported by {len(EVENT)} outlets since 05:30 IST. Official release from ") and "Aether Industries" in top["facts"]

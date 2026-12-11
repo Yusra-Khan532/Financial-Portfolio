@@ -444,3 +444,17 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
   .wd-g-val { font-size: var(--fs-28, 28px); }
   .wd-g-rows > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Task #646: Console > World sources > "Not market-moving (last 48 h)" (components/admin/WorldGateAdmin.tsx) */
+.wd-gate { display: grid; gap: 10px; margin-top: 16px; }
+.wd-gate-sum { margin: 0; font-weight: 600; }
+.wd-gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.wd-gate-reason { padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; }
+.wd-gate-reason[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.wd-gate-src { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--fs-13); }
+.wd-gate-h4 { margin: 4px 0 0; font-size: var(--fs-14); }
+.wd-gate-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.wd-gate-list p { margin: 0; overflow-wrap: anywhere; }
+.wd-gate-t { font-weight: 600; }
+.wd-gate-why { font-size: var(--fs-13); }
+@media (max-width: 760px) { .wd-gate-grid { grid-template-columns: minmax(0, 1fr); } }

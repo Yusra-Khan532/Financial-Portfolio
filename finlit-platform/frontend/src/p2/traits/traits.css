@@ -1,0 +1,75 @@
+/* Phase 2, pack 03 (8 Dec 2026): Stocks with similar traits. Every rule names a p2t- class (or the part's own .p2-root[data-p2=traits]); none touches a
+   site class, body, html, button or table. Colours are the site's own tokens; dark mode follows the site's theme (:root[data-theme]) only. */
+.p2-root[data-p2="traits"] { --p2t-serif: var(--serif, "Source Serif 4 Variable", "Source Serif 4", Georgia, serif); font-family: var(--sans, inherit); color: var(--text); }
+
+/* the link at the foot of an investor card, with the NEW tag on the same line */
+.p2-root.p2t-foot { margin-top: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
+.p2t-tr { appearance: none; border: 0; background: none; padding: 6px 0 0; font-family: var(--sans, inherit); font-weight: 600; font-size: var(--fs-13); line-height: 1.3; color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.p2t-tr:focus-visible, .p2t-sel:focus-visible, .p2t-pri:focus-visible, .p2t-co:focus-visible, .p2t-faq summary:focus-visible, .p2t-tw:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+.p2t-new { display: inline-block; font-weight: 700; font-size: var(--fs-12); line-height: 1; letter-spacing: .07em; color: var(--gold); background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--ui-r-mark); padding: 3px 6px; text-transform: uppercase; white-space: nowrap; }
+
+/* the panel: across the full width of the grid, under the row that holds the card */
+.p2-root.p2t-panel { grid-column: 1 / -1; list-style: none; border: 1px solid var(--text); border-radius: var(--r-card); padding: 16px 18px; background: var(--s1); min-width: 0; font-size: var(--fs-14); }
+.p2t-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+.p2t-two > div { min-width: 0; }
+.p2t-h3 { font-family: var(--p2t-serif); font-weight: 600; font-size: var(--fs-18); line-height: 1.3; margin: 0; color: var(--text); }
+.p2t-lead { margin: 4px 0 10px; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.p2t-note { margin: 8px 0 0; font-size: var(--fs-12); line-height: 1.5; color: var(--muted); }
+.p2t-mut { color: var(--muted); }
+.p2t-empty { margin: 8px 0; font-size: var(--fs-14); color: var(--muted); }
+.p2t-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.p2t-sp { flex: 1; }
+.p2t-sort { font-size: var(--fs-13); color: var(--muted); }
+.p2t-sel { min-height: 34px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-family: var(--sans, inherit); font-weight: 500; font-size: var(--fs-14); line-height: 1.2; }
+
+/* tables scroll inside their own box; the first column stays */
+.p2t-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.p2t-t { width: 100%; border-collapse: collapse; font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+.p2t-t th, .p2t-t td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.p2t-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--muted); white-space: nowrap; vertical-align: bottom; }
+.p2t-t tbody th { font-weight: 600; }
+.p2t-t tbody tr:nth-child(even) > * { background: color-mix(in srgb, var(--s2) 45%, var(--s1)); }
+.p2t-t tbody tr:nth-child(odd) > * { background: var(--s1); }
+.p2t-t .p2t-r { text-align: right; white-space: nowrap; }
+.p2t-chip { display: inline-block; border: 1px solid var(--border-strong); border-radius: var(--ui-r-mark); padding: 4px 8px; font-size: var(--fs-13); font-weight: 600; white-space: normal; background: var(--s1); }
+.p2t-sim tbody th { font-weight: 400; min-width: 168px; }
+.p2t-co { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.p2t-sec { display: block; font-size: var(--fs-12); color: var(--muted); margin-top: 2px; }
+.p2t-held { color: var(--gold); font-weight: 600; }
+.p2t-go { margin-top: 12px; }
+.p2t-pri { display: inline-flex; align-items: center; min-height: 40px; padding: 9px 14px; border-radius: var(--r-ctl); background: var(--btn-bg); border: 1px solid var(--btn-bg); color: var(--btn-fg); font-weight: 600; font-size: var(--fs-14); line-height: 1; text-decoration: none; white-space: nowrap; }
+.p2t-pri:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+
+/* the guard line, always at the bottom of the panel */
+.p2t-guard { margin-top: 14px; padding: 10px 14px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s2); font-size: var(--fs-14); line-height: 1.55; color: var(--muted); }
+.p2t-guard b { color: var(--text); }
+
+/* Questions about this page: the Similar traits group */
+.p2t-faq { margin-top: 18px; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.p2t-faq > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 14px 18px; cursor: pointer; min-height: 44px; }
+.p2t-faq > summary::-webkit-details-marker, .p2t-q > summary::-webkit-details-marker { display: none; }
+.p2t-fqh { display: flex; flex-direction: column; gap: 2px; }
+.p2t-fq { font-family: var(--p2t-serif); font-weight: 500; font-size: var(--fs-20); line-height: 1.3; }
+.p2t-fqh small { font-size: var(--fs-12); color: var(--muted); }
+.p2t-sh { margin-left: auto; color: var(--text); font-weight: 600; font-size: var(--fs-13); text-decoration: underline; text-underline-offset: 3px; }
+.p2t-fb { padding: 0 18px 12px; }
+.p2t-q { border-top: 1px solid var(--border); }
+.p2t-q > summary { list-style: none; cursor: pointer; padding: 11px 0; font-weight: 600; font-size: var(--fs-14); min-height: 32px; }
+.p2t-q > summary::after { content: "+"; float: right; color: var(--muted); }
+.p2t-q[open] > summary::after { content: "−"; }
+.p2t-q p { margin: 0 0 12px; color: var(--muted); font-size: var(--fs-14); line-height: 1.55; }
+
+/* the Stock screener, opened from the panel: one line saying where the filters came from */
+.p2-root.p2t-from { margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
+.p2t-from b { color: var(--text); }
+
+@media (max-width: 1100px) { .p2t-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .p2-root.p2t-panel { padding: 14px 12px; }
+  .p2t-tr { min-height: 36px; display: inline-flex; align-items: center; padding-top: 0; }
+  .p2t-t th, .p2t-t td { padding: 8px 6px; }
+  .p2t-pri { min-height: 44px; white-space: normal; text-align: left; }
+  .p2t-co { display: inline-flex; align-items: center; min-height: 34px; }
+  .p2t-sim tbody th { position: sticky; left: 0; z-index: 1; }
+  .p2t-fq { font-size: var(--fs-18); }
+}

@@ -1,10 +1,11 @@
 // Task #289: the Tracked investors tab of /superinvestors (the developer file's screenshots 01 to 04): four tiles, the latest moves, stocks they agree on
 // and one card per tracked investor. Data: GET /api/superinvestors/tracked (Gold). Describes, never advises.
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { Link } from "react-router";
 import type { Agree, Move, Size, TrackedCard, TrackedTab as Tab } from "./types";
 import { FollowButton, type useFollows } from "./Follow";
 import { Co, MoveTag, PeersTag, PrismTag, Ret, StakeThenNow, TechCell, Who, crore, pct, signed } from "./parts";
+import { TraitsLink, openStyle, panelAfter, useTraitsGrid, type TraitsGrid } from "../p2/traits/TraitsPanel";   // Phase 2 pack 03 (flag p2_traits): an option
 
 const STEP = 15;
 const KINDS: [Move | "all", string][] = [["all", "All"], ["new", "New stakes"], ["added", "Stake up"], ["reduced", "Stake cut"], ["exited", "No longer named"]];
@@ -109,8 +110,11 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
 
 const SORTS = [["value", "Value today"], ["moves", "Most moves this year"], ["named", "Named stakes, 1 year"], ["name", "Name"]] as const;
 
-export function Cards({ d, f }: { d: Tab; f?: ReturnType<typeof useFollows> }) {
+/** `traits` (Phase 2 pack 03, flag p2_traits): each card gets "Stocks with similar traits" at its foot and the open panel sits under its row. Without it
+ *  the cards are exactly as before. */
+export function Cards({ d, f, traits = false }: { d: Tab; f?: ReturnType<typeof useFollows>; traits?: boolean }) {
   const [sort, setSort] = useState<(typeof SORTS)[number][0]>("value");
+  const grid = useTraitsGrid(traits);
   const cards = useMemo(() => [...d.investors].sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "moves" ? b.movesTotal - a.movesTotal
     : sort === "named" ? (b.namedStakes1y.pct ?? -1e9) - (a.namedStakes1y.pct ?? -1e9) : (b.valueCr ?? 0) - (a.valueCr ?? 0)), [d.investors, sort]);
   return (
@@ -119,16 +123,18 @@ export function Cards({ d, f }: { d: Tab; f?: ReturnType<typeof useFollows> }) {
       <p className="si-lead">Each investor with every name they file under: their own, family members' and their investment companies'. Follow one to get an alert when a new filing shows a change.</p>
       <div className="sx-bar"><label className="sx-lab">Sort by <select className="sx-sel" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
         {SORTS.map(([k, w]) => <option key={k} value={k}>{w}</option>)}</select></label><span className="sx-sp" />{f?.state && <span className="sx-lab">Following {f.state.follows.length}</span>}</div>
-      <ul className="sx-grid">{cards.map((c) => <Card key={c.key} c={c} f={f} />)}</ul>
+      <ul className="sx-grid" ref={traits ? grid.ref : undefined}>{cards.map((c, i) => traits
+        ? <Fragment key={c.key}><Card c={c} f={f} traits={grid} />{panelAfter(cards, i, grid)}</Fragment>
+        : <Card key={c.key} c={c} f={f} />)}</ul>
       <p className="sx-note">“Named stakes, 1 year” is how the stocks named today moved in price over 12 months, against companies of the same size. It is not the investor's own return.</p>
     </section>
   );
 }
 
-function Card({ c, f }: { c: TrackedCard; f?: ReturnType<typeof useFollows> }) {
+function Card({ c, f, traits }: { c: TrackedCard; f?: ReturnType<typeof useFollows>; traits?: TraitsGrid }) {
   const m = c.moves;
   return (
-    <li className="sx-card">
+    <li className="sx-card" style={traits ? openStyle(traits.open === c.key) : undefined}>
       <div className="sx-card-h"><Link to={`/superinvestors/${c.key}`}>{c.name}</Link>{f && <FollowButton k={c.key} name={c.name} f={f} />}</div>
       <span className="sx-sub">{c.groupedNames === 1 ? "One filed name" : `${c.groupedNames} filed names grouped`} · {c.companies} {c.companies === 1 ? "company" : "companies"}</span>
       <dl className="sx-kv">
@@ -139,6 +145,7 @@ function Card({ c, f }: { c: TrackedCard; f?: ReturnType<typeof useFollows> }) {
       <span className="sx-mini">{c.movesTotal === 0 ? <span className="sx-mv unchanged">no change</span> : (["new", "added", "reduced", "exited"] as const).filter((k) => m[k]).map((k) => (
         <span key={k} className={"sx-mv " + k}>{m[k]} {k === "new" ? "new" : k === "added" ? "up" : k === "reduced" ? "cut" : "out"}</span>))}</span>
       <span className="si-top">{c.top.map((h) => <span key={h.symbol} className="si-chip" title={h.name}>{h.symbol}{h.weightPct != null && <small> {h.weightPct.toFixed(0)}%</small>}</span>)}</span>
+      {traits && <TraitsLink k={c.key} name={c.name} grid={traits} />}
     </li>
   );
 }

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
@@ -81,7 +81,7 @@ async def company_exposure(symbol: str, request: Request) -> Response:
     view = await X.company_view(store.pool, sym)
     if view is None:
         raise fail(404, "not_found", "FinLit does not list this company.")
-    body = orjson.dumps(view)
+    body = jsonx.dumps(view)
     if key:
         try:
             await store.redis.set(key, body, ex=CACHE_SECONDS)
@@ -200,7 +200,7 @@ async def admin_queue(request: Request, status: str = "pending", symbol: str = "
             "counts": {s: counts.get(s, 0) for s in X.STATUSES}, "companies": companies or 0,
             "defaults": list(by_level.values()), "catalogue": _catalogue(),
             "labels": {"fact": X.FACT_LINE, "default": X.DEFAULT_LINE}}
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=NO_STORE)
 
 
 @router.get("/admin/exposure/documents")
@@ -212,21 +212,21 @@ async def admin_documents(request: Request, symbol: str, ctx: Ctx = Depends(admi
             "SELECT link, kind, title, filed, jsonb_array_length(pages) AS pages FROM document_pages WHERE symbol = $1 AND link LIKE 'https://%' "
             "ORDER BY (kind = 'Annual report') DESC, filed DESC NULLS LAST, link LIMIT 40", sym)
     docs = [{"link": r["link"], "kind": r["kind"], "title": r["title"], "filed": X._iso(r["filed"]), "pages": r["pages"]} for r in rows]
-    return Response(content=orjson.dumps({"symbol": sym, "name": name, "documents": docs}), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps({"symbol": sym, "name": name, "documents": docs}), media_type="application/json", headers=NO_STORE)
 
 
 @router.get("/admin/exposure/extraction")
 async def admin_extraction(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     """The Extraction block (Part 13b): the last run, reports read, figures proposed, held, rejected and accepted, the free calls used, the queue."""
     body = await XE.status(request.app.state.store)
-    return Response(content=orjson.dumps(body), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers=NO_STORE)
 
 
 @router.post("/admin/exposure/check")
 async def admin_check(body: CheckIn, request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     async with request.app.state.store.pool.acquire() as conn:
         state, context, doc = await X.check_quote(conn, body.source_doc_url.strip() or None, body.page, body.cited_text)
-    return Response(content=orjson.dumps({"quoteCheck": state, "quoteLabel": X.QUOTE_LABEL[state], "context": context,
+    return Response(content=jsonx.dumps({"quoteCheck": state, "quoteLabel": X.QUOTE_LABEL[state], "context": context,
                                           "pages": doc["pages"] if doc else None, "symbol": doc["symbol"] if doc else None,
                                           "figureInQuote": X.figure_in_quote(body.value, body.unit, body.cited_text)}),
                     media_type="application/json", headers=NO_STORE)
@@ -241,7 +241,7 @@ async def _after(request: Request, ctx: Ctx, action: str, row: Dict[str, Any], r
     await forget(store)
     async with store.pool.acquire() as conn:
         out = (await _rows_out(conn, [row]))[0]
-    return Response(content=orjson.dumps({"figure": out}), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps({"figure": out}), media_type="application/json", headers=NO_STORE)
 
 
 @router.post("/admin/exposure")
@@ -288,6 +288,6 @@ async def admin_changes(rid: int, request: Request, ctx: Ctx = Depends(admin_ctx
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT id, action, old, new, reason, actor, at FROM company_exposure_changes WHERE exposure_id = $1 ORDER BY id DESC", rid)
     out = [{"id": r["id"], "action": r["action"], "reason": r["reason"], "actor": r["actor"], "at": X._iso(r["at"]),
-            "old": orjson.loads(r["old"]) if isinstance(r["old"], (str, bytes)) else r["old"],
-            "new": orjson.loads(r["new"]) if isinstance(r["new"], (str, bytes)) else r["new"]} for r in rows]
-    return Response(content=orjson.dumps({"id": rid, "changes": out}), media_type="application/json", headers=NO_STORE)
+            "old": jsonx.loads(r["old"]) if isinstance(r["old"], (str, bytes)) else r["old"],
+            "new": jsonx.loads(r["new"]) if isinstance(r["new"], (str, bytes)) else r["new"]} for r in rows]
+    return Response(content=jsonx.dumps({"id": rid, "changes": out}), media_type="application/json", headers=NO_STORE)

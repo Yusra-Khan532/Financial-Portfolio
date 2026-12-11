@@ -28,7 +28,7 @@ import statistics
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
 from .screener.catalog import INDEX_LISTS
@@ -342,8 +342,8 @@ async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, di
         for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, body, generated_at FROM snapshots WHERE section = 'ownership' "
                                   "AND symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC", syms):
             try:
-                body = orjson.loads(r["body"])
-            except orjson.JSONDecodeError:
+                body = jsonx.loads(r["body"])
+            except jsonx.JSONDecodeError:
                 continue
             if isinstance(body, dict) and body.get("periods"):
                 owns[r["symbol"]] = body
@@ -353,7 +353,7 @@ async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, di
         try:
             for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, extra->'structure' AS st, premium_state, premium_reason FROM ownership_insights "
                                       "WHERE symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC", syms):
-                st = orjson.loads(r["st"]) if r["st"] else None
+                st = jsonx.loads(r["st"]) if r["st"] else None
                 why = None if st else (r["premium_reason"] or None)
                 structs[r["symbol"]] = (st if isinstance(st, dict) else None, why)
         except Exception as exc:   # the pledge part is optional: every other holder still screens
@@ -368,7 +368,7 @@ async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, di
 
 
 def _reply(request: Request, payload: Dict[str, Any], started: float, status: int = 200) -> Response:
-    body = orjson.dumps(payload)
+    body = jsonx.dumps(payload)
     etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
     headers = {"Cache-Control": CACHE if status == 200 else "no-store", "ETag": etag,
                "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}

@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import anthropic
 import httpx
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -342,7 +342,7 @@ class StartIn(BaseModel):
 
 
 def _reply(body: Any, status: int = 200) -> Response:
-    return Response(content=orjson.dumps(body, default=str), status_code=status, media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body, default=str), status_code=status, media_type="application/json", headers=NO_STORE)
 
 
 @admin.get("")

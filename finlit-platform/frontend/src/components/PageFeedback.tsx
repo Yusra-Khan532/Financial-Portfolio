@@ -1,4 +1,5 @@
-// "Raise a Query" and "Share Feedback" (task #214), with the one dialog both open. Since task #310 part D they are menu actions (HelpActions), not a floating dock.
+// "Raise a Query" and "Share Feedback" (task #214), with the one dialog both open. Since task #310 part D they are menu actions (HelpActions), not a floating dock;
+// since task #608 they are also within reach from any part of any page: a slim tab on the right edge on a computer (FeedbackTab), two rows in the Tools button's list on a phone.
 // Every message goes to the team tagged with the page it was written on (lib/pageFeedback.ts). Styles: styles/pagefeedback.css (pf-).
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { createPortal } from "react-dom";
@@ -96,7 +97,7 @@ export function FeedbackDialog({ kind, pathname, search, plan, onClose }: { kind
 }
 
 /** "Raise a Query" and "Share feedback" as two plain actions (task #310 part D, the 22 Nov pack's 04-navigation.md: the floating dock that sat over content on
- *  every page is gone). They sit in the account menu, at the foot of the left menu, in the phone Menu sheet and in the footer; `asMenu` makes them menu items. */
+ *  every page is gone). They sit at the foot of the left menu, in the phone menu and in the right-edge tab (task #608: no longer in the footer); `asMenu` makes them menu items. */
 export function HelpActions({ asMenu, className, onPick }: { asMenu?: boolean; className?: string; onPick?: () => void }) {
   const role = asMenu ? "menuitem" : undefined;
   const go = (k: Kind) => { onPick?.(); panel.set(k); };
@@ -105,6 +106,45 @@ export function HelpActions({ asMenu, className, onPick }: { asMenu?: boolean; c
     <button type="button" role={role} className={className} onClick={() => go("query")} aria-haspopup="dialog">{body("bubble", "Raise a Query")}</button>
     <button type="button" role={role} className={className} onClick={() => go("feedback")} aria-haspopup="dialog">{body("pencil", "Share feedback")}</button>
   </>;
+}
+
+/** Task #608 (the founder, 10 Dec 2026): "these 2 buttons shall hover properly across the page and not on the footer, as a person can have a problem at any part
+ *  of the page". On a computer a slim tab sits on the right edge of the window, in the margin, at every scroll position; a click opens the two actions beside it.
+ *  Not a dock over content (task #310 part D): it is 28 px wide, hides on phones (the Tools button's list has the two there), on /admin, in print and while the
+ *  FinLit AI window is open on the same edge. */
+export function FeedbackTab() {
+  const inRouter = useInRouterContext();
+  const pathname = (inRouter ? useLocation() : null)?.pathname ?? "/";   // eslint-disable-line react-hooks/rules-of-hooks
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null), mid = useId();
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); btn.current?.focus(); return; }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        const r = [...(box.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])], i = r.indexOf(document.activeElement as HTMLElement);
+        if (i < 0) return;
+        e.preventDefault(); r[(i + (e.key === "ArrowDown" ? 1 : -1) + r.length) % r.length]?.focus();
+      }
+    };
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("keydown", k); document.addEventListener("pointerdown", away);
+    box.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+    return () => { document.removeEventListener("keydown", k); document.removeEventListener("pointerdown", away); };
+  }, [open]);
+  if (/^\/admin(\/|$)/.test(pathname)) return null;
+  return (
+    <div className={"pf-tab" + (open ? " open" : "")} ref={box}>
+      <div className="pf-tab-m" id={mid} role="menu" aria-label="Raise a Query or Share feedback about this page" hidden={!open}>
+        <p className="pf-tab-h">A problem or an idea about this page?</p>
+        <HelpActions asMenu className="pf-tab-i" onPick={() => setOpen(false)} />
+      </div>
+      <button ref={btn} type="button" className="pf-tab-b" aria-haspopup="menu" aria-expanded={open} aria-controls={mid} onClick={() => setOpen((v) => !v)} title="Raise a Query or Share feedback">
+        <Icon name="bubble" size={16} /><span>Feedback</span>
+      </button>
+    </div>
+  );
 }
 
 /** The one dialog behind Raise a Query and Share feedback, tagged with the page it was opened on (task #214). Nothing is on screen until one of them is chosen. */

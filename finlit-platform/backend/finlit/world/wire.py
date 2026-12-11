@@ -38,8 +38,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-import orjson
-
+from .. import jsonx
 from .. import wording
 from . import register
 from .adapters import SourceError, adapter_for
@@ -159,28 +158,38 @@ def _country(region: str) -> Optional[str]:
     return r if len(r) == 2 and r not in ("EU",) else None
 
 
-async def store_items(conn, row: Dict[str, Any], items: Iterable[Item], now: datetime) -> Dict[str, int]:
-    """Writes a source's items; {"new": n, "retitled": n}. An item seen before (same key) is not stored again; a retitled one gets its new title."""
+async def store_items(conn, row: Dict[str, Any], items: Iterable[Item], now: datetime) -> Dict[str, Any]:
+    """Writes a source's items; {"new": n, "retitled": n, "narrowed": {reason: n}}. An item seen before (same key) is not stored again; a
+    retitled one gets its new title. Task #646 (D110): an item of a catch-all source that its source rule leaves out (world/narrow.py: a PIB
+    release of a non-economic ministry, a Commission release outside the economic policy areas, a filing or press release by a company that is
+    not a mapped global peer) is counted, never stored."""
+    from . import narrow
     new = retitled = 0
+    narrowed: Dict[str, int] = {}
     for it in items:
         key = item_key(it)
         url = it.url or (it.key if it.key.startswith("http") else "")
         title = (it.title or "").strip()[:600]
         if not (title and url.startswith(("http://", "https://"))):
             continue
+        if row["id"] in narrow.SOURCES:
+            ok, why = narrow.keep(row["id"], title, it.extra or {})
+            if not ok:
+                narrowed[why or "narrowed"] = narrowed.get(why or "narrowed", 0) + 1
+                continue
         extra = {k: v for k, v in (it.extra or {}).items() if k != "day"}
         at = min(it.as_of, now)
         kind = item_kind(row)
         tip = wording.tip_reason(title) if kind != "official" else None     # a press release or filing headline worded as a tip is kept, never shown
         r = await conn.fetchrow(_INSERT, row["id"], digest(key), key, url, title, simhash(title), at, "day" if (it.extra or {}).get("day") else "minute",
-                                now, _country(row.get("region", "")), row.get("region"), kind, orjson.dumps(extra).decode(), tip)
+                                now, _country(row.get("region", "")), row.get("region"), kind, jsonx.dumps(extra).decode(), tip)
         if r is None:
             continue
         if r["inserted"]:
             new += 1
         else:
             retitled += 1
-    return {"new": new, "retitled": retitled}
+    return {"new": new, "retitled": retitled, "narrowed": narrowed}
 
 
 # ------------------------------------------------------------------------------------------------ reading one source
@@ -200,8 +209,13 @@ async def read_source(store, http: Http, row: Dict[str, Any], now: datetime) -> 
             await _succeeded(conn, sid, now, newest, len(items))
             got = await store_items(conn, row, items, now)
     fresh = register.is_fresh(row, newest, now)
-    return {"id": sid, "outcome": "ok" if fresh else "stale", "new": got["new"], "retitled": got["retitled"],
-            "detail": f"{len(items)} item(s), {got['new']} new, newest {_ist(newest)}" + ("" if fresh else f"; older than {row['max_age_h']} h")}
+    left = sum(got["narrowed"].values())
+    if left:
+        from . import narrow
+        await narrow.count(getattr(store, "redis", None), now.astimezone(IST).date().isoformat(), sid, got["narrowed"])
+    return {"id": sid, "outcome": "ok" if fresh else "stale", "new": got["new"], "retitled": got["retitled"], "narrowed": left,
+            "detail": f"{len(items)} item(s), {got['new']} new" + (f", {left} left out by the source rule" if left else "")
+                      + f", newest {_ist(newest)}" + ("" if fresh else f"; older than {row['max_age_h']} h")}
 
 
 # ------------------------------------------------------------------------------------------------ linking
@@ -226,7 +240,7 @@ async def link_pending(store, limit: int = LINK_PER_RUN, now: Optional[datetime]
         except Exception:           # an empty or missing dictionary links nothing; the item is still shown
             pass
         extra = r["extra"]
-        extra = orjson.loads(extra) if isinstance(extra, (str, bytes)) else (extra or {})
+        extra = jsonx.loads(extra) if isinstance(extra, (str, bytes)) else (extra or {})
         pub = PUBLISHER.get(r["source_id"]) or AGENCY_ENTITY.get(str(extra.get("agency") or ""))
         if pub and pub in known:
             best[pub] = ("publisher", 1.0)
@@ -285,7 +299,7 @@ async def summarise(store, now: Optional[datetime] = None, limit: int = SUMMARY_
         for r in rows:
             ents = list(r["ents"] or [])
             prompt = Prompt(system=SUMMARY_SYSTEM, max_tokens=200,
-                            user=orjson.dumps({"headline": r["title"], "publisher": r["source"], "kind": KIND_LABEL.get(r["kind"], r["kind"]),
+                            user=jsonx.dumps({"headline": r["title"], "publisher": r["source"], "kind": KIND_LABEL.get(r["kind"], r["kind"]),
                                                "candidates": ents}).decode())
             spec = Spec(schema=SUMMARY_SCHEMA, candidates=ents, facts={"headline": r["title"]})
             res = await card(router, f"wire:{r['id']}", "1", prompt, spec, facts={"headline": r["title"]})
@@ -326,7 +340,7 @@ async def write_groups(store, groups: Dict[str, List[Dict[str, Any]]], now: date
                 "ON CONFLICT (grp) DO UPDATE SET serving = EXCLUDED.serving, serving_since = CASE WHEN world_groups.serving IS DISTINCT FROM EXCLUDED.serving "
                 "THEN EXCLUDED.serving_since ELSE COALESCE(world_groups.serving_since, EXCLUDED.serving_since) END, checked_at = EXCLUDED.checked_at, "
                 "newest_at = COALESCE(EXCLUDED.newest_at, world_groups.newest_at), items = EXCLUDED.items, tried = EXCLUDED.tried, note = EXCLUDED.note",
-                grp, serving, now, newest, orjson.dumps(js).decode(), orjson.dumps(tried).decode(), note)
+                grp, serving, now, newest, jsonx.dumps(js).decode(), jsonx.dumps(tried).decode(), note)
 
 
 async def new_generation(store) -> None:
@@ -369,15 +383,16 @@ async def wire_rows(store) -> List[Dict[str, Any]]:
 async def read(store, rows: List[Dict[str, Any]], http: Http, now: datetime, max_minutes: float, started: float) -> Dict[str, Any]:
     groups: Dict[str, List[Dict[str, Any]]] = {}
     left: List[str] = []
-    new = 0
+    new = narrowed = 0
     for row in rows:
         if time.monotonic() - started > max_minutes * 60:
             left.append(row["id"])
             continue
         r = await read_source(store, http, row, now)
         new += r["new"]
+        narrowed += int(r.get("narrowed") or 0)
         groups.setdefault(row["grp"], []).append({"id": r["id"], "outcome": r["outcome"], "detail": r["detail"]})
-    return {"groups": groups, "left": left, "new": new}
+    return {"groups": groups, "left": left, "new": new, "narrowed": narrowed}
 
 
 async def run(store, max_minutes: float = 3.0, http: Optional[Http] = None, now: Optional[datetime] = None, router: Any = None,
@@ -415,7 +430,7 @@ async def run(store, max_minutes: float = 3.0, http: Optional[Http] = None, now:
     async with store.pool.acquire() as conn:
         sources_24h = int(await conn.fetchval("SELECT count(DISTINCT source_id) FROM news_items WHERE fetched_at >= $1", now - timedelta(hours=24)) or 0)
     return {"status": "ok" if not failed and not got["left"] else "partial", "sources": len(rows), "read": len(todo) - len(got["left"]),
-            "new": got["new"], "failed": failed, "notReached": got["left"], "notRead": skipped, "linked": linked, "summaries": summary,
+            "new": got["new"], "narrowed": got["narrowed"], "failed": failed, "notReached": got["left"], "notRead": skipped, "linked": linked, "summaries": summary,
             "pruned": pruned, "sourcesWithItems24h": sources_24h, "requests": http.calls, "seconds": round(time.monotonic() - started, 1)}
 
 

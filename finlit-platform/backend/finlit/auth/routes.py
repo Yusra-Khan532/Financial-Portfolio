@@ -363,6 +363,24 @@ class DashUi(BaseModel):
     hidden: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]{1,24}$")]] = Field(default_factory=list, max_length=30)
 
 
+# task #616 (dashboard packs of 8 Dec 2026, pack 00): the dashboard's 14 numbered sections in the member's order, which are hidden, which half sections
+# are made full width, the "Set up for" persona ("own" once changed by hand), Compact / Detailed, "In plain words", the tab Your money opens on and
+# whether the first-visit tour was seen. The frontend uses the same names (lib/fdLayout.ts).
+FdId = Literal["money", "alerts", "news", "market", "sectors", "flows", "global", "heat", "week", "funds", "income", "screens", "learn", "tools"]
+
+
+class DashLayout(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    person: Literal["start", "long", "daily", "funds", "research", "income", "own"] = "long"
+    order: List[FdId] = Field(default_factory=list, max_length=14)
+    hidden: List[FdId] = Field(default_factory=list, max_length=14)
+    wide: List[FdId] = Field(default_factory=list, max_length=14)
+    density: Literal["compact", "detailed"] = "detailed"
+    explain: bool = False
+    tab: Literal["all", "eq", "mf", "etf", "watch"] = "all"
+    tour: bool = False
+
+
 class PrefsIn(BaseModel):
     theme: Optional[Literal["light", "dark"]] = None
     palette: Literal["gold", "champagne", "bronze", "graphite", "midnight", "emerald"] = "gold"
@@ -399,6 +417,7 @@ class PrefsIn(BaseModel):
     academyLast: Optional[Annotated[str, StringConstraints(pattern=r"^(?:[a-z0-9][a-z0-9-]{0,47})?$")]] = None
     # task #499 (developer file 43, Part G): where the menu sits for this member, the side menu (the default) or the top bar, so it follows them to every device
     navPosition: Literal["side", "top"] = "side"
+    dashLayout: Optional[DashLayout] = None   # task #616: the dashboard's sections, persona, width, density, "In plain words" and the tour
 
 
 # ------------------------------------------------------------------ helpers
