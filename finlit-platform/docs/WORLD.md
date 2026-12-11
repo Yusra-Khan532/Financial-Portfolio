@@ -990,6 +990,11 @@ filings, checked before anyone sees it, and the largest events read by the team 
   and `world_classify_runs` (kept 90 days); the router's `impact_card` task takes the card task's provider order where none is set.
 - **The job** `world-classify` (`refresh-world-classify --max-minutes 4`, every 30 minutes, light, 180 MB, limit 8 minutes, SLA 2 h;
   `docs/JOBS.md`; LIMIT_POLICY; freshness lane `world_events`). Never failed for want of the router: `waiting` with the reason.
+  Fixed 11 Dec 2026 after its first live runs failed ("unsupported operand type(s) for -: 'datetime.date' and 'str'"): the factor series
+  come through `offload.tasks.known_series` with ISO date strings, which `sigma_move` now reads, and the job reads every stored figure (as of
+  today plus the largest publication lag, as Part 17's sector heat does), so a lagged factor such as Brent (12 days) is measured when its
+  newest figure is within `SIGMA_STALE_DAYS`. Tests: `test_sigma_move` on known_series' points, the job end to end with a seeded Brent
+  series, and the job on the real router path with no provider key.
 - **The routes**: `v2` in `GET /api/world/stories/{id}/impact` (`world/impact_api.py`, cached a minute per card generation, trimmed per plan);
   administrators: `GET /api/world/admin/impact-cards`, `POST .../{id}/approve`, `POST .../{id}/reject` (a reason required),
   `POST .../kill` (`world/impact_v2_api.py`; every change audited).

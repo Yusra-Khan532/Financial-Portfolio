@@ -11,6 +11,7 @@ import { GroupTip, PRISM_TIP } from "../components/screener/GroupTip";
 import { PresetPage } from "../components/screener/presets/PresetPage";
 import { usePresetRoute } from "../components/screener/presets/usePresetRoute";
 import { useDocTitle } from "../lib/title";
+import { useFeature } from "../lib/features";
 import { useUI } from "../lib/ui";
 import { dateIN, MINUS } from "../lib/format";
 import { closeDayOf, screenerDateLine, useScreenerDates } from "../lib/proscreen";
@@ -53,6 +54,7 @@ function Advanced() {
   const [priceCols, setPriceCols] = usePriceColumns();
   const { cover, prismAsOf, techAsOf } = s;
   const route = usePresetRoute();   // the prebuilt screen in the address (?preset=...)
+  const oneLine = useFeature("p1_track");   // task #621 (pack 01): one line per group in the ready-made screens
   const dates = useScreenerDates();   // task #542 (item 18): the screener family's one date line
 
   const dateLine = headerDateLine(screenerDateLine(dates.data?.prismAsOf, dates.data?.pricesAt), dates.data?.pricesAt, techAsOf, route.list.data?.asOf);
@@ -65,7 +67,7 @@ function Advanced() {
       dateLine={dateLine} howTitle="How FinLit Prism works" columnsMenu={<ColumnsMenu on={priceCols} set={setPriceCols} />}
       leadTag={(r) => r.lead ? <span className={"sxl-tag " + r.lead} title={`${LEAD_WORD[r.lead]} among its peers on 52-week price performance${r.lead_line ? ` (${r.lead_line})` : ""}. Describes past price performance only.`}>{LEAD_WORD[r.lead]}</span> : null}
       tier="gold" sortChoices={[{ key: "prism_final", label: "Prism Fundamental" }, ...PRISM_PARTS.map((x) => ({ key: x.col, label: x.label })), { key: "prism_st_score", label: "Short term" }, { key: "prism_lt_score", label: "Long term" }]}
-      presets={null} screens={<ScreensStrip route={route} />}
+      presets={null} screens={<ScreensStrip route={route} oneLine={oneLine} />}
       filters={null} topFilters={<AdvFilterBar s={s} />} coLine={coLine}
       tiles={[]}
       groupHead={<GroupRow groups={[
