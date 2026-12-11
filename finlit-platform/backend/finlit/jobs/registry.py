@@ -556,7 +556,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "reports and investor-day / analyst-meet decks, of the 500 largest companies, found in the filings FinLit stores (and NSE's list for older "
                  "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
                  "pause, robots.txt obeyed; starts only 21:30 to 08:30 IST and at weekends; ends its run at once when another job or a deploy waits for "
-                 "it; stops downloading at 78% disk; resumable (progress: /api/jobs/doc-history)"),
+                 "it; stops downloading at 83% disk; resumable (progress: /api/jobs/doc-history)"),
         # task #615: FinLit AI's document search (finlit/ask/passages.py). Light: database work and short calls to Perplexity's embeddings; runs
         # round the clock in short runs, so a document kept by FinLit AI, the Concall Monitor, Discovery or doc-history is searchable by meaning soon
         Job("doc-index", ("index-documents", "--max-minutes", "20", "--limit", "400"), cls="light", priority=60, max_runtime_min=30, weight_mb=200,
