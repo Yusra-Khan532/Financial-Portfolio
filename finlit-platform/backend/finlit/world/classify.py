@@ -17,7 +17,8 @@ For every new or changed story (the job `world-classify`, every 30 minutes; a st
      (new, follow-up of a story of the same type and actor in the last 72 hours, or preview); India relevance (Part 12's test).
   4. The importance gate (D99): India relevance >= RELEVANCE_MIN AND (a factor move >= SIGMA_GATE standard deviations OR a priority event type
      OR a listed company named). Top tier (a person reviews the card before readers see it): gated AND (the desk's importance "High" OR a factor
-     move >= SIGMA_TOP).
+     move >= SIGMA_TOP). Since task #646 (D109, D111) the gate also needs the desk's market gate to keep the story (a story the desk does not
+     show gets no card), and "the desk's importance" is importance v2, read from the desk's own reading of the story (desk_reading).
 
 Spend (D102): Redis counters per task per IST day (DAILY_CAP, env overrides), a per-run cap, and the kill switch; a Redis that cannot be read
 stops AI calls (fail closed) and the job carries on by rules alone. Describes; never advises.
@@ -372,8 +373,11 @@ class Gate:
                 "thresholds": {"relevance": CD.RELEVANCE_MIN, "sigma": CD.SIGMA_GATE, "sigmaTop": CD.SIGMA_TOP, "importanceTop": CD.TOP_IMPORTANCE}}
 
 
-def gate(event_type: str, rel: float, sigma: Optional[float], company: bool, importance: float) -> Gate:
-    """The importance gate (D99)."""
+def gate(event_type: str, rel: float, sigma: Optional[float], company: bool, importance: float,
+         market: Optional[Mapping[str, Any]] = None) -> Gate:
+    """The importance gate (D99). `importance` is the desk's importance v2 score for the story (world/desk.py, D111) and `market` the desk's
+    market gate decision (world/market_gate.py, D109; task #646): a story the desk does not show (not market-moving) gets no card, so the
+    two gates never disagree about a story's being important; None (the desk could not read the story) leaves this gate as it was."""
     reasons: List[str] = []
     big = sigma is not None and abs(sigma) >= CD.SIGMA_GATE
     if big:
@@ -385,9 +389,24 @@ def gate(event_type: str, rel: float, sigma: Optional[float], company: bool, imp
     relevant = rel >= CD.RELEVANCE_MIN
     if not relevant:
         reasons.insert(0, f"India relevance {rel:.2f} under {CD.RELEVANCE_MIN:.2f}")
-    gated = relevant and bool(big or event_type in PRIORITY or company)
+    shown = market is None or bool(market.get("kept"))
+    if not shown:
+        reasons.insert(0, f"not on the desk: {str(market.get('reasonLabel') or market.get('reason') or 'not market-moving')[:120]}")
+    gated = relevant and shown and bool(big or event_type in PRIORITY or company)
     top = gated and (importance >= CD.TOP_IMPORTANCE or (sigma is not None and abs(sigma) >= CD.SIGMA_TOP))
     return Gate(gated, top, reasons, rel, sigma)
+
+
+async def desk_reading(conn: Any, ids: Sequence[int], now: datetime) -> Dict[int, Tuple[float, Optional[Dict[str, Any]]]]:
+    """Each story's importance v2 score and market gate decision as the desk reads them (world/stories_view.collect; task #646), so the card
+    gate and the desk share one notion of important. A story the desk cannot read (or a failed read) is missing: score 0, no market check."""
+    from . import desk, stories_view
+    try:
+        stories = await stories_view.collect(conn, now, cap=max(1, len(ids)), hours=CD.WINDOW_H, ids=list(ids))
+    except Exception:   # nosec B110 - the classify job never fails for the desk's reading; the gate then works as before
+        log.exception("world-classify: the desk's reading failed")
+        return {}
+    return {int(s["id"]): (float(desk.score(s, now)["score"]), s.get("market")) for s in stories}
 
 
 # ------------------------------------------------------------------------------------------------ spend (D102)
@@ -623,7 +642,7 @@ async def run(store: Any, max_minutes: float = 4.0, now: Optional[datetime] = No
               dictionary: Any = None, env: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
     """The world-classify job: classify new and changed stories, apply the gate, write the cards that are due. Never fails for want of the AI
     router: the stories keep the rules' reading and the run says why it is waiting."""
-    from . import desk, matcher
+    from . import matcher
     from . import impact_v2 as V2
     from . import tag_data as T
     t0 = time.monotonic()
@@ -663,6 +682,7 @@ async def run(store: Any, max_minutes: float = 4.0, now: Optional[datetime] = No
             today = now.astimezone(IST).date()
             async with pool.acquire() as conn:
                 moves = await _factor_moves(conn, {f for it in items for f in factors_for(it.drivers)}, today)
+                seen = await desk_reading(conn, ids, now)
                 rows = []
                 for s, it, ev in zip(pending, items, events):
                     actors, places, subjects = split_entities(ev.entities, kinds)
@@ -676,10 +696,9 @@ async def run(store: Any, max_minutes: float = 4.0, now: Optional[datetime] = No
                         prior = await conn.fetchval("SELECT 1 FROM story_events WHERE event_type = $1 AND story_id <> $2 AND classified_at >= $3 "
                                                     "AND actors && $4::text[] LIMIT 1", ev.type, int(s["id"]), now - timedelta(hours=CD.FOLLOW_UP_H), actors)
                         nov = "follow-up" if prior else "new"
-                    n_india = sum(1 for e in ev.entities if indian(e, ents) and e not in ("cty:IN", "cur:INR"))
-                    imp = desk.importance(int(s["outlets"] or 1), bool(s["official"]), n_india, "cty:IN" in ev.entities, len(it.drivers),
-                                          s["last_seen"], now)["score"]
-                    g = gate(ev.type, rel, sigma, any(e.startswith("co:") for e in ev.entities), imp)
+                    # the desk's own reading of the story (task #646, D109 and D111): its importance v2 score and the market gate's decision
+                    imp, market = seen.get(int(s["id"]), (0.0, None))
+                    g = gate(ev.type, rel, sigma, any(e.startswith("co:") for e in ev.entities), imp, market)
                     gd = {**g.as_dict(), "importance": imp, "why": ev.why}
                     tries = (int(s["tries"] or 0) + 1) if ev.method == "rules-only" else 0
                     out["gated"] += int(g.gated)

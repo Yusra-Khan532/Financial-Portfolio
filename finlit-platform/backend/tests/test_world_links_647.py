@@ -86,6 +86,17 @@ def asian(stories=None, direct=DIRECT, facts=(FACT,), cls=ASIAN):
 
 
 # ------------------------------------------------------------------------------------------------ direct and indirect link labelling
+def test_a_story_the_market_gate_left_out_is_not_listed():
+    """Task #646 (D109): the company's own stories come by id, which carries the gate's decision kept or not; only the kept ones are listed
+    (a story read before the gate existed has no decision and counts as kept)."""
+    left_out = {**story(10, 2, [], title="Asian Paints gets an award for its annual report"), "market": {"kept": False, "reason": "No market event."}}
+    kept = {**story(11, 4, [], title="Asian Paints raises prices by 3%"), "market": {"kept": True, "reason": "A company's prices."}}
+    v = asian(direct=[left_out, kept, *DIRECT])
+    ids = [s["id"] for s in v["stories"]]
+    assert 10 not in ids and 11 in ids and 9 in ids
+    assert L.desk_kept({"market": None}) and L.desk_kept({}) and not L.desk_kept({"market": {"kept": False}})
+
+
 def test_direct_filing_and_rule_links_are_each_labelled_with_how_they_reach_the_company():
     v = asian()
     by = {s["id"]: s for s in v["stories"]}
