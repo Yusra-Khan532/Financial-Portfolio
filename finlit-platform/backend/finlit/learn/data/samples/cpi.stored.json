@@ -1,0 +1,124 @@
+{
+ "doc_id": "B05",
+ "title": "CPI inflation (retail)",
+ "eb": "Economy · Inflation",
+ "sub": "What Indian households pay for everyday goods and services, month by month, and what it means for rates and industries.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>October 2026</b>, released 12 Nov 2026</span><span>Next release <b>Mon 14 Dec 2026, 4 pm</b></span><span>Source: MoSPI (NSO)</span>",
+ "bc": [
+  [
+   "Learn",
+   "/learn"
+  ],
+  [
+   "Economy",
+   "/learn/economy"
+  ],
+  [
+   "Inflation",
+   "/learn/economy/inflation"
+  ]
+ ],
+ "type": null,
+ "sections": [
+  {
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "lead": "Retail inflation rose to 6.09% in October 2026, above the RBI's 2–6% tolerance band, pushed up by food at 8.94%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Latest · Oct 2026</small><b><span class=\"kd-dn\">6.09%</span></b><span><span class=\"kd-term\">provisional</span><button type=\"button\" class=\"kd-i\" data-g=\"Provisional\" aria-label=\"What is Provisional?\">i</button> · released 12 Nov</span></div><div class=\"kd-tile\"><small>Previous · Sep</small><b>5.54%</b><span>Final</span></div><div class=\"kd-tile\"><small>Food (<span class=\"kd-term\">CFPI</span><button type=\"button\" class=\"kd-i\" data-g=\"CFPI\" aria-label=\"What is CFPI?\">i</button>)</small><b>8.94%</b><span>Oct · up from 7.74%</span></div><div class=\"kd-tile\"><small>RBI target</small><b>4%</b><span><span class=\"kd-term\">band 2–6%</span><button type=\"button\" class=\"kd-i\" data-g=\"Tolerance band\" aria-label=\"What is Tolerance band?\">i</button></span></div><div class=\"kd-tile\"><small>RBI forecast FY27</small><b>5.3%</b><span>Raised from 5.2% on 4 Dec</span></div><div class=\"kd-tile\"><small>Next release</small><b>14 Dec</b><span>Mon · 4 pm · Nov data</span></div></div>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "changed",
+   "title": "What changed this release",
+   "short": null,
+   "access": "free",
+   "lead": "Inflation crossed 6% for the first time in the 2024 series, and the RBI raised rates three weeks later.",
+   "body_html": "<p class=\"kd-xs kh-since\"><span class=\"kh-new kh-newg\">1 new</span> since your last visit on 1 Dec (<span class=\"kd-s\" title=\"Sample value in this preview\">sample</span>)</p><ul class=\"kd-chg\"><li><time>12 Nov</time><span>October CPI rose <b>0.55 point</b> to 6.09%. Rural 6.63%, urban 5.41%.</span></li><li><time>12 Nov</time><span>Food inflation rose <b>1.20 points</b> to 8.94%. Onion prices were up 116.22% on a year earlier, garlic 60.74%; potato was down 14.24%.</span></li><li><time>12 Nov</time><span>Two groups passed 10%: restaurants and accommodation (10.06%) and personal care and miscellaneous (10.14%).</span></li><li><time>4 Dec<span class=\"kh-new\">New</span></time><span>The RBI raised the repo rate by 0.50 point to 6.00% and raised its FY27 inflation forecast to 5.3%. <a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">RBI resolution</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "what",
+   "title": "What it measures",
+   "short": null,
+   "access": "free",
+   "lead": "CPI tracks the prices households pay for a fixed basket. It is the inflation figure the RBI targets.",
+   "body_html": "<ul><li><b>Published by</b> MoSPI's National Statistics Office on the 12th of each month at 4 pm, or the next working day.</li><li><b><span class=\"kd-term\">Base year</span><button type=\"button\" class=\"kd-i\" data-g=\"Base year\" aria-label=\"What is Base year?\">i</button> 2024=100</b>, used since the 12 Feb 2026 release (January data). Weights come from the Household Consumption Expenditure Survey 2023-24.</li><li><b>12 <span class=\"kd-term\">divisions</span><button type=\"button\" class=\"kd-i\" data-g=\"Division\" aria-label=\"What is Division?\">i</button></b> in place of the old 6 groups, with rural, urban and combined figures.</li><li>Each month's first figure is <span class=\"kd-term\">provisional</span><button type=\"button\" class=\"kd-i\" data-g=\"Provisional\" aria-label=\"What is Provisional?\">i</button> and becomes final with the next release.</li></ul>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "lead": "Compare it with the RBI's 4% target and its 2–6% band, and look past food to see the steady trend.",
+   "body_html": "<ul><li><b>The band.</b> The RBI aims for 4% and treats 2–6% as acceptable. Above 6% for three quarters in a row counts as a failure under the law.</li><li><b>Food swings.</b> Food and beverages weigh 36.75% and move with weather and harvests, so one bad crop can lift the headline for a few months.</li><li><b><span class=\"kd-term\">Core inflation</span><button type=\"button\" class=\"kd-i\" data-g=\"Core inflation\" aria-label=\"What is Core inflation?\">i</button></b> leaves out food and fuel and shows the steadier trend; this page shows it on the live site from MoSPI's sub-indices.</li><li><b>Direction matters as much as level.</b> The RBI acts on where it expects inflation to be in the coming quarters, which is why its forecast sits on this page.</li></ul>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "brk",
+   "title": "Latest breakdown",
+   "short": null,
+   "access": "paid",
+   "lead": "Food, restaurants and personal care drove October's rise. Housing and health stayed below 3%.",
+   "body_html": "<div class=\"kd-bars\" role=\"table\" aria-label=\"CPI by division, October 2026\"><span class=\"kd-bh2\">Division</span><span class=\"kd-bh2 kd-r\">Weight</span><span class=\"kd-bh2 kd-tr\">Inflation (line = 6%)</span><span class=\"kd-bh2 kd-r\">Oct</span><span>Personal care, social protection and miscellaneous</span><span class=\"kd-r kd-mut\">5.04</span><span class=\"kd-trk\"><span class=\"kd-fill kd-hot\" style=\"width:84.50000000000001%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>10.14%</b></span><span>Restaurants and accommodation services</span><span class=\"kd-r kd-mut\">3.35</span><span class=\"kd-trk\"><span class=\"kd-fill kd-hot\" style=\"width:83.83333333333334%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>10.06%</b></span><span>Food and beverages</span><span class=\"kd-r kd-mut\">36.75</span><span class=\"kd-trk\"><span class=\"kd-fill kd-hot\" style=\"width:70.91666666666666%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>8.51%</b></span><span>Transport</span><span class=\"kd-r kd-mut\">8.80</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:48.666666666666664%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>5.84%</b></span><span>Clothing and footwear</span><span class=\"kd-r kd-mut\">6.38</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:41.333333333333336%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>4.96%</b></span><span>Paan, tobacco and intoxicants</span><span class=\"kd-r kd-mut\">2.99</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:41.083333333333336%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>4.93%</b></span><span>Education services</span><span class=\"kd-r kd-mut\">3.33</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:33.5%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>4.02%</b></span><span>Furnishings and household equipment</span><span class=\"kd-r kd-mut\">4.47</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:32.83333333333333%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>3.94%</b></span><span>Information and communication</span><span class=\"kd-r kd-mut\">3.61</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:26.333333333333336%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>3.16%</b></span><span>Housing, water, electricity, gas and other fuels</span><span class=\"kd-r kd-mut\">17.66</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:24.166666666666668%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>2.90%</b></span><span>Recreation, sport and culture</span><span class=\"kd-r kd-mut\">1.52</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:21%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>2.52%</b></span><span>Health</span><span class=\"kd-r kd-mut\">6.10</span><span class=\"kd-trk\"><span class=\"kd-fill\" style=\"width:17.083333333333332%\"></span><span class=\"kd-mk\" style=\"left:50%\"></span></span><span class=\"kd-r\"><b>2.05%</b></span></div><div class=\"kd-2\" style=\"margin-top:14px\"><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th class=\"kd-r\">Sep</th><th class=\"kd-r\">Oct</th></tr></thead><tbody><tr><td>Rural</td><td class=\"kd-r\">6.08%</td><td class=\"kd-r\">6.63%</td></tr><tr><td>Urban</td><td class=\"kd-r\">4.88%</td><td class=\"kd-r\">5.41%</td></tr><tr><td>Combined</td><td class=\"kd-r\">5.54%</td><td class=\"kd-r\"><b>6.09%</b></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Largest moves, Oct</th><th class=\"kd-r\">Year on year</th></tr></thead><tbody><tr><td>Onion</td><td class=\"kd-r kd-dn\">+116.22%</td></tr><tr><td>Garlic</td><td class=\"kd-r kd-dn\">+60.74%</td></tr><tr><td>Silver jewellery</td><td class=\"kd-r kd-dn\">+52.39%</td></tr><tr><td>Potato</td><td class=\"kd-r kd-up\">−14.24%</td></tr><tr><td>Cauliflower</td><td class=\"kd-r kd-up\">−10.57%</td></tr></tbody></table></div></div><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">Weights in % of the basket. Source: <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf\" target=\"_blank\" rel=\"noopener\">MoSPI, October 2026 release</a>.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "hist",
+   "title": "History",
+   "short": null,
+   "access": "paid",
+   "lead": "Inflation has risen every month since March, from 3.40% to 6.09%; food has more than doubled from 4.20% in April.",
+   "body_html": "<div class=\"kd-ch\" id=\"kd-cpi\"><svg viewBox=\"0 0 1178 320\" role=\"img\" aria-label=\"CPI inflation, March to October 2026: headline rose from 3.40% to 6.09%; food from 4.20% in April to 8.94%\"><rect class=\"kd-band\" x=\"40\" y=\"124.4\" width=\"1126\" height=\"110.4\"></rect><line class=\"kd-ax\" x1=\"40\" x2=\"1166\" y1=\"290\" y2=\"290\"></line><text x=\"32\" y=\"294\" text-anchor=\"end\">0%</text><line class=\"kd-ax\" x1=\"40\" x2=\"1166\" y1=\"234.8\" y2=\"234.8\"></line><text x=\"32\" y=\"238.8\" text-anchor=\"end\">2%</text><line class=\"kd-ax\" x1=\"40\" x2=\"1166\" y1=\"179.6\" y2=\"179.6\"></line><text x=\"32\" y=\"183.6\" text-anchor=\"end\">4%</text><line class=\"kd-ax\" x1=\"40\" x2=\"1166\" y1=\"124.4\" y2=\"124.4\"></line><text x=\"32\" y=\"128.4\" text-anchor=\"end\">6%</text><line class=\"kd-ax\" x1=\"40\" x2=\"1166\" y1=\"69.2\" y2=\"69.2\"></line><text x=\"32\" y=\"73.2\" text-anchor=\"end\">8%</text><line class=\"kd-ax\" x1=\"40\" x2=\"1166\" y1=\"14\" y2=\"14\"></line><text x=\"32\" y=\"18\" text-anchor=\"end\">10%</text><line class=\"kd-tgt\" x1=\"40\" x2=\"1166\" y1=\"179.6\" y2=\"179.6\"></line><text x=\"48\" y=\"139.4\">RBI band 2–6%</text><text x=\"48\" y=\"173.6\">Target 4%</text><path class=\"kd-l2\" d=\"M200.9 174.1L361.7 158.1L522.6 143.2L683.4 137.6L844.3 125.8L1005.1 76.4L1166.0 43.3\"></path><path class=\"kd-l1\" d=\"M40.0 196.2L200.9 194.0L361.7 181.5L522.6 169.1L683.4 167.2L844.3 157.0L1005.1 137.1L1166.0 121.9\"></path><circle cx=\"40\" cy=\"196.16\" r=\"4\" fill=\"var(--text)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"200.85714285714286\" cy=\"193.952\" r=\"4\" fill=\"var(--text)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"361.7142857142857\" cy=\"181.532\" r=\"4\" fill=\"var(--text)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"522.5714285714286\" cy=\"169.11200000000002\" r=\"4\" fill=\"var(--text)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"683.4285714285714\" cy=\"167.18\" r=\"4\" fill=\"var(--text)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"844.2857142857143\" cy=\"156.968\" r=\"4\" fill=\"var(--s1)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"1005.1428571428571\" cy=\"137.096\" r=\"4\" fill=\"var(--text)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"1166\" cy=\"121.91600000000001\" r=\"4\" fill=\"var(--s1)\" stroke=\"var(--text)\" stroke-width=\"2\"></circle><circle cx=\"200.85714285714286\" cy=\"174.07999999999998\" r=\"4\" fill=\"var(--gold)\" stroke=\"var(--gold)\" stroke-width=\"2\"></circle><circle cx=\"361.7142857142857\" cy=\"158.072\" r=\"4\" fill=\"var(--s1)\" stroke=\"var(--gold)\" stroke-width=\"2\"></circle><circle cx=\"522.5714285714286\" cy=\"143.16799999999998\" r=\"4\" fill=\"var(--gold)\" stroke=\"var(--gold)\" stroke-width=\"2\"></circle><circle cx=\"683.4285714285714\" cy=\"137.648\" r=\"4\" fill=\"var(--gold)\" stroke=\"var(--gold)\" stroke-width=\"2\"></circle><circle cx=\"844.2857142857143\" cy=\"125.78\" r=\"4\" fill=\"var(--s1)\" stroke=\"var(--gold)\" stroke-width=\"2\"></circle><circle cx=\"1005.1428571428571\" cy=\"76.376\" r=\"4\" fill=\"var(--gold)\" stroke=\"var(--gold)\" stroke-width=\"2\"></circle><circle cx=\"1166\" cy=\"43.256000000000014\" r=\"4\" fill=\"var(--s1)\" stroke=\"var(--gold)\" stroke-width=\"2\"></circle><text x=\"40\" y=\"308\" text-anchor=\"middle\">Mar</text><text x=\"200.85714285714286\" y=\"308\" text-anchor=\"middle\">Apr</text><text x=\"361.7142857142857\" y=\"308\" text-anchor=\"middle\">May</text><text x=\"522.5714285714286\" y=\"308\" text-anchor=\"middle\">Jun</text><text x=\"683.4285714285714\" y=\"308\" text-anchor=\"middle\">Jul</text><text x=\"844.2857142857143\" y=\"308\" text-anchor=\"middle\">Aug</text><text x=\"1005.1428571428571\" y=\"308\" text-anchor=\"middle\">Sep</text><text x=\"1166\" y=\"308\" text-anchor=\"middle\">Oct</text><line class=\"kd-gl\" id=\"kd-cg\" x1=\"0\" x2=\"0\" y1=\"14\" y2=\"290\" style=\"display:none\"></line><rect class=\"kd-hit\" x=\"40\" y=\"14\" width=\"1126\" height=\"276\"></rect></svg><div class=\"kd-tip\" role=\"status\"></div></div><div class=\"kd-key\"><span><i style=\"background:var(--text)\"></i>Headline CPI</span><span><i style=\"background:var(--gold)\"></i>Food (CFPI)</span><span>Open dot = provisional</span><span><i style=\"background:color-mix(in srgb,var(--gain) 30%,transparent);height:10px\"></i>RBI band 2–6%</span><span><i style=\"background:none;border-top:2px dashed var(--gain);height:0\"></i>Target 4%</span></div><details class=\"kd-dd\"><summary>Show the numbers</summary><div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>2026</th><th class=\"kd-r\">Mar</th><th class=\"kd-r\">Apr</th><th class=\"kd-r\">May</th><th class=\"kd-r\">Jun</th><th class=\"kd-r\">Jul</th><th class=\"kd-r\">Aug</th><th class=\"kd-r\">Sep</th><th class=\"kd-r\">Oct</th></tr></thead><tbody><tr><td>Headline</td><td class=\"kd-r\">3.40</td><td class=\"kd-r\">3.48</td><td class=\"kd-r\">3.93</td><td class=\"kd-r\">4.38</td><td class=\"kd-r\">4.45</td><td class=\"kd-r\">4.82 p</td><td class=\"kd-r\">5.54</td><td class=\"kd-r\">6.09 p</td></tr><tr><td>Food</td><td class=\"kd-r\">—</td><td class=\"kd-r\">4.20</td><td class=\"kd-r\">4.78 p</td><td class=\"kd-r\">5.32</td><td class=\"kd-r\">5.52</td><td class=\"kd-r\">5.95 p</td><td class=\"kd-r\">7.74</td><td class=\"kd-r\">8.94 p</td></tr></tbody></table></div><p class=\"kd-xs kd-mut\">p = provisional (first estimate). The live page shows 36 months, using MoSPI's linking factor for months before the 2024 series.</p></div></details>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "lead": "High food inflation and higher rates touch different industries in different ways. This section describes the links; it does not predict prices.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Industry</th><th>How it is linked</th><th>Doc</th></tr></thead><tbody><tr><td><b>Banks</b></td><td>Inflation above 6% led to the 4 Dec rate rise; repo-linked loans reprice first.</td><td><button type=\"button\" class=\"kd-lk2\" data-go=\"bank\">Private Sector Bank</button></td></tr><tr><td><b>Packaged foods, FMCG</b></td><td>Food and beverages run at 8.51%; input costs rise, and rural demand often slows when food takes a bigger share of budgets.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/fast-moving-consumer-goods\">FMCG</button></td></tr><tr><td><b>Restaurants</b></td><td>The restaurants and accommodation division runs at 10.06%.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/consumer-services/leisure-services/restaurants\">Restaurants</button></td></tr><tr><td><b>Housing finance, realty, autos</b></td><td>Higher rates raise loan instalments for home and car borrowers.</td><td><button type=\"button\" class=\"kd-lk2\" data-live=\"/learn/sectors/realty\">Realty</button></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "lead": "November CPI comes on Monday 14 Dec at 4 pm. The RBI expects inflation near 6% for the rest of the year.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead><tbody><tr><td>Mon 14 Dec 2026, 12 noon</td><td>WPI and producer prices for November</td><td><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in/uploaded_files/wpi/Advance_Release_Calander_WPI_OPPI_IPPI.pdf\" target=\"_blank\" rel=\"noopener\">OEA calendar</a></td></tr><tr><td>Mon 14 Dec 2026, 4 pm</td><td>CPI for November</td><td><a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf\" target=\"_blank\" rel=\"noopener\">MoSPI</a></td></tr><tr><td>18 Dec 2026</td><td>Minutes of the December MPC meeting</td><td><a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">RBI</a></td></tr><tr><td>3–5 Feb 2027</td><td>Next <span class=\"kd-term\">MPC</span><button type=\"button\" class=\"kd-i\" data-g=\"MPC\" aria-label=\"What is MPC?\">i</button> meeting</td><td><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422\" target=\"_blank\" rel=\"noopener\">RBI</a></td></tr></tbody></table></div><p class=\"kd-sm\" style=\"margin-top:8px\"><b>RBI forecasts (4 Dec 2026):</b> CPI inflation 5.3% for FY27, with Oct–Dec at 6.3% and Jan–Mar at 6.1%.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "lead": "Short answers to what investors ask most about inflation.",
+   "body_html": "<details class=\"kd-dd\" open=\"\"><summary>What is CPI inflation?</summary><div><p>The yearly change in prices households pay for a fixed basket of goods and services. It is India's headline inflation figure and the one the RBI targets.</p></div></details><details class=\"kd-dd\"><summary>Why did inflation cross 6% in October 2026?</summary><div><p>Mainly food: food inflation rose to 8.94%, with onion, garlic and ginger prices far above a year earlier. Restaurants and personal care also passed 10%.</p></div></details><details class=\"kd-dd\"><summary>What is the RBI's inflation target?</summary><div><p>4%, with 2% to 6% treated as acceptable.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between CPI and WPI?</summary><div><p>CPI measures prices households pay; WPI measures wholesale prices of goods. WPI is being replaced by producer price indices over five years.</p></div></details><details class=\"kd-dd\"><summary>Why is the new series different from the old one?</summary><div><p>From the January 2026 data, CPI uses 2024 as the base year, newer spending weights and 12 divisions. Old and new numbers are joined only through MoSPI's linking factor.</p></div></details><details class=\"kd-dd\"><summary>When is the next release?</summary><div><p>November CPI comes out on Monday 14 December 2026 at 4 pm.</p></div></details>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "lead": "Every figure on this page, where it comes from and when.",
+   "body_html": "<ol class=\"kd-src\"><li>MoSPI, <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf\" target=\"_blank\" rel=\"noopener\">CPI release for October 2026</a>, 12 Nov 2026</li><li>MoSPI, <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/latestreleasesfiles/1789382372004-Press%20Release%20of%20CPI%20for%20August%202026.pdf\" target=\"_blank\" rel=\"noopener\">CPI release for August 2026</a> and <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/latestReleases/latest_release_1786529680747_3113661d-1a2b-4b9a-af06-b340193ef9a0_Press_Release_CPI_July_2026.pdf\" target=\"_blank\" rel=\"noopener\">July 2026</a></li><li>MoSPI, <a class=\"kd-lk2\" href=\"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026212787501.pdf\" target=\"_blank\" rel=\"noopener\">first release on base 2024=100</a>, 12 Feb 2026</li><li>MoSPI, <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/documents/releaseCalender/1791356248513-ARC_2026_27_Sept_2026.pdf\" target=\"_blank\" rel=\"noopener\">Advance Release Calendar 2026-27</a></li><li>RBI, <a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">Resolution of the Monetary Policy Committee, 2–4 Dec 2026</a></li><li>Office of the Economic Adviser, <a class=\"kd-lk2\" href=\"https://eaindustry.nic.in/uploaded_files/wpi/Advance_Release_Calander_WPI_OPPI_IPPI.pdf\" target=\"_blank\" rel=\"noopener\">WPI and PPI release calendar</a></li></ol>",
+   "blocks": [],
+   "lenses": null
+  }
+ ]
+}

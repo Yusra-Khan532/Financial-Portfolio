@@ -18,6 +18,7 @@ import { type Ratios, type Summary } from "../lib/api";
 import { metric } from "./derive";
 import { TradingFacts } from "./TradingFacts";
 import { NameDots, PrismLock } from "./HeaderScore";
+import { DocLine, useCompanyDoc } from "../learn/EntryPoints";   // task #640 (E1)
 import { PrismBadge } from "../components/ScoreBadge";
 import { OwnModelMark } from "../components/OwnModelMark";
 import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
@@ -157,7 +158,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
             <div className="hx-cap"><span className="hx-k">Market cap</span><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
             <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}</div></div>
           </div>
-          <ClassPath symbol={p.symbol} fallback={p.industry} />
+          <ClassPathDoc symbol={p.symbol} fallback={p.industry} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
           <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}
           <TradingFacts s={s} part="warn" />
           <details className="hxd-more xdd"><summary>{tradingLabel(asOf)}<DropChev /></summary>
@@ -238,7 +239,14 @@ export function TechRows({ effPlan, seesAll, prismIn }: { effPlan: Plan; seesAll
 }
 
 /** Row 3: NSE's four levels as chips with arrows; the basic industry is filled. A blank level says why; a company not placed yet shows the industry only. */
-export function ClassPath({ symbol, fallback }: { symbol: string; fallback?: string | null }) {
+/** Task #640 (E1): the classification line with the company's Learn doc: the basic industry links the doc with a "Doc" tag, and one line under it
+ *  gives the doc's Pulse state, latest change and "Open the 2-minute view". Nothing changes while there is no published doc. */
+function ClassPathDoc({ symbol, fallback }: { symbol: string; fallback?: string | null }) {
+  const doc = useCompanyDoc(symbol);
+  return <><ClassPath symbol={symbol} fallback={fallback} doc={doc?.doc.to} />{doc && <DocLine e={doc} />}</>;
+}
+
+export function ClassPath({ symbol, fallback, doc }: { symbol: string; fallback?: string | null; doc?: string | null }) {
   const c = useClassification(symbol).data;
   if (c === undefined) return <div className="hx-cls" aria-busy="true" />;
   if (!c || !c.source) return <div className="hx-cls"><span className="hc-s s3"><span>Industry</span><b>{fallback?.trim() || "Not classified"}</b></span>{c?.note && <span className="hc-why">{c.note.replace(/^Not classified: /, "")}</span>}</div>;
@@ -246,7 +254,8 @@ export function ClassPath({ symbol, fallback }: { symbol: string; fallback?: str
     <nav className="hx-cls" aria-label="NSE classification">
       {LEVELS.map((l, i) => (
         <span key={l} className="hc-w">{i > 0 && <i className="hc-a" aria-hidden="true">›</i>}
-          <span className={"hc-s s" + (i + 1)} title={c[l] ? undefined : c.note ?? undefined}><span>{LEVEL_LABEL[l]}</span><b>{c[l] ?? "Not shown"}</b></span></span>))}
+          <span className={"hc-s s" + (i + 1)} title={c[l] ? undefined : c.note ?? undefined}><span>{LEVEL_LABEL[l]}</span>{doc && c[l] && i === LEVELS.length - 1
+            ? <Link to={doc} className="hc-doc"><b>{c[l]}</b><span className="lk-etag">Doc</span></Link> : <b>{c[l] ?? "Not shown"}</b>}</span></span>))}
       {c.note && LEVELS.some((l) => !c[l]) && <span className="hc-why">{c.note}</span>}
     </nav>
   );

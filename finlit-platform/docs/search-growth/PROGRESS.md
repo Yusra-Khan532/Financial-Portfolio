@@ -159,6 +159,10 @@
   - New public page `/world/sources`: every source behind the Global Desk with its use, refresh, limits and credit line. It is classified PUBLIC in `seo.py` with its own title, description and crawler lead, so it is in the sitemap (monthly). The desk pages themselves come with Part 6.
 - **10 Dec 2026, task #637 (Global Desk Part 12, docs/WORLD.md D80):**
   - New public page `/world/methodology` ("Methodology and corrections"): how the desk forms, tags and links stories, its lanes with their delays and as-of times, the gold set's scores (a method figure) and the corrections log. Classified PUBLIC in `seo.py` with its own title, description and crawler lead, so it is in the sitemap (monthly) and indexed; linked from `/world/sources`.
+- **10 Dec 2026, task #640 (FinLit Learn, Phase 1):**
+  - New public pages: the Learn hub `/learn` and the Phase 1 docs under `/learn/sectors/...` (the 10-sub-industry pilot with the industries, sectors and macro maps above it) and `/learn/economy/...` (15 economy docs). `/learn` is classified PUBLIC in `seo.py`.
+  - Crawler HTML for each published doc (`seo.render_learn_doc`, called from `learn/site.py`): its title and description, the free sections only (title, one-line answer, text), the disclaimer, and `Article` plus `FAQPage` JSON-LD; a single-child sub-industry answers 301 to its industry; an unpublished address answers 404; nothing when the `learn_docs` switch is off.
+  - The sitemap lists every published doc (weekly, 0.7). Locked sections never reach the crawler HTML (the same rules as signed-out readers).
 ## Next step
 1. The identity pull request (M1 + M8): after it merges and deploys, check the home page JSON-LD, the About page, robots.txt and the footer email live.
 2. IndexNow + real lastmod, as designed under Phase 0 (one pull request; read docs/JOBS.md section 11 first).

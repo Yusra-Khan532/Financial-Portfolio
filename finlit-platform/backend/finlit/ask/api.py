@@ -50,6 +50,7 @@ from . import guard, qbank         # task #538: the team's question bank (the no
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
 from . import advice               # task #621, pack 07: advice questions get a fixed reply, before the model
+from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
@@ -311,6 +312,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         raise fail(403, "plan_required", "Written answers from FinLit AI are part of the paid plans (60 a month on Combined, 100 on Gold and 300 on Platinum). "
                    "The listed questions answer at once on every plan.", plan="silver")
     await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)          # at most 6 questions a minute, whatever the allowance
+    # Global Desk Part 20 (D121): the desk's tools are offered only while the desk is open to this member (administrators always)
+    world_open = kind == "question" and await world_desk_open(request)
     if kind == "question" and guard.find(question):
         # Task #538 (the team's question bank, "Refuse or redirect": account passwords, OTPs or card numbers: never ask for or accept them). Answered
         # at once, without the model: the secret never reaches the AI provider, is not cached, not kept in the question memory, not counted.
@@ -386,6 +389,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Not when "since you last asked" applies: that answer is the member's own (task #349 PR 3), like the answers about their own lists; nor when
     # the answer carries the member's own holdings (task #349 PR 4).
     key = cache_key((engines.model_of(eng, st, cfg) if eng == "claude" else f"{eng}:{engines.model_of(eng, st, cfg)}") + (":v2" if v2 else ""), ctx, body) if not body.history and wn is None and not checking else None
+    if key and world_open:
+        key += ":w"                         # Part 20: an answer that could read the desk is its own answer (the desk's list of tools)
     hit = None
     if key and not since_on and not rel_on:
         try:
@@ -402,6 +407,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("text", {"text": cached["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subj or {}).get("kind")), "sources": cached.get("tools", []), "pages": cached.get("pages", []),
                                "engine": cached.get("engine") or eng, **({"level": cached["level"]} if cached.get("level") else {}),
+                               **({"label": cached["label"]} if cached.get("label") else {}),
                                **({"figures": cached["figures"]} if cached.get("figures") else {})})
             mem = cached.get("memory")              # task #349 PR 3: a replay is kept too, with the figures the first answer read
             if kind == "question" and isinstance(mem, dict) and isinstance(mem.get("topic"), list):
@@ -596,6 +602,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             """Everything read before the model starts, inside one budget (task #349: it used to be up to 25 s of cards and 35 s of documents,
             outside the deadline and with no keep-alive); a read not finished in time is left out and the model may read it itself."""
             until = (started if early is not None else time.monotonic()) + PREREAD_SECONDS
+            world_ai.OPEN.set(world_open)    # Part 20: this answer's tool list (tools.definitions) includes the desk's only while it is open
             if early is not None:            # task #349 PR 3: already worked out to look for an earlier answer
                 named, page = early["named"], early["page"]
             else:
@@ -649,9 +656,17 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             asked = [("read_company_document", d) for d in doc_reads] + extra
             # Task #614: a question about the page the member asked from ("these results", "what does this page show") reads that page first.
             pnote, here = site_pages.page_note(body.page, question) if kind == "question" else ("", None)
+            # Global Desk Part 20 (D121): a question about a desk story, driver, heat map, brief or a page's global links reads that desk
+            # tool first (at most two), in place of the whole desk page.
+            wreads = world_ai.preread(question, body.page, named) if world_open else []
+            if wreads and here and here[0].startswith("world"):
+                here = None
             if here:
                 asked.append(("read_finlit_page", {"page": here[0], **here[1]}))
                 await emit("status", {"text": site_pages.label({"page": here[0]})})
+            for wn_, wa_ in wreads:
+                asked.append((wn_, wa_))
+                await emit("status", {"text": tools.label(wn_, wa_)})
             res = await within([tools.run(gw, n, a) for n, a in asked], until) if asked else []
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
@@ -659,6 +674,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
             if pnote:                         # task #614: the page the member is on, and the FinLit pages the question points to
                 note = (note + "\n" if note else "") + pnote
+            wnote = world_ai.note(question, body.page) if world_open else ""
+            if wnote:                         # Part 20: the desk's tools, its citations and its wording, after the cached prefix
+                note = (note + "\n" if note else "") + wnote
             shape_kind = blueprints.kind_of(question, kinds, bank=lens != question) if kind == "question" and wn is None else None
             # Task #538: the team's question bank. The question is labelled like the bank's 596 (bucket, intent, data code, user type, refusal) and
             # the note says what that label needs: the intent's must and must-not, the freshness rule, the depth, the bucket's sources, an example.
@@ -793,6 +811,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
+        # Global Desk Part 20 (D121): an answer that read the desk passes the desk's wording checker (profile "desk") or is withheld; one that
+        # passes carries D5's fixed label "AI-assisted · not reviewed" (the done event's `label`).
+        world_read = world_open and world_ai.used(result["tools"])
+        if world_read and result["text"] and result["stop"] != "withdrawn":
+            bad = world_ai.check(result["text"])
+            if bad:
+                log.warning("ask: a Global Desk answer was withheld by the desk's wording check (%s)", "; ".join(bad[:4]))
+                result["text"], result["stop"] = world_ai.WITHHELD, "withheld"
+                yield sse("replace", {"text": world_ai.WITHHELD})
+        world_label = world_ai.LABEL if world_read and result["text"] and result["stop"] not in ("withdrawn", "withheld") else None
         if v2 and result["text"] and result["stop"] == "end_turn":   # answer style v2: small slips mended without a model (ask/shape.py)
             tidied = shape.tidy(result["text"])
             if tidied != result["text"]:
@@ -824,13 +852,15 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on:
             try:
                 await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
+                                                       **({"label": world_label} if world_label else {}),
                                                        **({"memory": snap} if snap else {})}, default=str),
                                       ex=SUMMARY_CACHE_SECONDS if kind == "summary" else CACHE_SECONDS)
             except Exception:
                 pass
         state["delivered"] = True
         yield sse("done", {"disclaimer": service.disclaimer_for(subject.get("kind")), "sources": sorted(set(result["tools"])), "pages": links,
-                           "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {})})
+                           "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {}),
+                           **({"label": world_label} if world_label else {})})
 
     state = {"delivered": False, "returned": False}
 
@@ -957,6 +987,15 @@ async def _give_back(store, user_id: str, month, kind: str) -> None:
         await quota.give_back(store.pool, user_id, month, kind)
     except Exception:
         log.exception("ask: could not give the summary back")
+
+
+async def world_desk_open(request: Request) -> bool:
+    """Global Desk Part 20: whether the desk is open to this caller (the world_desk switch on, or an administrator); False on any fault."""
+    try:
+        from ..world.api import desk_for
+        return await desk_for(request) is not None
+    except Exception:
+        return False
 
 
 def any_key(st) -> bool:

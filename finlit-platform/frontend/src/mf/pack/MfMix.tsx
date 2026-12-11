@@ -18,6 +18,7 @@ import { holdingName, holdingShort } from "../../lib/holdingName";
 import { GridScreen } from "../../portfolio/pack/Div385";
 import { Info, ShowAll, andList, cap1, capRows, corr2, corrWord, countOf, inCommon, CAP_DEFAULT } from "../../portfolio/shared";
 import { afterDot, capFirst } from "../../lib/dots";
+import { SectorPies } from "./SectorPies";
 
 export type Level = "macro" | "sector";
 export type Reading = { word: string | null; score: number | null } | null;
@@ -93,6 +94,14 @@ function rest(sp: MfSpread) {
   return parts.length ? `The rest of the list: ${parts.join(", and ")}.` : "";
 }
 
+/** Task #653: the latest month of the funds' portfolio files ("Nov 2026"), for the pies' source line; null when no fund has a date. */
+export function filesMonth(sp: Pick<MfSpread, "funds">): string | null {
+  const d = sp.funds.map((f) => f.holdingsAsOf).filter(Boolean).sort().pop();
+  if (!d) return null;
+  const [y, m] = d.split("-").map(Number);
+  return m ? `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${y}` : null;
+}
+
 // ------------------------------------------------------------------------------------------------ 1 What they own
 export function OwnSection({ sp, level, onLevel, readingOf, gold, mfOnly }: { sp: MfSpread; level: Level; onLevel: (l: Level) => void; readingOf: (s: string | null) => Reading; gold: boolean; mfOnly?: boolean }) {
   const [all, setAll] = useState(false);
@@ -112,6 +121,8 @@ export function OwnSection({ sp, level, onLevel, readingOf, gold, mfOnly }: { sp
     <Section id="mfp-own" hide title="What your funds own: sector and size" help="The shares inside your funds, added up from each fund house's latest monthly file, by NSE sector and company size. Each chip is one company." how="Darker cells hold more of your list. A chip's dot is its reading on your plan; +N more opens the rest of the cell."
       sub={`The shares inside your funds, added up from each fund house's latest monthly file. ${mfOnly || !gold ? "Each chip is one company." : "Each chip is one company; its dot shows its FinLit Prism band."} Darker cells hold more of your list.`}>
       <LevelSwitch level={level} onLevel={onLevel} sp={sp} />
+      {/* task #653: the diversification pie and one pie per sector (picked in its drop-down), above the grid; same figures, same switch */}
+      <SectorPies rows={rows} shares={sp.knownShares} level={level} asOf={filesMonth(sp)} />
       <Scroll label="what your funds own"><table className="sp-tb mfm-g mfm-gn">
         <thead><tr><th scope="col">{level === "macro" ? "Macro sector" : "Sector"}</th>{sizes.map((s) => <th key={s} scope="col">{SIZE_HEAD[s][0]}<small>{SIZE_HEAD[s][1]}</small></th>)}<th scope="col" className="r">Of your list</th></tr></thead>
         <tbody>{shown.map((r) => <tr key={r.name}><th scope="row"><b>{r.name}</b>{level === "sector" && macroOf(r.name) && macroOf(r.name) !== r.name && <small>{macroOf(r.name)}</small>}</th>

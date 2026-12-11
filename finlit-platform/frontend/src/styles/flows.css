@@ -104,6 +104,9 @@ button.fl-chip { cursor: pointer; color: var(--text); } button.fl-chip:hover { b
 /* task #542 item 35: in light the two darkest shares (58% and 82% of the green or red) left the 12 px amounts at about 4:1 (3.9:1 on the darkest red); the
    month grid takes lighter tints in light, 0.7 of each share (the darkest is 57%), so every amount reads at 6:1 or more and the four steps stay apart */
 :root[data-theme="light"] .fl-mg { --ui-heat-scale: .7; }
+/* task #631 FD1: the month grid's amounts were 12px, the smallest size, in cells 55-80px wide; from 1000px they are 13px, like the year labels beside
+   them. Under 1000px the grid is already at its narrowest (52px cells) and scrolls sideways, so it keeps 12px there rather than grow wider. */
+@media (min-width: 1000px) { .fl-mg td { font-size: var(--fs-13); } }
 .fl-search { height: 38px; min-width: 220px; padding: 0 12px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: 500 var(--fs-14) var(--sans); } .fl-search:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fl-more { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: var(--fs-13); }
 

@@ -18,6 +18,8 @@ export interface BriefStory {
   id: number; headline: string; outlet: string | null; url: string | null; href: string; when: string | null; outlets: number; official: boolean;
   officialSource: string | null; importance: { score: number; level: string }; summary: string | null; summaryLabel: string | null; facts: string | null;
   how: { state: string; why: string | null; drivers: { code: string; name: string; match: string | null; move: string | null; href: string | null; lines: BriefImpactLine[] }[] };
+  /** Task #646 (D109): the Indian sectors (to their Sector Pulse pages) and listed shares (to their company pages) the story reaches */
+  reaches?: { sectors: { code: string; name: string; href: string }[]; shares: { symbol: string; name: string; href: string }[] } | null;
 }
 export interface BriefEvent {
   id: number; day: string; ist: string; time: string | null; allDay: boolean; country: string; countryName: string; title: string; importance: number;

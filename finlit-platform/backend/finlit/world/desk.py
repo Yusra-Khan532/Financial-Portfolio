@@ -14,14 +14,20 @@ generations) with what the desk needs to sort and filter it:
   markets     shares, currencies, commodities, rates and bonds, economy: from the kinds of names and the drivers
   corporate   results, deals and stakes, IPOs and listings, dividends and buybacks, orders and contracts, management changes: from the words of
               its headlines, only for a story that names a company
-  importance  v1 (D69): official anchor + coverage + India relevance + recency, out of 100, worked out when it is read (recency moves with the
-              clock), with its parts, so the page can say why a story sits where it does
+  market      the market gate's decision (world/market_gate.py, task #646, D109): kept or dropped, the reason in plain words, the Indian
+              sectors and listed shares it reaches and how, the market event it reports. A dropped story is in the copy (the Console's list
+              "Not market-moving" counts them) but never in the feed, its counts or its facets
+  scope       "domestic" when India is the only place it is about, else "global" (D112)
+  importance  v2 (D111): India reach + market move + coverage + recency + an official weight only for an official release that reports a
+              market event, out of 100, worked out when it is read (recency moves with the clock), with its parts, so the page can say why a
+              story sits where it does
 
   tagged      Part 10's world drivers for it (story_drivers at the card's SHOW_MIN; world/impact.py), strongest first
   reach       the NSE sectors those drivers reach through Part 9's active channel rules (world/channels.py)
 
-select() applies the filters (each a list: any value of one filter, every filter at once) and ranks India-first: importance, then the latest
-report, then the newest story. facets() counts the same stories for the filter chips. Part 17 (task #642, D95) adds two filters read from the
+select() keeps only the stories the market gate keeps, applies the filters (each a list: any value of one filter, every filter at once) and
+ranks them: importance level (High, Medium, Low), then on the World tab a global story before a domestic one of the same level (D112), then the
+score, the latest report and the newest story. facets() counts the same stories for the filter chips. Part 17 (task #642, D95) adds two filters read from the
 address, `tagged` (a Part 10 driver) and `reach` (an NSE sector reached through Part 9's rules), so a cell of the sector heat map
 (/world/sectors) opens the desk on exactly the stories behind it. Describes; never advises.
 """
@@ -42,34 +48,45 @@ from .wire_view import IST
 
 WINDOW_H = 72
 BASE_CAP = 1500                 # the newest stories read into the shared copy; a busy 72 hours has a few hundred
-BASE_KEY = "world:desk:base:v2:"     # v2 (Part 17): each story carries its Part 10 drivers (tagged) and the sectors they reach
+BASE_KEY = "world:desk:base:v3:"     # v2 (Part 17): Part 10 drivers (tagged) and their sectors; v3 (task #646): the market gate's decision
 BASE_S = 60
 
-# ------------------------------------------------------------------------------------------------ importance v1 (D69)
-W_OFFICIAL = 25.0               # an official release (a central bank, regulator, ministry or exchange) anchors it
-W_COVERAGE = 30.0               # outlets carrying it, on a log scale: 1 outlet 8.1, 3 outlets 16.2, 6 outlets 22.8, 12 or more 30
+# ------------------------------------------------------------------------------------------------ importance v2 (task #646, D111)
+# v1 (D69) gave any official release 25 of 100 for being official and counted India by names alone, so a ministry's routine notice sat at Medium.
+# v2 scores how a story reaches Indian markets, from the market gate's decision (world/market_gate.py):
+W_REACH = 35.0                  # India reach: the Indian sectors it reaches, each by its link (direct 1, clear 0.75, indirect 0.5), and each named
+REACH_K = 2.75                  #   listed share half a sector (at most SHARES_MAX); 35 x (1 - exp(-sum / REACH_K)): one direct sector 10.7,
+SHARE_W, SHARES_MAX = 0.5, 3    #   three 23.2, six 31.1
+W_MOVE = 20.0                   # market move: the kind of market event it reports (gate_data.MOVE_POWER), more when a headline sizes the move
+W_COVERAGE = 25.0               # outlets carrying it, on a log scale: 1 outlet 6.8, 3 outlets 13.5, 6 outlets 19.0, 12 or more 25
 COVERAGE_FULL = 12
-W_INDIA_NAME = 10.0             # each Indian name in it (a listed company, an NSE sector, the RBI, SEBI ...), at most two
-W_INDIA_COUNTRY = 5.0           # India itself named, or an Indian outlet leading a story that names no place
-W_INDIA_DRIVER = 10.0           # it touches a driver of the library (every driver is there for the way it reaches India)
-W_INDIA = 30.0                  # India relevance is capped here
-W_RECENCY = 15.0                # its latest report: 15 now, halving every RECENCY_HALF_H hours
+W_RECENCY = 10.0                # its latest report: 10 now, halving every RECENCY_HALF_H hours
 RECENCY_HALF_H = 6.0
+W_OFFICIAL = 10.0               # an official release that itself reports a market event (a rate decision, data, a tariff, a rule): never for
+                                # being official alone
 HIGH, MEDIUM = 55.0, 30.0
 LEVEL_LABEL = {"high": "High", "medium": "Medium", "low": "Low"}
+LEVEL_RANK = {"high": 0, "medium": 1, "low": 2}
 
 
-def importance(outlets: int, official: bool, india_names: int, india_country: bool, drivers: int, last_seen: datetime, now: datetime) -> Dict[str, Any]:
-    """The score out of 100 and its four parts (rounded to one decimal), and its level (high from 55, medium from 30)."""
-    off = W_OFFICIAL if official else 0.0
+def reach_sum(market: Optional[Dict[str, Any]]) -> float:
+    """The sum the reach part reads: each sector's weight, plus SHARE_W for each named share (at most SHARES_MAX)."""
+    m = market or {}
+    return sum(float(x.get("weight") or 0.0) for x in m.get("sectors") or ()) + SHARE_W * min(SHARES_MAX, len(m.get("shares") or ()))
+
+
+def importance(reach: float, move: float, outlets: int, official_event: bool, last_seen: datetime, now: datetime) -> Dict[str, Any]:
+    """The score out of 100 and its five parts (rounded to one decimal), and its level (high from 55, medium from 30)."""
+    rch = W_REACH * (1.0 - math.exp(-max(0.0, reach) / REACH_K))
+    mv = W_MOVE * min(1.0, max(0.0, move))
     cov = W_COVERAGE * min(1.0, math.log(1 + max(0, outlets)) / math.log(1 + COVERAGE_FULL))
-    india = min(W_INDIA, W_INDIA_NAME * min(2, india_names) + (W_INDIA_COUNTRY if india_country else 0.0) + (W_INDIA_DRIVER if drivers else 0.0))
     age_h = max(0.0, (now - last_seen).total_seconds() / 3600)
     rec = W_RECENCY * 0.5 ** (age_h / RECENCY_HALF_H)
-    score = off + cov + india + rec
+    off = W_OFFICIAL if official_event else 0.0
+    score = rch + mv + cov + rec + off
     level = "high" if score >= HIGH else "medium" if score >= MEDIUM else "low"
     return {"score": round(score, 1), "level": level, "label": LEVEL_LABEL[level],
-            "parts": {"official": round(off, 1), "coverage": round(cov, 1), "india": round(india, 1), "recency": round(rec, 1)}}
+            "parts": {"reach": round(rch, 1), "move": round(mv, 1), "coverage": round(cov, 1), "recency": round(rec, 1), "official": round(off, 1)}}
 
 
 # ------------------------------------------------------------------------------------------------ regions (D70)
@@ -275,7 +292,25 @@ def enrich(s: Dict[str, Any], ents: Sequence[Dict[str, Any]], titles: Sequence[s
 
 def score(s: Dict[str, Any], now: datetime) -> Dict[str, Any]:
     last = datetime.fromisoformat(s["lastSeen"])
-    return importance(int(s["outlets"]), bool(s["official"]), int(s["india"]["names"]), bool(s["india"]["country"]), len(s["drivers"]), last, now)
+    m = s.get("market") or {}
+    return importance(reach_sum(m), float(m.get("move") or 0.0), int(s["outlets"]), bool(m.get("officialEvent")), last, now)
+
+
+def scope_of(countries: Sequence[str]) -> str:
+    """D112: "domestic" when India is the only place a story is about, else "global"."""
+    return "domestic" if set(countries) == {"IN"} else "global"
+
+
+def reach_codes(s: Dict[str, Any]) -> Set[str]:
+    """The NSE sectors a story reaches: through its Part 10 drivers (Part 17's reach) and through the market gate's paths (a company, an event,
+    a peer: task #646), so a sector chip of a story (/world?reach=CODE) always finds the story."""
+    return {x["code"] for x in s.get("reach") or ()} | {x["code"] for x in (s.get("market") or {}).get("sectors") or ()}
+
+
+def kept(s: Dict[str, Any]) -> bool:
+    """The market gate kept it (a story read before the gate existed has no decision and counts as kept)."""
+    m = s.get("market")
+    return m is None or bool(m.get("kept"))
 
 
 # ------------------------------------------------------------------------------------------------ filters
@@ -350,7 +385,10 @@ def _countries_wanted(f: Filters) -> Set[str]:
 
 
 def matches(s: Dict[str, Any], f: Filters, now: datetime, bands: Dict[str, List[str]], skip: str = "") -> bool:
-    """Does a story pass the filters? skip leaves one filter out (the chips count each value against the others)."""
+    """Does a story pass the filters? skip leaves one filter out (the chips count each value against the others). A story the market gate drops
+    never passes (task #646, D109)."""
+    if not kept(s):
+        return False
     if f.tab != "world" and skip != "tab" and f.tab not in s["tabs"]:
         return False
     if f.region and (s.get("region") or "") not in bands.get(f.region, ()):
@@ -371,7 +409,7 @@ def matches(s: Dict[str, Any], f: Filters, now: datetime, bands: Dict[str, List[
         return False
     if f.tagged and skip != "tagged" and not set(f.tagged) & {d["code"] for d in s.get("tagged") or ()}:
         return False
-    if f.reach and skip != "reach" and not set(f.reach) & {x["code"] for x in s.get("reach") or ()}:
+    if f.reach and skip != "reach" and not set(f.reach) & reach_codes(s):
         return False
     if f.importance and skip != "importance":
         level = s["importance"]["level"]
@@ -391,8 +429,12 @@ def matches(s: Dict[str, Any], f: Filters, now: datetime, bands: Dict[str, List[
     return True
 
 
-def rank_key(s: Dict[str, Any]) -> Tuple[float, str, int]:
-    return (-s["importance"]["score"], _neg(s["lastSeen"]), -int(s["id"]))
+def rank_key(s: Dict[str, Any], global_first: bool = False) -> Tuple[int, int, float, str, int]:
+    """The level first (High, Medium, Low), then, with global_first (the World tab, D112), a global story before a domestic one of the same
+    level, then the score, the latest report and the newest story."""
+    imp = s["importance"]
+    domestic = 1 if global_first and s.get("scope") == "domestic" else 0
+    return (LEVEL_RANK.get(imp.get("level"), 2), domestic, -imp["score"], _neg(s["lastSeen"]), -int(s["id"]))
 
 
 def _neg(iso: str) -> str:
@@ -410,8 +452,9 @@ def scored(base: List[Dict[str, Any]], now: datetime) -> List[Dict[str, Any]]:
 
 
 def select(base: List[Dict[str, Any]], f: Filters, now: datetime, bands: Dict[str, List[str]]) -> List[Dict[str, Any]]:
-    """The stories that pass the filters, ranked India-first."""
-    return sorted((s for s in scored(base, now) if matches(s, f, now, bands)), key=rank_key)
+    """The stories the market gate keeps that pass the filters, ranked by level, global first on the World tab (D112), then score."""
+    gf = f.tab == "world"
+    return sorted((s for s in scored(base, now) if matches(s, f, now, bands)), key=lambda s: rank_key(s, gf))
 
 
 def facets(base: List[Dict[str, Any]], f: Filters, now: datetime, bands: Dict[str, List[str]], ctx_names: Dict[str, str]) -> Dict[str, Any]:
@@ -437,7 +480,7 @@ def facets(base: List[Dict[str, Any]], f: Filters, now: datetime, bands: Dict[st
     sectors = count("sector", lambda s: [x["code"] for x in s["sectors"]])
     tagged = count("tagged", lambda s: [d["code"] for d in s.get("tagged") or ()])
     tnames = {d["code"]: d["name"] for s in ss for d in s.get("tagged") or ()}
-    reach = count("reach", lambda s: [x["code"] for x in s.get("reach") or ()])
+    reach = count("reach", lambda s: sorted(reach_codes(s)))
     levels = count("importance", lambda s: [s["importance"]["level"]])
     official = count("official", lambda s: ["yes"] if s["official"] else [])
     langs = count("lang", lambda s: s["languages"])
@@ -518,4 +561,4 @@ def official_detail(extra: Any) -> List[str]:
     return out
 
 
-__all__ = ["importance", "enrich", "select", "facets", "parse", "Filters", "timeline", "official_detail", "TABS", "TOP20", "load_context"]
+__all__ = ["importance", "reach_sum", "scope_of", "kept", "enrich", "select", "facets", "parse", "Filters", "timeline", "official_detail", "TABS", "TOP20", "load_context"]

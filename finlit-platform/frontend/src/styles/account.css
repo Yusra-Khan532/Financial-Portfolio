@@ -155,6 +155,9 @@ div.dn { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items
 .ipo-sec { margin: 0 0 22px; } .ipo-sec-h { display: flex; align-items: center; gap: 8px; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 0 0 10px; } .ipo-sec-h i { width: 10px; height: 10px; border-radius: 50%; } .ipo-sec-h span { color: var(--faint); font-weight: 500; }
 .ipo-foot { display: flex; justify-content: flex-end; gap: 16px; } .ipo-more { background: none; border: 0; text-decoration: none; color: var(--gold); font: 600 var(--fs-13) var(--sans); cursor: pointer; padding: 6px 2px; } .ipo-more:hover { text-decoration: underline; }
 .ipo-asof { text-align: center; font-size: var(--fs-13); margin: 8px 0 0; }
+/* task #631 I1: the GMP source line beside the IPO cards */
+.ipo .ipo-gmpnote { font-size: var(--fs-13); line-height: 1.5; margin: 14px 0 0; max-width: 80ch; }
+.ipo .ipo-gmpnote a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .ipo-dr-bg { position: fixed; inset: 0; z-index: 80; background: rgba(8, 10, 16, .55); display: flex; justify-content: flex-end; }
 .ipo-dr { width: min(480px, 100%); height: 100%; overflow-y: auto; background: var(--s1); color: var(--text); border-left: 5px solid var(--tc); padding: 20px 22px 28px; display: grid; align-content: start; gap: 18px; outline: none; box-shadow: -12px 0 40px rgba(0, 0, 0, .25); }
 .ipo-dr-h { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; } .ipo-dr-h h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 0 0 8px; overflow-wrap: anywhere; }
@@ -204,6 +207,8 @@ div.dn { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items
 /* ---------------- Alerts & notifications (prefix alx- / nt-) ---------------- */
 .alx .dash-h p { display: block; max-width: 70ch; }
 .alx-link { background: none; border: 0; padding: 0; color: var(--gold); font: 600 var(--fs-13) var(--sans); cursor: pointer; display: inline-flex; gap: 5px; align-items: center; } .alx-link:hover { text-decoration: underline; } .alx-link svg { width: 16px; height: 16px; --flic-w: 1.5px; }
+/* task #631 M4: "Open my alerts" in the alert toast and the notice card was a 16px-tall target; 32px, the text centred (the row has room: "Got it" is 44px) */
+.alx-tf .alx-link, .acct-notice-f .alx-link { min-height: 32px; }
 .alx-grow { flex: 1; }
 .alx-k { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; } .alx-k .card { padding: 16px 18px; display: flex; gap: 14px; align-items: center; } .alx-k .card > div { display: grid; gap: 4px; } .alx-k b { font: 400 var(--fs-32)/1 var(--serif); } .alx-k b.gold { color: var(--gain); } .alx-k span { font-size: var(--fs-13); color: var(--faint); }
 .alx-ki { flex: none; width: 44px; height: 44px; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--gain-soft); color: var(--gain); } .alx-ki svg { width: 20px; height: 20px; --flic-w: 1.6px; }

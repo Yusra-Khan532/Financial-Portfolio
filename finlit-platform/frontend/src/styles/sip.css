@@ -20,6 +20,11 @@
 .sip-range-note { margin: -4px 0 0; font: 500 var(--fs-12) var(--mono); color: var(--faint); text-align: right; }   /* task #399: the range the typed box accepts, in place of the slider */
 .sip-err { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--loss); }
 .sip-box.bad { border-color: var(--loss); }
+/* task #631 SIP3: the three boxes were 188, 217 and 194px wide (148px of number plus a ₹, "years" or % of its own width); one width now, the number
+   taking what the unit leaves. 224px holds the widest (years) at 1080px and up, 168px at 720px and below (it was 165px there). */
+.sip-page .sip-f-h .sip-box { box-sizing: border-box; width: 224px; flex: none; }
+.sip-page .sip-f-h .sip-box input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { flex: 1 1 0; width: auto; min-width: 0; }
+@media (max-width: 720px) { .sip-page .sip-f-h .sip-box { width: 168px; } }
 .sip-hint { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--faint); }
 .sip-link { border: 0; background: none; padding: 0; color: var(--gold); font: 600 var(--fs-13) var(--sans); cursor: pointer; text-align: left; justify-self: start; }
 .sip-link:hover { text-decoration: underline; }
@@ -54,6 +59,10 @@
 .sip-legend .inv { background: var(--k1); } .sip-legend .gain { background: linear-gradient(135deg, var(--gold-2), var(--gold-deep)); }
 
 .sip-out { display: grid; gap: 14px; }
+/* task #631 SIP1: a box holds a number outside its range: the results still use the last valid value, so they are dimmed and a line says which value */
+.sip-page .sip-stale > :not(.sip-stale-note) { opacity: .45; transition: opacity .15s; }
+.sip-page .sip-stale-note { margin: 0; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s2); font-size: var(--fs-13); line-height: 1.45; color: var(--text); }
+@media (min-width: 1081px) { .sip-main .sip-out > .sip-stale-note { margin-right: 44px; } }   /* clear of the ring's enlarge button in the card's top-right corner, as the first figure is */
 .sip-kv { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
 .sip-kv span { font-size: var(--fs-14); color: var(--muted); } .sip-kv b { font: 700 var(--fs-20) var(--mono); } .sip-kv.gain b { color: var(--gain); }
 .sip-kv b, .sip-big b, .sip-real b { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

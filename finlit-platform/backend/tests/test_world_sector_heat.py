@@ -207,7 +207,8 @@ def test_the_desk_reads_the_cells_link_and_drops_anything_else():
     assert desk.matches(s, desk.parse(tagged="crude-oil", reach="IN0202"), NOW, {})
     assert not desk.matches(s, desk.parse(tagged="gold"), NOW, {}) and not desk.matches(s, desk.parse(reach="IN0501"), NOW, {})
     assert desk.matches(s, desk.parse(tagged="gold"), NOW, {}, skip="tagged")
-    assert desk.BASE_KEY.endswith(":v2:")
+    assert desk.BASE_KEY.endswith(":v3:")                                      # v3 (task #646): each story carries the market gate's decision
+    assert not desk.matches({**s, "market": {"kept": False}}, desk.parse(tagged="crude-oil"), NOW, {})   # a story the gate drops never shows
 
 
 # ------------------------------------------------------------------------------------------------ the words

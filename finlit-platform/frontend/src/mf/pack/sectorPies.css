@@ -1,0 +1,31 @@
+/* Task #653: the two pies above "What your funds own" (every class starts with mfpie-, checked unused). Colours are the site's chart tokens, light and dark. */
+.mfpie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.mfpie-card { margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); min-width: 0; }
+.mfpie-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+.mfpie-card figcaption b { font: 600 var(--fs-16)/var(--lh-16) var(--sans); color: var(--text); }
+.mfpie-card figcaption small { flex-basis: 100%; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.mfpie-sel { min-height: 44px; max-width: 100%; padding: 0 34px 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background-color: var(--s1); color: var(--text); font: 500 var(--fs-14)/1 var(--sans); cursor: pointer; }
+.mfpie-sel:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+.mfpie-body { display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr); gap: 14px; align-items: center; }
+.mfpie-svg { width: 100%; height: auto; display: block; }
+.mfpie-ring { position: relative; }
+.mfpie-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
+.mfpie-c { font: 600 var(--fs-18)/var(--lh-18) var(--sans); color: var(--text); font-variant-numeric: tabular-nums; }
+.mfpie-cs { font: 500 var(--fs-12)/var(--lh-12) var(--sans); color: var(--muted); max-width: 60%; }
+.mfpie-t1 { fill: var(--chart-1); stroke: var(--chart-1); } .mfpie-t2 { fill: var(--chart-2); stroke: var(--chart-2); } .mfpie-t3 { fill: var(--chart-3); stroke: var(--chart-3); }
+.mfpie-t4 { fill: var(--chart-4); stroke: var(--chart-4); } .mfpie-t5 { fill: var(--chart-5); stroke: var(--chart-5); } .mfpie-t6 { fill: var(--chart-6); stroke: var(--chart-6); }
+path.mfpie-t1, path.mfpie-t2, path.mfpie-t3, path.mfpie-t4, path.mfpie-t5, path.mfpie-t6 { stroke: none; }
+circle[class^="mfpie-t"] { fill: none; }
+.mfpie-b1 { background: var(--chart-1); } .mfpie-b2 { background: var(--chart-2); } .mfpie-b3 { background: var(--chart-3); }
+.mfpie-b4 { background: var(--chart-4); } .mfpie-b5 { background: var(--chart-5); } .mfpie-b6 { background: var(--chart-6); }
+.mfpie-lg { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
+.mfpie-lg li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
+.mfpie-sw { width: 12px; height: 12px; border-radius: var(--ui-r-mark); align-self: center; }
+.mfpie-ln { min-width: 0; overflow-wrap: anywhere; }
+.mfpie-ln small { display: block; color: var(--muted); font-size: var(--fs-12); }
+.mfpie-lg b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mfpie-top { margin: 10px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
+.mfpie-top > span:first-child { color: var(--muted); margin-right: 2px; }
+.mfpie-src { grid-column: 1 / -1; margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+@media (max-width: 900px) { .mfpie { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .mfpie-body { grid-template-columns: minmax(0, 1fr); } .mfpie-ring { max-width: 190px; width: 100%; margin: 0 auto; } .mfpie-sel { width: 100%; } }

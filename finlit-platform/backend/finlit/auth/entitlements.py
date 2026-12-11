@@ -97,6 +97,10 @@ LIMITS = {
 # keeps its tier's (the one-area plans keep Silver's 50: the Plans page lists no FinLit AI for them, which is the team's call, not changed here).
 AI_QUESTIONS_BY_PLAN = {"combined": 60, "gold": 100, "platinum": 300}
 
+# Task #648 (Global Desk Part 19, docs/WORLD.md D117): how many Global Desk feeds a member saves, by plan, as the plan placement table sets
+# them (D4). Every plan saves at least one; an administrator keeps Platinum's figure.
+WORLD_FEEDS_BY_PLAN = {"free": 1, "mfetf": 3, "equity": 3, "combined": 5, "gold": 10, "platinum": 25}
+
 
 def has(plan: str, tier: str) -> bool:
     return RANK.get(plan, 0) >= RANK[tier]
