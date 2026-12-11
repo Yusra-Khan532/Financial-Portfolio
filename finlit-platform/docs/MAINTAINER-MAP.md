@@ -185,7 +185,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
 - the proxy: edge DDoS protection and the server's address kept out of DNS;
 - DNS;
 - Email Routing (MX and SPF records);
-- the Worker relay in `deploy/amfi-relay/` for AMFI files and NSE/BSE pages, which refuse the AWS address. If the relay breaks, fund facts, company briefs and earnings calls stop updating.
+- the Worker relay in `deploy/amfi-relay/` for AMFI files, NSE/BSE pages and (task #654) Nasdaq's economic calendar, which refuse the AWS address. If the relay breaks, fund facts, company briefs and earnings calls stop updating.
 
 Caddy trusts `CF-Connecting-IP` only from Cloudflare's published ranges (#515) and overwrites any `X-Forwarded-For` a visitor sends, so the login lock-out and per-visitor limits count real visitors and the address cannot be faked (verified 24 Nov). Keep true:
 - SSL mode must be "Full (strict)" (checked in the Cloudflare dashboard; not visible from outside).

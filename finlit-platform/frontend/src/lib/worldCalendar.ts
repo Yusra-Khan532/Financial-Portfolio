@@ -13,6 +13,7 @@ export interface CalEvent {
   driver: string | null; driverName: string | null; driverHref: string | null; eventType: string | null; angle: string | null; angleWhy: string | null;
   actual: string | null; actualWhy: string | null; prior: string | null; priorWhy: string | null; forecast: Forecast | null; forecastWhy: string | null;
   surprise: { against: "consensus" | "prior"; diff: number; text: string } | null; valuesSource: string | null; valuesAt: string | null;
+  priorSource?: string | null;   // task #654: the prior came from another calendar than the row's other figures (the stand-in filling a blank)
   source: { id: string; name: string; url: string | null; credit: string | null }; status: "scheduled" | "released" | "cancelled"; edited: boolean; note: string | null;
 }
 export interface PmiItem {
@@ -32,7 +33,7 @@ export interface CalendarView {
   from: string; to: string; today: string; events: CalEvent[]; countries: { code: string; name: string; n: number }[]; focus: string[];
   categories: { id: string; name: string }[]; importance: { id: number; name: string }[];
   tiles: { pmi: { items: PmiItem[]; note: string }; policy: { items: PolicyItem[]; fedOdds: { label: string; source: string; url: string; note: string } }; macro: MacroTile[] };
-  sources: CalSource[]; ran: string | null; fullAt: string | null; problems: string[]; timeNote: string; disclaimer: string; builtAt: string;
+  sources: CalSource[]; ran: string | null; fullAt: string | null; fullBy?: string | null; problems: string[]; timeNote: string; disclaimer: string; builtAt: string;
 }
 export interface Marker { id: number; day: string; ist: string; country: string; title: string; importance: Importance; actual: string | null; driver: string | null }
 

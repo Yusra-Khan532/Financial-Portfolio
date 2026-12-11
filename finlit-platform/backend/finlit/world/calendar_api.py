@@ -54,7 +54,7 @@ MAX_IMPORT = 400
 REG = {s["id"]: s for s in SOURCES}
 DRIVER_NAME = {d["code"]: d["name"] for d in DRIVERS}
 EVENT_TYPE_CODES = {e["code"] for e in EVENT_TYPES}
-SHORT = {"nasdaq-econ-calendar": "Nasdaq", "cleveland-fed-nowcast": "Cleveland Fed", "fomc-calendar": "Federal Reserve", "ecb-mpm-calendar": "ECB",
+SHORT = {"nasdaq-econ-calendar": "Nasdaq", "ff-weekly-calendar": "ForexFactory", "cleveland-fed-nowcast": "Cleveland Fed", "fomc-calendar": "Federal Reserve", "ecb-mpm-calendar": "ECB",
          "boj-mpm-schedule": "Bank of Japan", "rbi-mpc-schedule": "RBI", "bls-schedule": "BLS", "bea-schedule": "BEA", "mospi-arc": "MoSPI",
          "ecb-statcal": "ECB", "peer-results-ir": "Company's investor-relations page", "rbi-spf": "RBI Survey of Professional Forecasters",
          "philly-fed-spf": "Philadelphia Fed Survey of Professional Forecasters", "nyfed-staff-nowcast": "New York Fed Staff Nowcast"}
@@ -134,6 +134,9 @@ def view(ev: Dict[str, Any], now: datetime, nowcasts: Dict[Tuple[str, str], Dict
         "forecast": fc, "forecastWhy": fc_why, "surprise": C.surprise(ev.get("actual"), ev.get("consensus"), ev.get("prior")),
         "valuesSource": nm.get(ev.get("values_source") or "") if ev.get("values_source") else None,
         "valuesAt": ev["values_at"].isoformat() if ev.get("values_at") else None,
+        # task #654: a prior that came from another source than the row's other figures (the stand-in calendar filling a blank Nasdaq left)
+        "priorSource": nm.get(ev["prior_source"], ev["prior_source"]) if ev.get("prior") and ev.get("prior_source")
+        and ev["prior_source"] != (ev.get("values_source") or ev["source_id"]) else None,
         "source": {"id": ev["source_id"], "name": nm.get(ev["source_id"], ev["source_id"]), "url": ev.get("source_url") or src.get("homepage"),
                    "credit": src.get("attribution")},
         "status": ev["status"], "edited": ev.get("edited", False), "note": ev.get("note"),
@@ -212,7 +215,7 @@ async def macro_tiles(conn, now: datetime) -> List[Dict[str, Any]]:
 
 
 async def calendar_sources(conn) -> List[Dict[str, Any]]:
-    ids = ["nasdaq-econ-calendar", "fomc-calendar", "ecb-mpm-calendar", "boj-mpm-schedule", "cleveland-fed-nowcast"]
+    ids = ["nasdaq-econ-calendar", "ff-weekly-calendar", "fomc-calendar", "ecb-mpm-calendar", "boj-mpm-schedule", "cleveland-fed-nowcast"]
     rows = {r["id"]: dict(r) for r in await conn.fetch("SELECT id, name, last_success_at, last_error_at, last_error, enabled FROM world_sources WHERE id = ANY($1::text[])", ids)}
     out = []
     for sid in ids:
@@ -222,6 +225,14 @@ async def calendar_sources(conn) -> List[Dict[str, Any]]:
         out.append({"id": sid, "name": s["name"], "credit": s["attribution"], "url": s["homepage"], "state": state,
                     "lastSuccess": ok.isoformat() if ok else None})
     return out
+
+
+def _full_read(meta: Dict[str, Any]) -> Dict[str, Any]:
+    """The last full read of the release figures: Nasdaq's (directly or through the relay) or the stand-in's, the newer (task #654)."""
+    from ..jobs.freshness import calendar_facts
+    f = calendar_facts(meta)
+    at = f["world_calendar_full"]
+    return {"fullAt": at.isoformat() if at else None, "fullBy": f["world_calendar_by"]}
 
 
 async def build(store, a: date, b: date, now: datetime) -> Dict[str, Any]:
@@ -240,7 +251,7 @@ async def build(store, a: date, b: date, now: datetime) -> Dict[str, Any]:
             "countries": sorted(countries.values(), key=lambda c: (D.FOCUS.index(c["code"]) if c["code"] in D.FOCUS else 99, c["name"])),
             "focus": list(D.FOCUS), "categories": [{"id": k, "name": v} for k, v in D.CATEGORIES.items()],
             "importance": [{"id": k, "name": v} for k, v in sorted(D.IMPORTANCE.items(), reverse=True)],
-            "tiles": {"pmi": pmi, "policy": pol, "macro": mac}, "sources": srcs, "ran": meta.get("ran"), "fullAt": meta.get("full"),
+            "tiles": {"pmi": pmi, "policy": pol, "macro": mac}, "sources": srcs, "ran": meta.get("ran"), **_full_read(meta),
             "problems": meta.get("problems") or [], "timeNote": "Times are in IST (India Standard Time), converted from each source's own clock.",
             "disclaimer": DISCLAIMER, "builtAt": now.isoformat(timespec="seconds")}
 
@@ -359,6 +370,7 @@ def _values(e: EventIn, who: str) -> Dict[str, Any]:
             "importance": e.importance, "category": e.category, "driver": e.driver or cat.get("driver"), "event_type": e.event_type or cat.get("event_type"),
             "india_angle": e.india_angle.strip() or cat.get("india_angle"), "source_id": e.source_id, "source_url": e.source_url or None,
             "actual": e.actual or None, "consensus": e.consensus or None, "prior": e.prior or None, "values_source": e.source_id if has else None,
+            "consensus_source": None, "prior_source": None,      # the editor's figures are the row's source's (values_source)
             "values_at": datetime.now(timezone.utc) if has else None, "forecast": e.forecast or None, "forecast_kind": e.forecast_kind or None,
             "forecast_source": e.forecast_source or None, "forecast_as_of": date.fromisoformat(e.forecast_as_of) if e.forecast_as_of else None,
             "forecast_url": e.forecast_url or None, "note": e.note.strip() or None,
