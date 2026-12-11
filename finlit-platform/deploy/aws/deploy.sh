@@ -315,12 +315,18 @@ cmd_jobs() {
   have="$(cat "$STATE/jobs_code" 2>/dev/null || true)"
   running="$(dc ps -q --status running jobs 2>/dev/null || true)"
   if [ -n "$running" ] && [ "$want" = "$have" ] && [ "${1:-}" != force ]; then
-    rm -f "$STATE/jobs_pending"
+    rm -f "$STATE/jobs_pending" "$STATE/jobs_pending_since"
     info "the jobs container already runs this job code: left alone"
     return 0
   fi
   if [ -n "$running" ] && [ "${1:-}" != force ]; then
-    verdict="$(jobs_gate check "jobs-$want")"
+    # 11 Dec 2026: the gate batches the moves (deploy_gate.py): for the first JOBS_MOVE_BATCH_MIN minutes of a pending move nothing is held and every
+    # merge joins it; then new long jobs wait and the move goes when the running ones are done. Its clock starts when the move was FIRST pending, kept
+    # here: the Redis flag expires after 15 minutes and a website deploy can take longer, which used to start the wait again from nothing.
+    local since
+    since="$(cat "$STATE/jobs_pending_since" 2>/dev/null || true)"
+    case "$since" in ''|*[!0-9]*) since="$(date +%s)"; echo "$since" > "$STATE/jobs_pending_since" ;; esac
+    verdict="$(jobs_gate check "jobs-$want" --since "$since")"
     case "$verdict" in
       wait:*)
         rm -f "$STATE/jobs_gate_silent_since"
@@ -348,7 +354,7 @@ cmd_jobs() {
   fi
   dc up -d --no-deps --no-build --force-recreate jobs
   echo "$want" > "$STATE/jobs_code"
-  rm -f "$STATE/jobs_pending" "$STATE/jobs_gate_silent_since"
+  rm -f "$STATE/jobs_pending" "$STATE/jobs_gate_silent_since" "$STATE/jobs_pending_since"
   jobs_gate release >/dev/null 2>&1 || true   # long jobs may start again (the flag also expires by itself)
   info "the jobs container runs the new code (job code $want)"
 }

@@ -10,6 +10,7 @@ from typing import Any, Dict, Mapping, Optional
 from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
+from .causes import CAUSE_TEXT, SYSTEM_CAUSES, cause_of, last_failure, public_reason
 from .due import JobState, sla_status
 from .pause import KEY as PAUSE_KEY, interpret
 from .registry import JOBS_RULE, Job, build_jobs, disabled_reason
@@ -29,7 +30,7 @@ def short(reason: Optional[str]) -> Optional[str]:
     """A public-safe reason: our own sentence, not a log line."""
     if not reason:
         return None
-    return reason.split(": ", 1)[0][:140] if reason.startswith(("failed", "exit code")) else reason[:200]
+    return public_reason(reason.split(": ", 1)[0][:140] if reason.startswith(("failed", "exit code")) else reason[:200])
 
 
 def job_row(job: Job, st: JobState, now: datetime, env: Mapping[str, str], paused: bool) -> Dict[str, Any]:
@@ -85,6 +86,23 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
         pause, _ = interpret(raw, now)
     except Exception:
         db_ok = False
+    failures: Dict[str, Any] = {}
+    causes24: Dict[str, Dict[str, int]] = {}
+    try:   # 11 Dec 2026: WHY each job last failed or was killed (job_runs), and what stopped runs in the last 24 hours, so a red check is never a guess
+        async with store.pool.acquire() as conn:
+            for r in await conn.fetch(
+                    "SELECT DISTINCT ON (job) job, started_at, finished_at, status, reason, counts FROM job_runs "
+                    "WHERE status IN ('failed', 'killed', 'timeout') AND started_at > now() - interval '7 days' ORDER BY job, id DESC"):
+                failures[r["job"]] = dict(r)
+            for r in await conn.fetch(
+                    "SELECT job, status, reason, counts->>'cause' AS cause FROM job_runs "
+                    "WHERE status IN ('failed', 'killed', 'timeout') AND finished_at > now() - interval '24 hours'"):
+                c = cause_of(r["status"], r["reason"], {"cause": r["cause"]} if r["cause"] else {})
+                if c:
+                    causes24.setdefault(r["job"], {}).setdefault(c, 0)
+                    causes24[r["job"]][c] += 1
+    except Exception:   # nosec B110 - the rows simply carry no lastFailure
+        pass
     recent_runs: Dict[str, list] = {}
     try:   # the newest finished runs of every job, for the early warning (a failed read just means no warning)
         async with store.pool.acquire() as conn:
@@ -107,14 +125,29 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     age = (now.timestamp() - float(beat["at"])) if beat.get("at") else None
     alive = age is not None and age <= HEARTBEAT_STALE_S
     out["supervisor"] = {"alive": alive, "heartbeatAgeSeconds": int(age) if age is not None else None, "heartbeatAt": _iso(datetime.fromtimestamp(beat["at"], timezone.utc)) if beat.get("at") else None,
-                         "running": beat.get("running", []), "dbOk": beat.get("dbOk"), "startedAt": _iso(datetime.fromtimestamp(beat["startedAt"], timezone.utc)) if beat.get("startedAt") else None}
+                         "running": beat.get("running", []), "dbOk": beat.get("dbOk"), "startedAt": _iso(datetime.fromtimestamp(beat["startedAt"], timezone.utc)) if beat.get("startedAt") else None,
+                         "version": beat.get("version")}   # the commit the jobs container runs (11 Dec 2026: is a fix already running there?)
     rows = [job_row(j, states.get(j.name) or JobState(job=j.name), now, env, bool(pause)) for j in jobs]
     try:   # Global Desk Part 24: each offloaded task is a row like any other (class "offload"), from the run ledger; a failed read only leaves them out
         from ..world.offload.ledger import status_rows
         rows += await status_rows(store.pool, now)
     except Exception:   # nosec B110
         pass
+    for r in rows:
+        lf = last_failure(failures.get(r["name"]))
+        if lf is not None:
+            r["lastFailure"] = lf
+        if causes24.get(r["name"]):
+            r["stops24h"] = causes24[r["name"]]
     out["jobs"] = rows
+    totals: Dict[str, int] = {}
+    for per in causes24.values():
+        for c, k in per.items():
+            totals[c] = totals.get(c, 0) + k
+    out["stops24h"] = {"byCause": dict(sorted(totals.items(), key=lambda kv: -kv[1])), "system": sum(k for c, k in totals.items() if c in SYSTEM_CAUSES),
+                       "causes": {c: CAUSE_TEXT[c] for c in totals if c in CAUSE_TEXT},
+                       "note": "runs that failed, were killed or ran out of time in the last 24 hours, by cause; 'system' counts those the job did not cause "
+                               "(out of memory, a supervisor restart or stop, a move of the jobs container to new code)"}
     out["offloaded"] = [r["name"] for r in rows if r.get("offloaded")]
     overdue = [r["name"] for r in rows if r["overdue"]]
     failing = [r["name"] for r in rows if r["consecutiveFailures"] >= 3]
@@ -129,8 +162,14 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
         hold = await read_hold(redis)
     except Exception:
         hold = None
-    out["deployHold"] = ({"sha": hold.get("sha"), "waitingFor": hold.get("waitingFor"), "since": _iso(datetime.fromtimestamp(float(hold["since"]), timezone.utc)) if hold.get("since") else None,
-                          "maxMinutes": hold.get("maxMinutes"), "note": "A new version waits for the running long job to finish; no new long job starts meanwhile. It deploys by itself."}
+    mode = (hold or {}).get("mode") or ("deploying" if (hold or {}).get("deploying") else "draining")
+    out["deployHold"] = ({"sha": hold.get("sha"), "mode": mode, "waitingFor": hold.get("waitingFor"),
+                          "since": _iso(datetime.fromtimestamp(float(hold["since"]), timezone.utc)) if hold.get("since") else None,
+                          "drainAt": _iso(datetime.fromtimestamp(float(hold["drainAt"]), timezone.utc)) if hold.get("drainAt") else None,
+                          "holdsLongJobs": mode != "batching", "maxMinutes": hold.get("maxMinutes"),
+                          "note": {"batching": "New job code is waiting; nothing is held: long jobs keep starting and the move goes in a gap (deploy_gate.py).",
+                                   "deploying": "The jobs container is moving to the new code now; long jobs start again as soon as it runs."}.get(
+                              mode, "The move waits for the running long jobs to finish by themselves; no new long job starts meanwhile. It moves by itself.")}
                          if hold else None)
     out["pause"] = {"paused": bool(pause), "until": _iso(pause.until) if pause else None, "untilIST": fmt_ist(pause.until) if pause else None,
                     "resumesAutomatically": True, "setBy": "admin" if pause else None, "legacy": bool(pause and pause.legacy),

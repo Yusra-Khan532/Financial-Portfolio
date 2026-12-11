@@ -15,7 +15,7 @@ How it works
     A 404 or an answer without rows is "empty", not a failure.
   * Polite: one call a second, one every two seconds in market hours (09:15-15:30 IST on weekdays); a visitor's report always goes first
     (the client's yield_to); a throttled request goes back in the queue for 15 minutes, and after 5 throttles in 5 minutes the run pauses 10
-    minutes. A refused key (401/403) ends the run at once and marks nothing failed. No new request starts when the disk is 80% full.
+    minutes. A refused key (401/403) ends the run at once and marks nothing failed. No new request starts when the disk is 85% full (the disk ladder, jobs/resources.py; the founder is alerted at 82% first).
   * Every week about 1% of the finished, unchanging requests are fetched again and their sha256 compared (the re-check). When nothing is left
     to do, the job writes the export by itself (one gzipped NDJSON file per tier and a manifest) to the exports volume.
 The API key is never stored or logged: params never carry it (get_raw adds it to the request only), and every stored reason and summary is redacted.
@@ -84,7 +84,7 @@ BUSY_CHECK_S = 30.0                          # how often a running capture asks 
 BACKOFF_MAX_S = 8.0                          # each throttle in the last 5 minutes doubles the gap after the first (1, 2, 4, 8 s): slower than 1 a second
 LEASE = timedelta(minutes=10)               # a claimed row comes back by itself if the run is killed mid-request
 MAX_ATTEMPTS = 5
-DISK_STOP_PCT = 80.0
+from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PCT   # the disk ladder (jobs/resources.py): 85%, after the 82% alert; was 80, before the alert
 RECHECK_EVERY = timedelta(days=7)
 RECHECK_SHARE = 0.01
 PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
@@ -1133,7 +1133,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
 async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = None, clock=time.monotonic, sleep=asyncio.sleep,
               interval: Optional[float] = None, disk=_disk_pct, inflight: Optional[int] = None, now_ist=None, busy=None) -> Dict[str, Any]:
     """One time-boxed run: build or refresh the plan when due, start the weekly re-check when due, then work the queue until the time is up,
-    the queue is empty, the disk is 80% full or the key is refused. Writes the summary to flows_meta (finedge-capture:last). The export is its own
+    the queue is empty, the disk is 85% full (DISK_STOP_PCT) or the key is refused. Writes the summary to flows_meta (finedge-capture:last). The export is its own
     job (export-finedge-capture), so a long export never eats this run's time box."""
     from .flows import get_meta, set_meta
     install_redaction(client.settings.finedge_api_key or "")
@@ -1361,7 +1361,7 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
     and manifest_tier<t>_<stamp>.json (files with lines and sha256, lines, expected, finished, countsMatch, source hosts, fetched times,
     finedge_mode_left_at). Lowest tier first. A tier is exported again when it holds answers newer than its last export (at most daily).
     Resumable mid-tier (META_EXPORT_RUN); each tier exports the answers held when it started (its `max_id`), so the counts are exact. Before
-    each part the disk must stay under 80% with it added. Keeps the last EXPORTS_KEPT exports of each tier."""
+    each part the disk must stay under DISK_STOP_PCT (85%) with it added. Keeps the last EXPORTS_KEPT exports of each tier."""
     from .flows import get_meta, set_meta
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)

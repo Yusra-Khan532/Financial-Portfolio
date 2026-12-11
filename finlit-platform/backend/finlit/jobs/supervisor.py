@@ -19,12 +19,14 @@ from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional
 
 from .deploy_gate import LONG_CLASSES, hold_reason, read_hold
 from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, evaluate, retry_delay_min, sla_status
+from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
 from .schedule import fmt_ist, ist, shift_start
 
 log = logging.getLogger("finlit.jobs")
 TERM_GRACE_S = 20.0
+SHUTDOWN_WAIT_S = 20.0
 PROBE_EVERY_S = 300.0
 FRESHNESS_EVERY_S = 600.0
 FORCE_MAX_ATTEMPTS = 2
@@ -48,6 +50,17 @@ def _capacity_mb():
     except Exception:
         return None
 
+def _version() -> str:
+    """The commit the running code was built from (the image's APP_VERSION); 'unknown' outside an image."""
+    import os
+    return os.environ.get("APP_VERSION") or "unknown"
+
+
+MOVED_TEXT = "the jobs container moved to new code ({old} to {new}) while this run was in progress"
+RESTART_TEXT = "the supervisor restarted while this run was in progress"
+STOP_TEXT = "the supervisor was stopped"
+
+
 class LockHeld(RuntimeError):
     pass
 
@@ -63,6 +76,8 @@ class Running:
     kill_reason: Optional[str] = None
     kill_status: Optional[str] = None
     term_at: Optional[float] = None
+    kill_cause: Optional[str] = None
+    oom_at_start: Optional[int] = None     # the container's OOM-kill counter when the job started (resources.oom_kills)
 
 
 @dataclass
@@ -118,20 +133,43 @@ class Supervisor:
         now = self.clock.now()
         await self.state.ensure(self.jobs, now)
         states = await self.state.load_all()
+        # 11 Dec 2026: was this start a move of the jobs container to new code, or a restart of the same code? The previous supervisor's heartbeat
+        # names the code it ran; a different one here means a deploy moved the container. Runs cut by it are labelled so (cause deploy-move), and
+        # the runs the old supervisor recorded as "stopped" on its way out get the same cause, so the status says which deploys cut which runs.
+        prev = await self._previous_beat()
+        old, new = str(prev.get("version") or "unknown"), _version()
+        moved = old != new and "unknown" not in (old, new)
+        cause, text = ("deploy-move", MOVED_TEXT.format(old=old, new=new)) if moved else ("supervisor-restart", RESTART_TEXT)
+        if moved:
+            relabel = getattr(self.state, "relabel_stopped", None)
+            if relabel is not None:
+                try:
+                    await relabel(now - timedelta(minutes=15), STOP_TEXT, text, cause)
+                except Exception:   # nosec B110 - a label only
+                    log.warning("could not relabel the runs the previous supervisor stopped")
         n = 0
         for row in await self.state.running_runs():
             self.runner.reap_orphan(row.get("pid"))
             started = row["started_at"]
-            await self.state.finish_run(row["id"], now, "killed", "the supervisor restarted while this run was in progress", None, (now - started).total_seconds(), None, {})
+            await self.state.finish_run(row["id"], now, "killed", text, None, (now - started).total_seconds(), None, {"cause": cause})
             st = states.get(row["job"])
             if st:
-                st.last_status, st.state, st.state_reason = "killed", "waiting", "restarting after the supervisor restarted"
+                st.last_status, st.state, st.state_reason = "killed", "waiting", ("continuing after the move to new code" if moved else "restarting after the supervisor restarted")
                 st.retry_at = now + timedelta(minutes=1)
                 await self.state.save(st)
             n += 1
             log.warning("reconciled a stale running row: %s (run %s) -> killed, retry in 1 minute", row["job"], row["id"])
         await self._seed_from_legacy(states, now)
         return n
+
+    async def _previous_beat(self) -> Dict[str, Any]:
+        fn = getattr(self.signals, "previous_beat", None)
+        if fn is None:
+            return {}
+        try:
+            return await fn() or {}
+        except Exception:
+            return {}
 
     async def _seed_from_legacy(self, states: Dict[str, JobState], now: datetime) -> int:
         """First start after the upgrade: a job the old scheduler ran recently left `run:<command>` in mf_meta (record_run). Take that as its last success, so
@@ -192,7 +230,7 @@ class Supervisor:
                 return f"waiting for {name} to finish first (it reads this job's output)"
         if plan.first and plan.first != job.name and job.cls in LONG_CLASSES:
             return f"waiting: the {plan.first} job has this time to itself (owner, 21 Nov 2026); this one starts when it has finished"
-        if plan.deploy_hold and job.cls in LONG_CLASSES and not job.deploy_hold_exempt:
+        if plan.deploy_hold and job.cls in LONG_CLASSES and not job.deploy_hold_exempt and not self._in_deadline_hours(job, now):
             # 27 Nov 2026: the night of 26 Nov brought deploy after deploy and the hold kept every bulk job waiting, so the ready-made lists (about 80 s,
             # database only) did not run all night and still said 23 Nov on the 27th. A job marked deploy_hold_exempt is short and re-run by its probe if a
             # restart cuts it, so it goes on; the long ones still wait, as the gate intends (deploy_gate.py)
@@ -225,6 +263,13 @@ class Supervisor:
         if job.cls == "bulk" and (self.running or plan.start) and load > self.cfg.max_load_per_cpu:
             return f"waiting for the CPU: load {load:.1f} per core is above {self.cfg.max_load_per_cpu:g}"
         return None
+
+    @staticmethod
+    def _in_deadline_hours(job: Job, now: datetime) -> bool:
+        """A job that may START only in a few hours of the day and continues after them (the sector job: new builds 03:30 to 07:30 IST) is never
+        held by a waiting move inside those hours: the hold would cost it the day (11 Dec 2026). The move then waits for it like any running job."""
+        tr = job.time_rule
+        return tr is not None and tr.continue_until is not None and tr.ok(ist(now))
 
     def _goes_last(self, job: Job, st: Optional[JobState], now: datetime) -> bool:
         """True for a bulk job that should let late jobs go first: it is continuing a run it already started (it reached its time cap, or was stopped
@@ -285,7 +330,10 @@ class Supervisor:
         plan.first = next((n for n, j in self.jobs.items() if j.first_in is not None and j.first_in.ok(ist(now))
                            and (n in self.running or verdicts[n].due)), None)
         snap = self.resources.snapshot()
-        reserved = {"mb": 0.0}
+        # 11 Dec 2026: the free memory read now does not yet include what a job that started a minute ago will still take: a bulk job loads for
+        # a while before it reaches its weight, and a second heavy job started into that gap pushed the container over its limit (SIGKILL). Every
+        # running job's weight not yet reached (weight minus its peak so far) is kept free for it, so two heavy jobs never collide.
+        reserved = {"mb": float(self.outstanding_mb())}
         for n, v in verdicts.items():
             if v.due:
                 self._due_since.setdefault(n, now.timestamp())
@@ -311,13 +359,17 @@ class Supervisor:
                 reserved["mb"] += job.weight_mb
         return plan
 
+    def outstanding_mb(self) -> int:
+        """Memory the running jobs are still expected to take: for each, its declared weight minus the peak it has reached so far (never below 0)."""
+        return sum(max(0, r.job.weight_mb - (r.peak_mb or 0)) for r in self.running.values())
+
     async def decide(self) -> Plan:
         plan = await self.plan()
         now = self.clock.now()
         if plan.first:
             for r in list(self.running.values()):
                 if r.job.name != plan.first and r.job.cls in LONG_CLASSES and r.term_at is None:
-                    self._terminate(r, "killed", f"{PAUSED_FOR}the {plan.first} job (owner, 21 Nov 2026); it continues when that has finished")
+                    self._terminate(r, "killed", f"{PAUSED_FOR}the {plan.first} job (owner, 21 Nov 2026); it continues when that has finished", "paused")
         for job in plan.start:
             await self._start(job, plan.states.get(job.name) or JobState(job=job.name, first_seen_at=now), plan.verdicts[job.name], now)
         await self._persist(plan, now)
@@ -330,11 +382,11 @@ class Supervisor:
             handle = self.runner.start(job)
         except Exception as exc:   # the process could not even be created: a recorded failure with a retry, not a silent skip
             run_id = await self.state.start_run(job.name, now, attempt, None)
-            await self._complete_raw(job, st, run_id, now, "failed", f"could not start: {type(exc).__name__}: {exc}"[:300], None, 0.0, None, {})
+            await self._complete_raw(job, st, run_id, now, "failed", f"could not start: {type(exc).__name__}: {exc}"[:300], None, 0.0, None, {"cause": "could-not-start"})
             await self.state.save(st)
             return
         run_id = await self.state.start_run(job.name, now, attempt, handle.pid)
-        self.running[job.name] = Running(job, run_id, handle, now, attempt)
+        self.running[job.name] = Running(job, run_id, handle, now, attempt, oom_at_start=self._oom_kills())
         st.last_attempt_at, st.last_status, st.retry_at, st.state, st.state_reason, st.running = now, "running", None, "running", verdict.reason, True
         if forced:
             st.forced_attempts += 1
@@ -344,6 +396,13 @@ class Supervisor:
         except Exception:   # nosec B110 - a Redis hiccup must not stop the job
             pass
         log.info("start %s (%s)", job.name, verdict.reason)
+
+    def _oom_kills(self) -> Optional[int]:
+        fn = getattr(self.resources, "oom_kills", None)
+        try:
+            return fn() if fn else None
+        except Exception:
+            return None
 
     async def _persist(self, plan: Plan, now: datetime) -> None:
         for name, job in self.jobs.items():
@@ -397,13 +456,13 @@ class Supervisor:
             return
         runtime_min = (now - r.started).total_seconds() / 60
         if runtime_min > r.job.max_runtime_min:
-            self._terminate(r, "timeout", f"ran longer than its {r.job.max_runtime_min:g}-minute limit")
+            self._terminate(r, "timeout", f"ran longer than its {r.job.max_runtime_min:g}-minute limit", "timeout")
         elif r.job.stall_min and now.timestamp() - r.handle.last_activity() > r.job.stall_min * 60:
-            self._terminate(r, "timeout", f"no output or heartbeat for {r.job.stall_min:g} minutes (hung)")
+            self._terminate(r, "timeout", f"no output or heartbeat for {r.job.stall_min:g} minutes (hung)", "hung")
 
-    def _terminate(self, r: Running, status: str, reason: str) -> None:
+    def _terminate(self, r: Running, status: str, reason: str, cause: Optional[str] = None) -> None:
         log.warning("stopping %s: %s", r.job.name, reason)
-        r.kill_status, r.kill_reason, r.term_at = status, reason, time.monotonic()
+        r.kill_status, r.kill_reason, r.term_at, r.kill_cause = status, reason, time.monotonic(), cause
         r.handle.terminate()
 
     async def _finished(self, r: Running, rc: int, now: datetime) -> None:
@@ -414,11 +473,24 @@ class Supervisor:
         counts: Dict[str, Any] = {"tail": tail} if tail else {}
         if r.kill_status:
             status, reason = r.kill_status, r.kill_reason
+            if r.kill_cause:
+                counts["cause"] = r.kill_cause
         elif rc in r.job.ok_exit:
             status, reason = "ok", None
         elif rc < 0:
             name = sigmod.Signals(-rc).name if -rc in {s.value for s in sigmod.Signals} else str(-rc)
-            status, reason = "killed", f"killed by {name}" + (" (most likely out of memory)" if name == "SIGKILL" else "")
+            status, reason = "killed", f"killed by {name}"
+            if name == "SIGKILL":
+                # 11 Dec 2026: was always "most likely out of memory". The container's OOM counter says whether the memory limit did it.
+                after = self._oom_kills()
+                if r.oom_at_start is not None and after is not None:
+                    oom = after > r.oom_at_start
+                    reason += (f" (out of memory: the container's memory limit killed it at a peak of {r.peak_mb or '?'} MB; its weight is {r.job.weight_mb} MB)"
+                               if oom else " (not by the memory limit: the container's out-of-memory count did not change)")
+                    counts["cause"] = "oom" if oom else "sigkill"
+                else:
+                    reason += " (most likely out of memory)"
+                    counts["cause"] = "oom"
         elif rc == PARTIAL_EXIT or (detail and detail.get("status") == "partial"):
             # the job's essential step is done and an optional one is not (fund facts: scheme master ok, expense ratios or fund size not): degraded, not failed.
             # The last good figures stay in use; the reason names each step that did not work.
@@ -428,6 +500,10 @@ class Supervisor:
             status, reason = "failed", f"exit code {rc}" + (f": {why_text}" if why_text else "")
         if detail:
             counts["steps"] = failed_steps(detail)
+        if r.peak_mb:
+            counts["peakMb"] = r.peak_mb
+        if status in ("failed", "killed", "timeout") and "cause" not in counts:
+            counts["cause"] = cause_of(status, reason, counts)
         st = (await self.state.load_all()).get(r.job.name) or JobState(job=r.job.name, first_seen_at=now)
         await self._complete_raw(r.job, st, r.run_id, now, status, reason, rc, duration, r.peak_mb or None, counts)
         await self.state.save(st)
@@ -603,7 +679,8 @@ class Supervisor:
             raise LockHeld("another supervisor took over")
         try:
             await self.signals.heartbeat(now, {"pid": __import__("os").getpid(), "ticks": self.ticks, "running": sorted(self.running), "startedAt": self.started_at.timestamp(),
-                                               "dbOk": self.db_ok, "lastError": self.last_error,
+                                               "dbOk": self.db_ok, "lastError": self.last_error, "version": _version(),
+                                               "runningSince": {n: r.started.timestamp() for n, r in self.running.items()},
                                                "capacityMb": _capacity_mb()})   # this container's memory limit: the status page judges "can never start here" by it
         except Exception:   # nosec B110 - the heartbeat is best effort; the loop goes on
             pass
@@ -650,11 +727,19 @@ class Supervisor:
     async def shutdown(self) -> None:
         """Stops the jobs it started and marks them 'killed', so the next supervisor retries them at once instead of finding stale rows."""
         now = self.clock.now()
+        # 11 Dec 2026: every job gets the stop signal first and up to SHUTDOWN_WAIT_S to save what it did (a resumable job continues from there);
+        # only then is a job that is still alive killed. The container's own stop grace (30 s, docker-compose.aws.yml) is longer than this wait.
+        for r in self.running.values():
+            r.handle.terminate()
+        deadline = time.monotonic() + SHUTDOWN_WAIT_S
+        while time.monotonic() < deadline and any(r.handle.poll() is None for r in self.running.values()):
+            await asyncio.sleep(0.5)
         for name in list(self.running):
             r = self.running.pop(name)
-            r.handle.terminate()
+            if r.handle.poll() is None:
+                r.handle.kill()
             try:
-                await self.state.finish_run(r.run_id, now, "killed", "the supervisor was stopped", None, (now - r.started).total_seconds(), r.peak_mb or None, {})
+                await self.state.finish_run(r.run_id, now, "killed", STOP_TEXT, None, (now - r.started).total_seconds(), r.peak_mb or None, {"cause": "supervisor-stop"})
                 st = (await self.state.load_all()).get(name)
                 if st:
                     st.running, st.last_status, st.retry_at, st.state = False, "killed", now + timedelta(minutes=1), "waiting"

@@ -84,5 +84,5 @@ async def test_a_failed_run_is_not_a_continuation():
 
 async def test_only_the_sector_job_continues_after_its_hours():
     jobs = {j.name: j for j in build_jobs({})}
-    assert jobs["sectors"].time_rule is SECTOR_HOURS and SECTOR_HOURS.continue_until == (15, 30)
+    assert jobs["sectors"].time_rule is SECTOR_HOURS and SECTOR_HOURS.continue_until == (21, 30)
     assert [n for n, j in jobs.items() if j.time_rule is not None and j.time_rule.continue_until is not None] == ["sectors"]

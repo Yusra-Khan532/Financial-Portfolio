@@ -53,6 +53,11 @@ class RedisSignals:
         await self.redis.set(BEAT_KEY, json.dumps({**info, "at": now.timestamp()}), ex=7 * 86400)
         await self.redis.set("scheduler:alive", str(now.timestamp()), ex=7 * 86400)   # the key /api/results/status has always shown as schedulerAliveAt
 
+    async def previous_beat(self) -> Dict[str, Any]:
+        """The last heartbeat written (by this or the previous supervisor): the new supervisor reads which code the old one ran."""
+        raw = await self.redis.get(BEAT_KEY)
+        return json.loads(raw) if raw else {}
+
     # --- the facts the due rules ask for
     async def visitor_active(self) -> bool:
         from .. import wake

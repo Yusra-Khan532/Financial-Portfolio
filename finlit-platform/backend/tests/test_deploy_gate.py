@@ -38,60 +38,95 @@ class FakeStore:
 
 # ---- the pure decision -------------------------------------------------------------------------------------------------------------
 
-def test_no_long_job_means_go_and_the_flag_stays_while_the_new_version_builds():
-    d = dg.decide([], None, "abc", T0, 150)
+P = dg.Policy(batch_min=120, spacing_min=60, drain_max_min=175)
+UP_LONG = T0 - 5 * 3600            # the supervisor has run for five hours (no recent move)
+
+
+def test_no_long_job_and_no_recent_move_means_go_and_the_flag_stays_while_the_new_version_builds():
+    d = dg.decide([], None, "abc", T0, P, supervisor_started=UP_LONG)
     assert d.go and "no long job" in d.reason
     assert d.hold["deploying"] is True and d.hold["sha"] == "abc"          # no long job may start in the build gap (13 Nov: prism started there and was killed)
     assert dg.hold_reason(d.hold, T0).startswith("waiting for a deploy: a new version is going out now")
 
 
-def test_a_running_long_job_holds_the_deploy_and_names_it():
-    d = dg.decide(["ingest"], None, "abc", T0, 150)
-    assert not d.go
-    assert d.hold == {"sha": "abc", "since": T0, "waitingFor": ["ingest"], "maxMinutes": 150}
-    assert "waiting for ingest" in d.reason and "held 0 of 150 min" in d.reason
+def test_batching_a_running_long_job_holds_nothing_and_later_merges_join_the_same_move():
+    """11 Dec 2026: about 33 merges a day changed the job code and each held the long-job lane for up to 150 minutes, then moved the container under
+    a running job. In the first JOBS_MOVE_BATCH_MIN a pending move holds nothing; every merge meanwhile joins it."""
+    d = dg.decide(["ingest"], None, "abc", T0, P, supervisor_started=UP_LONG)
+    assert not d.go and d.hold["mode"] == "batching" and d.hold["since"] == T0 and d.hold["waitingFor"] == ["ingest"]
+    assert dg.hold_reason(d.hold, T0) is None                              # the supervisor starts long jobs as usual
+    later = dg.decide(["score"], d.hold, "def", T0 + 40 * 60, P, supervisor_started=UP_LONG)
+    assert not later.go and later.hold["since"] == T0 and later.hold["sha"] == "def" and later.hold["mode"] == "batching"
 
 
-def test_the_wait_keeps_its_start_time_across_checks():
-    first = dg.decide(["ingest"], None, "abc", T0, 150)
-    later = dg.decide(["ingest"], first.hold, "def", T0 + 40 * 60, 150)
-    assert not later.go and later.hold["since"] == T0 and later.hold["sha"] == "def" and "held 40 of 150" in later.reason
+def test_after_the_batch_the_move_drains_never_stopping_a_running_job():
+    d = dg.decide(["ingest"], None, "abc", T0 + 121 * 60, P, pending_since=T0, supervisor_started=UP_LONG)
+    assert not d.go and d.hold["mode"] == "draining" and "no new long job starts" in d.reason
+    assert dg.hold_reason(d.hold, T0 + 121 * 60).startswith("waiting for a deploy")
+    assert dg.decide(["ingest"], d.hold, "abc", T0 + 290 * 60, P, pending_since=T0, supervisor_started=UP_LONG).go is False   # still inside the bound
+    done = dg.decide([], d.hold, "abc", T0 + 150 * 60, P, pending_since=T0, supervisor_started=UP_LONG)
+    assert done.go                                                         # the gap: it moves at once
 
 
-def test_a_deploy_never_waits_longer_than_the_cap():
-    d = dg.decide(["ingest"], {"since": T0}, "abc", T0 + 150 * 60, 150)
-    assert d.go and d.hold["deploying"] and "resumes where it left off" in d.reason
+def test_the_hard_bound_on_how_stale_the_job_code_gets():
+    d = dg.decide(["ingest"], None, "abc", T0 + P.bound_min * 60, P, pending_since=T0, supervisor_started=UP_LONG)
+    assert d.go and d.hold["deploying"] and "resumes after the restart" in d.reason
+    assert P.bound_min == 295
+
+
+def test_moves_are_spaced_a_gap_right_after_a_move_waits_but_not_past_the_batch():
+    just_moved = T0 - 20 * 60
+    d = dg.decide([], None, "abc", T0, P, pending_since=T0, supervisor_started=just_moved)
+    assert not d.go and d.hold["mode"] == "batching" and "next move goes in a gap from" in d.reason
+    assert dg.decide([], None, "abc", T0 + 41 * 60, P, pending_since=T0, supervisor_started=just_moved).go          # an hour after the last move
+    assert dg.decide([], None, "abc", T0 + 121 * 60, P, pending_since=T0, supervisor_started=T0 + 100 * 60).go      # the batch is over: any gap
+
+
+def test_the_pending_since_from_deploy_sh_wins_over_an_expired_flag():
+    """A website deploy took longer than the flag's 15 minutes, the flag expired and the clock started again: the move waited for ever."""
+    d = dg.decide(["ingest"], None, "abc", T0 + 130 * 60, P, pending_since=T0, supervisor_started=UP_LONG)
+    assert d.hold["mode"] == "draining" and d.hold["since"] == T0
 
 
 def test_a_dead_supervisor_never_holds_a_deploy():
-    d = dg.decide(["ingest"], None, "abc", T0, 150, supervisor_alive=False)
+    d = dg.decide(["ingest"], None, "abc", T0, P, supervisor_alive=False)
     assert d.go and d.hold is None
 
 
-def test_the_cap_has_a_floor_and_survives_bad_values():
+def test_the_drain_limit_covers_every_long_job_limit_so_the_bound_never_stops_a_job_inside_its_own_limit():
+    from finlit.jobs.registry import build_jobs
+    jobs = build_jobs({})
+    longest = max(j.max_runtime_min for j in jobs if j.cls in dg.LONG_CLASSES)
+    assert dg.drain_max_min({}, jobs) >= longest + 15
+    assert dg.Policy.from_env({}, jobs).bound_min <= 6 * 60                  # the jobs' code is never more than 6 hours behind main
+
+
+def test_the_knobs_have_floors_and_survive_bad_values():
     assert dg.hold_max_min({}) == 150
     assert dg.hold_max_min({"DEPLOY_HOLD_MAX_MIN": "5"}) == 30
     assert dg.hold_max_min({"DEPLOY_HOLD_MAX_MIN": "200"}) == 200
     assert dg.hold_max_min({"DEPLOY_HOLD_MAX_MIN": "soon"}) == 150
+    assert dg.batch_min({}) == 120 and dg.spacing_min({}) == 60 and dg.batch_min({"JOBS_MOVE_BATCH_MIN": "x"}) == 120
 
 
 def test_hold_reason_wording():
     assert dg.hold_reason(None, T0) is None
-    r = dg.hold_reason({"since": T0, "waitingFor": ["ingest"], "maxMinutes": 150}, T0 + 12 * 60)
+    assert dg.hold_reason({"since": T0, "mode": "batching", "waitingFor": ["ingest"]}, T0) is None
+    r = dg.hold_reason({"since": T0, "mode": "draining", "waitingFor": ["ingest"], "maxMinutes": 150}, T0 + 12 * 60)
     assert r.startswith("waiting for a deploy") and "ingest" in r and "held 12 min, at most 150" in r
 
 
 # ---- check(): the heartbeat in, the flag out ---------------------------------------------------------------------------------------
 
-def beat(running, at=T0):
-    return {BEAT_KEY: json.dumps({"at": at, "running": running})}
+def beat(running, at=T0, started=T0 - 5 * 3600):
+    return {BEAT_KEY: json.dumps({"at": at, "running": running, "startedAt": started})}
 
 
 @pytest.mark.asyncio
 async def test_check_writes_a_flag_that_expires_by_itself_while_a_bulk_job_runs():
     r = FakeRedis(beat(["ingest"]))
     d = await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)
-    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["ingest"]
+    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["ingest"] and json.loads(r.data[dg.HOLD_KEY])["mode"] == "batching"
     assert r.ttl[dg.HOLD_KEY] == dg.HOLD_TTL_S
 
 
@@ -129,8 +164,8 @@ async def test_release_removes_the_flag():
 
 # ---- the supervisor while a deploy waits -------------------------------------------------------------------------------------------
 
-def held_at(now):
-    return FakeRedis({dg.HOLD_KEY: json.dumps({"since": now.timestamp() - 600, "waitingFor": ["ingest"], "maxMinutes": 150})})
+def held_at(now, mode="draining"):
+    return FakeRedis({dg.HOLD_KEY: json.dumps({"since": now.timestamp() - 600, "mode": mode, "waitingFor": ["ingest"], "maxMinutes": 150})})
 
 
 @pytest.mark.asyncio
@@ -195,3 +230,32 @@ async def test_a_running_long_job_is_never_touched_by_the_hold():
     clock.advance(minutes=30)
     await sup.step()
     assert "ingest" in sup.running                                       # still running: the hold only stops new starts
+
+
+@pytest.mark.asyncio
+async def test_check_takes_the_pending_since_and_drains_after_the_batch():
+    r = FakeRedis(beat(["ingest"], at=T0 + 125 * 60))
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0 + 125 * 60, pending_since=T0)
+    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["mode"] == "draining"
+
+
+@pytest.mark.asyncio
+async def test_a_batching_flag_holds_no_long_job():
+    sup, _ = make([bulk("score", 10), audit("check", 60)])
+    sup.signals.redis = held_at(NOON, mode="batching")
+    await sup.step()
+    assert set(sup.runner.started) == {"score", "check"}
+
+
+@pytest.mark.asyncio
+async def test_the_sector_job_in_its_morning_hours_is_never_held_by_a_draining_move():
+    """A draining move holds new long jobs; the sector job may start a new build only 03:30 to 07:30 IST, so a hold there would cost the day."""
+    from finlit.jobs.registry import SECTOR_HOURS
+    from jobs_fakes import ist
+    t = ist(2026, 12, 10, 4, 0)
+    sup, _ = make([bulk("sectors", 13, time_rule=SECTOR_HOURS, resumable=True), bulk("score", 20)], now=t)
+    sup.signals.redis = held_at(t)
+    await sup.step()
+    assert sup.runner.started == ["sectors"]
+    st = await sup.state.load_all()
+    assert st["score"].state_reason.startswith("waiting for")

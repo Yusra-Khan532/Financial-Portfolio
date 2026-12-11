@@ -20,7 +20,7 @@ cat > "$T/bin/docker" <<FAKE
 args="\$*"
 case "\$args" in
   *" ps -q --status running jobs"*) [ -e "$T/running" ] && echo abc123; exit 0 ;;
-  *"deploy-gate check"*) echo "gate check" >> "$T/calls"; cat "$T/gate_answer"; exit 0 ;;
+  *"deploy-gate check"*) echo "gate check" >> "$T/calls"; echo "\$args" > "$T/gate_args"; cat "$T/gate_answer"; exit 0 ;;
   *"deploy-gate release"*) echo "gate release" >> "$T/calls"; exit 0 ;;
   *" up "*) echo "up \${args##* up }" >> "$T/calls"; touch "$T/running"; exit 0 ;;
 esac
@@ -51,12 +51,19 @@ reset; bash "$D" jobs >/dev/null 2>&1
 ok "job code changed while a long job runs: only the gate is asked" "gate check" "$(calls)"
 ok "...the container keeps its old code" "$first" "$(code)"
 [ "$(pending)" != none ]; ok "...and the move is pending" "0" "$?"
+# 3b. the batching clock (11 Dec 2026): the first pending moment is kept and passed to the gate at every check, so an expired Redis flag never restarts it
+since="$(cat "$FINLIT_HOME/state/jobs_pending_since" 2>/dev/null)"
+[ -n "$since" ]; ok "...the moment the move was first pending is kept" "0" "$?"
+case "$(cat "$T/gate_args")" in *"--since $since"*) r=0 ;; *) r=1 ;; esac; ok "...and passed to the gate" "0" "$r"
+change backend/finlit/worker.py three-b; reset; bash "$D" jobs >/dev/null 2>&1
+ok "a later merge joins the same pending move (the clock is not restarted)" "$since" "$(cat "$FINLIT_HOME/state/jobs_pending_since" 2>/dev/null)"
 # 4. the long job is done: moved, the hold released, nothing pending
 echo "go: no long job is running" > "$T/gate_answer"
 reset; bash "$D" jobs >/dev/null 2>&1
 ok "the long job is done: moved and the hold released" "gate check|up -d --no-deps --no-build --force-recreate jobs|gate release" "$(calls)"
 [ "$(code)" != "$first" ]; ok "...the new job code is recorded" "0" "$?"
 ok "...and nothing is pending" "none" "$(pending)"
+[ ! -e "$FINLIT_HOME/state/jobs_pending_since" ]; ok "...and the batching clock is cleared" "0" "$?"
 # 5. each path that the jobs run counts as job code
 for f in backend/finlit_technicals/x.py backend/requirements.txt Dockerfile deploy/scheduler.sh deploy/jobs.sh; do
   before="$(code)"; change "$f" "x$RANDOM"; reset; bash "$D" jobs >/dev/null 2>&1
