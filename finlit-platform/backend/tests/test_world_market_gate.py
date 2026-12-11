@@ -393,7 +393,7 @@ def test_slim_and_links():
     s = MG.slim({**d, "sectors": d["sectors"] * 5, "shares": [{"symbol": "TRIDENT", "name": "Trident Ltd", "sector": "Textiles", "via": "named",
                                                                 "href": "/stocks/TRIDENT"}] * 10})
     assert len(s["sectors"]) <= 8 and len(s["shares"]) == 8 and s["reasonLabel"] is None and s["shares"][0]["href"] == "/stocks/TRIDENT"
-    assert set(s) == {"kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "sized", "rules", "sectors", "shares", "reasonLabel"}
+    assert set(s) == {"kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "sized", "rules", "learned", "ruleReason", "sectors", "shares", "reasonLabel"}   # learned, ruleReason: the learned check (D133), None when it did not read the story
     x = MG.with_links({"sectors": [], "shares": [{"symbol": "TCS"}]})
     assert x["shares"][0]["href"] == "/stocks/TCS"
 

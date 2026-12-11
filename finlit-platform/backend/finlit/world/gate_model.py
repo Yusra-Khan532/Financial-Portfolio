@@ -18,7 +18,7 @@ It gives p, the chance the headline is market-moving. A kept story with p below 
 "reads as ..." (the strongest cue it shows, else "reads like headlines judged not market-moving"). It never keeps a story the rules left out:
 on the cross-validation a rescue did not hold on unseen rounds, and a story the rules left out reaches no sector to show (D134).
 
-Never left out by it (D135): a story with a report from a central bank's, regulator's or government's own wire (NEVER_SOURCES), and the gold
+Never left out by it (D135): a story an official release anchors, a story with a report from a central bank's, regulator's or government's own wire (NEVER_SOURCES), and the gold
 set's driver stories (Part 12; they are in its training rows and tests/test_world_gate_model.py holds their recall at 1.0), and a story whose lead has no vector
 or a vector of another embedding version. When the model file or the embedding model is missing the stage does nothing and the rule gate
 alone decides; the world-cluster job's result says so (`learnedGate`). Describes; never advises.
@@ -76,7 +76,7 @@ READS_AS = (
     ("plans", _PLANS, "reads as a plan or talks, not a step taken"),
 )
 READS_LIKE = "reads like headlines judged not market-moving"
-LABEL = "the learned check: reads like headlines judged not market-moving"
+LABEL = "the learned check: reads as not market-moving"
 
 # Never left out by the learned stage (D135): an official release of a central bank or a regulator anchors the story.
 NEVER_SOURCES = frozenset(("fed-press", "rbi-press", "ecb-press", "boe-news", "boj-whatsnew", "sebi-rss", "pib-rss", "nse-announcements",

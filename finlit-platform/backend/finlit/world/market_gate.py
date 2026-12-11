@@ -712,7 +712,7 @@ REASON_LABEL["foreign-remedy"] = "a US trade-remedy or patent notice on another 
 REASON_LABEL["press-release"] = "a company press release or filing without a global peer"
 REASON_LABEL["foreign-currency"] = "another country's rupee or currency market"
 REASON_LABEL["forecast"] = "a bank's or analyst's forecast or call"
-REASON_LABEL["learned"] = "the learned check: reads like headlines judged not market-moving"   # world/gate_model.py (task #646 stage 2)
+REASON_LABEL["learned"] = "the learned check: reads as not market-moving"   # world/gate_model.py (task #646 stage 2)
 
 
 __all__ = ["decide", "slim", "with_links", "tld_country", "move_of", "NameIndex", "seed_reach", "reaches_text", "summary", "events_of", "notice_of", "padded_words", "REASON_LABEL"]
