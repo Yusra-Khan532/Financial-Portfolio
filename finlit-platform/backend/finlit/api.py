@@ -8,6 +8,7 @@ repeat views without reaching the origin at all.
 from __future__ import annotations
 
 import os
+import gzip
 import hashlib
 import logging
 import re
@@ -211,6 +212,17 @@ def install_error_handlers(app: FastAPI) -> None:
 UNIVERSE_FRESH_S = 180      # the screener list is rebuilt when a request finds it older than this (in the background: see `universe`)
 UNIVERSE_KEEP_S = 1800      # an unused copy goes after half an hour: the next visitor then waits for a build
 UNIVERSE_LOCK_S = 120       # one background rebuild per access level at a time
+UNIVERSE_GZIP_LEVEL = 6     # compressed once per build (the GZip middleware uses 5 per answer)
+
+
+def accepts_gzip(header: Optional[str]) -> bool:
+    """Whether an Accept-Encoding header takes gzip (an explicit q=0 refuses it)."""
+    for part in (header or "").lower().split(","):
+        name, _, params = part.strip().partition(";")
+        if name.strip() in ("gzip", "*"):
+            q = params.replace(" ", "")
+            return not (q.startswith("q=0") and q.strip("q=0.") == "")
+    return False
 
 
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
@@ -287,8 +299,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         out = redact_universe(out, level, showcase)
         body = jsonx.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
+        # 11 Dec 2026 (the status page's "Stock screener data" check): the list is about 5 MB of JSON, and every answer used to be compressed again by the
+        # GZip middleware (0.3 to 3 s of CPU on the small server, more while the jobs ran). It is now compressed once here, in a thread, and served as is.
+        gz = await asyncio.to_thread(gzip.compress, body, UNIVERSE_GZIP_LEVEL)
         try:
-            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
+            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "gz": gz, "etag": etag, "built": f"{time.time():.0f}"})
             await app.state.store.redis.expire(f"universe:{level}", UNIVERSE_KEEP_S)
         except Exception:
             pass
@@ -965,18 +980,24 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         ctx = await current(request)
         level = "gold" if has(ctx.plan, "gold") or sees_all(ctx) else "silver" if has(ctx.plan, "silver") else "basic"     # FinLit Prism is a Gold feature
         redis = app.state.store.redis
-        try:
-            hit = await redis.hmget(f"universe:{level}", ["body", "etag", "built"])
+        zipped = accepts_gzip(request.headers.get("accept-encoding"))
+        try:   # the compressed copy for a browser (and the status check) that takes gzip: about 0.7 MB instead of 5 MB from Redis, no compression here
+            hit = await redis.hmget(f"universe:{level}", ["gz" if zipped else "body", "etag", "built"])
+            if zipped and hit[0] is None and hit[1] is not None:   # a copy stored before the compressed one was kept
+                zipped, hit[0] = False, await redis.hget(f"universe:{level}", "body")
         except Exception:
             hit = [None, None, None]
         if hit[0] is None or hit[1] is None:
             body, etag = await build_universe(level)
+            zipped = False
         else:
             body, etag = hit[0], hit[1].decode()
             if universe_stale(hit[2]):
                 await rebuild_universe_later(level)
         response = cached(request, body, etag, CACHE_PRIVATE, started)
-        response.headers["Vary"] = "Cookie"
+        response.headers["Vary"] = "Cookie, Accept-Encoding"
+        if zipped and response.status_code == 200:
+            response.headers["Content-Encoding"] = "gzip"   # the GZip middleware leaves an answer that already names its encoding alone
         return response
 
     app.include_router(auth_routes.router)

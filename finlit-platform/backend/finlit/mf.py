@@ -2159,28 +2159,76 @@ async def _version(redis) -> str:
         return "0"
 
 
+CACHE_KEEP_S = 6 * 3600        # a rendered copy is kept this long after its last build; past its ttl it is served at once and rebuilt behind the answer
+CACHE_LOCK_S = 120             # one background rebuild per copy at a time (a Redis lock that lapses by itself)
+_rebuilds: set = set()         # background rebuilds in flight, kept so a task is not collected half-way
+
+
 async def cached_json(request: Request, kind: str, key: str, build, ttl: int = 900) -> Response:
-    """Rendered JSON kept in Redis under the current data version (a refresh makes older copies unreachable), with ETag / 304 and a shared-cache header."""
+    """Rendered JSON kept in Redis under the current data version (a refresh makes older copies unreachable), with ETag / 304 and a shared-cache header.
+
+    Stale while revalidate (11 Dec 2026, the status page's "Mutual fund page data" check): a copy used to expire after `ttl` (15 minutes), so with the
+    check asking every 5 minutes one ask in three found no copy and waited for a full build of the fund page (about a dozen queries, 1 to 8 s while
+    the jobs kept the database busy; the check allows 4 s and passed 69% of the time). Now a copy is fresh for `ttl` and kept CACHE_KEEP_S: an older
+    copy of the SAME data version is served at once and one rebuild runs after the answer. Only a missing copy (first open, or the first open after a
+    data refresh, which changes the version) is built while the visitor waits."""
     store = request.app.state.store
     rk = f"mf:{await _version(store.redis)}:{kind}:{hashlib.blake2b(key.encode(), digest_size=12).hexdigest()}"
     try:
-        hit = await store.redis.hmget(rk, ["body", "etag"])
+        hit = await store.redis.hmget(rk, ["body", "etag", "built"])
     except Exception:
-        hit = [None, None]
-    if hit[0] is None:
-        body = dumps(await build())
-        etag = etag_for(body)
-        try:
-            await store.redis.hset(rk, mapping={"body": body, "etag": etag})
-            await store.redis.expire(rk, ttl)
-        except Exception:
-            pass
+        hit = [None, None, None]
+    if hit[0] is None or hit[1] is None:
+        body, etag = await _build_copy(store, rk, build)
     else:
         body, etag = hit[0], hit[1].decode() if isinstance(hit[1], bytes) else hit[1]
+        if _copy_stale(hit[2], ttl):
+            await _rebuild_later(store, rk, build)
     headers = {"ETag": etag, "Cache-Control": CACHE_HEADER}
     if etag_matches(request.headers.get("if-none-match"), etag):
         return Response(status_code=304, headers=headers)
     return Response(content=body, media_type="application/json", headers=headers)
+
+
+def _copy_stale(built, ttl: int) -> bool:
+    try:
+        return time.time() - float(built) > ttl
+    except (TypeError, ValueError):   # a copy stored before the build time was kept: rebuild it once
+        return True
+
+
+async def _build_copy(store, rk: str, build) -> Tuple[bytes, str]:
+    body = dumps(await build())
+    etag = etag_for(body)
+    try:
+        await store.redis.hset(rk, mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
+        await store.redis.expire(rk, CACHE_KEEP_S)
+    except Exception:   # nosec B110 - the cache is busy: the answer is served all the same and the next visit builds again
+        pass
+    return body, etag
+
+
+async def _rebuild_later(store, rk: str, build) -> None:
+    """One rebuild of a stale copy, after this answer, by one request at a time; a failed rebuild keeps the stored copy."""
+    try:
+        if not await store.redis.set(f"{rk}:building", "1", nx=True, ex=CACHE_LOCK_S):
+            return
+    except Exception:
+        return
+
+    async def run() -> None:
+        try:
+            await _build_copy(store, rk, build)
+        except Exception:
+            log.warning("mf cache: background rebuild of %s failed; the stored copy stays", rk, exc_info=True)
+        finally:
+            try:
+                await store.redis.delete(f"{rk}:building")
+            except Exception:   # nosec B110 - the lock lapses by itself
+                pass
+    task = asyncio.get_running_loop().create_task(run())
+    _rebuilds.add(task)
+    task.add_done_callback(_rebuilds.discard)
 
 
 async def _facts(conn) -> dict:
