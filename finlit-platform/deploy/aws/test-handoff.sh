@@ -10,10 +10,11 @@ fail=0; ok() { if [ "$2" = "$3" ]; then echo "PASS  $1"; else echo "FAIL  $1 (wa
 # The fake engine. State: $T/run-SVC (running), $T/img-SVC (its image), $T/hash-SVC (its settings), $T/ok-SVC (answers /api/ping and /api/health).
 # Knobs: $T/new-answers-SVC (a container of SVC started now will answer), $T/want-hash (the settings the compose file asks for).
 dc() {
-  echo "dc $*" | sed -E 's/ -T / /; s/ python -c .*//' >> "$T/calls"
+  echo "dc $*" | sed -E 's/ -T / /; s/ python -c .*ready=1.*/ ready/; s/ python -c .*//' >> "$T/calls"
   case "$1" in
     ps) local svc="${*: -1}"; [ -e "$T/run-$svc" ] && echo "id-$svc"; return 0 ;;
-    exec) local svc="$3"; [ -e "$T/ok-$svc" ] ;;
+    exec) local svc="$3"; [ -e "$T/ok-$svc" ] || return 1          # $T/warming-SVC: answers, but /api/ping?ready=1 says "not yet"
+          case "$*" in *ready=1*) [ ! -e "$T/warming-$svc" ] || { rm -f "$T/warming-$svc"; return 1; } ;; esac ;;
     config) echo "app $(cat "$T/want-hash")" ;;
     up) local svc="${*: -1}"
         touch "$T/run-$svc"; cp "$T/current" "$T/img-$svc"; cp "$T/want-hash" "$T/hash-$svc"; rm -f "$T/ok-$svc"
@@ -32,7 +33,7 @@ envval() { sed -n "s/^$1=//p" "$T/env" 2>/dev/null | tail -n 1; }   # the env fi
 say() { echo "say $*" >> "$T/calls"; }; info() { echo "info $*" >> "$T/calls"; }
 sleep() { :; }
 IMAGE=finlit-app HEALTH_WAIT_S=0 HEALTH_POLL_S=0 STATE="$T/state"
-eval "$(sed -n '/^ping_in()/,/^health_in()/p; /^wait_app() {/,/^}/p; /^HANDOFF_SETTLE_S=/,/^caddy_valid()/p' "$HERE/deploy.sh" | grep -v '^caddy_valid()')"
+eval "$(sed -n '/^ping_in()/,/^ready_in()/p; /^wait_app() {/,/^}/p; /^HANDOFF_SETTLE_S=/,/^caddy_valid()/p' "$HERE/deploy.sh" | grep -v '^caddy_valid()')"
 type handoff_app >/dev/null 2>&1 || { echo "FAIL  handoff_app not found in deploy.sh"; exit 1; }
 
 # set-up: app runs build OLD with settings H1 and answers; nothing else runs
@@ -100,4 +101,10 @@ rm -f "$T/env"
 # 10. app not running at all (a new server): started directly, no app-b
 start; echo NEW > "$T/current"; rm -f "$T/run-app" "$T/ok-app"; handoff_app; rc=$?
 ok "app not running: started directly" "0:up app" "$(echo "$rc:$(ups)")"
+
+# 11. readiness (round 2): each website container is waited for until /api/ping?ready=1 answers, after /api/health; a warming one is asked again
+start; echo NEW > "$T/current"; touch "$T/warming-app-b"; handoff_app; rc=$?
+ok "a warming app-b is asked again until ready, then the handover goes on" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
+ok "...ready is asked after health, before app is touched" "yes" "$(awk '/exec app-b .*ready/ {r=NR} /^dc up .* app$/ {a=NR} END {print (r && a && r < a) ? "yes" : "no"}' "$T/calls")"
+ok "...and the log says each container is warmed up and ready" "2" "$(grep -c 'warmed up and ready' "$T/calls")"
 exit $fail

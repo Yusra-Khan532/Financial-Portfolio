@@ -2,7 +2,12 @@
 #   a domain name  -> automatic HTTPS (certificate from Let's Encrypt, renewed by Caddy itself, plain http redirected to https)
 #   ":80"          -> plain http on whatever address the server has (use this until you own a domain)
 {
-	admin off
+	# The admin endpoint only as a socket file in Caddy's own config volume (no network port; no other container mounts it): deploy.sh hands a
+	# changed Caddyfile to the running Caddy through it (caddy reload), so a new Caddyfile goes live without closing the front door (11 Dec 2026).
+	admin unix//config/caddy-admin.sock
+	# When Caddy stops (a recreate, a reboot), requests in flight get 5 s to finish, then it exits: before, it waited for every open connection
+	# (Cloudflare keeps some open) until Docker killed it after 10 s, so the door stayed closed about 15 s (521s at 20:22 UTC on 11 Dec 2026).
+	grace_period 5s
 	# Cloudflare in front (free plan; owner approved 17 Nov 2026). A request that arrives FROM one of Cloudflare's published ranges
 	# (https://www.cloudflare.com/ips/) carries the visitor's real address in CF-Connecting-IP; only for those does {client_ip} take it. Anybody
 	# else (a visitor reaching the server directly, or before Cloudflare is switched on) is their own connecting address and a header they send is
@@ -49,9 +54,12 @@
 	# No gap during a deploy (11 Dec 2026). Two website containers can stand behind this: `app` (always there) and `app-b` (only while a deploy
 	# replaces `app`: deploy.sh handoff_app starts it on the new build, waits until it answers, then replaces `app`, then removes `app-b`).
 	#   lb_policy first     every visitor goes to `app` while it is available, else to `app-b`; nothing is split between two builds at rest.
-	#   health_*            Caddy asks /api/ping of each every 2 s (no database, no visitor count, no rate limit, any Host); `app-b` simply reads
-	#                       as down while it does not exist. Three misses in a row mark a container down, one answer marks it up again, so a
-	#                       slow moment of a busy website is never taken for a dead one.
+	#   health_*            Caddy asks /api/ping?ready=1 of each every 2 s (no database, no visitor count, no rate limit, any Host); `app-b`
+	#                       simply reads as down while it does not exist. Three misses in a row mark a container down, one answer marks it up
+	#                       again, so a slow moment of a busy website is never taken for a dead one. "?ready=1" (11 Dec 2026): a process that has
+	#                       just started answers 503 until its start-up warm-up is done (at most 60 s; backend/finlit/ready.py), so visitors
+	#                       reach it only when warm (the first handover deploy held them up to 14.5 s in a new process's warm-up). An older
+	#                       build ignores the query and answers 200.
 	#   fail_duration       passive check: a container that refuses a connection (it is stopping or not listening yet) is skipped for 5 s at once,
 	#                       and the request goes to the other one within the same attempt; nobody waits for the active check.
 	#   lb_try_duration     if neither answers (the first start of a new server, a migration that runs long), the request is held and tried again
@@ -62,7 +70,7 @@
 		lb_policy first
 		lb_try_duration 90s
 		lb_try_interval 250ms
-		health_uri /api/ping
+		health_uri /api/ping?ready=1
 		health_interval 2s
 		health_timeout 5s
 		health_fails 3
