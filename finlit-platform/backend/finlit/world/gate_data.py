@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.6"
+VERSION = "2026-12-11.7"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -50,7 +50,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "combined notice of filings", "frequently asked question", "frequently asked questions", "daily news", "factsheet", "questions and answers",
         "weekly trade focus", "trade policy review", "office space", "banknote", "banknotes", "recruitment", "vacancy", "vacancies", "tender for",
         "corrigendum", "addendum", "research paper", "working paper", "discussion paper", "study finds", "study links", "study shows", "researchers", "imes dps", "sanctions action notice",
-        "news by", "world in brief", "dispatch"), False),
+        "news by", "world in brief", "data recap", "dispatch"), False),
     ("visit", "a visit or a meeting", (
         "visits", "visit to", "visited", "s visit", "nation visit", "on a visit", "state visit", "official visit", "tours", "toured", "on the road in", "calls on",
         "courtesy call", "meets", "met with", "meeting with", "holds meeting", "chairs meeting", "chairs review", "review meeting", "reviews progress",
@@ -129,7 +129,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "what you should know", "what investors need to know", "some facts to know", "here s what a",
         "could end its", "commentaries", "i m buying", "i m selling", "millionaire maker", "worth buying", "outperforms competitors",
         "underperforms competitors", "than broader market", "stock moves", "outpaces stock market", "lags stock market", "trails stock market",
-        "bargain", "good upside", "too expensive", "could be worth", "i d own", "one stock", "stock i d", "worth owning", "has the edge", "makes sense",
+        "bargain", "good upside", "too expensive", "could be worth", "i d own", "one stock", "stock i d", "worth owning", "has the edge", "makes sense", "which metal", "a boost for",
         "which stock", "recovery still possible"),
      False),
     ("analyst-call", "an analyst's call or rating on a share", (
@@ -143,7 +143,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "stocks delivered", "do you own any", "close above their", "close below their", "above their vwaps", "200 dma", "50 dma", "rsi trending",
         "positive breakout", "negative breakout", "forward upside", "stocks to buy", "stocks to watch", "picks for", "top picks", "short interest"), False),
     ("quote-page", "a share-price quote page", ("stock price and quote", "price and quote", "stock forum", "forum discussion",
-                                                "historical prices", "stock quote", "live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
+                                                "historical prices", "stock quote", "sec filings", "live nse", "stock price chart", "share price live", "share price today live", "stock price today live",
                                                 "stock price and data", "stock price quote", "share price and news", "options chain", "stock forecasts", "stock forecast"),
      False),
     ("crypto", "a crypto-asset market item", ("bitcoin", "btc", "crypto", "cryptocurrency", "cryptocurrencies", "ethereum", "solana",

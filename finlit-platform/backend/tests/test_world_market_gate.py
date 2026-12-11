@@ -293,6 +293,14 @@ def test_rules_6_us_prints_trading_plans_and_campaigns(reader):
     assert reader("Retail inflation eases to 3.1% in November", india=True)["kept"]
 
 
+def test_rules_7_filings_pages_recaps_and_which_metal(reader):
+    """Rules 2026-12-11.7 (real headlines of 11 Dec 2026)."""
+    assert reader("UWTU - REX 3x Long Crude Oil No K-1 ETNs Latest SEC Filings")["notice"] == "quote-page"
+    assert not reader("Data recap: US Fed hike, agriculture census, an airline's woes", india=True)["kept"]
+    assert not reader("Gold vs silver after Fed rate hike: Which metal faces greater downside risk", india=True)["kept"]
+    assert not reader("Oil Prices Stay High: A Boost for ConocoPhillips' Operations?")["kept"]
+
+
 def test_a_sector_the_headline_names_leads_the_chips():
     """The owner: a China chip-curbs story leads with IT and electronics, not the tariff's textiles; the strongest rule comes next."""
     d = MG.decide(["US tariffs and new China curbs hit chipmakers"], [], [{"code": "us-tariffs", "score": 0.9}])
