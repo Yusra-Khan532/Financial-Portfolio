@@ -7,7 +7,7 @@
 from pathlib import Path
 
 import httpx
-import orjson
+import json
 import pytest
 
 from finlit import seasonality as S
@@ -190,7 +190,7 @@ async def api(store, monkeypatch):  # noqa: F811
 async def test_the_three_endpoints_are_public_cached_and_answer_from_one_saved_build(api, store):
     r = await api.get("/api/markets/seasonality", params={"codes": "nifit,NIF500"})
     assert r.status_code == 200 and "public" in r.headers["cache-control"]
-    body = orjson.loads(r.content)
+    body = json.loads(r.content)
     assert [x["code"] for x in body["indices"]] == ["NIFIT", "NIF500"]
     it = body["indices"][0]
     assert it["stats"][0]["avg"] == 3.0 and it["stats"][0]["n"] == 3 and it["so_far"]["to"] == "2025-03-14"
@@ -201,9 +201,9 @@ async def test_the_three_endpoints_are_public_cached_and_answer_from_one_saved_b
     assert n == len(S.CATALOG)                                                  # every index read once ...
     assert await store.redis.get(S.KEY)                                         # ... and the build saved for everyone
     r2 = await api.get("/api/markets/seasonality/rank", params={"month": 1})
-    assert r2.status_code == 200 and [x["code"] for x in orjson.loads(r2.content)["rows"]] == ["NIFIT", "NIFBAN"]
+    assert r2.status_code == 200 and [x["code"] for x in json.loads(r2.content)["rows"]] == ["NIFIT", "NIFBAN"]
     r3 = await api.get("/api/markets/cycles")
-    assert r3.status_code == 200 and orjson.loads(r3.content)["current"] == "2025"
+    assert r3.status_code == 200 and json.loads(r3.content)["current"] == "2025"
     assert len(api.calls) == n                                                  # the second and third answers came from the saved build
 
 
