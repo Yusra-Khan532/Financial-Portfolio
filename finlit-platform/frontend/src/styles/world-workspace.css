@@ -1,0 +1,147 @@
+/* Global Desk Part 21 (task #650, docs/WORLD.md D125-D127): the terminal layout of /world (components/world/Workspace.tsx, WorkspacePanels.tsx,
+   pages/WorldDesk.tsx). Every class starts with wsx- (checked unused elsewhere), so nothing else on the site changes. Colours, corners, sizes and
+   shadows are the site's tokens (ui-tokens.css), so the dark theme is the same layout in its own colours, never an afterthought.
+   A computer, 1200 px and wider: the markets strip across the top, then feed | bar | reading pane | bar | rail, the feed and the rail sized by the
+   reader (--wsx-feed, --wsx-rail, set on the grid by WorldDesk.tsx). 900 to 1199 px: feed | bar | pane, the rail's panels in a row under them.
+   769 to 899 px: one column, the pane a sheet (the desk's own phone rules). 768 px and narrower: the World hub, one column, with bottom tabs that
+   sit above the site's own bottom bar (flh.css, 760 px and narrower) and move the Tools button (mobile-app.css) above themselves. No two-column
+   grid on a phone. Compact density tightens the rows and the panels. */
+
+.wrap.wsx { --wsx-gap: 12px; --wsx-tabs-h: 56px; }
+@media (min-width: 1200px) { .wrap.wsx:not(.wsx-hub) { max-width: 1640px; } }
+
+/* ---- the toolbar ---- */
+.wsx-bar { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.wsx-seg { position: relative; display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1); overflow: hidden; }
+.wsx-seg-l { padding: 0 8px 0 12px; font-size: var(--fs-12); font-weight: var(--ui-fw-semibold); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.wsx-seg button { min-height: 32px; padding: 4px 12px; border: 0; border-left: 1px solid var(--border); background: transparent; color: var(--text); font-size: var(--fs-13); cursor: pointer; }
+.wsx-seg button[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); font-weight: var(--ui-fw-semibold); }
+.wsx-seg button:focus-visible, .wsx-btn:focus-visible, .wsx-split:focus-visible, .wsx-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wsx-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill);
+  background: var(--s1); color: var(--text); font-size: var(--fs-13); cursor: pointer; }
+.wsx-btn:hover, .wsx-seg button:hover { background: color-mix(in srgb, var(--text) 6%, var(--s1)); }
+.wsx-seg button[aria-pressed="true"]:hover { background: var(--ui-on-bg); }
+.wsx-langnote { margin: 8px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* ---- the markets strip ---- */
+.wsx-strip { margin-top: 12px; min-width: 0; }
+.wsx-strip:focus, .wsx-panel:focus, .wdk-feed:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wsx-mk { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.wsx-mk-t { position: relative; flex: 0 0 172px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "l l" "v d" "line line" "s s"; gap: 2px 8px; align-items: baseline;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); min-width: 0; }
+.wsx-mk-l { grid-area: l; font-size: var(--fs-12); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wsx-mk-v { grid-area: v; font-size: var(--fs-14); font-weight: var(--ui-fw-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wsx-mk-d { grid-area: d; font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.wsx-up { color: var(--gain); }
+.wsx-down { color: var(--loss); }
+.wsx-mk-t .wmk-line { grid-area: line; width: 100%; height: 20px; overflow: visible; }
+.wsx-mk-t .wmk-line path { fill: none; stroke: var(--muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wsx-mk-t .wmk-line-up path { stroke: var(--gain); }
+.wsx-mk-t .wmk-line-down path { stroke: var(--loss); }
+.wsx-mk-s { grid-area: s; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wsx-mk-stack { flex-direction: column; overflow: visible; }
+.wsx-mk-stack .wsx-mk-t { flex: none; }
+.wsx-asof { margin: 6px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* ---- the columns ---- */
+.wsx-split { display: none; }
+.wsx-rail { display: grid; gap: var(--wsx-gap); min-width: 0; align-content: start; }
+@media (min-width: 900px) {
+  .wsx .wdk-grid.wsx-cols { grid-template-columns: minmax(300px, var(--wsx-feed)) 10px minmax(300px, 1fr); column-gap: 4px; row-gap: var(--wsx-gap); }
+  .wsx .wsx-cols > .wsx-split-rail { display: none; }
+  .wsx .wsx-cols > .wsx-rail { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .wsx-split { display: block; position: relative; align-self: stretch; min-height: 120px; cursor: col-resize; touch-action: none; border-radius: var(--ui-r-pill); }
+  .wsx-split span { position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; border-radius: var(--ui-r-pill); background: var(--border); }
+  .wsx-split:hover span, .wsx-split:focus-visible span { background: var(--gold); }
+}
+@media (min-width: 1200px) {
+  .wsx .wdk-grid.wsx-cols { grid-template-columns: minmax(320px, var(--wsx-feed)) 10px minmax(320px, 1fr) 10px minmax(220px, var(--wsx-rail)); }
+  .wsx .wsx-cols > .wsx-split-rail { display: block; }
+  .wsx .wsx-cols > .wsx-rail { grid-column: auto; grid-template-columns: minmax(0, 1fr); position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto;
+    scrollbar-width: thin; }
+}
+
+/* ---- a panel of the rail (and of the hub) ---- */
+.wsx-panel { padding: 12px 14px; min-width: 0; display: grid; gap: 6px; align-content: start; }
+.wsx .wsx-panel-h { margin: 0; font-family: var(--font-sans); font-size: var(--ui-fs-h3); font-weight: var(--ui-fw-semibold); line-height: var(--lh-16); }
+.wsx-skel { height: 96px; }
+.wsx-sub { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wsx-why { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wsx-full { margin: 2px 0 0; font-size: var(--fs-13); }
+.wsx-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.wsx-list li { display: grid; gap: 1px; padding: 6px 0; border-top: 1px solid var(--border); font-size: var(--fs-13); line-height: var(--lh-13); min-width: 0; }
+.wsx-list li:first-child { border-top: 0; }
+.wsx-when { font-size: var(--fs-12); font-variant-numeric: tabular-nums; color: var(--muted); }
+.wsx-what { color: var(--text); overflow-wrap: anywhere; }
+.wsx-what b { font-weight: var(--ui-fw-semibold); }
+.wsx-meta { font-size: var(--fs-12); color: var(--muted); }
+.wsx-line { font-size: var(--fs-13); color: var(--muted); }
+.wsx-pick { display: flex; align-items: center; gap: 8px; font-size: var(--fs-12); color: var(--muted); }
+.wsx-pick select { min-width: 0; max-width: 100%; flex: 1; min-height: 32px; padding: 2px 8px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl);
+  background: var(--s1); color: var(--text); font-size: var(--fs-13); }
+/* the sparkline (Sparkline.tsx) draws with world.css's wd-spark classes on the Sources page; the workspace does not load that whole file, so the
+   same few rules are scoped here */
+.wsx-panel .wsx-spark, .wsx-hubp .wsx-spark { margin: 0; display: grid; gap: 2px; }
+.wsx-spark svg { display: block; width: 100%; height: 40px; }
+.wsx-spark .wd-spark-bar { fill: color-mix(in srgb, var(--gold) 45%, transparent); }
+.wsx-spark .wd-spark-0 { fill: var(--border); }
+.wsx-spark .wd-spark-last { fill: var(--gold); }
+.wsx-spark figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* ---- the keys list ---- */
+.wsx-scrim { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: 16px; background: var(--ov-backdrop); }
+.wsx-dlg { width: min(480px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--r-card);
+  background: var(--s1); color: var(--text); box-shadow: var(--ui-pop-shadow); }
+.wsx-dlg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.wsx .wsx-dlg-top h2 { margin: 0; font-size: var(--ui-fs-h3); }
+.wsx-keys { width: 100%; border-collapse: collapse; }
+.wsx-keys th, .wsx-keys td { padding: 6px 4px; border-top: 1px solid var(--border); font-size: var(--fs-13); text-align: left; vertical-align: middle; }
+.wsx-keys th { width: 42%; font-weight: var(--ui-fw-regular); white-space: nowrap; }
+.wsx-dlg-note { margin: 10px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* ---- compact density ---- */
+.wsx-compact .wdk-t td { padding: 5px 8px; }
+.wsx-compact .wdk-t thead th { padding: 5px 8px; }
+.wsx-compact .wdk-h { font-size: var(--fs-13); }
+.wsx-compact .wdk-line { -webkit-line-clamp: 1; font-size: var(--fs-12); }
+.wsx-compact .wdk-ents { display: none; }
+.wsx-compact .wdk-c-out b { font-size: var(--fs-14); }
+.wsx-compact .wsx-panel { padding: 8px 10px; gap: 4px; }
+.wsx-compact .wsx-list li { padding: 4px 0; font-size: var(--fs-12); }
+.wsx-compact .wsx-mk-t { flex-basis: 148px; padding: 6px 8px; }
+.wsx-compact .wsx-mk-s, .wsx-compact .wsx-mk-t .wmk-line { display: none; }
+.wsx-compact .wdk-pane { padding: 12px; }
+
+/* ---- the phone: the World hub ---- */
+@media (max-width: 768px) {
+  .wsx-hub .wsx-bar { gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 2px; }
+  .wsx-hub .wsx-bar::-webkit-scrollbar { display: none; }
+  .wsx-hub .wsx-seg { flex: none; }
+  .wsx-hub .wsx-seg-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wsx-hub .wsx-seg button:first-of-type { border-left: 0; }
+  .wsx-hub .wsx-seg button { min-height: var(--ui-ctl-h); }
+  .wsx-hubp { margin-top: 12px; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .wsx-hubp .wsx-panel-h { margin-top: 10px; }
+  .wsx-disc { margin: 8px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+  .wsx-hub .wsx-mk-t { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "l v d" "s s s"; }
+  .wsx-hub .wsx-mk-t .wmk-line { display: none; }
+  .wsx-mk-stack .wsx-mk-s { white-space: normal; }
+  /* the tabs: in the page's flow, stuck to the foot of the screen above the site's bottom bar; at the page's end they sit after the content, never
+     over it or the footer */
+  .wsx-tabs { position: sticky; bottom: calc(var(--ui-bar-h) + 1px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray) - 1); margin: 16px 0 0;
+    padding: 0 6px; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--ui-pop-shadow); }
+  .wsx-tabs [role="tablist"] { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .wsx-tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--wsx-tabs-h); padding: 4px 2px; border: 0;
+    background: transparent; color: var(--muted); font-size: var(--fs-12); line-height: var(--lh-12); cursor: pointer; }
+  .wsx-tabs button[aria-selected="true"] { color: var(--text); font-weight: var(--ui-fw-semibold); box-shadow: inset 0 2px 0 var(--gold); }
+  .wsx-tabs svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .wsx-tabs span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* the site's Tools button and its list rise above the tabs while the hub is on screen */
+  html:has(.wsx-tabs) .ma-fab { bottom: calc(var(--ui-bar-h) + var(--wsx-tabs-h, 56px) + 16px + env(safe-area-inset-bottom, 0px)); }
+  html:has(.wsx-tabs) .ma-fabp { bottom: calc(var(--ui-bar-h) + var(--wsx-tabs-h, 56px) + 16px + 48px + 10px + env(safe-area-inset-bottom, 0px)); }
+  .wsx-hub .wdk-sheet { z-index: calc(var(--z-modal) + 1); }
+}
+@media (min-width: 761px) and (max-width: 768px) {
+  .wsx-tabs { bottom: env(safe-area-inset-bottom, 0px); }
+}
+@media print { .wsx-tabs, .wsx-bar, .wsx-split, .wsx-scrim { display: none !important; } }

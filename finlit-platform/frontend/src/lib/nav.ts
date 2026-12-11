@@ -157,7 +157,8 @@ export function menuMatch(q: string, it: NavItem, g?: { title: string }): boolea
 export type HeaderGroup = NavGroup & { /** the soft green box (Research: Sectors) */ highlight?: boolean; /** its small pill ("Moved here from Markets") */ badge?: string };
 export type HeaderMenu = { id: string; label: string; /** the panel's one-liner, shown in its footer line */ line: string; /** panel width in px */ width: number;
   /** the panel's left edge from its button's (kept inside the window) */ left: number; cols: HeaderGroup[][];
-  /** Markets: the panel's footer points to the sector pages' new place */ movedOut?: boolean; plans?: boolean };
+  /** Markets: the panel's footer points to the sector pages' new place */ movedOut?: boolean; plans?: boolean;
+  /** task #651: only More shows the drop-down arrow beside its name; the other six menus show their name alone, on every page */ arrow?: boolean };
 const hg = (id: string, o: Partial<HeaderGroup> = {}): HeaderGroup => ({ ...titled(id), ...o });
 
 /** header-menus.json's Mutual Fund Score: the score of every fund, read on Mutual funds (its json address, /funds, the page that shows it). It is a
@@ -180,7 +181,7 @@ export const HEADER_MENUS: HeaderMenu[] = [
   { id: "news", label: "Results & news", line: G("news").line, width: 430, left: -8, cols: [[hg("news")]] },
   { id: "funds", label: "MF & ETF", line: "Find, screen and compare mutual funds and ETFs", width: 430, left: -8, cols: [[withScore(hg("funds"))]] },
   { id: "plans", label: "Plans", line: "Free works today. Paid plans, and their prices, arrive at launch.", width: 900, left: -330, cols: [], plans: true },
-  { id: "more", label: "More", line: "Learn, apps and add-ons, and about FinLit", width: 900, left: -540, cols: [[hg("learn")], [hg("apps")], [ABOUT]] },
+  { id: "more", label: "More", line: "Learn, apps and add-ons, and about FinLit", width: 900, left: -540, cols: [[hg("learn")], [hg("apps")], [ABOUT]], arrow: true },
 ];
 /** The plans page: the Plans menu's own address (task #553: "Pricing" is called "Plans" everywhere). */
 export const PLANS_PAGE: NavItem = i("/plans", "Plans", "Free, Mutual Fund + ETF, Equity Portfolio, Gold and Platinum", "crown");

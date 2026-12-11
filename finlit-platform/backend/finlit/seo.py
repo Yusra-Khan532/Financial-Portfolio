@@ -108,6 +108,9 @@ PUBLIC: Dict[str, Page] = {
     # (a method figure, never a market claim) and the corrections log. Public and indexed.
     "world/methodology": Page("Global Desk Methodology and Corrections | FinLit", "How FinLit's Global Desk forms stories, tags world drivers and links them to India; each lane with its delay and as-of time; the gold set's scores; corrections.",
                               "Methodology and corrections", "How the Global Desk forms stories, tags them and links them to India, how fresh each lane is, how accurately its tags match a labelled gold set, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
+    # task #621 part D (pack 03): Seasonality and cycles under Markets, public index figures with their source (behind p1_season, on from migration 210)
+    "markets/seasonality": Page("Seasonality and Cycles: Indian Indices by Month | FinLit", "How each Indian index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership turned. Not a forecast.",
+                                "Seasonality and cycles", "Month-by-month returns of Indian indices, sectors and themes, which sectors led in which months, and how leadership turned year to year. It describes the past; it is not a forecast.", "Seasonality and cycles"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
@@ -150,6 +153,8 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
            "world/brief",     # Global Desk India pre-open brief and evening wrap (task #641, Part 11): members only, behind the world_desk switch
            "world/sectors",   # Global Desk sector heat and analog explorer (task #642, Part 17): behind the world_desk switch and the Gold tier, never indexed
+           "world/alerts",    # Global Desk saved feeds, alerts and preferences (task #648, Part 19): members only, behind world_desk and world_alerts
+           "world/digest",    # Global Desk exposure digest (task #648, Part 19): a member's own digest, never indexed
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
 PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)

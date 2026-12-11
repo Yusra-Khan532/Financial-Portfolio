@@ -6,7 +6,7 @@
 // Indian sectors and shares it reaches as links (Reaches, components/world/ReadingPane.tsx). Keys: "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. On a phone the table is one column and the pane a full-screen
 // sheet. Behind the world_desk switch for members (403 desk_closed and the "not open yet" card), always open to administrators.
 // Data: lib/worldDesk.ts. Styles: styles/world-desk.css (wdk-). Describes; never advises.
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { ImpactCard } from "../components/world/ImpactCard";
@@ -15,15 +15,23 @@ import { useMedia } from "../components/header/shared";
 import { useAuthMaybe } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { watch } from "../lib/watchlist";
+import { portfolio } from "../lib/portfolio";
+import { SaveFeedControl } from "../components/world/SavedFeeds";
+import { heldSymbols } from "../lib/worldAlerts";
 import { useWorldStatus, useWorldWire, type WireItem } from "../lib/world";
 import {
-  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, IMPORTANCE_NOTE, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
-  type DeskCounts, type DeskStory, type ListKey,
+  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, IMPORTANCE_NOTE, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, goPanel, listOf, toggle, useDeskCounts,
+  useDeskStories, type DeskCounts, type DeskStory, type GoPanel, type ListKey,
 } from "../lib/worldDesk";
+import { WorldTContext, makeT, useI18n, useWorldLang, useWorldT } from "../lib/worldI18n";
+import {
+  HubTabs, KeysDialog, LIMITS, Panels, Splitter, WhenVisible, WorkspaceBar, hubTab, useDensity, useSizes, type HubTab,
+} from "../components/world/Workspace";
 import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world-desk.css";
 
 const PHONE = "(max-width: 899px)";
+const HUB = "(max-width: 768px)";        // Part 21 (task #650, D126): the World hub with bottom tabs
 const SYMBOL = /^[A-Z0-9][A-Z0-9&_.-]{0,19}$/;
 const GROUP_LABEL: Record<ListKey, string> = { market: "Market", corporate: "Corporate activity", country: "Country", outlet: "Provider", driver: "Driver",
   sector: "Indian sector", lang: "Language", tagged: "Matched driver", reach: "Sector reached" };
@@ -55,9 +63,9 @@ function ChipButton({ on, n, label, onClick }: { on: boolean; n?: number; label:
   );
 }
 
-function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym }: {
+function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym, hold, setHold, holdSize }: {
   params: URLSearchParams; set: (p: URLSearchParams) => void; counts?: DeskCounts; wl: boolean; setWl: (v: boolean) => void; signedIn: boolean;
-  wlSize: number; sym: string; setSym: (v: string) => void;
+  wlSize: number; sym: string; setSym: (v: string) => void; hold: boolean; setHold: (v: boolean) => void; holdSize: number;
 }) {
   const [draft, setDraft] = useState(sym);
   useEffect(() => setDraft(sym), [sym]);
@@ -95,9 +103,12 @@ function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym
       <div className="wdk-fg" role="group" aria-label="Watchlist">
         <span className="wdk-fg-l">Watchlist</span>
         <div className="wdk-fg-chips">
-          {signedIn ? (wlSize ? <ChipButton on={wl} label={`My watchlists (${wlSize} ${wlSize === 1 ? "stock" : "stocks"})`} onClick={() => setWl(!wl)} />
-            : <span className="wdk-fg-none">Your watchlists are empty. <Link to="/watchlist">Add stocks to a watchlist</Link></span>)
-            : <span className="wdk-fg-none"><Link to="/login?next=%2Fworld">Sign in</Link> to see stories about the stocks on your watchlists.</span>}
+          {signedIn ? (<>
+            {wlSize ? <ChipButton on={wl} label={`My watchlists (${wlSize} ${wlSize === 1 ? "stock" : "stocks"})`} onClick={() => setWl(!wl)} />
+              : <span className="wdk-fg-none">Your watchlists are empty. <Link to="/watchlist">Add stocks to a watchlist</Link></span>}
+            {holdSize ? <ChipButton on={hold} label={`My holdings (${holdSize} ${holdSize === 1 ? "stock" : "stocks"})`} onClick={() => setHold(!hold)} />
+              : <span className="wdk-fg-none">No shares in your <Link to="/holdings">equity portfolio</Link> yet.</span>}{/* task #648: Part 19 */}
+          </>) : <span className="wdk-fg-none"><Link to="/login?next=%2Fworld">Sign in</Link> to see stories about the stocks on your watchlists and holdings.</span>}
         </div>
       </div>
       <form className="wdk-fg" role="group" aria-label="Instrument" onSubmit={(e) => { e.preventDefault(); const v = draft.trim().toUpperCase(); setSym(SYMBOL.test(v) ? v : ""); }}>
@@ -117,9 +128,9 @@ function Filters({ params, set, counts, wl, setWl, signedIn, wlSize, sym, setSym
   );
 }
 
-function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
+function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ, hold, setHold }: {
   params: URLSearchParams; set: (p: URLSearchParams) => void; counts?: DeskCounts; wl: boolean; setWl: (v: boolean) => void; sym: string; setSym: (v: string) => void;
-  clearQ: () => void;
+  clearQ: () => void; hold: boolean; setHold: (v: boolean) => void;
 }) {
   const names = useMemo(() => {
     const m = new Map<string, string>([["country:TOP20", "Top 20 economies"]]);
@@ -140,6 +151,7 @@ function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
   if (params.get("official")) chips.push({ key: "off", label: "Official releases only", drop: drop("official") });
   if (params.get("q")) chips.push({ key: "q", label: `"${params.get("q")}"`, drop: () => { clearQ(); drop("q")(); } });
   if (wl) chips.push({ key: "wl", label: "My watchlists", drop: () => setWl(false) });
+  if (hold) chips.push({ key: "hold", label: "My holdings", drop: () => setHold(false) });
   if (sym) chips.push({ key: "sym", label: sym, drop: () => setSym("") });
   if (!chips.length) return null;
   return (
@@ -151,6 +163,8 @@ function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
 }
 
 function Row({ s, sel, onOpen, now }: { s: DeskStory; sel: boolean; onOpen: () => void; now: number }) {
+  const t = useWorldT();
+  const drv = s.driver ? t.driver(s.driver.code, s.driver.name) : "";
   return (
     <tr className={`wdk-row${sel ? " wdk-on" : ""}`} aria-selected={sel} data-id={s.id} onClick={onOpen}>
       <td className="wdk-c-time fp-l"><time dateTime={s.lastSeen} title={s.lastSeenFull}>{s.lastSeenText}</time><span>{ago(s.lastSeen, now)}</span></td>
@@ -162,7 +176,7 @@ function Row({ s, sel, onOpen, now }: { s: DeskStory; sel: boolean; onOpen: () =
         <p className="wdk-src">{s.lead.outlet}</p>
       </td>
       <td className="wdk-c-out"><b>{s.outlets}</b><span>{s.outlets === 1 ? "outlet" : "outlets"}</span>{s.official && <span className="wdk-pill wdk-pill-off">Official</span>}</td>
-      <td className="wdk-c-drv">{s.driver ? <span className="wdk-tag" title={s.driver.name}>{s.driver.name}</span> : <span className="wdk-dash" aria-label="No driver">—</span>}</td>
+      <td className="wdk-c-drv">{s.driver ? <span className="wdk-tag" title={drv} lang={drv !== s.driver.name ? "hi" : undefined}>{drv}</span> : <span className="wdk-dash" aria-label="No driver">—</span>}</td>
       <td className="wdk-c-imp"><ImportanceMark s={s} /></td>
     </tr>
   );
@@ -176,12 +190,25 @@ export function WorldDeskPage() {
   const auth = useAuthMaybe();
   const signedIn = !!auth?.user;
   const phone = useMedia(PHONE);
+  const hub = useMedia(HUB);
   const open = status.isError || !!status.data?.desk;
+  // Part 21 (task #650): the workspace's choices (density, panel sizes, language), the keys list and the phone hub's tab
+  const [lang, setLang] = useWorldLang();
+  const i18n = useI18n(lang, !!status.data?.desk);
+  const T = useMemo(() => makeT(lang === "hi" ? i18n.data : null), [lang, i18n.data]);
+  const [density, setDensity] = useDensity();
+  const [sizes, setSize, resetSizes] = useSizes();
+  const [keysOpen, setKeysOpen] = useState(false);
+  const closeKeys = useCallback(() => setKeysOpen(false), []);
+  const gAt = useRef<number | null>(null);
+  const panel: HubTab = hub ? hubTab(params.get("panel")) : "desk";
 
   const wl = params.get("wl") === "1" && signedIn;
   const sym = SYMBOL.test(params.get("sym") || "") ? params.get("sym")! : "";
   const wlSyms = useMemo(() => [...new Set(watch.get().lists.flatMap((l) => l.symbols))], []);
-  const symbols = sym ? [sym] : wl ? wlSyms : [];
+  const hold = params.get("hold") === "1" && signedIn;            // task #648 (Part 19): "My holdings", the shares still held in the equity portfolio
+  const holdSyms = useMemo(() => heldSymbols(portfolio.get().holdings), []);
+  const symbols = sym ? [sym] : [...new Set([...(wl ? wlSyms : []), ...(hold ? holdSyms : [])])];
   const qs = apiQuery(params, symbols);
   const list = useDeskStories(open, qs);
   const counts = useDeskCounts(open, qs);
@@ -214,12 +241,32 @@ export function WorldDeskPage() {
     return () => clearTimeout(t);
   }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const setPanel = useCallback((p: HubTab) => patch({ panel: p === "desk" ? "" : p }), [patch]);
+  const go = useCallback((p: GoPanel) => {            // "g" then m, c, d or b: the hub's tab on a phone, the panel's box on a computer
+    if (hub) { setPanel(p); return; }
+    const el = p === "desk" ? (document.querySelector<HTMLElement>(".wdk-row.wdk-on .wdk-h") || document.getElementById("wdk-feed"))
+      : document.getElementById(`wsx-p-${p}`);
+    el?.scrollIntoView?.({ block: "nearest" });
+    el?.focus?.({ preventScroll: true });
+  }, [hub, setPanel]);
+
   useEffect(() => {
     if (closed) return;
     const onKey = (e: KeyboardEvent) => {
+      if (keysOpen) return;                             // the keys list answers its own Esc
+      const el = e.target as HTMLElement | null;
+      const typing = /^(input|textarea|select)$/i.test(el?.tagName || "") || !!el?.isContentEditable;
+      if (gAt.current != null && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== "Shift") {
+        const p = goPanel(gAt.current, Date.now(), e.key);
+        gAt.current = null;
+        if (p) { e.preventDefault(); go(p); return; }
+      }
       const k = deskKey(e);
       if (!k) return;
-      if (k === "search") { e.preventDefault(); search.current?.focus(); return; }
+      if (k === "go") { gAt.current = Date.now(); return; }
+      if (k === "help") { e.preventDefault(); setKeysOpen(true); return; }
+      // "/" belongs to the desk's own search here: the site's search (Layout.tsx, "/" anywhere else; Ctrl K still opens it) does not open too
+      if (k === "search") { e.preventDefault(); e.stopImmediatePropagation(); search.current?.focus(); return; }
       if (k === "filters") { e.preventDefault(); setShowFilters((v) => !v); return; }
       if (k === "close") {
         if (storyId) openStory(null);
@@ -238,82 +285,126 @@ export function WorldDeskPage() {
       }
       if (k === "open") { e.preventDefault(); openStory(stories[cursor]?.id ?? null); }
     };
-    addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
-  }, [closed, stories, cursor, storyId, showFilters, phone, openStory]);
+    addEventListener("keydown", onKey, true);           // first, before the site's own keys (Part 21, D127)
+    return () => removeEventListener("keydown", onKey, true);
+  }, [closed, stories, cursor, storyId, showFilters, phone, openStory, keysOpen, go]);
 
   const setWl = (v: boolean) => patch({ wl: v ? "1" : "", story: "" });
+  const setHold = (v: boolean) => patch({ hold: v ? "1" : "", story: "" });
   const setSym = (v: string) => patch({ sym: v, story: "" });
   const totals = list.data?.totals || counts.data?.totals;
   const preview = stories.find((s) => s.id === storyId);
   const nActive = activeCount(params, symbols.length);
   const sheet = phone && !!storyId;
+  const t = T.t;
+  const cols = { "--wsx-feed": `${sizes.feed}px`, "--wsx-rail": `${sizes.rail}px` } as CSSProperties;
+  const ready = !(status.isLoading || (open && list.isLoading && !closed)) && !closed && !(list.isError && !list.data);
+
+  const desk = status.isLoading || (open && list.isLoading && !closed) ? <div className="skeleton" style={{ height: 420 }} />
+    : closed ? (
+      <section className="card wdk-closed"><h2>The Global Desk is not open yet</h2>
+        <p>The desk groups world news into stories and ranks them for India. It opens with the rest of the Global Desk; the sources it will read are listed now.</p>
+        <Link className="btn" to="/world/sources">See the Global Desk sources</Link></section>)
+    : list.isError && !list.data ? <div className="formerr" role="alert">The Global Desk could not be loaded. Please try again shortly.</div>
+    : (<>
+      {!hub && (
+        <section id="wsx-p-markets" tabIndex={-1} className="wsx-strip" aria-label={t("panel.markets")}>{/* Part 21: the markets strip (Part 7, public) */}
+          <Suspense fallback={<div className="skeleton wsx-skel" aria-hidden="true" />}><Panels which="markets" open={open} /></Suspense>
+        </section>)}
+      <div className="wdk-bar">
+        <p className="wdk-upd">
+          {totals?.updatedText && <span className="wdk-upd-t">{totals.updatedText}</span>}
+          {totals && <span className="wdk-held-n" title={totals.heldBackText}><b>{totals.heldBack24h}</b> {totals.heldBack24h === 1 ? "tip headline" : "tip headlines"} held back in 24 hours</span>}
+          <Link className="wdk-brief" to="/world/brief">India pre-open brief <span aria-hidden="true">→</span></Link>{/* task #641: Part 11 */}
+          {signedIn && <Link className="wdk-brief" to="/world/alerts">Alerts and saved feeds <span aria-hidden="true">→</span></Link>}{/* task #648: Part 19 */}
+        </p>
+        <div className="wdk-tools">
+          <label className="wdk-search"><span className="sr-only">Search the stories</span>
+            <input ref={search} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("feed.search")} aria-keyshortcuts="/" maxLength={80} />
+            <kbd aria-hidden="true">/</kbd></label>
+          <button type="button" className="btn sm wdk-fbtn" aria-expanded={showFilters} aria-controls="wdk-filters" aria-keyshortcuts="Alt+Shift+F"
+            onClick={() => setShowFilters((v) => !v)}>{t("feed.filters")}{nActive ? ` (${nActive})` : ""}</button>
+          {signedIn && <SaveFeedControl params={params} />}{/* task #648: Part 19, saved feeds */}
+        </div>
+      </div>
+      <Breaking on={open} onOpen={(id) => openStory(id)} />
+      <div className="wdk-tabs" role="tablist" aria-label="Region">
+        {(counts.data?.tabs || []).map((tb) => (
+          <button key={tb.id} type="button" role="tab" aria-selected={tab === tb.id} onClick={() => patch({ tab: tb.id === "world" ? "" : tb.id, story: "" })}>
+            {tb.label}<span className="wdk-tab-n">{tb.n}</span></button>))}
+      </div>
+      {showFilters && <Filters params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} signedIn={signedIn} wlSize={wlSyms.length} sym={sym} setSym={setSym}
+        hold={hold} setHold={setHold} holdSize={holdSyms.length} />}
+      <Active params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} sym={sym} setSym={setSym} clearQ={() => setQ("")} hold={hold} setHold={setHold} />
+
+      <div className={`wdk-grid wsx-cols${storyId ? " wdk-has-pane" : ""}`} style={cols}>
+        <section id="wdk-feed" tabIndex={-1} className="card wdk-feed" aria-labelledby="wdk-feed-h">
+          <h2 id="wdk-feed-h" className="sr-only">{t("panel.feed")}</h2>
+          <p className="wdk-count" aria-live="polite">{list.data ? `${list.data.total} ${list.data.total === 1 ? "story" : "stories"}, most important for India first` : ""}</p>
+          {!stories.length ? <p className="wdk-none">{nActive || tab !== "world" ? "No story matches these filters in this time window. Remove a filter or widen the time." : "No stories yet: reports are grouped every ten minutes, and the first stories appear after the next run."}</p> : (
+            <table className="wdk-t">
+              <thead><tr><th scope="col" className="fp-l">{t("feed.time")}</th><th scope="col" className="fp-l">{t("feed.story")}</th><th scope="col">{t("feed.outlets")}</th><th scope="col">{t("feed.driver")}</th><th scope="col">{t("feed.importance")}</th></tr></thead>
+              <tbody>{stories.map((s, i) => <Row key={s.id} s={s} sel={i === cursor || s.id === storyId} now={now} onOpen={() => { setCursor(i); openStory(s.id); }} />)}</tbody>
+            </table>)}
+          {list.data && list.data.total > stories.length && <p className="wdk-more">Showing the first {stories.length} of {list.data.total}. Narrow the filters to see the others.</p>}
+        </section>
+        {!phone && <Splitter label={`${t("panel.feed")}: ${t("desk.resize")}`} value={sizes.feed} limits={LIMITS.feed} side="before" onChange={(v) => setSize("feed", v)} onReset={resetSizes} />}
+        {sheet ? (
+          <div className="wdk-sheet" role="dialog" aria-modal="true" aria-labelledby="wdk-pane-h">
+            <ReadingPane id={storyId!} preview={preview} onClose={() => openStory(null)} impact={<ImpactCard storyId={storyId!} heading={3} />} />
+          </div>
+        ) : !phone && (
+          <aside className="card wdk-pane" aria-label={t("panel.pane")}>
+            {storyId ? <ReadingPane id={storyId} preview={preview} onClose={() => openStory(null)} impact={<ImpactCard storyId={storyId} heading={3} />} />
+              : <p className="wdk-hint">{t("feed.hint")}</p>}
+          </aside>
+        )}
+        {!phone && <Splitter label={`${t("desk.workspace")}: ${t("desk.resize")}`} value={sizes.rail} limits={LIMITS.rail} side="after" onChange={(v) => setSize("rail", v)} onReset={resetSizes} />}
+        {!hub && (
+          <div className="wsx-rail">{/* Part 21: each panel loads when it comes into view, and asks its own route */}
+            <WhenVisible id="wsx-p-calendar" title={t("panel.calendar")}><Panels which="calendar" open={open} /></WhenVisible>
+            <WhenVisible id="wsx-p-heat" title={t("panel.heat")}><Panels which="heat" open={open} /></WhenVisible>
+            <WhenVisible id="wsx-p-tone" title={t("panel.tone")}><Panels which="tone" open={open} /></WhenVisible>
+            <WhenVisible id="wsx-p-brief" title={t("panel.brief")}><Panels which="brief" open={open} /></WhenVisible>
+          </div>)}
+      </div>
+      {!hub && <p className="wdk-keys">Keys: <kbd>/</kbd> search · <kbd>J</kbd> and <kbd>K</kbd> move · <kbd>O</kbd> or <kbd>Enter</kbd> opens · <kbd>G</kbd> then <kbd>M</kbd>, <kbd>C</kbd>, <kbd>D</kbd> or <kbd>B</kbd> goes to a panel · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> filters · <kbd>Esc</kbd> closes · <kbd>?</kbd> every key</p>}
+      <footer className="wdk-foot">
+        <p>{MEDIA_NOTE} {list.data?.note}</p>
+        <p>{AI_NOTE}</p>
+        <p>{IMPORTANCE_NOTE}</p>
+        <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
+      </footer>
+    </>);
+
+  const hubPanel = panel === "desk" ? desk : (
+    <section id="wsx-hub-panel" role="tabpanel" aria-labelledby={`wsx-tab-${panel}`} className="wsx-hubp">
+      <Suspense fallback={<div className="skeleton wsx-skel" aria-label={t("panel.loading")} />}>
+        {panel === "markets" ? <Panels which="markets" open={open} stack />
+          : panel === "drivers" ? (<>
+            <Panels which="drivers" open={open} />
+            <h2 className="wsx-panel-h">{t("panel.heat")}</h2><Panels which="heat" open={open} />
+            <h2 className="wsx-panel-h">{t("panel.tone")}</h2><Panels which="tone" open={open} />
+          </>)
+          : <Panels which={panel} open={open} />}
+      </Suspense>
+      <p className="wdk-disc wsx-disc">{withFixed(DISCLAIMER)}</p>
+    </section>);
 
   return (
-    <div className={`wrap wdk${sheet ? " wdk-sheet-on" : ""}`}>
-      <PageHeader plan="free" title="Global Desk" eyebrow="World news, ranked for India" description={DESK_LINE}
-        links={["/world/sources", "/world/drivers", "/world/calendar"]} learn={false} />
-      {status.data?.adminOnly && <p className="wdk-admin" role="note">Administrators only: members see the desk once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
-      {status.isLoading || (open && list.isLoading && !closed) ? <div className="skeleton" style={{ height: 420 }} />
-        : closed ? (
-          <section className="card wdk-closed"><h2>The Global Desk is not open yet</h2>
-            <p>The desk groups world news into stories and ranks them for India. It opens with the rest of the Global Desk; the sources it will read are listed now.</p>
-            <Link className="btn" to="/world/sources">See the Global Desk sources</Link></section>)
-        : list.isError && !list.data ? <div className="formerr" role="alert">The Global Desk could not be loaded. Please try again shortly.</div>
-        : (<>
-          <div className="wdk-bar">
-            <p className="wdk-upd">
-              {totals?.updatedText && <span className="wdk-upd-t">{totals.updatedText}</span>}
-              {totals && <span className="wdk-held-n" title={totals.heldBackText}><b>{totals.heldBack24h}</b> {totals.heldBack24h === 1 ? "tip headline" : "tip headlines"} held back in 24 hours</span>}
-              <Link className="wdk-brief" to="/world/brief">India pre-open brief <span aria-hidden="true">→</span></Link>{/* task #641: Part 11 */}
-            </p>
-            <div className="wdk-tools">
-              <label className="wdk-search"><span className="sr-only">Search the stories</span>
-                <input ref={search} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search stories" aria-keyshortcuts="/" maxLength={80} />
-                <kbd aria-hidden="true">/</kbd></label>
-              <button type="button" className="btn sm wdk-fbtn" aria-expanded={showFilters} aria-controls="wdk-filters" aria-keyshortcuts="Alt+Shift+F"
-                onClick={() => setShowFilters((v) => !v)}>Filters{nActive ? ` (${nActive})` : ""}</button>
-            </div>
-          </div>
-          <Breaking on={open} onOpen={(id) => openStory(id)} />
-          <div className="wdk-tabs" role="tablist" aria-label="Region">
-            {(counts.data?.tabs || []).map((t) => (
-              <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => patch({ tab: t.id === "world" ? "" : t.id, story: "" })}>
-                {t.label}<span className="wdk-tab-n">{t.n}</span></button>))}
-          </div>
-          {showFilters && <Filters params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} signedIn={signedIn} wlSize={wlSyms.length} sym={sym} setSym={setSym} />}
-          <Active params={params} set={set} counts={counts.data} wl={wl} setWl={setWl} sym={sym} setSym={setSym} clearQ={() => setQ("")} />
-
-          <div className={`wdk-grid${storyId ? " wdk-has-pane" : ""}`}>
-            <section className="card wdk-feed" aria-labelledby="wdk-feed-h">
-              <h2 id="wdk-feed-h" className="sr-only">Stories</h2>
-              <p className="wdk-count" aria-live="polite">{list.data ? `${list.data.total} ${list.data.total === 1 ? "story" : "stories"}, most important for India first` : ""}</p>
-              {!stories.length ? <p className="wdk-none">{nActive || tab !== "world" ? "No story matches these filters in this time window. Remove a filter or widen the time." : "No stories yet: reports are grouped every ten minutes, and the first stories appear after the next run."}</p> : (
-                <table className="wdk-t">
-                  <thead><tr><th scope="col" className="fp-l">Time (IST)</th><th scope="col" className="fp-l">Story</th><th scope="col">Outlets</th><th scope="col">Driver</th><th scope="col">Importance</th></tr></thead>
-                  <tbody>{stories.map((s, i) => <Row key={s.id} s={s} sel={i === cursor || s.id === storyId} now={now} onOpen={() => { setCursor(i); openStory(s.id); }} />)}</tbody>
-                </table>)}
-              {list.data && list.data.total > stories.length && <p className="wdk-more">Showing the first {stories.length} of {list.data.total}. Narrow the filters to see the others.</p>}
-            </section>
-            {sheet ? (
-              <div className="wdk-sheet" role="dialog" aria-modal="true" aria-labelledby="wdk-pane-h">
-                <ReadingPane id={storyId!} preview={preview} onClose={() => openStory(null)} impact={<ImpactCard storyId={storyId!} heading={3} />} />
-              </div>
-            ) : !phone && (
-              <aside className="card wdk-pane" aria-label="Reading pane">
-                {storyId ? <ReadingPane id={storyId} preview={preview} onClose={() => openStory(null)} impact={<ImpactCard storyId={storyId} heading={3} />} />
-                  : <p className="wdk-hint">Choose a story to read it here: FinLit's one-line summary, every outlet's report with its link, and the story's timeline.</p>}
-              </aside>
-            )}
-          </div>
-          <p className="wdk-keys">Keys: <kbd>/</kbd> search · <kbd>J</kbd> and <kbd>K</kbd> move · <kbd>Enter</kbd> opens · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> filters · <kbd>Esc</kbd> closes</p>
-          <footer className="wdk-foot">
-            <p>{MEDIA_NOTE} {list.data?.note}</p>
-            <p>{AI_NOTE}</p>
-            <p>{IMPORTANCE_NOTE}</p>
-            <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
-          </footer>
-        </>)}
-    </div>
+    <WorldTContext.Provider value={T}>
+      <div className={`wrap wdk wsx${sheet ? " wdk-sheet-on" : ""}${density === "compact" ? " wsx-compact" : ""}${hub ? " wsx-hub" : ""}`}>
+        <PageHeader plan="free" title="Global Desk" eyebrow="World news, ranked for India" description={DESK_LINE}
+          links={["/world/sources", "/world/drivers", "/world/calendar"]} learn={false} />
+        {status.data?.adminOnly && <p className="wdk-admin" role="note">Administrators only: members see the desk once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
+        {(ready || hub) && <WorkspaceBar density={density} setDensity={setDensity} lang={lang} setLang={setLang} onKeys={() => setKeysOpen(true)} onReset={resetSizes} hub={hub} />}
+        {T.lang === "hi" && <p className="wsx-langnote" lang="hi">{t("desk.langNote")}</p>}
+        {hub ? (<>
+          {panel === "desk" ? <div id="wsx-hub-panel" role="tabpanel" aria-labelledby="wsx-tab-desk">{desk}</div> : hubPanel}
+          <HubTabs tab={panel} onTab={setPanel} />
+        </>) : desk}
+        <KeysDialog open={keysOpen} onClose={closeKeys} />
+      </div>
+    </WorldTContext.Provider>
   );
 }

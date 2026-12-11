@@ -51,14 +51,16 @@ const KEY_FIGURE_QS = ["C.6.Q22", "C.5.Q18"];   // valuation ratios, then ROE / 
 /** Task #628: the conversation follows a new answer only while the reader is within this many pixels of the bottom. */
 const NEAR_END = 80;
 
-import { OPEN_AI, takePendingQuestion } from "./assistantEvents";
+import { ASK_CONTEXT, OPEN_AI, answeredContext, askContext, clearAskContext, takePendingQuestion, type AskContext } from "./assistantEvents";
+import { AskWorldBlock } from "./world/AskWorld";   // Global Desk Part 20 (task #649): FinLit AI opened about a world story, driver, heat map or links
+import { pageForAsk } from "../lib/worldAsk";
 import { AiCanCard, FixedReplyNote } from "../p1/ai/AiCard";   // task #621, pack 07: the can / cannot card and the fixed reply's line
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
     /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
     /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
@@ -68,7 +70,9 @@ type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "no
   /** task #349 PR 4: how the member is linked to the company ("You hold this", "In 2 of your funds" ...), shown on the answer */
   relation?: AskRelationTag[];
   /** task #349 fix C: what a written answer is about (meta.subject); the pinned company's tag, links and related questions only for a company answer */
-  subject?: AskSubject };
+  subject?: AskSubject;
+  /** Global Desk Part 20: a pre-answered story question's label (the impact card's, where it quotes one) */
+  tag?: string };
 type View = "home" | "segments" | "topic" | "company" | "chat" | "history" | "saved" | "funds" | "discovery";
 
 let indexPromise: Promise<SearchIndex> | null = null;
@@ -143,6 +147,11 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
 
   const [opened, setOpened] = useState(0);                 // task #640: bumps on every "open" event, so a question left with it is asked
   useEffect(() => { const o = () => { setOpen(true); setOpened((n) => n + 1); }; addEventListener(OPEN_AI, o); return () => removeEventListener(OPEN_AI, o); }, []);   // the "Ask FinLit AI" button in the header bar
+  // Global Desk Part 20 (task #649, D123): the world subject the panel was opened about (a story, a driver, sector heat, a page's global links), held
+  // only while the reader stays on the page they opened it from; a pre-answered question it was opened with is shown at once.
+  const [wctx, setWctx] = useState<AskContext | null>(() => askContext());
+  useEffect(() => { const f = () => setWctx(askContext()); addEventListener(ASK_CONTEXT, f); return () => removeEventListener(ASK_CONTEXT, f); }, []);
+  const worldCtx = wctx && wctx.from === loc.pathname ? wctx : null;
   useEffect(() => () => run.current?.abort(), []);   // task #349: a written answer stops with the panel
   // Task #565: a conversation is kept in this browser once its answer is complete, so a History click can open it as it was
   useEffect(() => { if (!busy) saveChat(chatId.current, msgs as SavedMsg[]); }, [msgs, busy]);
@@ -258,6 +267,13 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const typed = text.trim().length >= 2 && !text.includes(SECOND) ? searchListed(text, company, 5) : [];   // the typing box searches the listed questions
   const sgShow = sgOpen && text.trim().length >= 2 && !text.includes(SECOND);
   const keys = useSuggestKeys(suggestCount(typed), sgShow, (i) => pickRef.current(i), () => setSgOpen(false));   // a hook: before the return below
+  // Global Desk Part 20: a pre-answered story question the panel was opened with (from the reading pane or the story page) is shown at once
+  const pre = wctx?.answer;
+  useEffect(() => {
+    if (!pre) return;
+    answeredContext(); setBack(view); setView("chat");
+    setMsgs((m) => [...m, { role: "user", content: pre.q }, { role: "assistant", content: pre.a, ...(pre.cite ? { link: pre.cite } : {}), ...(pre.label ? { tag: pre.label } : {}) }]);
+  }, [pre]);   // eslint-disable-line react-hooks/exhaustive-deps
   // Task #640: a question a page opened the panel with (a doc's Ask on a section) is asked once the panel is open. Above the admin return so the hooks
   // keep their order; `ask` (below) exists by the time an effect runs, and the panel is not drawn on admin pages, so nothing is asked there.
   useEffect(() => { if (!open || loc.pathname.startsWith("/admin")) return; const q = takePendingQuestion(); if (q) void ask(q, "home"); }, [open, opened]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -309,11 +325,11 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         else if (e.type === "done") patch((m) => {
           const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) };
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
           ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
-      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: loc.pathname });   // task #614: the page asked from
+      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname) });   // task #614: the page asked from (Part 20: the world subject's page)
       const subj = about as AskSubject | null, sym = subj?.kind === "company" && subj.id ? subj.id : !subj ? company : null;
       if (done && words.startsWith(WITHDRAWN_START) && sym) void keyFigures(sym, mine);
     } catch (err) {
@@ -418,7 +434,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     if (q.needsSecondCompany) { setText(q.text); setPick((n) => n + 1); return; }   // the second company is the user's to name: nothing is sent yet
     void ask(q.text, view, company && /^C\./.test(q.id) && q.text.toUpperCase().includes(company) ? { id: q.id, sym: company } : undefined);
   };
-  const askPage = (q: string, a: string) => { setBack(view); setView("chat"); setMsgs((m) => [...m, { role: "user", content: q }, { role: "assistant", content: a }]); };
+  const askPage = (q: string, a: string, link?: { to: string; label: string }, tag?: string) => { setBack(view); setView("chat"); setMsgs((m) => [...m, { role: "user", content: q }, { role: "assistant", content: a, ...(link ? { link } : {}), ...(tag ? { tag } : {}) }]); };
+  const worldBlock = worldCtx && <AskWorldBlock ctx={worldCtx} onAnswer={(x) => askPage(x.q, x.a, x.cite, x.label)} onAsk={(q) => void ask(q, "home")}
+    onLeave={() => { clearAskContext(); }} />;
   const goBack = () => {
     if (view === "chat") { setView(back); return; }
     if (view === "company") { setView(pageCompany ? "home" : "segments"); return; }
@@ -549,6 +567,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
               <AiCanCard />{/* task #621, pack 07: under the greeting, above the ask box (p1_ai_card) */}
               {askBox}
               {/* task #305: the four questions about this page come right under the ask box, so they show without scrolling */}
+              {worldBlock}
               {pageFaq && <section className="aif-pq" aria-label="Questions about this page"><p className="aif-label">Questions about this page</p><ul className="aif-qs" aria-label={`Questions about ${pageFaq.title}`}>
                 {pageFaq.items.slice(0, 4).map((it) => <li key={it.q}><button type="button" className="aif-q" onClick={() => askPage(it.q, it.a)}><Icon name="chat" /><span>{it.q}</span><Icon name="arrow" /></button></li>)}</ul></section>}
               <ul className="aif-cats five" aria-label="What would you like to explore?">
@@ -564,6 +583,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
               <AiCanCard narrow />{/* task #621, pack 07 */}
               {askBox}
               {/* task #305: the four questions about this page come right under the ask box, so they show without scrolling */}
+              {worldBlock}
               {pageFaq && <section className="aif-pq" aria-label="Questions about this page"><p className="aif-label">Questions about this page</p><ul className="aif-qs" aria-label={`Questions about ${pageFaq.title}`}>
                 {pageFaq.items.slice(0, 4).map((it) => <li key={it.q}><button type="button" className="aif-q" onClick={() => askPage(it.q, it.a)}><Icon name="chat" /><span>{it.q}</span><Icon name="arrow" /></button></li>)}</ul></section>}
               <ul className="aif-cats five" aria-label="What would you like to explore?">
@@ -674,6 +694,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
                     <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}
                 {m.ai?.refusal && (m.ai.fixedNote || m.ai.fixed) && <FixedReplyNote note={m.ai.fixedNote} fixed={m.ai.fixed} />}
+                {m.role === "assistant" && (m.tag || (m.ai?.label && !m.ai.status && !m.ai.error)) && <p className="wak-tag">{m.tag || m.ai?.label}</p>}{/* Global Desk Part 20: D5's fixed label */}
                 {m.ai?.retry && i === msgs.length - 1 && !busy && <p className="aif-retry"><Button size="sm" onClick={() => retry(i, m.ai!.retry!)}>Ask again</Button></p>}
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}

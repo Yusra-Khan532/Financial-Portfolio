@@ -11412,6 +11412,10 @@ main .hh>#begin {
   font: 600 16px/1.3 var(--sans);
   color: var(--text);
 }
+/* task #631 H7: the alignment's mark sat alone at the right of the heading, where the other two cards show their number; it now leads the verdict,
+   as the Prism report's chip draws it (shape, then word). The rotated 12px square reaches 2.5px past its box, hence the 3px start. */
+.lp-sh2 .nx-al-b { display: flex; align-items: center; gap: 10px; }
+.lp-sh2 .nx-al-b .nx-dia { margin-left: 3px; }
 .lp-sh2 .nx-al-s {
   display: block;
   font: 400 13px/1.4 var(--sans);
@@ -11512,6 +11516,8 @@ main .hh>#begin {
   font: 600 14px/1.3 var(--sans);
   color: var(--text);
 }
+/* task #631 H6: "35 funds, same category and plan" left "plan" alone on a second line in a quarter-width column */
+.lp-sh2 .nx-facts dd { text-wrap: pretty; }
 @media (min-width:761px) {
   .lp-sh2 .nx-mf-in {
     grid-template-columns: 170px minmax(0,1fr);
@@ -11921,11 +11927,15 @@ main .hh>#begin {
 .lp-ex-a button:focus-visible{outline:2px solid var(--gain);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lp-ex-a button{transition:none}.lp-ex-a button:hover{transform:none!important}}
 
-/* Change 4: hero: "Start free" button + the sample report as a plain link */
-.hh-top .cta-row .lp-sample{display:inline-flex;align-items:center;gap:2px;font:600 var(--fs-16)/1.3 var(--sans);color:var(--gain);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gain) 35%,transparent);text-underline-offset:4px;padding:10px 4px;white-space:nowrap}
-.hh-top .cta-row .lp-sample:hover{text-decoration-color:var(--gain)}
-.hh-top .cta-row .lp-sample:focus-visible{outline:2px solid var(--gain);outline-offset:2px;border-radius:var(--ui-r-mark)}
+/* Change 4: hero: "Start free" button + the sample report as a plain link (task #631 H10: the closing section too) */
+:is(.hh-top,.lp-cta) .cta-row .lp-sample{display:inline-flex;align-items:center;gap:2px;font:600 var(--fs-16)/1.3 var(--sans);color:var(--gain);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gain) 35%,transparent);text-underline-offset:4px;padding:10px 4px;white-space:nowrap}
+:is(.hh-top,.lp-cta) .cta-row .lp-sample:hover{text-decoration-color:var(--gain)}
+:is(.hh-top,.lp-cta) .cta-row .lp-sample:focus-visible{outline:2px solid var(--gain);outline-offset:2px;border-radius:var(--ui-r-mark)}
 .hh-top .cta-row{align-items:center!important}
+/* task #631 H10: the closing section offers the sample report the same way as the hero (it was an outlined button without the arrow there) */
+.lp-cta .cta-row{align-items:center}
+@media (min-width:761px){.lp-cta .cta-row{gap:20px}}
+@media (max-width:760px){.lp-cta .cta-row{gap:4px}.lp-cta .cta-row .lp-sample{justify-content:center;font-size:var(--fs-14)}}
 @media (min-width:761px){.hh-top .cta-row{gap:20px!important}}
 @media (max-width:760px){.hh-top .cta-row{flex-direction:column!important;gap:4px!important}.hh-top .cta-row .lp-sample{display:inline-flex!important;justify-content:center;font-size:var(--fs-14)}}
 

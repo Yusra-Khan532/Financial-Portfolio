@@ -43,11 +43,11 @@ export const FD_PERSON_IDS = Object.keys(FD_PEOPLE) as FdPerson[];
 export const FD_TABS = ["all", "eq", "mf", "etf", "watch"] as const;
 
 /** The member's layout. `person` "own" once anything is changed by hand; `wide` lists the half sections made full width. */
-export type FdLayout = { person: FdPerson | "own"; order: FdId[]; hidden: FdId[]; wide: FdId[]; density: "compact" | "detailed"; explain: boolean; tab: (typeof FD_TABS)[number]; tour: boolean };
+export type FdLayout = { person: FdPerson | "own"; order: FdId[]; hidden: FdId[]; wide: FdId[]; density: "compact" | "detailed"; explain: boolean; tab: (typeof FD_TABS)[number]; tour: boolean; alertsOpen: boolean };
 
 export function fdPreset(k: FdPerson, tour = false): FdLayout {
   const p = FD_PEOPLE[k];
-  return { person: k, order: [...p.order], hidden: [...p.hide], wide: [], density: p.density, explain: p.explain, tab: p.tab, tour };
+  return { person: k, order: [...p.order], hidden: [...p.hide], wide: [], density: p.density, explain: p.explain, tab: p.tab, tour, alertsOpen: false };
 }
 export const FD_DEFAULT: FdLayout = fdPreset("long");
 
@@ -69,6 +69,7 @@ export function normaliseFdLayout(raw: unknown): FdLayout {
     explain: typeof r.explain === "boolean" ? r.explain : base.explain,
     tab: typeof r.tab === "string" && (FD_TABS as readonly string[]).includes(r.tab) ? (r.tab as FdLayout["tab"]) : base.tab,
     tour: r.tour === true,
+    alertsOpen: r.alertsOpen === true,   // task #616 (pack 03): Alerts left open
   };
 }
 
@@ -141,4 +142,9 @@ export const FD_SLOTS: Record<FdId, readonly string[]> = {
   global: ["globalmarkets"], heat: ["heatmap"], week: [], funds: [], income: [], screens: [], learn: ["learn"], tools: ["stress", "dcf", "commodities"],
 };
 /** Compact keeps each section's key card and leaves out the cards that add detail (Detailed shows them). */
+/** Task #616 (pack 01): the cards a section's own rebuilt card now draws. Your money's tabs (All, Equity, Mutual funds, ETFs, Watchlist) replace
+ *  "Your investments today" and the three glance cards; the section always shows (its tabs say when nothing is added yet). */
+export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new Set(["mystocks", "portfolio", "mfglance", "etfglance"]), week: new Set<string>(), alerts: new Set(["alerts"]),
+  /** pack 04: the three panels replace "Results today", "IPO open now", "Filings and news" and the old Results card */ news: new Set(["resultstoday", "ipos", "filings", "results"]),
+  /** pack 05: Dividends, a half card of its own (no older card sat here) */ income: new Set<string>() };
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);

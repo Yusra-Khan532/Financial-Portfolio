@@ -135,6 +135,13 @@
   --ui-crown-ink: #1c1a15;
 }
 
+/* Task #631 PL3: the plan table's Platinum and Equity Portfolio colour marks on the dark theme. #3e4a5c and #6b43b0 read 1.97:1 and 2.58:1 on the
+   dark page (#0d1b15); these are the header menu's dark plan colours (flh.css), 9.6:1 and 7.0:1. Used only under :root[data-theme="dark"]. */
+:root {
+  --ui-plan-platinum-dk: #aab6c8;
+  --ui-plan-equity-dk: #b79ae8;
+}
+
 /* Task #504 (Advanced stock screener, developer file 45, S13-S15): an open screen's crown drawn light on the gold badge and in the title's gold medallion
    (the selected "Top rated" tab's colours), and the table's depth cues (the frozen edge and the header, only once something is under them).
    Used only by styles/psx45.css. */

@@ -22,8 +22,8 @@ main .hh .hh-top.lp-fill{min-height:0!important;padding-bottom:28px!important}
 :root:has(main .hh>.hh-top){scroll-padding-top:var(--lp-top,0px)}
 main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 
-/* 2. Scroll to explore (the pack's 10px corner is the site's control radius; its 11.5px is the site's --ui-fs-11-5) */
-.hh-top .fl-cue{align-self:center;display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px;padding:6px 14px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--muted);font:600 var(--ui-fs-11-5)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+/* 2. Scroll to explore (the pack's 10px corner is the site's control radius; its 11.5px is 12px, the type scale's smallest: task #631 H3) */
+.hh-top .fl-cue{align-self:center;display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px;padding:6px 14px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--muted);font:600 var(--fs-12)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .hh-top .fl-cue:hover{color:var(--text)}
 .hh-top .fl-cue:focus-visible{outline:2px solid var(--gain);outline-offset:2px}
 .hh-top .fl-cue svg{animation:flCue 1.8s ease-in-out infinite}
@@ -68,7 +68,7 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 .lq-head .lq-p .lq-pr{margin:8px 0 0;gap:5px}
 .lq-head .lq-p .lq-pr .lq-py .lq-y1{font-weight:600}
 .lq-head .lq-p.k5 .lq-sub{margin:10px 0 0!important}
-.lq-head .lq-p .lq-sub em{padding:3px 9px;font-size:var(--ui-fs-11-5)}
+.lq-head .lq-p .lq-sub em{padding:3px 9px;font-size:var(--fs-12)}   /* task #631 H3: 11.5px was off the type scale */
 .lq-head .lq-p>small{margin-top:auto;padding-top:14px;font-size:var(--fs-12);color:var(--muted)}
 
 /* 5. Prices hidden until paid plans launch: the Launching soon pill (table, phone plan card, /plans' combined card) */
@@ -136,10 +136,8 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
   .fl-vm-go{justify-content:center}
 }
 
-/* Task #597 (Chinmay, 7 Dec 2026: "remove these arrows from the landing page"): on the landing page only, the six marked header menus (My
-   portfolio, Research, Markets, Results & news, MF & ETF, Plans) show their names without the drop-down arrow; More keeps its arrow (not marked).
-   The menus still open on hover, click and the keyboard. The :has() guard keeps it off every other page after the app moves on (this sheet stays loaded). */
-:root:has(main .hh>.hh-top) .flh .flh-mb:is([data-menu=mine],[data-menu=research],[data-menu=markets],[data-menu=news],[data-menu=funds],[data-menu=plans]) .flh-chev{display:none}
+/* Task #597's landing-only rule that hid six header arrows is gone: since task #651 (11 Dec 2026) the header leaves those arrows out on every page
+   (lib/nav.ts: only More has `arrow`). */
 
 /* Task #631 H8 (UI/UX audit, 9 Dec 2026: "In the plan table, the 'Go to dashboard' button in the Free column has no side padding; the text touches the
    pill edges"): the table's buttons keep 12px each side and wrap onto a second line inside the pill instead of reaching its edge. H11: a plan the member
@@ -151,3 +149,14 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 /* Task #631 DS5 (same cause elsewhere): the "New" badge is white 12px text on the dark theme's mint (#4fc08c), 2.27:1; the dark theme's text on
    its mint buttons (--action-on-primary, #0D1B15) reads 7.8:1 on it (AA needs 4.5:1). The light theme's badge already passes and is unchanged. */
 :root[data-theme="dark"] .lp-new{color:var(--action-on-primary)}
+/* Task #631 PL3: "Launching soon" was 11.5px; it is 12px, the type scale's smallest. In the table's header it keeps 6px sides and no extra letter
+   spacing (about 106px; 117px with its dot over 1180px), and from 1000px to 1099px it stays on one line: the plan columns there are 113-127px on the landing page
+   (six plans) and 130-147px on /plans. Under 1000px the columns are narrower and the wrap of the rule above stays. */
+.lq-pr-soon em{font-size:var(--fs-12)}
+.lq-head .lq-pr-soon em{padding:4px 6px;letter-spacing:0}
+@media (min-width:1000px) and (max-width:1099px){.lq-head .lq-pr-soon em{white-space:nowrap;max-width:none}}
+/* Task #631 PL3: Platinum's and Equity Portfolio's colour marks were 1.97:1 and 2.58:1 on the dark page; the header menu's dark plan colours */
+:root[data-theme="dark"] .lq-head .lq-p i[style*="3e4a5c"]{background:var(--ui-plan-platinum-dk)!important}
+:root[data-theme="dark"] .lq-head .lq-p i[style*="6b43b0"]{background:var(--ui-plan-equity-dk)!important}
+:root[data-theme="dark"] :is(.lq-pv, .lq-bun-pl span)[style*="3e4a5c"]{--pc:var(--ui-plan-platinum-dk)!important}   /* !important: the plan colour is set inline on the element */
+:root[data-theme="dark"] :is(.lq-pv, .lq-bun-pl span)[style*="6b43b0"]{--pc:var(--ui-plan-equity-dk)!important}

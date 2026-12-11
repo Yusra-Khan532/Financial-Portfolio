@@ -11,6 +11,9 @@ import { withFixed } from "../../lib/pageDisclaimer";
 import { EFFECT_MARK } from "../../lib/worldDrivers";
 import { pct, planLock, sourceLine, useWorldLinks, type LinkCard, type LinkDriver, type LinkFact, type LinkLock, type LinkStory, type LinksKind, type LinksView } from "../../lib/worldLinks";
 import "../../styles/world-links.css";
+import { AskWorldButton } from "./AskWorld";
+/** The page a links block sits on, sent with a FinLit AI question asked from it (Part 20). */
+const LINK_PAGE: Record<LinksKind, (id: string) => string> = { stock: (i) => `/stocks/${encodeURIComponent(i)}`, sector: (i) => `/sectors/${encodeURIComponent(i)}`, fund: (i) => `/funds/${encodeURIComponent(i)}`, etf: (i) => `/etfs/${encodeURIComponent(i)}` };
 
 const HOW_CLASS: Record<string, string> = { direct: "wgl-how-direct", filing: "wgl-how-filing", rule: "wgl-how-rule" };
 const ACTIVE_LIMIT = 6;
@@ -228,6 +231,8 @@ export default function GlobalLinks({ kind, id, show, adminOnly }: { kind: Links
         <h2 id={`wgl-h-${kind}`} className="wgl-title">Global links</h2>
         <span className="wgl-label">Exposure, not a forecast</span>
         {adminOnly && <span className="wgl-admin">Administrators only</span>}
+        {/* Global Desk Part 20 (task #649): FinLit AI about these links, the question sent with this page */}
+        <AskWorldButton kind="links" id={`${kind}:${id}`} label={v?.name || id} page={LINK_PAGE[kind](id)} text="Ask FinLit AI about these links" />
       </div>
       {q.isLoading ? <div className="wgl-skel skel" aria-busy="true" aria-label="Loading global links" />
         : lock ? <div className="wgl-lockcard"><p>{lock.detail}</p><Link className="btn" to="/plans">See the plans</Link></div>

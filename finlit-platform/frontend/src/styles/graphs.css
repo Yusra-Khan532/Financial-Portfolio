@@ -47,6 +47,8 @@
 
 /* task #163: a row's Add menu keeps its size; its options now name what each chart shows ("Chart 2 · Revenue"), which must not widen the closed box */
 .gx-list li select { flex: none; width: 104px; }
+/* task #631 G1: the measure ticks were 13px; 18px like the query builder's (task #631 Q1) */
+.gx-list li label input[type=checkbox] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--gold); }
 .gx-list li.off { opacity: .55; cursor: default; } .gx-list li.off label { cursor: not-allowed; }
 .pagehead .gx-adv { margin-top: 10px; font-size: var(--fs-16); } .gx-adv a { color: var(--gold); font-weight: 600; }
 /* Chart builder: enlarge one chart over the page, "+ Add chart", and the plain-words reading under each chart */
@@ -89,6 +91,15 @@
   .gx-cell header { flex-wrap: wrap; row-gap: 8px; }
   .gx-cell header h3 { flex: 1 0 100%; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
   .gx-cell header select { flex: 1 1 0; max-width: none; min-width: 84px; }
+}
+/* task #631 G1: in a chart narrower than 350px (two a row at 1023px) the type list had about 95px and cut "Column" to "Columr" and every longer type;
+   there it takes the full row under the title, and the chart's buttons sit on the row below, at the right. Phones already had room (198px), so not there. */
+@media (min-width: 641px) {
+  @container gxcell (max-width: 350px) {
+    .gx-cell header select { order: 1; flex: 1 0 100%; }
+    .gx-cell header .gx-x { order: 2; }
+    .gx-cell header select + .gx-x { margin-left: auto; }
+  }
 }
 /* Task #164: the arrow on the panel's top-right edge folds the companies-and-measures panel to a slim strip, giving the charts the full width. */
 .gx-edge { display: none; }
