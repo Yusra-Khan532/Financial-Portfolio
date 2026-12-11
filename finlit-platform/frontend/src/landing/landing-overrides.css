@@ -136,10 +136,8 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
   .fl-vm-go{justify-content:center}
 }
 
-/* Task #597 (Chinmay, 7 Dec 2026: "remove these arrows from the landing page"): on the landing page only, the six marked header menus (My
-   portfolio, Research, Markets, Results & news, MF & ETF, Plans) show their names without the drop-down arrow; More keeps its arrow (not marked).
-   The menus still open on hover, click and the keyboard. The :has() guard keeps it off every other page after the app moves on (this sheet stays loaded). */
-:root:has(main .hh>.hh-top) .flh .flh-mb:is([data-menu=mine],[data-menu=research],[data-menu=markets],[data-menu=news],[data-menu=funds],[data-menu=plans]) .flh-chev{display:none}
+/* Task #597's landing-only rule that hid six header arrows is gone: since task #651 (11 Dec 2026) the header leaves those arrows out on every page
+   (lib/nav.ts: only More has `arrow`). */
 
 /* Task #631 H8 (UI/UX audit, 9 Dec 2026: "In the plan table, the 'Go to dashboard' button in the Free column has no side padding; the text touches the
    pill edges"): the table's buttons keep 12px each side and wrap onto a second line inside the pill instead of reaching its edge. H11: a plan the member
