@@ -31,6 +31,7 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 ## Claude can do now (no founder input needed), in this order
 - [ ] Mumbai migration plan document (zero downtime, Sydney kept 1 week as fallback; also covers CERT-In logs in India)
 - [ ] Offsite backup: the `backup.sh` upload code, tested, switched off until the bucket and key exist; plus a monthly restore-test script
+  - 11 Dec 2026 (the owner's disk request): the copy to **another server** over SSH is built (`deploy/aws/backup-offsite.sh`, `deploy.sh offsite`, hourly from `auto-deploy.sh`, off until `BACKUP_REMOTE` is set; the live server then keeps only the newest 2 dumps). Still open here: the S3 copy in another region and the monthly restore test.
 - [ ] Incident response plan, one page (CERT-In report within 6 hours; DPDP Board and users from May 2027)
 - [ ] `/favicon.ico`
 - [ ] Dependency audit (npm audit, pip-audit) + secret scan of history; OWASP ZAP baseline scan

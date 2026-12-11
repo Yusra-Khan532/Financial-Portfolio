@@ -83,6 +83,14 @@ reset; DISK_PCT_CMD="echo 90" bash "$A" >/dev/null 2>&1; ok "...but not again wi
 reset; rm -f "$FINLIT_HOME/state/last_clean"; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; ok "a disk with room is left alone (already cleaned today)" "" "$(calls)"
 reset; rm -f "$FINLIT_HOME/state/last_daily_clean"; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; ok "a day without cleaning: waste is cleared even with room" "clean" "$(calls | cut -d" " -f1)"
 reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; ok "...and only once a day" "" "$(calls)"
+# the backups off the server (backup-offsite.sh): once an hour, only once BACKUP_REMOTE is set in .env.aws, also while deploys are paused
+reset; echo 'BACKUP_REMOTE=ubuntu@10.0.0.5:/srv/finlit-backups' > "$FINLIT_HOME/.env.aws"
+DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;          ok "BACKUP_REMOTE set: the backups are copied off the server" "offsite" "$(calls)"
+reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;   ok "...at most once an hour" "" "$(calls)"
+reset; rm -f "$FINLIT_HOME/state/last_offsite"; bash "$A" pause >/dev/null 2>&1; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1; bash "$A" resume >/dev/null 2>&1
+ok "...also while deploys are paused" "offsite" "$(calls)"
+rm -f "$FINLIT_HOME/.env.aws" "$FINLIT_HOME/state/last_offsite"
+reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;   ok "without BACKUP_REMOTE nothing is copied" "" "$(calls)"
 # 8. a website deploy never waits for a job (founder, 14 Nov 2026): the jobs container moves separately (deploy.sh jobs), and a move that has to wait for a
 #    long job is asked again at every check, also when nothing new was committed or GitHub cannot be reached; force moves it at once
 printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
