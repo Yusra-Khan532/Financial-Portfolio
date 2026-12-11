@@ -233,6 +233,10 @@
   --ui-pop-shadow: 0 22px 50px -20px rgba(0, 0, 0, .45);
   /* task #542 (M48, R5): the fade on a row of tabs or steps while more of it is off to the right (useMoreToTheRight adds .is-ovf). A mask: only its opacity counts. */
   --ui-more-right-mask: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  /* task #631 G2: the same fade on the left edge once a tab strip is scrolled, and on both edges; the strip's round arrow buttons' shadow */
+  --ui-more-left-mask: linear-gradient(90deg, transparent, #000 40px);
+  --ui-more-both-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  --ui-more-btn-shadow: 0 1px 4px rgb(0 0 0 / .14);
   /* task #388 reopened (file 38, E1): the stuck tools row's own shadow (add-shares.css), named so round388.css can add the 6px page-coloured strip above it */
   --ui-row-shadow: 0 10px 18px -16px rgba(0, 0, 0, .45);
 }

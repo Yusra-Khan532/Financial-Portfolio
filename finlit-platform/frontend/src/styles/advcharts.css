@@ -18,9 +18,9 @@
 /* task #631 G2: round arrow buttons at the strip's ends while tabs sit out of view (beside the strip, so its fade does not dim them); the left edge fades too once scrolled */
 .adv-tabwrap { position: relative; margin: 0 0 16px; }
 .adv-tabwrap > .adv-tabs { margin: 0; }
-.adv-tabs.is-back { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px); mask-image: linear-gradient(90deg, transparent, #000 40px); }
-.adv-tabs.is-back.is-ovf { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
-.adv-tabwrap .adv-more { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--s1); color: var(--text); box-shadow: 0 1px 4px rgb(0 0 0 / .14); cursor: pointer; }
+.adv-tabs.is-back { -webkit-mask-image: var(--ui-more-left-mask); mask-image: var(--ui-more-left-mask); }
+.adv-tabs.is-back.is-ovf { -webkit-mask-image: var(--ui-more-both-mask); mask-image: var(--ui-more-both-mask); }
+.adv-tabwrap .adv-more { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--s1); color: var(--text); box-shadow: var(--ui-more-btn-shadow); cursor: pointer; }
 .adv-tabwrap .adv-more:hover { background: var(--s2); }
 .adv-tabwrap .adv-more-r { right: 5px; }
 .adv-tabwrap .adv-more-l { left: 5px; }
