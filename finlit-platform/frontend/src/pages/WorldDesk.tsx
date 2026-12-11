@@ -20,7 +20,7 @@ import { SaveFeedControl } from "../components/world/SavedFeeds";
 import { heldSymbols } from "../lib/worldAlerts";
 import { useWorldStatus, useWorldWire, type WireItem } from "../lib/world";
 import {
-  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, IMPORTANCE_NOTE, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, goPanel, listOf, toggle, useDeskCounts,
+  AI_NOTE, DESK_HEAD, DESK_LINE, DISCLAIMER, HOURS, IMPORTANCE_NOTE, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, goPanel, listOf, toggle, useDeskCounts,
   useDeskStories, type DeskCounts, type DeskStory, type GoPanel, type ListKey,
 } from "../lib/worldDesk";
 import { WorldTContext, makeT, useI18n, useWorldLang, useWorldT } from "../lib/worldI18n";
@@ -394,7 +394,7 @@ export function WorldDeskPage() {
   return (
     <WorldTContext.Provider value={T}>
       <div className={`wrap wdk wsx${sheet ? " wdk-sheet-on" : ""}${density === "compact" ? " wsx-compact" : ""}${hub ? " wsx-hub" : ""}`}>
-        <PageHeader plan="free" title="Global Desk" eyebrow="World news, ranked for India" description={DESK_LINE}
+        <PageHeader plan="free" title="Global Desk" eyebrow="World news, ranked for India" description={DESK_HEAD}
           links={["/world/sources", "/world/drivers", "/world/calendar"]} learn={false} />
         {status.data?.adminOnly && <p className="wdk-admin" role="note">Administrators only: members see the desk once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
         {(ready || hub) && <WorkspaceBar density={density} setDensity={setDensity} lang={lang} setLang={setLang} onKeys={() => setKeysOpen(true)} onReset={resetSizes} hub={hub} />}

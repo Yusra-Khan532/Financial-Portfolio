@@ -14,7 +14,7 @@ import { mountSipPulse, type SipPulseData } from "./engine.js";
 import "./sippulse.css";
 import "../styles/mfaudit624b.css";   // task #624 (MF-35): the loading box
 
-export const SIP_PULSE_LEAD = "Where India's mutual fund money went last month, which kinds of equity funds gained or lost buyers, and how every group of sector funds has done. From AMFI's data.";
+export const SIP_PULSE_LEAD = "Last month's mutual fund flows in India, by fund type and sector funds (AMFI).";   // two lines on a phone (task #631)
 export const SIP_PULSE_NOTE = "Describes how money moved and how fund groups have done; not a recommendation. Information only, not investment advice.";
 const DEMO_EMPTY: SipPulseData = {
   status: "empty", flows: { status: "empty", reason: "This demo preview has no AMFI figures loaded; the live site shows AMFI's monthly category report." },

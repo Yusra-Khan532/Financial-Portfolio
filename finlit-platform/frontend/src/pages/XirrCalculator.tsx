@@ -351,7 +351,7 @@ export function XirrCalculator() {
   return (
     <div className="xir-page">
       <PageHeader wrap plan="free" title="XIRR calculator" art="calculator" links={["/sip-calculator", "/mf-portfolio", "/funds"]}
-        description="The yearly return on money put in and taken out on different dates: SIPs, lump sums, top-ups and withdrawals.">
+        description="The yearly return on money put in and taken out on different dates.">
         <PageTabs set="fundCalcs" className="fc-sibs" />
       </PageHeader>
 
