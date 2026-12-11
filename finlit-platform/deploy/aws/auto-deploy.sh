@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Automatic deploys: every few minutes (a systemd timer, see install-auto-deploy.sh) this checks whether the branch the server follows has a new commit
-# and, if so, deploys it with deploy.sh: backup first, rebuild, restart, health check. If the new version is not healthy it goes back to the previous
+# and, if so, deploys it with deploy.sh: backup first (a recent saved copy when the deploy changes no stored data, see "The backup before a deploy"),
+# rebuild, restart, health check. If the new version is not healthy it goes back to the previous
 # build by itself and does NOT try that commit again (it waits for the next new commit). Nothing is ever deployed from anywhere but the repository and
 # branch in the configuration file.
 #
@@ -297,6 +298,53 @@ ci_cached() {
   fi
 }
 
+# The backup before a deploy (11 Dec 2026). Every deploy used to start with a full copy of the database (pg_dump, about 900 MB compressed). Measured on the
+# live server on 11 Dec 2026: 3.5 minutes when the server is quiet, 8 to 24 minutes while jobs run, and 15 copies between 15:21 and 20:44 UTC; from 15:21 to
+# 17:35 UTC a copy was running 79 of the 134 minutes. Each copy reads the whole database, and the jobs' queries waited behind it: about 20 jobs failed with
+# TimeoutError (a query over 10 s) in that window, each failure inside or next to a copy. Now a deploy takes a new copy only when it is needed:
+#   - the deploy changes what the database holds when the site starts (a file in DATA_PATHS: the SQL migrations, store.py's migrate() and the one-time
+#     data changes it runs), or it cannot be told (the history copy lacks a commit, git fails): ALWAYS a new copy, as before;
+#   - otherwise, when the newest saved copy (each one is checked with pg_restore --list before it is kept) is less than BACKUP_REUSE_MIN minutes old
+#     (default 120; 0 = always a new copy), that copy is the restore point of this deploy and the log names it;
+#   - no saved copy can be read, or it is older: a new copy, as before.
+# A deploy that changes no data paths changes no stored data by itself; what jobs and members write between the copy and the deploy is the same risk the
+# nightly backup always had. The changes a restore is for are the irreversible ones: SQL migrations and one-time conversions (iq_retire), recorded in
+# schema_migrations. The seed syncs migrate() also runs (Global Desk, FinLit Learn) keep tables in step with the code and run again at every release,
+# so a rollback of the code puts them back by itself; their modules and data files are in DATA_PATHS all the same, as extra care.
+# backend/tests/test_deploy_data_paths.py fails when migrate() runs a module that DATA_PATHS does not name.
+DATA_PATHS="backend/finlit/migrations backend/finlit/store.py backend/finlit/iq_retire.py backend/finlit/world/register.py backend/finlit/world/register_data.py backend/finlit/world/entities.py backend/finlit/world/entity_data.py backend/finlit/world/channels.py backend/finlit/world/channel_data.py backend/finlit/world/exposure.py backend/finlit/learn"
+newest_backup() {   # the name of the newest saved copy, e.g. finlit-2026-12-11_203958.dump (BACKUP_NEWEST_CMD replaces the call in tests)
+  if [ -n "${BACKUP_NEWEST_CMD:-}" ]; then sh -c "$BACKUP_NEWEST_CMD" 2>/dev/null; return; fi
+  timeout 60 bash "$DEPLOY_SH" backup-newest 2>/dev/null
+}
+data_changed() {   # data_changed FROM TO: 0 = the deploy changes a data path or it cannot be told; 1 = it changes none (both commits read)
+  local c paths=() p
+  [ -n "$1" ] && [ -n "$2" ] || return 0
+  for p in $DATA_PATHS; do paths+=("${REPO_SUBDIR:+$REPO_SUBDIR/}$p"); done
+  for c in "$STATE/git-cache" "$STATE/git-cache-$(id -un)"; do
+    [ -d "$c" ] || continue
+    git -c safe.directory="$c" -C "$c" cat-file -e "$1^{commit}" 2>/dev/null && git -c safe.directory="$c" -C "$c" cat-file -e "$2^{commit}" 2>/dev/null || continue
+    local out; out="$(git -c safe.directory="$c" -C "$c" diff --name-only "$1" "$2" -- "${paths[@]}" 2>/dev/null)" || return 0
+    [ -n "$out" ] && return 0
+    return 1
+  done
+  return 0
+}
+backup_reusable() {   # prints why; 0 = the newest saved copy is this deploy's restore point, 1 = take a new copy
+  local max name stamp at age
+  max="$(conf BACKUP_REUSE_MIN 120)"; case "$max" in ''|*[!0-9]*) max=120 ;; esac
+  [ "$max" -gt 0 ] || { echo "BACKUP_REUSE_MIN=0: a new copy at every deploy"; return 1; }
+  if data_changed "$deployed" "$DEPLOY_SHA"; then echo "this deploy may change what the database holds, or that cannot be told"; return 1; fi
+  name="$(newest_backup | tail -n 1 | tr -d '[:space:]')"
+  stamp="$(printf '%s' "$name" | sed -nE 's/^finlit-([0-9]{4}-[0-9]{2}-[0-9]{2})_([0-9]{2})([0-9]{2})([0-9]{2})\.dump$/\1 \2:\3:\4/p')"
+  [ -n "$stamp" ] || { echo "no saved copy could be read"; return 1; }
+  at="$(date -u -d "$stamp" +%s 2>/dev/null)" || { echo "the newest copy's time could not be read"; return 1; }
+  age=$(( ( $(date +%s) - at ) / 60 ))
+  if [ "$age" -lt 0 ] || [ "$age" -ge "$max" ]; then echo "the newest copy, $name, is $age minutes old"; return 1; fi
+  echo "the newest copy, $name ($age minutes old, under BACKUP_REUSE_MIN=$max), is this deploy's restore point; it changes no migration or start-up data step"
+  return 0
+}
+
 # The checks gate: deploy the newest commit whose checks are green (see the header)
 target="$remote"
 if [ "${1:-check}" = skip-ci ]; then
@@ -342,8 +390,12 @@ log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying
 date +%s > "$STATE/last_deploy_at"                  # the deploy slot starts now (a failed deploy took its slot too)
 DEPLOY_SHA="$target"
 export REPO_URL REPO_BRANCH REPO_SUBDIR FINLIT_HOME DEPLOY_SHA
-log "backup before the deploy"
-bash "$DEPLOY_SH" backup >> "$LOG" 2>&1 || log "WARNING: the backup before the deploy failed (the deploy goes on: a nightly backup exists)"
+if why="$(backup_reusable)"; then
+  log "no new backup before the deploy: $why"
+else
+  log "backup before the deploy${why:+ ($why)}"
+  bash "$DEPLOY_SH" backup >> "$LOG" 2>&1 || log "WARNING: the backup before the deploy failed (the deploy goes on: a nightly backup exists)"
+fi
 before="$(image_id)"
 bash "$DEPLOY_SH" deploy >> "$LOG" 2>&1
 rc=$?

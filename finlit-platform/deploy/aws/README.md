@@ -17,7 +17,7 @@ Future changes are made there. To update the server run `deploy.sh`: it pulls `m
 |---|---|
 | `bootstrap.sh` | once, on the fresh server: updates, Docker (official repo), 2 GB swap, ufw, fail2ban, auto security updates, `/opt/finlit` |
 | `.env.aws.example` | every setting with a safe placeholder and a one-line comment |
-| `deploy.sh` | `deploy` (default), `rollback`, `status`, `logs [service]`, `restart`, `backup`, `backups`, `offsite [status\|fetch FILE]`, `restore FILE`, `compose ARGS` |
+| `deploy.sh` | `deploy` (default), `rollback`, `status`, `logs [service]`, `restart`, `backup`, `backups`, `backup-newest`, `offsite [status\|fetch FILE]`, `restore FILE`, `compose ARGS` |
 | `docker-compose.aws.yml` | `app`, `jobs`, `db`, `redis`, `caddy`, `backup`, `gatus`; `app-b` only during a deploy |
 | `Caddyfile` | https, compression, cache and security headers, proxy to the app |
 | `backup.sh` | nightly dump with 7-day rotation, and the restore procedure (runs inside the `backup` container) |

@@ -9,6 +9,7 @@
 #   bash .../deploy.sh backup                                              take a database backup now
 #   bash .../deploy.sh restore FILE.dump                                   replace the database with a backup (asks first; file name as listed by "backups")
 #   bash .../deploy.sh backups                                             list the backups
+#   bash .../deploy.sh backup-newest                                       the name of the newest backup (auto-deploy.sh reads it)
 #   bash .../deploy.sh offsite [status|fetch FILE]                         copy the backups to the other server and keep only the newest 2 here (backup-offsite.sh)
 #   bash .../deploy.sh compose ARGS...                                     any docker compose command for this stack, e.g. compose ps
 #
@@ -597,6 +598,9 @@ cmd_backup() { need_stack; dc exec -T backup /bin/sh /backup.sh once </dev/null;
 
 cmd_backups() { need_stack; dc exec -T backup sh -c 'ls -lh /backups' </dev/null; }
 
+# the name of the newest saved copy (auto-deploy.sh: a deploy that changes no data reuses a recent one instead of taking a new full copy)
+cmd_backup_newest() { need_stack; dc exec -T backup sh -c 'ls -1 /backups | grep "^finlit-.*\.dump$" | sort | tail -n 1' </dev/null; }
+
 cmd_restore() {
   need_stack
   local f="${1:-}"
@@ -627,12 +631,13 @@ main() {
     restart)  shift; cmd_restart "$@" ;;
     backup)   cmd_backup ;;
     backups)  cmd_backups ;;
+    backup-newest) cmd_backup_newest ;;
     offsite)  shift; need_stack; bash "$PROJ/deploy/aws/backup-offsite.sh" "$@" ;;
     clean)    cmd_clean ;;
     restore)  shift; cmd_restore "$@" ;;
     compose)  shift; need_stack; dc "$@" ;;
     -h|--help|help) sed -n '2,21p' "$0" ;;
-    *) die "unknown command '$1'. Use: deploy | jobs [force] | rollback | status | logs [service] | restart [service] | backup | backups | clean | offsite [status|fetch FILE] | restore FILE | compose ARGS" ;;
+    *) die "unknown command '$1'. Use: deploy | jobs [force] | rollback | status | logs [service] | restart [service] | backup | backups | backup-newest | clean | offsite [status|fetch FILE] | restore FILE | compose ARGS" ;;
   esac
 }
 { main "$@"; exit $?; }

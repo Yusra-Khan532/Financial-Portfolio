@@ -13,6 +13,7 @@ printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_H
 echo imgA > "$T/image"; : > "$T/calls"
 cat > "$FINLIT_HOME/src/sub/deploy/aws/deploy.sh" <<FAKE
 #!/usr/bin/env bash
+[ "\$1" = backup-newest ] && { echo "\${FAKE_NEWEST:-}"; exit 0; }   # asked by the backup rule (section 15), not a step: not recorded
 echo "\$1" >> "$T/calls"
 case "\$1" in
   backup) exit 0 ;;
@@ -271,4 +272,44 @@ printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nAUTO_DEPLOY_MIN_GAP_MIN=
 echo $(( $(date +%s) - 30 * 60 )) > "$FINLIT_HOME/state/last_deploy_at"; commit s6; at HEAD green; slot bash "$A"
 ok "a longer slot from the configuration file is kept" "" "$(calls)"
 ok "status shows the slot" "1" "$(env -u AUTO_DEPLOY_MIN_GAP_MIN bash "$A" status 2>/dev/null | grep -c '^deploy slot:    at most one website deploy every 40 minutes')"
+# 15. the backup before a deploy (11 Dec 2026): a deploy that changes no stored data reuses a saved copy under BACKUP_REUSE_MIN minutes old (default 120)
+#     instead of taking a new full copy; a change to a migration or a start-up data step, an unknown change, an old or unreadable copy: a new copy as before
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+L="$FINLIT_HOME/logs/auto-deploy.log"
+put() { mkdir -p "$W/$(dirname "$1")"; echo "$2" > "$W/$1"; git -C "$W" add "$1"; git -C "$W" -c user.name=t -c user.email=t@t commit -q -m "$2"; git -C "$W" push -q origin main 2>/dev/null; }
+copy_at() { date -u -d "@$(( $(date +%s) - $1 * 60 ))" '+finlit-%Y-%m-%d_%H%M%S.dump'; }   # copy_at N: the name of a copy saved N minutes ago
+bk() { reset; : > "$L"; FAKE_MODE=ok FAKE_NEWEST="$1" bash "$A" >/dev/null 2>&1; }
+commit r0; at HEAD green; bk "$(copy_at 30)"
+ok "(set-up) a deploy" "$(rev HEAD)" "$(cat "$D")"
+commit r1; at HEAD green; n="$(copy_at 30)"; bk "$n"
+ok "no data change, a copy 30 minutes old: no new copy, deployed" "deploy:$(rev HEAD)" "$(calls):$(cat "$D")"
+ok "...the log names the copy it reuses" "1" "$(grep -c "no new backup before the deploy: the newest copy, $n (30 minutes old, under BACKUP_REUSE_MIN=120)" "$L")"
+commit r2; at HEAD green; n="$(copy_at 130)"; bk "$n"
+ok "no data change, the copy is 130 minutes old: a new copy first" "backup deploy" "$(calls)"
+ok "...and the log says why" "1" "$(grep -c "backup before the deploy (the newest copy, $n, is 130 minutes old)" "$L")"
+put sub/backend/finlit/migrations/999_x.sql "a migration"; at HEAD green; bk "$(copy_at 5)"
+ok "a new migration: a new copy, however recent the last one" "backup deploy" "$(calls)"
+ok "...and the log says why" "1" "$(grep -c 'backup before the deploy (this deploy may change what the database holds' "$L")"
+put sub/backend/finlit/store.py "migrate changed"; at HEAD green; bk "$(copy_at 5)"
+ok "a change to store.py (migrate and its start-up data steps): a new copy" "backup deploy" "$(calls)"
+put sub/backend/finlit/learn/loader.py "learn sync"; at HEAD green; bk "$(copy_at 5)"
+ok "a change under a data folder (learn/): a new copy" "backup deploy" "$(calls)"
+put sub/backend/finlit/world/entities_api.py "not a data step"; at HEAD green; bk "$(copy_at 5)"
+ok "a change next to a data step but not one (world/entities_api.py): no new copy" "deploy" "$(calls)"
+commit r3; at HEAD green; bk ""
+ok "no saved copy can be read: a new copy" "backup deploy" "$(calls)"
+commit r4; at HEAD green; bk "finlit-latest.dump"
+ok "a name that is not a dated copy: a new copy" "backup deploy" "$(calls)"
+commit r5; at HEAD green; bk "$(date -u -d "@$(( $(date +%s) + 3600 ))" '+finlit-%Y-%m-%d_%H%M%S.dump')"
+ok "a copy dated in the future (a wrong clock): a new copy" "backup deploy" "$(calls)"
+echo 0000000000000000000000000000000000000000 > "$D"; commit r6; at HEAD green; bk "$(copy_at 5)"
+ok "the deployed commit is not in the history copy (the change cannot be told): a new copy" "backup deploy" "$(calls)"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nBACKUP_REUSE_MIN=0\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+commit r7; at HEAD green; bk "$(copy_at 1)"
+ok "BACKUP_REUSE_MIN=0: a new copy at every deploy" "backup deploy" "$(calls)"
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nBACKUP_REUSE_MIN=30\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+commit r8; at HEAD green; bk "$(copy_at 45)"
+ok "a shorter BACKUP_REUSE_MIN from the configuration file is kept" "backup deploy" "$(calls)"
+commit r9; at HEAD green; bk "$(copy_at 10)"
+ok "...and a copy inside it is reused" "deploy" "$(calls)"
 exit $fail
