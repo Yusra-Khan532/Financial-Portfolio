@@ -517,6 +517,10 @@ async def test_check_now_on_a_wire_group_reads_each_source(app, monkeypatch):  #
     secret = (await admin.post("/api/me/mfa/setup")).json()["secret"]
     assert (await admin.post("/api/me/mfa/enable", json={"code": crypto.totp_code(secret, int(time.time()) // 30)})).status_code == 200
     monkeypatch.setattr(wapi, "Http", lambda **kw: mock_http(all_hosts()))
+    # "Check now" judges freshness at the time it runs; the fixtures were recorded on 7 Dec 2026, so the check runs at NOW (as the job tests do),
+    # or the test fails from the first day the fixtures are older than the sources' age limit (it did on 11 Dec 2026)
+    check = wire.check_group
+    monkeypatch.setattr(wire, "check_group", lambda store, http, grp, now=None: check(store, http, grp, now=NOW))
     c = (await admin.post("/api/world/admin/groups/wire-in-exchange/check")).json()
     assert {t["id"] for t in c["tried"]} == {"nse-announcements", "bse-notices", "nse-circulars"} and c["answered"]
     v = (await admin.get("/api/world/admin/sources")).json()
