@@ -92,6 +92,8 @@ def test_never_left_out_official_wires_dropped_items_and_missing_vectors():
     t = "Governor says inflation is easing"
     for src in ("rbi-press", "fed-press", "sebi-rss", "ecb-press"):
         assert GM.review(kept_decision(), t, low, vec_model="fake-v1", sources=["google-news-rss", src], gm=tiny())["kept"] is True
+    assert GM.review(kept_decision(), t, low, vec_model="fake-v1", sources=["sec-8k"], official=True, gm=tiny())["kept"] is True  # an official anchor
+    assert GM.review(kept_decision(), t, low, vec_model="fake-v1", sources=["google-news-rss"], gm=tiny())["kept"] is False
     dropped = {"kept": False, "code": "none", "reason": "dropped: no market link"}
     assert GM.review(dropped, t, low, vec_model="fake-v1", sources=["google-news-rss"], gm=tiny()) == dropped     # never rescues
     assert GM.review(kept_decision(), t, None, sources=["google-news-rss"], gm=tiny())["kept"] is True             # no vector
