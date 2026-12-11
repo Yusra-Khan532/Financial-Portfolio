@@ -22,8 +22,8 @@ main .hh .hh-top.lp-fill{min-height:0!important;padding-bottom:28px!important}
 :root:has(main .hh>.hh-top){scroll-padding-top:var(--lp-top,0px)}
 main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 
-/* 2. Scroll to explore (the pack's 10px corner is the site's control radius; its 11.5px is the site's --ui-fs-11-5) */
-.hh-top .fl-cue{align-self:center;display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px;padding:6px 14px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--muted);font:600 var(--ui-fs-11-5)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+/* 2. Scroll to explore (the pack's 10px corner is the site's control radius; its 11.5px is 12px, the type scale's smallest: task #631 H3) */
+.hh-top .fl-cue{align-self:center;display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px;padding:6px 14px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--muted);font:600 var(--fs-12)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .hh-top .fl-cue:hover{color:var(--text)}
 .hh-top .fl-cue:focus-visible{outline:2px solid var(--gain);outline-offset:2px}
 .hh-top .fl-cue svg{animation:flCue 1.8s ease-in-out infinite}
@@ -68,7 +68,7 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 .lq-head .lq-p .lq-pr{margin:8px 0 0;gap:5px}
 .lq-head .lq-p .lq-pr .lq-py .lq-y1{font-weight:600}
 .lq-head .lq-p.k5 .lq-sub{margin:10px 0 0!important}
-.lq-head .lq-p .lq-sub em{padding:3px 9px;font-size:var(--ui-fs-11-5)}
+.lq-head .lq-p .lq-sub em{padding:3px 9px;font-size:var(--fs-12)}   /* task #631 H3: 11.5px was off the type scale */
 .lq-head .lq-p>small{margin-top:auto;padding-top:14px;font-size:var(--fs-12);color:var(--muted)}
 
 /* 5. Prices hidden until paid plans launch: the Launching soon pill (table, phone plan card, /plans' combined card) */
