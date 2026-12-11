@@ -379,6 +379,7 @@ class DashLayout(BaseModel):
     explain: bool = False
     tab: Literal["all", "eq", "mf", "etf", "watch"] = "all"
     tour: bool = False
+    alertsOpen: bool = False   # task #616 (pack 03): Alerts left open by the member (it opens by itself on a new alert either way)
 
 
 class PrefsIn(BaseModel):

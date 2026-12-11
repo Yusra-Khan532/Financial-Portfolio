@@ -7,7 +7,7 @@ from test_auth import app, anon, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
 
 LAYOUT = {"person": "own", "order": ["market", "money", "week", "alerts", "news", "income", "funds", "sectors", "flows", "global", "heat", "screens", "tools", "learn"],
-          "hidden": ["learn", "tools"], "wide": ["flows"], "density": "compact", "explain": True, "tab": "mf", "tour": True}
+          "hidden": ["learn", "tools"], "wide": ["flows"], "density": "compact", "explain": True, "tab": "mf", "tour": True, "alertsOpen": True}
 
 
 def test_the_layout_model_takes_the_14_sections_and_the_six_personas():

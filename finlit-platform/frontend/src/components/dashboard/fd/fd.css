@@ -331,3 +331,41 @@
   .fd .fd-wsw button { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 6px 6px; font-size: var(--fs-13); }
   .fd .fd-wk[data-ph="res"] > .fd-wp:not([data-p="res"]), .fd .fd-wk[data-ph="meet"] > .fd-wp:not([data-p="meet"]), .fd .fd-wk[data-ph="rec"] > .fd-wp:not([data-p="rec"]) { display: none; }
 }
+
+/* ---------- Task #616 (pack 03): Alerts ---------- */
+.fd .fd-a-tools { gap: 6px; }
+.fd .fd-a-new { order: -1; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--ui-r-pill); background: var(--gold); color: var(--s1); font-size: var(--fs-13); font-weight: 600; white-space: nowrap; }
+.fd .fd-a-new.fd-quiet { background: var(--fd-soft); color: var(--muted); border: 1px solid var(--fd-line); }
+.fd .fd-a-cnt { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: var(--ui-r-pill); background: var(--fd-soft); border: 1px solid var(--fd-line); font-size: var(--fs-13); color: var(--text); white-space: nowrap; }
+.fd .fd-a-tools .fd-btn { text-decoration: none; }
+.fd .fd-a2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+.fd .fd-ac { min-width: 0; display: flex; flex-direction: column; }
+.fd .fd-ac + .fd-ac { border-left: 1px solid var(--fd-line); padding-left: 22px; margin-left: 22px; }
+.fd .fd-ac .fd-ft { margin-top: auto; padding-top: 14px; }
+.fd .fd-al, .fd .fd-ch { list-style: none; margin: 0; padding: 0; }
+.fd .fd-al li + li, .fd .fd-ch li + li { border-top: 1px solid var(--fd-line); }
+.fd .fd-al a { display: grid; gap: 6px; padding: 10px 0; color: inherit; text-decoration: none; }
+.fd .fd-al-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fd .fd-al-h b { font-size: var(--fs-14); font-weight: 600; }
+.fd .fd-al-h .fd-pill { margin-left: auto; padding: 3px 10px; font-size: var(--fs-12); }
+.fd .fd-al-t { font-size: var(--fs-14); color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
+.fd .fd-tg { flex: none; display: inline-flex; padding: 3px 8px; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--gold) 22%, var(--fd-soft)); color: var(--text); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
+.fd .fd-a-none { display: flex; gap: 8px; align-items: flex-start; }
+.fd .fd-a-none svg { flex: none; margin-top: 2px; }
+.fd .fd-ch a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 54px; padding: 6px 0; color: inherit; text-decoration: none; }
+.fd .fd-ch a:hover b { text-decoration: underline; }
+.fd .fd-ch .fd-wn { flex: 1 1 150px; min-width: 0; }
+.fd .fd-ch-s { margin-left: auto; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; position: relative; color: var(--faint); }
+.fd .fd-st { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-r-pill); background: color-mix(in srgb, var(--fd-dot, var(--faint)) 16%, var(--fd-card)); color: var(--text); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
+.fd .fd-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--fd-dot, var(--faint)); }
+.fd .fd-a-sum { appearance: none; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 14px; border: 1px dashed var(--fd-bs); border-radius: var(--r-ctl); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-14); text-align: left; cursor: pointer; }
+.fd .fd-a-sum > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.fd .fd-a-sum small { color: var(--muted); font-size: var(--fs-13); }
+.fd .fd-a-sum:hover { border-color: var(--gold); }
+@media (max-width: 900px) { .fd .fd-a2 { grid-template-columns: 1fr; } .fd .fd-ac + .fd-ac { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--fd-line); padding-top: 14px; margin-top: 14px; } }
+@media (max-width: 760px) {
+  .fd .fd-a-tools { width: 100%; flex-wrap: wrap; }
+  .fd .fd-a2[data-ph="fired"] > .fd-ac:not([data-p="fired"]), .fd .fd-a2[data-ph="inds"] > .fd-ac:not([data-p="inds"]) { display: none; }
+  .fd .fd-a2 > .fd-ac + .fd-ac { border-top: 0; padding-top: 0; margin-top: 0; }
+  .fd .fd-ch-s { margin-left: 0; justify-content: flex-start; }
+}
