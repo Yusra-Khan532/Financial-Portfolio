@@ -334,14 +334,14 @@ async def test_a_full_disk_stops_new_downloads_and_the_probe_waits(store, monkey
     async def uni(conn, n):
         return list(SYMS)
     monkeypatch.setattr(DH, "universe", uni)
-    monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 84.0)
+    monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 86.0)
     try:
         async with store.pool.acquire() as conn:
             await conn.execute("INSERT INTO doc_history (link, symbol, kind, title, filed, fy, quarter, source) VALUES "
                                "('https://nsearchives.nseindia.com/corporate/zz560d.pdf', $1, 'Call transcript', 'Transcript', current_date - 5, 2027, 2, 'feed')", SYMS[0])
         f = FakeFetcher({})
         rep = await DH.run(store, fetcher=f, max_minutes=5, gap_s=0)
-        assert f.asked == [] and rep["stoppedBecause"].startswith("the disk is 84% full")
+        assert f.asked == [] and rep["stoppedBecause"].startswith("the disk is 86% full")
         assert await DH.has_work(store) is False              # nothing it can do until the disk has room: the probe does not restart it
     finally:
         await _clean(store)

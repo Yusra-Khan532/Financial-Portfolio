@@ -232,8 +232,8 @@ async def test_disk_full_stops_new_requests(store):  # noqa: F811
     await _reset(store)
     handler, _ = _symbols_and_fixtures()
     async with _client(handler) as client:
-        res = await fc.run(store, client, max_minutes=0.2, today=TODAY, interval=0, disk=lambda: 81.0)
-    assert res["stop"].startswith("disk 81.0% full") and res["run"]["calls"] == 1   # only the company list for the plan
+        res = await fc.run(store, client, max_minutes=0.2, today=TODAY, interval=0, disk=lambda: 86.0)
+    assert res["stop"].startswith("disk 86.0% full") and res["run"]["calls"] == 1   # only the company list for the plan
 
 
 @pytest.mark.integration
@@ -867,8 +867,8 @@ async def test_a_tier_export_never_fills_the_disk(store, tmp_path):  # noqa: F81
         for r in await conn.fetch("SELECT * FROM finedge_plan"):
             await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 200, b'{"data": [1]}', "capture")
         await conn.execute("UPDATE finedge_plan SET state = 'ok'")
-    full = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 800 * 10**9, "free": 200 * 10**9})
-    assert full["status"] == "disk" and not list(tmp_path.glob("manifest_*"))   # never past 80% of the disk
+    full = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 850 * 10**9, "free": 150 * 10**9})
+    assert full["status"] == "disk" and not list(tmp_path.glob("manifest_*"))   # never past 85% of the disk (the disk ladder)
     assert await fc.export_due(store) is True                                # it carries on when there is room
 
 

@@ -93,7 +93,7 @@ async def test_the_console_report_is_for_administrators_only_and_measures_everyt
     r = await boss.get("/api/admin/storage")
     assert r.status_code == 200 and r.headers["cache-control"].startswith("no-store")
     b = r.json()
-    assert b["disk"]["total"] > 0 and b["alertPct"] == 85.0
+    assert b["disk"]["total"] > 0 and b["alertPct"] == 82.0
     db = b["database"]
     assert db["bytes"] > 0 and db["tableCount"] > 100 and db["tables"][0]["total"] >= db["tables"][-1]["total"]
     assert {"name", "group", "total", "data", "indexes", "largeValues", "live", "dead"} <= set(db["tables"][0])
