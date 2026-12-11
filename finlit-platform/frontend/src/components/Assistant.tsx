@@ -51,7 +51,7 @@ const KEY_FIGURE_QS = ["C.6.Q22", "C.5.Q18"];   // valuation ratios, then ROE / 
 /** Task #628: the conversation follows a new answer only while the reader is within this many pixels of the bottom. */
 const NEAR_END = 80;
 
-import { ASK_CONTEXT, OPEN_AI, answeredContext, askContext, clearAskContext, type AskContext } from "./assistantEvents";
+import { ASK_CONTEXT, OPEN_AI, answeredContext, askContext, clearAskContext, takePendingQuestion, type AskContext } from "./assistantEvents";
 import { AskWorldBlock } from "./world/AskWorld";   // Global Desk Part 20 (task #649): FinLit AI opened about a world story, driver, heat map or links
 import { pageForAsk } from "../lib/worldAsk";
 import { AiCanCard, FixedReplyNote } from "../p1/ai/AiCard";   // task #621, pack 07: the can / cannot card and the fixed reply's line
@@ -145,7 +145,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const pageCompany = companyOf(loc.pathname);
   const lender = isLenderSector(sector);
 
-  useEffect(() => { const o = () => setOpen(true); addEventListener(OPEN_AI, o); return () => removeEventListener(OPEN_AI, o); }, []);   // the "Ask FinLit AI" button in the header bar
+  const [opened, setOpened] = useState(0);                 // task #640: bumps on every "open" event, so a question left with it is asked
+  useEffect(() => { const o = () => { setOpen(true); setOpened((n) => n + 1); }; addEventListener(OPEN_AI, o); return () => removeEventListener(OPEN_AI, o); }, []);   // the "Ask FinLit AI" button in the header bar
   // Global Desk Part 20 (task #649, D123): the world subject the panel was opened about (a story, a driver, sector heat, a page's global links), held
   // only while the reader stays on the page they opened it from; a pre-answered question it was opened with is shown at once.
   const [wctx, setWctx] = useState<AskContext | null>(() => askContext());
@@ -273,6 +274,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     answeredContext(); setBack(view); setView("chat");
     setMsgs((m) => [...m, { role: "user", content: pre.q }, { role: "assistant", content: pre.a, ...(pre.cite ? { link: pre.cite } : {}), ...(pre.label ? { tag: pre.label } : {}) }]);
   }, [pre]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Task #640: a question a page opened the panel with (a doc's Ask on a section) is asked once the panel is open. Above the admin return so the hooks
+  // keep their order; `ask` (below) exists by the time an effect runs, and the panel is not drawn on admin pages, so nothing is asked there.
+  useEffect(() => { if (!open || loc.pathname.startsWith("/admin")) return; const q = takePendingQuestion(); if (q) void ask(q, "home"); }, [open, opened]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (loc.pathname.startsWith("/admin")) return null;
 
   const pool: Q[] = category ? categoryQuestions(category) : company ? [...tabQuestions(tab, company, lender), ...tabQuestions("suggested", company, lender)] : [];

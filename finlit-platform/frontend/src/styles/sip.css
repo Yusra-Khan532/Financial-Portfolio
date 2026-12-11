@@ -54,6 +54,10 @@
 .sip-legend .inv { background: var(--k1); } .sip-legend .gain { background: linear-gradient(135deg, var(--gold-2), var(--gold-deep)); }
 
 .sip-out { display: grid; gap: 14px; }
+/* task #631 SIP1: a box holds a number outside its range: the results still use the last valid value, so they are dimmed and a line says which value */
+.sip-page .sip-stale > :not(.sip-stale-note) { opacity: .45; transition: opacity .15s; }
+.sip-page .sip-stale-note { margin: 0; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s2); font-size: var(--fs-13); line-height: 1.45; color: var(--text); }
+@media (min-width: 1081px) { .sip-main .sip-out > .sip-stale-note { margin-right: 44px; } }   /* clear of the ring's enlarge button in the card's top-right corner, as the first figure is */
 .sip-kv { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
 .sip-kv span { font-size: var(--fs-14); color: var(--muted); } .sip-kv b { font: 700 var(--fs-20) var(--mono); } .sip-kv.gain b { color: var(--gain); }
 .sip-kv b, .sip-big b, .sip-real b { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

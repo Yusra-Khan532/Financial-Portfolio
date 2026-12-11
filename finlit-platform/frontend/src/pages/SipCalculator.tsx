@@ -44,24 +44,43 @@ function useGlide(target: number, ms = 450): number {
 }
 
 // ------------------------------------------------------------------------------------------------------------- inputs
+type BadKey = "monthly" | "stepValue" | "years" | "annualReturn" | "lumpSum";
+/** task #631 SIP1: a box holds a number outside its range, so the results still use the last valid value; this line names it (null: every box is valid).
+ *  A box that is not on screen (the step-up when Normal SIP is chosen, the one-time amount with fewer options) does not count. */
+export function staleText(s: SipState, bad: Partial<Record<BadKey, true>>, step: boolean, more: boolean): string | null {
+  const using: string[] = [];
+  if (bad.monthly) using.push(`${rupees(s.monthly)} a month`);
+  if (bad.stepValue && step) using.push(s.stepKind === "amount" ? `a ${rupees(s.stepValue)} step-up` : `a ${s.stepValue}% step-up`);
+  if (bad.years) using.push(`${s.years} ${s.years === 1 ? "year" : "years"}`);
+  if (bad.annualReturn) using.push(`${s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year`);
+  if (bad.lumpSum && more) using.push(`${rupees(s.lumpSum)} at the start`);
+  if (!using.length) return null;
+  const list = using.length === 1 ? using[0] : `${using.slice(0, -1).join(", ")} and ${using[using.length - 1]}`;
+  return `These results still use ${list}: ${using.length === 1 ? "a box above holds a number" : "boxes above hold numbers"} outside the range. They update when the box${using.length === 1 ? " holds a number" : "es hold numbers"} in range.`;
+}
+
 /** task #399: a typed input with its label and unit; no slider, so any amount inside the wide limits can be entered. A value outside them is not
  *  changed silently: the box keeps what was typed, says the range, and the calculation keeps the last valid value. */
-function Field({ label, value, onChange, min, max, prefix, suffix, hint, digits = 0 }: {
+function Field({ label, value, onChange, min, max, prefix, suffix, hint, digits = 0, onBad }: {
   label: string; value: number; onChange: (v: number) => void; min: number; max: number; prefix?: string; suffix?: string; hint?: string; digits?: number;
+  /** task #631 SIP1: told when the box holds a number the calculation cannot use, so the results it feeds can say they still use the last valid value */
+  onBad?: (bad: boolean) => void;
 }) {
   const id = useId();
   const [text, setText] = useState(nf(value, digits));
   const [editing, setEditing] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [seen, setSeen] = useState(value);   // task #631 SIP1: a value set from outside (an example, a fund, a preset) replaces a bad entry in the box
+  if (seen !== value) { setSeen(value); if (err) { setErr(null); setText(value.toLocaleString("en-IN", { maximumFractionDigits: digits })); } }
   useEffect(() => { if (!editing && !err) setText(value.toLocaleString("en-IN", { maximumFractionDigits: digits })); }, [value, editing, digits, err]);
   const show = (x: number) => `${prefix === "₹" ? "₹" : ""}${x.toLocaleString("en-IN")}${suffix ? (suffix === "%" ? "%" : " " + (x === 1 && suffix === "years" ? "year" : suffix)) : ""}`;
   const commit = (raw: string) => {
     setEditing(false);
     const t = raw.replace(/[,\s₹%]/g, "");
     const v = Number(t);
-    if (!t || !Number.isFinite(v)) { setErr(`Enter a number from ${show(min)} to ${show(max)}.`); return; }
-    if (v < min || v > max) { setErr(`Enter a number from ${show(min)} to ${show(max)}; ${show(value)} is used until then.`); return; }
-    setErr(null);
+    if (!t || !Number.isFinite(v)) { setErr(`Enter a number from ${show(min)} to ${show(max)}.`); onBad?.(true); return; }
+    if (v < min || v > max) { setErr(`Enter a number from ${show(min)} to ${show(max)}; ${show(value)} is used until then.`); onBad?.(true); return; }
+    setErr(null); onBad?.(false);
     onChange(Math.round(v * 10 ** digits) / 10 ** digits);
   };
   const describedBy = [hint ? id + "h" : "", err ? id + "e" : ""].filter(Boolean).join(" ") || undefined;
@@ -320,7 +339,11 @@ export function SipCalculator() {
   const [tab, setTab] = useState<TabKey>("table");
   const [showBand, setShowBand] = useState(true);
   const { toast } = useUI();
-  const set = <K extends keyof SipState>(k: K, v: SipState[K]) => setS((x) => ({ ...x, [k]: v }));
+  // task #631 SIP1: the boxes that hold a number outside their range; the results then say which value they still use and are dimmed
+  const [bad, setBad] = useState<Partial<Record<BadKey, true>>>({});
+  const flag = (k: BadKey) => (b: boolean) => setBad((x) => { if (!!x[k] === b) return x; const y = { ...x }; if (b) y[k] = true; else delete y[k]; return y; });
+  const set = <K extends keyof SipState>(k: K, v: SipState[K]) => { setS((x) => ({ ...x, [k]: v })); setBad((x) => { if (!(k in x)) return x; const y = { ...x }; delete y[k as BadKey]; return y; }); };
+  const stale = staleText(s, bad, step, more);
 
   // keep the address in step (so the link shares this exact plan), without adding history entries
   useEffect(() => { const t = window.setTimeout(() => setSp(new URLSearchParams(toQuery(s)), { replace: true }), 250); return () => window.clearTimeout(t); }, [s, setSp]);
@@ -354,27 +377,27 @@ export function SipCalculator() {
       </PageHeader>
 
       <div className="wrap sip-wrap">
-        <About open={about.open} set={about.set} onExample={() => { lastKind.current = "pct"; setS((x) => ({ ...x, ...SIP_EXAMPLE })); }} />
+        <About open={about.open} set={about.set} onExample={() => { lastKind.current = "pct"; setS((x) => ({ ...x, ...SIP_EXAMPLE })); setBad({}); }} />
         <section className="sip-card sip-main" aria-label="Calculator">
           <div className="sip-in">
             <ModeSwitch step={step} onChange={setMode} onRead={() => { about.set(true); document.getElementById("sipAbout")?.scrollIntoView?.({ block: "nearest" }); }} />
-            <Field label={step ? "Starting monthly investment" : "Monthly investment"} value={s.monthly} onChange={(v) => set("monthly", v)} min={LIMITS.monthlyMin} max={LIMITS.monthlyMax} prefix="₹"
+            <Field label={step ? "Starting monthly investment" : "Monthly investment"} value={s.monthly} onChange={(v) => set("monthly", v)} onBad={flag("monthly")} min={LIMITS.monthlyMin} max={LIMITS.monthlyMax} prefix="₹"
               hint={step ? "The amount in the first year; it rises by the step-up at the start of every new year." : undefined} />
             {step && (
               <div className="sip-opt sip-step">
-                <Field label={s.stepKind === "pct" ? "Annual step-up" : "Annual step-up amount"} value={s.stepValue} onChange={(v) => set("stepValue", v)} min={0} max={s.stepKind === "pct" ? LIMITS.stepPctMax : LIMITS.stepAmountMax}
+                <Field label={s.stepKind === "pct" ? "Annual step-up" : "Annual step-up amount"} value={s.stepValue} onChange={(v) => set("stepValue", v)} onBad={flag("stepValue")} min={0} max={s.stepKind === "pct" ? LIMITS.stepPctMax : LIMITS.stepAmountMax}
                   prefix={s.stepKind === "amount" ? "₹" : undefined} suffix={s.stepKind === "pct" ? "%" : undefined} />
                 <Seg label="Step-up by" value={s.stepKind as "pct" | "amount"} onChange={(v) => { lastKind.current = v; set("stepKind", v); }} options={[["pct", "By %"], ["amount", "By ₹"]]} />
               </div>
             )}
-            <Field label="Investment period" value={s.years} onChange={(v) => set("years", Math.round(v))} min={1} max={LIMITS.yearsMax} suffix="years" />
-            <Field label="Expected annual return" value={s.annualReturn} onChange={(v) => set("annualReturn", v)} min={LIMITS.returnMin} max={LIMITS.returnMax} suffix="%" digits={2}
+            <Field label="Investment period" value={s.years} onChange={(v) => set("years", Math.round(v))} onBad={flag("years")} min={1} max={LIMITS.yearsMax} suffix="years" />
+            <Field label="Expected annual return" value={s.annualReturn} onChange={(v) => set("annualReturn", v)} onBad={flag("annualReturn")} min={LIMITS.returnMin} max={LIMITS.returnMax} suffix="%" digits={2}
               hint="Not a promise: markets do not grow by the same amount every year." />
             <FundPicker onPick={(rate, label) => { set("annualReturn", Math.round(rate * 100) / 100); toast(`Using ${label}`); }} />
             <button type="button" className="sip-more" aria-expanded={more} onClick={() => setMore((v) => !v)}>{more ? "Fewer options" : "More options: one-time amount, timing"} <span aria-hidden="true">{more ? "−" : "+"}</span></button>
             {more && (
               <div className="sip-opts" id="sipOpts">
-                <Field label="One-time amount at the start" value={s.lumpSum} onChange={(v) => set("lumpSum", v)} min={0} max={LIMITS.lumpMax} prefix="₹" hint="Optional: money you already have to invest on day one." />
+                <Field label="One-time amount at the start" value={s.lumpSum} onChange={(v) => set("lumpSum", v)} onBad={flag("lumpSum")} min={0} max={LIMITS.lumpMax} prefix="₹" hint="Optional: money you already have to invest on day one." />
                 <div className="sip-opt"><span className="sip-ol">Each instalment is paid</span>
                   <Seg label="Instalment timing" value={s.timing} onChange={(v) => set("timing", v)} options={[["end", "End of month"], ["start", "Start of month"]]} />
                   <p className="sip-hint">The formula sheet uses the end of the month. Paying at the start gives every instalment one more month of growth; many apps use it, which is why their figures run a little higher.</p></div>
@@ -385,10 +408,11 @@ export function SipCalculator() {
             )}
           </div>
 
-          <div className="sip-mid"><Donut invested={r.invested} gain={r.gain} value={r.value} />
+          <div className={"sip-mid" + (stale ? " sip-stale" : "")}><Donut invested={r.invested} gain={r.gain} value={r.value} />
             <ul className="sip-legend"><li><i className="inv" />Invested</li><li><i className="gain" />Wealth gained</li></ul></div>
 
-          <div className="sip-out">
+          <div className={"sip-out" + (stale ? " sip-stale" : "")}>
+            {stale && <p className="sip-stale-note" role="status" data-testid="sip-stale">{stale}</p>}
             <div className="sip-kv"><span>Invested amount</span><b title={rupees(invested)}>{money(invested)}</b></div>
             <div className="sip-kv gain"><span>Wealth gained</span><b title={rupees(gain)}>{money(gain)}</b></div>
             <div className="sip-big"><span>Expected amount</span><b title={rupees(value)}>{money(value)}</b><small>after {duration(r.n)}{s.lumpSum ? `, including ${money(r.lumpValue)} from the one-time amount` : ""}</small></div>
@@ -407,7 +431,7 @@ export function SipCalculator() {
           </div>
         </section>
 
-        <section className="sip-card" aria-labelledby="sipGrowth">
+        <section className={"sip-card" + (stale ? " sip-stale" : "")} aria-labelledby="sipGrowth">
           <div className="sip-ch">
             <div><h2 id="sipGrowth">How it grows</h2><p>Hover or use the arrow keys to read any year. Dots mark round amounts.</p></div>
             <label className="sip-tog"><input type="checkbox" checked={showBand} onChange={(e) => setShowBand(e.target.checked)} /><span />Range if returns are 3 points lower or higher</label>
@@ -419,7 +443,7 @@ export function SipCalculator() {
           </ul>
         </section>
 
-        <section className="sip-card">
+        <section className={"sip-card" + (stale ? " sip-stale" : "")}>
           <div className="sip-tabs" role="tablist" aria-label="More about this plan">
             {TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}
           </div>
@@ -462,6 +486,7 @@ function YearTable({ s }: { s: SipState }) {
 
 function GoalPlanner({ s }: { s: SipState }) {
   const [goal, setGoal] = useState(10_000_000);
+  const [badGoal, setBadGoal] = useState(false);   // task #631 SIP1: the goal box holds a number outside its range
   const [today, setToday] = useState(true);
   const months = s.years * 12 + s.months;
   const target = today ? goal * Math.pow(1 + s.inflation / 100, months / 12) : goal;
@@ -472,11 +497,12 @@ function GoalPlanner({ s }: { s: SipState }) {
   return (
     <div className="sip-goal">
       <div className="sip-goal-in">
-        <Field label="Your goal" value={goal} onChange={setGoal} min={LIMITS.goalMin} max={LIMITS.goalMax} prefix="₹" />
-        <div className="sip-chips">{presets.map((p) => <button key={p} type="button" className={goal === p ? "on" : ""} onClick={() => setGoal(p)}>{short(p)}</button>)}</div>
+        <Field label="Your goal" value={goal} onChange={setGoal} onBad={setBadGoal} min={LIMITS.goalMin} max={LIMITS.goalMax} prefix="₹" />
+        <div className="sip-chips">{presets.map((p) => <button key={p} type="button" className={goal === p ? "on" : ""} onClick={() => { setGoal(p); setBadGoal(false); }}>{short(p)}</button>)}</div>
         <label className="sip-tog"><input type="checkbox" checked={today} onChange={(e) => setToday(e.target.checked)} /><span />The goal is in today's money (grow it by {s.inflation}% inflation a year)</label>
       </div>
-      <div className="sip-goal-out">
+      <div className={"sip-goal-out" + (badGoal ? " sip-stale" : "")}>
+        {badGoal && <p className="sip-stale-note" role="status">Still worked out for a goal of {rupees(goal)}: the box holds a number outside its range.</p>}
         <div className="sip-gc"><span>To reach {short(target)}{today ? ` (${short(goal)} today)` : ""} in {duration(months)}</span>
           <b>{need == null ? "—" : `${rupees(need)} a month`}</b>
           <small>{need === 0 ? "The one-time amount alone gets there." : s.stepKind !== "none" ? `in the first year, then raised ${s.stepKind === "pct" ? `${s.stepValue}%` : rupees(s.stepValue)} every year` : `at ${s.annualReturn}% a year`}</small></div>
