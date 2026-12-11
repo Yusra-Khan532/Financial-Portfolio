@@ -41,6 +41,20 @@ def _blocked(path: str) -> bool:
     return not _clean(path) or path.rstrip("/").lower() in BLOCKED_PATHS
 
 
+def _never_shared(out: dict, request: Request) -> dict:
+    """The cache rule of a forwarded answer, for shared caches (Cloudflare keeps GET answers marked public for visitors with no session cookie,
+    11 Dec 2026). The site backend's answers depend on its own CMS token (Authorization), which a shared cache does not see, so an answer to a
+    request that carried a token or a cookie is never public; and an answer with no rule at all is not stored anywhere. Public answers to plain
+    requests keep their rule."""
+    cc = next((k for k in out if k.lower() == "cache-control"), None)
+    signed = bool(request.headers.get("authorization", "").strip() or request.headers.get("cookie", "").strip())
+    if cc is None:
+        out["Cache-Control"] = "no-store"
+    elif signed and "public" in out[cc].lower():
+        out[cc] = "private, no-store"
+    return out
+
+
 async def forward(request: Request, base_url: str) -> Response:
     if _blocked(request.url.path):
         return _not_found()
@@ -61,6 +75,7 @@ async def forward(request: Request, base_url: str) -> Response:
         return JSONResponse({"status": "site_unavailable", "detail": "This part of the site is waking up. Please try again in a moment."},
                             status_code=502, headers={"Cache-Control": "no-store", "Retry-After": "5"})
     out = {k: v for k, v in upstream.headers.items() if k.lower() not in SKIP_RESPONSE_HEADERS}
+    out = _never_shared(out, request)
     if upstream.headers.get("content-type", "").startswith("text/event-stream"):
         # A streamed answer (FinLit AI's steps, task #138) is passed on piece by piece as it arrives, not held until the end.
         async def pieces():
