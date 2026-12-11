@@ -114,8 +114,9 @@ PAGES: Tuple[Page, ...] = (
          r"\b(market mood|global cues|order flow|money flow|rsi grid|scanner|gift nifty|pre[- ]?open)\b", (r"^/lab/?$", r"^/lab/flow/?$")),
     # ---------------------------------------------------------------------------------------------------- sectors and the economy
     Page("sector", "Sector or industry page", "/sectors/{id}",
-         "one NSE sector or industry group on Sector Pulse: its state and how it got there, its stocks and how many are rising, its year, and its "
-         "Sector Rotation box", (R("/api/sectors/{id}", needs="id", rows=40), R("/api/sectors/{id}/year", needs="id", rows=20), R("/api/rotation/{id}", needs="id")),
+         "one NSE sector or industry group on Sector Pulse: its state and how it got there, its stocks and how many are rising, its year, its "
+         "Sector Rotation box, and its Global links (the world drivers and Global Desk stories that reach the group, and how)", (R("/api/sectors/{id}", needs="id", rows=40), R("/api/sectors/{id}/year", needs="id", rows=20), R("/api/rotation/{id}", needs="id"),
+          R("/api/world/links/sector/{id}", needs="id", rows=12)),
          r"\b(industry|sector) (?:page|group)\b", (r"^/sectors/(?!rotation)(?P<id>[a-z0-9-]+)/?$",), "the sector's slug as in its address"),
     Page("sector_map", "Sector map and what happened next", "/sectors",
          "the industry map (every industry as a point: stocks rising, distance from its high), what happened next after each state in the past, "
@@ -173,10 +174,12 @@ PAGES: Tuple[Page, ...] = (
          r"\b(concalls?|con calls?|earnings calls?|conference calls?|management commentary|what did management say)\b", (r"^/concalls/?$",)),
     Page("company_brief", "Company brief and ownership", "/stocks/{symbol}",
          "a company's AI brief, its ownership insights (who bought and sold, pledges), the screens it is on, its leadership label against its peers, "
-         "its filing scores and its trading facts (F&O, surveillance, margin)",
+         "its filing scores, its trading facts (F&O, surveillance, margin), and its Global links (the world drivers and Global Desk stories "
+         "that reach the company, and how: named in the story, through its own filings, or through a channel rule)",
          (R("/api/stocks/{symbol}/brief", needs="symbol"), R("/api/stocks/{symbol}/ownership-insights", needs="symbol"),
           R("/api/screener/presets/for/{symbol}", needs="symbol"), R("/api/stocks/{symbol}/leadership", needs="symbol"),
-          R("/api/stocks/{symbol}/filing-scores", needs="symbol", rows=10), R("/api/stocks/{symbol}/trading", needs="symbol")),
+          R("/api/stocks/{symbol}/filing-scores", needs="symbol", rows=10), R("/api/stocks/{symbol}/trading", needs="symbol"),
+          R("/api/world/links/stock/{symbol}", needs="symbol", rows=12)),
          r"\b(brief|leader|laggard|in line|which screens|surveillance|asm|gsm|f&o stock|margin trading)\b", (r"^/stocks/(?P<symbol>[A-Za-z0-9&._-]+)/?$",)),
     Page("timeline", "Company timeline", "/timeline/{symbol}",
          "a company's milestones over the years: listings, splits, bonuses, acquisitions, management changes, big orders, with dates",
@@ -222,9 +225,11 @@ PAGES: Tuple[Page, ...] = (
     # ---------------------------------------------------------------------------------------------------- funds and ETFs
     Page("funds", "Mutual funds", "/funds/{id}",
          "mutual fund schemes (with query, the schemes whose name matches), the funds members look at most, and with id (the scheme code) one "
-         "scheme in full: NAV, returns, risk, costs, portfolio, its Mutual Fund Score and its AUM watch",
+         "scheme in full: NAV, returns, risk, costs, portfolio, its Mutual Fund Score, its AUM watch, and its Global links (the share of its weight that each world driver reaches "
+         "through its holdings)",
          (R("/api/mf/hot", rows=20), R("/api/mf/search", q="{query}", limit="20", rows=20), R("/api/mf/{id}", needs="id"), R("/api/mf/{id}/facts", needs="id"), R("/api/mf/{id}/score", needs="id"),
-          R("/api/mf/{id}/portfolio", needs="id", rows=20), R("/api/mf/{id}/aum-watch", needs="id")),
+          R("/api/mf/{id}/portfolio", needs="id", rows=20), R("/api/mf/{id}/aum-watch", needs="id"),
+          R("/api/world/links/fund/{id}", needs="id", rows=12)),
          r"\b(mutual funds?|mf|scheme|nav|sip in)\b", (r"^/funds/?$", r"^/funds/screener/?$", r"^/funds/(?P<id>\d+)(?:/similar)?/?$"), "the scheme code"),
     Page("fund_scores", "Mutual Fund Score", "/fund-score-screener",
          "the Mutual Fund Score: each sub-category's median score and band counts, the Fund Score Screener (Gold), and with id (the sub-category) "
@@ -242,9 +247,11 @@ PAGES: Tuple[Page, ...] = (
          (R("/api/mf/compare", needs="id", ids="{id}", range="3Y"),), r"\b(compare (?:the )?funds?|fund vs|which fund)\b", (r"^/funds/compare/?$",),
          "the scheme codes, comma separated"),
     Page("etfs", "ETFs", "/etfs/{symbol}",
-         "ETFs listed on NSE with price, NAV, premium and returns; with symbol, one ETF in full: tracking against its index, portfolio, facts, score",
+         "ETFs listed on NSE with price, NAV, premium and returns; with symbol, one ETF in full: tracking against its index, portfolio, facts, score, "
+         "and its Global links (the share of its weight that each world driver reaches through its holdings)",
          (R("/api/etf", q="{query}", limit="40", rows=40), R("/api/etf/{symbol}", needs="symbol"), R("/api/etf/{symbol}/facts", needs="symbol"),
-          R("/api/etf/{symbol}/portfolio", needs="symbol", rows=20), R("/api/etf-vs-index/for/{symbol}", needs="symbol"), R("/api/mf/etf/{symbol}/score", needs="symbol")),
+          R("/api/etf/{symbol}/portfolio", needs="symbol", rows=20), R("/api/etf-vs-index/for/{symbol}", needs="symbol"), R("/api/mf/etf/{symbol}/score", needs="symbol"),
+          R("/api/world/links/etf/{symbol}", needs="symbol", rows=12)),
          r"\b(etfs?|exchange traded|index funds?|tracking error|niftybees|goldbees)\b", (r"^/etfs/?$", r"^/etfs/(?P<symbol>[A-Za-z0-9&._-]+)/?$")),
     Page("etf_vs_index", "ETF against index fund", "/etfs/compare-index-funds",
          "the indices that ETFs and index funds follow, with the products of each, so an ETF and an index fund on the same index can be compared",
