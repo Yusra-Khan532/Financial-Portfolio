@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import type { Agree, Move, Size, TrackedCard, TrackedTab as Tab } from "./types";
 import { FollowButton, type useFollows } from "./Follow";
 import { Co, MoveTag, PeersTag, PrismTag, Ret, StakeThenNow, TechCell, Who, crore, pct, signed } from "./parts";
+import { coTitle, shortLabel } from "../lib/companyLabel";   // task #246: a chip shows a BSE-only company by its short name, the code in the tooltip
 import { TraitsLink, openStyle, panelAfter, useTraitsGrid, type TraitsGrid } from "../p2/traits/TraitsPanel";   // Phase 2 pack 03 (flag p2_traits): an option
 
 const STEP = 15;
@@ -144,7 +145,7 @@ function Card({ c, f, traits }: { c: TrackedCard; f?: ReturnType<typeof useFollo
       </dl>
       <span className="sx-mini">{c.movesTotal === 0 ? <span className="sx-mv unchanged">no change</span> : (["new", "added", "reduced", "exited"] as const).filter((k) => m[k]).map((k) => (
         <span key={k} className={"sx-mv " + k}>{m[k]} {k === "new" ? "new" : k === "added" ? "up" : k === "reduced" ? "cut" : "out"}</span>))}</span>
-      <span className="si-top">{c.top.map((h) => <span key={h.symbol} className="si-chip" title={h.name}>{h.symbol}{h.weightPct != null && <small> {h.weightPct.toFixed(0)}%</small>}</span>)}</span>
+      <span className="si-top">{c.top.map((h) => <span key={h.symbol} className="si-chip" title={coTitle(h) ?? h.name}>{shortLabel(h)}{h.weightPct != null && <small> {h.weightPct.toFixed(0)}%</small>}</span>)}</span>
       {traits && <TraitsLink k={c.key} name={c.name} grid={traits} />}
     </li>
   );
