@@ -270,6 +270,15 @@ def test_rules_4_commentary_outlets_minor_central_banks_and_the_monsoon():
     assert not MG.decide(["Hong Kong braces for heavy rain and thunderstorms as monsoon brings chill"], [], monsoon)["kept"]
 
 
+def test_rules_5_quote_pages_digests_and_trade_pacts(reader):
+    """Rules 2026-12-11.5 (real headlines of 11 Dec 2026)."""
+    assert reader("UWTU - REX 3x Long Crude Oil No K-1 ETNs Stock Price and Quote")["notice"] == "quote-page"
+    assert reader("DSP Nifty Midcap 150 Qul 50 Dir IDCW-P (0P0001PE41.BO) Stock Forum & Discussion - Yahoo Finance")["notice"] == "quote-page"
+    assert reader("World in Brief: Eisenkot inches from victory; American inflation stubbornly high")["notice"] == "admin"
+    assert reader("India-Canada Cepa: What PM Modi and Carney hope to seal, and who stands to gain")["kept"]
+    assert reader("First Tick: Top global cues to watch in today's trade", india=True)["kept"]
+
+
 def test_a_sector_the_headline_names_leads_the_chips():
     """The owner: a China chip-curbs story leads with IT and electronics, not the tariff's textiles; the strongest rule comes next."""
     d = MG.decide(["US tariffs and new China curbs hit chipmakers"], [], [{"code": "us-tariffs", "score": 0.9}])
