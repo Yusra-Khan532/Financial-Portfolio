@@ -5,7 +5,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FD_BLOCKS, FD_DEFAULT, FD_IDS, FD_PEOPLE, FD_SLOTS, fdPreOpen, fdPreset, fdRows, normaliseFdLayout, type FdLayout } from "../../../lib/fdLayout";
 import { prefs } from "../../../lib/prefs";
@@ -17,6 +17,7 @@ vi.mock("../../../lib/auth", async (orig) => ({ ...(await orig<typeof import("..
 vi.mock("../../../lib/ui", async (orig) => ({ ...(await orig<typeof import("../../../lib/ui")>()), useUI: () => ({ plan: "gold", has: () => true, theme: "light", toggleTheme: () => {} }) }));
 
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
+function* walk(d: string): Generator<string> { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) yield* walk(p); else yield p; } }
 const fresh = (l: Partial<FdLayout> = {}) => prefs.set({ dashLayout: { ...fdPreset("long"), ...l } }, true);
 beforeEach(() => { localStorage.clear(); fresh(); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });
@@ -99,7 +100,7 @@ describe("the section bar (README: Section bar; qa)", () => {
   it("is sticky under the site header, and fades with arrows only when it overflows (styles)", () => {
     const css = read("components/dashboard/fd/fd.css");
     expect(css).toMatch(/\.fd \.fd-sbar \{ position: sticky; top: var\(--fd-stick, 66px\)/);
-    expect(css).toMatch(/\.fd \.fd-sbi\.cl \.fd-sb-ar\.l, \.fd \.fd-sbi\.cr \.fd-sb-ar\.r \{ display: inline-grid/);
+    expect(css).toMatch(/\.fd \.fd-sbi\.fd-edl \.fd-sb-ar\.l, \.fd \.fd-sbi\.fd-edr \.fd-sb-ar\.r \{ display: inline-grid/);
     expect(css).toMatch(/\.fd \.fd-sbt button\.here \{ background: color-mix\(in srgb, var\(--gain\) 18%/);   // the section in view: a green tint
     expect(css).toMatch(/\.fd \.fd-sbt button\[aria-pressed="true"\] \{ background: var\(--text\)/);        // a chosen single section: dark
   });
@@ -120,10 +121,24 @@ describe("the numbered card (COMMON-RULES 1)", () => {
     const hex = css.replace(/\/\*[\s\S]*?\*\//g, "").match(/#[0-9a-f]{3,8}\b/gi) || [];
     expect(hex.filter((h) => !/^#000/i.test(h))).toEqual([]);   // only the shadows' and scrim's black
     const classes = [...new Set((css.replace(/\/\*[\s\S]*?\*\//g, "").match(/\.[a-z][a-z0-9-]*/g) || []).map((c) => c.slice(1)))];
-    const own = classes.filter((c) => !c.startsWith("fd") && !["dsh-card", "dsh-ch", "dsh-cell", "here", "cl", "cr", "l", "r", "full", "half", "pri", "sm", "closed", "off",
+    const own = classes.filter((c) => !c.startsWith("fd") && !["dsh-card", "dsh-ch", "dsh-cell", "here", "l", "r", "full", "half", "pri", "closed", "off",
       // pack 01 (Your money): state and part names used only together with an fd- class, and the Hide amounts eye placed in the section
       "n", "cv", "on", "open", "nm", "tp", "up", "down", "flat", "leader", "laggard", "p1-eye", "g-co", "g-px", "g-fl", "g-qt", "g-al"].includes(c));
     expect(own).toEqual([]);
+  });
+  it("uses no bare class name that another stylesheet styles on its own (the live .cr clash squashed the section bar on phones)", () => {
+    const css = read("components/dashboard/fd/fd.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    const bare = [...new Set((css.match(/\.[a-z][a-z0-9-]*/g) || []).map((c) => c.slice(1)))].filter((c) => !c.startsWith("fd"));
+    const sheets = [...walk(join(__dirname, "..", "..", ".."))].filter((f) => f.endsWith(".css") && !f.includes(join("dashboard", "fd"))).map((f) => [f, readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\([^()]*\)/g, "()").replace(/\([^()]*\)/g, "()")] as const);   // a class inside :is() / :not() sits under its own scope
+    // the shared tone colours (.up gain, .down loss) and the shared Hide amounts eye are meant to apply here
+    const shared = new Set(["up", "down", "p1-eye", "dsh-card", "dsh-cell", "dsh-ch"]);   // and the dashboard cells the old cards sit in
+    const clash: string[] = [];
+    for (const c of bare) {
+      if (shared.has(c)) continue;
+      const lead = new RegExp(`(?:^|[,}])\\s*(?:span|div|button|a|li|ul|ol|td|th|tr|table|p|b|small|section|nav|header)?\\.${c.replace(/-/g, "\\-")}(?![\\w-])`, "m");
+      for (const [f, t] of sheets) if (lead.test(t)) clash.push(`${c} in ${f.split("src")[1]}`);
+    }
+    expect(clash).toEqual([]);
   });
 });
 

@@ -237,7 +237,7 @@ export function SectionBar({ list, only, onOnly }: { list: { id: FdId; n: number
   }, [here, only]);
   return (
     <nav className="fd-sbar" id="fd-sbar" aria-label="On this page">
-      <div className={"fd-sbi" + (edge.l ? " cl" : "") + (edge.r ? " cr" : "")}>
+      <div className={"fd-sbi" + (edge.l ? " fd-edl" : "") + (edge.r ? " fd-edr" : "")}>
         <button type="button" className="fd-sb-all" aria-pressed={!only} onClick={() => onOnly(null)}><Icon name="grid" size={16} />All sections</button>
         <span className="fd-dv" aria-hidden="true" />
         <button type="button" className="fd-sb-ar l" aria-label="Earlier sections" tabIndex={-1} onClick={() => track.current?.scrollBy?.({ left: -260, behavior: "smooth" })}>‹</button>

@@ -59,7 +59,7 @@ export function FdCustomise({ layout, onChange, onDone, has }: { layout: FdLayou
                 <li key={id} draggable onDragStart={() => setDrag(id)} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); drop(id); }} className={on ? "" : "off"} data-id={id}>
                   <button type="button" role="switch" className="fd-sw" aria-checked={on} aria-label={`${b.title}: ${on ? "on" : "off"}`} onClick={() => toggle(id)} />
                   <span className="fd-clt"><b>{b.title}</b><small>{has(id) ? b.note : "Being built: shows here once it is ready"}</small></span>
-                  {b.half && <button type="button" className="fd-btn sm" onClick={() => width(id)} aria-label={`${b.title}: make ${fdWidth(layout, id) === "half" ? "full" : "half"} width`}>{fdWidth(layout, id) === "half" ? "Half" : "Full"}</button>}
+                  {b.half && <button type="button" className="fd-btn fd-sm" onClick={() => width(id)} aria-label={`${b.title}: make ${fdWidth(layout, id) === "half" ? "full" : "half"} width`}>{fdWidth(layout, id) === "half" ? "Half" : "Full"}</button>}
                   <button type="button" className="fd-ib" aria-label={`Move ${b.title} up`} disabled={i === 0} onClick={() => own({ ...layout, order: swap(layout.order, i, i - 1) })}><Icon name="chevronUp" size={16} /></button>
                   <button type="button" className="fd-ib" aria-label={`Move ${b.title} down`} disabled={i === layout.order.length - 1} onClick={() => own({ ...layout, order: swap(layout.order, i, i + 1) })}><Icon name="chevronDown" size={16} /></button>
                 </li>);
