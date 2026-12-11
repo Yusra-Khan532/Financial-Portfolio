@@ -1,0 +1,84 @@
+/* Task #621, pack 08 (Screener List + chart, switch p1_listchart): the Advanced screener's List + chart view. Every rule names a .p1lc- class inside
+   .p1-root[data-p1="chart"] (the packs' COMMON-RULES); the chart panel is the site's own (ChartPanel, look="terminal"), styled here only through the
+   p1lc- classes the panel adds in that look, so no other chart on the site changes. Colours, corners and sizes are the site's tokens, so light and
+   dark follow the theme. Text is never under 12px; figures use tabular numbers. */
+.p1-root[data-p1="chart"].p1lc { --p1lc-wm: 64px; display: grid; grid-template-columns: 410px minmax(0, 1fr); gap: 14px; align-items: start; min-width: 0; }
+.p1-root[data-p1="chart"] .p1lc-lw { min-width: 0; }
+.p1-root[data-p1="chart"] .p1lc-cw { min-width: 0; }
+.p1-root[data-p1="chart"] .p1-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* the list: the figure's label once, in the header */
+.p1-root[data-p1="chart"] .p1lc-box { border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); overflow: hidden; }
+.p1-root[data-p1="chart"] .p1lc-h { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 9px; align-items: center; min-height: 38px; padding: 6px 12px; background: var(--s2);
+  font: 700 var(--fs-12)/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.p1-root[data-p1="chart"] .p1lc-h > span:first-child { text-align: center; }
+.p1-root[data-p1="chart"] .p1lc-h .p1m-co { padding-left: 39px; }
+.p1-root[data-p1="chart"] .p1lc-h .p1m-hr { display: flex; align-items: center; justify-content: flex-end; gap: 12px; text-align: right; }
+.p1-root[data-p1="chart"] .p1lc-h .p1m-cd { white-space: nowrap; }
+.p1-root[data-p1="chart"] .p1lc-h .p1m-lab { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 120px; min-width: 64px; letter-spacing: .03em; white-space: normal; }
+.p1-root[data-p1="chart"] .p1lc-list { margin: 0; padding: 0; list-style: none; max-height: calc(100vh - 160px); overflow: auto; outline: 0; }
+.p1-root[data-p1="chart"] .p1lc-row { position: relative; display: grid; grid-template-columns: 22px 30px minmax(150px, 1fr) auto minmax(64px, auto); column-gap: 9px; align-items: center;
+  min-height: 55px; padding: 6px 12px; border-top: 1px solid var(--border); cursor: pointer; transition: background .12s; }
+.p1-root[data-p1="chart"] .p1lc-box.p1m-gold .p1lc-row { grid-template-columns: 40px 30px minmax(150px, 1fr) auto minmax(64px, auto); }
+.p1-root[data-p1="chart"] .p1lc-box.p1m-gold .p1lc-h { grid-template-columns: 40px minmax(0, 1fr) auto; }
+.p1-root[data-p1="chart"] .p1lc-row:first-child { border-top: 0; }
+.p1-root[data-p1="chart"] .p1lc-row:hover, .p1-root[data-p1="chart"] .p1lc-row.p1m-peek { background: color-mix(in srgb, var(--s2) 70%, var(--s1)); }
+.p1-root[data-p1="chart"] .p1lc-row.p1m-on { background: color-mix(in srgb, var(--gold) 10%, var(--s1)); }
+.p1-root[data-p1="chart"] .p1lc-row.p1m-on::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold); }
+.p1-root[data-p1="chart"] .p1lc-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-nm { display: grid; min-width: 0; }
+/* the title never shrinks or ends with …: a symbol (no spaces) stays on one line; a company named in words (a BSE code's name) wraps instead */
+.p1-root[data-p1="chart"] .p1lc-row .p1m-nm b { font: 600 var(--fs-14)/1.3 var(--sans); color: var(--text); white-space: normal; overflow-wrap: normal; }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-nm small { font-size: var(--fs-12); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-px { display: grid; justify-items: end; font: 600 var(--fs-14)/1.3 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-px small { font-size: var(--fs-12); font-weight: 600; color: var(--muted); }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-px small.p1m-up { color: var(--gain); }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-px small.p1m-dn { color: var(--loss); }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-sc { display: flex; justify-content: flex-end; min-width: 0; font: 700 var(--fs-13)/1.2 var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-mk { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.p1-root[data-p1="chart"] .p1lc-row .p1m-mk > span { display: inline-block; max-width: 100%; padding: 1px 8px; border: 1px solid var(--warn, var(--gold)); border-radius: var(--ui-r-pill);
+  background: color-mix(in srgb, var(--warn, var(--gold)) 12%, var(--s1)); color: var(--text); font: 600 var(--fs-12)/1.5 var(--sans); }
+/* the line after the top 10, as the live list draws it */
+.p1-root[data-p1="chart"] .p1lc-row.p1m-rest { margin-top: 30px; border-top: 1px solid var(--border); }
+.p1-root[data-p1="chart"] .p1lc-row.p1m-rest::before { content: attr(data-sep); content: attr(data-sep) / ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 30px; margin-bottom: 1px;
+  display: flex; align-items: center; padding: 0 12px; background: var(--s2); color: var(--muted); font: 600 var(--fs-12)/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.p1-root[data-p1="chart"] .p1lc-tip { margin: 8px 2px 0; font-size: var(--fs-12); line-height: 1.45; color: var(--muted); }
+.p1-root[data-p1="chart"] .p1lc-tip-t { display: none; }
+@media (hover: none), (pointer: coarse) { .p1-root[data-p1="chart"] .p1lc-tip-h { display: none; } .p1-root[data-p1="chart"] .p1lc-tip-t { display: inline; } }
+
+/* the chart in the trading-terminal style (ChartPanel look="terminal" adds .p1lc-cp, .p1lc-tools, .p1lc-wrap and .p1lc-leg) */
+.p1-root[data-p1="chart"] .p1lc-cp { position: static; max-height: none; }
+.p1-root[data-p1="chart"] .p1lc-tools { flex-wrap: nowrap; gap: 4px; padding: 5px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
+.p1-root[data-p1="chart"] .p1lc-tools button { padding: 4px 8px; font-size: var(--fs-12); min-height: 32px; white-space: nowrap; }
+.p1-root[data-p1="chart"] .p1lc-wrap { position: relative; }
+.p1-root[data-p1="chart"] .p1lc-wrap .cp-c { height: 460px; min-height: 460px; flex: none; }
+.p1-root[data-p1="chart"] .p1lc-leg { position: absolute; z-index: 3; top: 2px; left: 4px; max-width: calc(100% - 90px); pointer-events: none; padding: 4px 8px; border-radius: var(--r-ctl);
+  background: color-mix(in srgb, var(--s1) 85%, transparent); font-size: var(--fs-12); line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--muted); }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-l1 { display: flex; gap: 6px; align-items: baseline; }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-sy { font-size: var(--fs-13); color: var(--text); }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-dt { margin-left: 4px; }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-l2 b { font-weight: 600; margin-right: 3px; }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-l2.p1m-up b { color: var(--gain); }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-l2.p1m-dn b { color: var(--loss); }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-l3 { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-l3 i { display: inline-block; width: 10px; height: 3px; border-radius: var(--ui-r-pill); margin-right: 5px; vertical-align: middle; }
+.p1-root[data-p1="chart"] .p1lc-leg .p1m-l3 b { color: var(--text); font-weight: 600; }
+
+@media (max-width: 1280px) { .p1-root[data-p1="chart"] .p1lc-tools { flex-wrap: wrap; } }
+@media (max-width: 1100px) { .p1-root[data-p1="chart"].p1lc { grid-template-columns: minmax(0, 1fr); } .p1-root[data-p1="chart"] .p1lc-wrap .cp-c { height: 400px; min-height: 400px; } }
+@media (max-width: 760px) {
+  .p1-root[data-p1="chart"].p1lc { display: flex; flex-direction: column; align-items: stretch; --p1lc-wm: 30px; }   /* full width, never wider than the card */
+  .p1-root[data-p1="chart"] .p1lc-cw { order: -1; }                 /* on a phone the chart comes before the list */
+  .p1-root[data-p1="chart"] .p1lc-leg { position: static; max-width: none; padding: 0 0 6px; background: none; }   /* the readout sits above the chart */
+  .p1-root[data-p1="chart"] .p1lc-wrap .cp-c { height: 300px; min-height: 300px; }
+  .p1-root[data-p1="chart"] .p1lc-tools { gap: 6px; padding: 4px; }
+  .p1-root[data-p1="chart"] .p1lc-cp .cp-pop { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; max-height: 60vh; min-width: 0; z-index: 60; }   /* menus as a bottom sheet */
+  .p1-root[data-p1="chart"] .p1lc-cp .cp-pop label { min-height: 40px; }   /* sheet rows easy to tap */
+  .p1-root[data-p1="chart"] .p1lc-row { grid-template-columns: 22px 28px minmax(0, 1fr) auto minmax(52px, auto); column-gap: 8px; padding: 6px 10px; }
+  .p1-root[data-p1="chart"] .p1lc-box.p1m-gold .p1lc-row { grid-template-columns: 40px 28px minmax(0, 1fr) auto minmax(52px, auto); }
+  .p1-root[data-p1="chart"] .p1lc-h { padding: 6px 10px; gap: 8px; }
+  .p1-root[data-p1="chart"] .p1lc-h .p1m-co { padding-left: 36px; }
+  .p1-root[data-p1="chart"] .p1lc-h .p1m-hr { gap: 8px; }
+  .p1-root[data-p1="chart"] .p1lc-h .p1m-lab { max-width: 96px; min-width: 52px; }
+  .p1-root[data-p1="chart"] .p1lc-list { max-height: 440px; }
+}

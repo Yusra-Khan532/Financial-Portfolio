@@ -25,7 +25,7 @@ const M: Methodology = {
   ] },
   gold: {
     version: "2026-12-10.1", taxonomyVersion: "27:c25da8d5", rulesVersion: "2026-12-07.1:48735aa798", stories: 300, drivers: 27, india: 253, withDriver: 188,
-    labellers: { drivers: { "claude-592": 188, "claude-637": 112 }, entities: { "claude-637": 217, "claude-569": 83 }, india: { "claude-637": 300 } },
+    labellers: { drivers: { "auto-592": 188, "auto-637": 112 }, entities: { "auto-637": 217, "auto-569": 83 }, india: { "auto-637": 300 } },
     floors: { drivers: { precision: 0.93, recall: 0.86 }, entities: { precision: 0.93, recall: 0.95 }, india: { precision: 0.96, recall: 0.87 } },
     measured: { on: "2026-12-10", rules: "2026-12-07.1:48735aa798", how: "tests/test_world_gold.py", drivers: S(173, 9, 22, 0.951, 0.887),
       entities: S(439, 22, 9, 0.952, 0.98), india: S(227, 4, 26, 0.983, 0.897) },
@@ -89,7 +89,7 @@ describe("Methodology and corrections page (task #637)", () => {
     expect(within(d).getByText(/173 right, 9 extra, 22 missed tags/)).toBeTruthy();
     expect(within(d).getByText(/The build fails under 93.0% precision or 86.0% recall/)).toBeTruthy();
     expect(within(g).getByText(/not by a person/)).toBeTruthy();
-    expect(within(g).getByText(/claude-592: 188 · claude-637: 112/)).toBeTruthy();
+    expect(within(g).getByText(/task #592: 188 · task #637: 112/)).toBeTruthy();
     expect(within(g).getByText(/None has been added yet/)).toBeTruthy();
     expect(within(g).getByText(/It is not a measure of markets, prices or returns/)).toBeTruthy();
   });

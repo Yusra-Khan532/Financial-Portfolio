@@ -68,6 +68,8 @@ export const MENU: MenuGroup[] = [
     // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
     i("/sectors", "Sector Pulse", "Which NSE industries are below trend, bouncing back or losing steam, read by FinLit after every close", "activity", { not: "/sectors/rotation", gold: true, model: true }),
     i("/sectors/rotation", "Sector Rotation", "Which NSE industries are pulling ahead of the average industry, and which are falling behind", "activity", { gold: true, model: true }),   // 5 Dec 2026 (owner): Gold and Platinum only
+    // task #640 (FinLit Learn, spec 8 "Menus"): the docs on each industry, opening at the hub's Industries block
+    i("/learn#industries", "Sector and industry docs", "What each NSE industry does, how it earns, and what moves it, with its Sector Pulse state", "book", { added: "2026-12-10" }),
   ] },
   { id: "compare", title: "Compare & chart", line: "Companies side by side, and any figure on a chart", short: "Compare", icon: "line", items: [
     i("/compare", "Compare companies", "Two to four companies side by side, in charts", "compare"),
@@ -92,6 +94,7 @@ export const MENU: MenuGroup[] = [
     i("/premium/markets", "Market events & index", "Index moves and the events behind them", "activity", { gold: true }),
     i("/fii-dii", "FII & DII flows", "Institutional buying and selling, streaks and history", "bars"),
     i("/macro", "India economy", "Inflation, growth, interest rates and reserves", "activity"),
+    i("/learn#economy", "Economy docs", "Inflation, growth, the RBI, the rupee and the budget, each explained with its latest figure", "book", { added: "2026-12-10" }),   // task #640 (spec 8 "Menus")
     // Task #568 (the owner, 7 Dec 2026: "We want to put the global desk sources here in this market option"): the Global Desk's public Sources page
     // (docs/WORLD.md, Part 0) as the group's last row; New for 14 days. The World menu group itself still comes with Part 6 (decision D11).
     i("/world/markets", "World markets", "World indices, US futures, GIFT Nifty, the rupee, yields, crude, gold and crypto, each with its source and time", "globe", { added: "2026-12-07" }),   // task #588 (Part 7)
@@ -114,6 +117,7 @@ export const MENU: MenuGroup[] = [
     i("/sip-pulse", "SIP Pulse", "Where fund money went last month and how sector funds have done", "activity", { added: "2026-12-06" }),
   ] },
   { id: "learn", title: "Learn", line: "Glossary, F&O lessons, bookmarks, research notes, the forum", short: "Learn", icon: "book", items: [
+    i("/learn", "Sector and economy docs", "India's industries and economy explained, each section opening with a one-line answer", "book", { end: true, added: "2026-12-10" }),   // task #640: first in Learn (spec 8)
     i("/glossary", "Glossary", "Terms in plain words, with formulas", "book"),
     // MarketPulse ideas, item 6 (founder, 26 Nov 2026): lessons with quizzes, inside Learn; open to everyone like the rest of Learn
     i("/learn/fno-academy", "F&O Academy", "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", "book", { added: "2026-11-29" }),

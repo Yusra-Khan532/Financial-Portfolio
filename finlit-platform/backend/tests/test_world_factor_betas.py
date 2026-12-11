@@ -22,11 +22,11 @@ from finlit.wording import problems as wording
 from finlit.world import api as wapi
 from finlit.world import betas_api as BA
 from finlit.world.offload import dispatch, factors as F, ledger, tasks
+from finlit.world.wording import STATS_CAUSAL
 from test_auth import anon, app, make_admin, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
 
-CAUSAL = ("because", "caused", "causes", "due to", "drives", "driven", "driver of", "impact", "effect", "leads to", "results in", "sensitiv",
-          "responds", "response", "reacts", "explains", "will move", "forecast of", "predict")
+CAUSAL = STATS_CAUSAL   # Part 16 (D105): the list lives in finlit/world/wording.py with every other wording rule, word for word
 
 
 def weekdays(n, start=date(2016, 1, 4)):
@@ -462,10 +462,22 @@ async def test_the_read_route_follows_the_desk_switch_and_gives_each_figure_its_
         for x in rows + sec["rows"]:
             assert not wording(x["line"]) and not [w for w in CAUSAL if w in x["line"].lower()]
         await _desk(app, True)
+        # Part 16 (D106): a company's figures wait for the world_company_stats switch too (administrators always see them, above)
+        r = await member.get("/api/world/betas?entity=stock:ZQE")
+        assert r.status_code == 200 and r.json()["rows"] == [] and r.json()["companyStats"]["shown"] is False
+        await _company_stats(app, True)
         r = await member.get("/api/world/betas?entity=stock:ZQE")
         assert r.status_code == 200 and len(r.json()["rows"]) == 2 * len(F.FACTORS)
     finally:
         await _desk(app, False)
+        await _company_stats(app, False)
+
+
+async def _company_stats(app, on):
+    from finlit.world import flags
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO feature_flags (name, enabled) VALUES ('world_company_stats', $1) ON CONFLICT (name) DO UPDATE SET enabled = $1", on)
+    flags.reset()
 
 
 def test_the_summary_keeps_the_console_shape():

@@ -42,6 +42,11 @@ export function timeline(i: Ipo): TimelineStep[] {
 export const SUBSCRIPTION_ROWS: [keyof NonNullable<IpoDetails["subscription"]>, string][] = [["qib", "Qualified institutional buyers"], ["nii", "Non-institutional investors"], ["retail", "Retail investors"], ["employees", "Employees"], ["shareholders", "Shareholders"], ["overall", "Total"]];
 export const hasSubscription = (i: Ipo) => SUBSCRIPTION_ROWS.some(([k]) => i.details?.subscription?.[k] != null);
 
+/** Where the per-issue GMP on the IPO cards comes from, and what it is (task #631 I1): shown as a visible line beside the cards, not only
+ *  inside the closed "What GMP said" block. Describes; not a forecast or advice. */
+export const GMP_SOURCE = { name: "InvestorGain", url: "https://www.investorgain.com/" } as const;
+export const GMP_NOTE = "an informal, unofficial price from the grey market, not an exchange or company figure. Describes; not a forecast or advice.";
+
 /** One listed IPO in the GMP record: the last grey-market premium InvestorGain recorded before listing, against the listing price (both as a percent of
  *  the issue price). `verdict`: beat = listed more than `bandPts` above what the GMP said, short = more than `bandPts` below, band = within. */
 export type GmpPoint = { id: number; name: string; symbol: string | null; board: "mainboard" | "sme"; issuePrice: number; gmp: number; gmpPct: number; listingPrice: number;

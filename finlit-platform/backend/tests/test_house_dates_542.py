@@ -1,8 +1,7 @@
 """Task #542: company sections stored before the house date was fixed say "As of 04 Dec 2026" (P/E and P/B dates). They are read as
 "As of 4 Dec 2026" wherever a stored section is read, with a new validator so no browser keeps the old copy."""
 import httpx
-import orjson
-
+from finlit import jsonx
 from finlit import snapshot
 from finlit.store import house_dates, stock_key
 from test_integration import make_settings, store  # noqa: F401  (fixtures)
@@ -13,13 +12,13 @@ OLD = {"latest": {"pe": {"label": "P/E", "value": 22.1, "unit": "x", "period": "
 
 
 def test_an_old_as_of_date_reads_as_the_house_date_with_a_new_validator():
-    body, etag = house_dates(orjson.dumps(OLD), '"abc"')
+    body, etag = house_dates(jsonx.dumps(OLD), '"abc"')
     assert b"As of 04 Dec 2026" not in body and body.count(b"As of 4 Dec 2026") == 2
     assert etag == '"abc-d"'
 
 
 def test_a_section_with_no_old_date_is_the_same_bytes_and_validator():
-    raw = orjson.dumps({"latest": {"pe": {"period": "As of 4 Dec 2026"}, "x": {"period": "10 Dec 2026"}, "y": {"note": "As of 10 Dec 2026"}}})
+    raw = jsonx.dumps({"latest": {"pe": {"period": "As of 4 Dec 2026"}, "x": {"period": "10 Dec 2026"}, "y": {"note": "As of 10 Dec 2026"}}})
     assert house_dates(raw, '"abc"') == (raw, '"abc"')
 
 

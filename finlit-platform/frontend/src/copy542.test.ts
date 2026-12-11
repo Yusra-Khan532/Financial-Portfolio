@@ -38,10 +38,11 @@ describe("task #542 item 26: the correlation checks are numbered 1, 2, 3 in the 
 });
 
 describe("task #542 item 27: All tools tiles carry one line of description", () => {
-  it("each tile shows the menu's own line (lib/nav.ts sub), held to one line", () => {
+  it("each tile shows the menu's own line (lib/nav.ts sub), in full (task #631 T1: it is no longer cut to one line)", () => {
     expect(src("./pages/AllTools.tsx")).toContain('{it.sub && <small className="atl-s" title={it.sub}>{it.sub}</small>}');
     const css = src("./styles/all-tools.css");
-    expect(css).toMatch(/\.atl-s \{[^}]*white-space: nowrap; overflow: hidden; text-overflow: ellipsis; \}/);
+    const rule = css.match(/\.atl-s \{[^}]*\}/)![0];
+    expect(rule).not.toMatch(/nowrap|text-overflow|overflow: hidden|line-clamp/);
   });
 });
 

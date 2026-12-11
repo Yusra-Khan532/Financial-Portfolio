@@ -25,8 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Mapping, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
-
+from .. import jsonx
 log = logging.getLogger("finlit.ai.quota")
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
@@ -170,7 +169,7 @@ class Quota:
             return "exhausted", x
         hs = _s(await r.get(f"ai:h:{row['id']}"))
         if hs:
-            st = orjson.loads(hs)
+            st = jsonx.loads(hs)
             at = datetime.fromisoformat(st["resetAt"]) if st.get("resetAt") else None
             if st.get("remaining") is not None and st["remaining"] <= 0 and at and at > now:
                 return "exhausted", f"The provider reports no calls left until {at.astimezone(IST).strftime('%H:%M')} IST"
@@ -243,7 +242,7 @@ class Quota:
         if not st:
             return
         try:
-            await self.redis.set(f"ai:h:{row['id']}", orjson.dumps(st), ex=2 * 86400)
+            await self.redis.set(f"ai:h:{row['id']}", jsonx.dumps(st), ex=2 * 86400)
         except Exception:
             pass
 
@@ -288,4 +287,4 @@ class Quota:
         left = None if not cap else max(0, cap - used)
         left_now = None if not cap else max(0, cap - (out["reserve"] if out["reserveHeld"] else 0) - used)
         return {**out, "used": used, "left": left, "leftNow": left_now, "minuteUsed": minute, "outcomes": {k: outcomes.get(k, 0) for k in OUTCOMES},
-                "headers": orjson.loads(hs) if hs else None, "blocked": {"outcome": blocked[0], "detail": blocked[1]} if blocked else None, "counters": True}
+                "headers": jsonx.loads(hs) if hs else None, "blocked": {"outcome": blocked[0], "detail": blocked[1]} if blocked else None, "counters": True}

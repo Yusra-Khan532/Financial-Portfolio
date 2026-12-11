@@ -13,7 +13,8 @@
 .atl-i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-ctl); background: var(--gold-soft); color: var(--gold); }
 .atl-i svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .atl-t b { font: 600 var(--fs-13)/1.25 var(--font-sans); }
-.atl-s { display: block; margin-top: -4px; font-size: var(--fs-12); line-height: 1.35; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* one line; the whole line is its title */
+/* task #631 T1: the whole description shows, wrapping as it needs (it was cut to one line with "…", about 40 characters, on 22 of the tiles) */
+.atl-s { display: block; margin-top: -4px; font-size: var(--fs-12); line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
 .atl-tag { position: absolute; top: 8px; right: 8px; font: 700 var(--fs-12)/1 var(--font-sans); font-style: normal; letter-spacing: .04em; text-transform: uppercase; padding: 3px 5px; border-radius: var(--ui-r-mark); }
 .atl-tag.gold { display: inline-flex; align-items: center; gap: 3px; background: var(--gold-soft); color: var(--gold); } .atl-tag svg { width: 16px; height: 16px; --flic-w: 1.5px; }   /* task #542 item 16: shown only when locked, with a lock */
 .atl-tag.new { background: var(--gain-soft); color: var(--gain); }

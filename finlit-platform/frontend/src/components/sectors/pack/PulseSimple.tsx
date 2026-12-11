@@ -29,6 +29,8 @@ import { TwoMarks } from "./Charts537";
 import { useWatchlist } from "../../../lib/watchlist";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 import { capFirst } from "../../../lib/dots";
+import { BAND_ID, BreadthBand, BreadthLink } from "../../p2/breadth/BreadthBand";
+import { above as brAbove, ends as brEnds, type Breadth } from "../../../lib/p2breadth";
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 
@@ -36,7 +38,7 @@ const n0 = (v: number) => v.toLocaleString("en-IN");
 /** Task #448 (02 §1.3, fix 2): "the Nifty 50 is just 50 large companies, 7.3% above their 200-day average. Across all 1,235 stocks, only 48 in 100 are rising."
  *  Only when the Nifty 50 is above its 200-day average and more than half the groups are Sold off or Losing steam. The rising figure is every group's stocks above
  *  their medium trend, weighted by the stocks each group counts. */
-export function marketUpLine(b: Board): string | null {
+export function marketUpLine(b: Board, p2?: { rising: number; counted: number }): string | null {
   const m = b.market, rows = b.rows;
   if (!m || m.above_200d !== true || m.pct_vs_200d == null || !rows.length) return null;
   const weak = rows.filter((r) => keyOf(r) === "sold_off" || keyOf(r) === "losing").length;
@@ -44,10 +46,19 @@ export function marketUpLine(b: Board): string | null {
   const counted = rows.reduce((t, r) => t + (r.stocks_counted || 0), 0);
   const rising = rows.reduce((t, r) => t + ((r.breadth?.above_20 ?? 0) / 100) * (r.stocks_counted || 0), 0);
   if (!counted) return null;
+  if (p2) return `the Nifty 50 is just 50 large companies, ${m.pct_vs_200d.toFixed(1)}% above their 200-day average. Across all ${p2.counted.toLocaleString("en-IN")} stocks, only ${p2.rising} in 100 are rising.`;   // Phase 2 pack 01: the breadth count (one place)
   return `the Nifty 50 is just 50 large companies, ${m.pct_vs_200d.toFixed(1)}% above their 200-day average. Across all ${counted.toLocaleString("en-IN")} stocks, only ${Math.round((rising / counted) * 100)} in 100 are rising.`;
 }
+/** Phase 2 pack 01 (task #632, FINDINGS §1 and §3): with Market breadth on, the page's "N of every 100 stocks rising" is the block's Rising (the 20-day simple average)
+ *  for the same close, and "N counted" is the one scanned count the header and the block show. Null (today's figures) when the block is off or is for another close. */
+export function p2Meter(b: Board, br: Breadth | undefined): { rising: number; counted: number } | null {
+  if (!br || br.counted == null || br.as_of !== b.date) return null;
+  const v = brAbove(brEnds(br).last, 0);
+  return v == null ? null : { rising: Math.round(v), counted: br.counted };
+}
 export const TODAY_HELP = "Today in one minute. What changed at the latest close: how many groups are in each state now and a week ago, the index against the stocks, the last 8 weeks, and the few things worth knowing.";
-export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, signedIn = false, forYou, onLabels, yours }: { b: Board; h: SectorHistory | undefined; mine?: Set<string>;
+export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, signedIn = false, forYou, onLabels, yours, breadth, allStep }: { b: Board; h: SectorHistory | undefined; mine?: Set<string>;
+  /** Phase 2 pack 01 (flag p2_breadth): the Market breadth answer, or undefined (the step stays as it was) */ breadth?: Breadth; /** the All step's number and name, for the block's "By sector" link */ allStep?: string;
   /** no shares and no watchlist: the market alone, then one invitation */ noShares?: boolean; signedIn?: boolean;
   /** For you this week, the left half (task #537, T1) */ forYou?: React.ReactNode; /** opens "What the labels mean" from the ⋯ menu */ onLabels?: () => void;
   /** the member's groups with their share of the portfolio, for "Yours:" in the bars' cards (K9) */ yours?: Map<string, number> }) {
@@ -55,7 +66,13 @@ export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, 
   // the notes, one line each; the sentences these replace move into the i buttons
   const rows = b.rows, now = statesAt(h, 0), week = statesAt(h, 1);
   void now; void mine;
-  const hd = headline(rows, now, week, sectorsIn(b)), upLine = marketUpLine(b);
+  const p2 = p2Meter(b, breadth);
+  const [brOpen, setBrOpen] = useState(false);
+  const openBand = () => {
+    setBrOpen(true);
+    requestAnimationFrame(() => { const el = document.getElementById(BAND_ID); el?.scrollIntoView?.({ behavior: "smooth", block: "start" }); el?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true }); });
+  };
+  const hd = headline(rows, now, week, sectorsIn(b)), upLine = marketUpLine(b, p2 ?? undefined);
   const tips = useBarTips();
   const noun = wordsShow() === "sectors" ? "sector" : "group", ns = noun + "s";
   const name = new Map(rows.map((r) => [r.slug, short(r.name)]));
@@ -69,8 +86,8 @@ export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, 
   });
   const wkLabel = `${ns[0].toUpperCase() + ns.slice(1)} by state. ` + parts.map((p) => `${p.word} ${p.now}${p.was != null && p.was !== p.now ? ` (was ${p.was})` : ""}`).join(", ");
   // the index against the stocks: every counted stock above its medium trend, weighted by the stocks each group counts (as the line it replaces)
-  const counted = rows.reduce((t, r) => t + (r.stocks_counted || 0), 0);
-  const risingN = counted ? Math.round((rows.reduce((t, r) => t + ((r.breadth?.above_20 ?? 0) / 100) * (r.stocks_counted || 0), 0) / counted) * 100) : null;
+  const counted = p2 ? p2.counted : rows.reduce((t, r) => t + (r.stocks_counted || 0), 0);
+  const risingN = p2 ? p2.rising : counted ? Math.round((rows.reduce((t, r) => t + ((r.breadth?.above_20 ?? 0) / 100) * (r.stocks_counted || 0), 0) / counted) * 100) : null;
   const pctIdx = b.market?.pct_vs_200d ?? null;
   const cards = todayThree(rows).map((c) => splitNote({ ...c, title: tw(c.title), text: tw(c.text) }));   // worded for the view, as Cards did
   const d = b.date ? new Date(b.date + "T00:00:00Z") : null;
@@ -82,6 +99,7 @@ export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, 
       <WkBars parts={parts} noun={noun} ns={ns} label={wkLabel} tips={tips} />
       {pctIdx != null && risingN != null && <IndexMeter pct={pctIdx} rising={risingN} counted={counted}
         help={<Tip label="About “The index and the stocks”" text={upLine && risingN < 50 ? `Yet the market is up: ${upLine}` : `The Nifty 50 is just 50 large companies, measured against its 200-day average. The meter counts every one of the ${counted.toLocaleString("en-IN")} stocks above its medium trend, out of every 100.`} />} />}
+      {breadth && <BreadthLink onOpen={openBand} />}
       {h && <LastWeeks h={h} name={name} noun={noun} ns={ns} tips={tips} />}
       <Notes cards={cards} />
     </article>
@@ -91,6 +109,7 @@ export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, 
       <SecH bare id="sx-today" title={<>Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></>} sub={<p className="sp-sub">{weekTo ?? tw("What changed in the industries, and what to keep an eye on.")}</p>} />
       <TodayCols you={forYou ?? null} market={market} />
       {!forYou && noShares && <Invite ns={wordsShow() === "sectors" ? "sectors" : "industries"} signedIn={signedIn} />}
+      {breadth && <BreadthBand b={breadth} open={brOpen} onToggle={() => setBrOpen((o) => !o)} nifty={b.market?.pct_vs_200d ?? null} allStep={allStep} noun={noun === "sector" ? "sector" : "industry"} />}
       <TwoSpans page="pulse" noun={noun} other={`/sectors/rotation${wordsShow() === "sectors" ? "?show=sectors" : "?show=industries"}`} onLabels={onLabels} />
       {tips.layer}
     </section>

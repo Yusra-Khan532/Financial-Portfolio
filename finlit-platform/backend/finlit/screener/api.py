@@ -99,6 +99,9 @@ class Query_(BaseModel):
     funnel: bool = False
     model_screen: Optional[str] = Field(default=None, max_length=40)   # a ready-made screen on a FinLit score, applied here by id: its cut-offs never travel
     model_screens: List[str] = Field(default_factory=list, max_length=12)   # several at once: they stack (task #64 P-4), each one narrowing the result
+    # Phase 2 pack 03 (flag p2_traits): a link from "Stocks with similar traits" leaves out that investor's named holdings, so the count is the panel's.
+    # Absent (every other caller): nothing changes.
+    not_held_by: Optional[str] = Field(default=None, max_length=200, pattern=r"^[a-z0-9-]{1,200}$")
 
     @field_validator("model_screens")
     @classmethod
@@ -345,7 +348,7 @@ def _keys(body: "Query_") -> set:
     return set(body.filters) | set(body.columns) | {body.sort.key} | {k for rt in body.ratios for k in (rt.num, rt.den)}
 
 
-def _run(t, body: Query_, plan: str, checks: bool = False):
+def _run(t, body: Query_, plan: str, checks: bool = False, drop: Optional[set] = None):
     filters = {k: v.model_dump() for k, v in body.filters.items() if v.min is not None or v.max is not None}
     cols = [c for c in (body.columns or DEFAULT_COLUMNS)]
     bad = [c for c in cols if c not in BY_KEY]
@@ -377,6 +380,8 @@ def _run(t, body: Query_, plan: str, checks: bool = False):
     if body.sort.key not in BY_KEY and body.sort.key not in ("name", "symbol") and body.sort.key not in ids:
         raise fail(400, "bad_request", "Unknown sort.")
     idx = t.match(filters, cats_for(body, plan), body.q)
+    if drop:                                    # p2_traits: an investor's named holdings, left out (not_held_by)
+        idx = [i for i in idx if t.symbols[i] not in drop]
     vals = {rt.id: t.ratio(rt.num, rt.den, rt.show) for rt in body.ratios}
     for rt in body.ratios:                      # a ratio with a range keeps only companies where both figures exist and the result is inside it
         if rt.min is not None or rt.max is not None:
@@ -391,11 +396,11 @@ def _run(t, body: Query_, plan: str, checks: bool = False):
     return idx, cols, vals
 
 
-def _facets(t, body, plan: str, checks: bool = False) -> Dict[str, Dict[str, int]]:
+def _facets(t, body, plan: str, checks: bool = False, drop: Optional[set] = None) -> Dict[str, Dict[str, int]]:
     """Companies per macro sector, sector and industry under every other filter (a level's own picks left out, so its other options keep a count)."""
     out: Dict[str, Dict[str, int]] = {}
     for level, col in (("macro", t.macro), ("nsector", t.nsector), ("industry", t.industry)):
-        idx, _c, _v = _run(t, body.model_copy(update={"cats": body.cats.model_copy(update={level: []}), "sort": Sort()}), plan, checks)
+        idx, _c, _v = _run(t, body.model_copy(update={"cats": body.cats.model_copy(update={level: []}), "sort": Sort()}), plan, checks, drop)
         counts: Dict[str, int] = {}
         for i in idx:
             if col[i]:
@@ -411,8 +416,12 @@ async def query(request: Request, body: Query_):
     await read_limit(request, ctx, "screener_query", READ_VISITOR, READ_MEMBER)
     plan = _plan(ctx)
     t = await _table(request)
+    drop = None
+    if body.not_held_by:                        # Phase 2 pack 03: only a link from the traits panel carries it
+        from ..p2_traits import excluded
+        drop = await excluded(request, body.not_held_by) or None
     checks = uses_checks(body) and await p2a_flags.shown(request, p2a_flags.CHECKS, ctx)
-    idx, cols, rv = _run(t, body, plan, checks)
+    idx, cols, rv = _run(t, body, plan, checks, drop)
     total = len(idx)
     capped = plan == "basic" and total > BASIC_ROWS
     lim = min(body.limit, BASIC_ROWS) if plan == "basic" else body.limit
@@ -427,8 +436,12 @@ async def query(request: Request, body: Query_):
     out = {"total": total, "offset": off, "limit": lim, "capped": capped, "columns": cols, "rows": rows,
            "took": round((time.perf_counter() - started) * 1000, 1)}
     if body.funnel:        # task #259 (SHARED §1): each option's count follows the other filters already set (its own level left out)
-        out["facets"] = _facets(t, body, plan, checks)
+        out["facets"] = _facets(t, body, plan, checks, drop)
     if body.funnel:        # what is left after each rule in turn, and how many companies a rule left out for having no figure (the Stock screener's funnel)
         out["funnel"] = t.funnel({k: v.model_dump() for k, v in body.filters.items() if v.min is not None or v.max is not None}, cats_for(body, plan),
                                  model=_model_rules(screens_of(body)), ratios=[(rt.id, rv[rt.id], rt.min, rt.max) for rt in body.ratios])
+        if drop:           # p2_traits: one more step, "their named holdings left out", so the funnel ends on the same count
+            before = out["funnel"][-1]["after"] if out["funnel"] else t.n
+            gone = sum(1 for i in _run(t, body.model_copy(update={"q": ""}), plan, checks)[0] if t.symbols[i] in drop)
+            out["funnel"].append({"key": "held", "before": before, "after": before - gone, "missing": 0})
     return Response(content=__import__("json").dumps(out, separators=(",", ":")), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})

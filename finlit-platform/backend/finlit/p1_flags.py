@@ -9,7 +9,7 @@ The table is read at most every 20 seconds; the administrators' switch (PUT /api
 import time
 from typing import Any, Dict
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
@@ -40,4 +40,4 @@ async def features(request: Request) -> Response:
     if not all(on.values()) and (await current(request)).role == "admin":
         on = {n: True for n in P1_FLAGS}
     # private: an administrator's answer differs from a visitor's; a minute in the browser, so a switch reaches a member within a minute
-    return Response(content=orjson.dumps({"flags": on}), media_type="application/json", headers={"Cache-Control": "private, max-age=60", "Vary": "Cookie"})
+    return Response(content=jsonx.dumps({"flags": on}), media_type="application/json", headers={"Cache-Control": "private, max-age=60", "Vary": "Cookie"})

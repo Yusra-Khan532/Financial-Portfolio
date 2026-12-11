@@ -19,7 +19,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel
 
@@ -125,7 +125,7 @@ def overlap(mine: List[Tuple[str, Optional[str], str]], t: dict, names: Dict[str
 
 def member_stocks(portfolio: Any, watchlist: Any) -> List[Tuple[str, Optional[str], str]]:
     """The member's equity holdings (sold rows left out) and every watchlist stock, as stored in user_state."""
-    load = lambda x: orjson.loads(x) if isinstance(x, (str, bytes)) else (x or {})   # noqa: E731
+    load = lambda x: jsonx.loads(x) if isinstance(x, (str, bytes)) else (x or {})   # noqa: E731
     p, w = load(portfolio), load(watchlist)
     out: List[Tuple[str, Optional[str], str]] = []
     for h in (p.get("holdings") or []) if isinstance(p, dict) else []:
@@ -235,7 +235,7 @@ async def follow_alerts(pool, mailer, site_url: str) -> int:
             return 0
         rows = await conn.fetch("SELECT DISTINCT ON (symbol) symbol, as_of, extra->'holders' AS holders FROM ownership_insights "
                                 "WHERE premium_state = 'ok' AND extra ? 'holders' ORDER BY symbol, (statement = 'consolidated') DESC")
-        filings = [{"symbol": r["symbol"], "as_of": r["as_of"], "holders": orjson.loads(r["holders"]) if isinstance(r["holders"], (str, bytes)) else r["holders"]} for r in rows]
+        filings = [{"symbol": r["symbol"], "as_of": r["as_of"], "holders": jsonx.loads(r["holders"]) if isinstance(r["holders"], (str, bytes)) else r["holders"]} for r in rows]
         latest = {str(r["symbol"]).upper(): r["as_of"] for r in rows}
         stakes = si.stakes_by_name(filings)
         names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, name FROM companies")}
