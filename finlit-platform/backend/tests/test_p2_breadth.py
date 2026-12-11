@@ -310,3 +310,36 @@ def test_the_payload_reads_the_counted_number_from_the_live_industries_board(out
     n, d = br.counted_now()
     board = json.loads((out / "current" / "sectors" / "_board.json").read_text())
     assert n == board["universe"]["counted_in_groups_with_reading"] and d == board["date"]
+
+
+@pytest.mark.integration
+async def test_a_real_count_is_stored_not_only_the_plain_test_rows(app, out, nse_engine):  # noqa: F811
+    # 11 Dec 2026: breadth failed three runs with no run record; every job test saved hand-written rows, none a real count from the engine
+    root, _, board = nse_engine
+    await _clean(app)
+    real = bj.compute(root, [r["name"] for r in board["rows"]], board["date"], {})
+    res = await bj.refresh(app.state.store, compute_fn=lambda *a: real)
+    assert res["status"] == "ok" and res["written"] == len(real["rows"])
+    json.dumps(res)                                        # the run record is written as JSON
+    async with app.state.store.pool.acquire() as conn:
+        assert await conn.fetchval("SELECT count(*) FROM market_breadth_days") == len(real["rows"])
+
+
+@pytest.mark.integration
+async def test_a_failure_while_storing_is_returned_as_an_error_so_the_run_is_recorded(app, out, monkeypatch):  # noqa: F811
+    await _clean(app)
+
+    async def broken(*a, **k):
+        raise RuntimeError("the database went away")
+    monkeypatch.setattr(bj, "save", broken)
+    res = await bj.refresh(app.state.store, compute_fn=fake_compute())
+    assert res["status"] == "error" and "the database went away" in res["reason"] and bj.exit_code(res) == 1
+
+
+@pytest.mark.integration
+async def test_a_failure_reading_the_stored_session_is_returned_as_an_error(app, out, monkeypatch):  # noqa: F811
+    async def broken(*a, **k):
+        raise TimeoutError()
+    monkeypatch.setattr(bj, "stored_as_of", broken)
+    res = await bj.refresh(app.state.store, compute_fn=fake_compute())
+    assert res["status"] == "error" and "TimeoutError" in res["reason"] and bj.exit_code(res) == 1

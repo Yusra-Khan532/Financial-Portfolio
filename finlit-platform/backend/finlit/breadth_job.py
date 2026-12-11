@@ -266,8 +266,12 @@ async def refresh(store, env: Optional[Dict[str, str]] = None, rebuild: bool = F
     as_of, names = board_groups(rel) if rel else (None, [])
     if not as_of:
         return {"status": "waiting", "reason": "Sector Pulse has no board yet: breadth is counted after the first sector build."}
-    if not rebuild and await stored_as_of(store) == as_of:
-        return {"status": "unchanged", "asOf": as_of}
+    try:
+        if not rebuild and await stored_as_of(store) == as_of:
+            return {"status": "unchanged", "asOf": as_of}
+    except Exception as exc:  # noqa: BLE001 - a database fault is returned with its reason so the run is recorded, not lost (11 Dec 2026)
+        log.exception("breadth: could not read the stored session")
+        return {"status": "error", "reason": f"reading the stored session: {type(exc).__name__}: {exc}"[:300], "asOf": as_of}
     mcaps = await market_caps(store)
     try:
         res = await asyncio.to_thread(compute_fn, sd.nse_dir(env), names, as_of, mcaps)
@@ -276,7 +280,11 @@ async def refresh(store, env: Optional[Dict[str, str]] = None, rebuild: bool = F
     except Exception as exc:  # noqa: BLE001 - recorded with its reason; the supervisor retries
         log.exception("breadth: counting failed")
         return {"status": "error", "reason": f"{type(exc).__name__}: {exc}"[:300], "asOf": as_of}
-    written = await save(store, res, rebuild=rebuild)
+    try:
+        written = await save(store, res, rebuild=rebuild)
+    except Exception as exc:  # noqa: BLE001 - as above: nothing is half-written (one transaction), the reason is recorded and the supervisor retries
+        log.exception("breadth: storing failed")
+        return {"status": "error", "reason": f"storing: {type(exc).__name__}: {exc}"[:300], "asOf": as_of}
     last = res["rows"][-1] if res["rows"] else {}
     return {"status": "ok", "asOf": as_of, "sessions": len(res["rows"]), "written": written, "stocks": res.get("stocks"), "traded": res["traded"],
             "rising": last.get("a20"), "unsized": res.get("unsized", 0), "seconds": round(time.monotonic() - t0, 1)}
