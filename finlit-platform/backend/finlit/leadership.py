@@ -541,7 +541,7 @@ async def _index_prices(store, settings, code: str) -> Optional[Prices]:
     raw = None
     try:
         got = await store.redis.get(f"idx:px:{code}")
-        raw = json.loads(got)["v"] if got else None
+        raw = indices.read_saved(got)["v"] if got else None
     except Exception:
         raw = None
     if raw is None:

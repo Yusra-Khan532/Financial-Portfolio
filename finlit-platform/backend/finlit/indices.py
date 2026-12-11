@@ -17,6 +17,7 @@ import logging
 import re
 import statistics
 import time
+import zlib
 from datetime import date, datetime, time as dtime, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
@@ -35,6 +36,25 @@ IST = ZoneInfo("Asia/Kolkata")
 CODE = re.compile(r"^[A-Z0-9]{2,24}$")
 KEEP = 7 * 24 * 3600            # how long a saved answer may still be served while a refresh runs
 HISTORY_YEARS = 5
+
+
+def pack_saved(value: Any, t: Optional[float] = None) -> bytes:
+    """A saved index answer as Redis keeps it: {"t": when it was saved, "v": the answer}, zlib-compressed. Five years of daily rows are about 250 KB as
+    plain text and about 45 KB compressed; on 11 Dec 2026 the plain copies (idx:val, idx:px: about 550 of them) filled Redis's 256 MB, so it kept
+    throwing answers out (281,654 by then; 63% found) and most of what it held sat in swap. Reading one back costs under a millisecond."""
+    return zlib.compress(json.dumps({"t": time.time() if t is None else t, "v": value}, separators=(",", ":")).encode(), 6)
+
+
+def read_saved(raw: Any) -> Optional[Dict[str, Any]]:
+    """{"t", "v"} of a saved index answer, compressed (pack_saved) or plain JSON (a copy saved before the change, or by another writer); None when
+    nothing is saved. A damaged copy raises, as json.loads did, so every caller keeps its own handling."""
+    if not raw:
+        return None
+    if isinstance(raw, str):
+        return json.loads(raw)
+    if raw[:1] in (b"{", b"["):
+        return json.loads(raw)
+    return json.loads(zlib.decompress(raw))
 # Shown first, in this order: the strip at the top of the site and the key tiles on the dashboard.
 KEY = ["NIF50", "SNSXSENSEX", "NIFBAN", "NIFMID100", "NIFSMA100", "NIFIT", "INDVIX"]
 DHAN_KEY, DHAN_IDS_KEY = "idx:dhan", "idx:dhan:ids"
@@ -375,7 +395,7 @@ async def _cached(app, key: str, fresh: float, fetch, wait: bool = True) -> Opti
     except Exception:
         raw = None
     if raw:
-        hit = json.loads(raw)
+        hit = read_saved(raw)
         if time.time() - hit["t"] > fresh:
             spawn(_refresh(app, key, fetch))
         return hit["v"]
@@ -395,7 +415,7 @@ async def _refresh(app, key: str, fetch, wait: bool = False) -> Optional[Dict[st
                 await asyncio.sleep(0.25)
                 raw = await redis.get(key)
                 if raw:
-                    return json.loads(raw)["v"]
+                    return read_saved(raw)["v"]
     except Exception:
         pass
     try:
@@ -405,7 +425,7 @@ async def _refresh(app, key: str, fetch, wait: bool = False) -> Optional[Dict[st
         value = None
     try:
         if value is not None:
-            await redis.set(key, json.dumps({"t": time.time(), "v": value}), ex=KEEP)
+            await redis.set(key, pack_saved(value), ex=KEEP)
         await redis.delete(key + ":lock")
     except Exception:
         pass
@@ -509,13 +529,13 @@ async def _fetch_dhan(app) -> Dict[str, Any]:
     out: Dict[str, Any] = {"t": now.isoformat(timespec="seconds"), "q": {}}
     redis = app.state.store.redis
     try:
-        prev = json.loads(raw)["v"] if (raw := await redis.get(DHAN_KEY)) else None
+        prev = read_saved(raw)["v"] if (raw := await redis.get(DHAN_KEY)) else None
         if (prev or {}).get("closed") == now.date().isoformat():
             return prev                                               # the exchange is shut today: no more calls until tomorrow
         dc, m = _dhan(app), await _dhan_ids(app)
         if dc is None or not m["ids"]:
             return {**out, "error": "no confirmed index mapping (instrument file not loaded yet?)"}
-        feed = json.loads(raw)["v"] if (raw := await redis.get("idx:feed")) else None
+        feed = read_saved(raw)["v"] if (raw := await redis.get("idx:feed")) else None
         keys = [("IDX_I", sid) for sid in sorted(set(m["ids"].values()), key=int)] + ([("NSE_EQ", str(m["probe"]))] if m["probe"] else [])
         got = await dc.quotes(keys)                                   # about 170 instruments: one call
     except DhanError as e:
@@ -566,7 +586,7 @@ async def indices(request: Request) -> Response:
         else:                                                         # shut: no call to Dhan, only the day's last saved reading (overlay decides if it is the final one)
             try:
                 raw = await app.state.store.redis.get(DHAN_KEY)
-                dh = json.loads(raw)["v"] if raw else None
+                dh = read_saved(raw)["v"] if raw else None
             except Exception:
                 dh = None
     return Response(json.dumps({**overlay(data, dh, datetime.now(IST)), "marketOpen": session_open()}), media_type="application/json",

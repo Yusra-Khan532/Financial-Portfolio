@@ -177,7 +177,7 @@ async def nifty(store, settings=None) -> Optional[Dict[str, float]]:
     try:
         raw = await store.redis.get("idx:px:NIF50")
         if raw:
-            rows = indices.shape_levels(jsonx.loads(raw).get("v"), 10)["rows"]
+            rows = indices.shape_levels(indices.read_saved(raw).get("v"), 10)["rows"]
             got = {r["d"]: float(r["c"]) for r in rows}
             if got:
                 return got

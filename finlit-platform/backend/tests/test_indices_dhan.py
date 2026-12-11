@@ -223,7 +223,7 @@ async def test_one_batched_call_serves_every_visitor_and_dhan_levels_replace_fin
     assert b["key"] == indices.KEY and [x["code"] for x in b["items"][:7]] == indices.KEY
 
     Clock(monkeypatch, now + timedelta(seconds=90))                                 # past the refresh interval: one more call, behind the scenes
-    app.state.store.redis.d[indices.DHAN_KEY] = json.dumps({**json.loads(app.state.store.redis.d[indices.DHAN_KEY]), "t": time.time() - 61})
+    app.state.store.redis.d[indices.DHAN_KEY] = json.dumps({**indices.read_saved(app.state.store.redis.d[indices.DHAN_KEY]), "t": time.time() - 61})
     await c.get("/api/indices")
     await settle()
     assert len(fake.asked) == 2
@@ -240,7 +240,7 @@ async def test_dhan_down_or_failing_means_finedge_for_every_index(monkeypatch, c
     b = (await c.get("/api/indices")).json()
     assert len(fake.asked) == 1 and {x["source"] for x in b["items"]} == {"finedge"} and b["live"] is False
     assert {x["code"]: x["close"] for x in b["items"]} == {k: v["close"] for k, v in FEED.items()} and "Dhan index levels unavailable" in caplog.text
-    assert json.loads(app.state.store.redis.d[indices.DHAN_KEY])["v"]["error"]
+    assert indices.read_saved(app.state.store.redis.d[indices.DHAN_KEY])["v"]["error"]
 
     fake.fail, fake.answer = False, everything_up_1pct(now)                         # Dhan back, but its saved reading goes stale: not shown
     app.state.store.redis.d[indices.DHAN_KEY] = json.dumps({"t": time.time() - 61, "v": {"t": now.isoformat(), "q": {}}})
@@ -293,7 +293,7 @@ async def test_a_weekday_holiday_stops_the_calls_for_the_day(monkeypatch):
     app, c = live_app(fake)
     await c.get("/api/indices")
     await settle()
-    saved = json.loads(app.state.store.redis.d[indices.DHAN_KEY])
+    saved = indices.read_saved(app.state.store.redis.d[indices.DHAN_KEY])
     assert saved["v"]["closed"] == "2026-10-21" and saved["v"]["q"] == {}
     app.state.store.redis.d[indices.DHAN_KEY] = json.dumps({**saved, "t": time.time() - 61})
     b = (await c.get("/api/indices")).json()
