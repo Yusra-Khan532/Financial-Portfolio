@@ -1,4 +1,5 @@
-"""Correlation and regression statistics for the advanced charts, in pure Python (no numpy or scipy on the server).
+"""Correlation and regression statistics for the advanced charts, in pure Python (no scipy), except the Theil-Sen slope of a large chart, which
+takes its pairwise slopes in numpy blocks (theil_sen; the same number, far faster).
 
 Precision rules: every sum is math.fsum (exactly rounded), means and centred sums are two-pass, the t distribution is the regularised
 incomplete beta function by a Lentz continued fraction with math.lgamma, and its inverse is found by bisection to 1e-12. Reference values
@@ -161,14 +162,80 @@ def pearson(xs: Sequence[float], ys: Sequence[float]) -> Num:
     return max(-1.0, min(1.0, m["sxy"] / math.sqrt(m["sxx"] * m["syy"])))
 
 
+FAST_TS_N = 300          # from this many points the pairwise slopes are taken in numpy blocks (theil_sen); below it the plain list is quick enough
+TS_BLOCK = 64            # rows of the pair matrix per numpy block: 64 x 6,000 points is about 3 MB a block
+TS_SAMPLE = 60000        # slopes kept in the first pass to find the narrow band that holds the median
+
+
 def theil_sen(xs: Sequence[float], ys: Sequence[float]) -> Optional[Tuple[float, float]]:
-    """Exact median of the pairwise slopes over pairs with different x; intercept = median(y - b x). None when every x is equal."""
+    """Exact median of the pairwise slopes over pairs with different x; intercept = median(y - b x). None when every x is equal.
+
+    The whole market (5,862 companies on 11 Dec 2026) is about 17 million pairs. Built as one Python list and sorted, that took 5 to 15 seconds
+    a chart on the server and held the website's only process the whole time, so every visitor waited (measured live: 79% of the website's
+    busy time). From FAST_TS_N points the slopes are made in numpy blocks and only the narrow band around the median is kept; the answer is
+    the same number, bit for bit (the same float64 subtraction and division, the same middle value or mean of the two middle values)."""
     n = len(xs)
-    slopes = [(ys[j] - ys[i]) / (xs[j] - xs[i]) for i in range(n) for j in range(i + 1, n) if xs[j] != xs[i]]
-    if not slopes:
-        return None
-    b = median(slopes)
+    if n >= FAST_TS_N:
+        b = _median_slope_np(xs, ys)
+        if b is None:
+            return None
+    else:
+        slopes = [(ys[j] - ys[i]) / (xs[j] - xs[i]) for i in range(n) for j in range(i + 1, n) if xs[j] != xs[i]]
+        if not slopes:
+            return None
+        b = median(slopes)
     return b, median([y - b * x for x, y in zip(xs, ys)])
+
+
+def _slope_blocks(x: Any, y: Any, np: Any):
+    """Every pairwise slope (i < j, x_j != x_i), in blocks of TS_BLOCK rows of the pair matrix; float64 throughout."""
+    n = len(x)
+    col = np.arange(n)
+    for i0 in range(0, n - 1, TS_BLOCK):
+        i1 = min(n - 1, i0 + TS_BLOCK)
+        rows = np.arange(i0, i1)
+        dx = x[None, :] - x[i0:i1, None]
+        keep = (col[None, :] > rows[:, None]) & (x[None, :] != x[i0:i1, None])   # the plain list's own test: xs[j] != xs[i]
+        dy = y[None, :] - y[i0:i1, None]
+        yield dy[keep] / dx[keep]
+
+
+def _median_slope_np(xs: Sequence[float], ys: Sequence[float]) -> Optional[float]:
+    """The exact median of the pairwise slopes, as median(list of slopes) gives it, without holding them all: a first pass keeps an even
+    sample to find a band [lo, hi] that holds the middle; a second pass counts the slopes below lo and keeps only those in the band; the
+    middle is then picked inside the band. If the band misses the middle (a rare sample), it is widened and the second pass repeated."""
+    import numpy as np
+    x = np.asarray(xs, dtype=np.float64)
+    y = np.asarray(ys, dtype=np.float64)
+    n = len(x)
+    _, tied = np.unique(x, return_counts=True)
+    m = n * (n - 1) // 2 - int(np.sum(tied * (tied - 1) // 2))   # pairs with different x
+    if m <= 0:
+        return None
+    k1, k2 = (m // 2, m // 2) if m % 2 else (m // 2 - 1, m // 2)   # 0-based ranks of the middle value(s)
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        stride = max(1, m // TS_SAMPLE)
+        sample = np.sort(np.concatenate([s[::stride].copy() for s in _slope_blocks(x, y, np)]))   # a copy: a view would keep each whole block alive
+        s = len(sample)
+        pad = int(4 * math.sqrt(s)) + 16
+        a, b = int(k1 / m * s) - pad, int(math.ceil(k2 / m * s)) + pad
+        lo = float(sample[a]) if a >= 0 else -math.inf
+        hi = float(sample[b]) if b < s else math.inf
+        while True:
+            below, band = 0, []
+            for sl in _slope_blocks(x, y, np):
+                below += int(np.count_nonzero(sl < lo))
+                band.append(sl[(sl >= lo) & (sl <= hi)])
+            w = np.concatenate(band)
+            r1, r2 = k1 - below, k2 - below
+            if r1 < 0:
+                lo = -math.inf
+            elif r2 >= len(w):
+                hi = math.inf
+            else:
+                break
+    w = np.partition(w, (r1, r2))
+    return float(w[r1]) if r1 == r2 else (float(w[r1]) + float(w[r2])) / 2.0
 
 
 def _fit(xs: Sequence[float], ys: Sequence[float]) -> Optional[Dict[str, Any]]:
