@@ -10,12 +10,12 @@ It never raises: a failure is logged and the site keeps the docs it had.
 """
 from __future__ import annotations
 
-import json
 import logging
 from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 
+from .. import jsonx
 from . import checks, chunker, content, templates, tree
 
 log = logging.getLogger(__name__)
@@ -60,7 +60,7 @@ def _layer(tpl: str, key: str) -> str:
 
 def _same(row, s: Dict[str, Any], no: int) -> bool:
     return (row["section_no"] == no and row["title"] == s["title"] and row["access"] == s["access"] and row["answer_line"] == (s.get("lead") or "")
-            and row["body_html"] == (s.get("body_html") or "") and json.loads(row["blocks"]) == (s.get("blocks") or [])
+            and row["body_html"] == (s.get("body_html") or "") and jsonx.loads(row["blocks"]) == (s.get("blocks") or [])
             and row["writing"] == bool(s.get("writing")) and row["held"] == bool(s.get("held"))
             and list(row["live_block_ids"]) == ([s["live"]] if s.get("live") else []) and (row["short_title"] or None) == (s.get("short") or None))
 
@@ -112,7 +112,7 @@ async def _write(conn, stamp: str) -> Dict[str, int]:
                    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14,$15,'[]'::jsonb,$16,$17,$18,true)
                    ON CONFLICT (doc_id, view, section_key, version) DO NOTHING""",
                 doc_id, view, s["key"], version, no, s["title"], s.get("short"), s.get("layer") or _layer(doc["template"], s["key"]), s["access"],
-                s.get("lead") or "", s.get("body_html") or "", json.dumps(s.get("blocks") or []), [s["live"]] if s.get("live") else [],
+                s.get("lead") or "", s.get("body_html") or "", jsonx.dumps(s.get("blocks") or []).decode(), [s["live"]] if s.get("live") else [],
                 list(s.get("lenses") or []), now, len((s.get("body_html") or "").split()), bool(s.get("writing")), bool(s.get("held")))
             counts["new_versions"] += 1
         # a section the template no longer has stops being current
@@ -140,7 +140,7 @@ async def _write(conn, stamp: str) -> Dict[str, int]:
             """INSERT INTO doc_change (doc_id, happened_on, text_html, kind, importance, source, held, line_key, published_at)
                VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7,$8, CASE WHEN $7 THEN NULL ELSE now() END)
                ON CONFLICT (doc_id, line_key) DO UPDATE SET held = EXCLUDED.held, importance = EXCLUDED.importance, text_html = EXCLUDED.text_html""",
-            r["doc_id"], r["happened_on"], r["text_html"], r["kind"], r["importance"], json.dumps(r["source"]), r["held"], r["line_key"])
+            r["doc_id"], r["happened_on"], r["text_html"], r["kind"], r["importance"], jsonx.dumps(r["source"]).decode(), r["held"], r["line_key"])
         counts["changes"] += res.endswith("1")
     return counts
 

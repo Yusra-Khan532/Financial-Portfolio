@@ -1,7 +1,7 @@
 """Task #640: FinLit Learn, Phase 1. The access rules and the leak test (spec 9, acceptance check 13.2): the pack's reference/access.py tests ported,
 run over every published doc, both views and every plan. What each plan receives is decided on the server; nothing paid is sent to be hidden."""
 
-import json
+from finlit import jsonx
 import re
 from pathlib import Path
 
@@ -40,14 +40,14 @@ def test_no_doc_and_no_plan_leaks_paid_text_or_platinum_blocks():
 def test_the_leak_test_catches_a_leak():
     d = checked(PSB)
     p = access.payload(d, "gold")
-    bad = json.loads(json.dumps(p))
+    bad = jsonx.loads(jsonx.dumps(p))
     money = next(s for s in d["sections"] if s["key"] == "money")
     bad["plan"] = "free"
     bad["sections"].append({"x": money["body_html"]})
     assert access.leaked(d, bad)
     risk = next(s for s in d["sections"] if s["blocks"])
     blk = dict(risk["blocks"][0], held=False)
-    d2 = json.loads(json.dumps(d))
+    d2 = jsonx.loads(jsonx.dumps(d))
     next(s for s in d2["sections"] if s["key"] == risk["key"])["blocks"] = [blk]
     sneaky = access.payload(d2, "plat")
     sneaky["plan"] = "gold"
@@ -73,7 +73,7 @@ def test_for_you_signed_out_asks_to_sign_in_and_never_shows_sample_data():
     p = access.payload(checked(PSB), "out")
     you = next(s for s in p["sections"] if s["key"] == "you")
     assert you["lead"] == "Sign in to see your holdings, watchlist and funds in this sub-industry, with alerts when it changes."
-    assert "HDFC" not in json.dumps(you)
+    assert "HDFC" not in jsonx.dumps(you).decode()
     stored = next(s for s in content.stored(PSB)["sections"] if s["key"] == "you")
     assert stored["body_html"] == "" and stored["lead"] == "" and stored["live"] == "for_you"
 

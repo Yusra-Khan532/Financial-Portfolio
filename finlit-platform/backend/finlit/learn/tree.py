@@ -10,11 +10,12 @@ Phase 1 (spec section 12): the Learn hub, 15 economy docs and the 10-sub-industr
 from __future__ import annotations
 
 import csv
-import json
 import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+from .. import jsonx
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -55,7 +56,7 @@ def slug(s: Any) -> str:
 
 
 def nse_rows(path: Path = NSE_FILE) -> Tuple[List[Dict[str, str]], str]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = jsonx.loads(path.read_text(encoding="utf-8"))
     return data["basic_industries"], f"NSE Indices {data.get('edition', '')}".strip()
 
 

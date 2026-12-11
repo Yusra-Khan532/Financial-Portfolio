@@ -13,7 +13,6 @@
 from __future__ import annotations
 
 import html as html_lib
-import json
 import math
 import re
 from collections import OrderedDict
@@ -23,6 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
+from .. import jsonx
 from .. import macro as macro_mod
 from .. import flows as flows_mod
 from .. import p2a_flags
@@ -43,8 +43,7 @@ CITES: "OrderedDict[str, str]" = OrderedDict()      # chunk -> its as-of date, f
 
 
 def _json(body: Any, status: int = 200, headers: Optional[Dict[str, str]] = None) -> Response:
-    # the standard library's json (not orjson: it has open security advisories, and finlit/jsonx.py replaces it across the backend)
-    data = json.dumps(body, default=str, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    data = jsonx.dumps(body, default=str)
     return Response(data, status_code=status, media_type="application/json", headers=headers or PRIVATE)
 
 
@@ -96,7 +95,7 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
     secs = []
     for r in rows:
         s = {"key": r["section_key"], "title": r["title"], "short": r["short_title"], "access": r["access"], "lead": r["answer_line"],
-             "body_html": r["body_html"], "blocks": json.loads(r["blocks"]) if isinstance(r["blocks"], str) else (r["blocks"] or []),
+             "body_html": r["body_html"], "blocks": jsonx.loads(r["blocks"]) if isinstance(r["blocks"], str) else (r["blocks"] or []),
              "lenses": list(r["lenses"] or []), "version": r["version"]}
         if r["live_block_ids"]:
             s["live"] = r["live_block_ids"][0]

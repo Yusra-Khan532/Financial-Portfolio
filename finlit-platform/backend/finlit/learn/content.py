@@ -7,12 +7,12 @@ structure from its template (data/templates.json). A section whose catalog block
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 from datetime import date
 from functools import lru_cache
 from typing import Any, Dict, List, Optional, Tuple
 
+from .. import jsonx
 from . import sanitize, templates, tree
 from .tree import DATA
 
@@ -68,7 +68,7 @@ CONTENT_YEAR = 2026          # the samples' lines are dated "8 Dec": the pack is
 
 @lru_cache(maxsize=None)
 def sample(key: str) -> Dict[str, Any]:
-    return json.loads((DATA / "samples" / f"{key}.stored.json").read_text(encoding="utf-8"))
+    return jsonx.loads((DATA / "samples" / f"{key}.stored.json").read_text(encoding="utf-8"))
 
 
 def published_slugs() -> Dict[str, str]:
@@ -224,8 +224,8 @@ def content_hash() -> str:
         if p.is_file():
             h.update(p.name.encode())
             h.update(p.read_bytes())
-    h.update(json.dumps(tree.PILOT).encode())
-    h.update(json.dumps(tree.PHASE1_ECONOMY).encode())
-    h.update(json.dumps(EXTRA_CHANGES, default=str).encode())
+    h.update(jsonx.dumps(tree.PILOT))
+    h.update(jsonx.dumps(tree.PHASE1_ECONOMY))
+    h.update(jsonx.dumps(EXTRA_CHANGES, default=str))
     h.update(b"v1")
     return h.hexdigest()[:16]

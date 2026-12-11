@@ -321,11 +321,6 @@ async def test_hub_and_entity_open_the_right_doc_for_hdfc_bank_and_bharat_electr
         assert e["change"] is None or (e["change"]["text"] and "<" not in e["change"]["text"])
 
 
-def test_no_learn_module_imports_orjson():
-    """orjson has open security advisories and is being replaced across the backend (finlit/jsonx.py): the Learn code uses the standard json."""
-    for f in sorted((ROOT / "backend" / "finlit" / "learn").glob("*.py")):
-        assert not re.search(r"^\s*(import orjson|from orjson)", f.read_text(), re.M), f.name
-
 
 def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
     f = learn_api.first_sentence

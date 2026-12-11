@@ -1,7 +1,7 @@
 """Task #640: FinLit Learn, Phase 1. The pre-publish checks (spec 11, acceptance check 13.3): the pack's reference/checks.py tests ported, and every
 published page passes them (a section or line with an error is held, never shown)."""
 
-import json
+from finlit import jsonx
 from pathlib import Path
 
 from finlit.learn import checks, content, live, loader, tree
@@ -63,7 +63,7 @@ def test_every_published_one_line_answer_passes_and_no_page_carries_an_error():
 
 def test_the_sanitiser_keeps_the_pack_html_safe():
     html = content.stored(PSB, "full")
-    flat = json.dumps(html)
+    flat = jsonx.dumps(html).decode()
     assert "<script" not in flat and "onclick" not in flat.lower() and "javascript:" not in flat.lower()
     assert 'data-g="' not in flat and 'data-toast' not in flat
     from finlit.learn import sanitize
