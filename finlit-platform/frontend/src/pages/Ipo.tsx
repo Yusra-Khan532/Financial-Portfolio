@@ -18,7 +18,7 @@ import { Link, useLocation, useSearchParams } from "react-router";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon, ExtMark } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
-import { issuePriceOf, listingGain, listingMove, minInvest, useIpos, type Ipo } from "../lib/ipo";
+import { GMP_NOTE, GMP_SOURCE, issuePriceOf, listingGain, listingMove, minInvest, useIpos, type Ipo } from "../lib/ipo";
 import { firstDir, gRange, listedRecently, LSORT_COLS, sectionOrder, shortName, sortListed, titleCase, type GRangeKey, type LSortKey } from "../lib/ipoCalendar";
 import { rowFromCalendar, useIpoHistory } from "../lib/ipoHistory";
 import { asOf, IpoDrawer } from "./IpoDrawer";
@@ -101,6 +101,12 @@ function Card({ r, onOpen, onGmp, from }: { r: Ipo; onOpen: () => void; onGmp: (
       <div className="ipo-foot"><button type="button" className="ipo-more" onClick={onOpen} aria-label={`Details: ${name}`}>Details →</button>{r.recordId ? <Link className="ipo-more" to={`/ipo/${r.recordId}`} state={from} aria-label={`Full IPO report: ${name}`}>Full report<ExtMark /></Link> : null}</div>
     </article>
   );
+}
+
+/** Task #631 I1: the grey-market premium on the cards and in the table, named and described where it is shown. */
+export function GmpNote() {
+  return <p className="muted ipo-gmpnote" data-testid="gmp-note"><b>GMP</b> (grey-market premium) on these cards is as{" "}
+    <a href={GMP_SOURCE.url} target="_blank" rel="noopener noreferrer">{GMP_SOURCE.name}</a> recorded it: {GMP_NOTE}</p>;
 }
 
 /** Listed in the last 30 days, as a table: company (board and sector), listed, issue price, issue size, subscribed, GMP said, at listing (with the
@@ -253,6 +259,7 @@ export function IpoPage() {
 
   const stamp = asOf(rows.map((r) => r.updatedAt).filter((v): v is string => !!v).sort().pop());
   const fromProvider = rows.some((r) => r.source === "FinEdge");
+  const gmpShown = shown.some((r) => r.details?.gmp);                   // task #631 I1: a GMP is on screen, so say where it comes from beside it
   const recentShown = sec("listed").filter((r) => listedRecently(r));
   const total = hist.data ? hist.data.items.length + extra.length : undefined;
   const liveN = by("open").length + by("upcoming").length + by("closed").length;
@@ -277,6 +284,7 @@ export function IpoPage() {
       {isError && <div className="formerr">The calendar could not be loaded. Please try again shortly.</div>}
       {isLoading && <div className="skeleton" style={{ height: 240, marginTop: 20 }} role="status" aria-label="Loading the IPO calendar" />}
       {!isLoading && !isError && !rows.length && <div className="card dw-empty"><span className="dw-ei"><Icon name="calendar" /></span><b>No issues listed yet</b><p>The calendar is updated by the FinLit team. Check back soon.</p></div>}
+      {gmpShown && <GmpNote />}
       {activeSec("open", "Open now", "apply by the closing date")}
       {activeSec("upcoming", "Upcoming")}
       {activeSec("closed", "Closed, listing soon", "allotment and listing dates in each card")}
@@ -294,7 +302,7 @@ export function IpoPage() {
             : <p className="muted p4-pad">{recent.length ? "No listing in the last 30 days matches these filters." : "No listing in the last 30 days."}</p>}
         </section>)}
       {rows.length > 0 && !shown.some((r) => r.status !== "not_listed") && <p className="muted" style={{ padding: 24, textAlign: "center" }}>No issues match these filters.</p>}
-      {rows.length > 0 && (stamp || fromProvider) && <p className="ipo-asof muted">{stamp && <>Data as of {stamp}</>}{stamp && fromProvider && " · "}{fromProvider && "Source: FinEdge"}</p>}
+      {rows.length > 0 && (stamp || fromProvider || gmpShown) && <p className="ipo-asof muted">{stamp && <>Data as of {stamp}</>}{stamp && fromProvider && " · "}{fromProvider && "Source: FinEdge"}{gmpShown && <>{(stamp || fromProvider) && " · "}GMP: {GMP_SOURCE.name} (unofficial)</>}</p>}
     </>
   );
 

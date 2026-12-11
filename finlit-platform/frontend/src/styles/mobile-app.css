@@ -145,3 +145,9 @@
 
 /* "Desktop site" chosen on a phone (lib/mobileNav.ts): the way back, at the foot of every page, at any width */
 .ma-back { margin: 0 0 12px; }
+
+/* task #608: Raise a Query and Share feedback in the Tools list are buttons (they open the dialog), drawn like the tool rows with a quieter icon disc */
+@media (max-width: 860px) {
+  button.ma-fr { width: 100%; text-align: left; cursor: pointer; }
+  .ma-fr.help > span { background: var(--s2); color: var(--text); }
+}

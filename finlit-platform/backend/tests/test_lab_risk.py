@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.lab import risk
@@ -217,7 +217,7 @@ def test_nothing_in_the_module_or_the_answer_tells_anyone_what_to_do():
     rnd = random.Random(5)
     rm = [rnd.gauss(0, 0.01) for _ in range(400)]
     out = risk.readout(series(from_returns([1.2 * x for x in rm])), series(from_returns(rm, 20000)))
-    text = orjson.dumps(out).decode().replace(risk.NOTE, "")
+    text = jsonx.dumps(out).decode().replace(risk.NOTE, "")
     assert not BANNED.search(text), BANNED.search(text)
     src = Path(risk.__file__).read_text().replace(risk.NOTE, "")
     strings = " ".join(re.findall(r'"([^"\n]*)"', src))

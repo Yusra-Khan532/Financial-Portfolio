@@ -21,6 +21,7 @@ import { MINUS, nf } from "../lib/format";
 import { useDocTitle } from "../lib/title";
 import { useWorldStatus } from "../lib/world";
 import { asOfText, emValue, groupsOf, moveText, moveTone, stateText, tileValue, useWorldMarkets, type AdrBlock, type EmBlock, type GiftBlock, type WorldMarkets } from "../lib/worldMarkets";
+import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 import "../styles/world-markets.css";
 
@@ -107,7 +108,7 @@ export function WorldMarketsPage() {
                 <p>If a figure, a time or a credit line looks wrong, write to us with the market and the time. We reply within two working days.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("World markets: report a problem")}`}>{COMPANY.email}</a>
               </section>
-              <p className="wd-disc">{d.disclaimer}</p>
+              <p className="wd-disc">{withFixed(d.disclaimer)}</p>
             </aside>
           </div>)}
     </div>

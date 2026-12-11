@@ -6,7 +6,7 @@ import asyncio
 import time
 
 import httpx
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import wake, worker
@@ -98,7 +98,7 @@ async def test_key_numbers_are_stored_first_then_the_complete_report(store):
     await store.redis.set("pending:TCS:consolidated", 1, ex=300)
     res, bundle = await worker.ingest_essential(c, store, "TCS", "consolidated")
     assert res["status"] in ("ok", "warnings") and bundle is not None
-    first = orjson.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
+    first = jsonx.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
     assert first["meta"]["partial"] is True and "peers" in first["meta"]["pendingParts"] and first["quote"]["price"]
     assert first["profile"]["name"] and not await store.redis.exists("pending:TCS:consolidated")   # the waiting page is released
     assert first["score"]["overall"] is not None and first["keyMetrics"] and first["returns"]       # everything the score needs was in the first load: no half-score
@@ -110,9 +110,9 @@ async def test_key_numbers_are_stored_first_then_the_complete_report(store):
         assert await conn.fetchval("SELECT count(*) FROM scores WHERE symbol = 'TCS'") == 0        # the scores table is written once, by the complete load
     done = await worker.ingest_rest(c, store, "TCS", "consolidated", bundle)
     assert done["status"] in ("ok", "warnings")
-    full = orjson.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
+    full = jsonx.loads((await store.get_section("TCS", "consolidated", "summary"))[0])
     assert not full["meta"].get("partial") and full["score"]["overall"] is not None
-    peers = orjson.loads((await store.get_section("TCS", "consolidated", "peers"))[0])
+    peers = jsonx.loads((await store.get_section("TCS", "consolidated", "peers"))[0])
     assert peers["symbols"] and await store.get_section("TCS", "consolidated", "ownership")
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM scores WHERE symbol = 'TCS'") >= 1
@@ -309,7 +309,7 @@ async def test_limits_per_visitor_and_in_total_still_hold(ingested):
 async def test_a_partial_report_that_was_never_completed_is_queued_again(ingested):
     app, tr = await _app(ingested, ondemand_wait_seconds=0.0)
     cached = await ingested.get_section("RELIANCE", "consolidated", "summary")
-    summary = orjson.loads(cached[0]); summary["meta"]["partial"] = True
+    summary = jsonx.loads(cached[0]); summary["meta"]["partial"] = True
     summary["meta"]["generatedAt"] = "2026-01-01T00:00:00+00:00"
     await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": summary})
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
@@ -469,9 +469,9 @@ async def test_opening_a_chart_built_by_older_code_queues_the_rebuild_once_and_s
     from finlit.snapshot import SNAPSHOT_VERSION
     app, tr = await _app(ingested)
     hit = await ingested.get_section("RELIANCE", "consolidated", "price-1Y")
-    body = orjson.loads(hit[0])
+    body = jsonx.loads(hit[0])
     body["meta"]["version"] = SNAPSHOT_VERSION - 1
-    await ingested.redis.hset("stock:RELIANCE:consolidated", mapping={"price-1Y": orjson.dumps(body), "price-1Y:etag": b'"old"'})
+    await ingested.redis.hset("stock:RELIANCE:consolidated", mapping={"price-1Y": jsonx.dumps(body), "price-1Y:etag": b'"old"'})
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         first = await http.get("/api/stocks/RELIANCE/price?range=1Y")
         assert first.status_code == 200 and first.json()["series"]["c"]
@@ -534,7 +534,7 @@ async def test_a_report_built_on_demand_draws_its_charts_from_the_exchange_candl
     await worker.refresh_universe(FinEdgeClient(make_settings()), store)
     first, _ = await worker.ingest_essential(client_with(SlowTransport(0.0)), store, "TCS", "consolidated")    # the provider's series alone
     assert first["status"] in ("ok", "warnings")
-    provider = orjson.loads((await store.get_section("TCS", "consolidated", "price-1M"))[0])
+    provider = jsonx.loads((await store.get_section("TCS", "consolidated", "price-1M"))[0])
     assert provider["source"] is None
     base = candle_rows()
     rows = candle_rows(scale=provider["series"]["c"][-1] / base["c"][-1])   # candles on the company's own price scale, so the quality gate passes
@@ -549,7 +549,7 @@ async def test_a_report_built_on_demand_draws_its_charts_from_the_exchange_candl
         assert res["status"] in ("ok", "warnings") and bundle is not None
         for step in ("first paint", "rest"):
             for rng in ("1M", "1Y", "3Y"):
-                chart = orjson.loads((await store.get_section("TCS", "consolidated", f"price-{rng}"))[0])
+                chart = jsonx.loads((await store.get_section("TCS", "consolidated", f"price-{rng}"))[0])
                 assert chart["source"] == "NSE", (step, rng)
                 assert chart["series"]["t"][-1] == rows["t"][-1] and chart["series"]["c"][-1] == rows["c"][-1], (step, rng)
             if step == "first paint":

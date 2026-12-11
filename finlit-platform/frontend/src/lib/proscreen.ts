@@ -12,7 +12,8 @@ export type MetricInfo = { key: string; label: string; unit: string; better: "hi
   stats: { min: number; p10: number; p50: number; p90: number; max: number; n: number; lo?: number; hi?: number; hist?: number[];
     // the Stock screener's rule cards (task #64, file 04): quartiles, and 30 bars from the 5th to the 95th percentile, on a log scale for long-tailed figures
     p5?: number; p25?: number; p75?: number; p95?: number; scale?: "log" | "linear"; hist30?: number[] } | null;
-  hidden?: boolean; variants?: Record<string, string> | null };
+  hidden?: boolean; variants?: Record<string, string> | null;
+  /** Phase 2 pack 05 (switch p2_checks): one of the three accounting checks (shown in Columns, though `hidden` from the filter lists). */ p2?: boolean };
 export type GroupInfo = { id: string; label: string; tier: Plan; metrics: MetricInfo[] };
 export type Catalog = {
   plan: Plan; total: number; withReport: number; updatedAt: string; pricesAt?: string | null; scoresAt?: string | null; groups: GroupInfo[]; sectors: { name: string; n: number }[]; industries: { name: string; sector: string | null; nseSector?: string | null; n: number }[];
@@ -22,6 +23,8 @@ export type Catalog = {
   limits: { rows: number | null; export: boolean }; defaultColumns: string[];
   bandModel?: "prism";   // the rating chips are on FinLit Prism (task #283: the only company score; locked below Gold)
   standardColumns?: string[];   // the columns the Stock screener opens with, only those the visitor's plan shows: the market cap, and for Gold the two technical views (tasks #145, #141)
+  /** Phase 2 pack 05: true when the accounting checks are shown to this reader (the switch is on, or an administrator). */
+  p2Checks?: boolean;
 };
 export type Range = { min?: number; max?: number };
 export type PState = {

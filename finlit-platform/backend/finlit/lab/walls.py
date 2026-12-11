@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -74,4 +74,4 @@ async def stock_walls(request: Request, symbol: str, _ctx: Ctx = Depends(lab_ctx
         return JSONResponse({"status": "provider_unavailable", "detail": "Dhan did not answer for this option chain. Please try again in a moment."},
                             status_code=502, headers=NO_STORE)
     out = {"status": "ok", "symbol": sym, "expiry": expiry, "asOf": options._when(entry["t"]), "state": state, **walls(entry["body"])}
-    return Response(content=orjson.dumps(out), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(out), media_type="application/json", headers=NO_STORE)

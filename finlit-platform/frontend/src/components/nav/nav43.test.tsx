@@ -48,7 +48,7 @@ const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Conc
 const OFF_MENU = new Set(["/xirr-calculator"]);
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
 /** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
-const ADDED = new Set(["/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets
+const ADDED = new Set(["/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets", "/learn", "/learn#industries", "/learn#economy"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets; task #640: the three Learn docs rows
 /** Task #553 (header-menus.json, 6 Dec 2026, after the pack): Sector Pulse and Sector Rotation moved from Markets & economy to their own Sectors group
  *  (shown in Research, and after Analyse a company in the side menu); Markets today (/markets) joined Markets & economy as its first page, with the
  *  group's new line. Compared here without those changes, which are checked on their own below. */
@@ -101,14 +101,14 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect(HELP.pages.map((p) => p.action)).toEqual(["query", "feedback"]);   // "they have no link: they open the existing forms"
     // task #553: the pack's two sector pages, in the pack's order, with their Gold marks, now in Sectors; Markets today first in Markets & economy
     const packSectors = GROUPS.find((g) => g.id === "markets")!.pages.filter((p) => SECTORS_553.has(p.link ?? ""));
-    expect(sectionById("sectors")!.pages.map((p) => [p.label, p.to, !!p.gold])).toEqual(packSectors.map((p) => [p.name, p.link, true]));
+    expect(sectionById("sectors")!.pages.filter((p) => !ADDED.has(p.to)).map((p) => [p.label, p.to, !!p.gold])).toEqual(packSectors.map((p) => [p.name, p.link, true]));
     expect(sectionById("markets")!.pages[0].to).toBe("/markets");
   });
   it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(51);
-    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Markets today", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "SIP Pulse"]);
+    expect(PAGES).toHaveLength(54);   // task #640: the three Learn docs rows
+    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Sector and industry docs", "Markets today", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "SIP Pulse", "Sector and economy docs"]);
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
-    expect(SEARCHABLE).toHaveLength(53);
+    expect(SEARCHABLE).toHaveLength(56);
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
     // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe, Sortino and /timeline too
     const before = MENU.flatMap((g) => g.items.map((i) => i.to));
@@ -118,7 +118,7 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   it("finds a page by its name, its line or its section (case-insensitive); xirr is a name hit", () => {
     expect(findPages("xirr").map((p) => p.label)).toEqual(["XIRR calculator"]);
     expect(nameHit("XIRR", findPages("xirr")[0])).toBe(true);
-    expect(findPages("INFLATION").map((p) => p.label)).toEqual(["India economy"]);   // its line
+    expect(findPages("INFLATION").map((p) => p.label)).toEqual(["India economy", "Economy docs"]);   // its line (task #640: the economy docs too)
     expect(findPages("compare & chart").map((p) => p.label)).toEqual(["Compare companies", "Chart builder", "Correlation charts"]);   // its section
   });
   it("knows the section and page of an address: a company's report is Company report; Sector Pulse's industry pages are Sector Pulse", () => {
@@ -205,7 +205,7 @@ describe("the side menu (Part D)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sectors" }));
     const fly = screen.getByRole("group", { name: "Sectors" });
     expect(fly.getAttribute("role")).toBe("group"); expect(fly.querySelector('[role="menu"], [role="menuitem"]')).toBeNull();   // links, not a menu
-    expect([...fly.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/sectors", "/sectors/rotation"]);
+    expect([...fly.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/sectors", "/sectors/rotation", "/learn#industries"]);   // task #640: the industry docs
     expect([...fly.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent)).toEqual(["Sector Rotation"]);   // only the page you are on (task #411)
     expect(fly.textContent).toContain("Industries below trend, recovering or pulling ahead");
     expect(container.querySelector(".nv-catch")).toBeTruthy();   // pinned: a click outside closes it without clicking through
@@ -298,7 +298,7 @@ describe("All pages (Part E)", () => {
     const learn = screen.getByRole("button", { name: "Learn" });
     fireEvent.click(learn);
     expect(learn.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(5);   // founder, 6 Dec 2026: Insights & blog is listed with no posts too
+    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(6);   // task #640: Sector and economy docs first   // founder, 6 Dec 2026: Insights & blog is listed with no posts too
     expect(JSON.parse(sessionStorage.getItem(OPEN_SECTIONS_KEY)!)).toEqual(["learn"]);   // for this visit only
     expect(localStorage.getItem(ALL_PAGES_KEY)).toBe("open");                              // per device
     expect(all.querySelector(".nv-find")!.textContent).toContain("Find a page");

@@ -20,12 +20,11 @@ from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
 import asyncpg
-import orjson
-
+from .. import jsonx
 from .. import dhan
 from ..advanced.catalog import METRIC_LIST as AX_METRICS
 from ..advanced.derive import AGG_GROWTH, COMPONENTS
-from .catalog import BY_KEY, CAPS, CATALOG, INDEX_LISTS
+from .catalog import BY_KEY, CAPS, CATALOG, INDEX_LISTS, P2_CHECKS, P2_COMPARE
 from .compute import METRICS_VERSION, MULTIPLES
 from .listing import metrics_of
 from ..presets.industry import sector_map
@@ -154,7 +153,7 @@ class Table:
         self.industry: List[Optional[str]] = []
         self.band: List[Optional[str]] = []
         self.full: List[bool] = []   # True: the company's full report is stored; False: only the light listing row (quote figures)
-        self.cols: Dict[str, List[float]] = {m.key: [] for m in CATALOG}
+        self.cols: Dict[str, List[float]] = {m.key: [] for m in CATALOG + P2_CHECKS + P2_COMPARE}   # Phase 2: pack 05's three scores (flag p2_checks), pack 04's eight fields (p2_compare)
         # advanced charts: ax_* columns, the financial year they are for, why a value is missing, and whether the row has them at all
         self.ax: Dict[str, List[float]] = {c: [] for c in AX_COLS}
         self.ax_fy: List[Optional[str]] = []
@@ -162,6 +161,7 @@ class Table:
         self.ax_miss: List[Dict[str, str]] = []
         self.ax_ready: List[bool] = []
         self.q_end: List[float] = []   # the quarter-end (yyyymmdd) the company's q_* figures are for; NaN when not stored
+        self.p2_fy: List[float] = []   # Phase 2 pack 04: the year FY means for the company (2026 for FY26); NaN when not stored
         for r in rows:
             raw = r.get("metrics")
             m: Dict[str, Any] = json.loads(raw) if isinstance(raw, str) else (raw or {})
@@ -186,6 +186,7 @@ class Table:
                 v = m.get(k)
                 col.append(NAN if v is None else _num(v))
             self.q_end.append(_num(m.get("q_period_end")))
+            self.p2_fy.append(_num(m.get("p2_fy")))
             self.ax_fy.append(m.get("ax_fy") if isinstance(m.get("ax_fy"), str) else None)
             self.ax_sig_fy.append(m.get("ax_sig_fy") if isinstance(m.get("ax_sig_fy"), str) else None)
             self.ax_miss.append(m.get("ax_miss") if isinstance(m.get("ax_miss"), dict) else {})
@@ -537,11 +538,11 @@ async def _catch_up(store, state: dict, probe: dict, now: float) -> bool:
 
 
 def _pack(state: dict) -> bytes:
-    return zlib.compress(orjson.dumps(state), 6)
+    return zlib.compress(jsonx.dumps(state), 6)
 
 
 def _unpack(blob: bytes) -> dict:
-    return orjson.loads(zlib.decompress(blob))
+    return jsonx.loads(zlib.decompress(blob))
 
 
 def _build(state: dict) -> Table:

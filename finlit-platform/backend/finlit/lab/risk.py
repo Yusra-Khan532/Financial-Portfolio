@@ -37,7 +37,7 @@ import re
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -421,7 +421,7 @@ async def risk_readout(request: Request, symbol: str, ctx: Ctx = Depends(lab_ctx
     if out is None:
         return JSONResponse({"status": "no_prices", "symbol": sym, "detail": f"Too few daily closes are stored for {sym} to work out the figures."},
                             status_code=404, headers=NO_STORE)
-    body = orjson.dumps(out)
+    body = jsonx.dumps(out)
     try:
         await store.redis.set(key, body, ex=CACHE_S)
     except Exception as exc:                              # Redis down: the answer is still sent, only not kept

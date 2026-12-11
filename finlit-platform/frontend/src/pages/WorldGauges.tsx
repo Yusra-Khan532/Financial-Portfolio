@@ -10,6 +10,7 @@ import { GaugeTile } from "../components/world/GaugeTile";
 import { COMPANY } from "../content/site";
 import { useGauges } from "../lib/gauges";
 import { useDocTitle } from "../lib/title";
+import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 
 export const GAUGES_LINE = "Gauges FinLit works out itself from public sources: how India's shares traded overnight in New York, the dollar, India's import prices, shipping lanes and how much the Nifty 50 moves. Each shows its inputs, so any day can be checked by hand.";
@@ -68,7 +69,7 @@ export function WorldGaugesPage() {
                 <p>If a figure, an input or a credit line looks wrong, write to us with the gauge and the day. We reply within two working days.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("FinLit gauges: report a problem")}`}>{COMPANY.email}</a>
               </section>
-              <p className="wd-disc">{q.data?.disclaimer || "Information only, not investment advice."}</p>
+              <p className="wd-disc">{withFixed(q.data?.disclaimer)}</p>
             </aside>
           </div>)}
     </div>

@@ -185,7 +185,7 @@ class FakeDhan:
 
 
 async def test_refresh_quotes_uses_dhan_first_and_finedge_when_dhan_is_wrong_or_down(ingested):  # noqa: F811
-    import orjson
+    from finlit import jsonx
     from finlit import worker
     from finlit.finedge import FinEdgeClient
     from test_integration import make_settings
@@ -196,12 +196,12 @@ async def test_refresh_quotes_uses_dhan_first_and_finedge_when_dhan_is_wrong_or_
     assert await dhan.security_map(ingested, ["RELIANCE", "NOPE"]) == {"RELIANCE": ("NSE_EQ", "2885")}   # the share, not the debenture
 
     async def hold(price, mcap):
-        body = orjson.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])
+        body = jsonx.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])
         body["quote"].update(price=price, previousClose=price, marketCapCr=mcap, high52=1410.0)
         await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": body})
 
     async def quote():
-        return orjson.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])["quote"]
+        return jsonx.loads((await ingested.get_section("RELIANCE", "consolidated", "summary"))[0])["quote"]
 
     async with FinEdgeClient(make_settings()) as fe:
         await hold(1400.0, 1_900_000.0)

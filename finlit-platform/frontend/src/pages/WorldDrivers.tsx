@@ -16,6 +16,7 @@ import {
 } from "../lib/worldDrivers";
 import "../styles/world-drivers.css";
 import { afterDot, capFirst } from "../lib/dots";
+import { withFixed } from "../lib/pageDisclaimer";
 
 export const DRIVERS_LINE = "How world and India drivers reach Indian sectors: the channel each works through, the direction it tends to push and why.";
 export const DRIVERS_HEAD = "How world and India drivers reach Indian sectors: channel, direction and why.";   // task #631: the header's line, two lines on a phone; the full sentence above stays the page's search description
@@ -203,7 +204,7 @@ function HowToRead({ reverse, disclaimer }: { reverse: string; disclaimer: strin
       </ul>
       <p><b>Direct link</b>: a main cost or revenue line moves at once. <b>Clear link</b>: it moves, with a lag or in part. <b>Indirect link</b>: through demand, flows or prices further along.</p>
       <p>{reverse}</p>
-      <p className="wdl-disc">{disclaimer}</p>
+      <p className="wdl-disc">{withFixed(disclaimer)}</p>
     </section>
   );
 }

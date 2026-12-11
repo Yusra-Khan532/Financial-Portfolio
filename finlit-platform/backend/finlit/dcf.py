@@ -16,7 +16,7 @@ import json
 import math
 from typing import Any, Dict, List, Literal, Optional
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field, field_validator
 
@@ -107,9 +107,9 @@ async def company(request: Request, symbol: str, statement: Literal["consolidate
     for st in ([statement, "standalone"] if statement == "consolidated" else [statement]):
         s, f = await store.get_section(sym, st, "summary"), await store.get_section(sym, st, "financials")
         if s and f:
-            body = company_inputs(orjson.loads(s[0]), orjson.loads(f[0]))
+            body = company_inputs(jsonx.loads(s[0]), jsonx.loads(f[0]))
             body["statement"] = st
-            return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-cache", "Vary": "Cookie"})
+            return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-cache", "Vary": "Cookie"})
     raise fail(404, "not_ready", "This company's report is not stored yet. Open its page once (it is prepared in about a minute), then try again.")
 
 

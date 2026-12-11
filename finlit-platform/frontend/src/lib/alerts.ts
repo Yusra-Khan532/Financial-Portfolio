@@ -152,7 +152,7 @@ export function useAlerts(rows?: Row[]) {
   const d = useDemoStore();
   const q = useQuery({
     queryKey: alertKeys.alerts, enabled: !!user && !DEMO, staleTime: 15_000, retry: 1,
-    queryFn: () => apiGet<{ alerts: AlertRow[]; limit: number }>("/api/alerts", { cache: "reload" }),
+    queryFn: () => apiGet<{ alerts: AlertRow[]; limit: number; basketAlerts?: number }>("/api/alerts", { cache: "reload" }),
   });
   useEffect(() => { if (DEMO && rows?.length) demoSeed(rows); }, [rows]);
   const refresh = () => { qc.invalidateQueries({ queryKey: alertKeys.alerts }); qc.invalidateQueries({ queryKey: alertKeys.notices }); };
@@ -172,7 +172,8 @@ export function useAlerts(rows?: Row[]) {
     onSuccess: refresh,
   });
   const alerts = DEMO ? d.alerts : q.data?.alerts ?? NO_ALERTS;
-  return { alerts, limit: DEMO ? LIMITS[plan] : q.data?.limit ?? LIMITS[plan], loading: !DEMO && q.isLoading, error: q.error, create, patch, remove };
+  // task #621 part F: saved baskets' alerts that are on (each one of the plan's alerts; shown on the Alerts page while p1_baskets_log is on)
+  return { alerts, limit: DEMO ? LIMITS[plan] : q.data?.limit ?? LIMITS[plan], basketAlerts: DEMO ? 0 : q.data?.basketAlerts ?? 0, loading: !DEMO && q.isLoading, error: q.error, create, patch, remove };
 }
 
 export function useNotices() {

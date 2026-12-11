@@ -25,12 +25,17 @@ from functools import lru_cache
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Tuple
 from urllib.parse import urlparse
 
-import orjson
-
+from .. import jsonx
 from .. import taxonomy as tx
-from ..wording import problems as wording_problems
 from . import channel_data as D
 from .entity_data import DRIVERS
+from .wording import check as _check   # Part 16: the desk's one wording module
+
+
+def wording_problems(text: str) -> List[str]:
+    """The desk profile of world/wording.py (Part 0's advice words, opening calls and forecasts, ranking words)."""
+    return _check(text, "desk")
+
 
 log = logging.getLogger("finlit.world.channels")
 
@@ -279,13 +284,13 @@ def snapshot(row: Mapping[str, Any], fields: Iterable[str]) -> Dict[str, Any]:
     for f in (*fields, "status", "version"):
         v = row.get(f)
         if f == "sources" and isinstance(v, (str, bytes)):
-            v = orjson.loads(v)
+            v = jsonx.loads(v)
         out[f] = list(v) if f == "sources" and v is not None else v
     return out
 
 
 def _j(v: Any) -> str:
-    return orjson.dumps(v).decode()
+    return jsonx.dumps(v).decode()
 
 
 async def write_version(conn, kind: str, ref: str, version: int, action: str, snap: Dict[str, Any], actor: str, reason: str = "") -> None:
@@ -294,7 +299,7 @@ async def write_version(conn, kind: str, ref: str, version: int, action: str, sn
 
 
 def _stamp() -> str:
-    body = orjson.dumps([D.VERSION, D.CHANNELS, D.DRIVER_NOTES, D.RULES, D.COMPANY_RULES], default=list)
+    body = jsonx.dumps([D.VERSION, D.CHANNELS, D.DRIVER_NOTES, D.RULES, D.COMPANY_RULES], default=list)
     return D.VERSION + ":" + hashlib.sha1(body, usedforsecurity=False).hexdigest()[:16]     # a change stamp, not security
 
 
@@ -379,7 +384,7 @@ async def sync_seed(pool) -> int:
 
 # ------------------------------------------------------------------------------------------------ the library as the routes serve it
 def _sources(v: Any) -> List[Dict[str, Any]]:
-    v = orjson.loads(v) if isinstance(v, (str, bytes)) else (v or [])
+    v = jsonx.loads(v) if isinstance(v, (str, bytes)) else (v or [])
     return [{"title": s.get("title"), "url": s.get("url"), "publisher": s.get("publisher") or "", "date": s.get("date")} for s in v]
 
 

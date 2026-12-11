@@ -19,6 +19,8 @@ import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedT
 import { InvestorBody } from "../superinvestors/InvestorBody";
 import { FollowButton, FollowingAlerts, YourStocks, useFollows } from "../superinvestors/Follow";
 import { dateFormat, shownSign } from "../lib/format";
+import { useTraitsFlag } from "../p2/traits/api";   // Phase 2 pack 03 (flag p2_traits)
+import { TraitsFaq } from "../p2/traits/TraitsPanel";
 import { afterDot, capFirst } from "../lib/dots";
 
 export type SiStatus = "new" | "added" | "reduced" | "exited" | "unchanged";
@@ -74,6 +76,7 @@ export function SuperinvestorsPage() {
   const setTab = (k: "tracked" | "all") => setSp((prev) => { const n = new URLSearchParams(prev); if (k === "all") n.set("tab", "all"); else { n.delete("tab"); n.delete("show"); } return n; }, { replace: true });
   const names = useMemo(() => Object.fromEntries((t.data?.investors ?? []).map((i) => [i.key, i.name])), [t.data]);
   const f = useFollows();
+  const traits = useTraitsFlag(gold).data?.on === true;   // off, or not answered: the page as before
   const allCount = q.data?.count ?? t.data?.allCount.names;
   return (
     <>
@@ -91,10 +94,11 @@ export function SuperinvestorsPage() {
               <Tiles t={t.data.tiles} since={t.data.since} />
               <LatestMoves d={t.data} names={names} onSince={setSince} />
               <TheyAgree d={t.data} names={names} />
-              <Cards d={t.data} f={gold ? f : undefined} />
+              <Cards d={t.data} f={gold ? f : undefined} traits={traits} />
               {gold && f.signedIn && <YourStocks />}
               {gold && f.signedIn && <FollowingAlerts f={f} names={names} />}
               <Source m={t.data} tracked={t.data.trackedSource} covered={q.data?.covered} companies={q.data?.companies} />
+              {traits && <TraitsFaq />}
             </div>}
         </Gate> : <AllNamed q={q} />}
       </div>
