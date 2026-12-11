@@ -147,6 +147,15 @@ PAGES: Tuple[Page, ...] = (
          "the night's top stories with how each reaches India and the day's calendar; the evening: the Nifty 50 close, breadth and sector medians",
          (R("/api/world/brief", rows=30),),
          r"\b(pre[- ]?open brief|morning brief|evening wrap|market wrap|before the open|overnight brief)\b", (r"^/world/brief/?$",)),
+    # Global Desk Part 17 (task #642, docs/WORLD.md D93-D96): the sector heat map and the analog explorer, behind the world_desk switch and the Gold tier.
+    Page("world_sectors", "Sector heat from world events", "/world/sectors",
+         "an exposure map, not a forecast: NSE's 22 sectors against the world drivers in the news in the last 24 hours (or 7 days), each cell's "
+         "intensity (coverage of matched stories plus the size of the driver's market move, never a direction), the channel rules behind it, its "
+         "stories and Sector Pulse's breadth beside each sector; and the analog explorer: how FinLit's sectors moved against the Nifty 500 after "
+         "each of the eight market triggers in the past (N, median, IQR, share positive at 1, 5 and 20 sessions), with id, one trigger",
+         (R("/api/world/sector-heat", window="24h", rows=22), R("/api/world/analogs", rows=20),
+          R("/api/world/analogs", needs="id", trigger="{id}", rows=40), R("/api/world/events", rows=20)),
+         "", (r"^/world/sectors/?$",), "the trigger's key, such as brent_up_5pct_week"),
     Page("world_methodology", "Global Desk methodology and corrections", "/world/methodology",
          "how the Global Desk forms stories, tags their drivers and links them to India; the sources and their lanes with delays and as-of times; "
          "the gold set's size, versions and scores for tagging and linking; and the corrections log",
