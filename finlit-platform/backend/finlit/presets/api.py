@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 from ..screener.data import get_table
 from . import engine, history, savedlists, service
 from .registry import ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, Preset, render_card
+from .registry import chip_by_id as registry_chip
 from .sectorread import CORNER_NAMES
 
 log = logging.getLogger(__name__)
@@ -880,6 +881,44 @@ def _page(request: Request, body: dict, table=None) -> dict:
     limit = _int(request, "limit", body["pageSize"], 1, engine.EXPORT_MAX)
     rows = avail[offset:offset + limit]
     return {**body, "rows": rows, "shown": len(rows), "offset": offset, "limit": limit, "available": len(avail), "hasMore": offset + len(rows) < len(avail)}
+
+
+FOLLOWED_MAX = 12      # task #616 (pack 12): the dashboard shows at most this many followed lists
+
+
+@router.get("/followed")
+async def followed(request: Request):
+    """Task #616, pack 12 (the dashboard's Your screens and baskets): the ready-made lists the member follows, i.e. turned on "Tell me when this list
+    changes" for (screen_list_alerts, task #621 pack 01), each with its latest saved list: the count, and joined / left against the saved list before
+    it with that list's date. The figures are the history route's own (savedlists.sessions_view), so the two always agree. Member-only; read-only."""
+    from ..auth.routes import limit
+    ctx = await current(request)
+    if not ctx.user_id:
+        raise fail(401, "sign_in", "Sign in to see the lists you follow.")
+    await limit(request, "followed", str(ctx.user_id), 60, 60)
+    store = request.app.state.store
+    try:
+        async with store.pool.acquire() as conn:
+            rows = await conn.fetch("SELECT preset_id, chips FROM screen_list_alerts WHERE user_id = $1 ORDER BY created_at DESC LIMIT $2", ctx.user_id, FOLLOWED_MAX)
+    except Exception:       # the table comes with migration 212; before it there is nothing followed
+        rows = []
+    gold, out, bench = _allowed(ctx), [], None
+    for r in rows:
+        p = BY_ID.get(r["preset_id"])
+        if p is None:
+            continue
+        key = r["chips"]
+        chips = [] if key == engine.NO_CHIPS else [c for c in key.split(",") if c]
+        item = {"id": p.id, "name": p.name, "group": dict(GROUPS).get(p.group, ""), "chips": chips,
+                "options": [c.label for c in (registry_chip(p, cid) for cid in chips) if c and not c.default], "locked": not gold}
+        if gold:
+            bench = bench if bench is not None else await history._bench(store, _date.today())
+            sessions = [x for x in savedlists.sessions_view(await savedlists.load(store, p.id, key), bench) if x["saved"]]
+            last = sessions[0] if sessions else None
+            item.update({"date": last and last["date"], "count": last and last["count"], "joined": last and last["joined"], "left": last and last["left"],
+                         "prev": last and last["prev"]})
+        out.append(item)
+    return _json({"lists": out, "max": FOLLOWED_MAX})
 
 
 @router.get("/{pid}")
