@@ -105,6 +105,16 @@ housekeeping() {
   bash "$DEPLOY_SH" clean >> "$LOG" 2>&1 || log "the cleaning did not finish (see above)"
 }
 housekeeping
+# The database backups off this server (deploy/aws/backup-offsite.sh, the owner, 11 Dec 2026): once an hour, also while deploys are paused, and only once
+# BACKUP_REMOTE is set in .env.aws. Each dump is copied and checked there; then this server keeps only the newest BACKUP_LOCAL_KEEP (2).
+offsite() {
+  grep -qE '^[[:space:]]*BACKUP_REMOTE=[^[:space:]]' "$FINLIT_HOME/.env.aws" 2>/dev/null || return 0
+  local now last; now="$(date +%s)"; last="$(cat "$STATE/last_offsite" 2>/dev/null || echo 0)"
+  [ $((now - last)) -ge "$(conf OFFSITE_EVERY_SECONDS 3600)" ] || return 0
+  echo "$now" > "$STATE/last_offsite"
+  timeout 3000 bash "$DEPLOY_SH" offsite >> "$LOG" 2>&1 || log "the backup copy to the other server did not finish (see above); tried again in an hour"
+}
+offsite
 [ ! -e "$STATE/auto_paused" ] || exit 0
 GIT_TOKEN_FILE="$FINLIT_HOME/git-token"
 if [ -r "$GIT_TOKEN_FILE" ]; then

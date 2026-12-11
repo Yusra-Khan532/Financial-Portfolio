@@ -18,6 +18,8 @@ The production server has one 40 GB disk for everything: the database, its backu
 
 `deploy/aws/backup.sh` takes a backup every night at 02:00 IST and before every automatic deploy. **Today keeps its newest 3** (each deploy of the day can still be undone); **every earlier day keeps only its newest 1**; nothing older than 7 days stays; at most 14 in all; the newest is never removed. Checked by `deploy/aws/test-backup-prune.sh` (CI). The backups are copies for recovery only: nothing on the site or in the jobs reads them.
 
+Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 30 days. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
+
 ## Build cache
 
 The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
@@ -26,6 +28,6 @@ The app image is built on GitHub and pulled, so the server seldom builds. The da
 
 1. **Compress the price history.** `price_daily` is a TimescaleDB table with no compression. TimescaleDB compression usually makes past days 80–90% smaller and they read the same. It is not switched on yet because the price writer (`store._upsert_prices`) rewrites a company's whole six-year series on every report save, since splits and bonuses change past prices. With old days compressed, every save would unpack and repack them and slow the nightly jobs. First the writer must update only the recent days, rewriting old days only when the series changed (a split or bonus). Then a compression policy for days older than 30 days can be added.
 2. **Store each daily price once.** The same daily prices are in `price_daily`, in `daily_candles` (Dhan, since 22 Nov 2026), and in each company's stored price section (`snapshots`, section `price`). Once `daily_candles` covers every company, keep one table and let the price section point at it.
-3. **Copy backups off the server** (Amazon S3), which keeps them safe if the server is lost; then the server itself could keep fewer.
+3. **Copy backups off the server**: built on 11 Dec 2026 (`deploy/aws/backup-offsite.sh`, to another server over SSH; README "Backups on another server"). Once `BACKUP_REMOTE` is set, each dump is copied and checked there within the hour and the live server keeps only the newest 2 (7 GB of dumps on 11 Dec 2026 becomes about 1.8 GB). An S3 copy in another region (launch readiness item 2) is still open.
 4. **Give back the space of dead rows** in the tables rewritten every day (the "Dead rows" column) with `pg_repack`, outside market hours.
 5. **Clean up run logs** older than 180 days in tables with no clean-up rule (`ingest_runs`, `macro_run_log`, `macro_audit_log`, `digest_log`, `disclosure_runs`).

@@ -9,6 +9,7 @@
 #   bash .../deploy.sh backup                                              take a database backup now
 #   bash .../deploy.sh restore FILE.dump                                   replace the database with a backup (asks first; file name as listed by "backups")
 #   bash .../deploy.sh backups                                             list the backups
+#   bash .../deploy.sh offsite [status|fetch FILE]                         copy the backups to the other server and keep only the newest 2 here (backup-offsite.sh)
 #   bash .../deploy.sh compose ARGS...                                     any docker compose command for this stack, e.g. compose ps
 #
 # Layout (FINLIT_HOME, default /opt/finlit):
@@ -443,11 +444,12 @@ main() {
     restart)  shift; cmd_restart "$@" ;;
     backup)   cmd_backup ;;
     backups)  cmd_backups ;;
+    offsite)  shift; need_stack; bash "$PROJ/deploy/aws/backup-offsite.sh" "$@" ;;
     clean)    cmd_clean ;;
     restore)  shift; cmd_restore "$@" ;;
     compose)  shift; need_stack; dc "$@" ;;
-    -h|--help|help) sed -n '2,20p' "$0" ;;
-    *) die "unknown command '$1'. Use: deploy | jobs [force] | rollback | status | logs [service] | restart [service] | backup | backups | clean | restore FILE | compose ARGS" ;;
+    -h|--help|help) sed -n '2,21p' "$0" ;;
+    *) die "unknown command '$1'. Use: deploy | jobs [force] | rollback | status | logs [service] | restart [service] | backup | backups | clean | offsite [status|fetch FILE] | restore FILE | compose ARGS" ;;
   esac
 }
 { main "$@"; exit $?; }

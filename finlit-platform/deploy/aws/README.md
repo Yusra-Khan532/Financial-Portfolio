@@ -17,10 +17,11 @@ Future changes are made there. To update the server run `deploy.sh`: it pulls `m
 |---|---|
 | `bootstrap.sh` | once, on the fresh server: updates, Docker (official repo), 2 GB swap, ufw, fail2ban, auto security updates, `/opt/finlit` |
 | `.env.aws.example` | every setting with a safe placeholder and a one-line comment |
-| `deploy.sh` | `deploy` (default), `rollback`, `status`, `logs [service]`, `restart`, `backup`, `backups`, `restore FILE`, `compose ARGS` |
+| `deploy.sh` | `deploy` (default), `rollback`, `status`, `logs [service]`, `restart`, `backup`, `backups`, `offsite [status\|fetch FILE]`, `restore FILE`, `compose ARGS` |
 | `docker-compose.aws.yml` | `app`, `db`, `redis`, `caddy`, `backup` |
 | `Caddyfile` | https, compression, cache and security headers, proxy to the app |
 | `backup.sh` | nightly dump with 7-day rotation, and the restore procedure (runs inside the `backup` container) |
+| `backup-offsite.sh` | the dumps copied to another server and checked there; this server then keeps only the newest 2 (`BACKUP_REMOTE`; section below) |
 
 ## Quick start (on a fresh Ubuntu 24.04 server, as `ubuntu`)
 ```bash
@@ -72,3 +73,21 @@ One-time setup on the server (before the first deploy that has these mounts, oth
 sudo install -d -o 1000 -g 1000 /opt/finlit/data/nse /opt/finlit/data/sectors
 ```
 Then upload the NSE folder and switch the job on (`SECTORS_ENABLED=1` in `/opt/finlit/.env.aws`): the exact steps are in `docs/SECTORS.md`, section "What the founder does, one step at a time". The sector job is off by default; the status shows it as `disabledByConfig`, never as overdue. Back up `/opt/finlit/data/nse` like any other data: it is the founder's copy, not rebuilt by anything.
+
+## Backups on another server (`backup-offsite.sh`, 11 Dec 2026)
+
+The dumps are copies for recovery only, and they were the largest thing on the live disk that the site never reads (7 GB of 33 GB on 11 Dec 2026). Once
+`BACKUP_REMOTE` is set, `auto-deploy.sh` copies every dump to the other server once an hour (also while deploys are paused), checks each copy's SHA-256 there,
+and only then removes it here, always keeping the newest `BACKUP_LOCAL_KEEP` (2) here so a quick restore needs no network. The other server keeps 30 days
+(`BACKUP_REMOTE_KEEP_DAYS`); its newest dump is never removed. A copy there that no longer matches is never a reason to remove anything here: it is copied again.
+
+Once, in this order (`ubuntu` on both servers):
+1. Live server: `ssh-keygen -t ed25519 -N "" -C finlit-backup -f ~/.ssh/finlit_backup`, then `cat ~/.ssh/finlit_backup.pub`.
+2. Other server: add that one line to `~/.ssh/authorized_keys`; `sudo mkdir -p /srv/finlit-backups && sudo chown ubuntu:ubuntu /srv/finlit-backups`.
+3. AWS: the other server's security group lets port 22 in from the live server (its private address when both are in the same VPC).
+4. Live server: `ssh -i ~/.ssh/finlit_backup ubuntu@OTHER_ADDRESS 'df -h /srv/finlit-backups'` (answers without a password; the host key is remembered).
+5. Live server: add `BACKUP_REMOTE=ubuntu@OTHER_ADDRESS:/srv/finlit-backups` to `/opt/finlit/.env.aws`.
+6. Live server: `bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh offsite` (the first copy; then hourly by itself) and `... deploy.sh offsite status`.
+
+Restore from the other server: `deploy.sh offsite fetch finlit-YYYY-MM-DD_HHMMSS.dump` (checked byte for byte), then `deploy.sh restore` with that name.
+Checked by `deploy/aws/test-backup-offsite.sh` (CI).
