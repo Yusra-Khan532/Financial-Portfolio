@@ -16,6 +16,7 @@ const EXTRA: Record<string, string> = {
   "/fund-score-screener": "Mutual Fund Score screener", "/funds/compare": "Mutual fund compare", "/funds/insights": "Mutual fund industry trends", "/etfs/compare": "Compare ETFs",
   "/etfs/compare-index-funds": "ETF vs index fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
   "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
+  "/world/sectors": "Sector heat",   // task #642: Global Desk Part 17 (its name for the page header and FinLit AI)
 };
 
 // Task #553: every page the header lists (lib/nav HEADER_ITEMS), the Plans page and FAQs among them.

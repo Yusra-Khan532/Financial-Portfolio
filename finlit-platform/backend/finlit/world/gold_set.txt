@@ -7,8 +7,8 @@
 #   [in]   an Indian outlet or publisher (the tagger reads it as context, as it reads news_items.country);
 #   [src:] the publisher, for its own topic (USTR on trade, the RBI's policy releases);
 #   drivers and entities space separated, empty when none apply; india "yes" or "no";
-#   who: d: the drivers, e: the entities, i: India relevance. Every label here was written by a Claude session working on the named task
-#   (claude-569: Part 2, claude-592: Part 10, claude-637: this part), not by a person; a second label from the team is added in Console >
+#   who: d: the drivers, e: the entities, i: India relevance. Every label here was machine-written by an AI coding session working on the
+#   named task (auto-569: Part 2, auto-592: Part 10, auto-637: this part), not by a person; a second label from the team is added in Console >
 #   World health > Gold set and kept in world_gold_labels (migration 204), and the agreement between the two is shown there.
 #
 # Labelling rules.
@@ -27,305 +27,305 @@
 # are counted. This makes the entity scores a check of the matcher against its own rules, not an independent measure: the team's second labels are.
 # Part 2's 83 held-out rows keep task #569's entity labels as written (the matcher reads all 83 as labelled).
 # ------------------------------------------------------------ from Part 10's set (impact_gold_592.txt): drivers labelled for task #592
-g001 [in] Rupee gains 14 paise to 92.89 against US dollar in early trade ||| rupee ||| cur:INR cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g002 [in] Sensex, Nifty open higher as IT stocks lead; Fed meet in focus ||| us-fed ||| cb:fed idx:NIF50 idx:SNSXSENSEX sec:IN0801 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g003 [in] Rupee poised for further support on US payrolls drop and RBI rate hike ||| rupee rbi-policy ||| cb:rbi cty:US cur:INR ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g004 [in] HealthQuad leads ₹105-cr funding in PathnSitu Biotechnologies |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g005 [in] Mutual Funds raise banking bets as credit growth, asset quality improve |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g006 [in] SEBI eases voting norms as private InvITs look to tap public markets ||| sebi-rules ||| body:sebi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g007 [in] Oil futures may stay under pressure next week amid geopolitical tensions: Analysts ||| crude-oil ||| cmd:crude ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g008 [in] Today's Gold Rate in India December 6: Gold prices steady in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur ||| gold ||| cmd:gold cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g009 [in] Seven IPOs to hit primary market next week to raise ₹6,000 crore |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g010 [in] Crude Check: Sideways trend may persist ||| crude-oil ||| cmd:crude ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g011 [in] Banks shrug off RBI's 50 bps hike, lead market recovery ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g012 [in] BIS moves to ban Rhenium, Tungsten in gold jewellery amid concerns over adulteration |||  ||| cmd:gold ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g013 [in] SEBI initiates prosecution against Avadhut Sathe Trading Academy |||  ||| body:sebi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g014 [in] More market hours, more questions: Is India ready? |||  ||| cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g015 [in] Veritas Finance IPO to open on December 9, price band set at ₹333–351 |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g016 [in] Shalimar Paints gets exchange nod for Infra.Market share swap |||  ||| co:SHALPAINTS ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g017 [in] Rupee falls 3 paise to close at 93 against US dollar after RBI policy decision ||| rupee rbi-policy ||| cb:rbi cur:INR cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g018 [in] Tata Sons row: RBI lays out virtues of listing, says will enforce rules as per laid-out statutes |||  ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g019 [in] Banks lift markets after RBI's surprise 50 bps rate hike ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g020 [in] Rupee gets immediate lift from RBI's rate surprise, traders look beyond initial reaction ||| rupee rbi-policy ||| cb:rbi cur:INR ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g021 [in] India's foreign exchange reserves fall below $700 billion in week ended November 27 ||| rupee ||| cty:IN fac:in-forex-reserves ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g022 [in] RBI's first outsized rate hike in 4 years drags Indian bonds lower ||| rbi-policy ||| cb:rbi cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g023 Ringgit Seen Extending Slide as Chip Curbs, Fed Worries Mount ||| us-fed ||| cb:fed cur:MYR ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g024 UK watchdogs to set out rules for tokenised markets by 2028 |||  ||| cty:GB ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g025 US markets week ahead: Federal Reserve rate decision, November inflation data, Broadcom results to drive Wall Street ||| us-fed ||| cb:fed cty:US ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g026 Emerging-Market Investors Are Getting Less Afraid of the Dollar ||| broad-dollar ||| cty:EM cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g027 [in] Gold price prediction: How Fed rate hike will affect gold rates in India? Impact on yellow metal decoded here ||| gold us-fed ||| cb:fed cmd:gold cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g028 [in] How Fed rate hike will affect Indian stock market? Impact on Sensex, Nifty decoded here ||| us-fed ||| cb:fed cty:IN idx:NIF50 idx:SNSXSENSEX ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g029 Bitcoin prices plunge below $42,000 for first time in 3 yrs on AI-driven threats; Standard Chartered cuts forecast |||  ||| cur:BTC ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g030 [in] Stock market outlook: US Fed meeting to FII flows - 5 factors that will dictate Sensex, Nifty next week ||| us-fed fpi-flows ||| cb:fed fac:fpi-flows idx:NIF50 idx:SNSXSENSEX ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g031 [in] Oil Firm With Indian Roots Is Quietly Building A Nigerian Empire |||  ||| cty:IN cty:NG ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g032 [in] Gold, Silver Rates Live Updates: Gold Prices Shine, Silver Slips; Check Rates In Mumbai, Delhi Chennai, Hyderabad ||| gold ||| cmd:gold cmd:silver ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g033 [in] ICICI Bank Vs HDFC Bank Vs Axis Bank: Morgan Stanley Sees Strong Earnings Growth Ahead |||  ||| co:AXISBANK co:HDFCBANK co:ICICIBANK xco:morgan-stanley ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g034 [in] Nipah Virus Scare: Telangana Issues Health Advisory; Check Symptoms, Precautions, Dos And Don'ts |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g035 Rupee, bonds to take cues from Fed rate call, portfolio flows ||| rupee us-fed fpi-flows ||| cb:fed cur:INR fac:fpi-flows ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g036 RBI Hikes Repo Rate to 6.00% as India Battles Broad-Based Inflation Pressures ||| rbi-policy india-cpi ||| cb:rbi cty:IN fac:in-repo ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g037 RBI Unveils New Omnibus Framework for Bank Bond Issuance in India |||  ||| cb:rbi cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g038 Union Bank, IDFC First eye cheaper dollar funding as RBI hedging facility nears expiry |||  ||| cb:rbi co:IDFCFIRSTB co:UNIONBANK cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g039 How far will RBI go? Banks divided on future rate action ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g040 [in] RBI raises repo rate to 6%, economists debate future tightening cycle and inflation forecasts ||| rbi-policy ||| cb:rbi fac:in-repo ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g041 [in] Currency Check | Rupee opens marginally higher at 92.94 per dollar ||| rupee ||| cur:INR cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g042 [in] Banks raise repo linked lending rates by 50 bps after RBI's December rate hike ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g043 RBI revises forex reserve rules for import hedges ||| rupee ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g044 Stock markets fall for second day; Sensex dives 852 points amid rising oil prices, RBI rate hike fears ||| crude-oil rbi-policy ||| cb:rbi cmd:crude idx:SNSXSENSEX ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g045 Rupee Defies Strong Dollar for Rare Third Time Since 2000, but Gains Fade ||| rupee broad-dollar ||| cur:INR cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g046 [in] Costlier EMIs, Better FDs: Decoding the RBI's 50 bps Hike ||| rbi-policy ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g047 [in] RBI's general-purpose bonds for banks to be costlier, carry refinancing risks: Experts |||  ||| cb:rbi sec:IN050102 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g048 [in] RBI's account aggregator expansion may help small businesses cross loan approval hurdle |||  ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g049 Rupee Remains Rangebound Amid Tighter Monetary Policy And Softer Crude Oil Prices ||| rupee crude-oil rbi-policy ||| cmd:crude cur:INR ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g050 Flipkart seeks RBI nod to hand its lending licence to PhonePe |||  ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g051 [in] Do not see inflation as a worry, Govt, RBI working to address it: FM Nirmala Sitharaman ||| india-cpi ||| cb:rbi per:nirmala-sitharaman ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g052 [in] Gold price crosses ₹1.30 lakh again despite RBI rate hike: Why bullion prices are rising ||| gold rbi-policy ||| cb:rbi cmd:gold ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g053 RBI sees no major impact of 50 bps rate hike on GDP growth: Governor Malhotra ||| rbi-policy india-gdp ||| cb:rbi per:sanjay-malhotra ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g054 [in] RBI raises FY27 GDP growth forecast to 7.5% from 7.1% on economic resilience ||| rbi-policy india-gdp ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g055 Razorpay discloses Rs 58 crore security losses |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g056 'Policy Error' to 'More to Come' - Here's what economists said after Friday's RBI rate hike ||| rbi-policy ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g057 Speed, candour and trust: Inside Sanjay Malhotra's two years at RBI |||  ||| cb:rbi per:sanjay-malhotra ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g058 Real Estate Braces For Higher Borrowing Costs After RBI's 50 Bps Repo Rate Hike ||| rbi-policy ||| cb:rbi fac:in-repo sec:IN0205 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g059 RBI Freezes Withdrawals at Nirmal UCB; Manmode Family in Focus |||  ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g060 AEPC seeks policy support as RBI raises repo rate ||| rbi-policy ||| cb:rbi fac:in-repo ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g061 Rupee report: Weekly rupee-dollar parity |||  ||| cur:INR fac:usdinr ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g062 Iran war live: US says F-16 downed near Hormuz hit by another US aircraft ||| geopolitical-shock shipping-chokepoints ||| cty:IR cty:US place:hormuz ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g063 Trump calls for 'giant' rate cut ahead of Federal Reserve meeting ||| us-fed ||| cb:fed per:donald-trump ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g064 Pakistan says huge car bomb used in mine attack, blames India ||| geopolitical-shock ||| cty:IN cty:PK ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g065 Houthi drone strikes iconic Riyadh tower ||| geopolitical-shock ||| body:houthis cty:SA ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g066 Surfer dies in shark attack in eastern Australia |||  ||| cty:AU ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g067 US military executes Fort Hood attacker by firing squad |||  ||| cty:US ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g068 Hezbollah says it is launching political campaign to defend its existence |||  ||| body:hezbollah ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g069 Highway tunnel fire in China kills 26, state media reports |||  ||| cty:CN ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g070 Hamas military chief killed in overnight Gaza strike, says IDF ||| geopolitical-shock ||| body:hamas place:gaza ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g071 India wants to be a chip powerhouse. What's standing in its way? |||  ||| cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g072 China's Copper Spread Flares Again in Warning of Tight Market ||| base-metals ||| cmd:copper cty:CN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g073 Stocks Slip as AI Trade Faces Scrutiny, Bonds Fall: Markets Wrap ||| ai-capex |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g074 India Private Banks Narrow Gap With State Lenders as Rates Rise ||| rbi-policy ||| cty:IN sec:IN050102 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g075 Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan |||  |||  ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g076 'Buying a fire extinguisher from the arsonists': Bankers fume about Big Tech's AI risk ||| ai-capex |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g077 [in] India, U.S. hold 'positive, forward-looking' discussions on trade pact ||| us-tariffs ||| cty:IN cty:US ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g078 [in] Commercial LPG prices hiked ₹20 per cylinder, ATF slashed ₹23.58 per litre ||| crude-oil ||| cmd:atf ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g079 [in] IIP growth surges to series-high of 13.2% in October 2026 on low-base effect ||| india-gdp |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g080 [in] Explained | Will new U.S. tariffs speed up India-U.S. trade deal talks? ||| us-tariffs ||| cty:IN cty:US ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g081 [in] The fiscal cost of cash-transfer schemes ||| union-budget |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g082 [in] Broad-based pressure on food prices continues: RBI Bulletin ||| india-cpi ||| cb:rbi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g083 [in] Air passenger services see 35% inflation in Q2; banking, securities transaction witness deflation ||| india-cpi |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g084 [in] Oil and gas production to pick up in 4-5 years as recent measures take effect, Petroleum Ministry says ||| crude-oil gas-lng ||| cmd:crude cmd:natgas ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g085 [in] OMCs achieve 0.08% biodiesel blending in H1, lower than target; cite feedstock shortage |||  ||| sec:IN030103 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g086 [in] India-U.S. trade deal signing will still 'take some time', says Commerce Secretary Rajesh Agrawal ||| us-tariffs ||| cty:IN cty:US ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g087 [in] Rising prices reflect government's economic mismanagement: Congress ||| india-cpi |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g088 [in] Export duty on diesel hiked ₹2.5/litre, ATF ₹1.5/litre, petrol remains nil ||| crude-oil union-budget ||| cmd:atf cmd:diesel cmd:petrol ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g089 Hong Kong Gold Exchange to admit mainland Chinese, overseas firms as associate members |||  ||| cmd:gold cty:CN cty:HK ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g090 Houthis strike landmark Saudi skyscraper and power plant as conflict escalates ||| geopolitical-shock ||| body:houthis cty:SA ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g091 Hamas confirms Israeli strike killed military chief in Gaza ||| geopolitical-shock ||| body:hamas cty:IL place:gaza ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g092 Responding to G20 snub, Zelensky expresses doubt over Trump's stance on Putin |||  ||| body:g20 per:donald-trump per:vladimir-putin ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g093 Trump demanded 50% cut of Nvidia China chip sales, Huang testifies ||| ai-capex ||| cty:CN per:donald-trump xco:nvidia ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g094 Taiwan Stocks Tumble 5% as Nvidia Reviews Chip Shipments ||| ai-capex ||| cty:TW xco:nvidia ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g095 U.S. stock index futures fall as markets weigh rate hike risks, Nvidia relief ||| us-fed ai-capex ||| cty:US xco:nvidia ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g096 Apple could build an App Store for AI agents |||  ||| xco:apple ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g097 Stock Futures Edge Higher Ahead of Historic 23-Hour Trading Launch and Fed Week ||| us-fed ||| cb:fed ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g098 Asia shares edge down, with wary eye on Nvidia ||| ai-capex ||| xco:nvidia ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g099 A higher-stakes Fed meeting, chip earnings, and more Nvidia fallout: What to watch this week ||| us-fed ai-capex ||| cb:fed xco:nvidia ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g100 Chinese tech giants rent banned Nvidia chips in US data centers as the loophole stays open ||| ai-capex ||| cty:CN cty:US xco:nvidia ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g101 Nvidia CEO Repeatedly Says "I Do Not Recall" to Congress |||  ||| xco:nvidia ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g102 DOJ investigates Alice Huang over potential foreign-agent violations |||  |||  ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g103 [in] [src:rbi-press] Auction of State Government Securities |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g104 [in] [src:rbi-press] Rate of interest on Government of India Floating Rate Bond 2031 |||  ||| cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g105 [in] [src:sebi-rss] Exemption Order in the matter of Kirloskar Industries Limited |||  ||| co:KIRLOSIND ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g106 [in] [src:sebi-rss] Review of threshold for unitholder approval for conversion of Private Listed InvIT into Public InvIT and Review of Framework related to InvITs ||| sebi-rules |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g107 [in] [src:sebi-rss] Settlement Order in the matter of Augusta Investments I Pte.Ltd., Marina IV LP and Marina V Holdings LP |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g108 [in] [src:pib-rss] Khelo India National Conclave for Sports Academies to be Held on December 8 |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g109 [src:fed-press] Minutes of the Board's discount rate meetings on October 19 and October 28, 2026 ||| us-fed |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g110 [src:fed-press] Federal Reserve Board issues enforcement action with former employee of First Security Bancorp |||  ||| cb:fed ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g111 [src:fed-press] Federal Reserve issues FOMC statement ||| us-fed ||| cb:fed ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g112 [src:fed-press] Federal Reserve Board releases results of the 2025 Survey of Consumer Finances |||  ||| cb:fed ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g113 [src:ustr-press] American Farmers, Manufacturers, and Producers Praise the Trump Administration's Proposed Tariff Action to Chart a More Sustainable Course for the World Economy ||| us-tariffs ||| cty:US per:donald-trump ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g114 [src:ustr-press] Serbia |||  |||  ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g115 [src:eia-today-in-energy] Oil flows through Middle East chokepoints increased in the third quarter ||| crude-oil shipping-chokepoints ||| cmd:crude place:middle-east ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g116 [src:eia-today-in-energy] Refineries have shifted production away from gasoline to middle distillates |||  ||| cmd:petrol ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g117 [src:eia-today-in-energy] U.S. natural gas inventories end injection season above normal levels ||| gas-lng ||| cmd:natgas cty:US ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g118 [src:eia-today-in-energy] EIA forecasts Alaskan crude oil production to grow 13% in 2027 ||| crude-oil ||| cmd:crude ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g119 [src:eia-today-in-energy] Hydropower generation in the Southwest fell to record lows this summer |||  |||  ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g120 [src:ecb-press] Philip R. Lane: The euro yield curve: 2026 versus 2019 |||  ||| cur:EUR ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g121 [src:ecb-press] Boris Vujčić: The AI opportunity for the euro area and the ECB |||  ||| cb:ecb cty:EU ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g122 Wall Street begins 23-hour trading |||  |||  ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g123 Gambian president wins third term in tight election |||  |||  ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g124 Crude palm oil futures rise on Bursa Malaysia as Indonesia curbs exports ||| palm-oil ||| cmd:palm-oil cty:ID cty:MY ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g125 [in] India cuts import duty on crude palm oil, soyoil to ease edible oil prices ||| palm-oil ||| cmd:edible-oil cmd:palm-oil cmd:soyoil cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g126 Brent crude climbs above $82 a barrel after OPEC+ extends output cuts ||| crude-oil opec ||| body:opec cmd:brent ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g127 Oil prices fall as US crude inventories build ||| crude-oil ||| cmd:crude cmd:wti ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g128 [in] Indian shooter wins gold at Asian Games |||  ||| cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g129 [in] Gold Cup final: India to face Japan on Sunday |||  ||| cty:IN cty:JP ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g130 [in] Gold rate today: yellow metal slips ₹600 on MCX as dollar firms ||| gold broad-dollar ||| cmd:gold co:MCX cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g131 [in] Monsoon session of Parliament to begin on July 21 |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g132 [in] IMD forecasts above-normal monsoon rainfall for 2027 ||| monsoon ||| body:imd ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g133 [in] Kharif sowing lags as rain deficit widens in central India ||| monsoon ||| cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g134 [in] Jio, Airtel announce mobile tariff hikes of up to 20% |||  ||| co:BHARTIARTL co:RELIANCE ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g135 Trump announces 25% tariffs on Indian goods from August 1 ||| us-tariffs ||| cty:IN per:donald-trump ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g136 EU imposes tariffs on Chinese electric vehicles |||  ||| cty:CN cty:EU ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g137 [in] Sun Pharma's Halol plant gets warning letter from USFDA ||| usfda ||| body:usfda co:SUNPHARMA ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g138 [in] USFDA issues Form 483 with three observations to Aurobindo Pharma unit ||| usfda ||| body:usfda co:AUROPHARMA ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g139 [in] Lupin gets USFDA nod for generic diabetes drug ||| usfda ||| body:usfda co:LUPIN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g140 [in] China curbs exports of key starting materials, Indian API makers face cost pressure ||| china-api ||| cty:CN cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g141 [in] Government extends PLI scheme for bulk drugs by two years ||| china-api |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g142 [in] NPCI launches new UPI API for developers |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g143 [in] Steel ministry seeks safeguard duty on cheap Chinese imports ||| china-steel ||| cmd:steel cty:CN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g144 Iron ore prices slide as China's steel output falls ||| china-steel ||| cmd:iron-ore cmd:steel cty:CN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g145 Copper hits record on LME as supply tightens ||| base-metals ||| body:lme cmd:copper ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g146 [in] Hindalco's aluminium output rises 8% in Q2 ||| base-metals ||| cmd:aluminium co:HINDALCO ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g147 [in] Indian exporters brace for EU carbon border tax from January ||| eu-cbam ||| cty:EU cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g148 Houthi attacks force ships away from Red Sea, container rates jump ||| shipping-chokepoints geopolitical-shock ||| body:houthis fac:wci place:red-sea ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g149 Freight rates on Asia-Europe route double in a month ||| shipping-chokepoints ||| cty:EU fac:wci ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g150 [in] FPIs pull out ₹12,000 crore from Indian equities in November ||| fpi-flows ||| cty:IN fac:fpi-flows ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g151 [in] FIIs turn net buyers for third straight session ||| fpi-flows ||| fac:fpi-flows ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g152 [in] Retail inflation eases to 0.25% in October on cheaper vegetables ||| india-cpi |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g153 US CPI rises 0.3% in November, core inflation steady |||  ||| cty:US ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g154 [in] India's GDP grows 8.2% in Q2, fastest in six quarters ||| india-gdp ||| cty:IN ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g155 China's economy grew 4.8% in third quarter |||  ||| cty:CN ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g156 [in] Fiscal deficit at 52% of full-year target by October ||| union-budget |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g157 [in] Union Budget 2027: Sitharaman raises capex to ₹12 lakh crore ||| union-budget ||| per:nirmala-sitharaman ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g158 Accenture cuts revenue guidance as clients pull back discretionary spending ||| it-peers ||| xco:accenture ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g159 Cognizant beats Q3 estimates, raises full-year outlook ||| it-peers ||| xco:cognizant ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g160 [in] TCS Q3 net profit rises 9% as deal wins grow ||| earnings-season ||| co:TCS ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g161 [in] Infosys shares fall after Q2 results miss estimates ||| earnings-season ||| co:INFY ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g162 Microsoft to spend $80 billion on AI data centres this year ||| ai-capex ||| xco:microsoft ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g163 Treasury yields climb as traders price fewer Fed cuts ||| us-yields us-fed ||| cb:fed fac:us10y ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g164 US 10-year yield hits 4.6%, highest since May ||| us-yields ||| fac:us10y ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g165 [in] Indian bond yields rise after RBI rate hike ||| rbi-policy ||| cb:rbi cty:IN fac:in10y ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g166 Dollar index slips to three-month low ahead of Fed meeting ||| broad-dollar us-fed ||| cb:fed fac:dxy ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g167 OPEC+ agrees to raise oil output from January ||| opec crude-oil ||| body:opec cmd:crude ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g168 [in] Qatar signs 20-year LNG supply deal with GAIL ||| gas-lng ||| cmd:lng co:GAIL cty:QA ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g169 [in] CNG prices hiked by ₹2 per kg in Delhi ||| gas-lng |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g170 Greenhouse gas emissions hit record, UN says |||  ||| body:un ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g171 Israel strikes Iranian nuclear sites; oil jumps 8% ||| geopolitical-shock crude-oil ||| cmd:crude cty:IL cty:IR ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g172 Russia launches massive missile attack on Ukraine's power grid ||| geopolitical-shock ||| cty:RU cty:UA ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g173 Trade war fears weigh on Asian markets ||| us-tariffs |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g174 [in] SEBI tightens F&O rules, raises contract size for index derivatives ||| sebi-rules ||| body:sebi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g175 [in] SEBI bars five entities for front-running |||  ||| body:sebi ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g176 [in] Bank sanctions ₹500 crore loan to Adani Ports |||  ||| co:ADANIPORTS ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g177 US imposes new sanctions on Russian oil producers ||| geopolitical-shock crude-oil ||| cmd:crude cty:RU cty:US ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g178 [in] Rupee hits record low of 93.5 against the dollar ||| rupee ||| cur:INR cur:USD ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g179 Pakistan rupee weakens past 300 per dollar |||  ||| cty:PK cur:PKR cur:USD ||| no ||| d:claude-592 e:claude-637 i:claude-637
-g180 [in] Petrol, diesel prices unchanged for 200th day ||| crude-oil ||| cmd:diesel cmd:petrol ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g181 MSCI India weight rises in emerging markets index review ||| fpi-flows ||| idx:MSCIEM idx:MSCIINDIA ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g182 [in] Sugar output seen down 8% on weak monsoon ||| monsoon ||| cmd:sugar ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g183 Nickel prices jump after Indonesia ore export curbs ||| base-metals ||| cmd:nickel cty:ID ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g184 [in] Strike by bank unions on Dec 16 against privatisation |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g185 Powell says Fed in no hurry to cut rates ||| us-fed ||| cb:fed per:jerome-powell ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g186 [in] Box office: war drama crosses ₹300 crore |||  |||  ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g187 [in] Budget airlines add 40 routes for winter schedule |||  ||| sec:IN020601 ||| yes ||| d:claude-592 e:claude-637 i:claude-637
-g188 [in] GST Council cuts rates on 30 items ||| union-budget ||| body:gst-council ||| yes ||| d:claude-592 e:claude-637 i:claude-637
+g001 [in] Rupee gains 14 paise to 92.89 against US dollar in early trade ||| rupee ||| cur:INR cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g002 [in] Sensex, Nifty open higher as IT stocks lead; Fed meet in focus ||| us-fed ||| cb:fed idx:NIF50 idx:SNSXSENSEX sec:IN0801 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g003 [in] Rupee poised for further support on US payrolls drop and RBI rate hike ||| rupee rbi-policy ||| cb:rbi cty:US cur:INR ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g004 [in] HealthQuad leads ₹105-cr funding in PathnSitu Biotechnologies |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g005 [in] Mutual Funds raise banking bets as credit growth, asset quality improve |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g006 [in] SEBI eases voting norms as private InvITs look to tap public markets ||| sebi-rules ||| body:sebi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g007 [in] Oil futures may stay under pressure next week amid geopolitical tensions: Analysts ||| crude-oil ||| cmd:crude ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g008 [in] Today's Gold Rate in India December 6: Gold prices steady in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur ||| gold ||| cmd:gold cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g009 [in] Seven IPOs to hit primary market next week to raise ₹6,000 crore |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g010 [in] Crude Check: Sideways trend may persist ||| crude-oil ||| cmd:crude ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g011 [in] Banks shrug off RBI's 50 bps hike, lead market recovery ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g012 [in] BIS moves to ban Rhenium, Tungsten in gold jewellery amid concerns over adulteration |||  ||| cmd:gold ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g013 [in] SEBI initiates prosecution against Avadhut Sathe Trading Academy |||  ||| body:sebi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g014 [in] More market hours, more questions: Is India ready? |||  ||| cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g015 [in] Veritas Finance IPO to open on December 9, price band set at ₹333–351 |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g016 [in] Shalimar Paints gets exchange nod for Infra.Market share swap |||  ||| co:SHALPAINTS ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g017 [in] Rupee falls 3 paise to close at 93 against US dollar after RBI policy decision ||| rupee rbi-policy ||| cb:rbi cur:INR cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g018 [in] Tata Sons row: RBI lays out virtues of listing, says will enforce rules as per laid-out statutes |||  ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g019 [in] Banks lift markets after RBI's surprise 50 bps rate hike ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g020 [in] Rupee gets immediate lift from RBI's rate surprise, traders look beyond initial reaction ||| rupee rbi-policy ||| cb:rbi cur:INR ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g021 [in] India's foreign exchange reserves fall below $700 billion in week ended November 27 ||| rupee ||| cty:IN fac:in-forex-reserves ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g022 [in] RBI's first outsized rate hike in 4 years drags Indian bonds lower ||| rbi-policy ||| cb:rbi cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g023 Ringgit Seen Extending Slide as Chip Curbs, Fed Worries Mount ||| us-fed ||| cb:fed cur:MYR ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g024 UK watchdogs to set out rules for tokenised markets by 2028 |||  ||| cty:GB ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g025 US markets week ahead: Federal Reserve rate decision, November inflation data, Broadcom results to drive Wall Street ||| us-fed ||| cb:fed cty:US ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g026 Emerging-Market Investors Are Getting Less Afraid of the Dollar ||| broad-dollar ||| cty:EM cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g027 [in] Gold price prediction: How Fed rate hike will affect gold rates in India? Impact on yellow metal decoded here ||| gold us-fed ||| cb:fed cmd:gold cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g028 [in] How Fed rate hike will affect Indian stock market? Impact on Sensex, Nifty decoded here ||| us-fed ||| cb:fed cty:IN idx:NIF50 idx:SNSXSENSEX ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g029 Bitcoin prices plunge below $42,000 for first time in 3 yrs on AI-driven threats; Standard Chartered cuts forecast |||  ||| cur:BTC ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g030 [in] Stock market outlook: US Fed meeting to FII flows - 5 factors that will dictate Sensex, Nifty next week ||| us-fed fpi-flows ||| cb:fed fac:fpi-flows idx:NIF50 idx:SNSXSENSEX ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g031 [in] Oil Firm With Indian Roots Is Quietly Building A Nigerian Empire |||  ||| cty:IN cty:NG ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g032 [in] Gold, Silver Rates Live Updates: Gold Prices Shine, Silver Slips; Check Rates In Mumbai, Delhi Chennai, Hyderabad ||| gold ||| cmd:gold cmd:silver ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g033 [in] ICICI Bank Vs HDFC Bank Vs Axis Bank: Morgan Stanley Sees Strong Earnings Growth Ahead |||  ||| co:AXISBANK co:HDFCBANK co:ICICIBANK xco:morgan-stanley ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g034 [in] Nipah Virus Scare: Telangana Issues Health Advisory; Check Symptoms, Precautions, Dos And Don'ts |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g035 Rupee, bonds to take cues from Fed rate call, portfolio flows ||| rupee us-fed fpi-flows ||| cb:fed cur:INR fac:fpi-flows ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g036 RBI Hikes Repo Rate to 6.00% as India Battles Broad-Based Inflation Pressures ||| rbi-policy india-cpi ||| cb:rbi cty:IN fac:in-repo ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g037 RBI Unveils New Omnibus Framework for Bank Bond Issuance in India |||  ||| cb:rbi cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g038 Union Bank, IDFC First eye cheaper dollar funding as RBI hedging facility nears expiry |||  ||| cb:rbi co:IDFCFIRSTB co:UNIONBANK cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g039 How far will RBI go? Banks divided on future rate action ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g040 [in] RBI raises repo rate to 6%, economists debate future tightening cycle and inflation forecasts ||| rbi-policy ||| cb:rbi fac:in-repo ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g041 [in] Currency Check | Rupee opens marginally higher at 92.94 per dollar ||| rupee ||| cur:INR cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g042 [in] Banks raise repo linked lending rates by 50 bps after RBI's December rate hike ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g043 RBI revises forex reserve rules for import hedges ||| rupee ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g044 Stock markets fall for second day; Sensex dives 852 points amid rising oil prices, RBI rate hike fears ||| crude-oil rbi-policy ||| cb:rbi cmd:crude idx:SNSXSENSEX ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g045 Rupee Defies Strong Dollar for Rare Third Time Since 2000, but Gains Fade ||| rupee broad-dollar ||| cur:INR cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g046 [in] Costlier EMIs, Better FDs: Decoding the RBI's 50 bps Hike ||| rbi-policy ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g047 [in] RBI's general-purpose bonds for banks to be costlier, carry refinancing risks: Experts |||  ||| cb:rbi sec:IN050102 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g048 [in] RBI's account aggregator expansion may help small businesses cross loan approval hurdle |||  ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g049 Rupee Remains Rangebound Amid Tighter Monetary Policy And Softer Crude Oil Prices ||| rupee crude-oil rbi-policy ||| cmd:crude cur:INR ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g050 Flipkart seeks RBI nod to hand its lending licence to PhonePe |||  ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g051 [in] Do not see inflation as a worry, Govt, RBI working to address it: FM Nirmala Sitharaman ||| india-cpi ||| cb:rbi per:nirmala-sitharaman ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g052 [in] Gold price crosses ₹1.30 lakh again despite RBI rate hike: Why bullion prices are rising ||| gold rbi-policy ||| cb:rbi cmd:gold ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g053 RBI sees no major impact of 50 bps rate hike on GDP growth: Governor Malhotra ||| rbi-policy india-gdp ||| cb:rbi per:sanjay-malhotra ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g054 [in] RBI raises FY27 GDP growth forecast to 7.5% from 7.1% on economic resilience ||| rbi-policy india-gdp ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g055 Razorpay discloses Rs 58 crore security losses |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g056 'Policy Error' to 'More to Come' - Here's what economists said after Friday's RBI rate hike ||| rbi-policy ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g057 Speed, candour and trust: Inside Sanjay Malhotra's two years at RBI |||  ||| cb:rbi per:sanjay-malhotra ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g058 Real Estate Braces For Higher Borrowing Costs After RBI's 50 Bps Repo Rate Hike ||| rbi-policy ||| cb:rbi fac:in-repo sec:IN0205 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g059 RBI Freezes Withdrawals at Nirmal UCB; Manmode Family in Focus |||  ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g060 AEPC seeks policy support as RBI raises repo rate ||| rbi-policy ||| cb:rbi fac:in-repo ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g061 Rupee report: Weekly rupee-dollar parity |||  ||| cur:INR fac:usdinr ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g062 Iran war live: US says F-16 downed near Hormuz hit by another US aircraft ||| geopolitical-shock shipping-chokepoints ||| cty:IR cty:US place:hormuz ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g063 Trump calls for 'giant' rate cut ahead of Federal Reserve meeting ||| us-fed ||| cb:fed per:donald-trump ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g064 Pakistan says huge car bomb used in mine attack, blames India ||| geopolitical-shock ||| cty:IN cty:PK ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g065 Houthi drone strikes iconic Riyadh tower ||| geopolitical-shock ||| body:houthis cty:SA ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g066 Surfer dies in shark attack in eastern Australia |||  ||| cty:AU ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g067 US military executes Fort Hood attacker by firing squad |||  ||| cty:US ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g068 Hezbollah says it is launching political campaign to defend its existence |||  ||| body:hezbollah ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g069 Highway tunnel fire in China kills 26, state media reports |||  ||| cty:CN ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g070 Hamas military chief killed in overnight Gaza strike, says IDF ||| geopolitical-shock ||| body:hamas place:gaza ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g071 India wants to be a chip powerhouse. What's standing in its way? |||  ||| cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g072 China's Copper Spread Flares Again in Warning of Tight Market ||| base-metals ||| cmd:copper cty:CN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g073 Stocks Slip as AI Trade Faces Scrutiny, Bonds Fall: Markets Wrap ||| ai-capex |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g074 India Private Banks Narrow Gap With State Lenders as Rates Rise ||| rbi-policy ||| cty:IN sec:IN050102 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g075 Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan |||  |||  ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g076 'Buying a fire extinguisher from the arsonists': Bankers fume about Big Tech's AI risk ||| ai-capex |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g077 [in] India, U.S. hold 'positive, forward-looking' discussions on trade pact ||| us-tariffs ||| cty:IN cty:US ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g078 [in] Commercial LPG prices hiked ₹20 per cylinder, ATF slashed ₹23.58 per litre ||| crude-oil ||| cmd:atf ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g079 [in] IIP growth surges to series-high of 13.2% in October 2026 on low-base effect ||| india-gdp |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g080 [in] Explained | Will new U.S. tariffs speed up India-U.S. trade deal talks? ||| us-tariffs ||| cty:IN cty:US ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g081 [in] The fiscal cost of cash-transfer schemes ||| union-budget |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g082 [in] Broad-based pressure on food prices continues: RBI Bulletin ||| india-cpi ||| cb:rbi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g083 [in] Air passenger services see 35% inflation in Q2; banking, securities transaction witness deflation ||| india-cpi |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g084 [in] Oil and gas production to pick up in 4-5 years as recent measures take effect, Petroleum Ministry says ||| crude-oil gas-lng ||| cmd:crude cmd:natgas ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g085 [in] OMCs achieve 0.08% biodiesel blending in H1, lower than target; cite feedstock shortage |||  ||| sec:IN030103 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g086 [in] India-U.S. trade deal signing will still 'take some time', says Commerce Secretary Rajesh Agrawal ||| us-tariffs ||| cty:IN cty:US ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g087 [in] Rising prices reflect government's economic mismanagement: Congress ||| india-cpi |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g088 [in] Export duty on diesel hiked ₹2.5/litre, ATF ₹1.5/litre, petrol remains nil ||| crude-oil union-budget ||| cmd:atf cmd:diesel cmd:petrol ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g089 Hong Kong Gold Exchange to admit mainland Chinese, overseas firms as associate members |||  ||| cmd:gold cty:CN cty:HK ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g090 Houthis strike landmark Saudi skyscraper and power plant as conflict escalates ||| geopolitical-shock ||| body:houthis cty:SA ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g091 Hamas confirms Israeli strike killed military chief in Gaza ||| geopolitical-shock ||| body:hamas cty:IL place:gaza ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g092 Responding to G20 snub, Zelensky expresses doubt over Trump's stance on Putin |||  ||| body:g20 per:donald-trump per:vladimir-putin ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g093 Trump demanded 50% cut of Nvidia China chip sales, Huang testifies ||| ai-capex ||| cty:CN per:donald-trump xco:nvidia ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g094 Taiwan Stocks Tumble 5% as Nvidia Reviews Chip Shipments ||| ai-capex ||| cty:TW xco:nvidia ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g095 U.S. stock index futures fall as markets weigh rate hike risks, Nvidia relief ||| us-fed ai-capex ||| cty:US xco:nvidia ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g096 Apple could build an App Store for AI agents |||  ||| xco:apple ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g097 Stock Futures Edge Higher Ahead of Historic 23-Hour Trading Launch and Fed Week ||| us-fed ||| cb:fed ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g098 Asia shares edge down, with wary eye on Nvidia ||| ai-capex ||| xco:nvidia ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g099 A higher-stakes Fed meeting, chip earnings, and more Nvidia fallout: What to watch this week ||| us-fed ai-capex ||| cb:fed xco:nvidia ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g100 Chinese tech giants rent banned Nvidia chips in US data centers as the loophole stays open ||| ai-capex ||| cty:CN cty:US xco:nvidia ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g101 Nvidia CEO Repeatedly Says "I Do Not Recall" to Congress |||  ||| xco:nvidia ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g102 DOJ investigates Alice Huang over potential foreign-agent violations |||  |||  ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g103 [in] [src:rbi-press] Auction of State Government Securities |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g104 [in] [src:rbi-press] Rate of interest on Government of India Floating Rate Bond 2031 |||  ||| cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g105 [in] [src:sebi-rss] Exemption Order in the matter of Kirloskar Industries Limited |||  ||| co:KIRLOSIND ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g106 [in] [src:sebi-rss] Review of threshold for unitholder approval for conversion of Private Listed InvIT into Public InvIT and Review of Framework related to InvITs ||| sebi-rules |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g107 [in] [src:sebi-rss] Settlement Order in the matter of Augusta Investments I Pte.Ltd., Marina IV LP and Marina V Holdings LP |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g108 [in] [src:pib-rss] Khelo India National Conclave for Sports Academies to be Held on December 8 |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g109 [src:fed-press] Minutes of the Board's discount rate meetings on October 19 and October 28, 2026 ||| us-fed |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g110 [src:fed-press] Federal Reserve Board issues enforcement action with former employee of First Security Bancorp |||  ||| cb:fed ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g111 [src:fed-press] Federal Reserve issues FOMC statement ||| us-fed ||| cb:fed ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g112 [src:fed-press] Federal Reserve Board releases results of the 2025 Survey of Consumer Finances |||  ||| cb:fed ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g113 [src:ustr-press] American Farmers, Manufacturers, and Producers Praise the Trump Administration's Proposed Tariff Action to Chart a More Sustainable Course for the World Economy ||| us-tariffs ||| cty:US per:donald-trump ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g114 [src:ustr-press] Serbia |||  |||  ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g115 [src:eia-today-in-energy] Oil flows through Middle East chokepoints increased in the third quarter ||| crude-oil shipping-chokepoints ||| cmd:crude place:middle-east ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g116 [src:eia-today-in-energy] Refineries have shifted production away from gasoline to middle distillates |||  ||| cmd:petrol ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g117 [src:eia-today-in-energy] U.S. natural gas inventories end injection season above normal levels ||| gas-lng ||| cmd:natgas cty:US ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g118 [src:eia-today-in-energy] EIA forecasts Alaskan crude oil production to grow 13% in 2027 ||| crude-oil ||| cmd:crude ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g119 [src:eia-today-in-energy] Hydropower generation in the Southwest fell to record lows this summer |||  |||  ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g120 [src:ecb-press] Philip R. Lane: The euro yield curve: 2026 versus 2019 |||  ||| cur:EUR ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g121 [src:ecb-press] Boris Vujčić: The AI opportunity for the euro area and the ECB |||  ||| cb:ecb cty:EU ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g122 Wall Street begins 23-hour trading |||  |||  ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g123 Gambian president wins third term in tight election |||  |||  ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g124 Crude palm oil futures rise on Bursa Malaysia as Indonesia curbs exports ||| palm-oil ||| cmd:palm-oil cty:ID cty:MY ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g125 [in] India cuts import duty on crude palm oil, soyoil to ease edible oil prices ||| palm-oil ||| cmd:edible-oil cmd:palm-oil cmd:soyoil cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g126 Brent crude climbs above $82 a barrel after OPEC+ extends output cuts ||| crude-oil opec ||| body:opec cmd:brent ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g127 Oil prices fall as US crude inventories build ||| crude-oil ||| cmd:crude cmd:wti ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g128 [in] Indian shooter wins gold at Asian Games |||  ||| cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g129 [in] Gold Cup final: India to face Japan on Sunday |||  ||| cty:IN cty:JP ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g130 [in] Gold rate today: yellow metal slips ₹600 on MCX as dollar firms ||| gold broad-dollar ||| cmd:gold co:MCX cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g131 [in] Monsoon session of Parliament to begin on July 21 |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g132 [in] IMD forecasts above-normal monsoon rainfall for 2027 ||| monsoon ||| body:imd ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g133 [in] Kharif sowing lags as rain deficit widens in central India ||| monsoon ||| cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g134 [in] Jio, Airtel announce mobile tariff hikes of up to 20% |||  ||| co:BHARTIARTL co:RELIANCE ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g135 Trump announces 25% tariffs on Indian goods from August 1 ||| us-tariffs ||| cty:IN per:donald-trump ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g136 EU imposes tariffs on Chinese electric vehicles |||  ||| cty:CN cty:EU ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g137 [in] Sun Pharma's Halol plant gets warning letter from USFDA ||| usfda ||| body:usfda co:SUNPHARMA ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g138 [in] USFDA issues Form 483 with three observations to Aurobindo Pharma unit ||| usfda ||| body:usfda co:AUROPHARMA ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g139 [in] Lupin gets USFDA nod for generic diabetes drug ||| usfda ||| body:usfda co:LUPIN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g140 [in] China curbs exports of key starting materials, Indian API makers face cost pressure ||| china-api ||| cty:CN cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g141 [in] Government extends PLI scheme for bulk drugs by two years ||| china-api |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g142 [in] NPCI launches new UPI API for developers |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g143 [in] Steel ministry seeks safeguard duty on cheap Chinese imports ||| china-steel ||| cmd:steel cty:CN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g144 Iron ore prices slide as China's steel output falls ||| china-steel ||| cmd:iron-ore cmd:steel cty:CN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g145 Copper hits record on LME as supply tightens ||| base-metals ||| body:lme cmd:copper ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g146 [in] Hindalco's aluminium output rises 8% in Q2 ||| base-metals ||| cmd:aluminium co:HINDALCO ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g147 [in] Indian exporters brace for EU carbon border tax from January ||| eu-cbam ||| cty:EU cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g148 Houthi attacks force ships away from Red Sea, container rates jump ||| shipping-chokepoints geopolitical-shock ||| body:houthis fac:wci place:red-sea ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g149 Freight rates on Asia-Europe route double in a month ||| shipping-chokepoints ||| cty:EU fac:wci ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g150 [in] FPIs pull out ₹12,000 crore from Indian equities in November ||| fpi-flows ||| cty:IN fac:fpi-flows ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g151 [in] FIIs turn net buyers for third straight session ||| fpi-flows ||| fac:fpi-flows ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g152 [in] Retail inflation eases to 0.25% in October on cheaper vegetables ||| india-cpi |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g153 US CPI rises 0.3% in November, core inflation steady |||  ||| cty:US ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g154 [in] India's GDP grows 8.2% in Q2, fastest in six quarters ||| india-gdp ||| cty:IN ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g155 China's economy grew 4.8% in third quarter |||  ||| cty:CN ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g156 [in] Fiscal deficit at 52% of full-year target by October ||| union-budget |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g157 [in] Union Budget 2027: Sitharaman raises capex to ₹12 lakh crore ||| union-budget ||| per:nirmala-sitharaman ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g158 Accenture cuts revenue guidance as clients pull back discretionary spending ||| it-peers ||| xco:accenture ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g159 Cognizant beats Q3 estimates, raises full-year outlook ||| it-peers ||| xco:cognizant ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g160 [in] TCS Q3 net profit rises 9% as deal wins grow ||| earnings-season ||| co:TCS ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g161 [in] Infosys shares fall after Q2 results miss estimates ||| earnings-season ||| co:INFY ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g162 Microsoft to spend $80 billion on AI data centres this year ||| ai-capex ||| xco:microsoft ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g163 Treasury yields climb as traders price fewer Fed cuts ||| us-yields us-fed ||| cb:fed fac:us10y ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g164 US 10-year yield hits 4.6%, highest since May ||| us-yields ||| fac:us10y ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g165 [in] Indian bond yields rise after RBI rate hike ||| rbi-policy ||| cb:rbi cty:IN fac:in10y ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g166 Dollar index slips to three-month low ahead of Fed meeting ||| broad-dollar us-fed ||| cb:fed fac:dxy ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g167 OPEC+ agrees to raise oil output from January ||| opec crude-oil ||| body:opec cmd:crude ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g168 [in] Qatar signs 20-year LNG supply deal with GAIL ||| gas-lng ||| cmd:lng co:GAIL cty:QA ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g169 [in] CNG prices hiked by ₹2 per kg in Delhi ||| gas-lng |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g170 Greenhouse gas emissions hit record, UN says |||  ||| body:un ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g171 Israel strikes Iranian nuclear sites; oil jumps 8% ||| geopolitical-shock crude-oil ||| cmd:crude cty:IL cty:IR ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g172 Russia launches massive missile attack on Ukraine's power grid ||| geopolitical-shock ||| cty:RU cty:UA ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g173 Trade war fears weigh on Asian markets ||| us-tariffs |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g174 [in] SEBI tightens F&O rules, raises contract size for index derivatives ||| sebi-rules ||| body:sebi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g175 [in] SEBI bars five entities for front-running |||  ||| body:sebi ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g176 [in] Bank sanctions ₹500 crore loan to Adani Ports |||  ||| co:ADANIPORTS ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g177 US imposes new sanctions on Russian oil producers ||| geopolitical-shock crude-oil ||| cmd:crude cty:RU cty:US ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g178 [in] Rupee hits record low of 93.5 against the dollar ||| rupee ||| cur:INR cur:USD ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g179 Pakistan rupee weakens past 300 per dollar |||  ||| cty:PK cur:PKR cur:USD ||| no ||| d:auto-592 e:auto-637 i:auto-637
+g180 [in] Petrol, diesel prices unchanged for 200th day ||| crude-oil ||| cmd:diesel cmd:petrol ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g181 MSCI India weight rises in emerging markets index review ||| fpi-flows ||| idx:MSCIEM idx:MSCIINDIA ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g182 [in] Sugar output seen down 8% on weak monsoon ||| monsoon ||| cmd:sugar ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g183 Nickel prices jump after Indonesia ore export curbs ||| base-metals ||| cmd:nickel cty:ID ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g184 [in] Strike by bank unions on Dec 16 against privatisation |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g185 Powell says Fed in no hurry to cut rates ||| us-fed ||| cb:fed per:jerome-powell ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g186 [in] Box office: war drama crosses ₹300 crore |||  |||  ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g187 [in] Budget airlines add 40 routes for winter schedule |||  ||| sec:IN020601 ||| yes ||| d:auto-592 e:auto-637 i:auto-637
+g188 [in] GST Council cuts rates on 30 items ||| union-budget ||| body:gst-council ||| yes ||| d:auto-592 e:auto-637 i:auto-637
 # ------------------------------------------------------------ from Part 2's held-out set (headlines_heldout.txt): entities labelled for task #569
-g189 Tata Chemicals soda ash prices fall on Chinese supply |||  ||| co:TATACHEM cty:CN ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g190 Tata Consumer Products buys Capital Foods |||  ||| co:TATACONSUM ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g191 Hindustan Unilver posts weak quarter as soap prices fall |||  ||| co:HINDUNILVR ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g192 Kotak Mahindra Bnak shares slide after RBI curbs |||  ||| cb:rbi co:KOTAKBANK ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g193 Bharti Airtel and Vodafone Idea raise tariffs |||  ||| co:BHARTIARTL co:IDEA ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g194 Sun Pharmaceutical Industries to buy US firm Checkpoint |||  ||| co:SUNPHARMA cty:US ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g195 Wipro, Infosys, TCS fall as US visa fee rises |||  ||| co:INFY co:TCS co:WIPRO cty:US ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g196 Adani Total Gas cuts CNG prices in Ahmedabad ||| gas-lng ||| co:ATGL ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g197 Adani Energy Solutions wins transmission project |||  ||| co:ADANIENSOL ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g198 NHPC commissions Subansiri hydro unit |||  ||| co:NHPC ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g199 REC and PFC shares rise on lending growth |||  ||| co:PFC co:RECLTD ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g200 IREDA raises Rs 2,000 crore through bonds |||  ||| co:IREDA ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g201 Hindustan Copper raises output as copper prices climb ||| base-metals ||| cmd:copper co:HINDCOPPER ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g202 National Aluminium's profit jumps on alumina prices ||| base-metals ||| co:NATIONALUM ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g203 Tata Communications signs AI cloud deal |||  ||| co:TATACOMM ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g204 Zee Entertainment shares fall after merger talks end |||  ||| co:ZEEL ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g205 PVR Inox opens 20 new screens |||  ||| co:PVRINOX ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g206 Jubilant FoodWorks same-store sales grow 5% |||  ||| co:JUBLFOOD ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g207 Page Industries posts higher profit on Jockey demand |||  ||| co:PAGEIND ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g208 Pidilite Industries raises Fevicol prices |||  ||| co:PIDILITIND ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g209 Berger Paints volume growth slows |||  ||| co:BERGEPAINT ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g210 Torrent Pharma to acquire JB Chemicals |||  ||| co:JBCHEPHARM co:TORNTPHARM ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g211 Mankind Pharma completes Bharat Serums buy |||  ||| co:MANKIND ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g212 Alkem Laboratories gets USFDA nod ||| usfda ||| body:usfda co:ALKEM ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g213 Container Corporation of India volumes rise |||  ||| co:CONCOR ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g214 Shriram Finance AUM crosses Rs 2.5 lakh crore |||  ||| co:SHRIRAMFIN ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g215 Bajaj Housing Finance shares jump on debut |||  ||| co:BAJAJHFL ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g216 Union Bank of India cuts MCLR |||  ||| co:UNIONBANK ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g217 Indian Overseas Bank Q2 profit rises 30% ||| earnings-season ||| co:IOB ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g218 Gujarat Gas volumes rise as industrial demand recovers |||  |||  ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g219 Petronet LNG to expand Dahej terminal |||  ||| co:PETRONET ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g220 Indraprastha Gas cuts CNG price in Delhi ||| gas-lng ||| co:IGL ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g221 Reliance Jio files draft papers for IPO |||  ||| co:RELIANCE ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g222 Jio Platforms adds 8 million users |||  ||| co:RELIANCE ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g223 Oberoi Realty sells homes worth Rs 1,500 crore |||  ||| co:OBEROIRLTY ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g224 Prestige Estates launches Bengaluru project |||  ||| co:PRESTIGE ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g225 Phoenix Mills rental income rises 15% |||  ||| co:PHOENIXLTD ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g226 Ola Electric shares fall as market share drops |||  ||| co:OLAELEC ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g227 Exide Industries starts lithium cell plant |||  ||| cmd:lithium co:EXIDEIND ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g228 Amara Raja Energy to make lithium cells in Telangana |||  ||| cmd:lithium co:ARE&M ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g229 Fed's Waller backs another rate cut ||| us-fed ||| cb:fed ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g230 Bank of Canada holds rates at 2.25% |||  ||| cb:boc ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g231 Reserve Bank of Australia raises rates |||  ||| cb:rba ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g232 Chinese yuan weakens past 7.3 per dollar |||  ||| cur:CNY cur:USD ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g233 Euro zone growth stalls in third quarter |||  ||| cty:EU ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g234 Brazil's real slides as fiscal worries mount |||  ||| cty:BR cur:BRL ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g235 South Korea's exports to US fall on tariffs ||| us-tariffs ||| cty:KR cty:US ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g236 Vietnam overtakes China in US furniture imports |||  ||| cty:CN cty:US cty:VN ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g237 Indonesia bans bauxite exports ||| base-metals ||| cty:ID ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g238 Mexico raises tariffs on Chinese cars |||  ||| cty:CN cty:MX ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g239 Platinum prices hit 10-year high |||  ||| cmd:platinum ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g240 Cardamom prices rise in Kerala auctions |||  ||| cmd:cardamom ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g241 Mentha oil futures fall on MCX |||  ||| cmd:menthaoil ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g242 Crude palm oil imports by India jump 30% ||| palm-oil ||| cmd:palm-oil cty:IN ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g243 Natural gas futures climb on cold forecast ||| gas-lng ||| cmd:natgas ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g244 Silver futures on MCX cross Rs 1.5 lakh per kg |||  ||| cmd:silver ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g245 Jerome Powell says job market is cooling ||| us-fed ||| per:jerome-powell ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g246 Scott Bessent says US-China deal near ||| us-tariffs ||| cty:CN cty:US per:scott-bessent ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g247 Elon Musk's xAI raises $20 billion ||| ai-capex ||| per:elon-musk ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g248 Sanjay Malhotra says RBI watching rupee closely ||| rupee ||| cb:rbi cur:INR per:sanjay-malhotra ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g249 Shaktikanta Das joins PMO as principal secretary |||  ||| per:shaktikanta-das ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g250 Nvidia's Jensen Huang visits India |||  ||| cty:IN per:jensen-huang xco:nvidia ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g251 Intel cuts 15% of staff |||  ||| xco:intel ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g252 Qualcomm opens chip design centre in Chennai |||  ||| xco:qualcomm ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g253 Sony to spin off financial arm |||  ||| xco:sony ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g254 Volkswagen recalls 200,000 cars |||  ||| xco:volkswagen ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g255 Netflix raises prices in India |||  ||| cty:IN xco:netflix ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g256 Saudi Aramco cuts January prices for Asia ||| crude-oil ||| xco:aramco ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g257 Rio Tinto to invest in Guinea iron ore mine |||  ||| cmd:iron-ore xco:rio-tinto ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g258 Nifty Midcap 100 hits record |||  ||| idx:NIFMID100 ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g259 Nifty Bank index falls 1% |||  ||| idx:NIFBAN ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g260 Sensex, Nifty snap four-day losing streak |||  ||| idx:NIF50 idx:SNSXSENSEX ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g261 Shanghai Composite rises on stimulus hopes |||  ||| idx:shanghai ||| no ||| d:claude-637 e:claude-569 i:claude-637
-g262 Brent jumps after OPEC+ surprises with output cut ||| crude-oil opec ||| body:opec cmd:brent ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g263 Red Sea attacks push up freight rates ||| shipping-chokepoints ||| fac:wci place:red-sea ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g264 Strait of Hormuz tanker traffic falls ||| shipping-chokepoints ||| place:hormuz ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g265 Ukraine drone strikes hit Russian refineries ||| geopolitical-shock ||| cty:RU cty:UA ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g266 NSE gets SEBI nod for IPO |||  ||| body:nse body:sebi ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g267 LIC Housing Finance cuts home loan rates |||  ||| co:LICHSGFIN ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g268 Coal India's subsidiary BCCL files for IPO |||  ||| co:COALINDIA ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g269 Titan of industry Ratan Tata remembered |||  |||  ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g270 Oil and gas stocks rise as crude climbs ||| crude-oil ||| cmd:crude sec:IN0301 ||| yes ||| d:claude-637 e:claude-569 i:claude-637
-g271 Bank stocks gain as RBI cuts rates ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:claude-637 e:claude-569 i:claude-637
+g189 Tata Chemicals soda ash prices fall on Chinese supply |||  ||| co:TATACHEM cty:CN ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g190 Tata Consumer Products buys Capital Foods |||  ||| co:TATACONSUM ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g191 Hindustan Unilver posts weak quarter as soap prices fall |||  ||| co:HINDUNILVR ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g192 Kotak Mahindra Bnak shares slide after RBI curbs |||  ||| cb:rbi co:KOTAKBANK ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g193 Bharti Airtel and Vodafone Idea raise tariffs |||  ||| co:BHARTIARTL co:IDEA ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g194 Sun Pharmaceutical Industries to buy US firm Checkpoint |||  ||| co:SUNPHARMA cty:US ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g195 Wipro, Infosys, TCS fall as US visa fee rises |||  ||| co:INFY co:TCS co:WIPRO cty:US ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g196 Adani Total Gas cuts CNG prices in Ahmedabad ||| gas-lng ||| co:ATGL ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g197 Adani Energy Solutions wins transmission project |||  ||| co:ADANIENSOL ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g198 NHPC commissions Subansiri hydro unit |||  ||| co:NHPC ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g199 REC and PFC shares rise on lending growth |||  ||| co:PFC co:RECLTD ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g200 IREDA raises Rs 2,000 crore through bonds |||  ||| co:IREDA ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g201 Hindustan Copper raises output as copper prices climb ||| base-metals ||| cmd:copper co:HINDCOPPER ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g202 National Aluminium's profit jumps on alumina prices ||| base-metals ||| co:NATIONALUM ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g203 Tata Communications signs AI cloud deal |||  ||| co:TATACOMM ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g204 Zee Entertainment shares fall after merger talks end |||  ||| co:ZEEL ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g205 PVR Inox opens 20 new screens |||  ||| co:PVRINOX ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g206 Jubilant FoodWorks same-store sales grow 5% |||  ||| co:JUBLFOOD ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g207 Page Industries posts higher profit on Jockey demand |||  ||| co:PAGEIND ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g208 Pidilite Industries raises Fevicol prices |||  ||| co:PIDILITIND ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g209 Berger Paints volume growth slows |||  ||| co:BERGEPAINT ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g210 Torrent Pharma to acquire JB Chemicals |||  ||| co:JBCHEPHARM co:TORNTPHARM ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g211 Mankind Pharma completes Bharat Serums buy |||  ||| co:MANKIND ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g212 Alkem Laboratories gets USFDA nod ||| usfda ||| body:usfda co:ALKEM ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g213 Container Corporation of India volumes rise |||  ||| co:CONCOR ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g214 Shriram Finance AUM crosses Rs 2.5 lakh crore |||  ||| co:SHRIRAMFIN ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g215 Bajaj Housing Finance shares jump on debut |||  ||| co:BAJAJHFL ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g216 Union Bank of India cuts MCLR |||  ||| co:UNIONBANK ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g217 Indian Overseas Bank Q2 profit rises 30% ||| earnings-season ||| co:IOB ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g218 Gujarat Gas volumes rise as industrial demand recovers |||  |||  ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g219 Petronet LNG to expand Dahej terminal |||  ||| co:PETRONET ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g220 Indraprastha Gas cuts CNG price in Delhi ||| gas-lng ||| co:IGL ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g221 Reliance Jio files draft papers for IPO |||  ||| co:RELIANCE ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g222 Jio Platforms adds 8 million users |||  ||| co:RELIANCE ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g223 Oberoi Realty sells homes worth Rs 1,500 crore |||  ||| co:OBEROIRLTY ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g224 Prestige Estates launches Bengaluru project |||  ||| co:PRESTIGE ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g225 Phoenix Mills rental income rises 15% |||  ||| co:PHOENIXLTD ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g226 Ola Electric shares fall as market share drops |||  ||| co:OLAELEC ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g227 Exide Industries starts lithium cell plant |||  ||| cmd:lithium co:EXIDEIND ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g228 Amara Raja Energy to make lithium cells in Telangana |||  ||| cmd:lithium co:ARE&M ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g229 Fed's Waller backs another rate cut ||| us-fed ||| cb:fed ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g230 Bank of Canada holds rates at 2.25% |||  ||| cb:boc ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g231 Reserve Bank of Australia raises rates |||  ||| cb:rba ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g232 Chinese yuan weakens past 7.3 per dollar |||  ||| cur:CNY cur:USD ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g233 Euro zone growth stalls in third quarter |||  ||| cty:EU ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g234 Brazil's real slides as fiscal worries mount |||  ||| cty:BR cur:BRL ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g235 South Korea's exports to US fall on tariffs ||| us-tariffs ||| cty:KR cty:US ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g236 Vietnam overtakes China in US furniture imports |||  ||| cty:CN cty:US cty:VN ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g237 Indonesia bans bauxite exports ||| base-metals ||| cty:ID ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g238 Mexico raises tariffs on Chinese cars |||  ||| cty:CN cty:MX ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g239 Platinum prices hit 10-year high |||  ||| cmd:platinum ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g240 Cardamom prices rise in Kerala auctions |||  ||| cmd:cardamom ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g241 Mentha oil futures fall on MCX |||  ||| cmd:menthaoil ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g242 Crude palm oil imports by India jump 30% ||| palm-oil ||| cmd:palm-oil cty:IN ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g243 Natural gas futures climb on cold forecast ||| gas-lng ||| cmd:natgas ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g244 Silver futures on MCX cross Rs 1.5 lakh per kg |||  ||| cmd:silver ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g245 Jerome Powell says job market is cooling ||| us-fed ||| per:jerome-powell ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g246 Scott Bessent says US-China deal near ||| us-tariffs ||| cty:CN cty:US per:scott-bessent ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g247 Elon Musk's xAI raises $20 billion ||| ai-capex ||| per:elon-musk ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g248 Sanjay Malhotra says RBI watching rupee closely ||| rupee ||| cb:rbi cur:INR per:sanjay-malhotra ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g249 Shaktikanta Das joins PMO as principal secretary |||  ||| per:shaktikanta-das ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g250 Nvidia's Jensen Huang visits India |||  ||| cty:IN per:jensen-huang xco:nvidia ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g251 Intel cuts 15% of staff |||  ||| xco:intel ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g252 Qualcomm opens chip design centre in Chennai |||  ||| xco:qualcomm ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g253 Sony to spin off financial arm |||  ||| xco:sony ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g254 Volkswagen recalls 200,000 cars |||  ||| xco:volkswagen ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g255 Netflix raises prices in India |||  ||| cty:IN xco:netflix ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g256 Saudi Aramco cuts January prices for Asia ||| crude-oil ||| xco:aramco ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g257 Rio Tinto to invest in Guinea iron ore mine |||  ||| cmd:iron-ore xco:rio-tinto ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g258 Nifty Midcap 100 hits record |||  ||| idx:NIFMID100 ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g259 Nifty Bank index falls 1% |||  ||| idx:NIFBAN ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g260 Sensex, Nifty snap four-day losing streak |||  ||| idx:NIF50 idx:SNSXSENSEX ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g261 Shanghai Composite rises on stimulus hopes |||  ||| idx:shanghai ||| no ||| d:auto-637 e:auto-569 i:auto-637
+g262 Brent jumps after OPEC+ surprises with output cut ||| crude-oil opec ||| body:opec cmd:brent ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g263 Red Sea attacks push up freight rates ||| shipping-chokepoints ||| fac:wci place:red-sea ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g264 Strait of Hormuz tanker traffic falls ||| shipping-chokepoints ||| place:hormuz ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g265 Ukraine drone strikes hit Russian refineries ||| geopolitical-shock ||| cty:RU cty:UA ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g266 NSE gets SEBI nod for IPO |||  ||| body:nse body:sebi ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g267 LIC Housing Finance cuts home loan rates |||  ||| co:LICHSGFIN ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g268 Coal India's subsidiary BCCL files for IPO |||  ||| co:COALINDIA ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g269 Titan of industry Ratan Tata remembered |||  |||  ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g270 Oil and gas stocks rise as crude climbs ||| crude-oil ||| cmd:crude sec:IN0301 ||| yes ||| d:auto-637 e:auto-569 i:auto-637
+g271 Bank stocks gain as RBI cuts rates ||| rbi-policy ||| cb:rbi sec:IN050102 ||| yes ||| d:auto-637 e:auto-569 i:auto-637
 # ------------------------------------------------------------ recorded feeds of 6-7 Dec 2026 (tests/fixtures/world/*.xml), new for task #637
-g272 [in] [src:rbi-press] Auction of 91-Day, 182-Day and 364-Day Treasury Bills |||  |||  ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g273 [in] [src:rbi-press] RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026 |||  ||| cb:rbi ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g274 [src:fed-press] Minutes of the Federal Open Market Committee, October 27-28, 2026 ||| us-fed ||| cb:fed ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g275 [src:fed-press] Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027 |||  ||| cb:fed ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g276 [src:ecb-press] ECB Consumer Expectations Survey results – October 2026 |||  ||| cb:ecb ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g277 [src:ecb-press] ECB and Sveriges Riksbank conclude agreement for Sweden to join T2 |||  ||| cb:ecb cty:SE ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g278 [src:boe-news] Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes |||  |||  ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g279 [src:boe-news] The Bank of England, the Monetary Authority of Singapore, and the Bank of Thailand: Project Meridian FX APAC |||  ||| cb:boe cb:mas cty:TH ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g280 [src:ustr-press] Readout of First Meeting of the Agricultural Working Group Under the Framework of the U.S.-China Board of Trade ||| us-tariffs ||| cty:CN cty:US ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g281 [src:wto-news] Brazil requests dispute panel regarding additional duties imposed by the United States ||| us-tariffs ||| cty:BR cty:US ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g282 [src:eia-today-in-energy] U.S. crude oil imports from Venezuela in July were highest since 2017 ||| crude-oil ||| cmd:crude cty:US cty:VE ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g283 [in] [src:sebi-rss] Review of Framework related to exit offer in case of change in sponsor for REITs ||| sebi-rules |||  ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g284 [in] [src:sebi-rss] Advisory regarding Investment in Unregulated Products, including Foreign Securities |||  |||  ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g285 [in] Gold retreats from over two-week high; Fed decision in focus ||| gold us-fed ||| cb:fed cmd:gold ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g286 [in] Dollar stands tall as traders turn to the Fed ||| broad-dollar us-fed ||| cb:fed cur:USD ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g287 [in] Oil slips for third session on concerns about rising supplies, US economy ||| crude-oil ||| cmd:crude cty:US ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g288 [in] Atomberg to launch ₹425-crore IPO on December 11 |||  |||  ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g289 [in] FPIs invest ₹12,733 crore in Indian equities in first four days of December ||| fpi-flows ||| cty:IN fac:fpi-flows ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g290 [in] Crude oil price today: Brent futures gain on fresh reports of attacks on vessels ||| crude-oil shipping-chokepoints ||| cmd:brent cmd:crude ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g291 [in] Indian refiners likely to continue to procure crude from W Asia, South America in December ||| crude-oil ||| cmd:crude cty:IN place:middle-east sec:IN030103 ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g292 [in] India's coal production rises 4.2% to 96.6 MT in November; offtake jumps 9.3% |||  ||| cmd:coal cty:IN ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g293 [in] Diesel consumption falls 3.2% in November; petrol demand rises 9.7% |||  ||| cmd:diesel cmd:petrol ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g294 Wheat Slumps to Near Two-Week Low on Stronger Supply Outlook |||  ||| cmd:wheat ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g295 'Strong for Australia and Strong for China': Fortescue Founder on China Iron Ore Dispute ||| china-steel ||| cmd:iron-ore cty:AU cty:CN ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g296 The mighty dollar is back ||| broad-dollar ||| cur:USD ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g297 Offshore Yuan Traders Boost Hedges as Rally Faces Reversal Risk |||  ||| cur:CNY ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g298 Fighter jet downed near Hormuz was 'friendly fire' incident, US military says ||| geopolitical-shock shipping-chokepoints ||| cty:US place:hormuz ||| yes ||| d:claude-637 e:claude-637 i:claude-637
-g299 Search for missing MH370 plane resumes, families say, as they 'remain hopeful' |||  |||  ||| no ||| d:claude-637 e:claude-637 i:claude-637
-g300 India Puts Revamped Stock Closing Auction Rules to the Test ||| sebi-rules ||| cty:IN ||| yes ||| d:claude-637 e:claude-637 i:claude-637
+g272 [in] [src:rbi-press] Auction of 91-Day, 182-Day and 364-Day Treasury Bills |||  |||  ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g273 [in] [src:rbi-press] RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026 |||  ||| cb:rbi ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g274 [src:fed-press] Minutes of the Federal Open Market Committee, October 27-28, 2026 ||| us-fed ||| cb:fed ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g275 [src:fed-press] Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027 |||  ||| cb:fed ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g276 [src:ecb-press] ECB Consumer Expectations Survey results – October 2026 |||  ||| cb:ecb ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g277 [src:ecb-press] ECB and Sveriges Riksbank conclude agreement for Sweden to join T2 |||  ||| cb:ecb cty:SE ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g278 [src:boe-news] Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes |||  |||  ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g279 [src:boe-news] The Bank of England, the Monetary Authority of Singapore, and the Bank of Thailand: Project Meridian FX APAC |||  ||| cb:boe cb:mas cty:TH ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g280 [src:ustr-press] Readout of First Meeting of the Agricultural Working Group Under the Framework of the U.S.-China Board of Trade ||| us-tariffs ||| cty:CN cty:US ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g281 [src:wto-news] Brazil requests dispute panel regarding additional duties imposed by the United States ||| us-tariffs ||| cty:BR cty:US ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g282 [src:eia-today-in-energy] U.S. crude oil imports from Venezuela in July were highest since 2017 ||| crude-oil ||| cmd:crude cty:US cty:VE ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g283 [in] [src:sebi-rss] Review of Framework related to exit offer in case of change in sponsor for REITs ||| sebi-rules |||  ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g284 [in] [src:sebi-rss] Advisory regarding Investment in Unregulated Products, including Foreign Securities |||  |||  ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g285 [in] Gold retreats from over two-week high; Fed decision in focus ||| gold us-fed ||| cb:fed cmd:gold ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g286 [in] Dollar stands tall as traders turn to the Fed ||| broad-dollar us-fed ||| cb:fed cur:USD ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g287 [in] Oil slips for third session on concerns about rising supplies, US economy ||| crude-oil ||| cmd:crude cty:US ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g288 [in] Atomberg to launch ₹425-crore IPO on December 11 |||  |||  ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g289 [in] FPIs invest ₹12,733 crore in Indian equities in first four days of December ||| fpi-flows ||| cty:IN fac:fpi-flows ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g290 [in] Crude oil price today: Brent futures gain on fresh reports of attacks on vessels ||| crude-oil shipping-chokepoints ||| cmd:brent cmd:crude ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g291 [in] Indian refiners likely to continue to procure crude from W Asia, South America in December ||| crude-oil ||| cmd:crude cty:IN place:middle-east sec:IN030103 ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g292 [in] India's coal production rises 4.2% to 96.6 MT in November; offtake jumps 9.3% |||  ||| cmd:coal cty:IN ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g293 [in] Diesel consumption falls 3.2% in November; petrol demand rises 9.7% |||  ||| cmd:diesel cmd:petrol ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g294 Wheat Slumps to Near Two-Week Low on Stronger Supply Outlook |||  ||| cmd:wheat ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g295 'Strong for Australia and Strong for China': Fortescue Founder on China Iron Ore Dispute ||| china-steel ||| cmd:iron-ore cty:AU cty:CN ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g296 The mighty dollar is back ||| broad-dollar ||| cur:USD ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g297 Offshore Yuan Traders Boost Hedges as Rally Faces Reversal Risk |||  ||| cur:CNY ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g298 Fighter jet downed near Hormuz was 'friendly fire' incident, US military says ||| geopolitical-shock shipping-chokepoints ||| cty:US place:hormuz ||| yes ||| d:auto-637 e:auto-637 i:auto-637
+g299 Search for missing MH370 plane resumes, families say, as they 'remain hopeful' |||  |||  ||| no ||| d:auto-637 e:auto-637 i:auto-637
+g300 India Puts Revamped Stock Closing Auction Rules to the Test ||| sebi-rules ||| cty:IN ||| yes ||| d:auto-637 e:auto-637 i:auto-637

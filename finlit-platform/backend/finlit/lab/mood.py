@@ -23,7 +23,7 @@ from email.utils import parsedate_to_datetime
 from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
@@ -203,4 +203,4 @@ async def market_mood(request: Request, _ctx: Ctx = Depends(lab_ctx)):
     if world is None:
         notes.append("World headlines load every 30 minutes in the day; none is stored yet.")
     body = {"india": ind, "world": world, "asOf": now.astimezone(IST).isoformat(timespec="seconds"), "notes": notes}
-    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})

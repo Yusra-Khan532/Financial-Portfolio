@@ -9,7 +9,7 @@ import math
 import re
 from typing import Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.entitlements import has, sees_all
@@ -276,7 +276,7 @@ async def latest_prices(app) -> Dict[str, tuple]:
         raw = None
     if raw is None:
         raw = (await search.build(app, "silver"))[0]
-    doc = orjson.loads(raw)
+    doc = jsonx.loads(raw)
     return {r[0]: (r[1], r[2], r[3]) for r in doc.get("rows") or [] if r[1] is not None and r[3]}
 
 

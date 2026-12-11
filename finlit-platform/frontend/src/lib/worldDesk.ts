@@ -25,10 +25,13 @@ export interface DeskCounts {
   total: number; tabs: Chip[]; markets: Chip[]; corporate: Chip[]; countries: { code: string; name: string; n: number }[]; top20: number;
   outlets: { name: string; n: number }[]; drivers: (Named & { n: number })[]; sectors: (Named & { n: number })[]; importance: Chip[]; official: number;
   languages: (Named & { n: number })[]; top20Codes: string[]; totals: DeskTotals; asOf: string;
+  /** Part 17 (task #642, D95): Part 10's matched drivers and the NSE sectors they reach through Part 9's rules (a heat-map cell's link sets both) */
+  tagged?: (Named & { n: number })[]; reach?: (Named & { n: number })[];
 }
 
 /** The filters the address carries, exactly as the routes read them. */
-export const LIST_KEYS = ["market", "corporate", "country", "outlet", "driver", "sector", "lang"] as const;
+// tagged and reach (Part 17, task #642): a sector heat cell opens the desk on its driver's matched stories that reach its sector
+export const LIST_KEYS = ["market", "corporate", "country", "outlet", "driver", "sector", "lang", "tagged", "reach"] as const;
 export type ListKey = (typeof LIST_KEYS)[number];
 export const FILTER_KEYS = ["tab", ...LIST_KEYS, "importance", "official", "q", "hours"] as const;
 export const HOURS = [6, 24, 48, 72] as const;

@@ -14,7 +14,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -31,7 +31,7 @@ def _iso(v: Optional[datetime]) -> Optional[str]:
 
 
 def _reply(body: Any, status: int = 200) -> Response:
-    return Response(content=orjson.dumps(body, default=str), status_code=status, media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body, default=str), status_code=status, media_type="application/json", headers=NO_STORE)
 
 
 def _row(r: Dict[str, Any], env, usage: Dict[str, Any]) -> Dict[str, Any]:
@@ -129,7 +129,7 @@ async def edit_provider(pid: str, body: ProviderIn, request: Request, ctx: Ctx =
         if old == v:
             continue
         before[k], after[k] = old, v
-        args.append(orjson.dumps(v).decode() if col == "priorities" else v)
+        args.append(jsonx.dumps(v).decode() if col == "priorities" else v)
         sets.append(f"{col} = ${len(args)}" + ("::jsonb" if col == "priorities" else ""))
     if sets:
         who = str(getattr(ctx, "email", None) or ctx.user_id)

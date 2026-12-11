@@ -8,7 +8,7 @@ import time
 
 import asyncpg
 import httpx
-import orjson
+from finlit import jsonx
 import pytest
 from finlit.screener.data import get_table
 
@@ -212,14 +212,14 @@ async def test_prices_and_scores_persisted(ingested):
 async def test_refresh_quotes_patches_summary(ingested):
     async with FinEdgeClient(make_settings()) as client:
         cached = await ingested.get_section("RELIANCE", "consolidated", "summary")
-        summary = orjson.loads(cached[0])
+        summary = jsonx.loads(cached[0])
         summary["quote"]["price"] = 1.0
         await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": summary})
         assert await worker.refresh_quotes(client, ingested) == 1
     body, _ = await ingested.get_section("RELIANCE", "consolidated", "summary")
-    assert orjson.loads(body)["quote"]["price"] == 1184.0
+    assert jsonx.loads(body)["quote"]["price"] == 1184.0
     async with ingested.pool.acquire() as conn:  # the screener's price-based numbers follow the live quote
-        metrics = orjson.loads(await conn.fetchval("SELECT metrics::text FROM scores WHERE symbol = 'RELIANCE' AND statement = 'consolidated'"))
+        metrics = jsonx.loads(await conn.fetchval("SELECT metrics::text FROM scores WHERE symbol = 'RELIANCE' AND statement = 'consolidated'"))
     assert metrics["price"] == 1184.0
 
 
@@ -402,9 +402,9 @@ async def test_failed_core_parts_are_retried_and_a_half_loaded_report_is_never_s
 async def test_half_loaded_report_is_never_shown_and_is_rebuilt(api, ingested):
     """A report saved while the provider was overloaded (no price) must not reach a visitor: the page is told to wait, the report is queued, and it
     opens normally once rebuilt. A second ask inside the repair window does not queue it again."""
-    import orjson
+    from finlit import jsonx
     cached = await ingested.get_section("RELIANCE", "consolidated", "summary")
-    summary = orjson.loads(cached[0]); summary["quote"] = {"price": None, "asOf": None}
+    summary = jsonx.loads(cached[0]); summary["quote"] = {"price": None, "asOf": None}
     await ingested.save_snapshot("RELIANCE", "consolidated", {"summary": summary})
     r = await api.get("/api/stocks/RELIANCE")
     assert r.status_code == 202 and r.json()["status"] == "queued"
