@@ -123,10 +123,13 @@ def _sector_hours_next(t: datetime) -> datetime:
 # 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): a run takes 77 to 95 minutes, so one that started after about 06:00 reached its 90-minute cap
 # after 07:30 and its continuation could not start: on 8 and 10 Dec the board stayed on the older session all day. The run that started in its hours may
 # now continue until the 15:30 close (SECTOR_CONTINUE_UNTIL); a new build still starts only from 03:30 to 07:30 (or on the weekend nights).
-SECTOR_CONTINUE_UNTIL = (15, 30)
+# 11 Dec 2026: the morning's run was killed at 15:08 IST (a supervisor restart) and its continuation could not start after 15:30 (the move of the jobs
+# container held every long job until then), so the board missed a whole session. A run that began in its hours and was cut by its cap or a restart now
+# continues until 21:30 IST the same day, so the slice ends by 23:00, before the weekday night's chain; a new build still starts only 03:30 to 07:30.
+SECTOR_CONTINUE_UNTIL = (21, 30)
 SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
                         "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens "
-                        "(a run that reached its time limit continues until 15:30); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
+                        "(a run cut by its time limit or a restart continues until 21:30 the same day); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
                         continue_until=SECTOR_CONTINUE_UNTIL)
 
 
@@ -557,7 +560,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "reports and investor-day / analyst-meet decks, of the 500 largest companies, found in the filings FinLit stores (and NSE's list for older "
                  "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
                  "pause, robots.txt obeyed; starts only 21:30 to 08:30 IST and at weekends; ends its run at once when another job or a deploy waits for "
-                 "it; stops downloading at 83% disk; resumable (progress: /api/jobs/doc-history)"),
+                 "it; stops downloading at 85% disk (the disk ladder, after the 82% alert); resumable (progress: /api/jobs/doc-history)"),
         # task #566: FinLit AI's head-to-head set re-run by the server (finlit/ask/irisjob.py). Daily; it asks the model only when the set changed or
         # its last run is 7 days old, so most days it ends in a second
         Job("ai-h2h-check", ("run-h2h-check",), cls="light", priority=72, max_runtime_min=45, weight_mb=300, stall_min=15, windows=(W("NIGHT", 20),),

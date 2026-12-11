@@ -429,12 +429,12 @@ async def test_a_refusal_leaves_only_that_host_or_that_file_and_the_run_reads_on
         await _clean(store)
 
 
-def test_the_disk_stop_is_under_the_alert_and_lets_the_backfill_run_at_82(monkeypatch):
-    """Task #560, 11 Dec 2026: the server sat at 82% after its own clean-up, so a stop at 78% held the backfill for good. The stop is now 83%,
-    still under the 85% alert; at 82% new downloads go on, at 83% they stop."""
+def test_the_disk_stop_follows_the_alert_and_lets_the_backfill_run_at_84(monkeypatch):
+    """Task #560, 11 Dec 2026: the server sat at 82% after its own clean-up, so a stop at 78% held the backfill for good. The disk ladder of the same
+    day (jobs/resources.py): the founder is alerted at 82% first, the writers stop at 85%; at 84% new downloads go on, at 85% they stop."""
     from finlit.jobs.freshness import DISK_ALERT_PCT
-    assert DH.DISK_STOP_PERCENT < DISK_ALERT_PCT
-    monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 82.0)
+    assert DISK_ALERT_PCT < DH.DISK_STOP_PERCENT == 85.0
+    monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 84.0)
     assert DH.disk_full() is None
-    monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 83.0)
-    assert DH.disk_full() == "the disk is 83% full (new downloads stop at 83%)"
+    monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 85.0)
+    assert DH.disk_full() == "the disk is 85% full (new downloads stop at 85%)"

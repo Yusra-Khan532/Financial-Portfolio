@@ -49,8 +49,8 @@ ANNUAL_YEARS = 2                        # the two newest annual reports
 PER_PERIOD = 2                          # at most this many filings of one kind per company and quarter (a results filing and its revision ...)
 NEW_DAYS = 3                            # a filing this new is read first (the 24-hour promise)
 MAX_ATTEMPTS = 3                        # a file the exchange does not give is tried again after 3, then 6 days, then left with its reason
-DISK_STOP_PERCENT = 83.0                # under the 85% alert; was 78 (the server's clean-up line, deploy/aws/auto-deploy.sh), which held the backfill at 82% with
-                                        # 0.5 GB left to fetch (task #560, 11 Dec 2026). The kept text is capped by STORE_CAP_MB as before
+from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PERCENT   # the disk ladder (jobs/resources.py): 85%, after the 82% alert. Was 78 (the clean-up line,
+                                        # which held the backfill at 82% with 0.5 GB left to fetch), then 83 (task #560, 11 Dec 2026). The kept text is capped by STORE_CAP_MB as before
 STORE_CAP_MB = 4000                     # kept text (document_pages) at most this size: the history is about 1 GB; a cap keeps a surprise bounded
 GAP_S = 2.0                             # a pause between two documents, beside the fetcher's own pause between requests
 CHECK_EVERY_S = 30.0                    # how often a run looks for a job or a deploy waiting for it
@@ -322,7 +322,7 @@ async def waiting_for_me(store: Any) -> Optional[str]:
     try:
         from .jobs.deploy_gate import read_hold
         hold = await read_hold(store.redis)
-        if hold and (JOB in (hold.get("waitingFor") or []) or hold.get("deploying")):
+        if hold and hold.get("mode") != "batching" and (JOB in (hold.get("waitingFor") or []) or hold.get("deploying")):   # a batching move holds nothing (deploy_gate.py)
             return "a deploy was waiting"
     except Exception:   # nosec B110 - no Redis, no hold
         pass

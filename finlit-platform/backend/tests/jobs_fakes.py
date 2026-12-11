@@ -90,6 +90,10 @@ class FakeRunner:
 class FakeResources:
     def __init__(self, free_mb: int = 900, load: float = 0.2) -> None:
         self.free_mb, self.load = free_mb, load
+        self.oom: Optional[int] = None
+
+    def oom_kills(self) -> Optional[int]:
+        return self.oom
 
     def snapshot(self) -> Snapshot:
         return Snapshot(self.free_mb, self.load, "fake")
@@ -113,6 +117,9 @@ class FakeSignals:
 
     async def refresh_lock(self) -> bool:
         return True
+
+    async def previous_beat(self):
+        return dict(self.beats[-1]) if self.beats else dict(getattr(self, "prev", {}) or {})
 
     async def release_lock(self) -> None:
         self.locked = False

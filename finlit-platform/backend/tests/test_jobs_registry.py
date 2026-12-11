@@ -202,7 +202,7 @@ def test_the_sector_run_that_reached_its_time_cap_continues_after_the_last_start
     # continuation (due 08:14) waited for the next morning, so the board kept the older session all day (as on 8 Dec). It now continues until 15:30.
     from finlit.jobs.due import continues_after_hours
     from finlit.jobs.registry import SECTOR_HOURS
-    assert SECTOR_HOURS.continue_until == (15, 30) and "continues until 15:30" in SECTOR_HOURS.text
+    assert SECTOR_HOURS.continue_until == (21, 30) and "continues until 21:30" in SECTOR_HOURS.text   # 11 Dec 2026: was 15:30
     j = by_name(SEC_ENV)["sectors"]
     day = (2026, 12, 10)
     def st(status, started, retry_in_min=2, failures=0):
@@ -211,9 +211,9 @@ def test_the_sector_run_that_reached_its_time_cap_continues_after_the_last_start
     capped = st("timeout", ist(*day, 6, 42))                                  # 06:42 start, cap at 08:12, continuation due at 08:14
     v = evaluate(j, capped, Ctx(now=ist(*day, 8, 20), env=SEC_ENV, probes={}))
     assert v.due and "retrying after timeout" in v.reason
-    assert continues_after_hours(j, capped, ist(*day, 15, 29)) and evaluate(j, capped, Ctx(now=ist(*day, 15, 29), env=SEC_ENV, probes={})).due
-    assert not continues_after_hours(j, capped, ist(*day, 15, 30))           # the close: the next session's build takes over the next morning
-    v = evaluate(j, capped, Ctx(now=ist(*day, 15, 31), env=SEC_ENV, probes={}))
+    assert continues_after_hours(j, capped, ist(*day, 21, 29)) and evaluate(j, capped, Ctx(now=ist(*day, 21, 29), env=SEC_ENV, probes={})).due
+    assert not continues_after_hours(j, capped, ist(*day, 21, 30))           # the slice ends by 23:00; the next session's build takes over the next morning
+    v = evaluate(j, capped, Ctx(now=ist(*day, 21, 31), env=SEC_ENV, probes={}))
     assert not v.due and v.next_due_at == ist(2026, 12, 11, 3, 30)
     again = st("timeout", ist(*day, 8, 14))                                   # the continuation reached the cap too: it goes on again
     assert evaluate(j, again, Ctx(now=ist(*day, 9, 50), env=SEC_ENV, probes={})).due

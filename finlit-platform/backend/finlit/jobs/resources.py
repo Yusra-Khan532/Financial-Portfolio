@@ -6,6 +6,17 @@ from dataclasses import dataclass
 from typing import Optional
 
 
+# THE DISK LADDER (11 Dec 2026): one ordered set of lines for the server's 40 GB disk, so no job stops before the founder is told. Before, the FinEdge
+# capture stopped at 80% while the alert rang only at 85% (the capture sat "stopped: disk 85% full" for hours with no alert), the filing history
+# stopped at 83% and the clean-up began at 78%. Now, from the bottom:
+DISK_DEPLOY_CLEAN_PCT = 75.0    # every deploy cleans build cache and unused images first (deploy/aws/deploy.sh disk_guard)
+DISK_CLEAN_PCT = 78.0           # the server cleans by itself, at most every 30 minutes (deploy/aws/auto-deploy.sh DISK_CLEAN_PCT)
+DISK_ALERT_PCT = 82.0           # the founder is alerted (bell, Data health), BEFORE any job stops for the disk
+DISK_STOP_WRITES_PCT = 85.0     # the jobs that fill the disk (finedge-capture, finedge-export, doc-history) start no new download or file
+DISK_DEPLOY_REFUSE_PCT = 97.0   # deploys are refused (a full disk stops the database)
+DISK_LADDER = (DISK_DEPLOY_CLEAN_PCT, DISK_CLEAN_PCT, DISK_ALERT_PCT, DISK_STOP_WRITES_PCT, DISK_DEPLOY_REFUSE_PCT)
+
+
 @dataclass
 class Snapshot:
     free_mb: int
@@ -41,7 +52,23 @@ def free_memory_mb(root: str = "/sys/fs/cgroup", meminfo: str = "/proc/meminfo")
     return 99999, "unknown"
 
 
+def oom_kills(root: str = "/sys/fs/cgroup") -> Optional[int]:
+    """How many processes the kernel's memory limit has killed in this container so far (cgroup v2 memory.events `oom_kill`, v1 memory.oom_control),
+    or None when it cannot be read. The supervisor reads it when a job starts and when it ends killed by SIGKILL: a count that moved means the memory
+    limit killed it (cause `oom`), an unchanged count means something else did (cause `sigkill`). 11 Dec 2026: every SIGKILL was written as "most
+    likely out of memory", a guess nobody could check."""
+    for p, key in ((f"{root}/memory.events", "oom_kill"), (f"{root}/memory/memory.oom_control", "oom_kill")):
+        for line in (_read(p) or "").splitlines():
+            k, _, v = line.partition(" ")
+            if k == key and v.strip().isdigit():
+                return int(v.strip())
+    return None
+
+
 class SystemResources:
+    def oom_kills(self) -> Optional[int]:
+        return oom_kills()
+
     def snapshot(self) -> Snapshot:
         free, src = free_memory_mb()
         try:

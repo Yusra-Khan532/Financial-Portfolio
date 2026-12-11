@@ -41,6 +41,14 @@ class MemoryState:
         self.runs.append({"id": len(self.runs) + 1, "job": job, "started_at": now, "finished_at": now, "status": "skipped", "reason": reason,
                           "attempt": 0, "exit_code": None, "duration_s": 0, "peak_rss_mb": None, "pid": None, "counts": {}})
 
+    async def relabel_stopped(self, since: datetime, old_reason: str, reason: str, cause: str) -> int:
+        n = 0
+        for r in self.runs:
+            if r["status"] == "killed" and r["reason"] == old_reason and r["finished_at"] and r["finished_at"] >= since:
+                r.update(reason=reason, counts={**(r.get("counts") or {}), "cause": cause})
+                n += 1
+        return n
+
     async def prune_runs(self, now: datetime, days: int) -> None:
         self.runs = [r for r in self.runs if r["status"] == "running" or r["started_at"] > now - timedelta(days=days)]
 
@@ -86,6 +94,16 @@ class PgState:
     async def record_skip(self, job: str, now: datetime, reason: str) -> None:
         async with self.pool.acquire() as conn:
             await conn.execute("INSERT INTO job_runs (job, started_at, finished_at, status, reason, attempt, duration_s) VALUES ($1, $2, $2, 'skipped', $3, 0, 0)", job, now, reason)
+
+    async def relabel_stopped(self, since: datetime, old_reason: str, reason: str, cause: str) -> int:
+        """The runs the previous supervisor recorded as stopped on its way out, once the new one knows why (a move to new code)."""
+        async with self.pool.acquire() as conn:
+            res = await conn.execute("UPDATE job_runs SET reason = $3, counts = COALESCE(counts, '{}'::jsonb) || jsonb_build_object('cause', $4::text) "
+                                     "WHERE status = 'killed' AND reason = $2 AND finished_at >= $1", since, old_reason, reason, cause)
+        try:
+            return int(str(res).split()[-1])
+        except ValueError:
+            return 0
 
     async def prune_runs(self, now: datetime, days: int) -> None:
         async with self.pool.acquire() as conn:

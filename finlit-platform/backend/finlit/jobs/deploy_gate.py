@@ -18,6 +18,19 @@ Two safety valves keep the rule "jobs never stop" true even if something goes wr
   * a deploy is held at most DEPLOY_HOLD_MAX_MIN (default 150, longer than any job's own time cap), so a code fix always ships; the job that is
     stopped then resumes where it left off (every long job is resumable).
 `auto-deploy.sh force` deploys at once, for an urgent fix.
+
+BATCHED MOVES (11 Dec 2026). On 10 and 11 Dec about 33 merges a day changed the job code, so a move was pending almost all the time: the hold kept
+the long-job lane empty for most of each day (technicals and the price charts "waiting for a deploy" all evening), and every 150 minutes the cap
+moved the container under a running job. Now a pending move has two phases, timed from the first moment it was pending (deploy.sh keeps that in
+$FINLIT_HOME/state/jobs_pending_since, so a Redis flag that expires while a website deploy runs cannot restart the clock):
+
+  * BATCHING (the first JOBS_MOVE_BATCH_MIN, default 120 minutes): nothing is held, long jobs start as usual, and every merge meanwhile joins the
+    same move. The move goes only in a real gap: no long job running and the supervisor up for at least JOBS_MOVE_SPACING_MIN (60) minutes.
+  * DRAINING (after that): no NEW long job starts, and the running ones finish by themselves (each within its own time limit; a resumable job
+    yields at its cap and continues after the move). The move goes as soon as none runs. A running job is never stopped for a move.
+  * The hard bound: a move never waits longer than the batch plus the drain limit, max(DEPLOY_HOLD_MAX_MIN, the longest long-job limit + 15 min),
+    about 5 hours with the defaults. Past it the move goes (a job that ran past its own limit plus 15 minutes is hung anyway), so the jobs' code is
+    never more than that behind main.
 """
 from __future__ import annotations
 
@@ -31,13 +44,48 @@ HOLD_KEY = "jobs:deploy_hold"
 HOLD_TTL_S = 15 * 60
 DEPLOYING_TTL_S = 30 * 60   # while the new version builds and starts (a build takes minutes): no new long job may start in that gap
 LONG_CLASSES = ("bulk", "audit")
+DRAIN_MARGIN_MIN = 15.0     # beyond the longest long-job limit: a job still running then is hung (the watchdog stops it at its limit)
+
+
+def _num(env: Optional[Mapping[str, str]], key: str, default: float, floor: float) -> float:
+    try:
+        return max(floor, float((env if env is not None else os.environ).get(key, default) or default))
+    except ValueError:
+        return default
 
 
 def hold_max_min(env: Optional[Mapping[str, str]] = None) -> float:
-    try:
-        return max(30.0, float((env or os.environ).get("DEPLOY_HOLD_MAX_MIN", "150") or 150))
-    except ValueError:
-        return 150.0
+    return _num(env, "DEPLOY_HOLD_MAX_MIN", 150, 30)
+
+
+def batch_min(env: Optional[Mapping[str, str]] = None) -> float:
+    return _num(env, "JOBS_MOVE_BATCH_MIN", 120, 0)
+
+
+def spacing_min(env: Optional[Mapping[str, str]] = None) -> float:
+    return _num(env, "JOBS_MOVE_SPACING_MIN", 60, 0)
+
+
+def drain_max_min(env: Optional[Mapping[str, str]] = None, jobs: Optional[Iterable[Any]] = None) -> float:
+    """How long the drain may last: the hold cap, but never shorter than the longest long job's own limit plus a margin, so the cap never stops a job
+    that is still inside its own limit."""
+    longest = max((float(j.max_runtime_min) for j in (jobs or []) if j.cls in LONG_CLASSES), default=0.0)
+    return max(hold_max_min(env), longest + DRAIN_MARGIN_MIN)
+
+
+@dataclass
+class Policy:
+    batch_min: float = 120.0
+    spacing_min: float = 60.0
+    drain_max_min: float = 175.0
+
+    @property
+    def bound_min(self) -> float:
+        return self.batch_min + self.drain_max_min
+
+    @staticmethod
+    def from_env(env: Optional[Mapping[str, str]] = None, jobs: Optional[Iterable[Any]] = None) -> "Policy":
+        return Policy(batch_min(env), spacing_min(env), drain_max_min(env, jobs))
 
 
 @dataclass
@@ -47,20 +95,40 @@ class Decision:
     hold: Optional[Dict[str, Any]]      # the flag to keep in Redis, None = remove it
 
 
-def decide(long_running: Iterable[str], held: Optional[Dict[str, Any]], sha: str, now: float, max_min: float, supervisor_alive: bool = True) -> Decision:
-    """Pure: whether a deploy of `sha` may go now, given the long jobs running and the flag already held (its `since` is when the wait began)."""
+def _hm(ts: float) -> str:
+    from .schedule import fmt_ist
+    return fmt_ist(datetime.fromtimestamp(ts, timezone.utc))
+
+
+def decide(long_running: Iterable[str], held: Optional[Dict[str, Any]], sha: str, now: float, policy: Any = None, supervisor_alive: bool = True,
+           pending_since: Optional[float] = None, supervisor_started: Optional[float] = None) -> Decision:
+    """Pure: whether the jobs container may move to `sha` now. `pending_since` is when this move was first pending (deploy.sh's state file; else the
+    flag's own `since`), `supervisor_started` when the running supervisor started (the last move or restart)."""
+    if not isinstance(policy, Policy):        # an older caller passing the hold cap in minutes
+        policy = Policy(drain_max_min=float(policy)) if policy else Policy()
     names = [n for n in long_running if n]
-    going = {"sha": sha, "since": now, "deploying": True, "waitingFor": [], "maxMinutes": max_min}   # kept until release: no long job starts during the build
+    going = {"sha": sha, "since": now, "deploying": True, "mode": "deploying", "waitingFor": [], "maxMinutes": policy.bound_min}
     if not supervisor_alive:
-        return Decision(True, "the job supervisor is not answering: deploying (the deploy restarts it)", None)
+        return Decision(True, "the job supervisor is not answering: moving (the move restarts it)", None)
+    since = pending_since or (float(held["since"]) if held and held.get("since") and not held.get("deploying") else now)
+    waited = max(0.0, (now - since) / 60.0)
+    drain_at = since + policy.batch_min * 60
     if not names:
-        return Decision(True, "no long job is running", going)
-    since = float(held.get("since")) if held and held.get("since") and not held.get("deploying") else now
-    waited = (now - since) / 60.0
-    if waited >= max_min:
-        return Decision(True, f"held {waited:.0f} min, the most a deploy waits: deploying now; {', '.join(names)} resumes where it left off after the restart", going)
-    hold = {"sha": sha, "since": since, "waitingFor": names, "maxMinutes": max_min}
-    return Decision(False, f"waiting for {', '.join(names)} to finish (held {waited:.0f} of {max_min:.0f} min; no new long job starts meanwhile)", hold)
+        up = (now - supervisor_started) / 60.0 if supervisor_started else None
+        if waited >= policy.batch_min or up is None or up >= policy.spacing_min:
+            return Decision(True, f"no long job is running (pending {waited:.0f} min)", going)
+        nxt = max(supervisor_started + policy.spacing_min * 60, now) if supervisor_started else now
+        hold = {"sha": sha, "since": since, "mode": "batching", "waitingFor": [], "maxMinutes": policy.bound_min, "drainAt": drain_at}
+        return Decision(False, f"batching: the last move or restart was {up:.0f} min ago; the next move goes in a gap from {_hm(nxt)} "
+                               f"(pending {waited:.0f} min; no job is held)", hold)
+    if waited < policy.batch_min:
+        hold = {"sha": sha, "since": since, "mode": "batching", "waitingFor": names, "maxMinutes": policy.bound_min, "drainAt": drain_at}
+        return Decision(False, f"batching: {', '.join(names)} running; long jobs keep starting until {_hm(drain_at)}, then the running ones finish and "
+                               f"the move goes in the gap (pending {waited:.0f} min)", hold)
+    if waited < policy.bound_min:
+        hold = {"sha": sha, "since": since, "mode": "draining", "waitingFor": names, "maxMinutes": policy.bound_min, "drainAt": drain_at}
+        return Decision(False, f"waiting for {', '.join(names)} to finish (held {waited:.0f} of {policy.bound_min:.0f} min; no new long job starts meanwhile)", hold)
+    return Decision(True, f"held {waited:.0f} min, the most a move waits: moving now; {', '.join(names)} ran past its own limit and resumes after the restart", going)
 
 
 async def read_hold(redis: Any) -> Optional[Dict[str, Any]]:
@@ -71,7 +139,7 @@ async def read_hold(redis: Any) -> Optional[Dict[str, Any]]:
         return None
 
 
-async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, now: Optional[float] = None) -> Decision:
+async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, now: Optional[float] = None, pending_since: Optional[float] = None) -> Decision:
     """What auto-deploy asks before a deploy. Reads which jobs run from the supervisor's own heartbeat, writes or removes the flag."""
     from .alerts import HEARTBEAT_STALE_S
     from .registry import build_jobs
@@ -84,9 +152,12 @@ async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, n
     except Exception:
         beat = {}
     alive = bool(beat.get("at")) and now - float(beat["at"]) <= HEARTBEAT_STALE_S
-    cls = {j.name: j.cls for j in build_jobs(env)}
+    jobs = build_jobs(env)
+    cls = {j.name: j.cls for j in jobs}
     long_running = [n for n in (beat.get("running") or []) if cls.get(n) in LONG_CLASSES]
-    d = decide(long_running, await read_hold(redis), sha, now, hold_max_min(env), alive)
+    started = beat.get("startedAt")
+    d = decide(long_running, await read_hold(redis), sha, now, Policy.from_env(env, jobs), alive, pending_since,
+               float(started) if isinstance(started, (int, float)) else None)
     try:
         if d.hold:
             await redis.set(HOLD_KEY, json.dumps(d.hold), ex=DEPLOYING_TTL_S if d.hold.get("deploying") else HOLD_TTL_S)
@@ -106,8 +177,8 @@ async def release(store: Any) -> None:
 
 def hold_reason(hold: Optional[Dict[str, Any]], now: float) -> Optional[str]:
     """The supervisor's reason for not starting a new long job while a deploy waits (None when there is no hold)."""
-    if not hold:
-        return None
+    if not hold or hold.get("mode") == "batching":
+        return None              # batching: the move waits for a natural gap; nothing is held
     if hold.get("deploying"):
         return "waiting for a deploy: a new version is going out now; the queue carries on as soon as it is running"
     waiting: List[str] = hold.get("waitingFor") or []
