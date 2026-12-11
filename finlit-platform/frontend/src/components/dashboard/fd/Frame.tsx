@@ -164,11 +164,11 @@ export function FiveFigures({ held, follow, shown, onGo }: {
   const mineRes = todayRes(res.data), anyRes = mineRes.length ? mineRes : todayRes(resAll.data);
   const open = (ipos || []).filter((i) => i.status === "open"), closing = open.filter((i) => i.closeDate === today);
   // 4. the Nifty 50, its last closes and the day's breadth (from the index feed)
-  const n50 = idx.data?.items.find((r) => r.code === "NIF50");
+  const n50 = idx.data?.items?.find((r) => r.code === "NIF50");   // an answer without items is a blank tile, never a broken page
   const asOf = idx.data?.asOf ?? null;
   const last = (closes || []).slice(-22).map((r) => r.c);
   // 5. FII and DII on the latest day with a figure, and the last ten sessions of FII
-  const l = f?.latest, run = f?.streaks.fii, ten = (f?.days || []).slice(-10).map((d) => d.fii.net ?? 0);
+  const l = f?.latest, run = f?.streaks?.fii, ten = (f?.days || []).slice(-10).map((d) => d.fii?.net ?? 0);
   return (
     <nav className="fd-brief" id="fd-brief" aria-label="Today in five figures">
       <span className="fd-bh">Today in five figures</span>
@@ -188,7 +188,7 @@ export function FiveFigures({ held, follow, shown, onGo }: {
 }
 /** "but 2,775 fell, 2,443 rose": the day's breadth across listed companies with a price (from the company list's day moves). */
 function Breadth() {
-  const n50 = useIndices().data?.items.find((r) => r.code === "NIF50");
+  const n50 = useIndices().data?.items?.find((r) => r.code === "NIF50");
   const v = useBreadthFromUniverse();
   if (!v) return <>Loading breadth…</>;
   const against = n50?.changePct != null && ((n50.changePct > 0 && v.dn > v.up) || (n50.changePct < 0 && v.up > v.dn));

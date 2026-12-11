@@ -17,6 +17,8 @@ import { FdCustomise, FdSection, HiddenRestore } from "../components/dashboard/f
 import { MoneyBody, MoneyExpanded, MoneyTools, moneyNote, useMoney } from "../components/dashboard/fd/Money";   // task #616 (pack 01): Your money
 import { useWeek, WeekBody, weekLine, WeekTools } from "../components/dashboard/fd/Week";   // task #616 (pack 02): Your week ahead
 import { AlertsBody, AlertsFolded, AlertsTools, useAlertsSection } from "../components/dashboard/fd/Alerts";   // task #616 (pack 03): Alerts
+import { NewsBody, NewsTools } from "../components/dashboard/fd/News";   // task #616 (pack 04): News, results and IPOs
+import { newsNote } from "../lib/fdNews";
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
@@ -44,7 +46,7 @@ import { IndexHeatmap } from "../components/dashboard/Heatmap";
 import { AlertsScreens, Filings, Ipos, Learn, ResultsToday } from "../components/dashboard/NewsBlocks";
 import { Buckets, CommoditiesW, DcfW, Locked, Movers, Results, SecondLook } from "../components/dashboard/Legacy";
 import { WatchToday } from "../components/dashboard/Watch";
-import { Dd, DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
+import { DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
 import { useMfPortfolio } from "../lib/mfPortfolio";
 import { useEtfPortfolio } from "../lib/etfPortfolio";
 import { PLAN_FOR_PORTFOLIO } from "../lib/planGates";
@@ -244,8 +246,8 @@ export function Dashboard() {
   const rowsFd = fdRows(forced ? { ...L, hidden: L.hidden.filter((x) => x !== forced) } : L, hasFd);
   const shownFd = (id: FdId) => rowsFd.some((r) => r.id === id);
   const drawn = only ? rowsFd.filter((r) => r.id === only) : rowsFd;
-  const fromNews = symbols.length > 0 && inSlot("news").some((b) => b.id === "resultstoday" || b.id === "filings")
-    ? <Dd k="From" value={ui.who} onChange={(v) => setUi({ who: v })} options={[{ v: "market", label: "Market" }, { v: "mine", label: "My stocks" }]} label={`From: ${ui.who === "mine" ? "My stocks" : "Market"} (results and filings)`} /> : null;
+  // task #616 (pack 04): Your stocks · Whole market (kept with the dashboard settings, as the old "From" choice was); without stocks it is the whole market
+  const newsScope: "mine" | "market" = symbols.length > 0 ? ui.who : "market";
   return (
     <DashCardsProvider userId={user.id}>
     <DxProvider>
@@ -265,8 +267,13 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : undefined}
-              right={r.id === "news" ? fromNews : r.id === "money" ? <MoneyTools tab={mTab} onTab={setMTab} counts={money.counts} onExpand={() => setMx(true)} menu={<>
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : undefined}
+              right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
+                <a role="menuitem" href="/results">Open Results</a>
+                <a role="menuitem" href="/ipo">Open the IPO calendar</a>
+                <a role="menuitem" href="/news">Open News &amp; filings</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "news"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "money" ? <MoneyTools tab={mTab} onTab={setMTab} counts={money.counts} onExpand={() => setMx(true)} menu={<>
                 <button type="button" role="menuitem" onClick={() => setAccts(!accts)}>{accts ? "Close the account chooser" : "Choose which accounts count"}</button>
                 <a role="menuitem" href="/my-investments">Open All my investments</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "money"], person: "own" })}>Hide this section</button></>} />
@@ -283,6 +290,7 @@ export function Dashboard() {
                 <MoneyBody d={money} tab={mTab} compact={L.density === "compact"} /></>}
               {r.id === "week" && <WeekBody w={week} watch={watchOnly} />}
               {r.id === "alerts" && (alOpen ? <AlertsBody d={al} /> : <AlertsFolded d={al} onOpen={alToggle} />)}
+              {r.id === "news" && <NewsBody scope={newsScope} symbols={symbols} week={week} />}
               {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
                 {cellsOf(blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + (r.w === "half" ? "full" : c.size) + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>)}
               </div>}
