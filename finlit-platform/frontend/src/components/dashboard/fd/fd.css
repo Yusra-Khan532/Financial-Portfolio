@@ -369,3 +369,32 @@
   .fd .fd-a2 > .fd-ac + .fd-ac { border-top: 0; padding-top: 0; margin-top: 0; }
   .fd .fd-ch-s { margin-left: 0; justify-content: flex-start; }
 }
+
+/* ---------- Task #616 (pack 04): News, results and IPOs ---------- */
+.fd .fd-n-tools { flex-wrap: nowrap; }
+.fd .fd-nseg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--fd-line); border-radius: var(--ui-r-pill); background: var(--fd-soft); }
+.fd .fd-nseg button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-13); font-weight: 600; padding: 5px 12px; border-radius: var(--ui-r-pill); cursor: pointer; white-space: nowrap; }
+.fd .fd-nseg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.fd .fd-nseg button:disabled { cursor: not-allowed; opacity: .55; }
+.fd .fd-nw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.fd .fd-nn { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; margin-left: 8px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--fd-card); border: 1px solid var(--fd-line); font-size: var(--fs-12); color: var(--muted); vertical-align: 1px; }
+.fd .fd-nr { flex: none; display: grid; justify-items: end; gap: 4px; text-align: right; }
+.fd .fd-nr small { font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
+.fd .fd-pill.fd-gain { color: var(--gain); background: var(--gain-soft); border-color: transparent; }
+.fd .fd-pill.fd-loss { color: var(--loss); background: var(--loss-soft); border-color: transparent; }
+.fd .fd-wn small.fd-n1 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 900px) { .fd .fd-nw { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .fd .fd-n-tools { width: 100%; }
+  .fd .fd-nseg { flex: 1 1 auto; }
+  .fd .fd-nseg button { flex: 1 1 0; }
+  .fd .fd-nw[data-ph="rep"] > .fd-wp:not([data-p="rep"]), .fd .fd-nw[data-ph="ipo"] > .fd-wp:not([data-p="ipo"]), .fd .fd-nw[data-ph="fil"] > .fd-wp:not([data-p="fil"]) { display: none; }
+}
+.fd .fd-nw .fd-wl a { min-height: 78px; }   /* pack 04: one row height in all three panels, so they line up (two-line rows fit) */
+@media (max-width: 1180px) and (min-width: 901px) {   /* three narrow panels: the link under the title, the pill under the row's words */
+  .fd .fd-nw .fd-wh { flex-wrap: wrap; }
+  .fd .fd-nw .fd-wgo { order: 3; flex-basis: 100%; padding-left: 42px; }
+  .fd .fd-nw .fd-wl a { flex-wrap: wrap; align-content: center; }
+  .fd .fd-nw .fd-wn { flex-basis: 100%; }
+  .fd .fd-nw .fd-nr { display: flex; align-items: center; gap: 8px; text-align: left; }
+}
