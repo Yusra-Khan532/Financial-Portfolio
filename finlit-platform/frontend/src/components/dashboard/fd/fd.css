@@ -548,3 +548,36 @@
   .fd .fd-sc-ind li { grid-template-columns: minmax(0, 1fr) auto; }
   .fd .fd-sc-ind li .fd-st { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* ---------- Task #616 (pack 09): FII / DII flows ---------- */
+.fd .fd-fl { --fd-fii: var(--c1); --fd-dii: var(--k4); }   /* the chart blue and amber of the theme (light and dark) */
+.fd .fd-fl-tk { margin: 0 0 12px; }
+.fd .fd-fl-x { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fd .fd-fl-big { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
+.fd .fd-fl-big small { font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+.fd .fd-fl-big b { font-size: var(--fs-24); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fd .fd-fl-big > span { font-size: var(--fs-13); color: var(--muted); }
+.fd .fd-fl-svg { display: block; width: 100%; height: auto; margin-top: 14px; cursor: crosshair; touch-action: pan-y; border-radius: var(--ui-r-mark); }
+.fd .fd-fl-svg:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fd .fd-fl-svg:focus:not(:focus-visible) { outline: none; }   /* a tap or click reads a day without drawing a ring; the keyboard still gets one */
+.fd .fd-fl-z { stroke: var(--fd-line); stroke-width: 1; }
+.fd .fd-fl-svg .fd-fl-fii { fill: var(--fd-fii); }
+.fd .fd-fl-svg .fd-fl-dii { fill: var(--fd-dii); }
+.fd .fd-fl-hi { fill: var(--fd-soft); }
+.fd .fd-fl-dim { opacity: .35; }
+.fd .fd-fl-ax { display: flex; justify-content: space-between; margin-top: 4px; font-size: var(--fs-12); color: var(--muted); }
+.fd .fd-fl-lg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 8px 0 0; min-height: 22px; font-size: var(--fs-13); color: var(--muted); }
+.fd .fd-fl-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.fd .fd-fl-lg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.fd .fd-fl-lg i.fd-fl-fii { background: var(--fd-fii); }
+.fd .fd-fl-lg i.fd-fl-dii { background: var(--fd-dii); }
+.fd .fd-fl-ro { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fd .fd-fl-tot { margin: 10px 0 0; font-size: var(--fs-14); }
+.fd .fd-fl-tot b { font-variant-numeric: tabular-nums; }
+.fd .fd-fl-tot small { color: var(--muted); font-size: var(--fs-12); }
+.fd .fd-fl-nw { white-space: nowrap; }   /* a figure and its "Cr" (and a total with its name) never break apart */
+@media (max-width: 420px) {
+  .fd .fd-fl-x { gap: 8px; }
+  .fd .fd-fl-big { padding: 12px; }
+  .fd .fd-fl-big b { font-size: var(--fs-18); white-space: normal; }   /* a usual day's figure stays on one line beside its arrow; a very large one breaks after the arrow, never inside the figure */
+}
