@@ -6,14 +6,15 @@ import { useDx } from "../dx";
 import { FD_BY, FD_EXPLAIN, FD_PEOPLE, FD_PERSON_IDS, fdPreset, fdWidth, type FdId, type FdLayout } from "../../../lib/fdLayout";
 
 /** One numbered section: "01" in gold before a 26 px serif title, its line, the plain-words line when switched on, and the cards inside. */
-export function FdSection({ id, n, w, explain, children, right }: { id: FdId; n: number; w: "full" | "half"; explain: boolean; children: ReactNode; right?: ReactNode }) {
+export function FdSection({ id, n, w, explain, children, right, note }: { id: FdId; n: number; w: "full" | "half"; explain: boolean; children: ReactNode; right?: ReactNode;
+  /** the line under the title when the section changes it (Your money: per tab) */ note?: string }) {
   const b = FD_BY[id];
   return (
     <section className={"fd-card " + w} id={"fd-" + id} aria-labelledby={"fd-h-" + id} data-fd={id}>
       <div className="fd-hd">
         <div className="fd-hdt">
           <h2 id={"fd-h-" + id} className="fd-serif" tabIndex={-1}><span className="fd-no" aria-hidden="true">{String(n).padStart(2, "0")}</span>{b.title}</h2>
-          <p>{b.note}</p>
+          {(note ?? b.note) ? <p>{note ?? b.note}</p> : null}
         </div>
         {right}
       </div>
@@ -58,7 +59,7 @@ export function FdCustomise({ layout, onChange, onDone, has }: { layout: FdLayou
                 <li key={id} draggable onDragStart={() => setDrag(id)} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); drop(id); }} className={on ? "" : "off"} data-id={id}>
                   <button type="button" role="switch" className="fd-sw" aria-checked={on} aria-label={`${b.title}: ${on ? "on" : "off"}`} onClick={() => toggle(id)} />
                   <span className="fd-clt"><b>{b.title}</b><small>{has(id) ? b.note : "Being built: shows here once it is ready"}</small></span>
-                  {b.half && <button type="button" className="fd-btn sm" onClick={() => width(id)} aria-label={`${b.title}: make ${fdWidth(layout, id) === "half" ? "full" : "half"} width`}>{fdWidth(layout, id) === "half" ? "Half" : "Full"}</button>}
+                  {b.half && <button type="button" className="fd-btn fd-sm" onClick={() => width(id)} aria-label={`${b.title}: make ${fdWidth(layout, id) === "half" ? "full" : "half"} width`}>{fdWidth(layout, id) === "half" ? "Half" : "Full"}</button>}
                   <button type="button" className="fd-ib" aria-label={`Move ${b.title} up`} disabled={i === 0} onClick={() => own({ ...layout, order: swap(layout.order, i, i - 1) })}><Icon name="chevronUp" size={16} /></button>
                   <button type="button" className="fd-ib" aria-label={`Move ${b.title} down`} disabled={i === layout.order.length - 1} onClick={() => own({ ...layout, order: swap(layout.order, i, i + 1) })}><Icon name="chevronDown" size={16} /></button>
                 </li>);

@@ -84,12 +84,14 @@ const useDebounced = <T,>(v: T, ms: number) => { const [d, setD] = useState(v); 
 /** Short column names and the unit line under them (file 04 §5). */
 const SHORT: Record<string, string> = { price: "LTP", market_cap: "Market cap", pe: "P/E", pb: "P/B", roe: "ROE", roce: "ROCE", sales_cagr_3y: "Sales growth 3Y", profit_cagr_3y: "Profit growth 3Y",
   debt_to_equity: "Debt to equity", ret_1y: "1 year", dividend_yield: "Dividend yield", pct_from_high: "Below 52W high" };
-const UNIT_LINE: Record<string, string> = { "%": "%", x: "×", Cr: "₹ Cr", Rs: "₹", d: "days", pts: "points", flag: "yes / no", n: "" };
+/** Task #631 S3: crore columns said "₹ Cr" above values such as "₹17.31 L Cr" (lib/format `cr` writes lakh crore over ₹1,00,000 Cr), so the line names the L. */
+export const CR_UNIT = "₹ Cr · L = lakh";
+const UNIT_LINE: Record<string, string> = { "%": "%", x: "×", Cr: CR_UNIT, Rs: "₹", d: "days", pts: "points", flag: "yes / no", n: "" };
 /** Task #141: the two technical views (Gold) run from −100 to +100; the pill is green for an uptrend, red for a downtrend, plain for sideways (same edges as the Prism card). */
 const TECH_COLS = ["prism_st_score", "prism_lt_score"];
 const TECH_HEAD: Record<string, string> = { prism_st_score: "Short term", prism_lt_score: "Long term" };   // task #243 (pack T1): the group heading names the technical pillars   // non-breaking hyphen: the head never splits "Long-" / "term"
 const TECH_PILL: Record<string, string> = { pos: "healthy", neutral: "", neg: "watch" };
-const unitLine = (k: string, m: MetricInfo | undefined) => (k === "price" ? "₹ · 1 day" : k === "prism_st_score" ? "weeks" : k === "prism_lt_score" ? "months" : k === "market_cap" ? "₹ Cr" : m ? UNIT_LINE[m.unit] ?? "" : "");
+const unitLine = (k: string, m: MetricInfo | undefined) => (k === "price" ? "₹ · 1 day" : k === "prism_st_score" ? "weeks" : k === "prism_lt_score" ? "months" : k === "market_cap" ? CR_UNIT : m ? UNIT_LINE[m.unit] ?? "" : "");
 /** Task #243 (pack T1): the standard columns in named groups, each a run of neighbouring columns of one kind (Market cap, the Prism score,
  *  the two technical pillars, anything else). */
 type Band = { kind: "size" | "score" | "tech" | "other"; n: number };
@@ -437,7 +439,7 @@ export function ScreenerPro() {
             {cat.isLoading && <RowSkeleton label="Loading the filters: size, sector, valuation, growth, debt, ownership and price trend…" rows={6} rowHeight={36} />}
             {data && <>
               {/* task #364: the search over every filter, near the top; it narrows the topic groups below at once (Enter opens the full list) */}
-              <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters, e.g. debt, ROE, promoter" value={find}
+              <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters: debt, ROE…" value={find}
                 onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setPicker({ q: find }); } }} /></label>
               <p className="srt-grp">Start here</p>
               <div className="ssw-sec ssw-start"><h3>Market cap</h3>

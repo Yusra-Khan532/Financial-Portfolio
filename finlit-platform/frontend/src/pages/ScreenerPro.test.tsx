@@ -242,7 +242,7 @@ describe("task #64 Part 4: the panel and the header", () => {
   });
   it("task #364: the search narrows every group at once and opens the ones that match", async () => {
     mount(); await ready();
-    fireEvent.change(screen.getByPlaceholderText("Search filters, e.g. debt, ROE, promoter"), { target: { value: "roe" } });
+    fireEvent.change(screen.getByPlaceholderText("Search filters: debt, ROE…"), { target: { value: "roe" } });
     expect([...document.querySelectorAll(".srt-at")].map((h) => h.textContent)).toEqual(["Profitability"]);
     expect(within(document.getElementById("srt-b-profitability")!).getByRole("checkbox", { name: "Return on equity" })).toBeTruthy();
   });

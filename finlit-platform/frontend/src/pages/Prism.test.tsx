@@ -21,7 +21,7 @@ vi.mock("../lib/prism", async (orig) => {
   };
 });
 vi.mock("../lib/premium", () => ({ useGold: () => state.gold, useSlashFocus: () => undefined, pushRecent: () => undefined, readRecent: () => [] }));
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ showcase: state.showcase, isAdmin: state.admin, ready: state.ready, prismReportsPerDay: state.perDay }) }));
+vi.mock("../lib/auth", () => ({ useAuth: () => ({ showcase: state.showcase, isAdmin: state.admin, ready: state.ready, prismReportsPerDay: state.perDay }), useAuthMaybe: () => ({ isAdmin: state.admin, seesAll: true }) }));
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), useSearchIndex: () => ({ data: undefined }), useQuotesFor: () => ({ data: undefined }) }));
 vi.mock("../lib/screener", () => ({ useUniverse: () => ({ data: undefined, isLoading: false, isError: false }) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => state.gold, upgrade: () => undefined }), TIER: { gold: { n: "Gold", ic: "crown", tc: "--t-gold" } } }));

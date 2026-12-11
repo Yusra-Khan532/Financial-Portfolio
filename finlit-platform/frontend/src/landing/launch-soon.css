@@ -20,9 +20,10 @@
 .fls-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--ui-fls-gold); }
 .fls-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--ui-fls-gold); opacity: 0; animation: fls-ping 2s ease-out 1s infinite; }
 @keyframes fls-ping { 0% { opacity: .8; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.5); } }
-.fls-t { margin: 0; font: 600 var(--ui-fs-21)/1.2 "Source Serif 4 Variable", "Source Serif 4", var(--serif, Georgia), serif; letter-spacing: -.005em; color: var(--ui-fls-ink); }
+/* task #631 H3: the card's 21px title and 13.5px line were off the type scale; 20px and 14px */
+.fls-t { margin: 0; font: 600 var(--fs-20)/1.2 "Source Serif 4 Variable", "Source Serif 4", var(--serif, Georgia), serif; letter-spacing: -.005em; color: var(--ui-fls-ink); }
 .fls-t em { font-style: italic; font-weight: 500; color: var(--ui-fls-gold); }
-.fls-b { margin: 6px 0 0; font-size: var(--ui-fs-13-5); line-height: 1.5; color: var(--ui-fls-mute); max-width: 46ch; }
+.fls-b { margin: 6px 0 0; font-size: var(--fs-14); line-height: 1.5; color: var(--ui-fls-mute); max-width: 46ch; }
 .fls-act { display: flex; align-items: center; gap: 10px; }
 .fls-go { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; border-radius: var(--r-ctl); cursor: pointer; text-decoration: none; font: 600 var(--fs-14) "Inter Variable", Inter, system-ui, sans-serif; color: var(--ui-fls-btn-ink); white-space: nowrap; background: var(--ui-fls-btn); box-shadow: var(--ui-fls-btn-shadow); transition: transform .2s ease, box-shadow .2s ease; }
 .fls-go:hover { transform: translateY(-1px); box-shadow: var(--ui-fls-btn-shadow-hover); }
