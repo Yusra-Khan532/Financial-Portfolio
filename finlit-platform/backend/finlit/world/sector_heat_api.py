@@ -24,12 +24,12 @@ from fastapi import APIRouter, Request, Response
 from ..auth.entitlements import has, sees_all
 from ..auth.routes import fail
 from ..auth.service import current
-from ..wording import problems as wording_problems
 from . import cluster
 from . import impact as I
 from . import sector_heat as H
 from .api import desk_gate
 from .channels_api import lib
+from .wording import check as wording_check
 
 router = APIRouter(prefix="/api/world")
 
@@ -62,8 +62,8 @@ async def build(request: Request, window: str, now: datetime) -> dict:
     out = H.compute(window, now, H.nse_sectors(), library, inputs["stories"], inputs["moves"], inputs["betas"], inputs["crosswalk"], H.breadth_board())
     out["factorSnapshot"] = inputs["betaSnapshot"]
     for s in H.lines(out):
-        if wording_problems(s):   # FinLit's own lines are fixed and tested; this only reports a slip
-            I.log.warning("world sector heat: a line reads as advice: %s", s[:80])
+        if wording_check(s, "sector_heat"):   # FinLit's own lines are fixed and tested; this only reports a slip (Part 16: the desk's one checker)
+            I.log.warning("world sector heat: a line breaks the desk's wording rules: %s", s[:80])
     return out
 
 

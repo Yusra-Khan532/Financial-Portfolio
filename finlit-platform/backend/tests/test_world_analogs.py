@@ -22,11 +22,11 @@ from finlit.world.offload import analog_tasks as AT
 from finlit.world.offload import analogs as A
 from finlit.world.offload import dispatch, ledger, tasks
 from finlit.world.offload.tasks import Rejected
+from finlit.world.wording import STATS_CAUSAL
 from test_auth import anon, app, make_admin, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
 
-CAUSAL = ("because", "caused", "causes", "due to", "drives", "driven", "driver of", "impact", "effect", "leads to", "results in", "sensitiv",
-          "responds", "response", "reacts", "explains", "will move", "forecast of", "predict")
+CAUSAL = STATS_CAUSAL   # Part 16 (D105): the list lives in finlit/world/wording.py with every other wording rule, word for word
 XS = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5]        # the planted excess returns (per cent), one per episode
 
 
@@ -712,5 +712,24 @@ async def test_the_read_routes_follow_the_desk_switch_and_give_each_figure_n_sam
         await _desk(app, True)
         assert (await member.get("/api/world/analogs?trigger=brent_up_5pct_week")).status_code == 200
         assert (await member.get("/api/world/events?kind=tariff")).status_code == 200
+        # Part 16 (D106): the company rows wait for the world_company_stats switch; the sector rows and the events' dates and sources do not
+        await _company_stats(app, False)
+        off = (await member.get("/api/world/events?kind=usfda")).json()
+        assert off["companyStats"]["shown"] is False and off["rows"] and not [x for x in off["rows"] if x["entityType"] == "stocks"]
+        held = [x for x in off["events"] if x["entityType"] == "stock"]
+        assert held and all(x["beta"] is None and x["car"] == {"0_1": None, "0_5": None, "m1_5": None} and x["held"] and x["day0"] for x in held)
+        assert [x for x in fda["rows"] if x["entityType"] == "sector"] == [x for x in off["rows"] if x["entityType"] == "sector"]
+        await _company_stats(app, True)
+        on = (await member.get("/api/world/events?kind=usfda")).json()
+        assert "companyStats" not in on and [x for x in on["rows"] if x["entityType"] == "stocks"] == named
+        assert [x for x in on["events"] if x["entityType"] == "stock"] == [x for x in fda["events"] if x["entityType"] == "stock"]
     finally:
         await _desk(app, False)
+        await _company_stats(app, False)
+
+
+async def _company_stats(app, on):
+    from finlit.world import flags
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO feature_flags (name, enabled) VALUES ('world_company_stats', $1) ON CONFLICT (name) DO UPDATE SET enabled = $1", on)
+    flags.reset()

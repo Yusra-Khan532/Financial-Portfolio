@@ -20,6 +20,7 @@ import {
   AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, IMPORTANCE_NOTE, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
   type DeskCounts, type DeskStory, type ListKey,
 } from "../lib/worldDesk";
+import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world-desk.css";
 
 const PHONE = "(max-width: 899px)";
@@ -310,7 +311,7 @@ export function WorldDeskPage() {
             <p>{MEDIA_NOTE} {list.data?.note}</p>
             <p>{AI_NOTE}</p>
             <p>{IMPORTANCE_NOTE}</p>
-            <p className="wdk-disc">{DISCLAIMER}</p>
+            <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
           </footer>
         </>)}
     </div>

@@ -32,7 +32,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
 from .. import global_markets as gm
-from .. import wording
+from . import wording   # Part 16: the desk's one wording module
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
 from . import calendar as C
@@ -341,7 +341,7 @@ def problems(e: EventIn) -> List[str]:
     if e.forecast and not (e.forecast_kind and e.forecast_source in FORECAST_SOURCES and e.forecast_as_of):
         out.append("a forecast needs its kind (survey or nowcast), its source (a forecast row of the register) and its as-of date")
     for f in ("title", "india_angle", "note"):
-        p = wording.problems(getattr(e, f) or "")
+        p = wording.check(getattr(e, f) or "", "desk")
         if p:
             out.append(f"{f.replace('_', ' ')} reads like advice ({', '.join(p)}); describe, never advise")
     return out

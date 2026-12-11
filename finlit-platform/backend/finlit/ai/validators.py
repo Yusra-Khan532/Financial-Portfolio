@@ -6,7 +6,8 @@ then to the facts-only result (router.py).
   * entities: every entity id the model chose was on the candidate list the dictionary offered for this text (`only_candidates`);
   * numbers: every number the text states matches one of the given facts (from FinLit's database) at the precision written;
   * expected values: fields fixed by FinLit's own rules (the sign or direction a driver rule gives) must come back unchanged;
-  * wording: every string passes finlit.wording.problems (describe, never advise).
+  * wording: every string passes the Global Desk's one wording checker (finlit/world/wording.py, the "desk" profile since Part 16: Part 0's
+    advice words, opening calls and directional forecasts, ranking words; describe, never advise).
 
 `only_candidates` is Part 2's guardrail, `world/matcher.py`: it keeps the ids that were offered (once each, in order) and returns the rest second.
 It takes the matcher's result (its `candidate_ids`) or a plain list of ids.
@@ -20,7 +21,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import orjson
 
-from .. import wording
+from ..world import wording
 from ..world.matcher import only_candidates
 
 
@@ -32,6 +33,7 @@ class Spec:
     facts: Optional[Mapping[str, Any]] = None           # the numbers the text may state; None = no number check
     expect: Optional[Mapping[str, Any]] = None          # top-level fields that must come back exactly so (direction from the driver rule)
     wording: bool = True
+    wording_profile: str = "desk"                      # the profile of world/wording.py the strings are checked with
 
 
 @dataclass
@@ -211,5 +213,5 @@ def check(text: str, spec: Optional[Spec] = None) -> Checked:
                 problems.append(f"expected {k} = {want!r} from FinLit's rule, got {got!r}")
     if spec.wording:
         for t in texts:
-            problems += [f"wording: {p!r}" for p in wording.problems(t)]
+            problems += [f"wording: {p!r}" for p in wording.check(t, spec.wording_profile)]
     return Checked(data=data, problems=problems, dropped=dropped)

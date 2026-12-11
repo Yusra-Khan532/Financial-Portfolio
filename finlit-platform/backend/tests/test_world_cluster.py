@@ -227,7 +227,7 @@ async def test_a_story_summary_only_from_the_router_and_only_when_it_passes(stor
         out = await cluster.summarise(store, T, router=good)
         assert out == {"asked": 1, "written": 1} and good.calls[0][0] == "card"
         s = await _story(store, ids[EVENT[0][4]])
-        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · Not reviewed" and s["summary_version"] == s["version"]
+        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · not reviewed" and s["summary_version"] == s["version"]
         assert not wording.problems(s["summary"])
         assert (await cluster.summarise(store, T, router=good))["asked"] == 0                         # one summary a version
         prompt = good.calls[0][1]

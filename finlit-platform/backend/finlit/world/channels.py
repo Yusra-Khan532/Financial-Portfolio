@@ -28,9 +28,15 @@ from urllib.parse import urlparse
 import orjson
 
 from .. import taxonomy as tx
-from ..wording import problems as wording_problems
 from . import channel_data as D
 from .entity_data import DRIVERS
+from .wording import check as _check   # Part 16: the desk's one wording module
+
+
+def wording_problems(text: str) -> List[str]:
+    """The desk profile of world/wording.py (Part 0's advice words, opening calls and forecasts, ranking words)."""
+    return _check(text, "desk")
+
 
 log = logging.getLogger("finlit.world.channels")
 

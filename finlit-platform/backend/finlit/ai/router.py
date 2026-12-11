@@ -30,10 +30,11 @@ import orjson
 from . import clients, providers, validators
 from .clients import Prompt, ProviderError, QuotaError
 from .quota import Quota
+from ..world.wording import LABEL_AI_NOT_REVIEWED
 
 log = logging.getLogger("finlit.ai.router")
 
-AI_LABEL = "AI-assisted · Not reviewed"
+AI_LABEL = LABEL_AI_NOT_REVIEWED   # D5: the one copy is finlit/world/wording.py (Part 16)
 FACTS_ONLY_NOTE = "Summary unavailable right now; the facts below are complete"
 MAX_INVALID = 2                 # the first answer that fails a check, and the one retry on the next provider
 DEADLINE_S = 90.0               # no new provider is asked after this long

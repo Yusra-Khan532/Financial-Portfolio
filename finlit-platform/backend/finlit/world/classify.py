@@ -748,7 +748,7 @@ async def run(store: Any, max_minutes: float = 4.0, now: Optional[datetime] = No
                            "cards, calls, ms) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, $12::jsonb, $13)",
                            now, out["status"], out["waiting"][:300], CD.VERSION, out["stories"], out["rules"], out["router"], out["rulesOnly"],
                            out["dropped"], out["gated"], orjson.dumps(out["cards"]).decode(), orjson.dumps(out["calls"]).decode(), out["ms"])
-        await conn.execute("DELETE FROM world_classify_runs WHERE run_at < $1::timestamptz - interval '90 days'", now)
+        # the 90-day retention of these runs is enforced nightly by world/retention.py (Part 16, D108), not on every run
         await conn.execute("INSERT INTO world_meta (key, value, updated_at) VALUES ($1, $2, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, "
                            "updated_at = now()", CD.RUN_META, now.isoformat())
     if sum(v for k, v in out["cards"].items() if k not in ("no_rule", "waiting")):

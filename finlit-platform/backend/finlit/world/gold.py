@@ -272,7 +272,7 @@ async def check(store: Any, now: Optional[datetime] = None, started_by: str = "j
             now, res["goldVersion"], res["rulesVersion"], res["taxonomyVersion"], len(getattr(dictionary, "entities", {}) or {}), res["stories"],
             orjson.dumps(res["metrics"]).decode(), orjson.dumps(FLOORS).decode(), res["below"], orjson.dumps(res["misses"][:60]).decode(), secs,
             started_by[:40])
-        await conn.execute("DELETE FROM world_gold_runs WHERE run_at < $1::timestamptz - interval '400 days'", now)
+        # the 400-day retention of these runs (the newest always kept) is world/retention.py's, in the nightly housekeeping (Part 16, D108)
     m = res["metrics"]
     return {"status": "ok", "run": rid, "stories": res["stories"], "seconds": secs, "below": res["below"],
             "drivers": [m["drivers"]["precision"], m["drivers"]["recall"]], "entities": [m["entities"]["precision"], m["entities"]["recall"]],

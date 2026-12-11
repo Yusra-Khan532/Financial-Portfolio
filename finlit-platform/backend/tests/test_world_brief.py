@@ -427,7 +427,7 @@ async def test_the_ai_summary_is_checked_and_the_template_is_its_floor(store, mo
     task, prompt, spec, facts = good.asked[0]
     assert task == "brief" and spec.facts == facts and "7,297.07" in facts["lines"] and "never say how any market will open" in prompt.system
     r = await _row(store, date(2026, 12, 10), "morning")
-    assert out["ai"] and r["ai"]["label"] == "AI-assisted · Not reviewed" and r["ai"]["text"].startswith("Overnight the S&P 500")
+    assert out["ai"] and r["ai"]["label"] == "AI-assisted · not reviewed"   # Part 16: D5's label as fixed and r["ai"]["text"].startswith("Overnight the S&P 500")
     assert r["run"]["ai"]["provider"] == "fake"
     bad = FakeRouter("With GIFT Nifty up, the Nifty is set to open higher and banks will rise through the session today.")
     out = await B.refresh(store, now=THU_MORNING, edition="morning", force=True, router=bad)

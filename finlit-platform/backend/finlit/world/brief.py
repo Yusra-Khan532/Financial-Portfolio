@@ -15,7 +15,7 @@ Two editions a day, built by the `world-brief` job from FinLit's own tables, nev
 Every figure comes from SQL with its source, delay and as-of time or day; a figure FinLit does not hold, or holds too old, is a dash with the reason,
 never a guess (D90). The text is FinLit's template (labelled "Automated brief"); optional prose comes from the AI router's "brief" task (Part 23),
 checked by the router and again by `problems` below; when no provider answers, or the text fails a check, the brief is complete without it (D92).
-`problems` is Part 0's advice-word check (finlit.wording) plus the brief's own: no opening calls ("Nifty set to open higher") and no forecasts.
+`problems` is Part 0's advice-word check plus the brief's own (both in world/wording.py since Part 16): no opening calls ("Nifty set to open higher") and no forecasts.
 Weekends and NSE holidays get an edition too, marked as such (D91). Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -30,17 +30,17 @@ from zoneinfo import ZoneInfo
 
 import orjson
 
-from .. import wording
+from . import wording as W   # Part 16: the desk's one wording module
 
 log = logging.getLogger("finlit.world.brief")
 
 IST = ZoneInfo("Asia/Kolkata")
 NY = ZoneInfo("America/New_York")
 TEMPLATE = "2026-12-10.1"
-LABEL = "Automated brief"
+LABEL = W.LABEL_BRIEF                 # D5: "Automated brief" (Part 16 keeps every fixed label in world/wording.py)
 LABEL_NOTE = ("Built by FinLit's template from FinLit's own stored figures and stories, every figure with its source and time. Not written or "
               "reviewed by a person.")
-AI_LABEL = "AI-assisted · Not reviewed"
+AI_LABEL = W.LABEL_AI_NOT_REVIEWED    # D5: "AI-assisted · not reviewed"
 EDITIONS = ("morning", "evening")
 EDITION_NAME = {"morning": "Pre-open brief", "evening": "Evening wrap"}
 MORNING_AT = (7, 50)              # after the sector job's last start (07:30) and before NSE's pre-open (09:00); D89
@@ -73,31 +73,17 @@ PROXY_LINE = ("GIFT Nifty has no current trade from NSE IX (its last trade is mo
 FED_ODDS_WHY = ("Not stored in FinLit yet: the Fed path odds have no reader (Part 26's policy path); the Atlanta Fed's Market Probability Tracker "
                 "shows them.")
 
-# The brief's own check, beside Part 0's advice words: no opening call and no forecast in FinLit's text or the AI's.
-NOT_FORECAST = re.compile(r"\b(?:not|never|no|nor) (?:a |an )?(?:forecasts?|predictions?)\b|\bdoes not say how\b", re.I)
-OPENING = re.compile(
-    r"\b(?:set|poised|likely|expected|seen|tipped|headed|heading|indicated|indicating|signall?(?:ing|s)|points?|pointing|looks?|looking) "
-    r"(?:for|to) (?:an? )?(?:open|start|opening)\w*\b"
-    r"|\bopen(?:s|ing|ed)? (?:higher|lower|flat|strong|weak|positive|negative|up|down|in the (?:green|red))\b"
-    r"|\bgap[- ]?(?:up|down)\b"
-    r"|\b(?:positive|negative|higher|lower|strong|weak|firm|soft|muted|flat|subdued|cautious|bullish|bearish) (?:open|opening|start)\b"
-    r"|\b(?:will|would|could|may|might|shall|is going to|are going to|likely to|expected to|set to) "
-    r"(?:rise|fall|gain|drop|climb|slide|slip|rally|decline|surge|plunge|jump|tumble|open|rebound|recover|extend|move|trade|stay|remain)\b"
-    r"|\b(?:forecasts?|forecasting|predicts?|predicted|predictions?|projections?)\b"
-    r"|\boutlook for (?:today|tomorrow|the (?:day|session|week))\b",
-    re.I)
+# The brief's own check, beside Part 0's advice words: no opening call and no forecast in FinLit's text or the AI's. Part 16 (task #645, D105)
+# moved its lists, word for word, into world/wording.py (the desk's one wording module): NOT_FORECAST, OPENING (the opening calls and "will
+# rise" forms) and FORECAST (the forecast nouns, "outlook for today"), checked with the "brief" profile, which adds the desk's ranking words.
+NOT_FORECAST = W.NOT_FORECAST
+OPENING = re.compile(W.OPENING.pattern + "|" + W.FORECAST.pattern, re.I)     # the brief's pattern as Part 11 wrote it (one expression)
 
 
 def problems(text: str) -> List[str]:
-    """Why a line of FinLit's (or the AI's) text cannot be shown in the brief: Part 0's advice words, an opening call or a forecast; [] when it
-    only describes."""
-    out = list(wording.problems(text or ""))
-    masked = NOT_FORECAST.sub(" ", text or "")
-    for m in OPENING.finditer(masked):
-        h = " ".join(m.group(0).lower().split())
-        if h not in out:
-            out.append(h)
-    return out
+    """Why a line of FinLit's (or the AI's) text cannot be shown in the brief: Part 0's advice words, an opening call, a forecast or a ranking
+    word; [] when it only describes."""
+    return W.check(text or "", "brief")
 
 
 # ------------------------------------------------------------------------------------------------ numbers in words
@@ -746,7 +732,7 @@ async def prose(store, heads: Sequence[Mapping[str, Any]], edition: str, router:
         facts = {"lines": " | ".join(lines)}
         prompt = Prompt(system=SYSTEM.format(name=EDITION_NAME[edition].lower()), user=orjson.dumps({"lines": lines}).decode(), max_tokens=300,
                         temperature=0.2)
-        res = await router.call("brief", prompt, Spec(schema=SCHEMA, facts=facts), facts=facts)
+        res = await router.call("brief", prompt, Spec(schema=SCHEMA, facts=facts, wording_profile="brief"), facts=facts)
     except Exception as e:   # the router never raises for a provider; this is the database or Redis
         log.warning("world brief: the AI router could not be asked", exc_info=True)
         return None, "The AI router could not be asked, so the brief is FinLit's template only.", {"asked": True, "error": type(e).__name__}
@@ -761,7 +747,7 @@ async def prose(store, heads: Sequence[Mapping[str, Any]], edition: str, router:
     if bad:
         return None, ("The AI text was refused by the brief's wording check (" + ", ".join(bad) + "), so the brief is FinLit's template only."), \
             {"asked": True, "tried": tried, "refused": bad}
-    return {"text": " ".join(text.split()), "label": res.label}, "AI-assisted summary of the lines below; every figure in it is from them.", \
+    return {"text": " ".join(text.split()), "label": W.fixed_label(res.label)}, "AI-assisted summary of the lines below; every figure in it is from them.", \
         {"asked": True, "tried": tried, "provider": res.provider}
 
 

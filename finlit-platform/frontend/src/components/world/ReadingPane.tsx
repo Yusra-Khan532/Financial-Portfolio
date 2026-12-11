@@ -1,6 +1,6 @@
 // The Global Desk's reading pane (Global Desk Part 6, docs/WORLD.md D69-D72, task #591): one story, shown beside the desk's table on a computer,
 // as a full-screen sheet on a phone, and as the body of the story page (/world/story/:id). In the zero-budget design's order: FinLit's one-line
-// summary on top (labelled "AI-assisted · Not reviewed" when FinLit's AI writing help wrote it, otherwise the line of facts FinLit holds), the lead
+// summary on top (labelled "AI-assisted · not reviewed" when FinLit's AI writing help wrote it, otherwise the line of facts FinLit holds), the lead
 // headline with its source, time and "Read at publisher", the names, driver and sectors, an official release's details, then every outlet's report
 // (its own headline as a link, its name and time; never an article's text, never a publisher's picture) and the story's timeline.
 // No NewsArticle markup: a story is grouped by FinLit from many outlets, so it carries no author's article data.
@@ -15,6 +15,7 @@ import {
   AI_NOTE, DISCLAIMER, DOTS, MEDIA_NOTE, ago, importanceText, partsText, reachWhy, reasonText, sectorHref, shareHref, useDeskStory, type DeskReport, type DeskStory,
   type Market,
 } from "../../lib/worldDesk";
+import { withFixed } from "../../lib/pageDisclaimer";
 
 /** The sectors and shares a story reaches, as links: `max` of each in a feed row (with "+N more"), all of them in the pane. */
 export function Reaches({ m, max, why = false }: { m?: Market; max?: number; why?: boolean }) {
@@ -169,7 +170,7 @@ export function ReadingPane({ id, preview, onClose, impact, page = false, headin
       <footer className="wdk-read-foot">
         <p>{MEDIA_NOTE}</p>
         {s.summary && <p>{AI_NOTE}</p>}
-        <p className="wdk-disc">{DISCLAIMER}</p>
+        <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
       </footer>
     </article>
   );
