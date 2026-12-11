@@ -1,6 +1,6 @@
 # Task #646: the Global Desk shows only market-moving world news, ranked by how it reaches Indian sectors and shares
 
-Branch `claude/world-market-gate-646` from `main`, merged with `main` three times as it moved (Parts 11, 17 and 15; Part 16; the orjson removal, 58a4a2349). Decisions D109-D112
+Branch `claude/world-market-gate-646` from `main`, merged with `main` four times as it moved (Parts 11, 17 and 15; Part 16; the orjson removal; up to 9711df41a). Decisions D109-D112
 in `docs/WORLD.md`. No migration, no new job. The hand-checked samples, the by-source counts and the before and after headlines are in
 `docs/tasks/646-sample.md`; the screenshots in `docs/tasks/646-shots/` (16 files: the desk before and after on the same 48 hours, the reading
 pane and Console's left-out list, each at 1280 and 390 wide, light and dark; 43 to 143 KB, no two alike).
@@ -44,8 +44,8 @@ pane and Console's left-out list, each at 1280 and 390 wide, light and dark; 43 
 | R4 | Iterate to the targets, then check a fresh untuned sample and report it separately | Done, reported separately | The three fresh samples are in their own sections of `646-sample.md`, each with the decision when it was judged and the decision now |
 | R5 | Gold recall at least 0.97 for driver-labelled India-yes stories; the no-driver stories kept, and why | Done | Recall 1.000 (161 of 161); 59 no-driver stories kept (44 labelled India, 15 not), each listed with the gate's reason in `646-sample.md` (Indian listings, Indian companies with a company event, rate decisions and data of major economies); `test_gold_recall_for_driver_labelled_india_stories` |
 | R6 | Unit tests for the gate, the government filter (real headlines), importance v2 and narrowing | Done | `backend/tests/test_world_market_gate.py` (68 tests) |
-| R7 | Backend tests | Done | `tests/test_world*.py`, `test_ask_sectors.py` (TOOLS_SHA256 updated for the page reader's new desk wording), `test_ask_614.py`, `test_jobs*.py`, `test_etf.py`, `test_seo*.py`: 1,328 passed, 1 skipped. Part 15's `test_world_impact_v2.py`, Part 16's `test_world_wording.py` (the gate's headline phrases listed as never shown, with the reason) and `test_world_cluster.py` (the v2 order) updated |
-| R8 | Frontend: tsc, full vitest, eslint on the changed files, vite build | Done | `tsc --noEmit` clean; vitest 8,336 passed in 952 files (new `WorldDesk646.test.tsx`, 6; `WorldBrief.test.tsx` with the brief's links); eslint clean on the 9 changed files; vite build passes |
+| R7 | Backend tests | Done | `tests/test_world*.py`, `test_ask_sectors.py` (TOOLS_SHA256 updated for the page reader's new desk wording), `test_ask_614.py`, `test_jobs*.py`, `test_etf.py`, `test_seo*.py`: 1,330 passed, 1 skipped. Part 15's `test_world_impact_v2.py`, Part 16's `test_world_wording.py` (the gate's headline phrases listed as never shown, with the reason) and `test_world_cluster.py` (the v2 order) updated |
+| R8 | Frontend: tsc, full vitest, eslint on the changed files, vite build | Done | `tsc --noEmit` clean; vitest 8,346 passed in 953 files (new `WorldDesk646.test.tsx`, 6; `WorldBrief.test.tsx` with the brief's links); eslint clean on the 9 changed files; vite build passes |
 | R9 | Screenshots: desk before and after (same fixture from the real 48 hours), the pane, Console's left-out list; 4 views each; under 200 KB; no two alike | Done | `646-shots/` (16 files, largest 143 KB, md5 all different). The fixture is the 48 hours read the way the desk reads them; private individuals' names and PANs in SEBI notices are redacted in it |
 | R10 | This checklist with evidence | Done | This file |
 
