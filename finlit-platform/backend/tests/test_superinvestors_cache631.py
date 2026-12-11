@@ -22,7 +22,7 @@ class Redis:
         return jsonx.dumps(self.value) if self.value is not None else None
 
     async def set(self, key, raw, ex=None):
-        self.value = jsonx.loads(raw)
+        self.value = si._decode(raw)   # the copy is stored gzip-compressed since 11 Dec 2026
         self.sets.append((key, ex))
 
 
