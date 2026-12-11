@@ -398,3 +398,17 @@
   .fd .fd-nw .fd-wn { flex-basis: 100%; }
   .fd .fd-nw .fd-nr { display: flex; align-items: center; gap: 8px; text-align: left; }
 }
+
+/* ---------- Task #616 (pack 05): Dividends ---------- */
+.fd .fd-inc-k { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fd .fd-inc-k > div { min-width: 0; display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
+.fd .fd-inc-k small { font-size: var(--fs-12); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fd .fd-inc-k b { font-size: var(--fs-20); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+.fd .fd-inc-k span { font-size: var(--fs-13); color: var(--muted); line-height: 1.4; }
+.fd .fd-incb { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 76px; padding: 4px 0 0; border-bottom: 1px solid var(--fd-line); }
+.fd .fd-incb > span { min-width: 0; display: grid; justify-items: center; align-content: end; gap: 4px; height: 100%; }
+.fd .fd-incb i { display: block; width: min(100%, 22px); border-radius: var(--ui-r-mark) var(--ui-r-mark) 0 0; background: var(--gold); }
+.fd .fd-incb i.fd-z { background: var(--fd-line); }
+.fd .fd-incb small { font-size: var(--fs-12); color: var(--faint); line-height: 1.3; white-space: nowrap; }
+.fd .fd-inc-c a { min-height: 52px; }
+@media (max-width: 420px) { .fd .fd-inc-k { grid-template-columns: 1fr; } .fd .fd-incb { gap: 3px; } .fd .fd-incb small { font-size: var(--ui-fs-11); } }
