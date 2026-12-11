@@ -150,7 +150,14 @@ async def supervise(settings: Any, once: bool = False, dry_run: bool = False, wa
                 loop.add_signal_handler(s, stop.set)
             logging.getLogger("finlit.jobs").info("supervisor started (pid %s)", os.getpid())
             while not stop.is_set():
-                await sup.step()
+                try:
+                    await sup.step()
+                except LockHeld:
+                    raise
+                except Exception:
+                    # 11 Dec 2026: ending the process here stops every running job (shutdown below), so an error the step did not expect is
+                    # logged and the loop goes on; only another supervisor holding the lock, or a stop signal, ends it.
+                    logging.getLogger("finlit.jobs").exception("a supervisor step failed; the running jobs go on and the next step tries again")
                 try:
                     await asyncio.wait_for(stop.wait(), sup.cfg.poll_s)
                 except asyncio.TimeoutError:

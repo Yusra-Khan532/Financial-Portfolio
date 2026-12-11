@@ -782,5 +782,8 @@ footer.band { padding-block: 0; border-top: 1px solid rgba(255,255,255,.08); }
 /* Console > Data health: set logos from links (components/admin/LogoCoverage.tsx) */
 .lg-links { display: grid; gap: 8px; margin: 12px 0 16px; }
 .lg-links textarea { width: 100%; font: var(--fs-13)/1.5 var(--font-mono, monospace); }
+.lg-any { display: grid; gap: 8px; margin: 12px 0 0; }
+.lg-any-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lg-any-row input { flex: 1 1 120px; min-width: 0; width: auto; max-width: 240px; min-height: 40px; text-transform: uppercase; }
 .lg-res { margin: 0; padding-left: 18px; font-size: var(--fs-13); }
 .lg-res .ok { color: var(--gain); } .lg-res .no { color: var(--loss); }
