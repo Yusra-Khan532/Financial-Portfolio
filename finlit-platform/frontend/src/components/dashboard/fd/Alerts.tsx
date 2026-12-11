@@ -21,11 +21,11 @@ import { codeLabel } from "../../../lib/fdWeek";
 import { badge, counts, fired, isNew, SHOWN, whenWord, type AlertPanel, type Fired } from "../../../lib/fdAlerts";
 
 export type Inds = { state: "locked" | "loading" | "failed" | "none" | "ok"; n: number; changed: YourGroup[]; total: number; week: string | null };
-export type AlertsData = { list: Fired[]; nNew: number; own: number; ready: boolean; inds: Inds };
+export type AlertsData = { list: Fired[]; nNew: number; own: number; ready: boolean; inds: Inds; /** task #616 (pack 13): the member's own alerts have arrived */ ownReady?: boolean };
 
 /** The member's triggered alerts, how many are new since the last look, and their industries that changed state. */
 export function useAlertsSection(): AlertsData {
-  const notes = useNotices(), previous = useLastVisit("dash-alerts"), { alerts } = useAlerts();
+  const notes = useNotices(), previous = useLastVisit("dash-alerts"), { alerts, loading: alertsLoading, error: alertsError } = useAlerts();
   const list = useMemo(() => fired(notes.items), [notes.items]);
   const nNew = list.filter((f) => isNew(f, previous)).length;
   // the member's industries, exactly as Sector Pulse reads them (pages/SectorPulse.tsx): shares held, their quantity, last close and industry
@@ -50,7 +50,7 @@ export function useAlertsSection(): AlertsData {
     const h = hist.data, last = h.week_ends?.length ? h.week_ends[h.week_ends.length - 1] : h.dates.length - 1;
     return { state: groups.length ? "ok" : "none", n: groups.length, changed: f.changed, total: f.total, week: h.dates[last] ?? null };
   }, [open, symbols, book, board.data, board.isError, hist.data, hist.isError, mem.data, mem.isError, quotes.data]);
-  return { list, nNew, own: alerts.length, ready: !notes.loading, inds };
+  return { list, nNew, own: alerts.length, ready: !notes.loading, inds, ownReady: !alertsLoading && !alertsError };
 }
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
