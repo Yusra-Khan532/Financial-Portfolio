@@ -96,7 +96,8 @@ export const useDeskStory = (id: number | null) => useQuery<DeskOne, ApiError>({
 
 /** The desk's keys (the design's shortcuts): "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. Letters and Enter are left
  *  alone while the reader types in a field or uses a control's own Enter. */
-export type DeskKey = "search" | "next" | "prev" | "open" | "filters" | "close" | null;
+/** Part 21 (task #650, D127): "o" opens like Enter, "?" shows the keys list, "g" starts a two-key jump to a panel (then m, c, d or b; `goPanel`). */
+export type DeskKey = "search" | "next" | "prev" | "open" | "filters" | "close" | "help" | "go" | null;
 export function deskKey(e: { key: string; code?: string; altKey?: boolean; shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean; target?: EventTarget | null }): DeskKey {
   const t = e.target as HTMLElement | null;
   const tag = (t?.tagName || "").toLowerCase();
@@ -108,7 +109,20 @@ export function deskKey(e: { key: string; code?: string; altKey?: boolean; shift
   if (e.key === "j") return "next";
   if (e.key === "k") return "prev";
   if (e.key === "Enter" && !(tag === "a" || tag === "button")) return "open";
+  if (e.key === "o") return "open";
+  if (e.key === "?") return "help";
+  if (e.key === "g") return "go";
   return null;
+}
+
+/** The panel letters after "g" (Part 21, D127): m markets, c calendar, d the desk's stories, b the brief. */
+export type GoPanel = "markets" | "calendar" | "desk" | "brief";
+export const GO_KEYS: Record<string, GoPanel> = { m: "markets", c: "calendar", d: "desk", b: "brief" };
+/** The second key of a "g" jump, pressed within `GO_MS` of the "g"; null for anything else (the jump is then dropped). */
+export const GO_MS = 1500;
+export function goPanel(gAt: number | null, now: number, key: string): GoPanel | null {
+  if (gAt == null || now - gAt > GO_MS) return null;
+  return GO_KEYS[key] ?? null;
 }
 
 /** "12 min ago", "3 h ago", "2 days ago"; "just now" under a minute (the table's relative time beside the IST time). */

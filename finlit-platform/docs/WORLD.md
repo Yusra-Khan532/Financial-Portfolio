@@ -52,7 +52,7 @@ Rules every part obeys:
 | 18 | Global links on stocks, sectors and funds | M | 2 | 13, 15, 16 | **Done** (task #647) |
 | 19 | Saved feeds, alerts and exposure digests | M | 3 | 6, 18 | **Done** (task #648) |
 | 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | **Done** (task #649) |
-| 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
+| 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | **Done** (task #650) |
 | 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
 | 23 | Free-quota AI router | M | 1b | 0, 22 | **Done** (task #577) |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
@@ -190,6 +190,14 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D122 | Pre-answered story questions (Part 20) | `GET /api/world/stories/{id}/questions`: up to five questions about one story (how it reaches India, which sectors and through which channel, the driver behind it, the evidence behind the card, who reported it and when), answered at once from the story and its Part 10/15 card, with the desk page each answer comes from. No AI writes them and none is counted (D4: every plan, visitors too once the desk is open). Each line passes Part 16's desk checker or is left out; a line from Part 15's AI text keeps "AI-assisted · not reviewed". Open like the story itself (desk gate, administrators always), Redis 60 s, `Cache-Control: private` | 20 |
 | D123 | FinLit AI opened from a desk page (Part 20) | The reading pane and the story page show "Ask FinLit AI about this story" (its pre-answered questions and "Ask your own question"); sector heat, a driver card and the Global links block show "Ask FinLit AI about ...". The panel then names its subject, lists its questions, and sends the subject's page with a written question, so the server reads the desk first. The subject is kept only while the reader stays on the page it was opened from. A written question is an ordinary FinLit AI question: the same quota and the same plan allowances (D4), no new counter | 20 |
 | D124 | Labels, the checker and MCP (Part 20) | A written answer that read the desk carries "AI-assisted · not reviewed" (D5) in its done event, in its cached copy and as a chip under the answer; it is checked whole with Part 16's desk profile and the label check, and a failing answer is withheld (the stream ends `withheld`, the desk's links stay). Figures in the answer that none of the reads hold are found by the grounding check (tested on the question set). FinLit's MCP server lists the same seven tools, marked read-only, only while the desk is open (and names them in `/.well-known/mcp.json` only then); same envelope, per-key rate limits and call counter; a closed desk answers the closed line as an error result | 20 |
+| D125 | The desktop workspace (Part 21) | `/world` on a desktop is one workspace: the markets strip on top, then the feed, the reading pane and a rail with the calendar, sector heat, the tone sparkline and the brief. Each panel reuses its own component and hook (`components/world/*`, `Sparkline.tsx`) and keeps its own gate and plan check: markets and tone are public, the calendar, drivers and brief follow the desk gate, sector heat answers `plan_required` below Gold as before; a refused panel says why in its own box. Every plan sees the same layout; no gate is widened and no `world_*` switch changes. The feed and the rail can be resized by dragging or with the arrow keys (Home or a double-click puts them back); the sizes and the density (comfortable or compact) are kept in the reader's browser (`localStorage`, every read and write in try/catch, a blocked store falls back to the defaults). Dark mode is the site's own theme, switched from the workspace bar too | 21 |
+| D126 | The phone World hub (Part 21) | At 768 px or narrower `/world` is a hub with five bottom tabs: Desk, Markets, Calendar, Drivers, Brief (`?panel=` keeps the tab in the address, so back and a shared link work). Every panel is one column; no two-column grid is squeezed onto a phone. The tab bar sits above the site's own bottom bar (`--ui-bar-h`) and the safe area, stops at the end of the hub (it never covers the disclaimer or the footer), and the Tools button moves up above it | 21 |
+| D127 | Keyboard shortcuts (Part 21) | `?` opens the shortcut list (a dialog, Esc closes it and focus stays inside). j/k move through the stories, o or Enter opens one, / goes to the desk's search, g then m, c, d or b jumps to markets, calendar, the desk or the brief (within 1.5 s). Keys are ignored while the reader types in a field, and while the list is open. The desk listens first and stops `/` there, so the site's own search box (`/` elsewhere, Ctrl or Cmd K everywhere) does not open on top of it; no other site shortcut is taken | 21 |
+| D128 | The `world_i18n` table (Part 21) | Migration 232 (231 was the highest on main): `world_i18n(key, lang, text, source, updated_at)`, key and language checked, `hi` only for now, seeded by hand with Hindi for every one of FinLit's own desk words (187 keys: driver names and descriptions, channel names and lines, mechanisms, the impact card's levels, effects, strengths, families and fixed sentences, and the desk's labels). The English is in code (`world/i18n.py` `english()`, from the driver library, the channel library and the card's own labels) and is the fallback for any key without a row | 21 |
+| D129 | What is translated (Part 21) | Only FinLit's own fixed words. Never a source's name, a headline, a country or company name, a figure or a date: those stay exactly as reported. Each Hindi row is checked: no advice word (the desk's English list plus a Hindi list), every number and every code (RBI, OPEC, CPI and the like) of the English kept, Western digits only, not empty. A missing row shows the English for that one key; the language choice is kept in the reader's browser, and the page says FinLit's own words are in Hindi while sources and figures stay as reported | 21 |
+| D130 | The route (Part 21) | `GET /api/world/i18n?lang=hi` returns the labels, the English, the keys that fell back and the counts; any other language answers English. Gated like the driver library (the desk gate; administrators always), Redis 10 minutes, `Cache-Control: private, max-age=600`, `Vary: Cookie`. It is read only after a reader picks Hindi; English needs no call | 21 |
+| D131 | Lazy panels and the phone budget (Part 21) | The rail's panels mount only when within 200 px of the screen (IntersectionObserver), from one lazily loaded chunk (`WorkspacePanels`); on the phone hub a panel loads only when its tab is opened, so the phone's Desk tab loads no panel code at all. Measured with 4x CPU slowdown on a 390 px phone: the same 41 script files as main, +5.5 KB gzip (302.9 against 297.4 KB), the table in about the same time (the PR has the runs) | 21 |
+| D132 | Machine-translated headlines (Part 21) | Not built. The spec makes them optional; a headline is the source's own words, and a free nightly translator with a per-headline "machine-translated" label can be added later on the same table (a new `source` value) without touching the route's shape | 21 |
 
 ## Part 0: what is in place
 
@@ -1203,6 +1211,27 @@ read-only through FinLit's MCP server. All of it is hidden while the desk is clo
   ranking, forecast and label strings withheld; the pre-answered builder; the string walk; the questions route's gate, plans and no count; MCP
   closed and open; the ask route labelled, counted, cached and withheld), `frontend/src/components/world/askWorld649.test.tsx`;
   `docs/tasks/649-checklist.md` and `docs/tasks/649-shots/`.
+
+## Part 21: what is in place
+
+The terminal layout, Hindi and phone polish (task #650; D125-D132). `/world` is a desktop workspace with resizable panels, a density switch and
+keyboard shortcuts; on a phone it is a hub with five bottom tabs; FinLit's own desk words can be read in Hindi.
+
+- **The workspace**, `frontend/src/components/world/Workspace.tsx` (the bar: density, language, theme, reset sizes, shortcuts; the splitters;
+  `WhenVisible`; the shortcut dialog; the phone tabs) and `WorkspacePanels.tsx` (markets, calendar, sector heat, tone, brief and drivers, each on
+  its own hook and gate, loaded lazily, D125, D131); `pages/WorldDesk.tsx` puts them together; `styles/world-workspace.css` (classes `wsx-`,
+  ui tokens only).
+- **The keys**, `lib/worldDesk.ts` (`deskKey`: o, ?, g; `goPanel`, D127).
+- **Hindi**: `backend/finlit/world/i18n.py` (the English, the checks, the view, `GET /api/world/i18n`, D128-D130), migration
+  `232_world_i18n.sql`, `frontend/src/lib/worldI18n.ts` (the English copy, the language choice, `useWorldT`); `ImpactCard.tsx`, the drivers
+  and the desk's labels read through it.
+- **No job.** One table (migration 232), one route, no new page.
+- **Open**: machine-translated headlines (D132); the Gold views of sector heat and the brief were checked with sample figures on a local build;
+  the live check waits for the `world_desk` switch.
+- **Proof**: `backend/tests/test_world_i18n_650.py` (the seed covers every key, no advice, numbers and codes kept, the fallback, the frontend
+  English equals the backend's, the route's gate and fallback), `frontend/src/pages/worldWorkspace650.test.tsx` (layout and gates, lazy panels,
+  density and sizes kept, a store that throws, the shortcuts, `/` not reaching the site search, Hindi and its fallback, sources unchanged, the
+  phone tabs, no two-column phone grid); `docs/tasks/650-checklist.md` and `docs/tasks/650-shots/`.
 
 ## Lab branch triage (6 Dec 2026)
 
