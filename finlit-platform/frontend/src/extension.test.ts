@@ -86,3 +86,47 @@ describe("the site's Docker build", () => {
     expect(own.split("\n").filter((l) => /^\s*import\b.*from\s+["']\.\.\/\.\.\/extension/.test(l))).toEqual([]);
   });
 });
+
+describe("the FinLit Ventures logo in the extension (owner, 28 Nov 2026: no background, never on a green or black box, never without VENTURES)", () => {
+  const file = async (f: string) => {
+    const { readFileSync } = await import("node:fs"); const { fileURLToPath } = await import("node:url");
+    return readFileSync(fileURLToPath(new URL(`../../extension/${f}`, import.meta.url)));
+  };
+  const read = async (f: string) => (await file(f)).toString("utf8");
+  /** The top-left pixel of a PNG (RGBA): in the first row every PNG filter leaves the first pixel as it is, so it can be read straight after inflating. */
+  const corner = async (f: string) => {
+    const { inflateSync } = await import("node:zlib");
+    const b = await file(f); const parts: Buffer[] = []; let colourType = -1;
+    for (let o = 8; o < b.length;) { const n = b.readUInt32BE(o), type = b.toString("latin1", o + 4, o + 8);
+      if (type === "IHDR") colourType = b[o + 17]; if (type === "IDAT") parts.push(b.subarray(o + 8, o + 8 + n)); o += 12 + n; }
+    const raw = inflateSync(Buffer.concat(parts));
+    return { colourType, alpha: raw[4] };
+  };
+  it("shows the logo's light and dark versions in the button, the card and the toolbar menu, never the old bar-chart mark", async () => {
+    const content = await read("content.js"), popup = await read("popup.html");
+    for (const src of [content, popup]) expect(src).not.toMatch(/M5 20v-5|M12 20V10|M19 20V4|icon48\.png/);
+    expect(content).toContain("i.src = LOGO[v];");
+    for (const v of ["light", "dark"]) {   // the pictures inside the page script are exactly icons/logo-*.png (make-icons.py writes them)
+      const b64 = (await file(`icons/logo-${v}.png`)).toString("base64");
+      expect(content).toContain(`${v}: "data:image/png;base64,${b64}"`);
+    }
+    expect(content).toContain('s.textContent = "FinLit Ventures"');   // a page that refuses the pictures gets the name in words
+    expect(content).toMatch(/bubble\.appendChild\(logo\(20\)\)/);
+    expect(content).toMatch(/lg\.appendChild\(logo\(24\)\)/);
+    expect(content).not.toMatch(/background:#0c1f15/);   // no dark box behind the logo
+    expect(popup).toContain('srcset="icons/logo-dark.png" media="(prefers-color-scheme: dark)"');
+    expect(popup).toContain('src="icons/logo-light.png"');
+  });
+  it("draws every toolbar icon on a clear background (no box behind the logo)", async () => {
+    for (const n of [16, 32, 48, 128]) {
+      const c = await corner(`icons/icon${n}.png`);
+      expect(c.colourType).toBe(6);   // RGBA
+      expect(c.alpha).toBe(0);
+    }
+  });
+  it("opens no extension file to pages (so no page can tell the extension is installed)", async () => {
+    const manifest = JSON.parse(await read("manifest.json"));
+    expect(manifest.web_accessible_resources).toBeUndefined();
+    expect(await read("content.js")).not.toContain("chrome.runtime.getURL");
+  });
+});

@@ -102,6 +102,7 @@ class Supervisor:
         self.running: Dict[str, Running] = {}
         self.started_at = clock.now()
         self.ticks = 0
+        self.lock_errors = 0           # lock refreshes in a row that Redis did not answer (step)
         self._last_decide = 0.0
         self._last_fresh = -1e9
         self._probe_cache: Dict[str, tuple] = {}
@@ -585,7 +586,20 @@ class Supervisor:
     async def step(self) -> None:
         now = self.clock.now()
         self.ticks += 1
-        if not await self.signals.refresh_lock():
+        try:
+            held = await self.signals.refresh_lock()
+        except Exception as exc:
+            # 11 Dec 2026: the supervisor restarted 14 times in an afternoon and every restart killed the running jobs (the sector build four times).
+            # Its Redis calls give up after 3 s, and with the CPU at 3-5 per core (deploys, the jobs' lower CPU weight) one slow answer here used to
+            # end the process. A Redis that does not answer cannot hand the lock to anyone else either, so the loop keeps watching its jobs; the
+            # next refresh takes the lock again, or raises LockHeld if another supervisor really holds it.
+            self.lock_errors += 1
+            self.last_error = f"lock refresh: {type(exc).__name__}"
+            log.warning("could not refresh the supervisor lock (%s, %d in a row); the running jobs go on", type(exc).__name__, self.lock_errors)
+            held = True
+        else:
+            self.lock_errors = 0
+        if not held:
             raise LockHeld("another supervisor took over")
         try:
             await self.signals.heartbeat(now, {"pid": __import__("os").getpid(), "ticks": self.ticks, "running": sorted(self.running), "startedAt": self.started_at.timestamp(),

@@ -67,9 +67,26 @@ change backend/finlit/worker.py four
 echo "wait: waiting for score to finish (held 1 of 150 min)" > "$T/gate_answer"
 reset; bash "$D" jobs force >/dev/null 2>&1
 ok "force: moved at once, the gate not asked" "up -d --no-deps --no-build --force-recreate jobs|gate release" "$(calls)"
+# 6b. a gate that cannot answer (11 Dec 2026): the move waits and the gate is asked again; it goes on once the silence is older than the most a
+#     held deploy waits (DEPLOY_HOLD_MAX_MIN), so a fix still ships; an answer in between clears the silence
 change backend/finlit/worker.py five; echo "gibberish" > "$T/gate_answer"
+before="$(code)"; reset; bash "$D" jobs >/dev/null 2>&1
+ok "a gate that cannot answer: the move waits" "gate check" "$(calls)"
+ok "...the container keeps its old code" "$before" "$(code)"
+[ "$(pending)" != none ]; ok "...the move is pending" "0" "$?"
+[ -s "$FINLIT_HOME/state/jobs_gate_silent_since" ]; ok "...and the first silence is recorded" "0" "$?"
 reset; bash "$D" jobs >/dev/null 2>&1
-ok "a gate that cannot answer: the move goes on" "gate check|up -d --no-deps --no-build --force-recreate jobs|gate release" "$(calls)"
+ok "still silent a minute later: still waiting" "gate check" "$(calls)"
+echo "wait: waiting for ingest to finish (held 2 of 150 min)" > "$T/gate_answer"
+reset; bash "$D" jobs >/dev/null 2>&1
+[ ! -e "$FINLIT_HOME/state/jobs_gate_silent_since" ]; ok "an answer clears the silence" "0" "$?"
+echo "gibberish" > "$T/gate_answer"
+reset; bash "$D" jobs >/dev/null 2>&1
+echo $(( $(date +%s) - 151 * 60 )) > "$FINLIT_HOME/state/jobs_gate_silent_since"
+reset; bash "$D" jobs >/dev/null 2>&1
+ok "silent for longer than 150 minutes: the move goes on" "gate check|up -d --no-deps --no-build --force-recreate jobs|gate release" "$(calls)"
+[ ! -e "$FINLIT_HOME/state/jobs_gate_silent_since" ]; ok "...and the silence is cleared" "0" "$?"
+ok "...and nothing is pending" "none" "$(pending)"
 # 7. the jobs container stopped (crashed, or stopped by hand) with the same code: started again
 rm -f "$T/running"; reset; bash "$D" jobs >/dev/null 2>&1
 ok "a stopped jobs container is started again" "up -d --no-deps --no-build --force-recreate jobs|gate release" "$(calls)"
