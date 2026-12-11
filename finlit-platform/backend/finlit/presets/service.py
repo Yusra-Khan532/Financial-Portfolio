@@ -6,10 +6,11 @@ import json
 import logging
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from .. import jsonx
 from .. import prism_screen
+from ..looplag import off_loop
 from ..prism_candles import expected_session
 from ..screener.data import get_table
 from . import derive, engine, history as hist_mod, industry as ind_mod, listday, modellists, patterns as pat_mod, sectorread, theme_map, themes
@@ -59,7 +60,7 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     # weekday rule alone (24 Nov 2026, Guru Nanak Jayanti, an NSE holiday, was the date of every list); each company's close of that day comes with it
     market = await listday.load(store, table.symbols, expected)
     as_of = market.day or expected
-    prism = prism_screen.cards(await store.prism_cards(None))
+    prism = await asyncio.to_thread(prism_screen.cards, await store.prism_cards(None))
     async with store.pool.acquire() as conn:
         overrides = {r["symbol"]: r["industry"] for r in await conn.fetch("SELECT symbol, industry FROM industry_override")}
         listed = {r["symbol"]: ("NSE" if r["nse_code"] else "BSE") for r in await conn.fetch("SELECT symbol, nse_code FROM companies WHERE nse_code <> '' OR bse_code <> ''")}
@@ -70,14 +71,31 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     await _score_moves(store, prism, as_of)
     for sym, f in (await _recent_results(store, as_of)).items():
         prism.setdefault(sym, {}).update(f)
-    reading = sectorread.load()          # task #243 (pack v4): the Sector reading, from the live Sector Pulse and Rotation release (the job runs on weekend nights)
-    sectorread.apply_labels(reading, await _record_labels(store, reading))   # task #409: the peer label from the weekly record, as on every page
-    sectorread.mark(prism, reading)
+    reading = await asyncio.to_thread(sectorread.load)          # task #243 (pack v4): the Sector reading, from the live Sector Pulse and Rotation release (the job runs on weekend nights)
+    labels = await _record_labels(store, reading)
+    await asyncio.to_thread(_apply_reading, prism, reading, labels)   # task #409: the peer label from the weekly record, as on every page
     # task #555 (pack v6, part B): the readings of Strong stocks in healthy sectors and the broad market line, from the exchange candles and the same sector reading
     nse_syms = [s for s in table.symbols if listed.get(s) == "NSE"]
     model = await _model_fields(store, nse_syms, as_of, (reading or {}).get("by") or {}, (reading or {}).get("date"), persist)
     for sym, f in model.items():
         prism.setdefault(sym, {}).update(f)
+    # 11 Dec 2026 (website-wide stalls): the frame's Python work (every company's industry, themes, tags and derived scores) runs in a worker thread;
+    # a list a visitor opens that has no saved copy used to build it on the website's one event loop, holding every page while it ran
+    fr, clean, ev, pos = await asyncio.to_thread(_assemble, table, prism, as_of, overrides, listed, hist_rows, market, history_days, reading, model)
+    fr.patterns = await pat_mod.load(store)          # the nightly chart-pattern run (None until the first one has been made)
+    if persist:
+        await _persist(store, fr, clean, ev, pos)
+    return fr
+
+
+def _apply_reading(prism: Dict[str, dict], reading: Optional[dict], labels: Any) -> None:
+    sectorread.apply_labels(reading, labels)
+    sectorread.mark(prism, reading)
+
+
+def _assemble(table, prism, as_of, overrides, listed, hist_rows, market, history_days, reading, model):
+    """The frame from what build_frame read (runs in a worker thread)."""
+    off_loop("presets frame")
     clean = ind_mod.derive(zip(table.symbols, table.industry), overrides)
     nse = nse_industries()
     industry = {s: nse[s] for s in table.symbols if s in nse}      # NSE industry, one level (task 64, fix 6); the site's own cleaned label is still stored in industry_clean
@@ -89,10 +107,7 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     fr.history_days = history_days
     fr.sector_dates = {"sectors": (reading or {}).get("date"), "rotation": (reading or {}).get("rotationDate")}
     fr.market_line = modellists.market_line(model, as_of.isoformat())      # task #555: the broad market line (None when no counted stock has a 3-month return)
-    fr.patterns = await pat_mod.load(store)          # the nightly chart-pattern run (None until the first one has been made)
-    if persist:
-        await _persist(store, fr, clean, ev, pos)
-    return fr
+    return fr, clean, ev, pos
 
 
 async def _model_fields(store, symbols: List[str], as_of: date, sector: Dict[str, dict], sectors_day: Optional[str], persist: bool) -> Dict[str, dict]:
@@ -289,6 +304,43 @@ def same_snapshot(body: dict, snapshot: str) -> bool:
     return have is None or have == snapshot
 
 
+# 11 Dec 2026 (website-wide stalls): a list with no saved copy (Redis lost it, or a new chip set) is worked out on demand. Each such list used to build
+# its own frame (every company, half a second to seconds of Python) on the website's event loop; a cold check of the screens (/api/screener/selfcheck)
+# built it once per screen, 13 s of held loop on a fast machine. Now the frame is built once and shared for FRAME_REUSE_S by every list worked out
+# meanwhile (the nightly job does the same: one frame for every screen), and the lists themselves are worked out in a worker thread, one at a time.
+FRAME_REUSE_S = 120
+_frame: Dict[str, Any] = {"at": 0.0, "fr": None, "flight": None, "db": None}
+_run_lock = __import__("threading").Lock()
+
+
+async def shared_frame(store) -> engine.Frame:
+    """The frame for on-demand lists: reused for FRAME_REUSE_S, and built by one caller at a time (the others wait for that build)."""
+    import time as _time
+    tag = id(getattr(store, "pool", store))
+    if _frame["fr"] is not None and _frame["db"] == tag and _time.monotonic() - _frame["at"] < FRAME_REUSE_S:
+        return _frame["fr"]
+    flight = _frame["flight"]
+    if flight is None or flight.done() or _frame.get("flight_db") != tag:
+        async def build() -> engine.Frame:
+            fr = await build_frame(store)
+            _frame.update(at=_time.monotonic(), fr=fr, db=tag)
+            return fr
+        flight = asyncio.ensure_future(build())
+        _frame.update(flight=flight, flight_db=tag)
+    return await asyncio.shield(flight)
+
+
+def reset_frame() -> None:
+    _frame.update(at=0.0, fr=None, flight=None, db=None)
+
+
+def run_off_loop(fr: engine.Frame, preset: Preset, active: List[str]) -> dict:
+    """engine.run in a worker thread; one at a time, because the frame is shared and engine.run fills its caches (ensure_setups)."""
+    off_loop("presets engine.run")
+    with _run_lock:
+        return engine.run(fr, preset, active)
+
+
 async def get_result(store, preset: Preset, active: List[str]) -> Optional[dict]:
     """The cached answer; on a miss compute it once (a Redis lock keeps concurrent first requests to one computation, bounded by COMPUTE_TIMEOUT).
     None when another worker is computing and did not finish within WAIT_S (the API answers 503 'computing')."""
@@ -304,8 +356,8 @@ async def get_result(store, preset: Preset, active: List[str]) -> Optional[dict]
         got = True
     if got:
         try:
-            fr = await asyncio.wait_for(build_frame(store), COMPUTE_TIMEOUT)
-            body = engine.run(fr, preset, active or [engine.NO_CHIPS])
+            fr = await asyncio.wait_for(shared_frame(store), COMPUTE_TIMEOUT)
+            body = await asyncio.to_thread(run_off_loop, fr, preset, active or [engine.NO_CHIPS])
             await store_result(store, preset, body)
             # A list built here (no saved one: a new chip set, or the rules changed with a release) is written to the screen history too, so every company it serves has
             # its "Added" day; before, such a list was served without them until the next night (task #64, C3). Its own guard: the history never stops the list.

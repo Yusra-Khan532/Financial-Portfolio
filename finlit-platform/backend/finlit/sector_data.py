@@ -166,6 +166,22 @@ def read_json(path: Path) -> Any:
     return value
 
 
+async def aread_json(path: Path) -> Any:
+    """read_json for a request handler: a file already parsed comes from memory at once; a new or changed one (the first read after a sector
+    release, up to several MB) is read and parsed in a worker thread, so the website's event loop keeps answering meanwhile (11 Dec 2026)."""
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    key = (str(path), st.st_size, st.st_mtime_ns)
+    with _lock:
+        if key in _cache:
+            _cache.move_to_end(key)
+            return _cache[key]
+    import asyncio
+    return await asyncio.to_thread(read_json, path)
+
+
 def clear_cache() -> None:
     with _lock:
         _cache.clear()
