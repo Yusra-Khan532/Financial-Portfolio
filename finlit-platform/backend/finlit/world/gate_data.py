@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.7"
+VERSION = "2026-12-11.8"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -130,6 +130,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "could end its", "commentaries", "i m buying", "i m selling", "millionaire maker", "worth buying", "outperforms competitors",
         "underperforms competitors", "than broader market", "stock moves", "outpaces stock market", "lags stock market", "trails stock market",
         "bargain", "good upside", "too expensive", "could be worth", "i d own", "one stock", "stock i d", "worth owning", "has the edge", "makes sense", "which metal", "a boost for",
+        "prediction for", "predictions for", "strategy advised", "turns cautious", "let s not", "carried away", "call wall", "repeats claim",
         "which stock", "recovery still possible"),
      False),
     ("analyst-call", "an analyst's call or rating on a share", (
@@ -381,7 +382,7 @@ EVENTS: Tuple[Dict, ...] = (
     dict(code="ipo-listing", name="an Indian listing or share sale", official=False,
          any=("ipo", "ipos", "listing", "listing gains", "to list", "plans to list", "list within", "debut", "debuts", "public issue", "offer for sale", "ofs", "qip", "block deal",
               "block deals", "bulk deal", "stake sale", "rights issue", "anchor investors", "grey market premium", "subscribed", "subscription status",
-              "allotment", "primary market"), ctx=("@india_ipo",), sectors=("IN050103",)),
+              "allotment", "primary market", "anchor round", "anchor book"), ctx=("@india_ipo",), sectors=("IN050103",)),
     dict(code="index-change", name="an index change", official=False,
          any=("index inclusion", "index exclusion", "msci", "ftse russell", "rebalancing", "rebalance", "index review", "added to nifty",
               "removed from nifty"), ctx=(), drivers=("fpi-flows",)),
@@ -622,7 +623,7 @@ AI_SHARE_WORDS = ("shares", "stock", "stocks", "markets", "market", "tech", "nas
 # Data of another economy reaches India only when it is one of the large ones whose data move world markets (China, Japan, the euro area, the UK).
 # A data print that names no country, from an outlet of no known country, is the United States' when it uses these words ("Inflation Eases in
 # November as Gasoline Prices Dip", "Recent CPI Data Shows Inflation Eased"): India's own prints come from Indian outlets or name India.
-US_DATA_CUES = ("gasoline", "cpi", "consumer price index", "pce", "nonfarm", "payrolls", "jobless claims")
+US_DATA_CUES = ("labor department", "labor statistics", "bls", "gasoline", "cpi", "consumer price index", "pce", "nonfarm", "payrolls", "jobless claims")
 MAJOR_ECONOMIES = ("china", "chinese", "beijing", "japan", "japanese", "tokyo", "boj", "euro area", "eurozone", "euro zone", "germany", "german",
                    "ecb", "uk", "u k", "britain", "british", "bank of england", "boe", "pboc", "yuan", "yen", "euro", "global", "world")
 # The rupee driver of an item about another country's rupee (Pakistan, Sri Lanka, Nepal, Mauritius): those outlets and words.

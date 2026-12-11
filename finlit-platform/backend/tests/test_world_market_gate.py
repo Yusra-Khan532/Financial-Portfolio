@@ -301,6 +301,14 @@ def test_rules_7_filings_pages_recaps_and_which_metal(reader):
     assert not reader("Oil Prices Stay High: A Boost for ConocoPhillips' Operations?")["kept"]
 
 
+def test_rules_8_predictions_anchor_rounds_and_labour_data(reader):
+    """Rules 2026-12-11.8 (real headlines of 11 Dec 2026)."""
+    assert not reader("Nifty 50 Prediction for Tomorrow: 25,700 Line, 26,000 Call Wall", india=True)["kept"]
+    assert not reader("Let's not get carried away by November's stronger rupee", india=True)["kept"]
+    assert reader("Atomberg Technologies raises Rs 596 cr in anchor round", india=True)["kept"]
+    assert MG.decide(["News Wrap: Labor Department says inflation remains high"])["kept"]
+
+
 def test_a_sector_the_headline_names_leads_the_chips():
     """The owner: a China chip-curbs story leads with IT and electronics, not the tariff's textiles; the strongest rule comes next."""
     d = MG.decide(["US tariffs and new China curbs hit chipmakers"], [], [{"code": "us-tariffs", "score": 0.9}])
