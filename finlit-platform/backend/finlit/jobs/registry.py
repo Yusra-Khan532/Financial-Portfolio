@@ -123,8 +123,8 @@ def _sector_hours_next(t: datetime) -> datetime:
 # 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): a run takes 77 to 95 minutes, so one that started after about 06:00 reached its 90-minute cap
 # after 07:30 and its continuation could not start: on 8 and 10 Dec the board stayed on the older session all day. The run that started in its hours may
 # now continue until the 15:30 close (SECTOR_CONTINUE_UNTIL); a new build still starts only from 03:30 to 07:30 (or on the weekend nights).
-# 11 Dec 2026: the morning's run was killed at 15:08 IST (a supervisor restart) and its continuation could not start after 15:30 (the move of the jobs
-# container held every long job until then), so the board missed a whole session. A run that began in its hours and was cut by its cap or a restart now
+# 11 Dec 2026: the morning's run was killed at 15:08 IST (the supervisor restarted 14 times that afternoon) and its continuation could not start after
+# 15:30, so the board missed a whole session. A run that began in its hours and was cut by its cap or a restart now
 # continues until 21:30 IST the same day, so the slice ends by 23:00, before the weekday night's chain; a new build still starts only 03:30 to 07:30.
 SECTOR_CONTINUE_UNTIL = (21, 30)
 SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
