@@ -413,7 +413,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Order Flow: change, futures open interest and build-up, VWAP and pivot zone of every F&O stock, every 3 minutes in market hours plus the closing snapshot (docs/TRADING-LAB.md)"),
-        Job("lab-rsi", ("refresh-lab-rsi", "--max-minutes", "6"), priority=6, max_runtime_min=9, weight_mb=90, honours_pause=False, stall_min=9,
+        # weight_mb 320 (was 90): the server measured a peak of about 287 MB on 11 Dec 2026 (job_runs.peak_rss_mb), plus 10% for the sampling gap
+        Job("lab-rsi", ("refresh-lab-rsi", "--max-minutes", "6"), priority=6, max_runtime_min=9, weight_mb=320, honours_pause=False, stall_min=9,
             interval_min=15, interval_market=True, daily_at=(15, 45), day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab RSI heatmap: RSI(14) of every F&O stock on 5-minute, 15-minute, hourly and daily bars, every 15 minutes in market hours plus a closing pass (docs/TRADING-LAB.md)"),
@@ -744,7 +745,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "the FT, Bloomberg, SCMP, Al Jazeera), 16 Google News searches (India and US editions) and Currents, each at its own pace, into "
                  "news_items as media items (headline, link, outlet, time), tip and brokerage-call headlines held back with their reason, names "
                  "linked (world/media.py)"),
-        Job("world-cluster", ("refresh-world-cluster", "--max-minutes", "4"), priority=26, max_runtime_min=9, weight_mb=250, interval_min=10,
+        # weight_mb 450 (was 250): about 308 MB measured on the server on 11 Dec 2026 plus the headline model (about 130 MB) loaded once a run;
+        # three out-of-memory kills that day. The gate also learns from each run's peak (resources.effective_weight)
+        Job("world-cluster", ("refresh-world-cluster", "--max-minutes", "4"), priority=26, max_runtime_min=9, weight_mb=450, interval_min=10,
             sla=Sla("hours", 1), catchup=False, owns=("world_stories",),
             what="Global Desk stories (Part 4): the wire's and the press's items of the last 72 hours grouped into one story per event "
                  "(near-duplicates, shared names, then a small headline-embedding model on the server), each story's outlets, first and last "

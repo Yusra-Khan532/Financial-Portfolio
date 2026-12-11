@@ -1,9 +1,10 @@
 """Memory and CPU the supervisor looks at before it starts a job. A job that does not fit WAITS (with a reason); it is never silently skipped."""
 from __future__ import annotations
 
+import math
 import os
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Dict, Iterable, Mapping, Optional, Sequence
 
 
 # THE DISK LADDER (11 Dec 2026): one ordered set of lines for the server's 40 GB disk, so no job stops before the founder is told. Before, the FinEdge
@@ -69,6 +70,10 @@ class SystemResources:
     def oom_kills(self) -> Optional[int]:
         return oom_kills()
 
+    def capacity_mb(self) -> Optional[int]:
+        """This container's memory limit (the jobs container: 800 MB), or None without one. The gate's cap on a measured weight."""
+        return container_limit_mb()
+
     def snapshot(self) -> Snapshot:
         free, src = free_memory_mb()
         try:
@@ -101,4 +106,88 @@ def container_limit_mb(root: str = "/sys/fs/cgroup") -> Optional[int]:
             out = int(v) // 1048576
             break
     _LIMIT_CACHE[root] = out
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the memory each job really takes (11 Dec 2026)
+# Four out-of-memory kills in a day on the 2 GB server: the gate trusted the weights written in registry.py, and some were far below what the jobs
+# take (lab-rsi peaked at about 287 MB against 90, world-cluster about 308 MB against 250), so it let two of them start together and the 800 MB jobs
+# container ran out. Since #1476 every run records its peak (job_runs.peak_rss_mb). The gate now uses, for each job, the larger of its declared
+# weight and a high percentile of the peaks of its recent good and out-of-memory runs (with a little headroom: the peak is sampled every few
+# seconds, so the true peak is a little higher), capped at the container's size. Read from the database every WEIGHTS_REFRESH_S, not at every check.
+WEIGHTS_KEY = "jobs:weights"          # what the supervisor's gate uses now, for GET /api/jobs/status
+WEIGHTS_REFRESH_S = 1800.0            # the calibration is read again every 30 minutes (and at once after an out-of-memory kill)
+WEIGHT_PERCENTILE = 0.95              # p95 of the recent peaks: one unusual run does not set the weight, a common heavy run does
+WEIGHT_HEADROOM = 1.10                # the supervisor reads a job's peak every few seconds: the real peak is a little above the recorded one
+WEIGHT_RUNS = 20                      # the newest runs looked at, per job
+WEIGHT_DAYS = 14                      # ... of the last two weeks
+WEIGHT_CAP_MB = 4096                  # the cap when the container has no memory limit (a bad reading can never ask for more than this)
+WEIGHT_ROUND_MB = 10
+
+
+@dataclass(frozen=True)
+class Weight:
+    """The memory the gate counts for a job. source 'declared': registry.py's weight_mb (no measured run, or every measured peak was below it);
+    'measured': the recent runs' p95 peak with headroom was higher. capped: the measurement was larger than the container and was cut to its size."""
+    mb: int
+    source: str
+    declared_mb: int
+    measured_mb: Optional[int] = None     # the p95 of the recorded peaks (before headroom), None without a measured run
+    runs: int = 0
+    capped: bool = False
+
+    def public(self) -> Dict[str, Any]:
+        return {"weightMb": self.mb, "weightSource": self.source, "declaredWeightMb": self.declared_mb, "measuredPeakMb": self.measured_mb,
+                "measuredRuns": self.runs, **({"weightCapped": True} if self.capped else {})}
+
+
+def percentile(values: Iterable[float], q: float) -> Optional[float]:
+    """Nearest-rank percentile (q in 0..1) of the values, None when there are none. p95 of 20 runs is the 19th smallest: the single largest
+    reading of 20 is left out, two heavy runs of 20 set the weight."""
+    v = sorted(float(x) for x in values if x is not None and x > 0)
+    if not v:
+        return None
+    k = max(1, math.ceil(q * len(v)))
+    return v[k - 1]
+
+
+def effective_weight(declared_mb: int, peaks: Sequence[float], cap_mb: Optional[int] = None, q: float = WEIGHT_PERCENTILE,
+                     headroom: float = WEIGHT_HEADROOM) -> Weight:
+    """max(declared, p95(peaks) x headroom), rounded up to 10 MB, never above the cap (the container's limit) and never below the declared weight."""
+    declared = int(declared_mb)
+    cap = int(cap_mb) if cap_mb and cap_mb > 0 else WEIGHT_CAP_MB
+    p = percentile(peaks[:WEIGHT_RUNS], q)
+    if p is None:
+        return Weight(declared, "declared", declared)
+    measured = int(math.ceil(round(p * headroom / WEIGHT_ROUND_MB, 6)) * WEIGHT_ROUND_MB)   # round(): 400 x 1.1 is 440, not 450
+    n = len([x for x in peaks[:WEIGHT_RUNS] if x is not None and x > 0])
+    if measured <= declared:
+        return Weight(declared, "declared", declared, int(round(p)), n)
+    if measured > cap:
+        return Weight(max(cap, declared), "measured", declared, int(round(p)), n, capped=True)
+    return Weight(measured, "measured", declared, int(round(p)), n)
+
+
+def calibrate(declared: Mapping[str, int], peaks: Mapping[str, Sequence[float]], cap_mb: Optional[int] = None) -> Dict[str, Weight]:
+    """Every job's effective weight from its declared weight and its recent peaks (newest first)."""
+    return {name: effective_weight(mb, list(peaks.get(name) or ()), cap_mb) for name, mb in declared.items()}
+
+
+# The runs that say how much memory a job takes: good runs (ok, partial) and runs the memory limit killed (their recorded peak is where they were
+# when the kernel stopped them, so a lower bound of what they needed). Runs killed for another reason, timed out or failed early are left out:
+# they stopped before doing their whole work. Rows from before 11 Dec 2026 carry no cause; a SIGKILL then was written "most likely out of memory".
+PEAKS_SQL = (
+    "SELECT job, peak_rss_mb FROM (SELECT job, peak_rss_mb, row_number() OVER (PARTITION BY job ORDER BY id DESC) AS rn FROM job_runs "
+    "WHERE peak_rss_mb IS NOT NULL AND peak_rss_mb > 0 AND started_at > now() - make_interval(days => $1) "
+    "AND (status IN ('ok', 'partial') OR (status = 'killed' AND (counts->>'cause' = 'oom' "
+    "OR (counts->>'cause' IS NULL AND reason LIKE 'killed by SIGKILL%out of memory%'))))) t WHERE rn <= $2 ORDER BY job, rn")
+
+
+async def recent_peaks(pool: Any, days: int = WEIGHT_DAYS, runs: int = WEIGHT_RUNS) -> Dict[str, list]:
+    """{job: [peak MB, newest first]} from job_runs."""
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(PEAKS_SQL, days, runs)
+    out: Dict[str, list] = {}
+    for r in rows:
+        out.setdefault(r["job"], []).append(int(r["peak_rss_mb"]))
     return out

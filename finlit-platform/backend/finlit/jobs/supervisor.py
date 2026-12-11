@@ -22,6 +22,7 @@ from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobSt
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
+from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, Weight, calibrate
 from .schedule import fmt_ist, ist, shift_start
 
 log = logging.getLogger("finlit.jobs")
@@ -30,6 +31,12 @@ SHUTDOWN_WAIT_S = 20.0
 PROBE_EVERY_S = 300.0
 FRESHNESS_EVERY_S = 600.0
 FORCE_MAX_ATTEMPTS = 2
+# A job that needs more memory than this container has had free with no job running (in the last IDLE_WINDOW_S) can never fit beside another job:
+# it runs ALONE. The jobs started before it finish, nothing new starts beside it, and once nothing else runs it starts, even below its weight, after
+# ALONE_SETTLE_S with nothing running (memory a moment ago in use by the report lane or the page cache gets the chance to come back first). Never
+# skipped, never waiting for ever (11 Dec 2026).
+ALONE_SETTLE_S = 600.0
+IDLE_WINDOW_S = 6 * 3600.0
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -88,6 +95,7 @@ class Plan:
     start: List[Job] = field(default_factory=list)
     blocked: Dict[str, str] = field(default_factory=dict)
     deploy_hold: Optional[str] = None      # a new version waits for the running long job: no new long job starts (deploy_gate.py)
+    alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
 
 
@@ -126,6 +134,13 @@ class Supervisor:
         self.last_fresh_report: Optional[Dict[str, Any]] = None
         self.last_error: Optional[str] = None
         self.db_ok = True
+        # the memory each job really takes (resources.effective_weight), read from job_runs every WEIGHTS_REFRESH_S; declared weights until then
+        self.weights: Dict[str, Weight] = {}
+        self.weights_at: Optional[datetime] = None
+        self._weights_mono = -1e18
+        self._idle_free: List[tuple] = []           # (time, free MB) read while no job of ours was running: the most this container can give
+        self._alone_since: Dict[str, float] = {}
+        self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
 
     # ------------------------------------------------------------------------------------------------ start-up
     async def reconcile(self) -> int:
@@ -256,10 +271,28 @@ class Supervisor:
             for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
                 if name != job.name and self.jobs[name].group == job.group:
                     return f"waiting for {name} (one {job.group} job at a time)"
-        need = job.weight_mb + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
+        if plan.alone and plan.alone != job.name:
+            return f"waiting: {plan.alone} needs the memory to itself (about {self.weight_mb(self.jobs[plan.alone])} MB) and runs alone first"
+        need = self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
         avail = free_mb - reserved["mb"]
         if avail < need:
-            return f"waiting for memory: {int(avail)} MB free, needs about {need} MB"
+            most = self.idle_max_mb()
+            if most is None or need <= most:
+                self._alone_since.pop(job.name, None)
+                return f"waiting for memory: {int(avail)} MB free, needs about {need} MB"
+            # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
+            plan.alone = job.name
+            busy = [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
+            head = f"waiting for memory: {int(avail)} MB free, needs about {need} MB, more than this container has free with no job running ({most} MB): it runs alone"
+            if busy:
+                self._alone_since.pop(job.name, None)
+                return f"{head}; {', '.join(busy)} first finish, nothing new starts beside it"
+            since = self._alone_since.setdefault(job.name, now.timestamp())
+            left = ALONE_SETTLE_S - (now.timestamp() - since)
+            if left > 0:
+                return f"{head}; starts in {int(left // 60) + 1} min if memory does not free up first"
+            log.warning("%s starts alone: needs about %s MB, %s MB free, at most %s MB with no job running", job.name, need, int(avail), most)
+        self._alone_since.pop(job.name, None)
         if job.cls == "bulk" and (self.running or plan.start) and load > self.cfg.max_load_per_cpu:
             return f"waiting for the CPU: load {load:.1f} per core is above {self.cfg.max_load_per_cpu:g}"
         return None
@@ -329,7 +362,11 @@ class Supervisor:
         plan.deploy_hold = await self._deploy_hold(now)
         plan.first = next((n for n, j in self.jobs.items() if j.first_in is not None and j.first_in.ok(ist(now))
                            and (n in self.running or verdicts[n].due)), None)
+        await self.refresh_weights(now)
         snap = self.resources.snapshot()
+        if not self.running:
+            self._idle_free.append((now.timestamp(), int(snap.free_mb)))
+        self._idle_free = [(t, f) for t, f in self._idle_free if t > now.timestamp() - IDLE_WINDOW_S][-500:]
         # 11 Dec 2026: the free memory read now does not yet include what a job that started a minute ago will still take: a bulk job loads for
         # a while before it reaches its weight, and a second heavy job started into that gap pushed the container over its limit (SIGKILL). Every
         # running job's weight not yet reached (weight minus its peak so far) is kept free for it, so two heavy jobs never collide.
@@ -348,7 +385,9 @@ class Supervisor:
         # better priority, so the night of 12 Nov 2026 it took every slot and presets (the screen lists and their history) never ran (task #64, D-1).
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
                   if p in self.jobs and verdicts[p].due and not self._waits_for_due(j, p, plan, now)}
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, last[j.name], j.name in yields, j.priority, self._due_since.get(j.name, 0.0), j.name)):
+        claim = self._alone_claim if (self._alone_claim in verdicts and verdicts[self._alone_claim].due and self._alone_claim not in self.running) else None
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, last[j.name], j.name in yields, j.priority,
+                                                     self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
                 continue
             why = self._blocker(job, plan, snap.free_mb, snap.load_per_cpu, reserved, now)
@@ -356,12 +395,62 @@ class Supervisor:
                 plan.blocked[job.name] = why
             else:
                 plan.start.append(job)
-                reserved["mb"] += job.weight_mb
+                reserved["mb"] += self.weight_mb(job)
+        self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         return plan
 
     def outstanding_mb(self) -> int:
-        """Memory the running jobs are still expected to take: for each, its declared weight minus the peak it has reached so far (never below 0)."""
-        return sum(max(0, r.job.weight_mb - (r.peak_mb or 0)) for r in self.running.values())
+        """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
+        return sum(max(0, self.weight_mb(r.job) - (r.peak_mb or 0)) for r in self.running.values())
+
+    # ------------------------------------------------------------------------------------------------ the memory each job really takes
+    def weight_mb(self, job: Job) -> int:
+        """The weight the gate counts: the calibrated one (max of declared and measured, capped) once read, else the declared weight."""
+        w = self.weights.get(job.name)
+        return w.mb if w is not None else job.weight_mb
+
+    def weight_of(self, job: Job) -> Weight:
+        return self.weights.get(job.name) or Weight(job.weight_mb, "declared", job.weight_mb)
+
+    def capacity_mb(self) -> Optional[int]:
+        fn = getattr(self.resources, "capacity_mb", None)
+        try:
+            return fn() if fn else None
+        except Exception:
+            return None
+
+    def idle_max_mb(self) -> Optional[int]:
+        """The most memory this container had free with no job of ours running, in the last IDLE_WINDOW_S; None before the first such reading."""
+        return max((f for _, f in self._idle_free), default=None)
+
+    async def refresh_weights(self, now: datetime, force: bool = False) -> None:
+        """Read the recent peaks again (every WEIGHTS_REFRESH_S, or at once after an out-of-memory kill) and publish what the gate now uses. A failed
+        read keeps the last calibration (or the declared weights): the gate never stops for it."""
+        mono = now.timestamp()
+        if not force and mono - self._weights_mono < WEIGHTS_REFRESH_S:
+            return
+        self._weights_mono = mono
+        fetch = getattr(self.state, "recent_peaks", None)
+        if fetch is None:
+            return
+        try:
+            peaks = await fetch(WEIGHT_DAYS, WEIGHT_RUNS)
+        except Exception as exc:
+            log.warning("job weights not recalibrated (%s); the last ones stay in use", type(exc).__name__)
+            return
+        cap = self.capacity_mb()
+        self.weights = calibrate({n: j.weight_mb for n, j in self.jobs.items()}, peaks, cap)
+        self.weights_at = now
+        raised = {n: (w.declared_mb, w.mb) for n, w in self.weights.items() if w.source == "measured"}
+        if raised:
+            log.info("memory weights from measured peaks: %s", ", ".join(f"{n} {a}->{b} MB" for n, (a, b) in sorted(raised.items())))
+        try:
+            await self.signals.set_json(WEIGHTS_KEY, {
+                "at": now.isoformat(timespec="seconds"), "capMb": cap, "percentile": WEIGHT_PERCENTILE, "headroom": WEIGHT_HEADROOM,
+                "runs": WEIGHT_RUNS, "days": WEIGHT_DAYS, "refreshMinutes": int(WEIGHTS_REFRESH_S // 60), "idleFreeMb": self.idle_max_mb(),
+                "jobs": {n: w.public() for n, w in self.weights.items()}}, 3 * 86400)
+        except Exception:   # nosec B110 - the status line only; the gate already uses the new weights
+            pass
 
     async def decide(self) -> Plan:
         plan = await self.plan()
@@ -485,12 +574,15 @@ class Supervisor:
                 after = self._oom_kills()
                 if r.oom_at_start is not None and after is not None:
                     oom = after > r.oom_at_start
-                    reason += (f" (out of memory: the container's memory limit killed it at a peak of {r.peak_mb or '?'} MB; its weight is {r.job.weight_mb} MB)"
+                    reason += (f" (out of memory: the container's memory limit killed it at a peak of {r.peak_mb or '?'} MB; its weight is {self.weight_mb(r.job)} MB)"
                                if oom else " (not by the memory limit: the container's out-of-memory count did not change)")
                     counts["cause"] = "oom" if oom else "sigkill"
+                    if oom:
+                        self._weights_mono = -1e18     # its peak counts at the next decision: the weights are read again at once
                 else:
                     reason += " (most likely out of memory)"
                     counts["cause"] = "oom"
+                    self._weights_mono = -1e18
         elif rc == PARTIAL_EXIT or (detail and detail.get("status") == "partial"):
             # the job's essential step is done and an optional one is not (fund facts: scheme master ok, expense ratios or fund size not): degraded, not failed.
             # The last good figures stay in use; the reason names each step that did not work.
