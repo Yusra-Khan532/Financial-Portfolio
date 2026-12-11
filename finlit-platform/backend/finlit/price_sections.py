@@ -44,6 +44,7 @@ READ_DAYS = 4000          # every stored candle (they start about three years ba
 CHUNK = 50                # companies per read: 50 x about 800 candles plus their six stored charts (about 90 KB of JSON a report): well under 100 MB
 PAUSE_S = 0.2             # between chunks: the web server keeps the CPU it needs
 ADJUST_LIMIT = 0.02       # stored close against candle close at the join: more than 2% apart = an adjustment one side has not absorbed
+RETRY_PAUSE_S = 5.0       # a slow read is tried again after 5 s, then 10 s (store.retry_transient)
 STEP_ASIDE_S = 60.0       # at most this long per chunk waiting for a visitor's report to finish
 DAILY_RANGES = tuple(label for label, (_, grain) in PRICE_RANGES.items() if grain == "daily")
 WEEKLY_RANGES = tuple(label for label, (_, grain) in PRICE_RANGES.items() if grain == "weekly")
@@ -310,10 +311,16 @@ async def refresh(store, symbols: Optional[List[str]] = None, chunk: int = CHUNK
     companies (reports looked at), written, current (already at their newest candle; with force they are written too), no_candles, behind (its
     newest candle is older than the newest session in daily_candles: a holiday for its exchange, a suspended or delisted company; written all
     the same), skipped_adjust (left for the next full rebuild, see the module text), failed, left (not reached before max_minutes)."""
+    from .store import retry_transient
     started = time.monotonic()
-    pairs = await _reports(store, symbols)
-    async with store.pool.acquire() as conn:
-        newest = await conn.fetchval("SELECT max(day) FROM daily_candles")
+    # every read is tried again after a pause when the server is slow (11 Dec 2026: a run ended on a timeout, unrecorded, and the charts stayed
+    # a session behind); each company is written in its own transaction, so a repeated read never writes anything twice
+    pairs = await retry_transient(lambda: _reports(store, symbols), "price-sections: stored reports", pause_s=RETRY_PAUSE_S)
+
+    async def newest_day():
+        async with store.pool.acquire() as conn:
+            return await conn.fetchval("SELECT max(day) FROM daily_candles")
+    newest = await retry_transient(newest_day, "price-sections: newest session", pause_s=RETRY_PAUSE_S)
     newest_iso = newest.isoformat() if newest else None
     out = {"companies": len(pairs), "written": 0, "current": 0, "no_candles": 0, "behind": 0, "skipped_adjust": 0, "failed": 0, "left": 0,
            "newestSession": newest_iso, "rules": RULES, "adjustSymbols": [], "failedSymbols": []}
@@ -327,8 +334,8 @@ async def refresh(store, symbols: Optional[List[str]] = None, chunk: int = CHUNK
             break
         part = syms[i:i + chunk]
         await _step_aside(store)
-        hist = await candles.bulk(store, part, READ_DAYS)
-        stored = await _stored(store, part)
+        hist = await retry_transient(lambda: candles.bulk(store, part, READ_DAYS), "price-sections: candles", pause_s=RETRY_PAUSE_S)
+        stored = await retry_transient(lambda: _stored(store, part), "price-sections: stored charts", pause_s=RETRY_PAUSE_S)
         for sym in part:
             rows = hist.get(sym)
             for st in by_symbol[sym]:

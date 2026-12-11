@@ -1664,6 +1664,9 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     result = await lab_rsi.refresh(store, dc, max_minutes=args.max_minutes)
                 except DhanError as e:
                     result = {"status": "failed", "error": str(e)}
+                except Exception as e:      # the database or Redis after its retries (11 Dec 2026: four runs ended unrecorded): recorded, then failed
+                    from .store import describe_error
+                    result = {"status": "failed", "error": describe_error(e)}
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
@@ -1767,7 +1770,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 result = await world_cluster.run(store, max_minutes=args.max_minutes)
             except Exception as e:      # the database itself: the model or the AI router missing never fails the run
-                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+                from .store import describe_error
+                result = {"status": "failed", "error": describe_error(e)}
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
@@ -2536,7 +2540,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             elif args.cmd == "refresh-price-sections":
                 from . import price_sections
                 from .mf import record_run
-                res = await price_sections.refresh(store, symbols=[x.upper() for x in args.symbols] or None, force=args.force, max_minutes=args.max_minutes)
+                try:
+                    res = await price_sections.refresh(store, symbols=[x.upper() for x in args.symbols] or None, force=args.force, max_minutes=args.max_minutes)
+                except Exception as exc:     # the database after its retries (11 Dec 2026: a run ended unrecorded): recorded so /api/mf/status says why
+                    from .store import describe_error
+                    await record_run(store, args.cmd, {"status": "failed", "error": describe_error(exc)})
+                    raise
                 print(json.dumps(res, default=str)[:3000])
                 if res["left"]:   # stopped at its time box: recorded as partial and tried again (it continues: current charts are skipped)
                     from .jobs.reasons import PARTIAL_EXIT
