@@ -20,8 +20,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
-
+from .. import jsonx
 from . import wording   # Part 16: the Global Desk's one wording module (Part 0's advice words, labels, desk rules)
 from . import desk
 from .media import mt_label
@@ -134,7 +133,7 @@ LIMIT $2
 
 
 def _ents(v: Any) -> List[Dict[str, Any]]:
-    return orjson.loads(v) if isinstance(v, (str, bytes)) else (v or [])
+    return jsonx.loads(v) if isinstance(v, (str, bytes)) else (v or [])
 
 
 def story_json(r: Dict[str, Any]) -> Dict[str, Any]:

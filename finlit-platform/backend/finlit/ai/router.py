@@ -25,8 +25,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Dict, List, Mapping, Optional
 
-import orjson
-
+from .. import jsonx
 from . import clients, providers, validators
 from .clients import Prompt, ProviderError, QuotaError
 from .quota import Quota
@@ -212,12 +211,12 @@ async def card(router: Router, story_id: str, version: str, prompt: Prompt, spec
                                   story_id, version, task)
     if row is not None and (not row["facts_only"] or router.now() - row["created_at"] < FACTS_ONLY_RETRY):
         d = row["result"]
-        d = orjson.loads(d) if isinstance(d, (str, bytes)) else d
+        d = jsonx.loads(d) if isinstance(d, (str, bytes)) else d
         d["facts_only"] = d.pop("factsOnly", d.get("facts_only", False))
         return Result(**{**{k: v for k, v in d.items() if k in Result.__dataclass_fields__}, "cached": True})
     res = await router.call(task, prompt, spec, member_data=False, facts=facts)
     async with pool.acquire() as conn:
         await conn.execute("INSERT INTO ai_cards (story_id, version, task, result, provider, facts_only, created_at) VALUES ($1, $2, $3, $4::jsonb, $5, $6, now()) "
                            "ON CONFLICT (story_id, version, task) DO UPDATE SET result = $4::jsonb, provider = $5, facts_only = $6, created_at = now()",
-                           story_id, version, task, orjson.dumps(res.to_dict()).decode(), res.provider, res.facts_only)
+                           story_id, version, task, jsonx.dumps(res.to_dict()).decode(), res.provider, res.facts_only)
     return res

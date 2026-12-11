@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 import asyncpg
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Query, Request, Response
 
 from .auth.entitlements import has
@@ -364,7 +364,7 @@ async def _declarations(store) -> Dict[str, Dict[str, Decl]]:
     sig = [p["day"], p["fn"], p["fid"]]
     try:
         raw = await store.redis.get(DECL_KEY)
-        got = orjson.loads(zlib.decompress(raw)) if raw else None
+        got = jsonx.loads(zlib.decompress(raw)) if raw else None
         if got and got["sig"] == sig:
             return {qk: {sym: Decl(date.fromisoformat(d[0]), d[1], d[2]) for sym, d in by.items()} for qk, by in got["decls"].items()}
     except Exception:   # nosec B110 - an unreadable copy is read again from the feed
@@ -375,7 +375,7 @@ async def _declarations(store) -> Dict[str, Dict[str, Decl]]:
     out = assign([dict(r) for r in rows])
     try:
         packed = {qk: {sym: [d.date.isoformat(), d.confirmed, d.company] for sym, d in by.items()} for qk, by in out.items()}
-        await store.redis.set(DECL_KEY, zlib.compress(orjson.dumps({"sig": sig, "decls": packed}), 6), ex=86400)
+        await store.redis.set(DECL_KEY, zlib.compress(jsonx.dumps({"sig": sig, "decls": packed}), 6), ex=86400)
     except Exception:   # nosec B110 - Redis down: the rows just read are used
         pass
     return out
@@ -1165,14 +1165,14 @@ async def pipeline_status(store, today: Optional[date] = None) -> Dict[str, Any]
         for job in NOTE_JOBS:
             raw = await store.redis.get("wake:note:" + job)
             if raw:
-                skipped[job] = orjson.loads(raw)
+                skipped[job] = jsonx.loads(raw)
     except Exception:   # nosec B110 - Redis down: the notes are simply not shown
         pass
     failed_syms: List[Dict[str, Any]] = []
     try:   # companies the full rebuild could not store (quality gate / provider did not answer): the reason per symbol; each is asked again on the next run
         raw_fail = await store.redis.hgetall("results:fail")
         for k, v in raw_fail.items():
-            d = orjson.loads(v)
+            d = jsonx.loads(v)
             failed_syms.append({"symbol": k.decode() if isinstance(k, bytes) else k, "status": d.get("status"), "reason": d.get("reason"), "attempts": d.get("attempts"),
                                 "lastTriedAt": datetime.fromtimestamp(float(d["at"]), timezone.utc).isoformat(timespec="seconds") if d.get("at") else None})
         failed_syms.sort(key=lambda x: (x["lastTriedAt"] or "", x["symbol"]), reverse=True)

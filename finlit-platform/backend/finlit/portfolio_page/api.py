@@ -19,7 +19,7 @@ import logging
 import re
 from typing import Any, Dict, List, Literal, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -92,12 +92,12 @@ async def _sector_spellings(app) -> Dict[str, str]:
     except Exception:
         raw = None
     if raw:
-        return orjson.loads(raw)
+        return jsonx.loads(raw)
     async with app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT sector, count(*) AS n FROM companies WHERE sector IS NOT NULL AND sector <> '' GROUP BY sector")
     mapping = sector_map({r["sector"]: int(r["n"]) for r in rows})
     try:
-        await redis.set("pfpage:sectors:v1", orjson.dumps(mapping), ex=3600)
+        await redis.set("pfpage:sectors:v1", jsonx.dumps(mapping), ex=3600)
     except Exception:
         pass
     return mapping
@@ -112,7 +112,7 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
     app = request.app
     allowed, retry = await app.state.limiter.hit("portfolio_page", ip_of(request), 30, 60, fail_open=False)
     if not allowed:
-        return Response(orjson.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
+        return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
     symbols = body.symbols
     week = div.unfinished_week(div.now_ist())
@@ -123,7 +123,7 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
     except Exception:
         cached = None
     if cached:
-        result = orjson.loads(cached)
+        result = jsonx.loads(cached)
     else:
         facts = div._facts(await app.state.store.diversification_facts(symbols))
         known = [s for s in symbols if s in facts]
@@ -142,7 +142,7 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
                 raise fail(500, "wording_check", "The readings could not be written for this list. This has been logged.")
             result.update({"page": page_obj, "meta": meta, "noPrices": [s for s in known if s not in prices]})
         try:
-            await redis.set(key, orjson.dumps(result, option=orjson.OPT_SERIALIZE_NUMPY), ex=CACHE_SECONDS)
+            await redis.set(key, jsonx.dumps(result, option=jsonx.OPT_SERIALIZE_NUMPY), ex=CACHE_SECONDS)
         except Exception:
             pass
     if result.get("page"):
@@ -153,7 +153,7 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
             result = {**result, "styleTilt": tilt}
         else:
             result = {**result, "styleTilt": TILT_LOCKED}
-    return Response(orjson.dumps(result, option=orjson.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    return Response(jsonx.dumps(result, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
 
 
 @router.post("/risk")
@@ -165,7 +165,7 @@ async def risk_page(request: Request, body: RiskIn, ctx: Ctx = Depends(member_ct
     app = request.app
     allowed, retry = await app.state.limiter.hit("portfolio_page", ip_of(request), 30, 60, fail_open=False)
     if not allowed:
-        return Response(orjson.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
+        return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
     from ..indices import _cached, _fetch_levels, shape_levels
     from . import risk_sizes
@@ -194,12 +194,12 @@ async def risk_page(request: Request, body: RiskIn, ctx: Ctx = Depends(member_ct
     sizes = {s: risk_sizes.size_of(float(facts[s]["mcap"]) if facts[s].get("mcap") else None) for s in known}
     sectors = {s: (classes.get(s.upper()) or {}).get("macro_sector") or facts[s].get("sector") or None for s in known}
     if cached:
-        out = orjson.loads(cached)
+        out = jsonx.loads(cached)
     else:
         out = await asyncio.to_thread(risk_sizes.build, prices, index_rows, sizes, sectors)
         out.update({"week": week, "unknown": [s for s in symbols if s not in facts], "missingIndex": missing})
         try:
-            await redis.set(key, orjson.dumps(out, option=orjson.OPT_SERIALIZE_NUMPY), ex=CACHE_SECONDS)
+            await redis.set(key, jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), ex=CACHE_SECONDS)
         except Exception:
             pass
     if qty:
@@ -210,7 +210,7 @@ async def risk_page(request: Request, body: RiskIn, ctx: Ctx = Depends(member_ct
         if priced and len(values) == len(priced):
             by_value = await asyncio.to_thread(risk_sizes.build, prices, index_rows, sizes, sectors, values)
             out["byValue"] = {**by_value, "week": week, "unknown": out.get("unknown", []), "missingIndex": missing}
-    return Response(orjson.dumps(out, option=orjson.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    return Response(jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
 
 
 @router.post("/trend")
@@ -218,14 +218,14 @@ async def trend_page(request: Request, body: PageIn, ctx: Ctx = Depends(member_c
     """Short- and long-term trend of the listed shares (FinLit Prism technical scores). Names only; every share counts the same. Gold only (Prism), as the style
     tilt: Silver gets a locked answer. Words, shares and counts: the bands and the gap figure stay here."""
     if not (sees_all(ctx) or has(ctx.plan, div.STYLE_TILT_TIER)):
-        return Response(orjson.dumps({"locked": True, "why": "The short- and long-term trend of your shares is part of the Gold plan."}), media_type="application/json", headers=NO_STORE)
+        return Response(jsonx.dumps({"locked": True, "why": "The short- and long-term trend of your shares is part of the Gold plan."}), media_type="application/json", headers=NO_STORE)
     from .. import prism_screen
     from ..mfportfolio import trend
     cards = prism_screen.cards(await request.app.state.store.prism_cards(body.symbols))
     items = [{"symbol": s, "weight": 1.0, "st": cards.get(s, {}).get("prism_st_score"), "lt": cards.get(s, {}).get("prism_lt_score"), "prismLabel": cards.get(s, {}).get("prism_label"),
               "prism": cards.get(s, {}).get("prism_final")} for s in body.symbols]   # business = the Prism score (65+ strong, below 50 weak), the pack's rule
     per = {s: {"st": cards[s].get("prism_st"), "lt": cards[s].get("prism_lt")} for s in body.symbols if s in cards}
-    return Response(orjson.dumps({"locked": False, "trend": trend.public(trend.portfolio_trend(items)), "perShare": per}), media_type="application/json", headers=NO_STORE)
+    return Response(jsonx.dumps({"locked": False, "trend": trend.public(trend.portfolio_trend(items)), "perShare": per}), media_type="application/json", headers=NO_STORE)
 
 
 class ScoreItem(BaseModel):
@@ -300,11 +300,11 @@ def _score_compute(prices, nifty_rows, bench_rows, meta, symbols, values, cards,
 async def score_page(request: Request, body: ScoreIn, ctx: Ctx = Depends(member_ctx)) -> Response:
     """Your portfolio score (Gold: it reads FinLit Prism). The total and the readings come back as words and plain figures; the blend and its points stay here."""
     if not (sees_all(ctx) or has(ctx.plan, div.STYLE_TILT_TIER)):
-        return Response(orjson.dumps({"locked": True, "why": "Your portfolio score is part of the Gold plan."}), media_type="application/json", headers=NO_STORE)
+        return Response(jsonx.dumps({"locked": True, "why": "Your portfolio score is part of the Gold plan."}), media_type="application/json", headers=NO_STORE)
     app = request.app
     allowed, retry = await app.state.limiter.hit("portfolio_score", ip_of(request), 30, 60, fail_open=False)
     if not allowed:
-        return Response(orjson.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
+        return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
     from .. import prism_screen
     symbols = [i.symbol for i in body.items]
@@ -338,4 +338,4 @@ async def score_page(request: Request, body: ScoreIn, ctx: Ctx = Depends(member_
         log.exception("a reading failed the wording check")
         raise fail(500, "wording_check", "The score could not be worked out for this list. This has been logged.")
     out.update(locked=False, unknown=unknown, noQuantity=[s for s in known if s not in values])
-    return Response(orjson.dumps(out, option=orjson.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    return Response(jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)

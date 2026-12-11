@@ -57,7 +57,7 @@ async def _seed(store):
         for eid, kind, name, country, drivers, codes in ENTS:
             await conn.execute("INSERT INTO entities (id, kind, name, source, country, drivers, codes) VALUES ($1, $2, $3, 'test', $4, $5, $6::jsonb) "
                                "ON CONFLICT (id) DO UPDATE SET kind = $2, name = $3, country = $4, drivers = $5, codes = $6::jsonb",
-                               eid, kind, name, country, drivers, __import__("orjson").dumps(codes).decode())
+                               eid, kind, name, country, drivers, __import__("finlit.jsonx", fromlist=["jsonx"]).dumps(codes).decode())
         for key, rows in STORIES.items():
             sid = None
             for k, (h, src, outlet, dom, title, kind, names, lang, tip) in enumerate(rows):

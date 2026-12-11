@@ -41,8 +41,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-import orjson
-
+from .. import jsonx
 from .. import taxonomy as tx
 from ..ai import validators
 from ..ai.clients import Prompt
@@ -360,7 +359,7 @@ def event_block(event: Mapping[str, Any]) -> Dict[str, Any]:
     meta = next((e for e in ED.EVENT_TYPES if e["code"] == t), None)
     mag = event.get("magnitude") or {}
     if isinstance(mag, (str, bytes)):
-        mag = orjson.loads(mag)
+        mag = jsonx.loads(mag)
     f = mag.get("factor") or None
     nov = event.get("novelty") or "new"
     return {"type": t, "name": meta["name"] if meta else "No event type", "family": meta["family"] if meta else "",
@@ -588,11 +587,11 @@ async def write(conn: Any, story: Mapping[str, Any], event: Mapping[str, Any], e
         "INSERT INTO impact_cards (story_id, story_version, engine_version, provider, prompt_hash, evidence_ids, evidence, answer, output, lint, "
         "lint_ok, tier, top_tier, status, reason, calls, tokens) VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9::jsonb, $10::jsonb, $11, "
         "$12, $13, $14, $15, $16, $17::jsonb) ON CONFLICT (story_id, story_version, engine_version, prompt_hash) DO NOTHING RETURNING id",
-        int(story["id"]), int(story["version"]), ENGINE, getattr(res, "provider", None), prompt_hash(p), ev.ids(), orjson.dumps(ev.as_json()).decode(),
-        orjson.dumps(out.answer).decode() if out.answer is not None else None, orjson.dumps(out.output).decode(), orjson.dumps(out.lint).decode(),
+        int(story["id"]), int(story["version"]), ENGINE, getattr(res, "provider", None), prompt_hash(p), ev.ids(), jsonx.dumps(ev.as_json()).decode(),
+        jsonx.dumps(out.answer).decode() if out.answer is not None else None, jsonx.dumps(out.output).decode(), jsonx.dumps(out.lint).decode(),
         bool(out.lint["ok"]) or out.status == "insufficient", out.output.get("tier") if out.output.get("state") == "card" else None,
         bool(event.get("top_tier")), out.status, out.reason[:600], int((getattr(res, "tokens", None) or {}).get("calls", 0) or 0),
-        orjson.dumps(getattr(res, "tokens", None) or {}).decode())
+        jsonx.dumps(getattr(res, "tokens", None) or {}).decode())
 
 
 Ask = Callable[[str, Prompt, validators.Spec], Awaitable[Any]]
@@ -604,7 +603,7 @@ async def make_card(conn: Any, story: Mapping[str, Any], event: Mapping[str, Any
     the spend guard refused the call (tried again next run)."""
     mag = event.get("magnitude") or {}
     if isinstance(mag, (str, bytes)):
-        mag = orjson.loads(mag)
+        mag = jsonx.loads(mag)
     sign, move = move_of(str(story.get("title") or ""), drivers, mag)
     ev = await gather(conn, story, event, drivers, library, sign, cache)
     if not ev.rules:
@@ -680,7 +679,7 @@ def reader_view(row: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
         return None
     st = row["status"]
     out = row["output"]
-    out = orjson.loads(out) if isinstance(out, (str, bytes)) else dict(out)
+    out = jsonx.loads(out) if isinstance(out, (str, bytes)) else dict(out)
     if st == "insufficient":
         return out
     if st not in ("published", "approved"):

@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlsplit, urlunsplit
 
-import orjson
+from ... import jsonx
 from defusedxml import ElementTree as ET
 
 from ..media_data import SEARCHES
@@ -124,8 +124,8 @@ class CurrentsAdapter(Adapter):
 
     def normalise(self, raw: Any, src: Dict[str, Any]) -> List[Item]:
         try:
-            body = orjson.loads(raw or b"{}")
-        except orjson.JSONDecodeError:
+            body = jsonx.loads(raw or b"{}")
+        except jsonx.JSONDecodeError:
             raise BadAnswer("answered, but not with JSON") from None
         if not isinstance(body, dict) or body.get("status") not in ("ok", None) or not isinstance(body.get("news"), list):
             raise BadAnswer("answered, but without a news list" + (f" ({str(body.get('msg') or body.get('status'))[:80]})" if isinstance(body, dict) else ""))
