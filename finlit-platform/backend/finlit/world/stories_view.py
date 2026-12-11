@@ -11,8 +11,13 @@ Filters: region (the wire's bands), hours (the last 1-72 hours, 48 by default), 
 
 Part 6 (task #591, D69-D72): the desk's feed. build_base() reads every story of the last 72 hours once (at most 1500), with what each is about
 (world/desk.py: countries, region tabs, drivers, NSE sectors, markets, corporate activity, outlets, India relevance), shared for a minute in
-Redis; latest() and counts() rank it by importance v1 and apply the desk's filters (desk.Filters) to that one copy. One story also carries its
-importance parts, every report's stored details and its timeline. "Updated HH:MM IST" is when the clusterer last stored a story.
+Redis; latest() and counts() rank it and apply the desk's filters (desk.Filters) to that one copy. One story also carries its importance parts,
+every report's stored details and its timeline. "Updated HH:MM IST" is when the clusterer last stored a story.
+
+Task #646 (D109-D112): every story read here carries the market gate's decision (world/market_gate.py) as `market`: kept or dropped, the
+reason, and the Indian sectors and listed shares it reaches. The feed, its counts and facets, the brief's top stories, the sector heat map and
+FinLit AI's page reader show only the stories the gate keeps, ranked by importance v2 (reach, market move, coverage, recency, an official
+weight only for a market event), global before domestic on the World tab. One story by its id still carries its decision, kept or not.
 Describes; never advises.
 """
 from __future__ import annotations
@@ -77,11 +82,11 @@ def hidden_text(n: int) -> Optional[str]:
 
 _STORIES = """
 SELECT s.*, li.title AS lead_title, li.url AS lead_url, li.kind AS lead_kind, li.published_at AS lead_at, li.language AS lead_lang, li.translated AS lead_tl,
-       li.country AS lead_country, li.region AS lead_region,
+       li.country AS lead_country, li.region AS lead_region, li.outlet_domain AS lead_domain,
        COALESCE(li.outlet, ls.name) AS lead_outlet, ls.attribution AS lead_attribution, ls.id AS lead_source, ai.outlet AS anchor_outlet,
        COALESCE((SELECT json_agg(json_build_object('id', e.id, 'name', e.name, 'kind', e.kind, 'country', e.country, 'drivers', e.drivers,
                                                    'industry', e.codes->>'industry', 'nse', e.codes->>'nse', 'level', e.codes->>'level',
-                                                   'parent', e.codes->>'parent') ORDER BY array_position(s.entities, e.id))
+                                                   'parent', e.codes->>'parent', 'india', e.codes->'india') ORDER BY array_position(s.entities, e.id))
                  FROM entities e WHERE e.id = ANY(s.entities)), '[]'::json) AS ents,
        (SELECT name FROM world_sources WHERE id = ai.source_id) AS anchor_source
 FROM news_stories s
@@ -96,26 +101,56 @@ LIMIT $3
 
 # Part 17 (task #642, D95): Part 10's drivers of each story read (the card's threshold), and each driver's NSE sectors through Part 9's active rules.
 _TAGGED = "SELECT story_id, driver, score FROM story_drivers WHERE story_id = ANY($1::bigint[]) AND score >= $2 ORDER BY story_id, score DESC, driver"
-_REACH = ("SELECT r.driver, r.level, r.nse_code FROM driver_sector_rules r JOIN world_channels c ON c.code = r.channel AND c.status = 'active' "
-          "WHERE r.status = 'active'")
+_REACH = ("SELECT r.driver, r.level, r.nse_code, r.strength FROM driver_sector_rules r JOIN world_channels c ON c.code = r.channel "
+          "AND c.status = 'active' WHERE r.status = 'active'")
 
 
-async def driver_reach(conn) -> Dict[str, List[str]]:
-    """Each driver's NSE sector codes through Part 9's active rules (a rule on an industry or basic industry reaches the sector above it), in
-    NSE's order. Only rules whose target exists at its level count, as in the driver library (world/channels.py library)."""
+async def driver_reach_strength(conn) -> Dict[str, Dict[str, str]]:
+    """Each driver's NSE sectors through Part 9's active rules (a rule on an industry or basic industry reaches the sector above it), each with
+    the strongest rule's strength (the market gate weighs a sector by it). Only rules whose target exists at its level count, as in the driver
+    library (world/channels.py library)."""
     from .channels import nodes
+    from .market_gate import STRENGTH_W
     ns = nodes()
-    out: Dict[str, set] = {}
+    out: Dict[str, Dict[str, str]] = {}
     for r in await conn.fetch(_REACH):
         n = ns.get(r["nse_code"])
         if n and n["level"] == r["level"]:
-            out.setdefault(r["driver"], set()).add(n["sectorCode"])
-    return {d: sorted(v) for d, v in out.items()}
+            cur = out.setdefault(r["driver"], {})
+            sc = n["sectorCode"]
+            if STRENGTH_W.get(r["strength"] or "", 0.5) > STRENGTH_W.get(cur.get(sc, ""), 0.0):
+                cur[sc] = r["strength"] or "weak"
+    return out
+
+
+async def driver_reach(conn) -> Dict[str, List[str]]:
+    """Each driver's NSE sector codes through Part 9's active rules, in NSE's order."""
+    return {d: sorted(v) for d, v in (await driver_reach_strength(conn)).items()}
+
+
+# The Indian listed companies by the first words of their names (market_gate.NameIndex), read from the entity table once and kept NAMES_S.
+NAMES_S = 6 * 3600
+_NAMES: Dict[str, Any] = {"at": None, "index": None}
+_COMPANIES = ("SELECT id, name, codes->>'industry' AS industry FROM entities WHERE kind = 'company' AND country = 'IN' AND status = 'active' "
+              "AND id LIKE 'co:%'")
+
+
+async def name_index(conn, now: datetime) -> Any:
+    from .market_gate import NameIndex
+    at = _NAMES["at"]
+    if _NAMES["index"] is not None and at is not None and (now - at).total_seconds() < NAMES_S:
+        return _NAMES["index"]
+    try:
+        rows = [dict(r) for r in await conn.fetch(_COMPANIES)]
+    except Exception:   # nosec B110 - the index is an addition: without it the gate reads Part 2's links alone
+        rows = []
+    _NAMES.update(at=now, index=NameIndex(rows) if rows else None)
+    return _NAMES["index"]
 
 # Every shown report of the stories read (Part 6): its headline (for the driver phrases and corporate words), outlet, and the countries it names
 # (a story's countries are not in news_stories.entities, which keeps the names a story is about, not the places).
 _SHOWN = """
-SELECT i.story_id, i.title, i.language, COALESCE(i.outlet, ws.name) AS outlet,
+SELECT i.story_id, i.title, i.language, COALESCE(i.outlet, ws.name) AS outlet, i.source_id,
        ARRAY(SELECT e.country FROM news_item_entities ie JOIN entities e ON e.id = ie.entity_id
              WHERE ie.item_id = i.id AND e.kind = 'country' AND e.country IS NOT NULL) AS ctys
 FROM news_items i JOIN world_sources ws ON ws.id = i.source_id
@@ -187,15 +222,24 @@ async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int 
     if not rows:
         return []
     ctx = ctx or await desk.load_context(conn)
+    from . import market_gate
     from .tag_data import SHOW_MIN
     tagged: Dict[int, List[Dict[str, Any]]] = {}
-    reach_of: Dict[str, List[str]] = {}
+    strength: Dict[str, Dict[str, str]] = {}
     try:
         for t in await conn.fetch(_TAGGED, [r["id"] for r in rows], SHOW_MIN):
             tagged.setdefault(int(t["story_id"]), []).append({"code": t["driver"], "score": round(float(t["score"]), 2)})
-        reach_of = await driver_reach(conn) if tagged else {}
     except Exception:   # nosec B110 - Part 10's tags are an addition here: the desk reads without them
         tagged = {}
+    try:
+        strength = await driver_reach_strength(conn)
+    except Exception:   # nosec B110 - without Part 9's table the gate reads the seeded rules (market_gate.seed_reach)
+        strength = {}
+    strength = strength or market_gate.seed_reach()
+    reach_of = {d: sorted(v) for d, v in strength.items()}
+    names = await name_index(conn, now)
+    from .channels import pulse_groups
+    groups = pulse_groups()
     shown: Dict[int, List[Dict[str, Any]]] = {}
     for m in await conn.fetch(_SHOWN, [r["id"] for r in rows]):
         shown.setdefault(m["story_id"], []).append(dict(m))
@@ -216,6 +260,12 @@ async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int 
         s["tagged"] = [{"code": t["code"], "name": (ctx.drivers.get(t["code"]) or {}).get("name", t["code"]), "score": t["score"]} for t in tags]
         _ind, sec_names = desk.sectors_map()
         s["reach"] = [{"code": c, "name": sec_names.get(c, c)} for c in sorted({c for t in tags for c in reach_of.get(t["code"], ())})]
+        lead_cty = str(r.get("lead_country") or "").upper() or market_gate.tld_country(r.get("lead_domain"))
+        srcs = list(dict.fromkeys([r.get("lead_source") or ""] + [m["source_id"] for m in mem if m.get("source_id")]))
+        s["market"] = market_gate.slim(market_gate.with_links(market_gate.decide(titles, ents + places, tags, strength, sources=srcs, official=bool(r.get("official")),
+                                                          india_outlet=lead_cty == "IN", outlet_country=lead_cty, names=names), groups))
+        s["scope"] = desk.scope_of(s["countries"])
+        s["leadSource"] = r.get("lead_source")
         out.append(s)
     return out
 
@@ -282,3 +332,36 @@ async def counts(store, filters: desk.Filters, now: Optional[datetime] = None, b
     out = desk.facets(base["stories"], filters, now, BANDS, base.get("countryNames") or {})
     return {**out, "top20Codes": list(desk.TOP20), "filters": _desk_echo(filters), "hours": filters.hours, "totals": base["totals"],
             "asOf": now.isoformat()}
+
+
+GATE_ITEMS = 300
+
+
+def gate_report(base: Dict[str, Any], now: datetime, hours: int = 48) -> Dict[str, Any]:
+    """The Console's "Not market-moving" view (task #646, D109): the stories of the last `hours` the market gate kept and dropped, by the source
+    that leads each and by reason, and the newest dropped stories with their reason, so the team sees what the gate leaves out."""
+    from .market_gate import REASON_LABEL
+    since = now - timedelta(hours=hours)
+    stories = [x for x in base.get("stories") or () if datetime.fromisoformat(x["lastSeen"]) >= since and x.get("market")]
+    by_source: Dict[str, Dict[str, int]] = {}
+    by_reason: Dict[str, int] = {}
+    dropped = []
+    for x in stories:
+        m = x["market"]
+        src = x.get("leadSource") or "unknown"
+        row = by_source.setdefault(src, {"kept": 0, "dropped": 0})
+        row["kept" if m.get("kept") else "dropped"] += 1
+        if not m.get("kept"):
+            code = m.get("notice") or m.get("code") or "none"
+            by_reason[code] = by_reason.get(code, 0) + 1
+            dropped.append(x)
+    dropped.sort(key=lambda x: (x["lastSeen"], x["id"]), reverse=True)
+    kept_n = sum(1 for x in stories if x["market"].get("kept"))
+    return {"hours": hours, "stories": len(stories), "kept": kept_n, "dropped": len(stories) - kept_n,
+            "bySource": sorted(({"source": k, **v} for k, v in by_source.items()), key=lambda r: (-r["dropped"], -r["kept"], r["source"])),
+            "byReason": sorted(({"code": k, "label": REASON_LABEL.get(k, k), "n": v} for k, v in by_reason.items()), key=lambda r: (-r["n"], r["code"])),
+            "items": [{"id": x["id"], "title": x["title"], "outlet": (x.get("lead") or {}).get("outlet"), "url": (x.get("lead") or {}).get("url"),
+                       "source": x.get("leadSource"), "lastSeen": x["lastSeen"], "when": x.get("lastSeenText"), "outlets": x["outlets"],
+                       "official": x.get("official"), "notice": x["market"].get("notice"), "code": x["market"].get("code"),
+                       "reason": x["market"].get("reason"), "rules": x["market"].get("rules")} for x in dropped[:GATE_ITEMS]],
+            "more": max(0, len(dropped) - GATE_ITEMS), "asOf": now.isoformat()}
