@@ -11,7 +11,9 @@
 .wrap.ssw .ssw-rt-ico svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 
 /* panel heading and the segmented tabs */
-.wrap.ssw .xsp-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 0 0 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
+/* task #631 S2: three equal thirds left "Custom ratio" (with its mark) 2px wider than its third, touching the edge; each tab is now at least as wide
+   as its label, and the tabs stay equal where there is room (phones) */
+.wrap.ssw .xsp-tabs { grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 4px; padding: 4px; margin: 0 0 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
 .wrap.ssw .xsp-tabs [role="tab"] { min-height: 38px; padding: 0 6px; border: 0; border-radius: var(--r-ctl); background: transparent; box-shadow: none; font: 500 var(--fs-12)/1.2 var(--sans); color: var(--muted); transition: background-color .16s ease, color .16s ease; }
 .wrap.ssw .xsp-tabs [role="tab"] { flex-wrap: nowrap; white-space: nowrap; }
 .wrap.ssw .xsp-tabs [role="tab"]:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }

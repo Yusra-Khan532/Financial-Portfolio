@@ -5,11 +5,16 @@
 // sectors, industries and basic industries it reaches, with the line, why and caveat from Part 9's rules and the Sector Pulse link. "Companies
 // classified here" lists names for signed-in members only (a visitor reads the count and a sign-in note). Nothing matched: "No India link found",
 // with the reason. Caveats, the as-of and the disclaimer always. Describes; never advises: no company-level direction is ever shown.
+// Part 15 (task #643): when the route carries a v2 part (components/world/ImpactCardV2.tsx: the card, or its "Insufficient evidence" notice), it
+// is shown first and this card follows, unchanged; with no v2 part this card is the whole card, exactly as before.
 // Styles: wim-* in styles/world-impact.css.
 import { useId, useState } from "react";
 import { Link } from "react-router";
 import { EFFECT_MARK, pulseHref } from "../../lib/worldDrivers";
 import { impactWhen, ruleCount, useStoryImpact, type ImpactDriver, type ImpactRule, type StoryImpact } from "../../lib/worldImpact";
+import { ImpactV2View } from "./ImpactCardV2";
+import { withFixed } from "../../lib/pageDisclaimer";
+import { useWorldT } from "../../lib/worldI18n";   // Part 21 (task #650, D129): FinLit's fixed lines in Hindi on the desk; English everywhere else
 import "../../styles/world-impact.css";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -34,19 +39,20 @@ function Companies({ r }: { r: ImpactRule }) {
 }
 
 function RuleRow({ r }: { r: ImpactRule }) {
+  const t = useWorldT();
   const href = pulseHref(r.pulse);
-  const where = r.level === "sector" ? r.levelLabel : `${r.levelLabel} in ${r.sector}`;
+  const where = r.level === "sector" ? t.tx(r.levelLabel) : t.lang === "hi" ? `${t.tx(r.levelLabel)} · ${r.sector}` : `${r.levelLabel} in ${r.sector}`;
   return (
     <li className={`wim-r wim-r-${r.effect}`}>
       <div className="wim-r-head">
-        <span className={`wim-eff wim-eff-${r.effect}`}><i aria-hidden="true">{EFFECT_MARK[r.effect]}</i>{r.effectLabel}</span>
+        <span className={`wim-eff wim-eff-${r.effect}`}><i aria-hidden="true">{EFFECT_MARK[r.effect]}</i>{t.tx(r.effectLabel)}</span>
         <span className="wim-r-name"><b>{r.name}</b><span>{where}</span></span>
       </div>
       <p className="wim-r-line">{r.line}</p>
-      {r.why && <p className="wim-r-why"><span>Why</span> {r.why}</p>}
+      {r.why && <p className="wim-r-why"><span>{t.t("impact.why", "Why")}</span> {r.why}</p>}
       {r.caveat && <p className="wim-r-cav">{r.caveat}</p>}
       <p className="wim-r-meta">
-        <span>{r.strengthLabel}</span>
+        <span>{t.tx(r.strengthLabel)}</span>
         {r.companies != null && <span>{plural(r.companies, "listed company", "listed companies")}</span>}
         {href && <Link to={href}>{r.pulse!.name} on Sector Pulse</Link>}
       </p>
@@ -56,16 +62,17 @@ function RuleRow({ r }: { r: ImpactRule }) {
 }
 
 function DriverBlock({ d }: { d: ImpactDriver }) {
+  const t = useWorldT();
   const n = ruleCount(d);
   return (
     <li className="wim-d">
       <div className="wim-d-head">
-        <Link className="wim-d-name" to={d.href}>{d.name}</Link>
-        <span className="wim-d-fam">{d.familyLabel}</span>
-        <span className={`wim-pill wim-pill-${d.match}`}>{d.matchLabel}</span>
+        <Link className="wim-d-name" to={d.href}>{t.driver(d.code, d.name)}</Link>
+        <span className="wim-d-fam">{t.tx(d.familyLabel)}</span>
+        <span className={`wim-pill wim-pill-${d.match}`}>{t.tx(d.matchLabel)}</span>
       </div>
       <div className="wim-because">
-        <p className="wim-because-h">Matched because</p>
+        <p className="wim-because-h">{t.t("impact.matched", "Matched because")}</p>
         <ul>
           {d.because.map((b) => (
             <li key={b.method}><span className="wim-because-k">{b.label}:</span>{" "}
@@ -80,8 +87,8 @@ function DriverBlock({ d }: { d: ImpactDriver }) {
       </p>
       {d.channels.map((c) => (
         <section key={c.code} className="wim-ch" aria-label={`${d.name}: ${c.name}`}>
-          <p className="wim-ch-h"><b>{c.name}</b><span>{c.mechanismLabel}</span></p>
-          <p className="wim-ch-line">{c.line}</p>
+          <p className="wim-ch-h"><b>{t.tx(c.name)}</b><span>{t.tx(c.mechanismLabel)}</span></p>
+          <p className="wim-ch-line">{t.tx(c.line)}</p>
           <ul className="wim-rules">{c.rules.map((r) => <RuleRow key={`${r.level}|${r.name}`} r={r} />)}</ul>
         </section>
       ))}
@@ -91,27 +98,34 @@ function DriverBlock({ d }: { d: ImpactDriver }) {
 
 /** The card itself, from a payload. */
 export function ImpactView({ impact, heading = 3 }: { impact: StoryImpact; heading?: 2 | 3 | 4 }) {
+  if (impact.v2) return <div className="wim2-stack"><ImpactV2View v={impact.v2} heading={heading} /><ImpactV1 impact={impact} heading={heading} /></div>;
+  return <ImpactV1 impact={impact} heading={heading} />;
+}
+
+/** The v1 card (Part 10), unchanged. */
+function ImpactV1({ impact, heading }: { impact: StoryImpact; heading: 2 | 3 | 4 }) {
   const H = `h${heading}` as "h2" | "h3" | "h4";
   const hid = useId();
+  const t = useWorldT();
   const when = impactWhen(impact.asOf.taggedAt);
   return (
     <section className="wim" aria-labelledby={hid}>
-      <H id={hid} className="wim-h">{impact.title}</H>
+      <H id={hid} className="wim-h">{t.tx(impact.title)}</H>
       {impact.drivers.length === 0 ? (
-        <p className={`wim-none wim-none-${impact.state}`}><b>{impact.noLink?.title ?? "No India link found"}.</b> {impact.noLink?.why}</p>
+        <p className={`wim-none wim-none-${impact.state}`}><b>{t.tx(impact.noLink?.title ?? "No India link found")}.</b> {impact.noLink?.why && t.tx(impact.noLink.why)}</p>
       ) : (
         <>
           <ol className="wim-list">{impact.drivers.map((d) => <DriverBlock key={d.code} d={d} />)}</ol>
           <p className="wim-note">
-            {impact.companiesNote}
+            {t.tx(impact.companiesNote)}
             {!impact.signedIn && <> <Link to="/login">Sign in</Link></>}
           </p>
         </>
       )}
-      <ul className="wim-cav">{impact.caveats.filter(Boolean).map((c) => <li key={c}>{c}</li>)}</ul>
+      <ul className="wim-cav">{impact.caveats.filter(Boolean).map((c) => <li key={c}>{t.tx(c)}</li>)}</ul>
       <p className="wim-asof">
         {when ? `Read by FinLit's rules on ${when}` : "Not read by FinLit's rules yet"}{impact.asOf.rules ? ` · rules ${impact.asOf.rules}` : ""}.
-        {" "}{impact.disclaimer}
+        {" "}{withFixed(impact.disclaimer)}
         {" "}<Link to="/world/methodology">How the tags are checked</Link>{/* Part 12 (task #637): the gold set's scores and the corrections log */}
       </p>
     </section>

@@ -29,6 +29,7 @@ import "../../../styles/presets.css";
 import "../../../styles/readyScreens.css";
 import "../../../styles/rms45.css";
 import "../../../styles/screener555.css";
+import { GroupLine } from "../../../p1/track/GroupLine";
 
 // task #542 R3: no crown on the ready-made screens (the shining crown on the featured lists, their top 10 rows and their titles is gone)
 
@@ -153,7 +154,9 @@ function MarketNote({ m }: { m: MarketLine }) {
   return <p className="fl-mkt" role="note"><span className={"fl-mkt-d" + (t.strong ? " is-up" : "")} aria-hidden="true" /><span>{t.text}</span><small>{t.second}</small></p>;
 }
 
-export function ScreensStrip({ route }: { route: PresetRoute }) {
+/** Task #621 (pack 01): `oneLine` (switch p1_track, passed by the Advanced stock screener) puts each group's hint, its intro and the broad market
+ *  line on one line, the longer words in an (i); without it the strip is exactly as before. */
+export function ScreensStrip({ route, oneLine = false }: { route: PresetRoute; oneLine?: boolean }) {
   const { upgrade } = useUI();
   const [picked, setPicked] = useState<string | null>(null);
   const inv = useInvite();
@@ -203,11 +206,12 @@ export function ScreensStrip({ route }: { route: PresetRoute }) {
       {/* task #325 (file 25, section 1 row 9): one row of the twelve groups, the featured first with their crowns; the "Featured / More" labels are gone */}
       <div ref={tabsRef} className={"rms-tabs rms-tabs1" + (lay.phone ? " is-scroll" + (lay.ovf ? " is-ovf" : "") : " is-bal")} role="tablist" aria-label="Screen groups"
         style={lay.tabCols ? ({ "--cols": lay.tabCols } as CSSProperties) : undefined}>{ordered.map(tab)}</div>
-      {shown?.intro && <p className="rms-intro">{shown.intro}{shown.about && <PsxInfo label={shown.name} text={
+      {oneLine && shown && <GroupLine group={shown} n={n} hint={lit && inv.opened} market={market && MARKET_GROUPS.includes(shown.id) ? market : null} />}
+      {!oneLine && shown?.intro && <p className="rms-intro">{shown.intro}{shown.about && <PsxInfo label={shown.name} text={
         <span className="psx3-about"><b>What it shows</b><span>{shown.about.shows}</span><b>How to use it</b>
           <span role="list">{shown.about.use.map((u) => <span role="listitem" key={u}>{u}</span>)}</span></span>} />}</p>}
-      {shown && market && MARKET_GROUPS.includes(shown.id) && <MarketNote m={market} />}
-      {lit && inv.opened && <p className="fl-hint" role="status"><span className="fl-hint-d" aria-hidden="true" /><span><b>{shown.name}</b> has {n} {n === 1 ? "list: it is open below." : "lists: the first is open below. Pick another here."}</span></p>}
+      {!oneLine && shown && market && MARKET_GROUPS.includes(shown.id) && <MarketNote m={market} />}
+      {!oneLine && lit && inv.opened && <p className="fl-hint" role="status"><span className="fl-hint-d" aria-hidden="true" /><span><b>{shown.name}</b> has {n} {n === 1 ? "list: it is open below." : "lists: the first is open below. Pick another here."}</span></p>}
       {shown && <div key={lit ? `lit-${inv.n}` : "rest"} ref={cardsRef} id="rms-panel" role="tabpanel" aria-labelledby={`rms-gt-${shown.id}`} className={"rms-cards" + (lay.phone ? "" : " is-bal") + (lit ? " fl-lit" : "")}
         style={lay.cardCols ? ({ "--cols": lay.cardCols } as CSSProperties) : undefined}>
         {shown.presets.map((p, i) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planName} onPick={() => pick(p)} i={i} />)}

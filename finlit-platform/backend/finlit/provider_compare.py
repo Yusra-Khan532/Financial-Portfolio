@@ -397,12 +397,12 @@ async def _pick(store, symbols: List[str], sample: int, seed: Optional[int]) -> 
 
 
 async def _sections(store, symbol: str, statement: str) -> Dict[str, dict]:
-    import orjson
+    from . import jsonx
     out = {}
     for name in ("summary", "ratios", "financials"):
         got = await store.get_section(symbol, statement, name)
         if got:
-            out[name] = orjson.loads(got[0])
+            out[name] = jsonx.loads(got[0])
     return out
 
 

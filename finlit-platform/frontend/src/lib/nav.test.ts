@@ -19,11 +19,11 @@ describe("site map", () => {
     expect(names("company")).toEqual(["Company report", "News sentiments", "FinLit Prism", "Profit and revenue forecasting", "Stress Lab", "Annual reports & presentations"]);
     expect(names("compare")).toEqual(["Compare companies", "Chart builder", "Correlation charts"]);
     expect(names("calc")).toEqual(["P/E, EPS & PEG calculator", "DCF valuation calculator", "Reverse valuation", "SIP calculator", "Sharpe ratio calculator", "Sortino ratio calculator"]);   // tasks #439 and #474
-    expect(names("sectors")).toEqual(["Sector Pulse", "Sector Rotation"]);   // task #553: moved from Markets & economy
-    expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #317: Commodity prices is off the site; task #553: Markets today first; task #568: Global Desk sources; task #581: FinLit gauges after it; task #588: World markets before them
+    expect(names("sectors")).toEqual(["Sector Pulse", "Sector Rotation", "Sector and industry docs"]);   // task #553: moved from Markets & economy; task #640: the industry docs
+    expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #317: Commodity prices is off the site; task #553: Markets today first; task #568: Global Desk sources; task #581: FinLit gauges after it; task #588: World markets before them
     expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News Journal"]);   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
     expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs", "SIP Pulse"]);   // task #550
-    expect(names("learn")).toEqual(["Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
+    expect(names("learn")).toEqual(["Sector and economy docs", "Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
     expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);
     // the rules for a heading: four words or fewer, one line under it, no plan names as headings
     for (const g of MENU) { expect(g.title.split(/\s+/).filter((w) => w !== "&").length, g.title).toBeLessThanOrEqual(4); expect(g.line.length, g.line).toBeLessThanOrEqual(59); expect(g.title).not.toMatch(/Gold|Silver|Basic/); }
@@ -44,7 +44,7 @@ describe("site map", () => {
   });
   it("founder, 25 Nov 2026: How to use Sector Pulse and How to use Sector Rotation are off the Learn menu and Find a page", () => {
     const learn = MENU.find((g) => g.id === "learn")!.items.map((i) => i.to);
-    expect(learn).toEqual(["/glossary", "/learn/fno-academy", "/dashboard#dsh-learn", "/blog", "/forum"]);
+    expect(learn).toEqual(["/learn", "/glossary", "/learn/fno-academy", "/dashboard#dsh-learn", "/blog", "/forum"]);
     const all = [DASHBOARD, ...MENU.flatMap((g) => g.items)].map((i) => i.to);
     expect(all).not.toContain("/learn/sector-signals");
     expect(all).not.toContain("/learn/sector-rotation");
@@ -58,7 +58,7 @@ describe("site map", () => {
   });
   it("Find a page matches the page's name, its line, its group's heading, and the aliases", () => {
     const find = (q: string) => MENU.flatMap((g) => g.items.filter((it) => menuMatch(q, it, g)).map((it) => it.label));
-    expect(find("inflation")).toEqual(["India economy"]);
+    expect(find("inflation")).toEqual(["India economy", "Economy docs"]);   // task #640: the economy docs name inflation too
     expect(find("crude")).toEqual(expect.arrayContaining(["Stress Lab"]));
     expect(find("annual")).toEqual(["Annual reports & presentations"]);
     expect(find("sip")).toEqual(expect.arrayContaining(["SIP calculator"]));                          // and the rest of "Valuation & SIP calculators", by its heading

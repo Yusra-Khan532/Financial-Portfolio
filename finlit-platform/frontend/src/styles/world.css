@@ -112,6 +112,9 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-area-head h3 { margin: 0; }
 .wd-area-n { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); font-weight: 600; }
 .wd-area-head p { flex-basis: 100%; margin: 0; font-size: var(--fs-13, 13px); line-height: 1.4; color: var(--muted); }
+/* task #631 WS1: the button under an area's first topics */
+.wd-area-more { display: block; width: fit-content; max-width: 100%; justify-self: start; align-self: flex-start; min-height: 40px; margin: 10px 0 0; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-14, 14px) var(--sans); cursor: pointer; }
+.wd-area-more:hover { border-color: var(--gold); } .wd-area-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .wd-topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; align-items: start; }
 .wd-topic { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); min-width: 0; }
 .wd-topic-live { border-left: 3px solid var(--gain); padding-left: 14px; }
@@ -444,3 +447,17 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
   .wd-g-val { font-size: var(--fs-28, 28px); }
   .wd-g-rows > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Task #646: Console > World sources > "Not market-moving (last 48 h)" (components/admin/WorldGateAdmin.tsx) */
+.wd-gate { display: grid; gap: 10px; margin-top: 16px; }
+.wd-gate-sum { margin: 0; font-weight: 600; }
+.wd-gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.wd-gate-reason { padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; }
+.wd-gate-reason[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.wd-gate-src { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--fs-13); }
+.wd-gate-h4 { margin: 4px 0 0; font-size: var(--fs-14); }
+.wd-gate-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.wd-gate-list p { margin: 0; overflow-wrap: anywhere; }
+.wd-gate-t { font-weight: 600; }
+.wd-gate-why { font-size: var(--fs-13); }
+@media (max-width: 760px) { .wd-gate-grid { grid-template-columns: minmax(0, 1fr); } }

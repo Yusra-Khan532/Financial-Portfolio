@@ -4,7 +4,7 @@ Fake store and clients only: no network, no database."""
 import asyncio
 import time
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import dhan, scorelive, worker
@@ -39,7 +39,7 @@ class FakeStore:
             await asyncio.sleep(3600)
         if self.delay:
             await asyncio.sleep(self.delay)
-        return (orjson.dumps({"quote": {"price": 100.0}}), None)
+        return (jsonx.dumps({"quote": {"price": 100.0}}), None)
 
     async def save_snapshot(self, symbol, statement, sections):
         self.saved.append(symbol)

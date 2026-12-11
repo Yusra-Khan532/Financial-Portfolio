@@ -37,7 +37,7 @@ from collections import Counter
 from datetime import date, datetime, time as dtime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Depends, Query, Request, Response
 
 from .auth.entitlements import has, sees_all
@@ -531,7 +531,7 @@ async def cached(app, key: str, fresh: Callable[[float], bool], fetch: Callable[
                 raise
             got = {"t": time.time(), "body": body}
             try:
-                await redis.set(key, orjson.dumps(got), ex=STALE_SECONDS)
+                await redis.set(key, jsonx.dumps(got), ex=STALE_SECONDS)
             except Exception:
                 pass
             return got
@@ -600,7 +600,7 @@ async def gold_ctx(request: Request, ctx: Ctx = Depends(secure_ctx)) -> Ctx:
 
 
 def _json(body: Any, status: int = 200, headers: Optional[Dict[str, str]] = None) -> Response:
-    return Response(content=orjson.dumps(body), status_code=status, media_type="application/json",
+    return Response(content=jsonx.dumps(body), status_code=status, media_type="application/json",
                     headers={"Cache-Control": "private, no-store", "Vary": "Cookie", **(headers or {})})
 
 

@@ -12,6 +12,7 @@ import { StateSync } from "./lib/sync";
 import { VisitCounter } from "./lib/visits";
 import { SplashDone } from "./lib/splash";
 import "@fontsource-variable/inter/wght.css";
+import { aliasInter } from "./lib/interAlias";
 import "@fontsource-variable/source-serif-4/wght.css";
 import "./styles/typescale.css";
 import "./styles/finlit.css";
@@ -83,6 +84,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
   }
 }
 
+aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={client}>

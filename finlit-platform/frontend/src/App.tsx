@@ -8,6 +8,7 @@ import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
+const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
@@ -54,6 +55,8 @@ const SectorRotationPage = lazy(() => import("./pages/SectorRotation").then((m) 
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
 const SectorIndustryPage = lazy(() => import("./pages/SectorIndustry").then((m) => ({ default: m.SectorIndustryPage })));
 const FnoAcademyPage = lazy(() => import("./pages/FnoAcademy").then((m) => ({ default: m.FnoAcademyPage })));   // Learn > F&O Academy
+const LearnHubPage = lazy(() => import("./learn/LearnHub").then((m) => ({ default: m.LearnHubPage })));   // task #640: FinLit Learn hub
+const LearnDocPage = lazy(() => import("./learn/LearnDoc").then((m) => ({ default: m.LearnDocPage })));   // task #640: sector, industry and economy docs
 const LearnSectorSignalsPage = lazy(() => import("./pages/LearnSectorSignals").then((m) => ({ default: m.LearnSectorSignalsPage })));
 const MacroPage = lazy(() => import("./pages/Macro").then((m) => ({ default: m.MacroPage })));
 const FiiDiiPage = lazy(() => import("./pages/FiiDii").then((m) => ({ default: m.FiiDiiPage })));
@@ -96,6 +99,9 @@ const WorldCalendarPage = lazy(() => import("./pages/WorldCalendar").then((m) =>
 const WorldBriefPage = lazy(() => import("./pages/WorldBrief").then((m) => ({ default: m.WorldBriefPage })));   // Global Desk Part 11 (docs/WORLD.md D89-D92, task #641)
 const WorldDeskPage = lazy(() => import("./pages/WorldDesk").then((m) => ({ default: m.WorldDeskPage })));   // Global Desk Part 6 (docs/WORLD.md, task #591)
 const WorldStoryPage = lazy(() => import("./pages/WorldStory").then((m) => ({ default: m.WorldStoryPage })));
+const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => ({ default: m.WorldSectorsPage })));   // Global Desk Part 17 (docs/WORLD.md D93-D96, task #642)
+const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ default: m.WorldAlertsPage })));   // Global Desk Part 19 (docs/WORLD.md D117-D120, task #648)
+const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
@@ -133,6 +139,7 @@ export default function App() {
             <Route path="research" element={<><Research onSearch={() => setSearch(true)} /><SearchPalette open={search} onClose={() => setSearch(false)} /></>} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="markets" element={<MarketsToday />} />
+            <Route path="markets/seasonality" element={<SeasonalityPage />} />
             <Route path="tools" element={<AllToolsPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
@@ -209,6 +216,11 @@ export default function App() {
             <Route path="learn/sector-signals" element={<LearnSectorSignalsPage />} />
             <Route path="learn/fno-academy" element={<FnoAcademyPage />} />   {/* Learn > F&O Academy (docs/TRADING-LAB.md "F&O Academy") */}
             <Route path="learn/fno-academy/:slug" element={<FnoAcademyPage />} />
+            <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
+            <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
+            <Route path="learn/economy" element={<Navigate to="/learn" replace />} />
+            <Route path="learn/sectors/*" element={<LearnDocPage />} />
+            <Route path="learn/economy/*" element={<LearnDocPage />} />
             <Route path="fii-dii" element={<FiiDiiPage />} />
             <Route path="results" element={<ResultsPage />} />
             <Route path="results/quarter" element={<QuarterResultsPage />} />
@@ -223,8 +235,11 @@ export default function App() {
             <Route path="world/methodology" element={<WorldMethodologyPage />} />{/* Global Desk Part 12: methodology, lane freshness, the gold set's scores and the corrections log */}
             <Route path="world/gauges" element={<WorldGaugesPage />} />{/* Global Desk Part 26: the gauges FinLit works out, each with its inputs */}
             <Route path="world/markets" element={<WorldMarketsPage />} />{/* Global Desk Part 7: the world markets screen, public */}
+            <Route path="world/sectors" element={<WorldSectorsPage />} />{/* Global Desk Part 17: sector heat and the analog explorer (world_desk, then the Gold tier) */}
             <Route path="world/calendar" element={<WorldCalendarPage />} />{/* Global Desk Part 8: the economic calendar and world macro tiles (behind world_desk for members) */}
             <Route path="world/brief" element={<WorldBriefPage />} />{/* Global Desk Part 11: the India pre-open brief and evening wrap (behind world_desk for members; full edition for Gold and Platinum) */}
+            <Route path="world/alerts" element={<WorldAlertsPage />} />{/* Global Desk Part 19: saved feeds, alerts and preferences (members; world_desk, then world_alerts) */}
+            <Route path="world/digest" element={<WorldDigestPage />} />{/* Global Desk Part 19: the exposure digest (members; world_desk and world_alerts) */}
             <Route path="documents" element={<DocumentsPage />} />
             {/* task #470: the Company timeline (filings, news, presentations, their filters and the Sentiment analysis), under Analyse a company */}
             <Route path="timeline" element={<CompanyTimelinePage />} />

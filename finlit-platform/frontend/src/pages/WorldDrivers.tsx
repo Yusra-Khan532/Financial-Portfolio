@@ -16,6 +16,8 @@ import {
 } from "../lib/worldDrivers";
 import "../styles/world-drivers.css";
 import { afterDot, capFirst } from "../lib/dots";
+import { withFixed } from "../lib/pageDisclaimer";
+import { AskWorldButton } from "../components/world/AskWorld";   // Global Desk Part 20 (task #649)
 
 export const DRIVERS_LINE = "How world and India drivers reach Indian sectors: the channel each works through, the direction it tends to push and why.";
 const DEFAULT = "crude-oil";
@@ -120,6 +122,7 @@ function DriverFlow({ d, effect, setEffect }: { d: Driver; effect: Effect | ""; 
         <div className="wdl-eyebrow">{d.familyLabel} · {capFirst(d.cadence)}</div>
         <h2 id="wdl-d-h">{d.name}</h2>
         <p className="wdl-what">{d.what}</p>
+        <p className="wak-at"><AskWorldButton kind="driver" id={d.code} label={d.name} page={`/world/drivers/${encodeURIComponent(d.code)}`} text="Ask FinLit AI about this driver" /></p>{/* Part 20 */}
         <Reading d={d} />
         <ul className="wdl-counts" aria-label="This driver at a glance">
           <li><b>{d.counts.channels}</b> {d.counts.channels === 1 ? "channel" : "channels"}</li>
@@ -202,7 +205,7 @@ function HowToRead({ reverse, disclaimer }: { reverse: string; disclaimer: strin
       </ul>
       <p><b>Direct link</b>: a main cost or revenue line moves at once. <b>Clear link</b>: it moves, with a lag or in part. <b>Indirect link</b>: through demand, flows or prices further along.</p>
       <p>{reverse}</p>
-      <p className="wdl-disc">{disclaimer}</p>
+      <p className="wdl-disc">{withFixed(disclaimer)}</p>
     </section>
   );
 }

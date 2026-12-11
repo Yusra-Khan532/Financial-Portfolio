@@ -147,6 +147,9 @@ export function MiniBars({ rows, name }: { rows: { d: string; v: number | null }
 
 // ------------------------------------------------------------------------------------------------------------- calendar
 const WD = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+/** task #631 FD1: in the page a day square is at most 24px and at least 14px; under that the row scrolls (weekday column 28px + 6px gap, 3px between days). */
+export const CAL_MAX = 24, CAL_MIN = 14;
+export const calMinWidth = (weeks: number) => 34 + weeks * CAL_MIN + Math.max(0, weeks - 1) * 3;
 const fitFirst = (cal: Cal) => (cal.cells.length ? Math.min(...cal.cells.map((c) => c.col)) : 0);
 export function CalendarHeat({ days, side, selected, onSelect, name, publishedFrom }: { days: FlowDay[]; side: SideKey; selected: string | null; onSelect: (d: string) => void; name: string; publishedFrom?: string | null }) {
   const cal: Cal = useMemo(() => calendar(days, side), [days, side]);
@@ -178,8 +181,11 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
   }, [zref]);
   // the bands cover only the weeks that have days (the data can start inside the year), so no band is drawn empty
   const first = fitFirst(cal), fit = zh > 0 && zw > 0 ? calBands(cal.cols - first, zw, zh) : null;
-  const k = fit ? fit.k : cal.cols, bands = fit ? Array.from({ length: fit.n }, (_, b) => [first + b * k, Math.min(cal.cols, first + (b + 1) * k)] as const).filter(([a, z]) => z > a) : [[0, cal.cols] as const];
-  const cols = `repeat(${k}, minmax(0, 1fr))`;
+  // task #631 FD1: the page drew all 53 weeks even when the data starts inside the year (29 May 2026), so half the row was blank and each day was 11.9px
+  // at 1,023px. It now draws only the weeks that have days, as the dialog does; a day is 14 to 24px, and the row scrolls sideways (latest week in view)
+  // when the room is less than 14px a day.
+  const k = fit ? fit.k : cal.cols - first, bands = fit ? Array.from({ length: fit.n }, (_, b) => [first + b * k, Math.min(cal.cols, first + (b + 1) * k)] as const).filter(([a, z]) => z > a) : [[first, cal.cols] as const];
+  const cols = fit ? `repeat(${k}, minmax(0, 1fr))` : `repeat(${k}, minmax(0, ${CAL_MAX}px))`;
   const cell = (c: Cal["cells"][number], start: number) => {
     const l = level(c.v, cal.scale);
     return <button key={c.d} type="button" data-d={c.d} data-l={l} data-n={c.v == null ? (side === "dii" && diiGap(c.d, publishedFrom) === "unpublished" ? 2 : 1) : undefined} className={"fl-cell" + (selected === c.d ? " sel" : "")} style={{ gridColumn: c.col - start + 1, gridRow: c.row + 1 }} tabIndex={c.d === tabbable ? 0 : -1}
@@ -189,10 +195,10 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
   return (
     <ChartZoom label={`${name} flow calendar`} className="cz-top"><div className={"fl-cal" + (fit ? " fit" : "")} data-chart ref={zref} style={fit ? { ["--fl-rh" as string]: `${Math.floor(fit.rh)}px` } : undefined}>
       <div className="fl-cal-sc" ref={scroller}>
-        <div className="fl-cal-in" role="group" aria-label={`${name} flow by day for the last year. Press a day to read its figures. Arrow keys move between days.`}>
+        <div className="fl-cal-in" style={fit ? undefined : { minWidth: calMinWidth(k) }} role="group" aria-label={`${name} flow by day for the last year. Press a day to read its figures. Arrow keys move between days.`}>
           {bands.map(([start, end]) => (
             <div className="fl-cal-band" key={start}>
-              <div className="fl-cal-m" style={{ gridTemplateColumns: cols }}>{(fit ? bandMonths(cal, start, end) : cal.months).map((m) => <span key={m.col} style={{ gridColumn: `${m.col + 1} / span ${Math.max(1, Math.min(4, (fit ? end - start : cal.cols) - m.col))}` }}>{m.label}</span>)}</div>
+              <div className="fl-cal-m" style={{ gridTemplateColumns: cols }}>{bandMonths(cal, start, end).map((m) => <span key={m.col} style={{ gridColumn: `${m.col + 1} / span ${Math.max(1, Math.min(4, end - start - m.col))}` }}>{m.label}</span>)}</div>
               <div className="fl-cal-body">
                 <div className="fl-cal-wd">{WD.map((w, i) => <span key={w} style={{ visibility: i % 2 === 0 ? "visible" : "hidden" }}>{w}</span>)}</div>
                 <div className="fl-cal-g" style={{ gridTemplateColumns: cols }}>

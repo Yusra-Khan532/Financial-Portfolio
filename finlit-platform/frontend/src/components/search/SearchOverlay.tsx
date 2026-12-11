@@ -45,6 +45,9 @@ const PAGE = 40;
 const PAGES_ADDED = "2026-12-04";   // task #542 item 17: the Pages tab's "New" shows for 14 days from the day it was added
 /** A page as a search row: under its section's heading (Pages tab, nothing typed) its line is the second line; elsewhere its section is, with the PAGE tag. */
 const pageItem = (p: MenuPage, grouped = false): Item => ({ kind: "page", key: "page:" + p.to, title: p.label, sub: grouped ? p.sub : sectionTitle(p.gid), href: p.to, gid: p.gid, desc: p.sub, grouped, tag: "Page" });
+/** Task #640 (E6): a Learn doc as a search row: a page row in the Learn section, tagged Doc, its line the doc's family and level. */
+const docItems = (rows: { kind: string; title: string; to: string | null; sub: string }[] | undefined): Item[] =>
+  (rows || []).filter((r) => r.kind === "doc" && r.to).map((r) => ({ kind: "page", key: "doc:" + r.to, title: r.title, sub: r.sub, href: r.to!, gid: "learn", desc: r.sub, tag: "Doc" }));
 /** Every listed company, largest first, those with a price ahead of those without (a preview build holds quotes for only a few). */
 function allStocks(rows: readonly SearchRow[] | undefined, q: Map<string, { price: number | null }>): SearchRow[] {
   const all = (rows || []).filter((r) => !r[0].startsWith("^"));
@@ -143,6 +146,8 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const wants = (k: Tab) => open && tab !== "global" && (tab === "all" || tab === k);
   const mfQ = useQuery<FundList>({ queryKey: ["gs", "mf", dq], queryFn: () => mfGet(`/api/mf?q=${encodeURIComponent(dq)}&size=12`), enabled: wants("mf") && dq.length >= 2, staleTime: 120_000, placeholderData: keepPreviousData, retry: 0 });
   const etfQ = useQuery<EtfList>({ queryKey: ["gs", "etf", dq], queryFn: () => etfGet(`/api/etf?q=${encodeURIComponent(dq)}&limit=8&sort=turnover&order=desc`), enabled: wants("etf") && dq.length >= 2, staleTime: 120_000, placeholderData: keepPreviousData, retry: 0 });
+  // task #640 (spec 8, E6): the Learn docs sit next to the companies; the server maps plain words to docs ("retail inflation" -> CPI)
+  const docQ = useQuery<{ results: { kind: string; title: string; to: string | null; sub: string }[] }>({ queryKey: ["gs", "learn", dq], queryFn: () => apiGet(`/api/learn/search?q=${encodeURIComponent(dq)}`), enabled: wants("pages") && dq.length >= 2, staleTime: 300_000, placeholderData: keepPreviousData, retry: 0 });
   const newsQ = useQuery<{ items: News[] }>({ queryKey: ["gs", "news", dq], queryFn: () => apiGet(`/api/feed?kind=news&q=${encodeURIComponent(dq)}&limit=8`), enabled: wants("news") && dq.length >= 3, staleTime: 120_000, placeholderData: keepPreviousData, retry: 0 });
   // what each tab shows before anything is typed
   const hotMf = useQuery<HotList>({ queryKey: ["mf", "hot"], queryFn: () => mfGet("/api/mf/hot"), enabled: open && tab === "mf" && !q, staleTime: 300_000, retry: 0 });
@@ -168,8 +173,8 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     // task #499: the Pages tab: every page under its section's heading, or the pages matching what is typed (name, line, section)
     if (tab === "pages") {
       if (!s) return SECTIONS.map((g) => ({ id: "pg-" + g.id, title: g.title, items: g.pages.map((pg) => pageItem(pg, true)) }));
-      const hit = findPages(s);
-      return hit.length ? [{ id: "pages", title: "Pages", items: hit.map((pg) => pageItem(pg)) }] : [];
+      const hit = findPages(s), docs = dq.length >= 2 ? docItems(docQ.data?.results) : [];
+      return [...(hit.length ? [{ id: "pages", title: "Pages", items: hit.map((pg) => pageItem(pg)) }] : []), ...(docs.length ? [{ id: "docs", title: "Learn docs", items: docs }] : [])];
     }
     const stockHits = (n: number) => searchStocks(rows, s, n, mineSet, keep, idx.data?.isin);
     if (!s && fOn) {          // a filter replaces recent visits and movers: the list is the filtered companies, largest market value first
@@ -205,12 +210,15 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     const hits = stockHits(8);
     const best = hits[0] && hits[0].rank >= 880 ? stockItem(hits[0].row, qmap, mineSet) : null;
     const secs = allSections(hits.map((h) => stockItem(h.row, qmap, mineSet)), best, funds, etfs, news);
+    const docs = dq.length >= 2 ? docItems(docQ.data?.results) : [];
+    const at = secs.findIndex((x) => x.id !== "best" && x.id !== "stocks");     // right after the companies
+    if (docs.length) secs.splice(at < 0 ? secs.length : at, 0, { id: "docs", title: "Learn docs", items: docs.slice(0, 4) });
     // task #499: up to 6 matching pages; when a page's own name holds the words and no stock is a clear hit, the pages come first ("xirr" + Enter opens it)
     const pg = findPages(s).slice(0, 6);
     if (!pg.length) return secs;
     const pageSec: Section = { id: "pages", title: "Pages", items: pg.map((x) => pageItem(x)), more: { tab: "pages", label: "All page matches" } };
     return !best && pg.some((x) => nameHit(s, x)) ? [pageSec, ...secs] : [...secs, pageSec];
-  }, [idx.data, q, dq, tab, cap, filter, fOn, keep, qmap, mineSet, recent, bySym, logos, today, mfQ.data, etfQ.data, newsQ.data, hotMf.data, hotEtf.data, latest.data]);
+  }, [idx.data, q, dq, tab, cap, filter, fOn, keep, qmap, mineSet, recent, bySym, logos, today, mfQ.data, etfQ.data, newsQ.data, docQ.data, hotMf.data, hotEtf.data, latest.data]);
 
   useEffect(() => { setCap(PAGE); }, [q, tab, open, filter]);
   const total = useMemo(() => {
@@ -328,7 +336,7 @@ function Row({ fs, fsBusy = false, it, gold, prism, q, today, id, active, index,
       onClick={(e) => onPick(it, e.ctrlKey || e.metaKey)} onAuxClick={(e) => { if (e.button === 1) onPick(it, true); }}>
       <span className="gs-ptile" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={16} /></span>
       <span className="gs-main"><span className="gs-t"><Hl text={it.title} q={q} /></span><span className="gs-s"><span className="gs-sub">{it.sub}</span></span></span>
-      {!it.grouped && <span className="gs-tag t-page">Page</span>}
+      {!it.grouped && <span className="gs-tag t-page">{it.tag || "Page"}</span>}
     </div>
   );
   return (

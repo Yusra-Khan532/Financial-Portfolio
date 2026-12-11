@@ -18,7 +18,7 @@ import re
 from datetime import datetime
 from typing import Any, Dict, List, Literal, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -80,7 +80,7 @@ async def _prices(app, symbols: List[str]) -> Dict[str, Any]:
             for stmt in ("consolidated", "standalone"):
                 hit = await store.get_section(sym, stmt, "price-MAX")
                 if hit:
-                    body = orjson.loads(hit[0])
+                    body = jsonx.loads(hit[0])
                     series = body.get("series") or {}
                     pairs = [(t, c) for t, c in zip(series.get("t") or [], series.get("c") or []) if c is not None and c > 0]
                     if pairs:
@@ -187,7 +187,7 @@ async def diversification(request: Request, body: DiversificationIn) -> Response
     ip = request.scope.get("state", {}).get("client_ip") or client_ip(request.scope, app.state.settings.client_ip_header)
     allowed, retry = await app.state.limiter.hit("diversification", ip, 30, 60, fail_open=False)
     if not allowed:
-        return Response(orjson.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
+        return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
     ctx = await current(request)
     symbols = body.symbols
@@ -200,7 +200,7 @@ async def diversification(request: Request, body: DiversificationIn) -> Response
     except Exception:
         cached = None
     if cached:
-        result = orjson.loads(cached)
+        result = jsonx.loads(cached)
     else:
         facts = _facts(await app.state.store.diversification_facts(symbols))
         prices = await _prices(app, [s for s in symbols if s in facts])
@@ -212,7 +212,7 @@ async def diversification(request: Request, body: DiversificationIn) -> Response
         classes = await app.state.store.classifications(known) if known else {}
         result = await asyncio.to_thread(_build, prices, index_rows, symbols, facts, body.horizon, week, month, await _sector_spellings(app), classes)
         try:
-            await redis.set(key, orjson.dumps(result), ex=CACHE_SECONDS)
+            await redis.set(key, jsonx.dumps(result), ex=CACHE_SECONDS)
         except Exception:
             pass
     # The style tilt depends on the caller's plan and on the live Prism ratings, so it is added after the cache.
@@ -224,4 +224,4 @@ async def diversification(request: Request, body: DiversificationIn) -> Response
             result = {**result, "styleTilt": tilt}
         else:
             result = {**result, "styleTilt": TILT_LOCKED}
-    return Response(orjson.dumps(result), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
+    return Response(jsonx.dumps(result), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})

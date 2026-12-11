@@ -1,0 +1,1087 @@
+{
+ "admin": {
+  "asOf": "2026-12-10T06:00:00+00:00",
+  "asOfIst": "10 Dec 2026, 11:30",
+  "defaults": [],
+  "deskHref": "/world?symbols=ASIANPAINT",
+  "disclaimer": "Describes how world drivers reach Indian sectors, companies and funds, from FinLit's channel rules and the companies' own reports; not a recommendation. Information only, not investment advice.",
+  "drivers": [
+   {
+    "active": true,
+    "activeText": "1 story in the last 7 days",
+    "code": "crude-oil",
+    "deskHref": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+    "facts": [
+     {
+      "basis": "disclosed",
+      "basisLabel": "Disclosed by the company",
+      "fy": 2026,
+      "fyLabel": "FY26",
+      "label": "Raw materials priced off crude oil, share of raw materials",
+      "line": "Raw materials priced off crude oil, share of raw materials: 38% (FY26)",
+      "metric": "crude_linked_materials",
+      "reviewedAt": "2026-11-01T00:00:00+00:00",
+      "reviewedBy": "FinLit team",
+      "shown": "38%",
+      "source": {
+       "page": 112,
+       "quote": "Crude-linked materials were 38%",
+       "title": "Annual Report 2025-26",
+       "url": "https://example.org/ar.pdf"
+      },
+      "type": "input_import_share",
+      "typeLabel": "Imported inputs",
+      "unit": "pct",
+      "value": 38.0,
+      "valueText": null,
+      "via": "Linked through raw materials priced off crude oil, share of raw materials: 38% (Annual Report 2025-26, FY26, p. 112)"
+     }
+    ],
+    "family": "Energy",
+    "heat": [
+     {
+      "deskHref": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+      "intensity": 10,
+      "label": "Exposure map, not a forecast",
+      "sector": "Consumer Durables",
+      "sectorCode": "IN0202",
+      "step": 1
+     }
+    ],
+    "href": "/world/drivers/crude-oil",
+    "moreRoutes": 0,
+    "move": "When crude oil prices rise",
+    "name": "Crude oil",
+    "notes": [
+     {
+      "basisLabel": "Importer",
+      "caveat": "",
+      "channel": "Input cost",
+      "effectLabel": "Headwind",
+      "line": "When crude oil prices rise, Asian Paints tends to report higher input costs.",
+      "sources": [],
+      "strengthLabel": "Direct link",
+      "why": "Its annual report names crude derivatives among its main raw materials."
+     }
+    ],
+    "routes": [
+     {
+      "caveat": "",
+      "channel": "Input cost",
+      "channelLine": "What a business pays for raw materials, fuel and power.",
+      "code": "IN020201015",
+      "effect": "headwind",
+      "effectLabel": "Headwind",
+      "level": "Basic industry",
+      "line": "When crude oil prices rise, companies in Paints tend to pay more for raw materials.",
+      "mechanism": "Input cost",
+      "pulse": null,
+      "sector": "",
+      "strength": "strong",
+      "strengthLabel": "Direct link",
+      "target": "Paints",
+      "why": "Crude-linked solvents and monomers are a large part of raw materials."
+     }
+    ],
+    "stories": 1,
+    "via": [
+     "rule",
+     "filing",
+     "note"
+    ]
+   }
+  ],
+  "driversWhy": null,
+  "exposureHref": "/world/exposure/ASIANPAINT",
+  "facts": [
+   {
+    "basis": "disclosed",
+    "basisLabel": "Disclosed by the company",
+    "fy": 2026,
+    "fyLabel": "FY26",
+    "label": "Raw materials priced off crude oil, share of raw materials",
+    "line": "Raw materials priced off crude oil, share of raw materials: 38% (FY26)",
+    "metric": "crude_linked_materials",
+    "reviewedAt": "2026-11-01T00:00:00+00:00",
+    "reviewedBy": "FinLit team",
+    "shown": "38%",
+    "source": {
+     "page": 112,
+     "quote": "Crude-linked materials were 38%",
+     "title": "Annual Report 2025-26",
+     "url": "https://example.org/ar.pdf"
+    },
+    "type": "input_import_share",
+    "typeLabel": "Imported inputs",
+    "unit": "pct",
+    "value": 38.0,
+    "valueText": null
+   }
+  ],
+  "factsWhy": null,
+  "key": "ASIANPAINT",
+  "kind": "stock",
+  "label": "Exposure, not a forecast",
+  "labels": {
+   "default": "An industry default is the FinLit team's judgement of how this kind of business is usually exposed, from the Stress Lab's industry table. It is not a figure the company disclosed.",
+   "fact": "A company figure is shown only after its quoted text was found on that page of the company's own report and a FinLit reviewer accepted it.",
+   "heat": "Sector heat, last 7 days (Part 17): how much the driver is in the news and how far its series moved, for this sector, out of 100.",
+   "kinds": {
+    "direct": "Names the company",
+    "filing": "Linked through a filing",
+    "rule": "Linked through a channel rule"
+   }
+  },
+  "level": "admin",
+  "line": "The world drivers that reach Asian Paints through FinLit's channel rules and the company's own reports, and the Global Desk stories of the last 7 days linked to it. Each link says how it reaches the company.",
+  "locked": {},
+  "method": [
+   "A channel rule (the driver library) says how a driver tends to reach a sector, an industry or a basic industry; a rule on a sector covers every industry in it.",
+   "A filing link is a figure the company states in its own report, read on the page quoted and accepted by the FinLit team, of the kind the driver touches (imported inputs, export revenue, foreign-currency debt, US FDA sites and others).",
+   "Stories come from the Global Desk's last 7 days: those whose reports name the company, and those matched to a driver that reaches it.",
+   "Links describe exposure only: they say nothing about where a price goes next, and they never explain a price move."
+  ],
+  "moreStories": 0,
+  "name": "Asian Paints",
+  "place": {
+   "basicIndustry": "Paints",
+   "industry": "Consumer Durables",
+   "sector": "Consumer Durables"
+  },
+  "placeWhy": null,
+  "reverseNote": "The same channels tend to work the other way when the driver moves the other way, though not always by the same amount.",
+  "stats": {
+   "caption": "Past co-movement, not a forecast. Computed by FinLit.",
+   "company": {
+    "events": [],
+    "rows": [
+     {
+      "line": "company beta"
+     }
+    ],
+    "why": null
+   },
+   "sector": {
+    "analogs": [],
+    "code": "paints",
+    "name": "Paints",
+    "rows": [
+     {
+      "driver": "crude-oil",
+      "factor": "brent",
+      "line": "Over 248 sessions from 2 Dec 2025 to 9 Dec 2026, Paints moved on average -0.31% with each 1% move in Brent crude.",
+      "status": "ok"
+     }
+    ],
+    "why": null
+   }
+  },
+  "stories": [
+   {
+    "how": "direct",
+    "href": "/world/story/9",
+    "id": 9,
+    "lastSeen": "2026-12-10T03:00:00+00:00",
+    "lastSeenText": "3 h ago",
+    "links": [
+     {
+      "driver": null,
+      "kind": "direct",
+      "kindLabel": "Names the company",
+      "line": "The story's reports name Asian Paints."
+     }
+    ],
+    "outlet": null,
+    "outlets": 3,
+    "title": "Asian Paints opens a new plant in Gujarat"
+   },
+   {
+    "cards": [
+     {
+      "companies": [
+       {
+        "fact": "f1",
+        "text": "Asian Paints reports 38% crude-linked materials."
+       }
+      ],
+      "href": "/world/story/1",
+      "label": "AI-assisted · reviewed",
+      "reviewed": true,
+      "sectors": [
+       {
+        "driverName": "Crude oil",
+        "effectLabel": "Headwind",
+        "level": "Basic industry",
+        "target": "Paints",
+        "text": "Paint makers use crude-linked inputs, FinLit's rule says.",
+        "tierLabel": "Medium confidence"
+       }
+      ],
+      "tierLabel": "Medium confidence"
+     }
+    ],
+    "how": "filing",
+    "href": "/world/story/1",
+    "id": 1,
+    "lastSeen": "2026-12-10T01:00:00+00:00",
+    "lastSeenText": "5 h ago",
+    "links": [
+     {
+      "driver": "crude-oil",
+      "kind": "filing",
+      "kindLabel": "Linked through a filing",
+      "line": "Crude oil: linked through raw materials priced off crude oil, share of raw materials: 38% (Annual Report 2025-26, FY26, p. 112)"
+     },
+     {
+      "driver": "crude-oil",
+      "kind": "rule",
+      "kindLabel": "Linked through a channel rule",
+      "line": "Crude oil reaches Paints (basic industry) through the input cost channel (direct link)"
+     }
+    ],
+    "outlet": "Example Times",
+    "outlets": 3,
+    "title": "Story 1"
+   }
+  ],
+  "storiesEmpty": null,
+  "title": "Global links",
+  "window": "7d",
+  "windowLabel": "Last 7 days"
+ },
+ "empty": {
+  "asOf": "2026-12-10T06:00:00+00:00",
+  "asOfIst": "10 Dec 2026, 11:30",
+  "defaults": [],
+  "deskHref": "/world?symbols=ASIANPAINT",
+  "disclaimer": "Describes how world drivers reach Indian sectors, companies and funds, from FinLit's channel rules and the companies' own reports; not a recommendation. Information only, not investment advice.",
+  "drivers": [
+   {
+    "active": false,
+    "activeText": "No story matched to this driver in the last 7 days, and its market series made no large move.",
+    "code": "crude-oil",
+    "deskHref": null,
+    "facts": [],
+    "family": "Energy",
+    "heat": [],
+    "href": "/world/drivers/crude-oil",
+    "moreRoutes": 0,
+    "move": "When crude oil prices rise",
+    "name": "Crude oil",
+    "notes": [
+     {
+      "basisLabel": "Importer",
+      "caveat": "",
+      "channel": "Input cost",
+      "effectLabel": "Headwind",
+      "line": "When crude oil prices rise, Asian Paints tends to report higher input costs.",
+      "sources": [],
+      "strengthLabel": "Direct link",
+      "why": "Its annual report names crude derivatives among its main raw materials."
+     }
+    ],
+    "routes": [
+     {
+      "caveat": "",
+      "channel": "Input cost",
+      "channelLine": "What a business pays for raw materials, fuel and power.",
+      "code": "IN020201015",
+      "effect": "headwind",
+      "effectLabel": "Headwind",
+      "level": "Basic industry",
+      "line": "When crude oil prices rise, companies in Paints tend to pay more for raw materials.",
+      "mechanism": "Input cost",
+      "pulse": null,
+      "sector": "",
+      "strength": "strong",
+      "strengthLabel": "Direct link",
+      "target": "Paints",
+      "why": "Crude-linked solvents and monomers are a large part of raw materials."
+     }
+    ],
+    "stories": 0,
+    "via": [
+     "rule",
+     "note"
+    ]
+   }
+  ],
+  "driversWhy": null,
+  "exposureHref": "/world/exposure/ASIANPAINT",
+  "facts": [],
+  "factsWhy": "No figure from this company's own reports has been checked and accepted by the FinLit team yet.",
+  "key": "ASIANPAINT",
+  "kind": "stock",
+  "label": "Exposure, not a forecast",
+  "labels": {
+   "default": "An industry default is the FinLit team's judgement of how this kind of business is usually exposed, from the Stress Lab's industry table. It is not a figure the company disclosed.",
+   "fact": "A company figure is shown only after its quoted text was found on that page of the company's own report and a FinLit reviewer accepted it.",
+   "heat": "Sector heat, last 7 days (Part 17): how much the driver is in the news and how far its series moved, for this sector, out of 100.",
+   "kinds": {
+    "direct": "Names the company",
+    "filing": "Linked through a filing",
+    "rule": "Linked through a channel rule"
+   }
+  },
+  "level": "equity",
+  "line": "The world drivers that reach Asian Paints through FinLit's channel rules and the company's own reports, and the Global Desk stories of the last 7 days linked to it. Each link says how it reaches the company.",
+  "locked": {
+   "gold": {
+    "detail": "Sector heat and FinLit's sector statistics are part of the Gold and Platinum plans, like Sector Pulse and Sector Rotation.",
+    "plans": "gold",
+    "sectorStats": false
+   },
+   "platinum": {
+    "detail": "Company-level statistics are part of the Platinum plan.",
+    "plans": "platinum"
+   }
+  },
+  "method": [
+   "A channel rule (the driver library) says how a driver tends to reach a sector, an industry or a basic industry; a rule on a sector covers every industry in it.",
+   "A filing link is a figure the company states in its own report, read on the page quoted and accepted by the FinLit team, of the kind the driver touches (imported inputs, export revenue, foreign-currency debt, US FDA sites and others).",
+   "Stories come from the Global Desk's last 7 days: those whose reports name the company, and those matched to a driver that reaches it.",
+   "Links describe exposure only: they say nothing about where a price goes next, and they never explain a price move."
+  ],
+  "moreStories": 0,
+  "name": "Asian Paints",
+  "place": {
+   "basicIndustry": "Paints",
+   "industry": "Consumer Durables",
+   "sector": "Consumer Durables"
+  },
+  "placeWhy": null,
+  "reverseNote": "The same channels tend to work the other way when the driver moves the other way, though not always by the same amount.",
+  "stats": null,
+  "stories": [],
+  "storiesEmpty": "No world story linked in the last 7 days",
+  "title": "Global links",
+  "window": "7d",
+  "windowLabel": "Last 7 days"
+ },
+ "free": {
+  "asOf": "2026-12-10T06:00:00+00:00",
+  "asOfIst": "10 Dec 2026, 11:30",
+  "defaults": [],
+  "deskHref": "/world?symbols=ASIANPAINT",
+  "disclaimer": "Describes how world drivers reach Indian sectors, companies and funds, from FinLit's channel rules and the companies' own reports; not a recommendation. Information only, not investment advice.",
+  "drivers": [
+   {
+    "active": true,
+    "activeText": "1 story in the last 7 days",
+    "code": "crude-oil",
+    "deskHref": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+    "facts": [],
+    "family": "Energy",
+    "heat": [],
+    "href": "/world/drivers/crude-oil",
+    "moreRoutes": 0,
+    "move": "When crude oil prices rise",
+    "name": "Crude oil",
+    "notes": [],
+    "routes": [
+     {
+      "caveat": "",
+      "channel": "Input cost",
+      "channelLine": "What a business pays for raw materials, fuel and power.",
+      "code": "IN020201015",
+      "effect": "headwind",
+      "effectLabel": "Headwind",
+      "level": "Basic industry",
+      "line": "When crude oil prices rise, companies in Paints tend to pay more for raw materials.",
+      "mechanism": "Input cost",
+      "pulse": null,
+      "sector": "",
+      "strength": "strong",
+      "strengthLabel": "Direct link",
+      "target": "Paints",
+      "why": "Crude-linked solvents and monomers are a large part of raw materials."
+     }
+    ],
+    "stories": 1,
+    "via": [
+     "rule"
+    ]
+   }
+  ],
+  "driversWhy": null,
+  "exposureHref": "/world/exposure/ASIANPAINT",
+  "facts": [],
+  "factsWhy": null,
+  "key": "ASIANPAINT",
+  "kind": "stock",
+  "label": "Exposure, not a forecast",
+  "labels": {
+   "default": "An industry default is the FinLit team's judgement of how this kind of business is usually exposed, from the Stress Lab's industry table. It is not a figure the company disclosed.",
+   "fact": "A company figure is shown only after its quoted text was found on that page of the company's own report and a FinLit reviewer accepted it.",
+   "heat": "Sector heat, last 7 days (Part 17): how much the driver is in the news and how far its series moved, for this sector, out of 100.",
+   "kinds": {
+    "direct": "Names the company",
+    "filing": "Linked through a filing",
+    "rule": "Linked through a channel rule"
+   }
+  },
+  "level": "free",
+  "line": "The world drivers that reach Asian Paints through FinLit's channel rules and the company's own reports, and the Global Desk stories of the last 7 days linked to it. Each link says how it reaches the company.",
+  "locked": {
+   "company": {
+    "detail": "Stories that name the company, links through its own reports and its disclosed figures are part of the Equity Portfolio, Combined, Gold and Platinum plans.",
+    "facts": 1,
+    "plans": "equity",
+    "stories": 1
+   },
+   "gold": {
+    "detail": "Sector heat and FinLit's sector statistics are part of the Gold and Platinum plans, like Sector Pulse and Sector Rotation.",
+    "plans": "gold",
+    "sectorStats": true
+   },
+   "platinum": {
+    "detail": "Company-level statistics are part of the Platinum plan.",
+    "plans": "platinum"
+   }
+  },
+  "method": [
+   "A channel rule (the driver library) says how a driver tends to reach a sector, an industry or a basic industry; a rule on a sector covers every industry in it.",
+   "A filing link is a figure the company states in its own report, read on the page quoted and accepted by the FinLit team, of the kind the driver touches (imported inputs, export revenue, foreign-currency debt, US FDA sites and others).",
+   "Stories come from the Global Desk's last 7 days: those whose reports name the company, and those matched to a driver that reaches it.",
+   "Links describe exposure only: they say nothing about where a price goes next, and they never explain a price move."
+  ],
+  "moreStories": 0,
+  "name": "Asian Paints",
+  "place": {
+   "basicIndustry": "Paints",
+   "industry": "Consumer Durables",
+   "sector": "Consumer Durables"
+  },
+  "placeWhy": null,
+  "reverseNote": "The same channels tend to work the other way when the driver moves the other way, though not always by the same amount.",
+  "stats": null,
+  "stories": [
+   {
+    "cards": [
+     {
+      "companies": [],
+      "href": "/world/story/1",
+      "label": "AI-assisted · reviewed",
+      "reviewed": true,
+      "sectors": [
+       {
+        "driverName": "Crude oil",
+        "effectLabel": "Headwind",
+        "level": "Basic industry",
+        "target": "Paints",
+        "text": "Paint makers use crude-linked inputs, FinLit's rule says.",
+        "tierLabel": "Medium confidence"
+       }
+      ],
+      "tierLabel": "Medium confidence"
+     }
+    ],
+    "how": "rule",
+    "href": "/world/story/1",
+    "id": 1,
+    "lastSeen": "2026-12-10T01:00:00+00:00",
+    "lastSeenText": "5 h ago",
+    "links": [
+     {
+      "driver": "crude-oil",
+      "kind": "rule",
+      "kindLabel": "Linked through a channel rule",
+      "line": "Crude oil reaches Paints (basic industry) through the input cost channel (direct link)"
+     }
+    ],
+    "outlet": "Example Times",
+    "outlets": 3,
+    "title": "Story 1"
+   }
+  ],
+  "storiesEmpty": null,
+  "title": "Global links",
+  "window": "7d",
+  "windowLabel": "Last 7 days"
+ },
+ "fund": {
+  "asOf": "2026-12-10T06:00:00+00:00",
+  "asOfIst": "10 Dec 2026, 11:30",
+  "coverage": {
+   "abroad": 5.0,
+   "equity": 38.0,
+   "line": "30.0% of the fund's weight is in Indian shares FinLit can place in NSE's sectors; the links below cover that part only. 5.0% is in shares listed abroad, 3.0% in shares FinLit cannot place yet, and 62.0% in bonds, cash and other assets, which channel rules do not cover.",
+   "other": 62.0,
+   "placed": 30.0,
+   "unplaced": 3.0
+  },
+  "disclaimer": "Describes how world drivers reach Indian sectors, companies and funds, from FinLit's channel rules and the companies' own reports; not a recommendation. Information only, not investment advice.",
+  "drivers": [
+   {
+    "active": true,
+    "activeText": "1 story in the last 7 days",
+    "code": "crude-oil",
+    "deskHref": "/world?tagged=crude-oil&hours=72",
+    "disclosed": 10.0,
+    "disclosedLine": "10.0% of the fund's weight is in companies that disclose a figure of the kind Crude oil touches in their own reports.",
+    "facts": [],
+    "family": "Energy",
+    "heat": [],
+    "holdings": [
+     {
+      "href": "/stocks/ASIANPAINT",
+      "name": "Asian Paints Ltd",
+      "share": 10.0,
+      "symbol": "ASIANPAINT",
+      "via": "Paints (basic industry), input cost"
+     }
+    ],
+    "holdingsCount": 1,
+    "href": "/world/drivers/crude-oil",
+    "moreHoldings": 0,
+    "moreRoutes": 0,
+    "move": "When crude oil prices rise",
+    "name": "Crude oil",
+    "notes": [],
+    "routes": [],
+    "sectors": [
+     {
+      "name": "Consumer Durables",
+      "share": 10.0
+     }
+    ],
+    "share": 10.0,
+    "shareLine": "10.0% of the fund's weight is in 1 holding that Crude oil reaches through FinLit's channel rules.",
+    "stories": 1,
+    "via": [
+     "rule"
+    ]
+   },
+   {
+    "active": true,
+    "activeText": "1 story in the last 7 days",
+    "code": "rupee",
+    "deskHref": "/world?tagged=rupee&hours=72",
+    "disclosed": 0,
+    "disclosedLine": "0.0% of the fund's weight is in companies that disclose a figure of the kind Rupee touches in their own reports.",
+    "facts": [],
+    "family": "Currency and flows",
+    "heat": [],
+    "holdings": [
+     {
+      "href": "/stocks/INFY",
+      "name": "Infosys Ltd",
+      "share": 20.0,
+      "symbol": "INFY",
+      "via": "IT - Software (industry), export earnings"
+     }
+    ],
+    "holdingsCount": 1,
+    "href": "/world/drivers/rupee",
+    "moreHoldings": 0,
+    "moreRoutes": 0,
+    "move": "When the rupee weakens against the dollar",
+    "name": "Rupee",
+    "notes": [],
+    "routes": [],
+    "sectors": [
+     {
+      "name": "Information Technology",
+      "share": 20.0
+     }
+    ],
+    "share": 20.0,
+    "shareLine": "20.0% of the fund's weight is in 1 holding that Rupee reaches through FinLit's channel rules.",
+    "stories": 1,
+    "via": [
+     "rule"
+    ]
+   }
+  ],
+  "driversWhy": null,
+  "key": "119551",
+  "kind": "fund",
+  "label": "Exposure, not a forecast",
+  "labels": {
+   "kinds": {
+    "rule": "Linked through the fund's holdings"
+   }
+  },
+  "line": "The world drivers that reach this fund's shares through FinLit's channel rules, as a share of the fund's weight, from its latest monthly portfolio; and the Global Desk stories of the last 7 days linked to them.",
+  "locked": {},
+  "method": [
+   "A channel rule (the driver library) says how a driver tends to reach a sector, an industry or a basic industry; a rule on a sector covers every industry in it.",
+   "A filing link is a figure the company states in its own report, read on the page quoted and accepted by the FinLit team, of the kind the driver touches (imported inputs, export revenue, foreign-currency debt, US FDA sites and others).",
+   "Stories come from the Global Desk's last 7 days: those whose reports name the company, and those matched to a driver that reaches it.",
+   "Links describe exposure only: they say nothing about where a price goes next, and they never explain a price move."
+  ],
+  "moreStories": 0,
+  "name": "Example Flexi Cap Fund",
+  "portfolio": {
+   "asOf": "2026-11-30",
+   "holdings": 6,
+   "source": "AMC monthly portfolio",
+   "sourceUrl": "https://example.org/port.xlsx"
+  },
+  "reverseNote": "The same channels tend to work the other way when the driver moves the other way, though not always by the same amount.",
+  "stories": [
+   {
+    "how": "rule",
+    "href": "/world/story/1",
+    "id": 1,
+    "lastSeen": "2026-12-10T01:00:00+00:00",
+    "lastSeenText": "5 h ago",
+    "links": [
+     {
+      "driver": "crude-oil",
+      "kind": "rule",
+      "kindLabel": "Linked through the fund's holdings",
+      "line": "10.0% of the fund's weight is in 1 holding that Crude oil reaches through FinLit's channel rules"
+     }
+    ],
+    "outlet": "Example Times",
+    "outlets": 3,
+    "title": "Story 1"
+   },
+   {
+    "how": "rule",
+    "href": "/world/story/2",
+    "id": 2,
+    "lastSeen": "2026-12-08T14:00:00+00:00",
+    "lastSeenText": "40 h ago",
+    "links": [
+     {
+      "driver": "rupee",
+      "kind": "rule",
+      "kindLabel": "Linked through the fund's holdings",
+      "line": "20.0% of the fund's weight is in 1 holding that Rupee reaches through FinLit's channel rules"
+     }
+    ],
+    "outlet": "Example Times",
+    "outlets": 3,
+    "title": "Story 2"
+   }
+  ],
+  "storiesEmpty": null,
+  "title": "Global links",
+  "window": "7d",
+  "windowLabel": "Last 7 days"
+ },
+ "platinumHeld": {
+  "asOf": "2026-12-10T06:00:00+00:00",
+  "asOfIst": "10 Dec 2026, 11:30",
+  "defaults": [],
+  "deskHref": "/world?symbols=ASIANPAINT",
+  "disclaimer": "Describes how world drivers reach Indian sectors, companies and funds, from FinLit's channel rules and the companies' own reports; not a recommendation. Information only, not investment advice.",
+  "drivers": [
+   {
+    "active": true,
+    "activeText": "1 story in the last 7 days",
+    "code": "crude-oil",
+    "deskHref": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+    "facts": [
+     {
+      "basis": "disclosed",
+      "basisLabel": "Disclosed by the company",
+      "fy": 2026,
+      "fyLabel": "FY26",
+      "label": "Raw materials priced off crude oil, share of raw materials",
+      "line": "Raw materials priced off crude oil, share of raw materials: 38% (FY26)",
+      "metric": "crude_linked_materials",
+      "reviewedAt": "2026-11-01T00:00:00+00:00",
+      "reviewedBy": "FinLit team",
+      "shown": "38%",
+      "source": {
+       "page": 112,
+       "quote": "Crude-linked materials were 38%",
+       "title": "Annual Report 2025-26",
+       "url": "https://example.org/ar.pdf"
+      },
+      "type": "input_import_share",
+      "typeLabel": "Imported inputs",
+      "unit": "pct",
+      "value": 38.0,
+      "valueText": null,
+      "via": "Linked through raw materials priced off crude oil, share of raw materials: 38% (Annual Report 2025-26, FY26, p. 112)"
+     }
+    ],
+    "family": "Energy",
+    "heat": [
+     {
+      "deskHref": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+      "intensity": 10,
+      "label": "Exposure map, not a forecast",
+      "sector": "Consumer Durables",
+      "sectorCode": "IN0202",
+      "step": 1
+     }
+    ],
+    "href": "/world/drivers/crude-oil",
+    "moreRoutes": 0,
+    "move": "When crude oil prices rise",
+    "name": "Crude oil",
+    "notes": [
+     {
+      "basisLabel": "Importer",
+      "caveat": "",
+      "channel": "Input cost",
+      "effectLabel": "Headwind",
+      "line": "When crude oil prices rise, Asian Paints tends to report higher input costs.",
+      "sources": [],
+      "strengthLabel": "Direct link",
+      "why": "Its annual report names crude derivatives among its main raw materials."
+     }
+    ],
+    "routes": [
+     {
+      "caveat": "",
+      "channel": "Input cost",
+      "channelLine": "What a business pays for raw materials, fuel and power.",
+      "code": "IN020201015",
+      "effect": "headwind",
+      "effectLabel": "Headwind",
+      "level": "Basic industry",
+      "line": "When crude oil prices rise, companies in Paints tend to pay more for raw materials.",
+      "mechanism": "Input cost",
+      "pulse": null,
+      "sector": "",
+      "strength": "strong",
+      "strengthLabel": "Direct link",
+      "target": "Paints",
+      "why": "Crude-linked solvents and monomers are a large part of raw materials."
+     }
+    ],
+    "stories": 1,
+    "via": [
+     "rule",
+     "filing",
+     "note"
+    ]
+   }
+  ],
+  "driversWhy": null,
+  "exposureHref": "/world/exposure/ASIANPAINT",
+  "facts": [
+   {
+    "basis": "disclosed",
+    "basisLabel": "Disclosed by the company",
+    "fy": 2026,
+    "fyLabel": "FY26",
+    "label": "Raw materials priced off crude oil, share of raw materials",
+    "line": "Raw materials priced off crude oil, share of raw materials: 38% (FY26)",
+    "metric": "crude_linked_materials",
+    "reviewedAt": "2026-11-01T00:00:00+00:00",
+    "reviewedBy": "FinLit team",
+    "shown": "38%",
+    "source": {
+     "page": 112,
+     "quote": "Crude-linked materials were 38%",
+     "title": "Annual Report 2025-26",
+     "url": "https://example.org/ar.pdf"
+    },
+    "type": "input_import_share",
+    "typeLabel": "Imported inputs",
+    "unit": "pct",
+    "value": 38.0,
+    "valueText": null
+   }
+  ],
+  "factsWhy": null,
+  "key": "ASIANPAINT",
+  "kind": "stock",
+  "label": "Exposure, not a forecast",
+  "labels": {
+   "default": "An industry default is the FinLit team's judgement of how this kind of business is usually exposed, from the Stress Lab's industry table. It is not a figure the company disclosed.",
+   "fact": "A company figure is shown only after its quoted text was found on that page of the company's own report and a FinLit reviewer accepted it.",
+   "heat": "Sector heat, last 7 days (Part 17): how much the driver is in the news and how far its series moved, for this sector, out of 100.",
+   "kinds": {
+    "direct": "Names the company",
+    "filing": "Linked through a filing",
+    "rule": "Linked through a channel rule"
+   }
+  },
+  "level": "platinum",
+  "line": "The world drivers that reach Asian Paints through FinLit's channel rules and the company's own reports, and the Global Desk stories of the last 7 days linked to it. Each link says how it reaches the company.",
+  "locked": {},
+  "method": [
+   "A channel rule (the driver library) says how a driver tends to reach a sector, an industry or a basic industry; a rule on a sector covers every industry in it.",
+   "A filing link is a figure the company states in its own report, read on the page quoted and accepted by the FinLit team, of the kind the driver touches (imported inputs, export revenue, foreign-currency debt, US FDA sites and others).",
+   "Stories come from the Global Desk's last 7 days: those whose reports name the company, and those matched to a driver that reaches it.",
+   "Links describe exposure only: they say nothing about where a price goes next, and they never explain a price move."
+  ],
+  "moreStories": 0,
+  "name": "Asian Paints",
+  "place": {
+   "basicIndustry": "Paints",
+   "industry": "Consumer Durables",
+   "sector": "Consumer Durables"
+  },
+  "placeWhy": null,
+  "reverseNote": "The same channels tend to work the other way when the driver moves the other way, though not always by the same amount.",
+  "stats": {
+   "caption": "Past co-movement, not a forecast. Computed by FinLit.",
+   "company": {
+    "events": [],
+    "held": true,
+    "rows": [],
+    "why": "Company-level statistics are not released yet: FinLit shows them once the FinLit team has checked them (the world_company_stats switch). Sector figures are shown."
+   },
+   "sector": {
+    "analogs": [],
+    "code": "paints",
+    "name": "Paints",
+    "rows": [
+     {
+      "driver": "crude-oil",
+      "factor": "brent",
+      "line": "Over 248 sessions from 2 Dec 2025 to 9 Dec 2026, Paints moved on average -0.31% with each 1% move in Brent crude.",
+      "status": "ok"
+     }
+    ],
+    "why": null
+   }
+  },
+  "stories": [
+   {
+    "how": "direct",
+    "href": "/world/story/9",
+    "id": 9,
+    "lastSeen": "2026-12-10T03:00:00+00:00",
+    "lastSeenText": "3 h ago",
+    "links": [
+     {
+      "driver": null,
+      "kind": "direct",
+      "kindLabel": "Names the company",
+      "line": "The story's reports name Asian Paints."
+     }
+    ],
+    "outlet": null,
+    "outlets": 3,
+    "title": "Asian Paints opens a new plant in Gujarat"
+   },
+   {
+    "cards": [
+     {
+      "companies": [
+       {
+        "fact": "f1",
+        "text": "Asian Paints reports 38% crude-linked materials."
+       }
+      ],
+      "href": "/world/story/1",
+      "label": "AI-assisted · reviewed",
+      "reviewed": true,
+      "sectors": [
+       {
+        "driverName": "Crude oil",
+        "effectLabel": "Headwind",
+        "level": "Basic industry",
+        "target": "Paints",
+        "text": "Paint makers use crude-linked inputs, FinLit's rule says.",
+        "tierLabel": "Medium confidence"
+       }
+      ],
+      "tierLabel": "Medium confidence"
+     }
+    ],
+    "how": "filing",
+    "href": "/world/story/1",
+    "id": 1,
+    "lastSeen": "2026-12-10T01:00:00+00:00",
+    "lastSeenText": "5 h ago",
+    "links": [
+     {
+      "driver": "crude-oil",
+      "kind": "filing",
+      "kindLabel": "Linked through a filing",
+      "line": "Crude oil: linked through raw materials priced off crude oil, share of raw materials: 38% (Annual Report 2025-26, FY26, p. 112)"
+     },
+     {
+      "driver": "crude-oil",
+      "kind": "rule",
+      "kindLabel": "Linked through a channel rule",
+      "line": "Crude oil reaches Paints (basic industry) through the input cost channel (direct link)"
+     }
+    ],
+    "outlet": "Example Times",
+    "outlets": 3,
+    "title": "Story 1"
+   }
+  ],
+  "storiesEmpty": null,
+  "title": "Global links",
+  "window": "7d",
+  "windowLabel": "Last 7 days"
+ },
+ "sector": {
+  "asOf": "2026-12-10T06:00:00+00:00",
+  "asOfIst": "10 Dec 2026, 11:30",
+  "defaults": [],
+  "deskHref": "/world?reach=IN0202",
+  "disclaimer": "Describes how world drivers reach Indian sectors, companies and funds, from FinLit's channel rules and the companies' own reports; not a recommendation. Information only, not investment advice.",
+  "drivers": [
+   {
+    "active": true,
+    "activeText": "1 story in the last 7 days",
+    "code": "crude-oil",
+    "deskHref": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+    "facts": [
+     {
+      "basis": "disclosed",
+      "basisLabel": "Disclosed by the company",
+      "company": "Asian Paints",
+      "fy": 2026,
+      "fyLabel": "FY26",
+      "href": "/stocks/ASIANPAINT",
+      "label": "Raw materials priced off crude oil, share of raw materials",
+      "line": "Raw materials priced off crude oil, share of raw materials: 38% (FY26)",
+      "metric": "crude_linked_materials",
+      "reviewedAt": "2026-11-01T00:00:00+00:00",
+      "reviewedBy": "FinLit team",
+      "shown": "38%",
+      "source": {
+       "page": 112,
+       "quote": "Crude-linked materials were 38%",
+       "title": "Annual Report 2025-26",
+       "url": "https://example.org/ar.pdf"
+      },
+      "symbol": "ASIANPAINT",
+      "type": "input_import_share",
+      "typeLabel": "Imported inputs",
+      "unit": "pct",
+      "value": 38.0,
+      "valueText": null,
+      "via": "Asian Paints: linked through raw materials priced off crude oil, share of raw materials: 38% (Annual Report 2025-26, FY26, p. 112)"
+     }
+    ],
+    "family": "Energy",
+    "heat": [
+     {
+      "deskHref": "/world?tagged=crude-oil&reach=IN0202&hours=72",
+      "intensity": 10,
+      "label": "Exposure map, not a forecast",
+      "sector": "Consumer Durables",
+      "sectorCode": "IN0202",
+      "step": 1
+     }
+    ],
+    "href": "/world/drivers/crude-oil",
+    "moreRoutes": 0,
+    "move": "When crude oil prices rise",
+    "name": "Crude oil",
+    "notes": [],
+    "routes": [
+     {
+      "caveat": "",
+      "channel": "Input cost",
+      "channelLine": "What a business pays for raw materials, fuel and power.",
+      "code": "IN020201015",
+      "effect": "headwind",
+      "effectLabel": "Headwind",
+      "level": "Basic industry",
+      "line": "When crude oil prices rise, companies in Paints tend to pay more for raw materials.",
+      "mechanism": "Input cost",
+      "pulse": null,
+      "sector": "",
+      "strength": "strong",
+      "strengthLabel": "Direct link",
+      "target": "Paints",
+      "why": "Crude-linked solvents and monomers are a large part of raw materials."
+     }
+    ],
+    "stories": 1,
+    "via": [
+     "rule",
+     "filing"
+    ]
+   }
+  ],
+  "driversWhy": null,
+  "facts": [
+   {
+    "basis": "disclosed",
+    "basisLabel": "Disclosed by the company",
+    "company": "Asian Paints",
+    "fy": 2026,
+    "fyLabel": "FY26",
+    "href": "/stocks/ASIANPAINT",
+    "label": "Raw materials priced off crude oil, share of raw materials",
+    "line": "Raw materials priced off crude oil, share of raw materials: 38% (FY26)",
+    "metric": "crude_linked_materials",
+    "reviewedAt": "2026-11-01T00:00:00+00:00",
+    "reviewedBy": "FinLit team",
+    "shown": "38%",
+    "source": {
+     "page": 112,
+     "quote": "Crude-linked materials were 38%",
+     "title": "Annual Report 2025-26",
+     "url": "https://example.org/ar.pdf"
+    },
+    "symbol": "ASIANPAINT",
+    "type": "input_import_share",
+    "typeLabel": "Imported inputs",
+    "unit": "pct",
+    "value": 38.0,
+    "valueText": null
+   }
+  ],
+  "factsWhy": null,
+  "key": "consumer-durables",
+  "kind": "sector",
+  "label": "Exposure, not a forecast",
+  "labels": {
+   "default": "An industry default is the FinLit team's judgement of how this kind of business is usually exposed, from the Stress Lab's industry table. It is not a figure the company disclosed.",
+   "fact": "A company figure is shown only after its quoted text was found on that page of the company's own report and a FinLit reviewer accepted it.",
+   "heat": "Sector heat, last 7 days (Part 17): how much the driver is in the news and how far its series moved, for this sector, out of 100.",
+   "kinds": {
+    "direct": "Names the company",
+    "filing": "Linked through a filing",
+    "rule": "Linked through a channel rule"
+   }
+  },
+  "level": "gold",
+  "line": "The world drivers that reach Consumer Durables through FinLit's channel rules, the Global Desk stories of the last 7 days linked to it, and the figures its companies disclose in their own reports.",
+  "locked": {},
+  "method": [
+   "A channel rule (the driver library) says how a driver tends to reach a sector, an industry or a basic industry; a rule on a sector covers every industry in it.",
+   "A filing link is a figure the company states in its own report, read on the page quoted and accepted by the FinLit team, of the kind the driver touches (imported inputs, export revenue, foreign-currency debt, US FDA sites and others).",
+   "Stories come from the Global Desk's last 7 days: those whose reports name the company, and those matched to a driver that reaches it.",
+   "Links describe exposure only: they say nothing about where a price goes next, and they never explain a price move."
+  ],
+  "moreStories": 0,
+  "name": "Consumer Durables",
+  "place": {
+   "nodes": [
+    {
+     "code": "IN020201",
+     "level": "Industry",
+     "name": "Consumer Durables",
+     "sector": "Consumer Durables"
+    }
+   ]
+  },
+  "placeWhy": null,
+  "reverseNote": "The same channels tend to work the other way when the driver moves the other way, though not always by the same amount.",
+  "stats": null,
+  "stories": [
+   {
+    "how": "rule",
+    "href": "/world/story/1",
+    "id": 1,
+    "lastSeen": "2026-12-10T01:00:00+00:00",
+    "lastSeenText": "5 h ago",
+    "links": [
+     {
+      "driver": "crude-oil",
+      "kind": "rule",
+      "kindLabel": "Linked through a channel rule",
+      "line": "Crude oil reaches Paints (basic industry) through the input cost channel (direct link)"
+     }
+    ],
+    "outlet": "Example Times",
+    "outlets": 3,
+    "title": "Story 1"
+   }
+  ],
+  "storiesEmpty": null,
+  "title": "Global links",
+  "window": "7d",
+  "windowLabel": "Last 7 days"
+ }
+}

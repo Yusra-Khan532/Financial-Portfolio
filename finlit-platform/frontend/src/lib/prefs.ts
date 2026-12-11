@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { isPalette, type PaletteId } from "./palettes";
 import { PLAN_FOR_DASHBOARD, PLAN_FOR_PRISM } from "./planGates";
+import { FD_DEFAULT, normaliseFdLayout, type FdLayout } from "./fdLayout";
 
 export type Density = "comfortable" | "compact";
 export type WidgetSize = "quarter" | "third" | "half" | "full";
@@ -21,7 +22,8 @@ export type Prefs = { palette: PaletteId; density: Density; alerts: boolean; scr
   /** F&O Academy (Learn, 27 Nov 2026): lessons marked done (lesson ids), quiz scores "<lesson>:<best score>:<questions>", and the lesson opened last
    *  ("Continue where you left off"). Kept in this browser and with the account like the Word of the Day bookmarks (lib/academy.ts) */ academyDone: string[]; academyQuiz: string[]; academyLast: string;
   /** task #499 (developer file 43, Part G): where the menu sits, the side menu (the default) or the top bar; saved with the account so it follows the member,
-   *  and kept in this browser too so the menu never flashes in the wrong place while the account loads */ navPosition: NavPosition };
+   *  and kept in this browser too so the menu never flashes in the wrong place while the account loads */ navPosition: NavPosition;
+  /** task #616 (dashboard packs of 8 Dec, pack 00): the dashboard's sections, persona, width, Compact / Detailed, "In plain words" and the tour, saved with the account */ dashLayout: FdLayout };
 export type NavPosition = "side" | "top";
 /** Task #316 (dashboard file 22): the section shown, the portfolio of "Your portfolios at a glance", the Global markets region, the sort of "Your investments today",
  *  whose results and filings ("From"), and the cards hidden from each card's ⋯ menu. The server checks the same values (auth/routes.py DashUi). */
@@ -93,7 +95,7 @@ export function to609(dash: WidgetPref[]): WidgetPref[] {
   return dash.map((w) => (w.id === "filings" && w.size === "half" ? { ...w, size: "full" } : w));
 }
 const defaultLayout = (): WidgetPref[] => WIDGETS.map((w) => ({ id: w.id, on: !w.off, size: w.size }));
-const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "side" };
+const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "side", dashLayout: FD_DEFAULT };
 
 const KEY = "finlit-prefs-v1";
 const SIZES: readonly WidgetSize[] = ["quarter", "third", "half", "full"];
@@ -150,7 +152,8 @@ function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
     academyDone: [...new Set((Array.isArray(raw?.academyDone) ? raw!.academyDone : []).filter((x): x is string => typeof x === "string" && LESSON_ID.test(x)))].slice(0, 120),
     academyQuiz: [...new Map((Array.isArray(raw?.academyQuiz) ? raw!.academyQuiz : []).filter((x): x is string => typeof x === "string" && QUIZ_SCORE.test(x) && +x.split(":")[1] <= +x.split(":")[2]).map((x) => [x.split(":")[0], x] as const)).values()].slice(0, 120),
     academyLast: typeof raw?.academyLast === "string" && LESSON_ID.test(raw.academyLast) ? raw.academyLast : "",
-    navPosition: raw?.navPosition === "top" ? "top" : "side" };   // task #499: older saved prefs have none: the side menu
+    navPosition: raw?.navPosition === "top" ? "top" : "side",   // task #499: older saved prefs have none: the side menu
+    dashLayout: normaliseFdLayout(raw?.dashLayout) };   // task #616: older saved prefs have none: the Long-term investor layout
 }
 /** Saved prefs (this browser's or the account's), cleaned; a field an older save does not have takes its default. */
 export const normalisePrefs = (raw: Partial<Prefs> | null | undefined): Prefs => normalise(raw);

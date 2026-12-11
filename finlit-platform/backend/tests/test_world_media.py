@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import wording
@@ -237,7 +237,7 @@ async def test_one_article_is_one_row_old_items_are_left_and_tips_are_kept_but_f
     assert all(r["kind"] == "media" and r["outlet"] == "Mint" and r["outlet_domain"] == "livemint.com" and r["region"] == "IN" for r in stored)
     tips = [r for r in stored if r["tip_flag"]]
     assert len(tips) == a["tip"] >= 5
-    assert all(r["tip_reason"] and orjson.loads(r["extra"])["tip_rule"] in ("tip-list", "desk-list", "wording") for r in tips)
+    assert all(r["tip_reason"] and jsonx.loads(r["extra"])["tip_rule"] in ("tip-list", "desk-list", "wording") for r in tips)
     # the same headline from the same outlet through Google News is the same article: not stored twice
     first = next(r for r in stored if not r["tip_flag"])
     from finlit.world.adapters.base import Item
@@ -277,7 +277,7 @@ async def test_the_job_reads_every_media_source_at_its_own_pace(app, monkeypatch
     assert out["linked"]["linked"] == min(out["new"], wire.LINK_PER_RUN) and unlinked == out["new"] - out["linked"]["linked"]
     assert google["outlet_domain"] == "reuters.com" and host(google["url"]) == "news.google.com"
     assert set(groups) == set(register.MEDIA_GROUPS) and all(g["note"].startswith("media lane:") for g in groups.values())
-    assert {t["id"] for t in orjson.loads(groups["news-india-media"]["tried"])} == {"et-markets", "mint-markets", "hindu-economy", "businessline-markets", "ndtv-profit"}
+    assert {t["id"] for t in jsonx.loads(groups["news-india-media"]["tried"])} == {"et-markets", "mint-markets", "hindu-economy", "businessline-markets", "ndtv-profit"}
     # the official wire's route never lists a media item, whatever its filter
     alls = await wire_view.latest(store, kind="all", limit=50, now=NOW)
     assert not any(i["kind"] == "media" for i in alls["items"])

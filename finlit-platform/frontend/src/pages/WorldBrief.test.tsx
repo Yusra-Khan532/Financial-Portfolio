@@ -32,7 +32,7 @@ const BASE: BriefView = {
   full: false, locked: { line: "The full brief is part of the Gold and Platinum plans.", plans: ["gold", "platinum"], href: "/plans" },
 };
 const FULL: BriefView = {
-  ...BASE, full: true, locked: undefined, ai: { text: "Overnight the S&P 500 closed at 7,297.07, down 1.47%.", label: "AI-assisted · Not reviewed" }, aiNote: "AI-assisted summary of the lines below.",
+  ...BASE, full: true, locked: undefined, ai: { text: "Overnight the S&P 500 closed at 7,297.07, down 1.47%.", label: "AI-assisted · not reviewed" }, aiNote: "AI-assisted summary of the lines below.",
   body: {
     day: { date: "2026-12-10", weekday: "Thursday", kind: "trading", line: "A trading day on the NSE." },
     india_open: { kind: "gift", gift: F("giftnifty", "GIFT Nifty", "25,881.50", { source: "NSE IX" }) as never, line: "A market-implied level for the Nifty 50; not a forecast of the open.",
@@ -48,7 +48,8 @@ const FULL: BriefView = {
       id: 900, headline: "OPEC+ agrees to extend output cuts", outlet: "Reuters", url: "https://example.com", href: "/world/story/900", when: "07:40 IST, 10 Dec", outlets: 7,
       official: true, officialSource: "OPEC", importance: { score: 80, level: "high" }, summary: null, summaryLabel: null, facts: null,
       how: { state: "linked", why: null, drivers: [{ code: "crude", name: "Crude oil", match: "Strong match", move: "Brent +0.6% on the day", href: "/world/drivers/crude",
-        lines: [{ name: "Paints", sector: "Chemicals", level: "Industry", effect: "Costs", line: "Crude derivatives are a large share of paint makers' raw materials.", channel: "Input costs" }] }] } }] },
+        lines: [{ name: "Paints", sector: "Chemicals", level: "Industry", effect: "Costs", line: "Crude derivatives are a large share of paint makers' raw materials.", channel: "Input costs" }] }] },
+      reaches: { sectors: [{ code: "IN0301", name: "Oil, Gas & Consumable Fuels", href: "/world?reach=IN0301" }], shares: [{ symbol: "ONGC", name: "ONGC", href: "/stocks/ONGC" }] } }] },
     calendar: { title: "Today's calendar", why: null, href: "/world/calendar", items: [{
       id: 1, day: "2026-12-10", ist: "19:00 IST", time: "19:00", allDay: false, country: "US", countryName: "United States", title: "CPI (Nov)", importance: 3,
       importanceLabel: "High for India", category: "Inflation", angle: "Sets the tone for rates in India.", angleWhy: null, driverHref: null, driverName: null,
@@ -91,7 +92,7 @@ describe("India pre-open brief page (task #641)", () => {
     data.view = FULL;
     wrap(<WorldBriefPage />);
     expect(await screen.findByText("Overnight the S&P 500 closed at 7,297.07, down 1.47%.")).toBeTruthy();
-    expect(screen.getByText(/AI-assisted · Not reviewed/)).toBeTruthy();
+    expect(screen.getByText(/AI-assisted · not reviewed/)).toBeTruthy();
     const ny = screen.getByRole("heading", { level: 2, name: "Overnight in New York" }).closest("section")!;
     expect(within(ny).getByText("7,297.07")).toBeTruthy();
     expect(within(ny).getAllByText("Yahoo Finance · Delayed 15 min · as of 02:30 IST, 10 Dec").length).toBeGreaterThan(0);
@@ -99,6 +100,9 @@ describe("India pre-open brief page (task #641)", () => {
     expect(screen.getByText("81.50 points (0.32%) above the Nifty 50's close of 9 Dec in FinLit's index store.")).toBeTruthy();
     expect(screen.getByRole("link", { name: "OPEC+ agrees to extend output cuts" }).getAttribute("href")).toBe("/world/story/900");
     expect(screen.getByText("Crude derivatives are a large share of paint makers' raw materials.")).toBeTruthy();
+    const reach = screen.getByRole("list", { name: "Indian sectors and shares this story reaches" });   // task #646
+    expect(within(reach).getAllByRole("link").map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["Oil, Gas & Consumable Fuels", "/world?reach=IN0301"], ["ONGC", "/stocks/ONGC"]]);
     expect(screen.getByText("Sets the tone for rates in India.")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Atlanta Fed Market Probability Tracker" }).getAttribute("href")).toBe("https://www.atlantafed.org/x");
     expect(screen.queryByText("The full brief is part of the Gold and Platinum plans.")).toBeNull();
