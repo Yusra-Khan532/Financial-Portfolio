@@ -279,6 +279,20 @@ def test_rules_5_quote_pages_digests_and_trade_pacts(reader):
     assert reader("First Tick: Top global cues to watch in today's trade", india=True)["kept"]
 
 
+def test_rules_6_us_prints_trading_plans_and_campaigns(reader):
+    """Rules 2026-12-11.6 (real headlines of 11 Dec 2026)."""
+    us = MG.decide(["Inflation Eases in November as Gasoline Prices Dip"])
+    assert us["kept"] and us["event"]["code"] == "inflation-data", us["reason"]
+    assert "Financial Services" in [s["name"] for s in us["sectors"]]
+    assert not MG.decide(["Inflation Eases in November as Gasoline Prices Dip"], outlet_country="GB")["kept"]
+    assert not reader("Trading Plan: Can Nifty 50, Bank Nifty extend losses for another session?", india=True)["kept"]
+    assert not reader("How does Vietnam's stock market perform when the Fed raises interest rates?")["kept"]
+    assert reader("Biocon, Cipla, Dr Reddy's: Jefferies Sees Earnings Recovery Ahead. Which Pharma Stock Has The Edge?", india=True)["notice"]
+    assert not reader("US stock trading hours extension makes sense but it won't draw in many more Indians", india=True)["kept"]
+    assert not reader("Minister to take part in an anti-inflation campaign today", india=True)["kept"]
+    assert reader("Retail inflation eases to 3.1% in November", india=True)["kept"]
+
+
 def test_a_sector_the_headline_names_leads_the_chips():
     """The owner: a China chip-curbs story leads with IT and electronics, not the tariff's textiles; the strongest rule comes next."""
     d = MG.decide(["US tariffs and new China curbs hit chipmakers"], [], [{"code": "us-tariffs", "score": 0.9}])

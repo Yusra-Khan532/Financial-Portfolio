@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.5"
+VERSION = "2026-12-11.6"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -129,7 +129,8 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "what you should know", "what investors need to know", "some facts to know", "here s what a",
         "could end its", "commentaries", "i m buying", "i m selling", "millionaire maker", "worth buying", "outperforms competitors",
         "underperforms competitors", "than broader market", "stock moves", "outpaces stock market", "lags stock market", "trails stock market",
-        "bargain", "good upside", "too expensive", "could be worth", "i d own", "one stock", "stock i d", "worth owning"),
+        "bargain", "good upside", "too expensive", "could be worth", "i d own", "one stock", "stock i d", "worth owning", "has the edge", "makes sense",
+        "which stock", "recovery still possible"),
      False),
     ("analyst-call", "an analyst's call or rating on a share", (
         "stark warning on", "price target", "target price", "initiates coverage", "urges investors", "reiterates", "overweight", "underweight",
@@ -155,7 +156,8 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "is it enough", "too much", "live updates", "live blog", "podcast", "column", "strategies to", "ways to", "lessons from", "takeaways",
         "preview", "week ahead", "quote on", "technical analyst", "unintended consequences", "conventional wisdom", "timeline of", "market outlook",
         "2027 outlook", "outlook 2027", "year ahead", "technical view", "explainer", "inside the", "why the", "why investors",
-        "what investors", "earnings bar", "high bar", "ahead of earnings", "earnings preview", "into earnings", "before earnings"), False),
+        "what investors", "earnings bar", "high bar", "ahead of earnings", "earnings preview", "into earnings", "before earnings",
+        "trading plan", "perform when", "performs when", "perform during", "performs during"), False),
     ("household", "a household or small-business angle", (
         "small businesses", "small business", "mortgage rates", "mortgage rate", "homebuyers", "home buyers", "savers", "retirees",
         "warning consumers", "families", "payment strategies", "your wallet"), False),
@@ -184,8 +186,14 @@ COMMENTARY_KEEPS = frozenset(("cb-rate-decision", "inflation-data", "growth-data
 COMMENTARY_STRONG = ("chart of the day", "chart of the week", "chart master", "charts point", "returns chart", "seasonal", "seasonality",
                      "here s why", "bull case", "bear case", "the case for", "the case against", "overblown", "peak negativity",
                      "is divided", "is it enough", "too much", "podcast", "column", "strategies to", "ways to", "lessons from", "quote on",
-                     "technical analyst", "unintended consequences", "conventional wisdom", "timeline of", "technical view", "inside the")
+                     "technical analyst", "unintended consequences", "conventional wisdom", "timeline of", "technical view", "inside the",
+                     "trading plan", "perform when", "performs when", "perform during", "performs during")
 COMMENTARY_STRONG_HEAD = re.compile(r"^\s*(([\w&' ]{0,30}\b)?(outlook|analysis|opinion|column|view|commentary|editorial)\s*[:|]|inside\b)", re.I)
+# A hypothetical or a trading plan is commentary that only the size of a move keeps: a central bank's words in it are the scenario, not news
+# ("How does Vietnam's stock market perform when the Fed raises interest rates?").
+COMMENTARY_HYPO = ("trading plan", "perform when", "performs when", "perform during", "performs during", "what happens when", "what happens if")
+# Part 10's driver read beside these words is a campaign or a hardship story, not the data ("anti-inflation campaign").
+DRIVER_AVOID = {"india-cpi": ("campaign", "families")}
 CB_EVENT_WORDS = ("meeting", "decision", "rate", "rates", "hike", "hikes", "hiked", "cut", "cuts", "policy", "minutes")
 COMMENTARY_DATA = frozenset(("cb-rate-decision", "inflation-data", "growth-data", "jobs-data", "trade-data", "budget", "india-rates",
                              "sovereign-rating"))
@@ -255,8 +263,8 @@ EVENTS: Tuple[Dict, ...] = (
               "data", "print", "figures", "reading", "comes in", "hits", "unexpectedly", "expected", "higher than", "lower than", "hotter", "softer",
               "drops", "dropped", "climbs", "steady", "persists", "sticky", "boosts", "fears", "concerns", "cements", "picks up",
               "cooling", "cool", "accelerate", "slows as expected", "inches down", "inches up", "stubbornly", "remains", "remained", "high",
-              "elevated", "rising", "continues", "broad based", "reflect", "bulletin"),
-         avoid=("years after", "since 1872", "long term look", "history", "pay rises", "explained"), drivers=()),
+              "elevated", "rising", "continues", "broad based", "reflect", "bulletin", "relief", "recedes", "receded", "dip", "dips"),
+         avoid=("years after", "since 1872", "long term look", "history", "pay rises", "explained", "campaign", "families"), drivers=()),
     dict(code="growth-data", name="growth or activity data", official=True,
          any=("gdp", "gva", "economic growth", "growth rate", "industrial output", "industrial production", "iip", "factory output", "factory activity",
               "pmi", "purchasing managers", "retail sales", "core sector", "eight core", "manufacturing activity", "services activity", "recession",
@@ -612,6 +620,9 @@ AI_DC_PAIR = ("power", "electricity", "grid", "pause", "pauses", "halt", "halts"
               "investment", "investments", "debt", "bonds", "credit")
 AI_SHARE_WORDS = ("shares", "stock", "stocks", "markets", "market", "tech", "nasdaq", "valuations", "valuation")
 # Data of another economy reaches India only when it is one of the large ones whose data move world markets (China, Japan, the euro area, the UK).
+# A data print that names no country, from an outlet of no known country, is the United States' when it uses these words ("Inflation Eases in
+# November as Gasoline Prices Dip", "Recent CPI Data Shows Inflation Eased"): India's own prints come from Indian outlets or name India.
+US_DATA_CUES = ("gasoline", "cpi", "consumer price index", "pce", "nonfarm", "payrolls", "jobless claims")
 MAJOR_ECONOMIES = ("china", "chinese", "beijing", "japan", "japanese", "tokyo", "boj", "euro area", "eurozone", "euro zone", "germany", "german",
                    "ecb", "uk", "u k", "britain", "british", "bank of england", "boe", "pboc", "yuan", "yen", "euro", "global", "world")
 # The rupee driver of an item about another country's rupee (Pakistan, Sri Lanka, Nepal, Mauritius): those outlets and words.

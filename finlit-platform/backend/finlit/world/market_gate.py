@@ -77,7 +77,8 @@ def compiled() -> Dict[str, Any]:
     return {"notices": notices, "events": events, "launch": _norm(G.LAUNCH_WORDS), "scheme": _norm(G.SCHEME_WORDS), "mou": _norm(G.MOU_WORDS),
             "officials": _norm(G.KEEP_OFFICIALS), "cb": _norm(G.CB_WORDS), "cb_driver": pairs(G.CB_DRIVER), "market": pairs(G.MARKET_DRIVERS),
             "commodity": pairs(G.COMMODITY_DRIVERS), "sector_words": pairs(G.SECTOR_WORDS), "regulators": pairs(G.REGULATOR_SECTORS),
-            "peer_events": _norm(G.PEER_EVENTS), "us": _norm(COUNTRY_US), "in": _norm(COUNTRY_IN), "geo": _norm(G.GEO_MARKET_WORDS), "peer_weak": _norm(G.PEER_WEAK_EVENTS),
+            "peer_events": _norm(G.PEER_EVENTS), "us_data": _norm(G.US_DATA_CUES), "c_hypo": _norm(G.COMMENTARY_HYPO),
+            "driver_avoid": {k: _norm(v) for k, v in G.DRIVER_AVOID.items()}, "us": _norm(COUNTRY_US), "in": _norm(COUNTRY_IN), "geo": _norm(G.GEO_MARKET_WORDS), "peer_weak": _norm(G.PEER_WEAK_EVENTS),
             "ai_strong": _norm(G.AI_STRONG_WORDS), "ai_chip": _norm(G.AI_CHIP_WORDS), "ai_chip_pair": _norm(G.AI_CHIP_PAIR),
             "ai_dc": _norm(G.AI_DC_WORDS), "ai_dc_pair": _norm(G.AI_DC_PAIR), "ai_share": _norm(G.AI_SHARE_WORDS),
             "foreign_rupee": _norm(G.FOREIGN_RUPEE_WORDS), "corp": _norm(G.CORP_CUES), "foreign_listing": _norm(FOREIGN_LISTING),
@@ -282,9 +283,13 @@ def events_of(padded: str, raw: Sequence[str], flags: Mapping[str, Any]) -> List
             drivers = _driver_sets(c["cb_driver"], padded) or list(G.CB_OTHER)
         elif code in G.DATA_DRIVERS:
             m = G.DATA_DRIVERS[code]
-            if not country and not flags.get("@major"):
+            cty = country
+            if not cty and not flags.get("@major") and not flags.get("@other") and flags.get("@outlet_cty") == "" \
+                    and any_of(padded, c["us_data"]):
+                cty = "US"                   # no country named, an outlet of no known country, a US data word (US_DATA_CUES)
+            if not cty and not flags.get("@major"):
                 continue                     # another economy's data reaches India only when it is a large one (MAJOR_ECONOMIES)
-            drivers = list(m.get(country) or m[""])
+            drivers = list(m.get(cty) or m[""])
         elif code == "market-move":
             drivers = _driver_sets(c["market"], padded) or list(G.MARKET_OTHER)
         elif e.get("commodity"):
@@ -367,7 +372,7 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
              "@cb": bool(any_of(padded, c["cb"])) or any(e["kind"] == "central_bank" for e in ents) or bool(set(sources) & CB_SOURCES),
              "@cb_source": bool(set(sources) & CB_SOURCES),
              # a data story with no country named is read as its outlet's country's, unless another country is named ("Australia unveils ...")
-             "@outlet_cty": "" if other_country else (outlet_country or "").upper()}
+             "@outlet_cty": "" if other_country else (outlet_country or "").upper(), "@other": other_country}
     strong = [w for w in any_of(padded, c["peer_events"]) if w not in c["peer_weak"]]
     if any_of(padded, c["forecasters"]) and any_of(padded, c["forecast_words"]):
         peers_e = [e for e in peers_e if e["id"] not in G.BANK_PEERS]     # the bank is the analyst here, not the story
@@ -397,6 +402,8 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     # Part 10's AI capex driver reaches a market only with market substance (ai_market), like the geopolitical one.
     if not ai_market(padded, raw):
         tagged = [t for t in tagged if t.get("code") != G.AI_DRIVER]
+    # a campaign or a hardship story is not the driver's data (DRIVER_AVOID)
+    tagged = [t for t in tagged if not any_of(padded, c["driver_avoid"].get(t.get("code"), ()))]
     # India's own economy drivers reach a story about India only (INDIA_ONLY_DRIVERS).
     if not flags["@india"]:
         # El Nino and La Nina are the monsoon's risk wherever they are reported
@@ -420,6 +427,9 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     # an Indian company's news stays for its own checks; a broker's call on India's market is the desk's own news ("Macquarie sees Nifty at 29,000")
     if forecast and not sized and not shares_e and not india_named and (not notice or not notice[2]):
         notice = ("forecast", "a bank's or analyst's forecast or call", True)
+    elif notice and not notice[2] and any_of(lead, c["c_hypo"]):
+        # a hypothetical or a trading plan, as commentary or a question: only the size of a move keeps it (COMMENTARY_HYPO)
+        notice = None if sized else ("commentary", "a commentary, preview or explainer without a market figure", True)
     elif notice and notice[0] == "commentary":
         if len(notice) > 3:                  # a commentary outlet: a market figure, a fresh event or a share move keeps it
             fresh = sized or cb_event or share_move(lead) or any(ev["code"] in G.COMMENTARY_KEEPS for ev in events)
