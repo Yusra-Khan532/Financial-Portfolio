@@ -5,6 +5,7 @@ import { dateIN, nf } from "../../../lib/format";
 import { isRated, type BenchmarkDetail, type PrismReport } from "../../../lib/prism";
 import { peerRows, type PeerRow } from "../../../lib/prismReport";
 import { ChartTable, ShowTable } from "../PrismCharts";
+import { useAuthMaybe } from "../../../lib/auth";
 
 /** A section that opens and closes; its content stays in the page so a printout always includes it. */
 /** The engine's benchmark note in plain words for members (task #293, fix 8). The engine's status "No peer calculation required, or industry
@@ -88,14 +89,18 @@ export const HOW_TO_READ = [
   "A recent loss, or weak growth or quality, can limit a part's score.",
 ];
 
-/** The notes at the end of the report: what the review recorded, what the loader recorded, and how to read the report. */
+/** The notes at the end of the report: what the review recorded, what the loader recorded, and how to read the report. Task #631 P1: the loader's own
+ *  record ("Data checks recorded while loading") is an internal diagnostic, so only an admin who sees everything gets it (an admin previewing a plan
+ *  sees the report as that plan's members do), as on the status page. */
 export function Notes({ report, notes }: { report: PrismReport; notes: string[] }) {
+  const auth = useAuthMaybe();
+  const checks = auth?.isAdmin === true && auth.seesAll && report.warnings.length > 0;
   return (
     <section className="pzr-sec pzs" id="notes" aria-labelledby="pzr-h-notes">
-      <PzHead no="05" id="pzr-h-notes" title="Notes" desc="Review notes, data checks and how to read this report." />
+      <PzHead no="05" id="pzr-h-notes" title="Notes" desc={checks ? "Review notes, data checks and how to read this report." : "Review notes and how to read this report."} />
       <div className="pzr-cols">
         {notes.length > 0 && <Collapse id="pzr-notes" title="Review notes" count={notes.length}><ul className="pzr-notes">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul></Collapse>}
-        {report.warnings.length > 0 && <Collapse id="pzr-warn" title="Data checks recorded while loading" count={report.warnings.length}><p className="pzr-small">What the data loader recorded while preparing this calculation, as recorded.</p><ul className="pzr-notes">{report.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul></Collapse>}
+        {checks && <Collapse id="pzr-warn" title="Data checks recorded while loading (admins only)" count={report.warnings.length}><p className="pzr-small">What the data loader recorded while preparing this calculation, as recorded.</p><ul className="pzr-notes">{report.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul></Collapse>}
         <Collapse id="pzr-how" title="How to read this report"><ul className="pzr-notes">{HOW_TO_READ.map((r) => <li key={r}>{r}</li>)}</ul>
           {!isRated(report.rating) && <p className="pzr-small">This company is not rated, so no part scores are shown.</p>}</Collapse>
       </div>
