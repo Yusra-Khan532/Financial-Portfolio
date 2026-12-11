@@ -17,6 +17,7 @@ import {
   DAY_KIND, useWorldBrief,
   type BriefBody, type BriefEvent, type BriefFigure, type BriefHeadline, type BriefPast, type BriefStory, type BriefView,
 } from "../lib/worldBrief";
+import "../styles/world-desk.css";   // task #646: the reached sectors and shares (wdk-reach)
 import "../styles/world-brief.css";
 import { withFixed } from "../lib/pageDisclaimer";
 
@@ -89,6 +90,11 @@ function Story({ x }: { x: BriefStory }) {
         <small>{[x.outlet, x.official && x.officialSource ? `Official: ${x.officialSource}` : null, `${x.outlets} ${x.outlets === 1 ? "outlet" : "outlets"}`, x.when,
           `importance ${Math.round(x.importance.score)} of 100`].filter(Boolean).join(" · ")}</small></div>
       {x.summary && <p className="wbr-story-sum">{x.summary}{x.summaryLabel && <small> {x.summaryLabel}</small>}</p>}
+      {x.reaches && (x.reaches.sectors.length > 0 || x.reaches.shares.length > 0) && (       // task #646: the sectors and shares it reaches
+        <ul className="wdk-reach wbr-reach" aria-label="Indian sectors and shares this story reaches">
+          {x.reaches.sectors.map((r) => <li key={r.code} className="wdk-reach-sec"><Link to={r.href}>{r.name}</Link></li>)}
+          {x.reaches.shares.map((r) => <li key={r.symbol} className="wdk-reach-shr"><Link to={r.href} title={r.name}>{r.symbol}</Link></li>)}
+        </ul>)}
       <div className="wbr-how">
         <span className="wbr-k">How it reaches India</span>
         {x.how.drivers.length ? x.how.drivers.map((d) => (

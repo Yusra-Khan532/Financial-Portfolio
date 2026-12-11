@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional
 from defusedxml import ElementTree as ET
 
 from .base import Adapter, BadAnswer, Item
+from ..narrow import areas_of
 
 IST = timezone(timedelta(hours=5, minutes=30))
 MAX_ITEMS = 60
@@ -114,7 +115,9 @@ def parse(text: str, region: str = "") -> List[Dict[str, Any]]:
             raw = _text(kids.get("pubDate")) or _text(kids.get("date"))
             at = when(raw, region)
             if title and link.startswith("http") and at:
-                out.append({"title": title, "url": link, "at": at, "day": date_only(raw, region), "desc": _text(kids.get("description"))})
+                cats = [_text(c) for c in e if _local(c.tag) == "category"]
+                out.append({"title": title, "url": link, "at": at, "day": date_only(raw, region), "desc": _text(kids.get("description")),
+                            "cats": [c for c in cats if c][:8]})
     else:
         raise BadAnswer("answered, but not with an RSS or Atom feed")
     out.sort(key=lambda r: r["at"], reverse=True)
@@ -137,5 +140,15 @@ class FeedAdapter(Adapter):
         return (await http.get(src["endpoint"], relay=bool(src.get("relay")))).text
 
     def normalise(self, raw: Any, src: Dict[str, Any]) -> List[Item]:
-        return [self.item(src, kind="story", key=r["url"], title=r["title"], as_of=r["at"], url=r["url"], extra={"day": True} if r["day"] else {})
-                for r in parse(raw, src.get("region", ""))]
+        out = []
+        for r in parse(raw, src.get("region", "")):
+            extra: Dict[str, Any] = {"day": True} if r["day"] else {}
+            if src.get("id") in AREA_SOURCES:      # task #646 (D110): the policy areas the source gives, for narrowing at the source
+                areas = areas_of(r.get("cats"))
+                if areas:
+                    extra["areas"] = areas
+            out.append(self.item(src, kind="story", key=r["url"], title=r["title"], as_of=r["at"], url=r["url"], extra=extra))
+        return out
+
+
+AREA_SOURCES = frozenset(("eu-presscorner",))
