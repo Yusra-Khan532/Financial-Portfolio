@@ -80,6 +80,8 @@ def test_a_kept_news_story_stays_and_carries_its_score():
     ("Can a weaker dollar lift gold?", "reads as a question or a what-if"),
     ("ING forecasts Brent decline to $77", "reads as commentary, a forecast or an explainer"),
     ("Ride-hailing company eyes IPO in early 2027", "reads as a plan or talks, not a step taken"),
+    ("How India's trade has changed since the US tariffs", "reads as an explainer or a feature"),
+    ("Trade pact with Canada: an explainer", "reads as an explainer or a feature"),
     ("The mighty dollar is back", "reads like headlines judged not market-moving"),
 ])
 def test_the_reason_names_the_strongest_cue(title, why):
