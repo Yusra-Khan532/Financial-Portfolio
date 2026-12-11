@@ -512,15 +512,19 @@ async def _add_log(conn, ctx: Ctx, rows: List[Any], out: List[Dict[str, Any]]) -
     last = {r["basket_id"]: r for r in await conn.fetch(
         "SELECT DISTINCT ON (basket_id) basket_id, trade_date, kind, count, joined, left_n FROM basket_runs WHERE basket_id = ANY($1::uuid[]) "
         "ORDER BY basket_id, trade_date DESC", ids)}
-    unseen = {r["basket_id"]: r["n"] for r in await conn.fetch(
-        "SELECT c.basket_id, count(*) AS n FROM basket_changes c LEFT JOIN basket_seen s ON s.basket_id = c.basket_id AND s.user_id = $2 "
-        "WHERE c.basket_id = ANY($1::uuid[]) AND (s.seen_at IS NULL OR c.created_at > s.seen_at) GROUP BY c.basket_id", ids, ctx.user_id)}
+    unseen: Dict[Any, Dict[str, int]] = {}      # task #616 (pack 12): split into joined and left, for the dashboard's "1 joined · 2 left since you last looked"
+    for r in await conn.fetch(
+            "SELECT c.basket_id, c.kind, count(*) AS n FROM basket_changes c LEFT JOIN basket_seen s ON s.basket_id = c.basket_id AND s.user_id = $2 "
+            "WHERE c.basket_id = ANY($1::uuid[]) AND (s.seen_at IS NULL OR c.created_at > s.seen_at) GROUP BY c.basket_id, c.kind", ids, ctx.user_id):
+        unseen.setdefault(r["basket_id"], {})[r["kind"]] = int(r["n"])
     alerts = {r["basket_id"]: r for r in await conn.fetch("SELECT basket_id, on_change, size_delta, drift_pts FROM basket_alerts WHERE basket_id = ANY($1::uuid[])", ids)}
     for r, v in zip(rows, out):
         lr = last.get(r["id"])
         v["lastRun"] = ({"d": lr["trade_date"].isoformat(), "kind": lr["kind"], "count": lr["count"], "joined": lr["joined"], "left": lr["left_n"],
                          "chip": bl.chip_text(lr["joined"], lr["left_n"], lr["trade_date"]) if lr["kind"] == "run" else None} if lr else None)
-        v["unseen_changes"] = int(unseen.get(r["id"], 0))
+        u = unseen.get(r["id"], {})
+        v["unseen_changes"] = sum(u.values())
+        v["unseen_joined"], v["unseen_left"] = u.get("joined", 0), u.get("left", 0)
         a = alerts.get(r["id"])
         v["alertOn"] = bool(a and (a["on_change"] or a["size_delta"] is not None or a["drift_pts"] is not None))
 

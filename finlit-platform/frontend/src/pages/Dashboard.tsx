@@ -26,6 +26,8 @@ import { SECTORS_NOTE, SectorsBody, SectorsTools } from "../components/dashboard
 import { FLOWS_NOTE, FlowsBody, FlowsTools } from "../components/dashboard/fd/Flows";   // task #616 (pack 09): FII / DII flows
 import { GlobalBody, GlobalTools, useGlobalNote } from "../components/dashboard/fd/Global";   // task #616 (pack 10): Global markets
 import { HeatBody, HeatTools, heatNote, useHeat } from "../components/dashboard/fd/Heat";   // task #616 (pack 11): Index heatmap
+import { SCREENS_NOTE, ScreensBody, ScreensTools } from "../components/dashboard/fd/Screens";   // task #616 (pack 12): Your screens and baskets
+import { useScreens } from "../lib/fdScreens";
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
@@ -56,7 +58,7 @@ import { WatchToday } from "../components/dashboard/Watch";
 import { DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
 import { useMfPortfolio } from "../lib/mfPortfolio";
 import { useEtfPortfolio } from "../lib/etfPortfolio";
-import { PLAN_FOR_PORTFOLIO } from "../lib/planGates";
+import { PLAN_FOR_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
 import { SetupChip, useSetup } from "../components/dashboard/Setup";
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
@@ -183,6 +185,7 @@ export function Dashboard() {
   useEffect(() => { if (DEMO && !wl.seeded && rows.length) watch.seed([...rows].sort((a, b) => (b.market_cap || 0) - (a.market_cap || 0)).slice(0, 9).map((r) => r.symbol)); }, [rows, wl.seeded]);
   const globalNote = useGlobalNote();   // pack 10: "3 of 7 open · 9 overseas indices: 7 down, 2 up"
   const heat = useHeat(rows);   // pack 11: the index, sort and view, shared by its tools, the line under its title and its tiles
+  const screens = useScreens(!!user && (!L.hidden.includes("screens") || forced === "screens"));   // pack 12: asked only while the section is on
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fdashboard" replace />;
 
@@ -280,7 +283,7 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : r.id === "heat" ? heatNote(heat.label, heat.cells.length || null) : undefined}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : r.id === "heat" ? heatNote(heat.label, heat.cells.length || null) : r.id === "screens" ? SCREENS_NOTE : undefined}
               right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
                 <a role="menuitem" href="/results">Open Results</a>
                 <a role="menuitem" href="/ipo">Open the IPO calendar</a>
@@ -290,6 +293,10 @@ export function Dashboard() {
                 <a role="menuitem" href="/markets">Open Markets today</a>
                 <a role="menuitem" href="/macro">Open Rates and inflation</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "market"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "screens" ? <ScreensTools d={screens} menu={<>
+                <a role="menuitem" href="/advanced-score-screener">Open Ready-made screens</a>
+                <a role="menuitem" href="/query-builder?view=baskets">Open Your baskets</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "screens"], person: "own" })}>Hide this section</button></>} />
               : r.id === "heat" ? <HeatTools s={heat} menu={<>
                 <a role="menuitem" href="/markets">Open Markets today</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "heat"], person: "own" })}>Hide this section</button></>} />
@@ -331,6 +338,7 @@ export function Dashboard() {
               {r.id === "funds" && <FundsBody d={funds} />}
               {r.id === "flows" && <FlowsBody />}
               {r.id === "global" && <GlobalBody compact={L.density === "compact"} />}
+              {r.id === "screens" && <ScreensBody d={screens} gold={has(PLAN_FOR_PRISM)} />}
               {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
               {r.id === "sectors" && <SectorsBody rows={rows} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
               {r.id === "market" && <MarketBody rows={rows} compact={L.density === "compact"} readings={blocks.some((b) => b.id === "marketread")} />}

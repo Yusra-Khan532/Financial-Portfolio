@@ -85,6 +85,9 @@ jobs:
       - name: Backup retention checks (backup.sh prune)
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-backup-prune.sh
+      - name: Off-server backup checks (backup-offsite.sh)
+        if: matrix.shard == 0
+        run: bash ../deploy/aws/test-backup-offsite.sh
 
   backend:
     needs: backend-shard

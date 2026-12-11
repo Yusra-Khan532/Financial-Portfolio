@@ -4,8 +4,8 @@
 // (Tell me when companies join or leave; Bell and e-mail / Bell only; one a day; counts against the plan's alert allowance; a link to Alerts).
 // The log is written by the server's basket-changes job (backend/finlit/screener/basket_log.py), never in the browser. Behind the p1_baskets_log
 // switch (lib/features): off, the basket card is exactly as before. Describes, never advises: joined and left say whether a company meets the rules.
-import { useEffect, useId, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useId, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFeature } from "../../lib/features";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
@@ -146,14 +146,28 @@ function AlertsTab({ b }: { b: LogBasket }) {
 /** The new parts of one basket row. Null while the p1_baskets_log switch is off, so the card is exactly as before. */
 export function BasketLog({ b, onRun }: { b: LogBasket; onRun: (b: Basket) => void }) {
   const on = useFeature("p1_baskets_log");
-  const [open, setOpen] = useState(false);
+  // task #616 (pack 12): ?changes=<basket id> (the dashboard's basket rows) opens that basket's Changes tab and brings it into view
+  const asked = new URLSearchParams(useLocation().search).get("changes") === b.id;
+  const [open, setOpen] = useState(asked);
   const [tab, setTab] = useState<"co" | "changes" | "alerts">("changes");
-  const id = useId();
+  const id = useId(), box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!on || !asked) return;
+    // the basket's whole card, with its name, below the page's sticky bars (the header, and on a phone the section chips under it); aimed again as the
+    // parts above it finish loading and push it down (as the dashboard's #dsh-learn link does)
+    const go = (behavior: ScrollBehavior) => { const card = box.current?.closest("li") ?? box.current; if (!card) return;
+      const bars = [...document.querySelectorAll<HTMLElement>("header, nav")].filter((e) => /sticky|fixed/.test(getComputedStyle(e).position)).map((e) => e.getBoundingClientRect())
+        .filter((r) => r.top < 150 && r.height > 0 && r.height < 200).map((r) => r.bottom);
+      card.style.scrollMarginTop = `${Math.max(0, ...bars) + 12}px`;
+      card.scrollIntoView?.({ block: "start", behavior }); };
+    const t = [[400, "smooth"], [1300, "auto"], [2600, "auto"]].map(([ms, how]) => window.setTimeout(() => go(how as ScrollBehavior), ms as number));
+    return () => t.forEach(clearTimeout);
+  }, [on]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!on) return null;
   const unseen = b.unseen_changes ?? 0;
   const tabs: [typeof tab, string, boolean][] = [["co", b.count != null ? `Companies · ${n0(b.count)}` : "Companies", false], ["changes", "Changes", true], ["alerts", "Alerts", true]];
   return (
-    <div className="p1-root" data-p1="baskets">
+    <div className="p1-root" data-p1="baskets" ref={box}>
       <div className="p1-bkh">
         <p className="p1-meta">{metaText(b)}</p>
         <span className="p1-chg">{chipText(b)}<span className="p1-new">New</span></span>
