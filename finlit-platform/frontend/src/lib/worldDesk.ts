@@ -133,7 +133,7 @@ export const IMPORTANCE_NOTE = "Only world news that moves a market and reaches 
 /** A reached sector's address: its Sector Pulse page where FinLit has one, else the desk filtered on that sector. */
 export const sectorHref = (x: Pick<ReachSector, "code" | "href">) => x.href || `/world?reach=${encodeURIComponent(x.code)}`;
 export const shareHref = (x: Pick<ReachShare, "symbol" | "href">) => x.href || `/stocks/${encodeURIComponent(x.symbol)}`;
-const VIA: Record<string, string> = { driver: "through the world driver", event: "through the market event", company: "named company", peer: "through the global peer", named: "named in the story" };
+const VIA: Record<string, string> = { driver: "through the world driver", event: "through the event:", company: "named company", peer: "through the global peer", named: "named in the story" };
 /** "Oil, Gas & Consumable Fuels: through the world driver Crude oil" (the pane's line for one reached sector). */
 export const reachWhy = (x: ReachSector) => (x.via === "company" || x.via === "named" ? `${VIA[x.via]} ${x.why}` : `${VIA[x.via] || ""} ${x.why}`.trim());
 /** The gate's reason without its "kept: " or "dropped: " word, with a capital first letter. */

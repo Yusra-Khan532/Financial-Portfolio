@@ -244,7 +244,10 @@ async def test_the_stories_view_shows_headline_link_outlet_and_never_a_tip(store
         ids = await _seed(store, EVENT + OTHERS)
         await cluster.run(store, now=T, embedder=None, summaries=False)
         v = await stories_view.latest(store, now=T, limit=50)
-        top = v["stories"][0]
+        # task #646 (D111): importance v2 ranks the RBI's rate decision (a market event reaching many sectors, from its official source) above
+        # the seven-outlet joint venture of one company; both are on the desk
+        assert v["stories"][0]["title"] == "RBI keeps repo rate unchanged at 5.25 per cent"
+        top = next(s for s in v["stories"] if s["title"] == EVENT[0][4])
         assert top["title"] == EVENT[0][4] and top["official"] and top["officialSource"] == {x["id"]: x for x in register.seed()}["bse-notices"]["name"]
         assert top["lead"]["kind"] == "official" and top["lead"]["url"].startswith("https://") and top["summary"] is None
         assert top["facts"].startswith(f"Reported by {len(EVENT)} outlets since 05:30 IST. Official release from ") and "Aether Industries" in top["facts"]

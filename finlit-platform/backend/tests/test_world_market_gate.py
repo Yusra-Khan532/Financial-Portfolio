@@ -1,0 +1,312 @@
+"""Task #646 (docs/WORLD.md D109-D112): the market gate (world/market_gate.py, rules in world/gate_data.py), the government filter, source
+narrowing (world/narrow.py) and importance v2 (world/desk.py).
+
+The headlines are real: the official and media ones were read from the sources' own feeds over the 48 hours to 23:50 UTC on 10 Dec 2026
+(docs/tasks/646-sample.md); PIB answered HTTP 403 from the test machine, so its lines are PIB's usual release titles. Each item is read the way
+the desk reads a story: Part 2's matcher (the offline dictionary of tests/fixtures/finedge), Part 10's tagger, then the gate."""
+from __future__ import annotations
+
+import gzip
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from finlit import wording
+from finlit.world import desk, entity_data as ED, gate_data as G, gold, impact as I, market_gate as MG, matcher as M, narrow
+from finlit.world import entities as E
+from finlit.world.adapters import feeds
+from finlit.world.adapters.official import pib_ministry
+from finlit.world.tag_data import SHOW_MIN
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+@pytest.fixture(scope="module")
+def reader():
+    b = E.build(json.loads(gzip.open(FIX / "finedge" / "stock_symbols.json.gz").read()))
+    d = M.Dictionary(b.aliases, b.entities)
+    tg = I.tagger_from(b.entities)
+    nx = MG.NameIndex([e for e in b.entities.values() if e["kind"] == "company" and e.get("country") == "IN"])
+
+    def read(title, source="google-news-rss", official=False, india=False, titles=None):
+        heads = titles or [title]
+        ents = sorted({e for t in heads for e in d.match(t).entity_ids})
+        tags = tg.tags([I.Report(title=t, india=india, source_id=source, entities=tuple(ents)) for t in heads], SHOW_MIN)
+        rows = [{**b.entities[e], "id": e} for e in ents if e in b.entities]
+        return MG.decide(heads, rows, [{"code": t[0], "score": t[1]} for t in tags], sources=[source], official=official,
+                         india_outlet=india, outlet_country="IN" if india else "", names=nx)
+    return read
+
+
+# ------------------------------------------------------------------------------------------------ the government filter (real headlines)
+ROUTINE = [   # (source, headline, the notice the gate names)
+    ("rbi-press", "Foreign Exchange Turnover Data: November 23, 2026 – November 27, 2026", "admin"),
+    ("rbi-press", "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series I "
+                  "due on December 11, 2026", "admin"),
+    ("rbi-press", "Final Directions on Concentration Norms of RCBs", "co-op"),
+    ("rbi-press", "Alteration in the name of “JSC VTB Bank” to “VTB Bank (Public Joint-Stock Company)” in the Second Schedule to the Reserve Bank "
+                  "of India Act, 1934", "admin"),
+    ("sebi-rss", "Completion of Recovery Certificate No. 9318 of 2026 dated November 05, 2026 issued to Priyanka Jain [Defaulter] PAN: BAZPJ9596E "
+                 "in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.).", "enforcement"),
+    ("sebi-rss", "Appeal No. 7178 of 2026 filed by Babulal Sahu", "enforcement"),
+    ("govuk-news", "Business Secretary appoints Lord Stockwood as new UK Investment Adviser", "appointment"),
+    ("govuk-news", "New UK-India mayoral partnership for West Midlands to bring investment and growth", "mou"),
+    ("eu-presscorner", "Speech by Commissioner Lahbib at the Baltic Individual Crisis Preparedness Barometer", "speech"),
+    ("eu-presscorner", "Daily News 10 / 12 / 2026", "admin"),
+    ("fedreg-documents", "The White House: National Pearl Harbor Remembrance Day, 2026 (Presidential Document)", "ceremony"),
+    ("fedreg-documents", "US Commerce (ITA): Certain Shopping Carts and Parts Thereof From the People's Republic of China: Initiation of "
+                         "Countervailing Duty Investigation (Notice)", "foreign-remedy"),
+    ("boj-whatsnew", "(Research Paper) IMES DPS: Estimating the Effects of Bank Lending Attitude on Corporate Credit: A Machine Learning Approach",
+     "admin"),
+    ("boe-news", "First meeting of the Systemic Resilience Council", "visit"),
+    ("ofac-recent", "Counter Terrorism and Counter Narcotics Designations", "crime"),
+    ("wto-news", "WTO Secretariat launches new web portal for annual compilation of key WTO decisions, reports", "admin"),
+    ("ecb-press", "Frank Elderson: Interview with Milano Finanza", "speech"),
+    # PIB's usual release titles (PIB refused the test machine)
+    ("pib-rss", "PM greets citizens on Constitution Day", "greeting"),
+    ("pib-rss", "Union Sports Minister inaugurates Khelo India University Games in Jaipur", "ceremony"),
+    ("pib-rss", "Raksha Mantri visits Indian Navy ships at Visakhapatnam", "visit"),
+    ("pib-rss", "Ministry of Culture launches campaign to celebrate Vande Mataram", "culture"),
+    ("pib-rss", "Question: Status of rural roads (written reply in Lok Sabha)", "parliament"),
+]
+
+OFFICIAL_EVENTS = [   # (source, headline): kept, and the official weight counts (a market event from an official source)
+    ("fed-press", "Federal Reserve issues FOMC statement"),
+    ("rbi-press", "Developments in India’s Balance of Payments for the Month of October 2026"),
+    ("rbi-press", "Reserve Bank invites public comments on the draft “Reserve Bank of India (Non-Banking Financial Companies – Acquisition of "
+                  "Shareholding or Control) Amendment Directions, 2026”"),
+    ("fedreg-documents", "US Commerce (ITA): Silicomanganese From India: Final Results of Antidumping Duty Administrative Review; 2024-2025 (Notice)"),
+    ("govuk-news", "Chancellor India deal to bring UK thousands of jobs and millions in investment"),
+    ("pib-rss", "Cabinet approves ₹7,280 crore scheme to promote rare earth permanent magnet manufacturing"),
+    ("pib-rss", "GST collections rise 8.5% to ₹1.82 lakh crore in November"),
+    ("pib-rss", "India's merchandise exports climb 12% in November; trade deficit narrows"),
+]
+
+
+@pytest.mark.parametrize("source,title,notice", ROUTINE)
+def test_routine_government_notices_are_dropped_with_their_reason(reader, source, title, notice):
+    d = reader(title, source=source, official=True, india=source in ("rbi-press", "sebi-rss", "pib-rss"))
+    assert not d["kept"] and d["notice"] == notice and d["reason"].startswith("dropped: ")
+    assert MG.slim(d)["reasonLabel"] == MG.REASON_LABEL[notice] and not d["officialEvent"] and d["move"] == 0.0
+
+
+@pytest.mark.parametrize("source,title", OFFICIAL_EVENTS)
+def test_official_market_events_are_kept_and_carry_the_official_weight(reader, source, title):
+    d = reader(title, source=source, official=True, india=source in ("rbi-press", "pib-rss"))
+    assert d["kept"] and d["officialEvent"] and d["sectors"] and d["reason"].startswith("kept: ")
+    assert 0.5 <= d["move"] <= 1.0
+
+
+def test_an_official_item_without_a_market_event_gets_no_official_weight(reader):
+    d = reader("Vice-President condoles the passing away of former Governor", source="pib-rss", official=True, india=True)
+    assert not d["kept"] and d["code"] == "none"
+
+
+# ------------------------------------------------------------------------------------------------ media: noise out, market news in
+MEDIA_DROPPED = [
+    ("The 10 best Walmart deals to shop this week: AeroPress, Shokz, Therabody and more", "consumer"),
+    ("Walmart stores to make price tag change. What Californian should know", "consumer"),
+    ("Prediction: These Will Be Nvidia's and Anthropic's Stock Prices by the End of 2027 (Hint: Only One Is a Buy)", "opinion"),
+    ("Chevron (CVX) Stock Moves -1.04%: What You Should Know", "opinion"),
+    ("JPMorgan Issues Stark Warning on UPS Stock for 2027", "analyst-call"),
+    ("NSE:NIFTY Chart Image by Sarrvesh_24", "fx-technical"),
+    ("Coal India Share Price - Live NSE: COALINDIA Stock Price & Chart", "quote-page"),
+    ("ETH price range on Dec 10, 2026 at 6pm EST Crypto Prediction Market", "crypto"),
+    ("3 Bank Stocks Tied To Higher Rates That Could Test Deposit Cost Pressure", "screener"),
+]
+MEDIA_KEPT = [
+    "Sensex sheds 672 Points: How the US Fed rate hike hit Dalal Street",
+    "Caterpillar Stock Plunges Nearly 8% Amid $45bn AI Deal Concerns",
+    "Russia's Baltic Crude Oil Exports Rise 7.3% as Refining Slumps",
+    "Treasuries Slip as CPI Data Backs the Case for More Fed Hikes",
+    "Nvidia stock sinks 5% as chips, neoclouds take a hit amid hawkish Fed, financing worries",
+    "Below $3,700: Gold slumps as Fed lifts rates and signals further increases next year",
+    "Sensex rises above 84,600, Nifty holds 25,950 after US Fed’s 25 bps rate hike. What’s ahead for D-Street?",
+    "Chevron CEO sends stark warning about future fuel prices",
+]
+
+
+@pytest.mark.parametrize("title,notice", MEDIA_DROPPED)
+def test_media_noise_is_dropped(reader, title, notice):
+    d = reader(title)
+    assert not d["kept"] and d["notice"] == notice
+
+
+@pytest.mark.parametrize("title", MEDIA_KEPT)
+def test_market_news_is_kept_with_what_it_reaches(reader, title):
+    d = reader(title)
+    assert d["kept"] and d["sectors"] and d["move"] > 0
+    assert all(s["weight"] > 0 for s in d["sectors"])
+
+
+PEER = {"id": "xco:nvidia", "kind": "company", "country": "US", "name": "Nvidia"}
+
+
+def test_a_global_peer_counts_only_with_an_event():
+    assert "xco:nvidia" in G.PEERS
+    d = MG.decide(["Nvidia stock sinks 5% after its report"], [PEER])
+    assert d["kept"] and d["code"] == "peer" and d["peers"] == ["Nvidia"]
+    assert MG.decide(["Nvidia shares close pennies from wiping out their Huang bounce"], [PEER])["kept"]
+    assert not MG.decide(["Elon Musk's brother cashed out his Nvidia stock for a boat"], [PEER])["kept"]   # "stock" needs a move word
+    assert not MG.decide(["Amazon is selling the Owala FreeSip for just $28 (plus 10 more trending deals)"],
+                         [{"id": "xco:amazon", "kind": "company", "country": "US", "name": "Amazon"}])["kept"]
+
+
+def test_the_notice_is_read_from_the_lead_headline_only(reader):
+    lead_fed = reader("", titles=["Fed raises rates by 25 basis points, signals more hikes", "How to protect your savings as the Fed hikes rates"])
+    assert lead_fed["kept"]
+    lead_explainer = reader("", titles=["How to protect your savings as the Fed hikes rates", "Fed raises rates by 25 basis points, signals more hikes"])
+    assert not lead_explainer["kept"] and lead_explainer["notice"] == "explainer"
+
+
+def test_press_release_wires_need_a_named_peer_with_an_event():
+    d = MG.decide(["FP Markets Wins Best Forex Broker at the Global Forex Awards 2026"], [], sources=["prnewswire"])
+    assert not d["kept"] and d["notice"] == "press-release"
+    assert MG.decide(["NVIDIA Announces Financial Results for Third Quarter Fiscal 2027"], [PEER], sources=["prnewswire"])["kept"]
+
+
+def test_exchange_ticker_tags_are_not_market_words():
+    d = MG.decide(["Can Musk Earn $1T From Tesla Without a SpaceX Merger? - Tesla (NASDAQ:TSLA)"])
+    assert not d["kept"]
+
+
+def test_another_countrys_rupee_is_not_indias():
+    d = MG.decide(["Pakistani rupee gains 0.2% against the dollar in interbank trade"], outlet_country="PK")
+    assert not d["kept"] and d["notice"] == "foreign-currency"
+
+
+# ------------------------------------------------------------------------------------------------ the name index, the move, links
+COMPANIES = [
+    {"id": "co:AURIONPRO", "name": "Aurionpro Solutions Ltd", "kind": "company", "country": "IN", "industry": "IN050101"},
+    {"id": "co:ZENVSTEEL", "name": "Zenvora Steel Ltd", "kind": "company", "country": "IN", "industry": "IN030201"},
+    {"id": "co:ZENVPOWER", "name": "Zenvora Power Company Ltd", "kind": "company", "country": "IN", "industry": "IN060101"},
+]
+
+
+def test_the_name_index_reads_a_short_name_beside_a_company_event():
+    nx = MG.NameIndex(COMPANIES)
+    assert [e["id"] for e in nx.find(["Aurionpro shares jump 19% on strong Q2"])] == ["co:AURIONPRO"]
+    assert [e["id"] for e in nx.find(["Aurionpro wins ₹150 crore order"])] == ["co:AURIONPRO"]
+    assert nx.find(["Aurionpro of the sea: a film review"]) == []         # no company event beside it
+    assert nx.find(["Zenvora shares fall"]) == []                         # "Zenvora" alone is two companies' word
+    assert [e["id"] for e in nx.find(["Zenvora Steel shares fall 4%"])] == ["co:ZENVSTEEL"]
+
+
+def test_move_of_weights_the_event_kind_and_a_figure():
+    c = MG.compiled()
+    pad = MG.padded_words(["Fed raises rates by 25 bps"])
+    assert MG.move_of([{"code": "cb-rate-decision"}], [], False, ["Fed raises rates by 25 bps"], pad) == 1.0
+    pad = MG.padded_words(["Index change: stock added to the Nifty"])
+    assert MG.move_of([{"code": "index-change"}], [], False, ["Index change: stock added to the Nifty"], pad) == 0.6
+    raw = ["Crude jumps 4% on supply fears"]
+    assert MG.move_of([{"code": "commodity-move"}], [], False, raw, MG.padded_words(raw)) == 1.0       # 0.8 + the figure's 0.2
+    assert MG.move_of([], [{"code": "crude-oil", "score": 0.5}], False, ["x"], " x ") == 0.3
+    assert MG.move_of([], [], True, ["x"], " x ") == G.MOVE_COMPANY and MG.move_of([], [], False, ["x"], " x ") == 0.0
+    assert set(G.MOVE_POWER) == {e["code"] for e in G.EVENTS} and c["move"]
+
+
+def test_slim_and_links():
+    d = MG.decide(["US imposes 50% tariff on Indian textiles and shrimp"], [{"id": "co:TRIDENT", "kind": "company", "country": "IN",
+                                                                            "name": "Trident Ltd", "industry": "IN040101"}])
+    d = MG.with_links(d)
+    assert d["kept"] and all(s["href"] == f"/world?reach={s['code']}" for s in d["sectors"])
+    s = MG.slim({**d, "sectors": d["sectors"] * 5, "shares": [{"symbol": "TRIDENT", "name": "Trident Ltd", "sector": "Textiles", "via": "named",
+                                                                "href": "/stocks/TRIDENT"}] * 10})
+    assert len(s["sectors"]) <= 8 and len(s["shares"]) == 8 and s["reasonLabel"] is None and s["shares"][0]["href"] == "/stocks/TRIDENT"
+    assert set(s) == {"kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "rules", "sectors", "shares", "reasonLabel"}
+    x = MG.with_links({"sectors": [], "shares": [{"symbol": "TCS"}]})
+    assert x["shares"][0]["href"] == "/stocks/TCS"
+
+
+def test_tld_country():
+    assert MG.tld_country("dawn.com.pk") == "PK" and MG.tld_country("thehindu.co.in") == "IN" and MG.tld_country("bbc.co.uk") == "GB"
+    assert MG.tld_country("reuters.com") == "" and MG.tld_country(None) == "" and MG.tld_country("localhost") == ""
+
+
+# ------------------------------------------------------------------------------------------------ one notion of an event (Part 15)
+def test_every_gate_event_names_a_part15_type():
+    p15 = {e["code"] for e in ED.EVENT_TYPES}
+    assert set(G.PART15_TYPE.values()) <= p15
+    for e in G.EVENTS:
+        assert e["code"] in p15 or e["code"] in G.PART15_TYPE, e["code"]
+    d = MG.decide(["China's steel exports climb 12% in November"])
+    assert d["kept"] and d["event"]["type"] in p15
+
+
+# ------------------------------------------------------------------------------------------------ importance v2 (D111)
+def test_importance_v2_weights_are_the_recorded_ones():
+    assert (desk.W_REACH, desk.W_MOVE, desk.W_COVERAGE, desk.W_RECENCY, desk.W_OFFICIAL) == (35, 20, 25, 10, 10)
+    assert desk.W_REACH + desk.W_MOVE + desk.W_COVERAGE + desk.W_RECENCY + desk.W_OFFICIAL == 100
+    assert (desk.HIGH, desk.MEDIUM, desk.REACH_K, desk.SHARE_W, desk.SHARES_MAX, desk.COVERAGE_FULL, desk.RECENCY_HALF_H) == (55, 30, 2.75, 0.5, 3, 12, 6)
+    t = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
+    # a routine official notice can no longer reach Medium by being official and recent: the official part needs a market event
+    notice = desk.importance(0.0, 0.0, 1, False, t, t)
+    assert notice["parts"]["official"] == 0 and notice["level"] == "low"
+    fed = desk.importance(6.0, 1.0, 12, True, t, t)
+    assert fed["level"] == "high" and fed["parts"] == {"reach": 31.1, "move": 20.0, "coverage": 25.0, "recency": 10.0, "official": 10}
+    one = desk.importance(1.0, 0.6, 2, False, t - timedelta(hours=6), t)
+    assert one["parts"] == {"reach": 10.7, "move": 12.0, "coverage": 10.7, "recency": 5.0, "official": 0} and one["level"] == "medium"
+
+
+def test_reach_sum_and_scope():
+    m = {"sectors": [{"weight": 1.0}, {"weight": 0.75}], "shares": [{"symbol": "A"}, {"symbol": "B"}, {"symbol": "C"}, {"symbol": "D"}]}
+    assert desk.reach_sum(m) == 1.75 + 1.5                     # at most three shares, half a sector each
+    assert desk.scope_of(["IN"]) == "domestic" and desk.scope_of(["IN", "US"]) == "global" and desk.scope_of([]) == "global"
+    assert desk.kept({}) and desk.kept({"market": {"kept": True}}) and not desk.kept({"market": {"kept": False}})
+
+
+# ------------------------------------------------------------------------------------------------ gold recall (Part 12's labelled set)
+def test_gold_recall_for_driver_labelled_india_stories(reader):
+    must = kept = 0
+    for s in gold.load():
+        if not (s.drivers and s.india):
+            continue
+        must += 1
+        kept += int(reader(s.title, source=s.source_id or "", official=(s.source_id or "").startswith("wire-"), india=s.india_outlet)["kept"])
+    assert must >= 150 and kept / must >= 0.97, (kept, must)
+
+
+# ------------------------------------------------------------------------------------------------ source narrowing (D110)
+def test_pib_keeps_the_economic_ministries_only():
+    assert narrow.keep("pib-rss", "x", {"ministry": "Ministry of Finance"}) == (True, None)
+    assert narrow.keep("pib-rss", "x", {"ministry": "Ministry of Petroleum & Natural Gas"}) == (True, None)
+    assert narrow.keep("pib-rss", "x", {"ministry": "Ministry of Culture"}) == (False, "pib-ministry")
+    assert narrow.keep("pib-rss", "x", {"ministry": "Ministry of Social Justice & Empowerment"}) == (False, "pib-ministry")   # not "power"
+    assert narrow.keep("pib-rss", "x", {"ministry": "Ministry of Power"}) == (True, None)
+    assert narrow.keep("pib-rss", "x", {}) == (True, None)                 # no ministry read: stored, and the gate reads it
+    assert pib_ministry('<div class="MinistryNameSubhead">Ministry of Steel</div>') == "Ministry of Steel"
+    assert pib_ministry("<p>no ministry line</p>") is None
+
+
+def test_eu_press_corner_keeps_trade_competition_energy_and_the_economy():
+    assert narrow.areas_of(["POLICY_AREA=TRADEPOL,BUSINDUS", "TYPE=IP"]) == ["TRADEPOL", "BUSINDUS"]
+    assert narrow.keep("eu-presscorner", "x", {"areas": ["TRADEPOL"]}) == (True, None)
+    assert narrow.keep("eu-presscorner", "x", {"areas": ["EDUC", "CULT"]}) == (False, "eu-area")
+    assert narrow.keep("eu-presscorner", "x", {}) == (True, None)
+    xml = ('<?xml version="1.0"?><rss version="2.0"><channel><item><title>Commission imposes duties on steel</title>'
+           '<link>https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1</link><pubDate>Thu, 10 Dec 2026 10:00:00 GMT</pubDate>'
+           '<category>POLICY_AREA=TRADEPOL</category></item></channel></rss>')
+    rows = feeds.parse(xml)
+    assert rows and rows[0]["cats"] == ["POLICY_AREA=TRADEPOL"]
+
+
+def test_sec_8k_and_the_press_wires_keep_named_global_peers_only():
+    assert narrow.keep("sec-8k", "CITIGROUP INC files 8-K: Regulation FD Disclosure")[0]
+    assert narrow.keep("sec-8k", "TINY BIOTECH CORP files 8-K: Other Events") == (False, "not-a-peer")
+    assert narrow.keep("prnewswire", "NVIDIA Announces Financial Results for Third Quarter")[0]
+    assert narrow.keep("prnewswire", "FP Markets Wins Best Forex Broker Award") == (False, "not-a-peer")
+    assert narrow.keep("bbc-world", "anything") == (True, None)            # other sources are never narrowed
+    assert len(narrow.peer_names()[0]) >= 80
+    assert set(narrow.REASONS) == {"pib-ministry", "eu-area", "not-a-peer"}
+
+
+# ------------------------------------------------------------------------------------------------ wording: describe, never advise
+def test_reason_texts_and_labels_describe_only():
+    texts = list(MG.REASON_LABEL.values()) + list(narrow.REASONS.values()) + [e["name"] for e in G.EVENTS]
+    texts += [label for _c, label, _p, _e in G.NOTICES]
+    for t in texts:
+        assert wording.problems(t) == [], t
+    for word in ("most impacted", "top gainer", "best"):
+        assert all(word not in t.lower() for t in texts), word

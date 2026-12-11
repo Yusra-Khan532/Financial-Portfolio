@@ -62,6 +62,16 @@ def peer_names() -> Tuple[frozenset, Tuple[str, ...]]:
     return frozenset(names), tuple(sorted(names, key=len, reverse=True))
 
 
+def _phrase(text: str) -> str:
+    return " " + " ".join(_WORD.findall((text or "").lower().replace("&", " and "))) + " "
+
+
+def is_economic(ministry: str) -> bool:
+    """A PIB ministry or office that is one of the economic ones (PIB_ECONOMIC, read as whole words: "Empowerment" is not "Power")."""
+    m = _phrase(ministry)
+    return any(_phrase(w) in m for w in PIB_ECONOMIC)
+
+
 def is_peer_filer(title: str) -> bool:
     """An 8-K's filer ("CITIGROUP INC files 8-K: ...") is a mapped global peer."""
     filer = re.split(r"\s+files\s+8-K", title or "", maxsplit=1, flags=re.I)[0]
@@ -77,8 +87,8 @@ def keep(source_id: str, title: str, extra: Optional[Mapping[str, Any]] = None) 
     """(store it?, the reason code when not) for one item of a narrowed source; any other source is always stored."""
     x = extra or {}
     if source_id == "pib-rss":
-        ministry = str(x.get("ministry") or "").lower()
-        if ministry and not any(w in ministry for w in PIB_ECONOMIC):
+        ministry = str(x.get("ministry") or "")
+        if ministry.strip() and not is_economic(ministry):
             return False, "pib-ministry"
     elif source_id == "eu-presscorner":
         areas = {a.strip().upper() for a in x.get("areas") or () if a and a.strip()}
@@ -138,4 +148,4 @@ async def counts(redis: Any, days) -> Dict[str, Dict[str, int]]:
     return out
 
 
-__all__ = ["keep", "areas_of", "is_peer_filer", "names_peer", "count", "counts", "REASONS", "SOURCES", "PIB_ECONOMIC", "EU_AREAS"]
+__all__ = ["keep", "is_economic", "areas_of", "is_peer_filer", "names_peer", "count", "counts", "REASONS", "SOURCES", "PIB_ECONOMIC", "EU_AREAS"]

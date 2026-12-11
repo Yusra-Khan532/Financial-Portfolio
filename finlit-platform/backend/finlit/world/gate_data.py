@@ -123,7 +123,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "coupon", "coupons", "discount code", "promo code", "gift guide", "gifts for", "christmas gifts", "holiday gifts", "shoppers", "shop this",
         "christmas sales", "black friday deals", "cyber monday deals", "prime day deals", "last minute christmas", "toy shop", "toy convoy",
         "off at walmart", "off at amazon", "off at target"), False),
-    ("opinion", "an opinion, a prediction or a buy-or-not piece", (
+    ("opinion", "an opinion or a prediction piece", (
         "opinion", "better buy", "a buy", "wouldn t buy", "would not buy", "should you buy", "should i buy",
         "what you should know", "what investors need to know", "some facts to know", "here s what a",
         "could end its", "commentaries", "i m buying", "i m selling", "millionaire maker", "worth buying", "outperforms competitors",
