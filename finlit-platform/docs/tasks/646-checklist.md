@@ -62,3 +62,41 @@ pane and Console's left-out list, each at 1280 and 390 wide, light and dark; 43 
 4. **PIB's ministry line** is read from the release page's markup as recorded; PIB answers 403 to this machine, so the live markup is not verified.
 5. The `fund-launch` notice is soft: a fund launch that also names a money figure is kept as "a policy step with a money figure".
 6. Part 15 no longer makes an AI card for a story the gate left out (new behaviour, D109).
+
+## Stage 2: the learned check (D138-D141)
+
+The owner's top priority: keep only market-moving world news at a precision that holds on unseen news. Stage 2 adds a learned check after
+the rule gate. Model and rules frozen at 09:58:00 UTC, 11 Dec 2026 (commit 0386c5e23); two fresh samples of items first seen after that time,
+judged blind; nothing tuned on them.
+
+| # | Point of the brief | Status | Evidence |
+|---|---|---|---|
+| S1 | A learned second stage, free, on the server: a small transparent classifier (numpy only) on the bge-small embedding plus structural features (question mark, modal, "X says", forecast words, quote/price page, rule-gate reason, outlet); weights in a small versioned file; no paid service, no AI router call | Done | `backend/finlit/world/gate_model.py` (logistic regression read in plain Python; the vector, words and word pairs, the outlet token and 13 cues, `SHAPES`); `gate_model.json` version `gate-lr-3239-0.40`, 151,970 bytes; trained by `backend/scripts/train_gate_model.py` (numpy, Newton steps) on `backend/scripts/gate_train.jsonl.gz` (3,078 judged headlines) plus the 161 gold driver stories. The rule gate's reason is not a separate input: the model reads only stories the rules kept (D139), so the kept reason's kind is constant there; the rule gate's own reason is kept on the story as `ruleReason` |
+| S2 | Runs after the rule gate; can drop a kept item when confident; may rescue only if shown to help on unseen data | Done (no rescue) | `stories_view.collect`: `market_gate.decide` then `gate_model.review`. A rescue lowered precision on the later folds in the grouped cross-validation, and a left-out story reaches no sector to show (D139) |
+| S3 | Official wire releases of central banks and regulators, and gold driver stories, never dropped; gold recall 1.0 | Done | `NEVER_SOURCES` and the official anchor (D140); `test_never_left_out_official_wires_dropped_items_and_missing_vectors`; the shipped file leaves out none of the 161 gold driver stories (`test_gold_driver_stories_are_never_left_out_by_the_shipped_check`, their int8 vectors in `tests/fixtures/world/gold_driver_vectors.json.gz`). Out of fold, 108 of 161 (0.671): said plainly in D140 and `646-sample.md` |
+| S4 | The reason shown on the item, describe, never advise | Done | reason "dropped: reads as commentary, a forecast or a remark" (and six other cues); the pane shows "Not on the desk's feed: Reads as ..."; Console lists them under "the learned check: reads as not market-moving"; `test_the_reason_names_the_strongest_cue` checks every reason with the desk's wording checker; `646-shots/learned-*.jpg` |
+| S5 | Model files missing: a no-op, logged in the job status | Done | `gate_model.status`, the world-cluster job's `learnedGate` line (D141, `docs/JOBS.md`); `test_load_reads_a_file_and_a_missing_or_damaged_one_is_none`, `test_status_line_for_the_job` |
+| S6 | k-fold cross-validation grouped by fetch round | Done | six folds of fetch rounds, out of fold, in `646-sample.md` ("Cross-validation before the freeze"): all folds kept precision 0.891 and wrongly left out 0.104 at the threshold 0.40 (rules alone 0.797 and 0.058) |
+| S7 | Freeze the model and rules, commit, note the UTC time | Done | commit 0386c5e23, 09:58:00 UTC 11 Dec 2026 |
+| S8 | At least 2 fresh samples, each at least 100 kept and 100 left out, first seen after the freeze; the previous agent's fetcher; polite fetching | Done | fresh #1: new items of n2-n5 (10:09-11:28 UTC), 106 kept and 228 left out; fresh #2: new items of n6-n10 (11:55-13:41 UTC), 109 kept and 313 left out. Every new item of each block, no draw. Same `fetch.py` and 25-minute loop |
+| S9 | Judge blind: outlet and headline only, shuffled, no decision shown, same verdict rules | Done | each fetch's new items judged from a shuffled list of outlet and headline before its decisions were computed |
+| S10 | Report kept precision and wrongly left out per sample, and gold recall; targets 0.90, 0.05, 1.0 | **Not met for precision and wrongly left out**; gold recall met | fresh #1: kept precision 0.840 (N=106), wrongly left out 0.061 (N=228) (rules alone: kept precision 0.657 (N=140), wrongly left out 0.057 (N=194)); fresh #2: kept precision 0.725 (N=109), wrongly left out 0.045 (N=313) (rules alone: kept precision 0.607 (N=140), wrongly left out 0.028 (N=282)); gold recall 1.000 |
+| S11 | No tuning on the fresh samples; at most 2 rounds | Done | one round; nothing changed in the model or the rules after the freeze (later commits: the Console label's wording, docs, a test) |
+| S12 | The judged items in 646-sample.md with their verdicts | Done | "Stage 2 fresh #1", "Stage 2 fresh #2" (every item with its fetch, rule decision, p, decision, reason and verdict) and "Stage 2 training headlines" (the 913 judged for training) |
+| S13 | Test file with deterministic small fixture weights | Done | `backend/tests/test_world_gate_model.py` (16 tests; a 4-dimension fixture model) |
+| S14 | WORLD.md decisions and a note in the #646 section | Done | D138-D141 (task #654 holds D133-D137) and "Stage 2, the learned check" under "Task #646" |
+| S15 | Wording checker on all new strings; FinLit AI tool descriptions unchanged | Done | the reasons, the label and the status lines pass `finlit.world.wording`; `test_world_wording.py` passes; no tool description changed (no hash update) |
+| S16 | Screenshots in 4 views showing a dropped commentary item's reason | Done | `646-shots/learned-pane-{desktop,phone}-{light,dark}.jpg` (Bill Ackman's remark on the Fed, left out: "Reads as commentary, a forecast or a remark") and `learned-console-*.jpg` (Console's list filtered on the learned check); real fetch n1 read the way the desk reads it, frontend built from this branch |
+| S17 | Tests | Done | Backend (database p646c): tests/test_world_[a-l]* 471 passed, 1 skipped; tests/test_world_[m-z]* 385 passed (test_world_gate_model.py 16, test_world_market_gate.py with the slim keys updated); tests/test_ask* 1,047 passed (44 files, run file by file: run as one glob, test_ask_memory.py stalled in this sandbox; alone it passes, 54 in 22 s). Frontend not changed (no tsc/vitest needed); vite build from this branch used for the screenshots |
+
+### What is open after stage 2
+
+1. **Precision and wrongly left out are still short of the targets on unseen news.** The check trades one for the other: it lifts precision
+   by dropping commentary and remarks, and some real market news goes with them. The remaining wrong keeps are mostly explainers and features on a real topic (India-Canada and
+   India-US trade-deal explainers, "How India's trade has changed since the US tariffs", rupee carry-trade features), forecasts and remarks
+   on a real event ("Trump rages against Fed ..."), and official items the check never reads (a T-bill auction, a draft RBI direction). The
+   wrong drops are mostly items the rules already left out (Indian share and IPO moves worded as tips or live pages); the check itself
+   left out a few real ones (Eli Lilly's raised forecast, Axis Bank's record high, an IEA demand outlook).
+2. **More judged headlines would help most**: the model has 3,078; the fresh items judged here (with their verdicts in `646-sample.md`) can be
+   added to the training rows in a later round, measured again on new samples.
+3. The check reads only the lead headline; Part 4's peer searches still bring most of the commentary (open item 1 above).
