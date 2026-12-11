@@ -145,6 +145,10 @@ def test_the_gate_uses_the_recorded_thresholds():
     assert K.gate("earnings", 0.9, None, True, 40).gated                                      # a listed company named
     assert not K.gate("cb-rate-decision", 0.5, 3.0, True, 90).gated                           # India relevance first
     assert K.gate("tariff", 0.7, -2.4, False, 20).top and K.gate("tariff", 0.7, None, False, 60).top
+    # task #646 (D109): a story the desk's market gate drops gets no card, whatever else it has; None (no desk reading) changes nothing
+    off = K.gate("cb-rate-decision", 0.9, 3.0, True, 90, {"kept": False, "reasonLabel": "Routine government notice"})
+    assert not off.gated and not off.top and off.reasons[0] == "not on the desk: Routine government notice"
+    assert K.gate("cb-rate-decision", 0.9, None, False, 60, {"kept": True}).top and K.gate("cb-rate-decision", 0.9, None, False, 60, None).top
 
 
 def test_relevance_and_split():
@@ -503,6 +507,7 @@ async def test_the_job_types_gates_and_writes_cards(store):  # noqa: F811
             ev = {x["story_id"]: dict(x) for x in await conn.fetch("SELECT * FROM story_events WHERE story_id = ANY($1::bigint[])", list(ids.values()))}
             assert ev[ids["opec"]]["event_type"] == "opec-decision" and ev[ids["opec"]]["method"] == "rules"
             assert ev[ids["opec"]]["gated"] and "priority event type" in json.loads(ev[ids["opec"]]["gate"])["reasons"]
+            assert json.loads(ev[ids["opec"]]["gate"])["importance"] > 0                       # the desk's importance v2 (task #646)
             assert ev[ids["opec"]]["scheduled"] and "brent" in ev[ids["opec"]]["factors"]
             assert json.loads(ev[ids["opec"]]["magnitude"])["figure"] == "4%"
             fm = json.loads(ev[ids["opec"]]["magnitude"])["factor"]

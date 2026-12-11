@@ -34,7 +34,7 @@ Part 4 (the media lane and stories, task #587) adds, on the same terms:
     GET  /api/world/stories/{id}             one story with its reports (headline, outlet, link, time; never an article's text)
 Part 6 (the desk itself, task #591, D69-D72) turns these into the desk's feed, on the same terms; all four desk routes answer 403 desk_closed
 while the desk is closed to the caller, like the driver library (Part 9):
-    GET  /api/world/stories                  ranked by importance v1 (world/desk.py, D69: official anchor, coverage, India relevance, recency; each
+    GET  /api/world/stories                  ranked by importance (world/desk.py; v1 D69 until task #646: official anchor, coverage, India relevance, recency; each
                                              story carries its score, level and parts), with the desk's filters: tab=world|us|europe|china|japan|
                                              middle-east|em|india, market=, corporate=, country= (ISO codes or TOP20), outlet=, driver=, sector=,
                                              importance=high|medium, official=1, lang=, q= (words in the headlines and names), symbols= (NSE symbols,
@@ -48,6 +48,13 @@ while the desk is closed to the caller, like the driver library (Part 9):
 Part 17 (sector heat, task #642, D95) adds two filters to /stories and /counts: tagged= (Part 10's matched drivers, at the card's score) and
 reach= (NSE sector codes the story's matched drivers reach through Part 9's active rules), so a heat-map cell opens the desk on exactly its
 stories; /counts adds their chips. The base copy's generation now includes the tag job's. The heat map itself: world/sector_heat_api.py.
+Task #646 (the market gate, D109-D112): /stories, /counts and /wire list only world news that moves a market and reaches an Indian sector or
+listed share (world/market_gate.py); each story and wire item carries the gate's decision as `market` (the reason, the sectors with their
+Sector Pulse links and the shares with their company pages). /stories ranks by importance v2 (reach, market move, coverage, recency, an
+official weight only for a market event), global before domestic of the same level on the World tab. reach= also matches the sectors the gate
+found. Administrators only:
+    GET  /api/world/admin/gate               "Not market-moving (last 48 h)": the stories the gate kept and left out, by lead source and by
+                                             reason, and the newest left out with their reason. ?hours=1-72.
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -231,7 +238,7 @@ async def wire_route(request: Request, region: str = "", kind: str = "official",
         gen = int(await store.redis.get(wire.GEN_KEY) or 0)
     except Exception:
         gen = 0
-    key = f"world:wire:v1:{gen}:{region}:{kind}:{source}:{limit}"
+    key = f"world:wire:v2:{gen}:{region}:{kind}:{source}:{limit}"     # v2 (task #646): the market gate
     try:
         cached = await store.redis.get(key)
     except Exception:
@@ -335,7 +342,7 @@ async def story_route(story_id: int, request: Request) -> Response:
         gen = f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
     except Exception:
         gen = "0"
-    key = f"world:stories:v2:{gen}:one:{story_id}"
+    key = f"world:stories:v3:{gen}:one:{story_id}"     # v3 (task #646): the market gate
     try:
         cached = await store.redis.get(key)
     except Exception:
@@ -438,6 +445,23 @@ async def admin_view(store) -> Dict[str, Any]:
 @router.get("/admin/sources")
 async def admin_sources(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     return Response(content=jsonx.dumps(await admin_view(request.app.state.store)), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+@router.get("/admin/gate")
+async def admin_gate(request: Request, hours: int = 48, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    """Task #646 (D109): the Console's "Not market-moving (last 48 h)": what the market gate kept and left out, by source and by reason."""
+    now = clock()
+    base = await desk_base(request, now)
+    body = stories_view.gate_report(base, now, hours=max(1, min(desk.WINDOW_H, int(hours))))
+    from datetime import timedelta
+    from . import narrow
+    today = now.astimezone(wire_view.IST).date()
+    at_source = await narrow.counts(getattr(request.app.state.store, "redis", None), [(today - timedelta(days=1)).isoformat(), today.isoformat()])
+    body["atSource"] = {"days": [(today - timedelta(days=1)).isoformat(), today.isoformat()],
+                        "rows": sorted(({"source": k, "n": sum(v.values()), "reasons": [{"code": c, "label": narrow.REASONS.get(c, c), "n": n}
+                                                                                         for c, n in sorted(v.items())]}
+                                        for k, v in at_source.items()), key=lambda r: (-r["n"], r["source"]))}
+    return Response(content=jsonx.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 class SourceSwitch(BaseModel):
