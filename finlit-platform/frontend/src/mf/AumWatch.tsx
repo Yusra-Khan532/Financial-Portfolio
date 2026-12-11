@@ -23,7 +23,7 @@ export type AumWatchFull = {
   status: "flag" | "clear" | "pending" | "none"; why?: string | null; asOf?: string; asOfLabel?: string; group?: string; source?: string; sourceUrl?: string; series?: AumPoint[];
   figures?: AumFigures; monthsLoaded?: number; monthsNeeded?: number;
   flag?: { dir: "up" | "down"; since: string; sinceLabel: string; months: number; fromMonth: string; aumFrom: number; aumNow: number; changeCrore: number; changePct: number;
-    peerPct: number | null; peers: number; group: string; band: number; status: string; asOfLabel: string; text: string } | null;
+    peerPct: number | null; peers: number; group: string; band: number; usual?: number | null; status: string; asOfLabel: string; text: string } | null;
 };
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -96,8 +96,13 @@ export const aumTitle = (w: Pick<AumWatch, "dir" | "changePct" | "sinceLabel">) 
 /** Task #636 (team: "when hover over it just give a brief about"): the short note the red dot shows; the full sentence stays in its spoken name. */
 export function aumBrief(w: AumWatch) {
   const peers = w.peerPct == null ? "" : `; similar funds (${w.group}) ${signed(w.peerPct)}`;
-  return `Since ${w.sinceLabel} its AUM is ${w.changePct >= 0 ? "up" : "down"} ${Math.abs(w.changePct).toFixed(1)}% (${crore(w.changeCrore)})${peers}. Its usual month stays within ±${w.band.toFixed(1)}%. ${capFirst(w.status)}.`;
+  return `Since ${w.sinceLabel} its AUM is ${w.changePct >= 0 ? "up" : "down"} ${Math.abs(w.changePct).toFixed(1)}% (${crore(w.changeCrore)})${peers}. Its usual month ${usualPace(w.usual, w.band)}. ${capFirst(w.status)}.`;
 }
+/** Task #497 check (11 Dec 2026): a fund that usually outgrows similar funds by 1.8% a month is flagged when it only keeps pace with them, and
+ *  "+25.3%; similar funds +27.7%" alone read as in line: its usual pace is said when it is 0.5% a month or more either way. */
+export const showsPace = (usual: number | null | undefined): usual is number => usual != null && Math.abs(usual) >= 0.5;
+export const usualPace = (usual: number | null | undefined, band: number) =>
+  showsPace(usual) ? `runs ${Math.abs(usual).toFixed(1)}% ${usual > 0 ? "ahead of" : "behind"} similar funds, give or take ${band.toFixed(1)}%` : `stays within ±${band.toFixed(1)}%`;
 
 /** The hover, focus or tap state of a red dot: shown beside one element; hidden again by leaving it, Esc, a tap elsewhere or any scroll. */
 function useAumTip() {
@@ -233,10 +238,10 @@ const CAVEAT = "AUM alone cannot separate money flowing in or out from the fund'
 /** The brief's "How an alert is decided" (task #497 document, page 5), folded under the box on every fund. */
 const HOW = [
   "Each month's change in AUM is compared with the median change of the other funds in the same group, which takes out market movement.",
-  "Each fund is held to its own history: its usual month-to-month move sets the yardstick, and no fund is judged tighter than ±1.5% a month.",
+  "Each fund is held to its own history: its usual month-to-month move sets the yardstick, and no fund is judged tighter than ±1.5% a month. A fund that usually grows faster (or slower) than similar funds is judged against that usual pace, which the note then gives.",
   "A fund gets a red dot when one month is far outside that yardstick, or when smaller moves in the same direction keep adding up.",
   "“Since when” is the month that run of unusual moves began. “How much” is the change in AUM from the month before it began to the latest month.",
-  "An alert stays on for six months after the last unusual month. It reads “still moving” if the latest two months, taken together, are still out of line, and “moved, then held” if AUM has settled near its new level.",
+  "An alert stays on for six months after the last unusual month. It reads “still moving” if the latest two months, taken together, are still out of line, “moved, then held” if AUM has settled near its new level, and “moved, then reversed” if it has since given most of the move back.",
 ];
 function AumHow() {
   return <details className="mf-awr-how"><summary>How an alert is decided</summary><ul>{HOW.map((t) => <li key={t}>{t}</li>)}</ul></details>;
@@ -268,7 +273,7 @@ function FlagFigs({ f }: { f: NonNullable<AumWatchFull["flag"]> }) {
       <div><dt>How much</dt><dd>{f.changeCrore >= 0 ? "+" : "−"}{crore(f.changeCrore)}<small>{signed(f.changePct)} since {monthLabel(f.fromMonth)}</small></dd></div>
       <div><dt>Since</dt><dd>{f.sinceLabel}<small>{f.months} {f.months === 1 ? "month" : "months"} · {capFirst(f.status)}</small></dd></div>
       <div><dt>Similar funds</dt><dd>{f.peerPct == null ? "–" : signed(f.peerPct)}<small>median of {f.peers} {f.group} funds</small></dd></div>
-      <div><dt>Its usual month</dt><dd>±{f.band.toFixed(1)}%<small>against similar funds, from its own history</small></dd></div>
+      <div><dt>Its usual month</dt><dd>{showsPace(f.usual) ? `${signed(f.usual)} ±${f.band.toFixed(1)}%` : `±${f.band.toFixed(1)}%`}<small>{showsPace(f.usual) ? `${f.usual > 0 ? "ahead of" : "behind"} similar funds, from its own history` : "against similar funds, from its own history"}</small></dd></div>
     </dl>
   );
 }
