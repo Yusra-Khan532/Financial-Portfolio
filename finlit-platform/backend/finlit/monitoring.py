@@ -137,6 +137,22 @@ async def _redis_json(redis: Any, key: str) -> Any:
         return None
 
 
+async def event_loop(app: Any) -> Dict[str, Any]:
+    """11 Dec 2026 (website-wide stalls): how long the website's one event loop was held, without the server's logs (finlit/looplag.py). `worst` is
+    the longest hold since this process started, `recent` the last holds of 0.5 s or more kept in Redis (also from before a restart), newest first.
+    Each names when, how many seconds, the route being answered (its template, never values or the query) and the FinLit functions on the stack."""
+    from .looplag import recent_from_redis
+    watch = getattr(app.state, "loop_watch", None)
+    out: Dict[str, Any] = watch.summary() if watch is not None else {"since": None, "worst": None, "recent": [], "note": "the loop watch is off (LOOP_WATCH=0)"}
+    kept = await recent_from_redis(app.state.store.redis)
+    if kept:
+        out["recent"] = kept
+    out["worstRecent"] = max(out["recent"], key=lambda r: r.get("seconds") or 0, default=None)
+    from .looplag import GC_WATCH
+    out["gc"] = GC_WATCH.summary()     # full garbage collections of 0.1 s or more: a stall with no FinLit function on its stack is often one of these
+    return out
+
+
 @admin.get("/api/admin/monitoring")
 async def admin_monitoring(request: Request, ctx: Ctx = Depends(admin_ctx)):
     rows, why = await gatus_rows()
@@ -155,6 +171,7 @@ async def admin_monitoring(request: Request, ctx: Ctx = Depends(admin_ctx)):
     body = {"checks": [{**r, "public": is_public(r)} for r in rows or []], "note": why, "incidents": incidents(rows or []), "failingJobs": failing,
             "outside": await _redis_json(store.redis, OUTSIDE_KEY), "outsideRecent": log,
             "k6": await _redis_json(store.redis, K6_KEY), "kumaUrl": os.environ.get("KUMA_URL") or None,
+            "eventLoop": await event_loop(request.app),
             "asOf": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     return JSONResponse(body, headers=NO_STORE)
 

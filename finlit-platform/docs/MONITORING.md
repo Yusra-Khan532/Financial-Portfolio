@@ -29,6 +29,19 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   worker thread, list and tracked tab rendered once per build). All of these are caches that rebuild themselves: nothing stored was removed.
   Home page and Company report data fail only while a deploy restarts the website (about 15 s; /api/ping took 14.1 s during the 14:39 UTC deploy
   on 11 Dec), and the status page then may say the uptime checker is not answering. A zero-downtime deploy is the open fix for that.
+- **Website-wide stalls (every check slow at the same moment, /api/ping too; 11 Dec 2026).** The website answers on ONE event loop, so Python work
+  on it holds every request. Measured locally with live-sized data and kept off the loop now (worker threads, one build at a time, answers rendered
+  once per build; the bytes served are unchanged): the screens' cold check `/api/screener/selfcheck` (14 s held: one full frame per screen; now one
+  shared frame), each screen worked out on demand (0.35 s), the screener list (0.5 s), the screener table's rows, the search list, the Superinvestors
+  maps and the sector history, "What happened next" and playback (built once per release in a thread). The next longest holds were Python's full
+  garbage collections (0.2 to 0.25 s with about 400,000 objects); after the start-up warm-up the website freezes what is alive (`gc.freeze`), freezes
+  long-lived survivors every 10 minutes and does one full collection a day at 02:30 to 04:00 IST (`GC_FREEZE=on`, the default; `start` = the start-up
+  freeze only; `0` = Python's default). **Where to look:** Console > Monitoring's data (`GET /api/admin/monitoring`, field `eventLoop`): `worst` is
+  the longest hold since the website started, `recent` the last 20 holds of 0.5 s or more (kept in Redis `looplag:recent` for 7 days, so they survive a
+  restart), each with when, seconds, the route being answered (its template, e.g. `GET /api/mf/{code}`, never values or the query) and the FinLit
+  functions on the stack; `gcSeconds` marks a hold during which a full garbage collection ran; `gc` gives the collector's full runs of 0.1 s or more.
+  A new heavy builder must run in a worker thread and call `looplag.off_loop("name")` first: the tests fail when it runs on the loop
+  (`tests/test_loop_stalls_1211.py`, `LOOP_GUARD=strict`).
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
 - **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)

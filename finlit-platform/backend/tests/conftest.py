@@ -1,4 +1,5 @@
 import gzip
+import os
 import json
 from pathlib import Path
 
@@ -83,3 +84,21 @@ def _fresh_hot_cache():
     CACHE.clear()
     yield
     CACHE.clear()
+
+
+# 11 Dec 2026 (website-wide stalls): a known heavy builder that runs on the event loop fails the test that reached it (finlit/looplag.py off_loop).
+os.environ.setdefault("LOOP_GUARD", "strict")
+
+
+@pytest.fixture(autouse=True)
+def _fresh_preset_frame():
+    """The on-demand screens share one frame for two minutes (presets/service.py shared_frame): each test starts without one, so a frame built on
+    another test's database is never reused."""
+    try:
+        from finlit.presets import service
+    except Exception:
+        yield
+        return
+    service.reset_frame()
+    yield
+    service.reset_frame()
