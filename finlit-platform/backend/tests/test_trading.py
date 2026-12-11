@@ -4,7 +4,7 @@ the day's price band, the F&O screener filter and the circuit alert. Mocked rows
 import math
 from datetime import datetime, timezone
 
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit import alertengine as eng
@@ -124,7 +124,7 @@ async def test_fno_screener_filter_reads_the_file_at_load_and_leaves_unmatched_u
 # ------------------------------------------------------------------ the day's price band in the quote, and the circuit alert
 
 async def summary(st):
-    return orjson.loads((await st.get_section("RELIANCE", "consolidated", "summary"))[0])
+    return jsonx.loads((await st.get_section("RELIANCE", "consolidated", "summary"))[0])
 
 
 async def set_quote(st, **q):

@@ -17,7 +17,7 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.routes import fail
@@ -96,7 +96,7 @@ async def _gate(request: Request) -> None:
 
 
 def _snap_json(s: Dict[str, Any]) -> Dict[str, Any]:
-    fm = s["factors"] if isinstance(s["factors"], dict) else orjson.loads(s["factors"])
+    fm = s["factors"] if isinstance(s["factors"], dict) else jsonx.loads(s["factors"])
     return {"snapshotId": s["snapshot_id"], "asOf": s["as_of"].isoformat(), "scope": s["scope"], "methodVersion": s["method_version"],
             "computedAt": s["completed_at"].isoformat() if s["completed_at"] else None, "sectors": s["sectors"], "stocks": s["stocks"],
             "factors": [{"key": k, "label": F.FACTORS[k].label, "unit": f"% per {F.FACTORS[k].unit}", "source": (fm.get(k) or {}).get("source"),
@@ -154,7 +154,7 @@ async def betas(request: Request, entity: str = "", factor: str = "", window: in
     if etype == "stock" and not await flags.company_stats_shown(request):   # Part 16: before the shared cache, which may hold an admin's copy
         body = {"entity": {"type": etype, "code": code, "name": code}, "caption": CAPTION, "disclaimer": DISCLAIMER, "method": list(METHOD),
                 "snapshot": None, "rows": [], "why": HELD, "companyStats": {"shown": False, "why": HELD}}
-        return Response(content=orjson.dumps(body), media_type="application/json", headers=HEADERS)
+        return Response(content=jsonx.dumps(body), media_type="application/json", headers=HEADERS)
     store = request.app.state.store
     async with store.pool.acquire() as conn:
         newest = await conn.fetchval("SELECT snapshot_id FROM factor_beta_snapshots WHERE status = 'complete' ORDER BY as_of DESC, completed_at DESC LIMIT 1")
@@ -169,7 +169,7 @@ async def betas(request: Request, entity: str = "", factor: str = "", window: in
             body = await entity_view(conn, etype, code, factor or None, window or None)
         else:
             body = await overview(conn)
-    raw = orjson.dumps(body)
+    raw = jsonx.dumps(body)
     try:
         await store.redis.set(key, raw, ex=CACHE_SECONDS)
     except Exception:   # nosec B110 - the cache is a convenience

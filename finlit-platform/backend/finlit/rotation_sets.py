@@ -22,7 +22,7 @@ import re
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
-import orjson
+from . import jsonx
 from fastapi import APIRouter, Request, Response
 
 from . import breadth as _br
@@ -63,7 +63,7 @@ async def shown_to(request: Request) -> Optional[str]:
 
 
 def _j(v: Any) -> Any:
-    return orjson.loads(v) if isinstance(v, (str, bytes)) else v
+    return jsonx.loads(v) if isinstance(v, (str, bytes)) else v
 
 
 def norm(sym: Any) -> str:

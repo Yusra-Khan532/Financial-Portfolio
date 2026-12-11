@@ -16,8 +16,7 @@ from typing import Any, Dict, List, Mapping, Optional
 from urllib.parse import quote
 
 import httpx
-import orjson
-
+from .. import jsonx
 from .. import netguard
 from .providers import Kind
 
@@ -101,8 +100,8 @@ def classify(status: int, headers: Mapping[str, str], text: str) -> ProviderErro
     """The error for a failed answer: QuotaError for a 429, a 402, or a 403/400 whose message names a quota; ProviderError for anything else."""
     h = {str(k).lower(): str(v) for k, v in (headers or {}).items()}
     try:
-        body = orjson.loads(text) if text else None
-    except orjson.JSONDecodeError:
+        body = jsonx.loads(text) if text else None
+    except jsonx.JSONDecodeError:
         body = None
     msg = _message(body, text or "")
     low = msg.lower()
@@ -190,7 +189,7 @@ async def complete(http: httpx.AsyncClient, kind: Kind, model: str, prompt: Prom
     """One call. Returns the answer's text and headers, or raises QuotaError / ProviderError (never retried here)."""
     url, headers, body = _request(kind, model, prompt, env)
     try:
-        r = await http.post(url, content=orjson.dumps(body), headers={**headers, "Content-Type": "application/json"})
+        r = await http.post(url, content=jsonx.dumps(body), headers={**headers, "Content-Type": "application/json"})
     except httpx.TimeoutException:
         raise ProviderError("No answer in time") from None
     except httpx.HTTPError as e:
@@ -199,8 +198,8 @@ async def complete(http: httpx.AsyncClient, kind: Kind, model: str, prompt: Prom
     if r.status_code >= 400:
         raise classify(r.status_code, hdrs, r.text)
     try:
-        data = orjson.loads(r.content)
-    except orjson.JSONDecodeError:
+        data = jsonx.loads(r.content)
+    except jsonx.JSONDecodeError:
         raise ProviderError(f"HTTP {r.status_code}: the answer was not JSON") from None
     text = _text(kind, data if isinstance(data, dict) else {})
     if not text.strip():

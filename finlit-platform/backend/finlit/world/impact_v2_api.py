@@ -15,7 +15,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -39,7 +39,7 @@ def _now() -> datetime:
 
 
 def _reply(body: Any, status: int = 200) -> Response:
-    return Response(content=orjson.dumps(body), status_code=status, media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body), status_code=status, media_type="application/json", headers=NO_STORE)
 
 
 def _who(ctx: Ctx) -> str:
@@ -47,7 +47,7 @@ def _who(ctx: Ctx) -> str:
 
 
 def _j(v: Any) -> Any:
-    return orjson.loads(v) if isinstance(v, (str, bytes)) else v
+    return jsonx.loads(v) if isinstance(v, (str, bytes)) else v
 
 
 def _iso(v: Any) -> Optional[str]:
