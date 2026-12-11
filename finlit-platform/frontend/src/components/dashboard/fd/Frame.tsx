@@ -173,7 +173,7 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
     <nav className="fd-brief" id="fd-brief" aria-label="Today in five figures">
       <span className="fd-bh">Today in five figures</span>
       {shown("money") && <Tile to="money" on={onGo} hide label="Your money today" value={money} sub={moneySub(m)} />}
-      {shown("alerts") && <Tile to="alerts" on={onGo} label="Alerts" value={al.ready && !al.failed ? <><b>{al.nNew}</b> new</> : MINUS} sub={!al.ready ? "Loading…" : al.failed ? "Could not be loaded" : `${al.own} ${al.own === 1 ? "alert" : "alerts"} set by you`} />}
+      {shown("alerts") && <Tile to="alerts" on={onGo} label="Alerts" value={al.ready && !al.failed ? <><b>{al.nNew}</b> new</> : MINUS} sub={!al.ready ? "Loading…" : al.failed ? "Could not be loaded" : `${al.own} ${al.own === 1 ? "alert" : "alerts"} set`} />}
       {shown("news") && <Tile to="news" on={onGo} label="Results and IPO"
         value={anyRes.length ? <>{who(anyRes[0])} <em className="fd-hot">today</em></> : res.isLoading || resAll.isLoading ? MINUS : "No results today"}
         sub={closing.length ? <>IPO closing today: <b>{closing.length}</b></> : open.length ? <>IPO open now: <b>{open.length}</b></> : ipos ? "No IPO open now" : "Loading IPO…"} />}

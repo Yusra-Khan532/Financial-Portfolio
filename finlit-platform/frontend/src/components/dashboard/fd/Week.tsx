@@ -144,23 +144,32 @@ function Records({ d }: { d: WeekAnswer }) {
   );
 }
 
-/** The three panels; on a phone the switch shows one at a time. */
+/** A filings panel (meets, record dates) while the week's filings are on their way or could not be loaded: its heading and the reason. */
+function Waiting({ p, icon, title, w }: { p: string; icon: "users" | "book"; title: string; w: WeekData }) {
+  return (
+    <section className="fd-wp" data-p={p} aria-label={title}>
+      <Head icon={icon} title={title} sub="From your companies' exchange filings" />
+      <p className="fd-wnone">{w.loading ? "Loading your week…" : "Your week could not be loaded. Try again in a moment."}</p>
+    </section>
+  );
+}
+
+/** The three panels; on a phone the switch shows one at a time. Task #616 rework: the Results panel reads the results calendar on its own, so a slow or
+ *  failed filings answer (POST /api/me/week-ahead) only holds the two filings panels, each saying so; it no longer hides the results. */
 export function WeekBody({ w, watch }: { w: WeekData; watch: ReadonlySet<string> }) {
   const [ph, setPh] = useState<WeekPanel>("res");
-  if (w.loading) return <div className="fd-empty"><p>Loading your week…</p></div>;
-  if (w.failed || !w.d) return <div className="fd-empty"><p>Your week could not be loaded. Try again in a moment.</p></div>;
-  const d = w.d;
+  const d = w.loading || w.failed ? undefined : w.d;
   return (
     <>
       <div className="fd-m-tabs fd-wsw" role="tablist" aria-label="Which part of the week">
         {WEEK_PANELS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={ph === k} onClick={() => setPh(k)}>{l}</button>)}
       </div>
       <div className="fd-wk" data-ph={ph}>
-        <Results w={w} today={d.today} />
-        <Meets d={d} watch={watch} />
-        <Records d={d} />
+        <Results w={w} today={d?.today ?? istToday()} />
+        {d ? <Meets d={d} watch={watch} /> : <Waiting p="meet" icon="users" title="Analyst and investor meets" w={w} />}
+        {d ? <Records d={d} /> : <Waiting p="rec" icon="book" title="Record dates, AGMs, bonus and splits" w={w} />}
       </div>
-      {!d.filedTo && <p className="fd-wfine">No exchange filings are held for the last 30 days, so the meets and record dates may be missing; the filings job may not have run.</p>}
+      {d && !d.filedTo && <p className="fd-wfine">No exchange filings are held for the last 30 days, so the meets and record dates may be missing; the filings job may not have run.</p>}
     </>
   );
 }

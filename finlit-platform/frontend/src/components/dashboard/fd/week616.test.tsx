@@ -128,7 +128,8 @@ describe("Your week ahead (README, qa)", () => {
   });
   it("says why when nothing loads, and asks a member with no companies to add some", () => {
     draw({ ...DATA, d: undefined, failed: true });
-    expect(screen.getByText("Your week could not be loaded. Try again in a moment.")).toBeTruthy();
+    expect(screen.getAllByText("Your week could not be loaded. Try again in a moment.")).toHaveLength(2);   // the meets and record-date panels
+    expect(screen.getByText("Sva India Ltd")).toBeTruthy();                                                  // task #616 rework: the results stay
     cleanup();
     draw({ ...DATA, n: 0, d: { ...ANSWER, companies: 0, meets: [], resched: [], recent: [] } });
     expect(screen.getByText("Add shares or follow companies to see their results dates here.")).toBeTruthy();

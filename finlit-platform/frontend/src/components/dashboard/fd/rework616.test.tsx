@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FiveFigures, moneySub, type TileMoney } from "./Frame";
-import { calState, weekOf } from "./Week";
+import { calState, weekOf, WeekBody, type WeekData } from "./Week";
 import { AlertsBody, AlertsFolded } from "./Alerts";
 import { placeLine } from "../../../lib/fdGlobal";
 import { RETRY_MS, WAIT_MS } from "../../../lib/resultsCalendar";
@@ -89,7 +89,7 @@ describe("(3) the alerts tile and section 03 count the same alerts", () => {
   it("shows section 03's number on the tile and says when it could not be loaded", () => {
     drawTiles(M, { nNew: 0, own: 3, ready: true, failed: false });
     expect(screen.getByText("Alerts").closest("a, button, div")!.textContent).toContain("0 new");
-    expect(screen.getByText("3 alerts set by you")).toBeTruthy();
+    expect(screen.getByText("3 alerts set")).toBeTruthy();                // as before; "Set by you" is 03's filter of triggered alerts
     cleanup();
     drawTiles(M, { nNew: 0, own: 3, ready: true, failed: true });
     expect(screen.getByText("Could not be loaded")).toBeTruthy();
@@ -111,5 +111,30 @@ describe("(4) an open market says its figure is the last close", () => {
   it("open: 'open now · figure is the 10 Dec close'; closed: 'closed · close of 10 Dec'", () => {
     expect(placeLine(row(true))).toBe("New York · open now · figure is the 10 Dec close");
     expect(placeLine(row(false))).toBe("New York · closed · close of 10 Dec");
+  });
+});
+
+describe("(2) section 04 says the same as 02 when the calendar is not ready", () => {
+  it("uses the retry wording in both places", () => {
+    for (const f of ["components/dashboard/fd/News.tsx", "components/dashboard/fd/Week.tsx"]) {
+      const src = read(f);
+      expect(src).toContain("The results calendar could not be loaded just now. This tries again by itself every 30 seconds.");
+      expect(src).not.toContain("The results calendar could not be loaded. Try again in a moment.");
+    }
+  });
+});
+
+describe("(2) a slow or failed filings answer never hides the results", () => {
+  const W: WeekData = { d: undefined, loading: true, failed: false, mine: [], mineN: 0, market: [{ key: "a", date: "2026-12-14", name: "Sva India Ltd" }] as WeekData["market"], marketN: 1,
+    mineState: "loading", marketState: "ok", n: 3 };
+  it("shows the results calendar while the meets and record dates wait, and says why each filings panel is empty", () => {
+    render(<MemoryRouter><WeekBody w={W} watch={new Set()} /></MemoryRouter>);
+    expect(screen.getByText("Sva India Ltd")).toBeTruthy();
+    expect(screen.getAllByText("Loading your week…")).toHaveLength(2);
+    cleanup();
+    render(<MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true, mineState: "failed" }} watch={new Set()} /></MemoryRouter>);
+    expect(screen.getByText("Sva India Ltd")).toBeTruthy();
+    expect(screen.getAllByText("Your week could not be loaded. Try again in a moment.")).toHaveLength(2);
+    expect(screen.getByText(/Your companies' results dates could not be loaded just now/)).toBeTruthy();
   });
 });
