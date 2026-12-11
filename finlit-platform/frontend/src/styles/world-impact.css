@@ -61,3 +61,71 @@
 .wim-note { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
 .wim-cav { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
 .wim-cav li, .wim-asof { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; }
+
+/* Part 15 (task #643, docs/WORLD.md D97 to D104): the impact card v2 (components/world/ImpactCardV2.tsx), above the v1 card. The same tokens. */
+.wim2-stack { display: grid; gap: 12px; min-width: 0; }
+.wim2 { border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); }
+.wim2-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.wim2-label { padding: 1px 8px; border-radius: var(--ui-r-pill); border: 1px dashed var(--border); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600;
+  color: var(--muted); }
+.wim2-label-rev { border-style: solid; color: var(--text); border-color: color-mix(in srgb, var(--gain) 55%, transparent); }
+.wim2-tier { flex: none; padding: 1px 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-size: var(--fs-12); line-height: var(--lh-12);
+  font-weight: 600; }
+.wim2-tier-high { color: var(--text); border-color: color-mix(in srgb, var(--gold) 60%, transparent); background: color-mix(in srgb, var(--gold) 10%, var(--s1)); }
+.wim2-tier-medium { color: var(--text); }
+.wim2-tier-low { color: var(--muted); border-style: dashed; }
+.wim2 .wim-r-head { flex-wrap: wrap; }
+.wim2 .wim-r-head .wim-r-name { flex: 1 1 140px; }
+.wim2 .wim-r-head .wim2-tier { margin-left: auto; }
+.wim2-ev { display: grid; gap: 4px; min-width: 0; }
+.wim2-ev-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.wim2-chip { display: inline-block; padding: 1px 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-size: var(--fs-12); line-height: var(--lh-12); }
+.wim2-chip-type { font-weight: 700; color: var(--text); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.wim2-mag-large { border-color: color-mix(in srgb, var(--warn) 60%, transparent); }
+.wim2-ev-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wim2-ev-facts span, .wim2-chan span, .wim2-rule span, .wim2-fact span, .wim2-cites span { color: var(--muted); font-weight: 600; margin-right: 2px; }
+.wim2-move { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wim2-h { margin: 4px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 700; }
+.wim2-list, .wim2-why, .wim2-stats, .wim2-tiers ul { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.wim2-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+.wim2-s { display: grid; gap: 5px; align-content: start; min-width: 0; padding: 10px; border: 1px solid var(--border); border-left-width: 3px; border-radius: var(--r-ctl); }
+.wim2-chan, .wim2-rule, .wim2-cites, .wim2-filing, .wim2-lock { font-size: var(--fs-12); line-height: var(--lh-12); }
+.wim2-ai { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; }
+.wim2-ai-k { display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: var(--ui-r-pill); border: 1px dashed var(--border); font-size: var(--fs-12);
+  line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+.wim2-why { display: grid; gap: 2px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wim2-why li::before { content: "· "; }
+.wim2-stats { display: grid; gap: 3px; padding: 6px 8px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 6%, var(--s1));
+  font-size: var(--fs-12); line-height: var(--lh-12); overflow-wrap: anywhere; }
+.wim2-id { display: inline-block; min-width: 2.2em; padding: 0 4px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-family: var(--mono, ui-monospace, monospace);
+  font-size: var(--fs-12); line-height: var(--lh-12); text-align: center; color: var(--text); text-decoration: none; }
+a.wim2-id:hover, a.wim2-id:focus-visible { border-color: var(--gold); }
+.wim2-cites a { margin-right: 3px; }
+.wim2-c { display: grid; gap: 4px; align-content: start; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.wim2-c-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--fs-14); line-height: var(--lh-14); }
+.wim2-c-head a { color: var(--text); }
+.wim2-c-head span { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wim2-fact { font-size: var(--fs-13); line-height: var(--lh-13); }
+.wim2-filing a, .wim2-lock a, .wim2-evid a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.wim2-lock { padding: 8px 10px; border: 1px dashed var(--border); border-radius: var(--r-ctl); color: var(--muted); }
+.wim2-lock b { color: var(--text); }
+.wim2-evid { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); overflow-wrap: anywhere; }
+.wim2-evid li { scroll-margin-top: 80px; }
+.wim2-evid li:target { background: color-mix(in srgb, var(--gold) 12%, transparent); border-radius: var(--r-ctl); }
+.wim2-tiers { font-size: var(--fs-12); line-height: var(--lh-12); }
+.wim2-tiers summary { cursor: pointer; font-weight: 600; color: var(--gold); }
+.wim2-tiers ul { display: grid; gap: 3px; margin-top: 4px; color: var(--muted); }
+.wim2-insuf { border-style: dashed; }
+.wim2-insuf-why { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+
+/* Console > Impact cards (components/admin/ImpactReviewAdmin.tsx): the review queue */
+.wiv-list, .wiv-crit { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; min-width: 0; }
+.wiv-crit { gap: 2px; }
+.wiv-q { display: grid; gap: 8px; min-width: 0; padding-top: 12px; border-top: 1px solid var(--border); }
+.wiv-q:first-child { padding-top: 0; border-top: 0; }
+.wiv-q-head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; overflow-wrap: anywhere; }
+.wiv-q-head a { color: var(--text); }
+.wiv-act { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.wiv-act label { display: grid; gap: 4px; flex: 1 1 240px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wiv-act input { min-width: 0; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: inherit;
+  font-size: var(--fs-14); }

@@ -21,6 +21,7 @@ import { PlFlagsLayer } from "./PlFlagsLayer";
 import { CommunitySection } from "./CommunitySection";
 import { useStats } from "../lib/forum";
 import { MacroOutlookSection } from "./MacroOutlook";
+import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";   // task #647: Global Desk Part 18, inside section 15 (D113)
 import { BusinessSection, DividendsSection, OwnershipSection } from "./Sections2";
 import { NewsSection } from "./NewsSection";
 import { WhereStands } from "./pack/WhereStands";
@@ -234,7 +235,7 @@ export function StockPage() {
         {/* its industry, its sector and the economy */}
         <PhoneFold page="stock" {...foldOf("peers")}><Defer all={openAll} height={usualHeight("peers")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><PeersSection p={peers} self={symbol} s={s} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("sector")}><Defer all={openAll} height={usualHeight("sector")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Industry"><WhereStands symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>
-        <PhoneFold page="stock" {...foldOf("macro")}><Defer all={openAll} height={usualHeight("macro")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Economy and sector"><MacroOutlookSection symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("macro")}><Defer all={openAll} height={usualHeight("macro")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Economy and sector"><MacroOutlookSection symbol={symbol} /></ErrorBoundary><ErrorBoundary section="Global links"><GlobalLinksSlot kind="stock" id={symbol} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("news")}><Defer all={openAll} height={usualHeight("news")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><NewsSection e={events} name={s.profile.name} symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("community")}><Defer all={openAll} height={usualHeight("community")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><CommunitySection symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>
       </div>

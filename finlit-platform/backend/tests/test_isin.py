@@ -177,10 +177,10 @@ async def test_resolve_endpoint_answers_with_its_sources(db):
 
 async def test_search_list_carries_the_current_exchange_isin_not_the_old_one(db):
     """KMEW, BNAGROCHEM and GNRL on the live list showed the ISIN from before their face-value change (the disclosure files'); the exchanges' wins now."""
-    import orjson
+    from finlit import jsonx
     await db.invalidate_search()
     body, _, _ = await db.search_index()
-    doc = orjson.loads(body)
+    doc = jsonx.loads(body)
     at = {row[0]: doc["isin"][i] for i, row in enumerate(doc["rows"])}
     assert at["ZZKNOW"] == CUR and at["ZZBSE"] == BSE_ONLY and at["ZZPART"] == CUR2
     assert at["ZZATLANTA"] == ""                                                # no list knows it: empty, not guessed
@@ -189,12 +189,12 @@ async def test_search_list_carries_the_current_exchange_isin_not_the_old_one(db)
 async def test_search_list_carries_each_bse_scrip_id_a_broker_file_names_a_company_by(db):
     """22 Nov 2026: a broker's holdings report named two BSE-only companies (no NSE listing) by their BSE scrip IDs, which no field of the list held,
     so the shares were "not recognised". The list now carries the scrip ID from the exchange's scrip master, only when it adds a name."""
-    import orjson
+    from finlit import jsonx
     async with db.pool.acquire() as conn:
         await conn.execute("INSERT INTO dhan_instruments (exch, security_id, symbol, isin, name, series) VALUES ('BSE', '999104', 'ZZNAMEDID', NULL, 'Zz Named', 'X')")
     try:
         await db.invalidate_search()
-        doc = orjson.loads((await db.search_index())[0])
+        doc = jsonx.loads((await db.search_index())[0])
         at = {row[0]: doc["bseId"][i] for i, row in enumerate(doc["rows"])}
         assert len(doc["bseId"]) == len(doc["rows"])
         assert at["ZZNAMED"] == "ZZNAMEDID"          # BSE 999104's scrip ID
@@ -248,11 +248,11 @@ async def test_an_isin_reads_as_its_company_in_every_address(db):
 
 async def test_the_stock_answer_and_the_screener_rows_carry_the_isin(db):
     import httpx
-    import orjson
+    from finlit import jsonx
     from finlit.api import create_app
     from finlit.snapshot import SNAPSHOT_VERSION
     from finlit.store import stock_key
-    body = orjson.dumps({"meta": {"symbol": "ZZKNOW", "statement": "consolidated", "version": SNAPSHOT_VERSION}, "quote": {"price": 100.0}, "profile": {"name": "Zz Knowledge Marine Ltd"}})
+    body = jsonx.dumps({"meta": {"symbol": "ZZKNOW", "statement": "consolidated", "version": SNAPSHOT_VERSION}, "quote": {"price": 100.0}, "profile": {"name": "Zz Knowledge Marine Ltd"}})
     await db.redis.hset(stock_key("ZZKNOW", "consolidated"), mapping={"summary": body, "summary:etag": '"zz1"'})
     app = create_app(db.test_settings, store=db)
     try:
@@ -272,12 +272,12 @@ async def test_the_stock_answer_and_the_screener_rows_carry_the_isin(db):
 async def test_search_list_carries_each_company_nse_industry(db, monkeypatch):
     """Task #336 (23 Nov 2026): the company pickers' Filters gain Industry, so the list carries each company's NSE industry as a table of names
     (most companies first) and one code per row (-1: not known), as it does for sectors."""
-    import orjson
+    from finlit import jsonx
     from finlit import taxonomy
     monkeypatch.setattr(taxonomy, "quote_pages", lambda: {"ZZKNOW": "Banks", "ZZBSE": "Banks", "ZZPART": "Power"})
     await db.invalidate_search()
     try:
-        doc = orjson.loads((await db.search_index())[0])
+        doc = jsonx.loads((await db.search_index())[0])
         assert len(doc["ind"]) == len(doc["rows"])
         assert doc["industries"][:2] == ["Banks", "Power"]            # most companies first
         at = {row[0]: doc["ind"][i] for i, row in enumerate(doc["rows"])}

@@ -16,6 +16,7 @@ import { WireLatest } from "../components/world/WireLatest";
 import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
 import { BANDS, bandOf, coverage, isLive, sourceMatches, topicsOf, useWorldSources, type BandId, type SourceFilter, type WorldSource, type WorldTopic } from "../lib/world";
+import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 
 export const SOURCES_LINE = "Every source behind FinLit's Global Desk: what it is read for, whether it is working now, the backups behind it and the credit shown with its data.";
@@ -173,7 +174,7 @@ export function WorldSourcesPage() {
                 <p>If a source, a credit line or a story on the Global Desk is wrong, or a publisher wants its items shown differently or removed, write to us. We reply within two working days.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Global Desk: report a problem")}`}>{COMPANY.email}</a>
               </section>
-              <p className="wd-disc">{q.data?.disclaimer || "Information only, not investment advice."}</p>
+              <p className="wd-disc">{withFixed(q.data?.disclaimer)}</p>
             </aside>
           </div>
         </>)}

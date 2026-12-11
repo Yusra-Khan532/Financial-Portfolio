@@ -16,7 +16,7 @@ from decimal import Decimal
 from datetime import date
 from typing import Any, Dict, List, Literal, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
@@ -40,7 +40,7 @@ def _plain(o: Any) -> Any:
 
 
 def dumps(value: Any) -> bytes:
-    return orjson.dumps(value, default=_plain, option=orjson.OPT_NON_STR_KEYS)
+    return jsonx.dumps(value, default=_plain, option=jsonx.OPT_NON_STR_KEYS)
 
 
 admin = APIRouter(prefix="/api/admin/macro")

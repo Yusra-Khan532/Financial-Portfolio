@@ -39,8 +39,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-import orjson
-
+from .. import jsonx
 from ..ai import providers as P
 from ..ai.clients import Prompt
 from ..ai.quota import IST, Quota, day_start
@@ -213,7 +212,7 @@ def select_pages(pages: Sequence[Any]) -> List[Dict[str, Any]]:
 
 
 def page_hash(pages: Sequence[Any], chosen: Sequence[Mapping[str, Any]]) -> str:
-    body = orjson.dumps([[e["page"], str(pages[e["page"] - 1] or "")] for e in chosen])
+    body = jsonx.dumps([[e["page"], str(pages[e["page"] - 1] or "")] for e in chosen])
     return hashlib.sha256(body).hexdigest()
 
 
@@ -502,8 +501,8 @@ async def _save_report(pool, rep: Mapping[str, Any], fy: int, chosen: Sequence[M
                    updated_at = EXCLUDED.updated_at
                RETURNING id""",
             rep["link"], rep["symbol"], fy, rep.get("read_at"), int(rep.get("n_pages") or 0), h, PROMPT_VERSION, RULE_VERSION,
-            [int(e["page"]) for e in chosen], orjson.dumps(list(chosen)).decode(), state, reason[:500], provider, label, int(t.get("calls") or 0),
-            int(t.get("in") or 0), int(t.get("out") or 0), estimated, list(not_disclosed), orjson.dumps(list(tried)).decode(), run_id, now)
+            [int(e["page"]) for e in chosen], jsonx.dumps(list(chosen)).decode(), state, reason[:500], provider, label, int(t.get("calls") or 0),
+            int(t.get("in") or 0), int(t.get("out") or 0), estimated, list(not_disclosed), jsonx.dumps(list(tried)).decode(), run_id, now)
 
 
 async def _already(pool, link: str, h: str, read_at: Any) -> bool:
@@ -625,7 +624,7 @@ async def run(store, max_minutes: float = 10.0, limit: int = PER_RUN, now: Optio
             "tokens_in = $9, tokens_out = $10, proposed = $11, held = $12, rejected = $13, duplicates = $14, providers = $15::jsonb, note = $16 WHERE id = $1",
             run_id, now + timedelta(seconds=time.monotonic() - t0), status, waiting[:1000], tot["reports_read"], tot["reports_sent"], tot["no_pages"],
             tot["calls"], tot["tokens_in"], tot["tokens_out"], tot["proposed"], tot["held"], tot["rejected"], tot["duplicates"],
-            orjson.dumps(providers).decode(), f"{tot['failed']} failed, {tot['skipped']} skipped" + ("; stopped at the time limit" if stopped else ""))
+            jsonx.dumps(providers).decode(), f"{tot['failed']} failed, {tot['skipped']} skipped" + ("; stopped at the time limit" if stopped else ""))
     if tot["proposed"] or tot["held"]:
         try:
             from .exposure_api import forget
@@ -639,7 +638,7 @@ async def run(store, max_minutes: float = 10.0, limit: int = PER_RUN, now: Optio
 # ------------------------------------------------------------------------------------------------ Console > Company exposure > Extraction
 def _run_out(r: Mapping[str, Any]) -> Dict[str, Any]:
     prov = r["providers"]
-    prov = orjson.loads(prov) if isinstance(prov, (str, bytes)) else (prov or {})
+    prov = jsonx.loads(prov) if isinstance(prov, (str, bytes)) else (prov or {})
     return {"id": r["id"], "startedAt": X._iso(r["started_at"]), "finishedAt": X._iso(r["finished_at"]), "status": r["status"], "waiting": r["waiting"],
             "reportsRead": r["reports_read"], "reportsSent": r["reports_sent"], "noPages": r["no_pages"], "calls": r["calls"],
             "tokensIn": r["tokens_in"], "tokensOut": r["tokens_out"], "proposed": r["proposed"], "held": r["held"], "rejected": r["rejected"],
@@ -723,7 +722,7 @@ async def item_info(conn, ids: Sequence[int]) -> Dict[int, Dict[str, Any]]:
     out = {}
     for r in rows:
         sel = r["selection"]
-        sel = orjson.loads(sel) if isinstance(sel, (str, bytes)) else (sel or [])
+        sel = jsonx.loads(sel) if isinstance(sel, (str, bytes)) else (sel or [])
         hit = next((e for e in sel if e.get("page") == r["page"]), None)
         out[r["exposure_id"]] = {"provider": r["provider"], "providerLabel": r["provider_label"] or r["provider"], "run": r["run_id"],
                                  "held": r["outcome"] == "held", "why": why_line(hit) if hit else None}

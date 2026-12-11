@@ -10,6 +10,11 @@
 Gated like the driver library (D76): 403 desk_closed for everyone but administrators until the owner turns the world_desk switch on. Cached in
 Redis for a minute under the tag job's generation, per signed-in state; privately in the browser only.
 
+Part 15 (task #643, D103): the answer carries `v2`, the evidenced card of the impact engine v2 when the story passed the importance gate and its
+card is published or approved (world/impact_v2.py), trimmed to the reader's plan: everyone sees the sector part, the tiers and their criteria and
+the AI label; company rows from the Equity plans up; the evidence detail on Gold and Platinum. `v2` is an "insufficient evidence" notice when no
+statement passed the checks, and null otherwise (no card, a card waiting for review, rejected): the v1 card is then shown exactly as before.
+
 Never a company-level direction (D75): the card lists the companies classified in a sector as names only; Part 9's company notes are not shown
 here. Every line is FinLit's own and passes finlit.wording.problems. Describes; never advises. Information only, not investment advice.
 """
@@ -18,17 +23,23 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from .. import taxonomy as tx
 from ..auth.routes import fail
 from ..auth.service import current
-from ..wording import problems as wording_problems
 from . import impact as I
+from . import impact_v2 as V2
 from . import tag_data as T
 from .api import desk_on
 from .channels_api import CLOSED, lib
+from .wording import check as _check   # Part 16: the desk's one wording module
+
+
+def wording_problems(text: str) -> List[str]:
+    return _check(text, "desk")
+
 
 router = APIRouter(prefix="/api/world")
 
@@ -183,18 +194,47 @@ async def card(store, story_id: int, library: Mapping[str, Any], signed_in: bool
 
 
 async def _who(request: Request) -> tuple:
-    """(desk open to this caller, signed in, administrator)."""
+    """(desk open to this caller, signed in, administrator, the v2 card's plan level)."""
     try:
         me = await current(request)
         signed, admin = me.user_id is not None, me.role == "admin"
+        level = V2.plan_level(me)
     except Exception:   # an unreadable session is a visitor
-        signed, admin = False, False
-    return await desk_on(request.app.state.store), signed, admin
+        signed, admin, level = False, False, "free"
+    return await desk_on(request.app.state.store), signed, admin, level
+
+
+async def v2_part(store, story_id: int, level: str) -> Optional[Dict[str, Any]]:
+    """The v2 card for this plan level (cached a minute under the engine's generation), or None."""
+    try:
+        gen = int(await store.redis.get(V2.GEN_KEY) or 0)
+    except Exception:
+        gen = 0
+    key = f"world:impact:v2:{gen}:{story_id}"
+    full: Any = None
+    try:
+        raw = await store.redis.get(key)
+        full = jsonx.loads(raw) if raw else None
+    except Exception:
+        full = None
+    if full is None:
+        try:
+            async with store.pool.acquire() as conn:
+                full = {"card": V2.reader_view(await V2.latest(conn, story_id))}
+        except Exception:   # the v2 table not readable: the v1 card alone, exactly as before
+            I.log.warning("world impact: the v2 card could not be read", exc_info=True)
+            return None
+        try:
+            await store.redis.set(key, jsonx.dumps(full), ex=CACHE_S)
+        except Exception:   # nosec B110 - the cache is a convenience
+            pass
+    card = full.get("card")
+    return V2.for_plan(card, level) if card else None
 
 
 @router.get("/stories/{story_id}/impact")
 async def impact_route(story_id: int, request: Request) -> Response:
-    on, signed, admin = await _who(request)
+    on, signed, admin, level = await _who(request)
     if not (on or admin):
         raise fail(403, "desk_closed", CLOSED)
     if story_id <= 0:
@@ -215,10 +255,12 @@ async def impact_route(story_id: int, request: Request) -> Response:
         out = await card(store, story_id, await lib(request), signed)
         if out is None:
             raise fail(404, "not_found", "No such story.")
-        body = orjson.dumps(out)
+        body = jsonx.dumps(out)
         try:
             await store.redis.set(key, body, ex=CACHE_S)
         except Exception:   # nosec B110 - the cache is a convenience
             pass
+    v2 = await v2_part(store, story_id, level)
+    body = jsonx.dumps({**jsonx.loads(body), "v2": v2})
     return Response(content=body, media_type="application/json",
                     headers={"Cache-Control": "private, max-age=60" if on else "private, no-store", "Vary": "Cookie"})

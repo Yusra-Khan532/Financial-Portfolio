@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
-import orjson
+from ... import jsonx
 from defusedxml import ElementTree as ET
 
 from . import robots
@@ -81,8 +81,8 @@ class FedRegisterAdapter(Adapter):
 
     def normalise(self, raw: Any, src: Dict[str, Any]) -> List[Item]:
         try:
-            data = orjson.loads(raw)
-        except orjson.JSONDecodeError:
+            data = jsonx.loads(raw)
+        except jsonx.JSONDecodeError:
             raise BadAnswer("answered, but not with the Federal Register's JSON") from None
         rows = data.get("results") if isinstance(data, dict) else None
         if not isinstance(rows, list):
@@ -227,6 +227,16 @@ def pib_posted(page: str) -> Optional[datetime]:
         return None
 
 
+# The ministry line of a release page, above its title (task #646, D110): the element whose class names the ministry ("MinistryNameSubhead").
+_PIB_MINISTRY = re.compile(r'class="[^"]*Ministry[^"]*"[^>]*>\s*([^<]{3,120}?)\s*<', re.I)
+
+
+def pib_ministry(page: str) -> Optional[str]:
+    """The ministry (or office) a PIB release page names, or None when the page has no such line."""
+    m = _PIB_MINISTRY.search(page or "")
+    return html.unescape(" ".join(m.group(1).split())) if m else None
+
+
 def pib_rows(text: str) -> List[Dict[str, Any]]:
     """[{prid, title, url}] from PIB's feed (which carries no dates), highest release number (newest) first."""
     body = (text or "").lstrip("﻿ \r\n\t")
@@ -276,31 +286,41 @@ class PibAdapter(Adapter):
         rows = pib_rows((await http.get(src["endpoint"])).text)
         redis = getattr(http, "redis", None)
         posted: Dict[str, str] = {}
+        ministry: Dict[str, str] = {}
         asked = 0
         for r in rows:
-            iso = await self._known(redis, r["prid"])
-            if iso:
+            known = await self._known(redis, r["prid"])
+            if known:                # "time" or, since task #646, "time|ministry"
+                iso, _, mn = known.partition("|")
                 posted[r["prid"]] = iso
+                if mn:
+                    ministry[r["prid"]] = mn
                 continue
             if asked >= PIB_PAGES_PER_RUN:
                 continue
             asked += 1
             try:
                 await robots.check(http, r["url"])
-                at = pib_posted((await http.get(r["url"], conditional=False)).text)
+                page = (await http.get(r["url"], conditional=False)).text
             except Exception:       # one release page not answering leaves that release for the next run
                 continue
+            at = pib_posted(page)
             if at is not None:
                 posted[r["prid"]] = at.isoformat()
-                await self._remember(redis, r["prid"], posted[r["prid"]])
-        return {"rows": rows, "posted": posted}
+                mn = pib_ministry(page)
+                if mn:
+                    ministry[r["prid"]] = mn
+                await self._remember(redis, r["prid"], posted[r["prid"]] + (f"|{mn}" if mn else ""))
+        return {"rows": rows, "posted": posted, "ministry": ministry}
 
     def normalise(self, raw: Any, src: Dict[str, Any]) -> List[Item]:
         out = []
         for r in raw["rows"]:
             iso = raw["posted"].get(r["prid"])
             if iso:
-                out.append(self.item(src, kind="story", key=f"pib:{r['prid']}", title=r["title"], as_of=datetime.fromisoformat(iso), url=r["url"]))
+                mn = (raw.get("ministry") or {}).get(r["prid"])
+                out.append(self.item(src, kind="story", key=f"pib:{r['prid']}", title=r["title"], as_of=datetime.fromisoformat(iso), url=r["url"],
+                                     extra={"ministry": mn} if mn else {}))
         return out
 
 

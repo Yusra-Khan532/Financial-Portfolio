@@ -1092,7 +1092,11 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
         elif name == "read_finlit_page":     # task #614: any FinLit page, linked by its own address
             from .site_pages import BY_KEY, link_of
             pg = BY_KEY.get(str(args.get("page") or ""))
-            if pg:
+            if pg and pg.key == "learn_docs":     # task #640 (E5): citation chips that open the exact section of the doc
+                from ..learn.api import chips
+                for c in chips(args):
+                    add(c["to"], c["label"])
+            elif pg:
                 add(link_of(pg, {**args, "symbol": sym}), pg.title)
         elif name == "get_sector_pulse":     # task #349 PR 5
             add("/sectors" + ("?show=sectors" if args.get("show", "sectors") == "sectors" else "?show=industries"), "Sector Pulse")
@@ -1125,4 +1129,9 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
             add("/funds", "Mutual funds")
         elif name in ("list_etfs", "get_etf"):
             add("/etfs", "ETFs")
+        else:                                # Global Desk Part 20 (task #649): the desk page each desk tool read
+            from .world import links as world_link
+            hit = world_link(name, args)
+            if hit:
+                add(*hit)
     return out[:4]

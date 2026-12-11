@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
-import orjson
+from finlit import jsonx
 import pytest
 
 from finlit.ai import canary, providers, quota, validators
@@ -102,7 +102,7 @@ PROMPT = Prompt(system="Describe the story as JSON.", user="Brent crude rises 3.
 
 
 def answer(host, payload):
-    text = payload if isinstance(payload, str) else orjson.dumps(payload).decode()
+    text = payload if isinstance(payload, str) else jsonx.dumps(payload).decode()
     if host == HOST["gemini"]:
         return {"candidates": [{"content": {"parts": [{"text": text}]}}]}
     if host == HOST["anthropic"]:
@@ -229,10 +229,10 @@ def test_quota_errors_are_told_apart_and_geminis_quota_value_is_read():
         {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
                                                                                   "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier", "quotaValue": "500"}]},
         {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "33s"}]}}
-    e = classify(429, {}, orjson.dumps(gem).decode())
+    e = classify(429, {}, jsonx.dumps(gem).decode())
     assert isinstance(e, QuotaError) and e.daily and e.quota_value == 500 and e.retry_after == 33.0 and "500" in e.detail
     per_min = {"error": {"code": 429, "message": "Quota exceeded", "details": [{"violations": [{"quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier", "quotaValue": "15"}]}]}}
-    m = classify(429, {"retry-after": "20"}, orjson.dumps(per_min).decode())
+    m = classify(429, {"retry-after": "20"}, jsonx.dumps(per_min).decode())
     assert isinstance(m, QuotaError) and not m.daily and m.quota_value == 15 and m.retry_after == 20.0
     assert isinstance(classify(403, {}, '{"error": {"message": "Daily neurons quota exceeded"}}'), QuotaError)
     assert isinstance(classify(402, {}, '{"error": {"message": "Insufficient credits"}}'), QuotaError)
@@ -390,14 +390,14 @@ def test_numbers_must_match_the_given_facts():
 
 def test_schema_entities_numbers_direction_and_wording_together():
     s = spec()
-    assert validators.check(orjson.dumps(GOOD).decode(), s).problems == []
-    assert validators.check("```json\n" + orjson.dumps(GOOD).decode() + "\n```", s).problems == []
+    assert validators.check(jsonx.dumps(GOOD).decode(), s).problems == []
+    assert validators.check("```json\n" + jsonx.dumps(GOOD).decode() + "\n```", s).problems == []
     assert validators.check("not json", s).problems == ["the answer is not JSON"]
-    p = validators.check(orjson.dumps({"summary": "Brent rose 5% to $90.", "direction": "down", "entities": ["co:TCS"]}).decode(), s).problems
+    p = validators.check(jsonx.dumps({"summary": "Brent rose 5% to $90.", "direction": "down", "entities": ["co:TCS"]}).decode(), s).problems
     assert "entity not on the candidate list: co:TCS" in p and "expected direction = 'up' from FinLit's rule, got 'down'" in p
     assert sum(x.startswith("numbers:") for x in p) == 2
-    assert validators.check(orjson.dumps({"direction": "up", "entities": []}).decode(), s).problems == ["schema: $.summary: missing"]
-    w = validators.check(orjson.dumps(ADVICE).decode(), s).problems
+    assert validators.check(jsonx.dumps({"direction": "up", "entities": []}).decode(), s).problems == ["schema: $.summary: missing"]
+    w = validators.check(jsonx.dumps(ADVICE).decode(), s).problems
     assert w and all(x.startswith("wording:") for x in w)
     assert validators.schema_problems([1, "a"], {"type": "array", "items": {"type": "integer"}, "maxItems": 1}) == ["$: more than 1 items", "$[1]: expected integer"]
 
@@ -405,12 +405,12 @@ def test_schema_entities_numbers_direction_and_wording_together():
 # ------------------------------------------------------------------------------------------------ the canary (scoring without a database)
 def test_the_canary_scores_and_demotes():
     right = {"items": [{"n": it["n"], **it["expect"], "entities": it["needs"], "summary": it["headline"]} for it in canary.SET]}
-    assert canary.score(orjson.dumps(right).decode())["score"] == 1.0
+    assert canary.score(jsonx.dumps(right).decode())["score"] == 1.0
     wrong = {"items": [{**i, "direction": "flat"} if i["n"] in (1, 3, 4) else i for i in right["items"]]}
-    w = canary.score(orjson.dumps(wrong).decode())
+    w = canary.score(jsonx.dumps(wrong).decode())
     assert w["score"] == 0.4 and w["passed"] == 2 and "direction 'flat', expected 'up'" in w["detail"][0]["why"]
     invented = {"items": [{**right["items"][0], "entities": ["cmd:brent", "co:RELIANCE"]}] + right["items"][1:]}
-    assert canary.score(orjson.dumps(invented).decode())["detail"][0]["why"] == "not a candidate: co:RELIANCE"
+    assert canary.score(jsonx.dumps(invented).decode())["detail"][0]["why"] == "not a candidate: co:RELIANCE"
     assert canary.score("sorry")["score"] == 0.0
     assert canary.standing({"canary_score": None}, 1.0) == {"demoted": False, "reason": ""}
     assert canary.standing({"canary_score": 1.0}, 0.4)["demoted"]
@@ -532,7 +532,7 @@ async def test_the_console_quota_panel_and_editor(app, anon):  # noqa: F811
     assert len(v["providers"]) == 8 and {t["task"] for t in v["tasks"]} == set(providers.TASKS)
     g = next(p for p in v["providers"] if p["id"] == "groq")
     assert g["keyEnv"] == ["GROQ_API_KEY"] and g["usage"]["cap"] == 1000 and g["usage"]["reserve"] == 200 and g["state"] in ("no-key", "no-model")
-    assert "test-key" not in orjson.dumps(v).decode()                                                   # names, never values
+    assert "test-key" not in jsonx.dumps(v).decode()                                                   # names, never values
     ask = next(t for t in v["tasks"] if t["task"] == "ask")
     assert ask["memberData"] and [o["id"] for o in ask["order"]] == ["groq", "finlit-ai"]
     card_t = next(t for t in v["tasks"] if t["task"] == "card")
@@ -543,8 +543,8 @@ async def test_the_console_quota_panel_and_editor(app, anon):  # noqa: F811
     async with store.pool.acquire() as conn:
         row = await conn.fetchrow("SELECT model_id, daily_cap, priorities, updated_by FROM ai_providers WHERE id = 'groq'")
         ev = await conn.fetchrow("SELECT meta FROM audit_events WHERE action = 'ai_provider_edit' AND target = 'groq'")
-    assert row["model_id"] == "test-model-a" and row["daily_cap"] == 900 and orjson.loads(row["priorities"]) == {"card": 2, "ask": 1}
-    meta = orjson.loads(ev["meta"])
+    assert row["model_id"] == "test-model-a" and row["daily_cap"] == 900 and jsonx.loads(row["priorities"]) == {"card": 2, "ask": 1}
+    meta = jsonx.loads(ev["meta"])
     assert meta["before"]["dailyCap"] == 1000 and meta["after"]["dailyCap"] == 900 and meta["reason"] == "drill"
     assert [o["id"] for o in next(t for t in r.json()["tasks"] if t["task"] == "card")["order"]][:2] == ["gemini-card", "groq"]
     # the data rule cannot be broken from the Console

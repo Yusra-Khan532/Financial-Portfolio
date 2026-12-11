@@ -24,7 +24,7 @@ import re
 from datetime import datetime
 from typing import Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -209,4 +209,4 @@ async def stock_zones(request: Request, symbol: str, _ctx: Ctx = Depends(lab_ctx
            "stale": bool(body.get("stale")), "phase": intraday.phase(intraday._now()), **z}
     if body.get("stale"):
         out["detail"] = intraday.STALE_NOTE.get(why, intraday.STALE_NOTE["source_down"])
-    return Response(content=orjson.dumps(out), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(out), media_type="application/json", headers=NO_STORE)

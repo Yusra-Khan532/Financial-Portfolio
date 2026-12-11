@@ -40,8 +40,7 @@ from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-import orjson
-
+from .. import jsonx
 from . import embed, wire
 from .media import norm_title
 
@@ -462,7 +461,7 @@ async def summarise(store, now: datetime, limit: int = SUMMARY_PER_RUN, router: 
             lines = heads.get(r["id"]) or [{"title": r["title"], "outlet": ""}]
             facts = {"headlines": " | ".join(x["title"] for x in lines)}
             prompt = Prompt(system=SUMMARY_SYSTEM, max_tokens=220,
-                            user=orjson.dumps({"headlines": [{"headline": x["title"], "outlet": x["outlet"]} for x in lines], "candidates": ents}).decode())
+                            user=jsonx.dumps({"headlines": [{"headline": x["title"], "outlet": x["outlet"]} for x in lines], "candidates": ents}).decode())
             res = await card(router, f"story:{r['id']}", str(r["version"]), prompt, Spec(schema=SUMMARY_SCHEMA, candidates=ents, facts=facts), facts=facts)
             text = (res.data or {}).get("summary") if res.ok and isinstance(res.data, dict) else None
             async with store.pool.acquire() as conn:

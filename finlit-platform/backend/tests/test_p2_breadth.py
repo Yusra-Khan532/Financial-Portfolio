@@ -134,6 +134,19 @@ def test_behind_when_the_prices_are_not_on_the_boards_session(nse_engine):
         bj.compute(root, [r["name"] for r in board["rows"]], "2099-01-01", {})
 
 
+def test_price_files_a_session_past_the_board_are_counted_to_the_boards_session(nse_engine):
+    # 11 Dec 2026: a sector run refreshed the price files to 10 Dec and timed out before publishing its board (still 9 Dec); breadth must count to 9 Dec,
+    # the same rows as when the files ended there, not fail every retry until the next board
+    root, eng, board = nse_engine
+    names = [r["name"] for r in board["rows"]]
+    full = bj.compute(root, names, board["date"], {})
+    prev = full["rows"][-2]["d"]
+    res = bj.compute(root, names, prev, {})
+    assert res["as_of"] == prev and res["rows"][-1]["d"] == prev
+    assert res["rows"][-1] == full["rows"][-2]             # no look-ahead: the 9 Dec row is the same whether or not the files hold 10 Dec
+    assert all(r["d"] <= prev for r in res["rows"])
+
+
 def test_market_values_put_each_stock_in_its_size(nse_engine):
     root, eng, board = nse_engine
     names = [r["name"] for r in board["rows"]]
