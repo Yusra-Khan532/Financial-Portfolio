@@ -157,6 +157,11 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
         None if alive else "supervisor not reporting", None if db_ok else "database unreadable", f"overdue: {', '.join(overdue)}" if overdue else None,
         "credentials refused" if cred else None, "canary mismatch" if out["canary"].get("ok") is False else None,
         "stale data" if out["data"].get("dataFresh") is False else None) if x))
+    try:   # Global Desk Part 16: the release switches (world_desk, world_company_stats, world_alerts, world_public_metrics), state only
+        from ..world.flags import states as world_flag_states
+        out["worldFlags"] = await world_flag_states(store.pool)
+    except Exception:
+        out["worldFlags"] = []
     if not admin:
         pass
     return out

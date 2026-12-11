@@ -12,10 +12,9 @@ import asyncio
 import sys
 from pathlib import Path
 
-import orjson
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from finlit import jsonx  # noqa: E402
 from finlit.outlook.backtest import Company, run, sample_ok, summarise  # noqa: E402
 from finlit.outlook.inputs import build_inputs  # noqa: E402
 from finlit.outlook.model import hist_from_inputs  # noqa: E402
@@ -33,9 +32,9 @@ async def load(statement: str, limit: int):
         got = await store.get_section(sym, statement, "financials")
         if not got:
             continue
-        fin = orjson.loads(got[0])
+        fin = jsonx.loads(got[0])
         summ = await store.get_section(sym, statement, "summary")
-        lender = bool(((orjson.loads(summ[0]) if summ else {}).get("dataQuality") or {}).get("isBank"))
+        lender = bool(((jsonx.loads(summ[0]) if summ else {}).get("dataQuality") or {}).get("isBank"))
         inp = build_inputs({"dataQuality": {"isBank": lender}}, fin, None, None)
         if len(inp.fy) >= 4:
             out.append(Company(sym, hist_from_inputs(inp), table.sector[i], table.industry[i], table.cap[i]))

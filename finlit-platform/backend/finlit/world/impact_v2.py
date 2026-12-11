@@ -41,12 +41,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-import orjson
-
+from .. import jsonx
 from .. import taxonomy as tx
 from ..ai import validators
 from ..ai.clients import Prompt
-from ..wording import problems as wording_problems
+from . import wording as W
 from . import classify_data as CD
 from . import entity_data as ED
 
@@ -62,8 +61,8 @@ CARD_REFRESH_H = 12                 # a new card for a story at most this often,
 T_MIN = 2.0                         # |t| of a co-movement that counts as agreeing (D101)
 STABLE_MIN = 0.8                    # the sign held in at least 4 of 5 blocks
 ANALOG_N_MIN = 8                    # Part 14's own N floor
-LABEL_NOT_REVIEWED = "AI-assisted · not reviewed"
-LABEL_REVIEWED = "AI-assisted · reviewed"
+LABEL_NOT_REVIEWED = W.LABEL_AI_NOT_REVIEWED   # D5, from the one wording module (Part 16)
+LABEL_REVIEWED = W.LABEL_AI_REVIEWED
 TITLE = "Impact card"
 INSUFFICIENT = "Insufficient evidence"
 INSUFFICIENT_WHY = ("FinLit could not write an evidenced card for this story: no statement passed every check (each must cite FinLit's evidence, "
@@ -100,12 +99,14 @@ DRIVER_EXPOSURE: Dict[str, Tuple[str, ...]] = {
     "eu-cbam": ("revenue_geo", "export_share"), "shipping-chokepoints": ("export_share", "input_import_share"),
 }
 
-# Causal and forecast words a model's sentence may not use (D100: no causal claim beyond the rule's mechanism, no direction call).
-CAUSAL = re.compile(
-    r"\b(will|would|shall|going to|likely|unlikely|expected to|expects?|set to|poised|bound to|certain(ly)?|definitely|surely|caused?|causes|"
-    r"causing|led to|leads? to|result(s|ed)? in|forecasts?|predicts?|predicted|projected|projections?|rall(y|ies|ied)|crash(es|ed)?|surg(e|es|ed)|"
-    r"plung(e|es|ed)|soar(s|ed)?|skyrocket\w*|boom\w*|bullish|bearish|upside|downside|opportunit(y|ies)|attractive|undervalued|overvalued|"
-    r"cheap|expensive|multibagger|top pick|must|guarantee\w*)\b", re.I)
+# Causal and forecast words a model's sentence may not use (D100: no causal claim beyond the rule's mechanism, no direction call). Part 16
+# (D105) moved the list to world/wording.py (MODEL_CAUSAL), word for word.
+CAUSAL = W.MODEL_CAUSAL
+
+
+def wording_problems(text: str) -> List[str]:
+    """The desk's wording rules (Part 0's advice words, opening calls and forecasts, ranking words) on a string of the card (Part 16)."""
+    return W.check(text, "desk")
 FIGURE = re.compile(r"\d")
 
 CARD_SCHEMA: Dict[str, Any] = {
@@ -338,7 +339,7 @@ def strings(v: Any, skip: Tuple[str, ...] = ("id", "cites", "rule", "fact", "ref
 
 
 def lint(card: Mapping[str, Any], ai_texts: Sequence[str], names: Sequence[str] = ()) -> Dict[str, Any]:
-    """Part 0's advice-word linter on every string of the card, and the causal and figure checks on the model's own sentences (D100)."""
+    """The desk's wording linter (world/wording.py: advice, opening calls and forecasts, ranking) on every string of the card, and the causal and figure checks on the model's own sentences (D100)."""
     texts = strings(card)
     probs: List[Dict[str, str]] = []
     for t in texts:
@@ -358,7 +359,7 @@ def event_block(event: Mapping[str, Any]) -> Dict[str, Any]:
     meta = next((e for e in ED.EVENT_TYPES if e["code"] == t), None)
     mag = event.get("magnitude") or {}
     if isinstance(mag, (str, bytes)):
-        mag = orjson.loads(mag)
+        mag = jsonx.loads(mag)
     f = mag.get("factor") or None
     nov = event.get("novelty") or "new"
     return {"type": t, "name": meta["name"] if meta else "No event type", "family": meta["family"] if meta else "",
@@ -586,11 +587,11 @@ async def write(conn: Any, story: Mapping[str, Any], event: Mapping[str, Any], e
         "INSERT INTO impact_cards (story_id, story_version, engine_version, provider, prompt_hash, evidence_ids, evidence, answer, output, lint, "
         "lint_ok, tier, top_tier, status, reason, calls, tokens) VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9::jsonb, $10::jsonb, $11, "
         "$12, $13, $14, $15, $16, $17::jsonb) ON CONFLICT (story_id, story_version, engine_version, prompt_hash) DO NOTHING RETURNING id",
-        int(story["id"]), int(story["version"]), ENGINE, getattr(res, "provider", None), prompt_hash(p), ev.ids(), orjson.dumps(ev.as_json()).decode(),
-        orjson.dumps(out.answer).decode() if out.answer is not None else None, orjson.dumps(out.output).decode(), orjson.dumps(out.lint).decode(),
+        int(story["id"]), int(story["version"]), ENGINE, getattr(res, "provider", None), prompt_hash(p), ev.ids(), jsonx.dumps(ev.as_json()).decode(),
+        jsonx.dumps(out.answer).decode() if out.answer is not None else None, jsonx.dumps(out.output).decode(), jsonx.dumps(out.lint).decode(),
         bool(out.lint["ok"]) or out.status == "insufficient", out.output.get("tier") if out.output.get("state") == "card" else None,
         bool(event.get("top_tier")), out.status, out.reason[:600], int((getattr(res, "tokens", None) or {}).get("calls", 0) or 0),
-        orjson.dumps(getattr(res, "tokens", None) or {}).decode())
+        jsonx.dumps(getattr(res, "tokens", None) or {}).decode())
 
 
 Ask = Callable[[str, Prompt, validators.Spec], Awaitable[Any]]
@@ -602,7 +603,7 @@ async def make_card(conn: Any, story: Mapping[str, Any], event: Mapping[str, Any
     the spend guard refused the call (tried again next run)."""
     mag = event.get("magnitude") or {}
     if isinstance(mag, (str, bytes)):
-        mag = orjson.loads(mag)
+        mag = jsonx.loads(mag)
     sign, move = move_of(str(story.get("title") or ""), drivers, mag)
     ev = await gather(conn, story, event, drivers, library, sign, cache)
     if not ev.rules:
@@ -678,7 +679,7 @@ def reader_view(row: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
         return None
     st = row["status"]
     out = row["output"]
-    out = orjson.loads(out) if isinstance(out, (str, bytes)) else dict(out)
+    out = jsonx.loads(out) if isinstance(out, (str, bytes)) else dict(out)
     if st == "insufficient":
         return out
     if st not in ("published", "approved"):

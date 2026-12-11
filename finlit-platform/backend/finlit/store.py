@@ -22,7 +22,7 @@ from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Tup
 import asyncpg
 import os
 
-import orjson
+from . import jsonx
 import redis.asyncio as aioredis
 
 from .snapshot import SNAPSHOT_VERSION
@@ -116,7 +116,7 @@ return 1
 
 
 def dumps(value: Any) -> bytes:
-    return orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS | orjson.OPT_SERIALIZE_NUMPY)
+    return jsonx.dumps(value, option=jsonx.OPT_NON_STR_KEYS | jsonx.OPT_SERIALIZE_NUMPY)
 
 
 def etag_for(body: bytes) -> str:
@@ -524,7 +524,7 @@ class Store:
             return
         try:
             if all(k in sections for k in INPUT_SECTIONS):
-                packed = zlib.compress(orjson.dumps({k: cut_input(k, sections[k]) for k in INPUT_SECTIONS}), 6)
+                packed = zlib.compress(jsonx.dumps({k: cut_input(k, sections[k]) for k in INPUT_SECTIONS}), 6)
                 await self.redis.set(inputs_key(symbol, statement), packed, ex=INPUT_TTL)
                 await self.redis.delete(QUOTE_SYMBOLS_KEY)   # a company that was not being quoted may be now
             else:
@@ -537,12 +537,12 @@ class Store:
         try:
             raw = await self.redis.get(QUOTE_SYMBOLS_KEY)
             if raw:
-                return [(s, st) for s, st in orjson.loads(raw)]
+                return [(s, st) for s, st in jsonx.loads(raw)]
         except Exception:
             pass
         items = await self.snapshot_symbols()
         try:
-            await self.redis.set(QUOTE_SYMBOLS_KEY, orjson.dumps(items), ex=QUOTE_SYMBOLS_TTL)
+            await self.redis.set(QUOTE_SYMBOLS_KEY, jsonx.dumps(items), ex=QUOTE_SYMBOLS_TTL)
         except Exception:
             pass
         return items
@@ -561,7 +561,7 @@ class Store:
         miss = []
         for p, h in zip(pairs, hits):
             try:
-                out[p] = orjson.loads(zlib.decompress(h)) if h else None  # type: ignore[assignment]
+                out[p] = jsonx.loads(zlib.decompress(h)) if h else None  # type: ignore[assignment]
             except Exception:
                 out[p] = None  # type: ignore[assignment]
             if out[p] is None:
@@ -576,11 +576,11 @@ class Store:
                     "WHERE (symbol, statement) IN (SELECT * FROM unnest($1::text[], $2::text[])) AND section = ANY($3::text[])) x",
                     [s for s, _ in miss], [st for _, st in miss], list(INPUT_SECTIONS))
             for r in rows:
-                grouped.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = orjson.loads(r["body"])
+                grouped.setdefault((r["symbol"], r["statement"]), {})[r["section"]] = jsonx.loads(r["body"])
             for p, sec in grouped.items():
                 out[p] = sec
                 try:
-                    await self.redis.set(inputs_key(*p), zlib.compress(orjson.dumps(sec), 6), ex=INPUT_TTL)
+                    await self.redis.set(inputs_key(*p), zlib.compress(jsonx.dumps(sec), 6), ex=INPUT_TTL)
                 except Exception:
                     pass
         return out
@@ -602,7 +602,7 @@ class Store:
 
     async def _upsert_score(self, conn, row: dict):
         vals = [row.get(c) for c in SCORE_COLUMNS]
-        vals[-1] = orjson.dumps(vals[-1]).decode() if vals[-1] else None
+        vals[-1] = jsonx.dumps(vals[-1]).decode() if vals[-1] else None
         await conn.execute(SCORE_UPSERT, *vals)
         if row.get("overall") is not None:
             await conn.execute(
@@ -933,7 +933,7 @@ class Store:
         def load(v):
             if isinstance(v, str):
                 try:
-                    return orjson.loads(v)
+                    return jsonx.loads(v)
                 except ValueError:
                     return {}
             return v or {}

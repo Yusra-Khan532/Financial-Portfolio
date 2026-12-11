@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, ValidationError
@@ -360,7 +360,7 @@ def _sem() -> asyncio.Semaphore:
 
 
 def _json(body: Dict[str, Any], status: int = 200, extra: Optional[Dict[str, str]] = None) -> Response:
-    return Response(content=orjson.dumps(body), status_code=status, media_type="application/json", headers={**NO_STORE, **(extra or {})})
+    return Response(content=jsonx.dumps(body), status_code=status, media_type="application/json", headers={**NO_STORE, **(extra or {})})
 
 
 def _invalid(field: str, detail: str) -> Response:
@@ -430,7 +430,7 @@ async def timemachine(request: Request, ctx: Ctx = Depends(lab_ctx)):
     except Exception:
         hit = None
     if hit:
-        return _json({**orjson.loads(hit), "cached": True})
+        return _json({**jsonx.loads(hit), "cached": True})
     limited = await _limit(request, ctx)
     if limited is not None:
         return limited
@@ -445,7 +445,7 @@ async def timemachine(request: Request, ctx: Ctx = Depends(lab_ctx)):
         sem.release()
     out["name"] = meta.get("name") or plan.symbol
     try:
-        await redis.set(CACHE_KEY + digest, orjson.dumps(out), ex=CACHE_TTL)
+        await redis.set(CACHE_KEY + digest, jsonx.dumps(out), ex=CACHE_TTL)
     except Exception:
         log.warning("timemachine: the result could not be kept in Redis")
     return _json({**out, "cached": False})

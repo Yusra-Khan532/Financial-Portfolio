@@ -36,8 +36,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 from zoneinfo import ZoneInfo
 
-import orjson
-
+from .. import jsonx
 from ..ai import validators
 from ..ai.clients import Prompt
 from . import classify_data as CD
@@ -485,7 +484,7 @@ def gold_labels(path: Any = None) -> Dict[str, str]:
 
 
 def recorded(path: Any = None) -> Dict[str, Any]:
-    return orjson.loads((path or RECORDED).read_bytes())
+    return jsonx.loads((path or RECORDED).read_bytes())
 
 
 def replay(answers: Mapping[str, Mapping[str, Any]], provider: str = "recorded") -> Ask:
@@ -495,7 +494,7 @@ def replay(answers: Mapping[str, Mapping[str, Any]], provider: str = "recorded")
 
     async def ask(task: str, prompt: Prompt, sp: validators.Spec) -> Any:
         ids = re.findall(r"^id (\S+):", prompt.user, re.M)
-        text = orjson.dumps({"stories": [{"id": i, **answers[i]} for i in ids if i in answers]}).decode()
+        text = jsonx.dumps({"stories": [{"id": i, **answers[i]} for i in ids if i in answers]}).decode()
         checked = validators.check(text, sp)
         if checked.problems:
             return facts_only(task, {}, [{"provider": provider, "outcome": "invalid", "detail": "; ".join(checked.problems)[:300]}], checked.problems)
@@ -687,7 +686,7 @@ async def run(store: Any, max_minutes: float = 4.0, now: Optional[datetime] = No
                     out["top"] += int(g.top)
                     rows.append((int(s["id"]), int(s["version"]), CD.VERSION, ev.method, ev.provider, ev.prompt_hash, ev.type,
                                  str((TYPES.get(ev.type) or {}).get("family") or ""), ev.confidence, actors, places, subjects, ev.dropped[:24], facs,
-                                 orjson.dumps(mag).decode(), ev.type in CD.SCHEDULED, nov, india, rel, g.gated, g.top, orjson.dumps(gd).decode(), tries, now))
+                                 jsonx.dumps(mag).decode(), ev.type in CD.SCHEDULED, nov, india, rel, g.gated, g.top, jsonx.dumps(gd).decode(), tries, now))
                 async with conn.transaction():
                     await conn.executemany(_UPSERT, rows)
         # the cards that are due (this run's gated stories and earlier ones still without a card)
@@ -728,8 +727,8 @@ async def run(store: Any, max_minutes: float = 4.0, now: Optional[datetime] = No
         await conn.execute("INSERT INTO world_classify_runs (run_at, status, waiting, engine, stories, by_rules, by_router, rules_only, dropped_ids, gated, "
                            "cards, calls, ms) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, $12::jsonb, $13)",
                            now, out["status"], out["waiting"][:300], CD.VERSION, out["stories"], out["rules"], out["router"], out["rulesOnly"],
-                           out["dropped"], out["gated"], orjson.dumps(out["cards"]).decode(), orjson.dumps(out["calls"]).decode(), out["ms"])
-        await conn.execute("DELETE FROM world_classify_runs WHERE run_at < $1::timestamptz - interval '90 days'", now)
+                           out["dropped"], out["gated"], jsonx.dumps(out["cards"]).decode(), jsonx.dumps(out["calls"]).decode(), out["ms"])
+        # the 90-day retention of these runs is enforced nightly by world/retention.py (Part 16, D108), not on every run
         await conn.execute("INSERT INTO world_meta (key, value, updated_at) VALUES ($1, $2, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, "
                            "updated_at = now()", CD.RUN_META, now.isoformat())
     if sum(v for k, v in out["cards"].items() if k not in ("no_rule", "waiting")):
@@ -773,5 +772,5 @@ async def record_gold(store: Any, path: Any = None) -> Dict[str, Any]:
         return {"status": "waiting", "why": st["waiting"] or "no answer", "recorded": 0}
     doc = {"version": gold.VERSION, "engine": CD.VERSION, "how": f"Recorded through the AI router from provider {provider['id']} on "
            f"{datetime.now(timezone.utc).date().isoformat()} (world-classify-record).", "answers": got}
-    (path or RECORDED).write_text(orjson.dumps(doc, option=orjson.OPT_INDENT_2).decode() + "\n", encoding="utf-8")
+    (path or RECORDED).write_text(jsonx.dumps(doc, option=jsonx.OPT_INDENT_2).decode() + "\n", encoding="utf-8")
     return {"status": "ok", "recorded": len(got), "provider": provider["id"], "calls": st["calls"]}

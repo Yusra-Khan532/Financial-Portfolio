@@ -9,9 +9,11 @@ import { COMPANY } from "../content/site";
 import { fmtDate, fmtDateTime } from "../lib/format";
 import { useDocTitle } from "../lib/title";
 import {
-  PARTS, PART_LINE, PART_NAME, hoursText, labellerLine, laneState, scoreLine, share, shownScore, useMethodology,
+  PARTS, PART_LINE, PART_NAME, V2_LINE, V2_NAME, V2_PARTS, hoursText, labellerLine, laneState, scoreLine, share, shownScore, useMethodology,
+  v2Figures, v2Floor, v2Shown,
   type Correction, type GoldSummary, type LaneState, type Methodology,
 } from "../lib/worldQuality";
+import { FIXED_DISCLAIMER } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 import "../styles/world-quality.css";
 
@@ -48,7 +50,28 @@ function Lanes({ m }: { m: Methodology }) {
   );
 }
 
-function Gold({ g }: { g: GoldSummary }) {
+/** Part 16 (D107): the impact engine v2's scores on the gold set, a public metric shown only when the server sends it (world_public_metrics). */
+function V2Scores({ g, adminOnly }: { g: GoldSummary; adminOnly?: boolean }) {
+  const v = v2Shown(g);
+  if (!v) return null;
+  return (
+    <div className="wq-v2" data-testid="wq-v2">
+      <h3 className="wq-h3" id="wq-v2-h">The impact engine v2 on the same stories</h3>
+      {adminOnly && <p className="wq-note" role="note">Shown to administrators only: the world_public_metrics switch in the Console is off, so visitors do not see this part.</p>}
+      <div className="wq-scores">
+        {V2_PARTS.filter((p) => v.scores[p]).map((p) => (
+          <article key={p} className="wq-score" aria-labelledby={`wq-v2-${p}`}>
+            <h3 id={`wq-v2-${p}`}>{V2_NAME[p]}</h3>
+            <dl>{v2Figures(p, v.scores[p]!).map(([k, val]) => <div key={k}><dt>{k}</dt><dd>{val}</dd></div>)}</dl>
+            <p>{V2_LINE[p]}.</p>
+            {v.floors[p] && <p className="wq-floor">{v2Floor(p, v.floors[p])}</p>}
+          </article>))}
+      </div>
+    </div>
+  );
+}
+
+function Gold({ g, adminOnly }: { g: GoldSummary; adminOnly?: boolean }) {
   const s = shownScore(g);
   const second = g.second;
   return (
@@ -77,6 +100,7 @@ function Gold({ g }: { g: GoldSummary }) {
             </article>);
         })}
       </div>
+      <V2Scores g={g} adminOnly={adminOnly} />
       <h3 className="wq-h3">Who labelled it</h3>
       <p>Every first label was machine-written by an AI coding session working on the desk's build tasks, not by a person, using the written rules in the file: drivers{" "}
         {labellerLine(g.labellers.drivers)}; names {labellerLine(g.labellers.entities)}; India {labellerLine(g.labellers.india)}. The name labels began from
@@ -160,7 +184,7 @@ export function WorldMethodologyPage() {
             <div className="wd-main">
               <How />
               <Lanes m={m} />
-              <Gold g={m.gold} />
+              <Gold g={m.gold} adminOnly={m.publicMetrics?.adminOnly} />
               <Corrections list={m.corrections} />
             </div>
             <aside className="wd-side">
@@ -183,7 +207,7 @@ export function WorldMethodologyPage() {
                 <p>If a story, a tag, a link or a figure on the Global Desk is wrong, write to us with the page and what you saw. A confirmed mistake is corrected and logged here.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Global Desk: a correction")}`}>{COMPANY.email}</a>
               </section>
-              <p className="wd-disc">Page as of {fmtDateTime(m.asOf)}. Describes how FinLit's Global Desk works; it is not a recommendation. Information only, not investment advice.</p>
+              <p className="wd-disc">Page as of {fmtDateTime(m.asOf)}. Describes how FinLit's Global Desk works; it is not a recommendation. {FIXED_DISCLAIMER}</p>
             </aside>
           </div>)}
     </div>

@@ -29,9 +29,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
 
-import orjson
-
-from ..wording import problems as wording
+from .. import jsonx
+from .wording import check as _check
+from .wording import problems as wording   # Part 0's advice words on the company's own quoted words (Part 13a)
 
 log = logging.getLogger("finlit.world.exposure")
 
@@ -303,8 +303,8 @@ def problems(row: Dict[str, Any], *, now: Optional[datetime] = None) -> List[str
     note = clean(row.get("note"))
     if len(note) > NOTE_MAX:
         out.append(f"The note is at most {NOTE_MAX} characters.")
-    elif note and wording(note):
-        out.append("The note reads as advice: " + "; ".join(wording(note)))
+    elif note and _check(note, "desk"):   # FinLit's own note: the desk's full rules (Part 16)
+        out.append("The note reads as advice: " + "; ".join(_check(note, "desk")))
     c = row.get("confidence")
     if c is not None and not (isinstance(c, (int, float)) and 0 <= c <= 1):
         out.append("Confidence is between 0 and 1.")
@@ -373,7 +373,7 @@ def resolve_defaults(rows: Sequence[Dict[str, Any]], *, sector: str = "", indust
 
 
 def _stamp(rows: List[Dict[str, Any]]) -> str:
-    body = orjson.dumps(rows, option=orjson.OPT_SORT_KEYS)
+    body = jsonx.dumps(rows, option=jsonx.OPT_SORT_KEYS)
     return "1:" + hashlib.sha1(body, usedforsecurity=False).hexdigest()[:16]     # a change stamp, not security
 
 
@@ -387,8 +387,8 @@ def _snap(r: Any) -> Dict[str, Any]:
 
 async def write_change(conn, exposure_id: int, action: str, old: Any, new: Any, actor: str, reason: str = "") -> None:
     await conn.execute("INSERT INTO company_exposure_changes (exposure_id, action, old, new, reason, actor) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5, $6)",
-                       exposure_id, action, orjson.dumps(_snap(old)).decode() if old is not None else None,
-                       orjson.dumps(_snap(new)).decode() if new is not None else None, reason[:300], actor[:200])
+                       exposure_id, action, jsonx.dumps(_snap(old)).decode() if old is not None else None,
+                       jsonx.dumps(_snap(new)).decode() if new is not None else None, reason[:300], actor[:200])
 
 
 async def sync_seed(pool, table: Optional[dict] = None) -> int:

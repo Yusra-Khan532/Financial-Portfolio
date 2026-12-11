@@ -24,8 +24,7 @@ import time
 from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-import orjson
-
+from . import jsonx
 from . import scorelive, snapshot, wake
 from .calendars import why as fail_reason
 from .config import Settings, get_settings
@@ -422,7 +421,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         cached = await store.get_section(symbol, statement, "summary")
         if not cached:
             return
-        summary = orjson.loads(cached[0])
+        summary = jsonx.loads(cached[0])
         old = summary.get("quote") or {}
         live = batch.get(symbol)
         if live is not None:
@@ -571,7 +570,7 @@ async def _usable_report(store: Store, symbol: str, statement: str) -> bool:
         hit = await store.get_section(symbol, statement, "summary")
         if hit is None:
             return False
-        meta = orjson.loads(hit[0])
+        meta = jsonx.loads(hit[0])
         return bool((meta.get("quote") or {}).get("price")) and int((meta.get("meta") or {}).get("version") or 0) >= snapshot.SNAPSHOT_VERSION and not (meta.get("meta") or {}).get("partial")
     except Exception:
         return False
@@ -998,8 +997,8 @@ def result_failure_reason(r: dict) -> str:
 async def note_result_failure(store: Store, symbol: str, status: str, reason: str) -> None:
     try:
         raw = await store.redis.hget(FAIL_KEY, symbol)
-        attempts = (orjson.loads(raw).get("attempts", 0) if raw else 0) + 1
-        await store.redis.hset(FAIL_KEY, symbol, orjson.dumps({"status": status, "reason": reason, "attempts": attempts, "at": time.time()}).decode())
+        attempts = (jsonx.loads(raw).get("attempts", 0) if raw else 0) + 1
+        await store.redis.hset(FAIL_KEY, symbol, jsonx.dumps({"status": status, "reason": reason, "attempts": attempts, "at": time.time()}).decode())
         await store.redis.expire(FAIL_KEY, FAIL_TTL_S)
         if status != "rejected" or attempts <= QUALITY_RETRIES:
             await store.redis.delete(f"results:try:{symbol}")   # asked again on the next run, not after the usual wait
@@ -1747,6 +1746,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result = await world_gold.check(store)
             except Exception as e:      # the database itself; no outside service is asked
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            # Global Desk Part 16 (D108): the nightly housekeeping, the desk's retention (world/retention.py). Its own failures are reported,
+            # never the job's: the gold check is the job's work.
+            from .world import retention as world_retention
+            try:
+                result["housekeeping"] = await world_retention.prune(store.pool)
+            except Exception as e:      # nosec B110 - reported in the run, the job's status stays the gold check's
+                result["housekeeping"] = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:200]}
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1

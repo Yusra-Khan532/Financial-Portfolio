@@ -31,7 +31,7 @@ import zlib
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
@@ -155,8 +155,8 @@ async def load_batch(store, symbols: List[str]) -> Dict[str, Tuple[Dict[str, lis
     daily: Dict[str, Any] = {}
     for r in snaps:
         try:
-            daily[r["symbol"]] = (orjson.loads(r["body"]) or {}).get("daily")
-        except (orjson.JSONDecodeError, AttributeError):
+            daily[r["symbol"]] = (jsonx.loads(r["body"]) or {}).get("daily")
+        except (jsonx.JSONDecodeError, AttributeError):
             daily[r["symbol"]] = None
     rows: Dict[str, List[dict]] = {}
     for r in recs:
@@ -177,7 +177,7 @@ async def nifty(store, settings=None) -> Optional[Dict[str, float]]:
     try:
         raw = await store.redis.get("idx:px:NIF50")
         if raw:
-            rows = indices.shape_levels(orjson.loads(raw).get("v"), 10)["rows"]
+            rows = indices.shape_levels(jsonx.loads(raw).get("v"), 10)["rows"]
             got = {r["d"]: float(r["c"]) for r in rows}
             if got:
                 return got
@@ -313,7 +313,7 @@ def mark_new(result: Dict[str, Any], history: List[dict]) -> List[dict]:
 
 async def _get(store, key: str) -> Any:
     raw = await store.redis.get(key)
-    return orjson.loads(zlib.decompress(raw)) if raw else None
+    return jsonx.loads(zlib.decompress(raw)) if raw else None
 
 
 async def save(store, result: Dict[str, Any]) -> Dict[str, Any]:
@@ -324,8 +324,8 @@ async def save(store, result: Dict[str, Any]) -> Dict[str, Any]:
         log.warning("lab scanner: history not read (%s)", type(exc).__name__)
         history = []
     history = mark_new(result, history)
-    await store.redis.set(HISTORY_KEY, zlib.compress(orjson.dumps(history), 6), ex=HISTORY_TTL)
-    await store.redis.set(LATEST_KEY, zlib.compress(orjson.dumps(result), 6), ex=LATEST_TTL)
+    await store.redis.set(HISTORY_KEY, zlib.compress(jsonx.dumps(history), 6), ex=HISTORY_TTL)
+    await store.redis.set(LATEST_KEY, zlib.compress(jsonx.dumps(result), 6), ex=LATEST_TTL)
     return result
 
 
@@ -381,7 +381,7 @@ def answer(got: Optional[Dict[str, Any]]) -> Dict[str, Any]:
 @router.get("/api/lab/scanner")
 async def setup_scanner(request: Request, ctx: Ctx = Depends(lab_ctx)) -> Response:
     got = await latest(request.app.state.store)
-    return Response(content=orjson.dumps(answer(got)), media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(answer(got)), media_type="application/json", headers=NO_STORE)
 
 
 def words(x: Any) -> Iterable[str]:

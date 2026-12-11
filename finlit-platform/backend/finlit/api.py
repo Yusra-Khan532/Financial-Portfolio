@@ -18,7 +18,7 @@ from datetime import datetime
 from contextlib import asynccontextmanager
 from typing import Optional
 
-import orjson
+from . import jsonx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -285,7 +285,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
             out.append(r)
         out = redact_universe(out, level, showcase)
-        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
+        body = jsonx.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
         try:
             await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
@@ -698,7 +698,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         """True for a stored summary that is unusable (no price) or built by older code, and a rebuild has just been queued or is under way.
         False once the rebuild has been tried and the stored report is all that exists, so a company the provider has no price for still opens."""
         try:
-            meta = orjson.loads(body)
+            meta = jsonx.loads(body)
             price = (meta.get("quote") or {}).get("price")
             stale = price in (None, 0) or int((meta.get("meta") or {}).get("version") or 0) < SNAPSHOT_VERSION
         except Exception:
@@ -741,11 +741,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if not code:
             return hit
         try:
-            body = orjson.loads(hit[0])
+            body = jsonx.loads(hit[0])
             body.setdefault("meta", {})["isin"] = code
         except Exception:
             return hit
-        return orjson.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        return jsonx.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     @app.get("/api/stocks/{symbol}")
     async def summary(request: Request, symbol: str, statement: str = Query("consolidated")):
@@ -802,7 +802,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = None
         if body is None:
             from .dhan import instrument_rows, trading_facts
-            body = orjson.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
+            body = jsonx.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
             try:
                 await redis.set(key, body, ex=1800)
             except Exception:
@@ -851,7 +851,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     def without_retired(name: str, hit):
         """Task #283 PR C: the stored section without the retired FinLit IQ (for every plan); the stored report itself is left as the IQ job wrote it."""
         try:
-            body = orjson.dumps(strip_retired_score(name, orjson.loads(hit[0])))
+            body = jsonx.dumps(strip_retired_score(name, jsonx.loads(hit[0])))
         except Exception:
             return hit
         return body, '"' + hashlib.sha1(f"{hit[1]}|noiq".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
@@ -863,12 +863,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         section as before (the page then says the figures could not be loaded)."""
         ctx = await current(request)
         try:
-            body = await peer_scores.augment(app.state.store, orjson.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
-            content = orjson.dumps(body)
+            body = await peer_scores.augment(app.state.store, jsonx.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
+            content = jsonx.dumps(body)
         except Exception:
             logging.getLogger("finlit.api").exception("peers: figures and Prism scores not read")
             try:      # the stored section as before, saying why its figures and scores are blank
-                content = orjson.dumps({**orjson.loads(hit[0]), "figures": None, "prism": None,
+                content = jsonx.dumps({**jsonx.loads(hit[0]), "figures": None, "prism": None,
                                         "scoresError": "The peers' figures and FinLit Prism scores could not be read just now. Try again in a moment."})
             except (ValueError, TypeError):   # a stored section that is not a JSON object: serve it exactly as stored
                 content = hit[0]
@@ -903,7 +903,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         except Exception:
             body = None
         if body is None:
-            body = orjson.dumps(redact_section(name, orjson.loads(hit[0]), plan))
+            body = jsonx.dumps(redact_section(name, jsonx.loads(hit[0]), plan))
             try:
                 await redis.set(key, body, ex=3600)
             except Exception:

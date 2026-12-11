@@ -22,11 +22,12 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from ..auth.routes import fail
-from .betas_api import CACHE_SECONDS, HEADERS, _fmt_day, _gate
+from . import flags
+from .betas_api import CACHE_SECONDS, HELD, HEADERS, _fmt_day, _gate
 from .offload import analogs as A
 
 router = APIRouter(prefix="/api/world")
@@ -120,7 +121,7 @@ def _d(x: Optional[date]) -> Optional[str]:
 
 
 def _snap(s: Dict[str, Any]) -> Dict[str, Any]:
-    meta = s["meta"] if isinstance(s["meta"], dict) else orjson.loads(s["meta"])
+    meta = s["meta"] if isinstance(s["meta"], dict) else jsonx.loads(s["meta"])
     return {"snapshotId": s["snapshot_id"], "asOf": s["as_of"].isoformat(), "scope": s["scope"], "methodVersion": s["method_version"],
             "computedAt": s["completed_at"].isoformat() if s["completed_at"] else None, "episodes": s["episodes"], "events": s["events"],
             "sectors": s["sectors"], "benchmark": meta.get("benchmark"), "placeboDraws": meta.get("placeboDraws"),
@@ -212,7 +213,9 @@ async def analogs_view(conn, trigger: Optional[str], sector: Optional[str], hori
     return {**base, "snapshot": snap, "triggers": trigs, "rows": rows, **extra}
 
 
-async def events_view(conn, kind: Optional[str], sector: Optional[str]) -> Dict[str, Any]:
+async def events_view(conn, kind: Optional[str], sector: Optional[str], companies: bool = True) -> Dict[str, Any]:
+    """companies: False while the world_company_stats switch is off for this caller (Part 16, D106): the pooled "named companies" rows are left
+    out and each company's own event keeps its date, item and source but not its figures (beta, CARs)."""
     s = await conn.fetchrow(NEWEST)
     base = {"caption": CAPTION, "disclaimer": EVENT_DISCLAIMER, "method": list(EVENT_METHOD), "windows": list(A.WINDOWS), "minN": A.MIN_N,
             "estimation": {"sessions": A.EST_LEN, "gap": A.EST_GAP, "min": A.EST_MIN}}
@@ -235,6 +238,8 @@ async def events_view(conn, kind: Optional[str], sector: Optional[str]) -> Dict[
         for r in await conn.fetch("SELECT * FROM event_study_stats WHERE snapshot_id = $1 AND event_kind = $2 AND ($3::text IS NULL OR entity = $3) "
                                   "ORDER BY entity_type DESC, entity, win", s["snapshot_id"], kind, sector):
             r = dict(r)
+            if r["entity_type"] == "stocks" and not companies:
+                continue
             name = "the named companies" if r["entity_type"] == "stocks" else names.get(r["entity"], r["entity"])
             rows.append({"kind": r["event_kind"], "entityType": r["entity_type"], "entity": r["entity"], "name": name, "window": r["win"],
                          "status": r["status"], "n": r["n"], "nNeeded": A.MIN_N, "meanCar": r["mean_car"], "medianCar": r["median_car"],
@@ -252,7 +257,12 @@ async def events_view(conn, kind: Optional[str], sector: Optional[str]) -> Dict[
                            "status": r["status"], "merged": r["merged"], "beta": r["beta"], "estimationSessions": r["est_n"],
                            "car": {"0_1": r["car_0_1"], "0_5": r["car_0_5"], "m1_5": r["car_m1_5"]},
                            "title": r["title"], "url": r["url"], "source": r["source_id"], "sourceName": r["source_name"], "credit": r["attribution"]})
-    return {**base, "snapshot": snap, "kinds": kinds, "rows": rows, "events": events}
+            if r["entity_type"] == "stock" and not companies:
+                events[-1].update(beta=None, estimationSessions=None, car={"0_1": None, "0_5": None, "m1_5": None}, held=HELD)
+    out = {**base, "snapshot": snap, "kinds": kinds, "rows": rows, "events": events}
+    if not companies:
+        out["companyStats"] = {"shown": False, "why": HELD}
+    return out
 
 
 async def _cached(request: Request, key_tail: str, build) -> Response:
@@ -267,7 +277,7 @@ async def _cached(request: Request, key_tail: str, build) -> Response:
         if raw:
             return Response(content=raw, media_type="application/json", headers=HEADERS)
         body = await build(conn)
-    raw = orjson.dumps(body)
+    raw = jsonx.dumps(body)
     try:
         await store.redis.set(key, raw, ex=CACHE_SECONDS)
     except Exception:   # nosec B110 - the cache is a convenience
@@ -294,4 +304,5 @@ async def events(request: Request, kind: str = "", sector: str = "") -> Response
         raise fail(400, "bad_kind", "No such event kind.")
     if sector and not SECTOR.match(sector):
         raise fail(400, "bad_sector", "sector is a FinLit sector code.")
-    return await _cached(request, f"e:{kind}:{sector}", lambda conn: events_view(conn, kind or None, sector or None))
+    companies = await flags.company_stats_shown(request)   # Part 16: company figures only once world_company_stats is on (administrators always)
+    return await _cached(request, f"e:{kind}:{sector}:c{int(companies)}", lambda conn: events_view(conn, kind or None, sector or None, companies))

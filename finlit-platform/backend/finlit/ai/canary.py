@@ -19,8 +19,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Mapping, Optional
 
-import orjson
-
+from .. import jsonx
 from . import clients, providers, validators
 from .clients import Prompt, ProviderError, QuotaError
 from .quota import Quota
@@ -122,7 +121,7 @@ async def _record(pool, provider_id: Optional[str], result: Optional[Dict[str, A
     async with pool.acquire() as conn:
         await conn.execute("INSERT INTO ai_canary_runs (provider_id, score, passed, total, demoted, note, detail) VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)",
                            provider_id, (result or {}).get("score"), (result or {}).get("passed"), (result or {}).get("total"), demoted, note[:300],
-                           orjson.dumps((result or {}).get("detail") or []).decode())
+                           jsonx.dumps((result or {}).get("detail") or []).decode())
 
 
 async def run(store: Any, max_minutes: float = 4.0, http: Any = None, env: Optional[Mapping[str, str]] = None,

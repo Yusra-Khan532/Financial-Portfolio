@@ -14,6 +14,7 @@ import { plansFromText } from "../../lib/planNames";
 import {
   filingHref, filingWords, impactWhen, type ImpactEvent, type ImpactLock, type ImpactV2, type ImpactV2Card, type ImpactV2Company, type ImpactV2Sector,
 } from "../../lib/worldImpact";
+import { withFixed } from "../../lib/pageDisclaimer";
 import "../../styles/world-impact.css";
 
 type H = "h2" | "h3" | "h4" | "h5";
@@ -134,7 +135,7 @@ function Card({ v, h }: { v: ImpactV2Card; h: H }) {
       <ul className="wim-cav">{v.caveats.filter(Boolean).map((c) => <li key={c}>{c}</li>)}</ul>
       <p className="wim-asof">
         {written ? `Written on ${written}` : ""}{reviewed ? ` · reviewed by the FinLit team on ${reviewed}` : ""}{written || reviewed ? ". " : ""}
-        {v.disclaimer} <Link to="/world/methodology#impact-card">How the cards are checked</Link>
+        {withFixed(v.disclaimer)} <Link to="/world/methodology#impact-card">How the cards are checked</Link>
       </p>
     </>
   );

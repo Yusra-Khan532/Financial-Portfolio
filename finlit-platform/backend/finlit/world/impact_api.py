@@ -23,18 +23,23 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
-import orjson
+from .. import jsonx
 from fastapi import APIRouter, Request, Response
 
 from .. import taxonomy as tx
 from ..auth.routes import fail
 from ..auth.service import current
-from ..wording import problems as wording_problems
 from . import impact as I
 from . import impact_v2 as V2
 from . import tag_data as T
 from .api import desk_on
 from .channels_api import CLOSED, lib
+from .wording import check as _check   # Part 16: the desk's one wording module
+
+
+def wording_problems(text: str) -> List[str]:
+    return _check(text, "desk")
+
 
 router = APIRouter(prefix="/api/world")
 
@@ -209,7 +214,7 @@ async def v2_part(store, story_id: int, level: str) -> Optional[Dict[str, Any]]:
     full: Any = None
     try:
         raw = await store.redis.get(key)
-        full = orjson.loads(raw) if raw else None
+        full = jsonx.loads(raw) if raw else None
     except Exception:
         full = None
     if full is None:
@@ -220,7 +225,7 @@ async def v2_part(store, story_id: int, level: str) -> Optional[Dict[str, Any]]:
             I.log.warning("world impact: the v2 card could not be read", exc_info=True)
             return None
         try:
-            await store.redis.set(key, orjson.dumps(full), ex=CACHE_S)
+            await store.redis.set(key, jsonx.dumps(full), ex=CACHE_S)
         except Exception:   # nosec B110 - the cache is a convenience
             pass
     card = full.get("card")
@@ -250,12 +255,12 @@ async def impact_route(story_id: int, request: Request) -> Response:
         out = await card(store, story_id, await lib(request), signed)
         if out is None:
             raise fail(404, "not_found", "No such story.")
-        body = orjson.dumps(out)
+        body = jsonx.dumps(out)
         try:
             await store.redis.set(key, body, ex=CACHE_S)
         except Exception:   # nosec B110 - the cache is a convenience
             pass
     v2 = await v2_part(store, story_id, level)
-    body = orjson.dumps({**orjson.loads(body), "v2": v2})
+    body = jsonx.dumps({**jsonx.loads(body), "v2": v2})
     return Response(content=body, media_type="application/json",
                     headers={"Cache-Control": "private, max-age=60" if on else "private, no-store", "Vary": "Cookie"})

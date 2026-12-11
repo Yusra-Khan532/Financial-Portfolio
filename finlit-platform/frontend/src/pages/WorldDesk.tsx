@@ -19,6 +19,7 @@ import {
   AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
   type DeskCounts, type DeskStory, type ListKey,
 } from "../lib/worldDesk";
+import { withFixed } from "../lib/pageDisclaimer";
 import "../styles/world-desk.css";
 
 const PHONE = "(max-width: 899px)";
@@ -308,7 +309,7 @@ export function WorldDeskPage() {
             <p>{MEDIA_NOTE} {list.data?.note}</p>
             <p>{AI_NOTE}</p>
             <p>Importance is worked out by FinLit from four parts, out of 100: an official release (25), how many outlets carry the story (up to 30), how it touches India through Indian names, India itself and the world drivers (up to 30), and how recent its latest report is (up to 15, halving every 6 hours).</p>
-            <p className="wdk-disc">{DISCLAIMER}</p>
+            <p className="wdk-disc">{withFixed(DISCLAIMER)}</p>
           </footer>
         </>)}
     </div>
