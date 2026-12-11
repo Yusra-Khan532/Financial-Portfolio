@@ -614,3 +614,39 @@
   .fd .fd-gm-cx { grid-template-columns: minmax(0, 1fr); }
   .fd .fd-gm-rg button { padding: 8px 10px; }
 }
+
+/* ---------- Task #616 (pack 11): Index heatmap ---------- */
+.fd .fd-ht-tools { flex-wrap: wrap; justify-content: flex-end; }
+.fd .fd-ht-sel { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 30px 0 12px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-card); font-size: var(--fs-13); }
+.fd .fd-ht-sel small { font-size: var(--fs-12); color: var(--muted); }
+.fd .fd-ht-sel select { appearance: none; border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 600; padding: 7px 0; cursor: pointer; max-width: 190px; field-sizing: content; }   /* as wide as the chosen index, where the browser can */
+.fd .fd-ht-sel select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fd .fd-ht-sel svg { position: absolute; right: 10px; pointer-events: none; color: var(--muted); }
+.fd .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; border-radius: 0; overflow: visible; }
+.fd .fd-ht-grid .fd-ht-tile { min-height: 56px; padding: 8px; border-radius: var(--r-ctl); text-decoration: none; }
+.fd .fd-ht-grid .fd-ht-tile b { font-size: var(--fs-13); }   /* ULTRACEMCO fits a desktop tile whole */
+.fd .fd-ht-hd { display: flex; align-items: center; max-width: 100%; min-width: 0; }   /* the held dot sits beside the name, never inside its cut */
+.fd .fd-ht-hd .fd-ht-dot { flex: none; margin-left: 3px; line-height: 1; }   /* a held POWERGRID● still fits a 112px tile */
+.fd .fd-ht-grid.fd-ht-few { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.fd .fd-ht-dot { margin-left: 5px; font-style: normal; font-size: var(--ui-fs-11); color: var(--gold); }
+.fd .fd-ht-gap { grid-column: 1 / -1; padding: 6px 2px; font-size: var(--fs-13); color: var(--muted); }
+.fd .fd-ht-fewer { margin-top: 8px; font-size: var(--fs-13); }
+.fd .fd-ht-t { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
+.fd .fd-ht-t th, .fd .fd-ht-t td { text-align: left !important; background: transparent; position: static; border-radius: 0; padding: 7px 6px; border-bottom: 1px solid var(--fd-line); white-space: nowrap; }
+.fd .fd-ht-t th { font-size: var(--ui-fs-11-5); font-weight: 600; color: var(--faint); }
+.fd .fd-ht-t td:nth-child(3n+2), .fd .fd-ht-t th:nth-child(3n+2) { text-align: right !important; font-variant-numeric: tabular-nums; }
+.fd .fd-ht-t td:nth-child(3n+1):not(:first-child), .fd .fd-ht-t th:nth-child(3n+1):not(:first-child) { padding-left: 18px; }
+.fd .fd-ht-t tbody tr:last-child td { border-bottom: 0; }
+.fd .fd-ht-t a { color: var(--text); text-decoration: none; }
+.fd .fd-ht-t a:hover { text-decoration: underline; }
+.fd .fd-ht-mb { display: inline-block; height: 8px; border-radius: var(--ui-r-mark); vertical-align: middle; }
+.fd .fd-ht-ft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-top: 12px; font-size: var(--fs-13); color: var(--muted); }
+.fd .fd-ht-lg { display: inline-flex; align-items: center; gap: 3px; font-size: var(--fs-12); white-space: nowrap; }
+.fd .fd-ht-lg i { display: inline-block; width: 14px; height: 9px; border-radius: var(--ui-r-mark); }
+@media (max-width: 759px) {
+  .fd .fd-ht-tools { justify-content: flex-start; }
+  .fd .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 5px; }   /* three across on a phone, so BAJFINANCE shows whole */
+  .fd .fd-ht-grid .fd-ht-tile { min-height: 52px; padding: 7px 8px; }
+  .fd .fd-ht-grid .fd-ht-tile b, .fd .fd-ht-grid .fd-ht-tile em { font-size: var(--fs-12); }
+  .fd .fd-ht-t th:nth-child(3n), .fd .fd-ht-t td:nth-child(3n) { display: none; }   /* a phone keeps the two names and moves; the bars go */
+}
