@@ -102,7 +102,8 @@ function Stack({ parts, label }: { parts: { key: StateKey | "none"; v: number; t
   return <span className="fd-sc-sb" role="img" aria-label={label}>{parts.filter((x) => x.v > 0).map((x) => <i key={x.key} title={x.tip} style={{ flexGrow: x.v, background: x.key === "none" ? "var(--fd-line)" : COLOUR[x.key] }} />)}</span>;
 }
 
-function Things({ items }: { items: PulseInsight[] }) {
+/** "N things to know": a pill that opens the cards (also used by FII / DII flows, pack 09). */
+export function Things({ items }: { items: Pick<PulseInsight, "kind" | "title" | "text">[] }) {
   const [open, setOpen] = useState(false);
   if (!items.length) return null;
   const dot = (k: PulseInsight["kind"]) => (k === "good" ? "var(--gain)" : k === "warning" ? "var(--loss)" : k === "watch" ? COLOUR.sold_off : "var(--muted)");
