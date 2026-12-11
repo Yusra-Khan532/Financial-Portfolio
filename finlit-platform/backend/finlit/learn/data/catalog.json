@@ -1,0 +1,606 @@
+{
+ "note": "Named queries. The page and FinLit AI read the same stored output_json (live_block table). Examples use figures from the 9 Dec preview; \"...\" marks text left out.",
+ "queries": [
+  {
+   "name": "doc_tiles",
+   "params": "{code}",
+   "access": "free",
+   "refresh": "nightly",
+   "reads": "prices, fundamentals, classification",
+   "example": {
+    "companies": 20,
+    "mcap_cr": 3580000,
+    "median_r1": 19.9,
+    "median_val": {
+     "metric": "P/B",
+     "now": 2.1,
+     "p10": 1.6,
+     "p90": 3.2
+    }
+   },
+   "used_in": "T1.glance, T1-M.glance"
+  },
+  {
+   "name": "sector_pulse_state",
+   "params": "{group_code}",
+   "access": "free",
+   "refresh": "after every close",
+   "reads": "Sector Pulse run (/api/sectors rows)",
+   "example": {
+    "state": "washout",
+    "label": "Below trend",
+    "since": "2026-11-23",
+    "stocks_counted": 38,
+    "read_with": null
+   },
+   "used_in": "T1.glance, hub map, entry points"
+  },
+  {
+   "name": "sector_pulse_detail",
+   "params": "{group_code}",
+   "access": "plat",
+   "refresh": "after every close",
+   "reads": "Sector Pulse run",
+   "example": {
+    "above_short": 16,
+    "above_medium": 19,
+    "above_long": 20,
+    "vs_52w_high_pct": -3.8
+   },
+   "used_in": "T1.now"
+  },
+  {
+   "name": "sector_rotation_point",
+   "params": "{industry_code}",
+   "access": "free",
+   "refresh": "weekly run",
+   "reads": "Sector Rotation run",
+   "example": {
+    "quadrant": "Ahead and gaining",
+    "rank": 7,
+    "of": 37,
+    "weeks_in_quadrant": 5
+   },
+   "used_in": "T1.glance"
+  },
+  {
+   "name": "sector_rotation_trail",
+   "params": "{industry_code, weeks:8}",
+   "access": "plat",
+   "refresh": "weekly run",
+   "reads": "Sector Rotation run",
+   "example": {
+    "points": [
+     [
+      3.1,
+      2.0
+     ],
+     [
+      4.2,
+      1.1
+     ]
+    ],
+    "dates": [
+     "2026-10-20",
+     "2026-10-27"
+    ]
+   },
+   "used_in": "T1.now"
+  },
+  {
+   "name": "industry_breadth",
+   "params": "{code}",
+   "access": "paid",
+   "refresh": "nightly",
+   "reads": "prices",
+   "example": {
+    "above_200d": 5,
+    "of": 5,
+    "median_r1": 19.9
+   },
+   "used_in": "T1.now"
+  },
+  {
+   "name": "industry_companies",
+   "params": "{code, sort, limit}",
+   "access": "paid",
+   "refresh": "nightly",
+   "reads": "prices, fundamentals, Prism, peer labels, results",
+   "example": {
+    "rows": [
+     {
+      "symbol": "HDFCBANK",
+      "name": "HDFC Bank",
+      "prism": 59.9,
+      "label": "Laggard",
+      "vs200": 11.9,
+      "pe": 16.7,
+      "roe": 13.3,
+      "q_profit_yoy": 5.6,
+      "mcap_cr": 1316748
+     }
+    ],
+    "more": 15
+   },
+   "used_in": "T1.cos"
+  },
+  {
+   "name": "peer_ranges",
+   "params": "{code, metrics[]}",
+   "access": "paid",
+   "refresh": "nightly",
+   "reads": "fundamentals",
+   "example": {
+    "NIM": [
+     3.0,
+     4.5
+    ],
+    "CASA": [
+     25,
+     45
+    ]
+   },
+   "used_in": "T1.read"
+  },
+  {
+   "name": "results_rollup",
+   "params": "{code, quarter}",
+   "access": "paid",
+   "refresh": "daily in season",
+   "reads": "results tables",
+   "example": {
+    "reviewed": 16,
+    "grew": 14,
+    "median_profit_yoy": 37.2,
+    "median_nii_yoy": 20.0
+   },
+   "used_in": "T1.res, T1-D.num, T2 results season"
+  },
+  {
+   "name": "ownership_shift",
+   "params": "{code, months:12}",
+   "access": "paid",
+   "refresh": "quarterly",
+   "reads": "shareholding filings",
+   "example": {
+    "fii_pct": 39.2,
+    "fii_chg_pts": -2.1,
+    "dii_pct": 40.6,
+    "dii_chg_pts": 2.9,
+    "weighting": "market value"
+   },
+   "used_in": "T1.buy, T1-D.own"
+  },
+  {
+   "name": "superinvestor_moves",
+   "params": "{code}",
+   "access": "paid",
+   "refresh": "quarterly",
+   "reads": "Superinvestor portfolios",
+   "example": {
+    "holding": 4,
+    "latest": [
+     {
+      "investor": "...",
+      "symbol": "FEDERALBNK",
+      "move": "added",
+      "quarter": "Q2 FY27"
+     }
+    ]
+   },
+   "used_in": "T1.buy"
+  },
+  {
+   "name": "fpi_sector_flow",
+   "params": "{nsdl_sector, fortnights:6}",
+   "access": "paid",
+   "refresh": "fortnightly",
+   "reads": "NSDL FPI fortnightly sector data (the NSE sector names)",
+   "example": {
+    "rows": [
+     {
+      "fortnight": "2026-11-16/30",
+      "net_cr": 40216
+     }
+    ],
+    "holding_share_pct": 32.3,
+    "streak": {
+     "side": "buying",
+     "fortnights": 2
+    }
+   },
+   "used_in": "T1.buy, T1-M.money, T1-D.own, B24"
+  },
+  {
+   "name": "order_book",
+   "params": "{code}",
+   "access": "paid",
+   "refresh": "daily (filings)",
+   "reads": "order_book table",
+   "example": {
+    "rows": [
+     {
+      "symbol": "BDL",
+      "amount_cr": 26176,
+      "stated_on": "2026-03-31",
+      "years": 10.7,
+      "source_url": "..."
+     }
+    ]
+   },
+   "used_in": "T1.ob, T1-D.ob, T12"
+  },
+  {
+   "name": "order_wins_recent",
+   "params": "{code|all, days:30}",
+   "access": "paid",
+   "refresh": "daily (filings)",
+   "reads": "order_win table",
+   "example": {
+    "rows": [
+     {
+      "symbol": "GRSE",
+      "amount_cr": 32000,
+      "announced_on": "2026-11-19"
+     }
+    ]
+   },
+   "used_in": "T12"
+  },
+  {
+   "name": "stress_preset",
+   "params": "{code}",
+   "access": "plat",
+   "refresh": "nightly",
+   "reads": "Stress Lab presets on the median company",
+   "example": {
+    "rates_up_1pt": 4,
+    "rates_down_1pt": -6,
+    "demand_down": -9
+   },
+   "used_in": "T1.risk"
+  },
+  {
+   "name": "for_you",
+   "params": "{member_id, code}",
+   "access": "paid",
+   "refresh": "on view",
+   "reads": "portfolio, watchlist, MF look-through",
+   "example": {
+    "holdings": [
+     {
+      "symbol": "HDFCBANK",
+      "qty": 40
+     }
+    ],
+    "watch": [
+     "ICICIBANK"
+    ],
+    "share_of_equity_pct": 14,
+    "funds": [
+     {
+      "name": "...",
+      "share_pct": 22
+     }
+    ]
+   },
+   "used_in": "T1.you, hub For you, entry point 3"
+  },
+  {
+   "name": "doc_changes",
+   "params": "{doc_id, limit:6, since?}",
+   "access": "free",
+   "refresh": "on publish",
+   "reads": "doc_change",
+   "example": {
+    "rows": [
+     {
+      "on": "2026-12-08",
+      "text_md": "...",
+      "new_since_visit": true
+     }
+    ]
+   },
+   "used_in": "section 2 of every doc"
+  },
+  {
+   "name": "doc_sources",
+   "params": "{doc_id}",
+   "access": "free",
+   "refresh": "on publish",
+   "reads": "doc_section.sources",
+   "example": {
+    "rows": [
+     {
+      "publisher": "RBI",
+      "title": "Resolution of the MPC, 2–4 Dec 2026",
+      "url": "...",
+      "date": "2026-12-04"
+     }
+    ]
+   },
+   "used_in": "last section of every doc"
+  },
+  {
+   "name": "doc_calendar",
+   "params": "{doc_id, days:120}",
+   "access": "paid",
+   "refresh": "daily",
+   "reads": "release_calendar, event",
+   "example": {
+    "rows": [
+     {
+      "date": "2027-01-05",
+      "what": "Comments close on the US Section 301 proposal",
+      "confirmed": false
+     }
+    ]
+   },
+   "used_in": "T1-D.cal, T11.cal"
+  },
+  {
+   "name": "series_latest",
+   "params": "{series_id}",
+   "access": "free",
+   "refresh": "on release",
+   "reads": "observation (latest vintage)",
+   "example": {
+    "value": 6.09,
+    "unit": "%",
+    "period": "2026-10",
+    "provisional": true,
+    "previous": 5.54,
+    "year_ago": null,
+    "released": "2026-11-12"
+   },
+   "used_in": "T2.glance, T1.ind, hub tiles"
+  },
+  {
+   "name": "series_history",
+   "params": "{series_id, months:36}",
+   "access": "paid",
+   "refresh": "on release",
+   "reads": "observation",
+   "example": {
+    "rows": [
+     [
+      "2026-03",
+      3.4
+     ],
+     [
+      "2026-10",
+      6.09
+     ]
+    ],
+    "base_year": "2024"
+   },
+   "used_in": "T2.hist"
+  },
+  {
+   "name": "series_breakdown",
+   "params": "{series_id}",
+   "access": "paid",
+   "refresh": "on release",
+   "reads": "observation of component series",
+   "example": {
+    "rows": [
+     {
+      "name": "Food and beverages",
+      "weight": 36.75,
+      "value": 8.51
+     }
+    ]
+   },
+   "used_in": "T2.brk"
+  },
+  {
+   "name": "release_next",
+   "params": "{series_id}",
+   "access": "free",
+   "refresh": "daily",
+   "reads": "release_calendar",
+   "example": {
+    "scheduled_at_ist": "2026-12-14T16:00",
+    "confirmed": true
+   },
+   "used_in": "T2.glance, T2.next"
+  },
+  {
+   "name": "official_projection",
+   "params": "{series_id}",
+   "access": "paid",
+   "refresh": "on release",
+   "reads": "event (MPC, budget)",
+   "example": {
+    "by": "RBI",
+    "date": "2026-12-04",
+    "fy27": 5.3,
+    "q3": 6.3,
+    "q4": 6.1
+   },
+   "used_in": "T2.next, T7"
+  },
+  {
+   "name": "linked_industries",
+   "params": "{doc_id}",
+   "access": "paid",
+   "refresh": "on publish",
+   "reads": "doc links (editorial)",
+   "example": {
+    "rows": [
+     {
+      "doc_id": "A-IN050102002",
+      "how": "Repo-linked loans reprice within months"
+     }
+    ]
+   },
+   "used_in": "T2.sec, T3.sec, T11.sect"
+  },
+  {
+   "name": "econ_tiles",
+   "params": "{}",
+   "access": "free",
+   "refresh": "on release",
+   "reads": "series_latest for the hub set",
+   "example": {
+    "tiles": [
+     {
+      "series_id": "REPO",
+      "value": 6.0
+     }
+    ]
+   },
+   "used_in": "T6, Learn hub"
+  },
+  {
+   "name": "calendar",
+   "params": "{days:7}",
+   "access": "free",
+   "refresh": "daily",
+   "reads": "release_calendar",
+   "example": {
+    "rows": [
+     {
+      "at": "2026-12-14T12:00",
+      "what": "WPI for November",
+      "publisher": "OEA",
+      "confirmed": true
+     }
+    ]
+   },
+   "used_in": "T6, T7, Learn hub"
+  },
+  {
+   "name": "hub_feed",
+   "params": "{since?, limit:8}",
+   "access": "free",
+   "refresh": "on publish",
+   "reads": "doc_change where importance = 1",
+   "example": {
+    "rows": [
+     {
+      "on": "2026-12-08",
+      "doc_id": "A-IN070201",
+      "text_md": "..."
+     }
+    ]
+   },
+   "used_in": "Learn hub, T6"
+  },
+  {
+   "name": "doc_tree",
+   "params": "{level?}",
+   "access": "free",
+   "refresh": "on classification load",
+   "reads": "doc, sector_pulse_state",
+   "example": {
+    "macro": [
+     {
+      "name": "Commodities",
+      "sectors": [
+       {
+        "name": "Chemicals",
+        "industries": [
+         {
+          "name": "Chemicals & Petrochemicals",
+          "state": "washout",
+          "listed": 144
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "used_in": "Learn hub map, A to Z, Moving now"
+  },
+  {
+   "name": "doc_tree_by_state",
+   "params": "{}",
+   "access": "plat",
+   "refresh": "after every close",
+   "reads": "doc, sector_pulse_state",
+   "example": {
+    "confirmed": [
+     "Aerospace & Defense"
+    ],
+    "thrust": [
+     "IT - Software",
+     "Retailing"
+    ],
+    "fading": [
+     "..."
+    ],
+    "washout": [
+     "..."
+    ],
+    "few": [
+     "..."
+    ]
+   },
+   "used_in": "Learn hub, Moving now (Platinum only)"
+  },
+  {
+   "name": "doc_search",
+   "params": "{q, limit:8}",
+   "access": "free",
+   "refresh": "index on publish",
+   "reads": "doc, doc_entity, synonyms",
+   "example": {
+    "rows": [
+     {
+      "kind": "Sub-industry",
+      "title": "Private Sector Bank",
+      "slug": "..."
+     }
+    ]
+   },
+   "used_in": "hub search, site search"
+  },
+  {
+   "name": "market_tiles",
+   "params": "{}",
+   "access": "free",
+   "refresh": "nightly",
+   "reads": "prices, breadth, flows",
+   "example": {
+    "nifty_pe": 21.4,
+    "nifty_pe_10y": [
+     17,
+     27
+    ],
+    "rising_share": 0.42
+   },
+   "used_in": "T8"
+  },
+  {
+   "name": "index_constituents",
+   "params": "{index_code}",
+   "access": "paid",
+   "refresh": "nightly",
+   "reads": "NSE Indices / BSE files",
+   "example": {
+    "rows": [
+     {
+      "symbol": "HDFCBANK",
+      "weight": 12.9
+     }
+    ]
+   },
+   "used_in": "T9"
+  },
+  {
+   "name": "plan_matrix_row",
+   "params": "{tool}",
+   "access": "free",
+   "refresh": "on plan change",
+   "reads": "plans page data",
+   "example": {
+    "free": "Add-on",
+    "gold": "Add-on",
+    "platinum": "Full"
+   },
+   "used_in": "T10"
+  }
+ ]
+}

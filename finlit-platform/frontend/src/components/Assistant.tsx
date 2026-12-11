@@ -51,7 +51,7 @@ const KEY_FIGURE_QS = ["C.6.Q22", "C.5.Q18"];   // valuation ratios, then ROE / 
 /** Task #628: the conversation follows a new answer only while the reader is within this many pixels of the bottom. */
 const NEAR_END = 80;
 
-import { OPEN_AI } from "./assistantEvents";
+import { OPEN_AI, takePendingQuestion } from "./assistantEvents";
 import { AiCanCard, FixedReplyNote } from "../p1/ai/AiCard";   // task #621, pack 07: the can / cannot card and the fixed reply's line
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
@@ -141,7 +141,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const pageCompany = companyOf(loc.pathname);
   const lender = isLenderSector(sector);
 
-  useEffect(() => { const o = () => setOpen(true); addEventListener(OPEN_AI, o); return () => removeEventListener(OPEN_AI, o); }, []);   // the "Ask FinLit AI" button in the header bar
+  const [opened, setOpened] = useState(0);                 // task #640: bumps on every "open" event, so a question left with it is asked
+  useEffect(() => { const o = () => { setOpen(true); setOpened((n) => n + 1); }; addEventListener(OPEN_AI, o); return () => removeEventListener(OPEN_AI, o); }, []);   // the "Ask FinLit AI" button in the header bar
   useEffect(() => () => run.current?.abort(), []);   // task #349: a written answer stops with the panel
   // Task #565: a conversation is kept in this browser once its answer is complete, so a History click can open it as it was
   useEffect(() => { if (!busy) saveChat(chatId.current, msgs as SavedMsg[]); }, [msgs, busy]);
@@ -257,6 +258,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const typed = text.trim().length >= 2 && !text.includes(SECOND) ? searchListed(text, company, 5) : [];   // the typing box searches the listed questions
   const sgShow = sgOpen && text.trim().length >= 2 && !text.includes(SECOND);
   const keys = useSuggestKeys(suggestCount(typed), sgShow, (i) => pickRef.current(i), () => setSgOpen(false));   // a hook: before the return below
+  // Task #640: a question a page opened the panel with (a doc's Ask on a section) is asked once the panel is open. Above the admin return so the hooks
+  // keep their order; `ask` (below) exists by the time an effect runs, and the panel is not drawn on admin pages, so nothing is asked there.
+  useEffect(() => { if (!open || loc.pathname.startsWith("/admin")) return; const q = takePendingQuestion(); if (q) void ask(q, "home"); }, [open, opened]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (loc.pathname.startsWith("/admin")) return null;
 
   const pool: Q[] = category ? categoryQuestions(category) : company ? [...tabQuestions(tab, company, lender), ...tabQuestions("suggested", company, lender)] : [];

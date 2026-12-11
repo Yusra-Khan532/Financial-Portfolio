@@ -17,6 +17,7 @@ const EXTRA: Record<string, string> = {
   "/etfs/compare-index-funds": "ETF vs index fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
   "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
   "/world/sectors": "Sector heat",   // task #642: Global Desk Part 17 (its name for the page header and FinLit AI)
+  "/world/alerts": "Global Desk alerts", "/world/digest": "Exposure digest",   // task #648: Global Desk Part 19 (members; behind world_desk and world_alerts)
 };
 
 // Task #553: every page the header lists (lib/nav HEADER_ITEMS), the Plans page and FAQs among them.

@@ -350,14 +350,16 @@ export function GraphStudio() {
           <div hidden={!panel}>
             <h2>1. Companies</h2>
             <div className="gx-chips">{companies.map((s) => <span key={s} className="gx-chip">{name(rows, s)}{isIndexSym(s) && <small> Index</small>}<button aria-label={`Remove ${name(rows, s)}`} onClick={() => removeCompany(s)}>×</button></span>)}</div>
-            <div className="gx-search sf-host"><label className="sr" htmlFor="gx-co">Add a company or index</label><input id="gx-co" value={cq} onChange={(e) => setCq(e.target.value)} placeholder={`Add a company or index (${nCo(companies)}/${lim.companies} companies)`} autoComplete="off" />
+            {/* task #631 G1: the count had sat in the placeholder, cut off at "(1/2"; it is its own line, and the placeholder fits */}
+            <p className="faint gx-hint" id="gx-co-n">{nCo(companies)} of {lim.companies} companies</p>
+            <div className="gx-search sf-host"><label className="sr" htmlFor="gx-co">Add a company or index</label><input id="gx-co" value={cq} onChange={(e) => setCq(e.target.value)} placeholder="Add a company or index" aria-describedby="gx-co-n" autoComplete="off" />
               <SearchFilters variant="panel" className="sf-inline" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />
               {sf.on && !hits.length && idx.data && <FilterNote filter={sf.filter} q={cq.trim()} onChange={sf.setFilter} hidden={sf.hidden(cq)} />}
               {hits.length > 0 && <ul role="listbox" aria-label="Companies and indices">{hits.map((r) => <li key={r[0]} role="option" aria-selected={false}><button onClick={() => addCompany(r[0])}>{r[1]} <small>{isIndexSym(r[0]) ? "Index" : r[0]}</small></button></li>)}</ul>}</div>
             <h2>2. Measures</h2>
             <div className="gx-seg" role="tablist" aria-label="How to pick">{([["list", "Choose from list"], ["drag", "Drag & drop"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
             <p className="faint gx-hint">{tab === "list" ? <>Ticks apply to <b>Chart {active + 1}</b> (click a chart to change it).</> : <>Drag a measure onto a chart, or use the Add menu on each row. <b>One measure per chart:</b> a measure dropped on a chart that already shows another gets a chart of its own.</>}</p>
-            <label className="sr" htmlFor="gx-q">Search measures</label><input id="gx-q" className="gx-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search measures (revenue, P/E, ROE…)" />
+            <label className="sr" htmlFor="gx-q">Search measures</label><input id="gx-q" className="gx-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: revenue, P/E, ROE…" />
             {!q && <div className="gx-groups">{GROUPS.map((g) => <button key={g.id} aria-pressed={group === g.id} onClick={() => setGroup(g.id)}>{g.label}</button>)}</div>}
             <ul className="gx-list">{list.map((m) => { const on = activeCell.series.some((s) => s.m === m.id); return (
               <li key={m.id} draggable={!whyOff(m)} className={whyOff(m) ? "off" : undefined} onDragStart={(e) => { e.dataTransfer.setData("text/plain", m.id); e.dataTransfer.effectAllowed = "copy"; }} title={m.hint}>

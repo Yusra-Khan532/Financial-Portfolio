@@ -40,14 +40,14 @@ describe("search: the Pages tab", () => {
     expect(screen.getByRole("tab", { name: /Pages/ }).getAttribute("aria-selected")).toBe("true");
     expect((container.querySelector(".gs-q") as HTMLInputElement).placeholder).toBe("Find a page: screener, XIRR, results…");
     const rows = [...container.querySelectorAll(".gs-row.k-page")];
-    expect(rows).toHaveLength(51);
+    expect(rows).toHaveLength(54);   // task #640: the three Learn docs rows
     expect(rows.map((r) => r.querySelector(".gs-t")!.textContent)).not.toContain("XIRR calculator");
     expect([...container.querySelectorAll(".gs-h span")].map((h) => h.textContent)).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Valuation & SIP calculators",
       "Markets & economy", "Results, IPO & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons"]);
     expect(rows[0].querySelector(".gs-t")!.textContent).toBe("All my investments");
     expect(rows[0].querySelector(".gs-sub")!.textContent).toBe("Your shares, mutual funds and ETFs together, looked through to the companies inside");
     expect(container.querySelector(".gs-row.k-page .gs-tag")).toBeNull();
-    expect(container.querySelector(".gs-src")!.textContent).toBe("51 pages");
+    expect(container.querySelector(".gs-src")!.textContent).toBe("54 pages");
     // the preview: the page's name, section, full line and the gold Open button
     expect(container.querySelector(".gs-pre-page")!.textContent).toBe("All my investmentsMy portfolio & watchlistsYour shares, mutual funds and ETFs together, looked through to the companies insideOpen All my investments →");
   });

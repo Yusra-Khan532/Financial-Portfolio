@@ -67,14 +67,10 @@ async def build(request: Request, window: str, now: datetime) -> dict:
     return out
 
 
-@router.get("/sector-heat")
-async def sector_heat(request: Request, window: str = "24h") -> Response:
-    if window not in H.WINDOWS:
-        raise fail(400, "bad_window", "window is 24h or 7d.")
-    who = await desk_gate(request)
-    await plan_gate(request)
+async def cached_body(request: Request, window: str, now: datetime) -> bytes:
+    """The map of one window as JSON, from the shared Redis copy or built and kept for CACHE_S. Part 18 (Global links, task #647) reads the
+    7-day map through cached_heat, so a stock, sector or fund page never computes the map again."""
     store = request.app.state.store
-    now = clock()
     try:
         gen = f"{int(await store.redis.get(I.GEN_KEY) or 0)}.{int(await store.redis.get(cluster.GEN_KEY) or 0)}"
     except Exception:
@@ -90,12 +86,25 @@ async def sector_heat(request: Request, window: str = "24h") -> Response:
     except Exception:
         cached = None
     if cached:
-        body = cached if isinstance(cached, bytes) else str(cached).encode()
-    else:
-        body = jsonx.dumps(await build(request, window, now))
-        try:
-            await store.redis.set(key, body, ex=CACHE_S)
-        except Exception:   # nosec B110 - the copy is a convenience
-            pass
+        return cached if isinstance(cached, bytes) else str(cached).encode()
+    body = jsonx.dumps(await build(request, window, now))
+    try:
+        await store.redis.set(key, body, ex=CACHE_S)
+    except Exception:   # nosec B110 - the copy is a convenience
+        pass
+    return body
+
+
+async def cached_heat(request: Request, window: str, now: datetime) -> dict:
+    return jsonx.loads(await cached_body(request, window, now))
+
+
+@router.get("/sector-heat")
+async def sector_heat(request: Request, window: str = "24h") -> Response:
+    if window not in H.WINDOWS:
+        raise fail(400, "bad_window", "window is 24h or 7d.")
+    who = await desk_gate(request)
+    await plan_gate(request)
+    body = await cached_body(request, window, clock())
     return Response(content=body, media_type="application/json",
                     headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})

@@ -1,0 +1,127 @@
+"""Task #640: FinLit Learn, Phase 1. The access rules and the leak test (spec 9, acceptance check 13.2): the pack's reference/access.py tests ported,
+run over every published doc, both views and every plan. What each plan receives is decided on the server; nothing paid is sent to be hidden."""
+
+from finlit import jsonx
+import re
+from pathlib import Path
+
+from finlit.learn import access, checks, content, loader
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PSB = content.PSB
+AD = content.AD
+ALLOW = checks.ALLOW
+
+
+def checked(doc_id, view="quick"):
+    return loader.checked(content.stored(doc_id, view))[0]
+
+
+# ------------------------------------------------------------------------------------------------ access (spec 9; reference/tests ported)
+PLANS = ("out", "free", "gold", "plat")
+
+
+def test_no_doc_and_no_plan_leaks_paid_text_or_platinum_blocks():
+    n = 0
+    for doc_id, view in content.every_view():
+        d = checked(doc_id, view)
+        for plan in PLANS:
+            p = access.payload(d, plan)
+            assert access.leaked(d, p) == [], (doc_id, view, plan)
+            if plan in ("out", "free"):
+                for s in p["sections"]:
+                    if s["access"] == "paid":
+                        assert s["locked"] and "body_html" not in s and "blocks" not in s, (doc_id, s["key"])
+            n += 1
+    assert n == len(content.every_view()) * 4 and n > 200
+
+
+def test_the_leak_test_catches_a_leak():
+    d = checked(PSB)
+    p = access.payload(d, "gold")
+    bad = jsonx.loads(jsonx.dumps(p))
+    money = next(s for s in d["sections"] if s["key"] == "money")
+    bad["plan"] = "free"
+    bad["sections"].append({"x": money["body_html"]})
+    assert access.leaked(d, bad)
+    risk = next(s for s in d["sections"] if s["blocks"])
+    blk = dict(risk["blocks"][0], held=False)
+    d2 = jsonx.loads(jsonx.dumps(d))
+    next(s for s in d2["sections"] if s["key"] == risk["key"])["blocks"] = [blk]
+    sneaky = access.payload(d2, "plat")
+    sneaky["plan"] = "gold"
+    if re.sub(r"<[^>]+>", "", blk.get("html") or "").strip():
+        assert access.leaked(d2, sneaky)
+
+
+def test_a_locked_section_keeps_its_title_and_answer_and_names_the_plan():
+    p = access.payload(checked(content.PSB), "free")
+    money = next(s for s in p["sections"] if s["key"] == "money")
+    assert money["title"] and money["locked"] and money["opens_on"] == "Gold" and "body_html" not in money
+
+
+def test_platinum_blocks_are_stubbed_for_gold():
+    d = checked(content.PSB, "full")
+    p = access.payload(d, "gold")
+    blocks = [b for s in p["sections"] for b in s.get("blocks", [])]
+    assert blocks and all((b.get("locked") and b.get("opens_on") == "Platinum") or b.get("held") for b in blocks)
+    assert all("html" not in b for b in blocks)
+
+
+def test_for_you_signed_out_asks_to_sign_in_and_never_shows_sample_data():
+    p = access.payload(checked(PSB), "out")
+    you = next(s for s in p["sections"] if s["key"] == "you")
+    assert you["lead"] == "Sign in to see your holdings, watchlist and funds in this sub-industry, with alerts when it changes."
+    assert "HDFC" not in jsonx.dumps(you).decode()
+    stored = next(s for s in content.stored(PSB)["sections"] if s["key"] == "you")
+    assert stored["body_html"] == "" and stored["lead"] == "" and stored["live"] == "for_you"
+
+
+def test_ask_buttons_only_with_finlit_ai_and_never_on_questions_or_sources():
+    d = checked("B05")
+    assert not access.payload(d, "free", ai=False)["ai_on"]
+    p = access.payload(d, "gold", ai=True)
+    assert p["ai_on"] and not next(s for s in p["sections"] if s["key"] == "faq")["ask"]
+    assert not next(s for s in p["sections"] if s["key"] == "src")["ask"]
+
+
+def test_plans_come_from_the_landing_page_and_finlit_ai_follows_its_row():
+    js = (ROOT / "frontend" / "src" / "landing" / "goliveData.js").read_text()
+    block = js[js.index("export const PLANS = {"):]
+    names = re.findall(r'\[\s*"([^"]+)",\s*"₹', block[: block.index('"G"')])
+    assert names == ["Free", "Mutual Fund + ETF", "Equity Portfolio", "Gold", "Platinum", "Combined"][: len(names)] and len(names) >= 5, names
+    row = re.search(r'"n": "FinLit AI",[\s\S]*?"v": \[([^\]]+)\]', block)
+    assert row
+    cells = [c.strip().strip('"') for c in row.group(1).split(",")]
+    order = ["free", "mfetf", "equity", "gold", "platinum", "combined"]
+    with_ai = {order[i] for i, c in enumerate(cells) if c != "N"}
+    assert with_ai == set(access.AI_PLANS)
+
+    class C:
+        def __init__(self, k):
+            self.user_id, self.role, self.plan_key = "u", "user", k
+    assert [access.doc_plan(C(k)) for k in order] == ["free", "free", "free", "gold", "plat", "free"]
+    assert access.doc_plan(None) == "out"
+
+
+def test_held_sections_send_nothing_of_their_body_to_any_plan():
+    d = checked(PSB)
+    held = [s["key"] for s in d["sections"] if s.get("held")]
+    assert held == ["money", "ind", "read", "buy"]          # sample values left in the pack's preview text (CHECKS_ON_PREVIEW_DOCS.md)
+    for plan in PLANS:
+        p = access.payload(d, plan)
+        for s in p["sections"]:
+            if s["key"] in held:
+                assert s.get("held") and "body_html" not in s and s["lead"] == access.HELD_LEAD
+
+
+def test_the_full_report_sends_its_read_as_readers_on_every_plan_as_tags_only():
+    """T1-D "Read as": each section's readers (doc_section.lenses) reach every plan, so the row can fold sections; they are tags, never text."""
+    d = checked(PSB, "full")
+    assert any(s.get("lenses") for s in d["sections"])
+    for plan in PLANS:
+        p = access.payload(d, plan)
+        assert [s["lenses"] for s in p["sections"]] == [list(s.get("lenses") or []) for s in d["sections"]]
+        assert {x for s in p["sections"] for x in s["lenses"]} <= {"all", "long", "active", "analyst", "fund", "new"}
+        assert access.leaked(d, p) == []

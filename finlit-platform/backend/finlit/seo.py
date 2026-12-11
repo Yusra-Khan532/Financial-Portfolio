@@ -108,6 +108,9 @@ PUBLIC: Dict[str, Page] = {
     # (a method figure, never a market claim) and the corrections log. Public and indexed.
     "world/methodology": Page("Global Desk Methodology and Corrections | FinLit", "How FinLit's Global Desk forms stories, tags world drivers and links them to India; each lane with its delay and as-of time; the gold set's scores; corrections.",
                               "Methodology and corrections", "How the Global Desk forms stories, tags them and links them to India, how fresh each lane is, how accurately its tags match a labelled gold set, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
+    # task #621 part D (pack 03): Seasonality and cycles under Markets, public index figures with their source (behind p1_season, on from migration 210)
+    "markets/seasonality": Page("Seasonality and Cycles: Indian Indices by Month | FinLit", "How each Indian index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership turned. Not a forecast.",
+                                "Seasonality and cycles", "Month-by-month returns of Indian indices, sectors and themes, which sectors led in which months, and how leadership turned year to year. It describes the past; it is not a forecast.", "Seasonality and cycles"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
@@ -131,6 +134,9 @@ PUBLIC: Dict[str, Page] = {
     "learn/sector-signals": Page("How to Read Sector Pulse: States and Breadth | FinLit", "A step-by-step guide to the sector states, the breadth bars and the leader flags on the FinLit sector pages, and what each one describes.", "How to use Sector Pulse", "Reading the states, breadth bars and leader flags.", "Sector Pulse guide"),
     "learn/fno-academy": Page("F&O Academy: Futures and Options Lessons with Quizzes | FinLit", "Free lessons on Indian futures and options: margins, option Greeks, open interest, volatility, payoff diagrams, costs, taxes and SEBI's F&O rules, with quizzes.",
                               "F&O Academy", "Ten short modules on how exchange-traded futures and options work in India, each lesson with a worked example in rupees and a quiz. Education only; F&O carries a high risk of loss. Information only, not investment advice.", "F&O Academy"),
+    # task #640: FinLit Learn, the hub of the sector, industry and economy docs; each doc is /learn/sectors/... or /learn/economy/... (render_learn_doc)
+    "learn": Page("FinLit Learn: Sector, Industry and Economy Docs | FinLit", "Living docs on India's sectors, industries and economy: what each business is, the numbers that move it, what changed and its sources, each dated.",
+                  "FinLit Learn", "Docs on Indian sectors, industries and the economy, each section opening with a one-line answer and every number with its date and source. Information only, not investment advice.", "Learn"),
     "learn/sector-rotation": Page("How to Read Sector Rotation: Four Corners | FinLit", "A step-by-step guide to the four corners of the sector rotation chart and the rotation rank, and what each position describes.", "How to use Sector Rotation", "Reading the four corners and the rotation rank.", "Sector Rotation guide"),
     "legal/terms": Page("Terms of Use of the FinLit Website | FinLit Ventures", "The terms for using the FinLit Ventures website: who we are, what the information is and is not, accuracy, plans and liability.", "Terms of use", "The terms for using this website.", "Terms"),
     "legal/privacy": Page("Privacy Notice: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy notice", "What we collect and why.", "Privacy"),
@@ -147,6 +153,8 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "world/story",     # Global Desk story pages (task #591, Part 6): behind the world_desk switch, never indexed before the desk opens
            "world/brief",     # Global Desk India pre-open brief and evening wrap (task #641, Part 11): members only, behind the world_desk switch
            "world/sectors",   # Global Desk sector heat and analog explorer (task #642, Part 17): behind the world_desk switch and the Gold tier, never indexed
+           "world/alerts",    # Global Desk saved feeds, alerts and preferences (task #648, Part 19): members only, behind world_desk and world_alerts
+           "world/digest",    # Global Desk exposure digest (task #648, Part 19): a member's own digest, never indexed
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
 PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)
@@ -156,6 +164,9 @@ PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors
 FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the code itself, as for /funds/<code>
 # Task #535: a News Journal post (/news/journal/<slug>); a real page only while the post is published.
 JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>); a real page only
+# while the doc is published (web.py asks finlit.learn).
+LEARN_DOC = re.compile(r"^learn/(?:sectors|economy)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
 
 
 # Addresses that moved for good: answered with a 301 to the new address before anything else (web.py), and never listed in the sitemap. The query string is
@@ -174,6 +185,9 @@ REDIRECTS: Dict[str, str] = {
     "premium/fundamentals": "/research",     # Company financials -> the Company report (its Financials section carries a company's financials)
     # task #449 Gold check (29 Nov 2026): the stock page's "Open Sector Rotation" link (task #390, PR #963) pointed here; the page is /sectors/rotation
     "sector-rotation": "/sectors/rotation",
+    # task #640: the two Learn doc families have no page of their own; their bare addresses open the Learn hub
+    "learn/sectors": "/learn",
+    "learn/economy": "/learn",
 }
 
 
@@ -220,6 +234,8 @@ def is_known(path: str) -> Optional[bool]:
     if FUND_SIMILAR.match(p):
         return True
     if JOURNAL_POST.match(p):           # task #535: one News Journal post; answered only when it is published (web.py looks it up)
+        return None
+    if LEARN_DOC.match(p):              # task #640: one Learn doc; answered only when it is published (web.py looks it up)
         return None
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
@@ -852,6 +868,46 @@ def render_journal_post(base: str, post: Dict[str, Any]) -> Rendered:
     return Rendered(200, _head(base, path, title, desc or post["title"], True, ld, "article"), body, "index", title)
 
 
+# ---------------------------------------------------------------------------------------------------------------- FinLit Learn docs (task #640)
+
+def _plain(html: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", html or "").split())
+
+
+def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
+    """A published Learn doc as a signed-out visitor receives it (finlit.learn.api.doc_payload): the free sections in full, each opening with its one-line
+    answer; a paid section's text is never in this HTML (spec 3: paid sections are not sent to crawlers). "Questions people ask" carries FAQPage data."""
+    path = clean(page["to"])
+    name = page["title"]
+    title = f"{name}: {page.get('eb') or 'FinLit Learn'} | FinLit"
+    if len(title) > 75:
+        title = f"{name} | FinLit Learn"
+    first = next((s for s in page["sections"] if not s.get("locked") and s.get("lead")), None)
+    desc = _plain(first["lead"]) if first else f"{name}: a FinLit Learn doc."
+    desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0] + "..."
+    trail = [(c["name"], c["to"]) for c in page.get("breadcrumb") or [] if c.get("to")] + [(name, "/" + path)]
+    ld: List[Dict[str, Any]] = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "Article", "headline": name[:110], "description": desc,
+                                                        "url": f"{base}/{path}", "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"},
+                                                        **({"dateModified": page["as_of"]} if page.get("as_of") else {})}]
+    faq = next((s for s in page["sections"] if s["key"] == "faq" and not s.get("locked") and s.get("body_html")), None)
+    if faq:
+        qa = re.findall(r"<summary>([\s\S]*?)</summary>([\s\S]*?)</details>", faq["body_html"])
+        if qa:
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage",
+                       "mainEntity": [{"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in qa[:10]]})
+    lead = ""
+    for s in page["sections"]:
+        if s.get("locked") or s.get("held") or s.get("writing"):
+            continue
+        lead += f'<h2 id="{_e(s["key"])}">{_e(s["title"])}</h2>' + (f"<p><b>{_e(_plain(s.get('lead')))}</b></p>" if s.get("lead") else "")
+        text = _plain(s.get("body_html") or "")
+        if text:
+            lead += f"<p>{_e(text[:1500])}</p>"
+    lead += f'<p><a href="/learn">FinLit Learn</a></p><p>{_e(page.get("disclaimer") or "Information only, not investment advice.")}</p>'
+    body = _body(name, [page.get("eb") or "", desc], NAV[:5], path, lead=lead, lead_links=("/learn", "finlit learn"))
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), body, "index", title)
+
+
 # ---------------------------------------------------------------------------------------------------------------- the blog (task #594)
 
 BLOG_PUBLISHER = {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT, "logo": {"@type": "ImageObject", "url": _SITE_ROOT + "/brand/finlit-ventures-logo-light.png"}}
@@ -937,7 +993,7 @@ def inject(index_html: str, r: Rendered) -> str:
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
 def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
-                journal: Tuple[Tuple[str, Optional[date]], ...] = ()) -> str:
+                journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = ()) -> str:
     seen = set()
     rows: List[str] = []
 
@@ -954,6 +1010,9 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     for slug, changed in journal:                     # task #535: each published News Journal post, dated by its last change
         if JOURNAL_POST.match(f"news/journal/{slug}"):
             add(f"news/journal/{slug}", changed, "monthly", "0.6")
+    for slug in learn:                                # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
+        if LEARN_DOC.match(clean(slug)):
+            add(clean(slug), today, "weekly", "0.7")
     from .blog_articles import ARTICLES as BLOG
     for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")

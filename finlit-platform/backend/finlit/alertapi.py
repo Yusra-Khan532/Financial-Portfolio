@@ -206,6 +206,8 @@ async def create_alert(request: Request, body: AlertIn, ctx: Ctx = Depends(secur
         sector_n = groups_alerted(await conn.fetchval("SELECT prefs FROM user_state WHERE user_id = $1", ctx.user_id))
         from .screener.basket_log import alert_slots_used   # task #621 part F: a saved basket's alert that is on counts as one alert
         sector_n += await alert_slots_used(conn, ctx.user_id)
+        from .presets.listalerts import count as lists_alerted   # task #621 (pack 01): each ready-made list with "Tell me when this list changes" counts as one alert
+        sector_n += await lists_alerted(conn, ctx.user_id)
         if await conn.fetchval("SELECT count(*) FROM alerts WHERE user_id = $1 AND status <> 'done'", ctx.user_id) + sector_n >= cap:
             raise fail(403, "plan_limit", f"Your plan includes {cap} alerts at a time. Remove one that has finished, or upgrade.", plan="gold" if ctx.plan == "silver" else "silver")
         met, current, seen = None, None, None
