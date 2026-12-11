@@ -102,7 +102,14 @@ def test_importance_is_reach_move_coverage_recency_and_an_official_market_event_
     assert desk.importance(0, 0, 1, False, T - timedelta(hours=12), T)["parts"]["recency"] == 2.5
     assert desk.importance(0, 0, 1, False, T + timedelta(hours=2), T)["parts"]["recency"] == 10.0     # a future time counts as now
     assert desk.importance(0, 0, 0, False, T, T)["level"] == "low"
-    assert (desk.HIGH, desk.MEDIUM) == (55.0, 30.0)
+    assert (desk.HIGH, desk.MEDIUM) == (59.0, 30.0)
+    # task #646: one outlet reaches High only with a market move or a direct link (desk.strong_single)
+    assert desk.importance(6.0, 1.0, 1, True, T, T, single_ok=False)["level"] == "medium"
+    assert desk.importance(6.0, 1.0, 1, True, T, T, single_ok=True)["level"] == "high"
+    assert desk.importance(6.0, 1.0, 2, True, T, T, single_ok=False)["level"] == "high"
+    assert desk.strong_single({"sized": True}) and desk.strong_single({"event": {"code": "market-move"}})
+    assert desk.strong_single({"sectors": [{"weight": 1.0}]}) and desk.strong_single({"shares": [{"symbol": "TCS"}]})
+    assert not desk.strong_single({"event": {"code": "tariff"}, "sectors": [{"weight": 0.75}]}) and not desk.strong_single(None)
     assert desk.W_REACH + desk.W_MOVE + desk.W_COVERAGE + desk.W_RECENCY + desk.W_OFFICIAL == 100.0
     # reach reads the gate's sectors by their link, and each named share as half a sector (at most three)
     m = {"sectors": [{"weight": 1.0}, {"weight": 0.75}], "shares": [{"symbol": f"S{i}"} for i in range(5)]}

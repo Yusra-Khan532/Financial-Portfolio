@@ -176,6 +176,73 @@ def test_the_ai_driver_needs_a_market_or_spending_word():
     assert d["kept"] and d["code"] == "driver"
 
 
+# ------------------------------------------------------------------------------------------------ rules 2026-12-11.3 (precision on unseen items)
+COMMENTARY_DROPPED = [   # real headlines of 10-11 Dec 2026: commentary, previews and features without a market figure or a fresh event
+    ("Chart Master: S&P 500 and Nvidia charts point to more downside ahead", "commentary"),
+    ("Has Nvidia reached ‘peak negativity’? Wall Street is divided as 10-Q lays bare the mounting risks.", "commentary"),
+    ("Nifty Outlook: Recovery Bias Above 26,000; Eyes 26,300-27,000 - Geojit Investments Limited", "commentary"),
+    ("The unintended consequences of the 1973 Oil Crisis", "commentary"),
+    ("What to expect from the Fed this week", "commentary"),
+    ("Tata Elxsi stock: what will drive its performance over the next five years?", "commentary"),
+    ("Goldman’s Trivedi Sees Growing Risk of Repeat Yen Intervention", "forecast"),
+    ("Target shares fall after Goldman Sachs downgrade", "forecast"),
+    ("Mortgage Rates Mostly Hold Steady Despite Fed Rate Hike", "household"),
+    ("January WTI Crude Oil Contract Closes Down $0.10, or 0.1%; Settles at $81.91 per Barrel", "price-report"),
+    ("Day Trading Guide for December 11, 2026: Intraday supports, resistances for Nifty 50 stocks", "fx-technical"),
+    ("Fed rate hikes and Gold’s conventional wisdom [Video]", "video"),
+]
+COMMENTARY_KEPT = [      # the same kinds of headline with a market figure, a rate decision, a data print or a market move in them
+    "Fed cuts rates by 25 bps: what it means for India",
+    "USD vs INR: Rupee snaps three-day winning streak; what lies ahead?",
+    "What's driving Microsoft's latest stock market rally?",
+    "Stock market outlook: US Fed meeting to FII flows - 5 factors that will dictate Sensex, Nifty next week",
+    "Macquarie Research sees Nifty at 29,000 in 12 months",
+    "Exxon Plans to Spend Up to $30 Billion in 2027 and Still Buy Back $20 Billion in Shares. Can the Cash Cover Both?",
+]
+
+
+@pytest.mark.parametrize("title,notice", COMMENTARY_DROPPED)
+def test_commentary_without_a_figure_or_a_fresh_event_is_dropped(reader, title, notice):
+    d = reader(title)
+    assert not d["kept"] and d["notice"] == notice, d["reason"]
+
+
+@pytest.mark.parametrize("title", COMMENTARY_KEPT)
+def test_commentary_with_a_figure_or_a_fresh_event_is_kept(reader, title):
+    assert reader(title)["kept"]
+
+
+def test_the_ai_driver_needs_market_substance():
+    """Rules 2026-12-11.3: an AI story is market news with a spending or earnings word, a money figure, chips beside an export or supply word,
+    a data centre beside a power or building word, or shares beside a move word; not a product, a study or an opinion."""
+    ai = [{"code": "ai-capex", "score": 0.9}]
+    assert not MG.decide(["Microsoft unveils new AI agent for Office"], [], ai)["kept"]
+    assert not MG.decide(["AI Shifts China’s Economic Calculus With Focus on Job Risks"], [], ai)["kept"]
+    assert MG.decide(["Europe seeks to halt global US controls on AI hardware"], [], ai)["kept"]
+    assert MG.decide(["AI financing fears and sticky inflation trigger broad Wall Street sell-off"], [], ai)["kept"]
+    assert MG.ai_market(MG.padded_words(["Nscale pauses construction at AI data center"]), ["Nscale pauses construction at AI data center"])
+
+
+BOEING = {"id": "xco:boeing", "kind": "company", "country": "US", "name": "Boeing"}
+TESLA = {"id": "xco:tesla", "kind": "company", "country": "US", "name": "Tesla"}
+
+
+def test_a_layoff_or_a_takeover_word_alone_is_not_a_peers_event():
+    assert not MG.decide(["Boeing lays off hundreds of Washington workers as it struggles to ramp up 737 MAX production"], [BOEING])["kept"]
+    assert not MG.decide(["Is a Tesla and SpaceX merger coming?"], [TESLA])["kept"]
+    assert MG.decide(["Pfizer to acquire Metsera for $4.9 billion"],
+                     [{"id": "xco:pfizer", "kind": "company", "country": "US", "name": "Pfizer"}])["kept"]
+    assert not MG.decide(["New Risk Assessment Warns Against Investment in Ecuador’s Planned Amazon Oil Auctions"], [AMAZON])["peers"] \
+        if MG.decide(["New Risk Assessment Warns Against Investment in Ecuador’s Planned Amazon Oil Auctions"], [AMAZON])["kept"] else True
+
+
+def test_a_sector_the_headline_names_leads_the_chips():
+    """The owner: a China chip-curbs story leads with IT and electronics, not the tariff's textiles; the strongest rule comes next."""
+    d = MG.decide(["US tariffs and new China curbs hit chipmakers"], [], [{"code": "us-tariffs", "score": 0.9}])
+    assert d["kept"] and d["sectors"][0]["name"] == "Information Technology", [s["name"] for s in d["sectors"]]
+    assert [s["weight"] for s in d["sectors"][1:]] == sorted((s["weight"] for s in d["sectors"][1:]), reverse=True)
+
+
 def test_a_rotation_between_indian_sectors_is_kept_with_the_sectors_it_names():
     """The owner: "rotation of sectors". A rotation names two or more Indian sectors; each is reached."""
     d = MG.decide(["Sector rotation: PSU banks and metals lead as IT stocks lag on Dalal Street"], india_outlet=True)
@@ -245,7 +312,7 @@ def test_slim_and_links():
     s = MG.slim({**d, "sectors": d["sectors"] * 5, "shares": [{"symbol": "TRIDENT", "name": "Trident Ltd", "sector": "Textiles", "via": "named",
                                                                 "href": "/stocks/TRIDENT"}] * 10})
     assert len(s["sectors"]) <= 8 and len(s["shares"]) == 8 and s["reasonLabel"] is None and s["shares"][0]["href"] == "/stocks/TRIDENT"
-    assert set(s) == {"kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "rules", "sectors", "shares", "reasonLabel"}
+    assert set(s) == {"kept", "code", "reason", "notice", "event", "drivers", "officialEvent", "move", "sized", "rules", "sectors", "shares", "reasonLabel"}
     x = MG.with_links({"sectors": [], "shares": [{"symbol": "TCS"}]})
     assert x["shares"][0]["href"] == "/stocks/TCS"
 
@@ -269,7 +336,7 @@ def test_every_gate_event_names_a_part15_type():
 def test_importance_v2_weights_are_the_recorded_ones():
     assert (desk.W_REACH, desk.W_MOVE, desk.W_COVERAGE, desk.W_RECENCY, desk.W_OFFICIAL) == (35, 20, 25, 10, 10)
     assert desk.W_REACH + desk.W_MOVE + desk.W_COVERAGE + desk.W_RECENCY + desk.W_OFFICIAL == 100
-    assert (desk.HIGH, desk.MEDIUM, desk.REACH_K, desk.SHARE_W, desk.SHARES_MAX, desk.COVERAGE_FULL, desk.RECENCY_HALF_H) == (55, 30, 2.75, 0.5, 3, 12, 6)
+    assert (desk.HIGH, desk.MEDIUM, desk.REACH_K, desk.SHARE_W, desk.SHARES_MAX, desk.COVERAGE_FULL, desk.RECENCY_HALF_H) == (59, 30, 2.75, 0.5, 3, 12, 6)
     t = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
     # a routine official notice can no longer reach Medium by being official and recent: the official part needs a market event
     notice = desk.importance(0.0, 0.0, 1, False, t, t)

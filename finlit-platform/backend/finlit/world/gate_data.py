@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.2"
+VERSION = "2026-12-11.3"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -49,7 +49,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
         "schedule of federal open market committee meetings", "tentative schedule", "renaming", "pardon", "court of directors", "cv and questionnaire",
         "combined notice of filings", "frequently asked question", "frequently asked questions", "daily news", "factsheet", "questions and answers",
         "weekly trade focus", "trade policy review", "office space", "banknote", "banknotes", "recruitment", "vacancy", "vacancies", "tender for",
-        "corrigendum", "addendum", "research paper", "working paper", "discussion paper", "imes dps", "sanctions action notice",
+        "corrigendum", "addendum", "research paper", "working paper", "discussion paper", "study finds", "study links", "study shows", "researchers", "imes dps", "sanctions action notice",
         "news by"), False),
     ("visit", "a visit or a meeting", (
         "visits", "visit to", "visited", "s visit", "nation visit", "on a visit", "state visit", "official visit", "tours", "toured", "on the road in", "calls on",
@@ -104,7 +104,8 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
                                                                  "should you", "check status", "check other details", "explained", "explain",
                                                                  "things to know", "all you need to know"), True),
     ("video", "a video or live page", ("youtube", "watch video", "video of", "viral video"), False),
-    ("fx-technical", "a chart-reading note", ("downside momentum", "upside momentum", "key support", "key resistance", "technical weakness",
+    ("fx-technical", "a chart-reading note", ("day trading guide", "trading guide", "intraday supports", "supports and resistances",
+                                              "resistances", "downside momentum", "upside momentum", "key support", "key resistance", "technical weakness",
                                               "bearish move", "bullish move", "weekly analysis", "consolidation persists", "momentum persists",
                                               "support level", "support levels", "resistance level", "resistance levels", "bearish trend", "bullish trend", "negative momentum", "positive momentum", "bearish pressures", "bullish pressures", "price forecast",
                                               "technical analysis", "elliott wave", "fibonacci", "technical view", "trendline", "trend line",
@@ -131,7 +132,7 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
      False),
     ("analyst-call", "an analyst's call or rating on a share", (
         "stark warning on", "price target", "target price", "initiates coverage", "urges investors", "reiterates", "overweight", "underweight",
-        "outperform rating", "neutral rating", "sell rating", "buy rating", "to underweight", "to overweight", "focus list", "analysts are bullish",
+        "outperform rating", "neutral rating", "sell rating", "buy rating", "fair value", "undervalued", "overvalued", "intrinsic value", "to underweight", "to overweight", "focus list", "analysts are bullish",
         "analysts are bearish"), False),
     ("fund-launch", "a fund launch", ("nfo", "nfos", "new fund offer", "index fund", "index funds", "launches fund", "fund launch",
                                        "introduces nifty"), False),
@@ -144,18 +145,65 @@ NOTICES: Tuple[Tuple[str, str, Tuple[str, ...], bool], ...] = (
      False),
     ("crypto", "a crypto-asset market item", ("bitcoin", "btc", "crypto", "cryptocurrency", "cryptocurrencies", "ethereum", "solana",
                                                "dogecoin", "stablecoin", "stablecoins", "memecoin", "xrp", "blockchain", "blockchains", "web3"), False),
+    ("commentary", "a commentary, preview or explainer without a market figure", (
+        "what to expect", "what to watch", "what s next", "what comes next", "what s ahead", "explained", "chart of the day",
+        "chart of the week", "chart master", "charts point", "returns chart", "seasonal", "seasonality", "here s why", "here s what",
+        "what it means", "what s going on with", "breaks down", "may not bottom", "set to fall", "set to rise", "could soar", "could plunge",
+        "valuation reset", "bull case", "bear case", "the case for", "the case against", "overblown", "peak negativity", "is divided",
+        "is it enough", "too much", "live updates", "live blog", "podcast", "column", "strategies to", "ways to", "lessons from", "takeaways",
+        "preview", "week ahead", "quote on", "technical analyst", "unintended consequences", "conventional wisdom", "timeline of", "market outlook",
+        "2027 outlook", "outlook 2027", "year ahead", "technical view", "explainer", "inside the", "why the", "why investors",
+        "what investors"), False),
+    ("household", "a household or small-business angle", (
+        "small businesses", "small business", "mortgage rates", "mortgage rate", "homebuyers", "home buyers", "savers", "retirees",
+        "warning consumers", "families", "payment strategies", "your wallet"), False),
+    ("price-report", "a routine price report", ("daily oil price", "evening update for", "morning update for", "contract closes",
+                                                "options spot on", "contracts were traded", "open interest"), False),
     ("small-cap-pr", "a small foreign company's release", ("tsxv", "otcqb", "otcqx", "otc pink", "cse", "asx", "tsx venture", "nasdaq first north"),
      False),
 )
 HARD = frozenset(("enforcement", "penalty", "co-op", "admin", "culture", "parliament", "explainer", "foreign-currency", "screener", "quote-page",
-                  "consumer", "opinion", "analyst-call",
+                  "consumer", "opinion", "analyst-call", "fund-launch", "price-report",
                   "small-cap-pr", "foreign-remedy", "press-release", "crypto", "fx-technical", "retrospective", "protest", "video"))
-VIDEO = re.compile(r"^\s*(watch|video|live)\s*[:|]", re.I)
+VIDEO = re.compile(r"^\s*(watch|video|live)\s*[:|]|\[(video|audio|podcast)\]", re.I)
+# A commentary headline that opens with its kind ("Outlook: ...", "Analysis | ...", "Inside ...", "How ...") or asks a question (task #646, D109).
+COMMENTARY_HEAD = re.compile(r"^\s*(([\w&' ]{0,30}\b)?(outlook|analysis|opinion|column|view|preview|explainer|commentary|editorial)\s*[:|]"
+                             r"|inside\b|how\b(?! the\b))", re.I)
+# A commentary item stays only beside a market figure, a central bank or one of these fresh market events: a real rate decision, a data print or
+# a market move the headline reports is news even in a "what it means" headline ("Rupee snaps three-day winning streak; what lies ahead?");
+# a company's own words or an analyst's call are not enough.
+COMMENTARY_KEEPS = frozenset(("cb-rate-decision", "inflation-data", "growth-data", "jobs-data", "trade-data", "budget", "tariff", "trade-remedy",
+                              "sanctions", "opec-decision", "supply-disruption", "regulator-rule", "drug-regulator", "default-insolvency",
+                              "fx-intervention", "sovereign-rating", "india-rates", "fuel-policy", "market-rule", "market-move", "commodity-move",
+                              "sector-move", "flows-data"))
+# Commentary that is never news on its own (a chart reading, a case for or against, a column, a feature): it stays only beside the size of a
+# market move, a central bank's meeting or decision (CB_EVENT_WORDS) or a data print or rate decision (COMMENTARY_DATA); a market move's words alone do not keep it ("Chart Master:
+# S&P 500 and Nvidia charts point to more downside"), nor does a money figure ("Here's what Berkshire's $76 billion stake says").
+COMMENTARY_STRONG = ("chart of the day", "chart of the week", "chart master", "charts point", "returns chart", "seasonal", "seasonality",
+                     "here s why", "bull case", "bear case", "the case for", "the case against", "overblown", "peak negativity",
+                     "is divided", "is it enough", "too much", "podcast", "column", "strategies to", "ways to", "lessons from", "quote on",
+                     "technical analyst", "unintended consequences", "conventional wisdom", "timeline of", "technical view", "inside the")
+COMMENTARY_STRONG_HEAD = re.compile(r"^\s*(([\w&' ]{0,30}\b)?(outlook|analysis|opinion|column|view|commentary|editorial)\s*[:|]|inside\b)", re.I)
+CB_EVENT_WORDS = ("meeting", "decision", "rate", "rates", "hike", "hikes", "hiked", "cut", "cuts", "policy", "minutes")
+COMMENTARY_DATA = frozenset(("cb-rate-decision", "inflation-data", "growth-data", "jobs-data", "trade-data", "budget", "india-rates",
+                             "sovereign-rating"))
+# A bank's, broker's or analyst's forecast or call is commentary of the strong kind ("Goldman's Trivedi sees growing risk of repeat yen
+# intervention", "Target shares fall after Goldman Sachs downgrade"), even when the bank is a global peer; a call on an Indian listed company
+# is read by the company checks instead ("HDFC Bank shares in focus as Macquarie flags management churn").
+FORECASTERS = ("goldman", "goldman sachs", "goldman s", "jpmorgan", "jp morgan", "morgan stanley", "citi", "citigroup", "bofa",
+               "bank of america", "ubs", "barclays", "nomura", "jefferies", "bernstein", "hsbc", "macquarie", "clsa", "wells fargo", "deutsche bank",
+               "analyst", "analysts", "strategist", "strategists", "economist", "economists", "brokerage", "brokerages")
+FORECAST_WORDS = ("sees", "see", "expects", "expect", "predicts", "predict", "thinks", "think", "warns", "warn", "downgrade", "downgrades",
+                  "downgraded", "upgrade", "upgrades", "upgraded", "bets", "forecasts", "flags", "leaves", "says", "likes", "favours", "favors",
+                  "is bullish", "is bearish", "turns bullish", "turns bearish")
+# The size of a market move: "2.1%", "40 bps", "500 points".
+MOVE_FIGURE = re.compile(r"\d[\d,.]*\s?(?:%|per\s?cent\b|bps\b|basis points\b|pts\b|points\b)", re.I)
 OPINION_HEAD = re.compile(r"^\s*(prediction|predictions|opinion)\s*[:|]", re.I)      # "Prediction: These Will Be ..." (a headline that opens so)
 # A share-price quote page: an aggregator's page title that is only the company's name and "Share Price".
 QUOTE_PAGE = re.compile(r"^[\w&.,()\-' ]{2,70} (share|stock) price\s*$", re.I)
 # A list of stocks ("Inox Wind among 6 stocks hitting 52-week low", "These 9 stocks delivered gains").
 SCREENER = re.compile(r"\b(among|these|top)\s+\d+\s+([\w-]+\s+){0,3}(stocks|shares|smallcaps?|midcaps?)\b|\blists?\s+\d+\s+stocks\b"
+                      r"|\b\d{1,3}\s+stocks\s+(in|on|from|hit|that|with|to)\b|\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+([\w-]+\s+){0,2}stocks to\b"
                       r"|^\s*\d{1,2}\s+([\w.&'-]+\s+){0,3}(stocks|shares)\b", re.I)
 LAUNCH_WORDS = ("launches", "launched", "launch", "unveils", "unveiled", "rolls out", "rolled out", "introduces", "kicks off", "starts", "begins",
                 "organises", "organizes", "organised", "organized", "hosts", "hosted", "holds", "held")
@@ -184,7 +232,8 @@ MOVE_WORDS = ("falls", "fall", "fell", "rises", "rise", "rose", "jumps", "jump",
               "recovers", "rebound", "rebounds", "extends", "extend", "is back", "comeback", "strengthens", "weakens", "strength", "weakness", "pares", "trims", "crash", "crashes", "volatile", "pressure", "losses", "loss",
               "down", "up", "hits", "hit", "mixed", "retreat", "retreats", "eases", "ease", "advances", "declines", "decline", "spike", "spikes",
               "drifts", "drift", "worst", "steadies", "wobbles", "tank", "tanks", "wipes", "wiped", "wiping out", "plummets", "skids", "sheds",
-              "bounce")
+              "bounce", "sliding", "falling", "rising", "tumbling", "slipping", "gives back", "give back", "erases", "erased", "snaps", "snapped",
+              "winning streak", "losing streak")
 EVENTS: Tuple[Dict, ...] = (
     dict(code="cb-rate-decision", name="central bank rate decision", official=True,
          any=("repo rate", "rate cut", "rate cuts", "rate hike", "rate hikes", "hikes rates", "hikes rate", "raises rates", "raises interest rates",
@@ -291,7 +340,8 @@ EVENTS: Tuple[Dict, ...] = (
               "indian stocks", "dalal street", "bond yields", "treasury yields", "treasury yield", "10 year yield", "bond market", "bond rally",
               "bonds", "gilts", "rupee", "rupees", "dollar", "dollar index", "greenback", "yen", "euro", "yuan", "renminbi", "forwards", "usd inr",
               "market rally", "markets", "stock market", "stock markets", "share market", "equity markets", "risk assets", "safe havens",
-              "safe haven", "benchmarks", "benchmark indices"),
+              "safe haven", "benchmarks", "benchmark indices", "tech stocks", "global stocks", "european stocks", "stock futures", "us futures",
+              "tech futures", "equity futures", "index futures"),
          avoid=("sri lankan rupee", "lankan rupee", "pakistani rupee", "pakistan rupee", "nepalese rupee", "mauritian rupee", "indonesian rupiah", "prediction market",
                 "prediction markets", "betting", "pkr"),
          ctx=MOVE_WORDS + ("@num", "points", "pts", "per cent", "percent", "bets", "fears", "worries", "cues", "setup", "trade setup",
@@ -347,6 +397,7 @@ EVENTS: Tuple[Dict, ...] = (
          any=("ai", "artificial intelligence", "genai", "generative ai", "xai", "openai", "anthropic", "big tech", "hyperscaler", "hyperscalers",
               "data centre", "data center", "data centres", "data centers", "gpu", "gpus"),
          ctx=("raises", "funding", "capex", "spending", "spend", "investment", "invest", "invests", "valuation", "bubble", "risk", "risks", "jitters",
+              "controls", "export controls", "curbs", "export curbs",
               "fears", "sell off", "selloff", "chips", "billion", "trillion", "stocks", "shares", "deal", "order", "orders", "contract", "contracts"),
          avoid=("copyright", "stroke", "chatgpt spots", "students", "school"), drivers=("ai-capex",)),
     dict(code="conflict", name="a conflict escalation where oil, trade or defence is at stake", official=False,
@@ -434,7 +485,7 @@ SECTOR_WORDS: Tuple[Tuple[Tuple[str, ...], str], ...] = (
     (("solar", "photovoltaic", "renewable", "renewables", "green energy", "green hydrogen", "wind power", "power", "electricity", "transmission", "battery",
       "batteries", "energy storage"), "IN1101"),
     (("semiconductor", "semiconductors", "chip", "chips", "electronics", "electronic", "memory devices", "smartphone", "smartphones",
-      "laptops"), "IN080103"),
+      "laptops", "chipmaker", "chipmakers"), "IN080103"),
     (("defence", "defense", "missile", "missiles", "fighter", "warship", "warships", "submarine", "drone", "drones", "aircraft"), "IN070201"),
     (("shipbuilding", "shipyard", "shipyards", "ship repair"), "IN070201"),
     (("rail", "railway", "railways", "metro", "wagons", "locomotives", "vande bharat"), "IN070202"),
@@ -484,7 +535,7 @@ PEERS: Dict[str, Tuple[str, ...]] = {
 PEER_EVENTS = ("results", "earnings", "net profit", "profit", "profits", "revenue", "revenues", "sales", "quarter", "quarterly", "q1", "q2", "q3",
                "q4", "guidance", "outlook", "forecast", "forecasts", "acquire", "acquires", "acquired", "acquisition", "merger", "takeover", "buyout",
                "stake", "deal", "orders", "order book", "contract", "contracts", "capex", "spending", "investment", "invest",
-               "invests", "plant", "capacity", "output", "production", "layoffs", "job cuts", "cuts jobs", "buyback", "buy back", "dividend",
+               "invests", "plant", "capacity", "output", "production", "buyback", "buy back", "dividend",
                "market cap", "valuation", "bankruptcy", "default", "debt", "deliveries", "shipments",
                "demand", "prices", "tariff", "tariffs", "ban", "probe", "antitrust", "results of operations",
                "completed acquisition", "material agreement", "deal wins", "client spending", "ai spending", "data centre", "data center",
@@ -492,7 +543,16 @@ PEER_EVENTS = ("results", "earnings", "net profit", "profit", "profits", "revenu
 PEER_SHARE_WORDS = ("shares", "stock", "stocks")       # a peer's shares count as its event only beside a move word ("Nvidia stock falls 5%")
 # A peer's weak event words count only beside a figure or a move word (fresh sample #2, 11 Dec 2026): "Mamdani strikes Amazon deal" is city
 # news, "Amazon signs $10 billion deal" and "Boeing deliveries fall" are not.
-PEER_WEAK_EVENTS = ("deal", "stake", "contract", "contracts", "bid", "bids", "deliveries", "plant")
+# A takeover or listing word is weak too (task #646, precision): "Is a Tesla-SpaceX merger coming?" is talk, "Pfizer to acquire Metsera for $4.9
+# billion" is a deal. A layoff alone is not a peer's market event.
+PEER_WEAK_EVENTS = ("deal", "stake", "contract", "contracts", "bid", "bids", "deliveries", "plant", "acquire", "acquires", "acquired",
+                    "acquisition", "merger", "takeover", "buyout", "listing")
+# A layoff is not a peer's market event, even beside production or supply words ("Boeing lays off hundreds as it struggles to ramp up 737
+# production"), unless a share figure comes with it.
+PEER_AVOID = ("layoff", "layoffs", "lay off", "lays off", "laid off", "job cuts", "cuts jobs", "to cut jobs", "workforce reduction")
+# A peer's name that is also a place or a thing: the peer does not count beside these words.
+PEER_NAME_AVOID = {"xco:amazon": ("rainforest", "amazon oil", "amazon basin", "deforestation", "amazon river", "amazon region", "ecuador",
+                                  "brazilian amazon", "indigenous")}
 GLOBAL_COMPANY_WORDS = PEER_EVENTS
 
 # The figures that make a scheme, an MoU or a policy step a money matter: ₹500 crore, Rs 1.2 lakh crore, $30 billion, £1.2bn, €150,000, 12%.
@@ -511,12 +571,17 @@ GEO_MARKET_WORDS = ("oil", "crude", "brent", "gas", "lng", "energy", "fuel", "sh
 # product, a research note or a hearing is not market news ("Microsoft says AI speaks a secret language"); a data-centre pause that sinks
 # Caterpillar, chip exports or AI spending are.
 AI_DRIVER = "ai-capex"
-AI_MARKET_WORDS = ("capex", "spending", "spend", "spends", "investment", "investments", "invest", "invests", "billion", "trillion", "bn",
-                   "data centre", "data center", "data centres", "data centers", "chip", "chips", "gpu", "gpus", "semiconductor",
-                   "semiconductors", "export", "exports", "shares", "stock", "stocks", "market", "markets", "valuation", "bubble",
-                   "funding", "orders", "demand", "sales", "revenue", "earnings", "results", "profit", "power", "electricity",
-                   "hyperscaler", "hyperscalers", "infrastructure", "jitters", "selloff", "sell off", "rally", "slump", "slide",
-                   "it services", "it stocks", "outsourcing", "deal", "deals", "contract", "credit", "debt", "bonds")
+# Market substance only (task #646, precision): a spending or earnings word, a money figure, a chip word beside an export or supply word, a
+# data-centre word beside a power or building word, or a share word beside a move word. "Microsoft unveils an AI agent" and "Is AI a bubble?" are not.
+AI_STRONG_WORDS = ("capex", "ai risk", "ai risks", "big tech", "ai spending", "ai capex", "spending", "earnings", "revenue", "results", "guidance", "selloff", "sell off", "jitters",
+                   "funding", "financing", "export controls", "export curbs", "chip exports", "chip curbs", "chip ban", "hyperscaler",
+                   "hyperscalers", "it services", "it stocks", "outsourcing")
+AI_CHIP_WORDS = ("ai hardware", "hardware", "chip", "chips", "chipmaker", "chipmakers", "gpu", "gpus", "semiconductor", "semiconductors", "nvidia", "h20", "h200")
+AI_CHIP_PAIR = ("export", "exports", "curbs", "controls", "ban", "sales", "shortage", "tariff", "tariffs", "orders", "demand", "supply", "prices")
+AI_DC_WORDS = ("data centre", "data center", "data centres", "data centers", "datacenter", "datacenters", "data centre s", "data center s")
+AI_DC_PAIR = ("power", "electricity", "grid", "pause", "pauses", "halt", "halts", "construction", "buildout", "build out", "financing", "capacity",
+              "investment", "investments", "debt", "bonds", "credit")
+AI_SHARE_WORDS = ("shares", "stock", "stocks", "markets", "market", "tech", "nasdaq", "valuations", "valuation")
 # Data of another economy reaches India only when it is one of the large ones whose data move world markets (China, Japan, the euro area, the UK).
 MAJOR_ECONOMIES = ("china", "chinese", "beijing", "japan", "japanese", "tokyo", "boj", "euro area", "eurozone", "euro zone", "germany", "german",
                    "ecb", "uk", "u k", "britain", "british", "bank of england", "boe", "pboc", "yuan", "yen", "euro", "global", "world")

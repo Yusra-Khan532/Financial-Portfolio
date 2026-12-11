@@ -64,7 +64,11 @@ W_RECENCY = 10.0                # its latest report: 10 now, halving every RECEN
 RECENCY_HALF_H = 6.0
 W_OFFICIAL = 10.0               # an official release that itself reports a market event (a rate decision, data, a tariff, a rule): never for
                                 # being official alone
-HIGH, MEDIUM = 55.0, 30.0
+# High is the top 10-15% of the stories the gate keeps (task #646, calibrated on the real 48 hours of 10 Dec 2026: 55 put 36% of them at High,
+# 59 puts 13%), and a story only one outlet carries reaches High only when it reports a market move or reaches a sector through a direct link
+# (strong_single). Part 15's top tier keeps its own line of 55 (classify_data.TOP_IMPORTANCE), so no fewer cards go to human review.
+HIGH, MEDIUM = 59.0, 30.0
+MOVE_EVENTS = frozenset(("market-move", "commodity-move", "sector-move", "sector-rotation", "fx-intervention"))
 LEVEL_LABEL = {"high": "High", "medium": "Medium", "low": "Low"}
 LEVEL_RANK = {"high": 0, "medium": 1, "low": 2}
 
@@ -75,8 +79,18 @@ def reach_sum(market: Optional[Dict[str, Any]]) -> float:
     return sum(float(x.get("weight") or 0.0) for x in m.get("sectors") or ()) + SHARE_W * min(SHARES_MAX, len(m.get("shares") or ()))
 
 
-def importance(reach: float, move: float, outlets: int, official_event: bool, last_seen: datetime, now: datetime) -> Dict[str, Any]:
-    """The score out of 100 and its five parts (rounded to one decimal), and its level (high from 55, medium from 30)."""
+def strong_single(market: Optional[Dict[str, Any]]) -> bool:
+    """A one-outlet story may reach High: it reports a market move (a sized move, or a market, commodity, sector or currency move) or reaches
+    a sector through a direct link (weight 1: Part 9's strong rule, a named Indian company's sector) or names an Indian listed share."""
+    m = market or {}
+    ev = (m.get("event") or {}).get("code")
+    return bool(m.get("sized")) or ev in MOVE_EVENTS or bool(m.get("shares")) or any(float(x.get("weight") or 0) >= 1.0 for x in m.get("sectors") or ())
+
+
+def importance(reach: float, move: float, outlets: int, official_event: bool, last_seen: datetime, now: datetime,
+               single_ok: bool = True) -> Dict[str, Any]:
+    """The score out of 100 and its five parts (rounded to one decimal), and its level (high from 59, medium from 30; a one-outlet story
+    reaches High only when single_ok, see strong_single)."""
     rch = W_REACH * (1.0 - math.exp(-max(0.0, reach) / REACH_K))
     mv = W_MOVE * min(1.0, max(0.0, move))
     cov = W_COVERAGE * min(1.0, math.log(1 + max(0, outlets)) / math.log(1 + COVERAGE_FULL))
@@ -84,7 +98,7 @@ def importance(reach: float, move: float, outlets: int, official_event: bool, la
     rec = W_RECENCY * 0.5 ** (age_h / RECENCY_HALF_H)
     off = W_OFFICIAL if official_event else 0.0
     score = rch + mv + cov + rec + off
-    level = "high" if score >= HIGH else "medium" if score >= MEDIUM else "low"
+    level = "high" if score >= HIGH and (outlets > 1 or single_ok) else "medium" if score >= MEDIUM else "low"
     return {"score": round(score, 1), "level": level, "label": LEVEL_LABEL[level],
             "parts": {"reach": round(rch, 1), "move": round(mv, 1), "coverage": round(cov, 1), "recency": round(rec, 1), "official": round(off, 1)}}
 
@@ -293,7 +307,7 @@ def enrich(s: Dict[str, Any], ents: Sequence[Dict[str, Any]], titles: Sequence[s
 def score(s: Dict[str, Any], now: datetime) -> Dict[str, Any]:
     last = datetime.fromisoformat(s["lastSeen"])
     m = s.get("market") or {}
-    return importance(reach_sum(m), float(m.get("move") or 0.0), int(s["outlets"]), bool(m.get("officialEvent")), last, now)
+    return importance(reach_sum(m), float(m.get("move") or 0.0), int(s["outlets"]), bool(m.get("officialEvent")), last, now, strong_single(m))
 
 
 def scope_of(countries: Sequence[str]) -> str:
