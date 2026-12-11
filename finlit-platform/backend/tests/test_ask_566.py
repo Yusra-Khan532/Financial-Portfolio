@@ -36,6 +36,10 @@ VERBATIM = {
     "Q5": "What is Reliance Industries' 5-year EPS CAGR from FY21 to FY26, adjusted for the October 2024 1:1 bonus issue? Show the calculation.",
     "S10": "Give Bajaj Finance's Q2 FY27 Stage 1, Stage 2 and Stage 3 assets and ECL provisions, with coverage ratios",
     "T1": "Which NSE sectors shifted from weak to broad-based strength during November 2026? Was the move FII- or DII-led?",
+    # quoted in full in #574 and #573 (the signed-in live test of 7 Dec 2026)
+    "S4": "Compute ITC's EPS growth from FY24 to FY26 on a like-for-like basis excluding the hotels business. Show the working.",
+    "S2": "Build HDFC Bank's net interest margin bridge from Q2 FY26 to Q2 FY27: show the change in yield on advances, cost of funds and any other drivers, "
+          "in basis points.",
 }
 
 
@@ -78,6 +82,12 @@ def test_the_prompts_own_checks():
     f = irischeck.adjust({"score": 90.0, "notes": [], "advice": False}, bad, q5)
     assert f["score"] == 50.0 and "the prompt's own check not met (9 to 10%, working shown)" in f["notes"]
     assert irischeck.adjust({"score": 90.0, "notes": [], "advice": False}, good, q5)["score"] == 90.0
+    s4 = irischeck.rows(["S4"])[0]                                                       # #574: a formula in raw LaTeX does not pass
+    assert not irischeck.own_checks(r"Growth: \((\text{FY26 EPS} ÷ \text{FY24 EPS} − 1) × 100\)", s4)["ok"]
+    assert irischeck.own_checks("Growth: (FY26 EPS ÷ FY24 EPS − 1) × 100 = 0.73%", s4)["ok"]
+    s2 = irischeck.rows(["S2"])[0]                                                       # #573: only HDFC Bank, in basis points
+    assert irischeck.own_checks("NIM fell 12 bps; yield on advances down 30 bps, cost of funds down 18 bps.", s2)["ok"]
+    assert not irischeck.own_checks("NIM fell 12 bps. Read on FinLit: 530249 company report", s2)["ok"]
     s10 = irischeck.rows(["S10"])[0]
     assert not irischeck.own_checks("Stage 3 assets and coverage were not disclosed.", s10)["ok"]
 
