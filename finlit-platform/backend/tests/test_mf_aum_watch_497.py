@@ -48,6 +48,24 @@ def test_a_fall_that_then_settles_reads_moved_then_held():
     assert f["text"].startswith("AUM fell ₹") and f["changePct"] < 0
 
 
+def test_a_fund_that_usually_outgrows_similar_funds_says_its_usual_pace():
+    # task #497 check (11 Dec 2026): Parag Parikh Flexi Cap usually grows 1.8% a month faster than similar funds; flagged for only keeping pace with
+    # them, its note read "+25.3% while similar funds moved +27.7%; its usual month is within ±2.0%" and looked in line. The usual pace is now said.
+    fast = series(16000, lambda m: 0.012 + (0.025 if m < date(2026, 3, 1) else 0), seed=31)
+    f = verdict(group({"fast": fast}), "fast").flag
+    assert f and f["dir"] == "down" and f["sinceLabel"] == "Mar 2026" and 2.0 < f["usual"] < 2.5
+    assert f["changePct"] > f["peerPct"] - 1                                  # in rupees it grew about as much as similar funds ...
+    assert f"its usual month runs {f['usual']:.1f}% ahead of similar funds, give or take {f['band']:.1f}%." in f["text"]   # ... which is far below its usual pace
+
+
+def test_a_move_given_back_reads_moved_then_reversed_not_held():
+    # task #497 check (11 Dec 2026): an alert whose move was mostly given back read "Moved, then held" (JM Liquid: flagged up, now 51 points below)
+    back = series(12000, lambda m: 0.012 + (0.12 if m == date(2026, 6, 1) else 0) - (0.022 if date(2026, 7, 1) <= m <= date(2026, 10, 1) else 0), seed=41)
+    f = verdict(group({"back": back}), "back").flag
+    assert f and f["dir"] == "up" and f["sinceLabel"] == "Jun 2026" and f["status"] == "moved, then reversed"
+    assert f["text"].endswith("its usual month is within ±1.5%. Moved, then reversed.") and f["usual"] is not None and abs(f["usual"]) < 0.5
+
+
 def test_smaller_moves_in_the_same_direction_that_keep_adding_up_are_flagged():
     aurelia = series(23000, lambda m: 0.012 - (0.022 if m >= date(2026, 3, 1) else 0), seed=3)     # about 2.2% a month behind similar funds, never one big month
     f = verdict(group({"aurelia": aurelia}), "aurelia").flag
