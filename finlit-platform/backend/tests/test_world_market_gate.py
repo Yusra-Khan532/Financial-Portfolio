@@ -48,9 +48,9 @@ ROUTINE = [   # (source, headline, the notice the gate names)
     ("rbi-press", "Final Directions on Concentration Norms of RCBs", "co-op"),
     ("rbi-press", "Alteration in the name of “JSC VTB Bank” to “VTB Bank (Public Joint-Stock Company)” in the Second Schedule to the Reserve Bank "
                   "of India Act, 1934", "admin"),
-    ("sebi-rss", "Completion of Recovery Certificate No. 9318 of 2026 dated November 05, 2026 issued to Priyanka Jain [Defaulter] PAN: BAZPJ9596E "
+    ("sebi-rss", "Completion of Recovery Certificate No. 9318 of 2026 dated November 05, 2026 issued to A Person [Defaulter] PAN: ABCDE1234F "
                  "in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.).", "enforcement"),
-    ("sebi-rss", "Appeal No. 7178 of 2026 filed by Babulal Sahu", "enforcement"),
+    ("sebi-rss", "Appeal No. 7178 of 2026 filed by A Person", "enforcement"),
     ("govuk-news", "Business Secretary appoints Lord Stockwood as new UK Investment Adviser", "appointment"),
     ("govuk-news", "New UK-India mayoral partnership for West Midlands to bring investment and growth", "mou"),
     ("eu-presscorner", "Speech by Commissioner Lahbib at the Baltic Individual Crisis Preparedness Barometer", "speech"),
@@ -152,6 +152,36 @@ def test_a_global_peer_counts_only_with_an_event():
     assert not MG.decide(["Elon Musk's brother cashed out his Nvidia stock for a boat"], [PEER])["kept"]   # "stock" needs a move word
     assert not MG.decide(["Amazon is selling the Owala FreeSip for just $28 (plus 10 more trending deals)"],
                          [{"id": "xco:amazon", "kind": "company", "country": "US", "name": "Amazon"}])["kept"]
+
+
+AMAZON = {"id": "xco:amazon", "kind": "company", "country": "US", "name": "Amazon"}
+
+
+def test_a_peers_weak_event_word_needs_a_figure_or_a_move():
+    """Rules 2026-12-11.2 (fresh sample #2): a deal, a stake, a contract, a bid, deliveries or a plant count only beside a figure or a move."""
+    assert not MG.decide(["Mamdani, City Council strike deal on NYC Amazon delivery rules"], [AMAZON])["kept"]
+    assert not MG.decide(["Amazon’s Launch Buying Continues With Relativity Deal"], [AMAZON])["kept"]
+    assert MG.decide(["Amazon signs $10 billion cloud deal with OpenAI"], [AMAZON])["kept"]
+    assert MG.decide(["Amazon reports third-quarter results"], [AMAZON])["kept"]          # a strong event word needs nothing more
+    chevron = {"id": "xco:chevron", "kind": "company", "country": "US", "name": "Chevron"}
+    assert MG.decide(["Chevron Awards Contract for New Drilling Campaign in Venezuela"], [chevron])["kept"]
+
+
+def test_the_ai_driver_needs_a_market_or_spending_word():
+    """Rules 2026-12-11.2: Part 10's AI capex driver reaches a market only beside a market or spending word, like the geopolitical driver."""
+    ai = [{"code": "ai-capex", "score": 0.9}]
+    assert not MG.decide(["Microsoft says AI speaks in a secret 'neuralese' language"], [], ai)["kept"]
+    assert not MG.decide(["JPMorgan, Microsoft leaders warn Congress of AI's growing cyberthreat"], [], ai)["kept"]
+    d = MG.decide(["Caterpillar Stock Falls As Nscale Pauses Construction at AI Data Center Project"], [], ai)
+    assert d["kept"] and d["code"] == "driver"
+
+
+def test_a_rotation_between_indian_sectors_is_kept_with_the_sectors_it_names():
+    """The owner: "rotation of sectors". A rotation names two or more Indian sectors; each is reached."""
+    d = MG.decide(["Sector rotation: PSU banks and metals lead as IT stocks lag on Dalal Street"], india_outlet=True)
+    assert d["kept"] and d["event"]["code"] == "sector-rotation" and d["event"]["type"] == "market-move"
+    assert {s["name"] for s in d["sectors"]} == {"Metals & Mining", "Financial Services", "Information Technology"}
+    assert MG.decide(["Investors rotate from IT stocks to banks and autos"], india_outlet=True)["event"]["code"] == "sector-rotation"
 
 
 def test_the_notice_is_read_from_the_lead_headline_only(reader):

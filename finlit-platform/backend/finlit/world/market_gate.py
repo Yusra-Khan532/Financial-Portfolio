@@ -77,7 +77,7 @@ def compiled() -> Dict[str, Any]:
     return {"notices": notices, "events": events, "launch": _norm(G.LAUNCH_WORDS), "scheme": _norm(G.SCHEME_WORDS), "mou": _norm(G.MOU_WORDS),
             "officials": _norm(G.KEEP_OFFICIALS), "cb": _norm(G.CB_WORDS), "cb_driver": pairs(G.CB_DRIVER), "market": pairs(G.MARKET_DRIVERS),
             "commodity": pairs(G.COMMODITY_DRIVERS), "sector_words": pairs(G.SECTOR_WORDS), "regulators": pairs(G.REGULATOR_SECTORS),
-            "peer_events": _norm(G.PEER_EVENTS), "us": _norm(COUNTRY_US), "in": _norm(COUNTRY_IN), "geo": _norm(G.GEO_MARKET_WORDS),
+            "peer_events": _norm(G.PEER_EVENTS), "us": _norm(COUNTRY_US), "in": _norm(COUNTRY_IN), "geo": _norm(G.GEO_MARKET_WORDS), "ai": _norm(G.AI_MARKET_WORDS), "peer_weak": _norm(G.PEER_WEAK_EVENTS),
             "foreign_rupee": _norm(G.FOREIGN_RUPEE_WORDS), "corp": _norm(G.CORP_CUES), "foreign_listing": _norm(FOREIGN_LISTING),
             "major": _norm(G.MAJOR_ECONOMIES), "currency": _norm(CURRENCY_WORDS), "move": _norm(G.MOVE_WORDS),
             "peer_shares": _norm(G.PEER_SHARE_WORDS)}
@@ -322,7 +322,9 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
              "@cb": bool(any_of(padded, c["cb"])) or any(e["kind"] == "central_bank" for e in ents) or bool(set(sources) & CB_SOURCES),
              # a data story with no country named is read as its outlet's country's, unless another country is named ("Australia unveils ...")
              "@outlet_cty": "" if other_country else (outlet_country or "").upper()}
-    peer_event = bool(any_of(padded, c["peer_events"])) or bool(any_of(padded, c["peer_shares"]) and any_of(padded, c["move"]))
+    strong = [w for w in any_of(padded, c["peer_events"]) if w not in c["peer_weak"]]
+    weak_ok = bool(any_of(padded, c["peer_weak"])) and (any(G.NUMBER.search(t) for t in raw) or bool(any_of(padded, c["move"])))
+    peer_event = bool(strong) or weak_ok or bool(any_of(padded, c["peer_shares"]) and any_of(padded, c["move"]))
     company = bool(shares_e) or (bool(peers_e) and peer_event)
     events = events_of(padded, raw, flags)
     # A routine notice is read from the lead headline: one explainer among a story's twelve reports does not make the story a notice.
@@ -340,6 +342,9 @@ def decide(titles: Sequence[str], entities: Sequence[Mapping[str, Any]] = (), ta
     # A war or security report that Part 10 reads only as a geopolitical shock reaches a market when it names one (GEO_MARKET_WORDS).
     if tagged and all(t.get("code") == "geopolitical-shock" for t in tagged) and not any_of(padded, c["geo"]):
         tagged = []
+    # Part 10's AI capex driver reaches a market only beside a market or spending word (AI_MARKET_WORDS), like the geopolitical one.
+    if not any_of(padded, c["ai"]):
+        tagged = [t for t in tagged if t.get("code") != G.AI_DRIVER]
     # India's own economy drivers reach a story about India only (INDIA_ONLY_DRIVERS).
     if not flags["@india"]:
         tagged = [t for t in tagged if t.get("code") not in G.INDIA_ONLY_DRIVERS]

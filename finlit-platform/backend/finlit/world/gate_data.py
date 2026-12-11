@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Tuple
 
-VERSION = "2026-12-11.1"
+VERSION = "2026-12-11.2"
 
 # ------------------------------------------------------------------------------------------------ routine notices
 # (code, the reason's words, phrases, exempt_if_company): exempt_if_company keeps the item for the next checks when it names an Indian listed
@@ -365,7 +365,7 @@ EVENTS: Tuple[Dict, ...] = (
     dict(code="sector-move", name="an Indian sector's share move", official=False,
          any=("stocks", "shares", "stock", "index", "indices", "sector", "counters"), ctx=MOVE_WORDS, need=("@india",), drivers=(), sector_noun=True),
     dict(code="sector-rotation", name="a rotation between Indian sectors", official=False,
-         any=("rotation", "lead next rally", "lead the next rally", "to lead", "outperform", "outperformers", "laggards", "leaders", "rerating",
+         any=("rotation", "rotate", "rotates", "rotating", "lead next rally", "lead the next rally", "to lead", "outperform", "outperformers", "laggards", "leaders", "rerating",
               "re rating", "sector bets", "sectors to", "sectoral", "overweight", "underweight"), need=("@india",), drivers=(), sector_many=True),
 )
 # A regulator's rule reaches the sector it regulates.
@@ -447,6 +447,8 @@ SECTOR_WORDS: Tuple[Tuple[Tuple[str, ...], str], ...] = (
     (("telecom", "5g", "6g", "spectrum", "satcom", "broadband"), "IN1001"),
     (("bank", "banks", "banking", "lender", "lenders", "nbfc", "nbfcs", "insurance", "insurer", "insurers", "credit", "loans", "fintech",
       "payments"), "IN0501"),
+    (("metal", "metals", "nifty metal"), "IN0103"),     # the sector named whole, for a rotation ("PSU banks and metals lead"; task #646)
+    (("it stocks", "it shares", "it index", "nifty it", "it sector", "it majors", "it pack", "it companies", "tech stocks"), "IN080101"),
     (("software", "it services", "ai", "artificial intelligence", "data centre", "data center", "data centres", "data centers",
       "cloud"), "IN080101"),
     (("oil", "crude", "gas", "lng", "refinery", "refining", "petroleum", "fuel", "petrol", "diesel"), "IN0301"),
@@ -486,8 +488,11 @@ PEER_EVENTS = ("results", "earnings", "net profit", "profit", "profits", "revenu
                "market cap", "valuation", "bankruptcy", "default", "debt", "deliveries", "shipments",
                "demand", "prices", "tariff", "tariffs", "ban", "probe", "antitrust", "results of operations",
                "completed acquisition", "material agreement", "deal wins", "client spending", "ai spending", "data centre", "data center",
-               "chips", "chip", "chip sales", "export", "exports", "supply", "listing", "bid", "bids")
+               "chips", "chip", "chip sales", "export", "exports", "supply", "listing", "bid", "bids", "drilling")
 PEER_SHARE_WORDS = ("shares", "stock", "stocks")       # a peer's shares count as its event only beside a move word ("Nvidia stock falls 5%")
+# A peer's weak event words count only beside a figure or a move word (fresh sample #2, 11 Dec 2026): "Mamdani strikes Amazon deal" is city
+# news, "Amazon signs $10 billion deal" and "Boeing deliveries fall" are not.
+PEER_WEAK_EVENTS = ("deal", "stake", "contract", "contracts", "bid", "bids", "deliveries", "plant")
 GLOBAL_COMPANY_WORDS = PEER_EVENTS
 
 # The figures that make a scheme, an MoU or a policy step a money matter: ₹500 crore, Rs 1.2 lakh crore, $30 billion, £1.2bn, €150,000, 12%.
@@ -502,6 +507,16 @@ GEO_MARKET_WORDS = ("oil", "crude", "brent", "gas", "lng", "energy", "fuel", "sh
                     "tariff", "tariffs", "trade", "exports", "imports", "supply", "refinery", "refineries", "pipeline", "defence deal", "defense deal",
                     "arms deal", "missiles on", "make in india", "investors", "economy", "economic", "airspace", "flights", "airlines", "riyadh",
                     "saudi", "gulf", "aramco", "opec", "india", "indian", "pakistan")
+# Part 10's AI capex driver reaches a market only when the headlines name a market or spending word (fresh sample #2, 11 Dec 2026): an AI
+# product, a research note or a hearing is not market news ("Microsoft says AI speaks a secret language"); a data-centre pause that sinks
+# Caterpillar, chip exports or AI spending are.
+AI_DRIVER = "ai-capex"
+AI_MARKET_WORDS = ("capex", "spending", "spend", "spends", "investment", "investments", "invest", "invests", "billion", "trillion", "bn",
+                   "data centre", "data center", "data centres", "data centers", "chip", "chips", "gpu", "gpus", "semiconductor",
+                   "semiconductors", "export", "exports", "shares", "stock", "stocks", "market", "markets", "valuation", "bubble",
+                   "funding", "orders", "demand", "sales", "revenue", "earnings", "results", "profit", "power", "electricity",
+                   "hyperscaler", "hyperscalers", "infrastructure", "jitters", "selloff", "sell off", "rally", "slump", "slide",
+                   "it services", "it stocks", "outsourcing", "deal", "deals", "contract", "credit", "debt", "bonds")
 # Data of another economy reaches India only when it is one of the large ones whose data move world markets (China, Japan, the euro area, the UK).
 MAJOR_ECONOMIES = ("china", "chinese", "beijing", "japan", "japanese", "tokyo", "boj", "euro area", "eurozone", "euro zone", "germany", "german",
                    "ecb", "uk", "u k", "britain", "british", "bank of england", "boe", "pboc", "yuan", "yen", "euro", "global", "world")

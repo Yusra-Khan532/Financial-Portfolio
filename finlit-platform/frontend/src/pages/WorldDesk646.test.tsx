@@ -44,7 +44,7 @@ const GATE: GateView = {
   bySource: [{ source: "google-news-rss", kept: 244, dropped: 237 }, { source: "sebi-rss", kept: 0, dropped: 9 }],
   byReason: [{ code: "none", label: "no market link", n: 230 }, { code: "enforcement", label: "enforcement paperwork", n: 9 }],
   items: [
-    { id: 9, title: "Appeal No. 7178 of 2026 filed by Babulal Sahu", outlet: null, url: "https://www.sebi.gov.in/x", source: "sebi-rss", lastSeen: "", when: "10:00 IST",
+    { id: 9, title: "Appeal No. 7178 of 2026 filed by A Person", outlet: null, url: "https://www.sebi.gov.in/x", source: "sebi-rss", lastSeen: "", when: "10:00 IST",
       outlets: 1, official: true, notice: "enforcement", code: "notice", reason: "dropped: enforcement paperwork, no market event", rules: "2026-12-11.1" },
     { id: 8, title: "Taylor Swift's reason for leaving", outlet: "Sportskeeda", url: "javascript:alert(1)", source: "google-news-rss", lastSeen: "", when: "09:00 IST",
       outlets: 1, official: false, notice: null, code: "none", reason: "dropped: no market link (names no world driver)", rules: "2026-12-11.1" },
@@ -146,7 +146,7 @@ describe("task #646: Console > World sources > Not market-moving (last 48 h)", (
     expect(screen.getByText("sec-8k: 32")).toBeTruthy();
     const list = screen.getByRole("list");
     expect(within(list).getAllByRole("listitem")).toHaveLength(2);
-    expect(within(list).getByRole("link", { name: "Appeal No. 7178 of 2026 filed by Babulal Sahu" }).getAttribute("href")).toBe("https://www.sebi.gov.in/x");
+    expect(within(list).getByRole("link", { name: "Appeal No. 7178 of 2026 filed by A Person" }).getAttribute("href")).toBe("https://www.sebi.gov.in/x");
     expect(within(list).queryByRole("link", { name: /Taylor Swift/ })).toBeNull();               // javascript: is never a link
     expect(within(list).getByText("enforcement paperwork, no market event")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "enforcement paperwork" }));
