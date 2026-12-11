@@ -30,7 +30,7 @@ export const FD_PEOPLE = {
   long: { name: "Long-term investor", who: "Checks in weekly or monthly", blurb: "How your money is doing, what changed in your stocks and sectors, and results that matter to you.",
     order: ["money", "week", "alerts", "news", "income", "funds", "market", "sectors", "flows", "global", "heat", "screens", "tools", "learn"], hide: ["learn", "tools", "screens"], density: "detailed", explain: false, tab: "all" },
   daily: { name: "Follows the market daily", who: "Checks in every trading day", blurb: "Indices, breadth, flows, sectors and movers first; your holdings right under them.",
-    order: ["market", "sectors", "flows", "global", "heat", "alerts", "money", "week", "news", "screens", "income", "funds", "tools", "learn"], hide: ["learn", "tools", "funds", "income"], density: "detailed", explain: false, tab: "eq" },
+    order: ["market", "sectors", "flows", "global", "heat", "alerts", "money", "week", "news", "screens", "income", "funds", "tools", "learn"], hide: ["learn", "tools", "funds", "income", "screens"], density: "detailed", explain: false, tab: "eq" },
   funds: { name: "Mostly mutual funds", who: "Funds and SIPs, few shares", blurb: "Fund values and NAVs, and fund scores ahead of single stocks.",
     order: ["money", "funds", "week", "news", "market", "alerts", "income", "flows", "global", "tools", "sectors", "heat", "screens", "learn"], hide: ["sectors", "heat", "learn", "tools", "screens"], density: "compact", explain: false, tab: "mf" },
   research: { name: "Researches stocks", who: "Screens and baskets", blurb: "What changed in your screens and baskets, then the market, sectors and your holdings.",
@@ -153,5 +153,6 @@ export const FD_OWN: Partial<Record<FdId, ReadonlySet<string>>> = { money: new S
   /** pack 08: today's move by sector and Sector Pulse for the member's sectors replace the old Sectors card */ sectors: new Set(["sectors"]),
   /** pack 09: the two nets, the 30-session bars with a readout and the totals replace the old FII / DII card */ flows: new Set(["flows"]),
   /** pack 10: region tiles, the region's table and the two boxes replace the old Global markets card (its globe stays on /world/markets) */ global: new Set(["globalmarkets"]),
-  /** pack 11: the Grid · List heatmap with its pickers, fold and footer replaces the old Index heatmap card */ heat: new Set(["heatmap"]) };
+  /** pack 11: the Grid · List heatmap with its pickers, fold and footer replaces the old Index heatmap card */ heat: new Set(["heatmap"]),
+  /** pack 12: Your screens and baskets, a card of its own (no older card sat here); off by default except for "Researches stocks" */ screens: new Set<string>() };
 export const COMPACT_DROP = new Set(["say", "marketread", "snapshot", "results", "second", "buckets"]);
