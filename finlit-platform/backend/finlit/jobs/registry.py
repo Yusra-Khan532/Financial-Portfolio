@@ -324,6 +324,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "digest": "fixed: members who switched the digest on; measured about 6 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
     "prune": "database: deletes old rows; measured about 9 s",
+    "basket-changes": "database: each saved Query builder basket run once on the in-memory screener table (one table load, then a few milliseconds a basket) and its last run read and written; at most one bell alert a basket a day",
     "scores-export": "database: reads stored scores and screen lists only, at most one new day plus 3 back-fill days a run; measured in seconds",
     "presets": "database: builds the prebuilt screens from tables already held and runs the eleven chart-pattern scans on the stored daily candles; screens about 4 s, scans a few minutes (its own guard, so a scan problem never stops the screens)",
     "leadership": "database: weekly labels from stored prices, Saturdays only",
@@ -521,6 +522,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # a few a run, only in the night shift. A run with nothing to do is a success (weekends, holidays).
         Job("scores-export", ("export-scores",), priority=44, max_runtime_min=10, weight_mb=250, stall_min=8, probe="scores-export", min_gap_min=5,
             prerequisites=("presets",), sla=Sla("hours", 30), owns=(), what="the day's scores and every ready-made screen, one file a market day, for the owner's archive (/internal/export/scores)"),
+        # task #621 part F (pack 02): each saved Query builder basket compared with its last run after every close (joined / left, the rules crossed),
+        # and the day's basket alerts. Started by the presets job finishing a day that some basket has no run for (probe; presets is its prerequisite, so
+        # it reads the day's table once the lists are built). Runs whatever the page switch p1_baskets_log says, so no record day is lost (RELEASE.md).
+        Job("basket-changes", ("log-baskets",), priority=45, max_runtime_min=15, weight_mb=300, stall_min=10, probe="basket-changes", min_gap_min=5,
+            prerequisites=("presets",), sla=Sla("hours", 30), owns=(), what="saved Query builder baskets: what joined and left after each close, and the basket alerts (docs/JOBS.md)"),
         Job("stress", ("refresh-stress", "--max-minutes", "40"), cls="bulk", priority=43, max_runtime_min=50, weight_mb=300, stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)),
             sla=Sla("hours", 30), resumable=True, prerequisites=("ingest", "macro"), catchup=True, max_attempts=5, probe="stress", min_gap_min=5,
             what="Stress Lab: builds and stores the page and the company pack of every covered company (₹10,000 Cr or more: large, mid and small caps that are not banks, NBFCs or insurers), companies with no "
