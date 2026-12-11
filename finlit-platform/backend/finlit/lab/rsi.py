@@ -65,6 +65,7 @@ DAILY_KEEP = 300                        # daily closes per stock read for the 1D
 NO_STORE = {"Cache-Control": "no-store"}
 STALE_OPEN_S = 30 * 60                  # in market hours the grid is due every 15 minutes
 STALE_CLOSED_S = 80 * 3600              # outside them the last session's grid is current until the next session (a weekend included)
+RETRY_PAUSE_S = 5.0                     # a slow database or Redis step is tried again after 5 s, then 10 s (store.retry_transient)
 NOTE = "RSI is a fixed formula on past closes; it is not a forecast."
 
 BANDS: Tuple[dict, ...] = (
@@ -288,10 +289,13 @@ async def refresh(store, client, now: Optional[datetime] = None, max_minutes: fl
     now = now or datetime.now(IST)
     deadline = clock() + max_minutes * 60
     redis = store.redis
-    universe = await _universe(store)
+    from ..store import retry_transient
+    # each database and Redis step is tried again after a pause when the server is slow (11 Dec 2026: four runs in a row ended on a timeout,
+    # unrecorded, and the grid stayed at 13:11 IST); a stock's candles are written one stock at a time, so a retry never loses a fetched one
+    universe = await retry_transient(lambda: _universe(store), "lab-rsi: F&O list", pause_s=RETRY_PAUSE_S)
     if not universe:
         return {"status": "failed", "error": "no F&O shares in the instrument table (refresh-instruments has not run)"}
-    stored = await _load(redis, list(universe))
+    stored = await retry_transient(lambda: _load(redis, list(universe)), "lab-rsi: stored candles", pause_s=RETRY_PAUSE_S)
     order = sorted(universe, key=lambda s: (int((stored.get(s) or {}).get("f") or 0), s))
     fetched = settled_n = busy = failed = 0
     stopped = None
@@ -319,12 +323,15 @@ async def refresh(store, client, now: Optional[datetime] = None, max_minutes: fl
             continue
         new = [[int(c["at"].timestamp()), float(c["close"])] for c in got if c.get("close") is not None]
         rec = {"f": int(at.timestamp()), "c": merge((st or {}).get("c") or [], new, int(at.timestamp()))}
-        await redis.set(C5_KEY + sym, jsonx.dumps(rec), ex=C5_TTL)
+        body = jsonx.dumps(rec)
+        await retry_transient(lambda: redis.set(C5_KEY + sym, body, ex=C5_TTL), f"lab-rsi: {sym} candles", pause_s=RETRY_PAUSE_S)
         stored[sym] = rec
         fetched += 1
     left = len(order) - fetched - settled_n - busy - failed
-    snap = await build(store, universe, stored, now if fixed else datetime.now(IST))
-    await redis.set(LATEST_KEY, jsonx.dumps(snap), ex=LATEST_TTL)
+    at = now if fixed else datetime.now(IST)
+    snap = await retry_transient(lambda: build(store, universe, stored, at), "lab-rsi: daily closes", pause_s=RETRY_PAUSE_S)
+    grid_body = jsonx.dumps(snap)
+    await retry_transient(lambda: redis.set(LATEST_KEY, grid_body, ex=LATEST_TTL), "lab-rsi: grid", pause_s=RETRY_PAUSE_S)
     attempted = fetched + failed
     status = "failed" if attempted and not fetched else "ok"
     return {"status": status, "stocks": len(universe), "fetched": fetched, "settled": settled_n, "busy": busy, "failed": failed, "left": left,

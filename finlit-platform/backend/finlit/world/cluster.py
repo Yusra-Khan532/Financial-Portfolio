@@ -56,6 +56,7 @@ BANDS, ROWS = 8, 4
 SEEDS = tuple(zlib.crc32(f"finlit-minhash-{i}".encode()) for i in range(BANDS * ROWS))
 VECTOR_DAYS = 4
 SUMMARY_PER_RUN = 6
+RETRY_PAUSE_S = 5.0
 SUMMARY_TRIES = 3
 RESUMMARY_H = 2
 GEN_KEY = "world:stories:gen"
@@ -273,6 +274,7 @@ FROM news_items i LEFT JOIN news_item_vectors v ON v.item_id = i.id
 
 
 
+WRITE_BATCH = 250   # rows per executemany: one statement's time limit covers a bounded amount of work
 OLD_CHUNK = 500     # open stories' members are read in chunks of this many rows, each turned into its compact form before the next is read
 
 
@@ -307,11 +309,14 @@ async def embed_pending(store, now: datetime, embedder: Optional[Callable[[List[
         rows = await conn.fetch("SELECT i.id, i.title FROM news_items i LEFT JOIN news_item_vectors v ON v.item_id = i.id WHERE v.item_id IS NULL "
                                 "AND i.published_at >= $1 AND i.language = 'en' AND i.display_class = 'headline' ORDER BY i.published_at DESC LIMIT $2",
                                 now - timedelta(hours=WINDOW_H), limit)
-        if not rows:
-            return 0
-        vecs = embedder([r["title"] for r in rows])
-        data = [(r["id"], version, v, now) for r, v in zip(rows, vecs) if v]
-        await conn.executemany("INSERT INTO news_item_vectors (item_id, model, vec, at) VALUES ($1, $2, $3::real[], $4) ON CONFLICT (item_id) DO NOTHING", data)
+    if not rows:
+        return 0
+    vecs = embedder([r["title"] for r in rows])        # the model works with no connection held (it can take a while on a busy server)
+    data = [(r["id"], version, v, now) for r, v in zip(rows, vecs) if v]
+    async with store.pool.acquire() as conn:
+        for k in range(0, len(data), WRITE_BATCH):       # bounded statements: each batch has its own time limit
+            await conn.executemany("INSERT INTO news_item_vectors (item_id, model, vec, at) VALUES ($1, $2, $3::real[], $4) ON CONFLICT (item_id) DO NOTHING",
+                                   data[k:k + WRITE_BATCH])
     return len(data)
 
 
@@ -412,7 +417,9 @@ async def cluster_pending(store, now: datetime, limit: int = PER_RUN) -> Dict[st
                 if how is not None and sid is not None:
                     touched.add(sid)
                 rows.append((it.id, sid if how is not None else None, how, score if how is not None else None, now))
-            await conn.executemany("UPDATE news_items SET story_id = $2, cluster_how = $3, cluster_score = $4, clustered_at = $5 WHERE id = $1", rows)
+            for k in range(0, len(rows), WRITE_BATCH):    # bounded statements (a single statement for 3,000 rows passed its time limit on a busy server)
+                await conn.executemany("UPDATE news_items SET story_id = $2, cluster_how = $3, cluster_score = $4, clustered_at = $5 WHERE id = $1",
+                                       rows[k:k + WRITE_BATCH])
             for sid in sorted(touched):
                 await recompute(conn, sid, now)
         closed = await conn.execute("UPDATE news_stories SET status = 'closed', updated_at = $1 WHERE status = 'open' AND last_seen < $2", now, since)
@@ -506,16 +513,21 @@ async def run(store, max_minutes: float = 4.0, now: Optional[datetime] = None, e
         except Exception as e:      # the model is never a reason for clustering to fail: steps 1 and 2 still run
             fn = None
             version = f"failed ({type(e).__name__})"
-    placed = await cluster_pending(store, now)
+    from ..store import retry_transient
+    # one pass is one transaction for its writes: a pass that ends on a slow or dropped connection left nothing half-written, so it is run
+    # again after a pause (11 Dec 2026: two runs in a row ended on "connection is closed" after a statement timed out, and the stories went late)
+    placed = await retry_transient(lambda: cluster_pending(store, now), "world-cluster: clustering pass", pause_s=RETRY_PAUSE_S)
     summary: Dict[str, Any] = {"asked": 0, "written": 0}
     if summaries and time.monotonic() - started < max_minutes * 60:
         try:
             summary = await summarise(store, now, router=router)
         except Exception as e:
             summary = {"asked": 0, "written": 0, "error": type(e).__name__}
-    async with store.pool.acquire() as conn:
-        dropped = await conn.execute("DELETE FROM news_item_vectors WHERE at < $1", now - timedelta(days=VECTOR_DAYS))
-        open_n = int(await conn.fetchval("SELECT count(*) FROM news_stories WHERE status = 'open'") or 0)
+    async def tidy():
+        async with store.pool.acquire() as conn:
+            gone = await conn.execute("DELETE FROM news_item_vectors WHERE at < $1", now - timedelta(days=VECTOR_DAYS))
+            return gone, int(await conn.fetchval("SELECT count(*) FROM news_stories WHERE status = 'open'") or 0)
+    dropped, open_n = await retry_transient(tidy, "world-cluster: old vectors", pause_s=RETRY_PAUSE_S)
     if placed["items"] or placed["closed"] or summary.get("written"):
         await new_generation(store)
     return {"status": "ok", "embedding": version if fn is not None else ("not in this image" if embedder == "model" else str(version)),
