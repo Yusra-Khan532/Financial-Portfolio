@@ -24,6 +24,7 @@ import { FundsBody, FundsTools, useFunds } from "../components/dashboard/fd/Fund
 import { MarketBody, MarketTools, marketNote } from "../components/dashboard/fd/Market";   // task #616 (pack 07): The market
 import { SECTORS_NOTE, SectorsBody, SectorsTools } from "../components/dashboard/fd/Sectors";   // task #616 (pack 08): Sectors and industries
 import { FLOWS_NOTE, FlowsBody, FlowsTools } from "../components/dashboard/fd/Flows";   // task #616 (pack 09): FII / DII flows
+import { GlobalBody, GlobalTools, useGlobalNote } from "../components/dashboard/fd/Global";   // task #616 (pack 10): Global markets
 import type { MoneyTab } from "../lib/fdMoney";
 import "../components/dashboard/fd/fd.css";
 import { useUniverse, type Row } from "../lib/screener";
@@ -179,6 +180,7 @@ export function Dashboard() {
   const etfN = useEtfPortfolio(has(PLAN_FOR_PORTFOLIO), pick.param.etf).data?.items.filter((e) => !e.gone).length ?? null;
   // In the demo there is no server: the first nine largest companies stand in for a watchlist.
   useEffect(() => { if (DEMO && !wl.seeded && rows.length) watch.seed([...rows].sort((a, b) => (b.market_cap || 0) - (a.market_cap || 0)).slice(0, 9).map((r) => r.symbol)); }, [rows, wl.seeded]);
+  const globalNote = useGlobalNote();   // pack 10: "3 of 7 open · 9 overseas indices: 7 down, 2 up"
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fdashboard" replace />;
 
@@ -276,7 +278,7 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : undefined}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : undefined}
               right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
                 <a role="menuitem" href="/results">Open Results</a>
                 <a role="menuitem" href="/ipo">Open the IPO calendar</a>
@@ -286,6 +288,9 @@ export function Dashboard() {
                 <a role="menuitem" href="/markets">Open Markets today</a>
                 <a role="menuitem" href="/macro">Open Rates and inflation</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "market"], person: "own" })}>Hide this section</button></>} />
+              : r.id === "global" ? <GlobalTools menu={<>
+                <a role="menuitem" href="/world/markets">Open World markets</a>
+                <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "global"], person: "own" })}>Hide this section</button></>} />
               : r.id === "flows" ? <FlowsTools menu={<>
                 <a role="menuitem" href="/fii-dii">Open FII / DII flows</a>
                 <button type="button" role="menuitem" onClick={() => setL({ ...L, hidden: [...L.hidden, "flows"], person: "own" })}>Hide this section</button></>} />
@@ -320,6 +325,7 @@ export function Dashboard() {
               {r.id === "income" && <IncomeBody d={income} />}
               {r.id === "funds" && <FundsBody d={funds} />}
               {r.id === "flows" && <FlowsBody />}
+              {r.id === "global" && <GlobalBody compact={L.density === "compact"} />}
               {r.id === "sectors" && <SectorsBody rows={rows} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
               {r.id === "market" && <MarketBody rows={rows} compact={L.density === "compact"} readings={blocks.some((b) => b.id === "marketread")} />}
               {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
