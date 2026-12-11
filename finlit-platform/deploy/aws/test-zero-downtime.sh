@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Zero-downtime website deploys, tested for real (11 Dec 2026): the real deploy.sh, docker-compose.aws.yml and Caddyfile run on a real Docker engine
-# with a small stand-in for the website (uvicorn, like the real one, with a start delay in place of the migrations; same /api/ping and /api/health).
+# with a small stand-in for the website (uvicorn, like the real one, with a start delay in place of the migrations; same /api/ping and /api/health;
+# like the real one, a just-started process holds its event loop for a while with its warm-up and answers /api/ping?ready=1 with 503 until then).
 # The database, Redis, backup and uptime-checker services are replaced by idle containers; nothing touches /opt/finlit or the machine's disk check.
 # While deploy.sh deploys, deploys a broken build, rolls back and restarts, three probes ask through Caddy all the time (quick GETs, slow GETs that are
-# in flight when a container stops, and POSTs); every one of them must succeed, and quickly.
+# in flight when a container stops, and POSTs); every one of them must succeed, and quickly (the slowest quick one under 2 s). A changed Caddyfile
+# is switched on in the running Caddy without a gap.
 #   Run:  bash deploy/aws/test-zero-downtime.sh          (needs Docker with the compose plugin, curl, git and python3 with pip; about 4 minutes)
 #   Without Docker it says SKIP and exits 0, unless REQUIRE_DOCKER=1 (CI), where that is a failure.
 set -u
@@ -48,21 +50,30 @@ W="$T/work"; mkdir -p "$W/fp/deploy/aws" "$W/fp/backend/finlit"
 cp "$HERE/deploy.sh" "$HERE/docker-compose.aws.yml" "$HERE/Caddyfile" "$HERE/backup.sh" "$W/fp/deploy/aws/"
 cp -r "$T/wheels" "$W/fp/wheels"; echo x > "$W/fp/backend/finlit/x.py"
 cat > "$W/fp/fakeapp.py" <<'PY'
-import asyncio, json, os
+import asyncio, json, os, time
 VERSION = os.environ.get("APP_VERSION", "unknown")
+READY = {"v": False}
+async def warm_up():
+    # like the real website's start-up warm-up (finlit/ready.py): it holds the event loop, so every request this process gets meanwhile waits
+    await asyncio.sleep(1)
+    time.sleep(float(os.environ.get("ZDT_WARM_HOLD_S", "4")))
+    READY["v"] = True
 async def app(scope, receive, send):
     if scope["type"] == "lifespan":
         while True:
             m = await receive()
-            if m["type"] == "lifespan.startup": await send({"type": "lifespan.startup.complete"})
+            if m["type"] == "lifespan.startup": app.warm = asyncio.ensure_future(warm_up()); await send({"type": "lifespan.startup.complete"})
             elif m["type"] == "lifespan.shutdown": await send({"type": "lifespan.shutdown.complete"}); return
     more = True
     while more:
         m = await receive(); more = m.get("more_body", False)
     if scope["path"] == "/api/slow":
         await asyncio.sleep(3)                      # a slow page: in flight when its container is told to stop
+    status = 200
+    if scope["path"] == "/api/ping" and b"ready=1" in scope.get("query_string", b"") and not READY["v"]:
+        status = 503                                # still warming up
     body = json.dumps({"ok": True, "version": VERSION}).encode()
-    await send({"type": "http.response.start", "status": 200, "headers": [(b"content-type", b"application/json")]})
+    await send({"type": "http.response.start", "status": status, "headers": [(b"content-type", b"application/json")]})
     await send({"type": "http.response.body", "body": body})
 PY
 cat > "$W/fp/Dockerfile" <<DOCKER
@@ -118,7 +129,8 @@ probe() {   # probe KIND METHOD PATH PAUSE
 probes_on()  { rm -f "$T/stop" "$T/probe"; probe get GET /api/health 0.1 & probe slow GET /api/slow 0.2 & probe post POST /api/health 0.3 & }
 probes_off() { touch "$T/stop"; wait; }
 failed()  { awk '$2 != 200' "$T/probe" | wc -l | tr -d ' '; }
-slowest() { awk '$1 != "slow" && $3 > m {m = $3} END {printf "%.1f", m + 0}' "$T/probe"; }   # quick requests only
+slowest() { awk '$1 != "slow" && $3 > m {m = $3} END {printf "%.2f", m + 0}' "$T/probe"; }   # quick requests only
+quick()   { awk -v s="$(slowest)" 'BEGIN {print (s < 2) ? "yes" : "no"}'; }   # no visitor met a warming-up process
 seen()    { awk '$1 == "get" && $2 == 200 {print $4}' "$T/probe" | uniq | tr '\n' ' ' | sed 's/ $//'; }
 count()   { wc -l < "$T/probe" | tr -d ' '; }
 running() { docker ps --filter "label=com.docker.compose.project=$PROJECT" --format '{{.Label "com.docker.compose.service"}}' | grep -E '^app(-b)?$' | sort | tr '\n' ' ' | sed 's/ $//'; }
@@ -143,7 +155,8 @@ probes_on; sleep 2; log "deploy $v2"; bash "$D" deploy >> "$T/deploy.log" 2>&1; 
 ok "deploy of a new release succeeds" "0" "$rc"
 ok "...not one request failed across the version change ($(count) requests)" "0" "$(failed)"
 ok "...answers moved from the old version to the new one" "$v1 $v2" "$(seen)"
-ok "...no quick request waited (slowest under 3 s; was $(slowest) s)" "yes" "$(awk -v s="$(slowest)" 'BEGIN {print (s < 3) ? "yes" : "no"}')"
+ok "...each new process reported ready only after its warm-up" "yes" "$(grep -q 'warmed up and ready (/api/ping?ready=1)' "$T/deploy.log" && echo yes || echo no)"
+ok "...no quick request waited (slowest under 2 s; was $(slowest) s)" "yes" "$(quick)"
 ok "...the slow requests in flight during the switch were answered" "0" "$(awk '$1 == "slow" && $2 != 200' "$T/probe" | wc -l | tr -d ' ')"
 ok "...app-b was used and retired: only app runs" "app" "$(running)"
 ok "...the log shows the three handover steps" "3" "$(grep -c 'Zero-downtime handover, step' "$T/deploy.log")"
@@ -170,6 +183,7 @@ probes_on; sleep 1; log "rollback to $v2"; bash "$D" rollback >> "$T/deploy.log"
 ok "rollback to the previous release succeeds" "0" "$rc"
 ok "...not one request failed across the version change ($(count) requests)" "0" "$(failed)"
 ok "...answers moved back to the previous version" "$v4 $v2" "$(seen)"
+ok "...no quick request waited (slowest under 2 s; was $(slowest) s)" "yes" "$(quick)"
 ok "...only app runs afterwards" "app" "$(running)"
 
 # 6. "deploy.sh restart app" (a changed .env.aws): a new container, the same version, no gap
@@ -178,8 +192,19 @@ probes_on; log "restart app"; bash "$D" restart app >> "$T/deploy.log" 2>&1; rc=
 after="$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT" --filter label=com.docker.compose.service=app)"
 ok "restart app succeeds with a new container" "0:yes" "$rc:$([ -n "$after" ] && [ "$after" != "$before" ] && echo yes || echo no)"
 ok "...not one request failed ($(count) requests)" "0" "$(failed)"
+ok "...no quick request waited (slowest under 2 s; was $(slowest) s)" "yes" "$(quick)"
 
-# 7. no deploy, rollback or restart above stopped the jobs container (no job code changed): the one the first deploy started still runs
+# 7. a changed Caddyfile: handed to the running Caddy (its admin socket), no new container, no gap
+caddy_id="$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT" --filter label=com.docker.compose.service=caddy)"
+sed -i 's/^\tencode zstd gzip$/\tencode zstd gzip\n\theader X-Zdt-Reload "yes"/' "$W/fp/deploy/aws/Caddyfile"; v5="$(commit five-caddyfile)"
+probes_on; sleep 1; log "deploy $v5 (Caddyfile changed)"; bash "$D" deploy >> "$T/deploy.log" 2>&1; rc=$?; sleep 1; probes_off
+ok "a deploy with a changed Caddyfile succeeds" "0" "$rc"
+ok "...the new Caddyfile is live" "yes" "$(curl -s -D - -o /dev/null -m 5 "http://127.0.0.1:$PORT/api/health" | grep -qi '^x-zdt-reload: yes' && echo yes || echo no)"
+ok "...reloaded into the running Caddy, not a new container" "1:$caddy_id" "$(sed -n "/^---- deploy $v5/,\$p" "$T/deploy.log" | grep -c 'reloaded into the running Caddy, without a gap'):$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT" --filter label=com.docker.compose.service=caddy)"
+ok "...not one request failed ($(count) requests)" "0" "$(failed)"
+ok "...no quick request waited (slowest under 2 s; was $(slowest) s)" "yes" "$(quick)"
+
+# 8. no deploy, rollback or restart above stopped the jobs container (no job code changed): the one the first deploy started still runs
 ok "the jobs container was never stopped or replaced" "$jobs_id:true:0" "$(docker inspect -f '{{.Id}}:{{.State.Running}}:{{.RestartCount}}' "$jobs_id" 2>/dev/null)"
 ok "...the rollbacks left it alone" "2" "$(grep -c 'left alone (a website rollback never stops a job)' "$T/deploy.log")"
 

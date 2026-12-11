@@ -33,6 +33,13 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   must answer, and serves while `app` is replaced; Caddy picks whichever answers (Caddyfile: `lb_policy first`, health checks). A build that does
   not answer never reaches visitors (`app` is not touched). Tested on a real Docker engine with probes through Caddy (`deploy/aws/test-zero-downtime.sh`,
   CI): not one failed or held request across deploys, a broken release, rollbacks and `deploy.sh restart app`. The checks' limits are unchanged.
+  **Round 2 (11 Dec, after the first handover deploy at 20:46 UTC: 0 of 1,084 requests failed, but right after the switch requests waited 14.5 s,
+  then 5 s and 7.5 s):** a just-started process got visitors while its start-up warm-up held its one event loop. Now it reports ready only once warm:
+  `/api/ping?ready=1` answers 503 until the warm-up (lists, then what the first visitors and these checks ask, asked in memory; then the collector's
+  freeze) is done, at most 60 s after the start (`backend/finlit/ready.py`, `READY_MAX_S`). Caddy's health check and deploy.sh ask that address; plain
+  `/api/ping` (the container's healthcheck) still means alive, and older builds ignore the query. A changed Caddyfile is reloaded into the running
+  Caddy (its admin socket in its own volume) instead of a new Caddy container, and Caddy's `grace_period 5s` bounds a stop. The real-Docker test
+  now holds each new process's loop 4 s at start and requires the slowest request under 2 s (without the gate: 3.9 s).
 - **A website restart without a deploy** (the same version, a gap of 15 s to 2 minutes): Docker restarts `app` only when its main process ends; the
   health check never restarts it (Docker only reports it). The causes that can end it: the out-of-memory killer at the 500 MB limit (since 11 Dec the
   site backend inside the container volunteers as the first victim and restarts by itself in 3 s, and the health check no longer starts a 23 MB

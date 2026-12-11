@@ -78,6 +78,7 @@ from .finedge import ESSENTIAL_KEYS
 from .snapshot import PRICE_SECTIONS, SECTIONS, SNAPSHOT_VERSION
 from .store import Store, code_version, refused_key
 from .background import etag_matches, spawn
+from . import ready as ready_mod
 
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 CACHE_STOCK = "public, max-age=60, stale-while-revalidate=600"
@@ -351,6 +352,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        app.state.readiness = ready_mod.Readiness()   # /api/ping?ready=1 answers 503 until the start-up warm-up is done (at most READY_MAX_S)
         app.state.store = store or await Store.connect(settings, acquire_timeout=5)
         from .hotcache import CACHE
         CACHE.clear()   # answers kept by an earlier start (another database in the tests) are never served
@@ -379,9 +381,15 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
         async def start_warm_ups():
             """Only when a visitor was on the site in the last 15 minutes (a restart during use). A cold start with nobody here must not wake the metered
-            database: the first visitor builds these lists, and every list is cached in Redis for the next one."""
+            database: the first visitor builds these lists, and every list is cached in Redis for the next one.
+            11 Dec 2026: then what the first visitors and the uptime checks ask is asked once here (ready.py), before this process reports ready."""
             if await wake.visitor_active(app.state.store.redis):
                 await keep_lists_warm()
+                if store is None and os.environ.get("WARM_PATHS", "1") == "1":
+                    try:
+                        await ready_mod.warm_paths(app, ready_mod.warm_host(settings.allowed_hosts))
+                    except Exception:
+                        logging.getLogger("finlit.api").exception("page warm-up failed")
             else:
                 logging.getLogger("finlit.api").info("list warm-up skipped: no visitor in the last 15 minutes")
 
@@ -390,16 +398,25 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from . import looplag
 
             async def warm_then_freeze():
-                """11 Dec 2026: once the warm-up is done, what is alive is moved out of the garbage collector's sight (looplag.py, the collector)."""
+                """11 Dec 2026: once the warm-up is done, what is alive is moved out of the garbage collector's sight (looplag.py, the collector);
+                only then does this process report ready (ready.py), so the freeze's full collection never holds a visitor either."""
                 try:
                     await start_warm_ups()
                 finally:
-                    looplag.freeze_after_start()
+                    try:
+                        looplag.freeze_after_start()
+                    finally:
+                        app.state.readiness.done()
             looplag.gc_watch_install()
             lists = asyncio.create_task(warm_then_freeze())
             gc_tasks.append(asyncio.create_task(looplag.freeze_maintainer()))
         else:
-            lists = asyncio.create_task(start_warm_ups())
+            async def warm_then_ready():
+                try:
+                    await start_warm_ups()
+                finally:
+                    app.state.readiness.done()
+            lists = asyncio.create_task(warm_then_ready())
         jobs_watch = None
         if store is None and os.environ.get("JOBS_WATCH", "1") == "1":   # the supervisor cannot report its own death: the web process watches its heartbeat (docs/JOBS.md)
             from .jobs.alerts import watch_supervisor
@@ -650,8 +667,15 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
     @app.get("/api/ping")
-    async def ping():
-        """Always-cheap liveness check: touches no database, so platform health checks and keep-alive pings cannot keep a metered (serverless) database awake."""
+    async def ping(ready: int = 0):
+        """Always-cheap liveness check: touches no database, so platform health checks and keep-alive pings cannot keep a metered (serverless) database awake.
+        `?ready=1` (Caddy's health check and deploy.sh, 11 Dec 2026): 503 until this process has finished its start-up warm-up (ready.py), so visitors
+        reach it only once it is warm. Plain /api/ping answers 200 as soon as the process listens (the container's healthcheck: alive)."""
+        if ready:
+            r = getattr(app.state, "readiness", None)
+            if r is not None and not r.ready():
+                return JSONResponse({"ok": True, "ready": False}, status_code=503, headers={"Cache-Control": "no-store", "Retry-After": "2"})
+            return JSONResponse({"ok": True, "ready": True}, headers={"Cache-Control": "no-store"})
         return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
 
     # "t" starts as "never checked" (-inf), not 0: time.monotonic() counts from the machine's boot, so with 0 a machine up for less than 10 minutes
