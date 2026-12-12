@@ -24,34 +24,34 @@
 
 **The stages:**
 - [x] **S0. Re-audit and the pipeline** (12 Dec 2026, this pull request): the audit document, the audit script, the weekly workflow, the CI guard, the stages below, and the launch-readiness re-check.
-- [ ] **S1. Brand and wording in search and sharing.**
+- [ ] **S1 (workspace task #661). Brand and wording in search and sharing.**
   - A new share image (1200×630) built from the 6 Dec pack's own lockup with `frontend/scripts/make-share-images.py`: placed as given, never stretched, recoloured or boxed, like the blog's share pictures. Give it a new file name, so WhatsApp, LinkedIn and X fetch it afresh.
   - The Article, NewsArticle and blog publisher logos moved to the pack's lockup PNG.
   - The retired names removed from `llms.txt` (FinLit IQ, Silver).
   - The blog's "before you buy any gold or silver ETF" lines read against "describe, never advise".
   - CLAUDE.md's logo paragraph updated.
   - Done when the audit shows no `brand` or `llms.txt` problem, and a shared link previews the new logo (LinkedIn Post Inspector, a WhatsApp message to oneself).
-- [ ] **S2. Duplicates and soft 404s.**
+- [ ] **S2 (workspace task #662). Duplicates and soft 404s.**
   - Industry pages (`/sectors/<slug>`), ETF pages (`/etfs/<symbol>`), superinvestor pages and IPO pages get their own head from stored data: the name in the title, 2–3 real dated figures in the description, their own H1 and a short facts lead.
   - Made-up values in sectors, ETFs, superinvestors, IPOs, Prism, timeline, blog and legal answer a real 404.
   - `/prism/<symbol>` (plan-gated) and `/timeline/<symbol>` are either noindexed or given their own content; decide in the stage and record why.
   - The indexable ones are added to the sitemap.
   - Done when the audit shows no `duplicates` or `soft404` problem.
-- [ ] **S3. Company pages for every company** (the biggest lever).
+- [ ] **S3 (workspace task #663). Company pages for every company** (the biggest lever).
   - Today only 15–22% of company pages (6 and 9 of 40 in two random samples) carry the facts block, because the crawler text needs a stored report and most companies have none until someone opens them.
   - Build the facts for every company: either from the stored tables the report itself is made from, or with a light supervisor job that prepares the stored summary for every company (read `docs/JOBS.md` first; jobs never stop).
   - Then Phase 1 part 2 (the React report shows the same answer and questions), the ISIN in JSON-LD, and the next results date.
   - Done when at least 38 of 40 random company pages carry the facts block and the rest say why.
-- [ ] **S4. Real `lastmod`, IndexNow and a sitemap index**, as designed under Phase 0 below. It reuses S3's facts, so it comes after S3. Done when fewer than 10% of `lastmod` dates are the same day, and IndexNow accepts the changed addresses.
-- [ ] **S5. Each page's own text first, the shared block shorter** (likely 3 parts: hubs, tools, shared block).
+- [ ] **S4 (workspace task #664). Real `lastmod`, IndexNow and a sitemap index**, as designed under Phase 0 below. It reuses S3's facts, so it comes after S3. Done when fewer than 10% of `lastmod` dates are the same day, and IndexNow accepts the changed addresses.
+- [ ] **S5 (workspace task #665). Each page's own text first, the shared block shorter** (likely 3 parts: hubs, tools, shared block).
   - Every public page opens with a 40–60 word answer, what is on it and live examples (M2 hubs: screener, research reports, funds, sectors, calculators).
   - The tool page template with `WebApplication` JSON-LD, `/dcf-calculator` (301 from `/dcf`), a `/calculators` hub, a `/methodology` hub, and a real crawler page for `/mcp`.
   - Done when no public page has fewer than 120 words of its own in the audit.
-- [ ] **S6. Speed.**
+- [ ] **S6 (workspace task #666). Speed.**
   - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
   - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
   - Done when home is under 2.5 s, the company page makes 60 requests or fewer (then 30) and layout shift is under 0.1.
-- [ ] **S7. Launch readiness, the Claude part.** Its own ordered list is in `docs/launch-readiness/PROGRESS.md` ("Pipeline").
+- [ ] **S7. Launch readiness, the Claude part.** Its own ordered list is in `docs/launch-readiness/PROGRESS.md` ("Pipeline"; workspace tasks #667–#675).
 - [ ] **S8. The founder and team part:**
   - trust facts (Phase 3);
   - the `app.` decision;

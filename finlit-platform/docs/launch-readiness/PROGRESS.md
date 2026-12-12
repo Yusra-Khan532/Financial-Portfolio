@@ -53,17 +53,17 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - **Soft 404s:** `/legal/<anything>` answers 200 with "We cannot find that page". So `/legal/refund` looks present to a quick check, but there is no refund page. Fixed in search stage S2.
 
 ## Pipeline (12 Dec 2026): the Claude items in this order, one task and one pull request each
-- [ ] L1. Backups in another region:
+- [ ] L1 (workspace task #667). Backups in another region:
   - the upload code (an S3 bucket in another region with versioning, or a second server in another region), switched off until the founder's bucket and key exist;
   - plus the monthly restore-test script (newest dump into a scratch database, row counts compared, the result in the admin console).
-- [ ] L2. One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) on the five member mails sent through `auth/mailer.py`, and a test that every non-transactional mail carries them.
-- [ ] L3. Drafts for the lawyer: the privacy notice in DPDP shape and with today's facts (hosting, locations, processors, encryption), and the terms with the paid-plan terms. The live text changes only after the lawyer's read.
-- [ ] L4. Two plan documents: the incident plan (one page: CERT-In within 6 hours, DPDP from May 2027) and the Mumbai migration plan (zero downtime, Sydney kept 1 week; also logs kept 180 days in India).
-- [ ] L5. Accessibility: axe-core on the 15 main pages (light and dark, desktop and phone), with the findings fixed, one pull request per page group.
-- [ ] L6. Error tracking with no personal data, plus a daily "errors today" mail; and real-user Core Web Vitals (first-party, CSP-safe) in the admin console. The latter also measures search stage S6 on real visitors.
-- [ ] L7. Edge caching of public HTML at Cloudflare for a few minutes. Only for answers marked `public`, and only for requests without the session cookie (the 11 Dec rule).
-- [ ] L8. Server alerts that reach a person: memory as well as disk, by e-mail; the chrony step for the founder; and an outside monitor that really runs every few minutes.
-- [ ] L9. Data checks: 20 random companies a day against a second source; an end-to-end splits and bonuses test; "last updated" consistent on every number block.
+- [ ] L2 (workspace task #668). One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) on the five member mails sent through `auth/mailer.py`, and a test that every non-transactional mail carries them.
+- [ ] L3 (workspace task #669). Drafts for the lawyer: the privacy notice in DPDP shape and with today's facts (hosting, locations, processors, encryption), and the terms with the paid-plan terms. The live text changes only after the lawyer's read.
+- [ ] L4 (workspace task #670). Two plan documents: the incident plan (one page: CERT-In within 6 hours, DPDP from May 2027) and the Mumbai migration plan (zero downtime, Sydney kept 1 week; also logs kept 180 days in India).
+- [ ] L5 (workspace task #671). Accessibility: axe-core on the 15 main pages (light and dark, desktop and phone), with the findings fixed, one pull request per page group.
+- [ ] L6 (workspace task #672). Error tracking with no personal data, plus a daily "errors today" mail; and real-user Core Web Vitals (first-party, CSP-safe) in the admin console. The latter also measures search stage S6 on real visitors.
+- [ ] L7 (workspace task #673). Edge caching of public HTML at Cloudflare for a few minutes. Only for answers marked `public`, and only for requests without the session cookie (the 11 Dec rule).
+- [ ] L8 (workspace task #674). Server alerts that reach a person: memory as well as disk, by e-mail; the chrony step for the founder; and an outside monitor that really runs every few minutes.
+- [ ] L9 (workspace task #675). Data checks: 20 random companies a day against a second source; an end-to-end splits and bonuses test; "last updated" consistent on every number block.
 
 ## The 6 that matter most (CHECKLIST section 0)
 - [ ] 1. SEBI check before charging for any paid plan (founder + lawyer)
