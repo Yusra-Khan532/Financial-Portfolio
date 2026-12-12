@@ -1,0 +1,481 @@
+{
+ "group": {
+  "id": "combined",
+  "name": "All-rounders",
+  "featured": true,
+  "isNew": true,
+  "position": "third: Top rated, Momentum, All-rounders, Sectors, Growth, Themes, then the rest",
+  "intro": "Each All-rounders screen needs three things to agree: the company’s fundamentals, how the stock has done against the market, and its chart."
+ },
+ "commonHowItWorks": [
+  "Every All-rounders screen starts from companies with a full Prism score that is not Weak, a full year of prices, a price of ₹30 or more and at least ₹1.5 Cr traded a day, with the price above its 200-day average and the 50-day average above the 200-day. Include provisional adds companies rated on a shorter history, with their badge.",
+  "The Nifty 500’s 6-month return is the yardstick for “ahead of the market”."
+ ],
+ "presets": [
+  {
+   "id": "combined-quality-momentum",
+   "name": "Quality momentum",
+   "group": "combined",
+   "number": 1,
+   "cardText": "Sound quality and growth, ahead of the Nifty 500 over 6 months, close to the 52-week high, with a setup or chart pattern in the last 5 sessions.",
+   "parts": [
+    {
+     "n": 1,
+     "title": "Fundamentals",
+     "text": "Sound Quality and Growth & Profitability scores."
+    },
+    {
+     "n": 2,
+     "title": "Against the market",
+     "text": "6-month return ahead of the Nifty 500."
+    },
+    {
+     "n": 3,
+     "title": "The chart",
+     "text": "Close to its 52-week high, and on a Setups or Chart patterns list in the last 5 sessions."
+    }
+   ],
+   "howItWorks": [
+    "COMMON_1",
+    "The list is ordered by 6-month return, the largest first.",
+    "COMMON_2"
+   ],
+   "fundamentalsColumn": {
+    "line1": "Quality {prism_quality} · Growth {prism_fundamental}",
+    "line2": ""
+   },
+   "chips": [
+    {
+     "id": "include-provisional",
+     "label": "Include provisional",
+     "default": false,
+     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+    }
+   ],
+   "kind": "rules",
+   "handledBy": "server",
+   "isNew": true,
+   "top10": false,
+   "figure": "FinLit Prism",
+   "disclaimer": "A screen narrows a list. It is not a recommendation.",
+   "listKey": {
+    "header": "6 months",
+    "line2": "{fundamentals line1}"
+   }
+  },
+  {
+   "id": "combined-growth-fair-price",
+   "name": "Growth at a fair price, in an uptrend",
+   "group": "combined",
+   "number": 2,
+   "cardText": "High growth and profitability without a stretched valuation, a positive 6-month return and an uptrend on both trend views.",
+   "parts": [
+    {
+     "n": 1,
+     "title": "Fundamentals",
+     "text": "A high Growth & Profitability score, with a Valuation score that is not stretched."
+    },
+    {
+     "n": 2,
+     "title": "Against the market",
+     "text": "A positive 6-month return."
+    },
+    {
+     "n": 3,
+     "title": "The chart",
+     "text": "Within 15% of its 52-week high, with an uptrend on the short-term view as well as the long-term view."
+    }
+   ],
+   "howItWorks": [
+    "COMMON_1",
+    "The list is ordered by Growth & Profitability, then by 6-month return.",
+    "COMMON_2"
+   ],
+   "fundamentalsColumn": {
+    "line1": "Growth {prism_fundamental} · Valuation {prism_valuation}",
+    "line2": ""
+   },
+   "chips": [
+    {
+     "id": "include-provisional",
+     "label": "Include provisional",
+     "default": false,
+     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+    }
+   ],
+   "kind": "rules",
+   "handledBy": "server",
+   "isNew": true,
+   "top10": false,
+   "figure": "FinLit Prism",
+   "disclaimer": "A screen narrows a list. It is not a recommendation.",
+   "listKey": {
+    "header": "Growth",
+    "line2": "Valuation {prism_valuation} · 6M {ret_6m}"
+   }
+  },
+  {
+   "id": "combined-low-risk-leaders",
+   "name": "Low-risk leaders",
+   "group": "combined",
+   "number": 3,
+   "cardText": "Low risk, sound quality and modest debt, leading its industry peers and ahead of the Nifty 500 over 6 months, close to the 52-week high, with calmer daily moves than most.",
+   "parts": [
+    {
+     "n": 1,
+     "title": "Fundamentals",
+     "text": "Sound Risk and Quality scores, and debt no larger than equity (not used for financial companies)."
+    },
+    {
+     "n": 2,
+     "title": "Against the market",
+     "text": "6-month return ahead of the Nifty 500 and in the top quarter of its industry, with calmer day-to-day moves than most actively traded companies."
+    },
+    {
+     "n": 3,
+     "title": "The chart",
+     "text": "Close to its 52-week high."
+    }
+   ],
+   "howItWorks": [
+    "COMMON_1",
+    "The list is ordered by 6-month return, the largest first.",
+    "COMMON_2"
+   ],
+   "fundamentalsColumn": {
+    "line1": "Risk {prism_risk} · Quality {prism_quality}",
+    "line2": "Debt to equity {debt_to_equity:0.00} | Debt to equity not used (financial)"
+   },
+   "chips": [
+    {
+     "id": "include-provisional",
+     "label": "Include provisional",
+     "default": false,
+     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+    }
+   ],
+   "kind": "rules",
+   "handledBy": "server",
+   "isNew": true,
+   "top10": false,
+   "figure": "FinLit Prism",
+   "disclaimer": "A screen narrows a list. It is not a recommendation.",
+   "listKey": {
+    "header": "Risk score",
+    "line2": "6M {ret_6m} · Quality {prism_quality}"
+   }
+  },
+  {
+   "id": "combined-strong-results-setup",
+   "name": "Strong results with a setup",
+   "group": "combined",
+   "number": 4,
+   "cardText": "On the Strong results list with sound growth, ahead of the Nifty 500 over 6 months, with a setup or chart pattern in the last 5 sessions.",
+   "parts": [
+    {
+     "n": 1,
+     "title": "Fundamentals",
+     "text": "On the Strong results, sound rating list, with a sound Growth & Profitability score."
+    },
+    {
+     "n": 2,
+     "title": "Against the market",
+     "text": "6-month return ahead of the Nifty 500."
+    },
+    {
+     "n": 3,
+     "title": "The chart",
+     "text": "On a Setups or Chart patterns list in the last 5 sessions."
+    }
+   ],
+   "howItWorks": [
+    "COMMON_1",
+    "The list is ordered by 6-month return, the largest first.",
+    "COMMON_2"
+   ],
+   "fundamentalsColumn": {
+    "line1": "Growth {prism_fundamental}",
+    "line2": "Strong results list"
+   },
+   "chips": [
+    {
+     "id": "include-provisional",
+     "label": "Include provisional",
+     "default": false,
+     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+    }
+   ],
+   "kind": "rules",
+   "handledBy": "server",
+   "isNew": true,
+   "top10": false,
+   "figure": "FinLit Prism",
+   "disclaimer": "A screen narrows a list. It is not a recommendation.",
+   "listKey": {
+    "header": "Result",
+    "value": "result verdict badge (Results page)",
+    "line2": "{first setup} · 6M {ret_6m}"
+   }
+  }
+ ],
+ "listText": "{count} pass · new list",
+ "summaryStrip": "{healthyOrStrong} rated Healthy or Strong · {leaders} lead their peers · {industries} industries",
+ "footer": "On how many shows how many of the four All-rounders screens a company is on, and which. A screen narrows a list. It is not a recommendation.",
+ "waitingForIndex": "Waiting for today's Nifty 500 close",
+ "listTextInfo": "Refreshed after every close. Its record starts on launch day.",
+ "onHowManyColumn": {
+  "header": "On how many",
+  "full": "How many of the four All-rounders screens it is on today, and which",
+  "line1": "{n} of 4",
+  "line2": "Screens {list joined with ' · '}"
+ },
+ "groupHint": "{group} has {n} lists: the first is open below. Pick another here.",
+ "changedPresets": [
+  {
+   "id": "strong-results",
+   "name": "Strong results, sound rating",
+   "group": "Growth",
+   "cardText": "Latest quarter: sales up 15% or more and profit up 20% or more on a year ago, with a Strong or Good result against its industry; Prism 55 or more.",
+   "ownColumns": [
+    "Result",
+    "Sales growth",
+    "Profit growth"
+   ],
+   "keyColumn": "Result",
+   "listKey": {
+    "header": "Result",
+    "about": "The latest quarter against the typical company in its industry, as on the Results page: Strong, Good, In line, Weak or Poor"
+   }
+  },
+  {
+   "id": "fresh-results",
+   "name": "Fresh results: strong quarter, sound rating",
+   "group": "Growth",
+   "cardText": "Results out in the last 2 sessions: sales up 15% or more, profit up 20% or more and a Strong or Good result against its industry; Prism 55 or more.",
+   "ownColumns": [
+    "Result",
+    "Sales growth",
+    "Profit growth"
+   ],
+   "keyColumn": "Result",
+   "listKey": {
+    "header": "Result",
+    "about": "The latest quarter against the typical company in its industry, as on the Results page: Strong, Good, In line, Weak or Poor"
+   }
+  },
+  {
+   "id": "sector-results-leading",
+   "name": "Strong results in leading sectors",
+   "group": "Sectors",
+   "cardText": "On the Strong results list, in the 10 strongest industries on Sector Rotation.",
+   "ownColumns": [
+    "Result",
+    "Sales growth",
+    "Industry rank"
+   ],
+   "keyColumn": "Result",
+   "listKey": {
+    "header": "Result",
+    "about": "The latest quarter against the typical company in its industry, as on the Results page: Strong, Good, In line, Weak or Poor"
+   }
+  },
+  {
+   "id": "weak-results",
+   "name": "Weak results, sound rating",
+   "group": "Safety",
+   "cardText": "Latest quarter: profit down 20% or more on a year ago with a Weak or Poor result against its industry, though Prism is 55 or more.",
+   "ownColumns": [
+    "Result",
+    "Profit growth",
+    "Sales growth"
+   ],
+   "keyColumn": "Result",
+   "listKey": {
+    "header": "Result",
+    "about": "The latest quarter against the typical company in its industry, as on the Results page: Strong, Good, In line, Weak or Poor"
+   }
+  },
+  {
+   "id": "consistent-growers",
+   "name": "Consistent growers",
+   "group": "Growth",
+   "cardText": "Sales grew in at least 4 of the last 5 years and by 12% or more a year over 3 years, with profit up 10% or more a year over 3 years; Prism 50 or more.",
+   "ownColumns": [
+    "Years grown",
+    "Sales 3-yr",
+    "Profit 3-yr"
+   ],
+   "keyColumn": "Years grown",
+   "listKey": {
+    "header": "Years grown",
+    "about": "Years of sales growth out of the last 5, then sales and profit growth a year over 3 years"
+   }
+  },
+  {
+   "id": "sector-strong-healthy",
+   "name": "Strong stocks in healthy sectors",
+   "group": "Sectors",
+   "cardText": "\"Strong\" here means price strength, not the Prism score. Companies in an uptrend on both views, ahead of the NIFTY 500 over 6 months and within 15% of their 52-week high, in industries rising together, pulling ahead or bouncing back.",
+   "ownColumns": [
+    "6 months",
+    "Industry rank",
+    "Pulse"
+   ],
+   "keyColumn": "6 months",
+   "listKey": {
+    "header": "6 months",
+    "about": "Price change over the last 6 months"
+   }
+  },
+  {
+   "id": "sector-rebound-leaders",
+   "name": "Rebound leaders",
+   "group": "Sectors",
+   "cardText": "The top 3 companies by 6-month change in industries that are bouncing back, themselves in a short-term uptrend.",
+   "ownColumns": [
+    "Place in ind.",
+    "Pulse",
+    "6 months"
+   ],
+   "keyColumn": "Place in ind.",
+   "listKey": {
+    "header": "Place in ind.",
+    "about": "Place in its industry by 6-month change"
+   }
+  },
+  {
+   "id": "sector-turning-up",
+   "name": "Leaders in sectors turning up",
+   "group": "Sectors",
+   "cardText": "Leaders of their industry (top quarter by 6-month change), not in a long-term downtrend, in industries that climbed 6 or more places on Sector Rotation in 4 weeks.",
+   "ownColumns": [
+    "Ranks climbed",
+    "Industry rank",
+    "Vs peers"
+   ],
+   "keyColumn": "Ranks climbed",
+   "listKey": {
+    "header": "Ranks climbed",
+    "about": "Places its industry climbed on Sector Rotation in 4 weeks"
+   }
+  },
+  {
+   "id": "pattern-tight_range",
+   "name": "Tight range",
+   "group": "Chart patterns",
+   "cardText": "At least 18 sessions inside a 6% range, in a long-term uptrend.",
+   "ownColumns": [
+    "Days in range",
+    "Range",
+    "Status"
+   ],
+   "keyColumn": "Days in range",
+   "listKey": {
+    "header": "Days in range",
+    "about": "Sessions the price has stayed inside a 6% range"
+   }
+  },
+  {
+   "id": "pattern-big_reversal",
+   "name": "Big reversal",
+   "group": "Chart patterns",
+   "cardText": "After a fall of 15% or more from the 52-week high, a one-day rise of 6% or more on at least twice the usual volume in the last 5 sessions.",
+   "ownColumns": [
+    "Day’s move",
+    "Volume vs avg",
+    "When"
+   ],
+   "keyColumn": "Day’s move",
+   "listKey": {
+    "header": "Day’s move",
+    "about": "The biggest one-day rise in the last 5 sessions"
+   }
+  },
+  {
+   "id": "turnarounds",
+   "name": "Turnarounds",
+   "group": "Value and income",
+   "cardText": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen since (40 or more now).",
+   "ownColumns": [
+    "Profit growth",
+    "Prism change",
+    "Sales growth"
+   ],
+   "keyColumn": "Profit growth",
+   "listKey": {
+    "header": "Profit growth",
+    "about": "Profit against the same quarter a year ago"
+   }
+  },
+  {
+   "id": "low-volatility",
+   "name": "Low-volatility names",
+   "group": "Safety",
+   "cardText": "Yearly price swings of 18% or less (about the calmest 15%); Prism 50 or more.",
+   "ownColumns": [
+    "52-week range",
+    "Volatility"
+   ],
+   "keyColumn": "52-week range",
+   "listKey": {
+    "header": "Volatility",
+    "about": "How much the price swings in a year"
+   }
+  },
+  {
+   "id": "institutions-buying",
+   "name": "Institutions buying, sound rating",
+   "group": "Ownership",
+   "cardText": "Foreign and domestic institutions together added 1 point or more of stake last quarter; Prism 55 or more.",
+   "ownColumns": [
+    "Institutions",
+    "Foreign inst.",
+    "Domestic inst."
+   ],
+   "keyColumn": "Institutions",
+   "listKey": {
+    "header": "Inst. stake",
+    "about": "Institutions’ stake change: foreign and domestic together, last quarter (points)"
+   }
+  },
+  {
+   "id": "pattern-ema50_pullback",
+   "name": "50-day EMA pullback",
+   "group": "Chart patterns",
+   "cardText": "Back within 2% of the 50-day average after a 15% or bigger 6-month rise, in a long-term uptrend.",
+   "ownColumns": [
+    "Vs 50-day avg",
+    "6 months",
+    "Status"
+   ],
+   "keyColumn": "Vs 50-day avg",
+   "listKey": {
+    "header": "Vs 50-day avg",
+    "about": "Price against its 50-day average"
+   }
+  },
+  {
+   "id": "pattern-shakeout",
+   "name": "Shakeout",
+   "group": "Chart patterns",
+   "cardText": "Fell 6% or more under its recent range, then closed back near the range top; not in a long-term downtrend.",
+   "ownColumns": [
+    "Fall to low",
+    "Status"
+   ],
+   "keyColumn": "Fall to low",
+   "listKey": {
+    "header": "Fall to low",
+    "about": "How far it fell under its recent range before coming back"
+   }
+  }
+ ],
+ "verdictLabels": [
+  "Strong",
+  "Good",
+  "In line",
+  "Weak",
+  "Poor",
+  "Loss"
+ ]
+}

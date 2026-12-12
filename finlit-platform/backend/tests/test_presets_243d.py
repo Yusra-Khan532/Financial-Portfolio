@@ -9,6 +9,7 @@ from starlette.datastructures import QueryParams
 from finlit.presets import api, engine, sectorread
 from finlit.presets.registry import ALL, BANNED_WORDS, BY_ID, SECTOR_ADV, STD_SECTOR
 from finlit.screener.data import Table
+from finlit.technical_wording import rating_word
 
 AS_OF = date(2026, 11, 19)
 
@@ -44,7 +45,7 @@ def row(sym, mcap=20000, **m):
 
 def pz(st=30, lt=30, **extra):
     return {"prism_final": 70, "prism_status": "RATED", "prism_label": "HEALTHY", "prism_fundamental": 60, "prism_valuation": 60, "prism_quality": 60, "prism_risk": 60,
-            "prism_st_score": st, "prism_lt_score": lt, "prism_st": "Positive", "prism_lt": "Positive", **extra}
+            "prism_st_score": st, "prism_lt_score": lt, "prism_st": rating_word(None, st), "prism_lt": rating_word(None, lt), **extra}   # the live words (Uptrend, Sideways ...)
 
 
 def frame(prism=None, setups=None):
@@ -99,16 +100,22 @@ def test_six_sectors_screens_on_advanced_only_with_words_and_i_notes():
 def test_each_sectors_rule():
     prism = {s: pz() for s in SYMS}
     prism["SBIN"] = pz(lt=10)
-    prism["TATAPOWER"] = pz(st=10)
-    prism.update({"HDFCBANK": pz(res_fresh=1.0, res_rank=5, res_verdict="Strong", res_profit_yoy=30.0), "BAJFIN": pz(res_fresh=1.0, res_rank=4, res_verdict="Good", res_profit_yoy=50.0),
-                  "DLF": pz(res_fresh=1.0, res_rank=5, res_verdict="Strong", res_profit_yoy=90.0)})
+    prism["TATAPOWER"] = pz(lt=-30)
+    prism["BAJFIN"] = pz(sh_place6=2.0)
+    prism["LOWFIN"] = pz(sh_place6=5.0)
+    prism.update({"HDFCBANK": pz(res_fresh=1.0, res_rank=5, res_verdict="Strong", res_profit_yoy=30.0), "DLF": pz(res_fresh=1.0, res_rank=5, res_verdict="Strong", res_profit_yoy=90.0)})
     fr = frame(prism, setups={"Tight range": ["SBIN", "NTPC", "LOWFIN"]})
     assert syms(engine.run(fr, BY_ID["sector-leaders-leading"])) == ["HDFCBANK"]            # SBIN is In line; BAJFIN's industry is behind
-    assert syms(engine.run(fr, BY_ID["sector-rebound-leaders"])) == ["BAJFIN"]              # Thrust CAP, top quarter; LOWFIN is bottom quarter
+    # task #659 (RULE-CHANGES 7): Thrust CAP or Thrust C, in the top 3 of its industry over 6 months, short-term trend up; LOWFIN is 5th
+    body = engine.run(fr, BY_ID["sector-rebound-leaders"])
+    assert syms(body) == ["BAJFIN"] and body["rows"][0]["sh_place6"] == 2.0
     assert syms(engine.run(fr, BY_ID["sector-early-leaders"])) == ["BAJFIN", "NTPC"]         # Full and Early flags, ordered by Tailwinds
     assert syms(engine.run(fr, BY_ID["sector-setups-behind"])) == ["SBIN", "LOWFIN"]        # NTPC's industry is in a Washout and behind
-    assert syms(engine.run(fr, BY_ID["sector-turning-up"])) == ["NTPC", "DLF"]              # Behind but gaining Leaders, the industry climbing most first; TATAPOWER st 10
-    assert syms(engine.run(fr, BY_ID["sector-results-leading"])) == ["HDFCBANK", "BAJFIN"]  # DLF's industry is behind and Fading
+    # task #659 (RULE-CHANGES 8): the industry climbed 6 ranks or more in 4 weeks (Power only; Realty climbed 1), a Leader, long-term trend not down (TATAPOWER is down)
+    assert syms(engine.run(fr, BY_ID["sector-turning-up"])) == ["NTPC"]
+    # task #659 (RULE-CHANGES 9): on today's Strong results list and the industry ranked in the top 10 (Banks 4th; Realty 33rd)
+    fr.strong_today = {"HDFCBANK", "DLF"}
+    assert syms(engine.run(fr, BY_ID["sector-results-leading"])) == ["HDFCBANK"]
 
 
 def test_any_advanced_screen_carries_the_sector_reading_and_its_dates():
@@ -118,7 +125,8 @@ def test_any_advanced_screen_carries_the_sector_reading_and_its_dates():
     assert [c["label"] for c in bands] == ["Industry", "Rotation", "Pulse", "Vs peers", "Tailwinds"] == [x[1] for x in STD_SECTOR]
     r = body["rows"][0]
     assert (r["sr_industry"], r["sr_rotation"], r["sr_pulse"], r["sr_peer"], r["sr_slug"], r["sr_rank"], r["sr_rank_4w"]) == ("Banks", "Ahead and gaining · 3 wk", "Rising together", "Leader", "banks", 4.0, 2.0)
-    assert body["dataDates"] == {"prices": "2026-11-19", "setups": None, "sectors": "2026-11-06", "rotation": "2026-11-06"}
+    assert body["dataDates"] == {"prices": "2026-11-19", "setups": None, "sectors": "2026-11-06", "rotation": "2026-11-06",
+                                 "prism": None, "nifty500": None}      # task #659: the newest Prism score's date and the Nifty 500 close's (none here)
     assert "basic-strong-all-four" not in BY_ID           # task #283: the Basic tab (on the retired FinLit IQ) is gone; every screen carries the sector reading
 
 
