@@ -13,8 +13,10 @@ import {
   tabDefaults, type ColId, type FundRow, type ListQuery, type SortKey,
 } from "../lib/mf";
 import { keyLabel, selectionTitle, tabLabel } from "../lib/mfCategories";
-import { ColumnPicker, Controls, Pager } from "../mf/Controls";
-import { CategoryPicker, cardOn } from "../mf/Dashboard";
+import { ColumnPicker, Pager } from "../mf/Controls";
+import { FundsBar } from "../mf/FundsBar";   // task #656: the filters in the shared bar above the table
+import { FundTools } from "../components/filterbar/FundTools";
+import { dataChip } from "../lib/fundChip";
 import { FundTable } from "../mf/FundTable";
 import { LoadingNotice, SortPills, SummaryCards } from "../mf/Summary";
 import { summarise } from "../lib/mfSummary";
@@ -38,7 +40,8 @@ import "../styles/task468.css";   // task #468: the six figures as one Fund Mark
 import "../styles/mfaudit624c.css";   // task #624 part 3: the audit's P3 items (after task468.css, whose rules it adjusts)
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
 import { capFirst } from "../lib/dots";
-import { scrollToUnderBars } from "../lib/keepPlace";   // task #624 (MF-16): a new page of the list opens at the table, not the page top
+import { scrollToUnderBars } from "../lib/keepPlace";
+import "../styles/funds656.css";   // task #656: the bar on /funds, the table at full width, the narrow right-edge fade   // task #624 (MF-16): a new page of the list opens at the table, not the page top
 
 /** Task #345 (23 Nov 2026, the team): on the list page "Fund industry trends" (it was a card under the categories) and "Import my funds" are the first two
  *  buttons, each with a gold edge and a crown; the Fund score screener card went too (the header's "Fund Screener" opens the same page). */
@@ -48,10 +51,10 @@ const GOLD_LEAD = (
     <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/mf-portfolio?tab=import">Import my mutual funds <span aria-hidden="true">→</span></Link>
   </>
 );
-const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false) => (
-  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
+const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false, tools?: React.ReactNode) => (
+  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={tools ? undefined : [{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
     lead={gold ? GOLD_LEAD : undefined}
-    actions={gold ? undefined : <Link className="btn" to="/mf-portfolio?tab=import">Import my mutual funds <span aria-hidden="true">→</span></Link>} />
+    actions={gold ? undefined : <Link className="btn" to="/mf-portfolio?tab=import">Import my mutual funds <span aria-hidden="true">→</span></Link>}>{tools}</PageHeader>
 );
 const Problem = ({ title, text, retry }: { title: string; text: string; retry?: () => void }) => (
   <div className="wrap state" role="alert"><h2>{title}</h2><p>{text}</p>{retry && <button className="btn" onClick={retry}>Try again</button>} <Link className="btn" to="/funds">Back to all schemes</Link></div>
@@ -205,11 +208,6 @@ export function FundListPage() {
       <FundTable rows={[]} cols={cols} q={tq} onSort={onSort} picked={tray} onPick={pick} wish={wishProp} empty={words} />
     </div>);
   useEffect(() => { if (wish.failed) toast("Your wishlist could not be saved just now. Please try again."); }, [wish.failed]);   // eslint-disable-line react-hooks/exhaustive-deps
-  // task #347: the filter panel's open or folded state, remembered in this browser; with nothing saved it starts open on a desktop and folded on a phone
-  // (where it would sit above the list and push it down)
-  const [fOpen, setFOpen] = useState(() => { let v: string | null = null; try { v = localStorage.getItem("finlit-mf-filters"); } catch { /* */ }
-    return v ? v !== "closed" : !(typeof window !== "undefined" && window.matchMedia?.("(max-width: 760px)").matches); });
-  const setF = (v: boolean) => { setFOpen(v); try { localStorage.setItem("finlit-mf-filters", v ? "open" : "closed"); } catch { /* private window: not remembered */ } };
   // task #376: the filters are at their start when nothing differs from the page's defaults (the address carries only what differs)
   //   the order, the page size and the Chosen/Ready view are not filters: they stay as they are
   const keep = { view: q.view, sort: q.sort, dir: q.dir, size: q.size };
@@ -246,7 +244,8 @@ export function FundListPage() {
 
   return (
     <>
-      {HEAD("Mutual funds", "Mutual funds in your chosen categories by returns, latest NAV, checklist and more.", [{ icon: "layers", value: t ? t.active.toLocaleString("en-IN") : null, label: "Active schemes" }, { icon: "line", value: t ? t.withHistory.toLocaleString("en-IN") : null, label: "With return history" }], true)}
+      {HEAD("Mutual funds", "Mutual funds in your chosen categories by returns, latest NAV, checklist and more.", [{ icon: "layers", value: t ? t.active.toLocaleString("en-IN") : null, label: "Active schemes" }, { icon: "line", value: t ? t.withHistory.toLocaleString("en-IN") : null, label: "With return history" }], true,
+        <FundTools chip={dataChip(filt.data)} />)}
       <div className="wrap mf mf-list">
         {/* Task #347 (23 Nov 2026, the team): the categories and the filters are one filter panel on the left of the table, "Hide filters" folds it to a
             narrow "Show filters" handle in the same place (never on the table), and it has the search box at the top. The choice is remembered here. */}
@@ -257,23 +256,12 @@ export function FundListPage() {
             <span className="mf-howto-show" aria-hidden="true"><span className="mf-howto-s">Show</span><span className="mf-howto-h">Hide</span><i className="mf-howto-chev" /></span></summary>
           <Legend stopped={t ? t.schemes - t.active : null} facts={facts} />
         </details>
-        <div className={"mf-layout" + (fOpen ? "" : " closed")}>
-          <aside className="mf-side" aria-label="Filters">
-            {fOpen ? (<>
-              <div className="mf-side-h"><h2>Filters</h2>
-                {/* task #376: Reset filters beside Hide filters, the pair the same size; it goes back to the page's start (every scheme, no filter) */}
-                <span className="mf-side-acts">
-                  <button type="button" className="btn sm mf-resetf" disabled={atStart} title={atStart ? "No filter is set" : "Clear every filter and the search"} onClick={resetAll}>Reset filters</button>
-                  <button type="button" className="btn sm mf-hidef" aria-expanded="true" aria-controls="mf-side-b" onClick={() => setF(false)}>Hide filters</button></span></div>
-              <div id="mf-side-b" className="mf-side-b">
-                <Controls part="search" q={q} text={text} onText={setText} set={set} filters={filt.data} loading={list.isFetching} />
-        <CategoryPicker side q={q} subs={subs} loading={filt.isLoading} onTab={(tab) => set({ tab, cats: null, ...tabDefaults(tab) })} onCats={(cats) => set({ cats })}
-          frequent={{ onPick: (c) => set(cardOn(q, c) ? { cats: null, view: "" } : { tab: c.tab, cats: [c.key], view: "" }), onScore: showByScore }} />{/* task #344: the six frequently visited categories in the box (was "Six categories most people start with"); task #340: pressed again clears */}
-                <Controls part="rest" q={q} text={text} onText={setText} set={set} filters={filt.data} loading={list.isFetching} />
-              </div></>)
-              : <button type="button" className="mf-showf" aria-expanded="false" aria-controls="mf-side-b" onClick={() => setF(true)}><Icon name="panel" /><span>Show filters</span></button>}
-          </aside>
-          <div className="mf-main">
+        {/* Task #656 (team review, 12 Dec 2026): "Filters move from a left column into a full-width bar above the table, built the way the Advanced stock
+            screener header is built. This gives the table the whole page width". Search, the frequently visited funds (now the quick screens), Fund type,
+            Fund house, Plan, Option, Return range and Status all moved into it (mf/FundsBar.tsx, components/filterbar). */}
+        <FundsBar q={q} set={set} text={text} setText={setText} filters={filt.data} subs={subs} loading={list.isFetching} canScore={canScore}
+          total={ready || wishing || none ? null : d ? d.total : null} onReset={resetAll} atStart={atStart} onScore={showByScore} />
+        <div className="mf-main mf-full">
         <div className="mf-bar" id="mf-list">
           <div className="seg" role="group" aria-label="Which schemes to show">
             <button aria-pressed={!ready && !wishing} onClick={() => set({ view: "" })}>Chosen categories</button>
@@ -317,7 +305,7 @@ export function FundListPage() {
               <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
             </div>)
         ) : none ? (
-          emptyTable(<div className="mf-empty"><b>Tick at least one category.</b><p>Use the tick boxes above, “Select All”, or one of the cards.</p>
+          emptyTable(<div className="mf-empty"><b>Tick at least one category.</b><p>Use Fund type in the filters above, or one of the quick screens.</p>
             <button className="btn" onClick={() => set({ cats: null })}>Tick every {tabLabel(q.tab).toLowerCase()} category</button></div>, eq)
         ) : list.isError && !d ? <Problem title="The scheme list is unavailable right now" text="Please try again in a moment." retry={() => list.refetch()} /> : !d ? (
           <RowSkeleton label="Loading the schemes, with their latest NAV and returns…" rows={9} rowHeight={44} />   /* task #542 (M25): rows with the message inside, not an empty table box */
@@ -330,16 +318,17 @@ export function FundListPage() {
           <SummaryCards items={d.items} total={d.total} plan={q.plan} scope={q.tab === "all" ? "across all categories" : "in the chosen categories"} meta={ovMeta} about={ovAbout} />
           {summarise(d.items).extrasLoading && <LoadingNotice />}
           {historyLoading(d.items) && <p className="mf-note" role="status"><Icon name="info" /><span><b>Return history is still loading.</b> None of the funds on this page has its 1, 3 or 5 year return yet because the NAV history from AMFI is loaded one fund house at a time. The figures appear as each house finishes; nothing here is missing for good.</span></p>}
-          <SortPills q={eq} onSort={(sort, dir) => set({ sort: sort as SortKey, dir })} />
           <div className="card mf-tablecard">
             <div className="mf-tbar">{/* task #346: the Columns button inside the table, beside its enlarge button */}<ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
-            <FundTable rows={d.items} cols={cols} q={eq} onSort={onSort} picked={tray} onPick={pick} peers={d.peers} wish={wishProp} navLatest={facts?.dataDate} />
+            {/* task #656 (layout item 6: "Table toolbar and table. Sort dropdown on the left; Columns and full-screen on the right"): Sort moved from
+                above the card into the table's own toolbar line */}
+            <div className="mf-tbar-sort"><SortPills q={eq} onSort={(sort, dir) => set({ sort: sort as SortKey, dir })} /></div>
+            <FundTable rows={d.items} cols={cols} q={eq} onSort={onSort} picked={tray} onPick={pick} peers={d.peers} wish={wishProp} navLatest={facts?.dataDate} start={(d.page - 1) * d.size} />
             <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
             <Pager q={q} pages={d.pages} total={d.total} onPage={(p) => { set({ page: p }); scrollToUnderBars(document.querySelector(".mf-tablecard")); }} onSize={(n) => set({ size: n })} />
           </div>
           </>
         )}
-          </div>
         </div>
         <Foot facts={facts} fold />{/* task #377: the box named Disclaimer, a drop-down closed at first */}
       </div>

@@ -46,11 +46,31 @@ export const cardOn = (q: ListQuery, c: Card) => q.tab === c.tab && q.cats?.leng
  *  at the top of the category box. A name works as its card did (shows that category on its own; pressed again, every category of its tab: task #340).
  *  The (i) opens what the cards said: each category's two lines, its Mutual Fund Score strip with "See these N funds by Mutual Fund Score" (Gold),
  *  and the ELSS tax footnote. Nothing the cards had is lost. */
-export function FrequentFunds({ q, onPick, onScore }: { q: ListQuery; onPick: (c: Card) => void; onScore: (c: Card) => void }) {
+export function FrequentFunds({ q, onPick, onScore, bar = false }: { q: ListQuery; onPick: (c: Card) => void; onScore: (c: Card) => void;
+  /** task #656: the quick screens row of the filter bar ("one horizontal row of chips, plus 'What are these?'. One active chip at a time, shown filled green") */ bar?: boolean }) {
   const { has } = useUI();
   const canSee = has("gold");
   const sc = useCategoryScores(canSee);
   const [info, setInfo] = useState(false);
+  const about = (
+    <button type="button" className="mf-freq-about" aria-expanded={info} aria-controls="mf-freq-info" onClick={() => setInfo((v) => !v)}>
+      <Icon name="info" /><span>{info ? "Hide what these are" : "What are these?"}</span>
+    </button>);
+  const chips = CARDS.map((c) => { const on = cardOn(q, c); return (
+    <button key={c.key} type="button" className="mf-freq-b" aria-pressed={on} onClick={() => onPick(c)}
+      title={on ? `Showing ${c.title} only. Press again to show every category.` : `${c.lines[0]} ${c.lines[1]}`}>{c.title}</button>); });
+  const infoBox = info && (
+    <div className="mf-freq-info" id="mf-freq-info" role="region" aria-label="What these funds are">
+      <ul>{CARDS.map((c) => (
+        <li key={c.key}><b>{c.title}</b><span>{c.lines[0]} {c.lines[1]}{c.note && <sup aria-describedby="mf-elss-note">*</sup>}</span>
+          <ScoreStrip v={cardScoreView(c.key, sc.data, { canSee, loading: sc.isLoading, failed: sc.isError })} card={c} onScore={onScore} /></li>))}</ul>
+      <p className="faint" id="mf-elss-note">{ELSS_FOOTNOTE}</p>
+    </div>);
+  if (bar) return (
+    <div className="mf-freq mf-freq-bar">
+      <div className="mf-freq-row" role="group" aria-labelledby="mf-freq-k"><span className="fb-sl mf-freq-k" id="mf-freq-k">Quick screens</span>{chips}{about}</div>
+      {infoBox}
+    </div>);
   return (
     <div className="mf-freq">
       {/* task #446 (team, 28 Nov 2026: "doesnt look like a infromation box ... by seeing i dont know i need to click it to see about frequently visited

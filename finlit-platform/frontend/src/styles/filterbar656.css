@@ -1,0 +1,104 @@
+/* Task #656 (FinLit MF, ETF and SIP Pulse change list, 12 Dec 2026): the shared filter bar above the table (components/filterbar/FilterBar.tsx) and
+   the fund pages' tool tabs with the data status chip. The site's own tokens, light and dark. */
+.fb-tools { display: grid; gap: 10px; margin-top: 14px; }
+.fb-tabs { flex-wrap: wrap; }
+.fb-chip { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin: 0; padding: 6px 12px; border-radius: var(--ui-r-pill); background: var(--s2);
+  border: 1px solid var(--border); color: var(--muted); font-size: var(--fs-13); line-height: 1.35; }
+.fb-chip i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gain); }
+
+.fbar { display: grid; gap: 12px; margin: 16px 0 14px; padding: 14px 16px; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); }
+.fb-ic { width: 16px; height: 16px; flex: none; }
+
+/* 2. quick screens: one row of chips; the active one filled green */
+.fb-quick { min-width: 0; }
+
+/* 3. the filter row: search wide, then the drop-downs and segmented controls, then More filters, Reset and Hide filters; wraps below about 1,280 px */
+.fb-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; }
+.fb-search { flex: 1 1 260px; min-width: 220px; max-width: 420px; }
+.fb-search input { width: 100%; }
+.fb-acts { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.fb-acts .btn, .fb-show { min-height: 38px; height: 38px; }
+/* task #354: Hide filters keeps its bolder outline (more specific than the dark theme's ".btn:not(.primary)") */
+:root .fbar .btn.fb-hide:not(.primary) { border: 2px solid color-mix(in srgb, var(--text) 70%, transparent); font-weight: 600; }
+.fb-morebtn.on, .fb-dbtn.on { border-color: var(--btn-bg); color: var(--text); }
+.fb-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--ui-r-pill); background: var(--btn-bg); color: var(--btn-fg); font-size: var(--fs-12); }
+@media (max-width: 1280px) { .fb-acts { margin-left: 0; } }
+
+/* a drop-down of the row and its panel */
+.fb-drop { position: relative; display: grid; }
+.fb-dbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl);
+  background: var(--s1); color: var(--text); font: 600 var(--fs-13)/1.2 var(--sans); cursor: pointer; white-space: nowrap; }
+.fb-dbtn:hover, .fb-dbtn:focus-visible { border-color: var(--btn-bg); }
+.fb-dl { color: var(--muted); font-weight: 500; }
+.fb-dbtn .fb-v { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.fb-car { color: var(--muted); font-size: var(--fs-12); }
+.fb-pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--z-dropdown); width: 300px; max-width: calc(100vw - 24px); max-height: min(70vh, 460px); overflow: auto;
+  padding: 10px; background: var(--ov-surface, var(--s1)); border: 1px solid var(--border-strong); border-radius: var(--r-ctl); box-shadow: var(--ov-shadow); }
+.fb-pop.wide { width: 420px; }
+.fb-pop.r { left: auto; right: 0; }
+.fb-pf { display: flex; justify-content: flex-end; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.fb-list { display: grid; gap: 2px; }
+.fb-o { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 36px; padding: 4px 8px; border-radius: var(--r-ctl); font-size: var(--fs-13); color: var(--text); cursor: pointer; }
+.fb-o:hover { background: var(--s2); }
+.fb-o small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.fb-o input { flex: none; width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; accent-color: var(--btn-bg); }
+.fb-o.fb-zero { color: var(--faint); }
+
+/* segmented controls (Plan, Option) with their small label above */
+.fb-seg { display: grid; gap: 4px; }
+/* the small labels above the row's controls read as the Fund house picker's own label does */
+.fb-sl, .fb-range legend { font-size: var(--fs-12); color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.fb-seg .seg button { min-height: 30px; }
+
+/* 4. More filters: a grid under the bar, not a side drawer */
+.fb-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 16px; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
+.fb-range { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.fb-range legend { width: 100%; margin-bottom: 4px; padding: 0; }
+.fb-range legend small { font-weight: 500; text-transform: none; letter-spacing: 0; }
+.fb-range input:not([type=radio]):not([type=checkbox]) { width: 84px; height: 36px; padding: 0 8px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: var(--fs-13) var(--sans); }
+.fb-range.is-bad input { border-color: var(--loss); }
+.fb-err { width: 100%; margin: 2px 0 0; font-size: var(--fs-12); color: var(--loss); }
+.fb-note { margin: 0; font-size: var(--fs-12); color: var(--muted); }
+
+/* 5. the applied filters line: removable pills and the live match count */
+.fb-applied { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.fb-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.fb-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid var(--btn-bg); border-radius: var(--ui-r-pill);
+  background: color-mix(in srgb, var(--btn-bg) 10%, var(--s1)); color: var(--text); font: 600 var(--fs-12)/1 var(--sans); cursor: pointer; }
+.fb-pill:hover, .fb-pill:focus-visible { background: color-mix(in srgb, var(--btn-bg) 18%, var(--s1)); }
+.fb-pill span { color: var(--muted); }
+.fb-count { margin: 0; font-size: var(--fs-13); color: var(--muted); }
+.fb-count b { color: var(--text); }
+
+/* Hide filters: one line, "Filters (n) ▾" and the pills, kept under the site header while the page scrolls */
+.fbar.fb-min { position: sticky; top: var(--fb-top, 64px); z-index: 7; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 12px;
+  box-shadow: var(--ui-p45-head-shadow); }
+@media (max-width: 720px) { .fbar { --fb-top: 56px; } }
+
+/* phone (under 768 px): quick screens a sideways row; the bar a "Filters (n)" button opening a bottom sheet */
+.fb-phone { position: sticky; top: var(--fb-top, 56px); z-index: 7; padding: 10px 12px; gap: 8px; box-shadow: var(--ui-p45-head-shadow); }
+.fb-phone .fb-quick { overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+.fb-phone .fb-quick::-webkit-scrollbar { display: none; }
+.fb-line { display: flex; align-items: center; gap: 12px; }
+.fb-open { min-height: 44px; height: 44px; flex: none; }
+.fb-phone .fb-count { font-size: var(--fs-12); }
+.fb-phone .fb-pill { min-height: 36px; }
+.fb-scrim { position: fixed; inset: 0; z-index: var(--z-backdrop); background: var(--ov-backdrop); }
+.fb-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-modal); display: grid; grid-template-rows: auto 1fr auto; max-height: 86vh;
+  background: var(--ov-surface, var(--s1)); border-top: 1px solid var(--border-strong); border-radius: var(--r-card) var(--r-card) 0 0; box-shadow: var(--ov-shadow);
+  padding-bottom: env(safe-area-inset-bottom, 0px); }
+.fb-shead { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: var(--fs-16); color: var(--text); }
+.fb-x { width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: var(--fs-20, 20px); cursor: pointer; border-radius: var(--r-ctl); }
+.fb-sbody { overflow: auto; padding: 12px 16px; display: grid; gap: 16px; }
+.fb-sbody .fb-search { max-width: none; }
+.fb-srow { display: grid; gap: 16px; }
+.fb-smore { display: grid; gap: 14px; }
+.fb-sh { margin: 0; font-size: var(--fs-14); color: var(--text); }
+.fb-sset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 6px; }
+.fb-sset legend { padding: 0; margin-bottom: 4px; font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+.fb-sset legend .fb-v { font-weight: 500; color: var(--muted); }
+.fb-sset .fb-o { min-height: 44px; }
+.fb-sheet .seg button, .fb-sheet .fb-range input:not([type=radio]):not([type=checkbox]) { min-height: 44px; }
+.fb-sfoot { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }
+.fb-sfoot .fb-count { flex: 1; font-size: var(--fs-12); }
+.fb-sfoot .btn { min-height: 44px; height: 44px; }

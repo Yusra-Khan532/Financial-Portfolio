@@ -55,7 +55,8 @@ describe("task #427: the fund types in one drop-down", () => {
     // "aside.mf-side" outranks mf341.css's ".mf-list .mf-fbar .label" (grey, 12px) whichever sheet loads first
     expect(css).toMatch(/\.mf-list aside\.mf-side \.label, \.mf-list aside\.mf-side \.mf-freq-k \{ color: var\(--gain\); font: 600 var\(--fs-14\)\/1\.3 var\(--sans\); letter-spacing: \.08em; text-transform: uppercase; \}/);
     expect(readFileSync(resolve(process.cwd(), "src", "mf", "Dashboard.tsx"), "utf8")).toContain('import "../styles/fundType427.css";');
-    expect(readFileSync(resolve(process.cwd(), "src", "pages", "Funds.tsx"), "utf8")).toContain('<aside className="mf-side"');
+    // task #656: the fund types are now the Fund type drop-down of the filter bar above the table (the left panel is gone)
+    expect(readFileSync(resolve(process.cwd(), "src", "mf", "FundsBar.tsx"), "utf8")).toContain('<FbDrop label="Fund type"');
     expect(css).toMatch(/\.mf-list \.mf-typedd-h \{[^}]*min-height: 38px;/);
   });
 });

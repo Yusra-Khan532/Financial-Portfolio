@@ -11,7 +11,7 @@ const css = readFileSync(join(process.cwd(), "src/styles/task376.css"), "utf8");
 
 describe("task #376: How to read this table, every fund, no filter, Reset filters", () => {
   it("the notes are one closed drop-down above the filters and the table, and no longer under the table", () => {
-    const how = page.indexOf('<details className="mf-howto">'), layout = page.indexOf('<div className={"mf-layout"');
+    const how = page.indexOf('<details className="mf-howto">'), layout = page.indexOf("<FundsBar ");   // task #656: the filters are a bar above the table
     expect(how).toBeGreaterThan(0); expect(how).toBeLessThan(layout);
     expect(page).not.toMatch(/<details className="mf-howto" open/);
     expect(page.match(/<Legend /g)?.length).toBe(1);
@@ -25,10 +25,12 @@ describe("task #376: How to read this table, every fund, no filter, Reset filter
     expect(queryToParams(PAGE_DEFAULTS).toString()).toBe("");
   });
   it("Reset filters sits beside Hide filters, both small buttons, and goes back to the start", () => {
-    const head = page.slice(page.indexOf('<div className="mf-side-h">'), page.indexOf("</span></div>", page.indexOf('<div className="mf-side-h">')));
-    expect(head.indexOf("mf-resetf")).toBeGreaterThan(0); expect(head.indexOf("mf-resetf")).toBeLessThan(head.indexOf("mf-hidef"));
-    expect(head).toContain('className="btn sm mf-resetf"'); expect(head).toContain('className="btn sm mf-hidef"');
-    expect(head).toContain("disabled={atStart}");
+    // task #656: Reset sits beside Hide filters in the shared filter bar (components/filterbar/FilterBar.tsx), both small buttons
+    const bar = readFileSync(join(process.cwd(), "src/components/filterbar/FilterBar.tsx"), "utf8");
+    const acts = bar.slice(bar.indexOf('<div className="fb-acts">'), bar.indexOf("</div>", bar.indexOf('<div className="fb-acts">')));
+    expect(acts.indexOf("{reset}")).toBeGreaterThan(0); expect(acts.indexOf("{reset}")).toBeLessThan(acts.indexOf("fb-hide"));
+    expect(bar).toContain('className="btn sm fb-reset" disabled={!canReset}'); expect(acts).toContain('className="btn sm fb-hide"');
+    expect(page).toContain("onReset={resetAll} atStart={atStart}");
     expect(page).toMatch(/const resetAll = \(\) => \{ setText\(""\); setSp\(queryToParams\(\{ \.\.\.PAGE_DEFAULTS, \.\.\.keep \}\)/);
     expect(page).toMatch(/const keep = \{ view: q\.view, sort: q\.sort, dir: q\.dir, size: q\.size \};/);
   });

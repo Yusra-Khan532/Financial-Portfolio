@@ -90,9 +90,9 @@ describe("page layout (C-5, C-6, C-12)", () => {
   it("no separate category cards (task #344) and no promo cards (task #345): the picker carries the frequently visited funds", () => {
     expect(src).not.toContain("<CategoryCards");
     expect(src).not.toContain('className="evi-promo"');
-    const d = src.indexOf("<CategoryPicker");
-    expect(d).toBeGreaterThan(0);
-    expect(src.slice(d, src.indexOf("/>", d))).toContain("frequent={{ onPick:");
+    // task #656: the frequently visited funds are the quick screens of the filter bar above the table (was the category picker in the left panel)
+    expect(src).toContain("<FundsBar ");
+    expect(readFileSync(resolve(__dirname, "FundsBar.tsx"), "utf8")).toContain("<FrequentFunds bar q={q} onPick=");
   });
   it("task #345: Fund industry trends and Import my funds are the header's first two buttons, gold-edged, no crown (list page only; task #542 R3)", () => {
     const lead = src.slice(src.indexOf("const GOLD_LEAD"), src.indexOf("const HEAD ="));
@@ -101,8 +101,10 @@ describe("page layout (C-5, C-6, C-12)", () => {
     expect((lead.match(/ph-lk ph-gold/g) || []).length).toBe(2);
     expect((lead.match(/<Icon name="crown"|ph-crown/g) || []).length).toBe(0);   // task #542 R3
     expect(src).toMatch(/lead=\{gold \? GOLD_LEAD : undefined\}/);
-    expect(src).toMatch(/label: "With return history" \}\], true\)\}/);   // the list page asks for them; Fund compare keeps its own header
+    expect(src).toMatch(/label: "With return history" \}\], true,/);   // the list page asks for them; Fund compare keeps its own header
     expect(src).toMatch(/\{ to: "\/fund-score-screener", primary: true \}/);   // the score screener stays reachable from the header
+    // task #656: on the list page the header's tool tabs carry it ("All funds · Mutual Fund Score screener · Compare · ETFs · SIP Pulse")
+    expect(readFileSync(resolve(__dirname, "../components/filterbar/FundTools.tsx"), "utf8")).toContain('{ to: "/fund-score-screener", label: "Mutual Fund Score screener" }');
   });
   it("the Gold sort is only asked for when the plan allows it", () => {
     expect(src).toMatch(/canScore \? \{ sort: "score"/);
