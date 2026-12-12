@@ -31,6 +31,7 @@ import { useRouteTop } from "../lib/keepPlace";
 import { SiteHeader } from "./header/SiteHeader";
 import { PhoneMenu } from "./header/PhoneMenu";
 import { BottomBar } from "./header/BottomBar";
+import { StuckBars } from "./StuckBars";
 
 /* Task #553 (developer files of 6 Dec 2026, 02-header): the old header (its Menu dropdowns, the members' tool bar with the top-bar row and the fitted
    search, the phone's burger sheet) is replaced by the one header of every page, components/header/SiteHeader; the phone's bottom tabs and Menu sheet by
@@ -149,6 +150,7 @@ export function Layout() {
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />
         <NavToast />
+        <StuckBars />{/* task #660 (SW-33): on a phone the stuck bars slide away on scroll down and come back on scroll up */}
         <TipLayer />
         {/* task #553: the sign-in pages have the same visitor bar, Ask FinLit AI included, so the assistant is there too (it draws nothing until asked) */}
         <AssistantLauncher />

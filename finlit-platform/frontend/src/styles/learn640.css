@@ -300,3 +300,15 @@ a.lk-etile:hover { border-color: var(--text); }
 .lk-lens > p { flex-basis: 100%; margin: 4px 0 0; }
 .lk-sec.is-fold { background: var(--s2); }
 .lk-unf { margin-top: 10px; }
+
+/* Task #660 (UI/UX pack of 13 Dec 2026, 35-ph1): "Learn sector doc tables are still 2-5 screens wide inside their boxes. Let cells wrap, and freeze
+   the first column." The site-wide `td { white-space: nowrap }` (finlit.css) kept every cell on one line: the 2-column "What this business is" table
+   was 1,182 px wide and "Largest programmes" 1,907 px. Here text wraps (numbers stay on one line), a table of 3 columns or fewer has no minimum width,
+   and in a wider table the first column stays in view while the rest scrolls sideways. */
+.lk .kd-t :is(td, th) { white-space: normal; overflow-wrap: break-word; }
+.lk .kd-t td { min-width: 6.5em; }
+.lk .kd-t td:not(.kd-r) { text-align: left; }   /* wrapped text reads from the left (the site centres one-line cells) */
+.lk .kd-t :is(td, th).kd-r, .lk .kd-t td .kd-chip, .lk .kd-t td .kd-sc { white-space: nowrap; }
+.lk .kd-t :is(td, th).kd-r { min-width: 0; }
+.lk .kd-t.kd-wide:not(:has(tr > :nth-child(4))) { min-width: 0; }
+.lk .kd-t:has(tr > :nth-child(3)) tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--s1); max-width: 44vw; min-width: 8em; box-shadow: inset -1px 0 0 var(--border); }
