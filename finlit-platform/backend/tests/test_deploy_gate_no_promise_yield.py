@@ -192,3 +192,65 @@ def test_the_pause_for_a_move_is_its_own_cause_and_not_the_jobs_fault():
     assert "move-yield" in CAUSES and "move-yield" in SYSTEM_CAUSES
     assert cause_of("killed", MOVE_YIELD_TEXT) == "move-yield"
     assert cause_of("killed", "paused for the sectors job (owner, 21 Nov 2026); it continues when that has finished") == "paused"
+
+
+@pytest.mark.asyncio
+async def test_the_capture_steps_aside_for_a_job_that_must_run_alone():
+    """12 Dec 2026, right after the move: finedge-capture started first, and rotation-sets (needs about 700 MB, more than the container has free
+    with no job running) waited for its whole run, with sectors and doc-history queued behind it. Now the capture pauses for it and continues after."""
+    from finlit.jobs.supervisor import ALONE_SETTLE_S, ALONE_YIELD_TEXT
+    wanted = {"rot": False}
+
+    async def rot_probe():
+        return wanted["rot"]
+
+    rot = bulk("rotation-sets", 17, weight_mb=600, max_runtime_min=45, probe="rot", min_gap_min=30, catchup=False)
+    sup, clock = make([rot, capture_job()], free=650, probes={"finedge-capture": work_waiting, "rot": rot_probe})
+    sup.resources.capacity_mb = lambda: 800
+    sup._idle_free.append((clock.now().timestamp() - 60, 689))
+    await sup.step()
+    assert sup.runner.started == ["finedge-capture"]
+    wanted["rot"] = True
+    sup.resources.free_mb = 534
+    clock.advance(seconds=301)                                           # the probe is read again: rotation-sets has work, needs 700 MB, runs alone
+    await sup.step()
+    assert sup.running["finedge-capture"].kill_cause == "paused"
+    clock.advance(seconds=5)
+    await sup.step()
+    run = await last_run(sup, "finedge-capture")
+    assert run["status"] == "killed" and run["reason"] == ALONE_YIELD_TEXT.format(job="rotation-sets")
+    assert (await sup.state.load_all())["finedge-capture"].consecutive_failures == 0
+    for _ in range(int(ALONE_SETTLE_S // 61) + 3):                        # the capture's retry is due, but nothing starts beside the job that runs alone
+        clock.advance(seconds=61)
+        await sup.step()
+        if "rotation-sets" in sup.running:
+            break
+    assert sup.runner.started == ["finedge-capture", "rotation-sets"]
+    sup.runner.of("rotation-sets").finish(0)
+    sup.resources.free_mb = 900
+    clock.advance(seconds=61)
+    await sup.step()
+    assert sup.runner.started[-1] == "finedge-capture"                   # it continues afterwards
+
+
+@pytest.mark.asyncio
+async def test_the_capture_keeps_running_while_the_job_that_runs_alone_waits_for_a_job_with_a_promise():
+    rot = bulk("rotation-sets", 17, weight_mb=600, max_runtime_min=45, probe="rot", min_gap_min=30, catchup=False)
+    wanted = {"rot": False}
+
+    async def rot_probe():
+        return wanted["rot"]
+
+    ingest = audit("coverage", 62, weight_mb=100, max_runtime_min=22, sla=Sla("hours", 30))
+    sup, clock = make([rot, ingest, capture_job()], free=650, probes={"finedge-capture": work_waiting, "rot": rot_probe},
+                      cfg=__import__("jobs_fakes").config(audit_cap=2))
+    sup.resources.capacity_mb = lambda: 800
+    sup._idle_free.append((clock.now().timestamp() - 60, 689))
+    await sup.step()
+    assert set(sup.running) == {"coverage", "finedge-capture"}
+    wanted["rot"] = True
+    sup.resources.free_mb = 434
+    clock.advance(seconds=301)
+    await sup.step()
+    assert set(sup.running) == {"coverage", "finedge-capture"} and all(r.term_at is None for r in sup.running.values())
+    assert "runs alone" in (await sup.state.load_all())["rotation-sets"].state_reason

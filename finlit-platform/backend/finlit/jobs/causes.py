@@ -12,7 +12,8 @@ Causes
   supervisor-restart  the supervisor process restarted while the run was in progress (a crash or a restart of the same code)
   deploy-move         the jobs container was moved to new code while the run was in progress
   supervisor-stop     the supervisor was stopped (its container stopped) while the run was in progress
-  paused              paused for the job that has the long-job lane to itself (the sector job on weekend nights); never a failure
+  paused              paused for the job that has the long-job lane to itself (the sector job on weekend nights), or a no-promise job paused
+                      for a job that needs the memory to itself; never a failure
   move-yield          a resumable job with no time promise stopped at a move's drain point and continues after the move; never a failure
   timeout             ran past its time limit (a resumable job's polite yield is also a timeout, never a failure)
   hung                no output and no heartbeat for its stall limit
@@ -35,7 +36,7 @@ CAUSE_TEXT = {
     "supervisor-restart": "the job supervisor restarted",
     "deploy-move": "the jobs container moved to new code",
     "supervisor-stop": "the jobs container was stopped",
-    "paused": "paused for the sector job",
+    "paused": "paused for a job that has the lane or the memory to itself",
     "move-yield": "paused for a move of the jobs container (no time promise; it continues after the move)",
     "timeout": "ran past its time limit",
     "hung": "hung (no output)",

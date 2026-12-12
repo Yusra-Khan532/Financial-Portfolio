@@ -109,6 +109,7 @@ class Plan:
 # time." On 21 Nov its build was 3 of 4 parts done when its 90-minute slice ended, then it went to the back of the queue and score took the long-job
 # lane for the rest of the night. Now, inside its hours and while it is due or running, it goes first and other long jobs wait or are paused.
 PAUSED_FOR = "paused for "
+ALONE_YIELD_TEXT = PAUSED_FOR + "{job}, which needs the memory to itself: this job has no time promise, so {job} does not wait for it; it continues afterwards"
 MOVE_YIELD_TEXT = PAUSED_FOR + "the move of the jobs container to new code: it has no time promise, so the move does not wait for it; it continues where it stopped after the move"
 
 
@@ -375,6 +376,19 @@ class Supervisor:
             return []
         return live
 
+    def _alone_yields(self, plan: Plan, now: datetime) -> List[Running]:
+        """12 Dec 2026, right after the move: finedge-capture (no time promise) started first, and rotation-sets, which needs the memory to itself,
+        then waited for its whole run (up to 55 minutes) with sectors and doc-history queued behind it. A resumable long job with no time promise
+        steps aside the same way for a job that must run alone and is not such a job itself, only when it is all that job still waits for among the
+        long jobs (light jobs are short). It continues once the job that runs alone has started."""
+        alone = self.jobs.get(plan.alone) if plan.alone and plan.alone in plan.blocked and plan.alone not in self.running else None
+        if alone is None or yields_to_move(alone):
+            return []
+        live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
+            return []
+        return live
+
     async def plan(self) -> Plan:
         now = self.clock.now()
         await self.state.ensure(self.jobs, now)
@@ -487,6 +501,9 @@ class Supervisor:
                     self._terminate(r, "killed", f"{PAUSED_FOR}the {plan.first} job (owner, 21 Nov 2026); it continues when that has finished", "paused")
         for r in self._move_yields(plan, now):
             self._terminate(r, "killed", MOVE_YIELD_TEXT, "move-yield")
+        for r in self._alone_yields(plan, now):
+            if r.term_at is None:
+                self._terminate(r, "killed", ALONE_YIELD_TEXT.format(job=plan.alone), "paused")
         for job in plan.start:
             await self._start(job, plan.states.get(job.name) or JobState(job=job.name, first_seen_at=now), plan.verdicts[job.name], now)
         await self._persist(plan, now)
