@@ -19,6 +19,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | Compressed swap (`/etc/default/zramswap`) | `PERCENT=50` to `PERCENT=100`, used from the next restart | the server's settings | set it back to 50 and restart |
 | Access between the servers | key `~/.ssh/finlit_backup` on the website server, its public half in the FinData server's `authorized_keys`; FinData's Lightsail firewall opens port 22 to 54.253.190.17 only (and Lightsail's browser SSH) | both servers | remove the key line and the firewall entry |
 
+**12 Dec 2026, task #657** (database rows, no disk change; runs at the first deploy of this change, `worker migrate`, then with every nightly company-list import):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Company names the data provider cut at 35 characters (about 15 of 5,900, e.g. "Sri Lakshmi Saraswathi Textiles (Ar") | completed from the depository's ISIN list (`finlit/company_names.py`), only where one issuer matches the cut name word for word; a name it cannot be sure of is left as sent and listed by the data audit | the full name in `companies.name` and the screener's copy in `scores.name`; **the provider's own name kept** in the new column `companies.provider_name` (migration 241) | `UPDATE scores s SET name = c.provider_name, changed_at = now() FROM companies c WHERE c.symbol = s.symbol AND c.provider_name IS NOT NULL AND s.name = c.name;` then `UPDATE companies SET name = provider_name, provider_name = NULL WHERE provider_name IS NOT NULL;` |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

@@ -34,6 +34,7 @@ from . import results as results_api
 from . import prism_screen
 from . import peer_scores   # task #502: the peers section carries its figures and Prism scores
 from . import isin as isin_mod
+from . import company_names   # task #657: the full names of companies the provider cut at 35 characters
 from .screener import api as screener_api
 from .screener import qapi as screener_qapi
 from .advanced import api as advanced_api
@@ -843,16 +844,23 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return await isin_mod.security(isin, request)
 
     async def with_isin(sym: str, hit):
-        """The summary with meta.isin added (the company's current share ISIN from the exchanges' lists), or as it was when none is known."""
+        """The summary with meta.isin added (the company's current share ISIN from the exchanges' lists), or as it was when none is known.
+        Task #657: and with the company's full name where the stored report still has the provider's 35-character cut (company_names)."""
         code = (await isin_mod.symbol_isins(app)).get(sym)
-        if not code:
+        full = (await company_names.completed(app)).get(sym)
+        if not code and not full:
             return hit
         try:
             body = jsonx.loads(hit[0])
-            body.setdefault("meta", {})["isin"] = code
+            if code:
+                body.setdefault("meta", {})["isin"] = code
+            named = company_names.with_full_name(body, full)
         except Exception:
             return hit
-        return jsonx.dumps(body), '"' + hashlib.sha1(f"{hit[1]}|{code}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        if not code and not named:
+            return hit
+        tag = f"{hit[1]}|{code}" + (f"|{full}" if named else "")
+        return jsonx.dumps(body), '"' + hashlib.sha1(tag.encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     @app.get("/api/stocks/{symbol}")
     async def summary(request: Request, symbol: str, statement: str = Query("consolidated")):

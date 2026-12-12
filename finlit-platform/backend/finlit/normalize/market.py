@@ -11,6 +11,14 @@ from .common import iso, parse_date, rnd, to_number
 
 # ---------------------------------------------------------------- profile
 
+def _name(given: Optional[str], listed: Optional[str]) -> Optional[str]:
+    """Task #657: the provider's profile cuts a name at 35 characters, as its symbol list does; the company list's name, completed from the
+    depository's list (finlit/company_names.py), is used when the profile's is exactly 35 characters and the list's is longer."""
+    if given and listed and len(given) == 35 and len(listed) > 35:
+        return listed
+    return given or listed
+
+
 def profile(payload: Any, symbol_row: Optional[dict] = None) -> dict:
     p = payload if isinstance(payload, dict) else {}
     s = symbol_row or {}
@@ -21,7 +29,7 @@ def profile(payload: Any, symbol_row: Optional[dict] = None) -> dict:
         employees = int(match[1].replace(",", ""))
     return {
         "symbol": p.get("symbol") or s.get("symbol"),
-        "name": p.get("name") or s.get("name"),
+        "name": _name(p.get("name"), s.get("name")),
         "nse": p.get("nse_code") or s.get("nse_code"),
         "bse": p.get("bse_code") or s.get("bse_code"),
         "sector": p.get("sector"),

@@ -565,6 +565,28 @@ async def check_snapshots(ctx: Ctx) -> None:
         ctx.cannot("stocks", feature, "section coverage", exc)
 
 
+async def check_company_names(ctx: Ctx) -> None:
+    """Task #657: the provider's company list cuts names at 35 characters. The import completes them from the depository's list (company_names);
+    every name still exactly 35 characters long that does not end in "Ltd" or "Limited" is listed here for a check by hand (a few are whole names
+    of that length, such as "Life Insurance Corporation Of India")."""
+    feature = "Company names (cut at 35 characters)"
+    try:
+        from .company_names import CUT, looks_cut
+        rows = await ctx.q("SELECT symbol, name FROM companies WHERE length(name) = $1 ORDER BY symbol", CUT)
+        total = (await ctx.q("SELECT count(*) AS n FROM companies"))[0]["n"]
+        done = (await ctx.q("SELECT count(*) AS n FROM companies WHERE provider_name IS NOT NULL"))[0]["n"]
+        flagged = [r for r in rows if looks_cut(r["name"])]
+        if flagged:
+            ctx.add("MISSING", "stocks", feature, f"names exactly {CUT} characters long that do not end in Ltd or Limited (part of the name may be cut off); "
+                    f"{done} completed from the depository's list", len(flagged), total, [f"{r['symbol']}: {r['name']}" for r in flagged[:6]],
+                    "the provider's symbol list holds 35 characters and the depository's list did not complete these (no ISIN, or the words differ): "
+                    "check each by hand")
+        else:
+            ctx.add("OK", "stocks", feature, f"no name of {CUT} characters looks cut; {done} completed from the depository's list", 0, total)
+    except Exception as exc:
+        ctx.cannot("stocks", feature, "names cut at 35 characters", exc)
+
+
 async def check_flows_coverage(ctx: Ctx) -> None:
     feature = "FII / DII daily flows"
     try:
@@ -804,7 +826,7 @@ async def run_audit(settings: Any, only: Optional[Sequence[str]] = None, quick: 
                 ctx.add("UNCHECKED", t.group, t.feature, f"skipped: the {BUDGET_SECONDS}s time budget was used up", cause="run again with --only <feature> to check the rest")
                 continue
             await _guard(ctx, t.group, t.feature, lambda t=t: _in_tx(ctx, lambda c: c.run_table(t)))
-        extras: List[Tuple[str, Callable]] = [("stocks", check_snapshots), ("flows", check_flows_coverage), ("macro", check_macro_series), ("news", check_calendars)]
+        extras: List[Tuple[str, Callable]] = [("stocks", check_snapshots), ("stocks", check_company_names), ("flows", check_flows_coverage), ("macro", check_macro_series), ("news", check_calendars)]
         for grp, fn in extras:
             if want(grp) and not ctx.out_of_time():
                 await _guard(ctx, grp, fn.__name__, lambda fn=fn: _in_tx(ctx, fn))

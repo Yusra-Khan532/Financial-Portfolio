@@ -1514,13 +1514,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "migrate":
             from .isin import ensure_shipped
             meta = await ensure_shipped(store)   # the depository's ISIN list shipped with the code, when newer than the stored one (task #128)
+            from . import company_names
+            try:   # task #657: company names the provider cut at 35 characters, completed from the depository's list just loaded (about 15 rows)
+                names = await company_names.complete_stored(store.pool)
+            except Exception as exc:   # never stops a deploy: the nightly company-list import completes them too
+                log.exception("cut company names not completed at start")
+                names = {"error": type(exc).__name__}
             await store.invalidate_search()      # the search list carries each company's ISIN: rebuilt once after a deploy
             try:   # NSE's four levels for every company not yet placed by the current rules (task #192): stored data only, a few seconds
                 placed = await store.classify_all()
             except Exception as exc:   # never stops a deploy: the next start tries again, and every saved report places its company
                 log.exception("NSE classification not worked out at start")
                 placed = {"error": type(exc).__name__}
-            print("migrated; timescale =", store.timescale, "; ISIN list", (meta or {}).get("date"), (meta or {}).get("rows"), "; NSE classification", placed)
+            print("migrated; timescale =", store.timescale, "; ISIN list", (meta or {}).get("date"), (meta or {}).get("rows"), "; NSE classification", placed,
+                  "; company names", names)
             return 0
         if args.cmd == "classify-companies":
             print(json.dumps(await store.classify_all(force=args.force)))

@@ -863,14 +863,16 @@ class Store:
         return int(written.split()[-1]) + len(gone)   # rows written (new or changed) and removed; 0 when the save changed nothing
 
     async def upsert_companies(self, rows: Iterable[dict]) -> int:
+        from . import company_names   # task #657: names the provider cut at 35 characters, completed from the depository's list
         records = [(str(r["symbol"]).upper(), r.get("name") or r["symbol"], r.get("nse_code"), r.get("bse_code"),
                     bool(r.get("consolidated_ind", True))) for r in rows if r.get("symbol")]
         async with self.pool.acquire() as conn:
+            full = await company_names.full_names(conn, [(s, n, nse, bse) for s, n, nse, bse, _c in records])
             await conn.executemany(
-                """INSERT INTO companies(symbol, name, nse_code, bse_code, has_consolidated) VALUES($1, $2, $3, $4, $5)
+                """INSERT INTO companies(symbol, name, nse_code, bse_code, has_consolidated, provider_name) VALUES($1, $2, $3, $4, $5, $6)
                    ON CONFLICT (symbol) DO UPDATE SET name = EXCLUDED.name, nse_code = EXCLUDED.nse_code,
-                   bse_code = EXCLUDED.bse_code, has_consolidated = EXCLUDED.has_consolidated, updated_at = now()""",
-                records)
+                   bse_code = EXCLUDED.bse_code, has_consolidated = EXCLUDED.has_consolidated, provider_name = EXCLUDED.provider_name, updated_at = now()""",
+                company_names.names_for_upsert(records, full))
         await self.redis.delete(SEARCH_KEY)
         from .dhan import bump_version
         await bump_version(self)   # the symbol-to-Dhan-instrument map is cached by this stamp
