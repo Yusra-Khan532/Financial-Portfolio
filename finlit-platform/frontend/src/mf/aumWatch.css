@@ -8,8 +8,8 @@
 
 .mf-awr { margin: 16px 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
 .mf-awr.flag { border-color: color-mix(in srgb, var(--band-lo) 45%, var(--border)); border-left: 4px solid var(--band-lo); background: color-mix(in srgb, var(--band-lo) 5%, var(--s1)); }
-section.mf-awr > h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: var(--ui-fw-medium) var(--ui-fs-h3)/var(--lh-24) var(--font-serif); }
-section.mf-awr > h2.mf-awr-h2 { font: 700 var(--fs-label)/var(--lh-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section.mf-awr > h2, section.mf-awr > h3.mf-awr-t { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: var(--ui-fw-medium) var(--ui-fs-h3)/var(--lh-24) var(--font-serif); }
+section.mf-awr > h2.mf-awr-h2, section.mf-awr > h3.mf-awr-h2 { font: 700 var(--fs-label)/var(--lh-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .mf-awr-lead { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); }
 .mf-awr .mf-awr-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 6px; }
 .mf-awr-figs > div { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); min-width: 0; }
@@ -117,12 +117,12 @@ h1 > .mf-aw.mf-aw-h1 .mf-aw-d { width: 11px; height: 11px; }
 @media (prefers-reduced-motion: reduce) { .mf-aw-blink { animation: none; } .mf-awr.flag.mf-awp { transition: none; } }
 
 /* Task #652: Hide / Show on the flagged box (after its alert is closed); a 44px tap target, the site's own tokens in light and dark */
-section.mf-awr > h2 .mf-awr-hide { margin-left: auto; flex: none; min-height: 44px; min-width: 64px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--ui-r-pill);
+section.mf-awr > :is(h2, h3.mf-awr-t) .mf-awr-hide { margin-left: auto; flex: none; min-height: 44px; min-width: 64px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--ui-r-pill);
   background: var(--s1); color: var(--text); font: 600 var(--fs-13)/1 var(--sans); cursor: pointer; }
-section.mf-awr > h2 .mf-awr-hide:hover { background: color-mix(in srgb, var(--text) 8%, var(--s1)); }
-section.mf-awr > h2 .mf-awr-hide:focus-visible { outline: 2px solid var(--band-lo); outline-offset: 2px; }
+section.mf-awr > :is(h2, h3.mf-awr-t) .mf-awr-hide:hover { background: color-mix(in srgb, var(--text) 8%, var(--s1)); }
+section.mf-awr > :is(h2, h3.mf-awr-t) .mf-awr-hide:focus-visible { outline: 2px solid var(--band-lo); outline-offset: 2px; }
 .mf-awr.mf-awr-hidden { padding-block: 10px; }
-.mf-awr.mf-awr-hidden > h2 { margin: 0; }
+.mf-awr.mf-awr-hidden > :is(h2, h3.mf-awr-t) { margin: 0; }
 .mf-awr.mf-awr-hidden .mf-awr-src { margin-top: 2px; }
 /* the chart's enlarge arrow (moved into the chart's own corner so it stays clear of Hide) gets its own strip, so it never covers the "This fund" label */
 #aum-watch.mf-awr [data-ct-panel] .cz { padding-top: 40px; }

@@ -6,7 +6,8 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HoldingsSection } from "../holdings";
 import type { Portfolio, Holding } from "../holdings/types";
-import { Glance, SectionLinks, TrackingSection } from "./Tracking";
+import { Glance, TrackingSection } from "./Tracking";
+import { PARTS, PartStrip } from "./Parts";
 import type { EtfDetail, EtfTracking } from "../lib/etf";
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
@@ -71,9 +72,9 @@ describe("How closely it follows the index (task #134 C-1 to C-3)", () => {
     expect(screen.getByRole("link", { name: "Compare all 3 Nifty 50 ETFs and index funds →" }).getAttribute("href")).toBe("/etfs/compare-index-funds?index=nifty50&etf=NIFTYBEES");
   });
   it("says why when the index cannot be told, and leaves its link out", () => {
-    view(<><SectionLinks hasTracking={false} /><TrackingSection d={D} t={{ symbol: "X", index: null, why: "The index this ETF follows could not be told.", disclaimer: "" }} loading={false} /></>);
+    view(<><PartStrip parts={PARTS.filter((p) => p.id !== "etf-p-tracking")} /><TrackingSection d={D} t={{ symbol: "X", index: null, why: "The index this ETF follows could not be told.", disclaimer: "" }} loading={false} /></>);
     expect(screen.getByText("The index this ETF follows could not be told.")).toBeTruthy();
-    expect(screen.queryByRole("link", { name: "How closely it tracks" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Tracking/ })).toBeNull();   // task #656: the part strip leaves the part out
   });
   it("the At a glance row has the six cells, from the API", () => {
     view(<Glance d={D} t={T} />);
