@@ -47,7 +47,7 @@ RULES (follow all of them):
 7. ENHANCEMENTS: every item listed (for example Breadcrumbs), with valid and invalid counts and the error names.
 8. SECURITY & MANUAL ACTIONS: copy what each says.
 9. LINKS: total external links, the top 10 linking sites and the top 10 linked pages.
-10. SETTINGS > Crawl stats: total crawl requests (90 days), average response time, host status (robots.txt fetch, DNS, server connectivity), the split by response (200, 301, 404, 5xx), by file type and by Googlebot type.
+10. SETTINGS > Crawl stats: total crawl requests (90 days), average response time, host status (robots.txt fetch, DNS, server connectivity), the split by response (200, 301, 404, 5xx), by file type and by Googlebot type. Then click the "Not found (404)" row and the "Server error (5xx)" row (if present) and copy up to 10 example addresses for each, with their dates.
 11. URL INSPECTION, one at a time, for these 8 addresses:
     https://finlitventures.com/
     https://finlitventures.com/stocks/TCS
@@ -74,7 +74,7 @@ FINAL REPORT (paste-ready, plain text):
 - AI features report: present yes/no; numbers if present.
 - Core Web Vitals (mobile, desktop), HTTPS, Enhancements, Security, Manual actions.
 - Links: totals and top 10s.
-- Crawl stats: the numbers in step 10.
+- Crawl stats: the numbers in step 10, plus the 404 and 5xx example addresses.
 - URL Inspection: one line per address.
 - AI-features setting: what it says.
 - Users: list (no email addresses; just names and roles).
@@ -153,7 +153,7 @@ RULES (follow all of them):
    a. In AI Crawl Control, every crawler in the search and AI assistant/user-action categories: Allow.
    b. In AI Crawl Control, the training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended, meta-externalagent and the like): Allow. FinLit's own robots.txt already decides which paths they may read; being in the models' knowledge helps AI answers name FinLit.
    c. "Block AI bots" / "AI Scrapers and Crawlers": off (do not block).
-   d. Managed robots.txt / content signals: off. FinLit's own robots.txt is the source of the rules; Cloudflare's version would add lines that say the opposite.
+   d. Managed robots.txt / content signals ("Bot Preference Sync"): leave it as it is if https://finlitventures.com/robots.txt shows only FinLit's own text (it starts with "User-agent: *" and has no "Content-Signal" line). Only if Cloudflare has added lines that say "ai-train=no" or "search=no", or anything above FinLit's first line: show me, and switch it off after my "yes". (Decided 13 Dec 2026: it was on and added nothing.)
    e. Pay per crawl: off.
    f. If Bot Fight Mode has a "Verified bots" choice, it must be Allow.
    If a setting already has the value above, write "already correct" and do not touch it.
