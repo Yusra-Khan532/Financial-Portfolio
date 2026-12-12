@@ -17,7 +17,7 @@ import { FIXED_DISCLAIMER } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 import "../styles/world-quality.css";
 
-export const METHOD_LINE = "How the Global Desk forms stories, tags them with world drivers and links them to India; how fresh each source lane is; how often the tags match a labelled gold set; and every correction made.";
+export const METHOD_LINE = "How the Global Desk forms stories, labels them with world drivers and links them to India; how fresh each source lane is; how often the desk's labels match a hand-labelled gold set; and every correction made.";
 
 function Lanes({ m }: { m: Methodology }) {
   const lanes = m.freshness.lanes;
@@ -76,10 +76,10 @@ function Gold({ g, adminOnly }: { g: GoldSummary; adminOnly?: boolean }) {
   const second = g.second;
   return (
     <section className="card wd-box wq-sec" aria-labelledby="wq-g-h" id="gold-set">
-      <h2 id="wq-g-h">How often the tags are right: the gold set</h2>
+      <h2 id="wq-g-h">How often the driver labels are right: the gold set</h2>
       <p>The gold set is {g.stories} headlines, each labelled, following written rules, for the world drivers it reports, the names a careful reader links and
         whether it concerns India. The desk's own rules and name list are run on the same headlines and compared with the labels. Precision is the share of
-        the desk's tags that the labels agree with; recall is the share of the labels the desk found.</p>
+        the desk's driver labels that the gold set agrees with; recall is the share of the gold set's labels the desk found.</p>
       <p className="wq-asof">
         {s.source === "live" ? `Scored on the server on ${s.when}` : `Measured in FinLit's build checks on ${s.when}`} · N = {s.n} stories · gold set {g.version} ·
         {" "}{g.drivers} drivers (taxonomy {g.taxonomyVersion}) · rules {s.rules}
@@ -108,7 +108,7 @@ function Gold({ g, adminOnly }: { g: GoldSummary; adminOnly?: boolean }) {
       <p>{second && second.rows > 0
         ? `The FinLit team has added ${second.rows} second labels on ${second.stories} stories (${second.people} ${second.people === 1 ? "person" : "people"}), each written without seeing the first. They agree with the first label on ${share(second.agreement.drivers.exact)} of driver labels (N = ${second.agreement.drivers.n}), ${share(second.agreement.entities.exact)} of name labels (N = ${second.agreement.entities.n}) and ${share(second.agreement.india.exact)} of India labels (N = ${second.agreement.india.n}).`
         : "The FinLit team adds a second label to each story, without seeing the first; the agreement between the two is shown here as the labels come in. None has been added yet."}</p>
-      <p className="wq-note">A method figure: it measures how the desk's tags and links match the labels, on headlines. It is not a measure of markets, prices
+      <p className="wq-note">A method figure: it measures how the desk's driver labels and links match the gold set, on headlines. It is not a measure of markets, prices
         or returns, and the desk makes no claim about them.</p>
     </section>
   );
@@ -135,7 +135,7 @@ function Corrections({ list }: { list: Correction[] }) {
   return (
     <section className="card wd-box wq-sec" aria-labelledby="wq-c-h" id="corrections">
       <h2 id="wq-c-h">Corrections</h2>
-      <p>When something the desk showed was wrong (a story, a tag, a link, a figure, a date), the correction is logged here: what was wrong, what changed,
+      <p>When something the desk showed was wrong (a story, a driver label, a link, a figure, a date), the correction is logged here: what was wrong, what changed,
         when and by whom. An entry is never edited or deleted; a later entry corrects an earlier one.</p>
       {list.length ? <ol className="wq-cors">{list.map((c) => <CorrectionItem key={c.id} c={c} />)}</ol>
         : <p className="wq-empty">No corrections have been logged yet.</p>}
@@ -151,9 +151,9 @@ function How() {
       <p>The desk reads official sources (central banks, regulators, exchanges, statistics offices) and the press. Items from the last 72 hours that report
         the same event are grouped into one story: near-identical headlines first, then shared names, then a small headline model run on FinLit's own server.
         A story keeps every outlet that carried it, when it was first and last seen, and its official source when there is one.</p>
-      <h3 className="wq-h3">Its tags</h3>
+      <h3 className="wq-h3">Its driver labels</h3>
       <p>Each story is matched to the world drivers (the RBI's policy, crude oil, the rupee, the US Fed and others) by FinLit's written rules only: words in the
-        headline with their context, the names linked in it, GDELT's article themes and the publisher's own topic. Each tag shows what matched. No AI decides a tag.</p>
+        headline with their context, the names linked in it, GDELT's article themes and the publisher's own topic. Each label shows what matched. No AI decides a label.</p>
       <h3 className="wq-h3">Its link to India</h3>
       <p>Every driver has a card in the <Link to="/world/drivers">driver library</Link> that says how it reaches India: the sectors, industries and companies it
         touches, why, and its caveats. A story is read as concerning India when a driver is tagged or an Indian company, place or body is named in it.</p>
@@ -204,7 +204,7 @@ export function WorldMethodologyPage() {
               </section>
               <section className="card wd-box" aria-labelledby="wq-rp-h">
                 <h2 id="wq-rp-h">Report a mistake</h2>
-                <p>If a story, a tag, a link or a figure on the Global Desk is wrong, write to us with the page and what you saw. A confirmed mistake is corrected and logged here.</p>
+                <p>If a story, a driver label, a link or a figure on the Global Desk is wrong, write to us with the page and what you saw. A confirmed mistake is corrected and logged here.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Global Desk: a correction")}`}>{COMPANY.email}</a>
               </section>
               <p className="wd-disc">Page as of {fmtDateTime(m.asOf)}. Describes how FinLit's Global Desk works; it is not a recommendation. {FIXED_DISCLAIMER}</p>

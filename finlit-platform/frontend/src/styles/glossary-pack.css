@@ -88,3 +88,6 @@
   .gp-main { padding: 14px 12px; } .gp-two { grid-template-columns: minmax(0, 1fr); }
   .gp-side ul { display: none; } .gp-topsel { display: block; padding: 0 8px; }   /* on a phone the topics are one dropdown, so the terms come first */
 }
+/* task #660 (35-d4): a long view ends with how many are shown and "Show more" */
+.gp-more { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; font-size: var(--fs-13); color: var(--sp-mute); }
+.gp-row:not(.open) .gp-rm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }   /* task #660: a closed row previews its meaning in two lines; opening it shows all of it */

@@ -113,7 +113,7 @@
 .cx-foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--border); font: 400 var(--fs-13)/1.4 var(--sans); color: var(--muted); }
 @media (max-width: 1000px) { .cx-gp { grid-template-columns: 1fr; } .cx-end { margin-left: 0; } }
 @media (max-width: 760px) {
-  .cx-f { flex: 1 1 45%; } .cx .cx-f select { max-width: none; flex: 1; }
+  .cx-f { flex: 1 1 45%; min-width: 0; max-width: 100%; } .cx .cx-f select { max-width: none; flex: 1; min-width: 0; text-overflow: ellipsis; }   /* task #660 N-05: a long sector name no longer widens the filter past the screen */
   .cx-sets { flex-wrap: wrap; } .cx-row2 { justify-content: flex-start; }
   .cx-t th, .cx-t td { padding: 8px 10px; } .cx-co b, .cx-co small { max-width: 170px; }
 }

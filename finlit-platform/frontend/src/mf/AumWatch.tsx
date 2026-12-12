@@ -81,7 +81,7 @@ export function AumChart({ w }: { w: AumWatchFull }) {
       </div>
       </ChartZoom>
       <details className="mf-awr-tbl"><summary>See the figures</summary>
-        <table><thead><tr><th scope="col">Month</th><th scope="col" className="r">AUM</th><th scope="col" className="r">Index</th><th scope="col" className="r">Similar funds</th></tr></thead>
+        <table data-pin-head><thead><tr><th scope="col">Month</th><th scope="col" className="r">AUM</th><th scope="col" className="r">Index</th><th scope="col" className="r">Similar funds</th></tr></thead>
           <tbody>{pts.map((p) => <tr key={p.month}><th scope="row">{monthLabel(p.month)}</th><td className="r">{crore(p.crore)}</td><td className="r">{(p.index as number).toFixed(1)}</td><td className="r">{p.peerIndex == null ? "–" : p.peerIndex.toFixed(1)}</td></tr>)}</tbody></table>
       </details>
     </figure>

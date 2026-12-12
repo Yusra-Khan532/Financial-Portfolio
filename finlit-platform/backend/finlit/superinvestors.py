@@ -549,7 +549,7 @@ PLAN = "gold"
 PLAN_DETAIL = "Superinvestor portfolios are part of the Gold plan."
 META = ("asOf", "fetchedFrom", "fetchedTo", "pricesAt", "source", "disclaimer", "noteNames", "rule")
 TRACKED_SOURCE = ("Tracked investors. A list kept by FinLit's editors: individuals widely followed as market investors, who are not promoters of the companies "
-                  "shown. Each groups the names the investor files under, checked against the filings. FinLit Prism, technical scores and peer tags are "
+                  "shown. Each groups the names the investor files under, checked against the filings. FinLit Prism, technical scores and peer labels are "
                   "FinLit's own, as on each company report.")
 NAMED_STAKES_NOTE = ("The 12-month price move of each stock named today, largest stakes first; the total weights each by today's value. It is not the "
                      "investor's own return: the prices and dates they paid, and stakes under 1%, are not in the filings.")

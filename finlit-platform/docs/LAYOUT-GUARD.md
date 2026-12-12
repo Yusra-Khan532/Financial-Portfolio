@@ -69,3 +69,32 @@ Environment: `CHROME=/path/to/chrome`, `SHOTS=/dir` (screenshot of every overlay
 Per overlay it checks: background alpha is 1 (or an opaque layer under it), the topmost element on a 5x5 grid of the surface belongs to the surface (nothing painted above or visible through it), inside the viewport, a full-viewport backdrop with alpha >= .5 under the surface and above the header (modals, drawers), Esc closes, page scroll is locked and focus is inside (modals), and a tip does not sit on top of another control. Exit code 1 on any failure.
 
 Unit test (no browser): `npx vitest run src/styles/overlay.test.ts`.
+
+## Width guard (task #660, the 13 Dec UI/UX pack: SW-31 / N-16)
+
+`npm run width-guard` (or `node e2e/width_guard.mjs https://finlitventures.com` against the live site) checks that nothing on a page is wider
+than the screen, at 360, 375 and 1,440 px, as a visitor and as a Gold member (the Gold-only views get their data from saved examples: the
+fictional FinLit Prism report in `src/lib/__fixtures__/prismReport.json` and a full pre-open brief written in the script). It scrolls the whole
+page first, then requires `document.documentElement.scrollWidth === clientWidth` and no element's right edge past the screen, unless the element
+sits inside a box that scrolls or clips sideways and that box fits. It does not trust `body { overflow-x: hidden }`, which hides a page that is
+too wide (the content is cut at the right edge and the phone's bottom-bar "Menu" button is pushed off).
+
+Paths written `a>b` open `a`, then move to `b` inside the app, so `b` is measured with `a`'s style sheets loaded too. That is how the FinLit Prism
+bug of 13 Dec was found: the score screener's sheet gave every `.pzs` a flex row, and the report's part sections are `section.pzr-sec.pzs`, so
+the report was 545 px wide on a 375 px phone only after a member had opened a screener. Every non-GET call is refused; nothing is written.
+Env: `WG_ONLY` (part of a path), `WG_WIDTHS`, `WG_PLANS`, `WG_API` (where a local build's `/api` calls go; default the live site), `WG_OUT`.
+
+## Pinned table headers (task #660, the 13 Dec UI/UX pack: SW-29 / N-07)
+
+A long table sits in a box that scrolls sideways, and a sticky header inside such a box sticks to the box, never to the page, so its column
+names scrolled away. A table now opts in with the attribute `data-pin-head`; `PinnedTables` (mounted once in `components/Layout.tsx`) runs
+`lib/pinnedTable.ts` for each one: while the real header row has gone up under the bars stuck at the top (site header, phone hub, a page's own
+sticky bar: read from what is drawn there, so any bar counts) and the table is still on screen, a copy of its `<thead>` is shown fixed just
+under them. The copy has the real column widths and looks (computed styles are copied), follows sideways scrolling, keeps a sticky first
+column in place, is clipped to the table's box (a box with a height limit ends it early), is `aria-hidden`, takes no focus and passes a click
+on to the same control in the real header. It is made only when it first has to show. Give a new long table (12 rows or more) the attribute.
+
+`npm run pinned-heads` (or `node e2e/pinned_heads.mjs https://finlitventures.com`) scrolls every table with 12 or more rows until its header row
+is up to 300 px past the bars and checks that what is drawn just under them is a header cell with the table's own names, that the copy's cells
+sit within 1 px of the real ones (also after a sideways scroll) and that no copy is left once the table has gone. Env: `PH_ONLY`, `PH_WIDTHS`
+(default 1440,375), `PH_THEMES` (default light; `light,dark`), `PH_SHOTS=1`, `PH_OUT`, `PH_API`. Unit test: `npx vitest run src/lib/pinnedTable.test.tsx`.

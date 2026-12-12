@@ -837,7 +837,7 @@
    "formula": "Asset turnover = Revenue ÷ Average total assets",
    "id": "asset-turnover",
    "letter": "A",
-   "finlit": "FinLit uses the provider's figure, or revenue ÷ year-end total assets when none is sent; not the average of two years.",
+   "finlit": "FinLit uses the reported figure, or revenue ÷ year-end total assets when none is reported; not the average of two years.",
    "aliases": []
   },
   {
@@ -12288,7 +12288,7 @@
     "Sales: ₹2,000 Cr. Other income: ₹100 Cr. Total income: ₹2,100 Cr.",
     "Net profit: ₹210 Cr.",
     "Net margin on sales, as the formula and FinLit's screener read it: ₹210 Cr ÷ ₹2,000 Cr × 100 = **10.5%**.",
-    "On total income, as the provider's figure reads it: ₹210 Cr ÷ ₹2,100 Cr × 100 = **10.0%**. The two differ because other income is added to the base."
+    "On total income, as the reported figure reads it: ₹210 Cr ÷ ₹2,100 Cr × 100 = **10.0%**. The two differ because other income is added to the base."
    ]
   },
   {

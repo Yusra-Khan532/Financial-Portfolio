@@ -57,7 +57,7 @@ export function InvestorBody({ p, names }: { p: TrackedPage; names: Record<strin
         <div className="sx-bar"><span className="sx-chips" role="group" aria-label="Show">
           {FILTERS.map(([k, w]) => <button key={k} type="button" aria-pressed={f === k} onClick={() => setF(k)}>{w} <small>{held.filter(keep(k)).length}</small></button>)}</span></div>
         <div className="si-scroll" tabIndex={0} role="region" aria-label="Holdings table, scrolls sideways">
-          <table className="si-t sx-t">
+          <table data-pin-head className="si-t sx-t">
             <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col" className="n">Stake</th><th scope="col" className="n" aria-sort="descending">Value today</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th>{hasQ && <><th scope="col" className="n">Since first named</th><th scope="col">Stake, 8 quarters</th></>}<th scope="col">Also held by</th></tr></thead>
             <tbody>{rows.map((h) => (
               <tr key={h.symbol}>
@@ -98,7 +98,7 @@ export function InvestorBody({ p, names }: { p: TrackedPage; names: Record<strin
         <p className="si-lead">Every change {sinceWords(p.since)}, largest first. A holder below 1% is not named, so “no longer named” means the investor sold or now holds under 1%; the filing does not say which.</p>
         {p.moveList.length === 0 ? <p className="si-empty">No stake changed between the two filings.</p> :
           <div className="si-scroll" tabIndex={0} role="region" aria-label="Moves, scrolls sideways">
-            <table className="si-t sx-t">
+            <table data-pin-head className="si-t sx-t">
               <thead><tr><th scope="col">Move</th><th scope="col" className="fp-l">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n" aria-sort="descending">Value of the change</th><th scope="col">FinLit Prism</th></tr></thead>
               <tbody>{p.moveList.map((h) => (
                 <tr key={h.symbol}>

@@ -246,7 +246,7 @@ function CheckTable({ flows, problem }: { flows: Flow[]; problem: string | null 
     <>
       <p className="xir-note">Each cash flow brought back to the first date at {pct(res.rate)} a year. They add up to zero, which is what makes {pct(res.rate)} the XIRR. Money put in shows as a minus.</p>
       <div className="xir-tw xir-tw-tall">
-        <table className="xir-t">
+        <table data-pin-head className="xir-t">
           <thead><tr><th scope="col">Date</th><th scope="col">Cash flow</th><th scope="col">Days from the first</th><th scope="col">Years</th><th scope="col">Worth on the first date</th></tr></thead>
           <tbody>{rows.map((x) => (
             <tr key={x.date}><td>{day(x.date)}</td><td className={x.amount < 0 ? "neg" : "pos"}>{rupees(x.amount, 2)}</td><td>{nf(x.days, 0)}</td><td>{nf(x.years, 4)}</td><td>{rupees(x.pv, 2)}</td></tr>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { SITE_FAQS as PAGE_FAQS, faqHref } from "../lib/pageFaqs";   // task #656: the PDF-built sets plus the fund page's four questions
+import { HUB_FAQS as PAGE_FAQS, faqHref } from "../lib/pageFaqs";   // task #660: without the sets of pages that are off the site   // task #656: the PDF-built sets plus the fund page's four questions
 import { FaqAccordion, FaqPlan } from "../components/PageFaqs";
 import { useDocTitle } from "../lib/title";
 

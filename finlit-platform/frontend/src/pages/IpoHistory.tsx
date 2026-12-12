@@ -244,7 +244,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
           <span className="p4-hint">Select a company for its full report</span></div>
         {!shown.length ? <p className="card ia-none">No IPO matches these filters. <button type="button" className="ia-link" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear filters</button></p> : <>
           <div className="card ia-tw p4-iatw">
-            <table className="ia-t p4-iat">
+            <table data-pin-head className="ia-t p4-iat">
               <caption className="sr-only">Every IPO matching the filters, {sort === "date" ? "newest first" : "sorted"}; select a company for its report</caption>
               <thead><tr>
                 <th scope="col" className="fp-l" aria-sort={sort === "name" ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort("name")}>Company{sort === "name" ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>

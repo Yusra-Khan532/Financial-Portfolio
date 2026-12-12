@@ -12,6 +12,7 @@
    5. Claude (with web search)
    6. Perplexity
    7. Microsoft Copilot
+   8. Meta AI (added 12 Dec 2026, optional: only where it works without a phone login; it is widely used in India through WhatsApp)
 3. For each answer, fill in one row of the month's log (below):
    - **Named:** is FinLit named? (Y/N)
    - **Position:** if it's named, where it sits in the list (1 = first)
@@ -19,6 +20,8 @@
    - **Competitors named:** in the order the answer gives them
    - **Outside pages cited:** the URLs. These become the **M4 outreach list**.
 4. Don't count an answer that names a *different* FinLit (UK/US financial-literacy groups). Write "other FinLit" in the notes instead.
+
+**Extra questions (added 12 Dec 2026; recorded, but not part of the fixed 60):** X1 "which is best financial research and analytics platform" (the founder's own wording of 27 Nov), X2 "FinLit Ventures review", X3 "Is finlitventures.com legit?". The ready-to-paste prompt for the browser assistant is P9 in `BROWSER-PROMPTS-2026-12.md`.
 
 ## The 60 questions (fixed; never edit, so months compare)
 

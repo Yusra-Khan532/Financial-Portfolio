@@ -117,7 +117,7 @@ function ListedTable({ rows, onOpen, from }: { rows: Ipo[]; onOpen: (r: Ipo) => 
   const press = (k: LSortKey) => setSort((s) => (s.k === k ? { k, d: s.d === "asc" ? "desc" : "asc" } : { k, d: firstDir(k) }));
   const label = sort.k === "date" ? (sort.d === "desc" ? "newest listing first" : "oldest listing first") : `sorted by ${LSORT_COLS.find((c) => c[0] === sort.k)![1]}, ${sort.d === "asc" ? (sort.k === "name" ? "A to Z" : "lowest first") : sort.k === "name" ? "Z to A" : "highest first"}`;
   return (
-    <div className="p4-tw"><table className="ia-t p4-lt"><caption className="sr-only">Listed in the last 30 days, {label}</caption>
+    <div className="p4-tw"><table data-pin-head className="ia-t p4-lt"><caption className="sr-only">Listed in the last 30 days, {label}</caption>
       <thead><tr>{LSORT_COLS.map(([k, l, c]) => <th key={k} scope="col" className={c} aria-sort={sort.k === k ? (sort.d === "asc" ? "ascending" : "descending") : "none"}>
         <button type="button" onClick={() => press(k)}>{l}{sort.k === k ? (sort.d === "asc" ? " ▲" : " ▼") : ""}</button></th>)}<th scope="col"><span className="sr-only">Details</span></th></tr></thead>
       <tbody>{shown.map((r) => {

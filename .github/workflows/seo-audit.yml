@@ -1,0 +1,49 @@
+name: Search audit of the live site
+# Every Monday, and on demand: what Google and the AI crawlers receive from https://finlitventures.com (finlit-platform/backend/scripts/seo_audit.py;
+# docs/search-growth/PROGRESS.md "Pipeline", stage S0). Read-only and polite (GET only, 4 at a time, a few hundred requests).
+# The report goes into the run's summary page and is kept as an artifact for 90 days. The run is green whatever it finds: it reports, it does not
+# block anything. "high" problems are counted in the summary's first line; read it in the weekly check (CHECKLIST section 13, "Every week").
+on:
+  schedule: [{cron: "41 2 * * 1"}]    # Monday 08:11 IST, before the working day; outside the busy minute 0
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Site address to audit (empty = https://finlitventures.com)
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency: {group: seo-audit, cancel-in-progress: false}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: finlit-platform/backend/scripts
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install httpx==0.28.1
+      - name: Audit
+        env:
+          BASE_URL: ${{ inputs.base_url || vars.FINLIT_SITE_URL || 'https://finlitventures.com' }}
+        run: |
+          set +e
+          python finlit-platform/backend/scripts/seo_audit.py --base "$BASE_URL" --json audit.json > audit.md 2> audit.err
+          code=$?
+          high=$(grep -c '^- \*\*high\*\*' audit.md || true)
+          medium=$(grep -c '^- \*\*medium\*\*' audit.md || true)
+          { echo "**Search audit of $BASE_URL: $high high and $medium medium problems** (exit $code). Pipeline: finlit-platform/docs/search-growth/PROGRESS.md"; echo; cat audit.md; } >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -s audit.md ]; then echo "The audit did not finish:"; tail -20 audit.err; fi
+          exit 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: seo-audit
+          path: |
+            audit.md
+            audit.json
+            audit.err
+          retention-days: 90

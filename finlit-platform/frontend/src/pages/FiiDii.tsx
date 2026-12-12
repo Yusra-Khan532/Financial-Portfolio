@@ -278,7 +278,7 @@ function Monthly({ f, st }: Ctx) {
         <div className="fl-seg" role="radiogroup" aria-label="Whose flow"><button type="button" role="radio" aria-checked={s === "fii"} className={s === "fii" ? "on" : ""} onClick={() => setSide("fii")}>FII</button><button type="button" role="radio" aria-checked={s === "dii"} disabled={st === "none"} className={s === "dii" ? "on" : ""} onClick={() => setSide("dii")}>DII</button></div></div>
       <p className="fl-note">Net flow for each calendar month in ₹ crore (k = thousand, L = lakh). Green is net buying, red is net selling; the last column is the year's total.</p>
       {st === "none" && <p className="fl-na" style={{ marginBottom: 12 }}>{NO_DII}</p>}
-      <div className="fl-tw"><table className="fl-t fl-mg"><caption className="sr-only" style={{ position: "absolute", left: -9999 }}>Monthly net {s.toUpperCase()} flow in rupees crore by year</caption>
+      <div className="fl-tw"><table data-pin-head className="fl-t fl-mg"><caption className="sr-only" style={{ position: "absolute", left: -9999 }}>Monthly net {s.toUpperCase()} flow in rupees crore by year</caption>
         <thead><tr><th scope="col">Year</th>{MONTHS.map((m) => <th key={m} scope="col">{m}</th>)}<th scope="col">Year</th></tr></thead>
         <tbody>{g.years.map((y) => { const t = g.total(y); return (
           <tr key={y}><th scope="row">{y}</th>
@@ -308,7 +308,7 @@ function Periods({ f, st }: Ctx) {
       <p className="fl-note">Each total is the sum of the daily net figures of the sessions it names (trade dates, cash market). Pick any two periods. Periods differ in length, so the per-session average is shown too. A DII total is given only when every session in the period has a DII figure; where the period starts before the DII report does, the DII figure beside it covers only the sessions from {f.coverage.diiPublishedFrom ? dateIN(f.coverage.diiPublishedFrom, { day: "numeric", month: "short", year: "numeric" }) : "its first day"}, and says so.</p>
       <div className="fl-pick">{sel(a, setA, "Period A")}{sel(b, setB, "Period B")}</div>
       <div className="fl-cmp">{card(pa)}{card(pb)}</div>
-      <div className="fl-tw"><table className="fl-t"><thead><tr><th scope="col" className="fp-l">Period</th><th scope="col" className="fl-hide-sm">Sessions</th><th scope="col">FII net</th>{st !== "none" && <th scope="col">DII net</th>}<th scope="col" className="fl-hide-sm">FII per session</th></tr></thead>
+      <div className="fl-tw"><table data-pin-head className="fl-t"><thead><tr><th scope="col" className="fp-l">Period</th><th scope="col" className="fl-hide-sm">Sessions</th><th scope="col">FII net</th>{st !== "none" && <th scope="col">DII net</th>}<th scope="col" className="fl-hide-sm">FII per session</th></tr></thead>
         <tbody>{ps.map((p) => (
           <tr key={p.key} title={p.basis}><th scope="row" className="fp-l">{p.label}</th><td className="fl-hide-sm">{p.days}</td>
             <td className={tone(p.fii)}>{arrow(p.fii)}{inr(p.fii, { sign: true })}</td>{st !== "none" && <td className={tone(p.diiNet)} title={p.diiNet == null && p.common ? `DII exists for ${p.common.days} of ${p.days} sessions, from ${p.common.from}; over those: FII ${inr(p.common.fii, { sign: true })}, DII ${inr(p.common.dii, { sign: true })}` : undefined}>{arrow(p.diiNet)}{inr(p.diiNet, { sign: true })}{p.diiNet == null && p.common ? <small className="fl-since"> {inr(p.common.dii, { sign: true })} since {dateIN(p.common.from, { day: "numeric", month: "short" })}</small> : null}</td>}
@@ -367,7 +367,7 @@ function DayTable({ f, st }: Ctx) {
       <div className="fl-ctrl"><label className="sr-only" htmlFor="flQ" style={{ position: "absolute", left: -9999 }}>Search sessions</label>
         <input id="flQ" className="fl-search" type="search" placeholder="Search a date: 2026-10, oct 2025, friday…" value={q} onChange={(e) => { setQ(e.target.value); setN(20); }} />
         <span className="fl-foot" style={{ margin: 0 }} aria-live="polite">{rows.length.toLocaleString("en-IN")} of {f.days.length.toLocaleString("en-IN")} sessions · ₹ crore</span></div>
-      <div className="fl-tw"><table className="fl-t"><thead><tr>{th("d", "Date")}<th scope="col" className="fl-hide-sm">FII buy</th><th scope="col" className="fl-hide-sm">FII sell</th>{th("fii", "FII net")}{st !== "none" && <><th scope="col" className="fl-hide-sm">DII buy</th><th scope="col" className="fl-hide-sm">DII sell</th>{th("dii", "DII net")}{th("all", "Combined")}</>}</tr></thead>
+      <div className="fl-tw"><table data-pin-head className="fl-t"><thead><tr>{th("d", "Date")}<th scope="col" className="fl-hide-sm">FII buy</th><th scope="col" className="fl-hide-sm">FII sell</th>{th("fii", "FII net")}{st !== "none" && <><th scope="col" className="fl-hide-sm">DII buy</th><th scope="col" className="fl-hide-sm">DII sell</th>{th("dii", "DII net")}{th("all", "Combined")}</>}</tr></thead>
         <tbody>{rows.slice(0, n).map((d: FlowDay) => { const c = combined(d); return (
           <tr key={d.d}><th scope="row">{dateIN(d.d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}{dayFrom(d) && <small className="fl-srcl">{dayFrom(d)}</small>}</th>
             <td className="fl-hide-sm">{d.fii.buy == null ? "—" : grp(d.fii.buy)}</td><td className="fl-hide-sm">{d.fii.sell == null ? "—" : grp(d.fii.sell)}</td>

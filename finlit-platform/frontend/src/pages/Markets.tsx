@@ -93,7 +93,7 @@ function EventFeed({ kind, big }: { kind: "announcements" | "transcripts"; big: 
         <div className="mk-tools"><button className="alx-link" type="button" onClick={csv} disabled={!rows.length}><Icon name="table" /> Export CSV</button></div>
       </div>
       {isError ? <Problem e={error} retry={() => refetch()} /> : isLoading ? <Loading what={ann ? "this week's announcements" : "this week's call and meeting filings"} /> : <>
-        <div className="mk-tw"><table className="pm-t mk-ann mk-stack">
+        <div className="mk-tw"><table data-pin-head className="pm-t mk-ann mk-stack">
           <thead><tr><th scope="col">When</th><th scope="col" className="fp-l">Company</th>{ann && <th scope="col">Category</th>}<th scope="col" className="fp-l">{ann ? "Announcement" : "Call or meeting"}</th><th scope="col">Document</th></tr></thead>
           <tbody>{shown.map((r, i) => { const s = split(r), co = companyOf(r, names), bse = isBseCode(r.symbol); return (
             <tr key={i}>

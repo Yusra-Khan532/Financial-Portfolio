@@ -235,8 +235,9 @@ a.lk-etile:hover { border-color: var(--text); }
 .lk .kh-nav a[aria-current="true"], .lk .kh-nav a:hover { color: var(--text); background: var(--s2); }
 .kh-block { scroll-margin-top: 120px; min-width: 0; }
 .kh-bhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.kh-cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.kh-cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }   /* task #660 (35-d2): each box ends where its content ends (they stretched to the tallest: 960-985 px of empty space) */
 .kh-card { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); min-width: 0; }
+.kh-card > :last-child { margin-bottom: 0; }   /* task #660 (35-d2): the box ends at its padding, with no extra gap under the last line */
 .kh-card ul li { padding: 6px 0; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .kh-card ul li:first-child { border-top: 0; }
 .kh-card small { color: var(--muted); font-size: var(--fs-12); }

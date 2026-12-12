@@ -112,7 +112,7 @@ export function EtfListPage() {
                     <button className="btn" onClick={() => setSp(new URLSearchParams(), { replace: true })}>Clear search and filters</button></div>
                 ) : (
                   <div className={"tw etf-tw" + (more ? " has-more" : "")} tabIndex={0} role="region" aria-label="ETF table. Scroll sideways for more columns." ref={tw} onScroll={measure}>
-                    <table className="etf-table">
+                    <table data-pin-head className="etf-table">
                       <caption className="sr-only">Exchange-traded funds on the NSE. Returns are price returns.</caption>
                       <thead><tr>
                         <th scope="col" className="etf-first fp-l" aria-sort={state.sort === "name" ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
