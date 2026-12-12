@@ -114,6 +114,7 @@ CURATED: Dict[str, List[str]] = {
     "bv_cagr_5y": _period(["book value growth", "bv growth", "book value cagr", "bv cagr"], 5),
     "dps_cagr": ["dividend growth", "dps growth", "dps cagr", "dividend cagr", "yearly dividend growth"],
     "years_profit_up": ["years of profit growth", "years of rising profit", "years profit up", "profit growth years", "years of rising profits", "profit rising years"],
+    "years_sales_up": ["years of sales growth", "years of rising sales", "years sales up", "sales growth years", "sales rising years"],
     "q_revenue": ["quarterly sales", "quarter sales", "latest quarter sales", "quarterly revenue", "latest quarter revenue", "q sales", "q revenue"],
     "q_net_profit": ["quarterly profit", "quarter profit", "latest quarter profit", "quarterly net profit", "latest quarter net profit", "q profit", "q net profit", "quarterly pat"],
     "q_operating_profit": ["quarterly operating profit", "latest quarter operating profit", "quarter operating profit", "q operating profit"],

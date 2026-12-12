@@ -11,6 +11,8 @@ Industry         rp = the group's Rotation rank / groups ranked (a group without
                  with an r126 that day (1 = top quarter), only when the group has at least Q6_MIN of them
 Passes when      counted, trend, rp <= RP_MAX, q6 <= Q6_MAX and close >= NEAR_HIGH x hi252; ordered by r126, highest first (registry.py)
 Market line      the median r63 of the counted stocks; above MARKET_LINE the broad market reads strong
+Task #659        also sh_adr20 (the 20-session average of (high - low) / close x 100), sh_from_high (% below hi252) and sh_place6 (the stock's place in its
+                 group by r126 among the counted stocks, 1 = the highest); the All-rounders screens read these and the counts above (registry.py)
 
 Pure Python and the standard library (the website process never imports numpy or pandas). A figure that needs more history than there is stays None, and a
 company with a None fails the rule that reads it: it is never guessed."""
@@ -35,7 +37,10 @@ READ_DAYS = 430             # calendar days of candles read: about 290 sessions,
 CHUNK = 400                 # companies per candles query, so the night never holds every company's year of candles at once
 
 # the fields put on each company (fr.pz): read by the screen's rules (registry.py) and its "6 months" column (r126)
-FIELDS = ("sh_counted", "sh_trend", "sh_rp", "sh_q6", "sh_near_high", "r126", "r63", "sh_sma50", "sh_sma200", "sh_hi252", "sh_sessions", "sh_tv20_cr", "sh_close")
+FIELDS = ("sh_counted", "sh_trend", "sh_rp", "sh_q6", "sh_near_high", "r126", "r63", "sh_sma50", "sh_sma200", "sh_hi252", "sh_sessions", "sh_tv20_cr", "sh_close",
+          "sh_adr20", "sh_from_high", "sh_place6")
+VERSION = 2                 # task #659: the kept readings (preset_meta 'model_fields') of an older version are worked out again, never read
+ADR_SESSIONS = 20
 
 
 def _mean(xs: Sequence[float]) -> float:
@@ -46,12 +51,14 @@ def _r(x: Optional[float], d: int = 4) -> Optional[float]:
     return None if x is None or math.isnan(x) or math.isinf(x) else round(float(x), d)
 
 
-def stock_fields(h: Sequence[Optional[float]], c: Sequence[Optional[float]], v: Sequence[Optional[float]], exch: Optional[str] = "NSE") -> Dict[str, Any]:
+def stock_fields(h: Sequence[Optional[float]], c: Sequence[Optional[float]], v: Sequence[Optional[float]], exch: Optional[str] = "NSE",
+                 lo: Optional[Sequence[Optional[float]]] = None) -> Dict[str, Any]:
     """One company's readings on its last session (series oldest first, cut at the list's day). Every key of FIELDS but the industry ones is present."""
-    rows = [(hh, cc, vv) for hh, cc, vv in zip(h, c, v) if cc is not None and cc > 0]
+    lo = lo if lo is not None else [None] * len(c)
+    rows = [(hh, cc, vv, ll) for hh, cc, vv, ll in zip(h, c, v, lo) if cc is not None and cc > 0]
     n = len(rows)
     out: Dict[str, Any] = {"sh_sessions": float(n), "sh_close": None, "sh_tv20_cr": None, "sh_sma50": None, "sh_sma200": None, "sh_hi252": None,
-                           "r126": None, "r63": None, "sh_trend": None, "sh_near_high": None, "sh_counted": 0.0}
+                           "r126": None, "r63": None, "sh_trend": None, "sh_near_high": None, "sh_counted": 0.0, "sh_adr20": None, "sh_from_high": None}
     if not n:
         return out
     cl = [float(x[1]) for x in rows]
@@ -73,9 +80,27 @@ def stock_fields(h: Sequence[Optional[float]], c: Sequence[Optional[float]], v: 
         out["sh_trend"] = 1.0 if last > out["sh_sma200"] and out["sh_sma50"] > out["sh_sma200"] else 0.0
     if out["sh_hi252"]:
         out["sh_near_high"] = 1.0 if last >= NEAR_HIGH * out["sh_hi252"] else 0.0
+        out["sh_from_high"] = _r(max(0.0, (1.0 - last / out["sh_hi252"]) * 100.0))
+    out["sh_adr20"] = adr(rows[-ADR_SESSIONS:]) if n >= ADR_SESSIONS else None
     counted = exch == "NSE" and n >= MIN_SESSIONS and last >= MIN_PRICE and out["sh_tv20_cr"] is not None and out["sh_tv20_cr"] >= MIN_TURNOVER_CR
     out["sh_counted"] = 1.0 if counted else 0.0
     return out
+
+
+def adr(rows: Sequence[tuple]) -> Optional[float]:
+    """Task #659: the average of (high - low) / close x 100 over the given sessions ((high, close, volume, low) rows); None when any of them has no high
+    or low (a gap is never filled)."""
+    xs = []
+    for hh, cc, _, ll in rows:
+        if hh is None or ll is None or hh <= 0 or ll <= 0 or hh < ll:
+            return None
+        xs.append((float(hh) - float(ll)) / float(cc) * 100.0)
+    return _r(_mean(xs)) if xs else None
+
+
+def places(values: Dict[str, float]) -> Dict[str, float]:
+    """Task #659: symbol -> its place by value in one group, 1 = the highest; equal values share the better place."""
+    return {s: float(1 + sum(1 for x in values.values() if x > v)) for s, v in values.items()}
 
 
 def quarters(values: Dict[str, float]) -> Dict[str, float]:
@@ -105,12 +130,15 @@ def industry_fields(by: Dict[str, Dict[str, Any]], sector: Dict[str, Dict[str, A
         rank, ranked = s.get("sr_rank"), s.get("sr_ranked")
         f["sh_rp"] = _r(float(rank) / float(ranked)) if isinstance(rank, (int, float)) and isinstance(ranked, (int, float)) and ranked > 0 else None
         f["sh_q6"] = None
+        f["sh_place6"] = None
         slug = s.get("sr_slug")
         if slug and f.get("sh_counted") == 1.0 and f.get("r126") is not None:
             groups.setdefault(slug, {})[sym] = f["r126"]
     for members in groups.values():
         for sym, q in quarters(members).items():
             by[sym]["sh_q6"] = q
+        for sym, k in places(members).items():
+            by[sym]["sh_place6"] = k
 
 
 def market_line(by: Dict[str, Dict[str, Any]], as_of: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -135,7 +163,7 @@ def build(series: Dict[str, Dict[str, list]], sector: Dict[str, Dict[str, Any]],
         if not k:
             continue
         c = (s.get("c") or [])[:k]
-        by[sym] = stock_fields((s.get("h") or c)[:k], c, (s.get("v") or [None] * k)[:k], s.get("exch"))
+        by[sym] = stock_fields((s.get("h") or c)[:k], c, (s.get("v") or [None] * k)[:k], s.get("exch"), (s.get("l") or [None] * k)[:k])
     industry_fields(by, sector)
     return by
 
@@ -148,8 +176,8 @@ async def load(store, symbols: Iterable[str], as_of: date, sector: Dict[str, Dic
     try:
         for i in range(0, len(syms), CHUNK):
             got = await exch.bulk(store, syms[i:i + CHUNK], READ_DAYS + max(0, (date.today() - as_of).days))
-            for sym, s in got.items():        # the series as the reading needs it: the candles' open and low are not used
-                series[sym] = {"t": s["t"], "h": s["h"], "c": s["c"], "v": s["v"], "exch": s.get("exch")}
+            for sym, s in got.items():        # the series as the reading needs it: the candles' open is not used (the low gives the daily range, task #659)
+                series[sym] = {"t": s["t"], "h": s["h"], "l": s.get("l"), "c": s["c"], "v": s["v"], "exch": s.get("exch")}
     except Exception:
         log.warning("the candles were not read: Strong stocks in healthy sectors and the broad market line stay blank tonight", exc_info=True)
         return {}

@@ -21424,6 +21424,17 @@
    "why": "It is the cash you receive for each share you own.",
    "formula": "Compound yearly growth in dividend per share, from the first year with a dividend in the last six years to the latest year; blank when the latest year has no dividend."
   },
+  "years_sales_up": {
+   "label": "Years of rising sales (last 5)",
+   "unit": "n",
+   "better": "higher",
+   "group": "growth",
+   "term": "consistency-of-growth",
+   "what": "In how many of the last five years sales rose.",
+   "read": "FinLit's screener has filters for years and quarters of rising sales and profit.",
+   "why": "Steady growth is easier to trust and usually earns a higher valuation than lumpy growth.",
+   "formula": "Number of the last five years in which sales were higher than the year before; blank with fewer than four years of sales on file."
+  },
   "years_profit_up": {
    "label": "Years of rising profit (last 5)",
    "unit": "n",

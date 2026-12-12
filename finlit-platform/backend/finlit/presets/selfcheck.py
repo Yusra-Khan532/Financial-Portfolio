@@ -19,8 +19,9 @@ router = APIRouter(prefix="/api/screener/selfcheck")
 KEY = "presets:selfcheck:v2"
 TTL = 300
 # the same words live_check.py treats as model detail in a screen's texts
-# (task #555: a rupee amount, "priced ₹30 or more", is a plain rule like "Rs 1,000 Cr or more", not model detail)
-LEAK = re.compile(r"cut-?off|percentile|weighted|\bfrom \d+ to \d+\b|view is -?\d+ or more|(?<!₹)\b\d+ or more\b(?! ?(Cr|crore|%|companies|years|quarters|sessions|days))", re.I)
+# (task #555: a rupee amount, "priced ₹30 or more", is a plain rule like "Rs 1,000 Cr or more", not model detail;
+#  task #659: the Prism score a list asks for, "a Prism score of 55 or more", is said on the card in the pack's own words, and so are the places an industry climbed)
+LEAK = re.compile(r"cut-?off|percentile|weighted|\bfrom \d+ to \d+\b|view is -?\d+ or more|(?<!₹)(?<!score of )\b\d+ or more\b(?! ?(Cr|crore|%|companies|years|quarters|sessions|days|places))", re.I)
 
 
 def _check(cid: str, name: str, failing: List[str]) -> Dict[str, Any]:

@@ -43,16 +43,30 @@ def universe(n_days=330, per=10, seed=7):
     return series, sector
 
 
-def passes(f):
-    return (f["sh_counted"] == 1 and f["sh_trend"] == 1 and f["sh_near_high"] == 1 and f["sh_q6"] is not None and f["sh_q6"] <= 2
-            and f["sh_rp"] is not None and f["sh_rp"] <= 0.7)
+NIFTY500_6M = 4.0
+# task #659 (RULE-CHANGES 6): Steel rising together on Sector Pulse, Pharma pulling ahead on Rotation (Ahead and gaining), Banks neither
+HEALTHY = {"Steel": {"sr_up": 1.0, "sr_ag": 0.0}, "Pharma": {"sr_up": 0.0, "sr_ag": 1.0}, "Banks": {"sr_up": 0.0, "sr_ag": 0.0}}
+GROUP_OF = {"ST": "Steel", "PH": "Pharma", "BA": "Banks"}
 
 
-def frame(by, mcap=500.0):
+def healthy(sym):
+    """The sector reading a company of the reference universe gets, with its technical views (every one in an uptrend here)."""
+    return {"prism_st": "Uptrend", "prism_lt": "Strong uptrend", "sr_industry": GROUP_OF[sym[:2]], **HEALTHY[GROUP_OF[sym[:2]]]}
+
+
+def passes(f, sym):
+    """The task #659 rule: counted, an uptrend on both views (every company here has), ahead of the Nifty 500 over 6 months, within 15% of the high, a healthy industry."""
+    return (f["sh_counted"] == 1 and f["r126"] is not None and f["r126"] > NIFTY500_6M and f["sh_from_high"] is not None and f["sh_from_high"] <= 15
+            and GROUP_OF[sym[:2]] in ("Steel", "Pharma"))
+
+
+def frame(by, mcap=500.0, index=NIFTY500_6M):
     """A frame whose companies carry the readings (as build_frame puts them on), every one below the Rs 1,000 Cr floor of the other lists."""
     rows = [{"symbol": s, "name": s.title(), "sector": "S", "industry": "I", "band": "mixed", "metrics": json.dumps({"market_cap": mcap})} for s in by]
-    fr = engine.Frame(Table(rows, {}, {}, None), {s: dict(f) for s, f in by.items()}, DAY)
+    pz = {s: {**healthy(s), **f} for s, f in by.items()}
+    fr = engine.Frame(Table(rows, {}, {}, None), pz, DAY)
     fr.sector_dates = {"sectors": DAY.isoformat(), "rotation": DAY.isoformat()}
+    fr.nifty500_6m, fr.nifty500_day = index, DAY.isoformat()
     return fr
 
 
@@ -115,24 +129,33 @@ def test_stale_sector_reading():
 def test_the_screen_passes_by_the_rules_and_orders_by_6_month_return():
     series, sector = universe(per=20, seed=11)
     by = M.build(series, sector, DAY)
-    want = sorted([s for s, f in by.items() if passes(f)], key=lambda s: -by[s]["r126"])
+    want = sorted([s for s, f in by.items() if passes(f, s)], key=lambda s: -by[s]["r126"])
     body = engine.run(frame(by), BY_ID[SH])
     got = syms(body)
     assert got == want and len(got) >= 10 and body["count"] == len(want)          # no Rs 1,000 Cr floor: every company here is Rs 500 Cr
-    assert not [s for s in got if s.startswith("BA")]                              # Banks, 27 of 37 on Rotation, is in the bottom 30%
+    assert not [s for s in got if s.startswith("BA")]                              # Banks is neither rising together nor pulling ahead
+    assert body["nifty500_6m"] == NIFTY500_6M and body["dataDates"]["nifty500"] == DAY.isoformat()
+    # the views: a company with one view not in an uptrend leaves the list; without the Nifty 500 6-month return nobody passes and the page says why
+    fr = frame(by)
+    fr.pz[fr.symbols.index(want[0])]["prism_st"] = "Sideways"
+    assert syms(engine.run(fr, BY_ID[SH])) == want[1:]
+    empty = engine.run(frame(by, index=None), BY_ID[SH])
+    assert empty["count"] == 0 and empty["waiting"]
     r6 = [r["r126"] for r in body["rows"]]
     assert r6 == sorted(r6, reverse=True)
     top = engine.run(frame(by), BY_ID[SH], ["top-10"])
     assert syms(top) == want[:10] and top["count"] == 10 and "Only the 10 companies with the highest 6-month return." in top["howItWorks"]
 
 
-def test_a_group_without_a_rotation_rank_or_with_too_few_stocks_cannot_pass():
+def test_a_company_without_a_sector_reading_cannot_pass_and_quarters_need_eight_stocks():
     series, sector = universe(per=20, seed=11)
-    for s, f in sector.items():
-        if s.startswith("ST"):
-            f["sr_rank"] = None
     by = M.build(series, sector, DAY)
-    assert not [s for s, f in by.items() if s.startswith("ST") and passes(f)]
+    fr = frame(by)
+    for i, s in enumerate(fr.symbols):
+        if s.startswith("ST"):
+            fr.pz[i].pop("sr_up")                       # no Sector Pulse reading for Steel: it is not guessed, so its companies cannot pass
+    got = syms(engine.run(fr, BY_ID[SH]))
+    assert got and not [s for s in got if s.startswith("ST")]
     series, sector = universe(per=7, seed=11)                                       # 7 counted stocks a group: no quarter
     assert all(f["sh_q6"] is None for f in M.build(series, sector, DAY).values())
 
@@ -140,16 +163,16 @@ def test_a_group_without_a_rotation_rank_or_with_too_few_stocks_cannot_pass():
 def test_the_screen_columns_words_and_card():
     p = BY_ID[SH]
     assert p.group == "sectors" and p.added == "2026-12-07" and p.fresh_sectors and not p.floor and [c.id for c in p.chips] == ["top-10"] and not p.chips[0].default
-    assert p.name == "Strong stocks in healthy sectors" and p.card_text.startswith("Stocks in a long-term uptrend near their 52-week high") and len(p.how_it_works) == 4
-    assert p.about[0].startswith("Stocks in a firm uptrend") and len(p.about[1]) == 3
+    assert p.name == "Strong stocks in healthy sectors" and p.card_text.startswith('"Strong" here means price strength, not the Prism score.') and len(p.how_it_works) >= 4
+    assert p.about[0].startswith("Stocks in an uptrend on both views") and len(p.about[1]) == 3
     text = " ".join([p.name, p.card_text, p.about[0], *p.about[1], *p.how_it_works]).lower()
     for w in BANNED_WORDS + ("target", "recommended", "buy", "sell"):
         assert f" {w} " not in f" {text} ", w
     series, sector = universe(per=20, seed=11)
     body = engine.run(frame(M.build(series, sector, DAY)), p)
     cols = {c["key"]: c for c in body["columns"]}
-    assert cols["r126"] == {"key": "r126", "label": "6 months", "format": "pct", "align": "right", "band": "Sector reading"}
-    assert body["ownSector"] == ["sr_industry", "sr_rotation"] and {k for k, *_ in STD_SECTOR} <= set(cols)
+    assert cols["r126"]["label"] == "6 months" and cols["r126"]["format"] == "pct" and cols["sr_rank"]["label"] == "Industry rank"    # task #659: own columns
+    assert body["ownSector"] == ["sr_pulse"] and {k for k, *_ in STD_SECTOR} <= set(cols) and p.meta["keyCol"] == "r126"
     assert "ownSector" not in engine.run(frame(M.build(series, sector, DAY)), BY_ID["sector-leaders-leading"])
     assert api._is_new(p, date(2026, 12, 7)) and api._is_new(p, date(2026, 12, 21)) and not api._is_new(p, date(2026, 12, 22))
 
@@ -201,8 +224,12 @@ async def test_the_night_keeps_a_list_built_on_an_old_sector_reading_and_serves_
     data._table = Table(rows, {}, {})
 
     async def fields(store, symbols, as_of, sector_by, sectors_day, persist):
-        return {s: dict(f) for s, f in by.items()}
+        return {s: {**healthy(s), **f} for s, f in by.items()}
+
+    async def index(store, fr):          # task #659: the Nifty 500's 6-month return of the list's day
+        fr.nifty500_6m, fr.nifty500_day = NIFTY500_6M, fr.as_of.isoformat()
     monkeypatch.setattr(service, "_model_fields", fields)
+    monkeypatch.setattr(service, "set_index_return", index)
     try:
         async with store.pool.acquire() as conn:
             await conn.execute("TRUNCATE preset_results, preset_usage, preset_scores, preset_meta, industry_breadth_daily, industry_clean, theme_tags")

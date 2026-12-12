@@ -327,6 +327,15 @@ def ipo_base(s, rs, full):
     return hit(s, facts, dict(level=[s.d[lvl_i], round(float(lvl), 2), 'Level'], zone=[s.d[lvl_i], s.d[-1], round(float(s.l[lvl_i + 1:].min()), 2), round(float(lvl), 2)], marks=[[s.d[lo], round(float(s.l[lo]), 2), 'Base low']]), quality([(1 - d / 8, 3), (1 - depth / 35, 2), (min(1, (s.n - 1 - lvl_i) / 15), 1)]), 'At the level' if da <= 1 else 'Forming')
 
 
+BIG_REVERSAL_FALL = 15.0
+
+
+def below_52w_before(s, i):
+    """% the close before session i stood under the 52-week high as it was then (the highest high of the 252 sessions before i)."""
+    hi = float(s.h[max(0, i - 252):i].max())
+    return (1 - s.c[i - 1] / hi) * 100 if hi > 0 else 0.0
+
+
 def big_reversal(s, rs):
     for k in range(1, 6):                                                  # a signal in the last 5 sessions, newest first
         i = s.n - k
@@ -334,10 +343,13 @@ def big_reversal(s, rs):
         pc = s.c[i - 1]; cm = (s.c[i] / pc - 1) * 100
         slow = s.s200[i - 1] if not math.isnan(s.s200[i - 1]) else s.s150[i - 1]
         down = pc < s.s50[i - 1] and (math.isnan(slow) or s.s50[i - 1] < slow) and pc <= s.h[max(0, i - 126):i].max() * 0.8
+        # task #659 (RULE-CHANGES 10): a reversal needs a fall before it: the close before the day 15% or more under the 52-week high as it stood then
+        # (the highest high of the 252 sessions before the day). Implied by the 20% under the 6-month high above; kept as its own check, so it holds whatever that becomes
+        down = down and below_52w_before(s, i) >= BIG_REVERSAL_FALL
         vx = s.v[i] / s.v20[i - 1] if s.v20[i - 1] > 0 else 0
         pos = (s.c[i] - s.l[i]) / (s.h[i] - s.l[i]) if s.h[i] > s.l[i] else 0
         if down and cm >= max(7.0, 2.5 * s.adr100) and vx >= 2.5 and pos >= 0.7 and s.last >= s.l[i]:
-            facts = {'When': when(k), "Day's close against the day before": f'{cm:+.1f}%', 'In daily ranges': round(cm / s.adr100, 1), 'Volume against its 20-day average': f'{vx:.1f}x', 'Closed in the day\'s range at': f'{pos * 100:.0f}%', 'Since that close': f'{(s.last / s.c[i] - 1) * 100:+.1f}%', 'Below its 6-month high before': f'{(1 - pc / s.h[max(0, i - 126):i].max()) * 100:.0f}%'}
+            facts = {'When': when(k), "Day's close against the day before": f'{cm:+.1f}%', 'In daily ranges': round(cm / s.adr100, 1), 'Volume against its 20-day average': f'{vx:.1f}x', 'Closed in the day\'s range at': f'{pos * 100:.0f}%', 'Since that close': f'{(s.last / s.c[i] - 1) * 100:+.1f}%', 'Below its 6-month high before': f'{(1 - pc / s.h[max(0, i - 126):i].max()) * 100:.0f}%', 'Below its 52-week high before': f'{below_52w_before(s, i):.0f}%'}
             return hit(s, facts, dict(marks=[[s.d[i], round(float(s.l[i]), 2), 'Reversal day']], level=[s.d[i], round(float(s.l[i]), 2), 'Low of the day']), quality([(cm / (5 * s.adr100), 3), (vx / 6, 3), (pos, 2)]), 'Today' if k == 1 else 'This week')
 
 
