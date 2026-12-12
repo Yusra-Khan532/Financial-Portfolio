@@ -148,6 +148,7 @@ EXEMPT["components/world/MarketTile.tsx"] = "a 120 x 28 line of the month's clos
 EXEMPT["components/world/Sparkline.tsx"] = "the Global Desk's small coverage bars (240 x 40, one bar a day) inside the How widely a story is covered card (task #579), with the day's article count and tone written beside them; nothing to enlarge";
 EXEMPT["components/world/Workspace.tsx"] = "not a chart: the 24 x 24 icons of the phone World hub tabs (task #650), each beside its written tab name";
 EXEMPT["components/filterbar/FilterBar.tsx"] = "not a chart: only the funnel icon of the shared filter bar's Filters button (task #656)";
+EXEMPT["components/PageTour.tsx"] = "not a chart: only the play icon of the page tour's Take the tour button (task #656)";
 EXEMPT["p1/season/charts.tsx"] = "Seasonality and cycles (task #621, pack 03): the month chart's every figure is in the year-by-year table under it and in its hover list, the cycle line's ranks are in the table above it; both draw at the box's real width so their 12px labels stay readable on a phone, and Phase 1 parts carry only p1 classes (the pack's own check), so no site enlarge arrow";
 EXEMPT["p1/hide/HideAmounts.tsx"] = "only the eye and eye-off icons of the Hide amounts switch and its bar (task #621, pack 04), no chart";
 EXEMPT["pages/WorldCalendar.tsx"] = "the small line (100 x 28) inside each world macro tile of the Global Desk calendar (task #582), with the latest figure, its source and as-of date written beside it; nothing to enlarge";

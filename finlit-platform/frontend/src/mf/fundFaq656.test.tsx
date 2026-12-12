@@ -1,0 +1,66 @@
+// @vitest-environment jsdom
+// Task #656 (team review, 12 Dec 2026), Mutual funds item 4: "The accordion at the bottom (What is IDCW? · Direct or Regular: what differs? · What is
+// the Mutual Fund Score? · What is an exit load?) is an FAQ. Move these answers to the site FAQ page (/faq) under a Mutual funds heading. On /funds,
+// keep one collapsed "Questions about this page" line with an "All FAQs" link". The four sat at the foot of every fund's page (/funds/<code>).
+import { cleanup, render } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { MemoryRouter } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PageFaqs } from "../components/PageFaqs";
+import { FUND_PAGE_QUESTIONS } from "../content/fundPageFaqs";
+import { PAGE_FAQS } from "../content/pageFaqs";
+import { MUTUAL_FUNDS_FAQ, SITE_FAQS, faqForPath } from "../lib/pageFaqs";
+import { FaqsPage } from "../pages/Faqs";
+
+const src = (f: string) => readFileSync(resolve(process.cwd(), "src", f), "utf8");
+const wide = (on: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: on ? /min-width/.test(q) : /max-width/.test(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+beforeEach(() => { wide(true); Element.prototype.scrollIntoView = () => {}; });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+describe("task #656: the fund page's Common questions move to the site FAQ", () => {
+  it("the four answers, word for word, join the Mutual funds set; the PDF-built list itself is untouched", () => {
+    expect(FUND_PAGE_QUESTIONS.map((x) => x.q)).toEqual(["What is IDCW?", "Direct or Regular: what differs?", "What is the Mutual Fund Score?", "What is an exit load?"]);
+    expect(MUTUAL_FUNDS_FAQ.title).toBe("Mutual funds");
+    expect(MUTUAL_FUNDS_FAQ.items.slice(-4)).toEqual(FUND_PAGE_QUESTIONS);
+    const before = PAGE_FAQS.find((f) => f.id === "mutual-funds")!;
+    expect(MUTUAL_FUNDS_FAQ.items).toHaveLength(before.items.length + 4);
+    expect(SITE_FAQS.filter((f) => f.id !== "mutual-funds")).toEqual(PAGE_FAQS.filter((f) => f.id !== "mutual-funds"));
+  });
+
+  it("/faq lists them under the Mutual funds heading", () => {
+    render(<MemoryRouter><FaqsPage /></MemoryRouter>);
+    const block = document.getElementById("mutual-funds")!;
+    expect(block.querySelector("h3")!.textContent).toContain("Mutual funds");
+    const qs = [...block.querySelectorAll("button[aria-controls]")].map((b) => b.textContent!.trim());
+    for (const x of FUND_PAGE_QUESTIONS) expect(qs.some((t) => t.startsWith(x.q))).toBe(true);
+  });
+
+  it("/funds keeps one collapsed line, at every width, with an All FAQs link", () => {
+    render(<MemoryRouter initialEntries={["/funds"]}><PageFaqs /></MemoryRouter>);
+    const d = document.querySelector("details.pfq-fold") as HTMLDetailsElement;
+    expect(d).toBeTruthy();
+    expect(d.open).toBe(false);
+    expect(d.querySelector("summary")!.textContent).toContain("Questions about this page");
+    const all = d.querySelector("summary a.pfq-all")!;                      // in the line itself, besides the one at the foot of the open box
+    expect(all.textContent).toBe("All FAQs");
+    expect(all.getAttribute("href")).toBe("/faq#mutual-funds");
+  });
+
+  it("the fund page shows one folded line in their place, opening the same set", () => {
+    const s = src("mf/report/sectionsB.tsx");
+    expect(s).not.toContain('<h3 className="msr-h3 msr-mt">Common questions</h3>');
+    expect(s).not.toContain("What is an exit load?");
+    expect(s).toContain("<FundFaqLine />");
+    expect(s).toContain("<PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink />");
+    render(<MemoryRouter initialEntries={["/funds/122639"]}><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open: false, onOpen: () => {} }} allLink /></MemoryRouter>);
+    expect(document.querySelector("details.pfq-fold summary")!.textContent).toContain(`Questions about this page · ${MUTUAL_FUNDS_FAQ.items.length}`);
+    expect(document.querySelector("details.pfq-fold summary a.pfq-all")!.getAttribute("href")).toBe("/faq#mutual-funds");
+  });
+
+  it("no other page picks the set up by mistake", () => {
+    expect(faqForPath("/funds")!.id).toBe("mutual-funds");
+    expect(faqForPath("/funds/122639")).toBeNull();
+    expect(faqForPath("/funds/screener")).toBeNull();
+  });
+});
