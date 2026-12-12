@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { OUTSIDE_EVENTS } from "../../lib/outside";
+import { useMenuInside } from "./chartMenuFit";
 import { Link } from "react-router";
 import { BarSeries, CandlestickSeries, ColorType, CrosshairMode, HistogramSeries, LineSeries, LineStyle, PriceScaleMode, createChart, createSeriesMarkers, createTextWatermark,
   type IChartApi, type ISeriesApi, type ISeriesPrimitive, type MouseEventParams, type SeriesType, type Time } from "lightweight-charts";
@@ -19,7 +21,17 @@ import { coTitle, shortLabel } from "../../lib/companyLabel";
 /** The chart that opens from a row of the stock screeners, built to the 11 Nov design: candles, bars or a line, daily or weekly, volume in its own pane, an Indicators menu
  *  (EMA 9/20/50/200, SMA 10/20/50, volume average, highest volume in 3 months, strength against NIFTY 500, events, the pattern), Compare, Measure and a reset.
  *  Drawn with TradingView Lightweight Charts 5.0.9 (Apache 2.0; the licence is in public/licenses). It sits beside the table, not over it: the list stays usable and Esc or × closes it. */
-const RANGES = ["1M", "6M", "1Y", "3Y", "5Y", "MAX"] as const;
+export const RANGES = ["1M", "3M", "6M", "1Y", "3Y", "5Y", "MAX"] as const;
+/** Task #659 (E24): 3M is drawn from the stored 6-month daily answer, cut to its last three months (the server keeps no 3-month section). */
+export const askRange = (r: string) => (r === "3M" ? "6M" : r);
+/** The bars of the last three calendar months of a daily series (from the same day three months before its last day). */
+export function lastThreeMonths<T extends { t: string }>(bars: T[]): T[] {
+  if (!bars.length) return bars;
+  const end = new Date(`${bars[bars.length - 1].t.slice(0, 10)}T00:00:00Z`);
+  end.setUTCMonth(end.getUTCMonth() - 3);
+  const from = end.toISOString().slice(0, 10);
+  return bars.filter((b) => b.t.slice(0, 10) >= from);
+}
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** The time axis: a tick that falls on a day of the month reads "3 Nov", not a bare "3" (years and months keep the chart's own labels). */
 const dayTick = (time: unknown, type: number): string | null => {
@@ -163,8 +175,8 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
   // ?grain=daily whenever D is chosen on 3Y (the founder: "when I click 3Y it switches to 1W"), whatever the stored flag says (it read false for
   // companies whose candles do cover 3Y). The server answers with the weekly 3Y when the candles really do not reach back; then W shows, with the note.
   const wantDaily = opt.range === "3Y" && !opt.weekly;
-  const qRange = usePrice(row.symbol, opt.range, true, undefined, term);
-  const qDaily = usePrice(row.symbol, opt.range, wantDaily, "daily", term);
+  const qRange = usePrice(row.symbol, askRange(opt.range), true, undefined, term);
+  const qDaily = usePrice(row.symbol, askRange(opt.range), wantDaily, "daily", term);
   const noDaily = !!qDaily.data && !qDaily.isPlaceholderData && qDaily.data.grain !== "daily";   // asked for daily, the candles do not cover 3Y: the weekly 3Y it is
   const q = wantDaily && !noDaily ? qDaily : qRange;
   const dailyAvail = opt.range === "3Y" && !noDaily;
@@ -185,19 +197,22 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
     };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [onClose, onStep, menu, inline, term]);
-  useEffect(() => { if (!menu) return; const d = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest(".cp-menu")) setMenu(null); }; document.addEventListener("mousedown", d); return () => document.removeEventListener("mousedown", d); }, [menu]);
+  // task #659 (B8): a press outside the open chart menu (and its button) closes it, as every other menu of the screener
+  useEffect(() => { if (!menu) return; const d = (e: Event) => { if (!(e.target instanceof Element && e.target.closest(".cp-menu"))) setMenu(null); }; OUTSIDE_EVENTS.forEach((t) => document.addEventListener(t, d, true)); return () => OUTSIDE_EVENTS.forEach((t) => document.removeEventListener(t, d, true)); }, [menu]);
+  useMenuInside(menu, box, host);         // task #659 (E24): Indicators and Compare open inside the chart area
 
   const needBench = cmp.nifty || ind.rs;
   const bq = useQuery<{ rows: { d: string; c: number }[] }, Error>({ queryKey: ["nif500-for-chart"], queryFn: () => apiGet("/api/indices/NIF500/history"), enabled: needBench, staleTime: 3_600_000, retry: 0 });
   const eq = useQuery<{ actions: { date: string; type: string; title: string }[] }, Error>({ queryKey: ["events-for-chart", row.symbol], queryFn: () => apiGet(`/api/stocks/${encodeURIComponent(row.symbol)}/events`), enabled: ind.events, staleTime: 3_600_000, retry: 0 });
-  const pq = useQueries({ queries: cmp.peers.map((p) => ({ queryKey: ["peer-price", p, opt.range], queryFn: () => apiGet<{ series: { t: string[]; c: number[] } }>(`/api/stocks/${encodeURIComponent(p)}/price?range=${opt.range}`), staleTime: 3_600_000, retry: 0 })) });
+  const pq = useQueries({ queries: cmp.peers.map((p) => ({ queryKey: ["peer-price", p, askRange(opt.range)], queryFn: () => apiGet<{ series: { t: string[]; c: number[] } }>(`/api/stocks/${encodeURIComponent(p)}/price?range=${askRange(opt.range)}`), staleTime: 3_600_000, retry: 0 })) });
 
   const s = q.data?.series;
   const daily = useMemo<Bar[]>(() => {
     if (!s) return [];
-    return s.t.map((t, i) => ({ t, o: s.o?.[i] ?? null, h: s.h?.[i] ?? null, l: s.l?.[i] ?? null, c: s.c[i], v: s.v?.[i] ?? null,
+    const all: Bar[] = s.t.map((t, i) => ({ t, o: s.o?.[i] ?? null, h: s.h?.[i] ?? null, l: s.l?.[i] ?? null, c: s.c[i], v: s.v?.[i] ?? null,
       e: { ema9: s.ema9?.[i] ?? null, ema20: s.ema20?.[i] ?? null, ema50: s.ema50?.[i] ?? null, ema200: s.ema200?.[i] ?? null } })).filter((b) => b.c != null);
-  }, [s]);
+    return opt.range === "3M" ? lastThreeMonths(all) : all;
+  }, [s, opt.range]);
   const grain = q.data?.grain ?? "daily";
   const canDaily = grain === "daily", weekly = !canDaily || opt.weekly;     // 3Y and 5Y arrive as weekly candles from the server; daily only when it says so (W2)
   // the daily candle days the panel holds: this range's when daily, else the 6-month answer's (always daily). They count each week's sessions (W4) and date it (W5).

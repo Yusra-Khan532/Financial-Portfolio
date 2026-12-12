@@ -23,18 +23,18 @@ import { nf, MINUS, dateFormat } from "../../../lib/format";
 import { PLAN_OF, type MarketLine, type Preset, type PresetGroup } from "../../../lib/presets";
 import { useUI } from "../../../lib/ui";
 import type { PresetRoute } from "./usePresetRoute";
-import { PsxInfo } from "./PsxInfo";
 import { Icon } from "../../../lib/icons";
 import "../../../styles/presets.css";
 import "../../../styles/readyScreens.css";
 import "../../../styles/rms45.css";
 import "../../../styles/screener555.css";
+import "../../../styles/adv659.css";
 import { GroupLine } from "../../../p1/track/GroupLine";
 
 // task #542 R3: no crown on the ready-made screens (the shining crown on the featured lists, their top 10 rows and their titles is gone)
 
 /** The featured groups (pack R2): the most used, first and crowned. Sectors is Advanced only and arrives with its screens. */
-export const FEATURED = ["top-rated", "trend", "growth", "themes", "sectors"];
+export const FEATURED = ["top-rated", "trend", "combined", "sectors", "growth", "themes"];   // task #659: All-rounders (combined) is featured, third
 export const isFeatured = (g: { id: string; featured?: boolean }) => g.featured ?? FEATURED.includes(g.id);
 
 /** Each group's icon (the featured groups have none: their gold frame marks them). Keyed by the group's id and its name, so a renamed id keeps its icon. */
@@ -83,7 +83,14 @@ export function balancedCols(n: number, boxWidth: number, minWidth: number, gap:
 }
 /** S5 / S11 (A5): up to this width the category row scrolls sideways and the cards are one sideways row. */
 export const PHONE_MAX = 760;
-const CARD_MIN = 236, TAB_GAP = 6, CARD_GAP = 8;
+const TAB_GAP = 6;
+/** Task #659 (A4): cards fill the row. Up to 6 lists: one row of that many; more: even rows (7 is 4 + 3, 12 is 6 + 6). Below 1200 px at most 4 a row,
+ *  below 900 px at most 3. The last row's cards stretch, so every row ends at the right edge (styles/adv659.css). */
+export function cardCols(n: number, width: number): number {
+  if (n <= 0) return 1;
+  const max = width < 900 ? 3 : width < 1200 ? 4 : 6;
+  return n <= max ? n : Math.ceil(n / Math.ceil(n / max));
+}
 type Layout = { phone: boolean; tabCols: number | null; cardCols: number | null; ovf: boolean };
 /** The even rows, kept up to date as the box changes width or another category is shown. The widest tab is measured at its natural width. */
 function useBalanced(tabs: RefObject<HTMLDivElement | null>, cards: RefObject<HTMLDivElement | null>, key: string): Layout {
@@ -97,8 +104,8 @@ function useBalanced(tabs: RefObject<HTMLDivElement | null>, cards: RefObject<HT
       const items = [...t.children].filter((e) => (e as HTMLElement).offsetParent !== null || e.getBoundingClientRect().width > 0);
       const tabMin = Math.max(0, ...items.map((e) => Math.ceil(e.getBoundingClientRect().width)));
       if (had) t.classList.add("is-bal");
-      const w = t.clientWidth, cw = c?.clientWidth ?? 0, nCards = c ? c.children.length : 0;
-      setL({ phone, ovf: false, tabCols: w > 0 && tabMin > 0 ? balancedCols(items.length, w, tabMin, TAB_GAP) : null, cardCols: cw > 0 && nCards ? balancedCols(nCards, cw, CARD_MIN, CARD_GAP) : null });
+      const w = t.clientWidth, nCards = c ? c.children.length : 0;
+      setL({ phone, ovf: false, tabCols: w > 0 && tabMin > 0 ? balancedCols(items.length, w, tabMin, TAB_GAP) : null, cardCols: nCards ? cardCols(nCards, window.innerWidth) : null });
     };
     run();
     if (typeof ResizeObserver === "undefined") return;
@@ -118,16 +125,20 @@ function useBalanced(tabs: RefObject<HTMLDivElement | null>, cards: RefObject<HT
  *  that cannot show a list says why to a screen reader and in its title ("Coming soon", "Part of Gold", "Built after the close", "None tonight"); it is
  *  greyed (not built, empty) or shows a lock in place of the pill (outside the member's plan). The card keeps aria-pressed; the pill is aria-hidden. */
 export function Card({ p, group, on, planName, onPick, i = 0 }: { p: Preset; group: PresetGroup; on: boolean; planName: string; onPick: () => void; /** its place, for the light-up's delay */ i?: number }) {
+  // task #659 (A5): the card is the title, then one line: "NN pass" and what a click does; an All-rounders card is numbered ("1. Quality momentum")
+  const num = group.id === "combined" ? p.number ?? i + 1 : null;
+  const pass = typeof p.count === "number" && p.count > 0 && !p.locked && p.status !== "blocked" ? `${nf(p.count, 0)} pass` : null;
   const blocked = p.status === "blocked", feat = isFeatured(group), empty = p.count === 0 && !blocked && !p.locked;
   const state = blocked ? "Coming soon" : p.locked ? `Part of ${planName}` : p.count == null ? "Built after the close" : p.count === 0 ? "None tonight" : null;
   return (
     <button type="button" className={"rms-card" + (empty ? " is-empty" : "") + (feat ? " is-feat" : "") + (on ? " is-on" : "") + (blocked ? " is-blocked" : "")}
       aria-pressed={blocked ? undefined : on} aria-disabled={blocked || undefined} title={blocked ? p.blockedReason || "Coming soon" : state ? `${state}. ${p.cardText}` : p.cardText} onClick={onPick}
       style={{ "--i": i } as CSSProperties}>
-      <span className="rms-t">{p.name}{p.isNew && <span className="rms-new">NEW</span>}</span>
+      <span className="rms-t">{num != null && `${num}. `}{p.name}{p.isNew && group.id !== "combined" && <span className="rms-new">NEW</span>}</span>
       {state && <span className="sr">{state}</span>}
+      <span className="fl-cline">{pass && <span className="fl-pass">{pass}</span>}
       {p.locked && !blocked ? <Icon name="lock" className="rms-go rms-lock" />
-        : <span className={"rms-go fl-cta" + (blocked ? " is-off" : "")} aria-hidden="true"><span className="fl-cta-o">{blocked ? "Coming soon" : empty ? "None tonight" : "Open list"}</span><span className="fl-cta-s">Showing</span><span className="fl-cta-a">→</span></span>}
+        : <span className={"rms-go fl-cta" + (blocked ? " is-off" : "")} aria-hidden="true"><span className="fl-cta-o">{blocked ? "Coming soon" : empty ? "None tonight" : "Open list"}</span><span className="fl-cta-s">Showing</span><span className="fl-cta-a">→</span></span>}</span>
     </button>);
 }
 
@@ -143,20 +154,18 @@ export const setInvite = (v: Invite) => { invite = v; inviteSubs.forEach((f) => 
 const useInvite = () => useSyncExternalStore((f) => { inviteSubs.add(f); return () => { inviteSubs.delete(f); }; }, () => invite, () => null);
 
 /** B1 (sector-screen/broad_market_line.json): the line above the Sectors and Momentum cards. It reads the whole market, not one list. */
-export const MARKET_GROUPS = ["sectors", "trend"];
+/** Task #659 (A3): All-rounders, Momentum, Sectors and Themes carry the market line after the group hint. */
+export const MARKET_GROUPS = ["combined", "trend", "sectors", "themes"];
 export function marketText(m: MarketLine): { strong: boolean; text: string; second: string } {
   const v = m.median63, value = `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`, strong = typeof m.strong === "boolean" ? m.strong : v > m.line;   // the server's rule (median above the line), worked out once
   return { strong, text: `Broad market: ${strong ? "strong" : "weak"} · The middle stock is ${value} over 3 months (reads strong above +${nf(m.line, 0)}%)`,
     second: "How the typical NSE stock is doing, beside the index. The lists below read each industry and company; this line reads the whole market." };
 }
-function MarketNote({ m }: { m: MarketLine }) {
-  const t = marketText(m);
-  return <p className="fl-mkt" role="note"><span className={"fl-mkt-d" + (t.strong ? " is-up" : "")} aria-hidden="true" /><span>{t.text}</span><small>{t.second}</small></p>;
-}
 
 /** Task #621 (pack 01): `oneLine` (switch p1_track, passed by the Advanced stock screener) puts each group's hint, its intro and the broad market
  *  line on one line, the longer words in an (i); without it the strip is exactly as before. */
-export function ScreensStrip({ route, oneLine = false }: { route: PresetRoute; oneLine?: boolean }) {
+/** Task #659: the hint and market line are always on one line now (the A3 look), so `oneLine` no longer changes the strip; it is kept for callers. */
+export function ScreensStrip({ route }: { route: PresetRoute; oneLine?: boolean }) {
   const { upgrade } = useUI();
   const [picked, setPicked] = useState<string | null>(null);
   const inv = useInvite();
@@ -198,7 +207,7 @@ export function ScreensStrip({ route, oneLine = false }: { route: PresetRoute; o
       className={"rms-tab" + (feat ? " is-feat" : "") + (sel ? " is-on" : "") + (g.id === activeGroup ? " has-open" : "")} onClick={() => pickGroup(g)}>
       {!feat && <GroupIcon group={g} size={13} />}{g.name} <b>{g.presets.length}</b>{/* task #542 item 17: the server says (14 days from the day added), no fallback for ever */}{g.isNew && <span className="rms-newtab">New</span>}</button>;
   };
-  const ordered = [...groups.filter(isFeatured), ...groups.filter((g) => !isFeatured(g))];
+  const ordered = groups;   // task #659 (A1): the server's order (lib/presets GROUP_ORDER): Top rated, Momentum, All-rounders, Sectors, Growth, Themes, then the rest
   const market = route.list.data?.market ?? null, n = shown?.presets.length ?? 0;
   return (
     <section className={"card rms" + (shown ? "" : " fl-none") + (lit ? " fl-invite" : "")} aria-label="Ready-made screens">
@@ -206,12 +215,9 @@ export function ScreensStrip({ route, oneLine = false }: { route: PresetRoute; o
       {/* task #325 (file 25, section 1 row 9): one row of the twelve groups, the featured first with their crowns; the "Featured / More" labels are gone */}
       <div ref={tabsRef} className={"rms-tabs rms-tabs1" + (lay.phone ? " is-scroll" + (lay.ovf ? " is-ovf" : "") : " is-bal")} role="tablist" aria-label="Screen groups"
         style={lay.tabCols ? ({ "--cols": lay.tabCols } as CSSProperties) : undefined}>{ordered.map(tab)}</div>
-      {oneLine && shown && <GroupLine group={shown} n={n} hint={lit && inv.opened} market={market && MARKET_GROUPS.includes(shown.id) ? market : null} />}
-      {!oneLine && shown?.intro && <p className="rms-intro">{shown.intro}{shown.about && <PsxInfo label={shown.name} text={
-        <span className="psx3-about"><b>What it shows</b><span>{shown.about.shows}</span><b>How to use it</b>
-          <span role="list">{shown.about.use.map((u) => <span role="listitem" key={u}>{u}</span>)}</span></span>} />}</p>}
-      {!oneLine && shown && market && MARKET_GROUPS.includes(shown.id) && <MarketNote m={market} />}
-      {!oneLine && lit && inv.opened && <p className="fl-hint" role="status"><span className="fl-hint-d" aria-hidden="true" /><span><b>{shown.name}</b> has {n} {n === 1 ? "list: it is open below." : "lists: the first is open below. Pick another here."}</span></p>}
+      {/* task #659 (A3): the hint line above the cards whenever a group shows its cards, then the market line on the same row (All-rounders, Momentum,
+          Sectors, Themes); the group's intro is in its (i) */}
+      {shown && <GroupLine group={shown} n={n} hint={(lit && inv.opened) || activeGroup === shown.id} market={market && MARKET_GROUPS.includes(shown.id) ? market : null} />}
       {shown && <div key={lit ? `lit-${inv.n}` : "rest"} ref={cardsRef} id="rms-panel" role="tabpanel" aria-labelledby={`rms-gt-${shown.id}`} className={"rms-cards" + (lay.phone ? "" : " is-bal") + (lit ? " fl-lit" : "")}
         style={lay.cardCols ? ({ "--cols": lay.cardCols } as CSSProperties) : undefined}>
         {shown.presets.map((p, i) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planName} onPick={() => pick(p)} i={i} />)}

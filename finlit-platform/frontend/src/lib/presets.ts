@@ -18,7 +18,11 @@ export type Preset = {
   /** task #325: the screen's rules changed at the latest close, so no joined figure is shown that day */ rulesUpdated?: boolean;
   /** Task #243 (pack v4): the i beside a new screen's name, and its NEW tag (two weeks after its first run). */
   about?: ScreenAbout | null; isNew?: boolean;
+  /** Task #659 (advanced-screener update): the List + chart key column (a column key of the list), the All-rounders screen's number (1 to 4) and its three parts. */
+  keyCol?: string | null; number?: number | null; parts?: ScreenPart[] | null;
 };
+/** Task #659 (All-rounders): one of a screen's three parts (Fundamentals, Against the market, The chart), shown in the screen's i note. */
+export type ScreenPart = { n: number; title: string; text: string };
 /** "What it shows" in a sentence or two, then three "How to use it" points (task #243). */
 export type ScreenAbout = { shows: string; use: string[] };
 /** Task #243 round 3b: one chip of a Sectors screen's industry board (counts add up to the list). `slug` is null for "No sector reading". */
@@ -66,6 +70,8 @@ export type PresetDetail = {
   summary?: ListSummary; subCounts?: Record<string, number>; discover?: boolean;
   /** Task #243 (pack v4): the i beside the name and whether the screen is new. */
   about?: ScreenAbout | null; isNew?: boolean;
+  /** Task #659: the List + chart key column, the All-rounders screen's number and parts (the same as on the card). */
+  keyCol?: string | null; number?: number | null; parts?: ScreenPart[] | null;
 };
 export const PAGE_SIZE = 25;
 /** The rows a page shows, as "26–50 of 76" (the numbers come from the response). */
@@ -76,9 +82,9 @@ export function pageRange(d: Pick<PresetDetail, "count" | "offset" | "shown">): 
 
 export const DISCLAIMER = "A screen narrows a list. It is not a recommendation.";
 /** The order the groups are shown in; a group the API adds later follows these, before "Prism basics". */
-/** Task #243 (screeners pack v4, R2): the featured groups first (Top rated · Momentum · Growth · Themes · Sectors), then Prism views · Setups · Chart patterns ·
+/** Task #659 (advanced-screener update, A1): Top rated, Momentum, All-rounders, Sectors, Growth, Themes, then Prism views · Setups · Chart patterns ·
  *  Top gainers · Value and income · Safety · Ownership. The server sends them in this order too (presets/registry.py GROUPS). */
-export const GROUP_ORDER = ["Top rated", "Momentum", "Growth", "Themes", "Sectors", "Prism views", "Setups", "Chart patterns", "Top gainers", "Value and income", "Safety", "Ownership"];
+export const GROUP_ORDER = ["Top rated", "Momentum", "All-rounders", "Sectors", "Growth", "Themes", "Prism views", "Setups", "Chart patterns", "Top gainers", "Value and income", "Safety", "Ownership"];
 export const BASICS = "Prism views";
 
 /** Groups in the spec's order. A group the API omits is simply absent; unknown ones come last (but before Prism basics, which the page adds itself). */
@@ -113,6 +119,7 @@ export function presetParams(prev: URLSearchParams, id: string | null, chips: st
   const n = new URLSearchParams(prev);
   ["preset", "chip", "trend", "sub"].forEach((k) => n.delete(k));
   n.delete("page");
+  if (id !== prev.get("preset")) ["sort", "all", ...BAR_KEYS, "ind_name"].forEach((k) => n.delete(k));   // task #659 (F29): another screen starts with its own filters and order
   if (!id) return n;
   n.set("preset", id);
   if (chips) {
@@ -165,6 +172,42 @@ export const barParams = (b: BarFilter): string[] => [...(b.q.trim() ? ["q=" + e
 /** How many filters are on (the search box counts as one). */
 export const barCount = (b: BarFilter) => (b.q.trim() ? 1 : 0) + b.sizes.length + b.sectors.length + (b.rating ? 1 : 0) + (b.fresh ? 1 : 0) + (b.ahead ? 1 : 0) + (b.nse ? 1 : 0) + (b.fno ? 1 : 0) + (b.liquid ? 1 : 0) + (b.sag ? 1 : 0) + (b.plead ? 1 : 0) + (b.ind ? 1 : 0)
   + (b.macros?.length ?? 0) + (b.nsecs?.length ?? 0) + (b.indus?.length ?? 0) + barScoreCount(b) + (b.filing?.length ?? 0);
+/** Task #659 (F29): the open list's own state in the address, so a link, Back and a refresh keep it: the filters (the same names the API reads),
+ *  the view, the date picked, the sort and the page. `barFromParams` reads the filters back; an unknown or damaged value is left out. */
+export const BAR_KEYS = ["q", "size", "sector", "rating", "new", "ahead", "nse", "fno", "liquid", "sag", "plead", "ind", "macro", "nsec", "indu", "pl", "st5", "lt5", "filing",
+  ...SCORE_RANGE_KEYS.flatMap((k) => [`${k}min`, `${k}max`])];
+export const STATE_KEYS = [...BAR_KEYS, "view", "as_on", "sort", "page", "ind_name"];
+export function barFromParams(p: URLSearchParams): BarFilter {
+  const list = (k: string) => p.getAll(k).map((x) => x.trim()).filter(Boolean);
+  const csv = (k: string) => (p.get(k) ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  const num = (k: string) => { const v = p.get(k); if (v == null || v.trim() === "" || !Number.isFinite(Number(v))) return null; return Math.min(100, Math.max(0, Number(v))); };
+  const rating = p.get("rating");
+  const rg: Partial<Record<ScoreRangeKey, [number | null, number | null]>> = {};
+  for (const k of SCORE_RANGE_KEYS) { const lo = num(`${k}min`), hi = num(`${k}max`); if (lo != null || hi != null) rg[k] = [lo, hi]; }
+  const ind = (p.get("ind") ?? "").trim();
+  return { ...NO_BAR, q: p.get("q") ?? "", sizes: list("size"), sectors: list("sector"), rating: rating === "healthy" || rating === "strong" ? rating : "",
+    fresh: p.get("new") === "1", ahead: p.get("ahead") === "1", nse: p.get("nse") === "1", fno: p.get("fno") === "1", liquid: p.get("liquid") === "1", sag: p.get("sag") === "1", plead: p.get("plead") === "1",
+    ind: ind ? { slug: ind, name: (p.get("ind_name") ?? "").trim() || ind } : null,
+    macros: list("macro"), nsecs: list("nsec"), indus: list("indu"), pl: csv("pl"), rg, st5: csv("st5"), lt5: csv("lt5"), filing: csv("filing") };
+}
+/** The address with the list's state written in (the filters as barParams writes them; defaults leave nothing). */
+export function stateParams(prev: URLSearchParams, s: { bar: BarFilter; view: string | null; asOn: string | null; sort: SortState; page: number }): URLSearchParams {
+  const n = new URLSearchParams(prev);
+  STATE_KEYS.forEach((k) => n.delete(k));
+  for (const kv of barParams(s.bar)) { const i = kv.indexOf("="); n.append(kv.slice(0, i), decodeURIComponent(kv.slice(i + 1))); }
+  if (s.bar.ind) n.set("ind_name", s.bar.ind.name);
+  if (s.view) n.set("view", s.view);
+  if (s.asOn) n.set("as_on", s.asOn);
+  if (s.sort) n.set("sort", `${s.sort.key}.${s.sort.dir > 0 ? "asc" : "desc"}`);
+  if (s.page > 1) n.set("page", String(s.page));
+  return n;
+}
+export function sortFromParams(p: URLSearchParams): SortState {
+  const m = /^([\w.&-]+?)\.(asc|desc)$/.exec(p.get("sort") ?? "");
+  return m ? { key: m[1], dir: m[2] === "asc" ? 1 : -1 } : null;
+}
+export const pageFromParams = (p: URLSearchParams): number => { const n = Number(p.get("page")); return Number.isInteger(n) && n > 1 ? n : 1; };
+
 export const detailPath = (id: string, chips: string[], offset = 0, limit?: number, asOn?: string | null, bar: BarFilter = NO_BAR) => {
   const q = chips.map((c) => "chip=" + encodeURIComponent(c));
   q.push(...barParams(bar));
@@ -206,13 +249,25 @@ export function usePresetLeft(id: string | null, chips: string[], enabled: boole
 // ---------- the table ----------
 export type SortState = { key: string; dir: 1 | -1 } | null;
 const val = (r: PresetRow, key: string): unknown => (key === "symbol" ? r.symbol : r[key]);
-/** Sorts the shown rows only (the screen's own order is the default). Missing values always go last. */
+/** Task #659 (C17): words that have an order of their own sort in that order, not A to Z: the trend labels (Strong uptrend first) and the result
+ *  verdict (Strong first, then Good, In line, Weak, Poor, Loss). A higher rank is "more"; sorting high to low puts Strong uptrend / Strong first. */
+export const WORD_RANK: Record<string, number> = {
+  "strong uptrend": 5, uptrend: 4, sideways: 3, downtrend: 2, "strong downtrend": 1,
+  strong: 6, good: 5, "in line": 4, weak: 3, poor: 2, loss: 1,
+};
+const rankOf = (v: unknown): number | null => (typeof v === "string" ? WORD_RANK[v.trim().toLowerCase()] ?? null : null);
+/** Sorts rows by one column (the screen's own order is the default). Missing values always go last. Task #659 (C17): the page sorts the whole list
+ *  (ScreenView asks for every row once a sort is picked), so this runs over all of it, not only the 25 shown. */
 export function sortPresetRows(rows: PresetRow[], s: SortState): PresetRow[] {
   if (!s) return rows;
   return rows.map((r, i) => ({ r, i })).sort((a, b) => {
-    const x = val(a.r, s.key), y = val(b.r, s.key), nx = x == null || x === "", ny = y == null || y === "";
+    let x = val(a.r, s.key), y = val(b.r, s.key);
+    if (Array.isArray(x)) x = x.length ? x.length : null;
+    if (Array.isArray(y)) y = y.length ? y.length : null;
+    const nx = x == null || x === "", ny = y == null || y === "";
     if (nx || ny) return nx && ny ? a.i - b.i : nx ? 1 : -1;
-    const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true, sensitivity: "base" });
+    const rx = rankOf(x), ry = rankOf(y);
+    const c = rx != null && ry != null ? rx - ry : typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true, sensitivity: "base" });
     return c * s.dir || a.i - b.i;
   }).map((o) => o.r);
 }

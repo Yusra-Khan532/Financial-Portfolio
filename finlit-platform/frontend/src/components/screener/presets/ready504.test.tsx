@@ -24,12 +24,14 @@ const Strip = () => { const r = usePresetRoute(); return <ScreensStrip route={r}
 const mount = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener"]}><Strip /></MemoryRouter></QueryClientProvider>);
 
 describe("task #542 (items 9, 42 and 46): the card is its name and →", () => {
-  it("no count line, Top 10 tag, crown or 'N pass' on a card; the name and its pill are the card's text and its own text stays in its title", () => {
+  it("no count line, Top 10 tag or crown on a card ('NN pass' is back, task #659 A5); the name and its pill are the card's text and its own text stays in its title", () => {
     render(<Card p={P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · The top 10 first", isNew: true })} group={G} on={false} planName="Gold" onPick={() => {}} />);
     const b = screen.getByRole("button");
     expect(b.querySelector(".rms-m, .rms-tag, .rms-crown")).toBeNull();
     // task #555 (B1.1): a new screen's card has its NEW badge again; (A2) the pill under the name says what a click does
-    expect(b.textContent).toBe("Highest-rated large capsNEWOpen listShowing→");
+    // task #659 (A5): then one line with "NN pass" and the pill
+    expect(b.textContent).toBe("Highest-rated large capsNEW34 passOpen listShowing→");
+    expect(b.querySelector(".fl-cline")!.textContent).toBe("34 passOpen listShowing→");
     expect(b.querySelector(".rms-t")!.textContent).toBe("Highest-rated large capsNEW");
     expect(b.getAttribute("title")).toBe("Highest-rated large caps");
   });

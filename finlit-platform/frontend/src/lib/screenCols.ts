@@ -39,30 +39,58 @@ export const optOfKey = (key: string): OptCol | null => OPT_COLS.find((o) => o.k
 /** The five sector-reading columns: a Sectors list shows them as its own (ticked and greyed in the panel). */
 export const SECTOR_KEYS = ["sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds"];
 
-const KEY = "fl.screenCols.v1";
-function read(): ScreenCols {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY) || "null") as Partial<ScreenCols> | null;
-    if (!raw || typeof raw !== "object") return COLS_START;
-    const on = Array.isArray(raw.on) ? [...new Set(raw.on.filter((k): k is OptCol => typeof k === "string" && OPT_KEYS.has(k)))] : [];
-    const s = (raw.show ?? {}) as Partial<Record<ShowCol, unknown>>;
-    const show = Object.fromEntries((Object.keys(COLS_START.show) as ShowCol[]).map((k) => [k, typeof s[k] === "boolean" ? s[k] : COLS_START.show[k]])) as Record<ShowCol, boolean>;
-    return { on, show };
-  } catch { return COLS_START; }
+/** Task #659 (C18): the columns are kept PER SCREEN ("fl.screenCols.v2": { byScreen: { <screen id>: ScreenCols }, pillars }), with "Reset to this
+ *  screen's columns". C14: whether the 4 Prism pillars are open is one choice kept across screens (null: no choice yet, so each screen opens as its own
+ *  default: open on the four Top rated cap lists, folded elsewhere). */
+const KEY = "fl.screenCols.v2";
+type Store = { byScreen: Record<string, ScreenCols>; pillars: boolean | null };
+function clean(raw: Partial<ScreenCols> | null | undefined): ScreenCols {
+  if (!raw || typeof raw !== "object") return COLS_START;
+  const on = Array.isArray(raw.on) ? [...new Set(raw.on.filter((k): k is OptCol => typeof k === "string" && OPT_KEYS.has(k)))] : [];
+  const s = (raw.show ?? {}) as Partial<Record<ShowCol, unknown>>;
+  const show = Object.fromEntries((Object.keys(COLS_START.show) as ShowCol[]).map((k) => [k, typeof s[k] === "boolean" ? s[k] : COLS_START.show[k]])) as Record<ShowCol, boolean>;
+  return { on, show };
 }
-let state: ScreenCols | null = null;
+function read(): Store {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "null") as Partial<Store> | null;
+    if (!raw || typeof raw !== "object") return { byScreen: {}, pillars: null };
+    const by = raw.byScreen && typeof raw.byScreen === "object" ? raw.byScreen : {};
+    return { byScreen: Object.fromEntries(Object.entries(by).filter(([k]) => typeof k === "string" && k.length < 80).map(([k, v]) => [k, clean(v)])), pillars: typeof raw.pillars === "boolean" ? raw.pillars : null };
+  } catch { return { byScreen: {}, pillars: null }; }
+}
+let state: Store | null = null;
 const listeners = new Set<() => void>();
 const current = () => (state ??= read());
-export function setScreenCols(next: ScreenCols): void {
+const save = (next: Store) => {
   state = next;
   try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* a private window: the choice lasts for this visit */ }
   listeners.forEach((f) => f());
+};
+const sub = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
+const EMPTY: Store = { byScreen: {}, pillars: null };
+/** One screen's columns (the page start when it has none). */
+export const screenColsOf = (id: string | null): ScreenCols => (id ? current().byScreen[id] : undefined) ?? COLS_START;
+export function setScreenCols(id: string, next: ScreenCols | null): void {
+  const by = { ...current().byScreen };
+  if (next) by[id] = next; else delete by[id];
+  save({ ...current(), byScreen: by });
 }
 /** Test hook: forget the cached choice so the next read starts from storage. */
 export const resetScreenColsCache = () => { state = null; };
-export function useScreenCols(): [ScreenCols, (f: (c: ScreenCols) => ScreenCols) => void] {
-  const c = useSyncExternalStore((f) => { listeners.add(f); return () => { listeners.delete(f); }; }, current, () => COLS_START);
-  return [c, (f) => setScreenCols(f(current()))];
+/** [this screen's columns, change them, reset them to the screen's own, whether they differ from its own]. */
+export function useScreenCols(id: string | null): [ScreenCols, (f: (c: ScreenCols) => ScreenCols) => void, () => void, boolean] {
+  const st = useSyncExternalStore(sub, current, () => EMPTY);
+  const c = (id ? st.byScreen[id] : undefined) ?? COLS_START;
+  return [c, (f) => { if (id) setScreenCols(id, f(screenColsOf(id))); }, () => { if (id) setScreenCols(id, null); }, !!id && !!st.byScreen[id]];
 }
+/** C14: the pillars choice, kept across screens (null until the reader folds or opens them). */
+export function usePillars(): [boolean | null, (open: boolean) => void] {
+  const st = useSyncExternalStore(sub, current, () => EMPTY);
+  return [st.pillars, (open) => save({ ...current(), pillars: open })];
+}
+/** The four Top rated cap lists open the pillars by default; every other list folds them (C13, C14). */
+export const PILLARS_OPEN_BY_DEFAULT = new Set(["highest-rated-large", "highest-rated-mid", "highest-rated-small", "highest-rated-micro"]);
+export const pillarsOpen = (choice: boolean | null, screen: string | null): boolean => choice ?? (!!screen && PILLARS_OPEN_BY_DEFAULT.has(screen));
 export const toggleOpt = (c: ScreenCols, k: OptCol, on: boolean): ScreenCols => ({ ...c, on: on ? [...new Set([...c.on, k])] : c.on.filter((x) => x !== k) });
 export const toggleShow = (c: ScreenCols, k: ShowCol, on: boolean): ScreenCols => ({ ...c, show: { ...c.show, [k]: on } });

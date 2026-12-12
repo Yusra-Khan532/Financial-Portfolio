@@ -1,0 +1,175 @@
+/* Task #659 (advanced-screener-update pack, PAGE-CHANGES A-F and SPEC-all-rounders 4): the Advanced stock screener's lists.
+   Every rule is scoped to the page (.sx-root, the screen section .psx-screen, the list + chart .psx-lc / .p1lc, the expand layer .psx3-x). */
+
+/* ---------- A. Groups and screen cards ---------- */
+/* A1 / SPEC 4: a group button with its count and NEW stays on one line */
+.sx-root .rms-tab { white-space: nowrap; }
+/* A5: compact cards: the title, then one line with "NN pass" and what a click does */
+.sx-root .rms .rms-card { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+.sx-root .rms-card .fl-cline { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.sx-root .rms-card .fl-pass { font: 600 var(--fs-12)/1.2 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx-root .rms-card .fl-cline .rms-go { margin-left: auto; }
+
+/* ---------- B. Tools row ---------- */
+/* B7: the row fits one line on a desktop when the list's chips allow; a list with many chips (Emerging tech's sub-themes) wraps rather than spill */
+@media (min-width: 1100px) {
+  .psx-screen .psx3-tools .psx3-q { min-width: 150px; flex: 1 1 170px; }
+  .psx-screen .psx3-tools .psx3-tr { flex-wrap: wrap; min-width: 0; }
+  .psx-screen .psx3-tools :is(.psx3-ddb, .psx-chip) { white-space: nowrap; }
+}
+/* B9: the Prism score range check */
+.afx-rg-err { display: block; margin-top: 4px; font: 600 var(--fs-12)/1.3 var(--sans); color: var(--ui-a659-a12e26); }
+:root[data-theme="dark"] .afx-rg-err { color: var(--ui-a659-f2a0a6); }
+.afx-rg input[aria-invalid="true"], input[aria-invalid="true"].afx-rg-in { border-color: var(--ui-a659-a12e26); }
+/* B10: a button that is off says why in the page */
+.psx3-sel .psx3-selwhy { font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
+/* C18: Reset to this screen's columns */
+.fl-cp-reset { min-height: 32px; padding: 0 10px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; }
+.fl-cp-reset:disabled { opacity: .55; cursor: default; }
+
+/* ---------- C. Table ---------- */
+/* C11: only a label longer than 12 characters wraps, at a narrow width */
+.psx-screen table.psx3-t thead tr.psx3-c th button.psx3-hw,
+.psx3-x table.psx3-t thead tr.psx3-c th button.psx3-hw { width: auto; min-width: 5.5em; max-width: 7.5em; white-space: normal; }
+.psx-screen table.psx3-t thead tr.psx3-c th button[aria-label^="Sort by"]:not(.psx3-hw) { white-space: nowrap; }
+/* C12: rows are one colour across: no tint on the screen's own columns; only the faint shade on every second row */
+.psx-screen table.psx3-t tbody td.psx3-c-screen, .psx-screen table.psx3-t tbody td.psx3-c-list, .psx-screen table.psx3-t tbody td.psx3-c-tech { background-image: none; }
+/* C13: long text cells wrap inside their width */
+.psx-screen table.psx3-t td.fl-w-setup { min-width: 170px; max-width: 200px; white-space: normal; }
+.psx-screen table.psx3-t td.fl-w-mid { min-width: 104px; max-width: 150px; white-space: normal; }
+.psx-screen table.psx3-t td.fl-w-pulse { min-width: 84px; max-width: 104px; white-space: normal; }
+.psx-screen table.psx3-t td.fl-w-fund { max-width: 140px; white-space: normal; }
+.psx-screen table.psx3-t td.fl-w-on { white-space: nowrap; }
+.psx-screen table.psx3-t td :is(.fl-arf, .fl-aro) small, .psx-screen table.psx3-t td.fl-arf small, .psx-screen table.psx3-t td.fl-aro small { display: block; font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
+.psx-screen table.psx3-t td.fl-arf span { display: block; }
+/* C13: a tighter table so every list's default columns fit a 1440 px desktop */
+@media (min-width: 761px) {
+  .psx-screen table.psx3-t.psx3-one :is(td, th).psx3-co { width: 152px; min-width: 152px; max-width: 152px; }
+  .psx-screen table.psx3-t.psx3-one tbody tr td:not(.psx-n):not(.psx-sel) { padding-left: 5px; padding-right: 5px; font-size: var(--fs-13); }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th:not(.psx-n):not(.psx-sel) { padding-left: 4px; padding-right: 4px; }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th { padding-left: 4px; padding-right: 4px; }
+  .psx-screen table.psx3-t.psx3-one .fl-tl { padding-left: 5px; padding-right: 5px; font-size: var(--fs-12); }
+  .psx-screen table.psx3-t.psx3-one td.fl-trc { white-space: normal; min-width: 0; }
+  .psx-screen table.psx3-t.psx3-one td.fl-trc .fl-tl { white-space: normal; text-align: left; max-width: 104px; }
+  .psx-screen table.psx3-t.psx3-one td .psx3-since, .psx-screen table.psx3-t.psx3-one td.psx3-c-list { white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one { --psx-w-n: 36px; }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th .psx3-ar { font-size: var(--fs-12); }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th button { font-size: var(--fs-12); }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th .psx3-ar { margin-left: -2px; }
+  .psx-screen table.psx3-t.psx3-one th.fl-pf .fl-fold { white-space: normal; max-width: 7.5em; line-height: 1.25; }
+  .psx-screen table.psx3-t.psx3-one td.fl-pf .sc, .psx-screen table.psx3-t.psx3-one td.fl-pf { white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one td.fl-pf .sc { max-width: 96px; }
+  .psx-screen table.psx3-t.psx3-one td.fl-gs:not(.psx3-c-price) { white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one td .psx3-since { display: block; margin-left: 0; white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one th.fl-pf .fl-from { white-space: normal; }
+}
+/* the All-rounders cells wrap inside their widths (a cell's max-width does not bind a table column, so the content carries it) */
+.psx-screen table.psx3-t td:is(.fl-arf, .fl-ars, .fl-aro) { white-space: normal; }
+.psx-screen table.psx3-t td.fl-arf > :is(span, small) { max-width: 140px; }
+.psx-screen table.psx3-t td.fl-ars { min-width: 150px; }
+/* C14: the 4 pillars' fold button under Prism Fundamental */
+.psx3-t .fl-fold { display: block; margin: 2px auto 0; padding: 2px 6px; border: 0; border-radius: var(--ui-r-pill); background: none; color: var(--muted); font: 600 var(--fs-12)/1.2 var(--sans); cursor: pointer; white-space: nowrap; }
+.psx3-t .fl-fold:hover, .psx3-t .fl-fold:focus-visible { color: var(--text); background: var(--s2); }
+.psx3-t .fl-fold[aria-expanded="true"] { color: var(--ui-a659-7a5b16); }
+:root[data-theme="dark"] .psx3-t .fl-fold[aria-expanded="true"] { color: var(--gold); }
+/* C15: the score badge's level bar stays under its badge */
+.psx3-t .sc, .psx-screen .sc, .psx-lc .sc, .p1lc .sc { position: relative; }
+/* C16: the rank number never disappears on row hover; it hides only where a tick box shows in its place (a ticked row, or once any row is ticked) */
+table.psx3-t.psx3-one :is(tbody tr:hover, tbody tr:focus-within) td.psx-n:not(:has(.psx-pick:checked)) > :not(.psx-pick) { visibility: visible; }
+table.psx3-t.psx3-one thead tr.psx3-c:is(:hover, :focus-within) th.psx-n > :not(.psx-pick) { visibility: visible; }
+table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbody tr:focus-within, thead tr.psx3-c:hover, thead tr.psx3-c:focus-within) .psx-pick { left: 4px; margin-left: 0; }
+table.psx3-t.psx3-one:has(tbody .psx-pick:checked) :is(td, th).psx-n > :not(.psx-pick) { visibility: hidden; }
+table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbody tr:focus-within) td.psx-n { text-align: right; padding-right: 6px; }
+
+/* The result verdict badge (presets.json verdict colours) */
+.fl-vd { display: inline-block; padding: 2px 8px; border-radius: var(--ui-r-pill); font: 700 var(--fs-12)/1.4 var(--sans); white-space: nowrap; }
+.fl-vd-strong { color: var(--ui-a659-0c4f2b); background: var(--ui-a659-cdeeda); }
+.fl-vd-good { color: var(--ui-a659-0f6b3a); background: var(--ui-a659-e1f2e7); }
+.fl-vd-in-line { color: var(--ui-a659-1c1a15); background: var(--ui-a659-efe8d7); }
+.fl-vd-weak { color: var(--ui-a659-8a5200); background: var(--ui-a659-fcefd2); }
+.fl-vd-poor { color: var(--ui-a659-a12e26); background: var(--ui-a659-fbe4e4); }
+.fl-vd-loss { color: var(--ui-a659-70111b); background: var(--ui-a659-f8d0d2); }
+:root[data-theme="dark"] .fl-vd-strong { color: var(--ui-a659-9fe3bb); background: var(--ui-a659-rgba1); }
+:root[data-theme="dark"] .fl-vd-good { color: var(--ui-a659-7fd8a6); background: var(--ui-a659-rgba2); }
+:root[data-theme="dark"] .fl-vd-in-line { color: var(--ui-a659-e9e1cf); background: var(--ui-a659-rgba3); }
+:root[data-theme="dark"] .fl-vd-weak { color: var(--gold); background: var(--ui-a659-rgba4); }
+:root[data-theme="dark"] .fl-vd-poor { color: var(--ui-a659-f2a0a6); background: var(--ui-a659-rgba5); }
+:root[data-theme="dark"] .fl-vd-loss { color: var(--ui-a659-ffb3b9); background: var(--ui-a659-rgba6); }
+
+/* C19: Expand: one pinned header block (the bar and the table's heading rows), and the "Every column" switch */
+.psx3-x .psx3-xbar { position: sticky; top: 0; z-index: 4; }
+.psx3-x .psx3-xbody table.psx3-t thead { position: sticky; top: 0; z-index: 3; }
+.psx3-x .fl-every { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font: 600 var(--fs-13) var(--sans); cursor: pointer; white-space: nowrap; }
+.psx3-x .fl-every input { width: 16px; height: 16px; accent-color: var(--gold); }
+
+/* ---------- D. List + chart ---------- */
+/* D20: the key column's short second line */
+.psx-lc-f .fl-k2, .p1m-sc .fl-k2 { display: block; margin-top: 2px; font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); white-space: normal; text-align: right; }
+.fl-kn { font-variant-numeric: tabular-nums; }
+/* D21: # | logo | Company | Close · day (80 px, right) | key column (144 px) with a divider on its left, no tint; the header lined up */
+@media (min-width: 761px) {
+  .p1-root.p1lc.p1lc[data-p1="chart"] { grid-template-columns: 480px minmax(0, 1fr); }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-row { grid-template-columns: 22px 30px minmax(0, 1fr) 80px 144px; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-box.p1m-gold .p1lc-row { grid-template-columns: 40px 30px minmax(0, 1fr) 80px 144px; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h { grid-template-columns: 22px 30px minmax(0, 1fr) 80px 144px; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-box.p1m-gold .p1lc-h { grid-template-columns: 40px 30px minmax(0, 1fr) 80px 144px; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-co { grid-column: span 2; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-hr { display: contents; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-cd { text-align: right; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-lab { max-width: none; min-width: 0; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-lab, .p1-root.p1lc[data-p1="chart"] .p1lc-row .p1m-sc { box-sizing: border-box; align-self: stretch; padding-left: 10px; border-left: 1px solid var(--border); background: none; text-align: right; }
+  .p1-root.p1lc[data-p1="chart"] .cp-bar.p1lc-tools { flex-wrap: wrap; row-gap: 6px; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-row .p1m-sc { flex-direction: column; align-items: flex-end; justify-content: center; }
+}
+@media (min-width: 761px) and (max-width: 1100px) { .p1-root.p1lc.p1lc[data-p1="chart"] { grid-template-columns: minmax(0, 1fr); } }
+/* D21 phone: 22 | Company | 66 | 90 px, the figure only, no logo, full symbols */
+@media (max-width: 760px) {
+  .p1-root.p1lc[data-p1="chart"] .p1lc-row, .p1-root.p1lc[data-p1="chart"] .p1lc-box.p1m-gold .p1lc-row,
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h, .p1-root.p1lc[data-p1="chart"] .p1lc-box.p1m-gold .p1lc-h { grid-template-columns: 22px minmax(0, 1fr) 66px 90px; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-row > :nth-child(2) { display: none; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-row .p1m-mk { grid-column: 2 / -1; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-hr { display: contents; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-lab { max-width: none; min-width: 0; text-align: right; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-row .p1m-sc { justify-content: flex-end; }
+  .p1-root.p1lc[data-p1="chart"] .p1m-sc .fl-k2, .psx-lc-f .fl-k2 { display: none; }
+  .p1-root.p1lc[data-p1="chart"] .p1m-nm b { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+  /* D22: the list comes first; a tap opens the chart in a sheet, so the inline chart steps aside */
+  .p1-root.p1lc[data-p1="chart"] .p1lc-cw, .psx-lc > .cp.cp-inline { display: none; }
+  .p1-root.p1lc.p1lc[data-p1="chart"] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* D22: on a phone, filter menus, Columns and i notes open as bottom sheets with 44 px rows */
+@media (max-width: 640px) {
+  .sx-root .psx3-ddp, .sx-root .fl-cp { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important;
+    width: auto !important; max-width: none !important; max-height: 72vh; overflow: auto; border-radius: var(--r-card) var(--r-card) 0 0; z-index: 60; box-shadow: 0 -8px 30px var(--ui-a659-rgba7); }
+  .sx-root .psx3-ddp :is(label, button, li), .sx-root .fl-cp :is(label, button, li) { min-height: 44px; }
+  .sx-root .psx-screen .psx-ip, .sx-root .psx3-tools .psx-ip { position: fixed !important; transform: none !important; width: auto !important; left: 8px !important; right: 8px !important; bottom: 8px !important; top: auto !important; max-width: none !important; z-index: 60; }
+}
+
+/* ---------- E. Charts view: 1 or 2 cards a row on a phone come from chartpanel.css (2 a row to 560 px, then 1) ---------- */
+
+/* ---------- F. Other ---------- */
+.psx-empty .fl-again { margin: 4px 0 8px; color: var(--muted); }
+.psx-empty .fl-pastl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.psx-empty .fl-pastl > span { font-weight: 600; }
+
+/* ---------- SPEC 4: All-rounders ---------- */
+.psx-screen h2 .fl-hnew { margin-left: 8px; vertical-align: middle; }
+.psx-screen .fl-armeta { display: flex; align-items: center; gap: 6px; }
+.psx-screen .fl-arsum { margin: 2px 0 10px; font: 600 var(--fs-13)/1.4 var(--sans); color: var(--muted); }
+.psx-screen .fl-arfoot { margin-top: 10px; }
+.psx-screen td.fl-aro b { font-variant-numeric: tabular-nums; }
+.psx-screen .fl-arcards { display: none; }
+.psx-screen .fl-arcards ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.psx-screen .fl-arcard { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.psx-screen .fl-arc-h { display: flex; align-items: center; gap: 8px; }
+.psx-screen .fl-arc-h .sc, .psx-screen .fl-arc-h > :last-child { margin-left: auto; }
+.psx-screen .fl-arc-n { min-width: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.psx-screen .fl-arc-s, .psx-screen .fl-arc-l { color: var(--muted); font: 500 var(--fs-12)/1.35 var(--sans); }
+.psx-screen .fl-arc-k { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-variant-numeric: tabular-nums; }
+.psx-screen .fl-arc-k small { display: block; color: var(--muted); font: 500 var(--fs-12)/1.3 var(--sans); }
+.psx-screen .fl-arc-all { width: 100%; margin-top: 8px; min-height: 44px; }
+@media (max-width: 639px) {
+  .psx-screen:has(.fl-arcards) .psx45-tw { display: none; }
+  .psx-screen .fl-arcards { display: block; }
+}

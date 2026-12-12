@@ -2,18 +2,19 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PULSE_TOOLTIP } from "../../../lib/pulseWords";
 import { useHoverOpen } from "../../../lib/hoverOpen";
 import { InfoButton } from "../../InfoButton";
+import { useOutside } from "../../../lib/outside";
 
 /** The i beside a heading: a real button that opens a small popover on hover, keyboard focus, a click, a tap or Enter (task #265), and closes on leaving it,
  *  Escape, a tap outside or a second click. */
 export function PsxInfo({ text, label }: { text: ReactNode; label?: string }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement>(null), btn = useRef<HTMLButtonElement>(null);
+  useOutside(open, [box], () => setOpen(false));      // task #659 (B8)
   useEffect(() => {
     if (!open) return;
-    const away = (e: Event) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); btn.current?.focus(); } };
-    document.addEventListener("mousedown", away); document.addEventListener("touchstart", away); document.addEventListener("keydown", key, true);
-    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("touchstart", away); document.removeEventListener("keydown", key, true); };
+    document.addEventListener("keydown", key, true);
+    return () => { document.removeEventListener("keydown", key, true); };
   }, [open]);
   const hover = useHoverOpen(open, () => setOpen(true), () => setOpen(false));
   return (

@@ -177,7 +177,7 @@ describe("screen view", () => {
     mount("?preset=nope");
     expect(await screen.findByText("We could not find that screen")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Clear screen ✕" }));
-    expect(loc()).toBe("/advanced-score-screener");
+    expect(loc()).toBe("/advanced-score-screener?all=1");   // task #659 (A1): Clear names the all-companies page (the bare address opens Top rated)
     expect(await screen.findByRole("button", { name: /Top rated/ })).toBeTruthy();
   });
   it("a 403 from the detail shows the Gold teaser and never a table", async () => {

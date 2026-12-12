@@ -85,20 +85,16 @@ describe("pack 08 · rows preview the chart on hover", () => {
     expect(row("NINSYS").getAttribute("aria-selected")).toBe("true");
     expect(screen.getByTestId("panel").getAttribute("data-look")).toBe("terminal");
   });
-  it("touch screens and pens never preview: a tap keeps and, on a phone, brings the chart into view", () => {
+  it("touch screens and pens never preview: a tap keeps and, on a phone, opens the chart in a sheet (task #659, D22: the list comes first)", () => {
     mq(false, true);
-    const scrolled = vi.fn();
-    Element.prototype.scrollIntoView = scrolled;
-    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((f: FrameRequestCallback) => { f(0); return 0; });
     render(<Harness />);
-    scrolled.mockClear();
     pointer(row("NRL"), "pointerEnter", "touch");
     act(() => { vi.advanceTimersByTime(500); });
     expect(panel()).toBe("RATNAVEER");
     fireEvent.click(row("NRL"));
-    expect(panel()).toBe("NRL");
-    expect(scrolled).toHaveBeenCalledWith(expect.objectContaining({ block: "start" }));
-    raf.mockRestore();
+    const panels = screen.getAllByTestId("panel");
+    expect(panels).toHaveLength(2);                              // the inline chart (hidden on a phone by adv659.css) and the sheet
+    expect(panels.map((p) => p.firstChild?.textContent)).toEqual(["NRL", "NRL"]);
   });
   it("a pen on a screen with a mouse does not preview either", () => {
     render(<Harness />);

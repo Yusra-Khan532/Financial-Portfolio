@@ -8,7 +8,8 @@
 // The classes and --psx-fz go on `mark` (the box itself, or a wrapper React never re-renders): HScroll writes its box's className on every scroll.
 import { useEffect, type RefObject } from "react";
 
-const HEAD_MAX = 176, HEAD_MAX_ONE = 112;   // S19: the slim table (.psx3-one) wraps a long heading sooner, so a screen's Table fits 1440 px
+/** Task #659 (C11): a heading wraps only when its label (without the sort arrow) is longer than 12 characters. */
+export const headingWraps = (text: string): boolean => text.replace(/[▲▼↕]/g, "").trim().length > 12;
 
 export function attachScreenTable(box: HTMLElement | null, mark: HTMLElement | null = box): () => void {
   if (!box || !mark) return () => {};
@@ -28,9 +29,9 @@ export function attachScreenTable(box: HTMLElement | null, mark: HTMLElement | n
     mark.classList.toggle("is-more-r", max > 1 && box.scrollLeft < max - 1);
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  // task #659 (C11): only a label longer than 12 characters wraps (psx3-hw), by its words, not by its drawn width
   const markLongHeadings = () => {
-    const max = box.querySelector("table.psx3-one") ? HEAD_MAX_ONE : HEAD_MAX;
-    box.querySelectorAll<HTMLElement>("thead tr.psx3-c th button").forEach((b) => { if (!b.classList.contains("psx3-hw") && b.scrollWidth > max) b.classList.add("psx3-hw"); });
+    box.querySelectorAll<HTMLElement>("thead tr.psx3-c th button").forEach((b) => { b.classList.toggle("psx3-hw", headingWraps(b.textContent ?? "")); });
   };
   const measure = () => { markLongHeadings(); mark.style.setProperty("--psx-fz", frozenWidth() + "px"); update(); };
   box.addEventListener("scroll", onScroll, { passive: true });

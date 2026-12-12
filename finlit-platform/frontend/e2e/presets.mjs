@@ -1,4 +1,5 @@
 // Prebuilt screens on the Advanced stock screener with every /api/** call mocked (the contract of /api/screener/presets).
+//   Task #659: at 1440 px no page may scroll sideways (All-rounders and List + chart included).
 //   node e2e/presets.mjs http://127.0.0.1:5199 /path/to/out
 import { chromium } from "playwright";
 const base = (process.argv[2] || "http://127.0.0.1:5199").replace(/\/$/, ""), out = process.argv[3] || ".";
@@ -13,6 +14,7 @@ const LIST = { asOf: "2026-10-31", groups: [
   G("value", "Value and income", [P("qarp", "Quality at a fair price", "Value and income", { count: 41 }), P("off", "Quality off its highs", "Value and income", { count: 29 }), P("cheap", "Cheaper than its own history", "Value and income", { count: 35 }), P("div", "Steady dividend payers", "Value and income", { count: 49 })]),
   G("safety", "Safety", [P("debt", "Debt-free compounders", "Safety", { count: 0 }), P("lowvol", "Low-volatility names", "Safety", { count: 38 }), P("risk", "Higher-risk list", "Safety", { count: 53 }), P("psu", "PSU stocks", "Safety", { status: "blocked", count: null, blockedReason: "Coming soon: needs a PSU flag from the shareholding pattern" })]),
   G("own", "Ownership", [P("inst", "Institutions buying", "Ownership", { count: 22 })]),
+  G("combined", "All-rounders", [P("ar1", "Quality momentum", "All-rounders", { number: 1, count: 10 }), P("ar2", "Low-risk leaders", "All-rounders", { number: 2, count: 5 })]),
 ] };
 const col = (key, label, format, align = "right") => ({ key, label, format, align });
 const names = ["SANSERA", "SYRMA", "SONACOMS", "DIVISLAB", "ACUTAAS", "COFORGE", "UTSSAV", "SPECTRUM", "SBC", "KAYNES"];
@@ -22,6 +24,9 @@ const DETAIL = { id: "momentum", name: "Momentum leaders", asOf: "2026-10-31", c
 const THEMES = { ...DETAIL, id: "sectors", name: "Sector themes in play", count: 5, shown: 5, columns: DETAIL.columns.slice(7), rows: rows.slice(0, 5).map((r, i) => ({ ...r, badges: [] })),
   themes: [{ industry: "Pharmaceuticals", state: "in_play", b50: 43, rs3: 7.5, members: 81, leaders: names.slice(0, 3) }, { industry: "Telecom equipment", state: "emerging", b50: 50, rs3: 41.9, members: 6, leaders: [names[3]] }, { industry: "Consumer durables", state: "closest", b50: 44, rs3: 14.1, members: 32, leaders: [] }] };
 const EMPTY = { ...DETAIL, id: "debt", name: "Debt-free compounders", count: 0, shown: 0, rows: [], closestMisses: ["BLS", "IEX", "KALYANKJIL", "EICHERMOT", "TIPSMUSIC"].map((s, i) => ({ symbol: s, name: s + " Limited", failed: i % 2 ? ["ROCE below 20%", "Sales growth (3 years) below 12%"] : ["Debt to equity above 0.1"] })) };
+const AR = { ...DETAIL, id: "ar1", name: "Quality momentum", group: "All-rounders", number: 1, count: 10, shown: 10, keyCol: "ret_6m",
+  columns: [col("prism", "Prism score", "score"), col("ar_fund", "Fundamentals", "text", "left"), col("ret_6m", "6 months", "pct"), col("pct_from_high", "From high", "pct"), col("ar_setups", "Setup or pattern", "text", "left"), col("ar_on", "On how many", "text"), col("sector", "Industry", "text", "left")],
+  rows: rows.map((r, i) => ({ ...r, ret_6m: 20 - i, pct_from_high: 1 + i, ar_fund: `Quality ${70 + i} · Growth ${60 - i}`, ar_setups: ["Daily base", "Volatility contraction (VCP)"].slice(0, 1 + (i % 2)), ar_on: [1, 3].slice(0, 1 + (i % 2)) })) };
 const GROWERS = { ...DETAIL, id: "growers", name: "Consistent growers", count: 66, shown: 10 };
 const GOLD = { user: { id: "u", email: "g@x.in", name: "Gold", role: "investor", plan: "gold", verified: true, mfa: false, mfaOk: false }, plan: "gold", limits: { watchlist_lists: 50, watchlist_symbols: 1000, screens: 100, baskets: 100, compare: 4, holdings: 500 }, csrf: "t", showcase: [] };
 const universe = { rows: Array.from({ length: 40 }, (_, i) => ({ symbol: "SYM" + i, name: "Company " + i, sector: "IT", overall: 50, band: null, price: 100, market_cap: 5000 + i, scored: true, prism_final: 60, prism_label: "strong" })), sample: false, as_of: "2026-10-30", prism: { total: 40, rated: 30, provisional: 2, as_of: "2026-10-30", per_night: 100 } };
@@ -32,7 +37,7 @@ async function mock(ctx, locked) {
     if (p.endsWith("/auth/me")) return j(locked ? { ...GOLD, plan: "silver", user: { ...GOLD.user, plan: "silver" } } : GOLD);
     if (p.endsWith("/screener/presets")) return j(locked ? { ...LIST, groups: LIST.groups.map((g) => ({ ...g, presets: g.presets.map((x) => ({ ...x, count: null, locked: true })) })) } : LIST);
     const m = /\/screener\/presets\/([^/]+)$/.exec(p);
-    if (m) return j({ momentum: DETAIL, sectors: THEMES, debt: EMPTY, growers: GROWERS }[m[1]] ?? { ...DETAIL, id: m[1] });
+    if (m) return j({ momentum: DETAIL, sectors: THEMES, debt: EMPTY, growers: GROWERS, ar1: AR }[m[1]] ?? { ...DETAIL, id: m[1] });
     if (p.endsWith("/screener/universe")) return j(universe);
     if (p.endsWith("/me/state")) return j({ watchlist: { lists: [] }, portfolio: { holdings: [] }, screens: [], prefs: {} });
     if (p.endsWith("/stocks/search-index")) return j({ rows: [], sectors: [], mc: [] });
@@ -41,15 +46,15 @@ async function mock(ctx, locked) {
 }
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 let bad = 0;
-const shots = [["momentum", "/advanced-score-screener?preset=momentum"], ["themes", "/advanced-score-screener?preset=sectors"], ["empty", "/advanced-score-screener?preset=debt"], ["panel", "/advanced-score-screener"], ["growers-chips", "/advanced-score-screener?preset=growers&chip=rated&chip=fast"], ["invalid", "/advanced-score-screener?preset=nope"]];
-for (const [w, h, n] of [[1280, 1000, "1280"], [950, 1000, "950"], [390, 900, "390"]]) for (const theme of ["light", "dark"]) {
+const shots = [["momentum", "/advanced-score-screener?preset=momentum"], ["themes", "/advanced-score-screener?preset=sectors"], ["empty", "/advanced-score-screener?preset=debt"], ["panel", "/advanced-score-screener"], ["growers-chips", "/advanced-score-screener?preset=growers&chip=rated&chip=fast"], ["invalid", "/advanced-score-screener?preset=nope"], ["all-rounders", "/advanced-score-screener?preset=ar1"], ["list-chart", "/advanced-score-screener?preset=momentum&view=list"]];
+for (const [w, h, n] of [[1440, 1000, "1440"], [1280, 1000, "1280"], [950, 1000, "950"], [390, 900, "390"]]) for (const theme of ["light", "dark"]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
   await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); } catch {} }, theme);
   await mock(ctx, false);
   for (const [name, path] of shots) {
     const p = await ctx.newPage();
     p.on("pageerror", (e) => { bad++; console.log("PAGEERROR", name, String(e).slice(0, 300)); });
-    await p.goto(base + path, { waitUntil: "networkidle" }); await p.waitForTimeout(500);
+    await p.goto(base + path, { waitUntil: "networkidle" }); await p.waitForFunction(() => !document.getElementById("ll-boot"), null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(500);
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (ov > 1) { bad++; console.log("OVERFLOW", name, n, theme, ov); }
     await p.screenshot({ path: `${out}/${name}-${n}-${theme}.png`, fullPage: true });
