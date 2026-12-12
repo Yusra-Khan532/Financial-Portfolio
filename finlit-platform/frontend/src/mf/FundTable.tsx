@@ -83,6 +83,7 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
           <Fig v={g} why="" /><span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
       }
       const v = own;
+      if (v == null && r.retHeld?.includes(c.id)) return <span className="mf-rf"><Fig v={null} why={r.retHeldWhy || "Held back while it is being checked."} /></span>;   // task #656 (F)
       const band = returnBand(c.id, v);
       return <span className="mf-rf" title={v == null ? undefined : tipOf(band && `Band: ${band.label} (a screening band, not a performance standard; compare a fund with its own category)`)}>
         <Fig v={v} why={tipOf(shortWhy(r.noReturns, "Insufficient history"), why || `Younger than ${years} year${years > 1 ? "s" : ""}, or no NAV near the start date.`)} /></span>;
@@ -96,7 +97,7 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
       return <span className="mf-aum" title={tipOf(src, size && `Size: ${size.label} (${size.range}); size says how big the fund is, not how good it is`)}>{aumText(r.aum)}</span>;
     }
     case "ter": return r.ter == null
-      ? <span className="mf-na" title="This plan is not in AMFI's latest expense ratio (TER) file." aria-label="No expense ratio">—</span>
+      ? <span className="mf-na" title="Not published yet: this plan is not in AMFI's latest expense ratio (TER) file or the fund house's TER page." aria-label="No expense ratio">—</span>
       : (() => {
         const cost = costLevel(r.ter, r.checklist ? peers?.[r.checklist.peer]?.ter : null);
         return <span className="mf-aum" title={tipOf(`Total expense ratio of the ${r.plan} plan, percent a year${r.terDate ? `, as of ${dateIN(r.terDate)}` : ""} (AMFI)`,

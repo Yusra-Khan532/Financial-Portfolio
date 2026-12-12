@@ -38,6 +38,7 @@ import { AiQuotasAdmin } from "../components/admin/AiQuotasAdmin";   // Global D
 import { WorldHealthAdmin } from "../components/admin/WorldHealthAdmin";   // Global Desk Part 12 (task #637)
 import { ImpactReviewAdmin } from "../components/admin/ImpactReviewAdmin";   // Global Desk Part 15 (task #643): the impact card review queue
 import { OffloadAdmin } from "../components/admin/OffloadAdmin";   // Global Desk Part 24: offloaded work, in Data health beside the jobs
+import { FundChecksAdmin } from "../components/admin/FundChecks";   // task #656 (F): the nightly fund check
 import { fundJobLine, fundPollMs } from "../lib/fundJobs";
 import { codeText } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
@@ -114,7 +115,7 @@ export function Console() {
       {tab === "users" && <Users />}
       {tab === "lab" && <LabAccess />}
       {tab === "content" && <ContentAdmin />}
-      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
+      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><FundChecksAdmin /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
       {tab === "storage" && <StorageAdmin />}
       {tab === "visitors" && <VisitorsAdmin />}
       {tab === "monitoring" && <Monitoring />}

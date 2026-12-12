@@ -31,6 +31,8 @@ export type FundRow = {
   code: number; name: string; amc: string; category: string; plan: string; option: string; optionClass: "Growth" | "IDCW" | "Other"; nav: number | null; navDate: string | null;
   change: number | null; changeSince?: string | null; active: boolean; r1y: number | null; r3y?: number | null; r5y: number | null; retDate?: string | null;
   noReturns: "stopped" | "idcw" | "unstated" | "no_history" | "short" | null; rank?: number;
+  /** task #656 (F): returns the nightly fund check held back (worked out again from the stored NAVs, they did not match), with the reason */
+  retHeld?: ("r1y" | "r3y" | "r5y")[]; retHeldWhy?: string;
   /** task #497: the red dot of the AUM watch */ aumWatch?: AumWatch;
   // the category table's figures (an older cached answer may not carry them yet: treated as missing)
   sip3y?: number | null; sip5y?: number | null; fall3y?: number | null; aum?: number | null; aumAsOf?: string | null; aumKind?: "q" | "m" | null;

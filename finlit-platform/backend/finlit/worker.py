@@ -1395,6 +1395,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ms.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
     p_mfl = sub.add_parser("refresh-mf-flags", help="nightly, after refresh-mf / refresh-facts / refresh-portfolios: every fund's red flags (task #655, finlit/mfflags) from tables already held, and the 5-year back-test of the NAV rules; one transaction, idempotent, no network; recorded at /api/mf/status (run:refresh-mf-flags)")
     p_mfl.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
+    p_fc = sub.add_parser("check-funds", help="nightly, after refresh-mf / refresh-facts / refresh-portfolios / refresh-etf: every mutual fund and ETF figure checked against its public source (task #656 F, finlit/fundcheck.py): AMFI's NAV file read again, then the stored AUM, expense ratio, returns, ETF price date, premium and index; the failures go to the admin report (GET /api/admin/fund-checks); recorded at /api/mf/status (run:check-funds)")
+    p_fc.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
     p_bf = sub.add_parser("backfill-mf", help="resumable: the full NAV history from AMFI (since April 2006), one fund house at a time; houses loaded with five years get only the missing older years")
     p_bf.add_argument("--amc", default="all", help="AMFI fund house id or name, or all")
     p_bf.add_argument("--force", action="store_true")
@@ -2080,6 +2082,23 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(json.dumps(result, default=str)[:3000])
             return 0 if result.get("status") in ("ok", "skipped") else 1
+        if args.cmd == "check-funds":
+            await _step_aside(store)
+            from . import fundcheck
+            from .mf import last_run_age_hours, record_run
+            if args.max_age_hours:
+                age, last = await last_run_age_hours(store, args.cmd)
+                if age is not None and last == "ok" and age < args.max_age_hours:
+                    print({"status": "skipped", "reason": f"ran {age:.1f} hours ago ({last})"})
+                    return 0
+            try:
+                result = await fundcheck.run(store, settings)
+            except Exception as exc:
+                await record_run(store, args.cmd, {"status": "error", "error": f"{exc.__class__.__name__}: {exc}"[:300]})
+                raise
+            await record_run(store, args.cmd, {k: v for k, v in result.items() if k != "counts"})
+            print(json.dumps(result, default=str)[:3000])
+            return 0 if result.get("status") in ("ok", "partial", "skipped") else 1
         if args.cmd == "refresh-mf-screen":
             await _step_aside(store)
             from .mf import last_run_age_hours, record_run
