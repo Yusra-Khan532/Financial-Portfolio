@@ -124,7 +124,7 @@ export function ResultTable({ rows, q, onSort, loading, score, pick, navLatest }
       // table", closed on arrival, with one line saying what is inside
       foot={<NoteFold className="mfs-how547" hint="Direct and Regular scores, IDCW rows, and what the green and red cells mean.">
         <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE} {IDCW_NOTE}</p><p className="mf-plannote mfs-key454" data-testid="colour-key">{COLOUR_KEY}</p></NoteFold>}>
-      <table className={"mfs-table" + (loading ? " is-loading" : "")}>
+      <table data-pin-head className={"mfs-table" + (loading ? " is-loading" : "")}>
         <caption className="sr-only">Mutual funds that match the filters. Use the column buttons to sort.</caption>
         <thead>
           <tr>

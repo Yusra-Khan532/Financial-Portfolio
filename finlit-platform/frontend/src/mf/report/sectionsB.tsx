@@ -137,7 +137,7 @@ export function MovesSec({ r }: { r: Report }) {
       <p className="msr-tiny msr-mt12">Shares, REITs and fund units. Debt and cash lines change every month and are in the full list below.</p></div>}
     <Dd title={`All ${c.All} changes, including debt and cash items`} sum={`${c.New} new, ${c.Exited} exited`}>
       <div className="msr-pills" role="group" aria-label="Which moves">{MOVE_KINDS.map((x) => <button type="button" key={x} className="msr-pill" aria-pressed={k === x} onClick={() => setK(x)}>{x} ({c[x]})</button>)}</div>
-      <div className="msr-tablewrap"><table style={{ minWidth: 440 }}><thead><tr><th>Holding</th><th>Move</th><th className="r">Now</th><th className="r">Before</th><th className="r">Change (points)</th></tr></thead>
+      <div className="msr-tablewrap"><table data-pin-head style={{ minWidth: 440 }}><thead><tr><th>Holding</th><th>Move</th><th className="r">Now</th><th className="r">Before</th><th className="r">Change (points)</th></tr></thead>
         <tbody>{list.map((x, i) => <tr key={i}><td>{x.name}</td><td>{x.kind}</td><td className="r">{x.now ? `${nf(x.now, 2)}%` : "—"}</td><td className="r">{x.before == null ? "—" : `${nf(x.before, 2)}%`}</td><td className={"r msr-" + (toneOf(x.change) || "muted")}>{ptsS(x.change)}</td></tr>)}</tbody></table></div>
     </Dd>
     <p className="msr-tiny msr-mt12">{house(p)} disclosure of {p.asOf ? dateIN(p.asOf) : "the latest month"} compared with {prevL}.</p>
