@@ -709,9 +709,9 @@ def test_chart_pattern_screens_exist_with_worded_facts_and_no_rules():
     assert all(p.group == "chart-patterns" and p.status == "live" for p in adv)
     assert all(p.how_it_works and p.how_it_works == tuple(HOW[p.spec]) for p in adv)        # file 25, 2.1 row 1: no screen opens an empty How this screen works
     allowed = {"tight_range": "3-month", "ipo_base": "8%"}                                     # the pack's own two card lines carry a figure
-    from finlit.presets.registry import CHANGED_WORDS
-    for p in [p for p in adv if p.id in CHANGED_WORDS]:      # task #659: four card lines are the screener update's own words (RULE-CHANGES), figures and all
-        assert p.card_text == CHANGED_WORDS[p.id]["cardText"]
+    from finlit.presets.registry import CHANGED_WORDS, PATTERN_LIVE_TEXT
+    for p in [p for p in adv if p.id in CHANGED_WORDS]:      # task #659: four card lines in the screener update's words, with the live engine's numbers in them
+        assert p.card_text == PATTERN_LIVE_TEXT[p.id]
     assert {p.spec for p in adv if p.id in CHANGED_WORDS} == {"tight_range", "big_reversal", "ema50_pullback", "shakeout"}
     for p in [p for p in adv if p.id not in CHANGED_WORDS]:
         txt = p.card_text.replace("50-day", "").replace(allowed.get(p.spec, "\0"), "")

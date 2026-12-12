@@ -638,6 +638,39 @@ KEY_COLS: Dict[str, str] = {
     "quality-fair-price": "pe_vs_median_5y",
     "combined-quality-momentum": "ret_6m", "combined-growth-fair-price": "prism_fundamental", "combined-low-risk-leaders": "prism_risk", "combined-strong-results-setup": "verdict",
 }
+# Task #659 (lead's decision): a pattern card says what the live pattern engine (finlit/pattern_engine.py) does. The pack's wording is kept with the
+# engine's own numbers in it; the engine's thresholds are not changed (only the 13 rule changes change rules). Pack text -> shipped text in the PR.
+PATTERN_LIVE_TEXT: Dict[str, str] = {
+    "pattern-tight_range": "4 to 10 sessions inside a range no wider than its usual daily moves allow, after a 3-month rise of 15% or more, in a long-term uptrend.",
+    "pattern-big_reversal": "After a fall of 15% or more from the 52-week high, a one-day rise of 7% or more on at least 2.5 times the usual volume in the last 5 sessions.",
+    "pattern-ema50_pullback": "Back within 3% of the 50-day average after a 30% or bigger 6-month rise, in a long-term uptrend.",
+    "pattern-shakeout": "Fell at least one usual daily range under its close before the fall, then closed back above that close within 3 sessions; not in a long-term downtrend.",
+}
+PATTERN_LIVE_ABOUT: Dict[str, str] = {"pattern-tight_range": "Sessions the price has stayed inside its tight range",
+                                      "pattern-shakeout": "How far it fell under its close before the fall, before taking it back"}
+# presets.json's own columns of the changed pattern screens, on the engine's figures (pf1 to pf4 follow patterns.FACT_LABELS; Status is pf_status)
+PATTERN_OWN: Dict[str, Tuple[Tuple[str, str, str], ...]] = {
+    "pattern-tight_range": (("pf1", "Days in range", "num0"), ("pf2", "Range", "pctu"), ("pf_status", "Status", "text")),
+    "pattern-big_reversal": (("pf2", "Day\u2019s move", "pct"), ("pf3", "Volume vs avg", "times"), ("pf1", "When", "text")),
+    "pattern-ema50_pullback": (("pf1", "Vs 50-day avg", "pct"), ("pf2", "6 months", "pctu"), ("pf_status", "Status", "text")),
+    "pattern-shakeout": (("pf2", "Fall to low", "pctu"), ("pf_status", "Status", "text")),
+}
+
+
+def _own_pattern_cols(p: Preset) -> Tuple[Col, ...]:
+    """The screen's columns with its engine figures (pf*, Status, How clean) replaced by presets.json's own columns, in the pack's order."""
+    own = tuple(Col(k, lab, f, "left" if f == "text" else "right") for k, lab, f in PATTERN_OWN[p.id])
+    out: List[Col] = []
+    for c in p.columns:
+        if c.key.startswith("pf"):
+            if own:
+                out.extend(own)
+                own = ()
+            continue
+        out.append(c)
+    return tuple(out)
+
+
 QFP_KEY = {"header": "P/E vs 5-yr", "about": "P/E against its own 5-year median, then the P/E and that median"}       # PAGE-CHANGES D20 (not in changedPresets)
 
 
@@ -656,7 +689,13 @@ def _words(p: Preset) -> Preset:
         return _replace(p, name=w["name"], card_text=w["cardText"], how_it_works=_how_ar(w), meta=_m(**meta))
     if p.id in CHANGED_WORDS:
         w = CHANGED_WORDS[p.id]
-        return _replace(p, card_text=w["cardText"], meta=_m(ownColumns=list(w["ownColumns"]), keyColumn=w["keyColumn"], listKey={"key": key, **w["listKey"]}, keyCol=key))
+        lk = {"key": key, **w["listKey"]}
+        if p.id in PATTERN_LIVE_ABOUT:
+            lk["about"] = PATTERN_LIVE_ABOUT[p.id]
+        meta = _m(ownColumns=list(w["ownColumns"]), keyColumn=w["keyColumn"], listKey=lk, keyCol=key)
+        if p.id in PATTERN_LIVE_TEXT:
+            return _replace(p, card_text=PATTERN_LIVE_TEXT[p.id], columns=_own_pattern_cols(p), meta=meta)
+        return _replace(p, card_text=w["cardText"], meta=meta)
     if p.id == "quality-fair-price":
         return _replace(p, meta=_m(ownColumns=["P/E vs 5-yr", "P/E", "Quality"], keyColumn="P/E vs 5-yr", listKey={"key": key, **QFP_KEY}, keyCol=key))
     return p

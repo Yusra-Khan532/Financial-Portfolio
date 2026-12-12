@@ -14,7 +14,8 @@ from types import SimpleNamespace
 from finlit import result_verdicts as RV
 from finlit.pattern_engine import BIG_REVERSAL_FALL, below_52w_before
 from finlit.presets import api as papi, engine, modellists as M, service
-from finlit.presets.registry import (AR_GROUP, AR_IDS, BY_ID, FEATURED_GROUPS, GROUPS, KEY_COLS, LOW_VOL_CUT, REGISTRY_VERSION, WORDS)
+from finlit.presets.registry import (AR_GROUP, AR_IDS, BY_ID, FEATURED_GROUPS, GROUPS, KEY_COLS, LOW_VOL_CUT, PATTERN_LIVE_TEXT, PATTERN_OWN, REGISTRY_VERSION,
+                                    WORDS)
 from finlit.screener.compute import compute
 from finlit.screener.data import Table
 from test_integration import store  # noqa: F401  (fixture)
@@ -403,8 +404,8 @@ def test_all_rounders_words_are_the_packs_and_describe_only():
         text = " ".join([p.name, p.card_text, *p.how_it_works]).lower()
         for w in ("buy", "sell", "hold", "target", "entry", "exit", "stop", "best", " tag"):
             assert f" {w.strip()} " not in f" {text} ", (pid, w)
-    for w in WORDS["changedPresets"]:
-        assert BY_ID[w["id"]].card_text == w["cardText"], w["id"]
+    for w in WORDS["changedPresets"]:          # the team's card text exactly, except the four pattern lines, which carry the live engine's numbers
+        assert BY_ID[w["id"]].card_text == PATTERN_LIVE_TEXT.get(w["id"], w["cardText"]), w["id"]
     assert [c.key for c in BY_ID[S1].columns][2:8] == ["ar_fund", "ret_6m", "pct_from_high", "ar_setups", "ar_on", "cls_industry"]
 
 
@@ -526,3 +527,38 @@ async def test_the_night_keeps_the_last_list_with_its_date_while_the_index_close
         assert (await service.read_cached(store, S2, engine.NO_CHIPS))["asOf"] == night["asOf"]
     finally:
         data.reset()
+
+
+# ------------------------------------------------------------------------------------------------------------ the lead's decisions
+def test_pattern_cards_carry_the_live_engines_numbers():
+    import inspect
+    from finlit import pattern_engine as PE
+    src = {k: inspect.getsource(getattr(PE, k)) for k in ("tight_range", "big_reversal", "ema50_pullback", "shakeout")}
+    assert "abs(d) <= 3" in src["ema50_pullback"] and "s.ret(126) >= 30" in src["ema50_pullback"]
+    assert "3%" in BY_ID["pattern-ema50_pullback"].card_text and "30%" in BY_ID["pattern-ema50_pullback"].card_text
+    assert "max(7.0, 2.5 * s.adr100)" in src["big_reversal"] and "vx >= 2.5" in src["big_reversal"] and BIG_REVERSAL_FALL == 15.0
+    assert all(x in BY_ID["pattern-big_reversal"].card_text for x in ("15%", "7%", "2.5 times"))
+    assert "(10, 8, 6, 5, 4)" in src["tight_range"] and "s.ret(63) >= 15" in src["tight_range"]
+    assert all(x in BY_ID["pattern-tight_range"].card_text for x in ("4 to 10", "15%", "long-term uptrend"))
+    assert "fall < 1.0 * s.adr" in src["shakeout"] and "range(r, r - 4, -1)" in src["shakeout"]
+    assert all(x in BY_ID["pattern-shakeout"].card_text for x in ("one usual daily range", "within 3 sessions"))
+
+
+def test_pattern_own_columns_are_the_packs():
+    by = {w["id"]: w for w in WORDS["changedPresets"]}
+    for pid, own in PATTERN_OWN.items():
+        labels = [c.label for c in BY_ID[pid].columns if c.key.startswith("pf")]
+        assert labels == by[pid]["ownColumns"], pid
+        assert BY_ID[pid].meta["keyCol"] == own[[x[1] for x in own].index(by[pid]["keyColumn"])][0], pid
+
+
+def test_all_rounders_and_changed_lines_carry_no_score_thresholds():
+    import re
+    from finlit.presets.selfcheck import LEAK
+    from finlit.presets.registry import ALL
+    for p in ALL:
+        lines = list(p.how_it_works) + list(p.notes) + ([p.about[0], *p.about[1]] if p.about else [])
+        for t in lines:
+            assert not LEAK.search(t) and not re.search(r"Prism (score )?(of )?\d", t), (p.id, t)
+    for pid in AR_IDS:
+        assert not re.search(r"\b\d+ or more\b(?! ?(Cr|crore))", BY_ID[pid].card_text + " ".join(BY_ID[pid].how_it_works).replace("₹30 or more", "")), pid
