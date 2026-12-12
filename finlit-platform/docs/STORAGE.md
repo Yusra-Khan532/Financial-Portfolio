@@ -49,9 +49,19 @@ Every change to what the server keeps is written here: what changed, what was re
 
 Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 14 days (the newest day up to 3 dumps, every earlier day its newest), about 14 GB. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
 
+**13 Dec 2026, task #682** (a new Docker volume; nothing removed or moved; created at the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The website's old build files (`/assets/*.js`, `*.css`, fonts). Measured before: 16.7 MB a build (503 files, no source maps); a build of a day earlier had 277 files (10.3 MB) the newer one does not. | Each website start copies its build's files in (only names not there yet). The website answers a missing `/assets` file from here. A file is removed 7 days after it left the live build; the whole archive is capped at 400 MB, oldest first; nothing is copied while the disk would keep under 2 GB free. These are copies of build output (the git history rebuilds them), the same for everyone, nothing personal. | named volume `finlit_asset_archive`, mounted at `/data/asset-archive` in `app` and `app-b` only (not `jobs`: its settings are unchanged, so no deploy replaces it for this) | remove the volume line and `ASSET_ARCHIVE_DIR` from `deploy/start.sh`, deploy, then `docker volume rm finlit_asset_archive` |
+
 ## The deploy check's history copy
 
 `auto-deploy.sh` keeps a bare copy of the branch's last 20 commits in `/opt/finlit/state/git-cache` to choose the newest green commit. Each check (every 5 minutes) adds a pack of objects and git never tidies it, so by 11 Dec 2026 it had grown to **3.6 GB** (80 MB when new), a tenth of the disk. Since then the check reads its size once an hour and makes it again from nothing when it is over `HISTORY_CACHE_MAX_MB` (300, in `auto-deploy.conf`). `git-cache-root` is a copy left by a check run by hand with sudo; nothing reads it. Checked by `deploy/aws/test-auto-deploy.sh` section 13.
+
+## Old build files (task #682)
+
+`finlit/asset_archive.py`. A page Google fetched before a deploy and draws after it, or a tab left open, asks for the build files it was made with. Until 13 Dec 2026 those answered 404 once a deploy replaced them: 2% of Googlebot's requests in Search Console's crawl stats, many of them old chunks. The size is in the website's log line `asset archive: {...}` at each start (`deploy.sh logs app`). The cap is 400 MB, 1% of the disk.
 
 ## Build cache
 

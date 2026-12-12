@@ -92,6 +92,10 @@ else
   echo "[scheduler] not started here: the jobs run in the separate jobs container (JOBS_IN_APP=0)"
 fi
 
+# Task #682: the website keeps its old build files here for 7 days after a deploy (finlit/asset_archive.py; a volume on AWS). Only the website
+# containers start through this script, so the jobs container never touches it.
+export ASSET_ARCHIVE_DIR="${ASSET_ARCHIVE_DIR-/data/asset-archive}"
+
 # Bound glibc arenas to reduce memory retained by the web server and background jobs.
 export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
 exec $PY -m uvicorn --factory finlit.api:create_app --host 0.0.0.0 --port "${PORT:-8000}" --workers 1 --no-access-log --no-server-header

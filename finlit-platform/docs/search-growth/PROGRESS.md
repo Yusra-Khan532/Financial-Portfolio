@@ -52,6 +52,7 @@
   - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
   - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
   - Done when home is under 2.5 s, the company page makes 60 requests or fewer (then 30) and layout shift is under 0.1.
+- [x] **Old build files after a deploy (workspace task #682; from P1's crawl stats of 13 Dec 2026).** Old `/assets/*.js` chunks answered 404 to Googlebot after each deploy (2% of its requests). The website now keeps each build's files for 7 days after they leave the live build and answers from them (`backend/finlit/asset_archive.py`; record in `docs/STORAGE.md`). It covers builds from the first deploy of this change on.
 - [ ] **S9 (workspace task #677). The browser extension on the new logo** (added 12 Dec 2026). The extension's icons, its in-page logo and its Chrome Web Store pictures still show the retired 28 Nov logo (measured 12 Dec; store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1). New icons from the pack's mark, the store pictures renewed, a version bump and the website's zip rebuilt. Then the founder uploads it with prompt P7.
 - [ ] **S10 (workspace task #678). AI and agent channels** (added 12 Dec 2026):
   - `/.well-known/openai-apps-challenge` served from a server setting (the value comes from prompt P6 part A; 404 while unset), so ChatGPT's directory can check the domain;

@@ -51,7 +51,7 @@ services:
     #   /opt/finlit/data/nse      NSE's daily files (about 240 MB, uploaded once by the founder); the nightly job adds the newest days to it.
     #   /opt/finlit/data/sectors  what the job writes and the website reads (releases/, current -> the live one, last_run.json).
     # Both are read-write on purpose: the job (fetch-nse, the market-panel cache, the swap) and the website live in this one container. Folders must be owned by uid 1000 (user finlit).
-    volumes: &app_volumes
+    volumes: &web_volumes
       - ${NSE_DATA_DIR:-/opt/finlit/data/nse}:/data/nse
       - ${SECTORS_DATA_DIR:-/opt/finlit/data/sectors}:/data/sectors
       # Task #326: the nightly scores export (one file a market day, the newest 120 kept), written by the jobs container and served by the app at
@@ -59,6 +59,9 @@ services:
       - scores_export:/data/exports
       # Console > Storage (finlit/storage.py): the nightly database backups, READ-ONLY, so the console can show how many there are and how much they take.
       - backups:/backups:ro
+      # Task #682: the website's old build files (/assets), kept 7 days after they leave the live build so a page drawn after a deploy still finds them
+      # (finlit/asset_archive.py; at most 400 MB, never filling the disk). The website containers only (start.sh sets ASSET_ARCHIVE_DIR), not the jobs.
+      - asset_archive:/data/asset-archive
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -99,7 +102,13 @@ services:
       # whole process group: the supervisor stops its jobs politely (they save and continue after the move), records why, and frees its lock at once.
       TINI_KILL_PROCESS_GROUP: "1"
     command: ["sh", "-c", "if [ -x ./jobs.sh ]; then exec ./jobs.sh; fi; echo 'this image runs its jobs in the app container'; exec sleep infinity"]
-    volumes: *app_volumes
+    # The same four mounts as the website containers, written out (task #682): the jobs do not get the website's asset archive, and their settings stay
+    # exactly as they were, so no deploy replaces the jobs container for this change.
+    volumes:
+      - ${NSE_DATA_DIR:-/opt/finlit/data/nse}:/data/nse
+      - ${SECTORS_DATA_DIR:-/opt/finlit/data/sectors}:/data/sectors
+      - scores_export:/data/exports
+      - backups:/backups:ro
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -208,7 +217,7 @@ services:
     env_file: ${ENV_FILE:-../../.env.aws}
     environment: *app_env
     expose: ["8000"]
-    volumes: *app_volumes
+    volumes: *web_volumes
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -281,6 +290,7 @@ services:
     logging: *logging
 
 volumes:
+  asset_archive:
   gatus_data:
   uptime_kuma:
   scores_export:

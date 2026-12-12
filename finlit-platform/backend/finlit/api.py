@@ -1193,6 +1193,6 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     if settings.site_api_url:
         register_catch_all(app, settings.site_api_url)  # last: everything the research API does not own
     if settings.frontend_dist:  # one container serves the website and the API (see finlit/web.py)
-        mount_frontend(app, Path(settings.frontend_dist))
+        mount_frontend(app, Path(settings.frontend_dist), Path(settings.asset_archive_dir) if settings.asset_archive_dir else None)
     return app
 
