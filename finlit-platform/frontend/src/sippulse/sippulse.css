@@ -10,7 +10,7 @@
   --spl-t1: #1C1A15; --spl-t2: #4A463B; --spl-t3: #5F584A; --spl-bd: #DBD2BE; --spl-bds: #E5DDCA; --spl-bdh: #B9AE95; --spl-grid: #E2DACA; --spl-rowh: #F1EBDD; --spl-sel: #E3EFE5;
   --spl-s0: #2F6FC4; --spl-s1: #C25A26; --spl-s2: #138A6C;
   --spl-tm-neg: #A8532C; --spl-tm-neu: #2C4639; --spl-tm-pos: #1F7A52; --spl-tm-empty: #5F6B63; --spl-tm-name: #F3F8F5; --spl-tm-val: #FFFFFF; --spl-tm-sub: rgba(255,255,255,.8); --spl-tm-selk: #1C1A15;
-  --spl-heat-good: #D2E9DA; --spl-heat-bad: #F2D8C8; --spl-shadow: rgba(60,48,20,.18);
+  --spl-heat-good: #D2E9DA; --spl-heat-bad: #F2D8C8; --spl-shadow: rgba(60,48,20,.18); --spl-dim: rgba(24,28,22,.46);
   --spl-top: 64px;
   color: var(--spl-t1); font-size: var(--fs-13); line-height: 1.5; font-variant-numeric: tabular-nums;
 }
@@ -20,7 +20,7 @@
   --spl-pos: #39B77C; --spl-post: #6FD3A0; --spl-warn: #E8B65C; --spl-warnf: #E8B65C; --spl-neg: #E46C6C; --spl-negt: #F08C8C; --spl-weak: #DB7D4F; --spl-weakt: #F2A37C;
   --spl-t1: #E8F0EA; --spl-t2: #A1B5A9; --spl-t3: #93AA9D; --spl-bd: #30483B; --spl-bds: #23382D; --spl-bdh: #44634F; --spl-grid: #27402F; --spl-rowh: #1A3328; --spl-sel: #1D3D30;
   --spl-s0: #4A90E8; --spl-s1: #E0703A; --spl-s2: #17A583;
-  --spl-tm-empty: #24382E; --spl-heat-good: #1C3A2C; --spl-heat-bad: #4A2A1D; --spl-shadow: rgba(0,0,0,.45);
+  --spl-tm-empty: #24382E; --spl-heat-good: #1C3A2C; --spl-heat-bad: #4A2A1D; --spl-shadow: rgba(0,0,0,.45); --spl-dim: rgba(0,0,0,.6);
 }
 .spl *, .spl-layer * { box-sizing: border-box; }
 .spl :focus-visible { outline: 2px solid var(--spl-mint); outline-offset: 2px; }
@@ -76,7 +76,11 @@
 .spl-tnav .spl-tdots { flex: 1; display: flex; gap: 4px; justify-content: center; }
 .spl-tdots i { width: 6px; height: 6px; border-radius: var(--ui-r-pill); background: var(--spl-bdh); }
 .spl-tdots i.spl-on { background: var(--spl-mint); width: 16px; }
-.spl-tour-hl { position: relative; z-index: 30; outline: 2px solid var(--spl-mint) !important; outline-offset: 4px; border-radius: var(--r-ctl); }
+/* Task #656: the tour dims the page around a ring on the step's target (one fixed element; clicks pass through) and ties the card to it. */
+.spl-tspot { position: fixed; z-index: 1150; pointer-events: none; border-radius: var(--r-ctl); box-shadow: 0 0 0 2px var(--spl-mint), 0 0 0 200vmax var(--spl-dim); transition: top 160ms ease, left 160ms ease, width 160ms ease, height 160ms ease; }
+.spl-tspot[hidden] { display: none; }
+.spl-pop.spl-popin::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .spl-tspot { transition: none; } }
 .spl-gtip { position: fixed; left: 0; top: 0; z-index: 1190; min-width: 170px; max-width: 300px; background: var(--spl-side); border: 1px solid var(--spl-bdh); border-radius: var(--r-ctl); padding: 8px 12px; font-size: var(--fs-12); line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity 120ms ease; box-shadow: 0 8px 24px var(--spl-shadow); color: var(--spl-t2); }
 .spl-gtip.spl-on { opacity: 1; }
 .spl-gtip > b:first-child { display: block; font-size: var(--fs-13); margin-bottom: 4px; color: var(--spl-t1); }
