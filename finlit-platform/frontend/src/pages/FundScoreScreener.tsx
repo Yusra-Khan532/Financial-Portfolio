@@ -1,8 +1,8 @@
 // /fund-score-screener (Gold): every scored fund with the Mutual Fund Score, its four parts and the facts beside them; filters, quick views,
-// sorting, CSV, compare tick-boxes, and a category leaderboard tab. Plans below Gold get the upgrade page and no request is made for any score.
+// sorting, CSV, compare tick-boxes, and a category leaderboard tab. Task #656: the filters are the shared filter bar above the table (mf/ScoreBar.tsx). Plans below Gold get the upgrade page and no request is made for any score.
 import { FundScoreBadge } from "../components/ScoreBadge";
 import { viewAsHeader } from "../lib/adminView";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Gate } from "../components/Gate";
 import { Icon } from "../lib/icons";
@@ -10,22 +10,21 @@ import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { apiUrl } from "../lib/api";
 import { fmtDate, nf } from "../lib/format";
-import { OwnModelMark } from "../components/OwnModelMark";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE, MF_SCORE_NAME, MF_SCORE_NOTE, scoreText, wordBand, wordPos } from "../lib/mfScore";
 import { bandVar } from "../lib/scoreBands";
-import {
-  LABELS, PAGE, PILLARS, VIEWS, activeView, chips, clearChip, csvUrl, emptyQuery, paramsToQuery, queryToParams, useFacets, useLeaderboard, useScreener,
-  type ScreenerItem, type SQuery,
-} from "../lib/mfScoreUp";
+import { PAGE, PILLARS, csvUrl, paramsToQuery, queryToParams, useFacets, useLeaderboard, useScreener, type ScreenerItem, type SQuery } from "../lib/mfScoreUp";
 import { HScroll } from "../components/HScroll";
-import { CheckRow, ChipRow, FgxFocus, FilterGroup, QuickRow, RangeRow, SearchBox } from "../components/screener/FilterGroup";
-import { KpiStrip, SortMenu, TitleCard, Toolbar } from "../components/screener/PageParts";
+import { SortMenu } from "../components/screener/PageParts";
+import { FundTools } from "../components/filterbar/FundTools";
+import { ScoreBar } from "../mf/ScoreBar";
+import { useFundFilters } from "../lib/mf";
+import { dataChip } from "../lib/fundChip";
 import { PageHeader } from "../components/PageHeader";
+import { OwnModelMark } from "../components/OwnModelMark";   // task #542 item 56: beside the Score column's heading (it sat in the old score panel)
 import "../styles/fgx.css";
 import "../styles/scorescreen.css";
 import "../styles/mf.css";
 import "../styles/mfup.css";
-import { capFirst } from "../lib/dots";
 import { displayName } from "../lib/displayName";   // task #624 (MF-28): names from data in capitals, in title case as on /funds
 import { planLabel } from "../mf/Bits";
 
@@ -47,8 +46,8 @@ function Upgrade() {
   return (
     <div className="wrap mf mfu-page">
       <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
-      <PageHeader plan="gold" title="Mutual Fund Score screener" art="funds" learn={{ to: MF_METHOD_URL, label: "What the score means" }} links={["/funds", "/funds/compare", "/etfs"]}
-        description={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE} />
+      <PageHeader plan="gold" title="Mutual Fund Score screener" art="funds" learn={{ to: MF_METHOD_URL, label: "What the score means" }}
+        description={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE}><FundTools /></PageHeader>
       <Gate tier="gold" title="Mutual Fund Score screener" points={POINTS}>
         <section className="card mf-card" aria-label="Example of the fund score screener">
           <p className="faint">Layout only. Example rows with no real fund or figure.</p>
@@ -61,49 +60,14 @@ function Upgrade() {
   );
 }
 
-const narrow = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width: 1000px)").matches;
-const PLANS: [string, string][] = [["Direct", "Direct"], ["Regular", "Regular"], ["all", "All plans"]];
-const STATUSES: [string, string][] = [["", "Rated and provisional"], ["RATED", "Rated"], ["PROVISIONAL", "Provisional"]];
 const SORTS: [string, "asc" | "desc", string][] = [["final", "desc", "Score (high to low)"], ["final", "asc", "Score (low to high)"], ["name", "asc", "Fund name (A to Z)"], ["name", "desc", "Fund name (Z to A)"],
   ["perf", "desc", "Performance (high to low)"], ["risk", "desc", "Risk (high to low)"], ["cost", "desc", "Cost (high to low)"], ["quality", "desc", "Quality (high to low)"],
   ["aum", "desc", "AUM (high to low)"], ["age", "desc", "Age (old to young)"], ["ter", "asc", "Expense % (low to high)"], ["r1y", "desc", "1Y return (high to low)"], ["r3y", "desc", "3Y return (high to low)"], ["r5y", "desc", "5Y return (high to low)"]];
-const nz = (...v: string[]) => (v.some(Boolean) ? 1 : 0);
-const PARTS = ["perf", "risk", "cost", "quality"] as const;
-const PART_ROWS: [typeof PARTS[number], string, string][] = [["perf", "Performance", "bars"], ["risk", "Risk", "alert"], ["cost", "Cost", "coins"], ["quality", "Quality", "medal"]];
-type ScoreDraft = Pick<SQuery, "min" | "max" | "perf" | "risk" | "cost" | "quality">;
-const scoreDraft = (q: SQuery): ScoreDraft => ({ min: q.min, max: q.max, perf: q.perf, risk: q.risk, cost: q.cost, quality: q.quality });
-/** A part filters by band only (Weak under 50, Fair 50 to 69, Strong 70 or more): an exact range would let repeated filtering recover the part's figure. */
-const BANDS = [["weak", "Weak", ["", "49.9"]], ["fair", "Fair", ["50", "69.9"]], ["strong", "Strong", ["70", ""]]] as const;
-const bandOfRange = (r: [string, string]) => BANDS.find(([, , b]) => b[0] === r[0] && b[1] === r[1])?.[0] ?? "";
-const sameDraft = (a: ScoreDraft, b: ScoreDraft) => JSON.stringify(a) === JSON.stringify(b);
 
-/** "Score & analytics filters": the overall score and its four parts in one panel. Typing changes a draft; Apply filters puts it in the address (and the list). */
-function ScorePanel({ q, set }: { q: SQuery; set: (p: Partial<SQuery>) => void }) {
-  const applied = scoreDraft(q), key = JSON.stringify(applied);
-  const [d, setD] = useState<ScoreDraft>(applied);
-  useEffect(() => { setD(JSON.parse(key)); }, [key]);   // a quick view, a removed chip or Clear all changes the address: start from it again
-  const dirty = !sameDraft(d, applied);
-  const active = nz(q.min, q.max) + PARTS.reduce((n, k) => n + nz(q[k][0], q[k][1]), 0);
-  const empty: ScoreDraft = { min: "", max: "", perf: ["", ""], risk: ["", ""], cost: ["", ""], quality: ["", ""] };
-  return (
-    <FilterGroup id="score" title="Score & analytics filters" icon="gauge" active={active} hint={`Filter funds by the overall ${MF_SCORE_NAME} and by each of its four parts.`}>
-      <div className="fss-sec">
-        <h4 className="fss-h"><Icon name="gauge" />Overall Mutual Fund Score<OwnModelMark /></h4>
-        <RangeRow label="Total Score" group="Total Score, exact range" min={d.min} max={d.max} onChange={(end, v) => setD((o) => ({ ...o, [end]: v }))} />
-      </div>
-      <div className="fss-sec">
-        <h4 className="fss-h"><Icon name="layers" />Score Breakdown Filters</h4>
-        <p className="fss-sub">Filter by each part of the score, on its own: Weak, Fair or Strong.</p>
-        {PART_ROWS.map(([k, name]) => <ChipRow key={k} label={name} group={`${name}, band`} chips={BANDS.map(([id, text]) => ({ key: id, text, on: bandOfRange(d[k]) === id, aria: `${name}: ${text}` }))}
-          onToggle={(id) => setD((o) => ({ ...o, [k]: bandOfRange(o[k]) === id ? ["", ""] : [...BANDS.find(([b]) => b === id)![2]] as [string, string] }))} />)}
-      </div>
-      <div className="fss-act">
-        <button type="button" className="btn" onClick={() => { setD(empty); if (!sameDraft(applied, empty)) set(empty); }}><Icon name="refresh" />Reset</button>
-        <button type="button" className="btn primary" disabled={!dirty} onClick={() => set(d)}>Apply filters</button>
-      </div>
-      {dirty && <p className="fss-note" role="status">Press Apply filters to update the list.</p>}
-    </FilterGroup>
-  );
+/** Task #656 ("New layout, top to bottom", 1. Header card): the fund tools' tabs and the data status chip, here led by the scores' date. */
+function scoreChip(runDate: string | null | undefined, navs: string | null): string | null {
+  const parts = [runDate ? `Scores of ${fmtDate(runDate)}` : null, navs].filter(Boolean);
+  return parts.length ? parts.join(" · ") : null;
 }
 
 function Screener() {
@@ -112,19 +76,15 @@ function Screener() {
   const q = paramsToQuery(sp);
   const set = (patch: Partial<SQuery>) => setSp(queryToParams({ ...q, page: 1, view: "", ...patch }), { replace: !("page" in patch) });
   const facets = useFacets(true);
+  const filt = useFundFilters();
   const list = useScreener(q, q.tab === "table");
   const [picked, setPicked] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
-  const [drawer, setDrawer] = useState(false), [collapsed, setCollapsed] = useState(false), [catQ, setCatQ] = useState("");
-  const [want, setWant] = useState<{ id: string | null; n: number }>({ id: null, n: 0 });
-  const showPanel = (id: string | null) => { if (narrow()) setDrawer(true); else setCollapsed(false); if (id) setWant((w) => ({ id, n: w.n + 1 })); };
   const tick = (it: ScreenerItem) => setPicked((p) => (p.includes(it.key) ? p.filter((x) => x !== it.key) : p.length >= MAX_COMPARE ? p : [...p, it.key]));
   const total = list.data?.total ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const cats = (facets.data?.categories || []).filter((c) => q.plan === "all" || (c.n[q.plan] ?? 0) > 0);
   const sortBy = (k: string) => set({ sort: k, dir: q.sort === k && q.dir === "desc" ? "asc" : k === "name" || k === "category" ? "asc" : "desc" });
-  const view = activeView(q);
-  const active = chips(q);
   const compareCodes = picked.map((k) => k.replace("mf:", "")).filter((k) => /^\d+$/.test(k));
   const download = async () => {
     setBusy(true);
@@ -134,87 +94,43 @@ function Screener() {
     } finally { setBusy(false); }
   };
   const clearAll = () => setSp(new URLSearchParams());
-  const th = (k: string, label: string, num = true, cls = "") => <th scope="col" className={num ? "num" : cls} aria-sort={q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : "none"}><button className="mf-sort" onClick={() => sortBy(k)}>{label}{q.sort === k && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>;
-  const pair = (k: "aum" | "age", name: string) =>
-    <RangeRow key={k} label={name} min={q[k][0]} max={q[k][1]} onChange={(end, v) => set({ [k]: end === "min" ? [v, q[k][1]] : [q[k][0], v] })} />;
-  const catRows = cats.filter((c) => c.label.toLowerCase().includes(catQ.trim().toLowerCase()));
+  const th = (k: string, label: React.ReactNode, num = true, cls = "") => <th scope="col" className={num ? "num" : cls} aria-sort={q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : "none"}><button className="mf-sort" onClick={() => sortBy(k)}>{label}{q.sort === k && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>;
   const sortVal = `${q.sort}:${q.dir}`;
-  const filterCount = active.length;
-  const filtersOpen = drawer || !collapsed;
   const link = (it: ScreenerItem) => (it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`);
+  const runDate = list.data?.runDate ?? facets.data?.runDate;
   return (
     <div className="wrap mf mfu-page scr-wrap">
       <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
-      <TitleCard tier="gold" title="Mutual Fund Score screener" learnTo={MF_METHOD_URL} learnLabel="What the score means" art="funds" links={["/funds", "/funds/compare", "/etfs"]}
-        stats={[{ icon: "layers", value: facets.data ? cats.length : null, label: "Categories" }, { icon: "calendar", value: list.data?.runDate ? fmtDate(list.data.runDate) : null, label: "Scores worked out" }]}
-        sub={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE} />
+      {/* task #656 (layout item 1): the header card carries the fund tools' tabs (All funds · Mutual Fund Score screener · Compare · ETFs · SIP Pulse) and
+          the data status chip under them, in place of its three quick links */}
+      <PageHeader plan="gold" title="Mutual Fund Score screener" art="funds" learn={{ to: MF_METHOD_URL, label: "What the score means" }}
+        stats={[{ icon: "layers", value: facets.data ? cats.length : null, label: "Categories" }, { icon: "calendar", value: runDate ? fmtDate(runDate) : null, label: "Scores worked out" }]}
+        description={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE}>
+        <FundTools chip={scoreChip(runDate, dataChip(filt.data))} />
+      </PageHeader>
       <div className="seg" role="tablist" aria-label="View">
         <button role="tab" aria-selected={q.tab === "table"} onClick={() => set({ tab: "table" })}>All funds</button>
         <button role="tab" aria-selected={q.tab === "board"} onClick={() => set({ tab: "board", subs: q.subs.slice(0, 1) })}>Category leaderboard</button>
       </div>
       {q.tab === "board" ? <Board q={q} cats={cats} set={set} /> : (<>
-        <KpiStrip items={[
-          { icon: "layers", label: "Mutual funds found", value: list.data ? total.toLocaleString("en-IN") : "…", why: "Every scored fund that matches the filters" },
-          ...(facets.data ? [{ icon: "building" as const, label: "Categories", value: String(cats.length), why: "Categories that have a scored fund in the chosen plan" }] : []),
-          ...(list.data?.runDate ? [{ icon: "calendar" as const, label: "Scores worked out", value: fmtDate(list.data.runDate) }] : []),   // task #624 MF-25: its own icon (was the "funds found" one)
-        ]} active={filterCount} filtersOpen={filtersOpen} onFilters={() => (narrow() ? setDrawer(true) : setCollapsed((c) => !c))} />
-        <Toolbar q={q.q} setQ={(v) => set({ q: v })} searchLabel="Search in results by fund name" buttons={[
-          { id: "category", label: "Category", active: q.subs.length, onClick: () => showPanel("category") },
-          { id: "plan", label: "Plan", active: q.plan !== "all" ? 1 : 0, onClick: () => showPanel("plan") },
-          { id: "scores", label: "Score filters", active: nz(q.min, q.max) + PARTS.reduce((n, k) => n + nz(q[k][0], q[k][1]), 0), onClick: () => showPanel("score") }]}
-          // task #624 MF-31: the screeners' one Sort control (SortMenu, as /funds/screener), not a native select; a column heading's own order shows
-          // as "the column picked in the table"
-          sort={<SortMenu value={sortVal} options={SORTS.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} onPick={(v) => { const [k, d] = v.split(":"); set({ sort: k, dir: d as "asc" | "desc" }); }} />} />
-        <div className={"fgx-fl sx" + (drawer ? " sx-open" : "") + (collapsed ? " fgx-collapsed" : "")}>
-          {drawer && <div className="sx-back" onClick={() => setDrawer(false)} aria-hidden="true" />}
-          <aside className="card mf-card sx-side fgx-side" aria-label="Filters" hidden={collapsed && !drawer}>
-            <button type="button" className="sx-close btn" onClick={() => setDrawer(false)}>Close filters</button>
-            <FgxFocus.Provider value={want}>
-              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${capFirst(filterCount)} active` : ""}</span><span className="fgx-tl">{filterCount > 0 && <button type="button" className="fgx-link" onClick={clearAll}>Clear all</button>}<Link className="fgx-link" to={MF_METHOD_URL}>How scores work</Link></span></div>
-              <FilterGroup id="quick" title="Quick views" defaultOpen active={view ? 1 : 0} hint="Ready-made combinations of the four parts only.">
-                {VIEWS.map((v) => <QuickRow key={v.id} label={v.label} title={v.say} on={view === v.id} onClick={() => setSp(queryToParams(view === v.id ? { ...emptyQuery(), plan: q.plan } : { ...emptyQuery(), plan: q.plan, ...v.set, view: v.id }))} />)}
-              </FilterGroup>
-              {/* task #624 MF-27: no second "Search fund" box here; the toolbar's search above the table is the one search, and its Category and Plan
-                  buttons open those groups of this panel */}
-              <FilterGroup id="plan" title="Plan" defaultOpen active={q.plan !== "all" ? 1 : 0}>
-                <div role="group" aria-label="Plan" style={{ display: "grid", gap: 8 }}>{PLANS.map(([v, l]) => <QuickRow key={v} label={l} on={q.plan === v} onClick={() => set({ plan: v })} />)}</div>
-              </FilterGroup>
-              <FilterGroup id="category" title="Category" defaultOpen active={q.subs.length}>
-                <SearchBox value={catQ} onChange={setCatQ} placeholder="Search category" label="Search categories" />
-                <ul className="fgx-list" aria-label="Categories">
-                  {catRows.map((c) => <li key={c.sub}><CheckRow label={c.label} count={c.n[q.plan] ?? Object.values(c.n).reduce((a, b) => a + b, 0)} checked={q.subs.includes(c.sub)} onChange={() => set({ subs: q.subs.includes(c.sub) ? q.subs.filter((x) => x !== c.sub) : [c.sub] })} /></li>)}
-                  {!cats.length && !facets.isLoading && <li className="fgx-none">No categories loaded yet.</li>}
-                  {!!cats.length && !catRows.length && <li className="fgx-none">No category matches “{catQ}”.</li>}
-                </ul>
-              </FilterGroup>
-              <FilterGroup id="label" title="Fund label" defaultOpen active={q.labels.length}>
-                <div className="fgx-chips" role="group" aria-label="Label">{LABELS.map((l) => { const on = q.labels.includes(l); return <button key={l} type="button" className={"fgx-chip" + (on ? " is-on" : "")} aria-pressed={on} onClick={() => set({ labels: on ? q.labels.filter((x) => x !== l) : [...q.labels, l] })}>{on && <i aria-hidden="true">&#10003;</i>}{l}</button>; })}</div>
-              </FilterGroup>
-              <FilterGroup id="status" title="Status" active={q.status ? 1 : 0}>
-                <div role="group" aria-label="Status" style={{ display: "grid", gap: 8 }}>{STATUSES.map(([v, l]) => <QuickRow key={v || "any"} label={l} on={q.status === v} onClick={() => set({ status: v })} />)}</div>
-              </FilterGroup>
-              <ScorePanel q={q} set={set} />
-              <FilterGroup id="size" title="Size and age" active={nz(...q.aum) + nz(...q.age) + nz(q.terMax)}>
-                {pair("aum", "AUM ₹ Cr")}{pair("age", "Age, years")}
-                <RangeRow label="Expense ratio, up to %" maxOnly min="" max={q.terMax} step="any" onChange={(_e, v) => set({ terMax: v })} />
-              </FilterGroup>
-              <div className="fgx-g"><div className="fgx-body" style={{ paddingTop: 10 }}><CheckRow label="Only funds with full data" checked={q.full} onChange={() => set({ full: !q.full })} /></div></div>
-            </FgxFocus.Provider>
-            <div className="ss-actions"><button type="button" className="btn primary" onClick={() => setDrawer(false)}>Show {list.data ? total.toLocaleString("en-IN") : ""} funds</button><button type="button" className="btn" onClick={clearAll}>Clear all</button></div>
-          </aside>
-          <section className="mfu-main card scr-main" aria-label="Results">
-            <div className="sx-top"><button type="button" className="btn sx-fbtn" onClick={() => setDrawer(true)} aria-haspopup="dialog">Filters{filterCount > 0 && <span className="dotn">{filterCount}</span>}</button></div>
-            <div className="sx-bulk">
-              <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"}{list.data?.runDate ? ` · Scores worked out ${fmtDate(list.data.runDate)}` : ""}</>}</p>
-              <span className="sx-bulkb">
-                <button type="button" className="btn sm" disabled={busy || !total} onClick={download}><Icon name="download" /> Download CSV</button>
-                <button type="button" className="btn sm" disabled={compareCodes.length < 2} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>
-              </span>
-            </div>
-            {active.length > 0 && <div className="scr-chips mfu-active" aria-label="Active filters">{active.map((c) => <button key={c.id} type="button" className="fchip" onClick={() => setSp(queryToParams(clearChip(q, c.id)))}>{c.text} <span aria-hidden="true">×</span><span className="sr-only">remove</span></button>)}<button type="button" className="alx-link" onClick={clearAll}>Clear all</button></div>}
+        {/* task #656 ("Filters on top, presets reworked"): the left filter panel, the summary strip's Filters button and the search toolbar became the
+            shared filter bar above the table (mf/ScoreBar.tsx): the preset screens as quick screen chips, the score filters in the filter row, the match
+            count with the applied filters */}
+        <ScoreBar q={q} set={set} setQ={(n) => setSp(queryToParams(n), { replace: true })} facets={facets.data} total={list.data ? total : null} onReset={clearAll} />
+        <section className="mfu-main card scr-main scr-full" aria-label="Results">
+          <div className="sx-bulk">
+            {/* "Table toolbar and table. Sort dropdown on the left" */}
+            <SortMenu value={sortVal} options={SORTS.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} onPick={(v) => { const [k, d] = v.split(":"); set({ sort: k, dir: d as "asc" | "desc" }); }} />
+            <p className="sr-only" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : `${total.toLocaleString("en-IN")} fund${total === 1 ? "" : "s"}`}</p>
+            {list.isError && <p className="mf-count">Could not load the funds.</p>}
+            <span className="sx-bulkb">
+              <button type="button" className="btn sm" disabled={busy || !total} onClick={download}><Icon name="download" /> Download CSV</button>
+              <button type="button" className="btn sm" disabled={compareCodes.length < 2} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>
+            </span>
+          </div>
             <HScroll className="scr-tw" label="results table"><table className="mf-table mfu-table scr-t sx-t">
               <caption className="sr-only">Funds with their Mutual Fund Score</caption>
-              <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", "Score")}{th("perf", "Performance")}{th("risk", "Risk")}{th("cost", "Cost")}{th("quality", "Quality")}{th("category", "Category", false)}{th("plan", "Plan", false)}{th("aum", "AUM ₹ Cr")}{th("age", "Age")}{th("ter", "Expense %")}{th("r1y", "1Y %")}{th("r3y", "3Y %")}{th("r5y", "5Y %")}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
+              <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", <>Score<OwnModelMark /></>)}{th("perf", "Performance")}{th("risk", "Risk")}{th("cost", "Cost")}{th("quality", "Quality")}{th("category", "Category", false)}{th("plan", "Plan", false)}{th("aum", "AUM ₹ Cr")}{th("age", "Age")}{th("ter", "Expense %")}{th("r1y", "1Y %")}{th("r3y", "3Y %")}{th("r5y", "5Y %")}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
               <tbody>{(list.data?.items || []).map((it, i) => (
                 <tr key={it.key} className={picked.includes(it.key) ? "sx-sel" : ""}>
                   <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${displayName(it.name)}, ${planOf(it)}`} /></td>
@@ -231,11 +147,11 @@ function Screener() {
               </tbody></table></HScroll>
             {pages > 1 && <nav className="mfu-pages" aria-label="Pages"><button className="btn sm" disabled={q.page <= 1} onClick={() => set({ page: q.page - 1 })}>Previous</button><span>Page {q.page} of {pages}</span><button className="btn sm" disabled={q.page >= pages} onClick={() => set({ page: q.page + 1 })}>Next</button></nav>}
             <p className="faint mf-fine">Blank cells are figures the fund house has not reported. {MF_SCORE_COMPLIANCE}</p>
-          </section>
-        </div></>)}
+          </section></>)}
     </div>
   );
 }
+
 
 function Board({ q, cats, set }: { q: SQuery; cats: { sub: string; label: string; n: Record<string, number> }[]; set: (p: Partial<SQuery>) => void }) {
   const sub = q.subs[0] || cats[0]?.sub || "";

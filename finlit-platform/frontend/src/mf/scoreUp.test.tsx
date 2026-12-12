@@ -135,50 +135,55 @@ describe("screener", () => {
   });
   const setup = () => { st.routes["/api/mf/score-screener/facets"] = { locked: false, categories: [{ sub: "large-cap", label: "Large Cap", group: "EQ-LARGE", n: { Direct: 40, Regular: 40 } }], runDate: "2026-10-23" };
     st.routes["/api/mf/score-screener?"] = { locked: false, total: 120, runDate: "2026-10-23", items: [item(1), item(2), item(3, { final: null, label: null, ter: null })] }; };
-  it("puts the overall score and the four parts in one panel, with Reset and Apply filters", async () => {
+  // Task #656 (12 Dec 2026, "Filters on top, presets reworked"): the left panel ("Score & analytics filters", typed as a draft and applied with Apply filters)
+  // became the shared filter bar: the score range in the filter row (applied when its box is left or Enter is pressed), and each of the four parts in More
+  // filters as Any · Weak · Fair · Strong (bands only, as the server allows). Reset still clears them.
+  it("task #656: the score range is in the filter row and the four parts in More filters; Reset clears them", async () => {
     setup(); wrap(<FundScoreScreenerPage />, "/fund-score-screener?perf_min=70");
     await screen.findByText("Fund 1");
-    expect(document.querySelector("[data-fgx=parts]")).toBeNull();
-    const panel = document.querySelector("[data-fgx=score]") as HTMLElement;
-    expect(panel.querySelector(".fgx-hb")!.textContent).toMatch(/Score & analytics filters.*1 active/);
-    for (const t of ["Overall Mutual Fund Score", "Score Breakdown Filters"]) expect(within(panel).getByText(t)).toBeTruthy();
-    expect(within(panel).getByRole("group", { name: "Total Score, exact range" })).toBeTruthy();
-    for (const g of ["Performance", "Risk", "Cost", "Quality"]) expect(within(panel).getByRole("group", { name: `${g}, band` })).toBeTruthy();
-    expect((within(panel).getByRole("button", { name: "Apply filters" }) as HTMLButtonElement).disabled).toBe(true);
-    const q = within(panel).getByRole("group", { name: "Quality, band" });
-    fireEvent.click(within(q).getByRole("button", { name: "Quality: Fair" }));
-    fireEvent.click(within(panel).getByRole("button", { name: "Apply filters" }));
-    expect(screen.getByTestId("loc").textContent).toMatch(/perf_min=70/); expect(screen.getByTestId("loc").textContent).toMatch(/quality_min=50/);
-    fireEvent.click(within(panel).getByRole("button", { name: "Reset" }));
-    expect(screen.getByTestId("loc").textContent).not.toMatch(/perf_min|quality_min/);
+    expect(document.querySelector("[data-fgx=score]")).toBeNull();                          // no side panel
+    const bar = screen.getByRole("region", { name: "Filters" });
+    fireEvent.click(within(bar).getByRole("button", { name: /^Score range/ }));
+    const range = screen.getByRole("group", { name: "Score range" });
+    fireEvent.change(within(range).getByLabelText("Mutual Fund Score, at least"), { target: { value: "60" } });
+    fireEvent.keyDown(within(range).getByLabelText("Mutual Fund Score, at least"), { key: "Enter" });
+    expect(screen.getByTestId("loc").textContent).toMatch(/min=60/);
+    const more = within(bar).getByRole("button", { name: /More filters/ });
+    expect(more.textContent).toMatch(/1/);                                                   // the Performance part from the address
+    if (more.getAttribute("aria-expanded") !== "true") fireEvent.click(more);
+    const parts = screen.getByRole("group", { name: "More filters" });
+    for (const g of ["Performance", "Risk", "Cost", "Quality"]) expect(within(parts).getByRole("group", { name: g })).toBeTruthy();
+    expect(within(within(parts).getByRole("group", { name: "Performance" })).getByRole("button", { name: "Strong" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(within(within(parts).getByRole("group", { name: "Quality" })).getByRole("button", { name: "Fair" }));
+    expect(screen.getByTestId("loc").textContent).toMatch(/perf_min=70/); expect(screen.getByTestId("loc").textContent).toMatch(/quality_min=50&quality_max=69.9/);
+    fireEvent.click(within(bar).getByRole("button", { name: "Reset" }));
+    expect(screen.getByTestId("loc").textContent).toBe("");
   });
   it("task #542 (items 13, 58, 138): the date the scores were worked out reads 23 Oct 2026 in all three places, never 2026-10-23", async () => {
     setup(); wrap(<FundScoreScreenerPage />);
     await screen.findByText("Fund 1");
-    expect(document.querySelector(".mf-count")!.textContent).toMatch(/Scores worked out 23 Oct 2026/);
+    // task #656: the line above the table moved into the header's data status chip ("Scores of 23 Oct 2026 · NAVs of …"), as the layout's header card asks
+    expect(document.querySelector(".fb-chip")!.textContent).toMatch(/^Scores of 23 Oct 2026/);
     expect(document.body.textContent).toContain("23 Oct 2026");
     expect(document.body.textContent).not.toMatch(/\b20\d\d-\d\d-\d\d\b/);
   });
   it("lists funds, filters through the address, pages, and offers CSV and compare", async () => {
     setup(); wrap(<FundScoreScreenerPage />);
     expect(await screen.findByText("Fund 1")).toBeTruthy();
-    expect(document.querySelector(".mf-count")!.textContent).toMatch(/120/);
+    expect(document.querySelector(".fb-count")!.textContent).toBe("120 funds match");           // task #656: the match count with the applied filters
     expect(st.calls.some((c) => c.startsWith("/api/mf/score-screener?") && c.includes("plan=all") && c.includes("limit=50"))).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "Strong" }));
+    const bar = screen.getByRole("region", { name: "Filters" });
+    fireEvent.click(within(bar).getByRole("button", { name: /^Score label/ }));
+    fireEvent.click(within(screen.getAllByRole("group", { name: "Score label" })[0]).getByLabelText("Strong"));
     expect(screen.getByTestId("loc").textContent).toContain("labels=Strong");
-    fireEvent.click(document.querySelector("[data-fgx=score] .fgx-hb")!);
-    const sg = screen.getByRole("group", { name: "Total Score, exact range" });
-    fireEvent.click(within(sg).getByRole("checkbox"));
-    fireEvent.change(within(sg).getByLabelText("Min"), { target: { value: "60" } });
-    expect(screen.getByTestId("loc").textContent).not.toContain("min=60");   // a draft until Apply
-    fireEvent.click(screen.getByRole("button", { name: "Apply filters" }));
-    expect(screen.getByTestId("loc").textContent).toContain("min=60");
-    expect(screen.getByText("Score 60 to ∞")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /High Risk part/ }));
-    expect(screen.getByTestId("loc").textContent).toContain("risk_min=70");
+    expect(within(bar).getByRole("button", { name: "Remove Label: Strong" })).toBeTruthy();
+    // task #656: a preset keeps the other filters (it was a fresh screen that dropped all but the plan)
+    fireEvent.click(within(bar).getByRole("button", { name: "High Risk part" }));
+    expect(screen.getByTestId("loc").textContent).toContain("risk_min=70"); expect(screen.getByTestId("loc").textContent).toContain("labels=Strong");
+    expect(within(bar).getByRole("button", { name: "High Risk part" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.getByTestId("loc").textContent).toContain("page=2");
-    fireEvent.click(screen.getAllByRole("button", { name: "Clear all" })[0]);
+    fireEvent.click(within(bar).getByRole("button", { name: "Reset" }));
     expect(screen.getByTestId("loc").textContent).toBe("");
     expect(screen.getByRole("button", { name: /Download CSV/ })).toBeTruthy();
     const compare = screen.getByRole("button", { name: /Compare/ }) as HTMLButtonElement;
@@ -186,32 +191,28 @@ describe("screener", () => {
     fireEvent.click(screen.getByLabelText(/^Compare Fund 1, /)); fireEvent.click(screen.getByLabelText(/^Compare Fund 2, /));   // task #624 (MF-28): the plan is named
     expect(compare.disabled).toBe(false);
   });
-  it("groups the filters: collapse, active badge, Min and Max enabled by the tick, same address as before", async () => {
+  // Task #656: the side panel's groups (collapse, "1 active" badges) became the bar; an address from before still opens the same screen, each filter a pill,
+  // the More filters count says how many of its filters are on, and every control writes the same address keys as before.
+  it("an address from before opens the same filters on the bar, each as a pill, with the same address keys", async () => {
     setup(); wrap(<FundScoreScreenerPage />, "/fund-score-screener?labels=Strong&cost_min=70&plan=Regular&sub=large-cap&full=1");
     await screen.findByText("Fund 1");
-    const ids: Record<string, string> = { "Fund label": "label", "Component scores": "score", Plan: "plan", Category: "category", Status: "status" };
-    const head = (t: string) => document.querySelector(`[data-fgx=${ids[t]}] .fgx-hb`) as HTMLButtonElement;
-    expect(head("Fund label").textContent).toMatch(/1 active/);
-    expect(head("Component scores").textContent).toMatch(/1 active/);
-    expect(head("Plan").textContent).toMatch(/1 active/);
-    expect(head("Category").textContent).toMatch(/1 active/);
-    expect(head("Status").textContent).not.toMatch(/active/);
-    expect(head("Component scores").getAttribute("aria-expanded")).toBe("true");
-    fireEvent.click(head("Fund label"));
-    expect(head("Fund label").getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(head("Fund label"));
-    expect(head("Fund label").getAttribute("aria-expanded")).toBe("true");
-    const risk = screen.getByRole("group", { name: "Risk, band" });
-    fireEvent.click(within(risk).getByRole("button", { name: "Risk: Strong" }));
-    fireEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    const bar = screen.getByRole("region", { name: "Filters" });
+    const pills = within(bar).getAllByRole("button", { name: /^Remove / }).map((b) => b.getAttribute("aria-label"));
+    expect(pills).toEqual(["Remove Label: Strong", "Remove Large Cap", "Remove Plan: Regular", "Remove Cost: Strong", "Remove Full data only"]);
+    expect(within(bar).getByRole("button", { name: /More filters/ }).textContent).toMatch(/2/);    // Cost and Only funds with full data
+    expect(within(within(bar).getByRole("group", { name: "Plan" })).getByRole("button", { name: "Regular" }).getAttribute("aria-pressed")).toBe("true");
+    const more = within(bar).getByRole("button", { name: /More filters/ });
+    if (more.getAttribute("aria-expanded") !== "true") fireEvent.click(more);
+    const panel = screen.getByRole("group", { name: "More filters" });
+    fireEvent.click(within(within(panel).getByRole("group", { name: "Risk" })).getByRole("button", { name: "Strong" }));
     const loc = screen.getByTestId("loc").textContent!;
     expect(loc).toContain("risk_min=70"); expect(loc).toContain("cost_min=70"); expect(loc).toContain("plan=Regular"); expect(loc).toContain("sub=large-cap"); expect(loc).toContain("full=1"); expect(loc).toContain("labels=Strong");
-    fireEvent.click(within(risk).getByRole("button", { name: "Risk: Strong" }));
-    fireEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    fireEvent.click(within(within(panel).getByRole("group", { name: "Risk" })).getByRole("button", { name: "Any" }));
     expect(screen.getByTestId("loc").textContent).not.toContain("risk_min");
-    expect(screen.getByRole("button", { name: /Active filters: 5/ })).toBeTruthy();
-    fireEvent.click(screen.getByLabelText("Only funds with full data"));
+    fireEvent.click(within(panel).getByLabelText("Only funds with full data"));
     expect(screen.getByTestId("loc").textContent).not.toContain("full=1");
+    fireEvent.click(within(bar).getByRole("button", { name: "Remove Large Cap" }));
+    expect(screen.getByTestId("loc").textContent).not.toContain("sub=");
   });
   // Task #542, item 37 (M37, 5 Dec 2026): "The fund house sits in a narrow column beside each name ("Aditya Birla Sun Life" wraps over three lines). Put it
   // under the fund name in small text." The fund list's flex row on .mf-table th.mf-name (mf.css) reached this table and laid the house beside the name.

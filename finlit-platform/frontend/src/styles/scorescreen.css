@@ -272,3 +272,7 @@
 .sx-ex .sxe-t th, .sx-ex .sxe-t td { overflow: hidden; text-overflow: ellipsis; }
 .sx-ex .sxe-t td:first-child .co, .sx-ex .sxe-t td:first-child .co > span { display: block; min-width: 0; }
 .sx-ex .sxe-t td:first-child b, .sx-ex .sxe-t td:first-child small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+/* task #656: the filters are the shared bar above the table, so the results card is the full width (it sat beside the left filter panel) */
+.scr-wrap > .fbar { margin: 0 0 16px; }
+.scr-main.scr-full { width: 100%; min-width: 0; }
+.scr-main.scr-full > .sx-bulk { justify-content: space-between; }
