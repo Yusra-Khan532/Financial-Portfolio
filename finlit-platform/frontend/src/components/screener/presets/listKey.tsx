@@ -27,6 +27,9 @@ export const SHORT_LABEL: Record<string, string> = {
   "Since it joined": "Gain", "Screen it came from": "Came from", "Down from 52-week high": "From high", "3-month return": "3 months", "6-month return": "6 months", "1-year return": "1 year",
   "Market cap (Rs Cr)": "Market cap", "Market cap (₹ Cr)": "Market cap", "Rating status": "Status", "Prism before": "Prism before", "Score change": "Score change",
   "Short-term view score": "Short term", "Long-term view score": "Long term", "3-month return against the sector median (points)": "Vs sector",
+  // task #659 (item 31, 09-s3): every header 14 characters or less; the full name stays behind the header's title
+  "Fall to the low": "Fall to low", "Volume on that day, recent 25 sessions": "Volume, day", "Industry ranks climbed in 4 weeks": "Ranks climbed",
+  "Place in its industry by 6-month return": "Place in ind.",
 };
 /** The header a column shows: its short name when it has one, else its own label. */
 export const shortLabel = (label: string): string => SHORT_LABEL[label] ?? label;
@@ -35,7 +38,7 @@ export const wraps = (label: string): boolean => label.length > 12;
 
 /** Long text cells wrap inside a set width (C13): Setup or pattern 170–200 px; Sub-theme, Came from, Industry 120–170 px; Pulse 90–120 px; Fundamentals up to 140 px. */
 export const WIDTH_CLASS: Record<string, string> = {
-  ar_setups: "fl-w-setup", sr_setups: "fl-w-setup", sub_theme: "fl-w-mid", screen: "fl-w-mid", cls_industry: "fl-w-mid", sr_industry: "fl-w-mid", sr_pulse: "fl-w-pulse", sr_rotation: "fl-w-pulse", sr_peer: "fl-w-pulse", ar_fund: "fl-w-fund", ar_on: "fl-w-on",
+  ar_setups: "fl-w-setup", sr_setups: "fl-w-setup", sub_theme: "fl-w-mid", screen: "fl-w-mid", cls_industry: "fl-w-mid", sr_industry: "fl-w-mid", sr_pulse: "fl-w-pulse", sr_rotation: "fl-w-wrap", sr_peer: "fl-w-wrap", ar_fund: "fl-w-fund", ar_on: "fl-w-on",
 };
 
 // ---------- the result verdict (RULE-CHANGES: the Results page's verdict and colours) ----------

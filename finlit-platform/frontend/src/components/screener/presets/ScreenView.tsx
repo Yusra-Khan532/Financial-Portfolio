@@ -48,7 +48,7 @@ import { OPT_COLS, SECTOR_KEYS, optOfKey, toggleOpt, toggleShow, useScreenCols, 
 import { afterDot, capFirst } from "../../../lib/dots";
 import { AR_FOOTER, AR_GROUP, AR_LIST_INFO, AR_ON_FULL, PTS_KEYS, WIDTH_CLASS, arFund, arSummary, fromHighText, isAllRounder, keySpec, onText, ptsText, setupsText, shortLabel, verdictCell, wraps, type KeySpec } from "./listKey";
 import { pillarsOpen, usePillars } from "../../../lib/screenCols";
-import { barFromParams, pageFromParams, sortFromParams, stateParams, type HistorySession, type ScreenPart } from "../../../lib/presets";
+import { barFromParams, barParams, pageFromParams, sortFromParams, stateParams, type HistorySession, type ScreenPart } from "../../../lib/presets";
 import { useSearchParams } from "react-router";
 import "../../../styles/adv659.css";
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
@@ -159,6 +159,12 @@ const GAINER_ORDER = ["since", "screen", "joined", "stillOn"];
 export function gainersColumns(cols: PresetColumn[]): PresetColumn[] {
   const first = GAINER_ORDER.map((k) => cols.find((c) => c.key === k)).filter((c): c is PresetColumn => !!c);
   return [...first, ...cols.filter((c) => !GAINER_ORDER.includes(c.key))];
+}
+/** Task #659 (B7, B10): Save screen shows once something changed, and says on the page why it is off. The account's saved screens
+ *  (PUT /api/me/screens) hold the Stock screener's filters only (no ready-made list, none of this page's filters), so there is nothing to save to yet. */
+export const SAVE_OFF = "Save screen is not open on this page yet. The page address keeps your filters, sort and page, so a bookmark brings them back.";
+export function SaveScreenOff() {
+  return <span className="fl-save"><button type="button" className="psx3-ddb" disabled aria-describedby="fl-save-why">Save screen</button><span id="fl-save-why" className="fl-save-why">{SAVE_OFF}</span></span>;
 }
 /** "11 Dec" for a stored day; "Left 5 Dec" for a Still on it that names an ISO day. */
 const dayWords = (v: unknown): string | null => (typeof v === "string" ? v.replace(/(\d{4}-\d{2}-\d{2})/g, (m) => day(m)) : null);
@@ -728,6 +734,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
             <button type="button" className="psx3-ddb" onClick={() => setExpand(true)} title="The whole list over the window"><Icon name="expand" /> Expand</button>
             {!allRounder && <ColumnsButton sections={sections} added={added} onReset={resetSc} changed={scChanged} />}
           </span>}
+          {(barParams(bar).length > 0 || !!sort || scChanged) && <SaveScreenOff />}
         </div>)}
       {!p1On && (banded || d?.facets) && <FilterChips f={{ bar, set: setBar }} />}
       {!p1On && !!d?.industryBoard?.length && <IndustryBoard board={d.industryBoard} on={bar.ind?.slug ?? null}

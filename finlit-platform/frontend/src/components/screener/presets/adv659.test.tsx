@@ -18,9 +18,11 @@ import { ScreensStrip, cardCols } from "./ScreensStrip";
 import { useOpenFirstList, usePresetRoute } from "./usePresetRoute";
 import { ColumnsButton } from "./ColumnsPanel";
 import { PsxInfo } from "./PsxInfo";
-import { CHECKED_AGAIN, noMatch, screenDefaults } from "./ScreenView";
-import { AR_FOOTER, AR_LIST_INFO, VerdictBadge, arFund, fromHighText, keySpec, onText, setupsText, shortLabel, verdictCell, wraps } from "./listKey";
-import { headingWraps } from "./screenTable";
+import { CHECKED_AGAIN, SAVE_OFF, noMatch, screenDefaults } from "./ScreenView";
+import { AR_FOOTER, AR_LIST_INFO, KEY_HEADER, VerdictBadge, arFund, fromHighText, keySpec, onText, setupsText, shortLabel, verdictCell, wraps } from "./listKey";
+import { FIT_TIGHT, attachScreenTable, headingWraps } from "./screenTable";
+import { NOTE_UP, placeNote } from "../../../lib/notePlace";
+import { P1Info } from "../../../p1/track/Info";
 import { RANGE_ERROR, rangeOk } from "./AdvScreenFilters";
 import { useOutside } from "../../../lib/outside";
 import { NO_BAR, barFromParams, presetParams, sortFromParams, sortPresetRows, stateParams, pageFromParams, type PresetColumn, type PresetRow } from "../../../lib/presets";
@@ -424,6 +426,97 @@ describe("F29: the link keeps screen, view, date, filters, sort and page", () =>
     fireEvent.click(screen.getByRole("button", { name: "Charts" }));
     await act(async () => undefined);
     expect(loc().get("view")).toBe("charts");
+  });
+});
+
+describe("C13: a table that would scroll sideways at the desktop is drawn tight", () => {
+  const boxOf = (natural: number, tight: number, width: number) => {
+    const mark = document.createElement("div"), box = document.createElement("div");
+    box.innerHTML = '<table class="psx3-t psx3-one"><thead><tr class="psx3-c"><th><button>Close</button></th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>';
+    mark.appendChild(box); document.body.appendChild(mark);
+    Object.defineProperty(box, "clientWidth", { get: () => width });
+    Object.defineProperty(box, "scrollWidth", { get: () => Math.max(width, mark.classList.contains(FIT_TIGHT) ? tight : natural) });
+    return { mark, box };
+  };
+  it("sets fl-tight when the columns are wider than the box, and keeps it while tight fits", () => {
+    const { mark, box } = boxOf(1300, 1200, 1230);
+    const off = attachScreenTable(box, mark);
+    expect(mark.classList.contains(FIT_TIGHT)).toBe(true);
+    off(); mark.remove();
+  });
+  it("leaves a table that fits as it is", () => {
+    const { mark, box } = boxOf(1100, 1000, 1230);
+    const off = attachScreenTable(box, mark);
+    expect(mark.classList.contains(FIT_TIGHT)).toBe(false);
+    off(); mark.remove();
+  });
+  it("the stylesheet: tight puts the sort arrow under its one-line label, and plain text cells wrap", () => {
+    const css = readFileSync(join(process.cwd(), "src/styles/adv659.css"), "utf8");
+    expect(css).toMatch(/\.fl-tight table\.psx3-t\.psx3-one thead tr\.psx3-c th button\[aria-label\^="Sort by"\] \{ width: min-content; flex-wrap: wrap;/);
+    expect(css).toMatch(/td\.fl-w-mid \{ min-width: 120px; max-width: 170px;/);
+    expect(css).toMatch(/td\.fl-w-pulse \{ min-width: 90px; max-width: 120px;/);
+    expect(css).toMatch(/td\.fl-w-setup \{ min-width: 170px; max-width: 200px;/);
+  });
+});
+
+describe("31 and 09-s3: short headers", () => {
+  it("every column of every list (the backend registry, e2e/presets659.json) and every key header is 14 characters or less; the pack's own words excepted", () => {
+    const F = JSON.parse(readFileSync(join(process.cwd(), "e2e/presets659.json"), "utf8")) as { std: string[][]; groups: { lists: { cols: (number | string[])[] }[] }[] };
+    const labels = new Set<string>([...F.std.map((c) => c[1]), ...F.groups.flatMap((g) => g.lists.flatMap((l) => l.cols.filter((c): c is string[] => Array.isArray(c)).map((c) => c[1])))]);
+    const PACK = new Set(["Prism Fundamental", "Setup or pattern"]);
+    const long = [...labels].map(shortLabel).filter((t) => !PACK.has(t) && t.length > 14);
+    expect(long).toEqual([]);
+    expect(Object.values(KEY_HEADER).map((k) => k.header).filter((t) => t.length > 14)).toEqual([]);
+  });
+});
+
+describe("09-ph1, 09-s36: an i's note opens on screen", () => {
+  const rect = (l: number, t: number, w: number, h: number) => ({ left: l, top: t, right: l + w, bottom: t + h, width: w, height: h, x: l, y: t, toJSON: () => ({}) }) as DOMRect;
+  it("near the bottom of the window it opens above its i; near the right edge it moves in 8 px from it", () => {
+    const anchor = document.createElement("button"), note = document.createElement("span");
+    note.style.position = "absolute"; document.body.append(anchor, note);
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 900 });
+    anchor.getBoundingClientRect = () => rect(1300, 800, 18, 18);
+    note.getBoundingClientRect = () => (note.classList.contains(NOTE_UP) ? rect(1200, 600, 260, 190) : rect(1200, 830, 260, 190));
+    const out = placeNote(note, anchor);
+    expect(out.up).toBe(true);
+    expect(note.classList.contains(NOTE_UP)).toBe(true);
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    expect(out.dx).toBe(vw - 8 - 1460);
+    expect(note.style.marginLeft).toBe(`${vw - 8 - 1460}px`);
+    anchor.remove(); note.remove();
+  });
+  it("a phone's bottom sheet (position fixed) is left as it is", () => {
+    const anchor = document.createElement("button"), note = document.createElement("span");
+    note.style.position = "fixed"; document.body.append(anchor, note);
+    expect(placeNote(note, anchor)).toEqual({ up: false, dx: 0 });
+    anchor.remove(); note.remove();
+  });
+  it("a click that comes with the hover that opened the note pins it open (it used to close it at once)", async () => {
+    render(<P1Info label="the broad market line">How the typical NSE stock is doing.</P1Info>);
+    const b = screen.getByRole("button", { name: "About the broad market line" });
+    fireEvent.pointerEnter(b, { pointerType: "mouse" }); fireEvent.click(b);
+    await act(async () => undefined);
+    expect(screen.getByRole("note").textContent).toBe("How the typical NSE stock is doing.");
+    expect(b.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(b);
+    expect(screen.queryByRole("note")).toBeNull();
+  });
+});
+
+describe("B7, B10: Save screen", () => {
+  it("is not there on a list as it opens", async () => {
+    await openList("?preset=momentum-leaders");
+    expect(screen.queryByRole("button", { name: "Save screen" })).toBeNull();
+  });
+  it("shows once a filter or a sort is on, off, with the reason on the page (not only on hover)", async () => {
+    await openList("?preset=momentum-leaders&size=Large&sort=price.asc");
+    const b = screen.getByRole("button", { name: "Save screen" }) as HTMLButtonElement;
+    expect(b.disabled).toBe(true);
+    const why = document.getElementById(b.getAttribute("aria-describedby")!)!;
+    expect(why.textContent).toBe(SAVE_OFF);
+    expect(why.closest(".psx3-tools")).not.toBeNull();
+    expect(SAVE_OFF).not.toMatch(/\b(buy|sell|hold|target|best)\b/i);
   });
 });
 

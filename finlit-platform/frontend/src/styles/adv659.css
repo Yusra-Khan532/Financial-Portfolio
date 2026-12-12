@@ -27,6 +27,15 @@
 .fl-cp-reset { min-height: 32px; padding: 0 10px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; }
 .fl-cp-reset:disabled { opacity: .55; cursor: default; }
 
+/* B7, B10: Save screen, after something changed; off, with the reason beside it on the page */
+.psx3-tools .fl-save { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.psx3-tools .fl-save button:disabled { opacity: .55; cursor: default; }
+.psx3-tools .fl-save-why { font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); max-width: 32em; }
+
+/* 09-ph1: an i's note near the bottom of the window opens above its i (lib/notePlace.ts) */
+.psx-ib .psx-ip.psx-ip-up { top: auto; bottom: 26px; }
+.p1-root .p1-ib .p1-ip.psx-ip-up { top: auto; bottom: 30px; }
+
 /* ---------- C. Table ---------- */
 /* C11: only a label longer than 12 characters wraps, at a narrow width */
 .psx-screen table.psx3-t thead tr.psx3-c th button.psx3-hw,
@@ -36,8 +45,9 @@
 .psx-screen table.psx3-t tbody td.psx3-c-screen, .psx-screen table.psx3-t tbody td.psx3-c-list, .psx-screen table.psx3-t tbody td.psx3-c-tech { background-image: none; }
 /* C13: long text cells wrap inside their width */
 .psx-screen table.psx3-t td.fl-w-setup { min-width: 170px; max-width: 200px; white-space: normal; }
-.psx-screen table.psx3-t td.fl-w-mid { min-width: 104px; max-width: 150px; white-space: normal; }
-.psx-screen table.psx3-t td.fl-w-pulse { min-width: 84px; max-width: 104px; white-space: normal; }
+.psx-screen table.psx3-t td.fl-w-mid { min-width: 120px; max-width: 170px; white-space: normal; }
+.psx-screen table.psx3-t td.fl-w-pulse { min-width: 90px; max-width: 120px; white-space: normal; }
+.psx-screen table.psx3-t td.fl-w-wrap { white-space: normal; }
 .psx-screen table.psx3-t td.fl-w-fund { max-width: 140px; white-space: normal; }
 .psx-screen table.psx3-t td.fl-w-on { white-space: nowrap; }
 .psx-screen table.psx3-t td :is(.fl-arf, .fl-aro) small, .psx-screen table.psx3-t td.fl-arf small, .psx-screen table.psx3-t td.fl-aro small { display: block; font: 500 var(--fs-12)/1.3 var(--sans); color: var(--muted); }
@@ -62,6 +72,26 @@
   .psx-screen table.psx3-t.psx3-one td.fl-gs:not(.psx3-c-price) { white-space: normal; }
   .psx-screen table.psx3-t.psx3-one td .psx3-since { display: block; margin-left: 0; white-space: normal; }
   .psx-screen table.psx3-t.psx3-one th.fl-pf .fl-from { white-space: normal; }
+  /* C13: what sets each column's narrowest width. A wrapping header takes its narrowest width (a table sizes an inline button at its widest
+     otherwise); a label stays on one line and its i goes under it; a group name wraps; the score badge and the trend words wrap. */
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th button.psx3-hw { width: min-content; min-width: 0; }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th { white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th button { letter-spacing: 0; }
+  .psx-screen table.psx3-t.psx3-one tbody .sbx { flex-wrap: wrap; white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one td.fl-trc .fl-tl { max-width: 88px; }
+  .psx-screen table.psx3-t.psx3-one :is(td, th).psx3-co { width: 140px; min-width: 140px; max-width: 140px; }
+  .psx-screen table.psx3-t.psx3-one td.fl-trc .fl-tl { display: inline-block; }
+  .psx-screen table.psx3-t.psx3-one tbody td.psx-a-left:not(.psx3-co):not(.psx-stock) { white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one tbody :is(.psx3-rot, .psx3-pls) { white-space: normal; border-radius: var(--r-ctl); }
+  .psx-screen table.psx3-t.psx3-one tbody .psx3-sr small, .psx-screen table.psx3-t.psx3-one tbody .psx-bench { white-space: normal; }
+  .psx-screen table.psx3-t.psx3-one thead tr.psx3-g th { padding-left: 6px; padding-right: 6px; letter-spacing: .02em; white-space: normal; }
+  /* C13: a table that would still scroll sideways is drawn tight (screenTable.ts sets fl-tight on its box): the label stays on one line and its sort
+     arrow goes under it; the cells pad less */
+  .fl-tight table.psx3-t.psx3-one thead tr.psx3-c th button[aria-label^="Sort by"] { width: min-content; flex-wrap: wrap; row-gap: 0; }
+  .fl-tight table.psx3-t.psx3-one thead tr.psx3-c th.psx-a-right button[aria-label^="Sort by"] { justify-content: flex-end; }
+  .fl-tight table.psx3-t.psx3-one thead tr.psx3-c th:not(.psx-n):not(.psx-sel) { padding-left: 3px; padding-right: 3px; }
+  .fl-tight table.psx3-t.psx3-one tbody tr td:not(.psx-n):not(.psx-sel) { padding-left: 3px; padding-right: 3px; }
+  .fl-tight table.psx3-t.psx3-one :is(td, th).psx3-co { width: 124px; min-width: 124px; max-width: 124px; }
 }
 /* the All-rounders cells wrap inside their widths (a cell's max-width does not bind a table column, so the content carries it) */
 .psx-screen table.psx3-t td:is(.fl-arf, .fl-ars, .fl-aro) { white-space: normal; }
@@ -130,6 +160,9 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
   .p1-root.p1lc[data-p1="chart"] .p1lc-row .p1m-mk { grid-column: 2 / -1; }
   .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-hr { display: contents; }
   .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-lab { max-width: none; min-width: 0; text-align: right; }
+  /* 09-s3: "Close · day" takes two lines in its 66 px column rather than running under COMPANY or being cut */
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-cd { white-space: normal; text-align: right; line-height: 1.2; min-width: 0; }
+  .p1-root.p1lc[data-p1="chart"] .p1lc-h .p1m-co { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .p1-root.p1lc[data-p1="chart"] .p1lc-row .p1m-sc { justify-content: flex-end; }
   .p1-root.p1lc[data-p1="chart"] .p1m-sc .fl-k2, .psx-lc-f .fl-k2 { display: none; }
   .p1-root.p1lc[data-p1="chart"] .p1m-nm b { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
@@ -143,7 +176,7 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
   .sx-root .psx3-ddp, .sx-root .fl-cp { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important;
     width: auto !important; max-width: none !important; max-height: 72vh; overflow: auto; border-radius: var(--r-card) var(--r-card) 0 0; z-index: 60; box-shadow: 0 -8px 30px var(--ui-a659-rgba7); }
   .sx-root .psx3-ddp :is(label, button, li), .sx-root .fl-cp :is(label, button, li) { min-height: 44px; }
-  .sx-root .psx-screen .psx-ip, .sx-root .psx3-tools .psx-ip { position: fixed !important; transform: none !important; width: auto !important; left: 8px !important; right: 8px !important; bottom: 8px !important; top: auto !important; max-width: none !important; z-index: 60; }
+  .sx-root .psx-ip, .sx-root .p1-root .p1-ip { position: fixed !important; transform: none !important; width: auto !important; left: 8px !important; right: 8px !important; bottom: 8px !important; top: auto !important; max-width: none !important; z-index: 60; }
 }
 
 /* ---------- E. Charts view: 1 or 2 cards a row on a phone come from chartpanel.css (2 a row to 560 px, then 1) ---------- */
