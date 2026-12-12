@@ -11,9 +11,9 @@
 
 | # | What | When | Time |
 |---|---|---|---|
-| P3 | Cloudflare: AI crawlers and bots not blocked at the edge | First | 20 min |
-| P1 | Google Search Console: full baseline | Now | 30 min |
-| P2 | Bing Webmaster Tools: full baseline | Now | 20 min |
+| P3 | Cloudflare: AI crawlers and bots not blocked at the edge | Done 13 Dec 2026 | 20 min |
+| P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
+| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | **Next** (its Site Scan step only 21:30–23:00 IST) | 30 min |
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
 | P9 | AI answers panel: the baseline | Now (can be split over days) | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Any time | 15 min |
@@ -86,37 +86,81 @@ FINAL REPORT (paste-ready, plain text):
 
 ## P2. Bing Webmaster Tools: full baseline
 
+*Sharpened on 13 Dec 2026 with what P3 (Cloudflare) and P1 (Search Console) showed:*
+- the account step imports from Search Console when the site is missing;
+- addresses Google has not indexed are submitted to Bing directly;
+- the 404 and 5xx examples are copied, to check tasks #681 and #682;
+- the new `robots.txt` rules are tested as Bingbot;
+- backlinks are read, since Google showed only 4 linking sites;
+- crawl control is recorded.
+
 ```
-You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Microsoft account that owns FinLit in Bing Webmaster Tools.
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Microsoft account that should own FinLit in Bing Webmaster Tools.
 
 RULES (follow all of them):
 1. Read and report first. Change only what this prompt lists, and show me each change before saving it.
-2. Never delete anything.
+2. Never delete anything. Never remove a user, a sitemap or a site.
 3. Never type or paste passwords, login codes, card numbers or API keys, and never put them in your report. When a login or code appears, stop and let me do it.
 4. Never invent numbers. Copy them as shown, with the date range.
 5. Keep a numbered log. End with the FINAL REPORT exactly as asked.
 
-1. Open https://www.bing.com/webmasters and choose the site https://finlitventures.com/.
-2. SITEMAPS: record each sitemap with status, last crawled and URLs discovered. If it shows an error, submit https://finlitventures.com/sitemap.xml again and record the result.
-3. SEARCH PERFORMANCE, the longest range offered: total clicks, impressions, CTR, average position; top 25 queries; top 25 pages.
-4. AI PERFORMANCE (it may be under Search performance; it may say beta): the longest range offered. Record total citations, cited pages, the top grounding queries and top cited pages, and any newer views shown (for example citation share, intents, topics). If there is an Export button, export to a file and tell me the file name. On 27 Nov 2026 it showed 0 citations.
-5. URL INSPECTION for https://finlitventures.com/, https://finlitventures.com/stocks/TCS and https://finlitventures.com/sip-calculator: indexed or not, and why.
-6. SITE EXPLORER: the number of pages Bing knows, and any errors by folder.
-7. SITE SCAN: only if the time now is between 21:30 and 23:00 India time, start a new scan of https://finlitventures.com limited to 500 pages, named "FinLit Dec 2026". Otherwise do not start it; tell me to run this step in that window. If a finished scan exists, record its top 15 issues with counts.
-8. RECOMMENDATIONS (SEO): copy every item with its count.
-9. INDEXNOW: record what the page shows. Do not create a key; FinLit's developer adds it in the code.
-10. USERS (Settings > User management): list each user and their role. Ask me which email address to add as Administrator, and add only that one. (On 27 Nov the Search Console owner's account could not sign in here, so the founder needs his own access.)
-11. Look for any setting about Copilot or AI answers using the site's content. Do not change it; record what it says.
+1. Open https://www.bing.com/webmasters. If https://finlitventures.com/ is in the site list, choose it. If it is not, choose "Import" from Google Search Console, let me sign in to Google myself, and import only finlitventures.com (nothing else). Record which way it went.
+2. SITEMAPS: record each sitemap with its status, last crawled date and URLs discovered. If one shows an error, submit https://finlitventures.com/sitemap.xml again and record the result. (Google read 8,942 addresses from it on 13 Dec 2026.)
+3. SEARCH PERFORMANCE, the longest range offered: total clicks, impressions, CTR and average position; the top 25 queries; the top 25 pages; the split by country if it is shown.
+4. AI PERFORMANCE (it may be under Search performance and may say beta), the longest range offered: total citations, cited pages, the top grounding queries, the top cited pages, and any other views shown (for example citation share, intents, topics). If there is an Export button, export to a file and tell me the file name. On 27 Nov 2026 it showed 0 citations.
+5. URL INSPECTION, one at a time: https://finlitventures.com/, https://finlitventures.com/stocks/TCS, https://finlitventures.com/sip-calculator, https://finlitventures.com/glossary and https://finlitventures.com/companies. For each: indexed or not, the reason, the last crawl date, and any issue listed.
+6. URL SUBMISSION (it may be called "Submit URLs"): record the daily quota shown. Then show me this list and, once I say yes, submit it (14 addresses; Google has not indexed some of them yet):
+   https://finlitventures.com/
+   https://finlitventures.com/screener
+   https://finlitventures.com/compare
+   https://finlitventures.com/dcf
+   https://finlitventures.com/funds
+   https://finlitventures.com/etfs
+   https://finlitventures.com/glossary
+   https://finlitventures.com/sectors
+   https://finlitventures.com/companies
+   https://finlitventures.com/ipo
+   https://finlitventures.com/blog
+   https://finlitventures.com/about
+   https://finlitventures.com/sip-calculator
+   https://finlitventures.com/learn
+   If the quota is smaller than 14, submit the first ones up to the quota and list the rest for tomorrow. Record what was accepted.
+7. SITE EXPLORER: the number of pages Bing knows and any errors by folder. Then filter by HTTP status: for "404" and for "5xx" (or "Server error"), copy up to 10 example addresses each, with their dates.
+8. ROBOTS.TXT TESTER (it may be under Tools or Diagnostics): load the live https://finlitventures.com/robots.txt.
+   a. If it contains the line "Disallow: /version.json", test each address below as Bingbot and record Allowed or Blocked:
+      / (expected Allowed)
+      /stocks/TCS (expected Allowed)
+      /sip-calculator (expected Allowed)
+      /compare (expected Allowed)
+      /dcf (expected Allowed)
+      /compare?c=TCS,INFY (expected Blocked)
+      /version.json (expected Blocked)
+      /research/stress-lab/KRBL (expected Blocked)
+      /funds/compare?ids=1,2 (expected Blocked)
+      /account (expected Blocked)
+   b. If the line is not there yet, write "robots.txt not updated yet" and skip the tests.
+   c. Report any result that differs from the expected one, word for word.
+9. CRAWL CONTROL (it may be under Configuration): record the crawl rate setting and the hours shown. Do not change it.
+10. BACKLINKS: the number of linking domains and of backlinks; the top 20 linking sites with the FinLit page each links to. (Google listed only 4 linking sites on 13 Dec 2026.)
+11. SITE SCAN: only if the time now is between 21:30 and 23:00 India time, start a new scan of https://finlitventures.com limited to 500 pages, named "FinLit Dec 2026". Otherwise do not start it, and tell me to run this step in that window. If a finished scan exists, record its top 15 issues with counts.
+12. RECOMMENDATIONS (SEO): copy every item with its count and up to 3 example addresses each.
+13. INDEXNOW: record what the page shows. Do not create a key; FinLit's developer adds it in the code (stage S4).
+14. USERS (Settings > User management): list each user and their role. Ask me which email addresses to add as Administrator, and add only the ones I give you.
+15. Look for any setting about Copilot or AI answers using the site's content. Do not change it; record what it says. It must stay allowed: FinLit wants to be cited.
 
 FINAL REPORT (paste-ready, plain text):
-- Date and time of this check.
+- Date and time of this check, and how the site was reached (already listed, or imported).
 - Sitemaps: status lines.
-- Search performance: totals, top 25 queries, top 25 pages.
+- Search performance: totals, top 25 queries, top 25 pages, countries.
 - AI Performance: totals, top grounding queries, top cited pages, other views; export file name.
 - URL Inspection: one line per address.
-- Site Explorer totals and errors.
+- URL Submission: quota; the addresses accepted; any left for tomorrow.
+- Site Explorer: totals, errors by folder, the 404 and 5xx examples with dates.
+- Robots.txt tester: one line per address (Allowed or Blocked), or "robots.txt not updated yet".
+- Crawl control setting.
+- Backlinks: totals and the top 20 linking sites.
 - Site Scan: started yes/no, or its top 15 issues.
-- Recommendations list.
+- Recommendations list with examples.
 - IndexNow page text.
 - Users: names and roles only; who was added.
 - Copilot / AI setting text.
@@ -520,9 +564,12 @@ RULES: read only; change nothing; never put passwords or codes in the report; co
    b. The Generative AI / AI features report, last 28 days: impressions, clicks, CTR; top 5 pages.
    c. Indexing > Pages: indexed, not indexed, and the top 5 reasons with counts.
    d. Core Web Vitals: mobile and desktop poor / needs improvement / good counts.
+   e. Settings > Crawl stats, last 90 days: total requests, the 404 and 5xx shares, and the split by file type (JSON and JavaScript). After 13 Dec 2026 the 404 share should fall (task #682, old build files kept) and JSON's share too (task #681).
+   f. Indexing > Pages: the "Blocked by robots.txt", "Excluded by 'noindex' tag" and "Alternate page with proper canonical tag" counts (task #681 moves the second and third into the first).
 2. Bing Webmaster Tools, site finlitventures.com:
    a. Search performance, last month: clicks, impressions.
    b. AI Performance, last month: citations, cited pages, top 10 grounding queries.
+   c. Site Explorer: the number of 404 and 5xx addresses.
 3. Cloudflare, zone finlitventures.com, AI Crawl Control, last 30 days: requests per crawler (allowed and blocked).
 4. Quick panel: ask questions 1, 2, 3, 4, 9, 12 and 20 of FinLit's panel in ChatGPT (search on), Gemini, Perplexity and Google (AI Overview), a new chat each time:
    1 What are the best investing research and guidance platforms in India?

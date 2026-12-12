@@ -59,14 +59,14 @@ Each point was checked against the sources listed at the end; where sources disa
 |---|---|
 | `robots.txt`: private areas closed; AI crawlers (26 names, incl. OAI-SearchBot, Claude-SearchBot, PerplexityBot, Google-Extended) allowed on public pages, kept out of `/api/` and `/prism` | Done (checked 12 Dec) |
 | Cloudflare's own AI-crawler settings agree with `robots.txt` (nothing blocked at the edge) | Done 13 Dec (P3): 36 crawlers, none blocked; Bot Preference Sync left on, because the served `robots.txt` is unchanged (measured) |
-| Sitemap: 8,947 addresses, listed in `robots.txt`, submitted to Google and Bing | Done; Google's "0 discovered, last read 2022" oddity re-checked in **P1** |
+| Sitemap: 8,947 addresses, listed in `robots.txt`, submitted to Google and Bing | Done; **P1 (13 Dec 2026): Success, 8,942 discovered** |
 | Real `lastmod` dates, a sitemap index, IndexNow pings for changed addresses only | S4 |
 | Duplicate heads on industry, ETF, superinvestor, timeline and Prism pages | S2 |
 | Made-up addresses answering 200 (soft 404) | S2 |
 | `app.finlitventures.com` serving the whole site | Founder decision (301 or keep), then S-stage |
 | Canonicals, real 404s, HTTPS, HSTS, www to apex | Done |
-| Google's view of each page type (URL Inspection: indexed? Google's chosen canonical?) | **P1** |
-| Google's crawl health (crawl stats, response codes, host status) | **P1** |
+| Google's view of each page type (URL Inspection: indexed? Google's chosen canonical?) | **P1, done 13 Dec 2026** (`/sip-calculator` not indexed yet: the founder asks for indexing) |
+| Google's crawl health (crawl stats, response codes, host status) | **P1, done 13 Dec 2026**; follow-ups task #681 (crawl waste) and #682 (old build files) |
 | Bing's crawl and index view; Bing Site Scan | **P2** |
 | Weekly live audit of all of the above | Done (`seo-audit.yml`, first run 12 Dec) |
 
@@ -160,7 +160,7 @@ Each point was checked against the sources listed at the end; where sources disa
 ### J. Measurement
 | Item | Status |
 |---|---|
-| Search Console (Domain property, sitemap) | Done 27 Nov; full baseline **P1** |
+| Search Console (Domain property, sitemap) | Done 27 Nov; full baseline **P1, done 13 Dec 2026** (PROGRESS.md measurements log) |
 | Bing Webmaster (AI Performance: 0 citations on 27 Nov) | Done 27 Nov; full baseline **P2** |
 | Own cookie-free visit counter (Console > Visitors) | Done |
 | GA4 after consent (owner's "both, in two steps") | **P8** makes the property and links Search Console; the consent banner and CSP change are a later stage |
