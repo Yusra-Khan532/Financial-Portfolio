@@ -100,3 +100,7 @@
 /* task #353: the table, the pages and the compare bar 16px apart, as the boxes above (was 12px); the caption lines above the table stay close to it */
 .etf-list .etf-tw + .etf-pager { margin: 16px 0; }
 .etf-list .etf-pager + .etf-cbar, .etf-list .etf-tw + .etf-cbar { margin-top: 16px; }
+
+/* task #656 (item 2): a price whose last close is older than the list's close shows its own date under it, small and grey */
+.etf-table td.etf-c-price .etf-pdate { display: block; font: 400 var(--fs-12)/1.3 var(--sans); color: var(--muted); margin-top: 2px; cursor: help; }
+.etf-name .etf-pricem .etf-pdate { font: 400 var(--fs-12)/1.3 var(--sans); color: var(--muted); margin-left: 6px; cursor: help; }
