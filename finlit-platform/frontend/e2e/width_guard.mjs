@@ -27,7 +27,8 @@ if (!base) {
   server = spawn("npx", ["vite", "preview", "--outDir", "dist-width-guard", "--port", "5197", "--host", "127.0.0.1", "--strictPort"], { stdio: "ignore" });
   for (let i = 0; i < 60; i++) { try { await fetch(base + "/"); break; } catch { await new Promise((r) => setTimeout(r, 250)); } }
 }
-const local = !/finlitventures\.com/.test(base);
+const baseHost = new URL(base).hostname;
+const local = !(baseHost === "finlitventures.com" || baseHost.endsWith(".finlitventures.com"));
 
 // The pages the pack measured (13 Dec 2026), plus the long tables.
 const PAGES = ["/", "/world/brief", "/results", "/stocks/RELIANCE", "/prism/RELIANCE", "/funds/122639", "/learn", "/glossary", "/fii-dii",
