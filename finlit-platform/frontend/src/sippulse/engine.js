@@ -7,6 +7,8 @@
 // only in its press note), so where the pack shows them the page shows the reason (flows.sip.why) and draws the same story from what AMFI's file does
 // hold: equity fund net inflow (SIP and lump-sum money together), folios and assets. Every other blank says why too. Describe, never advise.
 
+import { afterScroll, placeTourCard, tourFits, tourGone, tourScrollY, TourSpot } from "../lib/pageTour";
+
 const MINUS = "−";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const inr = (n, d = 0) => Number(n).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -98,6 +100,7 @@ export function mountSipPulse(host, data, opts = {}) {
   const pop = doc.createElement("div"); pop.className = "spl-pop"; pop.hidden = true; pop.setAttribute("role", "dialog");
   const gtip = doc.createElement("div"); gtip.className = "spl-gtip"; gtip.setAttribute("role", "tooltip");
   host.replaceChildren(root, pop, gtip);
+  const spot = new TourSpot(host, "spl-tspot");
   const $ = (s) => root.querySelector(s), $$ = (s, r = root) => [...r.querySelectorAll(s)];
   const cleanups = [];
   const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); cleanups.push(() => t.removeEventListener(ev, fn, o)); };
@@ -131,7 +134,7 @@ export function mountSipPulse(host, data, opts = {}) {
 
   // ------------------------------------------------------------------------------------------ state
   const S = { tm: "r1", pick: best ? best.s : SECT[0] ? SECT[0].s : "", sort: "aum", dir: -1 };
-  let popPinned = null, tourOn = false, tourI = 0, tourSteps = [], io = null, lastW = 0;
+  let popPinned = null, tourOn = false, tourI = 0, tourSteps = [], io = null, lastW = 0, tourMoving = false, tourEl = null, tourRaf = 0, stopWait = null;
 
   // ------------------------------------------------------------------------------------------ hover tip (data-tip) and the i popover
   const hlOff = () => $$(".spl-hl").forEach((x) => x.classList.remove("spl-hl"));
@@ -150,14 +153,14 @@ export function mountSipPulse(host, data, opts = {}) {
     gtip.style.transform = `translate(${Math.max(8, x)}px,${Math.max(8, y)}px)`;
   });
   on(root, "pointerout", (e) => { const t = e.target.closest("[data-tip]"); if (t && !t.contains(e.relatedTarget)) { gtip.classList.remove("spl-on"); hlOff(); } });
-  on(win, "scroll", () => { gtip.classList.remove("spl-on"); if (popPinned && !tourOn) hidePop(); }, { passive: true });
+  on(win, "scroll", () => { gtip.classList.remove("spl-on"); if (popPinned && !tourOn) hidePop(); if (tourOn && !tourMoving) tourFollow(); }, { passive: true });
+  on(win, "resize", () => { if (tourOn && !tourMoving) tourFollow(); }, { passive: true });
 
-  function showPop(anchor, html, { pin = false, tour = false } = {}) {
-    pop.innerHTML = html; pop.hidden = false; pop.classList.toggle("spl-tour", tour);
-    const r = anchor.getBoundingClientRect(), w = Math.min(tour ? 340 : 300, win.innerWidth - 24); pop.style.width = w + "px";
+  function showPop(anchor, html, { pin = false } = {}) {
+    pop.innerHTML = html; pop.hidden = false; pop.classList.remove("spl-tour", "spl-popin");
+    const r = anchor.getBoundingClientRect(), w = Math.min(300, win.innerWidth - 24); pop.style.width = w + "px";
     const x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), win.innerWidth - w - 12); const h = pop.offsetHeight; let y = r.bottom + 10, up = false;
     if (y + h > win.innerHeight - 12 && r.top - h - 10 > 12) { y = r.top - h - 10; up = true; }
-    if (tour && y + h > win.innerHeight - 12) y = Math.max(12, win.innerHeight - h - 12);
     pop.classList.toggle("spl-popup", up); pop.style.left = x + "px"; pop.style.top = y + "px";
     pop.style.setProperty("--ax", Math.min(w - 16, Math.max(16, r.left + r.width / 2 - x)) + "px");
     if (pin) popPinned = anchor;
@@ -683,18 +686,52 @@ export function mountSipPulse(host, data, opts = {}) {
     { sel: "#spl-schart", t: "Sector charts", x: "Size, returns, falls, SIP return, cost and launches. Point at any bar." },
     { sel: "#spl-disc", t: "Sources", x: "Open for where every number comes from." },
   ];
+  // Task #656: each step scrolls its target into view under the sticky strip, then ties the card to it (below, above when there is no room,
+  // over its lower edge only when the target is taller than the screen); the page is dimmed around a ring on the target (lib/pageTour); the card
+  // follows the target while the reader scrolls, and the tour closes once the target leaves the screen ("Take the tour" starts it again).
+  const tourInset = (el) => (el.id === "spl-bar0" ? parseFloat(win.getComputedStyle(host).getPropertyValue("--spl-top")) || 64 : topGap() - 4);
+  const tourRect = (el) => { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, width: r.width, height: r.height }; };
+  function tourPlace() {
+    if (!tourOn || !tourEl) return;
+    const r = tourRect(tourEl), inset = tourInset(tourEl), vw = win.innerWidth, vh = win.innerHeight;
+    const p = placeTourCard(r, pop.offsetWidth, pop.offsetHeight, vw, vh, inset);
+    pop.style.left = p.x + "px"; pop.style.top = p.y + "px"; pop.style.setProperty("--ax", p.ax + "px");
+    pop.classList.toggle("spl-popup", p.side === "above"); pop.classList.toggle("spl-popin", p.side === "over");
+    pop.dataset.side = p.side; pop.style.visibility = "";
+    spot.show(r, vw, vh);
+  }
+  function tourCheck() {
+    if (!tourOn || !tourEl) return;
+    if (tourGone(tourRect(tourEl), win.innerHeight, tourInset(tourEl))) { endTour(); return; }
+    tourPlace();
+  }
+  function tourFollow() {
+    if (tourRaf) return;
+    if (!win.requestAnimationFrame) { tourCheck(); return; }
+    tourRaf = win.requestAnimationFrame(() => { tourRaf = 0; tourCheck(); });
+  }
   function startTour() { tourSteps = TOUR.filter((s) => $(s.sel)); if (!tourSteps.length) return; tourOn = true; tourI = 0; hidePop(); tourStep(); }
   function tourStep() {
-    $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); const st = tourSteps[tourI]; const el = $(st.sel); el.classList.add("spl-tour-hl");
-    el.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" });
-    later(() => {
-      if (!tourOn) return;
-      showPop(el, `<div class="spl-ph"><span class="spl-tstep">${tourI + 1} of ${tourSteps.length}</span><b>${esc(st.t)}</b><button type="button" class="spl-px" aria-label="Close tour">×</button></div><div>${st.x}</div>
-  <div class="spl-tnav"><button type="button" class="spl-btn spl-sm" data-tour="skip">Skip tour</button><span class="spl-tdots">${tourSteps.map((_, i) => `<i class="${i === tourI ? "spl-on" : ""}"></i>`).join("")}</span>${tourI ? '<button type="button" class="spl-btn spl-sm" data-tour="back">Back</button>' : ""}<button type="button" class="spl-btn spl-sm spl-primary" data-tour="next">${tourI === tourSteps.length - 1 ? "Done" : "Next"}</button></div>`, { tour: true });
-      const nx = pop.querySelector("[data-tour=next]"); if (nx) nx.focus({ preventScroll: true });
-    }, RM ? 0 : 380);
+    $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); const st = tourSteps[tourI]; const el = $(st.sel); el.classList.add("spl-tour-hl"); tourEl = el;
+    if (stopWait) stopWait();
+    pop.innerHTML = `<div class="spl-ph"><span class="spl-tstep">${tourI + 1} of ${tourSteps.length}</span><b>${esc(st.t)}</b><button type="button" class="spl-px" aria-label="Close tour">×</button></div><div>${st.x}</div>
+  <div class="spl-tnav"><button type="button" class="spl-btn spl-sm" data-tour="skip">Skip tour</button><span class="spl-tdots">${tourSteps.map((_, i) => `<i class="${i === tourI ? "spl-on" : ""}"></i>`).join("")}</span>${tourI ? '<button type="button" class="spl-btn spl-sm" data-tour="back">Back</button>' : ""}<button type="button" class="spl-btn spl-sm spl-primary" data-tour="next">${tourI === tourSteps.length - 1 ? "Done" : "Next"}</button></div>`;
+    pop.classList.add("spl-tour"); pop.setAttribute("aria-label", `Tour, step ${tourI + 1} of ${tourSteps.length}: ${st.t}`);
+    pop.style.width = Math.min(340, win.innerWidth - 24) + "px"; pop.style.visibility = "hidden"; pop.hidden = false;
+    const r = tourRect(el), inset = tourInset(el), vh = win.innerHeight, h = pop.offsetHeight;
+    const show = () => { stopWait = null; tourMoving = false; if (!tourOn) return; tourPlace(); const nx = pop.querySelector("[data-tour=next]"); if (nx) nx.focus({ preventScroll: true }); };
+    if (tourFits(r, h, vh, inset)) { show(); return; }
+    const maxY = Math.max(0, doc.documentElement.scrollHeight - vh);
+    tourMoving = true; spot.hide();
+    win.scrollTo({ top: tourScrollY(win.scrollY, r, h, vh, inset, maxY), behavior: RM ? "auto" : "smooth" });
+    stopWait = afterScroll(win, show);
   }
-  function endTour() { tourOn = false; $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); hidePop(); }
+  function endTour() {
+    tourOn = false; tourMoving = false; tourEl = null; if (stopWait) { stopWait(); stopWait = null; }
+    if (tourRaf && win.cancelAnimationFrame) win.cancelAnimationFrame(tourRaf); tourRaf = 0;
+    $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); spot.hide();
+    pop.classList.remove("spl-tour", "spl-popin"); pop.style.visibility = ""; pop.removeAttribute("aria-label"); hidePop();
+  }
 
   // ------------------------------------------------------------------------------------------ theme and width
   const mo2 = win.MutationObserver ? new win.MutationObserver(() => render(false)) : null;
@@ -712,7 +749,7 @@ export function mountSipPulse(host, data, opts = {}) {
   return {
     startTour,
     destroy() {
-      endTour(); cleanups.forEach((f) => f()); timers.forEach((t) => win.clearTimeout(t)); win.clearTimeout(rz); win.clearTimeout(hovT);
+      endTour(); spot.remove(); cleanups.forEach((f) => f()); timers.forEach((t) => win.clearTimeout(t)); win.clearTimeout(rz); win.clearTimeout(hovT);
       if (io) io.disconnect(); if (mo2) mo2.disconnect(); if (ro) ro.disconnect();
       host.replaceChildren(); host.classList.remove("spl");
     },
