@@ -103,6 +103,16 @@ def screener_query(q: Dict[str, Any]):
             where.append(f"{col} <= {arg(hi)}")
     if q["ter_max"] is not None:
         where.append(f"s.ter <= {arg(q['ter_max'])}")
+    # task #656 (the MF Score screener's filter bar): "Fund house" in the filter row, and in More filters the expense ratio's "from" and the returns
+    if q["ter_min"] is not None:
+        where.append(f"s.ter >= {arg(q['ter_min'])}")
+    if q["amc"]:
+        where.append(f"COALESCE(s.amc, e.fund_house) = {arg(q['amc'])}")
+    for per, col in (("r1y", "COALESCE(s.r1y, e.ret_1y)"), ("r3y", "COALESCE(s.r3y, e.cagr_3y)"), ("r5y", "COALESCE(s.r5y, e.cagr_5y)")):
+        if q[per + "_min"] is not None:
+            where.append(f"{col} >= {arg(q[per + '_min'])}")
+        if q[per + "_max"] is not None:
+            where.append(f"{col} <= {arg(q[per + '_max'])}")
     if q["full"]:
         where.append("m.confidence >= 0.999")
     if q["text"]:
@@ -158,7 +168,9 @@ def read_query(request: Request) -> Dict[str, Any]:
          "min": num("min", 0, 100), "max": num("max", 0, 100), "perf_min": num("perf_min", 0, 100), "perf_max": num("perf_max", 0, 100), "risk_min": num("risk_min", 0, 100),
          "risk_max": num("risk_max", 0, 100), "cost_min": num("cost_min", 0, 100), "cost_max": num("cost_max", 0, 100), "quality_min": num("quality_min", 0, 100),
          "quality_max": num("quality_max", 0, 100), "aum_min": num("aum_min", 0, 1e8), "aum_max": num("aum_max", 0, 1e8), "age_min": num("age_min", 0, 200), "age_max": num("age_max", 0, 200),
-         "ter_max": num("ter_max", 0, 20), "full": g.get("full") in ("1", "true"), "rated_only": g.get("scored", "1") != "0", "text": (g.get("q") or "").strip()[:60],
+         "ter_max": num("ter_max", 0, 20), "ter_min": num("ter_min", 0, 20), "amc": (g.get("amc") or "").strip()[:120],
+         "r1y_min": num("r1y_min", -100, 10000), "r1y_max": num("r1y_max", -100, 10000), "r3y_min": num("r3y_min", -100, 10000), "r3y_max": num("r3y_max", -100, 10000),
+         "r5y_min": num("r5y_min", -100, 10000), "r5y_max": num("r5y_max", -100, 10000), "full": g.get("full") in ("1", "true"), "rated_only": g.get("scored", "1") != "0", "text": (g.get("q") or "").strip()[:60],
          "sort": sort, "dir": direction, "offset": off, "limit": lim}
     return q
 
@@ -220,12 +232,22 @@ async def score_facets(request: Request):
     async def build():
         async with request.app.state.store.pool.acquire() as conn:
             rows = await conn.fetch("SELECT sub, plan, grp, min(category) AS category, count(*) AS n FROM mf_scores WHERE kind <> 'etf' AND final IS NOT NULL GROUP BY sub, plan, grp ORDER BY sub")
+            # task #656: the counts the filter bar shows beside each fund house and each score label (scored funds, per plan)
+            houses = await conn.fetch("SELECT s.amc, m.plan, count(*) AS n FROM mf_scores m JOIN mf_schemes s ON s.code = m.code WHERE m.kind <> 'etf' AND m.final IS NOT NULL AND s.amc IS NOT NULL GROUP BY s.amc, m.plan ORDER BY s.amc")
+            labels = await conn.fetch("SELECT label, plan, count(*) AS n FROM mf_scores WHERE kind <> 'etf' AND final IS NOT NULL AND label IS NOT NULL GROUP BY label, plan")
             run = await conn.fetchval("SELECT max(run_date) FROM mf_scores")
         subs: Dict[str, Dict[str, Any]] = {}
         for r in rows:
             d = subs.setdefault(r["sub"], {"sub": r["sub"], "label": _sub_label(r["category"]) if r["plan"] != "ETF" else "Exchange-traded funds", "group": r["grp"], "n": {}})
             d["n"][r["plan"]] = r["n"]
-        return {"locked": False, "categories": sorted(subs.values(), key=lambda x: x["label"] or ""), "groups": GROUP_NAMES, "runDate": run.isoformat() if run else None,
+        amcs: Dict[str, Dict[str, Any]] = {}
+        for r in houses:
+            amcs.setdefault(r["amc"], {"name": r["amc"], "n": {}})["n"][r["plan"]] = r["n"]
+        by_label: Dict[str, Dict[str, int]] = {}
+        for r in labels:
+            by_label.setdefault(r["label"], {})[r["plan"]] = r["n"]
+        return {"locked": False, "categories": sorted(subs.values(), key=lambda x: x["label"] or ""), "groups": GROUP_NAMES, "amcs": list(amcs.values()), "labels": by_label,
+                "runDate": run.isoformat() if run else None,
                 "disclaimer": DISCLAIMER, "method": METHOD_URL}
     return _json(await cached(request, "facets", {}, build))
 

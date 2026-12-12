@@ -159,7 +159,8 @@ describe("MF-25, MF-27 and MF-31: the Mutual Fund Score screener", () => {
   });
   it("'Scores worked out' has its own icon, and the side panel has no second search box", () => {
     const p = src("pages/FundScoreScreener.tsx");
-    expect(p).toContain('{ icon: "calendar" as const, label: "Scores worked out"');
+    // task #656: the summary strip went with the side panel (its count is the filter bar's match count); "Scores worked out" stays in the header with its own icon
+    expect(p).toContain('{ icon: "calendar", value: runDate ? fmtDate(runDate) : null, label: "Scores worked out" }');
     expect(p).not.toContain('title="Search fund"');
   });
   it("the Sort button reads 'Sort: …' with no space before the colon", () => {
