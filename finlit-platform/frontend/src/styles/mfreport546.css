@@ -216,7 +216,9 @@
 .msr .msr-scale .msr-bands { position: absolute; left: 0; right: 0; top: 22px; height: 10px; display: flex; gap: 2px; }
 .msr .msr-scale .msr-bands span { border-radius: var(--ui-r-mark); position: relative; transition: filter 140ms ease; }
 .msr .msr-scale .msr-bands span:hover { filter: brightness(1.18); }
-.msr .msr-scale .msr-bands em { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-style: normal; font-size: var(--fs-12); color: var(--msr-t3); }
+/* task #660 (31-d2): the band names, in their own row under the bar on the page background (they were children of the coloured bands) */
+.msr .msr-scale .msr-bandl { position: absolute; left: 0; right: 0; top: 36px; display: flex; gap: 2px; pointer-events: none; }
+.msr .msr-scale .msr-bandl span { text-align: center; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--msr-t2); white-space: nowrap; }
 .msr .msr-scale .msr-mk { position: absolute; top: 0; font-size: var(--fs-12); white-space: nowrap; }
 .msr .msr-scale .msr-mk::after { content: ""; display: block; width: 2px; height: 18px; background: var(--msr-t1); }
 .msr .msr-scale .msr-mk.med { transform: translateX(-100%); color: var(--msr-t3); text-align: right; }

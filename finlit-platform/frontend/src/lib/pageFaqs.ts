@@ -13,6 +13,10 @@ const EXTRA_FAQS: PageFaq[] = [MF_PORTFOLIO_FAQ, MY_PORTFOLIO_FAQ, GLOSSARY_FAQ,
  *  Mutual funds and /funds and every fund's page show them in their "Questions about this page" line. */
 export const SITE_FAQS: PageFaq[] = PAGE_FAQS.map((f) => f.id === MUTUAL_FUNDS_SET
   ? { ...f, items: [...f.items, ...FUND_PAGE_QUESTIONS.filter((x) => !f.items.some((y) => y.q === x.q))] } : f);
+/** Task #660 (N-12): the All FAQs hub (/faq) lists the sets of pages that are on the site. The option chain has been off since task #213 (its old
+ *  address lands on the Gold dashboards), so its 8 questions are no longer listed there. */
+const RETIRED_SETS = new Set(["option-chain"]);
+export const HUB_FAQS: PageFaq[] = SITE_FAQS.filter((f) => !RETIRED_SETS.has(f.id));
 export const MUTUAL_FUNDS_FAQ = SITE_FAQS.find((f) => f.id === MUTUAL_FUNDS_SET)!;
 
 /** Route patterns use react-router's ":param" segments. Query string, hash, a trailing slash and letter case are ignored. */

@@ -191,4 +191,4 @@ async def test_check_stores_a_run_and_the_bell_rings_only_under_a_floor(store, m
     res = await gold.check(store, now=NOW.replace(minute=20), started_by="test", dictionary=d, tagger=tg)
     assert res["status"] == "ok" and res["below"] == ["drivers.precision"]
     al = await gold.alerts(store.pool, NOW)
-    assert len(al) == 1 and al[0][0] == "world-gold" and "Driver tags precision" in al[0][2] and "(floor 1.00)" in al[0][2]
+    assert len(al) == 1 and al[0][0] == "world-gold" and "Driver labels precision" in al[0][2] and "(floor 1.00)" in al[0][2]
