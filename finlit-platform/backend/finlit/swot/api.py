@@ -109,7 +109,10 @@ async def model_call(app):
         msg = await client_for(st.anthropic_api_key).messages.create(
             model=model, max_tokens=MODEL_TOKENS, system=system, output_config={"effort": "medium"},
             messages=[{"role": "user", "content": user}])
+        from ..ai import costlog   # 12 Dec 2026: what the wording cost, from the tokens the reply reports (it was not kept anywhere)
+        await costlog.log_call("portfolio-summary", "claude", model, costlog.anthropic_usage(msg), app.state.store.pool)
         return "".join(getattr(b, "text", "") for b in msg.content)
+    call.model = model          # type: ignore[attr-defined]   # named in the summary, so the page says which model wrote it
     return call
 
 
@@ -120,6 +123,8 @@ async def _reword(app, key: str, kind: str, shown: Dict[str, Any], hidden: Dict[
         worded = await writer.reword(call, kind, hidden["summary"], hidden["metrics"], hidden["holdings"], goal)
         out = writer.apply(shown, worded)
         out["wording"] = worded["wording"]
+        if worded["wording"] == "model":
+            out["model"] = getattr(call, "model", None)
         out["rejected"] = len(worded.get("rejected") or [])
     except Exception as e:
         log.warning("swot: wording failed: %s", type(e).__name__)

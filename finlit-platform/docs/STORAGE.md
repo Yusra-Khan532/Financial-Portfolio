@@ -19,6 +19,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | Compressed swap (`/etc/default/zramswap`) | `PERCENT=50` to `PERCENT=100`, used from the next restart | the server's settings | set it back to 50 and restart |
 | Access between the servers | key `~/.ssh/finlit_backup` on the website server, its public half in the FinData server's `authorized_keys`; FinData's Lightsail firewall opens port 22 to 54.253.190.17 only (and Lightsail's browser SSH) | both servers | remove the key line and the firewall entry |
 
+**12 Dec 2026, AI feature costs** (a new database table, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ai_cost_log` (migration 244): one row per paid model call of the concall AI summary, the portfolio AI summary and the document search (feature, provider, model, tokens, dollars; no member or document text) | new table; about 100 bytes a row; how many rows a day is not measured yet (it follows how many summaries are written and documents and questions embedded) | the database | `DROP TABLE ai_cost_log` and revert the PR; no other table reads it |
+
 **12 Dec 2026, task #657** (database rows, no disk change; runs at the first deploy of this change, `worker migrate`, then with every nightly company-list import):
 
 | What | Done | Where it is now | Undo |

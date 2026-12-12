@@ -349,6 +349,8 @@ async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str]
             # effort medium: Haiku's own default, kept on Sonnet and Opus too so the thinking does not take the summary's room
             model=model, max_tokens=SUMMARY_TOKENS, system=system + extra, output_config={"effort": "medium"},
             messages=[{"role": "user", "content": "\n\n".join(body)}])
+        from ..ai import costlog   # 12 Dec 2026: what the summary cost, from the tokens the reply reports (it was not kept anywhere)
+        await costlog.log_call("concall-summary", "claude", model, costlog.anthropic_usage(msg), request.app.state.store.pool)
         checked = clean_summary("".join(getattr(b, "text", "") for b in msg.content), sent)
         text = trim_cut(checked)
         # task #432 rework: an answer stopped by its length ends mid-point ("... costs and SA"); that point is dropped, never stored or shown
