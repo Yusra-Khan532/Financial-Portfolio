@@ -33,7 +33,7 @@ log = logging.getLogger("finlit.world.gold")
 VERSION = "2026-12-10.1"
 PATH = Path(__file__).with_name("gold_set.txt")
 FIELDS = ("drivers", "entities", "india")
-FIELD_NAME = {"drivers": "Driver tags", "entities": "Entity links", "india": "India relevance", "events": "Event types (v2)",
+FIELD_NAME = {"drivers": "Driver labels", "entities": "Entity links", "india": "India relevance", "events": "Event types (v2)",
               "links": "Entity links after v2's linking", "cards": "Impact cards v2"}
 
 # The floors CI holds (tests/test_world_gold.py) and the alert threshold of the nightly check. Set on 10 Dec 2026 a little under the figures

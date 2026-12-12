@@ -7,11 +7,11 @@ import { fmtDate, fmtDateTime } from "./format";
 
 export type Part = "drivers" | "entities" | "india";
 export const PARTS: Part[] = ["drivers", "entities", "india"];
-export const PART_NAME: Record<Part, string> = { drivers: "Driver tags", entities: "Entity links", india: "India relevance" };
+export const PART_NAME: Record<Part, string> = { drivers: "Driver labels", entities: "Entity links", india: "India relevance" };
 export const PART_LINE: Record<Part, string> = {
-  drivers: "the world drivers a story is tagged with (Part 10's rules), counted per tag",
+  drivers: "the world drivers a story is labelled with (Part 10's rules), counted per label",
   entities: "the companies, countries, currencies and bodies a headline is linked to (Part 2's dictionary), counted per link",
-  india: "whether a story is read as relevant to India (a driver tagged or an Indian name linked), counted per story",
+  india: "whether a story is read as relevant to India (a driver labelled or an Indian name linked), counted per story",
 };
 
 export interface Score { tp: number; fp: number; fn: number; precision: number; recall: number; n?: number; tn?: number; labels?: number }
@@ -67,7 +67,7 @@ export function hoursText(h: number): string {
 
 /** The figures that score a part: which of the gold set's labels the desk found and how many of its own were right. */
 export function scoreLine(p: Part, s: Score): string {
-  const unit = p === "india" ? "stories" : p === "drivers" ? "tags" : "links";
+  const unit = p === "india" ? "stories" : p === "drivers" ? "labels" : "links";
   return `${s.tp} right, ${s.fp} extra, ${s.fn} missed ${unit}`;
 }
 

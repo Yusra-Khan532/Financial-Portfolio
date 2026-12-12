@@ -90,6 +90,9 @@ function Today({ h }: { h: Hub }) {
   const shown = cf === "All" && !all ? feed.slice(0, 4) : feed;          // spec 7a: a filtered list shows every match, not only the newest 4
   const week = Date.now() + 7 * 864e5;
   const calRows = h.calendar.rows.filter((r) => cal === "All" || Date.parse(r.date) <= week);
+  // task #660 (35-d2): a long column shows its first CAP rows and a "Show all (N)" button, so the three boxes of the row stay close in height
+  const [calAll, setCalAll] = useState(false), [mineAll, setMineAll] = useState(false);
+  const calShown = calAll ? calRows : calRows.slice(0, CAP), mineShown = mineAll ? h.for_you.docs : h.for_you.docs.slice(0, CAP);
   return (
     <section id="today" className="kh-block" aria-labelledby="today-h">
       <h2 id="today-h">Today</h2>
@@ -99,9 +102,10 @@ function Today({ h }: { h: Hub }) {
           {!h.for_you.signed_in ? <><p className="lk-lead">Sign in to see the docs for your holdings and watchlist, with their Pulse state and what is new since your last visit.</p>
             <p><Link className="lk-btn" to="/login">Sign in</Link></p></>
             : h.for_you.docs.length === 0 ? <p className="lk-lead">None of your holdings or watchlist names is in a published doc yet.</p>
-              : <ul className="kh-mine">{h.for_you.docs.map((d) => (
+              : <><ul className="kh-mine">{mineShown.map((d) => (
                 <li key={d.doc_id}><Name to={d.to} name={d.name} coming={d.coming} /><StateDot s={d.state} />{d.rotation && <small>{d.rotation}</small>}{d.new > 0 && <span className="lk-new">{d.new} new</span>}
-                  <small>{d.holdings} held · {d.watchlist} watched</small></li>))}</ul>}
+                  <small>{d.holdings} held · {d.watchlist} watched</small></li>))}</ul>
+                <ShowAll n={h.for_you.docs.length} all={mineAll} set={setMineAll} /></>}
           {h.for_you.signed_in && <p className="lk-sm">Economy docs that move them: {h.for_you.economy.map((e, i) => <span key={e.name}>{i > 0 && " · "}{e.to ? <Link to={e.to}>{e.name}</Link> : e.name}</span>)}</p>}
         </div>
         <div className="kh-card">
@@ -115,7 +119,8 @@ function Today({ h }: { h: Hub }) {
           <h3>Coming up</h3>
           <Chips all={["All", "This week"] as const} on={cal} set={setCal} label="Filter coming up" />
           <p className="lk-count">{calRows.length} of {h.calendar.rows.length}</p>
-          {calRows.length ? <ul className="lk-cal">{calRows.map((r) => <li key={r.date + r.title}><CalendarItem r={r} /></li>)}</ul>
+          {calRows.length ? <><ul className="lk-cal">{calShown.map((r) => <li key={r.date + r.title}><CalendarItem r={r} /></li>)}</ul>
+            <ShowAll n={calRows.length} all={calAll} set={setCalAll} /></>
             : <p className="lk-empty">Nothing dated this week. <button type="button" className="lk-clear" onClick={() => setCal("All")}>Clear</button></p>}
           <p className="lk-sm">{h.calendar.note}</p>
           <p><Link to="/learn/economy/economic-calendar">Full economic calendar</Link></p>
@@ -123,6 +128,13 @@ function Today({ h }: { h: Hub }) {
       </div>
     </section>
   );
+}
+
+/** Task #660 (35-d2): rows a Today box shows before "Show all (N)". */
+const CAP = 8;
+function ShowAll({ n, all, set }: { n: number; all: boolean; set: (f: (x: boolean) => boolean) => void }) {
+  if (n <= CAP) return null;
+  return <button type="button" className="lk-clear" aria-expanded={all} onClick={() => set((x) => !x)}>{all ? `Show the first ${CAP}` : `Show all (${n})`}</button>;
 }
 
 function Economy({ h }: { h: Hub }) {

@@ -38,6 +38,10 @@ function Row({ t, open, onToggle, solo }: { t: Term; open: boolean; onToggle: ()
   );
 }
 
+/** Task #660 (35-d4): terms a view draws before "Show more": 50 in New and updated (it drew all 874 at once, an 83,448 px page), 25 in a letter
+ *  or topic view (so the page opens under 6,000 px tall); a search shows 50 too. */
+const PAGE = 50, PAGE_AZ = 25;
+
 export function GlossaryPage() {
   const { id } = useParams();                                   // /glossary/<term>: one term on its own address (searchable and shareable)
   const one = id ? TERMS.find((t) => t.id === id) : undefined;
@@ -47,6 +51,8 @@ export function GlossaryPage() {
   const counted = useMemo(() => letterCounts(TERMS, LETTERS, { topic, changed }), [topic, changed]);
   const [letter, setLetter] = useState("A");   // the pack opens on A (0–9 holds one term)
   const [opened, setOpened] = useState<Set<string> | null>(null);   // null: the first row of the view is open, as in the pack
+  // task #660 (35-d4): a view draws PAGE terms, then "Show more"; the New and updated view has its own letter bar ("" = every letter)
+  const [pages, setPages] = useState(1), [nuLetter, setNuLetter] = useState("");
   const box = useRef<HTMLInputElement>(null);
   useEffect(() => { if (!counted[letter]) setLetter(firstLetter(counted, LETTERS)); }, [counted, letter]);
   useEffect(() => {   // Ctrl K (or Cmd K) puts the cursor in the search box
@@ -55,22 +61,24 @@ export function GlossaryPage() {
   }, []);
   useEffect(() => {   // a deep link #term-id opens that term at its letter
     const h = decodeURIComponent(location.hash.slice(1)), t = TERMS.find((x) => x.id === h);
-    if (t) { setLetter(t.letter); setOpened(new Set([t.id])); setTimeout(() => document.getElementById(t.id)?.scrollIntoView?.({ block: "start" }), 60); }
+    if (t) { setLetter(t.letter); setOpened(new Set([t.id])); setPages(TERMS.length); setTimeout(() => document.getElementById(t.id)?.scrollIntoView?.({ block: "start" }), 60); }
   }, []);
 
   const query = q.trim();
   const list = useMemo(() => {
     if (one) return [one];
-    if (query) return search(query, TERMS.filter((t) => !topic || t.topic === topic));
+    if (query) return search(query, TERMS.filter((t) => (!topic || t.topic === topic) && (tab !== "nu" || !!t.change)));   // in New and updated, the search looks in that list
     if (tab === "fw") return pick(TERMS, { topic: FINLIT_WORDS });
-    if (tab === "nu") { const ch = pick(TERMS, { changed: true }); return [...ch.filter((t) => t.change === "new"), ...ch.filter((t) => t.change === "updated")]; }
+    if (tab === "nu") { const ch = pick(TERMS, { changed: true }).filter((t) => !nuLetter || t.letter === nuLetter); return [...ch.filter((t) => t.change === "new"), ...ch.filter((t) => t.change === "updated")]; }
     return pick(TERMS, { letter, topic, changed });
-  }, [one, query, tab, topic, letter, changed]);
+  }, [one, query, tab, topic, letter, changed, nuLetter]);
+  const nuCounts = useMemo(() => letterCounts(TERMS, LETTERS, { changed: true }), []);
+  const size = tab === "az" && !query ? PAGE_AZ : PAGE, shown = one ? list : list.slice(0, pages * size);
   const shownOpen = opened ?? new Set(list[0] && !query ? [list[0].id] : []);
   const isOpen = (t: Term) => !!one || shownOpen.has(t.id);
   const toggle = (t: Term) => { const n = new Set(shownOpen); if (n.has(t.id)) n.delete(t.id); else n.add(t.id); setOpened(n); };
-  const fresh = () => setOpened(null);
-  const heading = one ? one.term : query ? `Results for “${query}”` : tab === "fw" ? FINLIT_WORDS : tab === "nu" ? "New and updated" : letter;
+  const fresh = () => { setOpened(null); setPages(1); };
+  const heading = one ? one.term : query ? `Results for “${query}”${tab === "nu" ? " in New and updated" : ""}` : tab === "fw" ? FINLIT_WORDS : tab === "nu" ? `New and updated${nuLetter ? `: ${nuLetter}` : ""}` : letter;
   const sub = query ? `${list.length} term${list.length === 1 ? "" : "s"} match` : countLine(list.length);
 
   return (
@@ -87,7 +95,7 @@ export function GlossaryPage() {
       </header>
 
       <div className="gp-tabs" role="group" aria-label="Views">
-        {tabs(C).map((t) => <button key={t.id} type="button" className="gp-tab" aria-pressed={!one && !query && tab === t.id} onClick={() => { setTab(t.id); setQ(""); fresh(); if (one) nav("/glossary"); }}><b>{t.title}</b><small>{t.sub}</small></button>)}
+        {tabs(C).map((t) => <button key={t.id} type="button" className="gp-tab" aria-pressed={!one && !query && tab === t.id} onClick={() => { setTab(t.id); setQ(""); setNuLetter(""); fresh(); if (one) nav("/glossary"); }}><b>{t.title}</b><small>{t.sub}</small></button>)}
       </div>
 
       <div className="gp-cols">
@@ -108,9 +116,17 @@ export function GlossaryPage() {
               <button type="button" className="gp-chip" aria-pressed={!changed} onClick={() => { setChanged(false); fresh(); }}>All terms</button>
               <button type="button" className="gp-chip" aria-pressed={changed} onClick={() => { setChanged(true); fresh(); }}>New and updated</button>
             </div></>)}
+          {!one && tab === "nu" && !query && (
+            <div className="gp-letters" role="group" aria-label="Jump to a letter in New and updated">
+              <button type="button" aria-pressed={!nuLetter} onClick={() => { setNuLetter(""); fresh(); }}>All</button>
+              {LETTERS.map((l) => <button key={l} type="button" aria-pressed={nuLetter === l} disabled={!nuCounts[l]} onClick={() => { setNuLetter(l); fresh(); }}>{l}</button>)}
+            </div>)}
           <div className="gp-lh"><h2 id="gp-h">{heading}</h2>{!one && <span>{sub}</span>}</div>
-          {list.length ? <ul className="gp-list">{list.map((t) => <Row key={t.id} t={t} open={isOpen(t)} onToggle={() => toggle(t)} solo={!!one} />)}</ul>
+          {list.length ? <ul className="gp-list">{shown.map((t) => <Row key={t.id} t={t} open={isOpen(t)} onToggle={() => toggle(t)} solo={!!one} />)}</ul>
             : <p className="gp-empty">No matching terms. Try a different word, or choose All topics.</p>}
+          {shown.length < list.length && (
+            <p className="gp-more"><span>Showing {fmtCount(shown.length)} of {fmtCount(list.length)}</span>
+              <button type="button" className="gp-chip" onClick={() => setPages((n) => n + 1)}>Show {fmtCount(Math.min(size, list.length - shown.length))} more</button></p>)}
           {!one && tab === "az" && !query && (
             <div className="gp-other"><p className="gp-k">Other letters</p>
               <div>{LETTERS.filter((l) => l !== letter && counted[l]).map((l) => <button key={l} type="button" onClick={() => { setLetter(l); fresh(); document.getElementById("gp-h")?.scrollIntoView?.({ block: "start", behavior: "smooth" }); }}><b>{l}</b> {counted[l]}</button>)}</div>

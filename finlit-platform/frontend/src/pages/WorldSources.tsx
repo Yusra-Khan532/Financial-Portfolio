@@ -163,7 +163,7 @@ export function WorldSourcesPage() {
               </section>
               <section className="card wd-box" aria-labelledby="wd-mc-h">{/* Part 12 (task #637) */}
                 <h2 id="wd-mc-h">Methodology and corrections</h2>
-                <p>How stories are formed, tagged and linked to India, how fresh each lane is, how often the tags match a labelled gold set, and every correction made.</p>
+                <p>How stories are formed, labelled and linked to India, how fresh each lane is, how often the desk's labels match a hand-labelled gold set, and every correction made.</p>
                 <Link className="wd-mail" to="/world/methodology">Read the methodology</Link>
               </section>
               <section className="card wd-box" aria-labelledby="wd-ai-h">

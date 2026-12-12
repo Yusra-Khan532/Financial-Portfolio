@@ -16,6 +16,7 @@ import { PasswordField } from "./PasswordField";
 import { DEMO } from "../lib/demo";
 import { AccountAiHistory } from "../components/AccountAiHistory";   // task #349 PR 2: FinLit AI history
 import { dateFormat } from "../lib/format";
+import { personName } from "../lib/personName";
 import { capFirst } from "../lib/dots";
 import { useWorldStatus } from "../lib/world";
 import { WorldAlertPrefs } from "../components/world/WorldAlertPrefs";   // task #648: Global Desk Part 19
@@ -38,7 +39,7 @@ export function Account() {
     <div className="wrap acct">
       <header className="acct-h card">
         <div className="av lg" aria-hidden="true">{(user.name || user.email)[0].toUpperCase()}</div>
-        <div><h1 className="ui-title">{user.name || "Your account"}</h1><p className="muted">{user.email} · <span className={"tier " + tierOf(user.plan)}>{planName(keyOf(user.plan))}</span></p></div>
+        <div><h1 className="ui-title">{personName(user.name) || "Your account"}</h1><p className="muted">{user.email} · <span className={"tier " + tierOf(user.plan)}>{planName(keyOf(user.plan))}</span></p></div>
       </header>
       <nav className="acct-tabs" aria-label="Account sections">
         {TABS.filter(([to]) => !DEMO || to === "appearance").map(([to, label, ic]) => <NavLink key={to} to={to ? `/account/${to}` : "/account"} end className={({ isActive }) => (isActive ? "on" : "")}><Icon name={ic} />{label}</NavLink>)}
