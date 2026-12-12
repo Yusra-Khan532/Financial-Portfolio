@@ -58,7 +58,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Item | Status |
 |---|---|
 | `robots.txt`: private areas closed; AI crawlers (26 names, incl. OAI-SearchBot, Claude-SearchBot, PerplexityBot, Google-Extended) allowed on public pages, kept out of `/api/` and `/prism` | Done (checked 12 Dec) |
-| Cloudflare's own AI-crawler settings agree with `robots.txt` (nothing blocked at the edge), managed `robots.txt` off, verified bots allowed | **P3** |
+| Cloudflare's own AI-crawler settings agree with `robots.txt` (nothing blocked at the edge) | Done 13 Dec (P3): 36 crawlers, none blocked; Bot Preference Sync left on, because the served `robots.txt` is unchanged (measured) |
 | Sitemap: 8,947 addresses, listed in `robots.txt`, submitted to Google and Bing | Done; Google's "0 discovered, last read 2022" oddity re-checked in **P1** |
 | Real `lastmod` dates, a sitemap index, IndexNow pings for changed addresses only | S4 |
 | Duplicate heads on industry, ETF, superinvestor, timeline and Prism pages | S2 |
