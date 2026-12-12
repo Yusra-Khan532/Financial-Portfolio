@@ -59,6 +59,12 @@
   - AI crawler visits per bot per day from the server's access logs, in Console > Monitoring (no personal data).
   - Then prompt P6 part B.
 - [ ] **S11 (workspace task #679). Trust pages for a money site** (added 12 Dec 2026): `/editorial-policy`, `/corrections` and `/data-sources`, written from how FinLit really works, each with its own head and crawler text, in the sitemap, linked from About and the footer. Named people stay in S8 (the founder's facts). Measured 12 Dec: these addresses, `/team` and `/methodology` answer 404.
+- [x] **Crawl waste (workspace task #681; from the founder's audits P3 and P1 of 13 Dec 2026).**
+  - Measured: `/version.json` 11,706 crawler requests in 7 days (Cloudflare); 2,396 noindex pages (`/funds/compare?ids=…`, `/research/stress-lab/<symbol>`) and 740 canonical copies (`/dcf?sym=…`, `/compare?c=…`) crawled again and again (Search Console).
+  - `robots.txt` now closes `/version.json`, `/funds/compare`, `/etfs/compare`, `/research/stress-lab`, `/dcf?` and `/compare?` (the bare `/dcf` and `/compare` stay open), and the AI crawlers' group repeats the `*` group's private paths (a crawler named in a group follows only that group).
+  - The update check (`UpdateBanner`) no longer runs for crawlers (`isCrawler` in `frontend/src/lib/version.ts`).
+  - Guard: `backend/tests/test_robots_crawl.py`, which matches the rules the way Google and Bing do. It checks that every public page and every NAV link stays open.
+  - Check again in Search Console after about 2 weeks: "Excluded by noindex" and "Alternate page with proper canonical" fall, "Blocked by robots.txt" rises by about as much, and JSON's share of crawl requests falls.
 - [ ] **S7. Launch readiness, the Claude part.** Its own ordered list is in `docs/launch-readiness/PROGRESS.md` ("Pipeline"; workspace tasks #667–#675).
 - [ ] **S8. The founder and team part:**
   - trust facts (Phase 3);
