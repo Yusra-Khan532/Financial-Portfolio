@@ -9,6 +9,7 @@ import { useThemeKey } from "../../lib/ui";
 import { CoLogo } from "../CoLogo";
 import { ScoreChip, prismParts, scoreView, usePlanModel, usePlanPrism } from "../../lib/planScore";
 import "../../styles/chartpanel.css";
+import { BAR_SERIES, CANDLE_SERIES, volumeColour } from "../../charts/candleColours";
 import { DISC_EVENTS, type DiscEvent, type DiscLatest } from "../../lib/presets";
 import { themePath } from "../../discovery/model";
 import { dateIN, dateFormat } from "../../lib/format";
@@ -232,7 +233,6 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
     const el = host.current;
     if (!el || !bars.length) return () => undefined;
     const pal = palette();
-    const dark = term && typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "dark";
     const c = createChart(el, {
       ...(term ? { localization: { timeFormatter: termDay } } : {}),
       autoSize: true,
@@ -248,8 +248,8 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
     const pf = compareOn ? {} : { priceFormat: { type: "custom" as const, formatter: axisPrice, minMove: 0.01 } };   // C3: "14,000", not "14000.00"; the volume scale keeps K and M
     let m: ISeriesApi<SeriesType>;
     if (mode === "line") { m = c.addSeries(LineSeries, { ...pf, color: pal.up, lineWidth: 2, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), value: b.c }))); }
-    else if (mode === "bars") { m = c.addSeries(BarSeries, { ...pf, upColor: pal.up, downColor: pal.down, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
-    else { m = c.addSeries(CandlestickSeries, { ...pf, upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
+    else if (mode === "bars") { m = c.addSeries(BarSeries, { ...pf, ...BAR_SERIES, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
+    else { m = c.addSeries(CandlestickSeries, { ...pf, ...CANDLE_SERIES, priceLineStyle: term ? LineStyle.Dotted : LineStyle.Dashed, title: compareOn ? row.symbol : "" }); m.setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c }))); }
     main.current = m;
     if (term) {      // pack 08: the company's symbol, faint (4.5%), behind the candles
       try { const fontSize = parseFloat(getComputedStyle(el).getPropertyValue("--p1lc-wm")) || 64;   // the canvas text size comes from listchart.css (smaller on a phone)
@@ -264,7 +264,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       const lookback = weekly ? 13 : 63;
       vol.setData(bars.filter((b) => b.v != null).map((b, i, arr) => {
         const hi = ind.hiVol && arr.slice(Math.max(0, i - lookback + 1), i + 1).every((x) => (x.v as number) <= (b.v as number));
-        return { time: T(b.t), value: b.v as number, color: hi ? "#2563eb" : (b.c >= (b.o ?? b.c) ? pal.up : pal.down) + (term ? (dark ? "73" : "52") : "99") };     // pack 08: 32% (45% dark)
+        return { time: T(b.t), value: b.v as number, color: hi ? "#2563eb" : volumeColour(b.c >= (b.o ?? b.c)) };     // task #659 G: the shared volume colours
       }));
       if (ind.volAvg) {
         const vs = vols.map((v) => v ?? 0), avg = smaOf(vs, 20);
@@ -384,7 +384,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       const pal = palette();
       c.applyOptions({ layout: { textColor: pal.text, panes: { separatorColor: pal.line, separatorHoverColor: pal.strong } }, rightPriceScale: { borderColor: pal.line }, timeScale: { borderColor: pal.line },
         crosshair: { vertLine: { color: pal.strong, labelBackgroundColor: pal.strong }, horzLine: { color: pal.strong, labelBackgroundColor: pal.strong } } });
-      if (m) m.applyOptions(mode === "line" ? { color: pal.up } as never : { upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down } as never);
+      if (m) m.applyOptions(mode === "line" ? { color: pal.up } as never : (mode === "bars" ? BAR_SERIES : CANDLE_SERIES) as never);
     });
     return () => cancelAnimationFrame(id);
   }, [theme, mode, term]);

@@ -69,3 +69,17 @@ Environment: `CHROME=/path/to/chrome`, `SHOTS=/dir` (screenshot of every overlay
 Per overlay it checks: background alpha is 1 (or an opaque layer under it), the topmost element on a 5x5 grid of the surface belongs to the surface (nothing painted above or visible through it), inside the viewport, a full-viewport backdrop with alpha >= .5 under the surface and above the header (modals, drawers), Esc closes, page scroll is locked and focus is inside (modals), and a tip does not sit on top of another control. Exit code 1 on any failure.
 
 Unit test (no browser): `npx vitest run src/styles/overlay.test.ts`.
+
+## Width guard (task #660, the 13 Dec UI/UX pack: SW-31 / N-16)
+
+`npm run width-guard` (or `node e2e/width_guard.mjs https://finlitventures.com` against the live site) checks that nothing on a page is wider
+than the screen, at 360, 375 and 1,440 px, as a visitor and as a Gold member (the Gold-only views get their data from saved examples: the
+fictional FinLit Prism report in `src/lib/__fixtures__/prismReport.json` and a full pre-open brief written in the script). It scrolls the whole
+page first, then requires `document.documentElement.scrollWidth === clientWidth` and no element's right edge past the screen, unless the element
+sits inside a box that scrolls or clips sideways and that box fits. It does not trust `body { overflow-x: hidden }`, which hides a page that is
+too wide (the content is cut at the right edge and the phone's bottom-bar "Menu" button is pushed off).
+
+Paths written `a>b` open `a`, then move to `b` inside the app, so `b` is measured with `a`'s style sheets loaded too. That is how the FinLit Prism
+bug of 13 Dec was found: the score screener's sheet gave every `.pzs` a flex row, and the report's part sections are `section.pzr-sec.pzs`, so
+the report was 545 px wide on a 375 px phone only after a member had opened a screener. Every non-GET call is refused; nothing is written.
+Env: `WG_ONLY` (part of a path), `WG_WIDTHS`, `WG_PLANS`, `WG_API` (where a local build's `/api` calls go; default the live site), `WG_OUT`.

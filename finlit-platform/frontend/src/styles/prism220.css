@@ -27,6 +27,7 @@
 
 /* ===== 1.1 numbered section headings: 40 / 24 / 13 px, 32 / 20 px on phones ===== */
 .pzr-rep .pzr-sec.pzs { padding-top: 34px; }
+.pzr-sec.pzs { display: block; }   /* task #660 N-01: a part section is one column (header, text, tabs, panel stacked), whatever other sheet is loaded */
 .pzh { display: flex; align-items: stretch; gap: 14px; margin: 0 0 16px; }
 .pzh-n { flex: 0 0 auto; padding-top: 2px; font: 400 var(--fs-40, 40px)/1 var(--serif); color: var(--sc, var(--gold)); }
 .pzh-rule { flex: 0 0 1px; width: 1px; background: var(--border-strong); }

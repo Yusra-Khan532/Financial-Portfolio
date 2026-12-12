@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { BarSeries, CandlestickSeries, ColorType, CrosshairMode, LineSeries, LineStyle, createChart, type IChartApi, type MouseEventParams, type Time } from "lightweight-charts";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { BAR_SERIES, CANDLE_SERIES } from "../../../charts/candleColours";
 import { apiGet, type ApiError } from "../../../lib/api";
 import { useIndices } from "../../../lib/indices";
 import { useMembers } from "../../../lib/markets";
@@ -84,8 +85,8 @@ function Chart({ bars, mode, w, height, onRead }: { bars: MBar[]; mode: Mode; w:
     } catch { return; }
     const T = (t: string) => t as Time, pf = { priceFormat: { type: "custom" as const, formatter: axisPrice, minMove: 0.01 } };
     if (mode === "line") c.addSeries(LineSeries, { ...pf, color: pal.up, lineWidth: 2, priceLineStyle: LineStyle.Dashed }).setData(bars.map((b) => ({ time: T(b.t), value: b.c })));
-    else if (mode === "bars") c.addSeries(BarSeries, { ...pf, upColor: pal.up, downColor: pal.down, priceLineStyle: LineStyle.Dashed }).setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c })));
-    else c.addSeries(CandlestickSeries, { ...pf, upColor: pal.up, downColor: pal.down, borderUpColor: pal.up, borderDownColor: pal.down, wickUpColor: pal.up, wickDownColor: pal.down, priceLineStyle: LineStyle.Dashed })
+    else if (mode === "bars") c.addSeries(BarSeries, { ...pf, ...BAR_SERIES, priceLineStyle: LineStyle.Dashed }).setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c })));
+    else c.addSeries(CandlestickSeries, { ...pf, ...CANDLE_SERIES, priceLineStyle: LineStyle.Dashed })
       .setData(bars.map((b) => ({ time: T(b.t), open: b.o as number, high: b.h as number, low: b.l as number, close: b.c })));
     for (const [k, color] of [["e50", EMA50], ["e200", EMA200]] as const) {
       const pts = bars.filter((b) => b[k] != null).map((b) => ({ time: T(b.t), value: b[k] as number }));
