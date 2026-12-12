@@ -54,7 +54,7 @@ describe("pack 08 · the chart in a trading-terminal style", () => {
     expect(marks).toHaveLength(1);
     expect(JSON.stringify(marks[0])).toMatch(/RATNAVEER/);
     const vol = series.find((s) => s.kind === "volume")!.data as { color: string }[];
-    expect(vol.every((b) => /52$|^#2563eb$/.test(b.color))).toBe(true);              // bars tinted by the day at 32%
+    expect(vol.every((b) => ["rgba(38,166,154,.32)", "rgba(239,83,80,.30)", "#2563eb"].includes(b.color))).toBe(true);   // task #659 G: bars tinted by the day (32% up, 30% down)
     expect(keepFlags.every(Boolean)).toBe(true);                                      // prices kept for the session
   });
   it("the readout floats over the chart: symbol · 1D · date, O H L C and the change, the lines with their colour keys, volume and × its 50-day average", () => {
