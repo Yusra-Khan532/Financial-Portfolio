@@ -63,23 +63,42 @@ export type ScreenerItem = {
   aumCr: number | null; ageYears: number | null; ter: number | null; r1y: number | null; r3y: number | null; r5y: number | null; fullData: boolean; flags: string[];
 };
 export type ScreenerList = { locked: boolean; total: number | null; runDate: string | null; items: ScreenerItem[] };
-export type Facets = { locked: boolean; categories: { sub: string; label: string; group: string; n: Record<string, number> }[]; runDate: string | null };
+export type Facets = { locked: boolean; categories: { sub: string; label: string; group: string; n: Record<string, number> }[]; runDate: string | null;
+  /** task #656: each fund house and each score label with its scored funds per plan (newer servers), for the filter bar's counts */
+  amcs?: { name: string; n: Record<string, number> }[]; labels?: Record<string, Record<string, number>> };
 export type Leaderboard = { locked: boolean; sub: string; plan: string; categoryLabel: string | null; items: ScreenerItem[]; stats: ({ median: number | null; p25: number | null; p75: number | null; min: number | null; max: number | null; n: number; notRated: number } & Partial<Record<PillarKey, number | null>>) | null; nearIdentical: boolean; nearIdenticalText: string | null };
 
 export type SQuery = {
   plan: string; subs: string[]; labels: string[]; status: string; min: string; max: string; perf: [string, string]; risk: [string, string]; cost: [string, string]; quality: [string, string];
   aum: [string, string]; age: [string, string]; terMax: string; full: boolean; q: string; sort: string; dir: "asc" | "desc"; page: number; view: string; tab: "table" | "board";
+  /** task #656 (the filter bar): Fund house in the filter row; the expense ratio's "from" and the 1, 3 and 5-year returns in More filters */
+  amc: string; terMin: string; r1y: [string, string]; r3y: [string, string]; r5y: [string, string];
 };
 export const PAGE = 50;
 export const emptyQuery = (): SQuery => ({ plan: "all", subs: [], labels: [], status: "", min: "", max: "", perf: ["", ""], risk: ["", ""], cost: ["", ""], quality: ["", ""], aum: ["", ""], age: ["", ""],
-  terMax: "", full: false, q: "", sort: "final", dir: "desc", page: 1, view: "", tab: "table" });
+  terMax: "", full: false, q: "", sort: "final", dir: "desc", page: 1, view: "", tab: "table", amc: "", terMin: "", r1y: ["", ""], r3y: ["", ""], r5y: ["", ""] });
 /** Quick views, built from the four parts only and named neutrally. */
 export const VIEWS: { id: string; label: string; say: string; set: Partial<SQuery> }[] = [
   { id: "lowcost", label: "High score with a low-cost part", say: "Score 65 or more and a Strong Cost part.", set: { min: "65", cost: ["70", ""] } },
   { id: "risk", label: "High Risk part", say: "A Strong Risk part: a smoother ride against similar funds.", set: { risk: ["70", ""] } },
   { id: "consistent", label: "High Performance and Risk parts", say: "Performance and Risk parts both Strong: returns that were also steady.", set: { perf: ["70", ""], risk: ["70", ""] } },
 ];
-export const activeView = (q: SQuery) => VIEWS.find((v) => q.view === v.id)?.id ?? "";
+/** Task #656 ("The preset screens become the quick screen chips in the first row ... Re-check each preset's rules so it still returns a sensible list once
+ *  combined with bar filters"): a preset now sets only its own score rules and keeps every other filter (category, plan, fund house, search, ranges), so
+ *  "Low cost" within Flexi Cap, Direct, is Flexi Cap Direct funds with those rules. It was a fresh screen that dropped everything but the plan. The fields any
+ *  preset sets are cleared first, so one preset is on at a time, and a preset is on exactly while its rules are what the filters hold (setting the same
+ *  rules by hand lights its chip; changing one of them turns it off). */
+const VIEW_KEYS = [...new Set(VIEWS.flatMap((v) => Object.keys(v.set)))] as ("min" | "perf" | "risk" | "cost")[];
+const blankOf = (k: (typeof VIEW_KEYS)[number]) => (k === "min" ? "" : ["", ""]) as never;
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+export const activeView = (q: SQuery) => VIEWS.find((v) => VIEW_KEYS.every((k) => same(q[k], (v.set as Record<string, unknown>)[k] ?? blankOf(k))))?.id ?? "";
+/** The query with preset `id` turned on (or off, when it is the one on), every other filter kept. */
+export function withView(q: SQuery, id: string): SQuery {
+  const n: SQuery = { ...q, page: 1, view: "" };
+  for (const k of VIEW_KEYS) n[k] = blankOf(k);
+  if (activeView(q) === id) return n;
+  return { ...n, ...(VIEWS.find((v) => v.id === id)?.set ?? {}) };
+}
 
 export function queryToParams(q: SQuery): URLSearchParams {
   const p = new URLSearchParams(), d = emptyQuery();
@@ -90,6 +109,8 @@ export function queryToParams(q: SQuery): URLSearchParams {
   put("status", q.status); put("min", q.min); put("max", q.max);
   for (const k of ["perf", "risk", "cost", "quality", "aum", "age"] as const) { put(k + "_min", q[k][0]); put(k + "_max", q[k][1]); }
   put("ter_max", q.terMax); put("q", q.q);
+  put("amc", q.amc); put("ter_min", q.terMin);
+  for (const k of ["r1y", "r3y", "r5y"] as const) { put(k + "_min", q[k][0]); put(k + "_max", q[k][1]); }
   if (q.full) p.set("full", "1");
   if (q.sort !== d.sort || q.dir !== d.dir) { p.set("sort", q.sort); p.set("dir", q.dir); }
   if (q.page > 1) p.set("page", String(q.page));
@@ -104,6 +125,8 @@ export function paramsToQuery(p: URLSearchParams): SQuery {
   q.subs = list("sub"); q.labels = list("labels").filter((l) => (LABELS as readonly string[]).includes(l));
   q.status = ["RATED", "PROVISIONAL"].includes(g("status")) ? g("status") : "";
   q.min = g("min"); q.max = g("max"); q.terMax = g("ter_max"); q.q = g("q"); q.full = g("full") === "1";
+  q.amc = g("amc").slice(0, 120); q.terMin = g("ter_min");
+  for (const k of ["r1y", "r3y", "r5y"] as const) q[k] = [g(k + "_min"), g(k + "_max")];
   for (const k of ["perf", "risk", "cost", "quality", "aum", "age"] as const) q[k] = [g(k + "_min"), g(k + "_max")];
   q.sort = g("sort") || "final"; q.dir = g("dir") === "asc" ? "asc" : "desc";
   q.page = Math.max(1, parseInt(g("page")) || 1); q.view = VIEWS.some((v) => v.id === g("view")) ? g("view") : ""; q.tab = g("tab") === "board" ? "board" : "table";
@@ -134,7 +157,11 @@ export function chips(q: SQuery): { id: string; text: string }[] {
   if (q.status) out.push({ id: "status", text: q.status === "RATED" ? "Rated" : "Provisional" });
   const rng = (id: string, name: string, [a, b]: [string, string]) => { if (a || b) out.push({ id, text: `${name} ${a || "0"} to ${b || "∞"}` }); };
   rng("score", "Score", [q.min, q.max]); rng("perf", "Performance", q.perf); rng("risk", "Risk", q.risk); rng("cost", "Cost", q.cost); rng("quality", "Quality", q.quality); rng("aum", "AUM (₹ Cr)", q.aum); rng("age", "Age (yrs)", q.age);
-  if (q.terMax) out.push({ id: "ter", text: `Expense ratio up to ${q.terMax}%` });
+  if (q.amc) out.push({ id: "amc", text: `Fund house: ${q.amc}` });
+  rng("r1y", "1Y return %", q.r1y); rng("r3y", "3Y return %", q.r3y); rng("r5y", "5Y return %", q.r5y);
+  if (q.terMin && q.terMax) out.push({ id: "ter", text: `Expense ratio ${q.terMin}% to ${q.terMax}%` });
+  else if (q.terMin) out.push({ id: "ter", text: `Expense ratio ${q.terMin}% or more` });
+  else if (q.terMax) out.push({ id: "ter", text: `Expense ratio up to ${q.terMax}%` });
   if (q.full) out.push({ id: "full", text: "Full data only" });
   if (q.q) out.push({ id: "q", text: `Name has "${q.q}"` });
   return out;
@@ -144,7 +171,7 @@ export function clearChip(q: SQuery, id: string): SQuery {
   switch (id) {
     case "plan": n.plan = d.plan; break; case "subs": n.subs = []; break; case "labels": n.labels = []; break; case "status": n.status = ""; break;
     case "score": n.min = n.max = ""; break; case "perf": case "risk": case "cost": case "quality": case "aum": case "age": n[id] = ["", ""]; break;
-    case "ter": n.terMax = ""; break; case "full": n.full = false; break; case "q": n.q = ""; break;
+    case "ter": n.terMax = n.terMin = ""; break; case "amc": n.amc = ""; break; case "r1y": case "r3y": case "r5y": n[id] = ["", ""]; break; case "full": n.full = false; break; case "q": n.q = ""; break;
   }
   return n;
 }
