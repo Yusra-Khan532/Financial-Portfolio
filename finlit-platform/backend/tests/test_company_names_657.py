@@ -188,5 +188,6 @@ async def test_the_data_audit_lists_what_is_still_cut(db):
         ctx = dataaudit.Ctx(conn, db.redis, db.test_settings, quick=True)
         await dataaudit.check_company_names(ctx)
     f = [x for x in ctx.findings if x.feature.startswith("Company names")]
-    assert len(f) == 1 and f[0].severity == "MISSING" and f[0].count >= 2
+    # of the test's own rows only ZZ657D stays cut (A to C are completed, E is a whole name); other rows in a shared test database may add to it
+    assert len(f) == 1 and f[0].severity == "MISSING" and f[0].count >= 1
     assert any("ZZ657D" in e for e in f[0].examples) or f[0].count > 6
