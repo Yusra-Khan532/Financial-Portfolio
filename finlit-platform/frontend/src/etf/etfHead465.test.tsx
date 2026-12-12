@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Task #465 (team, 28 Nov 2026), ETFs: "make this ui correction why is it overlapping". With a filter on, Reset all broke over two lines
 // and Hide filters was cut off at the Filters box's edge. Hide filters now stays on the title row and Reset all takes its own row.
+// Task #656 moved the filters to the shared filter bar; its row's actions (More filters, Reset, Hide filters) are checked here now.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render } from "@testing-library/react";
@@ -20,15 +21,18 @@ afterEach(() => { cleanup(); try { localStorage.clear(); } catch { /* jsdom */ }
 const open = (q: string) => render(<MemoryRouter initialEntries={[`/etfs${q}`]}><EtfListPage /></MemoryRouter>);
 
 describe("task #465: the Filters header fits the panel", () => {
-  it("with a filter on: Filters, 1 on, Hide filters, then Reset all (the order the eye and the Tab key follow)", () => {
+  // task #656: the panel's header gave way to the filter bar's row; its actions keep one order: More filters, Reset, Hide filters
+  it("with a filter on: More filters, Reset, then Hide filters, all on the bar's row (task #656)", () => {
     open("?asset=equity");
-    const head = document.querySelector(".etf-side-h")!;
-    expect([...head.children].map((e) => e.textContent!.trim())).toEqual(["Filters", "1 on", "Hide filters", "Reset all"]);
+    const acts = document.querySelector(".fbar .fb-acts")!;
+    expect([...acts.children].map((e) => e.textContent!.trim())).toEqual(["+ More filters", "Reset", "Hide filters"]);
+    expect((acts.querySelector(".fb-reset") as HTMLButtonElement).disabled).toBe(false);
   });
-  it("with no filter on there is no Reset all and no second row", () => {
+  it("with no filter on, Reset is there but off (task #656: it no longer comes and goes)", () => {
     open("");
-    const head = document.querySelector(".etf-side-h")!;
-    expect([...head.children].map((e) => e.textContent!.trim())).toEqual(["Filters", "Hide filters"]);
+    const acts = document.querySelector(".fbar .fb-acts")!;
+    expect([...acts.children].map((e) => e.textContent!.trim())).toEqual(["+ More filters", "Reset", "Hide filters"]);
+    expect((acts.querySelector(".fb-reset") as HTMLButtonElement).disabled).toBe(true);
     expect(css).toMatch(/\.etf-side-h:has\(\.etf-resetl\)::after\s*\{[^}]*flex-basis: 100%/);
   });
   it("nothing in the header breaks inside itself; Reset all goes to its own row; the CSS is loaded and scoped to the ETF list", () => {

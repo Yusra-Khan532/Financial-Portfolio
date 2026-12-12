@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Task #359 (team, 23 Nov 2026), the ETF page: (1) named just "ETFs"; (2) Hide filters inside the Filters box (Show filters in the toolbar as before);
 // (3) the panel's scrollbar inside the rounded box; (4) the toolbar band, which read as a black strip, a card like the rest.
+// Task #656 replaced the panel and the toolbar with the shared filter bar above the table; (2) to (4) now check the bar.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -20,20 +21,22 @@ const open = () => render(<MemoryRouter><EtfListPage /></MemoryRouter>);
 
 describe("task #359: the ETF page", () => {
   it("is named just ETFs", () => { open(); expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("ETFs"); });
-  it("has Hide filters inside the Filters box, and (task #360) a slim Show filters column once hidden", () => {
+  // task #656: the Filters box is now the shared filter bar above the table; Hide filters is in it and folds it to one line (no slim column any more)
+  it("has Hide filters inside the filter bar (task #656), folding it to one Filters line", () => {
     open();
-    const panel = document.getElementById("etf-filters")!;
-    const hide = within(panel).getByRole("button", { name: "Hide filters" });
-    expect(document.querySelector(".etf-tools .etf-ftog")).toBeNull();
+    const bar = document.getElementById("fbar-etfs")!;
+    const hide = within(bar).getByRole("button", { name: "Hide filters" });
+    expect(document.querySelector(".etf-tools .etf-ftog, .etf-showf")).toBeNull();
     fireEvent.click(hide);
-    expect(document.getElementById("etf-filters")).toBeNull();
-    expect(document.querySelector(".etf-side.is-shut .etf-showf")!.textContent).toBe("Show filters");
+    expect(document.getElementById("fbar-etfs")!.classList.contains("fb-min")).toBe(true);
+    expect(within(document.getElementById("fbar-etfs")!).getByRole("button", { name: /^Filters \(0\)/ })).toBeTruthy();
   });
-  it("keeps the panel's scrollbar inside the rounded box and the toolbar is a card", () => {
+  it("task #656: no side panel to scroll and no toolbar band; the filters are one card above the table and Columns sits on the count line", () => {
     open();
-    expect(document.querySelector("#etf-filters > .etf-side-in")).toBeTruthy();
-    expect(css).toMatch(/\.etf-list \.etf-side:not\(\.etf-drawer\) \{ padding: 0; overflow: hidden; max-height: none; \}/);
-    expect(css).toMatch(/\.etf-list \.etf-side-in::-webkit-scrollbar-track \{ background: none; margin: 14px 0; \}/);
-    expect(css).toMatch(/\.wrap\.etf-list \.etf-tools \{ padding: 8px; background: var\(--s1\); border: 1px solid var\(--border\); border-radius: var\(--r-card\); \}/);
+    expect(document.getElementById("etf-filters")).toBeNull();
+    expect(document.querySelector(".etf-tools")).toBeNull();
+    expect(document.querySelector(".fbar .fb-row")).toBeTruthy();
+    expect(document.querySelector(".etf-countrow .etf-colwrap")).toBeTruthy();
+    expect(css).toContain(".etf-list .etf-side-in::-webkit-scrollbar");   // the old rules stay in their file (loaded, scoped to classes no longer drawn)
   });
 });

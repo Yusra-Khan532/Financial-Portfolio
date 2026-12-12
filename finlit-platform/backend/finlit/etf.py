@@ -1075,6 +1075,9 @@ LIST_FIELDS = {"name": "display_name", "price": "price", "change": "change_pct",
                "ret5y": "ret_5y", "cagr3y": "cagr_3y", "cagr5y": "cagr_5y", "vol1y": "vol_1y", "mdd1y": "mdd_1y", "mdd3y": "mdd_3y", "mdd5y": "mdd_5y",
                "turnover": "avg_turnover", "premium": "nav_premium", "from52": "from52", "ter": "ter"}
 FILTER_KEYS = {k: v for k, v in LIST_FIELDS.items() if k not in ("name", "price", "change", "turnover", "from52", "ter")}
+# Task #656 (the /etfs filter bar's More filters): expense ratio (percent a year, from the TER lookup, not a column of etf_funds) and traded a day,
+# given in rupees crore (the column holds rupees). Like the other ranges, an ETF with no figure is left out and counted in "excluded".
+EXTRA_FILTERS = ("ter", "turnover")
 TER_SECONDS = 1800           # the expense ratios change once a day at most (AMFI's TER file, the fund houses' own pages)
 SYMBOL_RE = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 ISIN_RE = re.compile(r"^IN[A-Z0-9]{9}[0-9]$")
@@ -1179,6 +1182,15 @@ def _facets(rows: Sequence[dict]) -> Tuple[List[dict], List[dict]]:
            ([{"key": "none", "label": "Not classified", "group": "none", "count": facets["none"]}] if facets.get("none") else [])
     groups = [{"key": k, "label": v, "count": sum(1 for r in rows if r.get("asset_class") == k)} for k, v in GROUPS.items()]
     return cats, groups
+
+
+def _houses(rows: Sequence[dict]) -> List[dict]:
+    """Task #656 (the /etfs filter bar's Fund house): every fund house with its number of listed ETFs, the most first (AMFI's register names)."""
+    n: Dict[str, int] = {}
+    for r in rows:
+        if r.get("fund_house"):
+            n[r["fund_house"]] = n.get(r["fund_house"], 0) + 1
+    return [{"name": k, "count": v} for k, v in sorted(n.items(), key=lambda kv: (-kv[1], kv[0].lower()))]
 
 
 def _meta(rows: Sequence[dict]) -> dict:
@@ -1322,14 +1334,16 @@ async def list_etfs(request: Request, q: str = "", category: str = "", asset: st
     sort = sort if sort in LIST_FIELDS else "turnover"       # no order by Mutual Fund Score: the score is not given for exchange-traded funds
     desc = (order or ("asc" if sort == "name" else "desc")).lower() != "asc"
     limit, offset = max(1, min(limit, 100)), max(0, min(offset, 5000))
-    ranges = {k: (_bound(qp.get(k + "Min")), _bound(qp.get(k + "Max"))) for k in FILTER_KEYS}
+    ranges = {k: (_bound(qp.get(k + "Min")), _bound(qp.get(k + "Max"))) for k in (*FILTER_KEYS, *EXTRA_FILTERS)}
     ranges = {k: v for k, v in ranges.items() if v[0] is not None or v[1] is not None}
-    if not (q or cats or assets or ranges) and sort == "turnover" and desc:            # the default page: ready-made, no work at all
+    house = (qp.get("house") or "").strip()[:120]
+    if not (q or cats or assets or ranges or house) and sort == "turnover" and desc:            # the default page: ready-made, no work at all
         hot = await _hot(request.app)
         if hot and offset + limit <= len(hot["items"]):
             ters = await _ters(request.app, (await _load(request.app))["rows"])
             return _json({"items": [_with_ter(i, ters) for i in hot["items"][offset:offset + limit]], "total": hot["universe"], "universe": hot["universe"], "hotCount": len(hot["items"]), "offset": offset,
-                          "limit": limit, "excluded": 0, "categories": hot["categories"], "groups": hot["groups"], "asOf": hot["asOf"], "updatedAt": hot["updatedAt"],
+                          "limit": limit, "excluded": 0, "categories": hot["categories"], "groups": hot["groups"], "fundHouses": _houses((await _load(request.app))["rows"]),
+                          "asOf": hot["asOf"], "updatedAt": hot["updatedAt"],
                           "source": SOURCE, "disclaimer": DISCLAIMER})
     cache = await _load(request.app)
     rows = cache["rows"]
@@ -1353,12 +1367,20 @@ async def list_etfs(request: Request, q: str = "", category: str = "", asset: st
         pool = [r for r in pool if (r.get("category") or "none") in cats]
     if assets:
         pool = [r for r in pool if r.get("asset_class") in assets]
+    if house:
+        pool = [r for r in pool if r.get("fund_house") == house]                # one fund house, its name exactly as the facet gives it
+
+    def figure(r: dict, k: str) -> Optional[float]:
+        if k == "ter":
+            return (ters.get(r["isin"]) or {}).get("value")
+        if k == "turnover":
+            return r["avg_turnover"] / 1e7 if r.get("avg_turnover") is not None else None
+        return r.get(LIST_FIELDS[k])
     excluded = 0
     for k, (lo, hi) in ranges.items():
-        col = LIST_FIELDS[k]
         keep = []
         for r in pool:
-            v = r.get(col)
+            v = figure(r, k)
             if v is None:
                 excluded += 1
             elif (lo is None or v >= lo) and (hi is None or v <= hi):
@@ -1381,7 +1403,7 @@ async def list_etfs(request: Request, q: str = "", category: str = "", asset: st
     page = ordered[offset:offset + limit]
     fc, fg = _facets(rows)
     body = {"items": [_with_ter(row_view(r), ters) for r in page], "total": len(ordered), "universe": len(rows), "hotCount": sum(1 for r in rows if r.get("hot")), "offset": offset, "limit": limit,
-            "excluded": excluded, "categories": fc, "groups": fg,
+            "excluded": excluded, "categories": fc, "groups": fg, "fundHouses": _houses(rows),
             "asOf": cache["asOf"], "updatedAt": cache["updatedAt"], "source": SOURCE, "disclaimer": DISCLAIMER}
     return _json(body)
 
