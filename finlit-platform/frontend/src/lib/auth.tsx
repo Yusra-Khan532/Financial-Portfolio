@@ -3,7 +3,7 @@
 import { setSeesAllNow } from "./adminView";
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { apiGet, apiSend, setCsrf } from "./api";
+import { apiGet, apiSend, sessionReading, setCsrf } from "./api";
 import { DEMO } from "./demo";
 
 /** The access TIER every gate written before task #410 checks (the server's entitlements.RANK). The plan itself is a PlanKey; its tier is tierOf(). */
@@ -69,9 +69,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryKey: ["me"], enabled: !DEMO, staleTime: 5 * 60_000, retry: 1, refetchOnWindowFocus: true,
     // The CSRF token is stored here, the moment the session arrives: a page's own effect (child effects run before this provider's) may
     // send a request in the very render that flips "ready", and without the token the server answers bad_csrf.
-    queryFn: async () => { const m = await apiGet<Me>("/api/auth/me"); setCsrf(m.csrf); return m; },
+    queryFn: async () => { const m = await apiGet<Me>("/api/auth/me"); setCsrf(m.csrf); sessionReading(false); return m; },
   });
   const me = DEMO ? VISITOR : q.data ?? VISITOR;
+  // Task #616 rework 2: marked in render, before any page effect can send a POST; released when the session is known (or could not be read).
+  if (!DEMO && q.isPending) sessionReading(true);
+  useEffect(() => { if (!q.isPending) sessionReading(false); }, [q.isPending]);
   useEffect(() => { setCsrf(me.csrf); }, [me.csrf]);
 
   const clearPlanData = useCallback(() => { qc.removeQueries({ predicate: (q) => !KEEP_KEYS.has(String(q.queryKey[0])) }); }, [qc]);

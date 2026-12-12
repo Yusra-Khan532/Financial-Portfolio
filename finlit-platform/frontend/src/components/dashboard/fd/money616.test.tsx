@@ -161,7 +161,7 @@ const D = (): MoneyData => {
     classRow("mf", [item("1", 471950, -0.17, 9.4)], { score: { kind: "mfs", value: 71, label: "Healthy", locked: false, why: null } }),
     classRow("etf", [item("X", 73480, 0.24, 11)], { score: { kind: "none", value: null, label: null, locked: false, why: "ETFs get no Mutual Fund Score" } }),
   ]);
-  return { model: "prism", eq: ROWS, wl: [], classes, mfHold: [], etfItems: [], periods: undefined, priced: "2026-12-10", navOn: "2026-12-10", quarter: "Sep 2026", loading: false, fundsLoading: false,
+  return { model: "prism", eq: ROWS, wl: [], classes, mfHold: [], etfItems: [], periods: undefined, priced: "2026-12-10", navOn: "2026-12-10", quarter: "Sep 2026", loading: false, fundsLoading: false, failed: { eq: false, mf: false, etf: false }, missing: null,
     counts: { all: 6, eq: 4, mf: 1, etf: 1, watch: 0 } } as unknown as MoneyData;
 };
 

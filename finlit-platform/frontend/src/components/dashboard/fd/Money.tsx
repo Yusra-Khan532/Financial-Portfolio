@@ -93,7 +93,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
       : { kind: "prism", value: null, label: null, locked: true, why: "FinLit Prism comes with a plan that has it." },
       st: middleWord(eq.map((r) => r.st)), lt: middleWord(eq.map((r) => r.lt)) }),
     classRow("mf", mfItems, { score: { kind: "mfs", value: sum?.score?.value != null ? Math.round(sum.score.value) : null, label: sum?.score?.label ?? fundWord(sum?.score?.value ?? null), locked: !!sum?.score?.locked,
-      why: sum?.score?.locked ? "The Mutual Fund Score comes with Gold." : sum?.score?.why ?? (mfItems.length ? `Average of your ${mfItems.length} ${nounOf("mf", mfItems.length)}` : "No mutual funds added yet.") } }),
+      why: sum?.score?.locked ? "The Mutual Fund Score comes with Gold." : sum?.score?.why ?? (mfItems.length ? `Average of your ${mfItems.length} ${nounOf("mf", mfItems.length)}` : mf.isError && !mf.data ? "Your mutual funds could not be loaded just now." : "No mutual funds added yet.") } }),
     classRow("etf", etfIt, { score: { kind: "none", value: null, label: null, locked: false, why: "ETFs get no Mutual Fund Score" } }),
   ]);
   const idx = useIndices();   // the market's last close, when the quotes carry no date of their own
@@ -101,10 +101,35 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
   const navOn = mf.data?.dataDate ?? null;
   const quarter = fins.map((f) => f.data?.quarterly?.pl?.periodEnds?.slice(-1)[0]).filter((x): x is string => !!x).sort().pop() ?? null;
   const loading = quotes.isLoading || pick.holdings === undefined;
-  return { model, eq, wl, classes, mfHold, etfItems, periods: P, priced, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, fundsLoading: mf.isLoading || etf.isLoading,
+  // Task #616 rework 2 (live check of 12 Dec 2026): when the fund or ETF list could not be loaded, section 01 showed "0 funds" and a total without
+  // them, and the five figures copied it (−₹54,315 for 40 s instead of −₹1,59,305). A list that failed now says so, the total and the shares of it
+  // stay blank with the reason, and the list is asked for again every RELOAD_MS until it answers.
+  const failed: Record<ClassKey, boolean> = { eq: false, mf: fundsOn && mf.isError && !mf.data, etf: fundsOn && etf.isError && !etf.data };
+  const missing = missingLine(failed);
+  const refetchMf = mf.refetch, refetchEtf = etf.refetch;
+  useEffect(() => {
+    if (!missing) return;
+    const t = setInterval(() => { if (failed.mf) void refetchMf(); if (failed.etf) void refetchEtf(); }, RELOAD_MS);
+    return () => clearInterval(t);
+  }, [missing, failed.mf, failed.etf, refetchMf, refetchEtf]);
+  const shown = missing ? { rows: classes.rows.map((r) => ({ ...r, share: null })), total: { ...classes.total, value: null, today: null, todayPct: null, week: null, month: null, y1: null } } : classes;
+  return { model, eq, wl, classes: shown, failed, missing, mfHold, etfItems, periods: P, priced, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, fundsLoading: mf.isLoading || etf.isLoading,
     counts: { all: heldSyms.length + mfHold.length + etfItems.length, eq: heldSyms.length, mf: mfHold.length, etf: etfItems.length, watch: watchSyms.length } as Record<MoneyTab, number> };
 }
 export type MoneyData = ReturnType<typeof useMoney>;
+
+/** How often a fund or ETF list that could not be loaded is asked for again (task #616 rework 2). */
+export const RELOAD_MS = 30_000;
+/** The money tile's short form: "Your mutual funds could not be loaded" (null when every list arrived). */
+export function missingShort(failed: Record<ClassKey, boolean>): string | null {
+  const names = [failed.mf && "mutual funds", failed.etf && "ETFs"].filter(Boolean) as string[];
+  return names.length ? `Your ${names.join(" and ")} could not be loaded` : null;
+}
+/** "Your mutual funds could not be loaded just now" (null when every list arrived): the reason section 01's total and the money tile stay blank. */
+export function missingLine(failed: Record<ClassKey, boolean>): string | null {
+  const names = [failed.mf && "mutual funds", failed.etf && "ETFs"].filter(Boolean) as string[];
+  return names.length ? `Your ${names.join(" and ")} could not be loaded just now, so the total waits for ${names.length > 1 ? "them" : "it"}. This tries again by itself every 30 seconds.` : null;
+}
 
 const TABS: [MoneyTab, string][] = [["all", "All"], ["eq", "Equity"], ["mf", "Mutual funds"], ["etf", "ETFs"], ["watch", "Watchlist"]];
 
@@ -152,6 +177,7 @@ function AllTab({ d, open, setOpen, compact }: { d: MoneyData; open: ClassKey | 
   const movers = movedMost(d.eq.map((r) => ({ ...r, chg: r.today })));
   const when = d.priced ? `Prices at the ${dayMonth(d.priced)} close${d.navOn && d.navOn !== d.priced ? ` · NAVs of ${dayMonth(d.navOn)}` : ""}` : "Prices at the last close";
   return (<>
+    {d.missing && <p className="fd-wnone" role="status">{d.missing}</p>}
     <div className="fd-mtw" data-p1-hide="">
       <table className="fd-mt">
         <thead><tr><th scope="col">Investments</th><th scope="col">Value</th><th scope="col">Today</th><th scope="col">1 year</th><th scope="col">Share of total</th><th scope="col">Score</th>
@@ -160,8 +186,8 @@ function AllTab({ d, open, setOpen, compact }: { d: MoneyData; open: ClassKey | 
           const on = open === r.k;
           return [
             <tr key={r.k} className={"fd-mrow" + (on ? " on" : "")} aria-expanded={on} tabIndex={0} onClick={() => setOpen(on ? null : r.k)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(on ? null : r.k); } }}>
-              <td><span className="fd-an"><i className={CLASS_DOT[r.k]} aria-hidden="true" /><span><b>{r.label}</b><small>{r.count} {r.noun}</small></span></span></td>
-              <td className="n">{r.value == null ? <span className="fd-fa" title={r.count ? "No quantity or price yet" : "None added yet"}>{MINUS}</span> : rs(r.value)}</td>
+              <td><span className="fd-an"><i className={CLASS_DOT[r.k]} aria-hidden="true" /><span><b>{r.label}</b><small>{d.failed[r.k] ? "Could not be loaded" : `${r.count} ${r.noun}`}</small></span></span></td>
+              <td className="n">{r.value == null ? <span className="fd-fa" title={d.failed[r.k] ? "This list could not be loaded just now" : r.count ? "No quantity or price yet" : "None added yet"}>{MINUS}</span> : rs(r.value)}</td>
               <td className={"n " + tone(r.today)}>{r.today == null ? MINUS : rs(r.today, true)}<small>{pc(r.todayPct)}</small></td>
               <td className={"n " + tone(r.y1)}>{pc(r.y1, 1)}</td>
               <td><span className="fd-shr"><span><i className={CLASS_DOT[r.k]} style={{ width: `${(r.share ?? 0).toFixed(1)}%` }} /></span>{r.share == null ? MINUS : Math.round(r.share) + "%"}</span></td>
@@ -299,6 +325,7 @@ export function EqTable({ rows, kind, compact, quarter, prismOn, full = false }:
 function MfTab({ d }: { d: MoneyData }) {
   const r = d.classes.rows.find((x) => x.k === "mf")!;
   const types = fundTypes(d.mfHold.map((h) => ({ category: h.category, value: h.current, r1y: h.returns?.r1y ?? null, score: h.score?.final ?? null, locked: !!h.score?.locked })));
+  if (d.failed.mf) return <div className="fd-empty"><p>Your mutual funds could not be loaded just now. This tries again by itself every 30 seconds.</p></div>;
   if (!d.mfHold.length) return <div className="fd-empty"><b>No mutual funds added yet</b><p>Add your mutual funds to see their value, 1-year return and Mutual Fund Score here.</p><Link className="fd-btn" to="/mf-portfolio">Add a fund</Link></div>;
   const tv = types.reduce((a, t) => a + (t.value ?? 0), 0);
   return (<>
@@ -317,6 +344,7 @@ function MfTab({ d }: { d: MoneyData }) {
 
 function EtfTab({ d }: { d: MoneyData }) {
   const r = d.classes.rows.find((x) => x.k === "etf")!;
+  if (d.failed.etf) return <div className="fd-empty"><p>Your ETFs could not be loaded just now. This tries again by itself every 30 seconds.</p></div>;
   if (!d.etfItems.length) return <div className="fd-empty"><b>No ETFs added yet</b><p>Add the ETFs you hold on the ETF portfolio page to see their value and today's move here.</p><Link className="fd-btn" to="/etf-portfolio">Add your ETFs</Link></div>;
   const tv = d.etfItems.reduce((a, e) => a + (e.value ?? 0), 0);
   return (<>

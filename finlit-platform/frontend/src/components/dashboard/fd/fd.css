@@ -284,6 +284,11 @@
   .fd .fd-mvg:not(.open) .fd-mvc:nth-child(n+3) { display: none; }
   .fd .fd-mv-more { display: block; }
   .fd .fd-mt th:nth-child(n+4), .fd .fd-mt tr:not(.fd-mdx) > td:nth-child(n+4) { display: none; }
+  /* task #616 rework 2: three columns of crore figures (₹2,05,41,166, −₹1,59,305) did not fit 390 px with 12 px on every side (a 26 px sideways scroll
+     cut off Today); the phone keeps 6 px between columns and none at the card's edges */
+  .fd .fd-mt th, .fd .fd-mt td { padding-left: 6px; padding-right: 6px; }
+  .fd .fd-mt :is(th, td):first-child { padding-left: 0; }
+  .fd .fd-mt tr:not(.fd-mdx) > :is(th, td):nth-child(3) { padding-right: 0; }
   .fd .fd-ph-only { display: flex; }
   .fd .fd-srch { max-width: none; flex-basis: 100%; }
   .fd .fd-sp { display: none; }

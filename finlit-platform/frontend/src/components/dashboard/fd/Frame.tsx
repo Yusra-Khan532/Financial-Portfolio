@@ -137,10 +137,12 @@ export const useIndexCloses = (code: string) =>
 
 /** Task #616 rework (11 Dec 2026): the money tile reads section 01's own figures and the alerts tile section 03's own count, so a tile and its
  *  section can never disagree (the live check found "−₹385, 1 of your 114 shares rose" beside section 01's −₹57,081, and "79 new" beside "0 new"). */
-export type TileMoney = { today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean };
+export type TileMoney = { today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean;
+  /** task #616 rework 2: section 01's list that could not be loaded ("Your mutual funds could not be loaded"); the total waits for it */ missing?: string | null };
 export type TileAlerts = { nNew: number; own: number; ready: boolean; failed?: boolean };
 /** "52 of your 114 shares rose", with how many have no figure for the day when some are missing; the reason when nothing is known. */
 export function moneySub(m: TileMoney): string {
+  if (m.missing) return m.missing;
   if (!m.shares) return m.today != null ? "Your funds and ETFs" : "Add your investments to see this";
   if (!m.known) return m.loading ? "Loading prices…" : "No price for your shares yet";
   const base = `${m.rose} of your ${m.shares} ${m.shares === 1 ? "share" : "shares"} rose`;

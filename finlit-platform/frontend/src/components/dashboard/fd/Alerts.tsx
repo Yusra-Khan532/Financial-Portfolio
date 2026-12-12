@@ -65,9 +65,10 @@ export function AlertsTools({ d, open, onToggle, menu }: { d: AlertsData; open: 
   const c = counts(d.list);
   return (
     <div className="fd-m-tools fd-a-tools">
-      <span className={"fd-a-new" + (d.nNew ? "" : " fd-quiet")}>{badge(d.nNew)}</span>
-      {open && <span className="fd-a-cnt">Automatic <b>{c.auto}</b></span>}
-      {open && <span className="fd-a-cnt">Set by you <b>{c.mine}</b></span>}
+      {/* task #616 rework 2: the same state as the five figures' Alerts tile; never "0 new" before the alerts have arrived */}
+      <span className={"fd-a-new" + (d.ready && !d.failed && d.nNew ? "" : " fd-quiet")}>{!d.ready ? "Loading…" : d.failed ? "Could not be loaded" : badge(d.nNew)}</span>
+      {open && d.ready && !d.failed && <span className="fd-a-cnt">Automatic <b>{c.auto}</b></span>}
+      {open && d.ready && !d.failed && <span className="fd-a-cnt">Set by you <b>{c.mine}</b></span>}
       <Link className="fd-btn fd-sm" to="/alerts"><Icon name="bell" size={14} />Create an alert</Link>
       <button type="button" className="fd-btn fd-sm" aria-expanded={open} aria-controls="fd-alerts-body" onClick={onToggle}>{open ? "Hide" : "Show"}<span aria-hidden="true">{open ? " ▴" : " ▾"}</span></button>
       <div className="fd-m-more" ref={box}>
@@ -129,7 +130,7 @@ export function AlertsFolded({ d, onOpen }: { d: AlertsData; onOpen: () => void 
   return (
     <button type="button" className="fd-a-sum" aria-expanded="false" aria-controls="fd-alerts-body" onClick={onOpen}>
       {d.list.length ? d.list.slice(0, 3).map((f) => <span key={f.id}><span className="fd-tg">{f.tag}</span>{f.symbol && <b>{codeLabel(f.symbol, null)}</b>}<small>{whenWord(f.at)}</small></span>)
-        : <span><small>{d.failed ? "Your alerts could not be loaded" : "No alert has triggered yet"}</small></span>}
+        : <span><small>{!d.ready ? "Loading your alerts…" : d.failed ? "Your alerts could not be loaded" : "No alert has triggered yet"}</small></span>}
       {d.inds.state === "ok" && <span><span><b>{d.inds.changed.length}</b> of your {d.inds.n} industries changed state</span></span>}
     </button>
   );

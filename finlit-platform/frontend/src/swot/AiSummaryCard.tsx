@@ -163,9 +163,13 @@ export function AiSummaryCard({ start, sig, addAction }: { start: SwotKind; sig?
   const [open, setOpen] = useState(readOpen);
   const s = q.data;
   const counts = useMemo(() => (s ? QUADS.filter((x) => s.status !== "few" || x === "S" || x === "W").map((x) => ({ q: x, n: s.points[x].length })) : []), [s]);
+  // Task #616 rework 2 (live check of 12 Dec): an answer that failed left no tabs, so Overall / Mutual funds / Stocks disappeared with the error;
+  // the tabs of the last answer stay, so the member can still switch.
+  const lastTabs = useRef<SwotKind[] | null>(null);
+  if (s?.tabs) lastTabs.current = s.tabs;
   if (!allowed) return null;
   if (q.error && (q.error.status === 401 || q.error.status === 403)) return null;
-  const tabs = s?.tabs ?? [start];
+  const tabs = s?.tabs ?? lastTabs.current ?? [start];
   const toggle = () => { const o = !open; setOpen(o); keepOpen(o); };
   const upd = updatedText(s?.updatedAt);
   return (

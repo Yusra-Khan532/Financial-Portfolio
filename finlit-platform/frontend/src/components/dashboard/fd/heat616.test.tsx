@@ -155,7 +155,7 @@ describe("task #616 pack 11 · wiring and styles", () => {
   it("a full card that replaces the old Index heatmap card", () => {
     expect([...FD_OWN.heat!]).toEqual(["heatmap"]);
     const dash = read("pages/Dashboard.tsx");
-    expect(dash).toContain('{r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}');
+    expect(dash).toContain('{r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={priceOn} compact={L.density === "compact"} />}');
     expect(dash).toContain('r.id === "heat" ? heatNote(heat.label, heat.cells.length || null)');
     expect(dash.indexOf("const heat = useHeat(rows);")).toBeLessThan(dash.indexOf("if (!ready) return"));
   });

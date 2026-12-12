@@ -2,7 +2,7 @@
 // as each day's list), the four calendar tiles, the day picker and the week ahead. Pure helpers here; the page and its parts are in pages/Results.tsx and
 // components/results/pack/ResultsPack.tsx. Counts and words only; every figure is the server's. Never advice.
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "./api";
+import { ApiError, apiGet } from "./api";
 import { addDays } from "./qresults";
 import { dayShort, sp, type Verdict, VERDICTS } from "./resultsPack";
 import { afterDot, capFirst } from "./dots";
@@ -14,13 +14,18 @@ export type CalResp = { today: string; from: string; to: string; days: CalDayOut
 /** Task #616 rework (11 Dec 2026): how long a results request may take before the page says it could not be loaded (the live check saw one hang 40 s+). */
 export const WAIT_MS = 20_000;
 export const RETRY_MS = 30_000;
+/** Task #616 rework 2 (live check of 12 Dec): a request that ran out of time or found the server busy (503) is not asked again at once: that kept
+ *  the panel on "Loading…" for 40 s (two 20 s waits). It says it could not be loaded and is asked again after RETRY_MS. A quick failure (a dropped
+ *  connection, a gateway error) is asked again once at once. */
+export const retryQuick = (n: number, e: unknown): boolean => n < 1 && e instanceof ApiError && e.status !== 503 && e.status !== 429 && e.status < 600 && e.status >= 500;
+export const againOnError = (q: { state: { status: string } }): number | false => (q.state.status === "error" ? RETRY_MS : false);
 export const useResultsCalendar = (from: string, to: string, symbols: string[] | null = null, enabled = true) => {
   const only = symbols ? [...symbols].sort().join(",") : "";
   return useQuery({
-    queryKey: ["results-calendar", from, to, only], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length), retry: 1,
+    queryKey: ["results-calendar", from, to, only], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length), retry: retryQuick,
     // A busy answer (503 while the server prepares a quarter after an update) or a timeout is asked again by itself every RETRY_MS, so the page fills in
     // without a reload.
-    refetchInterval: (q) => (q.state.status === "error" ? RETRY_MS : false),
+    refetchInterval: againOnError,
     queryFn: () => apiGet<CalResp>(`/api/results/calendar?from=${from}&to=${to}${only ? `&symbols=${encodeURIComponent(only)}` : ""}`, { signal: AbortSignal.timeout(WAIT_MS) }),
   });
 };

@@ -14,7 +14,7 @@ import { WIDGETS, prefs, usePrefs, type WidgetPref } from "../lib/prefs";
 import { FD_SLOTS, FD_OWN, COMPACT_DROP, fdPreOpen, fdPreset, fdRows, type FdId, type FdLayout } from "../lib/fdLayout";
 import { FdHead, FiveFigures, PreOpen, SectionBar, Tour, fdJump, useFdSize, type TileMoney } from "../components/dashboard/fd/Frame";
 import { FdCustomise, FdSection, HiddenRestore } from "../components/dashboard/fd/Sections";
-import { MoneyBody, MoneyExpanded, MoneyTools, moneyNote, useMoney } from "../components/dashboard/fd/Money";   // task #616 (pack 01): Your money
+import { MoneyBody, MoneyExpanded, MoneyTools, missingShort, moneyNote, useMoney } from "../components/dashboard/fd/Money";   // task #616 (pack 01): Your money
 import { useWeek, WeekBody, weekLine, WeekTools } from "../components/dashboard/fd/Week";   // task #616 (pack 02): Your week ahead
 import { AlertsBody, AlertsFolded, AlertsTools, useAlertsSection } from "../components/dashboard/fd/Alerts";   // task #616 (pack 03): Alerts
 import { NewsBody, NewsTools } from "../components/dashboard/fd/News";   // task #616 (pack 04): News, results and IPOs
@@ -161,7 +161,7 @@ export function Dashboard() {
   const al = useAlertsSection();
   // task #616 rework (11 Dec 2026): the money tile shows section 01's own total for today and its shares' moves, never a second count
   const tileMoney: TileMoney = { today: money.classes.total.today, todayPct: money.classes.total.todayPct, rose: money.eq.filter((r) => (r.today ?? 0) > 0).length,
-    shares: money.eq.length, known: money.eq.filter((r) => r.today != null).length, loading: money.loading };
+    shares: money.eq.length, known: money.eq.filter((r) => r.today != null).length, loading: money.loading, missing: missingShort(money.failed) };
   const [alSet, setAlSet] = useState<boolean | null>(null);
   const alOpen = alSet ?? (al.nNew > 0 || L.alertsOpen);
   const alToggle = () => { const next = !alOpen; setAlSet(next); setL({ ...L, alertsOpen: next }); };
@@ -242,6 +242,8 @@ export function Dashboard() {
   const name = firstName(user.name, user.email);
   // task #616 (pack 00): "Monday, 7 December · prices at the close · you hold 114 shares and follow 4 more"
   const asOf = idx.data?.asOf ?? null, closeDay = dayWord(new Date(), asOf);
+  // task #616 (rework 2): the prices' trading day comes from the index feed; the screener list's as_of is the day its scores were worked out (a Saturday said "12 Dec close" for the 11 Dec prices)
+  const priceOn = asOf ? asOf.slice(0, 10) : null;
   const prices = !idx.data ? null : idx.data.marketOpen ? "live prices" : closeDay === "Today" ? "prices at the close" : `prices at ${closeDay}'s close`;
   const nHeld = heldPick.size, nMore = Math.max(0, followed.length - nHeld);
   const holdLine = loadingFollowed ? null : nHeld ? `you hold ${nHeld} ${nHeld === 1 ? "share" : "shares"}${nMore ? ` and follow ${nMore} more` : ""}` : nMore ? `you follow ${nMore} ${nMore === 1 ? "stock" : "stocks"}` : "you hold and follow no stocks yet";
@@ -288,7 +290,7 @@ export function Dashboard() {
         {drawn.map((r) => {
           const blocks = inSlot(r.id);
           return (
-            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, uni.data?.asOf ?? null, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : r.id === "heat" ? heatNote(heat.label, heat.cells.length || null) : r.id === "screens" ? SCREENS_NOTE : r.id === "learn" ? learnNote(gloss.term) : undefined}
+            <FdSection key={r.id} id={r.id} n={r.n} w={r.w} explain={L.explain} note={r.id === "money" ? moneyNote(mTab, money) : r.id === "week" ? weekLine(week) : r.id === "alerts" ? (alOpen ? "Since you last looked · plus your industries that changed state this week" : "") : r.id === "news" ? newsNote(newsScope) : r.id === "income" ? "What your shares paid this financial year, and what is coming up" : r.id === "funds" ? "SIP debits, fund manager changes and funds that slipped in their category" : r.id === "market" ? marketNote(rows, priceOn, !!idx.data?.marketOpen) : r.id === "sectors" ? SECTORS_NOTE : r.id === "flows" ? FLOWS_NOTE : r.id === "global" ? globalNote : r.id === "heat" ? heatNote(heat.label, heat.cells.length || null) : r.id === "screens" ? SCREENS_NOTE : r.id === "learn" ? learnNote(gloss.term) : undefined}
               right={r.id === "news" ? <NewsTools scope={newsScope} onScope={(v) => setUi({ who: v })} hasStocks={symbols.length > 0} menu={<>
                 <a role="menuitem" href="/results">Open Results</a>
                 <a role="menuitem" href="/ipo">Open the IPO calendar</a>
@@ -352,8 +354,8 @@ export function Dashboard() {
               {r.id === "learn" && <LearnBody g={gloss} person={L.person} explain={L.explain} onExplain={(v) => setL({ ...L, explain: v, person: "own" })} />}
               {r.id === "tools" && <ShortcutsBody alerts={al.ownReady ? al.own : null} companies={rows.length || null} terms={gloss.terms.length || null} />}
               {r.id === "screens" && <ScreensBody d={screens} gold={has(PLAN_FOR_PRISM)} />}
-              {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
-              {r.id === "sectors" && <SectorsBody rows={rows} asOf={uni.data?.asOf ?? null} compact={L.density === "compact"} />}
+              {r.id === "heat" && <HeatBody s={heat} loading={loadingRows} failed={uni.isError && !rows.length} asOf={priceOn} compact={L.density === "compact"} />}
+              {r.id === "sectors" && <SectorsBody rows={rows} asOf={priceOn} compact={L.density === "compact"} />}
               {r.id === "market" && <MarketBody rows={rows} compact={L.density === "compact"} readings={blocks.some((b) => b.id === "marketread")} />}
               {blocks.length > 0 && <div className={"dsh-grid fd-in" + (r.id === "money" ? " fd-in-after" : "")}>
                 {cellsOf(blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + (r.w === "half" ? "full" : c.size) + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>)}
