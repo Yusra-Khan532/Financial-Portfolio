@@ -10,19 +10,6 @@ import { Blank, GlossInfo, Tone } from "./common";
 const pp = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 2)} pp`;
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 2)}%`;
 
-/** The sections the links jump to, in page order (C-2). The tracking link is left out when the index cannot be told. */
-export const SECTIONS: { id: string; label: string }[] = [
-  { id: "h-r3", label: "Returns" }, { id: "h-chart", label: "Price chart" }, { id: "etf-tracks", label: "How closely it tracks" }, { id: "hd-h", label: "What it invests in" },
-  { id: "h-risk", label: "Risk" }, { id: "h-nav", label: "NAV and premium" }, { id: "h-facts", label: "Key facts" },
-];
-
-export function SectionLinks({ hasTracking }: { hasTracking: boolean }) {
-  return (
-    <nav className="etf-jump" aria-label="Sections of this page">
-      {SECTIONS.filter((s) => hasTracking || s.id !== "etf-tracks").map((s) => <a key={s.id} href={`#${s.id}`}>{s.label}</a>)}
-    </nav>);
-}
-
 /** C-1: six cells under the header: Tracks, Expense ratio, Price vs NAV, Traded a day, 1 year, 5 years. */
 const FAILED = "The index and expense ratio could not be loaded right now; please try again.";
 export function Glance({ d, t, failed = false }: { d: EtfDetail; t: EtfTracking | undefined; failed?: boolean }) {
