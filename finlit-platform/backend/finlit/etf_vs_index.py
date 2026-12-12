@@ -828,7 +828,8 @@ async def compare_payload(request: Request, index: str, etfs: List[str], funds: 
     extra = {}
     for p in prods:
         if p["kind"] == "etf":
-            extra[p["id"]] = {"premium": etf.row_view(p["row"]).get("premium"), "navDate": p["row"]["nav_date"].isoformat() if p["row"].get("nav_date") else None}
+            pv = etf.row_view(p["row"])
+            extra[p["id"]] = {"premium": pv.get("premium"), "premiumWhy": (pv.get("why") or {}).get("nav_premium"), "premiumChecked": pv.get("premiumChecked"), "navDate": p["row"]["nav_date"].isoformat() if p["row"].get("nav_date") else None}
     # summary
     summ = None
     if "_te" in body:
@@ -873,6 +874,22 @@ async def compare(request: Request, index: str = Query(..., pattern="^[a-z0-9]{3
 # ====================================================================================== one ETF page: how closely it follows its index (task #134)
 FOR_TTL = 1800
 NOT_TOLD = "The index this ETF follows could not be told from its stated benchmark or its name, so it is not compared with others."
+NOT_CARRIED = ("Its stated benchmark is the %s. We do not carry that index's daily levels, so how closely the ETF follows it is not worked out here, "
+               "and it is not compared with others.")
+TER_WHY = "Not published in the sources loaded for this scheme."
+
+
+async def own_ter(app, r: dict, f: dict) -> Tuple[dict, Optional[float]]:
+    """The ETF's own expense ratio: its fund facts first (as the peers table), else the same AMFI TER file reading the ETF list uses (task #656 F2:
+    the Mirae Asset NYSE FANG+ ETF showed one on the list and a dash on its page)."""
+    ter = _fact(f.get("ter"), TER_WHY)
+    pct = _pct_of(ter.get("value"))
+    if pct is None:
+        t = (await etf._ters(app, (await etf._load(app))["rows"])).get(r["isin"]) or {}
+        if t.get("value") is not None:
+            pct = float(t["value"])
+            ter = {"value": f"{pct:.2f}%", "asOf": t.get("asOf"), "source": t.get("source"), "note": None}
+    return ter, pct
 
 
 def tracking_1y(days: Sequence[int], etf_vals: Sequence[float], idx_vals: Sequence[float]) -> dict:
@@ -897,8 +914,16 @@ async def for_payload(request: Request, sym: str) -> dict:
     opts = await cached_options(app, "Direct")
     me = next((e for e in opts["etfs"] if e["symbol"] == sym), None)
     base = {"symbol": sym, "disclaimer": DISCLAIMER, "generatedAt": datetime.now(timezone.utc).isoformat()}
-    if not me:
-        return {**base, "index": None, "why": NOT_TOLD}
+    if not me:   # task #656 (F2): the page still shows the stated benchmark and the expense ratio
+        f = await facts_of(app.state.store.pool, r["isin"])
+        ter, tpct = await own_ter(app, r, f)
+        bm = f.get("benchmark") if isinstance(f.get("benchmark"), dict) else {}
+        stated = bm.get("value") if isinstance(bm.get("value"), str) and bm.get("value").strip() else None
+        out = {**base, "index": None, "why": NOT_TOLD, "ter": ter, "terPct": tpct}
+        if stated:
+            out["stated"] = {"value": stated.strip(), "asOf": bm.get("asOf"), "source": bm.get("source")}
+            out["why"] = NOT_CARRIED % stated.strip()
+        return out
     key = me["index"]
     label, code = INDEX_BY[key][1], INDEX_BY[key][2]
     pool = app.state.store.pool
@@ -912,7 +937,8 @@ async def for_payload(request: Request, sym: str) -> dict:
         v = etf.row_view(x) if x else {}
         peers.append({"kind": "etf", "id": e["symbol"], "name": e["name"], "house": e.get("fundHouse"), "self": e["symbol"] == sym, "ter": ter, "terPct": _pct_of(ter.get("value")),
                       "traded": v.get("avgTurnover"), "tradedWhy": None if v.get("avgTurnover") is not None else "No traded value in the last 20 sessions.",
-                      "premium": v.get("premium"), "premiumWhy": None if v.get("premium") is not None else "No NAV for the day of the last close.", "navDate": v.get("navDate")})
+                      "premium": v.get("premium"), "premiumWhy": None if v.get("premium") is not None else ((v.get("why") or {}).get("nav_premium") or "No NAV for the day of the last close."),
+                      "premiumChecked": v.get("premiumChecked"), "navDate": v.get("navDate")})
     for fd, f in zip(funds, facts[len(etfs):]):
         ter = _fact(f.get("terDirect"), "Not published in the sources loaded for this scheme.")
         peers.append({"kind": "fund", "id": str(fd["code"]), "name": fd["name"], "house": fd.get("amc"), "self": False, "ter": ter, "terPct": _pct_of(ter.get("value")),
@@ -928,6 +954,9 @@ async def for_payload(request: Request, sym: str) -> dict:
     track["basis"] = "AMFI NAV" if basis == "nav" else "NSE closing price"
     track["index"] = "price index: dividends are not included, so they sit in the difference"
     me_ter = next((p for p in peers if p["self"]), None)
+    if me_ter is None or me_ter["terPct"] is None:   # task #656 (F2): the list's AMFI TER reading when the facts have none
+        own, opct = await own_ter(app, r, {})
+        me_ter = {"ter": own if opct is not None else (me_ter or {}).get("ter") or own, "terPct": opct}
     return {**base, "index": {"key": key, "label": label, "code": code, "basis": me.get("indexBasis"), "returnType": me.get("returnType")}, "tracking": track,
             "ter": me_ter["ter"] if me_ter else {"value": None, "why": "Not published in the sources loaded for this scheme."}, "terPct": me_ter["terPct"] if me_ter else None,
             "peers": peers, "counts": {"etfs": len(etfs), "funds": len(funds)},

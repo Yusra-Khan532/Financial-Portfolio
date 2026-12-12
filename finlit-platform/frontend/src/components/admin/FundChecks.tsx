@@ -3,8 +3,8 @@
 // can be tuned after the first week of reports.
 import { useState } from "react";
 import { Link } from "react-router";
-import { useQuery } from "@tanstack/react-query";
-import { ApiError, apiGet } from "../../lib/api";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { fmtDate, fmtDateTime } from "../../lib/format";
 import "../../styles/fundchecks.css";
 
@@ -21,7 +21,7 @@ export type FundChecks = {
   total: number; limit: number; offset: number; rows: FundCheckRow[];
 };
 
-export const RULE_LABEL: Record<string, string> = { stale: "Behind the source", late: "Not published yet", mismatch: "Differs from the source", missing: "Missing", review: "To review" };
+export const RULE_LABEL: Record<string, string> = { stale: "Behind the source", late: "Not published yet", mismatch: "Differs from the source", missing: "Missing", review: "To review", checked: "Checked, shown with a note" };
 const FIGURES = ["nav", "aum", "ter", "r1y", "r3y", "r5y", "ret_1y", "ret_3y", "ret_5y", "price", "premium", "index"];
 const PAGE = 200;
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
@@ -34,6 +34,36 @@ export function fundChecksUrl(f: { figure: string; rule: string; q: string; limi
   if (f.q.trim()) p.set("q", f.q.trim());
   p.set("limit", String(f.limit));
   return `/api/admin/fund-checks?${p.toString()}`;
+}
+
+/** Task #656 (F2): an ETF premium to NAV beyond the limit is held back on the site until an administrator checks it here; the note is shown
+ * beside the figure on the ETF page ("Checked by our team on <day>: <note>"). A check can be withdrawn. */
+export function PremiumCheck({ row }: { row: FundCheckRow }) {
+  const qc = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const [note, setNote] = useState("");
+  const path = `/api/admin/fund-checks/premium/${encodeURIComponent(row.key)}`;
+  const done = () => { setOpen(false); setNote(""); void qc.invalidateQueries({ queryKey: ["admin-fund-checks"] }); };
+  const check = useMutation({ mutationFn: () => apiSend("POST", path, { note: note.trim() }), onSuccess: done });
+  const undo = useMutation({ mutationFn: () => apiSend("DELETE", path), onSuccess: done });
+  if (row.rule === "checked") return (
+    <div className="fc-act">
+      <button type="button" className="linkbtn" onClick={() => undo.mutate()} disabled={undo.isPending}>{undo.isPending ? "Withdrawing…" : "Withdraw the check"}</button>
+      {undo.isError && <small className="fc-warn" role="alert">{msg(undo.error)}</small>}
+    </div>);
+  if (row.rule !== "review") return null;
+  if (!open) return <div className="fc-act"><button type="button" className="linkbtn" onClick={() => setOpen(true)}>Mark as checked</button></div>;
+  const ok = note.trim().length >= 10;
+  return (
+    <form className="fc-act fc-form" onSubmit={(e) => { e.preventDefault(); if (ok) check.mutate(); }}>
+      <label>What was checked (shown on the ETF page with the figure)
+        <textarea value={note} maxLength={400} rows={3} onChange={(e) => setNote(e.target.value)}
+          placeholder="e.g. The fund house has paused new units because of the overseas investment limit, so the price is above the NAV." /></label>
+      <div className="fc-btns"><button type="submit" className="btn primary" disabled={!ok || check.isPending}>{check.isPending ? "Saving…" : "Save the check"}</button>
+        <button type="button" className="btn" onClick={() => setOpen(false)}>Cancel</button></div>
+      {!ok && note.length > 0 && <small className="muted">At least 10 characters.</small>}
+      {check.isError && <small className="fc-warn" role="alert">{msg(check.error)}</small>}
+    </form>);
 }
 
 /** Total failures of one run, all figures and rules together. */
@@ -55,7 +85,7 @@ export function FundChecksAdmin() {
       <p className="muted">Each night, after the NAV, fund facts and portfolio jobs, every mutual fund and ETF figure is compared with its public source: NAV with
         AMFI's NAV file, fund size with AMFI and the fund house, expense ratio with AMFI's TER file, returns worked out again from the stored history, ETF
         prices with the last trading day, premium to NAV and the index each ETF follows. A return that cannot be worked out again is hidden on the list
-        until it matches.</p>
+        until it matches. A premium to NAV beyond the limit is held back on the ETF pages until it is marked as checked here.</p>
       {res.isError && <div className="formerr" role="alert">{msg(res.error)}</div>}
       {!d && !res.isError && <div className="skeleton" style={{ height: 160 }} />}
       {d && !d.latest && <p className="muted">The check has not run yet. It runs each night with the fund jobs (worker command <span className="mono">check-funds</span>).</p>}
@@ -88,7 +118,7 @@ export function FundChecksAdmin() {
               <tr key={`${r.kind}|${r.key}|${r.figure}|${r.rule}`}>
                 <td><Link to={r.link}><b>{r.name ?? r.key}</b></Link><br /><small className="muted">{r.kind === "etf" ? `ETF ${r.key}` : `Code ${r.key}`}{r.house ? ` · ${r.house}` : ""}</small></td>
                 <td>{label(r.figure)}</td>
-                <td>{RULE_LABEL[r.rule] ?? r.rule}{r.note && <><br /><small className="muted">{r.note}</small></>}</td>
+                <td>{RULE_LABEL[r.rule] ?? r.rule}{r.note && <><br /><small className="muted">{r.note}</small></>}{r.kind === "etf" && r.figure === "premium" && <PremiumCheck row={r} />}</td>
                 <td><small>{r.source}</small></td>
                 <td className="num">{r.sourceValue ?? "—"}{r.sourceDate && <><br /><small className="muted">{day(r.sourceDate)}</small></>}</td>
                 <td className="num">{r.siteValue ?? "—"}{r.siteDate && <><br /><small className="muted">{day(r.siteDate)}</small></>}</td>

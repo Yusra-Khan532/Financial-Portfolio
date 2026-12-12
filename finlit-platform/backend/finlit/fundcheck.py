@@ -227,8 +227,14 @@ def check_premium(etfs: Iterable[dict], limits: dict) -> List[Finding]:
     for e in etfs:
         p = e.get("nav_premium")
         if p is not None and abs(float(p)) > lim + 1e-9:
+            rv = e.get("premium_review")
+            rv = json.loads(rv) if isinstance(rv, str) else (rv or {})
+            if rv.get("premium") is not None and abs(float(p) - float(rv["premium"])) <= lim + 1e-9:   # task #656 (F2): checked by the team, shown with its note
+                out.append(Finding("etf", e["symbol"], "premium", "checked", e["display_name"], e.get("fund_house"), SRC_PREMIUM, f"limit ±{lim:g}%", f"{p:+.2f}%",
+                                   e.get("nav_date"), e.get("price_date"), None, f"checked at {float(rv['premium']):+.2f}%: shown with the team's note"))
+                continue
             out.append(Finding("etf", e["symbol"], "premium", "review", e["display_name"], e.get("fund_house"), SRC_PREMIUM, f"limit ±{lim:g}%", f"{p:+.2f}%",
-                               e.get("nav_date"), e.get("price_date"), None, f"price against NAV of {e.get('nav_date')}: beyond the limit, to be reviewed"))
+                               e.get("nav_date"), e.get("price_date"), None, f"price against NAV of {e.get('nav_date')}: beyond the limit: held back until the team checks it (Console, this report)"))
     return out
 
 

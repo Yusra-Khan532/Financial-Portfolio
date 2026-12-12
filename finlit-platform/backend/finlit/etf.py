@@ -1054,6 +1054,7 @@ def _unpack_rows(raw: Any) -> List[dict]:
 async def publish(store, conn) -> None:
     """After a night's refresh: rebuild the etf_hot table, and the two Redis copies (every ETF's narrow row, and the ready-made hot list)."""
     rows = [dict(r) for r in await conn.fetch("SELECT * FROM etf_funds WHERE active ORDER BY avg_turnover DESC NULLS LAST, symbol")]
+    await gate_limit(conn)
     items = [row_view(r) for r in sorted((r for r in rows if r.get("hot")), key=lambda r: r["turnover_rank"])]
     async with conn.transaction():
         await conn.execute("DELETE FROM etf_hot")
@@ -1070,6 +1071,48 @@ async def publish(store, conn) -> None:
 
 # ---------------------------------------------------------------------------------------------------------------- reading
 CACHE_SECONDS = 120
+# task #656 (F2): the brief's rule "ETF premium to NAV: above 10% either way goes to review first; show after review, with a note". The limit is
+# fund_check_limits.premium_pct (the nightly fund check's own limit), read again with the ETF rows; 10 until it has been read.
+PREMIUM_GATE = {"limit": PREMIUM_NOTE}
+PREMIUM_HELD = ("The exchange price and the NAV are more than %s%% apart, so this figure is held back until our team has checked it "
+                "against the fund house's notices.")
+
+
+async def gate_limit(conn) -> float:
+    """Read fund_check_limits.premium_pct into PREMIUM_GATE (the last good value stays when it cannot be read)."""
+    try:
+        v = await conn.fetchval("SELECT value FROM fund_check_limits WHERE param = 'premium_pct'")
+    except Exception:                                          # the table is not there yet (before migration 242): keep the last value
+        v = None
+    if v is not None and float(v) > 0:
+        PREMIUM_GATE["limit"] = float(v)
+    return PREMIUM_GATE["limit"]
+
+
+def premium_gate(r: dict) -> Tuple[Optional[float], Optional[str], Optional[dict]]:
+    """An ETF's premium to NAV as the site may show it: (premium, why it is held, the team's check). Within the limit: shown as it is. Beyond it:
+    held (None and why) unless the team checked this ETF at a gap within the limit of today's, then shown with that check (its note and day)."""
+    p = r.get("nav_premium")
+    lim = PREMIUM_GATE["limit"]
+    if p is None or abs(float(p)) <= lim + 1e-9:
+        return p, None, None
+    rv = _jsond(r.get("premium_review"))
+    if rv.get("premium") is not None and abs(float(p) - float(rv["premium"])) <= lim + 1e-9:
+        return p, None, {"note": rv.get("note"), "at": rv.get("at"), "premium": rv.get("premium"), "navDate": rv.get("navDate")}
+    return None, PREMIUM_HELD % ("%g" % lim), None
+
+
+def checked_text(c: Optional[dict]) -> Optional[str]:
+    """The note shown beside a premium the team checked: "Checked by our team on 12 Dec 2026: <their note>"."""
+    if not c:
+        return None
+    try:
+        when = day_text(datetime.fromisoformat(str(c.get("at"))).astimezone(IST).date())
+    except (TypeError, ValueError):
+        when = None
+    return f"Checked by our team{' on ' + when if when else ''}: {c.get('note') or 'the gap is real'}"
+
+
 HELD_WHY = "Held back: worked out again from the stored closing prices, this return did not match, so it is being checked (the nightly fund check)."
 
 
@@ -1164,6 +1207,9 @@ def row_view(r: dict) -> dict:
             r[k], reasons[k] = None, FLAT_WHY
     for k in _held(r):   # task #656 (F): a return the nightly fund check could not work out again from the stored prices is held back
         r[k], reasons[k] = None, HELD_WHY
+    prem, prem_held, prem_check = premium_gate(r)   # task #656 (F2): a premium beyond the limit waits for the team's check
+    if prem_held:
+        reasons["nav_premium"] = prem_held
     cat = CATEGORIES.get(r["category"]) if r.get("category") else None
     price, hi = r.get("price"), r.get("high52")
     return {
@@ -1178,10 +1224,23 @@ def row_view(r: dict) -> dict:
         "rangeFrom": r["range_from"].isoformat() if r.get("range_from") else None,
         "firstDate": r["first_date"].isoformat() if r.get("first_date") else None, "points": r.get("points") or 0,
         "breakDate": r["break_date"].isoformat() if r.get("break_date") else None,
-        "nav": _round(r.get("nav"), 4), "navDate": r["nav_date"].isoformat() if r.get("nav_date") else None, "premium": _round(r.get("nav_premium")),
-        "premiumWide": r.get("nav_premium") is not None and abs(r["nav_premium"]) > PREMIUM_NOTE,
+        "nav": _round(r.get("nav"), 4), "navDate": r["nav_date"].isoformat() if r.get("nav_date") else None, "premium": _round(prem),
+        "premiumWide": prem is not None and abs(prem) > PREMIUM_NOTE, "premiumHeld": bool(prem_held), "premiumChecked": checked_text(prem_check),
         "why": reasons, "rank": r.get("turnover_rank"), "hot": bool(r.get("hot")),
     }
+
+
+def fresh_premium(item: dict, r: Optional[dict]) -> dict:
+    """A ready-made list item (built by the nightly job) with its premium worked out again from the current row: a check the team made since, or a
+    changed limit, shows at once."""
+    if r is None:
+        return item
+    v = row_view(r)
+    why = dict(item.get("why") or {})
+    why.pop("nav_premium", None)
+    if v["why"].get("nav_premium"):
+        why["nav_premium"] = v["why"]["nav_premium"]
+    return {**item, "premium": v["premium"], "premiumWide": v["premiumWide"], "premiumHeld": v["premiumHeld"], "premiumChecked": v["premiumChecked"], "why": why}
 
 
 def _facets(rows: Sequence[dict]) -> Tuple[List[dict], List[dict]]:
@@ -1226,6 +1285,11 @@ async def _load(app) -> dict:
         rows = _unpack_rows(raw) if raw else None
     except Exception:                                          # Redis down or an unreadable copy: Postgres decides
         rows = None
+    try:
+        async with store.pool.acquire() as conn:
+            await gate_limit(conn)                             # task #656 (F2): the premium limit, re-read with the rows
+    except Exception:
+        pass
     if rows is None:
         async with store.pool.acquire() as conn:
             rows = [dict(r) for r in await conn.fetch("SELECT * FROM etf_funds WHERE active ORDER BY avg_turnover DESC NULLS LAST, symbol")]
@@ -1351,9 +1415,10 @@ async def list_etfs(request: Request, q: str = "", category: str = "", asset: st
     if not (q or cats or assets or ranges or house) and sort == "turnover" and desc:            # the default page: ready-made, no work at all
         hot = await _hot(request.app)
         if hot and offset + limit <= len(hot["items"]):
-            ters = await _ters(request.app, (await _load(request.app))["rows"])
-            return _json({"items": [_with_ter(i, ters) for i in hot["items"][offset:offset + limit]], "total": hot["universe"], "universe": hot["universe"], "hotCount": len(hot["items"]), "offset": offset,
-                          "limit": limit, "excluded": 0, "categories": hot["categories"], "groups": hot["groups"], "fundHouses": _houses((await _load(request.app))["rows"]),
+            cache = await _load(request.app)
+            ters, by = await _ters(request.app, cache["rows"]), cache["by"]
+            return _json({"items": [_with_ter(fresh_premium(i, by.get(i["symbol"])), ters) for i in hot["items"][offset:offset + limit]], "total": hot["universe"], "universe": hot["universe"], "hotCount": len(hot["items"]), "offset": offset,
+                          "limit": limit, "excluded": 0, "categories": hot["categories"], "groups": hot["groups"], "fundHouses": _houses(cache["rows"]),
                           "asOf": hot["asOf"], "updatedAt": hot["updatedAt"],
                           "source": SOURCE, "disclaimer": DISCLAIMER})
     cache = await _load(request.app)
@@ -1386,6 +1451,8 @@ async def list_etfs(request: Request, q: str = "", category: str = "", asset: st
             return (ters.get(r["isin"]) or {}).get("value")
         if k == "turnover":
             return r["avg_turnover"] / 1e7 if r.get("avg_turnover") is not None else None
+        if LIST_FIELDS[k] == "nav_premium":   # task #656 (F2): a held premium is never filtered on
+            return premium_gate(r)[0]
         return r.get(LIST_FIELDS[k])
     excluded = 0
     for k, (lo, hi) in ranges.items():
@@ -1404,6 +1471,8 @@ async def list_etfs(request: Request, q: str = "", category: str = "", asset: st
             return (ters.get(r["isin"]) or {}).get("value")
         if col == "from52":
             return (r["price"] / r["high52"] - 1) if r.get("price") and r.get("high52") else None
+        if col == "nav_premium":
+            return premium_gate(r)[0]
         return r.get(col)
     have = [r for r in pool if val(r) is not None]
     miss = [r for r in pool if val(r) is None]
@@ -1569,7 +1638,8 @@ async def detail(request: Request, symbol: str, range: str = "1Y"):
             "drawdowns": [{"key": k, "label": LABEL[k], "value": v[f"mdd{k}"], "why": reasons.get(f"mdd_{k}"), "peak": (extra.get(f"mdd_{k}") or {}).get("peak"),
                            "trough": (extra.get(f"mdd_{k}") or {}).get("trough")} for k in ("1y", "3y", "5y")],
             "range52": {"high": v["high52"], "low": v["low52"], "from": v["rangeFrom"], "fromHighPct": v["from52"], "why": reasons.get("range")}}
-    nav = {"value": v["nav"], "date": v["navDate"], "premium": v["premium"], "premiumWhy": reasons.get("nav_premium"), "source": "AMFI"} if v["nav"] else None
+    nav = {"value": v["nav"], "date": v["navDate"], "premium": v["premium"], "premiumWhy": v["why"].get("nav_premium"), "held": v["premiumHeld"], "checked": v["premiumChecked"],
+           "source": "AMFI"} if v["nav"] else None
     facts = [{"label": "NSE symbol", "value": sym}, {"label": "ISIN", "value": r["isin"]}, {"label": "Exchange", "value": "NSE"},
              {"label": "Fund house", "value": r.get("fund_house"), "source": "AMFI"}, {"label": "AMFI scheme name", "value": tidy_scheme(r.get("scheme_name")), "source": "AMFI"},
              {"label": "Price history in our data from", "value": v["firstDate"], "note": "Not the launch date: our price source goes back 10 years at most"},
