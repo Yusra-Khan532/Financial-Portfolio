@@ -12,7 +12,7 @@ export function LockinCalendar() {
   return (
     <section className="ipo-sec p4-sec bbd bbd-lk" aria-label="Anchor lock-in ends ahead">
       <h2 className="ipo-sec-h">Anchor lock-in ends ahead <span>{rows.length}</span><small>next 45 days, with the bulk and block deals in each share over the last 30 days</small></h2>
-      {rows.length ? <div className="card ia-tw bbd-cpt"><table className="ia-t"><caption className="sr-only">Anchor lock-in ends in the next 45 days</caption>
+      {rows.length ? <div className="card ia-tw bbd-cpt"><table data-pin-head className="ia-t"><caption className="sr-only">Anchor lock-in ends in the next 45 days</caption>
         <thead><tr><th scope="col">Ends</th><th scope="col" className="fp-l">Company</th><th scope="col" className="fp-l">Lock-in</th><th scope="col">Deals, last 30 days</th></tr></thead>
         <tbody>{rows.map((r) => <tr key={r.id + r.what}>
           <td>{dayIn(r.date)}</td>

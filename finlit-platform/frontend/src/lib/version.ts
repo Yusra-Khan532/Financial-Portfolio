@@ -29,6 +29,13 @@ export async function fetchServerVersion(fetchImpl: typeof fetch = fetch, base =
   } catch { return null; }
 }
 
+/** True for a search or AI crawler drawing the page (Googlebot, Applebot, bingbot, GPTBot...): no one reads the update bar there, and on 13 Dec 2026
+ * Cloudflare counted 11,706 crawler requests for version.json in 7 days (task #681). Matches the crawlers' "name-bot/1.0" token, their "+https://" contact
+ * link and the few named ones without either; a phone whose model name ends in "bot" (Cubot) is not matched. */
+export function isCrawler(ua: string = typeof navigator !== "undefined" ? navigator.userAgent : ""): boolean {
+  return /bot\/\d|crawler|spider|slurp|Google-InspectionTool|GoogleOther|Chrome-Lighthouse|\+https?:\/\//i.test(ua);
+}
+
 /** Time to the next check: about every 5 minutes, spread by +-20% so a roomful of laptops does not ask in the same second. */
 export function nextDelay(rand: () => number = Math.random, base = 300_000): number { return Math.round(base * (0.8 + 0.4 * rand())); }
 

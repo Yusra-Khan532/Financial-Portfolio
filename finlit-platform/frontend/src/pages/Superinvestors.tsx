@@ -239,7 +239,7 @@ function Portfolio({ p, brief }: { p?: SiPortfolio; brief?: SiSummary }) {
         <h2 id="si-h-hold">Stock picks and weightings</h2>
         <p className="si-lead">Each company the investor is named in, largest value first. Weight is the stake's share of the value of all the stakes shown.</p>
         <div className="si-scroll" tabIndex={0} role="region" aria-label="Holdings table, scrolls sideways">
-          <table className="si-t">
+          <table data-pin-head className="si-t">
             <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Industry</th><th scope="col" className="n">Stake</th><th scope="col" className="n">A year ago</th><th scope="col" className="n">Change</th><th scope="col" className="n" aria-sort="descending">Value today</th><th scope="col" className="n">Weight</th></tr></thead>
             <tbody>{(p?.holdings ?? brief?.top.map((t) => ({ symbol: t.symbol, name: t.name, weightPct: t.weightPct } as SiHolding)) ?? []).map((h) => (
               <tr key={h.symbol}>

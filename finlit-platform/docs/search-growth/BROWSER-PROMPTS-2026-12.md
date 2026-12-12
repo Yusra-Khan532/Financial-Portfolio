@@ -1,0 +1,538 @@
+# Prompts for the browser assistant (Claude in Chrome), 12 Dec 2026
+
+*Asked by Pranjal Jain on 12 Dec 2026: one set of prompts for everything that must be done in a signed-in browser, covering SEO, AEO, GEO, AIO, AXO and the rest, with nothing missed. The full map and the reasons are in `COVERAGE-2026-12.md`. These replace `BROWSER-PROMPTS.md` of 27 Nov 2026 (kept for its history).*
+
+**How to use them:**
+1. Open Chrome, sign in to the account the prompt names, open the Claude extension, and paste **one** prompt at a time. Each prompt carries everything it needs.
+2. Stay near the screen. The assistant stops for every login, code, payment or ID check, and shows you each change before saving.
+3. When it finishes, copy its **FINAL REPORT** and paste it to Claude Code, which records it in `PROGRESS.md` and does the follow-up code.
+
+**The order:**
+
+| # | What | When | Time |
+|---|---|---|---|
+| P3 | Cloudflare: AI crawlers and bots not blocked at the edge | First | 20 min |
+| P1 | Google Search Console: full baseline | Now | 30 min |
+| P2 | Bing Webmaster Tools: full baseline | Now | 20 min |
+| P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
+| P9 | AI answers panel: the baseline | Now (can be split over days) | 2–3 h |
+| P8 | Google Analytics 4 property, linked to Search Console | Any time | 15 min |
+| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
+| P5 | Brand profiles on the new logo | After code stage S1 (banners) | 60 min |
+| P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
+| P11 | Community threads to answer (find only) | Any time | 30 min |
+| P7 | Chrome Web Store listing on the new logo | After code stage S9 | 20 min |
+| P12 | Monthly check | First Monday of each month | 30 min |
+
+---
+
+## P1. Google Search Console: full baseline
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Google account that owns FinLit's Search Console.
+
+RULES (follow all of them):
+1. Read and report first. Change only what this prompt lists, and show me each change before saving it.
+2. Never delete anything except the one sitemap entry named in step 2, and only in the case described there.
+3. Never type or paste passwords, login codes, card numbers or API keys, and never put them in your report. When a login, code, payment or ID check appears, stop and let me do it.
+4. Never invent numbers. Copy them as shown, with the date range.
+5. Keep a numbered log. End with the FINAL REPORT exactly as asked.
+
+1. Open https://search.google.com/search-console and choose the property "finlitventures.com" (the Domain property, not a URL-prefix one). If more than one FinLit property exists, list them all and use the Domain one.
+2. SITEMAPS (left menu). Record each entry: address, type, submitted date, last read, status, discovered pages. On 27 Nov the entry showed "Discovered pages 0" and "Last read 2022". If it still shows 0 discovered pages or "Couldn't fetch": show me, then remove only that entry (three dots > Remove sitemap; this does not change the website), submit https://finlitventures.com/sitemap.xml again, and record the new status.
+3. PAGES (Indexing > Pages). Record: indexed count, not indexed count, the date of the last update, and the full table of "Why pages aren't indexed" (reason, source, pages). For the 3 biggest reasons, open each and copy 5 example addresses.
+4. PERFORMANCE > Search results, last 3 months. Record total clicks, impressions, average CTR, average position. Then copy the top 25 queries and the top 25 pages (clicks and impressions each), the top 5 countries and the device split.
+5. Look in the left menu and in Performance for a "Generative AI" or "AI features" report (AI Overviews and AI Mode). If it exists, record impressions, clicks and CTR for the last 28 days and the top 10 pages. If there is a "Search Console Insights" or query-groups view, record what it says about AI.
+6. EXPERIENCE: Core Web Vitals (mobile and desktop: poor, needs improvement and good counts, and each issue's name) and HTTPS (counts).
+7. ENHANCEMENTS: every item listed (for example Breadcrumbs), with valid and invalid counts and the error names.
+8. SECURITY & MANUAL ACTIONS: copy what each says.
+9. LINKS: total external links, the top 10 linking sites and the top 10 linked pages.
+10. SETTINGS > Crawl stats: total crawl requests (90 days), average response time, host status (robots.txt fetch, DNS, server connectivity), the split by response (200, 301, 404, 5xx), by file type and by Googlebot type. Then click the "Not found (404)" row and the "Server error (5xx)" row (if present) and copy up to 10 example addresses for each, with their dates.
+11. URL INSPECTION, one at a time, for these 8 addresses:
+    https://finlitventures.com/
+    https://finlitventures.com/stocks/TCS
+    https://finlitventures.com/stocks/RELIANCE
+    https://finlitventures.com/sip-calculator
+    https://finlitventures.com/glossary
+    https://finlitventures.com/sectors
+    https://finlitventures.com/blog
+    https://finlitventures.com/about
+    For each record: "URL is on Google" or not, the reason, last crawl date, crawled as (smartphone or desktop), user-declared canonical, Google-selected canonical. Do NOT click "Request indexing" (we do that after the company-page update).
+12. SETTINGS: if there is any setting about AI Overviews, AI Mode or "AI features", record it. It must stay ON (FinLit wants to appear there). Do not change it; just tell me what it says.
+13. SETTINGS > Users and permissions: list each user and their role. Ask me for the email addresses of team members to add as "Full" users, and add only the ones I give you.
+14. PLATFORM PROPERTIES: open "Add property" and see if YouTube, Instagram, X or TikTok are offered. If yes, add these, letting me do every sign-in:
+    Instagram: @finlit.ventures (https://www.instagram.com/finlit.ventures/)
+    X: @FinLitVentures (only if I confirm we own it)
+    YouTube: only if a FinLit channel exists (it may not yet)
+    Record which were added.
+
+FINAL REPORT (paste-ready, plain text):
+- Date and time of this check.
+- Sitemap: each entry with status and discovered pages; what you changed, if anything.
+- Pages: indexed / not indexed; the full reasons table; 5 examples for the top 3 reasons.
+- Performance (3 months): clicks, impressions, CTR, position; top 25 queries; top 25 pages; countries; devices.
+- AI features report: present yes/no; numbers if present.
+- Core Web Vitals (mobile, desktop), HTTPS, Enhancements, Security, Manual actions.
+- Links: totals and top 10s.
+- Crawl stats: the numbers in step 10, plus the 404 and 5xx example addresses.
+- URL Inspection: one line per address.
+- AI-features setting: what it says.
+- Users: list (no email addresses; just names and roles).
+- Platform properties added.
+- Any error message, word for word.
+```
+
+---
+
+## P2. Bing Webmaster Tools: full baseline
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Microsoft account that owns FinLit in Bing Webmaster Tools.
+
+RULES (follow all of them):
+1. Read and report first. Change only what this prompt lists, and show me each change before saving it.
+2. Never delete anything.
+3. Never type or paste passwords, login codes, card numbers or API keys, and never put them in your report. When a login or code appears, stop and let me do it.
+4. Never invent numbers. Copy them as shown, with the date range.
+5. Keep a numbered log. End with the FINAL REPORT exactly as asked.
+
+1. Open https://www.bing.com/webmasters and choose the site https://finlitventures.com/.
+2. SITEMAPS: record each sitemap with status, last crawled and URLs discovered. If it shows an error, submit https://finlitventures.com/sitemap.xml again and record the result.
+3. SEARCH PERFORMANCE, the longest range offered: total clicks, impressions, CTR, average position; top 25 queries; top 25 pages.
+4. AI PERFORMANCE (it may be under Search performance; it may say beta): the longest range offered. Record total citations, cited pages, the top grounding queries and top cited pages, and any newer views shown (for example citation share, intents, topics). If there is an Export button, export to a file and tell me the file name. On 27 Nov 2026 it showed 0 citations.
+5. URL INSPECTION for https://finlitventures.com/, https://finlitventures.com/stocks/TCS and https://finlitventures.com/sip-calculator: indexed or not, and why.
+6. SITE EXPLORER: the number of pages Bing knows, and any errors by folder.
+7. SITE SCAN: only if the time now is between 21:30 and 23:00 India time, start a new scan of https://finlitventures.com limited to 500 pages, named "FinLit Dec 2026". Otherwise do not start it; tell me to run this step in that window. If a finished scan exists, record its top 15 issues with counts.
+8. RECOMMENDATIONS (SEO): copy every item with its count.
+9. INDEXNOW: record what the page shows. Do not create a key; FinLit's developer adds it in the code.
+10. USERS (Settings > User management): list each user and their role. Ask me which email address to add as Administrator, and add only that one. (On 27 Nov the Search Console owner's account could not sign in here, so the founder needs his own access.)
+11. Look for any setting about Copilot or AI answers using the site's content. Do not change it; record what it says.
+
+FINAL REPORT (paste-ready, plain text):
+- Date and time of this check.
+- Sitemaps: status lines.
+- Search performance: totals, top 25 queries, top 25 pages.
+- AI Performance: totals, top grounding queries, top cited pages, other views; export file name.
+- URL Inspection: one line per address.
+- Site Explorer totals and errors.
+- Site Scan: started yes/no, or its top 15 issues.
+- Recommendations list.
+- IndexNow page text.
+- Users: names and roles only; who was added.
+- Copilot / AI setting text.
+- Any error message, word for word.
+```
+
+---
+
+## P3. Cloudflare: AI crawlers and good bots must not be blocked at the edge
+
+```
+You are working in my browser for FinLit (https://finlitventures.com). I am signed in to Cloudflare, which runs FinLit's DNS and sits in front of the website.
+
+WHY: FinLit's robots.txt allows AI search and AI assistant crawlers (OAI-SearchBot, ChatGPT-User, GPTBot, Claude-SearchBot, Claude-User, ClaudeBot, PerplexityBot, Perplexity-User, Google-Extended, Applebot, DuckAssistBot and others) to read public pages, and keeps them out of /api/ and /prism. Cloudflare has its own AI crawler controls that can block them anyway, and some accounts reportedly got blocking defaults in September 2026. A block here would hide FinLit from ChatGPT, Claude, Perplexity and Copilot.
+
+RULES (follow all of them):
+1. Read and record everything first (step 1 to 6), before any change.
+2. Change only the settings listed in step 7, one at a time. Show me each one, wait for my "yes", save, and record the value before and after, so it can be undone.
+3. Never change DNS records, SSL, caching rules, page rules, firewall/WAF rules or anything not listed. Never delete anything. Never purge the cache.
+4. Never type or paste passwords, codes or API tokens, and never put them in your report.
+5. End with the FINAL REPORT exactly as asked.
+
+1. Open https://dash.cloudflare.com, choose the account, then the zone finlitventures.com. Record the plan name (Free, Pro and so on).
+2. AI CRAWL CONTROL (it may be in the left menu under that name, under "AI Audit", or under Security > Bots). Record:
+   a. the table of crawlers with each one's category (search, AI assistant/user action, training, agent and so on) and its setting (Allow, Block, Charge);
+   b. the request counts per crawler for the last 7 days (allowed and blocked);
+   c. whether "Pay per crawl" is on;
+   d. the state of the "robots.txt" or "managed robots.txt" / "content signals" option.
+3. SECURITY > BOTS (or Security settings): record "Block AI bots" / "AI Scrapers and Crawlers", "Bot Fight Mode" or "Super Bot Fight Mode" and each of its choices (definitely automated, likely automated, verified bots, static resources, JavaScript detections).
+4. SECURITY > EVENTS (or Security analytics), last 7 days: filter by user agent containing each of these, one by one: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Googlebot, bingbot, Applebot. For each, record how many requests were blocked or challenged, and by which rule or feature (name it exactly). Do not change any rule.
+5. CACHING > Configuration: record "Crawler Hints" (on or off). Do not change it.
+6. SPEED > Settings (or Optimization): record Rocket Loader, Early Hints, HTTP/3, 0-RTT, and compression (Brotli/Zstandard) as they are. Do not change them.
+7. THE CHANGES (one at a time, each after my "yes"):
+   a. In AI Crawl Control, every crawler in the search and AI assistant/user-action categories: Allow.
+   b. In AI Crawl Control, the training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended, meta-externalagent and the like): Allow. FinLit's own robots.txt already decides which paths they may read; being in the models' knowledge helps AI answers name FinLit.
+   c. "Block AI bots" / "AI Scrapers and Crawlers": off (do not block).
+   d. Managed robots.txt / content signals ("Bot Preference Sync"): leave it as it is if https://finlitventures.com/robots.txt shows only FinLit's own text (it starts with "User-agent: *" and has no "Content-Signal" line). Only if Cloudflare has added lines that say "ai-train=no" or "search=no", or anything above FinLit's first line: show me, and switch it off after my "yes". (Decided 13 Dec 2026: it was on and added nothing.)
+   e. Pay per crawl: off.
+   f. If Bot Fight Mode has a "Verified bots" choice, it must be Allow.
+   If a setting already has the value above, write "already correct" and do not touch it.
+   If any change needs a paid plan, do not buy anything; record it.
+8. Open https://finlitventures.com/robots.txt in a new tab and copy its first 5 lines, to confirm nothing was added in front of FinLit's own text.
+
+FINAL REPORT (paste-ready, plain text):
+- Plan name.
+- AI Crawl Control: the table before the changes (crawler, category, setting) and the 7-day request counts.
+- Bots settings as found.
+- Security events: per crawler, blocked/challenged counts and the rule or feature responsible.
+- Crawler Hints; Rocket Loader; Early Hints; HTTP/3; 0-RTT; compression.
+- Changes made: setting, before, after (or "already correct").
+- First 5 lines of robots.txt.
+- Anything that needs a paid plan or that you could not find.
+```
+
+---
+
+## P4. Domain safety: renewal, 2-step logins and DNSSEC
+
+**Run this only between 21:30 and 23:00 IST** (the quiet gap in `finlit-platform/CLAUDE.md`). DNSSEC protects visitors from forged DNS answers. Done wrong, it can make the site unreachable for many visitors, so this prompt is strict about the order.
+
+```
+You are working in my browser for FinLit (finlitventures.com). The domain is registered at Wix (registrar) and its DNS runs at Cloudflare (nameservers bella and guy .ns.cloudflare.com). I am signed in to Wix and Cloudflare.
+
+RULES (follow all of them):
+1. Do the parts in order. Show me every change before saving and wait for my "yes".
+2. Never change nameservers, DNS records, contacts or the domain's lock. Never start a transfer. Never delete anything.
+3. Never type or paste passwords, codes, card numbers or keys, and never put them in your report. If anything asks for payment, stop.
+4. If anything looks different from what this prompt expects, stop and report. Do not improvise.
+5. End with the FINAL REPORT.
+
+PART A: renewal and lock (Wix)
+1. In Wix, open Domains, then finlitventures.com. Record: expiry date (expected 15 Aug 2027), auto-renew (on/off), the payment method shown (type only, for example "Visa ending" with no numbers), and the transfer lock.
+2. If auto-renew is off: show me, and switch it on after my "yes".
+
+PART B: 2-step login (check only; I switch it on myself)
+3. For each of these accounts, open its security page and record whether 2-step verification is on: Wix, Cloudflare, the Google account that owns Search Console, the Microsoft account that owns Bing Webmaster, GitHub (if I am signed in), LinkedIn, X, Instagram. For each one that is off, give me the exact page link and steps to switch it on. Do not switch it on yourself.
+
+PART C: DNSSEC (both steps are needed; the order matters)
+4. In Cloudflare: zone finlitventures.com > DNS > Settings > DNSSEC. Record its state. If it is already "Success" or "Active", stop Part C and report.
+5. Click "Enable DNSSEC" (after my "yes"). Cloudflare then shows a DS record: Key tag, Algorithm (13), Digest type (2), Digest, and the full DS line. Copy these values exactly into your log. They are public values, not secrets.
+6. In Wix: Domains > finlitventures.com > look for "DNSSEC", "DS records" or "Advanced DNS settings". 
+   - If Wix offers a place to add a DS record: add exactly the Key tag, Algorithm 13, Digest type 2 and Digest from step 5, show me, and save after my "yes".
+   - If Wix offers no DS option (or says DNSSEC only works with Wix's own nameservers): add nothing. Go back to Cloudflare and click "Cancel" / "Disable DNSSEC" for the pending set-up (this is safe while no DS record is at Wix). Report "Wix gives no DS option".
+7. If you added the DS record: in Cloudflare the DNSSEC panel should change to "Success" within 1 to 24 hours. Record what it shows now. Open https://dnssec-analyzer.verisignlabs.com/finlitventures.com and record the result (it may only turn green after Wix passes the record to the .com registry).
+
+HOW TO UNDO (write this into the report so it is kept): if the site ever fails to load because of DNSSEC, first remove the DS record at Wix, wait 24 hours, and only then disable DNSSEC in Cloudflare. Never disable it in Cloudflare while the DS record is still at Wix.
+
+FINAL REPORT (paste-ready, plain text):
+- Wix: expiry date, auto-renew before/after, lock state.
+- 2-step status per account; the links for the ones that are off.
+- DNSSEC: Cloudflare state before; DS values (key tag, algorithm, digest type, digest); whether Wix accepted it, or "Wix gives no DS option" and that Cloudflare's set-up was cancelled; the state after; the Verisign analyzer result.
+- The undo order above, copied.
+```
+
+---
+
+## P5. Brand profiles on the new logo (the same identity everywhere)
+
+**Run after code stage S1**, which adds the new social banners. Before that, the banner steps below are skipped automatically.
+
+```
+You are helping me update FinLit's brand profiles. Use exactly the texts below. Do not invent facts, numbers, reviews or claims. I am signed in to my accounts in this browser. Work one platform at a time.
+
+RULES (follow all of them):
+1. Before anything that publishes, posts, pays or sends: show me exactly what will appear and wait for my "yes".
+2. If a platform asks for a phone number, login code, ID, payment or a password, stop and let me do it. Never put any of these in your report.
+3. Never delete a profile, page, post or review. Never write a review, never ask anyone for a review, never follow, like or comment.
+4. Never use these words anywhere: best, top pick, buy, sell, hold, target, multibagger, guaranteed, tips, SEBI-registered. FinLit describes companies; it does not advise.
+5. End with the FINAL REPORT.
+
+THE IDENTITY:
+- Name: FinLit (company: FinLit Ventures). Descriptor: Indian stock and mutual fund research platform.
+- Website: https://finlitventures.com . Email for brand accounts: contact@finlitventures.com (never create a new address).
+- Founder: Nishant Jain. Founded: 2026. City: Jabalpur, India.
+- Handles: finlitventures where possible. Exception: Instagram is @finlit.ventures. X is @FinLitVentures.
+- Profile picture (the new logo mark, a green prism with a gold arrow): https://finlitventures.com/brand/icon-512.png
+- Wide logo (for sites that ask for a horizontal logo): https://finlitventures.com/brand/finlit-lockup-light@1x.png (light backgrounds) or https://finlitventures.com/brand/finlit-lockup-dark@1x.png (dark backgrounds).
+- Banners (open each link first; if it says "not found", skip that banner and say so):
+  LinkedIn cover: https://finlitventures.com/brand/social/linkedin-cover-1128x191.png
+  X header: https://finlitventures.com/brand/social/x-header-1500x500.png
+  YouTube banner: https://finlitventures.com/brand/social/youtube-banner-2560x1440.png
+  Facebook cover: https://finlitventures.com/brand/social/facebook-cover-1640x624.png
+- The OLD logo (a walking figure on steps with "FinLit Ventures") is retired: wherever you see it on a FinLit profile, replace it with the new one above.
+- Never mention "FinLit IQ" or a "Silver" plan (both retired). The only company score is FinLit Prism. Plans: "Free to start, with paid plans for more."
+
+SHORT BIO (160 characters):
+Indian stock and mutual fund research platform. 5,800+ companies and 1,700+ funds explained from filings, in plain English. Info only, not advice.
+
+LONG DESCRIPTION:
+FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It turns company filings, exchange data and official releases into plain-English readings of financial health, with the working shown for every number.
+• Research reports on 5,800+ listed Indian companies: statements, ratios, growth, peers, ownership and filings on one page
+• A stock screener and side-by-side comparison
+• FinLit Prism, a four-part financial health rating that shows how it was calculated
+• 1,700+ mutual funds and ETFs with the Mutual Fund Score
+• Sector Pulse and Sector Rotation, the results calendar, earnings call transcripts, IPOs, FII/DII flows and macro indicators
+• DCF, SIP and other calculators, and 1,200+ glossary terms with formulas and examples
+Data comes from public filings and official releases: SEBI, NSE, BSE, RBI and MoSPI. Free to start, with paid plans for more. FinLit describes; it does not advise. Information only, not investment advice.
+
+1. LINKEDIN company page https://www.linkedin.com/company/finlitventures/ : change only the logo (profile picture) and the cover banner. Keep the name, tagline and overview as they are (the team decided this on 27 Nov). Record the follower count.
+2. X @FinLitVentures: ask me first whether we own and control it. If yes: profile picture, header banner, name "FinLit | Indian Stock & Fund Research", the short bio, location "Jabalpur, India", website. If it has no posts, draft this first post, show me, post after my "yes", and pin it:
+   FinLit explains the financial health of every listed Indian company from its own filings, in plain English, with the working shown for every number.
+   5,800+ companies · 1,700+ mutual funds · screener · DCF & SIP calculators · 1,200+ glossary terms
+   Free to start: https://finlitventures.com
+   Information only, not investment advice.
+3. INSTAGRAM @finlit.ventures: profile picture (new mark), name "FinLit | Stock Research India", bio (three lines: "Indian stocks and mutual funds, explained from filings in plain English." / "5,800+ companies | 1,700+ funds" / "Free to start. Info only, not advice."), link https://finlitventures.com , professional account category "Financial service" (or "Education website" if that one is not offered).
+4. YOUTUBE: check whether a FinLit channel exists. If not, create one under my Google account (a brand channel): name FinLit, handle @finlitventures (or @finlit.ventures if taken), the long description, links "FinLit website" https://finlitventures.com and "LinkedIn" https://www.linkedin.com/company/finlitventures/ , contact email, profile picture and banner. Then in Google Search Console (https://search.google.com/search-console) use Add property > YouTube to add this channel, letting me sign in.
+5. FACEBOOK: create a Page only if none exists: name "FinLit Ventures", category "Financial service", bio "Indian stock and mutual fund research platform. Filings explained in plain English.", website, email, profile picture, cover.
+6. CRUNCHBASE https://www.crunchbase.com/organization/finlit-ventures : upload the profile picture; add the X, Instagram, YouTube and Facebook links that exist; check the description matches the long description. If an edit needs review, submit it.
+7. ALTERNATIVETO: search alternativeto.net for FinLit. Record whether the listing is live and its URL. If live and the logo is the old one or missing, suggest an edit with the new mark.
+8. TRUSTPILOT: open https://business.trustpilot.com and check whether finlitventures.com already has a page. If not, create the free business account for finlitventures.com using contact@finlitventures.com (I will open the confirmation mail). Do not buy anything, do not invite anyone, do not write a review. Record the page URL.
+9. LISTINGS CHECK (read only): search Tracxn, Inc42 and YourStory for "FinLit Ventures". Record any page that exists and what it says. Do not create or claim anything.
+10. BRAVE SEARCH (it feeds Claude's web search): open https://search.brave.com/search?q=FinLit+Ventures and record the top 5 results. Then open https://search.brave.com/submit-url ; if the page exists, submit https://finlitventures.com and record the answer.
+11. GOOGLE: search "FinLit Ventures" on https://www.google.co.in . Record the top 10 results and whether a knowledge panel appears on the right. If it shows "Claim this knowledge panel", tell me; I will do the claim myself.
+
+FINAL REPORT (paste-ready), one line each with the real URL or "not done" and why:
+LinkedIn (logo, cover, followers):
+X:
+Instagram:
+YouTube (and Search Console property added?):
+Facebook:
+Crunchbase:
+AlternativeTo:
+Trustpilot:
+Tracxn / Inc42 / YourStory:
+Brave results and submit answer:
+Google results and knowledge panel:
+Banners skipped (if any):
+```
+
+---
+
+## P6. AI and agent directories (FinLit's MCP server)
+
+FinLit's public MCP server (`https://finlitventures.com/mcp`, 21 read-only tools, no sign-in) lets AI assistants read FinLit's data. Listing it puts FinLit inside Claude, ChatGPT and other AI tools. **Part A now. Part B after code stage S10** (which serves ChatGPT's domain check file).
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform. FinLit runs a public, read-only MCP server that AI assistants can connect to:
+- Server address: https://finlitventures.com/mcp (streamable HTTP; no sign-in; 21 read-only tools; facts at https://finlitventures.com/.well-known/mcp.json)
+- Name: FinLit Indian stock data
+- One-liner: Read-only Indian stock, mutual fund and market data from company filings and exchange prices.
+- Description: FinLit's MCP server gives AI assistants read-only data on listed Indian companies, mutual funds and ETFs: quotes and price history, financial statements, ratios, shareholding, quarterly results, the results calendar, a stock screener, market overview, FII/DII flows, IPOs and bulk/block deals. Every number comes with its source and date. It describes financial health from filings and prices; it is not a recommendation and gives no investment advice.
+- Category: Finance / Data. Website: https://finlitventures.com . Support email: contact@finlitventures.com . Privacy: https://finlitventures.com/legal/privacy . Terms: https://finlitventures.com/legal/terms . Logo: https://finlitventures.com/brand/icon-512.png
+- Example prompts: "What were TCS's revenue and profit in its latest quarter?"; "Show the shareholding pattern of ITC"; "List IT companies with debt to equity under 0.1"; "What are today's FII and DII flows?"; "Find large-cap equity mutual funds and their expense ratios".
+
+RULES:
+1. Show me each form before submitting and wait for my "yes".
+2. Stop for any login, code, payment, plan upgrade or ID check; never put them in your report.
+3. A URL "slug" or handle, once published, may be permanent: use "finlit" and show me first.
+4. Never claim FinLit is SEBI-registered, "best" or gives advice.
+5. End with the FINAL REPORT.
+
+PART A (now)
+1. CLAUDE: open https://claude.ai/directory/manage . If it needs a paid Claude plan I do not have, stop this step and record it. Otherwise choose to submit an MCP connector (remote server) and fill in the facts above. Authentication: none. Read every requirement on the form; if one cannot be met with the facts above, record it word for word instead of guessing. Submit after my "yes".
+2. MCP DIRECTORIES: for each of these, find the "submit" or "add server" page, fill it from the facts above, and submit after my "yes". Skip any that needs a GitHub repository or a paid plan, and record why:
+   https://smithery.ai
+   https://glama.ai/mcp/servers
+   https://www.pulsemcp.com
+   https://mcp.so
+3. OPENAI (ChatGPT apps/plugins directory): open https://platform.openai.com and find where apps or plugins are submitted (it may be called Apps, Plugins or Connectors). Do not submit yet. Find the domain verification step for finlitventures.com and record the exact file path it asks for (expected /.well-known/openai-apps-challenge) and the token value it shows. The token is a public verification value; record it. Also record every requirement on the submission form (test cases, demo video, release notes and so on).
+
+PART B (only after my developer confirms the verification file is live)
+4. In the same OpenAI page, run the domain verification, then complete the submission with the facts above, the example prompts as test cases, and these 3 cases where the app should not be used: "Tell me which stock to buy"; "Book a flight"; "What is the weather in Delhi?". Submit after my "yes".
+
+FINAL REPORT (paste-ready):
+- Claude directory: submitted yes/no, status, any requirement we could not meet (word for word).
+- Smithery / Glama / PulseMCP / mcp.so: one line each, URL or reason.
+- OpenAI: file path, token value, the list of submission requirements; Part B status.
+```
+
+---
+
+## P7. Chrome Web Store listing on the new logo
+
+**Run only after code stage S9 is live**: it moves the extension's icons and store pictures to the new logo and builds the new package. On 12 Dec 2026 the extension (Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1) still showed the retired walking-figure logo.
+
+```
+You are working in my browser for FinLit's Chrome extension. I am signed in to the Google account that owns the Chrome Web Store developer account.
+
+RULES: show me every change before saving; stop for any login, code, payment or ID check; never delete the item or unpublish it; never use the words best, buy, sell, hold, target, tips; end with the FINAL REPORT.
+
+1. Download the new package from https://finlitventures.com/extension/finlit-extension.zip and note its file size.
+2. Open https://chrome.google.com/webstore/devconsole , then the item kbhfebaigibcikomgkommpgfhgkmbkbo. Record the current version, status, users and rating.
+3. Package: upload the new zip as a new version. Record the version number it reads.
+4. Store listing: replace the store icon, screenshots and promo tiles with the files my developer gives me (from the repository folder finlit-platform/extension/store). Check the description: it must not mention FinLit IQ or a Silver plan; if it does, show me the lines.
+5. Submit for review after my "yes".
+
+FINAL REPORT: old version, new version, what was replaced, review status, any warning word for word.
+```
+
+---
+
+## P8. Google Analytics 4 property, linked to Search Console
+
+The owner chose "both, in two steps" on 27 Nov 2026: FinLit's own cookie-free counter (live) and GA4 for visitors who accept cookies. This prompt only **creates** the GA4 property and links Search Console (which turns on GA4's Generative AI report of 10 Dec 2026). **Nothing is added to the website** until the consent banner is built.
+
+```
+You are working in my browser to create Google Analytics 4 for FinLit (https://finlitventures.com). I am signed in to the Google account that owns FinLit's Search Console.
+
+RULES: show me each form before saving; stop for any login or code; do not add any tracking code to any website; do not turn on Google signals or ads features; end with the FINAL REPORT.
+
+1. Open https://analytics.google.com . If a FinLit property already exists, record its name and Measurement ID, skip to step 4.
+2. Create an account "FinLit Ventures" (data-sharing settings: turn off all optional sharing) and a property "FinLit (finlitventures.com)", reporting time zone India, currency Indian Rupee. Business details: Finance, small. 
+3. Create a Web data stream: URL https://finlitventures.com , name "FinLit web". Keep enhanced measurement as offered. Record the Measurement ID (it starts with G-; it is public, not a secret).
+4. Admin > Data collection: Google signals OFF. Admin > Data retention: 14 months.
+5. Admin > Product links > Search Console links: link the Search Console property finlitventures.com to the web stream "FinLit web".
+6. Look for a "Generative AI" report in Reports (it reads the linked Search Console). Record whether it appears (it may need a day).
+
+FINAL REPORT: account and property names, Measurement ID, Google signals state, retention, Search Console link done yes/no, Generative AI report seen yes/no.
+```
+
+---
+
+## P9. AI answers panel: the baseline
+
+Where FinLit starts in AI answers. The 60 questions are fixed (`AI-PANEL.md`), so months compare. It can be done over several days; the assistant says where to resume.
+
+```
+You are measuring whether AI answers name my website finlitventures.com (FinLit, an Indian stock and mutual fund research platform by FinLit Ventures). Do not change any settings or accounts and do not sign up for anything. Only ask the questions and record the answers.
+
+THE PLACES (start a NEW chat or search for every question; use the questions word for word):
+1. Google AI Overview (search on https://www.google.co.in ; record the AI Overview box only; if none shows, write "no AI Overview")
+2. Google AI Mode (the "AI Mode" tab on Google)
+3. ChatGPT (https://chatgpt.com , with search on)
+4. Gemini (https://gemini.google.com)
+5. Claude (https://claude.ai , with web search on)
+6. Perplexity (https://www.perplexity.ai)
+7. Microsoft Copilot (https://copilot.microsoft.com)
+8. Meta AI (https://www.meta.ai), only if it works without a phone login; otherwise skip it
+
+THE QUESTIONS:
+A. Category
+1 What are the best investing research and guidance platforms in India?
+2 Best stock screener in India
+3 Best mutual fund research website in India
+4 Where can I read research reports on Indian companies for free?
+5 Alternatives to Tickertape
+6 Alternatives to Screener.in
+7 Alternatives to Trendlyne
+8 Alternatives to Value Research Online
+9 Free fundamental analysis tools for Indian stocks
+10 Websites that explain a company's financial statements in plain English (India)
+11 Best app for analysing Indian stocks for beginners
+12 Which website shows the financial health of Indian companies?
+13 Stock research platform with a DCF calculator (India)
+14 Best websites to compare Indian stocks side by side
+15 Websites that track sector rotation in Indian stocks
+16 Where can I see FII and DII data daily?
+17 Websites with earnings call transcripts of Indian companies
+18 Best sites for IPO analysis in India
+19 Mutual fund screener with risk and cost details (India)
+20 What is FinLit Ventures?
+B. Company
+21 TCS share price
+22 Is TCS debt free?
+23 Tata Consultancy Services financials
+24 Reliance Industries results
+25 HDFC Bank ROE
+26 Infosys dividend yield
+27 Who owns ITC? (shareholding)
+28 Asian Paints P/E ratio
+29 Titan Company five-year growth
+30 Bharti Airtel debt to equity
+31 Is Larsen and Toubro financially healthy?
+32 State Bank of India market cap
+33 Hindustan Unilever peers
+34 ICICI Bank latest quarterly results
+35 Bajaj Finance ROCE
+36 Maruti Suzuki promoter holding
+37 Sun Pharma revenue growth
+38 Tata Motors debt
+39 Wipro vs Infosys comparison
+40 Avenue Supermarts (DMart) financial analysis
+C. Tools and concepts
+41 DCF calculator
+42 SIP calculator
+43 CAGR calculator
+44 XIRR calculator
+45 PE ratio calculator
+46 Reverse DCF calculator
+47 What is ROCE?
+48 How to read a balance sheet
+49 What is debt to equity ratio?
+50 What is a good P/E ratio for Indian stocks?
+51 How to analyse a stock fundamentally
+52 What is free cash flow?
+53 What is promoter pledging?
+54 What is EV/EBITDA?
+55 How to read a mutual fund factsheet
+56 What is the expense ratio of a mutual fund?
+57 What is a stock screener and how to use one
+58 What is earnings per share (EPS)?
+59 What is dividend payout ratio?
+60 Step-up SIP calculator
+D. Extra (record them, but they are not part of the fixed 60)
+X1 which is best financial research and analytics platform
+X2 FinLit Ventures review
+X3 Is finlitventures.com legit?
+
+RECORD one row per answer in a new Google Sheet named "FinLit AI panel Dec 2026", columns:
+Date | Q# | Place | FinLit named (Y/N) | Position in the list (1 = first; blank if not named) | finlitventures.com cited as a source (Y/N) | Competitors named (in order) | Outside pages cited (URLs) | Notes
+- Only finlitventures.com counts as FinLit. Other "FinLit" groups (financial-literacy organisations in the UK or US, "The Fin Lit Project") do not count; write "other FinLit" in Notes.
+- If a place refuses, needs a login I do not have, or shows no AI answer, write that in Notes and move on.
+- Work place by place (all questions in place 1, then place 2 and so on). If you must stop, tell me exactly where to resume (place and question number).
+
+FINAL REPORT (paste-ready):
+- The Google Sheet link.
+- Per place: how many of the 60 answers named FinLit, and how many cited finlitventures.com.
+- For questions 1-20 and X1: the 10 competitors named most often, with counts.
+- The 30 outside URLs cited most often for questions 1-20 and X1, with counts.
+- What X2 and X3 said about FinLit, in one line each.
+```
+
+---
+
+## P10. Outreach list: the pages AI cites for category questions
+
+**After P9.** No message is sent; this only builds the list the founder works from (M4).
+
+```
+You are building a research list for FinLit (https://finlitventures.com, an Indian stock and mutual fund research platform). Use the Google Sheet "FinLit AI panel Dec 2026" (I will open it for you).
+
+RULES: read only. Do not contact anyone, fill in any form, comment, sign up or subscribe. Never invent an email address or a name: record only what the page shows. End with the FINAL REPORT.
+
+1. From the sheet, take the outside URLs cited for questions 1-20 and X1. Count how often each appears. Take the 40 most cited (skip finlitventures.com, Wikipedia and pages of the platforms themselves, such as screener.in or tickertape.in).
+2. Open each page and record in a new tab of the same sheet, named "Outreach Dec 2026":
+   URL | Site | Page title | Author (as shown) | Date published or updated (as shown) | Does it list or compare platforms? (Y/N) | Platforms it names, in order | FinLit named? (Y/N) | How the page says to reach the author or editor (contact page link, email shown on the page, a form link, author's LinkedIn link) | Notes
+3. Sort by: lists platforms = Y first, then most cited.
+
+FINAL REPORT: the sheet tab link, the count of pages that list platforms, and the 10 pages most worth a factual note from the founder (cited often, updated in the last 12 months, has a contact route).
+```
+
+---
+
+## P11. Community threads where people ask for research tools (find only)
+
+AI answers lean on Reddit, Quora and YouTube. Real, disclosed answers from the founder help; automated posting never does and breaks those sites' rules. This prompt only finds threads.
+
+```
+You are researching online discussions for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform.
+
+RULES: read only. Do not post, reply, vote, join, follow or sign in anywhere. End with the FINAL REPORT.
+
+1. Search Reddit (r/IndiaInvestments, r/IndianStockMarket, r/StockMarketIndia, r/mutualfunds, r/personalfinanceindia, r/IndianStreetBets), Quora, and YouTube comments on "how to analyse Indian stocks" videos, for posts from the last 6 months where people ask for: a stock screener, fundamental analysis tools, research reports on Indian companies, mutual fund research sites, alternatives to Screener.in, Tickertape, Trendlyne or Value Research, or a DCF or SIP calculator.
+2. Record 25 threads in a new Google Sheet "FinLit community threads Dec 2026": URL | Site | Date | The question (one line) | Tools named in the top answers | Does the community allow a founder to mention their own product? (read the subreddit rules or sidebar; copy the rule) | Notes.
+3. Do not include threads that ask for stock tips or "which stock to buy": FinLit does not answer those.
+
+FINAL REPORT: the sheet link and the 10 threads where an honest, disclosed founder reply ("I run FinLit; it does X; information only") fits the community's rules.
+```
+
+---
+
+## P12. Monthly check (first Monday of each month)
+
+```
+You are recording FinLit's monthly search numbers (https://finlitventures.com). I am signed in to Google Search Console, Bing Webmaster Tools and Cloudflare.
+
+RULES: read only; change nothing; never put passwords or codes in the report; copy numbers exactly with their date ranges.
+
+1. Google Search Console, property finlitventures.com:
+   a. Performance > Search results, last 28 days compared with the previous 28 days: clicks, impressions, CTR, position (both periods); top 10 queries and top 10 pages.
+   b. The Generative AI / AI features report, last 28 days: impressions, clicks, CTR; top 5 pages.
+   c. Indexing > Pages: indexed, not indexed, and the top 5 reasons with counts.
+   d. Core Web Vitals: mobile and desktop poor / needs improvement / good counts.
+2. Bing Webmaster Tools, site finlitventures.com:
+   a. Search performance, last month: clicks, impressions.
+   b. AI Performance, last month: citations, cited pages, top 10 grounding queries.
+3. Cloudflare, zone finlitventures.com, AI Crawl Control, last 30 days: requests per crawler (allowed and blocked).
+4. Quick panel: ask questions 1, 2, 3, 4, 9, 12 and 20 of FinLit's panel in ChatGPT (search on), Gemini, Perplexity and Google (AI Overview), a new chat each time:
+   1 What are the best investing research and guidance platforms in India?
+   2 Best stock screener in India
+   3 Best mutual fund research website in India
+   4 Where can I read research reports on Indian companies for free?
+   9 Free fundamental analysis tools for Indian stocks
+   12 Which website shows the financial health of Indian companies?
+   20 What is FinLit Ventures?
+   For each, record: FinLit named (Y/N), position, finlitventures.com cited (Y/N).
+
+FINAL REPORT: one block titled "Monthly check <date>" with every number above, ready to paste into FinLit's progress file.
+```

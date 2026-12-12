@@ -98,3 +98,18 @@ non-modal dialog, note, Dashboard `.fd-menu` or anything marked `data-on-screen`
 a side edge, flips it above its button when it would run off the bottom, or below when it would go under the bars, and caps its height (at least
 120 px, then it scrolls) when neither side has room. It never moves a bottom sheet or a full-width bar, and resets its own changes before measuring
 again on scroll and resize.
+
+## Pinned table headers (task #660, the 13 Dec UI/UX pack: SW-29 / N-07)
+
+A long table sits in a box that scrolls sideways, and a sticky header inside such a box sticks to the box, never to the page, so its column
+names scrolled away. A table now opts in with the attribute `data-pin-head`; `PinnedTables` (mounted once in `components/Layout.tsx`) runs
+`lib/pinnedTable.ts` for each one: while the real header row has gone up under the bars stuck at the top (site header, phone hub, a page's own
+sticky bar: read from what is drawn there, so any bar counts) and the table is still on screen, a copy of its `<thead>` is shown fixed just
+under them. The copy has the real column widths and looks (computed styles are copied), follows sideways scrolling, keeps a sticky first
+column in place, is clipped to the table's box (a box with a height limit ends it early), is `aria-hidden`, takes no focus and passes a click
+on to the same control in the real header. It is made only when it first has to show. Give a new long table (12 rows or more) the attribute.
+
+`npm run pinned-heads` (or `node e2e/pinned_heads.mjs https://finlitventures.com`) scrolls every table with 12 or more rows until its header row
+is up to 300 px past the bars and checks that what is drawn just under them is a header cell with the table's own names, that the copy's cells
+sit within 1 px of the real ones (also after a sideways scroll) and that no copy is left once the table has gone. Env: `PH_ONLY`, `PH_WIDTHS`
+(default 1440,375), `PH_THEMES` (default light; `light,dark`), `PH_SHOTS=1`, `PH_OUT`, `PH_API`. Unit test: `npx vitest run src/lib/pinnedTable.test.tsx`.
