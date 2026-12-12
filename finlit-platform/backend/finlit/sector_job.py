@@ -46,6 +46,71 @@ MAX_ERROR_SHARE = 0.05             # more stocks than this with an error in thei
 MIN_SHARE_OF_PREVIOUS = 0.8        # fewer stock files than this share of the live set: the set is not published
 MIN_STOCK_FILES = 50
 DEFAULT_FETCH_MIN = 40.0
+JOB_LIMIT_MIN = 90.0               # the job's time limit (jobs/registry.py, job `sectors`, max_runtime_min; a test keeps the two equal)
+FETCH_FLOOR_MIN = 3.0              # the NSE download always gets at least this long (what it does not finish it carries on with at the next run)
+SPARE_MIN = 10.0                   # kept free under the limit for the checks, the swap, the record and a slower day
+DEFAULT_BUILD_EST_MIN = 45.0       # the build's expected length when the live set does not say how long its own build took
+
+
+def fetch_budget_min(env: Dict[str, str], prev_meta: Dict[str, Any], elapsed_s: float) -> float:
+    """How long the NSE download may take in this run: SECTOR_FETCH_MAX_MIN (default 40) at most, and never so long that the build after it cannot finish
+    under the job's limit. Since 5 Dec 2026 the day's prices come from FinLit's own store (the feed step); the download only adds what NSE alone has
+    (corporate actions, symbol changes, industries of new listings), and every file it saves is kept, so a shorter download loses nothing: it carries on at
+    the next run. 12 Dec 2026: the download's retries (5 s to 3 min waits per refused file, per attempt) could take 40 of the 90 minutes, and the build
+    after it was stopped by the limit four times in a row. The build's length is the live set's own measured build time plus a quarter."""
+    cap = float(env.get("SECTOR_FETCH_MAX_MIN", DEFAULT_FETCH_MIN) or DEFAULT_FETCH_MIN)
+    try:
+        build_min = float(prev_meta.get("batch_seconds")) / 60.0 * 1.25
+    except (TypeError, ValueError):
+        build_min = DEFAULT_BUILD_EST_MIN
+    left = JOB_LIMIT_MIN - SPARE_MIN - elapsed_s / 60.0 - build_min
+    return round(max(FETCH_FLOOR_MIN, min(cap, left)), 1)
+
+
+class StageLog:
+    """Where the run is and how long each finished stage took (12 Dec 2026: four runs in a row reached the 90-minute limit and nothing said which stage
+    took the time). Each stage is printed to the job log and written as the run's record (/api/mf/status, key run:refresh-sectors) while it runs; the result
+    replaces it at the end, with every stage's seconds under `stages`. A run that is stopped keeps the last stage it was in. Thread-safe: the build's stages
+    start in the build thread. Recording is best effort and never stops the run."""
+
+    def __init__(self, store: Any, loop: Optional[asyncio.AbstractEventLoop] = None, clock: Callable[[], float] = time.monotonic) -> None:
+        self.store, self.loop, self.clock = store, loop, clock
+        self.t0 = clock()
+        self.done: List[Dict[str, Any]] = []
+        self.current: Optional[str] = None
+        self.started = self.t0
+        self.notes: List[Any] = []
+
+    def start(self, name: str) -> None:
+        self.end()
+        self.current, self.started = name, self.clock()
+        print(f"stage: {name} (at {round(self.started - self.t0)} s)", flush=True)
+        if self.loop is not None and self.store is not None:
+            info = {"status": "running", "stage": name, "stages": list(self.done), "seconds": round(self.started - self.t0)}
+            self.loop.call_soon_threadsafe(self._schedule, info)
+
+    def end(self) -> None:
+        if self.current is not None:
+            self.done.append({"stage": self.current, "seconds": round(self.clock() - self.started, 1)})
+            self.current = None
+
+    def _schedule(self, info: Dict[str, Any]) -> None:
+        assert self.loop is not None
+        self.notes.append(self.loop.create_task(self._note(info, self.notes[-1] if self.notes else None)))     # in order
+
+    async def _note(self, info: Dict[str, Any], after: Any = None) -> None:
+        if after is not None:
+            await asyncio.gather(after, return_exceptions=True)
+        try:
+            from .mf import record_run
+            await record_run(self.store, RUN_NAME, info)
+        except Exception:  # noqa: BLE001  # nosec B110 - a stage note never stops the run
+            pass
+
+    async def flush(self) -> None:
+        """Every stage note is written before the result, never after it (the result must replace the last note)."""
+        await asyncio.sleep(0)
+        await asyncio.gather(*self.notes, return_exceptions=True)
 
 
 # ------------------------------------------------------------------------------------------------ the NSE folder
@@ -210,14 +275,15 @@ def interpret_fetch(code: Optional[int], lines: List[str]) -> Dict[str, Any]:
 
 
 # ------------------------------------------------------------------------------------------------ step 2: build
-def default_batch(nse: Path, building: Path, symbols: Optional[List[str]], progress: Callable[[int, int, str], None]) -> List[Dict[str, Any]]:
+def default_batch(nse: Path, building: Path, symbols: Optional[List[str]], progress: Callable[[int, int, str], None],
+                  on_stage: Optional[Callable[[str], None]] = None) -> List[Dict[str, Any]]:
     """The finlit_technicals batch over NSE's files, in stages that each run in their own process (finlit_technicals/staged.py): the market panel is written
     to disk year by year and read memory-mapped, and the stocks are scored in SECTOR_PARTS (default 4) sequential parts, so no process goes above about 600 MB
     (docs/SECTORS.md, "Memory and time"). The files are byte for byte those of the single-process run. SECTOR_STAGED=0 runs the old single process (about 1.5 GB)."""
     if str(BACKEND_DIR) not in sys.path:
         sys.path.insert(0, str(BACKEND_DIR))
     if str(os.environ.get("SECTOR_STAGED", "1")).strip() != "0":
-        return staged_runner().run_staged(nse, building, symbols, progress, resume=building.name.startswith(sd.RESUME_PREFIX))
+        return staged_runner().run_staged(nse, building, symbols, progress, resume=building.name.startswith(sd.RESUME_PREFIX), on_stage=on_stage)
     from finlit_technicals import NseHistory, SectorEngine
     from finlit_technicals.batch import nse_symbols, run
     src = NseHistory(nse)
@@ -351,6 +417,7 @@ async def refresh(store: Any, *, env: Optional[Dict[str, str]] = None, force: bo
     t0 = time.monotonic()
     nse, out = sd.nse_dir(env), sd.out_dir(env)
     res: Dict[str, Any] = {"status": "error", "nse": str(nse), "fetch": {"status": "off", "message": "not asked to download"}}
+    stages = StageLog(store, asyncio.get_running_loop())
     lock = build_lock(out, now)
     if lock is None:
         # a build started by hand (or the scheduled one) is still running: two builds of the same set must never write the same folder at once
@@ -360,12 +427,15 @@ async def refresh(store: Any, *, env: Optional[Dict[str, str]] = None, force: bo
         return busy
     try:
         res = await _refresh(store, env, nse, out, res, force, fetch, symbols, fetch_fn or run_fetch, batch_fn or default_batch, now, levels_fn or default_levels,
-                             feed_fn)
+                             feed_fn, stages)
     except Exception as exc:      # a bug or an out-of-disk must not take the supervisor down, and must be reported in words
         log.exception("refresh-sectors failed")
-        res.update(status="error", reason=f"{type(exc).__name__}: {exc}"[:300])
+        res.update(status="error", reason=f"{type(exc).__name__}: {exc}"[:300] + (f" (in the stage: {stages.current})" if stages.current else ""))
     finally:
         lock.close()                     # closing the file gives the lock back; a killed process gives it back too
+    stages.end()
+    await stages.flush()
+    res["stages"] = stages.done
     res["seconds"] = round(time.monotonic() - t0)
     res["peakMb"] = peak_rss_mb()
     res["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -402,7 +472,10 @@ def read_lock_note(out: Path) -> str:
 
 
 async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force: bool, fetch: Optional[bool], symbols, fetch_fn, batch_fn, now: datetime,
-                   levels_fn: Callable[[Path, Path], Any] = None, feed_fn: Optional[Callable[..., Any]] = None) -> Dict[str, Any]:
+                   levels_fn: Callable[[Path, Path], Any] = None, feed_fn: Optional[Callable[..., Any]] = None,
+                   stages: Optional[StageLog] = None) -> Dict[str, Any]:
+    stages = stages or StageLog(None)
+    t_run = time.monotonic()
     if feed_fn is None:
         from .sector_feed import bring_up_to_date as feed_fn
     problem = folder_problem(nse)
@@ -410,11 +483,13 @@ async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force:
         return {**res, "status": "error", "reason": f"Cannot run: {problem}."}
     expected = await expected_data_date(store, now)
     if str(env.get("SECTOR_SOURCE", "platform")).strip().lower() != "nse":
+        stages.start("feed: the new sessions from FinLit's price store")
         res["feed"] = await feed_fn(store, nse, expected)
         print(f"feed: {res['feed']['status']}: {res['feed']['message']}", flush=True)
     do_fetch = (str(env.get("SECTOR_FETCH", "1")).strip() != "0") if fetch is None else fetch
     if do_fetch:
-        timeout = float(env.get("SECTOR_FETCH_MAX_MIN", DEFAULT_FETCH_MIN) or DEFAULT_FETCH_MIN)
+        timeout = fetch_budget_min(env, sd.sector_meta(sd.live_release(out)), time.monotonic() - t_run)
+        stages.start(f"fetch: NSE's archive (at most {timeout:g} min)")
         res["fetch"] = await fetch_fn(nse, timeout)
         print(f"fetch: {res['fetch']['status']}: {res['fetch']['message']}", flush=True)
         problem = folder_problem(nse)
@@ -430,8 +505,10 @@ async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force:
         # the files are the ones the live set was built from: building again would give the same answer
         res["unchanged"] = True
         if levels_fn is not None and not has_sectors_view(live):
+            stages.start("sectors view: added to the live set")
             res["sectorsView"] = await add_sectors_view(levels_fn, nse, live)
         return {**res, **_verdict(live_date, expected, built=False, fetch=res["fetch"], feed=res.get("feed"))}
+    stages.end()
     stamp = now.strftime("%Y%m%d-%H%M")
     # The full build takes longer than one run of the job on the small server (about 2.5 hours measured on 4 Nov 2026), so the build folder is keyed on the
     # inputs and kept when a run is stopped: the next attempt continues with the parts already finished (SECTOR_RESUME=0 starts afresh every time).
@@ -447,13 +524,21 @@ async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force:
             print(f"batch: {i}/{n} {sym}", flush=True)
 
     t_batch = time.monotonic()
+    stages.start("build")
+
+    def on_stage(name: str) -> None:
+        stages.start(f"build: {name}")
     try:
-        summary = await asyncio.to_thread(batch_fn, nse, building, symbols, progress)
+        if batch_fn is default_batch:
+            summary = await asyncio.to_thread(batch_fn, nse, building, symbols, progress, on_stage=on_stage)
+        else:
+            summary = await asyncio.to_thread(batch_fn, nse, building, symbols, progress)
     except BaseException:
         if not resumable:          # a resumable build keeps what it finished for the next attempt (pruned after a day)
             import shutil
             shutil.rmtree(building, ignore_errors=True)
         raise
+    stages.start("check and publish")
     bad = [s for s in summary if "error" in s]
     why = check_release(building, prev_meta.get("stocks"))
     if why:

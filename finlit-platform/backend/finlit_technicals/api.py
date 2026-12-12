@@ -85,12 +85,7 @@ def peer_db(path: Optional[str] = None) -> PR.PeerDB:
 def canonical(symbol: str, db: Optional[PR.PeerDB] = None) -> str:
     """The symbol as the peer lists spell it: bajaj-auto -> BAJAJ_AUTO, NSE:M_M -> M&M."""
     s = symbol.strip().upper().split(":")[-1]
-    key = norm_symbol(s)
-    for _, _, lst in (db or peer_db()).entries:
-        for x in lst:
-            if norm_symbol(x) == key:
-                return x.upper()
-    return s
+    return (db or peer_db()).canonical_index().get(norm_symbol(s), s)      # the first spelling in list order, as the scan it replaced (patch 15)
 
 
 def _cap_class(cap: Any) -> Optional[int]:

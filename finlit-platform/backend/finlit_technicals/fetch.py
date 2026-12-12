@@ -423,8 +423,13 @@ def fetch_refs(f):
     (HERE / "ref").mkdir(exist_ok=True)
     for name, url in REF.items():
         code, body = f.get(url)
-        if code == 200 and body:
-            (HERE / "ref" / name).write_bytes(body)
+        dest = HERE / "ref" / name
+        if code == 200 and body and dest.is_file() and dest.read_bytes() == body:
+            # FinLit patch 17 (12 Dec 2026): an unchanged list is not written again. Rewriting it gave it a new modification time on every run, which the
+            # sector job's signature and the panel cache's key count: a run after a finished one rebuilt everything (and the panel) for the same data.
+            log(f"ref/{name} unchanged")
+        elif code == 200 and body:
+            dest.write_bytes(body)
             log(f"ref/{name} saved ({len(body) // 1024} KB)")
         else:
             log(f"ref/{name} NOT saved (status {code})")

@@ -232,12 +232,17 @@ def _data_key(nse: str | Path) -> str:
 
 
 def run_staged(nse: str | Path, out: str | Path, symbols: Optional[List[str]] = None,
-               progress: Optional[Callable[[int, int, str], None]] = None, parts: Optional[int] = None, resume: bool = False) -> List[Dict[str, Any]]:
+               progress: Optional[Callable[[int, int, str], None]] = None, parts: Optional[int] = None, resume: bool = False,
+               on_stage: Optional[Callable[[str], None]] = None) -> List[Dict[str, Any]]:
     """The batch over NSE's files, in stages (see the module docstring). Same arguments and result as default_batch in finlit/sector_job.py.
 
     resume=True: a run that was stopped part-way (the job's time limit on a slow server) continues where it stopped. The plan and every finished score
     part are kept in the work folder next to `out`, and a later call with the same out folder, stock list and number of parts skips them. The caller keys
-    `out` on the signature of the NSE files and the package version, so a kept part is only ever reused for exactly the same inputs."""
+    `out` on the signature of the NSE files and the package version, so a kept part is only ever reused for exactly the same inputs.
+
+    on_stage(name) is told as each stage starts ("panel", "prepare", "score 1 of 4", "merge"), so the job can record where a run is: a run stopped by its
+    time limit then says which stage it was in (12 Dec 2026)."""
+    tell = on_stage or (lambda _name: None)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     work = out.parent / f"{out.name}.work"
@@ -262,10 +267,12 @@ def run_staged(nse: str | Path, out: str | Path, symbols: Optional[List[str]] = 
             (work / "symbols.json").write_text(json.dumps(list(symbols)))
             sym_args = ["--symbols-file", str(work / "symbols.json")]
         common = ["--nse", str(nse), "--work", str(work), "--out", str(out)]
+        tell("panel")
         peaks["panel"], secs["panel"] = _stage("panel", ["--nse", str(nse)])
         if kept:
             print("prepare: kept from the run that was stopped", flush=True)
         else:
+            tell("prepare")
             peaks["prepare"], secs["prepare"] = _stage("prepare", [*common, "--parts", str(n_parts), *sym_args])
         plan = json.loads((work / "plan.json").read_text())
         total, done = len(plan["symbols"]), 0
@@ -281,8 +288,10 @@ def run_staged(nse: str | Path, out: str | Path, symbols: Optional[List[str]] = 
             def relay(i: int, n: int, sym: str, base: int = base) -> None:
                 if progress:
                     progress(base + i, total, sym)
+            tell(f"score {k + 1} of {len(plan['parts'])}")
             peaks[f"score{k}"], secs[f"score{k}"] = _stage("score", [*common, "--part", str(k)], relay)
             done += len(idx)
+        tell("merge")
         peaks["merge"], secs["merge"] = _stage("merge", [*common, "--t0", repr(t0)])
         summary = pickle.loads((work / "summary.pkl").read_bytes())      # nosec B301 - written by the merge stage just now
         print("stages: peak memory MB " + ", ".join(f"{k} {v:g}" for k, v in peaks.items()), flush=True)

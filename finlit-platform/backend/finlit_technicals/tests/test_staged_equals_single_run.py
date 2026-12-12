@@ -250,15 +250,19 @@ def test_a_stopped_run_continues_with_its_finished_parts_and_gives_the_same_file
             raise RuntimeError("stopped by the time limit")
         return real(stage, args, *a, **k)
     staged._stage = stopping
+    told = []
     try:
         with pytest.raises(RuntimeError, match="time limit"):
-            staged.run_staged(d, new, parts=3, resume=True)
+            staged.run_staged(d, new, parts=3, resume=True, on_stage=told.append)
         assert (tmp_path / "new.work" / "part-0.pkl").is_file()                  # the finished part is kept
+        assert told == ["panel", "prepare", "score 1 of 3", "score 2 of 3"]       # the job records the stage a stopped run was in (12 Dec 2026)
         calls.clear()
+        told.clear()
         done = []
-        staged.run_staged(d, new, parts=3, resume=True, progress=lambda i, n, s: done.append(i))
+        staged.run_staged(d, new, parts=3, resume=True, progress=lambda i, n, s: done.append(i), on_stage=told.append)
     finally:
         staged._stage = real
+    assert told == ["panel", "score 2 of 3", "score 3 of 3", "merge"]              # the kept stages are not run (nor reported) again
     assert ("prepare", None) not in calls and ("score", "0") not in calls and ("score", "1") in calls and ("score", "2") in calls
     assert tree_differences(old, new) == []
     assert done and not (tmp_path / "new.work").exists()        # the work folder goes once the set is whole
