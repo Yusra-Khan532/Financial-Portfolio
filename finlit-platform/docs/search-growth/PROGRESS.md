@@ -1,6 +1,6 @@
 # Search growth progress (keep up to date every session)
 
-*Every session on search growth (SEO, AEO, GEO, and being named in AI answers to category questions): read `MASTER-PROMPT.md` (the founder's brief, kept word for word; updated 27 Nov 2026 with goal 5, workstream M and rule 10), `PLAN.md` (the evaluation and plan, with workstream M), `PROFILE-CHECKLIST.md` (the founder's profile texts, word for word), `PROFILE-CHECKLIST-FILLED.md` (the same, filled in and corrected, ready to paste), `AI-PANEL.md` (the monthly share-of-voice sheet), `BROWSER-PROMPTS.md` (the three prompts the founder runs in his browser assistant) and this file first. Then continue with the first unchecked item, unless the founder asks for something else. Update this file in the same pull request as the work, and never end a session without updating it.*
+*Every session on search growth (SEO, AEO, GEO, and being named in AI answers to category questions): read `MASTER-PROMPT.md` (the founder's brief, kept word for word; updated 27 Nov 2026 with goal 5, workstream M and rule 10), `PLAN.md` (the evaluation and plan, with workstream M), `PROFILE-CHECKLIST.md` (the founder's profile texts, word for word), `PROFILE-CHECKLIST-FILLED.md` (the same, filled in and corrected, ready to paste), `AI-PANEL.md` (the monthly share-of-voice sheet), `BROWSER-PROMPTS.md` (the three prompts of 27 Nov), `COVERAGE-2026-12.md` (since 12 Dec 2026: everything SEO, AEO, GEO, AIO and AXO cover, each with its status and owner), `BROWSER-PROMPTS-2026-12.md` (since 12 Dec 2026: the founder's browser-assistant prompts P1 to P12, which replace the three of 27 Nov) and this file first. Then continue with the first unchecked item, unless the founder asks for something else. Update this file in the same pull request as the work, and never end a session without updating it.*
 
 *Delivery note (27 Nov 2026): MASTER-PROMPT.md says the founder merges with "Create a merge commit". `finlit-platform/CLAUDE.md` (newer, and it wins) says work arrives as a pull request on this repository, squash-merged once every check passes. "Decide, do not ask" (owner, 18 Nov 2026) applies here as well.*
 
@@ -30,6 +30,7 @@
   - The retired names removed from `llms.txt` (FinLit IQ, Silver).
   - The blog's "before you buy any gold or silver ETF" lines read against "describe, never advise".
   - CLAUDE.md's logo paragraph updated.
+  - Added 12 Dec 2026 (coverage map): the social banners on the new logo, at the exact addresses browser prompt P5 uses: `/brand/social/linkedin-cover-1128x191.png`, `x-header-1500x500.png`, `youtube-banner-2560x1440.png` (logo inside the 1546×423 safe area) and `facebook-cover-1640x624.png`, made by the same script, the lockup placed as given on a plain background.
   - Done when the audit shows no `brand` or `llms.txt` problem, and a shared link previews the new logo (LinkedIn Post Inspector, a WhatsApp message to oneself).
 - [ ] **S2 (workspace task #662). Duplicates and soft 404s.**
   - Industry pages (`/sectors/<slug>`), ETF pages (`/etfs/<symbol>`), superinvestor pages and IPO pages get their own head from stored data: the name in the title, 2–3 real dated figures in the description, their own H1 and a short facts lead.
@@ -51,6 +52,13 @@
   - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
   - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
   - Done when home is under 2.5 s, the company page makes 60 requests or fewer (then 30) and layout shift is under 0.1.
+- [ ] **S9 (workspace task #677). The browser extension on the new logo** (added 12 Dec 2026). The extension's icons, its in-page logo and its Chrome Web Store pictures still show the retired 28 Nov logo (measured 12 Dec; store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1). New icons from the pack's mark, the store pictures renewed, a version bump and the website's zip rebuilt. Then the founder uploads it with prompt P7.
+- [ ] **S10 (workspace task #678). AI and agent channels** (added 12 Dec 2026):
+  - `/.well-known/openai-apps-challenge` served from a server setting (the value comes from prompt P6 part A; 404 while unset), so ChatGPT's directory can check the domain;
+  - the official MCP Registry entry for `https://finlitventures.com/mcp`;
+  - AI crawler visits per bot per day from the server's access logs, in Console > Monitoring (no personal data).
+  - Then prompt P6 part B.
+- [ ] **S11 (workspace task #679). Trust pages for a money site** (added 12 Dec 2026): `/editorial-policy`, `/corrections` and `/data-sources`, written from how FinLit really works, each with its own head and crawler text, in the sitemap, linked from About and the footer. Named people stay in S8 (the founder's facts). Measured 12 Dec: these addresses, `/team` and `/methodology` answer 404.
 - [ ] **S7. Launch readiness, the Claude part.** Its own ordered list is in `docs/launch-readiness/PROGRESS.md` ("Pipeline"; workspace tasks #667–#675).
 - [ ] **S8. The founder and team part:**
   - trust facts (Phase 3);
@@ -195,6 +203,8 @@
 - **Plans on the live site:** Free, Mutual Fund + ETF, Equity Portfolio, Gold, Platinum (no Silver). FinLit Prism is the only company score; FinLit IQ is retired (owner, 27 Nov 2026).
 - **Profile texts:** `PROFILE-CHECKLIST.md` mentioned the retired FinLit IQ (task #283) and the old Silver and Gold plans (task #410 changed them). `PROFILE-CHECKLIST-FILLED.md` corrects every such line, marked "(corrected)". The extension's plan line is left out until Claude checks what the extension shows today.
 ## Waiting on the founder
+- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
+- Facts and decisions still open: the team's names and finance background (S8), the company identity (legal name, CIN, address), `app.` (keep or 301), the lawyer's reads (M3, the per-company DCF link), the Mumbai move, the S3 bucket in another region (L1), and who answers in communities (P11).
 - `FOUNDER-STEPS.md`:
   - step 1, Search Console (DNS TXT record in Cloudflare);
   - step 2, Bing Webmaster import;
@@ -239,7 +249,11 @@
   - Wrote the pipeline above.
   - Re-checked launch readiness: its PROGRESS.md was corrected and got its own pipeline.
   - The identity pull request (M1 + M8) merged on 28 Nov (#1037); its live checks pass in the audit (Organization JSON-LD, robots.txt).
+- **12 Dec 2026, coverage map and browser prompts, asked by Pranjal Jain** (workspace task #680):
+  - Researched the 2026 state of SEO, AEO, GEO, AIO and AXO (sources in `COVERAGE-2026-12.md`). New since 27 Nov: AI clicks in Search Console (1 Dec) and Google Analytics (10 Dec); Search Console platform properties for social channels; reports of Cloudflare blocking AI crawlers by default for some accounts since 15 Sep 2026; ChatGPT's and Claude's app directories for MCP servers.
+  - Measured live: DNSSEC off (no DS record; registrar Wix, expiry 15 Aug 2027, transfer lock on); SPF, DKIM and DMARC present; `/mcp` answers with 21 read-only tools, each annotated; the extension still shows the retired logo; `/editorial-policy`, `/corrections`, `/data-sources`, `/team` and `/methodology` answer 404; `robots.txt` has no Cloudflare-added lines.
+  - Wrote `COVERAGE-2026-12.md` (every item with its status and owner) and `BROWSER-PROMPTS-2026-12.md` (P1 to P12), added stages S9 to S11 (workspace tasks #677 to #679), and the social banners to S1 (#661).
 ## Next step
 1. The first unchecked stage of the pipeline at the top of this file (S1, brand and wording in search and sharing), as its own task and pull request.
 2. When the owner sends the GA4 Measurement ID: analytics step 2 (consent banner + GA4 after consent).
-3. The founder: read Search Console's "Pages" report (indexed and not indexed, with the reasons) and Bing's AI Performance once, and paste both here as the 12 Dec baseline.
+3. The founder: run the browser prompts in `BROWSER-PROMPTS-2026-12.md`, P3 (Cloudflare) first, then P1 and P2 (the baseline: Search Console's "Pages" report and Bing's AI Performance among them), and paste each FINAL REPORT here.
