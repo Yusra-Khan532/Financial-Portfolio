@@ -1,0 +1,37 @@
+/* Task #656 (FinLit MF, ETF and SIP Pulse change list, 12 Dec 2026): the page tour for React pages (components/PageTour.tsx; the ETF page first).
+   The same behaviour as SIP Pulse's tour: a ring on what the step describes, the rest of the page dimmed, and the step card tied to the target.
+   The site's own tokens, light and dark. */
+.ptour-btn { min-height: 36px; height: 36px; padding: 0 14px; font-size: var(--fs-13); }
+.ptour-btn svg { width: 16px; height: 16px; }
+.ptour-btn .ptour-s { display: none; }
+@media (max-width: 760px) {
+  .ptour-btn { min-height: 44px; height: 44px; padding: 0 12px; }
+  .ptour-btn .ptour-l { display: none; }
+  .ptour-btn .ptour-s { display: inline; }
+}
+
+/* the ring and the dim: one fixed box over the target whose wide shadow darkens everything else; clicks pass through it */
+.ptour-spot { position: fixed; z-index: var(--z-backdrop); pointer-events: none; border-radius: var(--r-ctl);
+  box-shadow: 0 0 0 2px var(--btn-bg), 0 0 0 200vmax var(--overlay); transition: top 160ms ease, left 160ms ease, width 160ms ease, height 160ms ease; }
+.ptour-spot[hidden] { display: none; }
+
+/* the step card, placed by lib/pageTour (below the target, above it when there is no room, over its lower edge only for a very tall target) */
+.ptour-card { position: fixed; z-index: var(--z-popover); left: 12px; top: 12px; width: min(340px, calc(100vw - 24px)); padding: 12px 16px;
+  background: var(--ov-surface, var(--s1)); color: var(--muted); border: 1px solid var(--btn-bg); border-radius: var(--r-ctl); box-shadow: var(--ov-shadow);
+  font-size: var(--fs-13); line-height: 1.5; }
+.ptour-card::before { content: ""; position: absolute; top: -6px; left: calc(var(--ax, 24px) - 6px); width: 10px; height: 10px; background: var(--ov-surface, var(--s1));
+  border-left: 1px solid var(--btn-bg); border-top: 1px solid var(--btn-bg); transform: rotate(45deg); }
+.ptour-card[data-side="above"]::before { top: auto; bottom: -6px; transform: rotate(225deg); }
+.ptour-card[data-side="over"]::before { display: none; }
+.ptour-card p { margin: 0; }
+.ptour-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; color: var(--text); font-size: var(--fs-14); }
+.ptour-n { font-size: var(--fs-12); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.ptour-x { margin-left: auto; width: 28px; height: 28px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--muted); font-size: var(--fs-16); cursor: pointer; }
+.ptour-x:hover, .ptour-x:focus-visible { background: var(--s2); color: var(--text); }
+.ptour-nav { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.ptour-nav .btn { min-height: 36px; height: 36px; padding: 0 12px; font-size: var(--fs-13); }
+.ptour-dots { flex: 1; display: flex; gap: 4px; justify-content: center; }
+.ptour-dots i { width: 6px; height: 6px; border-radius: var(--ui-r-pill); background: var(--border-strong); }
+.ptour-dots i.on { width: 16px; background: var(--btn-bg); }
+@media (max-width: 760px) { .ptour-nav .btn, .ptour-x { min-height: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .ptour-spot { transition: none; } }

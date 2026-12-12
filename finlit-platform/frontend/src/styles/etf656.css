@@ -25,17 +25,21 @@
 @media (max-width: 640px) { .etf-hero .etf-hid { padding: 16px; } .etf-hero .etf-hchart { padding: 14px 12px 10px; } }
 
 /* the section strip: numbered links, kept under the site header while the page scrolls; one row that scrolls sideways on a phone */
-.etf-strip { position: sticky; top: var(--etf-top); z-index: 6; display: flex; flex-wrap: wrap; gap: 2px; margin: 16px 0 0; padding: 6px 8px;
+.etf-stripw { position: sticky; top: var(--etf-top); z-index: 6; display: flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 6px 8px;
   background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); box-shadow: var(--ui-p45-head-shadow); }
+/* one row at every width (the tour's launcher takes the right end); when the links do not fit they scroll sideways inside the strip, never the page */
+.etf-strip { flex: 1; min-width: 0; display: flex; flex-wrap: nowrap; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.etf-strip::-webkit-scrollbar { display: none; }
+.etf-strip a { flex: none; }
+.etf-stripe { flex: none; margin-left: auto; padding-left: 8px; border-left: 1px solid var(--border); }
 .etf-strip a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 9px; border-radius: var(--ui-r-pill); font-size: var(--fs-13); font-weight: 500; color: var(--muted); text-decoration: none; border: 1px solid transparent; }
 .etf-strip a:hover, .etf-strip a:focus-visible { color: var(--text); border-color: var(--border-strong); }
 .etf-strip a.on { color: var(--text); border-color: var(--gold); font-weight: 600; }
 .etf-sn { width: 20px; height: 20px; }
+@media (min-width: 1361px) { .etf-strip a { gap: 4px; padding: 0 6px; } .etf-stripw .ptour-btn { padding: 0 10px; } }
 /* under 1360 px the nine links no longer fit one row: the strip keeps one row and scrolls sideways inside itself (the page never does) */
 @media (max-width: 1360px) {
-  .etf-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .etf-strip::-webkit-scrollbar { display: none; }
-  .etf-strip a { flex: none; padding: 0 7px; }
+  .etf-strip a { padding: 0 7px; }
 }
 @media (max-width: 760px) { .etf-strip a { min-height: 44px; } }
 .etf-detail .etf-part > .card + .card, .etf-detail .etf-part > section + .card { margin-top: 14px; }
