@@ -113,7 +113,7 @@ export function whyBlank(i: EtfItem, c: Col): string {
   if (c.key === "category") return "The fund's name does not say clearly what it follows";
   if (c.key === "fundHouse") return "Not found in AMFI's register";
   if (c.key === "turnover") return "Too few trading days to average";
-  if (c.key === "ter") return i.why?.ter || "Not in AMFI's expense ratio (TER) file";
+  if (c.key === "ter") return i.why?.ter || "Not published yet: not in AMFI's expense ratio (TER) file or the fund house's TER page";
   if (c.key === "change") return (c.why && i.why?.[c.why]) || "No previous close to compare with";
   return (c.why && i.why?.[c.why]) || "Not enough price history";
 }

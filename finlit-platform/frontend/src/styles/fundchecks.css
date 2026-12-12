@@ -1,0 +1,15 @@
+/* Console > Data health: the nightly fund check (task #656 F, components/admin/FundChecks.tsx) */
+.fc-adm .fc-warn { color: var(--warn); font-weight: 600; }
+.fc-adm .fc-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin: 14px 0 6px; }
+.fc-adm .fc-filters label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-13); min-width: 0; }
+.fc-adm .fc-filters input, .fc-adm .fc-filters select { min-width: 0; max-width: 100%; }
+.fc-adm .fc-counts td, .fc-adm .fc-counts th { white-space: nowrap; }
+.fc-adm .fc-rows td { vertical-align: top; }
+.fc-adm .fc-rows td small { overflow-wrap: anywhere; }
+.fc-adm .fc-houses { overflow-wrap: anywhere; }
+.fc-adm .fc-more { margin-top: 10px; }
+.fc-adm .fc-more ul { margin: 6px 0; padding-left: 18px; }
+@media (max-width: 560px) {
+  .fc-adm .fc-filters label { flex: 1 1 100%; }
+}
+.fc-adm .fc-rows td:first-child { white-space: normal; min-width: 180px; max-width: 320px; overflow-wrap: anywhere; }

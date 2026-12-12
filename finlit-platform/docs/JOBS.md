@@ -159,6 +159,7 @@ SLA kinds: `hours` a success within N hours; `active` N hours counted only from 
 | portfolios, score-mf, backfill-mf (funds, `FUND_LOADS_ENABLED=1`) | bulk | 50, 55, 60 | 26 h, 26 h, 8 d | NIGHT, MORNING; score-mf after that night's mf, facts and portfolios (nightly inputs) |
 | mf-screen (funds, `FUND_LOADS_ENABLED=1`; `refresh-mf-screen`, docs/MF-FILTERS.md) | bulk | 57 | 30 h | NIGHT, MORNING; after facts, industry and portfolios; database only |
 | mf-flags (funds, `FUND_LOADS_ENABLED=1`; `refresh-mf-flags`, docs/MF-RED-FLAGS.md; task #655) | bulk | 58 | 30 h | NIGHT, MORNING; after that night's mf, facts and portfolios; database only; each fund's red flags, insert-only history of TER / benchmark / managers / category / size mix, and the 5-year back-test |
+| fund-checks (funds, `FUND_LOADS_ENABLED=1`; `check-funds`, docs/FUND-CHECKS.md; task #656 F) | bulk | 59 | 30 h | NIGHT, MORNING; after that night's mf, facts and portfolios; AMFI's NAV file once, then the database: every mutual fund and ETF figure against its source, the failures to the admin report (Console > Data health), returns that do not work out again held back on the list |
 | backfill-history | bulk | 65 | 8 d | NIGHT, MORNING |
 | backtest-leadership | bulk | 70 | 100 d | first Sunday of Jan/Apr/Jul/Oct, NIGHT |
 | rebuild-metrics, short-history, history-probe, dhan-check, universe (Sunday) | bulk/light | 71-85 | 8-17 d | weekly NIGHT |

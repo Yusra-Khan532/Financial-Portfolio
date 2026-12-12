@@ -1070,6 +1070,14 @@ async def publish(store, conn) -> None:
 
 # ---------------------------------------------------------------------------------------------------------------- reading
 CACHE_SECONDS = 120
+HELD_WHY = "Held back: worked out again from the stored closing prices, this return did not match, so it is being checked (the nightly fund check)."
+
+
+def _held(r: dict) -> List[str]:
+    from .fundcheck import held
+    return held(r, r.get("price_date"), ("ret_1y", "ret_3y", "ret_5y")) if r.get("ret_hold") else []
+
+
 FLAT_WHY = "The price barely moves for this ETF: it pays out its earnings instead of growing the price, so a price change of about 0% says nothing about what it earned."
 LIST_FIELDS = {"name": "display_name", "price": "price", "change": "change_pct", "ret1m": "ret_1m", "ret6m": "ret_6m", "ret1y": "ret_1y", "ret3y": "ret_3y",
                "ret5y": "ret_5y", "cagr3y": "cagr_3y", "cagr5y": "cagr_5y", "vol1y": "vol_1y", "mdd1y": "mdd_1y", "mdd3y": "mdd_3y", "mdd5y": "mdd_5y",
@@ -1154,6 +1162,8 @@ def row_view(r: dict) -> dict:
     for k in ("ret_1m", "ret_6m", "ret_1y", "ret_3y", "ret_5y", "cagr_3y", "cagr_5y"):   # a price return that rounds to 0.00% is not a figure worth showing
         if r.get(k) is not None and abs(r[k]) < 0.005:
             r[k], reasons[k] = None, FLAT_WHY
+    for k in _held(r):   # task #656 (F): a return the nightly fund check could not work out again from the stored prices is held back
+        r[k], reasons[k] = None, HELD_WHY
     cat = CATEGORIES.get(r["category"]) if r.get("category") else None
     price, hi = r.get("price"), r.get("high52")
     return {
@@ -1320,8 +1330,9 @@ def _with_ter(item: dict, ters: Dict[str, dict]) -> dict:
     """An ETF row as the list shows it, with its expense ratio (percent a year), the date it applies to, and the reason when there is none."""
     t = ters.get(item["isin"]) or {"unavailable": "Not found in AMFI's list of schemes."}
     out = {**item, "ter": t.get("value"), "terDate": t.get("asOf"), "terSource": t.get("source")}
-    if t.get("value") is None:
-        out["why"] = {**(item.get("why") or {}), "ter": t["unavailable"]}
+    if t.get("value") is None:   # task #656 (F): "Show — with tooltip 'Not published yet'", then the reason
+        why = t["unavailable"]
+        out["why"] = {**(item.get("why") or {}), "ter": why if why.startswith("Not published yet") else f"Not published yet. {why}"}
     return out
 
 

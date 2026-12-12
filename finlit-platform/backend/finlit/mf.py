@@ -2032,7 +2032,7 @@ async def mirror_series(app, row: dict) -> Optional[Tuple[List[int], List[float]
 # ====================================================================================== API
 
 LIST_COLS = ("code, name, amc, category, scheme_type, plan, option_class, option_label, nav, nav_date, prev_nav, prev_date, active, has_hist, r1m, r6m, r1y, r3y, r5y, "
-             "vol1y, vol3y, mdd, metrics_date, sip3y, sip5y, mdd3y_m, aum_lakh, aum_asof, aum_kind, ter, ter_date, chk_pass, chk_known, chk_bits, chk_mask")
+             "vol1y, vol3y, mdd, metrics_date, sip3y, sip5y, mdd3y_m, aum_lakh, aum_asof, aum_kind, ter, ter_date, chk_pass, chk_known, chk_bits, chk_mask, ret_hold")
 # The list shows returns over 1 day, 1, 3 and 5 years (3 and 5 per year), SIP returns over 3 and 5 years, fund size, expense ratio and the checklist.
 # Volatility, drawdown and the other periods are on the scheme's own page.
 SORTS = {"name": "name", "amc": "amc", "category": "category", "nav": "nav", "navDate": "nav_date", "r1y": "r1y", "r3y": "r3y", "r5y": "r5y",
@@ -2137,7 +2137,18 @@ def list_item(r) -> dict:
             "r1y": rnd(r["r1y"]), "r3y": rnd(r["r3y"]), "r5y": rnd(r["r5y"]), "retDate": iso(r["metrics_date"]), "noReturns": why_no_returns(r),
             "sip3y": rnd(r["sip3y"]), "sip5y": rnd(r["sip5y"]), "fall3y": rnd(r["mdd3y_m"]),
             "aum": None if aum is None else round(aum / 100, 2), "aumAsOf": iso(r["aum_asof"]), "aumKind": r["aum_kind"],
-            "ter": rnd(r["ter"], 2), "terDate": iso(r["ter_date"]), "checklist": checklist_item(r)}
+            "ter": rnd(r["ter"], 2), "terDate": iso(r["ter_date"]), "checklist": checklist_item(r), **held_returns(r)}
+
+
+HELD_WHY = "Held back: worked out again from the stored NAVs, this return did not match, so it is being checked (the nightly fund check)."
+
+
+def held_returns(r) -> dict:
+    """Task #656 (F): the returns the nightly check held back (fundcheck.py) are left out of the row, with the reason, while the row's figures are still
+    of the day checked."""
+    from .fundcheck import held
+    cols = held(r, r["metrics_date"], ("r1y", "r3y", "r5y"))
+    return {**{c: None for c in cols}, "retHeld": cols, "retHeldWhy": HELD_WHY} if cols else {}
 
 
 def extra_item(r) -> dict:
