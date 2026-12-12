@@ -20,7 +20,7 @@ import re
 import shutil
 import time
 from pathlib import Path
-from typing import Callable, Dict, Optional
+from typing import Any, Callable, Dict, Optional
 
 log = logging.getLogger(__name__)
 
@@ -90,6 +90,7 @@ def archive_build(assets: Path, archive: Path, now: Optional[float] = None,
                 total -= size
         out["bytes"] = total
         out["kept"] = sum(1 for f in archive.iterdir() if f.is_file() and not f.name.startswith("."))
+        _listing["at"] = 0.0                       # the next lookup reads the new listing
         log.info("asset archive: %s", out)
     except Exception:   # an archive that cannot be written never stops the website; the live build is served as before
         log.exception("asset archive: not updated")
@@ -105,9 +106,22 @@ def _remove(f: Path, out: Dict[str, int]) -> bool:
         return False
 
 
+# The archive's own listing, read again at most once a minute: a requested name is looked up in it, so no path is ever built from a visitor's
+# address (CodeQL's path-injection rule) and a miss costs no disk access.
+_listing: Dict[str, Any] = {"at": 0.0, "dir": None, "files": {}}
+LISTING_TTL_S = 60.0
+
+
 def find(archive: Optional[Path], name: str) -> Optional[Path]:
     """The archived copy of an old build file, or None."""
     if archive is None or not servable(name):
         return None
-    f = archive / name
-    return f if f.is_file() else None
+    now = time.monotonic()
+    if _listing["dir"] != archive or now - _listing["at"] > LISTING_TTL_S:
+        try:
+            files = {f.name: f for f in archive.iterdir() if not f.name.startswith(".") and f.is_file()}
+        except OSError:
+            files = {}
+        _listing.update(at=now, dir=archive, files=files)
+    f = _listing["files"].get(name)
+    return f if f is not None and f.is_file() else None   # removed since the listing was read: 404
