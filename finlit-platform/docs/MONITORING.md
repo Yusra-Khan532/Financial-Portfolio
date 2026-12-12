@@ -40,6 +40,12 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   `/api/ping` (the container's healthcheck) still means alive, and older builds ignore the query. A changed Caddyfile is reloaded into the running
   Caddy (its admin socket in its own volume) instead of a new Caddy container, and Caddy's `grace_period 5s` bounds a stop. The real-Docker test
   now holds each new process's loop 4 s at start and requires the slowest request under 2 s (without the gate: 3.9 s).
+  **Measured live, 11 Dec (probe: one /api/ping a second through Cloudflare).** The deploy of 80e51e6 (handover, no gate yet, 21:59 UTC): 0 failed,
+  but single requests held up to 36 s right after the switch. The deploy of the gate itself (06b0a81, 22:55 to 22:58 UTC) still ran the script the
+  server had already read, once: 11 requests got Cloudflare 521 while that script recreated Caddy for the new Caddyfile (22:55:33 to 22:55:43), and
+  requests were held up to 39 s and then 15 s because that older script retired one website container before the other was warm (a step the new
+  `wait_app` waits for). How long a new process takes to be ready is not measured from outside; its log says it ("ready: start-up warm-up done
+  after N s", `deploy.sh logs app`). Every later deploy runs the new script: the readiness wait, and a changed Caddyfile reloaded in place.
 - **A website restart without a deploy** (the same version, a gap of 15 s to 2 minutes): Docker restarts `app` only when its main process ends; the
   health check never restarts it (Docker only reports it). The causes that can end it: the out-of-memory killer at the 500 MB limit (since 11 Dec the
   site backend inside the container volunteers as the first victim and restarts by itself in 3 s, and the health check no longer starts a 23 MB
