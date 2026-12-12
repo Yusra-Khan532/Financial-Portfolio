@@ -200,7 +200,8 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
                           "holdsLongJobs": mode != "batching", "maxMinutes": hold.get("maxMinutes"),
                           "note": {"batching": "New job code is waiting; nothing is held: long jobs keep starting and the move goes in a gap (deploy_gate.py).",
                                    "deploying": "The jobs container is moving to the new code now; long jobs start again as soon as it runs."}.get(
-                              mode, "The move waits for the running long jobs to finish by themselves; no new long job starts meanwhile. It moves by itself.")}
+                              mode, "The move waits for the running long jobs to finish by themselves; no new long job starts meanwhile, and a resumable job with no "
+                                         "time promise pauses and continues after the move. It moves by itself.")}
                          if hold else None)
     out["pause"] = {"paused": bool(pause), "until": _iso(pause.until) if pause else None, "untilIST": fmt_ist(pause.until) if pause else None,
                     "resumesAutomatically": True, "setBy": "admin" if pause else None, "legacy": bool(pause and pause.legacy),

@@ -13,6 +13,7 @@ Causes
   deploy-move         the jobs container was moved to new code while the run was in progress
   supervisor-stop     the supervisor was stopped (its container stopped) while the run was in progress
   paused              paused for the job that has the long-job lane to itself (the sector job on weekend nights); never a failure
+  move-yield          a resumable job with no time promise stopped at a move's drain point and continues after the move; never a failure
   timeout             ran past its time limit (a resumable job's polite yield is also a timeout, never a failure)
   hung                no output and no heartbeat for its stall limit
   could-not-start     the process could not be created
@@ -24,8 +25,8 @@ import re
 from typing import Any, Mapping, Optional
 from urllib.parse import urlsplit
 
-CAUSES = ("oom", "sigkill", "signal", "supervisor-restart", "deploy-move", "supervisor-stop", "paused", "timeout", "hung", "could-not-start", "failed")
-SYSTEM_CAUSES = ("oom", "sigkill", "supervisor-restart", "deploy-move", "supervisor-stop")   # the job did nothing wrong: the machine or a deploy stopped it
+CAUSES = ("oom", "sigkill", "signal", "supervisor-restart", "deploy-move", "supervisor-stop", "paused", "move-yield", "timeout", "hung", "could-not-start", "failed")
+SYSTEM_CAUSES = ("oom", "sigkill", "supervisor-restart", "deploy-move", "supervisor-stop", "move-yield")   # the job did nothing wrong: the machine or a deploy stopped it
 
 CAUSE_TEXT = {
     "oom": "out of memory (the memory limit killed it)",
@@ -35,6 +36,7 @@ CAUSE_TEXT = {
     "deploy-move": "the jobs container moved to new code",
     "supervisor-stop": "the jobs container was stopped",
     "paused": "paused for the sector job",
+    "move-yield": "paused for a move of the jobs container (no time promise; it continues after the move)",
     "timeout": "ran past its time limit",
     "hung": "hung (no output)",
     "could-not-start": "could not start",
@@ -45,7 +47,7 @@ CAUSE_TEXT = {
 _BY_TEXT = (
     ("most likely out of memory", "oom"), ("out of memory", "oom"), ("killed by SIGKILL", "sigkill"), ("killed by SIG", "signal"),
     ("moved to new code", "deploy-move"), ("supervisor restarted", "supervisor-restart"), ("supervisor was stopped", "supervisor-stop"),
-    ("paused for ", "paused"), ("hung", "hung"), ("ran longer than", "timeout"), ("could not start", "could-not-start"),
+    ("paused for the move of the jobs container", "move-yield"), ("paused for ", "paused"), ("hung", "hung"), ("ran longer than", "timeout"), ("could not start", "could-not-start"),
 )
 
 
