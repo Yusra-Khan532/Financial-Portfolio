@@ -231,15 +231,17 @@ export function FundListPage() {
   }, [wishRows.data, q.sort, q.dir]);
   const facts = (ready ? hot.data : wishing ? wishRows.data : d) || filt.data;
   const t = filt.data?.totals;
-  // Task #468: the "Fund Market Overview" panel carries the count line on its right ("14,010 schemes • NAVs up to …"); the publishing / stopped split
+  // Task #468: the "Fund Market Overview" panel carries the count line on its right ("14,010 schemes • NAV as of …", task #656); the publishing / stopped split
   // and the Status filter note move into its (i), so nothing the old line said is lost.
   const overview = !ready && !wishing && !none && !!d && d.total > 0 && summarise(d.items).n > 0;
   const ovMeta = d ? <>{d.total.toLocaleString("en-IN")} scheme{d.total === 1 ? "" : "s"}{q.tab === "all" ? (q.plan === "" && q.option === "All" ? ", every plan and option" : "") : " in the chosen categories"}
-    {facts?.dataDate && <> • NAVs up to {dateIN(facts.dataDate)}</>}</> : null;
+    {facts?.dataDate && <> • NAV as of {dateIN(facts.dataDate)}</>}</> : null;
   const ovAbout = [
     d && t && q.tab === "all" && !q.status && d.total === t.schemes ? `Of the ${t.schemes.toLocaleString("en-IN")} schemes, ${t.active.toLocaleString("en-IN")} are still publishing a NAV and ${(t.schemes - t.active).toLocaleString("en-IN")} have stopped.` : "",
     t && q.tab === "all" && q.status === "active" ? `${(t.schemes - t.active).toLocaleString("en-IN")} schemes that stopped publishing are left out by the Status filter.` : "",
-    facts?.dataDate ? `NAVs are AMFI's, up to ${dateIN(facts.dataDate)}.` : "",
+    facts?.dataDate ? `NAVs are AMFI's, as of ${dateIN(facts.dataDate)}.` : "",
+    // task #656: the live schemes whose fund house has not published that day's NAV yet (their date shows in amber)
+    facts?.navLate ? `${facts.navLate.toLocaleString("en-IN")} scheme${facts.navLate === 1 ? " is" : "s are"} still publishing but on an older NAV: the fund house has not published ${dateIN(facts.dataDate!)}'s yet, and the date shows in amber.` : "",
   ].filter(Boolean).join(" ");
 
   return (
@@ -288,7 +290,7 @@ export function FundListPage() {
             {!ready && !wishing && d && t && q.tab === "all" && !q.status && d.total === t.schemes &&
               <span className="faint"> ({t.active.toLocaleString("en-IN")} still publishing a NAV, {(t.schemes - t.active).toLocaleString("en-IN")} stopped)</span>}
             {!ready && !wishing && t && q.tab === "all" && q.status === "active" && <span className="faint"> · {capFirst((t.schemes - t.active).toLocaleString("en-IN"))} schemes that stopped publishing are left out by the Status filter</span>}
-            {facts?.dataDate && <span className="faint"> · NAVs up to {dateIN(facts.dataDate)}</span>}
+            {facts?.dataDate && <span className="faint"> · NAV as of {dateIN(facts.dataDate)}</span>}
           </p>
         </div>
 
@@ -303,7 +305,7 @@ export function FundListPage() {
             <div className="card mf-tablecard">
               <div className="mf-tbar"><ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
               {wishSorted.length < wish.codes.length && <p className="faint mf-fine mf-pad">{wish.codes.length - wishSorted.length} kept scheme{wish.codes.length - wishSorted.length === 1 ? " is" : "s are"} no longer in AMFI's list and cannot be shown.</p>}
-              <FundTable rows={wishSorted} cols={cols} q={q} onSort={onSort} picked={tray} onPick={pick} peers={wishRows.data?.peers} wish={wishProp} />
+              <FundTable rows={wishSorted} cols={cols} q={q} onSort={onSort} picked={tray} onPick={pick} peers={wishRows.data?.peers} wish={wishProp} navLatest={facts?.dataDate} />
               <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
             </div>)
         ) : ready ? (
@@ -311,7 +313,7 @@ export function FundListPage() {
             <div className="card mf-tablecard">
               <div className="mf-tbar">{/* task #346: the Columns button inside the table, beside its enlarge button */}<ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
               <p className="faint mf-fine mf-tbar-cap">{hot.data.basis}</p>{/* task #374: on the same line as Columns and the enlarge button */}
-              <FundTable rows={hotRows} cols={cols} q={q} onSort={onSort} picked={tray} onPick={pick} wish={wishProp} />
+              <FundTable rows={hotRows} cols={cols} q={q} onSort={onSort} picked={tray} onPick={pick} wish={wishProp} navLatest={facts?.dataDate} />
               <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
             </div>)
         ) : none ? (
@@ -331,7 +333,7 @@ export function FundListPage() {
           <SortPills q={eq} onSort={(sort, dir) => set({ sort: sort as SortKey, dir })} />
           <div className="card mf-tablecard">
             <div className="mf-tbar">{/* task #346: the Columns button inside the table, beside its enlarge button */}<ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
-            <FundTable rows={d.items} cols={cols} q={eq} onSort={onSort} picked={tray} onPick={pick} peers={d.peers} wish={wishProp} />
+            <FundTable rows={d.items} cols={cols} q={eq} onSort={onSort} picked={tray} onPick={pick} peers={d.peers} wish={wishProp} navLatest={facts?.dataDate} />
             <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} onRemove={(c) => toggle(c)} />
             <Pager q={q} pages={d.pages} total={d.total} onPage={(p) => { set({ page: p }); scrollToUnderBars(document.querySelector(".mf-tablecard")); }} onSize={(n) => set({ size: n })} />
           </div>

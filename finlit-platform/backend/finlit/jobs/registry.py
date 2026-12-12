@@ -886,8 +886,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # ---------------------------------------------------------------- funds (one at a time among themselves: group 'funds')
         Job("instruments", ("refresh-instruments",), priority=22, max_runtime_min=15, weight_mb=180, group="funds", windows=(W("MORNING", 20),), sla=Sla("hours", 30),
             gate=FUNDS_GATE, what="Dhan's public instrument file"),
+        # task #656 (12 Dec 2026): the evening run needed 20 h since the last success and the morning one 6 h, so a run at 02:18 IST (on AMFI's file
+        # before some fund houses had published, PPFAS Flexi Cap and ICICI Multi Asset still on 10 Dec) meant no morning retry (08:18 is past the
+        # window) and no 21:10 run either (22:18): those schemes kept the day-old NAV for 20 hours. Now the evening run comes every day after AMFI
+        # publishes, the night runs every 1.5 h, and a morning retry follows every night run, for the fund houses that publish late.
         Job("mf", ("refresh-mf",), priority=23, max_runtime_min=20, weight_mb=180, group="funds",
-            windows=(W("AFTER_CLOSE", 20, (21, 10)), W("NIGHT", 1.5), W("MORNING", 6)), sla=Sla("hours", 26), gate=FUNDS_GATE, owns=("mf_nav",),
+            windows=(W("AFTER_CLOSE", 3, (21, 10)), W("NIGHT", 1.5), W("MORNING", 2.5)), sla=Sla("hours", 26),
+            gate=FUNDS_GATE, owns=("mf_nav",),
             what="mutual fund NAVs (AMFI publishes by 11 pm)"),
         # task #281: a NIGHT window too, so the facts (plan and option from AMFI's scheme master, AUM, TER) are in before the night's score run;
         # it ran only at 05:00 IST, an hour after score-mf, so a fixed fund (HSBC Small Cap, 20 Nov) waited a whole day for its score

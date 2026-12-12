@@ -122,7 +122,7 @@ export function MfScreenerPage() {
     <div className="wrap mf mfs-page">
       <PageHeader plan="free" title={title} art="funds" links={["/funds", "/fund-score-screener", "/funds/insights"]} learn={false} lead={COMPARE_GOLD}
         description="Filter every mutual fund and ETF by category, fund house, size, returns, cost, risk and portfolio."
-        stats={[{ icon: "layers", value: list.data ? nf(total, 0) : null, label: "Mutual funds match" }, { icon: "calendar", value: list.data?.dataDate ? dateIN(list.data.dataDate, { day: "numeric", month: "short", year: "numeric" }) : null, label: "NAV data date" }]} />
+        stats={[{ icon: "layers", value: list.data ? nf(total, 0) : null, label: "Mutual funds match" }, { icon: "calendar", value: list.data?.dataDate ? dateIN(list.data.dataDate, { day: "numeric", month: "short", year: "numeric" }) : null, label: "NAV as of" }]} />
 
       {DEMO && <p className="mfs-demo" role="note"><Icon name="info" /> Preview build: the real AMFI NAVs and returns of 67 schemes are shown, but expense ratio, fund size, SIP, risk, portfolio and category figures here are sample values for layout only.</p>}
       {/* Task #356 (team, 23 Nov 2026): the presets in labelled rows (Equity, Debt, Index and themes, Hybrid, Mutual Fund Score), the note on the heading's line. */}
@@ -198,7 +198,7 @@ export function MfScreenerPage() {
               <p>{chips.length ? "Remove a filter to widen the result:" : "There are no funds to show."}</p>
               <div className="mfs-empty-chips">{chips.slice(0, 8).map((c) => <button key={c.id} type="button" className="fchip" onClick={() => set((s) => c.clear(s))}>{c.label} <span aria-hidden="true">×</span></button>)}</div>
               <button type="button" className="btn" onClick={reset}>Reset all filters</button></div>
-              : <ResultTable rows={rows} q={q} onSort={onSort} loading={list.isFetching} score={{ gold, items: scoreMap, loading: scores.isFetching }} pick={{ picked: tray, onPick: pick }} />}
+              : <ResultTable rows={rows} q={q} onSort={onSort} loading={list.isFetching} score={{ gold, items: scoreMap, loading: scores.isFetching }} pick={{ picked: tray, onPick: pick }} navLatest={list.data?.dataDate} />}
 
           {tray.length > 0 && (
             <div className="mfs-tray" role="region" aria-label="Funds chosen to compare">

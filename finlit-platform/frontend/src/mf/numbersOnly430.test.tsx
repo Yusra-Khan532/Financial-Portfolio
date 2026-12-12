@@ -39,6 +39,8 @@ describe("task #430: numbers only in the Mutual funds table", () => {
     const cells = [...container.querySelectorAll("tbody td")];
     expect(cells.length).toBe(3 * COLS.length);
     for (const td of cells) {
+      // task #656 (team, 12 Dec 2026): "Show ... the date under each NAV in the table": the NAV cell's one small line is its day (a figure, no words)
+      if (td.classList.contains("mf-c-nav")) { const sm = td.querySelectorAll("small"); expect(sm.length, td.innerHTML).toBe(1); expect(sm[0].textContent).toMatch(/^\d{1,2} [A-Z][a-z]{2}$/); continue; }
       expect(td.querySelector("small"), td.innerHTML).toBeNull();
       expect(td.querySelector(".mf-rbar, .mf-meter, .mf-band, .mf-size, .mf-gr"), td.innerHTML).toBeNull();
     }

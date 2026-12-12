@@ -1,4 +1,5 @@
 // The scheme table: sortable columns, the columns you chose, a tick box to add a scheme to the comparison. Wide tables scroll inside their own box.
+import { NavDate } from "./NavDate";
 import { Link } from "react-router";
 import { HScroll } from "../components/HScroll";
 import { useEffect, useRef, useState } from "react";
@@ -57,15 +58,17 @@ const tipOf = (...parts: (string | null | undefined | false)[]) => parts.filter(
 type Scale = Partial<Record<ColId, number>>;
 type Scores = { map: Map<number | null, ScoreItem>; locked: boolean; loading: boolean };
 
-function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?: Scores) {
+function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?: Scores, latest?: string | null) {
   const why = noReturnsText(r.noReturns);
   switch (c.id) {
     case "amc": return shortAmc(r.amc);
     case "category": return <span title={r.category}>{categoryShort(r.category)}</span>;
     case "plan": return r.plan === "Unspecified" ? "—" : r.plan;
     case "option": return r.option || "—";
-    case "nav": return r.nav == null ? <span className="mf-na" aria-label="No NAV">—</span> : <span title={navFull(r.nav)}>{navText(r.nav)}</span>;
-    case "navDate": return r.navDate ? dateIN(r.navDate, { day: "numeric", month: "short", year: "numeric" }) : "—";
+    // task #656: the day of each NAV under it ("Show ... the date under each NAV in the table"), amber when the fund house has not published the latest
+    case "nav": return r.nav == null ? <span className="mf-na" aria-label="No NAV">—</span>
+      : <span className="mf-navv"><span title={navFull(r.nav)}>{navText(r.nav)}</span>{r.navDate && <NavDate date={r.navDate} latest={latest} active={r.active} opts={{ day: "numeric", month: "short" }} />}</span>;
+    case "navDate": return r.navDate ? <NavDate as="span" date={r.navDate} latest={latest} active={r.active} /> : "—";
     case "change": return <span className="mf-rf"><Fig v={r.change} why={r.active ? "No previous NAV: it is not on file yet." : tipOf("Stopped", why)} /></span>;
     case "r1y": case "r3y": case "r5y": {
       const years = c.id === "r1y" ? 1 : c.id === "r3y" ? 3 : 5;
@@ -146,12 +149,14 @@ function useSnapColumns(tref: React.RefObject<HTMLTableElement | null>, rows: un
   }, [tref, rows, cols]);   // the columns and the rows decide the widths
 }
 
-export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, empty }: {
+export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, empty, navLatest }: {
   rows: FundRow[]; cols: ColId[]; q: ListQuery; onSort: (s: SortKey) => void; picked: number[]; onPick: (code: number, name?: string) => void; peers?: Record<string, PeerStats>;
   /** Task #375: the Mutual Funds page's wishlist star on each scheme (left out where the table is drawn elsewhere). */
   wish?: { has: (code: number) => boolean; toggle: (code: number, name: string) => void };
   /** Task #481: what to say when there are no rows; the table keeps its column names and its card, and the words sit under the head. */
   empty?: React.ReactNode;
+  /** Task #656: the NAV in use (the list's dataDate); a live scheme on an older NAV shows its date in amber. */
+  navLatest?: string | null;
 }) {
   const defs = COLUMNS.filter((c) => cols.includes(c.id));
   const { has } = useUI();
@@ -234,11 +239,11 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                     ? <span className="mf-awn"><Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link><AumDot w={r.aumWatch} /></span>
                     : <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>}
                   <MetaLine house={shortAmc(r.amc)} plan={r.plan} option={r.option} category={r.category} extra={!r.active && <span className="chip ghost">Stopped publishing</span>} />
-                  {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span></small>}
+                  {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span>{r.navDate && <> · <NavDate as="span" date={r.navDate} latest={navLatest} active={r.active} opts={{ day: "numeric", month: "short" }} /></>}</small>}
                 </span>
                 </span>
               </th>
-              {defs.map((c) => <td key={c.id} className={cls(c) + (tint(c, r) ? " mf-tinted" : "")} style={tint(c, r)}>{cell(c, r, peers, scores)}</td>)}
+              {defs.map((c) => <td key={c.id} className={cls(c) + (tint(c, r) ? " mf-tinted" : "")} style={tint(c, r)}>{cell(c, r, peers, scores, navLatest)}</td>)}
             </tr>))}
         </tbody>
       </table>

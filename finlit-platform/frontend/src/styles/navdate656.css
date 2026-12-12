@@ -1,0 +1,6 @@
+/* Task #656: a live scheme's NAV date when its fund house has not published the latest NAV yet (mf/NavDate.tsx). Amber ink from the shared tokens. */
+.mf-navlate { color: var(--ui-watch-ink) !important; font-weight: 600; cursor: help; text-decoration: underline dotted; text-underline-offset: 2px; }
+.mf-navlate-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* /funds: the NAV and, under it, the day it is for (the screener's .mfs-navv look) */
+.mf-navv { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; line-height: 1.25; }
+.mf-navv small { color: var(--muted); font: 400 var(--fs-12) var(--sans); }
