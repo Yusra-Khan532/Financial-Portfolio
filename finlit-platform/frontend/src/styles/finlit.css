@@ -570,7 +570,7 @@ tbody tr:hover td { background: var(--s2); }
 .card-h h3 > .chh > .info { margin-left: -4px !important; }   /* a chart's i in a card title: the h3's gap is 10 px (task #542 R4: was 18 px) */
 .card-h h3.seg-title > .chh > .info { margin-left: -6px !important; }   /* the segments title's gap is 12 px */
 .mf-ov468-head h2 > .info { margin-left: -2px !important; }                                         /* 8 px (a section title's i sits inside the title, .sp-h2-t) */
-.info::after { content: ""; position: absolute; inset: -6px; }   /* 20px icon + 6px each side = 32px tap area */
+.info::after { content: ""; position: absolute; inset: -7px; }   /* task #660 (SW-32): 18 px icon + 7 px each side = a 32 x 32 tap area */
 .info:hover, .info:focus-visible, .info[aria-expanded="true"] { color: var(--gold); border-color: var(--gold); }
 .pop { position: fixed; z-index: 70; width: min(310px, calc(100vw - 32px)); padding: 13px 15px; border-radius: var(--r-ctl); background: var(--pop-bg, #29251C); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 50px -18px rgba(0,0,0,.6); color: #F6F5F2; font: 400 var(--fs-13)/1.5 var(--sans); text-align: left; }
 .pop b { display: block; font-size: var(--fs-14); margin-bottom: 3px; color: #D4B26A; }

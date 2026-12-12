@@ -83,3 +83,18 @@ Paths written `a>b` open `a`, then move to `b` inside the app, so `b` is measure
 bug of 13 Dec was found: the score screener's sheet gave every `.pzs` a flex row, and the report's part sections are `section.pzr-sec.pzs`, so
 the report was 545 px wide on a 375 px phone only after a member had opened a screener. Every non-GET call is refused; nothing is written.
 Env: `WG_ONLY` (part of a path), `WG_WIDTHS`, `WG_PLANS`, `WG_API` (where a local build's `/api` calls go; default the live site), `WG_OUT`.
+
+## On-screen guard (task #660: SW-30 with N-02 / N-17, and SW-32 / SW-4 / N-10)
+
+`npm run on-screen` (or `node e2e/on_screen.mjs https://finlitventures.com`) opens the stock page, Results, a fund page, ETFs, IPO, FII/DII, the
+screener, Macro, Learn, SIP Pulse and the Dashboard (as a Gold member with sample answers) at 1,440 and 375 px. On each page it moves every (i) button,
+every button that opens something and every `<summary>` near the bottom of the window (and, on the phone, near the left and right edges), clicks it,
+and requires whatever opened to lie inside the window, 7 px or more from each edge and below the stuck bars. A phone bottom sheet (fixed, full
+width, held to the bottom edge) passes. It also checks tap room: a tap 15 px (computer) or 21 px (phone) from an (i) button's centre must land on
+that button, and the footer's fine-print links must be 24 px tall or more.
+
+What keeps things on screen is `src/lib/onScreen.ts`, run by `components/OnScreen.tsx` (mounted once in Layout). When a menu, tip, list box,
+non-modal dialog, note, Dashboard `.fd-menu` or anything marked `data-on-screen` opens, it measures it and moves it (CSS `translate`) 8 px in from
+a side edge, flips it above its button when it would run off the bottom, or below when it would go under the bars, and caps its height (at least
+120 px, then it scrolls) when neither side has room. It never moves a bottom sheet or a full-width bar, and resets its own changes before measuring
+again on scroll and resize.
