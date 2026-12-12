@@ -31,6 +31,10 @@ $FINLIT_HOME/state/jobs_pending_since, so a Redis flag that expires while a webs
   * The hard bound: a move never waits longer than the batch plus the drain limit, max(DEPLOY_HOLD_MAX_MIN, the longest long-job limit + 15 min),
     about 5 hours with the defaults. Past it the move goes (a job that ran past its own limit plus 15 minutes is hung anyway), so the jobs' code is
     never more than that behind main.
+
+NO-PROMISE JOBS YIELD (12 Dec 2026). A job with no time promise (sla "none") never makes a move wait: at the drain point a resumable one running
+then stops and continues after the move (yields_to_move; the supervisor stops it only when every long job still running is such a job, so it keeps
+working while the move waits for another job anyway). The drain then lasts only as long as the jobs with a promise that are running need.
 """
 from __future__ import annotations
 
@@ -43,6 +47,10 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional
 HOLD_KEY = "jobs:deploy_hold"
 HOLD_TTL_S = 15 * 60
 DEPLOYING_TTL_S = 30 * 60   # while the new version builds and starts (a build takes minutes): no new long job may start in that gap
+# 12 Dec 2026: a draining flag lived HOLD_TTL_S (15 min) too, but auto-deploy refreshes it only at its next check, and a website deploy in between can
+# take longer (deploy.sh says so): the flag lapsed mid-drain, the supervisor saw no hold and started new long jobs, and the move had to wait for them
+# too. A draining flag now lives DRAINING_TTL_S. Still a safety valve: a stopped auto-deploy holds the long jobs at most this long.
+DRAINING_TTL_S = 45 * 60
 LONG_CLASSES = ("bulk", "audit")
 DRAIN_MARGIN_MIN = 15.0     # beyond the longest long-job limit: a job still running then is hung (the watchdog stops it at its limit)
 
@@ -160,12 +168,33 @@ async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, n
                float(started) if isinstance(started, (int, float)) else None)
     try:
         if d.hold:
-            await redis.set(HOLD_KEY, json.dumps(d.hold), ex=DEPLOYING_TTL_S if d.hold.get("deploying") else HOLD_TTL_S)
+            await redis.set(HOLD_KEY, json.dumps(d.hold), ex=hold_ttl_s(d.hold))
         else:
             await redis.delete(HOLD_KEY)
     except Exception:   # nosec B110 - without Redis there is no hold, and the deploy decision above still stands
         pass
     return d
+
+
+def hold_ttl_s(hold: Dict[str, Any]) -> int:
+    """How long the flag lives unless auto-deploy refreshes it: a draining or deploying flag outlives a website deploy between two checks."""
+    if hold.get("deploying"):
+        return DEPLOYING_TTL_S
+    return DRAINING_TTL_S if hold.get("mode") == "draining" else HOLD_TTL_S
+
+
+def draining(hold: Optional[Dict[str, Any]]) -> bool:
+    """True while a move drains (or goes out): no new long job starts, and a resumable job with no time promise yields (supervisor.py)."""
+    return bool(hold) and (bool(hold.get("deploying")) or hold.get("mode") == "draining")
+
+
+def yields_to_move(job: Any) -> bool:
+    """12 Dec 2026: a job with no time promise (sla "none": the audit lane's FinEdge capture, export and shadow comparison) is never the reason a move
+    waits. If it is resumable it stops at the drain point (SIGTERM; each answer it stored stays, and it continues where it stopped after the move),
+    exactly as a resumable job yields at its time cap. On 12 Dec finedge-capture (work always waiting, re-run 5 minutes after each run) started
+    13 minutes before the drain point and the move, and with it sectors, rotation-sets and doc-history, waited for its whole 55-minute run."""
+    return (getattr(job, "cls", None) in LONG_CLASSES and bool(getattr(job, "resumable", False)) and not getattr(job, "deploy_hold_exempt", False)
+            and getattr(getattr(job, "sla", None), "kind", None) == "none")
 
 
 async def release(store: Any) -> None:

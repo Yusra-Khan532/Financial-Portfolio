@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional
 
-from .deploy_gate import LONG_CLASSES, hold_reason, read_hold
+from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
 from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, evaluate, retry_delay_min, sla_status
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
@@ -100,6 +100,7 @@ class Plan:
     start: List[Job] = field(default_factory=list)
     blocked: Dict[str, str] = field(default_factory=dict)
     deploy_hold: Optional[str] = None      # a new version waits for the running long job: no new long job starts (deploy_gate.py)
+    draining: bool = False                 # the move drains: a resumable job with no time promise yields (deploy_gate.yields_to_move)
     alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
 
@@ -108,6 +109,8 @@ class Plan:
 # time." On 21 Nov its build was 3 of 4 parts done when its 90-minute slice ended, then it went to the back of the queue and score took the long-job
 # lane for the rest of the night. Now, inside its hours and while it is due or running, it goes first and other long jobs wait or are paused.
 PAUSED_FOR = "paused for "
+ALONE_YIELD_TEXT = PAUSED_FOR + "{job}, which needs the memory to itself: this job has no time promise, so {job} does not wait for it; it continues afterwards"
+MOVE_YIELD_TEXT = PAUSED_FOR + "the move of the jobs container to new code: it has no time promise, so the move does not wait for it; it continues where it stopped after the move"
 
 
 class Supervisor:
@@ -146,6 +149,7 @@ class Supervisor:
         self._idle_free: List[tuple] = []           # (time, free MB) read while no job of ours was running: the most this container can give
         self._alone_since: Dict[str, float] = {}
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
+        self._draining = False                      # the last deploy flag read was a draining (or deploying) one
 
     # ------------------------------------------------------------------------------------------------ start-up
     async def reconcile(self) -> int:
@@ -350,12 +354,40 @@ class Supervisor:
     async def _deploy_hold(self, now: datetime) -> Optional[str]:
         """The reason to start no new long job while a deploy waits, or None. Any error here means no hold: the jobs never wait on a broken flag."""
         redis = getattr(self.signals, "redis", None)
+        self._draining = False
         if redis is None:
             return None
         try:
-            return hold_reason(await read_hold(redis), now.timestamp())
+            hold = await read_hold(redis)
+            why = hold_reason(hold, now.timestamp())
+            self._draining = bool(why) and draining(hold)
+            return why
         except Exception:
             return None
+
+    def _move_yields(self, plan: Plan, now: datetime) -> List[Running]:
+        """The running jobs that stop now because a move drains: resumable long jobs with no time promise, only when they are all the move still
+        waits for (while another long job runs the move waits for it anyway, so they keep working until it finishes). A job that has its hours
+        (the sector job's first_in) or the long-job lane to itself is never stopped here."""
+        if not plan.draining:
+            return []
+        live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
+            return []
+        return live
+
+    def _alone_yields(self, plan: Plan, now: datetime) -> List[Running]:
+        """12 Dec 2026, right after the move: finedge-capture (no time promise) started first, and rotation-sets, which needs the memory to itself,
+        then waited for its whole run (up to 55 minutes) with sectors and doc-history queued behind it. A resumable long job with no time promise
+        steps aside the same way for a job that must run alone and is not such a job itself, only when it is all that job still waits for among the
+        long jobs (light jobs are short). It continues once the job that runs alone has started."""
+        alone = self.jobs.get(plan.alone) if plan.alone and plan.alone in plan.blocked and plan.alone not in self.running else None
+        if alone is None or yields_to_move(alone):
+            return []
+        live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
+            return []
+        return live
 
     async def plan(self) -> Plan:
         now = self.clock.now()
@@ -367,6 +399,7 @@ class Supervisor:
         verdicts = {n: evaluate(j, states.get(n) or JobState(job=n, first_seen_at=now), ctx) for n, j in self.jobs.items()}
         plan = Plan(ctx=ctx, states=states, verdicts=verdicts)
         plan.deploy_hold = await self._deploy_hold(now)
+        plan.draining = self._draining
         plan.first = next((n for n, j in self.jobs.items() if j.first_in is not None and j.first_in.ok(ist(now))
                            and (n in self.running or verdicts[n].due)), None)
         await self.refresh_weights(now)
@@ -466,6 +499,11 @@ class Supervisor:
             for r in list(self.running.values()):
                 if r.job.name != plan.first and r.job.cls in LONG_CLASSES and r.term_at is None:
                     self._terminate(r, "killed", f"{PAUSED_FOR}the {plan.first} job (owner, 21 Nov 2026); it continues when that has finished", "paused")
+        for r in self._move_yields(plan, now):
+            self._terminate(r, "killed", MOVE_YIELD_TEXT, "move-yield")
+        for r in self._alone_yields(plan, now):
+            if r.term_at is None:
+                self._terminate(r, "killed", ALONE_YIELD_TEXT.format(job=plan.alone), "paused")
         for job in plan.start:
             await self._start(job, plan.states.get(job.name) or JobState(job=job.name, first_seen_at=now), plan.verdicts[job.name], now)
         await self._persist(plan, now)
@@ -625,7 +663,9 @@ class Supervisor:
             await self._clear_alerts(job.name)
             return
         if status == "killed" and reason and reason.startswith(PAUSED_FOR):
-            st.retry_at = now + timedelta(minutes=YIELD_RETRY_MIN)    # paused for the job that has the time to itself: not a failure, it continues afterwards
+            # paused for the job that has the time to itself, or for a move (MOVE_YIELD_TEXT): not a failure, it continues afterwards (a move's
+            # flag holds the restart until the new code runs)
+            st.retry_at = now + timedelta(minutes=YIELD_RETRY_MIN)
             st.state, st.state_reason = "waiting", reason[:300]
             return
         if status == "timeout" and job.resumable and reason and reason.startswith("ran longer"):
