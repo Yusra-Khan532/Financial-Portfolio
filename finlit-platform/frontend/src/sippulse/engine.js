@@ -61,6 +61,7 @@ export const NOTES = {
   brd: ["Breadth", "How many of the 13 equity categories received more net money than the month before."],
   top3: ["Top-3 share", "Share of equity net inflow that went to the three categories that took in the most."],
   big: ["Big-company share", "Large Cap plus Large & Mid Cap net inflow, as a share of all equity net inflow."],
+  sh100: ["Share of every ₹100 of equity buying", "Each category's net inflow as a share of the money that went into the equity categories with a net inflow that month. Categories where more was taken out than put in have no share; the note under the chart names them and their total."],
   smid: ["Small + mid share", "Small Cap plus Mid Cap net inflow, as a share of all equity net inflow."],
   secsh: ["Sector and theme share", "Sectoral plus thematic fund net inflow, as a share of all equity net inflow."],
   idx: ["Equity index fund inflow", "Net money into index funds that copy an equity index (ETFs not included)."],
@@ -71,7 +72,7 @@ export const NOTES = {
   etf: ["ETF inflow", "Net money into exchange-traded funds, mostly bought by institutions and through brokers."],
   hyb: ["Hybrid fund net inflow", "Net money into open-ended hybrid funds: funds that invest in both equity and debt."],
   sect: ["Sector groups", "FinLit groups every active sectoral and thematic fund, and the equity index funds that follow a sector, by what its name says it invests in. AMFI itself reports only two buckets: sectoral and thematic."],
-  ssize: ["Sector size", "Fund size from AMFI's quarterly average assets of each fund, added up for the group."],
+  ssize: ["Sector size", "Fund size from AMFI's month-end assets of each fund (its Daily AUM on the month's last working day), added up for the group. A fund with no month-end figure yet uses AMFI's quarterly average; the note under the table says how many."],
   sret: ["Sector return", "Each fund's return weighted by its size, so big funds count more. 1-year is the plain change; 3- and 5-year are yearly averages. Direct plans."],
   ssip: ["SIP return, 3 years", "The yearly return someone would have earned by putting the same amount in every month for 3 years. Size-weighted across the group."],
   sfall: ["Largest fall", "The deepest drop from a peak to a later low over the last 3 years, using month-end NAVs. Size-weighted."],
@@ -199,13 +200,40 @@ export function mountSipPulse(host, data, opts = {}) {
   // ------------------------------------------------------------------------------------------ charts (the pack's)
   const W = (el) => Math.max(280, Math.floor(el.clientWidth || 0));
   const every = (count, iw, min = 34) => (iw / count < min ? 2 : 1);
+  // task #656: chart margins are sized to the labels they hold, so no label runs past the card. Text is measured with the page's own font (a canvas
+  // measure); where there is no canvas (tests) a wide per-letter estimate stands in. +8% keeps a little room for font hinting.
+  let cv = null, font = null;
+  const textW = (t, weight = 400) => {
+    t = String(t);
+    try {
+      if (!/jsdom/i.test(navigator.userAgent || "")) {
+        if (!font) {   // the font a chart label really gets: a throw-away <text> inside a chart, read once
+          const host = root.querySelector(".spl-chart") || root, sv = doc.createElementNS("http://www.w3.org/2000/svg", "svg"), tx = doc.createElementNS("http://www.w3.org/2000/svg", "text");
+          sv.appendChild(tx); host.appendChild(sv); const cs = getComputedStyle(tx); const px = parseFloat(cs.fontSize);
+          font = { fam: cs.fontFamily || "Inter, system-ui, sans-serif", px: px >= 9 ? px : 12 }; sv.remove();
+        }
+        cv = cv || doc.createElement("canvas"); const g = cv.getContext("2d");
+        if (g) { g.font = `${weight} ${font.px}px ${font.fam}`; const w = g.measureText(t).width; if (w > 0) return Math.ceil(w * 1.08); }
+      }
+    } catch { /* estimate below */ }
+    return Math.ceil(t.length * (font ? font.px : 12) * (weight > 500 ? 0.66 : 0.62));
+  };
+  const fitText = (t, max, weight) => { t = String(t); if (textW(t, weight) <= max) return t; while (t.length > 1 && textW(t + "…", weight) > max) t = t.slice(0, -1); return t.trimEnd() + "…"; };
+  // end labels never overlap: each is pushed at least `gap` below the one above, then the stack is pulled back up if it ran past the bottom
+  const spreadY = (ys, gap, lo, hi) => {
+    const o = ys.map((y, i) => ({ i, y })).sort((p, q) => p.y - q.y), out = [];
+    for (let i = 0; i < o.length; i++) { o[i].y = Math.max(o[i].y, lo); if (i && o[i].y - o[i - 1].y < gap) o[i].y = o[i - 1].y + gap; }
+    for (let i = o.length - 1; i >= 0; i--) { if (o[i].y > hi) o[i].y = hi; if (i < o.length - 1 && o[i + 1].y - o[i].y < gap) o[i].y = o[i + 1].y - gap; }
+    o.forEach((e) => (out[e.i] = e.y)); return out;
+  };
+  const axisL = (ticks, fmt) => Math.max(52, Math.max(...ticks.map((t) => textW(fmt(t)))) + 14);
   function axisY(ticks, y, x0, x1, fmt) {
     return ticks.map((t) => `<line x1="${x0}" x2="${x1}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? C.bd : C.grid}" ${t === 0 ? "" : 'stroke-dasharray="2 4"'}/><text x="${x0 - 8}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join("");
   }
   function barChart(el, { labels, vals, h = 220, fmt = kcr, tip, ref, color = C.mint, hiLast = true }) {
-    const w = W(el), m = { l: 52, r: 12, t: 16, b: 26 }, iw = w - m.l - m.r, ih = h - m.t - m.b;
     const vv = vals.map((v) => v ?? 0);
     const tk = niceTicks(Math.min(0, ...vv), Math.max(...vv, ref || 0)); const y0 = tk[0], y1 = tk[tk.length - 1];
+    const w = W(el), m = { l: axisL(tk, fmt), r: 12, t: 16, b: 26 }, iw = w - m.l - m.r, ih = h - m.t - m.b;
     const y = (v) => m.t + ih - ((v - y0) / (y1 - y0)) * ih, slot = iw / labels.length, bw = Math.min(34, slot * 0.6), x = (i) => m.l + slot * (i + 0.5), ev = every(labels.length, iw);
     let s = `<svg width="${w}" height="${h}" role="img" aria-label="${esc(el.dataset.label || "Bar chart")}">` + axisY(tk, y, m.l, w - m.r, fmt);
     if (ref != null) s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(ref)}" y2="${y(ref)}" stroke="${C.warn}" stroke-dasharray="5 4"/>`;
@@ -221,20 +249,21 @@ export function mountSipPulse(host, data, opts = {}) {
     el.innerHTML = s + "</svg>";
   }
   function lineChart(el, { labels, long, series, h = 220, fmt = kcr, tipFmt, lo, hi }) {
-    const w = W(el), m = { l: 52, r: 84, t: 16, b: 26 }, iw = w - m.l - m.r, ih = h - m.t - m.b; const all = series.flatMap((s) => s.v).filter((v) => v != null);
+    const all = series.flatMap((s) => s.v).filter((v) => v != null);
     const tk = niceTicks(lo != null ? lo : Math.min(...all), hi != null ? hi : Math.max(...all)); const y0 = tk[0], y1 = tk[tk.length - 1];
+    const endW = Math.max(...series.map((se) => textW(se.short != null ? se.short : se.n, 600)));
+    const w = W(el), m = { l: axisL(tk, fmt), r: Math.max(84, endW + 16), t: 16, b: 26 }, iw = w - m.l - m.r, ih = h - m.t - m.b;
     const y = (v) => m.t + ih - ((v - y0) / (y1 - y0)) * ih, x = (i) => m.l + (labels.length === 1 ? iw / 2 : (iw * i) / (labels.length - 1)), ev = every(labels.length, iw, 30);
     let s = `<svg width="${w}" height="${h}" role="img" aria-label="${esc(el.dataset.label || "Line chart")}">` + axisY(tk, y, m.l, w - m.r, fmt);
     labels.forEach((l, i) => { if (i % ev === (labels.length - 1) % ev) s += `<text x="${x(i)}" y="${h - 8}" text-anchor="middle">${l}</text>`; });
     const lastOf = (se) => { for (let i = se.v.length - 1; i >= 0; i--) if (se.v[i] != null) return i; return -1; };
-    const ends = series.map((se, k) => ({ k, y: y(se.v[lastOf(se)] ?? 0) })).sort((a, b) => a.y - b.y);
-    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    const endY = spreadY(series.map((se) => y(se.v[lastOf(se)] ?? 0)), 18, m.t, h - m.b);
     series.forEach((se, k) => {
       let d = "", pen = false; se.v.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i)},${y(v)}`; pen = true; });
       const col = se.c || C.s[k];
       s += `<path class="spl-ln" d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" pathLength="1"/>`;
       se.v.forEach((v, i) => { if (v != null) s += mark(se.shape || SHAPE[k], x(i), y(v), labels.length > 8 ? 3 : 4, col, `stroke="${C.card}" stroke-width="2" class="spl-pt"`); });
-      const ey = ends.find((e) => e.k === k).y; s += `<text class="spl-end" x="${w - m.r + 8}" y="${ey + 4}">${esc(se.short != null ? se.short : se.n)}</text>`;
+      const ey = endY[k]; s += `<text class="spl-end" x="${w - m.r + 8}" y="${ey + 4}">${esc(se.short != null ? se.short : se.n)}</text>`;
     });
     labels.forEach((l, i) => {
       const x0 = i ? (x(i - 1) + x(i)) / 2 : m.l, x1 = i < labels.length - 1 ? (x(i) + x(i + 1)) / 2 : w - m.r;
@@ -264,19 +293,26 @@ export function mountSipPulse(host, data, opts = {}) {
     el.innerHTML = s + "</svg>";
   }
   function slope(el, rows, { h = 320 } = {}) {
-    const w = W(el), m = { l: Math.min(150, w * 0.33), r: Math.min(150, w * 0.33), t: 28, b: 16 }, ih = h - m.t - m.b; const mx = Math.max(...rows.flatMap((r) => [r.a, r.b]), 1), mn = Math.min(0, ...rows.flatMap((r) => [r.a, r.b]));
+    // task #656: the labels are measured and the margins sized to them, so every label stays inside the card. When the names do not fit on both
+    // sides (a phone), the left side shows the shares only and the right side carries the names, shortened with … if still too long (the full
+    // name is in the tooltip).
+    const w = W(el), pct = (v) => inr(v, 1) + "%", hd = [textW(pmoFull, 600), textW(moFull, 600)];
+    const lw = (r) => textW(`${r.n} ${pct(r.a)}`), rw = (r) => textW(`${pct(r.b)} ${r.n}`), MIN = 70;
+    const full = Math.max(...rows.map(lw)) + Math.max(...rows.map(rw)) + 40 + MIN <= w;
+    const ml = full ? Math.max(...rows.map(lw)) + 20 : Math.max(Math.max(...rows.map((r) => textW(pct(r.a)))) + 20, hd[0] / 2 + 4);
+    const mr = full ? Math.max(...rows.map(rw)) + 20 : Math.min(Math.max(...rows.map(rw)) + 20, w - ml - MIN);
+    const m = { l: ml, r: mr, t: 28, b: 16 }, ih = h - m.t - m.b; const mx = Math.max(...rows.flatMap((r) => [r.a, r.b]), 1), mn = Math.min(0, ...rows.flatMap((r) => [r.a, r.b]));
     const y = (v) => m.t + ih - ((v - mn) / (mx - mn)) * ih;
-    const xa = m.l, xb = w - m.r;
-    let s = `<svg width="${w}" height="${h}" role="img" aria-label="Share of equity inflow, ${esc(pmoFull)} to ${esc(moFull)}"><text x="${xa}" y="14" text-anchor="middle" class="spl-end">${esc(pmoFull)}</text><text x="${xb}" y="14" text-anchor="middle" class="spl-end">${esc(moFull)}</text>`;
+    const xa = m.l, xb = w - m.r, ha = Math.max(xa, hd[0] / 2 + 2), hb = Math.min(xb, w - hd[1] / 2 - 2);
+    let s = `<svg width="${w}" height="${h}" role="img" aria-label="Share of equity inflow, ${esc(pmoFull)} to ${esc(moFull)}"><text x="${ha}" y="14" text-anchor="middle" class="spl-end">${esc(pmoFull)}</text><text x="${hb}" y="14" text-anchor="middle" class="spl-end">${esc(moFull)}</text>`;
     s += `<line x1="${xa}" x2="${xa}" y1="${m.t - 6}" y2="${h - m.b}" stroke="${C.bd}"/><line x1="${xb}" x2="${xb}" y1="${m.t - 6}" y2="${h - m.b}" stroke="${C.bd}"/>`;
-    const spread = (key) => { const o = rows.map((r, i) => ({ i, y: y(r[key]) })).sort((p, q) => p.y - q.y); for (let i = 1; i < o.length; i++) if (o[i].y - o[i - 1].y < 14) o[i].y = o[i - 1].y + 14; const res = []; o.forEach((e) => (res[e.i] = e.y)); return res; };
-    const la = spread("a"), lb = spread("b");
+    const la = spreadY(rows.map((r) => y(r.a)), 16, m.t, h - 4), lb = spreadY(rows.map((r) => y(r.b)), 16, m.t, h - 4);
     rows.forEach((r, i) => {
-      const up = r.b >= r.a, col = up ? C.pos : C.weak;
+      const up = r.b >= r.a, col = up ? C.pos : C.weak, rn = full ? r.n : fitText(r.n, m.r - 10 - textW(pct(r.b) + " "));
       const tip = `<b>${esc(r.n)}</b><div class="spl-trow"><span>Share in ${esc(pmo)}</span><b>${inr(r.a, 1)}%</b></div><div class="spl-trow"><span>Share in ${esc(mo)}</span><b>${inr(r.b, 1)}%</b></div><div class="spl-trow"><span>Change</span><b class="${up ? "spl-up" : "spl-down"}">${sg(r.b - r.a, 1)} pts</b></div>`;
       s += `<g class="spl-sl" data-k="${r.id}" data-tip="${esc(tip)}"><line x1="${xa}" y1="${y(r.a)}" x2="${xb}" y2="${y(r.b)}" stroke="${col}" stroke-width="${up ? 2.5 : 2}" pathLength="1" class="spl-sll"/><line x1="${xa}" y1="${y(r.a)}" x2="${xb}" y2="${y(r.b)}" stroke="transparent" stroke-width="14"/>
   <circle cx="${xa}" cy="${y(r.a)}" r="4" fill="${col}"/><circle cx="${xb}" cy="${y(r.b)}" r="4" fill="${col}"/>
-  <text x="${xa - 10}" y="${la[i] + 4}" text-anchor="end">${esc(r.n)} <tspan class="spl-sv">${inr(r.a, 1)}%</tspan></text><text x="${xb + 10}" y="${lb[i] + 4}"><tspan class="spl-sv" style="fill:${up ? C.posL : C.weakL}">${inr(r.b, 1)}%</tspan> ${esc(r.n)}</text></g>`;
+  <text x="${xa - 10}" y="${la[i] + 4}" text-anchor="end">${full ? esc(r.n) + " " : ""}<tspan class="spl-sv">${pct(r.a)}</tspan></text><text x="${xb + 10}" y="${lb[i] + 4}"><tspan class="spl-sv" style="fill:${up ? C.posL : C.weakL}">${pct(r.b)}</tspan> ${esc(rn)}</text></g>`;
     });
     el.innerHTML = s + "</svg>";
   }
@@ -386,7 +422,7 @@ export function mountSipPulse(host, data, opts = {}) {
     return secHd("spl-moved", "Where money moved", `Which kinds of equity funds gained buyers and which lost them, ${esc(pmoFull)} to ${esc(moFull)}.`) +
       `<section class="spl-card" id="spl-c-db"><div class="spl-hd"><h3>Every equity category, ${esc(pmoFull)} to ${esc(moFull)}</h3>${ib("net")}</div><div class="spl-chart" id="spl-ch-db"></div><p class="spl-cap" id="spl-db-cap"></p></section>
  <div class="spl-bgrid">
- <section class="spl-card"><div class="spl-hd"><h3>Share of every ₹100 of equity buying</h3>${ib("smid")}</div><div class="spl-chart" id="spl-ch-sl"></div></section>
+ <section class="spl-card"><div class="spl-hd"><h3>Share of every ₹100 of equity buying</h3>${ib("sh100")}</div><div class="spl-chart" id="spl-ch-sl"></div><p class="spl-cap" id="spl-sl-cap"></p></section>
  <section class="spl-card"><div class="spl-hd"><h3>Equity and hybrid net inflow, 13 months</h3>${ib("net")}</div><div class="spl-chart" id="spl-ch-eh" data-label="Equity and hybrid net inflow"></div><div class="spl-legend spl-tiny"><span>${svgMark(0)}Equity funds</span><span>${svgMark(1)}Hybrid funds</span></div></section>
  <section class="spl-card"><div class="spl-hd"><h3>Small, mid and flexi cap, four months</h3>${ib("net")}</div><div class="spl-chart" id="spl-ch-smf" data-label="Net inflow small mid flexi cap"></div><div class="spl-legend spl-tiny"><span>${svgMark(0)}Small cap</span><span>${svgMark(1)}Mid cap</span><span>${svgMark(2)}Flexi cap</span></div></section>
  <section class="spl-card"><div class="spl-hd"><h3>Sectoral and thematic funds</h3>${ib("sect")}</div><div class="spl-chart" id="spl-ch-st"></div></section></div>`;
@@ -574,12 +610,23 @@ export function mountSipPulse(host, data, opts = {}) {
     const miss = EQ.filter((c) => !both.find((b) => b.id === c.id));
     dumbbell($("#spl-ch-db"), both.slice().sort((a, b) => b.o - b.s - (a.o - a.s)));
     $("#spl-db-cap").textContent = miss.length ? `Not shown: ${miss.map((c) => c.n).join(", ")}. ${F.combinedWhy}` : `Net inflow in ₹ crore. Sorted by the change from ${pmoFull}.`;
-    if (P >= 0 && M.equity && M.equityPrev) {
+    // task #656: a share of "every ₹100 of equity buying" is taken of the money that went into the categories with a net inflow that month. Against
+    // the equity net inflow it ran past 100% whenever other categories had outflows (Nov 2026: six categories made 224% of ₹6,929 Cr, so "All
+    // others" read −124.1%). The categories with outflows, and their total, are named under the chart.
+    const gain = (k) => sum(EQ.map((c) => c.v[k]).filter((v) => v != null && v > 0));
+    const inA = P >= 0 ? gain(P) : 0, inB = gain(I);
+    if (P >= 0 && inA > 0 && inB > 0) {
       const pick = both.filter((c) => c.s > 0 && c.o > 0).sort((a, b) => Math.max(b.s, b.o) - Math.max(a.s, a.o)).slice(0, 6);
-      const rows = pick.map((c) => ({ id: c.id, n: c.n, a: (c.s / M.equityPrev) * 100, b: (c.o / M.equity) * 100 }));
-      rows.push({ id: "oth", n: "All others", a: 100 - sum(rows.map((r) => r.a)), b: 100 - sum(rows.map((r) => r.b)) });
+      const rows = pick.map((c) => ({ id: c.id, n: c.n, a: (c.s / inA) * 100, b: (c.o / inB) * 100 }));
+      const oa = 100 - sum(rows.map((r) => r.a)), ob = 100 - sum(rows.map((r) => r.b));
+      if (oa > 0.05 || ob > 0.05) rows.push({ id: "oth", n: "All others", a: Math.max(0, oa), b: Math.max(0, ob) });
       slope($("#spl-ch-sl"), rows, { h: 320 });
-    }
+      const out = EQ.filter((c) => c.v[I] != null && c.v[I] < 0).sort((a, b) => a.v[I] - b.v[I]), outT = sum(out.map((c) => c.v[I]));
+      const nw = (v) => `<span class="spl-nw">${esc(cr(v))}</span>`;   // an amount never breaks between its sign and its figure
+      const named = out.slice(0, 4).map((c) => `${esc(c.n)} ${nw(c.v[I])}`).join(", ") + (out.length > 4 ? ` and ${out.length - 4} more` : "");
+      $("#spl-sl-cap").innerHTML = `Shares of the ${nw(inB)} that went into the equity categories with a net inflow in ${esc(moFull)} (${nw(inA)} in ${esc(pmoFull)}).` +
+        (out.length ? ` ${out.length} ${out.length === 1 ? "category" : "categories"} had more taken out than put in (${nw(outT)} together: ${named}), so equity funds' net inflow was ${nw(M.equity)}.` : "");
+    } else { $("#spl-ch-sl").innerHTML = `<p class="spl-tiny">${esc(F.combinedWhy || "Two months of category figures are needed.")}</p>`; $("#spl-sl-cap").textContent = ""; }
     lineChart($("#spl-ch-eh"), { labels: F.short, long: F.long, series: [{ n: "Equity funds", short: "Equity", v: F.equity }, { n: "Hybrid funds", short: "Hybrid", v: F.hybrid }], h: 260 });
     const last4 = (id) => byId[id].v.slice(-4);
     lineChart($("#spl-ch-smf"), { h: 240, labels: F.short.slice(-4), long: F.long.slice(-4), series: [{ n: "Small cap", short: "Small", v: last4("sc") }, { n: "Mid cap", short: "Mid", v: last4("mc") }, { n: "Flexi cap", short: "Flexi", v: last4("fc") }] });

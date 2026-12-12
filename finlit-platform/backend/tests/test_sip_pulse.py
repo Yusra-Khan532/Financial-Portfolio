@@ -139,6 +139,19 @@ def test_group_figures_follow_the_data_spec():
     assert all(x["plain"] and x["drivers"] for x in v["groups"])
 
 
+def test_fund_size_label_names_its_month_656():
+    """Task #656: the Size column reads AMFI's latest month-end AUM, and the footnote says so; a fund still on an older figure is counted."""
+    assert sp.aum_label(date(2026, 11, 28), "month") == "Nov 2026 month-end"
+    assert sp.aum_label(date(2026, 9, 30), "quarter") == "Jul–Sep 2026 average" and sp.aum_label(None, "month") is None
+    nov = {"aumAsOf": date(2026, 11, 28), "aumKind": "month"}
+    funds = [{**_f("A Defence Fund", 300, 30.0), **nov}, {**_f("B Defence Fund", 100, 20.0), **nov}, _f("C Pharma Fund", 200, 10.0),
+             {**_f("D Pharma Fund", 200, 30.0), **nov}]
+    v = sp.sectors_view(funds, 2026)
+    assert v["aumAsOf"] == "2026-11-28" and v["aumKind"] == "month" and v["aumOther"] == 1
+    assert v["aumLabel"] == "Nov 2026 month-end; 1 fund from an earlier figure"
+    assert sp.sectors_view([{**f, **nov} for f in funds], 2026)["aumLabel"] == "Nov 2026 month-end"
+
+
 def test_words_describe_and_never_advise():
     import re
     text = " ".join([sp.DISCLAIMER, sp.SIP_WHY, *sp.PLAIN.values(), *sp.DRIVERS.values(), *sp.CAT_TEXT.values()]).lower()
@@ -175,6 +188,7 @@ async def api():
     async with s.pool.acquire() as conn:
         await conn.execute("TRUNCATE mf_industry, mf_industry_months")
         await conn.execute("DELETE FROM mf_schemes WHERE code BETWEEN 955000 AND 955099")
+        await conn.execute("DELETE FROM mf_aum_month WHERE fkey LIKE 'f9550%'")
         # Order-independent: other test files leave active sector, thematic and index funds in the shared database, which made the page read "ok"
         # before this test loaded anything (seen in CI, PR #1274). They are switched off for this test only and switched back on after it.
         hidden = [r["code"] for r in await conn.fetch(
@@ -219,3 +233,19 @@ async def test_api_empty_then_full_then_304(api):
     assert [x["s"] for x in g] == ["Defence"] and g[0]["n"] == 1 and g[0]["aum"] == 15000      # the Direct plan only: no double count
     assert d["links"] == {"sectorPulse": "/sectors", "rotation": "/sectors/rotation"} and "not investment advice" in d["disclaimer"]
     assert (await c.get("/api/mf/sip-pulse", headers={"If-None-Match": r.headers["etag"]})).status_code == 304
+    # task #656: AMFI's month-end AUM (mf_aum_month, the family's newest month) replaces the quarterly average in the Size column and its label
+    async with s.pool.acquire() as conn:
+        await conn.execute("INSERT INTO mf_aum_month (fkey, month, day, aum_crore, grp, grp_name) VALUES "
+                           "('f955001', '2026-10-01', '2026-10-31', 15800, 'g', 'Sectoral'), ('f955001', '2026-11-01', '2026-11-28', 16250.5, 'g', 'Sectoral')")
+    async for k in s.redis.scan_iter("sipp:*"):
+        await s.redis.delete(k)
+    sx = (await c.get("/api/mf/sip-pulse")).json()["sectors"]
+    assert sx["groups"][0]["aum"] == 16250 and sx["aumAsOf"] == "2026-11-28" and sx["aumLabel"] == "Nov 2026 month-end" and sx["aumOther"] == 0
+    # a month-end figure older than the quarter's end is not used: the newer quarterly average stays, with its own label
+    async with s.pool.acquire() as conn:
+        await conn.execute("DELETE FROM mf_aum_month WHERE fkey = 'f955001' AND month > '2026-08-01'")
+        await conn.execute("INSERT INTO mf_aum_month (fkey, month, day, aum_crore, grp, grp_name) VALUES ('f955001', '2026-08-01', '2026-08-29', 14000, 'g', 'Sectoral')")
+    async for k in s.redis.scan_iter("sipp:*"):
+        await s.redis.delete(k)
+    sx = (await c.get("/api/mf/sip-pulse")).json()["sectors"]
+    assert sx["groups"][0]["aum"] == 15000 and sx["aumLabel"] == "Jul–Sep 2026 average"

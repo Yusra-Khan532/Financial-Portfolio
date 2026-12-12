@@ -37,7 +37,7 @@ DISCLAIMER = ("For learning only, not investment advice. FinLit describes how mo
               "what to buy, sell or hold. Past returns and flows do not predict future returns.")
 FLOW_SOURCE = "AMFI Monthly Category Report"
 FLOW_PAGE = "https://www.amfiindia.com/research-information/amfi-monthly"
-FUND_SOURCE = "FinLit fund data from AMFI's NAV, fund size (quarterly average assets) and expense ratio files"
+FUND_SOURCE = "FinLit fund data from AMFI's NAV, fund size (month-end assets, or the quarterly average where no month-end figure is held) and expense ratio files"
 SIP_WHY = ("AMFI publishes SIP figures (SIP inflow, SIPs started and stopped, SIP accounts and SIP assets) only in its monthly press note and as a "
            "picture on its home page, not in the monthly data file FinLit loads. They are left blank rather than typed in by hand.")
 SIP_MEASURES = ("SIP inflow each month", "SIPs started and stopped", "Stoppage ratio", "SIP accounts on the books", "SIP assets (AUM)")
@@ -394,6 +394,13 @@ def quarter_label(d: Optional[date]) -> Optional[str]:
     return f"{mon(start)}–{mon(d)} {d.year} average"
 
 
+def aum_label(d: Optional[date], kind: Optional[str]) -> Optional[str]:
+    """Task #656: the date of a fund-size figure in words: AMFI's month-end AUM ('Nov 2026 month-end') or its quarterly average ('Jul–Sep 2026 average')."""
+    if d is None:
+        return None
+    return f"{mon(d)} {d.year} month-end" if kind == "month" else quarter_label(d)
+
+
 def sector_groups(funds: Sequence[dict], this_year: int) -> List[dict]:
     """The pack's per-group figures (DATA_SPEC 4). Each fund: name, category, aum (rupees crore), r1y, r3y, r5y, sip3y, fall3y, ter, launch (date)."""
     by: Dict[str, List[dict]] = {}
@@ -439,12 +446,19 @@ def sectors_view(funds: Sequence[dict], this_year: int) -> dict:
         return {"status": "empty", "reason": NO_FUNDS}
     ranked = sorted((g for g in groups if g["r1"] is not None), key=lambda g: -g["r1"])
     ret = max((f["retDate"] for f in funds if f.get("retDate")), default=None)
-    aum_dates = [f["aumAsOf"] for f in funds if f.get("aumAsOf")]
-    aum_asof = max(set(aum_dates), key=aum_dates.count) if aum_dates else None
+    # task #656: one date for the Size column, the one most funds share (AMFI's latest month-end); funds whose size is from another date are counted
+    # and named in the label so no figure passes for a date it is not from
+    aum_dates = [(f["aumAsOf"], f.get("aumKind") or "quarter") for f in funds if f.get("aumAsOf") and f.get("aum")]
+    aum_asof, aum_kind = max(set(aum_dates), key=lambda k: (aum_dates.count(k), k[0])) if aum_dates else (None, None)
+    others = sum(1 for k in aum_dates if k != (aum_asof, aum_kind))
+    label = aum_label(aum_asof, aum_kind)
+    if label and others:
+        label += f"; {others} {'fund' if others == 1 else 'funds'} from an earlier figure"
     best, worst = (ranked[0], ranked[-1]) if ranked else (None, None)
     return {
         "status": "ok", "source": FUND_SOURCE, "groups": groups, "year": this_year,
-        "retDate": ret.isoformat() if ret else None, "aumAsOf": aum_asof.isoformat() if aum_asof else None, "aumLabel": quarter_label(aum_asof),
+        "retDate": ret.isoformat() if ret else None, "aumAsOf": aum_asof.isoformat() if aum_asof else None, "aumLabel": label,
+        "aumKind": aum_kind, "aumOther": others,
         "totals": {"aum": r(sum(g["aum"] or 0 for g in groups), 0), "n": sum(g["n"] for g in groups), "groups": len(groups),
                    "new26": sum(g["new26"] for g in groups), "best": best["s"] if best else None, "worst": worst["s"] if worst else None,
                    "spread": r(best["r1"] - worst["r1"], 1) if best and worst else None},
@@ -454,15 +468,21 @@ def sectors_view(funds: Sequence[dict], this_year: int) -> dict:
 
 # ------------------------------------------------------------------------------------------------------------- reading the database
 
-FUND_SQL = ("SELECT s.code, s.name, s.category, s.aum_lakh, s.aum_asof, s.r1y, s.r3y, s.r5y, s.sip3y, s.mdd3y_m, s.ter, s.metrics_date, x.x_launch "
+# task #656: the fund's size is AMFI's latest month-end AUM for the scheme (mf_aum_month, the "Daily AUM" on the month's last working day, all plans
+# together, the same family total as mf_schemes.aum_lakh); the quarterly average in mf_schemes is the fallback for a fund with no month-end figure
+FUND_SQL = ("SELECT s.code, s.name, s.category, s.aum_lakh, s.aum_asof, s.aum_kind, am.aum_crore AS m_crore, am.day AS m_day, "
+            "s.r1y, s.r3y, s.r5y, s.sip3y, s.mdd3y_m, s.ter, s.metrics_date, x.x_launch "
             "FROM mf_schemes s LEFT JOIN mf_screen x ON x.x_code = s.code "
+            "LEFT JOIN LATERAL (SELECT a.aum_crore, a.day FROM mf_aum_month a WHERE a.fkey = s.family ORDER BY a.month DESC LIMIT 1) am ON true "
             "WHERE s.active AND s.plan = 'Direct' AND s.option_class = 'Growth' "
             "AND (s.category ~* '^equity schemes? - (sectoral|thematic)' OR s.category IN ('Index Funds - Equity Funds', 'Other Scheme - Index Funds'))")
 
 
 def fund_row(rec) -> dict:
-    aum = rec["aum_lakh"]
-    return {"name": rec["name"], "category": rec["category"], "aum": None if aum is None else aum / 100, "aumAsOf": rec["aum_asof"],
+    month_end = rec["m_crore"] is not None and rec["m_crore"] > 0 and (rec["aum_asof"] is None or rec["m_day"] >= rec["aum_asof"])
+    aum = rec["m_crore"] if month_end else None if rec["aum_lakh"] is None else rec["aum_lakh"] / 100
+    return {"name": rec["name"], "category": rec["category"], "aum": aum, "aumAsOf": rec["m_day"] if month_end else rec["aum_asof"],
+            "aumKind": "month" if month_end or rec["aum_kind"] == "m" else "quarter",
             "r1y": rec["r1y"], "r3y": rec["r3y"], "r5y": rec["r5y"], "sip3y": rec["sip3y"], "fall3y": rec["mdd3y_m"], "ter": rec["ter"],
             "retDate": rec["metrics_date"], "launch": rec["x_launch"]}
 
