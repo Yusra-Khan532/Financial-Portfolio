@@ -17,8 +17,10 @@ Two steps a run (the nightly job `doc-history`, finlit/jobs/registry.py):
      quarter first.
 
 Gentle and never in the way (the founder's rule: jobs never stop, and a new job never slows the others): it starts only off-peak (DOC_HOURS), it is
-the last of the bulk jobs by priority, and while it runs it checks every half minute whether any other job is waiting for it (or for the memory or
-the CPU it uses) or a deploy is waiting, and ends its run at once if so (resumable: the next run continues). It stops starting new downloads at
+the last of the bulk jobs by priority, and while it runs it checks every half minute whether a deploy or another job is waiting for it (or for the
+memory or the CPU it uses). It ends its run at once for a deploy, or for a job that is late, within URGENT_WITHIN_MIN of its promise or in its
+deadline hours; a job with time to spare waits until the run has had its share (MIN_SLICE_MIN, 15 minutes; 12 Dec 2026: stepping aside for any
+waiting job left every run at 0 files on the busy jobs container). Resumable: each file is kept as it is read, the next run continues. It stops starting new downloads at
 DISK_STOP_PERCENT of the disk and at STORE_CAP_MB of kept text. Progress: GET /api/jobs/doc-history (public counts) and the job's line on
 /api/jobs/status."""
 
@@ -309,22 +311,84 @@ async def index(store: Any, symbols: List[str], today: date, deadline: float) ->
 
 
 # ------------------------------------------------------------------------------------------------ never in the way
-async def waiting_for_me(store: Any) -> Optional[str]:
-    """The reason to end the run now, or None: another job waits for this one (the bulk lane), for memory or for the CPU, or a deploy waits."""
+# Task #560, 12 Dec 2026: the backfill stood at 114 of 500 companies from 11 Dec on. Every run ended after 5 to 6 s having read nothing, because on
+# the 2-CPU, 800 MB jobs container another job nearly always waits (rotation-sets for memory, breadth for the bulk lane, ...), and a run stepped
+# aside for ANY waiting job. Now each run has a guaranteed share (MIN_SLICE_MIN) before it steps aside for a job that is merely waiting; it still
+# steps aside at once for a deploy that waits, and for a waiting job that is late, will be late within URGENT_WITHIN_MIN, or is inside its own
+# deadline hours (the sector job's 03:30 to 07:30 IST). Every kept file is committed as it is read, so ending mid-share loses nothing.
+MIN_SLICE_MIN = 15.0                    # each run reads at least this long before a waiting job with time to spare gets the lane (DOC_HISTORY_SLICE_MIN)
+URGENT_WITHIN_MIN = 30.0                # a waiting job whose promise ends within this is treated as late: more than the share, so it never misses it
+WAIT_SQL = ("SELECT job, state_reason FROM job_state WHERE job <> $1 AND state = 'waiting' AND (state_reason LIKE $2 "
+            "OR state_reason LIKE 'waiting for memory%' OR state_reason LIKE 'waiting for the CPU%' OR state_reason LIKE 'waiting: %needs the memory%') "
+            "ORDER BY job")
+
+
+def slice_min() -> float:
     try:
-        async with store.pool.acquire() as conn:
-            r = await conn.fetchrow("SELECT job, state_reason FROM job_state WHERE job <> $1 AND state = 'waiting' AND (state_reason LIKE $2 "
-                                    "OR state_reason LIKE 'waiting for memory%' OR state_reason LIKE 'waiting for the CPU%') LIMIT 1", JOB, f"waiting for {JOB}%")
-        if r:
-            return f"{r['job']} was waiting ({r['state_reason'][:80]})"
-    except Exception:   # nosec B110 - without the job table the run goes on; the supervisor still runs one bulk job at a time
-        pass
+        return max(0.0, float(os.environ.get("DOC_HISTORY_SLICE_MIN", "") or MIN_SLICE_MIN))
+    except ValueError:
+        return MIN_SLICE_MIN
+
+
+def urgent(job: Any, st: Any, now: datetime) -> Optional[str]:
+    """Why the waiting `job` (registry.Job, with its jobs.due.JobState `st`) cannot wait for this run's share, or None when it has time to spare:
+    past its promise, within URGENT_WITHIN_MIN of it, or inside its own deadline hours (a job that starts only in a few hours and must finish
+    in them, the sector job). A job with no time promise, or one not in the registry, waits for the share (it is never late)."""
+    from .jobs.due import sla_status
+    from .jobs.supervisor import Supervisor
+    if job is None or st is None:
+        return None
+    if Supervisor._in_deadline_hours(job, now):
+        return "inside its own deadline hours"
+    sla = sla_status(job, st, now)
+    if not sla.applicable or sla.deadline is None:
+        return None
+    if sla.breached:
+        return f"late by {sla.lateness_hours:.1f} h"
+    left = (sla.deadline - now).total_seconds() / 60
+    return f"its promise ends in {left:.0f} min" if left <= URGENT_WITHIN_MIN else None
+
+
+def _registry() -> Dict[str, Any]:
+    from .jobs.registry import by_name
+    return by_name(os.environ)
+
+
+async def waiting_for_me(store: Any, share_done: bool = True, now: Optional[datetime] = None) -> Optional[str]:
+    """The reason to end the run now, or None. A deploy that waits: at once. Another job that waits for this one (the bulk lane), for memory, for the
+    CPU or for a job that runs alone: at once if it is late, nearly late or in its deadline hours (urgent()), otherwise only once this run has had its
+    share (share_done)."""
+    now = now or datetime.now(timezone.utc)
     try:
         from .jobs.deploy_gate import read_hold
         hold = await read_hold(store.redis)
         if hold and hold.get("mode") != "batching" and (JOB in (hold.get("waitingFor") or []) or hold.get("deploying")):   # a batching move holds nothing (deploy_gate.py)
             return "a deploy was waiting"
     except Exception:   # nosec B110 - no Redis, no hold
+        pass
+    try:
+        async with store.pool.acquire() as conn:
+            rows = await conn.fetch(WAIT_SQL, JOB, f"waiting for {JOB}%")
+        if not rows:
+            return None
+        states: Dict[str, Any] = {}
+        jobs: Dict[str, Any] = {}
+        try:
+            from .jobs.state import PgState
+            states = await PgState(store.pool).load_all()
+            jobs = _registry()
+        except Exception:   # the promises cannot be read: the safe side, step aside at once as before (a deadline job never waits on a guess)
+            log.warning("doc-history: the waiting jobs' promises could not be read", exc_info=True)
+            r = rows[0]
+            return f"{r['job']} was waiting ({r['state_reason'][:80]}); its promise could not be read"
+        for r in rows:
+            why = urgent(jobs.get(r["job"]), states.get(r["job"]), now)
+            if why:
+                return f"{r['job']} was waiting, {why} ({r['state_reason'][:80]})"
+        if share_done:
+            r = rows[0]
+            return f"{r['job']} was waiting ({r['state_reason'][:80]}), after this run's share"
+    except Exception:   # nosec B110 - without the job table the run goes on; the supervisor still runs one bulk job at a time
         pass
     return None
 
@@ -441,10 +505,11 @@ async def nse_older(store: Any, fetcher: Any, symbols: List[str], today: date, c
 
 
 async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: Optional[List[str]] = None, fetcher: Any = None,
-              top: Optional[int] = None, today: Optional[date] = None, gap_s: float = GAP_S) -> Dict[str, Any]:
+              top: Optional[int] = None, today: Optional[date] = None, gap_s: float = GAP_S, min_slice_minutes: Optional[float] = None) -> Dict[str, Any]:
     from .earnings.transcripts import ARCHIVE_MIRROR, Blocked, BudgetSpent, Fetcher
     started = time.monotonic()
     deadline = started + max_minutes * 60
+    share_until = started + min(max_minutes, slice_min() if min_slice_minutes is None else min_slice_minutes) * 60   # the guaranteed share (MIN_SLICE_MIN)
     today = today or date.today()
     n = top if top is not None else env_int("DOC_HISTORY_TOP", TOP)
     async with store.pool.acquire() as conn:
@@ -475,7 +540,9 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
     last_check = 0.0
     try:
         if stop is None:
-            stop = await waiting_for_me(store)
+            stop = await waiting_for_me(store, share_done=time.monotonic() >= share_until)
+            if stop:
+                rep["yielded"] = True
         if stop is None:
             async with store.pool.acquire() as conn:
                 todo = [dict(r) for r in await conn.fetch(TODO_SQL, uni, MAX_ATTEMPTS, NEW_DAYS, limit)]
@@ -486,7 +553,7 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     break
                 if time.monotonic() - last_check >= CHECK_EVERY_S:
                     last_check = time.monotonic()
-                    stop = await waiting_for_me(store) or disk_full()
+                    stop = await waiting_for_me(store, share_done=time.monotonic() >= share_until) or disk_full()
                     if stop:
                         rep["yielded"] = True
                         break
@@ -626,8 +693,9 @@ async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
         "lastRun": {k: last.get(k) for k in ("at", "minutes", "read", "kept", "letters", "scans", "failed", "todo", "requests", "stoppedBecause", "yielded",
                                              "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft")} if last else None,
         "lastIndex": (last or {}).get("index"),
-        "rules": {"hours": "starts only 21:30 to 08:30 IST, and at weekends", "lane": "the last bulk job; ends its run at once when another job or a deploy "
-                  "waits for it", "pace": "one request at a time with a pause, robots.txt obeyed", "diskStopPercent": DISK_STOP_PERCENT,
+        "rules": {"hours": "starts only 21:30 to 08:30 IST, and at weekends", "lane": "the last bulk job; each run reads for at least "
+                  f"{slice_min():g} minutes, then steps aside for any job waiting for it; at once for a deploy, or for a waiting job that is late, within "
+                  f"{URGENT_WITHIN_MIN:g} minutes of its promise or in its deadline hours", "pace": "one request at a time with a pause, robots.txt obeyed", "diskStopPercent": DISK_STOP_PERCENT,
                   "storeCapMb": env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)},
     }
     _status_cache["v"] = (time.monotonic(), out)

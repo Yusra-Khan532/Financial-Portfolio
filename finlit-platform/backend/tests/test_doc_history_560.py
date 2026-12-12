@@ -305,22 +305,26 @@ async def test_the_job_finds_reads_and_keeps_8_quarters_and_the_ai_searches_them
 
 
 @pg
-async def test_a_run_steps_aside_at_once_when_another_job_waits_for_it(store, monkeypatch):  # noqa: F811
+async def test_a_run_steps_aside_at_once_when_a_late_job_waits_for_it(store, monkeypatch):  # noqa: F811
+    # 12 Dec 2026: at once only for a job that is late (or near its promise, or in its deadline hours); a job with time to spare waits for the
+    # run's share (tests/test_doc_history_share_560.py)
+    import dataclasses
     await _clean(store)
 
     async def uni(conn, n):
         return list(SYMS)
     monkeypatch.setattr(DH, "universe", uni)
+    monkeypatch.setattr(DH, "_registry", lambda: {"zz-560-job": dataclasses.replace(R.by_name({})["news-sentiment"], name="zz-560-job")})
     monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 50.0)
     try:
         async with store.pool.acquire() as conn:
             await conn.execute("INSERT INTO doc_history (link, symbol, kind, title, filed, fy, quarter, source) VALUES "
                                "('https://nsearchives.nseindia.com/corporate/zz560w.pdf', $1, 'Call transcript', 'Transcript', current_date - 5, 2027, 2, 'feed')", SYMS[0])
-            await conn.execute("INSERT INTO job_state (job, first_seen_at, state, state_reason) VALUES ('zz-560-job', now(), 'waiting', "
-                               "'waiting for doc-history (bulk jobs run one at a time)')")
+            await conn.execute("INSERT INTO job_state (job, first_seen_at, last_success_at, state, state_reason) VALUES ('zz-560-job', now() - interval '9 days', "
+                               "now() - interval '40 hours', 'waiting', 'waiting for doc-history (bulk jobs run one at a time)')")
         f = FakeFetcher({})
         rep = await DH.run(store, fetcher=f, max_minutes=5, gap_s=0)
-        assert f.asked == [] and "zz-560-job was waiting" in rep["stoppedBecause"]
+        assert f.asked == [] and "zz-560-job was waiting, late by" in rep["stoppedBecause"]
         async with store.pool.acquire() as conn:
             assert await conn.fetchval("SELECT state FROM doc_history WHERE link = 'https://nsearchives.nseindia.com/corporate/zz560w.pdf'") == "pending"
     finally:
