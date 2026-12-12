@@ -12,6 +12,7 @@ import type { LotsProps } from "./HoldingCells";
 import { inr, qf, sinr, tone } from "./money";
 import { dateFormat } from "../lib/format";
 import "./add-shares.css";
+import { priceIssue, qtyIssue } from "./AddShares";   // task #660 (03-g1): the same rules as Add shares
 import { afterDot, capFirst } from "../lib/dots";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -38,6 +39,7 @@ export function EditWindow({ p, symbol, title, name, onClose, onRemove }: { p: L
   const buys = rows.filter((r) => !r.sale), sales = rows.filter((r) => r.sale);
   const target = p.cur !== "all" ? p.cur : a && a.pfs.length === 1 ? a.pfs[0] : p.goTo;
   const [confirm, setConfirm] = useState(false);
+  const [wrong, setWrong] = useState<Record<string, string>>({});   // task #660 (03-g1): what is wrong with a typed quantity or price, by buy
   // a share with no buys opens with one empty row (pack): the first "Add a buy" fills its name-only line
   const opened = useRef(false);
   useEffect(() => { if (!opened.current && !buys.length) { opened.current = true; p.add(symbol, target, "buy"); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -55,11 +57,15 @@ export function EditWindow({ p, symbol, title, name, onClose, onRemove }: { p: L
       <tbody>{buys.map(({ row, fig }, i) => { const b = fig as BuyFig | null, sold = b && b.sold > 0;
         return <tr key={row.id}>
           <td data-l="Date bought"><input className="pfa-in" type="date" max={today()} value={row.date ?? ""} aria-label={`Date of buy ${i + 1} of ${title}`} onChange={(e) => p.edit(row.id, { date: e.target.value || undefined })} /></td>
-          <td data-l="Quantity"><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" placeholder="Qty" defaultValue={row.qty > 0 ? row.qty : ""} aria-label={`Quantity in buy ${i + 1} of ${title}`}
-            onChange={(e) => { const n = Number(e.target.value); p.edit(row.id, { qty: e.target.value.trim() === "" ? 0 : Number.isFinite(n) && n >= 0 ? n : row.qty }); }} />
+          <td data-l="Quantity"><input className="pfa-in" type="number" inputMode="numeric" min="1" step="1" placeholder="Qty" defaultValue={row.qty > 0 ? row.qty : ""} aria-label={`Quantity in buy ${i + 1} of ${title}`}
+            aria-invalid={wrong[`${row.id}q`] ? true : undefined} aria-describedby={wrong[`${row.id}q`] ? `pfe-q-${row.id}` : undefined}
+            onChange={(e) => { const v = e.target.value, why = qtyIssue(v); setWrong((w) => ({ ...w, [`${row.id}q`]: why })); if (!why) p.edit(row.id, { qty: v.trim() === "" ? 0 : Number(v) }); }} />
+            {wrong[`${row.id}q`] && <small className="pfa-err" id={`pfe-q-${row.id}`} role="alert">{wrong[`${row.id}q`]} Not saved.</small>}
             {sold && <small className="pfe-n">{qf(b!.left)} left · {capFirst(qf(b!.sold))} sold</small>}</td>
-          <td data-l="Price (₹)"><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" placeholder="Buy price" defaultValue={row.price > 0 ? row.price : ""} aria-label={`Buy price in buy ${i + 1} of ${title}`}
-            onChange={(e) => { const n = Number(e.target.value); p.edit(row.id, { price: e.target.value.trim() === "" ? 0 : Number.isFinite(n) && n >= 0 ? n : row.price }); }} /></td>
+          <td data-l="Price (₹)"><input className="pfa-in" type="number" inputMode="decimal" min="0.01" step="any" placeholder="Buy price" defaultValue={row.price > 0 ? row.price : ""} aria-label={`Buy price in buy ${i + 1} of ${title}`}
+            aria-invalid={wrong[`${row.id}p`] ? true : undefined} aria-describedby={wrong[`${row.id}p`] ? `pfe-p-${row.id}` : undefined}
+            onChange={(e) => { const v = e.target.value, why = priceIssue(v); setWrong((w) => ({ ...w, [`${row.id}p`]: why })); if (!why) p.edit(row.id, { price: v.trim() === "" ? 0 : Number(v) }); }} />
+            {wrong[`${row.id}p`] && <small className="pfa-err" id={`pfe-p-${row.id}`} role="alert">{wrong[`${row.id}p`]} Not saved.</small>}</td>
           <td data-l="Portfolio">{p.pfName(pfOf(row))}</td>
           <td data-l="Cost" className="r">{row.qty > 0 && row.price > 0 ? inr(row.qty * row.price) : "–"}</td>
           <td className="r"><button type="button" className="pfa-x" aria-label={`Delete buy ${i + 1} of ${title}`} onClick={() => p.remove(row.id)}>×</button></td>
@@ -98,13 +104,15 @@ export function SellWindow({ p, symbol, title, name, onClose, onSave }: {
   const px = p.priceOf(symbol);
   const [date, setDate] = useState(today()), [qty, setQty] = useState(held ? String(held) : ""), [price, setPrice] = useState(px != null ? px.toFixed(2) : "");
   useEffect(() => { setQty(held ? String(held) : ""); }, [pf]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const q = Number(qty), pr = Number(price), ok = Number.isFinite(q) && q > 0, over = ok && q > held + 1e-9;
-  const plan = ok && !over && Number.isFinite(pr) && pr > 0 ? planSale(p.holdings, symbol, pf, { date, qty: q, price: pr }) : null;
+  const q = Number(qty), pr = Number(price), qWhy = qtyIssue(qty), pWhy = priceIssue(price), ok = !qWhy && Number.isFinite(q) && q > 0, over = ok && q > held + 1e-9;
+  const plan = ok && !over && !pWhy && Number.isFinite(pr) && pr > 0 ? planSale(p.holdings, symbol, pf, { date, qty: q, price: pr }) : null;
   return <Win title={`Record a sale of ${title}`} logo={<CoLogo symbol={symbol} name={name} size={30} />} onClose={onClose} sub={name}>
     <div className="pfe-grid">
       <label><span>Date sold</span><input className="pfa-in" type="date" max={today()} value={date} onChange={(e) => setDate(e.target.value > today() ? today() : e.target.value)} /></label>
-      <label><span>Quantity <small>You have {qf(held)}</small></span><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" value={qty} aria-describedby={over ? "pfe-over" : undefined} onChange={(e) => setQty(e.target.value)} /></label>
-      <label><span>Price (₹)</span><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" value={price} onChange={(e) => setPrice(e.target.value)} /></label>
+      <label><span>Quantity <small>You have {qf(held)}</small></span><input className="pfa-in" type="number" inputMode="numeric" min="1" step="1" value={qty} aria-invalid={qWhy || over ? true : undefined} aria-describedby={qWhy ? "pfe-sq" : over ? "pfe-over" : undefined} onChange={(e) => setQty(e.target.value)} />
+        {qWhy && <small className="pfa-err" id="pfe-sq" role="alert">{qWhy}</small>}</label>
+      <label><span>Price (₹)</span><input className="pfa-in" type="number" inputMode="decimal" min="0.01" step="any" value={price} aria-invalid={pWhy ? true : undefined} aria-describedby={pWhy ? "pfe-sp" : undefined} onChange={(e) => setPrice(e.target.value)} />
+        {pWhy && <small className="pfa-err" id="pfe-sp" role="alert">{pWhy}</small>}</label>
       {pfs.length > 1 ? <label><span>Portfolio</span><select className="pfa-in" value={pf} onChange={(e) => setPf(e.target.value)}>{pfs.map((x) => <option key={x} value={x}>{p.pfName(x)}</option>)}</select></label>
         : <div className="pfe-pf"><span>Portfolio</span><b>{p.pfName(pf)}</b></div>}
     </div>

@@ -417,3 +417,20 @@ describe("task #542 item 71: Remove on the row, with Undo", () => {
     expect(css).toMatch(/@media \(pointer:coarse\)\{\.wl-t \.fp-wl-rm\{width:44px;height:44px\}\}/);
   });
 });
+
+describe("task #660 (06-ab5, P1): Delete this list asks first", () => {
+  it("names the list and its stocks; Keep it leaves it; Yes, delete deletes it", async () => {
+    await open();
+    click(screen.getByRole("button", { name: "Delete this list" }));
+    expect(watch.get().lists.map((l) => l.id)).toEqual(["main", "h", "k"]);          // nothing deleted on the first press
+    const ask = screen.getByRole("group", { name: "Delete “My watchlist”?" });
+    expect(ask.textContent).toMatch(/^Delete “My watchlist” and its 2 stocks\?/);
+    click(screen.getByRole("button", { name: "Keep it" }));
+    expect(screen.queryByRole("group", { name: "Delete “My watchlist”?" })).toBeNull();
+    expect(watch.get().lists).toHaveLength(3);
+    click(screen.getByRole("button", { name: "Delete this list" }));
+    click(screen.getByRole("button", { name: "Yes, delete" }));
+    expect(watch.get().lists.map((l) => l.id)).toEqual(["h", "k"]);
+    expect(st.toast).toHaveBeenCalledWith("Deleted “My watchlist”.");
+  });
+});

@@ -198,3 +198,6 @@ html.eq-rowup .eq .eqt-bar { transform: translateY(-160%); opacity: 0; pointer-e
   color: #4b4fc4; font: 600 var(--fs-12)/1.6 var(--sans); text-decoration: none; white-space: nowrap; }
 :root[data-theme="dark"] .pfs-theme { color: #a9acf0; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pfs-theme { color: #a9acf0; } }
 .pfs-theme:hover { text-decoration: underline; } .pfs-theme:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* task #660 (03-g1): what is wrong with a quantity or a price, under its box */
+.pfa-err { display: block; margin-top: 4px; font: 500 var(--fs-12)/1.35 var(--sans); color: var(--loss); white-space: normal; text-align: left; }
+.pfa-in[aria-invalid="true"] { border-color: var(--loss); }
