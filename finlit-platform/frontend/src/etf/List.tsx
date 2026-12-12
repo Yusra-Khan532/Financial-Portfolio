@@ -5,7 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import {
-  COLUMNS, COL_BY, DEFAULT_COLS, DEFAULT_STATE, FILTERS, MAX_COMPARE, PAGE, activeFilters, day, nextSort, parseState, rupee, shortWhy, toParams, useEtfList, useTray, whyBlank,
+  COLUMNS, COL_BY, DEFAULT_COLS, DEFAULT_STATE, FILTERS, MAX_COMPARE, PAGE, activeFilters, day, dayMonth, nextSort, priceHead, parseState, rupee, shortWhy, staleDate, toParams, useEtfList, useTray, whyBlank,
   type Col, type ColKey, type EtfItem, type FilterKey, type ListState,
 } from "../lib/etf";
 import { Blank, DataNote, ErrorState, GlossInfo, Skeleton, Tone } from "./common";
@@ -35,10 +35,19 @@ const TOP_CATS = 12;   // categories shown before "Show all" (the most used firs
  *  button, and the i stays on the last word's line, 6 px after it, never alone on a line below. */
 const headCell = (label: ReactNode, i: ReactNode) => (i ? <span className="etf-hw">{label}{i}</span> : label);
 
-function Cell({ c, i }: { c: Col; i: EtfItem }) {
+/** Task #656 (item 2): "Header: 'Price (11 Dec)' when all rows share the date. Under each price, a small grey date when a row's date differs
+ *  (suspended or thinly traded ETFs)." The header carries the list's close (the newest NSE close, `asOf`); a row whose last close is older shows its
+ *  own date under the price, with the full date and the reason in its tooltip. */
+function PriceDate({ i, asOf }: { i: EtfItem; asOf: string | null | undefined }) {
+  const d = staleDate(i, asOf);
+  return d ? <small className="etf-pdate" title={`Last close on ${day(d)}: it did not trade on ${day(asOf)}`}>{dayMonth(d)}</small> : null;
+}
+
+function Cell({ c, i, asOf }: { c: Col; i: EtfItem; asOf?: string | null }) {
   const v = c.get(i);
   const k = ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "");   // task #542 (item 10): the name and Category columns are left
   if (v == null) { const why = whyBlank(i, c); return <td className={(c.num ? "num" : "") + k}><Blank why={why} short={shortWhy(why)} /></td>; }
+  if (c.key === "price") return <td className={"num" + k}>{c.text(i)}<PriceDate i={i} asOf={asOf} /></td>;
   if (c.key === "change" || c.key.startsWith("ret") || c.key === "premium") return <td className={"num" + k}><Tone v={v as number}>{c.text(i)}</Tone></td>;
   return <td className={(c.num ? "num" : "etf-txt") + k}>{c.text(i)}</td>;
 }
@@ -209,7 +218,7 @@ export function EtfListPage() {
                           <button className="etf-sort" onClick={() => update(nextSort(state, "name"))}>ETF{state.sort === "name" ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button></th>
                         {shown.map((c) => (
                           <th key={c.key} scope="col" className={(c.num ? "num" : "") + ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "")} aria-sort={c.sort && state.sort === c.sort ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
-                            {headCell(c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>,
+                            {headCell(c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.key === "price" ? priceHead(c.short, data?.asOf) : c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>,
                               c.term && <GlossInfo name={c.term} fallback={c.help} />)}
                           </th>))}
                       </tr></thead>
@@ -220,10 +229,10 @@ export function EtfListPage() {
                               <label className="etf-cbl" title={!has(i.symbol) && full ? `You can compare up to ${MAX_COMPARE} ETFs` : `Add to compare (up to ${MAX_COMPARE})`}>
                                 <input type="checkbox" className="etf-cb" checked={has(i.symbol)} disabled={!has(i.symbol) && full} onChange={() => toggle(i.symbol)} aria-label={`Compare ${i.name}`} /></label>
                               <div><Link to={`/etfs/${encodeURIComponent(i.symbol)}`}>{displayName(i.name)}</Link>
-                                <div className="etf-sub"><span className="mono">{i.symbol}</span><span className="etf-pricem mono">{i.price == null ? "" : rupee(i.price)}</span></div></div>
+                                <div className="etf-sub"><span className="mono">{i.symbol}</span><span className="etf-pricem mono">{i.price == null ? "" : rupee(i.price)}{i.price != null && <PriceDate i={i} asOf={data?.asOf} />}</span></div></div>
                             </div>
                           </th>
-                          {shown.map((c) => <Cell key={c.key} c={c} i={i} />)}
+                          {shown.map((c) => <Cell key={c.key} c={c} i={i} asOf={data?.asOf} />)}
                         </tr>))}</tbody>
                     </table>
                   </div>)}

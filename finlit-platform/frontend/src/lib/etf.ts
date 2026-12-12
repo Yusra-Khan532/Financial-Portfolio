@@ -71,6 +71,11 @@ export function traded(v: number | null | undefined): string {
   return "₹" + nf(v, 0);
 }
 export const day = (iso: string | null | undefined): string => (iso ? dateIN(iso) : "—");
+/** Task #656 (item 2): "11 Dec", the ETF list's Price heading "Price (11 Dec)" and the grey date under a price whose last close is older. */
+export const dayMonth = (iso: string): string => dateIN(iso, { day: "numeric", month: "short" });
+export const priceHead = (short: string, asOf: string | null | undefined): string => (asOf ? `${short} (${dayMonth(asOf)})` : short);
+/** The row's own close date when it is not the list's close (a suspended or thinly traded ETF), else null. */
+export const staleDate = (i: { priceDate: string | null }, asOf: string | null | undefined): string | null => (i.priceDate && asOf && i.priceDate !== asOf ? i.priceDate : null);
 export function stamp(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);
