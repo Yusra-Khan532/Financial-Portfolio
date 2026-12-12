@@ -38,7 +38,7 @@ export function Legal() {
   const { doc = "terms" } = useParams();
   const d = DOCS[doc];
   useDocTitle(d?.title || "Legal");
-  if (!d) return <div className="wrap state"><h2>We cannot find that page</h2></div>;
+  if (!d) return <div className="wrap state"><h1 className="ui-title">Page not found</h1><p>We cannot find that page.</p></div>;
   return (
     <section className="sec"><div className="wrap legal">
       <div className="eyebrow">Legal</div><h1 className="ui-title ui-title--read" style={{ margin: "8px 0 8px" }}>{d.title}</h1>
@@ -51,5 +51,5 @@ export function Legal() {
 
 export function NotFound() {
   useDocTitle("Page not found");
-  return <div className="wrap state"><h2>We cannot find that page</h2><p>The link may be old or mistyped. Search for a company, or go back to the home page.</p><Link className="btn primary" to="/">Go home</Link></div>;
+  return <div className="wrap state"><h1 className="ui-title">Page not found</h1><p>We cannot find that page. The link may be old or mistyped. Search for a company, or go back to the home page.</p><Link className="btn primary" to="/">Go home</Link></div>;
 }

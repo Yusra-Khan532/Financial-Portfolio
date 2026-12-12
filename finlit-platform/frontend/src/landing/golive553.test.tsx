@@ -534,23 +534,12 @@ describe("task #553 points 56-59, 77: the plans table's layout", () => {
   });
 });
 
-describe("task #553 point 63: Copy the link", () => {
-  it("copies the landing page's address and reads Link copied for 2.2 s, then Copy the link again", async () => {
-    vi.useFakeTimers();
-    const writeText = vi.fn(() => Promise.resolve());
-    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+describe("task #660 (37-g1): the home page never sends a phone visitor to a laptop", () => {
+  it("no 'Best on a laptop' line, no 'See it properly on a laptop' block (its Copy the link went with it), and no 'laptop' anywhere on the page", () => {
     const { container, stop } = landing(390);
-    const b = container.querySelector<HTMLButtonElement>("[data-copy]")!;
-    expect(b.textContent).toBe("Copy the link");
-    await act(async () => { b.click(); await Promise.resolve(); });
-    expect(writeText).toHaveBeenCalledWith("https://finlitventures.com/");
-    expect(b.textContent).toBe("Link copied");
-    act(() => { vi.advanceTimersByTime(2199); }); expect(b.textContent).toBe("Link copied");
-    act(() => { vi.advanceTimersByTime(1); }); expect(b.textContent).toBe("Copy the link");
-    // a refused copy never prints the address into the button (it used to)
-    writeText.mockImplementationOnce(() => Promise.reject(new Error("no")));
-    await act(async () => { b.click(); await Promise.resolve(); await Promise.resolve(); });
-    expect(b.textContent).not.toContain("https://");
+    expect(container.querySelector(".lp-lap, .lp-lap-s, #on-laptop, [data-copy]")).toBeNull();
+    expect(container.textContent).not.toMatch(/laptop/i);
+    expect(container.innerHTML).not.toMatch(/laptop/i);   // nor in a WhatsApp message's text
     stop();
   });
 });

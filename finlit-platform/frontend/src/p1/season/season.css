@@ -159,3 +159,6 @@
 .p1-root[data-p1="season"] :is(.p1sn-rank th:nth-child(2), .p1sn-rank td:nth-child(2), .p1sn-cyc th:first-child, .p1sn-cal th:first-child) { text-align: left; }
 .p1-root[data-p1="season"] .p1-t .p1-lk { display: inline-flex; align-items: center; }
 .p1-root .p1sn-tip div.p1m-part, .p1-root .p1sn-tip div.p1m-part b { color: var(--muted); font-weight: 500; }
+/* task #660 (N-13): the heading and its "New" badge side by side; the badge is not part of the h1 */
+.p1-root[data-p1="season"] .p1-h1row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 6px; }
+.p1-root[data-p1="season"] .p1-h1row > .p1-h1 { margin: 0; }

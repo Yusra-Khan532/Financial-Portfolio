@@ -123,7 +123,7 @@ describe("world_public_metrics on /world/methodology (task #645, D107)", () => {
   it("while the switch is off the v2 scores are absent; Part 12's three scores stay", async () => {
     data.m = OFF;
     show();
-    expect(await screen.findByRole("heading", { level: 3, name: "Driver tags" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 3, name: "Driver labels" })).toBeTruthy();
     expect(screen.queryByTestId("wq-v2")).toBeNull();
     expect(screen.queryByText("The impact engine v2 on the same stories")).toBeNull();
     expect(screen.queryByText("97.7%")).toBeNull();

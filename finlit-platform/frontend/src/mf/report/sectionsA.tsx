@@ -103,7 +103,9 @@ export function ScoreSec({ r }: { r: Report }) {
       </div>
     </div>
     <div className="msr-scale" aria-label={`Score scale: this fund ${s.final.toFixed(1)}${med?.final != null ? `, category median ${med.final.toFixed(1)}` : ""}`}>
-      <div className="msr-bands">{SCORE_BANDS.map(([n, a, b]) => <span key={n} style={{ width: `${b - a}%`, background: BAND_COLOR[n] }} {...tip(n, `Score range\t${a} to ${b}`, n === s.label ? `This fund: ${s.final!.toFixed(1)}` : null)}><em>{n}</em></span>)}</div>
+      <div className="msr-bands">{SCORE_BANDS.map(([n, a, b]) => <span key={n} style={{ width: `${b - a}%`, background: BAND_COLOR[n] }} {...tip(n, `Score range\t${a} to ${b}`, n === s.label ? `This fund: ${s.final!.toFixed(1)}` : null)} />)}</div>
+      {/* task #660 (31-d2): the band names sit in their own row under the bar, on the page background (not inside the coloured band) */}
+      <div className="msr-bandl" aria-hidden="true">{SCORE_BANDS.map(([n, a, b]) => <span key={n} style={{ width: `${b - a}%` }}>{n}</span>)}</div>
       {med?.final != null && <span className="msr-mk med" style={{ left: `${med.final}%` }}>Median {med.final.toFixed(1)}</span>}
       <span className="msr-mk me" style={{ left: `${s.final}%`, ...(s.final > 85 ? { transform: "translateX(-100%)", textAlign: "right" } : {}) }}>This fund {s.final.toFixed(1)}</span>
     </div>

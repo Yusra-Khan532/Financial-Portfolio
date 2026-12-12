@@ -36,6 +36,14 @@ describe("Glossary, as the pack draws it", () => {
     const first = screen.getByRole("button", { name: /Absolute and annualised return/ });
     expect(first.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("50% over five years is about 8.4% a year.")).toBeTruthy();
+    // task #660 (35-d4): 50 rows first, then "Show 16 more"
+    expect(document.querySelectorAll(".gp-list > li")).toHaveLength(25);   // task #660 (35-d4): a letter shows 25, then "Show 25 more"
+    expect(screen.getByText("Showing 25 of 66")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show 25 more" }));
+    expect(screen.getByText("Showing 50 of 66")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show 16 more" }));
+    expect(document.querySelectorAll(".gp-list > li")).toHaveLength(66);
+    expect(screen.queryByText(/^Showing \d/)).toBeNull();
     const atr = screen.getByRole("button", { name: /Average true range \(ATR\)/ });
     expect(atr.getAttribute("aria-expanded")).toBe("false"); expect(within(atr).getByText("Updated")).toBeTruthy();
     fireEvent.click(atr);
@@ -61,8 +69,28 @@ describe("Glossary, as the pack draws it", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
     expect(screen.getByText("874 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34
     const names = screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).map((li) => li.querySelector(".gp-badge")?.textContent);
-    expect(names.slice(0, 820).every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them
-    expect(names.slice(820).every((b) => b === "Updated")).toBe(true);
+    expect(names).toHaveLength(50);   // task #660 (35-d4): 50 at a time (all 874 drew an 83,448 px page)
+    expect(names.every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them, new ones first
+  });
+  it("task #660 (35-d4): New and updated shows 50 at a time, has its own letter bar, and its search looks inside it", () => {
+    open();
+    fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
+    const count = () => document.querySelectorAll(".gp-list > li").length;
+    expect(count()).toBe(50); expect(screen.getByText("Showing 50 of 874")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show 50 more" }));
+    expect(count()).toBe(100); expect(screen.getByText("Showing 100 of 874")).toBeTruthy();
+    // the letter bar: one letter's new and updated terms, again 50 at a time
+    const bar = screen.getByRole("group", { name: "Jump to a letter in New and updated" });
+    fireEvent.click(within(bar).getByRole("button", { name: "B" }));
+    expect(screen.getByRole("heading", { level: 2, name: "New and updated: B" })).toBeTruthy();
+    const b = [...document.querySelectorAll(".gp-list > li")].map((li) => li.querySelector("button")?.textContent || "");
+    expect(b.length).toBeGreaterThan(0); expect(b.length).toBeLessThanOrEqual(50);
+    expect(b.every((t) => /^B/i.test(t.trim()))).toBe(true);
+    fireEvent.click(within(bar).getByRole("button", { name: "All" }));
+    expect(count()).toBe(50);
+    // the search box filters this list (and says so)
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search the glossary" }), { target: { value: "revenue" } });
+    expect(screen.getByRole("heading", { level: 2, name: "Results for “revenue” in New and updated" })).toBeTruthy();
   });
   it("finds a term from the search box, and Ctrl K puts the cursor there", () => {
     open();

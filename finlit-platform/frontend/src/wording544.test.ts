@@ -75,7 +75,8 @@ describe("task #544: Mutual funds, never plain Funds", () => {
     expect(swot).not.toMatch(/label: "Funds"|label: "Fund page"/);
     expect(sip).toContain('["n", "Mutual funds", 1]');
     expect(sip).not.toMatch(/\["n", "Funds"|\["Funds", /);
-    expect(report).toContain(">Compare mutual funds</button>");
+    // Task #660 (Fund page): the Compare button became a link to /funds/compare?ids=<code>, so the words close a Link now.
+    expect(report).toContain(">Compare mutual funds</Link>");
     expect(report).not.toMatch(/>Compare funds<|under Mutual Funds,/);
   });
 });
