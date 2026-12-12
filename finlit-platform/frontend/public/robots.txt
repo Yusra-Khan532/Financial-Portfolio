@@ -15,6 +15,14 @@ Disallow: /api/scores
 Disallow: /api/v1/scores
 Disallow: /api/stocks/export
 Disallow: /api/stocks/_all
+# Crawl waste seen in Search Console and Cloudflare on 13 Dec 2026: the update check every page runs (11,706 crawler requests in 7 days),
+# tools that are never in search (noindex), and parameter copies that carry a canonical to the bare page, which stays open
+Disallow: /version.json
+Disallow: /funds/compare
+Disallow: /etfs/compare
+Disallow: /research/stress-lab
+Disallow: /dcf?
+Disallow: /compare?
 
 # AI crawlers: no data feeds and no FinLit Prism report (the scores and readings are FinLit's own work)
 User-agent: GPTBot
@@ -45,5 +53,22 @@ User-agent: Timpibot
 User-agent: ImagesiftBot
 Disallow: /api/
 Disallow: /prism
+# a crawler named in a group follows only that group, so the * group's rules are repeated here
+Disallow: /account
+Disallow: /dashboard
+Disallow: /console
+Disallow: /admin
+Disallow: /login
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /watchlist
+Disallow: /holdings
+Disallow: /alerts
+Disallow: /version.json
+Disallow: /funds/compare
+Disallow: /etfs/compare
+Disallow: /research/stress-lab
+Disallow: /dcf?
+Disallow: /compare?
 
 Sitemap: https://finlitventures.com/sitemap.xml

@@ -1,7 +1,7 @@
 // A calm bar that tells a member a newer release is on the server. It never blocks anything and nothing is lost by ignoring it.
-// Checks version.json when the tab regains focus or becomes visible, and about every 5 minutes (with jitter) while visible.
+// Checks version.json when the tab regains focus or becomes visible, and about every 5 minutes (with jitter) while visible; never for a crawler (task #681).
 import { useEffect, useRef, useState } from "react";
-import { APP_VERSION, fetchServerVersion, isStale, nextDelay, type ServerVersion } from "../lib/version";
+import { APP_VERSION, fetchServerVersion, isCrawler, isStale, nextDelay, type ServerVersion } from "../lib/version";
 import "../styles/update-banner.css";
 
 const DISMISS = "finlit-update-dismissed";
@@ -9,7 +9,7 @@ const MIN_GAP = 30_000;   // never ask more than twice a minute, however often t
 const readDismissed = () => { try { return sessionStorage.getItem(DISMISS); } catch { return null; } };
 
 /** Poll the server version. `check` is injectable for tests. */
-export function useServerVersion(fetchFn: () => Promise<ServerVersion | null> = fetchServerVersion, enabled = import.meta.env.PROD): ServerVersion | null {
+export function useServerVersion(fetchFn: () => Promise<ServerVersion | null> = fetchServerVersion, enabled = import.meta.env.PROD && !isCrawler()): ServerVersion | null {
   const [server, setServer] = useState<ServerVersion | null>(null);
   const last = useRef(0);
   useEffect(() => {
