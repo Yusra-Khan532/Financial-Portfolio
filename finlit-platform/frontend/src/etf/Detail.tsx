@@ -203,6 +203,7 @@ function Nav({ d }: { d: EtfDetail }) {
       <div className="etf-navrow"><div><span className="label">NAV</span><b>{rupee(n.value, 4)}</b><small>on {day(n.date)}</small></div>
         <div><span className="label">Premium / discount</span><b>{n.premium == null ? <Blank why={n.premiumWhy ?? "Not available"} /> : <Tone v={n.premium}>{n.premium > 0 ? "+" : n.premium < 0 ? MINUS : ""}{nf(Math.abs(n.premium), 2)}%</Tone>}</b><small>that day's exchange close against NAV</small></div></div>
       {reading ? <p className="etf-say">{reading}</p> : <p className="etf-say">{n.premiumWhy}</p>}
+      {n.checked && <p className="etf-info"><Icon name="check" />{n.checked}</p>}
       {d.premiumWide && <p className="etf-info"><Icon name="info" />The exchange price and the NAV are far apart. Check the fund house's notices before relying on either figure. See “Premium and discount to NAV” in the glossary.</p>}
       <p className="faint etf-small">NAV is published by the fund house through AMFI once a day. The premium is only worked out when the ETF traded on the NAV's own day.</p>
     </>

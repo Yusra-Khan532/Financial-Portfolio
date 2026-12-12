@@ -13,3 +13,9 @@
   .fc-adm .fc-filters label { flex: 1 1 100%; }
 }
 .fc-adm .fc-rows td:first-child { white-space: normal; min-width: 180px; max-width: 320px; overflow-wrap: anywhere; }
+/* task #656 (F2): mark a held ETF premium as checked, or withdraw the check */
+.fc-adm .fc-act { margin-top: 6px; }
+.fc-adm .fc-form { display: flex; flex-direction: column; gap: 6px; min-width: 220px; max-width: 360px; text-align: left; }
+.fc-adm .fc-form label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-13); white-space: normal; }
+.fc-adm .fc-form textarea { width: 100%; min-width: 0; resize: vertical; font: inherit; }
+.fc-adm .fc-btns { display: flex; flex-wrap: wrap; gap: 8px; }

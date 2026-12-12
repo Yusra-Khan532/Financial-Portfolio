@@ -367,6 +367,8 @@ def etf_premium(x: Ctx) -> Res:
     f = x.c.f
     if not x.c.is_etf:
         return _na(x, "not_etf")
+    if f.premium_held:
+        return _gap(x, "premium_held")
     if is_missing(f.premium):
         return _gap(x, "no_trade_on_nav_date")
     if f.premium == 0 and not f.traded_on_nav_date:

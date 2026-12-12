@@ -120,6 +120,7 @@
     "risk_unreadable": "the risk-o-meter wording could not be read",
     "turnover_missing": "no traded value on file",
     "no_trade_on_nav_date": "the ETF did not trade on the NAV date, so a premium cannot be measured",
+    "premium_held": "the price and the NAV are far apart and our team has not checked the gap yet, so it is not used",
     "no_value": "no value on file"
   },
   "na": {

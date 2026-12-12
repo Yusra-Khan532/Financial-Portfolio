@@ -142,12 +142,14 @@ async def load_etf(conn, symbols: Optional[Sequence[str]] = None, limit: Optiona
     if symbols:
         args.append(list(symbols))
         where += f" AND e.symbol = ANY(${len(args)}::text[])"
-    sql = f"""SELECT e.symbol, e.isin, e.display_name, e.fund_house, e.category, e.ret_1y, e.cagr_3y, e.cagr_5y, e.avg_turnover, e.nav, e.nav_date, e.nav_premium, e.break_date,
+    sql = f"""SELECT e.symbol, e.isin, e.display_name, e.fund_house, e.category, e.ret_1y, e.cagr_3y, e.cagr_5y, e.avg_turnover, e.nav, e.nav_date, e.nav_premium, e.premium_review, e.break_date,
                      h.dates, h.closes, h.volumes
               FROM etf_funds e LEFT JOIN etf_history h ON h.symbol = e.symbol WHERE {where} ORDER BY e.symbol"""  # nosec B608 - fixed text; values are bound parameters
     if limit:
         sql += f" LIMIT {int(limit)}"
     rows = await conn.fetch(sql, *args)
+    from ..etf import gate_limit, premium_gate
+    await gate_limit(conn)   # task #656 (F2): a premium beyond the limit that the team has not checked is not scored either
     isins = [r["isin"] for r in rows if r["isin"]]
     kin = {}
     if isins:
@@ -168,12 +170,13 @@ async def load_etf(conn, symbols: Optional[Sequence[str]] = None, limit: Optiona
         days, navs = month_series(dates, closes, r["break_date"])
         f = FundIn(key=f"etf:{r['symbol']}", kind="etf", symbol=r["symbol"], name=r["display_name"], amc=r["fund_house"] or "", category="Exchange traded fund", plan="ETF",
                    group="OT-PASSIVE", sub="etf", sub_label=r["category"] or "ETF", isin=r["isin"], nav_date=dates[-1] if dates else r["nav_date"], mdays=days, mnavs=navs,
-                   r1y=r["ret_1y"], r3y=r["cagr_3y"], r5y=r["cagr_5y"], turnover_cr=(r["avg_turnover"] / 1e7) if r["avg_turnover"] is not None else None, premium=r["nav_premium"])
+                   r1y=r["ret_1y"], r3y=r["cagr_3y"], r5y=r["cagr_5y"], turnover_cr=(r["avg_turnover"] / 1e7) if r["avg_turnover"] is not None else None, premium=premium_gate(dict(r))[0],
+                   premium_held=premium_gate(dict(r))[1] is not None)
         if days:
             end = days[-1]
             f.sip3y, f.sip5y = sip_return(days, navs, end, navs[-1], 36), sip_return(days, navs, end, navs[-1], 60)
             f.mdd = fall_monthly(days, navs, end, navs[-1])
-        if r["nav_date"] and r["nav_premium"] is not None and dates:
+        if r["nav_date"] and f.premium is not None and dates:
             i = bisect_right(dates, r["nav_date"]) - 1
             vols = list(r["volumes"] or [])
             j = i - (len(dates) - len(vols))

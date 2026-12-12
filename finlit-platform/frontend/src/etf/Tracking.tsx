@@ -18,11 +18,12 @@ export function Glance({ d, t, failed = false }: { d: EtfDetail; t: EtfTracking 
   const cell = (k: string, v: React.ReactNode, sub: React.ReactNode) => <div className="etf-g" role="listitem"><span className="k">{k}</span><b>{v}</b><small>{sub}</small></div>;
   return (
     <div className="card etf-glance" role="list" aria-label="At a glance">
-      {cell("Tracks", t?.index ? t.index.label : t ? <Blank why={t.why ?? "Not known"} /> : failed ? <Blank why={FAILED} /> : "…", t?.index ? "the index it follows" : t ? "index not told" : failed ? "not loaded" : "")}
+      {cell("Tracks", t?.index ? t.index.label : t?.stated ? <span title={t.why}>{t.stated.value}</span> : t ? <Blank why={t.why ?? "Not known"} /> : failed ? <Blank why={FAILED} /> : "…",
+        t?.index ? "the index it follows" : t?.stated ? "its stated benchmark" : t ? "index not told" : failed ? "not loaded" : "")}
       {cell("Expense ratio", t?.terPct != null ? `${nf(t.terPct, 2)}%` : t ? <Blank why={t.ter?.why ?? "Not published in the sources loaded for this scheme."} /> : failed ? <Blank why={FAILED} /> : "…",
         t?.terPct != null ? `a year · ${/^AMFI/i.test(t.ter?.source ?? "AMFI") ? "AMFI" : "The fund house's TER page"}` : "a year")}
       {cell("Price vs NAV", d.nav?.premium != null ? <Tone v={d.nav.premium}>{signed(d.nav.premium)}</Tone> : <Blank why={d.nav?.premiumWhy ?? "No NAV for the day of the last close"} />,
-        d.nav?.premium != null ? `${d.nav.premium < 0 ? "below" : d.nav.premium > 0 ? "above" : "at"} NAV on ${day(d.nav.date)}` : "exchange close against NAV")}
+        d.nav?.premium != null ? `${d.nav.premium < 0 ? "below" : d.nav.premium > 0 ? "above" : "at"} NAV on ${day(d.nav.date)}${d.nav.checked ? " · checked by our team" : ""}` : d.nav?.held ? "held until our team checks it" : "exchange close against NAV")}
       {cell("Traded a day", turn != null ? traded(turn) : <Blank why="No traded value in the last 20 sessions" />, "average, 20 sessions")}
       {cell("1 year", y1?.value != null ? <Tone v={y1.value}>{pct(y1.value)}</Tone> : <Blank why={y1?.why ?? "Not enough price history"} />, "price return")}
       {cell("5 years", y5?.value != null ? <Tone v={y5.value}>{pct(y5.value)}</Tone> : <Blank why={y5?.why ?? "Not enough price history"} />,

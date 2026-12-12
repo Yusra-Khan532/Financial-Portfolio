@@ -128,7 +128,7 @@ export function Cost({ d }: { d: Compare }) {
         <Row label="Fund size (AUM)">{d.products.map((p) => { const c = d.costs[p.id].aum; return <td key={p.id} className="num evi-txt"><Fig v={c.value} why={c.why} />{c.asOf && c.value != null && <small className="etf-cell-sub">as of {day(c.asOf)}</small>}</td>; })}</Row>
         {d.products.some((p) => p.kind === "etf") && (
           <Row label="Exchange price against NAV" help={note({ key: "evi-prem", label: "Premium and discount to NAV", what: "How far the ETF's closing price on the exchange was from the NAV of the same day." })}>
-            {d.products.map((p) => { const e = d.etfExtra[p.id]; return <td key={p.id} className="num">{p.kind === "etf" ? <Fig v={e?.premium} text={pc(e?.premium)} why="No NAV found in AMFI's file for this ETF" tone />
+            {d.products.map((p) => { const e = d.etfExtra[p.id]; return <td key={p.id} className="num">{p.kind === "etf" ? <Fig v={e?.premium} text={pc(e?.premium)} why={e?.premiumWhy ?? "No NAV found in AMFI's file for this ETF"} tone />
               : <span className="faint">—<span className="sr-only"> (not an ETF)</span></span>}{p.kind === "etf" && e?.navDate && <small className="etf-cell-sub">NAV of {day(e.navDate)}</small>}</td>; })}
           </Row>)}
       </Grid>

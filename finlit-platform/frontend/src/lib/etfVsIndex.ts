@@ -50,7 +50,7 @@ export type Compare = {
   tracking?: Record<string, Tracking>;
   risk?: Record<string, { why?: string; products?: Record<string, RiskRow>; from?: string; to?: string }>;
   chart?: { t: string[]; v: Record<string, number[]>; index: (number | null)[] | null; indexWhy: string | null };
-  costs: Record<string, Cost>; etfExtra: Record<string, { premium: number | null; navDate: string | null }>;
+  costs: Record<string, Cost>; etfExtra: Record<string, { premium: number | null; premiumWhy?: string | null; premiumChecked?: string | null; navDate: string | null }>;
   summary: { rows: SummaryRow[]; sentence: string; tolerances: Record<string, number> } | null;
   notes: string[]; tolerances: Record<string, number>; inputs: { sip: number; lump: number; dragBase: number }; asOf: string | null; generatedAt: string; disclaimer: string;
 };

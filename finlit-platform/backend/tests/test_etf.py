@@ -390,7 +390,10 @@ async def test_first_refresh_stores_everything(store):
     far = await fund(store, "FARBEES")
     assert far["ret_1y"] is None and far["points"] <= 4
     mon = await fund(store, "MON100")
-    assert mon["nav_premium"] > 10 and etf.row_view(mon)["premiumWide"] is True              # overseas ETFs really trade at large premiums: shown, with a note
+    # overseas ETFs really trade at large premiums. Task #656 (F2): beyond the limit the figure waits for the team's check, then shows with a note
+    assert mon["nav_premium"] > 10 and etf.row_view(mon)["premium"] is None and etf.row_view(mon)["premiumHeld"] is True
+    checked = {**mon, "premium_review": {"premium": mon["nav_premium"], "note": "Overseas limit reached.", "at": "2026-12-12T10:00:00+00:00"}}
+    assert etf.row_view(checked)["premiumWide"] is True and etf.row_view(checked)["premiumChecked"].endswith("Overseas limit reached.")
     liq = await fund(store, "LIQUIDBEES")
     assert liq["category"] == "liquid" and liq["nav_premium"] is None and "did not trade on the NAV date" in liq["reasons"]["nav_premium"]   # NAV dated on a market holiday
     unk = await fund(store, "HDFCNIMEG")

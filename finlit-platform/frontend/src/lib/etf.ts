@@ -18,6 +18,8 @@ export type EtfItem = {
   vol1y: number | null; mdd1y: number | null; mdd3y: number | null; mdd5y: number | null; high52: number | null; low52: number | null; from52: number | null;
   rangeFrom: string | null; firstDate: string | null; points: number; breakDate: string | null;
   nav: number | null; navDate: string | null; premium: number | null; premiumWide: boolean; why: Why; rank: number | null; hot: boolean;
+  /** task #656 (F2): the premium is beyond the limit and waits for the team's check; or the team's note once checked */
+  premiumHeld?: boolean; premiumChecked?: string | null;
   /** Expense ratio (TER), percent a year: AMFI's TER file, else the fund house's own TER page (task #133). why.ter says why when null. */
   ter?: number | null; terDate?: string | null; terSource?: string | null;
 };
@@ -47,7 +49,7 @@ export type EtfDetail = Omit<EtfItem, "nav"> & {
     drawdowns: { key: string; label: string; value: number | null; why: string | null; peak: string | null; trough: string | null }[];
     range52: { high: number | null; low: number | null; from: string | null; fromHighPct: number | null; why: string | null };
   };
-  nav: { value: number; date: string; premium: number | null; premiumWhy: string | null; source: string } | null;
+  nav: { value: number; date: string; premium: number | null; premiumWhy: string | null; held?: boolean; checked?: string | null; source: string } | null;
   facts: Fact[]; unavailable: string[]; unavailableWhy: string; series: SeriesOut; ranges: Record<RangeKey, { available: boolean; why: string | null }>;
   breakNote: string | null; priceNote: string | null; asOf: string | null; updatedAt: string | null; source: string; disclaimer: string;
 };
@@ -283,9 +285,11 @@ export const useEtfFacts = (symbol: string) => useQuery<EtfFacts, ApiError>({
  *  every ETF and Direct index fund on the same index (finlit/etf_vs_index.py, /api/etf-vs-index/for/{symbol}). Every blank comes with its reason. */
 export type Fig = { value: number | null; why?: string | null; etfReturn?: number | null; indexReturn?: number | null; days?: number };
 export type TrackPeer = { kind: "etf" | "fund"; id: string; name: string; house: string | null; self: boolean; ter: { value: string | null; why?: string; asOf?: string | null; source?: string | null };
-  terPct: number | null; traded: number | null; tradedWhy: string | null; premium: number | null; premiumWhy: string | null; navDate?: string | null };
+  terPct: number | null; traded: number | null; tradedWhy: string | null; premium: number | null; premiumWhy: string | null; premiumChecked?: string | null; navDate?: string | null };
 export type EtfTracking = {
   symbol: string; index: { key: string; label: string; code: string | null; basis?: string | null; returnType?: string | null } | null; why?: string;
+  /** task #656 (F2): the benchmark the scheme states, when it is not one of the indices we carry */
+  stated?: { value: string; asOf?: string | null; source?: string | null };
   tracking?: { difference: Fig; error: Fig; from: string | null; to: string | null; basis: string; index: string };
   ter?: { value: string | null; why?: string; asOf?: string | null; source?: string | null }; terPct?: number | null;
   peers?: TrackPeer[]; counts?: { etfs: number; funds: number }; source?: string; disclaimer: string;

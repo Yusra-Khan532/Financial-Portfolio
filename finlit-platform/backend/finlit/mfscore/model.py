@@ -50,6 +50,7 @@ class FundIn:
     turnover_cr: Optional[float] = None        # ETF: average traded value, rupees crore a day
     premium: Optional[float] = None            # ETF: price against NAV, percent
     traded_on_nav_date: Optional[bool] = None  # ETF: did it trade on the NAV's own day
+    premium_held: bool = False                 # ETF: the premium is beyond the limit and the team has not checked it yet (task #656 F2)
     family_key: Optional[str] = None           # passive: the tracking family (index)
 
 
