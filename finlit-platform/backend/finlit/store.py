@@ -367,6 +367,8 @@ class Store:
         await world_channels.sync_seed(self.pool)   # Global Desk Part 9: channels, driver cards and the seeded rules; an editor's rule stands (never raises)
         from .world import exposure as world_exposure
         await world_exposure.sync_seed(self.pool)   # Global Desk Part 13a: the Stress Lab's industry table as labelled industry defaults (never raises)
+        from .mfflags import config as mf_flag_config
+        await mf_flag_config.sync_seed(self.pool)   # task #655: the red-flag thresholds the table does not have yet; a value the team changed stands (never raises)
         from .learn import loader as learn_loader
         await learn_loader.sync(self.pool)   # FinLit Learn docs (task #640): the doc list, Phase 1 sections, checks, What changed and AI chunks (never raises)
         await self._seeds_done()

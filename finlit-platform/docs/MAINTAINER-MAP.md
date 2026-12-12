@@ -50,7 +50,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
 
 - **App** (`finlit/api.py`, `create_app`):
   - Middleware, outermost first: security headers, trusted host, CORS, body limit, Redis rate limit, model guard, gzip.
-  - **Route order matters.** Specific stock sub-routers are mounted before `/api/stocks/{symbol}/{name}`. The `mfscore`, `mfscreen` and `mf_insights` routers come before `mf.router`. The catch-all forwarding to the site backend (`siteproxy.py`) is last; then `web.py` serves `frontend/dist`.
+  - **Route order matters.** Specific stock sub-routers are mounted before `/api/stocks/{symbol}/{name}`. The `mfscore`, `mfscreen`, `mfflags` and `mf_insights` routers come before `mf.router`. The catch-all forwarding to the site backend (`siteproxy.py`) is last; then `web.py` serves `frontend/dist`.
 - **Stock reports:**
   - Served as pre-rendered sections from Redis, with ETags.
   - A miss queues the symbol (`ingest_queue`); the request answers 202 `queued` if it is not built in time.
@@ -60,7 +60,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   |---|---|
   | Screener | `screener/` (query language evaluated in Python), `presets/`, `advanced/` |
   | Prism | `prism*.py`, `premium.py` |
-  | Mutual funds | `mf.py`, `mfscore/`, `mfscreen/`, `mf_insights.py`, `amfi_import.py` |
+  | Mutual funds | `mf.py`, `mfscore/`, `mfscreen/`, `mfflags/` (red flags, docs/MF-RED-FLAGS.md), `mf_insights.py`, `amfi_import.py` |
   | ETF | `etf.py`, `etf_vs_index.py` |
   | Portfolios | `myinvest/`, `mfportfolio/`, `etfportfolio/`, `portfolio_page/`, `diversification/` |
   | AI portfolio summary, SWOT (task #551, `docs/PORTFOLIO-SWOT.md`) | `swot/`: `swot_rules.json` (every check and threshold; the team tunes it without code), `metrics.py` (every figure, in code), `engine.py` (fires, ranks, limits), `writer.py` (the model only rewords, through the advice/number guard), `data.py` (the member's own holdings and FinLit data), `api.py` (`/api/me/portfolio-summary`, feedback in `swot_feedback`, migration 172), `ask.py` ("Summarise my portfolio (SWOT)" in FinLit AI); frontend `src/swot/` (card on `/mf-portfolio`, `/holdings`, `/my-investments`; Dashboard tile; "In your portfolio" strip on Fund and Stock pages) |

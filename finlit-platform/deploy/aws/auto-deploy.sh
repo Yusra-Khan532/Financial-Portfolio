@@ -312,7 +312,7 @@ ci_cached() {
 # schema_migrations. The seed syncs migrate() also runs (Global Desk, FinLit Learn) keep tables in step with the code and run again at every release,
 # so a rollback of the code puts them back by itself; their modules and data files are in DATA_PATHS all the same, as extra care.
 # backend/tests/test_deploy_data_paths.py fails when migrate() runs a module that DATA_PATHS does not name.
-DATA_PATHS="backend/finlit/migrations backend/finlit/store.py backend/finlit/iq_retire.py backend/finlit/world/register.py backend/finlit/world/register_data.py backend/finlit/world/entities.py backend/finlit/world/entity_data.py backend/finlit/world/channels.py backend/finlit/world/channel_data.py backend/finlit/world/exposure.py backend/finlit/learn"
+DATA_PATHS="backend/finlit/migrations backend/finlit/store.py backend/finlit/iq_retire.py backend/finlit/world/register.py backend/finlit/world/register_data.py backend/finlit/world/entities.py backend/finlit/world/entity_data.py backend/finlit/world/channels.py backend/finlit/world/channel_data.py backend/finlit/world/exposure.py backend/finlit/learn backend/finlit/mfflags/config.py backend/finlit/mfflags/defaults.py"
 newest_backup() {   # the name of the newest saved copy, e.g. finlit-2026-12-11_203958.dump (BACKUP_NEWEST_CMD replaces the call in tests)
   if [ -n "${BACKUP_NEWEST_CMD:-}" ]; then sh -c "$BACKUP_NEWEST_CMD" 2>/dev/null; return; fi
   timeout 60 bash "$DEPLOY_SH" backup-newest 2>/dev/null
