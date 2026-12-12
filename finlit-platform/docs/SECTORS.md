@@ -275,7 +275,7 @@ Measured on the synthetic folder of the real size (`big_fixture.py`, 2,800 stock
 |---|---|---|
 | score stage, per part of about 567 stocks | 493 to 505 s | 132 to 139 s |
 | the whole build (panel, prepare, 4 score parts, merge) | **2,051 s (34.2 min)** | **605 s (10.1 min)** |
-| the same build in a container held to 0.4 CPU and 550 MB (a t3.small out of CPU credits: 2 vCPU at a 20% baseline) | (running at the time of writing; see the PR) | **1,471 s (24.5 min)**, peak 353 MB |
+| the same build in a container held to 0.4 CPU and 550 MB (a t3.small out of CPU credits: 2 vCPU at a 20% baseline) | not finished (the benchmark's Docker daemon stopped at 400 of 2,270 stocks): 953 s for panel, prepare and 400 stocks (the new code: 325 s), 2.1 s a stock against 0.56 s, so about 82 min for the whole build by extrapolation, not measured | **1,471 s (24.5 min)**, peak 353 MB |
 | files released | 2,390 | 2,390, **byte for byte identical** (`measure_job.py compare`) |
 | breadth's count (the price panel current; after: the AMFI lists' cache current too) | 32.3 s | 4.1 to 4.7 s |
 | the feed's two queries on a store of 5,700 companies x 2 years (2.97 million `daily_candles` rows, 95,000 instrument rows) | 0.09 s and 0.03 s; the whole feed step 8.2 s | unchanged (not the cause) |
