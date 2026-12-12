@@ -4,12 +4,13 @@
 // Every dash has a reason in its tooltip. Columns follow the filters: a range set on a measure that has no column yet adds one, so you can see what you filtered by.
 // Task #131: a tick box before each fund to compare up to 4 (the tray of /funds), a Mutual Fund Score column after the fund (Gold, the founder kept the plan;
 // below Gold a lock, never a value), and the Fund column frozen while the table scrolls sideways.
+import { NavDate } from "../NavDate";
 import { Link } from "react-router";
 import type { ReactNode } from "react";
 import { HScroll } from "../../components/HScroll";
 import { NoteFold } from "../../components/NoteFold";   // task #547: the notes under the table as a drop-down
 import "../../styles/task453.css";   // task #453: the NAV column
-import { dateIN, MINUS, nf } from "../../lib/format";
+import { MINUS, nf } from "../../lib/format";
 import { GROWTH_RETURNS_LABEL, PLAN_SCORE_NOTE, aumText, categoryShort, growthFigure, navText, noReturnsText, pctText, terText } from "../../lib/mf";
 import { figureOf, type ScreenRow, type SQ } from "../../lib/mfScreen";
 import { NUM_BY, unitText } from "../../lib/mfScreenDefs";
@@ -107,12 +108,13 @@ function GrowthRet({ r, id }: { r: ScreenRow; id: "r1y" | "r3y" | "r5y" }) {
 // sortable column straight after the score, with the day it is for under it; a plan with no NAV says why.
 const NAV_HINT = "Net asset value of one unit of this plan, in rupees, from AMFI, with the day it is for";
 const NO_NAV = "AMFI has not published a NAV for this plan.";
-function NavCell({ r }: { r: ScreenRow }) {
+function NavCell({ r, latest }: { r: ScreenRow; latest?: string | null }) {
   if (r.nav == null) return <span className="mf-na" title={NO_NAV} aria-label={`No figure. ${NO_NAV}`}>—</span>;
-  return <span className="mfs-navv"><span>{navText(r.nav)}</span>{r.navDate && <small>{dateIN(r.navDate, { day: "numeric", month: "short" })}</small>}</span>;
+  // task #656: amber, with the reason, when a live scheme's fund house has not published the latest NAV yet
+  return <span className="mfs-navv"><span>{navText(r.nav)}</span>{r.navDate && <NavDate date={r.navDate} latest={latest} active={r.active} opts={{ day: "numeric", month: "short" }} />}</span>;
 }
 
-export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: ScreenRow[]; q: SQ; onSort: (key: string) => void; loading: boolean; score: ScoreProps; pick: PickProps }) {
+export function ResultTable({ rows, q, onSort, loading, score, pick, navLatest }: { rows: ScreenRow[]; q: SQ; onSort: (key: string) => void; loading: boolean; score: ScoreProps; pick: PickProps; navLatest?: string | null }) {
   const cols = columnsFor(q);
   const sorted = (k?: string) => (k && q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : k ? "none" : undefined);
   return (
@@ -146,7 +148,7 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
                 <small className="mfs-nav"><span className="mfs-cat" title={r.category}>{categoryShort(r.category)}</span></small></span></span>
               </th>
               <td className="mfs-hs"><ScoreCell item={score.items.get(r.code)} locked={!score.gold} why={NO_SCORE} loading={score.loading} etf={isEtfCategory(r.category)} quietInherited /></td>
-              <td className="num mfs-navc"><NavCell r={r} /></td>
+              <td className="num mfs-navc"><NavCell r={r} latest={navLatest} /></td>
               {cols.map((c) => { const t = c.cell(r); const g = !t && RET_IDS.has(c.id) ? <GrowthRet r={r} id={c.id as "r1y" | "r3y" | "r5y"} /> : null;
                 const tn = t && c.tone ? c.tone(r) : null;
                 const fig = t ? (tn ? <span className={"mfs-t-" + (tn.t || "plain")} title={tn.note || undefined}>{t.replace("-", MINUS)}</span> : t.replace("-", MINUS)) : null, aft = t && c.after ? c.after(r) : null;

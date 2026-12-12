@@ -15,7 +15,9 @@ export const DISCLAIMER = "Information only. Not investment advice. Past returns
 export const AMFI_RISK_LINE = "Mutual fund investments are subject to market risks; read all scheme-related documents carefully.";
 export const MIRROR_LABEL = "NAV history: third-party mirror of AMFI data (api.mfapi.in)";
 
-export type Facts = { dataDate: string | null; updatedAt: string | null; source: string; disclaimer: string; excludedAmcs?: string[] };
+export type Facts = { dataDate: string | null; updatedAt: string | null; source: string; disclaimer: string; excludedAmcs?: string[];
+  /** Task #656: how many schemes still publishing have an NAV older than dataDate (the NAV in use). */
+  navLate?: number };
 /** The checklist of one scheme: checks passed, checks that could be worked out, which passed (bits) and which were worked out (mask), its peer group. */
 export type Checklist = { pass: number; of: number; bits: number; mask: number; peer: string };
 /** Category medians a peer group's checklist used ("small-cap|Direct"): returns, expense ratio and month-end fall, with how many schemes had each. */
@@ -71,6 +73,8 @@ export const etfAddress = (symbol: string, search = "", hash = "") => `/etfs/${e
 export type FundDetail = Facts & {
   code: number; name: string; isin: string | null; isinReinvest: string | null; amc: string; category: string; categoryGroup: string; schemeType: string; plan: string;
   optionClass: FundRow["optionClass"]; option: string; active: boolean; nav: number | null; navDate: string | null; prevNav: number | null; prevDate: string | null; change: Change | null;
+  /** Task #656: the NAV in use across all schemes; a live scheme with an older navDate shows it in amber. */
+  navLatest?: string | null;
   returns: Record<"1m" | "6m" | "1y" | "3y" | "5y", Ret>; retDate?: string | null; risk: Risk; returnsNote: string | null; series: Partial<Record<RangeKey, Points>>; history: HistoryInfo;
   family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; navDate: string | null; active: boolean }[];
   notAvailable?: { items: string[]; reasons?: Record<string, string>; why: string } | null;   // task #281: only what is missing for this scheme; null when nothing is

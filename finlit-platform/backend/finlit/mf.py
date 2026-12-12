@@ -1148,12 +1148,26 @@ async def refresh(store, settings=None, backfill_amc: Optional[str] = None, *, c
         res["monthly"] = await _guarded("monthly", refresh_monthly(store, client, newest))
         res["dashboard"] = await _guarded("dashboard", derive_dashboard(store))
         res["hot"] = await refresh_hot(store, client)
+        res["late"] = await _guarded("late", late_schemes(store))   # task #656: who has not published the day's NAV yet
         await _bump(store, newest)
         res["seconds"] = round(time.perf_counter() - started, 1)
         return res
     finally:
         if own:
             await client.aclose()
+
+
+async def late_schemes(store, sample: int = 25) -> dict:
+    """Task #656: the schemes still publishing whose latest NAV is older than the NAV in use, after a refresh: how many, and the first few by fund house,
+    so the job's result (and the admin report) names them. The next run (the night ones every 1.5 h, then the morning retry) picks them up."""
+    async with store.pool.acquire() as conn:
+        rows = await conn.fetch(f"""WITH u AS (SELECT {screen_spec.NAV_IN_USE} AS d)
+                                    SELECT s.code, s.amc, s.nav_date, u.d FROM mf_schemes s, u WHERE s.active AND s.nav_date < u.d
+                                    ORDER BY s.amc, s.code""")  # nosec B608 - fixed SQL text, no input
+    if rows:
+        log.warning("mf refresh: %d schemes still publishing are on an older NAV than %s", len(rows), rows[0]["d"])
+    return {"count": len(rows), "navInUse": iso(rows[0]["d"]) if rows else None,
+            "schemes": [{"code": r["code"], "amc": r["amc"], "navDate": iso(r["nav_date"])} for r in rows[:sample]]}
 
 
 async def apply_nav_names(conn) -> int:
@@ -2231,11 +2245,19 @@ async def _rebuild_later(store, rk: str, build) -> None:
     task.add_done_callback(_rebuilds.discard)
 
 
+# Task #656: the NAV in use (screen_spec.NAV_IN_USE) and how many schemes still publishing have an older NAV ("Fund house has not published today's NAV
+# yet"); a stopped scheme keeps its last date and is not counted. Fixed SQL text, no input.
+LATE_SQL = (f"WITH u AS (SELECT {screen_spec.NAV_IN_USE} AS d) "  # nosec B608 - fixed SQL constants, no input
+            "SELECT u.d, (SELECT count(*) FROM mf_schemes s WHERE s.active AND s.nav_date < u.d) AS late FROM u")
+
+
 async def _facts(conn) -> dict:
     """The data date and last-updated time every page shows. The data date is the date of the NAV in use (task #542, M62: see screen_spec.NAV_IN_USE)."""
     ref = await _meta(conn, "refresh") or {}
-    newest = await conn.fetchval(f"SELECT {screen_spec.NAV_IN_USE}")  # nosec B608 - a fixed SQL constant, no input
-    return {"dataDate": iso(newest) or ref.get("navDate"), "updatedAt": ref.get("at"), "source": SOURCE, "disclaimer": DISCLAIMER, "excludedAmcs": list(MF_EXCLUDED_AMCS)}
+    row = await conn.fetchrow(LATE_SQL)  # nosec B608 - a fixed SQL constant, no input
+    newest = row["d"] if row else None
+    return {"dataDate": iso(newest) or ref.get("navDate"), "updatedAt": ref.get("at"), "source": SOURCE, "disclaimer": DISCLAIMER, "excludedAmcs": list(MF_EXCLUDED_AMCS),
+            "navLate": row["late"] if row else 0}   # task #656: schemes still publishing whose latest NAV is older than the NAV in use
 
 
 _index_cache: Dict[str, object] = {"ver": None, "index": None}
@@ -2530,6 +2552,7 @@ async def detail_payload(app, row) -> dict:
             "notAvailable": await scheme_not_available(app, row),
             "etfSymbol": etf,   # task #542 (item 14): set for an ETF; the app opens /etfs/<symbol>, its one page
             **facts,
+            "navLatest": facts["dataDate"],   # task #656: the NAV in use, so a live scheme still on an older NAV shows its date in amber
             "dataDate": iso(row["nav_date"]) or facts["dataDate"]}   # task #542 (M62): a fund's page is dated by the NAV it shows
 
 

@@ -3,6 +3,7 @@
 // link opens. Top to bottom: the header card (fund house, name, chips, NAV and its day change, actions, codes, NAV since launch), the band (score, 1, 3
 // and 5 years, expense, fund size, risk-o-meter), at a glance, the AUM watch (task #497, unchanged), the numbered section bar and the nine sections,
 // then the disclaimer. Every figure is the site's own data with its source and date; a blank says why; the score is Gold's and is never estimated.
+import { NavDate } from "../NavDate";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
 import { Icon } from "../../lib/icons";
@@ -199,7 +200,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
             {typeof bench.v === "string" && <li><span className="msr-chip" {...tip("Benchmark", bench.source ? `Source\t${bench.source}` : null, bench.asOf ? `As of\t${dateIN(bench.asOf)}` : null)}>Benchmark: {bench.v}</span></li>}
             <li><Link className="msr-chip" to={`/funds?category=${encodeURIComponent(d.category)}`}>{categoryShort(d.category)}</Link></li>
           </ul>
-          <div className="msr-price"><b title={navFull(d.nav)}>{navText(d.nav)}</b><span>NAV{d.navDate ? `, ${dateIN(d.navDate)}` : ""}</span></div>
+          <div className="msr-price"><b title={navFull(d.nav)}>{navText(d.nav)}</b><span>NAV{d.navDate ? <>, <NavDate as="span" date={d.navDate} latest={d.navLatest} active={d.active} /></> : ""}</span></div>
           {ch ? <span className="msr-chg"><b className={"msr-" + (toneOf(ch.pct) || "muted")}>{ch.abs > 0 ? "+" : ch.abs < 0 ? "−" : ""}₹{nf(Math.abs(ch.abs), 4)} ({pctS(ch.pct)})</b> <span>on {d.navDate ? dateIN(d.navDate) : "the latest NAV"}, against {ch.since ? dateIN(ch.since, { day: "numeric", month: "short" }) : "the NAV before it"}</span></span>
             : <span className="msr-chg"><span>{d.active ? "The previous NAV is not on file yet, so no day change is shown." : "This scheme has stopped publishing NAVs."}</span></span>}
           <div className="msr-actions">
