@@ -254,3 +254,76 @@ async def test_the_capture_keeps_running_while_the_job_that_runs_alone_waits_for
     await sup.step()
     assert set(sup.running) == {"coverage", "finedge-capture"} and all(r.term_at is None for r in sup.running.values())
     assert "runs alone" in (await sup.state.load_all())["rotation-sets"].state_reason
+
+
+async def _late(sup, name, clock, hours=44):
+    await sup.state.ensure(sup.jobs, clock.now())
+    st = (await sup.state.load_all())[name]
+    st.last_success_at = clock.now() - timedelta(hours=hours)
+    await sup.state.save(st)
+
+
+@pytest.mark.asyncio
+async def test_a_late_job_waiting_for_memory_gets_it_before_a_no_promise_job():
+    """12 Dec 2026, after the 05:52 UTC move: finedge-capture (about 180 MB) started in the memory sectors (44 hours late, needs about 550 MB) was
+    waiting for. Now the capture does not start while a late job with a promise waits for memory, and one already running pauses for it."""
+    from finlit.jobs.supervisor import LATE_YIELD_TEXT
+    sectors = bulk("sectors", 13, weight_mb=450, max_runtime_min=90, resumable=True, sla=Sla("hours", 16))
+    sup, clock = make([sectors, capture_job()], free=520, probes={"finedge-capture": work_waiting})
+    sup._idle_free.append((clock.now().timestamp() - 60, 689))          # as live: 689 MB free with no job running, so sectors fits once memory frees
+    await _late(sup, "sectors", clock)
+    await sup.step()
+    assert sup.runner.started == []                                      # 520 free, sectors needs 550: it waits, and the capture does not take the memory
+    st = await sup.state.load_all()
+    assert st["sectors"].state_reason.startswith("waiting for memory") and "runs alone" not in st["sectors"].state_reason
+    assert st["finedge-capture"].state_reason.startswith("waiting: sectors is late and needs the memory first")
+    sup.resources.free_mb = 700
+    clock.advance(seconds=61)
+    await sup.step()
+    assert sup.runner.started[0] == "sectors"
+
+
+@pytest.mark.asyncio
+async def test_a_running_capture_pauses_for_a_late_job_waiting_for_memory_and_continues_after():
+    from finlit.jobs.supervisor import LATE_YIELD_TEXT
+    sectors = bulk("sectors", 13, weight_mb=450, max_runtime_min=90, resumable=True, sla=Sla("hours", 16), probe="sec", catchup=False)
+    wanted = {"sec": False}
+
+    async def sec_probe():
+        return wanted["sec"]
+
+    sup, clock = make([sectors, capture_job()], free=700, probes={"finedge-capture": work_waiting, "sec": sec_probe})
+    await sup.step()
+    assert sup.runner.started == ["finedge-capture"]
+    await _late(sup, "sectors", clock)                                    # sectors becomes late (its promise is past) while the capture runs
+    sup.resources.free_mb = 520
+    clock.advance(seconds=301)
+    await sup.step()
+    assert sup.running["finedge-capture"].kill_cause == "paused"
+    clock.advance(seconds=5)
+    sup.resources.free_mb = 700                                          # the capture's memory comes back
+    await sup.step()
+    run = await last_run(sup, "finedge-capture")
+    assert run["reason"] == LATE_YIELD_TEXT.format(job="sectors") and (await sup.state.load_all())["finedge-capture"].consecutive_failures == 0
+    clock.advance(seconds=61)
+    await sup.step()
+    assert "sectors" in sup.running
+
+
+@pytest.mark.asyncio
+async def test_a_job_inside_its_promise_waiting_for_memory_does_not_stop_the_capture():
+    sectors = bulk("sectors", 13, weight_mb=450, max_runtime_min=90, resumable=True, sla=Sla("hours", 16), probe="sec", catchup=False)
+    wanted = {"sec": False}
+
+    async def sec_probe():
+        return wanted["sec"]
+
+    sup, clock = make([sectors, capture_job()], free=700, probes={"finedge-capture": work_waiting, "sec": sec_probe})
+    await sup.step()
+    await _late(sup, "sectors", clock, hours=2)
+    wanted["sec"] = True
+    sup.resources.free_mb = 520
+    clock.advance(seconds=301)
+    await sup.step()
+    assert "finedge-capture" in sup.running and sup.running["finedge-capture"].term_at is None
+    assert (await sup.state.load_all())["sectors"].state_reason.startswith("waiting for memory")
