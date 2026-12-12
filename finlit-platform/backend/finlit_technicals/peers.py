@@ -108,6 +108,19 @@ class PeerDB:
         e += [("S", k, list(v)) for k, v in data.get("sectors", {}).items()]
         return cls(e)
 
+    def canonical_index(self) -> Dict[str, str]:
+        """{norm_symbol(x): x.upper()} for every listed symbol, the FIRST spelling in list order winning, exactly what a scan of the lists gives
+        (api.canonical). Built once per PeerDB (FinLit patch 15, 12 Dec 2026): the scan ran ~2,500 times per stock (once per market-cap entry in
+        api._peer_result) over ~1,300 list members, ~400 million calls a night, most of the sector build's time."""
+        idx = self.__dict__.get("_canonical_index")
+        if idx is None or self.__dict__.get("_canonical_of") is not self.entries:
+            idx = {}
+            for _, _, lst in self.entries:
+                for x in lst:
+                    idx.setdefault(norm_symbol(x), x.upper())
+            self.__dict__["_canonical_index"], self.__dict__["_canonical_of"] = idx, self.entries
+        return idx
+
     def find(self, kind: str, key: str) -> str:
         for k, nm, lst in self.entries:
             if k == kind and nm == key:

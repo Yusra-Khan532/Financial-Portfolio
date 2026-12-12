@@ -47,14 +47,56 @@ class UniverseRules:
     use_mcap: bool = True
 
 
+AMFI_CACHE_VERSION = "1"
+
+
+def _amfi_cache(folder: str, files: list) -> tuple:
+    """(cache file, key) of the parsed lists: the panel's cache folder beside the AMFI folder (<nse>/.finlit_cache/amfi-lists.pkl, never inside amfi/,
+    whose files the sector job's signature counts), keyed on every list's name, size and modification time."""
+    import hashlib
+    h = hashlib.sha1(AMFI_CACHE_VERSION.encode())       # nosec B324 - change detector, not security
+    for f in files:
+        st = os.stat(f)
+        h.update(f"{os.path.basename(f)}:{st.st_size}:{int(st.st_mtime)}".encode())
+    return os.path.join(os.path.dirname(os.path.abspath(folder)), ".finlit_cache", "amfi-lists.pkl"), h.hexdigest()
+
+
 def load_amfi(folder: str) -> pd.DataFrame:
-    """AMFI's half-yearly lists (amfi/<yyyy>H<n>.xlsx) -> period_end, isin, nse_symbol, mcap_cr, category."""
+    """AMFI's half-yearly lists (amfi/<yyyy>H<n>.xlsx) -> period_end, isin, nse_symbol, mcap_cr, category.
+
+    FinLit patch 16 (12 Dec 2026): the parsed lists are kept in <nse>/.finlit_cache/amfi-lists.pkl and reused while every list file is unchanged. Reading
+    the 21 workbooks with openpyxl took about 13 s of every stage of the sector build (prepare, each score part, merge) and of the breadth and
+    rotation-sets jobs; the frame read back is the one parsed (same rows, same order, same types). A missing, stale or unreadable cache is parsed again."""
+    import pickle
+    files = sorted(glob.glob(os.path.join(folder, "[0-9][0-9][0-9][0-9]H[12].xlsx")))
+    try:
+        path, key = _amfi_cache(folder, files)
+        with open(path, "rb") as fh:
+            kept = pickle.load(fh)          # nosec B301 - written by this function into the job's own cache folder
+        if isinstance(kept, dict) and kept.get("key") == key and isinstance(kept.get("frame"), pd.DataFrame):
+            return kept["frame"]
+    except Exception:       # noqa: BLE001 - no cache yet, or a stale or broken one: parse the lists
+        path = None
+    df = _parse_amfi(files)
+    try:
+        path, key = _amfi_cache(folder, files)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = f"{path}.{os.getpid()}.tmp"
+        with open(tmp, "wb") as fh:
+            pickle.dump({"key": key, "frame": df}, fh, protocol=4)
+        os.replace(tmp, path)
+    except OSError:
+        pass                # a folder that cannot be written: parsed every time, as before
+    return df
+
+
+def _parse_amfi(files: list) -> pd.DataFrame:
     try:
         import openpyxl
     except ImportError as e:                                        # pragma: no cover
         raise ImportError("Reading AMFI's market-cap lists needs openpyxl: pip install openpyxl") from e
     rows = []
-    for f in sorted(glob.glob(os.path.join(folder, "[0-9][0-9][0-9][0-9]H[12].xlsx"))):
+    for f in files:
         per = os.path.basename(f)[:6]
         end = pd.Timestamp(int(per[:4]), 6, 30) if per[4:] == "H1" else pd.Timestamp(int(per[:4]), 12, 31)
         ws = openpyxl.load_workbook(f, read_only=True, data_only=True).worksheets[0]

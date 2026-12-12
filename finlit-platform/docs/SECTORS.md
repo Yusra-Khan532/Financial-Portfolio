@@ -96,7 +96,7 @@ ssh -i key.pem ubuntu@SERVER "sudo mv /tmp/nse-upload/* /opt/finlit/data/nse/ &&
 | `SECTOR_NSE_DIR` | `/data/nse` | the NSE data folder inside the container |
 | `SECTOR_OUT_DIR` | `/data/sectors` | the swap-in folder the website reads |
 | `SECTOR_FETCH` | `1` | `0`: do not download; build from the files in the folder (use when NSE refuses the server and you copy files up by hand) |
-| `SECTOR_FETCH_MAX_MIN` | `40` | time cap for the download |
+| `SECTOR_FETCH_MAX_MIN` | `40` | time cap for the download; the run gives it less when the build needs the time (section 16: the limit minus 10 minutes, minus the live set's measured build time plus a quarter, at least 3 minutes) |
 | `SECTOR_PARTS` | `4` | how many sequential parts the stocks are scored in (section 8); each part is its own process and rebuilds the market universe (about 10 s) |
 | `SECTOR_STAGED` | `1` | `0`: run the whole build in one process, as before (needs about 2 GB; only for a bigger server or to compare) |
 | `NSE_DATA_DIR`, `SECTORS_DATA_DIR` | `/opt/finlit/data/nse`, `/opt/finlit/data/sectors` | compose-level: the host folders that are mounted |
@@ -153,7 +153,7 @@ The proof: `finlit_technicals/tests/test_staged_equals_single_run.py` runs a fro
 |---|---|
 | output on disk | about 69 MB (one release; two are kept) |
 | cache on disk | 267 MB (`.finlit_cache/panel/`; it replaces the 285 MB `panel.pkl`, which is deleted at the first rebuild) |
-| time per stock | about 1.3 s on one core of this 4-core machine; the t3.small (2 vCPU, burstable) was not measured: expect longer, the job limit is 90 minutes |
+| time per stock | about 1.3 s on one core of this 4-core machine when measured; since 12 Dec 2026 about 0.24 s (section 16: the whole build 10 min instead of 34 min here, 24.5 min in a container held to 0.4 CPU and 550 MB) |
 | failure of a stage | the run stops with the stage's name and last lines in the status ("the 'score' step was killed (most likely out of memory)"), the previous release keeps serving |
 
 Reading for the t3.small (2 vCPU, about 2 GB, app container limit 1,200 MB): **the job fits.** Its registry weight is 450 MB (the measured 364 MB plus a margin for real NSE files having more securities), so the supervisor's memory gate starts it when 550 MB (weight + the 100 MB left for the site) are free and otherwise shows "waiting for memory".
@@ -261,3 +261,51 @@ task #333 lands the shared sheet, `styles/vendor/sector-pages.pack.css` (the pac
 - Fault 2 (the yardstick): both views measure against the Industries view's average group (`write_level_files` passes `rot.bench`), so the guide and the box both
   say "all N industry groups counted equally". Fault 3 (37 ranked, 38 in boxes): a group with less than a year of readings has a box (its 6-month and 1-month
   readings exist) but no rank, and the header now says so.
+
+## 16. Finishing inside the 90-minute limit, and saying where the time went (12 Dec 2026)
+
+What went wrong: the last good run (10 Dec 2026, 08:06 UTC) took 3,871 s of its 5,400 s; from then on four runs in a row reached the 90-minute limit
+(the one started 22:00:05 UTC on 11 Dec was stopped at 23:30:14), breadth, technicals and rotation-sets waited behind it, and a stopped run left no
+record of which step had the time (`run:refresh-sectors` still showed 10 Dec). Its `peakMb` of 124 is the job process only (`VmHWM` of the supervisor's
+child); the build's stages are child processes of their own, so the figure did not mean the build had not started.
+
+Measured on the synthetic folder of the real size (`big_fixture.py`, 2,800 stocks, 2,701 sessions to 10 Dec 2026, 2,270 stocks scored), one core each:
+
+| Where the time went | Before | After |
+|---|---|---|
+| score stage, per part of about 567 stocks | 493 to 505 s | 132 to 139 s |
+| the whole build (panel, prepare, 4 score parts, merge) | **2,051 s (34.2 min)** | **605 s (10.1 min)** |
+| the same build in a container held to 0.4 CPU and 550 MB (a t3.small out of CPU credits: 2 vCPU at a 20% baseline) | not finished (the benchmark's Docker daemon stopped at 400 of 2,270 stocks): 953 s for panel, prepare and 400 stocks (the new code: 325 s), 2.1 s a stock against 0.56 s, so about 82 min for the whole build by extrapolation, not measured | **1,471 s (24.5 min)**, peak 353 MB |
+| files released | 2,390 | 2,390, **byte for byte identical** (`measure_job.py compare`) |
+| breadth's count (the price panel current; after: the AMFI lists' cache current too) | 32.3 s | 4.1 to 4.7 s |
+| the feed's two queries on a store of 5,700 companies x 2 years (2.97 million `daily_candles` rows, 95,000 instrument rows) | 0.09 s and 0.03 s; the whole feed step 8.2 s | unchanged (not the cause) |
+| breadth's market-value query on the same store | 18 ms | unchanged |
+
+The cause (profiled with cProfile on 60 stocks: 470 of 510 s): `finlit_technicals.api.canonical()`, which spells a symbol as the peer lists do, scanned
+every peer list (about 1,300 symbols, `norm_symbol` on each) and was called for every market-cap entry (about 2,500) of every stock, twice (`score` and
+`peer_label`): about 400 million calls a night. It is now one dictionary lookup (`PeerDB.canonical_index`, built once per list file, the first spelling
+in list order winning exactly as the scan did). The database and the network were not the cause on this measurement; the NSE download could still take
+up to 40 of the 90 minutes when NSE or the relay answered slowly (each refused file waits 5 s, 15 s, 45 s, 90 s and 180 s before giving up), so:
+
+- **The download gets only the time the build leaves** (`sector_job.fetch_budget_min`): `SECTOR_FETCH_MAX_MIN` (40) at most, and no more than
+  90 minutes less 10 spare, less the time already used, less the live set's own measured build time plus a quarter (45 minutes when none is known);
+  never under 3 minutes. Every day file it saves is kept, so what it does not finish it continues at the next run; the prices themselves come from the
+  feed (step 0).
+- **AMFI's lists are parsed once** (`universe.load_amfi`, patch 16): the 21 workbooks took about 13 s in every stage and in breadth and rotation-sets;
+  the parsed frame is kept in `<nse>/.finlit_cache/amfi-lists.pkl` until a list changes.
+- **An unchanged NSE reference list is not written again** (`fetch.fetch_refs`, patch 17): rewriting it changed its modification time on every run,
+  which the job's signature and the panel cache's key count, so a run after a finished one built everything again for the same data, and the next
+  breadth run rebuilt the panel itself.
+
+**Stage records.** Each stage (`feed`, `fetch: NSE's archive (at most N min)`, `build`, `build: panel`, `build: prepare`, `build: score k of 4`,
+`build: merge`, `check and publish`, `sectors view`) is printed to the job log (`stage: ...`) and written as the run's record while it runs
+(`/api/mf/status`, `run:refresh-sectors`: `{"status": "running", "stage": ..., "stages": [the finished ones with their seconds], "seconds": ...}`), like
+breadth's (#1484). The result replaces it and carries `stages` with every stage's seconds; a run stopped by the limit keeps the stage it was in, and a
+failure inside a stage names it in the reason. **Resume** (section 13) is unchanged and now visible: a re-run on the same price files reports only the
+stages it still runs (`score 2 of 4`, ...), the kept parts are not run again.
+
+No limit, schedule, retry, weight or window was changed: the 90 minutes stand, the run now needs about a quarter of them on this measurement.
+Tests: `tests/test_sector_job_stages.py` (the old scan as the reference for `canonical`, a stage-timing guard on the per-stock lookup, the stage notes
+and the stopped run's record, resume keeping its stages, the download budget, the AMFI cache, the unchanged reference list) and
+`finlit_technicals/tests/test_staged_equals_single_run.py` (the stages reported by a stopped and a continued run).
+

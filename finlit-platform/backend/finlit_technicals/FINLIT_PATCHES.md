@@ -74,3 +74,14 @@ importing the package would pull in numpy and pandas, which the website process 
 run from 29 Nov 2026 read the relay as "did not reach NSE" while the httpx clients (eod-candles, the company brief) went through. A 403 that did not
 come through the relay is now a failed attempt with its reason (`relay_note`), never NSE's answer; `finlit/sector_job.py` shows the reason in the run's
 status. Test: `tests/test_sector_job.py::test_the_relay_request_carries_a_browser_user_agent_and_a_refusal_in_front_of_the_relay_is_not_nses_answer`.
+
+## The sector build inside its time limit (12 Dec 2026)
+
+15. `peers.py` `PeerDB.canonical_index` and `api.py` `canonical`: the symbol as the peer lists spell it is one dictionary lookup (built once per list
+    file; the first spelling in list order wins, as in the scan it replaces). The scan ran about 400 million times a night and was most of the build's
+    time (docs/SECTORS.md, section 16). Test: `tests/test_sector_job_stages.py` (the old scan is the reference).
+16. `universe.py` `load_amfi`: the parsed AMFI lists are kept in `<nse>/.finlit_cache/amfi-lists.pkl`, keyed on every list's name, size and time, and
+    read back unchanged; a missing, stale or unreadable cache is parsed again, and a folder that cannot be written is parsed every time as before.
+17. `fetch.py` `fetch_refs`: a reference list that NSE sends unchanged is not written again (its time stays, so the job's signature and the panel cache
+    stay valid). `staged.py` `run_staged(..., on_stage=)`: told each stage as it starts, so the job records it.
+
