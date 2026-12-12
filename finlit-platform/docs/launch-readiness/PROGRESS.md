@@ -20,6 +20,51 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - **Analytics (section 7), as first noted:** the same decision as `docs/search-growth/FOUNDER-STEPS.md` step 3 (recommended: FinLit's own cookie-free counter). Decide it once for both.
 - **Mumbai move (sections 0 and 4):** shared with the search-growth plan (Phase 4). One plan document covers both.
 
+## Re-checked on 12 Dec 2026 (live `9693252` and `main`; asked by Pranjal Jain with the search re-audit, `docs/search-growth/AUDIT-2026-12-12.md`)
+**Done since 27 Nov, recorded now:**
+- `/favicon.ico` answers 200 (#1044, 28 Nov).
+- The FAQ page `/faq` answers 200. Whether it covers the "top 20" questions was not checked.
+- The feedback tab ("Raise a Query" and "Share feedback") is on every page (#1414). Queries are e-mailed; feedback is stored.
+- `pip-audit`, `npm audit`, `bandit` and `gitleaks` (over the full history) run on every change in `.github/workflows/platform-security.yml`. Only the OWASP ZAP scan is missing.
+- Gatus is running (5 checks, `/api/status/public`), and it e-mails through Resend.
+- The origin is locked to Cloudflare: a direct request to the server's IP times out.
+- The domain has transfer and update locks (RDAP); it expires on 15 Aug 2027. Auto-renew is not visible from outside.
+
+**Corrections to the lines below:**
+- **Backups are not yet in another region.** The off-server copy (#1465) goes to a server reached on a private address (`BACKUP_REMOTE=ubuntu@10.0.0.x:…`), so it is in the same AWS network and region (Sydney) as the live server. That protects against losing the server or its disk, but not the region. A copy in another region and the monthly restore test are still missing.
+- **The privacy notice states things that are no longer true** (`frontend/src/pages/Legal.tsx` lines 22–23):
+  - it names Render, Neon and MongoDB Atlas and "mainly in Singapore" (the site runs on AWS in Sydney behind Cloudflare);
+  - it says "the backups we take ourselves are encrypted", but `deploy/aws/backup*.sh` has no encryption step.
+  These go to the lawyer with the DPDP draft. Until then, the facts must not be overstated.
+- **One-click unsubscribe:** the mails sent through `finlit/mailer.py` carry both headers. Five member mails sent through `auth/mailer.py` have neither:
+  - digest;
+  - alert engine;
+  - screens;
+  - basket log;
+  - the MF score history mail.
+- **Uptime:** the outside check `platform-uptime.yml` is set for every 5 minutes, but it ran 17 times between 5 and 12 Dec (GitHub throttles scheduled runs). No alert reaches a phone yet.
+- **Job alert mails:** the owner said no on 19 Nov (`jobs/alerts.py`), because Resend allowed about 100 mails a day. SES now allows 50,000 a day, so the question is whether to change that decision.
+- **New since 27 Nov, which this checklist must now cover:**
+  - the new public pages (Learn, News Journal, Global Desk sources and methodology, blog, calculators): accessibility, legal review and edge-cache decisions;
+  - the new mail types (basket alerts, the Console "Personal note", Global Desk alerts and digests);
+  - the GitHub "offload" workflows and the backup server as processors and locations in the privacy notice;
+  - the backup server itself: 2-step login, a place on the owner list, disk alerts;
+  - the data licence moving from FinEdge (ends 20 Dec 2026) to the FinLit Data platform's own sources.
+- **Soft 404s:** `/legal/<anything>` answers 200 with "We cannot find that page". So `/legal/refund` looks present to a quick check, but there is no refund page. Fixed in search stage S2.
+
+## Pipeline (12 Dec 2026): the Claude items in this order, one task and one pull request each
+- [ ] L1. Backups in another region:
+  - the upload code (an S3 bucket in another region with versioning, or a second server in another region), switched off until the founder's bucket and key exist;
+  - plus the monthly restore-test script (newest dump into a scratch database, row counts compared, the result in the admin console).
+- [ ] L2. One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) on the five member mails sent through `auth/mailer.py`, and a test that every non-transactional mail carries them.
+- [ ] L3. Drafts for the lawyer: the privacy notice in DPDP shape and with today's facts (hosting, locations, processors, encryption), and the terms with the paid-plan terms. The live text changes only after the lawyer's read.
+- [ ] L4. Two plan documents: the incident plan (one page: CERT-In within 6 hours, DPDP from May 2027) and the Mumbai migration plan (zero downtime, Sydney kept 1 week; also logs kept 180 days in India).
+- [ ] L5. Accessibility: axe-core on the 15 main pages (light and dark, desktop and phone), with the findings fixed, one pull request per page group.
+- [ ] L6. Error tracking with no personal data, plus a daily "errors today" mail; and real-user Core Web Vitals (first-party, CSP-safe) in the admin console. The latter also measures search stage S6 on real visitors.
+- [ ] L7. Edge caching of public HTML at Cloudflare for a few minutes. Only for answers marked `public`, and only for requests without the session cookie (the 11 Dec rule).
+- [ ] L8. Server alerts that reach a person: memory as well as disk, by e-mail; the chrony step for the founder; and an outside monitor that really runs every few minutes.
+- [ ] L9. Data checks: 20 random companies a day against a second source; an end-to-end splits and bonuses test; "last updated" consistent on every number block.
+
 ## The 6 that matter most (CHECKLIST section 0)
 - [ ] 1. SEBI check before charging for any paid plan (founder + lawyer)
 - [ ] 2. Offsite backups (founder: S3 bucket in another region + access key in `.env.aws`; Claude: upload in `backup.sh` + restore test)
@@ -33,8 +78,8 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - [ ] Offsite backup: the `backup.sh` upload code, tested, switched off until the bucket and key exist; plus a monthly restore-test script
   - 11 Dec 2026 (the owner's disk request): the copy to **another server** over SSH is built (`deploy/aws/backup-offsite.sh`, `deploy.sh offsite`, hourly from `auto-deploy.sh`, off until `BACKUP_REMOTE` is set; the live server then keeps only the newest 2 dumps). Still open here: the S3 copy in another region and the monthly restore test.
 - [ ] Incident response plan, one page (CERT-In report within 6 hours; DPDP Board and users from May 2027)
-- [ ] `/favicon.ico`
-- [ ] Dependency audit (npm audit, pip-audit) + secret scan of history; OWASP ZAP baseline scan
+- [x] `/favicon.ico` (#1044, 28 Nov 2026; checked live 12 Dec)
+- [ ] Dependency audit (npm audit, pip-audit) + secret scan of history; OWASP ZAP baseline scan. The audits and the history scan run in CI (`platform-security.yml`); only ZAP is open.
 - [ ] Accessibility: axe-core on the 15 main pages, light/dark, desktop/phone; fix findings (one PR per page group)
 - [ ] One-click unsubscribe (`List-Unsubscribe` + `List-Unsubscribe-Post`) on every non-transactional mail; check opt-outs are honoured within 2 days
 - [ ] Server alert at 80% disk or memory; the clock-sync step (chrony to NIC/NPL) for the founder
@@ -43,7 +88,7 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - [ ] Daily data cross-check (20 random companies against a second source, alert on a mismatch)
 - [ ] "Last updated" consistent on every number block
 - [ ] Corporate actions test (splits, bonuses)
-- [ ] Help and FAQ page (top 20 questions); "Send feedback" (check what exists: tasks #53/#56/#90/#214 built feedback and query buttons)
+- [x] Help and FAQ page (top 20 questions); "Send feedback" (check what exists: tasks #53/#56/#90/#214 built feedback and query buttons). Live on 12 Dec: `/faq` and the feedback tab on every page (#1414). The "top 20" coverage is left for the team to check.
 - [ ] Error tracking (no personal data) + a daily "errors today" mail
 - [ ] Real-user Core Web Vitals (first-party, CSP-safe) in the admin console; load test at 10× expected traffic before launch
 - [ ] Drafts for the lawyer: privacy notice to DPDP shape (by 13 May 2027), terms with the paid-plan terms
@@ -65,6 +110,10 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 ## Session log
 - **27 Nov 2026:** CHECKLIST.md kept word for word, and this file created with what the repository already shows. Pointer added to `finlit-platform/CLAUDE.md`. No item has been built yet.
 
+- **12 Dec 2026:**
+  - Re-checked every line against the live site and the code (the section "Re-checked on 12 Dec 2026" above).
+  - Ticked what is done, corrected what changed, and wrote the ordered pipeline L1–L9.
+
 ## Next step
-- The Mumbai migration plan document (it serves sections 0, 3 and 4 of the checklist and the search-growth speed phase), then the offsite-backup code.
-- Search growth Phase 1 (company pages) is in progress in its own pull request; one task at a time.
+- L1 (backups in another region and the restore test), as its own task and pull request. Then L2 onwards, in order.
+- Waiting on the founder: the list below, plus the job-alert mail decision asked again.

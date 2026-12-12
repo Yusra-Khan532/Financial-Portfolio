@@ -4,6 +4,62 @@
 
 *Delivery note (27 Nov 2026): MASTER-PROMPT.md says the founder merges with "Create a merge commit". `finlit-platform/CLAUDE.md` (newer, and it wins) says work arrives as a pull request on this repository, squash-merged once every check passes. "Decide, do not ask" (owner, 18 Nov 2026) applies here as well.*
 
+## Pipeline (re-audit of 12 Dec 2026): do the stages in this order
+*Pranjal Jain asked on 12 Dec 2026 for the analysis to be done again after the new logo, the design-pack pages and the moved addresses, and for a pipeline that carries the work through. The findings and their evidence are in `AUDIT-2026-12-12.md`.*
+
+**Rules for every stage:**
+- One stage is one task on the workspace and one pull request, done start to finish (`finlit-platform/CLAUDE.md`, `docs/TASK-PROMPT.md`). A stage too big for one review may be split into numbered parts, each its own pull request.
+- Each stage starts with `cd finlit-platform/backend && .venv/bin/python scripts/seo_audit.py` on the live site (the "before"), and ends with the same run after its deploy (the "after"), both written here.
+- The stage's lines in `tests/test_seo_pipeline.py` (the known-gap lists) are emptied in the same pull request, so the guard then stops the problem coming back.
+- The brief's rules hold throughout: describe, never advise; the same content for people and bots; no thin pages at scale; every number dated and sourced; no job stopped or weakened; Core Web Vitals never made worse.
+
+**The automatic parts:**
+- `backend/scripts/seo_audit.py`: the live audit; run it before and after each stage, and after any redesign, logo change or page move.
+- `.github/workflows/seo-audit.yml`: the same audit every Monday, on GitHub's machines, with the report in the run's summary. Read it in the weekly check.
+- `backend/tests/test_seo_pipeline.py`: CI guards for what the redesign broke without anyone noticing:
+  - every logo or share image named in the crawler HTML exists and is from the current logo pack;
+  - llms.txt names nothing retired;
+  - no new page type ships with a generic, duplicate head;
+  - no address moves to a page that search cannot index.
+
+**The stages:**
+- [x] **S0. Re-audit and the pipeline** (12 Dec 2026, this pull request): the audit document, the audit script, the weekly workflow, the CI guard, the stages below, and the launch-readiness re-check.
+- [ ] **S1. Brand and wording in search and sharing.**
+  - A new share image (1200×630) built from the 6 Dec pack's own lockup with `frontend/scripts/make-share-images.py`: placed as given, never stretched, recoloured or boxed, like the blog's share pictures. Give it a new file name, so WhatsApp, LinkedIn and X fetch it afresh.
+  - The Article, NewsArticle and blog publisher logos moved to the pack's lockup PNG.
+  - The retired names removed from `llms.txt` (FinLit IQ, Silver).
+  - The blog's "before you buy any gold or silver ETF" lines read against "describe, never advise".
+  - CLAUDE.md's logo paragraph updated.
+  - Done when the audit shows no `brand` or `llms.txt` problem, and a shared link previews the new logo (LinkedIn Post Inspector, a WhatsApp message to oneself).
+- [ ] **S2. Duplicates and soft 404s.**
+  - Industry pages (`/sectors/<slug>`), ETF pages (`/etfs/<symbol>`), superinvestor pages and IPO pages get their own head from stored data: the name in the title, 2–3 real dated figures in the description, their own H1 and a short facts lead.
+  - Made-up values in sectors, ETFs, superinvestors, IPOs, Prism, timeline, blog and legal answer a real 404.
+  - `/prism/<symbol>` (plan-gated) and `/timeline/<symbol>` are either noindexed or given their own content; decide in the stage and record why.
+  - The indexable ones are added to the sitemap.
+  - Done when the audit shows no `duplicates` or `soft404` problem.
+- [ ] **S3. Company pages for every company** (the biggest lever).
+  - Today only 15–22% of company pages (6 and 9 of 40 in two random samples) carry the facts block, because the crawler text needs a stored report and most companies have none until someone opens them.
+  - Build the facts for every company: either from the stored tables the report itself is made from, or with a light supervisor job that prepares the stored summary for every company (read `docs/JOBS.md` first; jobs never stop).
+  - Then Phase 1 part 2 (the React report shows the same answer and questions), the ISIN in JSON-LD, and the next results date.
+  - Done when at least 38 of 40 random company pages carry the facts block and the rest say why.
+- [ ] **S4. Real `lastmod`, IndexNow and a sitemap index**, as designed under Phase 0 below. It reuses S3's facts, so it comes after S3. Done when fewer than 10% of `lastmod` dates are the same day, and IndexNow accepts the changed addresses.
+- [ ] **S5. Each page's own text first, the shared block shorter** (likely 3 parts: hubs, tools, shared block).
+  - Every public page opens with a 40–60 word answer, what is on it and live examples (M2 hubs: screener, research reports, funds, sectors, calculators).
+  - The tool page template with `WebApplication` JSON-LD, `/dcf-calculator` (301 from `/dcf`), a `/calculators` hub, a `/methodology` hub, and a real crawler page for `/mcp`.
+  - Done when no public page has fewer than 120 words of its own in the audit.
+- [ ] **S6. Speed.**
+  - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
+  - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
+  - Done when home is under 2.5 s, the company page makes 60 requests or fewer (then 30) and layout shift is under 0.1.
+- [ ] **S7. Launch readiness, the Claude part.** Its own ordered list is in `docs/launch-readiness/PROGRESS.md` ("Pipeline").
+- [ ] **S8. The founder and team part:**
+  - trust facts (Phase 3);
+  - the `app.` decision;
+  - the lawyer's read for M3 and the per-company DCF link;
+  - outreach (M4–M7);
+  - the monthly AI panel (M9);
+  - the Mumbai move.
+
 ## Phase 0 measurement
 - [x] Search Console verified (domain) + sitemap submitted. The founder's browser assistant did it on 27 Nov 2026 (`BROWSER-PROMPTS.md` prompt 1):
   - Domain property `finlitventures.com`, verified through Cloudflare ("Domain name provider"). The `google-site-verification` TXT record at `@` must be kept.
@@ -117,6 +173,20 @@
   - Speed: home LCP 3.7 s (simulated mid-range phone); the company page makes 139 requests.
   - AI citations: not measured yet.
 - 27 Nov 2026, Bing AI Performance (last 3 months): 0 citations, 0 cited pages, no grounding queries. This is the baseline.
+- 12 Dec 2026 (re-audit, live `9693252`, `AUDIT-2026-12-12.md`):
+  - Sitemap: 8,947 addresses (5,829 companies, 1,728 funds, 1,262 glossary terms); 8,928 lastmod dates are "today".
+  - Company pages: 6 and 9 of 40 random ones (two samples) carry the facts block. With the block, about 685 words of their own; without it, about 43.
+  - Other pages: 2–70 words of their own each, beside a shared block of about 1,250 words.
+  - Old logo artwork: the share image on 73 of 77 pages.
+  - Duplicate generic heads: industry, ETF, superinvestor, timeline and Prism pages.
+  - 8 kinds of made-up address answer 200.
+  - Speed (lab, Pixel 5 profile, 4× CPU, 150 ms, 1.6 Mbps):
+    - home: main content after 4.5 s, 81 requests, 3.1 MB;
+    - `/stocks/TCS`: 9.4 s, 184 requests, 1.6 MB, layout shift 0.23;
+    - `/sip-calculator`: 3.0–4.2 s;
+    - glossary term: 5.2 s;
+    - `/sectors`: 3.7–4.8 s.
+  - Search Console and Bing numbers: not read this time (the founder's accounts).
 ## Founder facts (given by the owner, 27 Nov 2026; use them, never guess)
 - **Founder's full name:** Nishant Jain (the same founder the site's Organization JSON-LD already names).
 - **Founded:** December 2026. Profiles may say "2026". `foundingDate` in JSON-LD only from 1 Dec 2026, so structured data never shows a date in the future.
@@ -163,9 +233,13 @@
   - New public pages: the Learn hub `/learn` and the Phase 1 docs under `/learn/sectors/...` (the 10-sub-industry pilot with the industries, sectors and macro maps above it) and `/learn/economy/...` (15 economy docs). `/learn` is classified PUBLIC in `seo.py`.
   - Crawler HTML for each published doc (`seo.render_learn_doc`, called from `learn/site.py`): its title and description, the free sections only (title, one-line answer, text), the disclaimer, and `Article` plus `FAQPage` JSON-LD; a single-child sub-industry answers 301 to its industry; an unpublished address answers 404; nothing when the `learn_docs` switch is off.
   - The sitemap lists every published doc (weekly, 0.7). Locked sections never reach the crawler HTML (the same rules as signed-out readers).
+- **12 Dec 2026, re-audit (S0), asked by Pranjal Jain:**
+  - Measured the live site again after the logo pack, the design-pack pages and the moved addresses (`AUDIT-2026-12-12.md`).
+  - Built the audit script, the weekly audit workflow and the CI guard.
+  - Wrote the pipeline above.
+  - Re-checked launch readiness: its PROGRESS.md was corrected and got its own pipeline.
+  - The identity pull request (M1 + M8) merged on 28 Nov (#1037); its live checks pass in the audit (Organization JSON-LD, robots.txt).
 ## Next step
-1. The identity pull request (M1 + M8): after it merges and deploys, check the home page JSON-LD, the About page, robots.txt and the footer email live.
-2. IndexNow + real lastmod, as designed under Phase 0 (one pull request; read docs/JOBS.md section 11 first).
-3. Phase 1 part 2: the same answer and questions block in the React company report (people and crawlers read the same text).
-4. The ISIN in company JSON-LD (Phase 1 follow-up).
-5. When the owner sends the GA4 Measurement ID: analytics step 2 (consent banner + GA4 after consent).
+1. The first unchecked stage of the pipeline at the top of this file (S1, brand and wording in search and sharing), as its own task and pull request.
+2. When the owner sends the GA4 Measurement ID: analytics step 2 (consent banner + GA4 after consent).
+3. The founder: read Search Console's "Pages" report (indexed and not indexed, with the reasons) and Bing's AI Performance once, and paste both here as the 12 Dec baseline.

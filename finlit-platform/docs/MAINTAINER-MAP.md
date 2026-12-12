@@ -234,6 +234,7 @@ Memory is the recurring fault (`docs/ops/MEMORY-AND-503.md`).
 | `platform-security.yml` | pip-audit, npm audit, bandit (`backend/finlit` only), gitleaks |
 | `platform-smoke.yml` | `scripts/smoke.sh` against the live site every 6 hours |
 | `platform-image.yml` | Builds the server image |
+| `seo-audit.yml` | `backend/scripts/seo_audit.py` against the live site every Monday and on demand: what Google and AI crawlers receive (heads, crawler text, logos, duplicates, soft 404s, moved pages, sitemap). Reports only; the stages it feeds are in `docs/search-growth/PROGRESS.md` "Pipeline" |
 
 Before a push: `bash scripts/preflight.sh`.
 
