@@ -15,7 +15,7 @@ import { FiveFigures, moneySub, type TileMoney } from "./Frame";
 import { calState, weekOf, WeekBody, type WeekData } from "./Week";
 import { AlertsBody, AlertsFolded } from "./Alerts";
 import { placeLine } from "../../../lib/fdGlobal";
-import { RETRY_MS, WAIT_MS } from "../../../lib/resultsCalendar";
+import { RETRY_MS, WAIT_MS, againOnError } from "../../../lib/resultsCalendar";
 import type { GmRow } from "../GlobalMarkets";
 
 vi.mock("../../../lib/auth", async (orig) => ({ ...(await orig<typeof import("../../../lib/auth")>()),
@@ -75,7 +75,9 @@ describe("(2) the results panels never stay on Loading", () => {
     expect(week).toMatch(/\{ timeoutMs: WAIT_MS \}/);
     expect(week).toMatch(/from = d\?\.from \?\? wf/);                      // the calendar does not wait for the week's filings
     expect(cal).toMatch(/AbortSignal\.timeout\(WAIT_MS\)/);
-    expect(cal).toMatch(/refetchInterval: \(q\) => \(q\.state\.status === "error" \? RETRY_MS : false\)/);
+    expect(cal).toMatch(/refetchInterval: againOnError/);
+    expect(againOnError({ state: { status: "error" } })).toBe(RETRY_MS);
+    expect(againOnError({ state: { status: "success" } })).toBe(false);
   });
 });
 
@@ -134,7 +136,7 @@ describe("(2) a slow or failed filings answer never hides the results", () => {
     cleanup();
     render(<MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true, mineState: "failed" }} watch={new Set()} /></MemoryRouter>);
     expect(screen.getByText("Sva India Ltd")).toBeTruthy();
-    expect(screen.getAllByText("Your week could not be loaded. Try again in a moment.")).toHaveLength(2);
+    expect(screen.getAllByText("Your week's filings could not be loaded just now. This tries again by itself every 30 seconds.")).toHaveLength(2);
     expect(screen.getByText(/Your companies' results dates could not be loaded just now/)).toBeTruthy();
   });
 });

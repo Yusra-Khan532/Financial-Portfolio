@@ -260,3 +260,17 @@ describe("In your portfolio strip and Dashboard tile (task #551)", () => {
     expect(screen.getByRole("link", { name: "Open the summary →" }).getAttribute("href")).toBe("/mf-portfolio#ai-summary");
   });
 });
+
+describe("AI summary card keeps its tabs after a failure (task #616 rework 2)", () => {
+  it("a tab whose answer fails leaves the other tabs in place, so the member can switch back", async () => {
+    st.reply = (p: string) => { if (p.includes("kind=eq")) throw new Error("503 busy"); return { ...SUMMARY, kind: "mf", tabs: ["combined", "mf", "eq"] }; };
+    wrap(<AiSummaryCard start="mf" />);
+    await screen.findByText(SUMMARY.headline!);
+    await act(async () => { fireEvent.click(screen.getByRole("tab", { name: "Stocks" })); });
+    await waitFor(() => expect(st.gets).toContain("/api/me/portfolio-summary?kind=eq"));
+    await waitFor(() => expect(screen.queryByText(SUMMARY.headline!)).toBeNull());
+    expect([...card().querySelectorAll("[role=tab]")].map((t) => t.textContent)).toEqual(["Overall", "Mutual funds", "Stocks"]);
+    await act(async () => { fireEvent.click(screen.getByRole("tab", { name: "Mutual funds" })); });
+    await screen.findByText(SUMMARY.headline!);
+  });
+});

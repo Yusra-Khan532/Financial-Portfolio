@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiSend } from "../../../lib/api";
-import { WAIT_MS, useResultsCalendar } from "../../../lib/resultsCalendar";
+import { WAIT_MS, againOnError, retryQuick, useResultsCalendar } from "../../../lib/resultsCalendar";
 import { addDays } from "../../../lib/qresults";
 import { istToday } from "../../../lib/dashboard";
 import { Icon } from "../../../lib/icons";
@@ -33,7 +33,7 @@ export function calState(q: { isError: boolean; isFetching: boolean; data?: unkn
  *  11 Dec found both stuck). Each request stops after 20 s and says so. */
 export function useWeek(symbols: readonly string[]): WeekData {
   const key = [...symbols].sort();
-  const q = useQuery({ queryKey: ["week-ahead", key.join(",")], staleTime: 10 * 60_000, retry: 1,
+  const q = useQuery({ queryKey: ["week-ahead", key.join(",")], staleTime: 10 * 60_000, retry: retryQuick, refetchInterval: againOnError,
     queryFn: () => apiSend<WeekAnswer>("POST", "/api/me/week-ahead", { symbols: key.slice(0, 600) }, { timeoutMs: WAIT_MS }) });
   const d = q.data, [wf, wt] = weekOf(istToday()), from = d?.from ?? wf, to = d?.to ?? wt;
   const mine = useResultsCalendar(from, to, key.slice(0, 500), key.length > 0);
@@ -149,7 +149,7 @@ function Waiting({ p, icon, title, w }: { p: string; icon: "users" | "book"; tit
   return (
     <section className="fd-wp" data-p={p} aria-label={title}>
       <Head icon={icon} title={title} sub="From your companies' exchange filings" />
-      <p className="fd-wnone">{w.loading ? "Loading your week…" : "Your week could not be loaded. Try again in a moment."}</p>
+      <p className="fd-wnone">{w.loading ? "Loading your week…" : "Your week's filings could not be loaded just now. This tries again by itself every 30 seconds."}</p>
     </section>
   );
 }

@@ -165,9 +165,26 @@ export const setCsrf = (t: string | null) => { csrf = t; };
 /** The current CSRF token, for the few requests that cannot go through apiSend (the streamed Ask FinLit AI answer). */
 export const csrfToken = () => csrf;
 
+/** Task #616 rework 2 (live check of 12 Dec 2026): a signed-in page sent its first POST (the week's filings, the money periods) before GET /api/auth/me
+ *  had answered, so it went without the token and the server said 403 bad_csrf; the retry a second later worked. While the session is being read
+ *  (the auth provider marks it, during its render, before any page effect can send), a state-changing request waits for it, at most SESSION_WAIT_MS. */
+export const SESSION_WAIT_MS = 10_000;
+let sessionWait: Promise<void> | null = null, sessionDone: (() => void) | null = null;
+export function sessionReading(on: boolean): void {
+  if (on && !sessionWait) sessionWait = new Promise<void>((r) => { sessionDone = r; });
+  if (!on && sessionDone) { const done = sessionDone; sessionWait = null; sessionDone = null; done(); }
+}
+async function tokenFirst(): Promise<void> {
+  if (csrf || !sessionWait) return;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([sessionWait, new Promise<void>((r) => { timer = setTimeout(r, SESSION_WAIT_MS); })]);
+  clearTimeout(timer);
+}
+
 /** POST/PUT/PATCH/DELETE with the session cookie and CSRF header. `opts.timeoutMs` (task #616 rework): give up after that long, so a page can say the
  *  answer did not come instead of waiting for ever; without it, no limit, as before. */
 export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | "PATCH" | "DELETE", path: string, body?: unknown, opts?: { timeoutMs?: number }): Promise<T> {
+  await tokenFirst();
   const headers: Record<string, string> = { Accept: "application/json", ...viewAsHeader() };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (csrf) headers["X-CSRF-Token"] = csrf;
