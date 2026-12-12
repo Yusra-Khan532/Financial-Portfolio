@@ -158,7 +158,7 @@ WORLD_LANES: Tuple[Lane, ...] = (
     Lane("world_stories", "Global Desk: stories (clustering)", ("world-cluster",), 1.0, 3.0,
          "the last item placed in a story or checked by the clusterer (news_items)", "Story clusters", "every hour", fact="world_stories_placed"),
     Lane("world_tags", "Global Desk: story impact tags", ("world-tag",), 1.0, 3.0,
-         "the last run of the story tagger (world_meta)", "Driver tags", "every hour", fact="world_tags_run"),
+         "the last run of the story tagger (world_meta)", "Driver labels", "every hour", fact="world_tags_run"),
     Lane("world_events", "Global Desk: impact engine v2 (event types, gate, cards)", ("world-classify",), 1.0, 3.0,
          "the last run of the impact engine v2 (world_meta)", "Event types", "every hour", fact="world_classify_run"),
     Lane("world_gauges", "Global Desk: FinLit gauges", ("world-gauges",), 3.0, 6.0,

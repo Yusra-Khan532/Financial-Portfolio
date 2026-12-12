@@ -97,7 +97,7 @@ export function McxCommodities() {
             : groups.map((g) => (
               <div key={g.key} className="mcx-grp">
                 <h4 className="mcx-gh">{g.label}</h4>
-                <div className="mk-tw"><table className="pm-t mk-stack mcx-t">
+                <div className="mk-tw"><table data-pin-head className="pm-t mk-stack mcx-t">
                   <thead><tr><th scope="col">Commodity</th><th scope="col" className="n">Price</th><th scope="col" className="n">Day change</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Chart</span></th></tr></thead>
                   <tbody>{g.items.map((i) => <Row key={i.code} i={i} on={code === i.code} show={(c) => setCode(c === code ? null : c)} />)}</tbody>
                 </table></div>

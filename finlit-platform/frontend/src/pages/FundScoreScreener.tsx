@@ -128,7 +128,7 @@ function Screener() {
               <button type="button" className="btn sm" disabled={compareCodes.length < 2} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>
             </span>
           </div>
-            <HScroll className="scr-tw" label="results table"><table className="mf-table mfu-table scr-t sx-t">
+            <HScroll className="scr-tw" label="results table"><table data-pin-head className="mf-table mfu-table scr-t sx-t">
               <caption className="sr-only">Funds with their Mutual Fund Score</caption>
               <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", <>Score<OwnModelMark /></>)}{th("perf", "Performance")}{th("risk", "Risk")}{th("cost", "Cost")}{th("quality", "Quality")}{th("category", "Category", false)}{th("plan", "Plan", false)}{th("aum", "AUM ₹ Cr")}{th("age", "Age")}{th("ter", "Expense %")}{th("r1y", "1Y %")}{th("r3y", "3Y %")}{th("r5y", "5Y %")}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
               <tbody>{(list.data?.items || []).map((it, i) => (

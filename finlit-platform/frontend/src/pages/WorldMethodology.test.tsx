@@ -20,7 +20,7 @@ const M: Methodology = {
       status: "fresh", actual: "11 Dec 00:40 IST", lag: 0.1, lagUnit: "hours", detail: "" },
     { key: "world_calendar", lane: "Economic calendar", label: "", promise: "daily", freshH: 24, staleH: 30, basis: "", jobs: ["world-calendar"],
       status: "stale", actual: "10 Dec 05:00 IST", lag: null, lagUnit: null, detail: "Nasdaq economic calendar has not given a good read yet (HTTP 403 from api.nasdaq.com)" },
-    { key: "world_tags", lane: "Driver tags", label: "", promise: "every hour", freshH: 1, staleH: 3, basis: "", jobs: ["world-tag"],
+    { key: "world_tags", lane: "Driver labels", label: "", promise: "every hour", freshH: 1, staleH: 3, basis: "", jobs: ["world-tag"],
       status: null, actual: null, lag: null, lagUnit: null, detail: "" },
   ] },
   gold: {
@@ -57,8 +57,8 @@ describe("Methodology and corrections page (task #637)", () => {
     show();
     expect(await screen.findByRole("heading", { level: 1, name: "Methodology and corrections" })).toBeTruthy();
     const how = (await screen.findByRole("heading", { level: 2, name: "How the desk works" })).closest("section")!;
-    for (const h of ["A story", "Its tags", "Its link to India"]) expect(within(how).getByRole("heading", { level: 3, name: h })).toBeTruthy();
-    expect(within(how).getByText(/No AI decides a tag/)).toBeTruthy();
+    for (const h of ["A story", "Its driver labels", "Its link to India"]) expect(within(how).getByRole("heading", { level: 3, name: h })).toBeTruthy();
+    expect(within(how).getByText(/No AI decides a label/)).toBeTruthy();
     expect(within(how).getByRole("link", { name: "driver library" }).getAttribute("href")).toBe("/world/drivers");
   });
 
@@ -83,10 +83,10 @@ describe("Methodology and corrections page (task #637)", () => {
     const g = (await screen.findByRole("heading", { level: 2, name: /the gold set/ })).closest("section")!;
     expect(within(g).getByText(/Measured in FinLit's build checks on 10 Dec 2026 · N = 300 stories · gold set 2026-12-10.1/)).toBeTruthy();
     expect(within(g).getByText(/taxonomy 27:c25da8d5/)).toBeTruthy();
-    const d = within(g).getByRole("heading", { level: 3, name: "Driver tags" }).closest("article")!;
+    const d = within(g).getByRole("heading", { level: 3, name: "Driver labels" }).closest("article")!;
     expect(within(d).getByText("95.1%")).toBeTruthy();
     expect(within(d).getByText("88.7%")).toBeTruthy();
-    expect(within(d).getByText(/173 right, 9 extra, 22 missed tags/)).toBeTruthy();
+    expect(within(d).getByText(/173 right, 9 extra, 22 missed labels/)).toBeTruthy();
     expect(within(d).getByText(/The build fails under 93.0% precision or 86.0% recall/)).toBeTruthy();
     expect(within(g).getByText(/not by a person/)).toBeTruthy();
     expect(within(g).getByText(/task #592: 188 · task #637: 112/)).toBeTruthy();

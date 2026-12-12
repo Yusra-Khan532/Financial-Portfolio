@@ -211,7 +211,7 @@ export function DealsView({ active = true }: { active?: boolean }) {
           {f.period === "1d" && cov?.last_day ? <button type="button" className="ia-btn" onClick={() => set({ period: "custom", from: cov.last_day!, to: cov.last_day! })}>Show {dayIn(cov.last_day)}, the latest day held</button>
             : (chips.length > 0 || f.side !== "all" || f.kind !== "all") && <button type="button" className="ia-btn" onClick={() => set({ ...NO_FILTERS, period: f.period, from: f.from, to: f.to })}>Clear the filters</button>}</div> : <>
           <div className="card ia-tw p4-iatw bbd-tw">
-            <table className="ia-t p4-iat bbd-t">
+            <table data-pin-head className="ia-t p4-iat bbd-t">
               <caption className="sr-only">{short ? "Short-selling reports" : "Deals"} matching the filters, sorted by {sortName}, {order}</caption>
               <thead><tr>{cols.map((c) => <th key={c.l} scope="col" className={c.c} aria-sort={c.k && f.sort === c.k ? (f.dir === "asc" ? "ascending" : "descending") : c.k ? "none" : undefined}>
                 {c.k ? <button type="button" onClick={() => onSort(c.k!)}>{c.l}{f.sort === c.k ? (f.dir === "asc" ? " ▲" : " ▼") : ""}</button> : c.l}</th>)}</tr></thead>

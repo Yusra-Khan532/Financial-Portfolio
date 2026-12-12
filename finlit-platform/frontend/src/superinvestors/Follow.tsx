@@ -47,7 +47,7 @@ export function YourStocks() {
         : q.isError ? <p className="formerr" role="alert">Your stocks could not be checked ({q.error.status || "network"}). Please try again in a moment.</p>
         : q.data.empty ? <p className="si-empty">Add stocks to your <Link to="/holdings">portfolio</Link> or a <Link to="/watchlist">watchlist</Link> to see who else holds them.</p>
         : <div className="si-scroll" tabIndex={0} role="region" aria-label="Your stocks they hold, scrolls sideways">
-          <table className="si-t sx-t">
+          <table data-pin-head className="si-t sx-t">
             <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><th scope="col">FinLit Prism</th><th scope="col" className="n">1-year move</th></tr></thead>
             <tbody>{q.data.rows.map((r) => (
               <tr key={r.symbol}>

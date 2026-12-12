@@ -36,7 +36,7 @@ export function benchmarkLine(key: string, b: BenchmarkDetail) {
   const what = `${scope} ${ratio} ${b.method === "reported benchmark" ? "benchmark" : "median"}`;
   const value = b.value == null ? "not available" : `${nf(b.value, 2)}×`;
   const cover = b.positiveCount != null && b.universeCount != null ? ` From ${b.positiveCount} positive multiples; ${b.observedCount ?? "—"} of ${b.universeCount} peer records available${b.partial ? " (partial coverage, not a complete peer-group median)" : ""}.` : "";
-  const extra = b.scope === "sector" ? " The provider does not specify its statement basis, valuation date or aggregation method." : "";
+  const extra = b.scope === "sector" ? " The data source does not state its statement basis, valuation date or aggregation method." : "";
   return { what, value, src: `${b.provider}${b.method ? `, ${b.method}` : ""}${b.asOf ? `, as of ${dateIN(b.asOf)}` : ""}.`, more: cover + extra };
 }
 

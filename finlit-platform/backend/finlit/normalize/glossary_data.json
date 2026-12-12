@@ -837,7 +837,7 @@
    "formula": "Asset turnover = Revenue ÷ Average total assets",
    "id": "asset-turnover",
    "letter": "A",
-   "finlit": "FinLit uses the provider's figure, or revenue ÷ year-end total assets when none is sent; not the average of two years.",
+   "finlit": "FinLit uses the reported figure, or revenue ÷ year-end total assets when none is reported; not the average of two years.",
    "aliases": []
   },
   {
@@ -12288,7 +12288,7 @@
     "Sales: ₹2,000 Cr. Other income: ₹100 Cr. Total income: ₹2,100 Cr.",
     "Net profit: ₹210 Cr.",
     "Net margin on sales, as the formula and FinLit's screener read it: ₹210 Cr ÷ ₹2,000 Cr × 100 = **10.5%**.",
-    "On total income, as the provider's figure reads it: ₹210 Cr ÷ ₹2,100 Cr × 100 = **10.0%**. The two differ because other income is added to the base."
+    "On total income, as the reported figure reads it: ₹210 Cr ÷ ₹2,100 Cr × 100 = **10.0%**. The two differ because other income is added to the base."
    ]
   },
   {
@@ -21423,6 +21423,17 @@
    "read": "Compare DPS over many years, adjusted for splits and bonuses, to see if payouts are growing.",
    "why": "It is the cash you receive for each share you own.",
    "formula": "Compound yearly growth in dividend per share, from the first year with a dividend in the last six years to the latest year; blank when the latest year has no dividend."
+  },
+  "years_sales_up": {
+   "label": "Years of rising sales (last 5)",
+   "unit": "n",
+   "better": "higher",
+   "group": "growth",
+   "term": "consistency-of-growth",
+   "what": "In how many of the last five years sales rose.",
+   "read": "FinLit's screener has filters for years and quarters of rising sales and profit.",
+   "why": "Steady growth is easier to trust and usually earns a higher valuation than lumpy growth.",
+   "formula": "Number of the last five years in which sales were higher than the year before; blank with fewer than four years of sales on file."
   },
   "years_profit_up": {
    "label": "Years of rising profit (last 5)",
