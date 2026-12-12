@@ -80,21 +80,20 @@ describe("ETF list (task #133)", () => {
     expect(screen.getByTestId("where").textContent).toContain("sort=turnover&order=asc");
   });
 
-  it("shows the filters without a click (task #351: in a panel on the left): Type, the 12 most used categories with Show all, and both ranges", () => {
+  it("shows the filters without a click (task #656: in the bar above the table): the quick screens, Type, every category with its count, the ranges in More filters", () => {
     open();
-    const f = document.getElementById("etf-filters")!;
+    const f = document.getElementById("fbar-etfs")!;
     expect(f).toBeTruthy();
-    expect(within(f).getByRole("checkbox", { name: /Equity/ })).toBeTruthy();
-    expect(within(f).queryByRole("checkbox", { name: /Cat 12/ })).toBeNull();
-    expect(within(f).getByRole("checkbox", { name: /Cat 11/ })).toBeTruthy();
-    fireEvent.click(within(f).getByRole("button", { name: "Show all 15" }));
-    expect(within(f).getByRole("checkbox", { name: /Cat 14/ })).toBeTruthy();
-    expect(f.querySelectorAll("fieldset.etf-range")).toHaveLength(2);
-    fireEvent.click(screen.getByRole("button", { name: /^Hide filters/ }));             // "Hide filters" folds the panel away
-    expect(document.getElementById("etf-filters")).toBeNull();
+    expect(within(f).getByRole("button", { name: /^Equity/ }).getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(within(f).getByRole("button", { name: /^Category/ }));
+    const pop = f.querySelector(".fb-pop")!;
+    expect(within(pop as HTMLElement).getByRole("checkbox", { name: /Cat 14/ })).toBeTruthy();       // all 15, no Show all step
+    fireEvent.click(within(f).getByRole("button", { name: /More filters/ }));
+    expect(f.querySelectorAll(".fb-more fieldset.fb-range")).toHaveLength(5);
+    fireEvent.click(screen.getByRole("button", { name: /^Hide filters/ }));             // "Hide filters" folds the bar to one line
+    expect(document.getElementById("fbar-etfs")!.classList.contains("fb-min")).toBe(true);
     expect(screen.getByText("The 100 most traded open at once; the other 259 take a moment longer.")).toBeTruthy();
   });
-
   it("names no price provider anywhere, and keeps the disclaimer", () => {
     const { container } = open();
     expect(container.textContent).not.toMatch(/Dhan|Upstox|market-data provider/);

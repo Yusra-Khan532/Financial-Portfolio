@@ -2,6 +2,7 @@
 // Task #351 (23 Nov 2026): the ETF page as the team's "refined, mobile-ready" design. Filters in a panel on the left (Type, Category, Ranges, each with
 // an (i) and a count of what is on); "Hide filters" lets the table take the width and the toggle stays in the pinned toolbar; the ETF vs Index Fund card
 // is gone and its header button is gold with a crown; the table is centred with column lines, a raised pinned header and a fade while more columns are hidden.
+// Task #656 moved the filters from the left panel to the shared filter bar above the table; the panel's tests now check the bar.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -18,7 +19,6 @@ vi.mock("../lib/etf", async (orig) => ({ ...(await orig<typeof import("../lib/et
 import { EtfListPage } from "./List";
 
 const css = readFileSync(join(__dirname, "../styles/etf351.css"), "utf8");
-const css360 = readFileSync(join(__dirname, "../styles/task360.css"), "utf8");   // task #360 rules live in their own file
 afterEach(() => { cleanup(); try { localStorage.clear(); } catch { /* jsdom */ } });
 const item = (o: Partial<EtfItem>): EtfItem => ({ isin: "INF0", fundHouse: "A", category: "gold", categoryLabel: "Gold", assetClass: "gold", previousClose: 100, priceDate: "2026-11-20", volume: 1,
   symbol: "GOLDBEES", name: "Nippon India ETF Gold BeES", price: 102.21, changePct: -3.85, ret1y: 0.65, ret5y: 139.87, avgTurnover: 5e9, premium: 0.18, why: {}, ter: 0.81, terDate: "2026-11-20", ...o } as EtfItem);
@@ -29,49 +29,49 @@ function Where() { return <output data-testid="where">{useLocation().search}</ou
 const open = (at = "/etfs") => { listed.data = LIST; return render(<MemoryRouter initialEntries={[at]}><EtfListPage /><Where /></MemoryRouter>); };
 
 describe("task #351: the ETF page", () => {
-  it("puts Type, Category and Ranges in a Filters panel on the LEFT of the table, each with an (i)", () => {
+  // task #656 ("Filter layout: move filters to the top"): the left panel gave way to the shared filter bar above the table; the table takes the width
+  it("puts Type, Category and the ranges in the filter bar ABOVE the table (task #656; the left panel of task #351 is gone)", () => {
     open();
-    const panel = document.getElementById("etf-filters")!, layout = document.querySelector(".etf-layout")!;
-    expect(panel.tagName).toBe("ASIDE");
-    expect(layout.firstElementChild).toBe(panel);
-    expect(layout.lastElementChild!.classList.contains("etf-main")).toBe(true);
-    expect(layout.querySelector(".etf-main .etf-tw")).toBeTruthy();
-    expect([...panel.querySelectorAll(".etf-fs-t > span:first-child")].map((x) => x.textContent)).toEqual(["Type", "Category", "Ranges"]);
-    expect(within(panel).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"))).toEqual(["What is Type?", "What is Category?", "What is Ranges?"]);
+    const bar = document.getElementById("fbar-etfs")!, body = document.querySelector(".etf-body656")!;
+    expect(bar.tagName).toBe("SECTION");
+    expect(bar.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelector(".etf-layout, aside.etf-side, #etf-filters")).toBeNull();
+    expect(body.querySelector(".etf-main .etf-tw")).toBeTruthy();
+    expect([...bar.querySelectorAll(".fb-dbtn .fb-dl")].map((x) => x.textContent)).toEqual(["Type", "Category"]);
+    expect(within(bar).getByRole("button", { name: /More filters/ })).toBeTruthy();
   });
-  it("ticking a type asks the server for that type", () => {
+  it("ticking a type asks the server for that type (task #656: in the bar's Type drop-down)", () => {
     open("/etfs?q=gold");
-    const panel = document.getElementById("etf-filters")!;
-    fireEvent.click(within(panel).getByRole("checkbox", { name: /Equity/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Type/ }));
+    fireEvent.click(within(document.querySelector(".fb-pop")!).getByRole("checkbox", { name: /Equity/ }));
     expect(screen.getByTestId("where").textContent).toContain("asset=equity");
   });
-  it("Reset all keeps the search and clears every filter", () => {
-    open("/etfs?q=gold&asset=gold&category=gold");
-    expect(document.querySelector(".etf-side-h .etf-fs-n")!.textContent).toBe("2 on");
-    fireEvent.click(screen.getByRole("button", { name: "Reset all" }));
+  it("Reset clears every filter and the search, as on the other pages with the bar (task #656); the sort stays", () => {
+    open("/etfs?q=gold&asset=gold&category=gold&sort=ret1y&order=asc");
+    expect(screen.getAllByRole("button", { name: /^Remove / })).toHaveLength(3);          // search, type and category pills
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
     const w = screen.getByTestId("where").textContent!;
-    expect(w).toContain("q=gold"); expect(w).not.toContain("asset="); expect(w).not.toContain("category=");
+    expect(w).not.toContain("q="); expect(w).not.toContain("asset="); expect(w).not.toContain("category="); expect(w).toContain("sort=ret1y");
   });
-  it("a group folds from its heading and remembers it", () => {
+  it("each drop-down opens from its button and closes with Done (task #656: the bar's drop-downs replace the folding groups)", () => {
     open();
     const t = screen.getByRole("button", { name: /^Category/ });
-    expect(t.getAttribute("aria-expanded")).toBe("true");
-    fireEvent.click(t);
     expect(t.getAttribute("aria-expanded")).toBe("false");
-    expect((document.getElementById("etf-fs-category") as HTMLElement).hidden).toBe(true);
+    fireEvent.click(t);
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(within(document.querySelector(".fb-pop")!).getByRole("button", { name: "Done" }));
+    expect(t.getAttribute("aria-expanded")).toBe("false");
   });
-  it("Hide filters removes the panel (the table takes the width, no empty column) and the same button, now Show filters, brings it back", () => {
-    open();
+  it("Hide filters folds the bar to one line (remembered) and the table keeps the width; Filters brings it back", () => {
+    open("/etfs?asset=gold");
     fireEvent.click(screen.getByRole("button", { name: /^Hide filters/ }));
-    expect(document.getElementById("etf-filters")).toBeNull();
-    expect(document.querySelector(".etf-layout")!.classList.contains("is-shut")).toBe(true);
-    const show = screen.getByRole("button", { name: /^Show filters/ });
-    expect(show.closest(".etf-side.is-shut")).toBeTruthy();                           // task #360: a slim vertical button in its own column (the toolbar is no longer pinned)
-    expect(screen.getAllByRole("button", { name: /^Show filters/ })).toHaveLength(1);
+    const bar = document.getElementById("fbar-etfs")!;
+    expect(bar.classList.contains("fb-min")).toBe(true);
+    expect(localStorage.getItem("finlit-fbar-etfs")).toBe("hidden");
+    const show = within(bar).getByRole("button", { name: /^Filters \(1\)/ });
+    expect(within(bar).getByRole("button", { name: "Remove Type: Gold" })).toBeTruthy();   // the pills stay in view
     fireEvent.click(show);
-    expect(document.getElementById("etf-filters")).toBeTruthy();
-    expect(css360).toMatch(/\.etf-list \.etf-tools \{ position: static; \}/);
-    expect(css360).toMatch(/\.etf-list \.etf-layout\.is-shut \{ grid-template-columns: 44px minmax\(0, 1fr\); \}/);
+    expect(document.getElementById("fbar-etfs")!.classList.contains("fb-min")).toBe(false);
   });
   it("the ETF vs Index Fund card is gone; its header button stays, second, in gold (task #542 R3: no crown)", () => {
     open();
@@ -103,24 +103,24 @@ describe("task #351: the ETF page", () => {
   });
 });
 
-describe("task #351: on a phone the filters are a drawer", () => {
-  it("Filters opens a dialog drawer with the three groups, Reset and Show N ETFs; Escape and Show N ETFs close it", () => {
+describe("task #351, then task #656: on a phone the filters are a bottom sheet", () => {
+  it("task #656: Filters opens the bar's bottom sheet with every filter, Reset and Done; Escape and Done close it", () => {
     const mm = window.matchMedia;
     window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
     try {
       open();
-      const d = document.getElementById("etf-filters") as HTMLElement;
-      expect(d.getAttribute("role")).toBe("dialog"); expect(d.hidden).toBe(true);
+      expect(screen.queryByRole("dialog")).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
-      expect(d.hidden).toBe(false);
+      const d = screen.getByRole("dialog", { name: "Filters" });
       expect(within(d).getByRole("checkbox", { name: /Equity/ })).toBeTruthy();
       expect(within(d).getByRole("button", { name: "Reset" })).toBeTruthy();
-      fireEvent.click(within(d).getByRole("button", { name: "Show 359 ETFs" }));
-      expect(d.hidden).toBe(true);
+      fireEvent.click(within(d).getByRole("checkbox", { name: /Equity/ }));
+      expect(screen.getByTestId("where").textContent).toContain("asset=equity");
+      fireEvent.click(within(screen.getByRole("dialog", { name: "Filters" })).getByRole("button", { name: "Done" }));
+      expect(screen.queryByRole("dialog")).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
-      fireEvent.keyDown(window, { key: "Escape" });
-      expect(d.hidden).toBe(true);
-      expect(css).toMatch(/animation: etf-slide \.2s ease/);
+      fireEvent.keyDown(document, { key: "Escape" });
+      expect(screen.queryByRole("dialog")).toBeNull();
     } finally { window.matchMedia = mm; }
   });
 });

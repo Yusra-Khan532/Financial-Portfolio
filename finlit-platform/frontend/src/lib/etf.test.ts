@@ -85,7 +85,10 @@ describe("columns match the server", () => {
   it("every filter is one the API accepts", () => {
     const m = py.match(/FILTER_KEYS = \{k: v for k, v in LIST_FIELDS.items\(\) if k not in \(([^)]*)\)\}/)![1];
     const banned = [...m.matchAll(/"(\w+)"/g)].map((x) => x[1]);
-    for (const f of FILTERS) expect(banned).not.toContain(f.key);
+    // task #656: the expense ratio and traded a day are range filters the API handles on their own (EXTRA_FILTERS), outside LIST_FIELDS' columns
+    const extra = [...py.match(/EXTRA_FILTERS = \(([^)]*)\)/)![1].matchAll(/"(\w+)"/g)].map((x) => x[1]);
+    expect(extra).toEqual(["ter", "turnover"]);
+    for (const f of FILTERS) if (!extra.includes(f.key)) expect(banned).not.toContain(f.key);
   });
   it("the default columns are the ones meant to show", () => {
     expect(DEFAULT_COLS).toEqual(["category", "price", "change", "ret1y", "ret5y", "ter", "premium", "turnover"]);   // task #133: expense ratio, price vs NAV, traded a day

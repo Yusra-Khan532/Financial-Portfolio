@@ -24,6 +24,7 @@ export type EtfItem = {
 export type Facet = { key: string; label: string; group: string; count: number };
 export type EtfList = {
   items: EtfItem[]; total: number; universe: number; hotCount?: number; offset: number; limit: number; excluded: number; categories: Facet[]; groups: { key: string; label: string; count: number }[];
+  /** task #656: every fund house with its number of listed ETFs, the most first (the filter bar's Fund house) */ fundHouses?: { name: string; count: number }[];
   asOf: string | null; updatedAt: string | null; source: string; disclaimer: string;
 };
 export const RANGES = ["1M", "6M", "1Y", "3Y", "5Y", "MAX"] as const;
@@ -154,14 +155,19 @@ export const CATEGORY_TERM: Record<string, GlossName> = {
 
 // ------------------------------------------------------------------------------------------------ list state in the address bar
 export type Bounds = [number | null, number | null];
+// Task #656 (the /etfs filter bar's More filters: "Expense ratio, Traded a day, 1-year return, Premium to NAV"; the 5-year return range is kept).
+// Traded a day is in rupees crore (the API compares avg_turnover / 1e7); the others are percents.
 export const FILTERS = [
-  { key: "ret1y", label: "1-year price return", unit: "%" },
-  { key: "ret5y", label: "5-year price return (total)", unit: "%" },
+  { key: "ter", label: "Expense ratio", unit: "% a year", short: "Expense ratio" },
+  { key: "turnover", label: "Traded a day", unit: "₹ Cr", short: "Traded a day" },
+  { key: "ret1y", label: "1-year price return", unit: "%", short: "1Y return" },
+  { key: "premium", label: "Premium to NAV", unit: "%", short: "Premium to NAV" },
+  { key: "ret5y", label: "5-year price return (total)", unit: "%", short: "5Y return" },
 ] as const;
 export type FilterKey = (typeof FILTERS)[number]["key"];
-export type ListState = { q: string; category: string[]; asset: string[]; sort: string; order: "asc" | "desc"; bounds: Partial<Record<FilterKey, Bounds>>; offset: number };
+export type ListState = { q: string; category: string[]; asset: string[]; house: string; sort: string; order: "asc" | "desc"; bounds: Partial<Record<FilterKey, Bounds>>; offset: number };
 export const PAGE = 40;
-export const DEFAULT_STATE: ListState = { q: "", category: [], asset: [], sort: "turnover", order: "desc", bounds: {}, offset: 0 };
+export const DEFAULT_STATE: ListState = { q: "", category: [], asset: [], house: "", sort: "turnover", order: "desc", bounds: {}, offset: 0 };
 const SORTS = new Set(["name", ...COLUMNS.map((c) => c.sort).filter(Boolean) as string[]]);
 const bound = (v: string | null): number | null => {
   if (v == null || v.trim() === "") return null;
@@ -176,6 +182,7 @@ export function parseState(sp: URLSearchParams): ListState {
     q: (sp.get("q") || "").slice(0, 60),
     category: (sp.get("category") || "").split(",").filter(Boolean).slice(0, 30),
     asset: (sp.get("asset") || "").split(",").filter(Boolean).slice(0, 10),
+    house: (sp.get("house") || "").trim().slice(0, 120),
     sort: SORTS.has(sort) ? sort : "turnover",
     order: sp.get("order") === "asc" ? "asc" : sp.get("order") === "desc" ? "desc" : (sort === "name" ? "asc" : "desc"),
     offset: Math.max(0, Math.min(5000, Math.floor(Number(sp.get("offset")) || 0))),
@@ -193,6 +200,7 @@ export function toParams(s: ListState): URLSearchParams {
   if (s.q.trim()) p.set("q", s.q.trim());
   if (s.category.length) p.set("category", s.category.join(","));
   if (s.asset.length) p.set("asset", s.asset.join(","));
+  if (s.house) p.set("house", s.house);
   if (s.sort !== DEFAULT_STATE.sort || s.order !== (s.sort === "name" ? "asc" : "desc")) { p.set("sort", s.sort); p.set("order", s.order); }
   for (const f of FILTERS) {
     const b = s.bounds[f.key];
@@ -207,7 +215,7 @@ export function apiQuery(s: ListState, limit = PAGE): string {
   p.set("sort", s.sort); p.set("order", s.order); p.set("limit", String(limit));
   return p.toString();
 }
-export const activeFilters = (s: ListState): number => s.category.length + s.asset.length + Object.keys(s.bounds).length;
+export const activeFilters = (s: ListState): number => s.category.length + s.asset.length + (s.house ? 1 : 0) + Object.keys(s.bounds).length;
 
 /** Clicking a column: a new column starts from its natural order (name A to Z, figures high to low); the same column flips. */
 export function nextSort(s: ListState, key: string): ListState {

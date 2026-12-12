@@ -791,7 +791,10 @@ async def test_the_list_carries_each_etfs_expense_ratio_with_its_date_and_sorts_
         srt = (await api.get("/api/etf?sort=ter&order=asc")).json()["items"]
         assert [i["symbol"] for i in srt[:2]] == ["NIFTYBEES", "GOLDBEES"] and all(i["ter"] is None for i in srt[2:])   # blanks last
         assert [i["symbol"] for i in (await api.get("/api/etf?sort=ter")).json()["items"][:2]] == ["GOLDBEES", "NIFTYBEES"]
-        assert (await api.get("/api/etf?terMin=1")).json()["total"] == 17                                 # not a range filter: ignored
+        # task #656 (the /etfs filter bar's More filters): the expense ratio is a range filter now; an ETF with no expense ratio is left out and counted
+        hi = (await api.get("/api/etf?terMin=0.5")).json()
+        assert [i["symbol"] for i in hi["items"]] == ["GOLDBEES"] and hi["excluded"] == 15
+        assert [i["symbol"] for i in (await api.get("/api/etf?terMax=0.1")).json()["items"]] == ["NIFTYBEES"]
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM mf_ter WHERE name_key IN ('niftybeestest', 'goldbeestest')")

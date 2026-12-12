@@ -1,6 +1,7 @@
 // A menu with a search box for long lists (96 categories, 56 fund houses): type to narrow (spaces and typos tolerated), arrow keys and Enter to choose.
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { searchOptions } from "../lib/mf";
+import "../styles/pick.css";   // task #656: its own look, wherever it is used (the /etfs filter bar does not load mf.css)
 
 export type PickItem = { value: string; label: string; count?: number; group?: string };
 

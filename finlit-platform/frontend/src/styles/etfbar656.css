@@ -1,0 +1,14 @@
+/* Task #656 (FinLit MF, ETF and SIP Pulse change list): the /etfs list's filters sit in the shared filter bar above the table (components/filterbar,
+   styles/filterbar656.css); the left panel of task #351 is gone, so the table takes the page's width. Scoped to the ETF list. */
+.etf-list > .fbar { margin: 16px 0 12px; }
+.etf-list .etf-body656 { min-width: 0; }
+/* the count line: "Showing 1–40 of N ETFs · Prices are NSE closes of …" on the left, Clear search and filters, and Columns on the right */
+.etf-list .etf-body656 .etf-countrow { align-items: center; }
+.etf-list .etf-body656 .etf-countrow .etf-colwrap { margin-left: auto; }
+.etf-list .etf-body656 .etf-colwrap .btn { min-height: 34px; white-space: nowrap; }
+/* the More filters note runs under the ranges, across the panel */
+.etf-list .fb-more > .fb-note.fb-full { grid-column: 1 / -1; }
+@media (max-width: 767px) {
+  .etf-list > .fbar { margin-top: 12px; }
+  .etf-list .etf-body656 .etf-colwrap .btn { min-height: 44px; }
+}
