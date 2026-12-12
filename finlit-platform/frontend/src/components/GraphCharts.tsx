@@ -1,6 +1,7 @@
 // Graph Studio chart renderers. Plain SVG with explicit colours (so a chart can be exported as PNG), a hover/keyboard readout on every chart.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MINUS, dateFormat } from "../lib/format";
+import { CANDLE, candleColour } from "../charts/candleColours";
 import { axisUnits, domain, fitLine, ms, ticks, strength, type Matrix } from "../lib/graphData";
 import { fmtTick, fmtValue, UNITS, type Pt, type UnitId } from "../lib/graphMetrics";
 
@@ -134,14 +135,14 @@ export function Heat({ mode, labels, matrix, grid, cols, units, c, w }: { mode: 
 
 export function Candles({ pts, c, w }: { pts: Pt[]; c: Colors; w: number }) {
   const [hi, setHi] = useState<number | null>(null);
-  const d = pts.filter((p) => p.o != null && p.h != null && p.lo != null && p.v != null), dm = domain(d.flatMap((p) => [p.h as number, p.lo as number]), false), pw = w - M.l - 16, step = pw / d.length, cw = Math.max(1, Math.min(14, step * 0.6));
+  const d = pts.filter((p) => p.o != null && p.h != null && p.lo != null && p.v != null), dm = domain(d.flatMap((p) => [p.h as number, p.lo as number]), false), pw = w - M.l - 16, step = pw / d.length, cw = Math.max(1, Math.min(14, step * CANDLE.body));
   const X = (i: number) => M.l + step * (i + 0.5);
   return <div className="gx-plot" onPointerLeave={() => setHi(null)}><svg width={w} height={H} tabIndex={0} role="img" aria-label={`Candlestick chart, ${d.length} trading days`} onPointerMove={(e) => setHi(Math.max(0, Math.min(d.length - 1, Math.floor((e.clientX - e.currentTarget.getBoundingClientRect().left - M.l) / step))))}
     onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setHi((h) => Math.max(0, Math.min(d.length - 1, (h ?? d.length - 1) + (e.key === "ArrowRight" ? 1 : -1)))); } }}>
     <rect data-plot="" x={M.l} y={M.t} width={pw} height={H - M.t - M.b} fill="none" pointerEvents="none" />
     {ticks(dm[0], dm[1]).map((t) => <g key={t}><line x1={M.l} x2={w - 16} y1={Y(t, dm)} y2={Y(t, dm)} stroke={c.grid} /><text x={M.l - 6} y={Y(t, dm) + 4} textAnchor="end" fill={c.muted} fontSize="12">{fmtTick(t, "inr")}</text></g>)}
     {d.filter((_, i) => i % Math.ceil(d.length / 5) === 0).map((p) => <text key={p.t} x={X(d.indexOf(p))} y={H - 10} textAnchor="middle" fill={c.muted} fontSize="12">{dlabel(p.t).replace(/ \d{4}$/, "")}</text>)}
-    {d.map((p, i) => { const up = (p.v as number) >= (p.o as number), col = up ? c.gain : c.loss; return <g key={p.t}><line x1={X(i)} x2={X(i)} y1={Y(p.h as number, dm)} y2={Y(p.lo as number, dm)} stroke={col} strokeWidth="1.5" /><rect x={X(i) - cw / 2} y={Y(Math.max(p.o as number, p.v as number), dm)} width={cw} height={Math.max(1.5, Math.abs(Y(p.o as number, dm) - Y(p.v as number, dm)))} fill={up ? c.surface : col} stroke={col} strokeWidth="1.5" /></g>; })}
+    {d.map((p, i) => { const up = (p.v as number) >= (p.o as number), col = candleColour(up); return <g key={p.t}><line x1={X(i)} x2={X(i)} y1={Y(p.h as number, dm)} y2={Y(p.lo as number, dm)} stroke={col} strokeWidth={CANDLE.wick} /><rect x={X(i) - cw / 2} y={Y(Math.max(p.o as number, p.v as number), dm)} width={cw} height={Math.max(1.5, Math.abs(Y(p.o as number, dm) - Y(p.v as number, dm)))} fill={up ? c.surface : col} stroke={col} strokeWidth="1.5" /></g>; })}
   </svg>{hi != null && d[hi] && <Tip x={X(hi)} y={M.t} w={w}><b>{dlabel(d[hi].t)}</b>{([["Open", d[hi].o], ["High", d[hi].h], ["Low", d[hi].lo], ["Close", d[hi].v]] as const).map(([k, v]) => <div key={k}><span>{k}</span><strong>{fmtValue(v, "inr")}</strong></div>)}</Tip>}
     <p className="gx-hov">Hollow candle: closed above its open. Filled: closed below.</p></div>;
 }

@@ -6,6 +6,7 @@ import type { ScreenSeries } from "../../lib/presets";
 import { CoLogo } from "../CoLogo";
 import type { Draw, PanelRow } from "./ChartPanel";
 import "../../styles/chartpanel.css";
+import { CANDLE_SERIES } from "../../charts/candleColours";
 import { coTitle, subLine, titleOf } from "../../lib/companyLabel";
 import { RankMark } from "./presets/RankMark";
 
@@ -29,7 +30,7 @@ export function MiniChart({ series, draw, height = 150, line = false }: { series
       const ln = c.addSeries(LineSeries, { color: series.c[series.c.length - 1] >= series.c[0] ? up : down, lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
       ln.setData(series.t.map((t, i) => ({ time: t as Time, value: series.c[i] })).filter((b) => b.value != null) as never);
     } else {
-      const k = c.addSeries(CandlestickSeries, { upColor: up, downColor: down, borderUpColor: up, borderDownColor: down, wickUpColor: up, wickDownColor: down });
+      const k = c.addSeries(CandlestickSeries, CANDLE_SERIES);
       k.setData(series.t.map((t, i) => ({ time: t as Time, open: series.o?.[i] ?? series.c[i], high: series.h?.[i] ?? series.c[i], low: series.l?.[i] ?? series.c[i], close: series.c[i] })).filter((b) => b.close != null) as never);
       if (draw?.level != null) k.createPriceLine({ price: draw.level, color: gold, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: false, title: "" });
       if (draw?.box) { k.createPriceLine({ price: draw.box.high, color: "#6366f1", lineWidth: 1, lineStyle: LineStyle.Dotted, axisLabelVisible: false, title: "" }); k.createPriceLine({ price: draw.box.low, color: "#6366f1", lineWidth: 1, lineStyle: LineStyle.Dotted, axisLabelVisible: false, title: "" }); }

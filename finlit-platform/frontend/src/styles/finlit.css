@@ -363,6 +363,8 @@ h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); m
 .legend i.ln { height: 3px; border-radius: var(--ui-r-pill); vertical-align: 3px; width: 16px; }
 /* developer file 42: the price chart's candles say how long one candle is, under the chart */
 .pc-note { font-size: var(--fs-12); margin: 8px 0 0; }
+.pc-meas { margin: 8px 0 0; font-size: var(--fs-13); font-weight: 600; font-variant-numeric: tabular-nums; }   /* task #659 E24: Measure's result under the company chart */
+@media (max-width: 560px) { .tools .seg.pc-range { flex-wrap: wrap; overflow-x: visible; } }   /* phones: every range (3M added, task #659 E24) stays in view */
 .tools { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
 .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 .stat { padding: 9px 14px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); }

@@ -6,6 +6,7 @@ import { BUILDUP, FACTS, ZONE, inr, pct, tone, type FlowLines, type FlowStock } 
 import type { Bucket } from "../../lib/flowboard";
 import { bars } from "../../lib/flowmap";
 import { capFirst } from "../../lib/dots";
+import { CANDLE, candleColour } from "../../charts/candleColours";
 
 type Tip = { x: number; y: number; body: ReactNode } | null;
 const Ctx = createContext<{ show: (e: { clientX: number; clientY: number; pointerType?: string }, body: ReactNode) => void; hide: () => void }>({ show: () => {}, hide: () => {} });
@@ -78,7 +79,7 @@ export function Candles({ s, lines, h = 132, levels = true, at }: { s: FlowStock
       {s.vwap != null && s.vwap >= bl - reach && s.vwap <= bh + reach && <line className="oflow-lvl-vw" x1="0" x2={W - PADR + 4} y1={y(s.vwap)} y2={y(s.vwap)} />}
       {b.map((x, i) => {
         const cx = i * bw + bw / 2, upBar = x.c >= x.o, top = y(Math.max(x.o, x.c)), bot = y(Math.min(x.o, x.c));
-        return <g key={i} className={upBar ? "oflow-cdl gain" : "oflow-cdl loss"}><line x1={cx} x2={cx} y1={y(x.h)} y2={y(x.l)} /><rect x={cx - bw * 0.32} y={top} width={bw * 0.64} height={Math.max(1, bot - top)} rx="1" /></g>;
+        return <g key={i} className={upBar ? "oflow-cdl gain" : "oflow-cdl loss"}><line x1={cx} x2={cx} y1={y(x.h)} y2={y(x.l)} stroke={candleColour(upBar)} strokeWidth={CANDLE.wick} /><rect x={cx - bw * CANDLE.body / 2} y={top} width={bw * CANDLE.body} fill={candleColour(upBar)} height={Math.max(1, bot - top)} rx="1" /></g>;
       })}
       <circle cx={(b.length - 0.5) * bw} cy={y(s.price)} r="4" className={`oflow-cdl-last ${(s.changePct ?? 0) >= 0 ? "gain" : "loss"}`} />
       <text x="0" y={h - 1} className="oflow-cdl-t">{b[0].t}</text><text x={W - PADR} y={h - 1} textAnchor="end" className="oflow-cdl-t">{b[b.length - 1].t}</text>

@@ -1,6 +1,6 @@
 import { HScroll } from "../components/HScroll";
 import { useContext, useEffect, useMemo, useState } from "react";
-import { fromYears, priceFrom } from "../lib/chartAxis";
+import { fromYears, priceFrom, priceLastMonths } from "../lib/chartAxis";
 import { Icon } from "../lib/icons";
 import { Gate, LockTier, OpenAccess } from "../components/Gate";
 import { useReportBasis, useReportPeriod } from "../lib/reportView";
@@ -15,6 +15,7 @@ import { useBasis, setBasis, wasAutomatic, wasChosen, type Basis } from "../lib/
 import { useIntraday, usePrice, useSection, type ApiError, type Financials, type Intraday, type IntradayRange, type Ratios, type Summary, type Table } from "../lib/api";
 import { barSpan, changePct, istDay, status as intradayStatus } from "../lib/intraday";
 import { hasOhlc } from "../lib/candles";
+import { CANDLE } from "../charts/candleColours";
 import { useAuth } from "../lib/auth";
 import { finTiles, yoy } from "./derive";
 import { PL_INFO, PL_LABEL, plCell } from "./plDefinitions";
@@ -69,7 +70,7 @@ export function SectionHead({ id, no, icon, tier, sub, aside, counts }: { id: st
 }
 
 /* ---------------- Price & technicals ---------------- */
-const RANGES = ["1M", "6M", "1Y", "3Y", "5Y", "MAX"];
+const RANGES = ["1M", "3M", "6M", "1Y", "3Y", "5Y", "MAX"];   // task #659 E24: 3M is cut from the stored 6M (lib/chartAxis priceLastMonths)
 /** Intraday ranges (Dhan) and the plan each needs; every one needs a signed-in account, except on the free example company. */
 const INTRA: [IntradayRange, Plan][] = [["1D", "basic"], ["5D", PLAN_FOR_REPORT_EXTRAS], ["1M", PLAN_FOR_REPORT_EXTRAS]];
 const CAP: React.CSSProperties = { fontSize: "var(--fs-12)", padding: "0 6px 0 8px", alignSelf: "center", whiteSpace: "nowrap" };
@@ -77,23 +78,25 @@ const CAP: React.CSSProperties = { fontSize: "var(--fs-12)", padding: "0 6px 0 8
 export type PriceView = "line" | "candles";
 /** The legend's swatches for candles: green closed at or above its open, red below; volume in the candle's own colour. */
 export function CandleKey() {
-  return <><span><i style={{ background: "var(--gain)" }} />Closed higher</span><span><i style={{ background: "var(--loss)" }} />Closed lower</span></>;
+  return <><span><i style={{ background: CANDLE.up }} />Closed higher</span><span><i style={{ background: CANDLE.down }} />Closed lower</span></>;
 }
-const VOL_KEY = (view: PriceView) => <span><i style={view === "candles" ? { background: "linear-gradient(90deg, var(--gain) 50%, var(--loss) 50%)", opacity: 0.45 } : { background: "var(--cmp)", opacity: 0.6 }} />Volume</span>;   // developer file 45: volume is context, grey
+const VOL_KEY = (view: PriceView) => <span><i style={view === "candles" ? { background: `linear-gradient(90deg, ${CANDLE.volUp} 50%, ${CANDLE.volDown} 50%)` } : { background: "var(--cmp)", opacity: 0.6 }} />Volume</span>;   // developer file 45: volume is context, grey
 export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string; ratios?: Ratios }) {
   const [range, setRange] = useState("1Y"), [from, setFrom] = useState<number | undefined>();
   const [intra, setIntra] = useState<IntradayRange | null>(null);
   const [ind, setInd] = useState({ e50: true, e200: false, vol: true });
   const [view, setView] = useState<PriceView>("line");
+  const [meas, setMeas] = useState<{ on: boolean; out: string | null }>({ on: false, out: null });   // task #659 E24: Measure, the change between two clicks
   const { has, upgrade } = useUI();
   const { user } = useAuth();
   const open = useContext(OpenAccess);
   const mayIntra = (tier: Plan) => open || (!!user && has(tier));
-  const { data: full, isLoading, isError } = usePrice(symbol, from ? "MAX" : range);
+  const { data: full, isLoading, isError } = usePrice(symbol, from ? "MAX" : range === "3M" ? "6M" : range);
   const iq = useIntraday(symbol, intra ?? "1D", !!intra);
   const idata = intra && iq.data?.range === intra ? iq.data : undefined;
-  const data = useMemo(() => (full ? priceFrom(full, from) : full), [full, from]);
+  const data = useMemo(() => (!full ? full : from ? priceFrom(full, from) : range === "3M" ? priceLastMonths(full, 3) : full), [full, from, range]);
   const t = data?.technical, series = data?.series, c = series?.c || [];
+  useEffect(() => { setMeas((m) => (m.on ? { on: true, out: "Click the start point" } : m)); }, [range, from, view, intra]);   // a new range or view starts Measure again
   const chg = intra ? (idata?.series ? changePct(idata) : null) : c.length > 1 ? (c[c.length - 1] / c[0] - 1) * 100 : null;
   const gold = has("gold"), e = (k: string, on: boolean) => gold ? on : k === "e50" ? true : k === "vol";
   // candles need the open, high and low: intraday bars always have them; a daily or weekly range from an older server may send closes only
@@ -117,16 +120,18 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, minWidth: 0, maxWidth: "100%" }}>
               <div className="seg" role="group" aria-label="Chart view">{([["line", "Line"], ["candles", "Candles"]] as const).map(([k, lab]) => <button key={k} aria-pressed={view === k} disabled={k === "candles" && !ohlc} title={k === "candles" && !ohlc ? "This range has closing prices only" : undefined} onClick={() => setView(k)}>{lab}</button>)}</div>
               <div className="seg" role="group" aria-label="Intraday range"><span className="faint" style={CAP}>Intraday</span>{INTRA.map(([r, tier]) => { const ok = mayIntra(tier); return <button key={r} aria-pressed={intra === r} aria-label={ok ? `${r} intraday` : `${r} intraday (${tier === "basic" ? "sign in" : "Paid plans"})`} onClick={() => pickIntra(r, tier)}>{!ok && <Icon name="lock" />}{r}</button>; })}</div>
-              <div className="seg" role="group" aria-label="Range"><span className="faint" style={CAP}>Daily</span>{RANGES.map((r) => <button key={r} aria-pressed={!intra && !from && range === r} onClick={() => { setRange(r); setFrom(undefined); setIntra(null); }}>{r}</button>)}</div>
+              <div className="seg pc-range" role="group" aria-label="Range"><span className="faint" style={CAP}>Daily</span>{RANGES.map((r) => <button key={r} aria-pressed={!intra && !from && range === r} onClick={() => { setRange(r); setFrom(undefined); setIntra(null); }}>{r}</button>)}</div>
               <label className="faint" style={{ fontSize: "var(--fs-12)" }}>From year <select aria-label="From year" value={intra ? "" : from ?? ""} onChange={(e) => { setFrom(e.target.value ? Number(e.target.value) : undefined); setIntra(null); }}><option value="">Any</option>{fromYears().map((y) => <option key={y} value={y}>{y}</option>)}</select></label><ChartHelp id="price-section" /></div>
             {gold ? <div className="seg" role="group" aria-label="Indicators">
               {!intra && <><button aria-pressed={ind.e50} onClick={() => setInd((x) => ({ ...x, e50: !x.e50 }))}>EMA 50</button><button aria-pressed={ind.e200} onClick={() => setInd((x) => ({ ...x, e200: !x.e200 }))}>EMA 200</button></>}<button aria-pressed={ind.vol} onClick={() => setInd((x) => ({ ...x, vol: !x.vol }))}>Volume</button></div>
               : <button type="button" className="up-line" onClick={() => upgrade("gold", "More indicators come with Gold.")}>More indicators come with Gold →</button>}
+            {!intra && <div className="seg" role="group" aria-label="Measure"><button type="button" aria-pressed={meas.on} title="Click two points on the chart to see the change between them" onClick={() => setMeas((m) => ({ on: !m.on, out: m.on ? null : "Click the start point" }))}>Measure</button></div>}
           </div>
           {intra ? <IntradayBody q={iq} data={idata} showVol={e("vol", ind.vol)} chg={chg} view={candles ? "candles" : "line"} /> : <>
           {isLoading && <div className="skeleton" style={{ height: 340 }} />}
           {isError && <p className="muted">Price history is unavailable right now.</p>}
-          {data && series && c.length > 1 && <PriceChart data={data} showEma50={e("e50", ind.e50)} showEma200={e("e200", ind.e200)} showVol={e("vol", ind.vol)} candles={candles} />}
+          {data && series && c.length > 1 && <PriceChart data={data} showEma50={e("e50", ind.e50)} showEma200={e("e200", ind.e200)} showVol={e("vol", ind.vol)} candles={candles} measure={meas.on} onMeasure={(out) => setMeas((m) => ({ ...m, out }))} />}
+          {meas.on && meas.out && <p className="pc-meas" role="status">{meas.out}</p>}
           {data && !data.complete && <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>History for this company starts {data.startsAt ? dateIN(data.startsAt, { month: "short", year: "numeric" }) : "later"}, so this range is shorter than {range}.</p>}
           {data && <div className="legend"><span className={"chip " + ((chg ?? 0) >= 0 ? "up" : "down")}>{signed(chg)} over the period</span>{candles ? <CandleKey /> : <span><i className="ln" style={{ background: "var(--line)" }} />Close</span>}{e("e50", ind.e50) && <span><i className="ln" style={{ background: "var(--c2)" }} />EMA 50</span>}{e("e200", ind.e200) && <span><i className="ln" style={{ background: "var(--c3)" }} />EMA 200</span>}{e("vol", ind.vol) && VOL_KEY(candles ? "candles" : "line")}{data.provisionalLastBar && <span className="faint">Latest bar is the live quote</span>}</div>}
           </>}

@@ -183,7 +183,7 @@
 .flh .flh-ai.is-phone { gap: 4px; padding: 0 9px 0 7px; font-size: var(--fs-14); font-weight: 700; letter-spacing: .02em; }
 .flh .flh-find { background: var(--field); }
 .flh.is-phone .flh-free { padding: 0 11px; }
-@media (max-width: 359px) { .flh.is-phone .flh-logo img { height: 28px; } .flh.is-phone .flh-bar { gap: 4px; padding-inline: 8px; } }
+@media (max-width: 379px) { .flh.is-phone .flh-logo img { height: 28px; } .flh.is-phone .flh-bar { gap: 4px; padding-inline: 8px; } }   /* task #660: at 360 px "Start free" ended 5 px past the screen (was max-width 359px) */
 
 /* ---- 1265 px and narrower: the menus fold into the menu button; the search starts after it ---- */
 @media (max-width: 1265px) {

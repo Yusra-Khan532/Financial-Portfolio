@@ -75,4 +75,6 @@ export function applyPalette(id: PaletteId, theme: Mode, root: HTMLElement = doc
 
 /** Fund compare (task #548, the team's design pack FinLit-MF-Compare): one colour per pick slot, the same in light and dark, each paired with a
  *  marker shape in lib/fundCompare548.ts (circle, square, triangle, diamond), so colour never carries meaning alone. */
+/** Task #659 G: the candle colours of every candlestick, OHLC-bar and volume chart (up, down). Charts read them through charts/candleColours.ts. */
+export const CANDLE_HEX = { up: "#26a69a", down: "#ef5350" } as const;
 export const FUND_SLOT_COLOURS = ["#4A90E8", "#E0703A", "#17A583", "#C78F1A"] as const;

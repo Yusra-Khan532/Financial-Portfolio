@@ -1,0 +1,441 @@
+"""Live search audit of finlitventures.com (search growth, 12 Dec 2026): what Google and AI crawlers receive, page by page.
+
+Run it after any redesign, new logo, page move or new page type, and once a month (docs/search-growth/PIPELINE.md, stage 0):
+
+    .venv/bin/python scripts/seo_audit.py                       # the live site, report to stdout (Markdown)
+    .venv/bin/python scripts/seo_audit.py --json out.json       # the raw findings too
+    .venv/bin/python scripts/seo_audit.py --base http://localhost:8000 --sample 3
+
+Read-only and polite: GET/HEAD only, at most 4 requests at a time, a few hundred requests in all. It checks:
+- the site files (robots.txt, sitemap.xml, llms.txt, favicon.ico, security.txt, the web manifest and its icons) and the hosts (www, http, app.);
+- for every page type (home, company, fund, glossary, tools, sectors, learn, news, legal...): the status, title, description, canonical, robots,
+  H1, the crawler text (<main data-seo>), JSON-LD types and logos, the share image and the tab icons, the same HTML for Googlebot and GPTBot,
+  advice words;
+- every logo and share image named in the HTML: does it load, and is it the current logo pack (task #553) or the 28 Nov artwork;
+- a sample of sitemap addresses per type and every internal link found: anything that does not answer 200 (a moved or removed page);
+- 40 random company pages: how many carry the facts block (stage S3);
+- made-up addresses under each kind of page: each must answer 404, not 200.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import random
+import re
+import sys
+from collections import Counter, defaultdict
+from datetime import date
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urljoin, urlsplit
+
+import httpx
+
+UA = {"Googlebot": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "GPTBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)"}
+# Made-up addresses under each kind of page with a value in it: each must answer 404, never 200 (a "soft 404" Google treats as a thin duplicate).
+FAKE = ["/stocks/ZZNOTREAL", "/funds/999999999", "/glossary/zz-not-a-term", "/sectors/zz-not-a-sector", "/etfs/ZZNOTREAL", "/superinvestors/zz-nobody",
+        "/ipo/zz-not-an-ipo", "/prism/ZZNOTREAL", "/timeline/ZZNOTREAL", "/learn/sectors/zz-not-a-doc", "/news/journal/zz-not-a-post", "/blog/zz-not-a-post",
+        "/companies/zz", "/legal/zz-not-a-doc", "/zz-not-a-page"]
+# One representative address per page type; the sitemap sample adds more of each.
+PAGES = ["/", "/about", "/contact", "/plans", "/stocks/TCS", "/stocks/RELIANCE", "/stocks/HDFCBANK", "/companies", "/glossary",
+         "/glossary/return-on-capital-employed-roce", "/funds", "/screener", "/compare", "/sectors", "/sector-rotation", "/results",
+         "/ipo", "/macro", "/fii-dii", "/superinvestors", "/etfs", "/dcf", "/dcf-calculator", "/sip-calculator", "/xirr-calculator",
+         "/sharpe-ratio-calculator", "/eps-calculator", "/calculators", "/learn", "/news", "/news/journal", "/blog", "/world/sources",
+         "/world/methodology", "/methodology", "/legal/privacy", "/legal/terms", "/legal/disclosures", "/status", "/research",
+         "/sectors/rotation", "/sectors/finance", "/sectors/it", "/etfs/NIFTYBEES", "/etfs/GOLDBEES", "/superinvestors/rakesh-jhunjhunwala", "/prism/TCS",
+         "/timeline/TCS", "/discover/themes", "/learn/fno-academy", "/world/gauges", "/mcp", "/faq"]
+ADVICE = re.compile(r"\b(multibagger|top pick|undervalued|overvalued|target price|fair value|strong buy|must buy)\b", re.I)      # never allowed
+VERBS = re.compile(r"\b(buy|sell|hold|accumulate|reduce your|avoid)\b", re.I)    # allowed only when they describe, never as advice: a person reads each one
+# Advice words are fine inside the disclaimer and a few fixed phrases; the scan removes those first.
+ADVICE_OK = re.compile(r"not a recommendation to buy, sell or hold[^.]*\.|buy, sell or hold any security|buy-back|buyback|sell-off|"
+                       r"shareholding|holdings?\b|holders?\b|household|threshold|stakeholders?", re.I)
+OLD_LOGO_HINTS = ("og-finlit-1200x630", "finlit-ventures-logo", "finlit-ventures-pdf-logo")   # the 28 Nov 2026 walking-figure artwork
+NEW_LOGO_HINTS = ("finlit-lockup", "finlit-mark", "icon-512", "favicon", "apple-touch-icon")    # the 6 Dec 2026 pack (task #553)
+
+
+class Page(HTMLParser):
+    """Collects what a crawler reads from one HTML page."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.meta: Dict[str, str] = {}
+        self.links: List[Dict[str, str]] = []      # <link ...>
+        self.hrefs: List[str] = []                 # <a href> inside the crawler block
+        self.all_hrefs: List[str] = []
+        self.h1: List[str] = []
+        self.ld: List[str] = []
+        self.seo_text: List[str] = []
+        self._in = {"title": False, "h1": False, "ld": False, "seo": 0}
+        self._depth = 0
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        a = {k: (v or "") for k, v in attrs}
+        if tag == "title":
+            self._in["title"] = True
+        elif tag == "meta":
+            key = a.get("name") or a.get("property")
+            if key:
+                self.meta[key.lower()] = a.get("content", "")
+        elif tag == "link":
+            self.links.append(a)
+        elif tag == "script" and a.get("type") == "application/ld+json":
+            self._in["ld"] = True
+            self.ld.append("")
+        elif tag == "main" and "data-seo" in a:
+            self._in["seo"] = 1
+        elif self._in["seo"] and tag not in ("br", "img", "hr", "meta", "link", "input"):
+            self._in["seo"] += 1
+        if tag == "h1":
+            self._in["h1"] = True
+            self.h1.append("")
+        if tag == "a" and a.get("href"):
+            self.all_hrefs.append(a["href"])
+            if self._in["seo"]:
+                self.hrefs.append(a["href"])
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self._in["title"] = False
+        elif tag == "script":
+            self._in["ld"] = False
+        elif tag == "h1":
+            self._in["h1"] = False
+        if self._in["seo"] and tag not in ("br", "img", "hr", "meta", "link", "input"):
+            self._in["seo"] -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._in["title"]:
+            self.title += data
+        if self._in["ld"] and self.ld:
+            self.ld[-1] += data
+        if self._in["h1"] and self.h1:
+            self.h1[-1] += data
+        if self._in["seo"]:
+            self.seo_text.append(data)
+
+
+def ld_items(raw: List[str]) -> List[Dict[str, Any]]:
+    out: List[Dict[str, Any]] = []
+    for s in raw:
+        try:
+            v = json.loads(s)
+        except ValueError:
+            out.append({"@type": "INVALID JSON"})
+            continue
+        stack = v if isinstance(v, list) else [v]
+        for item in stack:
+            if isinstance(item, dict):
+                out.extend(item.get("@graph", [item]) if "@graph" in item else [item])
+    return out
+
+
+def logos_in(items: List[Dict[str, Any]]) -> List[str]:
+    """Every logo or image URL named in the JSON-LD, however deep."""
+    found: List[str] = []
+
+    def walk(v: Any, key: str = "") -> None:
+        if isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, k)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, key)
+        elif isinstance(v, str) and key in ("logo", "image", "url") and re.search(r"\.(png|jpe?g|webp|svg|gif)(\?|$)", v, re.I):
+            found.append(v)
+    walk(items)
+    return found
+
+
+class Audit:
+    def __init__(self, base: str, sample: int, seed: int) -> None:
+        self.base = base.rstrip("/")
+        self.sample = sample
+        self.rnd = random.Random(seed)
+        self.sem = asyncio.Semaphore(4)
+        self.status_cache: Dict[str, Tuple[int, str]] = {}
+        self.findings: Dict[str, Any] = {"base": self.base, "date": date.today().isoformat()}
+        self.problems: List[Tuple[str, str, str]] = []   # (severity, area, text)
+
+    def flag(self, sev: str, area: str, text: str) -> None:
+        self.problems.append((sev, area, text))
+
+    async def get(self, c: httpx.AsyncClient, url: str, ua: str = "Googlebot", follow: bool = False) -> httpx.Response:
+        async with self.sem:
+            for attempt in range(3):
+                try:
+                    return await c.get(url, headers={"User-Agent": UA.get(ua, ua)}, follow_redirects=follow, timeout=30)
+                except httpx.HTTPError:
+                    if attempt == 2:
+                        raise
+                    await asyncio.sleep(2 * (attempt + 1))
+        raise RuntimeError("unreachable")
+
+    async def status(self, c: httpx.AsyncClient, url: str) -> Tuple[int, str]:
+        """Status of a URL without following redirects, with the redirect target (cached)."""
+        if url not in self.status_cache:
+            try:
+                r = await self.get(c, url)
+                self.status_cache[url] = (r.status_code, r.headers.get("location", ""))
+            except Exception as e:  # noqa: BLE001 - an unreachable URL is itself a finding
+                self.status_cache[url] = (0, type(e).__name__)
+        return self.status_cache[url]
+
+    async def site_files(self, c: httpx.AsyncClient) -> List[str]:
+        f: Dict[str, Any] = {}
+        r = await self.get(c, self.base + "/robots.txt")
+        robots = r.text if r.status_code == 200 else ""
+        f["robots"] = {"status": r.status_code, "sitemaps": re.findall(r"(?im)^sitemap:\s*(\S+)", robots),
+                       "agents": re.findall(r"(?im)^user-agent:\s*(\S+)", robots), "disallow": sorted(set(re.findall(r"(?im)^disallow:\s*(\S*)", robots)))}
+        if r.status_code != 200:
+            self.flag("high", "robots", f"robots.txt answers {r.status_code}")
+        for bot in ("GPTBot", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended"):
+            if bot.lower() not in robots.lower():
+                self.flag("low", "robots", f"{bot} is not named in robots.txt (it then follows the * group)")
+        r = await self.get(c, self.base + "/sitemap.xml")
+        locs = re.findall(r"<loc>([^<]+)</loc>", r.text) if r.status_code == 200 else []
+        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", r.text) if r.status_code == 200 else []
+        kinds: Dict[str, List[str]] = defaultdict(list)
+        for u in locs:
+            p = urlsplit(u).path.strip("/")
+            head = p.split("/")[0] if p else "(home)"
+            kinds[head if "/" in p else (head if head in ("stocks", "funds", "glossary") else "pages")].append(u)
+        common = Counter(mods).most_common(3)
+        f["sitemap"] = {"status": r.status_code, "urls": len(locs), "is_index": "<sitemapindex" in r.text, "by_type": {k: len(v) for k, v in sorted(kinds.items())},
+                        "lastmod_most_common": common, "hosts": sorted({urlsplit(u).netloc for u in locs})}
+        if r.status_code != 200 or not locs:
+            self.flag("high", "sitemap", f"sitemap.xml answers {r.status_code} with {len(locs)} addresses")
+        if mods and common and common[0][1] / max(len(mods), 1) > 0.5:
+            self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): not the real last-change dates")
+        if not f["sitemap"]["is_index"] and len(locs) > 5000:
+            self.flag("low", "sitemap", f"one flat sitemap of {len(locs)} addresses (the plan: an index plus stocks/funds/glossary/pages children)")
+        r = await self.get(c, self.base + "/llms.txt")
+        f["llms"] = {"status": r.status_code, "chars": len(r.text)}
+        for word in ("FinLit IQ", "Silver", "Basic plan", "Everything stays free"):
+            if r.status_code == 200 and word.lower() in r.text.lower():
+                self.flag("medium", "llms.txt", f"llms.txt still says \"{word}\" (retired or changed)")
+        for path in ("/favicon.ico", "/.well-known/security.txt", "/manifest.webmanifest", "/apple-touch-icon.png", "/icon-512.png"):
+            st, _ = await self.status(c, self.base + path)
+            f.setdefault("files", {})[path] = st
+            if st != 200:
+                self.flag("medium", "files", f"{path} answers {st}")
+        r = await self.get(c, self.base + "/manifest.webmanifest")
+        if r.status_code == 200:
+            try:
+                for icon in r.json().get("icons", []):
+                    st, _ = await self.status(c, urljoin(self.base + "/", icon["src"]))
+                    if st != 200:
+                        self.flag("medium", "manifest", f"manifest icon {icon['src']} answers {st}")
+            except ValueError:
+                self.flag("medium", "manifest", "manifest.webmanifest is not valid JSON")
+        host = urlsplit(self.base).netloc
+        if host == "finlitventures.com":
+            for alt in ("https://www.finlitventures.com/", "http://finlitventures.com/", "https://app.finlitventures.com/"):
+                st, loc = await self.status(c, alt)
+                f.setdefault("hosts", {})[alt] = [st, loc]
+                if alt.startswith("https://app.") and st == 200:
+                    self.flag("low", "hosts", "app.finlitventures.com serves full copies (200) instead of a 301 to the main site")
+                elif not alt.startswith("https://app.") and st not in (301, 308):
+                    self.flag("high", "hosts", f"{alt} answers {st}, not a permanent redirect")
+        self.findings["files"] = f
+        return locs
+
+    async def page(self, c: httpx.AsyncClient, path: str) -> Dict[str, Any]:
+        url = self.base + path
+        out: Dict[str, Any] = {"path": path}
+        r = await self.get(c, url, "Googlebot")
+        out["status"] = r.status_code
+        if r.status_code in (301, 302, 307, 308):
+            out["location"] = r.headers.get("location", "")
+            return out
+        g = Page()
+        g.feed(r.text)
+        r2 = await self.get(c, url, "GPTBot")
+        out["same_for_bots"] = r.content == r2.content
+        text = re.sub(r"\s+", " ", " ".join(g.seo_text)).strip()
+        items = ld_items(g.ld)
+        canon = next((l.get("href", "") for l in g.links if l.get("rel") == "canonical"), "")
+        icons = [l.get("href", "") for l in g.links if "icon" in l.get("rel", "")]
+        out.update({"title": g.title.strip(), "title_len": len(g.title.strip()), "description": g.meta.get("description", ""),
+                    "canonical": canon, "robots": g.meta.get("robots", ""), "h1": [h.strip() for h in g.h1], "words": len(text.split()),
+                    "seo_links": len(g.hrefs), "ld_types": sorted({str(i.get("@type")) for i in items}), "ld_images": sorted(set(logos_in(items))),
+                    "og_image": g.meta.get("og:image", ""), "twitter_card": g.meta.get("twitter:card", ""), "icons": icons,
+                    "internal_links": sorted({h for h in g.all_hrefs if h.startswith("/") and not h.startswith("//")})})
+        clean = ADVICE_OK.sub(" ", text)
+        out["advice_words"] = sorted({m.group(0).lower() for m in ADVICE.finditer(clean)})
+        out["verbs"] = [clean[max(0, m.start() - 70):m.end() + 40].strip() for m in VERBS.finditer(clean)][:3]
+        out["sentences"] = [x.strip() for x in re.split(r"(?<=[.!?:])\s+|\s{2,}", text) if x.strip()]
+        return out
+
+    def judge(self, p: Dict[str, Any]) -> None:
+        path = p["path"]
+        if p["status"] in (301, 302, 307, 308):
+            return
+        if p["status"] != 200:
+            self.flag("high" if p["status"] >= 500 else "medium", "pages", f"{path} answers {p['status']}")
+            return
+        noindex = "noindex" in p["robots"]
+        if not p["title"]:
+            self.flag("high", "pages", f"{path}: no <title>")
+        elif p["title_len"] > 70 and not noindex:
+            self.flag("low", "pages", f"{path}: title is {p['title_len']} characters (Google shows about 60-70)")
+        if not noindex:
+            d = len(p["description"])
+            if d == 0:
+                self.flag("medium", "pages", f"{path}: no meta description")
+            elif d > 170:
+                self.flag("low", "pages", f"{path}: description is {d} characters (about 155 show)")
+            if not p["canonical"]:
+                self.flag("medium", "pages", f"{path}: no canonical link")
+            elif p["canonical"].rstrip("/") != (self.base + path).rstrip("/"):
+                self.flag("low", "pages", f"{path}: canonical points elsewhere ({p['canonical']})")
+            if len(p["h1"]) != 1:
+                self.flag("low", "pages", f"{path}: {len(p['h1'])} H1 headings")
+            if p.get("own_words", p["words"]) < 120:
+                self.flag("medium", "content", f"{path}: only {p.get('own_words', p['words'])} words of its own in the crawler text (the rest is the shared link block)")
+        if not p["same_for_bots"]:
+            self.flag("low", "pages", f"{path}: Googlebot and GPTBot got different HTML (could be a timestamp; check it is not cloaking)")
+        if p["advice_words"]:
+            self.flag("high", "compliance", f"{path}: advice words in crawler text: {', '.join(p['advice_words'])}")
+        for v in p.get("verbs", []):
+            self.flag("low", "compliance", f"{path}: read this wording (describe, never advise): \"…{v}…\"")
+        if not p["og_image"] and not noindex:
+            self.flag("medium", "pages", f"{path}: no og:image (share previews show no picture)")
+
+    async def run(self) -> None:
+        async with httpx.AsyncClient(http2=False, headers={"Accept": "text/html,application/xhtml+xml"}) as c:
+            locs = await self.site_files(c)
+            by_type: Dict[str, List[str]] = defaultdict(list)
+            for u in locs:
+                p = urlsplit(u).path
+                by_type[p.strip("/").split("/")[0] or "(home)"].append(p or "/")
+            picks: List[str] = list(PAGES)
+            for kind, paths in sorted(by_type.items()):
+                picks += self.rnd.sample(paths, min(self.sample, len(paths)))
+            picks = list(dict.fromkeys(picks))
+            pages = await asyncio.gather(*(self.page(c, p) for p in picks))
+            ok = [p for p in pages if p["status"] == 200]
+            # The shared link block: sentences on more than a third of the pages. A page's own words are the rest.
+            seen = Counter(x for p in ok for x in set(p.get("sentences", [])))
+            for p in ok:
+                p["own_words"] = sum(len(x.split()) for x in p.pop("sentences", []) if seen[x] <= max(2, len(ok) // 3))
+            for p in pages:
+                self.judge(p)
+            # The same title on different indexable addresses: Google sees duplicates.
+            titles: Dict[str, List[str]] = defaultdict(list)
+            for p in ok:
+                if "noindex" not in p["robots"]:
+                    titles[p["title"]].append(p["path"])
+            for t, ps in titles.items():
+                if len(ps) > 1:
+                    self.flag("high", "duplicates", f"{len(ps)} indexable pages share the title \"{t}\": {', '.join(ps)}")
+            # Indexable pages that the sitemap leaves out.
+            listed = {urlsplit(u).path for u in locs}
+            for p in ok:
+                if "noindex" not in p["robots"] and p["path"] not in listed and p["path"] != "/" and p["canonical"].rstrip("/") == (self.base + p["path"]).rstrip("/"):
+                    self.flag("low", "sitemap", f"{p['path']} is indexable but not in the sitemap")
+            # A permanent redirect must land on an indexable page.
+            for p in pages:
+                if p["status"] in (301, 308) and p.get("location"):
+                    tgt = urljoin(self.base + "/", p["location"])
+                    r = await self.get(c, tgt)
+                    g = Page()
+                    g.feed(r.text)
+                    if r.status_code != 200 or "noindex" in g.meta.get("robots", ""):
+                        self.flag("medium", "moved", f"{p['path']} redirects to {p['location']}, which answers {r.status_code} {g.meta.get('robots', '')}".strip())
+            # Made-up addresses must answer 404.
+            for fake in FAKE:
+                st, loc = await self.status(c, self.base + fake)
+                self.findings.setdefault("fake", {})[fake] = st
+                if st == 200:
+                    self.flag("medium", "soft404", f"{fake} (made up) answers 200, not 404: every misspelt address becomes a duplicate page")
+            # Old logo artwork, counted once per file.
+            old: Dict[str, int] = Counter()
+            for p in ok:
+                for img in {p["og_image"], *p["ld_images"]}:
+                    if any(h in img for h in OLD_LOGO_HINTS):
+                        old[img.replace(self.base, "")] += 1
+            for img, n in old.items():
+                self.flag("high", "brand", f"{img} is the 28 Nov logo artwork (not the 6 Dec logo pack), used on {n} of {len(ok)} pages audited")
+            self.findings["pages"] = pages
+            # Company pages with the facts block (stage S3): a random sample of 40 from the sitemap.
+            stocks = self.rnd.sample(by_type.get("stocks", []), min(40, len(by_type.get("stocks", []))))
+            got = await asyncio.gather(*(self.get(c, self.base + p) for p in stocks))
+            thin = [p for p, r in zip(stocks, got) if r.status_code == 200 and "How healthy is" not in r.text]
+            self.findings["company_facts"] = {"sampled": len(stocks), "with_facts": len(stocks) - len(thin), "thin": thin}
+            if stocks and len(thin) > len(stocks) // 20:
+                self.flag("high", "content", f"{len(stocks) - len(thin)} of {len(stocks)} random company pages carry the facts block; the rest are thin "
+                          f"(for example {', '.join(t.rsplit('/', 1)[-1] for t in thin[:5])})")
+            # Every image named as a share picture, JSON-LD logo or tab icon: does it load?
+            imgs = sorted({urljoin(self.base + "/", u) for p in pages for u in [p.get("og_image", "")] + p.get("ld_images", []) + p.get("icons", []) if u})
+            self.findings["images"] = {u.replace(self.base, ""): (await self.status(c, u))[0] for u in imgs}
+            for u, st in self.findings["images"].items():
+                if st != 200:
+                    self.flag("high", "brand", f"image {u} answers {st} (named in the HTML)")
+            # Internal links from the crawler HTML and a sitemap sample: anything not 200 is a moved or removed page.
+            links = sorted({l.split("#")[0] for p in pages for l in p.get("internal_links", []) if l.split("#")[0]})
+            sample = [urlsplit(u).path for kind, ps in by_type.items() for u in self.rnd.sample(ps, min(self.sample * 3, len(ps)))]
+            check = sorted(set(links) | set(sample))
+            res = await asyncio.gather(*(self.status(c, self.base + l) for l in check))
+            bad = {l: s for l, s in zip(check, res) if s[0] != 200}
+            self.findings["links_checked"] = len(check)
+            self.findings["links_not_200"] = bad
+            for l, (st, loc) in bad.items():
+                where = "sitemap" if l in sample else "an internal link"
+                if st in (301, 308):
+                    self.flag("medium", "moved", f"{l} ({where}) answers {st} to {loc}: link to the new address directly")
+                elif st in (302, 307):
+                    self.flag("low", "moved", f"{l} ({where}) answers a temporary {st} to {loc}")
+                else:
+                    self.flag("high", "moved", f"{l} ({where}) answers {st}")
+
+    def report(self) -> str:
+        f = self.findings
+        files = f["files"]
+        lines = [f"# Live search audit: {f['base']} ({f['date']})", "",
+                 f"- robots.txt {files['robots']['status']}; sitemaps listed: {', '.join(files['robots']['sitemaps']) or 'none'}",
+                 f"- sitemap.xml {files['sitemap']['status']}: {files['sitemap']['urls']} addresses, index: {files['sitemap']['is_index']}, by type: {files['sitemap']['by_type']}",
+                 f"- most common lastmod dates: {files['sitemap']['lastmod_most_common']}",
+                 f"- llms.txt {files['llms']['status']} ({files['llms']['chars']} characters); files: {files.get('files')}",
+                 f"- hosts: {files.get('hosts', {})}",
+                 f"- pages audited: {len(f['pages'])}; links and sitemap addresses checked: {f['links_checked']}",
+                 f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled", "",
+                 "## Problems found (most serious first)", ""]
+        order = {"high": 0, "medium": 1, "low": 2}
+        seen = set()
+        for sev, area, text in sorted(self.problems, key=lambda x: (order[x[0]], x[1], x[2])):
+            if (sev, area, text) not in seen:
+                seen.add((sev, area, text))
+                lines.append(f"- **{sev}** · {area} · {text}")
+        lines += ["", "## Pages", "", "| page | status | title chars | desc chars | H1 | words (own) | JSON-LD | share image |", "|---|---|---|---|---|---|---|---|"]
+        for p in f["pages"]:
+            if p["status"] != 200:
+                lines.append(f"| {p['path']} | {p['status']} {p.get('location', '')} | | | | | | |")
+                continue
+            lines.append(f"| {p['path']} | 200{' noindex' if 'noindex' in p['robots'] else ''} | {p['title_len']} | {len(p['description'])} | {len(p['h1'])} | {p['words']} ({p.get('own_words', '')}) | "
+                         f"{', '.join(p['ld_types'])} | {p['og_image'].replace(f['base'], '')} |")
+        lines += ["", "## Images named in the HTML", ""] + [f"- {u}: {st}" for u, st in f["images"].items()]
+        lines += ["", "## Made-up addresses (each should answer 404)", ""] + [f"- {u}: {st}" for u, st in f.get("fake", {}).items()]
+        return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--base", default="https://finlitventures.com")
+    ap.add_argument("--sample", type=int, default=2, help="sitemap addresses audited per page type (and 3x that checked for status)")
+    ap.add_argument("--seed", type=int, default=12)
+    ap.add_argument("--json", type=Path)
+    a = ap.parse_args()
+    audit = Audit(a.base, a.sample, a.seed)
+    asyncio.run(audit.run())
+    sys.stdout.write(audit.report())
+    if a.json:
+        a.json.write_text(json.dumps({"findings": audit.findings, "problems": audit.problems}, indent=1, default=str))
+    return 1 if any(s == "high" for s, _, _ in audit.problems) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

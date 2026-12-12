@@ -25,6 +25,8 @@ node_modules
 
 frontend/dist-guard-*/
 frontend/.layout-guard/
+frontend/dist-width-guard/
+frontend/.width-guard/
 
 # Preserved CMS fallback assets referenced by legacy article records.
 !site-api/backend/content_uploads/05aba463-c278-429c-9d35-74b5c402d0ff.png

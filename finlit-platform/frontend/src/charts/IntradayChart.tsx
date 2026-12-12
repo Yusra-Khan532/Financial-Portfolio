@@ -7,6 +7,7 @@ import { useChart } from "./useChart";
 import type { Intraday } from "../lib/api";
 import { ChartZoom } from "../components/ChartZoom";
 import { candleNote, intradayCandles, maxCandles } from "../lib/candles";
+import { CANDLE } from "./candleColours";
 import { drawCandleVolume, drawCandles } from "./candleDraw";
 import { fitTip } from "./tipFit";
 
@@ -61,7 +62,7 @@ export function IntradayChart({ data, showVol, candles = false }: { data: Intrad
         if (k % every === 0) place(x(i), axisDay(s.t[i], data.range));
       });
     }
-    const slotW = oneDay ? (iw * iv) / (d1 - d0) : iw / n, cbw = Math.max(1, Math.min(14, slotW * 0.64));
+    const slotW = oneDay ? (iw * iv) / (d1 - d0) : iw / n, cbw = Math.max(1, Math.min(14, slotW * CANDLE.body));
     if (showVol && cs) drawCandleVolume(svgEl, s, x, H - pb, volH, cbw);
     else if (showVol) {
       const vv = s.v.map((v) => v ?? 0), vmax = Math.max(...vv, 1), base = H - pb;
