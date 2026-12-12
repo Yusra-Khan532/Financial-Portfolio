@@ -2421,6 +2421,8 @@ async def filters(request: Request, screen: bool = False, fields: str = Query(""
             opts = await conn.fetch("SELECT option_class, count(*) FILTER (WHERE active) AS active FROM mf_schemes GROUP BY 1")
             tot = await conn.fetchrow("SELECT count(*) AS total, count(*) FILTER (WHERE active) AS active, count(*) FILTER (WHERE has_hist) AS hist FROM mf_schemes")
             facts = await _facts(conn)
+            # task #656: the fund size date most live schemes carry, for the list's data status chip ("AUM: Nov 2026 month-end")
+            aum = await conn.fetchrow("SELECT aum_asof, aum_kind FROM mf_schemes WHERE active AND aum_asof IS NOT NULL GROUP BY 1, 2 ORDER BY count(*) DESC, 1 DESC LIMIT 1")
             block = None
             if scr is not None:
                 from .mfscreen import facets as screen_facets
@@ -2435,7 +2437,8 @@ async def filters(request: Request, screen: bool = False, fields: str = Query(""
         out = {"categories": list(merged.values()), "tabs": [{"key": k, "label": t} for k, t in TABS],
                "amcs": [{"name": a["amc"], "active": a["active"], "total": a["total"]} for a in amcs],
                "plans": [{"name": p["plan"], "active": p["active"]} for p in plans], "options": [{"name": o["option_class"], "active": o["active"]} for o in opts],
-               "totals": {"schemes": tot["total"], "active": tot["active"], "withHistory": tot["hist"]}, **facts}
+               "totals": {"schemes": tot["total"], "active": tot["active"], "withHistory": tot["hist"]},
+               "aumAsOf": iso(aum["aum_asof"]) if aum else None, "aumKind": aum["aum_kind"] if aum else None, **facts}
         if block is not None:
             out["screen"] = block
         return out

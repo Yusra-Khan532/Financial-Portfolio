@@ -149,7 +149,7 @@ function useSnapColumns(tref: React.RefObject<HTMLTableElement | null>, rows: un
   }, [tref, rows, cols]);   // the columns and the rows decide the widths
 }
 
-export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, empty, navLatest }: {
+export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, empty, navLatest, start }: {
   rows: FundRow[]; cols: ColId[]; q: ListQuery; onSort: (s: SortKey) => void; picked: number[]; onPick: (code: number, name?: string) => void; peers?: Record<string, PeerStats>;
   /** Task #375: the Mutual Funds page's wishlist star on each scheme (left out where the table is drawn elsewhere). */
   wish?: { has: (code: number) => boolean; toggle: (code: number, name: string) => void };
@@ -157,6 +157,9 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   empty?: React.ReactNode;
   /** Task #656: the NAV in use (the list's dataDate); a live scheme on an older NAV shows its date in amber. */
   navLatest?: string | null;
+  /** Task #656 (layout item 6: "Table at full width, with a # column numbering rows 1, 2, 3"): the rows before this page (page 2 of 50 starts at 51).
+   *  Given, each row shows its number in a narrow lane at the left of the frozen Scheme cell, under a "#" heading, so it stays in view while the table slides. */
+  start?: number;
 }) {
   const defs = COLUMNS.filter((c) => cols.includes(c.id));
   const { has } = useUI();
@@ -186,7 +189,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   const cls = (c: ColDef) => (c.num ? "num" : "txt") + (c.id === "category" ? " fp-l" : "") + (c.group ? ` mf-retcol mf-g-${c.group}` : "") + ` mf-c-${c.id}`;
   // one header cell: the Scheme heading (c null) or a column's; rowSpan 2 when the header has a group row and this column is outside any group
   const head = (c: ColDef | null, rowSpan?: number) => c == null
-    ? <th key="scheme" scope="col" rowSpan={rowSpan} className="fp-l" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
+    ? <th key="scheme" scope="col" rowSpan={rowSpan} className="fp-l" aria-sort={sorted("name")}>{start != null && <span className="mf-rnh" aria-hidden="true">#</span>}<button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
     : <th key={c.id} scope="col" rowSpan={rowSpan} aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
         {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
       </th>;
@@ -198,9 +201,10 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   useEffect(() => { setAll(false); }, [rows]);
   const cut = phone && !all && rows.length > PHONE_ROWS;
   const shown = cut ? rows.slice(0, PHONE_ROWS) : rows;
+  const at = new Map(rows.map((r, i) => [r.code, i]));   // task #656: each row's place on the page, for its number (start + place + 1)
   return (
     <>
-    <HScroll label="schemes table" className="mf-tw" pinBelow="header.top, .ma-hub" pinCells>{/* task #341: the header stays in view while the list scrolls down. Task #624 (MF-10): it now follows the
+    <HScroll label="schemes table" className="mf-tw" pinBelow="header.top, .ma-hub, .fbar.fb-min, .fbar.fb-phone" pinWatch="header.top, .ma-hub, .fbar" pinCells>{/* task #341: the header stays in view while the list scrolls down. Task #624 (MF-10): it now follows the
       page under the site's top bar (pinBelow) instead of a 712px inner scroll box, so there is one scroll; the ◀ ▶ buttons and the slider show when the
       columns do not fit (at 1150px only Scheme to NAV fitted and the return columns were cut at the edge with no cue) */}
       <table className="mf-table" ref={tref}>
@@ -225,6 +229,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 {/* task #426: the cell stays a table cell (it was display:flex, so it was only as tall as its own text and its row's lines did not meet);
                     the tick, the star and the name sit side by side in this box instead */}
                 <span className="mf-namein">
+                {start != null && <span className="mf-rn mono">{(start + (at.get(r.code) ?? 0) + 1).toLocaleString("en-IN")}</span>}
                 <span className="mf-rowacts">{/* task #375: the compare tick and, under it, the wishlist star */}
                 <label className="mf-pickbox" title={picked.includes(r.code) ? "Remove from comparison" : "Add to comparison"}>
                   <input type="checkbox" checked={picked.includes(r.code)} onChange={() => onPick(r.code, `${displayName(r.name)} · ${planWords(r.plan, r.option, r.category)}`)} aria-label={`Compare ${rowLabel(r)}`} />

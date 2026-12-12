@@ -1,0 +1,44 @@
+/* Task #656 (FinLit MF, ETF and SIP Pulse change list, 12 Dec 2026), /funds: the filters in the shared bar above the table (filterbar656.css), so
+   the table has the whole page width; the quick screens as one row of chips, the active one filled green; and the right-edge fade, narrow and in the
+   card's colour, only while more columns are to the right. */
+.mf-list .mf-main.mf-full { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* 2. quick screens: "one horizontal row of chips, plus 'What are these?'. One active chip at a time, shown filled green" */
+.mf-freq-bar { display: grid; gap: 8px; }
+.mf-freq-bar .mf-freq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mf-freq-bar .mf-freq-k { margin-right: 2px; }
+.mf-list .mf-freq-bar .mf-freq-b[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.mf-freq-bar .mf-freq-about { margin-left: 0; }
+/* a little tighter than the old side panel's chips so the six screens and "What are these?" stay on one line from 1366 px up (it wraps below that) */
+.mf-list .mf-freq-bar .mf-freq-b { padding: 0 10px; }
+/* the old side panel's padding (mf341.css .mf-freq) is dropped in the bar, so the chips line up with the filters under them; the line under them stays on
+   a desktop, and a phone's scrolling row has neither */
+.mf-list .fbar .mf-freq-bar { padding: 0 0 12px; }
+.mf-list .fb-phone .mf-freq-bar { padding: 0; border-bottom: 0; }
+.fb-phone .mf-freq-bar .mf-freq-row { flex-wrap: nowrap; }
+.fb-phone .mf-freq-bar .mf-freq-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the chips speak for themselves on a phone */
+.fb-phone .mf-freq-bar .mf-freq-b, .fb-phone .mf-freq-bar .mf-freq-about { flex: none; min-height: 44px; }
+
+/* the search box in the filter row: its label above it, as the other filters have */
+.fbar .mf-search-w.fb-q { display: grid; gap: 4px; }
+.fbar .mf-search { height: 38px; }
+.fbar .mf-search input { font-size: var(--fs-14); }
+.fb-sheet .mf-search { height: 44px; }
+.fbar .fb-stack { display: grid; gap: 12px; }
+.fbar .fb-sub { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.fbar .fb-status .fb-list { width: 100%; }
+
+/* 1. the right-edge fade: was a 46 px fade to the page colour over the last columns. Now about 24 px, never hiding a figure outright (the edge keeps a third
+   of its ink, so the card's colour shows through rather than white), and only while more columns are to the right (HScroll's has-more) */
+.mf-tw.has-more { -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), color-mix(in srgb, black 35%, transparent)); mask-image: linear-gradient(to right, black calc(100% - 24px), color-mix(in srgb, black 35%, transparent)); }
+
+/* 6. the table toolbar: "Sort dropdown on the left; Columns and full-screen on the right" (Columns and enlarge already sit at the right of the card's
+   top line, mf341.css); Sort takes the left of that same line. A phone gives Sort its own line under Columns and enlarge, so nothing overlaps. */
+.mf-list .mf-tablecard > .mf-tbar-sort { position: absolute; top: 8px; left: 10px; z-index: 10; }
+.mf-list .mf-tablecard > .mf-tbar-sort .srt-pb { min-height: 36px; }
+@media (max-width: 760px) { .mf-list .mf-tablecard > .mf-tbar-sort { position: static; padding: 44px 10px 8px; } }   /* its own line under Columns and enlarge */
+/* and "a # column numbering rows 1, 2, 3": a narrow lane at the left of the frozen Scheme cell, so the number stays in view while the table slides */
+.mf-list .mf-table .mf-rn, .mf-list .mf-table .mf-rnh { flex: none; width: 28px; text-align: right; color: var(--muted); font-size: var(--fs-12); }
+.mf-list .mf-table .mf-rn { padding-top: 3px; }
+.mf-list .mf-table th.fp-l .mf-rnh { display: inline-block; margin-right: 10px; vertical-align: middle; font-weight: 600; }
+@media (max-width: 640px) { .mf-list .mf-table .mf-rn, .mf-list .mf-table .mf-rnh { width: 22px; } }

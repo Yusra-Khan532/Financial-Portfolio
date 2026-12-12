@@ -7,7 +7,7 @@ import { CARDS } from "../lib/mfCategories";
 import { cardOn } from "./Dashboard";
 
 const css = readFileSync(join(__dirname, "..", "styles", "mf.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-const funds = readFileSync(join(__dirname, "..", "pages", "Funds.tsx"), "utf8");
+const funds = readFileSync(join(__dirname, "FundsBar.tsx"), "utf8");   // task #656: the cards are the filter bar's quick screens
 
 describe("Six category cards (task #340)", () => {
   const c = CARDS[2];
@@ -17,6 +17,7 @@ describe("Six category cards (task #340)", () => {
     expect(cardOn({ tab: c.tab, cats: [c.key, "x"] } as never, c)).toBe(false);
   });
   it("pressing the chosen card again clears it (every category of its tab); another card picks that one", () => {
+    // task #656: the cards are the quick screens of the filter bar (mf/FundsBar.tsx), with the same press-again behaviour
     expect(funds).toContain('set(cardOn(q, c) ? { cats: null, view: "" } : { tab: c.tab, cats: [c.key], view: "" })');
   });
   it("the chosen card keeps its count in place (no slide onto the title) and shows its tick in the lower right corner", () => {

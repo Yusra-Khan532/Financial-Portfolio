@@ -55,6 +55,7 @@ export type FilterCategory = {
 export type FundFilters = Facts & {
   categories: FilterCategory[]; amcs: { name: string; active: number; total: number }[]; plans: { name: string; active: number }[]; options: { name: string; active: number }[];
   totals: { schemes: number; active: number; withHistory: number };
+  /** task #656: the fund size date most live schemes carry, and its kind ("m" month-end, "q" AMFI's quarterly average) */ aumAsOf?: string | null; aumKind?: string | null;
 };
 export type Ret = { value: number | null; kind: "absolute" | "cagr"; from: string | null; why: string | null };
 export type Risk = {
@@ -213,9 +214,12 @@ export function writeCols(cols: ColId[]) { saveUi(COLS_KEY, 5, cols); }
 export type ListQuery = {
   q: string; amc: string; plan: string; option: string; status: "" | "active" | "stopped"; sort: SortKey | ""; dir: "asc" | "desc"; page: number; size: number;
   min1y: string; max1y: string; min5y: string; max5y: string; view: "" | "ready" | "wish"; tab: TabKey | "all"; cats: string[] | null;
+  /** task #656 (More filters): fund size in ₹ crore, expense ratio in %, years since launch, and the Mutual Fund Score (Gold) */
+  minaum: string; maxaum: string; minter: string; maxter: string; minage: string; maxage: string; minsc: string; maxsc: string;
 };
 export const SIZES = [25, 50, 100];
-export const EMPTY_QUERY: ListQuery = { q: "", amc: "", plan: "", option: "", status: "", sort: "", dir: "asc", page: 1, size: 50, min1y: "", max1y: "", min5y: "", max5y: "", view: "", tab: "all", cats: null };
+export const EMPTY_QUERY: ListQuery = { q: "", amc: "", plan: "", option: "", status: "", sort: "", dir: "asc", page: 1, size: 50, min1y: "", max1y: "", min5y: "", max5y: "", view: "", tab: "all", cats: null,
+  minaum: "", maxaum: "", minter: "", maxter: "", minage: "", maxage: "", minsc: "", maxsc: "" };
 /** What /funds shows with nothing in its address. Task #369 (team, 24 Nov 2026: "show all 8500+ funds", "dont preselect any filter in any of the mutual
  *  fund pages"): no filter at all: every category ("All funds"), every plan, every option, still publishing and stopped. */
 export const PAGE_DEFAULTS: ListQuery = { ...EMPTY_QUERY, option: "All" };
@@ -228,6 +232,14 @@ export function tabDefaults(_tab: ListQuery["tab"]): { plan: string; option: str
 export const apiStatus = (s: ListQuery["status"]) => s || "both";
 const SORT_KEYS = new Set<string>(COLUMNS.flatMap((c) => (c.sort ? [c.sort] : [])).concat("name"));
 const RANGE_FIELDS = ["min1y", "max1y", "min5y", "max5y"] as const;
+/** Task #656: the More filters ranges. Each goes to the API as the screener's rng=field:min:max (finlit/mfscreen/spec.py), the score as sc=total:from:below. */
+export const MORE_RANGES = [
+  { k: "aum", api: "aum", lo: "minaum", hi: "maxaum", label: "Fund size", unit: "₹ Cr" },
+  { k: "ter", api: "ter", lo: "minter", hi: "maxter", label: "Expense ratio", unit: "%" },
+  { k: "age", api: "age", lo: "minage", hi: "maxage", label: "Fund age", unit: "years" },
+] as const;
+export const SCORE_FIELDS = ["minsc", "maxsc"] as const;
+const MORE_FIELDS = [...MORE_RANGES.flatMap((r) => [r.lo, r.hi]), ...SCORE_FIELDS] as const;
 const TAB_SET = new Set<string>([...TAB_KEYS, "all"]);
 const CAT_KEY = /^[a-z0-9-]{1,40}$/;
 /** A number typed in a range box, or "" when it is not one (so a stray letter never reaches the server). */
@@ -256,6 +268,8 @@ export function parseQuery(sp: URLSearchParams): ListQuery {
   const old = get("category").trim().slice(0, 160);
   if (old && !sp.has("tab") && !sp.has("cats")) { const c = classify(old); q.tab = c.tab; q.cats = [c.key]; }
   for (const f of RANGE_FIELDS) q[f] = cleanNum(get(f));
+  for (const f of MORE_FIELDS) q[f] = cleanNum(get(f));
+  for (const f of SCORE_FIELDS) if (q[f] !== "" && (Number(q[f]) < 0 || Number(q[f]) > 100)) q[f] = "";
   return q;
 }
 /** Only what differs from the page's defaults goes into the address, so links stay short. */
@@ -264,7 +278,7 @@ export function queryToParams(q: ListQuery): URLSearchParams {
   if (q.tab !== PAGE_DEFAULTS.tab) p.set("tab", q.tab);
   if (q.tab !== "all" && q.cats) p.set("cats", [...q.cats].sort().join(","));
   const d = tabDefaults(q.tab);
-  for (const k of ["q", "amc", "sort", ...RANGE_FIELDS] as const) if (q[k]) p.set(k, q[k]);
+  for (const k of ["q", "amc", "sort", ...RANGE_FIELDS, ...MORE_FIELDS] as const) if (q[k]) p.set(k, q[k]);
   if (q.option !== d.option) p.set("option", q.option || "Growth");
   if (q.plan !== d.plan) p.set("plan", q.plan || "All");
   if (q.status) p.set("status", q.status);
@@ -280,6 +294,8 @@ export function listPath(q: ListQuery, names?: string[] | null): string {
   const p = new URLSearchParams();
   if (q.tab !== "all") { if (q.cats === null) p.set("group", q.tab); else for (const n of [...(names || [])].sort()) p.append("categories", n); }
   for (const k of ["q", "amc", "plan", "option", ...RANGE_FIELDS] as const) if (q[k]) p.set(k, q[k]);
+  for (const r of MORE_RANGES) if (q[r.lo] || q[r.hi]) p.append("rng", `${r.api}:${q[r.lo]}:${q[r.hi]}`);
+  if (q.minsc || q.maxsc) p.set("sc", `total:${q.minsc}:${q.maxsc}`);
   p.set("status", apiStatus(q.status));
   if (q.sort) { p.set("sort", q.sort); p.set("dir", q.dir); }
   p.set("page", String(q.page)); p.set("size", String(q.size));
@@ -289,7 +305,7 @@ export function listPath(q: ListQuery, names?: string[] | null): string {
 export const effectiveQuery = (q: ListQuery): ListQuery => (q.sort || q.q.trim() ? q : { ...q, sort: "aum", dir: "desc" });
 /** Filters beyond the category choice (none on arrival since task #369). */
 export const activeFilterCount = (q: ListQuery) => { const d = tabDefaults(q.tab);
-  return ["amc", ...RANGE_FIELDS].filter((k) => q[k as keyof ListQuery]).length + (q.status ? 1 : 0) + (q.plan !== d.plan ? 1 : 0) + (q.option !== d.option ? 1 : 0); };
+  return ["amc", ...RANGE_FIELDS, ...MORE_FIELDS].filter((k) => q[k as keyof ListQuery]).length + (q.status ? 1 : 0) + (q.plan !== d.plan ? 1 : 0) + (q.option !== d.option ? 1 : 0); };
 
 // ------------------------------------------------------------------------------------------------ categories on the page
 

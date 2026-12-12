@@ -93,7 +93,7 @@ describe("MF-10: the /funds column names follow the page", () => {
   const table = src("mf/FundTable.tsx"), css = src("styles/mfaudit624.css");
   it("no inner scroll box; the names pin under the top bar and, on a phone, the section chips; the sideways buttons show", () => {
     const tag = table.match(/<HScroll label="schemes table"[^>]*>/)?.[0] ?? "";
-    expect(tag).toContain('pinBelow="header.top, .ma-hub"'); expect(tag).toContain("pinCells");
+    expect(tag).toMatch(/pinBelow="header\.top, \.ma-hub(, [^"]*)?"/); expect(tag).toContain("pinCells");   // task #656: and under the sticky filter bar
     expect(tag).not.toMatch(/\btall\b/); expect(tag).not.toContain("controls={false}");
     expect(table).toContain('import "../styles/mfaudit624.css"');
   });
