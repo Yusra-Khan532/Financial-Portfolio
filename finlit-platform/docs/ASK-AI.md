@@ -556,6 +556,15 @@ multipl model working ... also its cost monitoring table" and "that should also 
   `perplexity` as the engine. The Global Desk router (`finlit/ai/providers.py`) lists Perplexity, switched off, for public text only.
 - **Owner step**: add `PERPLEXITY_API_KEY` to `/opt/finlit/.env.aws` (never in code or chat) and restart the API; then choose Perplexity in the
   Console. Tests: `backend/tests/test_ask_perplexity.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AskCost.test.tsx`.
+- **The background features' cost table** (`ai_cost_log`, migration 244, `backend/finlit/ai/costlog.py`; 12 Dec 2026). The concall AI summary, the
+  portfolio AI summary and the document search used to throw away the token counts each reply carries, so an audit of AI costs could only say
+  "not recorded" for them. Each paid call they make now writes one row: the feature (`concall-summary`, `portfolio-summary`, `doc-embed`,
+  `doc-query`, `doc-search-test`), the provider and model, the tokens, and the dollars (Perplexity's own price when it gives one, marked exact;
+  otherwise the tokens times the price list above, and $0.02 per million tokens for `pplx-embed-v2-context-0.6b`). A summary cut off and asked
+  again writes two rows. These calls are kept apart from `ask_cost_log`, whose rows count FinLit AI's answers and feed its daily budgets. A row
+  that cannot be written never breaks the feature. Read: `GET /api/admin/ai-costs?days=30` (administrators): calls, cost and cost per call per
+  feature, and by day and model. No member, question or document text is kept. The portfolio summary now also says which model wrote it (`model`,
+  when `wording` is `model`). Tests: `backend/tests/test_ai_costlog.py`.
 
 ## Answering levels: complete answers, no 200-word cap (task #613, the owner, 7 Dec 2026)
 

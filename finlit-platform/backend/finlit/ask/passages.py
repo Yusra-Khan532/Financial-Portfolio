@@ -143,7 +143,10 @@ async def _embed(client: httpx.AsyncClient, key: str, inputs: Any, kind: str) ->
                           json={"model": EMBED_MODEL, "input": inputs, "input_type": kind, "encoding_format": "base64_int8"})
     if r.status_code != 200:
         raise EmbedError(r.status_code, r.text)
-    return r.json()
+    got = r.json()
+    from ..ai import costlog   # 12 Dec 2026: what each embedding request cost, from the usage Perplexity returns (it was not kept anywhere)
+    await costlog.log_call("doc-embed" if kind == "document" else "doc-query", "perplexity", EMBED_MODEL, costlog.perplexity_usage(got))
+    return got
 
 
 STOP = {401: "the Perplexity key was refused (401)", 403: "the Perplexity key may not use embeddings (403)", 429: "Perplexity asked for fewer requests (429)"}
@@ -555,6 +558,8 @@ MODES = ("keywords", "both", "funnel", "reranked")
 async def _write_question(client: Any, model: str, p: Dict[str, Any]) -> Optional[str]:
     try:
         msg = await client.messages.create(model=model, max_tokens=120, messages=[{"role": "user", "content": EVAL_PROMPT.format(symbol=p["symbol"], text=p["text"][:3000])}])
+        from ..ai import costlog   # 12 Dec 2026: the weekly test's question-writing cost
+        await costlog.log_call("doc-search-test", "claude", model, costlog.anthropic_usage(msg))
     except Exception:
         log.warning("retrieval test: no question for %s p.%s", p["link"], p["page"], exc_info=True)
         return None
