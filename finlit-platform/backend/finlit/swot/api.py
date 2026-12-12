@@ -110,7 +110,7 @@ async def model_call(app):
             model=model, max_tokens=MODEL_TOKENS, system=system, output_config={"effort": "medium"},
             messages=[{"role": "user", "content": user}])
         from ..ai import costlog   # 12 Dec 2026: what the wording cost, from the tokens the reply reports (it was not kept anywhere)
-        await costlog.log_call("portfolio-summary", "claude", model, costlog.anthropic_usage(msg), app.state.store.pool)
+        await costlog.log_call("portfolio-summary", "claude", model, costlog.anthropic_usage(msg), getattr(getattr(app.state, "store", None), "pool", None))
         return "".join(getattr(b, "text", "") for b in msg.content)
     call.model = model          # type: ignore[attr-defined]   # named in the summary, so the page says which model wrote it
     return call
