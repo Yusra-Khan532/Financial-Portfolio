@@ -64,7 +64,7 @@ describe("the price section's Line and Candles tabs", () => {
   it("both views on every range, daily and intraday, the legend and the ? help say what a candle is", () => {
     const sec = read("stock/Sections.tsx");
     expect(sec).toContain('aria-label="Chart view"');
-    expect(sec).toContain('candles={candles} />');                        // the daily and weekly chart
+    expect(sec).toContain('candles={candles} measure={meas.on}');         // the daily and weekly chart (task #659 E24: with Measure)
     expect(sec).toContain('candles={view === "candles"} />');             // the intraday chart
     expect(sec).toContain("<CandleKey />");
     expect(sec).toContain('"This range has closing prices only"');

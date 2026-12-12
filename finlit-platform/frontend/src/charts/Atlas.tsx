@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { MINUS, nf, dateFormat } from "../lib/format";
 import { capFirst } from "../lib/dots";
+import { CANDLE, candleColour, volumeColour } from "./candleColours";
 
 type N = number | null;
 const GRID = "var(--border)", AX = "var(--faint)";
@@ -36,7 +37,7 @@ export function Candles({ t, o, h, l, c, v, ema50, ema200, w: W = 1000 }: { t: s
   if (n < 2 || !vals.length) return null;
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
   const step = (W - pl - pr) / n, X = (i: number) => pl + (i + 0.5) * step, Y = (x: number) => pt + (1 - (x - lo) / (hi - lo)) * ph;
-  const vmax = Math.max(...v.map((x) => x ?? 0), 1), bw = Math.max(1.2, Math.min(7, step * 0.6));
+  const vmax = Math.max(...v.map((x) => x ?? 0), 1), bw = Math.max(1.2, Math.min(7, step * CANDLE.body));
   const line = (arr?: N[]) => { if (!arr) return ""; let d = ""; arr.forEach((x, i) => { if (x != null) d += `${d && arr[i - 1] != null ? "L" : "M"}${X(i).toFixed(1)},${Y(x).toFixed(1)}`; }); return d; };
   const ticks = [0, 1, 2, 3, 4].map((k) => lo + ((hi - lo) * k) / 4);
   const every = Math.max(1, Math.ceil(n / 7));
@@ -47,16 +48,16 @@ export function Candles({ t, o, h, l, c, v, ema50, ema200, w: W = 1000 }: { t: s
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Candlestick chart with 50 and 200 day averages and volume" onMouseLeave={() => setHv(null)}>
         {ticks.map((x) => <g key={x}><line x1={pl} x2={W - pr} y1={Y(x)} y2={Y(x)} stroke={GRID} /><text x={pl - 6} y={Y(x) + 3.5} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{nf(x, 0)}</text></g>)}
         {t.map((d, k) => { if (k % every) return null; return <text key={d} x={X(k)} y={H - 4} textAnchor="middle" fontSize="11" fill={AX}>{dateFormat({ day: "numeric", month: "short" }).format(new Date(d + "T00:00:00"))}</text>; })}
-        {t.map((_, k) => { const up = (c[k] ?? 0) >= (o[k] ?? c[k]), col = up ? "var(--gain)" : "var(--loss)"; const top = Y(Math.max(o[k] ?? c[k], c[k])), bot = Y(Math.min(o[k] ?? c[k], c[k]));
-          return <g key={k} opacity={hv == null || hv === k ? 1 : 0.55}>{h[k] != null && l[k] != null && <line x1={X(k)} x2={X(k)} y1={Y(h[k] as number)} y2={Y(l[k] as number)} stroke={col} strokeWidth="1" />}
+        {t.map((_, k) => { const up = (c[k] ?? 0) >= (o[k] ?? c[k]), col = candleColour(up); const top = Y(Math.max(o[k] ?? c[k], c[k])), bot = Y(Math.min(o[k] ?? c[k], c[k]));
+          return <g key={k} opacity={hv == null || hv === k ? 1 : 0.55}>{h[k] != null && l[k] != null && <line x1={X(k)} x2={X(k)} y1={Y(h[k] as number)} y2={Y(l[k] as number)} stroke={col} strokeWidth={CANDLE.wick} />}
             <rect x={X(k) - bw / 2} y={top} width={bw} height={Math.max(1, bot - top)} fill={col} />
-            <rect x={X(k) - bw / 2} y={vt + vh - ((v[k] ?? 0) / vmax) * vh} width={bw} height={((v[k] ?? 0) / vmax) * vh} fill={col} opacity=".45" /></g>; })}
+            <rect x={X(k) - bw / 2} y={vt + vh - ((v[k] ?? 0) / vmax) * vh} width={bw} height={((v[k] ?? 0) / vmax) * vh} fill={volumeColour(up)} /></g>; })}
         {ema200 && <path d={line(ema200)} fill="none" stroke="var(--c3)" strokeWidth="1.6" />}
         {ema50 && <path d={line(ema50)} fill="none" stroke="var(--c2)" strokeWidth="1.4" strokeDasharray="5 4" />}
         {t.map((_, k) => <rect key={k} x={X(k) - step / 2} y={pt} width={step} height={H - pt} fill="transparent" onMouseEnter={() => setHv(k)} />)}
         {hv != null && <line x1={X(hv)} x2={X(hv)} y1={pt} y2={vt + vh} stroke="var(--border-strong)" />}
       </svg>
-      <div className="clg"><span><i style={{ background: "var(--gain)" }} />Up day</span><span><i style={{ background: "var(--loss)" }} />Down day</span>{ema50 && <span><i style={{ background: "var(--c2)" }} />50-day average</span>}{ema200?.some((x) => x != null) && <span><i style={{ background: "var(--c3)" }} />200-day average</span>}</div>
+      <div className="clg"><span><i style={{ background: CANDLE.up }} />Up day</span><span><i style={{ background: CANDLE.down }} />Down day</span>{ema50 && <span><i style={{ background: "var(--c2)" }} />50-day average</span>}{ema200?.some((x) => x != null) && <span><i style={{ background: "var(--c3)" }} />200-day average</span>}</div>
     </div>
   );
 }
