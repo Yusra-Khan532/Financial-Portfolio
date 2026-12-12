@@ -156,7 +156,7 @@ export function ScreenerLite() {
             </div>
             {chips.length > 0 && <div className="scr-chips">{chips.map((c) => <button key={c.label} className="fchip" onClick={c.clear}>{c.label}<span aria-hidden="true">×</span><span className="sr">remove</span></button>)}</div>}
             {isError ? <div className="state"><h2>The screener is unavailable right now</h2><p>Please try again in a moment.</p></div> : isLoading ? <div className="skeleton" style={{ height: 380 }} /> : (
-              <TableZoom label="Stock screener results"><HScroll className="scr-tw" label="results table"><table className="scr-t">
+              <TableZoom label="Stock screener results"><HScroll className="scr-tw" label="results table"><table data-pin-head className="scr-t">
                 <thead>
                   <tr className="gh"><th />{COLS.map((g) => { const n = g.keys.filter((k) => cols.includes(k)).length; return n ? <th key={g.id} colSpan={n} className="grp">{g.label}</th> : null; })}</tr>
                   <tr><th className="stick fp-l"><button onClick={() => sortBy("name")}>Company {sort.key === "name" ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</button></th>
