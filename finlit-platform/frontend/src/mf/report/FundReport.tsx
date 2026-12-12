@@ -12,7 +12,7 @@ import { useAuthMaybe } from "../../lib/auth";
 import { visits } from "../../lib/recentVisits";
 import { useDocTitle } from "../../lib/title";
 import { dateIN, nf } from "../../lib/format";
-import { categoryShort, etfAddress, navFull, navText } from "../../lib/mf";
+import { categoryShort, etfAddress, navFull, navText, rememberName } from "../../lib/mf";
 import { displayName } from "../../lib/displayName";
 import { useFundWishlist, WISH_MAX } from "../../lib/fundWishlist";
 import { croreOfText, croreText, glancePoints, ordinal, pctOfText, pctS, pctU, romLevel, toneOf } from "../../lib/mfReport";
@@ -204,7 +204,8 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
           {ch ? <span className="msr-chg"><b className={"msr-" + (toneOf(ch.pct) || "muted")}>{ch.abs > 0 ? "+" : ch.abs < 0 ? "−" : ""}₹{nf(Math.abs(ch.abs), 4)} ({pctS(ch.pct)})</b> <span>on {d.navDate ? dateIN(d.navDate) : "the latest NAV"}, against {ch.since ? dateIN(ch.since, { day: "numeric", month: "short" }) : "the NAV before it"}</span></span>
             : <span className="msr-chg"><span>{d.active ? "The previous NAV is not on file yet, so no day change is shown." : "This scheme has stopped publishing NAVs."}</span></span>}
           <div className="msr-actions">
-            <button type="button" className="msr-btn primary" onClick={() => go("compare")}>Compare mutual funds</button>
+            {/* task #660 (31-g1): opens Mutual fund compare with this fund in slot 1 (it used to scroll to "AMC and Non-AMC" far down the page) */}
+            <Link className="msr-btn primary" to={`/funds/compare?ids=${d.code}`} onClick={() => rememberName(d.code, displayName(d.name))}>Compare mutual funds</Link>
             {shown ? <ScoreAlertButton code={s?.inherited?.code ?? d.code} name={displayName(d.name)} />
               : <button type="button" className="msr-btn" onClick={() => (s?.locked ? upgrade("gold", "Following the Mutual Fund Score is part of Gold.") : toast("This fund has no Mutual Fund Score to follow yet."))}>Follow score{s?.locked && <span className="msr-lock"><LockIcon />Gold</span>}</button>}
             <button type="button" className="msr-btn" aria-pressed={wish.has(d.code)} onClick={() => {

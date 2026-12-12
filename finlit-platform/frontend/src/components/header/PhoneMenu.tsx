@@ -4,6 +4,7 @@
 // reaches them on a phone: Help (Raise a Query, Share feedback), the Tools button switch, Desktop site, Sign out, and the admins' two controls.
 // The same sections, without the bar's buttons, are the computer's folded menu (the menu button at 1265 px and narrower): `variant="panel"`.
 import { useEffect, useRef, useState } from "react";
+import { personName } from "../../lib/personName";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../../lib/auth";
 import { useUI } from "../../lib/ui";
@@ -117,7 +118,7 @@ export function PhoneMenu() {
           <button type="button" className="flh-b flh-pm-wod" onClick={then(() => dispatchEvent(new Event(OPEN_WOD)))} aria-haspopup="dialog"><HIcon name="book" size={16} />Word of the Day</button>
         </div>
         {user ? <Link to="/account/plan" className="flh-pm-acct" onClick={close}><Avatar letter={initialOf(user.name, user.email)} />
-          <span><b>{user.name || "Your account"}</b><small>Your account · {capFirst(planName(planKey))} plan</small></span></Link>
+          <span><b>{personName(user.name) || "Your account"}</b><small>Your account · {capFirst(planName(planKey))} plan</small></span></Link>
           : (ready || DEMO) && <div className="flh-pm-two">
             <Link to="/login" className="flh-pm-in" onClick={close}>Sign in</Link>
             <Link to="/login?mode=signup" className="flh-pm-free" onClick={close}>Start free</Link>
