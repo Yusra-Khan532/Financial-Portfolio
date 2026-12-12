@@ -14,7 +14,7 @@ export type SipGroup = {
   rpf: number | null; need: number | null; topSh: number | null; pasSh: number | null; spread: number | null;
 };
 export type SipSectors = {
-  status: "ok"; source: string; groups: SipGroup[]; year: number; retDate: string | null; aumAsOf: string | null; aumLabel: string | null;
+  status: "ok"; source: string; groups: SipGroup[]; year: number; retDate: string | null; aumAsOf: string | null; aumLabel: string | null; aumKind?: "month" | "quarter" | null; aumOther?: number;
   totals: { aum: number; n: number; groups: number; new26: number; best: string | null; worst: string | null; spread: number | null }; rules: string;
 };
 export type SipEmpty = { status: "empty"; reason: string };

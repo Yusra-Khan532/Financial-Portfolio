@@ -198,6 +198,7 @@ details.spl-na-dd[open] > summary { margin-bottom: 4px; }
 .spl-ln-sw { display: inline-block; width: 18px; border-top: 2px dashed var(--spl-warnf); }
 .spl-rng { display: inline-block; width: 18px; height: 2px; background: var(--spl-t3); }
 .spl-cap { font-size: var(--fs-12); color: var(--spl-t3); margin-top: 8px; }
+.spl-nw { white-space: nowrap; }
 
 /* charts (SVG text and marks) */
 .spl-chart { position: relative; width: 100%; }
