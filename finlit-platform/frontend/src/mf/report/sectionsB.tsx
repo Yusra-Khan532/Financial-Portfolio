@@ -1,6 +1,8 @@
 // Task #546: sections 06 to 09 of the mutual fund report (What it invests in, This month's moves, AMC and Non-AMC, Fund facts and data) and the
 // disclaimer. Counts and totals are worked out from the fund house's disclosure (lib/mfReport), never typed. Other funds' scores are Gold's and show the
 // Gold lock below it. Describe, never advise.
+import { PageFaqs } from "../../components/PageFaqs";
+import { MUTUAL_FUNDS_FAQ } from "../../lib/pageFaqs";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../../lib/format";
@@ -290,12 +292,10 @@ export function CompareSec({ r }: { r: Report }) {
 const Row = ({ k, v, why, sub }: { k: string; v: React.ReactNode; why?: string | null; sub?: string | null }) => (
   <div className="msr-row"><span>{k}</span><span>{v == null || v === "" ? <><span className="msr-muted">—</span><small>{why || "Not on file."}</small></> : <>{v}{sub && <small>{sub}</small>}</>}</span></div>
 );
-const FAQ: [string, string][] = [
-  ["What is IDCW?", "Income Distribution cum Capital Withdrawal: the old “dividend” option. Each payout lowers the NAV."],
-  ["Direct or Regular: what differs?", "Same holdings. Regular includes the distributor’s commission, so its yearly expense is higher."],
-  ["What is the Mutual Fund Score?", "A 0 to 100 health score in four parts: Performance, Risk, Cost and Quality. It describes the past and is part of the Gold plan."],
-  ["What is an exit load?", "A fee taken from the money you withdraw if you redeem before a set time."],
-];
+function FundFaqLine() {
+  const [open, setOpen] = useState(false);
+  return <div className="msr-mt"><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink /></div>;
+}
 export function FactsSec({ r }: { r: Report }) {
   const { d } = r;
   const f = figures(r);
@@ -343,8 +343,8 @@ export function FactsSec({ r }: { r: Report }) {
         `NAV and returns: ${d.source}${d.navDate || d.dataDate ? `, data date ${dateIN((d.navDate || d.dataDate)!)} (the NAV in use)` : ""}.`].filter(Boolean).join(" ")}</p>
       {r.facts === null && !r.factsLoading && <p className="msr-small msr-muted msr-mt12">The scheme's AMFI facts could not be loaded right now.</p>}
     </Dd>
-    <h3 className="msr-h3 msr-mt">Common questions</h3>
-    {FAQ.map(([q, a]) => <Dd key={q} title={q}><p className="msr-small msr-muted">{a}</p></Dd>)}
+    {/* task #656: the four "Common questions" moved to the site FAQ (Mutual funds); one folded line here opens them, with "All FAQs" */}
+    <FundFaqLine />
   </>);
 }
 

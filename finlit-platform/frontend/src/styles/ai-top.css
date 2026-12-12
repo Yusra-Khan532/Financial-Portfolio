@@ -16,3 +16,6 @@
 .pfq-card .pfq-show::after { content: "Show ▾"; font: 700 var(--fs-14) var(--sans); color: #0E6471; } .pfq-card[open] .pfq-show::after { content: "Hide ▴"; }
 :root[data-theme="dark"] .pfq-card .pfq-show::after { color: #7CC7D2; }
 .dsh .pfq { margin: 0; padding: 0; } .dsh .pfq-card .pfq-in { padding-bottom: 14px; }
+/* task #656: "All FAQs" inside the folded "Questions about this page" line (/funds, every fund's page) */
+.pfq-fold > summary .pfq-all { margin-left: auto; font-size: var(--fs-13); font-weight: 600; color: var(--accent, var(--gold)); text-decoration: underline; text-underline-offset: 2px; }
+.pfq-fold > summary .pfq-all + .pfq-show { margin-left: 12px; }
