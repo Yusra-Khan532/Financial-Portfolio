@@ -50,7 +50,7 @@
 /* FinLit Prism columns, filters and explainer (tones are the --pz-* tokens of prism.css, light and dark) */
 .pzs-n.hi { background: var(--gain-soft); color: var(--gain); } .pzs-n.mid { background: var(--warn-soft); color: var(--warn); } .pzs-n.lo { background: var(--loss-soft); color: var(--loss); }
 .pzs-l b.hi { color: var(--gain); } .pzs-l b.mid { color: var(--warn); } .pzs-l b.lo { color: var(--loss); }
-.pzs { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; } :where(.scr-t).sx-t .pzs-c .ssp { min-width: 40px; }
+span.pzs { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }   /* task #660 N-01: only the score cell (a span); a bare .pzs also turned the FinLit Prism report's part sections (section.pzr-sec.pzs) into a flex row */ :where(.scr-t).sx-t .pzs-c .ssp { min-width: 40px; }
 .pzs-l { display: grid; text-align: left; font-family: var(--sans); line-height: 1.15; } .pzs-l b { font-size: var(--fs-13); font-weight: 700; } .pzs-l small { color: var(--faint); font-size: var(--fs-12); }
 .pzs-no { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 8px; font: var(--fs-13) var(--sans); color: var(--muted); }
 .pzs-no.pzs-err { font-style: italic; }   /* task #621 (rework): the scores could not be read, not "not rated yet" */

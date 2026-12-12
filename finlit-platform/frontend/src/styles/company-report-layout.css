@@ -87,7 +87,7 @@
 @media (max-width:900px){.vh .vh-side .vh-k{display:block}}
 .kq2 details,.kq2 summary{min-width:0}
 .kq2 summary>span:nth-child(2){white-space:nowrap}
-@media (max-width:640px){.kq2 summary .lead{display:none}}
+@media (max-width:640px){.kq2 summary .lead{display:none}.kq2 summary>span:nth-child(2){white-space:normal;flex:1 1 auto;min-width:0}}   /* task #660 N-06: the title wraps so the arrow stays inside its row at 360 px */
 @media (min-width:901px) and (max-width:1180px){
   .vh .vh-side{display:contents}
   .vh .vh-side .vh-top{grid-column:2;grid-row:2;align-content:start}

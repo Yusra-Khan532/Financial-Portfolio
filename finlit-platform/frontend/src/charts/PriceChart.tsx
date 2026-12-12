@@ -5,16 +5,35 @@ import { useChart } from "./useChart";
 import type { PriceRange } from "../lib/api";
 import { ChartZoom } from "../components/ChartZoom";
 import { calendarCandles, candleNote, hasOhlc, maxCandles, type Ohlc, type Per } from "../lib/candles";
+import { CANDLE } from "./candleColours";
 import { bar, candleRange, drawCandleVolume, drawCandles } from "./candleDraw";
 import { fitTip } from "./tipFit";
+import { measureText } from "../lib/chartAxis";
 
 const PER_WORD: Record<Per, string> = { day: "", week: "Week of ", month: "Month of ", quarter: "Quarter from " };
+const PER_UNIT: Record<Per, string> = { day: "session", week: "week", month: "month", quarter: "quarter" };
+type MeasurePt = { t: string; p: number };
+/** Task #659 E24: Measure on the company chart. With it on, the first click marks a bar's close, the second shows the change between the two
+ *  (said by `onMeasure`); a click after that starts again. The marks are drawn on the chart, a gold dot on each bar and a dashed line between. */
+function armMeasure(svgEl: SVGSVGElement, at: { idx: (mx: number) => number; x: (i: number) => number; y: (i: number) => number; pt: (i: number) => MeasurePt; unit: string },
+  start: { current: number | null }, onMeasure: (out: string | null) => void) {
+  const gold = cssAt("--gold", svgEl), layer = el("g", { "data-measure": "" }, svgEl);
+  const dot = (i: number) => el("circle", { cx: at.x(i), cy: at.y(i), r: 4.5, fill: gold, stroke: cssAt("--s1", svgEl), "stroke-width": 2 }, layer);
+  svgEl.style.cursor = "crosshair";
+  svgEl.onclick = (ev) => {
+    const r = svgEl.getBoundingClientRect(), W = Number(svgEl.getAttribute("viewBox")?.split(" ")[2]) || r.width, i = at.idx(((ev.clientX - r.left) / r.width) * W);
+    if (start.current == null) { layer.replaceChildren(); start.current = i; dot(i); onMeasure("Click the end point"); return; }
+    const a = start.current; start.current = null;
+    el("line", { x1: at.x(a), x2: at.x(i), y1: at.y(a), y2: at.y(i), stroke: gold, "stroke-width": 1.5, "stroke-dasharray": "4 3" }, layer); dot(i);
+    onMeasure(measureText(at.pt(a), at.pt(i), Math.abs(i - a), at.unit));
+  };
+}
 
 /** Close line with 50/200-day averages (computed server-side on full history) and volume bars. Developer file 42: `candles` draws the same
  *  range as candles (open, high, low, close), on the same axes, averages, volume and hover; joined into weeks, months or quarters when the
  *  width has no room for one a bar (lib/candles), with a note saying how long one candle is. */
-export function PriceChart({ data, showEma50, showEma200, showVol, candles = false }: { data: PriceRange; showEma50: boolean; showEma200: boolean; showVol: boolean; candles?: boolean }) {
-  const tip = useRef<HTMLDivElement>(null), note = useRef<HTMLParagraphElement>(null);
+export function PriceChart({ data, showEma50, showEma200, showVol, candles = false, measure = false, onMeasure }: { data: PriceRange; showEma50: boolean; showEma200: boolean; showVol: boolean; candles?: boolean; measure?: boolean; onMeasure?: (out: string | null) => void }) {
+  const tip = useRef<HTMLDivElement>(null), note = useRef<HTMLParagraphElement>(null), mStart = useRef<number | null>(null);
   const s = data.series, asCandles = candles && hasOhlc(s);
   const { wrap, svg } = useChart((svgEl, W, first, fill) => {
     const css = (v: string) => cssAt(v, svgEl);   // developer file 45: colours are read where the chart sits, so the report's palette (styles/report45.css) applies
@@ -23,6 +42,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     // task #167: in the full-screen view the chart fills the height (fill), else its own height
     const H = Math.max(W < 520 ? 260 : 470, fill ?? 0), pl = 4, pr = 56, pt = 16, pb = 28, volH = showVol ? 46 : 0;
     svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`); svgEl.style.height = H + "px";
+    mStart.current = null; svgEl.onclick = null; svgEl.style.cursor = "";   // a redraw (new range, width or theme) starts Measure again
     if (asCandles) { drawCandleChart(svgEl, W, H, { pl, pr, pt, pb, volH }); return; }
     if (note.current) note.current.hidden = true;
     const vals = [...s.c, ...(showEma50 ? s.ema50 : []), ...(showEma200 ? s.ema200 : [])].filter((v): v is number => v != null);
@@ -39,7 +59,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     for (let i = 0; i <= ticks; i++) {
       const idx = Math.round((i / ticks) * li);
       const t = el("text", { x: x(idx), y: H - 6, fill: css("--faint"), "font-size": 11, "text-anchor": i === 0 ? "start" : i === ticks ? "end" : "middle", "font-family": "Inter Variable, Inter, monospace" }, svgEl);
-      t.textContent = dateIN(s.t[idx], data.range === "1M" ? { day: "numeric", month: "short" } : { month: "short", year: "2-digit" });
+      t.textContent = dateIN(s.t[idx], data.range === "1M" || data.range === "3M" ? { day: "numeric", month: "short" } : { month: "short", year: "2-digit" });
     }
     if (showVol) {
       const vv = s.v.map((v) => v ?? 0), vmax = Math.max(...vv, 1), base = H - pb, bw = Math.max(1.2, (W - pl - pr) / n - 1.4), vg = vgrad(svgEl, css("--cmp"), 0.55, 0.15);   // developer file 45: volume is context, grey
@@ -84,7 +104,8 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
       fitTip(t, (px / W) * r.width, r.width);
     };
     svgEl.onpointerleave = () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); if (tip.current) tip.current.hidden = true; };
-  }, [data, showEma50, showEma200, showVol, asCandles]);
+    if (measure && onMeasure) armMeasure(svgEl, { idx: (mxp) => Math.max(0, Math.min(li, Math.round(((mxp - pl) / (W - pl - pr)) * li))), x, y: (i) => y(s.c[i]), pt: (i) => ({ t: s.t[i], p: s.c[i] }), unit: data.grain === "weekly" ? "week" : "session" }, mStart, onMeasure);
+  }, [data, showEma50, showEma200, showVol, asCandles, measure]);
 
   function drawCandleChart(svgEl: SVGSVGElement, W: number, H: number, { pl, pr, pt, pb, volH }: { pl: number; pr: number; pt: number; pb: number; volH: number }) {
     const css = (v: string) => cssAt(v, svgEl);
@@ -93,7 +114,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     const n = g.t.length, li = n - 1;
     if (note.current) { note.current.hidden = false; note.current.textContent = candleNote(per); }
     let [mn, mx] = candleRange(g, [showEma50 ? g.ema50 ?? [] : [], showEma200 ? g.ema200 ?? [] : []]); const pad = (mx - mn) * 0.08 || mx * 0.01; mn -= pad; mx += pad;
-    const ph = H - pt - pb - volH - (volH ? 10 : 0), step = (W - pl - pr) / n, bw = Math.max(1, Math.min(14, step * 0.64));
+    const ph = H - pt - pb - volH - (volH ? 10 : 0), step = (W - pl - pr) / n, bw = Math.max(1, Math.min(14, step * CANDLE.body));
     const x = (i: number) => pl + (i + 0.5) * step, y = (p: number) => pt + (1 - (p - mn) / (mx - mn)) * ph;
     niceTicks(mn, mx, 4).forEach((p) => {
       if (p < mn || p > mx) return;
@@ -104,7 +125,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     for (let i = 0; i <= ticks; i++) {
       const idx = Math.round((i / ticks) * li);
       el("text", { x: i === 0 ? pl : i === ticks ? W - pr : x(idx), y: H - 6, fill: css("--faint"), "font-size": 11, "text-anchor": i === 0 ? "start" : i === ticks ? "end" : "middle", "font-family": "Inter Variable, Inter, monospace" }, svgEl)
-        .textContent = dateIN(g.t[idx], data.range === "1M" ? { day: "numeric", month: "short" } : { month: "short", year: "2-digit" });
+        .textContent = dateIN(g.t[idx], data.range === "1M" || data.range === "3M" ? { day: "numeric", month: "short" } : { month: "short", year: "2-digit" });
     }
     if (showVol) drawCandleVolume(svgEl, g, x, H - pb, volH, bw);
     const ema = (arr: (number | null)[] | undefined, color: string, dash: string) => {
@@ -143,6 +164,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
       fitTip(t, (px / W) * r.width, r.width);
     };
     svgEl.onpointerleave = () => { band.setAttribute("visibility", "hidden"); if (tip.current) tip.current.hidden = true; };
+    if (measure && onMeasure) armMeasure(svgEl, { idx: (mxp) => Math.max(0, Math.min(li, Math.floor((mxp - pl) / step))), x, y: (i) => y(g.c[i]), pt: (i) => ({ t: g.t[i], p: g.c[i] }), unit: per === "day" && data.grain === "weekly" ? "week" : PER_UNIT[per] }, mStart, onMeasure);
   }
 
   const label = asCandles ? `Candle chart from ₹${nf(s.c[0])} to ₹${nf(s.c[s.c.length - 1])} over ${data.range}` : `Price from ₹${nf(s.c[0])} to ₹${nf(s.c[s.c.length - 1])} over ${data.range}`;
