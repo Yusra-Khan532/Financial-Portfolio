@@ -23,6 +23,8 @@ import { AumWatchPanel, useAumWatch } from "../mf/AumWatch";      // task #497 r
 import { capFirst } from "../lib/dots";
 import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";
 import "../styles/etf656.css";   // task #656: numbered parts, the section strip, the header with its chart
+import { PageTour } from "../components/PageTour";
+import { ETF_TOUR, etfTourInset } from "./tour";   // task #656: the ETF page tour
 
 const isRange = (v: string | null): v is RangeKey => !!v && (RANGES as readonly string[]).includes(v);
 
@@ -101,7 +103,7 @@ export function EtfDetailPage() {
         </div>
       </section>
 
-      <PartStrip parts={parts} />
+      <PartStrip parts={parts} end={<PageTour steps={ETF_TOUR} inset={etfTourInset} name="ETF page" />} />
 
       <section className="etf-part" id="etf-p-key" aria-labelledby="etf-p-key-h">
         {head("etf-p-key")}

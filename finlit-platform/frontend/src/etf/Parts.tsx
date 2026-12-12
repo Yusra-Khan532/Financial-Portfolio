@@ -1,7 +1,7 @@
 // Task #656 (FinLit MF, ETF and SIP Pulse change list, 12 Dec 2026): the ETF page's numbered parts, in the team's new order, and the section strip
 // "like SIP Pulse's ('1 Overview · 2 SIP health · 3 Where money moved')": one link per part with its number, kept under the site header while the page
 // scrolls, the part on screen marked.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type PartId = "etf-p-overview" | "etf-p-key" | "etf-p-aum" | "etf-p-returns" | "etf-p-tracking" | "etf-p-risk" | "etf-p-nav" | "etf-p-holdings" | "etf-p-facts";
 /** `label`: the strip's short word; `title`: the part's heading. */
@@ -17,7 +17,9 @@ export const PARTS: { id: PartId; label: string; title: string }[] = [
   { id: "etf-p-facts", label: "Key facts and data", title: "Key facts and data" },
 ];
 
-export function PartStrip({ parts }: { parts: { id: string; label: string }[] }) {
+/** `end`: what sits at the strip's right end (the page tour's launcher, "the right end of the section strip, as SIP Pulse has it"); it stays put
+ *  while the links scroll sideways on a narrow screen. */
+export function PartStrip({ parts, end }: { parts: { id: string; label: string }[]; end?: ReactNode }) {
   const [on, setOn] = useState<string | null>(null);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -38,9 +40,12 @@ export function PartStrip({ parts }: { parts: { id: string; label: string }[] })
     if (l < s.scrollLeft || r > s.scrollLeft + s.clientWidth) s.scrollTo({ left: Math.max(0, l - 24), behavior: "smooth" });
   }, [on]);
   return (
-    <nav className="etf-strip" aria-label="Sections of this page" ref={nav}>
-      {parts.map((p, i) => (
-        <a key={p.id} href={`#${p.id}`} className={on === p.id ? "on" : undefined} aria-current={on === p.id ? "location" : undefined}>
-          <span className="etf-sn" aria-hidden="true">{i + 1}</span>{p.label}</a>))}
-    </nav>);
+    <div className="etf-stripw" id="etf-strip">
+      <nav className="etf-strip" aria-label="Sections of this page" ref={nav}>
+        {parts.map((p, i) => (
+          <a key={p.id} href={`#${p.id}`} className={on === p.id ? "on" : undefined} aria-current={on === p.id ? "location" : undefined}>
+            <span className="etf-sn" aria-hidden="true">{i + 1}</span>{p.label}</a>))}
+      </nav>
+      {end && <div className="etf-stripe">{end}</div>}
+    </div>);
 }
