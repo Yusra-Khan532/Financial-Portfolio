@@ -1393,6 +1393,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_sc.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
     p_ms = sub.add_parser("refresh-mf-screen", help="nightly, after refresh-facts / refresh-industry / refresh-portfolios: the Mutual Fund Screener's figures (volatility, worst month, downside capture, ranks in category, exit load, portfolio and category-flow summaries, theme tags) from tables already held; one transaction, idempotent, no network (finlit/mfscreen); recorded at /api/mf/status (run:refresh-mf-screen)")
     p_ms.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
+    p_mfl = sub.add_parser("refresh-mf-flags", help="nightly, after refresh-mf / refresh-facts / refresh-portfolios: every fund's red flags (task #655, finlit/mfflags) from tables already held, and the 5-year back-test of the NAV rules; one transaction, idempotent, no network; recorded at /api/mf/status (run:refresh-mf-flags)")
+    p_mfl.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
     p_bf = sub.add_parser("backfill-mf", help="resumable: the full NAV history from AMFI (since April 2006), one fund house at a time; houses loaded with five years get only the missing older years")
     p_bf.add_argument("--amc", default="all", help="AMFI fund house id or name, or all")
     p_bf.add_argument("--force", action="store_true")
@@ -2061,6 +2063,23 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                                                **{k: [str(x)[:60] for x in v[:4]] + ([f"+{len(v) - 4} more"] if len(v) > 4 else []) for k, v in result.items() if isinstance(v, list) and v}})
             print(result)
             return 0 if result.get("status") in ("ok", "partial", "skipped") else 1   # partial = some instruments failed but good rows were kept; skipped = nothing to do (no ETF price source set up); a refused or empty answer stops the boot chain
+        if args.cmd == "refresh-mf-flags":
+            await _step_aside(store)
+            from .mf import last_run_age_hours, record_run
+            from .mfflags import job as flags_job
+            if args.max_age_hours:
+                age, last = await last_run_age_hours(store, args.cmd)
+                if age is not None and last == "ok" and age < args.max_age_hours:
+                    print({"status": "skipped", "reason": f"ran {age:.1f} hours ago ({last})"})
+                    return 0
+            try:
+                result = await flags_job.run(store, settings)
+            except Exception as exc:
+                await record_run(store, args.cmd, {"status": "error", "error": f"{exc.__class__.__name__}: {exc}"[:300]})
+                raise
+            await record_run(store, args.cmd, result)
+            print(json.dumps(result, default=str)[:3000])
+            return 0 if result.get("status") in ("ok", "skipped") else 1
         if args.cmd == "refresh-mf-screen":
             await _step_aside(store)
             from .mf import last_run_age_hours, record_run

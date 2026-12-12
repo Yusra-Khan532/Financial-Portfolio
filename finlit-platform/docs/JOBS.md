@@ -158,6 +158,7 @@ SLA kinds: `hours` a success within N hours; `active` N hours counted only from 
 | **mf-returns** (`fill-mf-returns`) | light | 27 | 30 h | every 30 min, NIGHT, MORNING; after `mf`; fills the 1/3/5 year returns of every fund that has none from the public mirror of AMFI's data (held funds first, newest NAV checked against AMFI's); also run at once when a fund is added (`finlit/mf_fill.py`) |
 | portfolios, score-mf, backfill-mf (funds, `FUND_LOADS_ENABLED=1`) | bulk | 50, 55, 60 | 26 h, 26 h, 8 d | NIGHT, MORNING; score-mf after that night's mf, facts and portfolios (nightly inputs) |
 | mf-screen (funds, `FUND_LOADS_ENABLED=1`; `refresh-mf-screen`, docs/MF-FILTERS.md) | bulk | 57 | 30 h | NIGHT, MORNING; after facts, industry and portfolios; database only |
+| mf-flags (funds, `FUND_LOADS_ENABLED=1`; `refresh-mf-flags`, docs/MF-RED-FLAGS.md; task #655) | bulk | 58 | 30 h | NIGHT, MORNING; after that night's mf, facts and portfolios; database only; each fund's red flags, insert-only history of TER / benchmark / managers / category / size mix, and the 5-year back-test |
 | backfill-history | bulk | 65 | 8 d | NIGHT, MORNING |
 | backtest-leadership | bulk | 70 | 100 d | first Sunday of Jan/Apr/Jul/Oct, NIGHT |
 | rebuild-metrics, short-history, history-probe, dhan-check, universe (Sunday) | bulk/light | 71-85 | 8-17 d | weekly NIGHT |
