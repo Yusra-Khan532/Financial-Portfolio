@@ -100,6 +100,7 @@ class Plan:
     start: List[Job] = field(default_factory=list)
     blocked: Dict[str, str] = field(default_factory=dict)
     deploy_hold: Optional[str] = None      # a new version waits for the running long job: no new long job starts (deploy_gate.py)
+    yield_for: Optional[str] = None        # the job a no-promise job pauses for (one that runs alone, or a late one waiting for memory)
     draining: bool = False                 # the move drains: a resumable job with no time promise yields (deploy_gate.yields_to_move)
     alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
@@ -110,6 +111,7 @@ class Plan:
 # lane for the rest of the night. Now, inside its hours and while it is due or running, it goes first and other long jobs wait or are paused.
 PAUSED_FOR = "paused for "
 ALONE_YIELD_TEXT = PAUSED_FOR + "{job}, which needs the memory to itself: this job has no time promise, so {job} does not wait for it; it continues afterwards"
+LATE_YIELD_TEXT = PAUSED_FOR + "{job}, which is late and waits for memory: this job has no time promise, so {job} does not wait for it; it continues afterwards"
 MOVE_YIELD_TEXT = PAUSED_FOR + "the move of the jobs container to new code: it has no time promise, so the move does not wait for it; it continues where it stopped after the move"
 
 
@@ -280,6 +282,11 @@ class Supervisor:
             for name in [r.job.name for r in self.running.values()] + [j.name for j in plan.start]:
                 if name != job.name and self.jobs[name].group == job.group:
                     return f"waiting for {name} (one {job.group} job at a time)"
+        late = self._late_memory_wait(plan, now) if yields_to_move(job) else None
+        if late:
+            # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
+            # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
+            return f"waiting: {late} is late and needs the memory first (this job has no time promise; it starts once {late} has started)"
         if plan.alone and plan.alone != job.name:
             return f"waiting: {plan.alone} needs the memory to itself (about {self.weight_mb(self.jobs[plan.alone])} MB) and runs alone first"
         need = self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
@@ -376,6 +383,17 @@ class Supervisor:
             return []
         return live
 
+    def _late_memory_wait(self, plan: Plan, now: datetime) -> Optional[str]:
+        """The first job with a time promise, past it, that is waiting for memory now (None if there is none)."""
+        for name, why in plan.blocked.items():
+            job = self.jobs.get(name)
+            if job is None or not why.startswith("waiting for memory") or job.sla.kind == "none" or yields_to_move(job) or name in self.running:
+                continue
+            st = plan.states.get(name)
+            if st is not None and sla_status(job, st, now).breached:
+                return name
+        return None
+
     def _alone_yields(self, plan: Plan, now: datetime) -> List[Running]:
         """12 Dec 2026, right after the move: finedge-capture (no time promise) started first, and rotation-sets, which needs the memory to itself,
         then waited for its whole run (up to 55 minutes) with sectors and doc-history queued behind it. A resumable long job with no time promise
@@ -383,7 +401,12 @@ class Supervisor:
         long jobs (light jobs are short). It continues once the job that runs alone has started."""
         alone = self.jobs.get(plan.alone) if plan.alone and plan.alone in plan.blocked and plan.alone not in self.running else None
         if alone is None or yields_to_move(alone):
-            return []
+            late = self._late_memory_wait(plan, now)      # the same for a late job with a promise that waits for memory (see _blocker)
+            if late is None:
+                return []
+            plan.yield_for = late
+        else:
+            plan.yield_for = alone.name
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
             return []
@@ -503,7 +526,8 @@ class Supervisor:
             self._terminate(r, "killed", MOVE_YIELD_TEXT, "move-yield")
         for r in self._alone_yields(plan, now):
             if r.term_at is None:
-                self._terminate(r, "killed", ALONE_YIELD_TEXT.format(job=plan.alone), "paused")
+                text = ALONE_YIELD_TEXT if plan.yield_for == plan.alone else LATE_YIELD_TEXT
+                self._terminate(r, "killed", text.format(job=plan.yield_for), "paused")
         for job in plan.start:
             await self._start(job, plan.states.get(job.name) or JobState(job=job.name, first_seen_at=now), plan.verdicts[job.name], now)
         await self._persist(plan, now)
