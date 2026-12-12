@@ -13,9 +13,9 @@
 |---|---|---|---|
 | P3 | Cloudflare: AI crawlers and bots not blocked at the edge | Done 13 Dec 2026 | 20 min |
 | P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
-| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | **Next** (its Site Scan step only 21:30–23:00 IST) | 30 min |
+| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026 (its Site Scan step left for the 21:30–23:00 IST window) | 30 min |
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
-| P9 | AI answers panel: the baseline | Now (can be split over days) | 2–3 h |
+| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | **Next** (can be split over days) | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Any time | 15 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
 | P5 | Brand profiles on the new logo | After code stage S1 (banners) | 60 min |
@@ -417,6 +417,8 @@ FINAL REPORT: account and property names, Measurement ID, Google signals state, 
 
 Where FinLit starts in AI answers. The 60 questions are fixed (`AI-PANEL.md`), so months compare. It can be done over several days; the assistant says where to resume.
 
+*Sharpened on 13 Dec 2026:* Bing's AI Performance (P2) showed Copilot citing FinLit 82 times in 13 days, every time for a glossary definition. So extras X4 to X6 ask three of those definitions in every place, to see which other assistants cite FinLit for definitions.
+
 ```
 You are measuring whether AI answers name my website finlitventures.com (FinLit, an Indian stock and mutual fund research platform by FinLit Ventures). Do not change any settings or accounts and do not sign up for anything. Only ask the questions and record the answers.
 
@@ -427,7 +429,7 @@ THE PLACES (start a NEW chat or search for every question; use the questions wor
 4. Gemini (https://gemini.google.com)
 5. Claude (https://claude.ai , with web search on)
 6. Perplexity (https://www.perplexity.ai)
-7. Microsoft Copilot (https://copilot.microsoft.com)
+7. Microsoft Copilot (https://copilot.microsoft.com) (Bing showed Copilot already citing FinLit's glossary)
 8. Meta AI (https://www.meta.ai), only if it works without a phone login; otherwise skip it
 
 THE QUESTIONS:
@@ -498,6 +500,9 @@ D. Extra (record them, but they are not part of the fixed 60)
 X1 which is best financial research and analytics platform
 X2 FinLit Ventures review
 X3 Is finlitventures.com legit?
+X4 What is loan spread?
+X5 Free float factor formula
+X6 What is a leverage multiple?
 
 RECORD one row per answer in a new Google Sheet named "FinLit AI panel Dec 2026", columns:
 Date | Q# | Place | FinLit named (Y/N) | Position in the list (1 = first; blank if not named) | finlitventures.com cited as a source (Y/N) | Competitors named (in order) | Outside pages cited (URLs) | Notes
@@ -511,6 +516,7 @@ FINAL REPORT (paste-ready):
 - For questions 1-20 and X1: the 10 competitors named most often, with counts.
 - The 30 outside URLs cited most often for questions 1-20 and X1, with counts.
 - What X2 and X3 said about FinLit, in one line each.
+- For X4, X5 and X6: per place, whether finlitventures.com was cited, and which sites were cited instead.
 ```
 
 ---

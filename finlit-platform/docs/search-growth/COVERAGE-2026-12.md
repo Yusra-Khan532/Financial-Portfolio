@@ -67,7 +67,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Canonicals, real 404s, HTTPS, HSTS, www to apex | Done |
 | Google's view of each page type (URL Inspection: indexed? Google's chosen canonical?) | **P1, done 13 Dec 2026** (`/sip-calculator` not indexed yet: the founder asks for indexing) |
 | Google's crawl health (crawl stats, response codes, host status) | **P1, done 13 Dec 2026**; follow-ups task #681 (crawl waste) and #682 (old build files) |
-| Bing's crawl and index view; Bing Site Scan | **P2** |
+| Bing's crawl and index view; Bing Site Scan | **P2, done 13 Dec 2026** (1,794 indexed; Site Scan left for the evening window) |
 | Weekly live audit of all of the above | Done (`seo-audit.yml`, first run 12 Dec) |
 
 ### B. What each page says (on-page SEO and AEO)
@@ -161,7 +161,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Item | Status |
 |---|---|
 | Search Console (Domain property, sitemap) | Done 27 Nov; full baseline **P1, done 13 Dec 2026** (PROGRESS.md measurements log) |
-| Bing Webmaster (AI Performance: 0 citations on 27 Nov) | Done 27 Nov; full baseline **P2** |
+| Bing Webmaster (AI Performance: 0 citations on 27 Nov) | Done 27 Nov; full baseline **P2, done 13 Dec 2026: 82 Copilot citations, 29 Nov to 11 Dec, all glossary** |
 | Own cookie-free visit counter (Console > Visitors) | Done |
 | GA4 after consent (owner's "both, in two steps") | **P8** makes the property and links Search Console; the consent banner and CSP change are a later stage |
 | Weekly audit on GitHub | Done |
