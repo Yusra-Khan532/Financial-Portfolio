@@ -17,6 +17,7 @@
     "layout-guard": "node e2e/layout_guard.mjs",
     "layout-guard:api": "GUARD_MODE=api node e2e/layout_guard.mjs",
     "width-guard": "node e2e/width_guard.mjs",
+    "on-screen": "node e2e/on_screen.mjs",
     "pinned-heads": "node e2e/pinned_heads.mjs",
     "reveal-guard": "node e2e/reveal_guard.mjs",
     "page-headers": "node e2e/page_headers.mjs",

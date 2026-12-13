@@ -21,7 +21,7 @@
    - **Outside pages cited:** the URLs. These become the **M4 outreach list**.
 4. Don't count an answer that names a *different* FinLit (UK/US financial-literacy groups). Write "other FinLit" in the notes instead.
 
-**Extra questions (added 12 Dec 2026; recorded, but not part of the fixed 60):** X1 "which is best financial research and analytics platform" (the founder's own wording of 27 Nov), X2 "FinLit Ventures review", X3 "Is finlitventures.com legit?". The ready-to-paste prompt for the browser assistant is P9 in `BROWSER-PROMPTS-2026-12.md`.
+**Extra questions (added 12 Dec 2026; recorded, but not part of the fixed 60):** X1 "which is best financial research and analytics platform" (the founder's own wording of 27 Nov), X2 "FinLit Ventures review", X3 "Is finlitventures.com legit?". Added 13 Dec 2026: X4 "What is loan spread?", X5 "Free float factor formula" and X6 "What is a leverage multiple?". These are three of the glossary pages Copilot cited most in Bing's AI Performance (P2: 17, 10 and 9 citations between 29 Nov and 11 Dec), and they show which assistants cite FinLit for definitions. The ready-to-paste prompt for the browser assistant is P9 in `BROWSER-PROMPTS-2026-12.md`.
 
 ## The 60 questions (fixed; never edit, so months compare)
 

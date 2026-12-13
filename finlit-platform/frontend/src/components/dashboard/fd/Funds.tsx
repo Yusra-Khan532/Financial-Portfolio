@@ -9,6 +9,7 @@ import { useMfPortfolio, type Holding as MfHolding } from "../../../lib/mfPortfo
 import { Icon } from "../../../lib/icons";
 import { dm } from "../../../lib/fdWeek";
 import { ordinal, quarterWord, rupees0, SAMPLE_SIPS, sipsThisWeek, slipsOf, weekChip, type FundsAnswer } from "../../../lib/fdFunds";
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export type FundsData = { holdings: MfHolding[]; a?: FundsAnswer; loading: boolean; failed: boolean; noPlan: boolean; today: string; sample: boolean };
 
@@ -62,9 +63,9 @@ function Sample({ noPlan }: { noPlan: boolean }) {
 
 /** The card's body. */
 export function FundsBody({ d }: { d: FundsData }) {
-  if (d.loading) return <p className="fd-wnone">Loading your funds…</p>;
+  if (d.loading) return <Waiting className="fd-wnone">Loading your funds…</Waiting>;
   if (d.sample) return <Sample noPlan={d.noPlan} />;
-  if (d.failed) return <><p className="fd-wnone">Your funds could not be loaded. Try again in a moment.</p><div className="fd-ft"><Link to="/mf-portfolio">Open MF portfolio →</Link></div></>;
+  if (d.failed) return <><p className="fd-wnone">Your funds could not be loaded. <RetryButton /></p><div className="fd-ft"><Link to="/mf-portfolio">Open MF portfolio →</Link></div></>;
   const sips = sipsThisWeek(d.holdings, d.today), slips = slipsOf(d.a, d.holdings), a = d.a;
   return (
     <div className="fd-fstk">
@@ -79,7 +80,7 @@ export function FundsBody({ d }: { d: FundsData }) {
       </Part>
       <Part k="Slipped in its category">
         {a?.locked ? <p className="fd-fp">How your funds moved in their category comes with the Mutual Fund Score, on the Gold plan. <Link className="fd-go" to="/plans">See plans →</Link></p>
-          : !a ? <p className="fd-fp">Category ranks could not be loaded. Try again in a moment.</p>
+          : !a ? <p className="fd-fp">Category ranks could not be loaded. <RetryButton /></p>
           : slips.length ? <ul className="fd-fsl">{slips.map((s) => (
             <li key={s.code}><b>{s.name}</b> · Mutual Fund Score rank moved from the {quarterWord(s.was)} to the {quarterWord(s.now)} of its category ({s.rank} of {s.of}).{" "}
               <Link className="fd-go" to={`/funds/${s.code}/similar`}>Compare with its category →</Link></li>))}</ul>

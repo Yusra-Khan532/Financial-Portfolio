@@ -138,4 +138,7 @@
 :root:root:root .wp .wp-t input.wp-tg:hover, :root:root:root .wp .wp-t textarea.wp-nt:hover { border-color: var(--sp-line); }
 :root:root:root .wp .wp-t input.wp-tg:focus, :root:root:root .wp .wp-t textarea.wp-nt:focus { border-color: var(--sp-info); background-color: var(--bg); box-shadow: none; }
 @media (min-width: 761px) { :root:root:root .wp .wp-t textarea.wp-nt { font-size: var(--fs-13); } }   /* phones keep the site's 16px in fields, so iOS does not zoom on focus */
-
+/* task #660 (06-ab5): "Delete this list" asks first */
+.wp-manage .wp-sure { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.wp-manage .wp-sure button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
+.wp-manage .wp-sure .wp-sure-y { border-color: var(--loss); color: var(--loss); }
