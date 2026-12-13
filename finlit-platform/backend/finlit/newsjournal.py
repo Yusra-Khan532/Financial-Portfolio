@@ -399,7 +399,8 @@ async def _save(request: Request, body: PostIn, ctx: Ctx, pid: Optional[int] = N
 async def _forget_sitemap(store: Any) -> None:
     """A post published or taken down changes /sitemap.xml: drop the cached copy (web.py keeps it an hour)."""
     try:
-        await store.redis.delete("seo:sitemap:v1")
+        from . import seo
+        await store.redis.delete(seo.SITEMAP_KEY)
     except Exception:   # nosec B110 - Redis down: the sitemap is rebuilt within the hour anyway
         pass
 

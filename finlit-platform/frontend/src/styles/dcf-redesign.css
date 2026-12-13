@@ -382,3 +382,6 @@
 .dcx .dcx-sc tfoot th{text-align:left}
 .dcx .dcx-sc input{text-align:center;vertical-align:middle}
 .dcx .dcx-sc .lk{width:auto;padding:0}
+/* task #660 (SW-5 / E40, found again by the width guard): on a phone the result bar sits between 12 px edges, but its parts never wrap, so for a
+   member "See the working" ran past the right edge (301-423 px on a 375 px screen). The row now wraps; the button keeps to the right. */
+@media (max-width:860px){.dcx-mini{flex-wrap:wrap;row-gap:6px}}

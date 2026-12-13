@@ -33,6 +33,7 @@ const local = !(baseHost === "finlitventures.com" || baseHost.endsWith(".finlitv
 // The pages the pack measured (13 Dec 2026), plus the long tables.
 const PAGES = ["/", "/world/brief", "/results", "/stocks/RELIANCE", "/prism/RELIANCE", "/funds/122639", "/learn", "/glossary", "/fii-dii",
   "/superinvestors", "/etfs", "/sip-pulse", "/ipo", "/funds", "/funds/screener", "/screener", "/markets/seasonality", "/compare", "/faq",
+  "/dcf", "/learn/sectors/capital-goods/aerospace-defense",   // task #660: SW-5 (the DCF result bar) and 35-ph1 (sector doc tables)
   // "a>b": open a, then move to b inside the app (the way a member does), so b is measured with a's style sheets loaded too. N-01: the score
   // screener's sheet gave every .pzs a flex row, and the FinLit Prism report's part sections are section.pzr-sec.pzs.
   "/advanced-score-screener>/prism/RELIANCE", "/holdings>/prism/RELIANCE"];

@@ -27,6 +27,8 @@ frontend/dist-guard-*/
 frontend/.layout-guard/
 frontend/dist-width-guard/
 frontend/.width-guard/
+frontend/dist-phone-bars/
+frontend/.phone-bars/
 frontend/dist-on-screen/
 frontend/.on-screen/
 frontend/dist-pinned-heads/

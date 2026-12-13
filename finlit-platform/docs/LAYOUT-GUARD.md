@@ -83,6 +83,22 @@ Paths written `a>b` open `a`, then move to `b` inside the app, so `b` is measure
 bug of 13 Dec was found: the score screener's sheet gave every `.pzs` a flex row, and the report's part sections are `section.pzr-sec.pzs`, so
 the report was 545 px wide on a 375 px phone only after a member had opened a screener. Every non-GET call is refused; nothing is written.
 Env: `WG_ONLY` (part of a path), `WG_WIDTHS`, `WG_PLANS`, `WG_API` (where a local build's `/api` calls go; default the live site), `WG_OUT`.
+It also opens `/dcf` (the result bar a member sees, SW-5) and a Learn sector doc (35-ph1).
+
+## Phone bars guard (task #660: SW-33 with N-09 and GS-2)
+
+`npm run phone-bars` (or `node e2e/phone_bars.mjs https://finlitventures.com`) opens 16 pages as a phone in portrait (375 x 812) and held sideways
+(740 x 360), scrolls down like a thumb, and measures the rows of the screen under a fixed or stuck sticky bar; then it scrolls up a little.
+Portrait, scrolling down: the bars at the top cover 20% of the screen or less. Sideways, scrolling down: all bars together 30% or less, and no two
+tool bars stacked. Scrolling up: the site header is back (sideways, with no more than one bar under it).
+
+What moves the bars is `src/lib/stuckBars.ts`, run by `components/StuckBars.tsx` (mounted once in Layout). It finds the bars stuck to the top
+(and, on a short screen, the bottom) by probing the screen, so a new bar needs no list, and moves them with the CSS `translate` property (a bar's
+own `top`, `transform` and height stay as they are, so the pages that measure their bars keep working). On a phone in portrait the tool bars under
+the header slide away while the page scrolls down; under 500 px tall the header and the bottom bar go too, and scrolling up brings back the header,
+one bar and the bottom bar. A bar marked `data-bar-keep` (the Advanced screener's column names) stays and moves up under what is still shown.
+Nothing moves within 80 px of the top of the page, while a bar holds the focus or an open menu, while something covers the whole screen, or on a
+computer.
 
 ## On-screen guard (task #660: SW-30 with N-02 / N-17, and SW-32 / SW-4 / N-10)
 

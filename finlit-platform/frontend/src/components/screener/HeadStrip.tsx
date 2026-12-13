@@ -77,5 +77,5 @@ export function HeadStrip({ table, bar = ".sx-stick" }: { table: RefObject<HTMLT
     copyHead(); widths(); top();
     return () => { ro?.disconnect(); mo?.disconnect(); body?.disconnect(); box?.removeEventListener("scroll", onScroll); s.removeEventListener("click", onClick); t.removeEventListener("change", onChange); if (raf) cancelAnimationFrame(raf); };
   }, [table, bar]);
-  return <div className="sxp-head" aria-hidden="true" ref={strip}><table className="scr-t ss-t sx-t sxp-head-t" role="presentation" ref={copy} /></div>;
+  return <div className="sxp-head" aria-hidden="true" data-bar-keep="" ref={strip}><table className="scr-t ss-t sx-t sxp-head-t" role="presentation" ref={copy} /></div>;   // task #660 (SW-33): data-bar-keep, the column names stay when the tool bars slide away
 }
