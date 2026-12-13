@@ -38,6 +38,7 @@ from . import models as M
 MIN_TRAIN = {"annual": 4, "quarterly": 8}
 MAX_H = {"annual": 5, "quarterly": 4}
 PERIODS = {"annual": 1, "quarterly": 4}           # m: periods in a year
+MIN_CHANGES = 3                                   # fewest yearly changes for a company's own spread (yearly_sd)
 KINDS = ("revenue", "profit")
 CARD_SPANS = (1, 3, 5)                            # the company card's spans; its estimate for span N is N years ahead
 FINLIT_HORIZON = {1: "short", 3: "mid", 5: "long"}
@@ -78,6 +79,8 @@ class Row:
     actual: float
     naive: float
     scale: Optional[float]
+    outcome_end: str = ""        # the outcome period's end date where stored (forecast v2 part 2: its financial year)
+    vol: Optional[float] = None  # the company's own spread at the origin: yearly_sd of the training values (forecast v2 part 2, company-scaled ranges)
 
 
 def _num(v) -> Optional[float]:
@@ -96,23 +99,31 @@ def uses_total_income(pl_rows: dict) -> bool:
     return len(tot) > len(rev)
 
 
-def from_financials(symbol: str, fin: dict, size: str = "Unknown", sector: Optional[str] = None, industry: Optional[str] = None) -> CompanyData:
-    """The company's annual and quarterly revenue and profit series from the /financials payload ({yearly: {pl}, quarterly: {pl}})."""
+def _has_values(rows: dict, key: str) -> bool:
+    return any(_num(v) is not None for v in (rows.get(key) or []))
+
+
+def from_financials(symbol: str, fin: dict, size: str = "Unknown", sector: Optional[str] = None, industry: Optional[str] = None,
+                    lender: bool = False) -> CompanyData:
+    """The company's annual and quarterly revenue and profit series from the /financials payload ({yearly: {pl}, quarterly: {pl}}).
+    `lender`: the stored report marks the company a bank or lender (summary dataQuality.isBank, as the Outlook page reads it): its revenue is then its
+    total income wherever total income is stored, as on the Outlook page. Without it, total income is used only where the revenue line is missing."""
     fin = fin if isinstance(fin, dict) else {}
     ypl = ((fin.get("yearly") or {}).get("pl")) or {}
     qpl = ((fin.get("quarterly") or {}).get("pl")) or {}
-    lender = uses_total_income(ypl.get("rows") or {})
-    inp = build_inputs({"dataQuality": {"isBank": lender}}, fin, None, None)
+    yrows, qrows = ypl.get("rows") or {}, qpl.get("rows") or {}
+    ylender = uses_total_income(yrows) or (bool(lender) and _has_values(yrows, "total_income"))
+    inp = build_inputs({"dataQuality": {"isBank": ylender}}, fin, None, None)
     hist = hist_from_inputs(inp)
-    src = "total income (revenue line missing)" if lender else "revenue"
+    src = ("total income (a bank or lender)" if lender else "total income (revenue line missing)") if ylender else "revenue"
     yends = list(ypl.get("periodEnds") or [None] * len(inp.fy))
     c = CompanyData(symbol, size, sector, industry, hist=hist)
     c.annual["revenue"] = Series(list(hist.fy), yends, [_num(v) for v in hist.revenue], src)
     c.annual["profit"] = Series(list(hist.fy), yends, [_num(v) for v in hist.profit], "net profit without one-off items")
-    qlender = uses_total_income(qpl.get("rows") or {})
+    qlender = uses_total_income(qrows) or (bool(lender) and _has_values(qrows, "total_income"))
     rkey = "total_income" if qlender else "revenue"
     c.quarterly["revenue"] = Series(list(inp.qp), list(inp.qends), [_num((inp.q.get(rkey) or {}).get(p)) for p in inp.qp],
-                                    "total income (revenue line missing)" if qlender else "revenue")
+                                    ("total income (a bank or lender)" if lender else "total income (revenue line missing)") if qlender else "revenue")
     c.quarterly["profit"] = Series(list(inp.qp), list(inp.qends), [_num(_quarter_profit(inp.q, p)) for p in inp.qp], "net profit without one-off items")
     return c
 
@@ -144,6 +155,18 @@ def run_starts(freq: str, s: Series) -> List[Optional[int]]:
         else:
             out.append(i)
     return out
+
+
+def yearly_sd(values: Sequence[Optional[float]], m: int) -> Optional[float]:
+    """The standard deviation (n - 1) of the series' yearly log changes: ln(value / value a year earlier), year on year for annual values (m = 1),
+    the same quarter a year earlier for quarterly ones (m = 4). Only pairs where both values are above zero count. None with fewer than
+    MIN_CHANGES changes, or a spread of zero. The caller passes only values up to the origin (no later figure)."""
+    ch = [math.log(b / a) for a, b in zip(values[:-m], values[m:])
+          if isinstance(a, (int, float)) and isinstance(b, (int, float)) and a > 0 and b > 0]
+    if len(ch) < MIN_CHANGES:
+        return None
+    sd = float(np.std(np.asarray(ch), ddof=1))
+    return sd if math.isfinite(sd) and sd > 0 else None
 
 
 def in_sample_scale(train: Sequence[float]) -> Optional[float]:
@@ -288,6 +311,7 @@ def walk_forward(c: CompanyData, freq: str, kind: str, models: Dict[str, ModelFn
             got["combination"] = M.combination(train, H, PERIODS[freq], members, given=got)
         nv = got["naive"].values if "naive" in got else (train[-1],) * H
         scale = in_sample_scale(train)
+        vol = yearly_sd(train, PERIODS[freq])
         for name, f in got.items():
             if not f.ok:
                 if refusals is not None:
@@ -298,7 +322,7 @@ def walk_forward(c: CompanyData, freq: str, kind: str, models: Dict[str, ModelFn
                 if est is None or math.isnan(est):
                     continue
                 rows.append(Row(c.symbol, c.size, kind, freq, name, k, s.labels[oi], str(s.ends[oi] or s.labels[oi]), s.labels[j], len(train),
-                                float(est), float(s.values[j]), float(nv[k - 1]), scale))   # type: ignore[arg-type, index]
+                                float(est), float(s.values[j]), float(nv[k - 1]), scale, str(s.ends[j] or ""), vol))   # type: ignore[arg-type, index]
     return rows
 
 
