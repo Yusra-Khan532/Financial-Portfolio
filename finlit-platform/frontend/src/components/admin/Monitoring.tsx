@@ -1,5 +1,5 @@
 // Admin console, Monitoring tab (docs/MONITORING.md): every uptime check with its response time and record, the recent incidents, the failing
-// jobs, the outside check from GitHub, the last load test (k6) and the link to Uptime Kuma.
+// jobs, AI and search crawler visits per bot (CrawlerVisits, task #678), the outside check from GitHub, the last load test (k6) and the link to Uptime Kuma.
 import { useQuery } from "@tanstack/react-query";
 import * as acct from "../../lib/account";
 import { ApiError } from "../../lib/api";
@@ -7,6 +7,7 @@ import { Chip } from "../ui";
 import { recordLine, stateTone, stateWord, when } from "../../lib/monitorText";
 import { ExtMark } from "../../lib/icons";
 import { afterDot } from "../../lib/dots";
+import { CrawlerVisits } from "./CrawlerVisits";
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.message : "The monitoring summary could not be loaded.");
 const row = { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 12px", borderTop: "1px solid var(--border)", padding: "8px 0" } as const;
@@ -40,6 +41,7 @@ export function Monitoring() {
         <h2>Background jobs</h2>
         <p className="muted">{m.failingJobs.length ? `Failing now: ${m.failingJobs.join(", ")}. Details in the Data health tab and on /api/jobs/status.` : "No job is failing now."}</p>
       </section>
+      <CrawlerVisits />
       <section className="card acct-c">
         <h2>Outside check (GitHub, every 5 minutes)</h2>
         {m.outside ? <p className="muted">Last: <b>{m.outside.ok ? "the site answered" : "the site did NOT answer"}</b>{m.outside.status != null ? ` (HTTP ${m.outside.status}` : " ("}{m.outside.ms != null ? `, ${m.outside.ms} ms)` : ")"}{m.outside.version ? ` · Version ${m.outside.version}` : ""} · {when(m.outside.at)}. {m.outsideRecent.filter((x) => !x.ok).length} failed of the last {m.outsideRecent.length}.</p>
