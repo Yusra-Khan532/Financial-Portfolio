@@ -40,7 +40,7 @@ const at = (t: Table | undefined, key: string, p: string): number | null => {
 const r1 = (v: number | null, d = 1) => (v == null ? null : Math.round(v * 10 ** d) / 10 ** d);
 const growth = (cur: number | null, prev: number | null) => (cur == null || prev == null || !(prev > 0) ? null : cur / prev - 1);
 const MINUS = "−";   // U+2212: a negative amount or ratio is always shown with its sign
-const cr = (v: number) => (Math.round(v) < 0 ? MINUS : "") + "₹" + Math.abs(Math.round(v)).toLocaleString("en-IN") + " crore";
+const cr = (v: number) => (Math.round(v) < 0 ? MINUS : "") + "₹" + Math.abs(Math.round(v)).toLocaleString("en-IN") + " Cr";
 const pct = (v: number) => (Math.round(Math.abs(v) * 100) > 0 && v < 0 ? MINUS : "") + Math.round(Math.abs(v) * 100) + "%";
 export const fyLabel = (p: string) => (/^FY\d{2}$/.test(p) ? `Mar 20${p.slice(2)}` : p);
 

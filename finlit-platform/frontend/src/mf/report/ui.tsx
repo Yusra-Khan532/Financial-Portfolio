@@ -3,6 +3,7 @@
 // a tab is "label<TAB>value".
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useUI } from "../../lib/ui";
+import { fundBadgeParts } from "../../components/ScoreBadge";   // task #660 L (SW-15): the ring shows the score as the badge does, a whole number
 
 export const tip = (title: string, ...lines: (string | null | undefined | false)[]) => ({ "data-tip": [title, ...lines.filter(Boolean)].join("\n") });
 
@@ -116,11 +117,11 @@ export function GoldLock({ what = "The Mutual Fund Score" }: { what?: string }) 
 export function Ring({ score, label, size, stroke = 11, color }: { score: number | null; label: string | null; size: number; stroke?: number; color: string }) {
   const r = size / 2 - stroke, c = 2 * Math.PI * r, frac = score == null ? 0 : Math.max(0, Math.min(1, score / 100));
   return (
-    <svg className="msr-ring" width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={score == null ? "No score shown" : `Mutual Fund Score ${score.toFixed(1)} out of 100, ${label}`}>
+    <svg className="msr-ring" width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={score == null ? "No score shown" : `Mutual Fund Score ${fundBadgeParts(score, label).n} out of 100, ${label}`}>
       <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--msr-line)" strokeWidth={stroke} />
       {score != null && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${c * frac} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} />}
       {/* sizes are set in the stylesheet (msr-rv-l / msr-rv-s): the site's chart-label fitter (lib/svgText) replaces any inline font size */}
-      <text className={size >= 120 ? "msr-rv-l" : "msr-rv-s"} x="50%" y={size / 2 + size * 0.07} textAnchor="middle">{score == null ? "—" : score.toFixed(1)}</text>
+      <text className={size >= 120 ? "msr-rv-l" : "msr-rv-s"} x="50%" y={size / 2 + size * 0.07} textAnchor="middle">{score == null ? "—" : fundBadgeParts(score, label).n}</text>
       {size >= 120 && <text className="msr-rv-u" x="50%" y={size / 2 + size * 0.21} textAnchor="middle">{score == null ? "no score" : "out of 100"}</text>}
     </svg>
   );

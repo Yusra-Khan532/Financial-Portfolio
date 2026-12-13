@@ -35,7 +35,7 @@ const sign = (n: number, plus: boolean) => (n < 0 ? MINUS : plus && n > 0 ? "+" 
 export function money(cr: number | null | undefined, plus = false): string {
   if (cr == null) return "—";
   const a = Math.abs(cr);
-  return sign(cr, plus) + "₹" + (a >= LAKH ? nf(a / LAKH, 2) + " L cr" : nf(a, 0) + " cr");
+  return sign(cr, plus) + "₹" + (a >= LAKH ? nf(a / LAKH, 2) + " L Cr" : nf(a, 0) + " Cr");   // task #660 L (SW-15): the site's "Cr" and "L Cr"
 }
 
 /** A count of folios (investor accounts): 28.62 cr, 27.13 lakh, or the plain number below a lakh. */

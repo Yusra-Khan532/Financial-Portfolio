@@ -1,7 +1,7 @@
 // Units and round tick values for the financial statement charts (task #63). Statement figures are in rupees crore; an axis is drawn in ₹ Cr (with thousands separators) up to
-// ₹1 lakh crore and in ₹ lakh crore above it, so a company with revenue of ₹3,000 Cr reads 3,000 and not 0.03, and the ticks are round numbers (0, 1,000, 2,000 ...) instead of 4,873.
+// ₹1 lakh crore and in ₹ L Cr (lakh crore) above it, so a company with revenue of ₹3,000 Cr reads 3,000 and not 0.03, and the ticks are round numbers (0, 1,000, 2,000 ...) instead of 4,873.
 export type AxisUnit = { div: number; label: string; digits: number };
-export const axisUnit = (max: number): AxisUnit => (max >= 1e5 ? { div: 1e5, label: "₹ lakh Cr", digits: 2 } : { div: 1, label: "₹ Cr", digits: 0 });
+export const axisUnit = (max: number): AxisUnit => (max >= 1e5 ? { div: 1e5, label: "₹ L Cr", digits: 2 } : { div: 1, label: "₹ Cr", digits: 0 });
 
 /** The smallest "round" number (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8 or 10 times a power of ten) that is not below `x`: the top of an axis. */
 export function niceCeil(x: number): number {

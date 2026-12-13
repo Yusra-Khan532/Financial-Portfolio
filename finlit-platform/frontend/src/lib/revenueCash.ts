@@ -93,11 +93,11 @@ export function fmtPct(v: number | null | undefined, d = 1, plus = false): strin
   const k = Math.round(Math.abs(v) * 10 ** d) / 10 ** d;
   return (k === 0 ? "" : v < 0 ? MINUS : plus ? "+" : "") + nf(k, d) + "%";
 }
-/** "−₹312 crore", "₹1,234 crore", "₹4.5 crore". */
+/** "−₹312 Cr", "₹1,234 Cr", "₹4.5 Cr". */
 export function fmtCr(v: number | null | undefined): string {
   if (v == null || !Number.isFinite(v)) return "n/a";
   const d = Math.abs(v) < 10 ? 1 : 0, k = Math.round(Math.abs(v) * 10 ** d) / 10 ** d;
-  return (k === 0 ? "" : v < 0 ? MINUS : "") + "₹" + nf(k, d) + " crore";
+  return (k === 0 ? "" : v < 0 ? MINUS : "") + "₹" + nf(k, d) + " Cr";
 }
 const pp = (v: number) => nf(Math.abs(r1(v)), 1);
 

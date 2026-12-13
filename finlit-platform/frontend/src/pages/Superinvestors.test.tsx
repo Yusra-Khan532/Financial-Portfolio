@@ -49,7 +49,7 @@ describe("Superinvestor portfolios (#212)", () => {
     expect(within(rows[1]).getAllByRole("link")[0].getAttribute("href")).toBe("/superinvestors/name/ashish-kacholia");     // the filed name's own page
     expect(within(rows[1]).getByRole("link", { name: "Tracked: Ashish Kacholia" }).getAttribute("href")).toBe("/superinvestors/ashish-kacholia");
     expect(document.body.textContent).toMatch(/This list is as the filings write it: it includes company insiders, strategic holders and family members/);
-    expect(rows[1].textContent).toMatch(/₹47 cr/);
+    expect(rows[1].textContent).toMatch(/₹47 Cr/);
     expect(rows[1].textContent).toMatch(/1 holding without a market value today/);
     expect(document.body.textContent).toMatch(/via FinEdge/);
     // task #311 (Superinvestors row 2): how many companies and the dates; no fetch window; "via FinEdge" stays (Hold)
@@ -99,7 +99,7 @@ describe("Superinvestor portfolios (#212)", () => {
     const table = await screen.findByRole("table");
     expect(document.querySelector(".gate.is-locked")).toBeNull();
     const body = within(table).getAllByRole("row").slice(1).map((r) => r.textContent);
-    expect(body[0]).toMatch(/Aaa Industries.*Auto Components.*2\.50%.*1\.50%.*\+1\.00 pts.*₹25 cr.*53\.2%/);
+    expect(body[0]).toMatch(/Aaa Industries.*Auto Components.*2\.50%.*1\.50%.*\+1\.00 pts.*₹25 Cr.*53\.2%/);
     expect(body[2]).toMatch(/Ddd.*Not classified.*1\.00%.*not named.*new.*no price/);
     expect(document.body.textContent).toMatch(/“no price”: No market capitalisation in today's quote list/);
     expect(screen.getByRole("heading", { name: "Sector allocation" })).toBeTruthy();
@@ -115,7 +115,7 @@ describe("Superinvestor portfolios (#212)", () => {
     expect(screen.getByRole("link", { name: /See every investor/ }).getAttribute("href")).toBe("/superinvestors");
   });
   it("formats", () => {
-    expect(crore(1234.4)).toBe("₹1,234 cr"); expect(crore(22)).toBe("₹22 cr"); expect(crore(null)).toBe("—");
+    expect(crore(1234.4)).toBe("₹1,234 Cr"); expect(crore(22)).toBe("₹22 Cr"); expect(crore(null)).toBe("—");
     expect(pts(-0.3)).toBe("−0.30 pts"); expect(pts(1)).toBe("+1.00 pts");
     expect(changesLine({ new: 0, added: 0, reduced: 0, exited: 0 })).toBe("No changes in the year");
   });
