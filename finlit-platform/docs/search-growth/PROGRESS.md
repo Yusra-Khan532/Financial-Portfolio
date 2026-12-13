@@ -329,8 +329,9 @@
   - Fixed what they showed, one task and pull request each: crawl waste (task #681, PR #1524) and old build files kept after a deploy (task #682, PR #1525).
   - Sharpened P2 (Bing) and P12 (monthly) with what the two reports taught.
   - Then the founder's P2 report: recorded; `/compare` no longer moves to a default pair (task #683, PR #1531; `/sip-calculator`'s "redirect" turned out to be Bing's crawl of 15 Nov, and the page is fine today), and the description length is fixed (task #684, PR #1530); P9 gained three glossary questions where Copilot already cites FinLit.
+- **13 Dec 2026, stage S1 (task #661, PR #1532):** the share picture, the publisher logos and the social banners on the 6 Dec logo pack; `llms.txt` and the site shell without retired names; the gold and silver ETF article reworded to describe. Details in S1 above.
 
 ## Next step
-1. The first unchecked stage of the pipeline at the top of this file (S1, brand and wording in search and sharing), as its own task and pull request.
+1. The first unchecked stage of the pipeline at the top of this file (S2, duplicates and soft 404s, task #662), as its own task and pull request. After S1 is live: the founder's P5 (profiles on the new logo; step 12 checks the share preview).
 2. When the owner sends the GA4 Measurement ID: analytics step 2 (consent banner + GA4 after consent).
 3. The founder: P3, P1 and P2 are done (13 Dec 2026). Next: P9 (the AI answers panel, at any time) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14); `/sip-calculator` in Bing's URL Submission and Google's Request indexing (now); Bing's Site Scan in the evening window; team members whenever the founder chooses.
