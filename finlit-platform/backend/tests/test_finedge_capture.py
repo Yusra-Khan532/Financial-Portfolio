@@ -762,6 +762,36 @@ async def test_a_failing_prism_check_never_fails_the_run(store):  # noqa: F811
 
 
 
+@pytest.mark.integration
+async def test_a_slow_report_keeps_the_last_one_and_the_run_still_ends_ok(store, monkeypatch):  # noqa: F811
+    # 13 Dec 2026: with prism running, each run yielded and then failed on the report's scan of finedge_raw ("TimeoutError", 3 in a row)
+    await _reset(store)
+    handler, st = _slow(delay=0.05)
+
+    async def busy():
+        return "prism"
+    async with _client(handler) as client:
+        first = await fc.run(store, client, max_minutes=0.5, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
+        assert "notRefreshed" not in first["report"]
+
+        async def slow(conn):
+            raise TimeoutError()
+        monkeypatch.setattr(fc, "report", slow)
+        res = await fc.run(store, client, max_minutes=0.5, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
+    assert "prism is running" in res["stop"] and res["report"]["notRefreshed"] == fc.REPORT_LATE
+    assert res["report"]["totals"] == first["report"]["totals"]                 # the last counts are kept, not blanked
+    assert "counts from the run before" in fc.one_line(res)
+    from finlit.flows import get_meta
+    async with store.pool.acquire() as conn:
+        assert (await get_meta(conn, fc.META_LAST))["report"]["notRefreshed"]   # the stored summary says so too
+
+
+def test_one_line_says_when_the_counts_are_from_the_run_before():
+    s = {"report": {"totals": {"ok": 1, "planned": 2, "pending": 1}, "storedBytes": 0, "notRefreshed": fc.REPORT_LATE}, "run": {"calls": 0}, "stop": "x"}
+    assert fc.one_line(s).endswith("counts from the run before (the database was busy)")
+    s["report"].pop("notRefreshed")
+    assert "run before" not in fc.one_line(s)
+
 # ------------------------------------------------------------------------------------------------ Part 13 safety rule: FinEdge's own host only
 @pytest.mark.integration
 async def test_the_capture_takes_nothing_unless_it_asks_finedges_own_host(store):  # noqa: F811
