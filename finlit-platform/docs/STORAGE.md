@@ -62,6 +62,8 @@ Every change to what the server keeps is written here: what changed, what was re
 
 Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 14 days (the newest day up to 3 dumps, every earlier day its newest), about 14 GB. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
 
+Where that server is (measured 13 Dec 2026, task #700): the FinData server, like the live server, is an EC2 server in Sydney (ap-southeast-2). Both addresses (54.66.237.222 and the live 54.253.190.17) are in AWS's published EC2 ranges for ap-southeast-2 (https://ip-ranges.amazonaws.com/ip-ranges.json). The privacy notice (/legal/privacy, "Where it is stored") says so, and `backend/tests/test_privacy_hosting_700.py` keeps the two in step.
+
 **13 Dec 2026, task #682** (a new Docker volume; nothing removed or moved; created at the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
