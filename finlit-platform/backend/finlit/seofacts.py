@@ -82,9 +82,10 @@ def digest(facts: Dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(_steady(stable), sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
 
 
-# changed_at moves only when the digest changes (task #664). A row kept before the digest existed learns it on its next build and keeps changed_at
-# as it was (empty: when it last changed is not known); a new row starts changed now.
-UPSERT = ("INSERT INTO seo_facts(symbol, statement, facts, built_at, facts_hash, changed_at) VALUES ($1, $2, $3::jsonb, now(), $4, now()) "
+# changed_at is the moment the digest was seen to change (task #664), and only that: a new row, or a row kept before the digest existed, starts
+# empty (when its figures last changed is not known; the sitemap then dates the page by its latest results) and is set the first time a later build
+# brings different figures. A never-sent address goes to IndexNow anyway, so a new company needs no date to be sent.
+UPSERT = ("INSERT INTO seo_facts(symbol, statement, facts, built_at, facts_hash, changed_at) VALUES ($1, $2, $3::jsonb, now(), $4, NULL) "
           "ON CONFLICT (symbol, statement) DO UPDATE SET facts = EXCLUDED.facts, built_at = EXCLUDED.built_at, facts_hash = EXCLUDED.facts_hash, "
           "changed_at = CASE WHEN seo_facts.facts_hash IS NULL OR seo_facts.facts_hash = EXCLUDED.facts_hash THEN seo_facts.changed_at ELSE now() END")
 

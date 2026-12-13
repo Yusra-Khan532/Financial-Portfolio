@@ -117,13 +117,17 @@ async def test_changed_at_moves_only_when_the_company_s_own_figures_change(store
     try:
         assert await seofacts.keep(store, "ZZIONE", "consolidated", sections())
         first = await _row(store, "ZZIONE")
-        assert first["changed_at"] is not None and first["facts_hash"] == seofacts.digest(seofacts.build(sections()))   # a new company: changed now
+        assert first["changed_at"] is None and first["facts_hash"] == seofacts.digest(seofacts.build(sections()))   # first seen: no change seen yet
         assert await seofacts.keep(store, "ZZIONE", "consolidated", _with_price(1301.0))
         priced = await _row(store, "ZZIONE")
-        assert priced["built_at"] > first["built_at"] and priced["changed_at"] == first["changed_at"]                   # a new price: no change
+        assert priced["built_at"] > first["built_at"] and priced["changed_at"] is None                               # a new price: no change
         assert await seofacts.keep(store, "ZZIONE", "consolidated", _with_quarter("Dec 2026"))
         filed = await _row(store, "ZZIONE")
-        assert filed["changed_at"] > first["changed_at"] and filed["facts_hash"] != first["facts_hash"]                 # a new quarter: changed
+        assert filed["changed_at"] > first["built_at"] and filed["facts_hash"] != first["facts_hash"]                # a new quarter: changed
+        dec_priced = _with_quarter("Dec 2026")
+        dec_priced["summary"]["quote"].update(price=1302.0, asOf="2026-11-28T15:30:00+05:30")
+        assert await seofacts.keep(store, "ZZIONE", "consolidated", dec_priced)
+        assert (await _row(store, "ZZIONE"))["changed_at"] == filed["changed_at"]                                    # and stays when only the price moves
         # a record kept before the digest existed: it learns its digest on the next build, and when it last changed stays unknown
         async with store.pool.acquire() as conn:
             await conn.execute("UPDATE seo_facts SET facts_hash = NULL, changed_at = NULL WHERE symbol = 'ZZIONE'")
@@ -131,7 +135,7 @@ async def test_changed_at_moves_only_when_the_company_s_own_figures_change(store
         old = await _row(store, "ZZIONE")
         assert old["changed_at"] is None and old["facts_hash"] == seofacts.digest(seofacts.build(_with_quarter("Mar 2027")))
         assert await seofacts.keep(store, "ZZIONE", "consolidated", sections())
-        assert (await _row(store, "ZZIONE"))["changed_at"] is not None
+        assert (await _row(store, "ZZIONE"))["changed_at"] > filed["changed_at"]                                     # its next real change is dated
     finally:
         await _clean(store)
 
