@@ -1,5 +1,7 @@
 /* Task #616 (dashboard packs of 8 Dec 2026, pack 00): the page frame, from the pack's dash.css, scoped to .fd and fd- class names.
    Colours only from the site's variables (light and dark follow them); Source Serif 4 for titles and big figures, Inter for the rest. */
+/* task #660 J (01-n3, N-04: "14 (desktop) / 22 (phone) text items under 12 px"): on the Dashboard the two sizes under 12 px read as 12 px, the site's smallest text */
+.fd, .fd-tourw { --ui-fs-11: var(--fs-12); --ui-fs-11-5: var(--fs-12); }
 .fd { --r-card: 22px; --fd-card: var(--s1); --fd-line: var(--border); --fd-bs: var(--border-strong); --fd-soft: var(--s2); --fd-gap: 20px; --fd-pad: 22px;
   --fd-serif: var(--font-serif, "Source Serif 4 Variable", "Source Serif 4", Georgia, serif); --fd-shadow: var(--shadow); }
 .fd[data-density="compact"] { --fd-pad: 18px; --fd-gap: 16px; }
@@ -303,7 +305,7 @@
 .fd .fd-asof { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--fd-line)); border-radius: var(--ui-r-pill);
   color: var(--gold); font-size: var(--fs-13); font-weight: 600; white-space: nowrap; }
 .fd .fd-wsw { display: none; margin-bottom: 14px; }
-.fd .fd-wk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.fd .fd-wk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }   /* task #660 J (SW-n9, 01-n3, 01-2): each panel ends with its own list, no empty space at the bottom (stretched to the tallest, 47 to 236 px were empty) */
 .fd .fd-wp { min-width: 0; display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
 .fd .fd-wh { display: flex; align-items: flex-start; gap: 10px; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid var(--fd-line); }
 .fd .fd-wi { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-card); color: var(--muted); }
@@ -382,7 +384,7 @@
 .fd .fd-nseg button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-13); font-weight: 600; padding: 5px 12px; border-radius: var(--ui-r-pill); cursor: pointer; white-space: nowrap; }
 .fd .fd-nseg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .fd .fd-nseg button:disabled { cursor: not-allowed; opacity: .55; }
-.fd .fd-nw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.fd .fd-nw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }   /* task #660 J (SW-n9, 01-n3, 01-2): each panel ends with its own list, no empty space at the bottom (stretched to the tallest, 47 to 236 px were empty) */
 .fd .fd-nn { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; margin-left: 8px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--fd-card); border: 1px solid var(--fd-line); font-size: var(--fs-12); color: var(--muted); vertical-align: 1px; }
 .fd .fd-nr { flex: none; display: grid; justify-items: end; gap: 4px; text-align: right; }
 .fd .fd-nr small { font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }

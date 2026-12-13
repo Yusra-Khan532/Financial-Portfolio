@@ -1,7 +1,7 @@
 /* EPS calculator (pages/EpsCalculator.tsx). Builds on dcf.css; tokens only, so both themes follow. */
 .eps .card { overflow: hidden; }
 /* task #155: top part laid out as the founder's picture: inputs + growth side by side, four result tiles, two scenario tables */
-.eps-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; }
+.eps-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; align-items: start; }   /* task #660 J (19-2): the EPS growth box ends with its inputs (85 px were empty) */
 .eps-box { display: grid; gap: 14px; align-content: start; }
 .eps-boxh { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
 .eps .eps-boxh h2 { margin: 0; }

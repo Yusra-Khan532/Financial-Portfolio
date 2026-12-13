@@ -55,7 +55,7 @@
 .adv-pl { overflow-wrap: anywhere; }
 .adv-pair .adv-st { justify-self: start; margin-top: 3px; }
 .adv-st { display: inline-block; font-size: var(--fs-12); font-weight: 700; letter-spacing: .02em; padding: 1px 7px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); color: var(--muted); background: var(--s2); white-space: nowrap; }
-.adv-st.ready { color: var(--k3); border-color: color-mix(in srgb, var(--k3) 45%, var(--border)); }
+.adv-st.ready { color: color-mix(in srgb, var(--k3) 45%, var(--text)); border-color: color-mix(in srgb, var(--k3) 45%, var(--border)); }   /* task #660 J (18-d3): the green word darkened toward the text colour, 4.5:1 or more in both themes (was 2.3:1) */
 .adv-st.adapted { color: var(--k1); border-color: color-mix(in srgb, var(--k1) 45%, var(--border)); }
 .adv-st.unavailable { color: var(--faint); }
 .adv-st.warn { color: var(--k8); border-color: color-mix(in srgb, var(--k8) 45%, var(--border)); }

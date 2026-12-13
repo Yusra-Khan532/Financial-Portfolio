@@ -44,7 +44,7 @@
 .ptk-menu p { margin: 4px 10px 6px; font-size: var(--fs-12); color: var(--muted); }
 
 /* the money box and Your portfolios */
-.ptk-top2 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+.ptk-top2 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; margin-top: 16px; align-items: start; }   /* task #660 J (04-3, 05-2): each box ends with its own content ("Your portfolios" had 87 px empty) */
 .ptk-sum { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: color-mix(in srgb, var(--text) 2%, var(--s1)); min-width: 0; }
 .ptk-sum-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .ptk-sum .x-sw-b { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--s1); border-radius: var(--ui-r-pill); min-height: 34px; padding: 0 10px 0 4px; font: 700 var(--fs-13) var(--sans); color: var(--text); cursor: pointer; white-space: nowrap; }

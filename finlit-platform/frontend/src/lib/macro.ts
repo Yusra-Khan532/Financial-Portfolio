@@ -72,7 +72,8 @@ export const frac = (v: number, lo: number, hi: number) => (hi > lo ? Math.min(1
 const mix = (tone: string, pct: number) => `color-mix(in srgb, var(${tone}) calc(${Math.round(pct)}% * var(--ui-heat-scale)), transparent)`;
 export function heat(v: number | null): { bg: string; strong: boolean } {
   if (v == null) return { bg: "transparent", strong: false };
-  if (v > 6) return { bg: mix("--loss", 35 + Math.min(40, (v - 6) * 8)), strong: true };
+  // Task #660 J (SW-n8): the hottest share stops at 60%, where the bold dark figure still reads 6:1 (75% was 4.06:1 at 19.1%)
+  if (v > 6) return { bg: mix("--loss", 35 + Math.min(25, (v - 6) * 8)), strong: true };
   if (v > 4) return { bg: mix("--warn", 18 + (v - 4) * 10), strong: false };
   if (v >= 2) return { bg: mix("--gain", 14 + (4 - v) * 7), strong: false };
   return { bg: mix("--k1", 24 + (2 - v) * 8), strong: true };

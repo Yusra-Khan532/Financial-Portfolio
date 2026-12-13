@@ -48,7 +48,8 @@ describe("task #585: the AUM watch boxes are centred, their names highlighted, a
       const b = find(aw, dt);
       expect(b).toMatch(/color:\s*var\(--gold\)/); expect(b).toMatch(/background:\s*var\(--gold-soft\)/); expect(b).toMatch(/border-radius:\s*var\(--ui-r-pill\)/);
     }
-    expect(find(aw, ".mf-awr .mf-awr-row > div.u dt")).toMatch(/color:\s*var\(--band-lo\)/);
+    // task #660 J: still red, now the darker ink of the same red so the name reads at 4.5:1 or more
+    expect(find(aw, ".mf-awr .mf-awr-row > div.u dt")).toMatch(/color:\s*var\(--band-lo-ink\)/);
     // the red figure of an unusual stretch is kept (the new dd rule sets no colour over it)
     expect(find(aw, ".mf-awr-row > div.u dd")).toMatch(/color:\s*var\(--band-lo\)/);
     expect(find(aw, ".mf-awr .mf-awr-row dd")).not.toMatch(/color/);

@@ -70,8 +70,9 @@
 .cx-t tbody tr.cx-r:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
 /* the bands: the colours of the results table (qresults.css) */
 .cx-t .cx-b-blue { --cxc: var(--p-quality); } .cx-t .cx-b-green { --cxc: var(--p-growth); } .cx-t .cx-b-gold { --cxc: var(--gold); } .cx-t .cx-b-dark { --cxc: var(--muted); }
-.cx-t thead tr.cx-bands th.kit-band { color: var(--cxc); border-top: 3px solid var(--cxc); text-align: center; background: color-mix(in srgb, var(--cxc) 11%, var(--s1)); }
+.cx-t thead tr.cx-bands th.kit-band { color: color-mix(in srgb, var(--cxc) 60%, var(--text)); border-top: 3px solid var(--cxc); text-align: center; background: color-mix(in srgb, var(--cxc) 11%, var(--s1)); }
 .cx-t td.cx-c { background: color-mix(in srgb, var(--cxc) 6%, transparent); }
+/* task #660 J (SW-n8, Results "Revenue" 3.7:1): the band's name in its colour darkened toward the text colour, 5:1 or more on its tint in both themes */
 .cx-t thead tr:not(.cx-bands) th.cx-c { background: color-mix(in srgb, var(--cxc) 11%, var(--s1)); }
 .cx-t .cx-gs { border-left: 1px solid color-mix(in srgb, var(--cxc, var(--border)) 45%, var(--border)); }
 .cx-co { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }

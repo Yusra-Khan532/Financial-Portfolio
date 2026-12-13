@@ -104,13 +104,14 @@ describe("the section's words (lib/fdNews)", () => {
 });
 
 describe("News, results and IPOs (README, qa)", () => {
-  it("the section replaces the four old cards and draws three panels in one equal-height grid", async () => {
+  it("the section replaces the four old cards and draws three panels in one grid, each as tall as its list", async () => {
     expect([...FD_OWN.news!]).toEqual(["resultstoday", "ipos", "filings", "results"]);
     draw("mine");
     const grid = document.querySelector(".fd-nw")!;
     expect([...grid.querySelectorAll(":scope > section")].map((s) => s.getAttribute("aria-label"))).toEqual(["Just reported", "IPO open now", "Filings"]);
     const css = read("components/dashboard/fd/fd.css");
-    expect(css).toMatch(/\.fd \.fd-nw \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: stretch; \}/);
+    // task #660 J (SW-n9): the panels end with their own lists (align-items: start), no longer stretched to the tallest
+    expect(css).toMatch(/\.fd \.fd-nw \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: start; \}/);
     expect(css).toMatch(/\.fd \.fd-wl a \{[^}]*min-height: 58px/);   // rows share one minimum height
     for (const s of grid.querySelectorAll(":scope > section")) { expect(s.querySelector(".fd-wi svg")).not.toBeNull(); expect(s.querySelector(".fd-wgo")).not.toBeNull(); }
     await screen.findAllByText("RELIANCE");
