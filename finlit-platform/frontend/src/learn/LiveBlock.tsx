@@ -62,7 +62,7 @@ export function LiveBlock({ kind, data, level }: { kind: string; data: unknown; 
     case "companies": {
       const rows = (d.rows as Rec[]) || [], shown = Number(d.shown) || rows.length;
       const table = (list: Rec[]) => (
-        <div className="kd-tw"><table className="kd-t"><thead><tr><th>Company</th><th>Sub-industry</th><th className="kd-r">Market value (₹ cr)</th></tr></thead>
+        <div className="kd-tw"><table className="kd-t"><thead><tr><th>Company</th><th>Sub-industry</th><th className="kd-r">Market value (₹ Cr)</th></tr></thead>
           <tbody>{list.map((r) => <tr key={String(r.symbol)}><td><Link to={String(r.to)}>{String(r.name)}</Link></td><td>{String(r.sub ?? "")}</td>
             <td className="kd-r">{r.mcap_cr == null ? "–" : num(r.mcap_cr, 0)}</td></tr>)}</tbody></table></div>);
       return (

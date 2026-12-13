@@ -91,7 +91,10 @@ export function SharesTable(p: Props) {
   const { lines, meta, page, colors, model, tab, period } = p;
   const ov = isOverviewLike(tab);
   const parts = useMemo(() => partDefs(model), [model]);
-  const allCols = useMemo(() => columnsFor(tab, model, period).filter((c) => c.id !== "share" && !(ov && c.id === "cap")), [tab, model, period, ov]);
+  // task #660 (team add-on, 1): on the Equity portfolio the 4 Prism parts fold behind the Prism column, as the screener folds its 4 pillars; "from the 4
+  // pillars →" in the Prism heading opens them. Industry · Size is a line under the share name, not a column of its own.
+  const foldable = ov && !!p.editSell && model === "prism", [pillars, setPillars] = useState(false), nameCols = p.editSell ? 1 : 2;
+  const allCols = useMemo(() => columnsFor(tab, model, period).filter((c) => c.id !== "share" && !(ov && c.id === "cap") && !(foldable && !pillars && c.id.startsWith("p_"))), [tab, model, period, ov, foldable, pillars]);
   // task #235 (pack B7): with the holding groups, Latest price and Today sit in WHAT IT IS WORTH NOW, not among the score columns
   const PRICE_COL = allCols.find((c) => c.id === "price")!, CHANGE_COL = allCols.find((c) => c.id === "change")!;
   const cols = useMemo(() => (ov && p.lots ? allCols.filter((c) => c.id !== "price" && c.id !== "change") : allCols), [allCols, ov, p.lots]);
@@ -230,12 +233,12 @@ export function SharesTable(p: Props) {
           <div className="pfs-t"><Link to={`/stocks/${l.symbol}`} className="pfs-sym" title={[coTitle({ symbol: l.symbol, name }), letter.has(l.symbol) ? `group ${letter.get(l.symbol)}` : ""].filter(Boolean).map(afterDot).join(" · ")}>{titleOf({ symbol: l.symbol, name })}</Link>
             <span className="pfs-full" title={isBseCode(l.symbol) ? undefined : nameCase(name)}>{isBseCode(l.symbol) ? `BSE ${l.symbol}` : nameCase(name) || l.symbol}</span>
             {/* task #388 (file 36, change 5): "3 accounts ▾" opens By account; a share in one account shows nothing */}
+            {ov && <span className="pfs-tags"><span className="pfs-indn" title={indOf(l) ?? undefined}>{indOf(l) ?? (isReady(h) ? <Dash why="No industry in the stored report." /> : <span className="faint">Loading…</span>)}</span>
+              {sizeOf(l.symbol) ? <span className={"pfs-size pfs-sz-" + (sizeOf(l.symbol) as string).toLowerCase()}>{sizeOf(l.symbol)}</span> : <small className="pfs-nk">Size not known</small>}{p.themePill?.(l.symbol)}</span>}
             {ov && p.lots && accountList(p.lots, l.symbol).length > 1 && <AccountsButton list={accountList(p.lots, l.symbol)} />}
             {ov && p.lots && <span className="pfs-acts"><EditSellLinks p={p.lots} symbol={l.symbol} onEdit={() => p.editSell!.onEdit(l.symbol)} onSell={() => p.editSell!.onSell(l.symbol)} />{p.chip?.(l.symbol)}</span>}</div></div></td>
           : <td className="pfx-name fp-l"><span className="x-nl"><Link to={`/stocks/${l.symbol}`} className="pfx-co"><CoLogo symbol={l.symbol} size={22} inline /><b title={coTitle({ symbol: l.symbol, name })}>{titleOf({ symbol: l.symbol, name })}</b></Link>{letter.has(l.symbol) && <span className="pfx-letter sm" title={`Group ${letter.get(l.symbol)}`}>{letter.get(l.symbol)}</span>}{ov && p.lots && <LotToggle p={p.lots} symbol={l.symbol} />}</span><small>{subLine({ symbol: l.symbol, name }, pk ? (pk.industry ?? name) : isBseCode(l.symbol) ? ((isReady(h) ? h.industry : null) ?? name) : name)}</small></td>}
-        {ov && (p.editSell ? <td className="pfs-ind fp-l"><span className="pfs-indn" title={indOf(l) ?? undefined}>{indOf(l) ?? (isReady(h) ? <Dash why="No industry in the stored report." /> : <span className="faint">Loading…</span>)}</span>
-          <span className="pfs-tags">{sizeOf(l.symbol) ? <span className={"pfs-size pfs-sz-" + (sizeOf(l.symbol) as string).toLowerCase()}>{sizeOf(l.symbol)}</span> : <small className="pfs-nk">Size not known</small>}{p.themePill?.(l.symbol)}</span></td>
-          : <td>{sizeOf(l.symbol) ?? MINUS}</td>)}
+        {ov && !p.editSell && <td>{sizeOf(l.symbol) ?? MINUS}</td>}
         {ov && (p.lots ? <HoldingRowCells p={p.lots} symbol={l.symbol} priceCell={isReady(h) ? cell(h, PRICE_COL) : <td className="x-c2 x-gs cg-h" />} changeCell={isReady(h) ? cell(h, CHANGE_COL) : <td className="x-c2 cg-h" />} />
           : <><td className="r x-qty"><input type="number" inputMode="decimal" min="0" step="any" placeholder="Qty" aria-label={`Quantity of ${l.symbol} you own`} defaultValue={p.qtyOf(l.symbol) ?? ""}
           onChange={(e) => { const n = Number(e.target.value); p.onQty(l.symbol, e.target.value.trim() !== "" && Number.isFinite(n) && n > 0 && n <= 1_000_000_000 ? n : null); }} /></td>
@@ -265,7 +268,7 @@ export function SharesTable(p: Props) {
   const capped = capRows(shown, CAP_SHARES, capOpen);
   const isOpen = (g: string) => filtering || openSet.has(g);
   const toggle = (g: string) => setOpenSet((c) => { const n = new Set(c); if (n.has(g)) n.delete(g); else n.add(g); return n; });
-  const lead = ov ? (p.lots ? 2 + HOLD_COLS : 4) : 1;
+  const lead = ov ? (p.lots ? nameCols + HOLD_COLS : nameCols + 2) : 1;
   const nCols = lead + cols.length + (ov ? 1 + (p.peerOf ? 1 : 0) : 0) + (p.editSell ? 0 : 1);
 
   const avgOf = (ls: Line[], c: Col) => (c.id === "score" ? mean(ls.map((l) => scoreOf(l.ov, model).value)) : c.id.startsWith("p_") ? mean(ls.map((l) => (isReady(l.ov) ? parts.find((d) => d.id === c.id.slice(2))?.get(l.ov) : null))) : undefined);
@@ -276,17 +279,18 @@ export function SharesTable(p: Props) {
       {cols.map((c) => { const v = avgOf(ls, c); return <td key={c.id} className={(c.id === "score" || c.id.startsWith("p_") ? "c " : "") + groupCls(c.id)}>{v == null ? "" : <Chip v={v} big={c.id === "score"} />}</td>; })}
       {ov && p.peerOf && <td className="eq-div2" />}{ov && <td className="r">{restAvg(ls) == null ? "" : short2(restAvg(ls)!)}</td>}{!p.editSell && <td />}</tr>);
   const nParts = cols.filter((c) => c.id.startsWith("p_") || (c.id.startsWith("f_") && c.id !== "f_technical")).length, nTech = cols.filter((c) => c.id.startsWith("t_") || c.id === "f_technical").length;
-  const band1 = ov && (<tr className="eq-band" aria-hidden="true">{p.lots ? <><th colSpan={2} /><GroupBand /></> : <th colSpan={lead + cols.filter((c) => c.id === "price" || c.id === "change").length} />}
+  const band1 = ov && (<tr className="eq-band" aria-hidden="true">{p.lots ? <><th colSpan={nameCols} /><GroupBand /></> : <th colSpan={lead + cols.filter((c) => c.id === "price" || c.id === "change").length} />}
     {/* task #388 (developer file 38, T4/F4): the Prism group heading carries the same 3px line as its columns (eq-divp), so the line no longer breaks */}
-    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>FinLit Prism · Fundamental score<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." how={PRISM_READ} /></th>
+    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>{foldable && !nParts ? "FinLit Prism" : "FinLit Prism · Fundamental score"}<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." how={PRISM_READ} /></th>
       <th colSpan={nTech} scope="colgroup" className="eq-div2 cg-s eq-gtv">Technical view<Info about="Technical view" text={`FinLit Prism's technical view, kept out of the score: the short-term trend (the last few weeks) and the long-term trend (months), each from −100 to +100 with its word, as on the company report. ${bandLegend()} What the two make together is in the Short- and long-term trend section.`} /></th></>}
     <th colSpan={(p.peerOf ? 1 : 0) + 2} className="eq-div2 cg-s">Against peers</th></tr>);
-  const th = (<tr>{head({ id: "share", label: "Share", cls: "fp-l" })}
-    {ov && head({ id: "size", label: p.editSell ? "Industry · Size" : "Size", cls: p.editSell ? "pfs-indh fp-l" : undefined })}
+  const th = (<tr>{head({ id: "share", label: "Share", cls: "fp-l", extra: ov && p.editSell ? <button type="button" className="pfx-sort pfs-indh" onClick={() => clickSort("size")}>Industry · Size<i aria-hidden="true">{sortId === "size" ? (dir === 1 ? "▲" : "▼") : ""}</i></button> : undefined })}
+    {ov && !p.editSell && head({ id: "size", label: "Size" })}
     {ov && !p.lots && head({ id: "qty", label: "Qty", num: true })}
     {ov && p.lots && <HoldingHeads sortHead={(id, label, cls) => head({ id, label, num: true, cls })} today="Today" />}
     {ov && !p.lots && head({ id: "value", label: "Value", num: true })}
-    {cols.map((c) => head({ id: c.id, cls: ((ov && c.id.startsWith("t_") ? "c " : "") + groupCls(c.id)).trim(), label: ov && (c.id.startsWith("p_") || c.id.startsWith("f_")) ? (model === "finlit" ? c.label : parts.find((d) => d.id === c.id.slice(2))?.short ?? c.label) : c.id === "score" ? "Prism" : c.id === "t_shortTerm" ? "Short term" : c.id === "t_longTerm" ? "Long term" : c.id === "change" ? "Today" : c.label.replace(/ \(.*\)$/, ""), hint: c.hint ? `${c.label}. ${c.hint}` : c.label, num: c.num && !c.id.startsWith("t_") }))}
+    {cols.map((c) => head({ id: c.id, cls: ((ov && c.id.startsWith("t_") ? "c " : "") + groupCls(c.id)).trim(), label: ov && (c.id.startsWith("p_") || c.id.startsWith("f_")) ? (model === "finlit" ? c.label : parts.find((d) => d.id === c.id.slice(2))?.short ?? c.label) : c.id === "score" ? "Prism" : c.id === "t_shortTerm" ? "Short term" : c.id === "t_longTerm" ? "Long term" : c.id === "change" ? "Today" : c.label.replace(/ \(.*\)$/, ""), hint: c.hint ? `${c.label}. ${c.hint}` : c.label, num: c.num && !c.id.startsWith("t_"),
+      extra: foldable && c.id === "score" ? <button type="button" className="fl-from fl-fold" aria-expanded={pillars} onClick={() => setPillars(!pillars)}>{pillars ? <>hide the 4 pillars <span aria-hidden="true">←</span></> : <>from the 4 pillars <span aria-hidden="true">→</span></>}</button> : undefined }))}
     {ov && p.peerOf && head({ id: "peer", label: "Vs its peers", cls: "eq-div2", extra: <Info about="Vs its peers" text="The share price over the last 12 months against similar companies and the sector index, with its place among them." how="Leader: among the strongest and ahead of the index. In line: in between. Laggard: among the weakest and behind it. It describes the past, not the future." /> })}
     {ov && head({ id: "rest", label: "Moves with rest", hint: "A share's average correlation with the other shares in the list", num: true, extra: <Info about="Moves with rest" text={`The share's average correlation with the other shares in the list, from ${togetherWindow(page?.weeks)} (the same figure as Each share against the rest in Diversification): near 0 it goes its own way, near 1 it moves with them. The word beside it reads the figure: below 0.2 barely, 0.2 to 0.4 loosely, 0.4 to 0.6 partly, 0.6 and up closely.`} /> })}{!p.editSell && <th scope="col"><span className="sr-only">Actions</span></th>}</tr>);
   const sizeCards = tab === "size" && (<div className="eq-sizecards">{SIZE_SHORTS.map((k) => { const ms = lines.filter((l) => sizeOf(l.symbol) === k), a = mean(ms.map((l) => scoreOf(l.ov, model).value)); return (
@@ -346,7 +350,7 @@ export function SharesTable(p: Props) {
                   {!sub && <span className="a">{a != null && <Chip v={a} big />}</span>}</button>;
               return (
               <FragmentRows key={g}>
-                {sub ? <tr className={"pfx-secrow eqs-sub" + (open ? " open" : "")}><td colSpan={2} className="pfx-name">{btn}{!p.editSell && sub.share != null && <span className="eqs-subbar" aria-hidden="true"><i style={{ width: `${Math.min(100, sub.share)}%` }} /></span>}</td>
+                {sub ? <tr className={"pfx-secrow eqs-sub" + (open ? " open" : "")}><td colSpan={nameCols} className="pfx-name">{btn}{!p.editSell && sub.share != null && <span className="eqs-subbar" aria-hidden="true"><i style={{ width: `${Math.min(100, sub.share)}%` }} /></span>}</td>
                   <td className="x-c1 x-gs cg-h" /><td className="x-c1 cg-h" /><td className="r x-c1 cg-h">{sub.invested == null ? "" : rupees(sub.invested)}</td>
                   <td className="x-c2 x-gs cg-h" /><td className="x-c2 cg-h" /><td className="r x-c2 cg-h">{sub.now == null ? "" : rupees(sub.now)}</td>
                   <td className={"r x-c3 x-gs cg-h"}>{sub.gain == null ? "" : <b className={sub.gain > 0.5 ? "x-up" : sub.gain < -0.5 ? "x-dn" : ""}>{rupeesSigned(sub.gain)}</b>}</td>
@@ -358,7 +362,7 @@ export function SharesTable(p: Props) {
               </FragmentRows>); })}
             {!shown.length && <tr><td colSpan={nCols} className="pfx-empty">{lines.length ? <>No share matches {p.editSell ? "these filters" : "this filter"}.{p.editSell && <> <button type="button" className="pff-clear" onClick={() => { setPicks({}); setQ(""); }}>Clear filters</button></>}</> : "No shares yet."}</td></tr>}
           </tbody>
-          {ov && shown.length > 0 && <tfoot>{p.lots && <TotalRow p={p.lots} symbols={shown.map((l) => l.symbol)} lead={2} rest={nCols - 2 - HOLD_COLS} />}{!p.editSell && foot(shown, "List average")}</tfoot>}
+          {ov && shown.length > 0 && <tfoot>{p.lots && <TotalRow p={p.lots} symbols={shown.map((l) => l.symbol)} lead={nameCols} rest={nCols - nameCols - HOLD_COLS} />}{!p.editSell && foot(shown, "List average")}</tfoot>}
         </table></HScroll>
       </div>
       <p className="pfx-fine">{ov ? TABLE_FOOT : tab === "ratios" ? "These are the figures on each company's own page (the data provider's, with the period on hover). A dash says why on hover. Information only, not investment advice." : `The latest ${period === "year" ? "full year" : "quarter"} in each company's stored statements, in ₹ crore except EPS. Information only, not investment advice.`}</p>

@@ -7,7 +7,8 @@
 // One shared piece, no page rewritten: the bars stuck to the top (and, on a short screen, to the bottom) are found by probing the screen, so a
 // new bar is covered without a list. They are moved with the CSS `translate` property (a bar's own `transform`, `top` and height are untouched,
 // so the pages that measure their bars keep working), and hidden from taps and screen readers while away.
-//   portrait phone (width <= 760): scrolling down, every stuck bar under the site header slides away; the header and the bottom bar stay.
+//   portrait phone (width <= 760), or a tablet held upright (width <= 1024, taller than wide; task #660 team add-on, 5: the bars covered 35% of
+//   768 x 1024 on the Advanced screener): scrolling down, every stuck bar under the site header slides away; the header and the bottom bar stay.
 //   short screen (height < 500):   scrolling down, the header, every tool bar and the bottom bar slide away; scrolling up, the header, ONE bar
 //                                  under it (the kept column names, when a list has them) and the bottom bar come back.
 //   A bar marked data-bar-keep (column names) never goes; it moves up to sit right under what is still shown.
@@ -31,7 +32,7 @@ export type Mode = "portrait" | "short" | null;
 /** Which rule applies to a window of this size. */
 export function modeFor(w: number, h: number): Mode {
   if (h < 500 && w <= 1024) return "short";
-  if (w <= 760) return "portrait";
+  if (w <= 760 || (w <= 1024 && h >= w)) return "portrait";
   return null;
 }
 

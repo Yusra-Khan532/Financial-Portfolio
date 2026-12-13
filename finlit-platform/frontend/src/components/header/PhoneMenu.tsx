@@ -105,7 +105,7 @@ export function PhoneMenu() {
   return (
     <div ref={box} className="flh-pm" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="flh-pm-h">
-        <Link to="/" className="flh-pm-logo" aria-label="FinLit Ventures home" onClick={close}><img src={`/brand/finlit-lockup-${dark ? "dark" : "light"}.svg`} alt="" width={106} height={32} /></Link>
+        <Link to="/" className="flh-pm-logo" aria-label="FinLit Ventures home" onClick={close}><img data-lockup="light" src="/brand/finlit-lockup-light.svg" alt="" width={106} height={32} /><img data-lockup="dark" src="/brand/finlit-lockup-dark.svg" alt="" width={106} height={32} /></Link>
         <button type="button" className="flh-b flh-tile flh-pm-x" onClick={close} aria-label="Close the menu"><HIcon name="close" size={20} /></button>
       </div>
       <div className="flh-pm-s">

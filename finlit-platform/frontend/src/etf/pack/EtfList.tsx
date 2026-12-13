@@ -119,7 +119,7 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
     <td className="r mff-div">{e.ter?.value == null ? <Dash why={e.ter?.why} /> : `${e.ter.value.toFixed(2)}%`}</td></tr>;
   const own = rk?.own?.list;
   return (
-    <Section id="etp-etfs" title="Your ETFs" help="Each ETF in your list: what it tracks, its price returns and cost, how it trades against its NAV, and its risk against the Nifty 500." how="Pick a view on the right; click a heading to sort, again to reverse. A TWICE tag: two ETFs follow the same index."
+    <Section id="etp-etfs" title="Your ETFs" help="Each ETF in your list: what it tracks, its price returns and cost, how it trades against its NAV, and its risk against the Nifty 500." how="Pick a view on the right; click a heading to sort, again to reverse. A TWICE label: two ETFs follow the same index."
       sub={`${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${capFirst(d.limit)} on your plan.${d.asOf ? ` Prices of ${dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(d.asOf + "T00:00:00"))}.` : ""} Click a column heading to sort.`}>
       <div id="etp-zone">
       {tools}

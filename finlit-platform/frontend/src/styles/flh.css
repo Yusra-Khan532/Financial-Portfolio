@@ -257,3 +257,8 @@
 /* ---- the footer's logo (Layout.tsx FootLogo): the dark lockup, the footer being dark in both themes ---- */
 .flh-flogo { display: block; height: 48px; width: auto; margin-bottom: 18px; }
 .flh-flogo.is-small { height: 40px; margin-bottom: 0; }
+
+/* task #660 (13 Dec add-on, point 4): the lockup follows :root[data-theme], as the header's colours do (light wordmark on the dark header) */
+.flh .flh-logo img[data-lockup="dark"], .flh-pm .flh-pm-logo img[data-lockup="dark"] { display: none; }
+:root[data-theme="dark"] .flh .flh-logo img[data-lockup="light"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="light"] { display: none; }
+:root[data-theme="dark"] .flh .flh-logo img[data-lockup="dark"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="dark"] { display: block; }

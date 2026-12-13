@@ -259,7 +259,7 @@ def econ_tiles(m: Optional[Dict[str, Any]], flows: Optional[Dict[str, Any]]) -> 
             tiles.append({**c, "to": by_id[doc]["slug"] if doc else None})
     lat = (flows or {}).get("latest") or {}
     if lat.get("fii") and lat["fii"].get("net") is not None:
-        tiles.append({"key": "fii_net", "label": "FII net, cash market", "value": lat["fii"]["net"], "unit": "₹ cr", "period": lat.get("d"), "date": lat.get("d"),
+        tiles.append({"key": "fii_net", "label": "FII net, cash market", "value": lat["fii"]["net"], "unit": "₹ Cr", "period": lat.get("d"), "date": lat.get("d"),
                       "source": "NSE provisional / NSDL", "sourceUrl": "/flows", "to": by_id["B24"]["slug"]})
     return {"tiles": tiles[:8]} if tiles else None
 

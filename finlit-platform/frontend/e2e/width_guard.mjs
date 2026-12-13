@@ -7,7 +7,7 @@
 //   node e2e/width_guard.mjs                                    build the site, serve it, run every page x width x plan (exit 1 on any failure)
 //   node e2e/width_guard.mjs https://finlitventures.com         the same checks against a running site (the live site after a deploy)
 // Env: WG_API=https://finlitventures.com  where a local build's /api calls go (default the live site; read-only GETs)
-//      WG_ONLY=prism (substring of a path), WG_WIDTHS=360,375,1440, WG_PLANS=visitor,gold, WG_OUT=.width-guard (report + screenshots),
+//      WG_ONLY=prism (substring of a path), WG_WIDTHS=360,375,768,1440,1920 (task #660 team add-on, 5: a tablet and a wide screen too), WG_PLANS=visitor,gold, WG_OUT=.width-guard (report + screenshots),
 //      WG_SHOTS=1 (a screenshot of every view, not only the failing ones)
 // The "gold" plan answers /api/auth/me as a Gold member and gives the Gold-only views their data from saved examples (the FinLit Prism report
 // is the fictional company in src/lib/__fixtures__/prismReport.json; the pre-open brief is the full edition below), so the views a visitor
@@ -18,7 +18,7 @@ import { execSync, spawn } from "node:child_process";
 
 const API = (process.env.WG_API || "https://finlitventures.com").replace(/\/$/, "");
 const OUT = process.env.WG_OUT || ".width-guard";
-const WIDTHS = (process.env.WG_WIDTHS || "360,375,1440").split(",").map(Number);
+const WIDTHS = (process.env.WG_WIDTHS || "360,375,768,1440,1920").split(",").map(Number);
 const PLANS = (process.env.WG_PLANS || "visitor,gold").split(",");
 let base = (process.argv[2] || "").replace(/\/$/, ""), server = null;
 if (!base) {

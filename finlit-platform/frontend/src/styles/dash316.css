@@ -99,7 +99,9 @@
 .dsh .dx-watch .dv a { min-width: 0; } .dsh .dx-watch .dv b { display: flex; align-items: center; white-space: nowrap; min-width: 0; }
 .dsh .dx-watch .dv small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dsh .dx-watch .sl li:last-child { border-bottom: 0; }
-.dsh .dx-watch .band-dot.healthy { color: var(--dx-healthy); }
+/* task #660 (team add-on, 3): the word "Prism Healthy" is the green mixed toward the text colour (the bar colour, mixed toward the card, read
+   2.7:1 dark, 2.0:1 light as text on its pill); the bars and dots keep --dx-healthy */
+.dsh .dx-watch .band-dot.healthy { color: color-mix(in srgb, var(--d-up, var(--gain)) 58%, var(--text)); }
 .dsh .dx-col .sl + .dsh-sub, .dsh .dx-col .dw-ok + .dsh-sub { margin-top: 10px; }
 
 /* Results today and IPOs stacked beside Filings and news */

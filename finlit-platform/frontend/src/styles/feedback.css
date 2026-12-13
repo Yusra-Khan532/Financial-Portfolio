@@ -15,7 +15,7 @@
 .fb-steps { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .fb-steps li { display: flex; align-items: center; gap: 8px; color: var(--faint); font: 600 var(--fs-13) var(--sans); } .fb-steps li.now, .fb-steps li.done { color: var(--text); }
 .fb-steps i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border-strong, var(--border)); font: 700 var(--fs-12) var(--sans); font-style: normal; }
-.fb-steps li.now i { background: var(--gold); border-color: var(--gold); color: var(--on-gold); } .fb-steps li.done i { background: var(--gain); border-color: var(--gain); color: #fff; } .fb-steps i svg { width: 16px; height: 16px; --flic-w: 1.5px; }
+.fb-steps li.now i { background: var(--gold); border-color: var(--gold); color: var(--on-gold); } .fb-steps li.done i { background: var(--gain); border-color: var(--gain); color: var(--on-gain); } .fb-steps i svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .fb-bar { height: 4px; border-radius: var(--ui-r-pill); background: var(--s3); overflow: hidden; margin-bottom: 22px; } .fb-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-deep, var(--gold)), var(--gold)); transition: width .3s ease; }
 .fb-sec { display: grid; gap: 18px; }
 .fb-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } .fb-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }

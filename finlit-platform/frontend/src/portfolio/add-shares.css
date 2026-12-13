@@ -106,6 +106,20 @@
 .pfs-size.pfs-sz-small { border-color: color-mix(in srgb, #B4362B 45%, var(--border)); }
 .pfs-size.pfs-sz-micro { border-color: color-mix(in srgb, var(--k7, #7b5ea7) 50%, var(--border)); }
 .pfs-nk { display: block; color: var(--muted); font-size: var(--fs-12); }
+/* task #660 (team add-on, 1): Industry · Size is one line under the share name inside the name cell's own 220 px, not a column of its own (it
+   was 150 to 190 px); a long industry ends in "…" with the full name on hover. The 4 Prism parts fold behind Prism, opened from its heading as on
+   the screener */
+#pf-shares .pfs-t .pfs-tags { min-width: 0; max-width: 170px; }
+#pf-shares .pfs-t .pfs-indn { display: block; height: auto; min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-12); line-height: 18px; color: var(--muted); }
+#pf-shares .pfs-t .pfs-size { flex: none; margin-top: 0; }
+#pf-shares .pfs-t .pfs-nk { display: inline; flex: none; }
+/* own line under "Share": the class twice outranks eq385.css's inline heading buttons (.eq #pf-shares .x-grp … th > .pfx-sort) */
+#pf-shares .pfx-table thead tr:last-child th > .pfx-sort.pfs-indh.pfs-indh { display: flex; width: max-content; margin-top: 2px; font-size: var(--fs-12); font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted); }
+#pf-shares .pfx-table th .fl-fold { display: block; margin: 3px auto 0; padding: 2px 6px; border: 0; border-radius: var(--ui-r-pill); background: none; color: var(--ui-a659-7a5b16);
+  font: 600 var(--fs-12)/1.25 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal; width: max-content; max-width: 7.5em; cursor: pointer; }
+#pf-shares .pfx-table th .fl-fold:hover, #pf-shares .pfx-table th .fl-fold:focus-visible { background: var(--s2); color: var(--text); }
+#pf-shares .pfx-table th .fl-fold:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+:root:not([data-theme="light"]) #pf-shares .pfx-table th .fl-fold { color: var(--gold); }
 .pfx-table .eq-divp { border-left: 3px solid var(--sp-line, var(--border-strong)); }
 
 /* Task #274 change 18: the filters of Your shares in one row (classes pff-) */

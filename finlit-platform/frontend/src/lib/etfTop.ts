@@ -72,7 +72,7 @@ export function etfTiles(d: EtfPortfolio | undefined, ins: Inside | undefined, r
     { id: "inside", k: "What's inside", v: `${idx} ${idx === 1 ? "index" : "indexes"}`, tag: twice ? `${twice.label.toUpperCase()} TWICE` : undefined, tone: "info", link: "Open What's inside",
       sub: [mv ? `The list moves like ${mv.independent.toFixed(1)} of ${mv.of} ETFs` : null, twice ? `${andList(twice.symbols)} hold the same ${pair?.n ?? ""} companies`.replace("  ", " ") : null].filter(Boolean).join("; ") || "What your ETFs hold, and how alike they are",
       help: "How many different indexes or assets your ETFs follow, how many truly separate ETFs they behave like (weekly prices, past year), and whether two follow the same index.",
-      how: "Moves like 2.2 of 6: the six rise and fall like about two separate ETFs. A TWICE tag: two ETFs follow one index, so the second adds no spread." },
+      how: "Moves like 2.2 of 6: the six rise and fall like about two separate ETFs. A TWICE label: two ETFs follow one index, so the second adds no spread." },
     { id: "risk", k: "Risk analytics", v: beta != null ? `${word} · β ${b2(beta)}` : "–", tone: "watch", link: "Open Risk analytics",
       sub: beta != null ? `Against the Nifty 500; swings ${rk?.list.swing != null && rk.bench.swing != null ? `${rk.list.swing.toFixed(1)}% a year vs ${rk.bench.swing.toFixed(1)}% over 3 years` : "–"}` : rk?.list.why ?? "Working out the risk figures",
       help: "The list's beta against the Nifty 500 (past year of weekly prices, liquid ETFs as 0), and how much it swings in a typical year against the Nifty 500 (3 years).",

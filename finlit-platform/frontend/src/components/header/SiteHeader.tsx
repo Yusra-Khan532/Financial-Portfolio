@@ -28,12 +28,14 @@ import { PHONE_Q, isMac, useMedia, useMenuReader, useSearchAction } from "./shar
 
 const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;   // task #410: the demo preview's tiers, in the new plan words
 
-/** The lockup for the theme: /brand/finlit-lockup-<theme>.svg (01-logo, byte for byte), 38 px high on a computer, 32 px on a phone. */
+/** The lockup for the theme: /brand/finlit-lockup-<theme>.svg (01-logo, byte for byte), 38 px high on a computer, 32 px on a phone.
+ *  Task #660 (13 Dec add-on, point 4: "the header logo stays /brand/finlit-lockup-light.svg (dark wordmark on the dark header)"): both lockups are in
+ *  the page and flh.css shows the one for :root[data-theme], the same switch the header's colours follow, so the two can never disagree. */
 function Logo({ phone }: { phone: boolean }) {
-  const { theme } = useUI();
-  const h = phone ? 32 : 38;
+  const h = phone ? 32 : 38, w = Math.round((1212 / 367) * h * 10) / 10;
   return <Link to="/" className="flh-logo" aria-label="FinLit Ventures home">
-    <img src={`/brand/finlit-lockup-${theme === "dark" ? "dark" : "light"}.svg`} alt="" width={Math.round((1212 / 367) * h * 10) / 10} height={h} decoding="async" />
+    <img data-lockup="light" src="/brand/finlit-lockup-light.svg" alt="" width={w} height={h} decoding="async" />
+    <img data-lockup="dark" src="/brand/finlit-lockup-dark.svg" alt="" width={w} height={h} decoding="async" />
   </Link>;
 }
 

@@ -4,7 +4,7 @@
 .fx-l{background:linear-gradient(160deg,color-mix(in srgb,var(--loss) 9%,var(--s1)),var(--s1) 70%)!important;border-color:color-mix(in srgb,var(--loss) 25%,var(--border))!important}
 .fx-seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;margin:0 0 12px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r-ctl)}
 .fx-seg button{border:0;background:transparent;border-radius:var(--r-ctl);min-height:32px;padding:0 12px;font:600 var(--fs-13) var(--sans);color:var(--text);cursor:pointer}
-.fx-seg button[aria-pressed=true]{background:var(--loss);color:#fff;box-shadow:0 6px 14px -8px var(--loss)}
+.fx-seg button[aria-pressed=true]{background:var(--loss);color:var(--on-loss);box-shadow:0 6px 14px -8px var(--loss)}
 .fx-one{margin:0 0 10px;font:700 var(--fs-13) var(--sans);color:var(--text)}
 .fx-k{margin:0;font:700 var(--fs-12)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .fx-big{margin:2px 0 6px}
