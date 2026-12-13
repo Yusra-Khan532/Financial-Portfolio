@@ -1,0 +1,151 @@
+<title>FinLit browser prompts</title>
+<meta name="claude:search" content="A checklist page of twelve copy-ready prompts for the Claude in Chrome browser assistant, covering search, AI answers and agent work for the FinLit website. Each prompt sits in its own card with a copy button and a done tick, under a running order that shows what to do first. It works like a runbook or task checklist.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a runbook the founder uses at his desk
+   IDEA an operations runbook: a running order of stops, then one card per stop with the exact text to paste
+   PICTURE the running order: twelve stops on one line, grouped by when, filled as they are done
+   COLOUR white ground, ink #101418, slate for secondary text, one warm yellow slab behind "start here"
+   TYPE Manrope 700 for titles, Manrope for text, a mono face only inside the prompt boxes
+   LAYOUT laptop: title and how-to across the top, running order full width, cards in one column at reading width; phone: the same order stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#56616b,#9aa6b2);--line:light-dark(#e2e6ea,#28313a);--soft:light-dark(#f4f6f8,#161c22);--yel:#ffd84a;--done:light-dark(#1f7a4d,#4cc38a);--btn:light-dark(#101418,#eef1f4);--btnink:light-dark(#ffffff,#101418)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+.lede{font-size:17px;max-width:68ch;margin:0 0 18px;color:var(--ink)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 22px;padding:0;list-style:none}
+.how li{border-top:2px solid var(--ink);padding-top:8px;font-size:15px;color:var(--slate)}
+.how b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+.start{display:inline-flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;text-decoration:none;background:var(--yel);color:#101418;padding:10px 14px;border-radius:4px;font-weight:600;margin-bottom:22px}
+.start b{white-space:nowrap}
+.start span{font-weight:400}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.stop{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.stop:hover{border-color:var(--ink)}
+.stop:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stop .id{font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.stop .nm{font-size:14px;font-weight:600;line-height:1.3;margin-top:2px}
+.stop .wh{font-size:13px;color:var(--slate);margin-top:4px;line-height:1.3}
+.stop.is-done{background:var(--soft)}
+.stop.is-done .id::after{content:"Done";font-size:13px;font-weight:600;color:var(--done)}
+.prog{font-size:15px;color:var(--slate);margin:14px 0 0}
+.prog b{color:var(--ink)}
+.cards{display:grid;gap:22px}
+.card{border-top:2px solid var(--ink);padding-top:14px;scroll-margin-top:16px}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;justify-content:space-between}
+.head h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0;font-weight:700;flex:1 1 360px}
+.head h2 .pid{margin-right:10px}
+.meta{font-size:14px;color:var(--slate);margin:6px 0 0}
+.intro{font-size:15.5px;margin:10px 0 12px;max-width:72ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 15px Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+button:hover{opacity:.88}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink)}
+button[aria-pressed=true]{background:var(--done);border-color:var(--done);color:#fff}
+.msg{font-size:14px;color:var(--done);min-width:9em}
+pre{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto}
+.count{font-size:13px;color:var(--slate);margin-top:6px}
+.foot{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+@media(max-width:720px){.how{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Browser prompts for FinLit search</h1>
+  <p class="lede">Twelve prompts for Claude in Chrome. They cover everything in FinLit's search and AI plan that needs your own signed-in browser: Google, Bing, Cloudflare, the domain, profiles, AI directories and the AI answers panel. The code parts are done separately, one stage at a time.</p>
+  <ul class="how">
+    <li><b>Paste one prompt at a time</b>Sign in to the account it names, open the Claude extension, copy, paste.</li>
+    <li><b>Stay near the screen</b>It stops for every login, code or payment, and shows each change before saving.</li>
+    <li><b>Send back the final report</b>Each prompt ends with one. Paste it to Claude Code; it records it and does the code follow-up.</li>
+  </ul>
+  <a class="start" href="#p9"><b>Next: P9 AI answers panel</b> <span>P3, P1 and P2 are done (13 Dec 2026). P4 only between 21:30 and 23:00 IST.</span></a>
+  <ol class="order" id="order"></ol>
+  <p class="prog" id="prog"></p>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="cards" id="cards"></div>
+  <p class="foot">Source: finlit-platform/docs/search-growth/BROWSER-PROMPTS-2026-12.md (12 Dec 2026). The full map of what each part covers, with its status and owner, is in COVERAGE-2026-12.md in the same folder. The done ticks are kept in this browser only.</p>
+</div></div>
+
+<script>
+{
+const ITEMS = __DATA__;
+const KEY = "finlit-browser-prompts-done";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+const order = document.getElementById("order");
+const cards = document.getElementById("cards");
+const prog = document.getElementById("prog");
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+function renderOrder() {
+  order.textContent = "";
+  ITEMS.forEach(it => {
+    const li = el("li");
+    const a = el("a", "stop" + (done[it.id] ? " is-done" : ""));
+    a.href = "#" + it.id.toLowerCase();
+    a.append(el("div", "id", it.id), el("div", "nm", it.what), el("div", "wh", it.when + " · " + it.time));
+    li.append(a);
+    order.append(li);
+  });
+  const n = ITEMS.filter(it => done[it.id]).length;
+  prog.textContent = "";
+  prog.append(el("b", null, n + " of " + ITEMS.length), document.createTextNode(" done. P12 repeats on the first Monday of every month."));
+}
+
+ITEMS.forEach(it => {
+  const card = el("section", "card");
+  card.id = it.id.toLowerCase();
+  const head = el("div", "head");
+  const h2 = el("h2");
+  h2.append(el("span", "pid", it.id), document.createTextNode(it.title));
+  const tools = el("div", "tools");
+  const copy = el("button", null, "Copy prompt");
+  copy.type = "button";
+  const tick = el("button", "ghost", done[it.id] ? "Done" : "Mark done");
+  tick.type = "button";
+  tick.setAttribute("aria-pressed", done[it.id] ? "true" : "false");
+  const msg = el("span", "msg");
+  msg.setAttribute("role", "status");
+  tools.append(copy, tick, msg);
+  head.append(h2, tools);
+  const meta = el("p", "meta", "When: " + it.when + " · about " + it.time);
+  const pre = el("pre", null, it.text);
+  pre.tabIndex = 0;
+  const count = el("div", "count", it.text.split("\n").length + " lines · " + it.text.length.toLocaleString("en-IN") + " characters");
+  card.append(head, meta);
+  if (it.intro) card.append(el("p", "intro", it.intro));
+  card.append(pre, count);
+  cards.append(card);
+
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(it.text);
+      msg.textContent = "Copied. Paste it into Claude in Chrome.";
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = "Selected. Press Ctrl+C (or ⌘C) to copy.";
+    }
+  });
+  tick.addEventListener("click", () => {
+    done[it.id] = !done[it.id];
+    if (!done[it.id]) delete done[it.id];
+    save();
+    tick.setAttribute("aria-pressed", done[it.id] ? "true" : "false");
+    tick.textContent = done[it.id] ? "Done" : "Mark done";
+    renderOrder();
+  });
+});
+renderOrder();
+}
+</script>
