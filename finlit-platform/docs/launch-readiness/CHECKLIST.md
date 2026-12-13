@@ -43,7 +43,7 @@ The SEO, AEO and GEO work is in the separate Search Growth plan and prompt. This
 | GST registration and invoices | ❌ (for Gold) | You priced Gold as ₹5,000 + GST, so you need a GSTIN and a GST invoice emailed for every payment. | CA + Claude |
 | **Data licence for what we show** | ⚠️ check | Confirm in writing that the FinEdge and Dhan terms allow showing their data **publicly and commercially** on a paid site. Exchange price data has redistribution rules. AMFI NAVs are public. | You (email the providers) |
 | Trademark "FinLit" | ❌ | File a trademark in classes 36 (financial information) and 42 (software). It's cheap protection for the brand you're building. | You + Lawyer |
-| Cookie notice | ✅ not needed now | Only needed if non-essential cookies or trackers are added. Keep analytics cookie-free (section 7) and no banner is needed. | — |
+| Cookie notice | ✅ built (task #685, 13 Dec 2026) | Google Analytics 4 is the only non-essential cookie, so a cookie card asks first: Accept and Decline are the same button side by side; Decline, no choice or the browser's Global Privacy Control loads nothing from Google; "Cookie settings" at the foot of every page changes the choice, and withdrawing it removes Google's cookies. The privacy notice's section "Google Analytics, only if you accept" names the cookies, what Google receives and for how long. A lawyer's read of that section is still open (with the rest of the notice, section 1). | Lawyer: the notice |
 
 ## 2. Security
 
@@ -112,7 +112,7 @@ The SEO, AEO and GEO work is in the separate Search Growth plan and prompt. This
 | Item | Status | Detail | Who |
 |---|---|---|---|
 | Search Console and Bing Webmaster | ❌ | In the Search Growth plan (Phase 0). | You + Claude |
-| Visitor analytics | ❌ | None today; the CSP blocks third-party scripts. **Recommended:** cookie-free analytics (Cloudflare Web Analytics, or self-hosted Umami), so no consent banner is needed under DPDP. Google Analytics 4 would need a consent banner. | You choose, Claude adds |
+| Visitor analytics | ✅ | The owner chose "both, in two steps" (27 Nov 2026). Step 1: FinLit's own cookie-free counter (Console > Visitors). Step 2 (task #685, 13 Dec 2026): GA4 (`G-5LBVRHGNM0`) only for visitors who accept analytics cookies, never on sign-in, account, admin or own-data pages; the CSP opens only Google Analytics' own addresses. | Done |
 | Product events | ❌ | Track searches, report opens, Prism runs and Gold sign-ups, with no personal data, to learn what users actually use. | Claude |
 
 ## 8. Trust and brand

@@ -111,6 +111,12 @@
     - a "Counting visits" section in the privacy notice.
     - Nothing identifies a person. Administrators, crawlers, scripts and other sites are not counted. AI assistants (ChatGPT, Perplexity, Claude, Gemini, Copilot) are a source of their own, so AI referrals show in the numbers.
   - **Step 2, GA4 for visitors who accept a cookie banner (workspace task #685; the Measurement ID `G-5LBVRHGNM0` came with P8 on 13 Dec 2026):** a consent banner (Accept and Decline equally easy), a CSP opening for Google Analytics' addresses only, a privacy-notice line naming Google Analytics (lawyer's read), and loading only after consent.
+    - **Built 13 Dec 2026 (task #685, PR #1540)** (`lib/analytics.ts`, `components/CookieBanner.tsx`, `styles/cookie.css`; the CSP in `web.py`; the privacy notice in `pages/Legal.tsx`):
+      - A card at the foot of the page, Accept and Decline the same size; "Cookie settings" in the footer opens it again. A choice is kept for a year; Global Privacy Control counts as Decline.
+      - Nothing is loaded from Google before Accept or after Decline. Consent Mode starts denied; Accept grants analytics storage only, never ads.
+      - FinLit sends each page view itself, without the query string (only `utm_` tags kept) and without the part after `#`. Sign-in, account-email, admin and a member's own pages send nothing.
+      - Measured 13 Dec 2026 with the stream's own script: Google's "Page changes based on browser history events" is on, and it would send full addresses, so the site switches Google Analytics off for the rest of the visit when it sees it. The founder turns it off in P8 part 2; then each page is counted.
+      - Still open: the lawyer's read of the privacy notice's "Counting visits" section (launch-readiness checklist).
 - [ ] Baseline recorded (indexed pages, top queries, CWV, AI panel of 50 questions)
 ## Phase 1 crawler-visible content
 - [ ] Company pages: facts, answer block, Q&A, peers/sector/glossary links, richer Corporation JSON-LD. **Part 1 is in the Phase 1 pull request (27 Nov 2026)**; parts 2 and 3 are in S3 part 2 (task #663, 13 Dec 2026). The item is ticked with S3's measure (38 of 40 random company pages).
@@ -354,6 +360,7 @@
   - Sharpened P2 (Bing) and P12 (monthly) with what the two reports taught.
   - Then the founder's P2 report: recorded; `/compare` no longer moves to a default pair (task #683, PR #1531; `/sip-calculator`'s "redirect" turned out to be Bing's crawl of 15 Nov, and the page is fine today), and the description length is fixed (task #684, PR #1530); P9 gained three glossary questions where Copilot already cites FinLit.
 - **13 Dec 2026, the founder's P8 report (GA4):** recorded; the property and Search Console link are made, nothing is on the site; analytics step 2 is workspace task #685. P9 gained a resume header (Gemini from question 5).
+- **13 Dec 2026, analytics step 2 (task #685, PR #1540):** the cookie card, Google Analytics only after Accept, the CSP opened for Google Analytics only, the privacy notice's "Counting visits" names it. P8 part 2 added to `BROWSER-PROMPTS-2026-12.md` (one Google setting off, then a live test). Details under Phase 0 above.
 - **13 Dec 2026, stage S1 (task #661, PR #1532):** the share picture, the publisher logos and the social banners on the 6 Dec logo pack; `llms.txt` and the site shell without retired names; the gold and silver ETF article reworded to describe. Details in S1 above.
 - **13 Dec 2026, stage S2 (task #662):** each value under ETFs, IPOs, sectors, superinvestors, timeline, Prism, the F&O Academy, the blog, funds and legal is looked up; a made-up one is a 404, a real one has its own head; ETFs, IPOs, tracked investors and the Academy's 58 lessons and tools joined the sitemap. Details in S2 above.
 - **13 Dec 2026, stage S3 part 1 (task #663, PR #1541):** every company's page facts are kept on their own, so a company page keeps its figures without a stored report; measured before: 7 of 40 random company pages carried the facts block. Details in S3 above.
@@ -361,5 +368,5 @@
 
 ## Next step
 1. The first unchecked stage of the pipeline at the top of this file (S3, company pages for every company, task #663), as its own task and pull request. After S1 is live: the founder's P5 (profiles on the new logo; step 12 checks the share preview).
-2. Analytics step 2 (workspace task #685): the consent banner, then GA4 `G-5LBVRHGNM0` only after Accept.
-3. The founder: P3, P1, P2 and P8 are done (13 Dec 2026). Next: P9's resume (Gemini from question 5, at any time) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14, retry watching the pop-up); Bing's Site Scan in the evening window; team members whenever the founder chooses.
+2. Analytics step 2 is built (task #685, PR #1540). Once it is live: the founder's P8 part 2 (one Google setting off, then a live test of the cookie card), then Claude checks the stream's script and the Realtime counts.
+3. The founder: P3, P1, P2 and P8 are done (13 Dec 2026). Next: P8 part 2 (after task #685 is live), P9's resume (Gemini from question 5, at any time) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14, retry watching the pop-up); Bing's Site Scan in the evening window; team members whenever the founder chooses.

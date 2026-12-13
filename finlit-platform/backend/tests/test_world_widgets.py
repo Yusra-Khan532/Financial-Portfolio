@@ -161,9 +161,10 @@ def _csp():
 
 def test_csp_allows_exactly_the_widget_hosts():
     c = _csp()
-    assert c["script-src"] == ["'self'", "https://widgets.tradingview-widget.com"]
+    assert c["script-src"] == ["'self'", "https://widgets.tradingview-widget.com", "https://www.googletagmanager.com"]   # + Google Analytics (task #685)
     assert c["frame-src"] == ["'self'", "https://widgets.tradingview-widget.com", "https://www.tradingview-widget.com"]
-    assert c["connect-src"] == ["'self'", "https://snowplow-pixel.tradingview.com"]
+    assert c["connect-src"] == ["'self'", "https://snowplow-pixel.tradingview.com", "https://*.google-analytics.com", "https://*.analytics.google.com",
+                                "https://www.googletagmanager.com"]   # + Google Analytics' hits (task #685)
     assert c["img-src"] == ["'self'", "data:", "https:"]                       # the symbol logos (s3-symbol-logo.tradingview.com)
     # everything else stays as strict as before
     assert c["default-src"] == ["'self'"] and c["object-src"] == ["'none'"] and c["frame-ancestors"] == ["'none'"] and c["base-uri"] == ["'none'"]
