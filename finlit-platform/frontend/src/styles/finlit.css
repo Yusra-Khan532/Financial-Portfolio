@@ -12,6 +12,7 @@
   --text: #ECEAE4; --muted: #B1B2B8; --faint: #8F919B;
   --gold: #D9B96C; --gold-2: #EBD59F; --gold-deep: #A8843A; --gold-soft: rgba(217,185,108,.13); --on-gold: #1A1405;
   --gain: #4FC08C; --loss: #F2878F; --warn: #D9B96C; --info: #9FA6B4;
+  --on-gain: #0B0C0F; --on-loss: #0B0C0F;   /* task #660 (add-on, 3): text on a gain / loss fill (white on these was 2.3:1) */
   --gain-soft: rgba(79,192,140,.14); --loss-soft: rgba(242,135,143,.14); --info-soft: rgba(159,166,180,.16); --warn-soft: rgba(217,185,108,.14);
   --k1: #4A93F0; --k2: #E5703F; --k3: #22B583; --k4: #E0A21A; --k5: #E0699B; --k6: #58BF6A; --k7: #9C92F0; --k8: #EE7676; --c1: var(--k1); --c2: var(--k2); --c3: var(--k3); --c4: var(--k7); --c5: var(--k5); --p-quality: var(--k1); --p-growth: var(--k3); --p-profit: var(--k2); --p-balance: var(--k7); --p-tech: var(--k5); --line: var(--k1); --area: var(--k1);
   --v-strong: #4FC08C; --v-healthy: #ECEAE4; --v-mixed: #D9B96C; --v-weak: #F2878F;
@@ -37,6 +38,7 @@
   --text: #1C1A15; --muted: #4A463B; --faint: #675F50;
   --gold: #7A5B16; --gold-2: #C9A24E; --gold-deep: #8A6A25; --gold-soft: rgba(168,132,58,.14); --on-gold: #1A1405;
   --gain: #1F6B49; --loss: #A12E26; --warn: #7A5B16; --info: #5A5444;
+  --on-gain: #FFFFFF; --on-loss: #FFFFFF;
   --gain-soft: rgba(47,122,88,.10); --loss-soft: rgba(168,57,47,.09); --info-soft: rgba(90,84,68,.10); --warn-soft: rgba(138,106,37,.10);
   --k1: #2a78d6; --k2: #eb6834; --k3: #1baf7a; --k4: #eda100; --k5: #e87ba4; --k6: #008300; --k7: #6250d6; --k8: #e34948; --c1: var(--k1); --c2: var(--k2); --c3: var(--k3); --c4: var(--k7); --c5: var(--k5); --p-quality: var(--k1); --p-growth: var(--k3); --p-profit: var(--k2); --p-balance: var(--k7); --p-tech: var(--k5); --line: var(--k1); --area: var(--k1);
   --v-strong: #1F6B49; --v-healthy: #2E2A20; --v-mixed: #7A5B16; --v-weak: #A12E26;

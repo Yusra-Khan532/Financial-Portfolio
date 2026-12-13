@@ -52,6 +52,8 @@ describe("task #660 (SW-33): which rule applies", () => {
     expect(modeFor(740, 360)).toBe("short");
     expect(modeFor(1440, 900)).toBeNull();
     expect(modeFor(1440, 480)).toBeNull();    // a short desktop window is not a phone
+    expect(modeFor(768, 1024)).toBe("portrait");   // task #660 (team add-on, 5): a tablet held upright
+    expect(modeFor(1024, 768)).toBeNull();          // the same tablet held sideways keeps its bars (768 tall is not short)
   });
 });
 

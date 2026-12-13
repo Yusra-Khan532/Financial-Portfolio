@@ -40,7 +40,8 @@ export const tone = (v: number | null | undefined) => (v == null ? "" : v > 0 ? 
 export const heat = (v: number | null | undefined, scale = 8) => {
   if (v == null) return "var(--s2)";
   const a = Math.round((Math.min(Math.abs(v) / scale, 1) * 0.55 + 0.07) * 100);
-  return `color-mix(in srgb, ${v >= 0 ? "var(--gain)" : "var(--loss)"} ${a}%, var(--s1))`;
+  // task #660 (team add-on, 3): --p1-heat scales the strength per theme (dark: 0.8, so light text keeps 5:1 on the strongest cell; season.css)
+  return `color-mix(in srgb, ${v >= 0 ? "var(--gain)" : "var(--loss)"} calc(${a}% * var(--p1-heat, 1)), var(--s1))`;
 };
 /** "9 Dec 2026" from "2026-12-09". */
 export const day = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MON[m - 1]} ${y}`; };

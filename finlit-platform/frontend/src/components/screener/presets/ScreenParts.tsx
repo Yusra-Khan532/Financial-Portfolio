@@ -8,6 +8,7 @@
 //   P8 LeftDrop      Left the list as a drop-down, closed by default, with On / Up to / After {date}; only from saved lists
 // Describes the lists; never advises. Styles: styles/screens243.css (psx3-).
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useFitBelow } from "../../../lib/fitBelow";
 import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
 import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type PresetDetail, type Rating } from "../../../lib/presets";
@@ -100,6 +101,7 @@ export function Dropdown({ label, on, children, wide }: { label: ReactNode; on: 
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null), pid = useId();
   useOutside(open, [panel, btn], () => setOpen(false));        // task #659 (B8): a press outside the menu and its button closes it; inside keeps it open
+  useFitBelow(open, panel, btn);                                 // task #660 (team add-on, 2): the panel stops at the screen's bottom edge
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };

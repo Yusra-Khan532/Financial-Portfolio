@@ -71,6 +71,8 @@ function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set 
   return (
     <Dropdown label={n ? `Prism score · ${capFirst(n)}` : "Prism score"} on={n > 0} wide>
       <div className="afx afx-in">
+        {/* task #660 (team add-on, 2): the sections scroll inside the panel; Clear score filters stays in its footer */}
+        <div className="fx-list afx-sf">
         <section className="afx-sfs"><h4>FinLit Prism<OwnModelMark /></h4>
           <div className="afx-bands" role="group" aria-label="FinLit Prism">
             {PRISM_LABELS.map((l) => { const s = SLUG[l], on = (bar.pl ?? []).includes(s), c = fc?.ratings?.[s] ?? 0;
@@ -93,6 +95,7 @@ function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set 
                 return <label key={b} className={"afx-tvc" + (!c && !on ? " fx-zero" : "")}><input type="checkbox" checked={on} disabled={!c && !on} onChange={() => set({ ...bar, [k]: flip(bar[k], b) })} />{TREND5_WORD[b]}<small>{nf(c, 0)}</small></label>; })}</div>
             </div>))}
         </section>
+        </div>
         <div className="fx-pf"><button type="button" className="fx-lnk" disabled={!n && !Object.keys(draft).length} onClick={() => { setDraft({}); set({ ...bar, pl: [], rg: {}, st5: [], lt5: [] }); }}>Clear score filters</button><span>{n ? `${n} on` : "Counts are for this list"}</span></div>
       </div>
     </Dropdown>);

@@ -10,7 +10,7 @@
 //   sideways, scrolling down: all the bars together cover 30% or less, and no two tool bars are stacked
 //   scrolling up: the site header is back at the top
 //
-//   node e2e/phone_bars.mjs [base]    base: a running site (default: build and preview).  PB_ONLY=/dashboard  PB_DIMS=375x812,740x360  PB_OUT  PB_SHOTS=1
+//   node e2e/phone_bars.mjs [base]    base: a running site (default: build and preview).  PB_ONLY=/dashboard  PB_DIMS=375x812,740x360,768x1024  PB_OUT  PB_SHOTS=1
 // A local build reads its data from the live site (GET only; nothing is sent). Pages for members open as a Gold member with sample answers.
 import { chromium } from "playwright";
 import { execSync, spawn } from "node:child_process";
@@ -18,7 +18,8 @@ import fs from "node:fs";
 
 const API = process.env.PB_API || "https://finlitventures.com";
 const OUT = process.env.PB_OUT || ".phone-bars";
-const DIMS = (process.env.PB_DIMS || "375x812,740x360").split(",").map((d) => d.split("x").map(Number));
+// task #660 (team add-on, 5): 768 x 1024, a tablet held upright, is checked by the portrait rule too
+const DIMS = (process.env.PB_DIMS || "375x812,740x360,768x1024").split(",").map((d) => d.split("x").map(Number));
 let base = (process.argv[2] || "").replace(/\/$/, ""), server = null;
 if (!base) {
   base = "http://127.0.0.1:5198";

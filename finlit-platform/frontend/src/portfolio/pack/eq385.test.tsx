@@ -250,7 +250,11 @@ describe("Your shares (file 33)", () => {
     table();
     expect(document.querySelector(".pfx-count")!.textContent).toBe("3 shares · Up to 50");
     const band = [...document.querySelectorAll(".eq-band th")].map((t) => t.textContent).filter(Boolean);
-    expect(band).toContain("FinLit Prism · Fundamental scorei"); expect(band).toContain("Technical viewi");
+    // task #660 (team add-on, 1): the 4 parts fold behind Prism until "from the 4 pillars →" opens them
+    expect(band).toContain("FinLit Prismi"); expect(band).toContain("Technical viewi");
+    expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("1");
+    fireEvent.click(screen.getByRole("button", { name: /^from the 4 pillars/ }));
+    expect([...document.querySelectorAll(".eq-band th")].map((t) => t.textContent)).toContain("FinLit Prism · Fundamental scorei");
     expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("5");
     // task #542 item 30: "Strong = cheaper" and "Strong = safer" moved from under the Val. and Risk headings into the FinLit Prism heading's i
     expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = cheaper|Strong = safer/);
@@ -274,12 +278,33 @@ describe("Your shares (file 33)", () => {
     expect([...document.querySelectorAll("#pf-panel thead th")].map((t) => t.textContent)).toContain("Today");
     expect(document.body.textContent).not.toContain("Monday");
   });
+  it("task #660 (team add-on, 1): Industry · Size is a line under the share name, not a column; the 4 parts fold behind Prism and open from its heading", () => {
+    table();
+    const heads = [...document.querySelectorAll("#pf-panel thead tr:last-child th")].map((t) => t.textContent ?? "");
+    expect(heads.some((t) => /^Industry · Size/.test(t))).toBe(false);                 // no column of its own (was 19 columns, 2,147 px)
+    expect(heads[0]).toMatch(/^Share.*Industry · Size/);                                // its sort button sits under Share
+    expect(heads.some((t) => /^(G&P|Val\.|Qual\.|Risk)/.test(t))).toBe(false);          // folded by default
+    const row = document.querySelector('tr[data-sym="AAA"]')!;
+    expect(row.querySelector("td.pfs-ind")).toBeNull();
+    expect(row.querySelector("td.pfs-name .pfs-tags")!.textContent).toMatch(/^Banks.*Large/);
+    const open = screen.getByRole("button", { name: /^from the 4 pillars/ });
+    expect(open.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(open);
+    const after = [...document.querySelectorAll("#pf-panel thead tr:last-child th")].map((t) => t.textContent ?? "");
+    expect(after.filter((t) => /^(G&P|Val\.|Qual\.|Risk)/.test(t))).toHaveLength(4);
+    fireEvent.click(screen.getByRole("button", { name: /^hide the 4 pillars/ }));
+    expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("1");
+    const css = readFileSync(join(__dirname, "../add-shares.css"), "utf8");
+    expect(css).not.toMatch(/td\.pfs-name \{ width: 250px/);   // Industry · Size lives inside the name cell's own 220 px
+    expect(css).toMatch(/thead tr:last-child th > \.pfx-sort\.pfs-indh\.pfs-indh \{ display: flex;/);   // its own line under "Share"
+  });
   it("sorting: Share A to Z first, figures high to low first, Vs its peers by rank, a part reorders, aria-sort and ▲ ▼ follow; Enter sorts", () => {
     table();
     const head = (n: RegExp) => [...document.querySelectorAll("#pf-panel thead th button.pfx-sort")].find((b) => n.test(b.textContent ?? "")) as HTMLButtonElement;
     fireEvent.click(head(/^Share/)); expect(order()).toEqual(["AAA", "BBB", "CCC"]); expect(head(/^Share/).closest("th")!.getAttribute("aria-sort")).toBe("ascending");
     fireEvent.click(head(/^Value now/)); expect(order()).toEqual(["AAA", "CCC", "BBB"]); expect(head(/^Value now/).textContent).toContain("▼");
     fireEvent.click(head(/^Vs its peers/)); expect(order()).toEqual(["AAA", "BBB", "CCC"]);   // Leader, Laggard, Not compared
+    fireEvent.click(screen.getByRole("button", { name: /^from the 4 pillars/ }));            // task #660 (team add-on, 1): the parts open from the Prism heading
     fireEvent.click(head(/^Val\./)); expect(order()[0]).toBe("CCC");                        // the part's own figure, high to low
     fireEvent.click(head(/^Short term/)); expect(order()).toEqual(["AAA", "BBB", "CCC"]);   // +30 > −30 > −40, high to low first (file 38, A3)
     expect(head(/^Short term/).closest("th")!.getAttribute("aria-sort")).toBe("descending");

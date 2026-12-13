@@ -39,7 +39,7 @@
 .ds-opt-only { flex: none; border: 1px solid var(--border-strong); background: none; color: var(--text); font: 600 var(--fs-12) var(--sans); border-radius: var(--r-ctl); padding: 4px 10px; margin-right: 6px; cursor: pointer; min-height: 30px; }
 .ds-pop-f { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--border); margin-top: 4px; padding: 8px 6px 2px; }
 .ds-pop-f a { font: 600 var(--fs-13) var(--sans); color: var(--gold); text-decoration: none; }
-.ds-pop-done { border: 0; background: var(--gain); color: #fff; font: 700 var(--fs-13) var(--sans); border-radius: var(--r-ctl); padding: 0 16px; min-height: 34px; cursor: pointer; }
+.ds-pop-done { border: 0; background: var(--gain); color: var(--on-gain); font: 700 var(--fs-13) var(--sans); border-radius: var(--r-ctl); padding: 0 16px; min-height: 34px; cursor: pointer; }
 :root[data-theme="dark"] .ds-pop-done { color: var(--s1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-pop-done { color: var(--s1); } }
 

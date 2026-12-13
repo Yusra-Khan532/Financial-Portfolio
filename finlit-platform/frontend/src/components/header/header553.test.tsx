@@ -86,10 +86,13 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     expect(container.querySelectorAll(".flh-logo")).toHaveLength(1);
     const logo = container.querySelector<HTMLAnchorElement>(".flh-logo")!;
     expect([logo.getAttribute("href"), logo.getAttribute("aria-label")]).toEqual(["/", "FinLit Ventures home"]);
-    expect([logo.querySelector("img")!.getAttribute("src"), logo.querySelector("img")!.getAttribute("height")]).toEqual(["/brand/finlit-lockup-light.svg", "38"]);
-    cleanup(); st.theme = "dark";
-    show("/dashboard");
-    expect(document.querySelector(".flh-logo img")!.getAttribute("src")).toBe("/brand/finlit-lockup-dark.svg");
+    // task #660 (13 Dec add-on, point 4): both lockups are in the header and flh.css shows the one for :root[data-theme], whatever set the theme
+    const imgs = [...logo.querySelectorAll("img")].map((i) => [i.dataset.lockup, i.getAttribute("src"), i.getAttribute("height")]);
+    expect(imgs).toEqual([["light", "/brand/finlit-lockup-light.svg", "38"], ["dark", "/brand/finlit-lockup-dark.svg", "38"]]);
+    const css = readFileSync(join(__dirname, "../../styles/flh.css"), "utf8").replace(/\s+/g, " ");
+    expect(css).toContain('.flh .flh-logo img[data-lockup="dark"], .flh-pm .flh-pm-logo img[data-lockup="dark"] { display: none; }');
+    expect(css).toContain(':root[data-theme="dark"] .flh .flh-logo img[data-lockup="light"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="light"] { display: none; }');
+    expect(css).toContain(':root[data-theme="dark"] .flh .flh-logo img[data-lockup="dark"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="dark"] { display: block; }');
   });
   it("the seven menus in order, then the search, Ask FinLit AI, Word of the Day, the divider, the theme and Sign in / Start free for a visitor", () => {
     show("/");

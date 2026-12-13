@@ -6,7 +6,7 @@
 .sx, .cz-modal {
   --sx-washout-bg: #4D3A10; --sx-washout-fg: #FFDC95; --sx-washout-bd: #9C7826;
   --sx-c-bg: #0F4029; --sx-c-fg: #8FE9B7; --sx-c-bd: #25895A;
-  --sx-cap-bg: #1F9A5E; --sx-cap-fg: #FFFFFF; --sx-cap-bd: #4FD08F;
+  --sx-cap-bg: #147A48; --sx-cap-fg: #FFFFFF; --sx-cap-bd: #4FD08F;   /* task #660 (team add-on, 3): was #1F9A5E, white on it 3.6:1; now 5.4:1 */
   --sx-confirmed-bg: #183665; --sx-confirmed-fg: #B4D0FF; --sx-confirmed-bd: #4574C4;
   --sx-fading-bg: #571F26; --sx-fading-fg: #FFBBC0; --sx-fading-bd: #B04A54;
   --sx-neutral-bg: #2D3039; --sx-neutral-fg: #D9DBE2; --sx-neutral-bd: #565B69;

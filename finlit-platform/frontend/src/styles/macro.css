@@ -70,6 +70,10 @@
 .mc-g-bar u { position: absolute; top: -6px; bottom: -6px; width: 2px; background: color-mix(in srgb, var(--text) 70%, transparent); text-decoration: none; } .mc-g-bar u span { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font: 600 var(--fs-12) var(--sans); color: var(--muted); white-space: nowrap; }
 .mc-g-bar b { position: absolute; top: -9px; width: 20px; height: 32px; margin-left: -10px; border-radius: var(--r-ctl); background: var(--gold); box-shadow: 0 0 0 3px var(--s1), 0 6px 14px -4px rgba(0,0,0,.5); transition: left .5s cubic-bezier(.2,.9,.3,1); }
 .mc-g-bar b span { position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); font: 700 var(--fs-16) var(--mono); color: var(--text); white-space: nowrap; }
+/* task #660 (team add-on, 3): "4% target" has its own background (the panel's) and sits under the CPI marker, not on the line's light colour or
+   the gold marker (it read 1.3:1 in dark) */
+.mc-g-bar u { z-index: 1; } .mc-g-bar u span { top: 30px; padding: 0 4px; border-radius: var(--ui-r-mark); background: var(--s1); color: var(--muted); }
+.mc-gauge { margin-bottom: 34px; }
 .mc-g-k { position: relative; display: flex; justify-content: space-between; margin-top: 8px; font: 500 var(--fs-12) var(--mono); color: var(--faint); } .mc-g-k span[style] { position: absolute; transform: translateX(-50%); }
 .mc-q p { margin: 0 0 10px; font-size: var(--fs-14); color: var(--muted); } .mc-q p b { color: var(--text); }
 .mc-q ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; align-items: end; height: 130px; }

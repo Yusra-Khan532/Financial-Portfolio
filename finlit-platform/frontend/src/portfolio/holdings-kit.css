@@ -29,7 +29,7 @@
 .acc-confirm { margin-top: 10px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--loss) 35%, var(--border)); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--loss) 6%, var(--s1)); font-size: var(--fs-13); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .acc-confirm input { font: inherit; min-height: 34px; border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 0 10px; background: var(--bg); color: var(--text); min-width: 0; flex: 1 1 180px; }
 .acc-confirm.ren { border-color: var(--border); background: var(--s2); }
-.acc-confirm .go { background: var(--text); color: var(--bg); border-color: var(--text); } .acc-confirm .go.del { background: var(--loss); border-color: var(--loss); color: #fff; }
+.acc-confirm .go { background: var(--text); color: var(--bg); border-color: var(--text); } .acc-confirm .go.del { background: var(--loss); border-color: var(--loss); color: var(--on-loss); }
 .acc-err { flex-basis: 100%; margin: 0; color: var(--loss); font-size: var(--fs-13); }
 .acc-to { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--muted); margin: 0 0 8px; flex-wrap: wrap; }
 .acc-to select { font: 600 var(--fs-14) var(--sans); min-height: 36px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--bg); color: var(--text); padding: 0 10px; }

@@ -56,7 +56,7 @@
 .ext-banner .wrap { display: flex; align-items: center; gap: 12px; padding-block: 8px; }
 .ext-banner p { margin: 0; flex: 1; min-width: 0; font-size: var(--fs-14); max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* one line (task #106); the full sentence is the tooltip */
 .ext-banner .btn { flex: none; height: 36px; padding: 0 14px; }
-.ext-b-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctl); background: var(--gain); color: #fff; flex: none; }
+.ext-b-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctl); background: var(--gain); color: var(--on-gain); flex: none; }
 .ext-b-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .ext-b-x { flex: none; width: 32px; height: 32px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
 .ext-b-x:hover { background: var(--s2); }

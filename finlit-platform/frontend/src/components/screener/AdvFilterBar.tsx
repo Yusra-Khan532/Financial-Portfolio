@@ -2,6 +2,7 @@
 // Market cap · Macro sector · Sector · Industry · Prism score · Technical view · 52-week high. Each opens a panel (a bottom sheet on a phone); every pick
 // applies at once and is kept in the address. The active filters sit under the row as chips with ×, plus Clear all.
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useFitBelow } from "../../lib/fitBelow";
 import { MINUS, nf } from "../../lib/format";
 import { Icon } from "../../lib/icons";
 import {
@@ -35,6 +36,7 @@ function Drop({ id, open, setOpen, label, value, n, title, desc, note, wide, rig
   children: ReactNode; foot?: ReactNode;
 }) {
   const on = open === id, btn = useRef<HTMLButtonElement>(null), pop = useRef<HTMLDivElement>(null), pid = useId();
+  useFitBelow(on, pop, btn);   // task #660 (team add-on, 2): the panel stops at the screen's bottom edge; its list scrolls and Clear · Done stay in view
   useEffect(() => {
     if (!on) return;
     const out = (e: MouseEvent) => { if (!pop.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(null); };
