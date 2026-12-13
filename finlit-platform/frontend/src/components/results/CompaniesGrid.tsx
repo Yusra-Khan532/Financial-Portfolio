@@ -159,7 +159,7 @@ export function CompaniesGrid({ rows, set, sort, onSort, grouped, today, days, l
   return (
     // task #542 item 44: data-set gives each column set its own minimum width (companies-table.css), so the card scrolls sideways instead of
     // squeezing 8 to 17 columns; the group-row label sits in a span that stays pinned at the left while the table scrolls.
-    <table className="cx-t sp-tb kit-grid" data-set={set}>
+    <table data-pin-head className="cx-t sp-tb kit-grid" data-set={set}>
       <thead>
         <tr className="cx-bands">
           {runs.map((g) => g.band && !(g.keys.length === 1 && lone(g.keys[0]))

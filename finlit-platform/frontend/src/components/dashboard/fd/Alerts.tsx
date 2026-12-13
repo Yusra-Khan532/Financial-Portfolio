@@ -19,6 +19,7 @@ import type { StateKey } from "../../../lib/sectorHistory";
 import { Icon } from "../../../lib/icons";
 import { codeLabel } from "../../../lib/fdWeek";
 import { badge, counts, fired, isNew, SHOWN, whenWord, type AlertPanel, type Fired } from "../../../lib/fdAlerts";
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export type Inds = { state: "locked" | "loading" | "failed" | "none" | "ok"; n: number; changed: YourGroup[]; total: number; week: string | null };
 export type AlertsData = { list: Fired[]; nNew: number; own: number; ready: boolean; /** task #616 rework: the alerts could not be loaded */ failed?: boolean; inds: Inds; /** task #616 (pack 13): the member's own alerts have arrived */ ownReady?: boolean };
@@ -90,7 +91,7 @@ function FiredList({ d }: { d: AlertsData }) {
   return (
     <div className="fd-ac" data-p="fired">
       <p className="fd-wsh">Triggered</p>
-      {!d.ready ? <p className="fd-wnone">Loading your alerts…</p> : d.failed ? <p className="fd-wnone">Your triggered alerts could not be loaded. Try again in a moment.</p> : d.list.length ? <>
+      {!d.ready ? <Waiting className="fd-wnone">Loading your alerts…</Waiting> : d.failed ? <p className="fd-wnone">Your triggered alerts could not be loaded. <RetryButton /></p> : d.list.length ? <>
         <ul className="fd-al">{rows.map((f) => (
           <li key={f.id}><Link to={f.link || "/alerts"}>
             <span className="fd-al-h"><span className="fd-tg">{f.tag}</span>{f.symbol && <b>{codeLabel(f.symbol, null)}</b>}<em className="fd-pill">{whenWord(f.at)}</em></span>
@@ -110,8 +111,8 @@ function IndList({ i }: { i: Inds }) {
     <div className="fd-ac" data-p="inds">
       <p className="fd-wsh">{i.state === "ok" ? indsHead(i) : "Your industries"}</p>
       {i.state === "locked" ? <p className="fd-wnone">How your industries moved comes with FinLit Sector Pulse, on the Gold plan. <Link to="/plans">See plans</Link></p>
-        : i.state === "loading" ? <p className="fd-wnone">Loading your industries…</p>
-          : i.state === "failed" ? <p className="fd-wnone">Your industries could not be loaded. Try again in a moment.</p>
+        : i.state === "loading" ? <Waiting className="fd-wnone">Loading your industries…</Waiting>
+          : i.state === "failed" ? <p className="fd-wnone">Your industries could not be loaded. <RetryButton /></p>
             : i.state === "none" ? <p className="fd-wnone">Add shares with a quantity to see how their industries moved.</p>
               : !i.changed.length ? <p className="fd-wnone">None of your {i.n} industries changed state this week; each is where it was a week ago.</p> : <>
                 <ul className="fd-ch">{rows.map((g) => (

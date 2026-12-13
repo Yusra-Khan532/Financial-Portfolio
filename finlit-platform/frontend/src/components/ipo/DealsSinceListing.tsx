@@ -74,7 +74,7 @@ export function DealsSinceListing({ symbol, listingDate, timetable }: { symbol: 
             {first && first > listingDate ? <> Deals are held from {dayIn(first)}; earlier days are not covered yet.</> : null}</p>
           {near.length > 0 && <ul className="ir-list bbd-irl">{near.map((n) => <li key={n.lock.key}><span>{n.text}</span></li>)}</ul>}
           {ahead.length > 0 && <p className="muted bbd-irn">Ahead: {ahead.map((l) => `${l.label.replace(/^the /, "")} ends ${dayIn(l.date)}`).join("; ")}.</p>}
-          {once.length > 0 && <div className="bbd-cpt"><table className="ia-t"><caption className="sr-only">Bulk and block deals since listing</caption>
+          {once.length > 0 && <div className="bbd-cpt"><table data-pin-head className="ia-t"><caption className="sr-only">Bulk and block deals since listing</caption>
             <thead><tr><th scope="col">Date</th><th scope="col">Client</th><th scope="col">Action</th><th scope="col" className="r">Qty</th><th scope="col" className="r">Price</th><th scope="col" className="r">Value</th><th scope="col">Note</th></tr></thead>
             <tbody>{once.slice(0, 50).map((r) => <tr key={r.id}><td>{dayIn(r.day)}<small>{r.kind === "block" ? "Block" : "Bulk"}</small></td>
               <td className="bbd-ct">{r.clientKey ? <Link to={`/ipo?view=deals&client=${encodeURIComponent(r.clientKey)}`}>{r.client}</Link> : MINUS}</td>

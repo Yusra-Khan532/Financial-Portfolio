@@ -32,6 +32,8 @@ import { SiteHeader } from "./header/SiteHeader";
 import { PhoneMenu } from "./header/PhoneMenu";
 import { BottomBar } from "./header/BottomBar";
 import { StuckBars } from "./StuckBars";
+import { OnScreen } from "./OnScreen";
+import { PinnedTables } from "./PinnedTables";
 
 /* Task #553 (developer files of 6 Dec 2026, 02-header): the old header (its Menu dropdowns, the members' tool bar with the top-bar row and the fitted
    search, the phone's burger sheet) is replaced by the one header of every page, components/header/SiteHeader; the phone's bottom tabs and Menu sheet by
@@ -151,7 +153,9 @@ export function Layout() {
         <AlertToasts />
         <NavToast />
         <StuckBars />{/* task #660 (SW-33): on a phone the stuck bars slide away on scroll down and come back on scroll up */}
+        <OnScreen />{/* task #660 (SW-30): menus, tips and popovers open fully on screen */}
         <TipLayer />
+        <PinnedTables />{/* task #660 (SW-29): long tables keep their header row in view */}
         {/* task #553: the sign-in pages have the same visitor bar, Ask FinLit AI included, so the assistant is there too (it draws nothing until asked) */}
         <AssistantLauncher />
         {!bare && <PageFeedbackHost />}

@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { Icon } from "../../../lib/icons";
 import { useFeature } from "../../../lib/features";
 import { basketHot, basketHref, basketMeta, basketPill, closeChip, listHot, listHref, listMeta, listPill, SAMPLE_BASKETS, type ScreensData } from "../../../lib/fdScreens";
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export const SCREENS_NOTE = "What changed in the lists you follow, after the last close";
 
@@ -39,7 +40,7 @@ function Row({ to, name, meta, pill, hot, title }: { to: string; name: string; m
 /** The card's body. `gold`: the ready-made screens are on the member's plan. */
 export function ScreensBody({ d, gold }: { d: ScreensData; gold: boolean }) {
   const track = useFeature("p1_track"), log = useFeature("p1_baskets_log");
-  if (d.listsState === "loading" && d.basketsState === "loading") return <p className="fd-wnone">Loading your screens and baskets…</p>;
+  if (d.listsState === "loading" && d.basketsState === "loading") return <Waiting className="fd-wnone">Loading your screens and baskets…</Waiting>;
   const sample = d.basketsState === "ok" && !d.baskets.length;
   const rows = [
     ...d.lists.map((l) => <Row key={"l" + l.id + l.chips.join(",")} to={l.locked ? "/plans" : listHref(l, track)} name={l.name} meta={listMeta(l)} pill={listPill(l)} hot={listHot(l)}
@@ -52,11 +53,11 @@ export function ScreensBody({ d, gold }: { d: ScreensData; gold: boolean }) {
   return (
     <div className="fd-sb">
       {rows.length > 0 && <ul className="fd-sb-l">{rows}</ul>}
-      {d.listsState === "failed" ? <p className="fd-fp">The ready-made lists you follow could not be loaded. Try again in a moment.</p>
+      {d.listsState === "failed" ? <p className="fd-fp">The ready-made lists you follow could not be loaded. <RetryButton /></p>
         : d.listsState === "ok" && !d.lists.length && <p className="fd-fp">{gold
           ? <>You follow no ready-made list yet. On a ready-made screen, open <b>Changes</b> and turn on “Tell me when this list changes” to see its joined and left here.</>
           : <>Ready-made screens, and following their changes, are part of the Gold plan. <Link to="/plans">See plans →</Link></>}</p>}
-      {d.basketsState === "failed" && <p className="fd-fp">Your baskets could not be loaded. Try again in a moment.</p>}
+      {d.basketsState === "failed" && <p className="fd-fp">Your baskets could not be loaded. <RetryButton /></p>}
       {sample && <p className="fd-wfine">Sample baskets: save a basket on the Query builder to see its own joined and left here after each close. <Link to="/query-builder">Make a basket →</Link></p>}
       <div className="fd-ft"><Link to="/advanced-score-screener">Ready-made screens →</Link><Link to="/query-builder?view=baskets">Your baskets →</Link></div>
     </div>

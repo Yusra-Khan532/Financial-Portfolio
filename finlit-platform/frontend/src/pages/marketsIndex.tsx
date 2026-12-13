@@ -121,7 +121,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
         <label className="mk-find">Find<input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Bank, IT, Midcap" /></label>
         <div className="mk-tools"><button className="alx-link" type="button" onClick={csv}><Icon name="table" /> Export CSV</button></div>
       </div>
-      <div className="mk-tw"><table className="pm-t mk-stack mk-ixt">
+      <div className="mk-tw"><table data-pin-head className="pm-t mk-stack mk-ixt">
         <thead><tr>{sortTh("Index", "name")}{sortTh("Close", "close", "n")}{sortTh("Today", "changePct", "n")}
           {cols === "val" && <>{sortTh("P/E", "pe", "n")}<th scope="col" className="n">5-year median</th>{sortTh("P/E against its own 5 years", "pct")}{sortTh("P/B", "pb", "n mk-hs")}{sortTh("Div. yield %", "divYield", "n mk-hs")}</>}
           {cols === "ret" && <>{sortTh("1 week", "w1", "n")}{sortTh("1 month", "m1", "n")}<th scope="col" className="n mk-hs">3 months</th>{sortTh("1 year", "y1", "n")}<th scope="col">Between its 1-year low and high</th></>}
@@ -303,7 +303,7 @@ export function CommodityIndices() {
     <section aria-label="Commodity indices">
       <p className="pm-meta">Monthly wholesale price indices: index levels, not rupee prices.{latestOnFile ? <> <b>Latest month on file: {latestOnFile}.</b></> : null}</p>
       <h3 className="mk-h">Often watched</h3>
-      <div className="mk-tw"><table className="pm-t mk-stack mk-cmt">
+      <div className="mk-tw"><table data-pin-head className="pm-t mk-stack mk-cmt">
         <thead><tr><th scope="col">Series</th><th scope="col" className="n">Latest</th><th scope="col" className="n">1 month</th><th scope="col" className="n">1 year</th><th scope="col" className="n mk-hs">5 years</th><th scope="col">Who it matters to</th><th scope="col"><span className="sr-only">Chart</span></th></tr></thead>
         <tbody>{WATCHED.map((c) => <WatchedRow key={c[0]} c={c} on={code === c[0]} show={(v) => setCode(v)} />)}</tbody>
       </table></div>

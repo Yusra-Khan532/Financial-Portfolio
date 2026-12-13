@@ -37,7 +37,7 @@ def syms(body):
 # ---------------------------------------------------------------------------------------------------------------- registry
 def test_registry_shape_names_and_rules():
     live = [p for p in ADVANCED if p.status == "live" and p.kind not in ("pattern", "gainers")]       # the eleven Chart patterns screens are checked in their own test
-    assert len(live) == 35 and [p.id for p in ADVANCED if p.status == "blocked"] == ["psu-stocks"] and len(QUICK_VIEWS) == 4
+    assert len(live) == 39 and [p.id for p in ADVANCED if p.status == "blocked"] == ["psu-stocks"] and len(QUICK_VIEWS) == 4
     assert len({p.id for p in ALL}) == len(ALL)
     for p in ALL:
         text = (p.name + " " + p.card_text).lower()
@@ -60,7 +60,8 @@ def test_registry_shape_names_and_rules():
                                          "quality-off-highs", "value-with-quality", "low-risk-compounders", "low-volatility", "higher-risk-list", "setup-pre-breakout", "setup-breakout-pullback", "setup-ema9-consolidation", "rating-upgrades",
                                          "strong-results", "dividend-payers", "turnarounds", "rating-downgrades", "institutions-buying", "promoter-buying", "fresh-results", "weak-results",   # task #243 round 3a
                                          "sector-strong-healthy",   # task #555 (pack v6, part B)
-                                         "sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading"]   # round 3b
+                                         "sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading",   # round 3b
+                                         "combined-quality-momentum", "combined-growth-fair-price", "combined-low-risk-leaders", "combined-strong-results-setup"]   # task #659
     assert [p.id for p in QUICK_VIEWS] == ["strongsafe", "fairvalue", "weakvalue", "bothtech"] and "weak valuation" in BY_ID["weakvalue"].card_text      # 14 Nov N-35: the mock-up's order
     assert [p.name for p in QUICK_VIEWS] == ["Strong and safe", "Growth at a reasonable valuation", "Growth with a stretched valuation", "Uptrend on both views"]   # task #325 (file 25, 6: renamed, approved 22 Nov)
     assert True and not any(re.search(r"\d", p.card_text) for p in QUICK_VIEWS)      # N-31: words, no cut-offs
@@ -323,14 +324,18 @@ def test_both_views_positive_is_large_and_mid_by_default_and_all_caps_with_the_c
     assert not any(r["symbol"].startswith("X") for r in default["exportRows"]) and any(r["symbol"].startswith("X") for r in allc["exportRows"]) and default["count"] == 250 and allc["count"] == 280
 
 
-def test_consistent_growers_use_the_prism_parts_and_the_fast_growers_chip():
-    rows = [mrow(s) for s in ("OK", "FAST", "G", "Q", "R", "PROV")]
-    prism = {"OK": pz(fund=75, qual=60, risk=50), "FAST": pz(fund=88, qual=70, risk=60), "G": pz(fund=74.9, qual=70, risk=70), "Q": pz(fund=80, qual=59, risk=70), "R": pz(fund=80, qual=70, risk=49),
-             "PROV": pz(fund=80, qual=70, risk=70, status="PROVISIONAL")}
+def test_consistent_growers_need_sales_in_most_years_and_profit_growth_and_keep_the_fast_growers_chip():
+    # task #659 (RULE-CHANGES 5): sales grew in 4+ of 5 years, sales 12%+ a year over 3 years, profit 10%+ a year over 3 years, Prism 50 or more
+    g = dict(years_sales_up=4, sales_cagr_3y=12, profit_cagr_3y=10)
+    rows = [mrow("OK", **g), mrow("FAST", **g), mrow("YRS", **{**g, "years_sales_up": 3}), mrow("SALES", **{**g, "sales_cagr_3y": 11.9}),
+            mrow("PROFIT", **{**g, "profit_cagr_3y": 9.9}), mrow("LOW", **g), mrow("PROV", **g), mrow("BLANK", years_sales_up=5, sales_cagr_3y=20)]
+    prism = {"OK": pz(final=50, fund=60), "FAST": pz(fund=88), "YRS": pz(), "SALES": pz(), "PROFIT": pz(), "LOW": pz(final=49.9, fund=99), "PROV": pz(fund=80, status="PROVISIONAL"),
+             "BLANK": pz()}
     fr = frame(rows, prism)
     body = engine.run(fr, BY_ID["consistent-growers"])
     assert syms(body) == ["FAST", "PROV", "OK"] and next(r for r in body["rows"] if r["symbol"] == "PROV")["badges"] == ["Provisional"]
     assert syms(engine.run(fr, BY_ID["consistent-growers"], ["fast-growers"])) == ["FAST"]
+    assert [c["label"] for c in body["columns"] if c["band"] == "This screen"][:3] == ["Years grown", "Sales 3-yr", "Profit 3-yr"]
 
 
 @pytest.mark.parametrize("pid,good,bad", [
@@ -356,10 +361,14 @@ def test_quality_off_highs_keeps_its_rule_and_the_turning_up_chip_reads_the_shor
     assert {"prism_st_score", "prism_lt_score"} <= {c["key"] for c in engine.run(fr, BY_ID["quality-off-highs"])["columns"]}
 
 
-def test_low_volatility_reads_the_52_week_range_not_a_volatility_figure():
-    rows = [mrow("OK", high_52w=135, low_52w=100), mrow("WIDE", high_52w=136, low_52w=100)]
-    prism = {"OK": pz(final=60, risk=80), "WIDE": pz(final=60, risk=95)}
-    assert syms(engine.run(frame(rows, prism), BY_ID["low-volatility"])) == ["OK"]
+def test_low_volatility_reads_the_yearly_volatility_at_the_card_s_cut():
+    # task #659 (RULE-CHANGES 12): 1-year volatility 18% or less (the card names the number), Prism 50 or more; the Risk part is no longer a gate
+    from finlit.presets.registry import LOW_VOL_CUT
+    rows = [mrow("OK", volatility=18), mrow("WIDE", volatility=18.1), mrow("LOWP", volatility=10), mrow("BLANK")]
+    prism = {"OK": pz(final=50, risk=40), "WIDE": pz(final=60, risk=95), "LOWP": pz(final=49.9, risk=95), "BLANK": pz(final=80, risk=95)}
+    body = engine.run(frame(rows, prism), BY_ID["low-volatility"])
+    assert syms(body) == ["OK"] and LOW_VOL_CUT == 18 and f"{LOW_VOL_CUT}% or less" in BY_ID["low-volatility"].card_text
+    assert [c["label"] for c in body["columns"] if c["band"] == "This screen"][:2] == ["52-week range", "Volatility"]
 
 
 def test_higher_risk_has_three_ways_in_and_ranks_the_lowest_risk_first():
@@ -653,7 +662,7 @@ def test_the_two_valuation_views_are_one_partition_at_50_in_the_registry():
 
 # ---------------------------------------------------------------------------------------------------------------- issue 30.b: results page by 25
 def test_a_long_screen_keeps_every_ranked_row_for_paging_and_a_top_10_is_followed_by_every_company_that_passes():
-    rows = [mrow(f"G{i:03d}", market_cap=3000 + i) for i in range(60)]
+    rows = [mrow(f"G{i:03d}", market_cap=3000 + i, years_sales_up=5, sales_cagr_3y=15, profit_cagr_3y=15) for i in range(60)]
     prism = {r["symbol"]: pz(fund=80 + (i % 10) / 10, qual=70, risk=60) for i, r in enumerate(rows)}
     body = engine.run(frame(rows, prism), BY_ID["consistent-growers"])
     assert body["count"] == 60 and body["shown"] == 25 and body["pageSize"] == 25 and len(body["exportRows"]) == 60 and "listText" not in body
@@ -700,7 +709,11 @@ def test_chart_pattern_screens_exist_with_worded_facts_and_no_rules():
     assert all(p.group == "chart-patterns" and p.status == "live" for p in adv)
     assert all(p.how_it_works and p.how_it_works == tuple(HOW[p.spec]) for p in adv)        # file 25, 2.1 row 1: no screen opens an empty How this screen works
     allowed = {"tight_range": "3-month", "ipo_base": "8%"}                                     # the pack's own two card lines carry a figure
-    for p in adv:
+    from finlit.presets.registry import CHANGED_WORDS, PATTERN_LIVE_TEXT
+    for p in [p for p in adv if p.id in CHANGED_WORDS]:      # task #659: four card lines in the screener update's words, with the live engine's numbers in them
+        assert p.card_text == PATTERN_LIVE_TEXT[p.id]
+    assert {p.spec for p in adv if p.id in CHANGED_WORDS} == {"tight_range", "big_reversal", "ema50_pullback", "shakeout"}
+    for p in [p for p in adv if p.id not in CHANGED_WORDS]:
         txt = p.card_text.replace("50-day", "").replace(allowed.get(p.spec, "\0"), "")
         assert not re.search(r"\d", txt) and "setup" not in p.card_text.lower() and "entry" not in p.card_text.lower(), p.id
     assert number_of("Below the level", "1.8%") == 1.8 and number_of("Level age", "89 sessions") == 89 and number_of("Volume, last 10 against 50", "0.50x") == 0.5

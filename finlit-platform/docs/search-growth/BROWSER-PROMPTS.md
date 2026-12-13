@@ -1,5 +1,7 @@
 # Three prompts for the founder's browser assistant (Claude in Chrome)
 
+> **Replaced on 12 Dec 2026 by `BROWSER-PROMPTS-2026-12.md`** (prompts P1 to P12, with the new logo and the 2026 changes). This file is kept for its history: prompt 1 and part of prompt 2 were run on 27 Nov 2026.
+
 *Written 27 Nov 2026. Paste one prompt at a time into the Claude extension in Chrome, while signed in to your own accounts. Each prompt carries everything it needs. Do them in this order: 1 (Search Console and Bing) unlocks measurement; 2 (profiles) builds the brand; 3 (AI panel) records where FinLit starts. When each one finishes, paste its final report back to Claude Code.*
 
 Facts used in all three, confirmed by the founder on 27 Nov 2026:

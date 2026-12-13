@@ -11,6 +11,7 @@ import { addDays } from "../../../lib/qresults";
 import { istToday } from "../../../lib/dashboard";
 import { Icon } from "../../../lib/icons";
 import { calCount, calRows, codeLabel, dm, meetsLine, MEETS_SHOWN, pill, reschedLine, WEEK_PANELS, weekNote, whatWord, type CalRow, type WeekAnswer, type WeekPanel } from "../../../lib/fdWeek";
+import { Waiting as WaitLine } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export type CalState = "loading" | "failed" | "ok";
 export type WeekData = { d?: WeekAnswer; loading: boolean; failed: boolean; mine: CalRow[]; mineN: number; market: CalRow[]; marketN: number; mineState: CalState; marketState: CalState; n: number };
@@ -94,12 +95,12 @@ function Results({ w, today }: { w: WeekData; today: string }) {
     <section className="fd-wp" data-p="res" aria-label="Results">
       <Head icon="calendar" title="Results" sub="Board meetings on results" link={<Go to="/results">Results</Go>} />
       {w.n === 0 ? <p className="fd-wnone">Add shares or follow companies to see their results dates here.</p>
-        : w.mineState === "loading" ? <p className="fd-wnone">Loading your companies' results dates…</p>
+        : w.mineState === "loading" ? <WaitLine className="fd-wnone">Loading your companies' results dates…</WaitLine>
           : w.mineState === "failed" ? <p className="fd-wnone">Your companies' results dates could not be loaded just now. This tries again by itself every 30 seconds.</p>
             : w.mine.length ? <><p className="fd-wsh">Your companies</p><CalList rows={w.mine} today={today} /></>
               : <p className="fd-wnone">None of your companies has a results date this week.</p>}
       <p className="fd-wsh">The whole market</p>
-      {w.marketState === "loading" ? <p className="fd-wnone">Loading the results calendar…</p>
+      {w.marketState === "loading" ? <WaitLine className="fd-wnone">Loading the results calendar…</WaitLine>
         : w.marketState === "failed" ? <p className="fd-wnone">The results calendar could not be loaded just now. This tries again by itself every 30 seconds.</p>
           : w.market.length ? <><CalList rows={market} today={today} />
             {w.market.length > MEETS_SHOWN && <button type="button" className="fd-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${w.marketN} ▾`}</button>}</>

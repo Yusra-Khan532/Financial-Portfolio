@@ -9,6 +9,7 @@ import type { Holding } from "../../../lib/portfolio";
 import { Icon } from "../../../lib/icons";
 import { codeLabel, dm, type WeekAnswer } from "../../../lib/fdWeek";
 import { byMonth, comingUp, COMING_SHOWN, fromLine, paidSoFar, perShare, rupees0, yearChip, type DivAnswer } from "../../../lib/fdIncome";
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export type IncomeData = { a?: DivAnswer; loading: boolean; failed: boolean; rows: readonly Holding[]; heldNow: ReadonlySet<string>; records: WeekAnswer["records"]; dated: boolean };
 
@@ -42,8 +43,8 @@ const Foot = () => <div className="fd-ft"><Link to="/holdings#dividends">Dividen
 export function IncomeBody({ d }: { d: IncomeData }) {
   const [all, setAll] = useState(false);
   if (!d.rows.some((h) => h.owned && h.qty > 0)) return <><p className="fd-wnone">Add your shares, with the day you bought them, to see the dividends they paid you this financial year.</p><Foot /></>;
-  if (d.loading) return <p className="fd-wnone">Loading your dividends…</p>;
-  if (d.failed || !d.a) return <><p className="fd-wnone">Your dividends could not be loaded. Try again in a moment.</p><Foot /></>;
+  if (d.loading) return <Waiting className="fd-wnone">Loading your dividends…</Waiting>;
+  if (d.failed || !d.a) return <><p className="fd-wnone">Your dividends could not be loaded. <RetryButton /></p><Foot /></>;
   const a = d.a, paid = paidSoFar(a, d.rows), got = paid.reduce((s, p) => s + p.rupees, 0), months = byMonth(paid, a.fyStart, a.today);
   const top = Math.max(1, ...months.map((m) => m.n)), coming = comingUp(a, d.heldNow, d.records), shown = all ? coming : coming.slice(0, COMING_SHOWN);
   return (

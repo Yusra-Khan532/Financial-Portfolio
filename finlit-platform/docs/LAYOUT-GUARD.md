@@ -99,3 +99,33 @@ the header slide away while the page scrolls down; under 500 px tall the header 
 one bar and the bottom bar. A bar marked `data-bar-keep` (the Advanced screener's column names) stays and moves up under what is still shown.
 Nothing moves within 80 px of the top of the page, while a bar holds the focus or an open menu, while something covers the whole screen, or on a
 computer.
+
+## On-screen guard (task #660: SW-30 with N-02 / N-17, and SW-32 / SW-4 / N-10)
+
+`npm run on-screen` (or `node e2e/on_screen.mjs https://finlitventures.com`) opens the stock page, Results, a fund page, ETFs, IPO, FII/DII, the
+screener, Macro, Learn, SIP Pulse and the Dashboard (as a Gold member with sample answers) at 1,440 and 375 px. On each page it moves every (i) button,
+every button that opens something and every `<summary>` near the bottom of the window (and, on the phone, near the left and right edges), clicks it,
+and requires whatever opened to lie inside the window, 7 px or more from each edge and below the stuck bars. A phone bottom sheet (fixed, full
+width, held to the bottom edge) passes. It also checks tap room: a tap 15 px (computer) or 21 px (phone) from an (i) button's centre must land on
+that button, and the footer's fine-print links must be 24 px tall or more.
+
+What keeps things on screen is `src/lib/onScreen.ts`, run by `components/OnScreen.tsx` (mounted once in Layout). When a menu, tip, list box,
+non-modal dialog, note, Dashboard `.fd-menu` or anything marked `data-on-screen` opens, it measures it and moves it (CSS `translate`) 8 px in from
+a side edge, flips it above its button when it would run off the bottom, or below when it would go under the bars, and caps its height (at least
+120 px, then it scrolls) when neither side has room. It never moves a bottom sheet or a full-width bar, and resets its own changes before measuring
+again on scroll and resize.
+
+## Pinned table headers (task #660, the 13 Dec UI/UX pack: SW-29 / N-07)
+
+A long table sits in a box that scrolls sideways, and a sticky header inside such a box sticks to the box, never to the page, so its column
+names scrolled away. A table now opts in with the attribute `data-pin-head`; `PinnedTables` (mounted once in `components/Layout.tsx`) runs
+`lib/pinnedTable.ts` for each one: while the real header row has gone up under the bars stuck at the top (site header, phone hub, a page's own
+sticky bar: read from what is drawn there, so any bar counts) and the table is still on screen, a copy of its `<thead>` is shown fixed just
+under them. The copy has the real column widths and looks (computed styles are copied), follows sideways scrolling, keeps a sticky first
+column in place, is clipped to the table's box (a box with a height limit ends it early), is `aria-hidden`, takes no focus and passes a click
+on to the same control in the real header. It is made only when it first has to show. Give a new long table (12 rows or more) the attribute.
+
+`npm run pinned-heads` (or `node e2e/pinned_heads.mjs https://finlitventures.com`) scrolls every table with 12 or more rows until its header row
+is up to 300 px past the bars and checks that what is drawn just under them is a header cell with the table's own names, that the copy's cells
+sit within 1 px of the real ones (also after a sideways scroll) and that no copy is left once the table has gone. Env: `PH_ONLY`, `PH_WIDTHS`
+(default 1440,375), `PH_THEMES` (default light; `light,dark`), `PH_SHOTS=1`, `PH_OUT`, `PH_API`. Unit test: `npx vitest run src/lib/pinnedTable.test.tsx`.

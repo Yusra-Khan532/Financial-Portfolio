@@ -274,6 +274,8 @@ footer.band { border-top: 1px solid #3A362D; --band-a: #1B1915; }
 .ffine { border-top: 1px solid var(--border); padding-top: 24px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: start; line-height: 1.55; }
 .ffine > span:first-child { max-width: 78ch; }
 .ffine a { color: var(--muted); text-underline-offset: 3px; }
+/* task #660 (SW-32 / N-10): the fine-print links (Terms, Privacy, Disclosures) were 15 px tall; each is now a 24 px tap target with the same look */
+.ffine a { display: inline-block; min-height: 24px; padding-block: 4px; box-sizing: border-box; line-height: 16px; }
 @media (max-width: 760px) { .ffine { grid-template-columns: 1fr; } }
 
 /* ---- ticker: static strip (no scrolling), scrollable when narrow ---- */
