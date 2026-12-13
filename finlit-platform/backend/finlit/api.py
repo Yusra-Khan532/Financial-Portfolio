@@ -75,6 +75,7 @@ from .config import Settings, get_settings
 from .siteproxy import register_catch_all, register_stock_admin
 from .web import mount_frontend
 from .security import RateLimiter, SecurityHeadersMiddleware, client_ip
+from .head_like_get import HeadLikeGet
 from .finedge import ESSENTIAL_KEYS
 from .snapshot import PRICE_SECTIONS, SECTIONS, SNAPSHOT_VERSION
 from .store import Store, code_version, refused_key
@@ -459,6 +460,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.state.universe_builds = set()     # background rebuilds of the screener list (see `universe`)
     # Last added runs first: headers wrap everything, then host check, CORS, rate limit, gzip.
     app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
+    app.add_middleware(HeadLikeGet)   # task #718: HEAD answered like GET (outside GZip, so the headers are GET's)
     app.add_middleware(ModelGuardMiddleware, cookie=cookie_name(settings), header=settings.client_ip_header)
     app.add_middleware(RateLimitMiddleware, settings=settings)
     app.add_middleware(BodyLimitMiddleware)
