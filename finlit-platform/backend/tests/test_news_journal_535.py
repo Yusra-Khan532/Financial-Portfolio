@@ -16,6 +16,7 @@ from finlit import seo
 from finlit.web import mount_frontend
 from test_auth import anon, app, make_admin, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, store  # noqa: F401  (fixtures)
+from test_seo import every_sitemap  # noqa: E402
 
 pytestmark = pytest.mark.integration
 BASE = "https://finlitventures.com"
@@ -236,6 +237,6 @@ async def test_crawlers_get_a_published_post_and_a_404_for_a_draft(app, anon):  
             j = await c.get("/news/journal")
             assert j.status_code == 200 and "<h1>FinLit News Journal</h1>" in j.text
             await app.state.store.redis.delete(seo.SITEMAP_KEY)
-            sm = (await c.get("/sitemap.xml")).text
+            sm = (await every_sitemap(c))
             assert f"/news/journal/{pub['slug']}</loc>" in sm and "a-draft-nobody" not in sm
     await _wipe(app)

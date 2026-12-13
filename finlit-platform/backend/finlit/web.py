@@ -8,6 +8,7 @@ Unknown paths fall back to the app shell so client-side routes (/stocks/TCS) wor
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 from datetime import date, datetime, timezone
@@ -284,16 +285,20 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return seo.render_private(base, p)
         return seo.render_generic(base, p)
 
-    @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
-    async def sitemap(request: Request):
+    async def sitemap_files(request: Request) -> dict:
+        """The sitemap index and its parts (seo.sitemap_set), built together and kept an hour in Redis as one JSON copy."""
         redis = request.app.state.store.redis
         try:
             cached = await redis.get(seo.SITEMAP_KEY)
         except Exception:
             cached = None
+        files = None
         if cached:
-            body = cached.decode() if isinstance(cached, bytes) else cached
-        else:
+            try:
+                files = json.loads(cached)
+            except ValueError:   # a damaged copy is built again
+                files = None
+        if not isinstance(files, dict) or "index" not in files:
             async with request.app.state.store.pool.acquire() as conn:
                 rows = await conn.fetch(COMPANY_DATES)
             groups = await directory(request)
@@ -318,13 +323,26 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 ipos = ()
             from .learn.site import sitemap_paths
             from . import content_dates
-            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos,
-                                   content_dates.dated(content_dates.build_day(str(root))))
+            base = base_of(request)
+            files = seo.sitemap_set(base, seo.sitemap_rows(base, [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
+                                    tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos,
+                                    content_dates.dated(content_dates.build_day(str(root)))))
             try:
-                await redis.set(seo.SITEMAP_KEY, body, ex=3600)
+                await redis.set(seo.SITEMAP_KEY, json.dumps(files), ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time
                 pass
+        return files
+
+    @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
+    async def sitemap(request: Request):
+        """The sitemap index (task #664 part 3): one sitemap per page type, at /sitemaps/<part>.xml."""
+        return Response((await sitemap_files(request))["index"], media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
+
+    @app.api_route("/sitemaps/{part}.xml", methods=["GET", "HEAD"], include_in_schema=False)
+    async def sitemap_part(request: Request, part: str):
+        body = (await sitemap_files(request)).get(part) if part in seo.SITEMAP_PARTS else None
+        if body is None:
+            return Response("Not found", status_code=404, media_type="text/plain", headers={"X-Robots-Tag": "noindex"})
         return Response(body, media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
 
     async def page(request: Request, path: str) -> Response:

@@ -19,6 +19,7 @@ from finlit.web import mount_frontend
 from test_auth import ORIGIN, app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
 from test_news_journal_535 import INDEX
 from test_integration import ingested, store  # noqa: F401
+from test_seo import every_sitemap  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PSB = content.PSB
@@ -392,7 +393,7 @@ async def test_crawlers_get_the_free_sections_with_faq_data_and_the_sitemap_list
         assert r.status_code == 301 and r.headers["location"].startswith("/learn/sectors/capital-goods/aerospace-defense")
         assert (await c.get("/learn/economy/wpi-inflation")).status_code == 404
         await app.state.store.redis.delete(seo.SITEMAP_KEY)
-        sm = (await c.get("/sitemap.xml")).text
+        sm = (await every_sitemap(c))
         assert "/learn/sectors/financial-services/banks/private-sector-bank</loc>" in sm and "/learn/economy/cpi-inflation</loc>" in sm
         assert "/learn/economy/wpi-inflation<" not in sm and "/learn</loc>" in sm
     shutil.rmtree(tmp, ignore_errors=True)

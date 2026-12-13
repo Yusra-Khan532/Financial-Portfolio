@@ -15,6 +15,7 @@ from fastapi import FastAPI
 from finlit import etf, seo, siteproxy
 from finlit import superinvestors as si
 from finlit.web import mount_frontend
+from test_seo import every_sitemap  # noqa: E402
 
 BASE = "https://finlitventures.com"
 ROOT = Path(__file__).resolve().parents[2]
@@ -242,7 +243,7 @@ async def test_without_the_filings_at_hand_an_unknown_investor_gets_the_plain_ap
 
 
 async def test_the_sitemap_lists_the_indexed_kinds_and_none_of_the_kept_out_ones(site):
-    xml = (await site.get("/sitemap.xml")).text
+    xml = (await every_sitemap(site))
     locs = set(re.findall(r"<loc>(.*?)</loc>", xml))
     for p in ("/etfs/EXAMPLEBEES", "/etfs/EXAMPLEGOLD", "/ipo/1913", "/learn/fno-academy/delta", "/learn/fno-academy/payoff-diagram", f"/superinvestors/{seo.tracked_keys()[0]}"):
         assert BASE + p in locs, p
