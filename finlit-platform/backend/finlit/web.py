@@ -275,6 +275,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 headers["X-Robots-Tag"] = "noindex, nofollow"
             return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
         response: Response = FileResponse(target)
+        if rel.startswith(".well-known/") and "." not in rel.rsplit("/", 1)[-1]:
+            # an extensionless file under .well-known (the MCP Registry's domain proof, task #678) is one plain-text line, not a download
+            response.headers["content-type"] = "text/plain; charset=utf-8"
         response.headers["Cache-Control"] = _cache_control(rel)
         for key, value in SITE_HEADERS.items():
             response.headers[key] = value

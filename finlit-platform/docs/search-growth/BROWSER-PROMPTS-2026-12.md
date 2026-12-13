@@ -18,7 +18,7 @@
 | P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 and 2 done 13 Dec 2026 (5 places; Perplexity to Q8). **Resume: Perplexity Q9, then Copilot** | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
-| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | **Next: part A** (facts checked live 13 Dec 2026); part B after code stage S10 | 30 min |
+| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). **Next: part A2** (Claude's directory) once task #695 is live; part B after code stage S10 | 30 min |
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
 | P11 | Community threads to answer (find only) | Any time | 30 min |
@@ -401,6 +401,20 @@ FINAL REPORT (paste-ready):
 - Claude directory: submitted yes/no, status, any requirement we could not meet (word for word).
 - Smithery / Glama / PulseMCP / mcp.so: one line each, URL or reason.
 - OpenAI: file path, token value, the list of submission requirements; Part B status.
+```
+
+*Part A done 13 Dec 2026 (about 10:05 to 10:25 IST):* nothing is listed yet. Claude's directory could not connect: `/mcp` refused requests naming the newer protocol version 2025-11-25 (task #695). Smithery has no submit page any more, PulseMCP has paused submissions and reads the official MCP Registry, Glama needs a sign-in and appears to read the registry too, and mcp.so takes remote servers only as a paid submission. OpenAI issues its domain token only after a plugin ZIP is uploaded as a draft, and its review needs the organization's identity verification. So code stage S10 builds the MCP Registry entry and the OpenAI package, and part A2 retries Claude's directory once task #695 is live. Paste it in the same assistant chat; the Claude tab may still have the half-filled form open.
+
+```
+PART A2: Claude's connector directory only. My developer has made https://finlitventures.com/mcp accept the newer MCP protocol version. Same RULES and facts as above.
+1. Open https://claude.ai/directory/manage and the FinLit draft (or Submit new > MCP connector if there is none). In step 1, Connection, run Connect again for https://finlitventures.com/mcp with no sign-in. If it still fails, write the error and the check line word for word and stop.
+2. Listing: Name "FinLit Indian stock data". Slug "finlit" (show me first; it is locked once in review). One-liner and Description: the ones above, exactly. Categories: the offered ones closest to Finance and Data (at most 5; list what you chose). Author name "FinLit Ventures", Author URL https://finlitventures.com . Icon: https://finlitventures.com/brand/icon-512.png if it takes an address, else leave the default. Documentation URL https://finlitventures.com/mcp . Support: contact@finlitventures.com . Privacy policy https://finlitventures.com/legal/privacy .
+3. Test & launch: three use cases, each with its prompt: "Latest quarter": "What were TCS's revenue and profit in its latest quarter?"; "Who owns a company": "Show the shareholding pattern of ITC"; "Screen companies": "List IT companies with debt to equity under 0.1". Prerequisites: "None: no account or sign-in. Free and read-only. Covers listed Indian companies, mutual funds and ETFs." Capability: Read only. Before ticking "Self-tested", run the three prompts in a new Claude chat with the FinLit connector on; tick it only if each answer used FinLit's tools, and record one line per prompt.
+4. Data handling: FinLit Ventures runs the server and the data API it reads (answer "we own it" or the closest choice). Personal health data: No. Sponsored content: No.
+5. Compliance: Company name "FinLit Ventures", website https://finlitventures.com . Leave the primary contact's name and email for me to type. Copy the 6 policy statements word for word into your report; tick them only after my "yes". Additional notes: "Read-only and no sign-in. Every result carries its source, its date and a note that it describes and does not recommend. Requests are rate limited per address."
+6. Review and submit after my "yes".
+
+FINAL REPORT (paste-ready): connection passed yes/no (or the error word for word); slug used; categories chosen; the three self-test lines; the 6 policy statements; submitted yes/no and the status shown.
 ```
 
 ---
