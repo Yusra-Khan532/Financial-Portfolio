@@ -16,7 +16,7 @@ from typing import Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, newsjournal, sector_api, seo, seofacts
+from . import asset_archive, newsjournal, sector_api, seo, seo_md, seofacts
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 
 log = logging.getLogger("finlit.web")
@@ -278,6 +278,23 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             headers["X-Robots-Tag"] = "noindex, nofollow"
         return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
 
+    async def markdown_copy(request: Request, p: str) -> Response:
+        """Task #678: a public page's own crawler text as Markdown (finlit/seo_md.py), at its address with ".md" added. Only a page answering
+        200 that may be indexed has one; a 404, a private or noindex page, an address that moved and /prism (seo_md.NO_COPY) answer 404."""
+        plain = {"Cache-Control": "no-store", **SITE_HEADERS}
+        missing = Response("not found", status_code=404, media_type="text/plain", headers=plain)
+        if not seo_md.copied(seo.clean(p)):
+            return missing
+        r = await rendered(request, p)
+        if r is None:                       # a lookup failed: no shell to fall back on here, so a short busy answer the reader can try again
+            return Response("FinLit is busy for a moment. Please try this page again in two minutes.", status_code=503, media_type="text/plain",
+                            headers={"Retry-After": "120", **plain})
+        url = seo_md.canonical_of(r.head) if r.status == 200 and not r.location and r.robots == "index" and r.body else None
+        if url is None:
+            return missing
+        return Response(seo_md.to_markdown(r.body, base_of(request), url), media_type="text/markdown; charset=utf-8",
+                        headers={"Cache-Control": "no-cache", "Link": f'<{url}>; rel="canonical"', **SITE_HEADERS})
+
     app.state.site_page = page   # task #665: /mcp belongs to the MCP server's route, which hands a browser (or a crawler) this page
 
     @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
@@ -292,6 +309,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         target = (root / path).resolve()
         if path and target.is_file() and root in target.parents:
             rel = target.relative_to(root).as_posix()
+        elif not path.startswith("assets/") and seo_md.page_of(path) is not None:   # a page's Markdown copy (task #678): /stocks/TCS.md, /index.md
+            return await markdown_copy(request, seo_md.page_of(path) or "")
         elif path.startswith("assets/") or "." in path.rsplit("/", 1)[-1]:
             kept = asset_archive.find(archive, path[len("assets/"):]) if path.startswith("assets/") else None
             if kept is not None:            # an older build's file, asked for by a page drawn after a deploy (task #682): same name, same content
