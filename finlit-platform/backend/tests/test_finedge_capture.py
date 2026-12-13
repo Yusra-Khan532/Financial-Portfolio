@@ -792,8 +792,11 @@ async def test_a_dataset_on_the_platform_is_not_captured_and_says_why(store):  #
     handler, _ = _symbols_and_fixtures()
     seen = []
     async with _client(lambda r: (seen.append(r.url.path), handler(r))[1]) as client:
-        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, interval=0)
+        # The time box is only a ceiling: the run works through about 1,000 market calls first and ends when its queue is empty
+        # (about 2 s here). 0.1 min (6 s) ran out on a slow CI runner before TCS's profile was reached (13 Dec 2026).
+        res = await fc.run(store, client, max_minutes=1.0, today=TODAY, disk=lambda: 40.0, interval=0)
     try:
+        assert res["stop"] == "queue empty", res["stop"]                       # finished, not cut off by the clock
         assert seen and not any("/dividend/" in p for p in seen) and any("/company-profile/" in p for p in seen)
         assert res["run"]["skipped"]["dividends"]["pending"] >= 1 and "platform mode" in res["run"]["skipped"]["dividends"]["why"]
         async with store.pool.acquire() as conn:
