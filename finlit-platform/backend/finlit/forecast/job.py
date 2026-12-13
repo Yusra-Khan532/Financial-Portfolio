@@ -24,7 +24,7 @@ STAMP_KEY = "forecast:calibrated-at"   # Redis: when the table was last replaced
 BATCH = 100          # companies read from Postgres at a time (each financials section is tens of KB; only the series are kept)
 
 COLUMNS = ("kind", "freq", "h", "size", "q_lo", "q_hi", "level", "n", "coverage", "mdape", "beats_naive_pct", "range_checked", "companies",
-           "window_from", "window_to", "scaled_from")
+           "window_from", "window_to", "scaled_from", "method", "spread_floor", "spread_typical")
 INSERT = ("INSERT INTO forecast_calibration (" + ", ".join(COLUMNS) + ", computed_at) VALUES ("   # nosec B608 - fixed column names
           + ", ".join(f"${i}" for i in range(1, len(COLUMNS) + 2)) + ")")
 

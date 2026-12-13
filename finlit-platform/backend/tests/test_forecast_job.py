@@ -68,10 +68,10 @@ def test_a_bucket_under_50_rows_is_written_with_its_count_and_the_page_pools_it(
     assert small.n >= 50 and A.pick(TABLE, "revenue", "annual", 1, "Small") is small
 
 
-def mk(fy, u, h=1, size="Small", kind="revenue", freq="annual", model="combination", sym="S"):
-    """A walk-forward row whose outcome is in financial year 20{fy} and whose reported figure is the estimate x exp(u)."""
+def mk(fy, u, h=1, size="Small", kind="revenue", freq="annual", model="combination", sym="S", vol=None):
+    """A walk-forward row whose outcome is in financial year 20{fy} and whose reported figure is the estimate x exp(u); `vol` the company's spread."""
     return BT.Row(sym, size, kind, freq, model, h, f"FY{fy - h:02d}", f"20{fy - h:02d}-03-31", f"FY{fy:02d}", 5, 100.0, 100.0 * math.exp(u), 100.0, 1.0,
-                  f"20{fy:02d}-03-31")
+                  f"20{fy:02d}-03-31", vol)
 
 
 def test_the_pair_widens_until_the_newest_year_holds_78_percent():
@@ -116,6 +116,77 @@ def test_a_horizon_with_too_few_recent_results_is_the_shorter_range_widened_by_r
     assert (two.q_lo, two.q_hi) == pytest.approx((one.q_lo * math.sqrt(2), one.q_hi * math.sqrt(2)))
     assert (2, "Small") not in cal and two.mdape == pytest.approx(math.expm1(0.1) / math.exp(0.1) * 100, abs=0.01)
     assert A.pick({("revenue", "annual", k[0], k[1]): v for k, v in cal.items()}, "revenue", "annual", 2, "Small") == two    # the page uses it
+
+
+# ------------------------------------------------------------------------------------------------ company-scaled ranges
+def test_the_spread_uses_only_values_up_to_the_origin():
+    assert BT.yearly_sd([100, 110, 121], 1) is None                                   # 2 changes: under 3
+    assert BT.yearly_sd([100, 100, 100, 100], 1) is None                                # 3 changes of zero: no spread
+    assert BT.yearly_sd([100, 110, 99, 120], 1) == pytest.approx(np.std(np.diff(np.log([100, 110, 99, 120])), ddof=1))
+    assert BT.yearly_sd([100, -5, 99, 120, 130, 140], 1) == pytest.approx(np.std(np.diff(np.log([99, 120, 130, 140])), ddof=1))  # pairs above zero
+    q = [10, 20, 30, 40, 11, 22, 33, 44, 12.1, 24.2, 33, 48.4]                           # quarters: the same quarter a year earlier
+    assert BT.yearly_sd(q, 4) == pytest.approx(np.std(np.log(np.array(q[4:]) / np.array(q[:-4])), ddof=1))
+    c = COMPANIES[5]
+    rows = [r for r in A.scored_rows([c]) if (r.kind, r.freq) == ("revenue", "annual")]
+    s = c.annual["revenue"]
+    for r in rows:                                                                      # each row's spread: the values up to its origin only
+        oi = s.labels.index(r.origin)
+        assert r.vol == BT.yearly_sd(s.values[:oi + 1], 1)
+    late = BT.CompanyData(c.symbol, c.size, annual={"revenue": BT.Series(s.labels, s.ends, s.values[:-1] + [s.values[-1] * 50], s.source)})
+    fns, comb = A.models_for("revenue", "annual")
+    changed = {(r.origin, r.h): r.vol for r in BT.walk_forward(late, "annual", "revenue", fns, combine=comb) if r.model == "combination"}
+    assert all(changed[(r.origin, r.h)] == r.vol for r in rows)                        # a wild last year changes no earlier spread
+
+
+def test_the_floor_and_the_typical_spread():
+    rows = [mk(25, 0.0, sym=f"S{k}", vol=v) for k, v in enumerate([0.02, 0.1, 0.2, 0.3, 0.4])] + [mk(25, 0.0, sym="N")]
+    floor, typical = A.spread_stats(rows)
+    assert floor == pytest.approx(0.1) and typical == pytest.approx(0.2)
+    assert A.spread(0.02, floor, typical) == pytest.approx(0.1) and A.spread(0.3, floor, typical) == 0.3     # raised to the floor
+    assert A.spread(None, floor, typical) == A.spread(0.0, floor, typical) == A.spread(float("nan"), floor, typical) == pytest.approx(0.2)
+    r = A.CalRow("revenue", "annual", 4, "All", -0.5, 0.8, 80, 500, 80.0, 10.0, 50.0, True, 300, "FY24", "FY26", None, "scaled", floor, typical)
+    lo, hi = A.band(r, 100.0, 0.25)
+    assert (lo, hi) == pytest.approx((100 * math.exp(-0.5 * 0.25 * 2), 100 * math.exp(0.8 * 0.25 * 2)))
+    assert A.band(r, 100.0, None) is None
+
+
+def proportional(fy, vol_of_miss):
+    """90 companies in thirds by spread (0.05, 0.2, 0.6), each third's misses spread evenly; vol_of_miss(spread) sets how wide the misses are."""
+    z = np.linspace(-1.6, 1.6, 30)
+    return [mk(fy, vol_of_miss(v) * zz, sym=f"S{g}{k}", vol=v) for g, v in enumerate((0.05, 0.2, 0.6)) for k, zz in enumerate(z)]
+
+
+def test_scaled_ranges_are_used_where_misses_follow_the_spread_and_pooled_where_they_do_not():
+    follows = [r for fy in (23, 24, 25, 26) for r in proportional(fy, lambda v: v)]
+    rep = []
+    cal = {(x.h, x.size): x for x in A.calibrate(follows, rep)}
+    r = cal[(1, "All")]
+    assert r.method == "scaled" and rep[0]["chosen"] == "scaled" and rep[0]["why"] == "holds coverage and narrower"
+    assert (r.spread_floor, r.spread_typical) == pytest.approx((0.05, 0.2))
+    assert all(t >= 75 for t in rep[0]["scaled"]["terciles"]) and rep[0]["scaled"]["width"] < rep[0]["pooled"]["width"]
+    assert rep[0]["pooled"]["terciles"][2] < 75                                          # pooled: the volatile third misses its range
+    steady, wild = A.band(r, 100.0, 0.05), A.band(r, 100.0, 0.6)
+    assert steady[1] / steady[0] < wild[1] / wild[0]
+    flat = [r for fy in (23, 24, 25, 26) for r in proportional(fy, lambda v: 0.2)]         # misses the same size whatever the spread
+    rep = []
+    r = {(x.h, x.size): x for x in A.calibrate(flat, rep)}[(1, "All")]
+    assert r.method == "pooled" and rep[0]["why"] == "a spread tercile under 75%" and rep[0]["scaled"]["terciles"][0] < 75
+
+
+def test_the_adoption_rule():
+    pooled = {"All": 81.0, "terciles": [95.0, 80.0, 68.0], "width": 3.0}
+    ok = {"All": 80.0, "terciles": [79.0, 80.0, 81.0], "width": 2.5}
+    assert A.scaled_wins(pooled, ok) == (True, "holds coverage and narrower")
+    assert A.scaled_wins(pooled, {**ok, "All": 77.9})[0] is False
+    assert A.scaled_wins(pooled, {**ok, "terciles": [74.9, 80.0, 85.0]}) == (False, "a spread tercile under 75%")
+    assert A.scaled_wins(pooled, {**ok, "width": 3.0}) == (False, "not narrower")
+    assert A.scaled_wins(None, ok) == (False, "not checkable") and A.scaled_wins(pooled, None) == (False, "not checkable")
+    # a horizon that cannot be checked keeps the rule of the one before
+    rows = [r for fy in (23, 24, 25, 26) for r in proportional(fy, lambda v: v)]
+    rows += [mk(fy, v * zz, h=2, sym=f"T{g}{k}", vol=v) for fy in (24, 25) for g, v in enumerate((0.05, 0.2, 0.6))
+             for k, zz in enumerate(np.linspace(-1.6, 1.6, 30))]                          # h = 2: no FY26 results to check on
+    cal = {(x.h, x.size): x for x in A.calibrate(rows)}
+    assert cal[(2, "All")].method == "scaled" and not cal[(2, "All")].range_checked
 
 
 # ------------------------------------------------------------------------------------------------ the job: one transaction, nothing on failure

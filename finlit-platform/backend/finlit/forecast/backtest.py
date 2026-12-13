@@ -38,6 +38,7 @@ from . import models as M
 MIN_TRAIN = {"annual": 4, "quarterly": 8}
 MAX_H = {"annual": 5, "quarterly": 4}
 PERIODS = {"annual": 1, "quarterly": 4}           # m: periods in a year
+MIN_CHANGES = 3                                   # fewest yearly changes for a company's own spread (yearly_sd)
 KINDS = ("revenue", "profit")
 CARD_SPANS = (1, 3, 5)                            # the company card's spans; its estimate for span N is N years ahead
 FINLIT_HORIZON = {1: "short", 3: "mid", 5: "long"}
@@ -79,6 +80,7 @@ class Row:
     naive: float
     scale: Optional[float]
     outcome_end: str = ""        # the outcome period's end date where stored (forecast v2 part 2: its financial year)
+    vol: Optional[float] = None  # the company's own spread at the origin: yearly_sd of the training values (forecast v2 part 2, company-scaled ranges)
 
 
 def _num(v) -> Optional[float]:
@@ -153,6 +155,18 @@ def run_starts(freq: str, s: Series) -> List[Optional[int]]:
         else:
             out.append(i)
     return out
+
+
+def yearly_sd(values: Sequence[Optional[float]], m: int) -> Optional[float]:
+    """The standard deviation (n - 1) of the series' yearly log changes: ln(value / value a year earlier), year on year for annual values (m = 1),
+    the same quarter a year earlier for quarterly ones (m = 4). Only pairs where both values are above zero count. None with fewer than
+    MIN_CHANGES changes, or a spread of zero. The caller passes only values up to the origin (no later figure)."""
+    ch = [math.log(b / a) for a, b in zip(values[:-m], values[m:])
+          if isinstance(a, (int, float)) and isinstance(b, (int, float)) and a > 0 and b > 0]
+    if len(ch) < MIN_CHANGES:
+        return None
+    sd = float(np.std(np.asarray(ch), ddof=1))
+    return sd if math.isfinite(sd) and sd > 0 else None
 
 
 def in_sample_scale(train: Sequence[float]) -> Optional[float]:
@@ -297,6 +311,7 @@ def walk_forward(c: CompanyData, freq: str, kind: str, models: Dict[str, ModelFn
             got["combination"] = M.combination(train, H, PERIODS[freq], members, given=got)
         nv = got["naive"].values if "naive" in got else (train[-1],) * H
         scale = in_sample_scale(train)
+        vol = yearly_sd(train, PERIODS[freq])
         for name, f in got.items():
             if not f.ok:
                 if refusals is not None:
@@ -307,7 +322,7 @@ def walk_forward(c: CompanyData, freq: str, kind: str, models: Dict[str, ModelFn
                 if est is None or math.isnan(est):
                     continue
                 rows.append(Row(c.symbol, c.size, kind, freq, name, k, s.labels[oi], str(s.ends[oi] or s.labels[oi]), s.labels[j], len(train),
-                                float(est), float(s.values[j]), float(nv[k - 1]), scale, str(s.ends[j] or "")))   # type: ignore[arg-type, index]
+                                float(est), float(s.values[j]), float(nv[k - 1]), scale, str(s.ends[j] or ""), vol))   # type: ignore[arg-type, index]
     return rows
 
 

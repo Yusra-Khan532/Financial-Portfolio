@@ -325,6 +325,110 @@ against -7% .. +38%) and held 79.7% to 86.3% of FY26 results (by kind and size).
 FY19-FY23 origins, so the pandemic years are still inside those estimates even though the outcomes are recent. Quarterly 3 and 4 quarters ahead can
 no longer be checked (all their window outcomes fall in FY27, so there is nothing to fit on in FY24-FY26).
 
+## Part 2 change: ranges scaled to each company's spread (lead review, 13 Dec 2026)
+
+The ranges above are pooled across companies, so a steady company gets the same relative width as a volatile one. The table below shows what that
+does: one year ahead, the pooled revenue range held 95% of the steadiest third's FY26 results and only 71% of the most volatile third's.
+
+The scaled rule (`finlit/forecast/accuracy.py`, `backtest.yearly_sd`):
+- Spread `sd` of a company = the standard deviation of its yearly log changes (annual: year on year; quarterly: the same quarter a year earlier).
+  It needs at least 3 changes and uses only the values up to the origin, so no later figure is used. It is raised to a floor (the 25th percentile of
+  the spreads in the window), and a company with fewer than 3 changes uses the median spread. Floor / median on this data: revenue annual 10.5% /
+  17.6%, revenue quarterly 5.2% / 9.8%, profit annual 21.7% / 38.3%, profit quarterly 15.1% / 29.6%.
+- Score = ln(actual / estimate) / (sd x sqrt(h)). The percentiles of the score are fitted with the same window, pairs, size buckets and check as
+  above, and a company's range is estimate x exp(q x sd x sqrt(h)), with sd taken from its own latest history.
+- Adoption, per kind, frequency and horizon, checked on the newest outcome year (fitted on the three years before it). The scaled rule is used only
+  where it holds at least 78% overall and at least 75% in each third of companies by spread, and its median width (top / bottom of the range) is
+  smaller than the pooled rule's. Otherwise the pooled rule stays. A horizon that cannot be checked keeps the rule of the horizon before.
+
+Comparison on the newest outcome year (FY26; quarters FY27). "Held-out %": share of results inside the range fitted on the three years before. "By
+spread third": the same for the steadiest, middle and most volatile third of the companies checked. "Median width": the median of top / bottom.
+
+| Kind | Freq | h | Pooled: pair, held-out % | Pooled by spread third (low / mid / high) | Pooled median width | Scaled: pair, held-out % | Scaled by spread third | Scaled median width | Used |
+|---|---|---:|---|---|---:|---|---|---:|---|
+| revenue | annual | 1 | 10/90, 84.7 | 94.7 / 88.5 / 71.0 | x2.06 | 10/90, 83.5 | 82.0 / 82.4 / 86.1 | x1.56 | **scaled** |
+| revenue | annual | 2 | 10/90, 81.9 | 94.6 / 85.7 / 65.5 | x3.24 | 10/90, 85.9 | 82.5 / 86.1 / 89.2 | x2.57 | **scaled** |
+| revenue | annual | 3 | 7.5/92.5, 79.0 | 91.9 / 83.7 / 61.5 | x5.96 | 7.5/92.5, 82.1 | 78.9 / 82.2 / 85.1 | x3.85 | **scaled** |
+| revenue | annual | 4 | 5/95, 84.1 | 95.6 / 88.5 / 68.3 | x9.53 | 7.5/92.5, 83.0 | 74.9 / 86.8 / 87.4 | x5.59 | **pooled (a third under 75%)** |
+| revenue | annual | 5 | 5/95, not checkable | - | - | 7.5/92.5, not checkable | - | - | **pooled (not checkable: as the horizon before)** |
+| revenue | quarterly | 1 | 10/90, 80.9 | 95.4 / 88.8 / 58.5 | x1.75 | 10/90, 82.1 | 78.2 / 81.1 / 87.2 | x1.41 | **scaled** |
+| revenue | quarterly | 2 | 10/90, 79.1 | 96.1 / 87.6 / 53.5 | x1.86 | 10/90, 80.9 | 72.7 / 81.2 / 88.7 | x1.50 | **pooled (a third under 75%)** |
+| revenue | quarterly | 3 | 10/90, not checkable | - | - | 10/90, not checkable | - | - | **pooled (not checkable: as the horizon before)** |
+| revenue | quarterly | 4 | 10/90, not checkable | - | - | 10/90, not checkable | - | - | **pooled (not checkable: as the horizon before)** |
+| profit | annual | 1 | 10/90, 80.8 | 93.5 / 81.8 / 67.3 | x4.28 | 10/90, 81.9 | 79.9 / 78.5 / 87.4 | x3.40 | **scaled** |
+| profit | annual | 2 | 10/90, 78.9 | 94.9 / 75.4 / 66.3 | x7.23 | 10/90, 82.8 | 84.7 / 73.3 / 90.3 | x5.80 | **pooled (a third under 75%)** |
+| profit | annual | 3 | 10/90, 79.2 | 95.1 / 74.2 / 68.3 | x9.36 | 10/90, 82.1 | 83.1 / 72.5 / 90.7 | x7.76 | **pooled (a third under 75%)** |
+| profit | annual | 4 | 7.5/92.5, 81.2 | 83.7 / 90.0 / 73.4 | x18.65 | 7.5/92.5, 82.3 | 74.8 / 91.4 / 89.9 | x10.61 | **pooled (a third under 75%)** |
+| profit | annual | 5 | 7.5/92.5, not checkable | - | - | 7.5/92.5, not checkable | - | - | **pooled (not checkable: as the horizon before)** |
+| profit | quarterly | 1 | 7.5/92.5, 82.2 | 95.9 / 81.4 / 69.3 | x6.19 | 10/90, 80.5 | 78.4 / 74.0 / 89.3 | x3.00 | **pooled (a third under 75%)** |
+| profit | quarterly | 2 | 7.5/92.5, 81.6 | 95.4 / 78.0 / 71.3 | x8.21 | 10/90, 79.8 | 77.6 / 71.3 / 90.6 | x3.70 | **pooled (a third under 75%)** |
+| profit | quarterly | 3 | 7.5/92.5, not checkable | - | - | 10/90, not checkable | - | - | **pooled (not checkable: as the horizon before)** |
+| profit | quarterly | 4 | 7.5/92.5, not checkable | - | - | 10/90, not checkable | - | - | **pooled (not checkable: as the horizon before)** |
+
+Reading:
+- The pooled rule over-covers steady companies (84% to 96%) and under-covers volatile ones (54% to 73%) at every horizon. The scaled rule brings the
+  three thirds within a few points of each other and narrows the median range by 17% to 55%.
+- It passes the rule for revenue 1 to 3 years ahead, revenue 1 quarter ahead and profit 1 year ahead, which are now scaled.
+- Elsewhere, one third falls just under 75%, so those horizons keep the pooled rule as set:
+  - profit 2 to 4 years: the middle third, 72.5% to 74.8%;
+  - profit quarters: the middle third, 71.3% to 74.0%;
+  - revenue 4 years: the low third, 74.9%;
+  - revenue 2 quarters: the low third, 72.7%.
+- Example, TCS revenue 1 year ahead: -6% .. +11% (scaled, at the floor spread) against -9% .. +21% (pooled, Large).
+
+Width rule: a range whose top is more than 4 times its bottom is not shown. The estimate stays, with "Past estimates this far ahead missed by too much
+for a useful range.", and every later horizon of the block has no range either. How often that happens, counted on the latest reports of the 1,149
+companies (the rule in use per horizon, size bucket as on the page):
+
+| Kind | Freq | h | Method | Range shown | Too wide (no range) | % too wide | No range, other reason |
+|---|---|---:|---|---:|---:|---:|---:|
+| profit | annual | 1 | scaled | 549 | 290 | 35% | 96 |
+| profit | annual | 2 | pooled | 186 | 653 | 78% | 96 |
+| profit | annual | 3 | pooled | 79 | 760 | 91% | 96 |
+| profit | annual | 4 | pooled | 0 | 839 | 100% | 96 |
+| profit | annual | 5 | pooled | 0 | 839 | 100% | 96 |
+| profit | quarterly | 1 | pooled | 209 | 557 | 73% | 95 |
+| profit | quarterly | 2 | pooled | 82 | 685 | 89% | 94 |
+| profit | quarterly | 3 | pooled | 82 | 682 | 89% | 97 |
+| profit | quarterly | 4 | pooled | 82 | 682 | 89% | 97 |
+| revenue | annual | 1 | scaled | 848 | 84 | 9% | 0 |
+| revenue | annual | 2 | scaled | 753 | 179 | 19% | 0 |
+| revenue | annual | 3 | scaled | 548 | 384 | 41% | 0 |
+| revenue | annual | 4 | pooled | 0 | 932 | 100% | 0 |
+| revenue | annual | 5 | pooled | 0 | 932 | 100% | 0 |
+| revenue | quarterly | 1 | scaled | 755 | 101 | 12% | 5 |
+| revenue | quarterly | 2 | pooled | 756 | 101 | 12% | 4 |
+| revenue | quarterly | 3 | pooled | 757 | 100 | 12% | 4 |
+| revenue | quarterly | 4 | pooled | 756 | 99 | 12% | 6 |
+
+So four and five years ahead no range is shown at all (the pooled ranges there run from about x9 to x19), and most profit ranges beyond one year are
+not shown. The flat profit estimate ran below later results for Large companies three years ahead, so their pooled range lies above the estimate
+(TCS FY29: 49,210, range 50,841 .. 168,481).
+
+Samples (crore; scaled ranges use the company's spread, shown after the bar):
+```
+TCS (Large)
+  revenue annual: FY27 285,880 [267,568..317,822] scaled; FY29 326,359 [286,059..568,066] scaled; FY31 370,620 no range (too wide) | spread 10.5% (floor; own 5.1%)
+  revenue quarterly: Dec 2026 73,018 [70,339..81,173] scaled | spread 5.2% (floor)
+  profit annual: FY27 49,210 [46,235..65,760] scaled; FY29 49,210 [50,841..168,481] pooled; FY31 no range (too wide)
+  profit quarterly: Dec 2026 13,890 [10,377..24,759] pooled
+RELIANCE (Large)
+  revenue annual: FY27 1,132,432 [1,005,153..1,370,437] scaled; FY29 1,257,154 [991,512..3,411,138] scaled; FY31 no range (too wide) | spread 19.0% (own)
+  revenue quarterly: Dec 2026 340,509 [323,060..395,230] scaled | spread 7.3% (own)
+  profit annual: FY27 80,775 [75,892..107,940] scaled; FY29 80,775 [83,451..276,551] pooled; FY31 no range (too wide)
+  profit quarterly: Dec 2026 21,613 [16,147..38,526] pooled
+KEI (Small)
+  revenue annual: FY27 13,614 [11,643..15,897] scaled; FY29 18,477 [12,755..34,661] scaled; FY31 no range (too wide) | spread 13.4% (own)
+  revenue quarterly: Dec 2026 3,986 [3,753..4,403] scaled | spread 5.2% (floor)
+  profit annual: FY27 918 [711..1,327] scaled; FY29 and FY31 no range (too wide)
+  profit quarterly: Dec 2026 273 no range (too wide)
+GMDCLTD (Small, volatile)
+  revenue annual: FY27 2,787 [1,839..4,208] scaled; FY29 and FY31 no range (too wide) | spread 35.7% (own)
+  revenue quarterly: Dec 2026 993 [766..1,523] scaled | spread 22.4% (own)
+  profit annual: FY27, FY29, FY31 562, no range (too wide) | spread 70.9% (own)
+  profit quarterly: Dec 2026 160, no range (too wide)
+```
+
 ## Caveats
 
 - **Survivors only.** The companies are those listed with a published report today. Companies that were delisted or failed are not in the test,

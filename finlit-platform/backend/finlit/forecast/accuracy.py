@@ -22,6 +22,15 @@ grows (each horizon starts from the pair the one before needed). A horizon whose
 Too few results. A horizon whose window holds fewer than MIN_ROWS results in all (long horizons: 5 years, 4 quarters ahead) does not fall back to older
 years: it takes the last horizon with its own range and widens it by the square root of h / that horizon in log space (scaled_from), marked not checked.
 The API pools a size bucket with fewer than MIN_ROWS rows ('All').
+
+Company-scaled ranges (lead review, 13 Dec 2026). The pooled rule gives a steady company and a volatile one the same relative width. The scaled rule
+divides each miss by the company's own spread: sd = the standard deviation of its yearly log changes (year on year; quarters: the same quarter a year
+earlier) from the values up to the origin only (backtest.yearly_sd, at least 3 changes), raised to the floor (the 25th percentile of the spreads in the
+window), or the median spread where the company has too few changes. Score = ln(actual / estimate) / (sd x sqrt(h)); the range is
+estimate x exp(q x sd x sqrt(h)), with the same window, percentile pairs, sizes and check. Both rules are checked on the newest year; per horizon the
+scaled rule is used only where it holds MIN_COVERAGE overall and MIN_TERCILE in each third of companies by spread, and its median width (top / bottom)
+is smaller. A horizon that cannot be checked keeps the rule of the horizon before (pooled at the first). The page shows no range whose top is more
+than MAX_WIDTH times its bottom.
 """
 
 from __future__ import annotations
@@ -32,6 +41,8 @@ from collections import defaultdict
 from datetime import date
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+import numpy as np
 
 from . import backtest as BT
 from . import calibrate as CAL
@@ -49,6 +60,10 @@ SIZES = ("Large", "Mid", "Small")
 ALL = "All"
 WINDOW_YEARS = 3                                            # outcome years the ranges and accuracy figures describe
 MONTHS = {m: i for i, m in enumerate(calendar.month_abbr) if m}
+POOLED, SCALED = "pooled", "scaled"
+SPREAD_FLOOR_Q = 0.25                                       # the floor of a company's spread: this percentile of all companies' spreads
+MIN_TERCILE = 75.0                                          # scaled ranges need this coverage in each spread tercile, too
+MAX_WIDTH = 4.0                                             # a range whose top is more than this many times its bottom is not shown
 
 
 @dataclass(frozen=True)
@@ -70,6 +85,9 @@ class CalRow:
     window_from: Optional[str] = None       # the outcome years the row describes, e.g. FY24 .. FY26
     window_to: Optional[str] = None
     scaled_from: Optional[int] = None       # set when the range is that horizon's range widened by sqrt(h / scaled_from)
+    method: str = "pooled"                  # 'pooled': q_lo, q_hi are of ln(actual / estimate); 'scaled': of that / (spread x sqrt(h))
+    spread_floor: Optional[float] = None    # the lowest spread a scaled range uses (25th percentile of the companies' own, in the window)
+    spread_typical: Optional[float] = None  # the spread used for a company whose own is not known (the median)
 
 
 def models_for(kind: str, freq: str) -> Tuple[Dict[str, BT.ModelFn], bool]:
@@ -142,27 +160,94 @@ def newest_year(rows: Sequence[Tuple[BT.Row, Optional[int]]]) -> Optional[int]:
     return max(full) if full else (max(counts) if counts else None)
 
 
-def _check(fit: Sequence[BT.Row], test: Sequence[BT.Row], level: int) -> Optional[dict]:
-    """Coverage of the newest year's results by the range fitted on the three years before it: {'All': %, size: %} (None where fewer than MIN_TEST
-    results), or None when not checkable (fewer than MIN_FIT rows to fit on or MIN_TEST to check)."""
-    lo, hi = QUANTILES[level]
-    bands = CAL.fit(fit, True, low=lo, high=hi)
-    cov = CAL.coverage(test, bands)
-    if len(fit) < CAL.MIN_FIT or cov["n"] < CAL.MIN_TEST:
-        return None
-    out = {ALL: cov["coverage"]}
-    for sz in SIZES:
-        c = CAL.coverage([r for r in test if r.size == sz], bands)
-        out[sz] = c["coverage"] if c["n"] >= CAL.MIN_TEST else None
+def spread_stats(rows: Sequence[BT.Row]) -> Tuple[Optional[float], Optional[float]]:
+    """(floor, typical): the 25th percentile and the median of the companies' own spreads (Row.vol), one per company and origin."""
+    seen = {(r.symbol, r.origin_end): r.vol for r in rows if r.vol is not None and r.vol > 0}
+    if not seen:
+        return None, None
+    xs = np.asarray(list(seen.values()), dtype=float)
+    return float(np.quantile(xs, SPREAD_FLOOR_Q)), float(np.median(xs))
+
+
+def spread(vol: Optional[float], floor: Optional[float], typical: Optional[float]) -> Optional[float]:
+    """The spread a range is scaled by: the company's own, raised to the floor; the typical company's when its own is not known."""
+    if vol is None or not (isinstance(vol, (int, float)) and math.isfinite(vol) and vol > 0):
+        return typical
+    return max(float(vol), floor) if floor is not None else float(vol)
+
+
+def _unit(method: str, h: int, sd: Optional[float]) -> Optional[float]:
+    """What a percentile of the score is multiplied by to give a log-ratio: 1 for pooled ranges, spread x sqrt(h) for scaled ones."""
+    if method == POOLED:
+        return 1.0
+    return sd * math.sqrt(h) if sd is not None and sd > 0 else None
+
+
+def _score(r: BT.Row, method: str, stats: Tuple[Optional[float], Optional[float]]) -> Optional[float]:
+    lr = CAL.log_ratio(r)
+    k = _unit(method, r.h, spread(r.vol, *stats)) if lr is not None else None
+    return None if k is None else lr / k   # type: ignore[operator]
+
+
+def _fit(rows: Sequence[BT.Row], method: str, stats, lo: float, hi: float) -> Dict[str, Tuple[float, float, int]]:
+    """{size: (q_lo, q_hi, n)} of the score, plus 'All'; a size with fewer than MIN_ROWS scores has none (the check then uses All), as CAL.fit."""
+    by: Dict[str, List[float]] = defaultdict(list)
+    for r in rows:
+        v = _score(r, method, stats)
+        if v is not None:
+            by[r.size].append(v)
+            by[ALL].append(v)
+    out = {}
+    for size, xs in by.items():
+        if size == ALL or len(xs) >= MIN_ROWS:
+            a, b = np.quantile(np.asarray(xs), [lo, hi])
+            out[size] = (float(a), float(b), len(xs))
     return out
 
 
-def choose_level(fit: Sequence[BT.Row], test: Sequence[BT.Row], floor: int = LEVELS[0]) -> Tuple[int, Optional[dict]]:
+def _check(fit: Sequence[BT.Row], test: Sequence[BT.Row], level: int, method: str = POOLED) -> Optional[dict]:
+    """Coverage of the newest year's results by the range fitted on the three years before it: {'All': %, size: % (None where fewer than MIN_TEST
+    results), 'terciles': [low, mid, high spread] %, 'width': median hi / lo, 'n'}, or None when not checkable (fewer than MIN_FIT rows to fit on or
+    MIN_TEST to check). A reported loss counts as outside; an estimate of zero or below has no range and is not counted. The spread terciles use the
+    same spreads for both methods (floor and typical from the rows fitted on)."""
+    lo, hi = QUANTILES[level]
+    stats = spread_stats(fit)
+    bands = _fit(fit, method, stats, lo, hi)
+    checked = []                                            # (size, spread, inside, hi / lo)
+    for r in test:
+        b = bands.get(r.size) or bands.get(ALL)
+        sd = spread(r.vol, *stats)
+        k = _unit(method, r.h, sd)
+        if b is None or k is None or not (r.estimate > 0 and math.isfinite(r.estimate)):
+            continue
+        a, z = r.estimate * math.exp(b[0] * k), r.estimate * math.exp(b[1] * k)
+        checked.append((r.size, sd, r.actual > 0 and a <= r.actual <= z, z / a))
+    if len(fit) < CAL.MIN_FIT or len(checked) < CAL.MIN_TEST:
+        return None
+
+    def cov(items) -> Optional[float]:
+        return sum(1 for x in items if x[2]) / len(items) * 100 if items else None
+    out: dict = {ALL: cov(checked), "n": len(checked), "width": float(np.median([x[3] for x in checked]))}
+    for sz in SIZES:
+        its = [x for x in checked if x[0] == sz]
+        out[sz] = cov(its) if len(its) >= CAL.MIN_TEST else None
+    sds = [x[1] for x in checked if x[1] is not None]
+    if len(sds) >= 3:
+        c1, c2 = np.quantile(np.asarray(sds), [1 / 3, 2 / 3])
+        parts = ([x for x in checked if x[1] is not None and x[1] <= c1], [x for x in checked if x[1] is not None and c1 < x[1] <= c2],
+                 [x for x in checked if x[1] is not None and x[1] > c2])
+        out["terciles"] = [cov(p) for p in parts]
+    else:
+        out["terciles"] = [None, None, None]
+    return out
+
+
+def choose_level(fit: Sequence[BT.Row], test: Sequence[BT.Row], floor: int = LEVELS[0], method: str = POOLED) -> Tuple[int, Optional[dict]]:
     """(level, coverage by size at that level, or None when not checkable). Starts at `floor` (the level the horizon before needed)."""
     result: Optional[dict] = None
     level = floor
     for level in [lv for lv in LEVELS if lv >= floor]:
-        result = _check(fit, test, level)
+        result = _check(fit, test, level, method)
         if result is None:
             return floor, None
         if result[ALL] is not None and result[ALL] >= MIN_COVERAGE:
@@ -170,12 +255,28 @@ def choose_level(fit: Sequence[BT.Row], test: Sequence[BT.Row], floor: int = LEV
     return level, result
 
 
+def scaled_wins(pooled: Optional[dict], scaled: Optional[dict]) -> Tuple[bool, str]:
+    """The adoption rule (lead review, 13 Dec 2026): scaled ranges only where the newest year's check holds MIN_COVERAGE overall and
+    MIN_TERCILE in each spread tercile, and their median width (hi / lo) is smaller than the pooled ranges'. (adopt, why)."""
+    if scaled is None or pooled is None:
+        return False, "not checkable"
+    if scaled[ALL] is None or scaled[ALL] < MIN_COVERAGE:
+        return False, f"coverage {scaled[ALL]:.1f}% under {MIN_COVERAGE:.0f}%" if scaled[ALL] is not None else "no coverage"
+    low = [t for t in scaled["terciles"] if t is None or t < MIN_TERCILE]
+    if low:
+        return False, f"a spread tercile under {MIN_TERCILE:.0f}%"
+    if not scaled["width"] < pooled["width"]:
+        return False, "not narrower"
+    return True, "holds coverage and narrower"
+
+
 def _n_ratios(rows: Sequence[BT.Row]) -> int:
     return sum(1 for r in rows if r.actual > 0 and r.estimate > 0)
 
 
-def calibrate(rows: Sequence[BT.Row]) -> List[CalRow]:
-    """Table rows for every kind, frequency, horizon and size bucket (see the module note)."""
+def calibrate(rows: Sequence[BT.Row], report: Optional[list] = None) -> List[CalRow]:
+    """Table rows for every kind, frequency, horizon and size bucket (see the module note). `report` (optional) receives the comparison of the two
+    methods per kind, frequency and horizon (docs/forecast/TEST.md)."""
     by_kf: Dict[Tuple[str, str], List[Tuple[BT.Row, Optional[int]]]] = defaultdict(list)
     for r in rows:
         if SHOWN.get((r.kind, r.freq)) == r.model:
@@ -188,7 +289,9 @@ def calibrate(rows: Sequence[BT.Row]) -> List[CalRow]:
         first = newest - WINDOW_YEARS + 1
         wf, wt = fy_label(first), fy_label(newest)
         naive_model = SHOWN[(kind, freq)] == "naive"
-        floor = LEVELS[0]
+        stats = spread_stats([r for r, fy in tagged if fy is not None and first <= fy <= newest])
+        floors = {POOLED: LEVELS[0], SCALED: LEVELS[0]}
+        method = POOLED
         base: Optional[CalRow] = None
         for h in range(1, BT.MAX_H[freq] + 1):
             hr = [(r, fy) for r, fy in tagged if r.h == h and fy is not None]
@@ -198,24 +301,39 @@ def calibrate(rows: Sequence[BT.Row]) -> List[CalRow]:
             beats_all = None if naive_model or not win else _pct(m_all.get("beat_naive"))
             if _n_ratios(win) < MIN_ROWS:
                 if base is not None:
-                    f = math.sqrt(h / base.h)
+                    f = math.sqrt(h / base.h) if base.method == POOLED else 1.0   # a scaled score already grows with sqrt(h)
                     out.append(CalRow(kind, freq, h, ALL, base.q_lo * f, base.q_hi * f, base.level, _n_ratios(win), None, mdape_all, beats_all,
-                                      False, len({r.symbol for r in win}), wf, wt, base.h))
+                                      False, len({r.symbol for r in win}), wf, wt, base.h, base.method, base.spread_floor, base.spread_typical))
                 continue
             fit = [r for r, fy in hr if first - 1 <= fy <= newest - 1]
             test = [r for r, fy in hr if fy == newest]
-            level, held = choose_level(fit, test, floor)
-            floor = level
+            got = {}
+            for mth in (POOLED, SCALED):
+                got[mth] = choose_level(fit, test, floors[mth], mth)
+                floors[mth] = got[mth][0]
+            adopt, why = scaled_wins(got[POOLED][1], got[SCALED][1])
+            if adopt:
+                method = SCALED
+            elif got[POOLED][1] is not None and got[SCALED][1] is not None:
+                method = POOLED
+            # not checkable: the method the horizon before used
+            if method == SCALED and stats[1] is None:
+                method = POOLED
+            level, held = got[method]
+            if report is not None:
+                report.append({"kind": kind, "freq": freq, "h": h, "chosen": method, "why": why,
+                               **{mth: {"level": got[mth][0], **(got[mth][1] or {})} for mth in (POOLED, SCALED)}})
             lo, hi = QUANTILES[level]
             for size in (*SIZES, ALL):
                 srs = win if size == ALL else [r for r in win if r.size == size]
-                band = CAL.quantile_band(srs, low=lo, high=hi)
-                if band is None:
+                scores = [v for v in (_score(r, method, stats) for r in srs) if v is not None]
+                if not scores:
                     continue
+                qa, qb = np.quantile(np.asarray(scores), [lo, hi])
                 m = BT.metrics(srs)
-                row = CalRow(kind, freq, h, size, band.q_low, band.q_high, level, band.n, _pct(held.get(size)) if held else None,
+                row = CalRow(kind, freq, h, size, float(qa), float(qb), level, len(scores), _pct(held.get(size)) if held else None,
                              _pct(m.get("mdape")), None if naive_model else _pct(m.get("beat_naive")), held is not None,
-                             len({r.symbol for r in srs}), wf, wt)
+                             len({r.symbol for r in srs}), wf, wt, None, method, stats[0], stats[1])
                 out.append(row)
                 if size == ALL:
                     base = row
@@ -230,11 +348,19 @@ def pick(table: Dict[Tuple[str, str, int, str], CalRow], kind: str, freq: str, h
     return table.get((kind, freq, h, ALL))
 
 
-def band(row: Optional[CalRow], estimate: float) -> Optional[Tuple[float, float]]:
-    """estimate x exp(q_lo) .. estimate x exp(q_hi); None for an estimate of zero or below, or without a row."""
+def band(row: Optional[CalRow], estimate: float, sd: Optional[float] = None) -> Optional[Tuple[float, float]]:
+    """Pooled: estimate x exp(q_lo) .. estimate x exp(q_hi). Scaled: estimate x exp(q x sd x sqrt(h)), sd the company's spread (spread()). None for
+    an estimate of zero or below, without a row, or for a scaled row without a spread."""
     if row is None or not (isinstance(estimate, (int, float)) and math.isfinite(estimate) and estimate > 0):
         return None
-    return estimate * math.exp(row.q_lo), estimate * math.exp(row.q_hi)
+    k = _unit(row.method, row.h, sd)
+    if k is None:
+        return None
+    return estimate * math.exp(row.q_lo * k), estimate * math.exp(row.q_hi * k)
+
+
+def too_wide(rg: Optional[Tuple[float, float]]) -> bool:
+    return rg is not None and rg[1] > MAX_WIDTH * rg[0]
 
 
 def sebi_sizes(symbols: Sequence[str], market_caps: Sequence[Optional[float]]) -> Dict[str, str]:

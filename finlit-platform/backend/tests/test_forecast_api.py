@@ -8,6 +8,7 @@ import re
 import pytest
 
 from finlit.forecast import accuracy as A
+from finlit.forecast import backtest as BT
 from finlit.forecast import service as SV
 from test_auth import anon, app, signed_in  # noqa: F401  (fixtures and helpers)
 from test_forecast_backtest import payload
@@ -21,9 +22,9 @@ BANNED = re.compile(r"\b(buy|sell|hold|target|best|will grow|recommend\w*|guaran
 
 
 def row(kind, freq, h, size="All", q_lo=-0.2, q_hi=0.3, level=80, n=500, coverage=81.0, mdape=12.0, beats=58.0, checked=True, companies=700,
-        scaled_from=None):
+        scaled_from=None, method="pooled", floor=None, typical=None):
     wf, wt = ("FY24", "FY26") if freq == "annual" else ("FY25", "FY27")
-    return A.CalRow(kind, freq, h, size, q_lo, q_hi, level, n, coverage, mdape, beats, checked, companies, wf, wt, scaled_from)
+    return A.CalRow(kind, freq, h, size, q_lo, q_hi, level, n, coverage, mdape, beats, checked, companies, wf, wt, scaled_from, method, floor, typical)
 
 
 def fake_table(**over):
@@ -81,8 +82,10 @@ def test_response_with_a_calibration_pins_the_numbers():
     assert [p["value"] for p in ra["points"]] == [176.82, 193.77, 211.95, 231.43, 252.25]       # median of drift, damped trend and Theta
     p1 = ra["points"][0]
     assert p1["lo"] == pytest.approx(176.82 * math.exp(-0.1), abs=0.01) and p1["hi"] == pytest.approx(176.82 * math.exp(0.2), abs=0.01)   # Large row
-    assert p1["percentiles"] == [10.0, 90.0] and p1["rangeChecked"] and p1["rangeReason"] is None
-    assert ra["accuracy"][0] == {"h": 1, "n": 120, "companies": 90, "sizeUsed": "Large", "window": {"from": "FY24", "to": "FY26"}, "scaledFrom": None,
+    assert p1["percentiles"] == [10.0, 90.0] and p1["rangeChecked"] and p1["rangeReason"] is None and p1["rangeMethod"] == "pooled"
+    assert ra["spread"] is None                                                  # no scaled range in this block
+    assert ra["accuracy"][0] == {"h": 1, "n": 120, "companies": 90, "sizeUsed": "Large", "method": "pooled",
+                                 "window": {"from": "FY24", "to": "FY26"}, "scaledFrom": None,
                                  "mdape": 12.0, "coverage": 81.0, "beatsNaivePct": 61.0, "rangeChecked": True, "reason": None}
     assert ra["rangeWindow"] == {"from": "FY24", "to": "FY26", "text": "Ranges come from how estimates missed in FY24 to FY26 results."}
     assert r["kinds"]["revenue"]["quarterly"]["rangeWindow"]["text"] == "Ranges come from how estimates missed in FY25 to FY27 results."
@@ -166,6 +169,59 @@ def test_a_range_scaled_from_a_shorter_horizon_says_so():
     assert a5["scaledFrom"] == 4 and a5["n"] == 12 and a5["reason"].startswith("Coverage: Too few results 5 years ahead")
 
 
+def scaled_table(q=0.5, floor=0.01, typical=0.15):
+    t = fake_table()
+    for h in range(1, 6):
+        t[("profit", "annual", h, "All")] = row("profit", "annual", h, q_lo=-q, q_hi=q, method="scaled", floor=floor, typical=typical, beats=None)
+        del t[("profit", "annual", h, "Large")]
+    return t
+
+
+def test_a_steady_company_gets_a_narrower_scaled_range_than_a_volatile_one_with_the_same_estimate():
+    steady, volatile = [100, 105, 108, 115, 118, 125], [100, 80, 110, 90, 120, 125]
+    got = {}
+    for name, prof in (("steady", steady), ("volatile", volatile)):
+        b = SV.build_response(name, "consolidated", sections(prof=prof), "Large", scaled_table(), "x")["kinds"]["profit"]["annual"]
+        sd = BT.yearly_sd(prof, 1)
+        assert b["spread"]["own"] == round(sd, 4) and b["spread"]["basis"] == "own" and "spread (standard deviation)" in b["spread"]["text"]
+        p1, p3 = b["points"][0], b["points"][2]
+        assert p1["value"] == 125.0 and p1["rangeMethod"] == "scaled" and b["accuracy"][0]["method"] == "scaled"
+        assert p1["lo"] == pytest.approx(125 * math.exp(-0.5 * sd), abs=0.01) and p1["hi"] == pytest.approx(125 * math.exp(0.5 * sd), abs=0.01)
+        assert p3["hi"] == pytest.approx(125 * math.exp(0.5 * sd * math.sqrt(3)), abs=0.01)          # wider with sqrt(h)
+        got[name] = p1["hi"] / p1["lo"]
+    assert got["steady"] < got["volatile"]
+    assert not BANNED.search(json.dumps(b).lower())
+
+
+def test_the_spread_floor_and_the_typical_spread_when_too_few_changes():
+    b = SV.build_response("S", "consolidated", sections(prof=[100, 101, 102, 103, 104, 105]), "Large", scaled_table(floor=0.05), "x")
+    p = b["kinds"]["profit"]["annual"]
+    assert p["spread"]["basis"] == "floor" and p["spread"]["used"] == 0.05 and "at least 5.0%" in p["spread"]["text"]
+    assert p["points"][0]["hi"] == pytest.approx(105 * math.exp(0.5 * 0.05), abs=0.01)
+    b = SV.build_response("T", "consolidated", sections(prof=[-1, -2, 10, -3, 20, 125]), "Large", scaled_table(), "x")   # one yearly change
+    p = b["kinds"]["profit"]["annual"]
+    assert p["spread"]["basis"] == "typical" and p["spread"]["own"] is None and p["spread"]["used"] == 0.15
+    assert p["spread"]["text"].startswith("Fewer than 3 yearly changes of this company's profit")
+    assert p["points"][0]["hi"] == pytest.approx(125 * math.exp(0.5 * 0.15), abs=0.01)
+
+
+def test_a_range_whose_top_is_over_four_times_its_bottom_is_not_shown():
+    t = fake_table()
+    t[("revenue", "annual", 3, "Large")] = row("revenue", "annual", 3, "Large", q_lo=-0.7, q_hi=0.7, n=120)     # e^1.4 = 4.06
+    t[("revenue", "annual", 2, "Large")] = row("revenue", "annual", 2, "Large", q_lo=-0.69, q_hi=0.69, n=120)   # e^1.38 = 3.97
+    p = SV.build_response("ABC", "consolidated", sections(), "Large", t, "x")["kinds"]["revenue"]["annual"]["points"]
+    assert p[2]["value"] is not None and p[2]["lo"] is None and p[2]["hi"] is None and p[2]["rangeMethod"] is None
+    assert p[2]["rangeReason"] == SV.TOO_WIDE == "Past estimates this far ahead missed by too much for a useful range."
+    assert p[1]["lo"] is not None and p[1]["rangeReason"] is None
+    assert all(x["lo"] is None and x["rangeReason"] == SV.TOO_WIDE for x in p[3:])   # the 4- and 5-year ranges (narrower rows) do not come back
+    assert A.too_wide((1.0, 4.01)) and not A.too_wide((1.0, 4.0)) and not A.too_wide(None)
+    # scaled: the same row is too wide for a volatile company and fine for a steady one
+    s = SV.build_response("V", "consolidated", sections(prof=[100, 50, 120, 60, 140, 125]), "Large", scaled_table(q=1.0), "x")
+    assert s["kinds"]["profit"]["annual"]["points"][0]["rangeReason"] == SV.TOO_WIDE
+    s = SV.build_response("S", "consolidated", sections(prof=[100, 105, 108, 115, 118, 125]), "Large", scaled_table(q=1.0), "x")
+    assert s["kinds"]["profit"]["annual"]["points"][0]["lo"] is not None
+
+
 def test_a_loss_year_is_held_flat_without_a_range():
     r = SV.build_response("LOSS", "consolidated", sections(prof=[10, 11, 12, 13, 14, -5]), "Mid", fake_table(), "x")
     pa = r["kinds"]["profit"]["annual"]
@@ -201,7 +257,8 @@ async def test_forecast_is_platinum_only_and_answers(app, anon):  # noqa: F811
     assert (await plat.get("/api/forecast/RELIANCE")).json()["calibratedAt"] is None
     # rows written by a run are read at once (the cache key carries the run's stamp), and a second write replaces them, never adds to them
     rows = [A.CalRow(k, f, h, "All", -0.1, 0.2, 80, 500, 81.0, 10.0, None if (k, f) == ("profit", "annual") else 55.0, True, 300,
-                     "FY24" if f == "annual" else "FY25", "FY26" if f == "annual" else "FY27")
+                     "FY24" if f == "annual" else "FY25", "FY26" if f == "annual" else "FY27", None,
+                     "scaled" if (k, f) == ("profit", "annual") else "pooled", 0.05, 0.2)
             for (k, f) in A.SHOWN for h in range(1, (6 if f == "annual" else 5))]
     assert await J.write(store.pool, rows, store.redis) == 18
     after = (await plat.get("/api/forecast/RELIANCE")).json()
@@ -210,8 +267,15 @@ async def test_forecast_is_platinum_only_and_answers(app, anon):  # noqa: F811
     p1 = b["points"][0]
     assert p1["lo"] == pytest.approx(p1["value"] * math.exp(-0.1), abs=0.01) and b["rangeWindow"]["text"].endswith("FY24 to FY26 results.")
     assert b["accuracy"][0]["sizeUsed"] == "All" and after["kinds"]["profit"]["annual"]["note"].startswith("In past tests on 300 companies")
+    pa = after["kinds"]["profit"]["annual"]                 # a scaled row: the API scales it by the company's own spread from the stored report
+    sd = pa["spread"]["used"]
+    assert pa["accuracy"][0]["method"] == "scaled" and sd >= 0.05
+    if pa["points"][0]["lo"] is not None:
+        p0 = pa["points"][0]
+        assert p0["rangeMethod"] == "scaled" and p0["lo"] == pytest.approx(p0["value"] * math.exp(-0.1 * sd), rel=1e-4)   # sd shown to 4 places
     assert await J.write(store.pool, rows, store.redis) == 18
     table, at = await J.read(store.pool)
-    assert len(table) == 18 and at
+    pa1 = table[("profit", "annual", 1, "All")]
+    assert len(table) == 18 and at and pa1.method == "scaled" and pa1.spread_floor == 0.05
     for c in (gold, plat):
         await c.aclose()

@@ -283,7 +283,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
-    "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.6 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
+    "forecast-calibrate": "database: stored financials and the screener table only, no provider calls; measured 2.9 s of testing for 1,149 companies on a local copy (limit 15), one transaction at the end",
     "learn-docs": "database: the Learn docs written again from the package's own files and FinLit's tables (one transaction, no provider calls); measured in seconds (limit 10)",
     "ai-h2h-check": "fixed: ends in a second when the set is not due; when due, one prompt at a time 12.5 s apart, each answer cut at 75 s, so at most about 19 minutes for 13 prompts and 38 for all 26 (limit 45); each answer is kept as it comes, and a run cut short is not marked done, so the set stays due and the probe starts it again 30 minutes later",
     "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
@@ -550,7 +550,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "page first, then the oldest; resumable: a run that reaches its time cap with companies left is run again a few minutes later (probe), so every company is "
                  "built every day; a company that fails is logged with the reason and tried again (docs/STRESS.md)"),
         # Forecast v2 part 2 (13 Dec 2026, docs/forecast/API.md): the accuracy test behind the forecast page's ranges, after the night's statement load
-        # (ingest). Database only, numpy only, a few seconds of work: measured on a local copy of 1,149 companies (31,666 scored estimates) at 2.6 s of
+        # (ingest). Database only, numpy only, a few seconds of work: measured on a local copy of 1,149 companies (31,666 scored estimates) at 2.9 s of
         # testing and a 123 MB peak for the whole worker process (imports included); light, so it never holds the bulk lane. It replaces its table in
         # one transaction, and a failed run keeps the previous rows (the page keeps its ranges).
         Job("forecast-calibrate", ("forecast-calibrate",), cls="light", priority=56, max_runtime_min=15, weight_mb=250, stall_min=10,
