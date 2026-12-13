@@ -743,6 +743,11 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     return "".join(h), answer, links
 
 
+# Task #684: Bing flagged /stocks/TCS (160 characters) "Meta Description too long or too short" on 13 Dec 2026 (prompt P2); its range is about
+# 25 to 160. Company descriptions now stay at 155 or fewer, with room for a longer market cap.
+DESC_MAX_COMPANY = 155
+
+
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
     sym = symbol.upper()
     f = facts or {}
@@ -776,13 +781,13 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     if nums:
         nse = f"NSE: {f.get('nse') or sym}"
         desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, five-year growth, owners and peers, described from filings."
-        while len(desc) > 165 and len(nums) > 1:
+        while len(desc) > DESC_MAX_COMPANY and len(nums) > 1:   # the last figure goes first
             nums.pop()
             desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, growth, owners and peers, described from filings."
     else:
         desc = f"{name} ({sym}){where}: financial statements, ratios, peers, ownership and a plain-English reading of its financial health. Information only, not investment advice."
-    if len(desc) > 165:
-        desc = desc[:162].rsplit(" ", 1)[0] + "..."
+    if len(desc) > DESC_MAX_COMPANY:
+        desc = desc[:DESC_MAX_COMPANY - 3].rsplit(" ", 1)[0] + "..."
     corp: Dict[str, Any] = {"@type": "Corporation", "name": short, "legalName": f.get("legal") or name, "tickerSymbol": f"NSE:{f.get('nse') or sym}"}
     alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym)) if x and x != short]
     if alt_names:

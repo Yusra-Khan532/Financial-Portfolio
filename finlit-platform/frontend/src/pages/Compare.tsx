@@ -64,15 +64,18 @@ export function Compare() {
   const rows = data?.rows || [];
   const max = has("gold") ? 4 : 2;
   const bySym = useMemo(() => new Map(rows.map((r) => [r.symbol, r])), [rows]);
-  const ids = useMemo(() => (sp.get("c") || "").split(",").filter((s) => bySym.has(s)).slice(0, max), [sp, bySym, max]);
+  const chosen = useMemo(() => (sp.get("c") || "").split(",").filter((s) => bySym.has(s)).slice(0, max), [sp, bySym, max]);
 
-  // sensible default: Reliance against the best-scoring company in its sector
-  useEffect(() => {
-    if (!rows.length || sp.has("c")) return;   // only when the page is opened with nothing chosen; a member who clears or removes keeps their choice
-    const a = bySym.get(ids[0] || "RELIANCE") || rows[0];
+  // sensible default: Reliance against the best-scoring company in its sector, only when the page is opened with nothing chosen (a member who
+  // clears or removes keeps their choice). Shown without writing it into the address (task #683): a crawler that drew /compare saw it move to
+  // /compare?c=..., and Search Console listed hundreds of such copies. Picking or removing a company writes the address, as before.
+  const fallback = useMemo(() => {
+    if (!rows.length || sp.has("c")) return [] as string[];
+    const a = bySym.get("RELIANCE") || rows[0];
     const b = [...rows].filter((r) => r.symbol !== a.symbol && r.sector === a.sector).sort((x, y) => ((showPrism ? y.prism_final : y.market_cap) ?? 0) - ((showPrism ? x.prism_final : x.market_cap) ?? 0))[0] || rows.find((r) => r.symbol !== a.symbol);
-    if (b) setSp((p) => { const n = new URLSearchParams(p); n.set("c", [a.symbol, b.symbol].join(",")); return n; }, { replace: true });
-  }, [rows, sp, bySym, setSp]);
+    return b ? [a.symbol, b.symbol] : [];
+  }, [rows, sp, bySym, showPrism]);
+  const ids = sp.has("c") ? chosen : fallback;
 
   const picked = ids.map((s) => bySym.get(s)!).filter(Boolean);
   const setIds = (n: string[]) => setSp((p) => { const q = new URLSearchParams(p); q.set("c", n.join(",")); return q; }, { replace: true });

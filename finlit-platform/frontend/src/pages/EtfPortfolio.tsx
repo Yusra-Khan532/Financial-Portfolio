@@ -10,6 +10,7 @@
 // table's pinned heading and cap; question-style Key figures; What changed in "updates" and "filings"; phone folds.
 // Task #390 reopened (developer file 39 v4): "Where your gain or loss came from" left the page; Key figures closed until clicked; the shared bottom.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Waiting } from "../components/LoadState";   // task #660 (SW-28): a wait says when it is slow, with Retry
 import { Link, useSearchParams } from "react-router";
 import { Gate } from "../components/Gate";
 import { Icon } from "../lib/icons";
@@ -349,7 +350,7 @@ export function EtfPortfolioPage() {
           onClose={() => setAdding(false)} onSave={({ name, broker, start }) => { const id = book.accounts.add({ name, broker }, pfList); setAdding(false); setCur(id); setGoTo(id); toast(`${name} added.`); if (start === "file") setPanel("import"); }} />}
         {book.err && <p className="pfx-warn" role="alert">{book.err}</p>}
 
-        {q.isPending && silver && <div className="sp-sec" aria-busy="true"><b>Loading your ETFs…</b></div>}
+        {q.isPending && silver && <Waiting as="div" className="sp-sec" aria-busy="true"><b>Loading your ETFs…</b></Waiting>}
         {q.isError && <div className="sp-sec" role="alert"><b>Your ETFs could not be loaded</b><p>{errText(q.error)}</p><button className="btn" onClick={() => q.refetch()}>Try again</button></div>}
         {d && !d.count && <section className="sp-sec mfp-empty" aria-labelledby="etp-empty-h"><h2 id="etp-empty-h">Your ETF portfolio is empty</h2>
           <p className="sp-note">Add an ETF by its name, NSE symbol, ISIN, fund house or the index it follows, or import a broker file. {limit} ETFs fit in your plan.</p>
@@ -393,12 +394,12 @@ export function EtfPortfolioPage() {
               </Step>
             </>}
             {view === "inside" && <>
-              {ins.isPending && <p className="sp-note" aria-busy="true">Reading what sits inside your ETFs…</p>}
+              {ins.isPending && <Waiting className="sp-note" aria-busy="true">Reading what sits inside your ETFs…</Waiting>}
               {ins.isError && <p className="sp-note" role="status">What sits inside your ETFs could not be read right now. {errText(ins.error)}</p>}
               {ins.data && ins.data.count > 0 && <InsideTab d={d} ins={ins.data} rk={rk.data} kf={kf("inside", "What sits inside, from the sections above and below.")} />}
             </>}
             {view === "risk" && <>
-              {rk.isPending && <p className="sp-note" aria-busy="true">Working out the risk figures…</p>}
+              {rk.isPending && <Waiting className="sp-note" aria-busy="true">Working out the risk figures…</Waiting>}
               {rk.isError && <p className="sp-note" role="status">{errText(rk.error)}</p>}
               {rk.data && rk.data.count > 0 && <RiskTab rk={rk.data} d={d} ins={ins.data} kf={kf("risk", "What the risk adds up to, from the figures above and the sections below.")}
                 value={money.n && money.withQty === money.n ? { now: money.now, name: cur === "all" ? "All accounts" : pfName(cur) } : null} />}

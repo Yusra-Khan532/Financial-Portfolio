@@ -99,7 +99,7 @@ describe("(3) the alerts tile and section 03 count the same alerts", () => {
   it("says so in the section when the triggered alerts could not be loaded", () => {
     const d = { list: [], nNew: 0, own: 0, ready: true, failed: true, inds: { state: "none" as const, n: 0, changed: [], total: 0, week: null } };
     render(<MemoryRouter><AlertsBody d={d} /></MemoryRouter>);
-    expect(screen.getByText("Your triggered alerts could not be loaded. Try again in a moment.")).toBeTruthy();
+    expect(screen.getByText("Your triggered alerts could not be loaded.")).toBeTruthy();
     cleanup();
     render(<MemoryRouter><AlertsFolded d={d} onOpen={() => undefined} /></MemoryRouter>);
     expect(screen.getByText("Your alerts could not be loaded")).toBeTruthy();

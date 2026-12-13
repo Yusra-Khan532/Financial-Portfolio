@@ -18,6 +18,7 @@ import { GROUPS } from "../heatmapLogic";
 import { axisPrice } from "../../screener/chartPanelParts";
 import { CHART_IX, RANGES, breadth, changeOver, dm, dmy, hasOhlc, inRange, lvl, lvl0, nextSort, pct, rangeOff, sortRows, stats, tableRows, weekly, withEmas,
   type ChartIx, type LevelRow, type MBar, type Range, type TSort } from "../../../lib/fdMarket";
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 type Levels = { code: string; name: string; rows: LevelRow[]; from: string | null; to: string | null };
 type Mode = "candles" | "bars" | "line";
@@ -151,7 +152,7 @@ export function MarketBody({ rows, compact, readings }: { rows: readonly Row[]; 
           {read && <p className="fd-mk-read" aria-live="off"><b>{o.w ? `Week to ${dmy(read.t)}` : dmy(read.t)}</b>
             {read.o != null && <> <span>O {lvl(read.o)}</span> <span>H {lvl(read.h)}</span> <span>L {lvl(read.l)}</span></>} <span>C {lvl(read.c)}</span> <em className={cls(read.ch)}>{pct(read.ch)}</em></p>}
           {read && <p className="fd-mk-ema"><span><i style={{ background: EMA50 }} />50-{unit} EMA {lvl(read.e50)}</span><span><i style={{ background: EMA200 }} />200-{unit} EMA {lvl(read.e200)}</span></p>}
-          {hist.isLoading ? <p className="fd-wnone">Loading the chart…</p> : hist.isError || !shown.length ? <p className="fd-wnone">The {name} history could not be loaded. Try again in a moment.</p>
+          {hist.isLoading ? <Waiting className="fd-wnone">Loading the chart…</Waiting> : hist.isError || !shown.length ? <p className="fd-wnone">The {name} history could not be loaded. <RetryButton /></p>
             : <Chart bars={shown} mode={mode} w={o.w} height={compact ? 250 : 320} onRead={setRead} />}
           <p className="fd-mk-attr">Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™</a>
             {h?.to && <> · stored closes to {dm(h.to)}{live?.date && live.date > h.to ? `; today's level is from the exchange feed` : ""}</>}</p>

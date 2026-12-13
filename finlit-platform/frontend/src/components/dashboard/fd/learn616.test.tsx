@@ -81,7 +81,7 @@ describe("task #616 pack 13 · Learn", () => {
     expect(screen.getByText("Loading today's term…")).toBeTruthy();
     cleanup();
     show(null, "long", false, vi.fn(), true);
-    expect(screen.getByText("The glossary could not be loaded. Try again in a moment.")).toBeTruthy();
+    expect(screen.getByText("The glossary could not be loaded.")).toBeTruthy();
   });
 });
 

@@ -9,6 +9,7 @@ import { visits } from "../../../lib/recentVisits";
 import { lastCompany } from "../../../p1/gloss/GlossParts";
 import { YourBookmarks } from "../NewsBlocks";
 import { capFirst, nextFor, tiles } from "../../../lib/fdLearn";
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 const FormulaBox = lazy(() => import("../../WordOfDayPanel").then((m) => ({ default: m.FormulaBox })));   // the Word of the Day panel's own formula layout
 
@@ -52,8 +53,8 @@ function Where({ t }: { t: Term }) {
 /** The Learn card's body. */
 export function LearnBody({ g, person, explain, onExplain }: { g: Gloss; person: string; explain: boolean; onExplain: (v: boolean) => void }) {
   const t = g.term, nx = nextFor(person);
-  if (g.failed) return <><p className="fd-wnone">The glossary could not be loaded. Try again in a moment.</p><div className="fd-ft"><Link to="/glossary">Open the glossary →</Link></div></>;
-  if (!t) return <p className="fd-wnone">Loading today's term…</p>;
+  if (g.failed) return <><p className="fd-wnone">The glossary could not be loaded. <RetryButton /></p><div className="fd-ft"><Link to="/glossary">Open the glossary →</Link></div></>;
+  if (!t) return <Waiting className="fd-wnone">Loading today's term…</Waiting>;
   return (
     <div className="fd-lr">
       <h3 className="fd-lr-t"><Link to={`/glossary/${encodeURIComponent(t.id)}`} title="Open this term in the glossary">{t.term}</Link></h3>

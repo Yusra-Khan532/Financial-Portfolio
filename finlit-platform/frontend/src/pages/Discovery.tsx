@@ -11,6 +11,7 @@
 // Task #505 (the team's pack of 3 Dec 2026, dev-46): the view tabs compact once they stick and tell the page their height (D7); picking a view keeps
 //   your place (D2, with the app's route scroll, lib/keepPlace.ts); one two-sentence caution at the end (D11); the page search's words (D12).
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Waiting } from "../components/LoadState";   // task #660 (SW-28): a wait says when it is slow, with Retry
 import { Link, Navigate, useLocation } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { keepPlaceFor, keepPlacePending } from "../lib/keepPlace";
@@ -132,7 +133,7 @@ function Page() {
       <div className="dw-hb"><Find /></div>
     </div>}
     {c.d.isError ? <p className="dsc-empty" role="alert">Discover could not be loaded just now. Please try again in a moment.</p>
-      : !b ? <p className="dsc-empty" aria-busy="true">Loading Discover…</p>
+      : !b ? <Waiting className="dsc-empty" aria-busy="true">Loading Discover…</Waiting>
       : <Body />}
   </div>;
 }
