@@ -15,6 +15,13 @@
 
 export const BAR_KEEP = "data-bar-keep";
 export const BAR_AWAY = "data-bar-away";
+/** Sent on window each time the bars have been moved or put back, so a piece placed under them (lib/pinnedTable.ts, the pinned column names) can
+ *  measure again in the next frame: its own scroll handler may have run before the bars moved in the same frame (task #660, C with E). */
+export const BARS_MOVED = "finlit:bars-moved";
+/** A table's pinned column names (lib/pinnedTable.ts) while they show: on a short screen they count as the one bar under the header, as a list's
+ *  kept column names do (GS-2 "never stack more than one sticky bar"). */
+const PIN_SHOWN = "[data-pin-copy]";
+const pinShown = () => [...document.querySelectorAll<HTMLElement>(PIN_SHOWN)].some((e) => e.style.display !== "none" && e.getBoundingClientRect().height > 0);
 const SKIP = '[role="menu"], [role="tooltip"], [role="listbox"], [role="dialog"], [role="note"], [data-pin-copy], table';
 const MOVE = 10;        // px of scrolling in one direction before the bars react
 const TOP_ZONE = 80;    // near the top of the page everything shows
@@ -90,11 +97,11 @@ export function restoreBars() {
 }
 
 /** Which of these bars stay on screen for this mode and scroll direction. */
-export function keepers(mode: Exclude<Mode, null>, dir: "down" | "up", bars: Bar[]): Set<HTMLElement> {
+export function keepers(mode: Exclude<Mode, null>, dir: "down" | "up", bars: Bar[], pinned = false): Set<HTMLElement> {
   const keep = new Set<HTMLElement>();
   const top = bars.filter((b) => b.edge === "top");
   const header = top.find((b) => b.top <= 1 && !b.el.hasAttribute(BAR_KEEP));
-  let tools = top.filter((b) => b.el.hasAttribute(BAR_KEEP)).length;   // the column names a list keeps count as the one bar
+  let tools = top.filter((b) => b.el.hasAttribute(BAR_KEEP)).length + (pinned ? 1 : 0);   // the column names a list keeps (or a table's pinned ones) count as the one bar
   for (const b of bars) {
     const el = b.el;
     if (el.hasAttribute(BAR_KEEP) || busy(el)) { keep.add(el); continue; }
@@ -120,7 +127,7 @@ export function covered(): boolean {
 export function placeBars(mode: Exclude<Mode, null>, dir: "down" | "up") {
   if (covered()) return;
   restoreBars();
-  const vh = window.innerHeight, bars = findBars(), keep = keepers(mode, dir, bars);
+  const vh = window.innerHeight, bars = findBars(), keep = keepers(mode, dir, bars, pinShown());
   let line = 0, gone = false;
   for (const b of bars.filter((x) => x.edge === "top")) {
     const h = b.bottom - b.top;
@@ -147,21 +154,24 @@ export function watchBars(): () => void {
   // the mode is read on every tick: a phone can report the 980 px layout width while the page starts, with no resize after
   let lastY = window.scrollY, run = 0, dir: "down" | "up" = "up", raf = 0, mode = modeFor(window.innerWidth, window.innerHeight);
   const frame = (cb: () => void) => (typeof requestAnimationFrame === "function" ? requestAnimationFrame(cb) : (setTimeout(cb, 16) as unknown as number));
+  const moved = () => window.dispatchEvent(new Event(BARS_MOVED));
   const tick = () => {
     raf = 0;
+    const was = document.querySelector(`[${BAR_AWAY}]`) !== null;
     const y = window.scrollY, dy = y - lastY;
     lastY = y;
     const m = modeFor(window.innerWidth, window.innerHeight);
     if (m !== mode) { mode = m; dir = "up"; run = 0; restoreBars(); }
-    if (!mode) return;
-    if (y < TOP_ZONE) { if (dir !== "up" || document.querySelector(`[${BAR_AWAY}]`)) { dir = "up"; run = 0; restoreBars(); } return; }
+    if (!mode) { if (was) moved(); return; }
+    if (y < TOP_ZONE) { if (dir !== "up" || was) { dir = "up"; run = 0; restoreBars(); if (was) moved(); } return; }
     run = Math.sign(dy) === Math.sign(run) ? run + dy : dy;
     if (Math.abs(run) >= MOVE) dir = run > 0 ? "down" : "up";
     if (dir === "down" || Math.abs(run) >= MOVE) placeBars(mode, dir);   // on the way down, bars that become stuck go too
+    if (was || document.querySelector(`[${BAR_AWAY}]`)) moved();
   };
   const onScroll = () => { if (!raf) raf = frame(tick); };
-  const onResize = () => { const m = modeFor(window.innerWidth, window.innerHeight); if (m !== mode) { mode = m; dir = "up"; restoreBars(); } };
-  const onFocus = (e: FocusEvent) => { if (e.target instanceof Element && e.target.closest(`[${BAR_AWAY}]`)) { dir = "up"; restoreBars(); } };
+  const onResize = () => { const m = modeFor(window.innerWidth, window.innerHeight); if (m !== mode) { mode = m; dir = "up"; restoreBars(); moved(); } };
+  const onFocus = (e: FocusEvent) => { if (e.target instanceof Element && e.target.closest(`[${BAR_AWAY}]`)) { dir = "up"; restoreBars(); moved(); } };
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize);
   document.addEventListener("focusin", onFocus);

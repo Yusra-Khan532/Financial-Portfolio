@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BAR_AWAY, BAR_KEEP, covered, findBars, keepers, modeFor, placeBars, restoreBars, watchBars } from "./stuckBars";
+import { BARS_MOVED, BAR_AWAY, BAR_KEEP, covered, findBars, keepers, modeFor, placeBars, restoreBars, watchBars } from "./stuckBars";
 
 type Box = { el: HTMLElement; top: number; h: number; w?: number };
 let boxes: Box[] = [];
@@ -133,6 +133,36 @@ describe("task #660 (SW-33): scrolling up", () => {
     const ks = keepers("short", "up", findBars());
     expect(ks.has(head)).toBe(true);
     expect(ks.has(hub)).toBe(false);
+  });
+});
+
+describe("task #660 (C with E): the pinned column names of a table and the sliding bars work together", () => {
+  it("sideways: a table's pinned column names (lib/pinnedTable.ts) are the one bar under the header, so a tool bar does not stack on them", () => {
+    vw = 740; vh = 360;
+    const [header, fbar] = [bar("top", 0, 57), bar("fbar fb-phone", 57, 118)];
+    const copy = document.createElement("div"); copy.setAttribute("data-pin-copy", ""); copy.style.display = "block"; document.body.appendChild(copy);
+    boxes.push({ el: copy, top: 175, h: 38 });
+    expect(keepers("short", "up", findBars(), false).has(fbar)).toBe(true);     // no pinned names: the one tool bar comes back
+    placeBars("short", "up");
+    expect(header.hasAttribute(BAR_AWAY)).toBe(false);
+    expect(fbar.style.visibility).toBe("hidden");                              // the pinned names are the one bar
+    copy.style.display = "none"; placeBars("short", "up");
+    expect(fbar.hasAttribute(BAR_AWAY)).toBe(false);                           // once the table has gone, the tool bar comes back
+    copy.remove();
+  });
+  it("each time the bars move or come back, it says so, so the pinned column names measure again under them", () => {
+    bar("top", 0, 57); bar("ma-hub", 57, 51);
+    let y = 0, n = 0;
+    Object.defineProperty(window, "scrollY", { configurable: true, get: () => y });
+    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => { cb(0); return 0; });
+    const count = () => { n++; };
+    window.addEventListener(BARS_MOVED, count);
+    const stop = watchBars();
+    const to = (v: number) => { y = v; window.dispatchEvent(new Event("scroll")); };
+    to(300); expect(n).toBe(1);         // the hub slid away
+    to(270); expect(n).toBe(2);         // it came back
+    to(40); expect(n).toBe(2);          // nothing was away near the top: no news
+    stop(); raf.mockRestore(); window.removeEventListener(BARS_MOVED, count);
   });
 });
 
