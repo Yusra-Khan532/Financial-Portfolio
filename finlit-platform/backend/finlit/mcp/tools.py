@@ -519,13 +519,14 @@ def build_tools() -> List[Tool]:
     lim = lambda default, hi, text="How many to return": {"type": "integer", "minimum": 1, "maximum": hi, "default": default, "description": text}  # noqa: E731
     sym = {"symbol": _sym_prop()}
     return [
-        Tool("search_stocks", "Search companies", "Find listed Indian companies by name or symbol. Returns symbol, name and BSE code. Use this first when you only know a company name.",
+        Tool("search_stocks", "Search companies", "Find listed Indian companies by name or symbol. Returns symbol, name and BSE code.",
              {"query": {"type": "string", "maxLength": 60, "description": "Part of a company name, or an NSE/BSE symbol"}, "limit": lim(10, 25)}, search_stocks, ["query"]),
         Tool("get_stock_quote", "Stock quote", "Latest price, day change, day range, 52-week range, volume and market cap of one company, with the time of the price.", sym, get_stock_quote, ["symbol"]),
         Tool("get_batch_quotes", "Quotes for several stocks", f"Latest prices for up to {MAX_BATCH} companies in one call. A company without data comes back with an error text and no price.",
              {"symbols": {"type": "array", "items": _sym_prop(), "minItems": 1, "maxItems": MAX_BATCH, "description": f"Up to {MAX_BATCH} NSE symbols"}}, get_batch_quotes, ["symbols"]),
         Tool("get_company_profile", "Company profile", "Name, sector, industry, website, employees, market capitalisation and business description of one company.", sym, get_company_profile, ["symbol"]),
-        Tool("get_financials", "Financial statements", "Profit and loss, balance sheet and cash flow rows for one company, quarterly or annual (the quarterly view has the profit and loss only). Amounts in crore rupees.",
+        Tool("get_financials", "Financial statements", "Profit and loss, balance sheet and cash flow rows for one company, annual or quarterly, in crore rupees. The quarterly view is the profit and loss of the latest "
+             "quarters: revenue, expenses, operating profit, net profit and EPS for each quarter, with the quarter-end date (balance sheet and cash flow are annual only).",
              {**sym, "period": {"type": "string", "enum": ["quarterly", "annual"], "default": "annual", "description": "quarterly or annual"},
               "limit": lim(8, 20, "How many of the latest periods to return")}, get_financials, ["symbol"]),
         Tool("get_ratios", "Financial ratios", "Margins, returns (ROE, ROCE) and the other ratios the FinLit website shows to a visitor, with the period each one is for, plus a short history.", sym, get_ratios, ["symbol"]),
@@ -534,7 +535,8 @@ def build_tools() -> List[Tool]:
              {**sym, "days": {"type": "integer", "minimum": 5, "maximum": 1825, "default": 90, "description": "How many calendar days back, up to 1825"},
               "interval": {"type": "string", "enum": ["daily", "weekly"], "default": "daily", "description": "daily or weekly"}}, get_price_history, ["symbol"]),
         Tool("get_finlit_score", "FinLit Prism score", "FinLit Prism, FinLit's only company score (0 to 100, with its label and four parts), where the caller's plan has it. Otherwise it says the score needs a plan with FinLit Prism.", sym, get_finlit_score, ["symbol"]),
-        Tool("get_quarter_results", "Quarter results", "Companies that announced results for a quarter or on a date, with status. Figures such as growth are withheld, as on the free website.",
+        Tool("get_quarter_results", "Quarter results", "Which companies announced results for a quarter or on a date, with each announcement's status: a list of announcements, without the "
+             "companies' figures. Growth figures are withheld, as on the free website.",
              {"quarter": {"type": "string", "pattern": r"^\d{4}-(03|06|09|12)$", "maxLength": 7, "description": "Quarter-end month, for example 2026-09"},
               "date": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$", "maxLength": 10, "description": "Announcement date, YYYY-MM-DD"},
               "sector": {"type": "string", "maxLength": 80, "description": "Sector name, for example Banks"},
@@ -556,13 +558,13 @@ def build_tools() -> List[Tool]:
              get_fii_dii_flows),
         Tool("get_ipo_calendar", "IPO calendar", "Upcoming, open, closed and listed public issues with price band, dates and issue size.",
              {"status": {"type": "string", "enum": ["upcoming", "open", "closed", "listed", "all"], "default": "all", "description": "Which issues"}, "limit": lim(20, 50)}, get_ipo_calendar),
-        Tool("get_bulk_block_deals", "Bulk and block deals", "NSE's bulk, block and short-selling deals: one share's deals (give symbol), or the largest deals in the market over the last N days. Each trade counted once.",
+        Tool("get_bulk_block_deals", "Bulk and block deals", "NSE's bulk, block and short-selling deals: one share's deals (when a symbol is given), or the largest deals in the market over the last N days. Each trade counted once.",
              {"symbol": _sym_prop(" (optional)"), "days": {"type": "integer", "minimum": 1, "maximum": 365, "default": 7, "description": "Period for the market-wide list"},
               "kind": {"type": "string", "enum": ["all", "bulk", "block", "short"], "default": "all", "description": "Which deals"}, "limit": lim(20, 50)}, get_bulk_block_deals),
         Tool("search_funds", "Search mutual funds", "Find mutual fund schemes by name. Returns code, fund house, category, NAV and returns.",
              {"query": {"type": "string", "maxLength": 60, "description": "Part of a scheme name"}, "limit": lim(10, 25)}, search_funds, ["query"]),
-        Tool("get_fund_details", "Mutual fund details", "One scheme in full: NAV, returns, fees, size, and the facts FinLit shows. Use the code from search_funds.",
-             {"code": {"type": "integer", "minimum": 1, "maximum": 9999999, "description": "AMFI scheme code from search_funds"}}, get_fund_details, ["code"]),
+        Tool("get_fund_details", "Mutual fund details", "One mutual fund scheme in full, by its AMFI scheme code: NAV, returns, fees, size, and the facts FinLit shows.",
+             {"code": {"type": "integer", "minimum": 1, "maximum": 9999999, "description": "AMFI scheme code (a whole number)"}}, get_fund_details, ["code"]),
         Tool("list_etfs", "List ETFs", "Exchange-traded funds listed on NSE with price, NAV, premium and returns.",
              {"query": {"type": "string", "maxLength": 60, "description": "Part of an ETF name or symbol"}, "limit": lim(20, 50)}, list_etfs),
         Tool("get_etf", "ETF details", "One ETF in full: price, NAV, premium or discount, returns, risk figures and recent history.", sym, get_etf, ["symbol"]),

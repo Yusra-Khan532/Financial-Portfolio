@@ -15,9 +15,11 @@ SERVER_VERSION = "1.0.0"
 MAX_BATCH = 20
 
 PARSE_ERROR, INVALID_REQUEST, METHOD_NOT_FOUND, INVALID_PARAMS, INTERNAL_ERROR = -32700, -32600, -32601, -32602, -32603
-INSTRUCTIONS = ("Read-only Indian stock market data from FinLit Ventures (company filings and market prices). Use the tools for every number; "
-                "figures that are missing are returned as null and must be reported as missing. Each result carries source, asOf and a disclaimer: "
-                "it describes the company's financial health from its filings and prices and is not a recommendation.")
+# Says what the server is and what its results hold, never how to behave (task #719: Claude's connector directory asks that a server's
+# descriptions do not steer the model; the tool descriptions in tools.py follow the same rule, and tests/test_mcp_describe_719.py checks both).
+INSTRUCTIONS = ("Read-only Indian stock market data from FinLit Ventures (company filings and market prices). Every figure in a result comes from "
+                "FinLit's research database; a figure that is missing is returned as null, never estimated. Each result carries source, asOf and a "
+                "disclaimer: it describes the company's financial health from its filings and prices and is not a recommendation.")
 
 
 class RpcError(Exception):
