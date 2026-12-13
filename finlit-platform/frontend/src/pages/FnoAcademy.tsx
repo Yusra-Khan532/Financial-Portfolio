@@ -12,7 +12,7 @@ import { GreeksExplorer, IvSolver } from "../components/academy/GreeksExplorer";
 import { PayoffWidget } from "../components/academy/PayoffWidget";
 import { Quiz } from "../components/academy/Quiz";
 import { LESSONS, MODULES, TOOLS, findLesson, findTool } from "../content/academy";
-import { RISK_LINE, type Block, type Module, type Widget } from "../content/academy/types";
+import { RISK_LINE, TOOL_RISK_LINE, type Block, type Module, type Widget } from "../content/academy/types";
 import { SRC } from "../content/academy/sources";
 import { continueAt, isDone, moduleProgress, overallProgress, scores, setDone, setLast } from "../lib/academy";
 import { useAuthMaybe } from "../lib/auth";
@@ -205,6 +205,7 @@ function ToolView({ id }: { id: string }) {
       <PageHeader titleVariant="read" learn={false} title={t.title} description={t.line}
         back={<nav className="fa-crumbs" aria-label="Breadcrumb"><Link to={BASE}>F&O Academy</Link><span aria-hidden="true">›</span><span>Practice tools</span></nav>} />
       <div className="fa-toolpage">
+        {t.about.map((x) => <p key={x} className="fa-tool-about">{x}</p>)}{/* task #665: what goes in and what comes out, the same words the crawler page carries */}
         {id === "payoff-diagram" && <>
           <label className="fa-field fa-pick" htmlFor="fa-structure"><span>Structure</span>
             <select id="fa-structure" className="ui-input" value={s} onChange={(e) => setS(e.target.value as StructureId)}>{STRUCTURES.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
@@ -214,7 +215,7 @@ function ToolView({ id }: { id: string }) {
         {id === "greeks-explorer" && <><GreeksExplorer /><IvSolver /></>}
         {id === "costs-calculator" && <CostsCalculator />}
         {lesson && <p className="fa-live">Explained in lesson {lesson.module.n}.{lesson.module.lessons.indexOf(lesson.lesson) + 1}: <Link to={`${BASE}/${lesson.lesson.id}`}>{lesson.lesson.title}</Link></p>}
-        <p className="fa-risk" role="note">{RISK_LINE}</p>
+        <p className="fa-risk" role="note">{TOOL_RISK_LINE}</p>
       </div>
     </>
   );

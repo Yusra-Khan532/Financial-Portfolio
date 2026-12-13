@@ -69,6 +69,7 @@
 .fa-example ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-variant-numeric: tabular-nums; }
 .fa-ex-r { margin: 10px 0 0; font-weight: var(--ui-fw-semibold); }
 .fa-live { margin: 0; font-size: var(--fs-14); }
+.fa-tool-about { margin: 0; max-width: 72ch; font-size: var(--fs-14); color: var(--text); }   /* task #665: what a practice tool takes and gives */
 .fa-sources ul { margin: 0; padding-left: 18px; font-size: var(--fs-13); display: flex; flex-direction: column; gap: 4px; }
 .fa-done { display: flex; gap: 10px; }
 .fa-risk { margin: 0; padding: 12px 14px; border-radius: var(--r-ctl); border: 1px solid color-mix(in srgb, var(--loss) 40%, var(--border)); background: color-mix(in srgb, var(--loss) 8%, transparent); font-size: var(--fs-14); }
