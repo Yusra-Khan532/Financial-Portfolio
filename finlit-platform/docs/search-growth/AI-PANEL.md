@@ -186,6 +186,24 @@
 - **Also seen:** Gemini built interactive calculators for Q44 (XIRR) and Q46 (reverse DCF), and Claude did for Q41 (DCF) and Q46. For calculator questions, the assistants now compete with the calculator pages.
 - **Resume point:** Perplexity from Q9 ("Free fundamental analysis tools for Indian stocks"), adding rows from A340, once its limit resets. Copilot all questions once the founder clears its check. Meta AI skipped. Then the Summary tab and a new report.
 
+**Dec 2026, part 3 (the founder's progress report of 13 Dec 2026, 17:10 IST; the counts below are the report's and the sheet's Summary tab, not recounted from the rows).** The sheet now has rows to 369: Perplexity Q9 to Q18 (rows 340 to 349) and Microsoft Copilot Q1 to Q20 (rows 350 to 369).
+- **Stopped by daily limits:**
+  - Perplexity at Q19: "You've reached your free search limit. Your access will reset in a few hours."
+  - Copilot after Q20: "You've reached your daily limit. Get more usage now or check back at 5:30 AM." It asked for no human check this time.
+  - Meta AI skipped, as before.
+- **Copilot ran with personalization on.** It is signed in to a personal Microsoft account, and its chat list shows the panel chats of 27–28 Nov, so earlier chats may have shaped rows 350 to 369. The rest of Copilot runs with personalization off, and next month's panel runs Copilot that way from the start.
+- **FinLit, the fixed 60, per place so far (answers / named / cited):**
+  - AI Overview 60 / 1 / 1
+  - AI Mode 60 / 1 / 1
+  - ChatGPT 60 / 1 / 2
+  - Gemini 60 / 1 / 1
+  - Claude 60 / 1 / 0 (from a saved skill; not counted)
+  - Copilot 20 / 1 / 1
+  - Perplexity 18 / 2 / 2
+- **The first category answers that name FinLit:** Perplexity named FinLit first and cited finlitventures.com for Q10 and Q12 ("Which website shows the financial health of Indian companies?"). Until now, Q1 to Q19 had named FinLit in none of 103 answers.
+- **Copilot's Q20 ("What is FinLit Ventures?")** named and cited FinLit, but also cited pages about a different company with a similar name, Finlight Ventures Private Limited. The site's Organization data already says FinLit is not connected with companies of a similar name (task #686); next month's panel shows whether the mix-up stays.
+- **Resume point:** Perplexity from Q19, then Q20 and X1 to X6; Copilot from Q21, with personalization off; both from row 370. Then the Summary tab, the FINAL REPORT, and P10's last rows.
+
 Copy this table for each month (60 questions × 7 places = 420 rows; a spreadsheet is easier, with the same columns).
 
 | Date | Q# | Place | Named (Y/N) | Position | Cited (Y/N) | Competitors named | Outside pages cited | Notes |
@@ -198,3 +216,4 @@ Copy this table for each month (60 questions × 7 places = 420 rows; a spreadshe
 | Nov 2026 (baseline) | not run yet | | | | |
 | Dec 2026 (baseline), part 1, 13 Dec: AI Overview, AI Mode, ChatGPT done; Gemini Q1–4 | 3 of 184 (Q20 only, in each finished place) | 4 of 184 (Q20 ×3; ChatGPT Q10 cited /documents) | 0 of 63 (Q1–19 and Gemini Q1–4) | Screener.in 45, Tickertape 39, Trendlyne 39, NSE 36, Finology Ticker 27, BSE 26, Tijori 23, StockEdge 21, TradingView 18, Value Research 17 | the founder's sheet, Summary tab: top 30 cited pages (screener.in, trendlyne.com, tickertape.in, ticker.finology.in, stockedge.com, tijorifinance.com …) |
 | Dec 2026 (baseline), parts 1 and 2, 13 Dec: AI Overview, AI Mode, ChatGPT, Gemini, Claude done; Perplexity Q1–8; Copilot and Meta AI not run | 5 of 308 (Q20 in each finished place; Claude's from a saved skill, not counted: 4) | 5 of 308 (Q20 ×4; ChatGPT Q10) | 0 of 103 (Q1–19) | Screener.in 77, Trendlyne 68, Tickertape 67, NSE 58, BSE 44, Tijori 43, StockEdge 42, Finology Ticker 41, TradingView 34, Value Research 28 (Q1–20 and X1) | myplexus.com, drishti.manasija.in, wealthgamma.com, futurecaps.com, strike.money (part 2 above); the comparison pages of tapetide.com, multibagg.ai and sharpely.in (evidence for M3) |
+| Dec 2026 (baseline), parts 1 to 3, 13 Dec (17:10 IST): AI Overview, AI Mode, ChatGPT, Gemini, Claude done; Perplexity Q1–18; Copilot Q1–20 (personalization on); Meta AI not run | 8 of 338 (Q20 in each place, Perplexity Q10 and Q12; Claude's from a saved skill, not counted: 7) | 8 of 338 (Q20 ×5, ChatGPT Q10, Perplexity Q10 and Q12) | 2 of 132 (Q1–19: Perplexity Q10 and Q12) | not recounted (a progress report) | P10's tab "Outreach Dec 2026" (40 pages, FinLit on none) |

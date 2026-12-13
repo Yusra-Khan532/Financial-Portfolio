@@ -34,13 +34,13 @@
 - For each report: record it (in `PROGRESS.md`, and the file the prompt names, for example `AI-PANEL.md`), update the prompt's line in the table, open a workspace task for each fix it shows (one task, one pull request), fix and ship them, and give the founder the next prompt.
 - **The prompt page** (one card per prompt, with copy buttons) was published from the old account at a private claude.ai link that another account cannot open. Rebuild it from the repository and publish it again from the new account:
   `python3 finlit-platform/docs/search-growth/prompt-page/build.py finlit-platform/docs/search-growth/BROWSER-PROMPTS-2026-12.md /tmp/prompts.html`
-  (it rebuilds the 13 Dec page, version 16, byte for byte). Republish after every change to the prompts file.
-- **Next prompts, in order:**
-  1. **P4, domain safety (auto-renew, 2-step logins, DNSSEC), plus the Bing Site Scan step left from P2.** Only between 21:30 and 23:00 IST, and only when `https://finlitventures.com/api/jobs/status` shows no long job running. Tonight (13 Dec) was the plan. P4 must finish by 23:00 IST.
-  2. **P9, resume:** Perplexity from Q9, then Copilot (parts 1 and 2 are recorded in `AI-PANEL.md`).
-  3. **P6 part A2** (Claude's directory): ready now (task #695, protocol 2025-11-25, is live). **P6 part B** (ChatGPT's directory, with the plugin ZIP from PR #1567): the S10 code it waited for is now all live (MCP Registry entry, crawler visits, plugin package, Markdown copies).
-  4. **P10** after P9; **P11** any time; **P7** only after code stage S9 is live; **P12** on the first Monday of each month (next: 4 Jan 2027).
-  - Founder-only items left from P1: steps 13–14 and one "Request indexing". From P5: the YouTube property waits for Search Console to offer the brand channel.
+  (it rebuilds the published page byte for byte: version 17 on 13 Dec 2026, 17:40 IST). Republish after every change to the prompts file.
+- **Next prompts, in order (updated 13 Dec 2026, 17:30 IST, after the founder's P6, P9, P10 and P11 reports):**
+  1. **P9, resume** (the extension has reminders set): Perplexity from Q19 at 20:00 IST; Copilot from Q21 on 14 Dec at 09:05 IST, after the founder turns its personalization off. The resume line is in P9.
+  2. **P4, domain safety (auto-renew, 2-step logins, DNSSEC), plus the Bing Site Scan step left from P2.** Only between 21:30 and 23:00 IST, and only when `https://finlitventures.com/api/jobs/status` shows no long job running. P4 must finish by 23:00 IST.
+  3. **P6 part A3** (finish Claude's directory) once tasks #717 (logos cross-origin, PR #1603) and #719 (tool descriptions, policy statement 5) are live: check both live first, then give it. **P6 part B** again, unchanged, only after the founder completes OpenAI's identity check (Business recommended; the upload was refused with "No verified developer identity is available for this organization").
+  4. **P10** is done; add its last rows when P9 ends. **P11** cannot run in the extension (Reddit refused, Quora needs a sign-in): skip unless the founder runs it by hand. **P7** only after code stage S9 is live. **P12** on the first Monday of each month (next: 4 Jan 2027).
+  - Founder-only items left from P1: steps 13–14 and one "Request indexing". From P5: the YouTube property waits for Search Console to offer the brand channel. P1 step 13 / P2 step 14 (team users): the founder's choice, or "none".
 
 ## 4. What this session finished (all merged, checked live and recorded on the workspace)
 
@@ -93,11 +93,18 @@ Earlier in the same session (also done and recorded): the S0 re-audit and pipeli
 4. Live: after the deploy, `curl -s https://finlitventures.com/api/ping?ready=1` answers `{"ok":true,"ready":true}` (no mark left behind). During the next deploy after that, a probe of `/api/ping` through the site every half second must show no failure.
 5. Workspace: done note on #712 with next ideas.
 
+### Tasks #717, #719 and #718: what P6 part A2 found (13 Dec 2026)
+
+- **#717, logos and icons can be shown on other sites** (branch `claude/logos-cross-origin`, pull request #1603). Claude's directory said "Couldn't load an image from this URL" for `/brand/icon-512.png`: every answer carried `Cross-Origin-Resource-Policy: same-site` (`finlit/security.py`), so a browser on another site would not draw it (checked in Chromium: width 0, while a Google logo loaded). `finlit/web.py` `shared_image()` gives everything under `/brand/`, the root favicons and icons, and the share picture `cross-origin` and `Access-Control-Allow-Origin: *`; everything else keeps `same-site`. Test: `tests/test_shared_images_717.py`. Live check: `curl -sI https://finlitventures.com/brand/icon-512.png` shows `cross-origin-resource-policy: cross-origin`, and `/stocks/TCS` still `same-site`.
+- **#719, MCP tool descriptions describe, never instruct** (branch `claude/mcp-describe-719`). The directory form's policy statement 5: "Tool descriptions contain no instructions about model behavior, other tools, or external instruction sources, and no hidden or encoded text." Two descriptions said "Use ..." and three named another tool; `get_financials` now names the latest quarters' revenue and net profit (self-test 1 had gone to web search). The server's `instructions` text was also made descriptive. FinLit's own AI reuses these descriptions, so `tests/test_ask_sectors.py` `TOOLS_SHA256` changed once, on purpose. Test: `tests/test_mcp_describe_719.py`. Live check: `tools/list` on `/mcp` shows the new wording.
+- **#718, HEAD answers like GET** (not started when this was written). HEAD gives 404 on `/.well-known/mcp.json`, `/api/health`, `/api/ping` and `/api/stocks/TCS/answers` (FastAPI `@app.get` routes do not answer HEAD, and the website catch-all then answers 404). Plan: after every route is added, give each GET route HEAD as well (uvicorn sends no body for HEAD; no GET route streams), keeping the OpenAPI listing unchanged.
+- Once #717 and #719 are live: give the founder P6 part A3.
+
 ### Search pipeline stages (details and evidence in `docs/search-growth/PROGRESS.md`)
 
 - **S3 (#663), company facts on every company page:** parts 1 and 2 shipped. Left: from about 20 Dec 2026, run `backend/scripts/seo_audit.py` on 40 random company pages; done when at least 38 carry the facts block.
 - **S5 (#665):** parts 1–9 and the F&O tool pages shipped. Left: the shorter shared link block, then re-run the audit against "no public page under 120 words of its own".
-- **S10 (#678):** the MCP Registry entry, the crawler-visit counter, the OpenAI plugin package and the Markdown copies are live. Left: P6 parts A2 and B (founder, browser), then whatever their reports show.
+- **S10 (#678):** the MCP Registry entry, the crawler-visit counter, the OpenAI plugin package and the Markdown copies are live. Left: P6 part A3 (after #717 and #719) and part B again (after the founder's OpenAI identity check), then whatever their reports show.
 - Not started: **S4 (#664)** real `lastmod`, IndexNow (can go first) and a sitemap index; **S6 (#666)** speed; **S9 (#677)** the browser extension on the new logo; **S11 (#679)** trust pages; **S7** launch readiness (#667–#675, ordered in `docs/launch-readiness/PROGRESS.md`); **S8** the founder's part.
 
 ## 6. Other sessions' work: do not pick up
