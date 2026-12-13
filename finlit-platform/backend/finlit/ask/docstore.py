@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import date
 from typing import Any, Dict, List, Optional
 
@@ -112,6 +113,18 @@ async def get_pages(store: Any, link: str) -> Optional[List[str]]:
     return [str(p) for p in pages] if isinstance(pages, list) and pages else None
 
 
+def pg_text(text: Any) -> str:
+    """Text PostgreSQL's jsonb accepts. Task #560 (13 Dec 2026): 6 filings failed with "the text could not be kept (database)": a PDF's text can
+    hold a NUL or a lone UTF-16 surrogate (half of a pair, from a broken font map), and jsonb refuses both (the whole document was lost). A NUL is
+    dropped and a lone surrogate becomes U+FFFD; every other character, valid pairs included, is kept as it was."""
+    if not isinstance(text, str):
+        return ""
+    return _BAD.sub(lambda m: "" if m.group() == "\x00" else "\ufffd", text)
+
+
+_BAD = re.compile("[\x00\ud800-\udfff]")
+
+
 async def put_pages(store: Any, link: str, symbol: str, kind: str, title: Optional[str], filed: Any, pages: List[str]) -> bool:
     """Keeps the text of a document read just now. Task #560: the older documents of the same kind and company stay (task #254 removed them), so
     FinLit AI can read every quarter of the history; the prune removes what is older than HISTORY_DAYS. False (logged) when it could not be kept;
@@ -119,6 +132,7 @@ async def put_pages(store: Any, link: str, symbol: str, kind: str, title: Option
     if store is None or not link or not any(isinstance(p, str) and p.strip() for p in pages or []):
         return False                  # a failed or empty parse is never kept, so the next question downloads the file again
     sym, day = (symbol or "").upper(), _day(filed)
+    pages = [pg_text(p) for p in pages]
     try:
         async with store.pool.acquire() as conn:
             await conn.execute(
