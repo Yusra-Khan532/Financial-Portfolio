@@ -25,7 +25,12 @@ from .report_format import day_text
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
 SITE_NAME = "FinLit Ventures"
-OG_IMAGE = "/og-finlit-1200x630.png"
+# The share picture and the publisher logo are the 6 Dec 2026 logo pack's (task #553), since search pipeline stage S1 (task #661, 13 Dec 2026): the share
+# picture is made from the pack's lockup by frontend/scripts/make-share-images.py under a new name (the 28 Nov one was og-finlit-1200x630.png), and the
+# publisher logo is the pack's own lockup PNG, 1212 x 367, the same file the e-mails use.
+OG_IMAGE = "/brand/finlit-share-1200x630.png"
+PUBLISHER_LOGO = "/brand/finlit-lockup-light@1x.png"
+OG_IMAGE_ALT = "The FinLit Ventures logo, a green prism with a gold arrow, and the line: Follow the numbers, not the noise."
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice."
 IDENTITY = "Indian stock and mutual fund research platform"     # search growth M1: the same words on the site, in JSON-LD and on every outside profile
@@ -288,11 +293,13 @@ def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dic
         tags.append(f'<link rel="canonical" href="{_e(url)}">')
         tags.append(f'<link rel="alternate" hreflang="en-IN" href="{_e(url)}"><link rel="alternate" hreflang="x-default" href="{_e(url)}">')
         img = base + image
+        alt = OG_IMAGE_ALT if image == OG_IMAGE else title   # a page's own share picture (the blog's) shows its title
         tags += [f'<meta property="og:type" content="{og_type}">', f'<meta property="og:site_name" content="{SITE_NAME}">', f'<meta property="og:locale" content="en_IN">',
                  f'<meta property="og:title" content="{_e(title)}">', f'<meta property="og:description" content="{_e(desc)}">', f'<meta property="og:url" content="{_e(url)}">',
                  f'<meta property="og:image" content="{_e(img)}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                 f'<meta property="og:image:alt" content="{_e(alt)}">',
                  '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{_e(title)}">', f'<meta name="twitter:description" content="{_e(desc)}">',
-                 f'<meta name="twitter:image" content="{_e(img)}">']
+                 f'<meta name="twitter:image" content="{_e(img)}">', f'<meta name="twitter:image:alt" content="{_e(alt)}">']
     if extra:
         tags.append(extra)
     for block in ld:
@@ -844,7 +851,7 @@ def render_journal_post(base: str, post: Dict[str, Any]) -> Rendered:
     published, updated = post.get("publishedAt"), post.get("updatedAt")
     article: Dict[str, Any] = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": post["title"][:110], "description": desc, "url": f"{base}/{path}",
                                "mainEntityOfPage": f"{base}/{path}", "author": {"@type": "Person", "name": post.get("author") or SITE_NAME},
-                               "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/", "logo": {"@type": "ImageObject", "url": base + OG_IMAGE}},
+                               "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/", "logo": {"@type": "ImageObject", "url": base + PUBLISHER_LOGO}},
                                "image": base + OG_IMAGE, "isAccessibleForFree": True, "articleSection": post.get("region") or "Global"}
     if published:
         article["datePublished"] = published
@@ -915,7 +922,7 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
 
 # ---------------------------------------------------------------------------------------------------------------- the blog (task #594)
 
-BLOG_PUBLISHER = {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT, "logo": {"@type": "ImageObject", "url": _SITE_ROOT + "/brand/finlit-ventures-logo-light.png"}}
+BLOG_PUBLISHER = {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT, "logo": {"@type": "ImageObject", "url": _SITE_ROOT + PUBLISHER_LOGO}}
 BLOG_DISCLAIMER = "Information and education only. Not investment advice and not a recommendation to buy, sell or hold any security or fund. FinLit Ventures is not registered with SEBI as an investment adviser or research analyst."
 
 
