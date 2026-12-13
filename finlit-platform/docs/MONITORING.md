@@ -46,6 +46,11 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   requests were held up to 39 s and then 15 s because that older script retired one website container before the other was warm (a step the new
   `wait_app` waits for). How long a new process takes to be ready is not measured from outside; its log says it ("ready: start-up warm-up done
   after N s", `deploy.sh logs app`). Every later deploy runs the new script: the readiness wait, and a changed Caddyfile reloaded in place.
+  **Round 3 (13 Dec 2026, task #712):** a CI run of the real-Docker test failed on one POST answered 503 by Caddy in 1.6 ms. Measured locally:
+  3 POSTs in about 48 handovers (a website container stopped while Caddy still sent it requests; Caddy retries only GETs), and about 10 empty
+  replies in 140 Caddyfile reloads (Caddy's own gap at the moment its old configuration shuts down; never a 5xx). Now each website container is
+  marked as leaving and taken out of Caddy's service before it stops (`deploy.sh drain`, `ready.draining()`); after: 0 failed requests in 34
+  handovers in a row (319,548 requests). The reload gap has no Caddyfile fix and is documented in `deploy/aws/README.md`.
 - **A website restart without a deploy** (the same version, a gap of 15 s to 2 minutes): Docker restarts `app` only when its main process ends; the
   health check never restarts it (Docker only reports it). The causes that can end it: the out-of-memory killer at the 500 MB limit (since 11 Dec the
   site backend inside the container volunteers as the first victim and restarts by itself in 3 s, and the health check no longer starts a 23 MB
