@@ -34,10 +34,11 @@ KNOWN_GAPS_RETIRED_IMAGES: set = set()
 RETIRED_WORDS = ("FinLit IQ", "Silver", "Basic plan", "Everything stays free",     # task #283 retired the IQ; task #410 changed the plans
                  "Health Score")                                                  # the fund score is the Mutual Fund Score (S1 found the old name)
 KNOWN_GAPS_LLMS_WORDS: set = set()
-# Stage S2 (duplicates and soft 404s): addresses with a value in them that get one generic, indexable head for every value, and a made-up value that
-# answers 200 instead of 404 (measured live on 12 Dec: /sectors/zz-not-a-sector, /etfs/ZZNOTREAL, /funds/zz-made-up, /legal/zz-not-a-doc ... all 200).
-KNOWN_GAPS_GENERIC_HEAD = {"learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "superinvestors", "superinvestors/name", "timeline"}
-KNOWN_GAPS_SOFT_404 = KNOWN_GAPS_GENERIC_HEAD | {"legal"}
+# Stage S2 (duplicates and soft 404s, task #662, 13 Dec 2026) emptied these lists. Measured live on 12 Dec: /sectors/zz-not-a-sector, /etfs/ZZNOTREAL,
+# /funds/zz-made-up, /legal/zz-not-a-doc ... all answered 200, and /etfs/NIFTYBEES and /etfs/GOLDBEES shared one title. Now each value is looked up (web.py
+# looked_up; tests/test_seo_values_662.py fetches a made-up value of every kind through the app and expects a 404) and each real one has its own head.
+KNOWN_GAPS_GENERIC_HEAD: set = set()
+KNOWN_GAPS_SOFT_404: set = set()
 # A permanent redirect lands on a page search may index, except where the new page is deliberately kept out of search.
 REDIRECT_TO_PRIVATE_OK = {
     "sector-rotation": "Sector Rotation is a Gold-only page (SectorGoldOnly), noindex on purpose; the old link from stock pages still reaches it",
