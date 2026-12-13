@@ -33,7 +33,7 @@ export const DISC_EVENTS: [DiscEvent, string][] = [["order", "Order win"], ["cap
 export type DiscLatest = { d: string; e?: string; el: string; t: string; l?: string };
 export type BoardChip = { slug: string | null; name: string; n: number; corner: string | null; rotation: string | null; pulse: string | null; pulseCode: string | null };
 /** Which date each kind of data on an Advanced screen is from (prices and scores, the Setups and Chart patterns lists, Sector Pulse, Sector Rotation). */
-export type DataDates = { prices: string | null; setups: string | null; sectors: string | null; rotation: string | null };
+export type DataDates = { prices: string | null; setups: string | null; sectors: string | null; rotation: string | null; /** task #659: the newest Prism score and the Nifty 500 close the list reads */ prism?: string | null; nifty500?: string | null };
 /** The ready-made screens are built on FinLit Prism (task #283: the Basic tab, built on the retired score, is gone with the Basic stock screener). */
 export type PresetTab = "advanced";
 export const PLAN_OF: Record<PresetTab, Plan> = { advanced: PLAN_FOR_PRISM };
@@ -72,6 +72,8 @@ export type PresetDetail = {
   about?: ScreenAbout | null; isNew?: boolean;
   /** Task #659: the List + chart key column, the All-rounders screen's number and parts (the same as on the card). */
   keyCol?: string | null; number?: number | null; parts?: ScreenPart[] | null;
+  /** Task #659 (SPEC-all-rounders 7): set on a screen that needs the Nifty 500 while that day's close is not in yet ("Waiting for today's Nifty 500 close"); the index's 6-month return and its day. */
+  waiting?: string | null; nifty500_6m?: number | null; nifty500Day?: string | null;
 };
 export const PAGE_SIZE = 25;
 /** The rows a page shows, as "26–50 of 76" (the numbers come from the response). */
@@ -248,7 +250,13 @@ export function usePresetLeft(id: string | null, chips: string[], enabled: boole
 
 // ---------- the table ----------
 export type SortState = { key: string; dir: 1 | -1 } | null;
-const val = (r: PresetRow, key: string): unknown => (key === "symbol" ? r.symbol : r[key]);
+/** Task #659: a column the server sends a sort number for sorts on that number (the Result column on verdict_rank: Strong 5 ... Poor 1, Loss 0; On how many on ar_on_n). */
+export const SORT_NUMBER: Record<string, string> = { verdict: "verdict_rank", ar_on: "ar_on_n" };
+const val = (r: PresetRow, key: string): unknown => {
+  if (key === "symbol") return r.symbol;
+  const n = SORT_NUMBER[key];
+  return n && typeof r[n] === "number" && r[key] != null && r[key] !== "" ? r[n] : r[key];
+};
 /** Task #659 (C17): words that have an order of their own sort in that order, not A to Z: the trend labels (Strong uptrend first) and the result
  *  verdict (Strong first, then Good, In line, Weak, Poor, Loss). A higher rank is "more"; sorting high to low puts Strong uptrend / Strong first. */
 export const WORD_RANK: Record<string, number> = {

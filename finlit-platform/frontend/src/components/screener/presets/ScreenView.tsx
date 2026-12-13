@@ -329,7 +329,7 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
     if ((c.key === "prism_st" || c.key === "prism_lt") && slim) { const sc = r[c.key + "_score"]; return <td key={c.key} className={"psx-a-left fl-trc" + hatch} title={trendTitle(c.label, typeof sc === "number" ? sc : null)}>{typeof sc === "number" ? <TrendChip v={sc} num={trnum} /> : <CellValue v={v} f="text" />}</td>; }
     if (c.key === "ar_fund") { const f = arFund(r, d.id); return <td key={c.key} className="psx-a-left fl-arf">{f ? <><span>{f[0]}</span>{f[1] && <small>{f[1]}</small>}</> : <CellValue v={null} f="text" />}</td>; }
     if (c.key === "ar_setups") { const t = setupsText(v); return <td key={c.key} className="psx-a-left fl-ars" title={Array.isArray(v) ? v.join(" · ") : undefined}>{t ?? <span className="psx-dash" title="Not on a Setups or Chart patterns list in the last 5 sessions">{MINUS}</span>}</td>; }
-    if (c.key === "ar_on") { const t = onText(v); return <td key={c.key} className="psx-a-left fl-aro">{t ? <><b>{t[0]}</b><small>{t[1]}</small></> : <CellValue v={null} f="text" />}</td>; }
+    if (c.key === "ar_on") { const t = onText(v, r.ar_on_lines); return <td key={c.key} className="psx-a-left fl-aro">{t ? <><b>{t[0]}</b><small>{t[1]}</small></> : <CellValue v={null} f="text" />}</td>; }
     if (c.key === "pct_from_high" && isAllRounder(d.id)) { const t = fromHighText(v); return <td key={c.key} className="psx-a-right">{t ?? <CellValue v={null} f="text" />}</td>; }
     if ((c.key === "joined" || c.key === "stillOn") && typeof v === "string") return <td key={c.key} className={"psx-a-left" + hatch}>{dayWords(v)}</td>;
     if (c.key === "pillar_technical") return <td key={c.key} className={"psx-a-left" + hatch}>{typeof v === "number" ? <ScorePill v={v} /> : <CellValue v={v} f={c.format} />}</td>;
@@ -437,7 +437,7 @@ function Misses({ d, past = [], pick }: { d: PresetDetail; past?: HistorySession
   const earlier = past.filter((x) => (x.count ?? 0) > 0 && x.date !== (d.list?.date ?? null)).slice(0, 3);
   return (
     <div className="psx-empty">
-      <p className="psx-eh" role="status">{d.emptyText || "No company meets every rule today."}</p>
+      <p className="psx-eh" role="status">{d.emptyText || d.waiting || "No company meets every rule today."}</p>
       <p className="fl-again">{CHECKED_AGAIN}</p>
       {pick && earlier.length > 0 && <p className="fl-pastl"><span>Past lists:</span>{earlier.map((x) => <button key={x.date} type="button" className="btn" onClick={() => pick(x.date)}>{day(x.date)} · {nf(x.count ?? 0, 0)} {x.count === 1 ? "company" : "companies"}</button>)}</p>}
       {list.length > 0 && <>
@@ -461,7 +461,7 @@ function ArCards({ rows, id, first }: { rows: PresetRow[]; id: string; first: nu
     <div className="fl-arcards" aria-label="Companies on this screen">
       <ol>{shownRows.map((r, i) => {
         const cap = capBucket(typeof r.market_cap === "number" ? r.market_cap : null)?.label ?? null, ind = typeof r.cls_industry === "string" ? r.cls_industry : null;
-        const f = arFund(r, id), st = setupsText(r.ar_setups), on = onText(r.ar_on), hi = fromHighText(r.pct_from_high), six = typeof r.ret_6m === "number" ? r.ret_6m : null;
+        const f = arFund(r, id), st = setupsText(r.ar_setups), on = onText(r.ar_on, r.ar_on_lines), hi = fromHighText(r.pct_from_high), six = typeof r.ret_6m === "number" ? r.ret_6m : null;
         return (
           <li key={r.symbol} className="fl-arcard">
             <span className="fl-arc-h"><span className="fl-arc-n">{first + i + 1}</span><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}><b title={codeNote(r)}>{titleOf(r)}</b></Link>{prismBadgeOf(r)}</span>
@@ -716,6 +716,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
           <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <span className="p1-new">New</span></span></button>)}</span> : undefined}>
       {allRounder && d && <p className="psx-meta fl-armeta"><b>{d.listText || `${nf(d.count, 0)} pass · new list`}</b><PsxInfo label="New list" text={AR_LIST_INFO} /></p>}
       {arStrip && d && d.count > 0 && <p className="fl-arsum" role="note">{nf(arStrip.sound, 0)} rated Healthy or Strong · {nf(arStrip.leaders, 0)} lead their peers · {nf(arStrip.industries, 0)} {arStrip.industries === 1 ? "industry" : "industries"}</p>}
+      {d?.waiting && d.count > 0 && <p className="fl-wait" role="status">{d.waiting}</p>}{/* SPEC-all-rounders 7: the last list stays, with why it is not today's */}
       {!dated && !allRounder && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
         <p className="psx-meta">{d ? <><b>{gainers ? `${nf(d.count, 0)} ${d.count === 1 ? "company" : "companies"}` : d.topCount ? `${nf(d.count, 0)} pass · The top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
           {!gainers && !d.listText && !d.topCount && !paged && d.shown !== d.count && <span>showing {nf(d.shown, 0)}</span>}

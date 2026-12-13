@@ -71,11 +71,12 @@ function detail(id: string, url: URL) {
     list: { date: "2026-12-11", latest: "2026-12-11", count: all.length, joined: 1, left: 0, prev: "2026-12-10", first: "2026-11-11", rulesUpdated: false },
     facets: { sizes: { Large: 10, Mid: 2 }, sectors: [], macros: [], nsecs: [], industries: [], ratings: { strong: 3, healthy: 5, average: 2, weak: 1, poor: 0, notrated: 0 },
       trend: { st: { su: 1, u: 2, s: 3, d: 1, sd: 1 }, lt: { su: 1, u: 2, s: 3, d: 1, sd: 1 } }, strong: 3, new: 1, ahead: 4, fno: 2, liquid: 5, nse: 12, bse: 0, sag: 1, plead: 2 },
-    ...(id.startsWith("combined") ? { listText: "12 pass · new list", parts: PARTS } : {}) };
+    ...(id.startsWith("combined") ? { listText: "12 pass · new list", parts: PARTS } : {}), ...EXTRA };
 }
 let calls: string[] = [];
+let EXTRA: Record<string, unknown> = {};      // fields a test adds to every list it serves (the merged backend's extras: waiting, nifty500Day ...)
 beforeEach(() => {
-  localStorage.clear(); sessionStorage.clear(); resetScreenColsCache(); calls = [];
+  localStorage.clear(); sessionStorage.clear(); resetScreenColsCache(); calls = []; EXTRA = {};
   vi.stubGlobal("fetch", vi.fn(async (u: string) => {
     calls.push(u);
     const ok = (body: unknown) => ({ ok: true, status: 200, headers: new Headers(), json: async () => body }) as unknown as Response;
@@ -517,6 +518,55 @@ describe("B7, B10: Save screen", () => {
     expect(why.textContent).toBe(SAVE_OFF);
     expect(why.closest(".psx3-tools")).not.toBeNull();
     expect(SAVE_OFF).not.toMatch(/\b(buy|sell|hold|target|best)\b/i);
+  });
+});
+
+describe("Backend #1529 shapes: waiting, verdict_rank, ar_fund_lines, ar_on_lines", () => {
+  const WAIT = "Waiting for today's Nifty 500 close";
+  it("a screen that needs the Nifty 500 says so while it waits, over the last list it keeps", async () => {
+    EXTRA = { waiting: WAIT, nifty500_6m: null, nifty500Day: null, dataDates: { prices: "2026-12-11", setups: null, sectors: null, rotation: null, prism: "2026-12-11", nifty500: null } };
+    await openList("?preset=combined-quality-momentum");
+    const note = screen.getByText(WAIT);
+    expect(note.getAttribute("role")).toBe("status");
+    expect(table()).toBeTruthy();
+  });
+  it("no note when the close is in", async () => {
+    EXTRA = { nifty500_6m: 12.4, nifty500Day: "2026-12-11" };
+    await openList("?preset=combined-quality-momentum");
+    expect(screen.queryByText(WAIT)).toBeNull();
+  });
+  it("an empty list that waits says why it is empty", async () => {
+    EXTRA = { waiting: WAIT, emptyText: undefined };
+    mount("?preset=fresh-results");
+    expect(await screen.findByText(WAIT)).toBeTruthy();
+    expect(screen.queryByText("No company meets every rule today.")).toBeNull();
+  });
+  it("the Result column sorts on verdict_rank (Strong 5 ... Poor 1, Loss 0); a row with no verdict goes last", () => {
+    const rs = [["Good", 4], ["Loss", 0], ["Strong", 5], [null, null], ["Poor", 1]].map(([v, n], i) => ({ symbol: String(i), verdict: v, verdict_rank: n }) as unknown as PresetRow);
+    expect(sortPresetRows(rs, { key: "verdict", dir: -1 }).map((r) => r.verdict)).toEqual(["Strong", "Good", "Poor", "Loss", null]);
+    expect(sortPresetRows(rs, { key: "verdict", dir: 1 }).map((r) => r.verdict)).toEqual(["Loss", "Poor", "Good", "Strong", null]);
+    const odd = [{ symbol: "a", verdict: "Zeta", verdict_rank: 1 }, { symbol: "b", verdict: "Alpha", verdict_rank: 3 }] as unknown as PresetRow[];
+    expect(sortPresetRows(odd, { key: "verdict", dir: -1 }).map((r) => r.symbol)).toEqual(["b", "a"]);      // the number, not the word
+  });
+  it("On how many sorts on ar_on_n", () => {
+    const rs = [{ symbol: "a", ar_on: [1], ar_on_n: 1 }, { symbol: "b", ar_on: [1, 2, 4], ar_on_n: 3 }, { symbol: "c", ar_on: [2, 3], ar_on_n: 2 }] as unknown as PresetRow[];
+    expect(sortPresetRows(rs, { key: "ar_on", dir: -1 }).map((r) => r.symbol)).toEqual(["b", "c", "a"]);
+  });
+  it("Fundamentals shows the server's two lines (ar_fund is the number it sorts on); On how many shows ar_on_lines", () => {
+    const r = { symbol: "X", ar_fund: 71, ar_fund_lines: ["Risk 71 · Quality 64", "Debt to equity 0.12"], prism_risk: 10, prism_quality: 10 } as unknown as PresetRow;
+    expect(arFund(r, "combined-low-risk-leaders")).toEqual(["Risk 71 · Quality 64", "Debt to equity 0.12"]);
+    expect(arFund({ ...r, ar_fund_lines: ["Quality 80 · Growth 70", ""] } as PresetRow, "combined-quality-momentum")).toEqual(["Quality 80 · Growth 70", null]);
+    expect(arFund({ symbol: "Y", ar_fund: 71, prism_quality: 80, prism_fundamental: 70 } as unknown as PresetRow, "combined-quality-momentum")).toEqual(["Quality 80 · Growth 70", null]);
+    expect(onText([1, 3], ["2 of 4", "Screens 1 · 3"])).toEqual(["2 of 4", "Screens 1 · 3"]);
+    expect(onText([1, 3], ["0 of 4", ""])).toEqual(["2 of 4", "Screens 1 · 3"]);
+  });
+  it("the fixture's pattern screens carry their own columns (registry PATTERN_OWN)", () => {
+    const F = JSON.parse(readFileSync(join(process.cwd(), "e2e/presets659.json"), "utf8")) as { groups: { lists: { id: string; cols: (number | string[])[] }[] }[] };
+    const own = (id: string) => F.groups.flatMap((g) => g.lists).find((l) => l.id === id)!.cols.filter((c): c is string[] => Array.isArray(c) && c[4] === "This screen").map((c) => c[1]);
+    expect(own("pattern-tight_range")).toEqual(["Days in range", "Range", "Status"]);
+    expect(own("pattern-big_reversal")).toEqual(["Day’s move", "Volume vs avg", "When"]);
+    expect(own("pattern-ema50_pullback")).toEqual(["Vs 50-day avg", "6 months", "Status"]);
+    expect(own("pattern-shakeout")).toEqual(["Fall to low", "Status"]);
   });
 });
 

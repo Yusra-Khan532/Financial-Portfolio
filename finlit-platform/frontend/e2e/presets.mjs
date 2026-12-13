@@ -93,7 +93,10 @@ function row659(l, cols, i) {
     prism_fundamental: 30 + (k(2) % 60), prism_valuation: 20 + (k(3) % 70), prism_quality: 20 + (k(4) % 70), prism_risk: 20 + (k(5) % 70), prism_st_score: k(6) * 2 - 100, prism_lt_score: k(7) * 2 - 100,
     ret_3m: k(8) - 20.4, ret_6m: k(9) * 1.2 - 20.6, ret_1y: k(10) * 1.5 - 30.2, pct_from_high: (k(11) % 20) + 0.4, added_on: "2026-11-" + String(12 + (i % 15)), since_added_pct: k(12) * 0.4 - 10.3, bench_since_added_pct: 2.5,
     sr_industry: ind, sr_rank: 1 + (i % 40), sr_ranked: 59, sr_rotation: "Ahead and gaining · 3 wk", sr_corner: "ahead_gaining", sr_pulse: "Rising together", sr_pulse_code: "rising_together", sr_peer: "Leader", sr_tailwinds: 2,
-    verdict: ["Strong", "Good", "In line", "Weak", "Poor"][i % 5], inst: 1.8, ar_fund: `Quality ${60 + (i % 30)} · Growth ${40 + (i % 50)}`, ar_setups: SETUPS.slice(0, 1 + (i % 3)), ar_on: i % 2 ? [1] : [1, 3] };
+    verdict: ["Strong", "Good", "In line", "Weak", "Poor"][i % 5], verdict_rank: [5, 4, 3, 2, 1][i % 5], inst: 1.8, prism_month_ago: 38 + (k(1) % 50),
+    // the merged backend's All-rounders fields (engine.ar_row): ar_fund the number it sorts on, its two lines, the screens it is on with their two lines
+    ar_fund: 60 + (i % 30), ar_fund_lines: [`Risk ${60 + (i % 30)} · Quality ${40 + (i % 50)}`, i % 4 ? "Debt to equity 0.12" : "Debt to equity not used (financial)"], ar_setups: SETUPS.slice(0, 1 + (i % 3)),
+    ar_on: i % 2 ? [1] : [1, 3], ar_on_n: i % 2 ? 1 : 2, ar_on_lines: i % 2 ? ["1 of 4", "Screens 1"] : ["2 of 4", "Screens 1 · 3"] };
   r.prism_label = WORDS[Math.min(4, Math.floor((100 - r.prism_final) / 15))]; r.prism_st = TREND(r.prism_st_score); r.prism_lt = TREND(r.prism_lt_score);
   for (const c of cols) if (!(c.key in r)) r[c.key] = c.format === "score" ? 40 + (k(c.key.length) % 59) : ["pct", "since"].includes(c.format) ? k(c.key.length) * 0.6 - 10.4 : ["pct_down", "pctu"].includes(c.format) ? (k(3) % 15) + 0.5
     : c.format === "num0" ? k(c.key.length) % 40 : ["num1", "times"].includes(c.format) ? (k(c.key.length) % 30) + 0.5 : c.format === "num2" ? 1234.56 : c.format === "date" ? "2026-12-0" + (1 + (i % 9)) : c.format === "label" ? WORDS[i % 5]
@@ -102,6 +105,8 @@ function row659(l, cols, i) {
   if (l.limit === 10 && i < 10) r.top = true;
   return r;
 }
+// one screen that needs the Nifty 500 is served as the backend does before that day's close is in (the last list kept, with `waiting`)
+const WAITS = (l) => l.id === "combined-low-risk-leaders";
 const card659 = (l) => ({ id: l.id, name: l.name, group: l.group, cardText: "One line on what " + l.name.toLowerCase() + " finds.", count: l.blocked ? null : 30, asOf: "2026-12-11", status: l.blocked ? "blocked" : "live",
   blockedReason: l.blocked ? "Coming soon" : null, chips: [], howItWorks: ["A rule in plain words."], locked: false, tab: "advanced", kind: l.kind ?? "rules", top10: l.limit === 10, ...(l.keyCol ? { keyCol: l.keyCol } : {}) });
 async function mock659(ctx) {
@@ -115,11 +120,17 @@ async function mock659(ctx) {
       const l = LISTS.find((x) => x.id === m[1]); if (!l) return j({ status: "not_found" }, 404);
       const cols = cols659(l), all = Array.from({ length: 30 }, (_, i) => row659(l, cols, i)), off = Number(u.searchParams.get("offset") || 0), lim = Number(u.searchParams.get("limit") || 25), rows = all.slice(off, off + lim);
       return j({ ...card659(l), count: 30, shown: rows.length, disclaimer: "A screen narrows a list. It is not a recommendation.", columns: cols, rows, pageSize: 25, offset: off, limit: lim, available: 30, filtered: 30, hasMore: off + rows.length < 30,
-        list: l.kind === "gainers" ? null : { date: "2026-12-11", latest: "2026-12-11", count: 30, joined: 2, left: 1, prev: "2026-12-10", first: "2026-11-11", rulesUpdated: false }, ...(l.ownSector ? { ownSector: l.ownSector } : {}) });
+        list: l.kind === "gainers" ? null : { date: "2026-12-11", latest: "2026-12-11", count: 30, joined: 2, left: 1, prev: "2026-12-10", first: "2026-11-11", rulesUpdated: false }, ...(l.ownSector ? { ownSector: l.ownSector } : {}),
+        ...(l.kind === "gainers" ? {} : { dataDates: { prices: "2026-12-11", setups: "2026-12-11", sectors: "2026-12-11", rotation: "2026-12-05", prism: "2026-12-11", nifty500: WAITS(l) ? null : "2026-12-11" } }),
+        ...(l.group === "combined" || l.id === "sector-strong-healthy" ? { nifty500_6m: WAITS(l) ? null : 12.4, nifty500Day: WAITS(l) ? null : "2026-12-11" } : {}),
+        ...(WAITS(l) ? { waiting: "Waiting for today's Nifty 500 close" } : {}),
+        facets: { sizes: { Large: 12, Mid: 10, Small: 8 }, sectors: [], macros: [["Industrials", 9], ["Financial Services", 7]], nsecs: [], industries: IND.map((x, i) => [x, 7 - i]),
+          ratings: { strong: 6, healthy: 12, average: 8, weak: 3, poor: 1, notrated: 0 }, trend: { st: { su: 5, u: 9, s: 8, d: 5, sd: 3 }, lt: { su: 6, u: 10, s: 7, d: 4, sd: 3 } }, strong: 6, new: 2, ahead: 12, fno: 9, liquid: 20, nse: 30, bse: 0, sag: 4, plead: 7 } });
     }
     if (p.endsWith("/me/state")) return j({ watchlist: { lists: [] }, portfolio: { holdings: [] }, screens: [], prefs: {} });
     if (p.endsWith("/stocks/search-index")) return j({ rows: [], sectors: [], mc: [] });
     if (p.endsWith("/prism/scores")) return j({ scores: {} });
+    if (p.endsWith("/features")) return j({ flags: { p1_track: true, p1_listchart: true } });      // the Track record and List + chart switches, as live
     return j(/notifications|alerts|indices|companies/.test(p) ? [] : {});
   });
 }
@@ -139,6 +150,13 @@ for (const [w, h] of [[1440, 1000], [390, 900]]) {
     if (w === 1440 && m.t > 0) { bad++; console.log("TABLE OVERFLOW", l.id, w, m.t); }
     if (m.pg > 1) { bad++; console.log("PAGE OVERFLOW", l.id, w, m.pg); }
     if (process.env.ALL) console.log(l.id, w, "table", m.t, "page", m.pg);
+    if (WAITS(l)) {          // SPEC-all-rounders 7: the waiting note is on the page, and a shot of it
+      const n = await p.locator(".fl-wait").count();
+      if (n !== 1) { bad++; console.log("NO WAITING NOTE", l.id, w); }
+      await p.waitForFunction(() => !document.getElementById("ll-boot"), null, { timeout: 8000 }).catch(() => {});
+      await p.locator(".fl-wait").scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(300);
+      await p.screenshot({ path: `${out}/waiting-${w}.png` });
+    }
   }
   await ctx.close();
 }

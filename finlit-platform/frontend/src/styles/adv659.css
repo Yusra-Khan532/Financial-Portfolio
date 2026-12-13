@@ -206,3 +206,6 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
   .psx-screen:has(.fl-arcards) .psx45-tw { display: none; }
   .psx-screen .fl-arcards { display: block; }
 }
+
+/* task #659 (SPEC-all-rounders 7): a screen that needs the Nifty 500 says it is waiting for that day's close */
+.psx-screen .fl-wait { margin: 2px 0 10px; padding: 6px 10px; border-left: 3px solid var(--border); font: 600 var(--fs-13)/1.4 var(--sans); color: var(--muted); }

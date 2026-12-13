@@ -65,10 +65,10 @@ export const AR_LIST_INFO = "Refreshed after every close. Its record starts on l
 export const AR_ON_FULL = "How many of the four All-rounders screens it is on today, and which";
 export const isAllRounder = (id: string | null | undefined): boolean => !!id && id.startsWith("combined-");
 const score = (r: PresetRow, k: string) => { const v = num(r[k]); return v == null ? MINUS : nf(Math.round(v), 0); };
-/** The Fundamentals cell (presets.json fundamentalsColumn): two lines per screen. A string from the server is shown as sent (a line break splits it). */
+/** The Fundamentals cell (presets.json fundamentalsColumn): two lines per screen, as the server words them (ar_fund_lines), else worked out here. */
 export function arFund(r: PresetRow, id: string): [string, string | null] | null {
-  const sent = r.ar_fund;
-  if (typeof sent === "string" && sent.trim()) { const [a, ...b] = sent.split("\n"); return [a, b.join(" ") || null]; }
+  const lines = r.ar_fund_lines;         // the server's two lines in the pack's words (ar_fund itself is the number the column sorts on)
+  if (Array.isArray(lines) && typeof lines[0] === "string" && lines[0].trim()) return [lines[0], typeof lines[1] === "string" && lines[1].trim() ? lines[1] : null];
   switch (AR_NUMBER[id]) {
     case 1: return [`Quality ${score(r, "prism_quality")} · Growth ${score(r, "prism_fundamental")}`, null];
     case 2: return [`Growth ${score(r, "prism_fundamental")} · Valuation ${score(r, "prism_valuation")}`, null];
@@ -86,7 +86,8 @@ export function setupsText(v: unknown): string | null {
   return xs.length ? xs[0] + (xs.length > 1 ? ` · +${xs.length - 1} more` : "") : null;
 }
 /** On how many: "2 of 4", then "Screens 1 · 3". */
-export function onText(v: unknown): [string, string] | null {
+export function onText(v: unknown, lines?: unknown): [string, string] | null {
+  if (Array.isArray(lines) && typeof lines[0] === "string" && typeof lines[1] === "string" && lines[1].trim()) return [lines[0], lines[1]];   // the server's words (ar_on_lines)
   const xs = Array.isArray(v) ? [...new Set(v.filter((x): x is number => typeof x === "number" && x >= 1 && x <= 4))].sort((a, b) => a - b) : null;
   return xs && xs.length ? [`${xs.length} of 4`, `Screens ${xs.join(" · ")}`] : null;
 }
@@ -114,7 +115,7 @@ export const KEY_HEADER: Record<string, { header: string; about?: string }> = {
 };
 /** The key column of a changed screen when the server does not name one (keyCol): the column the pack's listKey describes. */
 export const KEY_DEFAULT: Record<string, string> = {
-  "strong-results": "verdict", "fresh-results": "verdict", "weak-results": "verdict", "sector-results-leading": "verdict", "consistent-growers": "years_grown",
+  "strong-results": "verdict", "fresh-results": "verdict", "weak-results": "verdict", "sector-results-leading": "verdict", "consistent-growers": "years_sales_up",
   "institutions-buying": "inst", "low-risk-compounders": "prism_risk",
 };
 const PLAIN_SKIP = new Set(["prism_status", "prism_label", "badges"]);
