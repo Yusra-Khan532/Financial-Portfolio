@@ -14,7 +14,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from ..screener.ql import analyze, canonical
 from ..screener.qeval import Evaluator
 from . import derive, expr, listday, themes
-from .registry import Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, Preset, render_card
+from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, render_card
 from .seed import THEME
 
 EXPORT_MAX = 2000        # rows kept per screen for paging (25 at a time) and for the CSV export; a screen that passes more says so
@@ -30,6 +30,16 @@ SETUP_GROUPS = ("setups", "chart-patterns")
 # Task #555 (pack v6, A8 "Prism change"): every row of a list carries the Prism score's move over the last 30 days (service._score_moves puts these on each
 # company), so the page's Prism change column can be switched on in any list; prism_big says whether it is a big change (prism_big below)
 PRISM_MOVE_KEYS = ("prism_before", "prism_before_rating", "prism_before_day", "prism_change")
+# Task #659: figures every row of a list carries (API contract of the screener update): the Results page's verdict of the latest quarter, foreign plus
+# domestic institutions' stake change, the Prism score a month ago, and from the company's own daily candles the count of closes, the 20-session average
+# value traded (Rs Cr), the 50- and 200-day averages and the 20-session average daily range (%)
+ROW_EXTRA_KEYS = ("verdict", "verdict_rank", "inst_chg_both", "prism_month_ago", "closes_n", "tv20_cr", "sma50", "sma200", "adr20")
+UP_WORDS = ("Uptrend", "Strong uptrend")
+NOT_DOWN_WORDS = UP_WORDS + ("Sideways",)
+NOT_WEAK = ("AVERAGE", "HEALTHY", "STRONG")
+FINANCIAL = "Financial Services"        # NSE's sector whose debt to equity the Low-risk leaders screen does not read
+# the daily-candle readings of presets/modellists.py under the names the All-rounders rules and the rows use
+CANDLE_ALIAS = {"closes_n": "sh_sessions", "tv20_cr": "sh_tv20_cr", "sma50": "sh_sma50", "sma200": "sh_sma200", "adr20": "sh_adr20", "close_c": "sh_close"}
 
 
 class Blocked(Exception):
@@ -68,6 +78,11 @@ class Frame:
         self.market = listday.Market()
         self.not_traded_off: set = set()             # the companies F8 left off a list in this frame (for the job's result)
         self.market_line: Optional[dict] = None      # task #555: the broad market line (presets/modellists.py; set by build_frame)
+        # task #659: the Nifty 500's 6-month return on the list's day and the day of the close it is worked out to (None: no close of that day yet),
+        # and the Setups and Chart patterns lists each company was on in the 4 sessions before the list's day ({symbol: {preset id}}, set by build_frame)
+        self.nifty500_6m: Optional[float] = None
+        self.nifty500_day: Optional[str] = None
+        self.setup_hist: Dict[str, set] = {}
         self._r3: Dict[str, float] = {}
         if theme_eval is not None:
             for ind, v in theme_eval.industries.items():
@@ -98,6 +113,17 @@ class Frame:
                 return v if v == v else None
         z = self.pz[i]     # the screen's own Prism fields (the screener table's Prism columns may be empty where this frame brings them)
         return z.get(name)
+
+    def adr20_median(self) -> Optional[float]:
+        """SPEC-all-rounders 3: the median 20-session daily range of every company that passes C3, C4 and C5 that day (a full year of closes, a close of
+        Rs 30 or more, Rs 1.5 Cr traded a day). None when no company does."""
+        cache = self.__dict__.setdefault("_adr_med", [])
+        if cache:
+            return cache[0]
+        xs = sorted(a for i in range(self.t.n) for a in [self.get(i, "adr20")] if a is not None and actively_traded(self, i))
+        m = len(xs) // 2
+        cache.append(None if not xs else (xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2.0))
+        return cache[0]
 
     # ---- fields
     def industry_of(self, i: int) -> Optional[str]:
@@ -163,9 +189,35 @@ class Frame:
             return self.momentum.get(sym)
         if name == "growth_score":
             return self.growth.get(sym)
-        if name == "inst_chg_1q":
+        if name in ("inst_chg_1q", "inst", "inst_chg_both"):          # task #659: foreign plus domestic institutions, last quarter (points)
             a, b = self.get(i, "own_fii_chg_1q"), self.get(i, "own_dii_chg_1q")
             return None if a is None or b is None else round(a + b, 4)
+        if name in CANDLE_ALIAS:
+            v = z.get(CANDLE_ALIAS[name])
+            return v if isinstance(v, (int, float)) and v == v else None
+        if name in ("st_up", "lt_up", "lt_not_down"):                 # the technical view's word: Uptrend or Strong uptrend (Sideways too for lt_not_down)
+            w = z.get("prism_st" if name == "st_up" else "prism_lt")
+            if w not in UP_WORDS + ("Sideways", "Downtrend", "Strong downtrend"):
+                return None
+            return 1.0 if w in (NOT_DOWN_WORDS if name == "lt_not_down" else UP_WORDS) else 0.0
+        if name == "prism_ok_label":
+            lab = z.get("prism_label")
+            return None if not isinstance(lab, str) else (1.0 if lab.upper() in NOT_WEAK else 0.0)
+        if name == "prism_month_ago":
+            return z.get("prism_before")
+        if name == "nifty500_6m":
+            return self.nifty500_6m
+        if name == "adr20_median":
+            return self.adr20_median()
+        if name == "ar_debt_ok":                                       # SPEC-all-rounders 3, screen 3: a financial company's debt is not read; anyone else's blank fails
+            if z.get("cls_sector") == FINANCIAL:
+                return 1.0
+            de = self.get(i, "debt_to_equity")
+            return 0.0 if de is None else (1.0 if de <= 1 else 0.0)
+        if name == "ar_setup5":
+            return 1.0 if ar_setups(self, sym) else 0.0
+        if name == "on_strong_results":
+            return None if getattr(self, "strong_today", None) is None else (1.0 if sym in self.strong_today else 0.0)
         if name == "recent_results":
             q = t.q_end[i]
             return 1.0 if (self.latest_q is not None and q == q and int(q) == self.latest_q) else 0.0
@@ -323,14 +375,15 @@ def build_rules(fr: Frame, cfg: Config) -> List[Rule]:
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ ranking and rows
-def sort_key(fr: Frame, rank: Sequence[Tuple[str, str]]) -> Callable[[int], tuple]:
+def sort_key(fr: Frame, rank: Sequence[Tuple[str, str]], ties: str = "") -> Callable[[int], tuple]:
     def key(i: int) -> tuple:
         parts: List[Any] = []
         for field, direction in rank:
             v = fr.get(i, field)
             parts.append((v is None, 0.0 if v is None else (-v if direction == "desc" else v)))
-        mc = fr.get(i, "market_cap")
-        parts.append((mc is None, 0.0 if mc is None else -mc))
+        if ties != "symbol":            # task #659: the All-rounders screens break ties by symbol A to Z alone
+            mc = fr.get(i, "market_cap")
+            parts.append((mc is None, 0.0 if mc is None else -mc))
         parts.append((False, fr.symbols[i]))
         return tuple(parts)
     return key
@@ -465,6 +518,8 @@ def own_columns(preset: Preset) -> list:
     """The screen's own columns: those that are not identity (#, Stock, Sector) and not already standard."""
     if preset.kind in ("themes", "gainers"):
         return list(preset.columns)
+    if preset.group == AR_GROUP:        # task #659: the All-rounders table names its own 6 months and From high, under "This screen"
+        return [c for c in preset.columns if c.key not in IDENTITY_KEYS]
     std = {c[0] for c in standard_columns(preset)}
     return [c for c in preset.columns if c.key not in std and c.key not in IDENTITY_KEYS]
 
@@ -493,6 +548,8 @@ def _row(fr: Frame, preset: Preset, i: int, pos: int, extra: Sequence[str] = ())
         for k in PRISM_MOVE_KEYS:
             row[k] = _fmt(z.get(k), "num1") if isinstance(z.get(k), float) else z.get(k)
         row["prism_big"] = prism_big(z)
+        for k in ROW_EXTRA_KEYS:
+            row[k] = _fmt(fr.get(i, k), "num1")
     cols = list(preset.columns) + [Col(k, l, f, a) for k, l, f, a, _ in standard_columns(preset) if k not in {c.key for c in preset.columns}]
     for c in cols:
         if c.key == "rank":
@@ -504,6 +561,8 @@ def _row(fr: Frame, preset: Preset, i: int, pos: int, extra: Sequence[str] = ())
             row["prism_status"] = s.title() if s in SCORED else None
         else:
             row[c.key] = _fmt(fr.get(i, c.key), c.format)
+    if preset.group == AR_GROUP:
+        ar_row(fr, preset, i, row)
     row["badges"] = badges(fr, preset, i) + [b for b in extra if b]
     if "price" in row or "ret_1d" in row:          # F3: the official close of the list day, its day and the day change worked out from the same candles
         listday.row_price(row, fr.market.closes.get(fr.symbols[i]), fr.as_of.isoformat(), loading=not fr.market.complete)
@@ -557,7 +616,8 @@ def _columns(preset: Preset) -> List[dict]:
     if preset.kind in ("themes", "gainers"):
         return [{"key": c.key, "label": c.label, "format": c.format, "align": c.align} for c in preset.columns]
     ident = [{"key": c.key, "label": c.label, "format": c.format, "align": c.align, "band": "Company"} for c in preset.columns if c.key in IDENTITY_KEYS]
-    std = [{"key": k, "label": l, "format": f, "align": a, "band": b} for k, l, f, a, b in standard_columns(preset)]
+    mine = {c.key for c in own_columns(preset)}
+    std = [{"key": k, "label": l, "format": f, "align": a, "band": b} for k, l, f, a, b in standard_columns(preset) if k not in mine]
     own = [{"key": c.key, "label": c.label, "format": c.format, "align": c.align, "band": c.band or "This screen"} for c in own_columns(preset)]
     return ident + std + own
 
@@ -579,6 +639,8 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if preset.group not in SETUP_GROUPS:
         ensure_setups(fr)
     cfg = Config(preset, active)
+    if any("on_strong_results" in r for r, _ in cfg.derived):
+        ensure_strong(fr)
     fr.rank_scores = rank_scores_of(fr, preset.rank_score, rank_member(preset)(fr)) if preset.rank_score else {}
     if preset.kind == "themes":
         return run_themes(fr, preset, cfg, active)
@@ -586,12 +648,13 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
         return run_pattern(fr, preset, cfg, active)
     rules = build_rules(fr, cfg)
     n = fr.t.n
+    fr._ar_active = list(active) if preset.group == AR_GROUP else []
     idx = [i for i in range(n) if all(r.ok[i] for r in rules)]
     passed = len(idx)
     idx = traded(fr, idx)
     if preset.id == "results-standouts" and fr.latest_q is None:
         idx = []      # no reporting quarter can be told: say nothing rather than guess (the Query builder's recent check refuses the same way)
-    key = sort_key(fr, cfg.rank)
+    key = sort_key(fr, cfg.rank, preset.ties)
     idx.sort(key=key)
     if cfg.top:
         idx = idx[:cfg.top]
@@ -631,6 +694,14 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
                             "rotation": fr.sector_dates.get("rotation")}
     if preset.own_sector:
         out["ownSector"] = list(preset.own_sector)      # task #555: the standard Sector reading columns that are this list's own
+    if preset.tab != "basic":       # task #659: the date of the newest Prism score the list reads ("Data as of") and of the Nifty 500 close
+        out["dataDates"]["prism"] = max((z.get("prism_at") for z in fr.pz if isinstance(z.get("prism_at"), str)), default=None)
+        out["dataDates"]["nifty500"] = fr.nifty500_day
+    if preset.needs_index or preset.group == AR_GROUP:
+        out["nifty500_6m"] = fr.nifty500_6m
+        out["nifty500Day"] = fr.nifty500_day
+    if preset.needs_index and fr.nifty500_6m is None:
+        out["waiting"] = WORDS["waitingForIndex"]      # SPEC-all-rounders 7: the nightly job keeps the last list with its date; a list built now says why it is empty
     note = rank_order_note(preset)
     if note:
         out["rankScoreNote"] = note
@@ -653,7 +724,7 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
         out["of"] = {"label": f"rated {sz.lower()} caps", "n": sum(1 for i in range(n) if fr.t.cap[i] == sz and fr.pz[i].get("prism_status") == "RATED")}
     if not idx:
         out["closestMisses"] = closest_misses(fr, rules)
-        out["emptyText"] = "No company meets every rule today."
+        out["emptyText"] = out["waiting"] if out.get("waiting") else "No company meets every rule today."
     out["exportRows"] = rows[:EXPORT_MAX] if preset.top10 else [_row(fr, preset, i, pos) for pos, i in enumerate(listed[:EXPORT_MAX], 1)]
     if not preset.top10 and len(listed) > EXPORT_MAX:
         out["notes"] = out.get("notes", []) + [f"The first {EXPORT_MAX} of {len(listed)} companies are available to page through and export."]
@@ -669,6 +740,7 @@ def ensure_setups(fr: Frame) -> None:
     from . import sectorread
     from .registry import ADVANCED
     lists: Dict[str, List[str]] = {}
+    today: Dict[str, set] = {}
     for p in ADVANCED:
         if p.group not in SETUP_GROUPS or p.kind not in ("rules", "pattern"):
             continue
@@ -677,7 +749,93 @@ def ensure_setups(fr: Frame) -> None:
         except Exception:
             continue
         lists[p.name] = [r["symbol"] for r in body.get("exportRows") or body.get("rows") or []]
+        for sym in lists[p.name]:
+            today.setdefault(sym, set()).add(p.id)
+    fr.setup_today = today          # task #659: tonight's Setups and Chart patterns lists of each company (the All-rounders' 5 sessions start here)
     sectorread.mark_setups(fr, lists)
+
+
+SETUP_ORDER: Dict[str, int] = {}
+
+
+def ar_setups(fr: Frame, sym: str) -> List[str]:
+    """SPEC-all-rounders 3: the names of the Setups and Chart patterns lists the company was on today or in any of the 4 sessions before (registry order).
+    Today's from this frame's own lists, the 4 sessions before from the stored daily lists (fr.setup_hist, read by build_frame)."""
+    from .registry import ADVANCED, BY_ID
+    if not SETUP_ORDER:
+        SETUP_ORDER.update({p.id: n for n, p in enumerate(ADVANCED) if p.group in SETUP_GROUPS})
+    ids = set((getattr(fr, "setup_today", None) or {}).get(sym) or ()) | set((fr.setup_hist or {}).get(sym) or ())
+    return [BY_ID[x].name for x in sorted((x for x in ids if x in SETUP_ORDER), key=SETUP_ORDER.get)]
+
+
+def actively_traded(fr: Frame, i: int) -> bool:
+    """SPEC-all-rounders C3, C4, C5: a full year of daily closes (252 or more), a latest close of Rs 30 or more, Rs 1.5 Cr traded a day over 20 sessions."""
+    n, c, tv = fr.get(i, "closes_n"), fr.get(i, "close_c"), fr.get(i, "tv20_cr")
+    return n is not None and c is not None and tv is not None and n >= 252 and c >= 30 and tv >= 1.5
+
+
+def ensure_strong(fr: Frame) -> None:
+    """Task #659 (RULE-CHANGES 3, SPEC-all-rounders screen 4): the companies on the Strong results, sound rating list today, worked out once per frame
+    from that list itself, so "strong results" means the same on every screen that reads it."""
+    if getattr(fr, "strong_today", None) is not None:
+        return
+    from .registry import BY_ID
+    fr.strong_today = set()
+    try:
+        body = run(fr, BY_ID["strong-results"], [NO_CHIPS])
+        fr.strong_today = {r["symbol"] for r in body.get("exportRows") or body.get("rows") or []}
+    except Exception:
+        fr.strong_today = set()
+
+
+def ar_members(fr: Frame, active: Sequence[str]) -> Dict[str, List[int]]:
+    """symbol -> the All-rounders screens (1 to 4) it is on today, with the same chips (Include provisional or not). Worked out once per chip set."""
+    from .registry import BY_ID
+    cache = fr.__dict__.setdefault("_ar_on", {})
+    key = chip_key(active)
+    if key in cache:
+        return cache[key]
+    ensure_setups(fr)
+    ensure_strong(fr)
+    on: Dict[str, List[int]] = {}
+    for n, pid in enumerate(AR_IDS, 1):
+        p = BY_ID[pid]
+        rules = build_rules(fr, Config(p, [c for c in active if c in {x.id for x in p.chips}]))
+        for i in range(fr.t.n):
+            if all(r.ok[i] for r in rules) and not fr.market.not_traded(fr.symbols[i]):
+                on.setdefault(fr.symbols[i], []).append(n)
+    cache[key] = on
+    return on
+
+
+def _int_words(v: Any) -> str:
+    return "" if v is None else f"{v:.0f}"
+
+
+def ar_row(fr: Frame, preset: Preset, i: int, row: dict) -> None:
+    """The All-rounders row (SPEC-all-rounders 4): Fundamentals as a number to sort on (the first figure of its line) and its two lines in the pack's words,
+    the Setups and Chart patterns lists of the last 5 sessions, the screens it is on today, and the NSE industry."""
+    m = preset.meta or {}
+    num = m.get("number")
+    first = {1: "prism_quality", 2: "prism_fundamental", 3: "prism_risk", 4: "prism_fundamental"}.get(num or 0)
+    row["ar_fund"] = _fmt(fr.get(i, first), "num1") if first else None
+    fc = m.get("fundamentalsColumn") or {}
+    line1 = str(fc.get("line1") or "")
+    for k in ("prism_quality", "prism_fundamental", "prism_valuation", "prism_risk"):
+        line1 = line1.replace("{" + k + "}", _int_words(fr.get(i, k)))
+    line2 = str(fc.get("line2") or "")
+    if num == 3:            # "Debt to equity 0.00 | Debt to equity not used (financial)": the first for most companies, the second for a financial one
+        nonfin, _, fin = line2.partition(" | ")
+        de = fr.get(i, "debt_to_equity")
+        line2 = fin if fr.pz[i].get("cls_sector") == FINANCIAL else (nonfin.replace("{debt_to_equity:0.00}", f"{de:.2f}") if de is not None else "")
+    row["ar_fund_lines"] = [line1, line2]
+    row["ar_setups"] = ar_setups(fr, fr.symbols[i])
+    on = ar_members(fr, getattr(fr, "_ar_active", []) or []).get(fr.symbols[i], [])
+    row["ar_on"] = list(on)
+    row["ar_on_n"] = len(on)
+    row["ar_on_lines"] = [WORDS["onHowManyColumn"]["line1"].replace("{n}", str(len(on))),
+                          ("Screens " + " · ".join(str(n) for n in on)) if on else ""]
+    row["cls_industry"] = fr.pz[i].get("cls_industry")
 
 
 def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -> dict:
@@ -692,6 +850,8 @@ def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -
     # is a company with no trade in the last five sessions (F8)
     run_day = str(run.get("as_of") or fr.as_of.isoformat())[:10]
     found = [i for i in range(n) if fr.symbols[i] in hits and fr.has_prism(i)]
+    if preset.spec == "tight_range":        # task #659 (RULE-CHANGES 9): a tight range counts only in a long-term uptrend (Uptrend or Strong uptrend)
+        found = [i for i in found if fr.get(i, "lt_up") == 1.0]
     stale = [i for i in found if str(hits[fr.symbols[i]].get("last") or run_day)[:10] != run_day]
     in_scope = traded(fr, [i for i in found if i not in set(stale)])
     mcap = lambda i: fr.get(i, "market_cap") or 0   # noqa: E731

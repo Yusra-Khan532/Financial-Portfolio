@@ -47,28 +47,36 @@ def _pct(a: Optional[float], b: Optional[float]) -> Optional[float]:
     return None if not a or not b else round((b / a - 1.0) * 100.0, 2)
 
 
-async def ensure_bench(store, settings) -> bool:
+async def ensure_bench(store, settings, need_day: Optional[date] = None) -> bool:
     """NIFTY 500 levels in the saved index copy the site keeps (`idx:px:NIF500`). That copy is only made while a visitor looks at the index, so the night's job makes it when it is
-    missing; without it the NIFTY 500 columns were blank on every row. True when the copy is there."""
+    missing; without it the NIFTY 500 columns were blank on every row. True when the copy is there. Task #659: with `need_day` (the lists' day) a copy that
+    does not reach that day yet is made again once, so the All-rounders read the Nifty 500's own close of the day when the index source has it."""
+    from .. import indices
+    had = False
     try:
-        if await store.redis.get("idx:px:NIF500"):
-            return True
+        raw = await store.redis.get("idx:px:NIF500")
+        had = bool(raw)
+        if raw:
+            if need_day is None:
+                return True
+            rows = bench_rows((indices.read_saved(raw) or {}).get("v") or {})
+            if rows and rows[-1][0] >= need_day.isoformat():
+                return True
     except Exception:
         return False
     if settings is None:
-        return False
+        return had
     try:
         from types import SimpleNamespace
-        from .. import indices
         app = SimpleNamespace(state=SimpleNamespace(settings=settings))
         raw = await indices._fetch_levels(app, "NIF500")
         if raw is None:
-            return False
+            return had          # the copy there (older than the lists' day) stays in use
         await store.redis.set("idx:px:NIF500", indices.pack_saved(raw), ex=indices.KEEP)
         return True
     except Exception:
         log.warning("NIFTY 500 history could not be fetched for the screen history", exc_info=True)
-        return False
+        return had
 
 
 async def baseline_session(store) -> Optional[date]:

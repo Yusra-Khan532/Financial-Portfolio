@@ -106,6 +106,36 @@ export function rowsToChanges(rows: AddRow[], holdings: Holding[], isinOf?: Read
   }
   return { adds, updates, shares, buys };
 }
+/** Task #660 (03-g1): "Add shares accepts quantity -5, 0, 1.5 and 999,999,999 and price -10 or empty - Save stays on, no message. Block negative/zero/
+ *  fractional quantities and negative prices with a message under the box." The same rules hold in Edit and Record a sale (EditSell.tsx).
+ *  What is wrong with a typed quantity or price ("" when it is fine; a blank box is for the caller to judge). */
+export function qtyIssue(text: string): string {
+  const t = text.trim(), q = Number(t);
+  if (!t) return "";
+  if (!Number.isFinite(q)) return "Enter the number of shares.";
+  if (q <= 0) return "Enter a quantity above 0.";
+  if (!Number.isInteger(q)) return "Shares come in whole numbers.";
+  if (q > 1e8) return "That is more than 10 crore shares: check the number.";
+  return "";
+}
+export function priceIssue(text: string): string {
+  const t = text.trim(), p = Number(t);
+  if (!t) return "";
+  if (!Number.isFinite(p)) return "Enter the price as a number.";
+  if (p <= 0) return "Enter a price above 0.";
+  if (p > 1e7) return "That is more than ₹1 crore a share: check the price.";
+  return "";
+}
+/** What is wrong with a row of Add shares, box by box (nothing for a row with no company). A blank quantity follows the share by name. */
+export function rowIssues(r: AddRow): { qty?: string; price?: string } {
+  if (!r.symbol) return {};
+  const out: { qty?: string; price?: string } = {};
+  const q = qtyIssue(r.qty), p = priceIssue(r.price);
+  if (q) out.qty = q === "Enter a quantity above 0." ? "Enter a quantity above 0, or leave it blank to follow the share by name." : q;
+  if (p) out.price = p;
+  else if (r.qty.trim() && !r.price.trim()) out.price = "Enter the price you paid.";
+  return out;
+}
 const today = () => new Date().toISOString().slice(0, 10);
 const blank = (pf: string): AddRow => ({ symbol: null, name: "", date: today(), price: "", qty: "", pf });
 
@@ -123,6 +153,8 @@ export function AddSharesDialog({ tab: tab0, pre, index, isin, held, info, pfs, 
   const set = (i: number, patch: Partial<AddRow>) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
   const pickAt = (i: number, h: CompanyHit) => setRows((rs) => { const n = rs.map((r, j) => (j === i ? { ...r, symbol: h.symbol, name: h.name, price: priceOf(h.symbol) } : r)); return i === rs.length - 1 ? [...n, blank(defaultPf)] : n; });
   const n = rows.filter((r) => r.symbol).length;
+  const issues = rows.map(rowIssues), bad = issues.some((x) => x.qty || x.price);
+  const uid = useId();
   const findPaste = () => {
     const lines = paste.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean);
     const out = lines.map((line) => ({ line, hit: rankCompanies(index, line, 1, [], isin)[0] ?? null }));
@@ -147,14 +179,18 @@ export function AddSharesDialog({ tab: tab0, pre, index, isin, held, info, pfs, 
               : <label className="pfa-cs"><Icon name="search" /><CompanyCombo index={index} isin={isin} held={held} info={info} label={`Company ${i + 1}`} placeholder="Name, symbol, BSE code or ISIN"
                   value={typed[i] ?? ""} onChange={(v) => setTyped((t) => ({ ...t, [i]: v }))} onPick={(h) => { setTyped((t) => ({ ...t, [i]: "" })); pickAt(i, h); }} autoFocus={i === rows.length - 1 && !rows.some((x) => x.symbol)} /></label>}</td>
             <td data-l="Date bought"><input className="pfa-in" type="date" max={max} value={r.date} aria-label={`Date bought, row ${i + 1}`} onChange={(e) => set(i, { date: e.target.value > max ? max : e.target.value })} /></td>
-            <td data-l="Price (₹)"><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" placeholder="Price" value={r.price} aria-label={`Price paid, row ${i + 1}`} onChange={(e) => set(i, { price: e.target.value })} /></td>
-            <td data-l="Quantity"><input className="pfa-in" type="number" inputMode="decimal" min="0" step="any" placeholder="Optional" value={r.qty} aria-label={`Quantity, row ${i + 1}`} onChange={(e) => set(i, { qty: e.target.value })} /></td>
+            <td data-l="Price (₹)"><input className="pfa-in" type="number" inputMode="decimal" min="0.01" step="any" placeholder="Price" value={r.price} aria-label={`Price paid, row ${i + 1}`}
+              aria-invalid={issues[i].price ? true : undefined} aria-describedby={issues[i].price ? `${uid}-p${i}` : undefined} onChange={(e) => set(i, { price: e.target.value })} />
+              {issues[i].price && <small className="pfa-err" id={`${uid}-p${i}`} role="alert">{issues[i].price}</small>}</td>
+            <td data-l="Quantity"><input className="pfa-in" type="number" inputMode="numeric" min="1" step="1" placeholder="Optional" value={r.qty} aria-label={`Quantity, row ${i + 1}`}
+              aria-invalid={issues[i].qty ? true : undefined} aria-describedby={issues[i].qty ? `${uid}-q${i}` : undefined} onChange={(e) => set(i, { qty: e.target.value })} />
+              {issues[i].qty && <small className="pfa-err" id={`${uid}-q${i}`} role="alert">{issues[i].qty}</small>}</td>
             <td data-l="Portfolio"><select className="pfa-in" value={r.pf} aria-label={`Portfolio, row ${i + 1}`} onChange={(e) => set(i, { pf: e.target.value })}>{pfs.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></td>
             <td className="r"><button type="button" className="pfa-x" aria-label={`Remove row ${i + 1}`} onClick={() => setRows((rs) => (rs.length === 1 ? [blank(defaultPf)] : rs.filter((_, j) => j !== i)))}>×</button></td>
           </tr>)}</tbody></table></div>
         <div className="pfa-row2"><button type="button" className="pfx-btn" onClick={() => setRows((rs) => [...rs, blank(defaultPf)])}>+ Add another share</button><span className="pfx-note">Suggestions come from every listed company, NSE and BSE.</span></div>
         <div className="acc-dlg-b pfa-df"><span className="pfx-note">Price fills in with the latest close; change it to what you paid. Leave the quantity blank to follow a share by name only.</span>
-          <span className="pfa-btns"><button type="button" onClick={onClose}>Cancel</button><button type="button" className="go" disabled={!n} onClick={() => onSave(rows)}>{n ? `Save ${plural(n, "share")} to portfolio` : "Save to portfolio"}</button></span></div>
+          <span className="pfa-btns"><button type="button" onClick={onClose}>Cancel</button><button type="button" className="go" disabled={!n || bad} onClick={() => onSave(rows)}>{n ? `Save ${plural(n, "share")} to portfolio` : "Save to portfolio"}</button></span></div>
       </>}
       {tab === "paste" && <>
         <label className="pfa-lab" htmlFor="pfa-paste">Paste names, symbols or ISINs, one a line or separated by commas</label>

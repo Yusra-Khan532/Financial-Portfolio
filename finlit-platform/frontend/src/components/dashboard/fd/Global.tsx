@@ -10,6 +10,7 @@ import { Icon } from "../../../lib/icons";
 import { level } from "../../../lib/worldRows";
 import { boxItems, chip, globalLine, isRegion, monthLine, mv, nextSort, placeLine, regionAvg, regionRows, REGIONS, sortRows, sparkPath, tone, type Region, type Sort, type SortKey } from "../../../lib/fdGlobal";
 import { useGlobalMarkets } from "../GlobalMarkets";
+import { Waiting } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 const KEY = "fd-global-v1";
 const readRegion = (): Region => { try { const v = localStorage.getItem(KEY); return isRegion(v) ? v : "US"; } catch { return "US"; } };
@@ -43,7 +44,7 @@ export function GlobalBody({ compact }: { compact: boolean }) {
   const q = useGlobalMarkets(), d = q.data;
   const [reg, setReg] = useState<Region>(readRegion), [sort, setSort] = useState<Sort>(null);
   const pick = (g: Region) => { setReg(g); try { localStorage.setItem(KEY, g); } catch { /* the choice is only for this visit */ } };
-  if (q.isLoading) return <p className="fd-wnone">Loading world markets…</p>;
+  if (q.isLoading) return <Waiting className="fd-wnone">Loading world markets…</Waiting>;
   if (q.isError || !d) return <p className="fd-wnone">World market figures are not available right now. <Link to="/world/markets">Open World markets →</Link></p>;
   const rows = sortRows(regionRows(d, reg), sort), boxes = [["Commodities", boxItems(d, "Commodities")], ["Currency and yields", boxItems(d, "Currency and yields")]] as const;
   return (

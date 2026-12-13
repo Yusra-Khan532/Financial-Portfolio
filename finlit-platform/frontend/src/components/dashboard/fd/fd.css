@@ -279,6 +279,7 @@
 
 @media (max-width: 760px) {
   .fd .fd-m-tools { justify-content: flex-start; margin-left: 0; width: 100%; }
+  .fd .fd-m-tools > .fd-m-more { margin-left: auto; }   /* task #660 (N-02): the ⋯ sits at the right end of the row, so its menu (right-aligned) opens on screen */
   .fd .fd-m-tabs { flex: 1 1 100%; flex-wrap: wrap; overflow: visible; border-radius: var(--r-card); }
   .fd .fd-mvg { grid-template-columns: 1fr; }
   .fd .fd-mvg:not(.open) .fd-mvc:nth-child(n+3) { display: none; }

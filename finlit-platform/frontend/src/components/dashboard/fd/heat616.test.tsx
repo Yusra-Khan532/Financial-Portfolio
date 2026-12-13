@@ -138,7 +138,7 @@ describe("task #616 pack 11 · the section", () => {
     expect(document.querySelectorAll(".fd-ht-t tbody tr")).toHaveLength(8);
   });  it("a failed prices load says so, instead of an empty index", async () => {
     show(false, true);
-    expect(await screen.findByText("Today's prices could not be loaded. Try again in a moment.")).toBeTruthy();
+    expect(await screen.findByText("Today's prices could not be loaded.")).toBeTruthy();
     expect(screen.queryByText(/No traded stocks/)).toBeNull();
     expect(document.querySelectorAll(".fd-ht-tile")).toHaveLength(0);
   });

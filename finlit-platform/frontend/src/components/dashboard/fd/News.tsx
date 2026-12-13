@@ -15,6 +15,7 @@ import { codeLabel, dm, pill } from "../../../lib/fdWeek";
 import { agoWord, closesPill, reportedWord, filingsSub, ipoLine, ipoLists, ipoSub, NEWS_PANELS, NEWS_SHOWN, reported, subscribed, type NewsPanel } from "../../../lib/fdNews";
 import type { WeekData } from "./Week";
 import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 type Scope = "mine" | "market";
 const DAY = 864e5;
@@ -92,8 +93,8 @@ function Reported({ scope, symbols, week, today }: { scope: Scope; symbols: read
     return (
       <section className="fd-wp" data-p="rep" aria-label="Just reported">
         <Head icon="calculator" title="Just reported" n={mineQ.isLoading ? null : mine.length} sub="Companies you hold and follow · the last two weeks" link={<Go to="/results">Results</Go>} />
-        {mineQ.isLoading ? <p className="fd-wnone">Loading your companies' results…</p>
-          : mineQ.isError ? <p className="fd-wnone">Results could not be loaded. Try again in a moment.</p>
+        {mineQ.isLoading ? <Waiting className="fd-wnone">Loading your companies' results…</Waiting>
+          : mineQ.isError ? <p className="fd-wnone">Results could not be loaded. <RetryButton /></p>
             : mine.length ? <><ul className="fd-wl">{rows.map((l) => <FiledRow key={l.key} l={l} today={today} p={p} />)}</ul><More n={Math.min(mine.length, 10)} all={all} onAll={() => setAll(!all)} /></>
               : <p className="fd-wnone">None of your companies filed results in the last two weeks.{week.mine.length ? ` Next: ${week.mine[0].name} on ${dm(week.mine[0].date)}.` : ""}</p>}
       </section>
@@ -106,7 +107,7 @@ function Reported({ scope, symbols, week, today }: { scope: Scope; symbols: read
   return (
     <section className="fd-wp" data-p="rep" aria-label="Results this week">
       <Head icon="calculator" title="Results this week" n={week.marketState === "ok" && !mktQ.isLoading ? n : null} sub="Board meetings due and the latest filed" link={<Go to="/results">Results</Go>} />
-      {week.marketState === "loading" ? <p className="fd-wnone">Loading the results calendar…</p>
+      {week.marketState === "loading" ? <Waiting className="fd-wnone">Loading the results calendar…</Waiting>
         : week.marketState === "failed" ? <p className="fd-wnone">The results calendar could not be loaded just now. This tries again by itself every 30 seconds.</p>
           : !due.length && !mkt.length ? <p className="fd-wnone">No company has a results date this week, and none filed results in the last three days.</p> : <>
             <ul className="fd-wl">
@@ -137,8 +138,8 @@ function Ipos({ today }: { today: string }) {
   return (
     <section className="fd-wp" data-p="ipo" aria-label="IPO open now">
       <Head icon="rupee" title="IPO open now" n={q.data ? open.length : null} sub={q.data ? ipoSub(next, today) : "Mainboard and SME issues"} link={<Go to="/ipo">IPO calendar</Go>} />
-      {q.isLoading ? <p className="fd-wnone">Loading IPO details…</p>
-        : q.isError ? <p className="fd-wnone">IPO details could not be loaded. Try again in a moment.</p>
+      {q.isLoading ? <Waiting className="fd-wnone">Loading IPO details…</Waiting>
+        : q.isError ? <p className="fd-wnone">IPO details could not be loaded. <RetryButton /></p>
           : !list.length ? <p className="fd-wnone">No IPO is open or announced right now.</p> : <>
             {!open.length && <p className="fd-wnone">No IPO is open right now. Opening next:</p>}
             <ul className="fd-wl">{(all ? list : list.slice(0, NEWS_SHOWN)).map((i) => <IpoRow key={i.id} i={i} today={today} />)}</ul>
@@ -160,8 +161,8 @@ function Filings({ scope, symbols, today }: { scope: Scope; symbols: readonly st
   return (
     <section className="fd-wp" data-p="fil" aria-label="Filings">
       <Head icon="book" title={scope === "mine" ? "Filings" : "Latest filings"} sub={loading ? "Exchange filings" : s.line} link={<Go to="/news">News &amp; filings</Go>} />
-      {loading ? <p className="fd-wnone">Loading filings…</p>
-        : q.isError ? <p className="fd-wnone">Filings could not be loaded. Try again in a moment.</p>
+      {loading ? <Waiting className="fd-wnone">Loading filings…</Waiting>
+        : q.isError ? <p className="fd-wnone">Filings could not be loaded. <RetryButton /></p>
           : !list.length ? <p className="fd-wnone">No new exchange filings yet.</p> : <>
             <ul className="fd-wl">{(all ? list.slice(0, 12) : list.slice(0, NEWS_SHOWN)).map((x) => (
               <li key={x.id}><Link to="/news" title={filingLine(x)}>

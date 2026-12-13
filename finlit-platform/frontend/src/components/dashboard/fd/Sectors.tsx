@@ -17,6 +17,7 @@ import { allValued, yourGroups, type HeldShare } from "../../../lib/yourSectors"
 import { Icon } from "../../../lib/icons";
 import type { Row } from "../../../lib/screener";
 import { barW, edges, leadWords, marketMix, myIndustries, myMix, myTree, partWord, share, todayMoves, weekOf, type Branch, type Leaf, type Part } from "../../../lib/fdSectors";
+import { Waiting } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dm = (iso: string) => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}`;
@@ -168,7 +169,7 @@ function Pulse({ compact }: { compact: boolean }) {
         </div>
         <Things items={h.data?.insights?.strip ?? []} />
       </div>
-      {b.isError ? <p className="fd-wnone">Sector Pulse did not load. <Link to="/sectors">Open Sector Pulse →</Link></p> : !view ? <p className="fd-wnone">Loading Sector Pulse…</p> : <>
+      {b.isError ? <p className="fd-wnone">Sector Pulse did not load. <Link to="/sectors">Open Sector Pulse →</Link></p> : !view ? <Waiting className="fd-wnone">Loading Sector Pulse…</Waiting> : <>
         {held.n === 0 ? <p className="fd-wsh">Your shares · none added yet. <Link to="/holdings">Add your shares →</Link></p>
           : held.failed ? <p className="fd-wnone">Your shares' {noun} did not load.</p>
           : !view.mine ? <p className="fd-wnone">Reading your shares…</p>
