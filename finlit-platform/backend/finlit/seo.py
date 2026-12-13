@@ -1445,6 +1445,9 @@ def not_found(base: str) -> Rendered:
 _TITLE = re.compile(r"<title>.*?</title>", re.S)
 _STRIP = re.compile(r'<meta (?:name="(?:description|twitter:card)"|property="og:[a-z:_]+")[^>]*>', re.I)
 _ROOT = '<div id="root"></div>'
+# Task #705: Cloudflare's email obfuscation turned the address on /contact and the legal pages into "[email protected]" and a link to
+# /cdn-cgi/l/email-protection (404 to crawlers, a different value on every answer). Cloudflare leaves what sits between these two comments alone.
+EMAIL_OFF, EMAIL_ON = "<!--email_off-->", "<!--/email_off-->"
 
 
 def inject(index_html: str, r: Rendered) -> str:
@@ -1453,7 +1456,7 @@ def inject(index_html: str, r: Rendered) -> str:
     page = _STRIP.sub("", page)
     page = page.replace("</head>", r.head + "\n</head>", 1)
     if r.body and _ROOT in page:
-        page = page.replace(_ROOT, f'<div id="root">{r.body}</div>', 1)
+        page = page.replace(_ROOT, f'<div id="root">{EMAIL_OFF}{r.body}{EMAIL_ON}</div>', 1)
     return page
 
 
