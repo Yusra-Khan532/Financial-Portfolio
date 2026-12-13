@@ -45,10 +45,12 @@ def test_a_row_per_kind_frequency_horizon_and_size_with_the_measured_quantiles()
             assert {(kind, freq, h, s) for s in ("Large", "Mid", "Small", "All")} <= keys, (kind, freq, h)
     assert not any(k[3] == "Unknown" for k in keys)            # companies without a size count in All only
     r = TABLE[("revenue", "annual", 1, "All")]
-    group = [x for x in ROWS if (x.kind, x.freq, x.h) == ("revenue", "annual", 1)]
+    assert (r.window_from, r.window_to) == ("FY24", "FY26")                       # outcomes FY22..FY26: the latest three only
+    group = [x for x in ROWS if (x.kind, x.freq, x.h) == ("revenue", "annual", 1) and x.outcome in ("FY24", "FY25", "FY26")]
     lr = [math.log(x.actual / x.estimate) for x in group if x.actual > 0 and x.estimate > 0]
     lo, hi = A.QUANTILES[r.level]
-    assert r.n == len(lr) == len(group) and r.companies == len(COMPANIES)
+    assert r.n == len(lr) == len(group) == 3 * len(COMPANIES) and r.companies == len(COMPANIES)
+    assert TABLE[("revenue", "quarterly", 1, "All")].window_to == "FY27"           # Jun and Sep 2026 quarters fall in FY27
     assert (r.q_lo, r.q_hi) == pytest.approx(tuple(np.quantile(lr, [lo, hi])))
     assert r.mdape == pytest.approx(round(float(np.median([abs(x.estimate - x.actual) / x.actual * 100 for x in group])), 2), abs=0.01)
     assert 0 <= r.beats_naive_pct <= 100
@@ -66,21 +68,54 @@ def test_a_bucket_under_50_rows_is_written_with_its_count_and_the_page_pools_it(
     assert small.n >= 50 and A.pick(TABLE, "revenue", "annual", 1, "Small") is small
 
 
-def _rows(ratios, origin_end):
-    return [BT.Row("S", "Small", "revenue", "annual", "combination", 1, origin_end[:4], origin_end, "x", 5, 100.0, 100.0 * math.exp(u), 100.0, 1.0)
-            for u in ratios]
+def mk(fy, u, h=1, size="Small", kind="revenue", freq="annual", model="combination", sym="S"):
+    """A walk-forward row whose outcome is in financial year 20{fy} and whose reported figure is the estimate x exp(u)."""
+    return BT.Row(sym, size, kind, freq, model, h, f"FY{fy - h:02d}", f"20{fy - h:02d}-03-31", f"FY{fy:02d}", 5, 100.0, 100.0 * math.exp(u), 100.0, 1.0,
+                  f"20{fy:02d}-03-31")
 
 
-def test_the_pair_widens_until_later_results_hold_78_percent():
-    calm = _rows(np.linspace(-0.1, 0.1, 200), "2022-03-31")
-    # later misses a little wider: the 10th-90th range holds 76% of them, the 7.5th-92.5th 81%
-    level, held = A.choose_level(calm + _rows(np.linspace(-0.105, 0.105, 100), "2023-03-31"))
+def test_the_pair_widens_until_the_newest_year_holds_78_percent():
+    calm = [mk(25, u) for u in np.linspace(-0.1, 0.1, 200)]
+    # the newest year's misses a little wider: the 10th-90th range holds 76% of them, the 7.5th-92.5th 81%
+    level, held = A.choose_level(calm, [mk(26, u) for u in np.linspace(-0.105, 0.105, 100)])
     assert level == 85 and held["All"] >= A.MIN_COVERAGE
-    level, held = A.choose_level(calm + _rows(np.linspace(-0.1, 0.1, 100), "2023-03-31"))
+    level, held = A.choose_level(calm, [mk(26, u) for u in np.linspace(-0.1, 0.1, 100)])
     assert level == 80 and held["All"] >= 78
-    level, held = A.choose_level(calm)                       # one origin date: nothing later to check on
-    assert level == 80 and held is None
-    assert A.choose_level(calm, floor=85) == (85, None)      # a horizon that cannot be checked keeps the pair the one before needed
+    assert A.choose_level(calm, [mk(26, 0.0)] * 10) == (80, None)          # too few results in the newest year to check on
+    assert A.choose_level(calm, [], floor=85) == (85, None)                # a horizon that cannot be checked keeps the pair the one before needed
+
+
+def test_wild_old_outcomes_are_left_out_and_the_tight_recent_ones_give_the_band():
+    rows = [mk(fy, u, sym=f"S{k}") for fy in (22, 23) for k, u in enumerate(np.linspace(-1.0, 1.5, 80))]           # the rebound years
+    rows += [mk(fy, u, sym=f"S{k}") for fy in (24, 25, 26) for k, u in enumerate(np.linspace(-0.05, 0.05, 80))]     # tight
+    r = {(x.h, x.size): x for x in A.calibrate(rows)}[(1, "All")]
+    assert (r.window_from, r.window_to) == ("FY24", "FY26") and r.n == 240
+    assert -0.05 <= r.q_lo < 0 < r.q_hi <= 0.05 and r.range_checked and r.coverage >= 78
+    assert r.mdape < 5.2                                                    # the accuracy figures describe the same window
+
+
+def test_window_boundaries():
+    assert A.outcome_fy(mk(26, 0.0)) == 2026
+    q = lambda end, label="x": BT.Row("S", "Small", "revenue", "quarterly", "combination", 1, "o", "o", label, 8, 1.0, 1.0, 1.0, 1.0, end)  # noqa: E731
+    assert A.outcome_fy(q("2026-03-31")) == 2026 and A.outcome_fy(q("2026-04-30")) == 2027 and A.outcome_fy(q("2026-09-30")) == 2027
+    assert A.outcome_fy(q("", "Dec 2025")) == 2026 and A.outcome_fy(q("", "Q7")) is None
+    # a year only a few companies have reached (their year ends early) does not move the window
+    rows = [mk(fy, 0.01 * k, sym=f"S{k}") for fy in (23, 24, 25, 26) for k in range(60)] + [mk(27, 0.0, sym=f"S{k}") for k in range(10)]
+    cal = {(x.h, x.size): x for x in A.calibrate(rows)}
+    assert (cal[(1, "All")].window_from, cal[(1, "All")].window_to) == ("FY24", "FY26") and cal[(1, "All")].n == 180   # FY23 and FY27 left out
+    assert A.newest_year([(r, A.outcome_fy(r)) for r in rows]) == 2026
+
+
+def test_a_horizon_with_too_few_recent_results_is_the_shorter_range_widened_by_root_h():
+    rows = [mk(fy, u, sym=f"S{k}") for fy in (24, 25, 26) for k, u in enumerate(np.linspace(-0.2, 0.3, 70))]
+    rows += [mk(fy, 2.0, h=2, sym=f"S{k}") for fy in (21, 22, 23) for k in range(70)]                 # plenty of h=2 rows, but only old ones
+    rows += [mk(26, 0.1, h=2, sym=f"S{k}") for k in range(20)]                                         # 20 recent: under 50
+    cal = {(x.h, x.size): x for x in A.calibrate(rows)}
+    one, two = cal[(1, "All")], cal[(2, "All")]
+    assert two.scaled_from == 1 and not two.range_checked and two.coverage is None and two.n == 20 and two.level == one.level
+    assert (two.q_lo, two.q_hi) == pytest.approx((one.q_lo * math.sqrt(2), one.q_hi * math.sqrt(2)))
+    assert (2, "Small") not in cal and two.mdape == pytest.approx(math.expm1(0.1) / math.exp(0.1) * 100, abs=0.01)
+    assert A.pick({("revenue", "annual", k[0], k[1]): v for k, v in cal.items()}, "revenue", "annual", 2, "Small") == two    # the page uses it
 
 
 # ------------------------------------------------------------------------------------------------ the job: one transaction, nothing on failure

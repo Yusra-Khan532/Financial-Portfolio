@@ -73,23 +73,36 @@ def _last_run(freq: str, s: BT.Series) -> Tuple[Optional[List[float]], Optional[
     return vals, None
 
 
+def window(row: A.CalRow) -> Optional[dict]:
+    return {"from": row.window_from, "to": row.window_to} if row.window_from and row.window_to else None
+
+
+def scaled_reason(row: A.CalRow) -> str:
+    unit = "year" if row.freq == "annual" else "quarter"
+    span = f" in {row.window_from} to {row.window_to}" if row.window_from else ""
+    return (f"Too few results {row.h} {unit}s ahead{span} to measure this range directly, so it is the {row.scaled_from}-{unit} range widened by "
+            f"the square root of {row.h}/{row.scaled_from}; not yet checked on later results.")
+
+
 def _accuracy(rows: List[Optional[A.CalRow]], hs: List[int], naive_model: bool) -> List[dict]:
     out = []
     for h, row in zip(hs, rows):
         if row is None:
-            out.append({"h": h, "n": None, "companies": None, "sizeUsed": None, "mdape": None, "coverage": None, "beatsNaivePct": None,
-                        "rangeChecked": False, "reason": NO_CALIBRATION})
+            out.append({"h": h, "n": None, "companies": None, "sizeUsed": None, "window": None, "scaledFrom": None, "mdape": None, "coverage": None,
+                        "beatsNaivePct": None, "rangeChecked": False, "reason": NO_CALIBRATION})
             continue
         why = []
         if row.coverage is None:
-            why.append("Coverage: " + ("too few later results in this group to check the range on." if row.range_checked else NOT_CHECKED))
+            why.append("Coverage: " + ("too few later results in this group to check the range on." if row.range_checked
+                                       else scaled_reason(row) if row.scaled_from else NOT_CHECKED))
         if naive_model:
             why.append("Closer than flat: this estimate is the latest figure held flat, so there is nothing to compare it with.")
         elif row.beats_naive_pct is None:
             why.append("Closer than flat: not measured for this group.")
         if row.mdape is None:
             why.append("Median miss: no later result above zero to measure it on.")
-        out.append({"h": h, "n": row.n, "companies": row.companies, "sizeUsed": row.size, "mdape": row.mdape, "coverage": row.coverage,
+        out.append({"h": h, "n": row.n, "companies": row.companies, "sizeUsed": row.size, "window": window(row), "scaledFrom": row.scaled_from,
+                    "mdape": row.mdape, "coverage": row.coverage,
                     "beatsNaivePct": row.beats_naive_pct, "rangeChecked": row.range_checked, "reason": " ".join(why) or None})
     return out
 
@@ -98,7 +111,8 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
     """One estimate block (kind x frequency): history, estimates with ranges, accuracy, or the reason there is no estimate."""
     model = A.SHOWN[(kind, freq)]
     out: dict = {"available": False, "reason": None, "model": model, "modelLabel": A.LABEL[model], "method": None,
-                 "basis": (s.source if s else None), "unit": UNIT, "history": [], "points": [], "rangeLevel": A.TARGET_LEVEL, "accuracy": [], "note": None}
+                 "basis": (s.source if s else None), "unit": UNIT, "history": [], "points": [], "rangeLevel": A.TARGET_LEVEL, "rangeWindow": None,
+                 "accuracy": [], "note": None}
     if s is not None:
         out["history"] = [{"period": p, "value": _r2(v)} for p, v in zip(s.labels, s.values)][-HISTORY[freq]:]
     if kind == "revenue" and lender:
@@ -122,7 +136,7 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
     labels = next_labels(s.labels[-1], H) if freq == "annual" else next_quarters(s.ends[-1], s.labels[-1], H)   # type: ignore[union-attr]
     rows = [A.pick(table, kind, freq, h, size) for h in range(1, H + 1)]
     for h, (lab, est, row) in enumerate(zip(labels, fc.values, rows), start=1):
-        enough = row is not None and row.n >= A.MIN_ROWS      # even all companies pooled need MIN_ROWS past misses for a range
+        enough = row is not None and (row.n >= A.MIN_ROWS or row.scaled_from is not None)   # a measured row needs MIN_ROWS misses even pooled
         rg = A.band(row, est) if enough else None
         reason = None
         if rg is None:
@@ -134,6 +148,8 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
                 reason = "No past tests for this horizon yet, so no measured range."
             else:
                 reason = (f"Only {row.n} past tests for this horizon so far (at least {A.MIN_ROWS} are needed), so no measured range yet.")
+        elif row is not None and row.scaled_from:
+            reason = scaled_reason(row)
         elif row is not None and not row.range_checked:
             reason = NOT_CHECKED
         lo_pct, hi_pct = A.QUANTILES[row.level] if row is not None else (None, None)
@@ -141,6 +157,8 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
                               "percentiles": [round(lo_pct * 100, 1), round(hi_pct * 100, 1)] if rg and lo_pct is not None else None,
                               "rangeChecked": bool(rg and row is not None and row.range_checked), "rangeReason": reason})
     out["accuracy"] = _accuracy(rows, list(range(1, H + 1)), model == "naive")
+    w = next((window(r) for r in rows if r is not None and r.window_from), None)
+    out["rangeWindow"] = {"from": w["from"], "to": w["to"], "text": f"Ranges come from how estimates missed in {w['from']} to {w['to']} results."} if w else None
     return out
 
 

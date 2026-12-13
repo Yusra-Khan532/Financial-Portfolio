@@ -268,7 +268,7 @@ These are the measured results; they describe past accuracy, not future results.
    quarterly pattern removed). It beats naive at every quarter ahead.
 4. **Profit, quarterly: Theta without the quarterly pattern.** Lowest MASE at every horizon and lowest MdAPE 3-4 quarters ahead; the gain over
    naive is small (1-3 points) and not certain. Naive is an equal choice one quarter ahead.
-5. **Range rule:** 80% range = estimate x exp(q10) .. x exp(q90) from the walk-forward log-ratios of the shown model, by kind, frequency,
+5. **Range rule** (Part 2 refits it on the latest three outcome years only: see "Part 2 change" below): 80% range = estimate x exp(q10) .. x exp(q90) from the walk-forward log-ratios of the shown model, by kind, frequency,
    horizon and size bucket (pooled under 50 rows), refreshed with each nightly run. Use the 7.5th-92.5th percentiles where the held-out check
    fell below 78% (annual revenue 3 years, annual profit 4 years, quarterly profit) and the 5th-95th for annual revenue 4 years. Label the
    5-year and 4-quarter ranges "not yet checked on later results". No range for an estimate of zero or below.
@@ -280,6 +280,50 @@ These are the measured results; they describe past accuracy, not future results.
 9. **Company card (section 06):** the card's past-CAGR carry-forward was measured too (unchanged here). For revenue it is behind the combination
    (13.3% against 11.7% at 1 year; 32.0% against 29.9% at 3 years); for profit it is worse than holding the latest figure flat (31.8% against
    24.8%; 56.5% against 45.6%). Part 6 should show the measured range under each figure.
+
+## Part 2 change: ranges from the latest three outcome years (lead review, 13 Dec 2026)
+
+**Ranges come from how estimates missed in FY24 to FY26 results** (quarters: FY25 to FY27). The pooled ranges above include FY22 and FY23
+outcomes, the rebound after the pandemic, which made them far wider and skewed upward. Measured on the same data (q10 / q90 of actual / estimate - 1,
+one year ahead, Large): profit, all years -13% / +103%, by outcome year FY22 -11 / +164, FY23 -26 / +115, FY24 +1 / +89, FY25 -12 / +79, FY26 -8 / +55;
+revenue, all years -7 / +38, FY22 -1 / +62, FY25 -7 / +15, FY26 -9 / +16.
+
+The rule the nightly job now uses (`finlit/forecast/accuracy.py`; docs/forecast/API.md):
+- Window: per kind and frequency, the newest outcome year N (the latest financial year with at least 50 one-period-ahead results) and the two before it.
+  Annual rows go by their outcome year, quarterly rows by the financial year their quarter ends in. The ranges, MdAPE and "closer than flat" all use it.
+- Percentile pair: fitted on outcome years N-3 .. N-1, checked on year N (this replaces the split by origin date above); 10/90, then 7.5/92.5, then 5/95
+  until at least 78% of year N's results fall inside; never narrower than the horizon before.
+- A horizon with fewer than 50 results in the window takes the last horizon with its own range widened by sqrt(h / that horizon) in log space, marked
+  not checked (not needed on this data).
+
+New ranges (q10 .. q90 or the chosen pair, as % of the estimate) and held-out coverage on the newest year (in brackets per size); "pooled": the
+bucket has under 50 rows and the page uses All. 31,666 scored estimates, 2.4 s.
+
+| Kind | Freq | h | Window | Pair | Large | Mid | Small | All | Held-out (All) | MdAPE % (All) |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| revenue | annual | 1 | FY24-FY26 | 10/90 | -9% .. +21% (84.2) | -13% .. +26% (86.3) | -26% .. +39% (84.5) | -20% .. +34% | 84.74 | 9.95 |
+| revenue | annual | 2 | FY24-FY26 | 10/90 | -15% .. +53% (82.5) | -21% .. +58% (79.8) | -36% .. +92% (82.3) | -31% .. +79% | 81.91 | 18.96 |
+| revenue | annual | 3 | FY24-FY26 | 7.5/92.5 | -21% .. +122% (68.8) | -29% .. +135% (76.2) | -56% .. +209% (81.4) | -46% .. +177% | 79.04 | 29.93 |
+| revenue | annual | 4 | FY24-FY26 | 5/95 | -16% .. +311% (97.4) | -36% .. +228% (87.5) | -69% .. +670% (80.7) | -58% .. +469% | 84.12 | 37.34 |
+| revenue | annual | 5 | FY24-FY26 | 5/95 | -9% .. +714% n 48, pooled | -22% .. +490% | -47% .. +775% | -42% .. +778% | not checkable | 45.66 |
+| revenue | quarterly | 1 | FY25-FY27 | 10/90 | -5% .. +17% (79.8) | -10% .. +20% (80.4) | -21% .. +35% (81.2) | -17% .. +30% | 80.91 | 8.05 |
+| revenue | quarterly | 2 | FY25-FY27 | 10/90 | -4% .. +28% (82.5) | -9% .. +27% (80.0) | -21% .. +49% (78.4) | -18% .. +41% | 79.06 | 11.24 |
+| revenue | quarterly | 3 | FY25-FY27 | 10/90 | -1% .. +36% | -7% .. +34% | -26% .. +62% | -18% .. +53% | not checkable | 13.4 |
+| revenue | quarterly | 4 | FY25-FY27 | 10/90 | -2% .. +42% | -8% .. +35% | -26% .. +68% | -19% .. +56% | not checkable | 15.56 |
+| profit | annual | 1 | FY24-FY26 | 10/90 | -9% .. +81% (85.2) | -20% .. +93% (82.3) | -44% .. +114% (79.7) | -37% .. +103% | 80.84 | 25.29 |
+| profit | annual | 2 | FY24-FY26 | 10/90 | -10% .. +152% (81.0) | -27% .. +168% (83.8) | -54% .. +213% (77.2) | -46% .. +192% | 78.88 | 38.27 |
+| profit | annual | 3 | FY24-FY26 | 10/90 | +3% .. +242% (92.0) | -21% .. +232% (79.6) | -53% .. +313% (76.5) | -45% .. +275% | 79.2 | 49.22 |
+| profit | annual | 4 | FY24-FY26 | 7.5/92.5 | -13% .. +352% (91.8) | -25% .. +392% (90.2) | -65% .. +546% (76.5) | -57% .. +493% | 81.22 | 56.8 |
+| profit | annual | 5 | FY24-FY26 | 7.5/92.5 | +17% .. +503% n 43, pooled | -14% .. +1028% n 45, pooled | -48% .. +1025% | -29% .. +941% | not checkable | 61.2 |
+| profit | quarterly | 1 | FY25-FY27 | 7.5/92.5 | -25% .. +78% (81.1) | -40% .. +95% (85.7) | -56% .. +175% (81.5) | -50% .. +148% | 82.2 | 23.59 |
+| profit | quarterly | 2 | FY25-FY27 | 7.5/92.5 | -27% .. +87% (81.6) | -43% .. +133% (85.8) | -60% .. +240% (80.6) | -53% .. +193% | 81.58 | 28.86 |
+| profit | quarterly | 3 | FY25-FY27 | 7.5/92.5 | -27% .. +99% | -38% .. +133% | -58% .. +270% | -53% .. +213% | not checkable | 30.28 |
+| profit | quarterly | 4 | FY25-FY27 | 7.5/92.5 | -31% .. +128% | -39% .. +95% | -64% .. +279% | -56% .. +225% | not checkable | 29.64 |
+
+Reading: one year ahead the ranges are narrower than the pooled ones (profit, Large: -9% .. +81% against -13% .. +103% over all years; revenue, Large: -9% .. +21%
+against -7% .. +38%) and held 79.7% to 86.3% of FY26 results (by kind and size). Three to five years ahead they stay wide: their FY24-FY26 outcomes were estimated from
+FY19-FY23 origins, so the pandemic years are still inside those estimates even though the outcomes are recent. Quarterly 3 and 4 quarters ahead can
+no longer be checked (all their window outcomes fall in FY27, so there is nothing to fit on in FY24-FY26).
 
 ## Caveats
 

@@ -23,7 +23,8 @@ log = logging.getLogger("finlit.forecast.job")
 STAMP_KEY = "forecast:calibrated-at"   # Redis: when the table was last replaced; part of the API's cache key, so a new run is served at once
 BATCH = 100          # companies read from Postgres at a time (each financials section is tens of KB; only the series are kept)
 
-COLUMNS = ("kind", "freq", "h", "size", "q_lo", "q_hi", "level", "n", "coverage", "mdape", "beats_naive_pct", "range_checked", "companies")
+COLUMNS = ("kind", "freq", "h", "size", "q_lo", "q_hi", "level", "n", "coverage", "mdape", "beats_naive_pct", "range_checked", "companies",
+           "window_from", "window_to", "scaled_from")
 INSERT = ("INSERT INTO forecast_calibration (" + ", ".join(COLUMNS) + ", computed_at) VALUES ("   # nosec B608 - fixed column names
           + ", ".join(f"${i}" for i in range(1, len(COLUMNS) + 2)) + ")")
 
@@ -125,9 +126,13 @@ async def run(store) -> dict:
     cal, stats = await asyncio.to_thread(compute, companies)
     t2 = time.monotonic()
     res = {**info, **stats, "sizeError": size_error, "loadSeconds": round(t1 - t0, 1), "testSeconds": round(t2 - t1, 1)}
-    if not cal:
+    if not cal and not stats["scored"]:
         return {**res, "status": "failed", "written": 0,
                 "reason": "No forecast could be tested (no stored financials with enough history); the previous rows are kept."}
+    if not cal:   # results exist, but fewer than MIN_ROWS in the latest three outcome years (a small database): nothing to measure a range on
+        return {**res, "status": "ok", "written": 0,
+                "reason": f"Fewer than {A.MIN_ROWS} results in the latest {A.WINDOW_YEARS} outcome years for any horizon, so no range was measured; "
+                          "the previous rows are kept."}
     res["written"] = await write(store.pool, cal, getattr(store, "redis", None))
     res["seconds"] = round(time.monotonic() - t0, 1)
     res["status"] = "ok"

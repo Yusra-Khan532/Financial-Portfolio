@@ -22,18 +22,26 @@ migration `246_forecast_calibration.sql`, tests `tests/test_forecast_api.py` and
   A company without a market value has none (`sizeBucket: null`, with `sizeNote`) and uses the 'All' rows.
 - Range rule: estimate x exp(q_lo) .. estimate x exp(q_hi), q the percentiles of the past ln(actual/estimate) for the same kind, frequency, horizon and
   size bucket; the API uses the 'All' row when the bucket's row has n < 50. The target is that about 80% of later results land inside (`rangeLevel` 80).
-  The percentile pair is chosen each night by the held-out check (fitted on earlier origins, checked on later ones): 10th-90th; 7.5th-92.5th when fewer
-  than 78% of the later results fell inside; 5th-95th when still fewer. The pair never narrows as the horizon grows (each horizon starts from the pair
-  the one before needed). On the data of 13 Dec 2026 this gives what TEST.md lists (annual revenue 3 years 7.5/92.5, 4 years 5/95; annual profit 4 years
-  7.5/92.5; quarterly profit 7.5/92.5) and also 7.5/92.5 for quarterly revenue 2-4 quarters ahead (77.97% held at 2 quarters with 10/90; 3 and 4 quarters follow it by the never-narrows rule). A horizon that
-  cannot be checked (5 years, 4 quarters: too few later origins) keeps the pair of the horizon before and carries `rangeChecked: false`. No range for
-  an estimate of zero or below, and none while even the 'All' row has fewer than 50 past tests (a new database; the reason gives the count).
+- Rolling window (lead review, 13 Dec 2026): only the outcomes of the latest 3 financial years count, for the ranges and for the accuracy figures alike.
+  The newest outcome year N is, per kind and frequency, the latest financial year (April to March) with at least 50 one-period-ahead results; the window
+  is N-2 .. N. Annual rows go by their outcome year, quarterly rows by the financial year the quarter ends in. On the data of Dec 2026: annual FY24 to
+  FY26, quarterly FY25 to FY27. Why: the FY22 and FY23 outcomes (the rebound after the pandemic) made the ranges far wider and skewed upward (profit,
+  Large, 1 year: q90 +164% for FY22 outcomes, +55% for FY26). Each block says it: `rangeWindow.text` "Ranges come from how estimates missed in FY24 to
+  FY26 results."
+- The percentile pair is chosen each night by the held-out check: fitted on the 3 outcome years ending one year earlier (N-3 .. N-1), checked on year N.
+  10th-90th; 7.5th-92.5th when fewer than 78% of year N's results fell inside; 5th-95th when still fewer. The pair never narrows as the horizon grows
+  (each horizon starts from the pair the one before needed). A horizon that cannot be checked (fewer than 100 rows to fit on or 30 to check: annual 5
+  years, quarterly 3 and 4 quarters on today's data) keeps that pair and carries `rangeChecked: false`.
+- Too few recent results: a horizon whose window holds fewer than 50 results in all does not use older years. It takes the last horizon with its own
+  range and widens it by sqrt(h / that horizon) in log space (`scaledFrom`), with `rangeChecked: false` and a reason. (Not needed on today's data.)
+- No range for an estimate of zero or below, and none while even the 'All' row has fewer than 50 past tests (a new database; the reason gives the count).
 
 ## Table `forecast_calibration` (migration 246)
 `(kind, freq, h, size)` primary key; `size` is `Large | Mid | Small | All` (about 72 rows). `q_lo`, `q_hi` (log-ratio percentiles), `level` (the
 pair's width: 80, 85 or 90), `n` (log-ratios behind them), `coverage` (held-out %, null when not checkable or fewer than 30 later rows in the group),
 `mdape`, `beats_naive_pct` (null for the flat estimate itself), `range_checked`, `companies` (companies with at least one scored forecast in the group;
-the profit note's N), `computed_at`.
+the profit note's N), `window_from` / `window_to` (the outcome years, e.g. FY24 / FY26), `scaled_from` (the horizon a too-thin horizon's range was
+widened from), `computed_at`. Every figure in a row describes the window only.
 
 ## Endpoint
 `GET /api/forecast/{symbol}?statement=consolidated|standalone` (default: consolidated, else standalone, as `/api/outlook`).
@@ -55,10 +63,12 @@ Same plan gate as `POST /api/outlook/{symbol}` (the dependency `gold_ctx`: Plati
         "basis": "revenue",                                   // or "total income (a bank or lender)", "net profit without one-off items"
         "unit": "Cr",
         "history": [{"period": "FY26", "value": 267021.0}],   // reported, oldest first (up to 10 years, 12 quarters); null where not stored
-        "points": [{"period": "FY27", "h": 1, "value": 285880.3, "lo": 264602.79, "hi": 394274.67, "percentiles": [10.0, 90.0],
+        "points": [{"period": "FY27", "h": 1, "value": 285880.3, "lo": 259259.4, "hi": 346036.71, "percentiles": [10.0, 90.0],
                     "rangeChecked": true, "rangeReason": null}],          // h = 1..5 (quarters: 1..4)
         "rangeLevel": 80,                                     // the target: % of later results the range aims to hold
-        "accuracy": [{"h": 1, "n": 363, "companies": 82, "sizeUsed": "Large", "mdape": 8.36, "coverage": 79.38, "beatsNaivePct": 73.28,
+        "rangeWindow": {"from": "FY24", "to": "FY26", "text": "Ranges come from how estimates missed in FY24 to FY26 results."},
+        "accuracy": [{"h": 1, "n": 239, "companies": 82, "sizeUsed": "Large",
+                      "window": {"from": "FY24", "to": "FY26"}, "scaledFrom": null, "mdape": 6.54, "coverage": 84.15, "beatsNaivePct": 70.71,
                       "rangeChecked": true, "reason": null}],              // measured, per horizon, from the row the range used
         "note": null                                          // the flat-profit sentence; the lender sentence for a lender's revenue
       },
@@ -79,7 +89,8 @@ accuracy test has run.").
 
 Changes from the first draft of this contract, and why: `rangeLevel` is the 80% target, and each point carries its own `percentiles` (the pair
 differs by horizon, so one block-level figure could not describe it); points also carry `h` and `rangeReason`; blocks carry `basis`; accuracy
-entries carry `companies`, `sizeUsed`, `rangeChecked` and `reason`; the response carries `sizeNote`; the table has a `companies` column (the profit
+entries carry `companies`, `sizeUsed`, `window`, `scaledFrom`, `rangeChecked` and `reason`; blocks carry `rangeWindow` (the rolling window, lead
+review); the table has `window_from`, `window_to`, `scaled_from`; the response carries `sizeNote`; the table has a `companies` column (the profit
 note needs a count of companies, which `n`, a count of forecasts, is not); the cache key also carries the accuracy run's stamp; the first draft's
 "Median of 4 models (naive, ...)" was wrong: the annual combination is the median of drift, damped trend and Theta (models.py).
 

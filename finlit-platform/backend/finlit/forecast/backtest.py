@@ -78,6 +78,7 @@ class Row:
     actual: float
     naive: float
     scale: Optional[float]
+    outcome_end: str = ""        # the outcome period's end date where stored (forecast v2 part 2: its financial year)
 
 
 def _num(v) -> Optional[float]:
@@ -306,7 +307,7 @@ def walk_forward(c: CompanyData, freq: str, kind: str, models: Dict[str, ModelFn
                 if est is None or math.isnan(est):
                     continue
                 rows.append(Row(c.symbol, c.size, kind, freq, name, k, s.labels[oi], str(s.ends[oi] or s.labels[oi]), s.labels[j], len(train),
-                                float(est), float(s.values[j]), float(nv[k - 1]), scale))   # type: ignore[arg-type, index]
+                                float(est), float(s.values[j]), float(nv[k - 1]), scale, str(s.ends[j] or "")))   # type: ignore[arg-type, index]
     return rows
 
 

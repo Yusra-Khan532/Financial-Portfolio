@@ -20,8 +20,10 @@ QPROF = [5, 4, 4.5, 6, 5.5, 4.4, 5, 6.6, 6, 4.8, 5.5, 7.2]
 BANNED = re.compile(r"\b(buy|sell|hold|target|best|will grow|recommend\w*|guarantee\w*)\b")
 
 
-def row(kind, freq, h, size="All", q_lo=-0.2, q_hi=0.3, level=80, n=500, coverage=81.0, mdape=12.0, beats=58.0, checked=True, companies=700):
-    return A.CalRow(kind, freq, h, size, q_lo, q_hi, level, n, coverage, mdape, beats, checked, companies)
+def row(kind, freq, h, size="All", q_lo=-0.2, q_hi=0.3, level=80, n=500, coverage=81.0, mdape=12.0, beats=58.0, checked=True, companies=700,
+        scaled_from=None):
+    wf, wt = ("FY24", "FY26") if freq == "annual" else ("FY25", "FY27")
+    return A.CalRow(kind, freq, h, size, q_lo, q_hi, level, n, coverage, mdape, beats, checked, companies, wf, wt, scaled_from)
 
 
 def fake_table(**over):
@@ -80,8 +82,10 @@ def test_response_with_a_calibration_pins_the_numbers():
     p1 = ra["points"][0]
     assert p1["lo"] == pytest.approx(176.82 * math.exp(-0.1), abs=0.01) and p1["hi"] == pytest.approx(176.82 * math.exp(0.2), abs=0.01)   # Large row
     assert p1["percentiles"] == [10.0, 90.0] and p1["rangeChecked"] and p1["rangeReason"] is None
-    assert ra["accuracy"][0] == {"h": 1, "n": 120, "companies": 90, "sizeUsed": "Large", "mdape": 12.0, "coverage": 81.0, "beatsNaivePct": 61.0,
-                                 "rangeChecked": True, "reason": None}
+    assert ra["accuracy"][0] == {"h": 1, "n": 120, "companies": 90, "sizeUsed": "Large", "window": {"from": "FY24", "to": "FY26"}, "scaledFrom": None,
+                                 "mdape": 12.0, "coverage": 81.0, "beatsNaivePct": 61.0, "rangeChecked": True, "reason": None}
+    assert ra["rangeWindow"] == {"from": "FY24", "to": "FY26", "text": "Ranges come from how estimates missed in FY24 to FY26 results."}
+    assert r["kinds"]["revenue"]["quarterly"]["rangeWindow"]["text"] == "Ranges come from how estimates missed in FY25 to FY27 results."
     assert ra["history"][-1] == {"period": "FY24", "value": 161.05} and len(ra["history"]) == 6
     # profit, annual: the latest year held flat, with the note and N from the table
     pa = r["kinds"]["profit"]["annual"]
@@ -149,6 +153,19 @@ def test_no_range_from_too_few_past_tests_even_pooled():
     assert p[1]["rangeReason"] == "Only 30 past tests for this horizon so far (at least 50 are needed), so no measured range yet."
 
 
+def test_a_range_scaled_from_a_shorter_horizon_says_so():
+    t = fake_table()
+    t[("revenue", "annual", 5, "All")] = row("revenue", "annual", 5, n=12, q_lo=-0.2 * math.sqrt(5 / 4), q_hi=0.3 * math.sqrt(5 / 4), level=85,
+                                             coverage=None, checked=False, scaled_from=4)
+    del t[("revenue", "annual", 5, "Large")]
+    r = SV.build_response("ABC", "consolidated", sections(), "Large", t, "x")["kinds"]["revenue"]["annual"]
+    p5, a5 = r["points"][4], r["accuracy"][4]
+    assert p5["lo"] == pytest.approx(p5["value"] * math.exp(-0.2 * math.sqrt(1.25)), abs=0.01) and p5["rangeChecked"] is False
+    assert p5["rangeReason"] == ("Too few results 5 years ahead in FY24 to FY26 to measure this range directly, so it is the 4-year range widened by "
+                                 "the square root of 5/4; not yet checked on later results.")
+    assert a5["scaledFrom"] == 4 and a5["n"] == 12 and a5["reason"].startswith("Coverage: Too few results 5 years ahead")
+
+
 def test_a_loss_year_is_held_flat_without_a_range():
     r = SV.build_response("LOSS", "consolidated", sections(prof=[10, 11, 12, 13, 14, -5]), "Mid", fake_table(), "x")
     pa = r["kinds"]["profit"]["annual"]
@@ -176,20 +193,25 @@ async def test_forecast_is_platinum_only_and_answers(app, anon):  # noqa: F811
     assert (await plat.get("/api/forecast/RELIANCE?statement=other")).status_code == 422
     again = await plat.get("/api/forecast/RELIANCE")
     assert again.status_code == 200 and again.json() == j
-    # the nightly job on the stored report: its rows are read at once (the cache key carries the job's stamp), the table is replaced, not added to
+    # the nightly job on the stored report: one company is too few results for a range, so nothing is replaced and the job says why
     from finlit.forecast import job as J
     store = app.state.store
     res = await J.run(store)
-    assert res["status"] == "ok" and res["companies"] >= 1 and res["written"] > 0, res
+    assert res["status"] == "ok" and res["companies"] >= 1 and res["scored"] > 0 and res["written"] == 0 and "previous rows are kept" in res["reason"]
+    assert (await plat.get("/api/forecast/RELIANCE")).json()["calibratedAt"] is None
+    # rows written by a run are read at once (the cache key carries the run's stamp), and a second write replaces them, never adds to them
+    rows = [A.CalRow(k, f, h, "All", -0.1, 0.2, 80, 500, 81.0, 10.0, None if (k, f) == ("profit", "annual") else 55.0, True, 300,
+                     "FY24" if f == "annual" else "FY25", "FY26" if f == "annual" else "FY27")
+            for (k, f) in A.SHOWN for h in range(1, (6 if f == "annual" else 5))]
+    assert await J.write(store.pool, rows, store.redis) == 18
     after = (await plat.get("/api/forecast/RELIANCE")).json()
     assert after["calibratedAt"] and after["calibratedAt"].endswith("Z")
-    p1 = after["kinds"]["revenue"]["annual"]["points"][0]
-    assert p1["lo"] is None and p1["rangeReason"].startswith("Only ") and "past tests for this horizon" in p1["rangeReason"]   # one company: too few
-    assert after["kinds"]["revenue"]["annual"]["accuracy"][0]["sizeUsed"] == "All"   # one company: every bucket is under 50 rows
-    async with store.pool.acquire() as conn:
-        n1 = await conn.fetchval("SELECT count(*) FROM forecast_calibration")
-        assert n1 == res["written"]
-        await J.run(store)
-        assert await conn.fetchval("SELECT count(*) FROM forecast_calibration") == n1
+    b = after["kinds"]["revenue"]["annual"]
+    p1 = b["points"][0]
+    assert p1["lo"] == pytest.approx(p1["value"] * math.exp(-0.1), abs=0.01) and b["rangeWindow"]["text"].endswith("FY24 to FY26 results.")
+    assert b["accuracy"][0]["sizeUsed"] == "All" and after["kinds"]["profit"]["annual"]["note"].startswith("In past tests on 300 companies")
+    assert await J.write(store.pool, rows, store.redis) == 18
+    table, at = await J.read(store.pool)
+    assert len(table) == 18 and at
     for c in (gold, plat):
         await c.aclose()
