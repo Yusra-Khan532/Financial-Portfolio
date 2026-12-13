@@ -20,3 +20,25 @@ Two annual line charts (revenue, profit) above the tables: reported years solid 
 which stays under the input's name with how much the horizon's weights count it; an input with no figure shows a dash until it is set. "Combined yearly rate" is the
 server's rate; "Reset to the company's figures" clears the user's rates. Profit and revenue each keep their own rates; changing the horizon changes only the weights. No range band is drawn: the model gives one rate, not a range.
 The earlier outlook score, group scores and four-quarter range were replaced by this model (see git history).
+
+## Scenario planner (forecasting v2, part 5)
+A "what if" card on `/outlook/:symbol`, after the year table, the takeaways and "What this number assumes", before the methodology notes; inside the same Gold gate.
+Code: `frontend/src/lib/scenario.ts` (pure arithmetic, tested in `scenario.test.ts`), `components/ScenarioPlanner.tsx` (the card), `charts/ScenarioChart.tsx`
+(the chart; `OutlookChart` is unchanged), `styles/scenario.css` (every rule under `ol-sc-`). It reads the company's yearly P&L (`/api/stocks/{symbol}/financials`,
+the same basis as the estimate above it); nothing new on the server.
+- Starting drivers, from the latest reported year: revenue growth = the 3-year compound growth, else the 1-year change, kept within -50% to +50%
+  (the card says which); operating margin = operating profit / revenue; other income and depreciation as shares of revenue (held); finance costs in
+  rupees crore, changed by a percent a year (0% in the Middle case; the latest year's own change is shown beside it); tax rate = tax / profit before tax,
+  kept within 0% to 35% (25%, with a note, when that year had no profit before tax); the minorities' share = 1 - net profit / (PBT - tax), kept within 0% to 50%, held.
+- Each year: revenue = last year x (1 + growth); operating profit = revenue x margin; PBT = operating profit + other income - finance costs - depreciation
+  (no exceptional items); tax only on a profit; net profit = (PBT - tax) x (1 - minorities' share).
+- Reconcile: the same formula on the latest year's own parts. If it misses the reported net profit by more than 5%, the card says so ("These components add up to X;
+  the reported net profit is Y (difference Z%), so the starting point is scaled to the reported figure") and every year's net profit is multiplied by reported / computed.
+  If one is a profit and the other a loss, no scenarios are drawn and the card says why.
+- Cases (the preset idea of a driver-based scenario dashboard, adapted to a listed company's P&L): Middle = the company's own figures; Lower = growth -5 points,
+  margin -2 points, finance costs +10% a year; Higher = growth +5 points, margin +1 point, finance costs -5% a year; tax unchanged. Every driver of every case can be
+  moved (slider and number box); "Reset to the company's figures" puts all three back.
+- Not shown, with the reason in words: banks and lenders (the site's lender flag), insurers (recognised by name), fewer than two reported years, or a latest year
+  without revenue, operating profit, PBT or net profit. A missing other income, finance cost or depreciation is taken as zero and listed.
+- Chart: reported years a continuous solid line with filled dots; each case a dotted line (`stroke-dasharray="2 5"`, round ends) with hollow dots, joined at the latest
+  reported year; the "Forecast starts FYxx" divider. Wording: "If these assumptions held. Not a prediction or advice."
