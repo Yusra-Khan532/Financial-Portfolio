@@ -33,6 +33,10 @@
 .biz-desc { position: relative; margin: 0 0 18px; color: var(--muted); line-height: 1.75; max-width: 70ch; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; } .biz-desc.open { -webkit-line-clamp: unset; display: block; }
 .biz-actions { position: relative; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 900px) { .biz2 { grid-template-columns: 1fr; } }
+/* task #663 (search pipeline S3): "How healthy is X financially?" under the company card, in the words of the company's crawler page (stock/CompanyAnswer.tsx) */
+.ca-card { margin-top: 16px; }
+.ca-h { margin: 0 0 8px; font: 400 var(--fs-18) var(--serif); color: var(--text); }
+.ca-p { margin: 0; color: var(--muted); line-height: 1.7; max-width: 80ch; }
 
 /* dividends */
 .div2 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }

@@ -67,3 +67,5 @@ main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px 
   .pfq { display: none !important; } .pfq-hub .pfq-search, .pfq-hub .pfq-jump, .pfq-bulk { display: none !important; }
   .pfq-hub .pfq-a { grid-template-rows: 1fr !important; } .pfq-hub .pfq-a > div { visibility: visible !important; } .pfq-hub .pfq-q svg { display: none; } .pfq-hub .pfq-i { break-inside: avoid; }
 }
+/* task #663 (search pipeline S3): a company report's own questions under the page's (components/PageFaqs.tsx), headed like a Phase 2 group */
+.pfq-coh { margin: 18px 0 6px; font: 600 var(--fs-16) var(--serif, inherit); color: var(--text); }

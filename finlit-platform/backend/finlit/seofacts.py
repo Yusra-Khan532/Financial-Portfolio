@@ -98,3 +98,92 @@ async def keep_before_drop(conn: Any, symbols: List[str], timeout: Optional[floa
         await conn.execute(UPSERT, symbol, statement, json.dumps(facts, ensure_ascii=False, default=str), timeout=timeout)
         kept += 1
     return kept, missing
+
+
+# ---------------------------------------------------------------- the company page's facts, as the crawler page and the report's answers read them
+async def page(app: Any, symbol: str) -> Optional[tuple]:
+    """A company page's (name, sector, facts, group), or None for an unknown symbol: the stored report first, else the kept record, with the next results
+    date, the ISIN and the full name. Kept ten minutes per process (seo.remember). The crawler page (web.py) and GET /api/stocks/{symbol}/answers read it."""
+    sym = symbol.upper()
+    if not seo.SYMBOL.match(sym):
+        return None
+    hit, value = seo.recall(sym)
+    if hit:
+        return value
+    async with app.state.store.pool.acquire() as conn:
+        row = await conn.fetchrow("SELECT name, sector, has_consolidated FROM companies WHERE symbol = $1", sym)
+        facts, group = None, None
+        if row:
+            try:    # search growth, Phase 1: the company's own stored figures; any failure here leaves the page with its name and sector, never an error
+                facts, group = await company_facts(conn, sym, row.get("has_consolidated") is not False)
+            except Exception:
+                log.warning("seo company facts failed for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)   # SYMBOL already allows no line break; stripped for the log anyway
+        if facts:
+            facts = await with_next_results(conn, sym, facts)
+    if facts:
+        facts = await with_identity(app, sym, facts)
+    value = (row["name"], row["sector"], facts, group) if row else None
+    seo.remember(sym, value)    # type: ignore[arg-type]
+    return value
+
+
+async def with_next_results(conn, sym: str, facts: dict) -> dict:
+    """Task #663: the company's next results date, from FinLit's results calendar (feed_items rows the `refresh-calendars` job stores from the
+    provider's results calendar, docs/RESULTS-REFRESH.md): its next board meeting for results, today or later (India time). Left out when none is
+    announced; never guessed."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from .calendars import SOURCE_RESULTS
+    try:
+        nxt = await conn.fetchval("SELECT min(item_date) FROM feed_items WHERE kind = 'result' AND symbol = $1 AND source = $2 AND item_date >= $3",
+                                  sym, SOURCE_RESULTS, datetime.now(ZoneInfo("Asia/Kolkata")).date())
+    except Exception:
+        log.warning("seo next results date not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
+        return facts
+    return {**facts, "nextResults": nxt.isoformat()} if nxt else facts
+
+
+async def with_identity(app, sym: str, facts: dict) -> dict:
+    """Task #663: the company's ISIN and full name, added the way the API adds them to the summary it serves (api.with_isin): stored reports and
+    kept facts carry neither the ISIN nor a name the provider cut at 35 characters (task #657). Each list is read once an hour per process."""
+    from . import company_names, isin as isin_mod
+    out = dict(facts)
+    try:
+        if not out.get("isin"):
+            code = (await isin_mod.symbol_isins(app)).get(sym)
+            if code:
+                out["isin"] = code
+        full = (await company_names.completed(app)).get(sym)
+        if full and len(out.get("legal") or "") == company_names.CUT and len(full) > company_names.CUT:
+            out["legal"] = full
+    except Exception:
+        log.warning("seo company identity not added for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
+    return out
+
+
+async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
+    """The facts the crawler HTML shows, from the same stored sections the report reads, trimmed to what a visitor who is not signed in is sent
+    (redact_section at the visitor's plan), so the page never says more than the app shows that visitor. One query, and a second for the kept record 
+    when no report is stored; the parsed facts are small (about 2 KB)."""
+    from .auth.entitlements import redact_section
+    from .auth.service import ANON
+    rows = await conn.fetch("SELECT statement, section, body FROM snapshots WHERE symbol = $1 AND section = ANY($2::text[])", sym, list(SECTIONS))
+    statement = pick({r["statement"] for r in rows if r["section"] == "summary"}, consolidated)
+    if statement is None:
+        # task #663: no stored report (the bulk scoring keeps only a score row, the prune drops reports nobody opened): the facts kept on their own
+        facts = await stored(conn, sym, consolidated)
+        if facts is None:
+            return None, None
+    else:
+        sections = {}
+        for r in rows:
+            if r["statement"] == statement:
+                body = r["body"]
+                sections[r["section"]] = redact_section(r["section"], json.loads(body if isinstance(body, str) else bytes(body)), ANON.plan)
+        facts = seo.company_facts(sections)
+    try:
+        from . import sector_api
+        group = sector_api.group_of(sym)
+    except Exception:
+        group = None
+    return facts, group
