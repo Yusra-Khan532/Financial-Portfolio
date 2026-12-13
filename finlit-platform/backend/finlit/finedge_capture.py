@@ -79,6 +79,7 @@ DAILY_FROM_YEAR = 2018
 DAILY_ENDPOINTS = ("daily-quotes", "daily-price-ratios")
 FROM_YEAR_TEXT = "invalid from year"
 _FROM_FLOOR: Dict[str, int] = {}           # endpoint -> the earliest from year FinEdge accepts, as learned from its answers (this run)
+REPLAN_BATCH = 2000                         # rows closed per statement (each well inside the job's 120 s command timeout)
 BEYOND_HISTORY = "beyond FinEdge's history: FinEdge serves this series from {floor} only (it refuses an older from year with 'invalid from year')"
 # Pace (owner's decision, 29 Nov 2026): 2 calls a second outside Indian market hours, 0.5 a second in them (09:00-16:00 IST on weekdays); after
 # a single throttle in a run, at most 1 a second for the rest of it. Evidence for 2 a second: the results-light job's 0.4 s pause ran without 503s
@@ -920,11 +921,17 @@ async def replan_from_year(conn) -> Dict[str, int]:
     (one request). Nothing stored is removed: the refusals FinEdge gave stay in finedge_raw. Returns the counts."""
     out = {"beyond": 0, "reasked": 0}
     for ep, floor in sorted(_FROM_FLOOR.items()):
-        out["beyond"] += int(await conn.fetchval(
-            "WITH u AS (UPDATE finedge_plan SET state = 'empty', done_at = now(), reason = $3, recheck = false "
-            "WHERE endpoint = $1 AND meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'to_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'to_key'))::int < $2 "
-            "AND ((state = 'failed' AND reason ILIKE '%' || $4 || '%') OR (state = 'pending' AND NOT recheck)) RETURNING 1) SELECT count(*) FROM u",
-            ep, floor, BEYOND_HISTORY.format(floor=floor), FROM_YEAR_TEXT) or 0)
+        # in batches (13 Dec 2026): the first live run had ~115,000 rows to close, and one statement that size passed the job's 120 s command
+        # timeout on the busy server ("TimeoutError"); each batch is its own short statement, and the next run carries on where one stopped
+        keys = [r["req_key"] for r in await conn.fetch(
+            "SELECT req_key FROM finedge_plan WHERE endpoint = $1 AND state IN ('failed', 'pending') AND meta ->> 'fmt' = 'year' "
+            "AND (params ->> (meta ->> 'to_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'to_key'))::int < $2 "
+            "AND ((state = 'failed' AND reason ILIKE '%' || $3 || '%') OR (state = 'pending' AND NOT recheck))", ep, floor, FROM_YEAR_TEXT)]
+        for i in range(0, len(keys), REPLAN_BATCH):
+            out["beyond"] += int(await conn.fetchval(
+                "WITH u AS (UPDATE finedge_plan SET state = 'empty', done_at = now(), reason = $2, recheck = false "
+                "WHERE req_key = ANY($1::text[]) AND state IN ('failed', 'pending') RETURNING 1) SELECT count(*) FROM u",
+                keys[i:i + REPLAN_BATCH], BEYOND_HISTORY.format(floor=floor)) or 0)
         rows = await conn.fetch(
             "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, state FROM finedge_plan "
             "WHERE endpoint = $1 AND meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$' "
@@ -1022,11 +1029,14 @@ async def start_final_pass(conn, now: datetime, skip: Optional[List[str]] = None
     if waiting and now < FINAL_LATEST:
         return None
     year = str(now.astimezone(IST).year)
-    n = int(await conn.fetchval(
-        "WITH u AS (UPDATE finedge_plan SET state = 'pending', recheck = true, attempts = 0, next_try_at = now(), meta = meta || '{\"final\": 1}'::jsonb "
-        "WHERE state = 'ok' AND NOT recheck AND NOT (path LIKE ANY($1::text[])) "
-        "AND (NOT (meta ? 'to_key') OR NOT (params ? (meta ->> 'to_key')) OR left(params ->> (meta ->> 'to_key'), 4) >= $2) RETURNING 1) "
-        "SELECT count(*) FROM u", list(skip or []), year) or 0)
+    keys = [r["req_key"] for r in await conn.fetch(
+        "SELECT req_key FROM finedge_plan WHERE state = 'ok' AND NOT recheck AND NOT (path LIKE ANY($1::text[])) "
+        "AND (NOT (meta ? 'to_key') OR NOT (params ? (meta ->> 'to_key')) OR left(params ->> (meta ->> 'to_key'), 4) >= $2)", list(skip or []), year)]
+    n = 0
+    for i in range(0, len(keys), REPLAN_BATCH):          # in batches: each statement short (the job's 120 s command timeout)
+        n += int(await conn.fetchval(
+            "WITH u AS (UPDATE finedge_plan SET state = 'pending', recheck = true, attempts = 0, next_try_at = now(), meta = meta || '{\"final\": 1}'::jsonb "
+            "WHERE req_key = ANY($1::text[]) AND state = 'ok' AND NOT recheck RETURNING 1) SELECT count(*) FROM u", keys[i:i + REPLAN_BATCH]) or 0)
     await set_meta(conn, META_FINAL, {"at": now.isoformat(timespec="seconds"), "picked": n, "same": 0, "changed": 0, "unanswered": 0,
                                       "startedWithCaptureLeft": bool(waiting)})
     return n
@@ -1040,8 +1050,12 @@ async def plan_classifications(conn, today: date) -> int:
     if last and datetime.now(timezone.utc) - datetime.fromisoformat(last["at"]) < PLAN_EVERY:
         return 0
     names: Dict[str, set] = {"sector": set(), "industry": set()}
-    for r in await conn.fetch("SELECT DISTINCT ON (req_key) body_gz FROM finedge_raw WHERE endpoint = 'company-profile' AND http_status = 200 "
-                              "ORDER BY req_key, fetched_at DESC"):
+    keys = [r["req_key"] for r in await conn.fetch("SELECT req_key FROM finedge_plan WHERE endpoint = 'company-profile' AND state = 'ok'")]
+    bodies: List[Any] = []
+    for i in range(0, len(keys), 500):        # by request key (finedge_raw's unique index), never a scan of the answers table
+        bodies += await conn.fetch("SELECT DISTINCT ON (req_key) body_gz FROM finedge_raw WHERE req_key = ANY($1::text[]) AND http_status = 200 "
+                                   "ORDER BY req_key, fetched_at DESC", keys[i:i + 500])
+    for r in bodies:
         try:
             p = json.loads(gzip.decompress(r["body_gz"]))
         except (ValueError, OSError):
@@ -1118,7 +1132,10 @@ async def report(conn) -> Dict[str, Any]:
     calls, expected = sum(r["calls"] for r in runs), sum(r["expected"] for r in runs)
     observed = calls / expected * calls_per_hour() if expected else None    # requests an hour, as the latest runs really went
     secs = (totals["pending"] / observed if observed else planned_eta) * 3600
-    comp = await completeness(conn, table)
+    try:
+        comp = await completeness(conn, table)
+    except (asyncio.TimeoutError, TimeoutError):        # never a reason to lose the run's summary
+        comp = None
     return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table, "completeness": comp,
             "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
             "etaHours": round(secs / 3600, 1), "etaPlannedHours": round(planned_eta, 1), "observedPerHour": round(observed) if observed else None,
@@ -1154,7 +1171,9 @@ async def completeness(conn, table: Optional[Dict[str, Dict[str, int]]] = None) 
     from .flows import get_meta
     rows = await conn.fetch("SELECT tier, endpoint, state, reason, count(*) AS n FROM finedge_plan WHERE state IN ('empty', 'failed', 'split') "
                             "GROUP BY 1, 2, 3, 4")
-    newest = {r["endpoint"]: r["at"] for r in await conn.fetch("SELECT endpoint, max(fetched_at) AS at FROM finedge_raw GROUP BY 1")}
+    # the newest answer per endpoint from the plan (done_at is set when an answer is stored, the final pass included): a scan of finedge_raw
+    # (about 1 GB) every run is too slow on the busy server
+    newest = {r["endpoint"]: r["at"] for r in await conn.fetch("SELECT endpoint, max(done_at) AS at FROM finedge_plan WHERE state IN ('ok', 'empty') GROUP BY 1")}
     if table is None:
         table = {}
         for r in await conn.fetch("SELECT tier, endpoint, coalesce(basis, '-') AS basis, state, count(*) AS n FROM finedge_plan GROUP BY 1, 2, 3, 4"):
@@ -1466,7 +1485,11 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 async with store.pool.acquire() as conn:
                     await give_up_killed(conn)
                     stats["retired"] = await apply_plan_changes(conn, today)
-                    stats["fromYear"] = {"floors": await learn_from_floors(conn), **await replan_from_year(conn)}
+                    try:                                  # a slow statement here never fails the run: the next run plans again
+                        stats["fromYear"] = {"floors": await learn_from_floors(conn), **await replan_from_year(conn)}
+                    except (asyncio.TimeoutError, TimeoutError) as exc:
+                        stats["fromYear"] = {"floors": dict(_FROM_FLOOR), "error": type(exc).__name__}
+                        log.warning("finedge capture: planning again from FinEdge's first year did not finish: %s", type(exc).__name__)
                     try:                                  # the verification set first (lane 0); a failure only leaves the tiers' own order
                         stats["verification"] = await mark_verification(conn)
                     except Exception as exc:              # nosec B110 - the order is a preference, never a reason to stop the capture
@@ -1474,7 +1497,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 async with store.pool.acquire() as conn:
                     try:
                         stats["classifications"] = await plan_classifications(conn, today)
-                    except Exception as exc:              # nosec B110 - coverage extra, never a reason to stop the capture
+                    except Exception as exc:              # nosec B110 - includes a timeout              # nosec B110 - coverage extra, never a reason to stop the capture
                         log.warning("finedge capture: classification requests not planned: %s", type(exc).__name__)
                     final = await start_final_pass(conn, now_ist(), _skip_prefixes(skips)) if today >= FINAL_EARLIEST.date() else None
                     if final is not None:

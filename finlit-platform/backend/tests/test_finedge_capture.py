@@ -1103,6 +1103,14 @@ async def test_failures_left_by_the_old_halving_are_planned_again(store):  # noq
         st = {r["params"]: (r["state"], r["reason"]) for r in await conn.fetch("SELECT params->>'from' || '-' || (params->>'to') AS params, state, reason FROM finedge_plan")}
         assert await fc.replan_from_year(conn) == {"beyond": 0, "reasked": 0}         # once: nothing left to plan again
     assert got == {"beyond": 3, "reasked": 2}
+    # many rows: closed in batches, each statement short (the first live run passed the 120 s command timeout in one statement)
+    many = [fc._row(5, 9, "daily-price-ratios", f"/daily-price-ratios/S{i}", {"statement_type": "c", "from": "2016", "to": "2016"}, f"S{i}", "c", True,
+                    dict(base["meta"])) for i in range(fc.REPLAN_BATCH + 7)]
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, many)
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400: invalid from year' WHERE req_key = ANY($1::text[])", [r["req_key"] for r in many])
+        await fc.learn_from_floors(conn)
+        assert (await fc.replan_from_year(conn))["beyond"] == fc.REPLAN_BATCH + 7
     assert st["2016-2016"][0] == st["2017-2017"][0] == st["2007-2011"][0] == "empty" and "beyond FinEdge's history" in st["2007-2011"][1]
     assert st["2015-2019"][0] == st["2017-2021"][0] == "split"
     assert st["2018-2019"][0] == st["2018-2021"][0] == "pending" and st["2018-2018"][0] == "ok"
@@ -1200,7 +1208,7 @@ async def test_completeness_names_every_endpoint_and_why_and_turns_complete_only
     async with store.pool.acquire() as conn:
         await fc.insert_rows(conn, [a, b, c])
         await fc.store_answer(conn, a, 200, json.dumps({"symbol": "A", "sector": "Banks", "industry": "Private Banks"}).encode(), "capture")
-        await conn.execute("UPDATE finedge_plan SET state = 'ok' WHERE req_key = $1", a["req_key"])
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() WHERE req_key = $1", a["req_key"])
         await conn.execute("UPDATE finedge_plan SET state = 'empty', reason = $2 WHERE req_key = $1", b["req_key"], fc.BEYOND_HISTORY.format(floor=2018))
         await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400: bad symbol' WHERE req_key = $1", c["req_key"])
         comp = await fc.completeness(conn)
