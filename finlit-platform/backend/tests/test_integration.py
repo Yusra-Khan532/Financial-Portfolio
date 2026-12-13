@@ -5,6 +5,7 @@ import asyncio
 import os
 import statistics
 import time
+from types import SimpleNamespace
 
 import asyncpg
 import httpx
@@ -12,7 +13,7 @@ from finlit import jsonx
 import pytest
 from finlit.screener.data import get_table
 
-from finlit import worker
+from finlit import security, worker
 from finlit.api import create_app
 from finlit.config import Settings
 from finlit.finedge import FinEdgeClient
@@ -253,7 +254,11 @@ async def test_security_headers(api):
     assert (await api.post("/api/stocks/RELIANCE")).status_code == 405  # read-only API
 
 
-async def test_rate_limit_returns_429(ingested):
+async def test_rate_limit_returns_429(ingested, monkeypatch):
+    # The limiter counts in clock-minute windows (security.RateLimiter). Its clock is held at the middle of the current minute, so the 7 requests
+    # never straddle two windows on a slow runner (task #711: main's CI got seven 200s at 08:24 UTC 13 Dec 2026).
+    held = (time.time() // 60) * 60 + 30
+    monkeypatch.setattr(security, "time", SimpleNamespace(time=lambda: held))
     app, transport = await _client(ingested, rate_limit_per_minute=5)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=transport, base_url="http://test") as c:
         codes = [(await c.get("/api/stocks/RELIANCE")).status_code for _ in range(7)]
