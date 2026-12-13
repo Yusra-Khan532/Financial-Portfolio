@@ -22,6 +22,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { nf, MINUS, dateFormat } from "../../../lib/format";
 import { PLAN_OF, type MarketLine, type Preset, type PresetGroup } from "../../../lib/presets";
 import { useUI } from "../../../lib/ui";
+import { gateTag, partOf } from "../../../lib/planNames";
 import type { PresetRoute } from "./usePresetRoute";
 import { Icon } from "../../../lib/icons";
 import "../../../styles/presets.css";
@@ -169,7 +170,7 @@ export function ScreensStrip({ route }: { route: PresetRoute; oneLine?: boolean 
   const { upgrade } = useUI();
   const [picked, setPicked] = useState<string | null>(null);
   const inv = useInvite();
-  const plan = PLAN_OF[route.tab], planName = plan === "gold" ? "Gold" : "Silver";
+  const plan = PLAN_OF[route.tab], planLabel = gateTag(plan);
   const groups = route.groups;
   const activeGroup = groups.find((g) => g.presets.some((p) => p.id === route.id))?.id ?? null;
   // A1: with no list open and no group picked, no group is lit and the cards row is hidden (Top rated used to be lit while the table showed every company)
@@ -180,7 +181,7 @@ export function ScreensStrip({ route }: { route: PresetRoute; oneLine?: boolean 
   useEffect(() => { if (!route.id) { if (invite) setInvite(null); setPicked(null); } else setPicked((g) => (g && groups.find((x) => x.id === g)?.presets.some((p) => p.id === route.id) ? g : null)); }, [route.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (p: Preset) => {
     if (p.status === "blocked") return;
-    if (p.locked) { upgrade(plan, `Prebuilt screens on this page are part of ${planName}.`); return; }
+    if (p.locked) { upgrade(plan, `Prebuilt screens on this page are part of ${partOf(plan)}.`); return; }
     setInvite(null);                                     // A1/A2: picking a card ends the light-up
     route.choose(p.id);
   };
@@ -220,7 +221,7 @@ export function ScreensStrip({ route }: { route: PresetRoute; oneLine?: boolean 
       {shown && <GroupLine group={shown} n={n} hint={(lit && inv.opened) || activeGroup === shown.id} market={market && MARKET_GROUPS.includes(shown.id) ? market : null} />}
       {shown && <div key={lit ? `lit-${inv.n}` : "rest"} ref={cardsRef} id="rms-panel" role="tabpanel" aria-labelledby={`rms-gt-${shown.id}`} className={"rms-cards" + (lay.phone ? "" : " is-bal") + (lit ? " fl-lit" : "")}
         style={lay.cardCols ? ({ "--cols": lay.cardCols } as CSSProperties) : undefined}>
-        {shown.presets.map((p, i) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planName} onPick={() => pick(p)} i={i} />)}
+        {shown.presets.map((p, i) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planLabel} onPick={() => pick(p)} i={i} />)}
       </div>}
     </section>);
 }

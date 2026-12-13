@@ -390,6 +390,6 @@
   "A loss-making company has no P/E, and a company with negative equity has no P/B, so conditions on those never match it. Growth from a negative base is also not a number.",
   "Other negative values are compared as numbers: ROE > -5 includes a company at -2.",
   "Show only recent results keeps the matches that have already reported the latest quarter; the others are counted and set aside.",
-  "Ratios above your plan are marked with the plan that opens them, and a query using one shows a message before it runs. The Basic plan lists the first 25 matches."
+  "Ratios above your plan are marked with the plan that opens them, and a query using one shows a message before it runs. The Free plan lists the first 25 matches; every paid plan lists them all."
  ]
 }

@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useAlerts } from "../../lib/alerts";
 import { Icon } from "../../lib/icons";
+import { PLAN_FOR_WATCHLIST } from "../../lib/planGates";
+import { partOf } from "../../lib/planNames";
 
 const SEEN = "finlit-welcome-report";
 type Step = { done: boolean; t: string; d: string; to: string; cta: string; onClick?: () => void };
@@ -14,7 +16,7 @@ export function useSetup(followed: number, palette: string, plan: string) {
   const steps: Step[] = [
     { done: true, t: "Create your account", d: "You are in. Your plan, lists and colours now follow you across devices.", to: "/account", cta: "Review account" },
     { done: seen, t: "Open a company report", d: "Every listed stock has one: statements, ratios, peers, ownership and price.", to: "/research", cta: "Find a company", onClick: mark },
-    { done: followed > 0, t: "Follow a stock", d: plan === "basic" ? "Watchlists are part of Silver. Unlock them any time." : "Add stocks to a watchlist to see them here every day.", to: plan === "basic" ? "/plans" : "/watchlist", cta: plan === "basic" ? "See Silver" : "Open watchlist" },
+    { done: followed > 0, t: "Follow a stock", d: plan === "basic" ? `Watchlists are part of ${partOf(PLAN_FOR_WATCHLIST)}. Unlock them any time.` : "Add stocks to a watchlist to see them here every day.", to: plan === "basic" ? "/plans" : "/watchlist", cta: plan === "basic" ? "See plans" : "Open watchlist" },
     { done: alerts.length > 0, t: "Set your first alert", d: "Be told when a price, RSI, score, result or filing crosses your line.", to: "/alerts", cta: "Create an alert" },
     { done: palette !== "gold", t: "Make it yours", d: "Pick a colour palette and choose the dashboard blocks you want.", to: "/account/appearance", cta: "Open appearance" },
   ];

@@ -514,7 +514,7 @@ export function SectorPage({ p, y, yErr, rot, rotNote, kind, show }: PageProps) 
   const sr = useMemo(() => (basic && stocks.length ? subReading(stocks, basic) : null), [basic, stocks]);
   const info = useMemo(() => new Map<string, CardInfo>(rows.map((s) => [s.symbol, { tick: titleOf(s), name: shortCo(s.name), group: name, sub: s.sub, r6: s.return_6m_pct, q: s.quarter_name ?? (s.quarter ? Q_WORD[s.quarter] : null), peer: s.peer_label }])), [rows, name]);
   const lockedStocks = p.stocks == null
-    ? <LockedBlock plan={p.locked?.stocks ?? "silver"} title={`The stocks of each ${W.one} are part of every paid plan`}>{`The state, the trends and the year are open to everyone. Silver lists every counted stock, strongest 6 months first, with where it falls inside its ${W.one}.`}</LockedBlock>
+    ? <LockedBlock plan={p.locked?.stocks ?? "silver"} title={`The stocks of each ${W.one} are part of every paid plan`}>{`The state, the trends and the year are open to everyone. Every paid plan lists every counted stock, strongest 6 months first, with where it falls inside its ${W.one}.`}</LockedBlock>
     : null;
   const subBlank = p.stocks == null ? `The sub-industries are read from the stock list, which is part of every paid plan.`
     : !stocks.length ? `No counted stocks to group.` : cq.isError ? "The NSE sub-industries could not be read just now." : !sr ? "Reading each stock's NSE sub-industry…" : sr.all === 0 ? "None of its counted stocks has an NSE sub-industry yet." : null;

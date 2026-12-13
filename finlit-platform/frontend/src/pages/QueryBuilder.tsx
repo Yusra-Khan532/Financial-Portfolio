@@ -563,8 +563,8 @@ export function QueryBuilder() {
             {res.recent && <p className="qb-sub">Only companies that reported the quarter ended {quarterLabel(res.recent.quarterEnd)} are included. {nf(res.recent.dropped, 0)} other match{res.recent.dropped === 1 ? "" : "es"} left out because that quarter's results are not in yet.</p>}
             <ResultsTable res={res} byKey={byKey} running={running} onSort={onSort} onOpen={openCompany} />
             {res.capped ? (
-              <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.limit} of {nf(total, 0)} matches.</b> Silver shows every match and lets you download them.</span>
-                <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match on a paid plan.")}>Unlock with Silver</button></div>
+              <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.limit} of {nf(total, 0)} matches.</b> Every paid plan shows every match and lets you download them.</span>
+                <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match on a paid plan.")}>Unlock with a paid plan</button></div>
             ) : total > PAGE && (
               <div className="pm-pager"><span>{page * PAGE + 1}–{Math.min(total, page * PAGE + PAGE)} of {nf(total, 0)}</span>
                 <button className="btn" disabled={page === 0 || running} onClick={() => run((page - 1) * PAGE)}>Previous</button><button className="btn" disabled={(page + 1) * PAGE >= total || running} onClick={() => run((page + 1) * PAGE)}>Next</button></div>)}

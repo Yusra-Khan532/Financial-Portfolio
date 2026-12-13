@@ -1,7 +1,9 @@
 // What the company header and the slim company bar share: the plan the scores are drawn for, the Prism input, and the watchlist button's state and action.
 import { useContext } from "react";
 import { OpenAccess } from "../components/Gate";
-import { useAuth } from "../lib/auth";
+import { limitsFor, useAuth } from "../lib/auth";
+import { nf } from "../lib/format";
+import { plansFromText } from "../lib/planNames";
 import { useUI, TIER } from "../lib/ui";
 import { watch as wl, useWatchlist } from "../lib/watchlist";
 import type { Summary } from "../lib/api";
@@ -31,7 +33,7 @@ export function useReportHeader(s: Summary) {
   const toggleWatch = () => {
     if (!need(PLAN_FOR_WATCHLIST as "silver" | "gold", "Watchlist and portfolio tracking")) return;
     const on = !watch;
-    if (on) { if (!has("gold") && wl.total() >= 30) { upgrade("gold", "Silver holds up to 30 stocks; Gold holds up to 1,000."); return; } wl.add(p.symbol); } else wl.remove(p.symbol);
+    if (on) { if (!has("gold") && wl.total() >= 30) { upgrade("gold", `Your plan keeps up to ${limitsFor("silver").watchlist_symbols} stocks; ${plansFromText("gold")} keep up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.`); return; } wl.add(p.symbol); } else wl.remove(p.symbol);
     toast(on ? `${p.nse || p.symbol} added to your watchlist.` : `${p.nse || p.symbol} removed from your watchlist.`);
   };
   return { open, two, isAdmin, seesAll, prism, prismRep, effPlan, prismIn, watch, toggleWatch, need, has };

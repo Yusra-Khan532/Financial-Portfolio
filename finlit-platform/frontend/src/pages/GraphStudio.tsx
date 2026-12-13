@@ -16,6 +16,7 @@ import { useAuth, type Plan } from "../lib/auth";
 import { DEMO } from "../lib/demo";
 import { Icon } from "../lib/icons";
 import { useUI, useThemeKey } from "../lib/ui";
+import { gateTag, partOf } from "../lib/planNames";
 import { useDocTitle } from "../lib/title";
 import { Candles, Heat, HBars, Pie, Scatter, TimeChart, useWidth, type Colors, type PS } from "../components/GraphCharts";
 import { ZoomGlyph } from "../components/ChartZoom";
@@ -112,7 +113,7 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
 
   let body: React.ReactNode = null;
   if (rs.length === 0) body = <div className="gx-empty"><Icon name="line" /><b>Drop a metric here</b><span>Tick a measure in the list on the left; it is added to the chart you have selected.</span></div>;
-  else if (bad && ok.length === 0) body = <div className="gx-note"><b>{bad.ex.status === "loading" ? "Loading…" : bad.ex.status === "locked" ? `${bad.mt.label} is part of the ${bad.mt.tier === "gold" ? "Gold" : "Silver"} plan.` : bad.ex.status === "unsupported" ? `${bad.mt.label} is not available for ${isIndexSym(bad.sym) ? "an index" : "a company"}. ${bad.ex.note ?? ""}` : bad.ex.status === "noperiod" ? `${bad.mt.label} is reported once a year. Switch to Annual to see it.` : bad.ex.status === "error" ? bad.err ?? "Could not load the data." : `No ${bad.mt.label} figures for ${isIndexSym(bad.sym) ? indexCode(bad.sym) : bad.sym}.`}</b>{bad.ex.status === "locked" && <button className="btn" onClick={() => upgrade(bad.mt.tier, `${bad.mt.label} history`)}>Unlock</button>}</div>;
+  else if (bad && ok.length === 0) body = <div className="gx-note"><b>{bad.ex.status === "loading" ? "Loading…" : bad.ex.status === "locked" ? `${bad.mt.label} is part of ${partOf(bad.mt.tier)}.` : bad.ex.status === "unsupported" ? `${bad.mt.label} is not available for ${isIndexSym(bad.sym) ? "an index" : "a company"}. ${bad.ex.note ?? ""}` : bad.ex.status === "noperiod" ? `${bad.mt.label} is reported once a year. Switch to Annual to see it.` : bad.ex.status === "error" ? bad.err ?? "Could not load the data." : `No ${bad.mt.label} figures for ${isIndexSym(bad.sym) ? indexCode(bad.sym) : bad.sym}.`}</b>{bad.ex.status === "locked" && <button className="btn" onClick={() => upgrade(bad.mt.tier, `${bad.mt.label} history`)}>Unlock</button>}</div>;
   else if (!chk.ok) body = <div className="gx-note"><b>{CHART_LABEL[cell.chart]} does not fit this data</b><span>{chk.why}.</span><button className="btn ghost" onClick={() => asSet({ chart: comp ? "pie" : "line" })}>Show as {comp ? "pie" : "line"}</button></div>;
   else if (w > 0) {
     const k = cell.chart;
@@ -364,7 +365,7 @@ export function GraphStudio() {
             <ul className="gx-list">{list.map((m) => { const on = activeCell.series.some((s) => s.m === m.id); return (
               <li key={m.id} draggable={!whyOff(m)} className={whyOff(m) ? "off" : undefined} onDragStart={(e) => { e.dataTransfer.setData("text/plain", m.id); e.dataTransfer.effectAllowed = "copy"; }} title={m.hint}>
                 {tab === "list" ? <label><input type="checkbox" checked={on} disabled={!!whyOff(m)} onChange={() => toggle(m.id)} /><span>{m.label}</span></label> : <><span className="grip" aria-hidden="true">⋮⋮</span><span>{m.label}</span></>}
-                {whyOff(m) && <small className="faint">{whyOff(m)}</small>}<small>{UNITS[m.unit].label}{m.tier !== "basic" && <> · {m.tier === "gold" ? "Gold" : "Silver"}</>}</small>
+                {whyOff(m) && <small className="faint">{whyOff(m)}</small>}<small>{UNITS[m.unit].label}{m.tier !== "basic" && <> · {gateTag(m.tier)}</>}</small>
                 {tab === "drag" && <select aria-label={`Add ${m.label} to a chart`} disabled={!!whyOff(m)} value="" onChange={(e) => { const v = e.target.value; if (v === "new") { placeNew(m.id); return; } const n = +v; if (v !== "" && !Number.isNaN(n)) place(n, m.id, undefined, true); }}><option value="">Add to…</option>{Array.from({ length: count }, (_, n) => <option key={n} value={n}>Chart {n + 1} · {capFirst(chartHolds(n))}</option>)}<option value="new">An empty chart</option></select>}
               </li>); })}{!list.length && <li className="faint">No measure matches.</li>}</ul>
           </div>

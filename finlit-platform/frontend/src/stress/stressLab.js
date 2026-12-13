@@ -262,7 +262,7 @@ export function mountStressLab(root, E, D, opts) {
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + todaySeg +
       (GOLD ? '<button type="button" class="btn" id="adj" aria-expanded="' + (S.open || S.scen === 'custom') + '" aria-controls="sliders">' + svg('<path d="M4 6h12M4 14h12"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/>', 14) + (S.open || S.scen === 'custom' ? 'Hide the sliders' : 'Adjust these shocks') + '</button>'
              : '<button type="button" class="btn lock" data-locked="sliders" aria-disabled="true" aria-describedby="upnote">' + svg('<path d="M4 6h12M4 14h12"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/>', 14) + 'Adjust these shocks' + gtag() + '</button>') + '</div>';
-    var up = $('upnote'); if (up) { up.hidden = GOLD; if (!GOLD) up.innerHTML = '<span>' + svg(ICON.ins) + '<span><b>Silver shows Today and two past shocks.</b> Gold adds the oil, rupee, rates and demand scenarios, your own shocks with the sliders, your own company settings, and Compare two.</span></span><a class="btn" href="' + esc(opts.upgradeUrl || '/plans') + '" data-upgrade="1">See what Gold adds</a>'; }
+    var up = $('upnote'); if (up) { up.hidden = GOLD; if (!GOLD) up.innerHTML = '<span>' + svg(ICON.ins) + '<span><b>This view shows Today and two past shocks.</b> The full Stress Lab adds the oil, rupee, rates and demand scenarios, your own shocks with the sliders, your own company settings, and Compare two.</span></span><a class="btn" href="' + esc(opts.upgradeUrl || '/plans') + '" data-upgrade="1">See the plans</a>'; }
     $('todayinputs').innerHTML = S.scen === 'today' ? todayTable() : '';
     var show = S.open || S.scen === 'custom';
     var sl = $('sliders'); sl.hidden = !show;

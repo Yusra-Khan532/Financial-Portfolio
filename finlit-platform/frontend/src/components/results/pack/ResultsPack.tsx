@@ -194,7 +194,7 @@ export function DayResults({ day, resp, week, locked, mine, picker, today, onDay
           </ol>
           <p className="rs-legend"><span><b className="rs-ck up">▲</b> better than typical</span><span><b className="rs-ck flat">●</b> close to typical</span><span><b className="rs-ck down">▼</b> worse than typical</span><span><b className="rs-ck loss">✕</b> loss</span></p>
         </details>
-        {locked ? <LockedBlock plan="silver" title="Each company's figures and verdict are part of every paid plan">The calendar, the counts and the companies are open to everyone. Silver shows every company's revenue, profit and margin against a year ago, with its verdict against its industry.</LockedBlock>
+        {locked ? <LockedBlock plan="silver" title="Each company's figures and verdict are part of every paid plan">The calendar, the counts and the companies are open to everyone. Every paid plan shows every company's revenue, profit and margin against a year ago, with its verdict against its industry.</LockedBlock>
           : <><ResultsTable rows={all ? shown : shown.slice(0, 10)} label={`results declared on ${dayShort(day)}`} mine={mine} />
             {shown.length > 10 && <button type="button" className="sp-morebtn" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show the other ${shown.length - 10} companies ▾`}</button>}
             {total > rows.length && <p className="sp-note">The {rows.length} largest of {n0(total)} are listed here. <Link to={`/results?view=companies&date=${day}`}>All {n0(total)} in the Companies view →</Link></p>}</>}

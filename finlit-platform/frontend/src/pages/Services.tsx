@@ -24,7 +24,7 @@ export function Services() {
       <section className="sec alt hp-prices"><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">Pricing</div><h2 className="ui-h2--marketing">What a session costs</h2><p>These options are for talking to us: a first session, then monthly, quarterly, half-yearly or yearly plans for one service. Prices will be announced soon; send an enquiry and we will share the details.</p></Reveal>
         <div className="prices">{PRICING.map((p, i) => <Reveal key={p.plan} delay={i * 60}><div className={"price-c" + (i === PRICING.length - 1 ? " best" : "")}>{p.note === "Lowest per month" && <span className="chip gold tag-b">Lowest per month</span>}<div className="n">{p.plan}</div><div className="p">{p.price}</div><div className="hp-per">{perMonth(p.price, p.months)}</div><button className="btn" style={{ width: "100%" }} onClick={() => enquire()}>Enquire</button></div></Reveal>)}</div>
-        <p className="hp-note">Looking for the website tools (screener, scores, watchlists)? Those are separate and are on the <Link to="/plans">Plans page</Link>. Basic is free.</p>
+        <p className="hp-note">Looking for the website tools (screener, scores, watchlists)? Those are separate and are on the <Link to="/plans">Plans page</Link>. The Free plan costs nothing.</p>
       </div></section>
       <section className="sec hp-dcf"><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">Gold tool</div><h2 className="ui-h2--marketing">DCF calculator</h2>

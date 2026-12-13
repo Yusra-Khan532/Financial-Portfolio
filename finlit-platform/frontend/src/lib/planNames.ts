@@ -35,6 +35,29 @@ export const plansFrom = (from: string): string[] => (FROM[from] ?? []).map((k) 
 /** The same list in words: "Gold and Platinum", "Platinum", "Equity Portfolio, Combined, Gold and Platinum". */
 export const plansFromText = (from: string): string => { const xs = plansFrom(from); return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`; };
 
+/** Task #701: the plans that open a gate, in words for "… is part of {partOf(gate)}.", as the server words it (entitlements.part_of): a Silver gate is
+ *  open on every paid plan (each opens the Silver tier), a Gold gate on Gold and Platinum, Basic is the Free plan. */
+export const partOf = (from: string): string => {
+  if (from === "silver") return "every paid plan";
+  if (from === "basic" || from === "free") return "the Free plan";
+  const n = plansFrom(from).length;
+  return n ? `the ${plansFromText(from)} plan${n > 1 ? "s" : ""}` : `the ${planName(from)} plan`;
+};
+
+/** Task #701: a gate's short tag (a lock chip, a table cell): a Silver gate reads "Paid plans" (lib/alertCatalog TIER_LABEL, lib/forum BOARD_NAME), any
+ *  other gate its plan name. */
+export const gateTag = (from: string): string => (from === "silver" ? "Paid plans" : planName(from));
+
+/** Task #701: the plans on each access tier (auth tierOf; entitlements.TIER_OF on the server), lowest first: the forum has one board per tier. Here, not
+ *  read from auth at load, so a test that mocks auth still loads the pages that name them (planNames701.test keeps the two equal). */
+export const TIER_PLANS: Record<"basic" | "silver" | "gold", readonly PlanKey[]> = { basic: ["free"], silver: ["mfetf", "equity", "combined"], gold: ["gold", "platinum"] };
+
+/** The names of a tier's plans in words: "Mutual Fund + ETF, Equity Portfolio and Combined". */
+export const tierPlansText = (t: "basic" | "silver" | "gold"): string => {
+  const xs = TIER_PLANS[t].map((k) => NAME[k]);
+  return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+};
+
 /** Task #410: the name of the member's plan for a badge: the plan key when there is one, else the plan that keeps the tier's access (basic Free,
  *  silver Combined, gold Platinum: a demo preview, or a test that mocks the account). */
 export const memberPlanName = (key: string | null | undefined, tier: string): string =>

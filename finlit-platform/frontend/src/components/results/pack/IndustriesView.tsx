@@ -13,6 +13,9 @@ import { useWatchlist } from "../../../lib/watchlist";
 import { Scroll, Section, Tip, BoxChip } from "../../sectors/pack/Common";
 import { DashCards, DashCardsProvider, OpenAll } from "../../dashboard/DashCards";
 import { useAuth } from "../../../lib/auth";
+
+/** A figure a Free reader does not get (task #701: the retired Silver plan is every paid plan now). */
+const PAID = <span className="rs-na" title="Part of every paid plan">Paid plans</span>;
 import { LockedBlock } from "../../sectors/Parts";
 import { BOX, WORD, keyOf, type Card } from "../../../lib/pulsePack";
 import type { StateKey } from "../../../lib/sectorHistory";
@@ -164,9 +167,9 @@ export function IndustriesView({ inds }: { inds: Ind[] }) {
             <tr className={"rs-ir" + (on ? " on" : "")} tabIndex={0} aria-expanded={on} aria-controls={on ? id : undefined} aria-label={`${nse(i.name)}: ${on ? "close" : "open"} its details`}
               onClick={(e) => { if (!(e.target as HTMLElement).closest("button, a")) flip(i.name); }} onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(i.name); } }}>
               <td className="fp-l"><span className="rs-iname"><span className="rs-chev" aria-hidden="true"><Icon name="chevronDown" size={16} /></span><b>{nse(i.name)}</b>{yours.has(nameKey(i.name)) && <em className="rs-yours" title="You hold or follow a company in this group">Yours</em>}</span><small>{i.declared} of {i.companies} declared</small></td>
-              <td>{i.vsMarket === undefined ? "Silver" : i.vsMarket ? <span className={"rs-vm rs-vm-" + i.vsMarket.toLowerCase().replace(" ", "")}>{i.vsMarket}</span> : <span className="rs-na">Too few figures</span>}</td>
-              <td className={"r " + signTone(i.medianRevenueYoY)}>{i.medianRevenueYoY === undefined ? "Silver" : sp(i.medianRevenueYoY)}</td><td className={"r " + signTone(i.medianProfitYoY)}>{i.medianProfitYoY === undefined ? "Silver" : sp(i.medianProfitYoY)}</td>
-              <td>{i.beatShare === undefined ? "Silver" : i.beatShare == null ? <span className="rs-na">Too few figures</span> : <span className="rs-dw"><span className="t" aria-hidden="true"><i style={{ width: `${Math.min(100, i.beatShare)}%` }} /></span><b>{Math.round(i.beatShare)}%</b></span>}</td>
+              <td>{i.vsMarket === undefined ? PAID : i.vsMarket ? <span className={"rs-vm rs-vm-" + i.vsMarket.toLowerCase().replace(" ", "")}>{i.vsMarket}</span> : <span className="rs-na">Too few figures</span>}</td>
+              <td className={"r " + signTone(i.medianRevenueYoY)}>{i.medianRevenueYoY === undefined ? PAID : sp(i.medianRevenueYoY)}</td><td className={"r " + signTone(i.medianProfitYoY)}>{i.medianProfitYoY === undefined ? PAID : sp(i.medianProfitYoY)}</td>
+              <td>{i.beatShare === undefined ? PAID : i.beatShare == null ? <span className="rs-na">Too few figures</span> : <span className="rs-dw"><span className="t" aria-hidden="true"><i style={{ width: `${Math.min(100, i.beatShare)}%` }} /></span><b>{Math.round(i.beatShare)}%</b></span>}</td>
               <td>{r?.corner && r.corner !== "middle" ? <BoxChip corner={r.corner} /> : <span className="rs-na" title={rotWhy}>No reading</span>}</td>
               <td><PulseChip g={g} /></td>
               <td>{agree ? <span className={"rs-ag rs-ag-" + agree.toLowerCase().replace(/ /g, "")}>{agree}</span> : <span className="rs-na" title={locked ? "Part of every paid plan" : "Needs both the results and a Sector Rotation reading"}>—</span>}</td></tr>

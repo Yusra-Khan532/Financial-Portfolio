@@ -5,6 +5,7 @@ import { Icon } from "../../../lib/icons";
 import { nf } from "../../../lib/format";
 import { BASICS, PLAN_OF, type Preset } from "../../../lib/presets";
 import { useUI } from "../../../lib/ui";
+import { gateTag, partOf } from "../../../lib/planNames";
 import { Chev } from "../FilterGroup";
 import { usePresetRoute, type PresetRoute } from "./usePresetRoute";
 import "../../../styles/presets.css";
@@ -42,14 +43,14 @@ export function PresetPanel({ basics, basicsActive = false, route, hideGroups = 
   const activeGroup = r.groups.find((g) => g.presets.some((p) => p.id === r.id))?.id ?? null;
   const fallbackOpen = (id: string) => (activeGroup || basicsActive ? id === activeGroup || (id === "basics" && basicsActive && !activeGroup) : id === (r.groups[0]?.id ?? "basics"));
   const isOpen = (id: string) => touched[id] ?? fallbackOpen(id);
-  const pick = (p: Preset) => { if (p.locked) upgrade(plan, `Prebuilt screens on this page are part of ${plan === "gold" ? "Gold" : "Silver"}.`); else r.choose(p.id); };
+  const pick = (p: Preset) => { if (p.locked) upgrade(plan, `Prebuilt screens on this page are part of ${partOf(plan)}.`); else r.choose(p.id); };
   return (
     <div className="psx-panel">
       {!hideGroups && r.list.isLoading && <p className="psx-note" role="status">Loading prebuilt screens…</p>}
       {!hideGroups && r.list.isError && <p className="psx-note" role="status">Prebuilt screens are unavailable right now.{basics ? " The Prism quick views below still work." : ""}</p>}
       {!hideGroups && r.groups.filter((g) => g.id !== "prism-basics").map((g) => (
         <Group key={g.id} id={g.id} name={g.name} count={g.presets.length} open={isOpen(g.id)} onToggle={() => setTouched((t) => ({ ...t, [g.id]: !isOpen(g.id) }))}>
-          <div className="psx-cards">{g.presets.map((p) => <Card key={p.id} p={p} on={r.id === p.id} onPick={() => pick(p)} plan={plan === "gold" ? "Gold" : "Silver"} />)}</div>
+          <div className="psx-cards">{g.presets.map((p) => <Card key={p.id} p={p} on={r.id === p.id} onPick={() => pick(p)} plan={gateTag(plan)} />)}</div>
         </Group>))}
       {basics && <Group id="basics" name={BASICS} open={isOpen("basics")} onToggle={() => setTouched((t) => ({ ...t, basics: !isOpen("basics") }))}>{basics}</Group>}
     </div>);

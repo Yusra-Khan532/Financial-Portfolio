@@ -33,6 +33,7 @@ import { HEADING, sectionNo } from "../lib/sectionNav";
  *  The number comes from the report's one order (lib/sectionNav); a heading without one keeps its icon tile. */
 import "../styles/insights.css";
 import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
+import { partOf } from "../lib/planNames";
 import { capFirst } from "../lib/dots";
 export type HeadCount = { n: number; label: string; tone: "red" | "amb" | "pos" };
 /** Task #312 (developer file 20, the check): "above its 200-day average, which suggests the longer trend is healthy" sat beside FinLit's long-term view
@@ -103,7 +104,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
   const ohlc = intra ? true : series ? hasOhlc(series) : true, candles = view === "candles" && ohlc;
   const pickIntra = (r: IntradayRange, tier: Plan) => {
     if (mayIntra(tier)) { setIntra(r); setFrom(undefined); return; }
-    upgrade(tier, tier === "basic" ? "Intraday charts come with a free account." : "The 5D and 1M intraday charts are part of Silver.");
+    upgrade(tier, tier === "basic" ? "Intraday charts come with a free account." : `The 5D and 1M intraday charts are part of ${partOf(tier)}.`);
   };
   return (
     <section className="block">
