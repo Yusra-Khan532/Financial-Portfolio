@@ -2,6 +2,7 @@
 percentile pair chosen by the held-out check, pooling under 50 rows, one transaction (a failed run keeps the previous rows), and its registry entry."""
 
 import asyncio
+import dataclasses
 import math
 
 import numpy as np
@@ -275,3 +276,17 @@ def test_the_job_is_registered_light_nightly_after_the_statement_load():
     assert j.max_runtime_min == 15 and j.stall_min == 10 and j.weight_mb >= 123 * 1.5 and not j.resumable and j.what
     assert limit_policy(j) == LIMIT_POLICY["forecast-calibrate"] and limit_policy(j).startswith("database: ")
     assert worker.build_parser().parse_args(["forecast-calibrate"]).cmd == "forecast-calibrate"
+
+
+def test_the_company_count_comes_from_the_same_rows_as_the_estimate_count():
+    # lead review, 13 Dec 2026: the page read "238 estimates from 286 companies"; companies whose outcome was a loss (no log-ratio) were counted
+    good = [mk(fy, u, sym=f"G{k}") for fy in (24, 25, 26) for k, u in enumerate(np.linspace(-0.1, 0.1, 30))]
+    losses = [dataclasses.replace(mk(26, 0.0, sym=f"L{k}"), actual=-50.0) for k in range(40)]
+    r = {(x.h, x.size): x for x in A.calibrate(good + losses)}[(1, "All")]
+    assert r.n == 90 and r.companies == 30 and r.companies <= r.n
+
+
+def test_a_range_more_than_three_times_its_bottom_is_not_shown():
+    # lead review, 13 Dec 2026: RELIANCE's three-year revenue range ran from 9.9 to 34.1 lakh crore (3.4x) and told a reader nothing
+    assert A.MAX_WIDTH == 3.0
+    assert A.too_wide((100.0, 301.0)) and not A.too_wide((100.0, 299.0)) and not A.too_wide(None)
