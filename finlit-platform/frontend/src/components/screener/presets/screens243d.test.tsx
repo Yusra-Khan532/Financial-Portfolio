@@ -118,17 +118,20 @@ describe("The Sectors tab", () => {
     about: { shows: "Sector Rotation places each industry against the average industry.", use: ["One", "Two", "Three"] }, presets: [P("sector-leaders-leading", "Leaders in leading sectors")] as never };
   const TOP: PresetGroup = { id: "top-rated", name: "Top rated", featured: true, presets: [P("highest-rated-large", "Highest-rated large caps")] as never };
   const route = (groups: PresetGroup[]) => ({ id: null, tab: "advanced", groups, list: { data: { asOf: "2026-11-19" }, isError: false, isLoading: false }, choose: vi.fn() }) as never;
-  it("is the fifth featured tab, framed in gold (no crown, task #542) and marked New; its intro shows over its cards with an i", () => {
+  it("is the fifth featured tab, framed in gold (no crown, task #542) and marked New; its intro sits behind the i of its hint line (task #659)", () => {
     render(<ScreensStrip route={route([TOP, SECTORS])} />);
     const tab = screen.getByRole("tab", { name: /Sectors/ });
     expect(tab.className).toContain("is-feat");
     expect(tab.querySelector(".rms-newtab")!.textContent).toBe("New");
     expect(tab.querySelector(".rms-shine, svg")).toBeNull();
     fireEvent.click(tab);
-    expect(document.querySelector(".rms-intro")!.textContent).toContain("Screens that read each company's industry.");
+    // task #659 (A3, A6): less text on the page: the group's intro sits behind the (i) at the end of its one-line hint
+    expect(document.querySelector(".rms-intro")).toBeNull();
+    expect(document.querySelector(".p1-hint")!.textContent).toContain("Sectors");
     fireEvent.click(screen.getByRole("button", { name: "About Sectors" }));
+    expect(screen.getByRole("note").textContent).toContain("Screens that read each company's industry.");
     expect(screen.getByRole("note").textContent).toContain("What it shows");
     fireEvent.click(screen.getByRole("tab", { name: /Top rated/ }));
-    expect(document.querySelector(".rms-intro")).toBeNull();
+    expect(screen.queryByRole("button", { name: "About Sectors" })).toBeNull();
   });
 });

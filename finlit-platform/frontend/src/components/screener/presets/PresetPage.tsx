@@ -18,7 +18,7 @@ export function PresetPage({ route, basics }: { route: PresetRoute; basics?: Rea
     <div className="wrap scr-wrap sx-root" style={{ paddingTop: 22 }}>
       {/* task #243 (pack H): the same page header as the screener it belongs to, with the way back to all filters in its head bar */}
       <ScreenerHead title="Advanced stock screener" tier={PLAN_FOR_PRISM} desc={ADVANCED_DESC} date={date}>
-        <Link to="/advanced-score-screener" className="sp-link xsh-link">Back to all filters →</Link>
+        <Link to="/advanced-score-screener?all=1" className="sp-link xsh-link">Back to all filters →</Link>
       </ScreenerHead>
       <ScreensStrip route={route} oneLine={track} />
       {basics && <PresetPanel route={route} hideGroups basics={basics} basicsActive={false} />}

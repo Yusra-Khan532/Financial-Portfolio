@@ -15,8 +15,8 @@
 | P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
 | P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026 (its Site Scan step left for the 21:30–23:00 IST window) | 30 min |
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
-| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | **Next** (can be split over days) | 2–3 h |
-| P8 | Google Analytics 4 property, linked to Search Console | Any time | 15 min |
+| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | **Next: resume at Gemini, question 5** (part 1 done 13 Dec 2026) | 2–3 h |
+| P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
 | P5 | Brand profiles on the new logo | After code stage S1 (banners) | 60 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
@@ -61,7 +61,7 @@ RULES (follow all of them):
 12. SETTINGS: if there is any setting about AI Overviews, AI Mode or "AI features", record it. It must stay ON (FinLit wants to appear there). Do not change it; just tell me what it says.
 13. SETTINGS > Users and permissions: list each user and their role. Ask me for the email addresses of team members to add as "Full" users, and add only the ones I give you.
 14. PLATFORM PROPERTIES: open "Add property" and see if YouTube, Instagram, X or TikTok are offered. If yes, add these, letting me do every sign-in:
-    Instagram: @finlit.ventures (https://www.instagram.com/finlit.ventures/)
+    Instagram: @finlit.ventures (https://www.instagram.com/finlit.ventures/)  (13 Dec 2026: two tries did not add it; watch the pop-up and record its exact message)
     X: @FinLitVentures (only if I confirm we own it)
     YouTube: only if a FinLit channel exists (it may not yet)
     Record which were added.
@@ -418,6 +418,12 @@ FINAL REPORT: account and property names, Measurement ID, Google signals state, 
 ## P9. AI answers panel: the baseline
 
 Where FinLit starts in AI answers. The 60 questions are fixed (`AI-PANEL.md`), so months compare. It can be done over several days; the assistant says where to resume.
+
+*To resume (13 Dec 2026: places 1 to 3 done, and Gemini questions 1 to 4):* paste this line first, then the whole prompt below it.
+
+```
+RESUME: Places 1, 2 and 3 are finished, and Place 4 (Gemini) questions 1 to 4. Start at Place 4 (Gemini), question 5 ("Alternatives to Tickertape"), and add rows to the SAME Google Sheet, "FinLit AI panel Dec 2026" (open it from my Google Drive). Do not repeat or change the rows already there. The FINAL REPORT covers all places, the earlier rows included.
+```
 
 *Sharpened on 13 Dec 2026:* Bing's AI Performance (P2) showed Copilot citing FinLit 82 times in 13 days, every time for a glossary definition. So extras X4 to X6 ask three of those definitions in every place, to see which other assistants cite FinLit for definitions.
 

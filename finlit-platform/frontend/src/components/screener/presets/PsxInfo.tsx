@@ -2,25 +2,28 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PULSE_TOOLTIP } from "../../../lib/pulseWords";
 import { useHoverOpen } from "../../../lib/hoverOpen";
 import { InfoButton } from "../../InfoButton";
+import { useOutside } from "../../../lib/outside";
+import { useNotePlace } from "../../../lib/notePlace";
 
 /** The i beside a heading: a real button that opens a small popover on hover, keyboard focus, a click, a tap or Enter (task #265), and closes on leaving it,
  *  Escape, a tap outside or a second click. */
 export function PsxInfo({ text, label }: { text: ReactNode; label?: string }) {
   const [open, setOpen] = useState(false);
-  const box = useRef<HTMLSpanElement>(null), btn = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLSpanElement>(null), btn = useRef<HTMLButtonElement>(null), note = useRef<HTMLSpanElement>(null);
+  useOutside(open, [box], () => setOpen(false));      // task #659 (B8)
+  useNotePlace(open, note, btn);                      // task #659 (09-ph1): it opens on screen
   useEffect(() => {
     if (!open) return;
-    const away = (e: Event) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); btn.current?.focus(); } };
-    document.addEventListener("mousedown", away); document.addEventListener("touchstart", away); document.addEventListener("keydown", key, true);
-    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("touchstart", away); document.removeEventListener("keydown", key, true); };
+    document.addEventListener("keydown", key, true);
+    return () => { document.removeEventListener("keydown", key, true); };
   }, [open]);
   const hover = useHoverOpen(open, () => setOpen(true), () => setOpen(false));
   return (
     <span className="psx-ib" ref={box}>
       <InfoButton ref={btn} className="psx-i" label={label ? `About ${label}` : "More about this"} aria-expanded={open} {...hover.trigger}
         onClick={(e) => { e.stopPropagation(); hover.click(() => setOpen((v) => !v)); }} />
-      {open && <span className="psx-ip" role="note" {...hover.note}>{text}</span>}
+      {open && <span ref={note} className="psx-ip" role="note" {...hover.note}>{text}</span>}
     </span>);
 }
 

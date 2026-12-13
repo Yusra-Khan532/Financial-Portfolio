@@ -45,6 +45,8 @@ export function HubChips() {
 /** Pages with their own bar of actions along the bottom: the Tools button stays off there, so two floating layers never stack. */
 const HELP = [["query", "bubble", "Raise a Query"], ["feedback", "pencil", "Share feedback"]] as const;
 const OWN_BAR = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/;
+/** Task #659 (F30): no floating + button over the Advanced stock screener's list, its company cards or its page buttons; its tools stay in Menu. */
+export const NO_TOOLS_BUTTON = /^\/advanced-score-screener(\/|$)/;
 
 /** The floating Tools button (the team's suggestion, 23 Nov 2026): bottom right, above the tabs; tap for the tools, this page's first.
  *  It hides while you scroll down (so it never sits over a row's numbers) and comes back on any scroll up; it can be switched off in Menu. */
@@ -90,7 +92,7 @@ export function ToolsButton() {
     if (kb.current) setTimeout(() => list.current?.querySelector<HTMLElement>(".ma-fr")?.focus(), 30);
     return () => removeEventListener("keydown", k);
   }, [open]);
-  if (!on || OWN_BAR.test(pathname)) return null;
+  if (!on || OWN_BAR.test(pathname) || NO_TOOLS_BUTTON.test(pathname)) return null;
   const rows = toolsList(pathname), help = !/^\/admin(\/|$)/.test(pathname);
   return <>
     <div className={"ma-scrim" + (open ? " show" : "")} onClick={() => setOpen(false)} aria-hidden="true" />
