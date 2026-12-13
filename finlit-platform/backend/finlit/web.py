@@ -122,6 +122,79 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         seo.remember("dir:all", groups, 3600.0)  # type: ignore[arg-type]
         return groups
 
+    async def looked_up(request: Request, base: str, head: str, value: str) -> Optional[seo.Rendered]:
+        """Task #662 (search pipeline S2): one value of a page type, looked up the way its page looks it up. A value its page does not know is a 404; None when
+        the data is not at hand in this process (the plain app is served, as before)."""
+        app = request.app
+        if head == "etfs":
+            from . import etf
+            by = (await etf._load(app))["by"]       # the page's own list of active ETFs (this process for two minutes, then Redis, then Postgres)
+            sym = value.upper()
+            row = by.get(sym)
+            if row is None and etf.ISIN_RE.match(sym):     # an ETF's ISIN: the page opens the symbol's, so its address moves there
+                hit = next((s for s, r in by.items() if (r.get("isin") or "").upper() == sym), None)
+                return seo.moved(f"/etfs/{hit}") if hit else seo.not_found(base)
+            if row is None:
+                return seo.not_found(base)
+            return seo.render_etf(base, {**row, "category_label": etf.CATEGORIES.get(row.get("category") or "", {}).get("label")})
+        if head == "ipo":
+            from . import ipoapi
+            hit, rec = seo.recall(f"ipo:{value}")
+            if not hit:
+                async with app.state.store.pool.acquire() as conn:
+                    r = await conn.fetchrow(ipoapi.ROWS_SQL, int(value))
+                rec = ipoapi.row(dict(r), ipoapi._today()) if r else None    # the same fields the IPO report shows
+                seo.remember(f"ipo:{value}", rec)  # type: ignore[arg-type]
+            return seo.render_ipo(base, int(value), rec) if rec else seo.not_found(base)  # type: ignore[arg-type]
+        if head == "sectors":
+            from . import sector_data as sd
+            rel = sd.live_release()
+            if rel is None:
+                return None                     # no sector data loaded: the page says so itself
+            for show, kind in ((None, "industry"), ("sectors", "sector")):   # a bare address is the industry group; ?show=sectors the sector of that name
+                folder = sector_api._base(rel, show)
+                board = await sd.aread_json(folder / "sectors" / "_board.json") if folder else None
+                rows = [r for r in (board or {}).get("rows", []) if isinstance(r, dict)]
+                row = next((r for r in rows if r.get("slug") == sd.resolve_slug(value, sd.board_slugs(board or {}))), None)
+                if row:
+                    return seo.render_sector(base, value, row, kind)
+            return seo.not_found(base)
+        if head in ("superinvestors", "superinvestors/name"):
+            from . import superinvestors as si
+            d = si._mem[1]                      # only what this process already holds: a build takes seconds and a crawler is not kept waiting
+            if head == "superinvestors" and seo.tracked_investor(value):
+                row = ((d or {}).get("investors") or {}).get(value) or {}       # the free list's row of the same key, when there is one
+                facts = {"companies": row.get("companies"), "valueCr": row.get("valueCr"), "asOf": (d or {}).get("asOf"), "pricesAt": (d or {}).get("pricesAt")}
+                return seo.render_superinvestor(base, value, seo.tracked_investor(value)["name"], True, facts=facts)  # type: ignore[index]
+            if d is None:
+                return None
+            inv = (d.get("investors") or {}).get(value)
+            mark = (d.get("trackedNames") or {}).get(value) if head == "superinvestors" else None
+            name = (inv or {}).get("name") or (mark or {}).get("name")
+            return seo.render_superinvestor(base, value, name, False, by_name=head != "superinvestors") if name else seo.not_found(base)
+        if head in ("timeline", "prism"):
+            c = await company(request, value)
+            if not c:
+                return seo.not_found(base)
+            return (seo.render_timeline if head == "timeline" else seo.render_prism)(base, value.upper(), c[0])
+        if head == "blog":                      # a post the team published from the admin's content screen (the site backend's /api/content/<slug>)
+            site = getattr(app.state.settings, "site_api_url", "") or ""
+            if not site:
+                return seo.not_found(base)      # no site backend: the page cannot show a post either
+            hit, post = seo.recall(f"cms:{value}")
+            if not hit:
+                from . import siteproxy
+                resp = await siteproxy._client(app, site).get(f"/api/content/{value}", timeout=8.0)
+                if resp.status_code == 404:
+                    post = None
+                elif resp.status_code == 200:
+                    post = resp.json()
+                else:
+                    return None                 # the site backend is unwell: the plain app, never a wrong 404
+                seo.remember(f"cms:{value}", post)  # type: ignore[arg-type]
+            return seo.render_cms_post(base, value, post) if isinstance(post, dict) else seo.not_found(base)  # type: ignore[arg-type]
+        return None
+
     async def rendered(request: Request, path: str) -> Optional[seo.Rendered]:
         """This address's head and content; the 404 version for an address that does not exist; None when a lookup failed (the plain shell is served)."""
         base, p = base_of(request), seo.clean(path)
@@ -153,6 +226,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
                     from .learn.site import seo_page
                     return await seo_page(request, base, p)
+                head, _, value = p.rpartition("/")
+                if head in seo.LOOKUP_PREFIXES:  # task #662: an ETF, an IPO, a sector, an investor, a timeline, FinLit Prism, a posted article
+                    return await looked_up(request, base, head, value)
                 return seo.render_term(base, p.split("/", 1)[1]) or seo.not_found(base)
         except Exception:
             log.warning("seo lookup failed for %s", p, exc_info=True)
@@ -167,7 +243,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
     async def sitemap(request: Request):
         redis = request.app.state.store.redis
         try:
-            cached = await redis.get("seo:sitemap:v1")
+            cached = await redis.get(seo.SITEMAP_KEY)
         except Exception:
             cached = None
         if cached:
@@ -185,11 +261,21 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 journal = tuple(await newsjournal.sitemap_rows(request.app.state.store.pool))   # task #535: published News Journal posts
             except Exception:   # no journal table yet: the sitemap just leaves posts out
                 journal = ()
+            try:                # task #662: each active ETF (the ETF list's own rows) and each IPO record
+                from . import etf
+                etfs = tuple((r["symbol"], r.get("price_date")) for r in (await etf._load(request.app))["rows"])
+            except Exception:   # nosec B110 - no ETF table yet: the sitemap just leaves ETFs out
+                etfs = ()
+            try:
+                async with request.app.state.store.pool.acquire() as conn:
+                    ipos = tuple((r["ig_id"], r["day"]) for r in await conn.fetch("SELECT ig_id, COALESCE(listing_date, close_date, open_date) AS day FROM ipo_gmp ORDER BY ig_id"))
+            except Exception:   # nosec B110 - no IPO table yet: the sitemap just leaves IPOs out
+                ipos = ()
             from .learn.site import sitemap_paths
             body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store))
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos)
             try:
-                await redis.set("seo:sitemap:v1", body, ex=3600)
+                await redis.set(seo.SITEMAP_KEY, body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time
                 pass
         return Response(body, media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})

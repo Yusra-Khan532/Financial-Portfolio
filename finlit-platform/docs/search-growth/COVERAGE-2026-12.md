@@ -61,8 +61,8 @@ Each point was checked against the sources listed at the end; where sources disa
 | Cloudflare's own AI-crawler settings agree with `robots.txt` (nothing blocked at the edge) | Done 13 Dec (P3): 36 crawlers, none blocked; Bot Preference Sync left on, because the served `robots.txt` is unchanged (measured) |
 | Sitemap: 8,947 addresses, listed in `robots.txt`, submitted to Google and Bing | Done; **P1 (13 Dec 2026): Success, 8,942 discovered** |
 | Real `lastmod` dates, a sitemap index, IndexNow pings for changed addresses only | S4 |
-| Duplicate heads on industry, ETF, superinvestor, timeline and Prism pages | S2 |
-| Made-up addresses answering 200 (soft 404) | S2 |
+| Duplicate heads on industry, ETF, superinvestor, timeline and Prism pages | Done 13 Dec (S2, task #662): each has its own head; ETFs, IPOs, tracked investors and F&O lessons indexed, the rest noindex |
+| Made-up addresses answering 200 (soft 404) | Done 13 Dec (S2, task #662): every value is looked up; a made-up one is a 404 |
 | `app.finlitventures.com` serving the whole site | Founder decision (301 or keep), then S-stage |
 | Canonicals, real 404s, HTTPS, HSTS, www to apex | Done |
 | Google's view of each page type (URL Inspection: indexed? Google's chosen canonical?) | **P1, done 13 Dec 2026** (`/sip-calculator` not indexed yet: the founder asks for indexing) |

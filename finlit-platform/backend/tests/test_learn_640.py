@@ -12,7 +12,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from finlit import p2a_flags
+from finlit import p2a_flags, seo
 from finlit.learn import access, checks, chunker, content, loader, templates, tree
 from finlit.learn import api as learn_api
 from finlit.web import mount_frontend
@@ -391,7 +391,7 @@ async def test_crawlers_get_the_free_sections_with_faq_data_and_the_sitemap_list
         r = await c.get("/learn/sectors/capital-goods/aerospace-defense/aerospace-defense", follow_redirects=False)
         assert r.status_code == 301 and r.headers["location"].startswith("/learn/sectors/capital-goods/aerospace-defense")
         assert (await c.get("/learn/economy/wpi-inflation")).status_code == 404
-        await app.state.store.redis.delete("seo:sitemap:v1")
+        await app.state.store.redis.delete(seo.SITEMAP_KEY)
         sm = (await c.get("/sitemap.xml")).text
         assert "/learn/sectors/financial-services/banks/private-sector-bank</loc>" in sm and "/learn/economy/cpi-inflation</loc>" in sm
         assert "/learn/economy/wpi-inflation<" not in sm and "/learn</loc>" in sm
@@ -400,7 +400,6 @@ async def test_crawlers_get_the_free_sections_with_faq_data_and_the_sitemap_list
 
 def test_the_bare_family_addresses_open_the_hub_and_never_a_soft_404():
     """/learn/sectors and /learn/economy have no page of their own: a 301 to the hub (seo.REDIRECTS) and a client redirect in App.tsx."""
-    from finlit import seo
     for p in ("learn/sectors", "learn/economy"):
         assert seo.redirect_for(p) == "/learn" and seo.is_known(p) is True
         assert f'<Route path="{p}" element={{<Navigate to="/learn" replace />}} />' in (ROOT / "frontend" / "src" / "App.tsx").read_text()
