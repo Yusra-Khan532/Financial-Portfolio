@@ -44,6 +44,8 @@ SITE_HEADERS = {
 
 
 FUND_KIN_MAX = 6
+IPO_MORE_SQL = ("SELECT detail -> 'people' AS people, detail -> 'objects' AS objects, detail -> 'company' AS company, detail -> 'documents' AS documents "
+                "FROM ipo_gmp WHERE ig_id = $1")
 
 
 async def fund_row(pool, code: int) -> Optional[dict]:
@@ -133,7 +135,13 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if not hit:
                 async with app.state.store.pool.acquire() as conn:
                     r = await conn.fetchrow(ipoapi.ROWS_SQL, int(value))
+                    # task #665 (part 8): the offer document's details the IPO report shows (who runs the issue, what the money is for, the documents)
+                    more = await conn.fetchrow(IPO_MORE_SQL, int(value)) if r else None
                 rec = ipoapi.row(dict(r), ipoapi._today()) if r else None    # the same fields the IPO report shows
+                if rec is not None:
+                    m = dict(more) if more else {}
+                    rec["more"] = {"issue": ipoapi._j(r["issue"]) or {}, "timetable": ipoapi._j(r["tt"]) or {},
+                                   **{k: ipoapi._j(m.get(k)) for k in ("people", "objects", "company", "documents")}}
                 seo.remember(f"ipo:{value}", rec)  # type: ignore[arg-type]
             return seo.render_ipo(base, int(value), rec) if rec else seo.not_found(base)  # type: ignore[arg-type]
         if head == "sectors":
