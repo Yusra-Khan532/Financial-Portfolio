@@ -12,6 +12,8 @@
 //     control in the real header (sorting keeps working from the copy).
 // The copy is made only when it first has to show, so a page that never scrolls past a header (or a test page with no layout) gets no extra nodes.
 
+import { BARS_MOVED } from "./stuckBars";
+
 /** The opt-in attribute on a <table>. */
 export const PIN_ATTR = "data-pin-head";
 /** The attribute on the copy's box (also used to leave it out when finding the bars). */
@@ -201,6 +203,7 @@ export function pinTable(t: HTMLTableElement): () => void {
 
   window.addEventListener("scroll", ask, { passive: true, capture: true });   // the page and any box around the table (sideways too)
   window.addEventListener("resize", refit);
+  window.addEventListener(BARS_MOVED, ask);   // the phone's bars slid away or came back after this frame's place() (lib/stuckBars.ts)
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(refit) : null;
   ro?.observe(t);
   const mo = typeof MutationObserver !== "undefined" ? new MutationObserver(() => { stale = true; ask(); }) : null;
@@ -215,6 +218,7 @@ export function pinTable(t: HTMLTableElement): () => void {
   return () => {
     window.removeEventListener("scroll", ask, { capture: true });
     window.removeEventListener("resize", refit);
+    window.removeEventListener(BARS_MOVED, ask);
     ro?.disconnect(); mo?.disconnect(); body?.disconnect(); theme?.disconnect();
     t.removeEventListener("change", onChange);
     if (raf) dropFrame(raf);
