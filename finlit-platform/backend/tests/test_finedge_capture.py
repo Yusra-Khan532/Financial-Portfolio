@@ -327,7 +327,7 @@ async def test_status_endpoints(store):  # noqa: F811
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
-        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "notFinEdgeHost"}   # each run's throttles, public
+        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "fromYear", "notFinEdgeHost"}   # each run's throttles, public
         assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons", "lastAnswerAt"} <= set(pub)
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
 
@@ -1147,6 +1147,32 @@ async def test_failures_left_by_the_old_halving_are_planned_again(store):  # noq
     # the chain walks back no further than FinEdge's first year
     assert fc.next_window({**reached, "params": {**reached["params"], "from": "2022", "to": "2026"}})["params"]["from"] == "2018"
     assert fc.next_window({**reached, "params": {**reached["params"], "from": "2018", "to": "2021"}}) is None
+
+
+@pytest.mark.integration
+async def test_old_failures_are_planned_again_even_when_no_floor_could_be_learned(store):  # noqa: F811
+    # 13 Dec 2026, live: an old from year answered once hid the refusals below it, learn_from_floors found no floor, and replan_from_year did
+    # nothing, so the 114,348 "invalid from year" failures stayed. The daily series fall back to DAILY_FROM_YEAR, as next_window already does.
+    await _reset(store)
+    fc._FROM_FLOOR.clear()
+    meta = {"split": True, "fmt": "year", "from_key": "from", "to_key": "to"}
+
+    def win(ep, a, b):
+        return fc._row(5, 1, ep, f"/{ep}/TCS", {"from": str(a), "to": str(b)}, "TCS", "c", True, dict(meta))
+    old_ok, refused = win("daily-quotes", 2010, 2010), [win("daily-quotes", 2016, 2016), win("daily-quotes", 2017, 2017)]
+    no_rows, refused_r = win("daily-price-ratios", 1995, 1999), [win("daily-price-ratios", 2017, 2017)]
+    ok_r = win("daily-price-ratios", 2018, 2018)
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, [old_ok, no_rows, ok_r] + refused + refused_r)
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', last_status = 400, reason = 'HTTP 400: invalid from year' WHERE req_key = ANY($1::text[])",
+                           [r["req_key"] for r in refused + refused_r])
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', last_status = 200 WHERE req_key = ANY($1::text[])", [old_ok["req_key"], ok_r["req_key"]])
+        await conn.execute("UPDATE finedge_plan SET state = 'empty', last_status = 200 WHERE req_key = $1", no_rows["req_key"])
+        # an answer with no rows for 1995 does not hide the refusal of 2017; an answer with data for 2010 does (no floor learned for daily-quotes)
+        assert await fc.learn_from_floors(conn) == {"daily-price-ratios": 2018}
+        got = await fc.replan_from_year(conn)
+        left = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
+    assert got["beyond"] == 3 and left == 0
 
 
 @pytest.mark.integration
