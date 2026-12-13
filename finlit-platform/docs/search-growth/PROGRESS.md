@@ -66,6 +66,7 @@
   - The tool page template with `WebApplication` JSON-LD, `/dcf-calculator` (301 from `/dcf`), a `/calculators` hub, a `/methodology` hub, and a real crawler page for `/mcp`.
   - Done when no public page has fewer than 120 words of its own in the audit.
   - **The glossary goes first** (P9, 13 Dec 2026): it is the only place AI cites FinLit today (Copilot, 82 citations in 13 days). A term has about 80 words of its own under a 1,300-word shared block; Investopedia, IIFL and Bajaj Finserv are cited for the same terms elsewhere.
+  - Part 1, `/mcp` (13 Dec 2026), ahead of the glossary because the MCP Registry entry and the OpenAI and Claude directory reviews link to it (S10): before, a crawler got the bare app shell with the home page's title, no canonical address, no H1 and no text of its own (the MCP route served `index.html`). After, the route hands browsers and crawlers the site's page (`seo.render_mcp`): its own title and description, canonical, one H1, a breadcrumb, a 54-word opening answer, then the setup steps, the 21 tools, limits and freshness in the words the page shows (a test keeps them equal). The glossary is next.
 - [ ] **S6 (workspace task #666). Speed.**
   - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
   - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
