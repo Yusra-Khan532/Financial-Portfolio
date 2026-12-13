@@ -4,7 +4,7 @@
 // series (lib/outlookChart.ts), both tested. Information only, not advice.
 import { PageHeader } from "../components/PageHeader";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { useAuth } from "../lib/auth";
 import { DEMO } from "../lib/demo";
 import { Icon } from "../lib/icons";
@@ -234,7 +234,9 @@ export function OutlookPage() {
   const gold = has("gold") && !!user && !DEMO;
   const [kind, setKind] = useState<Kind>("profit");
   const [horizon, setHorizon] = useState<Horizon>("short");
-  const [mode, setMode] = useState<"model" | "custom" | "stat">("model");
+  const [params] = useSearchParams();
+  // Forecast v2, part 6: "?model=stat" (the company report's "Tested estimates" link) opens on the third choice; anything else opens on "Our model"
+  const [mode, setMode] = useState<"model" | "custom" | "stat">(() => (params.get("model") === "stat" ? "stat" : "model"));
   const stat = mode === "stat";
   const [freq, setFreq] = useState<Record<Kind, Freq>>({ profit: "annual", revenue: "annual" });   // Yearly | Quarterly, per measure (its chart card and its tab share it)
   const setFreqOf = (k: Kind) => (f: Freq) => setFreq((m) => ({ ...m, [k]: f }));
