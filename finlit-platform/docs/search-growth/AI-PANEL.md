@@ -94,6 +94,37 @@
 ## Monthly log
 **Dec 2026:** the rows are in the founder's Google Sheet "FinLit AI panel Dec 2026" (one row per answer, these columns; a Summary tab counts them by formula). Part 1 ran 13 Dec, 05:15 to 06:50 IST; it resumes at Gemini question 5. Each place also gets X1 to X6.
 
+**Dec 2026, part 1, read from the rows (the founder shared the sheet; its first tab read as CSV on 13 Dec 2026 at 07:30 IST).** 202 answer rows: 66 for each finished place (Q1 to Q60 and X1 to X6) and Gemini Q1 to Q4. The counts below are worked out from those rows; they agree with the Summary tab where both count the same range (Q1 to Q20 and X1: Screener.in 45, Tickertape 39, Trendlyne 39, NSE 36).
+- **FinLit:** named in 3 of the 184 answers to the fixed 60 (Q20 in AI Overview, AI Mode and ChatGPT, each at position 1), and in the brand extras X2 and X3 in all three places. finlitventures.com cited in 4 of 184 (Q20 ×3; ChatGPT Q10, whose row also notes "other FinLit": ChatGPT linked our /documents page and named a different FinLit). Category questions Q1 to Q19: 0 of 61.
+- **Named, by section** (answers naming each, from the rows):
+
+  | Section | Answers | Most named |
+  |---|---|---|
+  | A. Category, Q1–20 | 64 | Screener.in 42, Tickertape 37, Trendlyne 36, NSE 35, Finology Ticker 25, BSE 25, StockEdge 20, Tijori 20 |
+  | B. Company, Q21–40 | 60 | NSE 31, Trendlyne 19, Finology Ticker 13, BSE 13, YouTube 11, Screener.in 11, Value Research 9, Groww 6 |
+  | C. Tools and concepts, Q41–60 | 60 | Groww 21, Screener.in 12, YouTube 11, Investopedia 11, NSE 10, BSE 10, Finology Ticker 7, Zerodha 7 |
+  | All 184 | 184 | NSE 76, Screener.in 65, Trendlyne 61, BSE 48, Finology Ticker 45, Tickertape 42, Groww 38, YouTube 28, Tijori 25, Value Research 25 |
+
+- **Pages cited:** 1,221 citations of 765 different pages on 361 sites. Most-cited sites: screener.in 93, trendlyne.com 55, ticker.finology.in 43, youtube.com 40, groww.in 39, tickertape.in 31, valueresearchonline.com 22, tijorifinance.com 17, moneycontrol.com 17, nseindia.com 16. A company's own investor pages are cited for its questions (tcs.com, ril.com, icici.bank.in).
+- **Sponsored links in ChatGPT's answers, not sources:** the same course pages (coursera.org, 22 links), an insurance quote page (13), ad-click addresses (clk.srv.stackadapt.com, 12) and one company's investor page (9) appear under unrelated questions. They are left out of the M4 list, and next month's rows should mark them "sponsored" in the notes.
+- **Answers per place:** AI Overview names 4.2 platforms per answer (one question, Q42 "SIP calculator", had no AI Overview); AI Mode 4.2 (7 answers named none); ChatGPT 3.7 (8 named none); Gemini 8.5 so far, with no source links.
+- **The M4 outreach list, from the rows** (pages by other publishers that list or compare research sites, and do not name FinLit; how many answers cited each):
+
+  | Page | Cited by |
+  |---|---|
+  | drishti.manasija.in/blog/5-best-trendlyne-alternatives-investors-builders-2026 | 4 |
+  | myplexus.com/best-mutual-fund-research-website-in-india | 3 |
+  | reddit.com/r/IndianStockMarket "Best research tools for the Indian equity market" (1d2e0s1) | 2 |
+  | profyt.com/blogs/best-investment-platforms | 2 |
+  | a LinkedIn post listing five free equity-research websites | 2 |
+  | reddit.com/r/IndianStockMarket "Best stock screeners for Indian markets right now" (1q2sh2b) | 1 |
+  | g2.com, Trendlyne's alternatives page; cbinsights.com, Trendlyne's alternatives page | 1 each |
+  | quora.com, "an alternative to valueresearchonline.com" | 1 |
+  | angelone.in/knowledge-center/share-market/fundamental-analysis-tools | 1 |
+
+- **Comparison pages that competitors publish about themselves, and that the answers cite:** ticker.finology.in/discover/solutions/screener-vs-tickertape-vs-trendlyne (5), tapetide.com/compare/chartink-vs-screener (4), tapetide.com/compare/screener-vs-trendlyne and /best-free-stock-screener-india (2 each), sharpely.in/compare/sharpely-vs-tickertape, -vs-screener-in and -vs-trendlyne (2 each), multibagg.ai and tryaltys.ai "best ... in India" articles (2 each). This is the evidence for M3, FinLit's comparison pages (waiting on the founder's OK and a lawyer's read; factual, describe and never advise).
+- **What the brand questions cite** (Q20, X2, X3): FinLit's LinkedIn company page (both addresses), an Instagram reel, a team member's LinkedIn post, and FinLit's own Terms. For X2 "FinLit Ventures review", AI Overview and AI Mode also cite AmbitionBox review pages of Finology Ventures and Finolity Ventures, the two companies the answer warns not to confuse with FinLit. ChatGPT's Q20 also cites an App Store page of a different app called "FinLit". So the LinkedIn page's About text and the site's own About page are what these answers read about FinLit: keep the two the same (P5, and the entity rows in `COVERAGE-2026-12.md`).
+
 Copy this table for each month (60 questions × 7 places = 420 rows; a spreadsheet is easier, with the same columns).
 
 | Date | Q# | Place | Named (Y/N) | Position | Cited (Y/N) | Competitors named | Outside pages cited | Notes |
