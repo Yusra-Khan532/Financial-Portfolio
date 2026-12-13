@@ -38,6 +38,13 @@
   - `/prism/<symbol>` (plan-gated) and `/timeline/<symbol>` are either noindexed or given their own content; decide in the stage and record why.
   - The indexable ones are added to the sitemap.
   - Done when the audit shows no `duplicates` or `soft404` problem.
+  - **Live check, 13 Dec 2026** (live `4dc95e8`, deployed 08:31 IST; `seo_audit.py --sample 3` and as Googlebot):
+    - `/etfs/NIFTYBEES`, `/ipo/1913`, `/learn/fno-academy/delta`, `/funds/119551` and tracked investors have their own title, H1 and canonical, indexed.
+    - `/sectors/banks`, `/timeline/TCS` and `/prism/TCS` have their own head and are noindex, as decided.
+    - 17 of the audit's 19 made-up addresses answer 404.
+    - The two left, `/superinvestors/zz-nobody` and `/superinvestors/name/zz-nobody`, answered 200 (the plain app): the process that answered had not opened Superinvestors since its start, so it held no list.
+    - **Follow-up (task #662, second pull request):** such a page now reads the list's stored copy in Redis (`superinvestors.held`: once, then kept; never a build). Only with no copy at all is the plain app served.
+    - The audit asked `/sectors/it`, which is not a sector's address (`/sectors/information-technology` is); it now asks the real one.
 - [ ] **S3 (workspace task #663). Company pages for every company** (the biggest lever).
   - Today only 15–22% of company pages (6 and 9 of 40 in two random samples) carry the facts block, because the crawler text needs a stored report and most companies have none until someone opens them.
   - Build the facts for every company: either from the stored tables the report itself is made from, or with a light supervisor job that prepares the stored summary for every company (read `docs/JOBS.md` first; jobs never stop).
@@ -154,6 +161,12 @@
     - Still to do: URL Inspection in Search Console (the founder's account).
   - **Follow-up:** the ISIN is not in the JSON-LD, because stored summaries don't carry it (`with_isin` adds it only when the API serves the page). Read it in `web.company_facts` the same way. **Done 13 Dec 2026 in S3 part 1 (task #663)**: `with_identity` (in `seofacts.py` since part 2).
 - [ ] Shared link block shrunk; page content first
+  - **13 Dec 2026, task #687:** each crawler page now ends with a line that fits what it shows. The company line ("Describes the company's financial health …") had been on glossary terms, funds, sectors, the company lists and every static page; it stays on company pages only. Now:
+    - glossary terms: `seo.TERM_NOTE`, "Explains an investing term, with its formula and an example";
+    - funds: `MF_NOTE`;
+    - sectors and industries: `SECTOR_NOTE`;
+    - everything else: `SITE_NOTE`, "FinLit describes companies and funds …; it does not recommend".
+    - Each ends "Information only, not investment advice." Guard: `tests/test_seo_notes687.py`. Found while checking the glossary pages Copilot cites, for the P9 panel.
 - [ ] Sectors, ETFs, results, IPO, macro, superinvestors, screener lists: real content
 - [ ] Real lastmod + sitemap index split
 - [ ] app. host 301 (after founder confirms)

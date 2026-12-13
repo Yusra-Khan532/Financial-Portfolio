@@ -474,6 +474,23 @@ async def _refresh_in_background(app) -> None:
         log.warning("superinvestors: background rebuild failed", exc_info=True)
 
 
+async def held(app) -> Optional[dict]:
+    """What a crawler page may use without waiting for a build (task #662 follow-up, 13 Dec 2026): this process's answer, else the copy in Redis
+    (read once and kept, as data() does). None while a build holds the lock or no copy exists: the caller serves the plain app then, never a guess.
+    Measured live on 13 Dec: a process that had not opened Superinvestors since its start answered a made-up investor address with 200."""
+    global _mem
+    if _mem[1] is not None:
+        return _mem[1]
+    if _lock.locked():
+        return None
+    async with _lock:
+        if _mem[1] is None:
+            stored = await _cached(app)
+            if stored is not None:
+                _mem = (time.time(), stored)
+    return _mem[1]
+
+
 async def data(app) -> dict:
     """The whole answer (Redis, then this process): fresh for an hour; for a day after it was built it is sent at once while a newer one is built."""
     global _mem, _refresh
