@@ -124,7 +124,7 @@ async def test_the_redis_copy_is_compressed_kept_from_eviction_and_an_old_or_dam
         return await real_touch(*keys)
 
     monkeypatch.setattr(redis, "touch", spy)
-    si._touched[0] = 0.0
+    si._touched[0] = float("-inf")                                                     # never touched yet (0.0 failed on a machine up < 600 s, #721)
     await anon.get("/api/superinvestors")
     await anon.get("/api/superinvestors")
     assert touched == [(si.CACHE_KEY,)]                                                # once per TOUCH_SECONDS, served from memory
@@ -140,3 +140,25 @@ async def test_the_redis_copy_is_compressed_kept_from_eviction_and_an_old_or_dam
     assert r.status_code == 200 and r.json()["count"] == 2
     assert (await redis.get(si.CACHE_KEY))[:2] == b"\x1f\x8b" and si._decode(await redis.get(si.CACHE_KEY))["builtAt"]
     assert "timeout=BUILD_QUERY_TIMEOUT" in inspect.getsource(si._load) and si.BUILD_QUERY_TIMEOUT > 10
+
+
+async def test_the_first_touch_happens_at_once_even_on_a_machine_booted_a_minute_ago(monkeypatch):
+    """Workspace #721: the monotonic clock counts from the machine's boot. Starting from 0 meant a machine up for less than TOUCH_SECONDS (a fresh CI
+    runner, or the server just after a reboot) skipped the first touch. A fixed clock here, so the test no longer depends on the machine's uptime."""
+    touched, now = [], [60.0]                                                          # booted a minute ago
+
+    class Redis:
+        async def touch(self, *keys):
+            touched.append(keys)
+
+    app = type("App", (), {"state": type("S", (), {"store": type("St", (), {"redis": Redis()})()})()})()
+    monkeypatch.setattr(si, "_clock", lambda: now[0])
+    monkeypatch.setattr(si, "_touched", [float("-inf")])
+    await si._keep_copy(app)
+    assert touched == [(si.CACHE_KEY,)]                                                # at once
+    now[0] += si.TOUCH_SECONDS - 1
+    await si._keep_copy(app)
+    assert len(touched) == 1                                                           # not again inside TOUCH_SECONDS
+    now[0] += 1
+    await si._keep_copy(app)
+    assert len(touched) == 2                                                           # and again after it
