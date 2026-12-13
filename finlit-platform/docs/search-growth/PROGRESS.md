@@ -80,6 +80,10 @@
   - AI crawler visits per bot per day from the server's access logs, in Console > Monitoring (no personal data).
   - Markdown copies of the public pages (for example `/glossary/loan-spread.md` and `/stocks/TCS.md`, the crawler page's own text), listed in `llms.txt` (added 13 Dec 2026: in P9, Claude cited 15 `.md` pages, most of them Tapetide's; FinLit's answer 404).
   - Then prompt P6 part B.
+  - Status, 13 Dec 2026:
+    - **MCP Registry: published** at 06:35 UTC (PR #1558). `https://registry.modelcontextprotocol.io/v0.1/servers?search=com.finlitventures/finlit` shows `com.finlitventures/finlit` 1.0.0, status active, remote `https://finlitventures.com/mcp`. The domain proof `/.well-known/mcp-registry-auth` is live (200, plain text). The private key was used once and deleted; it is kept nowhere.
+    - **Crawler visits: live** on `a710e2e` (PR #1561). They are counted as requests arrive, because the server keeps no access log; the admin route answers 401 without an administrator sign-in. The per-bot rows are in Console > Monitoring.
+    - **OpenAI plugin package: merged** (PR #1560, `deploy/openai-plugin/`); the ZIP went to the founder for P6 part B (PR #1567).
 - [ ] **S11 (workspace task #679). Trust pages for a money site** (added 12 Dec 2026): `/editorial-policy`, `/corrections` and `/data-sources`, written from how FinLit really works, each with its own head and crawler text, in the sitemap, linked from About and the footer. Named people stay in S8 (the founder's facts). Measured 12 Dec: these addresses, `/team` and `/methodology` answer 404.
 - [x] **Crawl waste (workspace task #681; from the founder's audits P3 and P1 of 13 Dec 2026).**
   - Measured: `/version.json` 11,706 crawler requests in 7 days (Cloudflare); 2,396 noindex pages (`/funds/compare?ids=…`, `/research/stress-lab/<symbol>`) and 740 canonical copies (`/dcf?sym=…`, `/compare?c=…`) crawled again and again (Search Console).
