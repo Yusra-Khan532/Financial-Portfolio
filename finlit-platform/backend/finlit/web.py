@@ -25,12 +25,13 @@ from .store import TRANSIENT_DB_ERRORS
 # Task #664 part 2: each company page's sitemap day. `changed`: the last time its own figures were seen to change (seo_facts.changed_at, never a new
 # price); `results`: else the latest results day (FinLit's results calendar) on or before its figures were last built, the day those figures changed.
 # Neither known: no date (seo.sitemap_xml leaves lastmod out).
-COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, "
-                 "(SELECT max(i.item_date) FROM feed_items i WHERE i.symbol = c.symbol AND i.kind = 'result' "
-                 " AND i.item_date <= COALESCE(f.built::date, current_date)) AS results "
-                 "FROM companies c LEFT JOIN (SELECT symbol, max(changed_at) AS changed, max(built_at) AS built FROM seo_facts GROUP BY symbol) f "
-                 "ON f.symbol = c.symbol "
-                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol")
+# One grouped join (only the calendar's result rows, never a walk through each company's news), run at most once an hour (the sitemap is cached).
+COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, max(i.item_date) AS results "
+                 "FROM companies c "
+                 "LEFT JOIN (SELECT symbol, max(changed_at) AS changed, max(built_at) AS built FROM seo_facts GROUP BY symbol) f ON f.symbol = c.symbol "
+                 "LEFT JOIN feed_items i ON i.kind = 'result' AND i.symbol = c.symbol AND i.item_date <= COALESCE(f.built::date, current_date) "
+                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') "
+                 "GROUP BY c.symbol, f.changed ORDER BY c.symbol")
 
 log = logging.getLogger("finlit.web")
 
