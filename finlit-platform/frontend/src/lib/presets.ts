@@ -132,13 +132,21 @@ export function presetParams(prev: URLSearchParams, id: string | null, chips: st
 }
 
 // ---------- the queries ----------
+/** Task #659: the server sends a screen's pack settings in `meta` (number, parts, keyCol ...); the page reads number and parts at the top. */
+type WithMeta = { meta?: { number?: unknown; parts?: unknown } | null; number?: number | null; parts?: ScreenPart[] | null };
+export function liftMeta<T extends WithMeta>(x: T): T {
+  const m = x && x.meta && typeof x.meta === "object" ? x.meta : null;
+  if (!m) return x;
+  return { ...x, number: x.number ?? (typeof m.number === "number" ? m.number : null), parts: x.parts ?? (Array.isArray(m.parts) ? (m.parts as ScreenPart[]) : null) };
+}
 export function usePresetList(enabled = true, tab: PresetTab = "advanced") {
   return useQuery<PresetList, ApiError>({
     queryKey: ["presets", tab], staleTime: 300_000, enabled, retry: (n, e) => !(e instanceof ApiError && e.status >= 400 && e.status < 500) && n < 1,
     queryFn: async () => {
       const d = await apiGet<PresetList>("/api/screener/presets");
       const m = d.market && typeof d.market.median63 === "number" && typeof d.market.line === "number" ? d.market : null;      // task #555 (B1.2)
-      return { asOf: d.asOf ?? null, tab, groups: Array.isArray(d.groups) ? d.groups : [], market: m };
+      const groups = Array.isArray(d.groups) ? d.groups.map((g) => ({ ...g, presets: Array.isArray(g.presets) ? g.presets.map(liftMeta) : [] })) : [];
+      return { asOf: d.asOf ?? null, tab, groups, market: m };
     },
   });
 }
@@ -222,7 +230,7 @@ export function usePresetDetail(id: string | null, chips: string[], enabled: boo
   return useQuery<PresetDetail, ApiError>({
     queryKey: ["preset", id, [...chips].sort().join(","), offset, asOn, barParams(bar).join("&")], enabled: enabled && !!id, staleTime: 300_000, placeholderData: keepPreviousData,
     retry: (n, e) => !(e instanceof ApiError && e.status >= 400 && e.status < 500) && n < 1,
-    queryFn: () => apiGet<PresetDetail>(detailPath(id!, chips, offset, undefined, asOn, bar)),
+    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, offset, undefined, asOn, bar))),
   });
 }
 

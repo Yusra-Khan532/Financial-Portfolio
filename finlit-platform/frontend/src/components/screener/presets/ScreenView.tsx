@@ -13,7 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartPanel, type PanelDisc, type PanelRow } from "../ChartPanel";
 import { ChartCards, MiniChart } from "../ChartCards";
 import { ListChart } from "./ListChart";
-import { NO_BAR, barCount, detailPath, readScreenView, saveScreenView, useAsOn, usePresetHistory, usePresetLeft, useScreenPrices, type BarFilter, type DiscLatest, type PresetChip, type LeftMode, type ScreenAbout, type ScreenSeries, type ScreenViewMode } from "../../../lib/presets";
+import { NO_BAR, barCount, detailPath, liftMeta, readScreenView, saveScreenView, useAsOn, usePresetHistory, usePresetLeft, useScreenPrices, type BarFilter, type DiscLatest, type PresetChip, type LeftMode, type ScreenAbout, type ScreenSeries, type ScreenViewMode } from "../../../lib/presets";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ApiError, apiGet } from "../../../lib/api";
 import { pulseSay, pulseWord } from "../../../lib/pulseWords";
@@ -619,7 +619,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const groupName = route.groups.find((g) => g.id === groupId)?.name ?? null, allRounder = isAllRounder(id) || groupName === AR_GROUP;
   // P10: every row that passes the filters, every column, on one page
   const fullQ = useQuery<PresetDetail, ApiError>({ queryKey: ["preset-full", id, [...chips].sort().join(","), asOn, JSON.stringify(bar)], enabled: (expand || sortAll || (allRounder && longList)) && !!id, staleTime: 300_000,
-    queryFn: () => apiGet<PresetDetail>(detailPath(id!, chips, 0, 2000, asOn, bar)) });
+    queryFn: async () => liftMeta(await apiGet<PresetDetail>(detailPath(id!, chips, 0, 2000, asOn, bar))) });
   const resetPage = () => setPg({ key: pageKey, offset: 0 });
   const setBar = (b: BarFilter) => { setBarState(b); resetPage(); };
   const setAsOn = (x: string | null) => { setAsOnDay(x); setPicked([]); resetPage(); };          // P3.6: the whole screen changes with the date; the selection is cleared
@@ -638,6 +638,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const shown = useMemo(() => (banded ? listColumns(defCols, scx, { past, latest: latestOn, own: ownSector }) : gainersColumns(allCols.filter((c) => !HIDDEN.has(c.key) && c.key !== "market_cap"))), [defCols, allCols, scx, past, latestOn, ownSector, banded]);
   const whole = sortAll && fullQ.data ? fullQ.data.rows : null;
   const sorted = useMemo(() => sortPresetRows(rowsForTheme(withOwnFields(whole ?? d?.rows ?? [], d?.id ?? null), activeTheme), sort), [d, whole, activeTheme, sort]);
+  // SPEC-all-rounders 4: under 640 px the cards show the first ten, then "Show all NN" opens the whole list (read once, like the summary strip)
+  const cardRows = useMemo(() => (!allRounder || !fullQ.data ? null : whole ? sorted : sortPresetRows(withOwnFields(fullQ.data.rows, d?.id ?? null), sort)), [allRounder, whole, sorted, fullQ.data, d, sort]);
   const rows = useMemo(() => (whole ? sorted.slice(offset, offset + (d?.pageSize ?? PAGE_SIZE)) : sorted), [whole, sorted, offset, d]);
   const empty = useMemo(() => new Set(emptyColumns(shown, rows)), [shown, rows]);
   const CARDS = 12;
@@ -772,7 +774,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
               : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null} first={d.offset ?? 0} count={d.count} topCount={d.topCount}
                   figure={key ? { label: key.header, about: key.about, show: key.value, line2: key.line2 } : null} />
               : <><TableBox><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={banded && sc.on.includes("spark") ? prices.data ?? {} : undefined} slim pillars={fold} /></TableBox>
-                {allRounder && <ArCards rows={rows} id={d.id} first={d.offset ?? 0} />}</>}
+                {allRounder && <ArCards rows={cardRows ?? rows} id={d.id} first={cardRows ? 0 : d.offset ?? 0} />}</>}
             <SelectionBar n={picked.length} maxCompare={maxCompare} onCompare={() => nav(`/compare?c=${picked.join(",")}`)} onWatch={addPicked} onClear={() => setPicked([])} />
             {paged && range && <Pager d={d} range={range} busy={q.isFetching} goTo={goTo} />}
           </>}

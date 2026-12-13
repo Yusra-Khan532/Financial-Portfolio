@@ -19,13 +19,13 @@ import { useOpenFirstList, usePresetRoute } from "./usePresetRoute";
 import { ColumnsButton } from "./ColumnsPanel";
 import { PsxInfo } from "./PsxInfo";
 import { CHECKED_AGAIN, SAVE_OFF, noMatch, screenDefaults } from "./ScreenView";
-import { AR_FOOTER, AR_LIST_INFO, KEY_HEADER, VerdictBadge, arFund, fromHighText, keySpec, onText, setupsText, shortLabel, verdictCell, wraps } from "./listKey";
+import { AR_FOOTER, AR_LIST_INFO, KEY_HEADER, arSummary, VerdictBadge, arFund, fromHighText, keySpec, onText, setupsText, shortLabel, verdictCell, wraps } from "./listKey";
 import { FIT_TIGHT, attachScreenTable, headingWraps } from "./screenTable";
 import { NOTE_UP, placeNote } from "../../../lib/notePlace";
 import { P1Info } from "../../../p1/track/Info";
 import { RANGE_ERROR, rangeOk } from "./AdvScreenFilters";
 import { useOutside } from "../../../lib/outside";
-import { NO_BAR, barFromParams, presetParams, sortFromParams, sortPresetRows, stateParams, pageFromParams, type PresetColumn, type PresetRow } from "../../../lib/presets";
+import { NO_BAR, barFromParams, liftMeta, presetParams, sortFromParams, sortPresetRows, stateParams, pageFromParams, type PresetColumn, type PresetRow } from "../../../lib/presets";
 import { PILLARS_OPEN_BY_DEFAULT, pillarsOpen, resetScreenColsCache, screenColsOf, setScreenCols } from "../../../lib/screenCols";
 import { NO_TOOLS_BUTTON } from "../../mobile/MobileApp";
 import { MINUS } from "../../../lib/format";
@@ -60,7 +60,7 @@ const row = (i: number, extra: Partial<PresetRow> = {}): PresetRow => ({ symbol:
 const ALL60 = Array.from({ length: 60 }, (_, i) => row(i));
 function detail(id: string, url: URL) {
   const cols = id.startsWith("combined") ? [...BASE.filter((c) => !["ret_6m", "pct_from_high"].includes(c.key)), ...AR_COLS] : id === "strong-results" ? [...BASE, ...RESULT_COLS] : BASE;
-  const all = id === "fresh-results" ? [] : id === "momentum-leaders" ? ALL60 : ALL60.slice(0, 12);
+  const all = ROWS_FOR[id] ?? (id === "fresh-results" ? [] : id === "momentum-leaders" ? ALL60 : ALL60.slice(0, 12));
   const q = (url.searchParams.get("q") ?? "").toUpperCase();
   const avail = q ? all.filter((r) => r.symbol.includes(q)) : all;
   const off = Number(url.searchParams.get("offset") ?? 0), lim = Number(url.searchParams.get("limit") ?? 25);
@@ -74,9 +74,10 @@ function detail(id: string, url: URL) {
     ...(id.startsWith("combined") ? { listText: "12 pass · new list", parts: PARTS } : {}), ...EXTRA };
 }
 let calls: string[] = [];
-let EXTRA: Record<string, unknown> = {};      // fields a test adds to every list it serves (the merged backend's extras: waiting, nifty500Day ...)
+let EXTRA: Record<string, unknown> = {};
+let ROWS_FOR: Record<string, PresetRow[]> = {};      // a test's own rows for a list      // fields a test adds to every list it serves (the merged backend's extras: waiting, nifty500Day ...)
 beforeEach(() => {
-  localStorage.clear(); sessionStorage.clear(); resetScreenColsCache(); calls = []; EXTRA = {};
+  localStorage.clear(); sessionStorage.clear(); resetScreenColsCache(); calls = []; EXTRA = {}; ROWS_FOR = {};
   vi.stubGlobal("fetch", vi.fn(async (u: string) => {
     calls.push(u);
     const ok = (body: unknown) => ({ ok: true, status: 200, headers: new Headers(), json: async () => body }) as unknown as Response;
@@ -567,6 +568,47 @@ describe("Backend #1529 shapes: waiting, verdict_rank, ar_fund_lines, ar_on_line
     expect(own("pattern-big_reversal")).toEqual(["Day’s move", "Volume vs avg", "When"]);
     expect(own("pattern-ema50_pullback")).toEqual(["Vs 50-day avg", "6 months", "Status"]);
     expect(own("pattern-shakeout")).toEqual(["Fall to low", "Status"]);
+  });
+});
+
+describe("Lead review of the shots: the live answer shapes", () => {
+  it("the All-rounders number and parts arrive in `meta` (api._card, _with_meta); the page reads them at the top", () => {
+    const parts = [{ n: 1, title: "Fundamentals", text: "x" }];
+    expect(liftMeta({ id: "a", meta: { number: 3, parts } } as never)).toMatchObject({ number: 3, parts });
+    expect(liftMeta({ id: "a", number: 2, meta: { number: 3 } } as never)).toMatchObject({ number: 2 });
+    expect(liftMeta({ id: "b" } as never)).toEqual({ id: "b" });
+  });
+  it("the list's cards and the open screen read meta: the screen's i shows its three parts", async () => {
+    vi.mocked(fetch).mockImplementation((async (u: string) => {
+      const ok = (body: unknown) => ({ ok: true, status: 200, headers: new Headers(), json: async () => body }) as unknown as Response;
+      const url = new URL(u, "http://x");
+      if (/\/history|\/left|\/prices/.test(u)) return ok({ sessions: [], left: [], counts: { on: 0, upto: 0, after: 0 }, range: "3M", series: {} });
+      const m = /\/api\/screener\/presets\/([a-z-]+)$/.exec(url.pathname);
+      const strip = (x: Record<string, unknown>) => { const { number, parts, ...rest } = x; return number != null || parts ? { ...rest, meta: { number, parts } } : rest; };
+      if (m && m[1] !== "list") return ok(strip(detail(m[1], url) as Record<string, unknown>));
+      return ok({ ...LIST, groups: LIST.groups.map((g) => ({ ...g, presets: g.presets.map((x) => strip(x as Record<string, unknown>)) })) });
+    }) as typeof fetch);
+    await openList("?preset=combined-quality-momentum");
+    fireEvent.click(screen.getAllByRole("button", { name: /Quality momentum/ }).find((b) => b.classList.contains("psx-i") || b.className.includes("info"))!);
+    expect(await screen.findByText(PARTS[1].text)).toBeTruthy();
+  });
+  it("the summary strip counts the peer leaders the server sends (sr_peer Leader / sr_lead 1)", () => {
+    const rs = [{ symbol: "a", sr_peer: "Leader", sr_lead: 1 }, { symbol: "b", sr_peer: "In line", sr_lead: 0 }, { symbol: "c", sr_lead: 1 }] as unknown as PresetRow[];
+    expect(arSummary(rs).leaders).toBe(2);
+  });
+  it("SPEC 4 cards: Show all NN counts the whole list, not the page of 25, and opens all of it", async () => {
+    ROWS_FOR = { "combined-quality-momentum": Array.from({ length: 40 }, (_, i) => row(i)) };
+    await openList("?preset=combined-quality-momentum");
+    const all = await screen.findByRole("button", { name: "Show all 40" });
+    const cards = () => document.querySelectorAll(".fl-arcards li").length;
+    expect(cards()).toBe(10);
+    fireEvent.click(all);
+    expect(cards()).toBe(40);
+  });
+  it("the options box on a phone may shrink, so a long sub-theme line scrolls inside it", () => {
+    const css = readFileSync(join(process.cwd(), "src/styles/adv659.css"), "utf8");
+    expect(css).toMatch(/\.psx-screen \.psx3-strip > \.psx-opts \{ min-width: 0; max-width: 100%; \}/);
+    expect(css).toMatch(/\.psx-screen h2 \.fl-hnew \{[^}]*white-space: nowrap/);      // NEW on one line beside a long name at 390 px
   });
 });
 

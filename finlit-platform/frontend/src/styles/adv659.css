@@ -66,7 +66,7 @@
   .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th .psx3-ar { font-size: var(--fs-12); }
   .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th button { font-size: var(--fs-12); }
   .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th .psx3-ar { margin-left: -2px; }
-  .psx-screen table.psx3-t.psx3-one th.fl-pf .fl-fold { white-space: normal; max-width: 7.5em; line-height: 1.25; }
+  .psx-screen table.psx3-t.psx3-one th.fl-pf .fl-fold { white-space: normal; width: max-content; max-width: 7.5em; line-height: 1.25; }      /* "from the 4 / pillars →": two lines at most, not one word a line */
   .psx-screen table.psx3-t.psx3-one td.fl-pf .sc, .psx-screen table.psx3-t.psx3-one td.fl-pf { white-space: normal; }
   .psx-screen table.psx3-t.psx3-one td.fl-pf .sc { max-width: 96px; }
   .psx-screen table.psx3-t.psx3-one td.fl-gs:not(.psx3-c-price) { white-space: normal; }
@@ -74,7 +74,9 @@
   .psx-screen table.psx3-t.psx3-one th.fl-pf .fl-from { white-space: normal; }
   /* C13: what sets each column's narrowest width. A wrapping header takes its narrowest width (a table sizes an inline button at its widest
      otherwise); a label stays on one line and its i goes under it; a group name wraps; the score badge and the trend words wrap. */
-  .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th button.psx3-hw { width: min-content; min-width: 0; }
+  /* a wrapping header keeps its natural width (two lines at most) while the table fits; only a table that would scroll sideways (.fl-tight, set by
+     screenTable.ts) takes each header at its narrowest */
+  .fl-tight table.psx3-t.psx3-one thead tr.psx3-c th button.psx3-hw { min-width: 0; }
   .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th { white-space: normal; }
   .psx-screen table.psx3-t.psx3-one thead tr.psx3-c th button { letter-spacing: 0; }
   .psx-screen table.psx3-t.psx3-one tbody .sbx { flex-wrap: wrap; white-space: normal; }
@@ -187,7 +189,7 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
 .psx-empty .fl-pastl > span { font-weight: 600; }
 
 /* ---------- SPEC 4: All-rounders ---------- */
-.psx-screen h2 .fl-hnew { margin-left: 8px; vertical-align: middle; }
+.psx-screen h2 .fl-hnew { margin-left: 8px; vertical-align: middle; white-space: nowrap; flex: 0 0 auto; }      /* NEW stays one word beside the name on a phone */
 .psx-screen .fl-armeta { display: flex; align-items: center; gap: 6px; }
 .psx-screen .fl-arsum { margin: 2px 0 10px; font: 600 var(--fs-13)/1.4 var(--sans); color: var(--muted); }
 .psx-screen .fl-arfoot { margin-top: 10px; }
@@ -209,3 +211,9 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
 
 /* task #659 (SPEC-all-rounders 7): a screen that needs the Nifty 500 says it is waiting for that day's close */
 .psx-screen .fl-wait { margin: 2px 0 10px; padding: 6px 10px; border-left: 3px solid var(--border); font: 600 var(--fs-13)/1.4 var(--sans); color: var(--muted); }
+
+/* task #659 (C13 at 390 px, found with the registry's own chips): Emerging tech's nine sub-themes scroll inside their line; the options box, a flex item of
+   the strip, no longer grows to the whole line's width (510 px of page scroll) */
+@media (max-width: 700px) {
+  .psx-screen .psx3-strip > .psx-opts { min-width: 0; max-width: 100%; }
+}

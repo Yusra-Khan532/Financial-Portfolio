@@ -94,7 +94,8 @@ export function onText(v: unknown, lines?: unknown): [string, string] | null {
 /** The summary strip: "NN rated Healthy or Strong · NN lead their peers · NN industries", over the whole list. */
 export function arSummary(rows: PresetRow[]): { sound: number; leaders: number; industries: number } {
   const sound = rows.filter((r) => typeof r.prism_label === "string" && /^(healthy|strong)$/i.test(r.prism_label.trim())).length;
-  const leaders = rows.filter((r) => r.lead === "leader").length;
+  // the peer label as the server sends it on every row (sectorread: sr_peer "Leader", sr_lead 1); `lead` kept for older answers
+  const leaders = rows.filter((r) => r.sr_peer === "Leader" || r.sr_lead === 1 || r.lead === "leader").length;
   const industries = new Set(rows.map((r) => (typeof r.cls_industry === "string" ? r.cls_industry.trim() : "")).filter(Boolean)).size;
   return { sound, leaders, industries };
 }
