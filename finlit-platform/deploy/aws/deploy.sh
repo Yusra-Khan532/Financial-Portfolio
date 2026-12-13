@@ -211,6 +211,20 @@ wait_healthy() {  # wait_healthy -> 0 when the website container `app` answers, 
 # of memory, so the kernel never has to pick a victim outside app-b's own limit (Postgres, protected with oom_score_adj -300, least of all). With less
 # free, the old in-place restart is used (visitors wait while app restarts) and the log says so with the figures.
 HANDOFF_SETTLE_S="${HANDOFF_SETTLE_S:-8}"   # longer than Caddy's active check (every 2 s) and its passive window (5 s): Caddy has seen the change
+# Draining (13 Dec 2026, #712). Stopping a website container that Caddy still sends requests to cost a POST now and then: measured on a local Docker
+# engine with the real deploy.sh, Caddyfile and test, 3 POSTs in about 48 handovers were answered 503 within 1 to 3 ms, because a request that reaches
+# the stopping process is retried by Caddy only when it is a GET. So before a website container is stopped it is told it is leaving (the file
+# /tmp/finlit-draining inside it; finlit/ready.py), its /api/ping?ready=1 answers 503, and Caddy's health check (every 2 s, out after 3 failures:
+# 6 s at most) takes it out of service; new requests go to the other website container, and the stop meets none. A build from before this change
+# ignores the mark (its first handover drains nothing: the old behaviour); a mark left behind ends by itself after 5 minutes.
+DRAIN_S="${DRAIN_S:-10}"
+drain() {  # drain SVC -> SVC gets no new visitor requests: Caddy has taken it out of service
+  if ! dcb exec -T "$1" sh -c ': > /tmp/finlit-draining' >/dev/null 2>&1 </dev/null; then
+    info "$1 could not be marked as leaving; it is stopped all the same"; return 0
+  fi
+  info "$1 is marked as leaving: Caddy takes it out of service (${DRAIN_S} s) before it stops"
+  sleep "$DRAIN_S"
+}
 
 svc_cid()   { dcb ps -q "$1" 2>/dev/null | head -n 1; }
 svc_up()    { [ -n "$(dcb ps -q --status running "$1" 2>/dev/null)" ]; }
@@ -237,6 +251,7 @@ handoff_need_mb() { echo $(( $(app_limit_mb) + ${HANDOFF_RESERVE_MB:-300} )); } 
 
 retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) and goes; only called once `app` answers
   [ -n "$(svc_cid app-b)" ] || return 0
+  drain app-b
   info "stopping app-b: it finishes what it is answering first, then it is removed"
   dcb stop -t 30 app-b >/dev/null 2>&1 || true
   dcb rm -f app-b >/dev/null 2>&1 || true
@@ -285,6 +300,7 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
   fi
   sleep "$HANDOFF_SETTLE_S"   # Caddy's health check has seen app-b answer
   say "Zero-downtime handover, step 2 of 3: app is replaced; visitors are served by app-b meanwhile"
+  drain app
   dc up -d --no-deps --no-build --force-recreate app || return 1
   if ! wait_app app; then
     echo "app did not answer on the new build; app-b keeps serving visitors on it. See: bash $0 logs app" >&2
@@ -298,7 +314,10 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
 
 # A changed Caddyfile. The new file is checked first with the same image and mounts: a file this Caddy cannot read is never switched on, so the
 # running front door stays. Then it is handed to the RUNNING Caddy (caddy_reload: its admin socket, Caddyfile global options), which switches without
-# closing its door: no visitor sees a gap. Only when that fails (a Caddy started from an older Caddyfile has no admin socket) is Caddy recreated:
+# closing its door and answers no 5xx. One known gap remains (measured 13 Dec 2026, #712): a request that reaches the old configuration in the very
+# moment it shuts down is closed without an answer (about 10 in 140 reloads under heavy probes, each within milliseconds; browsers and Cloudflare see
+# a dropped connection). It is Caddy's own: Go's HTTP server drops a request it reads after its shutdown began, and Caddy on Linux gives each
+# configuration its own listening socket; no Caddyfile setting avoids it, so the Caddyfile is reloaded only when it changed. Only when that fails (a Caddy started from an older Caddyfile has no admin socket) is Caddy recreated:
 # its door is closed while the new container starts, a few seconds (Cloudflare answers 521 meanwhile; grace_period 5s bounds the old one's stop).
 caddy_valid() { dc run --rm --no-deps -T caddy caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile >/dev/null 2>&1 </dev/null; }
 # The file is read here and given on stdin: the container's mount still shows the copy git replaced. Adapted inside the container, so {$SITE_ADDRESS}
@@ -409,7 +428,8 @@ cmd_deploy() {
   dcb up -d --no-deps --remove-orphans db redis caddy backup
   # Caddyfile and backup.sh are single files mounted into containers; git replaces files with new ones, so a running container would keep
   # reading the old copy. Each is followed on its own (11 Dec 2026; before, one checksum of both): a changed backup.sh recreates the backup
-  # container; a changed Caddyfile is reloaded into the running Caddy without a gap (caddy_reload), or Caddy is recreated when it cannot be.
+  # container; a changed Caddyfile is reloaded into the running Caddy (caddy_reload; see there for its one known gap), or Caddy is recreated when
+  # it cannot be.
   # Before the handover, so that Caddy already knows both website containers and asks them /api/ping?ready=1.
   local caddy_sha backup_sha
   caddy_sha="$(sha256sum < "$PROJ/deploy/aws/Caddyfile" | cut -d' ' -f1)"
@@ -427,7 +447,7 @@ cmd_deploy() {
     if ! caddy_valid; then
       echo "WARNING: the new Caddyfile does not pass 'caddy validate' with this server's Caddy image; the running front door is kept. Check: bash $0 compose run --rm --no-deps caddy caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile" >&2
     elif caddy_reload; then
-      info "the new Caddyfile is live: reloaded into the running Caddy, without a gap"
+      info "the new Caddyfile is live: reloaded into the running Caddy, without a restart"
       echo "$caddy_sha" > "$STATE/caddyfile.sha"
     else
       info "the running Caddy cannot reload (started from an older Caddyfile): recreating it, a few seconds without the front door"
