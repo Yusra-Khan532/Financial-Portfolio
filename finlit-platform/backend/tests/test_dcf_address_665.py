@@ -40,7 +40,8 @@ def test_no_link_names_the_old_address():
     found = []
     for base in ("frontend/src", "frontend/public", "frontend/e2e", "frontend/scripts", "backend/finlit", "scripts"):
         for f in (ROOT / base).rglob("*"):
-            if f.is_file() and f.suffix in (".ts", ".tsx", ".js", ".mjs", ".json", ".py", ".txt") and "node_modules" not in f.parts:
+            if f.is_file() and f.suffix in (".ts", ".tsx", ".js", ".mjs", ".json", ".py", ".txt") and "node_modules" not in f.parts \
+                    and ".test." not in f.name:          # a test of the move names the old address on purpose (MovedTo.test.tsx)
                 for i, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
                     if old.search(line) and "MovedTo" not in line and '"dcf": "/dcf-calculator"' not in line:
                         found.append(f"{f.relative_to(ROOT)}:{i}")
