@@ -71,11 +71,13 @@ def test_describe_never_advise_and_no_hype():
 
 def test_sections_and_examples_are_well_formed():
     for p, t in seo_pages.TEXT.items():
-        assert 2 <= len(t.sections) <= 10, p
+        assert 2 <= len(t.sections) + len(t.lists) <= 10, p          # a hub's linked lists (task #665, /calculators and /methodology) are parts too
         for heading, lines in t.sections:
             assert heading.strip() and lines and all(x.strip() for x in lines), (p, heading)
+        for heading, items in t.lists:
+            assert heading.strip() and items and all(n.strip() and x.strip() for n, _, x in items), (p, heading)
         assert len(t.examples) <= 3, p
-        for _, href in t.examples:
+        for href in [h for _, h in t.examples] + [h for _, items in t.lists for _, h, _ in items]:
             path = href.lstrip("/").split("#")[0].split("?")[0]
             assert href.startswith("/") and seo.is_known(path) is not False, (p, href)
             if path.startswith("glossary/"):

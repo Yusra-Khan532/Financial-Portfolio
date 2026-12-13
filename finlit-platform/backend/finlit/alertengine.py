@@ -290,7 +290,7 @@ def watchlist_symbols(raw: Any) -> List[str]:
 
 
 async def auto_profit_gap(pool, mailer: Mailer, site_url: str, today: Optional[date] = None) -> int:
-    """Silver and Gold members are told, once per company and quarter, when a company on their watchlist reported revenue growth and
+    """Members with a watchlist (Equity Portfolio, Combined, Gold and Platinum; task #703) are told, once per company and quarter, when a company on their watchlist reported revenue growth and
     net-profit growth (each against the same quarter last year) at least AUTO_GAP_LIMIT points apart. A member can switch it off
     with the preference profitGap = false."""
     today = today or date.today()
@@ -298,7 +298,7 @@ async def auto_profit_gap(pool, mailer: Mailer, site_url: str, today: Optional[d
     async with pool.acquire() as conn:
         users = await conn.fetch(
             "SELECT u.id, u.email, s.watchlist, s.prefs FROM users u JOIN user_state s ON s.user_id = u.id "
-            "WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.plan IN ('silver', 'gold') "
+            "WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.plan IN ('silver', 'gold', 'equity', 'combined', 'platinum') "   # task #703: the plans with watchlists (the eq area), as targetalerts; 'silver' and 'gold' alone missed Platinum, Equity Portfolio and Combined
             "AND (u.plan_until IS NULL OR u.plan_until > now())")
         wl = {u["id"]: watchlist_symbols(u["watchlist"]) for u in users}
         symbols = sorted({x for v in wl.values() for x in v})
