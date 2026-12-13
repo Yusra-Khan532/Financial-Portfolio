@@ -19,21 +19,62 @@ MODEL = {"overall", "pillar_quality", "pillar_growth", "pillar_profitability", "
 LEGACY_KEYS = {"change_pct": "ret_1d", "return_1m": "ret_1m", "return_1y": "ret_1y", "sales_cagr": "sales_cagr_5y", "profit_cagr": "profit_cagr_5y"}
 
 
+def _on(state: Dict[str, Any]) -> List[Any]:
+    """The ready-made screens a saved screen has on: the stacked `on` list (task #64 P-4) and the older single `model`, retired ones left out (never run)."""
+    from .screener.ready import BY_ID
+    ids = list(dict.fromkeys([*(state.get("on") or []), *([state["model"]] if state.get("model") else [])]))
+    return [BY_ID[i] for i in ids if i in BY_ID]
+
+
+def _meet(a: List[str], b: List[str]) -> List[str]:
+    return list(b) if not a else list(a) if not b else [x for x in a if x in b]
+
+
 def rules_of(state: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
-    """The number rules a saved screen applies: its own ranges, plus the cut-offs of a ready-made screen on the FinLit model (kept on the server, file 04)."""
-    from .screener.ready import MODEL
-    out = dict(state.get("ranges") or {})
-    m = MODEL.get(state.get("model") or "")
-    if m:
-        out.update({k: dict(v) for k, v in m.rules.items()})
+    """The number rules a saved screen applies, stacked as the screener page does (frontend/src/lib/proscreen.ts `stack`): its own ranges, then every
+    ready-made screen that is on, the stricter range winning where two set the same figure. A screen on the FinLit model brings its cut-offs (kept on
+    the server, file 04); a filter the reader took over (`mine`) is left to the reader's own range (task #660, 08-ab3)."""
+    out = {k: dict(v) for k, v in (state.get("ranges") or {}).items()}
+    mine = set(state.get("mine") or [])
+    for r in _on(state):
+        for k, rg in r.rules.items():
+            if k in mine and not r.model:
+                continue
+            cur = out.get(k) or {}
+            lo = [x for x in (cur.get("min"), rg.get("min")) if x is not None]
+            hi = [x for x in (cur.get("max"), rg.get("max")) if x is not None]
+            out[k] = {**({"min": max(lo)} if lo else {}), **({"max": min(hi)} if hi else {})}
     return out
+
+
+def caps_bands_of(state: Dict[str, Any]) -> tuple:
+    """The sizes and rating words a saved screen keeps: its own, narrowed by each ready-made screen that is on (as the page's `stack`)."""
+    caps, bands = list(state.get("caps") or []), list(state.get("bands") or [])
+    for r in _on(state):
+        caps, bands = _meet(caps, list(r.caps)), _meet(bands, list(r.bands))
+    return caps, bands
+
+
+def runnable(state: Dict[str, Any], plan: str) -> bool:
+    """May this member's saved screen run for an alert? Only on filters and ready-made screens the plan includes (an email never reveals locked data),
+    and never on a retired screen of the FinLit IQ (task #283: it would match everyone)."""
+    from .screener.catalog import BY_KEY, allowed
+    from .screener.ready import BY_ID
+    gold = plan == "gold"
+    ids = [*(state.get("on") or []), *([state["model"]] if state.get("model") else [])]
+    if any(i not in BY_ID for i in ids):
+        return False
+    if any(not allowed(plan, BY_ID[i].tier) or ((BY_ID[i].model or BY_ID[i].score) and not gold) for i in ids):
+        return False
+    keys = {LEGACY_KEYS.get(k, k) for k in (state.get("ranges") or {})}
+    return all(k in BY_KEY and allowed(plan, BY_KEY[k].tier) for k in keys) and not (state.get("bands") and not gold)
 
 
 def matches(row: Dict[str, Any], state: Dict[str, Any], members: Dict[str, set] = None, prism: bool = False) -> bool:
     """Does one company (a `scores` row with its metrics) match a saved screen? Same rules as the screener page."""
     raw = row.get("metrics")
     metrics = json.loads(raw) if isinstance(raw, str) else (raw or {})
-    caps = state.get("caps") or []
+    caps, bands = caps_bands_of(state)
     if caps:       # size on the site's one ₹ rule (finlit/sizes.py, task #262: Large, Mid, Small, Micro); a screen saved before 20 Nov is migrated on load
         from .screener.data import size_of
         mc = metrics.get("market_cap", row.get("market_cap"))
@@ -58,7 +99,13 @@ def matches(row: Dict[str, Any], state: Dict[str, Any], members: Dict[str, set] 
         return False
     if state.get("indices") and members is not None and not any(row["symbol"] in members.get(c, ()) for c in state["indices"]):
         return False
-    bands = state.get("bands") or []
+    if state.get("macros") or state.get("nsectors"):      # task #660 (08-ab3): NSE macro sector (12) and sector (22), from the NSE industry (screener/data.py)
+        from .screener.data import nse_levels
+        nsec, macro = nse_levels(row.get("industry"), row.get("macro_sector") or row.get("sector")) if row.get("industry") else (None, None)
+        if state.get("macros") and macro not in state["macros"]:
+            return False
+        if state.get("nsectors") and nsec not in state["nsectors"]:
+            return False
     # the rating words are the plan's score, as on the screener page: FinLit Prism's word for a Gold member (task #142; it was compared with FinLit IQ's
     # word, so a Gold screen on Average, Weak or Poor never matched), FinLit IQ's below Gold
     if bands and row.get("pband" if prism else "band") not in bands:
@@ -107,7 +154,7 @@ async def check_screens(pool, mailer: Mailer, site_url: str) -> int:
             "(SELECT jsonb_object_agg(e.key, e.value) FROM jsonb_each(metrics) e WHERE e.key = ANY($1::text[])) AS metrics "
             "FROM scores WHERE model = 'v1' ORDER BY symbol, updated_at DESC", used)]
         # FinLit Prism's rating word of every company, read as the screener reads it (screener.data: no word for an unrated company)
-        if any(u["plan"] == "gold" and any((sc.get("state") or {}).get("bands") for sc in ((json.loads(u["screens"]) if isinstance(u["screens"], str) else u["screens"]) or [])) for u in users):
+        if any(u["plan"] == "gold" and any(caps_bands_of(sc.get("state") or {})[1] for sc in ((json.loads(u["screens"]) if isinstance(u["screens"], str) else u["screens"]) or [])) for u in users):
             pb = {r["symbol"]: r["label"].lower() for r in await conn.fetch(
                 "SELECT DISTINCT ON (symbol) symbol, final, label, status FROM prism_reports ORDER BY symbol, (statement = 'consolidated') DESC, generated_at DESC")
                 if isinstance(r["label"], str) and r["final"] is not None and r["status"] != "NOT RATED"}
@@ -126,13 +173,9 @@ async def check_screens(pool, mailer: Mailer, site_url: str) -> int:
                 state = sc.get("state") or {}
                 # model filters are a Silver feature; never reveal scores to a Basic member through an email
                 gold = u["plan"] == "gold"
-                from .screener.catalog import BY_KEY, allowed
-                keys = {LEGACY_KEYS.get(k, k) for k in (state.get("ranges") or {})}
-                # members only get alerts for filters their plan includes; never reveal locked data through an email
-                if not all(k in BY_KEY and allowed(u["plan"], BY_KEY[k].tier) for k in keys) or ((state.get("bands") or state.get("model")) and not gold):
-                    continue
-                from .screener.ready import MODEL
-                if state.get("model") and state["model"] not in MODEL:       # task #283: a screen on the retired FinLit IQ never runs (it would match everyone)
+                # members only get alerts for filters and ready-made screens their plan includes; never reveal locked data through an email; a screen on
+                # the retired FinLit IQ never runs (task #283: it would match everyone)
+                if not runnable(state, u["plan"]):
                     continue
                 hit = [r for r in universe if matches(r, state, members, prism=gold)]
                 seen = await conn.fetchval("SELECT seen FROM screen_state WHERE user_id = $1 AND screen_name = $2", u["id"], sc["name"])

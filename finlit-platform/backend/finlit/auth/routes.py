@@ -292,6 +292,13 @@ class ScreenState(BaseModel):
     dir: Optional[Literal["asc", "desc"]] = None
     cols: List[str] = Field(default_factory=list, max_length=14)
     model: Optional[str] = Field(default=None, max_length=40)   # a ready-made screen on the FinLit model, by id (task #64, file 04): its cut-offs stay on the server
+    # task #660 (08-ab3): the rest of what the Stock screener saves, so a screen comes back whole on another device (they were dropped before, and the next
+    # sign-in put the cut-down copy over the full one in the browser): NSE macro sectors (12) and sectors (22), the ready-made screens that are on, and the
+    # filters the reader took over from one (frontend/src/lib/proscreen.ts PState)
+    macros: List[Annotated[str, StringConstraints(max_length=60)]] = Field(default_factory=list, max_length=12)
+    nsectors: List[Annotated[str, StringConstraints(max_length=60)]] = Field(default_factory=list, max_length=22)
+    on: List[Annotated[str, StringConstraints(max_length=40)]] = Field(default_factory=list, max_length=40)   # 26 ready-made screens today
+    mine: List[Annotated[str, StringConstraints(max_length=60)]] = Field(default_factory=list, max_length=60)
 
     @field_validator("model")
     @classmethod
@@ -300,6 +307,14 @@ class ScreenState(BaseModel):
         if v is not None and v not in MODEL and v not in RETIRED_SCREENS:      # task #283: a retired one is kept as saved, never run
             raise ValueError("unknown model screen")
         return v
+
+    @field_validator("on")
+    @classmethod
+    def on_ok(cls, v: List[str]) -> List[str]:
+        from ..screener.ready import BY_ID, RETIRED_SCREENS
+        if any(x not in BY_ID and x not in RETIRED_SCREENS for x in v):     # a retired one is kept as saved, never run (as `model` above)
+            raise ValueError("unknown ready-made screen")
+        return list(dict.fromkeys(v))
 
     @field_validator("ranges")
     @classmethod
