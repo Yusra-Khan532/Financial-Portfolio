@@ -15,11 +15,11 @@
 | P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
 | P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026 (its Site Scan step left for the 21:30–23:00 IST window) | 30 min |
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
-| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | **Next: resume at Gemini, question 5** (part 1 done 13 Dec 2026) | 2–3 h |
+| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 and 2 done 13 Dec 2026 (5 places; Perplexity to Q8). **Resume: Perplexity Q9, then Copilot** | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | After task #685 is live | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
-| P5 | Brand profiles on the new logo | After code stage S1 (banners) | 60 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | **Next** (S1 is live) | 60 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
 | P11 | Community threads to answer (find only) | Any time | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 | 20 min |
@@ -262,6 +262,8 @@ FINAL REPORT (paste-ready, plain text):
 
 **Run after code stage S1**, which adds the new social banners. S1 shipped on 13 Dec 2026 (workspace task #661): the four banners, the new share picture and step 12's preview check are live. A banner link that says "not found" is still skipped automatically.
 
+*Sharpened on 13 Dec 2026 with the AI answers panel (P9):* Google's AI Overview and Gemini warn not to confuse FinLit with similarly named companies, and Gemini cited a different FinLit's About page. To learn who FinLit is, the answers read its LinkedIn page, the founder's Topmate page and the extension's store listing. So every profile here carries the same identity. Step 2 checks which X account is signed in (P8 found a personal one), the new step 13 checks the Topmate page, and steps 10 and 11 add the searches the panel used. Afterwards Claude adds every profile address from the report to the site's Organization data (`sameAs`), so search engines and assistants join them to finlitventures.com.
+
 ```
 You are helping me update FinLit's brand profiles. Use exactly the texts below. Do not invent facts, numbers, reviews or claims. I am signed in to my accounts in this browser. Work one platform at a time.
 
@@ -301,7 +303,7 @@ FinLit (finlitventures.com) is an Indian stock and mutual fund research platform
 Data comes from public filings and official releases: SEBI, NSE, BSE, RBI and MoSPI. Free to start, with paid plans for more. FinLit describes; it does not advise. Information only, not investment advice.
 
 1. LINKEDIN company page https://www.linkedin.com/company/finlitventures/ : change only the logo (profile picture) and the cover banner. Keep the name, tagline and overview as they are (the team decided this on 27 Nov). Record the follower count.
-2. X @FinLitVentures: ask me first whether we own and control it. If yes: profile picture, header banner, name "FinLit | Indian Stock & Fund Research", the short bio, location "Jabalpur, India", website. If it has no posts, draft this first post, show me, post after my "yes", and pin it:
+2. X @FinLitVentures: first record which X account is signed in. If it is not @FinLitVentures (on 13 Dec a personal account was signed in), stop this step and say so; never change a personal account. If it is, ask me whether we own and control it. If yes: profile picture, header banner, name "FinLit | Indian Stock & Fund Research", the short bio, location "Jabalpur, India", website. If it has no posts, draft this first post, show me, post after my "yes", and pin it:
    FinLit explains the financial health of every listed Indian company from its own filings, in plain English, with the working shown for every number.
    5,800+ companies · 1,700+ mutual funds · screener · DCF & SIP calculators · 1,200+ glossary terms
    Free to start: https://finlitventures.com
@@ -313,9 +315,10 @@ Data comes from public filings and official releases: SEBI, NSE, BSE, RBI and Mo
 7. ALTERNATIVETO: search alternativeto.net for FinLit. Record whether the listing is live and its URL. If live and the logo is the old one or missing, suggest an edit with the new mark.
 8. TRUSTPILOT: open https://business.trustpilot.com and check whether finlitventures.com already has a page. If not, create the free business account for finlitventures.com using contact@finlitventures.com (I will open the confirmation mail). Do not buy anything, do not invite anyone, do not write a review. Record the page URL.
 9. LISTINGS CHECK (read only): search Tracxn, Inc42 and YourStory for "FinLit Ventures". Record any page that exists and what it says. Do not create or claim anything.
-10. BRAVE SEARCH (it feeds Claude's web search): open https://search.brave.com/search?q=FinLit+Ventures and record the top 5 results. Then open https://search.brave.com/submit-url ; if the page exists, submit https://finlitventures.com and record the answer.
-11. GOOGLE: search "FinLit Ventures" on https://www.google.co.in . Record the top 10 results and whether a knowledge panel appears on the right. If it shows "Claim this knowledge panel", tell me; I will do the claim myself.
+10. BRAVE SEARCH (it feeds Claude's web search): open https://search.brave.com/search?q=FinLit+Ventures and record the top 5 results. Then open https://search.brave.com/search?q=loan+spread+meaning and record whether finlitventures.com is in the first 10 results (and its position). Then open https://search.brave.com/submit-url ; if the page exists, submit https://finlitventures.com and record the answer.
+11. GOOGLE: search "FinLit Ventures" on https://www.google.co.in . Record the top 10 results and whether a knowledge panel appears on the right. If it shows "Claim this knowledge panel", tell me; I will do the claim myself. Then search "FinLit Ventures review" and record the top 10 results, saying which of them are about a different company (for example Finology Ventures or Finolity Ventures).
 12. SHARE PREVIEW CHECK (read only): open https://www.linkedin.com/post-inspector/ and inspect https://finlitventures.com/ , then https://finlitventures.com/stocks/TCS . For each, record the picture shown (it should be the new logo, a green prism with a gold arrow and "FinLit Ventures", on deep green, with "Follow the numbers, not the noise."), the title, and any warning. If WhatsApp Web is open and signed in, show me the message first, then send https://finlitventures.com/ to my own "Message yourself" chat after my "yes", and record the picture in the preview.
+13. TOPMATE (AI answers cite it when asked about FinLit): find my Topmate page from my LinkedIn profile or ask me for its address. Record whether it names "FinLit Ventures" and links https://finlitventures.com . If either is missing, show me an edit that adds "Founder, FinLit Ventures (https://finlitventures.com), an Indian stock and mutual fund research platform." and save it after my "yes". Change nothing else.
 
 FINAL REPORT (paste-ready), one line each with the real URL or "not done" and why:
 LinkedIn (logo, cover, followers):
@@ -330,6 +333,9 @@ Tracxn / Inc42 / YourStory:
 Brave results and submit answer:
 Google results and knowledge panel:
 Share preview (LinkedIn Post Inspector: picture, title, warnings; WhatsApp to myself):
+Google "FinLit Ventures review" (top 10; which are about a different company):
+Brave "loan spread meaning" (finlitventures.com position or "not in top 10"):
+Topmate (names FinLit Ventures? links the site? edited?):
 Banners skipped (if any):
 ```
 
@@ -445,11 +451,13 @@ Afterwards Claude checks step 2 from the stream's own script (`https://www.googl
 
 Where FinLit starts in AI answers. The 60 questions are fixed (`AI-PANEL.md`), so months compare. It can be done over several days; the assistant says where to resume.
 
-*To resume (13 Dec 2026: places 1 to 3 done, and Gemini questions 1 to 4):* paste this line first, then the whole prompt below it.
+*To resume (13 Dec 2026, after part 2: places 1 to 5 done, Perplexity questions 1 to 8; Copilot needs its human check cleared first; Meta AI is skipped):* paste this line first, then the whole prompt below it.
 
 ```
-RESUME: Places 1, 2 and 3 are finished, and Place 4 (Gemini) questions 1 to 4. Start at Place 4 (Gemini), question 5 ("Alternatives to Tickertape"), and add rows to the SAME Google Sheet, "FinLit AI panel Dec 2026" (open it from my Google Drive). Do not repeat or change the rows already there. The FINAL REPORT covers all places, the earlier rows included.
+RESUME: Places 1 to 5 are finished, and Place 6 (Perplexity) questions 1 to 8. Start at Place 6 (Perplexity), question 9 ("Free fundamental analysis tools for Indian stocks"), and add rows from row 340 of the SAME Google Sheet, "FinLit AI panel Dec 2026" (open it from my Google Drive). If Perplexity's free search limit stops you again, write the question you stopped at and go on to Place 7. Place 7 (Microsoft Copilot): I clear its "Verification required" check myself first; if it still asks, stop Copilot and say so. Skip Place 8 (Meta AI). Do not repeat or change the rows already there. Then re-read the sheet's Summary tab; the FINAL REPORT covers all places, the earlier rows included.
 ```
+
+*Learned on 13 Dec 2026:* Claude answered Q20 and X2 from a FinLit skill saved in the founder's account, so next month Claude runs with that skill off (or in another account). Gemini's sources are the small chips inside its answers: record their addresses.
 
 *Sharpened on 13 Dec 2026:* Bing's AI Performance (P2) showed Copilot citing FinLit 82 times in 13 days, every time for a glossary definition. So extras X4 to X6 ask three of those definitions in every place, to see which other assistants cite FinLit for definitions.
 
