@@ -20,8 +20,8 @@ export class ErrorBoundary extends Component<{ children: ReactNode; section?: st
     return (
       <div style={{ padding: "72px 16px", display: "grid", placeItems: "center" }}>
         <article className="card" role="alert" style={{ maxWidth: 520, width: "100%", padding: 28, textAlign: "center" }}>
-          <h1 className="ui-title" style={{ margin: "0 0 10px" }}>{this.state.stale ? "A new version of FinLit is ready" : "Something went wrong on this page"}</h1>
-          <p className="muted" style={{ margin: "0 0 18px" }}>{this.state.stale ? "The site was just updated. Reloading brings you the new version." : "Your data is safe. Reload the page, or go back to your dashboard. If it keeps happening, tell us on the contact page."}</p>
+          <h1 className="ui-title" style={{ margin: "0 0 10px" }}>{this.state.stale ? "This page did not finish loading" : "Something went wrong on this page"}</h1>
+          <p className="muted" style={{ margin: "0 0 18px" }}>{this.state.stale ? "Part of the site did not arrive: the connection may have dropped, or the site was just updated. Reloading fetches it again. Your data is safe." : "Your data is safe. Reload the page, or go back to your dashboard. If it keeps happening, tell us on the contact page."}</p>
           <p style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", margin: 0 }}>
             <button className="btn primary" onClick={() => location.reload()}>Reload</button>
             <a className="btn" href={`${home}/dashboard`}>Go to dashboard</a>

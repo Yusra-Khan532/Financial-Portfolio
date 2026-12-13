@@ -139,6 +139,8 @@
 .ol-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: start; } .ol-pair > * { min-width: 0; }
 .sl-nc { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
 .olp-wait { font-size: var(--fs-14); }
+/* task #660 (E23): "try again" after the quick picks failed; a link-like button with a 44px-tall tap area that does not move the line */
+.olp-wait button { border: 0; background: none; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; font-weight: 600; display: inline-block; padding: 12px 4px; margin: -12px 0; }
 .sl-skel { flex-direction: column; align-items: stretch; gap: 14px; } .sl-skel .sl-wait { margin: 0; font-size: var(--fs-14); } .sl-err h2 { margin-top: 0; }
 
 /* Task #166: a typed rate box (any rate from -99% to +999% a year) in place of the slider that stopped at 50%. */
