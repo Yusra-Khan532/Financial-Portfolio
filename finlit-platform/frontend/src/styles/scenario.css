@@ -1,0 +1,63 @@
+/* Scenario planner on /outlook/:symbol (components/ScenarioPlanner.tsx, charts/ScenarioChart.tsx). Every rule is under the ol-sc- prefix.
+   Site tokens only, so light and dark follow; case colours come in inline from chart tokens. */
+.ol-sc { display: grid; gap: 14px; min-width: 0; }
+.ol-sc > h2 { margin-bottom: 0; }
+.ol-sc .ol-sc-intro { margin: 0; font-size: var(--fs-14); }
+.ol-sc .ol-sc-if { margin: 0; font-weight: 600; }
+.ol-sc-msg { margin: 0; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); line-height: 1.5; }
+
+/* charts: side by side on wide screens */
+.ol-sc-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.ol-sc-chart { min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.ol-sc-ch { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: var(--ui-fw-semibold) var(--ui-fs-h3)/1.3 var(--sans); }
+.ol-sc-ch .ol-cc-ac { height: 20px; }
+.ol-sc-ch small { font-weight: 400; font-size: var(--fs-12); color: var(--muted); }
+.ol-sc-tiprow { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.ol-sc-tiprow i { width: 14px; height: 0; border-top-width: 3px; border-top-style: dotted; }
+.ol-sc-tiprow b { font-weight: 600; font-size: var(--fs-13); }
+
+/* cases: three columns where space allows, stacked below that */
+.ol-sc-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.ol-sc-case { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.ol-sc-caseh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/1.3 var(--sans); }
+.ol-sc-sw { flex: none; width: 24px; height: 0; border-top-width: 4px; border-top-style: dotted; }
+.ol-sc-small { margin: 0; font-size: var(--fs-12); line-height: 1.5; }
+.ol-sc-drivers { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 12px; }
+.ol-sc-drv { display: grid; gap: 2px; min-width: 0; }
+.ol-sc-drv-l { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: var(--fs-12); }
+.ol-sc-drv-l label { font-weight: 600; font-size: var(--fs-13); color: var(--text); }
+.ol-sc-drv-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.ol-sc-drv-in input[type=range] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--gold); }
+.ol-sc-drv-in input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ol-sc-num { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-13); }
+.ol-sc-num input { box-sizing: border-box; width: 72px; min-height: 40px; padding: 0 8px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 500 var(--fs-14) var(--mono); text-align: right; }
+.ol-sc-num input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ol-sc-co { display: block; font-size: var(--fs-12); line-height: 1.45; }
+
+/* the year tables */
+.ol-sc-yy { margin-top: 0; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.ol-sc-yy table { font-size: var(--fs-13); }
+.ol-sc-yy th, .ol-sc-yy td { padding: 6px 10px; vertical-align: middle; }
+.ol-sc-yy tbody tr:last-child > * { border-bottom: 0; }
+.ol-sc-yy thead th { background: var(--s2); }
+.ol-sc-yy th small { display: inline; margin-left: 6px; color: var(--muted); font-weight: 400; }
+.ol-sc-yy tr.is-rep > * { color: var(--muted); }
+.ol-sc-every summary { cursor: pointer; display: flex; align-items: center; min-height: 36px; font-size: var(--fs-13); color: var(--muted); }
+.ol-sc-every summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ol-sc-every[open] summary { color: var(--text); }
+.ol-sc-wide { margin-top: 4px; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.ol-sc-wide table { min-width: 560px; font-size: var(--fs-12); }
+.ol-sc-wide th, .ol-sc-wide td { padding: 6px 8px; }
+.ol-sc-every .ol-sc-small { margin-top: 6px; }
+
+.ol-sc-foot { display: grid; gap: 10px; justify-items: start; }
+.ol-sc-held { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-13); color: var(--muted); line-height: 1.5; }
+.ol-sc .ol-sc-disc { font-size: var(--fs-12); }
+
+@media (max-width: 1100px) { .ol-sc-cases { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .ol-sc-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .ol-sc-case, .ol-sc-chart { padding: 10px; }
+  .ol-sc-num input { min-height: 44px; width: 68px; }
+  .ol-sc-foot .ol-reset { min-height: 44px; }
+}
