@@ -1444,23 +1444,131 @@ def _kept_out(base: str, path: str, title: str, desc: str, h1: str, paras: List[
     return Rendered(200, _head(base, path, title, desc, False, [_crumbs(base, trail)]), _body(h1, paras, NAV, path), "noindex", title)
 
 
+# Task #665 (part 7): the ETF page's own words, each a stored figure of THIS ETF with its date, in the words its page uses (etf.detail: "Price change,
+# dividends not included"; the NAV and its premium or discount, held back past the team's limit; the expense ratio the list shows). Never a rank, a score or a verdict.
+ETF_RETURNS = (("1 month", "ret1m"), ("6 months", "ret6m"), ("1 year", "ret1y"), ("3 years a year", "cagr3y"), ("5 years a year", "cagr5y"))
+ETF_FALLS = (("1y", "the last year"), ("3y", "the last 3 years"), ("5y", "the last 5 years"))
+ETF_CATEGORY_TERMS = {"gold": "gold-etf-and-silver-etf", "silver": "gold-etf-and-silver-etf", "gsec": "g-sec-etf-gilt-etf", "liquid": "liquid-etf-1-day-rate-or-overnight-etf",
+                      "intl": "overseas-international-etf"}
+
+
+def _money(v: float) -> str:
+    """A rupee amount in words a reader takes in: "₹2,572.50", "₹48.6 lakh", "₹1,234 crore"."""
+    if v >= 1e7:
+        cr = v / 1e7
+        return f"₹{inr(cr, 0 if cr >= 100 else 2)} crore"
+    if v >= 1e5:
+        return f"₹{v / 1e5:.1f} lakh"
+    return _rs(round(v, 2))
+
+
+def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
+    """(sentences, own HTML with links, the addresses it links) for /etfs/<symbol>, from the row as the ETF page shows it (etf.row_view)."""
+    from . import etf
+    v = etf.row_view({"display_name": r.get("symbol"), "isin": None, **r})
+    why = v.get("why") or {}
+    extra = etf._jsond(r.get("extra"))
+    sym = str(r["symbol"]).upper()
+    out: List[str] = []
+    ids = [f"It trades on the NSE under the symbol {sym}"] + ([f"its ISIN is {v['isin']}"] if v.get("isin") else [])
+    out.append("; ".join(ids) + ".")
+    scheme = etf.tidy_scheme(r.get("scheme_name"))
+    if scheme and scheme != v.get("name"):
+        out.append(f"AMFI's name for the scheme is {scheme}.")
+    group = etf.GROUPS.get(str(r.get("asset_class") or ""))
+    if group:
+        out.append(f"Asset class: {group.lower() if group != 'International' else 'international'}.")
+    price, day = _num(v.get("price")), _day(v.get("priceDate"))
+    prev = _num(v.get("previousClose"))
+    if price and day and prev and prev > 0:
+        ch = (price / prev - 1) * 100
+        move = "unchanged from" if round(ch, 2) == 0 else f"{'up' if ch > 0 else 'down'} {abs(ch):.2f}% from"
+        out.append(f"The NSE close of {say_day(day)} was {move} the close before it, {_rs(prev)}.")
+    gone = {f"cagr{k}" for k in ("3y", "5y") if why.get(f"ret_{k}") == etf.HELD_WHY}   # a held-back change is held as a yearly rate too
+    rets = [f"{lbl} {_pct(v.get(k))}" for lbl, k in ETF_RETURNS if k not in gone and _pct(v.get(k))]
+    if rets:
+        out.append(f"Price change to {say_day(day)}, dividends not included: " + "; ".join(rets) + ". Past returns do not describe what a fund will do next."
+                   if day else "Price change, dividends not included: " + "; ".join(rets) + ". Past returns do not describe what a fund will do next.")
+    held = [lbl for lbl, k in (("1 year", "ret_1y"), ("3 year", "ret_3y"), ("5 year", "ret_5y")) if why.get(k) == etf.HELD_WHY]
+    if held:
+        out.append(f"The {' and '.join(held)} price change{'s are' if len(held) > 1 else ' is'} not shown: worked out again from the stored closing prices, "
+                   f"{'they' if len(held) > 1 else 'it'} did not match, so the nightly fund check is looking at {'them' if len(held) > 1 else 'it'}.")
+    if any(why.get(k) == etf.FLAT_WHY for k in ("ret_1m", "ret_6m", "ret_1y", "cagr_3y", "cagr_5y")):   # the page's own reason for a price change of about 0%
+        out.append(etf.FLAT_WHY)
+    lo, hi = _num(v.get("low52")), _num(v.get("high52"))
+    if lo and hi:
+        frm = _day(v.get("rangeFrom"))
+        out.append(f"52-week range of the closing price: {_rs(lo)} to {_rs(hi)}" + (f", from {say_day(frm)}" if frm else "") + "."
+                   + (f" The last close is {abs(v['from52']):.2f}% below the 52-week high." if _num(v.get("from52")) is not None and v["from52"] < -0.005 else
+                      " The last close is the 52-week high." if _num(v.get("from52")) is not None else ""))
+    if _pct(v.get("vol1y")):
+        out.append(f"Volatility over 1 year, the yearly spread of daily price changes: {_pct(v.get('vol1y'))}.")
+    for key, span in ETF_FALLS:
+        val = _pct(v.get(f"mdd{key}"))
+        if val:
+            pt = extra.get(f"mdd_{key}") or {}
+            pk, tr = _day(pt.get("peak")), _day(pt.get("trough"))
+            out.append(f"Largest fall from a closing high to a later low over {span}: {val}" + (f", from {say_day(pk)} to {say_day(tr)}" if pk and tr else "") + ".")
+    nav, nav_day = _num(v.get("nav")), _day(v.get("navDate"))
+    if nav and nav_day:
+        line = f"AMFI's NAV was ₹{inr(nav, 4)} on {say_day(nav_day)}."
+        prem = _num(v.get("premium"))
+        if prem is not None:
+            line += (" The NSE close of the same day was at the NAV." if round(prem, 2) == 0 else
+                     f" The NSE close of the same day was {abs(prem):.2f}% {'above' if prem > 0 else 'below'} it (a {'premium' if prem > 0 else 'discount'}).")
+            if v.get("premiumChecked"):
+                line += f" {v['premiumChecked']}."
+        elif why.get("nav_premium"):
+            line += " " + str(why["nav_premium"]).rstrip(".") + "."
+        out.append(line)
+    ter = _num(r.get("ter"))
+    if ter is not None:
+        tday = _day(r.get("ter_date"))
+        out.append(f"Expense ratio {ter:.2f}% a year" + (f" as of {say_day(tday)}" if tday else "") + ".")
+    elif r.get("ter_why"):
+        tw = str(r["ter_why"]).rstrip(".")
+        out.append("Expense ratio: " + tw[:1].lower() + tw[1:] + ".")
+    turn = _num(v.get("avgTurnover"))
+    if turn:
+        out.append(f"Average value traded a day over the last 20 sessions: {_money(turn)}.")
+    first = _day(v.get("firstDate"))
+    if first:
+        out.append(f"FinLit's price history for it starts on {say_day(first)}; that is not the launch date, as the price source goes back 10 years at most.")
+    if extra.get("break_note"):
+        out.append(str(extra["break_note"]))
+    terms = [t for t in ("etf-exchange-traded-fund", ETF_CATEGORY_TERMS.get(str(r.get("category") or ""), ""),
+                         "sector-and-thematic-etf" if str(r.get("category") or "") in SECTOR_ETFS else "",
+                         "index-tracking" if r.get("asset_class") not in ("gold", "silver") else "", "isin" if v.get("isin") else "",
+                         "net-asset-value-nav" if nav else "", "premium-and-discount-to-nav" if v.get("premium") is not None else "", "absolute-return" if rets else "",
+                         "cagr-compound-annual-growth-rate" if v.get("cagr3y") is not None or v.get("cagr5y") is not None else "", "volatility" if _pct(v.get("vol1y")) else "",
+                         "drawdown" if any(_pct(v.get(f"mdd{k}")) for k, _ in ETF_FALLS) else "", "expense-ratio" if ter is not None else "") if t and t in TERMS]
+    terms = list(dict.fromkeys(terms))
+    own = ("<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>") if terms else ""
+    return out, own, tuple(f"/glossary/{t}" for t in terms)
+
+
+SECTOR_ETFS = {"bank", "psu_bank", "pvt_bank", "financial", "ev", "auto", "health", "it", "internet", "fmcg", "consumption", "metal", "commodities", "energy", "power", "infra", "psu",
+               "realty", "chemicals", "defence", "manufacturing", "theme"}
+
+
 def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
-    """One ETF (/etfs/<symbol>): its name, fund house, category and the latest price and returns the stored data holds, as its page shows them."""
+    """One ETF (/etfs/<symbol>): its name, fund house, category and the latest price and returns the stored data holds, as its page shows them.
+    Task #665 (part 7): the page's own words (etf_facts) say every stored figure of the ETF, so the page is more than the site's shared links."""
     sym = str(r["symbol"]).upper()
     name, house, cat = r.get("display_name") or sym, r.get("fund_house"), r.get("category_label")
     path = f"etfs/{sym}"
     title = _title(f"{name} ({sym}): Price, Returns and Risk | {BRAND}", f"{name} ({sym}) | {BRAND}", f"{sym} ETF | {BRAND}")
-    what = f"{name} ({sym}) is " + (f"a {cat} exchange-traded fund" if cat else "an exchange-traded fund") + (f" from {house}." if house else ".")
+    what = f"{name} ({sym}) is " + (f"{'an' if cat and cat[:1].lower() in 'aeiou' else 'a'} {cat} exchange-traded fund" if cat else "an exchange-traded fund") + (f" from {house}." if house else ".")
     price, day = _num(r.get("price")), r.get("price_date")
     price_txt = f"Last price {_rs(price)} on {say_day(_day(day))}." if price and day else ""
-    rets = [f"{lbl} {v:.2f}%" for lbl, v in (("1 year", _num(r.get("ret_1y"))), ("3 years", _num(r.get("cagr_3y"))), ("5 years", _num(r.get("cagr_5y")))) if v is not None and abs(v) >= 0.005]
-    ret_txt = ("Price return over " + "; ".join(rets).replace("3 years", "3 years a year").replace("5 years", "5 years a year") + ". Past returns do not describe what a fund will do next.") if rets else ""
     one_year = _num(r.get("ret_1y"))
-    desc = _fit(what, price_txt, f"1-year return {one_year:.2f}%." if one_year is not None and abs(one_year) >= 0.005 else "", "Price, returns, risk and holdings.",
+    desc = _fit(what, price_txt, f"1-year return {_pct(one_year)}." if one_year is not None and abs(one_year) >= 0.005 else "", "Price, returns, risk and holdings.",
                 "Information only.")
+    facts, own, used = etf_facts(r)
     ld = [_crumbs(base, [("ETFs", "/etfs"), (name, "/" + path)]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/{path}", "description": desc, **({"provider": {"@type": "Organization", "name": house}} if house else {})}]
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), _body(name, [x for x in (what, price_txt, ret_txt, FUND_NOTE) if x], NAV, path), "index", title)
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
+                    _body(name, [x for x in [what, price_txt] + facts if x], NAV, path, lead=own + f"<p>{_e(FUND_NOTE)}</p>", lead_links=used), "index", title)
 
 
 def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:

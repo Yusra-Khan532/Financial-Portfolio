@@ -114,7 +114,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         app = request.app
         if head == "etfs":
             from . import etf
-            by = (await etf._load(app))["by"]       # the page's own list of active ETFs (this process for two minutes, then Redis, then Postgres)
+            cache = await etf._load(app)
+            by = cache["by"]                        # the page's own list of active ETFs (this process for two minutes, then Redis, then Postgres)
             sym = value.upper()
             row = by.get(sym)
             if row is None and etf.ISIN_RE.match(sym):     # an ETF's ISIN: the page opens the symbol's, so its address moves there
@@ -122,7 +123,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 return seo.moved(f"/etfs/{hit}") if hit else seo.not_found(base)
             if row is None:
                 return seo.not_found(base)
-            return seo.render_etf(base, {**row, "category_label": etf.CATEGORIES.get(row.get("category") or "", {}).get("label")})
+            # task #665 (part 7): the expense ratio as the ETF list shows it (every ETF's, read in bulk and kept half an hour), with the reason when there is none
+            t = (await etf._ters(app, cache.get("rows") or list(by.values()))).get(row.get("isin")) or {}
+            return seo.render_etf(base, {**row, "category_label": etf.CATEGORIES.get(row.get("category") or "", {}).get("label"), "ter": t.get("value"),
+                                         "ter_date": t.get("asOf"), "ter_why": None if t.get("value") is not None else t.get("unavailable")})
         if head == "ipo":
             from . import ipoapi
             hit, rec = seo.recall(f"ipo:{value}")
