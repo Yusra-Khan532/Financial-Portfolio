@@ -96,23 +96,31 @@ def uses_total_income(pl_rows: dict) -> bool:
     return len(tot) > len(rev)
 
 
-def from_financials(symbol: str, fin: dict, size: str = "Unknown", sector: Optional[str] = None, industry: Optional[str] = None) -> CompanyData:
-    """The company's annual and quarterly revenue and profit series from the /financials payload ({yearly: {pl}, quarterly: {pl}})."""
+def _has_values(rows: dict, key: str) -> bool:
+    return any(_num(v) is not None for v in (rows.get(key) or []))
+
+
+def from_financials(symbol: str, fin: dict, size: str = "Unknown", sector: Optional[str] = None, industry: Optional[str] = None,
+                    lender: bool = False) -> CompanyData:
+    """The company's annual and quarterly revenue and profit series from the /financials payload ({yearly: {pl}, quarterly: {pl}}).
+    `lender`: the stored report marks the company a bank or lender (summary dataQuality.isBank, as the Outlook page reads it): its revenue is then its
+    total income wherever total income is stored, as on the Outlook page. Without it, total income is used only where the revenue line is missing."""
     fin = fin if isinstance(fin, dict) else {}
     ypl = ((fin.get("yearly") or {}).get("pl")) or {}
     qpl = ((fin.get("quarterly") or {}).get("pl")) or {}
-    lender = uses_total_income(ypl.get("rows") or {})
-    inp = build_inputs({"dataQuality": {"isBank": lender}}, fin, None, None)
+    yrows, qrows = ypl.get("rows") or {}, qpl.get("rows") or {}
+    ylender = uses_total_income(yrows) or (bool(lender) and _has_values(yrows, "total_income"))
+    inp = build_inputs({"dataQuality": {"isBank": ylender}}, fin, None, None)
     hist = hist_from_inputs(inp)
-    src = "total income (revenue line missing)" if lender else "revenue"
+    src = ("total income (a bank or lender)" if lender else "total income (revenue line missing)") if ylender else "revenue"
     yends = list(ypl.get("periodEnds") or [None] * len(inp.fy))
     c = CompanyData(symbol, size, sector, industry, hist=hist)
     c.annual["revenue"] = Series(list(hist.fy), yends, [_num(v) for v in hist.revenue], src)
     c.annual["profit"] = Series(list(hist.fy), yends, [_num(v) for v in hist.profit], "net profit without one-off items")
-    qlender = uses_total_income(qpl.get("rows") or {})
+    qlender = uses_total_income(qrows) or (bool(lender) and _has_values(qrows, "total_income"))
     rkey = "total_income" if qlender else "revenue"
     c.quarterly["revenue"] = Series(list(inp.qp), list(inp.qends), [_num((inp.q.get(rkey) or {}).get(p)) for p in inp.qp],
-                                    "total income (revenue line missing)" if qlender else "revenue")
+                                    ("total income (a bank or lender)" if lender else "total income (revenue line missing)") if qlender else "revenue")
     c.quarterly["profit"] = Series(list(inp.qp), list(inp.qends), [_num(_quarter_profit(inp.q, p)) for p in inp.qp], "net profit without one-off items")
     return c
 
