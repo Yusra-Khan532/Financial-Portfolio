@@ -1,0 +1,27 @@
+/* Task #685: the cookie choice (components/CookieBanner.tsx). A card at the foot of the window, above the page but under menus, dialogs and toasts
+   (the tray layer + 10). Accept and Decline: the same button, the same size, side by side. On a phone it sits above the bottom bar (56 px + its border). */
+.ck-banner { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray, 50) + 10);
+  display: flex; justify-content: center; pointer-events: none; }
+.ck-in { pointer-events: auto; display: flex; align-items: center; gap: 12px 20px; width: 100%; max-width: 980px; box-sizing: border-box; padding: 14px 16px;
+  background: var(--s1); color: var(--text); border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-card, 12px); box-shadow: var(--lift); }
+.ck-text { margin: 0; flex: 1; min-width: 0; max-width: none; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
+.ck-text b { color: var(--text); }
+.ck-text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.ck-btns { display: flex; gap: 10px; flex: none; }
+.ck-btns .ck-btn { min-width: 112px; height: 44px; }
+@media (max-width: 760px) {
+  .ck-banner { left: 8px; right: 8px; bottom: calc(var(--ui-bar-h, 56px) + 9px + env(safe-area-inset-bottom, 0px)); }
+  .ck-in { flex-direction: column; align-items: stretch; padding: 12px; }
+  .ck-text { font-size: var(--fs-13); }
+  .ck-btns .ck-btn { flex: 1; min-width: 0; }
+}
+@media print { .ck-banner { display: none; } }
+
+/* "Cookie settings" in the footers: a button that looks like the links beside it */
+.ck-link { border: 0; background: none; padding: 0; margin: 0; font: inherit; color: var(--muted); cursor: pointer; text-align: left; }
+.ck-link:hover, .ck-link:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.fcols .ck-link { display: block; padding: 4px 0; font-size: var(--fs-14); }
+.fslim-nav .ck-link { font-size: var(--fs-14); }
+.ffine .ck-link { display: inline-block; min-height: 24px; padding-block: 4px; line-height: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.legal .ck-link { color: var(--gold); text-decoration: underline; font-weight: 600; }
+.legal > div[id] { scroll-margin-top: 88px; }   /* a linked section (#google-analytics) lands under the sticky header */

@@ -232,6 +232,9 @@ async def test_an_etf_isin_moves_to_its_symbol_and_a_lower_case_symbol_names_the
 
 async def test_without_the_filings_at_hand_an_unknown_investor_gets_the_plain_app_not_a_wrong_404(site, monkeypatch):
     monkeypatch.setattr(si, "_mem", (0.0, None))
+    async def no_copy(app):
+        return None
+    monkeypatch.setattr(si, "_cached", no_copy)   # no copy in Redis either
     r = await site.get("/superinvestors/some-filed-name")
     assert r.status_code == 200 and 'id="root"' in r.text
     tracked = await site.get(f"/superinvestors/{seo.tracked_keys()[0]}")      # a tracked investor needs no filings: the editors' list names them
@@ -261,3 +264,24 @@ async def test_when_the_site_backend_fails_a_posted_article_gets_the_plain_app_n
     seo._cache.clear()
     r = await site.get("/blog/example-post")
     assert r.status_code == 200 and 'id="root"' in r.text
+
+
+async def test_a_process_that_has_not_built_the_list_reads_the_stored_copy_so_a_made_up_investor_is_a_404(site, monkeypatch):
+    """Follow-up of 13 Dec 2026: live, a process that had not opened Superinvestors since its start answered /superinvestors/zz-nobody with 200 (the
+    plain app). The copy in Redis is read instead (once, then kept); a build is never started for a crawler."""
+    monkeypatch.setattr(si, "_mem", (0.0, None))
+    stored = {"investors": {"example-holder-ltd": {"name": "Example Holder Ltd"}}, "trackedNames": {}, "builtAt": "2026-12-13T00:00:00Z"}
+    reads = []
+    async def copy(app):
+        reads.append(1)
+        return stored
+    async def never(app):
+        raise AssertionError("a crawler page must not start a build")
+    monkeypatch.setattr(si, "_cached", copy)
+    monkeypatch.setattr(si, "_load", never)
+    assert (await site.get("/superinvestors/zz-made-up")).status_code == 404
+    assert (await site.get("/superinvestors/name/zz-made-up")).status_code == 404
+    real = await site.get("/superinvestors/example-holder-ltd")
+    assert real.status_code == 200 and "Example Holder Ltd" in real.text
+    assert reads == [1]                                     # read once, then this process holds it
+    assert si._mem[1] is stored

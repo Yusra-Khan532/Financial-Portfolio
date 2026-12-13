@@ -949,6 +949,24 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         etag = '"' + hashlib.sha1(b"|".join((sym.encode() + b"=" + (hit[1].encode() if hit else b"-")) for sym, hit in hits)).hexdigest()[:20] + '"'  # nosec B324 - cache validator
         return cached(request, body, etag, CACHE_STOCK, started)
 
+    @app.get("/api/stocks/{symbol}/answers")
+    async def answers(request: Request, symbol: str):
+        """Task #663 (search pipeline S3, Phase 1 part 2): the answer-first reading and the questions people ask about a company, in exactly the words
+        its crawler page uses (seo.company_answers on seofacts.page, kept ten minutes per process), so people and search engines read the same text.
+        Figures a visitor who is not signed in may see, each dated; never advice. 404 for an unknown company; empty lists while its figures are not in."""
+        started = time.perf_counter()
+        symbol = symbol.strip().upper()
+        if not SYMBOL.match(symbol):
+            return JSONResponse({"status": "invalid_symbol"}, status_code=400)
+        from . import seo, seofacts
+        got = await seofacts.page(app, symbol)
+        if got is None:
+            return JSONResponse({"status": "not_found"}, status_code=404, headers={"Cache-Control": "public, max-age=300"})
+        name, _sector, facts, _group = got
+        body = jsonx.dumps({"symbol": symbol, **seo.company_answers(name, facts or {})})
+        etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
+        return cached(request, body, etag, "public, max-age=300, stale-while-revalidate=1800", started)
+
     @app.get("/api/stocks/{symbol}/{name}")
     async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated")):
         started = time.perf_counter()

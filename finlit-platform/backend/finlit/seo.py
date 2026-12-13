@@ -34,6 +34,12 @@ PUBLISHER_LOGO = "/brand/finlit-lockup-light@1x.png"
 OG_IMAGE_ALT = "The FinLit Ventures logo, a green prism with a gold arrow, and the line: Follow the numbers, not the noise."
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice."
+# Task #687 (13 Dec 2026, found while checking the glossary pages Copilot cites for the AI answers panel, P9): DISCLAIMER speaks of "the company", so it
+# stays on company pages only. Every other crawler page ends with a line that fits what it shows; all of them describe and never advise.
+TERM_NOTE = "Explains an investing term, with its formula and an example; not a recommendation. Information only, not investment advice."
+SITE_NOTE = "FinLit describes companies and funds from their filings and public data; it does not recommend. Information only, not investment advice."
+SECTOR_NOTE = "Describes the group and its companies from their filings and prices; not a recommendation. Information only, not investment advice."
+MF_NOTE = "Describes the fund from AMFI's and the fund house's public data; not a recommendation. Information only, not investment advice."
 IDENTITY = "Indian stock and mutual fund research platform"     # search growth M1: the same words on the site, in JSON-LD and on every outside profile
 ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,800+ listed companies "
                "and 1,700+ mutual funds from their filings, in plain English, free to start.")
@@ -401,7 +407,7 @@ def render_static(base: str, path: str) -> Rendered:
         return render_blog_home(base)
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])]
-    paras = [pg.intro, DISAMBIGUATION, pg.description, DISCLAIMER] if p == "about" else [pg.intro, pg.description, DISCLAIMER]   # task #686
+    paras = [pg.intro, DISAMBIGUATION, pg.description, SITE_NOTE] if p == "about" else [pg.intro, pg.description, SITE_NOTE]   # task #686; the note: task #687
     return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p), "index", pg.title)
 
 
@@ -433,7 +439,7 @@ def render_generic(base: str, path: str) -> Rendered:
     if is_private(p) or parent is None:
         return render_private(base, p)
     title = f"{parent.crumb} | {BRAND}" if parent.crumb else parent.title
-    return Rendered(200, _head(base, p, title, parent.description, True, [_crumbs(base, [(parent.crumb, "/" + section), (p.rsplit('/', 1)[-1].replace('-', ' ').title(), "/" + p)])]), _body(parent.h1, [parent.intro, DISCLAIMER], NAV), "index", title)
+    return Rendered(200, _head(base, p, title, parent.description, True, [_crumbs(base, [(parent.crumb, "/" + section), (p.rsplit('/', 1)[-1].replace('-', ' ').title(), "/" + p)])]), _body(parent.h1, [parent.intro, SITE_NOTE], NAV), "index", title)
 
 
 DIR_LETTERS = tuple("abcdefghijklmnopqrstuvwxyz") + ("0-9",)
@@ -467,7 +473,7 @@ def render_directory(base: str, letter: Optional[str], groups: Dict[str, List[Tu
         desc = f"Browse all {total:,} listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership. Free to start."
         title = pg.title
         extra = nav
-        h1, paras, trail = pg.h1, [pg.intro, desc, DISCLAIMER], [("Companies", "/companies")]
+        h1, paras, trail = pg.h1, [pg.intro, desc, SITE_NOTE], [("Companies", "/companies")]
         path = "companies"
     else:
         rows = groups.get(letter, [])
@@ -476,7 +482,7 @@ def render_directory(base: str, letter: Optional[str], groups: Dict[str, List[Tu
         desc = f"{len(rows)} listed Indian companies whose names start with {shown}, with their sectors. Open any to see its statements, ratios, peers and ownership."
         extra = nav + f"<h2>Companies starting with {shown}</h2><ul>" + "".join(
             f'<li><a href="/stocks/{_e(sym)}">{_e(name)} ({_e(sym)})</a>' + (f" · {_e(sec)}" if sec else "") + "</li>" for sym, name, sec in rows) + "</ul>"
-        h1, paras, trail = f"Indian companies starting with {shown}", [f"{len(rows)} listed Indian companies start with {shown}. Each links to its FinLit report: financial statements, ratios, growth, peers, ownership and filings.", DISCLAIMER], [("Companies", "/companies"), (shown, f"/companies/{letter}")]
+        h1, paras, trail = f"Indian companies starting with {shown}", [f"{len(rows)} listed Indian companies start with {shown}. Each links to its FinLit report: financial statements, ratios, growth, peers, ownership and filings.", SITE_NOTE], [("Companies", "/companies"), (shown, f"/companies/{letter}")]
         path = f"companies/{letter}"
     ld = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": f"{base}/{path}", "description": desc}]
     return Rendered(200, _head(base, path, title, desc, bool(total) and (letter is None or bool(groups.get(letter))), ld), _body(h1, paras, NAV, path, extra), "index" if (letter is None or groups.get(letter)) else "noindex", title)
@@ -505,7 +511,7 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     rets = [f"{lbl} {_pct(row.get(k))}" for lbl, k in (("1 year", "r1y"), ("3 years a year", "r3y"), ("5 years a year", "r5y")) if _pct(row.get(k))]
     if rets:
         facts.append("Past returns on the stored NAV history: " + "; ".join(rets) + ". Past returns do not describe what a fund will do next.")
-    facts.append(DISCLAIMER)
+    facts.append(MF_NOTE)
     ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, f"/funds/{code}")]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/funds/{code}", "description": desc, "provider": {"@type": "Organization", "name": amc}}]
     ok = bool(row.get("active"))
@@ -665,17 +671,15 @@ def _term_link(tid: Optional[str], text: str) -> str:
     return f'<a href="/glossary/{_e(tid)}">{_e(text)}</a>' if tid and tid in TERMS else _e(text)
 
 
-def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[str, str]]) -> Tuple[str, List[str], List[str]]:
-    """The company's own content: the answer-first reading, key figures, latest quarter, five years, owners, questions, peers and sector. Returns the HTML, the plain
-    sentences used for the description, and the addresses it links (so the shared blocks do not repeat them)."""
-    m, short, links = f.get("metrics") or {}, short_name(name), []
+def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
+    """Task #663 (Phase 1 part 2): the answer-first reading and the questions people ask, in the words the crawler page uses, so the React report
+    (GET /api/stocks/{symbol}/answers) and the crawler HTML say the same thing. Numbers only, each dated; never advice. Empty lists when the figures
+    are not there."""
+    m, short = f.get("metrics") or {}, short_name(name)
     of = possessive(short)
     asof = say_day(_day(f.get("priceAsOf")))
     basis = "consolidated" if f.get("statement") == "consolidated" else "standalone"
     fy = f.get("fundamentalsAsOf") or ""
-    h: List[str] = []
-
-    # 1. the answer first: what the figures say about its finances, in numbers only
     parts = []
     if "debt_to_equity" in m and not f.get("isBank"):
         parts.append(f"a debt to equity ratio of {m['debt_to_equity']['v']:.2f}")
@@ -692,7 +696,44 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         answer.append(f"Over five years its sales grew {m['sales_cagr']['v']:.1f}% a year and its net profit {m['profit_cagr']['v']:.1f}% a year.")
     if answer:
         answer.append("Each figure is worked out from its filings; the report shows the working.")
-        h.append(f"<h2>How healthy is {_e(short)} financially?</h2><p>{_e(' '.join(answer))}</p>")
+    od = f.get("owners") or {}
+    nxt = say_day(_day(f.get("nextResults")))
+    qa = []
+    if "debt_to_equity" in m and not f.get("isBank"):
+        de = m["debt_to_equity"]["v"]
+        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} over the last twelve months: " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
+    if "dividend_yield" in m:
+        dv = f.get("dividend") or {}
+        tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
+        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {asof} share price.{tail}"))
+    if "pe" in m:
+        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
+    if "market_cap" in m:
+        cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
+        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
+                   + ", the share price times the number of shares."))
+    if nxt:
+        qa.append((f"When are {of} next results?", f"{short} has announced a board meeting for its results on {nxt}, as listed in FinLit's results calendar."))
+    if od.get("mix", {}).get("promoters"):
+        qa.append((f"How much of {short} do its promoters own?", f"Promoters held {od['mix']['promoters'][0]:.2f}% of {short} in the shareholding pattern for {od['asOf']}."))
+    return {"heading": f"How healthy is {short} financially?", "answer": answer, "questionsHeading": f"Questions about {short}",
+            "questions": [{"q": q, "a": a} for q, a in qa]}
+
+
+def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[str, str]]) -> Tuple[str, List[str], List[str]]:
+    """The company's own content: the answer-first reading, key figures, latest quarter, five years, owners, questions, peers and sector. Returns the HTML, the plain
+    sentences used for the description, and the addresses it links (so the shared blocks do not repeat them)."""
+    m, short, links = f.get("metrics") or {}, short_name(name), []
+    of = possessive(short)
+    asof = say_day(_day(f.get("priceAsOf")))
+    basis = "consolidated" if f.get("statement") == "consolidated" else "standalone"
+    h: List[str] = []
+
+    # 1. the answer first: what the figures say about its finances, in numbers only (the same words the report shows: company_answers)
+    said = company_answers(name, f)
+    answer = said["answer"]
+    if answer:
+        h.append(f"<h2>{_e(said['heading'])}</h2><p>{_e(' '.join(answer))}</p>")
 
     # 2. key figures, each with its period and the glossary entry that explains it
     rows = []
@@ -722,9 +763,13 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         qs.append(_change("revenue", qd["revenue"][0], qd["revenue"][1]))
     if (qd.get("profit") or [None])[0] is not None:
         qs.append(_change("net profit", qd["profit"][0], qd["profit"][1]))
-    if qs:
-        line = "In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + " a year earlier (" + str(qd["before"]) + "). These are " + basis + " figures from its quarterly filings."
-        h.append(f"<h2>{_e(short)} latest quarterly results</h2><p>{_e(line)}</p>")
+    nxt = say_day(_day(f.get("nextResults")))   # task #663: the next board meeting for results, from FinLit's results calendar (web.with_next_results)
+    nxt_line = f'{_e(short)} has announced a board meeting for its next results on {_e(nxt)}, as listed in FinLit\'s <a href="/results">results calendar</a>.' if nxt else ""
+    if nxt:
+        links.append("/results")
+    if qs or nxt:
+        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + " a year earlier (" + str(qd["before"]) + "). These are " + basis + " figures from its quarterly filings.") if qs else ""
+        h.append(f"<h2>{_e(short)} latest quarterly results</h2>" + (f"<p>{_e(line)}</p>" if line else "") + (f"<p>{nxt_line}</p>" if nxt_line else ""))
 
     # 4. five years in sentences
     yd = f.get("years") or {}
@@ -752,23 +797,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         than = f", compared with {_e(od['comparedWith'])}" if od.get("comparedWith") else ""
         h.append(f"<h2>Who owns {_e(short)}?</h2><p>In the {_term_link('shareholding-pattern', 'shareholding pattern')} for {_e(od['asOf'])}{than}: " + "; ".join(bits) + ".</p>")
 
-    # 6. the questions people ask, each answered with a dated number
-    qa = []
-    if "debt_to_equity" in m and not f.get("isBank"):
-        de = m["debt_to_equity"]["v"]
-        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} over the last twelve months: " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
-    if "dividend_yield" in m:
-        dv = f.get("dividend") or {}
-        tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
-        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {asof} share price.{tail}"))
-    if "pe" in m:
-        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
-    if "market_cap" in m:
-        cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
-        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
-                   + ", the share price times the number of shares."))
-    if od.get("mix", {}).get("promoters"):
-        qa.append((f"How much of {short} do its promoters own?", f"Promoters held {od['mix']['promoters'][0]:.2f}% of {short} in the shareholding pattern for {od['asOf']}."))
+    # 6. the questions people ask, each answered with a dated number (company_answers)
+    qa = [(x["q"], x["a"]) for x in said["questions"]]
     if qa:
         h.append(f"<h2>Questions about {_e(short)}</h2>" + "".join(f"<h3>{_e(qn)}</h3><p>{_e(an)}</p>" for qn, an in qa))
 
@@ -872,7 +902,7 @@ def render_term(base: str, term_id: str) -> Optional[Rendered]:
           {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": meaning, "url": f"{base}/glossary/{term_id}",
            "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "FinLit Glossary", "url": base + "/glossary"}}]
     paras = [meaning] + ([f"Why it matters: {t['why']}"] if t.get("why") else []) + ([f"How to use it: {t['how']}"] if t.get("how") else []) + ([f"Formula: {t['formula']}"] if t.get("formula") else [])
-    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"), _body(t["term"], paras + [DISCLAIMER], [("All glossary terms", "/glossary")] + NAV[:5]), "index", title)
+    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"), _body(t["term"], paras + [TERM_NOTE], [("All glossary terms", "/glossary")] + NAV[:5]), "index", title)
 
 
 JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "
@@ -1164,7 +1194,7 @@ def render_sector(base: str, slug: str, row: Dict[str, Any], kind: str) -> Rende
     title = f"{name}: NSE {kind} | {BRAND}"
     desc = _fit(f"{name} on NSE" + (f", {n} stocks" if isinstance(n, int) and n else "") + f": what its stocks are doing, a year of readings and how it compares with the other {kind} groups.",
                 "For Gold members.")
-    return _kept_out(base, f"sectors/{slug}", title, desc, name, [desc, DISCLAIMER], [("Sectors", "/sectors"), (name, f"/sectors/{slug}")])
+    return _kept_out(base, f"sectors/{slug}", title, desc, name, [desc, SECTOR_NOTE], [("Sectors", "/sectors"), (name, f"/sectors/{slug}")])
 
 
 def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name: bool = False, facts: Optional[Dict[str, Any]] = None) -> Rendered:

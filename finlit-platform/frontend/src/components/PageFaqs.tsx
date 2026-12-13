@@ -8,6 +8,7 @@ import type { PageFaq } from "../content/pageFaqs";
 import { faqForPath } from "../lib/pageFaqs";
 import { faqPoints } from "../lib/faqPoints";
 import { useFaqGroup } from "../lib/p2FaqGroups";
+import { useCompanyAnswers } from "../lib/companyAnswers";
 
 /** One answer as points (task #445): its own sentences as a bulleted list across the full width of the box; an answer of one sentence stays one line.
  *  Every Questions box on the site shows its answers through this. */
@@ -94,7 +95,10 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   const model = usePlanModel();
   const faq = found && found.id === "company-report" ? { ...found, items: reportFaqFor(found.items, model) } : found;   // task #216: one score per screen
   const group = useFaqGroup(pathname);   // Phase 2: a group a page adds while its switch is on (lib/p2FaqGroups.ts); none, so today's box, otherwise
-  const count = (faq?.items.length ?? 0) + (group?.items.length ?? 0);
+  // task #663 (search pipeline S3): a company report's own questions, answered with its dated figures, in the words of its crawler page
+  const co = useCompanyAnswers(faq?.id === "company-report" ? /^\/stocks\/([^/]+)\/?$/.exec(pathname)?.[1] : null).data;
+  const coItems = co?.questions ?? [];
+  const count = (faq?.items.length ?? 0) + (group?.items.length ?? 0) + coItems.length;
   useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }), 150); }, [faq, hash]);
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
@@ -109,6 +113,10 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
           <FaqPlan plan={faq.plan} />
         </header>
         <FaqAccordion faq={faq} openFirst={wide && pathname !== "/dashboard"} />
+        {co && coItems.length > 0 && <>
+          <h3 className="pfq-coh">{co.questionsHeading}</h3>
+          <FaqAccordion faq={{ id: "company", title: co.questionsHeading, section: faq.section, routes: [], items: coItems }} bulk={false} />
+        </>}
         {group && <>
           <div className="p2-root" data-p2="faq-group"><h3 className="p2-fqh">{group.title}<span className="p2-new">New</span></h3></div>
           <FaqAccordion faq={{ id: group.id, title: group.title, section: faq.section, routes: [], items: group.items }} bulk={false} />
