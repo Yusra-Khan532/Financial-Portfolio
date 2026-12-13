@@ -154,7 +154,7 @@ def test_the_links_are_registered_before_the_website_and_read_no_database():
     src = Path(scores_export_api.__file__).read_text()
     assert "pool" not in src and "fetch" not in src
     api_src = Path(X.__file__).with_name("api.py").read_text()
-    assert api_src.index("finlit.scores_export_api") < api_src.index("mount_frontend(app, Path(settings.frontend_dist))")
+    assert api_src.index("finlit.scores_export_api") < api_src.index("mount_frontend(app, Path(settings.frontend_dist)")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the job
