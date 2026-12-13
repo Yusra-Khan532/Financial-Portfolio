@@ -66,3 +66,17 @@ def test_the_block_carries_no_page_summaries():
         if k and k != "sip-calculator" and pg.index and not k.startswith("legal/"):
             assert pg.intro not in block, k            # each page's summary is on that page, not on every page
     assert " on FinLit</a>" not in block and "share analysis</a>" not in block
+
+
+def test_reading_the_page_s_links_stays_fast_on_odd_text():
+    import time
+    for odd in ("<a " * 20000, '<a href=""' * 20000, "<a href=" + '"x"' * 20000):
+        t = time.perf_counter()
+        seo._body("Example", ["Text."], seo.NAV, "about", lead=odd)
+        assert time.perf_counter() - t < 2, odd[:12]          # the parser reads it once; a regular expression took polynomial time (CodeQL)
+
+
+def test_link_texts_are_read_as_people_see_them():
+    assert seo._links_in('<p><a href="/learn/fno-academy">F&amp;O <b>Academy</b></a></p>') == [("/learn/fno-academy", "F&O Academy")]
+    body = seo._body("Example", ["Text."], seo.NAV, "about", lead='<p><a href="/learn">F&amp;O Academy</a></p>')
+    assert body.count(">F&amp;O Academy</a>") == 1 and 'href="/learn/fno-academy">The F&amp;O Academy page</a>' in body

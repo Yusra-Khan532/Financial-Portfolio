@@ -16,6 +16,7 @@ import re
 import time
 from urllib.parse import quote
 from dataclasses import dataclass
+from html.parser import HTMLParser
 from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -412,7 +413,36 @@ def _explore(current: str, taken: set) -> str:
 
 
 _WORD = re.compile(r"[A-Za-z]{4,}")
-_LINK = re.compile(r'<a\s[^>]*href="([^"]*)"[^>]*>([^<]*)</a>')
+
+
+class _Links(HTMLParser):
+    """Task #665: the addresses and link texts already in a page's own HTML (the parser, not a regular expression, so long or odd text stays fast)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.found: List[Tuple[str, str]] = []
+        self._href: Optional[str] = None
+        self._text: List[str] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        if tag == "a":
+            self._href, self._text = dict(attrs).get("href") or "", []
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._href is not None:
+            self.found.append((self._href, "".join(self._text).strip()))
+            self._href = None
+
+
+def _links_in(fragment: str) -> List[Tuple[str, str]]:
+    parser = _Links()
+    parser.feed(fragment)
+    parser.close()
+    return parser.found
 
 
 def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current: str = "", extra: str = "", lead: str = "", lead_links: Tuple[str, ...] = ()) -> str:
@@ -424,8 +454,8 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
         paragraphs[0] = f"{h1}. {paragraphs[0]}"      # the heading's words are said in the text too
     taken: set = set(lead_links)
     nav = "".join(f'<li><a href="{_e(u)}">{_e(n)}</a></li>' for n, u in links if u not in taken and n.lower() not in taken and not taken.update((u, n.lower())))
-    for href, text in _LINK.findall(lead + extra):   # task #665: the shared block repeats no address or link text the page already has
-        taken.update((html.unescape(href), html.unescape(text).lower()))
+    for href, text in _links_in(lead + extra):   # task #665: the shared block repeats no address or link text the page already has
+        taken.update((href, text.lower()))
     return ('<main data-seo="1" style="max-width:760px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">' + f"<h1>{_e(h1)}</h1>" + "".join(f"<p>{_e(p)}</p>" for p in paragraphs)
             + lead + f'<nav aria-label="Main pages"><ul>{nav}</ul></nav>' + extra + _explore(current, taken) + "</main>")
 
