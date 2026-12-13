@@ -153,8 +153,8 @@ def site(tmp_path, monkeypatch):
         async def fetch(self, q, *a):
             if "ipo_gmp" in q:
                 return [{"ig_id": 1913, "day": date(2026, 12, 24)}]
-            if "FROM companies c WHERE EXISTS" in q:
-                return [{"symbol": "EXMPL", "updated_at": None}]
+            if "seo_facts" in q:                      # the sitemap's company days (task #664 part 2)
+                return [{"symbol": "EXMPL", "changed": None, "results": None}]
             if "FROM companies" in q:
                 return [{"symbol": "EXMPL", "name": "Example Company Ltd", "sector": "Industrials"}]
             return []

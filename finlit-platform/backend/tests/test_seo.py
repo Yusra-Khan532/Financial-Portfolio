@@ -119,8 +119,9 @@ def site(tmp_path):
 
         async def fetch(self, q, *a):
             if "mf_schemes" in q:
-                return [{"code": 119551}] + ([{"code": 140084}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
-            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "updated_at": None}, {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "updated_at": None}]
+                return [{"code": 119551, "day": None}] + ([{"code": 140084, "day": None}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
+            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "changed": None, "results": None},
+                    {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "changed": None, "results": None}]
 
     class Acq:
         async def __aenter__(self):

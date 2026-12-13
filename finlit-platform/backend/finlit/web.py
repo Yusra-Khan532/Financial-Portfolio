@@ -21,6 +21,16 @@ from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seo
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
 
+# Task #664 part 2: each company page's sitemap day. `changed`: the last time its own figures were seen to change (seo_facts.changed_at, never a new
+# price); `results`: else the latest results day (FinLit's results calendar) on or before its figures were last built, the day those figures changed.
+# Neither known: no date (seo.sitemap_xml leaves lastmod out).
+COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, "
+                 "(SELECT max(i.item_date) FROM feed_items i WHERE i.symbol = c.symbol AND i.kind = 'result' "
+                 " AND i.item_date <= COALESCE(f.built::date, current_date)) AS results "
+                 "FROM companies c LEFT JOIN (SELECT symbol, max(changed_at) AS changed, max(built_at) AS built FROM seo_facts GROUP BY symbol) f "
+                 "ON f.symbol = c.symbol "
+                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol")
+
 log = logging.getLogger("finlit.web")
 
 # Task #708: a crawler whose page lookup found the database busy twice gets a 503 with Retry-After instead of the plain shell, whose title is the
@@ -285,11 +295,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             body = cached.decode() if isinstance(cached, bytes) else cached
         else:
             async with request.app.state.store.pool.acquire() as conn:
-                rows = await conn.fetch("SELECT c.symbol, c.updated_at FROM companies c WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol")
+                rows = await conn.fetch(COMPANY_DATES)
             groups = await directory(request)
             try:
                 async with request.app.state.store.pool.acquire() as conn:
-                    fund_codes = tuple(r["code"] for r in await conn.fetch(f"SELECT code FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
+                    fund_codes = tuple((r["code"], r["day"]) for r in await conn.fetch(f"SELECT code, GREATEST(aum_asof, ter_date) AS day FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
             except Exception:   # nosec B110 - no fund table yet: the sitemap just leaves funds out
                 fund_codes = ()
             try:
@@ -307,8 +317,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             except Exception:   # nosec B110 - no IPO table yet: the sitemap just leaves IPOs out
                 ipos = ()
             from .learn.site import sitemap_paths
-            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos)
+            from . import content_dates
+            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos,
+                                   content_dates.dated(content_dates.build_day(str(root))))
             try:
                 await redis.set(seo.SITEMAP_KEY, body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time
