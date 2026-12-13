@@ -47,27 +47,39 @@ def test_the_new_screens_in_their_groups_with_words_and_i_notes():
         for w in BANNED_WORDS + ("hold", "avoid", "reduce", "accumulate", "target"):
             assert f" {w} " not in f" {text} ", (p.id, w)
         assert "finlit iq" not in text, p.id
-    assert [c.label for c in BY_ID["fresh-results"].columns if c.key.startswith("res_")] == ["Declared", "Result", "Sales vs a year ago", "Profit vs a year ago", "Net margin change (points)"]
+    # task #659: the Result (the Results page's verdict) first, then sales and profit growth (RULE-CHANGES, own columns)
+    assert [c.label for c in BY_ID["fresh-results"].columns if c.key.startswith("res_") or c.key == "verdict"] == ["Result", "Sales growth", "Profit growth", "Declared"]
     assert [c.label for c in BY_ID["rating-downgrades"].columns if c.key.startswith(("prism_before", "prism_change"))] == ["Prism before", "Rating before", "Scored on", "Change"]
 
 
 # ---------------------------------------------------------------------------------------------------------------- each rule on a small universe
 def test_strong_results_dividend_payers_and_institutions_buying():
-    rows = [row("A", q_sales_yoy=25, q_profit_yoy=40, dividend_yield=3, div_years=6, own_fii_chg_1q=0.6, own_dii_chg_1q=0.7, own_promoters_chg_1y=0),
-            row("B", q_sales_yoy=25, q_profit_yoy=60, dividend_yield=2.5, div_years=5, own_fii_chg_1q=0.4, own_dii_chg_1q=2, own_promoters_chg_1y=0),
-            row("C", q_sales_yoy=19, q_profit_yoy=90, dividend_yield=4, div_years=4, own_fii_chg_1q=1, own_dii_chg_1q=1, own_promoters_chg_1y=-2),
+    good = dict(verdict="Good", verdict_rank=4)
+    rows = [row("A", q_sales_yoy=15, q_profit_yoy=40, dividend_yield=3, div_years=6, own_fii_chg_1q=0.6, own_dii_chg_1q=0.7, own_promoters_chg_1y=0),
+            row("B", q_sales_yoy=25, q_profit_yoy=60, dividend_yield=2.5, div_years=5, own_fii_chg_1q=0.4, own_dii_chg_1q=0.6, own_promoters_chg_1y=0),
+            row("C", q_sales_yoy=14.9, q_profit_yoy=90, dividend_yield=4, div_years=4, own_fii_chg_1q=1, own_dii_chg_1q=1, own_promoters_chg_1y=-2),
             row("D", q_sales_yoy=50, q_profit_yoy=50, dividend_yield=5, div_years=6, own_fii_chg_1q=1, own_dii_chg_1q=1, own_promoters_chg_1y=0),
-            row("E", mcap=800, q_sales_yoy=50, q_profit_yoy=50, dividend_yield=5, div_years=6, own_fii_chg_1q=1, own_dii_chg_1q=1, own_promoters_chg_1y=0)]
-    prism = {"A": pz(70), "B": pz(82, "STRONG"), "C": pz(70), "D": pz(60, "AVERAGE"), "E": pz(80)}       # D is not sound; E is under Rs 1,000 Cr
-    assert syms(run("strong-results", rows, prism)) == ["B", "A"]                       # largest profit growth first; C misses the sales bar
+            row("E", mcap=800, q_sales_yoy=50, q_profit_yoy=50, dividend_yield=5, div_years=6, own_fii_chg_1q=1, own_dii_chg_1q=1, own_promoters_chg_1y=0),
+            row("F", q_sales_yoy=50, q_profit_yoy=70, dividend_yield=1, div_years=6, own_fii_chg_1q=0.5, own_dii_chg_1q=0.4, own_promoters_chg_1y=0)]
+    prism = {"A": pz(70, **good), "B": pz(82, "STRONG", verdict="Strong", verdict_rank=5), "C": pz(70, **good), "D": pz(54.9, "WEAK", **good), "E": pz(80, **good),
+             "F": pz(55, "AVERAGE", verdict="In line", verdict_rank=3)}
+    # task #659 (RULE-CHANGES 1): sales 15%+, profit 20%+, Prism 55+ and a Strong or Good result; D under 55, F only In line, C misses the sales bar
+    assert syms(run("strong-results", rows, prism)) == ["B", "A"]                       # largest profit growth first
     assert syms(run("dividend-payers", rows, prism)) == ["A", "B"]                      # yield first; C paid in only 4 of 6 years
-    assert syms(run("institutions-buying", rows, prism)) == ["A"]                       # B: foreign institutions under 0.5; C: promoters down 2 in a year
+    # task #659 (RULE-CHANGES 13): foreign + domestic together 1 point or more, Prism 55+, ordered by the combined figure; F has 0.9; the promoters are not read
+    body = run("institutions-buying", rows, prism)
+    assert syms(body) == ["C", "A", "B"] and [r["inst"] for r in body["rows"]] == [2.0, 1.3, 1.0] and body["rows"][0]["inst_chg_both"] == 2.0
+    assert [c["label"] for c in body["columns"] if c["band"] == "This screen"][:3] == ["Institutions", "Foreign inst.", "Domestic inst."]
 
 
-def test_turnarounds_need_a_short_term_uptrend_and_a_flat_long_term_view():
-    rows = [row(s) for s in "ABCD"]
-    prism = {"A": pz(70, st=45, lt=5), "B": pz(70, st=25, lt=-30), "C": pz(70, st=45, lt=30), "D": pz(70, st=45, lt=None)}
-    assert syms(run("turnarounds", rows, prism)) == ["A", "B"]                          # C's long-term view is already up; D has none, so it is left out
+def test_turnarounds_start_from_a_weak_rating_a_month_ago():
+    # task #659 (RULE-CHANGES 11): profit up 50%+, Prism a month ago under 55, higher now and 40 or more; ordered as before by the short-term view
+    rows = [row(s, q_profit_yoy=60) for s in "ABCD"] + [row("E", q_profit_yoy=49.9), row("F", q_profit_yoy=80)]
+    prism = {"A": pz(55, st=45, prism_before=43), "B": pz(41, st=25, prism_before=40), "C": pz(70, st=45, prism_before=55), "D": pz(43, st=45, prism_before=43),
+             "E": pz(60, prism_before=40), "F": pz(60, st=50)}
+    body = run("turnarounds", rows, prism)
+    assert syms(body) == ["A", "B"]          # C was not weak a month ago; D has not risen; E's profit misses; F has no score a month ago (never guessed)
+    assert body["rows"][0]["prism_month_ago"] == 43 and [c["label"] for c in body["columns"] if c["band"] == "This screen"][:3] == ["Profit growth", "Prism change", "Sales growth"]
 
 
 def test_promoter_buying_keeps_rises_of_half_a_point_to_ten_points():
@@ -80,7 +92,7 @@ def test_promoter_buying_keeps_rises_of_half_a_point_to_ten_points():
 
 def test_a_sound_rating_is_prism_only_the_retired_score_is_never_read():
     rows = [row("A", overall=90, q_sales_yoy=30, q_profit_yoy=30), row("B", overall=90, q_sales_yoy=30, q_profit_yoy=30)]
-    assert syms(run("strong-results", rows, {"A": pz(70)})) == ["A"]                     # B has the retired score's 90 but no Prism rating: not sound
+    assert syms(run("strong-results", rows, {"A": pz(70, verdict="Strong", verdict_rank=5), "B": {"verdict": "Strong", "verdict_rank": 5}})) == ["A"]   # B: no Prism rating
 
 
 # ---------------------------------------------------------------------------------------------------------------- score history: before, change, same model
@@ -140,12 +152,15 @@ def test_results_window_takes_the_last_week_with_numbers_and_the_page_verdict():
     f = svc.results_fields(rr, AS_OF)
     assert sorted(f) == ["A", "B", "E"]
     assert f["A"]["res_rank"] == 5 and f["B"]["res_rank"] == 0 and f["E"]["res_rank"] is None and f["A"]["res_declared"] == "2026-11-18"
-    rows = [row(s, overall=70) for s in "ABE"]
-    prism = {s: pz(70, **f[s]) for s in "ABE"}
+    # task #659 (RULE-CHANGES 2): Fresh results = declared in the last 2 sessions (on or after the session before the list's day, 18 Nov)
+    assert (f["A"]["res_fresh2"], f["B"]["res_fresh2"], f["E"]["res_fresh2"]) == (1.0, 0.0, 0.0)
+    v = svc.verdict_fields([rr], AS_OF)
+    rows = [row(s, overall=70, q_profit_yoy=x) for s, x in (("A", 45.0), ("B", -120.0), ("E", 1.0))]
+    prism = {s: pz(70, **f[s], **v[s]) for s in "ABE"}
     fresh, weak = run("fresh-results", rows, prism), run("weak-results", rows, prism)
-    assert syms(fresh) == ["A"] and syms(weak) == ["B"]                          # E was not judged: on neither list
+    assert syms(fresh) == ["A"] and syms(weak) == []          # E was not judged; B lost money: a Loss is not a Weak or Poor result (RULE-CHANGES 4)
     r = fresh["rows"][0]
-    assert (r["res_declared"], r["res_verdict"], r["res_sales_yoy"], r["res_profit_yoy"], r["res_npm_change"]) == ("2026-11-18", "Strong", 30.0, 45.0, 2.1)
+    assert (r["res_declared"], r["verdict"], r["res_sales_yoy"], r["res_profit_yoy"]) == ("2026-11-18", "Strong", 30.0, 45.0)
     assert syms(run("fresh-results", [row(s, overall=90) for s in "ABE"], {s: dict(f[s]) for s in "ABE"})) == []   # no Prism rating: not sound, whatever the retired score
 
 
@@ -158,7 +173,7 @@ def test_fno_and_liquid_filters_with_their_counts():
     assert pick("fno=1") == ["A", "D"] and pick("liquid=1") == ["A", "B"] and pick("fno=1&liquid=1") == ["A"]
     f = api._facets(rows, api._tests(api._bar(req("liquid=1")), None))
     assert (f["fno"], f["liquid"]) == (1, 2)                             # F&O given Liquid on; Liquid ignores itself
-    body = run("strong-results", [row("A", q_sales_yoy=30, q_profit_yoy=30, turnover20_cr=55)], {"A": pz(70)}, fno={"A": True})
+    body = run("strong-results", [row("A", q_sales_yoy=30, q_profit_yoy=30, turnover20_cr=55)], {"A": pz(70, verdict="Good", verdict_rank=4)}, fno={"A": True})
     assert body["rows"][0]["fno"] == 1.0 and body["rows"][0]["turnover20_cr"] == 55.0     # every row carries what the two filters read
 
 

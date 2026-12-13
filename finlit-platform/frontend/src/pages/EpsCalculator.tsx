@@ -7,6 +7,7 @@ import { PageHeader } from "../components/PageHeader";
 import { FilterNote, SearchFilters, useIndexFilter } from "../components/SearchFilters";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { useAddressSync } from "../lib/useAddressSync";
 import { useSection, useSummary, type Financials, type Glossary } from "../lib/api";
 import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
@@ -282,7 +283,8 @@ export function EpsCalculatorPage() {
   const [gridMode, setGridMode] = useState<"price" | "return">("price");
   const [tab, setTab] = useState<TabId>(() => tabFrom(sp.get("tab")));
   const top = useRef<HTMLDivElement>(null), tabBtns = useRef<(HTMLButtonElement | null)[]>([]);
-  useEffect(() => { const h = window.setTimeout(() => { const p = toParams(form); if (tab !== "inputs") p.set("tab", tab); setSp(p, { replace: true }); }, 300); return () => window.clearTimeout(h); }, [form, tab]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const address = useMemo(() => { const p = toParams(form); if (tab !== "inputs") p.set("tab", tab); return p.toString(); }, [form, tab]);
+  useAddressSync(address, setSp, 300);   // task #683: only once the visitor changes something
   // switching tabs keeps every value; when the bar is stuck to the top, the new tab opens at its start instead of mid-page
   const go = (id: TabId, focus = false) => {
     setTab(id);

@@ -157,7 +157,7 @@ export function FullBrief({ b }: { b: BriefBody }) {
           <Figs items={[it.nifty]} label="Nifty 50" />
           {it.breadth && <p className="wbr-line">{it.breadth.line} <small>{it.breadth.source}</small></p>}
           {it.sectors.length > 0 && (
-            <div className="wbr-t-wrap"><table className="wbr-t">
+            <div className="wbr-t-wrap"><table data-pin-head className="wbr-t">
               <caption>Each NSE sector's median move, {it.breadth?.when}</caption>
               <thead><tr><th scope="col">Sector</th><th scope="col">Median</th><th scope="col">Rose</th><th scope="col">Of</th></tr></thead>
               <tbody>{it.sectors.map((s) => <tr key={s.sector}><th scope="row">{s.sector}</th><td className={tone(s.median)}>{s.changeText}</td><td>{s.up}</td><td>{s.n}</td></tr>)}</tbody>

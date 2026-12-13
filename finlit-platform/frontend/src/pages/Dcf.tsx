@@ -13,6 +13,7 @@ import { useIndexFilter } from "../components/SearchFilters";
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
+import { useAddressSync } from "../lib/useAddressSync";
 import { apiGet, apiSend, type ApiError, type Glossary } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { DEMO } from "../lib/demo";
@@ -644,7 +645,7 @@ export function DcfPage() {
   const [tab, setTab] = useState<Tab>("built");
   const [saveOpen, setSaveOpen] = useState(false);
   const intro = useIntroOpen(user?.id ?? null);
-  useEffect(() => { const h = window.setTimeout(() => setSp(toParams(form), { replace: true }), 300); return () => window.clearTimeout(h); }, [form]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useAddressSync(toParams(form).toString(), setSp, 300);   // task #683: only once the visitor changes something
 
   const set = useCallback(<K extends keyof Form>(k: K) => (v: Form[K]) => setForm((f) => ({ ...f, [k]: v })), []);
   const inputs = useMemo(() => toInputs(form), [form]);

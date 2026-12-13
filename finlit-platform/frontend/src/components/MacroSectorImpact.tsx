@@ -12,7 +12,7 @@ export function MacroSectorImpact() {
     <section className="mc-panel msi" aria-labelledby="msiH">
       <h2 id="msiH">Sector impact</h2>
       <p className="mc-note">How today's macro readings tend to affect each sector: 50 is neutral; above is a tailwind, below a headwind. The reasons are the two indicators that move it most (+ helps, − hurts).{d.asOf ? ` Readings as of ${dateIN(d.asOf)}.` : ""}{!d.switchedOn && <b> Preview: shown to administrators only until it is switched on in the Console.</b>}</p>
-      <div className="tw"><table className="msi-t">
+      <div className="tw"><table data-pin-head className="msi-t">
         <thead><tr><th scope="col" className="fp-l">Sector</th><th scope="col">Score (line at 50)</th><th scope="col" className="num">Score</th><th scope="col">Label</th><th scope="col" className="fp-l">Top reasons</th></tr></thead>
         <tbody>{d.sectors.map((s) => (
           <tr key={s.key}>

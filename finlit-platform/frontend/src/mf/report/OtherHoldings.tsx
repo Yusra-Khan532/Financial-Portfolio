@@ -86,7 +86,7 @@ export function OtherHoldings({ rest, count, asOf }: { rest: HRow[]; count: numb
 
     {on("debt") && debt.length > 0 && <section className="msr-oh-grp" aria-label={OH_KIND_NAME.debt}>
       {head("debt", `${plural(nDebt, "paper")} from ${plural(debtIssuers, "issuer")}${matured ? " · dimmed dates have already matured" : ""}`)}
-      <div className="msr-oh-tw"><table className="msr-oh-debt">
+      <div className="msr-oh-tw"><table data-pin-head className="msr-oh-debt">
         <thead><tr><th scope="col">Issuer</th><th scope="col">Kind</th><th scope="col">Papers</th><th scope="col">Matures</th></tr></thead>
         <tbody>{debt.map((x) => (<tr key={x.issuer + x.kind}>
           <th scope="row" {...tip(x.issuer, `Share of the fund\t${nf(x.pct, 2)}%`, `Papers\t${x.papers.length}`, `Kind\t${x.kind}`)}>{x.issuer}</th>

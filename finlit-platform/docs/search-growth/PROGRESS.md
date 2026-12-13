@@ -60,6 +60,12 @@
   - AI crawler visits per bot per day from the server's access logs, in Console > Monitoring (no personal data).
   - Then prompt P6 part B.
 - [ ] **S11 (workspace task #679). Trust pages for a money site** (added 12 Dec 2026): `/editorial-policy`, `/corrections` and `/data-sources`, written from how FinLit really works, each with its own head and crawler text, in the sitemap, linked from About and the footer. Named people stay in S8 (the founder's facts). Measured 12 Dec: these addresses, `/team` and `/methodology` answer 404.
+- [x] **Crawl waste (workspace task #681; from the founder's audits P3 and P1 of 13 Dec 2026).**
+  - Measured: `/version.json` 11,706 crawler requests in 7 days (Cloudflare); 2,396 noindex pages (`/funds/compare?ids=…`, `/research/stress-lab/<symbol>`) and 740 canonical copies (`/dcf?sym=…`, `/compare?c=…`) crawled again and again (Search Console).
+  - `robots.txt` now closes `/version.json`, `/funds/compare`, `/etfs/compare`, `/research/stress-lab`, `/dcf?` and `/compare?` (the bare `/dcf` and `/compare` stay open), and the AI crawlers' group repeats the `*` group's private paths (a crawler named in a group follows only that group).
+  - The update check (`UpdateBanner`) no longer runs for crawlers (`isCrawler` in `frontend/src/lib/version.ts`).
+  - Guard: `backend/tests/test_robots_crawl.py`, which matches the rules the way Google and Bing do. It checks that every public page and every NAV link stays open.
+  - Check again in Search Console after about 2 weeks: "Excluded by noindex" and "Alternate page with proper canonical" fall, "Blocked by robots.txt" rises by about as much, and JSON's share of crawl requests falls.
 - [ ] **S7. Launch readiness, the Claude part.** Its own ordered list is in `docs/launch-readiness/PROGRESS.md` ("Pipeline"; workspace tasks #667–#675).
 - [ ] **S8. The founder and team part:**
   - trust facts (Phase 3);
@@ -182,6 +188,15 @@
   - Speed: home LCP 3.7 s (simulated mid-range phone); the company page makes 139 requests.
   - AI citations: not measured yet.
 - 27 Nov 2026, Bing AI Performance (last 3 months): 0 citations, 0 cited pages, no grounding queries. This is the baseline.
+- 13 Dec 2026, Cloudflare AI Crawl Control (browser prompt P3, run by the founder; the last 7 days):
+  - Free plan. 36 crawlers listed, none blocked; the access policies for search, training and agents are all Allow. No pay-per-crawl option on this zone. AI Labyrinth, Bot Fight Mode, Crawler Hints, Rocket Loader, Early Hints and 0-RTT are off; HTTP/2 and HTTP/3 are on.
+  - 79k requests: 75k allowed, 4k "unsuccessful". By status: 200 74.1k, 404 1.34k, 499 2.39k (the crawler closed the connection), 403 5, 429 11, 5xx 113.
+  - Allowed requests by crawler: Applebot 45.05k, Googlebot 22.23k, OAI-SearchBot 1.92k, BingBot 1.74k, GPTBot 959, Meta-ExternalAgent 757, PerplexityBot 642, Amazonbot 598, Baidu 475, ClaudeBot 169, Bytespider 159, ChatGPT-User 49, Claude-User 39, Epochal-Search 18, DuckAssistBot 7. Claude-SearchBot, Perplexity-User and CCBot made none.
+  - Security events: no real crawler blocked or challenged. 4 "ChatGPT-User" requests from Cloudflare-network addresses (not OpenAI's) asking for `/wp-config.php` were blocked by the managed free ruleset: fakes, correctly blocked.
+  - Most-crawled paths include `/version.json` (11,706: the update check that rendering crawlers run, each with a unique `?_=`; S4 adds `Disallow: /version.json`, workspace #664), `/compare` (5,285) and `/dcf` (3,456) (parameter variants, each with a canonical to the bare page), and `/api/mf` (2,522) and `/api/mf/scores` (1,650) (fetched by Googlebot and Applebot while drawing pages; kept open, since blocking them would leave Google's rendered pages without data).
+  - Robots.txt "violations": GPTBot asked for `/prism` 5 times and `/prism/TCS` 4 times. Checked the same day: those answer a generic page with no scores, so nothing leaked; S2 decides their noindex.
+  - Bot Preference Sync (Cloudflare's managed robots.txt with content signals) is on. Measured the same day: the served `robots.txt` is FinLit's own 49 lines with nothing added, for a normal and a GPTBot user agent and with a cache-busting query. **Decision: leave it on.** It mirrors Cloudflare's access policies, which are all Allow, and would tell crawlers openly if one changed. S10 (#678) adds an audit alarm for any line FinLit did not write.
+  - The 499s (crawlers giving up on slow answers) and 5xx are for S6 (speed), L7 (edge caching) and L6 (error tracking); P1's crawl stats name the addresses.
 - 12 Dec 2026 (re-audit, live `9693252`, `AUDIT-2026-12-12.md`):
   - Sitemap: 8,947 addresses (5,829 companies, 1,728 funds, 1,262 glossary terms); 8,928 lastmod dates are "today".
   - Company pages: 6 and 9 of 40 random ones (two samples) carry the facts block. With the block, about 685 words of their own; without it, about 43.
@@ -204,7 +219,7 @@
 - **Plans on the live site:** Free, Mutual Fund + ETF, Equity Portfolio, Gold, Platinum (no Silver). FinLit Prism is the only company score; FinLit IQ is retired (owner, 27 Nov 2026).
 - **Profile texts:** `PROFILE-CHECKLIST.md` mentioned the retired FinLit IQ (task #283) and the old Silver and Gold plans (task #410 changed them). `PROFILE-CHECKLIST-FILLED.md` corrects every such line, marked "(corrected)". The extension's plan line is left out until Claude checks what the extension shows today.
 ## Waiting on the founder
-- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
+- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first; **P3 done 13 Dec 2026**, see the measurements log). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
 - Facts and decisions still open: the team's names and finance background (S8), the company identity (legal name, CIN, address), `app.` (keep or 301), the lawyer's reads (M3, the per-company DCF link), the Mumbai move, the S3 bucket in another region (L1), and who answers in communities (P11).
 - `FOUNDER-STEPS.md`:
   - step 1, Search Console (DNS TXT record in Cloudflare);

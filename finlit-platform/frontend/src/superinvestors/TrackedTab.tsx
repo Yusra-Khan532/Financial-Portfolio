@@ -53,7 +53,7 @@ export function LatestMoves({ d, names, onSince }: { d: Tab; names: Record<strin
         {KINDS.map(([k, w]) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); reset(); }}>{w} <small>{count(k)}</small></button>)}
       </span></div>
       <div className="si-scroll" tabIndex={0} role="region" aria-label="Latest moves, scrolls sideways">
-        <table className="si-t sx-t">
+        <table data-pin-head className="si-t sx-t">
           <thead><tr><th scope="col" className="fp-l">Investor</th><th scope="col">Move</th><th scope="col" className="fp-l">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n" aria-sort="descending">Value of the change</th><th scope="col">FinLit Prism</th><th scope="col">Size</th></tr></thead>
           <tbody>{rows.slice(0, n).map((m) => (
             <tr key={m.investor + m.symbol}>
@@ -88,7 +88,7 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
         {VIEWS.map(([k, w]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => { setView(k); setN(STEP); }}>{w}</button>)}</span></div>
       {rows.length === 0 ? <p className="si-empty">No company has two or more tracked investors in this view.</p> : <>
         <div className="si-scroll" tabIndex={0} role="region" aria-label="Stocks they agree on, scrolls sideways">
-          <table className="si-t sx-t">
+          <table data-pin-head className="si-t sx-t">
             <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">{head}</th><th scope="col" className="n">Combined stake</th><th scope="col">This year</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th></tr></thead>
             <tbody>{rows.slice(0, n).map((a) => (
               <tr key={a.symbol}>

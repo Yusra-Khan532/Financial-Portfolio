@@ -1,0 +1,2 @@
+/* Task #660 (SW-29): the pinned copy of a table's header row (lib/pinnedTable.ts) is for the screen only. */
+@media print { [data-pin-copy] { display: none !important; } }

@@ -397,7 +397,7 @@ function PeriodTable({ kind, w, s }: { kind: Kind; w: Worked; s: State }) {
         <li><span aria-hidden="true">▼</span> marks a period below the {c.rateShort}</li>
       </ul>
       <div className="rrc-tw" tabIndex={0} role="region" aria-label="Each period">
-        <table className="rrc-t">
+        <table data-pin-head className="rrc-t">
           <thead><tr><th scope="col">Period</th><th scope="col">Return</th><th scope="col">Excess return</th><th scope="col">{kind === "sharpe" ? "(Excess − mean)²" : "Shortfall²"}</th></tr></thead>
           <tbody>{r.excess.slice(0, shown).map((x, i) => (
             <tr key={i} className={x < 0 ? "below" : undefined}>

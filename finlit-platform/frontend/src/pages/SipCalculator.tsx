@@ -5,6 +5,7 @@
 import { PageHeader } from "../components/PageHeader";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { useAddressSync } from "../lib/useAddressSync";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
@@ -345,8 +346,8 @@ export function SipCalculator() {
   const set = <K extends keyof SipState>(k: K, v: SipState[K]) => { setS((x) => ({ ...x, [k]: v })); setBad((x) => { if (!(k in x)) return x; const y = { ...x }; delete y[k as BadKey]; return y; }); };
   const stale = staleText(s, bad, step, more);
 
-  // keep the address in step (so the link shares this exact plan), without adding history entries
-  useEffect(() => { const t = window.setTimeout(() => setSp(new URLSearchParams(toQuery(s)), { replace: true }), 250); return () => window.clearTimeout(t); }, [s, setSp]);
+  // keep the address in step (so the link shares this exact plan), without adding history entries; only once the visitor changes something (task #683)
+  useAddressSync(new URLSearchParams(toQuery(s)).toString(), setSp, 250);
 
   const inp = useMemo(() => toInput(s), [s]);
   const r = useMemo(() => project(inp), [inp]);

@@ -99,6 +99,9 @@ def test_no_breakout_setup_or_entry_in_anything_a_reader_sees_on_the_screeners()
         words += [x for x in (plain_for(p.id) or {}).get("how", [])] + [(plain_for(p.id) or {}).get("text") or ""]
         if p.group == "sectors":       # task #243 (pack v4) names "Setups with the sector behind them": "Setups" there is the group's own name (L14), capitalised
             words = [(w or "").replace("Setups", "") for w in words]
+        if p.group == "combined":      # task #659: the All-rounders pack's own words, kept exactly: the name "Strong results with a setup", "a setup or chart pattern" (cards), "Setup or pattern" (its
+            # column) and the Setups group's name; nothing else of these screens may say it
+            words = [(w or "").replace("Strong results with a setup", "").replace("a setup or chart pattern", "").replace("Setup or pattern", "").replace("Setups", "") for w in words]
         for w in words:
             assert not banned.search(w or ""), (p.id, w)
     names = {m.key: m.label for m in METRICS}
