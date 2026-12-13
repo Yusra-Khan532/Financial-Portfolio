@@ -1,0 +1,7 @@
+/* The /calculators and /methodology hubs (pages/Hubs.tsx), on the All tools tiles (all-tools.css). Class prefix hub- (checked unused elsewhere).
+   Each tile carries a full method line, so the tiles are one to a row on a phone and two from 640px. */
+.hub-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hub-t { min-height: 0; }
+.hub-m { display: block; font-size: var(--fs-12); line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+.hub-more { margin: 20px 2px 0; font-size: var(--fs-13); color: var(--muted); line-height: 1.5; }

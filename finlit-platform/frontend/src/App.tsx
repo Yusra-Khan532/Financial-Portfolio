@@ -10,6 +10,8 @@ import { Home } from "./pages/Home";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
 const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
+const CalculatorsHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.CalculatorsHubPage })));   // task #665: the /calculators hub
+const MethodologyHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.MethodologyHubPage })));   // task #665: the /methodology hub
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
 const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
@@ -141,6 +143,8 @@ export default function App() {
             <Route path="markets" element={<MarketsToday />} />
             <Route path="markets/seasonality" element={<SeasonalityPage />} />
             <Route path="tools" element={<AllToolsPage />} />
+            <Route path="calculators" element={<CalculatorsHubPage />} />
+            <Route path="methodology" element={<MethodologyHubPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}

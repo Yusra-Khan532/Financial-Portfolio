@@ -106,6 +106,11 @@ PUBLIC: Dict[str, Page] = {
                     "Markets today", "The day's market on one page: indices, sector mood, institutional flows, IPO, results, filings and world markets. Information only, not investment advice.", "Markets today"),
     "tools": Page("All FinLit Tools: Screeners, Reports and Calculators | FinLit", "Every FinLit tool in one place: stock and fund screeners, company reports, FinLit Prism, charts, comparisons, and the valuation and SIP calculators.",
                   "All tools", "Every screener, report, chart and calculator on FinLit, grouped by what it is for.", "All tools"),
+    # task #665 (S5, the tool template): two hubs that answered 404 in the audit of 13 Dec 2026 (frontend/src/pages/Hubs.tsx)
+    "calculators": Page("Calculators: P/E, DCF, SIP, Sharpe and Sortino | FinLit", "Every FinLit calculator in one place: P/E, EPS and PEG, DCF, reverse valuation, SIP, Sharpe and Sortino, each with the method its page writes out.",
+                        "Calculators", "Every FinLit calculator, with the method each one writes out on its page.", "Calculators"),
+    "methodology": Page("Methodology: How FinLit Works Things Out | FinLit", "The pages where FinLit explains how it works things out: the Mutual Fund Score, the stock labels, Sector Pulse, the Global Desk and the calculators.",
+                        "Methodology", "The pages where FinLit explains how it works something out, each open to every visitor.", "Methodology"),
     "status": Page("Is FinLit Up? Live Status of the Website and Data | FinLit", "Whether FinLit's website and its main data pages are answering right now, checked every minute, with each check's recent record of good answers.", "FinLit status", "Live checks of the website and its main data pages, run every minute.", "Status"),
     # task #665: Listen and Transcript left the page in task #339; it offers the investor presentation and, for paid members, an AI summary
     "concalls": Page("Concall Monitor: Earnings Calls and Presentations | FinLit", "Indian companies' earnings calls from their own exchange filings: the date and time, the investor presentation and, for paid members, an AI summary of the call.", "Concall Monitor", "Earnings calls from the companies' own filings, with their investor presentations and, for paid members, AI summaries.", "Concall Monitor"),
@@ -411,6 +416,23 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
             + lead + f'<nav aria-label="Main pages"><ul>{nav}</ul></nav>' + extra + _explore(current, taken) + "</main>")
 
 
+# Task #665 (S5, the tool template): the six calculators that crawlers index carry WebApplication data beside their breadcrumb, so search engines
+# read them as tools that run in the browser. Free means the page's own PageHeader says plan="free" and lib/nav.ts gives it no Gold tag; the DCF
+# calculator sits behind the Gold plan (frontend/src/pages/Dcf.tsx), so it says so and names no price. No rating is given: FinLit collects none.
+CALCULATORS: Dict[str, bool] = {"sip-calculator": True, "xirr-calculator": True, "sharpe-ratio-calculator": True, "sortino-ratio-calculator": True,
+                                "eps-calculator": True, "dcf": False}   # page -> free for every visitor
+
+
+def web_application(base: str, p: str) -> Dict[str, Any]:
+    pg, free = PUBLIC[p], CALCULATORS[p]
+    out: Dict[str, Any] = {"@context": "https://schema.org", "@type": "WebApplication", "name": pg.h1, "url": f"{base}/{p}", "description": pg.description,
+                           "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+                           "inLanguage": "en-IN", "isAccessibleForFree": free, "publisher": {"@type": "Organization", "name": "FinLit Ventures", "url": base}}
+    if free:
+        out["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "INR"}
+    return out
+
+
 def render_static(base: str, path: str) -> Rendered:
     p = clean(path)
     if p == "blog":
@@ -418,7 +440,7 @@ def render_static(base: str, path: str) -> Rendered:
     if p == "mcp":
         return render_mcp(base)
     pg = PUBLIC[p]
-    ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])]
+    ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + ([web_application(base, p)] if p in CALCULATORS else [])
     own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
     first = [own.answer] if own else []
     # task #686: About opens with what FinLit is (ABOUT_FIRST), then its own answer; every other page opens with its own answer
