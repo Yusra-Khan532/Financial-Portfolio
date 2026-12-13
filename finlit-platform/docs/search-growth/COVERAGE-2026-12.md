@@ -97,7 +97,8 @@ Each point was checked against the sources listed at the end; where sources disa
 |---|---|
 | `Organization` data: name FinLit, alternateName FinLit Ventures, founder, area India, contact | Done (27 Nov) |
 | `sameAs`: LinkedIn and Instagram today; X, YouTube, Crunchbase, Facebook, Chrome Web Store as each is confirmed | P5 gives the links, then a small code change |
-| Same name, descriptor and new logo on every profile | **P5** |
+| Same name, descriptor and new logo on every profile | **P5** (sharpened 13 Dec: AI answers warn about similarly named companies) |
+| The site says who FinLit is, apart from similar names (Organization data, `llms.txt`, About) | Code, workspace task #686 (from P9, 13 Dec 2026) |
 | The extension's icon and store pictures still show the retired 28 Nov logo (measured 12 Dec) | **S9 (new)**, then **P7** |
 | Share image, article logos and social banners on the new logo | Done in S1 (task #661, 13 Dec): `/brand/finlit-share-1200x630.png`, publisher logo `finlit-lockup-light@1x.png`, banners in `/brand/social/` |
 | Knowledge panel: claim it once one appears for "FinLit Ventures" | P5 checks; Founder claims |
@@ -110,7 +111,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Crawler-readable text without JavaScript on every page | S3, S5 |
 | Present in Google (AI Overviews, AI Mode, Gemini), Bing (ChatGPT, Copilot), Brave (Claude) | P1, P2, P5 (Brave) |
 | AI-feature clicks in Search Console; citations in Bing's AI Performance | P1, P2, monthly P12 |
-| Fixed panel of 60 questions in 7 AI tools (plus Meta AI), monthly | **P9** (baseline never run yet) |
+| Fixed panel of 60 questions in 7 AI tools (plus Meta AI), monthly | **P9**: Dec 2026 baseline, parts 1 and 2 run 13 Dec (5 places done, Perplexity to Q8; Copilot and the rest of Perplexity to resume). FinLit named only for its own name (Q20); 0 of 103 category answers. Read in `AI-PANEL.md` |
 | The 30–50 outside pages AI cites for category questions, with how to reach each | **P10** (then M4 pitches, sent by the founder) |
 | Honest comparison pages (dated facts, FinLit not ranked first) | M3, needs Founder OK and a lawyer's read |
 | Reddit, Quora, YouTube, LinkedIn: real people, always disclosed, education only | **P11** finds threads; Founder answers (M6 guide) |

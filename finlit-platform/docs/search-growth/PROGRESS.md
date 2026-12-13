@@ -65,6 +65,7 @@
   - Every public page opens with a 40–60 word answer, what is on it and live examples (M2 hubs: screener, research reports, funds, sectors, calculators).
   - The tool page template with `WebApplication` JSON-LD, `/dcf-calculator` (301 from `/dcf`), a `/calculators` hub, a `/methodology` hub, and a real crawler page for `/mcp`.
   - Done when no public page has fewer than 120 words of its own in the audit.
+  - **The glossary goes first** (P9, 13 Dec 2026): it is the only place AI cites FinLit today (Copilot, 82 citations in 13 days). A term has about 80 words of its own under a 1,300-word shared block; Investopedia, IIFL and Bajaj Finserv are cited for the same terms elsewhere.
 - [ ] **S6 (workspace task #666). Speed.**
   - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
   - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
@@ -75,6 +76,7 @@
   - `/.well-known/openai-apps-challenge` served from a server setting (the value comes from prompt P6 part A; 404 while unset), so ChatGPT's directory can check the domain;
   - the official MCP Registry entry for `https://finlitventures.com/mcp`;
   - AI crawler visits per bot per day from the server's access logs, in Console > Monitoring (no personal data).
+  - Markdown copies of the public pages (for example `/glossary/loan-spread.md` and `/stocks/TCS.md`, the crawler page's own text), listed in `llms.txt` (added 13 Dec 2026: in P9, Claude cited 15 `.md` pages, most of them Tapetide's; FinLit's answer 404).
   - Then prompt P6 part B.
 - [ ] **S11 (workspace task #679). Trust pages for a money site** (added 12 Dec 2026): `/editorial-policy`, `/corrections` and `/data-sources`, written from how FinLit really works, each with its own head and crawler text, in the sitemap, linked from About and the footer. Named people stay in S8 (the founder's facts). Measured 12 Dec: these addresses, `/team` and `/methodology` answer 404.
 - [x] **Crawl waste (workspace task #681; from the founder's audits P3 and P1 of 13 Dec 2026).**
@@ -231,6 +233,23 @@
   - X2 "FinLit Ventures review" and X3 "Is finlitventures.com legit?": all three places describe FinLit correctly as a new (2026) Indian research platform (AI Overview names the founder and warns not to confuse it with Finology Ventures or Finolity Ventures; AI Mode names Jabalpur), with no reviews yet, and not a SEBI- or AMFI-registered adviser, citing FinLit's own Terms. Nothing false to correct.
   - X4 "What is loan spread?", X5 "Free float factor formula", X6 "What is a leverage multiple?" (glossary topics Copilot already cites, from P2): not cited by AI Overview, AI Mode or ChatGPT, which cite Investopedia, niftyindices.com, BSE, IIFL, Bajaj and similar. Q42 "SIP calculator" showed no AI Overview.
   - What it changes: nothing new to fix in code. It confirms the order already planned: the company pages (S3) and each page's own text first (S5), the trust pages (S11), backlinks and the outreach list (P10, M4), and the comparison pages (M3, waiting on the founder's OK and a lawyer's read), which are what these answers cite most.
+- 13 Dec 2026, the AI answers panel, part 2 (browser prompt P9 resumed by the founder until about 08:20 IST; 338 answer rows in the sheet, read at about 08:40 IST; the full read is in `AI-PANEL.md`):
+  - Done: Gemini and Claude, all 66 questions each. Perplexity Q1 to Q8 (its free limit stopped it at Q9). Copilot not run (a human check, "Verification required to continue"). Meta AI skipped (it did not answer without a full login).
+  - FinLit named only for Q20, in every finished place; cited for Q20 in AI Overview, AI Mode, ChatGPT and Gemini, and ChatGPT's Q10. Category questions Q1 to Q19: 0 of 103. Claude's Q20 and X2 came from a FinLit skill saved in the founder's Claude account, so they are not counted.
+  - Most named (Q1 to Q20 and X1): Screener.in 77, Trendlyne 68, Tickertape 67, NSE 58, BSE 44, Tijori 43, StockEdge 42, Finology Ticker 41, TradingView 34, Value Research 28.
+  - Most cited: the newer research sites' comparison pages ("best stock research websites India", "Screener vs Tickertape vs Trendlyne") on tapetide.com, multibagg.ai and sharpely.in. Claude cited 15 Markdown copies of pages (`.md`), most of them Tapetide's.
+  - X2 and X3: every place calls FinLit a real, early-stage platform, not SEBI- or AMFI-registered. They read its Terms, its home page, LinkedIn, the founder's Topmate page and the extension's store listing. AI Overview and Gemini warn about similar names, and Gemini cited a different FinLit's About page (finlit.world).
+  - X4 to X6, the three definitions Copilot cites FinLit for: no other place cites FinLit. Those pages have about 80 words of their own under a 1,300-word shared block, and a disclaimer about "the company's financial health".
+  - What it changes:
+    - Code, one task and pull request each:
+      - workspace task #686, FinLit's identity for AI answers: the Organization data names it apart from similar names; `llms.txt` gives the real glossary count (1,261, not 450); About says the same.
+      - task #687, a disclaimer that fits each crawler page.
+    - Planned stages:
+      - S5 starts with the glossary.
+      - S10 gains Markdown copies of public pages, listed in `llms.txt`.
+      - S11 (trust pages) is what X3's answers lack.
+      - M3's evidence grows.
+    - Prompts: P5 (profiles) is next, sharpened with this; P9 resumes at Perplexity Q9 and Copilot.
 - 13 Dec 2026, Bing Webmaster Tools (browser prompt P2, run by the founder at 05:01 IST; site finlitventures.com, verified by DNS, one administrator):
   - Sitemap `sitemap.xml`: Success, 8.9K addresses, last crawled 10 Dec. Site Explorer: 1,794 indexed, 0 errors, 7 warnings, 2 excluded; the 404 and 5xx filters show no data.
   - Search performance, 28 Nov to 11 Dec: 2 clicks, 650 impressions, CTR 0.31%.
@@ -317,7 +336,7 @@
 - **Plans on the live site:** Free, Mutual Fund + ETF, Equity Portfolio, Gold, Platinum (no Silver). FinLit Prism is the only company score; FinLit IQ is retired (owner, 27 Nov 2026).
 - **Profile texts:** `PROFILE-CHECKLIST.md` mentioned the retired FinLit IQ (task #283) and the old Silver and Gold plans (task #410 changed them). `PROFILE-CHECKLIST-FILLED.md` corrects every such line, marked "(corrected)". The extension's plan line is left out until Claude checks what the extension shows today.
 ## Waiting on the founder
-- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first; **P3, P1, P2 and P8 done 13 Dec 2026, and P9 part 1 (three places of seven, and Gemini to question 4)**, see the measurements log. Left to the founder: Search Console's platform property for Instagram (step 14; two tries did not add it: retry while watching the pop-up and note its message); X's property once @FinLitVentures is the account signed in; Bing's Site Scan in the 21:30–23:00 IST window. `/sip-calculator` is submitted to both (13 Dec). Next: P9's resume (Gemini from question 5) at any time, P4 in the 21:30–23:00 window). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
+- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first; **P3, P1, P2 and P8 done 13 Dec 2026, and P9 parts 1 and 2 (five places of eight, and Perplexity to question 8)**, see the measurements log. Left to the founder: Search Console's platform property for Instagram (step 14; two tries did not add it: retry while watching the pop-up and note its message); X's property once @FinLitVentures is the account signed in; Bing's Site Scan in the 21:30–23:00 IST window. `/sip-calculator` is submitted to both (13 Dec). Next: P5 (profiles, sharpened 13 Dec) at any time; P9's resume (Perplexity from question 9 once its free limit resets, then Copilot once the founder clears its human check); P4 in the 21:30–23:00 window). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
 - Facts and decisions still open: the team's names and finance background (S8), the company identity (legal name, CIN, address), `app.` (keep or 301), the lawyer's reads (M3, the per-company DCF link), the Mumbai move, the S3 bucket in another region (L1), and who answers in communities (P11).
 - `FOUNDER-STEPS.md`:
   - step 1, Search Console (DNS TXT record in Cloudflare);
@@ -372,6 +391,7 @@
   - Fixed what they showed, one task and pull request each: crawl waste (task #681, PR #1524) and old build files kept after a deploy (task #682, PR #1525).
   - Sharpened P2 (Bing) and P12 (monthly) with what the two reports taught.
   - Then the founder's P2 report: recorded; `/compare` no longer moves to a default pair (task #683, PR #1531; `/sip-calculator`'s "redirect" turned out to be Bing's crawl of 15 Nov, and the page is fine today), and the description length is fixed (task #684, PR #1530); P9 gained three glossary questions where Copilot already cites FinLit.
+- **13 Dec 2026, the founder's P9 part 2 report:** recorded (measurements log and `AI-PANEL.md`); code tasks #686 (identity for AI answers) and #687 (a disclaimer that fits the page); P5 sharpened; P9's resume line moved to Perplexity Q9 and Copilot.
 - **13 Dec 2026, the founder's P8 report (GA4):** recorded; the property and Search Console link are made, nothing is on the site; analytics step 2 is workspace task #685. P9 gained a resume header (Gemini from question 5).
 - **13 Dec 2026, analytics step 2 (task #685, PR #1540):** the cookie card, Google Analytics only after Accept, the CSP opened for Google Analytics only, the privacy notice's "Counting visits" names it. P8 part 2 added to `BROWSER-PROMPTS-2026-12.md` (one Google setting off, then a live test). Details under Phase 0 above.
 - **13 Dec 2026, stage S1 (task #661, PR #1532):** the share picture, the publisher logos and the social banners on the 6 Dec logo pack; `llms.txt` and the site shell without retired names; the gold and silver ETF article reworded to describe. Details in S1 above.
@@ -382,4 +402,4 @@
 ## Next step
 1. The first unchecked stage of the pipeline at the top of this file (S3, company pages for every company, task #663), as its own task and pull request. After S1 is live: the founder's P5 (profiles on the new logo; step 12 checks the share preview).
 2. Analytics step 2 is built (task #685, PR #1540). Once it is live: the founder's P8 part 2 (one Google setting off, then a live test of the cookie card), then Claude checks the stream's script and the Realtime counts.
-3. The founder: P3, P1, P2 and P8 are done (13 Dec 2026). Next: P8 part 2 (after task #685 is live), P9's resume (Gemini from question 5, at any time) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14, retry watching the pop-up); Bing's Site Scan in the evening window; team members whenever the founder chooses.
+3. The founder: P3, P1, P2 and P8 are done, and P9 to Perplexity Q8 (13 Dec 2026). Next: P8 part 2 (after task #685 is live), P5 (profiles; it ends the "similar names" confusion the panel found), P9's resume (Perplexity from Q9, then Copilot) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14, retry watching the pop-up); Bing's Site Scan in the evening window; team members whenever the founder chooses.
