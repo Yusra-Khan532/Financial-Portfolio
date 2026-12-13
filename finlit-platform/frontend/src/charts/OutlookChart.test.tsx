@@ -12,25 +12,31 @@ const E = (vals: number[], from: number): YearRow[] => vals.map((v, i) => ({ per
 const BANNED = /\b(buy|sell|hold|target price|recommend\w*|guarantee\w*|will reach|will grow|prediction of)\b/i;
 
 describe("OutlookChart", () => {
-  it("draws a solid reported line, a dashed estimate line, filled and hollow dots, a divider and a legend", () => {
+  // The owner asked for "Continuous line in graph for previous data aur dotted for prediction" (forecasting v2, part 4): the estimate stroke was
+  // pinned here as dashed "7 6"; it is now dotted "2 5" with round ends, and the model's comparison line a finer dotted "1 6".
+  it("draws a solid reported line, a dotted estimate line, filled and hollow dots, a divider and a legend", () => {
     const d = rel("revenue:mid"), html = renderToStaticMarkup(<OutlookChart kind="revenue" symbol="RELIANCE" series={buildSeries(d.history.points, d.forecast.years)} who="FinLit model" horizonLabel="mid-term" />);
     expect(html).toContain('role="img"'); expect(html).toContain("Revenue: reported ₹");
-    expect(html).toContain('stroke-dasharray="7 6"');            // the estimate line
+    expect(html).toContain('stroke-dasharray="2 5"');            // the estimate line, dotted (was "7 6", changed at the owner's request)
+    expect(html).not.toContain('stroke-dasharray="7 6"');
+    expect(html).toMatch(/stroke-dasharray="2 5" stroke-linecap="round"/);
     expect((html.match(/<circle/g) ?? []).length).toBe(8 + 3 + 2);    // one dot per year, plus the two legend samples
     expect((html.match(/fill="var\(--s1\)"/g) ?? []).length).toBeGreaterThanOrEqual(3);   // hollow estimate dots
     expect(html).toContain("Forecast starts FY27"); expect(html).toContain("Reported"); expect(html).toContain("Estimate (FinLit model)");
     expect(html).toContain("Show as table"); expect(html).toContain("Download CSV"); expect(html).toContain('tabindex="0"');
     expect(html).toContain("₹ lakh crore"); expect(html).not.toMatch(BANNED);
   });
-  it("labels a second dashed line when two estimates are drawn", () => {
+  it("labels a second, finer dotted line when two estimates are drawn", () => {
     const s = buildSeries(H([100, 110, 121]), E([133, 146], 23), E([130, 140], 23));
     const html = renderToStaticMarkup(<OutlookChart kind="profit" symbol="X" series={s} who="Your assumptions" horizonLabel="mid-term" />);
     expect(html).toContain("Estimate (Your assumptions)"); expect(html).toContain("Estimate (FinLit model)"); expect(html).toContain('stroke-dasharray="2 5"');
+    expect(html).toContain('stroke-dasharray="1 6"');            // the FinLit model's line: finer dots, so the two estimates stay apart (was "2 5")
+    expect(html).not.toMatch(/stroke-dasharray="(7 6|6 4)"/);
   });
   it("shows a loss-making company with a zero line and no estimate line", () => {
     const html = renderToStaticMarkup(<OutlookChart kind="profit" symbol="X" series={buildSeries(H([50, 10, -30, -40]), null)} who="FinLit model" horizonLabel="short-term" />);
     expect(html).toContain(">−50<"); expect(html).toContain("−₹40 Cr"); expect(html).toContain('stroke-width="1.6"');      // the zero line is drawn heavier
-    expect(html).not.toContain("Forecast starts"); expect(html).not.toContain('stroke-dasharray="7 6"'); expect(html).toContain("No estimate is shown");
+    expect(html).not.toContain("Forecast starts"); expect(html).not.toContain('stroke-dasharray="2 5"'); expect(html).toContain("No estimate is shown");   // was "7 6": the estimate is dotted now (the owner's rule)
   });
   it("a one-year history still draws", () => {
     const html = renderToStaticMarkup(<OutlookChart kind="revenue" symbol="X" series={buildSeries(H([500]), E([550], 21))} who="FinLit model" horizonLabel="short-term" />);

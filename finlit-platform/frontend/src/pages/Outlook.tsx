@@ -25,6 +25,9 @@ import { useFeature } from "../lib/features";
 import { AssumePanel } from "../p1/assume/AssumePanel";
 import { outlookRows } from "../p1/assume/rows";
 import { ScenarioPlanner } from "../components/ScenarioPlanner";
+import { StatChartCard, StatDetails, STAT_LABEL } from "../components/StatForecast";
+import { useForecast, type Freq } from "../lib/forecast2";
+import "../styles/forecast2.css";
 
 const TABS: { kind: Kind; label: string }[] = [{ kind: "profit", label: "Profit" }, { kind: "revenue", label: "Revenue" }];
 const NOTE = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are starting values and have not yet been validated.";
@@ -121,7 +124,7 @@ function Skeleton() {
 }
 
 /** One metric's chart card (task #395: the two cards side by side, equal width and height, title with its colour bar and a line saying what is drawn, controls at the top right).
- *  Its estimate is the user's own growth rates when any differs from the company's figure, else the model's; the model's is then drawn as a second dashed line. */
+ *  Its estimate is the user's own growth rates when any differs from the company's figure, else the model's; the model's is then drawn as a second, finer dotted line. */
 function ChartCard({ sym, kind, horizon, own, gold }: { sym: string; kind: Kind; horizon: Horizon; own: Values | null; gold: boolean }) {
   const mine = useOutlook(sym, kind, horizon, own, gold);
   const model = useOutlook(sym, kind, horizon, null, gold && !!own);
@@ -132,7 +135,7 @@ function ChartCard({ sym, kind, horizon, own, gold }: { sym: string; kind: Kind;
   const series = useMemo(() => (d ? buildSeries(d.history.points, d.forecast.available ? d.forecast.years : null, alt) : null), [d, alt]);
   const who = own ? MINE : "FinLit model";
   const hid = `ol-ch-${kind}`;
-  const title = <>{KIND_LABEL[kind]}: reported and estimate <Info g={{ key: hid, label: `${KIND_LABEL[kind]}: reported and estimate`, what: `The solid line and filled dots are the ${kind === "profit" ? "net profit" : "revenue"} the company reported each financial year; the dashed line and hollow dots after the divider are estimates, from ${own ? "your growth rates" : "the FinLit model"}. Estimates are not results.` }} /></>;
+  const title = <>{KIND_LABEL[kind]}: reported and estimate <Info g={{ key: hid, label: `${KIND_LABEL[kind]}: reported and estimate`, what: `The solid line and filled dots are the ${kind === "profit" ? "net profit" : "revenue"} the company reported each financial year; the dotted line and hollow dots after the divider are estimates, from ${own ? "your growth rates" : "the FinLit model"}. Estimates are not results.` }} /></>;
   const sub = <><b>{KIND_LABEL[kind]}</b> · ₹ crore · Reported and estimated</>;
   return (
     <section className={"card ol-chartcard ol-cc-" + kind + (mine.isFetching ? " is-busy" : "")} aria-labelledby={hid} aria-busy={mine.isFetching}>
@@ -217,6 +220,9 @@ const MODELS = [
     help: "The FinLit model: one weighted yearly growth rate made from the company's own growth (last year, 3 and 5 years) and its sector's median growth, plus the net profit margin trend for profit. The weights are FinLit's starting values for the period you chose." },
   { m: "custom" as const, label: "Build your own growth model", text: "Take control of your growth assumptions. Customise company and sector CAGR inputs, experiment with margin trends, and evaluate how different assumptions impact future profit and revenue.", badge: "FinLit USP", usp: true, active: "Active model — your rates",
     help: "Type the growth rate you expect for each input. Every box starts at the company's own figure; FinLit's weights combine your rates into one yearly rate, and the charts and tables use it." },
+  // Forecasting v2, part 4: the third choice, the tested statistical estimate (lib/forecast2.ts, components/StatForecast.tsx)
+  { m: "stat" as const, label: STAT_LABEL, text: "Standard time-series methods, tested on the past results of listed companies. The one that came closest is shown, with a range from how far it missed.", badge: "Tested", usp: false, active: "Active model — tested methods",
+    help: "Several standard time-series methods were tested on the past results of listed companies. The one that came closest in those tests is shown for each measure, with a range from how far such estimates missed. Yearly and quarterly." },
 ];
 
 export function OutlookPage() {
@@ -228,7 +234,11 @@ export function OutlookPage() {
   const gold = has("gold") && !!user && !DEMO;
   const [kind, setKind] = useState<Kind>("profit");
   const [horizon, setHorizon] = useState<Horizon>("short");
-  const [mode, setMode] = useState<"model" | "custom">("model");
+  const [mode, setMode] = useState<"model" | "custom" | "stat">("model");
+  const stat = mode === "stat";
+  const [freq, setFreq] = useState<Record<Kind, Freq>>({ profit: "annual", revenue: "annual" });   // Yearly | Quarterly, per measure (its chart card and its tab share it)
+  const setFreqOf = (k: Kind) => (f: Freq) => setFreq((m) => ({ ...m, [k]: f }));
+  const fc = useForecast(sym, null, gold && stat);   // the tested estimates, asked for only once the third choice is chosen
   const assumeOn = useFeature("p1_assume");   // task #621, pack 05: "What this number assumes" beside the result (off: the page exactly as before)
   const buildRef = useRef<HTMLDetailsElement>(null);
   const [asOpen, setAsOpen] = useState(true);   // the assumptions card folds away (task #395), the rates stay as typed
@@ -273,11 +283,11 @@ export function OutlookPage() {
                 <div className="ol-mode ol-seg" role="radiogroup" aria-labelledby="ol-hz-l">
                   {HORIZONS.map((h) => <button key={h.key} type="button" role="radio" aria-checked={horizon === h.key} className={horizon === h.key ? "on" : ""} onClick={() => setHorizon(h.key)}>{h.label}<small>{h.span}</small></button>)}
                 </div>
-                <p className="ol-step-d">Estimating <b>{hz.years} {hz.years === 1 ? "year" : "years"} ahead</b>{ahead ? <> — {ahead}</> : null}. The same yearly rate is applied to each forecast year.</p>
+                <p className="ol-step-d">Estimating <b>{hz.years} {hz.years === 1 ? "year" : "years"} ahead</b>{ahead ? <> — {ahead}</> : null}. {stat ? "Quarterly figures are estimated up to four quarters ahead." : "The same yearly rate is applied to each forecast year."}</p>
               </div>
               <div className="ol-step">
-                <p className="ol-step-h" id="ol-md-l"><span className="ol-step-n" aria-hidden="true">2</span>Estimation model <Info g={{ key: "ol-md", label: "Estimation model", what: "Our model uses FinLit's weights on the company's own and its sector's growth. Build your own growth model lets you type the growth rate you expect for each input; the same weights combine them." }} /></p>
-                <div className="ol-models" role="radiogroup" aria-labelledby="ol-md-l">
+                <p className="ol-step-h" id="ol-md-l"><span className="ol-step-n" aria-hidden="true">2</span>Estimation model <Info g={{ key: "ol-md", label: "Estimation model", what: "Our model uses FinLit's weights on the company's own and its sector's growth. Build your own growth model lets you type the growth rate you expect for each input; the same weights combine them. Statistical models (tested) shows the standard method that came closest in past tests, with a range." }} /></p>
+                <div className="ol-models ol-st-m3" role="radiogroup" aria-labelledby="ol-md-l">
                   {MODELS.map((c) => (
                     <div key={c.m} className={"ol-mcard" + (c.usp ? " is-usp" : "") + (mode === c.m ? " on" : "")}>
                       <button type="button" role="radio" aria-checked={mode === c.m} onClick={() => setMode(c.m)}>
@@ -290,7 +300,8 @@ export function OutlookPage() {
             <p className="ol-disc">{NOTE}</p>
             <details className="ol-how"><summary>How these estimates are made ↓</summary>
               <p>Each year's figure is the year before, grown by one weighted yearly growth rate: next year = this year × (1 + rate). The rate adds up the company's own growth (last year, and compound growth over 3 and 5 years), the median growth of its sector, and, for profit, the change in its net profit margin. {hz.label} puts the most weight on {horizon === "short" ? "the latest year" : horizon === "mid" ? "the 3-year growth" : "the 5-year growth"}. The same rate is held for every estimate year, because no year-specific inputs are stored. Profit is estimated from its own growth, not as revenue times margin.</p>
-              <p>The weights are the team's starting values and have not yet been validated against later results. Reported figures come from the company's own results.</p></details>
+              <p>The weights are the team's starting values and have not yet been validated against later results. Reported figures come from the company's own results.</p>
+              {stat && <p>Statistical models (tested): several standard time-series methods (the latest figure held flat, its average drift, a damped trend, Theta and a combination of them) were run on the past results of listed companies, each time using only the figures known then, and checked against the results that came out later. For each measure the method that came closest is shown. Its range is how far such estimates missed in those tests.</p>}</details>
           </div>
 
           {custom && (
@@ -312,7 +323,11 @@ export function OutlookPage() {
               </div>
             </section>)}
 
-          {!gold ? null : (
+          {!gold ? null : stat ? (
+            <div className="ol-charts">
+              <StatChartCard sym={sym} kind="revenue" q={fc} freq={freq.revenue} setFreq={setFreqOf("revenue")} maxH={hz.years} />
+              <StatChartCard sym={sym} kind="profit" q={fc} freq={freq.profit} setFreq={setFreqOf("profit")} maxH={hz.years} />
+            </div>) : (
             <div className="ol-charts">
               <ChartCard sym={sym} kind="revenue" horizon={horizon} own={own("revenue")} gold={gold} />
               <ChartCard sym={sym} kind="profit" horizon={horizon} own={own("profit")} gold={gold} />
@@ -325,7 +340,13 @@ export function OutlookPage() {
             <span className="ol-tabs-hz">{hz.label} · {capFirst(hz.span)}</span>
           </div>
           <div id="ol-panel" role="tabpanel" aria-labelledby={`ol-tab-${kind}`} className="ol-panel">
-            {!gold ? null : q.isLoading && !d ? <Skeleton /> : err && !d ? (
+            {!gold ? null : stat ? (
+              <div className="ol-out">
+                <StatDetails kind={kind} q={fc} freq={freq[kind]} setFreq={setFreqOf(kind)} maxH={hz.years} />
+                {d && <ScenarioPlanner sym={sym} isLender={d.isLender} name={d.name} statement={d.statement} />}
+                {fc.data && <p className="faint ol-foot">Latest reported year {fc.data.asOf.yearly ?? "—"} · latest quarter {fc.data.asOf.quarterly ?? "—"} · {capFirst(fc.data.statement)} statements · {STAT_LABEL}.</p>}
+              </div>
+            ) : q.isLoading && !d ? <Skeleton /> : err && !d ? (
               <p className="formerr" role="alert">{err.status === 404 ? "This company's report is not stored yet. Open its page once, then come back." : (err.body?.detail as string) || "Could not load the estimate."}</p>
             ) : d ? (
               <div className={"ol-out" + (q.isFetching ? " is-busy" : "")} aria-busy={q.isFetching}>

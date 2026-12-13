@@ -9,9 +9,12 @@ export { buildSeries };
 
 const COLOR: Record<Kind, string> = { revenue: "var(--c1)", profit: "var(--c2)" };   // blue and orange: apart for the common colour-vision types; solid/dashed and filled/hollow carry the same meaning
 const ALT = "var(--c4)";
+/** The owner's rule: "Continuous line in graph for previous data aur dotted for prediction". The estimate is dotted (short dashes with round ends read as
+ *  dots; it was dashed "7 6"); the FinLit model's comparison line is a finer dotted line (it was "2 5") so the two stay apart. */
+export const EST_DASH = "2 5", ALT_DASH = "1 6";
 
-/** One line chart for one metric: reported years as a solid line with filled dots, estimate years as a dashed line with hollow dots, joined at the last reported year.
- *  `who` names whose estimate the dashed line is ("Your assumptions" / "FinLit model"); a second dashed line (the model's) is drawn when the series carries one.
+/** One line chart for one metric: reported years as a solid line with filled dots, estimate years as a dotted line with hollow dots, joined at the last reported year.
+ *  `who` names whose estimate the dotted line is ("Your assumptions" / "FinLit model"); a second, finer dotted line (the model's) is drawn when the series carries one.
  *  Annual figures only: the model works on financial years. Hover, touch or arrow keys read a year; "Show as table" opens the same numbers. */
 /** `title` / `sub` / `titleId` (task #395): the card's heading drawn here, beside the controls, so the controls sit at the card's top right and go with the chart when it is enlarged. */
 export function OutlookChart({ kind, symbol, series, who, horizonLabel, title, sub, titleId }: { kind: Kind; symbol: string; series: Series; who: string; horizonLabel: string; title?: ReactNode; sub?: ReactNode; titleId?: string }) {
@@ -81,8 +84,8 @@ export function OutlookChart({ kind, symbol, series, who, horizonLabel, title, s
           {pts.map((p, i) => showLabel(i) && <text key={i} x={X(i)} y={H - 9} textAnchor="middle" className="ol-ax" fill={p.status === "estimate" ? "var(--muted)" : "var(--faint)"}>{p.period}</text>)}
           {active != null && <line x1={X(active)} x2={X(active)} y1={pt} y2={H - pb} stroke="var(--border-strong)" />}
           {runs.map((r, k) => <path key={k} d={d(r, (i) => pts[i].value as number)} fill="none" stroke={color} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />)}
-          {altPath && <path d={altPath} fill="none" stroke={ALT} strokeWidth="2.2" strokeDasharray="2 5" strokeLinecap="round" />}
-          {estPath && <path d={estPath} fill="none" stroke={color} strokeWidth="2.8" strokeDasharray="7 6" strokeLinecap="round" strokeLinejoin="round" />}
+          {altPath && <path d={altPath} fill="none" stroke={ALT} strokeWidth="1.8" strokeDasharray={ALT_DASH} strokeLinecap="round" />}
+          {estPath && <path d={estPath} fill="none" stroke={color} strokeWidth="2.8" strokeDasharray={EST_DASH} strokeLinecap="round" strokeLinejoin="round" />}
           {pts.map((p, i) => p.value != null && (
             <circle key={i} cx={X(i)} cy={Y(p.value)} r={i === active ? 6.5 : 4.5} fill={p.status === "actual" ? color : "var(--s1)"} stroke={color} strokeWidth="2.4" />))}
           {altIdx.map((i) => <circle key={"a" + i} cx={X(i)} cy={Y(pts[i].alt as number)} r={i === active ? 5.5 : 3.6} fill="var(--s1)" stroke={ALT} strokeWidth="2" />)}
@@ -102,8 +105,8 @@ export function OutlookChart({ kind, symbol, series, who, horizonLabel, title, s
       <p className="sr-only" aria-live="polite">{active != null ? tooltipText(series, active) : ""}</p>
       <ul className="ol-legend" aria-label="How to read the chart">
         <li><svg width="34" height="12" aria-hidden="true"><line x1="1" x2="33" y1="6" y2="6" stroke={color} strokeWidth="2.8" strokeLinecap="round" /><circle cx="17" cy="6" r="4" fill={color} stroke={color} strokeWidth="2" /></svg>Reported</li>
-        {est.length > 0 && <li><svg width="34" height="12" aria-hidden="true"><line x1="1" x2="33" y1="6" y2="6" stroke={color} strokeWidth="2.8" strokeDasharray="6 4" strokeLinecap="round" /><circle cx="17" cy="6" r="4" fill="var(--s1)" stroke={color} strokeWidth="2" /></svg>Estimate ({who})</li>}
-        {altPath && <li><svg width="34" height="12" aria-hidden="true"><line x1="1" x2="33" y1="6" y2="6" stroke={ALT} strokeWidth="2.2" strokeDasharray="2 5" strokeLinecap="round" /><circle cx="17" cy="6" r="3.4" fill="var(--s1)" stroke={ALT} strokeWidth="2" /></svg>Estimate (FinLit model)</li>}
+        {est.length > 0 && <li><svg width="34" height="12" aria-hidden="true"><line x1="2" x2="32" y1="6" y2="6" stroke={color} strokeWidth="2.8" strokeDasharray={EST_DASH} strokeLinecap="round" /><circle cx="17" cy="6" r="4" fill="var(--s1)" stroke={color} strokeWidth="2" /></svg>Estimate ({who})</li>}
+        {altPath && <li><svg width="34" height="12" aria-hidden="true"><line x1="2" x2="32" y1="6" y2="6" stroke={ALT} strokeWidth="1.8" strokeDasharray={ALT_DASH} strokeLinecap="round" /><circle cx="17" cy="6" r="3.4" fill="var(--s1)" stroke={ALT} strokeWidth="2" /></svg>Estimate (FinLit model)</li>}
       </ul>
       {table && (
         <div className="ol-ctable"><table><caption>{name}, ₹ crore, by financial year</caption>

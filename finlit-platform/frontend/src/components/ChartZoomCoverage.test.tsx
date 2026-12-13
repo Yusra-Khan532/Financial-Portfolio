@@ -33,7 +33,7 @@ const ZOOM = [
   "components/academy/PayoffWidget.tsx",   // Learn > F&O Academy: the payoff diagram of each structure at expiry
   "components/academy/GreeksExplorer.tsx", // Learn > F&O Academy: the Greeks explorer (Black-Scholes, across prices and days left)
   // company page
-  "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/OutlookChart.tsx", "charts/ScenarioChart.tsx",
+  "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/OutlookChart.tsx", "charts/ScenarioChart.tsx", "charts/ForecastChart.tsx",
   "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/MoreCharts.tsx", "stock/SegmentMix.tsx", "stock/ProfitReality.tsx", "stock/RevenueCash.tsx",
   "stock/ScoreMoves.tsx", "stock/PrismHistory.tsx", "stock/MacroOutlook.tsx", "stock/pack/IndustryNow.tsx" /* developer file 54: 14's six months, the rotation map and the rank */, "stock/own/OwnCharts.tsx", "stock/own/OwnersToday.tsx", "components/prism/pzr/History.tsx",
   "components/dashboard/QuarterWide604.tsx",   // Dashboard > Latest quarter results, expanded view: the quarterly growth comparison (task #604)
