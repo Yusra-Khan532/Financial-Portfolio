@@ -21,7 +21,7 @@
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: connection passed, form filled, **not submitted** (the icon address and self-test 1 failed; tasks #717 and #719). Part B 13 Dec: **upload refused**, no verified developer identity. **Next: part A3** once #717 and #719 are live; part B again after the founder's OpenAI identity check | 30 min |
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
-| P11 | Community threads to answer (find only) | Not done 13 Dec 2026: the browser assistant may not open reddit.com, and Quora needs a sign-in. Run by hand, or skip | 30 min |
+| P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments not searched yet | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
@@ -718,7 +718,24 @@ RULES: read only. Do not post, reply, vote, join, follow or sign in anywhere. En
 FINAL REPORT: the sheet link and the 10 threads where an honest, disclosed founder reply ("I run FinLit; it does X; information only") fits the community's rules.
 ```
 
-*Not done 13 Dec 2026:* the browser assistant may not open reddit.com or old.reddit.com, and its web search refuses reddit.com. Quora needs a sign-in to search, and the Quora threads the web search finds are years old. No sheet was made and nothing was posted. **The choice:** skip it for now (two Reddit threads were cited 3 times in part 1 of the panel), or the founder searches Reddit by hand with the same list of communities and fills the same sheet columns. Either way, a reply is written by the founder, disclosed, and only where the community's rules allow it.
+*First try, 13 Dec 2026 (not done):* the browser assistant may not open reddit.com or old.reddit.com, and its web search refuses reddit.com. Quora needs a sign-in to search, and the Quora threads the web search finds are years old. No sheet was made and nothing was posted. **The choice:** skip it for now (two Reddit threads were cited 3 times in part 1 of the panel), or the founder searches Reddit by hand with the same list of communities and fills the same sheet columns. Either way, a reply is written by the founder, disclosed, and only where the community's rules allow it.
+
+*Quora part done 13 Dec 2026 (FINAL REPORT, Quora only):* 8 of the 25 threads asked for, in the sheet "FinLit community threads Dec 2026". Reddit could not be reached (Chrome and the web search both refuse it) and YouTube comments were not searched. The Quora questions are older, with new answers in the last 6 months; the sheet's date is the newest answer's. Threads asking for tips or "which stock to buy" were left out. Nothing was posted, voted, followed or joined.
+- **Quora's rule** (copied in the sheet): a person writing about their own company or product "should clearly state their affiliation in the answer". A disclosed founder answer is allowed.
+- **The 6 threads where a disclosed founder answer fits** (newest answers):
+
+  | # | Question | Newest answers |
+  |---|---|---|
+  | 1 | [Which are the best AI tools for stock research in India?](https://www.quora.com/Which-are-the-best-AI-tools-for-stock-research-in-India) | Jul to Sep 2026 (most active) |
+  | 2 | [What are the best blogs or websites for Indian stock market analysis?](https://www.quora.com/What-are-the-best-blogs-or-websites-for-Indian-stock-market-analysis) | Apr, Jul and Sep 2026 |
+  | 3 | [Which software is best for stock market analysis in India?](https://www.quora.com/Which-software-is-best-for-stock-market-analysis-in-India) | 1 Jul 2026 |
+  | 4 | [What is the best stock research tool for finding information on publicly traded companies?](https://www.quora.com/What-is-the-best-stock-research-tool-for-finding-information-on-publicly-traded-companies) | 25 Jul 2026 |
+  | 5 | [What are some of the AI tools that I can use in the Indian stock market?](https://www.quora.com/What-are-some-of-the-AI-tools-that-I-can-use-in-the-Indian-stock-market) | 10 Jul 2026 |
+  | 6 | [Which is best for a screener, Zerodha, Upstox, or Fyers?](https://www.quora.com/Which-is-best-for-a-screener-Zerodha-Upstox-or-Fyers) | 10 Jul and 3 Aug 2026 (leans to brokers) |
+
+  Two weak fits stay in the sheet only: a global "best stock screener" question (US tools) and "best mutual fund apps" (investing apps, not research).
+- **How to answer (the founder, by hand, one thread at a time):** start with the disclosure ("I run FinLit, finlitventures.com"); say in two or three sentences what FinLit shows that the question asks about (for example: the financial health of 5,800+ listed Indian companies explained from their filings, a free screener, FinLit AI that answers from those figures, and fund research); add one line that it is information only, not advice; and name the other tools fairly where they fit. Never "best", never a tip, never the same text pasted into two threads. Threads 1, 2 and 5 first: they are the most active, and AI answers lean on them.
+- **Still open:** Reddit, by hand in the founder's own browser with the same list of communities and sheet columns (or skipped); YouTube comments, a later run.
 
 ---
 

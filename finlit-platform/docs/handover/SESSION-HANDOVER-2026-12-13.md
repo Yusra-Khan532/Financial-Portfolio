@@ -34,12 +34,12 @@
 - For each report: record it (in `PROGRESS.md`, and the file the prompt names, for example `AI-PANEL.md`), update the prompt's line in the table, open a workspace task for each fix it shows (one task, one pull request), fix and ship them, and give the founder the next prompt.
 - **The prompt page** (one card per prompt, with copy buttons) was published from the old account at a private claude.ai link that another account cannot open. Rebuild it from the repository and publish it again from the new account:
   `python3 finlit-platform/docs/search-growth/prompt-page/build.py finlit-platform/docs/search-growth/BROWSER-PROMPTS-2026-12.md /tmp/prompts.html`
-  (it rebuilds the published page byte for byte: version 17 on 13 Dec 2026, 17:40 IST). Republish after every change to the prompts file.
+  (it rebuilds the published page byte for byte: version 18 on 13 Dec 2026, 18:20 IST). Republish after every change to the prompts file.
 - **Next prompts, in order (updated 13 Dec 2026, 17:30 IST, after the founder's P6, P9, P10 and P11 reports):**
   1. **P9, resume** (the extension has reminders set): Perplexity from Q19 at 20:00 IST; Copilot from Q21 on 14 Dec at 09:05 IST, after the founder turns its personalization off. The resume line is in P9.
   2. **P4, domain safety (auto-renew, 2-step logins, DNSSEC), plus the Bing Site Scan step left from P2.** Only between 21:30 and 23:00 IST, and only when `https://finlitventures.com/api/jobs/status` shows no long job running. P4 must finish by 23:00 IST.
   3. **P6 part A3** (finish Claude's directory) once tasks #717 (logos cross-origin, PR #1603) and #719 (tool descriptions, policy statement 5) are live: check both live first, then give it. **P6 part B** again, unchanged, only after the founder completes OpenAI's identity check (Business recommended; the upload was refused with "No verified developer identity is available for this organization").
-  4. **P10** is done; add its last rows when P9 ends. **P11** cannot run in the extension (Reddit refused, Quora needs a sign-in): skip unless the founder runs it by hand. **P7** only after code stage S9 is live. **P12** on the first Monday of each month (next: 4 Jan 2027).
+  4. **P10** is done; add its last rows when P9 ends. **P11** done for Quora on 13 Dec (8 threads; 6 fit a disclosed founder answer, written by the founder by hand); Reddit cannot be opened by the extension (by hand or skip), YouTube comments not searched. **P7** only after code stage S9 is live. **P12** on the first Monday of each month (next: 4 Jan 2027).
   - Founder-only items left from P1: steps 13–14 and one "Request indexing". From P5: the YouTube property waits for Search Console to offer the brand channel. P1 step 13 / P2 step 14 (team users): the founder's choice, or "none".
 
 ## 4. What this session finished (all merged, checked live and recorded on the workspace)
