@@ -12,6 +12,7 @@ import fixture from "../sippulse/fixture550.json";
 
 /** a hyphen-minus right before a figure, at the start or after a space, bracket or separator: how a negative number written with "-" reads */
 const HYPHEN_NEG = /(^|[\s(\[:=,/|·•→])-(?=[₹$]?\d)/;
+const TIP_HYPHEN_NEG = /(^|[\s(\[:=,/|·•→>])-(?=[₹$]?\d)/;
 const textNodes = (root: Node) => { const out: string[] = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue?.trim()) out.push(n.nodeValue); return out; };
 
 describe("task #660 K: negative numbers carry the minus sign, never a hyphen", () => {
@@ -42,9 +43,12 @@ describe("task #660 K: negative numbers carry the minus sign, never a hyphen", (
     it("every text on the page writes a negative figure with −", () => {
       host = document.createElement("div"); document.body.appendChild(host);
       page = mountSipPulse(host, data, { tour: false });
-      const all = [...textNodes(host), ...[...host.querySelectorAll("[data-tip]")].map((e) => new DOMParser().parseFromString(e.getAttribute("data-tip") || "", "text/html").body.textContent || "")];   // the tooltips' words, read without putting them on the page
-      const bad = all.filter((t) => HYPHEN_NEG.test(t));
-      expect(bad).toEqual([]);
+      const all = textNodes(host);
+      expect(all.filter((t) => HYPHEN_NEG.test(t))).toEqual([]);
+      // the tooltips are kept as markup in data-tip: read as plain strings (never parsed), where a figure can also follow the end of a tag ("<b>-3%</b>")
+      const tips = [...host.querySelectorAll("[data-tip]")].map((e) => e.getAttribute("data-tip") || "");
+      expect(tips.length).toBeGreaterThan(0);
+      expect(tips.filter((t) => TIP_HYPHEN_NEG.test(t))).toEqual([]);
       expect(all.some((t) => /−\d/.test(t))).toBe(true);
     });
   });
