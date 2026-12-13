@@ -78,6 +78,13 @@ FLOOR_YEAR = 1990
 # refused from year + 1, kept only while no older from year was accepted; DAILY_FROM_YEAR is the first guess for an endpoint with no evidence yet.
 DAILY_FROM_YEAR = 2018
 DAILY_ENDPOINTS = ("daily-quotes", "daily-price-ratios")
+# Measured live later on 13 Dec 2026, once the learning ran (lastRun.fromYear.floors): daily-quotes is served from 2013 (every one of its 38,115
+# refusals was a from year before 2013, and FinEdge answered from 2013 with data), daily-price-ratios from 2018. These are the first guesses now;
+# the learned floor still wins. Until the learning ran, every daily series used 2018 (CLAMPED_FROM): refill_from_gap asks daily-quotes'
+# 2013-2017 again for the requests closed or cut at 2018 in that time.
+_FROM_DEFAULT: Dict[str, int] = {"daily-quotes": 2013, "daily-price-ratios": DAILY_FROM_YEAR}
+CLAMPED_FROM = 2018
+META_GAP = "finedge-capture:from-gap"
 FROM_YEAR_TEXT = "invalid from year"
 _FROM_FLOOR: Dict[str, int] = {}           # endpoint -> the earliest from year FinEdge accepts, as learned from its answers (this run)
 REPLAN_BATCH = 2000                         # rows closed per statement (each well inside the job's 120 s command timeout)
@@ -306,10 +313,10 @@ def limit_kind(text: str) -> Optional[str]:
 
 
 def from_floor(endpoint: str) -> Optional[int]:
-    """The earliest from year FinEdge accepts for this endpoint: learned from its answers, else DAILY_FROM_YEAR for the daily series, else None."""
+    """The earliest from year FinEdge accepts for this endpoint: learned from its answers, else _FROM_DEFAULT for the daily series, else None."""
     if endpoint in _FROM_FLOOR:
         return _FROM_FLOOR[endpoint]
-    return DAILY_FROM_YEAR if endpoint in DAILY_ENDPOINTS else None
+    return _FROM_DEFAULT.get(endpoint)
 
 
 def from_year_refused(text: str) -> bool:
@@ -998,6 +1005,49 @@ async def replan_from_year(conn, budget_s: float = REPLAN_BUDGET_S, clock=time.m
     return out
 
 
+async def refill_from_gap(conn) -> Dict[str, int]:
+    """Once per learned floor below CLAMPED_FROM (13 Dec 2026): before the learning ran live, every daily series stopped at 2018, so a request whose
+    from year FinEdge refused was asked again from 2018 or closed as beyond FinEdge's history, and a chain stopped at its window from 2018. For
+    daily-quotes (served from 2013) that left 2013-2017 unasked for the companies walked in that time. Each such request gets the missing years
+    asked: the cut window's years from the floor to 2017 as one request, and a chain that stopped at 2018 its next window. Inserted by request
+    key, so nothing is asked twice; nothing stored is touched. Short statements through the (tier, endpoint, basis, state) index."""
+    from .flows import get_meta, set_meta
+    done = await get_meta(conn, META_GAP) or {}
+    out: Dict[str, int] = {}
+    for ep in DAILY_ENDPOINTS:
+        floor = from_floor(ep)
+        if not floor or floor >= CLAMPED_FROM or done.get(ep) == floor:
+            continue
+        new: List[Dict[str, Any]] = []
+        for state in ("split", "empty", "ok"):
+            rows = await conn.fetch(
+                "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, reason FROM finedge_plan "
+                "WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state = $3 AND meta ->> 'fmt' = 'year' "
+                "AND (reason ILIKE '%from ' || $4 || '%' OR (meta ? 'chain' AND params ->> (meta ->> 'from_key') = $4))",
+                PLAN_TIERS, ep, state, str(CLAMPED_FROM))
+            for r in rows:
+                d = dict(r)
+                d["params"], d["meta"] = _js(d["params"]), _js(d["meta"])
+                m = d["meta"]
+                a, b = _yr(d["params"], m.get("from_key")), _yr(d["params"], m.get("to_key"))
+                if a is None or b is None:
+                    continue
+                if f"from {CLAMPED_FROM}" in (d["reason"] or ""):
+                    lo, hi = max(a, floor), min(b, CLAMPED_FROM - 1)
+                    if lo <= hi:
+                        meta = {k: v for k, v in m.items() if k not in ("chain", "fallback_chain", "empties", "refusals", "split", "depth", "throttles")}
+                        new.append(_row(d["tier"], d["rank"], ep, d["path"], {**d["params"], m["from_key"]: str(lo), m["to_key"]: str(hi)}, d.get("symbol"),
+                                        d.get("basis"), d.get("volatile", False), {**meta, "fromyear": lo, "gap": CLAMPED_FROM}, parent=d["req_key"]))
+                elif m.get("chain") and a == CLAMPED_FROM and state in ("ok", "empty"):
+                    nxt = next_window(d)
+                    if nxt:
+                        new.append(nxt)
+        out[ep] = await insert_rows(conn, new)
+        done[ep] = floor
+        await set_meta(conn, META_GAP, done)
+    return out
+
+
 async def _retry_later(conn, row: Dict[str, Any], reason: str, stats: Dict[str, Any]) -> None:
     """A network failure or a 5xx: asked again later; failed with its reason after MAX_ATTEMPTS. A re-check is simply counted as unanswered."""
     if row.get("recheck"):
@@ -1540,6 +1590,10 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     except (asyncio.TimeoutError, TimeoutError) as exc:
                         fy["error"] = type(exc).__name__
                         log.warning("finedge capture: planning again from FinEdge's first year did not finish: %s", type(exc).__name__)
+                    try:
+                        fy["gap"] = await refill_from_gap(conn)
+                    except (asyncio.TimeoutError, TimeoutError) as exc:
+                        fy["gapError"] = type(exc).__name__
                     stats["fromYear"] = fy
                     try:                                  # the verification set first (lane 0); a failure only leaves the tiers' own order
                         stats["verification"] = await mark_verification(conn)
