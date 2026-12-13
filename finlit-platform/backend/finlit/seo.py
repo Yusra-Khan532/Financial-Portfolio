@@ -239,6 +239,9 @@ REDIRECTS: Dict[str, str] = {
 KEEP_QUERY: Dict[str, str] = {
     "ipo/all": "/ipo?view=all",
     "deals": "/ipo?view=deals",              # Bulk & Block Deals (27 Nov 2026): the IPOs page's third view; its filters carry over
+    # task #707 (live audit, 13 Dec 2026): Discover's Themes view is /discover (frontend discovery/model.ts pathOf); /discover/themes showed the same view as
+    # a thin copy with its own canonical, so it opens /discover, its table's filters and sort kept
+    "discover/themes": "/discover",
 }
 
 
@@ -246,8 +249,8 @@ def redirect_for(path: str, query: str = "") -> Optional[str]:
     """The new address of a path that moved for good (REDIRECTS, the query string dropped; KEEP_QUERY, the query string kept), or None."""
     p = clean(path)
     if p in KEEP_QUERY:
-        rest = "&".join(x for x in query.split("&") if x and not x.startswith("view="))
-        return KEEP_QUERY[p] + ("&" + rest if rest else "")
+        rest, to = "&".join(x for x in query.split("&") if x and not x.startswith("view=")), KEEP_QUERY[p]
+        return to + (("&" if "?" in to else "?") + rest if rest else "")
     return REDIRECTS.get(p)
 
 
