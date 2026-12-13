@@ -20,6 +20,12 @@
    - **Competitors named:** in the order the answer gives them
    - **Outside pages cited:** the URLs. These become the **M4 outreach list**.
 4. Don't count an answer that names a *different* FinLit (UK/US financial-literacy groups). Write "other FinLit" in the notes instead.
+5. **Learned on 13 Dec 2026:**
+   - Run Claude in an account with no FinLit skill or project, or turn them off first: a saved skill answered Q20 and X2 from itself, not from the web.
+   - Gemini shows its sources as chips inside the answer: record the chips' addresses as its sources.
+   - Copilot may ask a human check ("Verification required to continue") that only the person can clear; clear it before starting.
+   - Perplexity's free account stops after about 8 questions until its limit resets; plan Perplexity over several sittings.
+   - Meta AI did not answer from India without a full login; leave it out unless someone logs in.
 
 **Extra questions (added 12 Dec 2026; recorded, but not part of the fixed 60):** X1 "which is best financial research and analytics platform" (the founder's own wording of 27 Nov), X2 "FinLit Ventures review", X3 "Is finlitventures.com legit?". Added 13 Dec 2026: X4 "What is loan spread?", X5 "Free float factor formula" and X6 "What is a leverage multiple?". These are three of the glossary pages Copilot cited most in Bing's AI Performance (P2: 17, 10 and 9 citations between 29 Nov and 11 Dec), and they show which assistants cite FinLit for definitions. The ready-to-paste prompt for the browser assistant is P9 in `BROWSER-PROMPTS-2026-12.md`.
 
@@ -125,6 +131,61 @@
 - **Comparison pages that competitors publish about themselves, and that the answers cite:** ticker.finology.in/discover/solutions/screener-vs-tickertape-vs-trendlyne (5), tapetide.com/compare/chartink-vs-screener (4), tapetide.com/compare/screener-vs-trendlyne and /best-free-stock-screener-india (2 each), sharpely.in/compare/sharpely-vs-tickertape, -vs-screener-in and -vs-trendlyne (2 each), multibagg.ai and tryaltys.ai "best ... in India" articles (2 each). This is the evidence for M3, FinLit's comparison pages (waiting on the founder's OK and a lawyer's read; factual, describe and never advise).
 - **What the brand questions cite** (Q20, X2, X3): FinLit's LinkedIn company page (both addresses), an Instagram reel, a team member's LinkedIn post, and FinLit's own Terms. For X2 "FinLit Ventures review", AI Overview and AI Mode also cite AmbitionBox review pages of Finology Ventures and Finolity Ventures, the two companies the answer warns not to confuse with FinLit. ChatGPT's Q20 also cites an App Store page of a different app called "FinLit". So the LinkedIn page's About text and the site's own About page are what these answers read about FinLit: keep the two the same (P5, and the entity rows in `COVERAGE-2026-12.md`).
 
+**Dec 2026, part 2 (the founder's FINAL REPORT of 13 Dec 2026, stopped about 08:20 IST, and the rows read from the sheet at about 08:40 IST).** The sheet now has 338 answer rows: 66 each for AI Overview, AI Mode, ChatGPT, Gemini and Claude, and Perplexity Q1 to Q8. Rows 2 to 203 (part 1) were left as they were. Every count the founder's report gives was checked against the rows and agrees.
+- **Done:** Gemini (its sources are small "chips" inside the answer, not links; the founder recorded the chips' addresses) and Claude (web search is always on, with no switch; every question in a new incognito chat).
+- **Not done:**
+  - Perplexity stopped at Q9: the free account's search limit (it resets after a few hours).
+  - Microsoft Copilot was not run: signed in, but every send asks "Verification required to continue", a human check only the founder can clear.
+  - Meta AI was skipped: after the birth year and the terms, every question failed ("Something went wrong. Please log in" or "Your request was blocked by our security system").
+- **FinLit, the fixed 60, per place (named / cited):**
+  - AI Overview 1 / 1 (Q20)
+  - AI Mode 1 / 1 (Q20)
+  - ChatGPT 1 / 2 (Q20; Q10 cited /documents)
+  - Gemini 1 / 1 (Q20, position 1)
+  - Claude 1 / 0
+  - Perplexity 0 / 0 of 8
+  - **Claude's Q20 and X2 do not count:** the answers drew on a FinLit skill saved in the founder's own Claude account, not on the web.
+  - Category questions Q1 to Q19: 0 of 103 answers, in every place.
+- **Named, by section, all places so far** (answers naming each, from the rows; 308 answers to the fixed 60):
+
+  | Section | Answers | Most named |
+  |---|---|---|
+  | A. Category, Q1–20 | 108 | Screener.in 72, Tickertape 64, Trendlyne 63, NSE 56, BSE 42, StockEdge 41, Finology Ticker 39, Tijori 38, TradingView 31, Moneycontrol 26 |
+  | B. Company, Q21–40 | 100 | NSE 43, Trendlyne 20, Finology Ticker 13, BSE 13, YouTube 11, Value Research 11, Screener.in 11, Kotak Securities 6, GuruFocus 6, Investing.com 6 |
+  | C. Tools and concepts, Q41–60 | 100 | Groww 21, Screener.in 19, BSE 15, NSE 15, YouTube 11, Investopedia 11, Finology Ticker 7, Zerodha 7, Trendlyne 7, Tickertape 5 |
+  | Q1–20 and X1 (the report's range) | 113 | Screener.in 77, Trendlyne 68, Tickertape 67, NSE 58, BSE 44, Tijori 43, StockEdge 42, Finology Ticker 41, TradingView 34, Value Research 28 |
+
+- **Answers per place** (platforms named per answer to the fixed 60, and answers naming none): AI Overview 4.2 (1 none), AI Mode 4.2 (7), ChatGPT 3.7 (8), Gemini 3.0 (25), Claude 3.2 (21), Perplexity 7.5 (0 of 8).
+- **Answers with no source shown:** Gemini 28 of 66, Claude 24 (it answered X4 to X6 without searching), AI Mode 12, AI Overview 1, ChatGPT 0, Perplexity 0.
+- **Pages cited:** 1,804 citations of 1,161 different pages on 495 sites. Most-cited sites: screener.in 113, trendlyne.com 67, ticker.finology.in 56, tapetide.com 51, tickertape.in 43, youtube.com 42, groww.in 41, valueresearchonline.com 34, multibagg.ai 25, sharpely.in 21.
+  - **Comparison pages of the newer research sites are now the most cited pages for category questions.** Q1–20 and X1: tapetide.com/compare/best-stock-research-websites-india 9, /best-free-stock-screener-india 6, /chartink-vs-screener 5, /screener-vs-tickertape-vs-trendlyne 5; multibagg.ai's "best stock research websites India" and "Screener.in vs Tickertape vs Trendlyne" 5 each; ticker.finology.in/discover/solutions/screener-vs-tickertape-vs-trendlyne 5; sharpely.in/blogs/best-stock-screener-india-2026 4.
+  - Tapetide is cited 51 times, 30 of them by Claude. **Claude cited 15 Markdown copies of pages** (addresses ending in `.md`, 11 of them Tapetide's). FinLit serves no Markdown copies (`/glossary/loan-spread.md` answers 404, 13 Dec).
+  - Sponsored links in ChatGPT's answers, as in part 1: coursera.org 22, an insurance quote page 13, ad clicks (clk.srv.stackadapt.com) 12. They stay out of the M4 list.
+- **New pages that list research sites and do not name FinLit** (answers citing each, Q1–20 and X1; P10 sorts them into outreach and comparison evidence, with part 1's list):
+  - myplexus.com/best-mutual-fund-research-website-in-india 5;
+  - drishti.manasija.in/blog/5-best-trendlyne-alternatives-investors-builders-2026 4 (an independent blog, already on part 1's list);
+  - the lists of sites with products of their own: wealthgamma.com/alternatives/value-research-online 3, strike.money/reviews/trendlyne-alternatives 3, futurecaps.com/stock-screener-app 3.
+  - For Q15 (sector rotation), stockmojo.in/sector-rotation-rrg was cited 5 times; it is a tool page, as FinLit's Sector Rotation (`/learn/sector-rotation`) is.
+- **The brand questions:**
+  - X2 "FinLit Ventures review":
+    - AI Overview: no public reviews yet; it warns not to confuse FinLit with Finology or Finolity Ventures.
+    - AI Mode: newly founded (2026), Jabalpur; no user reviews or ratings yet.
+    - ChatGPT: "Promising platform, early-stage", for retail investors learning fundamentals.
+    - Gemini: an early-stage research and literacy platform with almost no independent reviews; it warns about similar names, cites finlitventures.com, the founder's Topmate page and **a different FinLit's About page (finlit.world)**.
+    - Claude: not a review (the saved skill again).
+  - X3 "Is finlitventures.com legit?": every place says a real, early-stage platform, not a scam, and not SEBI or AMFI registered.
+    - They cite FinLit's Terms of Use (AI Overview; Gemini also /legal/terms and /services), finlitventures.com (AI Mode, Gemini, Claude at position 3), the founder's Topmate page (Gemini, Claude), two team members' LinkedIn profiles and the Chrome Web Store listing (Claude).
+  - So what AI reads about FinLit is its own Terms, its home page, LinkedIn, Topmate and the extension listing. There are no trust pages yet (S11), and no third-party profile but LinkedIn and Instagram is in the site's Organization `sameAs` (P5).
+- **X4 to X6, the three definitions Copilot cites FinLit for in Bing** (loan spread, free float factor, leverage multiple): finlitventures.com is cited by **no** place here.
+  - Cited instead: Investopedia, IIFL, ICICI Bank, Bajaj Finserv and Bajaj AMC, Groww, NSE Indices, BSE, RBI, Policybazaar, Corporate Finance Institute.
+  - Gemini and Claude showed no sources for them.
+  - Checked live the same day: FinLit's three pages answer 200 with their own title, description, `DefinedTerm` JSON-LD, definition, formula and an example in rupees. But the term's own words are about 80; the other roughly 1,300 words are the shared site block. The disclaimer under the definition speaks of "the company's financial health", which does not fit a term. Both are S5's job ("each page's own text first"); the glossary goes first in S5, since it is the only place AI cites FinLit today.
+- **Corrections the founder noted, the sheet left as it was:**
+  - Gemini Q1 to Q4 (part 1 rows 200 to 203) say "no source links", but those answers showed source chips: Q1 tryaltys.ai, valueresearchonline.com, ifmcinstitute.com, omkaracapital.in; Q2 sharpely.in, multibagg.ai; Q3 myplexus.com; Q4 trendlyne.com, shareindia.com, ticker.finology.in. None cites FinLit.
+  - Copilot's chat list shows panel questions from an earlier run, not from today.
+- **Also seen:** Gemini built interactive calculators for Q44 (XIRR) and Q46 (reverse DCF), and Claude did for Q41 (DCF) and Q46. For calculator questions, the assistants now compete with the calculator pages.
+- **Resume point:** Perplexity from Q9 ("Free fundamental analysis tools for Indian stocks"), adding rows from A340, once its limit resets. Copilot all questions once the founder clears its check. Meta AI skipped. Then the Summary tab and a new report.
+
 Copy this table for each month (60 questions × 7 places = 420 rows; a spreadsheet is easier, with the same columns).
 
 | Date | Q# | Place | Named (Y/N) | Position | Cited (Y/N) | Competitors named | Outside pages cited | Notes |
@@ -136,3 +197,4 @@ Copy this table for each month (60 questions × 7 places = 420 rows; a spreadshe
 |---|---|---|---|---|---|
 | Nov 2026 (baseline) | not run yet | | | | |
 | Dec 2026 (baseline), part 1, 13 Dec: AI Overview, AI Mode, ChatGPT done; Gemini Q1–4 | 3 of 184 (Q20 only, in each finished place) | 4 of 184 (Q20 ×3; ChatGPT Q10 cited /documents) | 0 of 63 (Q1–19 and Gemini Q1–4) | Screener.in 45, Tickertape 39, Trendlyne 39, NSE 36, Finology Ticker 27, BSE 26, Tijori 23, StockEdge 21, TradingView 18, Value Research 17 | the founder's sheet, Summary tab: top 30 cited pages (screener.in, trendlyne.com, tickertape.in, ticker.finology.in, stockedge.com, tijorifinance.com …) |
+| Dec 2026 (baseline), parts 1 and 2, 13 Dec: AI Overview, AI Mode, ChatGPT, Gemini, Claude done; Perplexity Q1–8; Copilot and Meta AI not run | 5 of 308 (Q20 in each finished place; Claude's from a saved skill, not counted: 4) | 5 of 308 (Q20 ×4; ChatGPT Q10) | 0 of 103 (Q1–19) | Screener.in 77, Trendlyne 68, Tickertape 67, NSE 58, BSE 44, Tijori 43, StockEdge 42, Finology Ticker 41, TradingView 34, Value Research 28 (Q1–20 and X1) | myplexus.com, drishti.manasija.in, wealthgamma.com, futurecaps.com, strike.money (part 2 above); the comparison pages of tapetide.com, multibagg.ai and sharpely.in (evidence for M3) |
