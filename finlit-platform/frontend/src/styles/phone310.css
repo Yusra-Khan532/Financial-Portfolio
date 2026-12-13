@@ -22,9 +22,9 @@
      buttons) keep their size and get a 44px tap area from a transparent ::after. */
   :root .btn { min-height: var(--ui-ctl-h); }
   :root .icon-btn { width: var(--ui-ctl-h); height: var(--ui-ctl-h); }   /* was 36px on a phone (luxe.css) */
-  :root .info::after { inset: -12px; }
-  :root .sp-i { position: relative; }
-  :root .sp-i::after { content: ""; position: absolute; inset: -11px; }
+  :root .info::after { inset: -13px; }   /* task #660 (SW-32): 18 + 13 + 13 = a 44 x 44 tap area on a phone */
+  :root .sp-i { position: relative; z-index: 1; }   /* task #660 (SW-32): its tap area sits above the heading text beside it */
+  :root .sp-i::after { content: ""; position: absolute; inset: -13px; }   /* 18 + 13 + 13 = 44 */
   :root .pfq-all { display: inline-flex; align-items: center; min-height: var(--ui-ctl-h); font-size: var(--fs-14); }
 }
 

@@ -16,6 +16,7 @@ import { shortLabel, coTitle } from "../../../lib/companyLabel";
 import { useIsPhone } from "../parts";
 import { MOVE_COLOURS, PREF_KEY, byId, moveColour, priceDay, readPrefs, resolve, type Cell, type HPrefs, type HSort } from "../heatmapLogic";
 import { MINE, MORE, PACK14, SORTS, barPx, fold, foot, idxLabel, listPairs, mineCells, pc, sortFor } from "../../../lib/fdHeat";
+import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 type View = "grid" | "list";
 type P = { idx: string; sort: HSort; view: View };
@@ -92,8 +93,8 @@ export function HeatBody({ s, loading, failed = false, asOf, compact }: { s: Hea
   const phone = useIsPhone(), [all, setAll] = useState(false), [listAll, setListAll] = useState(false);
   const { p, cells, held, basis, label } = s, day = priceDay(asOf), mine = p.idx === MINE;
   useEffect(() => { setAll(false); setListAll(false); }, [p.idx, p.view]);
-  if (loading) return <p className="fd-wnone">Loading today's moves…</p>;
-  if (failed) return <p className="fd-wnone">Today's prices could not be loaded. Try again in a moment.</p>;
+  if (loading) return <Waiting className="fd-wnone">Loading today's moves…</Waiting>;
+  if (failed) return <p className="fd-wnone">Today's prices could not be loaded. <RetryButton /></p>;
   if (!cells.length) return <p className="fd-wnone">{basis === "none" ? `NSE's published list of the ${label} stocks has not been loaded yet; it is fetched with the nightly index refresh. Every other index here is ready.` : "No traded stocks for this group today."}</p>;
   const folds = (compact || phone) && cells.length > 20, f = fold(cells, folds && !all), lp = listPairs(cells, listAll ? null : 16), ft = foot(cells, mine);
   const isHeld = (c: Cell) => !mine && held.has(c.symbol);

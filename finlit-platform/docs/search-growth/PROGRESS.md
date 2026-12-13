@@ -43,7 +43,7 @@
   - Build the facts for every company: either from the stored tables the report itself is made from, or with a light supervisor job that prepares the stored summary for every company (read `docs/JOBS.md` first; jobs never stop).
   - Then Phase 1 part 2 (the React report shows the same answer and questions), the ISIN in JSON-LD, and the next results date.
   - Done when at least 38 of 40 random company pages carry the facts block and the rest say why.
-- [ ] **S4 (workspace task #664). Real `lastmod`, IndexNow and a sitemap index**, as designed under Phase 0 below. It reuses S3's facts, so it comes after S3. Done when fewer than 10% of `lastmod` dates are the same day, and IndexNow accepts the changed addresses.
+- [ ] **S4 (workspace task #664). Real `lastmod`, IndexNow and a sitemap index**, as designed under Phase 0 below. It reuses S3's facts, so it comes after S3. **IndexNow can go first**, since it needs nothing from S3: it is Bing's top (High) recommendation, and Bing knew only 1,794 of the sitemap's 8.9K addresses on 13 Dec (P2). Done when fewer than 10% of `lastmod` dates are the same day, and IndexNow accepts the changed addresses.
 - [ ] **S5 (workspace task #665). Each page's own text first, the shared block shorter** (likely 3 parts: hubs, tools, shared block).
   - Every public page opens with a 40–60 word answer, what is on it and live examples (M2 hubs: screener, research reports, funds, sectors, calculators).
   - The tool page template with `WebApplication` JSON-LD, `/dcf-calculator` (301 from `/dcf`), a `/calculators` hub, a `/methodology` hub, and a real crawler page for `/mcp`.
@@ -52,6 +52,7 @@
   - Measured on 12 Dec: home 4.5 s to main content, 3.1 MB, 81 requests; company page 9.4 s, 184 requests, layout shift 0.23.
   - The home page first, then the company page, then glossary and sectors, each with before and after numbers from the same phone check.
   - Done when home is under 2.5 s, the company page makes 60 requests or fewer (then 30) and layout shift is under 0.1.
+- [x] **Old build files after a deploy (workspace task #682; from P1's crawl stats of 13 Dec 2026).** Old `/assets/*.js` chunks answered 404 to Googlebot after each deploy (2% of its requests). The website now keeps each build's files for 7 days after they leave the live build and answers from them (`backend/finlit/asset_archive.py`; record in `docs/STORAGE.md`). It covers builds from the first deploy of this change on.
 - [ ] **S9 (workspace task #677). The browser extension on the new logo** (added 12 Dec 2026). The extension's icons, its in-page logo and its Chrome Web Store pictures still show the retired 28 Nov logo (measured 12 Dec; store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1). New icons from the pack's mark, the store pictures renewed, a version bump and the website's zip rebuilt. Then the founder uploads it with prompt P7.
 - [ ] **S10 (workspace task #678). AI and agent channels** (added 12 Dec 2026):
   - `/.well-known/openai-apps-challenge` served from a server setting (the value comes from prompt P6 part A; 404 while unset), so ChatGPT's directory can check the domain;
@@ -187,6 +188,61 @@
   - Speed: home LCP 3.7 s (simulated mid-range phone); the company page makes 139 requests.
   - AI citations: not measured yet.
 - 27 Nov 2026, Bing AI Performance (last 3 months): 0 citations, 0 cited pages, no grounding queries. This is the baseline.
+- 13 Dec 2026, Bing Webmaster Tools (browser prompt P2, run by the founder at 05:01 IST; site finlitventures.com, verified by DNS, one administrator):
+  - Sitemap `sitemap.xml`: Success, 8.9K addresses, last crawled 10 Dec. Site Explorer: 1,794 indexed, 0 errors, 7 warnings, 2 excluded; the 404 and 5xx filters show no data.
+  - Search performance, 28 Nov to 11 Dec: 2 clicks, 650 impressions, CTR 0.31%.
+    - 139 keywords and 84 pages, every one of the top 25 a glossary term (top: "contribution per unit formula", `/glossary/contribution-per-unit`).
+    - Countries: rest of world 402, United States 126, United Kingdom 63. Devices: desktop 640, mobile 10.
+  - **AI Performance (Microsoft Copilot and partners), 29 Nov to 11 Dec: 82 citations** (0 on 27 Nov), about 2 cited pages a day, 22 pages cited, every one a glossary term.
+    - Top cited: `/glossary/loan-spread` 17, `free-float-factor` 10, `leverage-multiple` 9.
+    - Grounding queries: "No data available", even for one page alone. Exported to the founder's Downloads folder.
+  - URL Inspection:
+    - indexed: home (last crawl 12 Dec), `/stocks/TCS` (27 Nov), `/glossary` (4 Nov), `/companies` (24 Nov);
+    - `/sip-calculator` is **not indexed: "The inspected URL is a redirect and cannot be indexed by Bing"** (last crawl 15 Nov);
+    - `/stocks/TCS` has an Error, "Meta Description too long or too short".
+  - Backlinks: none known. Recommendations: IndexNow (High); inbound links from high-quality domains (Moderate). IndexNow: not set up. Crawl control: default, the same middle rate all day. No site setting about Copilot or AI answers exists (checked every menu). No Search Console account is linked.
+  - URL Submission: quota 100 a day. The founder submits 13 addresses (the 14 of P2 without `/sip-calculator`, which waits for task #683's deploy). No user added.
+  - The robots.txt tester ran before task #681 was live, so it was skipped. Site Scan: run in the 21:30–23:00 IST window.
+  - Causes, checked live the same day (corrected after a browser check of the live site):
+    - **`/sip-calculator`:** Bing's "redirect" dates from its last crawl, on 15 Nov.
+      - Today it answers 200 to Bingbot, with its own canonical, and its address does not move.
+      - The calculators write only values that differ from their defaults, so a plain visit never moved the SIP, DCF or EPS calculator.
+      - Nothing in the code of mid-November would redirect it; the cause then is not known.
+      - It needs no fix, only a new crawl: the founder submits it in Bing's URL Submission and asks Google for indexing.
+    - **`/compare` did move:** it wrote a default pair as soon as its list loaded (`/compare?c=RELIANCE,IOC`, seen live). Task #683, PR #1531, makes the default pair shown and not written. The same PR makes the SIP, DCF and EPS calculators write the address only after a change, as a safety rule.
+    - **`/stocks/TCS`:** it had a 160-character description (the code allowed 165). Task #684, PR #1530: 155 at most.
+  - What it shows: Copilot already cites FinLit's glossary daily, so definitions are FinLit's way into AI answers today. Bing knows a fifth of the sitemap, so IndexNow comes first in S4. Links are P10's job.
+- 13 Dec 2026, Google Search Console (browser prompt P1, run by the founder at 04:32 IST from an owner account; property finlitventures.com):
+  - Sitemap `sitemap.xml`: Success, 8,942 addresses discovered.
+  - Pages: 7.1K indexed, 7.44K not indexed. The reasons:
+    - excluded by noindex 2,396 (`/funds/compare?ids=…`, `/research/stress-lab/<symbol>`);
+    - alternate page with proper canonical 740 (`/dcf?sym=…`, `/compare?c=…`);
+    - blocked by robots.txt 534; page with redirect 500;
+    - duplicate without user-selected canonical 228; Google chose a different canonical 89;
+    - soft 404 80; not found 9; server error 1;
+    - discovered, currently not indexed 2,821 (`/companies/<letter>`, `/funds/<id>`, `/sip-calculator`); crawled, currently not indexed 45.
+  - Performance, 26 Nov to 10 Dec: 85 clicks, 38K impressions, CTR 0.2%, average position 34.2. The query "finlit ventures" brings 31 clicks; glossary pages bring most impressions; `/documents` impressions fell 99%.
+  - Generative AI report: 7 clicks, 1.51K impressions. Core Web Vitals: not enough data. Breadcrumbs: 20 valid. External links: 4 sites (crunchbase, google, linkedin, lnkd.in).
+  - Crawl stats (90 days): 94.5K requests, 424 ms on average.
+    - By file type: JavaScript 38%, JSON 37%, HTML 16%. By purpose: page resource load 64%.
+    - 5xx 3% (2.71K). 404 2% (1.58K): old `/assets/*.js` chunks, `/api/discovery/company?symbol=…`, `/api/stocks/<symbol>/ownership-insights`.
+    - Host status: "had problems in the past"; server connectivity: high in the past.
+  - URL Inspection:
+    - indexed: home, `/stocks/TCS`, `/stocks/RELIANCE`, `/glossary`, `/sectors`, `/blog`, `/about`;
+    - `/sip-calculator` "Discovered, currently not indexed" (live: 200, index); the founder asks for indexing.
+  - Users: two owners. Team members are added by the founder (step 13). Platform properties offered: Instagram, TikTok, X, YouTube (step 14). The decision: Instagram `@finlit.ventures` yes (confirmed by the team in task #549); X only once the team confirms `@FinLitVentures` is FinLit's; YouTube after P5 makes the channel; TikTok no.
+  - Checked live the same day as Googlebot:
+    - `/stocks/544983`, `/stocks/SWARA` and `/learn/economy/pmi` answer 200 in about 0.5 s; so do `/documents`, `/sip-calculator` and `/companies/f`, 200 index. `/research/stress-lab/KRBL` is 200 noindex.
+    - Slow first builds: `/api/stocks/AVIANSH` 9.4 s, `/api/stocks/509760` 4.9 s, `/api/ipos/record/2002` 2.1 s (S3, S6).
+    - Old chunks `/assets/Funds-wnyM98NB.js` and `/assets/Common-DIzA7Zho.js` answer 404 (task #682).
+    - The two API 404s are FinLit's own "no data" answers with a reason ("The shareholding filings for this company have not been loaded yet.", "Not placed on Discover"). They are correct and Google never indexes them: no change.
+  - Follow-ups:
+    - task #681 (crawl waste: robots.txt and the update check; PR #1524);
+    - task #682 (old build files kept 7 days after a deploy; PR #1525);
+    - the 5xx history to L6 (error tracking) and L8;
+    - duplicates and soft 404 to S2;
+    - "discovered, not indexed" to S3 (company facts), S5 (own text) and S4 (real `lastmod`);
+    - Core Web Vitals field data to L6 and S6; links to P10.
 - 13 Dec 2026, Cloudflare AI Crawl Control (browser prompt P3, run by the founder; the last 7 days):
   - Free plan. 36 crawlers listed, none blocked; the access policies for search, training and agents are all Allow. No pay-per-crawl option on this zone. AI Labyrinth, Bot Fight Mode, Crawler Hints, Rocket Loader, Early Hints and 0-RTT are off; HTTP/2 and HTTP/3 are on.
   - 79k requests: 75k allowed, 4k "unsuccessful". By status: 200 74.1k, 404 1.34k, 499 2.39k (the crawler closed the connection), 403 5, 429 11, 5xx 113.
@@ -218,7 +274,7 @@
 - **Plans on the live site:** Free, Mutual Fund + ETF, Equity Portfolio, Gold, Platinum (no Silver). FinLit Prism is the only company score; FinLit IQ is retired (owner, 27 Nov 2026).
 - **Profile texts:** `PROFILE-CHECKLIST.md` mentioned the retired FinLit IQ (task #283) and the old Silver and Gold plans (task #410 changed them). `PROFILE-CHECKLIST-FILLED.md` corrects every such line, marked "(corrected)". The extension's plan line is left out until Claude checks what the extension shows today.
 ## Waiting on the founder
-- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first; **P3 done 13 Dec 2026**, see the measurements log). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
+- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first; **P3, P1 and P2 done 13 Dec 2026**, see the measurements log. Left to the founder: Search Console's platform property for Instagram (step 14); Bing's Site Scan in the 21:30–23:00 IST window; and `/sip-calculator` in Bing's URL Submission and Google's Request indexing (it answers 200 today; Bing's verdict dates from 15 Nov). Next: P4 in the 21:30–23:00 window, P9 at any time, sharpened 13 Dec). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
 - Facts and decisions still open: the team's names and finance background (S8), the company identity (legal name, CIN, address), `app.` (keep or 301), the lawyer's reads (M3, the per-company DCF link), the Mumbai move, the S3 bucket in another region (L1), and who answers in communities (P11).
 - `FOUNDER-STEPS.md`:
   - step 1, Search Console (DNS TXT record in Cloudflare);
@@ -268,7 +324,13 @@
   - Researched the 2026 state of SEO, AEO, GEO, AIO and AXO (sources in `COVERAGE-2026-12.md`). New since 27 Nov: AI clicks in Search Console (1 Dec) and Google Analytics (10 Dec); Search Console platform properties for social channels; reports of Cloudflare blocking AI crawlers by default for some accounts since 15 Sep 2026; ChatGPT's and Claude's app directories for MCP servers.
   - Measured live: DNSSEC off (no DS record; registrar Wix, expiry 15 Aug 2027, transfer lock on); SPF, DKIM and DMARC present; `/mcp` answers with 21 read-only tools, each annotated; the extension still shows the retired logo; `/editorial-policy`, `/corrections`, `/data-sources`, `/team` and `/methodology` answer 404; `robots.txt` has no Cloudflare-added lines.
   - Wrote `COVERAGE-2026-12.md` (every item with its status and owner) and `BROWSER-PROMPTS-2026-12.md` (P1 to P12), added stages S9 to S11 (workspace tasks #677 to #679), and the social banners to S1 (#661).
+- **13 Dec 2026, the founder's P3 and P1 reports**:
+  - Recorded both in the measurements log.
+  - Fixed what they showed, one task and pull request each: crawl waste (task #681, PR #1524) and old build files kept after a deploy (task #682, PR #1525).
+  - Sharpened P2 (Bing) and P12 (monthly) with what the two reports taught.
+  - Then the founder's P2 report: recorded; `/compare` no longer moves to a default pair (task #683, PR #1531; `/sip-calculator`'s "redirect" turned out to be Bing's crawl of 15 Nov, and the page is fine today), and the description length is fixed (task #684, PR #1530); P9 gained three glossary questions where Copilot already cites FinLit.
+
 ## Next step
 1. The first unchecked stage of the pipeline at the top of this file (S1, brand and wording in search and sharing), as its own task and pull request.
 2. When the owner sends the GA4 Measurement ID: analytics step 2 (consent banner + GA4 after consent).
-3. The founder: run the browser prompts in `BROWSER-PROMPTS-2026-12.md`, P3 (Cloudflare) first, then P1 and P2 (the baseline: Search Console's "Pages" report and Bing's AI Performance among them), and paste each FINAL REPORT here.
+3. The founder: P3, P1 and P2 are done (13 Dec 2026). Next: P9 (the AI answers panel, at any time) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14); `/sip-calculator` in Bing's URL Submission and Google's Request indexing (now); Bing's Site Scan in the evening window; team members whenever the founder chooses.

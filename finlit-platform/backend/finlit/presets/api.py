@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 from ..screener.data import get_table
 from . import engine, history, savedlists, service
-from .registry import ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, Preset, render_card
+from .registry import AR_ADDED, AR_GROUP, AR_IDS, ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, WORDS, Preset, render_card
 from .registry import chip_by_id as registry_chip
 from .sectorread import CORNER_NAMES
 
@@ -62,6 +62,8 @@ def _list_text(p: Preset, cached: dict | None) -> str | None:
     if p.kind == "themes":
         return cached.get("listText")
     n = cached["count"]
+    if getattr(p, "group", None) == AR_GROUP:
+        return WORDS["listText"].replace("{count}", str(n))       # task #659: "NN pass · new list" (its record starts on launch day)
     return f"{n} pass · The top {p.limit} first" if p.top10 else None      # the other screens page through everything that passes: the count says it all
 
 
@@ -84,9 +86,21 @@ def _about(p: Preset) -> Optional[dict]:
     return {"shows": p.about[0], "use": list(p.about[1])} if p.about else None
 
 
+def _meta(p: Preset) -> dict:
+    """Task #659: the pack's words and settings of a screen (number, parts, Fundamentals lines, key column, own columns, ...), {} for the others."""
+    return dict(p.meta) if p.meta else {}
+
+
 def _with_meta(body: dict, p: Preset) -> dict:
     """Task #243: the i beside the name, the screen's own notes (first in the notes line), and whether it is new."""
     body["about"], body["isNew"] = _about(p), _is_new(p)
+    m = _meta(p)
+    if m:
+        body["meta"] = m
+        body["keyCol"] = m.get("keyCol")
+    if p.group == AR_GROUP:
+        body["listText"] = _list_text(p, body)
+        body["listTextInfo"] = WORDS["listTextInfo"]
     if p.notes:
         body["notes"] = list(p.notes) + [n for n in (body.get("notes") or []) if n not in p.notes]
     return body
@@ -97,7 +111,7 @@ def _card(p: Preset, gold: bool, cached: dict | None) -> dict:
     return {"id": p.id, "name": p.name, "group": p.group, "cardText": render_card(p, (cached or {}).get("of", {}).get("n") if cached else None), "count": cached["count"] if (gold and cached) else None, "listText": _list_text(p, cached) if gold else None,
             "asOf": cached["asOf"] if (gold and cached) else None, "status": p.status, "blockedReason": p.blocked_reason, "chips": _chips(p), "howItWorks": list(p.how_it_works),
             "locked": not gold, "tab": p.tab, "kind": p.kind, "handledBy": "frontend" if p.kind == "quickview" else "server", "computed": bool(live and cached), "disclaimer": DISCLAIMER,
-            "about": _about(p), "isNew": _is_new(p)}
+            "about": _about(p), "isNew": _is_new(p), **({"meta": _meta(p), "keyCol": p.meta.get("keyCol")} if p.meta else {})}
 
 
 async def _resolve(request: Request, pid: str):
@@ -478,7 +492,7 @@ def with_also_on(rows: List[dict], pid: str, kept) -> None:
 
 # Task #243 (pack v4): the Sectors tab (Advanced only) has a one-line intro over its cards with an i. Task #542 item 17: its NEW tag follows the one
 # rule (the day it was added and the NEW_DAYS after it), no longer for ever.
-GROUP_ADDED: Dict[str, str] = {"sectors": "2026-11-19"}
+GROUP_ADDED: Dict[str, str] = {"sectors": "2026-11-19", AR_GROUP: AR_ADDED}
 GROUP_EXTRA: Dict[str, dict] = {"sectors": {
     "intro": "Screens that read each company's industry: where it stands on Sector Rotation and Sector Pulse, and how the company compares with its peers.",
     "about": {"shows": "Sector Rotation places each industry against the average industry: Ahead and gaining, Ahead but slowing, Behind but gaining or Behind and slowing. "
@@ -486,7 +500,12 @@ GROUP_EXTRA: Dict[str, dict] = {"sectors": {
                        "The peer label compares a company with the others in its industry: Leader, In line or Laggard.",
               "use": ["Pick a screen by the question it answers: leaders in strong industries, the first stocks to rise in weak ones, or setups with the industry behind them.",
                       "Columns adds any of the five readings, one at a time, to any Advanced screen.",
-                      "The sector reading comes from a weekly run: the page says which date it is from."]}}}
+                      "The sector reading comes from a weekly run: the page says which date it is from."]}},
+    # Task #659 (SPEC-all-rounders 1 and 4, presets.json): the All-rounders group's words, word for word; no Columns button and no Top 10 chip on its screens
+    AR_GROUP: {"intro": WORDS["group"]["intro"], "commonHowItWorks": list(WORDS["commonHowItWorks"]), "footer": WORDS["footer"], "summaryStrip": WORDS["summaryStrip"],
+               "listText": WORDS["listText"], "listTextInfo": WORDS["listTextInfo"], "waitingForIndex": WORDS["waitingForIndex"], "onHowManyColumn": dict(WORDS["onHowManyColumn"]),
+               "groupHint": WORDS["groupHint"].replace("{group}", WORDS["group"]["name"]).replace("{n}", str(len(AR_IDS))), "verdictLabels": list(WORDS["verdictLabels"]),
+               "columnsButton": False, "top10": False, "disclaimer": DISCLAIMER}}
 
 
 BADGE_GROUPS = ("top-rated", "themes")      # the screens a company page names: the highest-rated lists and the themes (a value or safety screen would read as a verdict on one company)
@@ -831,7 +850,7 @@ def _filtered(request: Request, rows: List[dict], new_day: Optional[str] = None)
     return rows if not tests else [r for r in rows if _passes(r, tests)]
 
 
-def _summary(rows: List[dict], table=None) -> dict:
+def _summary(rows: List[dict], table=None, all_rounders: bool = False) -> dict:
     """Task #325 (developer file 25, section 1 row 7): what kind of list it is, before reading the rows. Over the rows the open filters leave: how many have a
     long-term technical view of Uptrend or Strong uptrend, how many Downtrend or Strong downtrend, how many sit within 10% of the 52-week high, and how many are
     rated Healthy or Strong by Prism. `held` is the rows with a long-term view at all. A value missing on the row is read from the screener table."""
@@ -841,6 +860,7 @@ def _summary(rows: List[dict], table=None) -> dict:
             v = _num(table.cols[key][table.pos[r["symbol"]]])
         return v
     out = {"count": len(rows), "held": 0, "up": 0, "down": 0, "nearHigh": 0, "highHeld": 0, "sound": 0}
+    leaders, inds = 0, set()
     for r in rows:
         w = _trend_of(val(r, "prism_lt_score"))
         if w:
@@ -852,6 +872,11 @@ def _summary(rows: List[dict], table=None) -> dict:
             out["highHeld"] += 1
             out["nearHigh"] += abs(h) <= 10
         out["sound"] += _rating_of({"prism_final": val(r, "prism_final")}) in ("healthy", "strong")
+        leaders += r.get("sr_lead") == 1                    # task #659 (the All-rounders summary strip): leads its peers (peer label Leader)
+        if r.get("cls_industry"):
+            inds.add(r["cls_industry"])                     # ... and how many NSE industries the rows come from
+    if all_rounders:        # task #659: the All-rounders summary strip (SPEC-all-rounders 6) adds three counts; the other lists keep theirs
+        out.update(leaders=leaders, industries=len(inds), healthyOrStrong=out["sound"])
     return out
 
 
@@ -870,7 +895,8 @@ def _page(request: Request, body: dict, table=None) -> dict:
     body = {**body, "facets": facets, "filtered": len(avail)} if len(avail) != len(body.get("exportRows") or body["rows"]) or facets else body
     if board is not None:
         body = {**body, "industryBoard": board}
-    body = {**body, "summary": _summary(avail, table)}
+    pre = BY_ID.get(str(body.get("id")))
+    body = {**body, "summary": _summary(avail, table, pre is not None and pre.group == AR_GROUP)}
     subs: Dict[str, int] = {}
     for r in avail:      # task #325 (file 25, section 1 row 5): each sub-theme chip shows how many companies of the list it holds
         if r.get("sub_theme"):

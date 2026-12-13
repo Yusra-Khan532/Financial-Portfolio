@@ -131,6 +131,7 @@ CATALOG: List[Metric] = [
     M("bv_cagr_5y", "Book value growth, 5 years a year", "growth", "%", "higher", "silver", "Yearly growth in owners' money over five years.", 1),
     M("dps_cagr", "Dividend growth (yearly)", "growth", "%", "higher", "silver", "Yearly growth in dividend per share over the years reported.", 1),
     M("years_profit_up", "Years of rising profit (last 5)", "growth", "n", "higher", "silver", "In how many of the last five years profit was higher than the year before.", 0),
+    M("years_sales_up", "Years of rising sales (last 5)", "growth", "n", "higher", "silver", "In how many of the last five years sales were higher than the year before.", 0),
     # ---- Quarterly Results
     M("q_revenue", "Latest quarter sales", "quarterly", "Cr", "higher", "silver", "Sales in the most recent quarter.", 0),
     M("q_net_profit", "Latest quarter profit", "quarterly", "Cr", "higher", "silver", "Net profit in the most recent quarter.", 0),

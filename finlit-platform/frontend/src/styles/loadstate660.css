@@ -1,0 +1,8 @@
+/* Task #660 (SW-28): the shared slow and failed notes of components/LoadState.tsx. Theme tokens only, so light and dark follow. */
+.ls-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; font-size: var(--fs-13); line-height: 1.4; color: var(--muted); }
+.ls-note.ls-failed { color: var(--text); }
+.ls-retry { appearance: none; min-height: 28px; padding: 2px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: transparent;
+  color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.ls-retry:hover, .ls-retry:focus-visible { border-color: var(--gold); }
+.ls-again { min-height: 28px; display: inline-flex; align-items: center; font-style: italic; }
+.ll-full .ls-note { margin-top: 12px; justify-content: center; }

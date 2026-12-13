@@ -275,6 +275,8 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["dps_cagr"] = _cagr(by_fy.get(last_fy), by_fy.get(first_y), last_fy - first_y) if first_y is not None and last_fy > first_y and (by_fy.get(last_fy) or 0) > 0 else None
     last5 = np_[-6:]
     out["years_profit_up"] = float(sum(1 for a, b in zip(last5[1:], last5[:-1]) if a is not None and b is not None and a > b)) if len([x for x in last5 if x is not None]) >= 4 else None
+    last5s = rev[-6:]      # task #659 (Consistent growers): in how many of the last five years sales grew, the same count as profit's
+    out["years_sales_up"] = float(sum(1 for a, b in zip(last5s[1:], last5s[:-1]) if a is not None and b is not None and a > b)) if len([x for x in last5s if x is not None]) >= 4 else None
 
     # ---------------- quarterly results
     qrev, qnp, qop, qeps = (_row(qpl, k) for k in ("revenue", "net_profit", "operating_profit", "eps"))

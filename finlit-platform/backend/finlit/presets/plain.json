@@ -140,10 +140,10 @@
   ]
  },
  "consistent-growers": {
-  "text": "Strong Growth & Profitability, quality and risk scores together.",
+  "text": "Sales grew in at least 4 of the last 5 years and by 12% or more a year over 3 years, with profit up 10% or more a year over 3 years; Prism 50 or more.",
   "how": [
-   "Companies of ₹1,000 Cr or more, rated or provisional by Prism, with strong Growth & Profitability and sound Quality and Risk scores.",
-   "Banks and finance companies are compared on Quality with other lenders, because Quality scores run lower across that whole industry.",
+   "Companies of ₹1,000 Cr or more, rated or provisional by Prism, with a sound Prism score.",
+   "Sales grew in at least 4 of the last 5 years, and by 12% or more a year over 3 years; profit grew by 10% or more a year over 3 years.",
    "Ordered by Growth & Profitability."
   ]
  },
@@ -194,10 +194,10 @@
   ]
  },
  "low-volatility": {
-  "text": "A low-risk score and a narrow 52-week range.",
+  "text": "Yearly price swings of 18% or less (about the calmest 15%); Prism 50 or more.",
   "how": [
-   "Companies with a high Risk part (lower risk) and a Prism score of Average or better.",
-   "The 52-week high is not far above the 52-week low: a narrow yearly range.",
+   "Companies with a sound Prism score.",
+   "Yearly price swings (volatility) of 18% or less: about the calmest 15% of rated companies.",
    "Ordered by the Risk part."
   ]
  },
@@ -242,17 +242,18 @@
   "how": []
  },
  "strong-results": {
-  "text": "Sales and profit in the latest quarter well ahead of the same quarter last year, with a Healthy or Strong Prism score.",
+  "text": "Latest quarter: sales up 15% or more and profit up 20% or more on a year ago, with a Strong or Good result against its industry; Prism 55 or more.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
-   "Sales and profit in the latest quarter must both be well ahead of the same quarter a year earlier; profit has the higher bar.",
+   "Companies of ₹1,000 Cr or more with a sound Prism score.",
+   "Latest quarter: sales up 15% or more and profit up 20% or more on the same quarter a year earlier.",
+   "The result is the Results page's own verdict for the latest quarter: the company against the typical company of its industry that quarter (Strong, Good, In line, Weak or Poor). Only Strong or Good results are listed.",
    "Ordered by profit growth, the largest first."
   ],
   "notes": [
    "Very large profit growth often comes from a small, or loss-making, year-ago quarter."
   ],
   "about": {
-   "shows": "Companies whose latest quarter grew sales and profit well ahead of the same quarter last year, and whose Prism score is Healthy or Strong. The rating shows the quarter comes from a business that already scores well.",
+   "shows": "Companies whose latest quarter grew sales and profit well ahead of the same quarter last year and also beat the typical company of their industry, with a sound Prism score.",
    "use": [
     "Read Profit vs a year ago next to Sales vs a year ago: profit far ahead of sales often comes from a small or loss-making base.",
     "Open the company report to see whether margins or one-off items drove the quarter.",
@@ -280,17 +281,17 @@
   }
  },
  "institutions-buying": {
-  "text": "Foreign and domestic institutions both added to their stake last quarter, with a Healthy or Strong Prism score.",
+  "text": "Foreign and domestic institutions together added 1 point or more of stake last quarter; Prism 55 or more.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
-   "Foreign institutions and domestic institutions each raised their holding last quarter, and the promoters cut theirs by no more than a little over the year.",
-   "Ordered by the two increases together, the largest first."
+   "Companies of ₹1,000 Cr or more with a sound Prism score.",
+   "Foreign and domestic institutions together added 1 point or more of stake last quarter.",
+   "Ordered by that combined change, the largest first."
   ],
   "notes": [
    "Holdings come from the quarterly shareholding filings, so they can be up to three months old."
   ],
   "about": {
-   "shows": "Companies where foreign and domestic institutions both raised their stake last quarter, while the promoters kept theirs, with a Healthy or Strong Prism score.",
+   "shows": "Companies where foreign and domestic institutions together raised their stake by a point or more last quarter, with a sound Prism score.",
    "use": [
     "Compare the two columns: both kinds of institution adding is a broader change than one alone.",
     "Holdings come from quarterly filings, so they can be up to three months old.",
@@ -299,21 +300,22 @@
   }
  },
  "turnarounds": {
-  "text": "A Healthy or Strong Prism score and a short-term uptrend, while the long-term trend has not turned up yet.",
+  "text": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen since (40 or more now).",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
-   "The short-term technical pillar reads Uptrend or Strong uptrend; the long-term technical pillar reads Sideways or lower.",
-   "Ordered by the short-term technical pillar, the strongest first."
+   "Companies of ₹1,000 Cr or more.",
+   "Latest quarter: profit up 50% or more on the same quarter a year earlier.",
+   "The Prism score was weak a month ago and has risen since.",
+   "Ordered by the short-term technical view, the strongest first."
   ],
   "notes": [
-   "Companies with no long-term view yet (mostly recent listings) are left out."
+   "The score a month ago is the earliest daily score on file in the last 30 days."
   ],
   "about": {
-   "shows": "Companies with a Healthy or Strong Prism score whose short-term trend has turned up while the long-term trend is still flat or down.",
+   "shows": "Companies coming out of a weak patch: profit well up on a year ago, with a Prism score that was low a month ago and has risen since.",
    "use": [
-    "Compare the two technical pillars: the gap between them is what puts a company on this list.",
-    "Below 52-week high shows how far the price is from its high.",
-    "Look again after the next saved lists: a turn that lasts lifts the long-term pillar too, and the company moves on to other screens."
+    "Prism change shows how far the score has moved over the month.",
+    "Very large profit growth often comes from a small, or loss-making, year-ago quarter.",
+    "Look again after the next saved lists: a turn that lasts keeps lifting the score."
    ]
   }
  },
@@ -356,17 +358,18 @@
   }
  },
  "fresh-results": {
-  "text": "Declared in the last week with a Strong result, and a Healthy or Strong Prism score.",
+  "text": "Results out in the last 2 sessions: sales up 15% or more, profit up 20% or more and a Strong or Good result against its industry; Prism 55 or more.",
   "how": [
-   "Results declared in the last week up to the list's date, for companies of ₹1,000 Cr or more with numbers loaded.",
-   "The Latest results page reads the quarter as Strong, and the company has a Healthy or Strong Prism score.",
+   "Results declared in the last 2 sessions up to the list's date, for companies of ₹1,000 Cr or more with numbers loaded.",
+   "Sales up 15% or more and profit up 20% or more on the same quarter a year earlier, and a sound Prism score.",
+   "The result is the Results page's own verdict for the latest quarter: the company against the typical company of its industry that quarter (Strong, Good, In line, Weak or Poor). Only Strong or Good results are listed.",
    "Newest results first, then the largest profit growth."
   ],
   "notes": [
    "From the Latest results page. Late in a results season few companies declare, so these lists can be short."
   ],
   "about": {
-   "shows": "Companies that declared their quarterly results in the last week, where the Latest results page reads the quarter as Strong, and whose Prism score is Healthy or Strong.",
+   "shows": "Companies that declared their quarterly results in the last 2 sessions with sales and profit well ahead of a year ago and a Strong or Good result against their industry, with a sound Prism score.",
    "use": [
     "Sort by Declared to see the newest results first.",
     "Read Sales and Profit vs a year ago together: a big gap often points to a small base a year ago.",
@@ -375,10 +378,11 @@
   }
  },
  "weak-results": {
-  "text": "Declared in the last week with a Poor result or a loss, while the Prism score still reads Healthy or Strong.",
+  "text": "Latest quarter: profit down 20% or more on a year ago with a Weak or Poor result against its industry, though Prism is 55 or more.",
   "how": [
-   "Results declared in the last week up to the list's date, for companies of ₹1,000 Cr or more with numbers loaded.",
-   "The Latest results page reads the quarter as Poor or Loss, while the Prism score is Healthy or Strong.",
+   "Companies of ₹1,000 Cr or more with a sound Prism score.",
+   "Latest quarter: profit down 20% or more on the same quarter a year earlier.",
+   "The result is the Results page's own verdict for the latest quarter: the company against the typical company of its industry that quarter (Strong, Good, In line, Weak or Poor). Only Weak or Poor results are listed: a fall in line with the whole industry is not a weak result.",
    "The Prism score is built on longer history, so one weak quarter may not have moved it yet.",
    "Ordered by the largest fall in profit."
   ],
@@ -386,7 +390,7 @@
    "From the Latest results page. Late in a results season few companies declare, so these lists can be short."
   ],
   "about": {
-   "shows": "Companies that declared a Poor quarter or a loss in the last week while their Prism score still reads Healthy or Strong.",
+   "shows": "Companies whose latest quarter fell well short of a year ago and of the typical company of their industry, while the Prism score is sound.",
    "use": [
     "The Prism score is built on several years of figures, so one weak quarter may not have moved it yet. Check it again after the next scoring.",
     "Net margin change shows whether costs or sales were behind the quarter.",
@@ -395,15 +399,15 @@
   }
  },
  "sector-strong-healthy": {
-  "text": "Stocks in a long-term uptrend near their 52-week high, in the top half of their industry over six months, in industries that are not among the weakest on Sector Rotation.",
+  "text": "\"Strong\" here means price strength, not the Prism score. Companies in an uptrend on both views, ahead of the NIFTY 500 over 6 months and within 15% of their 52-week high, in industries rising together, pulling ahead or bouncing back.",
   "how": [
    "NSE companies that trade ₹1.5 Cr or more a day, priced ₹30 or more, with a full year of prices.",
-   "In a long-term uptrend: the price above its 200-day average and the 50-day above the 200-day; within 25% of the 52-week high.",
-   "In the top half of its industry by 6-month return, and its industry is not in the bottom 30% on Sector Rotation.",
+   "An uptrend on both technical views, within 15% of the 52-week high, and a 6-month return ahead of the NIFTY 500's.",
+   "The industry is Rising together or Bouncing back on Sector Pulse, or Ahead and gaining (pulling ahead) on Sector Rotation.",
    "Ordered by 6-month return, the largest first."
   ],
   "about": {
-   "shows": "Stocks in a firm uptrend that are ahead of at least half of their industry peers, in industries that are not lagging the market on Sector Rotation.",
+   "shows": "Stocks in an uptrend on both views that have done better than the NIFTY 500 over six months, in industries that are rising together, pulling ahead or bouncing back.",
    "use": [
     "Read the broad market line above the cards: it says whether the typical NSE stock is rising, which the index alone can hide.",
     "Open the industry on Sector Pulse to see how many of its stocks share the move.",
@@ -431,17 +435,17 @@
   }
  },
  "sector-rebound-leaders": {
-  "text": "The strongest stocks of industries that are bouncing back after a broad fall, with a short-term trend that has turned up.",
+  "text": "The top 3 companies by 6-month change in industries that are bouncing back, themselves in a short-term uptrend.",
   "how": [
    "The industry is Bouncing back or Bouncing back after a deep fall on Sector Pulse: after a broad fall, most of its stocks turned up together in a short space of time.",
-   "The company is in the top quarter of its industry by 6-month return, whose short-term technical pillar reads Uptrend or Strong uptrend.",
-   "Ordered by the short-term technical pillar, then by Tailwinds."
+   "The company is one of the 3 strongest of its industry by 6-month change, and its short-term technical view reads Uptrend or Strong uptrend.",
+   "Ordered by the short-term technical view, then by Tailwinds."
   ],
   "notes": [
    "The sector reading comes from the weekly Sector Pulse and Sector Rotation run; the page says which date it is from."
   ],
   "about": {
-   "shows": "The strongest stocks of industries that are bouncing back after a broad fall, whose own short-term trend has turned up.",
+   "shows": "The 3 strongest stocks of industries that are bouncing back after a broad fall, whose own short-term trend has turned up.",
    "use": [
     "Pulse says how recent the bounce is: a broad bounce from a few sessions ago is a newer reading than one from weeks ago.",
     "Check the long-term technical pillar: a bounce inside a long-term downtrend reads differently from one inside an uptrend.",
@@ -489,30 +493,29 @@
   }
  },
  "sector-turning-up": {
-  "text": "Peer leaders in industries that are behind the average industry but gaining ground, with a short-term trend that has turned up.",
+  "text": "Leaders of their industry (top quarter by 6-month change), not in a long-term downtrend, in industries that climbed 6 or more places on Sector Rotation in 4 weeks.",
   "how": [
-   "The industry is Behind but gaining on Sector Rotation: behind the average industry over 6 months, but gaining ground last month.",
-   "The company is a Leader against its industry peers, whose short-term technical pillar reads Uptrend or Strong uptrend.",
-   "Ordered by how many ranks the industry climbed in 4 weeks, then by the short-term technical pillar."
+   "The industry climbed at least 6 places on Sector Rotation in the last 4 weeks.",
+   "The company is a Leader against its industry peers (the top quarter by 6-month change), and its long-term technical view is not a downtrend.",
+   "Ordered by how many places the industry climbed in 4 weeks, then by the short-term technical view."
   ],
   "notes": [
    "The sector reading comes from the weekly Sector Pulse and Sector Rotation run; the page says which date it is from."
   ],
   "about": {
-   "shows": "Companies that lead their peers in industries that are behind the average industry but gaining ground, with a short-term trend that has turned up.",
+   "shows": "Leaders of their industry in industries that climbed quickly on Sector Rotation, not in a long-term downtrend.",
    "use": [
-    "Industry ranks climbed in 4 weeks shows how fast the industry is moving up the rotation ranking.",
-    "Behind but gaining is often an early reading: check it again after the next weekly run.",
+    "Ranks climbed shows how fast the industry is moving up the rotation ranking.",
+    "A fast climb is often an early reading: check it again after the next weekly run.",
     "Read the company's Prism score beside the price readings."
    ]
   }
  },
  "sector-results-leading": {
-  "text": "Peer leaders that declared a Strong or Good quarter in the last week, in industries that are ahead and gaining, bouncing back or rising together.",
+  "text": "On the Strong results list, in the 10 strongest industries on Sector Rotation.",
   "how": [
-   "Results declared in the last week, read as Strong or Good on the Latest results page.",
-   "The company is a Leader against its industry peers.",
-   "Its industry is Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a deep fall or Rising together on Sector Pulse.",
+   "Companies on the Strong results, sound rating list today.",
+   "Their industry is among the 10 strongest on Sector Rotation.",
    "Ordered by the result, then by profit growth against the same quarter last year."
   ],
   "notes": [
@@ -520,11 +523,11 @@
    "Results come from the Latest results page; outside a results season this list can be short or empty."
   ],
   "about": {
-   "shows": "Companies that lead their industry peers and declared a Strong or Good quarter in the last week, in industries that are ahead and gaining or bouncing back.",
+   "shows": "Companies on the Strong results list whose industry is among the 10 strongest on Sector Rotation.",
    "use": [
-    "Read Sales and Profit against a year ago together: profit growing much faster than sales can come from one-off items.",
+    "Read Sales growth beside the result: the result compares the quarter with the typical company of the industry.",
     "Open the Latest results page for the full quarter.",
-    "Outside a results season this list can be short or empty."
+    "Outside a results season this list changes little from day to day."
    ]
   }
  },
