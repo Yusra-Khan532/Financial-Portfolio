@@ -19,7 +19,7 @@
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | After task #685 is live | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
-| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | **Next** (S1 is live) | 60 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
 | P11 | Community threads to answer (find only) | Any time | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 | 20 min |
@@ -261,6 +261,30 @@ FINAL REPORT (paste-ready, plain text):
 ## P5. Brand profiles on the new logo (the same identity everywhere)
 
 **Run after code stage S1**, which adds the new social banners. S1 shipped on 13 Dec 2026 (workspace task #661): the four banners, the new share picture and step 12's preview check are live. A banner link that says "not found" is still skipped automatically.
+
+*Last steps (13 Dec 2026, after the finish at about 09:25 IST):* the resume and the finish made the YouTube channel (https://www.youtube.com/@FinlitVentures), brought X onto the new identity, submitted Crunchbase's edit and added the Search Console X property (@FinLitVentures). X's birth date was already private. Search Console offers only the YouTube channels linked directly to the signed-in Google account, so the FinLit brand channel cannot be added for now. AlternativeTo's 27 Nov listing waits in its normal queue with the old "FL" icon, "8,500+ funds" and an empty Pricing field (required), so it gets a suggested edit; the Instagram property (P1 step 14) is tried once more while watching its pop-up. Paste this block in the same assistant chat (or first, then the whole prompt below it, in a new chat).
+
+```
+LAST STEPS: Everything else in this prompt is done; do not redo it. Do only these two; never sign in, create an account, pay or type a password yourself, and never post anything. End with the short FINAL REPORT of this block, not the longer one at the end of the prompt below.
+A. ALTERNATIVETO: yes, update the pending FinLit listing (its edit form) as a suggested edit:
+   - icon: https://finlitventures.com/brand/icon-512.png (the green prism; it replaces the old dark "FL" icon)
+   - description: the LONG DESCRIPTION, exactly (it replaces the text with "8,500+ funds and 350+ ETFs")
+   - short description or tagline, if there is such a field: the SHORT BIO (if a limit forces it, drop only "in plain English")
+   - pricing: Freemium (FinLit is free to start, with paid plans)
+   - links: website https://finlitventures.com , X https://x.com/FinLitVentures , Instagram https://www.instagram.com/finlit.ventures/ , YouTube https://www.youtube.com/@FinlitVentures , LinkedIn https://www.linkedin.com/company/finlitventures/
+   - do not add alternatives, and do not pay for a faster review.
+   Show me the whole edit; submit it after my "yes".
+B. SEARCH CONSOLE INSTAGRAM PROPERTY: in https://search.google.com/search-console open the property menu > Add property > Instagram and connect @finlit.ventures (Instagram is signed in as finlit.ventures in this browser). Watch the pop-up window: if it closes without adding, or shows a message, write the message word for word. Never add a personal account.
+
+FINAL REPORT (paste-ready), one line each:
+AlternativeTo (edit submitted? what the page says after):
+Search Console Instagram property (added? or the exact message):
+Anything unexpected:
+```
+
+*Last steps done (13 Dec 2026, about 09:35 IST):* the Search Console Instagram property @finlit.ventures is added (on the third try; the first two closed without a message). AlternativeTo's suggested edit was filled as above and sent on Claude's go-ahead; P12 step 5 checks whether the listing is live and on the new icon.
+
+*Learned on 13 Dec 2026 (first run):* the profiles that AI answers read for "who is FinLit" are LinkedIn, the founder's Topmate page and the extension's store listing; Google shows no knowledge panel yet; Brave still shows the old title and icon (a re-crawl was requested; P12 checks it). Trustpilot is left until the lawyer's read covers reviews on a research site, the same read the comparison pages (M3) need.
 
 *Sharpened on 13 Dec 2026 with the AI answers panel (P9):* Google's AI Overview and Gemini warn not to confuse FinLit with similarly named companies, and Gemini cited a different FinLit's About page. To learn who FinLit is, the answers read its LinkedIn page, the founder's Topmate page and the extension's store listing. So every profile here carries the same identity. Step 2 checks which X account is signed in (P8 found a personal one), the new step 13 checks the Topmate page, and steps 10 and 11 add the searches the panel used. Afterwards Claude adds every profile address from the report to the site's Organization data (`sameAs`), so search engines and assistants join them to finlitventures.com.
 
@@ -628,6 +652,7 @@ RULES: read only; change nothing; never put passwords or codes in the report; co
    12 Which website shows the financial health of Indian companies?
    20 What is FinLit Ventures?
    For each, record: FinLit named (Y/N), position, finlitventures.com cited (Y/N).
+5. Brand searches: search "FinLit Ventures" on https://search.brave.com and on https://www.google.co.in . Record Brave's first result (its title and whether the icon is the green prism; on 13 Dec 2026 it still showed the old "FinLit | Investment Research"), and whether Google shows a knowledge panel. Then search alternativeto.net for "FinLit" and record whether the listing is live (pending in the normal queue since 27 Nov 2026).
 
 FINAL REPORT: one block titled "Monthly check <date>" with every number above, ready to paste into FinLit's progress file.
 ```

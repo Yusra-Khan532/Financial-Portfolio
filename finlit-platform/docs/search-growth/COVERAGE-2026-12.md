@@ -96,14 +96,14 @@ Each point was checked against the sources listed at the end; where sources disa
 | Item | Status |
 |---|---|
 | `Organization` data: name FinLit, alternateName FinLit Ventures, founder, area India, contact | Done (27 Nov) |
-| `sameAs`: LinkedIn and Instagram today; X, YouTube, Crunchbase, Facebook, Chrome Web Store as each is confirmed | P5 gives the links, then a small code change |
-| Same name, descriptor and new logo on every profile | **P5** (sharpened 13 Dec: AI answers warn about similarly named companies) |
+| `sameAs`: LinkedIn and Instagram today; X, YouTube, Crunchbase, Facebook, Chrome Web Store as each is confirmed | P5 gives the links, then a small code change. 13 Dec: X, YouTube and Crunchbase confirmed, task #690 |
+| Same name, descriptor and new logo on every profile | **P5** (sharpened 13 Dec: AI answers warn about similarly named companies). 13 Dec: LinkedIn, Instagram, X, the new YouTube channel and Crunchbase done; no Facebook Page (founder's choice) |
 | The site says who FinLit is, apart from similar names (Organization data, `llms.txt`, About) | Code, workspace task #686 (from P9, 13 Dec 2026) |
 | The extension's icon and store pictures still show the retired 28 Nov logo (measured 12 Dec) | **S9 (new)**, then **P7** |
 | Share image, article logos and social banners on the new logo | Done in S1 (task #661, 13 Dec): `/brand/finlit-share-1200x630.png`, publisher logo `finlit-lockup-light@1x.png`, banners in `/brand/social/` |
-| Knowledge panel: claim it once one appears for "FinLit Ventures" | P5 checks; Founder claims |
+| Knowledge panel: claim it once one appears for "FinLit Ventures" | P5 checks (13 Dec: none yet); P12 re-checks; Founder claims |
 | Wikidata entry | Later: only after independent press coverage exists (never self-written Wikipedia) |
-| Crunchbase, AlternativeTo, Tracxn, Inc42 listings | P5 |
+| Crunchbase, AlternativeTo, Tracxn, Inc42 listings | P5 (13 Dec: Crunchbase updated with the new logo and our texts; AlternativeTo pending in its normal queue since 27 Nov, with a suggested edit sent 13 Dec (the new icon, our texts, pricing, the profile links); none on Tracxn, Inc42, YourStory) |
 
 ### E. Being named and cited by AI (GEO, AIO)
 | Item | Status |
@@ -147,8 +147,8 @@ Each point was checked against the sources listed at the end; where sources disa
 |---|---|
 | `max-image-preview:large` on pages (Discover, large previews) | Done |
 | New share image, social banners | Done in S1 (13 Dec); the preview check is P5 step 12 |
-| YouTube channel with short "how to read" videos from real filings | P5 creates it; Founder and team make videos |
-| Search Console platform properties for YouTube, Instagram, X | **P1 / P5** |
+| YouTube channel with short "how to read" videos from real filings | Made 13 Dec (P5): https://www.youtube.com/@FinlitVentures ; Founder and team make videos |
+| Search Console platform properties for YouTube, Instagram, X | **P1 / P5** (13 Dec: X added; YouTube: Search Console offers only channels linked directly to the signed-in account, so the FinLit brand channel waits; Instagram @finlit.ventures added in P5's last steps) |
 | Article data with a named author for Discover and Top Stories | S8 after Founder facts |
 | Google "preferred sources" | Later: only sites that show in Top Stories qualify |
 
