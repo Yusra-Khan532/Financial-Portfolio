@@ -22,6 +22,7 @@ Disallow: /funds/compare
 Disallow: /etfs/compare
 Disallow: /research/stress-lab
 Disallow: /dcf?
+Disallow: /dcf-calculator?
 Disallow: /compare?
 
 # AI crawlers: no data feeds and no FinLit Prism report (the scores and readings are FinLit's own work)
@@ -69,6 +70,7 @@ Disallow: /funds/compare
 Disallow: /etfs/compare
 Disallow: /research/stress-lab
 Disallow: /dcf?
+Disallow: /dcf-calculator?
 Disallow: /compare?
 
 Sitemap: https://finlitventures.com/sitemap.xml

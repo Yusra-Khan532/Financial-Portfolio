@@ -8,7 +8,7 @@ const args = process.argv.slice(2);
 const base = (args.find((a) => /^https?:/.test(a)) || "http://127.0.0.1:4173").replace(/\/$/, "");
 const shots = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : "";
 const MAXGAP = 160;
-const PAGES = process.env.PAGES ? process.env.PAGES.split(",") : ["/", "/research", "/plans", "/about", "/why-we-exist", "/services", "/faq", "/contact", "/blog", "/portfolio", "/leadership-label", "/mcp", "/glossary", "/sip-calculator", "/dcf", "/eps-calculator", "/screener", "/compare", "/ipo", "/macro", "/results", "/news", "/premium", "/stocks/RELIANCE"];
+const PAGES = process.env.PAGES ? process.env.PAGES.split(",") : ["/", "/research", "/plans", "/about", "/why-we-exist", "/services", "/faq", "/contact", "/blog", "/portfolio", "/leadership-label", "/mcp", "/glossary", "/sip-calculator", "/dcf-calculator", "/eps-calculator", "/screener", "/compare", "/ipo", "/macro", "/results", "/news", "/premium", "/stocks/RELIANCE"];
 const SIZES = [[1280, 800], [950, 900], [390, 800]];
 const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"], executablePath: process.env.CHROMIUM_PATH || undefined });
 let failed = 0, checked = 0;

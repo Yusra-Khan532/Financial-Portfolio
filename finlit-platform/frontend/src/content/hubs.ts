@@ -7,7 +7,7 @@
 
 export const CALC_METHOD: Record<string, string> = {
   "/eps-calculator": "EPS is net profit less preference dividends, divided by the weighted average basic or diluted shares; PEG uses the growth rate you assume, not a history.",
-  "/dcf": "Free cash flow is projected for ten years, a terminal value is added by the growth formula or an exit multiple, and all of it is discounted to today; equity value is enterprise value less net debt.",
+  "/dcf-calculator": "Free cash flow is projected for ten years, a terminal value is added by the growth formula or an exit multiple, and all of it is discounted to today; equity value is enterprise value less net debt.",
   "/reverse-valuation": "It projects revenue, margin and free cash flow, discounts them to today, and finds the one assumption (growth, margin, exit multiple or return) that today's price needs.",
   "/sip-calculator": "Value = P × ((1 + i)^n − 1) ÷ i for a Normal SIP paid at the start of each month; a Step-up SIP raises the monthly amount once a year.",
   "/sharpe-ratio-calculator": "The mean return above the risk-free rate, divided by the standard deviation of those returns, made yearly by the square root of the periods in a year.",

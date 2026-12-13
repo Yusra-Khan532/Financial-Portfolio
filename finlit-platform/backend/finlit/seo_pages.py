@@ -228,8 +228,8 @@ TEXT: Dict[str, PageText] = {
             ("Charts", ("Year-by-year charts of projected EPS and the implied price path, and Bear, Base and Bull cases side by side.",)),
             ("Export", ("Copy share link, Download CSV (Excel) and Print / PDF.",)),
         ),
-        (("What is EPS?", "/glossary/earnings-per-share-eps"), ("PEG ratio", "/glossary/peg-ratio"), ("DCF calculator", "/dcf"),)),
-    "dcf": PageText(
+        (("What is EPS?", "/glossary/earnings-per-share-eps"), ("PEG ratio", "/glossary/peg-ratio"), ("DCF calculator", "/dcf-calculator"),)),
+    "dcf-calculator": PageText(
         "The DCF valuation calculator on FinLit estimates a company's value per share from ten years of projected free cash flow, a discount rate and a terminal value. It sets the intrinsic value against today's price and shows a safety price, sensitivity grids, Bear, Base and Bull cases and a reverse DCF. The calculator itself needs the Gold plan.",
         (
             ("How this calculator works", ("A drop-down, closed at first, explains a DCF in six points, five steps to use it and what you get: intrinsic value per share, price against estimated value, the three cases, a sensitivity grid and year-wise cash flow.",)),
@@ -471,7 +471,7 @@ TEXT: Dict[str, PageText] = {
             ("DCF calculator", ("Labelled Gold tool: it works out a company's value from the cash it is expected to generate, with every step shown, sensitivity grids, reverse DCF, and bear, base and bull cases.", "It links to the DCF calculator, part of the Gold plan.",)),
             ("What we do not do", ("The team does not pick stocks for anyone or make claims about returns, does not manage money or place trades, and is not registered with SEBI or AMFI.", "Investments in securities markets carry market risks, and money can be lost.",)),
         ),
-        (("Plans page", "/plans"), ("DCF calculator", "/dcf"),)),
+        (("Plans page", "/plans"), ("DCF calculator", "/dcf-calculator"),)),
     "about": PageText(
         "The About page introduces FinLit Ventures through the person who leads its research, with their credentials, four cards on what FinLit works on and three working habits, and ends with a link to why FinLit began. It also states that those credentials are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
         (
@@ -596,7 +596,7 @@ TEXT: Dict[str, PageText] = {
 CALC_HUB: Tuple[Tuple[str, str, str, bool, str], ...] = (
     ("/eps-calculator", "P/E, EPS & PEG calculator", "Estimate earnings per share and explore P/E and PEG", False,
      "EPS is net profit less preference dividends, divided by the weighted average basic or diluted shares; PEG uses the growth rate you assume, not a history."),
-    ("/dcf", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", True,
+    ("/dcf-calculator", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", True,
      "Free cash flow is projected for ten years, a terminal value is added by the growth formula or an exit multiple, and all of it is discounted to today; equity value is enterprise value less net debt."),
     ("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today\u2019s price assumes", True,
      "It projects revenue, margin and free cash flow, discounts them to today, and finds the one assumption (growth, margin, exit multiple or return) that today's price needs."),

@@ -56,7 +56,7 @@ const CLIPS = {
     await cap(p, 1, "What foreign and domestic institutions did today"); await sleep(2600);
     await cap(p, 2, "Streaks and totals over 30 sessions"); await scrollBy(p, 560, 2200); await sleep(2600);
     await cap(p, 3, "Years of history, month by month"); await scrollBy(p, 820, 2600); await sleep(2200); } },
-  dcf: { url: "/dcf", prep: async (p) => { await toId(p, "dcf-in-h", 90); }, run: async (p) => {
+  dcf: { url: "/dcf-calculator", prep: async (p) => { await toId(p, "dcf-in-h", 90); }, run: async (p) => {
     await cap(p, 1, "Change an assumption", "Here: growth for the first five years"); const b = p.locator(".dcf-sl-box input").nth(1); await hit(p, b, { click: true, wait: 400 }); await p.keyboard.press("Control+A"); await p.keyboard.type("16", { delay: 160 }); await sleep(1800);
     await cap(p, 2, "The intrinsic value updates at once"); await hit(p, ".dcf-live", { click: false, wait: 2600 });
     await cap(p, 3, "Pick a margin of safety"); await hit(p, '.dcf-chips button:has-text("High")', { wait: 1800 });

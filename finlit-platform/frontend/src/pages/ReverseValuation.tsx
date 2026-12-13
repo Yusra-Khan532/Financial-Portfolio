@@ -295,10 +295,10 @@ export function ReverseValuationPage() {
 
   return (
     <>
-      <PageHeader wrap plan="gold" title="Reverse valuation" art="report" links={["/dcf", "/outlook", "/stocks"]} learn={false}
+      <PageHeader wrap plan="gold" title="Reverse valuation" art="report" links={["/dcf-calculator", "/outlook", "/stocks"]} learn={false}
         description="The growth, margin, exit multiple or return today's price assumes. It describes; it does not predict." />
       <div className="wrap rv">
-        <nav className="rv-tools" aria-label="Valuation tools"><span>Valuation tools</span><Link to="/dcf">DCF valuation</Link><Link to="/reverse-valuation" aria-current="page" className="on">Reverse valuation</Link><Link to="/compare">Compare companies</Link></nav>
+        <nav className="rv-tools" aria-label="Valuation tools"><span>Valuation tools</span><Link to="/dcf-calculator">DCF valuation</Link><Link to="/reverse-valuation" aria-current="page" className="on">Reverse valuation</Link><Link to="/compare">Compare companies</Link></nav>
         <Gate tier="gold" title="Reverse valuation" points={["Solve for the growth, margin, exit multiple or return a price assumes", "Miss scenarios and a growth × margin grid", "Every assumption on screen"]}>
           <SectionNav company={!!(inputs && hist)} solved={!!solvedInputs} why={out?.why ?? (problems.length ? "Fix the assumptions to see this section." : "Shown once today's price can be solved.")} />
           <section className={"card rv-co" + (c ? " has-co" : "")} aria-label="Choose a company">

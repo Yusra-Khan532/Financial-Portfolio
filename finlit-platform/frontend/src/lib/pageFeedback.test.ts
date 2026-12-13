@@ -8,7 +8,7 @@ describe("pageNameFor", () => {
   it("names pages the way the menus do, and company, fund and report pages by what they are", () => {
     expect(pageNameFor("/")).toBe("Home");
     expect(pageNameFor("/advanced-score-screener")).toBe("Advanced stock screener");
-    expect(pageNameFor("/dcf")).toBe("DCF valuation calculator");
+    expect(pageNameFor("/dcf-calculator")).toBe("DCF valuation calculator");
     expect(pageNameFor("/stocks/RELIANCE")).toBe("Company report");
     expect(pageNameFor("/stocks/RELIANCE/")).toBe("Company report");
     expect(pageNameFor("/prism/TCS")).toBe("Prism report");
@@ -38,8 +38,8 @@ describe("pageTag", () => {
     expect(pageTag("/brand-new", null, doc("Brand new tool | FinLit", "A new tool"), 390).pageName).toBe("A new tool");
     expect(pageTag("/brand-new", null, doc("Brand new tool | FinLit", ""), 390).pageName).toBe("Brand new tool");
     expect(pageTag("/brand-new", null, doc("", ""), 800).pageName).toBe("/brand-new");
-    expect(pageTag("/dcf", null, doc("", ""), 800).context.screen).toBe("tablet");
-    expect(pageTag("dcf//", null, null, 1200).page).toBe("/dcf");
+    expect(pageTag("/dcf-calculator", null, doc("", ""), 800).context.screen).toBe("tablet");
+    expect(pageTag("dcf-calculator//", null, null, 1200).page).toBe("/dcf-calculator");
   });
 });
 

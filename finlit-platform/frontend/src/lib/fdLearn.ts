@@ -25,7 +25,7 @@ export function tiles(own: { alerts: number | null; companies: number | null; te
     { icon: "bell", name: "Alerts", href: "/alerts", line: own.alerts == null ? "Price, score and filing alerts" : own.alerts === 0 ? "None set by you yet" : `${n0(own.alerts)} set by you` },
     { icon: "filter", name: "Screener", href: "/screener", line: own.companies ? `Narrow ${n0(own.companies)} companies` : "Narrow every listed company" },
     { icon: "shield", name: "Stress Lab", href: "/research/stress-lab", line: "Crude, rupee and rate shocks" },
-    { icon: "calculator", name: "DCF calculator", href: "/dcf", line: "Value from your assumptions" },
+    { icon: "calculator", name: "DCF calculator", href: "/dcf-calculator", line: "Value from your assumptions" },
     { icon: "compare", name: "Compare companies", href: "/compare", line: "Side by side" },
     { icon: "book", name: "Glossary", href: "/glossary", line: own.terms ? `${n0(own.terms)} terms in plain words` : "Terms in plain words" },
   ];

@@ -44,7 +44,7 @@ FAKE = ["/stocks/ZZNOTREAL", "/funds/999999999", "/funds/zz-made-up", "/glossary
 # One representative address per page type; the sitemap sample adds more of each.
 PAGES = ["/", "/about", "/contact", "/plans", "/stocks/TCS", "/stocks/RELIANCE", "/stocks/HDFCBANK", "/companies", "/glossary",
          "/glossary/return-on-capital-employed-roce", "/funds", "/screener", "/compare", "/sectors", "/sector-rotation", "/results",
-         "/ipo", "/macro", "/fii-dii", "/superinvestors", "/etfs", "/dcf", "/dcf-calculator", "/sip-calculator", "/xirr-calculator",
+         "/ipo", "/macro", "/fii-dii", "/superinvestors", "/etfs", "/dcf-calculator", "/sip-calculator", "/xirr-calculator",
          "/sharpe-ratio-calculator", "/eps-calculator", "/calculators", "/learn", "/news", "/news/journal", "/blog", "/world/sources",
          "/world/methodology", "/methodology", "/legal/privacy", "/legal/terms", "/legal/disclosures", "/status", "/research",
          "/sectors/rotation", "/sectors/finance", "/sectors/information-technology", "/etfs/NIFTYBEES", "/etfs/GOLDBEES", "/superinvestors/rekha-jhunjhunwala",

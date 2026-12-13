@@ -83,7 +83,7 @@ describe("the Tools button's list", () => {
     expect(l.map((t) => t.label)).not.toContain("FinLit Prism");   // the company's Prism report is already there
     expect(l.map((t) => t.label)).not.toContain("Compare companies");
     expect(l[0].to).toBe("/compare?c=RELIANCE");
-    expect(l[2].to).toBe("/dcf?sym=RELIANCE");
+    expect(l[2].to).toBe("/dcf-calculator?sym=RELIANCE");
   });
   it("elsewhere: the fixed tools in a fixed order, without the page you are on", () => {
     expect(toolsList("/").map((t) => t.label)).toEqual(["Stock screener", "Compare companies", "FinLit Prism", "Sector Pulse", "IPO", "SIP calculator", "Alerts"]);

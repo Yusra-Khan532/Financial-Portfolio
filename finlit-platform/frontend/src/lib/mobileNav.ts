@@ -25,7 +25,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/discover", label: "Themes" },
     { to: "/funds", label: "Mutual funds", also: ["/fund-score-screener", "/methodology/mf-score"] },
     { to: "/etfs", label: "ETFs" },
-    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/timeline", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/premium/report", "/premium"] },
+    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/timeline", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf-calculator", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/premium/report", "/premium"] },
   ],
   folio: [
     { to: "/watchlist", label: "Watchlist" },
@@ -93,7 +93,7 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
     return [
       { to: `/compare?c=${encodeURIComponent(s)}`, label: `Compare ${s}`, icon: "compare" },
       { to: `/prism/${encodeURIComponent(s)}`, label: `Prism report: ${s}`, icon: "prism" },
-      { to: `/dcf?sym=${encodeURIComponent(s)}`, label: `DCF value of ${s}`, icon: "rupee" },
+      { to: `/dcf-calculator?sym=${encodeURIComponent(s)}`, label: `DCF value of ${s}`, icon: "rupee" },
       { to: `/research/stress-lab/${encodeURIComponent(s)}`, label: `Stress Lab: ${s}`, icon: "gauge" },
       { to: `/alerts?symbol=${encodeURIComponent(s)}`, label: `Set an alert on ${s}`, icon: "bell" },
     ];

@@ -38,10 +38,10 @@ describe("PageHeader", () => {
     expect(container.querySelector(".ph-solo")).not.toBeNull();
   });
   it("takes quick-link names and addresses from the site map, and drops links the site does not have", () => {
-    wrap(<PageHeader title="T" links={["/screener", { to: "/advanced-score-screener", primary: true }, "/query-builder", "/no-such-page", "/dcf", "/news"]} />);
+    wrap(<PageHeader title="T" links={["/screener", { to: "/advanced-score-screener", primary: true }, "/query-builder", "/no-such-page", "/dcf-calculator", "/news"]} />);
     const nav = screen.getByRole("navigation", { name: "Related pages" });
     const links = within(nav).getAllByRole("link");
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/screener", "/advanced-score-screener", "/query-builder", "/dcf"]);   // 4 at most, the unknown one gone
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/screener", "/advanced-score-screener", "/query-builder", "/dcf-calculator"]);   // 4 at most, the unknown one gone
     expect(links.map((a) => a.textContent)).toEqual(["Stock screener→", "Advanced screener→", "Query builder→", "DCF calculator→"]);
     // task #310: every quick link is the shared second button; the one marked primary is no longer a gold pill
     for (const a of links) expect(a.className).toContain("ui-btn ui-btn--secondary ui-btn--sm");
@@ -97,7 +97,7 @@ describe("page header helpers", () => {
     expect(resolveLink("/nope")).toBeNull();
     expect(resolveLink("/stocks/ABC")).toBeNull();   // a company page needs a label from the caller
     expect(resolveLink({ to: "/stocks/ABC", label: "Company report" })?.label).toBe("Company report");
-    expect(resolveLinks(["/screener", "/macro", "/ipo", "/news", "/dcf"])).toHaveLength(4);
+    expect(resolveLinks(["/screener", "/macro", "/ipo", "/news", "/dcf-calculator"])).toHaveLength(4);
   });
   it("tells real values from placeholders", () => {
     for (const v of ["1", 0, "₹ 5 cr", "12%"]) expect(realValue(v)).toBe(true);

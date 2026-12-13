@@ -38,7 +38,7 @@ export function OutlookIndexPage() {
   useDocTitle("Profit and revenue forecasting", "Revenue and net profit estimates for a listed company over the next 1, 3 or 5 years, from its own reported history and its sector's.");
   return (
     <>
-      <PageHeader wrap plan="gold" title="Profit and revenue forecasting" art="chart" links={["/research", "/compare", "/dcf"]}
+      <PageHeader wrap plan="gold" title="Profit and revenue forecasting" art="chart" links={["/research", "/compare", "/dcf-calculator"]}
         description="Revenue and profit by year, with a 1-, 3- or 5-year estimate from past growth; not a prediction." />
       <div className="wrap ol"><OutlookPicker intro /></div>
     </>
@@ -273,7 +273,7 @@ export function OutlookPage() {
 
   return (
     <div className="olv">
-      <PageHeader wrap plan="gold" className="ph-compact" title="Profit and revenue forecasting" art="chart" links={[{ to: `/stocks/${encodeURIComponent(sym)}`, label: "Company report" }, "/outlook", "/dcf"]}
+      <PageHeader wrap plan="gold" className="ph-compact" title="Profit and revenue forecasting" art="chart" links={[{ to: `/stocks/${encodeURIComponent(sym)}`, label: "Company report" }, "/outlook", "/dcf-calculator"]}
         description={<>{d?.name ? <><b>{d.name}</b> <span className="mono faint">{sym}</span> · </> : <><span className="mono">{sym}</span> · </>}Estimates from the company's own history and its sector.</>} />
       <div className="wrap ol">
         <OutlookPicker current={sym} layout="split" />

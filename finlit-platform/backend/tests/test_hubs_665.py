@@ -82,7 +82,7 @@ def test_the_calculators_say_they_run_in_the_browser_and_only_the_free_ones_say_
         assert app["url"] == f"{BASE}/{p}" and app["name"] == seo.PUBLIC[p].h1 and app["applicationCategory"] == "FinanceApplication"
         assert app["isAccessibleForFree"] is free and ("offers" in app) == free, p
         assert "aggregateRating" not in app and "review" not in app          # FinLit collects no ratings; none is made up
-    assert seo.CALCULATORS["dcf"] is False                                  # frontend/src/pages/Dcf.tsx: PageHeader plan="gold", the calculator in a Gold Gate
+    assert seo.CALCULATORS["dcf-calculator"] is False                                  # frontend/src/pages/Dcf.tsx: PageHeader plan="gold", the calculator in a Gold Gate
     free_pages = {"sip-calculator": "SipCalculator.tsx", "xirr-calculator": "XirrCalculator.tsx", "eps-calculator": "EpsCalculator.tsx",
                   "sharpe-ratio-calculator": "RiskRatioCalculators.tsx", "sortino-ratio-calculator": "RiskRatioCalculators.tsx"}
     for p, f in free_pages.items():

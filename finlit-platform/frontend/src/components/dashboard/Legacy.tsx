@@ -127,7 +127,7 @@ export function DcfW() {
       <h2 id="dsh-dcf">DCF calculator</h2>
       <p className="dsh-p">Work out the value per share, the margin-of-safety price, and what today's price implies.</p>
       {n > 0 && <><div className="dsh-lh">Your saved scenarios · {n}</div><div className="dsh-lines">{list.map((s) => <Link key={s.name} to={dcfLink(s)} className="dsh-ipo"><b>{s.name}</b><span>{s.symbol ?? "Your own inputs"}</span></Link>)}</div></>}
-      <Link className="dsh-link foot" to="/dcf">Open the DCF calculator →</Link>
+      <Link className="dsh-link foot" to="/dcf-calculator">Open the DCF calculator →</Link>
     </section>
   );
 }
@@ -137,5 +137,5 @@ const dcfLink = (s: SavedDcf) => {
   if (i.midYear) sp.set("mid", "1");
   if (i.tvMethod === "exit") { sp.set("tv", "exit"); if (i.exitMultiple != null) sp.set("xm", String(i.exitMultiple)); }
   if (s.symbol) sp.set("sym", s.symbol);
-  return "/dcf?" + sp.toString();
+  return "/dcf-calculator?" + sp.toString();
 };
