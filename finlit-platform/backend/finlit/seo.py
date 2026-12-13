@@ -1003,7 +1003,35 @@ def render_term(base: str, term_id: str) -> Optional[Rendered]:
           {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": meaning, "url": f"{base}/glossary/{term_id}",
            "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "FinLit Glossary", "url": base + "/glossary"}}]
     paras = [meaning] + ([f"Why it matters: {t['why']}"] if t.get("why") else []) + ([f"How to use it: {t['how']}"] if t.get("how") else []) + ([f"Formula: {t['formula']}"] if t.get("formula") else [])
-    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"), _body(t["term"], paras + [TERM_NOTE], [("All glossary terms", "/glossary")] + NAV[:5]), "index", title)
+    paras += [f"How FinLit measures it: {t['finlit']}"] if t.get("finlit") else []     # task #665: the parts the term's card shows people, for crawlers too
+    lead, used = _term_parts(t)
+    if lead:   # the note still ends the term's own text (task #687)
+        lead += f"<p>{_e(TERM_NOTE)}</p>"
+    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
+                    _body(t["term"], paras + ([] if lead else [TERM_NOTE]), [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
+
+
+TERM_EXAMPLE_NOTE = "Made-up round numbers, not a real company."   # the same words as the card (frontend/src/p1/gloss/GlossParts.tsx, EXAMPLE_NOTE)
+TERM_COMPANY = "TCS"   # a "Company report" place opens the company a reader opened last; a crawler has none, so the card's own fallback
+
+
+def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
+    """Task #665: a term card's "Where to find it on FinLit" and "Worked example" (task #621) as crawler text, in the card's words.
+    Returns the HTML and the addresses it links to (so the shared links do not repeat them)."""
+    out, used = "", []
+    if t.get("where"):
+        items = []
+        for w in t["where"]:
+            href = w["href"].replace("{company}", TERM_COMPANY)
+            text = (f"type <code>{_e(w['code'])}</code> to {_e(re.sub(r'^type it to ', '', w['text']))}" if w.get("code") else _e(w["text"]))
+            link = f"Open {TERM_COMPANY}" if "{company}" in w["href"] else "Open"
+            items.append(f'<li><b>{_e(w["label"])}:</b> {text} <a href="{_e(href)}">{link}</a></li>')
+            used.append(href)
+        out += "<h2>Where to find it on FinLit</h2><ul>" + "".join(items) + "</ul>"
+    if t.get("example"):
+        out += ("<h2>Worked example</h2><ol>" + "".join(f"<li>{_e(x.replace('**', ''))}</li>" for x in t["example"]) + "</ol>"
+                f"<p>{_e(TERM_EXAMPLE_NOTE)}</p>")
+    return out, tuple(used)
 
 
 JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "
