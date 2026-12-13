@@ -19,7 +19,7 @@
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | After task #685 is live | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
-| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026 for LinkedIn, Instagram and the checks. **Resume: the steps that need your sign-in** (X, YouTube, Facebook, Crunchbase, Topmate, AlternativeTo) | 30 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel and the checks (Facebook and Topmate skipped by the founder). **Finish: Crunchbase submit, AlternativeTo, Search Console for X and YouTube** | 15 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
 | P11 | Community threads to answer (find only) | Any time | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 | 20 min |
@@ -262,24 +262,25 @@ FINAL REPORT (paste-ready, plain text):
 
 **Run after code stage S1**, which adds the new social banners. S1 shipped on 13 Dec 2026 (workspace task #661): the four banners, the new share picture and step 12's preview check are live. A banner link that says "not found" is still skipped automatically.
 
-*To resume (13 Dec 2026, after the first run):* LinkedIn, Instagram and the read-only checks are done. What is left needs the founder's own sign-in: X was signed in to a personal account, Facebook and WhatsApp Web were signed out, Crunchbase, Topmate and AlternativeTo ask for a login, and the browser assistant does not create accounts (it stopped at YouTube's "Create channel"). Paste this block first, then the whole prompt below it (it carries the identity and the texts).
+*To finish (13 Dec 2026, after the resume at about 09:10 IST):* the resume made the YouTube channel (https://www.youtube.com/@FinlitVentures) and brought X onto the new identity; the founder skipped Facebook (no FinLit account) and Topmate. Left: Crunchbase's edit waits to be submitted (its short description allows 140 characters, so it gets a 135-character version of the short bio; it has no Instagram or YouTube link fields), AlternativeTo's status, and Search Console's platform properties: X now that FinLit's account is signed in, and YouTube, where only a personal channel was listed (a brand channel shows once it is the active channel in YouTube). X also shows a birth date publicly; it is hidden, not changed. Paste this block first, then the whole prompt below it.
 
 ```
-RESUME: Steps 1 (LinkedIn), 3 (Instagram), 9 (listings), 10 (Brave), 11 (Google) and 12 (LinkedIn Post Inspector) are finished; do not redo them. Steps 8 (Trustpilot) and 12's WhatsApp part are skipped. Do only the steps below, in this order. Before each one, wait until I say I have signed in; never sign in, create an account or type a password yourself, and never post anything. End with the short FINAL REPORT of this block, not the longer one at the end of the prompt below.
-A. X (step 2): I sign in to @FinLitVentures (not a personal account). First check that the account shown is @FinLitVentures; if it is not, stop this step. Its picture is already the new mark. Change the header banner, the name, the short bio, the location and the website as in step 2. It already has posts: do not draft or post anything.
-B. YOUTUBE (step 4): the "Create channel" form may still be open (name FinLit, handle @finlitventures). I click "Create channel" myself, or tell you I chose not to. If the channel is made, fill it as in step 4, adding two more links: "Instagram" https://www.instagram.com/finlit.ventures/ and "X" https://x.com/FinLitVentures . Then add it to Search Console as in step 4.
-C. FACEBOOK (step 5): after I sign in, search Facebook for "FinLit Ventures" and "finlitventures". Record any Page that already exists (its address, name and picture). Create the Page as in step 5 only if none exists and I say "yes".
-D. CRUNCHBASE (step 6): after I sign in, upload the profile picture. Replace the short description with the SHORT BIO: the page now says "8,500+ funds", and FinLit has 1,727 fund pages, so the text says 1,700+. Make the long description exactly the LONG DESCRIPTION: it now starts with "What you can do on FinLit:". Add the links: website, X https://x.com/FinLitVentures , Instagram https://www.instagram.com/finlit.ventures/ , and YouTube if B made a channel. Show me the edit; submit it after my "yes".
-E. TOPMATE (step 13): after I sign in, make the edit shown in step 13 and save it after my "yes". Change nothing else.
-F. ALTERNATIVETO (step 7): after I sign in, open my submissions or account page. Record what happened to the FinLit listing submitted on 27 Nov 2026: pending, rejected (with the reason shown) or not found. Record only; do not submit again.
+FINISH: Everything else in this prompt is done; do not redo it. Do only the steps below, in this order. Before each one, wait until I say I have signed in; never sign in, create an account or type a password yourself, and never post anything. End with the short FINAL REPORT of this block, not the longer one at the end of the prompt below.
+A. CRUNCHBASE: the edit with the new picture, the LONG DESCRIPTION and the X link is still open (if not, fill it again as in step 6). Put this in the short description (135 characters; Crunchbase allows 140):
+Indian stock and mutual fund research platform: 5,800+ companies and 1,700+ funds explained from filings, in plain English. Not advice.
+Leave the Instagram and YouTube links out (Crunchbase has no fields for them). Show me the whole edit; submit it after my "yes".
+B. ALTERNATIVETO (step 7): after I sign in, open my submissions or account page. Record what happened to the FinLit listing submitted on 27 Nov 2026: pending, rejected (with the reason shown) or not found. Record only; do not submit again.
+C. X BIRTH DATE: on https://x.com/FinLitVentures open Edit profile > Birth date. Do not change the date. Set who can see the month and day, and who can see the year, to "Only you". Show me; save after my "yes".
+D. SEARCH CONSOLE PLATFORM PROPERTIES (https://search.google.com/search-console , property menu > Add property). Never add a personal account or channel.
+   1. X: choose X and connect @FinLitVentures (signed in now). Record whether it was added.
+   2. YouTube: first, on YouTube, click the picture at the top right > Switch account, and pick the FinLit channel (@FinlitVentures). Then in Search Console choose Add property > YouTube. If "FinLit" is listed, add it. If only a personal channel is listed, cancel and record that.
 
-FINAL REPORT (paste-ready), one line each with the real URL or "not done" and why:
-X (account checked; header, name, bio, location, website):
-YouTube (channel URL; Search Console property added?):
-Facebook (existing Page found or created; URL):
-Crunchbase (picture, short and long description, links; submitted for review?):
-Topmate (edited?):
+FINAL REPORT (paste-ready), one line each:
+Crunchbase (submitted? any review message):
 AlternativeTo (status of the 27 Nov submission):
+X birth date hidden (yes/no):
+Search Console X property (added? its name):
+Search Console YouTube property (added? which channels were listed):
 Anything unexpected:
 ```
 
