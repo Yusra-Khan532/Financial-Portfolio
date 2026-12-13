@@ -1,5 +1,5 @@
 // The prebuilt screen in the address: which screen is open and which of its options are on. Choosing, toggling and clearing push history entries, so back and forward work.
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import { orderGroups, presetParams, readPresetUrl, resolveChips, usePresetList, type Preset, type PresetGroup, type PresetTab } from "../../../lib/presets";
 
@@ -13,7 +13,16 @@ export function usePresetRoute(tab: PresetTab = "advanced") {
   const choose = (id: string) => setParams((prev) => presetParams(prev, id, null, null));
   const setChips = (next: string[]) => setParams((prev) => presetParams(prev, url.preset, next, preset));
   const toggleChip = (id: string) => setChips(chips.includes(id) ? chips.filter((c) => c !== id) : [...chips, id]);
-  const clear = () => setParams((prev) => presetParams(prev, null, null, null));
+  // task #659 (A1): the bare address opens Top rated's first list, so "Clear screen" (and "Back to all filters") say ?all=1 to show every company
+  const clear = () => setParams((prev) => { const n = presetParams(prev, null, null, null); n.set("all", "1"); return n; });
   return { tab, id: url.preset, preset, chips, groups, list, choose, toggleChip, clear };
 }
 export type PresetRoute = ReturnType<typeof usePresetRoute>;
+
+/** Task #659 (A1): the page opens on Top rated with its first list open. Only the bare address does this: ?all=1 (Back to all filters, Clear screen)
+ *  and any other address keep the page they name. The first list is the first group's first card that can be opened. */
+export function useOpenFirstList(route: PresetRoute) {
+  const [params, setParams] = useSearchParams();
+  const bare = [...params.keys()].length === 0, first = route.groups[0]?.presets.find((p) => p.status !== "blocked" && !p.locked && p.count !== 0) ?? null;   // ScreensStrip's firstList
+  useEffect(() => { if (!route.id && bare && first) setParams((prev) => presetParams(prev, first.id, null, null), { replace: true }); }, [route.id, bare, first, setParams]);
+}

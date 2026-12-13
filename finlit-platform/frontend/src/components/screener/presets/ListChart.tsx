@@ -12,7 +12,7 @@ import type { PresetRow } from "../../../lib/presets";
 import { chartToMark } from "../chartPanelParts";
 import { RankMark, restLine } from "./RankMark";
 import { useFeature } from "../../../lib/features";
-import { P1ListChart } from "../../../p1/listchart/ListChartP1";
+import { P1ListChart, type ListFigure } from "../../../p1/listchart/ListChartP1";
 
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -26,8 +26,9 @@ export function ListChart(props: Parameters<typeof ListChartLive>[0]) {
 function ListChartLive({ rows, pick, onPick, toPanel, figure, listDay = null, first = 0, count, topCount }: {
   /** task #504 (S13): the page's offset (page 2 starts at 26), the screen's count and how many lead it (a Top 10 screen) */ first?: number; count?: number; topCount?: number | null;
   rows: PresetRow[]; pick: string | null; onPick: (symbol: string) => void; toPanel: (r: PresetRow) => PanelRow; /** the list's day (the screen's asOf) */ listDay?: string | null;
-  /** the screen's own first figure: its label and how to show a row's value */ figure: { label: string; show: (r: PresetRow) => React.ReactNode } | null }) {
-  const list = useRef<HTMLUListElement>(null);
+  /** the screen's own number (task #659, D20: the key column, its note and a short second line) */ figure: ListFigure | null }) {
+  const list = useRef<HTMLUListElement>(null), [sheet, setSheet] = useState<string | null>(null);
+  const tap = (sym: string) => { onPick(sym); if (phoneWidth()) setSheet(sym); };     // task #659 (D22): on a phone the list comes first; a tap opens the chart in a sheet
   const [ends, setEnds] = useState<Record<string, string>>({});
   const onChartEnd = useCallback((sym: string, day: string) => setEnds((e) => (e[sym] === day ? e : { ...e, [sym]: day })), []);
   const cur = rows.find((r) => r.symbol === pick) ?? rows[0];
@@ -49,17 +50,23 @@ function ListChartLive({ rows, pick, onPick, toPanel, figure, listDay = null, fi
           const rest = !top && i > 0 && rows.slice(0, i).every((x) => x.top === true);
           const cls = [on && "is-on", top && "is-top", rest && "psx-lc-rest"].filter(Boolean).join(" ") || undefined;
           return (
-            <li key={r.symbol} role="option" aria-selected={on} className={cls} onClick={() => onPick(r.symbol)} data-sep={rest ? restLine(topCount ?? i, count ?? rows.length) : undefined}
+            <li key={r.symbol} role="option" aria-selected={on} className={cls} onClick={() => tap(r.symbol)} data-sep={rest ? restLine(topCount ?? i, count ?? rows.length) : undefined}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(r.symbol); } }} tabIndex={on ? 0 : -1}>
               <RankMark rank={rank} top={top} />
               <CoLogo symbol={r.symbol} name={r.name} size={22} />
               <span className="psx-lc-n"><b>{titleOf(r as never)}</b><small>{(r.sector as string) || ""}</small></span>
               <span className="psx-lc-p">{price != null ? nf(price, 2) : MINUS}{chg != null && <small className={chg >= 0 ? "up" : "down"}>{signed(chg)}</small>}{chg == null && typeof r.ret_1d_note === "string" && <small title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}</span>   {/* task #394: a blank day change says why */}
-              {figure && <span className="psx-lc-f"><small>{figure.label}</small>{figure.show(r)}</span>}
+              {figure && <span className="psx-lc-f"><small title={figure.about}>{figure.label}</small>{figure.show(r)}{(() => { const t = figure.line2?.(r); return t ? <small className="fl-k2">{t}</small> : null; })()}</span>}
               {mark && <span className="psx-lc-mk"><span>{mark}</span></span>}
             </li>);
         })}
       </ul>
       <ChartPanel key={cur.symbol} row={toPanel(cur)} onClose={() => undefined} onStep={step} inline onChartEnd={onChartEnd} />
+      {sheet && (() => { const r = rows.find((x) => x.symbol === sheet); if (!r) return null;
+        const go = (dir: 1 | -1) => { const i = rows.findIndex((x) => x.symbol === sheet), n = rows[i + dir]; if (n) { onPick(n.symbol); setSheet(n.symbol); } };
+        return <ChartPanel key={"sheet-" + r.symbol} row={toPanel(r)} onClose={() => setSheet(null)} onStep={go} />; })()}
     </div>);
 }
+
+/** A phone-width screen (the list + chart stacks below 760 px). */
+export const phoneWidth = (): boolean => { try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 760px)").matches; } catch { return false; } };

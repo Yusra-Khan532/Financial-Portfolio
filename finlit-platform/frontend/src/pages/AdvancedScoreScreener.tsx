@@ -9,7 +9,7 @@ import { ColumnsMenu, PRICE_COL_COUNT, PriceCells, PriceHeads, usePriceColumns }
 import { ScreensStrip, closeDay } from "../components/screener/presets/ScreensStrip";
 import { GroupTip, PRISM_TIP } from "../components/screener/GroupTip";
 import { PresetPage } from "../components/screener/presets/PresetPage";
-import { usePresetRoute } from "../components/screener/presets/usePresetRoute";
+import { useOpenFirstList, usePresetRoute } from "../components/screener/presets/usePresetRoute";
 import { useDocTitle } from "../lib/title";
 import { useFeature } from "../lib/features";
 import { useUI } from "../lib/ui";
@@ -59,6 +59,7 @@ function Advanced() {
 
   const dateLine = headerDateLine(screenerDateLine(dates.data?.prismAsOf, dates.data?.pricesAt), dates.data?.pricesAt, techAsOf, route.list.data?.asOf);
 
+  useOpenFirstList(route);
   if (route.id) return <PresetPage route={route} />;      // the four Prism views are server screens in the strip now (14 Nov N-35)
 
   return (

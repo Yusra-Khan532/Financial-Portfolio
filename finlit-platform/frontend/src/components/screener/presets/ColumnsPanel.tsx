@@ -7,15 +7,18 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PHONE_SHEET } from "../GroupTip";
+import { useOutside } from "../../../lib/outside";
 import "../../../styles/screener555.css";
 
 export type ColItem = { id: string; label: string; say: string; checked: boolean; /** the list's own column: ticked and greyed */ own?: boolean; set: (on: boolean) => void };
 export type ColSection = { title: string; items: ColItem[] };
 
-export const PANEL_FOOT = "Your choice stays in every list, and for your next visit.";
+export const PANEL_FOOT = "Your choice stays with this screen, and for your next visit.";   // task #659 (C18): columns are kept per screen
+export const RESET_WORDS = "Reset to this screen’s columns";
 export const OWN_SAY = "This list’s own column";
 
-export function ColumnsButton({ sections, added }: { sections: ColSection[]; /** how many columns the reader has added ("2 added") */ added: number }) {
+export function ColumnsButton({ sections, added, onReset, changed = false }: { sections: ColSection[]; /** how many columns the reader has added ("2 added") */ added: number;
+  /** task #659 (C18): back to the screen's own columns, and whether the reader changed them */ onReset?: () => void; changed?: boolean }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null), id = useId();
   const close = (focus = true) => { setOpen(false); if (focus) btn.current?.focus(); };
@@ -33,16 +36,16 @@ export function ColumnsButton({ sections, added }: { sections: ColSection[]; /**
   useEffect(() => {
     if (!open) return;
     panel.current?.querySelector<HTMLInputElement>("input:not(:disabled)")?.focus();
-    const away = (e: Event) => { const t = e.target as Node; if (panel.current?.contains(t) || btn.current?.contains(t)) return; close(false); };
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
     const move = (e: Event) => { if (e.target instanceof Node && panel.current?.contains(e.target)) return; place(); };
-    document.addEventListener("mousedown", away, true); document.addEventListener("touchstart", away, true); document.addEventListener("keydown", key, true);
+    document.addEventListener("keydown", key, true);
     window.addEventListener("scroll", move, true); window.addEventListener("resize", move);
     return () => {
-      document.removeEventListener("mousedown", away, true); document.removeEventListener("touchstart", away, true); document.removeEventListener("keydown", key, true);
+      document.removeEventListener("keydown", key, true);
       window.removeEventListener("scroll", move, true); window.removeEventListener("resize", move);
     };
   }, [open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useOutside(open, [panel, btn], () => close(false));      // task #659 (B8)
   return (
     <span className="psx3-dd fl-cpw">
       <button ref={btn} type="button" className={"psx3-ddb" + (added ? " is-on" : "")} aria-expanded={open} aria-haspopup="dialog" aria-controls={open ? id : undefined}
@@ -60,7 +63,8 @@ export function ColumnsButton({ sections, added }: { sections: ColSection[]; /**
                     <span><b>{it.label}</b><small>{it.own ? OWN_SAY : it.say}</small></span></label>))}
               </div>))}
           </div>
-          <p className="fl-cp-foot">{PANEL_FOOT}</p>
+          <p className="fl-cp-foot">{PANEL_FOOT}{onReset && <button type="button" className="fl-cp-reset" disabled={!changed} onClick={onReset}>{RESET_WORDS}</button>}
+            {onReset && !changed && <small className="fl-cp-why">These are this screen’s own columns.</small>}</p>
         </div>, document.body)}
     </span>);
 }

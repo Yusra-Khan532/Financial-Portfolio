@@ -17,6 +17,7 @@ import { pulseWord } from "../../../lib/pulseWords";
 import { CORNER_WORD } from "../../../lib/rotation";
 import "../../../styles/screens243.css";
 import { useScreenTable } from "./screenTable";
+import { useOutside } from "../../../lib/outside";
 import { SortTh } from "../../SortTh";
 import { sortRows, nextSort, type SortState, type SortVal } from "../../../lib/tableSort";
 import { afterDot, capFirst } from "../../../lib/dots";
@@ -51,11 +52,7 @@ export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: 
   const cur = asOn ?? latest?.date ?? null, past = !!asOn && asOn !== latest?.date;
   const pickable = (s: HistorySession) => s.saved !== false;
   useEffect(() => { if (open) { const i = Math.max(0, sessions.findIndex((s) => s.date === cur)); setAct(i); box.current?.focus({ preventScroll: true }); } }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!open) return;
-    const out = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false); };
-    document.addEventListener("mousedown", out); return () => document.removeEventListener("mousedown", out);
-  }, [open]);
+  useOutside(open, [box, btn], () => setOpen(false));          // task #659 (B8): a press outside the list and its button closes it
   const choose = (s: HistorySession) => { if (!pickable(s)) return; setAsOn(s.date === latest?.date ? null : s.date); setOpen(false); btn.current?.focus(); };
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") { e.preventDefault(); setOpen(false); btn.current?.focus(); return; }
@@ -102,12 +99,12 @@ export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: 
 export function Dropdown({ label, on, children, wide }: { label: ReactNode; on: boolean; children: ReactNode; wide?: boolean }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null), pid = useId();
+  useOutside(open, [panel, btn], () => setOpen(false));        // task #659 (B8): a press outside the menu and its button closes it; inside keeps it open
   useEffect(() => {
     if (!open) return;
-    const out = (e: MouseEvent) => { if (!panel.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false); };
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
-    document.addEventListener("mousedown", out); document.addEventListener("keydown", key);
-    return () => { document.removeEventListener("mousedown", out); document.removeEventListener("keydown", key); };
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("keydown", key); };
   }, [open]);
   return (
     <span className="psx3-dd">
@@ -210,17 +207,22 @@ export function IndustryBoard({ board, on, onPick }: { board: BoardChip[]; on: s
 /** P6: shows only with a selection. */
 export function SelectionBar({ n, maxCompare, onCompare, onWatch, onClear }: { n: number; maxCompare: number; onCompare: () => void; onWatch: () => void; onClear: () => void }) {
   if (!n) return null;
+  const why = compareWhy(n, maxCompare);        // task #659 (B10): a button that is off says why in the page, not only on hover
   return (
     <div className="psx3-sel" role="toolbar" aria-label="Selected companies">
       <b aria-live="polite">{nf(n, 0)} selected</b>
-      <button type="button" disabled={n < 2 || n > maxCompare} onClick={onCompare} title={n > maxCompare ? `Your plan compares up to ${maxCompare} companies` : n < 2 ? "Select 2 or more to compare" : undefined}>Compare</button>
+      <button type="button" disabled={!!why} onClick={onCompare} title={why ?? undefined} aria-describedby={why ? "psx3-selwhy" : undefined}>Compare</button>
+      {why && <small id="psx3-selwhy" className="psx3-selwhy">{why}</small>}
       <button type="button" onClick={onWatch}>Add to watchlist</button>
       <button type="button" onClick={onClear}>Clear</button>
     </div>);
 }
 
+export const compareWhy = (n: number, max: number): string | null => (n > max ? `Your plan compares up to ${max} companies` : n < 2 ? "Select 2 or more to compare" : null);
+
 /** P10: the whole list, every column, over the full window. Esc, the bar's button or the toolbar button close it; the page scroll is held while it is open. */
-export function ExpandLayer({ title, line, onClose, children }: { title: string; line: string; onClose: () => void; children: ReactNode }) {
+/** Task #659 (C19): one pinned header block (the bar and the table's heading rows stay at the top while the rows scroll), all rows, an "Every column" switch. */
+export function ExpandLayer({ title, line, onClose, children, every }: { title: string; line: string; onClose: () => void; children: ReactNode; every?: { on: boolean; set: (on: boolean) => void } }) {
   const close = useRef<HTMLButtonElement>(null), body = useRef<HTMLDivElement>(null);
   useScreenTable(body, ".psx3-xbody");          // task #504 (S15): the same depth cues and long headings as the page's table box
   useEffect(() => {
@@ -232,6 +234,7 @@ export function ExpandLayer({ title, line, onClose, children }: { title: string;
   return (
     <div className="psx3-x" role="dialog" aria-modal="true" aria-label={`${title}: full table`}>
       <div className="psx3-xbar"><b>{title}</b><span>{line}</span>
+        {every && <label className="fl-every"><input type="checkbox" role="switch" checked={every.on} onChange={(e) => every.set(e.target.checked)} /> Every column</label>}
         <button ref={close} type="button" className="btn" onClick={onClose}>Close full table ✕</button></div>
       <div ref={body} className="psx3-xbody">{children}</div>
     </div>);

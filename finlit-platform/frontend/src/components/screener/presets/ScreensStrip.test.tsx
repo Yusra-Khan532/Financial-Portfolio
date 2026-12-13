@@ -62,7 +62,7 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     expect(document.body.textContent).not.toMatch(/Trend|New highs|Featured/);
   });
 
-  it("R3, task #542 (items 9 and 46) and #555 (A2): each card is its name and a pill; no count line, Top 10 tag, crown or 'N pass'; the featured cards are framed in gold", async () => {
+  it("R3, task #542 (items 9 and 46) and #555 (A2): each card is its name and a pill; no count line, Top 10 tag or crown; 'NN pass' on the card's one line (task #659, A5); the featured cards are framed in gold", async () => {
     mount();
     fireEvent.click(await screen.findByRole("tab", { name: /Top rated/ }));
     const top = (await screen.findByText("Top 10 large caps")).closest("button")!;
@@ -72,8 +72,10 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     const pill = top.querySelector(".rms-go.fl-cta")!;
     expect(pill.getAttribute("aria-hidden")).toBe("true");
     expect([...pill.children].map((c) => [c.className, c.textContent])).toEqual([["fl-cta-o", "Open list"], ["fl-cta-s", "Showing"], ["fl-cta-a", "→"]]);
+    // task #659 (A5): the card is its title, then one line with "NN pass" and what a click does
     const both = screen.getByText("Strong on both").closest("button")!;
-    expect(both.textContent).not.toMatch(/companies|pass/);
+    expect(both.querySelector(".fl-cline .fl-pass")!.textContent).toMatch(/^\d+ pass$/);
+    expect(both.textContent).not.toMatch(/companies/);
     fireEvent.click(screen.getByRole("tab", { name: /Momentum/ }));
     expect(screen.getByText("Momentum leaders").closest("button")!.querySelector(".fl-cta-o")!.textContent).toBe("Open list");
     fireEvent.click(screen.getByRole("tab", { name: /Safety/ }));

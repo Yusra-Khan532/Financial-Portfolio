@@ -31,7 +31,8 @@ export function useHoverOpen(open: boolean, doOpen: () => void, doClose: () => v
     /** The i's click: a note the hover (or the keyboard) opened is pinned open; otherwise `toggle` runs (open, or close a pinned one). */
     click: (toggle: () => void) => {
       cancel();
-      if (open && hovered.current && !pinned.current) { pinned.current = true; hovered.current = false; return; }
+      // task #659: `hovered` alone, not `open`: a click that comes in the same moment as the hover that opened the note still sees open as false
+      if (hovered.current && !pinned.current) { pinned.current = true; hovered.current = false; return; }
       if (!open) pinned.current = true;          // opened by a click or a tap: it stays until a second click, Escape or a click outside
       toggle();
     },

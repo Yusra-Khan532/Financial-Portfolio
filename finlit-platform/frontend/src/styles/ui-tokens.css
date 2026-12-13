@@ -386,6 +386,9 @@
    its name, so colour is never the only signal: Strengths #39B77C, Weaknesses #DB7D4F, Opportunities #8FD9B5, Threats #E8B65C. --ui-swot-ink is the dark
    ink drawn on them (5:1 or better on all four). Used only by src/swot/swot.css. */
 :root { --ui-swot-s: #39B77C; --ui-swot-w: #DB7D4F; --ui-swot-o: #8FD9B5; --ui-swot-t: #E8B65C; --ui-swot-ink: #10231A; }
+/* Task #659 (advanced-screener update): the colours of src/styles/adv659.css. The result verdict badge uses the Results page's colours
+   (presets.json verdict colours, word for word); the others are the range check's red and the pillars' fold gold. */
+:root { --ui-a659-a12e26: #a12e26; --ui-a659-f2a0a6: #f2a0a6; --ui-a659-7a5b16: #7a5b16; --ui-a659-0c4f2b: #0c4f2b; --ui-a659-cdeeda: #cdeeda; --ui-a659-0f6b3a: #0f6b3a; --ui-a659-e1f2e7: #e1f2e7; --ui-a659-1c1a15: #1c1a15; --ui-a659-efe8d7: #efe8d7; --ui-a659-8a5200: #8a5200; --ui-a659-fcefd2: #fcefd2; --ui-a659-fbe4e4: #fbe4e4; --ui-a659-70111b: #70111b; --ui-a659-f8d0d2: #f8d0d2; --ui-a659-9fe3bb: #9fe3bb; --ui-a659-7fd8a6: #7fd8a6; --ui-a659-e9e1cf: #e9e1cf; --ui-a659-ffb3b9: #ffb3b9; --ui-a659-rgba1: rgba(46, 125, 87, .32); --ui-a659-rgba2: rgba(46, 125, 87, .2); --ui-a659-rgba3: rgba(233, 225, 207, .12); --ui-a659-rgba4: rgba(233, 185, 73, .16); --ui-a659-rgba5: rgba(217, 114, 124, .18); --ui-a659-rgba6: rgba(160, 30, 45, .3); --ui-a659-rgba7: rgba(0, 0, 0, .25); }
 /* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
    Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

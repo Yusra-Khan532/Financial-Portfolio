@@ -1,0 +1,109 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const asked: string[] = [];
+const added: string[] = [], opts: Record<string, unknown>[] = [], lines: string[] = [];
+let withOHL = true;
+vi.mock("lightweight-charts", () => {
+  const mk = () => ({ setData: vi.fn(), createPriceLine: vi.fn(), attachPrimitive: vi.fn(), applyOptions: vi.fn(), priceToCoordinate: vi.fn(), coordinateToPrice: vi.fn() });
+  return {
+    CandlestickSeries: "candles", BarSeries: "bars", HistogramSeries: "volume", LineSeries: "line", ColorType: { Solid: "solid" }, CrosshairMode: { Normal: 0 }, LineStyle: { Dashed: 2 }, PriceScaleMode: { Normal: 0, Logarithmic: 1, Percentage: 2 }, createSeriesMarkers: vi.fn(),
+    createChart: (_el: unknown, o: Record<string, unknown>) => { opts.push(o); return { addSeries: (k: string, so?: { color?: string }) => { added.push(k); if (so?.color) lines.push(so.color); return mk(); }, panes: () => [{ setStretchFactor: vi.fn() }, { setStretchFactor: vi.fn() }], priceScale: () => ({ applyOptions: vi.fn() }), timeScale: () => ({ fitContent: vi.fn(), setVisibleLogicalRange: vi.fn(), timeToCoordinate: vi.fn() }), subscribeCrosshairMove: vi.fn(), subscribeClick: vi.fn(), applyOptions: vi.fn(), remove: vi.fn() }; },
+  };
+});
+vi.mock("../../lib/ui", () => ({ useThemeKey: () => "light", useUI: () => ({ has: (t: string) => t === "silver" }) }));   // Silver: no company score (task #283: FinLit Prism comes with Gold)
+vi.mock("../../lib/api", () => ({
+  apiGet: () => Promise.reject(new Error("offline")),
+  useSummary: () => sumRes,
+  useSection: () => peersRes,
+  usePrice: (_s: string, range: string) => { asked.push(range); return priceFor(range); },
+}));
+const sumRes = ({ data: { score: { overall: 71.4, band: { key: "healthy", label: "Healthy" }, pillars: [{ key: "q", label: "Quality", score: 80, band: { key: "strong", label: "Strong" } }] } } });
+const peersRes = { data: { symbols: ["BBB", "CCC"] } };
+const cache = new Map<string, unknown>();
+function priceFor(range: string) {
+  const key = range + withOHL; if (cache.has(key)) return cache.get(key);
+  const r = ({ isLoading: false, isError: false, refetch: vi.fn(), data: { range, grain: range === "5Y" ? "weekly" : "daily", series: {
+    t: ["2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06"], ...(withOHL ? { o: [10, 11, 12, 13, 14], h: [12, 13, 14, 15, 16], l: [9, 10, 11, 12, 13] } : {}), c: [11, 12, 13, 14, 15], v: [100, 200, 300, 400, 500],
+    ema9: [11, 11, 12, 13, 14], ema20: [10, 10, 11, 12, 13], ema50: [null, 11, 12, 12, 13], ema200: [null, null, 11, 11, 12] } } }); cache.set(key, r); return r;
+}
+import { ChartPanel, RANGES, askRange, lastThreeMonths } from "./ChartPanel";
+import { menuInside } from "./chartMenuFit";
+
+// Task #659 (PAGE-CHANGES E24): the company chart's menus open inside the chart area; a 3M range between 1M and 6M (cut from the 6M answer); Measure kept.
+const show = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><ChartPanel row={{ symbol: "AAA", name: "Alpha Ltd", sector: "IT" }} onClose={vi.fn()} onStep={vi.fn()} /></MemoryRouter></QueryClientProvider>);
+const rect = (left: number, top: number, w: number, h: number) => ({ left, top, right: left + w, bottom: top + h, width: w, height: h, x: left, y: top, toJSON: () => ({}) }) as DOMRect;
+const realRect = Element.prototype.getBoundingClientRect;
+afterEach(() => { cleanup(); Element.prototype.getBoundingClientRect = realRect; });
+beforeEach(() => { asked.length = 0; added.length = 0; withOHL = true; sessionStorage.clear(); localStorage.clear(); });
+
+describe("E24 (a): menus open inside the chart area", () => {
+  it("menuInside keeps the menu within the area: pulled down from a toolbar above it, pulled left from the right edge, its height capped", () => {
+    const area = { left: 0, top: 100, right: 600, bottom: 460 };
+    expect(menuInside({ left: 500, top: 50, right: 600, bottom: 82 }, area, { w: 250, h: 300 })).toEqual({ left: -158, top: 58, maxHeight: 344 });
+    const at = menuInside({ left: 40, top: 120, right: 140, bottom: 150 }, area, { w: 250, h: 200 });
+    expect(at).toEqual({ left: 0, top: 34, maxHeight: 298 });
+    // whatever the start, the menu's box ends inside the area
+    for (const m of [{ left: 0, top: 0, right: 90, bottom: 30 }, { left: 560, top: 440, right: 600, bottom: 470 }]) {
+      const p = menuInside(m, area, { w: 250, h: 300 }), l = m.left + p.left, t = m.top + p.top;
+      expect(l).toBeGreaterThanOrEqual(area.left); expect(l + 250).toBeLessThanOrEqual(area.right);
+      expect(t).toBeGreaterThanOrEqual(area.top); expect(t + p.maxHeight).toBeLessThanOrEqual(area.bottom);
+    }
+  });
+  it("on the panel: Indicators and Compare are placed inside the chart area when they open", () => {
+    Element.prototype.getBoundingClientRect = function (this: Element) {
+      if (this.classList.contains("cp-c")) return rect(0, 120, 600, 360);
+      if (this.classList.contains("cp-menu")) return rect(420, 60, 110, 32);
+      return rect(0, 0, 0, 0);
+    };
+    show();
+    fireEvent.click(screen.getByRole("button", { name: /^Indicators/ }));
+    const pop = screen.getByRole("group", { name: "Indicators" });
+    expect(pop.className).toContain("cp-pop-in");
+    expect(60 + parseFloat(pop.style.top)).toBeGreaterThanOrEqual(120);
+    expect(parseFloat(pop.style.maxHeight)).toBeLessThanOrEqual(360);
+    fireEvent.click(screen.getByRole("button", { name: /^Compare/ }));
+    const cmp = screen.getByRole("group", { name: "Compare" });
+    expect(cmp.className).toContain("cp-pop-in");
+    expect(60 + parseFloat(cmp.style.top)).toBeGreaterThanOrEqual(120);
+  });
+  it("a press inside a menu keeps it open; a press outside closes it", () => {
+    show();
+    fireEvent.click(screen.getByRole("button", { name: /^Indicators/ }));
+    fireEvent.pointerDown(screen.getByRole("group", { name: "Indicators" }).querySelector("input")!);
+    expect(screen.queryByRole("group", { name: "Indicators" })).toBeTruthy();
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("group", { name: "Indicators" })).toBeNull();
+  });
+});
+
+describe("E24 (b): a 3M range", () => {
+  it("the ranges are 1M, 3M, 6M, 1Y, 3Y, 5Y, MAX; 3M asks for the 6M answer and draws its last three months", () => {
+    expect([...RANGES]).toEqual(["1M", "3M", "6M", "1Y", "3Y", "5Y", "MAX"]);
+    expect([askRange("3M"), askRange("1M"), askRange("1Y")]).toEqual(["6M", "1M", "1Y"]);
+    show();
+    expect([...screen.getByRole("group", { name: "Range" }).querySelectorAll("button")].map((b) => b.textContent)).toEqual(["1M", "3M", "6M", "1Y", "3Y", "5Y", "MAX"]);
+    asked.length = 0;
+    fireEvent.click(screen.getByRole("button", { name: "3M" }));
+    expect(screen.getByRole("button", { name: "3M" }).getAttribute("aria-pressed")).toBe("true");
+    expect(asked).toContain("6M");
+    expect(asked).not.toContain("3M");
+  });
+  it("lastThreeMonths cuts the 6M answer to its last three months", () => {
+    const bars = ["2026-06-12", "2026-09-10", "2026-09-11", "2026-11-30", "2026-12-11"].map((t) => ({ t }));
+    expect(lastThreeMonths(bars).map((b) => b.t)).toEqual(["2026-09-11", "2026-11-30", "2026-12-11"]);
+    expect(lastThreeMonths([])).toEqual([]);
+  });
+});
+
+describe("E24 (c): Measure", () => {
+  it("still asks for the start point", () => {
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Measure" }));
+    expect(screen.getByRole("button", { name: "Measure" }).getAttribute("aria-pressed")).toBe("true");
+    expect(document.body.textContent).toContain("Click the start point");
+  });
+});

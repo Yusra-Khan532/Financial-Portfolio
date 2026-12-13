@@ -37,6 +37,9 @@ export function GroupTip({ name, text }: { name: string; text: string }) {
       if (window.innerWidth <= PHONE_SHEET) { n.classList.add("is-sheet"); n.style.cssText = ""; return; }
       const r = anchor(b, label), w = Math.min(300, window.innerWidth - 24);
       n.style.cssText = `left:${Math.round(Math.min(Math.max(12, r.left - 14), window.innerWidth - w - 12))}px;top:${Math.round(r.bottom + 8)}px;width:${w}px`;
+      // task #659 (09-ph1): near the bottom of the window it opens above the (i), or as low as still fits, never past the edge
+      const h = n.getBoundingClientRect().height, vh = window.innerHeight;
+      if (r.bottom + 8 + h > vh - 8) n.style.top = `${Math.round(r.top - 8 - h >= 8 ? r.top - 8 - h : Math.max(8, vh - 8 - h))}px`;
     };
     place();
     // the browser may scroll the (i) into view as it takes the focus, and the sticky header copy follows the table's sideways scroll: neither is the
