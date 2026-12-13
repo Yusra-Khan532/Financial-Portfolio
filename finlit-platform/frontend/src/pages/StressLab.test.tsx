@@ -152,13 +152,14 @@ describe("Stress Lab page", () => {
     openAt("/research/stress-lab/ASIANPAINT");
     await waitFor(() => expect(shadow()?.getElementById("peerbox")).toBeTruthy());
     const input = shadow()!.querySelector<HTMLInputElement>("#peerbox input[type=search]")!;
-    // until the list of covered companies has arrived the box offers everything: keep typing until it has filtered
+    // until the list of covered companies has arrived the box offers everything: keep typing until it has filtered.
+    // 5 s is only a ceiling: the default 1 s ran out on a loaded CI runner before the list arrived (task #691, 13 Dec 2026).
     await waitFor(() => {
       input.value = "bank"; input.dispatchEvent(new Event("input", { bubbles: true }));
       expect(shadow()!.querySelector("#peerbox [data-go=PIDILITIND]")).toBeTruthy();
       expect(shadow()!.querySelector("#peerbox [data-go=HDFCBANK]")).toBeNull();
       expect(shadow()!.querySelector("#peerbox [data-go=IDFCFIRSTB]")).toBeNull();
-    });
+    }, { timeout: 5000 });
   });
   it("a symbol that is not a company says so, with one way on (A6)", async () => {
     st.status = 404; st.bodyStatus = "unknown_symbol"; st.body = "We could not find a listed company with that symbol."; open();
