@@ -2,6 +2,7 @@
 // Pure data and small functions (no React). Wording: the rating describes financial health from filings and prices; never advice.
 import type { Row } from "./screener";
 import { FUND_PART_NAME } from "./prismNames";
+import { MINUS } from "./format";
 
 export type PrismLabel = "STRONG" | "HEALTHY" | "AVERAGE" | "WEAK" | "POOR" | "NOT RATED";
 export const PRISM_LABELS: PrismLabel[] = ["STRONG", "HEALTHY", "AVERAGE", "WEAK", "POOR", "NOT RATED"];
@@ -32,8 +33,12 @@ export const PRISM_TREND: { col: "prism_st_score" | "prism_lt_score"; key: "st" 
 ];
 /** Where a -100..+100 trend reading sits on a 0..100 scale (-100 at 0, 0 at 50, +100 at 100); null stays null (never drawn as a value). */
 export const trendPos = (v: number | null | undefined): number | null => (v == null ? null : Math.max(0, Math.min(100, (v + 100) / 2)));
-/** A trend reading with its sign: "+34", "-12", "0". */
-export const trendText = (v: number | null | undefined): string => (v == null ? "—" : `${v > 0 ? "+" : ""}${Math.round(v)}`);
+/** A trend reading with its sign: "+34", "−12", "0" (task #660 K: the minus sign, never a hyphen; the sign follows the shown whole number). */
+export const trendText = (v: number | null | undefined): string => {
+  if (v == null) return "—";
+  const r = Math.round(v);
+  return r > 0 ? `+${r}` : r < 0 ? `${MINUS}${-r}` : "0";
+};
 export const PRISM_NAMES: Record<PrismRangeKey, string> = { z: "Total Fundamental Score", zf: `Prism ${FUND_PART_NAME}`, zv: "Prism Valuation", zq: "Prism Quality", zr: "Prism Risk" };
 export const PRISM_RANGE_KEYS: PrismRangeKey[] = ["z", "zf", "zv", "zq", "zr"];
 export const prismRangeValue = (r: Row, k: PrismRangeKey): number | null | undefined =>

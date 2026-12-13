@@ -72,6 +72,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   | Accounts | `auth/` |
   | Community | `forum.py`, `page_feedback.py` |
   | MCP server | `mcp/` (21 tools; `get_bulk_block_deals` also feeds Ask FinLit AI); its official MCP Registry entry `com.finlitventures/finlit` is `deploy/mcp-registry/server.json` (how to publish a new version: that folder's README), with the domain proof `frontend/public/.well-known/mcp-registry-auth` (task #678) |
+  | ChatGPT plugin package (OpenAI's plugin directory, task #678) | `deploy/openai-plugin/` (manifest, connector entry, two skills, `build.sh`; checked by `test_openai_plugin_678.py`) |
   | Bulk & block deals | `deals.py` (NSE files, the `deals` job, the duplicate rule, follow notifications), `dealsapi.py` (`/api/deals*`, `/api/me/deal-follows`); page `/ipo?view=deals` (`pages/Deals.tsx`, `lib/deals.ts`); docs/DEALS.md |
   | Sentiment of news and filings | `sentiment.py`, `filing_text.py` (jobs `news-sentiment`, `filing-text`); docs/SENTIMENT-MODEL.md (v1.0 and v1.1) |
   | Other tools | `stress/`, `outlook/`, `earnings/`, `company_brief/` |

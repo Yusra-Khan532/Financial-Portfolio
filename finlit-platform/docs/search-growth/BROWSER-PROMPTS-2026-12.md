@@ -417,6 +417,19 @@ PART A2: Claude's connector directory only. My developer has made https://finlit
 FINAL REPORT (paste-ready): connection passed yes/no (or the error word for word); slug used; categories chosen; the three self-test lines; the 6 policy statements; submitted yes/no and the status shown.
 ```
 
+*Part B (OpenAI's plugin directory), from 13 Dec 2026:* OpenAI takes a plugin as a ZIP file, and shows its domain-check token only after the upload. Claude Code built the file (`deploy/openai-plugin/`, task #678) and sends it to you as `finlit-openai-plugin-1.0.0.zip`: save it on your computer first. Part B uploads it and brings back the token. Part C, after the token is live on the site, verifies the domain, runs the review checks and submits. Parts B and C replace step 4 of the first prompt above, which was written before OpenAI's directory took a ZIP file.
+
+```
+PART B: OpenAI's plugin directory (ChatGPT). Same RULES as above. My developer gave me the file finlit-openai-plugin-1.0.0.zip; when the upload asks for a file, tell me and I will pick it myself. Never upload any other file.
+1. Open https://platform.openai.com and go to Plugins. Open the FinLit draft from part A, or choose "Upload new or existing plugin" if there is none. When it asks for the ZIP, stop and wait for me to pick finlit-openai-plugin-1.0.0.zip. Record every message the upload shows (errors and warnings) word for word. If the upload is refused, stop here and report.
+2. Developer identity: record which identities are offered and whether any is verified. Do not start an ID check; if none is verified, record that and go on.
+3. MCPs > Connect: server URL https://finlitventures.com/mcp, authentication none (no sign-in). When the domain verification challenge appears, record the exact address it must be served at and the exact token (a public value; copy it character for character). Do NOT press "Verify Domain" yet.
+4. Check the listing and review details the file filled in: name "FinLit Indian stock data", subtitle "Indian stock and fund data", category Finance, the description, 6 capabilities, 3 example prompts, the website, support, privacy and terms links, 5 positive and 3 negative test cases, release notes. Record any field that is empty, different or flagged, and every field the form still asks for (for example a demo recording link or countries). Do not fill the demo recording link.
+5. Do not submit.
+
+FINAL REPORT (paste-ready): upload accepted yes/no and every message word for word; identities offered and whether verified; the domain check address and the token; fields empty, different or flagged; anything else the form asks for.
+```
+
 ---
 
 ## P7. Chrome Web Store listing on the new logo

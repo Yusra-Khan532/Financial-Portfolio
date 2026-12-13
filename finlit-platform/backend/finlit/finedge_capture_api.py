@@ -60,6 +60,7 @@ async def public_status(request: Request):
                  "daily": daily_report(m.get("daily"))[:7],       # each IST day: real calls and throttles an hour (the morning report)
                  "dailyLimit": {k: (m.get("limit") or {}).get(k) for k in ("at", "status", "day")} if m.get("limit") else None, "lastAnswerAt": rep.get("lastAnswerAt"),
                  "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
+                 "completeness": rep.get("completeness"),   # per endpoint: planned, captured, empty, failed (why), newest fetched_at; `complete`
                  "export": _export_view(ex)})
 
 

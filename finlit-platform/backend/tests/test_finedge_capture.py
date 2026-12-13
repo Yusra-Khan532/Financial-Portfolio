@@ -1156,3 +1156,63 @@ async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching
         sh = await c.get("/api/jobs/data-shadow")
         assert sh.status_code == 200 and {"night", "shadow", "datasets"} <= set(sh.json())
         assert all(d["mode"] in ("finedge", "shadow", "platform", "frozen") and "diffs" not in d for d in sh.json()["datasets"])
+
+
+# ------------------------------------------------------------------------------------------------ nothing missing at the cut-off (13 Dec 2026)
+@pytest.mark.integration
+async def test_the_final_pass_refreshes_what_can_change_once_and_never_unfinishes_a_tier(store):  # noqa: F811
+    await _reset(store)
+    old = fc._row(3, 1, "x:old", "/x", {"from_date": "2019-01-01", "to_date": "2019-12-31"}, "A", meta={"fmt": "date", "from_key": "from_date", "to_key": "to_date"})
+    cur = fc._row(2, 1, "financials:pl:quarterly", "/financials/A", {"statement_type": "c", "statement_code": "pl", "period": "quarterly"}, "A", "c")
+    win = fc._row(5, 1, "daily-quotes", "/daily-quotes/A", {"from": "2018", "to": "2026"}, "A", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
+    waiting = fc._row(5, 2, "daily-quotes", "/daily-quotes/B", {"from": "2018", "to": "2026"}, "B", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, [old, cur, win, waiting])
+        for r in (old, cur, win):
+            await fc.store_answer(conn, r, 200, b'{"rows": [1]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() - interval '5 days' WHERE req_key <> $1", waiting["req_key"])
+        assert await fc.start_final_pass(conn, fc.FINAL_EARLIEST - timedelta(hours=1)) is None        # too early
+        assert await fc.start_final_pass(conn, fc.FINAL_EARLIEST) is None                             # tier 5 still has a request to capture
+        assert await fc.start_final_pass(conn, fc.FINAL_LATEST) == 2                                  # at the latest date in any case: not the 2019 window
+        assert await fc.start_final_pass(conn, fc.FINAL_LATEST) is None                               # once
+        assert set(await fc.tiers_ready(conn)) >= {2}                                                # a re-check never unfinishes a tier
+        picked = {r["endpoint"] for r in await conn.fetch("SELECT endpoint FROM finedge_plan WHERE recheck AND meta ? 'final'")}
+        assert picked == {"financials:pl:quarterly", "daily-quotes"}
+        stats = _stats()
+        for body in (b'{"rows": [1, 2]}', b'{"rows": [1]}'):                                          # one changed (a new quarter), one the same
+            row = await fc._claim(conn)
+            await fc.handle(conn, row, 200, body, TODAY, stats)
+        fp = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_FINAL))
+        assert fp["picked"] == 2 and fp["changed"] + fp["same"] == 2 and fp["changed"] >= 1
+        assert await conn.fetchval("SELECT count(*) FROM finedge_raw WHERE via = 'final'") >= 1
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'ok' AND NOT recheck") == 3
+        comp = await fc.completeness(conn)
+    assert comp["finalPass"]["left"] == 0 and comp["finalPass"]["picked"] == 2
+    assert comp["complete"] is False and comp["pending"] == 1                                         # B's daily quotes still waiting
+
+
+@pytest.mark.integration
+async def test_completeness_names_every_endpoint_and_why_and_turns_complete_only_when_nothing_is_left(store):  # noqa: F811
+    await _reset(store)
+    a = fc._row(4, 1, "company-profile", "/company-profile/A", {}, "A")
+    b = fc._row(5, 1, "daily-quotes", "/daily-quotes/A", {"from": "2012", "to": "2016"}, "A", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
+    c = fc._row(3, 1, "dividend", "/dividend/A", {}, "A")
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, [a, b, c])
+        await fc.store_answer(conn, a, 200, json.dumps({"symbol": "A", "sector": "Banks", "industry": "Private Banks"}).encode(), "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok' WHERE req_key = $1", a["req_key"])
+        await conn.execute("UPDATE finedge_plan SET state = 'empty', reason = $2 WHERE req_key = $1", b["req_key"], fc.BEYOND_HISTORY.format(floor=2018))
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400: bad symbol' WHERE req_key = $1", c["req_key"])
+        comp = await fc.completeness(conn)
+        assert comp["complete"] is False and comp["failed"] == 1 and comp["emptyOutOfRange"] == 1
+        e = comp["endpoints"]
+        assert e["dividend"]["why"]["failed"] == {"HTTP 400: bad symbol": 1} and e["company-profile"]["captured"] == 1
+        assert e["company-profile"]["newestFetchedAt"] and e["daily-quotes"]["complete"] and not e["dividend"]["complete"]
+        assert comp["byTier"]["5"]["empty"] == {"out of range (FinEdge's history does not go back that far)": 1}
+        await conn.execute("UPDATE finedge_plan SET state = 'empty', reason = '404 not found' WHERE req_key = $1", c["req_key"])
+        assert (await fc.completeness(conn))["complete"] is True
+        # coverage: the site's classification search, planned from the held profiles
+        assert await fc.plan_classifications(conn, TODAY) == 2
+        got = {(r["endpoint"], json.loads(r["params"])["value"]) for r in await conn.fetch("SELECT endpoint, params FROM finedge_plan WHERE path = '/stock-search'")}
+        assert got == {("stock-search:sector", "Banks"), ("stock-search:industry", "Private Banks")}
+        assert await fc.plan_classifications(conn, TODAY) == 0                                         # weekly

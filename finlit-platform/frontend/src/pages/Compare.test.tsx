@@ -78,7 +78,7 @@ describe("Compare: Prism's two technical readings (task #123)", () => {
     const rows = [...card.querySelectorAll(".cmp-trend")].map((r) => r.textContent);
     expect(rows).toHaveLength(2);
     expect(rows[0]).toContain("Short term trend"); expect(rows[0]).toContain("+34"); expect(rows[0]).toContain("—");
-    expect(rows[1]).toContain("Long term trend"); expect(rows[1]).toContain("-12"); expect(rows[1]).toContain("+8");
+    expect(rows[1]).toContain("Long term trend"); expect(rows[1]).toContain("−12");   // task #660 K: the minus sign expect(rows[1]).toContain("+8");
     const axes = [...card.querySelectorAll("svg text")].map((t) => t.textContent);
     expect(axes).toEqual(expect.arrayContaining(["Short term", "Long term", "Valuation", "Quality", "Risk"]));
   });
@@ -90,7 +90,7 @@ describe("Compare: Prism's two technical readings (task #123)", () => {
     expect(cards).toHaveLength(2);
     const tech = cards.map((c) => [...c.querySelectorAll(".cc-tech li")].map((li) => li.textContent));
     expect(tech[0][0]).toContain("Short-term technical"); expect(tech[0][0]).toContain("+34");
-    expect(tech[0][1]).toContain("Long-term technical"); expect(tech[0][1]).toContain("-12");
+    expect(tech[0][1]).toContain("Long-term technical"); expect(tech[0][1]).toContain("−12");   // task #660 K: the minus sign
     expect(tech[1][0]).toContain("—"); expect(cards[1].querySelector(".cc-tech li")!.getAttribute("title")).toMatch(/not calculated/);
     expect(cards[0].querySelector(".cc-scores .cc-prism")).toBeTruthy();
   });
