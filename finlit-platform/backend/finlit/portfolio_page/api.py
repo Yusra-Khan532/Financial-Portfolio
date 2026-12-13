@@ -26,7 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ..auth.entitlements import has, in_area, sees_all
 from ..auth.routes import Ctx, fail, ip_of, secure_ctx
 from ..diversification import api as div
-from . import inputs
+from . import inputs, member_cache
 
 log = logging.getLogger("finlit.portfolio_page")
 router = APIRouter(prefix="/api/portfolio")
@@ -60,7 +60,8 @@ class PageIn(BaseModel):
 class RiskIn(PageIn):
     """Task #385 (developer file 33, open item 7): the share names and, optionally, the quantity of each, in the same order (null where a share has none).
     With a quantity for every share, the answer adds `byValue`: the same figures weighted by what is held now. Quantities are used for this answer only:
-    never stored, cached or logged."""
+    never stored, cached or logged. Task #660 A1a: the answer itself (shares in percent and betas, no quantity) is kept for this member for 5 minutes,
+    under an HMAC of the request (member_cache), and cleared when the member's holdings change."""
     qty: Optional[List[Optional[float]]] = None
 
     @field_validator("qty")
@@ -101,6 +102,11 @@ async def _sector_spellings(app) -> Dict[str, str]:
     except Exception:
         pass
     return mapping
+
+
+def _plan_tag(ctx: Ctx) -> str:
+    """The plan part of a member-cache key: an answer kept for one plan is never read for another (task #660 A1a)."""
+    return "all" if sees_all(ctx) else str(ctx.plan)
 
 
 def _compute(prices: Dict[str, Any], index_rows: List[dict], meta: Dict[str, dict], week: str) -> dict:
@@ -161,7 +167,8 @@ async def risk_page(request: Request, body: RiskIn, ctx: Ctx = Depends(member_ct
     """Risk analytics by company size (task #183 W8): each share against its own size index (Nifty 50, Midcap 150, Smallcap 250, Microcap 250) from index closes, the
     size-weighted, blended and Nifty 50 betas, each size against its index, and swing and worst fall over 3 years of Friday closes (the shares and the index
     read the same way, task #385 open item 1). Silver and Gold. Task #385 (open item 7): with a quantity for every share the answer adds `byValue`, the same
-    figures weighted by what is held now (quantity × last stored close); that part is worked out each time and never cached."""
+    figures weighted by what is held now (quantity × last stored close); that part is this member's own, kept for them for 5 minutes and cleared when their
+    holdings change (task #660 A1a, member_cache), never in the shared cache."""
     app = request.app
     allowed, retry = await app.state.limiter.hit("portfolio_page", ip_of(request), 30, 60, fail_open=False)
     if not allowed:
@@ -180,37 +187,47 @@ async def risk_page(request: Request, body: RiskIn, ctx: Ctx = Depends(member_ct
         cached = None
     if cached and not qty:
         return Response(cached, media_type="application/json", headers=NO_STORE)
-    facts = div._facts(await app.state.store.diversification_facts(symbols))
-    known = [s for s in symbols if s in facts]
-    classes = await app.state.store.classifications(known) if known else {}
-    index_rows: Dict[str, Any] = {}
-    for code in dict.fromkeys([c for c, _n in risk_sizes.SIZE_INDEX.values()] + list(risk_sizes.COMPARE)):   # task #274: also the "Compare with" indices (Nifty 500)
-        raw = await _cached(app, f"idx:px:{code}", 6 * 3600, lambda c=code: _fetch_levels(app, c))
-        index_rows[code] = shape_levels(raw, 5)["rows"] if raw else []
-    if not index_rows.get("NIF50"):
-        raise fail(502, "provider_unavailable", "NIFTY 50 prices are not available right now, so the risk figures cannot be worked out. Please try again in a moment.")
-    missing = [name for code, name in risk_sizes.SIZE_INDEX.values() if not index_rows.get(code)]
-    prices = await div._prices(app, known) if known else {}
-    sizes = {s: risk_sizes.size_of(float(facts[s]["mcap"]) if facts[s].get("mcap") else None) for s in known}
-    sectors = {s: (classes.get(s.upper()) or {}).get("macro_sector") or facts[s].get("sector") or None for s in known}
-    if cached:
-        out = jsonx.loads(cached)
-    else:
-        out = await asyncio.to_thread(risk_sizes.build, prices, index_rows, sizes, sectors)
-        out.update({"week": week, "unknown": [s for s in symbols if s not in facts], "missingIndex": missing})
-        try:
-            await redis.set(key, jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), ex=CACHE_SECONDS)
-        except Exception:
-            pass
-    if qty:
-        # by what is held now: every priced share needs a quantity, as the score's own rule (score.weights_of); otherwise the page stays on equal amounts
-        priced = [s for s in known if prices.get(s) and prices[s].get("c")]
-        values = {s: float(qty[s]) * float(prices[s]["c"][-1]) for s in priced if s in qty and prices[s]["c"][-1]}
-        out = {**out, "noQuantity": [s for s in priced if s not in values]}
-        if priced and len(values) == len(priced):
-            by_value = await asyncio.to_thread(risk_sizes.build, prices, index_rows, sizes, sectors, values)
-            out["byValue"] = {**by_value, "week": week, "unknown": out.get("unknown", []), "missingIndex": missing}
-    return Response(jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    mkey = None
+    if qty:   # task #660 A1a: the by-value answer is this member's own: kept 5 minutes for these exact holdings (member_cache: never the quantities themselves)
+        mkey = await member_cache.key_for(redis, app.state.settings.secret_key, "risk", str(ctx.user_id), _plan_tag(ctx), week, body.model_dump_json().encode())
+
+    async def work() -> "tuple[bytes, bool]":
+        """The answer (also run behind a kept by-value answer by member_cache to refresh it)."""
+        cached_now = cached
+        facts = div._facts(await app.state.store.diversification_facts(symbols))
+        known = [s for s in symbols if s in facts]
+        classes = await app.state.store.classifications(known) if known else {}
+        index_rows: Dict[str, Any] = {}
+        for code in dict.fromkeys([c for c, _n in risk_sizes.SIZE_INDEX.values()] + list(risk_sizes.COMPARE)):   # task #274: also the "Compare with" indices (Nifty 500)
+            raw = await _cached(app, f"idx:px:{code}", 6 * 3600, lambda c=code: _fetch_levels(app, c))
+            index_rows[code] = shape_levels(raw, 5)["rows"] if raw else []
+        if not index_rows.get("NIF50"):
+            raise fail(502, "provider_unavailable", "NIFTY 50 prices are not available right now, so the risk figures cannot be worked out. Please try again in a moment.")
+        missing = [name for code, name in risk_sizes.SIZE_INDEX.values() if not index_rows.get(code)]
+        prices = await div._prices(app, known) if known else {}
+        sizes = {s: risk_sizes.size_of(float(facts[s]["mcap"]) if facts[s].get("mcap") else None) for s in known}
+        sectors = {s: (classes.get(s.upper()) or {}).get("macro_sector") or facts[s].get("sector") or None for s in known}
+        if cached_now:
+            out = jsonx.loads(cached_now)
+        else:
+            out = await asyncio.to_thread(risk_sizes.build, prices, index_rows, sizes, sectors)
+            out.update({"week": week, "unknown": [s for s in symbols if s not in facts], "missingIndex": missing})
+            try:
+                await redis.set(key, jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), ex=CACHE_SECONDS)
+            except Exception:
+                pass
+        if qty:
+            # by what is held now: every priced share needs a quantity, as the score's own rule (score.weights_of); otherwise the page stays on equal amounts
+            priced = [s for s in known if prices.get(s) and prices[s].get("c")]
+            values = {s: float(qty[s]) * float(prices[s]["c"][-1]) for s in priced if s in qty and prices[s]["c"][-1]}
+            out = {**out, "noQuantity": [s for s in priced if s not in values]}
+            if priced and len(values) == len(priced):
+                by_value = await asyncio.to_thread(risk_sizes.build, prices, index_rows, sizes, sectors, values)
+                out["byValue"] = {**by_value, "week": week, "unknown": out.get("unknown", []), "missingIndex": missing}
+        return jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), True
+
+    payload = await member_cache.answer(redis, mkey, work)
+    return Response(payload, media_type="application/json", headers=NO_STORE)
 
 
 @router.post("/trend")
@@ -306,10 +323,18 @@ async def score_page(request: Request, body: ScoreIn, ctx: Ctx = Depends(member_
     if not allowed:
         return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
+    week = div.unfinished_week(div.now_ist())
+    # task #660 A1a: this member's answer for these exact holdings and choices, kept 5 minutes (member_cache: never the quantities themselves)
+    mkey = await member_cache.key_for(app.state.store.redis, app.state.settings.secret_key, "score", str(ctx.user_id), _plan_tag(ctx), week, body.model_dump_json().encode())
+    payload = await member_cache.answer(app.state.store.redis, mkey, lambda: _score_work(app, body, week))
+    return Response(payload, media_type="application/json", headers=NO_STORE)
+
+
+async def _score_work(app, body: "ScoreIn", week: str) -> "tuple[bytes, bool]":
+    """The score's answer for these holdings and choices (the route's work, also run behind a kept answer by member_cache to refresh it)."""
     from .. import prism_screen
     symbols = [i.symbol for i in body.items]
     qty = {i.symbol: i.qty for i in body.items if i.qty}
-    week = div.unfinished_week(div.now_ist())
     facts = div._facts(await app.state.store.diversification_facts(symbols))
     known = [s for s in symbols if s in facts]
     unknown = [s for s in symbols if s not in facts]
@@ -338,4 +363,4 @@ async def score_page(request: Request, body: ScoreIn, ctx: Ctx = Depends(member_
         log.exception("a reading failed the wording check")
         raise fail(500, "wording_check", "The score could not be worked out for this list. This has been logged.")
     out.update(locked=False, unknown=unknown, noQuantity=[s for s in known if s not in values])
-    return Response(jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    return jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), True
