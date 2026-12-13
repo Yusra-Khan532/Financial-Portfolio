@@ -46,6 +46,7 @@ META_PLAN = "finedge-capture:plan"          # when the plan was last built from 
 META_RECHECK = "finedge-capture:recheck"    # the weekly 1% re-check: when it started and how many came back the same
 META_EXPORT = "finedge-capture:export"      # the last export's manifest
 META_EXPORT_RUN = "finedge-capture:export-run"   # an export in progress (tiers already written), so the export job continues where it stopped
+META_EXPORT_PARTIAL_RUN = "finedge-capture:export-partial-run"   # a partial tier export in progress (13 Dec 2026)
 META_KEY = "finedge-capture:key-refused"   # when FinEdge last refused the key: the job stays quiet for KEY_QUIET, then tries once
 META_LIMIT = "finedge-capture:daily-limit" # owner, 1 Dec 2026: FinEdge said its daily limit is reached: the capture stops at once, alerts, and waits for the next IST day
 META_DAILY = "finedge-capture:daily"       # per IST day: calls, throttles, pauses, runs and working seconds (the morning report: real calls and throttles an hour)
@@ -68,6 +69,17 @@ ANNOUNCEMENTS_RETIRED = ("FinEdge serves announcements in 7-day windows within t
 MAX_THROTTLES = 12                          # a request answered "busy" this many times (3 hours of 15-minute waits) is failed, not waited on for ever
 PART_LINES = 5000                           # an export tier is written in parts of at most this many answers, so a long tier resumes mid-way
 FLOOR_YEAR = 1990
+# FinEdge's earliest "from" year for the daily series (13 Dec 2026). FinEdge answers "HTTP 400: invalid from year" to a daily-quotes or daily-price-ratios
+# request whose `from` is older than the history it serves. Measured on the live capture: all 108,263 failures of tier 5 were that refusal, and their
+# mix (33 failed single years to 34 split windows a company, 108,263 / 111,548 = 0.971) is exactly what the old halving makes when every from year before
+# 2018 is refused (2013 and 2023 give the same ratio, but the site asks from year-6 = 2020 and the stress lab from 2018 every day without a refusal,
+# and the answers per company fit 2018, not 2013). The floor is learned again from FinEdge's own answers every run (learn_from_floors): the highest
+# refused from year + 1, kept only while no older from year was accepted; DAILY_FROM_YEAR is the first guess for an endpoint with no evidence yet.
+DAILY_FROM_YEAR = 2018
+DAILY_ENDPOINTS = ("daily-quotes", "daily-price-ratios")
+FROM_YEAR_TEXT = "invalid from year"
+_FROM_FLOOR: Dict[str, int] = {}           # endpoint -> the earliest from year FinEdge accepts, as learned from its answers (this run)
+BEYOND_HISTORY = "beyond FinEdge's history: FinEdge serves this series from {floor} only (it refuses an older from year with 'invalid from year')"
 # Pace (owner's decision, 29 Nov 2026): 2 calls a second outside Indian market hours, 0.5 a second in them (09:00-16:00 IST on weekdays); after
 # a single throttle in a run, at most 1 a second for the rest of it. Evidence for 2 a second: the results-light job's 0.4 s pause ran without 503s
 # (results.py THROUGHPUT note); what drew 503s there was a burst of ~60 requests at once, so starts are paced and at most MAX_INFLIGHT are in flight.
@@ -88,6 +100,10 @@ from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PCT   # the disk l
 RECHECK_EVERY = timedelta(days=7)
 RECHECK_SHARE = 0.01
 PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
+# 13 Dec 2026: FinEdge stops on 20 Dec 2026 23:59 IST. From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
+# it is, marked partial, so the FinLit Data platform can load what is held; the full export follows when the tier is finished.
+PARTIAL_FROM = datetime(2026, 12, 18, 0, 0, tzinfo=IST)
+PARTIAL_TIERS = (5,)
 EXPORT_DIR = os.getenv("FINEDGE_CAPTURE_EXPORT_DIR", "/data/exports/finedge_capture")
 DUTY_DAY, DUTY_NIGHT = 25 / 30, 50 / 55   # minutes working of every run plus its 5-minute gap
 TIER_NAMES = {0: "market-wide", 1: "shareholding", 2: "statements, segments, notes", 3: "ratios, metrics, dividends, corporate actions",
@@ -278,14 +294,28 @@ def limit_kind(text: str) -> Optional[str]:
     return None
 
 
+def from_floor(endpoint: str) -> Optional[int]:
+    """The earliest from year FinEdge accepts for this endpoint: learned from its answers, else DAILY_FROM_YEAR for the daily series, else None."""
+    if endpoint in _FROM_FLOOR:
+        return _FROM_FLOOR[endpoint]
+    return DAILY_FROM_YEAR if endpoint in DAILY_ENDPOINTS else None
+
+
+def from_year_refused(text: str) -> bool:
+    return FROM_YEAR_TEXT in (text or "").lower()
+
+
 def next_window(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """The next older window of a chain, or None at the floor."""
+    """The next older window of a chain, or None at the floor (the chain's own, or FinEdge's earliest from year for a year-window series)."""
     m, p = row["meta"], dict(row["params"])
     a = int(str(p[m["from_key"]])[:4])
     to = a - 1
-    if to < m.get("floor", FLOOR_YEAR):
+    floor = m.get("floor", FLOOR_YEAR)
+    if m.get("fmt") == "year" and from_floor(row["endpoint"]):
+        floor = max(floor, from_floor(row["endpoint"]) or floor)
+    if to < floor:
         return None
-    params, _ = _year_chain(m["fmt"], m["from_key"], m["to_key"], m["step"], to, m.get("floor", FLOOR_YEAR), m.get("min_days", 7))
+    params, _ = _year_chain(m["fmt"], m["from_key"], m["to_key"], m["step"], to, floor, m.get("min_days", 7))
     p.update(params)
     return _row(row["tier"], row["rank"], row["endpoint"], row["path"], p, row.get("symbol"), row.get("basis"), row.get("volatile", False),
                 {**m, "empties": m.get("empties", 0)})
@@ -773,6 +803,8 @@ async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: dat
             stats["split"] += 1
             return "split"
         # otherwise (a week refused as wider than a week, or a window inside the last year refused as older): the usual handling below
+    if refused and meta.get("fmt") == "year" and fk in row["params"] and tk in row["params"] and from_year_refused(err or body[:300].decode("utf-8", "replace")):
+        return await _from_year(conn, row, status, body, err, stats)
     if refused and (meta.get("split") or meta.get("chain") or meta.get("fallback_chain")):
         more = fallback_chain(row) if meta.get("fallback_chain") else None
         halves = [more] if more else split_window(row)
@@ -814,6 +846,87 @@ async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: dat
     await _finish(conn, row, "failed", status, reason)
     stats["failed"] += 1
     return "failed"
+
+
+def _from_child(row: Dict[str, Any], start: int) -> Dict[str, Any]:
+    """The same request from FinEdge's earliest from year on: one request, never halved, never walked further back."""
+    m = row["meta"] or {}
+    child_meta = {k: v for k, v in m.items() if k not in ("chain", "fallback_chain", "empties", "refusals", "split", "depth", "throttles")}
+    child_meta["fromyear"] = start
+    return _row(row["tier"], row["rank"], row["endpoint"], row["path"], {**row["params"], m["from_key"]: str(start)}, row.get("symbol"), row.get("basis"),
+                row.get("volatile", False), child_meta, parent=row["req_key"])
+
+
+async def _from_year(conn, row: Dict[str, Any], status: int, body: bytes, err: Optional[str], stats: Dict[str, Any]) -> str:
+    """FinEdge refused the window's from year ("invalid from year", 13 Dec 2026): that year is older than the series it serves. The window is asked
+    again once, from FinEdge's earliest from year to the same end (no halving, no older window); a window that ends before that year is empty,
+    beyond FinEdge's history, not a failure. The next run learns the floor from the answers held (learn_from_floors)."""
+    m = row["meta"]
+    a, b = int(str(row["params"][m["from_key"]])[:4]), int(str(row["params"][m["to_key"]])[:4])
+    floor = max(a + 1, from_floor(row["endpoint"]) or a + 1)
+    if status != 200 or body:
+        await store_answer(conn, row, status, body, "capture")
+    if floor > b:
+        await _finish(conn, row, "empty", status, BEYOND_HISTORY.format(floor=floor))
+        stats["empty"] += 1
+        return "empty"
+    await insert_rows(conn, [_from_child(row, floor)])
+    await _finish(conn, row, "split", status, f"HTTP {status}: {_said(err, body, 80)}; asked again from {floor}, FinEdge's earliest year for it")
+    stats["split"] += 1
+    return "split"
+
+
+async def learn_from_floors(conn) -> Dict[str, int]:
+    """Each year-window endpoint's earliest accepted from year, from FinEdge's own answers held in the plan: the highest from year it refused with
+    "invalid from year" BELOW the oldest from year it ever accepted for any company, plus one. So no from year under the floor was ever accepted,
+    and a refusal of a newer year for one company (should FinEdge refuse by company) never moves the floor for all: that request walks on by itself
+    (_from_year). Sets _FROM_FLOOR for the run and returns it."""
+    rows = await conn.fetch(
+        "WITH y AS (SELECT endpoint, (params ->> (meta ->> 'from_key'))::int AS a, state, last_status, reason FROM finedge_plan "
+        "WHERE meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$'), "
+        "acc AS (SELECT endpoint, min(a) AS accepted FROM y WHERE state IN ('ok', 'empty') AND last_status = 200 GROUP BY endpoint) "
+        "SELECT y.endpoint, max(y.a) AS refused, min(acc.accepted) AS accepted FROM y LEFT JOIN acc ON acc.endpoint = y.endpoint "
+        "WHERE y.reason ILIKE '%' || $1 || '%' AND (acc.accepted IS NULL OR y.a < acc.accepted) GROUP BY y.endpoint", FROM_YEAR_TEXT)
+    _FROM_FLOOR.clear()
+    for r in rows:
+        if r["refused"] is not None:
+            _FROM_FLOOR[r["endpoint"]] = int(r["refused"]) + 1
+    return dict(_FROM_FLOOR)
+
+
+async def replan_from_year(conn) -> Dict[str, int]:
+    """Once a run, after learn_from_floors: requests that failed with "invalid from year" (the old code halved such a window down to single years and
+    failed each) and requests still waiting whose window starts before FinEdge's earliest from year are planned again by the rule of _from_year:
+    a window that ends before that year is closed as empty, beyond FinEdge's history (no call); one that reaches into it is asked from that year
+    (one request). Nothing stored is removed: the refusals FinEdge gave stay in finedge_raw. Returns the counts."""
+    out = {"beyond": 0, "reasked": 0}
+    for ep, floor in sorted(_FROM_FLOOR.items()):
+        out["beyond"] += int(await conn.fetchval(
+            "WITH u AS (UPDATE finedge_plan SET state = 'empty', done_at = now(), reason = $3, recheck = false "
+            "WHERE endpoint = $1 AND meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'to_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'to_key'))::int < $2 "
+            "AND ((state = 'failed' AND reason ILIKE '%' || $4 || '%') OR (state = 'pending' AND NOT recheck)) RETURNING 1) SELECT count(*) FROM u",
+            ep, floor, BEYOND_HISTORY.format(floor=floor), FROM_YEAR_TEXT) or 0)
+        rows = await conn.fetch(
+            "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, state FROM finedge_plan "
+            "WHERE endpoint = $1 AND meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$' "
+            "AND (params ->> (meta ->> 'to_key'))::int >= $2 AND ((state = 'failed' AND reason ILIKE '%' || $3 || '%') "
+            "OR (state = 'pending' AND NOT recheck AND (params ->> (meta ->> 'from_key'))::int < $2))", ep, floor, FROM_YEAR_TEXT)
+        for r in rows:
+            d = dict(r)
+            d["params"] = json.loads(d["params"]) if isinstance(d["params"], str) else d["params"]
+            d["meta"] = json.loads(d["meta"]) if isinstance(d["meta"], str) else (d["meta"] or {})
+            a = int(str(d["params"][d["meta"]["from_key"]])[:4])
+            if a >= floor:              # refused although it starts at the learned year: asked once more by itself, the refusal rule then walks on
+                if d["meta"].get("fromyear_retry"):
+                    continue
+                await conn.execute("UPDATE finedge_plan SET state = 'pending', attempts = 0, next_try_at = now(), done_at = NULL, "
+                                   "meta = meta || '{\"fromyear_retry\": 1}'::jsonb WHERE req_key = $1", d["req_key"])
+            else:
+                await insert_rows(conn, [_from_child(d, floor)])
+                await conn.execute("UPDATE finedge_plan SET state = 'split', done_at = coalesce(done_at, now()), recheck = false, reason = $2 WHERE req_key = $1",
+                                   d["req_key"], f"planned again from {floor}, FinEdge's earliest from year for {ep} (it refuses older ones with 'invalid from year')")
+            out["reasked"] += 1
+    return out
 
 
 async def _retry_later(conn, row: Dict[str, Any], reason: str, stats: Dict[str, Any]) -> None:
@@ -1198,6 +1311,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 async with store.pool.acquire() as conn:
                     await give_up_killed(conn)
                     stats["retired"] = await apply_plan_changes(conn, today)
+                    stats["fromYear"] = {"floors": await learn_from_floors(conn), **await replan_from_year(conn)}
                     try:                                  # the verification set first (lane 0); a failure only leaves the tiers' own order
                         stats["verification"] = await mark_verification(conn)
                     except Exception as exc:              # nosec B110 - the order is a preference, never a reason to stop the capture
@@ -1356,12 +1470,49 @@ async def _tier_manifest(conn, tier: int, t: Dict[str, Any], stamp: str) -> Dict
             "notCapturedPlatformMode": not_captured, **await mode_left_at(conn)}
 
 
-async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes) -> Dict[str, Any]:
+async def _write_tier(conn, out: Path, tier: int, t: Dict[str, Any], save, deadline: Optional[float], clock, disk_bytes, prefix: str) -> Optional[Dict[str, Any]]:
+    """Writes the parts of one tier export (`t`, resumable) until it is finished. None when finished, else the stop ({"status": "continues" | "disk"})."""
+    if t.get("max_id") is None:
+        t["max_id"] = int(await conn.fetchval("SELECT coalesce(max(r.id), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier))
+        t["expected"] = int(await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2",
+                                                tier, t["max_id"]))
+    if t["parts"] and not all((out / x["file"]).is_file() for x in t["parts"]):     # the folder was wiped: write the tier again
+        t.update({"parts": [], "lines": 0, "last_id": 0, "finished": False})
+    while not t["finished"]:
+        if deadline and clock() >= deadline:
+            await save()
+            return {"status": "continues", "tier": tier}
+        need = int(await conn.fetchval("SELECT coalesce(sum(length(r.body_gz)), 0) FROM (SELECT r.body_gz FROM finedge_raw r JOIN finedge_plan p "
+                                       "ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT $4) r",
+                                       tier, t["last_id"], t["max_id"], PART_LINES) or 0)
+        d = disk_bytes()
+        if d and (d["used"] + need * 1.2) / d["total"] * 100 >= DISK_STOP_PCT:
+            await save()
+            return {"status": "disk", "tier": tier,
+                    "reason": f"the next part of tier {tier} (about {need / 1e9:.2f} GB) would take the disk past {DISK_STOP_PCT:.0f}%"}
+        name = f"{prefix}{tier}_p{len(t['parts']) + 1:03d}_{t['stamp']}.ndjson.gz"
+        tmp = out / (name + ".part")
+        lines, last, finished = await _write_part(conn, tier, t["last_id"], t["max_id"], tmp, deadline, clock)
+        os.replace(tmp, out / name)
+        t["parts"].append({"file": name, "lines": lines, "sha256": _sha_file(out / name), "bytes": (out / name).stat().st_size})
+        t["lines"] += lines
+        t["last_id"], t["finished"] = last, finished
+        await save()
+    return None
+
+
+def _new_tier_run(tier: int) -> Dict[str, Any]:
+    return {"what": TIER_NAMES.get(tier), "stamp": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), "parts": [], "lines": 0, "last_id": 0, "finished": False}
+
+
+async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes,
+                 partial: Optional[Iterable[int]] = None) -> Dict[str, Any]:
     """Each tier as soon as it has nothing left to capture (tiers_ready), on its own: its gzipped NDJSON parts (at most PART_LINES answers each)
     and manifest_tier<t>_<stamp>.json (files with lines and sha256, lines, expected, finished, countsMatch, source hosts, fetched times,
     finedge_mode_left_at). Lowest tier first. A tier is exported again when it holds answers newer than its last export (at most daily).
     Resumable mid-tier (META_EXPORT_RUN); each tier exports the answers held when it started (its `max_id`), so the counts are exact. Before
-    each part the disk must stay under DISK_STOP_PCT (85%) with it added. Keeps the last EXPORTS_KEPT exports of each tier."""
+    each part the disk must stay under DISK_STOP_PCT (85%) with it added. Keeps the last EXPORTS_KEPT exports of each tier.
+    Then the partial exports (export_partial) of the tiers in `partial`, or due by PARTIAL_FROM (13 Dec 2026)."""
     from .flows import get_meta, set_meta
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -1379,47 +1530,24 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
         todo = sorted({int(x) for x in run} | set(await _due_tiers(conn, summary)))   # lowest tier first, a half-way one included
         for tier in todo:
             key = str(tier)
-            t = run.get(key) or {"what": TIER_NAMES.get(tier), "stamp": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), "parts": [], "lines": 0,
-                                 "last_id": 0, "finished": False}
+            t = run.get(key) or _new_tier_run(tier)
             stamp = t["stamp"]
-            if t.get("max_id") is None:
-                t["max_id"] = int(await conn.fetchval("SELECT coalesce(max(r.id), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier))
-                t["expected"] = int(await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2",
-                                                        tier, t["max_id"]))
-            if t["parts"] and not all((out / x["file"]).is_file() for x in t["parts"]):     # the folder was wiped: write the tier again
-                t.update({"parts": [], "lines": 0, "last_id": 0, "finished": False})
 
             async def save() -> None:
                 run[key] = t
                 await set_meta(conn, META_EXPORT_RUN, run)
 
-            while not t["finished"]:
-                if deadline and clock() >= deadline:
-                    await save()
-                    return {"status": "continues", "tier": tier, "written": written}
-                need = int(await conn.fetchval("SELECT coalesce(sum(length(r.body_gz)), 0) FROM (SELECT r.body_gz FROM finedge_raw r JOIN finedge_plan p "
-                                               "ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT $4) r",
-                                               tier, t["last_id"], t["max_id"], PART_LINES) or 0)
-                d = disk_bytes()
-                if d and (d["used"] + need * 1.2) / d["total"] * 100 >= DISK_STOP_PCT:
-                    await save()
-                    return {"status": "disk", "tier": tier, "written": written,
-                            "reason": f"the next part of tier {tier} (about {need / 1e9:.2f} GB) would take the disk past {DISK_STOP_PCT:.0f}%"}
-                name = f"finedge_tier{tier}_p{len(t['parts']) + 1:03d}_{stamp}.ndjson.gz"
-                tmp = out / (name + ".part")
-                lines, last, finished = await _write_part(conn, tier, t["last_id"], t["max_id"], tmp, deadline, clock)
-                os.replace(tmp, out / name)
-                t["parts"].append({"file": name, "lines": lines, "sha256": _sha_file(out / name), "bytes": (out / name).stat().st_size})
-                t["lines"] += lines
-                t["last_id"], t["finished"] = last, finished
-                await save()
+            stopped = await _write_tier(conn, out, tier, t, save, deadline, clock, disk_bytes, "finedge_tier")
+            if stopped:
+                return {**stopped, "written": written}
             manifest = await _tier_manifest(conn, tier, t, stamp)
             mname = f"manifest_tier{tier}_{stamp}.json"
             (out / (mname + ".part")).write_text(json.dumps(manifest, indent=1))
             os.replace(out / (mname + ".part"), out / mname)
-            summary["tiers"][key] = {"manifest": mname, "created_at": manifest["created_at"], "lines": manifest["lines"], "expected": manifest["expected"],
-                                     "countsMatch": manifest["countsMatch"], "max_id": t["max_id"], "files": [x["file"] for x in manifest["files"]],
-                                     "finedge_mode_left_at": manifest["finedge_mode_left_at"]}
+            summary = await get_meta(conn, META_EXPORT) or summary
+            summary.setdefault("tiers", {})[key] = {"manifest": mname, "created_at": manifest["created_at"], "lines": manifest["lines"],
+                                                    "expected": manifest["expected"], "countsMatch": manifest["countsMatch"], "max_id": t["max_id"],
+                                                    "files": [x["file"] for x in manifest["files"]], "finedge_mode_left_at": manifest["finedge_mode_left_at"]}
             summary.update(created_at=manifest["created_at"], countsMatch=all(v["countsMatch"] for v in summary["tiers"].values()))
             await set_meta(conn, META_EXPORT, summary)
             run.pop(key, None)
@@ -1429,7 +1557,82 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
                 await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_RUN)
             written.append({"tier": tier, "manifest": mname, **{k: manifest[k] for k in ("lines", "expected", "countsMatch", "finedge_mode_left_at")}})
     _prune_exports(out)
+    want = sorted(set(partial or []) | set(await partial_due(store)))
+    for tier in want:
+        left = (deadline - clock()) / 60 if deadline else None
+        if left is not None and left <= 0:
+            return {"status": "continues", "tier": tier, "written": written}
+        res = await export_partial(store, out_dir, tier, max_minutes=left, clock=clock, disk_bytes=disk_bytes)
+        if res.get("written"):
+            written.append(res["written"])
+        elif res.get("status") in ("continues", "disk"):
+            return {**res, "written": written}
     return {"status": "done" if written else "nothing due", "written": written}
+
+
+async def export_partial(store, out_dir: str, tier: int, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes) -> Dict[str, Any]:
+    """A PARTIAL export of a tier still being captured (13 Dec 2026, so the FinLit Data platform can load what is held before FinEdge stops on
+    20 Dec): every answer of the tier held when it starts, as partial_manifest_tier<t>_<stamp>.json and finedge_partial_tier<t>_p<nnn>_<stamp>.ndjson.gz.
+    The manifest says partial: true, complete: false and how many requests were still pending; its counts match the answers it holds. It never
+    replaces, and is never removed by, the full tier export (manifest_tier<t>_...), which follows once the tier has nothing left to capture.
+    Resumable (META_EXPORT_PARTIAL_RUN). The newest partial of each tier is recorded in the export summary under `partial`."""
+    from .flows import get_meta, set_meta
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    deadline = clock() + max_minutes * 60 if max_minutes else None
+    key = str(tier)
+    async with store.pool.acquire() as conn:
+        run = await get_meta(conn, META_EXPORT_PARTIAL_RUN) or {}
+        t = run.get(key) or _new_tier_run(tier)
+
+        async def save() -> None:
+            run[key] = t
+            await set_meta(conn, META_EXPORT_PARTIAL_RUN, run)
+
+        await save()
+        stopped = await _write_tier(conn, out, tier, t, save, deadline, clock, disk_bytes, "finedge_partial_tier")
+        if stopped:
+            return stopped
+        manifest = await _tier_manifest(conn, tier, t, t["stamp"])
+        pending = int((manifest.get("plan") or {}).get("pending", 0))
+        manifest.update(partial=True, complete=False, pendingAtExport=pending,
+                        note=(f"PARTIAL: tier {tier} was still being captured when this was written ({pending} requests pending). It holds every answer "
+                              "of the tier stored at that moment, with matching counts. The full export (manifest_tier" f"{tier}_<stamp>.json) follows "
+                              "once the tier has nothing left to capture and supersedes this one."))
+        mname = f"partial_manifest_tier{tier}_{t['stamp']}.json"
+        (out / (mname + ".part")).write_text(json.dumps(manifest, indent=1))
+        os.replace(out / (mname + ".part"), out / mname)
+        summary = await get_meta(conn, META_EXPORT) or {"tiers": {}}
+        summary.setdefault("partial", {})[key] = {"manifest": mname, "created_at": manifest["created_at"], "lines": manifest["lines"],
+                                                  "expected": manifest["expected"], "countsMatch": manifest["countsMatch"], "max_id": t["max_id"],
+                                                  "pendingAtExport": pending, "partial": True, "files": [x["file"] for x in manifest["files"]]}
+        await set_meta(conn, META_EXPORT, summary)
+        run.pop(key, None)
+        if run:
+            await set_meta(conn, META_EXPORT_PARTIAL_RUN, run)
+        else:
+            await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_PARTIAL_RUN)
+    return {"status": "done", "written": {"tier": tier, "manifest": mname, "partial": True, "pendingAtExport": pending,
+                                          **{k: manifest[k] for k in ("lines", "expected", "countsMatch", "finedge_mode_left_at")}}}
+
+
+async def partial_due(store, now: Optional[datetime] = None) -> List[int]:
+    """Tiers whose partial export is due by itself: a partial export half-way, or, from PARTIAL_FROM on, a tier in PARTIAL_TIERS that still has
+    requests left to capture, holds answers and has no partial export yet (one automatic partial a tier; a later one only by hand, --partial)."""
+    from .flows import get_meta
+    now = now or datetime.now(timezone.utc)
+    async with store.pool.acquire() as conn:
+        run = await get_meta(conn, META_EXPORT_PARTIAL_RUN) or {}
+        due = {int(k) for k in run}
+        if now >= PARTIAL_FROM:
+            summary = await get_meta(conn, META_EXPORT) or {}
+            ready = set(await tiers_ready(conn))
+            for tier in PARTIAL_TIERS:
+                if tier in ready or str(tier) in (summary.get("partial") or {}):
+                    continue
+                if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw w JOIN finedge_plan p ON p.req_key = w.req_key WHERE p.tier = $1)", tier):
+                    due.add(tier)
+    return sorted(due)
 
 
 async def _due_tiers(conn, summary: Dict[str, Any]) -> List[int]:
@@ -1457,7 +1660,9 @@ async def export_due(store) -> bool:
         if run and "done" not in run and "stamp" not in run:
             return True
         summary = await get_meta(conn, META_EXPORT) or {}
-        return bool(await _due_tiers(conn, summary if "tiers" in summary else {"tiers": {}}))
+        if await _due_tiers(conn, summary if "tiers" in summary else {"tiers": {}}):
+            return True
+    return bool(await partial_due(store))
 
 
 async def other_job_running(conn) -> Optional[str]:
