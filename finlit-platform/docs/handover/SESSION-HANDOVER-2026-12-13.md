@@ -61,9 +61,9 @@ Earlier in the same session (also done and recorded): the S0 re-audit and pipeli
 
 ## 5. Work in progress
 
-### Task #712: a POST failed during a zero-downtime deploy (in progress; branch pushed, no pull request yet)
+### Task #712: a POST failed during a zero-downtime deploy (pull request #1602 open, CI running at 11:40 UTC)
 
-**Branch:** `claude/zdt-post-503`, commit `77583067a` (pushed). Tests in it pass locally: `tests/test_ready_1211.py` 9 passed, `deploy/aws/test-handoff.sh` 32 passed.
+**Branch:** `claude/zdt-post-503` (pull request #1602, with the docs). Tests in it pass locally after merging main: the 86 tests that use the ping route (including `tests/test_ready_1211.py`, 9) and `deploy/aws/test-handoff.sh` (32).
 
 **What was measured** (a local Docker engine with the real `deploy.sh`, compose file, Caddyfile and test; Caddy 2.11.9; six probes at about 50 requests a second; Caddy's log streamed to a file):
 
@@ -84,12 +84,12 @@ Earlier in the same session (also done and recorded): the S0 re-audit and pipeli
 - `test-handoff.sh`: the drain order; a broken build never drains app; the low-memory in-place restart drains nothing.
 - The "without a gap" wording for Caddy reloads is corrected in `deploy.sh`.
 
-**Proof loop with the fix** (same set-up, handovers only): at 11:08 UTC, 17 of 50 rounds, 160,373 requests, 0 failed (before the fix: 3 POST failures in about 48 handovers). The loop ran in the old container; if it did not finish, repeat it: a copy of `test-zero-downtime.sh` that, after its first deploy, loops `deploy.sh restart app` under six fast probes (three GET, three POST, 0.02 s apart) and counts failures per round.
+**Proof loop with the fix** (same set-up, handovers only): 34 handovers in a row, 319,548 requests, 0 failed (before the fix: 3 POST failures in about 48 handovers). The local Docker engine then stopped at its 2-hour limit (round 35 failed with "connection refused" at 11:27:31 UTC, the second it stopped; not counted). To repeat it: a copy of `test-zero-downtime.sh` that, after its first deploy, loops `deploy.sh restart app` under six fast probes (three GET, three POST, 0.02 s apart) and counts failures per round.
 
 **Still to do for #712:**
-1. Docs: in `deploy/aws/README.md` (the "Zero-downtime website deploys" bullet) add a "Draining (round 3, 13 Dec 2026, task #712)" sentence with the figures above and replace "without a gap" for the Caddyfile with the known reload gap; add a "Round 3" line to the deploy paragraph in `docs/MONITORING.md`.
-2. Run `bash finlit-platform/deploy/aws/test-zero-downtime.sh` (Docker) several times; all must pass.
-3. Open the pull request (body: the measurement table, the fix, the proof, the tests; nothing on the server changes until the next deploy, no data or setting touched), wait for every check, squash-merge.
+1. Docs: done in the pull request (`deploy/aws/README.md`, `docs/MONITORING.md`).
+2. CI runs the real-Docker test (`deploy (zero downtime, real Docker)`) on #1602; re-run that job so it passes more than once (re-run the job, never an empty commit).
+3. When every check is green: squash-merge #1602.
 4. Live: after the deploy, `curl -s https://finlitventures.com/api/ping?ready=1` answers `{"ok":true,"ready":true}` (no mark left behind). During the next deploy after that, a probe of `/api/ping` through the site every half second must show no failure.
 5. Workspace: done note on #712 with next ideas.
 
