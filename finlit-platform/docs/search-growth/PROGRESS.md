@@ -191,6 +191,12 @@
   - The About page's header line says "FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English." It is kept within the founder's 110-character rule for header lines.
   - The site's public contact email (`content/site.ts` COMPANY.email: footer, Contact and legal pages) is contact@finlitventures.com. Internal alert and feedback mail still go to the team's Gmail.
   - `sameAs`: LinkedIn, and since task #549 (6 Dec 2026) Instagram https://www.instagram.com/finlit.ventures/ (the team gave the link for the footer's Follow buttons). Crunchbase, AlternativeTo and the others are added once the owner confirms their links open (those sites refuse automated checks).
+  - **13 Dec 2026, task #686 (from the AI answers panel, P9):** Google's AI Overview and Gemini warned readers not to confuse FinLit with similarly named companies, and Gemini cited another FinLit's About page. One sentence now says which site is FinLit Ventures' (`seo.DISAMBIGUATION`):
+    - in the Organization JSON-LD as `disambiguatingDescription`, with `foundingLocation` Jabalpur, India (the founder facts);
+    - on the About page's crawler text, after what FinLit is;
+    - in `llms.txt`, as a "Who FinLit is" section with the two confirmed profiles.
+    - It claims nothing about anyone else. The glossary count in `llms.txt` and on `/glossary` (title, description, intro) comes from the glossary itself: 1,200+ (1,261 terms), where it said 450 and 443.
+    - Guard: `tests/test_seo_identity.py`.
 - [ ] M2 category hub pages (screener, research reports, mutual funds, sectors, calculators)
 - [ ] M3 comparison pages (founder OK + lawyer read: ____)
 - [ ] M4 outreach list of 30–50 cited pages + pitch draft

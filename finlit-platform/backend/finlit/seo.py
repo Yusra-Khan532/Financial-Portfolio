@@ -43,6 +43,13 @@ MF_NOTE = "Describes the fund from AMFI's and the fund house's public data; not 
 IDENTITY = "Indian stock and mutual fund research platform"     # search growth M1: the same words on the site, in JSON-LD and on every outside profile
 ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,800+ listed companies "
                "and 1,700+ mutual funds from their filings, in plain English, free to start.")
+# Task #686 (the AI answers panel, P9, 13 Dec 2026): Google's AI Overview and Gemini warned readers not to confuse FinLit with similarly named
+# companies, and Gemini's answer about FinLit cited another FinLit's About page. The site says once, the same way in the JSON-LD, the About page and
+# llms.txt, which site is FinLit Ventures'. Only "not connected", never a claim about anyone else.
+GLOSSARY_ABOUT = f"{len(TERMS) // 100 * 100:,}+"   # "1,200+": rounded down to the hundred, so it stays true as terms are added (task #686)
+FOUNDED_IN = "Jabalpur, India"   # the owner's founder facts of 27 Nov 2026 (docs/search-growth/PROGRESS.md "Founder facts")
+DISAMBIGUATION = ("FinLit Ventures runs finlitventures.com, an Indian stock and mutual fund research platform founded in Jabalpur, India, in 2026. "
+                  "It is not connected with other companies, apps or financial-literacy groups that use a similar name.")
 FOUNDED = date(2026, 12, 1)     # the owner, 27 Nov 2026: founded December 2026. foundingDate appears in the JSON-LD only from that day, never as a future date.
 CONTACT_EMAIL = "contact@finlitventures.com"   # the owner, 27 Nov 2026: FinLit's address (frontend content/site.ts COMPANY.email says the same)
 
@@ -128,7 +135,8 @@ PUBLIC: Dict[str, Page] = {
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
     "timeline": Page("News Sentiments: NSE Filings, News and Their Sentiment | FinLit", "Exchange filings, news and investor presentations of listed Indian companies, filtered by date, sentiment and type, with each one's sentiment.",
                      "News sentiments", "Corporate announcements, company updates and NSE filings, newest first, with the sentiment of their wording and of a company's newest presentation, call transcript and results filing. Information only, not investment advice.", "News sentiments"),
-    "glossary": Page("Investing Glossary: 450 Terms in Plain English | FinLit", "450 investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", "443 investing terms in plain English, from A to Z, with formulas.", "Glossary"),
+    # task #686: the count comes from the glossary itself (it said 450 and 443 while the glossary held 1,261 terms)
+    "glossary": Page(f"Investing Glossary: {GLOSSARY_ABOUT} Terms in Plain English | FinLit", f"{GLOSSARY_ABOUT} investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", f"{len(TERMS):,} investing terms in plain English, from A to Z, with formulas.", "Glossary"),
     # task #594: the blog handoff's own title and description (content/blog/build.py build_home)
     "blog": Page("FinLit Blog: Investing Explained in Plain Language", "Long-form articles on investing, finance and Indian markets: explainers, myth-busters and data reports in plain language. Never a recommendation.",
                  "Long-form articles on investing, finance and markets", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation.", "Blog"),
@@ -290,7 +298,8 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
     org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
-                           "slogan": IDENTITY, "areaServed": {"@type": "Country", "name": "India"},
+                           "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
+                           "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
                            "sameAs": ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"],   # task #549: the footer's two profiles
                            "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
@@ -398,7 +407,8 @@ def render_static(base: str, path: str) -> Rendered:
         return render_blog_home(base)
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])]
-    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, [pg.intro, pg.description, SITE_NOTE], NAV, p), "index", pg.title)
+    paras = [pg.intro, DISAMBIGUATION, pg.description, SITE_NOTE] if p == "about" else [pg.intro, pg.description, SITE_NOTE]   # task #686; the note: task #687
+    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p), "index", pg.title)
 
 
 def render_private(base: str, path: str) -> Rendered:
