@@ -242,6 +242,21 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 pass
         return Response(body, media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
 
+    async def page(request: Request, path: str) -> Response:
+        """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed)."""
+        r = await rendered(request, path)
+        if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
+            q = request.url.query
+            return RedirectResponse(r.location + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
+        headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
+        if r is None:
+            return FileResponse(index, headers=headers)
+        if r.robots == "noindex":
+            headers["X-Robots-Tag"] = "noindex, nofollow"
+        return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
+
+    app.state.site_page = page   # task #665: /mcp belongs to the MCP server's route, which hands a browser (or a crawler) this page
+
     @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def website(path: str, request: Request):
         if path == "api" or path.startswith("api/"):
@@ -264,16 +279,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 return response
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
         else:
-            r = await rendered(request, path)
-            if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
-                q = request.url.query
-                return RedirectResponse(r.location + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
-            headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
-            if r is None:
-                return FileResponse(index, headers=headers)
-            if r.robots == "noindex":
-                headers["X-Robots-Tag"] = "noindex, nofollow"
-            return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
+            return await page(request, path)
         response: Response = FileResponse(target)
         response.headers["Cache-Control"] = _cache_control(rel)
         for key, value in SITE_HEADERS.items():

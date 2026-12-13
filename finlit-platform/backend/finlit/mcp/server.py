@@ -259,6 +259,9 @@ async def mcp_other(request: Request):
     dist = request.app.state.settings.frontend_dist
     if request.method in ("GET", "HEAD") and "text/html" in (request.headers.get("accept") or "") and dist:
         # A person opening the address in a browser gets the "Connect AI assistants" page; MCP clients send Accept: text/event-stream or application/json.
+        site_page = getattr(request.app.state, "site_page", None)
+        if site_page is not None:   # task #665: the page with its own title, canonical address and text for crawlers (seo.render_mcp), as every other page has
+            return await site_page(request, "mcp")
         from ..web import SITE_HEADERS
         index = os.path.join(dist, "index.html")
         if os.path.isfile(index):
