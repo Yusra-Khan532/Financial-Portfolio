@@ -196,9 +196,14 @@
   - Backlinks: none known. Recommendations: IndexNow (High); inbound links from high-quality domains (Moderate). IndexNow: not set up. Crawl control: default, the same middle rate all day. No site setting about Copilot or AI answers exists (checked every menu). No Search Console account is linked.
   - URL Submission: quota 100 a day. The founder submits 13 addresses (the 14 of P2 without `/sip-calculator`, which waits for task #683's deploy). No user added.
   - The robots.txt tester ran before task #681 was live, so it was skipped. Site Scan: run in the 21:30–23:00 IST window.
-  - Causes found the same day, and their fixes:
-    - `/sip-calculator` wrote its plan into the address 250 ms after loading (`/sip-calculator?…`), so a crawler saw it move. The DCF and EPS calculators did the same, and `/compare` wrote a default pair. Task #683, PR #1531.
-    - `/stocks/TCS` had a 160-character description (the code allowed 165). Task #684, PR #1530: 155 at most.
+  - Causes, checked live the same day (corrected after a browser check of the live site):
+    - **`/sip-calculator`:** Bing's "redirect" dates from its last crawl, on 15 Nov.
+      - Today it answers 200 to Bingbot, with its own canonical, and its address does not move.
+      - The calculators write only values that differ from their defaults, so a plain visit never moved the SIP, DCF or EPS calculator.
+      - Nothing in the code of mid-November would redirect it; the cause then is not known.
+      - It needs no fix, only a new crawl: the founder submits it in Bing's URL Submission and asks Google for indexing.
+    - **`/compare` did move:** it wrote a default pair as soon as its list loaded (`/compare?c=RELIANCE,IOC`, seen live). Task #683, PR #1531, makes the default pair shown and not written. The same PR makes the SIP, DCF and EPS calculators write the address only after a change, as a safety rule.
+    - **`/stocks/TCS`:** it had a 160-character description (the code allowed 165). Task #684, PR #1530: 155 at most.
   - What it shows: Copilot already cites FinLit's glossary daily, so definitions are FinLit's way into AI answers today. Bing knows a fifth of the sitemap, so IndexNow comes first in S4. Links are P10's job.
 - 13 Dec 2026, Google Search Console (browser prompt P1, run by the founder at 04:32 IST from an owner account; property finlitventures.com):
   - Sitemap `sitemap.xml`: Success, 8,942 addresses discovered.
@@ -262,7 +267,7 @@
 - **Plans on the live site:** Free, Mutual Fund + ETF, Equity Portfolio, Gold, Platinum (no Silver). FinLit Prism is the only company score; FinLit IQ is retired (owner, 27 Nov 2026).
 - **Profile texts:** `PROFILE-CHECKLIST.md` mentioned the retired FinLit IQ (task #283) and the old Silver and Gold plans (task #410 changed them). `PROFILE-CHECKLIST-FILLED.md` corrects every such line, marked "(corrected)". The extension's plan line is left out until Claude checks what the extension shows today.
 ## Waiting on the founder
-- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first; **P3, P1 and P2 done 13 Dec 2026**, see the measurements log. Left to the founder: Search Console's platform property for Instagram (step 14); Bing's Site Scan in the 21:30–23:00 IST window; and once task #683 is live, `/sip-calculator` in Bing's URL Submission and Google's Request indexing. Next: P4 in the 21:30–23:00 window, P9 at any time, sharpened 13 Dec). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
+- **Since 12 Dec 2026: the browser-assistant prompts P1 to P12 in `BROWSER-PROMPTS-2026-12.md`**, in the order of its table (P3 Cloudflare first; **P3, P1 and P2 done 13 Dec 2026**, see the measurements log. Left to the founder: Search Console's platform property for Instagram (step 14); Bing's Site Scan in the 21:30–23:00 IST window; and `/sip-calculator` in Bing's URL Submission and Google's Request indexing (it answers 200 today; Bing's verdict dates from 15 Nov). Next: P4 in the 21:30–23:00 window, P9 at any time, sharpened 13 Dec). Each ends with a FINAL REPORT to paste back; record it here (measurements log) and do the follow-up code. They replace the three prompts of 27 Nov listed below.
 - Facts and decisions still open: the team's names and finance background (S8), the company identity (legal name, CIN, address), `app.` (keep or 301), the lawyer's reads (M3, the per-company DCF link), the Mumbai move, the S3 bucket in another region (L1), and who answers in communities (P11).
 - `FOUNDER-STEPS.md`:
   - step 1, Search Console (DNS TXT record in Cloudflare);
@@ -316,9 +321,9 @@
   - Recorded both in the measurements log.
   - Fixed what they showed, one task and pull request each: crawl waste (task #681, PR #1524) and old build files kept after a deploy (task #682, PR #1525).
   - Sharpened P2 (Bing) and P12 (monthly) with what the two reports taught.
-  - Then the founder's P2 report: recorded; fixed `/sip-calculator` seen as a redirect (task #683, PR #1531) and the description length (task #684, PR #1530); P9 gained three glossary questions where Copilot already cites FinLit.
+  - Then the founder's P2 report: recorded; `/compare` no longer moves to a default pair (task #683, PR #1531; `/sip-calculator`'s "redirect" turned out to be Bing's crawl of 15 Nov, and the page is fine today), and the description length is fixed (task #684, PR #1530); P9 gained three glossary questions where Copilot already cites FinLit.
 
 ## Next step
 1. The first unchecked stage of the pipeline at the top of this file (S1, brand and wording in search and sharing), as its own task and pull request.
 2. When the owner sends the GA4 Measurement ID: analytics step 2 (consent banner + GA4 after consent).
-3. The founder: P3, P1 and P2 are done (13 Dec 2026). Next: P9 (the AI answers panel, at any time) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14); `/sip-calculator` in Bing's URL Submission and Google's Request indexing, once task #683 is live; Bing's Site Scan in the evening window; team members whenever the founder chooses.
+3. The founder: P3, P1 and P2 are done (13 Dec 2026). Next: P9 (the AI answers panel, at any time) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14); `/sip-calculator` in Bing's URL Submission and Google's Request indexing (now); Bing's Site Scan in the evening window; team members whenever the founder chooses.
