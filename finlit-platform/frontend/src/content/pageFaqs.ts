@@ -325,23 +325,35 @@ export const PAGE_FAQS: PageFaq[] = [
   "items": [
    {
     "q": "What does this page show?",
-    "a": "Pick a company to see how its own reported history points for profit and for revenue: a forecasting score and an indicative range for the next four quarters. It is a scenario from the company's numbers, not a forecast."
+    "a": "Pick a company to see its reported revenue and net profit by year and estimates for the next 1, 3 or 5 years. Reported figures are a solid line and estimates a dotted line. Estimates come from the company's own reported history; they are not a prediction or advice."
    },
    {
-    "q": "How is the forecasting score built?",
-    "a": "From areas with set weights: profitability and margins (25%), historical profit growth (15%), cost efficiency and operating leverage (15%), cash conversion (10%), leverage and interest (10%), capital and asset efficiency (10%), and tax and exceptional items, earnings volatility, and capex and depreciation (5% each). Each area shows how many of its measures could be worked out."
+    "q": "Which estimation models can I choose?",
+    "a": "Our model: FinLit's weighted growth rate from the company's own growth and its sector's. Build your own growth model: type the growth rate you expect for each input. Statistical models (tested): standard time-series methods tested on the past results of listed companies, each estimate with a range."
    },
    {
-    "q": "What is the indicative range?",
-    "a": "Low, middle and high figures for the next four quarters' total net profit, against the same four quarters a year earlier. It is built from the trailing four quarters, the 3-year growth rate and how much the company's own quarterly growth has varied, nudged by the forecasting score."
+    "q": "How is Our model's growth rate built?",
+    "a": "Each year's figure is the year before grown by one yearly rate. The rate adds up the company's growth over the last year and compounded over 3 and 5 years, its sector's median growth and, for profit, the change in its net profit margin, each counted by a weight set for the forecast period. Every input shows its weight and what it adds."
    },
    {
-    "q": "Can I change the weights?",
-    "a": "Yes. Choose Set your own and give each area a weight in percent (they must add up to 100%). Reset to our model brings back the default weights."
+    "q": "What does “tested” mean?",
+    "a": "Each method was run on the past results of more than 1,100 listed companies, using only the figures known at the time, and its estimates were compared with what the companies reported later. The page says how close such estimates came for each year ahead and how often the later result fell inside the range."
    },
    {
-    "q": "Is there a revenue forecast too?",
-    "a": "Yes. Switch between Profit estimate and Revenue estimate at the top."
+    "q": "What is the shaded range?",
+    "a": "How far estimates like this one missed in those tests: it is set so that about 80% of later results fell inside it. For a steady company it is scaled to how much its own figures have moved. Where past estimates missed by too much for a useful range, no range is shown and the page says why."
+   },
+   {
+    "q": "Why is the profit estimate sometimes held flat?",
+    "a": "In the tests no method came reliably closer a year ahead than holding the latest year's profit flat, so the statistical estimate does that and says so. The range shows how far profit moved in those tests."
+   },
+   {
+    "q": "Can I see quarterly figures?",
+    "a": "Yes, with Statistical models (tested): switch a chart to Quarterly to see the last 12 reported quarters and estimates up to four quarters ahead."
+   },
+   {
+    "q": "What is the scenario planner?",
+    "a": "Lower, Middle and Higher cases for the next years, worked out line by line from revenue growth, operating margin, finance costs and tax. Middle starts at the company's own figures, and every rate can be changed."
    },
    {
     "q": "Which figures does it use?",

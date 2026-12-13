@@ -41,7 +41,7 @@ The range (where measured): a light band around the dotted line. Existing charts
 5. **Scenario planner** (elfakb-style, adapted): Lower, Middle and Higher cases with sliders for revenue growth, operating margin,
    finance costs, depreciation and tax rate; profit built from them; each case a dotted line after the solid history.
 6. **Company report card (section 06)**: the range under each figure and a link to the full page.
-7. **Words and help**: glossary, FAQ, methodology, Console accuracy panel for the team. Found in the before-check (13 Dec, live 5e6f6a7):
+7. **Words and help** (done 13 Dec: FAQ, page text, glossary; see docs/OUTLOOK.md): glossary, FAQ, methodology, Console accuracy panel for the team. Found in the before-check (13 Dec, live 5e6f6a7):
    the page's "Questions about this page" still describes the model that was replaced ("a forecasting score and an indicative range for the
    next four quarters", "How is the forecasting score built?", "What is the indicative range?", "Can I change the weights?"). Rewrite them
    to match what the page does.
