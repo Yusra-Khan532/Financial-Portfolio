@@ -17,7 +17,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
 from . import asset_archive, newsjournal, sector_api, seo, seofacts
-from .mf import ETF_OF_SCHEME
+from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 
 log = logging.getLogger("finlit.web")
 
@@ -41,6 +41,28 @@ SITE_HEADERS = {
                                 "frame-src 'self' https://widgets.tradingview-widget.com https://www.tradingview-widget.com; worker-src 'self'; "
                                 "manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
 }
+
+
+FUND_KIN_MAX = 6
+
+
+async def fund_row(pool, code: int) -> Optional[dict]:
+    """The stored row behind the crawler page of /funds/<code> (seo.render_fund), None for no such scheme. Task #665 (part 6): the visitor list's columns
+    (mf.LIST_COLS), the ISIN, the first day of the stored NAV history, the fund's other active plans and options, and for a payout option the Growth
+    option of the same plan (mf.growth_siblings), so the page says what is stored about the scheme instead of two lines."""
+    async with pool.acquire() as conn:
+        rec = await conn.fetchrow(f"SELECT {LIST_COLS}, isin, family, (SELECT h.d0 FROM mf_history h WHERE h.code = s.code) AS hist_from, "
+                                  f"({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - fixed columns and sub-queries; the code is a bound parameter
+        if not rec:
+            return None
+        row = dict(rec)
+        if row.get("etf"):
+            return row          # the page moves to /etfs/<symbol>
+        row["kin"] = [dict(k) for k in await conn.fetch(
+            f"SELECT code, plan, option_label, nav, nav_date FROM mf_schemes s WHERE family = $1 AND code <> $2 AND active AND ({ETF_OF_SCHEME}) IS NULL "
+            f"ORDER BY plan, option_class, code LIMIT {FUND_KIN_MAX}", row["family"], code)] if row.get("family") else []   # nosec B608 - fixed sub-query; values are bound
+        row["growth"] = (await growth_siblings(conn, [code])).get(code) if row.get("option_class") != "Growth" else None
+    return row
 
 
 def _cache_control(rel: str) -> str:
@@ -171,10 +193,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     code = int(p.split("/", 1)[1])
                     hit, row = seo.recall(f"mf:{code}")
                     if not hit:
-                        async with request.app.state.store.pool.acquire() as conn:
-                            rec = await conn.fetchrow("SELECT name, amc, category, plan, option_class, nav, nav_date, active, r1y, r3y, r5y, "
-                                                      f"({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - a fixed sub-query; the code is a bound parameter
-                        row = dict(rec) if rec else None
+                        row = await fund_row(request.app.state.store.pool, code)
                         seo.remember(f"mf:{code}", row, 3600.0)  # type: ignore[arg-type]
                     return seo.render_fund(base, code, row) if row else seo.not_found(base)  # type: ignore[arg-type]
                 if p.startswith("companies/"):

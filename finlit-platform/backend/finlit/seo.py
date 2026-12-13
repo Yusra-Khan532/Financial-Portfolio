@@ -594,16 +594,159 @@ def render_directory(base: str, letter: Optional[str], groups: Dict[str, List[Tu
 
 
 def _pct(v: Any) -> str:
-    return f"{v:.2f}%" if isinstance(v, (int, float)) else ""
+    """"7.50%", "−3.20%": a negative figure carries the minus sign, never a hyphen (task #660 K)."""
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or v != v:
+        return ""
+    return "0.00%" if round(v, 2) == 0 else f"{v:.2f}%".replace("-", "−")
+
+
+# Task #665 (part 6): the fund page's own words. Every sentence is one stored figure of THIS scheme with its date and source, in the words the visitor's page
+# uses (lib/mf.ts noReturnsText, aumText, terText; FundTable's fund size source). Never a SIP or XIRR figure (task #530: XIRR only on the MF portfolio),
+# never a score, a rank or a verdict.
+FUND_RETURNS = (("1 month", "r1m"), ("6 months", "r6m"), ("1 year", "r1y"), ("3 years a year", "r3y"), ("5 years a year", "r5y"))
+FUND_HELD = ("r1y", "r3y", "r5y")       # the returns the nightly fund check can hold back (fundcheck.held, mf.held_returns)
+NO_RETURNS = {"stopped": "This scheme has stopped publishing NAVs.",
+              "idcw": "Returns are not worked out for IDCW (payout) options: each payout lowers the NAV. See the Growth option of the same fund.",
+              "unstated": "Neither AMFI's NAV file nor its scheme master states a Growth option for this scheme, so NAV-to-NAV returns could miss payouts.",
+              "no_history": "NAV history for this scheme is not loaded yet.",
+              "short": "Not enough NAV history yet."}
+SCHEME_TYPES = {"Open Ended": "an open-ended scheme", "Close Ended": "a close-ended scheme", "Closed Ended": "a close-ended scheme", "Interval Fund": "an interval scheme"}
+# The glossary entry of the scheme's SEBI category, by the words of AMFI's category (first match wins; a category with none links no entry).
+FUND_CATEGORY_TERMS = ((r"\bELSS\b", "elss-equity-linked-savings-scheme"), (r"\bIndex Funds?\b", "index-fund"), (r"Fund of Funds", "fund-of-funds-fof"),
+                       (r"\bArbitrage\b", "arbitrage-fund"), (r"Sectoral|Thematic", "sectoral-and-thematic-funds"),
+                       (r"\bLiquid\b|Money Market|\bOvernight\b", "liquid-fund-and-money-market-fund"), (r"Large Cap|Mid Cap|Small Cap", "large-cap-mid-cap-and-small-cap"),
+                       (r"Solution Oriented|Retirement|Children", "solution-oriented-fund"), (r"\bHybrid\b", "hybrid-fund"), (r"\bDebt\b|\bIncome\b", "debt-fund"))
+
+
+def _no_returns(row: Dict[str, Any]) -> Optional[str]:
+    """mf.why_no_returns on a row that may lack a column (the stored copy of an older page): why the scheme shows no returns at all, else None."""
+    if row.get("r1y") is not None or row.get("r5y") is not None:
+        return None
+    if not row.get("active"):
+        return "stopped"
+    oc = row.get("option_class")
+    if oc == "IDCW":
+        return "idcw"
+    if oc != "Growth":
+        return "unstated"
+    return "no_history" if not row.get("has_hist") else "short"
+
+
+def _fund_held(row: Dict[str, Any]) -> List[str]:
+    from .fundcheck import held
+    return held(row, row.get("metrics_date"), FUND_HELD) if row.get("ret_hold") else []
+
+
+def _crore(v: float) -> str:
+    """Fund size in rupees crore, as the fund pages write it (lib/mf.ts aumText): "1,47,064", "45.30"."""
+    return inr(v, 0 if v >= 100 else 2)
+
+
+def _month_text(d: Any) -> str:
+    return f"{MONTHS[d.month - 1]} {d.year}" if isinstance(d, date) else ""
+
+
+def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
+    """(sentences, own HTML with links, the addresses it links) for /funds/<code>: what the stored row holds about this scheme, each figure with its date."""
+    name, amc, cat = row["name"], row["amc"], row["category"]
+    plan = " ".join(x for x in (row.get("plan") if row.get("plan") != "Unspecified" else "", row.get("option_class") if row.get("option_class") != "Other" else "") if x)
+    nav, nav_day = row.get("nav"), row.get("nav_date")
+    short = cat.split(" - ")[-1]
+    out = [f"{name} is {'an' if short[:1].lower() in 'aeiou' else 'a'} {short} scheme from {amc}" + (f" ({plan} plan)." if plan else ".")]
+    kind = SCHEME_TYPES.get(str(row.get("scheme_type") or ""), f"a scheme of type {row['scheme_type']}" if row.get("scheme_type") else "a scheme")
+    out.append(f"AMFI lists it as {kind} in the category {cat}" + (f", ISIN {row['isin']}" if row.get("isin") else "") + f", scheme code {code}.")
+    if nav and nav_day:
+        out.append(f"Latest NAV Rs {nav:,.4f} on {day_text(nav_day)}.")
+        prev, prev_day = _num(row.get("prev_nav")), row.get("prev_date")
+        if prev and prev > 0 and prev_day:
+            ch = (nav / prev - 1) * 100
+            move = "unchanged" if round(ch, 2) == 0 else f"{'up' if ch > 0 else 'down'} {abs(ch):.2f}%"
+            out.append(f"That is {move} from Rs {prev:,.4f} on {day_text(prev_day)}, the NAV before it.")
+    else:
+        out.append("The latest NAV is not available yet.")
+    if isinstance(row.get("hist_from"), date):
+        out.append(f"The daily NAV history FinLit stores for this scheme starts on {day_text(row['hist_from'])}.")
+    why = _no_returns(row)          # before held returns are left out: a held figure is not "no history"
+    held = _fund_held(row)
+    rets = [f"{lbl} {_pct(row.get(k))}" for lbl, k in FUND_RETURNS if k not in held and _pct(row.get(k))]
+    if rets:
+        when = f" to {day_text(row['metrics_date'])}" if isinstance(row.get("metrics_date"), date) else ""
+        out.append(f"Past returns on the stored NAV history{when}: " + "; ".join(rets) + ". Past returns do not describe what a fund will do next.")
+    if held:
+        lbl = " and ".join(dict((k, l) for l, k in FUND_RETURNS)[k] for k in held)
+        many = len(held) > 1
+        out.append(f"The {lbl} return{'s are' if many else ' is'} not shown: worked out again from the stored NAVs, {'they' if many else 'it'} did not match, "
+                   f"so the nightly fund check is looking at {'them' if many else 'it'}.")
+    if why:
+        first = f" The first NAV on file is dated {day_text(row['hist_from'])}." if why == "short" and isinstance(row.get("hist_from"), date) else ""
+        out.append(NO_RETURNS[why] + first)
+    vols = [f"{_pct(row.get(k))} over {n}" for k, n in (("vol1y", "1 year"), ("vol3y", "3 years")) if _pct(row.get(k))]
+    if vols:
+        out.append("Volatility, the yearly spread of daily NAV changes: " + " and ".join(vols) + ".")
+    if _pct(row.get("mdd")):
+        since = f" since {day_text(row['hist_from'])}" if isinstance(row.get("hist_from"), date) else ""
+        out.append(f"Largest fall from a NAV high to a later low{since}: {_pct(row.get('mdd'))}.")
+    if _pct(row.get("mdd3y_m")):
+        out.append(f"Largest fall between month-end NAVs over the last 3 years: {_pct(row.get('mdd3y_m'))}.")
+    aum = _num(row.get("aum_lakh"))
+    if aum is not None and aum >= 0:
+        asof = row.get("aum_asof")
+        src = (f"net assets at the end of {_month_text(asof)}, all plans together (fund house's portfolio file)" if row.get("aum_kind") == "m" and isinstance(asof, date)
+               else f"the average for the quarter to {day_text(asof)}, all plans together (AMFI)" if isinstance(asof, date) else "all plans together")
+        out.append(f"Fund size Rs {_crore(aum / 100)} crore, {src}.")
+    else:
+        out.append("Fund size is not in the AMFI or fund-house files loaded.")
+    ter = _num(row.get("ter"))
+    if ter is not None:
+        out.append(f"Expense ratio {ter:.2f}% a year" + (f" as of {day_text(row['ter_date'])}" if isinstance(row.get("ter_date"), date) else "") + ", from AMFI's TER data.")
+    else:
+        out.append("Expense ratio not in AMFI's latest TER file.")
+    own, used = "", []
+    g = row.get("growth")
+    if why == "idcw" and g and g.get("code"):
+        gr = [f"{lbl} {_pct(g.get(k))}" for lbl, k in (("1 year", "r1y"), ("3 years a year", "r3y"), ("5 years a year", "r5y")) if _pct(g.get(k))]
+        if gr:
+            u = f"/funds/{int(g['code'])}"
+            own += (f'<p>The <a href="{_e(u)}">Growth option of the same fund and plan</a> (scheme code {int(g["code"])}) returned, before payouts: '
+                    + _e("; ".join(gr)) + ".</p>")
+            used.append(u)
+    kin = [k for k in row.get("kin") or [] if k.get("code") and k.get("plan")][:6]
+    if kin:
+        items = []
+        for k in kin:
+            u = f"/funds/{int(k['code'])}"
+            what = ", ".join(x for x in (f"{k['plan']} plan" if k["plan"] != "Unspecified" else "", k.get("option_label") or "") if x) or f"scheme code {int(k['code'])}"
+            navk = f" (NAV Rs {k['nav']:,.4f} on {day_text(k['nav_date'])})" if _num(k.get("nav")) and isinstance(k.get("nav_date"), date) else ""
+            items.append(f'<a href="{_e(u)}">{_e(what)}</a>{_e(navk)}')
+            used.append(u)
+        own += "<p>Other plans and options of the same fund on FinLit: " + "; ".join(items) + ".</p>"
+    terms = _fund_terms(row, bool(rets), bool(vols))
+    if terms:
+        own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
+        used += [f"/glossary/{t}" for t in terms]
+    return out, own, tuple(used)
+
+
+def _fund_terms(row: Dict[str, Any], rets: bool, vols: bool) -> List[str]:
+    """The glossary entries for the words the fund page uses, in the order they come; only entries the glossary has."""
+    cat = str(row.get("category") or "")
+    want = ["mutual-fund", next((t for rx, t in FUND_CATEGORY_TERMS if re.search(rx, cat, re.I)), ""), "fund-category-sebi-scheme-category", "fund-house-amc",
+            {"Direct": "direct-plan", "Regular": "regular-plan"}.get(str(row.get("plan")), ""),
+            {"Growth": "growth-option", "IDCW": "idcw-income-distribution-cum-capital-withdrawal"}.get(str(row.get("option_class")), ""),
+            "amfi", "open-ended-and-closed-ended-funds" if row.get("scheme_type") else "", "isin" if row.get("isin") else "", "net-asset-value-nav",
+            "absolute-return" if rets else "", "cagr-compound-annual-growth-rate" if rets and (row.get("r3y") is not None or row.get("r5y") is not None) else "",
+            "volatility" if vols else "", "drawdown" if row.get("mdd") is not None or row.get("mdd3y_m") is not None else "",
+            "assets-under-management-aum" if row.get("aum_lakh") is not None else "", "expense-ratio" if row.get("ter") is not None else ""]
+    return list(dict.fromkeys(t for t in want if t and t in TERMS))
 
 
 def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     """One mutual fund plan: its name, AMC, category and the latest NAV and returns the stored data holds. Only an active scheme is offered to search engines.
-    Task #542 (item 14): an ETF has one page, /etfs/<symbol>; its AMFI scheme code (/funds/<code>) moves there for good."""
+    Task #542 (item 14): an ETF has one page, /etfs/<symbol>; its AMFI scheme code (/funds/<code>) moves there for good.
+    Task #665 (part 6): the page's own words (fund_facts) say every stored figure of the scheme, so the page is more than the site's shared links."""
     if row.get("etf"):
         return moved(f"/etfs/{quote(str(row['etf']), safe='')}")
     name, amc, cat = row["name"], row["amc"], row["category"]
-    plan = " ".join(x for x in (row.get("plan") if row.get("plan") != "Unspecified" else "", row.get("option_class") if row.get("option_class") != "Other" else "") if x)
     title = f"{name} NAV, Returns and Details | {BRAND}"
     if len(title) > 70:
         title = f"{name[:46].rsplit(' ', 1)[0].rstrip(' &,-')} NAV and Returns | {BRAND}"      # cut at a whole word
@@ -612,15 +755,12 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     desc = f"{name}: {cat} from {amc}. {nav_txt} Returns, risk and holdings described from public data. Information only, not investment advice."
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "..."
-    facts = [f"{name} is a {cat.split(' - ')[-1]} scheme from {amc}" + (f" ({plan} plan)." if plan else "."), nav_txt]
-    rets = [f"{lbl} {_pct(row.get(k))}" for lbl, k in (("1 year", "r1y"), ("3 years a year", "r3y"), ("5 years a year", "r5y")) if _pct(row.get(k))]
-    if rets:
-        facts.append("Past returns on the stored NAV history: " + "; ".join(rets) + ". Past returns do not describe what a fund will do next.")
-    facts.append(MF_NOTE)
+    facts, own, used = fund_facts(code, row)
     ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, f"/funds/{code}")]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/funds/{code}", "description": desc, "provider": {"@type": "Organization", "name": amc}}]
     ok = bool(row.get("active"))
-    return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article"), _body(name, facts, NAV, f"funds/{code}"), "index" if ok else "noindex", title)
+    return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article"),
+                    _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used), "index" if ok else "noindex", title)
 
 
 # ---------------------------------------------------------------------------------------------------------------- company pages (search growth, Phase 1)
