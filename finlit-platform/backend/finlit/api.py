@@ -468,6 +468,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                        expose_headers=["ETag", "Server-Timing", "Retry-After"], allow_credentials=True, max_age=600)
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
+    from .crawlers import CrawlerCount
+    app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
     from .looplag import RequestTag
     app.add_middleware(RequestTag)   # outermost: names the route a held event loop was answering (looplag.py); reads nothing else
 
@@ -1212,6 +1214,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(results_api.router)
     app.include_router(mcp_server.router)   # POST /mcp (MCP for AI assistants) and /.well-known/mcp.json: before the site-backend catch-all and the website
     app.include_router(mcp_server.admin)   # /api/admin/mcp-stats
+    from . import crawlers
+    app.include_router(crawlers.admin)     # /api/admin/crawlers (task #678): crawler visits per bot per day
     app.include_router(__import__("finlit.prism_technical", fromlist=["router"]).router)   # GET /api/technicals/status: public, read-only (when the technical views were last refreshed, and the bar dates held)
     app.include_router(__import__("finlit.breadth", fromlist=["router"]).router)   # GET /api/sectors/breadth (Phase 2 pack 01, flag p2_breadth): before sector_api, whose /api/sectors/{slug} would otherwise claim it
     app.include_router(__import__("finlit.rotation_sets", fromlist=["router"]).router)   # GET /api/rotation?show=size|list (Phase 2 pack 02, flag p2_rotation_sets): before sector_api; every other show is handed to sector_api.rotation_map unchanged
