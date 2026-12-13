@@ -9,7 +9,7 @@ import cons from "./__fixtures__/abb-financials-consolidated.json";
 import stand from "./__fixtures__/abb-financials-standalone.json";
 import type { Financials } from "../lib/api";
 
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ showcase: [], user: null }) }));
+vi.mock("../lib/auth", () => { const auth = () => ({ showcase: [], user: null }); return { useAuth: auth, useAuthMaybe: auth }; });   // the forecast card reads useAuthMaybe (Forecast v2, part 6)
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ plan: "basic", has: () => true, upgrade: () => undefined, toast: () => undefined }), useThemeKey: () => "light" }));
 import { FinancialsSection } from "./Sections";
 import { resetReportView } from "../lib/reportView";

@@ -22,3 +22,11 @@
 @media (max-width: 480px) { .fcst .fcst-g { grid-template-columns: minmax(0, 1fr); gap: 12px; } .fcst .fcst-h, .fcst .fcst-h + .fcst-h { padding: 0; border-left: 0; } .fcst .fcst-h + .fcst-h { padding-top: 12px; border-top: 1px solid var(--border); } }
 @media (min-width: 1181px) { .sh:has(> .sh-r > .fcst) { flex-wrap: nowrap; } .sh:has(> .sh-r > .fcst) > .sh-l { flex: 1 1 auto; min-width: 0; } }
 @media (min-width: 1181px) { .sh-r:has(> .fcst) { flex: 0 0 min(580px, 54%); } }
+/* Forecast v2, part 6 (Gold): the tested range under each half's figure and its years, and the link to the tested estimates in the foot line */
+.fcst .fcst-r { margin: 0 0 8px; font: 400 var(--fs-12, 12px)/1.4 var(--sans); color: var(--muted); overflow-wrap: anywhere; }
+.fcst .fcst-r b { font-weight: 600; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fcst .fcst-r.is-none { color: var(--faint); }
+.fin-top .fcst .fcst-r { order: 4; flex: 1 1 100%; margin: 0; }
+.fin-top .fcst .fcst-y { margin: 0; }
+.fcst .fcst-n .fcst-k { color: var(--gold); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.fcst .fcst-n .fcst-k:hover, .fcst .fcst-n .fcst-k:focus-visible { text-decoration: underline; }
