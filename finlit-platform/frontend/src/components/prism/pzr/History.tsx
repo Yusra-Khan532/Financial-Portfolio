@@ -13,7 +13,7 @@ import { ChartZoom, useZoomHeight } from "../../../components/ChartZoom";
 type Basis = "annual" | "quarterly";
 type Pt = { period: string; value: number | null; growth?: number | null };
 const fmt = (v: number | null, d = 0) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(Math.abs(v), d));
-const money = (v: number | null) => (v == null ? "—" : "₹" + (v < 0 ? MINUS : "") + (Math.abs(v) >= 100000 ? nf(Math.abs(v) / 100000, 2) + " lakh Cr" : nf(Math.abs(v), Math.abs(v) >= 100 ? 0 : 1) + " Cr"));
+const money = (v: number | null) => (v == null ? "—" : "₹" + (v < 0 ? MINUS : "") + (Math.abs(v) >= 100000 ? nf(Math.abs(v) / 100000, 2) + " L Cr" : nf(Math.abs(v), Math.abs(v) >= 100 ? 0 : 1) + " Cr"));
 const pctText = (v: number | null) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(Math.abs(v), 1) + "%");
 
 /** Nearest point to the pointer, and arrow keys, for a chart of `n` points; null when nothing is selected. */

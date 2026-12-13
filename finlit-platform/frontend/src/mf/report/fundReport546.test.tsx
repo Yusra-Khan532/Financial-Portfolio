@@ -121,7 +121,8 @@ describe("task #546: the mutual fund report", () => {
     const { container } = draw();
     const sec = container.querySelector("#s-score")!;
     expect(sec.textContent).toContain("Strong on risk, fair on cost, weak on performance and quality.");
-    expect(sec.textContent).toContain("58.9 out of 100 is Average. It sits above the category median of 54.5.");
+    // task #660 L (SW-15): the score in whole numbers, as the badge shows it
+    expect(sec.textContent).toContain("59 out of 100 is Average. It sits above the category median of 55.");
     expect(sec.textContent).toContain("14th of 36");
     expect(sec.querySelectorAll(".msr-q")).toHaveLength(4);
     expect(container.querySelector("#s-risk .msr-peek")!.textContent).toBe("Fell 46% as much as similar funds");

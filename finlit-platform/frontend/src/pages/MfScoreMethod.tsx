@@ -5,6 +5,7 @@ import { FaqAnswer } from "../components/PageFaqs";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { apiGet } from "../lib/api";
+import { fmtDate } from "../lib/format";
 import { useDocTitle } from "../lib/title";
 import { MF_SCORE_NAME, PILLAR_HELP, SCORE_BANDS } from "../lib/mfScore";
 import "../styles/mf.css";
@@ -25,7 +26,7 @@ export function MfScoreMethodPage() {
   return (
     <div className="wrap mf mfs-method">
       <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
-      <PageHeader titleVariant="read" eyebrow="Mutual Fund Score" title={<>What the {MF_SCORE_NAME} means</>} art="report" links={["/fund-score-screener", "/funds", "/funds/compare"]} description="Describes a fund's health from its past NAVs, costs and holdings; not a recommendation." meta={runDate ? <>Scores last worked out on {runDate}.</> : undefined} />
+      <PageHeader titleVariant="read" eyebrow="Mutual Fund Score" title={<>What the {MF_SCORE_NAME} means</>} art="report" links={["/fund-score-screener", "/funds", "/funds/compare"]} description="Describes a fund's health from its past NAVs, costs and holdings; not a recommendation." meta={runDate ? <>Scores last worked out on {fmtDate(runDate)}.</> : undefined} />
 
       <section className="card mf-card"><h2 className="mf-h4">What the score is, and what it is not</h2>
         <ul className="mfs-list">
@@ -57,7 +58,7 @@ export function MfScoreMethodPage() {
       </section>
 
       <section className="card mf-card"><h2 className="mf-h4">Freshness</h2>
-        <p>Scores are worked out every night after the portfolios load and stored once a week for the history chart.{runDate ? ` The latest run was on ${runDate}.` : " The date of the latest run shows here for Gold members once the first run is stored."}</p>
+        <p>Scores are worked out every night after the portfolios load and stored once a week for the history chart.{runDate ? ` The latest run was on ${fmtDate(runDate)}.` : " The date of the latest run shows here for Gold members once the first run is stored."}</p>
         <p>Gold members can screen every scored fund in the <Link to="/fund-score-screener">Mutual Fund Score screener</Link>.</p></section>
 
       <section className="card mf-card" id="faq"><h2 className="mf-h4">Questions</h2>

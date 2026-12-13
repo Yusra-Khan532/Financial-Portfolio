@@ -18,7 +18,7 @@ const card = (key: string, name: string, o: object = {}) => ({ key, name, names:
   namedStakes1y: { pct: 10.5, coverPct: 100, why: null }, sameSizeMarketPct: -3.2, sizes: [], sectors: [], top: [{ symbol: "AAA", name: "Aaa Ltd", weightPct: 60 }], ...o });
 const KACH = card("ashish-kacholia", "Ashish Kacholia", { names: [{ key: "ashish-kacholia", name: "Ashish Kacholia", kind: "person", companies: 30 }, { key: "bengal-finance-and-investment-pvt-ltd", name: "Bengal Finance & Investment Pvt. Ltd", kind: "firm", companies: 14 }, { key: "suryavanshi-commotrade-pvt-ltd", name: "Suryavanshi Commotrade Private Limited", kind: "firm", companies: 4 }],
   groupedNames: 3, companies: 39, valueCr: 2919.8, moves: { new: 13, added: 4, reduced: 13, exited: 10 }, movesTotal: 40, namedStakes1y: { pct: 24.0, coverPct: 78, why: null }, sameSizeMarketPct: -12.8,
-  sizes: [{ size: "Micro", text: "below ₹10,000 cr", pct: 66.5, companies: 37 }, { size: "Small", text: "₹10,000–25,000 cr", pct: 33.5, companies: 2 }], sectors: [{ sector: "Information Technology", valueCr: 300, pct: 10.3, companies: 2 }] });
+  sizes: [{ size: "Micro", text: "below ₹10,000 Cr", pct: 66.5, companies: 37 }, { size: "Small", text: "₹10,000–25,000 cr", pct: 33.5, companies: 2 }], sectors: [{ sector: "Information Technology", valueCr: 300, pct: 10.3, companies: 2 }] });
 const DAMANI = card("radhakishan-damani", "Radhakishan Damani", { groupedNames: 3, valueCr: 10120, namedStakes1y: { pct: null, coverPct: 13, why: "Only 13% of the value has a 1-year price, under 60%." } });
 const mv = (investor: string, investorName: string, symbol: string, move: string, o: object = {}) => ({ investor, investorName, symbol, name: symbol + " Ltd", asOf: "Sep 2026", move, moveText: move, stakeThen: 1.5, stakeNow: 2.5, changePts: 1, changeValueCr: 50, changeAbout: false, size: "Small", prism: P("Healthy", 65.2), ...o });
 const MOVES = [mv("radhakishan-damani", "Radhakishan Damani", "NSE", "new", { stakeThen: null, stakeNow: 1.58, changePts: 1.58, changeValueCr: 6697, size: "Large", prism: P("Not rated", null) }),
@@ -85,8 +85,8 @@ describe("task #289: Tracked investors tab", () => {
     const sec = (await screen.findByRole("heading", { name: "Latest moves" })).closest("section")!;
     const rows = () => within(sec).getAllByRole("row").slice(1);
     expect(rows()).toHaveLength(15);
-    expect(rows()[0].textContent).toMatch(/Radhakishan Damani.*New stake.*NSE.*Filing Sep 2026.*not named → 1\.58%.*₹6,697 cr.*Not rated.*Large/);
-    expect(rows()[2].textContent).toMatch(/No longer named.*1\.67% → under 1%.*about ₹199 cr/);
+    expect(rows()[0].textContent).toMatch(/Radhakishan Damani.*New stake.*NSE.*Filing Sep 2026.*not named → 1\.58%.*₹6,697 Cr.*Not rated.*Large/);
+    expect(rows()[2].textContent).toMatch(/No longer named.*1\.67% → under 1%.*about ₹199 Cr/);
     fireEvent.click(within(sec).getByRole("button", { name: /Show 8 more/ }));
     expect(rows()).toHaveLength(23);
     expect(within(sec).getByRole("button", { name: "New stakes 2" })).toBeTruthy();
@@ -112,8 +112,8 @@ describe("task #289: Tracked investors tab", () => {
     PLAN = "gold"; open("/superinvestors");
     const sec = (await screen.findByRole("heading", { name: "Tracked investors", level: 2 })).closest("section")!;
     const cards = () => [...sec.querySelectorAll(".sx-card")].map((c) => c.textContent!);
-    expect(cards()[0]).toMatch(/Radhakishan Damani.*3 filed names grouped · 2 companies.*₹10,120 cr.*—.*13% of the value has a 1-year price/);
-    expect(cards()[1]).toMatch(/Ashish Kacholia.*39 companies.*₹2,920 cr.*\+24\.0%.*same-size market −12\.8%.*13 new.*4 up.*13 cut.*10 out/);
+    expect(cards()[0]).toMatch(/Radhakishan Damani.*3 filed names grouped · 2 companies.*₹10,120 Cr.*—.*13% of the value has a 1-year price/);
+    expect(cards()[1]).toMatch(/Ashish Kacholia.*39 companies.*₹2,920 Cr.*\+24\.0%.*same-size market −12\.8%.*13 new.*4 up.*13 cut.*10 out/);
     fireEvent.change(within(sec).getByRole("combobox", { name: /Sort by/ }), { target: { value: "name" } });
     expect(cards()[0]).toMatch(/^Ashish Kacholia/);
     expect(sec.textContent).toMatch(/It is not the investor's own return/);
@@ -135,7 +135,7 @@ describe("task #289: a tracked investor's page", () => {
   it("names grouped, four tiles, stock picks with FinLit's view, filters, how the stakes have done, moves, sector and size", async () => {
     PLAN = "gold"; open("/superinvestors/ashish-kacholia");
     await screen.findByRole("heading", { name: "Names grouped here" });
-    expect(text()).toMatch(/Named with 1% or more in 39 listed companies under 3 names, worth ₹2,920 cr at today's prices/);
+    expect(text()).toMatch(/Named with 1% or more in 39 listed companies under 3 names, worth ₹2,920 Cr at today's prices/);
     expect(document.querySelector(".sx-names")!.textContent).toMatch(/Ashish Kacholia · Person · 30 companies.*Bengal Finance & Investment Pvt\. Ltd · Company · 14 companies.*Suryavanshi.*4 companies/);
     const tiles = [...document.querySelectorAll(".sx-stats .si-stat")].map((t) => t.textContent);
     expect(tiles[2]).toMatch(/Moves since a year ago40.*13 new · 4 up · 13 cut · 10 no longer named/);
@@ -143,7 +143,7 @@ describe("task #289: a tracked investor's page", () => {
     const sec = screen.getByRole("heading", { name: "Stock picks and weightings" }).closest("section")!;
     const rows = () => within(sec).getAllByRole("row").slice(1).map((r) => r.textContent!);
     expect(rows()).toHaveLength(3);                                          // QPOWER is no longer named: not a holding today
-    expect(rows()[0]).toMatch(/SHAILY.*SHAILY · Micro · Filing Sep 2026 · 2 names.*4\.94%.*−0\.27 pts in the year.*₹706 cr.*24\.2% of the value.*50Average.*Short Sideways.*Long Uptrend.*In line.*\+30\.0%/);
+    expect(rows()[0]).toMatch(/SHAILY.*SHAILY · Micro · Filing Sep 2026 · 2 names.*4\.94%.*−0\.27 pts in the year.*₹706 Cr.*24\.2% of the value.*50Average.*Short Sideways.*Long Uptrend.*In line.*\+30\.0%/);
     expect(rows()[1]).toMatch(/ESDS.*new this year.*80Strong.*Leader.*Mukul Agrawal|ESDS.*new this year.*80Strong.*Leader/);
     expect(rows()[2]).toMatch(/TIRUMALCHM.*year-ago figure: source error/);
     fireEvent.click(within(sec).getByRole("button", { name: /Prism Strong or Healthy 1/ }));
@@ -156,9 +156,9 @@ describe("task #289: a tracked investor's page", () => {
     expect(perf.textContent).toMatch(/Named stakes, 1-year price move\+24\.0%Same-size market−12\.8%Share of the value with a 1-year price78%/);
     expect(perf.textContent).toMatch(/It is not the investor's own return/);
     const moves = screen.getByRole("heading", { name: "Moves" }).closest("section")!;
-    expect(moves.textContent).toMatch(/New stake.*ESDS.*not named → 2\.05%.*No longer named.*QPOWER.*1\.67% → under 1%.*about ₹199 cr/);
+    expect(moves.textContent).toMatch(/New stake.*ESDS.*not named → 2\.05%.*No longer named.*QPOWER.*1\.67% → under 1%.*about ₹199 Cr/);
     const mix = screen.getByRole("heading", { name: "Sector and size" }).closest("section")!;
-    expect(mix.textContent).toMatch(/By sector.*Information Technology.*10\.3%.*By company size.*Micro.*below ₹10,000 cr · 37 companies.*66\.5%.*Small.*33\.5%/);
+    expect(mix.textContent).toMatch(/By sector.*Information Technology.*10\.3%.*By company size.*Micro.*below ₹10,000 Cr · 37 companies.*66\.5%.*Small.*33\.5%/);
     expect(text()).toMatch(/Tracked investors\. A list kept by FinLit's editors/);
     expect(text()).not.toMatch(/Silver/);
   });

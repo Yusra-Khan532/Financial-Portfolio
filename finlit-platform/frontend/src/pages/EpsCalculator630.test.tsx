@@ -132,10 +132,10 @@ describe("task #630, MEDIUM", () => {
     expect(field("px").querySelector(".dcf-err")!.textContent).toBe("The share price can be at most ₹10,00,000.");
     // the largest allowed profit over a tiny share count: compact rupees, and ratios that would read 0.00 read <0.01
     cleanup(); open("?np=1000000&pd=0&sh=0.0001&px=300&g=12");
-    expect(fig(/^EPS/)).toBe("₹1,000.00 cr");
+    expect(fig(/^EPS/)).toBe("₹1,000.00 Cr");
     expect(fig(/P\/E ratio/)).toBe("<0.01x");
     expect(fig(/PEG ratio/)).toBe("<0.01");
-    expect(fig(/Implied 5Y EPS/)).toBe("₹1,762.34 cr");
+    expect(fig(/Implied 5Y EPS/)).toBe("₹1,762.34 Cr");
     expect(work(/^EPS/)).toBe("(10.00 lakh − 0.00) ÷ 0.0001000 · Basic");   // en-IN grouping and the same precision everywhere
     expect(document.querySelector(".eps-res")!.textContent).not.toMatch(/0\.00x|(^|[^\d.,])\d{4,}\.\d/);   // no 0.00 multiple, no ungrouped whole number (was "99999999999.90")
     expect(css).toMatch(/\.eps \.eps-tile b \{ overflow-wrap: normal; word-break: normal; \}/);

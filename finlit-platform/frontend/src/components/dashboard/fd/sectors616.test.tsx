@@ -115,7 +115,7 @@ describe("task #616 pack 08 · the helpers", () => {
 describe("task #616 pack 08 · the section", () => {
   it("left: 5 up and 5 down with the counts, then Show all 22 sectors and back; rows open the sector's page", async () => {
     show();
-    expect(screen.getByText("Today's move · 22 sectors · companies above ₹100 crore")).toBeTruthy();
+    expect(screen.getByText("Today's move · 22 sectors · companies above ₹100 Cr")).toBeTruthy();
     expect(screen.getByRole("img", { name: "11 sectors up, 10 down" })).toBeTruthy();
     const left = () => document.querySelectorAll(".fd-sc-mv li");
     expect(left()).toHaveLength(10);

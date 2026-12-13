@@ -32,13 +32,13 @@ describe("formatting: minus sign, rounding, no negative zero", () => {
     expect(fmtPct(57.94, 1, true)).toBe("+57.9%");
     expect(fmtPct(102.3, 1, true)).toBe("+102.3%");
     expect(fmtPct(1234.5, 1)).toBe("1,234.5%");
-    expect(fmtCr(-312.4)).toBe("−₹312 crore");
-    expect(fmtCr(123456.7)).toBe("₹1,23,457 crore");
+    expect(fmtCr(-312.4)).toBe("−₹312 Cr");
+    expect(fmtCr(123456.7)).toBe("₹1,23,457 Cr");
   });
   it("a value that rounds to zero carries no sign", () => {
     expect(fmtPct(-0.04)).toBe("0.0%");
     expect(fmtPct(0.04, 1, true)).toBe("0.0%");
-    expect(fmtCr(-0.04)).toBe("₹0.0 crore");
+    expect(fmtCr(-0.04)).toBe("₹0.0 Cr");
     expect(fmtPct(null)).toBe("n/a");
   });
 });
@@ -86,7 +86,7 @@ describe("Rule 1: OCF margin below 0% -> Critical", () => {
     const r = mock();
     const x = w(r, "ocf_negative")!;
     expect(x.text).toBe("Revenue is not generating positive operating cash"); expect(x.severity).toBe("Critical");
-    expect(x.why).toBe("FY26 operating cash flow was −₹101 crore on revenue of ₹1,579 crore, an OCF margin of −6.4%.");
+    expect(x.why).toBe("FY26 operating cash flow was −₹101 Cr on revenue of ₹1,579 Cr, an OCF margin of −6.4%.");
     expect(x.pattern).toBe("This year only");
   });
   it("does not trigger at exactly 0% or when the margin rounds to 0.0%", () => {
@@ -128,7 +128,7 @@ describe("Rule 2: OCF margin below 5% for 3 years -> High", () => {
 });
 
 describe("Rule 3: revenue growth positive and OCF negative -> Critical", () => {
-  it("triggers", () => { const x = w(mock(), "sales_not_cash")!; expect(x.severity).toBe("Critical"); expect(x.text).toBe("Sales growth is not translating into cash"); expect(x.why).toBe("Revenue grew 57.9% in FY26 while operating cash flow was −₹101 crore."); expect(x.investigate).toBe("working capital requirements and customer collections"); });
+  it("triggers", () => { const x = w(mock(), "sales_not_cash")!; expect(x.severity).toBe("Critical"); expect(x.text).toBe("Sales growth is not translating into cash"); expect(x.why).toBe("Revenue grew 57.9% in FY26 while operating cash flow was −₹101 Cr."); expect(x.investigate).toBe("working capital requirements and customer collections"); });
   it("not when revenue is flat or falling", () => {
     expect(ids(run({ rev: [1000, 1000, 1000, 1000, 1000, 1000, 1000], ocf: [1, 1, 1, 1, 1, 1, -50] }))).not.toContain("sales_not_cash");
     expect(ids(run({ rev: [1000, 1000, 1000, 1000, 1000, 1000, 900], ocf: [1, 1, 1, 1, 1, 1, -50] }))).not.toContain("sales_not_cash");
@@ -174,7 +174,7 @@ describe("Rule 6: debtor days increase over 20% -> High", () => {
 
 describe("Rule 7: free cash flow negative for 3 consecutive years -> High", () => {
   const neg = (n: number, extra: Parameters<typeof co>[0] = {}) => run({ rev: Array(7).fill(1000), fcf: [50, 50, 50, 50, ...Array(3).fill(-20).map((v, i) => (i < n ? v : 20)).reverse().slice(0)].slice(0, 7), ...extra });
-  it("triggers on three negative years", () => { const r = run({ rev: Array(7).fill(1000), fcf: [50, 50, 50, 50, -10, -20, -30] }); const x = w(r, "fcf_negative")!; expect(x.severity).toBe("High"); expect(x.text).toBe("Expansion may require external funding"); expect(x.why).toBe("Free cash flow was negative in each of the last 3 years: FY24 −₹10 crore, FY25 −₹20 crore, FY26 −₹30 crore."); });
+  it("triggers on three negative years", () => { const r = run({ rev: Array(7).fill(1000), fcf: [50, 50, 50, 50, -10, -20, -30] }); const x = w(r, "fcf_negative")!; expect(x.severity).toBe("High"); expect(x.text).toBe("Expansion may require external funding"); expect(x.why).toBe("Free cash flow was negative in each of the last 3 years: FY24 −₹10 Cr, FY25 −₹20 Cr, FY26 −₹30 Cr."); });
   it("not on two negative years or a zero", () => {
     expect(ids(run({ rev: Array(7).fill(1000), fcf: [50, 50, 50, 50, 10, -20, -30] }))).not.toContain("fcf_negative");
     expect(ids(run({ rev: Array(7).fill(1000), fcf: [50, 50, 50, 50, -10, 0, -30] }))).not.toContain("fcf_negative");
@@ -214,7 +214,7 @@ describe("Rule 8: five-year OCF below five-year net profit -> High", () => {
   it("triggers", () => {
     const r = run({ rev: Array(7).fill(1000), np: Array(7).fill(100), ocf: [100, 100, 80, 80, 80, 80, 80] });
     expect(w(r, "cum_ocf_profit")!.text).toBe("Earnings have weak cash backing"); expect(w(r, "cum_ocf_profit")!.severity).toBe("High");
-    expect(w(r, "cum_ocf_profit")!.why).toBe("Over FY22 to FY26 operating cash flow totalled ₹400 crore against net profit of ₹500 crore, 80% of profit."); expect(w(r, "cum_ocf_profit")!.pattern).toBe("5-year view");
+    expect(w(r, "cum_ocf_profit")!.why).toBe("Over FY22 to FY26 operating cash flow totalled ₹400 Cr against net profit of ₹500 Cr, 80% of profit."); expect(w(r, "cum_ocf_profit")!.pattern).toBe("5-year view");
   });
   it("boundary: equal totals do not trigger", () => { expect(ids(run({ rev: Array(7).fill(1000), np: Array(7).fill(100), ocf: [1, 1, 100, 100, 100, 100, 100] }))).not.toContain("cum_ocf_profit"); });
   it("needs five years of both figures", () => {

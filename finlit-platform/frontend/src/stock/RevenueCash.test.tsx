@@ -109,7 +109,7 @@ describe("trend chart", () => {
     const link = screen.getByRole("button", { name: "Show as table" }); expect(link.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(link);
     const tbl = screen.getByRole("table"); const rows = within(tbl).getAllByRole("row");
-    expect(rows).toHaveLength(6); expect(rows[5].textContent).toBe("FY26+57.9%−6.4%₹1,579 crore−₹101 crore");
+    expect(rows).toHaveLength(6); expect(rows[5].textContent).toBe("FY26+57.9%−6.4%₹1,579 Cr−₹101 Cr");
     expect(screen.getByRole("button", { name: "Hide table" }).getAttribute("aria-expanded")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: "Hide table" })); expect(screen.queryByRole("table")).toBeNull();
   });
@@ -119,7 +119,7 @@ describe("trend chart", () => {
     expect(container.querySelectorAll(".rcx-l-ocf").length).toBe(2);   // two separate segments around the hole
     fireEvent.click(screen.getByRole("button", { name: "Show as table" }));
     const row = within(screen.getByRole("table")).getAllByRole("row").find((r) => r.textContent!.startsWith("FY23"))!;
-    expect(row.textContent).toBe("FY230.0%n/a₹1,000 croren/a");
+    expect(row.textContent).toBe("FY230.0%n/a₹1,000 Crn/a");
   });
   it("the axis always contains zero and uses round ticks", () => {
     expect(niceTicks(-6.4, 57.9)).toEqual([-20, 0, 20, 40, 60]); expect(niceTicks(3, 8)[0]).toBe(0); expect(niceTicks(-8, -2).at(-1)).toBe(0);

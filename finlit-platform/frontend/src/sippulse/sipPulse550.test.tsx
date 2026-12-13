@@ -81,7 +81,7 @@ describe("task #550: the page draws AMFI's real figures", () => {
     expect(h.querySelectorAll(".spl-groups .spl-kpi")).toHaveLength(26);
     for (const b of h.querySelectorAll<HTMLElement>(".spl-ib")) expect(NOTES[b.dataset.g!], b.dataset.g).toBeTruthy();
     const txt = h.querySelector("#spl-groups")!.textContent!;
-    for (const s of ["₹83.39 lakh Cr", "23.3%", "4 of 13", "60.2%", "28.8%", "from 13.4%", "34.2%", "from 44.0%", "72%", "₹12,974 Cr", "₹6,566 Cr", "silver up 57%", "₹3,514 Cr", "+31.4%", "₹3.96 lakh Cr", "28.78 Cr", "+15.80 lakh"]) expect(txt, s).toContain(s);
+    for (const s of ["₹83.39 L Cr", "23.3%", "4 of 13", "60.2%", "28.8%", "from 13.4%", "34.2%", "from 44.0%", "72%", "₹12,974 Cr", "₹6,566 Cr", "silver up 57%", "₹3,514 Cr", "+31.4%", "₹3.96 L Cr", "28.78 Cr", "+15.80 lakh"]) expect(txt, s).toContain(s);
     const sip = [...h.querySelectorAll(".spl-kpi")].find((k) => k.textContent!.startsWith("SIP figures"))!;
     expect(sip.querySelector(".spl-kv")!.textContent).toBe("—");
     expect(sip.textContent).toContain("not in AMFI's data file");
@@ -94,7 +94,7 @@ describe("task #550: the page draws AMFI's real figures", () => {
     expect(h.querySelector("#spl-sside h3")!.textContent).toBe("Defence");
     (h.querySelector('#spl-sboard tr[data-v="Banking and financial"]') as HTMLElement).click();
     expect(h.querySelector("#spl-sside h3")!.textContent).toBe("Banking and financial");
-    expect(h.querySelector("#spl-sstrip")!.textContent).toContain("₹6.01 lakh Cr");
+    expect(h.querySelector("#spl-sstrip")!.textContent).toContain("₹6.01 L Cr");
     // sorting the table by 1-year return puts the highest first
     (h.querySelector('#spl-sboard [data-act="sort"][data-v="r1"]') as HTMLElement).click();
     expect(h.querySelector("#spl-sboard tbody tr td")!.textContent).toBe("Defence");

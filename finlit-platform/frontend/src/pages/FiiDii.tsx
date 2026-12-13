@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
-import { MINUS, dateIN, nf } from "../lib/format";
+import { MINUS, dateIN, datesInText, nf } from "../lib/format";
 import { useFlows, type Flows, type FlowDay, type Period, type Side, type Streak } from "../lib/flows";
 import {
   RANGES, absorption, longDay, togetherWords, ageLabel, availability, combined, diiFeedText, windowText, commonSpan, gapText, corrWords, cumulative, diiGap, diiState, filterDays, grp, indexCorrelation, inr, isRange, level, monthGrid,
@@ -427,7 +427,7 @@ function Reconcile({ f }: { f: Flows }) {
         <li key={x.m}>
           <div className="fl-rec-h"><b>{dateIN(`${x.m}-01`, { month: "long", year: "numeric" })}</b><span className={x.matchesNse ? "gain" : ""}>{x.matchesNse ? `All ${x.sessions} NSE provisional` : `${x.sessions - x.other.length} of ${x.sessions} NSE provisional`}</span></div>
           <div className="fl-rec-v"><span>FII <b className={tone(x.fii)}>{inr(x.fii, { sign: true })}</b></span><span>DII <b className={tone(x.dii)}>{inr(x.dii, { sign: true })}</b></span></div>
-          <p>{x.note}</p></li>))}</ul>
+          <p>{datesInText(x.note)}</p></li>))}</ul>
     </div>
   );
 }
