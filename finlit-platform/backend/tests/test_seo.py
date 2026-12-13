@@ -252,10 +252,13 @@ async def test_an_etfs_fund_address_moves_for_good_to_its_one_etf_page(site):
 
 def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_phone():
     org = seo.organization(BASE)[0]
-    # task #549: the footer's Follow on LinkedIn and Follow on Instagram name the same two profiles (frontend/src/content/site.ts COMPANY)
-    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"]["name"] == "Nishant Jain"
+    # task #549: the footer's Follow on LinkedIn and Follow on Instagram (frontend/src/content/site.ts COMPANY) are FinLit's profiles, so sameAs names them.
+    # Task #690 (13 Dec 2026): sameAs also names the confirmed profiles that have no Follow button (X, YouTube, Crunchbase); it is seo.PROFILES, tested in test_seo_identity.py
+    assert org["sameAs"][:2] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"]["name"] == "Nishant Jain"
     site = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "content" / "site.ts").read_text(encoding="utf-8")
-    assert all(f'"{u}"' in site for u in org["sameAs"])
+    company = site.split("export const COMPANY = {", 1)[1].split("};", 1)[0]                  # FinLit's own block, not the team's personal links
+    footer = re.findall(r'(?:linkedin|instagram|x|twitter|youtube|facebook): "(https://[^"]+)"', company)
+    assert footer and all(u in org["sameAs"] for u in footer)                            # the footer never links a profile sameAs leaves out
     assert "telephone" not in json.dumps(org) and "0000000" not in json.dumps(org)
 
 
