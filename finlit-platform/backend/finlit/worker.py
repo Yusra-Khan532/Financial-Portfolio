@@ -1167,6 +1167,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
     p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: INGEST_LIMIT, else 500)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
+    sub.add_parser("indexnow", help="tell Bing and the other IndexNow engines which public addresses are new or changed (task #664)")
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
     p_ip.add_argument("--max-minutes", type=float, default=10.0, help="start no new file after this many minutes")
@@ -2396,6 +2397,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print(await jobs.rebuild_metrics(store, args.only_missing), "companies updated")
             else:
                 print(await jobs.refresh_indices(store))
+            return 0
+        if args.cmd == "indexnow":   # task #664: no FinEdge call; the site's own sitemap and the IndexNow endpoint
+            from . import indexnow
+            print(json.dumps(await indexnow.run(store, settings), default=str))
             return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source

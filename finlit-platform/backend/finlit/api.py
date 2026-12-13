@@ -1243,6 +1243,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all
     app.include_router(__import__("finlit.scores_export_api", fromlist=["router"]).router)   # /internal/export/scores: the nightly scores export for the owner's archive (task #326), before the website
+    __import__("finlit.indexnow", fromlist=["mount"]).mount(app, settings)   # /<key>.txt: the IndexNow key file (task #664), before both catch-alls
     if settings.site_api_url:
         register_catch_all(app, settings.site_api_url)  # last: everything the research API does not own
     if settings.frontend_dist:  # one container serves the website and the API (see finlit/web.py)

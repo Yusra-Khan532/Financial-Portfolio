@@ -17,6 +17,7 @@ ANON's plan), then seo.company_facts. Every figure keeps its own date, so a reco
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import logging
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -55,8 +56,37 @@ async def stored(conn: Any, symbol: str, consolidated: bool) -> Optional[Dict[st
     return json.loads(facts) if isinstance(facts, (str, bytes)) else facts
 
 
-UPSERT = ("INSERT INTO seo_facts(symbol, statement, facts, built_at) VALUES ($1, $2, $3::jsonb, now()) "
-          "ON CONFLICT (symbol, statement) DO UPDATE SET facts = EXCLUDED.facts, built_at = EXCLUDED.built_at")
+# Task #664 (S4): what in a facts record moves with the price, so it is no change of the page's own figures: the price itself, its day, the 52-week
+# range, the day the report was built, and the ratios that divide by the price. Everything else (the latest quarter, five years, owners, peers,
+# dividend, identity, the statement-based ratios) changes only when the company files or its listing changes.
+DAILY = ("price", "priceDay", "high52", "low52", "built", "priceAsOf")
+PRICE_METRICS = ("market_cap", "pe", "pb", "dividend_yield", "ev_ebitda")
+
+
+def _steady(v: Any) -> Any:
+    """Floats to 6 significant digits (a figure recomputed from the same filing reads the same), dicts and lists walked."""
+    if isinstance(v, float):
+        return float(f"{v:.6g}")
+    if isinstance(v, dict):
+        return {k: _steady(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_steady(x) for x in v]
+    return v
+
+
+def digest(facts: Dict[str, Any]) -> str:
+    """A digest of the facts that do not move with the price. Two records of the same filings on different days give the same digest."""
+    stable = {k: v for k, v in facts.items() if k not in DAILY}
+    stable["metrics"] = {k: v for k, v in (facts.get("metrics") or {}).items() if k not in PRICE_METRICS}
+    stable["peers"] = sorted(str(p.get("symbol")) for p in (facts.get("peers") or []) if isinstance(p, dict))   # which peers, not their order
+    return hashlib.sha256(json.dumps(_steady(stable), sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+
+# changed_at moves only when the digest changes (task #664). A row kept before the digest existed learns it on its next build and keeps changed_at
+# as it was (empty: when it last changed is not known); a new row starts changed now.
+UPSERT = ("INSERT INTO seo_facts(symbol, statement, facts, built_at, facts_hash, changed_at) VALUES ($1, $2, $3::jsonb, now(), $4, now()) "
+          "ON CONFLICT (symbol, statement) DO UPDATE SET facts = EXCLUDED.facts, built_at = EXCLUDED.built_at, facts_hash = EXCLUDED.facts_hash, "
+          "changed_at = CASE WHEN seo_facts.facts_hash IS NULL OR seo_facts.facts_hash = EXCLUDED.facts_hash THEN seo_facts.changed_at ELSE now() END")
 
 
 async def keep(store: Any, symbol: str, statement: str, sections: Dict[str, Any]) -> bool:
@@ -69,7 +99,7 @@ async def keep(store: Any, symbol: str, statement: str, sections: Dict[str, Any]
         if facts is None:
             return False
         async with store.pool.acquire() as conn:
-            await conn.execute(UPSERT, symbol.upper(), statement, json.dumps(facts, ensure_ascii=False, default=str))
+            await conn.execute(UPSERT, symbol.upper(), statement, json.dumps(facts, ensure_ascii=False, default=str), digest(facts))
         return True
     except Exception:
         log.exception("seo facts not kept for %s", symbol)
@@ -95,7 +125,7 @@ async def keep_before_drop(conn: Any, symbols: List[str], timeout: Optional[floa
         if facts is None:
             missing += 1
             continue
-        await conn.execute(UPSERT, symbol, statement, json.dumps(facts, ensure_ascii=False, default=str), timeout=timeout)
+        await conn.execute(UPSERT, symbol, statement, json.dumps(facts, ensure_ascii=False, default=str), digest(facts), timeout=timeout)
         kept += 1
     return kept, missing
 

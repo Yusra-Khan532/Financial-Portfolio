@@ -38,6 +38,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `seo_facts` (migration 245): each company's compact facts record, the figures its page shows to search engines and AI crawlers (`finlit/seofacts.py`), one row per company and basis | new table; measured 1,298 bytes a row as stored (1,717 characters of JSON) for a large company on the test database, so about 8 MB for about 5,900 companies, under 0.2% of the database; filled by the nightly `score` job (at most 1,500 companies a night; it scores each company again once its score is 7 days old, so every listed company has a row within about a week) and by every full report build, and written for each company just before the `prune` job drops its stored report, in the same commit | the database (`seo_facts`); figures a visitor who is not signed in may see, each with its own date, no member data | drop the table and revert the PR: the company pages go back to reading stored reports only |
 | Rows of companies that leave the symbol list | kept (a few KB each); the page reads a row only for a company in `companies` | `seo_facts` | none needed |
 
+**13 Dec 2026, task #664** (two columns and a new small table, nothing removed or moved; created at the first deploy of this change, `worker migrate`; measured first: disk 64.7% used, database 6,024 MB, from `/api/jobs/status` at 19:36 IST):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `seo_facts.facts_hash` and `seo_facts.changed_at` (migration 247): a digest of the company's figures that do not move with the price, and when it last changed (`finlit/seofacts.py`) | two new columns, no default (added without rewriting the table); 65 bytes for the digest and 8 for the date a row, so under 1 MB for every company; filled as each record is next kept, rows kept before stay empty until then | the database (`seo_facts`); no member data | drop the two columns and revert the PR: nothing else reads them |
+| `indexnow_sent` (migration 247): each public address told to IndexNow and when (`finlit/indexnow.py`) | new table; measured 1.3 MB on the test database for the live sitemap's 11,027 addresses (13 Dec 2026), and it grows only with the sitemap | the database (`indexnow_sent`); addresses only, no member data | drop the table and revert the PR: the next run would send every address once more |
+
 **13 Dec 2026, task #678 part 3** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
