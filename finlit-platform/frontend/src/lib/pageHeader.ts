@@ -6,7 +6,7 @@ import { HEADER_ITEMS, type NavItem } from "./nav";
 const SHORT: Record<string, string> = {
   "/screener": "Stock screener", "/advanced-score-screener": "Advanced screener", "/query-builder": "Query builder",
   "/fund-score-screener": "Mutual Fund Score screener", "/research": "Company report", "/compare": "Compare", "/prism": "FinLit Prism", "/outlook": "Forecasting",
-  "/premium/report": "Premium reports", "/eps-calculator": "P/E, EPS & PEG calculator", "/dcf": "DCF calculator", "/sip-calculator": "SIP calculator", "/xirr-calculator": "XIRR calculator",
+  "/premium/report": "Premium reports", "/eps-calculator": "P/E, EPS & PEG calculator", "/dcf-calculator": "DCF calculator", "/sip-calculator": "SIP calculator", "/xirr-calculator": "XIRR calculator",
   "/graphs": "Chart builder", "/graphs/advanced": "Correlation charts", "/fii-dii": "FII & DII", "/macro": "India economy",
   "/results": "Results", "/results/quarter": "Results", "/ipo": "IPO", "/news": "News & filings", "/news/journal": "News Journal",
   "/funds/screener": "Mutual fund screener", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",

@@ -214,7 +214,7 @@ async def test_the_company_directory_lists_every_company_under_its_letter(site):
 def test_every_link_text_and_address_is_used_once_and_the_heading_words_are_in_the_text():
     """Audit tools flag repeated link texts and a heading whose words the text never says."""
     import re
-    for path in ("", "screener", "dcf", "companies"):
+    for path in ("", "screener", "dcf-calculator", "companies"):
         body = seo.render_static(BASE, path).body
         links = re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', body)
         texts = [t.lower() for _, t in links]

@@ -94,7 +94,7 @@ PUBLIC: Dict[str, Page] = {
     "sortino-ratio-calculator": Page("Sortino Ratio Calculator: Return per Unit of Downside | FinLit", "Work out the annualised Sortino ratio from returns or prices: the return above a minimum acceptable return per unit of downside, every step shown. Free.",
                                      "Sortino ratio calculator", "The return a series earned above a minimum acceptable return for each unit of downside, counting only the falls below it, made yearly.", "Sortino ratio calculator"),
     "eps-calculator": Page("P/E, EPS & PEG Calculator: EPS, P/E and PEG | FinLit", "Work out earnings per share, the P/E ratio and the PEG ratio from profit, share count and price, with every formula shown. Free.", "P/E, EPS & PEG calculator", "Earnings per share, P/E and PEG from profit, share count and price, with the formula shown.", "P/E, EPS & PEG calculator"),
-    "dcf": Page("DCF Calculator: Estimate a Company's Value | FinLit", "Build a simple discounted cash flow from the numbers you enter and see how the value changes with each assumption. A scenario tool, not a forecast.", "DCF calculator", "A discounted cash flow calculator where every assumption is yours.", "DCF calculator"),
+    "dcf-calculator": Page("DCF Calculator: Estimate a Company's Value | FinLit", "Build a simple discounted cash flow from the numbers you enter and see how the value changes with each assumption. A scenario tool, not a forecast.", "DCF calculator", "A discounted cash flow calculator where every assumption is yours.", "DCF calculator"),
     "macro": Page("India Macro Indicators: CPI, GDP, Repo Rate Data | FinLit", "India's inflation, growth, interest rates, reserves and more in one place, from MoSPI and RBI releases, with plain-English readings.", "India macro indicators", "Inflation, growth, interest rates and reserves from official releases.", "Macro"),
     "fii-dii": Page("FII and DII Data: Daily Institutional Flows | FinLit", "Daily FII and DII buying and selling in Indian equities, with trends over time and what the flows describe. Information only.", "FII and DII activity", "Daily institutional flows in Indian equities.", "FII and DII"),
     "sectors": Page("Sector Performance India: Sector Pulse and Rotation | FinLit", "See which Indian sectors are strengthening or weakening, how breadth is changing and which companies lead each sector.", "Indian sectors", "Sector states, breadth and leaders across Indian markets.", "Sectors"),
@@ -247,6 +247,8 @@ KEEP_QUERY: Dict[str, str] = {
     # task #707 (live audit, 13 Dec 2026): Discover's Themes view is /discover (frontend discovery/model.ts pathOf); /discover/themes showed the same view as
     # a thin copy with its own canonical, so it opens /discover, its table's filters and sort kept
     "discover/themes": "/discover",
+    # task #665 part 5 (search plan Phase 2): the DCF calculator's address says what it is; /dcf, its links and its ?sym= copies open /dcf-calculator
+    "dcf": "/dcf-calculator",
 }
 
 
@@ -423,7 +425,7 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
 # read them as tools that run in the browser. Free means the page's own PageHeader says plan="free" and lib/nav.ts gives it no Gold tag; the DCF
 # calculator sits behind the Gold plan (frontend/src/pages/Dcf.tsx), so it says so and names no price. No rating is given: FinLit collects none.
 CALCULATORS: Dict[str, bool] = {"sip-calculator": True, "xirr-calculator": True, "sharpe-ratio-calculator": True, "sortino-ratio-calculator": True,
-                                "eps-calculator": True, "dcf": False}   # page -> free for every visitor
+                                "eps-calculator": True, "dcf-calculator": False}   # page -> free for every visitor
 
 
 def web_application(base: str, p: str) -> Dict[str, Any]:

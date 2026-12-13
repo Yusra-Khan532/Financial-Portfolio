@@ -222,7 +222,7 @@
               {
                 "label": "DCF valuation calculator",
                 "sub": "Estimate intrinsic value using projected future cash flows",
-                "href": "/dcf",
+                "href": "/dcf-calculator",
                 "icon": "M7 4h10M7 8h10M7 4c6 0 6 8 0 8l7 8",
                 "needsGold": true
               },

@@ -79,7 +79,7 @@ export const MENU: MenuGroup[] = [
   // task #499 (developer file 43, data/pages.json): every page's line is the pack's i text, word for word (the calculators lost their full stops)
   { id: "calc", title: "Valuation & SIP calculators", line: "Fair value, P/E, DCF, SIP growth, Sharpe and Sortino", short: "Calculators", icon: "gauge", items: [
     i("/eps-calculator", "P/E, EPS & PEG calculator", "Estimate earnings per share and explore P/E and PEG", "gauge"),
-    i("/dcf", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", "rupee", { gold: true }),
+    i("/dcf-calculator", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", "rupee", { gold: true }),
     i("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today’s price assumes", "gauge", { gold: true }),
     i("/sip-calculator", "SIP calculator", "Project potential wealth creation through monthly investments", "spark"),
     // task #484 (team, 1 Dec 2026: "remove this calculator from here. just add it as a calculated column in mutual fund and mutual fund screener section and also

@@ -90,7 +90,7 @@ describe("task #616 pack 13 · Shortcuts", () => {
     render(<MemoryRouter><ShortcutsBody alerts={0} companies={5712} terms={TERMS.length} /></MemoryRouter>);
     expect([...document.querySelectorAll(".fd-sk-t")].map((a) => [a.querySelector("b")!.textContent, a.querySelector("small")!.textContent, a.getAttribute("href")])).toEqual([
       ["Alerts", "None set by you yet", "/alerts"], ["Screener", "Narrow 5,712 companies", "/screener"], ["Stress Lab", "Crude, rupee and rate shocks", "/research/stress-lab"],
-      ["DCF calculator", "Value from your assumptions", "/dcf"], ["Compare companies", "Side by side", "/compare"], ["Glossary", `${TERMS.length.toLocaleString("en-IN")} terms in plain words`, "/glossary"]]);
+      ["DCF calculator", "Value from your assumptions", "/dcf-calculator"], ["Compare companies", "Side by side", "/compare"], ["Glossary", `${TERMS.length.toLocaleString("en-IN")} terms in plain words`, "/glossary"]]);
     expect(screen.getByText("Every shortcut is also in the top menu.")).toBeTruthy();
   });
   it("the lines before their figures arrive never guess", () => {

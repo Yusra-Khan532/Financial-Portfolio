@@ -3,6 +3,7 @@ import { PageLoading } from "./components/LogoLoader";
 import { lazyPage as lazy } from "./lib/resilience";
 import { Navigate, Route, Routes } from "react-router";
 import { Layout } from "./components/Layout";
+import { MovedTo } from "./components/MovedTo";
 import { UpdateBanner } from "./components/UpdateBanner";
 import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
@@ -183,7 +184,8 @@ export default function App() {
             <Route path="funds/:id" element={<FundDetailPage />} />
             <Route path="funds/:id/similar" element={<FundSimilarPage />} />
             <Route path="watchlist" element={<WatchlistPage />} />
-            <Route path="dcf" element={<DcfPage />} />
+            <Route path="dcf-calculator" element={<DcfPage />} />
+            <Route path="dcf" element={<MovedTo to="/dcf-calculator" />} />{/* task #665 part 5: the address says what it is; the server answers /dcf with a 301 (seo.KEEP_QUERY) */}
             <Route path="reverse-valuation" element={<ReverseValuationPage />} />
             <Route path="outlook" element={<OutlookIndexPage />} />
             <Route path="outlook/:symbol" element={<OutlookPage />} />

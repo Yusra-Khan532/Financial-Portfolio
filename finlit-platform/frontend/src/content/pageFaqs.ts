@@ -429,7 +429,7 @@ export const PAGE_FAQS: PageFaq[] = [
   "title": "DCF valuation calculator",
   "section": "Investment calculators",
   "routes": [
-   "/dcf"
+   "/dcf-calculator"
   ],
   "plan": "Gold",
   "items": [

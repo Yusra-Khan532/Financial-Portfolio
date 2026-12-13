@@ -74,7 +74,7 @@ describe("Raise a Query and Share feedback", () => {
     expect((st.sent[0] as { email?: string }).email).toBeUndefined();                // a member is reached through the account
   });
   it("feedback takes a star rating alone, and sends the rating, the type and the page", async () => {
-    open("/dcf");
+    open("/dcf-calculator");
     fireEvent.click(screen.getByRole("button", { name: "Share feedback" }));
     const dlg = screen.getByRole("dialog", { name: "Share feedback" });
     fireEvent.click(within(dlg).getByRole("button", { name: "Send feedback" }));
@@ -83,7 +83,7 @@ describe("Raise a Query and Share feedback", () => {
     fireEvent.click(within(dlg).getByRole("radio", { name: "Look and feel" }));
     fireEvent.click(within(dlg).getByRole("button", { name: "Send feedback" }));
     await waitFor(() => expect(within(dlg).getByRole("status").textContent).toMatch(/Thank you/));
-    expect(st.sent[0]).toMatchObject({ kind: "feedback", page: "/dcf", pageName: "DCF valuation calculator", category: "ui_ux", rating: 4, message: "" });
+    expect(st.sent[0]).toMatchObject({ kind: "feedback", page: "/dcf-calculator", pageName: "DCF valuation calculator", category: "ui_ux", rating: 4, message: "" });
   });
   it("a visitor must give an email, and it is sent with the message", async () => {
     st.user = null;

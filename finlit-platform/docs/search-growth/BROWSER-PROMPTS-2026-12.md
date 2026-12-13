@@ -114,7 +114,7 @@ RULES (follow all of them):
    https://finlitventures.com/
    https://finlitventures.com/screener
    https://finlitventures.com/compare
-   https://finlitventures.com/dcf
+   https://finlitventures.com/dcf-calculator
    https://finlitventures.com/funds
    https://finlitventures.com/etfs
    https://finlitventures.com/glossary

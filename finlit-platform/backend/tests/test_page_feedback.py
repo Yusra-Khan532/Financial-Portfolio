@@ -80,7 +80,7 @@ async def test_a_member_needs_no_email_and_is_recorded_with_the_plan_held_now(pa
 
 async def test_feedback_takes_a_rating_alone_or_words_alone_but_not_nothing(papp):
     c = await signed_in(papp, "fb@example.com")
-    ok = {"kind": "feedback", "page": "/dcf", "pageName": "DCF calculator"}
+    ok = {"kind": "feedback", "page": "/dcf-calculator", "pageName": "DCF calculator"}
     assert (await c.post("/api/page-feedback", json={**ok, "rating": 4})).status_code == 201
     assert (await c.post("/api/page-feedback", json={**ok, "message": "The sliders are easy to use.", "category": "praise"})).status_code == 201
     assert (await c.post("/api/page-feedback", json={**ok})).json()["detail"]["status"] == "empty_feedback"
@@ -140,7 +140,7 @@ async def test_a_query_is_emailed_to_the_team_mailbox_by_default(papp):
 async def test_feedback_is_stored_but_not_emailed_and_the_email_can_be_switched_off_or_moved(papp, monkeypatch):
     from dataclasses import replace
     async with new_client(papp) as anon:
-        r = await anon.post("/api/page-feedback", json={"kind": "feedback", "page": "/dcf", "pageName": "DCF calculator", "rating": 5, "email": "v@example.com"}, headers=ORIGIN)
+        r = await anon.post("/api/page-feedback", json={"kind": "feedback", "page": "/dcf-calculator", "pageName": "DCF calculator", "rating": 5, "email": "v@example.com"}, headers=ORIGIN)
         assert r.status_code == 201
     assert await last_mail(papp, "finlit.start@gmail.com") is None
     papp.state.settings = replace(papp.state.settings, feedback_notify_email="other@example.com")
@@ -175,7 +175,7 @@ async def test_only_an_administrator_with_the_two_step_sign_in_reads_the_inbox(p
 async def test_the_inbox_filters_by_kind_status_and_page_and_the_team_can_close_a_message(papp):
     member = await signed_in(papp, "m@example.com", plan="silver")
     await member.post("/api/page-feedback", json=query(email=None))
-    await member.post("/api/page-feedback", json={"kind": "feedback", "page": "/dcf", "pageName": "DCF calculator", "rating": 2, "message": "The slider range is too wide.", "category": "ui_ux"})
+    await member.post("/api/page-feedback", json={"kind": "feedback", "page": "/dcf-calculator", "pageName": "DCF calculator", "rating": 2, "message": "The slider range is too wide.", "category": "ui_ux"})
     admin = await mfa_admin(papp)
     got = (await admin.get("/api/admin/page-feedback")).json()
     assert got["total"] == 2 and got["counts"] == {"new": 2, "openQueries": 1}
@@ -183,7 +183,7 @@ async def test_the_inbox_filters_by_kind_status_and_page_and_the_team_can_close_
     q = [i for i in got["items"] if i["kind"] == "query"][0]
     assert q["page"] == "/score-screener" and q["pageName"] == "Basic score screener" and q["email"] == "m@example.com" and q["member"] is True and q["plan"] == "silver"
     assert (await admin.get("/api/admin/page-feedback?kind=feedback")).json()["total"] == 1
-    assert (await admin.get("/api/admin/page-feedback?page=/dcf")).json()["items"][0]["rating"] == 2
+    assert (await admin.get("/api/admin/page-feedback?page=/dcf-calculator")).json()["items"][0]["rating"] == 2
     assert (await admin.patch(f"/api/admin/page-feedback/{q['id']}", json={"status": "resolved", "note": "Answered by email."})).json()["status"] == "saved"
     after = (await admin.get("/api/admin/page-feedback?status=resolved")).json()
     assert after["total"] == 1 and after["items"][0]["note"] == "Answered by email." and after["items"][0]["handledAt"]
@@ -197,11 +197,11 @@ async def test_the_inbox_filters_by_kind_status_and_page_and_the_team_can_close_
 async def test_the_summary_says_which_pages_people_write_about_most(papp):
     c = await signed_in(papp, "s@example.com")
     for i, rating in enumerate((5, 3, 4)):
-        await c.post("/api/page-feedback", json={"kind": "feedback", "page": "/dcf", "pageName": "DCF calculator", "rating": rating, "message": f"Opinion number {i} on this page."})
+        await c.post("/api/page-feedback", json={"kind": "feedback", "page": "/dcf-calculator", "pageName": "DCF calculator", "rating": rating, "message": f"Opinion number {i} on this page."})
     await c.post("/api/page-feedback", json=query(email=None))
     admin = await mfa_admin(papp)
     pages = (await admin.get("/api/admin/page-feedback/summary")).json()["pages"]
-    assert pages[0] == {"page": "/dcf", "name": "DCF calculator", "total": 3, "queries": 0, "feedback": 3, "new": 3, "avgRating": 4.0, "rated": 3}
+    assert pages[0] == {"page": "/dcf-calculator", "name": "DCF calculator", "total": 3, "queries": 0, "feedback": 3, "new": 3, "avgRating": 4.0, "rated": 3}
     assert pages[1]["page"] == "/score-screener" and pages[1]["avgRating"] is None and pages[1]["queries"] == 1
     for x in (c, admin):
         await x.aclose()
