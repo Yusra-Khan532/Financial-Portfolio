@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import html
 import json
 import random
 import re
@@ -198,7 +199,7 @@ class Audit:
             if bot.lower() not in robots.lower():
                 self.flag("low", "robots", f"{bot} is not named in robots.txt (it then follows the * group)")
         r = await self.get(c, self.base + "/sitemap.xml")
-        locs = re.findall(r"<loc>([^<]+)</loc>", r.text) if r.status_code == 200 else []
+        locs = [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", r.text)] if r.status_code == 200 else []   # XML writes & as &amp; (task #665)
         mods = re.findall(r"<lastmod>([^<]+)</lastmod>", r.text) if r.status_code == 200 else []
         kinds: Dict[str, List[str]] = defaultdict(list)
         for u in locs:
