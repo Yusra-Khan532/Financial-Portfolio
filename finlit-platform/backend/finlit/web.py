@@ -17,7 +17,7 @@ from typing import Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import newsjournal, sector_api, seo
+from . import asset_archive, newsjournal, sector_api, seo
 from .mf import ETF_OF_SCHEME
 from .auth.entitlements import redact_section
 from .auth.service import ANON
@@ -50,12 +50,15 @@ def _cache_control(rel: str) -> str:
     return "public, max-age=3600"
 
 
-def mount_frontend(app: FastAPI, dist: Path) -> bool:
-    """Add the sitemap and the catch-all website route. Call last, after every /api route exists. Returns False when there is no build."""
+def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> bool:
+    """Add the sitemap and the catch-all website route. Call last, after every /api route exists. Returns False when there is no build.
+    `archive`: where old build files are kept after a deploy (task #682, finlit/asset_archive.py); this build's files are added to it now."""
     root = dist.resolve()
     index = root / "index.html"
     if not index.is_file():
         return False
+    if archive is not None:
+        asset_archive.archive_build(root / "assets", archive)
     shell: dict = {"mtime": 0.0, "text": ""}
 
     def shell_text() -> str:
@@ -204,6 +207,13 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
         if path and target.is_file() and root in target.parents:
             rel = target.relative_to(root).as_posix()
         elif path.startswith("assets/") or "." in path.rsplit("/", 1)[-1]:
+            kept = asset_archive.find(archive, path[len("assets/"):]) if path.startswith("assets/") else None
+            if kept is not None:            # an older build's file, asked for by a page drawn after a deploy (task #682): same name, same content
+                response = FileResponse(kept)
+                response.headers["Cache-Control"] = _cache_control("assets/" + kept.name)
+                for key, value in SITE_HEADERS.items():
+                    response.headers[key] = value
+                return response
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
         else:
             r = await rendered(request, path)

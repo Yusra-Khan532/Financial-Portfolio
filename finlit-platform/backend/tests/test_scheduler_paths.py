@@ -75,7 +75,9 @@ def test_jobs_run_in_their_own_container_so_a_website_deploy_never_stops_one():
     svc = yaml.safe_load(compose_text)["services"]
     app, jobs = svc["app"], svc["jobs"]
     assert app["environment"]["JOBS_IN_APP"] == "0" and app["environment"]["SITE_API_HOST"] == "0.0.0.0"
-    assert jobs["image"] == app["image"] == "finlit-app:current" and jobs["env_file"] == app["env_file"] and jobs["volumes"] == app["volumes"]
+    assert jobs["image"] == app["image"] == "finlit-app:current" and jobs["env_file"] == app["env_file"]
+    # the jobs keep every mount of the website; only the website's old build files (task #682) are the website's alone
+    assert jobs["volumes"] == [v for v in app["volumes"] if not v.startswith("asset_archive:")] and "asset_archive:/data/asset-archive" in app["volumes"]
     assert "./jobs.sh" in " ".join(jobs["command"]) and "sleep infinity" in " ".join(jobs["command"])   # an older image (no jobs.sh) just waits
     assert "ports" not in jobs and "ports" not in app
     start = (ROOT / "deploy/start.sh").read_text()
