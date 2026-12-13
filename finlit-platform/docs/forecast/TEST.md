@@ -376,7 +376,7 @@ Reading:
   - revenue 2 quarters: the low third, 72.7%.
 - Example, TCS revenue 1 year ahead: -6% .. +11% (scaled, at the floor spread) against -9% .. +21% (pooled, Large).
 
-Width rule: a range whose top is more than 4 times its bottom is not shown. The estimate stays, with "Past estimates this far ahead missed by too much
+Width rule: a range whose top is more than 3 times its bottom (4 until the review of 13 Dec 2026, when RELIANCE showed a 3.4x three-year revenue range) is not shown. The estimate stays, with "Past estimates this far ahead missed by too much
 for a useful range.", and every later horizon of the block has no range either. How often that happens, counted on the latest reports of the 1,149
 companies (the rule in use per horizon, size bucket as on the page):
 

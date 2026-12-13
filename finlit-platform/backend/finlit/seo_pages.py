@@ -20,6 +20,7 @@ class PageText:
     answer: str                                          # 40 to 60 words
     sections: Tuple[Tuple[str, Tuple[str, ...]], ...]    # (the page's own heading for a part, what that part shows)
     examples: Tuple[Tuple[str, str], ...] = ()           # (link text, address) the page leads to
+    lists: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = ()   # a hub's linked lists: (heading, ((name, address, line), ...))
 
 
 def _e(s: str) -> str:
@@ -31,9 +32,11 @@ def lead_html(t: PageText) -> Tuple[str, Tuple[str, ...]]:
     out: List[str] = []
     for heading, lines in t.sections:
         out.append(f"<h2>{_e(heading)}</h2>" + "".join(f"<p>{_e(x)}</p>" for x in lines))
+    for heading, items in t.lists:
+        out.append(f"<h2>{_e(heading)}</h2><ul>" + "".join(f'<li><a href="{_e(href)}">{_e(name)}</a>: {_e(line)}</li>' for name, href, line in items) + "</ul>")
     if t.examples:
         out.append("<h2>For example</h2><ul>" + "".join(f'<li><a href="{_e(href)}">{_e(text)}</a></li>' for text, href in t.examples) + "</ul>")
-    return "".join(out), tuple(href for _, href in t.examples)
+    return "".join(out), tuple(href for _, href in t.examples) + tuple(href for _, items in t.lists for _, href, _ in items)
 
 
 TEXT: Dict[str, PageText] = {
@@ -585,3 +588,59 @@ TEXT: Dict[str, PageText] = {
         ),
         ()),
 }
+
+
+# Task #665 (the tool template): the /calculators and /methodology hubs (frontend/src/pages/Hubs.tsx), in the lines people see there.
+# CALC_HUB is frontend/src/lib/nav.ts's "calc" group (path, label, line, Gold), with the method each page writes out (frontend/src/content/hubs.ts
+# CALC_METHOD); METHOD_HUB and PRISM_NOTE are that file's METHOD_GROUPS and PRISM_NOTE. tests/test_hubs_665.py keeps all three equal to those files.
+CALC_HUB: Tuple[Tuple[str, str, str, bool, str], ...] = (
+    ("/eps-calculator", "P/E, EPS & PEG calculator", "Estimate earnings per share and explore P/E and PEG", False,
+     "EPS is net profit less preference dividends, divided by the weighted average basic or diluted shares; PEG uses the growth rate you assume, not a history."),
+    ("/dcf", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", True,
+     "Free cash flow is projected for ten years, a terminal value is added by the growth formula or an exit multiple, and all of it is discounted to today; equity value is enterprise value less net debt."),
+    ("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today\u2019s price assumes", True,
+     "It projects revenue, margin and free cash flow, discounts them to today, and finds the one assumption (growth, margin, exit multiple or return) that today's price needs."),
+    ("/sip-calculator", "SIP calculator", "Project potential wealth creation through monthly investments", False,
+     "Value = P \u00d7 ((1 + i)^n \u2212 1) \u00f7 i for a Normal SIP paid at the start of each month; a Step-up SIP raises the monthly amount once a year."),
+    ("/sharpe-ratio-calculator", "Sharpe ratio calculator", "Return above the risk-free rate for each unit of volatility", False,
+     "The mean return above the risk-free rate, divided by the standard deviation of those returns, made yearly by the square root of the periods in a year."),
+    ("/sortino-ratio-calculator", "Sortino ratio calculator", "Return above a minimum for each unit of downside, counting only the falls", False,
+     "The mean return above a minimum acceptable return, divided by the downside deviation, which counts only the falls below it, made yearly the same way."),
+)
+METHOD_HUB: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = (
+    ("Scores and labels", (
+        ("/methodology/mf-score", "What the Mutual Fund Score means", "Its four parts (Performance, Risk, Cost and Quality), who a fund is compared with, and how much history a fund needs."),
+        ("/leadership-label", "Leader, In line, Laggard", "How a share price is placed against its peer group over the last 12 months and its sector index, refreshed weekly after Friday's close."),
+    )),
+    ("Sectors", (
+        ("/learn/sector-signals", "How to use Sector Pulse", "What each Sector Pulse reading means for an NSE industry with enough actively traded stocks, from Washout onwards."),
+        ("/learn/sector-rotation", "How to use Sector Rotation", "How every NSE industry is compared with the average group, all industries and sector groups counted equally."),
+    )),
+    ("Global Desk", (
+        ("/world/methodology", "Methodology and corrections", "How the desk forms stories and labels them with world drivers, how fresh each source lane is, and how often the labels match a gold set of labelled headlines."),
+        ("/world/sources", "Global Desk sources", "Where the desk reads the world, how a backup takes over when a source stops answering, and how FinLit uses AI."),
+        ("/world/gauges", "FinLit gauges", "Each gauge's sum written out with that day's inputs, under How it is computed, with its sources and history."),
+    )),
+    ("Calculators and words", (
+        ("/calculators", "Calculators", "The formula each calculator uses, from P/E and DCF to SIP growth and the Sharpe and Sortino ratios."),
+        ("/glossary", "Glossary", "Term cards with a How FinLit measures it line where FinLit works a figure out in its own way."),
+    )),
+)
+PRISM_NOTE = ("FinLit Prism, the company score, is not explained here: its report shows every input it used and every result it reached, while its weights, "
+              "industry ranges and rules are not published.")
+GOLD_TOOL = "The calculator needs the Gold plan; its method is open to every visitor."
+
+TEXT["calculators"] = PageText(
+    "The Calculators page on FinLit gathers every calculator in its menu: P/E, EPS and PEG, DCF valuation, reverse valuation, SIP, and the Sharpe and "
+    "Sortino ratios. Each tile names the calculator, says what it works out and writes the method its page uses, so a reader can see the formula before "
+    "opening it.",
+    (("Methodology", ("A line under the tiles links to the Methodology page, for how FinLit works out its scores, labels and readings.",)),),
+    lists=(("The calculators", tuple((label, path, f"{line}. {method}" + (f" {GOLD_TOOL}" if gold else "")) for path, label, line, gold, method in CALC_HUB)),),
+)
+TEXT["methodology"] = PageText(
+    "The Methodology page on FinLit lists the pages where FinLit explains how it works something out: the Mutual Fund Score, the Leader, In line and "
+    "Laggard labels, Sector Pulse and Sector Rotation, the Global Desk's methods, sources and gauges, the calculators' formulas and the glossary's How "
+    "FinLit measures it lines.",
+    (("FinLit Prism", (PRISM_NOTE,)),),
+    lists=tuple((title, tuple((name, path, line) for path, name, line in items)) for title, items in METHOD_HUB),
+)

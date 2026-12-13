@@ -13,7 +13,8 @@ const TOO_WIDE = "Past estimates this far ahead missed by too much for a useful 
 const q = (data: Forecast2 = FC_RELIANCE): ForecastQuery => ({ data, isLoading: false, isFetching: false, error: null });
 const card = (kind: Kind, freq: Freq, data?: Forecast2, maxH?: number) => renderToStaticMarkup(<StatChartCard sym="RELIANCE" kind={kind} q={q(data)} freq={freq} setFreq={() => {}} maxH={maxH} />);
 const details = (kind: Kind, freq: Freq, data?: Forecast2, maxH?: number) => renderToStaticMarkup(<StatDetails kind={kind} q={q(data)} freq={freq} setFreq={() => {}} maxH={maxH} />);
-const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+// &amp; is decoded last, so an escaped "&amp;quot;" stays "&quot;" (one level of escaping, as rendered)
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 describe("the tested estimate's chart card", () => {
   const html = card("revenue", "annual");

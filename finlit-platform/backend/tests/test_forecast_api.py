@@ -205,16 +205,16 @@ def test_the_spread_floor_and_the_typical_spread_when_too_few_changes():
     assert p["points"][0]["hi"] == pytest.approx(125 * math.exp(0.5 * 0.15), abs=0.01)
 
 
-def test_a_range_whose_top_is_over_four_times_its_bottom_is_not_shown():
+def test_a_range_whose_top_is_over_three_times_its_bottom_is_not_shown():   # 4x until the lead review of 13 Dec 2026
     t = fake_table()
-    t[("revenue", "annual", 3, "Large")] = row("revenue", "annual", 3, "Large", q_lo=-0.7, q_hi=0.7, n=120)     # e^1.4 = 4.06
-    t[("revenue", "annual", 2, "Large")] = row("revenue", "annual", 2, "Large", q_lo=-0.69, q_hi=0.69, n=120)   # e^1.38 = 3.97
+    t[("revenue", "annual", 3, "Large")] = row("revenue", "annual", 3, "Large", q_lo=-0.56, q_hi=0.56, n=120)   # e^1.12 = 3.06
+    t[("revenue", "annual", 2, "Large")] = row("revenue", "annual", 2, "Large", q_lo=-0.54, q_hi=0.54, n=120)   # e^1.08 = 2.94
     p = SV.build_response("ABC", "consolidated", sections(), "Large", t, "x")["kinds"]["revenue"]["annual"]["points"]
     assert p[2]["value"] is not None and p[2]["lo"] is None and p[2]["hi"] is None and p[2]["rangeMethod"] is None
     assert p[2]["rangeReason"] == SV.TOO_WIDE == "Past estimates this far ahead missed by too much for a useful range."
     assert p[1]["lo"] is not None and p[1]["rangeReason"] is None
     assert all(x["lo"] is None and x["rangeReason"] == SV.TOO_WIDE for x in p[3:])   # the 4- and 5-year ranges (narrower rows) do not come back
-    assert A.too_wide((1.0, 4.01)) and not A.too_wide((1.0, 4.0)) and not A.too_wide(None)
+    assert A.too_wide((1.0, 3.01)) and not A.too_wide((1.0, 3.0)) and not A.too_wide(None)
     # scaled: the same row is too wide for a volatile company and fine for a steady one
     s = SV.build_response("V", "consolidated", sections(prof=[100, 50, 120, 60, 140, 125]), "Large", scaled_table(q=1.0), "x")
     assert s["kinds"]["profit"]["annual"]["points"][0]["rangeReason"] == SV.TOO_WIDE

@@ -22,7 +22,7 @@ vi.mock("../lib/forecast2", async (orig) => ({ ...(await orig<typeof import("../
 import { OutlookPage } from "./Outlook";
 
 afterEach(cleanup);
-const open = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/outlook/RELIANCE"]}><Routes><Route path="/outlook/:symbol" element={<OutlookPage />} /></Routes></MemoryRouter></QueryClientProvider>);
+const open = (url = "/outlook/RELIANCE") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[url]}><Routes><Route path="/outlook/:symbol" element={<OutlookPage />} /></Routes></MemoryRouter></QueryClientProvider>);
 const models = () => within(screen.getByRole("radiogroup", { name: /Estimation model/ })).getAllByRole("radio");
 
 describe("Statistical models (tested): the third choice", () => {
@@ -86,5 +86,19 @@ describe("Statistical models (tested): the third choice", () => {
     fireEvent.click(screen.getByRole("radio", { name: /Our model/ }));
     expect(document.querySelectorAll(".ol-charts > section.ol-chartcard:not(.ol-st-card)")).toHaveLength(2); expect(document.querySelector(".ol-st-card")).toBeNull();
     expect(document.body.textContent).toContain("The same yearly rate is applied to each forecast year.");
+  });
+});
+
+describe("?model=stat (Forecast v2, part 6: the company report's \"Tested estimates\" link)", () => {
+  it("opens on Statistical models (tested); any other value, or none, opens on Our model", () => {
+    asked.length = 0;
+    open("/outlook/RELIANCE?model=stat");
+    expect(screen.getByRole("radio", { name: /Statistical models \(tested\)/ }).getAttribute("aria-checked")).toBe("true");
+    expect(document.querySelectorAll(".ol-charts > section.ol-st-card")).toHaveLength(2);
+    expect(asked.every((a) => a === true)).toBe(true);
+    cleanup(); asked.length = 0;
+    open("/outlook/RELIANCE?model=custom");
+    expect(screen.getByRole("radio", { name: /Our model/ }).getAttribute("aria-checked")).toBe("true");
+    expect(asked.every((a) => a === false)).toBe(true);
   });
 });

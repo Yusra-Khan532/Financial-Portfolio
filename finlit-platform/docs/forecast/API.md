@@ -43,7 +43,7 @@ migration `246_forecast_calibration.sql`, tests `tests/test_forecast_api.py` and
   its median width (top / bottom) is smaller than the pooled rule's. Otherwise the pooled rule is kept. A horizon that cannot be checked keeps the rule
   of the horizon before (pooled at the first). On today's data scaled ranges are used for revenue years 1-3, revenue quarter 1 and profit year 1
   (docs/forecast/TEST.md has the comparison).
-- Width rule: a range whose top is more than 4 times its bottom is not shown. The point keeps its estimate, with `rangeReason` "Past estimates this
+- Width rule: a range whose top is more than 3 times its bottom (4 until the review of 13 Dec 2026) is not shown. The point keeps its estimate, with `rangeReason` "Past estimates this
   far ahead missed by too much for a useful range." Every later horizon of that block is then shown without a range too, so a range does not
   reappear further ahead.
 - No range for an estimate of zero or below, and none while even the 'All' row has fewer than 50 past tests (a new database; the reason gives the count).

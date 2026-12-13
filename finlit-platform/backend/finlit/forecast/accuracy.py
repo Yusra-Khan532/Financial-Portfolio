@@ -63,7 +63,7 @@ MONTHS = {m: i for i, m in enumerate(calendar.month_abbr) if m}
 POOLED, SCALED = "pooled", "scaled"
 SPREAD_FLOOR_Q = 0.25                                       # the floor of a company's spread: this percentile of all companies' spreads
 MIN_TERCILE = 75.0                                          # scaled ranges need this coverage in each spread tercile, too
-MAX_WIDTH = 4.0                                             # a range whose top is more than this many times its bottom is not shown
+MAX_WIDTH = 3.0                                             # a range whose top is more than this many times its bottom is not shown
 
 
 @dataclass(frozen=True)
@@ -111,6 +111,12 @@ def estimate(kind: str, freq: str, y: Sequence[float], h: int) -> M.Forecast:
     if freq == "annual":
         return M.naive(y, h)
     return M.theta(y, h, m, deseasonalise=False)
+
+
+def _n_companies(rows: Sequence[BT.Row]) -> int:
+    """Companies behind the estimates counted in `n`: only rows with a usable log-ratio (a loss year has none), so the count can never
+    exceed the number of estimates (lead review, 13 Dec 2026: "238 estimates from 286 companies")."""
+    return len({r.symbol for r in rows if CAL.log_ratio(r) is not None})
 
 
 def scored_rows(companies: Iterable[BT.CompanyData]) -> List[BT.Row]:
@@ -303,7 +309,7 @@ def calibrate(rows: Sequence[BT.Row], report: Optional[list] = None) -> List[Cal
                 if base is not None:
                     f = math.sqrt(h / base.h) if base.method == POOLED else 1.0   # a scaled score already grows with sqrt(h)
                     out.append(CalRow(kind, freq, h, ALL, base.q_lo * f, base.q_hi * f, base.level, _n_ratios(win), None, mdape_all, beats_all,
-                                      False, len({r.symbol for r in win}), wf, wt, base.h, base.method, base.spread_floor, base.spread_typical))
+                                      False, _n_companies(win), wf, wt, base.h, base.method, base.spread_floor, base.spread_typical))
                 continue
             fit = [r for r, fy in hr if first - 1 <= fy <= newest - 1]
             test = [r for r, fy in hr if fy == newest]
@@ -333,7 +339,7 @@ def calibrate(rows: Sequence[BT.Row], report: Optional[list] = None) -> List[Cal
                 m = BT.metrics(srs)
                 row = CalRow(kind, freq, h, size, float(qa), float(qb), level, len(scores), _pct(held.get(size)) if held else None,
                              _pct(m.get("mdape")), None if naive_model else _pct(m.get("beat_naive")), held is not None,
-                             len({r.symbol for r in srs}), wf, wt, None, method, stats[0], stats[1])
+                             _n_companies(srs), wf, wt, None, method, stats[0], stats[1])
                 out.append(row)
                 if size == ALL:
                     base = row
