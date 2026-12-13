@@ -164,7 +164,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Search Console (Domain property, sitemap) | Done 27 Nov; full baseline **P1, done 13 Dec 2026** (PROGRESS.md measurements log) |
 | Bing Webmaster (AI Performance: 0 citations on 27 Nov) | Done 27 Nov; full baseline **P2, done 13 Dec 2026: 82 Copilot citations, 29 Nov to 11 Dec, all glossary** |
 | Own cookie-free visit counter (Console > Visitors) | Done |
-| GA4 after consent (owner's "both, in two steps") | **P8 done 13 Dec 2026**: property made (Measurement ID `G-5LBVRHGNM0`), Search Console linked. **Built 13 Dec 2026 (task #685, PR #1540)**: the cookie card, GA4 only after Accept, the CSP and the privacy section. **P8 part 2** (founder): Google's history-events setting off, then a live test |
+| GA4 after consent (owner's "both, in two steps") | **P8 done 13 Dec 2026**: property made (Measurement ID `G-5LBVRHGNM0`), Search Console linked. **Built 13 Dec 2026 (task #685, PR #1540)**: the cookie card, GA4 only after Accept, the CSP and the privacy section. **P8 part 2 done 13 Dec 2026**: Google's history setting is off (checked in the stream's script); the card, Accept, Realtime, Cookie settings and Decline work; page titles fixed by task #692 (PR #1554). The Generative AI report is not there yet (P12) |
 | Weekly audit on GitHub | Done |
 | Monthly numbers into `PROGRESS.md` | **P12** each month |
 
