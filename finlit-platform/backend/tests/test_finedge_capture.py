@@ -1173,6 +1173,13 @@ async def test_old_failures_are_planned_again_even_when_no_floor_could_be_learne
         got = await fc.replan_from_year(conn)
         left = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
     assert got["beyond"] == 3 and left == 0
+    # a time budget: the re-plan stops between batches, says so, and the next run carries on where it stopped
+    more = [win("daily-quotes", 2015, 2015)]
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, more)
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400: invalid from year' WHERE req_key = $1", more[0]["req_key"])
+        assert await fc.replan_from_year(conn, budget_s=0) == {"beyond": 0, "reasked": 0, "left": 1}
+        assert await fc.replan_from_year(conn) == {"beyond": 1, "reasked": 0}
 
 
 @pytest.mark.integration
