@@ -17,6 +17,7 @@
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
 | P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 and 2 done 13 Dec 2026 (5 places; Perplexity to Q8). **Resume: Perplexity Q9, then Copilot** | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
+| P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | After task #685 is live | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | **Next** (S1 is live) | 60 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
@@ -418,6 +419,31 @@ RULES: show me each form before saving; stop for any login or code; do not add a
 
 FINAL REPORT: account and property names, Measurement ID, Google signals state, retention, Search Console link done yes/no, Generative AI report seen yes/no.
 ```
+
+---
+
+## P8 part 2. Google Analytics: one setting off, then a live test of the cookie choice
+
+After task #685 is live (the cookie card and Google Analytics only after Accept). One setting in Google Analytics is turned off. "Page changes based on browser history events" makes Google's own script count every page change itself, with the full address, so it would also count the pages FinLit keeps out: sign-in, password reset, account and the member's own pages. Measured 13 Dec 2026 with the stream's own script: with it on, a reset page's address reached Google as the previous page. FinLit's site now counts its own page changes after consent and turns Google off on those pages; until this setting is off it also stops counting after the first page, so nothing leaks either way. Then the founder tests the card on the live site.
+
+```
+You are working in my browser on FinLit's Google Analytics 4 (property "FinLit (finlitventures.com)", web stream "FinLit web", Measurement ID G-5LBVRHGNM0) and on https://finlitventures.com . I am signed in to the Google account that owns it.
+
+RULES: show me each form before saving; stop for any login or code; change only what a step says; do not turn on Google signals, ads features, user-provided data collection or any data sharing; never type a name, email or phone number into finlitventures.com; end with the FINAL REPORT.
+
+1. Open https://analytics.google.com > Admin > Data collection and modification > Data streams > "FinLit web". Record the Measurement ID shown.
+2. On that page, under Enhanced measurement, click the gear. Open "Page views" > "Show advanced settings" and UNTICK "Page changes based on browser history events". Leave "Page views" itself and every other switch as it is. Save. Record what it was before and after.
+3. On the same stream page, open "Redact data" (or "Configure tag settings" > "Redact data"). Record whether "Email" redaction is on. If it is off, turn it on and save.
+4. Admin > Data collection: record whether Google signals is OFF and "User-provided data collection" is OFF. Change nothing.
+5. Open a new private (incognito) window and go to https://finlitventures.com/glossary . Record: is there a card at the foot of the page asking about analytics cookies? Are "Accept" and "Decline" the same size and style? Click "Accept".
+6. In that private window, click FinLit's own links to open "Screener" and then "About" (do not type addresses). In Google Analytics, open Reports > Realtime. Record whether your visit shows within 2 minutes and which page titles are listed. If only the first page is listed, wait 15 minutes (Google can take that long to apply step 2) and repeat steps 5 and 6 in a new private window.
+7. In the private window, scroll to the foot of any page and click "Cookie settings". Record whether the card opens again and says "Your choice now: Accepted." Click "Decline". Open one more page with FinLit's links and record whether Realtime lists it (it should not).
+8. In Reports, look under Acquisition for "Generative AI" (or "AI assistants"). Record whether it appears.
+
+FINAL REPORT: Measurement ID; "Page changes based on browser history events" before and after; email redaction on or off (and whether you turned it on); Google signals and user-provided data collection states; card seen yes/no and buttons equal yes/no; Realtime: visit seen yes/no and the page titles listed (first try and, if needed, after 15 minutes); "Cookie settings" reopened the card yes/no with the choice it showed; after Decline a new page listed yes/no; Generative AI report seen yes/no; anything unexpected.
+```
+
+Afterwards Claude checks step 2 from the stream's own script (`https://www.googletagmanager.com/gtag/js?id=G-5LBVRHGNM0` carries `"vtp_historyEvents":false`) and, on the live site, that a page change after Accept is counted once with a clean address.
 
 ---
 

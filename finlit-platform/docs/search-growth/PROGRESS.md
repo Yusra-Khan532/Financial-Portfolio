@@ -43,11 +43,16 @@
   - Build the facts for every company: either from the stored tables the report itself is made from, or with a light supervisor job that prepares the stored summary for every company (read `docs/JOBS.md` first; jobs never stop).
   - Then Phase 1 part 2 (the React report shows the same answer and questions), the ISIN in JSON-LD, and the next results date.
   - Done when at least 38 of 40 random company pages carry the facts block and the rest say why.
-  - **Part 1, 13 Dec 2026 (this stage's first pull request):** each company's facts record is now kept on its own (table `seo_facts`, `finlit/seofacts.py`, about 1.3 KB a company).
+  - **Part 1, 13 Dec 2026 (PR #1541):** each company's facts record is now kept on its own (table `seo_facts`, `finlit/seofacts.py`, about 1.3 KB a company).
     - It is written at every report build, full or slim, so the nightly score job gives every listed company a record within about a week; and just before the prune drops a stored report, in the same commit.
     - The company page reads it when the company has no stored report; the stored report stays first.
     - The ISIN in the JSON-LD (the Phase 1 follow-up below): stored reports never carried it, so the page now adds the company's ISIN, and its full name where the provider cut it at 35 characters, the way the API adds them to the summary it serves (`api.with_isin`, task #657).
-    - Still to do in this stage: Phase 1 part 2 (the React report shows the same answer and questions) and the next results date; then 40 random pages with `seo_audit.py` once the record has had a week to fill.
+  - **Part 2, 13 Dec 2026 (this stage's second pull request):** people and crawlers read the same words, and the page names the next results date.
+    - `seo.company_answers` builds the answer-first reading ("How healthy is X financially?") and the company's questions once. The crawler page and the new public `GET /api/stocks/<symbol>/answers` both use it (public cache 5 minutes; 404 for a company not listed; 400 for a bad symbol).
+    - The React report shows the answer as a card in Company overview (`stock/CompanyAnswer.tsx`), and the questions box lists "Questions about X" under the report's own questions, each opening to its dated answer and counted in the box's total (`components/PageFaqs.tsx`, `lib/companyAnswers.ts`).
+    - The next results date: when FinLit's results calendar (`feed_items`, kind `result`, from `calendars.SOURCE_RESULTS`) lists a board meeting on or after today (IST), the page says so in the quarterly section, links `/results`, and answers "When are X's next results?". No date listed, no line.
+    - The company page builder moved from the `web.py` closure to `seofacts.page` (identity, next results date, stored facts), unchanged in what it does.
+    - Still to do in this stage: 40 random pages with `seo_audit.py` once the record has had a week to fill (from about 20 Dec 2026).
 - [ ] **S4 (workspace task #664). Real `lastmod`, IndexNow and a sitemap index**, as designed under Phase 0 below. It reuses S3's facts, so it comes after S3. **IndexNow can go first**, since it needs nothing from S3: it is Bing's top (High) recommendation, and Bing knew only 1,794 of the sitemap's 8.9K addresses on 13 Dec (P2). Done when fewer than 10% of `lastmod` dates are the same day, and IndexNow accepts the changed addresses.
 - [ ] **S5 (workspace task #665). Each page's own text first, the shared block shorter** (likely 3 parts: hubs, tools, shared block).
   - Every public page opens with a 40–60 word answer, what is on it and live examples (M2 hubs: screener, research reports, funds, sectors, calculators).
@@ -108,9 +113,15 @@
     - a "Counting visits" section in the privacy notice.
     - Nothing identifies a person. Administrators, crawlers, scripts and other sites are not counted. AI assistants (ChatGPT, Perplexity, Claude, Gemini, Copilot) are a source of their own, so AI referrals show in the numbers.
   - **Step 2, GA4 for visitors who accept a cookie banner (workspace task #685; the Measurement ID `G-5LBVRHGNM0` came with P8 on 13 Dec 2026):** a consent banner (Accept and Decline equally easy), a CSP opening for Google Analytics' addresses only, a privacy-notice line naming Google Analytics (lawyer's read), and loading only after consent.
+    - **Built 13 Dec 2026 (task #685, PR #1540)** (`lib/analytics.ts`, `components/CookieBanner.tsx`, `styles/cookie.css`; the CSP in `web.py`; the privacy notice in `pages/Legal.tsx`):
+      - A card at the foot of the page, Accept and Decline the same size; "Cookie settings" in the footer opens it again. A choice is kept for a year; Global Privacy Control counts as Decline.
+      - Nothing is loaded from Google before Accept or after Decline. Consent Mode starts denied; Accept grants analytics storage only, never ads.
+      - FinLit sends each page view itself, without the query string (only `utm_` tags kept) and without the part after `#`. Sign-in, account-email, admin and a member's own pages send nothing.
+      - Measured 13 Dec 2026 with the stream's own script: Google's "Page changes based on browser history events" is on, and it would send full addresses, so the site switches Google Analytics off for the rest of the visit when it sees it. The founder turns it off in P8 part 2; then each page is counted.
+      - Still open: the lawyer's read of the privacy notice's "Counting visits" section (launch-readiness checklist).
 - [ ] Baseline recorded (indexed pages, top queries, CWV, AI panel of 50 questions)
 ## Phase 1 crawler-visible content
-- [ ] Company pages: facts, answer block, Q&A, peers/sector/glossary links, richer Corporation JSON-LD. **Part 1 is in the Phase 1 pull request (27 Nov 2026)**; the item stays open until parts 2 and 3 are done.
+- [ ] Company pages: facts, answer block, Q&A, peers/sector/glossary links, richer Corporation JSON-LD. **Part 1 is in the Phase 1 pull request (27 Nov 2026)**; parts 2 and 3 are in S3 part 2 (task #663, 13 Dec 2026). The item is ticked with S3's measure (38 of 40 random company pages).
   - **Done in part 1** (`seo.render_company` and `seo.company_facts`, and `web.company_facts`):
     - Each company's stored snapshot (summary, financials, ownership, peers and events) is trimmed with the API's own `redact_section` at the visitor's plan, so the crawler HTML never shows more than a signed-out visitor is sent.
     - The page writes the figures in this order:
@@ -127,11 +138,11 @@
     - Corporation JSON-LD has legalName, alternateName, the NSE ticker, the ISIN (when stored), url/sameAs (the company's website) and dateModified.
     - Tests are in `tests/test_seo_company.py`, including an advice-word scan of every crawler template.
   - **Not done yet, with the reason:**
-    - The app page doesn't yet show the new answer and questions text. The figures are the same, but the wording appears only in the server HTML. **Part 2:** show the same block in the React company report, so people and crawlers read the same text.
-    - "Next results date": the results calendar comes from a provider feed, not a stored table. **Part 3**, once there is a cheap stored source.
+    - The app page doesn't yet show the new answer and questions text. The figures are the same, but the wording appears only in the server HTML. **Part 2:** show the same block in the React company report, so people and crawlers read the same text. **Done 13 Dec 2026 in S3 part 2 (task #663)**: `seo.company_answers`, served at `/api/stocks/<symbol>/answers`.
+    - "Next results date": the results calendar comes from a provider feed, not a stored table. **Part 3**, once there is a cheap stored source. **Done 13 Dec 2026 in S3 part 2 (task #663)**: the calendar is now stored in `feed_items` (kind `result`), and `seofacts.with_next_results` reads it.
     - FinLit Prism or any score: plan-gated, so never in public HTML (not planned).
     - `industry` in Corporation JSON-LD: schema.org's Organization has no such property. The industry appears in the page text instead.
-    - The ISIN is added by the API when it serves the page (`with_isin`), so it appears in the JSON-LD only when the stored summary carries it.
+    - The ISIN is added by the API when it serves the page (`with_isin`), so it appears in the JSON-LD only when the stored summary carries it. **Done 13 Dec 2026 in S3 part 1 (task #663)**, see the follow-up below.
   - **Live check, 27 Nov 2026** (live `d9b3370`, PR #1019): GPTBot and Googlebot on TCS, RELIANCE, HDFCBANK, INFY, ITC, SBIN, ICICIBANK, AVANTEL, SEDEMAC and TITAN.
     - New titles on all 10, each 70 characters or fewer.
     - The answer, key figures, owners, peers and group link on 9 of 10.
@@ -141,7 +152,7 @@
     - Words about the company: about 73 before, 500–620 after.
     - AVANTEL has no stored report yet (its summary answers 202 "Preparing this stock's report"), so it gets the plain page, as the app does.
     - Still to do: URL Inspection in Search Console (the founder's account).
-  - **Follow-up:** the ISIN is not in the JSON-LD, because stored summaries don't carry it (`with_isin` adds it only when the API serves the page). Read it in `web.company_facts` the same way. **Done 13 Dec 2026 in S3 part 1 (task #663)**: `web.with_identity`.
+  - **Follow-up:** the ISIN is not in the JSON-LD, because stored summaries don't carry it (`with_isin` adds it only when the API serves the page). Read it in `web.company_facts` the same way. **Done 13 Dec 2026 in S3 part 1 (task #663)**: `with_identity` (in `seofacts.py` since part 2).
 - [ ] Shared link block shrunk; page content first
 - [ ] Sectors, ETFs, results, IPO, macro, superinvestors, screener lists: real content
 - [ ] Real lastmod + sitemap index split
@@ -369,11 +380,13 @@
   - Then the founder's P2 report: recorded; `/compare` no longer moves to a default pair (task #683, PR #1531; `/sip-calculator`'s "redirect" turned out to be Bing's crawl of 15 Nov, and the page is fine today), and the description length is fixed (task #684, PR #1530); P9 gained three glossary questions where Copilot already cites FinLit.
 - **13 Dec 2026, the founder's P9 part 2 report:** recorded (measurements log and `AI-PANEL.md`); code tasks #686 (identity for AI answers) and #687 (a disclaimer that fits the page); P5 sharpened; P9's resume line moved to Perplexity Q9 and Copilot.
 - **13 Dec 2026, the founder's P8 report (GA4):** recorded; the property and Search Console link are made, nothing is on the site; analytics step 2 is workspace task #685. P9 gained a resume header (Gemini from question 5).
+- **13 Dec 2026, analytics step 2 (task #685, PR #1540):** the cookie card, Google Analytics only after Accept, the CSP opened for Google Analytics only, the privacy notice's "Counting visits" names it. P8 part 2 added to `BROWSER-PROMPTS-2026-12.md` (one Google setting off, then a live test). Details under Phase 0 above.
 - **13 Dec 2026, stage S1 (task #661, PR #1532):** the share picture, the publisher logos and the social banners on the 6 Dec logo pack; `llms.txt` and the site shell without retired names; the gold and silver ETF article reworded to describe. Details in S1 above.
 - **13 Dec 2026, stage S2 (task #662):** each value under ETFs, IPOs, sectors, superinvestors, timeline, Prism, the F&O Academy, the blog, funds and legal is looked up; a made-up one is a 404, a real one has its own head; ETFs, IPOs, tracked investors and the Academy's 58 lessons and tools joined the sitemap. Details in S2 above.
-- **13 Dec 2026, stage S3 part 1 (task #663):** every company's page facts are kept on their own, so a company page keeps its figures without a stored report; measured before: 7 of 40 random company pages carried the facts block. Details in S3 above.
+- **13 Dec 2026, stage S3 part 1 (task #663, PR #1541):** every company's page facts are kept on their own, so a company page keeps its figures without a stored report; measured before: 7 of 40 random company pages carried the facts block. Details in S3 above.
+- **13 Dec 2026, stage S3 part 2 (task #663):** the React report shows its crawler page's answer and questions (one backend function for both), and a company page names its next results date from FinLit's results calendar. Details in S3 above.
 
 ## Next step
 1. The first unchecked stage of the pipeline at the top of this file (S3, company pages for every company, task #663), as its own task and pull request. After S1 is live: the founder's P5 (profiles on the new logo; step 12 checks the share preview).
-2. Analytics step 2 (workspace task #685): the consent banner, then GA4 `G-5LBVRHGNM0` only after Accept.
-3. The founder: P3, P1, P2 and P8 are done, and P9 to Perplexity Q8 (13 Dec 2026). Next: P5 (profiles; it ends the "similar names" confusion the panel found), P9's resume (Perplexity from Q9, then Copilot) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14, retry watching the pop-up); Bing's Site Scan in the evening window; team members whenever the founder chooses.
+2. Analytics step 2 is built (task #685, PR #1540). Once it is live: the founder's P8 part 2 (one Google setting off, then a live test of the cookie card), then Claude checks the stream's script and the Realtime counts.
+3. The founder: P3, P1, P2 and P8 are done, and P9 to Perplexity Q8 (13 Dec 2026). Next: P8 part 2 (after task #685 is live), P5 (profiles; it ends the "similar names" confusion the panel found), P9's resume (Perplexity from Q9, then Copilot) and P4 (in the 21:30–23:00 IST window), then the rest of `BROWSER-PROMPTS-2026-12.md` in its order, pasting each FINAL REPORT here. Still open: the Instagram platform property (P1 step 14, retry watching the pop-up); Bing's Site Scan in the evening window; team members whenever the founder chooses.

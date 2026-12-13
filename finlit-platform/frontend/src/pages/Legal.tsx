@@ -1,8 +1,14 @@
-import { Link, useParams } from "react-router";
+import { useEffect } from "react";
+import { Link, useLocation, useParams } from "react-router";
 import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
+import { CookieSettingsLink } from "../components/CookieBanner";
+import "../styles/cookie.css";
 
-const DOCS: Record<string, { title: string; body: [string, string][] }> = {
+/** A section: its heading, its text, and (optional) the id it can be linked to (/legal/privacy#google-analytics). */
+type Section = [heading: string, text: string, id?: string];
+
+const DOCS: Record<string, { title: string; updated?: string; body: Section[] }> = {
   terms: { title: "Terms of use", body: [
     ["Who we are", `${COMPANY.name} ("FinLit") provides investment research information, portfolio reviews and planning conversations through this website.`],
     ["Information, not advice", COMPANY.disclaimer + " Nothing on this site is an offer or recommendation to buy, sell or hold any security."],
@@ -12,14 +18,16 @@ const DOCS: Record<string, { title: string; body: [string, string][] }> = {
     ["Liability", "To the extent the law allows, FinLit is not liable for losses arising from decisions made using the site."],
     ["Contact", `Questions: ${COMPANY.email}.`],
   ] },
-  privacy: { title: "Privacy notice", body: [
+  privacy: { title: "Privacy notice", updated: "December 2026", body: [
     ["What we collect", "Details you give us (name, email, mobile, messages) when you contact us, enquire about a service or create an account, and basic usage data needed to run and secure the site."],
     ["Why", "To reply to you, deliver services, keep the site secure and improve it. We ask for your consent where the law requires it, and you can withdraw it at any time."],
     ["Counting visits", "We count how often each page is opened, on our own server and without cookies or anything that identifies you: the page address, the name of the site you came from (for example Google), and whether your screen is phone- or desktop-sized. Your internet address is used only for about a minute, to stop one script inflating the counts, and is not kept. Pages opened by administrators or by automated tools are not counted."],
+    // Task #685 (13 Dec 2026): written for the legal adviser's read with the rest of this draft. What it says is what lib/analytics.ts does.
+    ["Google Analytics, only if you accept", "If you choose Accept on the cookie banner, we also use Google Analytics, a service of Google, to see which pages are used and how visitors reach them. It then sets two cookies in your browser (_ga and _ga_5LBVRHGNM0, kept for up to a year) and receives: the address of each page you open (without anything after a question mark, except campaign tags), the page title, the page you came from, your device type, browser, screen size and language, and your approximate location (country and city), which Google works out from your internet address; Google states that Google Analytics does not log or store internet addresses. It sends nothing from the sign-in, account and admin pages or from the pages that show your own data, and we never send it your name, email address or account number. Google's advertising features and Google signals are off, and Google keeps the data for 14 months; Google may process it outside India, including in the United States. If you choose Decline, or make no choice, nothing is loaded from Google. If your browser sends Global Privacy Control, we treat that as Decline. You can change your choice at any time under Cookie settings at the foot of every page; choosing Decline after Accept switches Google Analytics off and removes its cookies from this browser. Your choice is remembered in this browser for a year, and then we ask again.", "google-analytics"],
     ["Sign-in", "You sign in with your email address and a password. We keep only a salted, one-way hash of your password, never the password itself. Administrators also use an authenticator app. We may add other ways to sign in later."],
     ["Payments", "Paid plans are not on sale yet. When they are, card and UPI details will go to the payment provider and we will not see or store them."],
     ["AI assistant", "If you use the FinLit AI chat, your messages are sent to Google (Gemini) so it can write the answer. On Google's free tier, Google may use that content to improve its products. Do not type personal details or account numbers into the chat."],
-    ["Who sees it", "Service providers who help us run the site: hosting (Render), databases (Neon and MongoDB Atlas), email delivery (Resend), and Google if you use the AI chat. They process data on our behalf under their standard terms. We do not sell personal data."],
+    ["Who sees it", "Service providers who help us run the site: hosting (Render), databases (Neon and MongoDB Atlas), email delivery (Resend), Google if you use the AI chat, and Google Analytics if you accept analytics cookies. They process data on our behalf under their standard terms. We do not sell personal data."],
     ["Where it is stored", "Our servers and databases run on cloud services, mainly in Singapore, and some content may be held in India. The backups we take ourselves are encrypted."],
     ["Your rights", `You can ask to access, correct, export or delete your data, or withdraw consent, by writing to ${COMPANY.email}.`],
     ["Retention", "We keep data only as long as needed for the purposes above or as the law requires."],
@@ -36,14 +44,16 @@ const DOCS: Record<string, { title: string; body: [string, string][] }> = {
 
 export function Legal() {
   const { doc = "terms" } = useParams();
+  const { hash } = useLocation();
   const d = DOCS[doc];
   useDocTitle(d?.title || "Legal");
+  useEffect(() => { if (hash.length > 1) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(); }, [doc, hash]);   // the cookie banner links to #google-analytics
   if (!d) return <div className="wrap state"><h1 className="ui-title">Page not found</h1><p>We cannot find that page.</p></div>;
   return (
     <section className="sec"><div className="wrap legal">
       <div className="eyebrow">Legal</div><h1 className="ui-title ui-title--read" style={{ margin: "8px 0 8px" }}>{d.title}</h1>
-      <p className="faint">Draft for review by FinLit's legal adviser before launch. Last updated October 2026.</p>
-      {d.body.map(([h, t]) => <div key={h}><h2>{h}</h2><p>{t}</p></div>)}
+      <p className="faint">Draft for review by FinLit's legal adviser before launch. Last updated {d.updated || "October 2026"}.</p>
+      {d.body.map(([h, t, id]) => <div key={h} id={id}><h2>{h}</h2><p>{t}</p>{id === "google-analytics" && <p><CookieSettingsLink label="Change your cookie choice" /></p>}</div>)}
       <p style={{ marginTop: 32 }}>{Object.keys(DOCS).filter((k) => k !== doc).map((k) => <Link key={k} to={`/legal/${k}`} style={{ marginRight: 16 }}>{DOCS[k].title}</Link>)}</p>
     </div></section>
   );
