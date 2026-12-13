@@ -163,7 +163,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Search Console (Domain property, sitemap) | Done 27 Nov; full baseline **P1, done 13 Dec 2026** (PROGRESS.md measurements log) |
 | Bing Webmaster (AI Performance: 0 citations on 27 Nov) | Done 27 Nov; full baseline **P2, done 13 Dec 2026: 82 Copilot citations, 29 Nov to 11 Dec, all glossary** |
 | Own cookie-free visit counter (Console > Visitors) | Done |
-| GA4 after consent (owner's "both, in two steps") | **P8** makes the property and links Search Console; the consent banner and CSP change are a later stage |
+| GA4 after consent (owner's "both, in two steps") | **P8 done 13 Dec 2026**: property made (Measurement ID `G-5LBVRHGNM0`), Search Console linked, nothing on the site yet. The consent banner, CSP and privacy section: workspace task #685 |
 | Weekly audit on GitHub | Done |
 | Monthly numbers into `PROGRESS.md` | **P12** each month |
 
