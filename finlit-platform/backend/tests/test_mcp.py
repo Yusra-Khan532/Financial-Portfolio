@@ -83,7 +83,7 @@ async def one(msg):
     return await protocol.handle_one(msg, lambda: [], boom)
 
 
-@pytest.mark.parametrize("asked", ["2025-06-18", "2025-03-26", "2024-11-05"])
+@pytest.mark.parametrize("asked", ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"])
 async def test_initialize_answers_each_supported_version_with_itself(asked):
     r = await one(rpc("initialize", {"protocolVersion": asked, "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}))
     assert r["id"] == 1 and r["result"]["protocolVersion"] == asked
@@ -92,8 +92,9 @@ async def test_initialize_answers_each_supported_version_with_itself(asked):
 
 
 async def test_initialize_with_an_unknown_version_gets_the_newest_one():
-    assert (await one(rpc("initialize", {"protocolVersion": "1999-01-01"})))["result"]["protocolVersion"] == "2025-06-18"
-    assert (await one(rpc("initialize", {})))["result"]["protocolVersion"] == "2025-06-18"
+    assert (await one(rpc("initialize", {"protocolVersion": "1999-01-01"})))["result"]["protocolVersion"] == "2025-11-25"   # the newest, since task #695
+    assert (await one(rpc("initialize", {})))["result"]["protocolVersion"] == "2025-11-25"
+    assert (await one(rpc("initialize", {"protocolVersion": "2026-07-28"})))["result"]["protocolVersion"] == "2025-11-25"
 
 
 async def test_ping_lists_and_notifications():
@@ -219,6 +220,29 @@ async def test_bad_bodies_and_headers(app):  # noqa: F811
         assert (await c.post("/mcp", json=rpc("ping"), headers={"mcp-protocol-version": "2025-06-18"})).status_code == 200
         r = await c.post("/mcp", json=rpc("ping"), headers={"mcp-protocol-version": "2020-01-01"})
         assert r.status_code == 400 and "Unsupported" in r.json()["error"]["message"]
+        assert r.json()["error"]["code"] == -32022 and r.json()["error"]["data"] == {"supported": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"], "requested": "2020-01-01"}
+
+
+async def test_a_client_on_a_newer_version_can_connect(app):  # noqa: F811
+    # Task #695: the founder's P6 part A (13 Dec 2026). Claude's connector directory could not connect ("status 400"): /mcp refused any request
+    # whose MCP-Protocol-Version header named 2025-11-25, initialize included.
+    async with new_client(app) as c:
+        for header in ("2025-11-25", "2026-07-28", "2099-01-01"):
+            r = await c.post("/mcp", json=rpc("initialize", {"protocolVersion": header, "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}),
+                             headers={"mcp-protocol-version": header})
+            assert r.status_code == 200 and r.json()["result"]["protocolVersion"] == "2025-11-25", header   # negotiated in the body, never refused
+        hdr = {"mcp-protocol-version": "2025-11-25"}
+        assert (await c.post("/mcp", json=rpc("notifications/initialized", id_=None), headers=hdr)).status_code == 202
+        r = await c.post("/mcp", json=rpc("tools/list"), headers=hdr)
+        assert r.status_code == 200 and [t["name"] for t in r.json()["result"]["tools"]] == TOOL_NAMES
+        res = await c.post("/mcp", json=rpc("tools/call", {"name": "get_stock_quote", "arguments": {"symbol": "RELIANCE"}}), headers=hdr)
+        assert res.status_code == 200 and res.json()["result"]["isError"] is False
+        bad = await c.post("/mcp", json=rpc("tools/call", {"name": "get_stock_quote", "arguments": {"symbol": 5}}), headers=hdr)
+        assert bad.status_code == 200 and bad.json()["result"]["isError"] is True     # 2025-11-25: a bad argument is a tool error, not a protocol error
+        # a client on the stateless 2026-07-28 revision is told which versions this server serves, so it can fall back to the handshake
+        r = await c.post("/mcp", json=rpc("tools/list"), headers={"mcp-protocol-version": "2026-07-28"})
+        assert r.status_code == 400 and r.json()["error"]["code"] == -32022
+        assert r.json()["error"]["data"] == {"supported": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"], "requested": "2026-07-28"}
 
 
 async def test_get_and_other_methods_are_405_with_allow_post(app):  # noqa: F811

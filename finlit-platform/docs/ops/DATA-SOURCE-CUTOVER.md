@@ -46,6 +46,7 @@ FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`
 - The capture (`finedge-capture`) copies FinEdge's own answers only, from FinEdge's own host. If `FINEDGE_BASE_URL` points anywhere else, it captures nothing and the reason shows on `/api/jobs/finedge-capture` (`lastRun.skippedHost`).
 - A dataset switched to FinLit Data is no longer captured; the reason and the count of requests left show in `lastRun.skipped`. They are captured again if the dataset goes back to FinEdge.
 - Every exported record has `source_host` and `fetched_at`.
+- Tier 5 (daily quotes and daily price ratios, 13 Dec 2026): FinEdge serves these from 2018 only (older `from` years are refused, "invalid from year"), so the windows before 2018 are recorded as empty, beyond FinEdge's history, not as failures. Tier 5's manifest (`manifest_tier5_<stamp>.json`) is written once tier 5 has nothing left to capture; if it is not finished by 18 Dec, a partial one (`partial_manifest_tier5_<stamp>.json`, `partial: true`, counts matching what it holds) is written first, by itself, for the platform's loader. Both show on `/api/jobs/finedge-export`.
 
 ## Undo
 - **One dataset:** its own button back to FinEdge, or "Undo" on its row in the switch log.
