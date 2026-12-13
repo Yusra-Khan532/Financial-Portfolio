@@ -83,6 +83,43 @@ async def test_ping_ready_is_503_until_the_warm_up_is_done(store):  # noqa: F811
             assert (await c.get("/api/ping?ready=1")).status_code == 200
 
 
+def test_draining_while_the_mark_is_there_and_young(tmp_path):
+    """#712 (13 Dec 2026): deploy.sh marks a website container as leaving before it stops it; a mark left behind ends by itself."""
+    mark = tmp_path / "finlit-draining"
+    assert not ready.draining(path=str(mark))                                   # no mark: in service
+    mark.write_text("")
+    began = mark.stat().st_mtime
+    assert ready.draining(now=began + 1, path=str(mark), max_s=300)
+    assert ready.draining(now=began + 299, path=str(mark), max_s=300)
+    assert not ready.draining(now=began + 300, path=str(mark), max_s=300)       # a drain left behind never keeps a website out for long
+    assert ready.DRAIN_FILE == "/tmp/finlit-draining" and ready.DRAIN_MAX_S == 300   # the path deploy.sh writes; the default cap
+
+
+async def test_ping_ready_is_503_while_draining(store, tmp_path, monkeypatch):  # noqa: F811
+    mark = tmp_path / "finlit-draining"
+    monkeypatch.setattr(ready, "DRAIN_FILE", str(mark))
+    app = create_app(make_settings(), store=store)
+    app.state.readiness = ready.Readiness(max_s=0)                              # warm
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        assert (await c.get("/api/ping?ready=1")).status_code == 200
+        mark.write_text("")                                                     # deploy.sh: this container is leaving
+        r = await c.get("/api/ping?ready=1")
+        assert r.status_code == 503 and r.json() == {"ok": True, "ready": False, "draining": True}
+        assert r.headers["cache-control"] == "no-store"
+        assert (await c.get("/api/ping")).status_code == 200                    # alive all the same: the healthcheck never restarts it
+        mark.unlink()
+        assert (await c.get("/api/ping?ready=1")).status_code == 200
+
+
+def test_deploy_drains_a_website_before_it_stops_it():
+    deploy = (ROOT / "deploy/aws/deploy.sh").read_text()
+    assert ": > /tmp/finlit-draining" in deploy                                 # the same path as ready.DRAIN_FILE
+    step2 = deploy[deploy.index("step 2 of 3"):]
+    assert step2.index("drain app") < step2.index("--force-recreate app")       # app is out of service before it is replaced
+    retire = deploy[deploy.index("retire_b() {"):]
+    assert retire.index("drain app-b") < retire.index("stop -t 30 app-b")       # and app-b before it is stopped
+
+
 def test_caddy_and_deploy_ask_ready_and_the_healthcheck_asks_alive():
     caddy = (ROOT / "deploy/aws/Caddyfile").read_text()
     assert "health_uri /api/ping?ready=1" in caddy

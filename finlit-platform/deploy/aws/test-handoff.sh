@@ -55,7 +55,11 @@ ok "same build, same settings: nothing restarted" "0:" "$rc:$(ups)"
 start; echo NEW > "$T/current"; handoff_app; rc=$?
 ok "a new build: app-b starts, app is replaced, app-b goes" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
 ok "...app runs the new build, alone" "NEW:app" "$(cat "$T/img-app"):$(running)"
-ok "...app-b answered before app was touched" "yes" "$(awk '/exec app-b/ {b=NR} /^dc up .* app$/ {a=NR} END {print (b && a && b < a) ? "yes" : "no"}' "$T/calls")"
+ok "...app-b answered before app was touched" "yes" "$(awk '/^dc exec app-b( ready)?$/ {b=NR} /^dc up .* app$/ {a=NR} END {print (b && a && b < a) ? "yes" : "no"}' "$T/calls")"
+ok "...app was marked as leaving after app-b answered and before it was replaced; app-b before it was stopped (#712)" "yes" \
+  "$(awk '/^dc exec app-b ready$/ {r=NR} /^dc exec app sh -c : > \/tmp\/finlit-draining$/ {d=NR} /^dc up .* app$/ {a=NR}
+          /^dc exec app-b sh -c : > \/tmp\/finlit-draining$/ {e=NR} /^dc stop .* app-b$/ {s=NR}
+          END {print (r && d && a && e && s && r < d && d < a && a < e && e < s) ? "yes" : "no"}' "$T/calls")"
 # 3. the same build, changed settings (an edited .env.aws or compose file): handed over too
 start; echo H2 > "$T/want-hash"; handoff_app; rc=$?
 ok "changed settings: handed over" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
@@ -71,6 +75,7 @@ ok "force: handed over" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
 start; echo NEW > "$T/current"; rm -f "$T/new-answers-app-b"; handoff_app; rc=$?
 ok "a build that does not answer: app untouched, app-b removed, failure" "1:up app-b;rm app-b" "$rc:$(ups)"
 ok "...app still runs the old build" "OLD:app" "$(cat "$T/img-app"):$(running)"
+ok "...and app was never marked as leaving" "0" "$(grep -c '^dc exec app sh -c .*finlit-draining' "$T/calls")"
 # 6. app-b answers but the new app does not: app-b is KEPT, serving visitors on the new build
 start; echo NEW > "$T/current"; rm -f "$T/new-answers-app"; handoff_app; rc=$?
 ok "the new app does not answer: failure, app-b kept serving" "1:up app-b;up app" "$rc:$(ups)"
@@ -86,6 +91,7 @@ ok "a cut-off handover: the running app-b is reused" "0:up app;stop app-b;rm app
 # 9. too little memory and swap free: the old in-place restart, said in the log
 start; echo NEW > "$T/current"; printf 'MemAvailable: 200000 kB\nSwapFree: 100000 kB\n' > "$T/meminfo"; handoff_app; rc=$?
 ok "little memory free: app restarted in place, no app-b" "0:up app" "$rc:$(ups)"
+ok "...nothing marked as leaving (no other website to send visitors to)" "0" "$(grep -c 'finlit-draining' "$T/calls")"
 ok "...and the log says why, with the figures" "1" "$(grep -c 'only 292 MB of memory and swap are free, under the 800 MB a second website container needs (its 500 MB ceiling + 300 MB)' "$T/calls")"
 # 9b. the guard needs app-b's WHOLE ceiling plus the reserve (800 MB by default), read live from /proc/meminfo: 700 MB free is not enough
 start; echo NEW > "$T/current"; printf 'MemAvailable: 400000 kB\nSwapFree: 316800 kB\n' > "$T/meminfo"; handoff_app; rc=$?

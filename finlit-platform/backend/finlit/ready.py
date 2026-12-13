@@ -28,6 +28,25 @@ WARM_PATHS = ("/api/stocks/search-index", "/api/screener/universe", "/api/screen
 WARM_PATH_TIMEOUT_S = 30.0
 
 
+# Draining (13 Dec 2026, #712). deploy.sh tells a website container that is about to stop that it is leaving, by creating DRAIN_FILE inside it
+# (its own /tmp: a new container starts without it). From then on /api/ping?ready=1 answers 503, so Caddy's health check takes this process out of
+# service and sends every new request to the other website container before this one stops. Before, a POST that reached the stopping process in
+# its last moment was answered 503 (3 in about 48 handovers, measured on 13 Dec 2026), because Caddy retries only GETs. A drain that is left behind
+# (a deploy cut off between the drain and the stop) ends by itself DRAIN_MAX_S (300) seconds after it began, so it never keeps a website out of
+# service for long. Plain /api/ping (the container's own healthcheck) is not affected.
+DRAIN_FILE = os.environ.get("FINLIT_DRAIN_FILE", "/tmp/finlit-draining")  # nosec B108 - the container's own /tmp, the same fixed path deploy.sh drain writes
+DRAIN_MAX_S = float(os.environ.get("DRAIN_MAX_S", "300"))
+
+
+def draining(now: Optional[float] = None, path: Optional[str] = None, max_s: Optional[float] = None) -> bool:
+    """True while deploy.sh's drain mark is in place and younger than DRAIN_MAX_S."""
+    try:
+        began = os.stat(DRAIN_FILE if path is None else path).st_mtime
+    except OSError:
+        return False
+    return (time.time() if now is None else now) - began < (DRAIN_MAX_S if max_s is None else max_s)
+
+
 class Readiness:
     def __init__(self, max_s: Optional[float] = None, now: Optional[float] = None):
         self.started = time.monotonic() if now is None else now
