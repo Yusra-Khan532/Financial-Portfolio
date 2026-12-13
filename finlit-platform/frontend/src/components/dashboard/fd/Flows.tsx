@@ -9,6 +9,7 @@ import { diiState } from "../../../lib/flowsMath";
 import { Icon } from "../../../lib/icons";
 import { chip, cr, dm, lastN, readout, runWords, scale, things, totals } from "../../../lib/fdFlows";
 import { Things } from "./Sectors";
+import { Waiting } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 const cls = (v: number | null | undefined) => (v == null || v === 0 ? undefined : v > 0 ? "fd-up" : "fd-dn");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -58,7 +59,7 @@ function Bars({ bars, pick, onPick }: { bars: ReturnType<typeof lastN>; pick: nu
 
 export function FlowsBody() {
   const q = useFlows(), f = q.data, l = f?.latest, [pick, setPick] = useState<number | null>(null);
-  if (q.isLoading) return <p className="fd-wnone">Loading FII / DII figures…</p>;
+  if (q.isLoading) return <Waiting className="fd-wnone">Loading FII / DII figures…</Waiting>;
   if (q.isError || !f || !l) return <p className="fd-wnone">FII / DII figures are not available right now. They load after each trading day. <Link to="/fii-dii">Open FII / DII →</Link></p>;
   const bars = lastN(f.days), t = totals(bars), items = things(f);
   return (

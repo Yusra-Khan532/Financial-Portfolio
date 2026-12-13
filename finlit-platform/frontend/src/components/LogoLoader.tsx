@@ -7,6 +7,7 @@
 // get an old copy of it next to new markup; the same mark also shows before any script has run). Colours follow the theme: the pack's light and
 // dark files (--ll-f1/--ll-f2/--ll-f3/--ll-gold). Reduced motion: the finished mark, still. The loader markup is checked against the splash in index.html by a test.
 import { MARK_ARROW, MARK_BOTTOM, MARK_LEFT, MARK_RIGHT, MARK_VIEWBOX } from "./markPaths";
+import { SlowNote, useSlow } from "./LoadState";
 
 export function LogoMark({ play = false, className = "" }: { play?: boolean; className?: string }) {
   return (
@@ -38,9 +39,11 @@ export function LogoLoader({ size = "md", label = "Loading", className = "" }: {
   );
 }
 
-/** A whole page or section that is still loading: the mark, centred. */
+/** A whole page or section that is still loading: the mark, centred. Task #660 (SW-28): after 10 s it adds "Taking longer than usual." and a
+ *  Retry that asks again for what is still waiting (or reloads the page when it is the page's own code that has not arrived). */
 export function PageLoading({ label = "Loading", size = "lg" }: { label?: string; size?: Size }) {
-  return <div className="ll-full"><LogoLoader size={size} label={label} /></div>;
+  const slow = useSlow(true);
+  return <div className="ll-full"><div className="ll-stack"><LogoLoader size={size} label={label} />{slow && <SlowNote />}</div></div>;
 }
 
 /** Beside a line of text, for a small wait ("Calculating…"). */

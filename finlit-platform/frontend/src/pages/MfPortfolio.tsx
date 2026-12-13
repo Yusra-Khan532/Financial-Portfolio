@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Waiting } from "../components/LoadState";   // task #660 (SW-28): a wait says when it is slow, with Retry
 import { useQuery } from "@tanstack/react-query";
 import { capBucket } from "../lib/capBuckets";
 import { Link, useSearchParams } from "react-router";
@@ -409,7 +410,7 @@ export function MfPortfolioPage() {
         {silver && <AiSummaryCard start="mf" sig={(qAll.data?.holdings ?? []).map((h) => `${h.id}:${h.units ?? ""}:${h.lots.length}`).join("|")}
           addAction={<button type="button" className="btn" onClick={() => setImporting(true)}>Import a statement</button>} />}
 
-        {q.isPending && silver && <div className="sp-sec" aria-busy="true"><b>Loading your funds…</b></div>}
+        {q.isPending && silver && <Waiting as="div" className="sp-sec" aria-busy="true"><b>Loading your funds…</b></Waiting>}
         {q.isError && <div className="sp-sec" role="alert"><b>Your funds could not be loaded</b><p>{errText(q.error)}</p><button className="btn" onClick={() => q.refetch()}>Try again</button></div>}
         {/* task #493 (B3): an empty platform keeps the portfolio switcher (All accounts and the list), so the member is never stuck on it */}
         {d && !d.count && <section className="sp-sec mfp-empty" aria-labelledby="mfp-empty-h">
@@ -456,12 +457,12 @@ export function MfPortfolioPage() {
             {noReturns > 0 && <p className="sp-note" role="status">1Y, 3Y and 5Y returns are being worked out now for {noReturns} of your funds (from the fund's published NAV history). They appear here by themselves within a minute or two. A fund younger than a year has no 1Y return, and one younger than 3 or 5 years has no 3Y or 5Y return.</p>}
           </>}
           {view === "mix" && <>
-            {sp.isPending && <p className="sp-note" aria-busy="true">Working out how spread your funds are…</p>}
+            {sp.isPending && <Waiting className="sp-note" aria-busy="true">Working out how spread your funds are…</Waiting>}
             {sp.isError && <p className="sp-note" role="status">How spread your funds are could not be worked out right now. {errText(sp.error)}</p>}
             {sp.data && sp.data.count > 0 && <MixTab sp={sp.data} readingOf={readingOf} gold={has("gold")} big={big} kf={kf("mix", "What sits inside, from the sections above and below.")} />}
           </>}
           {view === "risk" && <>
-            {rk.isPending && <p className="sp-note" aria-busy="true">Working out the risk figures…</p>}
+            {rk.isPending && <Waiting className="sp-note" aria-busy="true">Working out the risk figures…</Waiting>}
             {rk.isError && <p className="sp-note" role="status">{errText(rk.error)}</p>}
             {rk.data && rk.data.count > 0 && <RiskTab rk={rk.data} kf={kf("risk", "What the risk adds up to, from the figures above and the sections below.")} value={money.n && money.withQty === money.n ? { now: money.now, name: cur === "all" ? "All platforms" : pfName(cur) } : null} />}
           </>}

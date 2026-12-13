@@ -122,8 +122,8 @@ describe("fix 3: what stays on screen", () => {
 describe("fixes 4 and 5: 44px taps, 14px body", () => {
   it("the older buttons grow to 44px, and the small i buttons get a 44px tap area without growing", () => {
     expect(block).toMatch(/:root \.btn \{ min-height: var\(--ui-ctl-h\); \}/);
-    expect(block).toMatch(/:root \.info::after \{ inset: -12px; \}/);                  // 20px + 2 x 12px
-    expect(block).toMatch(/:root \.sp-i::after \{ content: ""; position: absolute; inset: -11px; \}/);   // 22px + 2 x 11px
+    expect(block).toMatch(/:root \.info::after \{ inset: -13px; \}/);                  // task #660 (SW-32): 18px + 2 x 13px = 44px
+    expect(block).toMatch(/:root \.sp-i::after \{ content: ""; position: absolute; inset: -13px; \}/);   // task #660 (SW-32): the 18px i + 2 x 13px = 44px
     expect(block).toMatch(/body \{ font-size: var\(--fs-14\); \}/);
     expect(block).toMatch(/:root \.icon-btn \{ width: var\(--ui-ctl-h\); height: var\(--ui-ctl-h\); \}/);
     expect(block).toMatch(/:root div:has\(> table\.rp-counts\) \{ max-width: 100%; overflow-x: auto;/);   // a table scrolls in its box, not the page

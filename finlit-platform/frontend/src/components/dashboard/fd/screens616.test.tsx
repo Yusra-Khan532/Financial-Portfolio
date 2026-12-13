@@ -126,8 +126,8 @@ describe("task #616 pack 12 · the section", () => {
     lists = "fail";
     baskets = "fail";
     show();
-    expect(await screen.findByText("The ready-made lists you follow could not be loaded. Try again in a moment.", undefined, { timeout: 5000 })).toBeTruthy();   // after its one retry
-    expect(screen.getByText("Your baskets could not be loaded. Try again in a moment.")).toBeTruthy();
+    expect(await screen.findByText("The ready-made lists you follow could not be loaded.", undefined, { timeout: 5000 })).toBeTruthy();   // after its one retry
+    expect(screen.getByText("Your baskets could not be loaded.")).toBeTruthy();
     expect(screen.queryByText(/sample basket/i)).toBeNull();
   });
 });

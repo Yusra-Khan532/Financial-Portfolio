@@ -4,6 +4,7 @@
 // everyone). Tracked investors and every portfolio page are part of Gold, and the server sends them only to Gold (finlit/superinvestors.py).
 // Pages: /superinvestors, /superinvestors/<tracked-key>, /superinvestors/name/<name-key>. Describes, never advises. Styles: styles/superinvestors.css.
 import { useEffect, useMemo, useState } from "react";
+import { Waiting } from "../components/LoadState";   // task #660 (SW-28): a wait says when it is slow, with Retry
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "../components/PageHeader";
@@ -88,7 +89,7 @@ export function SuperinvestorsPage() {
               {label}{n != null && <small> {n.toLocaleString("en-IN")}</small>}</button>))}
         </div>
         {tab === "tracked" ? <Gate tier={PLAN_FOR_SUPERINVESTORS} title="Superinvestor portfolios" points={GATE}>
-          {!gold ? <Outline /> : t.isPending ? <p className="si-wait" role="status">Loading the tracked investors…</p>
+          {!gold ? <Outline /> : t.isPending ? <Waiting className="si-wait" role="status">Loading the tracked investors…</Waiting>
             : t.isError ? <p className="formerr" role="alert">The tracked investors could not be loaded ({t.error.status || "network"}). Please try again in a moment.</p>
             : <div className="si-body">
               <Tiles t={t.data.tiles} since={t.data.since} />
@@ -130,7 +131,7 @@ function AllNamed({ q }: { q: ReturnType<typeof useQuery<SiList, ApiError>> }) {
     return t ? inTab.filter((r) => r.name.toLowerCase().includes(t) || r.top.some((h) => h.symbol.toLowerCase().includes(t) || h.name.toLowerCase().includes(t))) : inTab;
   }, [inTab, find]);
   const shown = all || find ? list : list.slice(0, FIRST);
-  if (q.isPending) return <p className="si-wait" role="status">Loading the investors…</p>;
+  if (q.isPending) return <Waiting className="si-wait" role="status">Loading the investors…</Waiting>;
   if (q.isError) return <p className="formerr" role="alert">The list could not be loaded ({q.error.status || "network"}). Please try again in a moment.</p>;
   const d = q.data;
   return <>
@@ -207,7 +208,7 @@ function OneInvestor({ byName }: { byName: boolean }) {
         {notFound ? <p className="si-empty">{q.error?.body?.detail as string || "No investor by that name in the stored filings."} <Link to={BASE}>See every investor →</Link></p>
           : moved ? <p className="si-wait sx-moved" role="status">{moved.name}'s names are grouped on one page. Opening it…</p>
           : <Gate tier={PLAN_FOR_SUPERINVESTORS} title="Superinvestor portfolios" points={GATE}>
-            {gold && q.isPending && <p className="si-wait" role="status">Loading the portfolio…</p>}
+            {gold && q.isPending && <Waiting className="si-wait" role="status">Loading the portfolio…</Waiting>}
             {gold && q.isError && <p className="formerr" role="alert">The portfolio could not be loaded ({q.error.status || "network"}). Please try again in a moment.</p>}
             {d && d.kind_of_page === "tracked" ? <InvestorBody p={d} names={names} />
               : d ? <>{d.tracked && <p className="sx-allnote">This name is one of the names <Link to={`${BASE}/${d.tracked.key}`}>{d.tracked.name}</Link> files under; that page groups them all.</p>}<Portfolio p={d} brief={brief} /></>
