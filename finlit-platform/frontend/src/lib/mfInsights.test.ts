@@ -3,11 +3,11 @@ import { TRENDS, changeText, folios, money, monthLabel, pctSigned, tone, trendSe
 
 describe("Indian units", () => {
   it("amounts in crore read as lakh crore from ₹1 lakh crore up, else whole crore", () => {
-    expect(money(8264116.63)).toBe("₹82.64 L cr");
-    expect(money(-133375.57)).toBe("−₹1.33 L cr");
-    expect(money(41353.6, true)).toBe("+₹41,354 cr");
-    expect(money(-443771.11, true)).toBe("−₹4.44 L cr");
-    expect(money(0, true)).toBe("₹0 cr");
+    expect(money(8264116.63)).toBe("₹82.64 L Cr");
+    expect(money(-133375.57)).toBe("−₹1.33 L Cr");
+    expect(money(41353.6, true)).toBe("+₹41,354 Cr");
+    expect(money(-443771.11, true)).toBe("−₹4.44 L Cr");
+    expect(money(0, true)).toBe("₹0 Cr");
     expect(money(null)).toBe("—");
   });
   it("folios read as crore, lakh or the plain count", () => {
@@ -29,7 +29,7 @@ describe("Indian units", () => {
     const k = { value: 286231680, prev: 283519085, change: 2712595, changePct: 0.96 };
     expect(changeText(k, folios, "2026-08")).toBe("+27.13 lakh (+0.96%) vs Aug 2026");
     expect(changeText({ ...k, change: null }, folios, null)).toMatch(/no comparison/);
-    expect(changeText({ value: -133375.57, prev: 41353.6, change: -174729.17, changePct: null }, money, "2026-08")).toBe("−₹1.75 L cr vs Aug 2026");
+    expect(changeText({ value: -133375.57, prev: 41353.6, change: -174729.17, changePct: null }, money, "2026-08")).toBe("−₹1.75 L Cr vs Aug 2026");
   });
 });
 

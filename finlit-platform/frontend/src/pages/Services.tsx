@@ -35,7 +35,7 @@ export function Services() {
           <li>Sensitivity grids, reverse DCF (the growth today's price assumes), bear, base and bull cases, and a discount-rate builder.</li>
           <li>Save scenarios, share a link, or download to Excel.</li>
         </ul>
-        <p className="hp-note"><Link className="btn primary" to="/dcf">Open the DCF calculator</Link> Part of the <Link to="/plans">Gold plan</Link>. A calculation tool for education, not investment advice.</p>
+        <p className="hp-note"><Link className="btn primary" to="/dcf-calculator">Open the DCF calculator</Link> Part of the <Link to="/plans">Gold plan</Link>. A calculation tool for education, not investment advice.</p>
       </div></section>
       <section className="sec hp-limits"><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">Please read</div><h2 className="ui-h2--marketing">What we do not do</h2></Reveal>

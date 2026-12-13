@@ -295,7 +295,7 @@ export const grp = (v: number, d = 0) => Math.abs(v).toLocaleString("en-IN", { m
 /** "−₹5,09,032 Cr" / "+₹1,200 Cr"; null shows a dash. */
 export const inr = (v: number | null | undefined, o: { sign?: boolean; d?: number; unit?: string } = {}) =>
   v == null ? "—" : `${v < 0 ? MINUS : o.sign && v > 0 ? "+" : ""}₹${grp(v, o.d ?? 0)}${o.unit === "" ? "" : " " + (o.unit ?? "Cr")}`;
-const money = (v: number) => `₹${grp(v)} crore`;
+const money = (v: number) => `₹${grp(v)} Cr`;
 const verb = (v: number, pos: string, neg: string) => (v > 0 ? pos : neg);
 /** Task #542 (item 63a): the financial-year window, named honestly. When our data starts inside the year (the FII feed from 1 Jun 2026; the year from 1 Apr),
  *  the sentence says so with the first session's date, read from the data: "Since 1 Jun 2026, when our data starts"; otherwise "For this financial year". */

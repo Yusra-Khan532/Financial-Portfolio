@@ -33,11 +33,11 @@ describe("Money Flow", () => {
     expect(screen.getByRole("link", { name: "Money Flow" }).getAttribute("aria-current")).toBe("page");
     expect(document.querySelector(".oflow-money-line")?.textContent).toBe("Money moving into IT; out of Metals & Mining.");
     const bars = screen.getByRole("list", { name: "Net money by sector" });
-    expect(within(bars).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["IT+₹260 cr", "Metals & Mining−₹260 cr"]);
-    expect(screen.getByRole("img", { name: /Money flow: 1 sectors with more money in, 1 with more out; in ₹510 cr, out ₹510 cr/ })).toBeTruthy();
+    expect(within(bars).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["IT+₹260 Cr", "Metals & Mining−₹260 Cr"]);
+    expect(screen.getByRole("img", { name: /Money flow: 1 sectors with more money in, 1 with more out; in ₹510 Cr, out ₹510 Cr/ })).toBeTruthy();
     expect(within(screen.getByRole("list", { name: "Most money in" })).getAllByRole("link").map((a) => a.textContent)).toEqual(["TCS", "INFY"]);
     expect(within(screen.getByRole("list", { name: "Most money out" })).getAllByRole("link").map((a) => a.textContent)).toEqual(["TATASTEEL", "HINDALCO"]);
-    expect(screen.getByText(/Fastest now:/).textContent).toMatch(/TATASTEEL −₹4\.1 cr a minute over the latest 3 minutes/);
+    expect(screen.getByText(/Fastest now:/).textContent).toMatch(/TATASTEEL −₹4\.1 Cr a minute over the latest 3 minutes/);
   });
   it("pointing at a sector or a stock shows its in, out and net", async () => {
     wrap(); await settle();
@@ -45,8 +45,8 @@ describe("Money Flow", () => {
     fireEvent(within(screen.getByRole("list", { name: "Net money by sector" })).getAllByRole("listitem")[1], e);
     const pop = screen.getByRole("tooltip");
     expect(within(pop).getByText("Metals & Mining")).toBeTruthy();
-    expect(within(pop).getByText("In ₹90 cr")).toBeTruthy();
-    expect(within(pop).getByText("Out ₹350 cr")).toBeTruthy();
+    expect(within(pop).getByText("In ₹90 Cr")).toBeTruthy();
+    expect(within(pop).getByText("Out ₹350 Cr")).toBeTruthy();
   });
   it("before two snapshots it says why there is nothing yet", async () => {
     money = { ready: false, reason: "Money Flow needs two snapshots of the day with traded volume; it fills in after the next few minutes of trading." };
@@ -60,7 +60,7 @@ describe("Money Flow", () => {
     expect(text).toMatch(/Every trade has a buyer and a seller/);
   });
   it("formats crore and builds the headline from the sectors", () => {
-    expect(cr(12658.4)).toBe("₹12,658 cr"); expect(cr(-4.12, true)).toBe("−₹4.1 cr"); expect(cr(60.8, true)).toBe("+₹60.8 cr"); expect(cr(null)).toBe("—");
+    expect(cr(12658.4)).toBe("₹12,658 Cr"); expect(cr(-4.12, true)).toBe("−₹4.1 Cr"); expect(cr(60.8, true)).toBe("+₹60.8 Cr"); expect(cr(null)).toBe("—");
     expect(headline({ ...MONEY, sectors: [] } as never)).toBe("No sector with more money in than out.");
   });
 });

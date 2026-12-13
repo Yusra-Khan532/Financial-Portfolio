@@ -82,7 +82,7 @@ function Moves({ rows, asOf, slugs }: { rows: readonly Row[]; asOf: string | nul
   const n = t.list.length;
   return (
     <div className="fd-sc-l">
-      <p className="fd-wsh">Today's move · {n ? `${n} sectors · ` : ""}companies above ₹100 crore</p>
+      <p className="fd-wsh">Today's move · {n ? `${n} sectors · ` : ""}companies above ₹100 Cr</p>
       {!n ? <p className="fd-wnone">{rows.length ? "No sector has a move yet today." : "Loading today's prices…"}</p> : <>
         <div className="fd-sc-ud">
           <span className="fd-sc-st" role="img" aria-label={`${t.up} sectors up, ${t.down} down`}><i className="fd-up-b" style={{ flexGrow: t.up }} /><i className="fd-dn-b" style={{ flexGrow: t.down }} /></span>

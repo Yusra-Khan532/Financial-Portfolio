@@ -18,8 +18,8 @@ const LAKH_CRORE = 1e12, CRORE = 1e7, LAKH = 1e5;
 
 /** Size and digits of a number, no sign: compact from 1 lakh (lakh, cr, lakh cr), 4 significant digits under 1 (when `small`), else 2 decimals. */
 function body(abs: number, small: boolean): string {
-  if (abs >= LAKH_CRORE) return fixed(round2(abs / LAKH_CRORE), 2) + " lakh cr";
-  if (abs >= CRORE) return fixed(round2(abs / CRORE), 2) + " cr";
+  if (abs >= LAKH_CRORE) return fixed(round2(abs / LAKH_CRORE), 2) + " L Cr";   // task #660 L (SW-15): the site's "L Cr" and "Cr"
+  if (abs >= CRORE) return fixed(round2(abs / CRORE), 2) + " Cr";
   if (abs >= LAKH) return fixed(round2(abs / LAKH), 2) + " lakh";
   if (small && abs > 0 && abs < 1) return SIG4.format(abs);
   return fixed(round2(abs), 2);

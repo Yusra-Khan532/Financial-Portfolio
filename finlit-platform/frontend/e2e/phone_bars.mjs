@@ -29,7 +29,7 @@ if (!base) {
 const baseHost = new URL(base).hostname;
 const local = !(baseHost === "finlitventures.com" || baseHost.endsWith(".finlitventures.com"));
 const PAGES = ["/dashboard", "/advanced-score-screener", "/holdings", "/etf-portfolio", "/stocks/RELIANCE", "/screener", "/etfs", "/funds",
-  "/fund-score-screener", "/sector-rotation", "/dcf", "/sharpe-ratio-calculator", "/reverse-valuation", "/ipo", "/results", "/macro"];
+  "/fund-score-screener", "/sector-rotation", "/dcf-calculator", "/sharpe-ratio-calculator", "/reverse-valuation", "/ipo", "/results", "/macro"];
 const GOLD = new Set(["/dashboard", "/advanced-score-screener", "/holdings", "/etf-portfolio"]);
 const only = process.env.PB_ONLY ? process.env.PB_ONLY.split(",") : null;
 const GOLD_ME = { user: { id: "pb", email: "phone-bars@finlit.example", name: "Phone Bars", role: "investor", plan: "gold", verified: true, mfa: false, mfaOk: false },

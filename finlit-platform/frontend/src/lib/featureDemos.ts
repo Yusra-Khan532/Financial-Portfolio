@@ -24,7 +24,7 @@ export const DEMOS: Record<string, Demo> = {
   screener: v("screener", "Stock screener", "Filter every listed company by size, valuation, growth and more, sort the matches and save the screen.", "/screener", "Open the screener"),
   glossary: v("glossary", "Glossary", "Type a word and get its meaning in plain English, why it matters and the formula.", "/glossary", "Open the glossary"),
   flows: v("flows", "FII & DII flows and the economy", "Daily buying and selling by foreign and domestic institutions, their streaks and history, next to the economy and commodity prices.", "/fii-dii", "Open FII & DII flows"),
-  dcf: v("dcf", "DCF calculator", "Change the growth or discount rate and the intrinsic value, margin of safety and the full working update at once.", "/dcf", "Open the DCF calculator"),
+  dcf: v("dcf", "DCF calculator", "Change the growth or discount rate and the intrinsic value, margin of safety and the full working update at once.", "/dcf-calculator", "Open the DCF calculator"),
   "adv-screener": v("adv-screener", "Advanced stock screener", "Every listed company rated by FinLit Prism: ready-made screens by size and theme, with the parts and technical views beside each one.", "/advanced-score-screener", "Open the advanced screener"),
   prism: v("prism", "FinLit Prism", "A company's financial health in four parts, with the short and long-term technical views kept apart.", "/prism", "Open FinLit Prism"),
   "fund-health": v("fund-health", "Mutual Fund Score", "A 0 to 100 health score for every fund from its NAVs, costs and holdings, with category leaderboards.", "/fund-score-screener", "Open the Mutual Fund Score"),

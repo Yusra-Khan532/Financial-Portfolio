@@ -228,8 +228,8 @@ TEXT: Dict[str, PageText] = {
             ("Charts", ("Year-by-year charts of projected EPS and the implied price path, and Bear, Base and Bull cases side by side.",)),
             ("Export", ("Copy share link, Download CSV (Excel) and Print / PDF.",)),
         ),
-        (("What is EPS?", "/glossary/earnings-per-share-eps"), ("PEG ratio", "/glossary/peg-ratio"), ("DCF calculator", "/dcf"),)),
-    "dcf": PageText(
+        (("What is EPS?", "/glossary/earnings-per-share-eps"), ("PEG ratio", "/glossary/peg-ratio"), ("DCF calculator", "/dcf-calculator"),)),
+    "dcf-calculator": PageText(
         "The DCF valuation calculator on FinLit estimates a company's value per share from ten years of projected free cash flow, a discount rate and a terminal value. It sets the intrinsic value against today's price and shows a safety price, sensitivity grids, Bear, Base and Bull cases and a reverse DCF. The calculator itself needs the Gold plan.",
         (
             ("How this calculator works", ("A drop-down, closed at first, explains a DCF in six points, five steps to use it and what you get: intrinsic value per share, price against estimated value, the three cases, a sensitivity grid and year-wise cash flow.",)),
@@ -471,7 +471,7 @@ TEXT: Dict[str, PageText] = {
             ("DCF calculator", ("Labelled Gold tool: it works out a company's value from the cash it is expected to generate, with every step shown, sensitivity grids, reverse DCF, and bear, base and bull cases.", "It links to the DCF calculator, part of the Gold plan.",)),
             ("What we do not do", ("The team does not pick stocks for anyone or make claims about returns, does not manage money or place trades, and is not registered with SEBI or AMFI.", "Investments in securities markets carry market risks, and money can be lost.",)),
         ),
-        (("Plans page", "/plans"), ("DCF calculator", "/dcf"),)),
+        (("Plans page", "/plans"), ("DCF calculator", "/dcf-calculator"),)),
     "about": PageText(
         "The About page introduces FinLit Ventures through the person who leads its research, with their credentials, four cards on what FinLit works on and three working habits, and ends with a link to why FinLit began. It also states that those credentials are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
         (
@@ -559,9 +559,9 @@ TEXT: Dict[str, PageText] = {
             ("Counting visits", ("Page opens are counted on FinLit's own server without cookies or anything that identifies you; your internet address is used for about a minute and not kept, and administrator and automated visits are not counted.",)),
             ("Google Analytics, only if you accept", ("Google Analytics loads only if you choose Accept on the cookie banner, then sets two cookies and receives page, device and approximate location details, never your name, email or account number; Decline or no choice loads nothing from Google, and Cookie settings changes it at any time.",)),
             ("Sign-in", ("You sign in with an email address and a password; only a salted, one-way hash of the password is kept, and administrators also use an authenticator app.",)),
-            ("AI assistant", ("FinLit AI chat messages go to Google (Gemini) to write the answer and, on Google's free tier, may be used to improve Google's products, so the notice asks you not to type personal details or account numbers.",)),
-            ("Who sees it", ("The service providers that help run the site (hosting, databases, email delivery, and Google for the AI chat and accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
-            ("Where it is stored", ("The notice says where FinLit's servers and databases run, and that the backups FinLit takes itself are encrypted.",)),
+            ("AI assistant", ("A FinLit AI question, with what it needs from your account to answer it, goes to the AI service that writes the answer: Anthropic (Claude), OpenAI (ChatGPT) or Perplexity, chosen by the FinLit team, with Groq also used for Global Desk questions; the notice asks you not to type personal details or account numbers.",)),
+            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, Anthropic, OpenAI, Perplexity and Groq for the AI chat, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
+            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney.",)),
             ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
         ),
@@ -570,7 +570,7 @@ TEXT: Dict[str, PageText] = {
         "FinLit's Research disclosures page states the limits of the research shown on the site. It says FinLit is not a registered adviser, explains that scores and notes come from fixed software rules, describes the FinLit Prism model and what it cannot do, lists possible conflicts, explains how company logos are used, and repeats the market risk warning.",
         (
             ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.",)),
-            ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat uses Google Gemini and can also make mistakes.",)),
+            ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are written by a generative AI model from Anthropic, OpenAI or Perplexity and can also make mistakes.",)),
             ("Model", ("FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score, and the score has not been back-tested against future returns and does not predict them.",)),
             ("Conflicts", ("Team members may own or trade securities discussed on the site, before or after anything is published, and the Portfolio page's realised results from one broker statement are an unaudited record of past trades that says nothing about future returns.",)),
             ("Company names and logos", ("Names, logos and trademarks belong to their owners; a logo appears unchanged beside its company's name only to identify it and implies no endorsement or link, and a company can ask through the contact page to change or remove it.",)),
@@ -596,7 +596,7 @@ TEXT: Dict[str, PageText] = {
 CALC_HUB: Tuple[Tuple[str, str, str, bool, str], ...] = (
     ("/eps-calculator", "P/E, EPS & PEG calculator", "Estimate earnings per share and explore P/E and PEG", False,
      "EPS is net profit less preference dividends, divided by the weighted average basic or diluted shares; PEG uses the growth rate you assume, not a history."),
-    ("/dcf", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", True,
+    ("/dcf-calculator", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", True,
      "Free cash flow is projected for ten years, a terminal value is added by the growth formula or an exit multiple, and all of it is discounted to today; equity value is enterprise value less net debt."),
     ("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today\u2019s price assumes", True,
      "It projects revenue, margin and free cash flow, discounts them to today, and finds the one assumption (growth, margin, exit multiple or return) that today's price needs."),

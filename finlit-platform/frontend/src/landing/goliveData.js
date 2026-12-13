@@ -593,7 +593,7 @@ export const AREAS = [
      "Sensitivity grid, reverse DCF and Bear, Base and Bull cases"
     ],
     "Every step of the working shown",
-    "/dcf",
+    "/dcf-calculator",
     null,
     false,
     [

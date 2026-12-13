@@ -1,7 +1,7 @@
 """Crawl waste (workspace task #681, from the founder's browser audits of 13 Dec 2026: Cloudflare P3 and Search Console P1).
 
 robots.txt keeps crawlers off what has no search value: the update check (/version.json, 11,706 crawler requests in 7 days), tools that are never in
-search (noindex), and parameter copies of /dcf and /compare that carry a canonical to the bare page. Every page that may be in search stays open,
+search (noindex), and parameter copies of /dcf-calculator (and the old /dcf) and /compare that carry a canonical to the bare page. Every page that may be in search stays open,
 and the AI crawlers' group repeats the * group's rules, since a crawler named in a group follows only that group.
 Rules are matched the way Google and Bing match them: the longest matching rule wins, Allow wins a tie, `*` is any text and `$` the end."""
 import re
@@ -48,8 +48,8 @@ G = groups(ROBOTS)
 STAR, AI = G["*"], G["gptbot"]
 
 WASTE = ["/version.json", "/version.json?_=1797113761000", "/funds/compare?ids=120503,118989", "/funds/compare", "/etfs/compare?ids=NIFTYBEES,JUNIORBEES",
-         "/etfs/compare-index-funds", "/research/stress-lab", "/research/stress-lab/KRBL", "/dcf?sym=TCS", "/compare?c=TCS,INFY"]
-OPEN = ["/", "/dcf", "/compare", "/stocks/TCS", "/stocks/544983", "/companies/f", "/funds", "/funds/120503", "/etfs", "/etfs/NIFTYBEES", "/glossary",
+         "/etfs/compare-index-funds", "/research/stress-lab", "/research/stress-lab/KRBL", "/dcf-calculator?sym=TCS", "/dcf?sym=TCS", "/compare?c=TCS,INFY"]
+OPEN = ["/", "/dcf-calculator", "/compare", "/stocks/TCS", "/stocks/544983", "/companies/f", "/funds", "/funds/120503", "/etfs", "/etfs/NIFTYBEES", "/glossary",
         "/glossary/price-to-earnings-ratio", "/sip-calculator", "/sectors", "/blog", "/about", "/screener", "/learn/economy/pmi", "/research",
         "/sitemap.xml", "/llms.txt", "/brand/icon-512.png", "/assets/index-abc123.js"]
 
@@ -69,8 +69,8 @@ def test_every_page_that_may_be_in_search_stays_open_to_search_engines():
 
 
 def test_the_bare_tool_pages_stay_open_where_their_parameter_copies_are_closed():
-    assert allowed(STAR, "/dcf") and allowed(STAR, "/compare") and allowed(STAR, "/compare-stocks-guide")
-    assert not allowed(STAR, "/dcf?sym=RELIANCE&growth=12") and not allowed(STAR, "/compare?c=A,B,C")
+    assert allowed(STAR, "/dcf-calculator") and allowed(STAR, "/compare") and allowed(STAR, "/compare-stocks-guide")
+    assert not allowed(STAR, "/dcf-calculator?sym=RELIANCE&growth=12") and not allowed(STAR, "/compare?c=A,B,C")
 
 
 def test_the_ai_crawlers_group_repeats_every_rule_of_the_star_group():

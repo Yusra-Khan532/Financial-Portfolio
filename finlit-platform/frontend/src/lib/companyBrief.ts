@@ -47,7 +47,7 @@ export function shares(side?: MixSide): { name: string; value: number; pct: numb
   return rows.map((r) => ({ name: r.name, value: r.value_cr, pct: r.share_pct ?? (sum > 0 ? (100 * r.value_cr) / sum : 0) }));
 }
 
-export const crore = (n: number) => "₹" + new Intl.NumberFormat("en-IN").format(Math.round(n)) + " crore";
+export const crore = (n: number) => "₹" + new Intl.NumberFormat("en-IN").format(Math.round(n)) + " Cr";
 
 /** Every filing the brief cites, with the pages cited in it (sorted), so a reader can open each one. */
 export function citedPages(b: Brief): { key: string; doc: Doc; pages: number[] }[] {

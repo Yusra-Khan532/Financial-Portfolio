@@ -99,7 +99,7 @@ describe("the result card's words and scale", () => {
   });
 });
 
-const openPage = (path = "/dcf") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[path]}><DcfPage /></MemoryRouter></QueryClientProvider>);
+const openPage = (path = "/dcf-calculator") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[path]}><DcfPage /></MemoryRouter></QueryClientProvider>);
 const val = (id: string) => (document.getElementById("dcf-" + id) as HTMLInputElement).value.replace(/,/g, "");   // the box groups thousands when not being edited
 
 describe("the DCF page (task #396)", () => {

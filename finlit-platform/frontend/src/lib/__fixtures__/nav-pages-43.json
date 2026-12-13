@@ -242,7 +242,7 @@
           "order": 2,
           "id": "dcf",
           "name": "DCF valuation calculator",
-          "link": "/dcf",
+          "link": "/dcf-calculator",
           "info": "Estimate intrinsic value using projected future cash flows",
           "badge": "gold"
         },

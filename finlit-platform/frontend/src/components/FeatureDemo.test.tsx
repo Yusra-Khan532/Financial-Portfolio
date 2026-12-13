@@ -74,7 +74,7 @@ describe("<FeatureInfo />", () => {
     const dlg = screen.getByRole("dialog", { name: "DCF calculator" });
     expect(dlg.querySelector("video")?.getAttribute("src")).toMatch(/plans\/demos\/dcf\.mp4$/);
     expect(dlg.querySelector("video")?.hasAttribute("controls")).toBe(true);
-    expect(screen.getByRole("link", { name: /Open the DCF calculator/ }).getAttribute("href")).toBe("/dcf");
+    expect(screen.getByRole("link", { name: /Open the DCF calculator/ }).getAttribute("href")).toBe("/dcf-calculator");
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Close" }));
     act(() => { fireEvent.keyDown(document, { key: "Escape" }); });
     expect(screen.queryByRole("dialog")).toBeNull();

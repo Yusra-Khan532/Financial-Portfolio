@@ -102,7 +102,7 @@ export function med(a: (number | null)[]): number | null {
 export const stat = (rows: DRow[]) => ({ n: rows.length, m3: med(rows.map((r) => r.r3m)), m1y: med(rows.map((r) => r.r1y)), up: rows.filter(isUp).length });
 export const pct = (v: number | null | undefined, dp = 1) => (v == null ? "−" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dp) + "%");
 export const tone = (v: number | null | undefined) => (v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "");
-export const crore = (v: number | null) => (v == null ? "−" : "₹" + Math.round(v).toLocaleString("en-IN") + " cr");
+export const crore = (v: number | null) => (v == null ? "—" : "₹" + Math.round(v).toLocaleString("en-IN") + " Cr");   // task #660 L (SW-15): "Cr" as the rest of the site, and the dash (not a minus) for a missing figure
 export const fmtDate = (d: string | null | undefined) => {
   if (!d) return "";
   const x = new Date(d.length === 10 ? d + "T00:00:00" : d);

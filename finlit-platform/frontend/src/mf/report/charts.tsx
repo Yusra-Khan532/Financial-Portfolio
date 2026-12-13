@@ -6,6 +6,10 @@ import { Link } from "react-router";
 import { dateIN, nf } from "../../lib/format";
 import { boxShade, linesFor, squarify, type HRow, type Kind, KIND_NAME, KIND_SHORT } from "../../lib/mfReport";
 import { useWidth } from "./ui";
+import { fundBadgeParts } from "../../components/ScoreBadge";
+
+/** Task #660 L (SW-15): the total score as the badge shows it (a whole number); the parts keep their decimal. */
+const pts = (s: Series, v: number) => (s.total ? String(fundBadgeParts(v).n) : v.toFixed(1));
 
 const day = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
 function niceTicks(a: number, b: number, n = 4): number[] {
@@ -118,13 +122,13 @@ export function WeeklyChart({ weeks, series, aria }: { weeks: string[]; series: 
               <path d={path(s)} fill="none" stroke={s.color} strokeWidth={s.total ? 3 : 2.5} strokeLinejoin="round" {...(s.total ? {} : { strokeDasharray: "1 6", strokeLinecap: "round" as const })} />
               {s.vals.map((v, i) => (v == null ? null : <Node key={i} shape={s.shape} x={X(i)} y={Y(v)} color={s.color} r={s.total ? 5.5 : 4.5} />))}
             </g>))}
-          {series.map((s) => { const k = last(s); return k < 0 ? null : <text key={s.key} x={X(k) + 10} y={Y(s.vals[k]!) + 4} className={s.total ? "msr-el2 msr-tot" : "msr-el2"}>{s.vals[k]!.toFixed(1)}</text>; })}
+          {series.map((s) => { const k = last(s); return k < 0 ? null : <text key={s.key} x={X(k) + 10} y={Y(s.vals[k]!) + 4} className={s.total ? "msr-el2 msr-tot" : "msr-el2"}>{pts(s, s.vals[k]!)}</text>; })}
           {hi != null && <line x1={X(hi)} x2={X(hi)} y1={T} y2={HT - B} stroke="var(--msr-t3)" strokeDasharray="3 3" />}
         </svg>)}
       {hi != null && W > 0 && (
         <div className="msr-ctip" style={{ left: X(hi) + 14 + 170 <= W ? X(hi) + 14 : Math.max(0, X(hi) - 14 - 170), top: 28, minWidth: 160 }}>
           <b>Week of {dateIN(weeks[hi])}</b>
-          {series.map((s) => <div className="msr-tl" key={s.key}><i style={{ background: s.color }} /><span>{s.total ? "Total" : s.name}</span><b>{s.vals[hi] == null ? "not stored" : s.vals[hi]!.toFixed(1)}</b></div>)}
+          {series.map((s) => <div className="msr-tl" key={s.key}><i style={{ background: s.color }} /><span>{s.total ? "Total" : s.name}</span><b>{s.vals[hi] == null ? "not stored" : pts(s, s.vals[hi]!)}</b></div>)}
         </div>)}
     </div>
   );

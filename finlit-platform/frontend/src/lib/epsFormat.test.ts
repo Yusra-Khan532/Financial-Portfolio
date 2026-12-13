@@ -10,13 +10,13 @@ describe("epsFormat (task #630)", () => {
     expect(rupees(-0.25)).toBe("−₹0.2500");
     expect(rupees(0)).toBe("₹0.00");
   });
-  it("7. en-IN grouping up to 1 lakh, then compact: lakh, cr, lakh cr (₹1.76 lakh cr)", () => {
+  it("7. en-IN grouping up to 1 lakh, then compact: lakh, cr, lakh cr (₹1.76 L Cr)", () => {
     expect(rupees(12345.678)).toBe("₹12,345.68");
     expect(rupees(99999.99)).toBe("₹99,999.99");
     expect(rupees(123456)).toBe("₹1.23 lakh");
-    expect(rupees(17623416831982)).toBe("₹17.62 lakh cr");
-    expect(rupees(1762341683198.2)).toBe("₹1.76 lakh cr");
-    expect(rupees(25_000_000)).toBe("₹2.50 cr");
+    expect(rupees(17623416831982)).toBe("₹17.62 L Cr");
+    expect(rupees(1762341683198.2)).toBe("₹1.76 L Cr");
+    expect(rupees(25_000_000)).toBe("₹2.50 Cr");
     expect(numText(-1_000_000)).toBe("−10.00 lakh");
   });
   it("7. a positive ratio that would round to 0.00 reads <0.01; a multiple takes x, PEG does not", () => {

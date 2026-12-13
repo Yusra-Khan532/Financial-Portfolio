@@ -10,9 +10,9 @@ const ipo = (o: Partial<Ipo>): Ipo => ({ id: 1, name: "A", symbol: null, kind: "
 
 describe("names: the data is in capitals, so convert it for display", () => {
   it("title-cases a name in capitals and keeps a company's own spelling", () => {
-    expect(titleCase("MAHANADI COALFIELDS LIMITED")).toBe("Mahanadi Coalfields Limited");
-    expect(titleCase("NATIONAL STOCK EXCHANGE OF INDIA LIMITED")).toBe("National Stock Exchange of India Limited");
-    expect(titleCase("HGS (India) Limited")).toBe("HGS (India) Limited");
+    expect(titleCase("MAHANADI COALFIELDS LIMITED")).toBe("Mahanadi Coalfields Ltd");
+    expect(titleCase("NATIONAL STOCK EXCHANGE OF INDIA LIMITED")).toBe("National Stock Exchange of India Ltd");
+    expect(titleCase("HGS (India) Limited")).toBe("HGS (India) Ltd");
     expect(shortName("ANTALA INDUSTRIES LIMITED")).toBe("Antala Industries");
     expect(shortName("Watrana Rentals Ltd.")).toBe("Watrana Rentals");
   });

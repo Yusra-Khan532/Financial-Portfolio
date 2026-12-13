@@ -34,10 +34,10 @@ export function closesPill(close: string, today: string): { label: string; hot: 
 }
 
 const inr0 = (v: number) => "₹" + Math.round(v).toLocaleString("en-IN");
-/** "Mainboard · ₹120 to ₹127 · ₹733 cr": board, price band and size, the parts that are known. */
+/** "Mainboard · ₹120 to ₹127 · ₹733 Cr": board, price band and size, the parts that are known. */
 export function ipoLine(i: Pick<Ipo, "kind" | "priceLow" | "priceHigh" | "issueSizeCr">): string {
   const band = i.priceHigh ? (i.priceLow && i.priceLow < i.priceHigh ? `${inr0(i.priceLow)} to ${inr0(i.priceHigh)}` : `Up to ${inr0(i.priceHigh)}`) : "Price band not out yet";
-  const size = i.issueSizeCr ? `${inr0(i.issueSizeCr)} cr` : null;
+  const size = i.issueSizeCr ? `${inr0(i.issueSizeCr)} Cr` : null;
   return [i.kind === "sme" ? "SME" : "Mainboard", band, size].filter(Boolean).join(" · ");
 }
 

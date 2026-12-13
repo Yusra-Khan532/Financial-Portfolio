@@ -7,6 +7,7 @@ Unknown paths fall back to the app shell so client-side routes (/stocks/TCS) wor
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from datetime import date, datetime, timezone
@@ -16,10 +17,17 @@ from typing import Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, newsjournal, sector_api, seo, seofacts
+from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seofacts
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
+from .store import TRANSIENT_DB_ERRORS
 
 log = logging.getLogger("finlit.web")
+
+# Task #708: a crawler whose page lookup found the database busy twice gets a 503 with Retry-After instead of the plain shell, whose title is the
+# home page's (an indexable copy of the home page under the page's address). Search engines read a 503 as "come back later" and keep the page as
+# it was; the crawler visit counter (crawlers.py, Console > Monitoring) counts these answers in its 5xx column.
+BUSY_PAUSE_S = 1.0
+BUSY_RETRY_AFTER_S = 120
 
 SITE_HEADERS = {
     "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
@@ -193,41 +201,60 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return seo.render_cms_post(base, value, post) if post else seo.not_found(base)
         return None
 
+    async def lookup(request: Request, base: str, p: str) -> Optional[seo.Rendered]:
+        """An address whose page depends on stored data (seo.is_known is None, or the company directory), looked up the way its page looks it up."""
+        if p == "companies":
+            return seo.render_directory(base, None, await directory(request))
+        if p.startswith("funds/"):
+            code = int(p.split("/", 1)[1])
+            hit, row = seo.recall(f"mf:{code}")
+            if not hit:
+                row = await fund_row(request.app.state.store.pool, code)
+                seo.remember(f"mf:{code}", row, 3600.0)  # type: ignore[arg-type]
+            return seo.render_fund(base, code, row) if row else seo.not_found(base)  # type: ignore[arg-type]
+        if p.startswith("companies/"):
+            return seo.render_directory(base, p.split("/", 1)[1], await directory(request))
+        if p.startswith("stocks/"):
+            c = await company(request, p.split("/", 1)[1])
+            return seo.render_company(base, p.split("/", 1)[1], c[0], c[1], c[2] if len(c) > 2 else None, c[3] if len(c) > 3 else None) if c else seo.not_found(base)
+        if seo.JOURNAL_POST.match(p):   # task #535: a News Journal post, only while it is published
+            post = await newsjournal.published_for_seo(request.app.state.store.pool, p.rsplit("/", 1)[1])
+            return seo.render_journal_post(base, post) if post else seo.not_found(base)
+        if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
+            from .learn.site import seo_page
+            return await seo_page(request, base, p)
+        head, _, value = p.rpartition("/")
+        if head in seo.LOOKUP_PREFIXES:  # task #662: an ETF, an IPO, a sector, an investor, a timeline, FinLit Prism, a posted article
+            return await looked_up(request, base, head, value)
+        return seo.render_term(base, p.split("/", 1)[1]) or seo.not_found(base)
+
     async def rendered(request: Request, path: str) -> Optional[seo.Rendered]:
-        """This address's head and content; the 404 version for an address that does not exist; None when a lookup failed (the plain shell is served)."""
+        """This address's head and content; the 404 version for an address that does not exist; None when a lookup failed (the plain shell is served).
+        Task #708: a crawler's lookup that ends with the database or Redis busy (store.TRANSIENT_DB_ERRORS: the pool's 5 s wait for a connection, a
+        dropped connection) is tried once more after BUSY_PAUSE_S; when that fails too, request.state.seo_busy is set and page() asks the crawler to
+        come back (503). A visitor is never kept waiting for a second try: the plain shell draws the page itself."""
         base, p = base_of(request), seo.clean(path)
         known = seo.is_known(p)
         if known is False:
             return seo.not_found(base)
-        try:
-            if p == "companies":
-                return seo.render_directory(base, None, await directory(request))
-            if known is None:
-                if p.startswith("funds/"):
-                    code = int(p.split("/", 1)[1])
-                    hit, row = seo.recall(f"mf:{code}")
-                    if not hit:
-                        row = await fund_row(request.app.state.store.pool, code)
-                        seo.remember(f"mf:{code}", row, 3600.0)  # type: ignore[arg-type]
-                    return seo.render_fund(base, code, row) if row else seo.not_found(base)  # type: ignore[arg-type]
-                if p.startswith("companies/"):
-                    return seo.render_directory(base, p.split("/", 1)[1], await directory(request))
-                if p.startswith("stocks/"):
-                    c = await company(request, p.split("/", 1)[1])
-                    return seo.render_company(base, p.split("/", 1)[1], c[0], c[1], c[2] if len(c) > 2 else None, c[3] if len(c) > 3 else None) if c else seo.not_found(base)
-                if seo.JOURNAL_POST.match(p):   # task #535: a News Journal post, only while it is published
-                    post = await newsjournal.published_for_seo(request.app.state.store.pool, p.rsplit("/", 1)[1])
-                    return seo.render_journal_post(base, post) if post else seo.not_found(base)
-                if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
-                    from .learn.site import seo_page
-                    return await seo_page(request, base, p)
-                head, _, value = p.rpartition("/")
-                if head in seo.LOOKUP_PREFIXES:  # task #662: an ETF, an IPO, a sector, an investor, a timeline, FinLit Prism, a posted article
-                    return await looked_up(request, base, head, value)
-                return seo.render_term(base, p.split("/", 1)[1]) or seo.not_found(base)
-        except Exception:
-            log.warning("seo lookup failed for %s", p, exc_info=True)
-            return None
+        if p == "companies" or known is None:
+            bot = crawlers.bot_of(request.headers.get("user-agent", ""))
+            tries = 2 if bot else 1
+            for attempt in range(1, tries + 1):
+                try:
+                    return await lookup(request, base, p)
+                except TRANSIENT_DB_ERRORS:
+                    if attempt < tries:
+                        log.info("seo lookup busy for %s; trying once more", p)
+                        await asyncio.sleep(BUSY_PAUSE_S)
+                        continue
+                    log.warning("seo lookup failed for %s (busy)", p, exc_info=True)
+                    if bot:
+                        request.state.seo_busy = True
+                    return None
+                except Exception:
+                    log.warning("seo lookup failed for %s", p, exc_info=True)
+                    return None
         if p in seo.PUBLIC:
             return seo.render_static(base, p)
         if seo.is_private(p):
@@ -276,17 +303,38 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         return Response(body, media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
 
     async def page(request: Request, path: str) -> Response:
-        """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed)."""
+        """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed; for a crawler whose
+        lookup found the database busy twice, a 503 that asks it to come back, task #708)."""
         r = await rendered(request, path)
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
             return RedirectResponse(r.location + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
         headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
+        if r is None and getattr(request.state, "seo_busy", False):   # task #708: a crawler, the database busy twice (rendered())
+            return Response("FinLit is busy for a moment. Please try this page again in two minutes.\n", status_code=503, media_type="text/plain",
+                            headers={"Retry-After": str(BUSY_RETRY_AFTER_S), "Cache-Control": "no-store", **SITE_HEADERS})
         if r is None:
             return FileResponse(index, headers=headers)
         if r.robots == "noindex":
             headers["X-Robots-Tag"] = "noindex, nofollow"
         return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
+
+    async def markdown_copy(request: Request, p: str) -> Response:
+        """Task #678: a public page's own crawler text as Markdown (finlit/seo_md.py), at its address with ".md" added. Only a page answering
+        200 that may be indexed has one; a 404, a private or noindex page, an address that moved and /prism (seo_md.NO_COPY) answer 404."""
+        plain = {"Cache-Control": "no-store", **SITE_HEADERS}
+        missing = Response("not found", status_code=404, media_type="text/plain", headers=plain)
+        if not seo_md.copied(seo.clean(p)):
+            return missing
+        r = await rendered(request, p)
+        if r is None:                       # a lookup failed: no shell to fall back on here, so a short busy answer the reader can try again
+            return Response("FinLit is busy for a moment. Please try this page again in two minutes.", status_code=503, media_type="text/plain",
+                            headers={"Retry-After": "120", **plain})
+        url = seo_md.canonical_of(r.head) if r.status == 200 and not r.location and r.robots == "index" and r.body else None
+        if url is None:
+            return missing
+        return Response(seo_md.to_markdown(r.body, base_of(request), url), media_type="text/markdown; charset=utf-8",
+                        headers={"Cache-Control": "no-cache", "Link": f'<{url}>; rel="canonical"', **SITE_HEADERS})
 
     app.state.site_page = page   # task #665: /mcp belongs to the MCP server's route, which hands a browser (or a crawler) this page
 
@@ -302,6 +350,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         target = (root / path).resolve()
         if path and target.is_file() and root in target.parents:
             rel = target.relative_to(root).as_posix()
+        elif not path.startswith("assets/") and seo_md.page_of(path) is not None:   # a page's Markdown copy (task #678): /stocks/TCS.md, /index.md
+            return await markdown_copy(request, seo_md.page_of(path) or "")
         elif path.startswith("assets/") or "." in path.rsplit("/", 1)[-1]:
             kept = asset_archive.find(archive, path[len("assets/"):]) if path.startswith("assets/") else None
             if kept is not None:            # an older build's file, asked for by a page drawn after a deploy (task #682): same name, same content

@@ -41,6 +41,7 @@ from .finedge import FinEdgeError, STATEMENT_KEYS, _has_rows   # noqa: F401  (ST
 log = logging.getLogger("finlit.finedge_capture")
 IST = ZoneInfo("Asia/Kolkata")
 
+REPORT_LATE = "the database was busy (prism running), so these counts are from the run before; the next run refreshes them"
 META_LAST = "finedge-capture:last"          # the latest run's summary (flows_meta)
 META_PLAN = "finedge-capture:plan"          # when the plan was last built from /stock-symbols
 META_RECHECK = "finedge-capture:recheck"    # the weekly 1% re-check: when it started and how many came back the same
@@ -1517,7 +1518,19 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
             async with store.pool.acquire() as conn:
                 await record_rate(conn, stats.get("calls", 0), clock() - started, now_ist(), started_ist)
                 await record_day(conn, stats, clock() - started, now_ist())
-                rep = await report(conn)
+            # 13 Dec 2026: while prism ran, every run yielded at once and then failed here with a bare "TimeoutError" (3 in a row): the report scans
+            # finedge_raw (about 1 GB) and, with prism busy on the database, passed the job's 120 s statement limit. The answers were already safe;
+            # only the report was late. A slow report now keeps the last one (marked not refreshed, with the reason) and the run ends ok; the next
+            # run refreshes it. A cancelled statement can close its connection, so the summary is written on a fresh one.
+            try:
+                async with store.pool.acquire() as conn:
+                    rep = await report(conn)
+            except (asyncio.TimeoutError, TimeoutError) as exc:
+                log.warning("finedge capture: the report did not finish in time; the last one is kept: %s", type(exc).__name__)
+                async with store.pool.acquire() as conn:
+                    prev = (await get_meta(conn, META_LAST) or {}).get("report") or {}
+                rep = {**prev, "notRefreshed": REPORT_LATE}
+            async with store.pool.acquire() as conn:
                 summary = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": redact(stop), "seconds": round(clock() - started),
                            "run": stats, "plan": plan_info, "recheckStarted": recheck, "disk": disk(), "report": rep,
                            "recheck": await get_meta(conn, META_RECHECK)}
@@ -1534,7 +1547,8 @@ def one_line(summary: Dict[str, Any]) -> str:
     return (f"finedge capture: {r.get('calls', 0)} calls this run; {t.get('ok', 0) + t.get('empty', 0) + t.get('failed', 0) + t.get('split', 0)} of "
             f"{t.get('planned', 0)} done (ok {t.get('ok', 0)}, empty {t.get('empty', 0)}, failed {t.get('failed', 0)}), {t.get('pending', 0)} left; "
             f"{(summary.get('report') or {}).get('storedBytes', 0) / 1e6:.0f} MB; stopped: {summary.get('stop')}"
-            + (f"; not captured (platform mode): {', '.join(sorted(r['skipped']))}" if r.get("skipped") else ""))
+            + (f"; not captured (platform mode): {', '.join(sorted(r['skipped']))}" if r.get("skipped") else "")
+            + ("; counts from the run before (the database was busy)" if (summary.get("report") or {}).get("notRefreshed") else ""))
 
 
 # ------------------------------------------------------------------------------------------------ export

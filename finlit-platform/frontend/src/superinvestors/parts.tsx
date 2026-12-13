@@ -10,7 +10,7 @@ export const MOVE_WORD: Record<Move, string> = { new: "New stake", added: "Stake
 import { afterDot } from "../lib/dots";
 import { codeText } from "../lib/companyLabel";   // task #246: the small line names a BSE-only company's code as "BSE 526433"
 
-export const crore = (v: number | null | undefined) => v == null ? "—" : `₹${v >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toLocaleString("en-IN", { maximumFractionDigits: 1 })} cr`;
+export const crore = (v: number | null | undefined) => v == null ? "—" : `₹${v >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toLocaleString("en-IN", { maximumFractionDigits: 1 })} Cr`;
 export const pct = (v: number | null | undefined, d = 2) => v == null ? "—" : `${v.toFixed(d)}%`;
 /** A signed percentage with a real minus: +14.2% / −3.0%. */
 // task #542 (line 150): the sign follows the value as shown, so a change that rounds to zero reads "0.0%", not "+0.0%"

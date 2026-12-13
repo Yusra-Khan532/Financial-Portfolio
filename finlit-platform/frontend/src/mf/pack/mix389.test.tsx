@@ -74,7 +74,7 @@ describe("What they own: the sector and size grid (Mix 2, 3, 4; fault 7; Phone; 
   it("each chip shows the short name with the full name as its title; long names end in … in CSS", () => {
     wrap(<MixTab sp={SP} readingOf={() => null} gold big={[]} />);
     const chip = screen.getByText("HDFC Bank").closest(".mfm-chip")!;
-    expect(chip.getAttribute("title")).toMatch(/^HDFC Bank Limited: 4\.3% of your list/);
+    expect(chip.getAttribute("title")).toMatch(/^HDFC Bank Ltd: 4\.3% of your list/);
     expect(screen.getByText("Kotak Mahindra Bank").closest(".mfm-chip")!.getAttribute("title")).toMatch(/^Kotak Mahindra Bank Ltd:/);
     for (const n of ["ITC", "ONGC", "NTPC", "Adani Ports"]) expect(screen.getByText(n, { selector: ".mfm-cn" })).toBeTruthy();
     expect(document.querySelectorAll(".mfm-g .mfm-chip .mfm-cn").length).toBeGreaterThan(5);
@@ -226,7 +226,7 @@ describe("Biggest stocks underneath (Mix 9, W22)", () => {
     const ths = [...document.querySelectorAll(".mfm-big tbody th")];
     expect(ths.map((t) => [t.firstChild!.textContent, t.querySelector("small")!.textContent])).toEqual([["HDFC Bank", "HDFCBANK"], ["ITC", "ITC"], ["Alphabet", "Not matched to a listed company"]]);
     expect(ths[0].querySelector("a")!.getAttribute("href")).toBe("/stocks/HDFCBANK");
-    expect(ths[0].querySelector("a")!.getAttribute("title")).toBe("HDFC Bank Limited. Open the company report");
+    expect(ths[0].querySelector("a")!.getAttribute("title")).toBe("HDFC Bank Ltd. Open the company report");
   });
 });
 

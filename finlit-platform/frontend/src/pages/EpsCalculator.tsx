@@ -387,7 +387,7 @@ export function EpsCalculatorPage() {
   };
   return (
     <>
-      <PageHeader wrap plan="free" title="P/E, EPS & PEG calculator" art="calculator" links={["/dcf", "/sip-calculator", "/research"]} titleAside={<HowToUse />}
+      <PageHeader wrap plan="free" title="P/E, EPS & PEG calculator" art="calculator" links={["/dcf-calculator", "/sip-calculator", "/research"]} titleAside={<HowToUse />}
         description="EPS, P/E and PEG from four numbers, and the price a future EPS and target P/E would imply." />
       <div className="wrap dcf eps">
         <div ref={top} className="eps-anchor" aria-hidden="true" />

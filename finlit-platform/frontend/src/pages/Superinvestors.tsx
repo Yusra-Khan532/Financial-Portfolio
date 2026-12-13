@@ -40,7 +40,7 @@ const GATE = ["Each tracked investor's stocks, under every name they file with",
 const DESCRIPTION = "What well-known investors own and changed, from shareholding filings (holders of 1% or more).";
 const ALL_NOTE = "Every name filed with 1% or more in two or more companies. This list is as the filings write it: it includes company insiders, strategic holders and family members, one investor can appear under several names, and two people with the same name appear as one. The names FinLit groups into a tracked investor are marked.";
 
-export const crore = (v: number | null | undefined) => v == null ? "—" : `₹${v >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toLocaleString("en-IN", { maximumFractionDigits: 1 })} cr`;
+export const crore = (v: number | null | undefined) => v == null ? "—" : `₹${v >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toLocaleString("en-IN", { maximumFractionDigits: 1 })} Cr`;   // task #660 L (SW-15): the site's "Cr"
 export const pct = (v: number | null | undefined, d = 2) => v == null ? "—" : `${v.toFixed(d)}%`;
 export const pts = (v: number | null | undefined) => v == null ? "—" : `${["−", "", "+"][shownSign(v, 2) + 1]}${Math.abs(v).toFixed(2)} pts`;   // task #542: no sign on a shown zero
 const day = (iso: string | null | undefined) => iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : null;
