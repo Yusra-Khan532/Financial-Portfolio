@@ -71,7 +71,7 @@
 .ol-tip { position: absolute; transform: translateX(-50%); min-width: 190px; max-width: 240px; display: grid; gap: 3px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s1); border: 1px solid var(--border-strong); box-shadow: 0 8px 24px rgba(0,0,0,.28); pointer-events: none; font-size: var(--fs-13); z-index: 2; }
 .ol-tip b { font-size: var(--fs-14); } .ol-tip em { font: 700 var(--fs-16) var(--mono); font-style: normal; } .ol-tip small { color: var(--muted); font-size: var(--fs-12); }
 .ol-tip-kind { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muted); }
-.ol-tip-kind i { width: 14px; height: 0; border-top: 3px solid currentColor; } .ol-tip-kind.estimate i { border-top-style: dashed; }
+.ol-tip-kind i { width: 14px; height: 0; border-top: 3px solid currentColor; } .ol-tip-kind.estimate i { border-top-style: dotted; }   /* the owner's rule: estimates dotted (was dashed) */
 .ol-legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-13); color: var(--muted); }
 .ol-legend li { display: inline-flex; align-items: center; gap: 8px; }
 .ol-chart-note { margin: 8px 0 0; font-size: var(--fs-13); }

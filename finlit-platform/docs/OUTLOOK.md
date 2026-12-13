@@ -15,7 +15,7 @@ Method, data rules and what was adapted: [outlook/METHOD.md](outlook/METHOD.md).
 - The chart, the "how this is built" table and the year table on `/outlook/:symbol` are all drawn from this one response.
 
 ## Page
-Two annual line charts (revenue, profit) above the tables: reported years solid with filled dots, estimate years dashed with hollow dots joined at the latest reported year, a "Forecast starts FYxx" divider, tooltip and arrow-key reading, "Show as table", CSV download. With your own growth rates the model's estimate is a second dashed line.
+Two annual line charts (revenue, profit) above the tables: reported years solid with filled dots, estimate years dotted (`stroke-dasharray="2 5"`, round ends; it was dashed "7 6" until forecasting v2 part 4, by the owner's rule "continuous line for previous data, dotted for prediction") with hollow dots joined at the latest reported year, a "Forecast starts FYxx" divider, tooltip and arrow-key reading, "Show as table", CSV download. With your own growth rates the model's estimate is a second, finer dotted line ("1 6", thinner; it was "2 5").
 "Set your own model": one slider per input, its expected growth rate (CAGR, percent a year) from -50% to +50% in tenths of a point, starting at the company's own figure,
 which stays under the input's name with how much the horizon's weights count it; an input with no figure shows a dash until it is set. "Combined yearly rate" is the
 server's rate; "Reset to the company's figures" clears the user's rates. Profit and revenue each keep their own rates; changing the horizon changes only the weights. No range band is drawn: the model gives one rate, not a range.
@@ -42,3 +42,18 @@ the same basis as the estimate above it); nothing new on the server.
   without revenue, operating profit, PBT or net profit. A missing other income, finance cost or depreciation is taken as zero and listed.
 - Chart: reported years a continuous solid line with filled dots; each case a dotted line (`stroke-dasharray="2 5"`, round ends) with hollow dots, joined at the latest
   reported year; the "Forecast starts FYxx" divider. Wording: "If these assumptions held. Not a prediction or advice."
+
+## Statistical models (tested) (forecasting v2, part 4)
+The third choice in step 2 "Estimation model", beside "Our model" and "Build your own growth model" (which behave as before). Inside the same Gold gate.
+Data: `GET /api/forecast/{symbol}` (contract: [forecast/API.md](forecast/API.md)), asked for only once the choice is made. Code: `frontend/src/lib/forecast2.ts`
+(types, `useForecast`, pure series / band / words / CSV, tested in `forecast2.test.ts`), `components/StatForecast.tsx` (chart card and details tab),
+`charts/ForecastChart.tsx` (the chart, a sibling of OutlookChart in the same style), `styles/forecast2.css` (every rule under `ol-st-`).
+- Each measure has a Yearly | Quarterly switch, shared by its chart card and its tab. Yearly shows as many estimate years as the forecast period (1, 3 or 5);
+  quarterly the last 12 reported quarters and the next 4.
+- Chart: reported periods a continuous solid line with filled dots; the estimate dotted ("2 5", round ends) with hollow dots, joined at the latest reported
+  period; the range a light band from lo/hi (only where both exist), lighter where `rangeChecked` is false, with the legend note "range not yet checked on
+  later results"; the divider, tooltip with estimate and range, arrow keys, "Show as table", CSV.
+- Details tab: the API's `note` first (e.g. profit held flat), then estimate / range / "range checked on later results" per period, "How accurate has this been"
+  (one sentence per horizon from `accuracy`: median error, share inside the range, and how often it came closer than the latest figure held flat), the
+  `modelLabel` and `method`, and the disclaimer. Every `available: false` shows its `reason`; before the first accuracy run (`calibratedAt` null) the page
+  says "The range appears after tonight's accuracy test has run."
