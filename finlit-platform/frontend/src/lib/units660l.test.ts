@@ -1,7 +1,7 @@
 // task #660 L (SW-15): one spelling for crore amounts across the site ("₹714 Cr", "₹17.35 L Cr"), and
 // house dates (not ISO) inside the FII & DII reconciliation notes. Before this change the Dashboard IPO
 // line read "₹714 cr", Prism history and SIP Pulse read "lakh Cr", and the FII & DII note read "2026-10-27: ...".
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cr } from "./money";
@@ -36,7 +36,7 @@ describe("crore amounts use the site's one spelling", () => {
   it("no source file spells a rupee crore amount as cr, crore or lakh Cr", () => {
     const root = new URL("..", import.meta.url).pathname;
     const hits: string[] = [];
-    const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (f !== "__fixtures__") walk(p); continue; }
+    const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = e.name, p = join(d, f); if (e.isDirectory()) { if (f !== "__fixtures__") walk(p); continue; }
       if (!/\.(tsx?|jsx?)$/.test(f) || /\.test\./.test(f)) continue;
       readFileSync(p, "utf8").split("\n").forEach((l, i) => { if (!/^\s*(\/\/|\/?\*)/.test(l) && (APPENDED.test(l) || WRITTEN.test(l)) && /₹/.test(l)) hits.push(`${p.slice(root.length)}:${i + 1}`); }); } };
     walk(root);
