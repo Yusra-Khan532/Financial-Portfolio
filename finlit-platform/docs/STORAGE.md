@@ -38,6 +38,12 @@ Every change to what the server keeps is written here: what changed, what was re
 | `seo_facts` (migration 245): each company's compact facts record, the figures its page shows to search engines and AI crawlers (`finlit/seofacts.py`), one row per company and basis | new table; measured 1,298 bytes a row as stored (1,717 characters of JSON) for a large company on the test database, so about 8 MB for about 5,900 companies, under 0.2% of the database; filled by the nightly `score` job (at most 1,500 companies a night; it scores each company again once its score is 7 days old, so every listed company has a row within about a week) and by every full report build, and written for each company just before the `prune` job drops its stored report, in the same commit | the database (`seo_facts`); figures a visitor who is not signed in may see, each with its own date, no member data | drop the table and revert the PR: the company pages go back to reading stored reports only |
 | Rows of companies that leave the symbol list | kept (a few KB each); the page reads a row only for a company in `companies` | `seo_facts` | none needed |
 
+**13 Dec 2026, task #678 part 3** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `crawl:day:YYYY-MM-DD` (`finlit/crawlers.py`): one hash a day of crawler visits, per bot name, kind of address and answer class; no address, path or User-Agent | new keys; each expires 100 days after its last write. Measured on the test Redis: a day with every listed bot, every kind and every answer class is 264 fields, 6,216 bytes, so 100 days is at most about 0.6 MB | Redis (counts only; nothing is lost elsewhere if they are emptied) | revert the PR; the keys expire by themselves |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

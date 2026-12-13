@@ -38,7 +38,7 @@ def test_plan_covers_both_bases_every_endpoint_and_never_the_key():
     assert "corp-announcements" not in tiers                                  # copied market-wide week by week (FinEdge's window rules)
     assert tiers["company-profile"] == 4 and tiers["daily-quotes"] == 5 and tiers["daily-price-ratios"] == 5
     dq = next(r for r in rows if r["endpoint"] == "daily-quotes")
-    assert dq["params"] == {"from": "1990", "to": "2026"}
+    assert dq["params"] == {"from": "1990", "to": "2026"}                      # refused by FinEdge ("invalid from year"): asked again from 2018
     ca = next(r for r in rows if r["endpoint"] == "corporate-actions")
     assert ca["params"]["from_date"] == "1990-01-01" and ca["params"]["to_date"] == "2027-12-31"
     assert fc.req_key("/x", {"b": 2, "a": 1, "token": "zzz"}) == "/x?a=1&b=2"
@@ -74,7 +74,7 @@ def test_windows_walk_back_split_and_fall_back():
     dq = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "daily-quotes")
     chain = fc.fallback_chain(dq)
     assert chain["params"]["from"] == "2022" and chain["params"]["to"] == "2026" and chain["meta"]["chain"] and chain["meta"]["step"] == 5
-    assert fc.next_window(chain)["params"] == {"from": "2017", "to": "2021"}
+    assert fc.next_window(chain)["params"] == {"from": "2018", "to": "2021"}   # never before FinEdge's first year of the daily series (13 Dec 2026)
     assert fc.split_window({**dq, "params": {"from": "2026", "to": "2026"}}) is None   # one year cannot be split further
 
 
@@ -1035,3 +1035,124 @@ def test_only_the_newest_complete_export_of_each_tier_stays_on_the_disk(tmp_path
         "finedge_tier0_p1_20261208T0000.ndjson.gz", "finedge_tier1_p1_20261201T0000.ndjson.gz",
         "manifest_tier0_20261208T0000.json", "manifest_tier1_20261201T0000.json"]
     assert fc.EXPORTS_KEPT == 1
+
+
+# ------------------------------------------------------------------------------------------------ FinEdge's earliest from year (13 Dec 2026)
+def _finedge_daily(row):
+    """FinEdge as seen live on 13 Dec 2026: a daily series refuses every from year before 2018 with HTTP 400 "invalid from year"; otherwise the
+    days of the window (one row a year is enough here)."""
+    a, b = int(row["params"]["from"]), int(row["params"]["to"])
+    if a < 2018:
+        return 400, json.dumps({"status": "error", "message": "invalid from year"}).encode()
+    key = "price" if row["endpoint"] == "daily-quotes" else "price_ratios"
+    return 200, json.dumps({"symbol": "TCS", key: [{"date": f"{y}-06-30", "close": 1.0} for y in range(a, b + 1)]}).encode()
+
+
+def _stats():
+    return {k: 0 for k in ("ok", "empty", "failed", "split", "derived", "recheck_same", "recheck_changed", "recheck_unanswered")}
+
+
+@pytest.mark.integration
+async def test_invalid_from_year_is_asked_again_from_finedges_first_year_never_halved_into_failures(store):  # noqa: F811
+    """The live fault of 13 Dec 2026: tier 5 halved every window FinEdge refused with "invalid from year" down to single years and failed each
+    (108,263 failures, growing). Now a refused window is asked once from FinEdge's earliest year, and a window wholly before it is empty."""
+    await _reset(store)
+    fc._FROM_FLOOR.clear()
+    rows = [r for r in fc.company_rows("TCS", 1, TODAY) if r["tier"] == 5]
+    stats, calls = _stats(), []
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, rows)
+        while (row := await fc._claim(conn)) is not None and len(calls) < 200:
+            calls.append((row["endpoint"], row.get("basis"), row["params"]["from"], row["params"]["to"]))
+            status, body = _finedge_daily(row)
+            await fc.handle(conn, row, status, body, TODAY, stats)
+        states = dict(await conn.fetch("SELECT state, count(*) FROM finedge_plan GROUP BY 1"))
+        held = await conn.fetch("SELECT endpoint, basis, params->>'from' AS a, params->>'to' AS b FROM finedge_plan WHERE state = 'ok'")
+        empties = await conn.fetch("SELECT reason FROM finedge_plan WHERE state = 'empty'")
+    assert states.get("failed", 0) == 0 and stats["failed"] == 0                      # the old code failed 33 single years for this company
+    assert len(calls) <= 10                                                            # the old code made 79 calls for it
+    # every year FinEdge serves is held, for every series and basis
+    for ep, basis in (("daily-quotes", None), ("daily-price-ratios", "c"), ("daily-price-ratios", "s")):
+        years = {y for r in held if r["endpoint"] == ep and r["basis"] == basis for y in range(int(r["a"]), int(r["b"]) + 1)}
+        assert years == set(range(2018, TODAY.year + 1)), (ep, basis, sorted(years))
+    assert all("beyond FinEdge's history" in r["reason"] for r in empties)
+    assert ("daily-quotes", None, "2018", str(TODAY.year)) in calls                    # the root asked again once, from 2018
+
+
+@pytest.mark.integration
+async def test_failures_left_by_the_old_halving_are_planned_again(store):  # noqa: F811
+    await _reset(store)
+    fc._FROM_FLOOR.clear()
+    base = fc._row(5, 1, "daily-price-ratios", "/daily-price-ratios/TCS", {"statement_type": "c", "from": "2022", "to": "2026"}, "TCS", "c", True,
+                   {"split": True, "fmt": "year", "from_key": "from", "to_key": "to"})
+
+    def win(a, b, **meta):
+        return {**fc._row(5, 1, base["endpoint"], base["path"], {**base["params"], "from": str(a), "to": str(b)}, "TCS", "c", True,
+                          {**base["meta"], **meta}), "a": a}
+    old_fail = [win(2016, 2016), win(2017, 2017)]                     # single years the old code failed
+    reached = win(2015, 2019, chain=True, step=5, floor=1990)         # failed at depth 6 although it reaches into FinEdge's years
+    ok = win(2018, 2018)
+    waiting_old, waiting_mixed = win(2007, 2011, chain=True, step=5, floor=1990), win(2017, 2021, chain=True, step=5, floor=1990)
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, old_fail + [reached, ok, waiting_old, waiting_mixed])
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', last_status = 400, reason = 'HTTP 400: invalid from year' WHERE req_key = ANY($1::text[])",
+                           [r["req_key"] for r in old_fail + [reached]])
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', last_status = 200 WHERE req_key = $1", ok["req_key"])
+        assert await fc.learn_from_floors(conn) == {"daily-price-ratios": 2018}
+        got = await fc.replan_from_year(conn)
+        st = {r["params"]: (r["state"], r["reason"]) for r in await conn.fetch("SELECT params->>'from' || '-' || (params->>'to') AS params, state, reason FROM finedge_plan")}
+        assert await fc.replan_from_year(conn) == {"beyond": 0, "reasked": 0}         # once: nothing left to plan again
+    assert got == {"beyond": 3, "reasked": 2}
+    assert st["2016-2016"][0] == st["2017-2017"][0] == st["2007-2011"][0] == "empty" and "beyond FinEdge's history" in st["2007-2011"][1]
+    assert st["2015-2019"][0] == st["2017-2021"][0] == "split"
+    assert st["2018-2019"][0] == st["2018-2021"][0] == "pending" and st["2018-2018"][0] == "ok"
+    # the chain walks back no further than FinEdge's first year
+    assert fc.next_window({**reached, "params": {**reached["params"], "from": "2022", "to": "2026"}})["params"]["from"] == "2018"
+    assert fc.next_window({**reached, "params": {**reached["params"], "from": "2018", "to": "2021"}}) is None
+
+
+@pytest.mark.integration
+async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching_counts(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731
+    rows = [fc._row(5, i, "daily-quotes", f"/daily-quotes/S{i}", {"from": "2018", "to": "2026"}, f"S{i}", volatile=True,
+                    meta={"fmt": "year", "from_key": "from", "to_key": "to"}) for i in range(3)]
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, rows)
+        for r in rows[:2]:                                                     # two answered, one still waiting
+            await fc.store_answer(conn, r, 200, json.dumps({"price": [{"date": "2026-01-02", "close": 1}]}).encode(), "capture")
+            await conn.execute("UPDATE finedge_plan SET state = 'ok' WHERE req_key = $1", r["req_key"])
+    async with store.pool.acquire() as conn:
+        assert 5 not in await fc.tiers_ready(conn)                               # one request still waiting: no full export yet
+    assert await fc.partial_due(store, now=fc.PARTIAL_FROM - timedelta(minutes=1)) == []
+    assert await fc.partial_due(store, now=fc.PARTIAL_FROM) == [5]                # from 18 Dec, by itself
+    res = await fc.export(store, str(tmp_path), max_minutes=40, disk_bytes=roomy, partial=[5])
+    assert [w["tier"] for w in res["written"]] == [5] and res["written"][0]["partial"]
+    pm = json.loads(next(tmp_path.glob("partial_manifest_tier5_*.json")).read_text())
+    assert pm["partial"] is True and pm["complete"] is False and pm["pendingAtExport"] == 1 and "PARTIAL" in pm["note"]
+    assert pm["countsMatch"] and pm["lines"] == pm["expected"] == 2 and not list(tmp_path.glob("manifest_tier5_*.json"))
+    for f in pm["files"]:
+        assert f["file"].startswith("finedge_partial_tier5_") and f["sha256"] == fc._sha_file(tmp_path / f["file"])
+    assert await fc.partial_due(store, now=fc.PARTIAL_FROM) == []                 # one automatic partial a tier
+    # tier 5 finished: the full export with its own manifest; the partial is kept beside it
+    async with store.pool.acquire() as conn:
+        await fc.store_answer(conn, rows[2], 404, b"", "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'empty' WHERE req_key = $1", rows[2]["req_key"])
+    assert await fc.export_due(store) is True
+    res = await fc.export(store, str(tmp_path), max_minutes=40, disk_bytes=roomy)
+    full = json.loads(next(tmp_path.glob("manifest_tier5_*.json")).read_text())
+    assert full["countsMatch"] and full["lines"] == full["expected"] == 3 and full["finished"] and "partial" not in full
+    assert list(tmp_path.glob("partial_manifest_tier5_*.json")) and all((tmp_path / f["file"]).is_file() for f in pm["files"])
+    from finlit import finedge_capture_api
+    from fastapi import FastAPI
+    app = FastAPI()
+    app.state.store, app.state.settings = store, make_settings()
+    app.include_router(finedge_capture_api.router)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        ex = await c.get("/api/jobs/finedge-export")
+        assert ex.status_code == 200 and ex.json()["tiers"]["5"]["countsMatch"] and ex.json()["partial"]["5"]["partial"] is True
+        cap = (await c.get("/api/jobs/finedge-capture")).json()
+        assert cap["export"]["tiers"]["5"]["lines"] == 3 and cap["export"]["partial"]["5"]["lines"] == 2   # the platform sees both
+        sh = await c.get("/api/jobs/data-shadow")
+        assert sh.status_code == 200 and {"night", "shadow", "datasets"} <= set(sh.json())
+        assert all(d["mode"] in ("finedge", "shadow", "platform", "frozen") and "diffs" not in d for d in sh.json()["datasets"])
