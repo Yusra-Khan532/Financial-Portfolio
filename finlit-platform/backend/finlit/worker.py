@@ -1177,6 +1177,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fx.add_argument("--out", default=None, help="folder to write into (default: FINEDGE_CAPTURE_EXPORT_DIR, /data/exports/finedge_capture)")
     p_fx.add_argument("--max-minutes", type=float, default=None, help="stop after the tier being written at this many minutes; the next run carries on")
     p_fx.add_argument("--if-due", action="store_true", help="only when the capture queue is empty and there are answers newer than the last export (the job)")
+    p_fx.add_argument("--partial", type=int, action="append", default=None, help="also write a PARTIAL export of this tier now (what is held, marked partial; repeatable)")
     p_rp = sub.add_parser("report-pdfs", help="Part 13R: the company report PDFs (FinEdge, FinLit Data Platform, the comparison) for the queued companies, or --symbols")
     p_rp.add_argument("--symbols", default="", help="comma-separated NSE symbols to make now (the first run: RELIANCE), instead of the Console's queue")
     p_rp.add_argument("--statement", default="both", choices=("both", "consolidated", "standalone"), help="the accounts' basis (default both)")
@@ -2412,12 +2413,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "export-finedge-capture":
             from .finedge_capture import EXPORT_DIR, export as capture_export, export_due
             from .jobs.reasons import PARTIAL_EXIT
-            if args.if_due and not await export_due(store):
+            if args.if_due and not args.partial and not await export_due(store):
                 print("finedge export: nothing new to export")
                 return 0
-            res = await capture_export(store, args.out or EXPORT_DIR, max_minutes=args.max_minutes)
+            res = await capture_export(store, args.out or EXPORT_DIR, max_minutes=args.max_minutes, partial=args.partial)
             print(json.dumps(res, default=str)[:2000])
-            tiers = ", ".join(f"tier {w['tier']} ({w['lines']} of {w['expected']} lines, counts match: {w['countsMatch']})" for w in res.get("written") or [])
+            tiers = ", ".join(f"tier {w['tier']}{' PARTIAL' if w.get('partial') else ''} ({w['lines']} of {w['expected']} lines, counts match: {w['countsMatch']})"
+                              for w in res.get("written") or [])
             print(f"finedge export: {res.get('status')}" + (f": {tiers}" if tiers else "") + (f", {res.get('reason')}" if res.get("reason") else ""))
             if res.get("status") == "disk":
                 return PARTIAL_EXIT
