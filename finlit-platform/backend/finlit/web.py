@@ -177,22 +177,20 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if not c:
                 return seo.not_found(base)
             return (seo.render_timeline if head == "timeline" else seo.render_prism)(base, value.upper(), c[0])
-        if head == "blog":                      # a post the team published from the admin's content screen (the site backend's /api/content/<slug>)
+        if head == "blog":                      # a post the team published from the admin's content screen: one of the site backend's published list
             site = getattr(app.state.settings, "site_api_url", "") or ""
             if not site:
                 return seo.not_found(base)      # no site backend: the page cannot show a post either
-            hit, post = seo.recall(f"cms:{value}")
-            if not hit:
+            hit, posts = seo.recall("cms:list")
+            if not hit:                         # the fixed list address, never one made from the visitor's address
                 from . import siteproxy
-                resp = await siteproxy._client(app, site).get(f"/api/content/{value}", timeout=8.0)
-                if resp.status_code == 404:
-                    post = None
-                elif resp.status_code == 200:
-                    post = resp.json()
-                else:
+                resp = await siteproxy._client(app, site).get("/api/content", timeout=8.0)
+                posts = resp.json() if resp.status_code == 200 else None
+                if not isinstance(posts, list):
                     return None                 # the site backend is unwell: the plain app, never a wrong 404
-                seo.remember(f"cms:{value}", post)  # type: ignore[arg-type]
-            return seo.render_cms_post(base, value, post) if isinstance(post, dict) else seo.not_found(base)  # type: ignore[arg-type]
+                seo.remember("cms:list", posts)  # type: ignore[arg-type]
+            post = next((x for x in posts if isinstance(x, dict) and x.get("slug") == value), None)  # type: ignore[union-attr]
+            return seo.render_cms_post(base, value, post) if post else seo.not_found(base)
         return None
 
     async def rendered(request: Request, path: str) -> Optional[seo.Rendered]:

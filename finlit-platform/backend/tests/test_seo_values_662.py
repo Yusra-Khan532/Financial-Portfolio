@@ -138,8 +138,8 @@ def site(tmp_path, monkeypatch):
 
     class Site:
         async def get(self, path, timeout=None):
-            return Reply(200, {"slug": "example-post", "title": "An example post from the content screen", "excerpt": "<p>A made-up excerpt.</p>"}) \
-                if path == "/api/content/example-post" else Reply(404)
+            assert path == "/api/content"       # the fixed list: a visitor's address never becomes part of the request
+            return Reply(200, [{"slug": "example-post", "title": "An example post from the content screen", "excerpt": "<p>A made-up excerpt.</p>"}])
     monkeypatch.setattr(siteproxy, "_client", lambda app, url: Site())
 
     class Conn:
@@ -246,3 +246,18 @@ async def test_the_sitemap_lists_the_indexed_kinds_and_none_of_the_kept_out_ones
     assert not [x for x in locs if re.search(r"/(sectors|prism|timeline|superinvestors/name)/", x)]
     assert f"<loc>{BASE}/ipo/1913</loc><lastmod>2026-12-24</lastmod>" in xml and f"<loc>{BASE}/etfs/EXAMPLEBEES</loc><lastmod>2026-12-11</lastmod>" in xml
     assert len(locs) == xml.count("<loc>")      # each address once
+
+
+async def test_when_the_site_backend_fails_a_posted_article_gets_the_plain_app_not_a_wrong_404(site, monkeypatch):
+    class Down:
+        async def get(self, path, timeout=None):
+            class R:
+                status_code = 502
+
+                def json(self):
+                    return None
+            return R()
+    monkeypatch.setattr(siteproxy, "_client", lambda app, url: Down())
+    seo._cache.clear()
+    r = await site.get("/blog/example-post")
+    assert r.status_code == 200 and 'id="root"' in r.text
