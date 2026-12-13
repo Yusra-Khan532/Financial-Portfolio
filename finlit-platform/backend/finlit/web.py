@@ -151,6 +151,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if head == "superinvestors" and seo.tracked_investor(value):
                 row = ((d or {}).get("investors") or {}).get(value) or {}       # the free list's row of the same key, when there is one
                 facts = {"companies": row.get("companies"), "valueCr": row.get("valueCr"), "asOf": (d or {}).get("asOf"), "pricesAt": (d or {}).get("pricesAt")}
+                if d is not None:   # task #665 part 9: the list's own rows (open to everyone) of the names the investor files under, the free fields only
+                    facts["names"] = seo.superinvestor_rows(d, value)
                 return seo.render_superinvestor(base, value, seo.tracked_investor(value)["name"], True, facts=facts)  # type: ignore[index]
             if d is None:
                 return None
