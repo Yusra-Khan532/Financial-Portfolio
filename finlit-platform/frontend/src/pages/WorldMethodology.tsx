@@ -17,7 +17,7 @@ import { FIXED_DISCLAIMER } from "../lib/pageDisclaimer";
 import "../styles/world.css";
 import "../styles/world-quality.css";
 
-export const METHOD_LINE = "How the Global Desk forms stories, labels them with world drivers and links them to India; how fresh each source lane is; how often the desk's labels match a hand-labelled gold set; and every correction made.";
+export const METHOD_LINE = "How the Global Desk forms stories, labels them with world drivers and links them to India; how fresh each source lane is; how often the desk's labels match a gold set of labelled headlines; and every correction made.";
 
 function Lanes({ m }: { m: Methodology }) {
   const lanes = m.freshness.lanes;
