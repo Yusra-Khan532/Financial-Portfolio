@@ -18,7 +18,7 @@
 | P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 to 3 done 13 Dec 2026 (5 places in full; Perplexity to Q18; Copilot to Q20, both stopped by daily limits). **Resume: Perplexity Q19 (20:00 IST), Copilot Q21 (14 Dec, with personalization off)** | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
-| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: connection passed, form filled, **not submitted** (the icon address and self-test 1 failed; tasks #717 and #719). Part B 13 Dec: **upload refused**, no verified developer identity. **Next: part A3** once #717 and #719 are live; part B again after the founder's OpenAI identity check | 30 min |
+| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: **submitted by the founder at 17:15 IST, in review** (icon default, self-test not confirmed; statement 5 ticked while the old tool descriptions were live: tasks #717 and #719). Part B 13 Dec: **upload refused**, no verified developer identity. **Next: part A3** (edit the listing in review) once #717 and #719 are live; part B again after the founder's OpenAI identity check | 30 min |
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments not searched yet | 30 min |
@@ -430,7 +430,13 @@ PART B: OpenAI's plugin directory (ChatGPT). Same RULES as above. My developer g
 FINAL REPORT (paste-ready): upload accepted yes/no and every message word for word; identities offered and whether verified; the domain check address and the token; fields empty, different or flagged; anything else the form asks for.
 ```
 
-*Part A2 done 13 Dec 2026 (status report, about 17:00 IST): not submitted.*
+*Part A2 done 13 Dec 2026 (status report, about 17:00 IST). Correction of 18:45 IST: the founder **submitted it at 17:15 IST**.*
+- **Status since:** "In review. A reviewer is checking your listing. We'll email your primary contact if we need anything." Submission page `https://claude.ai/directory/manage/finlit` (slug `finlit`, now locked). Categories Financial Services, Data & Analytics; Auth None; 21 tools.
+- All 7 policy statements were ticked at submission, **statement 5 while the old tool descriptions were still live**; "Self-tested" was not confirmed. The self-test lines below are unchanged.
+- **The founder's live check at 18:45 IST** (13:15 UTC): `tools/list` still had the old descriptions, and HEAD `/.well-known/mcp.json` still answered 404: right, tasks #719 and #718 were merged but not yet deployed. The icon still showed `Cross-Origin-Resource-Policy: same-site`, although the server has sent `cross-origin` since 12:52 UTC (task #717, checked live in Chromium): Cloudflare and browsers keep a copy of each image for up to 4 hours (`max-age=14400`, `cf-cache-status: HIT`), so a data centre or browser that fetched it earlier still had the old copy. `https://finlitventures.com/brand/icon-512.png?v=717` is the same file, fetched fresh.
+- So part A3 edits the listing in review (not a draft), and the founder writes once to the directory team that the descriptions were corrected after submission.
+
+The status report of about 17:00 IST, as it was:
 - **Connection passed:** "Connect: done (HTTP 200) · Sign-in settings: skipped · Sign-in provider: skipped"; 21 tools, all read-only.
 - **Listing:** slug `finlit` typed, waiting for the founder's "yes". Categories: Financial Services, Data & Analytics.
 - **The icon address was refused:** "Couldn't load an image from this URL. Check the URL and try again." (3 tries), so the default stayed. The file answered 200 (`image/png`, 15,784 bytes), but every FinLit answer carried `Cross-Origin-Resource-Policy: same-site`, so a browser on another site would not draw it (checked in Chromium the same day). Fixed in task #717: logos and icons now answer cross-origin.
@@ -456,18 +462,23 @@ FINAL REPORT (paste-ready): upload accepted yes/no and every message word for wo
 - The domain check was not reached, so `/.well-known/openai-apps-challenge` still answers 404, as it should until there is a token.
 - **What unblocks it:** the founder completes one of OpenAI's identity checks in person (an ID check; the assistant must not). Business, for the registered company, lets the listing show FinLit Ventures; the organization's name "Personal" can be renamed to FinLit Ventures under Settings > Organization first. Then paste part B again, unchanged.
 
-*Part A3, from 13 Dec 2026, once tasks #717 and #719 are live* (Claude Code checks both live and says so): paste it in the same assistant chat.
+*Part A3, from 13 Dec 2026, once tasks #717 and #719 are live* (both checked live by Claude Code on 13 Dec 2026: #717 since 18:22 IST, #719 since 19:20 IST, `tools/list` read once: 21 tools, no instruction, no other tool named): paste it in the same assistant chat. Rewritten at 18:45 IST: the listing was submitted at 17:15 IST and is in review.
 
 ```
-PART A3: finish Claude's connector directory. My developer fixed both things part A2 found: the icon address now loads from other sites, and the tool descriptions now only say what each tool returns (the financial statements tool names the latest quarter's revenue and net profit). Same RULES and facts as above.
-1. Open https://claude.ai/directory/manage and the FinLit draft. In Connection, run Connect again for https://finlitventures.com/mcp with no sign-in, so the form reads the new tool descriptions. Record the result line word for word.
-2. Icon: enter https://finlitventures.com/brand/icon-512.png again. If it is still refused, record the message word for word and keep the default.
-3. Self-test: in a NEW Claude chat with the FinLit connector on, run the three prompts again ("What were TCS's revenue and profit in its latest quarter?"; "Show the shareholding pattern of ITC"; "List IT companies with debt to equity under 0.1"). Record one line per prompt: the tools used and the figures' date. If the TCS prompt still uses only web search, run it once more in a new chat with web search turned off (if the chat offers that switch) and record both. Tick "Self-tested" only if each prompt used FinLit's tools.
-4. Slug: "finlit" (yes). Leave the primary contact's name and email for me to check.
-5. Copy the 7 policy statements word for word into your report and tick them only after my "yes".
-6. Review and submit after my "yes".
+PART A3: update FinLit's Claude directory listing, which is already in review (submitted 13 Dec 2026, 17:15 IST). My developer has fixed what part A2 found: every tool description now only says what its tool returns and names no other tool (the financial statements tool names the latest quarters' revenue and net profit), and the icon now loads from other sites. Same RULES and facts as above. Change nothing else in the listing.
+1. Check first: open https://finlitventures.com/brand/icon-512.png?v=717 in a new tab; it must show the FinLit icon. (It is the same file as /brand/icon-512.png; Cloudflare and browsers keep an older copy of the plain address for up to 4 hours, so use this one.)
+2. Open https://claude.ai/directory/manage/finlit. Record the status line word for word. Open the Edit tab. If the listing cannot be edited while in review, record the message word for word and go to step 7.
+3. Connection: run Connect again for https://finlitventures.com/mcp with no sign-in, so the listing reads the new tool descriptions. Record the result line word for word and the number of tools (21 expected). If the tool list is shown, record the descriptions of search_stocks, get_financials and get_fund_details word for word.
+4. Icon: enter https://finlitventures.com/brand/icon-512.png?v=717 . If it is refused, record the message word for word and keep the default.
+5. Self-test: in a NEW Claude chat with the FinLit connector on, run the three prompts again ("What were TCS's revenue and profit in its latest quarter?"; "Show the shareholding pattern of ITC"; "List IT companies with debt to equity under 0.1"). Record one line per prompt: the tools used and the figures' date. If the TCS prompt still uses only web search, run it once more in a new chat with web search turned off (if the chat offers that switch) and record both. Tick "Self-tested" only if each prompt used FinLit's tools.
+6. Show me every change, then save after my "yes". Record what the page says after saving, word for word, and the status.
+7. Email: in the primary contact's mailbox, write a new email to directory@anthropic.com with the subject "FinLit (slug finlit): tool descriptions corrected after submission" and this text, with the bracket filled from step 6. Send only after my "yes".
+   "Hello,
+   FinLit (slug finlit) was submitted to the Claude connector directory on 13 December 2026 at 17:15 IST. At that time two of its 21 tool descriptions told the model what to do ("Use this first when you only know a company name." and "Use the code from search_funds."), and one of them and its argument ("AMFI scheme code from search_funds") named another tool, which policy statement 5 does not allow. All 21 descriptions now only say what each tool returns and name no other tool, and the server's instructions text only describes the data; this is live at https://finlitventures.com/mcp since 13 December 2026, 19:20 IST. [We have updated the listing. / The listing could not be edited while in review, so this note records the change.] The icon is https://finlitventures.com/brand/icon-512.png .
+   Thank you,
+   FinLit Ventures"
 
-FINAL REPORT (paste-ready): connection result line; icon accepted yes/no (or the message word for word); the three self-test lines; the 7 policy statements; submitted yes/no and the status shown.
+FINAL REPORT (paste-ready): status before and after; Edit possible yes/no; connection result line and tool count; the three descriptions (or "not shown"); icon accepted yes/no (or the message word for word); the three self-test lines; saved yes/no and the message word for word; email sent yes/no.
 ```
 
 ---
