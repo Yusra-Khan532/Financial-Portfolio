@@ -11,11 +11,13 @@ import { afterScroll, placeTourCard, tourFits, tourGone, tourScrollY, TourSpot }
 
 const MINUS = "−";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const inr = (n, d = 0) => Number(n).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+// task #660 K (SW-n5, 33-2): a negative figure is written with the minus sign "−", never the hyphen toLocaleString gives; no sign when it shows as 0
+const inr = (n, d = 0) => { const v = Number(n), s = Math.abs(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); return v < 0 && /[1-9]/.test(s) ? MINUS + s : s; };
 const nm = (n) => n == null;
 const cr = (n, d = 0) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " Cr";
 const sg = (n, d = 0, u = "") => (n > 0 ? "+" : n < 0 ? MINUS : "") + inr(Math.abs(n), d) + u;
 const pc = (n, d = 1) => sg(n, d, "%");
+const tickPct = (t) => (t < 0 ? MINUS : "") + Math.abs(t) + "%";   // task #660 K: an axis step keeps its own decimals (2.5) and takes the minus sign
 const kcr = (n) => (n < 0 ? MINUS : "") + "₹" + (Math.abs(n) >= 1000 ? (Math.abs(n) / 1000).toFixed(1) + "k" : Math.round(Math.abs(n))) + " Cr";
 const lcr = (n, d = 2) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " lakh Cr";
 const sum = (a) => a.reduce((x, y) => x + y, 0);
@@ -567,7 +569,7 @@ export function mountSipPulse(host, data, opts = {}) {
     const xs = niceTicks(Math.max(0, Math.min(...pts.map((s) => -s.f3)) - 2), Math.max(...pts.map((s) => -s.f3)), 4), ys = niceTicks(Math.min(0, ...pts.map((s) => s.r3)), Math.max(...pts.map((s) => s.r3)), 5);
     const x = (v) => m.l + ((v - xs[0]) / (xs[xs.length - 1] - xs[0])) * iw, y = (v) => m.t + ih - ((v - ys[0]) / (ys[ys.length - 1] - ys[0])) * ih;
     let s = `<svg width="${w}" height="${h}" role="img" aria-label="Three-year return against largest fall by sector">`;
-    ys.forEach((t) => (s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? C.bd : C.grid}" stroke-dasharray="2 4"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`));
+    ys.forEach((t) => (s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? C.bd : C.grid}" stroke-dasharray="2 4"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${tickPct(t)}</text>`));
     xs.forEach((t) => (s += `<text x="${x(t)}" y="${h - m.b + 16}" text-anchor="middle">${t ? MINUS : ""}${t}%</text>`));
     s += `<text x="${m.l + iw / 2}" y="${h - 4}" text-anchor="middle" style="fill:${C.t2}">Largest fall in 3 years</text>`;
     const sorted = pts.slice().sort((a, b) => b.aum - a.aum), label = new Set(sorted.slice(0, 7).map((p) => p.s));
@@ -584,7 +586,7 @@ export function mountSipPulse(host, data, opts = {}) {
     const rowH = 22, w = W(el), lw = Math.min(110, w * 0.3), m = { l: lw, r: 56, t: 8, b: 22 }, h = m.t + m.b + rows.length * rowH, iw = w - m.l - m.r;
     const tk = niceTicks(Math.min(0, ...rows.map((r) => (r.lo ?? r.r1))), Math.max(...rows.map((r) => (r.hi ?? r.r1))), 3); const x = (v) => m.l + ((v - tk[0]) / (tk[tk.length - 1] - tk[0])) * iw;
     let s = `<svg width="${w}" height="${h}" role="img" aria-label="One-year return by sector">`;
-    tk.forEach((t) => (s += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${h - m.b}" stroke="${t === 0 ? C.bd : C.grid}" ${t ? 'stroke-dasharray="2 4"' : ""}/><text x="${x(t)}" y="${h - 6}" text-anchor="middle">${t}%</text>`));
+    tk.forEach((t) => (s += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${h - m.b}" stroke="${t === 0 ? C.bd : C.grid}" ${t ? 'stroke-dasharray="2 4"' : ""}/><text x="${x(t)}" y="${h - 6}" text-anchor="middle">${tickPct(t)}</text>`));
     rows.forEach((r, i) => {
       const yy = m.t + i * rowH + rowH / 2, col = r.r1 < 0 ? C.weak : C.pos;
       const tip = `<b>${esc(r.s)}</b><div class="spl-trow"><span>1-year, size-weighted</span><b>${pc(r.r1)}</b></div>${r.hi != null ? `<div class="spl-trow"><span>Highest fund</span><b>${pc(r.hi)}</b></div><div class="spl-trow"><span>Lowest fund</span><b>${pc(r.lo)}</b></div>` : ""}`;
