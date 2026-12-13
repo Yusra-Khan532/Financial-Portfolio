@@ -34,7 +34,7 @@ WARM_PATH_TIMEOUT_S = 30.0
 # its last moment was answered 503 (3 in about 48 handovers, measured on 13 Dec 2026), because Caddy retries only GETs. A drain that is left behind
 # (a deploy cut off between the drain and the stop) ends by itself DRAIN_MAX_S (300) seconds after it began, so it never keeps a website out of
 # service for long. Plain /api/ping (the container's own healthcheck) is not affected.
-DRAIN_FILE = os.environ.get("FINLIT_DRAIN_FILE", "/tmp/finlit-draining")
+DRAIN_FILE = os.environ.get("FINLIT_DRAIN_FILE", "/tmp/finlit-draining")  # nosec B108 - the container's own /tmp, the same fixed path deploy.sh drain writes
 DRAIN_MAX_S = float(os.environ.get("DRAIN_MAX_S", "300"))
 
 
