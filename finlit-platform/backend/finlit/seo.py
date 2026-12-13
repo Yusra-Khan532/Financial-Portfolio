@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .normalize.glossary import TERMS
 from .report_format import day_text
+from . import seo_pages
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -106,11 +107,13 @@ PUBLIC: Dict[str, Page] = {
     "tools": Page("All FinLit Tools: Screeners, Reports and Calculators | FinLit", "Every FinLit tool in one place: stock and fund screeners, company reports, FinLit Prism, charts, comparisons, and the valuation and SIP calculators.",
                   "All tools", "Every screener, report, chart and calculator on FinLit, grouped by what it is for.", "All tools"),
     "status": Page("Is FinLit Up? Live Status of the Website and Data | FinLit", "Whether FinLit's website and its main data pages are answering right now, checked every minute, with each check's recent record of good answers.", "FinLit status", "Live checks of the website and its main data pages, run every minute.", "Status"),
-    "concalls": Page("Concall Monitor: Earnings Call Recordings and Transcripts | FinLit", "Indian companies' earnings calls from their own exchange filings: the date and time, the recording, the transcript and the investor presentation.", "Concall Monitor", "Earnings call recordings, transcripts and investor presentations, from the companies' own filings.", "Concall Monitor"),
+    # task #665: Listen and Transcript left the page in task #339; it offers the investor presentation and, for paid members, an AI summary
+    "concalls": Page("Concall Monitor: Earnings Calls and Presentations | FinLit", "Indian companies' earnings calls from their own exchange filings: the date and time, the investor presentation and, for paid members, an AI summary of the call.", "Concall Monitor", "Earnings calls from the companies' own filings, with their investor presentations and, for paid members, AI summaries.", "Concall Monitor"),
     "results": Page("Quarterly Results Calendar: Company Results India | FinLit", "Which Indian companies report results and when, with the numbers once they are out and how they compare with the year before.", "Quarterly results", "Company results calendar and the numbers as they arrive.", "Results"),
     "funds": Page("Mutual Fund Screener India: Compare Fund Returns | FinLit", "Search and compare Indian mutual funds on returns, cost, size and risk, with Mutual Fund Score. Information only.", "Mutual funds", "Search and compare Indian mutual funds.", "Mutual funds"),
     "fund-score-screener": Page("Mutual Fund Score: Filter Mutual Funds by Score | FinLit", "Filter Indian mutual funds by Mutual Fund Score and the four parts behind it: performance, risk, cost and quality.", "Mutual Fund Score screener", "Filter mutual funds by Mutual Fund Score and its four parts.", "Mutual Fund Score screener"),
-    "etfs": Page("ETF List India: Compare ETFs and Index Funds | FinLit", "Indian ETFs and index funds with tracking difference, cost and size, and how each compares with its index.", "ETFs", "Indian ETFs with tracking, cost and size.", "ETFs"),
+    "etfs": Page("ETF List India: Compare ETFs and Index Funds | FinLit", "Every ETF listed on the NSE with its price, returns, cost and value traded a day, and each ETF's own page with its tracking difference against its index.", "ETFs",
+             "Every NSE-listed ETF with its price, returns, cost and value traded; each ETF's own page adds its tracking difference.", "ETFs"),   # task #665: the list itself shows no tracking column
     # task #550: SIP Pulse, AMFI's monthly flows and FinLit's sector fund groups (free)
     "sip-pulse": Page("SIP Pulse: Mutual Fund Flows and Sector Funds | FinLit", "Where India's mutual fund money went last month, which equity categories gained or lost buyers, and how sector fund groups have done. AMFI data.",
                       "SIP Pulse", "Where India's mutual fund money went last month and how every group of sector funds has done, from AMFI's data. Information only, not investment advice.", "SIP Pulse"),
@@ -131,7 +134,7 @@ PUBLIC: Dict[str, Page] = {
     # Global Desk Part 12 (task #637, docs/WORLD.md D80): how the desk forms, tags and links stories, its lanes and delays, the gold set's scores
     # (a method figure, never a market claim) and the corrections log. Public and indexed.
     "world/methodology": Page("Global Desk Methodology and Corrections | FinLit", "How FinLit's Global Desk forms stories, labels world drivers and links them to India; each lane with its delay and as-of time; the gold set's scores; corrections.",
-                              "Methodology and corrections", "How the Global Desk forms stories, labels them and links them to India, how fresh each lane is, how accurately its labels match a hand-labelled gold set, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
+                              "Methodology and corrections", "How the Global Desk forms stories, labels them and links them to India, how fresh each lane is, how accurately its labels match a gold set of labelled headlines, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
     # task #621 part D (pack 03): Seasonality and cycles under Markets, public index figures with their source (behind p1_season, on from migration 210)
     "markets/seasonality": Page("Seasonality and Cycles: Indian Indices by Month | FinLit", "How each Indian index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership turned. Not a forecast.",
                                 "Seasonality and cycles", "Month-by-month returns of Indian indices, sectors and themes, which sectors led in which months, and how leadership turned year to year. It describes the past; it is not a forecast.", "Seasonality and cycles"),
@@ -412,8 +415,14 @@ def render_static(base: str, path: str) -> Rendered:
         return render_blog_home(base)
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])]
-    paras = [pg.intro, DISAMBIGUATION, pg.description, SITE_NOTE] if p == "about" else [pg.intro, pg.description, SITE_NOTE]   # task #686; the note: task #687
-    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p), "index", pg.title)
+    own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
+    first = [own.answer] if own else []
+    # task #686: About opens with what FinLit is (ABOUT_FIRST), then its own answer; every other page opens with its own answer
+    paras = [pg.intro] + first + [DISAMBIGUATION, pg.description] if p == "about" else first + [pg.intro, pg.description]   # task #686
+    if own is None:
+        return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras + [SITE_NOTE], NAV, p), "index", pg.title)   # the note: task #687
+    lead, used = seo_pages.lead_html(own)
+    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
 
 
 def render_private(base: str, path: str) -> Rendered:
