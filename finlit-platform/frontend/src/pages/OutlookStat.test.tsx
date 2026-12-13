@@ -52,7 +52,7 @@ describe("Statistical models (tested): the third choice", () => {
       expect(c.querySelector("path.ol-st-est")!.getAttribute("stroke-dasharray")).toBe("2 5");
       expect(c.querySelector("path.ol-st-est")!.getAttribute("stroke-linecap")).toBe("round");
     }
-    expect(cards[1].textContent).toContain("Profit is held at the latest year's figure");
+    expect(cards[1].textContent).toContain("so this estimate holds it flat");
     expect(document.body.textContent).toContain("Quarterly figures are estimated up to four quarters ahead");
   });
   it("follows the forecast period for yearly figures and switches a card to quarters", () => {
@@ -72,13 +72,13 @@ describe("Statistical models (tested): the third choice", () => {
     fireEvent.click(screen.getByRole("radio", { name: /Statistical models \(tested\)/ }));
     const panel = document.getElementById("ol-panel")!;
     expect(panel.textContent).toContain("How accurate has this been");
-    expect(panel.textContent).toContain("Profit is held at the latest year's figure");
+    expect(panel.textContent).toContain("so this estimate holds it flat");
     fireEvent.click(within(panel).getByRole("radio", { name: "Quarterly" }));
-    expect(panel.textContent).toContain("Fewer than 12 quarters of net profit are stored");
-    expect((document.querySelector(".ol-charts > section.ol-cc-profit") as HTMLElement).textContent).toContain("Fewer than 12 quarters of net profit are stored");
+    expect(panel.textContent).toContain("Profit, quarterly"); expect(panel.textContent).toContain("Ranges come from how estimates missed in FY25 to FY27 results.");
+    expect((document.querySelector(".ol-charts > section.ol-cc-profit") as HTMLElement).textContent).toContain("Forecast starts Dec 2026");   // the card follows the tab
     fireEvent.click(screen.getByRole("tab", { name: /Revenue estimate/ }));
     expect(panel.textContent).toContain("Revenue, yearly");
-    expect(panel.textContent).toContain("half the estimates one year ahead were within 11.8% of the reported figure");
+    expect(panel.textContent).toContain("One year ahead: in past tests on 239 estimates from 82 large companies, half were within 6.5% of the reported figure");
   });
   it("goes back to the existing charts with Our model", () => {
     open();

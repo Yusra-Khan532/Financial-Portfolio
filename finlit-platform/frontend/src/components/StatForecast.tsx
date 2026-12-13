@@ -5,7 +5,7 @@ import { KIND_LABEL, type Kind } from "../lib/outlook";
 import { fmtCr } from "../lib/outlookChart";
 import { nf } from "../lib/format";
 import { Icon } from "../lib/icons";
-import { FREQS, NO_RANGE_YET, accuracyLines, rangeMissing, rangeText, stSeries, type Forecast2, type Freq, type FcSeries } from "../lib/forecast2";
+import { FREQS, NO_RANGE_YET, accuracyLines, listPeriods, noRangeNotes, rangeMissing, rangeText, stSeries, type Forecast2, type Freq, type FcSeries, type StSeries } from "../lib/forecast2";
 import type { ApiError } from "../lib/api";
 import { ForecastChart } from "../charts/ForecastChart";
 import { Info } from "./Info";
@@ -34,7 +34,10 @@ const labelOf = (s: FcSeries | null | undefined) => s?.modelLabel || "tested mod
 
 /** The measure's note (e.g. profit held flat), shown above the chart and the table when there is one. */
 const Note = ({ s }: { s: FcSeries | null | undefined }) => (s?.note ? <p className="ol-st-note" role="note"><Icon name="info" /><span>{s.note}</span></p> : null);
-const HowMade = ({ s }: { s: FcSeries | null | undefined }) => (s?.available && (s.modelLabel || s.method) ? <p className="ol-st-how"><b>How this estimate is made:</b> {s.modelLabel}{s.modelLabel && s.method ? ". " : ""}{s.method}</p> : null);
+const HowMade = ({ s }: { s: FcSeries | null | undefined }) => (s?.available && (s.modelLabel || s.method) ? (
+  <p className="ol-st-how"><b>How this estimate is made:</b> {s.modelLabel}{s.modelLabel && s.method ? ". " : ""}{s.method}{s.basis ? <> Figures used: {s.basis}.</> : null}</p>) : null);
+/** Estimates drawn without a range, each group with its reason (the band stops at the last point with a range). */
+const NoRange = ({ series }: { series: StSeries }) => <>{noRangeNotes(series).map((g) => <p key={g.reason} className="ol-st-small ol-st-norange">No range for {listPeriods(g.periods)}: {g.reason}</p>)}</>;
 
 /** One measure's chart card in the two-card row. */
 export function StatChartCard({ sym, kind, q, freq, setFreq, maxH }: { sym: string; kind: Kind; q: ForecastQuery; freq: Freq; setFreq: (f: Freq) => void; maxH?: number }) {
@@ -54,6 +57,7 @@ export function StatChartCard({ sym, kind, q, freq, setFreq, maxH }: { sym: stri
         <>
           <ForecastChart kind={kind} symbol={sym} series={series} label={labelOf(s)} title={title} sub={sub} titleId={hid} controls={sw} lead={<Note s={s} />} />
           {!s.available && <p className="ol-empty" role="note"><b>No estimate drawn.</b> {s.reason}</p>}
+          <NoRange series={series} />
           {rangeMissing(q.data, series) && <p className="ol-st-small">{NO_RANGE_YET}</p>}
           <HowMade s={s} />
         </>)}
@@ -68,7 +72,7 @@ export function StatDetails({ kind, q, freq, setFreq, maxH }: { kind: Kind; q: F
   const hid = `ol-st-det-${kind}`;
   const est = series.points.filter((p) => p.status === "estimate");
   const last = series.lastActual >= 0 ? series.points[series.lastActual] : null;
-  const acc = accuracyLines(s, freq, freq === "annual" ? maxH : undefined);
+  const acc = accuracyLines(s, freq, freq === "annual" ? maxH : undefined, series);
   const word = freq === "annual" ? "Year" : "Quarter";
   return (
     <section className="card ol-st-detail" aria-labelledby={hid}>
@@ -89,18 +93,23 @@ export function StatDetails({ kind, q, freq, setFreq, maxH }: { kind: Kind; q: F
                   <tr key={p.period} className={"is-est" + (p.lo != null && !p.checked ? " is-unchecked" : "")}>
                     <th scope="row">{p.period}</th>
                     <td className="num mono">{nf(p.value ?? 0, 0)}</td>
-                    <td className="num mono">{p.lo == null || p.hi == null ? "—" : `${nf(p.lo, 0)} to ${nf(p.hi, 0)}`}</td>
-                    <td>{p.lo == null ? "No range" : p.checked ? "Yes" : "Not yet"}</td>
+                    {p.lo == null || p.hi == null
+                      ? <td className="ol-st-why">No range{p.reason ? <small>{p.reason}</small> : null}</td>
+                      : <td className="num mono">{nf(p.lo, 0)} to {nf(p.hi, 0)}{p.scaled ? <small className="ol-st-tag">scaled</small> : null}</td>}
+                    <td>{p.lo == null ? "—" : p.checked ? "Yes" : "Not yet"}</td>
                   </tr>))}
               </tbody>
             </table></div>)}
           {s.available && rangeMissing(d, series) && <p className="ol-st-small">{NO_RANGE_YET}</p>}
-          {s.available && est.some((p) => p.lo != null && !p.checked) && <p className="ol-st-small">“Not yet”: the method was not tested this far ahead on results that came out later, so this range is drawn lighter.</p>}
+          {s.available && est.some((p) => p.lo != null && !p.checked) && <p className="ol-st-small">“Not yet”: {est.find((p) => p.lo != null && !p.checked)?.reason ?? "this range could not yet be checked on later results."} It is drawn lighter.</p>}
           {s.available && (
             <div className="ol-st-acc">
               <h3>How accurate has this been</h3>
+              {s.rangeWindow?.text && <p className="ol-st-win">{s.rangeWindow.text}</p>}
               {acc.length ? <ul>{acc.map((l) => <li key={l}>{l}</li>)}</ul> : <p className="ol-st-small">{d?.calibratedAt == null ? NO_RANGE_YET : "No accuracy figures are stored for this measure yet."}</p>}
-              {s.rangeLevel != null && est.some((p) => p.lo != null) && <p className="ol-st-small">The range is set so that about {nf(s.rangeLevel, 0)}% of reported figures in past tests fell inside it{est[0] && rangeText(est[0]) ? `; for ${est[0].period} it runs from ${fmtCr(est[0].lo)} to ${fmtCr(est[0].hi)}` : ""}.</p>}
+              {s.rangeLevel != null && est.some((p) => p.lo != null) && <p className="ol-st-small">Each range is set so that about {nf(s.rangeLevel, 0)}% of later results fall inside it{est[0] && rangeText(est[0]) ? `; for ${est[0].period} it runs from ${fmtCr(est[0].lo)} to ${fmtCr(est[0].hi)}` : ""}.</p>}
+              {s.spread?.text && est.some((p) => p.scaled) && <p className="ol-st-small">{s.spread.text}</p>}
+              {d?.sizeNote && <p className="ol-st-small">{d.sizeNote}</p>}
             </div>)}
           <HowMade s={s} />
           {d && <p className="ol-disc">{d.disclaimer} Information only, not investment advice.</p>}

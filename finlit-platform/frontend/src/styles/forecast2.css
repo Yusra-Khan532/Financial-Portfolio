@@ -19,6 +19,14 @@
 .ol-st-small { margin: 8px 0 0; font-size: var(--fs-12); color: var(--muted); line-height: 1.5; }
 .ol-st-tiprange { color: var(--text); }
 .ol-st-lg-un { color: var(--muted); }
+.ol-st-tipwhy { white-space: normal; }
+.ol-st-norange { margin-top: 4px; }
+
+/* a point without a range: its reason under "No range"; a scaled range: a small tag (the spread sentence below the table says what it means) */
+.ol-st-table td.ol-st-why { color: var(--muted); white-space: normal; min-width: 22ch; text-align: right; }
+.ol-st-table td.ol-st-why small { display: block; margin: 2px 0 0 auto; max-width: 40ch; text-align: right; }
+.ol-st-table td small.ol-st-tag { display: inline-block; margin: 0 0 0 6px; padding: 0 6px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); color: var(--muted); font: 500 var(--fs-12) var(--sans); vertical-align: 1px; }
+.ol-st-win { margin: 0 0 8px; font-size: var(--fs-13); color: var(--text); }
 
 /* the details tab */
 .ol-st-detail { display: grid; gap: 4px; min-width: 0; }
@@ -43,4 +51,5 @@
   .ol-st-freq button { height: 40px; padding: 0 14px; }
   .ol-st-dh .ol-st-freq { width: 100%; } .ol-st-dh .ol-st-freq button { flex: 1; justify-content: center; }
   .ol-st-table th, .ol-st-table td { padding: 7px 6px; }
+  .ol-st-table thead th { white-space: nowrap; }   /* one header line; the table scrolls inside its frame */
 }

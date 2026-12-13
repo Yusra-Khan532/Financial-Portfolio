@@ -53,7 +53,10 @@ Data: `GET /api/forecast/{symbol}` (contract: [forecast/API.md](forecast/API.md)
 - Chart: reported periods a continuous solid line with filled dots; the estimate dotted ("2 5", round ends) with hollow dots, joined at the latest reported
   period; the range a light band from lo/hi (only where both exist), lighter where `rangeChecked` is false, with the legend note "range not yet checked on
   later results"; the divider, tooltip with estimate and range, arrow keys, "Show as table", CSV.
-- Details tab: the API's `note` first (e.g. profit held flat), then estimate / range / "range checked on later results" per period, "How accurate has this been"
-  (one sentence per horizon from `accuracy`: median error, share inside the range, and how often it came closer than the latest figure held flat), the
-  `modelLabel` and `method`, and the disclaimer. Every `available: false` shows its `reason`; before the first accuracy run (`calibratedAt` null) the page
-  says "The range appears after tonight's accuracy test has run."
+- A point without a range (too wide to be useful, before the first accuracy run, an estimate of zero or below...) shows its `rangeReason` in the
+  tooltip, the table and a line under the chart; the band stops at the last point with a range. A range marked `scaled` carries a small "scaled" tag.
+- Details tab: the API's `note` first (e.g. profit held flat), then estimate / range / "range checked on later results" per period, "How accurate has this
+  been": the `rangeWindow` sentence, one short line per horizon from `accuracy` ("One year ahead: in past tests on 239 estimates from 82 large companies,
+  half were within 6.5% of the reported figure and 79.3% fell inside the range."), the 80% target, the `spread` sentence and `sizeNote`; then the
+  `modelLabel`, `method` and `basis`, and the disclaimer. Every `available: false` shows its `reason`.
+- The test fixture (`lib/__fixtures__/forecast2Reliance.ts`) is real output of the backend's `service.build_response` on cached reports.

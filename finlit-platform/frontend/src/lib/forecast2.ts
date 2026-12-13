@@ -12,15 +12,27 @@ import { KIND_LABEL, type Kind } from "./outlook";
 export type Freq = "annual" | "quarterly";
 export type Statement = "consolidated" | "standalone";
 export type FcHistory = { period: string; value: number | null };
-export type FcPoint = { period: string; value: number; lo: number | null; hi: number | null; rangeChecked: boolean };
-export type FcAccuracy = { h: number; n: number; mdape: number | null; coverage: number | null; beatsNaivePct: number | null };
+export type FcWindow = { from: string; to: string };
+/** One estimate. No range (lo/hi null) always carries `rangeReason`; a range not yet checked on later results carries it too. */
+export type FcPoint = {
+  period: string; h: number; value: number; lo: number | null; hi: number | null; percentiles: number[] | null;
+  rangeMethod: "scaled" | "pooled" | null; rangeChecked: boolean; rangeReason: string | null;
+};
+/** Measured accuracy of one horizon, from the row the range used (`reason` explains each null). */
+export type FcAccuracy = {
+  h: number; n: number | null; companies: number | null; sizeUsed: string | null; method: "scaled" | "pooled" | null; window: FcWindow | null;
+  scaledFrom: number | null; mdape: number | null; coverage: number | null; beatsNaivePct: number | null; rangeChecked: boolean; reason: string | null;
+};
+export type FcSpread = { used: number | null; own: number | null; floor: number | null; typical: number | null; basis: "own" | "floor" | "typical"; text: string };
 export type FcSeries = {
   available: boolean; reason: string | null;
-  model?: string | null; modelLabel?: string | null; method?: string | null; unit?: string;
-  history?: FcHistory[]; points?: FcPoint[]; rangeLevel?: number | null; accuracy?: FcAccuracy[]; note?: string | null;
+  model?: string | null; modelLabel?: string | null; method?: string | null; basis?: string | null; unit?: string;
+  history?: FcHistory[]; points?: FcPoint[]; rangeLevel?: number | null;
+  rangeWindow?: (FcWindow & { text: string }) | null; spread?: FcSpread | null;
+  accuracy?: FcAccuracy[]; note?: string | null;
 };
 export type Forecast2 = {
-  symbol: string; name: string | null; statement: Statement; isLender: boolean; sizeBucket: string | null;
+  symbol: string; name: string | null; statement: Statement; isLender: boolean; sizeBucket: string | null; sizeNote?: string | null;
   asOf: { yearly: string | null; quarterly: string | null };
   calibratedAt: string | null;
   kinds: Record<Kind, Record<Freq, FcSeries>>;
@@ -45,20 +57,22 @@ export function useForecast(symbol: string | undefined, statement: Statement | n
 }
 
 // ---------------------------------------------------------------------------------------------------------- series
-export type StPoint = { period: string; value: number | null; status: "actual" | "estimate"; lo: number | null; hi: number | null; checked: boolean; h: number | null };
+export type StPoint = { period: string; value: number | null; status: "actual" | "estimate"; lo: number | null; hi: number | null; checked: boolean; h: number | null;
+  scaled: boolean; reason: string | null };
 export type StSeries = { points: StPoint[]; lastActual: number; firstEstimate: number; freq: Freq };
 
 /** Reported periods (oldest first; the last 12 for quarterly) then the estimates. The estimate continues only from a reported latest period.
  *  `maxH` keeps the first estimates only (the page's forecast period for yearly figures). */
 export function stSeries(s: FcSeries | null | undefined, freq: Freq, maxH?: number): StSeries {
   const hist = (s?.history ?? []).slice(freq === "quarterly" ? -QUARTERS_SHOWN : 0);
-  const points: StPoint[] = hist.map((h) => ({ period: h.period, value: h.value, status: "actual", lo: null, hi: null, checked: true, h: null }));
+  const points: StPoint[] = hist.map((h) => ({ period: h.period, value: h.value, status: "actual", lo: null, hi: null, checked: true, h: null, scaled: false, reason: null }));
   let lastActual = -1;
   points.forEach((p, i) => { if (p.value != null) lastActual = i; });
   const est = s?.available && lastActual >= 0 && lastActual === points.length - 1 ? (s.points ?? []).slice(0, maxH ?? undefined) : [];
   est.forEach((p, k) => {
     const ok = p.lo != null && p.hi != null && Number.isFinite(p.lo) && Number.isFinite(p.hi);
-    points.push({ period: p.period, value: p.value, status: "estimate", lo: ok ? p.lo : null, hi: ok ? p.hi : null, checked: ok ? p.rangeChecked !== false : true, h: k + 1 });
+    points.push({ period: p.period, value: p.value, status: "estimate", lo: ok ? p.lo : null, hi: ok ? p.hi : null, checked: ok ? p.rangeChecked !== false : true, h: p.h ?? k + 1,
+      scaled: ok && p.rangeMethod === "scaled", reason: p.rangeReason ?? null });
   });
   return { points, lastActual, firstEstimate: est.length ? points.length - est.length : -1, freq };
 }
@@ -94,7 +108,8 @@ export function stTooltip(s: StSeries, i: number): string {
   if (!p) return "";
   if (p.value == null) return `${p.period}: not reported.`;
   const ch = stChange(s.points, i), r = rangeText(p);
-  return `${p.period}, ${p.status === "actual" ? "reported" : "estimate"} ${fmtCr(p.value)}${ch ? `, ${fmtCh(ch)} on the ${stepWord(s.freq)} before` : ""}${r ? `; range ${r}${p.checked ? "" : " (not yet checked on later results)"}` : ""}`;
+  const why = p.status === "estimate" && !r && p.reason ? `; no range: ${p.reason}` : "";
+  return `${p.period}, ${p.status === "actual" ? "reported" : "estimate"} ${fmtCr(p.value)}${ch ? `, ${fmtCh(ch)} on the ${stepWord(s.freq)} before` : ""}${r ? `; range ${r}${p.checked ? "" : " (not yet checked on later results)"}` : why}`;
 }
 
 export function stSummary(kind: Kind, s: StSeries, label: string): string {
@@ -109,16 +124,17 @@ export function stSummary(kind: Kind, s: StSeries, label: string): string {
 
 /** Rows of the chart's own table: period, type, value, range, range checked. */
 export function stTableRows(s: StSeries): string[][] {
-  return s.points.map((p) => [p.period, p.value == null ? "Not reported" : p.status === "actual" ? "Reported" : "Estimate", fmtCr(p.value), p.status === "actual" ? "—" : rangeText(p) ?? "—",
+  return s.points.map((p) => [p.period, p.value == null ? "Not reported" : p.status === "actual" ? "Reported" : "Estimate", fmtCr(p.value), p.status === "actual" ? "—" : rangeText(p) ?? `No range${p.reason ? `: ${p.reason}` : ""}`,
     p.status === "actual" || p.lo == null ? "—" : p.checked ? "Yes" : "Not yet"]);
 }
 
 export function stCsv(kind: Kind, symbol: string, s: StSeries, label: string): string {
   const rows: (string | number | null)[][] = [
     [`${KIND_LABEL[kind]} of ${symbol}, Rs crore, ${s.freq === "annual" ? "yearly" : "quarterly"}. Reported periods are from the company's results; estimates from ${label}, with ranges from how far such estimates missed in past tests. Not a prediction or advice.`],
-    ["Period", "Type", "Value (Rs crore)", "Range low (Rs crore)", "Range high (Rs crore)", "Range checked on later results"],
+    ["Period", "Type", "Value (Rs crore)", "Range low (Rs crore)", "Range high (Rs crore)", "Range checked on later results", "Note"],
   ];
-  s.points.forEach((p) => rows.push([p.period, p.value == null ? "Not reported" : p.status === "actual" ? "Reported" : "Estimate", p.value, p.lo, p.hi, p.status === "actual" || p.lo == null ? "" : p.checked ? "Yes" : "Not yet"]));
+  s.points.forEach((p) => rows.push([p.period, p.value == null ? "Not reported" : p.status === "actual" ? "Reported" : "Estimate", p.value, p.lo, p.hi,
+    p.status === "actual" || p.lo == null ? "" : p.checked ? "Yes" : "Not yet", p.status === "estimate" ? p.reason ?? "" : ""]));
   return "﻿" + rows.map(csvRow).join("\n");
 }
 
@@ -127,17 +143,33 @@ const WORDS = ["", "one", "two", "three", "four", "five"];
 export const aheadText = (h: number, f: Freq) => `${WORDS[h] ?? h} ${stepWord(f)}${h === 1 ? "" : "s"} ahead`;
 const pc = (v: number) => `${nf(v, 1)}%`;
 
-/** One plain sentence per tested horizon, from the measured accuracy. Describes the past tests only. */
-export function accuracyLines(s: FcSeries | null | undefined, f: Freq, maxH?: number): string[] {
-  return (s?.accuracy ?? []).filter((a) => a.h >= 1 && (maxH == null || a.h <= maxH) && a.n > 0).sort((a, b) => a.h - b.h).map((a) => {
-    const parts: string[] = [];
-    if (a.mdape != null) parts.push(`half the estimates ${aheadText(a.h, f)} were within ${pc(a.mdape)} of the reported figure`);
-    if (a.coverage != null) parts.push(`${pc(a.coverage)} of reported figures fell inside the range`);
-    const head = `In past tests (${nf(a.n, 0)} estimates checked against later results)`;
-    const body = parts.length ? `${head}, ${parts.join(", and ")}.` : `${head} for ${aheadText(a.h, f)}, no error figure is stored.`;
-    return a.beatsNaivePct != null && s?.model !== "naive" ? `${body} This method came closer than the latest figure held flat in ${pc(a.beatsNaivePct)} of them.` : body;
+const SIZE_WORD: Record<string, string> = { Large: "large ", Mid: "mid-sized ", Small: "small " };
+/** One short line per tested horizon (under about 30 words), from the measured accuracy: how many estimates from how many companies, half within
+ *  what miss, and the share inside the range. `shown` is the series on screen: a horizon drawn without a range says so instead of a coverage figure. */
+export function accuracyLines(s: FcSeries | null | undefined, f: Freq, maxH?: number, shown?: StSeries): string[] {
+  return (s?.accuracy ?? []).filter((a) => a.h >= 1 && (maxH == null || a.h <= maxH) && a.n != null && a.n > 0).sort((a, b) => a.h - b.h).map((a) => {
+    const pt = shown?.points.find((p) => p.status === "estimate" && p.h === a.h);
+    const who = `${nf(a.n as number, 0)} estimates${a.companies != null ? ` from ${nf(a.companies, 0)} ${SIZE_WORD[a.sizeUsed ?? ""] ?? ""}companies` : ""}`;
+    const head = `${capWord(aheadText(a.h, f))}: in past tests on ${who}, `;
+    const miss = a.mdape != null ? `half were within ${pc(a.mdape)} of the reported figure` : "the miss was not measured";
+    const range = pt && pt.lo == null ? "; no range is shown this far ahead" : a.coverage != null ? ` and ${pc(a.coverage)} fell inside the range` : "; the range is not yet checked on later results";
+    return `${head}${miss}${range}.`;
   });
 }
+const capWord = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** The estimates drawn without a range, grouped by their reason ("FY30 and FY31: Past estimates this far ahead missed by too much..."). */
+export function noRangeNotes(s: StSeries): { periods: string[]; reason: string }[] {
+  const out: { periods: string[]; reason: string }[] = [];
+  for (const p of s.points) {
+    if (p.status !== "estimate" || p.lo != null || !p.reason) continue;
+    const g = out.find((o) => o.reason === p.reason);
+    if (g) g.periods.push(p.period); else out.push({ periods: [p.period], reason: p.reason });
+  }
+  return out;
+}
+export const listPeriods = (ps: string[]) => (ps.length < 2 ? ps.join("") : `${ps.slice(0, -1).join(", ")} and ${ps[ps.length - 1]}`);
 
 /** True when the reader should be told why there is no range yet (before the first accuracy test). */
-export const rangeMissing = (d: Forecast2 | null | undefined, s: StSeries) => !!d && d.calibratedAt == null && s.points.some((p) => p.status === "estimate") && !s.points.some((p) => p.lo != null);
+export const rangeMissing = (d: Forecast2 | null | undefined, s: StSeries) => !!d && d.calibratedAt == null && s.points.some((p) => p.status === "estimate")
+  && !s.points.some((p) => p.lo != null || p.reason);   // a fallback: the server gives each such point its own reason

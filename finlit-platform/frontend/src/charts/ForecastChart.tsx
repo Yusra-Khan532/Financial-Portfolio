@@ -100,7 +100,8 @@ export function ForecastChart({ kind, symbol, series, label, title, sub, titleId
             <b>{tip.period}</b>
             <span className={"ol-tip-kind " + tip.status}><i />{tip.value == null ? "Not reported" : tip.status === "actual" ? "Reported" : "Estimate"}</span>
             {tip.value != null && <em>{fmtCr(tip.value)}</em>}
-            {rangeText(tip) && <small className="ol-st-tiprange">Range {rangeText(tip)}{tip.checked ? "" : " · not yet checked on later results"}</small>}
+            {rangeText(tip) ? <small className="ol-st-tiprange">Range {rangeText(tip)}{tip.scaled ? " (scaled)" : ""}{tip.checked ? "" : " · not yet checked on later results"}</small>
+              : tip.status === "estimate" && tip.reason ? <small className="ol-st-tipwhy">No range: {tip.reason}</small> : null}
             {ch && <small>{`${ch.abs >= 0 ? "Up" : "Down"} ${fmtCr(Math.abs(ch.abs))}${ch.pct == null ? "" : ` (${ch.pct >= 0 ? "+" : MINUS}${nf(Math.abs(ch.pct), 1)}%)`} on the ${step} before`}</small>}
           </div>)}
       </div>

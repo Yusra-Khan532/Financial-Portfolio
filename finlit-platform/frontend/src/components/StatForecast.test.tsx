@@ -1,13 +1,15 @@
 // "Statistical models (tested)" as drawn (forecasting v2, part 4): the reported periods a continuous solid line, the estimate dotted, the range a light
-// band only where lo/hi exist (lighter where not yet checked), the quarterly view, the accuracy sentences, the flat-profit note and the reasons.
+// band only where lo/hi exist (lighter where not yet checked, stopping where a range is not shown, with the reason), the quarterly view, the accuracy
+// box (window, one short line per horizon, spread), the flat-profit note, the real method text and the reasons. Real answers of the backend's builder.
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FC_RELIANCE, FC_UNCALIBRATED } from "../lib/__fixtures__/forecast2Reliance";
+import { FC_RELIANCE, FC_SHORT_QUARTERS, FC_UNCALIBRATED } from "../lib/__fixtures__/forecast2Reliance";
 import type { Forecast2, Freq } from "../lib/forecast2";
 import type { Kind } from "../lib/outlook";
 import { StatChartCard, StatDetails, type ForecastQuery } from "./StatForecast";
 
 const BANNED = /\b(buy|sell|hold|target|best|recommend\w*|guarantee\w*|will reach|will grow|prediction of)\b/i;
+const TOO_WIDE = "Past estimates this far ahead missed by too much for a useful range.";
 const q = (data: Forecast2 = FC_RELIANCE): ForecastQuery => ({ data, isLoading: false, isFetching: false, error: null });
 const card = (kind: Kind, freq: Freq, data?: Forecast2, maxH?: number) => renderToStaticMarkup(<StatChartCard sym="RELIANCE" kind={kind} q={q(data)} freq={freq} setFreq={() => {}} maxH={maxH} />);
 const details = (kind: Kind, freq: Freq, data?: Forecast2, maxH?: number) => renderToStaticMarkup(<StatDetails kind={kind} q={q(data)} freq={freq} setFreq={() => {}} maxH={maxH} />);
@@ -26,26 +28,29 @@ describe("the tested estimate's chart card", () => {
     const est = html.match(/<path class="ol-st-est"[^>]*>/g) ?? [];
     expect(est).toHaveLength(1);
     expect(est[0]).toContain('stroke-dasharray="2 5"'); expect(est[0]).toContain('stroke-linecap="round"');
-    expect((est[0]?.match(/[ML]/g) ?? []).length).toBe(1 + 5);                              // the joint and five estimate years
+    expect((est[0]?.match(/[ML]/g) ?? []).length).toBe(1 + 5);                              // the joint and five estimate years, ranged or not
     expect((html.match(/<circle[^>]*fill="var\(--s1\)"/g) ?? []).length).toBe(5 + 1);     // hollow dots, plus the legend sample
     expect(html).toContain("Forecast starts FY27");
   });
-  it("draws the range as a light band, lighter where it has not yet been checked, with a legend note", () => {
+  it("stops the band at the last year with a range and says why the later years have none", () => {
     const bands = html.match(/<polygon class="ol-st-band[^"]*"[^>]*>/g) ?? [];
-    expect(bands).toHaveLength(2);
+    expect(bands).toHaveLength(1);
     expect(bands[0]).toContain('class="ol-st-band"'); expect(bands[0]).toContain('fill-opacity="0.22"');
+    expect(bands[0]?.match(/points="([^"]*)"/)?.[1].split(" ")).toHaveLength(8);                               // FY26 to FY29, bottom and top: 8 corners
+    expect(text(html)).toContain(`No range for FY30 and FY31: ${TOO_WIDE}`);
+  });
+  it("draws the band lighter where the range is not yet checked, with a legend note", () => {
+    const qh = card("revenue", "quarterly");
+    const bands = qh.match(/<polygon class="ol-st-band[^"]*"[^>]*>/g) ?? [];
+    expect(bands).toHaveLength(2);
     expect(bands[1]).toContain('class="ol-st-band is-unchecked"'); expect(bands[1]).toContain('fill-opacity="0.1"');
-    expect(html).toContain("Lighter: range not yet checked on later results");
+    expect(qh).toContain("Lighter: range not yet checked on later results");
+    expect(html).not.toContain("Lighter: range");
   });
-  it("draws no band when the estimates carry no range, and says why", () => {
+  it("draws no band before the first accuracy run, and says why", () => {
     const bare = card("revenue", "annual", FC_UNCALIBRATED);
-    expect(bare).not.toContain("<polygon"); expect(bare).not.toContain("Lighter: range");
-    expect(bare).toContain('stroke-dasharray="2 5"');
-    expect(text(bare)).toContain("The range appears after tonight's accuracy test has run.");
-  });
-  it("keeps the band to the checked years for a 1-year period", () => {
-    const one = card("revenue", "annual", undefined, 1);
-    expect(one.match(/<polygon/g)).toHaveLength(1); expect(one).not.toContain("is-unchecked");
+    expect(bare).not.toContain("<polygon"); expect(bare).toContain('stroke-dasharray="2 5"');
+    expect(text(bare)).toContain("No range for FY27, FY28, FY29, FY30 and FY31: The range appears after tonight's accuracy test has run.");
   });
   it("shows quarter labels on the quarterly view", () => {
     const qh = card("revenue", "quarterly");
@@ -54,21 +59,22 @@ describe("the tested estimate's chart card", () => {
     expect(qh).toContain("read one quarter at a time");
     expect(qh).toMatch(/role="radio" aria-checked="true" class="on">Quarterly/);
   });
-  it("has the Yearly | Quarterly switch, Show as table, Download CSV and the arrow-key reading", () => {
+  it("has the Yearly | Quarterly switch, Show as table, Download CSV, the arrow-key reading and the real method", () => {
     expect(html).toMatch(/role="radio" aria-checked="true" class="on">Yearly/);
     expect(html).toContain("Show as table"); expect(html).toContain("Download CSV"); expect(html).toContain('tabindex="0"');
     expect(html).toContain("read one year at a time");
-    expect(text(html)).toContain("How this estimate is made: Combination of tested models. Median of 4 models");
+    expect(text(html)).toContain("How this estimate is made: Combination of tested models. Median of 3 models (drift, damped trend, theta), period by period. Figures used: revenue.");
+    expect(html).not.toContain("naive, drift");
   });
   it("puts the flat-profit note above the chart", () => {
     const p = card("profit", "annual");
     const note = p.indexOf("ol-st-note"), plot = p.indexOf("ol-plot");
     expect(note).toBeGreaterThan(0); expect(note).toBeLessThan(plot);
-    expect(text(p)).toContain("Profit is held at the latest year's figure");
+    expect(text(p)).toContain("In past tests on 744 companies, no statistical model came closer than holding the latest year's profit flat");
   });
   it("gives the reason for a measure with no estimate", () => {
-    const p = card("profit", "quarterly");
-    expect(p).not.toContain("<svg width"); expect(text(p)).toContain("Fewer than 12 quarters of net profit are stored");
+    const p = card("profit", "quarterly", FC_SHORT_QUARTERS);
+    expect(p).not.toContain("ol-st-est"); expect(text(p)).toContain("Needs at least 8 quarters reported one after another for a tested estimate");
     expect(p).toContain("Quarterly");   // the switch stays, so the reader can go back to yearly
   });
   it("shows a loading skeleton and an error like the other cards", () => {
@@ -79,33 +85,40 @@ describe("the tested estimate's chart card", () => {
 });
 
 describe("the tested estimate's details", () => {
-  it("lists each period's estimate, range and whether the range was checked", () => {
-    const t = text(details("revenue", "annual"));
-    expect(t).toContain("FY26 Reported 10,19,870");
-    expect(t).toContain("FY27 10,50,000 9,20,000 to 11,70,000 Yes");
-    expect(t).toContain("FY31 12,43,000 8,35,000 to 16,60,000 Not yet");
-    expect(details("revenue", "annual")).toContain('class="is-est is-unchecked"');
+  it("lists each period's estimate, range and whether the range was checked, and the reason where there is no range", () => {
+    const h = details("revenue", "annual"), t = text(h);
+    expect(t).toContain("FY26 Reported 10,75,675");
+    expect(t).toContain("FY27 11,32,432 10,05,153 to 13,70,437 scaled Yes");
+    expect(t).toContain(`FY30 13,24,575 No range ${TOO_WIDE} —`);
+    const qt = details("revenue", "quarterly");
+    expect(qt).toContain('class="is-est is-unchecked"'); expect(text(qt)).toContain("Not yet");
+    expect(text(qt)).toContain("“Not yet”: This range could not yet be checked on later results (too few later reports). It is drawn lighter.");
   });
-  it("says how accurate this has been, per horizon, with the measured numbers", () => {
+  it("says how accurate this has been: the window, one short line per horizon, the spread", () => {
     const t = text(details("revenue", "annual"));
-    expect(t).toContain("How accurate has this been");
-    expect(t).toContain("half the estimates one year ahead were within 11.8% of the reported figure, and 84.1% of reported figures fell inside the range");
-    expect(t).toContain("749 estimates"); expect(t).toContain("three years ahead were within 22.9%");
-    expect(t).toContain("about 80% of reported figures in past tests fell inside it");
-    expect(text(details("revenue", "annual", undefined, 1))).not.toContain("two years ahead");   // only the horizons shown
+    expect(t).toContain("How accurate has this been Ranges come from how estimates missed in FY24 to FY26 results.");
+    expect(t).toContain("One year ahead: in past tests on 239 estimates from 82 large companies, half were within 6.5% of the reported figure and 79.3% fell inside the range.");
+    expect(t).toContain("Four years ahead: in past tests on 124 estimates from 76 large companies, half were within 35.9% of the reported figure; no range is shown this far ahead.");
+    expect(t).toContain("Ranges marked 'scaled' are sized to how much this company's revenue has moved");
+    expect(t).toContain("Each range is set so that about 80% of later results fall inside it");
+    expect(text(details("revenue", "annual", undefined, 1))).not.toContain("Two years ahead");   // only the horizons shown
   });
   it("shows the flat-profit note, the method and the disclaimer", () => {
     const t = text(details("profit", "annual"));
-    expect(t).toContain("Profit is held at the latest year's figure"); expect(t).toContain("How this estimate is made: Latest year held flat.");
+    expect(t).toContain("so this estimate holds it flat"); expect(t).toContain("How this estimate is made: Latest year held flat. The latest reported year's figure, held flat for every year ahead.");
     expect(t).toContain("Not a prediction or advice. Information only, not investment advice.");
   });
+  it("before the first accuracy run, says the range appears after tonight's test, with no accuracy lines", () => {
+    const t = text(details("revenue", "annual", FC_UNCALIBRATED));
+    expect(t).toContain("No range The range appears after tonight's accuracy test has run."); expect(t).not.toContain("estimates from");
+  });
   it("gives the reason for an unavailable measure", () => {
-    const t = text(details("profit", "quarterly"));
-    expect(t).toContain("No estimate."); expect(t).toContain("Fewer than 12 quarters of net profit are stored"); expect(t).not.toContain("How accurate");
+    const t = text(details("profit", "quarterly", FC_SHORT_QUARTERS));
+    expect(t).toContain("No estimate."); expect(t).toContain("Needs at least 8 quarters reported one after another"); expect(t).not.toContain("How accurate");
   });
   it("uses neutral words everywhere", () => {
     let all = "";
-    for (const k of ["revenue", "profit"] as const) for (const f of ["annual", "quarterly"] as const) all += text(card(k, f)) + text(details(k, f)) + text(card(k, f, FC_UNCALIBRATED)) + text(details(k, f, FC_UNCALIBRATED));
-    expect(all).not.toMatch(BANNED);
+    for (const d of [FC_RELIANCE, FC_UNCALIBRATED, FC_SHORT_QUARTERS]) for (const k of ["revenue", "profit"] as const) for (const f of ["annual", "quarterly"] as const) all += text(card(k, f, d)) + text(details(k, f, d));
+    expect(all.match(BANNED)?.[0] ?? null).toBeNull();
   });
 });
