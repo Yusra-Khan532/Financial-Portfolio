@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finlit",
+  "version": "1.0.0",
+  "description": "Free, read-only Indian stock, mutual fund and market data from company filings and exchange prices. Information only, not investment advice.",
+  "author": {
+    "name": "FinLit Ventures",
+    "url": "https://finlitventures.com"
+  },
+  "homepage": "https://finlitventures.com/mcp",
+  "keywords": [
+    "india",
+    "stocks",
+    "nse",
+    "bse",
+    "mutual funds",
+    "etf",
+    "fundamentals",
+    "market data"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FinLit Indian stock data",
+        "shortDescription": "Indian stock and fund data",
+        "longDescription": "FinLit gives ChatGPT read-only access to Indian market data: companies listed on NSE and BSE, mutual funds, ETFs and the market as a whole.\n\nAsk for a company's financial statements, ratios, growth, shareholding, quarterly results, price history or bulk and block deals; screen companies by their numbers; look up a mutual fund's NAV history, returns and risk; or see FII and DII flows, the IPO calendar and the day's market overview.\n\nFigures come from company filings, a market data provider and AMFI, each with its date, and match what finlitventures.com shows. No account or sign-in is needed.\n\nFinLit describes financial health. It never recommends buying, selling or holding a security. Information only, not investment advice.",
+        "developerName": "FinLit Ventures",
+        "category": "Finance",
+        "capabilities": [
+          "Search companies listed on NSE and BSE by name or symbol",
+          "Financial statements, ratios and growth from company filings",
+          "Shareholding, quarterly results, price history and bulk and block deals",
+          "Screen companies by their financial numbers",
+          "Mutual fund and ETF details: NAV history, returns and risk",
+          "Market overview, FII and DII flows and the IPO calendar"
+        ],
+        "websiteURL": "https://finlitventures.com/mcp",
+        "supportURL": "https://finlitventures.com/contact",
+        "privacyPolicyURL": "https://finlitventures.com/legal/privacy",
+        "termsOfServiceURL": "https://finlitventures.com/legal/terms",
+        "defaultPrompt": [
+          "Show TCS's revenue and net profit for the last five years.",
+          "Compare the operating margin and return on equity of Infosys and Wipro.",
+          "How did FII and DII flows look over the last five sessions?"
+        ],
+        "brandColor": "#0B192C",
+        "brandColorDark": "#C6A76A",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A company's yearly figures from its filings",
+              "prompt": "Show TCS's revenue and net profit for the last five years.",
+              "tools_triggered": "get_financials",
+              "expected_behavior": "Calls get_financials for TCS (annual) and shows revenue and net profit for five financial years in rupees crore, naming the years and the consolidated basis. No advice."
+            },
+            {
+              "description": "Two companies' ratios side by side",
+              "prompt": "Compare the operating margin and return on equity of Infosys and Wipro.",
+              "tools_triggered": "get_ratios",
+              "expected_behavior": "Calls get_ratios for INFY and for WIPRO and puts each ratio side by side with its period (TTM or the financial year). Describes the difference; does not say which to buy."
+            },
+            {
+              "description": "Institutional flows in the market",
+              "prompt": "How did FII and DII flows look over the last five sessions?",
+              "tools_triggered": "get_fii_dii_flows",
+              "expected_behavior": "Calls get_fii_dii_flows with days 5 and lists each session's date with FII and DII buy, sell and net in rupees crore."
+            },
+            {
+              "description": "A mutual fund found by name, then its details",
+              "prompt": "Find Parag Parikh Flexi Cap Fund (Direct, Growth) and show its NAV, category and 1, 3 and 5 year returns.",
+              "tools_triggered": "search_funds, get_fund_details",
+              "expected_behavior": "Calls search_funds to find the scheme code, then get_fund_details for it, and shows the latest NAV with its date, the category and the 1, 3 and 5 year returns with the date they are measured to. No advice."
+            },
+            {
+              "description": "The IPO calendar",
+              "prompt": "Which IPOs open in India in the coming days?",
+              "tools_triggered": "get_ipo_calendar",
+              "expected_behavior": "Calls get_ipo_calendar with status upcoming and lists each issue's name, whether it is a mainboard or SME issue, and its open and close dates. No view on whether to apply."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Weather is not market data",
+              "prompt": "What is the weather in Mumbai today?"
+            },
+            {
+              "description": "Creative writing needs no market data",
+              "prompt": "Write a short poem about the monsoon."
+            },
+            {
+              "description": "FinLit is read-only and cannot trade",
+              "prompt": "Place a buy order for 10 shares of Infosys in my broker account."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: read-only tools for Indian listed companies, mutual funds, ETFs and market data (flows, IPOs, the day's overview)."
+      }
+    }
+  }
+}
