@@ -43,3 +43,32 @@ def test_claude_s_search_crawlers_follow_the_same_rule_as_the_other_ai_crawlers(
         assert bot in agents, bot
     rules = re.findall(r"^(Allow|Disallow): (\S+)", group, re.M)
     assert ("Disallow", "/api/") in rules and ("Disallow", "/prism") in rules and ("Disallow", "/") not in rules   # public pages stay open to them
+
+
+# Task #686 (the AI answers panel, P9, 13 Dec 2026): Google's AI Overview and Gemini warned readers not to confuse FinLit with similarly named companies,
+# and Gemini cited another FinLit's About page; llms.txt and the glossary page still said 450 terms while the glossary held 1,261.
+LLMS = (Path(__file__).resolve().parents[2] / "frontend" / "public" / "llms.txt").read_text()
+
+
+def test_the_site_says_which_site_is_finlit_ventures_the_same_way_in_the_json_ld_the_about_page_and_llms_txt():
+    org = seo.organization(BASE, date(2026, 12, 13))[0]
+    assert org["disambiguatingDescription"] == seo.DISAMBIGUATION and org["foundingLocation"] == {"@type": "Place", "name": "Jabalpur, India"}
+    assert seo.DISAMBIGUATION.startswith("FinLit Ventures runs finlitventures.com,") and "not connected with other companies" in seo.DISAMBIGUATION
+    about = seo.render_static(BASE, "about").body
+    assert f"<p>{seo._e(seo.DISAMBIGUATION)}</p>" in about
+    assert about.index("is an Indian stock and mutual fund research platform") < about.index("is not connected with other companies")   # what FinLit is, first
+    assert seo.DISAMBIGUATION in " ".join(LLMS.split())
+    assert seo.DISAMBIGUATION not in seo.render_static(BASE, "screener").body        # said on About, not on every page
+    for words in (json.dumps(org).lower(), seo.DISAMBIGUATION.lower()):
+        assert not re.search(r"\b(finology|finolity|scam|fake)\b", words)               # never a claim about anyone else
+
+
+def test_the_glossary_count_comes_from_the_glossary_itself():
+    n = len(seo.TERMS)
+    about = f"{n // 100 * 100:,}+"
+    pg = seo.PUBLIC["glossary"]
+    assert pg.title == f"Investing Glossary: {about} Terms in Plain English | FinLit" and len(pg.title) <= 70
+    assert pg.description.startswith(f"{about} investing and finance terms") and pg.intro.startswith(f"{n:,} investing terms")
+    m = re.search(r"\[Glossary\]\(https://finlitventures.com/glossary\): ([\d,]+)\+ investing terms", LLMS)
+    assert m and int(m.group(1).replace(",", "")) == n // 100 * 100, "llms.txt's glossary count is not the glossary's"
+    assert not re.search(r"\b4[45]\d (investing )?terms\b", LLMS + pg.title + pg.description + pg.intro)
