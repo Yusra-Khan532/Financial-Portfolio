@@ -112,6 +112,7 @@ export function WatchlistPage() {
   const [view, setView] = useState<View>("price"), [group, setGroup] = useState<GroupBy>("none"), [sort, setSort] = useState<string | null>(null), [dir, setDir] = useState<1 | -1>(-1);
   const [open, setOpen] = useState<Set<string>>(new Set()), [shut, setShut] = useState<Set<string>>(new Set()), [cmp, setCmp] = useState<Set<string>>(new Set());
   const [naming, setNaming] = useState(false), [name, setName] = useState(""), [edit, setEdit] = useState<string | null>(null), [todayOpen, setTodayOpen] = useState(false);
+  const [sure, setSure] = useState<string | null>(null);   // task #660 (06-ab5): the list waiting for "Yes, delete"
   const [targetText, setTargetText] = useState<Record<string, string>>({});
   const gold = has("gold");
   const list = st.lists.find((l) => l.id === lid) || st.lists[0];
@@ -178,7 +179,12 @@ export function WatchlistPage() {
           <Add rows={rows} taken={syms} onAdd={addStock} full={full} />
           <div className="wp-manage">
             <button type="button" onClick={() => setEdit(list.id)}>Rename “{list.name}”</button>
-            <button type="button" onClick={() => { if (st.lists.length < 2) { toast("This is your only list: add another before deleting it."); return; } wl.drop(list.id); toast(`Deleted “${list.name}”.`); }}>Delete this list</button>
+            {/* task #660 (06-ab5): "Delete this list deletes at once - no confirm, no undo. Add a confirm." It now asks first, naming the list and its stocks. */}
+            {sure === list.id
+              ? <span className="wp-sure" role="group" aria-label={`Delete “${list.name}”?`}>Delete “{list.name}”{list.symbols.length ? ` and its ${list.symbols.length} stock${list.symbols.length === 1 ? "" : "s"}` : ""}?
+                  <button type="button" className="wp-sure-y" onClick={() => { setSure(null); wl.drop(list.id); toast(`Deleted “${list.name}”.`); }}>Yes, delete</button>
+                  <button type="button" autoFocus onClick={() => setSure(null)}>Keep it</button></span>
+              : <button type="button" onClick={() => { if (st.lists.length < 2) { toast("This is your only list: add another before deleting it."); return; } setSure(list.id); }}>Delete this list</button>}
           </div>
         </div>
       </header>
