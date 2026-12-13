@@ -33,6 +33,8 @@ import { PhoneMenu } from "./header/PhoneMenu";
 import { BottomBar } from "./header/BottomBar";
 import { OnScreen } from "./OnScreen";
 import { PinnedTables } from "./PinnedTables";
+import { CookieBanner, CookieSettingsLink } from "./CookieBanner";
+import { AnalyticsPageViews, analyticsActive } from "../lib/analytics";
 
 /* Task #553 (developer files of 6 Dec 2026, 02-header): the old header (its Menu dropdowns, the members' tool bar with the top-bar row and the fitted
    search, the phone's burger sheet) is replaced by the one header of every page, components/header/SiteHeader; the phone's bottom tabs and Menu sheet by
@@ -62,7 +64,7 @@ function SlimFooter() {
           <SocialFollow />
         </div>
         <div className="fslim-nav">
-          <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
+          <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
         </div>
         <PhoneFootLinks />
         <SocialFollow phone />
@@ -90,14 +92,14 @@ function Footer() {
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div>
           {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
           <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/glossary">Glossary</Link><Link to="/faq">FAQs</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>
-            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link>{!user && <Link to="/login">Sign in</Link>}</div>
+            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link>{!user && <Link to="/login">Sign in</Link>}</div>
         </div>
         <PhoneFootLinks />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
           <span>{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
-          <span>© {new Date().getFullYear()} {COMPANY.name}<br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link> · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
+          <span>© {new Date().getFullYear()} {COMPANY.name}<br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
         </div>
       </div>
     </footer>
@@ -153,6 +155,8 @@ export function Layout() {
         <NavToast />
         <OnScreen />{/* task #660 (SW-30): menus, tips and popovers open fully on screen */}
         <TipLayer />
+        <CookieBanner />{/* task #685: the cookie choice; Google Analytics only after Accept (lib/analytics.ts) */}
+        <AnalyticsPageViews />
         <PinnedTables />{/* task #660 (SW-29): long tables keep their header row in view */}
         {/* task #553: the sign-in pages have the same visitor bar, Ask FinLit AI included, so the assistant is there too (it draws nothing until asked) */}
         <AssistantLauncher />

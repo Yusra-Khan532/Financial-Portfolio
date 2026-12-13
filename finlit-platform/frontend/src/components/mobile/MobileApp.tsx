@@ -10,6 +10,7 @@ import { Icon } from "../../lib/icons";
 import { HUBS, chipFor, desktopSiteOn, setDesktopSite, toolsList } from "../../lib/mobileNav";
 import { OPEN_AI } from "../assistantEvents";
 import { panel } from "../../lib/pageFeedback";
+import { CookieSettingsLink } from "../CookieBanner";
 
 export { useIsPhone as usePhone } from "../PhoneFold";
 
@@ -116,7 +117,7 @@ export const openAI = () => dispatchEvent(new Event(OPEN_AI));
 export function PhoneFootLinks() {
   const desk = useSyncExternalStore(() => () => {}, desktopSiteOn, () => false);
   return <nav className="ma-foot" aria-label="Footer">
-    <Link to="/about">About</Link><Link to="/plans">Plans</Link><Link to="/contact">Contact</Link><Link to="/faq">Help</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link>
+    <Link to="/about">About</Link><Link to="/plans">Plans</Link><Link to="/contact">Contact</Link><Link to="/faq">Help</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink className="" /><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link>
     {desk && <button type="button" onClick={() => setDesktopSite(false)}>Mobile site</button>}
   </nav>;
 }

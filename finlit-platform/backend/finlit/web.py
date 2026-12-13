@@ -35,8 +35,13 @@ SITE_HEADERS = {
     # Global Desk Part 25 (world/widgets.py): the TradingView widgets' ES modules and data frame come from widgets.tradingview-widget.com, the
     # economic calendar's frame from www.tradingview-widget.com, and the widgets post their usage count to snowplow-pixel.tradingview.com (blocked,
     # it leaves a console error on every load). Their logos are images (https: already). Seen with a browser on 6 Dec 2026; nothing else is needed.
-    "Content-Security-Policy": ("default-src 'self'; script-src 'self' https://widgets.tradingview-widget.com; style-src 'self' 'unsafe-inline'; "
-                                "font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://snowplow-pixel.tradingview.com; "
+    # Task #685: Google Analytics 4, loaded only after a visitor accepts the cookie banner (frontend lib/analytics.ts): its one script from
+    # www.googletagmanager.com, and its hits to region1.google-analytics.com / region1.analytics.google.com (Google's own CSP guide for GA4,
+    # without Google signals). Nothing else from Google is allowed.
+    "Content-Security-Policy": ("default-src 'self'; script-src 'self' https://widgets.tradingview-widget.com https://www.googletagmanager.com; "
+                                "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; "
+                                "connect-src 'self' https://snowplow-pixel.tradingview.com https://*.google-analytics.com https://*.analytics.google.com "
+                                "https://www.googletagmanager.com; "
                                 "frame-src 'self' https://widgets.tradingview-widget.com https://www.tradingview-widget.com; worker-src 'self'; "
                                 "manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
 }
