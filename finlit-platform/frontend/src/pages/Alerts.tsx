@@ -14,7 +14,7 @@ import { DEMO } from "../lib/demo";
 import { useUniverse } from "../lib/screener";
 import { AlertComposer, type Preset } from "../components/AlertComposer";
 import { demoCheck, demoNudge, demoReset, noticeLabels, timeAgo, useAlertLists, useAlerts, useNotices, type AlertRow, type Channel } from "../lib/alerts";
-import { LIVE_NOTE, METRICS, closeness, describe, fixedTarget, fmtValue, isEvent, tierLocked } from "../lib/alertCatalog";
+import { LIVE_NOTE, METRICS, TIER_LABEL, closeness, describe, fixedTarget, fmtValue, isEvent, tierLocked } from "../lib/alertCatalog";
 import { codeText } from "../lib/companyLabel";
 import { newSince } from "../lib/nav";
 
@@ -217,7 +217,7 @@ export function AlertsPage() {
                 const isNew = newSince(x.added);   // read at render, so a page left open still drops the tag on day 15
                 const lock = tierLocked(METRICS[x.p.metric!].tier, plan);
                 return <button key={x.t} className={"alx-q" + (isNew ? " is-new" : "")} onClick={() => { setPreset(x.p.list ? { ...x.p } : { ...x.p, symbol: preset.symbol }); setDrawer(true); }}>
-                  {isNew && <em className="alx-qn">New</em>}<span className="alx-qi"><Icon name={x.icon} /></span><span><b>{x.t}</b><small>{x.d}</small></span>{lock && <em>Silver</em>}
+                  {isNew && <em className="alx-qn">New</em>}<span className="alx-qi"><Icon name={x.icon} /></span><span><b>{x.t}</b><small>{x.d}</small></span>{lock && <em>{TIER_LABEL[METRICS[x.p.metric!].tier]}</em>}
                 </button>;
               })}
             </div>

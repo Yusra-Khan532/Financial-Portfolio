@@ -9,7 +9,7 @@ const TERMS = ["EBITDA", "Return on equity", "Debt to equity", "Reliance Industr
 /** What the extension does, in four short lines: fills the first box of the page beside the example card. */
 function WhatYouGet() {
   const rows: [string, string, string][] = [
-    ["book", "Any term, in plain words", "Meaning, formula and why it matters, for 440+ terms."],
+    ["book", "Any term, in plain words", "Meaning, formula and why it matters, for every term in the FinLit glossary."],
     ["bars", "A company's score at a glance", "FinLit Prism on a plan that has it (Gold), market value, PE, ROE, Debt/Equity."],
     ["search", "One click, any page", "Green button by your selection, right-click, or Alt+Shift+F."],
     ["lock", "Only what you select", "It never reads the rest of the page."],

@@ -2,16 +2,17 @@ import { useMemo, useState } from "react";
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, useSearchIndex } from "../lib/api";
-import { useAuth } from "../lib/auth";
+import { limitsFor, useAuth } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { useUI, TIER } from "../lib/ui";
 import { watch as wl, useWatchlist } from "../lib/watchlist";
 import { MINUS, nf } from "../lib/format";
-import { BOARD_NAME, DISCLAIMER, PLANS, useForumMe, pickCompanies, send, type CompanyFilter, type ForumCompany, type QueueItem } from "../lib/forum";
+import { BOARD_NAME, BOARD_PLANS_TEXT, DISCLAIMER, PLANS, useForumMe, pickCompanies, send, type CompanyFilter, type ForumCompany, type QueueItem } from "../lib/forum";
 import { BoardNote, CompanyLogo, Disclaimer, MeFailed, ThreadList, ThreadView, msg, useCompanyQuotes } from "../components/forum/ForumParts";
 import "../styles/forum.css";
 import { codeText, coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { PLAN_FOR_FORUM } from "../lib/planGates";
+import { plansFromText } from "../lib/planNames";
 import { capFirst } from "../lib/dots";
 import { Icon } from "../lib/icons";
 
@@ -56,7 +57,7 @@ function FollowButton({ symbol }: { symbol: string }) {
   const on = wl.has(symbol);
   return <button type="button" className={"btn" + (on ? " on" : "")} aria-pressed={on} onClick={() => {
     if (!has(PLAN_FOR_FORUM)) { upgrade(PLAN_FOR_FORUM, `Following companies comes with the ${TIER[PLAN_FOR_FORUM].n} plan.`); return; }
-    if (!on && !has("gold") && wl.total() >= 30) { upgrade("gold", "Silver follows up to 30 stocks; Gold follows up to 1,000."); return; }
+    if (!on && !has("gold") && wl.total() >= 30) { upgrade("gold", `Your plan follows up to ${limitsFor("silver").watchlist_symbols} stocks; ${plansFromText("gold")} follow up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.`); return; }
     if (on) wl.remove(symbol); else wl.add(symbol);
     toast(on ? `${symbol} removed from your watchlist.` : `${symbol} added to your watchlist.`);
   }}>{on ? "✓ Following" : "Follow"}</button>;
@@ -152,7 +153,7 @@ function Guidelines() {
       <h2 style={{ fontSize: "var(--fs-18)" }}>What is not allowed</h2>
       <ul><li>Tips and calls: telling others to buy or sell, price targets, stop-losses, or promises of returns or "guaranteed" gains.</li><li>Promoting stocks, groups, channels, courses or paid services; pump-and-dump style hype.</li><li>Phone numbers, email addresses, WhatsApp/Telegram handles or invitations to move the conversation elsewhere.</li><li>Link shorteners, chat-group links, social profiles; abuse, harassment or personal attacks; repeating the same message.</li></ul>
       <h2 style={{ fontSize: "var(--fs-18)" }}>How moderation works</h2>
-      <p>Posts that look like hype are held until a moderator reads them. Posts reported by 3 different members are hidden until a moderator decides. Moderators may remove posts and pause accounts. You can edit a post for 15 minutes and delete it at any time. The forum has one board for each plan: Basic, Silver and Gold members each read and write on the board of their own plan, and cannot see the other boards. Posting needs a free FinLit account. We never show your email or account name.</p>
+      <p>Posts that look like hype are held until a moderator reads them. Posts reported by 3 different members are hidden until a moderator decides. Moderators may remove posts and pause accounts. You can edit a post for 15 minutes and delete it at any time. The forum has three boards, {BOARD_PLANS_TEXT}: each member reads and writes on the board of their own plan, and cannot see the other boards. Posting needs a free FinLit account. We never show your email or account name.</p>
       <p className="muted">{DISCLAIMER}</p>
     </Shell>
   );

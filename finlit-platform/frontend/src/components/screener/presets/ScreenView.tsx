@@ -22,6 +22,7 @@ import { CORNER_WORD } from "../../../lib/rotation";
 import { Icon } from "../../../lib/icons";
 import { cr, dateIN, nf, MINUS } from "../../../lib/format";
 import { useUI } from "../../../lib/ui";
+import { gateTag, partOf } from "../../../lib/planNames";
 import { useWatchlist, watch } from "../../../lib/watchlist";
 import { trendWord } from "../../../lib/scoreScreen";
 import { HScroll } from "../../HScroll";
@@ -572,7 +573,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const { upgrade, has, toast } = useUI();
   const nav = useNavigate(), { search } = useLocation();
   useWatchlist();
-  const plan = PLAN_OF[route.tab], planName = plan === "gold" ? "Gold" : "Silver";
+  const plan = PLAN_OF[route.tab], planLabel = gateTag(plan);
   const listReady = list.isSuccess || list.isError;
   const unknown = list.isSuccess && !preset;
   const blocked = preset?.status === "blocked", lockedList = !!preset?.locked;
@@ -668,8 +669,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   if (preset && blocked) return (
     <Frame route={route} name={preset.name} cardText={preset.cardText}><div className="psx-state"><h2>Coming soon</h2><p>{preset.blockedReason || "Coming soon: this screen needs data we do not hold yet."}</p></div><Disclaimer /></Frame>);
   if (lockedList || (err instanceof ApiError && err.status === 403)) return (
-    <Frame route={route} name={name} cardText={preset?.cardText}><div className="psx-state psx-lock"><h2><Icon name="lock" /> This screen is part of {planName}</h2><p>{preset?.cardText ?? "Prebuilt screens narrow the whole market with ready-made rules."} Upgrade to see which companies pass.</p>
-      <button type="button" className="btn primary" onClick={() => upgrade(plan, `Prebuilt screens on this page are part of ${planName}.`)}>Unlock with {planName} <Icon name="arrow" /></button></div><Disclaimer /></Frame>);
+    <Frame route={route} name={name} cardText={preset?.cardText}><div className="psx-state psx-lock"><h2><Icon name="lock" /> This screen is part of {planLabel}</h2><p>{preset?.cardText ?? "Prebuilt screens narrow the whole market with ready-made rules."} Upgrade to see which companies pass.</p>
+      <button type="button" className="btn primary" onClick={() => upgrade(plan, `Prebuilt screens on this page are part of ${partOf(plan)}.`)}>Unlock with {planLabel} <Icon name="arrow" /></button></div><Disclaimer /></Frame>);
   if (err instanceof ApiError && err.status === 404 && err.body.status === "no_history") return (
     <Frame route={route} name={name} cardText={preset?.cardText}>
       <div className="psx-state" role="status"><h2>{asOn ? "Nothing is stored for that day" : gainers ? "No company has joined a list yet" : "No list is stored yet"}</h2>

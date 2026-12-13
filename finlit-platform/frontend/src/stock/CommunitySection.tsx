@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../lib/api";
-import { BOARD_NAME, useForumMe, useStats, ago, type Page, type Post } from "../lib/forum";
+import { BOARD_NAME, BOARD_PLANS_TEXT, useForumMe, useStats, ago, type Page, type Post } from "../lib/forum";
 import { Disclaimer, JoinHead, ThreadList, ThreadView } from "../components/forum/ForumParts";
 import { SectionHead } from "./Sections";
 import { capFirst } from "../lib/dots";
@@ -55,7 +55,7 @@ export function CommunitySection({ symbol, name }: { symbol: string; name: strin
       {me && !me.signedIn ? (
         <div className="fo-rep-gate">
           <b>Join the conversation about {short}</b>
-          <span>Basic, Silver and Gold members each have their own board. Sign in (free) to read the discussions, reply and start your own.</span>
+          <span>The forum has three boards, {BOARD_PLANS_TEXT}, and each member reads the board of their own plan. Sign in (free) to read the discussions, reply and start your own.</span>
           <Link className="btn primary" to={`/login?next=${encodeURIComponent(`/stocks/${symbol}#community`)}`}>Sign in to discuss</Link>
         </div>
       ) : (

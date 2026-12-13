@@ -2,6 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, apiSend } from "./api";
 import { dateFormat } from "./format";
+import { tierPlansText } from "./planNames";
 
 // Same limits as backend/finlit/forum_rules.py (a backend test checks they match; the server is what enforces them).
 export const TITLE_MIN = 8, TITLE_MAX = 140;
@@ -13,6 +14,8 @@ export const MAX_LINKS = 2;
 export type Plan = "basic" | "silver" | "gold";
 export const PLANS: Plan[] = ["basic", "silver", "gold"];
 export const BOARD_NAME: Record<Plan, string> = { basic: "Free", silver: "Paid plans", gold: "Gold and Platinum" };   // task #410: boards stay by access tier, named for the new plans
+/** Task #701: the three boards in words, each with the plans on it (a board is an access tier), for the forum's own lines. */
+export const BOARD_PLANS_TEXT = `one for ${BOARD_NAME.basic} members, one for ${tierPlansText("silver")} members and one for ${BOARD_NAME.gold} members`;
 
 export type Author = { handle: string; staff: boolean };
 export type Post = {

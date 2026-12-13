@@ -13,6 +13,7 @@ import { Icon } from "../lib/icons";
 import { RANK, useUI, type Plan } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { graphLimits } from "../lib/graphLimits";
+import { plansFromText } from "../lib/planNames";
 import { rankMetrics } from "../lib/metricSearch";
 import { rankCompanies } from "../lib/companySearch";
 import { isinMap } from "../lib/searchFilters";
@@ -495,7 +496,7 @@ function Companies({ st, set, lim, plan, upgrade, status, mode, single }: { st: 
       {open && (q.trim() || sf.on) && <ul id={`${id}-l`} role="listbox" aria-label="Companies">{hits.map((h, i) => <li key={h.symbol} id={`${id}-o${i}`} role="option" aria-selected={i === act} onMouseDown={(e) => { e.preventDefault(); add(h.symbol); }}>{h.name} <small>{codeText(h.symbol)}</small></li>)}
         {!hits.length && <li className="faint" role="option" aria-selected={false} aria-disabled="true">{idx.isPending ? "Loading the company list…" : sf.on ? <FilterNote filter={sf.filter} q={q.trim()} onChange={sf.setFilter} hidden={sf.hidden(q)} /> : "No company matches."}</li>}</ul>}
       <SearchFilters variant="panel" className="sf-corner" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />
-      {!single && st.companies.length >= lim && <p className="faint adv-limit">Your plan shows {lim} companies per chart. <button className="adv-link" onClick={() => upgrade(nextPlan(plan), `Comparing more than ${lim} companies`)}>More with {plan === "basic" ? "Silver" : "Gold"}</button></p>}
+      {!single && st.companies.length >= lim && <p className="faint adv-limit">Your plan shows {lim} companies per chart. <button className="adv-link" onClick={() => upgrade(nextPlan(plan), `Comparing more than ${lim} companies`)}>More with {plan === "basic" ? "a paid plan" : plansFromText("gold")}</button></p>}
     </div>
   </div>;
 }

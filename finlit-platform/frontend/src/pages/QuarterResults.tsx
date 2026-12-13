@@ -307,12 +307,12 @@ export function CompaniesView() {
     <div className="ipo qr sp rs rs-latest">
       {delayed && <div className="rc-stale" role="status" data-testid="results-delayed">{delayed}</div>}
       {dateErr && <div className="formerr qr-derr" role="alert">{dateErr} <button type="button" className="alx-link" onClick={() => setDates(null)}>Show the latest quarter</button></div>}
-      {growthLocked && <div className="formerr" role="alert">Filtering by {growthOn(growth) ? "growth" : "price position"} is part of every paid plan. <button type="button" className="alx-link" onClick={() => need("Filtering by growth and price position is part of every paid plan.")}>See Silver</button> <button type="button" className="alx-link" onClick={() => setBoth(DEFAULT_GROWTH, DEFAULT_PRICE)}>Remove the {growthOn(growth) && priceOn(price) ? "filters" : growthOn(growth) ? "growth filter" : "price-position filter"}</button></div>}
+      {growthLocked && <div className="formerr" role="alert">Filtering by {growthOn(growth) ? "growth" : "price position"} is part of every paid plan. <button type="button" className="alx-link" onClick={() => need("Filtering by growth and price position is part of every paid plan.")}>See paid plans</button> <button type="button" className="alx-link" onClick={() => setBoth(DEFAULT_GROWTH, DEFAULT_PRICE)}>Remove the {growthOn(growth) && priceOn(price) ? "filters" : growthOn(growth) ? "growth filter" : "price-position filter"}</button></div>}
       {res.isError && !dateErr && !growthLocked && <div className="formerr">The results could not be loaded. Please try again shortly. <Link to="/results">Open the results calendar</Link></div>}
 
       {locked && (
-        <div className="pl-cap qr-cap"><Icon name="lock" /><span><b>Basic shows who declared and when.</b> Silver shows every figure, growth against last year and last quarter, margins, the copy-ready summary line, the sales-and-profit flag, all the sorting and filters, and a CSV download.</span>
-          <button type="button" className="btn primary" onClick={() => need("Quarter results figures are part of every paid plan.")}>See Silver</button></div>
+        <div className="pl-cap qr-cap"><Icon name="lock" /><span><b>The Free plan shows who declared and when.</b> Every paid plan shows every figure, growth against last year and last quarter, margins, the copy-ready summary line, the sales-and-profit flag, all the sorting and filters, and a CSV download.</span>
+          <button type="button" className="btn primary" onClick={() => need("Quarter results figures are part of every paid plan.")}>See paid plans</button></div>
       )}
 
       <div className="cx">

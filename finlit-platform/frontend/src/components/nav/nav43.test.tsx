@@ -84,13 +84,16 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   });
   // 5 Dec 2026 (owner: "the sector feature should only be accessed through Gold and Platinum users"): Gold marks added after the pack
   const GOLD_SINCE = new Set(["/sectors", "/sectors/rotation"]);
+  // task #701: the pack's Concall monitor line still named recordings and transcripts, which task #339 (23 Nov 2026) took off the page; the menu says
+  // what the page has (pages/ConcallMonitor.tsx HEAD_DESC)
+  const INFO_SINCE: Record<string, string> = { "/concalls": "Earnings call investor presentations, AI summaries and upcoming result meets" };
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
     for (const g0 of GROUPS.filter((x) => x.id !== "dash")) {
       const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "") && !SECTORS_553.has(p.link ?? "")) };   // task #484; task #553: the sector pages moved
       const s0 = RAIL.find((x) => x.id === ID(g.id))!;
       const s = { ...s0, pages: s0.pages.filter((p) => !ADDED.has(p.to) && !ADDED_553.has(p.to)) };   // tasks #535 and #553: compared without the pages added after the pack
       expect(s.pages.map((p) => p.label), g.id).toEqual(g.pages.map((p) => NAME(p.name)));
-      expect(s.pages.map((p) => p.sub.replace(/’/g, "'")), g.id).toEqual(g.pages.map((p) => p.info));   // task #553: the lines use header-menus.json's curly apostrophe
+      expect(s.pages.map((p) => p.sub.replace(/’/g, "'")), g.id).toEqual(g.pages.map((p) => INFO_SINCE[p.link ?? ""] ?? p.info));   // task #553: the lines use header-menus.json's curly apostrophe
       if (g.id !== "help") expect(s.pages.map((p) => p.to), g.id).toEqual(g.pages.map((p) => p.link));
       for (const p of g.pages) {
         const m = s.pages.find((x) => x.label === NAME(p.name))!;

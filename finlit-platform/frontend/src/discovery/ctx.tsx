@@ -8,6 +8,9 @@ import { usePortfolio } from "../lib/portfolio";
 import { useWatchlist, watch } from "../lib/watchlist";
 import { useUI } from "../lib/ui";
 import { limitsFor, useAuth } from "../lib/auth";
+import { nf } from "../lib/format";
+import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
+import { partOf, plansFromText } from "../lib/planNames";
 import { parseRoute, readT, routeKey, treeOf, writeT, freshT, type DRow, type Route, type TState, type Tree, type useDiscover } from "./model";
 
 export type Discover = ReturnType<typeof useDiscover>;
@@ -83,7 +86,7 @@ export function DiscoverProvider({ d, children }: { d: Discover; children: React
       const lim = limitsFor(plan);
       if (watch.total() >= lim.watchlist_symbols) {
         if (has("gold")) toast(`Your watchlist is full (${lim.watchlist_symbols} stocks).`);
-        else upgrade(has("silver") ? "gold" : "silver", "Silver holds up to 30 stocks; Gold holds up to 1,000.");
+        else upgrade(has("silver") ? "gold" : "silver", has("silver") ? `Your plan keeps up to ${lim.watchlist_symbols} stocks; ${plansFromText("gold")} keep up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.` : `Watchlists are part of ${partOf(PLAN_FOR_WATCHLIST)}.`);
         return;
       }
       watch.add(s); toast(`${name} added to your watchlist.`);

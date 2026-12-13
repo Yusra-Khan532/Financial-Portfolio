@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon } from "../lib/icons";
 import { HScroll } from "./HScroll";
 import { useUI } from "../lib/ui";
+import { gateTag, partOf } from "../lib/planNames";
 import { MINUS } from "../lib/format";
 import { fmtMetric, useCatalog, type MetricInfo } from "../lib/proscreen";
 import { searchMetrics } from "../lib/metricSearch";
@@ -52,7 +53,7 @@ export function CompareCustom({ companies, keysParam, onKeys }: { companies: { s
   const nShown = shown.reduce((n, x) => n + x.items.length, 0);
 
   const toggle = (m: Flat) => {
-    if (m.locked) { upgrade(m.tier, `${m.label} is part of the ${m.tier === "gold" ? "Gold" : "Silver"} plan.`); return; }
+    if (m.locked) { upgrade(m.tier, `${m.label} is part of ${partOf(m.tier)}.`); return; }
     if (keys.includes(m.key)) { set(keys.filter((k) => k !== m.key)); return; }
     if (keys.length >= cap) { toast(`You can compare up to ${cap} measures at a time${phone ? " on a phone" : ""}. Remove one first.`); return; }
     set([...keys, m.key]);
@@ -133,7 +134,7 @@ export function CompareCustom({ companies, keysParam, onKeys }: { companies: { s
                         <label className={"cx-m" + (on_ ? " on" : "") + (m.locked ? " locked" : "")}>
                           <input type="checkbox" checked={on_} onChange={() => toggle(m)} aria-describedby={"cxh-" + m.key} />
                           <span className="cx-mt"><b>{m.label}</b><small id={"cxh-" + m.key}>{m.say}</small></span>
-                          <span className="cx-u">{m.locked ? <><Icon name="lock" />{m.tier === "gold" ? "Gold" : "Silver"}</> : (UNIT_NAME[m.unit] || m.unit)}</span>
+                          <span className="cx-u">{m.locked ? <><Icon name="lock" />{gateTag(m.tier)}</> : (UNIT_NAME[m.unit] || m.unit)}</span>
                         </label>
                       </li>); })}</ul>
                   </section>); })}
