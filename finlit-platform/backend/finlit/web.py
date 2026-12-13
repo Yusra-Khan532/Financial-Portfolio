@@ -125,7 +125,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return seo.not_found(base)
         if head in ("superinvestors", "superinvestors/name"):
             from . import superinvestors as si
-            d = si._mem[1]                      # only what this process already holds: a build takes seconds and a crawler is not kept waiting
+            d = await si.held(app)              # this process's answer or the stored copy, never a build: a build takes seconds and a crawler is not kept waiting
             if head == "superinvestors" and seo.tracked_investor(value):
                 row = ((d or {}).get("investors") or {}).get(value) or {}       # the free list's row of the same key, when there is one
                 facts = {"companies": row.get("companies"), "valueCr": row.get("valueCr"), "asOf": (d or {}).get("asOf"), "pricesAt": (d or {}).get("pricesAt")}

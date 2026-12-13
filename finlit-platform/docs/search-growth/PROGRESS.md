@@ -38,6 +38,13 @@
   - `/prism/<symbol>` (plan-gated) and `/timeline/<symbol>` are either noindexed or given their own content; decide in the stage and record why.
   - The indexable ones are added to the sitemap.
   - Done when the audit shows no `duplicates` or `soft404` problem.
+  - **Live check, 13 Dec 2026** (live `4dc95e8`, deployed 08:31 IST; `seo_audit.py --sample 3` and as Googlebot):
+    - `/etfs/NIFTYBEES`, `/ipo/1913`, `/learn/fno-academy/delta`, `/funds/119551` and tracked investors have their own title, H1 and canonical, indexed.
+    - `/sectors/banks`, `/timeline/TCS` and `/prism/TCS` have their own head and are noindex, as decided.
+    - 17 of the audit's 19 made-up addresses answer 404.
+    - The two left, `/superinvestors/zz-nobody` and `/superinvestors/name/zz-nobody`, answered 200 (the plain app): the process that answered had not opened Superinvestors since its start, so it held no list.
+    - **Follow-up (task #662, second pull request):** such a page now reads the list's stored copy in Redis (`superinvestors.held`: once, then kept; never a build). Only with no copy at all is the plain app served.
+    - The audit asked `/sectors/it`, which is not a sector's address (`/sectors/information-technology` is); it now asks the real one.
 - [ ] **S3 (workspace task #663). Company pages for every company** (the biggest lever).
   - Today only 15–22% of company pages (6 and 9 of 40 in two random samples) carry the facts block, because the crawler text needs a stored report and most companies have none until someone opens them.
   - Build the facts for every company: either from the stored tables the report itself is made from, or with a light supervisor job that prepares the stored summary for every company (read `docs/JOBS.md` first; jobs never stop).
