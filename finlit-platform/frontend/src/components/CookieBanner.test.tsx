@@ -7,7 +7,8 @@ import { CookieBanner, CookieSettingsLink } from "./CookieBanner";
 import { consentChoice, resetAnalyticsForTest, setAnalyticsActiveForTest } from "../lib/analytics";
 
 const view = () => render(<MemoryRouter><CookieBanner /><footer><CookieSettingsLink /></footer></MemoryRouter>);
-const gaScripts = () => Array.from(document.querySelectorAll("script")).filter((s) => s.src.includes("googletagmanager.com"));
+const hostOf = (src: string) => { try { return new URL(src, location.href).hostname; } catch { return ""; } };
+const gaScripts = () => Array.from(document.querySelectorAll("script")).filter((s) => s.src && hostOf(s.src) === "www.googletagmanager.com");
 
 beforeEach(() => { resetAnalyticsForTest(); setAnalyticsActiveForTest(true); localStorage.clear(); gaScripts().forEach((s) => s.remove()); });
 afterEach(() => { cleanup(); setAnalyticsActiveForTest(null); });

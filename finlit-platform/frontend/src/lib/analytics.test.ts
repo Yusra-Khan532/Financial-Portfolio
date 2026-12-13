@@ -13,7 +13,8 @@ const w = () => window as unknown as W;
 const KILL = `ga-disable-${GA_ID}`;
 const calls = () => (w().dataLayer || []).map((a) => Array.from(a));
 const pageViews = () => calls().filter((c) => c[0] === "event" && c[1] === "page_view").map((c) => c[2] as Record<string, string>);
-const gaScripts = () => Array.from(document.querySelectorAll("script")).filter((s) => s.src.includes("googletagmanager.com"));
+const hostOf = (src: string) => { try { return new URL(src, location.href).hostname; } catch { return ""; } };
+const gaScripts = () => Array.from(document.querySelectorAll("script")).filter((s) => s.src && hostOf(s.src) === "www.googletagmanager.com");
 
 beforeEach(() => {
   resetAnalyticsForTest();
