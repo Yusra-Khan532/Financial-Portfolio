@@ -13,7 +13,7 @@ export const moneyFlow = () => apiGet<MoneyFlow>("/api/lab/flow/money");
 
 /** ₹ crore with Indian grouping; a sign when asked. */
 export const cr = (v: number | null | undefined, sign = false) =>
-  v == null ? "—" : `${sign ? (v > 0 ? "+" : v < 0 ? "−" : "") : v < 0 ? "−" : ""}₹${Math.abs(v).toLocaleString("en-IN", { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1 })} cr`;
+  v == null ? "—" : `${sign ? (v > 0 ? "+" : v < 0 ? "−" : "") : v < 0 ? "−" : ""}₹${Math.abs(v).toLocaleString("en-IN", { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 1 })} Cr`;
 
 /** The day in one plain sentence: where money went in and out (describe, never advise). */
 export function headline(m: Extract<MoneyFlow, { ready: true }>): string {

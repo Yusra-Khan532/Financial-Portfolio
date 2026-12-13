@@ -14,7 +14,7 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - **Uptime monitoring (section 3):** `deploy/aws/gatus/` and `deploy/aws/uptime-kuma/` exist. To check: are they running, and do their alerts reach the founder's phone?
 - **Backups (section 3):** `deploy/aws/backup.sh` (nightly, kept on the server) and `test-backup-prune.sh` exist. The offsite copy is the missing part.
 - **favicon.ico (section 8):** `frontend/public` has `favicon-16.png` and `favicon-32.png`, but no `favicon.ico`.
-- **Privacy notice out of date (found 27 Nov 2026, `frontend/src/pages/Legal.tsx`):** "Who sees it" names hosting on Render, Neon and MongoDB Atlas, and "Where it is stored" says "mainly in Singapore". The site now runs on AWS EC2 in Sydney behind Cloudflare (MAINTAINER-MAP section 5). The legal text is left for the lawyer review of the privacy notice (section 1); only the "Counting visits" section was added with the counter.
+- **Privacy notice out of date (found 27 Nov 2026, `frontend/src/pages/Legal.tsx`):** "Who sees it" names hosting on Render, Neon and MongoDB Atlas, and "Where it is stored" says "mainly in Singapore". The site now runs on AWS EC2 in Sydney behind Cloudflare (MAINTAINER-MAP section 5). The legal text is left for the lawyer review of the privacy notice (section 1); only the "Counting visits" section was added with the counter. **Facts corrected 13 Dec 2026 (task #700):** the two sections now name Amazon Web Services in Sydney, Cloudflare, MongoDB Atlas (blog content and form messages), Resend and Amazon SES, and say the backups are copied over an encrypted connection to a second AWS server in Sydney (not that they are encrypted); `backend/tests/test_privacy_hosting_700.py` pins each to the code. The lawyer review of the wording is still open.
 - **Tab icon / favicon (section 8; task #400 belongs to another session):** the live icons are the new logo since #973. At tab size they show its "L + chart bars" part. `/favicon.ico` still returns 404. Owner asked about the tab icon on 27 Nov 2026; any change goes as a note on task #400.
 - **Analytics (section 7):** the owner chose "both, in two steps" (27 Nov 2026): step 1, FinLit's own cookie-free counter (built; see search-growth PROGRESS, Phase 0); step 2, GA4 only after consent (built 13 Dec 2026, task #685: the cookie card, GA4 after Accept, the CSP opening and the privacy notice's Google Analytics section; checklist sections 1 and 7).
 - **Analytics (section 7), as first noted:** the same decision as `docs/search-growth/FOUNDER-STEPS.md` step 3 (recommended: FinLit's own cookie-free counter). Decide it once for both.
@@ -36,6 +36,7 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
   - it names Render, Neon and MongoDB Atlas and "mainly in Singapore" (the site runs on AWS in Sydney behind Cloudflare);
   - it says "the backups we take ourselves are encrypted", but `deploy/aws/backup*.sh` has no encryption step.
   These go to the lawyer with the DPDP draft. Until then, the facts must not be overstated.
+  Corrected 13 Dec 2026 (task #700, see the bullet above); the wording still goes to the lawyer with the DPDP draft.
 - **One-click unsubscribe:** the mails sent through `finlit/mailer.py` carry both headers. Five member mails sent through `auth/mailer.py` have neither:
   - digest;
   - alert engine;

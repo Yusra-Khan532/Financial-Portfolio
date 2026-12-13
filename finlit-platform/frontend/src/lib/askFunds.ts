@@ -435,7 +435,7 @@ export function thresholdOf(text: string): { field: "aum" | "ter" | "age"; lo: n
   const m = /\b(above|below|more than|less than|over|under)\s*(?:rs\.?\s*|₹\s*)?(\d+(?:\.\d+)?)\s*(crore|%|years?)/.exec(t);   // a comparison word right before the figure, and its unit
   if (!m) return null;
   const n = Number(m[2]), up = /above|more than|over/.test(m[1]);
-  if (m[3] === "crore") return { field: "aum", lo: up ? n : null, hi: up ? null : n, sort: "aum", dir: up ? "desc" : "asc", words: `a fund size ${up ? "above" : "below"} ₹${nf(n, 0)} crore` };
+  if (m[3] === "crore") return { field: "aum", lo: up ? n : null, hi: up ? null : n, sort: "aum", dir: up ? "desc" : "asc", words: `a fund size ${up ? "above" : "below"} ₹${nf(n, 0)} Cr` };
   if (m[3] === "%" && /expense ratio/.test(t)) return { field: "ter", lo: up ? n : null, hi: up ? null : n, sort: "ter", dir: up ? "desc" : "asc", words: `an expense ratio ${up ? "above" : "below"} ${n}% a year` };
   if (/^years?$/.test(m[3]) && /\byears?\s+old\b/.test(t) && up) return { field: "age", lo: n, hi: null, sort: "age", dir: "desc", words: `more than ${n} years since launch` };
   return null;

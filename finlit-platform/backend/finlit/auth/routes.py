@@ -1033,6 +1033,9 @@ async def save_state(request: Request, ctx: Ctx, column: str, value: Any) -> Non
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute(f"INSERT INTO user_state (user_id, {sql}) VALUES ($1, $2::jsonb) "  # nosec B608 - column is from the fixed map above
                            f"ON CONFLICT (user_id) DO UPDATE SET {sql} = EXCLUDED.{sql}, updated_at = now()", ctx.user_id, json.dumps(value))
+    if column == "portfolio":   # task #660 A1a: the member's kept portfolio answers belong to the old holdings: stop reading them now
+        from ..portfolio_page import member_cache
+        await member_cache.holdings_changed(request.app.state.store.redis, str(ctx.user_id))
 
 
 @router.put("/me/watchlist")

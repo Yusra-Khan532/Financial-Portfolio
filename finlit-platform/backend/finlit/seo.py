@@ -1571,8 +1571,129 @@ def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
                     _body(name, [x for x in [what, price_txt] + facts if x], NAV, path, lead=own + f"<p>{_e(FUND_NOTE)}</p>", lead_links=used), "index", title)
 
 
+# Task #665 (part 8): the IPO page's own words, each a figure of THIS issue from the record its page reads (ipoapi.row), with its date. Never the grey
+# market premium or a verdict (the record carries both for other screens; a test keeps them off this page), never a view on applying.
+IPO_STATUS = {"upcoming": "The issue has not opened for bids yet.", "open": "The issue is open for bids until {close}.",
+              "closed": "Bidding closed on {close}; the timetable gives {listing} as the listing date.",
+              "not_listed": "Bidding closed on {close}, and no listing has been recorded since.", "withdrawn": "The issue was withdrawn."}
+IPO_CATS = (("subQib", "qualified institutional buyers", "qib-qualified-institutional-buyer"), ("subNii", "non-institutional investors", "nii-non-institutional-investor-or-hni"),
+            ("subRetail", "retail individual investors", "rii-retail-individual-investor"))
+
+
+def _vs_issue(v: Optional[float]) -> str:
+    """5.0 -> "5.00% above the issue price"; -3.2 -> "3.20% below the issue price"; 0 -> "at the issue price"."""
+    if v is None:
+        return ""
+    return "at the issue price" if round(v, 2) == 0 else f"{abs(v):.2f}% {'above' if v > 0 else 'below'} the issue price"
+
+
+def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
+    """(sentences, own HTML with links, the addresses it links) for /ipo/<id>, from the record the IPO page reads."""
+    out: List[str] = []
+    st = str(r.get("status") or "")
+    close, listing = say_day(_day(r.get("closeDate"))), say_day(_day(r.get("listingDate")))
+    line = IPO_STATUS.get(st, "")
+    if line and ("{close}" not in line or close) and ("{listing}" not in line or listing):
+        out.append(line.format(close=close, listing=listing))
+    kind, exch = str(r.get("kind") or "").strip(), [str(x) for x in r.get("exchanges") or [] if x]
+    if kind or exch:
+        where = " and ".join(exch)
+        verb = "listed on" if st == "listed" else "to list on"
+        out.append(f"{'A ' + kind.lower() + ' issue' if kind else 'The issue'}" + (f", {verb} {where}" if where else "") + ".")
+    size, fresh, ofs = _num(r.get("issueSizeCr")), _num(r.get("freshCr")), _num(r.get("ofsCr"))
+    cr = lambda v: f"₹{inr(v, 2 if v < 100 else 0)} crore"   # noqa: E731
+    if size and fresh and ofs:
+        out.append(f"Of the {cr(size)}, {cr(fresh)} is a fresh issue of shares and {cr(ofs)} an offer for sale by existing shareholders.")
+    elif size and fresh and not ofs:
+        out.append("All of it is a fresh issue of shares; no existing shareholder sells in the offer.")
+    elif size and ofs and not fresh:
+        out.append("All of it is an offer for sale by existing shareholders; the company raises no new money.")
+    lot, least = _num(r.get("lotSize")), _num(r.get("minAmount"))
+    if lot:
+        out.append(f"Shares are bid for in lots of {inr(lot)}" + (f"; the smallest application comes to {_rs(least)}" if least else "") + ".")
+    cats = [(lbl, _num(r.get(k)), term) for k, lbl, term in IPO_CATS if _num(r.get(k)) is not None]
+    if cats:
+        out.append("Subscription by investor category: " + "; ".join(f"{lbl} {v:.2f} times" for lbl, v, _ in cats) + ".")
+    d1 = r.get("day1") or {}
+    if st == "listed" and listing:
+        lp, pct_open = _num(r.get("listingPrice")), _num(r.get("listingPct"))
+        hi, lo, cl, pct_close = _num(d1.get("high")), _num(d1.get("low")), _num(r.get("listingClose")), _num(r.get("listingClosePct"))
+        bits = ([f"opened at {_rs(lp)}" + (f", {_vs_issue(pct_open)}" if pct_open is not None else "")] if lp else []) \
+            + ([f"traded between {_rs(lo)} and {_rs(hi)}"] if lo and hi and d1 else []) \
+            + ([f"closed at {_rs(cl)}" + (f", {_vs_issue(pct_close)}" if pct_close is not None else "")] if cl else [])
+        if bits:
+            src = f" ({d1['source']}'s file for the day)" if d1.get("source") else ""
+            out.append(f"On its listing day, {listing}, the share " + ", ".join(bits[:-1]) + (" and " if len(bits) > 1 else "") + bits[-1] + src + ".")
+    last, last_day, since = _num(r.get("lastClose")), _day(r.get("lastDay")), _num(r.get("sinceIpoPct"))
+    if last and last_day and since is not None:
+        out.append(f"Its last close in FinLit's data, {_rs(last)} on {say_day(last_day)}, is {_vs_issue(since)}"
+                   + (" (prices adjusted for splits and bonuses since listing)." if r.get("adjustedBy") else "."))
+    nse, bse = r.get("nse"), r.get("bse")
+    if nse or bse:
+        out.append("It trades " + " and ".join(x for x in (f"on the NSE as {nse}" if nse else "", f"on the BSE as {bse}" if bse else "") if x) + ".")
+    more = r.get("more") or {}
+    iss, tt, ppl, co = more.get("issue") or {}, more.get("timetable") or {}, more.get("people") or {}, more.get("company") or {}
+    if co.get("fullName") or co.get("city"):
+        out.append(f"{co.get('fullName') or r.get('name')}" + (f" is based in {co['city']}." if co.get("city") else " is the company behind the issue."))
+    steps = [(f"anchor bids on {say_day(_day(tt.get('anchorBid')))}" if _day(tt.get("anchorBid")) else ""),
+             (f"allotment on {say_day(_day(tt.get('allotment')))}" if _day(tt.get("allotment")) else ""),
+             (f"refunds on {say_day(_day(tt.get('refunds')))}" if _day(tt.get("refunds")) else ""),
+             (f"shares credited on {say_day(_day(tt.get('credit')))}" if _day(tt.get("credit")) else ""),
+             (f"listing on {say_day(_day(tt.get('listing')))}" if _day(tt.get("listing")) else "")]
+    steps = [x for x in steps if x]
+    if len(steps) >= 2:
+        out.append("Timetable from the offer document: " + "; ".join(steps) + ".")
+    fv, total, new_sh, old_sh = _num(iss.get("faceValue")), _num(iss.get("totalShares")), _num(iss.get("freshShares")), _num(iss.get("ofsShares"))
+    if fv:
+        out.append(f"Face value {_rs(fv)} a share.")
+    if total:
+        out.append(f"The issue offers {inr(total)} shares" + (f": {inr(new_sh)} new and {inr(old_sh)} sold by existing shareholders." if new_sh and old_sh else "."))
+    pre, post = _num(iss.get("promoterPre")), _num(iss.get("promoterPost"))
+    if pre is not None and post is not None:
+        out.append(f"The offer document puts the promoters' holding at {pre:.2f}% of the company before the issue and {post:.2f}% after it.")
+    at = f"At {_rs(r['issuePrice'])} a share" if _num(r.get("issuePrice")) else "At the issue price"
+    mcap = _num(iss.get("marketCapCr"))
+    if mcap:
+        out.append(f"{at} the company is valued at ₹{inr(mcap, 0 if mcap >= 100 else 2)} crore.")
+    pe, eps, pe2, eps2 = _num(iss.get("pe")), _num(iss.get("eps")), _num(iss.get("postPe")), _num(iss.get("epsPost"))
+    if pe and eps:
+        out.append(f"{at}, the price to earnings ratio is {pe:.2f} on earnings per share of {_rs(eps)} before the issue"
+                   + (f", and {pe2:.2f} on {_rs(eps2)} after it." if pe2 and eps2 else "."))
+    objs = [o for o in more.get("objects") or [] if isinstance(o, dict) and str(o.get("label") or "").strip()][:5]
+    if objs:
+        out.append("What the company says the money is for: " + "; ".join(
+            str(o["label"]).strip().rstrip(".")[:140] + (f" (₹{inr(_num(o['amountCr']), 2 if _num(o['amountCr']) < 100 else 0)} crore)" if _num(o.get("amountCr")) else "")
+            for o in objs) + ".")
+    lead_mgrs = [str(x).strip() for x in ppl.get("leadManagers") or [] if str(x).strip()][:6]
+    if lead_mgrs:
+        out.append(f"Book running lead manager{'s' if len(lead_mgrs) > 1 else ''}: {', '.join(lead_mgrs)}.")
+    if str(ppl.get("registrar") or "").strip():
+        out.append(f"Registrar: {str(ppl['registrar']).strip()}.")
+    own, used = "", []
+    docs = [(lbl, str(u)) for k, lbl in (("rhp", "red herring prospectus (RHP)"), ("drhp", "draft red herring prospectus (DRHP)"), ("prospectus", "prospectus"))
+            for u in [(more.get("documents") or {}).get(k)] if u and str(u).startswith("https://")]
+    if docs:
+        own += "<p>Offer documents: " + ", ".join(f'<a href="{_e(u)}" rel="nofollow noopener">{_e(lbl)}</a>' for lbl, u in docs) + ".</p>"
+    sym = r.get("symbol")
+    if r.get("companyPage") and sym:
+        u = f"/stocks/{quote(str(sym), safe='')}"
+        own += f'<p>FinLit\'s company report on it: <a href="{_e(u)}">{_e(r.get("name") or sym)}</a>, from its filings.</p>'
+        used.append(u)
+    board = "sme-ipo" if str(r.get("board") or "").lower() == "sme" else "mainboard-ipo"
+    terms = ["ipo-initial-public-offering", board, "book-building" if "book" in kind.lower() else "", "price-band-floor-price-and-cap-price" if r.get("priceLow") and r.get("priceHigh") else "",
+             "issue-price", "lot-size-market-lot" if lot else "", "fresh-issue" if fresh else "", "offer-for-sale-ofs" if ofs else "",
+             "subscription-times-subscribed" if _num(r.get("subscription")) or cats else ""] + [t for _, _, t in cats] + \
+            ["listing-date-and-listing-gain" if st == "listed" or listing else "", "rhp-red-herring-prospectus"]
+    terms = list(dict.fromkeys(t for t in terms if t and t in TERMS))
+    if terms:
+        own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
+        used += [f"/glossary/{t}" for t in terms]
+    return out, own, tuple(used)
+
+
 def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
-    """One IPO (/ipo/<id>): its board, sector, dates, price band, size and subscription, from the IPO record its page reads (finlit/ipoapi.py)."""
+    """One IPO (/ipo/<id>): its board, sector, dates, price band, size and subscription, from the IPO record its page reads (finlit/ipoapi.py).
+    Task #665 (part 8): the page's own words (ipo_facts) say every figure of the issue, so the page is more than the site's shared links."""
     name = str(r.get("name") or "").strip() or f"IPO {ig_id}"
     path = f"ipo/{ig_id}"
     board = "SME" if str(r.get("board") or "").lower() == "sme" else "mainboard"
@@ -1584,13 +1705,15 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     lp = _num(r.get("listingPrice")) if r.get("status") == "listed" else None
     facts = [x for x in (f"bidding {opened} to {closed}" if opened and closed else "", band, f"issue size ₹{inr(size, 2 if size < 100 else 0)} crore" if size else "",
                          f"subscribed {sub:.2f} times" if sub else "", f"listed on {listed_on} at {_rs(lp)}" if lp and listed_on else "") if x]
-    what = f"{name} IPO: a {board} issue" + (f" in {r['sector']}" if r.get("sector") else "") + "."
+    what = f"{name} IPO: {'an' if board == 'SME' else 'a'} {board} issue" + (f" in {r['sector']}" if r.get("sector") else "") + "."
     desc = _clip(f"{name} IPO ({board}" + (f", {r['sector']}" if r.get("sector") else "") + "): " + (", ".join(facts) + ". " if facts else "")
                  + "Timetable, subscription by category, listing and offer documents.")
-    paras = [what] + ([" ".join(f[0].upper() + f[1:] + "." for f in facts)] if facts else []) + [
-        "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source.", IPO_NOTE]
+    more, own, used = ipo_facts(r)
+    paras = [what] + ([" ".join(f[0].upper() + f[1:] + "." for f in facts)] if facts else []) + more + [
+        "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
     ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), _body(f"{name} IPO", paras, NAV, path), "index", title)
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
+                    _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title)
 
 
 def render_sector(base: str, slug: str, row: Dict[str, Any], kind: str) -> Rendered:
@@ -1603,11 +1726,117 @@ def render_sector(base: str, slug: str, row: Dict[str, Any], kind: str) -> Rende
     return _kept_out(base, f"sectors/{slug}", title, desc, name, [desc, SECTOR_NOTE], [("Sectors", "/sectors"), (name, f"/sectors/{slug}")])
 
 
+SI_KIND = {"person": "a person", "firm": "a company or fund"}
+SI_FREE = ("key", "name", "kind", "companies", "valueCr", "valueNote", "top", "changes")      # the fields of a row on the list open to everyone
+# with its place on that list by value (rank of `of` names, kindRank of kindOf people or companies and funds), worked out from the same rows
+SI_TERMS = ("shareholding-pattern", "promoter", "market-capitalisation-market-cap", "portfolio")
+
+
+def _nth(n: int) -> str:
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def _and(items: List[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
+
+
+def _si_changes(c: Any) -> str:
+    """The year's changes as the list says them: "1 newly named, 9 stakes down and 1 no longer named"; "" when none."""
+    c = c if isinstance(c, dict) else {}
+    parts = []
+    for k, one, many in (("new", "newly named", "newly named"), ("added", "stake up", "stakes up"), ("reduced", "stake down", "stakes down"),
+                         ("exited", "no longer named", "no longer named")):
+        n = c.get(k)
+        if isinstance(n, int) and not isinstance(n, bool) and n > 0:
+            parts.append(f"{n} {one if n == 1 else many}")
+    return _and(parts)
+
+
+def superinvestor_rows(d: Dict[str, Any], key: str) -> List[Dict[str, Any]]:
+    """The list's rows (SI_FREE fields only) of the names tracked investor `key` files under, each with its place on the list by value today: `rank` of
+    the `of` names, and `kindRank` of the `kindOf` people (or companies and funds). The order is the list's own (superinvestors.summary)."""
+    marks, invs = d.get("trackedNames") or {}, d.get("investors") or {}
+    order = [x for x in sorted(invs.values(), key=lambda x: (-(_num(x.get("valueCr")) or 0), str(x.get("name")))) if _num(x.get("valueCr"))]
+    place = {x.get("key"): i + 1 for i, x in enumerate(order)}
+    kind_place: Dict[Any, int] = {}
+    counted: Dict[Any, int] = {}
+    for x in order:
+        counted[x.get("kind")] = counted.get(x.get("kind"), 0) + 1
+        kind_place[x.get("key")] = counted[x.get("kind")]
+    kinds: Dict[Any, int] = {}
+    for x in invs.values():
+        kinds[x.get("kind")] = kinds.get(x.get("kind"), 0) + 1
+    out = []
+    for fk, m in marks.items():
+        x = invs.get(fk)
+        if (m or {}).get("key") == key and isinstance(x, dict):
+            out.append({**{k: x.get(k) for k in SI_FREE}, "rank": place.get(x.get("key")), "of": len(invs), "kindRank": kind_place.get(x.get("key")),
+                        "kindOf": kinds.get(x.get("kind"))})
+    return out
+
+
+def superinvestor_names(name: str, rows: Optional[List[Dict[str, Any]]], prices_at: Any) -> Tuple[str, Tuple[str, ...]]:
+    """Task #665 part 9: what the list open to everyone (/api/superinvestors, the All named holders tab) says about each name a tracked investor files under:
+    the name as the filings write it, person or company, the companies named, their value, its place on the list by value, the year's changes and the
+    largest stakes by value. Only those fields (SI_FREE and the place); never the Gold portfolio, its sectors, its moves or the grouped totals. `rows`
+    None: no stored copy, nothing said."""
+    if rows is None:
+        return "", ()
+    day = say_day(_day(prices_at))
+    if not rows:
+        return (f"<p>None of the names {_e(name)} files under is named in two or more companies in the stored filings, so the list of named holders, "
+                "open to everyone, has no row for them yet.</p>"), ()
+    used: List[str] = []
+    items = []
+    for r in sorted(rows, key=lambda x: (-(_num(x.get("valueCr")) or 0), str(x.get("name")))):
+        n, v = r.get("companies"), _num(r.get("valueCr"))
+        bits = f"“{_e(r.get('name'))}”" + (f" ({SI_KIND[r['kind']]})" if r.get("kind") in SI_KIND else "")
+        if isinstance(n, int) and n:
+            bits += f": named with 1% or more in {n} listed {'company' if n == 1 else 'companies'}"
+            bits += (f", worth ₹{inr(v)} crore at the prices of {day}." if v and day else ", with no market value for the stakes today." if v is None else ".")
+        else:
+            bits += "."
+        if r.get("valueNote"):
+            bits += " " + _e(str(r["valueNote"]).strip())
+        rank, of, krank, kof = (r.get(x) for x in ("rank", "of", "kindRank", "kindOf"))
+        if all(isinstance(x, int) and x > 0 for x in (rank, of)):
+            bits += f" By the value of its stakes today it is {_nth(rank)} of the {inr(of)} names on the list"
+            bits += (f", and {_nth(krank)} of the {inr(kof)} {'people' if r['kind'] == 'person' else 'companies and funds'}." if r.get("kind") in SI_KIND
+                     and all(isinstance(x, int) and x > 0 for x in (krank, kof)) else ".")
+        ch = _si_changes(r.get("changes"))
+        bits += f" The year's changes under this name: {ch}." if ch else " No changes in the year under this name."
+        top = []
+        for t in (r.get("top") or [])[:3]:
+            sym = str(t.get("symbol") or "")
+            if not re.fullmatch(r"[A-Z0-9&_.-]{1,20}", sym):
+                continue
+            w = _num(t.get("weightPct"))
+            u = f"/stocks/{sym}"
+            top.append(f'<a href="{_e(u)}">{_e(short_name(str(t.get("name") or sym)))}</a>' + (f" ({w:.0f}% of the value)" if w is not None else ""))
+            used.append(u)
+        if top:
+            bits += " The largest by value: " + _and(top) + "."
+            if isinstance(n, int) and n > len(top):
+                rest = n - len(top)
+                bits += (" The other company named under this name, with the stake in it, is in the full portfolio, part of Gold." if rest == 1 else
+                         f" The other {rest} companies named under this name, with the stake in each, are in the full portfolio, part of Gold.")
+        items.append(f"<li>{bits}</li>")
+    many = len(rows) > 1
+    own = (f"<p>The list of named holders, open to everyone, marks {len(rows) if many else 'one'} {'names' if many else 'name'} as {_e(name)}'s, "
+           f"as the filings write {'them' if many else 'it'}:</p><ul>" + "".join(items) + "</ul>")
+    terms = [t for t in SI_TERMS if t in TERMS]
+    if terms:
+        own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
+        used += [f"/glossary/{t}" for t in terms]
+    return own, tuple(dict.fromkeys(used))
+
+
 def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name: bool = False, facts: Optional[Dict[str, Any]] = None) -> Rendered:
     """A superinvestor's page. A tracked investor (/superinvestors/<key>, chosen by FinLit's editors) is open to search: the head names the investor and what
     the page shows, never a holding. A filed name as written (/superinvestors/name/<key>, or an older /superinvestors/<key>) stays out of search.
     `facts`: the free list's own figures for the filed name of the same key (companies, valueCr, asOf, pricesAt), the ones a visitor below Gold sees on the
-    page; never the Gold-only figures of the investor's grouped names."""
+    page; never the Gold-only figures of the investor's grouped names. `facts["names"]`: the list's rows (SI_FREE fields only) of the names the investor
+    files under, said one by one (task #665 part 9)."""
     path = f"superinvestors/{'name/' if by_name else ''}{key}"
     f = facts or {}
     n, v, day = f.get("companies"), _num(f.get("valueCr")), _day(f.get("pricesAt"))
@@ -1624,7 +1853,8 @@ def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name:
              "Companies name every holder of 1% or more in their quarterly shareholding filings; smaller stakes and the prices paid are not in the filings. "
              "The full portfolio, its sectors and the year's changes are for Gold members.", "Describes public filings; not a recommendation. Information only, not investment advice."]
     ld = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "ProfilePage", "url": f"{base}/{path}", "name": title, "mainEntity": {"@type": "Person", "name": name}}]
-    return Rendered(200, _head(base, path, title, desc, True, ld, "profile"), _body(f"{name}: portfolio", paras, NAV, path), "index", title)
+    own, used = superinvestor_names(name, f.get("names"), f.get("pricesAt"))
+    return Rendered(200, _head(base, path, title, desc, True, ld, "profile"), _body(f"{name}: portfolio", paras, NAV, path, lead=own, lead_links=used), "index", title)
 
 
 def render_timeline(base: str, symbol: str, name: str) -> Rendered:

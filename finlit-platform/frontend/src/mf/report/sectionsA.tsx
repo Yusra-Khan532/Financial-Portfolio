@@ -11,6 +11,11 @@ import { AreaChart, Swatch, WeeklyChart, type Series } from "./charts";
 import { fact, type Report } from "./data";
 import { figures } from "./FundReport";
 import { BAND_COLOR, Dd, Fig, HBar, Lead, LockIcon, Ring, Seg, labelBadge, labelCls, tip } from "./ui";
+import { fundBadgeParts } from "../../components/ScoreBadge";
+
+/** Task #660 L (SW-15): the score reads as the badge reads it everywhere else on the site, a whole number ("59", "59 out of 100"), not "58.9";
+ *  changes ("rose 0.4 points") and the parts' points keep their decimal. */
+const whole = (v: number, label?: string | null) => String(fundBadgeParts(v, label).n);
 
 const metric = (r: Report, id: string): ScoreMetric | null => (r.score && !r.score.locked ? r.score.metrics?.find((m) => m.id === id && m.state !== "N" && m.state !== "F") ?? null : null);
 const shown = (r: Report) => !!r.score && !r.score.locked && r.score.final != null;
@@ -25,7 +30,7 @@ export function peekScore(r: Report) {
   if (!s) return r.scoreLoading ? "" : "Not available right now";
   if (s.locked) return "Part of the Gold plan";
   if (s.final == null) return "Not scored";
-  return `${s.final.toFixed(1)}, ${s.label}${s.rank ? `, ${ordinal(s.rank.rank)} of ${s.rank.of}` : ""}`;
+  return `${whole(s.final, s.label)}, ${s.label}${s.rank ? `, ${ordinal(s.rank.rank)} of ${s.rank.of}` : ""}`;
 }
 export function peekTrend(r: Report) {
   if (r.score?.locked) return "Part of the Gold plan";
@@ -84,7 +89,7 @@ export function ScoreSec({ r }: { r: Report }) {
   const plan = s.rank?.plan || s.fundPlan || r.d.plan;
   const lifts = s.reasons?.strengths || [], watches = s.reasons?.watchouts || [];
   return (<>
-    <Lead t={lead} sub={<>{s.final.toFixed(1)} out of 100 is {s.label}.{med?.final != null ? ` It sits ${s.final >= med.final ? "above" : "below"} the category median of ${med.final.toFixed(1)}.` : ""}</>} />
+    <Lead t={lead} sub={<>{whole(s.final, s.label)} out of 100 is {s.label}.{med?.final != null ? ` It sits ${+whole(s.final, s.label) === +whole(med.final) ? "level with" : s.final >= med.final ? "above" : "below"} the category median of ${whole(med.final)}.` : ""}</>} />
     {s.inherited && <p className="msr-note" style={{ marginBottom: 16 }}><span>The score of the Growth option of the same fund and plan: {s.inherited.why}{s.inherited.code ? <> <Link to={`/funds/${s.inherited.code}`}>{s.inherited.name}</Link></> : null}</span></p>}
     <div className="msr-score-grid">
       <div className="msr-ringbox"><Ring score={s.final} label={s.label} size={176} stroke={13} color={color} /><span className={"msr-badge big " + labelBadge(s.label)}>{s.label}</span>
@@ -102,12 +107,12 @@ export function ScoreSec({ r }: { r: Report }) {
         })}
       </div>
     </div>
-    <div className="msr-scale" aria-label={`Score scale: this fund ${s.final.toFixed(1)}${med?.final != null ? `, category median ${med.final.toFixed(1)}` : ""}`}>
-      <div className="msr-bands">{SCORE_BANDS.map(([n, a, b]) => <span key={n} style={{ width: `${b - a}%`, background: BAND_COLOR[n] }} {...tip(n, `Score range\t${a} to ${b}`, n === s.label ? `This fund: ${s.final!.toFixed(1)}` : null)} />)}</div>
+    <div className="msr-scale" aria-label={`Score scale: this fund ${whole(s.final, s.label)}${med?.final != null ? `, category median ${whole(med.final)}` : ""}`}>
+      <div className="msr-bands">{SCORE_BANDS.map(([n, a, b]) => <span key={n} style={{ width: `${b - a}%`, background: BAND_COLOR[n] }} {...tip(n, `Score range\t${a} to ${b}`, n === s.label ? `This fund: ${whole(s.final!, s.label)}` : null)} />)}</div>
       {/* task #660 (31-d2): the band names sit in their own row under the bar, on the page background (not inside the coloured band) */}
       <div className="msr-bandl" aria-hidden="true">{SCORE_BANDS.map(([n, a, b]) => <span key={n} style={{ width: `${b - a}%` }}>{n}</span>)}</div>
-      {med?.final != null && <span className="msr-mk med" style={{ left: `${med.final}%` }}>Median {med.final.toFixed(1)}</span>}
-      <span className="msr-mk me" style={{ left: `${s.final}%`, ...(s.final > 85 ? { transform: "translateX(-100%)", textAlign: "right" } : {}) }}>This fund {s.final.toFixed(1)}</span>
+      {med?.final != null && <span className="msr-mk med" style={{ left: `${med.final}%` }}>Median {whole(med.final)}</span>}
+      <span className="msr-mk me" style={{ left: `${s.final}%`, ...(s.final > 85 ? { transform: "translateX(-100%)", textAlign: "right" } : {}) }}>This fund {whole(s.final, s.label)}</span>
     </div>
     <div className="msr-g2 msr-mt">
       <div><h3 className="msr-h3">What lifts it</h3>{lifts.length ? lifts.slice(0, 3).map((x) => <Dd key={x.id} kind="msr-pt" title={<><span className="msr-ic" aria-hidden="true">✓</span>{x.label}</>}>{x.text}</Dd>) : <p className="msr-tiny">No single measure stands out above the typical fund of this group.</p>}</div>
@@ -116,7 +121,7 @@ export function ScoreSec({ r }: { r: Report }) {
     {med && <Dd title="Each part against the category median" sum="4 parts">
       <div className="msr-tablewrap"><table><thead><tr><th>Part</th><th className="r">This fund</th><th>Reads</th><th>Category median reads</th></tr></thead>
         <tbody>{s.pillars.map((p) => <tr key={p.key}><td><b>{p.name}</b></td><td className="r"><b>{p.points != null ? p.points.toFixed(1) : "—"}</b></td><td>{p.reading || "Not scored"}</td><td>{med[p.key] || "—"}</td></tr>)}</tbody></table></div>
-      <p className="msr-tiny msr-mt12">Median of {med.n} {med.categoryLabel || "similar"} funds, {med.plan} plan{med.final != null ? `; median score ${med.final.toFixed(1)}` : ""}.</p>
+      <p className="msr-tiny msr-mt12">Median of {med.n} {med.categoryLabel || "similar"} funds, {med.plan} plan{med.final != null ? `; median score ${whole(med.final)}` : ""}.</p>
     </Dd>}
     <Dd title="How this score is measured" sum={s.peers?.n ? `${s.peers.n} similar funds` : undefined}>
       <p className="msr-small msr-muted">Compared with {s.peers?.n ? `${s.peers.n} ` : ""}{s.peers?.text || "similar funds"}: Direct with Direct, Regular with Regular.
@@ -154,22 +159,22 @@ export function TrendSec({ r }: { r: Report }) {
   const delta = (last.final ?? 0) - (first.final ?? 0);
   const big = c?.pillar ? `${c.pillar.name} moved most since ${dateIN(c.since, { day: "numeric", month: "short" })} (${c.pillar.direction}).` : "";
   return (<>
-    <Lead t={`The score ${delta > 0 ? "rose" : delta < 0 ? "slipped" : "held at"} ${delta ? nf(Math.abs(delta), 1) + " points" : last.final!.toFixed(1)} since ${dateIN(first.date, { day: "numeric", month: "long" })}.`}
+    <Lead t={`The score ${delta > 0 ? "rose" : delta < 0 ? "slipped" : "held at"} ${delta ? nf(Math.abs(delta), 1) + " points" : whole(last.final!, last.label)} since ${dateIN(first.date, { day: "numeric", month: "long" })}.`}
       sub={<>{first.label !== last.label ? `The label moved from ${first.label} to ${last.label}. ` : `The label stayed ${last.label}. `}{big}</>} />
     <div className="msr-figs">
-      <Fig label={`Score since ${dateIN(first.date, { day: "numeric", month: "short" })}`} value={ptsS(delta, 1)} sub={`${first.final!.toFixed(1)} to ${last.final!.toFixed(1)}`} cls={"msr-" + (toneOf(delta) || "muted")} />
+      <Fig label={`Score since ${dateIN(first.date, { day: "numeric", month: "short" })}`} value={ptsS(delta, 1)} sub={`${whole(first.final!, first.label)} to ${whole(last.final!, last.label)}`} cls={"msr-" + (toneOf(delta) || "muted")} />
       <Fig label="Label today" value={last.label} sub={first.label !== last.label ? `was ${first.label}` : "unchanged"} cls={labelCls(last.label)} />
       <Fig label={last.rankOf ? `Rank of ${last.rankOf}` : "Rank"} value={last.rank ? ordinal(last.rank) : null} why="Not ranked that week." sub={first.rank ? `was ${ordinal(first.rank)}` : ""} />
     </div>
     <div className="msr-legend">{all.map((s) => {
       const k = s.vals.length - 1, v = s.vals[k];
-      return <button type="button" key={s.key} className="msr-lg" aria-pressed={!off.has(s.key)} onClick={() => setOff((o) => { const n = new Set(o); if (n.has(s.key)) n.delete(s.key); else n.add(s.key); return n; })}><Swatch s={s} /><span>{s.name}</span><b>{v == null ? "—" : v.toFixed(1)}</b></button>;
+      return <button type="button" key={s.key} className="msr-lg" aria-pressed={!off.has(s.key)} onClick={() => setOff((o) => { const n = new Set(o); if (n.has(s.key)) n.delete(s.key); else n.add(s.key); return n; })}><Swatch s={s} /><span>{s.name}</span><b>{v == null ? "—" : s.total ? whole(v, last.label) : v.toFixed(1)}</b></button>;
     })}</div>
     <p className="msr-tiny">{hasParts ? "Solid line is the total score. Dotted lines are the four parts. Tap a name to hide or show its line." : "The total score, week by week. The four parts' weekly figures are not in the stored history yet, so only the total is drawn."} Only stored weeks are drawn.</p>
-    <WeeklyChart weeks={P.map((p) => p.date)} series={vis} aria={`Weekly Mutual Fund Score from ${dateIN(first.date)} to ${dateIN(last.date)}: ${first.final!.toFixed(1)} to ${last.final!.toFixed(1)}`} />
+    <WeeklyChart weeks={P.map((p) => p.date)} series={vis} aria={`Weekly Mutual Fund Score from ${dateIN(first.date)} to ${dateIN(last.date)}: ${whole(first.final!, first.label)} to ${whole(last.final!, last.label)}`} />
     <Dd title="Week-by-week numbers" sum={`${P.length} weeks`}>
       <div className="msr-tablewrap"><table style={{ minWidth: 420 }}><thead><tr><th>Week</th><th className="r">Total</th><th>Label</th><th className="r">Rank</th>{PART_SERIES.map((x) => <th key={x.key} className="r">{x.name}</th>)}</tr></thead>
-        <tbody>{[...P].reverse().map((p) => <tr key={p.date}><td>{dateIN(p.date)}</td><td className="r"><b>{p.final!.toFixed(1)}</b></td><td>{p.label}</td><td className="r">{p.rank ? `${p.rank} of ${p.rankOf}` : "—"}</td>
+        <tbody>{[...P].reverse().map((p) => <tr key={p.date}><td>{dateIN(p.date)}</td><td className="r"><b>{whole(p.final!, p.label)}</b></td><td>{p.label}</td><td className="r">{p.rank ? `${p.rank} of ${p.rankOf}` : "—"}</td>
           {PART_SERIES.map((x) => <td key={x.key} className="r">{p.pillarScores?.[x.key] != null ? p.pillarScores[x.key]!.toFixed(1) : p.pillars?.[x.key] || "—"}</td>)}</tr>)}</tbody></table></div>
       <p className="msr-tiny msr-mt12">{h.count ?? P.length} weekly runs stored{h.firstDate ? ` since ${dateIN(h.firstDate)}` : ""}. Every figure is a stored run; none is estimated.</p>
     </Dd>

@@ -19,7 +19,7 @@ const sg = (n, d = 0, u = "") => (n > 0 ? "+" : n < 0 ? MINUS : "") + inr(Math.a
 const pc = (n, d = 1) => sg(n, d, "%");
 const tickPct = (t) => (t < 0 ? MINUS : "") + Math.abs(t) + "%";   // task #660 K: an axis step keeps its own decimals (2.5) and takes the minus sign
 const kcr = (n) => (n < 0 ? MINUS : "") + "₹" + (Math.abs(n) >= 1000 ? (Math.abs(n) / 1000).toFixed(1) + "k" : Math.round(Math.abs(n))) + " Cr";
-const lcr = (n, d = 2) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " lakh Cr";
+const lcr = (n, d = 2) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " L Cr";   // task #660 L (SW-15): the site's lakh-crore form (lib/format cr)
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 const NA = "—";   // task #624 MF-36: the site's one mark for a missing figure (was the letters n/a)
 const SHAPE = ["circle", "square", "triangle"];

@@ -13,6 +13,10 @@ import { OtherHoldings } from "./OtherHoldings";
 import { fact, type Report } from "./data";
 import { figures } from "./FundReport";
 import { Dd, GoldLock, HBar, Lead, Fig, Seg, labelCls, tip } from "./ui";
+import { fundBadgeParts } from "../../components/ScoreBadge";
+
+/** Task #660 L (SW-15): a fund's score as the badge shows it everywhere else, a whole number, not "58.9". */
+const whole = (v: number, label?: string | null) => String(fundBadgeParts(v, label).n);
 import { DiscDrop } from "../../components/DiscDrop";
 
 /** The fund house as the disclosure names it ("PPFAS Mutual Fund, monthly portfolio disclosure" → "PPFAS Mutual Fund"). */
@@ -197,9 +201,9 @@ export function CompareSec({ r }: { r: Report }) {
   const show = focus || (narrow ? "amc" : null), wide = !!focus && !narrow;
   const g = same.find((x) => x.name.startsWith("Regular")), dg = same.find((x) => x.name.startsWith("Direct"));
   const toggle = (code: number) => setAdded((a) => (a.includes(code) ? a.filter((x) => x !== code) : a.length >= 3 ? a : [...a, code]));
-  const scTxt = (x: Item) => (x.locked ? "Gold plan, not shown here" : x.sc == null ? "not scored" : `${x.sc.toFixed(1)}, ${x.scLabel}`);
+  const scTxt = (x: Item) => (x.locked ? "Gold plan, not shown here" : x.sc == null ? "not scored" : `${whole(x.sc, x.scLabel)}, ${x.scLabel}`);
 
-  const scoreCell = (x: Item) => (x.locked ? <GoldLock /> : x.sc == null ? <span className="msr-muted">—</span> : <span className="msr-score"><b>{x.sc.toFixed(1)}</b><small className={labelCls(x.scLabel)}>{x.scLabel}</small></span>);
+  const scoreCell = (x: Item) => (x.locked ? <GoldLock /> : x.sc == null ? <span className="msr-muted">—</span> : <span className="msr-score"><b>{whole(x.sc, x.scLabel)}</b><small className={labelCls(x.scLabel)}>{x.scLabel}</small></span>);
   const ret = (x: Item, k: "r1" | "r3", ref: Item | null) => {
     const v = x[k];
     if (v == null) return <span className="msr-muted">—</span>;
@@ -261,7 +265,7 @@ export function CompareSec({ r }: { r: Report }) {
       <div key={x.key} className={"msr-bar" + (x.me ? " me" : "")} tabIndex={0} {...tip(`${x.name}, ${x.sub}`, k === "sc" ? `Mutual Fund Score\t${scTxt(x)}` : `${t}\t${x[k] == null ? "not worked out" : pctS(x[k])}`)}>
         <span className="l"><b>{fam.some((y) => y.code === x.code) ? "This fund" : x.name}</b><small>{fam.some((y) => y.code === x.code) ? x.name : planOf(x.code)}</small></span>
         <span className="t">{x[k] != null && !(k === "sc" && x.locked) && <u className={(x[k] as number) < 0 ? "neg" : ""} style={{ width: `${Math.max(3, (Math.abs(x[k] as number) / max) * 100)}%` }} />}</span>
-        <span className="v">{k === "sc" ? (x.locked ? <GoldLock /> : x.sc == null ? <span className="msr-muted">—</span> : <b>{x.sc.toFixed(1)}</b>) : x[k] == null ? <span className="msr-muted">—</span> : <b>{pctS(x[k])}</b>}</span>
+        <span className="v">{k === "sc" ? (x.locked ? <GoldLock /> : x.sc == null ? <span className="msr-muted">—</span> : <b>{whole(x.sc, x.scLabel)}</b>) : x[k] == null ? <span className="msr-muted">—</span> : <b>{pctS(x[k])}</b>}</span>
       </div>))}</div>);
   return (<>
     <Lead t="Same fund house or another? Compare returns and the Mutual Fund Score." sub="Returns are for Growth options. Direct is compared with Direct, Regular with Regular." />

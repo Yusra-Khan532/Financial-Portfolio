@@ -24,7 +24,7 @@ describe("sign and rounding of operating cash flow / profit", () => {
     expect(r.cumulative).toMatchObject({ cfo: -610, profit: 2351 });
     expect(Math.round(r.cumulative!.ratio! * 100)).toBe(-26);
     const f = r.findings.join(" ");
-    expect(f).toContain("Operating cash flow was negative over the 5 years: −₹610 crore against ₹2,351 crore of profit (−26% of profit)");
+    expect(f).toContain("Operating cash flow was negative over the 5 years: −₹610 Cr against ₹2,351 Cr of profit (−26% of profit)");
     expect(f).not.toMatch(/turned -26%/);
   });
   it("the row, the gap count and the tile use the corrected values", async () => {

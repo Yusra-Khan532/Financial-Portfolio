@@ -42,7 +42,7 @@ describe("plFlags details", () => {
     const [f] = plFlags(A([100, 101], [-5, 4]));
     expect(f.case).toBe(5);
     expect(f.profitGrowth).toBeNull();
-    expect(f.text).toContain("turned from a loss of ₹5 crore to a profit of ₹4 crore");
+    expect(f.text).toContain("turned from a loss of ₹5 Cr to a profit of ₹4 Cr");
   });
   it("case 7 highlights net and operating profit", () => {
     const [f] = plFlags(A([100, 110], [10, 12], [20, 18]));

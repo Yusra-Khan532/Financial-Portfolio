@@ -41,5 +41,9 @@ export function displayName(raw: string | null | undefined): string {
     if (MIXED[up]) return MIXED[up];
     return ABBREV.has(up) && /^\p{Lu}\p{Ll}+$/u.test(w) && !KEEP_IN_MIXED.test(w) ? up : w;
   }).join(" ");
-  return nameCase(out);
+  return ltdName(nameCase(out));
 }
+
+/** Task #660 L (SW-15, "'Ltd' vs 'Limited'"): a company name ends in "Ltd", as the exchange lists it ("Reliance Industries Ltd"), also when the
+ *  source (an IPO filing, an AMFI holdings file) wrote "Limited" or "Ltd.". Only the end of a name: words inside it and quoted filing text stay as filed. */
+export const ltdName = (name: string): string => name.replace(/\s+(Limited|Ltd\.)$/i, " Ltd");

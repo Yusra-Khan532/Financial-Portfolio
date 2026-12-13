@@ -167,7 +167,7 @@ export function rupees(v: number | null | undefined, paise = false): string {
 }
 export const pct1 = (v: number | null | undefined, signed = false) => (v == null ? "—" : (v < 0 ? "−" : signed && v > 0 ? "+" : "") + Math.abs(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%");
 /** Fund size in rupees crore with Indian grouping: 12345 -> "₹12,345 cr". */
-export const crores = (v: number | null | undefined) => (v == null ? "—" : "₹" + v.toLocaleString("en-IN", { maximumFractionDigits: v >= 100 ? 0 : 1 }) + " cr");
+export const crores = (v: number | null | undefined) => (v == null ? "—" : "₹" + v.toLocaleString("en-IN", { maximumFractionDigits: v >= 100 ? 0 : 1 }) + " Cr");
 export const gainTone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "up" : "dn");
 
 

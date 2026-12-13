@@ -3,7 +3,7 @@
 import type { FeedItem } from "./feed";
 import type { WidgetPref } from "./prefs";
 import type { IndexRow } from "./indices";
-import { displayName } from "./displayName";
+import { displayName, ltdName } from "./displayName";
 import type { Row } from "./screener";
 import { MAX_MOVE, largest } from "./markets";
 import { dateFormat } from "./format";
@@ -158,7 +158,7 @@ export function shortDay(iso: string, today: string): string {
 // ---------------------------------------------------------------------------------------------------------------- IPOs
 /** "Opens Soon Ltd" cleaned to title case: a name in capitals ("ANTALA INDUSTRIES LTD") becomes "Antala Industries Ltd"; mixed-case names are left alone. */
 export function titleCase(name: string): string {
-  return name !== name.toUpperCase() ? name : displayName(name);   // task #542 (item 12): the one display helper
+  return name !== name.toUpperCase() ? ltdName(name) : displayName(name);   // task #542 (item 12): the one display helper; task #660 L (SW-15): "Ltd" at the end
 }
 
 

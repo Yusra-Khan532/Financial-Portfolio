@@ -123,7 +123,7 @@ const pctPos = (m: Move | null) => (m && m.prev > 0 ? m.pct : null);
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const pc = (v: number) => `${r1(Math.abs(v)).toFixed(1)}%`;
-const crore = (v: number) => "₹" + Math.round(Math.abs(v)).toLocaleString("en-IN") + " crore";
+const crore = (v: number) => "₹" + Math.round(Math.abs(v)).toLocaleString("en-IN") + " Cr";
 const verb = (m: Move) => (m.dir > 0 ? "rose" : m.dir < 0 ? "fell" : "was flat");
 const money = (v: number) => (v < 0 ? "a loss of " : "a profit of ") + crore(v);
 

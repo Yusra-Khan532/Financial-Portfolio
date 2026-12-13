@@ -79,8 +79,8 @@ describe("the section's words (lib/fdNews)", () => {
     expect(reported(lines, TODAY).map((l) => l.symbol)).toEqual(["D", "A"]);
   });
   it("IPOs: board, price band and size; Closes today / tomorrow stand out; × subscribed; next week's count", () => {
-    expect(ipoLine(IPOS[0])).toBe("Mainboard · ₹120 to ₹127 · ₹733 cr");
-    expect(ipoLine(IPOS[1])).toBe("SME · ₹169 to ₹178 · ₹72 cr");
+    expect(ipoLine(IPOS[0])).toBe("Mainboard · ₹120 to ₹127 · ₹733 Cr");
+    expect(ipoLine(IPOS[1])).toBe("SME · ₹169 to ₹178 · ₹72 Cr");
     expect(ipoLine({ kind: "mainboard", priceLow: null, priceHigh: null, issueSizeCr: null })).toBe("Mainboard · Price band not out yet");
     expect(closesPill("2026-12-08", TODAY)).toEqual({ label: "Closes today", hot: true });
     expect(closesPill("2026-12-09", TODAY)).toEqual({ label: "Closes tomorrow", hot: true });
@@ -156,8 +156,8 @@ describe("News, results and IPOs (README, qa)", () => {
   it("IPO open now (the site says IPO, never IPOs: task #544): board, band, size, Closes today/tomorrow, × subscribed, 2 more open next week; never a grey-market premium", async () => {
     draw("mine");
     const p = panel("IPO open now");
-    await within(p).findByText("Atomberg Technologies Limited");
-    expect(within(p).getByText("Mainboard · ₹120 to ₹127 · ₹733 cr")).toBeTruthy();
+    await within(p).findByText("Atomberg Technologies Ltd");
+    expect(within(p).getByText("Mainboard · ₹120 to ₹127 · ₹733 Cr")).toBeTruthy();
     expect(within(p).getByText("Closes today").className).toMatch(/fd-hot/);
     expect(within(p).getByText("Closes tomorrow").className).toMatch(/fd-hot/);
     expect(within(p).getByText("Closes 12 Dec").className).not.toMatch(/fd-hot/);
