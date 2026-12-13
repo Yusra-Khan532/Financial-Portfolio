@@ -77,4 +77,13 @@ describe("Console > Storage", () => {
   it("formats sizes", () => {
     expect(bytes(40 * GB)).toBe("40.0 GB"); expect(bytes(2.5 * GB)).toBe("2.50 GB"); expect(bytes(600 * MB)).toBe("600 MB"); expect(bytes(5 * MB)).toBe("5.0 MB"); expect(bytes(null)).toBe("—");
   });
+  it("keeps the disk and says why when the database sizes did not answer in time (13 Dec 2026)", async () => {
+    const r = base();
+    r.database = { ...r.database, bytes: null, why: "The database sizes did not answer in time.", tables: [], groups: [], hypertables: [], tableCount: 0 };
+    REPORT = r; open();
+    await screen.findByRole("heading", { name: "Server disk" });
+    expect(screen.getByRole("heading", { name: "Inside the database" })).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain("did not answer in time");
+    expect(document.body.textContent).not.toContain("in 0 tables");
+  });
 });

@@ -12,6 +12,7 @@ the same line as the jobs status) and before the disk is full. Reading the page 
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import re
@@ -33,6 +34,11 @@ FOLDERS: Tuple[Tuple[str, str], ...] = (("NSE daily files", "/data/nse"), ("Sect
 KEEP_DAYS = 400
 TOP = 40
 GROWTH_WINDOW = 30           # days of readings the growth is worked out from
+# Console > Storage reads the size of every table and TimescaleDB's chunk details. On the busy 2-CPU server that can pass the website's 10 s
+# statement limit (store.WEB_COMMAND_TIMEOUT_S, 11 Dec 2026): asyncpg cancelled the query, sometimes closed the connection, the next query failed
+# and the whole page showed "The storage figures could not be read" (13 Dec 2026). This admin-only page gives each of its catalog reads 45 s, on
+# its own connection, and a part that still fails is said on the page instead of blanking it.
+CATALOG_TIMEOUT_S = 45.0
 
 # Plain-word groups for the tables, checked in order (the first that matches wins). Logs first, so "macro_run_log" is a log and not "Other".
 GROUPS: Tuple[Tuple[str, str], ...] = (
@@ -124,24 +130,48 @@ FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace LEFT JOIN pg_stat_
 WHERE c.relkind IN ('r', 'p') AND n.nspname = 'public'
 ORDER BY pg_total_relation_size(c.oid) DESC"""
 HYPER_SQL = """
-SELECT h.hypertable_name AS name, d.table_bytes, d.index_bytes, d.toast_bytes, d.total_bytes,
-       (SELECT count(*) FROM timescaledb_information.chunks k WHERE k.hypertable_name = h.hypertable_name) AS chunks,
-       (SELECT count(*) FROM timescaledb_information.chunks k WHERE k.hypertable_name = h.hypertable_name AND k.is_compressed) AS compressed
+SELECT h.hypertable_name AS name, d.table_bytes, d.index_bytes, d.toast_bytes, d.total_bytes
 FROM timescaledb_information.hypertables h, LATERAL hypertable_detailed_size(format('%I.%I', h.hypertable_schema, h.hypertable_name)::regclass) d"""
+# one pass over the chunks view for every hypertable (it was read twice per hypertable before)
+CHUNKS_SQL = """
+SELECT hypertable_name AS name, count(*) AS chunks, count(*) FILTER (WHERE is_compressed) AS compressed
+FROM timescaledb_information.chunks GROUP BY hypertable_name"""
+
+def _no_db(why: str) -> Dict[str, Any]:
+    """The database part when it could not be read: the same shape, empty, with the reason (the rest of the page still shows)."""
+    return {"bytes": None, "walBytes": None, "why": why, "tables": [], "tableCount": 0, "otherTables": 0, "otherTablesBytes": 0, "groups": [],
+            "systemBytes": None, "deadRows": 0, "hypertables": []}
 
 
-async def _db(conn) -> Dict[str, Any]:
-    out: Dict[str, Any] = {"bytes": await conn.fetchval(DB_SQL)}
+async def _hyper(pool) -> Dict[str, Dict[str, Any]]:
+    """TimescaleDB's own figures per hypertable, on a connection of its own; {} when there is no TimescaleDB or it does not answer in time."""
     try:
-        out["walBytes"] = int(await conn.fetchval(WAL_SQL))
-    except Exception:   # the role may not read the log folder: the page says so
-        out["walBytes"], out["walWhy"] = None, "Not readable by the app's database role."
-    tables = [dict(r) for r in await conn.fetch(TABLES_SQL)]
-    hyper: Dict[str, Dict[str, Any]] = {}
-    try:
-        hyper = {r["name"]: dict(r) for r in await conn.fetch(HYPER_SQL)}
-    except Exception:   # no TimescaleDB (a plain Postgres): price_daily is an ordinary table and is counted above
-        hyper = {}
+        async with pool.acquire() as conn:
+            sizes = {r["name"]: dict(r) for r in await conn.fetch(HYPER_SQL, timeout=CATALOG_TIMEOUT_S)}
+            try:
+                counts = {r["name"]: dict(r) for r in await conn.fetch(CHUNKS_SQL, timeout=CATALOG_TIMEOUT_S)}
+            except Exception:
+                log.warning("storage: chunk counts not read", exc_info=True)
+                counts = {}
+    except Exception:   # no TimescaleDB (a plain Postgres): price_daily is an ordinary table and is counted with the others
+        log.info("storage: hypertable sizes not read", exc_info=True)
+        return {}
+    for k, v in sizes.items():
+        c = counts.get(k) or {}
+        v["chunks"], v["compressed"] = c.get("chunks"), c.get("compressed")
+    return sizes
+
+
+async def _db(pool) -> Dict[str, Any]:
+    async with pool.acquire() as conn:
+        out: Dict[str, Any] = {"bytes": await conn.fetchval(DB_SQL, timeout=CATALOG_TIMEOUT_S)}
+        try:
+            out["walBytes"] = int(await conn.fetchval(WAL_SQL, timeout=CATALOG_TIMEOUT_S))
+        except Exception:   # the role may not read the log folder: the page says so
+            out["walBytes"], out["walWhy"] = None, "Not readable by the app's database role."
+    async with pool.acquire() as conn:   # a fresh connection: a refused or cancelled WAL read must not take the table sizes with it
+        tables = [dict(r) for r in await conn.fetch(TABLES_SQL, timeout=CATALOG_TIMEOUT_S)]
+    hyper = await _hyper(pool)
     rows = []
     for t in tables:
         h = hyper.get(t["name"])
@@ -159,7 +189,8 @@ async def _db(conn) -> Dict[str, Any]:
     counted = sum(r["total"] or 0 for r in rows)
     out.update(tables=rows[:TOP], tableCount=len(rows), otherTables=max(0, len(rows) - TOP), otherTablesBytes=sum(r["total"] or 0 for r in rows[TOP:]),
                groups=sorted(groups.values(), key=lambda g: -g["bytes"]), systemBytes=max(0, (out["bytes"] or 0) - counted),
-               deadRows=sum(r["dead"] for r in rows), hypertables=[{"name": k, "chunks": v["chunks"], "compressed": v["compressed"]} for k, v in hyper.items()])
+               deadRows=sum(r["dead"] for r in rows),
+               hypertables=[{"name": k, "chunks": v["chunks"], "compressed": v["compressed"]} for k, v in hyper.items() if v.get("chunks") is not None])
     return out
 
 
@@ -176,7 +207,7 @@ async def record(pool, today: Optional[date] = None) -> None:
         d = disk()
         b = backups()
         async with pool.acquire() as conn:
-            dbb = await conn.fetchval(DB_SQL)
+            dbb = await conn.fetchval(DB_SQL, timeout=CATALOG_TIMEOUT_S)
             day = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
             await conn.execute(RECORD_SQL, day, d and d["total"], d and d["used"], dbb, b.get("bytes") if b.get("available") else None)
             await conn.execute("DELETE FROM storage_daily WHERE day < $1", day - timedelta(days=KEEP_DAYS))
@@ -187,19 +218,29 @@ async def record(pool, today: Optional[date] = None) -> None:
 async def report(pool) -> Dict[str, Any]:
     await record(pool)
     d = disk()
-    async with pool.acquire() as conn:
-        db = await _db(conn)
-        hist = [dict(r) for r in await conn.fetch(
-            "SELECT day, disk_total, disk_used, db_bytes, backups_bytes FROM storage_daily ORDER BY day DESC LIMIT $1", GROWTH_WINDOW + 1)][::-1]
+    try:
+        db = await _db(pool)
+    except Exception:
+        log.warning("storage: database sizes not read", exc_info=True)
+        db = _no_db("The database sizes did not answer in time (the server is busy); the disk figures above are live. Open the tab again in a minute.")
+    try:
+        async with pool.acquire() as conn:
+            hist = [dict(r) for r in await conn.fetch(
+                "SELECT day, disk_total, disk_used, db_bytes, backups_bytes FROM storage_daily ORDER BY day DESC LIMIT $1", GROWTH_WINDOW + 1,
+                timeout=CATALOG_TIMEOUT_S)][::-1]
+    except Exception:
+        log.warning("storage: daily readings not read", exc_info=True)
+        hist = []
     b = backups()
-    folders = [{"name": n, "path": p, "bytes": folder_bytes(p)} for n, p in FOLDERS]
+    sizes = await asyncio.gather(*(asyncio.to_thread(folder_bytes, p) for _n, p in FOLDERS))   # off the event loop: other visitors are not held up
+    folders = [{"name": n, "path": p, "bytes": z} for (n, p), z in zip(FOLDERS, sizes)]
     used = d["used"] if d else None
     known = (db["bytes"] or 0) + (b.get("bytes") or 0 if b.get("available") else 0) + sum(f["bytes"] or 0 for f in folders)
     parts = [{"name": "Database", "bytes": db["bytes"]}, {"name": "Database write-ahead log", "bytes": db.get("walBytes")}]
     if b.get("available"):
         parts.append({"name": "Database backups", "bytes": b["bytes"]})
     parts += [{"name": f["name"], "bytes": f["bytes"]} for f in folders if f["bytes"]]
-    if used is not None:
+    if used is not None and db["bytes"] is not None:
         parts.append({"name": "System, Docker images, swap file and logs", "bytes": max(0, used - known - (db.get("walBytes") or 0)),
                       "note": "The rest of the used space. Only the server's own tools can split it further: docker system df, du -xh / --max-depth=1."})
     return {
@@ -213,4 +254,10 @@ async def report(pool) -> Dict[str, Any]:
 
 @admin.get("/storage")
 async def storage(request: Request, ctx: Ctx = Depends(admin_ctx)):
-    return Response(content=jsonx.dumps(await report(request.app.state.store.pool), default=str), media_type="application/json", headers=NO_STORE)
+    try:
+        body = await report(request.app.state.store.pool)
+    except Exception:   # say why on the page instead of a bare 500
+        log.exception("storage report failed")
+        return Response(content=jsonx.dumps({"detail": "The storage figures could not be read just now (the server is busy). Open the tab again in a minute."}),
+                        status_code=503, media_type="application/json", headers=NO_STORE)
+    return Response(content=jsonx.dumps(body, default=str), media_type="application/json", headers=NO_STORE)

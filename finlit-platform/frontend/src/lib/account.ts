@@ -77,7 +77,7 @@ export type StorageReport = {
   at: string; alertPct: number;
   disk: { total: number; used: number; free: number } | null;
   parts: StoragePart[];
-  database: { bytes: number; walBytes: number | null; walWhy?: string; tables: StorageTable[]; tableCount: number; otherTables: number; otherTablesBytes: number;
+  database: { bytes: number | null; walBytes: number | null; walWhy?: string; why?: string; tables: StorageTable[]; tableCount: number; otherTables: number; otherTablesBytes: number;
     groups: { name: string; bytes: number; tables: number }[]; systemBytes: number; deadRows: number; hypertables: { name: string; chunks: number; compressed: number }[] };
   backups: { available: false; why: string } | { available: true; count: number; bytes: number; files: { name: string; bytes: number; at: string }[] };
   folders: { name: string; path: string; bytes: number | null }[];

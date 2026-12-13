@@ -78,6 +78,7 @@ export function StorageAdmin() {
 
       <section className="card acct-c stg">
         <h2>Inside the database</h2>
+        {db.why ? <p className="muted stg-note" role="status">{db.why}</p> : <>
         <p className="muted">{bytes(db.bytes)} in {db.tableCount} tables. "Large values" are long texts and JSON kept apart from the rows; "dead rows" are old versions the database reuses but does not give back to the disk.</p>
         <div className="hstat">{db.groups.map((g) => <div key={g.name}><b>{bytes(g.bytes)}</b><span>{g.name} ({g.tables} tables)</span></div>)}
           <div><b>{bytes(db.systemBytes)}</b><span>Database system and internal tables</span></div></div>
@@ -88,6 +89,7 @@ export function StorageAdmin() {
             <td className="n">{t.live.toLocaleString("en-IN")}</td><td className={"n" + (t.dead > Math.max(10000, t.live * 0.2) ? " stg-warn" : "")}>{t.dead.toLocaleString("en-IN")}</td></tr>)}
             {db.otherTables > 0 && <tr><td colSpan={2} className="muted">{db.otherTables} smaller tables</td><td className="n">{bytes(db.otherTablesBytes)}</td><td colSpan={5} /></tr>}
           </tbody></table></div>
+        </>}
       </section>
 
       {r.backups.available && <section className="card acct-c stg">
