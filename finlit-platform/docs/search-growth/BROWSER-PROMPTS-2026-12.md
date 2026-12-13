@@ -15,14 +15,14 @@
 | P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
 | P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026 (its Site Scan step left for the 21:30–23:00 IST window) | 30 min |
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
-| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 and 2 done 13 Dec 2026 (5 places; Perplexity to Q8). **Resume: Perplexity Q9, then Copilot** | 2–3 h |
+| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 to 3 done 13 Dec 2026 (5 places in full; Perplexity to Q18; Copilot to Q20, both stopped by daily limits). **Resume: Perplexity Q19 (20:00 IST), Copilot Q21 (14 Dec, with personalization off)** | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
-| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). **Next: part A2** (Claude's directory) once task #695 is live; part B after code stage S10 | 30 min |
+| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: connection passed, form filled, **not submitted** (the icon address and self-test 1 failed; tasks #717 and #719). Part B 13 Dec: **upload refused**, no verified developer identity. **Next: part A3** once #717 and #719 are live; part B again after the founder's OpenAI identity check | 30 min |
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
-| P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
-| P11 | Community threads to answer (find only) | Any time | 30 min |
-| P7 | Chrome Web Store listing on the new logo | After code stage S9 | 20 min |
+| P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
+| P11 | Community threads to answer (find only) | Not done 13 Dec 2026: the browser assistant may not open reddit.com, and Quora needs a sign-in. Run by hand, or skip | 30 min |
+| P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
 ---
@@ -430,6 +430,46 @@ PART B: OpenAI's plugin directory (ChatGPT). Same RULES as above. My developer g
 FINAL REPORT (paste-ready): upload accepted yes/no and every message word for word; identities offered and whether verified; the domain check address and the token; fields empty, different or flagged; anything else the form asks for.
 ```
 
+*Part A2 done 13 Dec 2026 (status report, about 17:00 IST): not submitted.*
+- **Connection passed:** "Connect: done (HTTP 200) · Sign-in settings: skipped · Sign-in provider: skipped"; 21 tools, all read-only.
+- **Listing:** slug `finlit` typed, waiting for the founder's "yes". Categories: Financial Services, Data & Analytics.
+- **The icon address was refused:** "Couldn't load an image from this URL. Check the URL and try again." (3 tries), so the default stayed. The file answered 200 (`image/png`, 15,784 bytes), but every FinLit answer carried `Cross-Origin-Resource-Policy: same-site`, so a browser on another site would not draw it (checked in Chromium the same day). Fixed in task #717: logos and icons now answer cross-origin.
+- **Self-test, not ticked:**
+  1. TCS latest quarter: web search only, in 2 new chats; no FinLit tool.
+  2. ITC shareholding: FinLit's tools, plus web search.
+  3. IT companies with debt to equity under 0.1: FinLit's tools only.
+- **The form now has 7 policy statements (not 6),** none ticked yet:
+  1. I have read and understand the MCP Directory developer guidelines.
+  2. My server calls our own first-party APIs (or APIs we legitimately proxy with permission).
+  3. My MCP server does not transfer money, cryptocurrency, or other financial assets on a user's behalf.
+  4. My MCP server does not use AI models to generate images, video, or audio.
+  5. Tool descriptions contain no instructions about model behavior, other tools, or external instruction sources, and no hidden or encoded text.
+  6. My MCP server does not collect conversation data beyond what is needed for its function.
+  7. Public documentation for this MCP server will be live by the publish date.
+- **Statement 5 was not true yet:** two descriptions told the model what to do ("Use this first when you only know a company name.", "Use the code from search_funds."). Self-test 1 went to the web because `get_financials` did not say, in the words of the question, that its quarterly view holds revenue and net profit. Task #719 rewrote the descriptions: each says what its tool returns, names no other tool, and `get_financials` names the latest quarters' revenue and net profit. A test now guards this.
+- **Data handling:** "We own the API"; personal health data No; sponsored content No.
+- **Side finding:** a HEAD request to `/.well-known/mcp.json` answered 404 while GET answered 200 (task #718).
+
+*Part B done 13 Dec 2026 (17:16 IST): refused, nothing submitted.*
+- Uploading `finlit-openai-plugin-1.0.0.zip` ("Create draft from ZIP") showed "Developer identity is unavailable" and "No verified developer identity is available for this organization." Only "Reupload ZIP" was offered; no new draft was made (the empty draft from part A is still there).
+- Settings > Organization > Verifications offers two identities, neither verified: **Individual** (Start) and **Business** (Start). The organization is named "Personal". No ID check was started.
+- The domain check was not reached, so `/.well-known/openai-apps-challenge` still answers 404, as it should until there is a token.
+- **What unblocks it:** the founder completes one of OpenAI's identity checks in person (an ID check; the assistant must not). Business, for the registered company, lets the listing show FinLit Ventures; the organization's name "Personal" can be renamed to FinLit Ventures under Settings > Organization first. Then paste part B again, unchanged.
+
+*Part A3, from 13 Dec 2026, once tasks #717 and #719 are live* (Claude Code checks both live and says so): paste it in the same assistant chat.
+
+```
+PART A3: finish Claude's connector directory. My developer fixed both things part A2 found: the icon address now loads from other sites, and the tool descriptions now only say what each tool returns (the financial statements tool names the latest quarter's revenue and net profit). Same RULES and facts as above.
+1. Open https://claude.ai/directory/manage and the FinLit draft. In Connection, run Connect again for https://finlitventures.com/mcp with no sign-in, so the form reads the new tool descriptions. Record the result line word for word.
+2. Icon: enter https://finlitventures.com/brand/icon-512.png again. If it is still refused, record the message word for word and keep the default.
+3. Self-test: in a NEW Claude chat with the FinLit connector on, run the three prompts again ("What were TCS's revenue and profit in its latest quarter?"; "Show the shareholding pattern of ITC"; "List IT companies with debt to equity under 0.1"). Record one line per prompt: the tools used and the figures' date. If the TCS prompt still uses only web search, run it once more in a new chat with web search turned off (if the chat offers that switch) and record both. Tick "Self-tested" only if each prompt used FinLit's tools.
+4. Slug: "finlit" (yes). Leave the primary contact's name and email for me to check.
+5. Copy the 7 policy statements word for word into your report and tick them only after my "yes".
+6. Review and submit after my "yes".
+
+FINAL REPORT (paste-ready): connection result line; icon accepted yes/no (or the message word for word); the three self-test lines; the 7 policy statements; submitted yes/no and the status shown.
+```
+
 ---
 
 ## P7. Chrome Web Store listing on the new logo
@@ -504,11 +544,17 @@ Afterwards Claude checks step 2 from the stream's own script (`https://www.googl
 
 Where FinLit starts in AI answers. The 60 questions are fixed (`AI-PANEL.md`), so months compare. It can be done over several days; the assistant says where to resume.
 
-*To resume (13 Dec 2026, after part 2: places 1 to 5 done, Perplexity questions 1 to 8; Copilot needs its human check cleared first; Meta AI is skipped):* paste this line first, then the whole prompt below it.
+*To resume (13 Dec 2026, after part 3 at 17:10 IST: places 1 to 5 done; Perplexity Q1 to Q18; Copilot Q1 to Q20; both stopped by their daily limits):* first turn Copilot's personalization off yourself (Copilot > your profile > Settings > Privacy; it showed the panel chats of 27–28 Nov, so earlier chats were shaping its answers). Then paste this line, then the whole prompt below it.
 
 ```
-RESUME: Places 1 to 5 are finished, and Place 6 (Perplexity) questions 1 to 8. Start at Place 6 (Perplexity), question 9 ("Free fundamental analysis tools for Indian stocks"), and add rows from row 340 of the SAME Google Sheet, "FinLit AI panel Dec 2026" (open it from my Google Drive). If Perplexity's free search limit stops you again, write the question you stopped at and go on to Place 7. Place 7 (Microsoft Copilot): I clear its "Verification required" check myself first; if it still asks, stop Copilot and say so. Skip Place 8 (Meta AI). Do not repeat or change the rows already there. Then re-read the sheet's Summary tab; the FINAL REPORT covers all places, the earlier rows included.
+RESUME: Places 1 to 5 are finished, Place 6 (Perplexity) questions 1 to 18, and Place 7 (Microsoft Copilot) questions 1 to 20. Add rows after the last row (from row 370) of the SAME Google Sheet, "FinLit AI panel Dec 2026". Perplexity: start at question 19 ("Mutual fund screener with risk and cost details (India)"), then 20 and X1 to X6. Copilot: I have turned its personalization off; check that its settings show it off and write "personalization off" in Notes of its first new row; start at question 21 ("TCS share price") and go on to X6. Copilot's rows 350 to 369 ran with personalization on; do not change them. If a daily limit stops you again, write the place and question you stopped at. Skip Place 8 (Meta AI). Do not repeat or change the rows already there. When every place is done, go to the FINAL REPORT.
 ```
+
+*Part 3 recorded 13 Dec 2026 (17:10 IST progress report; the counts are in `AI-PANEL.md`):* Perplexity named FinLit first and cited finlitventures.com for Q10 and Q12. Copilot named and cited FinLit only for Q20, and that answer also cited pages about a different company with a similar name ("Finlight Ventures Private Limited").
+
+*Used for part 3 (13 Dec 2026; after part 2: places 1 to 5 done, Perplexity questions 1 to 8; Copilot needs its human check cleared first; Meta AI is skipped):* this was the resume line:
+
+> RESUME: Places 1 to 5 are finished, and Place 6 (Perplexity) questions 1 to 8. Start at Place 6 (Perplexity), question 9 ("Free fundamental analysis tools for Indian stocks"), and add rows from row 340 of the SAME Google Sheet, "FinLit AI panel Dec 2026" (open it from my Google Drive). If Perplexity's free search limit stops you again, write the question you stopped at and go on to Place 7. Place 7 (Microsoft Copilot): I clear its "Verification required" check myself first; if it still asks, stop Copilot and say so. Skip Place 8 (Meta AI). Do not repeat or change the rows already there. Then re-read the sheet's Summary tab; the FINAL REPORT covers all places, the earlier rows included.
 
 *Learned on 13 Dec 2026:* Claude answered Q20 and X2 from a FinLit skill saved in the founder's account, so next month Claude runs with that skill off (or in another account). Gemini's sources are the small chips inside its answers: record their addresses.
 
@@ -633,6 +679,27 @@ RULES: read only. Do not contact anyone, fill in any form, comment, sign up or s
 FINAL REPORT: the sheet tab link, the count of pages that list platforms, and the 10 pages most worth a factual note from the founder (cited often, updated in the last 12 months, has a contact route).
 ```
 
+*Done 13 Dec 2026 (FINAL REPORT):* the "Outreach Dec 2026" tab of the panel sheet, built from the rows up to 369 (Q1–20 and X1). Perplexity Q19, Q20 and X1, and Copilot X1, are still to come: add them when P9 ends.
+- **Left out:** finlitventures.com, Wikipedia, the platforms' own home and tool pages, official data pages, app stores, Coursera, Instagram and one Reddit thread. Comparison articles by Multibagg, Tapetide, Sharpely, Altys and others were kept, marked "competitor platform's own page".
+- **37 of the 40 pages list or compare platforms.** Three could not be opened: an indiatimes.com IPO list, a LinkedIn post and indiaterm.live.
+- **FinLit is named on none of the 40.**
+- **The 10 pages most worth a factual note** (times cited, the date shown, the contact route; no one was contacted):
+
+  | # | Page | Cited | Date shown | Contact route | Kind |
+  |---|---|---|---|---|---|
+  | 1 | myplexus.com, best mutual fund research website | 6 | 27 Oct 2026 | contact page | independent |
+  | 2 | analyticsinsight.net, best websites to track the market | 4 | 12 Dec 2026 | contact page | independent media |
+  | 3 | winvesta.in, fundamental analysis tools 2026 guide | 4 | 2 Feb 2026 | contact page and email | |
+  | 4 | commonmost.com, best mutual fund screener | 2 | 11 Jul 2026 | contact page | independent |
+  | 5 | ifmcinstitute.com, 10 stock analysis websites | 2 | updated 12 Feb 2026 | contact page and form | independent |
+  | 6 | multibagg.ai, 8 best stock research websites | 9 | 9 Dec 2026 | contact page | competitor |
+  | 7 | tapetide.com, best stock research websites | 4 | 25 Oct 2026 | support email | competitor |
+  | 8 | arthneeti.com, best stock screeners | 4 | Oct 2026 | support email | competitor |
+  | 9 | strike.money, Trendlyne alternatives | 3 | 22 Apr 2026 | contact page and email | |
+  | 10 | wealthgamma.com, Value Research alternative | 3 | 10 Sep 2026 | email and the author's LinkedIn | |
+
+  A note to a competitor's own list rarely lands; pages 1 to 5 are the ones to start with. The founder writes each note, a factual one ("FinLit is a free research site for listed Indian companies; it shows X"), never automated.
+
 ---
 
 ## P11. Community threads where people ask for research tools (find only)
@@ -650,6 +717,8 @@ RULES: read only. Do not post, reply, vote, join, follow or sign in anywhere. En
 
 FINAL REPORT: the sheet link and the 10 threads where an honest, disclosed founder reply ("I run FinLit; it does X; information only") fits the community's rules.
 ```
+
+*Not done 13 Dec 2026:* the browser assistant may not open reddit.com or old.reddit.com, and its web search refuses reddit.com. Quora needs a sign-in to search, and the Quora threads the web search finds are years old. No sheet was made and nothing was posted. **The choice:** skip it for now (two Reddit threads were cited 3 times in part 1 of the panel), or the founder searches Reddit by hand with the same list of communities and fills the same sheet columns. Either way, a reply is written by the founder, disclosed, and only where the community's rules allow it.
 
 ---
 
