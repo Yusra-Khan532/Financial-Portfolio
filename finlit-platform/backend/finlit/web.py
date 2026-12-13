@@ -75,6 +75,19 @@ async def fund_row(pool, code: int) -> Optional[dict]:
     return row
 
 
+# Logos and icons other sites may show (task #717, 13 Dec 2026). Every answer carries Cross-Origin-Resource-Policy: same-site (security.py), so a
+# browser refused to draw a FinLit logo on any other site: Claude's connector directory said "Couldn't load an image from this URL" for
+# /brand/icon-512.png (the founder's prompt P6 part A2), and the same held for OpenAI's directory, MCP lists and any page linking a FinLit logo.
+# These public images say cross-origin instead (and any site may read them); every other file and page keeps same-site.
+SHARED_ROOT_IMAGES = frozenset({"favicon.ico", "favicon-16.png", "favicon-32.png", "favicon-48.png", "favicon-96.png", "favicon-theme.svg",
+                                "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-finlit-1200x630.png"})
+
+
+def shared_image(rel: str) -> bool:
+    """A public logo, icon or share picture that other sites may show: everything under /brand/ and the icons at the site root."""
+    return rel.startswith("brand/") or rel in SHARED_ROOT_IMAGES
+
+
 def _cache_control(rel: str) -> str:
     if rel.startswith("assets/"):
         return "public, max-age=31536000, immutable"  # hashed file names
@@ -370,6 +383,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         response.headers["Cache-Control"] = _cache_control(rel)
         for key, value in SITE_HEADERS.items():
             response.headers[key] = value
+        if shared_image(rel):
+            response.headers["Cross-Origin-Resource-Policy"] = "cross-origin"
+            response.headers["Access-Control-Allow-Origin"] = "*"
         return response
 
     return True
