@@ -60,3 +60,14 @@ Data: `GET /api/forecast/{symbol}` (contract: [forecast/API.md](forecast/API.md)
   half were within 6.5% of the reported figure and 79.3% fell inside the range."), the 80% target, the `spread` sentence and `sizeNote`; then the
   `modelLabel`, `method` and `basis`, and the disclaimer. Every `available: false` shows its `reason`.
 - The test fixture (`lib/__fixtures__/forecast2Reliance.ts`) is real output of the backend's `service.build_response` on cached reports.
+
+## Words and help (forecasting v2, part 7, 13 Dec 2026)
+- The page's "Questions about this page" (`content/pageFaqs.ts` and `scripts/data/page-faqs.json`, the same set) were rewritten: the old six
+  described a "forecasting score" and "an indicative range for the next four quarters" that the page no longer has. The nine now cover the
+  three models, what "tested" means, the shaded range, profit held flat, quarterly figures, the scenario planner and the figures used.
+  `pages/outlookFaq7.test.tsx` keeps them in step.
+- "The weights ... have not yet been validated" is replaced by what the walk-forward test measured for the unchanged model and its default
+  weights (`WEIGHTS_TESTED` in `lib/outlook.ts`, numbers from the "Key numbers" table of `docs/forecast/TEST.md`; the test reads that table,
+  so a new run that changes the numbers fails it until the sentence is updated). The server's own disclaimer is unchanged.
+- Glossary: the "FinLit outlook" entry mentions the tested models and the range (edit `backend/finlit/normalize/glossary_data.json`, then
+  `backend/scripts/sync_glossary.py`).

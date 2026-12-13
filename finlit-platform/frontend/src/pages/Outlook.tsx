@@ -11,7 +11,7 @@ import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { nf } from "../lib/format";
-import { DEFAULT_WEIGHTS, HORIZONS, KIND_LABEL, PARAM_LABELS, VALUE_MAX, VALUE_MIN, VALUE_STEP, changedValues, clampValue, companyValues, parseRate, signedPct, useOutlook, type Horizon, type Kind, type Outlook, type Values } from "../lib/outlook";
+import { DEFAULT_WEIGHTS, HORIZONS, KIND_LABEL, PARAM_LABELS, VALUE_MAX, VALUE_MIN, VALUE_STEP, changedValues, clampValue, companyValues, parseRate, signedPct, useOutlook, WEIGHTS_TESTED, type Horizon, type Kind, type Outlook, type Values } from "../lib/outlook";
 import { fmtCr } from "../lib/outlookChart";
 import { OutlookChart, buildSeries } from "../charts/OutlookChart";
 import { Gate } from "../components/Gate";
@@ -30,8 +30,8 @@ import { useForecast, type Freq } from "../lib/forecast2";
 import "../styles/forecast2.css";
 
 const TABS: { kind: Kind; label: string }[] = [{ kind: "profit", label: "Profit" }, { kind: "revenue", label: "Revenue" }];
-const NOTE = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are starting values and have not yet been validated.";
-const GATE_POINTS = ["Revenue and net profit estimates for the next 1, 3 or 5 years, drawn after the reported years", "Every input, its weight and its contribution shown, with the reason for any blank", "Use our model, or set your own expected growth rate for each input"];
+const NOTE = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are the team's starting values; how close they came on past results is under How these estimates are made.";
+const GATE_POINTS = ["Revenue and net profit estimates for the next 1, 3 or 5 years, drawn after the reported years", "Every input, its weight and its contribution shown, with the reason for any blank", "Use our model, or set your own expected growth rate for each input", "Statistical models tested on past results, each estimate with a range, yearly or quarterly"];
 
 // ---------------------------------------------------------------------------------------------------------- /outlook (search)
 export function OutlookIndexPage() {
@@ -302,7 +302,7 @@ export function OutlookPage() {
             <p className="ol-disc">{NOTE}</p>
             <details className="ol-how"><summary>How these estimates are made ↓</summary>
               <p>Each year's figure is the year before, grown by one weighted yearly growth rate: next year = this year × (1 + rate). The rate adds up the company's own growth (last year, and compound growth over 3 and 5 years), the median growth of its sector, and, for profit, the change in its net profit margin. {hz.label} puts the most weight on {horizon === "short" ? "the latest year" : horizon === "mid" ? "the 3-year growth" : "the 5-year growth"}. The same rate is held for every estimate year, because no year-specific inputs are stored. Profit is estimated from its own growth, not as revenue times margin.</p>
-              <p>The weights are the team's starting values and have not yet been validated against later results. Reported figures come from the company's own results.</p>
+              <p>{WEIGHTS_TESTED}</p>
               {stat && <p>Statistical models (tested): several standard time-series methods (the latest figure held flat, its average drift, a damped trend, Theta and a combination of them) were run on the past results of listed companies, each time using only the figures known then, and checked against the results that came out later. For each measure the method that came closest is shown. Its range is how far such estimates missed in those tests.</p>}</details>
           </div>
 
@@ -356,7 +356,7 @@ export function OutlookPage() {
                 {assumeOn && (() => { const rows = outlookRows(d); return rows && <AssumePanel rows={rows} tool="outlook" target={() => buildRef.current} before={() => { if (buildRef.current) buildRef.current.open = true; }} />; })()}
                 <div className="ol-accs">
                   <details className="ol-acc" ref={buildRef}><summary><span>How this estimate is built</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><BuildTable d={d} /></details>
-                  <details className="ol-acc"><summary><span>Why these inputs and weights</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><p className="ol-disc">Each year's figure is the year before, grown by one weighted yearly growth rate, made from the company's own growth and its sector's. The weights are the team's starting values and have not yet been validated against later results.</p></details>
+                  <details className="ol-acc"><summary><span>Why these inputs and weights</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><p className="ol-disc">Each year's figure is the year before, grown by one weighted yearly growth rate, made from the company's own growth and its sector's. The weights are the team's starting values; how close they came on past results is under How these estimates are made.</p></details>
                   <details className="ol-acc"><summary><span>Important notes</span><Icon name="chevronDown" size={16} /></summary><p className="ol-disc">{d.disclaimer} Information only, not investment advice.</p>{d.isLender && <p className="ol-note" role="note"><Icon name="info" />This is a bank or lender: total income is used as its revenue.</p>}</details>
                 </div>
                 <ScenarioPlanner sym={sym} isLender={d.isLender} name={d.name} statement={d.statement} />

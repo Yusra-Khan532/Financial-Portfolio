@@ -52,6 +52,8 @@ export const PARAM_LABELS: Record<Kind, Record<string, string>> = {
  *  Task #166: the user types any rate in this range (the server's model.USER_MIN .. USER_MAX; the model's own computed inputs keep their +/-50% cap).
  *  FinLit's weights for the horizon combine the rates into one yearly rate. */
 export const VALUE_MIN = -99, VALUE_MAX = 999, VALUE_STEP = 0.1;   // one decimal, as the company's figure is shown
+/** Forecasting v2 (docs/forecast/TEST.md, the walk-forward test of the unchanged model with its default weights): what the weights did on past results. */
+export const WEIGHTS_TESTED = "The weights are the team's starting values. In FinLit's test on the past results of more than 1,100 listed companies, using only the figures known at the time, estimates from these weights came about as close as the best tested method one and three years ahead (one year ahead, half were within 11.3% of the revenue later reported and 24.2% of the profit). Five years ahead they missed by more than the simplest methods: for profit, half were within 65.7%, against 55.4% for holding the latest year flat. Reported figures come from the company's own results.";
 export const clampValue = (v: number) => (Number.isFinite(v) ? Math.max(VALUE_MIN, Math.min(VALUE_MAX, Number(v.toFixed(1)))) : 0);
 /** The company's own figure for each input that has one (the FinLit model's answer): where every box starts. */
 export const companyValues = (d: Outlook | null | undefined): Values =>

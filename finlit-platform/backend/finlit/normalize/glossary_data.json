@@ -7410,9 +7410,9 @@
   {
    "term": "FinLit outlook (revenue and profit estimates)",
    "topic": "FinLit words",
-   "meaning": "FinLit's estimates of a company's revenue and net profit for the next 1, 3 or 5 years, worked out from its own reported growth and its sector's.",
+   "meaning": "FinLit's estimates of a company's revenue and net profit for the next 1, 3 or 5 years, worked out from its own reported growth and its sector's, or by standard statistical models tested on the past results of listed companies.",
    "why": "It shows what carrying the past forward would imply, with every input and weight in view.",
-   "how": "Treat it as arithmetic on past results, not a prediction: it applies one growth rate to every year and knows nothing of orders, plans or the economy.",
+   "how": "Treat it as arithmetic on past results, not a prediction: it knows nothing of orders, plans or the economy. With Statistical models (tested), the shaded range shows how far such estimates missed in past tests: about 80% of later results fell inside it.",
    "formula": "Next year = This year × (1 + Weighted growth rate)",
    "id": "finlit-outlook-revenue-and-profit-estimates",
    "letter": "F",
@@ -7427,7 +7427,9 @@
     "Growth applied",
     "Weight used",
     "Revenue estimate",
-    "Profit estimate"
+    "Profit estimate",
+    "Statistical models (tested)",
+    "Tested range"
    ]
   },
   {
