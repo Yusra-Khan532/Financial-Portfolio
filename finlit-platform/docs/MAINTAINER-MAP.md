@@ -54,6 +54,8 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
 - **Stock reports:**
   - Served as pre-rendered sections from Redis, with ETags.
   - A miss queues the symbol (`ingest_queue`); the request answers 202 `queued` if it is not built in time.
+  - Many symbols at once (task #660 A1c): `/api/batch/stocks/financials?symbols=A,B,...` (up to 150) returns each symbol's stored financials section, or null for one not built yet, with one ETag. The frontend's `financialsOf` (`src/lib/finBatch.ts`) gathers the symbols asked within 15 ms into one call and asks the single route for a null; the Dashboard's My stocks, the company report's Money and News tabs, and the wide quarter tables use it. The batch route never queues a build; the single-route fallback does, as before.
+  - The Equity portfolio's themes (task #660 A1b): `POST /api/discovery/board/mine` with `{symbols}` (holdings and watchlists, up to 2,500) returns Discover's board cut to those companies and, for every other company of the same main themes, only its symbol and theme (`discovery/board.py` `board_for()`, one board copy kept 10 minutes per worker); `/holdings` reads it (`useBoardFor`) after its own boxes settle and never reads the whole board.
 - **Feature areas:**
 
   | Area | Modules |

@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQueries } from "@tanstack/react-query";
-import { apiGet, type Financials } from "../../../lib/api";
+import { type Financials } from "../../../lib/api";
 import { useFeed, who } from "../../../lib/feed";
 import { useIpos, type Ipo } from "../../../lib/ipo";
 import { dedupeFilings, filingLine, istToday, resultLines, titleCase, yoyLabel, type ResultLine } from "../../../lib/dashboard";
@@ -14,6 +14,7 @@ import { SentimentChip } from "../../SentimentChip";
 import { codeLabel, dm, pill } from "../../../lib/fdWeek";
 import { agoWord, closesPill, reportedWord, filingsSub, ipoLine, ipoLists, ipoSub, NEWS_PANELS, NEWS_SHOWN, reported, subscribed, type NewsPanel } from "../../../lib/fdNews";
 import type { WeekData } from "./Week";
+import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 type Scope = "mine" | "market";
@@ -55,7 +56,7 @@ const More = ({ n, all, onAll }: { n: number; all: boolean; onAll: () => void })
 
 /** Profit YoY of each company's latest quarter, from the same figures as Your money's "Latest quarter" columns (shared cache). */
 function useProfit(syms: readonly string[]) {
-  const qs = useQueries({ queries: syms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => apiGet<Financials>(`/api/stocks/${s}/financials`), staleTime: 60_000, retry: false })) });
+  const qs = useQueries({ queries: syms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => financialsOf<Financials>(s), staleTime: 60_000, retry: false })) });
   const out = new Map<string, { pct: number | null; text: string | null; why: string | null; loading: boolean }>();
   syms.forEach((s, i) => {
     const q = qs[i], pl = q?.data?.quarterly?.pl, y = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;

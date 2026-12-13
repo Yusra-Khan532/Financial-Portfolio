@@ -29,6 +29,7 @@ import {
   movedMost, nounOf, rowsToShow, sortLabel, sortRows, trendArrow, trendTone, withShares,
   type ClassKey, type ClassRow, type Cols, type EqFilter, type EqRow, type Item, type MoneyTab, type Periods, type Size, type Sort, type SortKey,
 } from "../../../lib/fdMoney";
+import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
 
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");
 const pc = (v: number | null | undefined, d = 2) => (v == null ? MINUS : sign(v) + nf(Math.abs(v), d) + "%");
@@ -56,7 +57,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     enabled: heldSyms.length + codes.length + etfSyms.length > 0, staleTime: 10 * 60_000, retry: false,
   });
   const pm = usePlanPrism(allSyms, model);
-  const fins = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => apiGet<Financials>(`/api/stocks/${s}/financials`), staleTime: 60_000, retry: false })) });
+  const fins = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => financialsOf<Financials>(s), staleTime: 60_000, retry: false })) });
   const leads = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["leadership", s], queryFn: () => apiGet<Leadership>(`/api/stocks/${encodeURIComponent(s)}/leadership`), staleTime: 15 * 60_000, retry: false })) });
   const bySym = useMemo(() => new Map(rows.map((r) => [r.symbol, r])), [rows]);
   const nameOf = new Map(followed.map((f) => [f.symbol, f.name]));

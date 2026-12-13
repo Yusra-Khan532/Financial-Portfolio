@@ -16,6 +16,7 @@ import { CoLogo } from "../CoLogo";
 import { useExpanded } from "./dx";
 import { QuarterWide } from "./QuarterWide604";
 import { capFirst } from "../../lib/dots";
+import { financialsOf } from "../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
 
 const sgn = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%");
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
@@ -40,7 +41,7 @@ export function Movers({ items }: { items: Row[] }) {
 const chg = (a?: number | null, b?: number | null) => (a == null || b == null || !b ? null : ((a - b) / Math.abs(b)) * 100);
 const crore = (v: number | null | undefined) => (v == null ? "—" : (v < 0 ? MINUS : "") + "₹" + cr(Math.abs(v)) + " Cr");
 function ResultRow({ symbol, name }: { symbol: string; name: string | null }) {
-  const { data, isError } = useQuery({ queryKey: ["stock", symbol, "/financials"], queryFn: () => apiGet<Financials>(`/api/stocks/${symbol}/financials`), staleTime: 60_000, retry: false });
+  const { data, isError } = useQuery({ queryKey: ["stock", symbol, "/financials"], queryFn: () => financialsOf<Financials>(symbol), staleTime: 60_000, retry: false });
   const q = data?.quarterly.pl;
   if (isError || (data && (!q || q.periods.length < 2))) return null;
   if (!q) return <tr><th scope="row"><i className="skeleton sk-n" /></th><td colSpan={6}><i className="skeleton sk-n" /></td></tr>;

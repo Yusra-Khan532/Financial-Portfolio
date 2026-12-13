@@ -6,12 +6,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { Link } from "react-router";
-import { apiGet, type Financials } from "../../lib/api";
+import { type Financials } from "../../lib/api";
 import { Icon } from "../../lib/icons";
 import { MINUS, cr, nf } from "../../lib/format";
 import { CoLogo } from "../CoLogo";
 import { ChartZoom, useChartZoomed, useZoomHeight } from "../ChartZoom";
 import "../../styles/quarter604.css";
+import { financialsOf } from "../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "Sep 2026" → 2026 * 12 + 8, so quarters sort by date; null for a label that is not a month and year. */
@@ -92,7 +93,7 @@ function GrowthChart({ lines }: { lines: QLine[] }) {
 
 export function QuarterWide({ symbols, names }: { symbols: string[]; names: Map<string, string | null> }) {
   const list = symbols.slice(0, 8);
-  const res = useQueries({ queries: list.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => apiGet<Financials>(`/api/stocks/${s}/financials`), staleTime: 60_000, retry: false })) });
+  const res = useQueries({ queries: list.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => financialsOf<Financials>(s), staleTime: 60_000, retry: false })) });
   const loading = res.some((r) => r.isLoading);
   // the quarters on file, newest first (the last two years); the newest one is shown first
   const quarters = useMemo(() => {
