@@ -24,6 +24,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
 from . import livequote
+from .portfolio_page import member_cache
 from .auth.entitlements import has, sees_all
 from .auth.routes import SYMBOL, Ctx, fail, ip_of, secure_ctx
 from .prism_screen import PARTS
@@ -31,7 +32,8 @@ from .technical_wording import rating_word
 
 router = APIRouter(prefix="/api/portfolio")
 MAX_SYMBOLS = 500
-CACHE_SECONDS = 60
+CACHE_SECONDS = 5 * 60         # task #660 A1a: kept up to 5 minutes ...
+FRESH_SECONDS = 60             # ... and refreshed behind the answer once it is over a minute old (prices stay about a minute fresh)
 QUEUE_PER_CALL = 12            # the page used to start 12 at a time; the rest follow on its next poll
 VERSION = 2                    # bump when the shape changes (part of the cache key). 2: task #283 PR C, no retired FinLit IQ block
 DISCLAIMER = "Information only, not investment advice."
@@ -246,36 +248,33 @@ async def overview(request: Request, body: OverviewIn, ctx: Ctx = Depends(member
     store = request.app.state.store
     key = f"pfo:{VERSION}:{'gold' if gold else 'silver'}:{hashlib.sha1('|'.join(sorted(symbols)).encode()).hexdigest()}"  # nosec B324 - cache key
     headers = {"Cache-Control": "private, no-store", "Vary": "Cookie"}
-    try:
-        hit = await store.redis.get(key)
-    except Exception:
-        hit = None
-    if hit is not None:
-        return Response(content=hit, media_type="application/json", headers=headers)
 
-    parts: Dict[str, Dict[str, Any]] = {}
-    if symbols:
-        for r in await store.pool.fetch(_SNAP_SQL, symbols):
-            parts.setdefault(r["symbol"], {})[r["section"]] = _load(r["part"])
-    prism_rows = {r["symbol"]: dict(r) for r in await store.pool.fetch(_PRISM_SQL, symbols)} if gold and symbols else {}
-    ready = [s for s in symbols if (parts.get(s) or {}).get("summary")]
-    missing = [s for s in symbols if s not in ready]
-    why = await _queue(request, missing) if missing else {}
+    async def work() -> "tuple[bytes, bool]":
+        """The answer; a list with companies still being prepared is asked again soon, so it is not kept."""
+        parts: Dict[str, Dict[str, Any]] = {}
+        if symbols:
+            for r in await store.pool.fetch(_SNAP_SQL, symbols):
+                parts.setdefault(r["symbol"], {})[r["section"]] = _load(r["part"])
+        prism_rows = {r["symbol"]: dict(r) for r in await store.pool.fetch(_PRISM_SQL, symbols)} if gold and symbols else {}
+        ready = [s for s in symbols if (parts.get(s) or {}).get("summary")]
+        missing = [s for s in symbols if s not in ready]
+        why = await _queue(request, missing) if missing else {}
 
-    rows: List[Dict[str, Any]] = []
-    latest = await livequote.read(store.redis, ready) if ready else {}
-    for s in symbols:
-        if s in ready:
-            rows.append(holding(s, parts[s], prism_rows.get(s), gold, latest.get(s)))
-        elif why.get(s):
-            rows.append({"symbol": s, "status": "preparing", "reason": why[s]})
-        else:
-            rows.append({"symbol": s, "status": "unknown", "reason": "FinLit does not list a company with this symbol, so there is no report to read."})
-    payload = jsonx.dumps({"model": "prism" if gold else "finlit", "plan": "gold" if gold else "silver", "count": len(rows), "holdings": rows,
-                            "disclaimer": DISCLAIMER})
-    if not missing:      # a list with companies still being prepared is asked again soon, so it is not kept
-        try:
-            await store.redis.set(key, payload, ex=CACHE_SECONDS)
-        except Exception:
-            pass
+        rows: List[Dict[str, Any]] = []
+        latest = await livequote.read(store.redis, ready) if ready else {}
+        for s in symbols:
+            if s in ready:
+                rows.append(holding(s, parts[s], prism_rows.get(s), gold, latest.get(s)))
+            elif why.get(s):
+                rows.append({"symbol": s, "status": "preparing", "reason": why[s]})
+            else:
+                rows.append({"symbol": s, "status": "unknown", "reason": "FinLit does not list a company with this symbol, so there is no report to read."})
+        payload = jsonx.dumps({"model": "prism" if gold else "finlit", "plan": "gold" if gold else "silver", "count": len(rows), "holdings": rows,
+                                "disclaimer": DISCLAIMER})
+        return payload, not missing
+
+    # task #660 A1a: answer from the kept copy at once (up to 5 minutes old) and, once it is over a minute old, refresh it behind the answer, so the
+    # prices in it stay about a minute fresh without the member waiting (01_WHY_STILL_OPEN A1a: "answer from the cache within 1 s and refresh in the
+    # background"). The copy holds no member data: share names and plan only, as before.
+    payload = await member_cache.answer(store.redis, key, work, ttl=CACHE_SECONDS, fresh=FRESH_SECONDS)
     return Response(content=payload, media_type="application/json", headers=headers)
