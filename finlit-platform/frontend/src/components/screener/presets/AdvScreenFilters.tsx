@@ -22,6 +22,9 @@ const RANGES: { k: ScoreRangeKey; label: string; em?: string }[] = [
   { k: "z", label: "Prism" }, ...PRISM_PARTS.map((x) => ({ k: x.range as ScoreRangeKey, label: x.label, em: x.range === "zr" ? "high = low risk" : undefined })),
 ];
 const flip = (xs: string[] | undefined, x: string) => ((xs ?? []).includes(x) ? (xs ?? []).filter((y) => y !== x) : [...(xs ?? []), x]);
+/** Task #659 (B9): the words under a range whose From is not lower than its To; such a range is not applied. */
+export const RANGE_ERROR = "From must be lower than To";
+export const rangeOk = (r: [number | null, number | null]): boolean => r[0] == null || r[1] == null || r[0] < r[1];
 const clamp = (v: string): number | null => (v.trim() === "" || !Number.isFinite(Number(v)) ? null : Math.min(100, Math.max(0, Number(v))));
 
 function LevelMenu({ d, bar, set, def, taken, setTaken }: { d: PresetDetail; bar: BarFilter; set: Set; def: (typeof LEVELS)[number]; taken: string | null; setTaken: (m: string | null) => void }) {
@@ -57,9 +60,13 @@ function LevelMenu({ d, bar, set, def, taken, setTaken }: { d: PresetDetail; bar
 /** SPEC §3 on an open screen: rating words with counts (zero greyed), five from-to ranges, the two technical views in five words, Clear score filters. */
 function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set }) {
   const n = barScoreCount(bar), fc = d.facets;
+  // task #659 (B9): what is typed stays in the boxes; a range whose From is not lower than its To says so and is not applied
+  const [draft, setDraft] = useState<Partial<Record<ScoreRangeKey, [number | null, number | null]>>>({});
+  const shown = (k: ScoreRangeKey): [number | null, number | null] => draft[k] ?? bar.rg?.[k] ?? [null, null];
   const setRange = (k: ScoreRangeKey, end: 0 | 1, v: string) => {
-    const cur = bar.rg?.[k] ?? [null, null], next: [number | null, number | null] = end === 0 ? [clamp(v), cur[1]] : [cur[0], clamp(v)];
-    set({ ...bar, rg: { ...(bar.rg ?? {}), [k]: next } });
+    const cur = shown(k), next: [number | null, number | null] = end === 0 ? [clamp(v), cur[1]] : [cur[0], clamp(v)];
+    setDraft((x) => ({ ...x, [k]: next }));
+    set({ ...bar, rg: { ...(bar.rg ?? {}), [k]: rangeOk(next) ? next : [null, null] } });
   };
   return (
     <Dropdown label={n ? `Prism score · ${capFirst(n)}` : "Prism score"} on={n > 0} wide>
@@ -72,11 +79,12 @@ function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set 
           </div>
         </section>
         <section className="afx-sfs"><h4>Score range <span>0 to 100, higher is better</span></h4>
-          {RANGES.map((x) => { const r = bar.rg?.[x.k] ?? [null, null];
-            return <div key={x.k} className="afx-rg" role="group" aria-label={`${x.label} score range`}><span>{x.label}{x.em && <em>{x.em}</em>}</span>
-              <input type="number" inputMode="numeric" min={0} max={100} placeholder="0" aria-label={`${x.label} from`} value={r[0] ?? ""} onChange={(e) => setRange(x.k, 0, e.target.value)} />
+          {RANGES.map((x) => { const r = shown(x.k), bad = !rangeOk(r), eid = `afx-rg-${x.k}-err`;
+            return <div key={x.k} className={"afx-rg" + (bad ? " is-bad" : "")} role="group" aria-label={`${x.label} score range`}><span>{x.label}{x.em && <em>{x.em}</em>}</span>
+              <input type="number" inputMode="numeric" min={0} max={100} placeholder="0" aria-label={`${x.label} from`} aria-invalid={bad || undefined} aria-describedby={bad ? eid : undefined} value={r[0] ?? ""} onChange={(e) => setRange(x.k, 0, e.target.value)} />
               <i aria-hidden="true">–</i>
-              <input type="number" inputMode="numeric" min={0} max={100} placeholder="100" aria-label={`${x.label} to`} value={r[1] ?? ""} onChange={(e) => setRange(x.k, 1, e.target.value)} /></div>; })}
+              <input type="number" inputMode="numeric" min={0} max={100} placeholder="100" aria-label={`${x.label} to`} aria-invalid={bad || undefined} aria-describedby={bad ? eid : undefined} value={r[1] ?? ""} onChange={(e) => setRange(x.k, 1, e.target.value)} />
+              {bad && <small id={eid} className="afx-rg-err" role="alert">{RANGE_ERROR}</small>}</div>; })}
         </section>
         <section className="afx-sfs"><h4>Technical view <span>{MINUS}100 to +100</span></h4>
           {(["st5", "lt5"] as const).map((k) => (
@@ -85,7 +93,7 @@ function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set 
                 return <label key={b} className={"afx-tvc" + (!c && !on ? " fx-zero" : "")}><input type="checkbox" checked={on} disabled={!c && !on} onChange={() => set({ ...bar, [k]: flip(bar[k], b) })} />{TREND5_WORD[b]}<small>{nf(c, 0)}</small></label>; })}</div>
             </div>))}
         </section>
-        <div className="fx-pf"><button type="button" className="fx-lnk" disabled={!n} onClick={() => set({ ...bar, pl: [], rg: {}, st5: [], lt5: [] })}>Clear score filters</button><span>{n ? `${n} on` : "Counts are for this list"}</span></div>
+        <div className="fx-pf"><button type="button" className="fx-lnk" disabled={!n && !Object.keys(draft).length} onClick={() => { setDraft({}); set({ ...bar, pl: [], rg: {}, st5: [], lt5: [] }); }}>Clear score filters</button><span>{n ? `${n} on` : "Counts are for this list"}</span></div>
       </div>
     </Dropdown>);
 }

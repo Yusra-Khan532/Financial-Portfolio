@@ -28,13 +28,15 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
 export type ListChartProps = {
   rows: PresetRow[]; pick: string | null; onPick: (symbol: string) => void; toPanel: (r: PresetRow) => PanelRow; listDay?: string | null;
   first?: number; count?: number; topCount?: number | null;
-  figure: { label: string; show: (r: PresetRow) => React.ReactNode } | null;
+  /** task #659 (D20): the screen's own number (the key column), its note and a short second line */
+  figure: ListFigure | null;
 };
+export type ListFigure = { label: string; about?: string; show: (r: PresetRow) => React.ReactNode; line2?: (r: PresetRow) => string | null };
 
 export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = null, first = 0, count, topCount }: ListChartProps) {
   const list = useRef<HTMLUListElement>(null), chartBox = useRef<HTMLDivElement>(null), timer = useRef<number | null>(null);
   const [ends, setEnds] = useState<Record<string, string>>({});
-  const [peek, setPeek] = useState<string | null>(null);
+  const [peek, setPeek] = useState<string | null>(null), [sheet, setSheet] = useState<string | null>(null);
   const fine = useMemo(canPeek, []);
   const onChartEnd = useCallback((sym: string, day: string) => setEnds((e) => (e[sym] === day ? e : { ...e, [sym]: day })), []);
   const cur = rows.find((r) => r.symbol === pick) ?? rows[0];
@@ -43,7 +45,7 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
   useEffect(() => stop, []);
   const keep = (sym: string, tapped: boolean) => {
     stop(); setPeek(null); onPick(sym);
-    if (tapped && !fine && isPhone()) requestAnimationFrame(() => chartBox.current?.scrollIntoView?.({ block: "start", behavior: "smooth" }));
+    if (tapped && !fine && isPhone()) setSheet(sym);       // task #659 (D22): on a phone the list comes first; a tap opens the chart in a sheet
   };
   const step = (dir: 1 | -1) => { const i = rows.findIndex((r) => r.symbol === cur?.symbol), n = rows[i + dir]; if (n) keep(n.symbol, false); };
   const point = (sym: string) => (e: React.PointerEvent) => {
@@ -65,7 +67,7 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
         <div className={"p1lc-box" + (gold ? " p1m-gold" : "")}>
           <div className="p1lc-h" aria-hidden="true">
             <span>#</span><span className="p1m-co">Company</span>
-            <span className="p1m-hr"><span className="p1m-cd">Close · day</span>{figure && <span className="p1m-lab" data-testid="p1lc-label">{figure.label}</span>}</span>
+            <span className="p1m-hr"><span className="p1m-cd">Close · day</span>{figure && <span className="p1m-lab" data-testid="p1lc-label" title={figure.about}>{figure.label}</span>}</span>
           </div>
           <ul ref={list} className="p1lc-list" role="listbox" aria-label="Companies on this screen" onPointerLeave={leave}>
             {rows.map((r, i) => {
@@ -84,7 +86,7 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
                   <span className="p1m-px">{price != null ? nf(price, 2) : MINUS}
                     {chg != null && <small className={chg >= 0 ? "p1m-up" : "p1m-dn"}>{signed(chg)}</small>}
                     {chg == null && typeof r.ret_1d_note === "string" && <small title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}</span>
-                  {figure && <span className="p1m-sc"><span className="p1-sr">{figure.label}: </span>{figure.show(r)}</span>}
+                  {figure && <span className="p1m-sc"><span className="p1-sr">{figure.label}: </span>{figure.show(r)}{(() => { const t = figure.line2?.(r); return t ? <small className="fl-k2">{t}</small> : null; })()}</span>}
                   {mark && <span className="p1m-mk"><span>{mark}</span></span>}
                 </li>);
             })}
@@ -96,5 +98,8 @@ export function P1ListChart({ rows, pick, onPick, toPanel, figure, listDay = nul
       <div className="p1lc-cw" ref={chartBox}>
         <ChartPanel key={shown.symbol} row={toPanel(shown)} onClose={() => undefined} onStep={step} inline onChartEnd={onChartEnd} look="terminal" />
       </div>
+      {sheet && (() => { const r = rows.find((x) => x.symbol === sheet); if (!r) return null;
+        const go = (dir: 1 | -1) => { const i = rows.findIndex((x) => x.symbol === sheet), n = rows[i + dir]; if (n) { onPick(n.symbol); setSheet(n.symbol); } };
+        return <ChartPanel key={"sheet-" + r.symbol} row={toPanel(r)} onClose={() => setSheet(null)} onStep={go} />; })()}
     </div>);
 }

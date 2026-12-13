@@ -162,7 +162,11 @@ describe("S14 and S15 on an open screen", () => {
     expect(meta.textContent).toContain("as of the 2 Dec close");
     expect(screen.getByText("The 2 biggest rises among companies that joined an Advanced screen before 2 Dec.")).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/as they stood/);
-    const joined = [...table.querySelectorAll("tbody tr")].map((tr) => tr.querySelectorAll("td")[2].textContent);   // # with the tick box (S19), company, then Joined
+    // task #659 (C13, F25): the gain sits right after the name, then Came from, Joined ("1 Dec") and Still on it
+    const heads = [...(table as HTMLTableElement).tHead!.rows[(table as HTMLTableElement).tHead!.rows.length - 1].cells].map((th) => (th.querySelector("button")?.textContent ?? th.textContent!).replace(/[↕▲▼]/g, "").trim());
+    expect(heads).toContain("Joined");
+    const joined = [...table.querySelectorAll("tbody tr")].map((tr) => tr.querySelectorAll("td")[heads.indexOf("Joined")].textContent);
     expect(joined).toEqual(["1 Dec", "28 Nov"]);
+    expect([...table.querySelectorAll("tbody tr")][0].querySelectorAll("td")[2].textContent).toMatch(/^\+9\.1%/);
   });
 });

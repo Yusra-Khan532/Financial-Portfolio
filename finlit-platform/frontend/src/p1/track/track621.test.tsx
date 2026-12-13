@@ -106,7 +106,9 @@ describe("switch off: the list and the strip are as before", () => {
     await screen.findByRole("button", { name: "Table" });
     await screen.findAllByText("Aaa Ltd");
     expect(views().map((b) => b.textContent)).toEqual(["Table", "List + chart", "Charts"]);
-    expect(document.querySelector(".p1-root")).toBeNull();
+    // task #659 (A3): the one-line hint (GroupLine, a p1-root) is the page's own now; the switch still keeps the Track record views away
+    expect(screen.queryByRole("button", { name: /Track record|Changes/ })).toBeNull();
+    expect(document.querySelector('.p1-root:not(:has(.p1-hint))')).toBeNull();
     expect(calls.some((c) => /\/record|\/alert|\/visits/.test(c))).toBe(false);
   });
 });

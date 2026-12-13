@@ -82,7 +82,8 @@ describe("S19 on an open screen", () => {
     const h = heads(table);
     for (const gone of ["Report", "Market cap", "Added", "Prism rating", "Rating status"]) expect(h).not.toContain(gone);
     expect([...table.querySelectorAll("thead th")].some((th) => /^(3 months|Report|Chart and report)/.test(th.textContent!.trim()))).toBe(false);
-    expect(h).toContain("Growth");
+    fireEvent.click(screen.getByRole("button", { name: /^from the 4 pillars/ }));     // task #659 (C14): the pillars fold away until opened
+    expect(heads(table)).toContain("Growth");
     const g = screen.getByRole("button", { name: "Sort by Fundamental growth score" });
     expect(g.getAttribute("title")).toBe("Fundamental growth score");
     expect([...table.querySelectorAll("thead tr.psx3-g th")].some((th) => th.textContent!.startsWith("On this list"))).toBe(true);
@@ -133,9 +134,9 @@ describe("S19 styles", () => {
     const css = readFileSync(join(__dirname, "../../../styles/psx45.css"), "utf8");
     expect(css).toMatch(/table\.psx3-t\.psx3-one thead tr\.psx3-c th button\.psx3-hw \{ width: 112px; \}/);
     expect(css).toMatch(/table\.psx3-t thead tr\.psx3-c th button\.psx3-hw \{ width: 176px;/);
+    // task #659 (C11): which heading wraps is now set by its words (over 12 characters), not its drawn width
     const js = readFileSync(join(__dirname, "screenTable.ts"), "utf8");
-    expect(js).toMatch(/HEAD_MAX = 176, HEAD_MAX_ONE = 112/);
-    expect(js).toMatch(/querySelector\("table\.psx3-one"\) \? HEAD_MAX_ONE : HEAD_MAX/);
+    expect(js).toMatch(/headingWraps\(b\.textContent/);
   });
   it("Top gainers and the theme view (no Columns menu) drop Market cap too: the company line says the size", () => {
     const src = readFileSync(join(__dirname, "ScreenView.tsx"), "utf8");
