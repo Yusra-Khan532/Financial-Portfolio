@@ -159,6 +159,12 @@
     - Still to do: URL Inspection in Search Console (the founder's account).
   - **Follow-up:** the ISIN is not in the JSON-LD, because stored summaries don't carry it (`with_isin` adds it only when the API serves the page). Read it in `web.company_facts` the same way. **Done 13 Dec 2026 in S3 part 1 (task #663)**: `with_identity` (in `seofacts.py` since part 2).
 - [ ] Shared link block shrunk; page content first
+  - **13 Dec 2026, task #687:** each crawler page now ends with a line that fits what it shows. The company line ("Describes the company's financial health …") had been on glossary terms, funds, sectors, the company lists and every static page; it stays on company pages only. Now:
+    - glossary terms: `seo.TERM_NOTE`, "Explains an investing term, with its formula and an example";
+    - funds: `MF_NOTE`;
+    - sectors and industries: `SECTOR_NOTE`;
+    - everything else: `SITE_NOTE`, "FinLit describes companies and funds …; it does not recommend".
+    - Each ends "Information only, not investment advice." Guard: `tests/test_seo_notes687.py`. Found while checking the glossary pages Copilot cites, for the P9 panel.
 - [ ] Sectors, ETFs, results, IPO, macro, superinvestors, screener lists: real content
 - [ ] Real lastmod + sitemap index split
 - [ ] app. host 301 (after founder confirms)
