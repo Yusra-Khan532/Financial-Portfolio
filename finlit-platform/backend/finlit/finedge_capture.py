@@ -104,6 +104,15 @@ PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a 
 # it is, marked partial, so the FinLit Data platform can load what is held; the full export follows when the tier is finished.
 PARTIAL_FROM = datetime(2026, 12, 18, 0, 0, tzinfo=IST)
 PARTIAL_TIERS = (5,)
+# 13 Dec 2026, the final pass: every held answer that can still change (the weekly re-check found 156 of 2,024 changed, 7.7%: new quarters,
+# results, prices) is fetched once more before FinEdge stops, so the copy is current at the cut-off. It starts when nothing else is left to
+# capture, and at the latest on FINAL_LATEST; FINAL_EARLIEST keeps it close to the cut-off. A pass row is a re-check (recheck = true): it never
+# makes a finished tier unfinished, and its answer is stored as a new version only when it changed. Same pace, throttle and daily-limit rules.
+FINAL_EARLIEST = datetime(2026, 12, 15, 0, 0, tzinfo=IST)
+FINAL_LATEST = datetime(2026, 12, 17, 0, 0, tzinfo=IST)
+FINEDGE_ENDS = datetime(2026, 12, 20, 23, 59, tzinfo=IST)
+META_FINAL = "finedge-capture:final-pass"
+META_CLASSIFY = "finedge-capture:classifications"   # when the stock-search classification requests were last planned from the held profiles
 EXPORT_DIR = os.getenv("FINEDGE_CAPTURE_EXPORT_DIR", "/data/exports/finedge_capture")
 DUTY_DAY, DUTY_NIGHT = 25 / 30, 50 / 55   # minutes working of every run plus its 5-minute gap
 TIER_NAMES = {0: "market-wide", 1: "shareholding", 2: "statements, segments, notes", 3: "ratios, metrics, dividends, corporate actions",
@@ -502,11 +511,15 @@ async def build_plan(store, client, today: Optional[date] = None) -> Dict[str, A
                 planned, batch = planned + len(batch), []
         added += await insert_rows(conn, batch)
         planned += len(batch)
+        extra = await held_not_listed(conn, seen)            # coverage: companies FinLit holds that FinEdge no longer lists, after every listed one
+        batch = [r for sym in extra for r in company_rows(sym, big + 1, today)]
+        added += await insert_rows(conn, batch)
+        planned += len(batch)
         ss = next(r for r in market if r["endpoint"] == "stock-symbols")
         await store_answer(conn, ss, 200, body, "capture")
         await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now(), last_status = 200 WHERE req_key = $1", ss["req_key"])
         from .flows import set_meta
-        await set_meta(conn, META_PLAN, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "companies": len(seen), "planned": planned,
+        await set_meta(conn, META_PLAN, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "companies": len(seen), "heldNotListed": len(extra), "planned": planned,
                                          "added": added, "refreshed": refreshed})
     return {"companies": len(seen), "planned": planned, "added": added, "refreshed": refreshed}
 
@@ -747,13 +760,19 @@ async def _finish(conn, row: Dict[str, Any], state: str, status: Optional[int], 
 
 async def recheck_answer(conn, row: Dict[str, Any], status: Optional[int], body: bytes, stats: Dict[str, Any]) -> str:
     """The weekly re-check: the answer is stored (as a new version if it changed) and compared; the request keeps its state (ok) whatever comes back."""
+    final = bool((row.get("meta") or {}).get("final"))
     if status == 200:
-        got = await store_answer(conn, row, status, body, "recheck")
+        got = await store_answer(conn, row, status, body, "final" if final else "recheck")
         result = "recheck_same" if got["prev"] == got["sha"] else "recheck_changed"
     else:
         result = "recheck_unanswered"
-    stats[result] += 1
-    await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false, attempts = 0 WHERE req_key = $1", row["req_key"])
+    if final:                                  # the final pass keeps its own counts (META_FINAL), not the weekly re-check's
+        await _add_final_counts(conn, result.replace("recheck_", ""))
+        stats["final_" + result.replace("recheck_", "")] = stats.get("final_" + result.replace("recheck_", ""), 0) + 1
+    else:
+        stats[result] += 1
+    await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false, attempts = 0, done_at = CASE WHEN $2 THEN now() ELSE done_at END "
+                       "WHERE req_key = $1", row["req_key"], final and status == 200)
     return result
 
 
@@ -983,6 +1002,74 @@ async def start_recheck(conn, now: datetime) -> Optional[int]:
     return picked
 
 
+async def _add_final_counts(conn, what: str) -> None:
+    from .flows import get_meta, set_meta
+    m = await get_meta(conn, META_FINAL) or {}
+    m[what] = int(m.get(what) or 0) + 1
+    m["lastAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    await set_meta(conn, META_FINAL, m)
+
+
+async def start_final_pass(conn, now: datetime, skip: Optional[List[str]] = None) -> Optional[int]:
+    """Once (13 Dec 2026): from FINAL_EARLIEST, as soon as no request is left to capture (or at FINAL_LATEST in any case), every ok answer that
+    can still change is put back in the queue as a re-check: everything except a window that ended before this year (an old window does not
+    change). Lowest tier first, so the daily series (tier 5) come last, nearest the cut-off. Returns how many, or None when not due."""
+    from .flows import get_meta, set_meta
+    if now < FINAL_EARLIEST or await get_meta(conn, META_FINAL):
+        return None
+    waiting = await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND NOT recheck AND NOT (path LIKE ANY($1::text[])))",
+                                  list(skip or []))
+    if waiting and now < FINAL_LATEST:
+        return None
+    year = str(now.astimezone(IST).year)
+    n = int(await conn.fetchval(
+        "WITH u AS (UPDATE finedge_plan SET state = 'pending', recheck = true, attempts = 0, next_try_at = now(), meta = meta || '{\"final\": 1}'::jsonb "
+        "WHERE state = 'ok' AND NOT recheck AND NOT (path LIKE ANY($1::text[])) "
+        "AND (NOT (meta ? 'to_key') OR NOT (params ? (meta ->> 'to_key')) OR left(params ->> (meta ->> 'to_key'), 4) >= $2) RETURNING 1) "
+        "SELECT count(*) FROM u", list(skip or []), year) or 0)
+    await set_meta(conn, META_FINAL, {"at": now.isoformat(timespec="seconds"), "picked": n, "same": 0, "changed": 0, "unanswered": 0,
+                                      "startedWithCaptureLeft": bool(waiting)})
+    return n
+
+
+async def plan_classifications(conn, today: date) -> int:
+    """Coverage (13 Dec 2026): the website's classification search (site-api, /stock-search with group sector or industry and the exact name)
+    is planned for every sector and industry name in the company profiles held (tier 4). Weekly with the plan; the answers are market-wide."""
+    from .flows import get_meta, set_meta
+    last = await get_meta(conn, META_CLASSIFY)
+    if last and datetime.now(timezone.utc) - datetime.fromisoformat(last["at"]) < PLAN_EVERY:
+        return 0
+    names: Dict[str, set] = {"sector": set(), "industry": set()}
+    for r in await conn.fetch("SELECT DISTINCT ON (req_key) body_gz FROM finedge_raw WHERE endpoint = 'company-profile' AND http_status = 200 "
+                              "ORDER BY req_key, fetched_at DESC"):
+        try:
+            p = json.loads(gzip.decompress(r["body_gz"]))
+        except (ValueError, OSError):
+            continue
+        p = p[0] if isinstance(p, list) and p else p
+        if isinstance(p, dict):
+            for g in names:
+                v = str(p.get(g) or "").strip()
+                if v and len(v) <= 120:
+                    names[g].add(v)
+    rows = [_row(4, 0, f"stock-search:{g}", "/stock-search", {"group": g, "value": v}, volatile=True) for g in names for v in sorted(names[g])]
+    added = await insert_rows(conn, rows)
+    await set_meta(conn, META_CLASSIFY, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sector": len(names["sector"]),
+                                         "industry": len(names["industry"]), "added": added})
+    return added
+
+
+async def held_not_listed(conn, listed: Iterable[str]) -> List[str]:
+    """Coverage (13 Dec 2026): companies FinLit holds a report for that are not in FinEdge's /stock-symbols list today (delisted, renamed,
+    suspended): their requests are planned too, after every listed company, so whatever FinEdge still gives for them is kept."""
+    have = {s.upper() for s in listed}
+    try:
+        rows = await conn.fetch("SELECT DISTINCT upper(symbol) AS s FROM snapshots WHERE section = 'summary'")
+    except Exception:   # nosec B110 - no snapshots table (a bare test database): nothing to add
+        return []
+    return sorted(r["s"] for r in rows if r["s"] and r["s"] not in have and re.fullmatch(r"[A-Z0-9&._-]{1,30}", r["s"]))
+
+
 async def _add_recheck_counts(conn, same: int, changed: int, unanswered: int = 0) -> None:
     if not (same or changed or unanswered):
         return
@@ -1031,12 +1118,80 @@ async def report(conn) -> Dict[str, Any]:
     calls, expected = sum(r["calls"] for r in runs), sum(r["expected"] for r in runs)
     observed = calls / expected * calls_per_hour() if expected else None    # requests an hour, as the latest runs really went
     secs = (totals["pending"] / observed if observed else planned_eta) * 3600
-    return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table,
+    comp = await completeness(conn, table)
+    return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table, "completeness": comp,
             "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
             "etaHours": round(secs / 3600, 1), "etaPlannedHours": round(planned_eta, 1), "observedPerHour": round(observed) if observed else None,
             "rateRuns": len(runs), "failedReasons": [dict(r) for r in reasons], "verification": verification,
             "lastAnswerAt": last_answer.isoformat(timespec="seconds") if last_answer else None,
             "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}}
+
+
+def _reason_kind(state: str, reason: Optional[str]) -> str:
+    """A short, stable name for why a request is empty, failed or split (the completeness report groups by it)."""
+    r = (reason or "").lower()
+    if state == "empty":
+        if "beyond finedge's history" in r or "older than finedge keeps" in r:
+            return "out of range (FinEdge's history does not go back that far)"
+        if r.startswith("covered by") or "copied market-wide" in r:
+            return "covered by another request"
+        if "404" in r:
+            return "404: FinEdge has no such item"
+        return "answered with no rows" if "no rows" in r else (reason or "empty")[:80]
+    if state == "split":
+        if "earliest" in r or "planned again from" in r:
+            return "asked again from FinEdge's earliest year"
+        if "7-day" in r or "last year" in r:
+            return "asked again in FinEdge's window rules"
+        return "asked again in narrower windows"
+    return (reason or state)[:100]
+
+
+async def completeness(conn, table: Optional[Dict[str, Dict[str, int]]] = None) -> Dict[str, Any]:
+    """The completeness report (13 Dec 2026): per endpoint, planned, captured (ok), empty, failed, split and pending, why each empty, failed or split
+    request is so, and the newest answer's fetched_at; per tier the same reasons; and `complete`, true only when nothing is pending and nothing
+    failed (an empty request is FinEdge having nothing, or out of range proven by FinEdge's own refusal). The final pass's progress too."""
+    from .flows import get_meta
+    rows = await conn.fetch("SELECT tier, endpoint, state, reason, count(*) AS n FROM finedge_plan WHERE state IN ('empty', 'failed', 'split') "
+                            "GROUP BY 1, 2, 3, 4")
+    newest = {r["endpoint"]: r["at"] for r in await conn.fetch("SELECT endpoint, max(fetched_at) AS at FROM finedge_raw GROUP BY 1")}
+    if table is None:
+        table = {}
+        for r in await conn.fetch("SELECT tier, endpoint, coalesce(basis, '-') AS basis, state, count(*) AS n FROM finedge_plan GROUP BY 1, 2, 3, 4"):
+            t = table.setdefault(f"{r['tier']}|{r['endpoint']}|{r['basis']}", {"planned": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "pending": 0})
+            t[r["state"]] += r["n"]
+            t["planned"] += r["n"]
+    eps: Dict[str, Dict[str, Any]] = {}
+    for k, v in table.items():
+        tier, ep, _ = k.split("|", 2)
+        e = eps.setdefault(ep, {"tier": int(tier), "planned": 0, "captured": 0, "empty": 0, "failed": 0, "split": 0, "pending": 0, "why": {}})
+        for x, y in (("planned", "planned"), ("captured", "ok"), ("empty", "empty"), ("failed", "failed"), ("split", "split"), ("pending", "pending")):
+            e[x] += int(v.get(y, 0))
+    by_tier: Dict[str, Dict[str, Dict[str, int]]] = {}
+    for r in rows:
+        kind = _reason_kind(r["state"], r["reason"])
+        e = eps.setdefault(r["endpoint"], {"tier": int(r["tier"]), "planned": 0, "captured": 0, "empty": 0, "failed": 0, "split": 0, "pending": 0, "why": {}})
+        w = e["why"].setdefault(r["state"], {})
+        w[kind] = w.get(kind, 0) + int(r["n"])
+        t = by_tier.setdefault(str(r["tier"]), {}).setdefault(r["state"], {})
+        t[kind] = t.get(kind, 0) + int(r["n"])
+    for ep, e in eps.items():
+        at = newest.get(ep)
+        e["newestFetchedAt"] = at.isoformat(timespec="seconds") if at else None
+        e["complete"] = e["pending"] == 0 and e["failed"] == 0
+    pending = sum(e["pending"] for e in eps.values())
+    failed = sum(e["failed"] for e in eps.values())
+    out_of_range = sum(n for e in eps.values() for k, n in (e["why"].get("empty") or {}).items() if k.startswith("out of range"))
+    fp = await get_meta(conn, META_FINAL)
+    final = None
+    if fp:
+        left = int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE recheck AND meta ? 'final' AND state = 'pending'") or 0)
+        final = {**{k: fp.get(k) for k in ("at", "picked", "same", "changed", "unanswered", "lastAt")}, "left": left}
+    return {"complete": bool(eps) and pending == 0 and failed == 0, "pending": pending, "failed": failed, "emptyOutOfRange": out_of_range,
+            "endpoints": dict(sorted(eps.items(), key=lambda kv: (kv[1]["tier"], kv[0]))), "byTier": dict(sorted(by_tier.items())),
+            "finalPass": final, "finalPassFrom": FINAL_EARLIEST.isoformat(), "finalPassLatest": FINAL_LATEST.isoformat(), "finedgeEnds": FINEDGE_ENDS.isoformat(),
+            "rule": "complete = nothing pending and nothing failed; an empty request is FinEdge having nothing (404 or no rows), covered by another "
+                    "request, or out of range proven by FinEdge's own refusal"}
 
 
 async def record_day(conn, stats: Dict[str, Any], seconds: float, now: datetime) -> None:
@@ -1317,6 +1472,13 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     except Exception as exc:              # nosec B110 - the order is a preference, never a reason to stop the capture
                         log.warning("finedge capture: verification set not marked: %s", type(exc).__name__)
                 async with store.pool.acquire() as conn:
+                    try:
+                        stats["classifications"] = await plan_classifications(conn, today)
+                    except Exception as exc:              # nosec B110 - coverage extra, never a reason to stop the capture
+                        log.warning("finedge capture: classification requests not planned: %s", type(exc).__name__)
+                    final = await start_final_pass(conn, now_ist(), _skip_prefixes(skips)) if today >= FINAL_EARLIEST.date() else None
+                    if final is not None:
+                        stats["finalPass"] = final
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
                 stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist, busy,
                                    _skip_prefixes(skips))
