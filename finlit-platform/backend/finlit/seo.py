@@ -574,8 +574,11 @@ def render_directory(base: str, letter: Optional[str], groups: Dict[str, List[Tu
         desc = f"Browse all {total:,} listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership. Free to start."
         title = pg.title
         extra = nav
-        h1, paras, trail = pg.h1, [pg.intro, desc, SITE_NOTE], [("Companies", "/companies")]
-        path = "companies"
+        # task #665: /companies is served here, not by render_static, so it opens with its own answer and what is on it here too (the note after them)
+        own = seo_pages.TEXT["companies"]
+        lead, used = seo_pages.lead_html(own)
+        h1, paras, trail = pg.h1, [own.answer, pg.intro, desc], [("Companies", "/companies")]
+        lead, path = lead + f"<p>{_e(SITE_NOTE)}</p>", "companies"
     else:
         rows = groups.get(letter, [])
         shown = letter.upper()
@@ -583,10 +586,11 @@ def render_directory(base: str, letter: Optional[str], groups: Dict[str, List[Tu
         desc = f"{len(rows)} listed Indian companies whose names start with {shown}, with their sectors. Open any to see its statements, ratios, peers and ownership."
         extra = nav + f"<h2>Companies starting with {shown}</h2><ul>" + "".join(
             f'<li><a href="/stocks/{_e(sym)}">{_e(name)} ({_e(sym)})</a>' + (f" · {_e(sec)}" if sec else "") + "</li>" for sym, name, sec in rows) + "</ul>"
+        lead, used = "", ()
         h1, paras, trail = f"Indian companies starting with {shown}", [f"{len(rows)} listed Indian companies start with {shown}. Each links to its FinLit report: financial statements, ratios, growth, peers, ownership and filings.", SITE_NOTE], [("Companies", "/companies"), (shown, f"/companies/{letter}")]
         path = f"companies/{letter}"
     ld = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": f"{base}/{path}", "description": desc}]
-    return Rendered(200, _head(base, path, title, desc, bool(total) and (letter is None or bool(groups.get(letter))), ld), _body(h1, paras, NAV, path, extra), "index" if (letter is None or groups.get(letter)) else "noindex", title)
+    return Rendered(200, _head(base, path, title, desc, bool(total) and (letter is None or bool(groups.get(letter))), ld), _body(h1, paras, NAV, path, extra, lead=lead, lead_links=used), "index" if (letter is None or groups.get(letter)) else "noindex", title)
 
 
 def _pct(v: Any) -> str:
