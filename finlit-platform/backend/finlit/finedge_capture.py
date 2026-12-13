@@ -899,13 +899,14 @@ async def _from_year(conn, row: Dict[str, Any], status: int, body: bytes, err: O
 
 async def learn_from_floors(conn) -> Dict[str, int]:
     """Each year-window endpoint's earliest accepted from year, from FinEdge's own answers held in the plan: the highest from year it refused with
-    "invalid from year" BELOW the oldest from year it ever accepted for any company, plus one. So no from year under the floor was ever accepted,
+    "invalid from year" BELOW the oldest from year it ever answered with data (state ok) for any company, plus one (an answer with no rows proves
+    nothing about where the history starts). So no from year under the floor was ever accepted,
     and a refusal of a newer year for one company (should FinEdge refuse by company) never moves the floor for all: that request walks on by itself
     (_from_year). Sets _FROM_FLOOR for the run and returns it."""
     rows = await conn.fetch(
         "WITH y AS (SELECT endpoint, (params ->> (meta ->> 'from_key'))::int AS a, state, last_status, reason FROM finedge_plan "
         "WHERE meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$'), "
-        "acc AS (SELECT endpoint, min(a) AS accepted FROM y WHERE state IN ('ok', 'empty') AND last_status = 200 GROUP BY endpoint) "
+        "acc AS (SELECT endpoint, min(a) AS accepted FROM y WHERE state = 'ok' AND last_status = 200 GROUP BY endpoint) "
         "SELECT y.endpoint, max(y.a) AS refused, min(acc.accepted) AS accepted FROM y LEFT JOIN acc ON acc.endpoint = y.endpoint "
         "WHERE y.reason ILIKE '%' || $1 || '%' AND (acc.accepted IS NULL OR y.a < acc.accepted) GROUP BY y.endpoint", FROM_YEAR_TEXT)
     _FROM_FLOOR.clear()
@@ -921,7 +922,11 @@ async def replan_from_year(conn) -> Dict[str, int]:
     a window that ends before that year is closed as empty, beyond FinEdge's history (no call); one that reaches into it is asked from that year
     (one request). Nothing stored is removed: the refusals FinEdge gave stay in finedge_raw. Returns the counts."""
     out = {"beyond": 0, "reasked": 0}
-    for ep, floor in sorted(_FROM_FLOOR.items()):
+    # 13 Dec 2026: the first live runs learned no floor (an older from year answered once, e.g. with no rows, hides the refusals below it), so
+    # nothing was planned again and the 114,348 failures stayed. The daily series always use DAILY_FROM_YEAR when nothing was learned, the same
+    # floor next_window and _from_year already use; every row closed or re-asked here was refused by FinEdge with "invalid from year" itself.
+    floors = {ep: from_floor(ep) for ep in set(_FROM_FLOOR) | set(DAILY_ENDPOINTS)}
+    for ep, floor in sorted((e, f) for e, f in floors.items() if f):
         # in batches (13 Dec 2026): the first live run had ~115,000 rows to close, and one statement that size passed the job's 120 s command
         # timeout on the busy server ("TimeoutError"); each batch is its own short statement, and the next run carries on where one stopped
         keys = [r["req_key"] for r in await conn.fetch(
@@ -936,7 +941,7 @@ async def replan_from_year(conn) -> Dict[str, int]:
         rows = await conn.fetch(
             "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, state FROM finedge_plan "
             "WHERE endpoint = $1 AND meta ->> 'fmt' = 'year' AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$' "
-            "AND (params ->> (meta ->> 'to_key'))::int >= $2 AND ((state = 'failed' AND reason ILIKE '%' || $3 || '%') "
+            "AND (params ->> (meta ->> 'to_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'to_key'))::int >= $2 AND ((state = 'failed' AND reason ILIKE '%' || $3 || '%') "
             "OR (state = 'pending' AND NOT recheck AND (params ->> (meta ->> 'from_key'))::int < $2))", ep, floor, FROM_YEAR_TEXT)
         for r in rows:
             d = dict(r)
