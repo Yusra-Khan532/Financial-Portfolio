@@ -655,17 +655,15 @@ def _term_link(tid: Optional[str], text: str) -> str:
     return f'<a href="/glossary/{_e(tid)}">{_e(text)}</a>' if tid and tid in TERMS else _e(text)
 
 
-def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[str, str]]) -> Tuple[str, List[str], List[str]]:
-    """The company's own content: the answer-first reading, key figures, latest quarter, five years, owners, questions, peers and sector. Returns the HTML, the plain
-    sentences used for the description, and the addresses it links (so the shared blocks do not repeat them)."""
-    m, short, links = f.get("metrics") or {}, short_name(name), []
+def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
+    """Task #663 (Phase 1 part 2): the answer-first reading and the questions people ask, in the words the crawler page uses, so the React report
+    (GET /api/stocks/{symbol}/answers) and the crawler HTML say the same thing. Numbers only, each dated; never advice. Empty lists when the figures
+    are not there."""
+    m, short = f.get("metrics") or {}, short_name(name)
     of = possessive(short)
     asof = say_day(_day(f.get("priceAsOf")))
     basis = "consolidated" if f.get("statement") == "consolidated" else "standalone"
     fy = f.get("fundamentalsAsOf") or ""
-    h: List[str] = []
-
-    # 1. the answer first: what the figures say about its finances, in numbers only
     parts = []
     if "debt_to_equity" in m and not f.get("isBank"):
         parts.append(f"a debt to equity ratio of {m['debt_to_equity']['v']:.2f}")
@@ -682,7 +680,44 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         answer.append(f"Over five years its sales grew {m['sales_cagr']['v']:.1f}% a year and its net profit {m['profit_cagr']['v']:.1f}% a year.")
     if answer:
         answer.append("Each figure is worked out from its filings; the report shows the working.")
-        h.append(f"<h2>How healthy is {_e(short)} financially?</h2><p>{_e(' '.join(answer))}</p>")
+    od = f.get("owners") or {}
+    nxt = say_day(_day(f.get("nextResults")))
+    qa = []
+    if "debt_to_equity" in m and not f.get("isBank"):
+        de = m["debt_to_equity"]["v"]
+        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} over the last twelve months: " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
+    if "dividend_yield" in m:
+        dv = f.get("dividend") or {}
+        tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
+        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {asof} share price.{tail}"))
+    if "pe" in m:
+        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
+    if "market_cap" in m:
+        cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
+        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
+                   + ", the share price times the number of shares."))
+    if nxt:
+        qa.append((f"When are {of} next results?", f"{short} has announced a board meeting for its results on {nxt}, as listed in FinLit's results calendar."))
+    if od.get("mix", {}).get("promoters"):
+        qa.append((f"How much of {short} do its promoters own?", f"Promoters held {od['mix']['promoters'][0]:.2f}% of {short} in the shareholding pattern for {od['asOf']}."))
+    return {"heading": f"How healthy is {short} financially?", "answer": answer, "questionsHeading": f"Questions about {short}",
+            "questions": [{"q": q, "a": a} for q, a in qa]}
+
+
+def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[str, str]]) -> Tuple[str, List[str], List[str]]:
+    """The company's own content: the answer-first reading, key figures, latest quarter, five years, owners, questions, peers and sector. Returns the HTML, the plain
+    sentences used for the description, and the addresses it links (so the shared blocks do not repeat them)."""
+    m, short, links = f.get("metrics") or {}, short_name(name), []
+    of = possessive(short)
+    asof = say_day(_day(f.get("priceAsOf")))
+    basis = "consolidated" if f.get("statement") == "consolidated" else "standalone"
+    h: List[str] = []
+
+    # 1. the answer first: what the figures say about its finances, in numbers only (the same words the report shows: company_answers)
+    said = company_answers(name, f)
+    answer = said["answer"]
+    if answer:
+        h.append(f"<h2>{_e(said['heading'])}</h2><p>{_e(' '.join(answer))}</p>")
 
     # 2. key figures, each with its period and the glossary entry that explains it
     rows = []
@@ -746,25 +781,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         than = f", compared with {_e(od['comparedWith'])}" if od.get("comparedWith") else ""
         h.append(f"<h2>Who owns {_e(short)}?</h2><p>In the {_term_link('shareholding-pattern', 'shareholding pattern')} for {_e(od['asOf'])}{than}: " + "; ".join(bits) + ".</p>")
 
-    # 6. the questions people ask, each answered with a dated number
-    qa = []
-    if "debt_to_equity" in m and not f.get("isBank"):
-        de = m["debt_to_equity"]["v"]
-        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} over the last twelve months: " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
-    if "dividend_yield" in m:
-        dv = f.get("dividend") or {}
-        tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
-        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {asof} share price.{tail}"))
-    if "pe" in m:
-        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
-    if "market_cap" in m:
-        cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
-        qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
-                   + ", the share price times the number of shares."))
-    if nxt:
-        qa.append((f"When are {of} next results?", f"{short} has announced a board meeting for its results on {nxt}, as listed in FinLit's results calendar."))
-    if od.get("mix", {}).get("promoters"):
-        qa.append((f"How much of {short} do its promoters own?", f"Promoters held {od['mix']['promoters'][0]:.2f}% of {short} in the shareholding pattern for {od['asOf']}."))
+    # 6. the questions people ask, each answered with a dated number (company_answers)
+    qa = [(x["q"], x["a"]) for x in said["questions"]]
     if qa:
         h.append(f"<h2>Questions about {_e(short)}</h2>" + "".join(f"<h3>{_e(qn)}</h3><p>{_e(an)}</p>" for qn, an in qa))
 

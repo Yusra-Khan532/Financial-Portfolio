@@ -142,3 +142,34 @@ async def test_the_earliest_calendar_date_from_today_is_the_one_named(store, tmp
         await conn.execute("DELETE FROM feed_items WHERE symbol = 'ZZNXT'")
         await conn.execute("DELETE FROM snapshots WHERE symbol = 'ZZNXT'")
         await conn.execute("DELETE FROM companies WHERE symbol = 'ZZNXT'")
+
+
+# ---------------------------------------------------------------- Phase 1 part 2: the report shows the crawler page's own answer and questions
+def test_the_report_s_answers_are_the_crawler_page_s_words():
+    f = seo.company_facts(sections())
+    f["nextResults"] = "2027-01-20"
+    said = seo.company_answers("Example Industries Ltd", f)
+    r = seo.render_company(BASE, "EXIND", "Example Industries Ltd", "Industrials", f, GROUP)
+    assert said["heading"] == "How healthy is Example Industries financially?" and said["questionsHeading"] == "Questions about Example Industries"
+    assert f"<h2>{said['heading']}</h2><p>{' '.join(said['answer'])}</p>" == re.search(r"<h2>How healthy.*?</p>", r.body).group(0)
+    html_qa = [(q.replace("&#x27;", "'"), a.replace("&#x27;", "'")) for q, a in re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", r.body)]
+    assert html_qa == [(x["q"], x["a"]) for x in said["questions"]] and len(html_qa) == 6
+    empty = seo.company_answers("Example Industries Ltd", {})
+    assert empty["answer"] == [] and empty["questions"] == []                  # no figures: nothing to say, nothing made up
+
+
+from test_integration import api, ingested  # noqa: E402,F401
+
+
+@pg
+async def test_the_answers_route_serves_the_page_s_words_for_a_real_company(api):  # noqa: F811
+    seo._cache.clear()
+    r = await api.get("/api/stocks/reliance/answers")
+    assert r.status_code == 200 and r.headers["cache-control"].startswith("public")
+    body = r.json()
+    assert body["symbol"] == "RELIANCE" and body["heading"].startswith("How healthy is Reliance") and body["answer"] and body["questions"]
+    assert all(set(q) == {"q", "a"} for q in body["questions"])
+    again = await api.get("/api/stocks/RELIANCE/answers", headers={"If-None-Match": r.headers["etag"]})
+    assert again.status_code == 304
+    assert (await api.get("/api/stocks/NOSUCHCO1/answers")).status_code == 404
+    assert (await api.get("/api/stocks/bad%20sym/answers")).status_code == 400

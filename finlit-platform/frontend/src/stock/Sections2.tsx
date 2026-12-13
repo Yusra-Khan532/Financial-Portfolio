@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CompanyAnswer } from "./CompanyAnswer";
 import { TabGroup } from "../components/TabGroup";
 import { Icon, ExtMark } from "../lib/icons";
 
@@ -54,6 +55,7 @@ export function BusinessSection({ s }: { s: Summary }) {
             business card, and a company Discover has not placed gets a short card saying so (task #271, change 20b: what its presentation says it is building) */}
         <BuildCard symbol={p.symbol} name={p.name} />
       </div>
+      <CompanyAnswer symbol={p.symbol} />{/* task #663: the answer-first reading, in the words of the company's crawler page */}
       <HistoryTimeline symbol={p.symbol} name={p.name} />{/* task #496: the company history timeline (milestones the team publishes, each with its sources) */}
     </section>
   );
