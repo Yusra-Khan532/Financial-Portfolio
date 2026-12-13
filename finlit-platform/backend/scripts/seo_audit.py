@@ -36,17 +36,19 @@ import httpx
 UA = {"Googlebot": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
       "GPTBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)"}
 # Made-up addresses under each kind of page with a value in it: each must answer 404, never 200 (a "soft 404" Google treats as a thin duplicate).
-FAKE = ["/stocks/ZZNOTREAL", "/funds/999999999", "/glossary/zz-not-a-term", "/sectors/zz-not-a-sector", "/etfs/ZZNOTREAL", "/superinvestors/zz-nobody",
-        "/ipo/zz-not-an-ipo", "/prism/ZZNOTREAL", "/timeline/ZZNOTREAL", "/learn/sectors/zz-not-a-doc", "/news/journal/zz-not-a-post", "/blog/zz-not-a-post",
-        "/companies/zz", "/legal/zz-not-a-doc", "/zz-not-a-page"]
+# Made-up values of the right shape (task #662: an IPO is a number, a lesson a known word), so the server's lookup is what answers, not the address check.
+FAKE = ["/stocks/ZZNOTREAL", "/funds/999999999", "/funds/zz-made-up", "/glossary/zz-not-a-term", "/sectors/zz-not-a-sector", "/etfs/ZZNOTREAL", "/superinvestors/zz-nobody",
+        "/superinvestors/name/zz-nobody", "/ipo/zz-not-an-ipo", "/ipo/9999999", "/prism/ZZNOTREAL", "/timeline/ZZNOTREAL", "/learn/sectors/zz-not-a-doc",
+        "/learn/fno-academy/zz-not-a-lesson", "/news/journal/zz-not-a-post", "/blog/zz-not-a-post", "/companies/zz", "/legal/zz-not-a-doc", "/zz-not-a-page"]
 # One representative address per page type; the sitemap sample adds more of each.
 PAGES = ["/", "/about", "/contact", "/plans", "/stocks/TCS", "/stocks/RELIANCE", "/stocks/HDFCBANK", "/companies", "/glossary",
          "/glossary/return-on-capital-employed-roce", "/funds", "/screener", "/compare", "/sectors", "/sector-rotation", "/results",
          "/ipo", "/macro", "/fii-dii", "/superinvestors", "/etfs", "/dcf", "/dcf-calculator", "/sip-calculator", "/xirr-calculator",
          "/sharpe-ratio-calculator", "/eps-calculator", "/calculators", "/learn", "/news", "/news/journal", "/blog", "/world/sources",
          "/world/methodology", "/methodology", "/legal/privacy", "/legal/terms", "/legal/disclosures", "/status", "/research",
-         "/sectors/rotation", "/sectors/finance", "/sectors/it", "/etfs/NIFTYBEES", "/etfs/GOLDBEES", "/superinvestors/rakesh-jhunjhunwala", "/prism/TCS",
-         "/timeline/TCS", "/discover/themes", "/learn/fno-academy", "/world/gauges", "/mcp", "/faq"]
+         "/sectors/rotation", "/sectors/finance", "/sectors/it", "/etfs/NIFTYBEES", "/etfs/GOLDBEES", "/superinvestors/rekha-jhunjhunwala",
+         "/superinvestors/radhakishan-damani", "/prism/TCS", "/timeline/TCS", "/discover/themes", "/learn/fno-academy", "/learn/fno-academy/delta",
+         "/learn/fno-academy/payoff-diagram", "/ipo/1913", "/world/gauges", "/mcp", "/faq"]   # task #662: real investors (rakesh-jhunjhunwala is in no filing), an IPO, a lesson
 ADVICE = re.compile(r"\b(multibagger|top pick|undervalued|overvalued|target price|fair value|strong buy|must buy)\b", re.I)      # never allowed
 VERBS = re.compile(r"\b(buy|sell|hold|accumulate|reduce your|avoid)\b", re.I)    # allowed only when they describe, never as advice: a person reads each one
 # Advice words are fine inside the disclaimer and a few fixed phrases; the scan removes those first.

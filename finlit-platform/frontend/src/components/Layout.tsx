@@ -31,6 +31,7 @@ import { useRouteTop } from "../lib/keepPlace";
 import { SiteHeader } from "./header/SiteHeader";
 import { PhoneMenu } from "./header/PhoneMenu";
 import { BottomBar } from "./header/BottomBar";
+import { StuckBars } from "./StuckBars";
 import { OnScreen } from "./OnScreen";
 import { PinnedTables } from "./PinnedTables";
 
@@ -151,6 +152,7 @@ export function Layout() {
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />
         <NavToast />
+        <StuckBars />{/* task #660 (SW-33): on a phone the stuck bars slide away on scroll down and come back on scroll up */}
         <OnScreen />{/* task #660 (SW-30): menus, tips and popovers open fully on screen */}
         <TipLayer />
         <PinnedTables />{/* task #660 (SW-29): long tables keep their header row in view */}
