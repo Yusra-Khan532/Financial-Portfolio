@@ -152,7 +152,9 @@ PUBLIC: Dict[str, Page] = {
     "about": Page("About FinLit Ventures: Who We Are and Why | FinLit", "FinLit Ventures builds free, plain-English financial research for Indian investors. Who we are, what we publish and how we work.", "About FinLit Ventures", ABOUT_FIRST, "About"),
     "why-we-exist": Page("Why FinLit Exists: Financial Research in Plain English", "Why FinLit Ventures was started: to make company filings and prices readable for everyone, with the working shown.", "Why we exist", "Why FinLit was started.", "Why we exist"),
     "contact": Page("Contact FinLit Ventures: Questions and Support", "Contact the FinLit Ventures team with questions about the site, the data, your account or the portfolio review and planning services.", "Contact us", "Reach the FinLit team.", "Contact"),
-    "mcp": Page("Connect AI Assistants to FinLit Data | FinLit", "Free, read-only FinLit data for Claude, ChatGPT and Cursor through MCP, with what each tool returns.", "Connect AI assistants", "Read-only FinLit data for AI assistants.", "AI assistants"),
+    # task #665: the page has its own crawler text (render_mcp), the same words people see on it
+    "mcp": Page("Connect AI Assistants to FinLit Data: MCP Server | FinLit", "A free, read-only MCP server for Claude, ChatGPT, Cursor and Claude Code: Indian stock, fund and market data, with how to connect and what each tool returns.",
+                "Connect AI assistants to FinLit data", "A free, read-only connection that lets AI assistants look up FinLit's Indian market data.", "AI assistants"),
     "browser-extension": Page("FinLit Browser Extension: Select Any Term or Company", "Select a financial term or a listed company on any web page to see its meaning or FinLit Prism score in a small card. Free for Chrome and Edge.", "Browser extension", "Select a financial term or company on any page and see what it means.", "Browser extension"),
     "methodology/mf-score": Page("What the Mutual Fund Score Means | FinLit", "What Mutual Fund Score describes, which parts it has and how to read it. Information only, not a recommendation.", "Mutual Fund Score: how to read it", "What Mutual Fund Score describes and how to read it.", "Fund score method"),
     "leadership-label": Page("What the FinLit Leadership Labels Mean | FinLit", "What each leadership label on a company page means and how to read it. Describes price strength; not a recommendation.", "What the leadership labels mean", "The meaning of each label.", "Leadership labels"),
@@ -410,10 +412,95 @@ def render_static(base: str, path: str) -> Rendered:
     p = clean(path)
     if p == "blog":
         return render_blog_home(base)
+    if p == "mcp":
+        return render_mcp(base)
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])]
     paras = [pg.intro, DISAMBIGUATION, pg.description, SITE_NOTE] if p == "about" else [pg.intro, pg.description, SITE_NOTE]   # task #686; the note: task #687
     return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p), "index", pg.title)
+
+
+# Task #665: the "Connect AI assistants" page (/mcp) for crawlers, in the words people see on it (frontend/src/pages/ConnectAI.tsx and frontend/src/lib/mcpTools.ts).
+# tests/test_mcp_crawler_page_665.py keeps every tool, step and line here equal to those files; tests/test_mcp_page.py keeps those equal to the server's tools.
+MCP_TOOLS: Tuple[Tuple[str, str, str], ...] = (
+    ("search_stocks", "Find a company by name or symbol", "Stocks"),
+    ("get_stock_quote", "Price, day change, day and 52-week range, volume, market cap", "Stocks"),
+    ("get_batch_quotes", "Prices for up to 20 companies at once", "Stocks"),
+    ("get_company_profile", "Sector, industry, website, employees, business description", "Stocks"),
+    ("get_financials", "Profit and loss, balance sheet and cash flow, quarterly or annual", "Stocks"),
+    ("get_ratios", "Margins, returns and the other ratios the site shows, with history", "Stocks"),
+    ("get_shareholding", "Promoter, FII, DII, government and public holding by quarter", "Stocks"),
+    ("get_price_history", "Daily or weekly prices, up to five years", "Stocks"),
+    ("get_finlit_score", "Says that the company score, FinLit Prism, needs a plan that has it", "Stocks"),
+    ("get_quarter_results", "Who announced results for a quarter or a date", "Stocks"),
+    ("get_results_calendar", "Who is due to announce results in the next days", "Stocks"),
+    ("screen_stocks", "Filter companies on the free screener metrics", "Stocks"),
+    ("get_market_overview", "Index levels and India economy headline figures", "Markets"),
+    ("get_fii_dii_flows", "Daily FII and DII cash-market flows", "Markets"),
+    ("get_ipo_calendar", "Upcoming, open, closed and listed issues", "Markets"),
+    ("get_bulk_block_deals", "NSE's bulk, block and short-selling deals, each trade once", "Markets"),
+    ("search_funds", "Find mutual fund schemes by name", "Mutual funds & ETFs"),
+    ("get_fund_details", "One scheme: NAV, returns, fees, size", "Mutual funds & ETFs"),
+    ("list_etfs", "Exchange-traded funds with price, NAV and returns", "Mutual funds & ETFs"),
+    ("get_etf", "One ETF in full", "Mutual funds & ETFs"),
+    ("get_data_freshness", "How recent each dataset is", "System"),
+)
+MCP_GROUPS = ("Stocks", "Markets", "Mutual funds & ETFs", "System")
+MCP_ABOUT = ("It speaks MCP over HTTP (Streamable HTTP, no sessions). It is free, needs no sign-in and no key, and only reads data: there is nothing in it that can change an account, "
+             "a watchlist or a portfolio. It gives an assistant exactly what a visitor without an account sees on this site, so figures that sit behind a paid plan stay behind it.")
+MCP_NO_OAUTH = ("No sign-in (OAuth) yet. This public server is unauthenticated. An assistant or app that insists on OAuth for every remote server cannot connect to it; "
+                "use a client that supports plain remote MCP servers, such as the ones below.")
+MCP_SETUP: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("Claude (claude.ai and Claude Desktop)", ("Open Settings, then Connectors.", "Choose Add custom connector.",
+                                               "Name it FinLit, paste the address above, and add it. Leave any sign-in fields empty.",
+                                               "In a chat, switch the FinLit connector on from the tools menu.")),
+    ("ChatGPT", ("Open Settings, then Apps (turn on Developer mode under advanced settings if you do not see it).",
+                 "Choose Create app, name it FinLit, and paste the address above as the MCP server URL.",
+                 "Set authentication to No authentication, create it, then enable it in a new chat.")),
+)
+MCP_CHATGPT_NOTE = "Availability of developer mode depends on your ChatGPT plan and changes from time to time."
+MCP_TRY = "Paste this into a chat with FinLit switched on. A correct answer shows dates beside the figures and says where something is missing."
+MCP_TEST_PROMPT = ("Using the FinLit tools, give me Reliance Industries' latest price with its date, and its revenue and net profit for the last four quarters. "
+                   "Say where any figure is missing.")
+MCP_TOOLS_NOTE = "Every tool is read-only. Every answer carries its source, an as-of date and a short disclaimer."
+MCP_LIMIT_LINES = ("Lists are cut when an answer would be very large, and the answer says so. Ask a narrower question to see the rest.",
+                   'Company reports are prepared on first request: a company FinLit has not prepared yet answers "being prepared, try again in a few seconds".')
+MCP_FRESH_LINES = ("Prices and index levels can be delayed and are the last close when the market is shut. The time of each price is in the answer.",
+                   "Company figures come from filings, so they are as recent as the latest quarter or year the company has published. Each answer names the period.",
+                   "Fund NAVs follow the official AMFI files; institutional flows follow NSDL and exchange reports, which are provisional until confirmed.",
+                   "A missing figure is returned as missing (null) with a note. It is never filled with zero or an estimate. "
+                   "Ask the get_data_freshness tool for the newest date of each dataset.")
+# The opening answer (40 to 60 words): what the page is and what an assistant can look up through it
+MCP_LEAD = ("FinLit's MCP server is a free, read-only connection for AI assistants such as Claude, ChatGPT, Cursor and Claude Code. Through its {n} tools an assistant "
+            "can look up listed Indian companies' prices, financial statements, ratios and shareholding, results dates, IPOs, FII and DII flows, mutual funds and ETFs. "
+            "It needs no sign-in or key.")
+
+
+def render_mcp(base: str) -> Rendered:
+    """Task #665: /mcp for crawlers: the opening answer, then the page's own sections (address, setup, the test prompt, the tools, limits, freshness),
+    the same words people see. The limits and the disclaimer are the server's own."""
+    from .mcp.server import DISCLAIMER, limits    # here, not at the top: the MCP server brings in the sign-in code, which the rest of this module does not need
+    pg, url = PUBLIC["mcp"], f"{base}/mcp"
+    lim = limits()
+    steps = "".join(f"<h3>{_e(name)}</h3><ol>" + "".join(f"<li>{_e(s)}</li>" for s in lines) + "</ol>" + (f"<p>{_e(MCP_CHATGPT_NOTE)}</p>" if name == "ChatGPT" else "")
+                    for name, lines in MCP_SETUP)
+    cursor = json.dumps({"mcpServers": {"finlit": {"url": url}}}, indent=2)
+    tools = "".join(f"<h3>{_e(g)}</h3><ul>" + "".join(f"<li><code>{_e(n)}</code>: {_e(w)}</li>" for n, w, gg in MCP_TOOLS if gg == g) + "</ul>" for g in MCP_GROUPS)
+    per_day = f"{lim['daily']:,}"
+    lead = (f"<h2>Your connection address</h2><p><code>{_e(url)}</code></p><p>{_e(MCP_ABOUT)}</p><p>{_e(MCP_NO_OAUTH)}</p>"
+            f"<h2>Set it up</h2>{steps}"
+            f"<h3>Cursor</h3><p>Add this to .cursor/mcp.json in your project, or to ~/.cursor/mcp.json for all projects:</p><pre>{_e(cursor)}</pre>"
+            f"<h3>Claude Code</h3><p>Run this once in a terminal:</p><pre>{_e(f'claude mcp add --transport http finlit {url}')}</pre>"
+            f"<h2>Try it</h2><p>{_e(MCP_TRY)}</p><blockquote>{_e(MCP_TEST_PROMPT)}</blockquote>"
+            f"<h2>The tools ({len(MCP_TOOLS)})</h2><p>{_e(MCP_TOOLS_NOTE)}</p>{tools}"
+            f"<h2>Limits</h2><ul><li>About {lim['per_minute']} requests a minute and {per_day} tool calls a day for each internet address. These are the current defaults and may change.</li>"
+            + "".join(f"<li>{_e(x)}</li>" for x in MCP_LIMIT_LINES) + "</ul>"
+            f"<h2>How fresh the data is</h2><ul>" + "".join(f"<li>{_e(x)}</li>" for x in MCP_FRESH_LINES) + "</ul>"
+            f'<p>{_e(DISCLAIMER)} Data may be delayed. Past performance does not indicate future results. See the <a href="/legal/disclosures">research disclosures</a>. '
+            f'Questions: <a href="/contact">contact us</a>.</p>')
+    ld = [_crumbs(base, [(pg.crumb, "/mcp")])]
+    return Rendered(200, _head(base, "mcp", pg.title, pg.description, True, ld),
+                    _body(pg.h1, [MCP_LEAD.format(n=len(MCP_TOOLS)), pg.intro], NAV, "mcp", lead=lead, lead_links=("/legal/disclosures", "/contact")), "index", pg.title)
 
 
 def render_private(base: str, path: str) -> Rendered:
@@ -907,7 +994,35 @@ def render_term(base: str, term_id: str) -> Optional[Rendered]:
           {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": meaning, "url": f"{base}/glossary/{term_id}",
            "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "FinLit Glossary", "url": base + "/glossary"}}]
     paras = [meaning] + ([f"Why it matters: {t['why']}"] if t.get("why") else []) + ([f"How to use it: {t['how']}"] if t.get("how") else []) + ([f"Formula: {t['formula']}"] if t.get("formula") else [])
-    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"), _body(t["term"], paras + [TERM_NOTE], [("All glossary terms", "/glossary")] + NAV[:5]), "index", title)
+    paras += [f"How FinLit measures it: {t['finlit']}"] if t.get("finlit") else []     # task #665: the parts the term's card shows people, for crawlers too
+    lead, used = _term_parts(t)
+    if lead:   # the note still ends the term's own text (task #687)
+        lead += f"<p>{_e(TERM_NOTE)}</p>"
+    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
+                    _body(t["term"], paras + ([] if lead else [TERM_NOTE]), [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
+
+
+TERM_EXAMPLE_NOTE = "Made-up round numbers, not a real company."   # the same words as the card (frontend/src/p1/gloss/GlossParts.tsx, EXAMPLE_NOTE)
+TERM_COMPANY = "TCS"   # a "Company report" place opens the company a reader opened last; a crawler has none, so the card's own fallback
+
+
+def _term_parts(t: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
+    """Task #665: a term card's "Where to find it on FinLit" and "Worked example" (task #621) as crawler text, in the card's words.
+    Returns the HTML and the addresses it links to (so the shared links do not repeat them)."""
+    out, used = "", []
+    if t.get("where"):
+        items = []
+        for w in t["where"]:
+            href = w["href"].replace("{company}", TERM_COMPANY)
+            text = (f"type <code>{_e(w['code'])}</code> to {_e(re.sub(r'^type it to ', '', w['text']))}" if w.get("code") else _e(w["text"]))
+            link = f"Open {TERM_COMPANY}" if "{company}" in w["href"] else "Open"
+            items.append(f'<li><b>{_e(w["label"])}:</b> {text} <a href="{_e(href)}">{link}</a></li>')
+            used.append(href)
+        out += "<h2>Where to find it on FinLit</h2><ul>" + "".join(items) + "</ul>"
+    if t.get("example"):
+        out += ("<h2>Worked example</h2><ol>" + "".join(f"<li>{_e(x.replace('**', ''))}</li>" for x in t["example"]) + "</ol>"
+                f"<p>{_e(TERM_EXAMPLE_NOTE)}</p>")
+    return out, tuple(used)
 
 
 JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "

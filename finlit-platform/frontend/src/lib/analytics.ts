@@ -123,6 +123,20 @@ let withdrawn = false;  // declined after accepting, on this page load
 let lastSent = "";
 let pending: string | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
+// Each page view carries its own page's title (task #692). A page sets its title (lib/title.ts) once its code has arrived and it has drawn, which
+// on a first visit to a lazily loaded page (Screener, About) took longer than the 1 s this used to wait: the founder's live test of 13 Dec 2026
+// (browser prompt P8 part 2) saw every page after the first recorded under the previous page's title. So a page view now waits until the title
+// is no longer the one the last page view carried (on the first page: the one the page arrived with, the crawler title) and has held for
+// SETTLE ms, at most CEILING ms. Leaving the page or moving on sends it at once, as before.
+const SETTLE = 800;
+const CEILING = 5000;
+const STEP = 100;
+let bootTitle = typeof document !== "undefined" ? document.title : "";
+let lastTitle = "";         // the title the last page view carried
+let before = "";            // the title the pending page must move away from
+let seen = "";              // the title last seen while waiting, and since when
+let seenAt = 0;
+let notedAt = 0;
 let guards: { push: History["pushState"]; replace: History["replaceState"] } | null = null;
 
 function gtag(..._args: unknown[]): void {
@@ -231,11 +245,23 @@ function flush(): void {
   pending = null;
   const ref = lastSent || cleanUrl(document.referrer);
   lastSent = loc;
+  lastTitle = document.title || "";
   gtag("set", { page_location: loc, page_referrer: ref });
-  gtag("event", "page_view", { page_location: loc, page_referrer: ref, page_title: (document.title || "").slice(0, 300) });
+  gtag("event", "page_view", { page_location: loc, page_referrer: ref, page_title: lastTitle.slice(0, 300) });
 }
 
-/** A page was shown. Its page view is sent a moment later (so the page has set its title), or at once with `now`. Nothing for HELD pages. */
+/** While a page view waits: send it once the page has its own title and it has held for SETTLE ms, or at CEILING ms whatever the title. */
+function tick(): void {
+  timer = undefined;
+  if (!pending) return;
+  const now = Date.now();
+  const t = document.title || "";
+  if (t !== seen) { seen = t; seenAt = now; }
+  if ((t !== before && now - seenAt >= SETTLE) || now - notedAt >= CEILING) { flush(); return; }
+  timer = setTimeout(tick, STEP);
+}
+
+/** A page was shown. Its page view is sent once the page has set its own title (tick), or at once with `now`. Nothing for HELD pages. */
 export function notePage(href: string, now = false): void {
   if (!wanted || withdrawn || watchGoogle()) return;
   try {
@@ -248,7 +274,11 @@ export function notePage(href: string, now = false): void {
     if (!loc || loc === (pending ?? lastSent)) return;   // only a query string changed: the same page for Google Analytics
     flush();
     pending = loc;
-    if (now) flush(); else timer = setTimeout(flush, 1000);
+    if (now) { flush(); return; }
+    before = lastTitle || bootTitle;
+    seen = document.title || "";
+    notedAt = seenAt = Date.now();
+    timer = setTimeout(tick, STEP);
   } catch { /* ignore */ }
 }
 
@@ -265,6 +295,7 @@ export function AnalyticsPageViews(): null {
 export function setAnalyticsActiveForTest(on: boolean | null): void { activeOverride = on; }
 export function resetAnalyticsForTest(): void {
   state = null; wanted = false; loaded = false; hooked = false; withdrawn = false; lastSent = ""; pending = null;   // the history guard stays: one per window
+  bootTitle = document.title; lastTitle = ""; before = ""; seen = ""; seenAt = 0; notedAt = 0;
   if (timer) clearTimeout(timer);
   timer = undefined;
   listeners.clear();

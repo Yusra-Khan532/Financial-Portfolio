@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.finlitventures/finlit",
+  "title": "FinLit Indian stock data",
+  "description": "Free, read-only Indian stock, mutual fund and market data from company filings and exchange prices.",
+  "version": "1.0.0",
+  "websiteUrl": "https://finlitventures.com/mcp",
+  "icons": [
+    {"src": "https://finlitventures.com/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"]}
+  ],
+  "remotes": [
+    {"type": "streamable-http", "url": "https://finlitventures.com/mcp"}
+  ]
+}
