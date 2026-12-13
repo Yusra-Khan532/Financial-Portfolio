@@ -31,6 +31,13 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | Company names the data provider cut at 35 characters (about 15 of 5,900, e.g. "Sri Lakshmi Saraswathi Textiles (Ar") | completed from the depository's ISIN list (`finlit/company_names.py`), only where one issuer matches the cut name word for word; a name it cannot be sure of is left as sent and listed by the data audit | the full name in `companies.name` and the screener's copy in `scores.name`; **the provider's own name kept** in the new column `companies.provider_name` (migration 241) | `UPDATE scores s SET name = c.provider_name, changed_at = now() FROM companies c WHERE c.symbol = s.symbol AND c.provider_name IS NOT NULL AND s.name = c.name;` then `UPDATE companies SET name = provider_name, provider_name = NULL WHERE provider_name IS NOT NULL;` |
 
+**13 Dec 2026, task #663** (a new database table, nothing removed or moved; created at the first deploy of this change, `worker migrate`; measured first: disk 64.4% used, database 5,872 MB, from `/api/jobs/status` at 07:45 IST):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `seo_facts` (migration 245): each company's compact facts record, the figures its page shows to search engines and AI crawlers (`finlit/seofacts.py`), one row per company and basis | new table; measured 1,298 bytes a row as stored (1,717 characters of JSON) for a large company on the test database, so about 8 MB for about 5,900 companies, under 0.2% of the database; filled by the nightly `score` job (at most 1,500 companies a night; it scores each company again once its score is 7 days old, so every listed company has a row within about a week) and by every full report build, and written for each company just before the `prune` job drops its stored report, in the same commit | the database (`seo_facts`); figures a visitor who is not signed in may see, each with its own date, no member data | drop the table and revert the PR: the company pages go back to reading stored reports only |
+| Rows of companies that leave the symbol list | kept (a few KB each); the page reads a row only for a company in `companies` | `seo_facts` | none needed |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.

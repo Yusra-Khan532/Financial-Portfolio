@@ -25,7 +25,7 @@ from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from . import jsonx
-from . import scorelive, snapshot, wake
+from . import scorelive, seofacts, snapshot, wake
 from .calendars import why as fail_reason
 from .config import Settings, get_settings
 from .finedge import ESSENTIAL_KEYS, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
@@ -164,6 +164,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
         else:
             # Saved once, under the basis that was asked for (a company with only standalone accounts is not stored twice).
             await store.save_snapshot(symbol, statement, sections, row, sections["price"]["daily"])
+        await seofacts.keep(store, symbol, statement, sections)   # task #663: the company page's own figures, kept after its report is pruned (never raises)
         try:
             cov = sections["summary"]["dataQuality"]["coverage"]
             if not slim:
@@ -259,6 +260,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
         sections = await _build_sections(client, store, symbol, bundle, company, supplement=False)
         checks = sections["summary"]["dataQuality"]["checks"]
         await store.save_snapshot(symbol, statement, sections, snapshot.score_row(sections), sections["price"]["daily"])
+        await seofacts.keep(store, symbol, statement, sections)   # task #663 (never raises)
         try:
             await store.save_coverage(symbol, statement, sections["summary"]["dataQuality"]["coverage"])
         except Exception:

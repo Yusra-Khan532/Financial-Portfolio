@@ -1165,6 +1165,10 @@ class Store:
                         chunk = drop[i:i + self.PRUNE_CHUNK]
                         async with conn.transaction():   # per company the report and its prices go together; the small score row stays, so the screeners keep every company scored
                             await self._plan_per_call(conn)   # only these companies' compressed days are unpacked, on every batch, not just the first five
+                            # task #663: the company page's figures are kept first (table seo_facts), in the same commit, so a page never loses them
+                            from . import seofacts
+                            kept, _ = await seofacts.keep_before_drop(conn, chunk, timeout=T)
+                            out["facts_kept"] = out.get("facts_kept", 0) + kept
                             out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
                             await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
                         gone += chunk
