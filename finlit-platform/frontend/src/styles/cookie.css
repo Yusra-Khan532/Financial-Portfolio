@@ -3,7 +3,7 @@
 .ck-banner { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray, 50) + 10);
   display: flex; justify-content: center; pointer-events: none; }
 .ck-in { pointer-events: auto; display: flex; align-items: center; gap: 12px 20px; width: 100%; max-width: 980px; box-sizing: border-box; padding: 14px 16px;
-  background: var(--s1); color: var(--text); border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-card, 12px); box-shadow: 0 14px 32px -12px #000a; }
+  background: var(--s1); color: var(--text); border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-card, 12px); box-shadow: var(--lift); }
 .ck-text { margin: 0; flex: 1; min-width: 0; max-width: none; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
 .ck-text b { color: var(--text); }
 .ck-text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
