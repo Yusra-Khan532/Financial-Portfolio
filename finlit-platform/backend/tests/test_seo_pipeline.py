@@ -28,14 +28,17 @@ RETIRED_ART_SHA1 = {
     "29714839d36ae3c82767c56da6ca3e8c9ed87936": "brand/finlit-ventures-logo-on-light.png",
     "2c5ce1ae90afc4b7faad7aed88175b89710b3b1b": "brand/finlit-ventures-pdf-logo.jpg",
 }
-# Stage S1 (brand and wording in search and sharing) removes these and empties the lists.
-KNOWN_GAPS_RETIRED_IMAGES = {"/og-finlit-1200x630.png", "/brand/finlit-ventures-logo-light.png"}
-RETIRED_WORDS = ("FinLit IQ", "Silver", "Basic plan", "Everything stays free")    # task #283 retired the IQ; task #410 changed the plans
-KNOWN_GAPS_LLMS_WORDS = {"FinLit IQ", "Silver"}
-# Stage S2 (duplicates and soft 404s): addresses with a value in them that get one generic, indexable head for every value, and a made-up value that
-# answers 200 instead of 404 (measured live on 12 Dec: /sectors/zz-not-a-sector, /etfs/ZZNOTREAL, /funds/zz-made-up, /legal/zz-not-a-doc ... all 200).
-KNOWN_GAPS_GENERIC_HEAD = {"learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "superinvestors", "superinvestors/name", "timeline"}
-KNOWN_GAPS_SOFT_404 = KNOWN_GAPS_GENERIC_HEAD | {"legal"}
+# Stage S1 (brand and wording in search and sharing, task #661, 13 Dec 2026) emptied these lists: the share picture and the publisher logos are the
+# 6 Dec pack's, and llms.txt names nothing retired. The tests below now hold that.
+KNOWN_GAPS_RETIRED_IMAGES: set = set()
+RETIRED_WORDS = ("FinLit IQ", "Silver", "Basic plan", "Everything stays free",     # task #283 retired the IQ; task #410 changed the plans
+                 "Health Score")                                                  # the fund score is the Mutual Fund Score (S1 found the old name)
+KNOWN_GAPS_LLMS_WORDS: set = set()
+# Stage S2 (duplicates and soft 404s, task #662, 13 Dec 2026) emptied these lists. Measured live on 12 Dec: /sectors/zz-not-a-sector, /etfs/ZZNOTREAL,
+# /funds/zz-made-up, /legal/zz-not-a-doc ... all answered 200, and /etfs/NIFTYBEES and /etfs/GOLDBEES shared one title. Now each value is looked up (web.py
+# looked_up; tests/test_seo_values_662.py fetches a made-up value of every kind through the app and expects a 404) and each real one has its own head.
+KNOWN_GAPS_GENERIC_HEAD: set = set()
+KNOWN_GAPS_SOFT_404: set = set()
 # A permanent redirect lands on a page search may index, except where the new page is deliberately kept out of search.
 REDIRECT_TO_PRIVATE_OK = {
     "sector-rotation": "Sector Rotation is a Gold-only page (SectorGoldOnly), noindex on purpose; the old link from stock pages still reaches it",
@@ -94,6 +97,50 @@ def test_llms_txt_names_nothing_retired_beyond_the_known_gaps():
     found = {w for w in RETIRED_WORDS if re.search(r"\b" + re.escape(w) + r"\b", text)}
     assert found - KNOWN_GAPS_LLMS_WORDS == set(), f"llms.txt names something retired: {found - KNOWN_GAPS_LLMS_WORDS}"
     assert KNOWN_GAPS_LLMS_WORDS - found == set(), f"fixed: remove {KNOWN_GAPS_LLMS_WORDS - found} from KNOWN_GAPS_LLMS_WORDS (stage S1)"
+
+
+def test_the_share_picture_is_the_logo_packs_lockup_under_a_new_name_and_every_head_names_it():
+    """S1: the share picture is made from the pack's lockup (make-share-images.py) under a name the 28 Nov picture never had, so WhatsApp, LinkedIn and
+    X fetch it afresh; the site shell (index.html) names the same picture; the publisher logos are the pack's lockup PNG."""
+    from PIL import Image
+    assert seo.OG_IMAGE == "/brand/finlit-share-1200x630.png" and seo.PUBLISHER_LOGO == "/brand/finlit-lockup-light@1x.png"
+    with Image.open(PUBLIC_DIR / seo.OG_IMAGE.lstrip("/")) as im:
+        assert im.size == (1200, 630)
+    shell = (PUBLIC_DIR.parent / "index.html").read_text()
+    assert f'<meta property="og:image" content="{BASE}{seo.OG_IMAGE}">' in shell
+    assert "og-finlit-1200x630" not in shell and "FinLit IQ" not in shell
+    script = (PUBLIC_DIR.parent / "scripts" / "make-share-images.py").read_text()
+    assert 'LOCKUP = "public/brand/finlit-lockup-dark@1x.png"' in script and "scripts/assets/finlit-ventures-logo" not in script.split("def pdf_logo")[0]
+    head = seo.render_static(BASE, "").head
+    assert f'<meta property="og:image:alt" content="{seo.OG_IMAGE_ALT}">' in head and f'<meta name="twitter:image:alt" content="{seo.OG_IMAGE_ALT}">' in head
+
+
+def test_the_social_banners_exist_at_the_addresses_browser_prompt_p5_uses():
+    from PIL import Image, ImageChops
+    for name, size in {"linkedin-cover-1128x191.png": (1128, 191), "x-header-1500x500.png": (1500, 500),
+                       "youtube-banner-2560x1440.png": (2560, 1440), "facebook-cover-1640x624.png": (1640, 624)}.items():
+        f = PUBLIC_DIR / "brand" / "social" / name
+        assert f.is_file(), f"/brand/social/{name} (browser prompt P5 opens it)"
+        assert f"https://finlitventures.com/brand/social/{name}" in (PUBLIC_DIR.parents[1] / "docs" / "search-growth" / "BROWSER-PROMPTS-2026-12.md").read_text()
+        with Image.open(f) as im:
+            assert im.size == size
+            if name.startswith("youtube"):                 # everything that is not background sits inside the 1546 x 423 middle every screen shows
+                rgb = im.convert("RGB")
+                bg = rgb.getpixel((0, 0))
+                left, top, right, bottom = ImageChops.difference(rgb, Image.new("RGB", rgb.size, bg)).getbbox()   # the drawn part
+                assert (left, top) >= ((2560 - 1546) // 2, (1440 - 423) // 2) and (right, bottom) <= ((2560 + 1546) // 2, (1440 + 423) // 2)
+
+
+def test_the_blog_describes_and_never_advises():
+    """S1: the gold and silver ETF article told the reader what to do before buying ("Four things to check before you buy any gold or silver ETF",
+    "Decide how much of your savings belongs in metals"). The blog describes; this holds every article's words, as the server and the page carry them."""
+    from finlit.blog_articles import ARTICLES
+    advice = re.compile(r"before you (buy|sell|invest|pick)|you should (buy|sell|hold|invest)|\bdecide how much\b|tempts you", re.I)
+    words = json.dumps(ARTICLES, ensure_ascii=False)
+    pages = "".join(p.read_text() for p in (PUBLIC_DIR.parent / "src" / "content" / "blog594").glob("*.html"))
+    pages += (PUBLIC_DIR.parent / "src" / "content" / "blog594" / "articles.json").read_text()
+    for text in (words, pages):
+        assert not advice.search(text), advice.search(text).group(0)
 
 
 def test_no_new_page_type_gets_a_generic_duplicate_head_or_answers_200_to_a_made_up_value():

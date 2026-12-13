@@ -82,6 +82,7 @@ from .background import etag_matches, spawn
 from . import ready as ready_mod
 
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
+FIN_BATCH_MAX = 150     # task #660 (A1c): companies per /api/batch/stocks/financials call (a portfolio and its watchlists)
 CACHE_STOCK = "public, max-age=60, stale-while-revalidate=600"
 CACHE_INDEX = "public, max-age=300, stale-while-revalidate=86400"
 PUBLIC_SECTIONS = set(SECTIONS) - {"price"}  # full daily history only via ranges
@@ -924,6 +925,29 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 pass
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
         return cached(request, body, etag, "public, max-age=300, stale-while-revalidate=1800", started)
+
+    @app.get("/api/batch/stocks/financials")
+    async def financials_batch(request: Request, symbols: str = Query(..., max_length=4000), statement: str = Query("consolidated")):
+        """Task #660 (A1c, 01-n2): the Dashboard asked /api/stocks/<symbol>/financials once per company held or watched (137 calls on one open). This answers
+        up to FIN_BATCH_MAX of them in one call: {"items": {SYMBOL: the stored financials, exactly as the single route serves it, or null}}. A company with
+        nothing stored yet is null and the page asks the single route for it, which prepares the report as before. Public data, cached like the single route."""
+        started = time.perf_counter()
+        syms = list(dict.fromkeys(x.strip().upper() for x in symbols.split(",") if x.strip()))
+        if not syms or len(syms) > FIN_BATCH_MAX or not all(SYMBOL.match(x) for x in syms):
+            return JSONResponse({"status": "invalid_symbols", "detail": f"Send 1 to {FIN_BATCH_MAX} symbols, comma-separated."}, status_code=400)
+        if statement not in ("consolidated", "standalone"):
+            return JSONResponse({"status": "invalid_statement"}, status_code=400)
+        store, sem = app.state.store, asyncio.Semaphore(16)
+
+        async def one(sym: str):
+            async with sem:
+                return sym, await store.get_section(sym, statement, "financials")
+
+        hits = await asyncio.gather(*(one(x) for x in syms))
+        # "financials" is the same for every plan and carries no retired score (entitlements.varies_by_plan, RETIRED_SECTIONS): the stored bytes go out as they are
+        body = b'{"items":{' + b",".join(jsonx.dumps(sym) + b":" + (bytes(hit[0]) if hit else b"null") for sym, hit in hits) + b"}}"
+        etag = '"' + hashlib.sha1(b"|".join((sym.encode() + b"=" + (hit[1].encode() if hit else b"-")) for sym, hit in hits)).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        return cached(request, body, etag, CACHE_STOCK, started)
 
     @app.get("/api/stocks/{symbol}/{name}")
     async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated")):

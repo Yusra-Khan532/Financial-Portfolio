@@ -60,9 +60,13 @@ export function reportError(e: unknown, kind: "render" | "chunk" | "script" | "p
   } catch { /* reporting must never cause an error of its own */ }
 }
 
-/** Page-wide safety nets: a failed preload (Vite's own event) reloads once; uncaught errors and rejected promises are reported. */
+/** Page-wide safety nets: a failed preload (Vite's own event) reloads once; uncaught errors and rejected promises are reported.
+ *  Task #660 (15-1, Stress Lab): the event is never cancelled. Cancelling it (`preventDefault`) tells Vite to swallow the failure, so the page's import
+ *  resolved to `undefined` and the page then failed on that ("Cannot read properties of undefined (reading 'default')"), which the error card could not
+ *  tell from a bug: it said "Something went wrong on this page" while the tab reloaded. Left alone, the import fails with the real reason, the card says
+ *  the page did not finish loading, and every other caller of a dynamic import gets the real error too. */
 export function installResilience(): void {
-  window.addEventListener("vite:preloadError", (ev) => { ev.preventDefault(); reportError((ev as unknown as { payload?: unknown }).payload ?? "preload failed", "chunk"); reloadOnce(); });
+  window.addEventListener("vite:preloadError", (ev) => { reportError((ev as unknown as { payload?: unknown }).payload ?? "preload failed", "chunk"); reloadOnce(); });
   window.addEventListener("error", (ev) => { if (ev.error) reportError(ev.error, "script"); });
   window.addEventListener("unhandledrejection", (ev) => reportError(ev.reason, isChunkError(ev.reason) ? "chunk" : "promise"));
 }

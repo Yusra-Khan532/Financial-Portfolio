@@ -28,6 +28,7 @@ import type { FundDetail } from "../../lib/mf";
 import { INV_SORT_LABEL, KIND_TAG, etfRows, heldWord, sortInv, type InvSort, healthText, investLine, investRows, navText, type InvRow } from "../../lib/dashInvest";
 import { useEtfPortfolio, type EtfRow } from "../../lib/etfPortfolio";
 import { afterDot } from "../../lib/dots";
+import { financialsOf } from "../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
 
 export type Followed = { symbol: string; name: string | null };
 export type StockTab = "all" | "watchlist" | "portfolio" | "mf" | "etf";   // task #135: Mutual funds and ETFs added; task #248: Portfolio is shown as "Equity" (was "Shares")
@@ -123,7 +124,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
   const shown = more.visible, invShown = tab === "etf" ? invList : invMore.visible;   // task #223: the ETFs chip lists every ETF (it has no Show all)
   const syms = isStockTab ? shown.map((f) => f.symbol) : invShown.filter((r) => r.symbol).map((r) => r.symbol as string);
   const pm = usePlanPrism(syms, model);   // task #283: FinLit Prism for plans that have it, a locked pill otherwise
-  const finsAll = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => apiGet<Financials>(`/api/stocks/${s}/financials`), staleTime: 60_000, retry: false })) });
+  const finsAll = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => financialsOf<Financials>(s), staleTime: 60_000, retry: false })) });
   const leads = useQueries({ queries: allSyms.map((s) => ({ queryKey: ["leadership", s], queryFn: () => apiGet<Leadership>(`/api/stocks/${encodeURIComponent(s)}/leadership`), staleTime: 15 * 60_000, retry: false })) });
   const finOf = new Map(allSyms.map((s, i) => [s, finsAll[i]])), leadOf = new Map(allSyms.map((s, i) => [s, leads[i]]));
   const fins = syms.map((s) => finOf.get(s)!);
@@ -238,7 +239,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
 export function Signals({ followed, caps = new Map() }: { followed: Followed[]; caps?: ReadonlyMap<string, number | null> }) {
   const syms = followed.map((f) => f.symbol);
   const quotes = useQuotesFor(syms), qm = quoteMap(quotes.data);
-  const fins = useQueries({ queries: syms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => apiGet<Financials>(`/api/stocks/${s}/financials`), staleTime: 60_000, retry: false })) });
+  const fins = useQueries({ queries: syms.map((s) => ({ queryKey: ["stock", s, "/financials"], queryFn: () => financialsOf<Financials>(s), staleTime: 60_000, retry: false })) });
   const leads = useQueries({ queries: syms.map((s) => ({ queryKey: ["leadership", s], queryFn: () => apiGet<Leadership>(`/api/stocks/${encodeURIComponent(s)}/leadership`), staleTime: 15 * 60_000, retry: false })) });
   const idx = useIndices(), day = dayWord(new Date(), idx.data?.asOf ?? null);
   const loading = quotes.isLoading || fins.some((f) => f.isLoading) || leads.some((l) => l.isLoading);

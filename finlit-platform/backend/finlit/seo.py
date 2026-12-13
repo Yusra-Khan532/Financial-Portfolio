@@ -17,6 +17,7 @@ import time
 from urllib.parse import quote
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .normalize.glossary import TERMS
@@ -25,7 +26,12 @@ from .report_format import day_text
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
 SITE_NAME = "FinLit Ventures"
-OG_IMAGE = "/og-finlit-1200x630.png"
+# The share picture and the publisher logo are the 6 Dec 2026 logo pack's (task #553), since search pipeline stage S1 (task #661, 13 Dec 2026): the share
+# picture is made from the pack's lockup by frontend/scripts/make-share-images.py under a new name (the 28 Nov one was og-finlit-1200x630.png), and the
+# publisher logo is the pack's own lockup PNG, 1212 x 367, the same file the e-mails use.
+OG_IMAGE = "/brand/finlit-share-1200x630.png"
+PUBLISHER_LOGO = "/brand/finlit-lockup-light@1x.png"
+OG_IMAGE_ALT = "The FinLit Ventures logo, a green prism with a gold arrow, and the line: Follow the numbers, not the noise."
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice."
 IDENTITY = "Indian stock and mutual fund research platform"     # search growth M1: the same words on the site, in JSON-LD and on every outside profile
@@ -167,6 +173,19 @@ JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>); a real page only
 # while the doc is published (web.py asks finlit.learn).
 LEARN_DOC = re.compile(r"^learn/(?:sectors|economy)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
+# Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
+LOOKUP_PREFIXES = ("etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
+SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
+IPO_ID = re.compile(r"^[1-9][0-9]{0,7}$")                     # an IPO record's number
+SLUG_VALUE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")       # a sector, an investor, a blog post: lower-case words and hyphens
+
+
+def _value_ok(head: str, value: str) -> bool:
+    if head == "ipo":
+        return bool(IPO_ID.match(value))
+    if head in ("etfs", "timeline", "prism"):
+        return bool(SYMBOL_VALUE.match(value))
+    return len(value) <= 120 and bool(SLUG_VALUE.match(value))
 
 
 # Addresses that moved for good: answered with a 301 to the new address before anything else (web.py), and never listed in the sitemap. The query string is
@@ -241,6 +260,15 @@ def is_known(path: str) -> Optional[bool]:
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
         return True
+    head, _, value = p.rpartition("/")
+    if head == "learn/fno-academy":     # task #662: the Academy's lessons and tools are fixed (data/fno_academy.json)
+        return fno_item(value) is not None
+    if head in ("funds", "legal"):       # a fund is a number (above); the three legal documents are pages of their own (PUBLIC)
+        return False
+    if head == "blog" and blog_article(value):
+        return True
+    if head in LOOKUP_PREFIXES:          # task #662: looked up by web.py; a value that cannot be one is a 404 at once
+        return None if _value_ok(head, value) else False
     return any(p.startswith(x + "/") and p.count("/") == x.count("/") + 1 for x in PARAM_PREFIXES)
 
 
@@ -288,11 +316,13 @@ def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dic
         tags.append(f'<link rel="canonical" href="{_e(url)}">')
         tags.append(f'<link rel="alternate" hreflang="en-IN" href="{_e(url)}"><link rel="alternate" hreflang="x-default" href="{_e(url)}">')
         img = base + image
+        alt = OG_IMAGE_ALT if image == OG_IMAGE else title   # a page's own share picture (the blog's) shows its title
         tags += [f'<meta property="og:type" content="{og_type}">', f'<meta property="og:site_name" content="{SITE_NAME}">', f'<meta property="og:locale" content="en_IN">',
                  f'<meta property="og:title" content="{_e(title)}">', f'<meta property="og:description" content="{_e(desc)}">', f'<meta property="og:url" content="{_e(url)}">',
                  f'<meta property="og:image" content="{_e(img)}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                 f'<meta property="og:image:alt" content="{_e(alt)}">',
                  '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{_e(title)}">', f'<meta name="twitter:description" content="{_e(desc)}">',
-                 f'<meta name="twitter:image" content="{_e(img)}">']
+                 f'<meta name="twitter:image" content="{_e(img)}">', f'<meta name="twitter:image:alt" content="{_e(alt)}">']
     if extra:
         tags.append(extra)
     for block in ld:
@@ -379,6 +409,13 @@ def render_generic(base: str, path: str) -> Rendered:
         return Rendered(200, _head(base, p, title, "Every plan and option of a mutual fund and comparable funds of other fund houses, with NAVs. Information only.", False, []), "", "noindex", title)
     if p.startswith("blog/") and blog_article(p.split("/", 1)[1]):
         return render_blog_article(base, blog_article(p.split("/", 1)[1]))  # type: ignore[arg-type]
+    if p.startswith("learn/fno-academy/") and fno_item(p.rsplit("/", 1)[1]):
+        return render_fno(base, p.rsplit("/", 1)[1])  # type: ignore[return-value]
+    known = is_known(p)
+    if known is False:            # task #662: not an address of the site (web.py answers these with not_found before asking here)
+        return not_found(base)
+    if known is None:             # task #662: a value only a lookup can confirm (web.py makes it): never indexed without one
+        return _held(base, p)
     section = p.split("/")[0]
     parent = PUBLIC.get(section) or PUBLIC.get(p.rsplit("/", 1)[0])
     if p.startswith("legal/") and p in PUBLIC:
@@ -844,7 +881,7 @@ def render_journal_post(base: str, post: Dict[str, Any]) -> Rendered:
     published, updated = post.get("publishedAt"), post.get("updatedAt")
     article: Dict[str, Any] = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": post["title"][:110], "description": desc, "url": f"{base}/{path}",
                                "mainEntityOfPage": f"{base}/{path}", "author": {"@type": "Person", "name": post.get("author") or SITE_NAME},
-                               "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/", "logo": {"@type": "ImageObject", "url": base + OG_IMAGE}},
+                               "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/", "logo": {"@type": "ImageObject", "url": base + PUBLISHER_LOGO}},
                                "image": base + OG_IMAGE, "isAccessibleForFree": True, "articleSection": post.get("region") or "Global"}
     if published:
         article["datePublished"] = published
@@ -915,7 +952,7 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
 
 # ---------------------------------------------------------------------------------------------------------------- the blog (task #594)
 
-BLOG_PUBLISHER = {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT, "logo": {"@type": "ImageObject", "url": _SITE_ROOT + "/brand/finlit-ventures-logo-light.png"}}
+BLOG_PUBLISHER = {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT, "logo": {"@type": "ImageObject", "url": _SITE_ROOT + PUBLISHER_LOGO}}
 BLOG_DISCLAIMER = "Information and education only. Not investment advice and not a recommendation to buy, sell or hold any security or fund. FinLit Ventures is not registered with SEBI as an investment adviser or research analyst."
 
 
@@ -974,6 +1011,258 @@ def render_blog_article(base: str, a: Dict[str, Any]) -> Rendered:
     return Rendered(200, _head(base, path, title, a["description"], True, ld, "article", image=image, extra=extra), body, "index", title)
 
 
+# ---------------------------------------------------------------------------------------------------------------- pages with a value (search pipeline S2, task #662)
+# Until 13 Dec 2026 these addresses were answered with their section's head whatever the value: /etfs/NIFTYBEES and /etfs/GOLDBEES both read "ETFs | FinLit"
+# (Google folds pages with one title and heading together as duplicates), and /etfs/zz-made-up answered 200 (a soft 404). Now web.py looks each value up
+# the way its page does: a made-up value is a 404, and a real one has its own title, description and heading from the figures the page shows.
+# Indexed: an ETF, an IPO, a tracked superinvestor and an F&O Academy lesson or tool. Own head but kept out of search (noindex): a sector or industry and
+# a filed name (Gold only: a visitor below Gold sees a lock), FinLit Prism (its scores are plan-gated, and a score never goes in a head) and a company's
+# timeline (exchange and news headlines; the company's own page, /stocks/<symbol>, is the one indexed).
+
+FUND_NOTE = "Describes the fund from exchange and AMFI data; not a recommendation. Information only, not investment advice."
+IPO_NOTE = "Describes the issue from the exchanges' and the offer documents' data; not a recommendation to apply. Information only, not investment advice."
+_DATA = Path(__file__).parent / "data"
+_static: Dict[str, Any] = {}
+
+
+def _data_file(name: str) -> Dict[str, Any]:
+    """A JSON file of finlit/data, read once per process (the F&O Academy's index, the tracked investors)."""
+    if name not in _static:
+        try:
+            _static[name] = json.loads((_DATA / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            _static[name] = {}
+    return _static[name]
+
+
+def fno_item(slug: str) -> Optional[Tuple[str, Dict[str, Any]]]:
+    """An F&O Academy lesson or tool by its address (data/fno_academy.json, written from the app's own lessons by a frontend test), or None."""
+    a = _data_file("fno_academy.json")
+    for m in a.get("modules", []):
+        for i, lesson in enumerate(m.get("lessons", [])):
+            if lesson.get("id") == slug:
+                return "lesson", {**lesson, "module": m, "index": i}
+    for t in a.get("tools", []):
+        if t.get("id") == slug:
+            return "tool", t
+    return None
+
+
+def fno_slugs() -> List[str]:
+    a = _data_file("fno_academy.json")
+    return [x["id"] for m in a.get("modules", []) for x in m.get("lessons", [])] + [t["id"] for t in a.get("tools", [])]
+
+
+def tracked_investor(key: str) -> Optional[Dict[str, Any]]:
+    """One of the investors FinLit's editors track (data/tracked_investors.json): their own page, open to search. None for any other key."""
+    return next((i for i in _data_file("tracked_investors.json").get("investors", []) if i.get("key") == key), None)
+
+
+def tracked_keys() -> List[str]:
+    return [i["key"] for i in _data_file("tracked_investors.json").get("investors", []) if i.get("key")]
+
+
+def _clip(text: str, n: int = DESC_MAX_COMPANY) -> str:
+    """At most n characters, cut at a whole word (Bing flags descriptions over about 155 characters)."""
+    t = " ".join(str(text).split())
+    return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0].rstrip(" ,;:-(") + "…"
+
+
+def _fit(*sentences: str, n: int = DESC_MAX_COMPANY) -> str:
+    """Whole sentences, in order, while they fit in n characters (the first always, cut at a word if it alone is too long): a description never ends mid-sentence
+    when a shorter one would do."""
+    parts = [" ".join(x.split()) for x in sentences if x and x.strip()]
+    out = _clip(parts[0], n) if parts else ""
+    for x in parts[1:]:
+        if len(out) + 1 + len(x) <= n:
+            out += " " + x
+    return out
+
+
+def _title(*options: str) -> str:
+    """The first title that fits a search result (about 65 characters); else the last one, cut at a whole word."""
+    for t in options:
+        if len(t) <= 65:
+            return t
+    return _clip(options[-1], 65)
+
+
+def _rs(v: Any) -> str:
+    f = _num(v)
+    if f is None:
+        return ""
+    return "₹" + (inr(f) if f == int(f) else inr(f, 2))
+
+
+def _held(base: str, p: str) -> Rendered:
+    """A value only a lookup can confirm, when no lookup was made: the section's head, never indexed."""
+    parent = PUBLIC.get(p.rsplit("/", 1)[0]) or PUBLIC.get(p.split("/")[0])
+    title = f"{parent.crumb} | {BRAND}" if parent and parent.crumb else f"{BRAND}"
+    return Rendered(200, _head(base, p, title, parent.description if parent else ABOUT_FIRST, False, []), "", "noindex", title)
+
+
+def _kept_out(base: str, path: str, title: str, desc: str, h1: str, paras: List[str], trail: List[Tuple[str, str]]) -> Rendered:
+    """A real page with its own head that stays out of search (noindex): its title and heading still name it, so a shared link reads right."""
+    return Rendered(200, _head(base, path, title, desc, False, [_crumbs(base, trail)]), _body(h1, paras, NAV, path), "noindex", title)
+
+
+def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
+    """One ETF (/etfs/<symbol>): its name, fund house, category and the latest price and returns the stored data holds, as its page shows them."""
+    sym = str(r["symbol"]).upper()
+    name, house, cat = r.get("display_name") or sym, r.get("fund_house"), r.get("category_label")
+    path = f"etfs/{sym}"
+    title = _title(f"{name} ({sym}): Price, Returns and Risk | {BRAND}", f"{name} ({sym}) | {BRAND}", f"{sym} ETF | {BRAND}")
+    what = f"{name} ({sym}) is " + (f"a {cat} exchange-traded fund" if cat else "an exchange-traded fund") + (f" from {house}." if house else ".")
+    price, day = _num(r.get("price")), r.get("price_date")
+    price_txt = f"Last price {_rs(price)} on {say_day(_day(day))}." if price and day else ""
+    rets = [f"{lbl} {v:.2f}%" for lbl, v in (("1 year", _num(r.get("ret_1y"))), ("3 years", _num(r.get("cagr_3y"))), ("5 years", _num(r.get("cagr_5y")))) if v is not None and abs(v) >= 0.005]
+    ret_txt = ("Price return over " + "; ".join(rets).replace("3 years", "3 years a year").replace("5 years", "5 years a year") + ". Past returns do not describe what a fund will do next.") if rets else ""
+    one_year = _num(r.get("ret_1y"))
+    desc = _fit(what, price_txt, f"1-year return {one_year:.2f}%." if one_year is not None and abs(one_year) >= 0.005 else "", "Price, returns, risk and holdings.",
+                "Information only.")
+    ld = [_crumbs(base, [("ETFs", "/etfs"), (name, "/" + path)]),
+          {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/{path}", "description": desc, **({"provider": {"@type": "Organization", "name": house}} if house else {})}]
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), _body(name, [x for x in (what, price_txt, ret_txt, FUND_NOTE) if x], NAV, path), "index", title)
+
+
+def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
+    """One IPO (/ipo/<id>): its board, sector, dates, price band, size and subscription, from the IPO record its page reads (finlit/ipoapi.py)."""
+    name = str(r.get("name") or "").strip() or f"IPO {ig_id}"
+    path = f"ipo/{ig_id}"
+    board = "SME" if str(r.get("board") or "").lower() == "sme" else "mainboard"
+    title = _title(f"{name} IPO: Price Band, Dates and Subscription | {BRAND}", f"{name} IPO: Dates and Price Band | {BRAND}", f"{name} IPO | {BRAND}")
+    opened, closed, listed_on = (say_day(_day(r.get(k))) for k in ("openDate", "closeDate", "listingDate"))
+    lo, hi, issue = _num(r.get("priceLow")), _num(r.get("priceHigh")), _num(r.get("issuePrice"))
+    band = f"price band {_rs(lo)} to {_rs(hi)}" if lo and hi and lo != hi else (f"issue price {_rs(issue or hi or lo)}" if (issue or hi or lo) else "")
+    size, sub = _num(r.get("issueSizeCr")), _num(r.get("subscription"))
+    lp = _num(r.get("listingPrice")) if r.get("status") == "listed" else None
+    facts = [x for x in (f"bidding {opened} to {closed}" if opened and closed else "", band, f"issue size ₹{inr(size, 2 if size < 100 else 0)} crore" if size else "",
+                         f"subscribed {sub:.2f} times" if sub else "", f"listed on {listed_on} at {_rs(lp)}" if lp and listed_on else "") if x]
+    what = f"{name} IPO: a {board} issue" + (f" in {r['sector']}" if r.get("sector") else "") + "."
+    desc = _clip(f"{name} IPO ({board}" + (f", {r['sector']}" if r.get("sector") else "") + "): " + (", ".join(facts) + ". " if facts else "")
+                 + "Timetable, subscription by category, listing and offer documents.")
+    paras = [what] + ([" ".join(f[0].upper() + f[1:] + "." for f in facts)] if facts else []) + [
+        "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source.", IPO_NOTE]
+    ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), _body(f"{name} IPO", paras, NAV, path), "index", title)
+
+
+def render_sector(base: str, slug: str, row: Dict[str, Any], kind: str) -> Rendered:
+    """One sector or industry group (/sectors/<slug>): its own name in the head; noindex, as the page is for Gold members (a lock below Gold)."""
+    name = str(row.get("name") or slug.replace("-", " ").title())
+    n = row.get("stocks_counted") or row.get("stocks_listed")
+    title = f"{name}: NSE {kind} | {BRAND}"
+    desc = _fit(f"{name} on NSE" + (f", {n} stocks" if isinstance(n, int) and n else "") + f": what its stocks are doing, a year of readings and how it compares with the other {kind} groups.",
+                "For Gold members.")
+    return _kept_out(base, f"sectors/{slug}", title, desc, name, [desc, DISCLAIMER], [("Sectors", "/sectors"), (name, f"/sectors/{slug}")])
+
+
+def render_superinvestor(base: str, key: str, name: str, tracked: bool, by_name: bool = False, facts: Optional[Dict[str, Any]] = None) -> Rendered:
+    """A superinvestor's page. A tracked investor (/superinvestors/<key>, chosen by FinLit's editors) is open to search: the head names the investor and what
+    the page shows, never a holding. A filed name as written (/superinvestors/name/<key>, or an older /superinvestors/<key>) stays out of search.
+    `facts`: the free list's own figures for the filed name of the same key (companies, valueCr, asOf, pricesAt), the ones a visitor below Gold sees on the
+    page; never the Gold-only figures of the investor's grouped names."""
+    path = f"superinvestors/{'name/' if by_name else ''}{key}"
+    f = facts or {}
+    n, v, day = f.get("companies"), _num(f.get("valueCr")), _day(f.get("pricesAt"))
+    figures = (f"{name} is named with 1% or more in {n} listed {'company' if n == 1 else 'companies'}" + (f" (filings to {f['asOf']})" if f.get("asOf") else "")
+               + f", worth ₹{inr(v)} crore at the prices of {say_day(day)}.") if isinstance(n, int) and n and v and day else ""
+    desc = _fit(figures or f"What {name} holds, from listed companies' shareholding filings: stakes of 1% or more, their value today and the year's moves.",
+                "Stakes, their value and the year's moves." if figures else "", "Information only, not advice.")
+    trail = [("Superinvestors", "/superinvestors"), (name, "/" + path)]
+    if not tracked:
+        return _kept_out(base, path, f"{name}: Portfolio | {BRAND}", desc, f"{name}: portfolio", [desc], trail)
+    title = _title(f"{name} Portfolio: Stocks Held and Changes | {BRAND}", f"{name} Portfolio | {BRAND}")
+    paras = [desc] + ([figures] if figures and figures not in desc else []) + [(f"{name} is one of the investors FinLit's editors track: individuals widely followed as market investors, who are not promoters of the companies shown. "
+                    "The page groups the names they file under, checked against the filings."),
+             "Companies name every holder of 1% or more in their quarterly shareholding filings; smaller stakes and the prices paid are not in the filings. "
+             "The full portfolio, its sectors and the year's changes are for Gold members.", "Describes public filings; not a recommendation. Information only, not investment advice."]
+    ld = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "ProfilePage", "url": f"{base}/{path}", "name": title, "mainEntity": {"@type": "Person", "name": name}}]
+    return Rendered(200, _head(base, path, title, desc, True, ld, "profile"), _body(f"{name}: portfolio", paras, NAV, path), "index", title)
+
+
+def render_timeline(base: str, symbol: str, name: str) -> Rendered:
+    """A company's timeline (/timeline/<symbol>): exchange filings and news headlines in date order. Noindex: the company's own page is the one indexed."""
+    co = short_name(name)
+    desc = _fit(f"{co} ({symbol}): exchange filings and news headlines in date order, with the sentiment of each.", "Information only, not investment advice.")
+    return _kept_out(base, f"timeline/{symbol}", f"{co}: Filings, News and Sentiment | {BRAND}", desc, f"{co}: filings, news and sentiment", [desc],
+                     [("News sentiments", "/timeline"), (co, f"/timeline/{symbol}")])
+
+
+def render_prism(base: str, symbol: str, name: str) -> Rendered:
+    """FinLit Prism for one company (/prism/<symbol>). Noindex, and the head never carries a score: the scores are plan-gated."""
+    co = short_name(name)
+    desc = _fit(f"FinLit Prism for {co} ({symbol}): the company's financial health in four parts, each with its working.", "For Gold members.")
+    return _kept_out(base, f"prism/{symbol}", f"{co} FinLit Prism | {BRAND}", desc, f"{co} FinLit Prism", [desc], [("FinLit Prism", "/prism"), (co, f"/prism/{symbol}")])
+
+
+def _fno_blocks(blocks: List[Dict[str, Any]]) -> str:
+    out = []
+    for b in blocks:
+        if "p" in b:
+            out.append(f"<p>{_e(b['p'])}</p>")
+        elif "list" in b:
+            out.append("<ul>" + "".join(f"<li>{_e(x)}</li>" for x in b["list"]) + "</ul>")
+        elif "terms" in b:
+            out.append("<dl>" + "".join(f"<dt>{_e(t)}</dt><dd>{_e(d)}</dd>" for t, d in b["terms"]) + "</dl>")
+        elif "note" in b:
+            out.append(f"<p>{_e(b['note'])}</p>")
+        elif "formula" in b:
+            out.append(f"<p><code>{_e(b['formula'])}</code> {_e(b.get('what', ''))}</p>")
+    return "".join(out)
+
+
+def render_fno(base: str, slug: str) -> Optional[Rendered]:
+    """An F&O Academy lesson or practice tool (/learn/fno-academy/<slug>): its own title and summary, and for a lesson its full text and worked example
+    (the same words the page shows). None for an address that is not in the Academy."""
+    hit = fno_item(slug)
+    if hit is None:
+        return None
+    kind, x = hit
+    a = _data_file("fno_academy.json")
+    path = f"learn/fno-academy/{slug}"
+    trail = [("Learn", "/learn"), ("F&O Academy", "/learn/fno-academy"), (x["title"], "/" + path)]
+    title = _title(f"{x['title']} | F&O Academy | {BRAND}", f"{x['title']} | {BRAND}")
+    if kind == "tool":
+        desc = _fit(x["line"], "A free practice tool of FinLit's F&O Academy.", "Free.")
+        lesson = fno_item(x.get("lesson") or "")
+        lead = f'<p>Used in the lesson <a href="/learn/fno-academy/{_e(lesson[1]["id"])}">{_e(lesson[1]["title"])}</a>.</p>' if lesson else ""
+        ld = [_crumbs(base, trail)]
+        return Rendered(200, _head(base, path, title, desc, True, ld), _body(x["title"], [x["line"], a.get("risk", "")], NAV, path, lead=lead,
+                                                                             lead_links=(f"/learn/fno-academy/{lesson[1]['id']}",) if lesson else ()), "index", title)
+    m = x["module"]
+    desc = _fit(x["summary"], "A free F&O Academy lesson with a worked example and a quiz.", "A free F&O Academy lesson.")
+    ex = x.get("example") or {}
+    lead = _fno_blocks(x.get("body") or [])
+    if ex:
+        lead += f"<h2>Worked example: {_e(ex.get('title', ''))}</h2><ol>" + "".join(f"<li>{_e(s)}</li>" for s in ex.get("steps", [])) + f"</ol><p>{_e(ex.get('result', ''))}</p>"
+    if x.get("sources"):
+        lead += "<h2>Sources</h2><ul>" + "".join(f'<li><a href="{_e(s["url"])}" rel="noopener" target="_blank">{_e(s["label"])}</a></li>' for s in x["sources"]) + "</ul>"
+    lessons = m.get("lessons", [])
+    near = [(w, lessons[j]) for w, j in (("Before this", x["index"] - 1), ("Next", x["index"] + 1)) if 0 <= j < len(lessons)]
+    lead += "".join(f'<p>{w}: <a href="/learn/fno-academy/{_e(l["id"])}">{_e(l["title"])}</a></p>' for w, l in near)
+    ld = [_crumbs(base, trail),
+          {"@context": "https://schema.org", "@type": "LearningResource", "name": x["title"], "description": x["summary"], "url": f"{base}/{path}", "learningResourceType": "Lesson",
+           "inLanguage": "en-IN", "isAccessibleForFree": True, "isPartOf": {"@type": "Course", "name": "F&O Academy", "url": f"{base}/learn/fno-academy"},
+           "provider": {"@type": "Organization", "name": SITE_NAME, "url": _SITE_ROOT}}]
+    paras = [x["summary"], f"Module {m['n']}, {m['title']}: {m['line']}", a.get("risk", "")]
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
+                    _body(x["title"], [p for p in paras if p], NAV, path, lead=lead, lead_links=tuple(f"/learn/fno-academy/{l['id']}" for _, l in near)), "index", title)
+
+
+def render_cms_post(base: str, slug: str, c: Dict[str, Any]) -> Rendered:
+    """A post the team published from the admin's content screen (/blog/<slug>, from the site backend's /api/content/<slug>)."""
+    name = " ".join(str(c.get("title") or slug.replace("-", " ").capitalize()).split())
+    path = f"blog/{slug}"
+    title = _title(f"{name} | {BRAND} Blog", f"{name} | {BRAND}")
+    desc = _clip(_plain(c.get("excerpt") or "") or f"{name}, on the FinLit blog. Information and education only, not investment advice.")
+    day = _day(c.get("publishedAt") or c.get("createdAt"))
+    ld = [_crumbs(base, [("Blog", "/blog"), (name, "/" + path)]),
+          {"@context": "https://schema.org", "@type": "BlogPosting", "headline": name[:110], "description": desc, "url": f"{base}/{path}", "publisher": BLOG_PUBLISHER,
+           **({"datePublished": day.isoformat()} if day else {})}]
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), _body(name, [desc, BLOG_DISCLAIMER], NAV, path), "index", title)
+
+
 def not_found(base: str) -> Rendered:
     return Rendered(404, _head(base, "", f"Page not found | {BRAND}", "This page does not exist.", False, []), "", "noindex", "Page not found")
 
@@ -997,8 +1286,14 @@ def inject(index_html: str, r: Rendered) -> str:
 
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
+# The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
+# F&O Academy, so a copy made before them is never served.
+SITEMAP_KEY = "seo:sitemap:v2"
+
+
 def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
-                journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = ()) -> str:
+                journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
+                ipos: Tuple[Tuple[int, Optional[date]], ...] = ()) -> str:
     seen = set()
     rows: List[str] = []
 
@@ -1021,6 +1316,15 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     from .blog_articles import ARTICLES as BLOG
     for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
+    for slug in fno_slugs():                          # task #662: the F&O Academy's lessons and practice tools
+        add(f"learn/fno-academy/{slug}", None, "monthly", "0.6")
+    for key in tracked_keys():                        # task #662: the investors FinLit's editors track
+        add(f"superinvestors/{key}", today, "monthly", "0.5")
+    for sym, day in etfs:                             # task #662: each active ETF, dated by its last price
+        if SYMBOL.match(sym):
+            add(f"etfs/{sym}", day, "weekly", "0.6")
+    for ig_id, day in ipos:                           # task #662: each IPO record, dated by its listing (or bidding) day
+        add(f"ipo/{ig_id}", day, "monthly", "0.5")
     for code in funds:
         add(f"funds/{code}", today, "weekly", "0.5")
     for lt in letters:

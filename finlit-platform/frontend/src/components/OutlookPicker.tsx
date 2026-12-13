@@ -29,10 +29,12 @@ function Snapshot({ r, strip = false }: { r: Row; strip?: boolean }) {
 
 /** `current`: the company open on the page (none on the landing page). `layout="split"` (the forecasting page, task #395): the selected company and the search side by side,
  *  the snapshot as one KPI strip, and Quick picks / Last searched as two labelled rows; the default layout (the landing page, Stress Lab) is unchanged. */
-export function OutlookPicker({ current, intro, base = "/outlook", introText, picks, recents = true, layout = "stack" }: {
+export function OutlookPicker({ current, intro, base = "/outlook", introText, picks, onRetryPicks, recents = true, layout = "stack" }: {
   current?: string; intro?: boolean; base?: string; introText?: ReactNode; layout?: "stack" | "split";
   /** Quick picks from the caller (Stress Lab: only covered companies that have a stored page); `null` while they load, [] when none is ready. Left out: the Outlook picks. */
   picks?: { symbol: string; name: string }[] | null;
+  /** Set by the caller when its quick picks failed to load (or took too long): the empty list then says so, with Try again, instead of "appear here once ready". */
+  onRetryPicks?: () => void;
   /** "Last searched" is the Outlook page's own list; a page with its own coverage rule (Stress Lab) turns it off. */
   recents?: boolean;
 }) {
@@ -75,7 +77,9 @@ export function OutlookPicker({ current, intro, base = "/outlook", introText, pi
     <div className="olp-row"><span className="olp-l" id="olp-qp">Quick picks</span>
       <ul className="olp-chips" aria-labelledby="olp-qp">{list.map((p) => { const r = by.get(p.symbol); return (
         <li key={p.symbol}><Link to={to(p.symbol)} className={"olp-chip" + (cur === p.symbol ? " on" : "")} aria-current={cur === p.symbol ? "page" : undefined}>
-          <CoLogo symbol={p.symbol} name={p.name} size={20} inline /><b>{p.name}</b>{r && <small className={"mono" + tone(r.change_pct)}>{pct(r.change_pct)}</small>}</Link></li>); })}</ul>{own && picks === null && <span className="faint olp-wait">Loading…</span>}{own && picks && !picks.length && <span className="faint olp-wait">Quick picks appear here once company pages are ready. Search for a company above.</span>}</div>
+          <CoLogo symbol={p.symbol} name={p.name} size={20} inline /><b>{p.name}</b>{r && <small className={"mono" + tone(r.change_pct)}>{pct(r.change_pct)}</small>}</Link></li>); })}</ul>{own && picks === null && <span className="faint olp-wait">Loading…</span>}{own && picks && !picks.length && (onRetryPicks
+          ? <span className="faint olp-wait" role="status">Quick picks did not load. Search for a company above, or <button type="button" onClick={onRetryPicks}>try again</button>.</span>
+          : <span className="faint olp-wait">Quick picks appear here once company pages are ready. Search for a company above.</span>)}</div>
     {recent.length > 0 && (
       <div className="olp-row"><span className="olp-l" id="olp-rc">Last searched</span>
         <ul className="olp-chips" aria-labelledby="olp-rc">{recent.map((s) => <li key={s}><Link to={to(s)} className="olp-chip"><CoLogo symbol={s} name={by.get(s)?.name} size={20} inline /><b>{by.get(s)?.name ?? s}</b><small className="mono faint">{s}</small></Link></li>)}</ul></div>)}

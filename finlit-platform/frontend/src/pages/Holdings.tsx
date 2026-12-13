@@ -53,7 +53,8 @@ import { HideButtons, HideSlim } from "../components/Hideable";
 import { OrderWinNotice, WhatChanged, FilingChip, useWhatChanged } from "../components/changes/WhatChanged";
 import { useWatchlist } from "../lib/watchlist";
 import { ThemePill, YourThemes, themeView } from "../portfolio/pack/EqThemes";
-import { useBoard } from "../discovery/model";
+import { useBoardFor } from "../discovery/model";
+import { useAfter } from "../lib/useAfter";
 import { EqTitle, MoneyBox, priceStamp, NextView, PfPicker, YourPortfolios, type DayMove } from "../portfolio/pack/EqTop";
 import { DataAsOf, PageEnd, ScoreCards, SinceVisit, SixParts, dayOf, sinceText, type CardsInput } from "../portfolio/pack/EqTop385";
 import { Step, StepCtx, stepOf, type StepDef } from "../portfolio/pack/EqSteps385";
@@ -91,6 +92,7 @@ const UPLOAD_NOTE = <>
             <p>Upload the PDF here. It is read on your device; only the ISINs are sent, to be looked up, and the quantities are added up across your accounts. Nothing is sent to a broker.</p></details>
 </>;
 import { afterDot, capFirst } from "../lib/dots";
+const BOARD_AFTER_MS = 8000;   // task #660 (A1b): the themes read waits for the page's own boxes, 8 s at most
 
 /** Task #385: the steps are built in the page (stepsOf), so the section bar and the steps cannot drift apart. Kept for reference: the live bar's names. */
 export const SECS_274: Record<TabKey, { label: string; secs: Sec[] }> = {
@@ -348,7 +350,12 @@ export function HoldingsPage() {
   const [wcList, setWcList] = useState<"equity" | "watch">("equity");
   const wcQ = useWhatChanged(DEMO ? [] : symbols, "equity-portfolio");
   // task #274 (change 20): Themes, from Discover: the pill beside the size, Your themes (Your shares or Watchlists) and the Theme filter on Your shares
-  const boardQ = useBoard();
+  // task #660 (A1b, 01_WHY_STILL_OPEN): the page no longer asks for Discover's whole board (every placed company, about 0.9 MB, 6.7 s); it asks for the
+  // rows of your shares and watchlists and of the companies sharing their main themes (/api/discovery/board/mine), and only once this page's own boxes
+  // have settled, or after BOARD_AFTER_MS, so it never competes with them when the page opens; the themes and each share's theme pill fill in after.
+  const ownBusy = (!model && !DEMO) || [ov, pg, rk, sc].some((q) => q.isLoading);   // before the plan is known the boxes have not started yet
+  const themeSyms = useMemo(() => [...symbols, ...watchSyms], [symbols, watchSyms]);
+  const boardQ = useBoardFor(themeSyms, useAfter(ownBusy, BOARD_AFTER_MS));
   const [thList, setThList] = useState<"shares" | "watch">("shares"), [themeF, setThemeF] = useState<string | null>(null);
   const thShares = useMemo(() => (boardQ.data ? themeView(boardQ.data, uni.data?.rows, symbols) : null), [boardQ.data, uni.data, symbols]);
   const thWatch = useMemo(() => (boardQ.data ? themeView(boardQ.data, uni.data?.rows, watchSyms) : null), [boardQ.data, uni.data, watchSyms]);

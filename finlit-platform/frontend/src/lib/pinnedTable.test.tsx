@@ -11,6 +11,7 @@ import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PIN_ATTR, PIN_COPY, barLine, pinTable, shouldPin, visibleBox } from "./pinnedTable";
 import { PinnedTables } from "../components/PinnedTables";
+import { BARS_MOVED } from "./stuckBars";
 
 const src = (f: string) => readFileSync(resolve(__dirname, "..", f), "utf8");
 const rect = (top: number, h: number, left = 100, width = 800) => ({ top, bottom: top + h, left, right: left + width, width, height: h, x: left, y: top, toJSON: () => ({}) }) as DOMRect;
@@ -89,6 +90,28 @@ describe("task #660: the copy of the header", () => {
     expect(sorted).toHaveBeenCalledTimes(1);                       // the click reaches the real header's sort button
     stop();
     expect(document.querySelector(`[${PIN_COPY}]`)).toBeNull();   // let go when the table leaves
+  });
+  it("measures again when the phone's bars slide away or come back (lib/stuckBars.ts BARS_MOVED), with no scroll after", () => {
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => { cb(0); return 0; });   // runs at once and leaves no frame pending
+    const t = table();
+    Object.defineProperty(t, "offsetParent", { configurable: true, get: () => document.body });
+    t.getBoundingClientRect = () => rect(-300, 1000);
+    t.tHead!.getBoundingClientRect = () => rect(-300, 40);
+    const box = t.parentElement!;
+    box.getBoundingClientRect = () => rect(-300, 1000);
+    Object.defineProperty(box, "clientWidth", { configurable: true, value: 800 });
+    Object.defineProperty(box, "clientHeight", { configurable: true, value: 1000 });
+    const hub = document.createElement("nav"); hub.style.position = "sticky"; hub.getBoundingClientRect = () => rect(65, 51, 0, 1440); document.body.prepend(hub);
+    let hubShown = true;
+    (document as { elementsFromPoint: (x: number, y: number) => Element[] }).elementsFromPoint = (_x, y) =>
+      (y < 65 ? [header] : hubShown && y < 116 ? [hub] : [t.tBodies[0].rows[9].cells[0], document.body]);
+    const stop = pinTable(t);
+    const copy = document.querySelector<HTMLElement>(`[${PIN_COPY}]`)!;
+    expect(copy.style.top).toBe("116px");                         // under the header and the hub
+    hubShown = false;                                             // the hub slid away after this frame's place()
+    window.dispatchEvent(new Event(BARS_MOVED));
+    expect(copy.style.top).toBe("65px");                          // right under the header, not left where the hub was
+    stop();
   });
 });
 

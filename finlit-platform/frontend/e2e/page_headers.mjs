@@ -69,7 +69,7 @@ function check({ vw, badge }) {
   if (!ph) return [...bad, "NO HEADER (.ph) on the page"];
   if (!ph.querySelector("h1.ph-title") || h1s[0] !== ph.querySelector("h1.ph-title")) bad.push("the page's h1 is not the header's title");
   if (!ph.getAttribute("aria-labelledby") || !document.getElementById(ph.getAttribute("aria-labelledby"))) bad.push("header region has no label");
-  if (/Something went wrong on this page|A new version of FinLit is ready/.test(document.body.innerText)) bad.push("ERROR CARD is showing");
+  if (/Something went wrong on this page|A new version of FinLit is ready|This page did not finish loading/.test(document.body.innerText)) bad.push("ERROR CARD is showing");
   const pl = ph.querySelector(".ph-plan");
   const got = pl ? pl.textContent.trim() : null;
   if ((badge ?? null) !== got) bad.push(`plan badge is ${JSON.stringify(got)}, expected ${JSON.stringify(badge)}`);

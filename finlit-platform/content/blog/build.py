@@ -178,7 +178,7 @@ ARTICLES.append(dict(
  summary=['Gold ETFs took in ₹49,399 crore from January to October 2026, more than the ₹42,961 crore of all of 2025. [[fivepaisa]]',
           'October inflows fell 22% to ₹3,474 crore, while silver ETFs drew 57% more, at ₹3,092 crore. [[kotak_gold]]',
           'Several fund houses paused fresh money into gold funds of funds in mid-October after talks with SEBI. [[kotak_gold]]',
-          'Before you buy any gold or silver ETF, check its expense ratio, tracking error and trading volume.'],
+          'Gold and silver ETFs that track the same metal still differ in expense ratio, tracking error and trading volume.'],
  sections=[
   ('year', 'A record pace for gold funds', f'''
 <p>Gold {g('etf','ETFs')} received net inflows of about ₹49,399 crore between January and October 2026, based on AMFI data compiled by Morningstar. That is already more than the ₹42,961 crore that came in during the whole of 2025. [[fivepaisa]]</p>
@@ -203,12 +203,12 @@ ARTICLES.append(dict(
 <tr><td>Yearly cost</td><td>The ETF’s {g('ter','expense ratio')}</td><td>Its own expense ratio plus that of the ETF it holds</td><td>Making charges and storage</td></tr>
 <tr><td>Purity and storage worries</td><td>None</td><td>None</td><td>Yours</td></tr>
 </tbody></table></div>
-<p>Silver ETFs work the same way as gold ETFs. Silver prices have tended to swing more than gold’s, which is worth knowing before a 57% jump in buying tempts you in.</p>'''),
-  ('check', 'Four things to check before you buy any gold or silver ETF', f'''
+<p>Silver ETFs work the same way as gold ETFs. Silver prices have tended to swing more than gold’s, in both directions.</p>'''),
+  ('check', 'Four numbers that matter with any gold or silver ETF', f'''
 <ol><li><strong>Expense ratio.</strong> Every ETF tracks the same metal, so a lower yearly fee leaves more of the return with you.</li>
 <li><strong>{g('te','Tracking error')}.</strong> How closely the ETF has followed the metal’s price.</li>
 <li><strong>Trading volume.</strong> An ETF that trades thinly can be harder to buy or sell near its fair value.</li>
-<li><strong>Its share of your money.</strong> Decide how much of your savings belongs in metals before you pick a fund.</li></ol>
+<li><strong>Its share of the portfolio.</strong> The bigger the share of savings held in metals, the more a swing in their price moves the whole portfolio.</li></ol>
 {{{{FEATURE}}}}'''),
  ],
  feature=('funds',),
@@ -290,7 +290,7 @@ TOOLS = {
  'funds': dict(name='Mutual funds and ETFs', url=SITE + '/funds', plan='', cat='FinLit tool', icon='coin', tone='mint',
      desc='Look up 8,500+ fund plans and 350+ ETFs, with prices updated after every close.',
      tiles=[('8,500+', 'mutual fund plans'), ('350+', 'ETFs'), ('Daily prices', 'Updated after the close'), ('Fund reports', 'Score, returns, risk')],
-     go='Explore funds and ETFs', why='Look up any gold or silver ETF before you buy.'),
+     go='Explore funds and ETFs', why='Look up any gold or silver ETF, with its score, returns and risk.'),
  'glossary': dict(name='The FinLit glossary', url=SITE + '/glossary', plan='', cat='Learn', icon='book', tone='mint',
      desc='1,000+ investing terms explained in plain words, free.', tiles=[], go='Open the glossary', why='Every tough word, in plain language.'),
 }

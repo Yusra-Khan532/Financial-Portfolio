@@ -235,7 +235,7 @@ async def test_crawlers_get_a_published_post_and_a_404_for_a_draft(app, anon):  
             assert (await c.get("/news/journal/no-such-post")).status_code == 404
             j = await c.get("/news/journal")
             assert j.status_code == 200 and "<h1>FinLit News Journal</h1>" in j.text
-            await app.state.store.redis.delete("seo:sitemap:v1")
+            await app.state.store.redis.delete(seo.SITEMAP_KEY)
             sm = (await c.get("/sitemap.xml")).text
             assert f"/news/journal/{pub['slug']}</loc>" in sm and "a-draft-nobody" not in sm
     await _wipe(app)

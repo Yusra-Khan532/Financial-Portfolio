@@ -32,11 +32,15 @@ def test_every_public_page_has_a_distinct_title_and_description_of_a_good_length
 def test_every_route_in_the_app_is_classified_so_none_is_a_soft_404_by_accident():
     paths = re.findall(r'<Route path="([^"]+)"', APP_TSX)
     assert len(paths) > 60
+    # task #662 (search S2): a value must look like one, so these routes are tried with a value of the right shape (a fund and an IPO are numbers;
+    # a lesson and a legal document are fixed lists)
+    sample = {"funds/:id": "funds/119551", "funds/:id/similar": "funds/119551/similar", "ipo/:id": "ipo/1913", "learn/fno-academy/:slug": "learn/fno-academy/delta",
+              "legal/:doc": "legal/terms"}
     for raw in paths:
         if raw == "*":
             continue
         p = raw.replace("/*", "")
-        concrete = re.sub(r":[a-z]+", "x", p)
+        concrete = sample.get(p) or re.sub(r":[a-z]+", "x", p)
         assert seo.is_known(concrete) is not False, f"route {raw} is not known to seo.py: add it to PUBLIC, PRIVATE or PARAM_PREFIXES"
 
 
@@ -51,7 +55,9 @@ def test_the_fno_academy_is_public_and_its_lessons_are_known_addresses():
 def test_unknown_addresses_are_not_known_and_params_need_a_real_parent():
     for bad in ("this-page-does-not-exist", "stocks", "stocks/a/b", "funds/x/y/z", "docs", "wp-admin"):
         assert seo.is_known(bad) is False, bad
-    assert seo.is_known("stocks/TCS") is None and seo.is_known("glossary/roe") is None and seo.is_known("funds/123456") is None and seo.is_known("funds/some-name") is True and seo.is_known("sectors/it") is True
+    assert seo.is_known("stocks/TCS") is None and seo.is_known("glossary/roe") is None and seo.is_known("funds/123456") is None
+    # task #662 (search S2): a fund is a number, so a name is not one; a sector is looked up like a company (it was True for any value: a soft 404)
+    assert seo.is_known("funds/some-name") is False and seo.is_known("sectors/it") is None and seo.is_known("sectors/Not A Slug") is False
 
 
 def test_the_head_has_one_of_each_tag_and_valid_json_ld():
@@ -256,7 +262,7 @@ def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_pho
 def test_the_company_timeline_is_a_public_page_and_each_company_timeline_is_known():
     """Task #470: the Company timeline (/timeline) holds the filings, news and presentations with their filters and the Sentiment analysis that left the
     company report; /timeline/<SYMBOL> is one company's. Both must be known, or the server answers 404, and neither is private."""
-    assert seo.is_known("timeline") is True and seo.is_known("timeline/RELIANCE") is True
+    assert seo.is_known("timeline") is True and seo.is_known("timeline/RELIANCE") is None    # task #662: looked up (web.py), so a made-up symbol is a 404
     assert seo.is_known("timeline/RELIANCE/extra") is False
     assert not seo.is_private("timeline") and not seo.is_private("timeline/TCS")
     page = seo.inject(INDEX, seo.render_static(BASE, "timeline"))

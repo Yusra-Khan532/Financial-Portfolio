@@ -92,6 +92,8 @@
 60. Step-up SIP calculator
 
 ## Monthly log
+**Dec 2026:** the rows are in the founder's Google Sheet "FinLit AI panel Dec 2026" (one row per answer, these columns; a Summary tab counts them by formula). Part 1 ran 13 Dec, 05:15 to 06:50 IST; it resumes at Gemini question 5. Each place also gets X1 to X6.
+
 Copy this table for each month (60 questions × 7 places = 420 rows; a spreadsheet is easier, with the same columns).
 
 | Date | Q# | Place | Named (Y/N) | Position | Cited (Y/N) | Competitors named | Outside pages cited | Notes |
@@ -102,3 +104,4 @@ Copy this table for each month (60 questions × 7 places = 420 rows; a spreadshe
 | Month | Named (of 420) | Cited (of 420) | Category named (of 140) | Top competitors | New outside pages for M4 |
 |---|---|---|---|---|---|
 | Nov 2026 (baseline) | not run yet | | | | |
+| Dec 2026 (baseline), part 1, 13 Dec: AI Overview, AI Mode, ChatGPT done; Gemini Q1–4 | 3 of 184 (Q20 only, in each finished place) | 4 of 184 (Q20 ×3; ChatGPT Q10 cited /documents) | 0 of 63 (Q1–19 and Gemini Q1–4) | Screener.in 45, Tickertape 39, Trendlyne 39, NSE 36, Finology Ticker 27, BSE 26, Tijori 23, StockEdge 21, TradingView 18, Value Research 17 | the founder's sheet, Summary tab: top 30 cited pages (screener.in, trendlyne.com, tickertape.in, ticker.finology.in, stockedge.com, tijorifinance.com …) |
