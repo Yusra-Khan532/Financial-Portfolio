@@ -19,7 +19,7 @@
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | After task #685 is live | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
-| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase and the checks (Facebook and Topmate skipped by the founder; AlternativeTo in its review queue). **Finish: X's birth date hidden; Search Console for X and YouTube** | 10 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X property and the checks (Facebook and Topmate skipped by the founder). **Last steps: AlternativeTo's suggested edit; the Instagram property** | 10 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
 | P11 | Community threads to answer (find only) | Any time | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 | 20 min |
@@ -262,19 +262,23 @@ FINAL REPORT (paste-ready, plain text):
 
 **Run after code stage S1**, which adds the new social banners. S1 shipped on 13 Dec 2026 (workspace task #661): the four banners, the new share picture and step 12's preview check are live. A banner link that says "not found" is still skipped automatically.
 
-*To finish (13 Dec 2026, after the resume, about 09:15 IST):* the resume made the YouTube channel (https://www.youtube.com/@FinlitVentures), brought X onto the new identity and submitted Crunchbase's edit (the new logo, a 128-character short bio, the long description, the X link); AlternativeTo's 27 Nov submission waits in its normal review queue; the founder skipped Facebook (no FinLit account) and Topmate. Left: X shows a birth date publicly (hidden, not changed), and Search Console's platform properties: X now that FinLit's account is signed in, and YouTube, where only a personal channel was listed (a brand channel shows once it is the active channel in YouTube). Paste this block in the same assistant chat (or first, then the whole prompt below it, in a new chat).
+*Last steps (13 Dec 2026, after the finish at about 09:25 IST):* the resume and the finish made the YouTube channel (https://www.youtube.com/@FinlitVentures), brought X onto the new identity, submitted Crunchbase's edit and added the Search Console X property (@FinLitVentures). X's birth date was already private. Search Console offers only the YouTube channels linked directly to the signed-in Google account, so the FinLit brand channel cannot be added for now. AlternativeTo's 27 Nov listing waits in its normal queue with the old "FL" icon, "8,500+ funds" and an empty Pricing field (required), so it gets a suggested edit; the Instagram property (P1 step 14) is tried once more while watching its pop-up. Paste this block in the same assistant chat (or first, then the whole prompt below it, in a new chat).
 
 ```
-FINISH: Everything else in this prompt is done; do not redo it. Do only the steps below, in this order; never sign in, create an account or type a password yourself, and never post anything. End with the short FINAL REPORT of this block, not the longer one at the end of the prompt below.
-A. X BIRTH DATE: on https://x.com/FinLitVentures open Edit profile > Birth date. Do not change the date. Set who can see the month and day, and who can see the year, to "Only you". Show me; save after my "yes".
-B. SEARCH CONSOLE PLATFORM PROPERTIES (https://search.google.com/search-console , property menu > Add property). Never add a personal account or channel.
-   1. X: choose X and connect @FinLitVentures (signed in now). Record whether it was added.
-   2. YouTube: first, on YouTube, click the picture at the top right > Switch account, and pick the FinLit channel (@FinlitVentures). Then in Search Console choose Add property > YouTube. If "FinLit" is listed, add it. If only a personal channel is listed, cancel and record that.
+LAST STEPS: Everything else in this prompt is done; do not redo it. Do only these two; never sign in, create an account, pay or type a password yourself, and never post anything. End with the short FINAL REPORT of this block, not the longer one at the end of the prompt below.
+A. ALTERNATIVETO: yes, update the pending FinLit listing (its edit form) as a suggested edit:
+   - icon: https://finlitventures.com/brand/icon-512.png (the green prism; it replaces the old dark "FL" icon)
+   - description: the LONG DESCRIPTION, exactly (it replaces the text with "8,500+ funds and 350+ ETFs")
+   - short description or tagline, if there is such a field: the SHORT BIO (if a limit forces it, drop only "in plain English")
+   - pricing: Freemium (FinLit is free to start, with paid plans)
+   - links: website https://finlitventures.com , X https://x.com/FinLitVentures , Instagram https://www.instagram.com/finlit.ventures/ , YouTube https://www.youtube.com/@FinlitVentures , LinkedIn https://www.linkedin.com/company/finlitventures/
+   - do not add alternatives, and do not pay for a faster review.
+   Show me the whole edit; submit it after my "yes".
+B. SEARCH CONSOLE INSTAGRAM PROPERTY: in https://search.google.com/search-console open the property menu > Add property > Instagram and connect @finlit.ventures (Instagram is signed in as finlit.ventures in this browser). Watch the pop-up window: if it closes without adding, or shows a message, write the message word for word. Never add a personal account.
 
 FINAL REPORT (paste-ready), one line each:
-X birth date hidden (yes/no):
-Search Console X property (added? its name):
-Search Console YouTube property (added? which channels were listed, by type: FinLit or personal):
+AlternativeTo (edit submitted? what the page says after):
+Search Console Instagram property (added? or the exact message):
 Anything unexpected:
 ```
 
