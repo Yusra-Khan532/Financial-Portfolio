@@ -7,7 +7,7 @@
 // Describes what companies say and file, and FinLit's own readings beside them; never a pick.
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "../lib/api";
+import { apiGet, apiSend } from "../lib/api";
 import { useUniverse, type Row as URow } from "../lib/screener";
 import { useRotationMap, type RotationRow } from "../lib/rotation";
 import { useSectorBoard } from "../lib/sectors";
@@ -44,6 +44,13 @@ export const useFeed = (by: { event?: string; theme?: string }, on: boolean) => 
   queryFn: () => apiGet<Feed>(`/api/discovery/feed?${by.event ? "event=" + encodeURIComponent(by.event) : "theme=" + encodeURIComponent(by.theme ?? "")}`),
 });
 export const useBoard = () => useQuery({ queryKey: ["discovery", "board"], queryFn: () => apiGet<Board>("/api/discovery/board"), staleTime: 10 * 60_000, retry: 1 });
+/** Task #660 (A1b): the board cut to these companies and the companies sharing their main themes (POST /api/discovery/board/mine), for the Equity
+ *  portfolio's themes; the same shape as the board, with no filings lists. The list goes in the body, never the URL. */
+export const useBoardFor = (symbols: string[], enabled = true) => {
+  const list = useMemo(() => [...new Set(symbols.map((s) => s.toUpperCase()))].sort(), [symbols]);
+  return useQuery({ queryKey: ["discovery", "board-for", list.join(",")], queryFn: () => apiSend<Board>("POST", "/api/discovery/board/mine", { symbols: list }),
+    staleTime: 10 * 60_000, retry: 1, enabled });
+};
 
 export const STAGES = ["Operating", "Under execution", "Planned", "MoU / pilot", "Not stated"] as const;
 export const STAGE_CLASS: Record<string, string> = { Operating: "op", "Under execution": "ex", Planned: "pl", "MoU / pilot": "mou", "Not stated": "ns" };

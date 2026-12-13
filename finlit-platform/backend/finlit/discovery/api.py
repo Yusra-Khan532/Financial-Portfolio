@@ -8,16 +8,18 @@ Open on every plan: it quotes what companies filed with the exchange. Cached by 
 from __future__ import annotations
 
 import re
-from typing import Optional
+from typing import Annotated, List, Optional
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field, StringConstraints
 
 from . import keywords as K
 from . import service
 
 router = APIRouter(prefix="/api/discovery", tags=["discovery"])
 SYMBOL = re.compile(r"^[A-Z0-9&\-\.]{1,20}$")
+MINE_MAX = 2500                 # task #660 (A1b): holdings (500) and every watchlist together
 
 
 @router.get("")
@@ -42,6 +44,23 @@ async def discovery_board(request: Request):
     from . import board
     data = await board.board(request.app.state.store)
     return JSONResponse(data, headers={"Cache-Control": "public, max-age=600"})
+
+
+class MineIn(BaseModel):
+    symbols: List[Annotated[str, StringConstraints(max_length=20)]] = Field(default_factory=list, max_length=MINE_MAX)
+
+
+@router.post("/board/mine")
+async def discovery_board_mine(request: Request, body: MineIn):
+    """Task #660 (A1b): the Equity portfolio's "Your themes" read (finlit/discovery/board.py board_for()): the board cut to the member's companies and
+    the companies sharing their main themes, so the page no longer asks for the whole board. Open on every plan like /board. The list is the member's
+    own, so it is sent in the body (never in a URL or an access log) and the answer is not stored by any shared cache."""
+    from . import board
+    syms = [x for x in dict.fromkeys(s.strip().upper() for s in body.symbols) if x]
+    if any(not SYMBOL.fullmatch(x) for x in syms):
+        raise HTTPException(400, "bad symbols")
+    data = await board.board_for(request.app.state.store, syms)
+    return JSONResponse(data, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/feed")

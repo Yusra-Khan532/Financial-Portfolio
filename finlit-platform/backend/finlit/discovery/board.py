@@ -237,6 +237,33 @@ async def board(store, per_event: Optional[int] = FILINGS_PER_EVENT, per_theme: 
             "caution": K.CAUTION, "method": _method()}
 
 
+MINE_TTL_S = 600                 # task #660 (A1b): the board for a member's own list is cut from one copy kept 10 minutes per worker (built nightly)
+_MINE: Dict[str, Any] = {}
+
+
+async def board_for(store, symbols: List[str]) -> Dict[str, Any]:
+    """Task #660 (A1b, 01_WHY_STILL_OPEN): the Equity portfolio's themes without the whole board (about 0.9 MB). The rows of the given companies and of
+    every company that shares one of their main themes (the theme's own counts, median and uptrend count need those), every theme, and no filings lists.
+    Public data only: the symbols choose rows, nothing about the member is kept. The copy is the same for everyone, so it never mixes people or plans."""
+    import asyncio
+    import time
+    hit = _MINE.get("b")
+    if not hit or time.monotonic() - hit[0] >= MINE_TTL_S:
+        lock = _MINE.setdefault("lock", asyncio.Lock())
+        async with lock:                                  # one build at a time, the others wait for it
+            hit = _MINE.get("b")
+            if not hit or time.monotonic() - hit[0] >= MINE_TTL_S:
+                hit = (time.monotonic(), await board(store, per_event=0, per_theme=0))
+                _MINE["b"] = hit
+    b = hit[1]
+    want = set(symbols)
+    mains = {r["th"] for r in b["rows"] if r["s"] in want}
+    # the member's own rows whole; another company of the same main theme only says which theme it is in (the page joins its 3-month move and trend from
+    # the screener list it already has), so the answer stays small
+    rows = [r if r["s"] in want else {"s": r["s"], "th": r["th"], "sec": []} for r in b["rows"] if r["s"] in want or r["th"] in mains]
+    return {**b, "rows": rows, "efil": {}, "thfil": {}}
+
+
 async def company(store, symbol: str) -> Optional[Dict[str, Any]]:
     """Task #260 (SPEC §10, §13): what the company panel needs that the board does not carry. The presentation (date, pages read, its PDF), the words
     that placed the company, every passage FinLit kept with whether it names the theme and its PDF page (the quote rule of quotes.py, run on the stored
