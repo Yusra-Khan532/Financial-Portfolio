@@ -103,7 +103,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Share image, article logos and social banners on the new logo | Done in S1 (task #661, 13 Dec): `/brand/finlit-share-1200x630.png`, publisher logo `finlit-lockup-light@1x.png`, banners in `/brand/social/` |
 | Knowledge panel: claim it once one appears for "FinLit Ventures" | P5 checks (13 Dec: none yet); P12 re-checks; Founder claims |
 | Wikidata entry | Later: only after independent press coverage exists (never self-written Wikipedia) |
-| Crunchbase, AlternativeTo, Tracxn, Inc42 listings | P5 (13 Dec: Crunchbase updated with the new logo and our texts; AlternativeTo pending in its normal queue since 27 Nov, a suggested edit in P5's last steps; none on Tracxn, Inc42, YourStory) |
+| Crunchbase, AlternativeTo, Tracxn, Inc42 listings | P5 (13 Dec: Crunchbase updated with the new logo and our texts; AlternativeTo pending in its normal queue since 27 Nov, with a suggested edit sent 13 Dec (the new icon, our texts, pricing, the profile links); none on Tracxn, Inc42, YourStory) |
 
 ### E. Being named and cited by AI (GEO, AIO)
 | Item | Status |
@@ -148,7 +148,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | `max-image-preview:large` on pages (Discover, large previews) | Done |
 | New share image, social banners | Done in S1 (13 Dec); the preview check is P5 step 12 |
 | YouTube channel with short "how to read" videos from real filings | Made 13 Dec (P5): https://www.youtube.com/@FinlitVentures ; Founder and team make videos |
-| Search Console platform properties for YouTube, Instagram, X | **P1 / P5** (13 Dec: X added; YouTube: Search Console offers only channels linked directly to the signed-in account, so the FinLit brand channel waits; Instagram retried in P5's last steps) |
+| Search Console platform properties for YouTube, Instagram, X | **P1 / P5** (13 Dec: X added; YouTube: Search Console offers only channels linked directly to the signed-in account, so the FinLit brand channel waits; Instagram @finlit.ventures added in P5's last steps) |
 | Article data with a named author for Discover and Top Stories | S8 after Founder facts |
 | Google "preferred sources" | Later: only sites that show in Top Stories qualify |
 

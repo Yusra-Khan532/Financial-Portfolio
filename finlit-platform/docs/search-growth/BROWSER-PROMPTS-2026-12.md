@@ -19,7 +19,7 @@
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | After task #685 is live | 20 min |
 | P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
-| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X property and the checks (Facebook and Topmate skipped by the founder). **Last steps: AlternativeTo's suggested edit; the Instagram property** | 10 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
 | P11 | Community threads to answer (find only) | Any time | 30 min |
 | P7 | Chrome Web Store listing on the new logo | After code stage S9 | 20 min |
@@ -281,6 +281,8 @@ AlternativeTo (edit submitted? what the page says after):
 Search Console Instagram property (added? or the exact message):
 Anything unexpected:
 ```
+
+*Last steps done (13 Dec 2026, about 09:35 IST):* the Search Console Instagram property @finlit.ventures is added (on the third try; the first two closed without a message). AlternativeTo's suggested edit was filled as above and sent on Claude's go-ahead; P12 step 5 checks whether the listing is live and on the new icon.
 
 *Learned on 13 Dec 2026 (first run):* the profiles that AI answers read for "who is FinLit" are LinkedIn, the founder's Topmate page and the extension's store listing; Google shows no knowledge panel yet; Brave still shows the old title and icon (a re-crawl was requested; P12 checks it). Trustpilot is left until the lawyer's read covers reviews on a research site, the same read the comparison pages (M3) need.
 
