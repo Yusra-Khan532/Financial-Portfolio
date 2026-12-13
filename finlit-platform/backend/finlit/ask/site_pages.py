@@ -279,8 +279,8 @@ BY_KEY: Dict[str, Page] = {p.key: p for p in PAGES}
 # admin and job routes, a file or an export, a lookup another FinLit AI tool already makes, or a page with no data of its own.
 NOT_READ: Dict[str, str] = {
     "login|forgot-password|reset-password|verify-email|unsubscribe|account|account/:tab|admin|admin/login|admin/feedback|console": "the member's account or the team's console",
-    "plans|faq|services|about|contact|feedback|why-we-exist|mcp|browser-extension|legal/:doc|status|leadership-label|tools|premium|my-investments|research":
-        "the site's own information and menu pages (Research is the menu of research tools), no market data of their own",
+    "plans|faq|services|about|contact|feedback|why-we-exist|mcp|browser-extension|legal/:doc|status|leadership-label|tools|premium|my-investments|research|calculators|methodology":
+        "the site's own information and menu pages (Research is the menu of research tools; Calculators and Methodology, task #665, list the calculators and the method pages), no market data of their own",
     "eps-calculator|sip-calculator|xirr-calculator|sharpe-ratio-calculator|sortino-ratio-calculator": "calculators: FinLit AI works the same sums from the member's figures",
     "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|blog|blog/:slug": "learning pages: lookup_glossary and get_insights_and_blogs read them",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
