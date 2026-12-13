@@ -59,7 +59,7 @@ def test_the_page_carries_each_figure_with_its_date_and_the_answer_comes_first()
     short = seo.render_company(BASE, "EXIND", "Exind Ltd", "Industrials", seo.company_facts(sections()), GROUP)
     assert short.title == "Exind Share Price, Financials, Results & Analysis 2026 | FinLit"
     desc = re.search(r'<meta name="description" content="([^"]*)"', r.head).group(1)
-    assert desc.startswith("Example Industries (NSE: EXIND): market cap ₹1,23,457 crore, P/E 25.4, ROCE 21.5%") and "26 Nov 2026" in desc and len(desc) <= 165
+    assert desc.startswith("Example Industries (NSE: EXIND): market cap ₹1,23,457 crore, P/E 25.4, ROCE 21.5%") and "26 Nov 2026" in desc and len(desc) <= 155
     assert "<h1>Example Industries share price, financials and results</h1>" in body
     # answer first, before the site's shared links
     assert body.index("How healthy is Example Industries financially?") < body.index('<nav aria-label="Main pages">') < body.index("What you can do on FinLit")
@@ -198,3 +198,12 @@ async def test_a_broken_snapshot_leaves_the_plain_company_page(site, monkeypatch
     monkeypatch.setattr(web.seo, "company_facts", boom)
     r = await site.get("/stocks/EXIND")
     assert r.status_code == 200 and "Example Industries Ltd (EXIND) share analysis" in r.text and "How healthy" not in r.text
+
+
+def test_a_long_name_with_every_figure_keeps_the_description_within_bing_s_range():
+    """Task #684: Bing flagged /stocks/TCS (160 characters) on 13 Dec 2026; descriptions stay at 155 or fewer, the last figure going first."""
+    for name in ("Tata Consultancy Services Ltd", "Housing and Urban Development Corporation Ltd", "Example Industries Ltd", "Sri Lakshmi Saraswathi Textiles (Arni) Ltd"):
+        r = seo.render_company(BASE, "EXIND", name, "Industrials", seo.company_facts(sections()), GROUP)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', r.head).group(1)
+        assert 50 <= len(desc) <= seo.DESC_MAX_COMPANY == 155, (name, len(desc), desc)
+        assert "(NSE: EXIND): market cap ₹1,23,457 crore" in desc, desc
