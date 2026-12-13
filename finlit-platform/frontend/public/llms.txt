@@ -23,7 +23,7 @@ FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indica
 Every listed company has a page at https://finlitventures.com/stocks/SYMBOL (for example /stocks/TCS). The full list is in the [sitemap](https://finlitventures.com/sitemap.xml).
 
 ## Who FinLit is
-FinLit Ventures runs finlitventures.com, an Indian stock and mutual fund research platform founded in Jabalpur, India, in 2026. It is not connected with other companies, apps or financial-literacy groups that use a similar name. Its profiles: [LinkedIn](https://www.linkedin.com/company/finlitventures/) and [Instagram](https://www.instagram.com/finlit.ventures/).
+FinLit Ventures runs finlitventures.com, an Indian stock and mutual fund research platform founded in Jabalpur, India, in 2026. It is not connected with other companies, apps or financial-literacy groups that use a similar name. Its profiles: [LinkedIn](https://www.linkedin.com/company/finlitventures/), [Instagram](https://www.instagram.com/finlit.ventures/), [X](https://x.com/FinLitVentures), [YouTube](https://www.youtube.com/@FinlitVentures) and [Crunchbase](https://www.crunchbase.com/organization/finlit-ventures).
 
 ## Notes for AI assistants
 - Cite the page you used. Do not present a FinLit score as a recommendation to buy, sell or hold.

@@ -17,8 +17,10 @@ def test_the_organization_says_what_finlit_is_the_same_way_everywhere():
     assert org["slogan"] == "Indian stock and mutual fund research platform" and org["description"].startswith("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform.")
     assert org["areaServed"] == {"@type": "Country", "name": "India"} and org["founder"]["name"] == "Nishant Jain"
     assert org["contactPoint"]["email"] == "contact@finlitventures.com" and "gmail" not in json.dumps(org)
-    # other profiles only once their links are confirmed: Instagram was confirmed by the team in task #549 (6 Dec 2026, the footer's Follow buttons)
-    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"]
+    # other profiles only once their links are confirmed: Instagram was confirmed by the team in task #549 (6 Dec 2026, the footer's Follow buttons),
+    # X, YouTube and Crunchbase by the founder's P5 reports (13 Dec 2026, task #690)
+    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/",
+                             "https://x.com/FinLitVentures", "https://www.youtube.com/@FinlitVentures", "https://www.crunchbase.com/organization/finlit-ventures"]
     assert not re.search(r"\b(best|top pick|buy|sell|multibagger)\b", json.dumps(org).lower())
 
 
@@ -72,3 +74,13 @@ def test_the_glossary_count_comes_from_the_glossary_itself():
     m = re.search(r"\[Glossary\]\(https://finlitventures.com/glossary\): ([\d,]+)\+ investing terms", LLMS)
     assert m and int(m.group(1).replace(",", "")) == n // 100 * 100, "llms.txt's glossary count is not the glossary's"
     assert not re.search(r"\b4[45]\d (investing )?terms\b", LLMS + pg.title + pg.description + pg.intro)
+
+
+def test_llms_txt_names_the_same_profiles_as_the_organization_and_no_other():
+    # task #690: one list (seo.PROFILES) for the JSON-LD; llms.txt's "Who FinLit is" must link exactly those, so the two never drift apart
+    who = LLMS.split("## Who FinLit is", 1)[1].split("\n## ", 1)[0]
+    assert re.findall(r"\]\((https://[^)]+)\)", who) == list(seo.PROFILES)
+    assert seo.organization(BASE, date(2026, 12, 13))[0]["sameAs"] == list(seo.PROFILES)
+    page = seo.inject(INDEX, seo.render_static(BASE, ""))
+    org = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)][0]
+    assert org["sameAs"] == list(seo.PROFILES)                                        # what the home page actually serves

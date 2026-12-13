@@ -52,6 +52,11 @@ DISAMBIGUATION = ("FinLit Ventures runs finlitventures.com, an Indian stock and 
                   "It is not connected with other companies, apps or financial-literacy groups that use a similar name.")
 FOUNDED = date(2026, 12, 1)     # the owner, 27 Nov 2026: founded December 2026. foundingDate appears in the JSON-LD only from that day, never as a future date.
 CONTACT_EMAIL = "contact@finlitventures.com"   # the owner, 27 Nov 2026: FinLit's address (frontend content/site.ts COMPANY.email says the same)
+# FinLit's own profiles, as the Organization's sameAs and llms.txt's "Who FinLit is" give them. A profile is added only once its link is confirmed:
+# LinkedIn (27 Nov 2026), Instagram (task #549, 6 Dec), X, Crunchbase and the YouTube channel made that morning (the founder's P5 reports of 13 Dec,
+# task #690). Facebook when a Page exists.
+PROFILES = ("https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/",
+            "https://x.com/FinLitVentures", "https://www.youtube.com/@FinlitVentures", "https://www.crunchbase.com/organization/finlit-ventures")
 
 
 @dataclass(frozen=True)
@@ -300,7 +305,7 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
-                           "sameAs": ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"],   # task #549: the footer's two profiles
+                           "sameAs": list(PROFILES),
                            "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     if (today or date.today()) >= FOUNDED:
