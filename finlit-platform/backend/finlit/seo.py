@@ -712,9 +712,13 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         qs.append(_change("revenue", qd["revenue"][0], qd["revenue"][1]))
     if (qd.get("profit") or [None])[0] is not None:
         qs.append(_change("net profit", qd["profit"][0], qd["profit"][1]))
-    if qs:
-        line = "In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + " a year earlier (" + str(qd["before"]) + "). These are " + basis + " figures from its quarterly filings."
-        h.append(f"<h2>{_e(short)} latest quarterly results</h2><p>{_e(line)}</p>")
+    nxt = say_day(_day(f.get("nextResults")))   # task #663: the next board meeting for results, from FinLit's results calendar (web.with_next_results)
+    nxt_line = f'{_e(short)} has announced a board meeting for its next results on {_e(nxt)}, as listed in FinLit\'s <a href="/results">results calendar</a>.' if nxt else ""
+    if nxt:
+        links.append("/results")
+    if qs or nxt:
+        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + " a year earlier (" + str(qd["before"]) + "). These are " + basis + " figures from its quarterly filings.") if qs else ""
+        h.append(f"<h2>{_e(short)} latest quarterly results</h2>" + (f"<p>{_e(line)}</p>" if line else "") + (f"<p>{nxt_line}</p>" if nxt_line else ""))
 
     # 4. five years in sentences
     yd = f.get("years") or {}
@@ -757,6 +761,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
         qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
                    + ", the share price times the number of shares."))
+    if nxt:
+        qa.append((f"When are {of} next results?", f"{short} has announced a board meeting for its results on {nxt}, as listed in FinLit's results calendar."))
     if od.get("mix", {}).get("promoters"):
         qa.append((f"How much of {short} do its promoters own?", f"Promoters held {od['mix']['promoters'][0]:.2f}% of {short} in the shareholding pattern for {od['asOf']}."))
     if qa:

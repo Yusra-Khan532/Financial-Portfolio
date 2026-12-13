@@ -86,11 +86,28 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     facts, group = await company_facts(conn, sym, row.get("has_consolidated") is not False)
                 except Exception:
                     log.warning("seo company facts failed for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)   # SYMBOL already allows no line break; stripped for the log anyway
+            if facts:
+                facts = await with_next_results(conn, sym, facts)
         if facts:
             facts = await with_identity(request.app, sym, facts)
         value = (row["name"], row["sector"], facts, group) if row else None
         seo.remember(sym, value)    # type: ignore[arg-type]
         return value
+
+    async def with_next_results(conn, sym: str, facts: dict) -> dict:
+        """Task #663: the company's next results date, from FinLit's results calendar (feed_items rows the `refresh-calendars` job stores from the
+        provider's results calendar, docs/RESULTS-REFRESH.md): its next board meeting for results, today or later (India time). Left out when none is
+        announced; never guessed."""
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from .calendars import SOURCE_RESULTS
+        try:
+            nxt = await conn.fetchval("SELECT min(item_date) FROM feed_items WHERE kind = 'result' AND symbol = $1 AND source = $2 AND item_date >= $3",
+                                      sym, SOURCE_RESULTS, datetime.now(ZoneInfo("Asia/Kolkata")).date())
+        except Exception:
+            log.warning("seo next results date not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
+            return facts
+        return {**facts, "nextResults": nxt.isoformat()} if nxt else facts
 
     async def with_identity(app, sym: str, facts: dict) -> dict:
         """Task #663: the company's ISIN and full name, added the way the API adds them to the summary it serves (api.with_isin): stored reports and
