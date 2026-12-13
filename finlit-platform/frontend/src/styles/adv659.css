@@ -191,7 +191,8 @@ table.psx3-t.psx3-one:not(:has(tbody .psx-pick:checked)) :is(tbody tr:hover, tbo
 /* ---------- SPEC 4: All-rounders ---------- */
 .psx-screen h2 .fl-hnew { margin-left: 8px; vertical-align: middle; white-space: nowrap; flex: 0 0 auto; }      /* NEW stays one word beside the name on a phone */
 .psx-screen .fl-armeta { display: flex; align-items: center; gap: 6px; }
-.psx-screen .fl-arsum { margin: 2px 0 10px; font: 600 var(--fs-13)/1.4 var(--sans); color: var(--muted); }
+.psx-screen .fl-arsum { margin: 2px 0 10px; padding: 8px 14px; border-radius: var(--r-ctl); background: var(--s2); font: 500 var(--fs-13)/1.5 var(--sans); color: var(--muted); }      /* SPEC 4 (screen 07): a tinted strip, the figures bold */
+.psx-screen .fl-arsum b { color: var(--text); font-weight: 700; }
 .psx-screen .fl-arfoot { margin-top: 10px; }
 .psx-screen td.fl-aro b { font-variant-numeric: tabular-nums; }
 .psx-screen .fl-arcards { display: none; }

@@ -711,13 +711,13 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const arStrip = allRounder && d ? arSummary(withOwnFields(fullQ.data?.rows ?? d.rows, d.id)) : null;     // SPEC 4: the summary strip counts the whole list
   return (
     <Frame route={route} name={name} cardText={d?.cardText ?? preset?.cardText} how={how} ason={gainers && sessions.length > 0 ? INFO_ASON_GAINERS : undefined} parts={d?.parts ?? preset?.parts ?? undefined}
-      meta={dated ? (eyebrow) => <DateBar sessions={sessions} asOn={asOn} setAsOn={setAsOn} list={d?.list ?? null} eyebrow={eyebrow} /> : undefined}
+      meta={dated ? (eyebrow) => <DateBar sessions={sessions} asOn={asOn} setAsOn={setAsOn} list={allRounder ? null : d?.list ?? null} eyebrow={eyebrow} /> : undefined}
       tools={banded ? <span className={"psx3-seg2 psx-views" + (track && !gainers && preset?.kind !== "themes" ? " p1-views" : "")} role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
         <button key={v} type="button" aria-pressed={!p1On && view === v} onClick={() => setView(v)}>{l}</button>)}
         {track && !gainers && preset?.kind !== "themes" && ([["track", "Track record"], ["changes", "Changes"]] as const).map(([v, l]) =>
           <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <span className="p1-new">New</span></span></button>)}</span> : undefined}>
       {allRounder && d && <p className="psx-meta fl-armeta"><b>{d.listText || `${nf(d.count, 0)} pass · new list`}</b><PsxInfo label="New list" text={AR_LIST_INFO} /></p>}
-      {arStrip && d && d.count > 0 && <p className="fl-arsum" role="note">{nf(arStrip.sound, 0)} rated Healthy or Strong · {nf(arStrip.leaders, 0)} lead their peers · {nf(arStrip.industries, 0)} {arStrip.industries === 1 ? "industry" : "industries"}</p>}
+      {arStrip && d && d.count > 0 && <p className="fl-arsum" role="note"><b>{nf(arStrip.sound, 0)}</b> rated Healthy or Strong · <b>{nf(arStrip.leaders, 0)}</b> lead their peers · <b>{nf(arStrip.industries, 0)}</b> {arStrip.industries === 1 ? "industry" : "industries"}</p>}
       {d?.waiting && d.count > 0 && <p className="fl-wait" role="status">{d.waiting}</p>}{/* SPEC-all-rounders 7: the last list stays, with why it is not today's */}
       {!dated && !allRounder && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
         <p className="psx-meta">{d ? <><b>{gainers ? `${nf(d.count, 0)} ${d.count === 1 ? "company" : "companies"}` : d.topCount ? `${nf(d.count, 0)} pass · The top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>

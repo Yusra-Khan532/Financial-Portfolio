@@ -605,6 +605,17 @@ describe("Lead review of the shots: the live answer shapes", () => {
     fireEvent.click(all);
     expect(cards()).toBe(40);
   });
+  it("SPEC 4: an All-rounders list shows the date picker, then NN pass · new list, not the joined and left figures; a strip with the figures bold", async () => {
+    await openList("?preset=combined-quality-momentum");
+    expect(await screen.findByRole("group", { name: "List as on" })).toBeTruthy();
+    expect(document.querySelector(".psx3-figs")).toBeNull();
+    expect(document.querySelector(".fl-armeta b")!.textContent).toBe("12 pass · new list");
+    expect([...document.querySelectorAll(".fl-arsum b")].length).toBe(3);
+    cleanup();
+    await openList("?preset=momentum-leaders");
+    expect(await screen.findByRole("group", { name: "List as on" })).toBeTruthy();
+    expect(document.querySelector(".psx3-figs")).not.toBeNull();       // the other lists keep them
+  });
   it("the options box on a phone may shrink, so a long sub-theme line scrolls inside it", () => {
     const css = readFileSync(join(process.cwd(), "src/styles/adv659.css"), "utf8");
     expect(css).toMatch(/\.psx-screen \.psx3-strip > \.psx-opts \{ min-width: 0; max-width: 100%; \}/);

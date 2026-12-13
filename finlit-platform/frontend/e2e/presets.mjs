@@ -64,7 +64,7 @@ async function mock659(ctx, o = {}) {
     const u = new URL(route.request().url()), p = u.pathname;
     const j = (b, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(b) });
     if (p.endsWith("/auth/me")) return j(o.locked ? { ...GOLD, plan: "silver", user: { ...GOLD.user, plan: "silver" } } : GOLD);
-    if (p.endsWith("/screener/presets")) return j({ tab: "advanced", asOf: "2026-12-11", market: null, groups: F.groups.map((g) => ({ id: g.id, name: g.name, featured: !!g.featured, isNew: !!g.isNew,
+    if (p.endsWith("/screener/presets")) return j({ tab: "advanced", asOf: "2026-12-11", market: o.locked ? null : { median63: 6.4, line: 5, strong: true, asOf: "2026-12-11", counted: 812 }, groups: F.groups.map((g) => ({ id: g.id, name: g.name, featured: !!g.featured, isNew: !!g.isNew,
       ...(g.intro ? { intro: g.intro } : {}), ...(g.about ? { about: g.about } : {}), presets: g.lists.map((l) => card659({ ...l, group: g.id }, !!o.locked)) })) });
     if (/\/screener\/presets\/[^/]+\/history$/.test(p)) return j(SESSIONS);
     if (/\/screener\/presets\/[^/]+\/left$/.test(p)) return j({ left: [], counts: { on: 0, upto: 0, after: 0 }, first: "2026-11-11", date: "2026-12-11", mode: "on" });
