@@ -215,7 +215,7 @@ FINAL REPORT (paste-ready, plain text):
 
 ## P5. Brand profiles on the new logo (the same identity everywhere)
 
-**Run after code stage S1**, which adds the new social banners. Before that, the banner steps below are skipped automatically.
+**Run after code stage S1**, which adds the new social banners. S1 shipped on 13 Dec 2026 (workspace task #661): the four banners, the new share picture and step 12's preview check are live. A banner link that says "not found" is still skipped automatically.
 
 ```
 You are helping me update FinLit's brand profiles. Use exactly the texts below. Do not invent facts, numbers, reviews or claims. I am signed in to my accounts in this browser. Work one platform at a time.
@@ -270,6 +270,7 @@ Data comes from public filings and official releases: SEBI, NSE, BSE, RBI and Mo
 9. LISTINGS CHECK (read only): search Tracxn, Inc42 and YourStory for "FinLit Ventures". Record any page that exists and what it says. Do not create or claim anything.
 10. BRAVE SEARCH (it feeds Claude's web search): open https://search.brave.com/search?q=FinLit+Ventures and record the top 5 results. Then open https://search.brave.com/submit-url ; if the page exists, submit https://finlitventures.com and record the answer.
 11. GOOGLE: search "FinLit Ventures" on https://www.google.co.in . Record the top 10 results and whether a knowledge panel appears on the right. If it shows "Claim this knowledge panel", tell me; I will do the claim myself.
+12. SHARE PREVIEW CHECK (read only): open https://www.linkedin.com/post-inspector/ and inspect https://finlitventures.com/ , then https://finlitventures.com/stocks/TCS . For each, record the picture shown (it should be the new logo, a green prism with a gold arrow and "FinLit Ventures", on deep green, with "Follow the numbers, not the noise."), the title, and any warning. If WhatsApp Web is open and signed in, show me the message first, then send https://finlitventures.com/ to my own "Message yourself" chat after my "yes", and record the picture in the preview.
 
 FINAL REPORT (paste-ready), one line each with the real URL or "not done" and why:
 LinkedIn (logo, cover, followers):
@@ -283,6 +284,7 @@ Trustpilot:
 Tracxn / Inc42 / YourStory:
 Brave results and submit answer:
 Google results and knowledge panel:
+Share preview (LinkedIn Post Inspector: picture, title, warnings; WhatsApp to myself):
 Banners skipped (if any):
 ```
 

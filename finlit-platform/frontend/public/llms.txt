@@ -1,6 +1,6 @@
 # FinLit Ventures
 
-> FinLit describes the financial health of every listed Indian company from its filings and prices, with a 0 to 100 FinLit IQ score that shows its working. Free to start. Information only, not investment advice.
+> FinLit describes the financial health of every listed Indian company from its filings and prices, with a 0 to 100 FinLit Prism score that shows its working. Free to start. Information only, not investment advice.
 
 FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indicators and FII/DII flows. Scores and readings describe; they are not recommendations.
 
@@ -8,7 +8,7 @@ FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indica
 - [Home](https://finlitventures.com/): what FinLit is and how to start
 - [Stock screener](https://finlitventures.com/screener): filter every listed company by ratios and scores
 - [Compare stocks](https://finlitventures.com/compare): side-by-side company comparison
-- [Mutual funds](https://finlitventures.com/funds): search and compare funds, with the fund Health Score
+- [Mutual funds](https://finlitventures.com/funds): search and compare funds, with the Mutual Fund Score
 - [ETFs](https://finlitventures.com/etfs): ETFs and index funds
 - [Sectors](https://finlitventures.com/sectors): sector states, breadth and leaders
 - [Macro indicators](https://finlitventures.com/macro): inflation, growth, rates and reserves from official releases
@@ -16,7 +16,7 @@ FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indica
 - [SIP calculator](https://finlitventures.com/sip-calculator), [XIRR calculator](https://finlitventures.com/xirr-calculator), [EPS calculator](https://finlitventures.com/eps-calculator), [DCF calculator](https://finlitventures.com/dcf)
 - [Sharpe ratio calculator](https://finlitventures.com/sharpe-ratio-calculator) and [Sortino ratio calculator](https://finlitventures.com/sortino-ratio-calculator): risk-adjusted return from your own returns or prices, every step shown
 - [Glossary](https://finlitventures.com/glossary): 450 investing terms in plain English, each on its own page
-- [Plans](https://finlitventures.com/plans): what is free, Silver and Gold
+- [Plans](https://finlitventures.com/plans): what is free, and what the Mutual Fund + ETF, Equity Portfolio, Gold and Platinum plans add
 - [About](https://finlitventures.com/about) and [Research disclosures](https://finlitventures.com/legal/disclosures): who we are and how the scores are made
 
 ## Company pages

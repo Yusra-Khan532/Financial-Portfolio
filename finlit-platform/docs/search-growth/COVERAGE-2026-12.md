@@ -99,7 +99,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | `sameAs`: LinkedIn and Instagram today; X, YouTube, Crunchbase, Facebook, Chrome Web Store as each is confirmed | P5 gives the links, then a small code change |
 | Same name, descriptor and new logo on every profile | **P5** |
 | The extension's icon and store pictures still show the retired 28 Nov logo (measured 12 Dec) | **S9 (new)**, then **P7** |
-| Share image, article logos and social banners on the new logo | S1 (banners added 12 Dec) |
+| Share image, article logos and social banners on the new logo | Done in S1 (task #661, 13 Dec): `/brand/finlit-share-1200x630.png`, publisher logo `finlit-lockup-light@1x.png`, banners in `/brand/social/` |
 | Knowledge panel: claim it once one appears for "FinLit Ventures" | P5 checks; Founder claims |
 | Wikidata entry | Later: only after independent press coverage exists (never self-written Wikipedia) |
 | Crunchbase, AlternativeTo, Tracxn, Inc42 listings | P5 |
@@ -145,7 +145,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Item | Status |
 |---|---|
 | `max-image-preview:large` on pages (Discover, large previews) | Done |
-| New share image, social banners | S1 |
+| New share image, social banners | Done in S1 (13 Dec); the preview check is P5 step 12 |
 | YouTube channel with short "how to read" videos from real filings | P5 creates it; Founder and team make videos |
 | Search Console platform properties for YouTube, Instagram, X | **P1 / P5** |
 | Article data with a named author for Discover and Top Stories | S8 after Founder facts |

@@ -1,5 +1,7 @@
 # FinLit brand profiles: FILLED IN and corrected, ready to paste
 
+> **13 Dec 2026 (search stage S1, task #661):** the logo files, the share image and the "use og-finlit for the banner" advice below are the retired 28 Nov logo. For profiles, use browser prompt P5 in `BROWSER-PROMPTS-2026-12.md`: it names the 6 Dec pack's files and the new banners at `/brand/social/`.
+
 > Made from `PROFILE-CHECKLIST.md` (the founder's checklist, kept word for word) on 27 Nov 2026, with the founder's three answers filled in:
 > - **Full name:** Nishant Jain
 > - **Founded:** December 2026 ("2026" where a profile asks only for the year)

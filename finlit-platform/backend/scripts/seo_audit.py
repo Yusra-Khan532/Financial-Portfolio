@@ -214,7 +214,7 @@ class Audit:
             self.flag("low", "sitemap", f"one flat sitemap of {len(locs)} addresses (the plan: an index plus stocks/funds/glossary/pages children)")
         r = await self.get(c, self.base + "/llms.txt")
         f["llms"] = {"status": r.status_code, "chars": len(r.text)}
-        for word in ("FinLit IQ", "Silver", "Basic plan", "Everything stays free"):
+        for word in ("FinLit IQ", "Silver", "Basic plan", "Everything stays free", "Health Score"):   # the same list as tests/test_seo_pipeline.py RETIRED_WORDS
             if r.status_code == 200 and word.lower() in r.text.lower():
                 self.flag("medium", "llms.txt", f"llms.txt still says \"{word}\" (retired or changed)")
         for path in ("/favicon.ico", "/.well-known/security.txt", "/manifest.webmanifest", "/apple-touch-icon.png", "/icon-512.png"):
