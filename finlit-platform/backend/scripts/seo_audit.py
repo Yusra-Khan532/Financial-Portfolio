@@ -46,7 +46,7 @@ PAGES = ["/", "/about", "/contact", "/plans", "/stocks/TCS", "/stocks/RELIANCE",
          "/ipo", "/macro", "/fii-dii", "/superinvestors", "/etfs", "/dcf", "/dcf-calculator", "/sip-calculator", "/xirr-calculator",
          "/sharpe-ratio-calculator", "/eps-calculator", "/calculators", "/learn", "/news", "/news/journal", "/blog", "/world/sources",
          "/world/methodology", "/methodology", "/legal/privacy", "/legal/terms", "/legal/disclosures", "/status", "/research",
-         "/sectors/rotation", "/sectors/finance", "/sectors/it", "/etfs/NIFTYBEES", "/etfs/GOLDBEES", "/superinvestors/rekha-jhunjhunwala",
+         "/sectors/rotation", "/sectors/finance", "/sectors/information-technology", "/etfs/NIFTYBEES", "/etfs/GOLDBEES", "/superinvestors/rekha-jhunjhunwala",
          "/superinvestors/radhakishan-damani", "/prism/TCS", "/timeline/TCS", "/discover/themes", "/learn/fno-academy", "/learn/fno-academy/delta",
          "/learn/fno-academy/payoff-diagram", "/ipo/1913", "/world/gauges", "/mcp", "/faq"]   # task #662: real investors (rakesh-jhunjhunwala is in no filing), an IPO, a lesson
 ADVICE = re.compile(r"\b(multibagger|top pick|undervalued|overvalued|target price|fair value|strong buy|must buy)\b", re.I)      # never allowed
