@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "./api";
 import { MINUS, nf } from "./format";
 import { csvRow } from "./graphData";
-import { fmtCr } from "./outlookChart";
+import { fmtCr, niceTicks } from "./outlookChart";
 import { KIND_LABEL, type Kind } from "./outlook";
 
 export type Freq = "annual" | "quarterly";
@@ -89,6 +89,22 @@ export function bandRuns(s: StSeries): { idx: number[]; checked: boolean }[] {
   }
   return runs;
 }
+/** Axis top: at most this many times the largest reported or estimated value (the band never sets the axis; it is clipped at the plot edge). */
+export const AXIS_HEADROOM = 1.35;
+/** The y-axis from the reported figures and the estimates only (chartDomain's rule: from zero, or from a rounded floor when every value is far above
+ *  zero), with more, finer ticks when the rounded top would go past AXIS_HEADROOM x the largest value. */
+export function stDomain(values: number[]): { min: number; max: number; step: number; ticks: number[] } {
+  if (!values.length) return niceTicks(0, 1);
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const at = (t: number) => (lo < 0 ? niceTicks(lo, Math.max(hi, 0), t) : hi > 0 && lo >= 0.6 * hi ? niceTicks(lo - (hi - lo) * 0.5, hi + (hi - lo) * 0.1 || hi * 0.05, t) : niceTicks(0, hi, t));
+  let d = at(5);
+  for (let t = 6; hi > 0 && d.max > AXIS_HEADROOM * hi && t <= 9; t++) d = at(t);
+  return d;
+}
+/** Estimates whose range goes past the axis (above its top or below its bottom): their band is clipped at the plot edge, with a marker and a note. */
+export const clippedPeriods = (s: StSeries, dom: { min: number; max: number }) =>
+  s.points.filter((p) => p.status === "estimate" && p.lo != null && p.hi != null && (p.hi > dom.max || p.lo < dom.min)).map((p) => p.period);
+
 /** lo / hi of a point for the band: the reported value at the joint. */
 export const bandLo = (p: StPoint) => (p.status === "actual" ? (p.value as number) : (p.lo as number));
 export const bandHi = (p: StPoint) => (p.status === "actual" ? (p.value as number) : (p.hi as number));

@@ -122,3 +122,32 @@ describe("the tested estimate's details", () => {
     expect(all.match(BANNED)?.[0] ?? null).toBeNull();
   });
 });
+
+describe("a range past the axis", () => {
+  // the axis is set by the reported figures and estimates (top at most 1.35x the largest), not by the band; a band past it is clipped at the plot edge
+  const wide = structuredClone(FC_RELIANCE);
+  const p = wide.kinds.revenue.annual.points?.[0];
+  if (p) p.hi = 5 * p.value;   // FY27: hi 5x the estimate
+  const html = card("revenue", "annual", wide);
+  const H = 310, PT = 30, PB = 30;
+  it("keeps the axis top within 1.35x of the largest reported or estimated value", () => {
+    const vals = [...(wide.kinds.revenue.annual.history ?? []).map((h) => h.value), ...(wide.kinds.revenue.annual.points ?? []).map((x) => x.value)].filter((v): v is number => v != null);
+    const ticks = [...html.matchAll(/<text[^>]*class="ol-ax mono"[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+    expect(ticks.length).toBeGreaterThan(2);
+    const unitName = html.match(/<text x="4" y="14"[^>]*>([^<]*)<\/text>/)?.[1] ?? "";
+    const mult = /lakh crore/.test(unitName) ? 1e5 : 1;
+    const top = Math.max(...ticks.map((t) => Number(t.replace(/[^0-9.\-]/g, "")) * mult));
+    expect(top).toBeLessThanOrEqual(1.35 * Math.max(...vals));
+    expect(top).toBeLessThan(p?.hi ?? 0);
+  });
+  it("keeps every band corner inside the plot", () => {
+    const ys = (html.match(/<polygon class="ol-st-band[^"]*"[^>]*>/g) ?? []).flatMap((b) => (b.match(/points="([^"]*)"/)?.[1] ?? "").split(" ").map((c) => Number(c.split(",")[1])));
+    expect(ys.length).toBeGreaterThan(0);
+    for (const y of ys) { expect(y).toBeGreaterThanOrEqual(PT); expect(y).toBeLessThanOrEqual(H - PB); }
+  });
+  it("marks the clipped edge and says so under the chart, keeping the exact range in the table", () => {
+    expect(html).toMatch(/<path class="ol-st-clip"/);
+    expect(text(html)).toMatch(/The range for [^.]*FY27[^.]* goes beyond the chart; see the table\./);
+    expect(text(html)).not.toMatch(BANNED);
+  });
+});

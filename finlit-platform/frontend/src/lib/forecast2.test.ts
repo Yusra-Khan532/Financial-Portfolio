@@ -2,7 +2,7 @@
 // on real answers of the backend's response builder (docs/forecast/API.md).
 import { describe, expect, it } from "vitest";
 import { FC_RELIANCE, FC_SHORT_QUARTERS, FC_UNCALIBRATED } from "./__fixtures__/forecast2Reliance";
-import { QUARTERS_SHOWN, accuracyLines, aheadText, bandRuns, listPeriods, noRangeNotes, rangeMissing, stCsv, stSeries, stSummary, stTableRows, stTooltip } from "./forecast2";
+import { AXIS_HEADROOM, QUARTERS_SHOWN, accuracyLines, aheadText, bandRuns, clippedPeriods, listPeriods, noRangeNotes, rangeMissing, rangeText, stCsv, stDomain, stSeries, stSummary, stTableRows, stTooltip } from "./forecast2";
 
 const BANNED = /\b(buy|sell|hold|target|best|recommend\w*|guarantee\w*|will reach|will grow|prediction of)\b/i;
 const TOO_WIDE = "Past estimates this far ahead missed by too much for a useful range.";
@@ -88,5 +88,27 @@ describe("words", () => {
         + (b.note ?? "") + (b.reason ?? "") + (b.method ?? "") + (b.spread?.text ?? "") + (b.rangeWindow?.text ?? "");
     }
     expect(t + FC_RELIANCE.disclaimer).not.toMatch(BANNED);
+  });
+});
+
+describe("the y-axis and ranges past it", () => {
+  // the axis is set by the reported figures and the estimates, never by the band; a range past it is clipped at the plot edge and listed
+  const wide = () => { const d = structuredClone(FC_RELIANCE); const p = d.kinds.revenue.annual.points?.[0]; if (p) p.hi = 5 * p.value; return d; };
+  const vals = (s: ReturnType<typeof stSeries>) => s.points.map((p) => p.value).filter((v): v is number => v != null);
+  it("keeps the axis top within 1.35x of the largest value for every series", () => {
+    for (const d of [FC_RELIANCE, FC_UNCALIBRATED, FC_SHORT_QUARTERS, wide()]) for (const k of ["revenue", "profit"] as const) for (const f of ["annual", "quarterly"] as const) {
+      const v = vals(stSeries(d.kinds[k][f], f)); if (!v.length || Math.max(...v) <= 0) continue;
+      const dom = stDomain(v);
+      expect(dom.max).toBeLessThanOrEqual(AXIS_HEADROOM * Math.max(...v) + 1e-6);
+      expect(dom.max).toBeGreaterThanOrEqual(Math.max(...v)); expect(dom.min).toBeLessThanOrEqual(Math.min(...v));
+    }
+  });
+  it("lists an estimate whose range goes past the axis, and keeps its exact range in the table and CSV", () => {
+    const s = stSeries(wide().kinds.revenue.annual, "annual"), dom = stDomain(vals(s));
+    const p = s.points.find((x) => x.period === "FY27");
+    expect(p?.hi).toBeGreaterThan(dom.max);
+    expect(clippedPeriods(s, dom)).toContain("FY27");
+    expect(stTableRows(s).find((r) => r[0] === "FY27")?.[3]).toBe(p ? rangeText(p) : "");
+    expect(stCsv("revenue", "RELIANCE", s, "x").split("\n").find((l) => l.startsWith("FY27"))).toContain(String(p?.hi));
   });
 });

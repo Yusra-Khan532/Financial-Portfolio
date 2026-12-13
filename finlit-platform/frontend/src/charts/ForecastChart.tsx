@@ -5,9 +5,9 @@
 import { useId, useState, type ReactNode } from "react";
 import { useWidth } from "../components/prism/PrismCharts";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
-import { axisUnit, chartDomain, fmtCr, labelIndices } from "../lib/outlookChart";
+import { axisUnit, fmtCr, labelIndices } from "../lib/outlookChart";
 import { KIND_LABEL, type Kind } from "../lib/outlook";
-import { DOT_DASH, bandHi, bandLo, bandRuns, rangeText, stChange, stCsv, stSummary, stTableRows, stTooltip, stepWord, type StSeries } from "../lib/forecast2";
+import { DOT_DASH, bandHi, bandLo, bandRuns, clippedPeriods, listPeriods, rangeText, stDomain, stChange, stCsv, stSummary, stTableRows, stTooltip, stepWord, type StSeries } from "../lib/forecast2";
 import { MINUS, nf } from "../lib/format";
 import { saveFile } from "../stock/derive";
 
@@ -24,10 +24,11 @@ export function ForecastChart({ kind, symbol, series, label, title, sub, titleId
   const [plot, zoomH] = useZoomHeight<HTMLDivElement>(width < 520 ? 270 : 310);
   const color = COLOR[kind], name = KIND_LABEL[kind], step = stepWord(series.freq);
   const pts = series.points, n = pts.length;
-  const vals = pts.flatMap((p) => [p.value, p.lo, p.hi]).filter((v): v is number => v != null && Number.isFinite(v));
+  // the axis comes from the reported figures and the estimates only; a range past it is clipped at the plot edge (the table and CSV keep it whole)
+  const vals = pts.map((p) => p.value).filter((v): v is number => v != null && Number.isFinite(v));
   if (n < 1 || !vals.length) return <p className="ol-empty">No reported {name.toLowerCase()} figures are stored for this company, so there is nothing to chart.</p>;
 
-  const dom = chartDomain(vals), unit = axisUnit(Math.max(...vals.map(Math.abs), Math.abs(dom.min), Math.abs(dom.max)), dom.step);
+  const dom = stDomain(vals), unit = axisUnit(Math.max(...vals.map(Math.abs), Math.abs(dom.min), Math.abs(dom.max)), dom.step);
   const W = Math.max(280, width), H = zoomH;
   const longest = Math.max(...pts.map((p) => p.period.length), 1);
   // the right margin holds half of the last label ("Sep 2027" is twice as long as "FY31")
@@ -45,7 +46,10 @@ export function ForecastChart({ kind, symbol, series, label, title, sub, titleId
   const joint = series.lastActual;
   const estPath = est.length && joint >= 0 ? line([joint, ...est], (i) => pts[i].value as number) : "";
   const bands = bandRuns(series);
-  const poly = (idx: number[]) => [...idx.map((i) => `${X(i).toFixed(1)},${Y(bandLo(pts[i])).toFixed(1)}`), ...[...idx].reverse().map((i) => `${X(i).toFixed(1)},${Y(bandHi(pts[i])).toFixed(1)}`)].join(" ");
+  const top = pt, bottom = H - pb, YC = (v: number) => Math.min(bottom, Math.max(top, Y(v)));   // clamped to the plot
+  const poly = (idx: number[]) => [...idx.map((i) => `${X(i).toFixed(1)},${YC(bandLo(pts[i])).toFixed(1)}`), ...[...idx].reverse().map((i) => `${X(i).toFixed(1)},${YC(bandHi(pts[i])).toFixed(1)}`)].join(" ");
+  const clipped = clippedPeriods(series, dom);
+  const marks = pts.flatMap((p, i) => (p.status !== "estimate" || p.lo == null || p.hi == null ? [] : [...(p.hi > dom.max ? [{ i, up: true }] : []), ...(p.lo < dom.min ? [{ i, up: false }] : [])]));
   const anyBand = bands.length > 0, anyUnchecked = bands.some((b) => !b.checked);
   const divX = est.length ? (X(joint) + X(est[0])) / 2 : null;
   const summary = stSummary(kind, series, label);
@@ -60,7 +64,7 @@ export function ForecastChart({ kind, symbol, series, label, title, sub, titleId
   };
   const tip = active != null ? pts[active] : null;
   const ch = active != null ? stChange(pts, active) : null;
-  const tipY = tip && tip.value != null ? Y(tip.hi ?? tip.value) : pt;
+  const tipY = tip && tip.value != null ? YC(tip.hi ?? tip.value) : pt;
   const fileFreq = series.freq === "annual" ? "yearly" : "quarterly";
 
   return (
@@ -87,6 +91,7 @@ export function ForecastChart({ kind, symbol, series, label, title, sub, titleId
               <line x1={divX} x2={divX} y1={pt - 6} y2={H - pb} stroke="var(--muted)" strokeWidth="1.2" strokeDasharray="4 4" />
               <text x={divX + (divX > W * 0.62 ? -6 : 6)} y={pt - 11} textAnchor={divX > W * 0.62 ? "end" : "start"} className="ol-ax" fontWeight="600" fill="var(--muted)">Forecast starts {pts[est[0]].period}</text></g>)}
           {bands.map((b, k) => <polygon key={"b" + k} className={"ol-st-band" + (b.checked ? "" : " is-unchecked")} points={poly(b.idx)} fill={color} fillOpacity={b.checked ? BAND_OPACITY.checked : BAND_OPACITY.unchecked} stroke="none" />)}
+          {marks.map((m) => <path key={`c${m.i}${m.up}`} className="ol-st-clip" d={m.up ? `M${(X(m.i) - 5).toFixed(1)},${top + 6}L${X(m.i).toFixed(1)},${top}L${(X(m.i) + 5).toFixed(1)},${top + 6}Z` : `M${(X(m.i) - 5).toFixed(1)},${bottom - 6}L${X(m.i).toFixed(1)},${bottom}L${(X(m.i) + 5).toFixed(1)},${bottom - 6}Z`} fill={color} />)}
           {pts.map((p, i) => showLabel(i) && <text key={i} x={X(i)} y={H - 9} textAnchor="middle" className="ol-ax" fill={p.status === "estimate" ? "var(--muted)" : "var(--faint)"}>{p.period}</text>)}
           {active != null && <line x1={X(active)} x2={X(active)} y1={pt} y2={H - pb} stroke="var(--border-strong)" />}
           {runs.map((r, k) => <path key={k} className="ol-st-rep" d={line(r, (i) => pts[i].value as number)} fill="none" stroke={color} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />)}
@@ -113,6 +118,7 @@ export function ForecastChart({ kind, symbol, series, label, title, sub, titleId
         {anyBand && <li><svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill={color} fillOpacity={BAND_OPACITY.checked} /></svg>Range</li>}
         {anyUnchecked && <li className="ol-st-lg-un"><svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill={color} fillOpacity={BAND_OPACITY.unchecked} /></svg>Lighter: range not yet checked on later results</li>}
       </ul>
+      {clipped.length > 0 && <p className="ol-st-small ol-st-clipnote">The range for {listPeriods(clipped)} goes beyond the chart; see the table.</p>}
       {table && (
         <div className="ol-ctable"><table><caption>{name}, ₹ crore, by {step}</caption>
           <thead><tr>{[series.freq === "annual" ? "Year" : "Quarter", "Type", "Value", "Range", "Range checked"].map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
