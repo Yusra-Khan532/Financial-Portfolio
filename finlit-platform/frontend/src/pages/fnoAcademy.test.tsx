@@ -72,6 +72,19 @@ describe("F&O Academy: routing", () => {
     at("/learn/fno-academy/no-such-lesson");
     expect(screen.getByText("This lesson is not in the Academy")).toBeTruthy();
   });
+  it("a tool page says what the tool takes and gives, and its reminder names a tool, not a lesson (task #665)", () => {
+    for (const t of TOOLS) {
+      at(`/learn/fno-academy/${t.id}`);
+      const about = [...document.querySelectorAll(".fa-toolpage > p.fa-tool-about")].map((p) => p.textContent);
+      expect(about, t.id).toEqual([...t.about]);
+      const risk = document.querySelector(".fa-toolpage .fa-risk")!.textContent!;
+      expect(risk, t.id).toContain("This tool is education only, not investment advice.");
+      expect(risk, t.id).not.toMatch(/lesson/);
+      cleanup();
+    }
+    at(`/learn/fno-academy/${LESSONS[0].lesson.id}`);
+    expect(document.querySelector(".fa-risk")!.textContent).toContain("This lesson is education only");
+  });
 });
 
 describe("F&O Academy: quiz and progress", () => {

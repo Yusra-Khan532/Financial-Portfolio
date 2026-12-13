@@ -1422,11 +1422,17 @@ def render_fno(base: str, slug: str) -> Optional[Rendered]:
     trail = [("Learn", "/learn"), ("F&O Academy", "/learn/fno-academy"), (x["title"], "/" + path)]
     title = _title(f"{x['title']} | F&O Academy | {BRAND}", f"{x['title']} | {BRAND}")
     if kind == "tool":
+        # task #665 (13 Dec audit): a tool page said its one line, a link and the lessons' risk line ("This lesson is education only") under a tool.
+        # It now says what the tool takes and gives (the words the app's tool page shows) and the lesson that explains it, with its summary.
         desc = _fit(x["line"], "A free practice tool of FinLit's F&O Academy.", "Free.")
         lesson = fno_item(x.get("lesson") or "")
-        lead = f'<p>Used in the lesson <a href="/learn/fno-academy/{_e(lesson[1]["id"])}">{_e(lesson[1]["title"])}</a>.</p>' if lesson else ""
+        lead = "".join(f"<p>{_e(p)}</p>" for p in x.get("about") or [])
+        if lesson:
+            ln, m = lesson[1], lesson[1]["module"]
+            lead += (f'<p>Explained in lesson {m["n"]}.{ln["index"] + 1}, <a href="/learn/fno-academy/{_e(ln["id"])}">{_e(ln["title"])}</a>, in module {m["n"]}, '
+                     f'{_e(m["title"])}: {_e(ln["summary"])}</p>')
         ld = [_crumbs(base, trail)]
-        return Rendered(200, _head(base, path, title, desc, True, ld), _body(x["title"], [x["line"], a.get("risk", "")], NAV, path, lead=lead,
+        return Rendered(200, _head(base, path, title, desc, True, ld), _body(x["title"], [x["line"], a.get("toolRisk") or a.get("risk", "")], NAV, path, lead=lead,
                                                                              lead_links=(f"/learn/fno-academy/{lesson[1]['id']}",) if lesson else ()), "index", title)
     m = x["module"]
     desc = _fit(x["summary"], "A free F&O Academy lesson with a worked example and a quiz.", "A free F&O Academy lesson.")

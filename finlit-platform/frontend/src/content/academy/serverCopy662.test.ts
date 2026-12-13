@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { MODULES, TOOLS } from "./index";
-import { RISK_LINE } from "./types";
+import { RISK_LINE, TOOL_RISK_LINE } from "./types";
 
 const FILE = resolve(__dirname, "../../../../backend/finlit/data/fno_academy.json");
 
@@ -14,11 +14,12 @@ function copy(): string {
   const data = {
     about: "Made from frontend/src/content/academy by serverCopy662.test.ts (task #662); do not edit by hand.",
     risk: RISK_LINE,
+    toolRisk: TOOL_RISK_LINE,
     modules: MODULES.map((m) => ({
       n: m.n, id: m.id, title: m.title, line: m.line,
       lessons: m.lessons.map((l) => ({ id: l.id, title: l.title, summary: l.summary, body: l.body, example: l.example, ...(l.sources ? { sources: l.sources } : {}) })),
     })),
-    tools: TOOLS.map((t) => ({ id: t.id, title: t.title, line: t.line, lesson: t.lesson })),
+    tools: TOOLS.map((t) => ({ id: t.id, title: t.title, line: t.line, lesson: t.lesson, about: t.about })),
   };
   return JSON.stringify(data, null, 1) + "\n";
 }

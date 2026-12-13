@@ -21,9 +21,15 @@ export const findLesson = (id: string) => BY_ID.get(id) ?? null;
 
 /** The practice tools, each also inside the lessons that use it. */
 export const TOOLS = [
-  { id: "payoff-diagram", title: "Payoff diagram", line: "Every structure of module 7 at expiry: strikes, premiums and lot size in; breakevens, largest profit and loss out.", lesson: "reading-payoff-diagrams" },
-  { id: "greeks-explorer", title: "Greeks explorer", line: "Delta, gamma, theta and vega across prices and days to expiry, from the Black-Scholes model.", lesson: "black-scholes-explorer" },
-  { id: "costs-calculator", title: "F&O costs calculator", line: "STT, exchange charges, SEBI fee, stamp duty and GST on one round trip, with the rates as announced.", lesson: "round-trip-costs" },
+  { id: "payoff-diagram", title: "Payoff diagram", line: "Every structure of module 7 at expiry: strikes, premiums and lot size in; breakevens, largest profit and loss out.", lesson: "reading-payoff-diagrams",
+    about: ["Pick one of the nine structures of module 7: a call or a put on the buyer's side, a covered call, a protective put, a call or put debit spread, a straddle, a strangle or an iron condor.",
+      "Set the side, strike and premium of each leg, the lots and the lot size, and a marker for the price now. The chart draws the profit or loss at expiry across prices; beside it are the net premium, the breakevens and the largest profit and loss, before brokerage, taxes and charges."] },
+  { id: "greeks-explorer", title: "Greeks explorer", line: "Delta, gamma, theta and vega across prices and days to expiry, from the Black-Scholes model.", lesson: "black-scholes-explorer",
+    about: ["Enter a call or a put, the underlying price, the strike, the days to expiry, the implied volatility, the interest rate and the dividend yield.",
+      "Pick delta, gamma, theta, vega or the premium and see it across underlying prices, for three times to expiry, or across the days left, for the price now and 3% either side. A second part works out the implied volatility from a premium you enter. Both use the Black-Scholes model, whose assumptions are listed under the chart."] },
+  { id: "costs-calculator", title: "F&O costs calculator", line: "STT, exchange charges, SEBI fee, stamp duty and GST on one round trip, with the rates as announced.", lesson: "round-trip-costs",
+    about: ["Choose options or futures and whether the opening trade is long (the buyer opens) or short (the seller or writer opens), then enter the price or premium at the opening and the closing trade, the lot size, the lots and your broker's charge per order.",
+      "It lists each charge of the round trip with its basis and amount, then the total charges, the gross result, the net after charges, the charges as a share of the gross and the points the price must move to cover the charges. The rates are listed with the date each applies from."] },
 ] as const;
 export type ToolId = (typeof TOOLS)[number]["id"];
 export const findTool = (id: string) => TOOLS.find((t) => t.id === id) ?? null;
