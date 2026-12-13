@@ -102,3 +102,83 @@ async def test_the_console_report_is_for_administrators_only_and_measures_everyt
     assert names[0] == "Database" and names[-1] == "System, Docker images, swap file and logs"
     assert b["backups"]["available"] is False and b["backups"]["why"]          # no /backups in the test container: said, not guessed
     assert b["history"] and b["growth"]["known"] is False                       # one reading so far
+
+
+# 13 Dec 2026: on the busy server the table sizes passed the website's 10 s statement limit, the connection closed and the whole Storage tab
+# showed "The storage figures could not be read". Each catalog read now has its own connection and a longer limit; a part that still fails
+# is said on the page and the disk figures still show.
+class _Conn:
+    def __init__(self, fail_tables=False, fail_hyper=False):
+        self.fail_tables, self.fail_hyper, self.timeouts = fail_tables, fail_hyper, []
+
+    async def fetchval(self, sql, *a, timeout=None):
+        self.timeouts.append(timeout)
+        return 5 * GB if "database_size" in sql else 100
+
+    async def fetch(self, sql, *a, timeout=None):
+        self.timeouts.append(timeout)
+        if "pg_class" in sql:
+            if self.fail_tables:
+                raise TimeoutError()
+            return [{"name": "price_daily", "total": 10, "data": 5, "indexes": 2, "live": 1, "dead": 0},
+                    {"name": "users", "total": 3 * GB, "data": GB, "indexes": GB, "live": 9, "dead": 1}]
+        if "hypertable_detailed_size" in sql:
+            if self.fail_hyper:
+                raise TimeoutError()
+            return [{"name": "price_daily", "table_bytes": GB, "index_bytes": GB, "toast_bytes": 0, "total_bytes": 2 * GB}]
+        if "timescaledb_information.chunks" in sql:
+            return [{"name": "price_daily", "chunks": 300, "compressed": 280}]
+        return []
+
+    async def execute(self, *a, **k):
+        return None
+
+
+class _Pool:
+    def __init__(self, conn):
+        self.conn = conn
+
+    def acquire(self):
+        conn = self.conn
+
+        class _Ctx:
+            async def __aenter__(self):
+                return conn
+
+            async def __aexit__(self, *e):
+                return False
+        return _Ctx()
+
+
+async def test_the_catalog_reads_get_the_longer_limit_and_hypertables_count_chunks_once():
+    conn = _Conn()
+    r = await st.report(_Pool(conn))
+    db = r["database"]
+    assert "why" not in db and db["tableCount"] == 2 and db["hypertables"] == [{"name": "price_daily", "chunks": 300, "compressed": 280}]
+    assert db["tables"][0]["name"] == "users" and db["tables"][1]["total"] == 2 * GB
+    assert st.CATALOG_TIMEOUT_S > 10 and all(t == st.CATALOG_TIMEOUT_S for t in conn.timeouts)
+
+
+async def test_slow_table_sizes_leave_the_disk_and_say_why_instead_of_blanking_the_page():
+    r = await st.report(_Pool(_Conn(fail_tables=True)))
+    assert r["disk"]["total"] > 0 and r["database"]["why"] and r["database"]["tables"] == [] and r["database"]["bytes"] is None
+    assert [p["name"] for p in r["parts"]][-1] != "System, Docker images, swap file and logs"   # no "rest" worked out from a missing figure
+
+
+async def test_slow_hypertable_sizes_keep_the_table_list():
+    r = await st.report(_Pool(_Conn(fail_hyper=True)))
+    assert "why" not in r["database"] and r["database"]["tableCount"] == 2 and r["database"]["hypertables"] == []
+
+
+async def test_an_unexpected_failure_returns_a_reason_not_a_bare_500(monkeypatch):
+    async def boom(pool):
+        raise RuntimeError("x")
+    monkeypatch.setattr(st, "report", boom)
+
+    class _Req:
+        class app:
+            class state:
+                class store:
+                    pool = None
+    res = await st.storage(_Req(), ctx=None)
+    assert res.status_code == 503 and b"could not be read just now" in res.body
