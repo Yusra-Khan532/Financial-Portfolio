@@ -90,6 +90,81 @@ describe("Accept", () => {
     expect(pageViews()).toHaveLength(2);
   });
 
+  // Task #692: the founder's live test of 13 Dec 2026 (P8 part 2) saw every page after the first recorded under the previous page's title: a lazily
+  // loaded page sets its title after its code arrives, later than the 1 s the page view used to wait.
+  it("waits for a page that sets its title late (its code still loading) and sends it with its own title, not the previous page's", () => {
+    vi.useFakeTimers();
+    document.title = "Investing glossary · FinLit";
+    choose("accepted");
+    expect(pageViews()[0].page_title).toBe("Investing glossary · FinLit");
+    history.pushState(null, "", "/screener");
+    notePage(location.href);
+    vi.advanceTimersByTime(3000);                  // the screener's code is still on its way: the title is still the glossary's
+    expect(pageViews()).toHaveLength(1);
+    document.title = "Stock screener · FinLit";
+    vi.advanceTimersByTime(700);
+    expect(pageViews()).toHaveLength(1);           // the title has to hold a moment
+    vi.advanceTimersByTime(200);
+    expect(pageViews()).toHaveLength(2);
+    expect(pageViews()[1].page_title).toBe("Stock screener · FinLit");
+    history.pushState(null, "", "/about");
+    notePage(location.href);
+    document.title = "About · FinLit";
+    vi.advanceTimersByTime(1000);
+    expect(pageViews().map((p) => [p.page_location, p.page_title])).toEqual([
+      [`${location.origin}/`, "Investing glossary · FinLit"], [`${location.origin}/screener`, "Stock screener · FinLit"], [`${location.origin}/about`, "About · FinLit"]]);
+  });
+
+  it("on the first page, waits for the page's own title rather than the crawler title it arrived with", () => {
+    vi.useFakeTimers();
+    history.replaceState(null, "", "/about");
+    document.title = "About FinLit Ventures: Who We Are and Why | FinLit";   // the server's title for crawlers
+    resetAnalyticsForTest(); setAnalyticsActiveForTest(true);
+    saveUi("consent-analytics", 1, { choice: "accepted", at: new Date().toISOString().slice(0, 10) });
+    startAnalytics();
+    notePage(location.href);                       // a visit that accepted earlier: the layout notes the first page
+    vi.advanceTimersByTime(2000);
+    expect(pageViews()).toHaveLength(0);
+    document.title = "About · FinLit";
+    vi.advanceTimersByTime(1000);
+    expect(pageViews()).toEqual([{ page_location: `${location.origin}/about`, page_referrer: "", page_title: "About · FinLit" }]);
+  });
+
+  it("sends the title the page settles on when it changes twice (a name that arrives with the data)", () => {
+    vi.useFakeTimers();
+    document.title = "Home · FinLit";
+    choose("accepted");
+    history.pushState(null, "", "/funds/119551/similar");
+    notePage(location.href);
+    document.title = "All plans and similar funds · FinLit";
+    vi.advanceTimersByTime(500);
+    document.title = "All plans and similar funds: Example Bluechip Fund · FinLit";
+    vi.advanceTimersByTime(1000);
+    expect(pageViews()).toHaveLength(2);
+    expect(pageViews()[1].page_title).toBe("All plans and similar funds: Example Bluechip Fund · FinLit");
+  });
+
+  it("never loses a page view: a page that keeps the same title is sent after 5 s, and leaving or moving on sends at once", () => {
+    vi.useFakeTimers();
+    document.title = "Compare companies · FinLit";
+    choose("accepted");
+    history.pushState(null, "", "/compare/TCS-INFY");
+    notePage(location.href);
+    vi.advanceTimersByTime(4900);
+    expect(pageViews()).toHaveLength(1);
+    vi.advanceTimersByTime(100);
+    expect(pageViews()).toHaveLength(2);
+    expect(pageViews()[1]).toMatchObject({ page_location: `${location.origin}/compare/TCS-INFY`, page_title: "Compare companies · FinLit" });
+    history.pushState(null, "", "/sectors");
+    notePage(location.href);
+    history.pushState(null, "", "/ipo");
+    notePage(location.href);                       // moved on before /sectors set its title: /sectors is still sent
+    dispatchEvent(new Event("pagehide"));          // and the visitor leaves: /ipo is sent too
+    expect(pageViews().map((p) => p.page_location)).toEqual([`${location.origin}/`, `${location.origin}/compare/TCS-INFY`, `${location.origin}/sectors`, `${location.origin}/ipo`]);
+    vi.advanceTimersByTime(6000);
+    expect(pageViews()).toHaveLength(4);           // nothing twice
+  });
+
   it("cuts the previous page's query string too (a same-site referrer can carry a one-time token)", () => {
     Object.defineProperty(document, "referrer", { configurable: true, get: () => `${location.origin}/reset-password?token=abc&email=someone%40example.com` });
     choose("accepted");
@@ -108,6 +183,7 @@ describe("pages where Google Analytics sends nothing", () => {
 
   it("switches Google Analytics off as the address changes to one of them (before the page's own code runs), and on again after", () => {
     vi.useFakeTimers();
+    document.title = "Home · FinLit";
     choose("accepted");
     // the router's own call, as on "Forgot your password?" (the address carries the email): the switch is on straight after the change itself,
     // before notePage, so whatever Google Analytics does on a change of address is dropped
@@ -117,7 +193,7 @@ describe("pages where Google Analytics sends nothing", () => {
     expect(pageViews()).toHaveLength(1);           // only the first page
     expect(JSON.stringify(calls())).not.toContain("someone");
     history.pushState(null, "", "/glossary");
-    notePage(location.href); vi.advanceTimersByTime(1000);
+    notePage(location.href); document.title = "Investing glossary · FinLit"; vi.advanceTimersByTime(1000);   // the page sets its title (task #692)
     expect(w()[KILL]).toBe(false);
     expect(pageViews().map((p) => p.page_location)).toEqual([`${location.origin}/`, `${location.origin}/glossary`]);
     history.replaceState(null, "", "/admin/feedback");

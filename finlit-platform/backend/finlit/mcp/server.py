@@ -175,8 +175,8 @@ def origin_allowed(request: Request) -> bool:
     return bool(host) and any(host == h.split(":")[0] or (h.startswith("*.") and host.endswith(h[1:])) for h in hosts)
 
 
-def _fail(status: int, code: int, message: str, headers: Optional[Dict[str, str]] = None) -> JSONResponse:
-    return JSONResponse(protocol.error_response(None, code, message), status_code=status, headers={**NO_STORE, **(headers or {})})
+def _fail(status: int, code: int, message: str, headers: Optional[Dict[str, str]] = None, data: Any = None) -> JSONResponse:
+    return JSONResponse(protocol.error_response(None, code, message, data), status_code=status, headers={**NO_STORE, **(headers or {})})
 
 
 async def _rate_limit(request: Request, ip: str, messages: int, calls: int) -> Optional[JSONResponse]:
@@ -204,8 +204,6 @@ async def mcp_post(request: Request):
     if accept and not any(x in accept for x in ("application/json", "*/*", "application/*")):
         return _fail(406, protocol.INVALID_REQUEST, "Accept must allow application/json.")
     ver = request.headers.get("mcp-protocol-version")
-    if ver and ver not in protocol.SUPPORTED_VERSIONS:
-        return _fail(400, protocol.INVALID_REQUEST, f"Unsupported MCP-Protocol-Version. Supported: {', '.join(protocol.SUPPORTED_VERSIONS)}.")
     lim = limits()
     declared = request.headers.get("content-length")
     if declared and declared.isdigit() and int(declared) > lim["max_body"]:
@@ -223,6 +221,12 @@ async def mcp_post(request: Request):
         return _fail(400, protocol.INVALID_REQUEST, "Invalid Request: empty batch.")
     if len(messages) > protocol.MAX_BATCH:
         return _fail(400, protocol.INVALID_REQUEST, f"Invalid Request: at most {protocol.MAX_BATCH} messages in a batch.")
+    # The version header is checked after the body is read (task #695): an initialize request negotiates its version in the body and is answered
+    # with the newest supported one, whatever its header says (Claude's connector check sent 2025-11-25 and was refused with a bare 400). Any
+    # other request naming a version this server does not serve gets the specification's error, which lists the supported versions.
+    if ver and ver not in protocol.SUPPORTED_VERSIONS and not any(isinstance(m, dict) and m.get("method") == "initialize" for m in messages):
+        return _fail(400, protocol.UNSUPPORTED_VERSION, "Unsupported protocol version",
+                     data={"supported": list(protocol.SUPPORTED_VERSIONS), "requested": ver[:40]})
     ip = request.scope.get("state", {}).get("client_ip") or client_ip(request.scope, request.app.state.settings.client_ip_header)
     calls = sum(1 for m in messages if isinstance(m, dict) and m.get("method") == "tools/call")
     limited = await _rate_limit(request, ip, len(messages), calls)

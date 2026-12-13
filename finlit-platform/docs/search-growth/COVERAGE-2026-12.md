@@ -127,7 +127,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Public MCP server `/mcp`, 21 read-only tools with annotations, `/.well-known/mcp.json` | Done (checked 12 Dec) |
 | Listed in Claude's connectors directory | **P6** |
 | Listed in ChatGPT's apps/plugins directory: domain check file `/.well-known/openai-apps-challenge` | **S10** serves it from a server setting; **P6** gets the value, then submits |
-| Listed in the official MCP Registry (`server.json`) and the main MCP directories (Smithery, Glama, PulseMCP, mcp.so) | S10 (registry), **P6** (directories) |
+| Listed in the official MCP Registry (`server.json`) and the main MCP directories (Smithery, Glama, PulseMCP, mcp.so) | S10 (registry), **P6** (directories). 13 Dec, P6 part A: none listed. Claude's directory could not connect (fixed by task #695; part A2 retries); Smithery closed, PulseMCP paused and reads the registry, Glama appears to read it, mcp.so paid only; OpenAI needs a plugin ZIP (S10) |
 | Pages work without JavaScript for agents that only read HTML | S3, S5 |
 | Labelled buttons and fields (agents use the accessibility tree) | L5 |
 | No CAPTCHA or bot challenge on public pages for verified agents | **P3** |
@@ -164,7 +164,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Search Console (Domain property, sitemap) | Done 27 Nov; full baseline **P1, done 13 Dec 2026** (PROGRESS.md measurements log) |
 | Bing Webmaster (AI Performance: 0 citations on 27 Nov) | Done 27 Nov; full baseline **P2, done 13 Dec 2026: 82 Copilot citations, 29 Nov to 11 Dec, all glossary** |
 | Own cookie-free visit counter (Console > Visitors) | Done |
-| GA4 after consent (owner's "both, in two steps") | **P8 done 13 Dec 2026**: property made (Measurement ID `G-5LBVRHGNM0`), Search Console linked. **Built 13 Dec 2026 (task #685, PR #1540)**: the cookie card, GA4 only after Accept, the CSP and the privacy section. **P8 part 2** (founder): Google's history-events setting off, then a live test |
+| GA4 after consent (owner's "both, in two steps") | **P8 done 13 Dec 2026**: property made (Measurement ID `G-5LBVRHGNM0`), Search Console linked. **Built 13 Dec 2026 (task #685, PR #1540)**: the cookie card, GA4 only after Accept, the CSP and the privacy section. **P8 part 2 done 13 Dec 2026**: Google's history setting is off (checked in the stream's script); the card, Accept, Realtime, Cookie settings and Decline work; page titles fixed by task #692 (PR #1554). The Generative AI report is not there yet (P12) |
 | Weekly audit on GitHub | Done |
 | Monthly numbers into `PROGRESS.md` | **P12** each month |
 
