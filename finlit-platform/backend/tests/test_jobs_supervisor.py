@@ -204,6 +204,27 @@ async def test_a_job_inside_its_promise_lets_a_late_job_go_first_but_order_is_ke
     assert "waiting for score-mf" in plan.blocked["mf-screen"] and "waiting for score-mf" in plan.blocked["prism"]
 
 
+async def test_a_late_light_job_takes_the_next_light_slot_before_a_job_with_no_promise():
+    # 13 Dec 2026: ath (priority 4, no promise, work waiting every 20 minutes) took each freed light slot and world-cluster (1-hour promise) went overdue
+    jobs = [light("ath", 4, interval_min=20, sla=Sla("none")), light("doc-articles", 61, interval_min=60, sla=Sla("hours", 24)),
+            light("world-cluster", 26, interval_min=10, sla=Sla("hours", 1), catchup=False)]
+    sup, _ = make(jobs, cfg=config(light_cap=1))
+    await sup.state.save(JobState(job="ath", first_seen_at=NOON - timedelta(days=5), last_success_at=NOON - timedelta(minutes=30)))
+    await sup.state.save(JobState(job="doc-articles", first_seen_at=NOON - timedelta(days=5), last_success_at=NOON - timedelta(hours=2)))
+    await sup.state.save(JobState(job="world-cluster", first_seen_at=NOON - timedelta(days=5), last_success_at=NOON - timedelta(hours=1, minutes=40)))
+    plan = await sup.plan()
+    assert [j.name for j in plan.start] == ["world-cluster"]
+    assert "free light slot" in plan.blocked["ath"] and "free light slot" in plan.blocked["doc-articles"]
+
+
+async def test_light_jobs_inside_their_promise_keep_their_priority_order():
+    jobs = [light("ath", 4, interval_min=20, sla=Sla("none")), light("world-cluster", 26, interval_min=10, sla=Sla("hours", 1), catchup=False)]
+    sup, _ = make(jobs, cfg=config(light_cap=1))
+    await sup.state.save(JobState(job="ath", first_seen_at=NOON - timedelta(days=5), last_success_at=NOON - timedelta(minutes=30)))
+    await sup.state.save(JobState(job="world-cluster", first_seen_at=NOON - timedelta(days=5), last_success_at=NOON - timedelta(minutes=20)))
+    plan = await sup.plan()
+    assert [j.name for j in plan.start] == ["ath"]                              # nobody late: the better priority first, as before
+
 async def test_a_failed_held_or_switched_off_prerequisite_never_stops_the_jobs_after_it():
     # the founder's rule: one job stopping never stops another
     for pre_state, gate in ((dict(last_status="failed", consecutive_failures=5, retry_at=NOON + timedelta(hours=2), held_until=NOON + timedelta(hours=2)), None),

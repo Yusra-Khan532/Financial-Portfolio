@@ -444,12 +444,16 @@ class Supervisor:
         # still inside its promise goes to the back of the queue, so a long or repeating job (ingest, portfolios, prism) never holds up the jobs that
         # are already late (founder, 7 Nov 2026: "jisske karan job ruke usko last me kardo, baki job continue rakho").
         last = {n: self._goes_last(j, states.get(n), now) for n, j in self.jobs.items()}
+        # 13 Dec 2026: world-cluster (every 10 minutes, 1-hour promise) was 1.6 hours old and overdue: both light slots were held by ath (no promise,
+        # work waiting every 20 minutes, priority 4) and doc-articles, and each freed light slot went to the better priority, so ath took it again and
+        # again. A light job past its promise now goes before the others; every other job keeps its place as before.
+        late_light = {n for n, j in self.jobs.items() if j.cls == "light" and n in states and sla_status(j, states[n], now).breached}
         # A prerequisite that already delivered fresh input to a due dependent lets that dependent go first: prism repeats every 10 minutes and has the
         # better priority, so the night of 12 Nov 2026 it took every slot and presets (the screen lists and their history) never ran (task #64, D-1).
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
                   if p in self.jobs and verdicts[p].due and not self._waits_for_due(j, p, plan, now)}
         claim = self._alone_claim if (self._alone_claim in verdicts and verdicts[self._alone_claim].due and self._alone_claim not in self.running) else None
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, last[j.name], j.name in yields, j.priority,
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name != claim, j.name not in late_light, last[j.name], j.name in yields, j.priority,
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
                 continue
