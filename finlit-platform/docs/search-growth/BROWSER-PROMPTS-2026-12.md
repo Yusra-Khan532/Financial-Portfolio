@@ -17,8 +17,8 @@
 | P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
 | P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 and 2 done 13 Dec 2026 (5 places; Perplexity to Q8). **Resume: Perplexity Q9, then Copilot** | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
-| P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | After task #685 is live | 20 min |
-| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A now; part B after code stage S10 | 30 min |
+| P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
+| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | **Next: part A** (facts checked live 13 Dec 2026); part B after code stage S10 | 30 min |
 | P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
 | P10 | Outreach list from the panel's cited pages | After P9 | 60 min |
 | P11 | Community threads to answer (find only) | Any time | 30 min |
@@ -367,7 +367,7 @@ Banners skipped (if any):
 
 ## P6. AI and agent directories (FinLit's MCP server)
 
-FinLit's public MCP server (`https://finlitventures.com/mcp`, 21 read-only tools, no sign-in) lets AI assistants read FinLit's data. Listing it puts FinLit inside Claude, ChatGPT and other AI tools. **Part A now. Part B after code stage S10** (which serves ChatGPT's domain check file).
+FinLit's public MCP server (`https://finlitventures.com/mcp`, 21 read-only tools, no sign-in) lets AI assistants read FinLit's data. *Checked live 13 Dec 2026:* `/mcp` answers `initialize` and lists 21 tools, all read-only; `/.well-known/mcp.json`, `/legal/privacy`, `/legal/terms` and `/brand/icon-512.png` answer 200; Claude's directory still takes submissions at claude.ai/directory/manage, on a paid Claude plan. Listing it puts FinLit inside Claude, ChatGPT and other AI tools. **Part A now. Part B after code stage S10** (which serves ChatGPT's domain check file).
 
 ```
 You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform. FinLit runs a public, read-only MCP server that AI assistants can connect to:
@@ -392,7 +392,7 @@ PART A (now)
    https://glama.ai/mcp/servers
    https://www.pulsemcp.com
    https://mcp.so
-3. OPENAI (ChatGPT apps/plugins directory): open https://platform.openai.com and find where apps or plugins are submitted (it may be called Apps, Plugins or Connectors). Do not submit yet. Find the domain verification step for finlitventures.com and record the exact file path it asks for (expected /.well-known/openai-apps-challenge) and the token value it shows. The token is a public verification value; record it. Also record every requirement on the submission form (test cases, demo video, release notes and so on).
+3. OPENAI (ChatGPT apps/plugins directory): open https://platform.openai.com and find where apps or plugins are submitted (it may be called Apps, Plugins or Connectors). Do not submit yet. Find the domain verification step for finlitventures.com and record the exact file path it asks for (expected /.well-known/openai-apps-challenge) and the token value it shows. The token is a public verification value; record it. Also record every requirement on the submission form (test cases, demo video, release notes and so on), and whether the organization's identity verification is done or asked for (OpenAI requires it before an app is submitted; do not start it, it is an ID check).
 
 PART B (only after my developer confirms the verification file is live)
 4. In the same OpenAI page, run the domain verification, then complete the submission with the facts above, the example prompts as test cases, and these 3 cases where the app should not be used: "Tell me which stock to buy"; "Book a flight"; "What is the weather in Delhi?". Submit after my "yes".
@@ -468,6 +468,8 @@ FINAL REPORT: Measurement ID; "Page changes based on browser history events" bef
 ```
 
 Afterwards Claude checks step 2 from the stream's own script (`https://www.googletagmanager.com/gtag/js?id=G-5LBVRHGNM0` carries `"vtp_historyEvents":false`) and, on the live site, that a page change after Accept is counted once with a clean address.
+
+*Done 13 Dec 2026 (about 09:38 to 10:02 IST):* the setting is off. Google's page-view tag in the stream's script no longer carries a history setting; it carried `"vtp_historyEvents":true` before. The card, Accept, Realtime, Cookie settings and Decline work. One finding: each page view after the first carried the previous page's title, because a lazily loaded page sets its title after the 1 s the page view waited. Task #692 (PR #1554) makes the page view wait for the page's own title.
 
 ---
 
