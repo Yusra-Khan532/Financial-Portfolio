@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from typing import Any, Awaitable, Callable, Dict, List, Optional
 
-SUPPORTED_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")   # newest first; a client asking for anything else is answered with the newest
+# Newest first; a client asking for anything else in initialize is answered with the newest. 2025-11-25 added 13 Dec 2026 (task #695): Claude's
+# connector directory sends it, and the server already meets what it asks of a server like this one (input validation errors come back as tool
+# errors with isError, the input schemas read as JSON Schema 2020-12, 403 for a foreign Origin). The stateless 2026-07-28 revision (no initialize,
+# server/discover, resultType) is not served yet: a client asking for it is told which versions are, and falls back to the handshake.
+SUPPORTED_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+UNSUPPORTED_VERSION = -32022    # the specification's UnsupportedProtocolVersionError: 400, with the supported and requested versions in data
 SERVER_NAME = "finlit"
 SERVER_VERSION = "1.0.0"
 MAX_BATCH = 20
