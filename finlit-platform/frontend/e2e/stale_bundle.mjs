@@ -40,6 +40,8 @@ const check = (n, ok, d = "") => { if (!ok) failed++; console.log(`${ok ? "PASS"
 const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
 const verOf = (p) => p.evaluate(() => (document.querySelector(".ffine .ver") || {}).textContent || "");
 const shots = process.env.SHOTS;
+// a page with the full footer, where the version line (`.ffine .ver`) is drawn; the landing page `/` has the slim footer without it
+const START = "/research";
 
 for (const [theme, width] of [["light", 1366], ["dark", 360]]) {
   current = OLD; block = null;
@@ -47,7 +49,7 @@ for (const [theme, width] of [["light", 1366], ["dark", 360]]) {
   await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); } catch {} }, theme);
   const page = await ctx.newPage();
   await page.clock.install();
-  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.goto(base + START, { waitUntil: "networkidle" });
   check(`[${theme} ${width}] old build is running`, /old0001/.test(await verOf(page)), await verOf(page));
   check(`[${theme} ${width}] no banner while versions match`, (await page.locator(".upd").count()) === 0);
 
@@ -76,7 +78,7 @@ for (const [theme, width] of [["light", 1366], ["dark", 360]]) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" });
   const page = await ctx.newPage();
   let loads = 0; page.on("load", () => loads++);
-  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.goto(base + START, { waitUntil: "networkidle" });
   const before = loads;
   current = NEW; block = /\/assets\/Glossary-[^/]+\.js$/; blockedOnce = false;
   await page.evaluate(() => { history.pushState({}, "", "/glossary"); window.dispatchEvent(new PopStateEvent("popstate")); });
@@ -93,7 +95,7 @@ for (const [theme, width] of [["light", 1366], ["dark", 360]]) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" });
   const page = await ctx.newPage();
   let loads = 0; page.on("load", () => loads++);
-  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.goto(base + START, { waitUntil: "networkidle" });
   const before = loads;
   current = NEW; block = /\/assets\/Glossary-[^/]+\.js$/; block.permanent = true;
   await page.evaluate(() => { history.pushState({}, "", "/glossary"); window.dispatchEvent(new PopStateEvent("popstate")); });
@@ -101,6 +103,9 @@ for (const [theme, width] of [["light", 1366], ["dark", 360]]) {
   await page.evaluate(() => { history.pushState({}, "", "/glossary"); window.dispatchEvent(new PopStateEvent("popstate")); });
   await page.waitForTimeout(2500);
   check("no reload loop when the file stays missing", loads <= before + 1, `loads ${before} -> ${loads}`);
+  // task #660 (15-1): the page says it did not finish loading (the import fails with its real reason), never "Something went wrong"
+  const card = await page.evaluate(() => document.querySelector("h1")?.textContent || "");
+  check("the page says it did not finish loading, never “Something went wrong”", card === "This page did not finish loading", card);
   await ctx.close();
 }
 

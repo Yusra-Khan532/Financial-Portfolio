@@ -27,20 +27,21 @@ const GATE = ["How a shock to crude, the rupee, inflation, rates or demand moves
 const page = (sym: string) => apiGet<any>(`/api/stress/${encodeURIComponent(sym)}/page`);
 
 const PREPARE_CHECKS = 15;   // about five minutes of checking while a page is being prepared
+const PICKS_WAIT_MS = 15_000;   // task #660 (E23): a quick-picks call with no answer by then is given up, so the list says it did not load instead of "Loading…" for ever
 
 export function StressLabIndexPage() {
   useDocTitle("Stress Lab", "See how a shock to crude, the rupee, inflation, interest rates or demand would move a company's earnings over the next 12 months.");
   const { has } = useUI();
   // The quick picks are the six largest covered companies that have a stored page, so every one opens (never a bank, never a company outside the launch list).
   // while fewer than six companies are ready the server is getting the largest ones ready: look again every 30 seconds for a few minutes so they appear here by themselves
-  const pq = useQuery<{ picks: { symbol: string; name: string }[] }, ApiError>({ queryKey: ["stress", "quick-picks"], queryFn: () => apiGet("/api/stress/quick-picks"), enabled: has("silver"), retry: false, staleTime: 300_000,
+  const pq = useQuery<{ picks: { symbol: string; name: string }[] }, ApiError>({ queryKey: ["stress", "quick-picks"], queryFn: () => apiGet("/api/stress/quick-picks", { signal: AbortSignal.timeout(PICKS_WAIT_MS) }), enabled: has("silver"), retry: false, staleTime: 300_000,
     refetchInterval: (query) => ((query.state.data?.picks.length ?? 6) < 6 && query.state.dataUpdateCount < PREPARE_CHECKS ? 30_000 : false) });
   const picks = !has(PLAN_FOR_STRESS_LAB) ? [] : pq.isPending ? null : pq.isError ? [] : pq.data.picks.map((p) => ({ symbol: p.symbol, name: p.name.replace(/\s+(Ltd|Limited)\.?$/i, "") }));
   return (
     <>
       <PageHeader wrap eyebrow="Quant Lab" plan="platinum" title="Stress Lab" art="chart" links={["/outlook", "/dcf", "/research"]}
         description="How a shock to crude, the rupee, inflation, rates or demand could move next-year earnings; illustrative." />
-      <div className="wrap ol"><OutlookPicker intro base={BASE} picks={picks} recents={false} introText={<>Pick a large or mid cap that is not a bank, NBFC or insurer. Stress Lab starts from its last four reported quarters, applies the shock you choose, and shows what happens to earnings per share, interest cover and an earnings-based value, with every assumption and its source.</>} /></div>
+      <div className="wrap ol"><OutlookPicker intro base={BASE} picks={picks} onRetryPicks={pq.isError ? () => void pq.refetch() : undefined} recents={false} introText={<>Pick a large or mid cap that is not a bank, NBFC or insurer. Stress Lab starts from its last four reported quarters, applies the shock you choose, and shows what happens to earnings per share, interest cover and an earnings-based value, with every assumption and its source.</>} /></div>
     </>
   );
 }

@@ -94,7 +94,7 @@ function measure({ minMain, vw, sel, wantTable }) {
   // 1. blank
   const mr = main.getBoundingClientRect(), text = (main.innerText || "").trim();
   if (mr.height < 200 || text.length < 40) problems.push(`BLANK page: main is ${Math.round(mr.height)}px tall with ${text.length} characters`);
-  if (/Something went wrong on this page|A new version of FinLit is ready/.test(document.body.innerText)) problems.push("ERROR CARD is showing (a render error was caught)");
+  if (/Something went wrong on this page|A new version of FinLit is ready|This page did not finish loading/.test(document.body.innerText)) problems.push("ERROR CARD is showing (a render error was caught)");
   // 2. sideways page scroll
   const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
   if (over > 1) {
