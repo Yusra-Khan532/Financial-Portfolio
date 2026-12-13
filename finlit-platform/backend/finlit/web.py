@@ -17,13 +17,13 @@ from typing import Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, newsjournal, sector_api, seo
+from . import asset_archive, newsjournal, sector_api, seo, seofacts
 from .mf import ETF_OF_SCHEME
 from .auth.entitlements import redact_section
 from .auth.service import ANON
 
 log = logging.getLogger("finlit.web")
-SEO_SECTIONS = ("summary", "financials", "ownership", "peers", "events")   # the stored report sections the company page's crawler HTML reads (search growth, Phase 1)
+SEO_SECTIONS = seofacts.SECTIONS   # the stored report sections the company page's crawler HTML reads (search growth, Phase 1)
 
 SITE_HEADERS = {
     "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
@@ -86,25 +86,47 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     facts, group = await company_facts(conn, sym, row.get("has_consolidated") is not False)
                 except Exception:
                     log.warning("seo company facts failed for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)   # SYMBOL already allows no line break; stripped for the log anyway
+        if facts:
+            facts = await with_identity(request.app, sym, facts)
         value = (row["name"], row["sector"], facts, group) if row else None
         seo.remember(sym, value)    # type: ignore[arg-type]
         return value
 
+    async def with_identity(app, sym: str, facts: dict) -> dict:
+        """Task #663: the company's ISIN and full name, added the way the API adds them to the summary it serves (api.with_isin): stored reports and
+        kept facts carry neither the ISIN nor a name the provider cut at 35 characters (task #657). Each list is read once an hour per process."""
+        from . import company_names, isin as isin_mod
+        out = dict(facts)
+        try:
+            if not out.get("isin"):
+                code = (await isin_mod.symbol_isins(app)).get(sym)
+                if code:
+                    out["isin"] = code
+            full = (await company_names.completed(app)).get(sym)
+            if full and len(out.get("legal") or "") == company_names.CUT and len(full) > company_names.CUT:
+                out["legal"] = full
+        except Exception:
+            log.warning("seo company identity not added for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
+        return out
+
     async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
         """The facts the crawler HTML shows, from the same stored sections the report reads, trimmed to what a visitor who is not signed in is sent
-        (redact_section at the visitor's plan), so the page never says more than the app shows that visitor. One query; the parsed facts are small (about 2 KB)."""
+        (redact_section at the visitor's plan), so the page never says more than the app shows that visitor. One query, and a second for the kept record (seofacts)
+        when no report is stored; the parsed facts are small (about 2 KB)."""
         rows = await conn.fetch("SELECT statement, section, body FROM snapshots WHERE symbol = $1 AND section = ANY($2::text[])", sym, list(SEO_SECTIONS))
-        want = "consolidated" if consolidated else "standalone"
-        got = {r["statement"] for r in rows if r["section"] == "summary"}
-        statement = want if want in got else next(iter(sorted(got)), None)
+        statement = seofacts.pick({r["statement"] for r in rows if r["section"] == "summary"}, consolidated)
         if statement is None:
-            return None, None
-        sections = {}
-        for r in rows:
-            if r["statement"] == statement:
-                body = r["body"]
-                sections[r["section"]] = redact_section(r["section"], json.loads(body if isinstance(body, str) else bytes(body)), ANON.plan)
-        facts = seo.company_facts(sections)
+            # task #663: no stored report (the bulk scoring keeps only a score row, the prune drops reports nobody opened): the facts kept on their own
+            facts = await seofacts.stored(conn, sym, consolidated)
+            if facts is None:
+                return None, None
+        else:
+            sections = {}
+            for r in rows:
+                if r["statement"] == statement:
+                    body = r["body"]
+                    sections[r["section"]] = redact_section(r["section"], json.loads(body if isinstance(body, str) else bytes(body)), ANON.plan)
+            facts = seo.company_facts(sections)
         try:
             group = sector_api.group_of(sym)
         except Exception:
