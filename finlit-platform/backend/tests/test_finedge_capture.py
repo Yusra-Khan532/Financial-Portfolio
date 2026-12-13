@@ -74,7 +74,10 @@ def test_windows_walk_back_split_and_fall_back():
     dq = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "daily-quotes")
     chain = fc.fallback_chain(dq)
     assert chain["params"]["from"] == "2022" and chain["params"]["to"] == "2026" and chain["meta"]["chain"] and chain["meta"]["step"] == 5
-    assert fc.next_window(chain)["params"] == {"from": "2018", "to": "2021"}   # never before FinEdge's first year of the daily series (13 Dec 2026)
+    assert fc.next_window(chain)["params"] == {"from": "2017", "to": "2021"}   # daily-quotes is served from 2013 (13 Dec 2026)
+    assert fc.next_window({**chain, "params": {"from": "2017", "to": "2021"}})["params"] == {"from": "2013", "to": "2016"}   # never before it
+    ratios = {**chain, "endpoint": "daily-price-ratios"}
+    assert fc.next_window(ratios)["params"] == {"from": "2018", "to": "2021"}  # daily-price-ratios from 2018
     assert fc.split_window({**dq, "params": {"from": "2026", "to": "2026"}}) is None   # one year cannot be split further
 
 
@@ -1072,7 +1075,7 @@ def _finedge_daily(row):
     """FinEdge as seen live on 13 Dec 2026: a daily series refuses every from year before 2018 with HTTP 400 "invalid from year"; otherwise the
     days of the window (one row a year is enough here)."""
     a, b = int(row["params"]["from"]), int(row["params"]["to"])
-    if a < 2018:
+    if a < (2013 if row["endpoint"] == "daily-quotes" else 2018):          # as learned live later that day: daily-quotes from 2013
         return 400, json.dumps({"status": "error", "message": "invalid from year"}).encode()
     key = "price" if row["endpoint"] == "daily-quotes" else "price_ratios"
     return 200, json.dumps({"symbol": "TCS", key: [{"date": f"{y}-06-30", "close": 1.0} for y in range(a, b + 1)]}).encode()
@@ -1104,9 +1107,10 @@ async def test_invalid_from_year_is_asked_again_from_finedges_first_year_never_h
     # every year FinEdge serves is held, for every series and basis
     for ep, basis in (("daily-quotes", None), ("daily-price-ratios", "c"), ("daily-price-ratios", "s")):
         years = {y for r in held if r["endpoint"] == ep and r["basis"] == basis for y in range(int(r["a"]), int(r["b"]) + 1)}
-        assert years == set(range(2018, TODAY.year + 1)), (ep, basis, sorted(years))
+        assert years == set(range(2013 if ep == "daily-quotes" else 2018, TODAY.year + 1)), (ep, basis, sorted(years))
     assert all("beyond FinEdge's history" in r["reason"] for r in empties)
-    assert ("daily-quotes", None, "2018", str(TODAY.year)) in calls                    # the root asked again once, from 2018
+    assert ("daily-quotes", None, "2013", str(TODAY.year)) in calls                    # the root asked again once, from 2013
+    assert not [c for c in calls if c[0] == "daily-price-ratios" and int(c[2]) < 2018]   # the ratios never asked before 2018
 
 
 @pytest.mark.integration
@@ -1159,7 +1163,7 @@ async def test_old_failures_are_planned_again_even_when_no_floor_could_be_learne
 
     def win(ep, a, b):
         return fc._row(5, 1, ep, f"/{ep}/TCS", {"from": str(a), "to": str(b)}, "TCS", "c", True, dict(meta))
-    old_ok, refused = win("daily-quotes", 2010, 2010), [win("daily-quotes", 2016, 2016), win("daily-quotes", 2017, 2017)]
+    old_ok, refused = win("daily-quotes", 2005, 2005), [win("daily-quotes", 2011, 2011), win("daily-quotes", 2012, 2012)]
     no_rows, refused_r = win("daily-price-ratios", 1995, 1999), [win("daily-price-ratios", 2017, 2017)]
     ok_r = win("daily-price-ratios", 2018, 2018)
     async with store.pool.acquire() as conn:
@@ -1168,18 +1172,44 @@ async def test_old_failures_are_planned_again_even_when_no_floor_could_be_learne
                            [r["req_key"] for r in refused + refused_r])
         await conn.execute("UPDATE finedge_plan SET state = 'ok', last_status = 200 WHERE req_key = ANY($1::text[])", [old_ok["req_key"], ok_r["req_key"]])
         await conn.execute("UPDATE finedge_plan SET state = 'empty', last_status = 200 WHERE req_key = $1", no_rows["req_key"])
-        # an answer with no rows for 1995 does not hide the refusal of 2017; an answer with data for 2010 does (no floor learned for daily-quotes)
+        # an answer with no rows for 1995 does not hide the refusal of 2017; an answer with data for 2005 does (no floor learned for daily-quotes)
         assert await fc.learn_from_floors(conn) == {"daily-price-ratios": 2018}
         got = await fc.replan_from_year(conn)
         left = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
     assert got["beyond"] == 3 and left == 0
     # a time budget: the re-plan stops between batches, says so, and the next run carries on where it stopped
-    more = [win("daily-quotes", 2015, 2015)]
+    more = [win("daily-quotes", 2009, 2009)]
     async with store.pool.acquire() as conn:
         await fc.insert_rows(conn, more)
         await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400: invalid from year' WHERE req_key = $1", more[0]["req_key"])
         assert await fc.replan_from_year(conn, budget_s=0) == {"beyond": 0, "reasked": 0, "left": 1}
         assert await fc.replan_from_year(conn) == {"beyond": 1, "reasked": 0}
+
+
+@pytest.mark.integration
+async def test_daily_quotes_years_cut_at_2018_before_the_learning_ran_are_asked_again(store):  # noqa: F811
+    # 13 Dec 2026, live: until the learning ran, every daily series stopped at 2018; daily-quotes is served from 2013, so 2013-2017 is asked again
+    await _reset(store)
+    fc._FROM_FLOOR.clear()
+    meta = {"fmt": "year", "from_key": "from", "to_key": "to"}
+
+    def win(ep, a, b, state, reason=None, **more):
+        return {**fc._row(5, 1, ep, f"/{ep}/TCS", {"from": str(a), "to": str(b)}, "TCS", None, True, {**meta, **more}), "state": state, "reason": reason}
+    rows = [win("daily-quotes", 1990, 2026, "split", "HTTP 400: invalid from year; asked again from 2018, FinEdge's earliest year for it", split=True),
+            win("daily-quotes", 2012, 2016, "empty", fc.BEYOND_HISTORY.format(floor=2018), chain=True, step=5, floor=1990),
+            win("daily-quotes", 2018, 2021, "ok", None, chain=True, step=5, floor=1990),
+            win("daily-quotes", 2008, 2012, "empty", fc.BEYOND_HISTORY.format(floor=2013), chain=True, step=5, floor=1990),
+            win("daily-price-ratios", 1990, 2026, "split", "HTTP 400: invalid from year; asked again from 2018, FinEdge's earliest year for it", split=True)]
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, rows)
+        for r in rows:
+            await conn.execute("UPDATE finedge_plan SET state = $2, reason = $3, last_status = 200 WHERE req_key = $1", r["req_key"], r["state"], r["reason"])
+        got = await fc.refill_from_gap(conn)
+        asked = {(r["endpoint"], r["a"], r["b"]) for r in await conn.fetch(
+            "SELECT endpoint, params->>'from' AS a, params->>'to' AS b FROM finedge_plan WHERE state = 'pending'")}
+        assert await fc.refill_from_gap(conn) == {}                                  # once per learned floor
+    assert got == {"daily-quotes": 2}       # the cut root and the closed window give 2013-2017 and 2013-2016; the chain's next window is 2013-2017 too
+    assert asked == {("daily-quotes", "2013", "2017"), ("daily-quotes", "2013", "2016")}
 
 
 @pytest.mark.integration
