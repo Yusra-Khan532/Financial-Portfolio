@@ -60,7 +60,7 @@
   .ma-door-i svg { width: 20px; height: 20px; --flic-w: 1.6px; }
   .ma-door-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
   .ma-door-t b { font: var(--ui-fw-semibold) var(--fs-16)/1.25 var(--font-sans); }
-  .ma-door-t small { font: var(--ui-fw-regular) var(--fs-12)/1.35 var(--font-sans); opacity: .85; }
+  .ma-door-t small { font: var(--ui-fw-regular) var(--fs-12)/1.35 var(--font-sans); }   /* task #660 J: full strength, 5.4:1 on the green door (was 4.24:1 at .85) */
   .ma-door > svg { flex: none; width: 20px; height: 20px; --flic-w: 1.6px; }
   .ma-door-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .ma-door-s { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 72px; padding: 10px 4px; border-radius: var(--r-ctl); border: 1px solid var(--border);

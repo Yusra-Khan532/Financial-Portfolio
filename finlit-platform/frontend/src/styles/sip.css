@@ -106,7 +106,7 @@
 .sip-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
 .sip-tabs button { border: 1px solid var(--border); background: none; color: var(--muted); padding: 8px 15px; border-radius: var(--ui-r-pill); font: 500 var(--fs-14) var(--sans); cursor: pointer; transition: all .15s; }
 .sip-tabs button:hover { color: var(--text); border-color: var(--border-strong); }
-.sip-tabs button.on { color: var(--on-gold); border-color: transparent; background: linear-gradient(135deg, var(--gold-2), var(--gold) 55%, var(--gold-deep)); font-weight: 600; }
+.sip-tabs button.on { color: var(--ui-on-fg); border-color: transparent; background: var(--ui-on-bg); font-weight: 600; }   /* task #660 J (SW-n8): the selected tab is black, as in dark (the dark text on the gold gradient read 1.0 to 3:1) */
 .sip-pane { animation: sip-in .2s ease-out; }
 .sip-note { margin: 0 0 14px; color: var(--muted); font-size: var(--fs-14); max-width: 80ch; }
 .sip-tw { overflow-x: auto; max-height: 460px; overflow-y: auto; border-radius: var(--r-ctl); border: 1px solid var(--border); }

@@ -60,8 +60,8 @@
 .ctl-rb p a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ctl-rb small { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-12); color: var(--muted); }
 .ctl-cat { color: var(--muted); }
-.ctl-rep { color: var(--k1); font-weight: 600; }
-.ctl-open { font: 600 var(--fs-12) var(--sans); color: var(--k1); white-space: nowrap; text-decoration: none; padding-top: 3px; }
+.ctl-rep { color: color-mix(in srgb, var(--k1) 80%, var(--text)); font-weight: 600; }   /* task #660 J (15-d2): 5.9:1 light, 6.5:1 dark (was 4.27 / 4.47) */
+.ctl-open { font: 600 var(--fs-12) var(--sans); color: color-mix(in srgb, var(--k1) 80%, var(--text)); white-space: nowrap; text-decoration: none; padding-top: 3px; }
 .ctl-docs { padding: 16px 18px; }
 .ctl-src { margin: 12px 0 0; font-size: var(--fs-12); }
 .ctl-more { justify-self: start; }

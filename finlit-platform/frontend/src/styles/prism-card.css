@@ -82,6 +82,7 @@
 .pcx-card h5 { margin: 8px 0 0; font: 500 var(--fs-20)/1.2 var(--serif); color: var(--text); align-self: stretch; min-width: 0; min-height: 2.4em; overflow-wrap: anywhere; text-wrap: balance; }
 .pcx-d { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); min-height: calc(1.45em * 3); }
 .pcx-chip { margin-top: 4px; padding: 4px 10px 4px 9px; border-radius: var(--r-ctl); font-size: var(--fs-12); background: color-mix(in srgb, var(--tc) 13%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 38%, transparent); }
+.dk-st.pcx-chip { color: color-mix(in srgb, var(--tc) 72%, var(--text)); }   /* task #660 J: the band word on its tinted card 5.8:1 or more (4.16 to 4.48:1 before) */
 .pcx-bar { position: relative; display: block; align-self: stretch; height: 6px; margin-top: 8px; border-radius: var(--ui-r-pill); }
 .pcx-bar-fill { position: absolute; inset: 0 auto 0 0; border-radius: var(--ui-r-mark); background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 45%, transparent), var(--pc)); transform-origin: left; animation: pcx-grow 1s cubic-bezier(.16, 1, .3, 1) calc(.3s + var(--i, 0) * .07s) backwards; }
 .pcx-bar u { position: absolute; top: -2px; bottom: -2px; width: 1px; background: rgba(var(--dk-w), .5); text-decoration: none; pointer-events: none; }

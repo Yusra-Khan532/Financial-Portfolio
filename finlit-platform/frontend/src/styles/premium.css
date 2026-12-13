@@ -180,7 +180,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 .feat:hover, .kpi:hover, .card.hover-lift:hover, .bt .spot:hover { border-color: var(--border-strong); }
 .feat .fi, .sh-ic, .lock-card .lk-ic, .th-i { background: var(--s3); color: var(--text); box-shadow: none; border: 1px solid var(--border); border-radius: var(--r-ctl); }
 .feat .fi, .sh-ic { width: 40px; height: 40px; }
-.feat .num { color: var(--border-strong); font-weight: 400; }
+.feat .num { color: var(--faint); font-weight: 400; }   /* task #660 J (37-d1): the step numbers 01 to 04 in the faint text colour, 5.9:1 (the line colour was 2.08:1) */
 .ci, .pt-ic { border-radius: var(--ui-r-mark); }
 .lock-card { box-shadow: none; border: 1px solid var(--border-strong); }
 .lock-card .btn { background: var(--btn-bg); color: var(--btn-fg); box-shadow: none; }

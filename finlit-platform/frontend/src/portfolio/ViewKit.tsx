@@ -15,7 +15,9 @@ export const VIEW_ICON = {
   pulse: svg(<path d="M3 12h4l3-7 4 14 3-7h4" />),
 };
 /** The pack's view colours (B2): Portfolio teal, Diversification indigo, Risk rust; the same three on the MF and ETF pages. */
-export const VIEW_COLOR = { first: "#0e6471", second: "#4b4fc4", risk: "#b5541c" };
+// Task #660 J (SW-n8, "ETF and MF portfolio 'Risk analytics' 4.2:1"): the risk view takes the Equity portfolio's own risk colour (EquityPack, #a24a17),
+// 4.76:1 or more as text on its 7% tint over the page (#b5541c was 3.98 to 4.35:1 there).
+export const VIEW_COLOR = { first: "#0e6471", second: "#4b4fc4", risk: "#a24a17" };
 export type ViewDef<T extends string> = { id: T; label: string; short: string; sub: string; color: string; icon: ReactNode };
 
 export function ViewTabsKit<T extends string>({ defs, view, onView, label, idp, panel, what }: { defs: ViewDef<T>[]; view: T; onView: (v: T) => void; label: string; idp: string; panel: string; what: string }) {

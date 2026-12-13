@@ -43,6 +43,7 @@ export const DOCS_LABEL = "Investor meets, presentations & reports";
 const TL: Record<string, string> = { ...Object.fromEntries(FEED_TOPICS), documents: DOCS_LABEL };
 const PAGE = 60;
 const DOCS_FIRST = 6;
+const DAY_FIRST = 10;   // task #660 J (15-d2: "lists of 44 items (3,947 px) and 16 items with no Show more"): a day shows its first 10, then "Show all N"
 const AUTO_ROWS = 20, AUTO_PAGES = 8;   // with a sentiment ticked: load older pages by themselves until 20 items match, at most 8 pages (480 items)
 /** The server applies a date window of up to two months (finlit/auth/routes.py feed); 90 days is cut on the page from the newest items down. */
 const WINDOW_MAX = 62;
@@ -245,6 +246,18 @@ function OneCompany({ symbol, name, from, keep, type, setType, sub, ready, faile
   );
 }
 
+/** One day of the feed: its first DAY_FIRST items, and "Show all N" for the rest (task #660 J, 15-d2). */
+function DayGroup({ d, r }: { d: string; r: FeedItem[] }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? r : r.slice(0, DAY_FIRST);
+  return (
+    <section className="ctl-day"><h3>{dayLabel(d)}</h3>   {/* task #498: no count after the day; the bar above says how many items are shown */}
+      <ul className="card ctl-list">{shown.map((i) => <Row key={i.id} i={i} />)}</ul>
+      {r.length > DAY_FIRST && <button type="button" className={buttonClass("secondary", "sm", "ctl-more")} aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${r.length}`}</button>}
+    </section>
+  );
+}
+
 /** Every company (or the member's watchlist and portfolio): the feed, newest first, a day at a time. */
 function EveryCompany({ cat, mine, from, d, keep, topic, sub }: { cat: Set<Cat>; mine: string[]; from?: string; d: Dur; keep?: (s: Sentiment | null) => boolean; topic: FeedTopic | ""; sub: string }) {
   const scoped = !cat.has("top");
@@ -272,9 +285,7 @@ function EveryCompany({ cat, mine, from, d, keep, topic, sub }: { cat: Set<Cat>;
       {list.isLoading && <div className="skeleton" style={{ height: 320 }} aria-busy="true" aria-label="Loading the timeline" />}
       {!list.isLoading && !list.isError && !rows.length && <div className="card ctl-empty"><b>Nothing matches these filters{more ? " in what is loaded" : ""}</b>
         <p>{more ? "Load older items below, or widen the dates, the sentiment or the type." : d === "0" ? "No filing yet today. Try Last 7 days." : "Widen the dates, the sentiment or the type."}</p></div>}
-      {groups.map((g) => (
-        <section key={g.d} className="ctl-day"><h3>{dayLabel(g.d)}</h3>   {/* task #498: no count after the day; the bar above says how many items are shown */}
-          <ul className="card ctl-list">{g.r.map((i) => <Row key={i.id} i={i} />)}</ul></section>))}
+      {groups.map((g) => <DayGroup key={g.d} d={g.d} r={g.r} />)}
       {more && <button type="button" className={buttonClass("secondary", "md", "ctl-more")} disabled={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>
         {list.isFetchingNextPage ? "Loading…" : "Load older items"}</button>}
     </>

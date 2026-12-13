@@ -59,7 +59,7 @@ section.mf-awr > h2.mf-awr-h2, section.mf-awr > h3.mf-awr-h2 { font: 700 var(--f
 .mf-awr .mf-awr-row > div, .mf-awr .mf-awr-figs > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; text-align: center; }
 .mf-awr .mf-awr-row dt, .mf-awr .mf-awr-figs dt { display: inline-block; max-width: 100%; padding: 3px 8px; border-radius: var(--ui-r-pill); background: var(--gold-soft); color: var(--gold); overflow-wrap: anywhere; }
 .mf-awr .mf-awr-row dd, .mf-awr .mf-awr-figs dd { margin: 0; }
-.mf-awr .mf-awr-row > div.u dt { background: color-mix(in srgb, var(--band-lo) 14%, transparent); color: var(--band-lo); }
+.mf-awr .mf-awr-row > div.u dt { background: color-mix(in srgb, var(--band-lo) 14%, transparent); color: var(--band-lo-ink); }   /* task #660 J: the ink tone, 4.9:1 (was 3.75:1) */
 .mf-awr-tbl th, .mf-awr-tbl td { padding: 4px 8px; border-top: 1px solid var(--border); text-align: left; } .mf-awr-tbl .r { text-align: right; }
 
 @media (max-width: 760px) {

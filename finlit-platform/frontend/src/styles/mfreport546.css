@@ -64,8 +64,8 @@
 .msr .msr-chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .msr .msr-chip { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 12px; border: 1px solid var(--msr-bd); border-radius: var(--ui-r-pill); font-size: var(--fs-12); color: var(--msr-t2); text-decoration: none; }
 .msr a.msr-chip:hover { border-color: var(--msr-bdh); color: var(--msr-t1); }
-.msr .msr-chip.on { background: var(--msr-tint); border-color: transparent; color: var(--msr-mint); font-weight: 600; }
-.msr .msr-badge { display: inline-block; padding: 1px 8px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 600; background: var(--msr-tint); color: var(--msr-mint); white-space: nowrap; }
+.msr .msr-chip.on { background: var(--msr-tint); border-color: transparent; color: var(--msr-mint-h); font-weight: 600; }   /* task #660 J: text on the tint in the deeper mint, 6.1:1 (was 4.47:1) */
+.msr .msr-badge { display: inline-block; padding: 1px 8px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 600; background: var(--msr-tint); color: var(--msr-mint-h); white-space: nowrap; }   /* task #660 J: 6.1:1 (was 4.16 to 4.47:1) */
 .msr .msr-badge.amber { background: var(--msr-warn-bg); color: var(--msr-warn); }
 .msr .msr-badge.neg { background: color-mix(in srgb, var(--msr-neg) 16%, transparent); color: var(--msr-negt); }
 .msr .msr-badge.weak { background: color-mix(in srgb, var(--msr-weak) 17%, transparent); color: var(--msr-weakt); }
@@ -138,7 +138,7 @@
 .msr .msr-secbar { position: sticky; top: calc(var(--msr-top) + 8px); z-index: 10; display: flex; gap: 2px; overflow-x: auto; background: var(--msr-side); border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); padding: 4px; margin: 24px 0 16px; scrollbar-width: none; }
 .msr .msr-secbar::-webkit-scrollbar { display: none; }
 .msr .msr-secbar button { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; color: var(--msr-t2); white-space: nowrap; flex: 1 0 auto; justify-content: center; }
-.msr .msr-secbar button i { font-style: normal; font-size: var(--fs-12); font-weight: 700; color: var(--msr-mint); }
+.msr .msr-secbar button i { font-style: normal; font-size: var(--fs-12); font-weight: 700; color: var(--msr-mint-h); }   /* task #660 J: 5.5:1 on the bar (was 4.06:1) */
 .msr .msr-secbar button:hover { color: var(--msr-t1); }
 .msr .msr-secbar button.on { background: var(--msr-tile); color: var(--msr-t1); }
 .msr .msr-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 8px; }
@@ -368,7 +368,7 @@
 .msr .msr-cmp-btn:hover { border-color: var(--msr-bdh); }
 .msr .msr-cmp-btn[aria-pressed="true"] { background: var(--msr-mint); border-color: var(--msr-mint); color: var(--msr-ink); }
 .msr .msr-cmp-btn b { display: block; font-size: var(--fs-18); letter-spacing: -.01em; }
-.msr .msr-cmp-btn small { display: block; font-size: var(--fs-12); opacity: .85; }
+.msr .msr-cmp-btn small { display: block; font-size: var(--fs-12); }   /* task #660 J: full strength on the green, 5.4:1 (was 4.24:1 at .85) */
 .msr .msr-cmp-btn .go { margin-left: auto; font-size: var(--fs-12); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .msr .msr-cmp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
 .msr .msr-cmp-wrap.one .msr-cmp-cols { grid-template-columns: 1fr; }

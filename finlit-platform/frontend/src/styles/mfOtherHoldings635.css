@@ -34,8 +34,8 @@
 .msr .msr-oh-gh span { font-size: var(--fs-12); font-weight: 400; color: var(--msr-t2); }
 
 /* cards: the sectors of the Indian shares, and the three small types */
-.msr .msr-oh-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.msr .msr-oh-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+.msr .msr-oh-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }   /* task #660 J (SW-n9): each card ends with its own list (55 to 172 px were empty) */
+.msr .msr-oh-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; align-items: start; }
 .msr .msr-oh-card { border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); background: var(--msr-card); padding: 12px 16px; min-width: 0; }
 .msr .msr-oh-card h5 { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: var(--fs-12); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--msr-t2); line-height: 1.35; }
 .msr .msr-oh-card .msr-oh-gh { margin-bottom: 8px; }

@@ -52,13 +52,14 @@ describe("the week's words (lib/fdWeek)", () => {
 });
 
 describe("Your week ahead (README, qa)", () => {
-  it("draws the three panels in one equal-height grid, with the phone switch", () => {
+  it("draws the three panels in one grid, each as tall as its list, with the phone switch", () => {
     draw();
     const grid = document.querySelector(".fd-wk")!;
     expect([...grid.querySelectorAll(":scope > section")].map((s) => s.getAttribute("aria-label"))).toEqual(["Results", "Analyst and investor meets", "Record dates, AGMs, bonus and splits"]);
     expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Results", "Analyst meets", "Record dates"]);
     const css = read("components/dashboard/fd/fd.css");
-    expect(css).toMatch(/\.fd \.fd-wk \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: stretch; \}/);
+    // task #660 J (SW-n9): the panels end with their own lists (align-items: start), no longer stretched to the tallest
+    expect(css).toMatch(/\.fd \.fd-wk \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: start; \}/);
     expect(css).toMatch(/\.fd \.fd-wk\[data-ph="res"\] > \.fd-wp:not\(\[data-p="res"\]\)/);
   });
   it("the phone switch picks the one panel to show", () => {

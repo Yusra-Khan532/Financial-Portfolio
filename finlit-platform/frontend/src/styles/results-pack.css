@@ -79,7 +79,7 @@
 /* the industry table: full width, a row opens its details right under it */
 .rs-iname { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .rs-iname b { font: 600 var(--fs-body)/var(--lh-14) var(--sans); color: var(--sp-ink); }
 .rs-it td small { display: block; font-size: var(--fs-caption); color: var(--sp-mute); }
-.rs-yours { padding: 1px 6px; border-radius: var(--ui-r-pill); background: color-mix(in srgb, var(--k1) 14%, transparent); color: var(--k1); font: 700 var(--fs-label)/14px var(--sans); letter-spacing: .06em; text-transform: uppercase; font-style: normal; }
+.rs-yours { padding: 1px 6px; border-radius: var(--ui-r-pill); background: color-mix(in srgb, var(--k1) 14%, transparent); color: color-mix(in srgb, var(--k1) 60%, var(--text));   /* task #660 J: 6:1 or more (was 3.58:1) */ font: 700 var(--fs-label)/14px var(--sans); letter-spacing: .06em; text-transform: uppercase; font-style: normal; }
 .rs-na { font-size: var(--fs-caption); color: var(--faint); }
 .rs-it .sp-chip, .rs-pchip { white-space: normal; line-height: 1.25; text-align: left; }
 .rs-it td:nth-child(6), .rs-it td:nth-child(7) { max-width: 160px; } .rs-it .rs-dw { white-space: nowrap; }
