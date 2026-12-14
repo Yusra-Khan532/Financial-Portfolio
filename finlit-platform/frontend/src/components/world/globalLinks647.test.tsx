@@ -75,7 +75,7 @@ describe("Global links (task #647)", () => {
     const src = screen.getAllByRole("link", { name: "Annual Report 2025-26, FY26, p. 112" })[0] as HTMLAnchorElement;
     expect(src.href).toBe("https://example.org/ar.pdf");
     expect(t).toContain("Past co-movement, not a forecast. Computed by FinLit.");
-    expect(t).toContain("Paints moved on average -0.31%");
+    expect(t).toContain("Paints moved on average −0.31%");   // task #725 (change 17): the true minus sign
     expect(el.querySelector(".wgl-disc")!.textContent!.endsWith(FIXED_DISCLAIMER)).toBe(true);
     expect(el.querySelector("a[href='/world/story/9']")).toBeTruthy();
   });

@@ -200,7 +200,9 @@ export function MacroOutlookSection({ symbol }: { symbol: string }) {
 
   // Task #222 (19 Nov pack S2): the heading in plain words, a question the 0-100 reading answers; the sub-line names the company's sector group(s)
   const h = macroHeading(c);
-  const head = <SectionHead id="macro" no="Economy and sector" icon="globe" sub={h.sub} />;
+  // Task #725 (change 29): the early-estimate line is behind the grey dot at the end of the description line (it took a line of its own)
+  const estimate = !q.isLoading && !q.isError && c && c.status !== "not_mapped" && c.status !== "pending" ? estimateLine(c) : null;
+  const head = <SectionHead id="macro" no="Economy and sector" icon="globe" sub={h.sub} note={estimate} noteTitle="Estimate" />;
   let body: React.ReactNode;
   if (q.isLoading) body = <div className="mo-skel" aria-busy="true">Loading the macro outlook…</div>;
   else if (q.isError || !c) body = <p className="mo-note" role="status"><Icon name="alert" />The macro outlook is unavailable right now ({q.error?.status ?? "no answer"}). It reads stored results only; please try again shortly.</p>;
@@ -211,7 +213,6 @@ export function MacroOutlookSection({ symbol }: { symbol: string }) {
       <>
         {c.stale.isStale && <p className="mo-stale" role="alert"><Icon name="alert" /><span><b>Stale data.</b> {c.stale.message}</span></p>}
         {/* task #216 (README 3.2) and #311: heading, the one estimate line with its date, the backdrop, the grid (indicators and interpretation | score history), the disclaimer */}
-        <p className="mo-meta mo-est">{estimateLine(c)}</p>
         <Backdrop c={c} />
         {c.status === "insufficient_data" && <p className="mo-note" role="status"><Icon name="info" />{insufficientText(c)}. No score is shown rather than a guess.</p>}
         {/* one row repeats the backdrop above (its score, word and the same reason pills), so the panel shows only for a company in several sectors */}

@@ -50,6 +50,7 @@ import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in 
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
+import "../styles/task725a.css";   // task #725 part A (company report pack of 14 Dec 2026): page-wide rules and sections 01 to 10, after every sheet it adjusts
 
 /** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
  *  bar marks a section once its top passes the reading line a little below it (lib/scrollSpy), never only once the top reaches the bar. */

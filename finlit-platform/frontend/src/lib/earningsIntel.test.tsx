@@ -39,7 +39,7 @@ describe("sign and rounding of operating cash flow / profit", () => {
     expect(html).toContain("Reported profit against normalized profit");   // data part still there
     expect(html.indexOf("Earnings Quality Intelligence")).toBeLessThan(html.indexOf("Reported profit against normalized profit"));
     // task #542 (R1): the first column of each statement table ("Item", the row names) reads from the left: fp-l on its header and every row
-    const tables = html.match(/<table class="pr-t">[\s\S]*?<\/table>/g)!;
+    const tables = html.match(/<table class="pr-t pr-box">[\s\S]*?<\/table>/g)!;   // task #725 (change 45): the tables are boxed (pr-box)
     expect(tables.length).toBeGreaterThan(0);
     for (const tb of tables) for (const row of tb.match(/<tr[^>]*>[\s\S]*?<\/tr>/g)!) expect(row, row.slice(0, 80)).toMatch(/^<tr[^>]*><t[hd] class="fp-l"/);
     vi.doUnmock("../lib/api"); vi.doUnmock("../components/ChartHelp");
@@ -97,7 +97,7 @@ describe("earnings intelligence rules", () => {
     expect(x.stats[1].sub).toBe("Cash-flow analysis is not comparable for lenders");
     const html = renderToStaticMarkup(<EarningsIntel pr={profitReality(pl, bs, cf, true)} />);
     expect(html).toContain("Cash-flow analysis is not comparable for lenders");
-    expect(html).not.toContain("Profit vs Cash Flow");
+    expect(html).not.toContain("Profit vs cash flow");
     expect(earningsIntel(profitReality(pl, bs, cf, false), "Financial Services", "Private Sector Bank")!.lender).toBe(true);
   });
   it("sector softening: red flag becomes watch in project-based industries, caveat always present", () => {

@@ -9,6 +9,7 @@
 //    older copy kept by an open page, no "–" that only meant "not loaded yet" (a chip waits as a grey bar; "–" is a company with no rating, its reason in the title).
 //  - "Against Reliance" moves behind a ⌄ button in the row's own last column; the company name is the row's link, stretched over the row.
 // The words come from lib/peerCompare. Describes; never advice.
+import { NoteDot } from "../../components/DotNote";
 import { PrismBadge } from "../../components/ScoreBadge";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
@@ -157,9 +158,10 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }
             </li>);
         })}
       </ul>
-      <p className="sp-note pc54-foot">The companies the data provider lists as {short}'s peers.
+      {/* Task #725 (change 29): the source note is behind the grey dot; the disclaimer stays in view */}
+      <p className="sp-note pc54-foot">Describes; not a recommendation.<NoteDot title="Source">The companies the data provider lists as {short}'s peers.
         {showScores && <> Prism is the figure on each company's own page{prismAsOf ? ` (as of ${istStamp(prismAsOf)})` : ""}. Short term and Long term are FinLit's technical views, {MINUS}100 to +100{techAsOf ? `, as of ${dateIN(techAsOf)}` : ""}.</>}
-        {" "}Figures are FinLit's screener figures, the same as on the Screener; a loss-making company has no P/E. Describes; not a recommendation.</p>
+        {" "}Figures are FinLit's screener figures, the same as on the Screener; a loss-making company has no P/E.</NoteDot></p>
     </div>
   );
 }

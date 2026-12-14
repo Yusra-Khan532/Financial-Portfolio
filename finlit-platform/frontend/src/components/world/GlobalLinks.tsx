@@ -8,6 +8,7 @@
 import { useId, useState } from "react";
 import { Link } from "react-router";
 import { withFixed } from "../../lib/pageDisclaimer";
+import { trueMinus } from "../../lib/format";
 import { EFFECT_MARK } from "../../lib/worldDrivers";
 import { pct, planLock, sourceLine, useWorldLinks, type LinkCard, type LinkDriver, type LinkFact, type LinkLock, type LinkStory, type LinksKind, type LinksView } from "../../lib/worldLinks";
 import "../../styles/world-links.css";
@@ -37,8 +38,8 @@ function CardLines({ c }: { c: LinkCard }) {
     <div className="wgl-card">
       <p className="wgl-card-h"><Link to={c.href}>Impact card</Link><span className={c.reviewed ? "wgl-lab wgl-lab-rev" : "wgl-lab"}>{c.label}</span>{c.tierLabel && <span className="wgl-lab">{c.tierLabel}</span>}</p>
       <ul className="wgl-plain">
-        {c.sectors.map((s, i) => <li key={`s${i}`}><span className="wgl-muted">{s.driverName}, {s.target}:</span> {s.text}</li>)}
-        {c.companies.map((s, i) => <li key={`c${i}`}>{s.text}</li>)}
+        {c.sectors.map((s, i) => <li key={`s${i}`}><span className="wgl-muted">{s.driverName}, {s.target}:</span> {trueMinus(s.text)}</li>)}
+        {c.companies.map((s, i) => <li key={`c${i}`}>{trueMinus(s.text)}</li>)}
       </ul>
     </div>
   );
@@ -52,7 +53,7 @@ function StoryRow({ s }: { s: LinkStory }) {
         <Link className="wgl-story-t" to={s.href}>{s.title}</Link>
       </div>
       <p className="wgl-meta">{[s.outlet, s.outlets && s.outlets > 1 ? `${s.outlets} outlets` : null, s.lastSeenText].filter(Boolean).join(" · ")}</p>
-      <ul className="wgl-via">{s.links.map((x, i) => <li key={i}>{x.line}</li>)}</ul>
+      <ul className="wgl-via">{s.links.map((x, i) => <li key={i}>{trueMinus(x.line)}</li>)}</ul>
       {(s.cards || []).map((c, i) => <CardLines key={i} c={c} />)}
     </li>
   );
@@ -103,7 +104,7 @@ function DriverRow({ d, view }: { d: LinkDriver; view: LinksView }) {
       {d.facts.length > 0 && (
         <ul className="wgl-plain wgl-dfacts">{d.facts.map((f, i) => <li key={i}>{f.via}{f.source.url && <> · <Source f={f} /></>}</li>)}</ul>
       )}
-      {d.notes.map((n, i) => <p key={i} className="wgl-note"><span className="wgl-lab">{n.basisLabel}</span> {n.line}</p>)}
+      {d.notes.map((n, i) => <p key={i} className="wgl-note"><span className="wgl-lab">{n.basisLabel}</span> {trueMinus(n.line)}</p>)}
       {(d.routes.length > 2 || d.moreRoutes > 0 || (d.holdings?.length || 0) > 3 || d.routes.some((r) => r.why || r.caveat)) && (
         <button type="button" className="wgl-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
           {open ? "Show less" : "Show every route, why and caveat"}
@@ -194,13 +195,13 @@ function Body({ v }: { v: LinksView }) {
           <h3 className="wgl-h">Statistics <span className="wgl-lab">{v.stats.caption}</span></h3>
           {v.stats.sector && <>
             <p className="wgl-sub">{v.stats.sector.name ? `FinLit sector: ${v.stats.sector.name}` : "FinLit sector"}</p>
-            {v.stats.sector.why ? <p className="wgl-why">{v.stats.sector.why}</p>
-              : <ul className="wgl-plain wgl-stats">{[...v.stats.sector.rows, ...v.stats.sector.analogs].map((r, i) => <li key={i}>{r.line}</li>)}</ul>}
+            {v.stats.sector.why ? <p className="wgl-why">{trueMinus(v.stats.sector.why)}</p>
+              : <ul className="wgl-plain wgl-stats">{[...v.stats.sector.rows, ...v.stats.sector.analogs].map((r, i) => <li key={i}>{trueMinus(r.line)}</li>)}</ul>}
           </>}
           {v.stats.company && <>
             <p className="wgl-sub">This company</p>
             {v.stats.company.rows.length || v.stats.company.events.length
-              ? <ul className="wgl-plain wgl-stats">{[...v.stats.company.rows, ...v.stats.company.events].map((r, i) => <li key={i}>{r.line}</li>)}</ul>
+              ? <ul className="wgl-plain wgl-stats">{[...v.stats.company.rows, ...v.stats.company.events].map((r, i) => <li key={i}>{trueMinus(r.line)}</li>)}</ul>
               : <p className="wgl-why">{v.stats.company.why}</p>}
           </>}
         </section>

@@ -146,7 +146,9 @@ describe("C4 · The ⌄ button, the row link, the sort menu and the note", () =>
   });
   it("the note says what Prism and the technical views are, with their dates; it describes and never advises", () => {
     ui(DATA);
-    const note = document.querySelector(".pc54-foot")!.textContent!;
+    // task #725 (change 29): the source note is behind the grey dot after the disclaimer; the dot opens it
+    fireEvent.click(document.querySelector(".pc54-foot .dn-dot")!);
+    const note = document.querySelector(".pc54-foot")!.textContent! + " " + document.querySelector(".dn-pop")!.textContent!;
     expect(note).toContain("Prism is the figure on each company's own page (as of 2 Dec 2026, 00:39 IST). Short term and Long term are FinLit's technical views, −100 to +100, as of 30 Nov 2026.");
     expect(note).toContain("Describes; not a recommendation.");
     expect(note).not.toMatch(/\b(buy|sell|hold|target|best)\b/i);

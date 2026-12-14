@@ -437,6 +437,9 @@
   --ui-d715-zero: #8a8473;
 }
 
+/* Task #725 (company report pack of 14 Dec 2026, change 23): the forecast box's light amber fill, border, gold edge and shadow, the pack's values. */
+:root { --ui-t725-fcst-a: #FFF8E7; --ui-t725-fcst-b: #FCF1D6; --ui-t725-fcst-line: #E2C57A; --ui-t725-fcst-edge: #C9A24E; --ui-t725-fcst-split: #EAD9AA; --ui-t725-fcst-chip: #fff;
+  --ui-t725-fcst-shadow: rgba(122, 91, 22, .55); --ui-t725-shadow-dark: rgba(0, 0, 0, .7); --ui-t725-pop-shadow: rgba(40, 30, 10, .4); }
 /* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
    Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

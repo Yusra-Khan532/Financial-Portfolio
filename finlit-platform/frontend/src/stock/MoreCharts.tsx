@@ -28,7 +28,6 @@ export type Stats = {
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const crf = (v: number) => (v < 0 ? MINUS : "") + (Math.abs(v) >= 1000 ? cr(Math.abs(v)) : nf(v, 0));
 const pc = (v: number, d = 1) => (v < 0 ? MINUS : "") + nf(v, d) + "%";
 const sg = (v: number, d = 0) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%";
 const row = (t: Table | undefined, k: string) => (t?.rows[k] || []) as N[];
@@ -180,7 +179,7 @@ export function CfCharts({ f }: { f?: Financials }) {
   return (
     <div className="cl-grid">
       <Card help="cf-bridge" title={`${cf.periods[last]} cash bridge`} sub="₹ Crore" icon="profit" full note="How the year's three streams add up to the change in cash.">
-        <Waterfall steps={steps} fmt={crf} height={250} fit />
+        <Waterfall steps={steps} fmt={(x) => cr(Math.abs(x))} height={270} fit bridge />
       </Card>
     </div>
   );

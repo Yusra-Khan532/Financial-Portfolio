@@ -22,7 +22,7 @@ describe("1 · Less white space", () => {
   it("09: the formula and what ROE means are one line (a four-line box stood beside a one-line formula); the four figures put the icon beside the name", () => {
     const d = read("stock/DuPont.tsx");
     expect(d).not.toContain('<aside className="dp-info"');
-    expect(d).toContain('<p className="faint dp-formula"><Icon name="info" /><span>ROE shows how efficiently a company turns equity into profit: <b>Net profit margin × Asset turnover × Equity multiplier</b></span></p>');
+    expect(d).toContain('<p className="faint dp-formula"><Icon name="info" /><span>ROE shows how efficiently a company turns equity into profit: <b>Net profit margin × Asset turnover × Equity multiplier</b><NoteDot>');   // task #725 (change 29): the note on the figures is a grey dot at the end of this line
     expect(read("styles/report48.css")).toContain("section.block .dp-sc > .dp-sci { grid-column: 1; grid-row: 1 / span 2; margin: 0; align-self: start; }");
   });
   it("12: Owners today's enlarge button sits on its title row, not on a strip of its own", () => {
@@ -81,6 +81,7 @@ describe("5 · 13 and 14 lose nothing", () => {
     expect(peerValueCard("Reliance", { pe: 22.6, roe: 8.7, peers: [{ pe: 4.4, roe: 20.3 }, { pe: 57.6, roe: 2.7 }, { pe: 7, roe: 25.9 }] })!.text)
       .toBe("Reliance trades at 22.6 times profit, within the range of the other companies in its industry (4 to 58 times), with a lower return on equity (8.7%) than their average (16.3%).");
     expect(peerValueCard("X", { pe: null, roe: 5, peers: [] })).toBeNull();
-    expect(read("stock/Sections3.tsx")).toContain('<Plain>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ??');
+    // task #725 (change 24): the plain words are the section's "In simple words" dot (the `simple` prop of the heading), not a box of their own
+    expect(read("stock/Sections3.tsx")).toContain('simple={{ text: <>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ??');
   });
 });
