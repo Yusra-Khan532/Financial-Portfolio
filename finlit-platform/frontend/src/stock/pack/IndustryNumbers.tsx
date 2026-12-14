@@ -2,6 +2,7 @@
 // able to understand what it is"): two plain parts. "Who makes up the industry": each company's share of the industry's market value, one bar. "How
 // <company> compares with a typical <industry> company": what stands out, then one row a measure: what it measures in words, the company's figure, the
 // typical company's, and where the company sits from the lowest to the highest, in words and on a simple scale (the middle mark is the typical company).
+import { NoteDot } from "../../components/DotNote";
 import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { apiGet } from "../../lib/api";
@@ -79,7 +80,8 @@ export function IndustryNumbers({ symbol, name, g }: { symbol: string; name: str
             {keys.map((k) => <MeasureRow key={k} x={res.measures.find((m) => m.key === k)!} name={name} hl={hl.has(k)} />)}
           </div>))}
       </div>
-      <p className="sp-note in-foot">FinLit's screener figures{d.asOf ? ` of ${dateIN(d.asOf)}` : ""} for the {res.n} NSE-listed {ind} companies. A company without a figure is left out of that measure (a loss-making company has no price for its profit). Describes; not a recommendation.</p>
+      {/* Task #725 (change 29): the source note is behind the grey dot; the disclaimer stays in view */}
+      <p className="sp-note in-foot">Describes; not a recommendation.<NoteDot title="Source">FinLit's screener figures{d.asOf ? ` of ${dateIN(d.asOf)}` : ""} for the {res.n} NSE-listed {ind} companies. A company without a figure is left out of that measure (a loss-making company has no price for its profit).</NoteDot></p>
     </div>
   </div>);
 }

@@ -97,7 +97,8 @@ export function shareCountChange(facts: OwnFacts | undefined, from: string, to: 
   return useYearFigure && facts?.share_count_change_1y_pct != null ? facts.share_count_change_1y_pct : null;
 }
 
-/** Before and after bars for `sel` against `sel - q`. "Bought" and "sold" are said only when the share count is known and did not move by 0.5% or more. */
+/** Before and after bars for `sel` against `sel - q`. "Raised" and "Cut" (a stake, task #725 change 14: never buy or sell words) are said only when the
+ *  share count is known and did not move by 0.5% or more; otherwise "Up" and "Down". */
 export function movesFor(s: OwnSeries, sel: number, q: number, facts: OwnFacts | undefined, latest: number): Moves {
   const cmp = Math.max(0, sel - Math.min(q, sel)), from = s.periods[cmp], to = s.periods[sel];
   const change = shareCountChange(facts, from, to, sel === latest && sel - cmp === 4);
@@ -106,12 +107,12 @@ export function movesFor(s: OwnSeries, sel: number, q: number, facts: OwnFacts |
   const vmax = Math.max(1, ...keys.flatMap((k) => [at(s, k, sel) ?? 0, at(s, k, cmp) ?? 0])) * 1.08;
   const rows = keys.map((key) => {
     const before = at(s, key, cmp), now = at(s, key, sel), delta = before == null || now == null || cmp === sel ? null : now - before;
-    const word = (up: boolean) => (mode === "trade" ? (up ? "Bought" : "Sold") : up ? "Up" : "Down");
+    const word = (up: boolean) => (mode === "trade" ? (up ? "Raised" : "Cut") : up ? "Up" : "Down");
     const badge = delta == null ? "Not filed" : Math.abs(delta) < 0.05 ? "No change" : `${delta > 0 ? "▲" : "▼"} ${word(delta > 0)} ${r1(Math.abs(delta)).toFixed(1)} pts`;
     return { key, name: NAME[key], color: COLOR[key], before, now, delta, badge, barBefore: ((before ?? 0) / vmax) * 100, barNow: ((now ?? 0) / vmax) * 100 };
   });
-  const note = mode === "trade" ? "No new shares were issued in this period, so a rise means buying and a fall means selling."
-    : mode === "issued" ? `The share count ${change! > 0 ? "rose" : "fell"} by ${Math.abs(change!).toFixed(1)}% in this period (${change! > 0 ? "new shares were issued" : "shares were bought back"}), so a change in share is not always buying or selling; the badges say Up or Down.`
+  const note = mode === "trade" ? "No new shares were issued in this period, so a rise means the group added shares and a fall means it reduced them."
+    : mode === "issued" ? `The share count ${change! > 0 ? "rose" : "fell"} by ${Math.abs(change!).toFixed(1)}% in this period (${change! > 0 ? "new shares were issued" : "shares were bought back"}), so a change in share does not always mean the group added or reduced shares; the badges say Up or Down.`
     : `The share count for ${from} is not in the data, so a change may include new shares issued; the badges say Up or Down.`;
   return { mode, from, to, rows, note, shareChangePct: change };
 }

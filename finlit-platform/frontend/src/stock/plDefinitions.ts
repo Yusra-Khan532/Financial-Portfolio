@@ -1,7 +1,7 @@
 // What each Profit & loss line means on FinLit, in one place. The same definitions apply on the stock page, the quarter results,
 // the screener, the ratios and the exports (backend/finlit/normalize/statements.py states them in code).
 import type { Glossary } from "../lib/api";
-import { cr, num } from "../lib/format";
+import { num } from "../lib/format";
 
 const g = (key: string, label: string, what: string, read?: string, formula?: string): Glossary => ({ key, label, what, read, formula });
 
@@ -21,5 +21,6 @@ export const PL_INFO: Record<string, Glossary> = {
 /** Label shown for a Profit & loss line (the key is stable, the label is the plain-language name). */
 export const PL_LABEL: Record<string, string> = { expenses: "Total expenses", operating_profit: "Operating profit (EBITDA)" };
 
-/** One table cell: crore amounts without decimals, EPS with two; both keep their true minus sign. */
-export const plCell = (key: string, v: number | null | undefined): string => (v == null ? "—" : key === "eps" ? num(v, 2) : cr(v));
+/** One table cell: crore amounts without decimals, EPS with two; both keep their true minus sign. Task #725 (change 5): a statement table keeps one
+ *  unit, ₹ crore with Indian grouping (1,10,460), never "1.10 L" beside "83,918" in the same table. */
+export const plCell = (key: string, v: number | null | undefined): string => (v == null ? "—" : key === "eps" ? num(v, 2) : num(v, 0));

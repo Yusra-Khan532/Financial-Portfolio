@@ -34,25 +34,28 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
   const latest = fs.filter((f) => !f.routine).slice(0, 3);
   return (
     <section className="block nf-block nf-moved">
-      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News sentiments page, under Results, IPO & news." />
+      {/* task #725 (change 57): the count line is a grey dot at the end of the section description, no longer a two-line note above the list */}
+      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News sentiments page, under Results, IPO & news." noteTitle="What is held"
+        note={<>{e ? (fs.length ? <>{fs.length} filing{fs.length === 1 ? "" : "s"} with NSE in the feed{nRoutine > 0 ? ` (${nRoutine} routine)` : ""}, the newest on {dayMon(fs[0].date)}. </> : "No filings in the feed for this company yet. ") : null}
+          The list with its filters, the investor presentations and the Sentiment analysis are on one page.</>} />
       <div className="card nf-go-card" id="announcements">
         <div className="nf-go-t">
           <span className="ci" aria-hidden="true"><Icon name="notes" /></span>
-          <div><h3>{co}: filings, news &amp; sentiment</h3>
-            <p className="muted">{e ? (fs.length ? <>{fs.length} filing{fs.length === 1 ? "" : "s"} with NSE in the feed{nRoutine > 0 ? ` (${nRoutine} routine)` : ""}, the newest on {dayMon(fs[0].date)}. </> : "No filings in the feed for this company yet. ") : null}
-              The list with its filters, the investor presentations and the Sentiment analysis are on one page.</p></div>
+          <div><h3>{co}: filings, news &amp; sentiment</h3></div>
         </div>
         <Link className={buttonClass("primary", "md", "nf-go-btn")} to={timelineHref(symbol)}>Open filings, news &amp; sentiment<span aria-hidden="true"> →</span></Link>
         {/* task #502 (dev-44 R20, "two stubs that point elsewhere"): the three latest filings are shown here, from the feed this section already reads
             (no extra request), each with its date, its group and a link to the filing on NSE; the full list stays on the Company timeline */}
         {latest.length > 0 && (
-          <ol className="nf-latest3" aria-label={`The ${latest.length} latest filings of ${co}`}>
+          <>{/* task #725 (change 38): date, category and title in fixed columns under a header row; the category a small label */}
+          <div className="fx-fil-h" aria-hidden="true"><span>Date</span><span>Category</span><span>Filing (opens the document on NSE)</span></div>
+          <ol className="nf-latest3 fx-fil" aria-label={`The ${latest.length} latest filings of ${co}`}>
             {latest.map((f) => { const href = safe(f.link); return (
               <li key={f.date + (f.time || "") + f.description.slice(0, 40)}>
                 <time dateTime={f.date}>{dayMon(f.date)}</time><span className="nf-l3-g">{GROUP[f.group]?.short ?? GROUP[f.group]?.label}</span>
                 <span className="nf-l3-t">{href ? <a href={href} target="_blank" rel="noopener noreferrer" title={`${f.title} (the filing on NSE)`}>{f.title}<ExtMark /></a> : <span title={f.title}>{f.title}</span>}</span>
               </li>); })}
-          </ol>)}
+          </ol></>)}
         {latest.length > 0 && <p className="faint nf-l3-src">Source: the company's filings with NSE, newest first; routine filings are left out here.</p>}
       </div>
     </section>

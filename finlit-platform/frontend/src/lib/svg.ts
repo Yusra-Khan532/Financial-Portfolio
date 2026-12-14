@@ -11,6 +11,16 @@ export function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<s
 
 export const css = (v: string, scope: Element = document.documentElement) => getComputedStyle(scope).getPropertyValue(v).trim();
 
+/** Task #725 (change 3): the text colour for a label drawn on a filled tag: white on a dark fill (the light theme's deep gold), dark ink on a light
+ *  fill (the dark theme's pale gold), so the label always reads. Takes a #rgb / #rrggbb / rgb() colour; anything else gets white. The dark ink is the Prism ink token (--ui-on-prism). */
+export function inkOn(fill: string, dark: string = css("--ui-on-prism"), light = "white"): string {
+  const f = fill.trim(); let r = 0, g = 0, b = 0;
+  const h = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(f), m = /^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/i.exec(f);
+  if (h) { const x = h[1].length === 3 ? h[1].split("").map((c) => c + c).join("") : h[1]; r = parseInt(x.slice(0, 2), 16); g = parseInt(x.slice(2, 4), 16); b = parseInt(x.slice(4, 6), 16); }
+  else if (m) { r = +m[1]; g = +m[2]; b = +m[3]; } else return light;
+  const lin = (c: number) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.4 ? dark : light;
+}
 export const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let gradientSeq = 0;

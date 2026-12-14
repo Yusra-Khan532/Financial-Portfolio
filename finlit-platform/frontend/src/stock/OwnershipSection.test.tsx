@@ -33,7 +33,7 @@ describe("ownership section", () => {
     const at = (t: string) => out.indexOf(t);
     expect(at("own-yr2")).toBeGreaterThan(0);
     expect(at("own-yr2")).toBeLessThan(at("Owners today"));
-    expect(at("Owners today")).toBeLessThan(at("Who bought and who sold"));
-    expect(at("Who bought and who sold")).toBeLessThan(at("How the shareholding pattern changed"));
+    expect(at("Owners today")).toBeLessThan(at("Who raised and who cut their stake"));   // task #725 (change 14): the panel heading
+    expect(at("Who raised and who cut their stake")).toBeLessThan(at("How the shareholding pattern changed"));
   });
 });

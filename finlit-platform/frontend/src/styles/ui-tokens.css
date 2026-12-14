@@ -437,6 +437,23 @@
   --ui-d715-zero: #8a8473;
 }
 
+/* Task #725 (company report pack of 14 Dec 2026, change 23): the forecast box's light amber fill, border, gold edge and shadow, the pack's values. */
+:root { --ui-t725-fcst-a: #FFF8E7; --ui-t725-fcst-b: #FCF1D6; --ui-t725-fcst-line: #E2C57A; --ui-t725-fcst-edge: #C9A24E; --ui-t725-fcst-split: #EAD9AA; --ui-t725-fcst-chip: #fff;
+  --ui-t725-fcst-shadow: rgba(122, 91, 22, .55); --ui-t725-shadow-dark: rgba(0, 0, 0, .7); --ui-t725-pop-shadow: rgba(40, 30, 10, .4); }
+/* Task #725 part B (the same pack): the macro lists' top lines (change 52), the statistics labels of Global links in both themes (change 36: No clear
+   link, Some link, Clear link / Beat the index, Lagged the index; each dark value 4.5:1 or better on its fill), used by task725b.css; and the site
+   footer's band, gold, links and legal box (changes 40 and 54; the footer is dark in both themes), used by footer725.css. The pack's values. */
+:root { --ui-t725-mo-pos: #1c7c4a; --ui-t725-mo-neg: #b3261e;
+  --ui-t725-v-mid: #8a6a25; --ui-t725-v-mid-bg: #fbf3dd; --ui-t725-v-mid-line: #e6d3a3; --ui-t725-v-ok: #14573a; --ui-t725-v-ok-bg: #e3f1e8; --ui-t725-v-ok-line: #a9d2b8;
+  --ui-t725-v-neg: #9b2c22; --ui-t725-v-neg-bg: #f8e3df; --ui-t725-v-neg-line: #e2b1a9;
+  --ui-t725-v-mid-d: #e9c97a; --ui-t725-v-mid-bg-d: #3a3018; --ui-t725-v-mid-line-d: #6b5626; --ui-t725-v-ok-d: #8fd5ad; --ui-t725-v-ok-bg-d: #15301f; --ui-t725-v-ok-line-d: #2f6b47;
+  --ui-t725-v-neg-d: #f0a59b; --ui-t725-v-neg-bg-d: #3a1c18; --ui-t725-v-neg-line-d: #7a3a31;
+  --ui-t725-ft-glow: rgba(201, 162, 78, .16); --ui-t725-ft-glow2: rgba(201, 162, 78, .07); --ui-t725-ft-a: #1c1a15; --ui-t725-ft-b: #121110; --ui-t725-ft-edge: rgba(201, 162, 78, .45);
+  --ui-t725-ft-ink: #d9d3c4; --ui-t725-ft-line: rgba(212, 178, 106, .28); --ui-t725-ft-tint: rgba(212, 178, 106, .16); --ui-t725-ft-tint2: rgba(255, 255, 255, .02); --ui-t725-ft-shadow: rgba(0, 0, 0, .9);
+  --ui-t725-ft-h: #f4efe3; --ui-t725-ft-tag: #b9b2a2; --ui-t725-ft-gold: #d4b26a; --ui-t725-ft-gold-hi: #e3c582; --ui-t725-ft-btn-ink: #17150f; --ui-t725-ft-head-line: rgba(212, 178, 106, .22);
+  --ui-t725-ft-link: #cbc4b4; --ui-t725-ft-hover: #f1d58f; --ui-t725-ft-fine-line: rgba(255, 255, 255, .08); --ui-t725-ft-fine: #9b9486; --ui-t725-ft-box: rgba(255, 255, 255, .03);
+  --ui-t725-ft-box-line: rgba(255, 255, 255, .06); --ui-t725-ft-fine-link: #c9c1b1; --ui-t725-ft-mail: #e8dcc0; --ui-t725-ft-mail-line: rgba(212, 178, 106, .3); --ui-t725-ft-soc: #e6dfcf;
+  --ui-t725-ft-soc-hover: rgba(212, 178, 106, .08); --ui-t725-ft-col-line: rgba(212, 178, 106, .10); }
 /* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
    Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

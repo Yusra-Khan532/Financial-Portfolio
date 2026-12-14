@@ -1,0 +1,34 @@
+/* Task #725 (company report pack 14 Dec 2026, changes 24 and 29): the grey-dot note and the "In simple words" dot (components/DotNote.tsx).
+   Sizes from the pack: a 22 px target holding a 9 px grey dot (notes), a 24 px target holding a 10 px coloured dot (In simple words); the box
+   fades in place (opacity only, never a slide). Every colour is a theme token, so the dark theme follows. */
+.dn-dot { all: unset; box-sizing: border-box; cursor: pointer; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  margin-left: 4px; vertical-align: middle; flex: none; --dn: var(--gold); }
+.dn-dot.dn-good { --dn: var(--gain); } .dn-dot.dn-warn { --dn: var(--k4); }
+.dn-dot.dn-note { --dn: var(--faint); width: 22px; height: 22px; margin-left: 6px; }
+.dn-dot > i { width: 10px; height: 10px; border-radius: 50%; background: var(--dn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--dn) 22%, transparent); transition: box-shadow .15s; }
+.dn-dot.dn-note > i { width: 9px; height: 9px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--dn) 20%, transparent); }
+.dn-dot:hover > i, .dn-dot[aria-expanded="true"] > i { box-shadow: 0 0 0 6px color-mix(in srgb, var(--dn) 28%, transparent); }
+.dn-dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+.dn-pop { position: fixed; z-index: 120; box-sizing: border-box; width: min(360px, calc(100vw - 16px)); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--s1); color: var(--text); border: 1px solid color-mix(in srgb, var(--dn) 35%, var(--border)); border-left: 4px solid var(--dn);
+  border-radius: var(--r-ctl); padding: 10px 12px; box-shadow: 0 14px 30px -14px var(--ui-t725-pop-shadow);
+  font: 400 var(--fs-13)/1.5 var(--sans); text-align: left; text-transform: none; letter-spacing: 0; white-space: normal;
+  --dn: var(--gold); animation: dn-fade .18s ease-out; }
+.dn-pop.dn-good { --dn: var(--gain); } .dn-pop.dn-warn { --dn: var(--k4); } .dn-pop.dn-note { --dn: var(--border-strong); }
+.dn-pop .dn-t { display: block; font: 700 var(--ui-fs-11)/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dn); margin-bottom: 4px; }
+.dn-pop.dn-note .dn-t { color: var(--muted); }
+.dn-pop .dn-b, .dn-pop .dn-b p { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--text); }
+.dn-pop .dn-b p + p { margin-top: 8px; }
+@keyframes dn-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dn-pop { animation: none; } }
+
+/* where a dot sits: after a section title, at the end of a description line, at the end of a card heading */
+.sh-tl > .dn-dot { margin-left: 8px; }
+.sh-desc > .dn-dot { margin-left: 4px; }
+/* change 22: "How to read this" at the end of the description line, its text under the title */
+.sh-how { all: unset; cursor: pointer; color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; white-space: nowrap; margin-left: 6px; }
+.sh-how[aria-expanded="true"] { font-weight: 600; }
+.sh-how:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+.sh-howb { margin: -4px 0 14px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); font-size: var(--fs-13); line-height: 1.55; color: var(--text); animation: dn-fade .18s ease-out; }
+.sh-howb p { margin: 0; } .sh-howb p + p { margin-top: 6px; }

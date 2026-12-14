@@ -2,6 +2,7 @@
 // Order: three verdict tiles, the read, the red flag and what to investigate (each shown once), then 1. Profit against cash, 2. Collections and stock,
 // 3. Is the profit clean?, 4. The checks, and the rules and investor interpretation folded away. Everything is worked out from the company's own statements
 // (lib/profitReality, lib/revenueCash, lib/earningsIntel); it describes, it is not a recommendation. Gold, like the two cards it replaces.
+import { NoteDot } from "../components/DotNote";
 import { useContext } from "react";
 import { TabGroup } from "../components/TabGroup";
 import { Gate, LockTier, OpenAccess } from "../components/Gate";
@@ -115,9 +116,12 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
       {/* green, orange and red only (task #129): the read takes the colour of the earnings verdict; a red flag is red; watch and investigate are orange */}
       {intel && <div className={"ins ec-c v " + verdictTone(pr.verdict)}><span className="ins-tag"><Mk t={verdictTone(pr.verdict)} />The read</span><b>{intel.happening}</b></div>}
       {/* task #216 (README 3.11): each red flag, watch and investigate item is a drop-down; an item without a title takes its first sentence as the title */}
-      {flag && <details className="ins ec-c f xdd"><summary><span className="ins-tag"><Mk t="f" />Red flag</span><b>{flag.title}</b><DropChev /></summary><p>{flag.text}</p></details>}
-      {watch.map((w) => <details className="ins ec-c w xdd" key={w.id}><summary><span className="ins-tag"><Mk t="w" />Watch</span><b>{w.text}</b><DropChev /></summary><p>{w.why}</p></details>)}
-      {investigate.map((t, i) => { const x = splitTitle(t); return <details className="ins ec-c w xdd" key={i}><summary><span className="ins-tag"><Mk t="w" />Investigate</span><b>{x.title}</b><DropChev /></summary><p>{x.text}</p></details>; })}
+      {/* Task #725 (change 51): the flags sit two to a row on a computer, still closed until opened */}
+      <div className={"ec-flags" + ((flag ? 1 : 0) + watch.length + investigate.length > 1 ? " ec-flags2" : "")}>
+        {flag && <details className="ins ec-c f xdd"><summary><span className="ins-tag"><Mk t="f" />Red flag</span><b>{flag.title}</b><DropChev /></summary><p>{flag.text}</p></details>}
+        {watch.map((w) => <details className="ins ec-c w xdd" key={w.id}><summary><span className="ins-tag"><Mk t="w" />Watch</span><b>{w.text}</b><DropChev /></summary><p>{w.why}</p></details>)}
+        {investigate.map((t, i) => { const x = splitTitle(t); return <details className="ins ec-c w xdd" key={i}><summary><span className="ins-tag"><Mk t="w" />Investigate</span><b>{x.title}</b><DropChev /></summary><p>{x.text}</p></details>; })}
+      </div>
 
       {/* Task #216 (README 3.11): steps 1 to 3 are one tab group (Profit against cash · Collections and stock · Is the profit clean?); step 4, the six
           checks, stays outside the tabs, under them. A lender has only step 3, so no tab group. */}
@@ -141,7 +145,7 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
       {lender && acc && <AccountingChecks c={acc} alone />}
 
       {intel && intel.modules.length > 0 && (<section className="ec-sec" aria-labelledby="ec-4"><h3 id="ec-4"><span className="ec-n">{lender ? 2 : 4}</span>{intel.modules.length === 6 ? "Six checks" : "The checks"}</h3>
-        <ul className="ei-mods ec-checks">{intel.modules.map((mo) => (
+        <ul className="ei-mods ec-checks ec-six">{intel.modules.map((mo) => (
           <li key={mo.key}><details><summary><span className="ci"><Icon name={mo.icon} /></span><span className="nm">{mo.name}</span><Pill tone={mo.tone}>{mo.badge}</Pill></summary>
             <ul className="ei-facts">{mo.facts.map((t, i) => <li key={i}>{t}</li>)}</ul></details></li>))}</ul></section>)}
 
@@ -150,7 +154,8 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
           {intel.meaning.risks.length > 0 && <><dt>Possible risks</dt><dd><ul>{intel.meaning.risks.map((t, i) => <li key={i}>{t}</li>)}</ul></dd></>}
           <dt>What to investigate next</dt><dd>{intel.meaning.where}</dd></dl></details>}
       {/* developer file 47 (founder, 27 Nov 2026: the notes at the foot "take a lot of space"): the caveats, the method and the disclaimer as one line at full width */}
-      <p className="faint ec-note ec-foot">{[...(intel?.caveats ?? []), ...pr.notes].map((t) => t.trim().replace(/\.?$/, ". ")).join("")}From the company's own yearly statements: warning signs to look into, not proof. {DISCLAIMER}</p>
+      {/* Task #725 (change 29): the caveats and the method are behind the grey dot at the end of the line; the disclaimer stays in view */}
+      <p className="faint ec-note ec-foot">{DISCLAIMER}<NoteDot>{[...(intel?.caveats ?? []), ...pr.notes].map((t) => t.trim().replace(/\.?$/, ". ")).join("")}From the company's own yearly statements: warning signs to look into, not proof.</NoteDot></p>
     </div>
   );
 }

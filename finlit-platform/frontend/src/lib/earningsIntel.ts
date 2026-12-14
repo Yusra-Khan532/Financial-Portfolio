@@ -43,7 +43,7 @@ const NED = "Not enough data";
 const last3 = <T,>(a: T[]) => a.slice(-3);
 
 function cashModule(ys: PrYear[], soft: boolean, five: ProfitReality["cumulative"]): IntelModule {
-  const T = INTEL_THRESHOLDS, base = { key: "cash" as const, name: "Profit vs Cash Flow", icon: "activity" };
+  const T = INTEL_THRESHOLDS, base = { key: "cash" as const, name: "Profit vs cash flow", icon: "activity" };   // task #725 (change 12): check names in sentence case, like the rest of the page
   const rule = "Latest year and the last three years: weak when operating cash flow is negative or below 80% of a positive profit. One weak year is Watch; weak in the latest year and in two of the last three is Red flag; otherwise Steady.";
   const l = ys[ys.length - 1];
   if (!l || l.netProfit == null || l.cfo == null) return { ...base, badge: NED, tone: "na", facts: ["Net profit and operating cash flow are needed for the latest year."], rule };
@@ -62,7 +62,7 @@ function cashModule(ys: PrYear[], soft: boolean, five: ProfitReality["cumulative
 
 function wcModule(key: "receivables" | "inventory", ys: PrYear[]): IntelModule {
   const T = INTEL_THRESHOLDS, rec = key === "receivables";
-  const base = { key, name: rec ? "Receivables Quality" : "Inventory Efficiency", icon: rec ? "wallet" : "layers" };
+  const base = { key, name: rec ? "Receivables quality" : "Inventory efficiency", icon: rec ? "wallet" : "layers" };
   const rule = `Growth of ${rec ? "receivables" : "inventory"} minus revenue growth. Investigate when the latest year is 10 or more points ahead of revenue, or the average of the last three years is. Otherwise OK.`;
   const gapOf = (y: PrYear) => (rec ? y.receivablesGap : y.inventoryGap), growOf = (y: PrYear) => (rec ? y.receivablesGrowth : y.inventoryGrowth);
   const l = ys[ys.length - 1], g = l ? gapOf(l) : null;
@@ -75,7 +75,7 @@ function wcModule(key: "receivables" | "inventory", ys: PrYear[]): IntelModule {
 }
 
 function normModule(ys: PrYear[]): IntelModule {
-  const T = INTEL_THRESHOLDS, base = { key: "normalized" as const, name: "Normalized Earnings", icon: "bars" };
+  const T = INTEL_THRESHOLDS, base = { key: "normalized" as const, name: "Normalized earnings", icon: "bars" };
   const rule = "Gap between reported and normalized profit, as a share of reported profit. Unstable when the latest year is 30% or more apart, or 15% or more apart in two of the last three years. Otherwise Relatively stable.";
   const l = ys[ys.length - 1];
   if (!l || l.netProfit == null || l.normalized == null || !(l.netProfit > 0)) return { ...base, badge: NED, tone: "na", facts: ["A positive reported profit and a normalized profit are needed for the latest year."], rule };
@@ -88,7 +88,7 @@ function normModule(ys: PrYear[]): IntelModule {
 }
 
 function fcfModule(ys: PrYear[]): IntelModule {
-  const T = INTEL_THRESHOLDS, base = { key: "fcf" as const, name: "Free Cash Flow", icon: "coins" };
+  const T = INTEL_THRESHOLDS, base = { key: "fcf" as const, name: "Free cash flow", icon: "coins" };
   const rule = "Free cash flow divided by net profit, added up over the last three years (at least two years with both). Strong at 60% or more, Adequate from 20% to 60%, Weak below 20% or negative.";
   const ev = last3(ys).filter((y) => y.fcf != null && y.netProfit != null);
   const np = ev.reduce((a, y) => a + (y.netProfit as number), 0), fcf = ev.reduce((a, y) => a + (y.fcf as number), 0);
@@ -100,7 +100,7 @@ function fcfModule(ys: PrYear[]): IntelModule {
 }
 
 function sustainModule(ys: PrYear[]): IntelModule {
-  const T = INTEL_THRESHOLDS, base = { key: "sustain" as const, name: "Earnings Sustainability", icon: "quality" };
+  const T = INTEL_THRESHOLDS, base = { key: "sustain" as const, name: "Earnings sustainability", icon: "quality" };
   const rule = "One-off items (exceptional or discontinued) at 15% or more of profit, or other income above 20% of pre-tax profit. Review when either shows in two of the last three years; otherwise OK.";
   const r3 = last3(ys);
   if (!r3.some((y) => y.exceptional != null || y.discontinued != null || y.otherIncomeShare != null)) return { ...base, badge: NED, tone: "na", facts: ["No one-off items or other income are reported."], rule };

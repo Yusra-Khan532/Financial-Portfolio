@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { css as cssAt, drawIn, el, niceTicks, reduced, vgrad } from "../lib/svg";
+import { css as cssAt, drawIn, el, inkOn, niceTicks, reduced, vgrad } from "../lib/svg";
 import { dateIN, nf } from "../lib/format";
 import { useChart } from "./useChart";
 import type { PriceRange } from "../lib/api";
@@ -53,7 +53,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     niceTicks(mn, mx, 4).forEach((p) => {
       if (p < mn || p > mx) return;
       el("line", { x1: pl, x2: W - pr, y1: y(p), y2: y(p), stroke: css("--border"), "stroke-dasharray": "3 5" }, svgEl);
-      el("text", { x: W - pr + 10, y: y(p) + 4, fill: css("--faint"), "font-size": 11, "font-family": "Inter Variable, Inter, monospace" }, svgEl).textContent = "₹" + Math.round(p).toLocaleString("en-IN");
+      if (Math.abs(y(p) - y(s.c[li])) >= 14) el("text", { x: W - pr + 10, y: y(p) + 4, fill: css("--faint"), "font-size": 11, "font-family": "Inter Variable, Inter, monospace" }, svgEl).textContent = "₹" + Math.round(p).toLocaleString("en-IN");   // task #725 (change 3): a tick the last-price tag would cover is not drawn
     });
     const ticks = Math.max(2, Math.min(6, Math.floor((W - pl - pr) / 100)));
     for (let i = 0; i <= ticks; i++) {
@@ -82,7 +82,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     el("circle", { cx: x(li), cy: y(s.c[li]), r: 9, fill: css("--gold"), opacity: 0.2 }, svgEl);
     el("circle", { cx: x(li), cy: y(s.c[li]), r: 4.5, fill: css("--gold"), stroke: css("--s1"), "stroke-width": 2 }, svgEl);
     el("rect", { x: W - pr + 4, y: y(s.c[li]) - 10, width: 50, height: 20, rx: 6, fill: css("--gold") }, svgEl);
-    el("text", { x: W - pr + 29, y: y(s.c[li]) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: css("--ui-on-prism"), "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(s.c[li], 0);
+    el("text", { x: W - pr + 29, y: y(s.c[li]) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: inkOn(css("--gold")), "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(s.c[li], 0);   // task #725 (change 3): white on the deep gold
 
     const cross = el("line", { y1: pt, y2: pt + ph, stroke: css("--border-strong"), "stroke-dasharray": "3 3", visibility: "hidden" }, svgEl);
     const dot = el("circle", { r: 5, fill: css("--line"), stroke: css("--s1"), "stroke-width": 2, visibility: "hidden" }, svgEl);
@@ -119,7 +119,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     niceTicks(mn, mx, 4).forEach((p) => {
       if (p < mn || p > mx) return;
       el("line", { x1: pl, x2: W - pr, y1: y(p), y2: y(p), stroke: css("--border"), "stroke-dasharray": "3 5" }, svgEl);
-      el("text", { x: W - pr + 10, y: y(p) + 4, fill: css("--faint"), "font-size": 11, "font-family": "Inter Variable, Inter, monospace" }, svgEl).textContent = "₹" + Math.round(p).toLocaleString("en-IN");
+      if (Math.abs(y(p) - y(g.c[li])) >= 14) el("text", { x: W - pr + 10, y: y(p) + 4, fill: css("--faint"), "font-size": 11, "font-family": "Inter Variable, Inter, monospace" }, svgEl).textContent = "₹" + Math.round(p).toLocaleString("en-IN");   // task #725 (change 3)
     });
     const ticks = Math.max(2, Math.min(6, Math.floor((W - pl - pr) / 100)));
     for (let i = 0; i <= ticks; i++) {
@@ -143,7 +143,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     const lastC = g.c[li];
     el("line", { x1: x(li), x2: W - pr + 4, y1: y(lastC), y2: y(lastC), stroke: css("--gold"), "stroke-dasharray": "2 3" }, svgEl);
     el("rect", { x: W - pr + 4, y: y(lastC) - 10, width: 50, height: 20, rx: 6, fill: css("--gold") }, svgEl);
-    el("text", { x: W - pr + 29, y: y(lastC) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: css("--ui-on-prism"), "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(lastC, 0);
+    el("text", { x: W - pr + 29, y: y(lastC) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: inkOn(css("--gold")), "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(lastC, 0);
 
     const band = el("rect", { y: pt, height: H - pt - pb, width: Math.max(step, 2), fill: css("--border-strong"), opacity: 0.18, visibility: "hidden" }, svgEl);
     svgEl.onpointermove = (ev) => {

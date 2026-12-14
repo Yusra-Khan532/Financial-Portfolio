@@ -49,7 +49,9 @@ describe("the card (README (a))", () => {
     expect(tiles().map((t) => t.textContent)).toEqual(["Piotroski F-score6 of 9checks met", "Beneish M-score−2.36below the study’s line", "Altman Z-score11.86above 2.99"]);
     expect(tiles()[0].getAttribute("aria-selected")).toBe("true");
     expect(container.querySelectorAll(".p2-acctw > .p2-i")).toHaveLength(3);
-    expect(container.querySelector(".p2-guard")!.textContent).toBe(GUARD);
+    // task #725 (change 29): the guard is behind the grey dot at the end of the lead line
+    fireEvent.click(container.querySelector(".p2m-lead .dn-dot")!);
+    expect(document.querySelector(".dn-pop .dn-b")!.textContent).toBe(GUARD);
     expect(GUARD).toBe("Not part of the FinLit Prism score, and not a rating. Each formula comes from a published study of companies in other markets and years; read the notes to the accounts before drawing a view.");
   });
   it("Piotroski: what it asks, three groups with ✓ and –, the stand-in named", () => {
@@ -126,7 +128,7 @@ describe("the card (README (a))", () => {
       const roots = container.querySelectorAll(".p2-root");
       expect(roots).toHaveLength(1);
       expect(roots[0].getAttribute("data-p2")).toBe("checks");
-      const mixed = [...roots[0].querySelectorAll("*")].filter((e) => typeof e.className === "string" && e.className.split(/\s+/).some((c) => c && !/^p2/.test(c) && !(c === "info" && e.matches("button.info.p2-i"))));   // the one shared piece: the site's InfoButton (class info), hooked with p2-i
+      const mixed = [...roots[0].querySelectorAll("*")].filter((e) => typeof e.className === "string" && e.className.split(/\s+/).some((c) => c && !/^p2/.test(c) && !(c === "info" && e.matches("button.info.p2-i")) && !/^dn-/.test(c)));   // the one shared piece: the site's InfoButton (class info), hooked with p2-i
       expect(mixed.map((e) => e.className)).toEqual([]);
     }
     const rules = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]+\{/g, "").split("}").map((r) => r.split("{")[0].trim()).filter(Boolean);
