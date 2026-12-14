@@ -1,0 +1,103 @@
+# The Learn hub route exactly as it was before task #728 (finlit/learn/api.py hub(), origin/main of 14 Dec 2026), kept as text: test_speed_cache_728.py
+# runs it in the module's namespace and checks the new route answers byte for byte the same.
+
+async def hub(request: Request):
+    ctx = await _open(request)
+    plan = access.doc_plan(ctx)
+    docs = tree.doc_list()
+    async with request.app.state.store.pool.acquire() as conn:
+        src = Sources(conn)
+        counts = await counts_by_doc(conn)
+        visits = {r["doc_id"]: r["last_seen"] for r in await conn.fetch("SELECT doc_id, last_seen FROM doc_visit WHERE member_id = $1", ctx.user_id)} if ctx.user_id else {}
+        feed_all = await _changes(conn, [x["doc_id"] for x in tree.phase1()], None, 200)
+        for r in feed_all:
+            seen = visits.get(r["doc_id"])
+            r["new"] = bool(seen and date.fromisoformat(r["date"]) > seen.date())
+        feed = [r for r in feed_all if r["importance"] == 1]
+        cal = live.calendar(date.today(), await live.official_dates(conn, date.today()))
+        tiles = live.econ_tiles(await src.macro(), await src.flows())
+        mine: List[Dict[str, Any]] = []
+        followed = set()
+        if ctx.user_id:
+            followed = {r["doc_id"] for r in await conn.fetch("SELECT doc_id FROM doc_follow WHERE member_id = $1", ctx.user_id)}
+            rows = await conn.fetch(
+                """WITH s AS (SELECT DISTINCT upper(e->>'symbol') AS symbol, 'holding' AS how FROM user_state u,
+                                  jsonb_array_elements(CASE WHEN jsonb_typeof(u.portfolio->'holdings') = 'array' THEN u.portfolio->'holdings' ELSE '[]'::jsonb END) e
+                              WHERE u.user_id = $1 AND coalesce(e->>'symbol', '') <> ''
+                              UNION SELECT DISTINCT upper(x #>> '{}'), 'watchlist' FROM user_state u,
+                                  jsonb_array_elements(CASE WHEN jsonb_typeof(u.watchlist->'lists') = 'array' THEN u.watchlist->'lists' ELSE '[]'::jsonb END) l,
+                                  jsonb_array_elements(CASE WHEN jsonb_typeof(l->'symbols') = 'array' THEN l->'symbols' ELSE '[]'::jsonb END) x
+                              WHERE u.user_id = $1)
+                   SELECT s.symbol, s.how, k.sector, k.industry, k.basic_industry FROM s JOIN company_classification k ON k.symbol = s.symbol""", ctx.user_id)
+            by: Dict[str, Dict[str, Any]] = {}
+            for r in rows:
+                sid = _sub_id(dict(r))
+                near = _nearest(sid) if sid else None
+                if not near:
+                    continue
+                e = by.setdefault(near["doc_id"], {"doc_id": near["doc_id"], "name": near["name"], "to": _hub_to(near), "coming": _coming(near),
+                                                   "holdings": 0, "watchlist": 0,
+                                                   "state": live.state_for(near, src.b) or live.state_for(tree.by_id()[sid], src.b),
+                                                   "rotation": (live.rotation_point(tree.by_id()[sid], src.rot) or {}).get("corner"),
+                                                   "new": sum(1 for c in feed_all if c["doc_id"] == near["doc_id"] and c["new"])})
+                e["holdings" if r["how"] == "holding" else "watchlist"] += 1
+            mine = sorted(by.values(), key=lambda x: (-x["holdings"], -x["watchlist"], x["name"]))
+    econ = []
+    for g, ids in content.ECON_GROUPS:
+        econ.append({"group": g, "docs": [{"doc_id": i, "name": tree.by_id()[i]["name"], "to": _published(tree.by_id()[i]),
+                                           "freq": _freq(tree.by_id()[i].get("refresh") or ""), "synonyms": tree.by_id()[i].get("synonyms") or []} for i in ids]})
+    week = {r["doc"] for r in cal["rows"] if r.get("doc") and (date.fromisoformat(r["date"]) - date.today()).days < 7}
+    for g in econ:
+        for x in g["docs"]:
+            x["this_week"] = x["to"] in week
+    macros = []
+    for m in (x for x in docs if x["level"] == "macro"):
+        sectors = []
+        for s in (x for x in docs if x["level"] == "sector" and x["parent_id"] == m["doc_id"]):
+            inds = []
+            for i in (x for x in docs if x["level"] == "industry" and x["parent_id"] == s["doc_id"]):
+                subs = [{"doc_id": b["doc_id"], "name": b["name"], "to": _hub_to(b), "coming": _coming(b), "companies": counts.get(b["doc_id"], 0)}
+                        for b in docs if b["level"] == "sub" and b["parent_id"] == i["doc_id"]]
+                st = live.state_for(i, src.b)
+                inds.append({"doc_id": i["doc_id"], "name": i["name"], "to": _hub_to(i), "coming": _coming(i), "companies": counts.get(i["doc_id"], 0),
+                             "state": {"code": st["code"], "word": st["word"]} if st else None, "subs": subs})
+            sectors.append({"doc_id": s["doc_id"], "name": s["name"], "to": _hub_to(s), "coming": _coming(s), "industries": inds})
+        macros.append({"doc_id": m["doc_id"], "name": m["name"], "to": _hub_to(m), "coming": _coming(m), "companies": counts.get(m["doc_id"], 0), "sectors": sectors})
+    if plan == "plat":           # spec 9: doc_tree_by_state is sent to Platinum only
+        groups: Dict[str, List[Dict[str, Any]]] = {}
+        for m in macros:
+            for s in m["sectors"]:
+                for i in s["industries"]:
+                    if i["state"]:
+                        groups.setdefault(i["state"]["code"], []).append({"doc_id": i["doc_id"], "name": i["name"], "to": i["to"], "coming": i["coming"],
+                                                                         "sector": s["name"]})
+        moving = {"locked": False, "groups": [{"code": k, "word": live.PULSE_WORD.get(k, k), "industries": v} for k, v in groups.items()]}
+    else:
+        moving = {"locked": True, "opens_on": "Platinum", "line": "Every industry grouped by its Sector Pulse state."}
+    dates = [x for x in [((src.b or {}).get("date"))] + [t.get("date") for t in (tiles or {}).get("tiles", [])] if x]
+    as_of = live.data_date() or (max(dates) if dates else None)         # rework point 5: the same data date as every doc
+    fam = {"industries": sum(1 for x in docs if x["family"] == "A"), "economy": sum(1 for x in docs if x["family"] == "B"),
+           "indices": sum(1 for x in docs if x["family"] == "C"), "tools": sum(1 for x in docs if x["family"] == "D")}
+    # every address that opens a written doc (a single-child sub-industry opens its industry's), by family; "coming": published but not written yet
+    sector_pages = [x for x in tree.phase1() if x["family"] == "A"]
+    live_n = {"industries": sum(1 for x in sector_pages if not _coming(x)), "economy": sum(1 for x in tree.phase1() if x["family"] == "B"),
+              "indices": sum(1 for x in tree.phase1() if x["family"] == "C"), "tools": sum(1 for x in tree.phase1() if x["family"] == "D"),
+              "coming": sum(1 for x in sector_pages if _coming(x) and not x.get("canonical"))}
+    body = {
+        "plan": plan, "signed_in": bool(ctx.user_id), "ai_on": access.ai_on(ctx), "as_of": as_of, "families": fam, "published": live_n,
+        "for_you": {"signed_in": bool(ctx.user_id), "docs": mine[:8], "economy": [{"name": tree.by_id()[e]["name"], "to": _published(tree.by_id()[e])} for e in ("B03", "B05", "B24")],
+                    "followed": sorted(followed)},
+        "changes": feed_all[:60], "feed": feed[:8], "calendar": cal, "tiles": tiles, "tiles_lead": live.lead_for("econ_tiles", tiles, {"name": "India"}) if tiles else "",
+        "economy": econ, "macros": macros, "moving_now": moving,
+        "pulse_date": (src.b or {}).get("date"),
+        "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
+        "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D"],
+        "also": [{"name": "Glossary", "to": "/glossary"}, {"name": "F&O Academy", "to": "/learn/fno-academy"},
+                 {"name": "Market state", "to": tree.by_id()["B29"]["slug"]}, {"name": "Indian economy hub", "to": tree.by_id()["B01"]["slug"]},
+                 {"name": "Economic calendar", "to": tree.by_id()["B02"]["slug"]}],
+        "starters": ["What changed in the Indian economy this month?", "How does the repo rate reach bank shares?", "What does CPI inflation measure?"],
+        "disclaimer": DISCLAIMER,
+    }
+    return _json(body)
+
+

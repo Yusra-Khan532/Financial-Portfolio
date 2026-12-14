@@ -390,7 +390,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 await keep_lists_warm()
                 if store is None and os.environ.get("WARM_PATHS", "1") == "1":
                     try:
-                        await ready_mod.warm_paths(app, ready_mod.warm_host(settings.allowed_hosts))
+                        await ready_mod.warm_paths(app, ready_mod.warm_host(settings.allowed_hosts), ready_mod.warm_list(results_api.today_ist()))
                     except Exception:
                         logging.getLogger("finlit.api").exception("page warm-up failed")
             else:

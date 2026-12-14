@@ -144,6 +144,11 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
     finally:
         if own:
             await f.aclose()
+        # task #728: the filings are tagged and the presentations read (the board's two tables): the website's kept board is built again on the next
+        # visit (finlit/hotcache.py; never raises)
+        from ..hotcache import bump_version
+        from .board import VERSION
+        await bump_version(store, VERSION)
     try:                                   # task #267: then the calls and results, in the minutes the presentations left (their limits unchanged)
         from . import sources as SRC
         left = max(0.0, max_minutes - (time.monotonic() - started) / 60)
