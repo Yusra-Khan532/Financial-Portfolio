@@ -28,7 +28,7 @@ describe("task #528: News sentiments in Company 360", () => {
   it("Company 360 lists News sentiments: free, marked new, opening the page at /timeline, after Annual reports & presentations", () => {
     expect(company.tools.map((t) => t[1])).toEqual(["Company report", "FinLit Prism", "Annual reports & presentations", "News sentiments", "Compare companies", "Chart builder", "Correlation charts"]);
     expect([tool[2], tool[6], tool[7], tool[8]]).toEqual(["Free", "/timeline", "2026-11-29", false]);   // task #542: its added day, not a fixed "new" flag
-    expect(src("../App.tsx")).toContain('<Route path="timeline" element={<CompanyTimelinePage />} />');
+    expect(src("../App.tsx")).toContain('<Route path="timeline" element={<NewsSentimentsPage />} />');   // task #709: the V3 "Filing desk" page
     expect(src("../lib/nav.ts")).toMatch(/i\("\/timeline", "News sentiments"/);   // the same name the menu and the page use
   });
 

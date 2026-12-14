@@ -60,10 +60,13 @@ describe("task #542 item 31: a tab's count is a pill after a space", () => {
 });
 
 describe("task #542 items 32-33", () => {
-  it("item 32: Concall monitor shows a dash with the reason as its tooltip, not the sentence on every row", () => {
-    const s = src("./pages/ConcallMonitor.tsx");
-    expect(s).toContain('<span aria-hidden="true">—</span><span className="sr">{c.timeNote || "Time not stated in the filings"}</span>');
-    expect(s).not.toContain(': (c.timeNote || "Time not stated in the filings")}</span>');
+  // Task #714 (13 Dec 2026): the "Deck wall" design pack draws "Time not in filing" on each card on purpose (its DESIGN-SPEC, Deck card: "Meta ...
+  // 'SYMBOL · 4:00 pm IST', or 'Time not in filing' when the filing has no time"), short in place of the long sentence; the server's reason stays the tooltip.
+  it("item 32 (as the task #714 pack draws it): Concall monitor shows the short 'Time not in filing' with the server's reason as its tooltip, not the long sentence", () => {
+    const s = src("./concallMonitor/DeckWall.tsx");
+    expect(s).toContain('const when = c.time ? `${c.time} IST` : "Time not in filing";');
+    expect(s).toContain('title={c.time ? "IST, as the company\'s letter states it" : c.timeWhy}');
+    expect(s).not.toContain("Time not stated in the filings");
   });
   it("item 33: FinLit Prism says 'not a recommendation' once on the first screen (the header); the disclaimer stays", () => {
     expect(src("./pages/Prism.tsx")).toContain("meta={children ? undefined : PRISM_NOTE}");

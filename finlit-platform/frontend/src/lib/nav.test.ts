@@ -15,13 +15,13 @@ describe("site map", () => {
     expect(DASHBOARD.to).toBe("/dashboard");
     expect(names("mine")).toEqual(["All my investments", "Equity portfolio", "MF portfolio", "ETF portfolio", "Watchlists", "Alerts"]);   // founder, 25 Nov 2026: My baskets is on the Query builder page
     expect(names("find")).toEqual(["Stock screener", "Advanced stock screener", "Query builder", "Discover", "Superinvestor portfolios"]);   // task #283: the Basic stock screener is retired
-    // task #470: Company timeline holds the filings, news and sentiment that moved out of the report
-    expect(names("company")).toEqual(["Company report", "News sentiments", "FinLit Prism", "Profit and revenue forecasting", "Stress Lab", "Annual reports & presentations"]);
+    // task #470: Company timeline holds the filings, news and sentiment that moved out of the report; task #709: it moved to Results, IPO & news
+    expect(names("company")).toEqual(["Company report", "FinLit Prism", "Profit and revenue forecasting", "Stress Lab", "Annual reports & presentations"]);
     expect(names("compare")).toEqual(["Compare companies", "Chart builder", "Correlation charts"]);
     expect(names("calc")).toEqual(["P/E, EPS & PEG calculator", "DCF valuation calculator", "Reverse valuation", "SIP calculator", "Sharpe ratio calculator", "Sortino ratio calculator"]);   // tasks #439 and #474
     expect(names("sectors")).toEqual(["Sector Pulse", "Sector Rotation", "Sector and industry docs"]);   // task #553: moved from Markets & economy; task #640: the industry docs
     expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #317: Commodity prices is off the site; task #553: Markets today first; task #568: Global Desk sources; task #581: FinLit gauges after it; task #588: World markets before them
-    expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News Journal"]);   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
+    expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News sentiments", "News Journal"]);   // task #709: News sentiments right after News & filings   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
     expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs", "SIP Pulse"]);   // task #550
     expect(names("learn")).toEqual(["Sector and economy docs", "Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
     expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);

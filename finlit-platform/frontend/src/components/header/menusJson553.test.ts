@@ -19,6 +19,9 @@ const ROUTE: Record<string, string> = {
   "Insights & blog": "/blog",   // no address in the json ("no page yet: give it a URL or drop it"): /blog, always listed (founder, 6 Dec 2026)
 };
 /** Pages added to the site after the json was written, each by its own task: they are in the menus but not in the json (checked on their own below). */
+/** Task #709 (Chinmay Jain, 13 Dec 2026): News sentiments moved from Research's Analyse a company to Results & news (after News & filings); the json's
+ *  rows are compared without it on both sides, and its new place is checked on its own below. */
+const MOVED_709 = "News sentiments";
 const AFTER_JSON = new Set(["SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges", "Sector and industry docs", "Economy docs", "Sector and economy docs"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026); task #640 (10 Dec 2026)
 
 describe("task #553: the header menus are header-menus.json's", () => {
@@ -35,8 +38,9 @@ describe("task #553: the header menus are header-menus.json's", () => {
       const s = site(m.id);
       const flat = (cols: { title?: string; items: unknown[] }[][]) => cols.map((c) => c.map((g) => g.title || ""));
       expect(flat(s.cols), "group titles per column").toEqual(flat(m.cols));
-      m.cols.forEach((col, ci) => col.forEach((g, gi) => {
-        const sg = { ...s.cols[ci][gi], items: s.cols[ci][gi].items.filter((it) => !AFTER_JSON.has(it.label)) };
+      m.cols.forEach((col, ci) => col.forEach((g0, gi) => {
+        const g = { ...g0, items: g0.items.filter((it) => it.label !== MOVED_709) };
+        const sg = { ...s.cols[ci][gi], items: s.cols[ci][gi].items.filter((it) => !AFTER_JSON.has(it.label) && it.label !== MOVED_709) };
         expect(!!sg.highlight, g.title).toBe(g.highlight);
         expect(sg.badge, g.title).toBe(g.badge);
         expect(sg.items.map((it) => it.label), g.title).toEqual(g.items.map((it) => it.label));
@@ -50,6 +54,14 @@ describe("task #553: the header menus are header-menus.json's", () => {
       }));
     });
   }
+  it("task #709: News sentiments sits in Results & news right after News & filings, with the json's line and address, and no longer in Research", () => {
+    const row = J.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items).find((it) => it.label === MOVED_709)!;
+    const news = site("news").cols.flat().flatMap((g) => g.items);
+    expect(news.map((it) => it.label)).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News sentiments", "News Journal"]);
+    const it = news.find((x) => x.label === MOVED_709)!;
+    expect([it.to, it.sub]).toEqual([row.href, row.sub]);
+    expect(site("research").cols.flat().flatMap((g) => g.items).some((x) => x.label === MOVED_709)).toBe(false);
+  });
   it("task #550's SIP Pulse, added after the json, sits in MF & ETF after ETFs (so in the phone menu too), at /sip-pulse, New for 14 days from 6 Dec", () => {
     const mf = site("funds").cols.flat().flatMap((g) => g.items);
     expect(mf.map((it) => it.label)).toEqual(["Mutual funds", "Mutual fund screener", "Mutual Fund Score", "ETFs", "SIP Pulse"]);

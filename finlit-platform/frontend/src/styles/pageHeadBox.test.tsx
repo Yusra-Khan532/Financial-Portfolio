@@ -78,7 +78,7 @@ const LINES: [string, string][] = [
   ["pages/Alerts.tsx", "Be told in the app or browser when a stock meets your price, technical, ratio, score or news rule."],
   ["pages/Forum.tsx", "Discuss, ask and share what you find in Indian companies' filings."],
   ["pages/Ipo.tsx", "Current and recent issues and every IPO since 2020; the offer document is final."],   // task #329: one page, IPOs
-  ["pages/ConcallMonitor.tsx", "Earnings call investor presentations, AI summaries and upcoming result meets."],   // task #339
+  // pages/ConcallMonitor.tsx: task #714 (the "Deck wall" pack) replaced the header box with the pack's intro (live line, title, lead)
   ["pages/Macro.tsx", "Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."],
   ["pages/SectorPulse.tsx", "Which industries are below trend, bouncing back or rising together, as of the latest close."],
   ["pages/SectorRotation.tsx", "Which industries lead the market, which lag, and which are changing places over the months."],
@@ -175,7 +175,6 @@ describe("the one-line descriptions (founder, 22 Nov 2026)", () => {
       expect(t).toMatch(/useDocTitle\(TITLE, ((?:tw|rw)\()?DESC\)?\)/);     // rw(): Sector Rotation's own words for its two views (task #332)
       expect(t).toMatch(/desc(ription)?=\{((?:tw|rw)\()?HEAD_DESC\)?\}/);
     }
-    expect(read("pages/ConcallMonitor.tsx")).toContain('useDocTitle("Concall monitor", SUBTITLE)');
-    expect(read("pages/ConcallMonitor.tsx")).toContain("description={HEAD_DESC}");
+    expect(read("concallMonitor/ConcallMonitorPage.tsx")).toContain('useDocTitle("Concall monitor", SUBTITLE)');   // task #714: the pack's intro in place of the header box
   });
 });
