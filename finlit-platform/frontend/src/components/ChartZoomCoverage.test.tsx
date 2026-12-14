@@ -150,6 +150,7 @@ EXEMPT["components/world/Workspace.tsx"] = "not a chart: the 24 x 24 icons of th
 EXEMPT["components/filterbar/FilterBar.tsx"] = "not a chart: only the funnel icon of the shared filter bar's Filters button (task #656)";
 EXEMPT["components/filterbar/FbQuick.tsx"] = "not a chart: only the info icon of the quick screens' What are these? button (task #656)";
 EXEMPT["components/PageTour.tsx"] = "not a chart: only the play icon of the page tour's Take the tour button (task #656)";
+EXEMPT["components/results/v710b/IndustriesView710.tsx"] = "the Results page's Industries view (task #710, pack 03 §5): three short bars inside the open group's performance table, each with its figure written beside it, and the chevron icons of the group buttons; no enlarge arrow in the pack";
 EXEMPT["p1/season/charts.tsx"] = "Seasonality and cycles (task #621, pack 03): the month chart's every figure is in the year-by-year table under it and in its hover list, the cycle line's ranks are in the table above it; both draw at the box's real width so their 12px labels stay readable on a phone, and Phase 1 parts carry only p1 classes (the pack's own check), so no site enlarge arrow";
 EXEMPT["p1/hide/HideAmounts.tsx"] = "only the eye and eye-off icons of the Hide amounts switch and its bar (task #621, pack 04), no chart";
 EXEMPT["pages/WorldCalendar.tsx"] = "the small line (100 x 28) inside each world macro tile of the Global Desk calendar (task #582), with the latest figure, its source and as-of date written beside it; nothing to enlarge";

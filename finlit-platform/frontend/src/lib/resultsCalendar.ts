@@ -2,12 +2,14 @@
 // as each day's list), the four calendar tiles, the day picker and the week ahead. Pure helpers here; the page and its parts are in pages/Results.tsx and
 // components/results/pack/ResultsPack.tsx. Counts and words only; every figure is the server's. Never advice.
 import { useQuery } from "@tanstack/react-query";
-import { ApiError, apiGet } from "./api";
+import { ApiError, apiGet, apiSend } from "./api";
 import { addDays } from "./qresults";
 import { dayShort, sp, type Verdict, VERDICTS } from "./resultsPack";
 import { afterDot, capFirst } from "./dots";
 
-export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null };
+/** Task #710: each day also says how many companies have their figures in (`declared`), held the meeting but have no figures yet (`awaiting`) and
+ *  are still to come (`dueN`). Optional: an older server answer has `due` only (then a passed day counts as declared, see `dayCounts` in v710b). */
+export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null; declared?: number; awaiting?: number; dueN?: number };
 export type CalResp = { today: string; from: string; to: string; days: CalDayOut[]; meaning?: string };
 
 /** The calendar's days from `from` to `to`; `symbols` (the member's or visitor's own watchlist) keeps only those companies. */
@@ -27,6 +29,21 @@ export const useResultsCalendar = (from: string, to: string, symbols: string[] |
     // without a reload.
     refetchInterval: againOnError,
     queryFn: () => apiGet<CalResp>(`/api/results/calendar?from=${from}&to=${to}${only ? `&symbols=${encodeURIComponent(only)}` : ""}`, { signal: AbortSignal.timeout(WAIT_MS) }),
+  });
+};
+
+/** Task #710 (pack 05 C8): "Only my watchlist" without the member's companies in any address. POST /api/results/calendar with the range in the body and
+ *  either `scope` ("mine" = watchlist and holdings, "watchlist", read from the session on the server) or the visitor's own `symbols` (a visitor who is not
+ *  signed in keeps the watchlist in this browser). Same answer and the same waiting rules as useResultsCalendar. */
+export type CalScope = { scope: "mine" | "watchlist" | "portfolio" } | { symbols: string[] };
+export const calendarBody = (from: string, to: string, who: CalScope): { from: string; to: string; scope?: string; symbols?: string[] } =>
+  ("scope" in who ? { from, to, scope: who.scope } : { from, to, symbols: [...new Set(who.symbols)].sort() });
+export const useResultsCalendarMine = (from: string, to: string, who: CalScope, enabled = true) => {
+  const body = calendarBody(from, to, who);
+  return useQuery({
+    queryKey: ["results-calendar-mine", JSON.stringify(body)], staleTime: 60_000, retry: retryQuick, refetchInterval: againOnError,
+    enabled: enabled && !!from && !!to && !(body.symbols && !body.symbols.length),
+    queryFn: () => apiSend<CalResp>("POST", "/api/results/calendar", body, { timeoutMs: WAIT_MS }),
   });
 };
 
