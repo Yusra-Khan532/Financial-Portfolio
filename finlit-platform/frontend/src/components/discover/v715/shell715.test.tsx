@@ -164,17 +164,17 @@ describe("#715 What changed and Sectors", () => {
     const btn = screen.getAllByRole("button").find((b) => /^Open /.test(b.getAttribute("aria-label") ?? "") && /order/i.test(b.getAttribute("aria-label")!))!;
     expect(btn).toBeTruthy();
     fireEvent.click(btn);
-    expect(screen.getAllByRole("link", { name: /See all \d+ compan/ })[0].getAttribute("href")).toMatch(/^\/discover\/companies\?ev=order/);
+    expect(screen.getAllByRole("link", { name: /See all \d+ compan/ })[0].getAttribute("href")).toMatch(/^\/discover\/companies\?event=order/);
   });
   it("Sectors: macro sector cards, then the Sectors and Industries levels with links into All companies", async () => {
     await show("/discover/sectors");
     fireEvent.click(screen.getByRole("button", { name: "Open Industrials" }));
     const mp = document.querySelector('[data-d7-panel="macro"]') as HTMLElement;
-    expect(within(mp).getByRole("link", { name: /See all 3 companies/ }).getAttribute("href")).toBe("/discover/companies?mac=Industrials");
+    expect(within(mp).getByRole("link", { name: /See all 3 companies/ }).getAttribute("href")).toBe("/discover/companies?macro=Industrials");
     fireEvent.click(screen.getByRole("button", { name: /^Sectors/ }));
     expect(document.body.textContent).toContain("Where NSE places it");
     fireEvent.click(screen.getByRole("button", { name: /^Industries/ }));
     const ind = screen.getAllByRole("link", { name: "Aerospace & Defense" })[0];
-    expect(ind.getAttribute("href")).toBe("/discover/companies?ind=Aerospace+%26+Defense");
+    expect(ind.getAttribute("href")).toBe("/discover/companies?industry=Aerospace+%26+Defense");
   });
 });

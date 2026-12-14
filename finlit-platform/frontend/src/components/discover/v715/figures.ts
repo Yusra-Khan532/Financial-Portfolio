@@ -254,15 +254,15 @@ export function jump(q: string, figs: Pick<ThemeFig, "name" | "label" | "n">[], 
 
 // ------------------------------------------------------------------------------------------------ links into All companies (task #715 shell)
 export const COMPANIES = "/discover/companies";
-/** All companies with filters in its address: ?q=<SYMBOL>&open=<SYMBOL> for one company, ?theme=, ?sector=, ?mac=, ?ind=, ?ev= for a list. */
+/** All companies with filters in its address: ?q=<SYMBOL>&open=<SYMBOL> for one company, ?theme=, ?sector=, ?macro=, ?industry=, ?event= (the names AllCompanies715 reads) for a list. */
 export function companiesLink(p: { open?: string; theme?: string | null; sector?: string; mac?: string; ind?: string; ev?: string }): string {
   const sp = new URLSearchParams();
   if (p.open) { sp.set("q", p.open); sp.set("open", p.open); }
   if (p.theme) sp.set("theme", p.theme);
-  if (p.mac) sp.set("mac", p.mac);
+  if (p.mac) sp.set("macro", p.mac);
   if (p.sector) sp.set("sector", p.sector);
-  if (p.ind) sp.set("ind", p.ind);
-  if (p.ev) sp.set("ev", p.ev);
+  if (p.ind) sp.set("industry", p.ind);
+  if (p.ev) sp.set("event", p.ev);
   const s = sp.toString();
   return COMPANIES + (s ? "?" + s : "");
 }
