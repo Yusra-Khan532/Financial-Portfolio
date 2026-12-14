@@ -130,3 +130,11 @@ chart (Profit, Revenue) shows the reported years as a continuous solid line with
 "2 5", round caps) with hollow dots, and the range as a light band; a Yearly | Quarterly switch (quarterly: the last 12 quarters solid, the
 next 4 dotted); a table with estimate, range and "range checked on later results" per period; and "How accurate has this been" from `accuracy`.
 "Our model" and "Build your own growth model" stay exactly as they are, except that their estimate strokes become dotted (the owner's rule).
+
+## Company report (task #724, 14 Dec 2026)
+The company report's forecast card (Financials, `frontend/src/stock/ForecastCard.tsx`) reads this endpoint for the statement the section shows, for a
+plan the server answers (Platinum: the card asks only when `has("platinum")`, signed in, not the demo; a 403 leaves the card as it was). It shows the
+Forecast studio's "Our statistical model" for revenue, net profit and EPS 1, 3 or 5 years ahead, read through the studio's own `buildStudio` and
+`forecastStudio/reportCard.ts` (so every figure equals the studio's), with each point's range or `rangeReason`, the EPS rule (the estimate is net
+profit ÷ `eps.annual.shares`; its range is the profit range divided the same way, not tested on EPS), and a link to `/outlook/<SYMBOL>?model=stat`.
+Every other plan keeps the past-growth card of task #215 (no request).
