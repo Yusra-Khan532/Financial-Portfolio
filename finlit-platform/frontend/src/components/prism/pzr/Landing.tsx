@@ -51,7 +51,9 @@ export function StatementSwitch({ value, set, disabled }: { value: Statement; se
   );
 }
 
-export function Picker({ statement, big = false }: { statement: Statement; setStatement?: (s: Statement) => void; big?: boolean }) {
+/** `head` (task #726, change 19): the search in the report page's header box, with a shorter hint that fits it; its list and filter panel drop over
+ *  the page, capped at about nine rows and scrolling inside (styles/prism726.css). */
+export function Picker({ statement, big = false, head = false }: { statement: Statement; setStatement?: (s: Statement) => void; big?: boolean; head?: boolean }) {
   const nav = useNavigate();
   const sf = useIndexFilter();
   const [text, setText] = useState(""), [open, setOpen] = useState(false), [cur, setCur] = useState(0);
@@ -64,11 +66,11 @@ export function Picker({ statement, big = false }: { statement: Statement; setSt
   const go = (symbol: string) => { setText(""); setOpen(false); nav(`/prism/${encodeURIComponent(symbol)}${statement === "standalone" ? "?statement=standalone" : ""}`); };
   const submit = () => { const pick = hits[cur] ?? hits[0]; const typed = cleanSymbol(text); if (pick) go(pick.symbol); else if (typed) go(typed); };
   return (
-    <div className={"pzr-pick" + (big ? " big" : "")}>
+    <div className={"pzr-pick" + (big ? " big" : "") + (head ? " pzr-pick-head" : "")}>
       <div className="pm-search pzr-search sf-host">
         <Icon name="search" />
         <input ref={box} value={text} role="combobox" aria-expanded={open && hits.length > 0} aria-controls="pz-sug" aria-autocomplete="list" aria-label="Choose a company"
-          placeholder={narrow ? "Company name or symbol" : "Company name or symbol, for example TCS"} autoComplete="off" onChange={(e) => { setText(e.target.value); setOpen(true); setCur(0); }}
+          placeholder={head ? "Search a company, e.g. TCS" : narrow ? "Company name or symbol" : "Company name or symbol, for example TCS"} autoComplete="off" onChange={(e) => { setText(e.target.value); setOpen(true); setCur(0); }}
           onBlur={() => setTimeout(() => setOpen(false), 150)} onFocus={() => setOpen(true)}
           onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setCur((c) => Math.min(hits.length - 1, c + 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setCur((c) => Math.max(0, c - 1)); } else if (e.key === "Enter") { e.preventDefault(); submit(); } else if (e.key === "Escape") setOpen(false); }} />
         <SearchFilters variant="panel" className="sf-inline" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />

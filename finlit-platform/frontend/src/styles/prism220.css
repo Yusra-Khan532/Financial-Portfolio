@@ -46,25 +46,9 @@
 
 /* ===== 2.1 the disclaimer at the top was removed by task #634 (the report wrote it twice); it is once, in the foot (.pzr-disc) ===== */
 
-/* ===== 2.2 score card: layout B from 1,000 px; the ring above the parts when the financial-health side is under 670 px ===== */
-@media (min-width: 1000px) {
-  .pzr-cardtop .pcx-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); align-items: start; gap: 20px; }
-  .pzr-cardtop .pcx-body > .pcx-sec.tech .pcx-tp { grid-template-columns: minmax(0, 1fr); }
-  .pzr-cardtop .pcx-body > .pcx-sec.tech .pcx-tp > * + * { border-left: 0; border-top: 1px solid var(--border); }
-  .pzr-cardtop .pcx-body > .pcx-sec > .pcx-sh { grid-template-columns: auto minmax(0, 1fr); }
-  .pzr-cardtop .pcx-body > .pcx-sec > .pcx-sh > .pcx-note { grid-column: 1 / -1; }
-  .pzr-cardtop .pcx-body .pcx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pzr-cardtop .pcx-body .pcx-fb { grid-template-columns: 220px minmax(0, 1fr); gap: 20px 24px; }
-  .pzr-cardtop .pcx-sec.fund { container: pfund / inline-size; }
-}
-@container pfund (max-width: 670px) {
-  .pzr-cardtop .pcx-body .pcx-fb { grid-template-columns: minmax(0, 1fr); }
-  .pzr-cardtop .pcx-rc { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; align-items: center; justify-content: start; text-align: left; }
-  .pzr-cardtop .pcx-rc > .pcx-ring { grid-row: 1 / span 2; }
-  .pzr-cardtop .pcx-rc > .pcx-cap { align-self: end; justify-content: flex-start; }
-  .pzr-cardtop .pcx-rc > .pcx-bo { align-self: start; margin-top: 4px; }
-  .pzr-cardtop .pcx-ring { width: 168px; height: 168px; }
-}
+/* ===== 2.2 score card: task #726 (Prism report pack of 14 Dec 2026, change 12) lays it out like the company report's Prism card (the ring beside the
+   score bar, compact parts two by two, both technical views in one box): styles/prism726.css. Layout B (its own 1.65 : 1 columns, a 220 px ring
+   column and the narrow-box container rules) was removed with it. ===== */
 
 /* ===== 2.2 the data check line: "review notes below" is a link to 05 Notes ===== */
 .pzr-rep .pzc-link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
