@@ -16,6 +16,7 @@ stamped with that night's date (doc_section.as_of).
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections import Counter
 from datetime import date, datetime, time, timezone
@@ -103,7 +104,9 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
             d.get("phase"), status, page.get("title") or d["name"], content.eyebrow(d, "quick"), page.get("sub"), page.get("meta"),
             content.GROUP_OF.get(d["doc_id"]) or d.get("group"), d.get("refresh"), d.get("publisher"), d.get("classification_version"), stamp)
     counts = {"docs": len(docs), "sections": 0, "new_versions": 0, "held": 0, "changes": 0, "chunks": 0}
-    for doc_id, view, doc, issues in views():
+    # task #723 follow-up: sanitizing and checking the pack's 590 views is about 11 s of pure CPU; done in a worker thread, so the process that loads
+    # them (a new website container at start, or the nightly learn-docs job) keeps answering in the meantime instead of stalling for 11 s
+    for doc_id, view, doc, issues in await asyncio.to_thread(views):
         current = {r["section_key"]: r for r in await conn.fetch(
             "SELECT * FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view)}
         keys = []
