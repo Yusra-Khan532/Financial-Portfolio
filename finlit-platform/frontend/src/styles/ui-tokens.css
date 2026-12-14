@@ -389,6 +389,54 @@
 /* Task #659 (advanced-screener update): the colours of src/styles/adv659.css. The result verdict badge uses the Results page's colours
    (presets.json verdict colours, word for word); the others are the range check's red and the pillars' fold gold. */
 :root { --ui-a659-a12e26: #a12e26; --ui-a659-f2a0a6: #f2a0a6; --ui-a659-7a5b16: #7a5b16; --ui-a659-0c4f2b: #0c4f2b; --ui-a659-cdeeda: #cdeeda; --ui-a659-0f6b3a: #0f6b3a; --ui-a659-e1f2e7: #e1f2e7; --ui-a659-1c1a15: #1c1a15; --ui-a659-efe8d7: #efe8d7; --ui-a659-8a5200: #8a5200; --ui-a659-fcefd2: #fcefd2; --ui-a659-fbe4e4: #fbe4e4; --ui-a659-70111b: #70111b; --ui-a659-f8d0d2: #f8d0d2; --ui-a659-9fe3bb: #9fe3bb; --ui-a659-7fd8a6: #7fd8a6; --ui-a659-e9e1cf: #e9e1cf; --ui-a659-ffb3b9: #ffb3b9; --ui-a659-rgba1: rgba(46, 125, 87, .32); --ui-a659-rgba2: rgba(46, 125, 87, .2); --ui-a659-rgba3: rgba(233, 225, 207, .12); --ui-a659-rgba4: rgba(233, 185, 73, .16); --ui-a659-rgba5: rgba(217, 114, 124, .18); --ui-a659-rgba6: rgba(160, 30, 45, .3); --ui-a659-rgba7: rgba(0, 0, 0, .25); }
+/* Task #715 (Discover page pack of 13 Dec 2026, 03_colours_and_styles.md): the page's own colours, prefixed --ui-d715- so nothing else changes. Light
+   values are the pack's; the dark ones keep each role (card, line, text, link, up / down, stage, group heads) on FinLit's dark surfaces at 4.5:1 or more.
+   Used only by styles/discover715.css (.d715). The map tiles keep their colours in both themes (the tile is its own background). */
+:root, :root[data-theme="light"] {
+  --ui-d715-bg: #f5f0e4; --ui-d715-card: #fdfbf6; --ui-d715-edge: #cec1a4; --ui-d715-line: #ddd3bd; --ui-d715-line2: #ece5d4; --ui-d715-tabedge: #bcb093;
+  --ui-d715-panel: #faf6ec; --ui-d715-panel-edge: #7a5b16;
+  --ui-d715-ink: #1c1a15; --ui-d715-ink2: #5f584a; --ui-d715-mut: #6b6456; --ui-d715-link: #0e6471;
+  --ui-d715-go: #1f6b49; --ui-d715-go-ink: #ffffff; --ui-d715-sel: #1c1a15; --ui-d715-sel-ink: #f5f0e4;
+  --ui-d715-up: #1f6b49; --ui-d715-dn: #a12e26; --ui-d715-tup: #0f6b3a;
+  --ui-d715-s-op: #1f7a4d; --ui-d715-s-ex: #2f6f8f; --ui-d715-s-pl: #b98a2c; --ui-d715-s-mou: #8a5a9e; --ui-d715-s-ns: #ddd3bd; --ui-d715-track: #efe8d7;
+  --ui-d715-gold-bg: #fbf3dc; --ui-d715-gold-edge: #c9a24e; --ui-d715-gold-ink: #6b4e0e; --ui-d715-gnote-a: #fbf3dc; --ui-d715-gnote-edge: #e2cc8e;
+  --ui-d715-tabsel-a: #fbe08a; --ui-d715-tabsel-b: #eebd45; --ui-d715-tabsel-edge: #b8891f; --ui-d715-tabsel-ink: #2a1d02;
+  --ui-d715-act-bg: #fbf3dc; --ui-d715-act-edge: #e2cc8e;
+  --ui-d715-chip-bg: #fdfbf6; --ui-d715-chip-edge: #ddd3bd; --ui-d715-word-bg: #eef6f0; --ui-d715-word-edge: #c4dfcc; --ui-d715-word-ink: #1b5e3e;
+  --ui-d715-ev-ink: #7a5b16; --ui-d715-bar: #2f6f8f; --ui-d715-gbar: #7a5b16;
+  --ui-d715-g-co-bg: #e4f3e8; --ui-d715-g-co-ink: #1b7352; --ui-d715-g-co-top: #1baf7a; --ui-d715-g-co-line: #6db58c; --ui-d715-g-co-tint: rgba(27, 175, 122, .045);
+  --ui-d715-g-px-bg: #e9e7e1; --ui-d715-g-px-ink: #38342c; --ui-d715-g-px-top: #4a463b; --ui-d715-g-px-line: #8c8571; --ui-d715-g-px-tint: rgba(74, 70, 59, .045);
+  --ui-d715-g-rd-bg: rgba(42, 92, 154, .08); --ui-d715-g-rd-ink: #2a5c9a; --ui-d715-g-rd-top: #2a5c9a; --ui-d715-g-rd-line: #7e9fc9; --ui-d715-g-rd-tint: rgba(42, 92, 154, .045);
+  --ui-d715-g-ind-bg: #eeedf5; --ui-d715-g-ind-ink: #3f3a6b; --ui-d715-g-ind-top: #6a62a8; --ui-d715-g-ind-line: #9e98c8; --ui-d715-g-ind-tint: rgba(106, 98, 168, .05);
+  --ui-d715-g-plain-bg: #f5f0e3; --ui-d715-g-plain-ink: #4a463b; --ui-d715-mac-bg: #f7f3e9;
+  --ui-d715-rb-edge: rgba(42, 120, 214, .25); --ui-d715-rb: #2a78d6; --ui-d715-rb-ink: #ffffff;
+  --ui-d715-shadow: 0 22px 50px -20px rgba(0, 0, 0, .45); --ui-d715-scrim: rgba(28, 26, 21, .42); --ui-d715-hover-in: rgba(28, 26, 21, .45);
+  --ui-d715-ink-l: #ffffff; --ui-d715-ink-d: #1c1a15; --ui-d715-nofig: #efe8d7; --ui-d715-nofig-ink: #4a463b; --ui-d715-zero: #8f8673;
+  --ui-d715-h-n3: #d33c33; --ui-d715-h-n1: #f0b7ae; --ui-d715-h-0: #efe8d7; --ui-d715-h-p1: #b9dcc3; --ui-d715-h-p3: #206b2a;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-d715-bg: transparent; --ui-d715-card: #17201b; --ui-d715-edge: #34443a; --ui-d715-line: #2c3a31; --ui-d715-line2: #25312a; --ui-d715-tabedge: #3d4f44;
+  --ui-d715-panel: #1b2620; --ui-d715-panel-edge: #c9a24e;
+  --ui-d715-ink: #f3eee2; --ui-d715-ink2: #cfc8b8; --ui-d715-mut: #b2ab9c; --ui-d715-link: #7fcfd9;
+  --ui-d715-go: #2e8a5f; --ui-d715-go-ink: #ffffff; --ui-d715-sel: #f3eee2; --ui-d715-sel-ink: #121813;
+  --ui-d715-up: #7ed3a2; --ui-d715-dn: #f2a29a; --ui-d715-tup: #7ed3a2;
+  --ui-d715-s-op: #3fae76; --ui-d715-s-ex: #5aa2c6; --ui-d715-s-pl: #d9ab4c; --ui-d715-s-mou: #b384c6; --ui-d715-s-ns: #4f5c53; --ui-d715-track: #26322b;
+  --ui-d715-gold-bg: rgba(217, 185, 108, .14); --ui-d715-gold-edge: #a8873f; --ui-d715-gold-ink: #e8c46a; --ui-d715-gnote-a: rgba(217, 185, 108, .14); --ui-d715-gnote-edge: #6b5a2c;
+  --ui-d715-tabsel-a: #f3d272; --ui-d715-tabsel-b: #e3b23c; --ui-d715-tabsel-edge: #f5c84c; --ui-d715-tabsel-ink: #1a1405;
+  --ui-d715-act-bg: rgba(217, 185, 108, .12); --ui-d715-act-edge: #6b5a2c;
+  --ui-d715-chip-bg: #1d2822; --ui-d715-chip-edge: #34443a; --ui-d715-word-bg: rgba(95, 208, 154, .12); --ui-d715-word-edge: #2f5c45; --ui-d715-word-ink: #9fe0b8;
+  --ui-d715-ev-ink: #e3b55c; --ui-d715-bar: #5aa2c6; --ui-d715-gbar: #d9ab4c;
+  --ui-d715-g-co-bg: rgba(27, 175, 122, .16); --ui-d715-g-co-ink: #8fe0bb; --ui-d715-g-co-top: #1baf7a; --ui-d715-g-co-line: #3c8a64; --ui-d715-g-co-tint: rgba(27, 175, 122, .06);
+  --ui-d715-g-px-bg: rgba(255, 255, 255, .07); --ui-d715-g-px-ink: #e3ddcf; --ui-d715-g-px-top: #a49d8b; --ui-d715-g-px-line: #6f6a5c; --ui-d715-g-px-tint: rgba(255, 255, 255, .025);
+  --ui-d715-g-rd-bg: rgba(90, 140, 210, .16); --ui-d715-g-rd-ink: #a9c5ee; --ui-d715-g-rd-top: #5a8cd2; --ui-d715-g-rd-line: #4d6c99; --ui-d715-g-rd-tint: rgba(90, 140, 210, .06);
+  --ui-d715-g-ind-bg: rgba(140, 130, 220, .16); --ui-d715-g-ind-ink: #c5bff0; --ui-d715-g-ind-top: #8c82dc; --ui-d715-g-ind-line: #625c99; --ui-d715-g-ind-tint: rgba(140, 130, 220, .06);
+  --ui-d715-g-plain-bg: #1d2822; --ui-d715-g-plain-ink: #d6cfbf; --ui-d715-mac-bg: #1a241e;
+  --ui-d715-rb-edge: rgba(122, 176, 240, .4); --ui-d715-rb: #7ab0f0; --ui-d715-rb-ink: #0d1b15;
+  --ui-d715-shadow: 0 22px 50px -20px rgba(0, 0, 0, .8); --ui-d715-scrim: rgba(0, 0, 0, .6); --ui-d715-hover-in: rgba(255, 255, 255, .6);
+  --ui-d715-zero: #8a8473;
+}
+
 /* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
    Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

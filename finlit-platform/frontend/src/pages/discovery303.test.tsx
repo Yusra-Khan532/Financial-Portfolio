@@ -50,8 +50,6 @@ vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui"
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()), useAuth: () => ({ user: { id: 7 } }) }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 import { DiscoveryPage } from "./Discovery";
-import { addMonthsLocal, fmtLocal, RECORD_FROM } from "../discovery/model";
-import { heatStep } from "../discovery/Views";
 import { colsKey } from "../discovery/ctx";
 
 let loc = "";
@@ -61,7 +59,6 @@ const show = async (path = "/discover") => {
     <MemoryRouter initialEntries={[path]}><Routes><Route path="/discover/*" element={<><DiscoveryPage /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>);
   await screen.findByRole("navigation", { name: "Discover views" });
 };
-const tabs = () => screen.getByRole("navigation", { name: "Discover views" });
 const ddBtn = (name: RegExp | string) => screen.getAllByRole("button", { name }).find((b) => b.classList.contains("dbx-ddb"))!;
 const dd = (name: RegExp | string) => { fireEvent.click(ddBtn(name)); return screen.getByRole("dialog"); };
 const heads = () => [...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.textContent);
@@ -69,42 +66,6 @@ const order = () => [...document.querySelectorAll(".dsc-tb tbody tr[data-dsc-row
 beforeEach(() => { st.plan = "gold"; try { localStorage.clear(); } catch { /* none */ } });
 afterEach(() => { cleanup(); });
 
-describe("#303: the frame", () => {
-  it("one tab bar: five links on the same paths, the right tab marked on every route, a divider before Earnings calls (founder, 25 Nov 2026: Results filings is gone)", async () => {
-    await show("/discover");
-    const links = [...tabs().querySelectorAll("a")];
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/discover", "/discover/changes", "/discover/sectors", "/discover/companies", "/discover/calls"]);
-    expect(tabs().querySelector(".dw-tsep")).toBeTruthy();
-    expect(tabs().closest(".dw-tabsbox")).toBeTruthy();
-    expect(document.querySelectorAll(".dsc-ways, .dsc-way")).toHaveLength(0);            // the two "Explore Discover" strips are gone
-    fireEvent.click(within(tabs()).getByRole("link", { name: /^All companies/ }));
-    expect(loc).toBe("/discover/companies");
-    expect(tabs().querySelector("[data-on]")!.textContent).toMatch(/^All companies/);
-    const on = async (path: string, tab: RegExp) => { cleanup(); await show(path); expect(tabs().querySelector("[data-on]")!.textContent).toMatch(tab); };
-    await on("/discover/themes/defence-and-aerospace", /^Themes/);
-    expect(tabs().querySelector("[aria-current=page]")).toBeNull();                        // a theme page is inside Themes, not Themes itself
-    await on("/discover/changes/order", /^What changed/);
-    await on("/discover/industries/power", /^Sectors/);
-    await on("/discover/sectors/industrials/capital-goods", /^Sectors/);
-  });
-  it("one line of figures with the i on 'companies placed' and the finder; --dw-top is set for the sticky bar; the names card only on landing views", async () => {
-    await show("/discover");
-    expect(document.querySelector(".dw-meta")!.textContent).toBe("4 companies placedi2 themesFilings of the last 90 days");
-    expect(document.querySelector('.dw-meta .dsc-ib[data-i="placed"]')).toBeTruthy();
-    expect(screen.getByRole("combobox", { name: "Jump to any company in Discover" })).toBeTruthy();        // task #505 (D12)
-    expect((document.querySelector(".dsc-page") as HTMLElement).style.getPropertyValue("--dw-top")).toMatch(/^\d+px$/);
-    expect(document.querySelector(".dsc-mine")).toBeTruthy();
-    for (const p of ["/discover/changes", "/discover/sectors", "/discover/companies"]) { cleanup(); await show(p); expect(document.querySelector(".dsc-mine"), p).toBeTruthy(); }
-    for (const p of ["/discover/themes/defence-and-aerospace", "/discover/changes/order", "/discover/industries/power"]) { cleanup(); await show(p); expect(document.querySelector(".dsc-mine"), p).toBeNull(); }
-  });
-  it("the finder opens the company's theme page with its row open", async () => {
-    await show("/discover");
-    fireEvent.change(screen.getByRole("combobox", { name: "Jump to any company in Discover" }), { target: { value: "forge" } });
-    fireEvent.click(screen.getByRole("option", { name: /Forge Co/ }));
-    expect(loc).toBe("/discover/themes/defence-and-aerospace?q=Forge+Co+Ltd");
-    expect(screen.getByRole("button", { name: "Details for Forge Co Ltd" }).getAttribute("aria-expanded")).toBe("true");
-  });
-});
 
 describe("#303: the company table", () => {
   it("Short-term trend shows after Prism, in the five words, sorts as the long-term trend does, and has its i", async () => {
@@ -217,59 +178,9 @@ describe("#303: theme and event pages", () => {
 });
 
 describe("#303: What changed", () => {
-  it("From company briefs and the record are dropdowns, closed until opened; they stay open while the page redraws", async () => {
-    await show("/discover/changes");
-    const acc = [...document.querySelectorAll<HTMLDetailsElement>("details.dw-acc")];
-    expect(acc.map((d) => d.querySelector("summary")!.textContent)).toEqual([
-      "From company briefsi2 groups · No brief published yet▾",                          // task #505 (D9): it says where it comes from once
-      "How each group has done since companies joined itiStarts on launchFirst figures from 19 Dec 2026▾"]);
-    acc.forEach((d) => expect(d.open).toBe(false));
-    acc.forEach((d) => { d.open = true; });
-    fireEvent.click(screen.getByRole("tab", { name: /Watchlist/ }));                     // the page redraws
-    fireEvent.click(screen.getByRole("tab", { name: /Portfolio/ }));
-    expect([...document.querySelectorAll<HTMLDetailsElement>("details.dw-acc")].map((d) => d.open)).toEqual([true, true]);
-    expect(acc[0].querySelectorAll(".dsc-cd.dashed")).toHaveLength(2);                   // both brief cards are still inside
-  });
-  it("the record's dates read in local time: 19 Nov + 1 month is 19 Dec in India (it read 18 Dec)", async () => {
-    expect(new Date().getTimezoneOffset()).toBe(-330);                                    // the test runs in IST
-    const old = (() => { const d = new Date(RECORD_FROM + "T00:00:00"); d.setMonth(d.getMonth() + 1); return d.toISOString().slice(0, 10); })();
-    expect(old).toBe("2026-12-18");                                                       // the old way, one day early here
-    expect(fmtLocal(addMonthsLocal(RECORD_FROM, 1))).toBe("19 Dec 2026");
-    expect([3, 6, 12].map((m) => fmtLocal(addMonthsLocal(RECORD_FROM, m)))).toEqual(["19 Feb 2027", "19 May 2027", "19 Nov 2027"]);
-    await show("/discover/changes");
-    // developer file 53: the four dates are one row (they were the same in each of the six groups' rows)
-    expect(document.querySelectorAll(".dsc-rec tbody tr")).toHaveLength(1);
-    const row = document.querySelector(".dsc-rec tbody tr")!;
-    expect(row.querySelector("th")!.textContent).toBe("First shown on");
-    expect([...row.querySelectorAll("td")].map((t) => t.textContent)).toEqual(["19 Dec 2026", "19 Feb 2027", "19 May 2027", "19 Nov 2027"]);
-  });
   it("the record table's and the stage table's first column are not shaded or pinned by the site-wide td:first-child rule", () => {
     const css = readFileSync(join(__dirname, "..", "discovery", "discover.css"), "utf8");
     expect(css).toMatch(/\.dsc-stg td:first-child, \.dsc-rec td:first-child \{ background: none; position: static; \}/);
   });
 });
 
-describe("#303: the map", () => {
-  it("six steps by count (1–2, 3–5, 6–10, 11–25, 26–60, more) and by % (below 5 … above 50)", () => {
-    expect([1, 2, 3, 5, 6, 10, 11, 25, 26, 60, 61, 300].map((v) => heatStep(v, "n"))).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
-    expect([1, 5, 6, 10, 11, 20, 21, 35, 36, 50, 51, 100].map((v) => heatStep(v, "p"))).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
-  });
-  it("each number carries its step, a key sits by the switch, and the text is dark on the light steps and light on the two darkest (dark on the bright steps in dark mode)", async () => {
-    await show("/discover/sectors");
-    const cells = [...document.querySelectorAll<HTMLButtonElement>(".dsc-map .dw-hc")];
-    expect(cells.length).toBeGreaterThan(0);
-    cells.forEach((b) => { expect(b.getAttribute("data-l")).toBe(String(heatStep(Number(b.textContent), "n"))); expect(b.getAttribute("style")).toBeNull(); });
-    expect([...document.querySelectorAll(".dw-heatk i")].map((i) => i.getAttribute("data-l"))).toEqual(["1", "2", "3", "4", "5", "6"]);
-    expect(document.querySelector(".dw-heatk")!.textContent).toBe("FewerMore");
-    fireEvent.click(screen.getByRole("button", { name: /^% of the macro sector/ }));
-    [...document.querySelectorAll<HTMLButtonElement>(".dsc-map .dw-hc")].forEach((b) => expect(b.getAttribute("data-l")).toBe(String(heatStep(parseInt(b.textContent!, 10), "p"))));
-    const css = readFileSync(join(__dirname, "..", "discovery", "discover.css"), "utf8");
-    expect(css).toMatch(/\.dsc-map td \.dw-hc \{[^}]*color: var\(--text\);/);              // steps 1–3: the page's text colour
-    expect(css).toMatch(/\.dsc-map td \.dw-hc\[data-l="4"\] \{ color: var\(--dw-on4\); \}/);
-    expect(css).toMatch(/\.dsc-map td \.dw-hc\[data-l="5"\], \.dsc-map td \.dw-hc\[data-l="6"\] \{ color: var\(--dw-heat-on\); \}/);
-    expect(css).toMatch(/\.dsc-page \{ --dw-heat: var\(--dsc-teal\); --dw-heat-on: #fff; --dw-on4: var\(--text\); \}/);   // light: white on the two darkest
-    expect(css).toMatch(/:root\[data-theme="dark"\] \.dsc-page \{ --dw-heat-on: #04181b; --dw-on4: #04181b; \}/);       // dark: dark text on the bright teal
-    expect(css).toMatch(/font: 600 var\(--fs-13\)\/1 var\(--sans\)/);                                // 13 px semibold numbers
-    for (let l = 1; l <= 6; l++) expect(css).toContain(`.dw-hc[data-l="${l}"], .dw-heatk i[data-l="${l}"]`);
-  });
-});

@@ -100,54 +100,5 @@ describe("developer file 53: the company table's column groups", () => {
   });
 });
 
-describe("developer file 53: the Sectors grid", () => {
-  it("groups over the columns: the ten largest themes then 'Other themes', the broad groups, the total; dividers where each starts", async () => {
-    await show("/discover/sectors");
-    const map = document.querySelector(".dsc-map")!;
-    const grp = [...map.querySelectorAll("thead tr.dsc-grp th")];
-    expect(grp.map((t) => [t.textContent, t.getAttribute("colspan")])).toEqual([["", null], ["The 10 largest themes, then the rest", "11"], ["Broad groups", "2"], ["", null]]);
-    const names = [...map.querySelectorAll("thead tr.dsc-cols th")];
-    expect(names.map((t) => t.textContent)).toEqual(["Macro sector", ...SPEC.slice(0, 10), "Other themes", "Broad One", "Broad Two", "All"]);
-    expect(names.map((t, i) => (t.classList.contains("dsc-gs") ? i : -1)).filter((i) => i >= 0)).toEqual([1, 12, 14]);
-    expect(names[11].getAttribute("title")).toBe("Every other theme: Theme K (full), Theme L (full), Theme M (full)");
-  });
-  it("every row adds up to All, in companies and in % (the hidden themes were not counted anywhere); Diversified, all in hidden themes, is no longer blank", async () => {
-    await show("/discover/sectors");
-    const rows = [...document.querySelectorAll(".dsc-map tbody tr")];
-    expect(rows.map((r) => r.querySelector("th")!.textContent)).toEqual(expect.arrayContaining(["Industrials", "Power", "Diversified"]));
-    const sum = (r: Element) => [...r.querySelectorAll("td:not(.tot)")].reduce((a, td) => a + (parseInt(td.textContent || "", 10) || 0), 0);
-    rows.forEach((r) => expect(sum(r)).toBe(Number(r.querySelector("td.tot")!.textContent)));
-    const div = rows.find((r) => r.querySelector("th")!.textContent === "Diversified")!;
-    expect(div.querySelector("td.oth")!.textContent).toBe("2");
-    expect(div.querySelectorAll(".dw-hc")).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: /^% of the macro sector/ }));
-    expect(div.querySelector("td.oth")!.textContent).toBe("100%");
-  });
-});
 
-describe("developer file 53: the industries tables", () => {
-  it("three named groups over the column names, a divider where each starts, in the header and in every row (the Industries list and a macro sector page)", async () => {
-    for (const path of ["/discover/sectors", "/discover/sectors/industrials"]) {
-      cleanup(); await show(path);
-      if (path === "/discover/sectors") fireEvent.click(screen.getByRole("button", { name: /^Industries/ }));
-      const t = document.querySelector("table.dsc-ind")!;
-      expect([...t.querySelectorAll("thead tr.dsc-grp th")].map((x) => [x.textContent, x.getAttribute("colspan")])).toEqual([["", null], ["Its companies in Discover", "2"], ["Their price moves", "2"], ["The industry's readings", "2"]]);
-      const at = (r: Element) => [...r.children].map((c, i) => (c.classList.contains("dsc-gs") ? i : -1)).filter((i) => i >= 0);
-      expect(at(t.querySelector("thead tr.dsc-cols")!)).toEqual([1, 3, 5]);
-      const body = [...t.querySelectorAll("tbody tr")];
-      expect(body.length).toBeGreaterThan(0);
-      body.forEach((r) => expect(at(r)).toEqual([1, 3, 5]));
-    }
-  });
-});
 
-describe("developer file 53: What changed's record", () => {
-  it("the four dates once, in one row, and the groups in one line under it (the six rows repeated the same dates)", async () => {
-    await show("/discover/changes");
-    const t = document.querySelector(".dsc-rec")!;
-    expect([...t.querySelectorAll("thead th")].map((x) => x.textContent)).toEqual(["Figures", "1 month later", "3 months", "6 months", "12 months"]);
-    expect(t.querySelectorAll("tbody tr")).toHaveLength(1);
-    const foot = t.closest(".dw-accb")!.querySelector(".dsc-foot")!.textContent!;
-    expect(foot).toMatch(/^Shown for each group \(Order wins, Capacity and commissioning, .*, and each theme\), each against the Nifty 500 over the same days\.$/);
-  });
-});

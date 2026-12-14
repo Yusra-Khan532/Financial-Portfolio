@@ -75,6 +75,7 @@ describe("task #660 (SW-28): where it is used", () => {
       expect(s, f).not.toMatch(/<p className="fd-wnone">Loading[^<]*<\/p>/);           // no bare waiting line left
       expect(s, f).not.toContain("could not be loaded. Try again in a moment.");        // a failure offers Retry instead
     }
-    for (const f of ["MfPortfolio", "EtfPortfolio", "Discovery", "Superinvestors"]) expect(src(`pages/${f}.tsx`), f).toMatch(/<Waiting[ >]/);
+    for (const f of ["MfPortfolio", "EtfPortfolio", "Superinvestors"]) expect(src(`pages/${f}.tsx`), f).toMatch(/<Waiting[ >]/);
+    expect(src("components/discover/v715/Shell.tsx"), "Discover (task #715)").toMatch(/<Waiting[ >]/);
   });
 });
