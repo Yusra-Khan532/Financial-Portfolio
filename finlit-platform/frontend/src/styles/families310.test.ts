@@ -24,11 +24,13 @@ export { shapeFindings, rulesFor, NUMERIC_SHAPE };
 
 describe("family 1: company report and Prism (task #310 F, pages/01)", () => {
   const SHEETS = ["stock2", "report216", "report-polish", "prism", "prism-card", "prism-compare", "prism-report", "prism-showcase", "prism-technical", "prism220",
-    "outlook", "compare", "concall", "concall-compact", "company-brief", "dth", "dupont", "earnings", "earningscash", "earningsintel", "forecast215", "industry-card",
+    "outlook", "compare", "company-brief", "dth", "dupont", "earnings", "earningscash", "earningsintel", "forecast215", "industry-card",
     "plflags", "profitreality", "ratio-reading", "revenue-cash", "scoremoves", "filing-scores", "headerscore", "ownership", "what-changed", "macro-outlook",
     "news-filings", "preparing", "minibar", "insights", "score-ring", "chartsays", "chartzoom", "charthelp", "drawlayer", "droptile"].map((n) => `styles/${n}.css`);
   const CODE = ["stock/pack/stands.css", "stress/stresslab.css", "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/Sections4.tsx",
-    "stock/Hero.tsx", "pages/PremiumReport.tsx", "pages/Prism.tsx", "pages/Compare.tsx", "pages/Outlook.tsx", "pages/StressLab.tsx", "pages/Documents.tsx", "pages/ConcallMonitor.tsx"];
+    "stock/Hero.tsx", "pages/PremiumReport.tsx", "pages/Prism.tsx", "pages/Compare.tsx", "pages/Outlook.tsx", "pages/StressLab.tsx", "pages/Documents.tsx",
+    // task #714: the Concall monitor moved to its own folder (the "Deck wall" pack); its old sheets concall.css and concall-compact.css are gone
+    "concallMonitor/deckwall.css", "concallMonitor/ConcallMonitorPage.tsx", "concallMonitor/DeckWall.tsx", "concallMonitor/CallWindow.tsx", "concallMonitor/AiSummary.tsx"];
 
   it("the report, Prism, compare, forecast, Stress Lab, documents and concall sheets have no hand-typed corners, sizes or weights", () => {
     expect([...SHEETS, ...CODE].flatMap(shapeFindings)).toEqual([]);
@@ -50,7 +52,7 @@ describe("family 1: company report and Prism (task #310 F, pages/01)", () => {
 
   it("documents are small cards, the Concall Monitor has the tool width, and compare has no IBM Plex", () => {
     expect(read("pages/Documents.tsx")).toMatch(/className="card ui-card ui-card--sm doc-c"/);
-    expect(read("pages/ConcallMonitor.tsx")).toMatch(/className="page ccm p4 ui-page"/);
+    expect(read("concallMonitor/ConcallMonitorPage.tsx")).toMatch(/className="page ccm ui-page cdw"/);   // task #714: the tool width kept
     for (const r of rulesFor(read("styles/tools.css"), /\.radar \.r[lr]\b/)) expect(r).not.toMatch(/Plex/);
     expect(read("components/DrawLayer.tsx")).not.toMatch(/Plex/);
   });

@@ -40,7 +40,7 @@ describe("task #366: copy and rate AI answers", () => {
     const r = (f: string) => readFileSync(join(__dirname, "..", f), "utf8");
     expect(r("components/Assistant.tsx")).toContain('<AiFeedback surface="ask"');
     expect(r("stock/PrismAiSummary.tsx")).toContain('<AiFeedback surface="prism_summary"');
-    expect(r("pages/ConcallMonitor.tsx")).toContain('<AiFeedback surface="concall_summary"');
+    expect(r("concallMonitor/AiSummary.tsx")).toContain('<AiFeedback surface="concall_summary"');   // task #714: the summary moved into the call window
     expect(r("stock/CompanyBrief.tsx")).toContain('<AiFeedback surface="company_brief"');
   });
 });
