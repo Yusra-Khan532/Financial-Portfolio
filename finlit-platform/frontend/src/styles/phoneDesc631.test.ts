@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 const read = (f: string) => readFileSync(join(process.cwd(), "src", f), "utf8");
 // Task #709: /timeline left this list: News sentiments has no page header now; its title card is the V3 "Filing desk" pack's masthead.
 const HEADS: [string, string, string][] = [   // page, file, the header's line
-  ["/ipo and /deals", "pages/Ipo.tsx", "Current and recent issues and every IPO since 2020; the offer document is final."],
+  // /ipo and /deals: task #716 (the team's IPO dashboard pack) replaced the header box with the pack's breadcrumb and title, so there is no description line
   ["/funds/compare", "pages/FundHeadToHead.tsx", "Two funds of one category on returns, risk, consistency and cost, 1–10 years."],
   ["/learn/fno-academy", "pages/FnoAcademy.tsx", "Indian futures and options in ten modules, with rupee examples and quizzes."],
   ["/markets", "pages/MarketsToday.tsx", "Indices, sectors, FII and DII money, IPO, results and world markets, live."],

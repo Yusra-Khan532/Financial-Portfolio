@@ -50,7 +50,7 @@ describe("task #297: Add to Google Calendar", () => {
     expect(screen.getByRole("link", { name: /Add to Google Calendar/ }).getAttribute("href")).toMatch(/tok2/);
   });
   it("sits on the IPO calendar; the Results page has its own Add to calendar menu on the same feed (task #710)", () => {
-    expect(readFileSync(join(__dirname, "..", "pages", "Ipo.tsx"), "utf8")).toMatch(/actions=\{<CalendarSync \/>\}/);
+    expect(readFileSync(join(__dirname, "..", "ipoDashboard", "Toolbar.tsx"), "utf8")).toMatch(/<CalendarSync \/>/);   // task #716: in the IPO dashboard's meta line ("Add IPO dates to Google Calendar")
     expect(readFileSync(join(__dirname, "results", "v710", "Top.tsx"), "utf8")).toMatch(/\/api\/me\/calendar/);
   });
 });

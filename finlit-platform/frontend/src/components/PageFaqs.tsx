@@ -83,6 +83,8 @@ export function FaqPlan({ plan }: { plan?: string }) {
 /** Task #656 (team review, 12 Dec 2026): "On /funds, keep one collapsed "Questions about this page" line with an "All FAQs" link, the same pattern the
  *  Advanced stock screener uses": these pages fold their questions at every width, the line carries the link. */
 const FOLD_ALWAYS = new Set(["/funds"]);
+/** Task #716: the IPO dashboard (/ipo only, not an IPO report at /ipo/<id>) draws its questions in the pack's own FAQ card, so the layout does not repeat them. */
+const OWN_PLACE_EXACT = new Set(["/ipo"]);
 const OWN_PLACE = new Set(["/discover", "/dashboard", "/watchlist", "/glossary", "/etf-portfolio", "/holdings", "/mf-portfolio", "/my-investments", "/sharpe-ratio-calculator", "/sortino-ratio-calculator"]);   // task #487: the ratio calculators place their questions under their disclaimer, as a section of their section bar   // task #391 (file 41 v4, E2): All my investments places its own questions in the shared page bottom   // task #389 (file 40 v4, D3 / E1): the MF portfolio places its questions in the shared page bottom too   // task #388 (file 38, E1): the Equity portfolio places its questions in the shared page bottom (portfolio/shared/PageBottom)   // the ETF portfolio puts its questions above its disclaimer (task #136)
 /** `fold` (task #388, developer file 38 E1 / SHARED.md SP11, the shared portfolio page bottom): the folded form at every width, "Questions about this page · N"
  *  with Show ▾ / Hide ▴, its open state kept by the caller (closed on arrival). Only the count: no topic line. Implies `inline`. */
@@ -90,7 +92,7 @@ const OWN_PLACE = new Set(["/discover", "/dashboard", "/watchlist", "/glossary",
 export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { inline?: boolean; fold?: { open: boolean; onOpen: (open: boolean) => void }; faq?: PageFaq; allLink?: boolean }) {
   const { pathname, hash } = useLocation();
   // /glossary/<term> is placed by its page too; a Prism report (/prism/<SYMBOL>) places its questions inside its own container (task #220)
-  const placed = [...OWN_PLACE].some((r) => pathname === r || pathname.startsWith(r + "/")) || /^\/prism\/[^/]+/.test(pathname);
+  const placed = [...OWN_PLACE].some((r) => pathname === r || pathname.startsWith(r + "/")) || OWN_PLACE_EXACT.has(pathname) || /^\/prism\/[^/]+/.test(pathname);
   const found = own ?? (placed && !inline && !fold ? undefined : faqForPath(pathname));
   const model = usePlanModel();
   const faq = found && found.id === "company-report" ? { ...found, items: reportFaqFor(found.items, model) } : found;   // task #216: one score per screen

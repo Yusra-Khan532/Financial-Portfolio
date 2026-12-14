@@ -77,7 +77,7 @@ const LINES: [string, string][] = [
   ["pages/SipCalculator.tsx", "What a monthly investment could grow to, year by year, with goals, delay and tax."],
   ["pages/Alerts.tsx", "Be told in the app or browser when a stock meets your price, technical, ratio, score or news rule."],
   ["pages/Forum.tsx", "Discuss, ask and share what you find in Indian companies' filings."],
-  ["pages/Ipo.tsx", "Current and recent issues and every IPO since 2020; the offer document is final."],   // task #329: one page, IPOs
+  // pages/Ipo.tsx: task #716 (the team's IPO dashboard pack) replaced the header box with the pack's breadcrumb, title, filters and meta line
   // pages/ConcallMonitor.tsx: task #714 (the "Deck wall" pack) replaced the header box with the pack's intro (live line, title, lead)
   ["pages/Macro.tsx", "Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."],
   ["pages/SectorPulse.tsx", "Which industries are below trend, bouncing back or rising together, as of the latest close."],

@@ -44,7 +44,7 @@ const ZOOM = [
   "etf/EtfChart.tsx", "etf/Detail.tsx", "etf/Compare.tsx",
   // portfolio, dashboard, calculators, tools
   "pages/Portfolio.tsx", "holdings/HoldingsSection.tsx", "pages/SipCalculator.tsx", "pages/EpsCalculator.tsx", "pages/Dcf.tsx",
-  "pages/OptionChain.tsx", "pages/Ipo.tsx", "components/ipo/GmpRecord.tsx", "components/ipo/ReportCharts.tsx", "stock/own/OwnDeals.tsx", "components/AdvScatter.tsx", "components/TableZoom.tsx",
+  "pages/OptionChain.tsx", "components/ipo/GmpRecord.tsx", "components/ipo/ReportCharts.tsx", "stock/own/OwnDeals.tsx", "components/AdvScatter.tsx", "components/TableZoom.tsx",
 ];
 
 /** Charts that already had their own enlarge arrow before the shared one: the file must still carry it. */
@@ -65,6 +65,7 @@ const EXEMPT: Record<string, string> = {
   "components/AskChatMenu.tsx": "only the pin mark on a pinned FinLit AI chat (owner, 25 Nov 2026); no data",
   "components/mobile/MobileApp.tsx": "icons only: the Menu sheet's close mark and the Tools button's plus (docs/MOBILE-APP.md)",
   "portfolio/kit/AddBox.tsx": "the add box's magnifier icon (task #276); no data",
+  "ipoDashboard/parts.tsx": "icons only: the IPO dashboard's search, clock, calendar, info, star, close and arrow marks (task #716, the team's pack); its listing-day bars and timeline are drawn with boxes, every figure is in the table beside them",
   "pages/IpoHistory.tsx": "only the toolbar's icons on All IPOs (task #308): magnifier, chevrons, More filters, ×, tick; no data",
   "superinvestors/Follow.tsx": "the bell icon of the Follow button (task #289); no data",
   "mf/FundTable.tsx": "the wishlist star beside each scheme (task #375); the table itself enlarges with its card's own arrow; no chart",
