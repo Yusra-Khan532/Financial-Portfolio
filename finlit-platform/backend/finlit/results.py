@@ -68,11 +68,63 @@ NUMERIC_SORTS = {"revenueYoY": "revenueYoY", "profitYoY": "profitYoY", "marginCh
                  "below52": "below52", "belowAth": "belowAth",
                  # task #224 (results pack of 18 Nov, A1): every column of the Companies table sorts by its heading
                  "revenueQoQ": "revenueQoQ", "operatingProfit": "operatingProfit", "opYoY": "opYoY", "opQoQ": "opQoQ", "opm": "opm",
-                 "profitQoQ": "profitQoQ", "npm": "npm", "eps": "eps", "verdict": "verdictRank"}
-# Verdict words sort by rank, not alphabetically (A1): the higher the better reading against the industry.
-VERDICT_RANK = {"Strong": 5, "Good": 4, "Mixed": 3, "Weak": 2, "Poor": 1}
+                 "profitQoQ": "profitQoQ", "npm": "npm", "eps": "eps", "verdict": "verdictRank",
+                 "price": "price"}
+# Verdict words sort by rank, not alphabetically (A1): the higher the better reading against the industry. Task #710 (pack 04 §4): Strong 6 ... Loss 1.
+VERDICT_RANK = {"Strong": 6, "Good": 5, "In line": 4, "Weak": 3, "Poor": 2, "Loss": 1}
 TEXT_SORTS = {"company": "symbol"}   # words: ascending is A to Z
 SORTS = {"date", "marketCap", *NUMERIC_SORTS, *TEXT_SORTS}
+# Task #710 (pack 04 §1, §4; live bug C11): a margin beyond +-100% is "n.m." (revenue too small) and a growth beyond +-999% is shown as ">+999%"; both sort
+# last in either direction, with the companies that have no figure. The figure itself is still sent (the cell shows the capped text).
+MARGIN_NM = 100.0
+GROWTH_CAP = 999.0
+_MARGIN_KEYS = {"npm", "opm"}
+_GROWTH_KEYS = {"revenueYoY", "profitYoY", "revenueQoQ", "profitQoQ", "opYoY", "opQoQ"}
+# Task #710 (live bug C2): the 12 NSE macro sectors. The Sector list showed " Commodities", "Industrials " (stray spaces), "Auto Components", "Industries" and
+# "Telecom - Cellular & Fixed line services": a company's stored sector is trimmed, else its NSE classification's macro sector is used, else a known alias.
+MACRO_SECTORS = ("Commodities", "Consumer Discretionary", "Diversified", "Energy", "Fast Moving Consumer Goods", "Financial Services", "Healthcare", "Industrials",
+                 "Information Technology", "Services", "Telecommunication", "Utilities")
+_MACRO_BY_LOWER = {m.lower(): m for m in MACRO_SECTORS}
+SECTOR_ALIASES = {"auto components": "Consumer Discretionary", "automobile and auto components": "Consumer Discretionary", "fmcg": "Fast Moving Consumer Goods",
+                  "telecom - cellular & fixed line services": "Telecommunication", "telecommunications": "Telecommunication", "it": "Information Technology",
+                  "financials": "Financial Services", "finance": "Financial Services", "health care": "Healthcare", "industries": "Industrials", "industrial": "Industrials"}
+
+
+def clean_sector(raw: Optional[str], cls: Optional[dict] = None) -> Optional[str]:
+    """One of the 12 NSE macro sectors, or None. `cls`: the company's stored NSE classification (store.classifications)."""
+    for v in (raw, (cls or {}).get("macro_sector")):
+        t = re.sub(r"\s+", " ", str(v or "")).strip().lower()
+        if t in _MACRO_BY_LOWER:
+            return _MACRO_BY_LOWER[t]
+    for v in (raw, (cls or {}).get("macro_sector")):
+        t = re.sub(r"\s+", " ", str(v or "")).strip().lower()
+        if t in SECTOR_ALIASES:
+            return SECTOR_ALIASES[t]
+    return None
+
+
+def not_judged_why(r: dict) -> Optional[str]:
+    """Task #710 (pack 04 §3; live bug C10): why a company with figures has no result label. None when it has a label or no figures."""
+    if r.get("verdict") or not r.get("hasNumbers"):
+        return None
+    if r.get("revenueYoY") is None and r.get("profitYoY") is None:
+        return "No year-ago figures"
+    if r.get("profitYoY") is None:
+        return "No year-ago profit"
+    if r.get("revenueYoY") is None:
+        return "No year-ago revenue"
+    return "Too few companies in its industry yet"
+
+
+def sorts_last(key: str, v: Any) -> bool:
+    """A value that is not comparable: no figure, an n.m. margin or a growth beyond +-999%."""
+    if v is None:
+        return True
+    if key in _MARGIN_KEYS:
+        return abs(v) > MARGIN_NM
+    if key in _GROWTH_KEYS:
+        return abs(v) > GROWTH_CAP
+    return False
 # every figure a row carries that Basic must not see
 FIGURES = ("verdict", "checks", "revenue", "revenueYoY", "revenueQoQ", "operatingProfit", "opYoY", "opQoQ", "opYoYWhy", "opQoQWhy", "opm", "netProfit", "profitYoY", "profitQoQ", "npm", "npmChange", "eps", "gap")
 # the price-position figures every row carries (Silver and Gold see them; Basic gets empty cells)
@@ -477,7 +529,11 @@ async def _build(store, e: date, decls: Dict[str, Decl], today: date) -> Entry:
         classes = await store.classifications([r["symbol"] for r in rows])
     except Exception:   # nosec B110 - the rows' own field is placed by the same rules instead
         classes = {}
+    for r in rows:   # task #710 (live bug C2): the clean list of 12 NSE macro sectors, before the verdicts read the sector
+        r["sector"] = clean_sector(r.get("sector"), classes.get(str(r["symbol"]).upper()))
     add_verdicts(rows, classes)   # each company against the typical company of its NSE industry this quarter (final pages pack, boards 10 and 11)
+    for r in rows:
+        r["notJudgedWhy"] = not_judged_why(r)
     counts: Dict[str, int] = {}
     for r in rows:
         if r["sector"]:
@@ -651,9 +707,13 @@ def select(rows: List[dict], *, q: str = "", sector: str = "", industry: str = "
     key = NUMERIC_SORTS[sort]
     if key == "verdictRank":
         out = [{**r, "verdictRank": VERDICT_RANK.get(r.get("verdict") or "")} for r in out]
-    known = [r for r in out if r.get(key) is not None]
-    rest = [r for r in out if r.get(key) is None]   # no figure: always last
-    return sorted(known, key=lambda r: (r[key], r["date"]), reverse=desc) + sorted(rest, key=lambda r: (r["date"], mcap(r)), reverse=True)
+    # Task #710 (pack 04 §4): no figure, "figures not out yet", n.m. margins and growth beyond +-999% always last, in either direction; ties: the larger
+    # market value first (then the symbol, so the order never wobbles).
+    known = [r for r in out if not sorts_last(key, r.get(key))]
+    rest = [r for r in out if sorts_last(key, r.get(key))]
+    known = sorted(known, key=lambda r: (-mcap(r), r["symbol"]))
+    known = sorted(known, key=lambda r: r[key], reverse=desc)   # stable: equal figures keep the market-value order
+    return known + sorted(rest, key=lambda r: (-mcap(r), r["symbol"]))
 
 
 # ------------------------------------------------------------------ growth filters (QoQ / YoY thresholds)
@@ -883,6 +943,23 @@ def distribution(rows: List[dict]) -> Dict[str, Any]:
     return {"total": len(rows), "sectors": sectors, "caps": [c for c in caps if c["n"]]}
 
 
+def cap_facets(rows: List[dict], today: date) -> List[Dict[str, Any]]:
+    """Task #710 (live bug C1; pack 04 §8): every size's count in one answer (the page fired 8 `limit=1` calls and showed the total for every size), with how
+    many of them have declared. Names and counts only: free for every plan."""
+    out = []
+    for name in (*CAP_ORDER, "Not classified"):
+        mine = [r for r in rows if (r.get("cap") if r.get("cap") in CAP_ORDER else "Not classified") == name]
+        if mine or name != "Not classified":
+            out.append({"name": name, "n": len(mine), "declared": sum(1 for r in mine if r["status"] != "due")})
+    return out
+
+
+def status_facets(rows: List[dict]) -> Dict[str, int]:
+    """Task #710 (pack 04 §3): Figures in / Figures not out yet / Due. "missing" (our figures moved on to a later quarter) counts as not out."""
+    return {"in": sum(1 for r in rows if r["status"] == "declared"), "notOut": sum(1 for r in rows if r["status"] in ("awaiting", "missing")),
+            "due": sum(1 for r in rows if r["status"] == "due")}
+
+
 async def _symbols_of(request: Request, ctx, scope: str) -> Optional[set]:
     if scope == "all":
         return None
@@ -893,9 +970,13 @@ async def _symbols_of(request: Request, ctx, scope: str) -> Optional[set]:
     if not row:
         return set()
     parse = lambda v: (json.loads(v) if isinstance(v, str) else v) or {}   # noqa: E731
+    watched = {str(s).upper() for lst in parse(row["watchlist"]).get("lists") or [] for s in lst.get("symbols") or []}
+    held = {str(h.get("symbol", "")).upper() for h in parse(row["portfolio"]).get("holdings") or []}
     if scope == "watchlist":
-        return {str(s).upper() for lst in parse(row["watchlist"]).get("lists") or [] for s in lst.get("symbols") or []}
-    return {str(h.get("symbol", "")).upper() for h in parse(row["portfolio"]).get("holdings") or []}
+        return watched
+    if scope == "mine":   # task #710 (live bug C8): what the member holds or follows, read here from the session instead of a list in the address
+        return watched | held
+    return held
 
 
 def parse_range(on: str, frm: str, to: str, today: date, future: bool = False) -> Optional[Tuple[date, date]]:
@@ -1020,6 +1101,10 @@ def by_verdict(rows: List[dict], verdict: str, silver: bool):
     if verdict and not silver:
         raise fail(403, "plan_required", "Filtering by verdict is part of every paid plan.", plan="silver")
     counts = verdict_counts(rows) if silver else None
+    if counts is not None:   # task #710 (pack 01 §4): the Result drop-down's "Not judged" (no label: no year-ago figures, or figures not out yet), so the counts add up
+        counts["Not judged"] = len(rows) - sum(counts.values())
+    if verdict == "Not judged":
+        return [r for r in rows if not r.get("verdict")], counts
     return ([r for r in rows if r.get("verdict") == verdict] if verdict else rows), counts
 
 
@@ -1035,7 +1120,7 @@ async def quarter_results(request: Request, quarter: str = Query("", max_length=
                           offset: int = Query(0, ge=0, le=20000), limit: int = Query(PAGE, ge=1, le=100),
                           on: str = Query("", alias="date", max_length=10), from_: str = Query("", alias="from", max_length=10), to: str = Query("", max_length=10),
                           growth: GrowthSpec = Depends(growth_params), price: PriceSpec = Depends(price_params),
-                          verdict: str = Query("", pattern="^(Strong|Good|In line|Weak|Poor|Loss)?$")):
+                          verdict: str = Query("", pattern="^(Strong|Good|In line|Weak|Poor|Loss|Not judged)?$")):
     """One quarter's results, newest declaration first. Without `quarter` the latest quarter with declarations is used."""
     if sort not in SORTS:
         raise fail(400, "bad_request", "Unknown sort.")
@@ -1061,7 +1146,8 @@ async def quarter_results(request: Request, quarter: str = Query("", max_length=
     idx_counts = {c: sum(1 for r in entry.rows if c in r["indices"]) for c in INDEX_FLAGS}
     return _dump({"plan": plan, "locked": not silver, "today": today.isoformat(), "quarter": entry.quarter, "quarters": quarters, "total": len(rows), "offset": offset, "limit": limit,
                   "summary": summary, "totals": totals, "rows": out_rows, "days": [{"date": d, "n": n} for d, n in sorted(per_day.items(), reverse=True)], "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(entry.loaded)),
-                  "facets": {"sectors": [{"name": n, "n": c} for n, c in entry.sectors], "indices": [{"code": c, "n": n} for c, n in idx_counts.items()]},
+                  "facets": {"sectors": [{"name": n, "n": c} for n, c in entry.sectors], "indices": [{"code": c, "n": n} for c, n in idx_counts.items()],
+                             "caps": cap_facets(entry.rows, today), "statuses": status_facets(entry.rows)},
                   "dates": dates, "dateMeaning": DATE_MEANING, "gapFlag": GAP_FLAG, "growth": gsum, "price": psum, "priceStrip": price_strip(rows) if silver else None, "distribution": distribution(rows),
                   "verdictCounts": vcounts,
                   "industries": industries(entry.rows) if silver else [{k: v for k, v in x.items() if k in ("name", "companies", "declared")} for x in industries(entry.rows)],
@@ -1075,7 +1161,7 @@ async def quarter_export(request: Request, quarter: str = Query("", max_length=7
                          status: str = Query("", pattern="^(declared|awaiting|due|missing)?$"), sort: str = Query("date", max_length=20), dir: str = Query("desc", pattern="^(asc|desc)$"),
                          on: str = Query("", alias="date", max_length=10), from_: str = Query("", alias="from", max_length=10), to: str = Query("", max_length=10),
                          growth: GrowthSpec = Depends(growth_params), price: PriceSpec = Depends(price_params),
-                         verdict: str = Query("", pattern="^(Strong|Good|In line|Weak|Poor|Loss)?$")):
+                         verdict: str = Query("", pattern="^(Strong|Good|In line|Weak|Poor|Loss|Not judged)?$")):
     """The same rows without paging, as JSON the website turns into a CSV (Silver and Gold)."""
     if sort not in SORTS:
         raise fail(400, "bad_request", "Unknown sort.")
@@ -1118,15 +1204,43 @@ def calendar_days(decls: Dict[str, Dict[str, Decl]], entries: Dict[str, "Entry"]
         if not rows:
             continue
         big = sorted(rows, key=lambda r: (-(r["marketCap"] if r["marketCap"] is not None else -1.0), r["symbol"]))[:3]
-        out.append({"date": iso, "n": len(rows), "names": [day_label(r) for r in big], "due": day > today, "quarter": qk})
+        # Task #710 (pack 04 §6): the day's state: figures in (green), meeting held but figures not out (amber), meeting ahead (blue)
+        fut = day > today
+        declared = 0 if fut else sum(1 for r in rows if r["status"] == "declared")
+        out.append({"date": iso, "n": len(rows), "names": [day_label(r) for r in big], "due": fut, "quarter": qk,
+                    "declared": declared, "awaiting": 0 if fut else len(rows) - declared, "dueN": len(rows) if fut else 0})
     return out
 
 
 @router.get("/calendar")
 async def results_calendar(request: Request, from_: str = Query(..., alias="from", max_length=10), to: str = Query(..., max_length=10),
-                           scope: str = Query("all", pattern="^(all|watchlist|portfolio)$"), symbols: str = Query("", max_length=4000)):
+                           scope: str = Query("all", pattern="^(all|watchlist|portfolio|mine)$"), symbols: str = Query("", max_length=4000)):
     """The Results calendar's days (task #193): per day the number of companies, the three biggest and whether it is still to come. Counts and names are
     open to every plan; figures are not part of this answer. The same rows as the day's list, so the calendar and the list never disagree."""
+    return await _calendar(request, from_, to, scope, symbols)
+
+
+@router.post("/calendar")
+async def results_calendar_post(request: Request) -> Response:
+    """Task #710 (live bug C8): the same answer, with the member's own list in the body, so holdings never go into an address (server and CDN logs).
+    Body: {"from": "YYYY-MM-DD", "to": "YYYY-MM-DD", "scope": "all|watchlist|portfolio|mine", "symbols": ["TCS", "531997", ...]}."""
+    try:
+        body = await request.json()
+    except ValueError:
+        body = None
+    if not isinstance(body, dict):
+        raise fail(400, "bad_request", "Send a JSON object with from, to and symbols.")
+    frm, to, scope, syms = body.get("from"), body.get("to"), body.get("scope") or "all", body.get("symbols") or []
+    if not (isinstance(frm, str) and DATE_RE.match(frm) and isinstance(to, str) and DATE_RE.match(to)):
+        raise fail(400, "bad_request", "from and to are dates like 2026-12-01.")
+    if scope not in ("all", "watchlist", "portfolio", "mine"):
+        raise fail(400, "bad_request", "Unknown scope.")
+    if not isinstance(syms, list) or len(syms) > 500 or not all(isinstance(x, str) for x in syms):
+        raise fail(400, "bad_request", "symbols is a list of up to 500 NSE symbols or BSE codes.")
+    return await _calendar(request, frm, to, scope, ",".join(syms))
+
+
+async def _calendar(request: Request, from_: str, to: str, scope: str, symbols: str) -> Response:
     ctx = await current(request)
     today = today_ist()
     lo, hi = parse_range("", from_, to, today, future=True) or (today, today)
