@@ -211,6 +211,18 @@ export const incomeNote = (group: string): string | null =>
   : group === "INSURANCE" ? "For insurers the model's sales line is net premium earned." : null;
 export const statementWord = (s?: string | null) => (s === "standalone" ? "Standalone" : "Consolidated");
 export const score1 = (v: number | null | undefined) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(v, 1));
+/** Task #726 (Prism report pack of 14 Dec 2026, change 2): a part score (Growth & Profitability, Valuation, Quality, Risk) as a whole number, the same
+ *  everywhere on the report (the score card, the Every factor tabs and headings); only the Prism score itself keeps its one decimal (score1). */
+export const partWhole = (v: number | null | undefined) => (v == null || Number.isNaN(v) ? "—" : (Math.round(v) < 0 ? MINUS : "") + String(Math.abs(Math.round(v))));
+/** Task #726 (change 3): on the report the data provider is named one way, "the data provider", whatever name the calculation's own text carries
+ *  ("Source: Upstox.", "FinEdge's list"). Only the words change; the admins' loader record keeps its text as recorded. */
+export function providerWords(text: string): string {
+  return text
+    .replace(/\b(?:FinEdge|Upstox)'s\b/g, "the data provider's")
+    .replace(/\b(?:FinEdge|Upstox) (comparisons?|benchmarks?|ratios?|figures?|data)\b/g, "the data provider's $1")
+    .replace(/\b(?:FinEdge|Upstox)\b/g, "the data provider")
+    .replace(/(^|[.!?]\s+)the data provider/g, (_m, a: string) => a + "The data provider");
+}
 /** Task #311 (developer file 21, Prism page row 1): "How it works" in plain words, with the member's own daily allowance when the plan has one. */
 export function howPrismWorks(perDay: number | null | undefined): string {
   return `Choose a company to open its rating. A new rating can take up to half a minute.${perDay ? ` You can open ${perDay} a day.` : ""}`;

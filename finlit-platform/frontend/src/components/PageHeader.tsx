@@ -29,7 +29,8 @@ export type PhLearn = { to?: string; onClick?: () => void; label?: string };
 export type PageHeaderProps = {
   plan?: PhPlan; title: ReactNode; description?: ReactNode; eyebrow?: ReactNode;
   stats?: PhStat[]; links?: PhLink[]; learn?: boolean | PhLearn; art?: PhArtKind;
-  back?: ReactNode; meta?: ReactNode; actions?: ReactNode; /** task #345: buttons placed before the quick links (the page's first actions) */ lead?: ReactNode; children?: ReactNode; titleAside?: ReactNode; wrap?: boolean; className?: string; id?: string; titleVariant?: "tool" | "read";
+  back?: ReactNode; meta?: ReactNode; actions?: ReactNode; /** task #345: buttons placed before the quick links (the page's first actions) */ lead?: ReactNode; children?: ReactNode; titleAside?: ReactNode;
+  /** task #726 (Prism report): a box for the empty right side of the header (the company search); the page's own stylesheet places it */ aside?: ReactNode; wrap?: boolean; className?: string; id?: string; titleVariant?: "tool" | "read";
 };
 
 const PLAN: Record<string, { n: string; ic: string; cls: string }> = {
@@ -43,7 +44,7 @@ function HLink({ to, className, children }: { to: string; className: string; chi
   return useInRouterContext() ? <Link to={to} className={className}>{children}</Link> : <a href={to} className={className}>{children}</a>;
 }
 
-export function PageHeader({ plan, title, description, eyebrow, stats, links, learn = true, art, back, meta, actions, lead, children, titleAside, wrap, className = "", id, titleVariant = "tool" }: PageHeaderProps) {
+export function PageHeader({ plan, title, description, eyebrow, stats, links, learn = true, art, back, meta, actions, lead, children, titleAside, aside, wrap, className = "", id, titleVariant = "tool" }: PageHeaderProps) {
   const uid = useId(), tid = id ?? "ph-t" + uid.replace(/:/g, "");
   const inRouter = useInRouterContext();   // the header also renders on its own (tests, previews): plain anchors then
   const pathname = inRouter ? useLocation().pathname : (typeof window !== "undefined" ? window.location.pathname : "/");   // eslint-disable-line react-hooks/rules-of-hooks
@@ -86,6 +87,7 @@ export function PageHeader({ plan, title, description, eyebrow, stats, links, le
           </nav> : null}
           {actions}{learnEl}
         </div>
+        {aside ? <div className="ph-aside">{aside}</div> : null}
       </div>
       {sided ? (
         <div className="ph-side">

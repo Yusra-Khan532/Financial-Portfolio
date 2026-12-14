@@ -101,3 +101,34 @@ section.ph.card { padding: 14px 18px 16px; }
   :root:root main .ph.fcx-hero .ph-eyebrow { display: inline; }
   :root:root main .ph.fcx-hero .ph-desc { display: block; -webkit-line-clamp: unset; overflow: visible; }
 }
+
+/* Task #726 (FinLit Prism report pack of 14 Dec 2026): the Prism report page's header (.ph.ph-prism) and the company search beside its title
+   (.ph-haspick, .ph-aside: components/PageHeader.tsx `aside`, pages/Prism.tsx). The report's own changes are in styles/prism726.css. */
+/* ---------- 17. sharp text: the header drawn like the rest of the page, not as a layer left over from the opening animation (the part
+   sections' rule is in styles/prism726.css) ---------- */
+:root:root .ph.ph-prism { animation: none; transform: none; will-change: auto; }
+
+/* ---------- 7. phone: the buttons under the title wrap, so all four are in view ---------- */
+@media (max-width: 720px) {
+  :root:root main .ph.ph-prism .ph-row { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 2px 0; }
+}
+
+/* ---------- 19. the company search in the header box ---------- */
+.ph.ph-haspick .ph-main { position: relative; min-width: 0; }
+.ph.ph-haspick .ph-aside { margin-top: 12px; min-width: 0; }
+@media (min-width: 900px) {
+  .ph.ph-haspick .ph-main { padding-right: min(440px, 42%); }
+  .ph.ph-haspick .ph-aside { position: absolute; top: 0; right: 0; width: min(420px, 40%); margin: 0; }
+}
+.ph-aside .pzr-pick.pzr-pick-head { margin: 0; }
+.ph-aside .pzr-pick-head .pm-search { flex: 1 1 100%; width: 100%; max-width: none; }
+.ph-aside .pzr-pick-head .pm-search input { height: 42px; text-overflow: ellipsis; }
+/* the search and filter icons centred in the box */
+.ph-aside .pzr-pick-head .pm-search > svg { top: 50%; transform: translateY(-50%); }
+.ph-aside .pzr-pick-head .pm-search .sf-inline { top: 50%; transform: translateY(-50%); right: 6px; }
+/* the list of matches drops over the page (above the section bar), stops at about nine rows and scrolls inside; long names end with … */
+:root:root .ph-aside .pzr-pick-head .pm-sug { top: calc(100% + 6px); max-height: min(380px, 60vh); overflow-y: auto; overscroll-behavior: contain; }
+.ph-aside .pzr-pick-head .pm-sug button { min-width: 0; }
+.ph-aside .pzr-pick-head .pm-sug button > * { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the filter panel opens the same way */
+:root:root .ph-aside .pzr-pick-head .sf-panel { max-height: min(420px, 70vh); overflow-y: auto; overscroll-behavior: contain; }

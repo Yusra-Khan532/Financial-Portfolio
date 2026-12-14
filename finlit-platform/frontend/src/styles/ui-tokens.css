@@ -454,6 +454,9 @@
   --ui-t725-ft-link: #cbc4b4; --ui-t725-ft-hover: #f1d58f; --ui-t725-ft-fine-line: rgba(255, 255, 255, .08); --ui-t725-ft-fine: #9b9486; --ui-t725-ft-box: rgba(255, 255, 255, .03);
   --ui-t725-ft-box-line: rgba(255, 255, 255, .06); --ui-t725-ft-fine-link: #c9c1b1; --ui-t725-ft-mail: #e8dcc0; --ui-t725-ft-mail-line: rgba(212, 178, 106, .3); --ui-t725-ft-soc: #e6dfcf;
   --ui-t725-ft-soc-hover: rgba(212, 178, 106, .08); --ui-t725-ft-col-line: rgba(212, 178, 106, .10); }
+/* task #726 (Prism report pack of 14 Dec 2026): the status bar's soft shadow (styles/prism726.css), lighter on the dark theme's surface */
+:root { --ui-t726-bar-shadow: rgba(40, 30, 10, .06); }
+:root[data-theme="dark"] { --ui-t726-bar-shadow: rgba(0, 0, 0, .35); }
 /* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
    Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

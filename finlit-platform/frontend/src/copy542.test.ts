@@ -14,8 +14,13 @@ describe("task #542 copy batch", () => {
   });
 
   it("item 9a: FinEdge, the third-party data provider, stays named where the data agreement needs it", () => {
-    for (const f of ["./components/prism/pzr/Landing.tsx", "./components/prism/pzr/Factors.tsx", "./components/prism/pzr/Health.tsx", "./pages/Premium.tsx"]) {
+    for (const f of ["./components/prism/pzr/Landing.tsx", "./pages/Premium.tsx"]) {
       expect(src(f), f).toContain("FinEdge's list of similar companies");
+      expect(src(f), f).not.toMatch(/FinLit's list of similar companies/);
+    }
+    // task #726 (change 3): inside the Prism report itself the provider is named one way, "the data provider", as the rest of the report says
+    for (const f of ["./components/prism/pzr/Factors.tsx", "./components/prism/pzr/Health.tsx"]) {
+      expect(src(f), f).toContain("the data provider's list of similar companies");
       expect(src(f), f).not.toMatch(/FinLit's list of similar companies/);
     }
     expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts via FinEdge)"');   // IPO (task #716: the source card)

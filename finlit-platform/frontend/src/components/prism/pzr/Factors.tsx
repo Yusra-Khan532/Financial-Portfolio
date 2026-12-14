@@ -2,15 +2,19 @@
 // input-state badge in words and the comparison behind it. The exact points stay on the server. Filter chips and a reading sort apply to all
 // parts; on a phone each row becomes a stacked card.
 import { useMemo, useState } from "react";
-import { PzHead, PzProp } from "./Shell";
+import { PzHead, PZ_PROP_FACTORS } from "./Shell";
+import { NoteDot } from "../../DotNote";
 import { TabGroup } from "../../TabGroup";
 import {
-  READING_FILL, READING_WORD, STANDING_WORD, factorDetail, factorValue, isRated, partInfo, partsOf, readingOf, reviewItem, score1, standing,
+  READING_FILL, READING_WORD, STANDING_WORD, factorDetail, factorValue, isRated, partInfo, partsOf, readingOf, reviewItem, partWhole, standing,
   type PartKey, type PrismMetric, type PrismReport, type PrismReview, type ReviewPart,
+  providerWords,
 } from "../../../lib/prism";
 import { BADGE_WORD, FILTER_WORD, filterFactors, partVar, sortFactors, type FactorFilter, type FactorSort } from "../../../lib/prismReport";
 
 const FILTERS: FactorFilter[] = ["all", "strengths", "concerns", "estimated"];
+/** 01's description, behind a grey dot after the title (task #726, change 13). */
+export const FACTORS_NOTE = "Each factor is read against the company's peer group (the data provider's list of similar companies), from Very strong to Very weak. Strong and Very strong count as strengths, Weak and Very weak as concerns, and estimated factors as neither. A higher Risk score means lower risk.";
 const SORTS: [FactorSort, string][] = [["model", "Model order"], ["high", "Strongest first"], ["low", "Weakest first"]];
 
 /** One bar per factor, filled to a fixed length for its reading (never to its exact points). */
@@ -26,7 +30,7 @@ function ReadingBar({ row }: { row: PrismMetric }) {
 /** The lines under a factor's name: each said once (a line that only repeats another, or is contained in it, is dropped). */
 export function noteLines(texts: (string | null | undefined)[]): string[] {
   const norm = (t: string) => t.trim().replace(/\.$/, "").toLowerCase();
-  return texts.filter((t): t is string => !!t && !!t.trim()).reduce<string[]>((acc, t) => {
+  return texts.filter((t): t is string => !!t && !!t.trim()).map(providerWords).reduce<string[]>((acc, t) => {
     if (acc.some((a) => norm(a).includes(norm(t)))) return acc;
     return [...acc.filter((a) => !norm(t).includes(norm(a))), t.trim()];
   }, []);
@@ -60,9 +64,9 @@ function PartSection({ part, index, report, review, filter, sort }: { part: Revi
       <header className="pzr-fp-h">
         <span className="pzr-fp-sw" aria-hidden="true" />
         <div><h4 id={`pzr-fh-${part.key}`}>{partInfo(part.key).name}</h4><p>{partInfo(part.key).what}</p></div>
-        <p className="pzr-fp-s">{score == null ? <small>Not rated</small> : <>{score1(score)}<small> / 100</small></>}</p>
+        <p className="pzr-fp-s">{score == null ? <small>Not rated</small> : <>{partWhole(score)}<small> / 100</small></>}</p>
       </header>
-      {rated && part.notes?.map((n, i) => <p key={i} className="pzr-fnote">{n}</p>)}
+      {rated && part.notes?.map((n, i) => <p key={i} className="pzr-fnote">{providerWords(n)}</p>)}
       {rows.length ? (
         <>
           <div className="pzr-fr-head" aria-hidden="true"><span>Factor</span><span>Value</span><span>Position</span><span>Reading</span><span>Status</span></div>
@@ -81,15 +85,18 @@ export function FactorExplorer({ report, review }: { report: PrismReport; review
   const count = (f: FactorFilter) => filterFactors(metrics, f).length;
   return (
     <section className="pzr-sec pzs" id="factors" aria-labelledby="pzr-h-fx">
-      <PzHead no="01" id="pzr-h-fx" title="Every factor" desc="Each factor is read against the company's peer group (FinEdge's list of similar companies), from Very strong to Very weak. Strong and Very strong count as strengths, Weak and Very weak as concerns, and estimated factors as neither. A higher Risk score means lower risk." />
-      <PzProp lead="These are some of the parameters FinLit Prism is based on.">The full set of parameters, how each is read, their weights and how the model combines them are proprietary to FinLit Ventures.</PzProp>
+      {/* task #726 (changes 3 and 13): the provider is "the data provider", as everywhere else on the report; the two long grey notes (how each factor
+          is read, and the proprietary note) are grey dots after the title */}
+      <PzHead no="01" id="pzr-h-fx" title="Every factor" after={<>
+        <NoteDot label="Notes: how each factor is read"><p>{FACTORS_NOTE}</p></NoteDot>
+        <NoteDot label="Notes: the parameters"><p>{PZ_PROP_FACTORS}</p></NoteDot></>} />
       {/* task #220 (README 3.1): one tab per part with its score; the filters and the sort sit in the tab bar, under the tabs, and apply to every
           part at once; while a filter is on each tab says how many of its factors match */}
       <TabGroup label="Every factor, one part per tab" hint="One part per tab · The filters work on every part" sticky
         views={parts.map((p, i) => {
           const all = metrics.filter((m) => m.part === p.key), shown = filterFactors(all, filter).length;
           const sc = rated ? p.score ?? report.rating.parts[p.key] ?? null : null;
-          return { key: p.key, label: partInfo(p.key).name, chip: sc == null ? undefined : score1(sc), note: filter === "all" ? undefined : `${shown} of ${all.length}`,
+          return { key: p.key, label: partInfo(p.key).name, chip: sc == null ? undefined : partWhole(sc), note: filter === "all" ? undefined : `${shown} of ${all.length}`,
             content: <PartSection part={p} index={i} report={report} review={review} filter={filter} sort={sort} /> };
         })}
         tools={<div className="pzr-tools pzr-noprint">
