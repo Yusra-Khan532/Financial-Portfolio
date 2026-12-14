@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const read = (f: string) => readFileSync(join(process.cwd(), "src", f), "utf8");
+// Task #709: /timeline left this list: News sentiments has no page header now; its title card is the V3 "Filing desk" pack's masthead.
 const HEADS: [string, string, string][] = [   // page, file, the header's line
   ["/ipo and /deals", "pages/Ipo.tsx", "Current and recent issues and every IPO since 2020; the offer document is final."],
   ["/funds/compare", "pages/FundHeadToHead.tsx", "Two funds of one category on returns, risk, consistency and cost, 1–10 years."],
@@ -13,7 +14,6 @@ const HEADS: [string, string, string][] = [   // page, file, the header's line
   ["/markets", "pages/MarketsToday.tsx", "Indices, sectors, FII and DII money, IPO, results and world markets, live."],
   ["/sharpe-ratio-calculator", "pages/RiskRatioCalculators.tsx", "Measure the return above the risk-free rate for each unit of volatility."],
   ["/sip-pulse", "sippulse/SipPulse.tsx", "Last month's mutual fund flows in India, by fund type and sector funds (AMFI)."],
-  ["/timeline", "pages/CompanyTimeline.tsx", "Filings, news and investor presentations, with filters and filing sentiment."],
   ["/world/calendar", "pages/WorldCalendar.tsx", "This fortnight's releases and decisions, India and world, in IST, with figures."],
   ["/world/drivers", "pages/WorldDrivers.tsx", "How world and India drivers reach Indian sectors: channel, direction and why."],
   ["/world/gauges", "pages/WorldGauges.tsx", "Gauges FinLit works out from public sources, each with its inputs to check."],
@@ -23,7 +23,7 @@ const HEADS: [string, string, string][] = [   // page, file, the header's line
   ["/xirr-calculator", "pages/XirrCalculator.tsx", "The yearly return on money put in and taken out on different dates."],
 ];
 
-describe("task #631: the 15 phone header descriptions fit the two-line clamp", () => {
+describe("task #631: the phone header descriptions fit the two-line clamp (15; 14 since task #709 took /timeline's page header away)", () => {
   it.each(HEADS)("%s: the header's line is in the page and at most 80 characters", (_, file, line) => {
     expect(read(file)).toContain(line);
     expect(line.length).toBeLessThanOrEqual(80);

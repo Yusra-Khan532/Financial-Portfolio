@@ -56,6 +56,10 @@ const SECTORS_553 = new Set(["/sectors", "/sectors/rotation"]);
 const ADDED_553 = new Set(["/markets"]);
 const MARKETS_LINE_553 = "The index, FII and DII money, the economy";
 const PACK_RAIL = RAIL.filter((s) => s.id !== "sectors");
+/** Task #709 (Chinmay Jain, 13 Dec 2026: "remove it from analyse a company section and add it to the news section in the menu"): News sentiments
+ *  (/timeline, the pack's "Company timeline") moved from Analyse a company to Results, IPO & news, right after News & filings. Compared here without
+ *  it on both sides, and checked on its own below. */
+const MOVED_709 = new Set(["/timeline"]);
 
 // jsdom has no PointerEvent: React reads pointerType from the native event
 class PE extends MouseEvent { pointerType: string; constructor(t: string, i: PointerEventInit = {}) { super(t, i); this.pointerType = i.pointerType ?? "mouse"; } }
@@ -89,9 +93,9 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   const INFO_SINCE: Record<string, string> = { "/concalls": "Earnings call investor presentations, AI summaries and upcoming result meets" };
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
     for (const g0 of GROUPS.filter((x) => x.id !== "dash")) {
-      const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "") && !SECTORS_553.has(p.link ?? "")) };   // task #484; task #553: the sector pages moved
+      const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "") && !SECTORS_553.has(p.link ?? "") && !MOVED_709.has(p.link ?? "")) };   // task #484; task #553: the sector pages moved; task #709
       const s0 = RAIL.find((x) => x.id === ID(g.id))!;
-      const s = { ...s0, pages: s0.pages.filter((p) => !ADDED.has(p.to) && !ADDED_553.has(p.to)) };   // tasks #535 and #553: compared without the pages added after the pack
+      const s = { ...s0, pages: s0.pages.filter((p) => !ADDED.has(p.to) && !ADDED_553.has(p.to) && !MOVED_709.has(p.to)) };   // tasks #535 and #553: compared without the pages added after the pack; task #709: the moved page
       expect(s.pages.map((p) => p.label), g.id).toEqual(g.pages.map((p) => NAME(p.name)));
       expect(s.pages.map((p) => p.sub.replace(/’/g, "'")), g.id).toEqual(g.pages.map((p) => INFO_SINCE[p.link ?? ""] ?? p.info));   // task #553: the lines use header-menus.json's curly apostrophe
       if (g.id !== "help") expect(s.pages.map((p) => p.to), g.id).toEqual(g.pages.map((p) => p.link));
@@ -106,6 +110,13 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     const packSectors = GROUPS.find((g) => g.id === "markets")!.pages.filter((p) => SECTORS_553.has(p.link ?? ""));
     expect(sectionById("sectors")!.pages.filter((p) => !ADDED.has(p.to)).map((p) => [p.label, p.to, !!p.gold])).toEqual(packSectors.map((p) => [p.name, p.link, true]));
     expect(sectionById("markets")!.pages[0].to).toBe("/markets");
+    // task #709: News sentiments, the pack's Company timeline with its NEW badge, sits under Results, IPO & news right after News & filings, not under Analyse a company
+    const packTl = GROUPS.find((g) => g.id === "company")!.pages.find((p) => p.link === "/timeline")!;
+    const news = sectionById("news")!.pages.map((p) => p.to);
+    expect(news.indexOf("/timeline")).toBe(news.indexOf("/news") + 1);
+    expect(sectionById("company")!.pages.some((p) => p.to === "/timeline")).toBe(false);
+    const tl = sectionById("news")!.pages.find((p) => p.to === "/timeline")!;
+    expect([tl.label, tl.sub, MENU_NEW.has(tl.to)]).toEqual([NAME(packTl.name), packTl.info, packTl.badge === "new"]);
   });
   it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
     expect(PAGES).toHaveLength(54);   // task #640: the three Learn docs rows
