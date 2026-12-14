@@ -9,10 +9,12 @@ Task #723 (the Learn pack v44, every page written): the same six points, run ove
 are proved on a copy with a sample value put in (HELD_KEYS)."""
 
 import os
+import re
 import shutil
 import tempfile
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 
@@ -253,7 +255,8 @@ def test_5_the_data_sections_of_every_sector_family_doc_read_the_nightly_data():
         assert secs["glance"]["live"] == "t1_glance" and secs["now"]["live"] == "now" and secs["src"]["live"] == "sources"
         assert not secs["glance"]["body_html"] and not secs["now"]["body_html"] and not secs["now"]["blocks"]
         assert "9 Dec 2026 close" not in secs["src"]["body_html"] and "FinLit price" not in secs["src"]["body_html"]
-        assert "rbi.org.in" in secs["src"]["body_html"] or "nseindia.com" in secs["src"]["body_html"] or ".gov.in" in secs["src"]["body_html"]   # official sources stay
+        hosts = {urlparse(h).hostname or "" for h in re.findall(r'href="([^"]+)"', secs["src"]["body_html"])}
+        assert any(h == d or h.endswith("." + d) for h in hosts for d in ("rbi.org.in", "nseindia.com", "gov.in"))   # official sources stay (their links' hosts)
 
 
 def test_5_the_data_date_is_the_nightly_sector_pulse_session(release):
