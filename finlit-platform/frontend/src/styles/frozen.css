@@ -34,3 +34,10 @@
 .psx-t.banded th.psx-sel, .psx-t.banded td.psx-sel { width: 40px; min-width: 40px; max-width: 40px; padding-left: 12px; padding-right: 4px; text-align: center; }
 .psx-t.banded th.psx-n, .psx-t.banded td.psx-n { width: 44px; min-width: 44px; max-width: 44px; padding-left: 4px; padding-right: 8px; }
 .psx-t.banded th.psx-stock, .psx-t.banded td.psx-stock { min-width: 230px; max-width: 280px; }
+
+/* Task #694 (Chinmay, 13 Dec 2026, /funds): "here we can see background when scrolled fill that thing". A table whose header follows the page by moving
+   each header cell (HScroll pinCells: the /funds list, the portfolio tables) must draw its lines per cell: with collapsed borders (premium.css sets
+   them for every table) the table paints the lines itself and does not move them with the cells, so under the pinned header the "Returns" gold line
+   and the header's bottom line were missing and the rows showed through those strips. Separate borders with no spacing look the same and move with
+   their cells (the tall tables above do the same for sticky headers; the portfolio's .eqs-frz tables already do). */
+.tw-pincells > table { border-collapse: separate; border-spacing: 0; }
