@@ -112,7 +112,7 @@ def test_sorting_filtering_and_summary():
     assert sym(R.select(rows, today="2026-10-20")) == ["C", "B", "A", "D", "E"]               # declared: newest date first, biggest company first within a day; dates to come last
     assert sym(R.select(rows, desc=False, today="2026-10-20")) == ["D", "B", "A", "C", "E"]
     assert sym(R.select(rows)) == ["E", "C", "B", "A", "D"]                                  # (without a "today" every date counts as declared)
-    assert sym(R.select(rows, sort="profitYoY"))[:3] == ["A", "D", "B"] and sym(R.select(rows, sort="profitYoY", desc=False))[:3] == ["B", "D", "A"]
+    assert sym(R.select(rows, sort="profitYoY"))[:3] == ["A", "D", "B"] and sym(R.select(rows, sort="profitYoY", desc=False))[:3] == ["B", "A", "D"]   # task #710: equal figures, the larger company first either way
     assert sym(R.select(rows, sort="profitYoY"))[3:] == ["E", "C"]                           # no figures: always last
     assert sym(R.select(rows, flagged=True)) == ["B", "A", "D"] and sym(R.select(rows, q="c")) == ["C"] and sym(R.select(rows, index="NIFTY100")) == [] and sym(R.select(rows, symbols={"A", "E"})) == ["E", "A"]
     s = R.summarize(rows, TODAY)
@@ -338,7 +338,7 @@ def test_330_verdict_chips_count_before_the_chip_and_keep_one_verdict():
     from finlit.results import by_verdict
     rows = [{"symbol": "A", "verdict": "Strong"}, {"symbol": "B", "verdict": "Strong"}, {"symbol": "C", "verdict": "Loss"}, {"symbol": "D", "verdict": None}]
     kept, counts = by_verdict(rows, "", True)
-    assert kept == rows and counts == {"Strong": 2, "Good": 0, "In line": 0, "Weak": 0, "Poor": 0, "Loss": 1}
+    assert kept == rows and counts == {"Strong": 2, "Good": 0, "In line": 0, "Weak": 0, "Poor": 0, "Loss": 1, "Not judged": 1}   # task #710: Not judged too
     kept, counts = by_verdict(rows, "Strong", True)
     assert [r["symbol"] for r in kept] == ["A", "B"] and counts["Strong"] == 2
     assert by_verdict(rows, "", False) == (rows, None)
