@@ -135,10 +135,10 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
     expect(toneWord(-0.19)).toBe("Neutral");
     expect(daysOld("2026-11-06", new Date(2026, 10, 19))).toBe(13);
   });
-  it("§15 the seven questions answer on every Discover path", () => {
+  it("§15 / #715 the seven questions (13 Dec pack, word for word) answer on every Discover path", () => {
     for (const p of ["/discover", "/discover/themes/x", "/discover/sectors/a/b", "/discover/industries/power"]) expect(faqForPath(p)!.id).toBe("discover");
     expect(faqForPath("/discover")!.items.map((x) => x.q)).toEqual(["How is a company placed in a theme?", "What does the stage mean?", "What are macro sectors, sectors and industries?",
-      "What do Sector Rotation and Sector Pulse show here?", "How are company sizes set?", "Why is there no quote for some companies?", "Does Discover tell me what to buy?"]);
+      "What do Sector Rotation and Sector Pulse show here?", "How are company sizes set?", "Why is there no quote for some companies?", "Does Discover tell me what to invest in?"]);
   });
 });
 
