@@ -70,7 +70,9 @@ describe("frequently visited funds (task #344; the C-1 to C-4 card content behin
 
 describe("compare bar (C-9)", () => {
   it("is hidden with nothing ticked, asks for one more with one, and compares 2 to 4", () => {
-    const { container, rerender } = render(<CompareBar tray={[]} onClear={() => {}} onOpen={() => {}} />);
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });   // task #697: the bar looks up the names it does not have
+    const W = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
+    const { container, rerender } = render(<CompareBar tray={[]} onClear={() => {}} onOpen={() => {}} />, { wrapper: W });
     expect(container.textContent).toBe("");
     rememberName(101, "Alpha Flexi Cap Fund"); rememberName(102, "Beta Large Cap Fund");
     const onOpen = vi.fn();

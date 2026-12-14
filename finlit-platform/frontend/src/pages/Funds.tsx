@@ -1,6 +1,7 @@
 // Mutual funds: the scheme list, one scheme's page and the side-by-side comparison. Data is AMFI's own NAV files (see backend/finlit/mf.py); the section is free.
 // Information only: no ranking, no "best", no advice. Every page shows the source, the data date and the disclaimer.
 import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
 import { RowSkeleton, buttonClass } from "../components/ui";
@@ -8,9 +9,9 @@ import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { dateIN } from "../lib/format";
 import {
-  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, compareUrl, effectiveQuery, parseQuery, queryToParams, readCols, rememberName, rowSortValue, subCats, trayName,
+  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, compareUrl, effectiveQuery, mfGet, parseQuery, queryToParams, readCols, rememberName, rowSortValue, subCats, trayName,
   useFundFilters, useFundList, useHotList, useTray, writeCols,
-  tabDefaults, type ColId, type FundRow, type ListQuery, type SortKey,
+  tabDefaults, type ColId, type FundCompare, type FundRow, type ListQuery, type SortKey,
 } from "../lib/mf";
 import { keyLabel, selectionTitle, tabLabel } from "../lib/mfCategories";
 import { ColumnPicker, Pager } from "../mf/Controls";
@@ -20,7 +21,8 @@ import { dataChip } from "../lib/fundChip";
 import { FundTable } from "../mf/FundTable";
 import { LoadingNotice, SortPills, SummaryCards } from "../mf/Summary";
 import { summarise } from "../lib/mfSummary";
-import { Foot, GTerm } from "../mf/Bits";
+import { Foot, GTerm, planWords } from "../mf/Bits";
+import { displayName } from "../lib/displayName";
 import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
 import { FundHeadToHead } from "./FundHeadToHead";
@@ -138,16 +140,33 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
   );
 }
 
-/** Task #130 C-9: the dark bar under the table once a fund is ticked: the chosen names and "Compare N funds →" (2 to 4), which opens Fund compare. */
+/** Task #130 C-9: the bar under the table once a fund is ticked (task #697: in the theme's colours, not a dark slab): the chosen names and "Compare N funds →" (2 to 4), which opens Fund compare. */
 // Task #624 (the Mutual funds QA audit, MF-17): each chosen fund has its own remove button, and its chip names the plan ("… · Direct · Growth"); a fund
 // whose name was never kept (ticked before names were kept) reads "Fund 120334" with a link to its page rather than a bare code.
+/** Task #697 (upgrade): a fund ticked before names were kept (or added from a link) read "Fund 120334"; its name, plan and option are now looked up
+ *  once (the compare API, which also names funds) and kept as if it had been ticked from the list. Only when a chosen fund has no name. */
+function useTrayNames(tray: number[]): Map<number, string> {
+  const missing = tray.filter((c) => !trayName(c));
+  const q = useQuery({
+    queryKey: ["mf", "tray-names", missing.join(",")], enabled: missing.length > 0, staleTime: 3_600_000, retry: 1,
+    queryFn: async () => {
+      const d = await mfGet<FundCompare>(`/api/mf/compare?ids=${missing.join(",")}`);
+      const m = new Map<number, string>();
+      for (const f of d.funds || []) { const n = `${displayName(f.name)} · ${planWords(f.plan, f.option, f.category)}`; rememberName(f.code, n); m.set(f.code, n); }
+      return m;
+    },
+  });
+  return q.data ?? new Map();
+}
+
 export function CompareBar({ tray, onClear, onOpen, onRemove }: { tray: number[]; onClear: () => void; onOpen: () => void; onRemove?: (code: number) => void }) {
+  const looked = useTrayNames(tray);
   if (!tray.length) return null;
   return (
     <div className="mf-cmpbar" role="region" aria-label="Funds chosen for comparison">
       <span className="mf-cmpbar-l">Compare</span>
-      <ul className="mf-cmpbar-n">{tray.map((c) => { const n = trayName(c); return (
-        <li key={c}>{n ?? <Link to={`/funds/${c}`}>Fund {c}</Link>}
+      <ul className="mf-cmpbar-n">{tray.map((c) => { const n = trayName(c) ?? looked.get(c) ?? null; return (
+        <li key={c} title={n ?? undefined}><span className="mf-cmpbar-t">{n ?? <Link to={`/funds/${c}`}>Fund {c}</Link>}</span>
           {onRemove && <button type="button" className="mf-cmpbar-x" aria-label={`Remove ${n ?? `fund ${c}`} from the comparison`} onClick={() => onRemove(c)}><span aria-hidden="true">×</span></button>}</li>); })}</ul>
       <span className="mf-cmpbar-sp" />
       {tray.length < 2 && <span className="mf-cmpbar-hint">Tick one more fund to compare.</span>}
