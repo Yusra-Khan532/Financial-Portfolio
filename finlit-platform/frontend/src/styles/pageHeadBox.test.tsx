@@ -17,7 +17,7 @@ afterEach(cleanup);
 /** Every page-header family: the file that draws it and the element's class list, which must carry "card". */
 const HEADS: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", 'className="sp sp-head xsh card"'],
-  ["pages/Discovery.tsx", 'className="sp sp-head xsh dsc-head card"'],
+  ["components/discover/v715/Shell.tsx", '<header className="d7-title"'],   // task #715: the Discover pack's own title box (bordered card, styles/discover715.css)
   ["components/sectors/pack/PulseHead.tsx", 'className="sp-head card"'],
   ["components/sectors/pack/SectorPage.tsx", 'className="spx-sh card"'],   // task #537: the sector and industry pages (dev-47 4.4)
   ["components/results/pack/ResultsPack.tsx", 'className="sp-head rs-head card"'],
@@ -49,7 +49,7 @@ const BOXED: [string, RegExp][] = [
 const LINES: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", "Filter every listed company by size, valuation, growth, debt, ownership and price trend."],
   ["components/screener/ScreenerHead.tsx", "Every company's Prism score, its four health parts and two trend views: filter, sort, compare."],
-  ["pages/Discovery.tsx", "Companies grouped by what they are building, from their newest investor presentations."],
+  ["components/discover/v715/Shell.tsx", "Companies grouped by what they are building, from their newest investor presentations"],   // task #715: the pack's line, then " · Presentations and prices to <date>"
   ["pages/QueryBuilder.tsx", "Find companies that match your investment criteria."],   // task #501: the brief's description
   // pages/Baskets.tsx's line went with the page: My baskets is a drop-down on the Query builder page (founder, 25 Nov 2026)
   ["pages/Premium.tsx", "Gold research tools, kept up to date from the same sources our analysts use."],
