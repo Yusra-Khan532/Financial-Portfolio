@@ -159,6 +159,7 @@ EXEMPT["p1/track/RecordChart.tsx"] = "Screen track record (task #621, pack 01): 
 // + and −) and every panel chart sits in the chart panel beside the table, whose rows write every figure; the pack has no enlarge arrow
 for (const f of ["mf/compare548/charts.tsx", "mf/compare548/ui.tsx", "mf/compare548/Matrix.tsx", "mf/compare548/Page.tsx", "mf/compare548/Panel.tsx"]) EXEMPT[f] = "the compare page as the design pack FinLit-MF-Compare draws it (task #548): its own zoom on the ₹100 chart, the panel charts beside a table that writes every figure; no enlarge arrow in the pack";
 EXEMPT["components/p2/breadth/BreadthBand.tsx"] = "Sector Pulse's market breadth band as Phase 2 pack 01 draws it (task #632): the year chart has its own Chart, Average and Period switches and a tooltip on every day, the five figures and the size table write every number beside it; no enlarge arrow in the pack";
+EXEMPT["components/discover/v715b/AllCompanies715.tsx"] = "only the lock, chevron and search icons of Discover's All companies table and filter bar (task #715, Discover developer pack of 13 Dec), no chart";
 
 const files = (() => {
   const out: string[] = [];
