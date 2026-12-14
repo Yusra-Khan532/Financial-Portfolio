@@ -17,7 +17,7 @@ import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
 import { limitsFor } from "../lib/auth";
 import { CALL_TYPES } from "./content";
 import { dayLong, dayShort, filedOn, initials, toDeckCall, type DeckCall } from "./calls";
-import { Tile, TypeBadge } from "./parts";
+import { Tile, TypeBadge, useNarrow } from "./parts";
 import { AiSummaryBox } from "./AiSummary";
 
 /** The company's other calls, from the server (search by its symbol, then the exact symbol kept). */
@@ -29,18 +29,6 @@ function useOtherCalls(symbol: string) {
   });
 }
 
-function useNarrow(px = 640) {
-  const q = `(max-width: ${px}px)`;
-  const [n, setN] = useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(q).matches);
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const m = window.matchMedia(q);
-    const on = () => setN(m.matches);
-    m.addEventListener?.("change", on);
-    return () => m.removeEventListener?.("change", on);
-  }, [q]);
-  return n;
-}
 
 /** Follow = the site's watchlist, with the plan's gate and limit as on the company report (stock/useReportHeader). */
 function Follow({ c }: { c: DeckCall }) {

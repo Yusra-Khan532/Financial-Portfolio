@@ -14,9 +14,9 @@ import { useDocTitle } from "../lib/title";
 import { dateFormat } from "../lib/format";
 import { Icon } from "../lib/icons";
 import { useCalls, type CallList, type Has, type Scope, type Sort, type Tab } from "../lib/concalls";
-import { FRESH_TIP, LEAD, NAV, SCOPES, SORTS, UPCOMING_EMPTY } from "./content";
+import { FRESH_TIP, LEAD, NAV, SCOPES, SEARCH_PLACEHOLDER, SEARCH_PLACEHOLDER_PHONE, SORTS, UPCOMING_EMPTY } from "./content";
 import { dayLabel, dayMissing, filterLocal, isFiltered, toDeckCall, type DeckCall, type Filters } from "./calls";
-import { Tip } from "./parts";
+import { Tip, useNarrow } from "./parts";
 import { ReadyToRead } from "./ReadyToRead";
 import { CallsHeader, FilterBar } from "./FilterBar";
 import { DeckWall } from "./DeckWall";
@@ -42,6 +42,8 @@ export function ConcallMonitorPage() {
   const time = sp.get("time") === "1";
   const day = /^\d{4}-\d{2}-\d{2}$/.test(sp.get("day") || "") ? sp.get("day") : null;
   const [typed, setTyped] = useState(sp.get("q") || "");
+  // below 761px the field is 16px (the site's no-zoom rule) and the pack's placeholder was cut ("…NSE syn"): a shorter one fits whole
+  const phone = useNarrow(760);
   const [q, setQ] = useState(typed);
 
   const setParams = (patch: Record<string, string | null>) => {
@@ -150,7 +152,7 @@ export function ConcallMonitorPage() {
         </nav>
         <div className="cdw-search" role="search" aria-label="Search calls">
           <Icon name="search" size={16} />
-          <input id="cdw-q" className="cdw-input" type="search" aria-label="Search calls by company" placeholder="Search calls by company or NSE symbol" value={typed} autoComplete="off"
+          <input id="cdw-q" className="cdw-input" type="search" aria-label="Search calls by company" placeholder={phone ? SEARCH_PLACEHOLDER_PHONE : SEARCH_PLACEHOLDER} value={typed} autoComplete="off"
             onChange={(e) => setTyped(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setTyped(""); }} />
         </div>
       </div>

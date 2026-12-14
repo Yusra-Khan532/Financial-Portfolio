@@ -207,6 +207,20 @@ describe("task #714: the Deck wall page", () => {
     expect(cards().every((c) => /IST$/.test(c.querySelector(".cdw-meta")!.textContent!))).toBe(true);
   });
 
+  it("the call search's placeholder fits whole on a phone (a shorter one below 761px), the full one from 761px; its name never changes", async () => {
+    const mm = (phone: boolean) => vi.fn((q: string) => ({ matches: phone && q === "(max-width: 760px)", media: q, addEventListener: () => {}, removeEventListener: () => {} }));
+    vi.stubGlobal("matchMedia", mm(true));
+    open();
+    await ready();
+    const box = screen.getByRole("searchbox", { name: "Search calls by company" });
+    expect(box.getAttribute("placeholder")).toBe("Company or NSE symbol");             // was cut to "…NSE syn" in the 16px phone field
+    cleanup();
+    vi.stubGlobal("matchMedia", mm(false));
+    open();
+    await ready();
+    expect(screen.getByRole("searchbox", { name: "Search calls by company" }).getAttribute("placeholder")).toBe("Search calls by company or NSE symbol");
+  });
+
   it("search: the call search asks the server", async () => {
     open();
     await ready();

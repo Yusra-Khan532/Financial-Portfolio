@@ -33,6 +33,9 @@ export const NAV: [string, string][] = [["Results", "/results"], ["News & filing
 export const SCOPES: ["all" | "portfolio" | "watchlist", string][] = [["all", "All companies"], ["portfolio", "My portfolio"], ["watchlist", "My watchlist"]];
 export const SORTS: ["new" | "old" | "az", string][] = [["new", "Newest first"], ["old", "Oldest first"], ["az", "Company A–Z"]];
 
+/** The call search's placeholder: the pack's words, and a shorter one that fits the phone's 16px field whole (below 761px). */
+export const SEARCH_PLACEHOLDER = "Search calls by company or NSE symbol";
+export const SEARCH_PLACEHOLDER_PHONE = "Company or NSE symbol";
 export const LEAD = "What companies told analysts this season. Each card is one call — open it for the deck, the filing and an AI summary.";
 export const FRESH_TIP = "We re-read company filings with NSE through the day. New calls appear here within minutes of being filed.";
 
