@@ -18,7 +18,7 @@ describe("task #542 copy batch", () => {
       expect(src(f), f).toContain("FinEdge's list of similar companies");
       expect(src(f), f).not.toMatch(/FinLit's list of similar companies/);
     }
-    expect(src("./pages/Ipo.tsx")).toContain('"Source: FinEdge"');   // IPOs
+    expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts via FinEdge)"');   // IPO (task #716: the source card)
     expect(src("./pages/Markets.tsx")).toContain('Source: {data?.provider || "FinEdge"}');   // market events
   });
 });

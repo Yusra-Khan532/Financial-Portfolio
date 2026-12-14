@@ -61,7 +61,7 @@ describe("task #311: method text off the pages", () => {
     for (const w of ["coverage 100%", "inputs available", "square root", "standard deviation", "9, 20 and 50-day", "median points", "report is loaded", "starts calculating"]) expect(files, w).not.toContain(w);
   });
   it("S3: FinEdge still named on Superinvestor portfolios and the IPO calendar (Hold)", () => {
-    expect(src("./pages/Ipo.tsx")).toContain('"Source: FinEdge"');
-    expect(src("./pages/Ipo.tsx")).toContain("Data as of {stamp}");
+    expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts via FinEdge)"');   // task #716: the source card
+    expect(src("./ipoDashboard/IpoDetails.tsx")).toContain("`Data as of ${at}`");                 // and each issue's details
   });
 });

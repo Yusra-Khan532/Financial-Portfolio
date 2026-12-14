@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-// IPO calendar: sections by status, cards and detail drawer show only the facts that are in the data, listing-day arithmetic, compliance wording.
+// IPO calendar: the details show the facts that are in the data, listing-day arithmetic, compliance wording, the GMP record and ?open=<id>.
+// Task #716: the page is the team's IPO dashboard pack now (ipoDashboard/); the layout tests of task #307 moved to ipoDashboard/dashboard716.test.tsx.
 // Task #329: the calendar is now the first view (Open and upcoming) of the one IPOs page; the Listed table holds the last 30 days only, its seven columns
 // sort, and "See the N →" opens the second view (the new page's own rules: pages/ipos329.test.tsx).
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -39,107 +40,44 @@ describe("helpers", () => {
   });
 });
 
-describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => {
-  it("drawer with every optional fact", () => {
+// Task #716 (the team's IPO dashboard pack) replaced the compact layout of task #307: cards, tabs, the Listed table and the details panel are now
+// tested in ipoDashboard/dashboard716.test.tsx. What stays here is what this file always covered, on the new page: the details panel's facts and
+// the listing-day arithmetic, no advice wording, the GMP record (now under the Listed tab) and ?open=<id>.
+describe("IpoPage on the IPO dashboard (task #716; the compact layout of task #307 before it)", () => {
+  it("details panel with every optional fact the API sends", () => {
     render(<IpoPage />, { wrapper: MemoryRouter });
-    fireEvent.click(screen.getByRole("button", { name: "Details: Rich Co" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open Rich Co IPO details" }));
     const dr = screen.getByRole("dialog");
-    for (const t of ["Link Intime", "Axis Capital", "Qualified institutional buyers", "12.50x", "Fresh issue", "Offer for sale", "Before the issue", "Repay borrowings", "Allotment", "Refunds", "NSE, BSE"]) expect(within(dr).getAllByText(new RegExp(t)).length).toBeGreaterThan(0);
+    for (const t of ["Link Intime", "Axis Capital", "Qualified institutional buyers", "12.50x", "Fresh issue", "Offer for sale", "Promoter holding before", "Repay borrowings", "Allotment", "Refunds", "NSE, BSE"]) expect(within(dr).getAllByText(new RegExp(t)).length).toBeGreaterThan(0);
     expect(dr.textContent).toContain("150 shares (one lot) × ₹100 (upper end of the price band) = ₹15,000");
     expect(within(dr).getByRole("link", { name: /Red herring prospectus/ }).getAttribute("href")).toBe("https://example.org/rhp.pdf");
     expect(within(dr).queryByText("Listing-day performance")).toBeNull();
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
-  });  it("drawer without optional fields has no empty rows", () => {
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    fireEvent.click(screen.getByRole("button", { name: "Details: Bare Co" }));
+  });
+  it("details panel without optional fields: the pack's blanks, each with its reason (the pack shows Not stated / Not announced where the page before hid the row)", () => {
+    render(<MemoryRouter initialEntries={["/ipo?tab=upcoming"]}><IpoPage /></MemoryRouter>);
+    fireEvent.click(screen.getByRole("button", { name: "Open Bare Co IPO details" }));
     const dr = screen.getByRole("dialog");
-    for (const t of ["Subscription", "Issue breakdown", "Promoter holding", "Lead managers", "Documents", "Minimum investment", "Allotment"]) expect(within(dr).queryByText(t)).toBeNull();
-    expect(dr.textContent).not.toMatch(/—|N\/A/);
+    for (const t of ["Issue breakdown", "Lead managers", "Documents", "Lot calculator"]) expect(within(dr).queryByText(t)).toBeNull();
+    expect(dr.textContent).toContain("The lot size has not been announced yet, so the minimum amount is not known.");
+    expect(dr.textContent).toContain("Allotment, refund and credit dates have not been sent by the data provider yet.");
+    expect(dr.textContent).toContain("have not been sent by the data provider for this issue yet");
     expect(within(dr).getByText("Key dates")).toBeTruthy();
-  });  it("listed issue shows the listing price against the issue price with both figures", () => {
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    fireEvent.click(screen.getByRole("button", { name: "Details: Listed Co" }));
+  });
+  it("a listed issue shows the listing price against the issue price with both figures", () => {
+    render(<MemoryRouter initialEntries={["/ipo?tab=listed"]}><IpoPage /></MemoryRouter>);
+    fireEvent.click(screen.getByRole("button", { name: "Listed Co: details" }));
     const dr = screen.getByRole("dialog");
     expect(within(dr).getByText("Listing-day performance")).toBeTruthy();
-    expect(dr.textContent).toContain("₹112.50 − ₹100 = ₹12.50, which is +12.50% of ₹100");
-    expect(dr.textContent).toContain("Listing price ₹112.50 compared with the upper end of the price band ₹100");
-    expect(within(dr).getByText("Listing price compared with the issue price; not a return on any investment.")).toBeTruthy();
-  });  it("one KPI strip of five cells, Closed, listing soon among them", () => {
-    st.data = [bare, rich, listed, mk({ id: 4, name: "Shut Co", status: "closed" })];
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    const k = [...document.querySelectorAll(".dw-kpis.p4-kpis > div")].map((d) => d.textContent);
-    expect(k).toEqual(["Open now1", "Upcoming1", "Closed, listing soon1", "Listed in the last 30 days1", "Avg listing vs issue, 30 days+12.5%"]);
-  });
-  it("order: Open now → Upcoming → Closed, listing soon → Next seven weeks → the GMP section → Listed → the as-of line", () => {
-    st.data = [bare, rich, listed, mk({ id: 4, name: "Shut Co", status: "closed" })]; st.gmp = GMP;
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    const order = [screen.getByRole("region", { name: "Open now" }), screen.getByRole("region", { name: "Upcoming" }), screen.getByRole("region", { name: "Closed, listing soon" }),
-      screen.getByText("Next seven weeks").closest("section")!, document.querySelector("#p4-gmp")!, screen.getByRole("region", { name: "Listed in the last 30 days" }), document.querySelector(".ipo-asof")!];
-    for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("region", { name: "Open now" }).textContent).toContain("Apply by the closing date");
-    // task #542 (item 121): "Open now (6) · apply by the closing date", not "Open now 6 apply until the closing date"
-    expect(screen.getByRole("region", { name: "Open now" }).querySelector("h2")!.textContent).toMatch(/^Open now \(\d+\) · Apply by the closing date$/);
-    expect(screen.getByRole("region", { name: "Closed, listing soon" }).textContent).toContain("Allotment and listing dates in each card");
-  });
-  it("cards: the same fields in a fixed order; a field with no value shows a grey —; title case; Details → and Full report ↗", () => {
-    st.data = [bare, { ...rich, name: "RICH FOODS LIMITED", recordId: 9 }];
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    const fields = (a: Element) => [...a.querySelectorAll("dt")].map((d) => d.textContent);
-    const want = ["Opens", "Closes", "Lists", "Price band", "Lot size", "Minimum investment", "Issue size", "Times subscribed", "Latest GMP (unofficial)"];
-    const b = screen.getByRole("heading", { name: "Bare Co" }).closest("article")!, r = screen.getByRole("heading", { name: "Rich Foods Ltd" }).closest("article")!;
-    expect(fields(b)).toEqual(want); expect(fields(r)).toEqual(want);
-    expect([...b.querySelectorAll(".na dd")].map((d) => d.textContent)).toEqual(["—", "—", "—", "—", "—", "—", "—"]);
-    expect(within(r).getByText("₹15,000")).toBeTruthy(); expect(within(r).getByText("6.10x")).toBeTruthy();
-    expect(within(r).getByRole("button", { name: "Details: Rich Foods Ltd" }).textContent).toBe("Details →");
-    expect(within(r).getByRole("link", { name: "Full IPO report: Rich Foods Ltd" }).textContent).toBe("Full report ");
-  });
-  it("Listed in the last 30 days: a table, newest first, a link to the second view; the company name links to the IPO report", () => {
-    const old = mk({ id: 5, name: "OLD LISTING LIMITED", status: "listed", openDate: "2026-08-01", closeDate: "2026-08-05", listingDate: "2026-08-10", priceHigh: 50, listingPrice: 40, recordId: 77 });
-    st.data = [bare, rich, { ...listed, recordId: 12, sector: "Foods", issueSizeCr: 22.98, details: { subscription: { overall: 12.79 }, gmp: { rupees: 5, pct: 5, source: "InvestorGain" } } }, old];
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    const sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
-    expect(sec.querySelector("h2 span")!.textContent).toBe("1"); expect(sec.querySelector("h2 small")!.textContent).toBe("All 0 since 2020 →");
-    expect([...sec.querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Company", "Listed ▼", "Issue price", "Issue size", "Subscribed", "GMP said", "At listing", "Details"]);
-    const rows = within(sec).getAllByRole("row").slice(1);
-    expect(rows).toHaveLength(1);                                                   // only the issue listed in the last 30 days
-    expect(rows[0].textContent).toContain("Listed Co"); expect(rows[0].textContent).toContain("Mainboard · Foods"); expect(rows[0].textContent).toContain("9 Oct 2026");
-    expect(rows[0].textContent).toContain("₹22.98 Cr"); expect(rows[0].textContent).toContain("12.79x"); expect(rows[0].textContent).toContain("+5.0%"); expect(rows[0].textContent).toContain("+12.5%₹112.50");
-    expect(within(rows[0]).getByRole("link", { name: "Listed Co" }).getAttribute("href")).toBe("/ipo/12");
-    fireEvent.click(within(rows[0]).getByRole("button", { name: "Details: Listed Co" }));
-    expect(within(screen.getByRole("dialog")).getByText("Listing-day performance")).toBeTruthy();
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(within(sec).queryByRole("link", { name: /in All IPOs/ })).toBeNull();                 // the cross link to the old second page went
-  });
-  it("a search keeps the Listed table to the last 30 days (all 147 are in the second view)", () => {
-    const many = Array.from({ length: 30 }, (_, i) => mk({ id: 100 + i, name: `Older ${i}`, status: "listed", openDate: "2026-06-01", closeDate: "2026-06-03", listingDate: `2026-07-${String(1 + i).padStart(2, "0")}` }));
-    st.data = [bare, rich, listed, ...many];
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    fireEvent.change(screen.getByRole("searchbox", { name: "Search the IPO list" }), { target: { value: "older 1" } });
-    let sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
-    expect(within(sec).queryAllByRole("row")).toHaveLength(0);
-    expect(sec.textContent).toContain("No listing in the last 30 days matches these filters.");
-    fireEvent.change(screen.getByRole("searchbox", { name: "Search the IPO list" }), { target: { value: "listed" } });
-    sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
-    expect(within(sec).getAllByRole("row")).toHaveLength(2);
-    expect(within(sec).queryByRole("button", { name: /^Show \d+ more/ })).toBeNull();
-    expect(screen.getByRole("group", { name: "Filters on" }).textContent).toContain("listed");
-  });
-  it("task #329 (found while checking): the first view has no Status filter, only search and Board; a Not listed issue is in none of its groups", () => {
-    st.data = [bare, rich, listed, mk({ id: 7, name: "Stale Co", status: "not_listed", openDate: "2026-09-01", closeDate: "2026-09-03" })];
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    const now = document.querySelector('[data-ct-panel="now"]') as HTMLElement;
-    expect([...now.querySelectorAll(".p4-tools .dbx-ddl")].map((e) => e.textContent)).toEqual(["Board"]);
-    expect(within(now).queryByRole("button", { name: /^Status/ })).toBeNull();
-    expect(now.textContent).not.toContain("Stale Co");
-    expect([...document.querySelectorAll(".dw-kpis.p4-kpis > div")].map((d) => d.textContent)[2]).toBe("Closed, listing soon0");
-    fireEvent.click(screen.getByRole("button", { name: /^Board/ }));
-    expect([...screen.getByRole("dialog", { name: "Board" }).querySelectorAll(".dbx-opt")].map((o) => o.textContent)).toEqual(["All boards3", "Mainboard3", "SME0"]);
+    expect(dr.textContent).toContain("+12.5%");
+    expect(dr.textContent).toContain("Listing price ₹112.50 compared with the upper end of the price band ₹100: +₹12.50 per share.");
+    expect(dr.textContent).toContain("Listing price compared with the issue price; not a return on any investment.");
   });
   it("uses no advice wording", () => {
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    fireEvent.click(screen.getByRole("button", { name: "Details: Listed Co" }));
-    expect(document.body.textContent).not.toMatch(/\b(buy|sell|subscribe now|good listing|recommend)\b/i);
+    render(<MemoryRouter initialEntries={["/ipo?tab=listed"]}><IpoPage /></MemoryRouter>);
+    fireEvent.click(screen.getByRole("button", { name: "Listed Co: details" }));
+    expect(document.body.textContent).not.toMatch(/\b(buy|sell|subscribe now|apply now|good listing|recommend)\b/i);
   });
 });
 
@@ -150,13 +88,15 @@ const GMP = { board: "all", source: { name: "InvestorGain", url: "https://www.in
   items: [pt("bls", 46, 65.33), pt("sfc", 4.7, 7.61), pt("far", 300, 20), pt("zed", 0, -2), pt("capd", 110, 90, { board: "sme" }), pt("ring", 40, 90.2, { board: "sme" })],
   summary: { count: 6, beat: 2, short: 1, band: 2, bandPts: 5, directionRight: 3, medianGap: 19.3, fit: { slope: 1.03, intercept: 2 } } };
 const gmpSec = () => document.querySelector("#p4-gmp") as HTMLDetailsElement;
+const listedPage = () => render(<MemoryRouter initialEntries={["/ipo?tab=listed"]}><IpoPage /></MemoryRouter>);
 // jsdom does not open a <details> on a click of its summary; the browser does, then fires "toggle" (which the section listens to)
 const openGmp = () => { act(() => { const d = gmpSec(); fireEvent.click(d.querySelector("summary")!); d.open = true; d.dispatchEvent(new Event("toggle")); }); };
 
-describe("What GMP said vs what actually listed (task #307)", () => {
-  it("is closed until opened, after the timeline and before Listed, with its one-line summary", () => {
+describe("What GMP said vs what actually listed (task #307; under the Listed tab since task #716)", () => {
+  it("is closed until opened, under the Listed table, with its one-line summary", () => {
     st.gmp = GMP;
-    render(<IpoPage />, { wrapper: MemoryRouter });
+    listedPage();
+    expect(document.querySelector(".ipd-tw")!.compareDocumentPosition(gmpSec()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(gmpSec().open).toBe(false);
     expect(gmpSec().querySelector(".dw-accs")!.textContent).toBe("Of 6 issues, 2 (33%) listed within 5 points of what the GMP said, 2 higher and 1 lower. 1 SME issue with a GMP above 85% opened at the +90% cap. The typical gap was 19.7 points.");
     expect(gmpSec().querySelector(".p4-gr")).toBeNull();
@@ -167,7 +107,7 @@ describe("What GMP said vs what actually listed (task #307)", () => {
   });
   it("By GMP range (default): a row per range with its 100% bar, within 5 pts, median gap, 'See the N →' (opening the second view); few ranges marked; current issues under their range", () => {
     st.gmp = GMP; st.data = [bare, { ...rich, details: { ...rich.details, gmp: { rupees: 30, pct: 30, source: "InvestorGain" } } }, listed];
-    render(<IpoPage />, { wrapper: MemoryRouter }); openGmp();
+    listedPage(); openGmp();
     const rows = [...gmpSec().querySelectorAll(".p4-grr")];
     expect(rows.map((r) => r.querySelector(".p4-grl b")!.textContent)).toEqual(["Below 0%", "0%", "0–10%", "10–25%", "25–50%", "50–90%", "90% and above"]);
     const r25 = gmpSec().querySelector('.p4-grr[data-grow="r25"]')!;
@@ -176,12 +116,12 @@ describe("What GMP said vs what actually listed (task #307)", () => {
     expect(r25.querySelector(".p4-grw")!.textContent).toBe("0%within 5 pts");
     expect(gmpSec().querySelector('.p4-grr[data-grow="r90"] .s-cap')).toBeTruthy();
     fireEvent.click(within(r25 as HTMLElement).getByRole("button", { name: "See the 2 →" }));
-    expect(screen.getByRole("tab", { name: /Every IPO since 2020/ }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("button", { name: /^Every IPO since 2020/ }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getAllByRole("button", { name: /^Remove filter/ }).map((b) => b.textContent)).toEqual(["Status: Listed", "GMP said: 25–50%"]);
   });
   it("Table: Issue · Listed · GMP said · Listed vs issue · Gap (pts) · Subscribed · Result; the cap and the ring", () => {
     st.gmp = GMP;
-    render(<IpoPage />, { wrapper: MemoryRouter }); openGmp();
+    listedPage(); openGmp();
     fireEvent.click(within(gmpSec()).getByRole("button", { name: "Table" }));
     expect([...gmpSec().querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Issue", "Listed", "GMP said", "Listed vs issue", "Gap", "Subscribed", "Result"]);
     const row = (n: string) => within(gmpSec()).getAllByRole("row").find((r) => r.textContent!.startsWith(n))!;
@@ -191,7 +131,7 @@ describe("What GMP said vs what actually listed (task #307)", () => {
   });
   it("Every issue: zoomed to most issues, the ±5-point band, no fit line, the SME cap line, hollow dots outside the zoom, the tip with the result and the gap", () => {
     st.gmp = GMP;
-    render(<IpoPage />, { wrapper: MemoryRouter }); openGmp();
+    listedPage(); openGmp();
     fireEvent.click(within(gmpSec()).getByRole("button", { name: "Every issue" }));
     expect(within(gmpSec()).getByRole("button", { name: "Most issues (GMP up to 50%)" }).getAttribute("aria-pressed")).toBe("true");
     expect(gmpSec().querySelector(".g-band")).toBeTruthy(); expect(gmpSec().querySelector(".g-fit")).toBeNull(); expect(gmpSec().querySelector(".g-capl")).toBeTruthy();
@@ -205,22 +145,24 @@ describe("What GMP said vs what actually listed (task #307)", () => {
     fireEvent.click(within(gmpSec().querySelector(".p4-gzr")! as HTMLElement).getByRole("button", { name: "All" }));
     expect(gmpSec().textContent).toContain("1 issue lies outside this view");               // a GMP of 300% is beyond even "All" (up to 150%)
   });
-  it("filters: every option shows its count; chips with Clear these; the toolbar's Board sets the section's Board", () => {
+  it("filters: every option shows its count; chips with Clear these; the page's Type sets the section's Board", () => {
     st.gmp = GMP;
-    render(<IpoPage />, { wrapper: MemoryRouter }); openGmp();
+    listedPage(); openGmp();
     fireEvent.click(within(gmpSec()).getByRole("button", { name: /^Subscription/ }));
     expect([...screen.getByRole("dialog", { name: "Times subscribed" }).querySelectorAll(".dbx-opt")].map((o) => o.textContent)).toEqual(["Any subscription6", "Under 10x0", "10x – 50x6", "50x – 100x0", "Above 100x0"]);
     fireEvent.click(screen.getByRole("option", { name: /10x – 50x/ }));
     expect(gmpSec().querySelector(".p4-gch")!.textContent).toBe("10x – 50xClear these");
-    fireEvent.click(screen.getByRole("button", { name: /^Board/ }));
-    fireEvent.click(within(screen.getByRole("dialog", { name: "Board" })).getByRole("option", { name: /SME/ }));
+    fireEvent.change(screen.getByLabelText("Type"), { target: { value: "sme" } });
     expect(within(gmpSec().querySelector(".p4-gf .seg")! as HTMLElement).getByRole("button", { name: "SME" }).getAttribute("aria-pressed")).toBe("true");
     expect(gmpSec().querySelector(".ipo-gmp-lead")!.textContent).toContain("Of 2 issues");
   });
-  it("a card's 'How close GMP came ↓' opens the section on By GMP range, sets the issue's board and highlights its range", () => {
+  it("the details' 'How close GMP came for past listings →' opens the section under Listed on By GMP range, sets the issue's board and highlights its range", () => {
     st.gmp = GMP; st.data = [{ ...rich, kind: "sme", details: { ...rich.details, gmp: { rupees: 30, pct: 30, source: "InvestorGain" } } }, listed];
     render(<IpoPage />, { wrapper: MemoryRouter });
-    act(() => { fireEvent.click(screen.getByRole("button", { name: "How close GMP came ↓" })); });
+    fireEvent.click(screen.getByRole("button", { name: "Open Rich Co IPO details" }));
+    act(() => { fireEvent.click(screen.getByRole("button", { name: "How close GMP came for past listings →" })); });
+    expect(screen.queryByRole("dialog", { name: "Rich Co" })).toBeNull();
+    expect(screen.getByRole("tab", { name: /^Listed/ }).getAttribute("aria-selected")).toBe("true");
     expect(gmpSec().open).toBe(true);
     expect(within(gmpSec()).getByRole("button", { name: "By GMP range" }).getAttribute("aria-pressed")).toBe("true");
     expect(within(gmpSec().querySelector(".p4-gf .seg")! as HTMLElement).getByRole("button", { name: "SME" }).getAttribute("aria-pressed")).toBe("true");
@@ -228,7 +170,7 @@ describe("What GMP said vs what actually listed (task #307)", () => {
   });
   it("says so when there is no record yet", () => {
     st.gmp = { ...GMP, items: [], summary: { ...GMP.summary, count: 0 } };
-    render(<IpoPage />, { wrapper: MemoryRouter }); openGmp();
+    listedPage(); openGmp();
     expect(screen.getByText(/No listed issues with a GMP on record yet\./)).toBeTruthy();
   });
 });
@@ -246,7 +188,7 @@ describe("task #631: /ipo?open=<id> opens that IPO's Details", () => {
   it("an IPO that is not in the list leaves the page as it was, with no drawer and no error", () => {
     render(<MemoryRouter initialEntries={["/ipo?open=999"]}><IpoPage /></MemoryRouter>);
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(screen.getByRole("button", { name: "Details: Rich Co" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open Rich Co IPO details" })).toBeTruthy();
   });
 });
 

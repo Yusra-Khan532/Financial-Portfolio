@@ -26,29 +26,31 @@ const noGmp = mk({ id: 3, name: "Plain Co", status: "upcoming", openDate: "2026-
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-10-20T12:00:00")); });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
-describe("GMP source beside the IPO cards (task #631 I1)", () => {
-  it("a card shows a GMP: the source and what GMP is are visible beside the cards, before the first card section", () => {
+// Task #716 (the team's IPO dashboard pack): the line beside the cards became the pack's "About GMP" in the meta line above the status tabs (its
+// tooltip holds the whole note, open on hover and on keyboard focus), every card's "GMP (unofficial)" label, and InvestorGain linked in the source card.
+describe("GMP source beside the IPO cards (task #631 I1, in the pack's places since task #716)", () => {
+  it("a card shows a GMP: 'About GMP' above the cards says what GMP is and whose figure it is; the source card links InvestorGain", () => {
     st.data = [withGmp, noGmp];
     render(<IpoPage />, { wrapper: MemoryRouter });
-    expect(screen.getAllByText("Latest GMP (unofficial)").length).toBeGreaterThan(0);
-    const note = screen.getByTestId("gmp-note");
+    expect(document.querySelector(".ipd-ipc")!.textContent).toContain("GMP (unofficial) ₹12 · +12.0%");
+    const about = screen.getByText("About GMP").closest(".ipd-tip") as HTMLElement;
+    expect(about.getAttribute("tabindex")).toBe("0");                                            // reachable by keyboard and touch, not hover only
+    const note = about.querySelector("[role=tooltip]")!;
     expect(note.textContent).toMatch(/grey-market premium/);
+    expect(note.textContent).toMatch(/as InvestorGain recorded it/);
     expect(note.textContent).toMatch(/informal, unofficial price/);
     expect(note.textContent).toMatch(/not an exchange or company figure/);
     expect(note.textContent).toMatch(/not a forecast or advice/);
     expect(note.textContent).not.toMatch(/\b(buy|sell|should|recommend|apply now)\b/i);
-    const a = note.querySelector("a")!;
-    expect(a.textContent).toBe("InvestorGain");
+    expect(about.compareDocumentPosition(document.querySelector(".ipd-ipc")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // above the cards it describes
+    const a = screen.getByRole("link", { name: "InvestorGain" });
     expect(a.getAttribute("href")).toBe("https://www.investorgain.com/");
     expect(a.getAttribute("rel")).toContain("noopener");
-    const first = screen.getByRole("region", { name: "Open now" });
-    expect(note.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // the line sits above the cards it describes
-    expect(document.querySelector(".ipo-asof")!.textContent).toContain("GMP: InvestorGain (unofficial)");
+    expect(a.closest(".ipd-source")!.textContent).toContain("(unofficial)");
   });
-  it("no GMP on screen: no line, and the bottom line does not name a GMP source", () => {
+  it("no GMP on record for an issue: its card says so instead of a bare dash", () => {
     st.data = [noGmp];
-    render(<IpoPage />, { wrapper: MemoryRouter });
-    expect(screen.queryByTestId("gmp-note")).toBeNull();
-    expect(document.querySelector(".ipo-asof")!.textContent).not.toContain("GMP");
+    render(<MemoryRouter initialEntries={["/ipo?tab=upcoming"]}><IpoPage /></MemoryRouter>);
+    expect(document.querySelector(".ipd-ipc")!.textContent).toContain("GMP (unofficial) — not recorded");
   });
 });

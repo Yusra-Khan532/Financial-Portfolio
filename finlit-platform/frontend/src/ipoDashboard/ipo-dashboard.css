@@ -1,0 +1,435 @@
+/* Task #716 (Chinmay Jain, 13 Dec 2026): the team's "IPO dashboard" design pack (src/styles/tokens.css and ipo-dashboard.css), applied to /ipo.
+   Every class starts with .ipd- (no other file uses the prefix; the pack's own .ipo- names are taken by the old IPO sheets) and every rule sits under
+   .ipd, the page's root (and the layer that holds the details panel, the compare window, the tray and the toast, drawn into <body>), so nothing here
+   reaches another page. The pack's dark and light tokens are mapped onto the site's themes: dark on :root[data-theme="dark"] and on
+   :root:not([data-theme="light"]) (the site's default), light on :root[data-theme="light"]. The page sits in the site's layout, so it draws no top bar,
+   side menu, logo, theme button or Sign in of its own. Sizes are the pack's own (10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 19, 22, 27 px), read
+   through --ui-fs-* names; corners through --r-card, --r-ctl, --ui-r-mark and --ui-r-pill set to the pack's value on each rule (card 12, tile and info
+   box 9, input 8, button 7, pill 999). The views kept from the page before (every IPO since 2020, the GMP record, the deals) sit in .ipd-legacy and
+   keep their own sheets: no rule here styles an element (h1, p, table, button) by its tag alone. */
+:root:not([data-theme="light"]) .ipd, :root[data-theme="dark"] .ipd {
+  --ipd-bg: #10251E;
+  --ipd-side: #0C1B16;
+  --ipd-panel: #142820;
+  --ipd-raise: #193329;
+  --ipd-tile: #1e3b30;
+  --ipd-line: #23382d;
+  --ipd-line2: #30483B;
+  --ipd-lineH: #44634f;
+  --ipd-thead: #1b362b;
+  --ipd-hov: #1a3328;
+  --ipd-sel: #1d3d30;
+  --ipd-tx: #E8F0EA;
+  --ipd-tx2: #A1B5A9;
+  --ipd-tx3: #7C9486;          /* never on --ipd-raise (4.16:1): use --ipd-tx2 there */
+  --ipd-acc: #8FD9B5;
+  --ipd-accTx: #0b2a1d;
+  --ipd-accT: rgba(143, 217, 181, .14);
+  --ipd-pos: #39B77C;
+  --ipd-warn: #E8B65C;
+  --ipd-warnT: rgba(232, 182, 92, .14);
+  --ipd-neg: #E46C6C;
+  --ipd-negT: rgba(228, 108, 108, .14);
+  --ipd-posT: rgba(57, 183, 124, .15);
+  --ipd-info: #A1B5A9;
+  --ipd-infoT: rgba(161, 181, 169, .14);
+  --ipd-onAccT: rgba(11, 42, 29, .18);
+  --ipd-shine: #d6f5e5;
+  --ipd-ov: rgba(4, 12, 9, .55);
+  --ipd-sh: 0 18px 50px rgba(0, 0, 0, .45);
+}
+:root[data-theme="light"] .ipd {
+  --ipd-bg: #F3EFE4;
+  --ipd-side: #FFFDF8;
+  --ipd-panel: #FFFDF8;
+  --ipd-raise: #F7F3E9;
+  --ipd-tile: #E6F0E9;
+  --ipd-line: #E6DFCE;
+  --ipd-line2: #D2C9B3;
+  --ipd-lineH: #B9AE93;
+  --ipd-thead: #F1ECE0;
+  --ipd-hov: #F4EFE3;
+  --ipd-sel: #E4F1E8;
+  --ipd-tx: #16241D;
+  --ipd-tx2: #4C5C53;
+  --ipd-tx3: #5F6D65;
+  --ipd-acc: #1F6B4A;
+  --ipd-accTx: #FFFFFF;
+  --ipd-accT: rgba(31, 107, 74, .10);
+  --ipd-pos: #1C8152;
+  --ipd-warn: #8F5B07;
+  --ipd-warnT: rgba(143, 91, 7, .10);
+  --ipd-neg: #B23B3B;
+  --ipd-negT: rgba(178, 59, 59, .09);
+  --ipd-posT: rgba(28, 129, 82, .10);
+  --ipd-info: #4C5C53;
+  --ipd-infoT: rgba(76, 92, 83, .09);
+  --ipd-onAccT: rgba(255, 255, 255, .22);
+  --ipd-shine: #bfe6cf;
+  --ipd-ov: rgba(22, 36, 29, .35);
+  --ipd-sh: 0 18px 50px rgba(60, 48, 20, .14);
+}
+.ipd {
+  /* the pack's sizes between the site's steps (10, 10.5 and 27 px); 11, 11.5, 12.5, 13.5, 19 and 22 are the site's --ui-fs-* already */
+  --ui-fs-10: 10px; --ui-fs-10-5: 10.5px; --ui-fs-27: 27px;
+  --ipd-t: 160ms;
+}
+
+/* ---------- base (the pack's .ipo-root) ---------- */
+.ipd .ipd-main { max-width: 1688px; padding: 24px 0 16px; display: flex; flex-direction: column; gap: 24px; color: var(--ipd-tx); font-family: var(--sans, Inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: var(--fs-13); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.ipd :is(.ipd-main, .ipd-tray, .ipd-cmodal, .ipd-drawer, .ipd-toast) :focus-visible { outline: 2px solid var(--ipd-acc); outline-offset: 2px; }
+.ipd .ipd-num { font-variant-numeric: tabular-nums; }
+.ipd .ipd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ipd .ipd-card { background: var(--ipd-panel); border: 1px solid var(--ipd-line); --r-card: 12px; border-radius: var(--r-card); }
+.ipd .ipd-lbl { font-size: var(--ui-fs-10); font-weight: 600; letter-spacing: .07em; color: var(--ipd-tx3); text-transform: uppercase; }
+.ipd .ipd-btn { height: 34px; padding: 0 14px; --r-ctl: 7px; border-radius: var(--r-ctl); border: 1px solid var(--ipd-line2); background: var(--ipd-raise); color: var(--ipd-tx); font: inherit; font-size: var(--fs-12); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: all var(--ipd-t) ease; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.ipd .ipd-btn:hover:not(:disabled) { border-color: var(--ipd-lineH); background: var(--ipd-tile); }
+.ipd .ipd-btn:disabled { opacity: .5; cursor: default; }
+.ipd .ipd-btn--p { background: var(--ipd-acc); border-color: var(--ipd-acc); color: var(--ipd-accTx); font-weight: 600; }
+.ipd .ipd-btn--p:hover:not(:disabled) { background: var(--ipd-acc); border-color: var(--ipd-acc); filter: brightness(1.08); }
+.ipd .ipd-btn--sm { height: 30px; font-size: var(--ui-fs-11); padding: 0 11px; }
+.ipd .ipd-ic { width: 34px; height: 34px; --r-ctl: 7px; border-radius: var(--r-ctl); border: 1px solid var(--ipd-line2); background: var(--ipd-raise); display: inline-flex; align-items: center; justify-content: center; color: var(--ipd-tx2); font: inherit; font-size: var(--fs-16); transition: all var(--ipd-t) ease; padding: 0; flex-shrink: 0; cursor: pointer; }
+.ipd .ipd-ic:hover:not(:disabled) { color: var(--ipd-tx); border-color: var(--ipd-lineH); }
+.ipd .ipd-ic:disabled { opacity: .4; cursor: default; }
+.ipd .ipd-ic--sm { width: 30px; height: 30px; }
+.ipd .ipd-inp { height: 38px; --r-ctl: 8px; border-radius: var(--r-ctl); border: 1px solid var(--ipd-line2); background: var(--ipd-panel); color: var(--ipd-tx); padding: 0 12px 0 36px; font-family: inherit; outline: none; width: 100%; transition: border-color var(--ipd-t); }
+.ipd .ipd-inp:focus { border-color: var(--ipd-acc); }
+.ipd .ipd-inp::placeholder { color: var(--ipd-tx3); }
+.ipd .ipd-seg { display: flex; height: 38px; border: 1px solid var(--ipd-line2); --r-ctl: 8px; border-radius: var(--r-ctl); padding: 3px; background: var(--ipd-bg); gap: 2px; margin-left: auto; }
+.ipd .ipd-seg button { border: 0; background: none; --r-ctl: 6px; border-radius: var(--r-ctl); font: inherit; font-size: var(--fs-12); color: var(--ipd-tx2); padding: 0 12px; transition: all var(--ipd-t); white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; }
+.ipd .ipd-seg button:hover { color: var(--ipd-tx); }
+.ipd .ipd-seg button.is-on { background: var(--ipd-tile); color: var(--ipd-tx); font-weight: 500; }
+.ipd .ipd-seg__c { font-size: var(--ui-fs-11); color: var(--ipd-tx3); margin-left: 4px; }
+.ipd .ipd-tok { height: 26px; padding: 0 8px 0 10px; border-radius: var(--ui-r-pill); border: 0; background: var(--ipd-accT); color: var(--ipd-acc); font-size: var(--ui-fs-11-5); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+.ipd .ipd-lnk { background: none; border: 0; padding: 0; color: var(--ipd-acc); font: inherit; font-size: var(--ui-fs-11); font-weight: 500; text-decoration: none; cursor: pointer; }
+.ipd .ipd-lnk:hover { text-decoration: underline; }
+.ipd .ipd-lnk--body { font-size: inherit; }
+.ipd .ipd-badge { height: 22px; padding: 0 8px; border-radius: var(--ui-r-pill); font-size: var(--ui-fs-11); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ipd .ipd-badge i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.ipd .ipd-qb { height: 22px; padding: 0 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--ipd-line2); font-size: var(--ui-fs-11); color: var(--ipd-tx2); display: inline-flex; align-items: center; white-space: nowrap; }
+.ipd .ipd-qb--na { border-style: dashed; color: var(--ipd-tx3); }
+.ipd .ipd-onr .ipd-lbl, .ipd .ipd-onr .ipd-sub { color: var(--ipd-tx2); }
+.ipd .ipd-tile { --r-card: 9px; border-radius: var(--r-card); background: var(--ipd-tile); color: var(--ipd-acc); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.ipd .ipd-tile--36 { width: 36px; height: 36px; font-size: var(--fs-12); }
+.ipd .ipd-tile--30 { width: 30px; height: 30px; font-size: var(--ui-fs-11); }
+.ipd .ipd-tile--44 { width: 44px; height: 44px; font-size: var(--fs-14); }
+.ipd .ipd-tip { position: relative; display: inline-flex; }
+.ipd .ipd-tb { display: none; position: absolute; z-index: 45; top: calc(100% + 8px); left: 0; width: 240px; padding: 10px 12px; background: var(--ipd-panel); border: 1px solid var(--ipd-line2); --r-card: 9px; border-radius: var(--r-card); font-size: var(--ui-fs-11-5); line-height: 1.5; color: var(--ipd-tx2); font-weight: 400; text-transform: none; letter-spacing: 0; white-space: normal; box-shadow: var(--ipd-sh); text-align: left; }
+.ipd .ipd-tip:hover .ipd-tb, .ipd .ipd-tip:focus-within .ipd-tb { display: block; }
+.ipd .ipd-tb--up { top: auto; bottom: calc(100% + 8px); }
+.ipd .ipd-tb--rt { left: auto; right: 0; }
+.ipd .ipd-tb--one { width: auto; white-space: nowrap; }
+.ipd .ipd-acc { width: 100%; border: 0; background: none; padding: 16px; display: flex; justify-content: space-between; gap: 12px; color: var(--ipd-tx); font: inherit; font-size: var(--ui-fs-13-5); font-weight: 500; text-align: left; --r-ctl: 8px; border-radius: var(--r-ctl); cursor: pointer; }
+.ipd .ipd-acc:hover { background: var(--ipd-hov); }
+.ipd .ipd-scr::-webkit-scrollbar { width: 10px; height: 10px; }
+.ipd .ipd-scr::-webkit-scrollbar-thumb { background: var(--ipd-line2); --r-ctl: 10px; border-radius: var(--r-ctl); }
+.ipd .ipd-scr::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- meter, journey, key dates ---------- */
+.ipd .ipd-meter { display: block; position: relative; height: 6px; --r-ctl: 6px; border-radius: var(--r-ctl); background: var(--ipd-line); overflow: visible; }
+.ipd .ipd-meter__fill { position: absolute; left: 0; top: 0; bottom: 0; --r-ctl: 6px; border-radius: var(--r-ctl); background: linear-gradient(90deg, var(--ipd-acc), var(--ipd-pos)); transition: width .5s ease; }
+.ipd .ipd-meter__onex { position: absolute; top: -4px; bottom: -4px; width: 2px; --ui-r-mark: 2px; border-radius: var(--ui-r-mark); background: var(--ipd-tx2); opacity: .7; }
+.ipd .ipd-meter--card { margin: 6px 0; max-width: 220px; }
+.ipd .ipd-ipc:hover .ipd-meter__fill { background-size: 200% 100%; background-image: linear-gradient(90deg, var(--ipd-acc) 0%, var(--ipd-pos) 40%, var(--ipd-shine) 50%, var(--ipd-pos) 60%, var(--ipd-acc) 100%); animation: ipd-shim 1.2s linear infinite; }
+.ipd .ipd-gmpbox { border: 1px dashed var(--ipd-line2); --r-card: 9px; border-radius: var(--r-card); padding: 12px 16px; }
+.ipd .ipd-tl { position: relative; padding-left: 4px; }
+.ipd .ipd-tlr { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--ipd-line); }
+.ipd .ipd-tld { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ipd-line2); background: var(--ipd-panel); flex-shrink: 0; }
+.ipd .ipd-tlr.is-done .ipd-tld { background: var(--ipd-acc); border-color: var(--ipd-acc); }
+.ipd .ipd-tlr.is-done { color: var(--ipd-tx2); }
+.ipd .ipd-tlr.is-now .ipd-tld { border-color: var(--ipd-warn); background: var(--ipd-warn); box-shadow: 0 0 0 4px var(--ipd-warnT); }
+
+/* ---------- page head ---------- */
+.ipd .ipd-head { display: flex; flex-direction: column; gap: 12px; }
+.ipd .ipd-crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--ui-fs-11-5); color: var(--ipd-tx3); }
+.ipd .ipd-crumbs .ipd-lnk { color: var(--ipd-tx3); font-size: var(--ui-fs-11-5); }
+.ipd .ipd-crumbs > span:last-child { color: var(--ipd-tx); }
+.ipd .ipd-h1 { margin: 0; font-family: inherit; font-size: var(--ui-fs-27); font-weight: 600; line-height: 1.25; letter-spacing: normal; color: var(--ipd-tx); text-wrap: initial; max-width: none; }
+/* the page title is the site's ui-title (headings310) at the pack's 27/600 in the page's sans: this outranks the app pages' 32/500 serif title rule
+   (finlit-premium.css, .is-side .shell-main h1.ui-title:not(...):not(...)) inside this page only */
+.ipd h1.ui-title.ipd-h1:not(.ui-title--read):not(.ui-title--marketing):not(.ui-title--x) { margin: 0; font-family: inherit; font-size: var(--ui-fs-27); font-weight: 600; line-height: 1.25; letter-spacing: normal; color: var(--ipd-tx); }
+.ipd .ipd-h2 { margin: 0; font-family: inherit; font-size: var(--ui-fs-19); font-weight: 600; line-height: 1.3; letter-spacing: normal; color: var(--ipd-tx); }
+.ipd .ipd-flt { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ipd .ipd-flt__q { flex: 1 1 280px; max-width: 520px; position: relative; display: flex; align-items: center; margin: 0; }
+.ipd .ipd-flt__q svg { position: absolute; left: 12px; color: var(--ipd-tx3); pointer-events: none; }
+.ipd .ipd-flt__sel { display: flex; margin: 0; }
+.ipd .ipd-sel { height: 38px; --r-ctl: 8px; border-radius: var(--r-ctl); border: 1px solid var(--ipd-line2); background-color: var(--ipd-panel); color: var(--ipd-tx); font-family: inherit; padding: 0 32px 0 12px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--ipd-t); background-image: linear-gradient(45deg, transparent 50%, var(--ipd-tx2) 50%), linear-gradient(135deg, var(--ipd-tx2) 50%, transparent 50%); background-position: calc(100% - 16px) 16px, calc(100% - 11px) 16px; background-size: 5px 5px; background-repeat: no-repeat; min-height: 0; box-shadow: none; }
+.ipd .ipd-sel:hover { border-color: var(--ipd-lineH); }
+.ipd .ipd-sel:focus { border-color: var(--ipd-acc); outline: none; }
+.ipd .ipd-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: var(--ui-fs-11-5); color: var(--ipd-tx3); }
+.ipd .ipd-meta__item, .ipd .ipd-meta__lnk, .ipd .ipd-help { display: inline-flex; align-items: center; gap: 6px; }
+.ipd .ipd-meta .ipd-meta__lnk { color: var(--ipd-tx3); font-size: var(--ui-fs-11-5); font-weight: 400; }
+.ipd .ipd-meta b { color: var(--ipd-tx); font-weight: 500; }
+.ipd .ipd-help { cursor: help; }
+.ipd .ipd-cal { position: relative; display: inline-flex; }
+.ipd .ipd-cal__panel { position: absolute; z-index: 46; top: calc(100% + 8px); left: 0; width: min(420px, calc(100vw - 32px)); padding: 12px; background: var(--ipd-panel); border: 1px solid var(--ipd-line2); --r-card: 12px; border-radius: var(--r-card); box-shadow: var(--ipd-sh); font-size: var(--fs-13); color: var(--ipd-tx); }
+
+/* ---------- status tabs ---------- */
+.ipd .ipd-stabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--ipd-line2); --r-card: 12px; border-radius: var(--r-card); background: var(--ipd-panel); }
+.ipd .ipd-stab { height: 40px; border: 0; --r-card: 9px; border-radius: var(--r-card); background: none; color: var(--ipd-tx2); font: inherit; font-size: var(--fs-12); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all var(--ipd-t); position: relative; cursor: pointer; }
+.ipd .ipd-stab:hover { color: var(--ipd-tx); background: var(--ipd-hov); }
+.ipd .ipd-stab.is-on { background: var(--ipd-acc); color: var(--ipd-accTx); font-weight: 600; }
+.ipd .ipd-stab__c { min-width: 20px; height: 18px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--ipd-raise); font-size: var(--ui-fs-11); color: var(--ipd-tx2); display: inline-flex; align-items: center; justify-content: center; }
+.ipd .ipd-stab.is-on .ipd-stab__c { background: var(--ipd-onAccT); color: var(--ipd-accTx); }
+
+/* ---------- section head, quick filters ---------- */
+.ipd .ipd-sec-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.ipd .ipd-sec-h .ipd-seg { align-self: center; }
+.ipd .ipd-cnt { font-size: var(--fs-12); color: var(--ipd-tx3); }
+.ipd .ipd-blurb { margin: 0 0 12px; font-size: var(--ui-fs-12-5); color: var(--ipd-tx2); line-height: 1.5; max-width: none; }
+.ipd .ipd-quick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.ipd .ipd-quick .ipd-lbl { margin-right: 4px; }
+.ipd .ipd-qc { height: 32px; padding: 0 14px; border-radius: var(--ui-r-pill); border: 1px solid var(--ipd-line2); background: var(--ipd-panel); color: var(--ipd-tx2); font: inherit; font-size: var(--ui-fs-11-5); display: inline-flex; align-items: center; gap: 8px; transition: all var(--ipd-t); white-space: nowrap; cursor: pointer; }
+.ipd .ipd-qc:hover { border-color: var(--ipd-lineH); color: var(--ipd-tx); transform: translateY(-1px); }
+.ipd .ipd-qc.is-on { background: var(--ipd-accT); border-color: var(--ipd-acc); color: var(--ipd-acc); font-weight: 600; }
+.ipd .ipd-qc__c { font-size: var(--ui-fs-11); opacity: .75; }
+.ipd .ipd-tiph { margin-left: auto; font-size: var(--ui-fs-11); color: var(--ipd-tx3); }
+.ipd .ipd-empty { padding: 44px 24px; text-align: center; font-size: var(--ui-fs-12-5); color: var(--ipd-tx2); }
+
+/* ---------- IPO card ---------- */
+.ipd .ipd-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ipd .ipd-ipc { position: relative; text-align: left; width: 100%; padding: 0; display: flex; flex-direction: column; transition: transform var(--ipd-t) ease, border-color var(--ipd-t) ease, box-shadow var(--ipd-t) ease; animation: ipd-rise .35s ease both; }
+.ipd .ipd-ipc:hover, .ipd .ipd-ipc:has(.ipd-hit:focus-visible) { transform: translateY(-3px); border-color: var(--ipd-lineH); box-shadow: var(--ipd-sh); }
+.ipd .ipd-ipc .ipd-tile { transition: transform var(--ipd-t), background var(--ipd-t), color var(--ipd-t); }
+.ipd .ipd-ipc:is(:hover, :has(.ipd-hit:focus-visible)) .ipd-tile { transform: rotate(-6deg) scale(1.06); background: var(--ipd-acc); color: var(--ipd-accTx); }
+.ipd .ipd-ipc .ipd-nmx { transition: color var(--ipd-t); }
+.ipd .ipd-ipc:is(:hover, :has(.ipd-hit:focus-visible)) .ipd-nmx { color: var(--ipd-acc); }
+.ipd .ipd-ipc.is-cmp { border-color: var(--ipd-acc); box-shadow: 0 0 0 1px var(--ipd-acc); }
+.ipd .ipd-hit { position: absolute; inset: 0; z-index: 1; border: 0; background: none; --r-card: 12px; border-radius: var(--r-card); cursor: pointer; padding: 0; }
+.ipd .ipd-hit:focus-visible { outline: 2px solid var(--ipd-acc); outline-offset: 2px; }
+.ipd .ipd-cb { position: relative; pointer-events: none; }
+.ipd .ipd-act { pointer-events: auto; position: relative; z-index: 2; }
+.ipd .ipd-ipc__body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.ipd .ipd-ipc__head { display: flex; gap: 12px; align-items: flex-start; width: 100%; }
+.ipd .ipd-ipc__title { flex: 1; min-width: 0; }
+.ipd .ipd-nmx { display: block; font-size: var(--fs-13); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ipd .ipd-ipc__tags { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.ipd .ipd-ipc__side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.ipd .ipd-chipw { height: 22px; padding: 0 8px; border-radius: var(--ui-r-pill); font-size: var(--ui-fs-11); font-weight: 600; display: inline-flex; align-items: center; white-space: nowrap; }
+.ipd .ipd-pulse { animation: ipd-pchip 1.8s ease-in-out infinite; }
+.ipd .ipd-star { width: 30px; height: 30px; --r-ctl: 7px; border-radius: var(--r-ctl); border: 1px solid transparent; background: none; color: var(--ipd-tx3); display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: all var(--ipd-t); cursor: pointer; }
+.ipd .ipd-star:hover { color: var(--ipd-warn); border-color: var(--ipd-line2); transform: scale(1.1); }
+.ipd .ipd-star.is-on { color: var(--ipd-warn); }
+.ipd .ipd-star.is-on svg { animation: ipd-popstar .3s ease; }
+.ipd .ipd-fx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ipd .ipd-k { display: block; font-size: var(--ui-fs-10); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ipd-tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ipd .ipd-v { display: block; font-size: var(--ui-fs-12-5); font-weight: 600; margin-top: 2px; }
+.ipd .ipd-jr { display: block; position: relative; height: 4px; border-radius: var(--ui-r-mark); background: var(--ipd-line); margin: -4px 0 4px; }
+.ipd .ipd-jr__f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--ui-r-mark); background: var(--ipd-acc); transform-origin: left; }
+.ipd .ipd-ipc:is(:hover, :has(.ipd-hit:focus-visible)) .ipd-jr__f { animation: ipd-draw .6s ease; }
+.ipd .ipd-jr i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ipd-panel); border: 2px solid var(--ipd-line2); }
+.ipd .ipd-jr i.is-d { border-color: var(--ipd-acc); background: var(--ipd-acc); }
+.ipd .ipd-jr__t { position: absolute; top: 8px; transform: translateX(-50%); font-size: var(--ui-fs-10); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ipd-warn); opacity: 0; transition: opacity var(--ipd-t); }
+.ipd .ipd-ipc:is(:hover, :has(.ipd-hit:focus-visible)) .ipd-jr__t { opacity: 1; }
+.ipd .ipd-lotline { font-size: var(--ui-fs-11-5); color: var(--ipd-tx2); }
+.ipd .ipd-foot { width: 100%; border-top: 1px solid var(--ipd-line); padding: 12px 16px 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; background: var(--ipd-raise); --r-card: 11px; border-radius: 0 0 var(--r-card) var(--r-card); transition: background var(--ipd-t); margin-top: auto; }
+.ipd .ipd-ipc:is(:hover, :has(.ipd-hit:focus-visible)) .ipd-foot { background: var(--ipd-tile); }
+.ipd .ipd-foot__main { flex: 1; min-width: 0; }
+.ipd .ipd-foot__k { display: block; font-size: var(--ui-fs-10); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ipd-tx2); }
+.ipd .ipd-foot__v { display: block; font-size: var(--ui-fs-22); font-weight: 600; line-height: 1.3; }
+.ipd .ipd-foot__s { display: block; font-size: var(--ui-fs-11); color: var(--ipd-tx2); }
+.ipd .ipd-foot__end { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.ipd .ipd-cmpb { height: 30px; padding: 0 11px; --r-ctl: 7px; border-radius: var(--r-ctl); border: 1px dashed var(--ipd-line2); background: var(--ipd-panel); color: var(--ipd-tx2); font: inherit; font-size: var(--ui-fs-11); font-weight: 500; transition: all var(--ipd-t); white-space: nowrap; cursor: pointer; }
+.ipd .ipd-cmpb:hover:not(:disabled) { border-color: var(--ipd-acc); color: var(--ipd-acc); border-style: solid; }
+.ipd .ipd-cmpb.is-on { background: var(--ipd-acc); border: 1px solid var(--ipd-acc); color: var(--ipd-accTx); font-weight: 600; }
+.ipd .ipd-cmpb:disabled { opacity: .4; cursor: default; }
+.ipd .ipd-go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--ui-fs-11-5); font-weight: 500; color: var(--ipd-acc); opacity: 0; transform: translateX(-6px); transition: all var(--ipd-t); }
+.ipd .ipd-ipc:is(:hover, :has(.ipd-hit:focus-visible)) .ipd-go { opacity: 1; transform: none; }
+
+/* ---------- Listed: chart and table ---------- */
+.ipd .ipd-chart { padding: 16px 20px; margin-bottom: 16px; }
+.ipd .ipd-chart__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.ipd .ipd-chart__t { font-size: var(--fs-14); font-weight: 600; }
+.ipd .ipd-chart__s { font-size: var(--ui-fs-11-5); color: var(--ipd-tx2); }
+.ipd .ipd-chart__s b { font-weight: 600; }
+.ipd .ipd-chart__note { font-size: var(--ui-fs-10-5); color: var(--ipd-tx3); margin-top: 6px; }
+.ipd .ipd-chart__none { margin: 0; padding: 18px 4px; font-size: var(--ui-fs-12-5); color: var(--ipd-tx2); }
+.ipd .ipd-lbars { display: flex; gap: 6px; height: 112px; padding: 0 32px 0 4px; position: relative; }
+.ipd .ipd-lbars__zero { position: absolute; left: 0; right: 28px; height: 1px; background: var(--ipd-line2); }
+.ipd .ipd-lbars__zl { position: absolute; right: 0; transform: translateY(50%); font-size: var(--ui-fs-10); color: var(--ipd-tx3); }
+.ipd .ipd-lb { flex: 1; min-width: 8px; position: relative; height: 100%; border: 0; background: none; padding: 0; cursor: pointer; border-radius: var(--ui-r-mark); }
+.ipd .ipd-lb:hover { background: var(--ipd-hov); }
+.ipd .ipd-lb i { position: absolute; left: 0; right: 0; display: block; --ui-r-mark: 3px; border-radius: var(--ui-r-mark); transition: filter var(--ipd-t), transform var(--ipd-t); transform-origin: bottom; }
+.ipd .ipd-lb:hover i, .ipd .ipd-lb.is-hot i { filter: brightness(1.25); transform: scaleX(1.25); }
+.ipd .ipd-lb .ipd-lb__tb { bottom: calc(100% + 8px); top: auto; left: 50%; transform: translateX(-50%); width: 200px; }
+.ipd .ipd-lb:hover .ipd-lb__tb, .ipd .ipd-lb:focus-visible .ipd-lb__tb { display: block; }
+.ipd .ipd-lb__tb b { display: block; color: var(--ipd-tx); font-weight: 600; }
+.ipd .ipd-twrap { position: relative; }
+.ipd .ipd-twrap::after { content: ""; position: absolute; top: 1px; right: 11px; bottom: 11px; width: 36px; background: linear-gradient(90deg, transparent, var(--ipd-panel)); pointer-events: none; --r-card: 12px; border-radius: 0 var(--r-card) var(--r-card) 0; }
+.ipd .ipd-tw { position: relative; overflow: auto; max-height: 680px; border: 1px solid var(--ipd-line2); --r-card: 12px; border-radius: var(--r-card); background: var(--ipd-panel); }
+.ipd .ipd-t { width: 100%; min-width: 1080px; border-collapse: separate; border-spacing: 0; overflow: clip; font-size: var(--ui-fs-12-5); margin: 0; }
+.ipd .ipd-t th { position: sticky; top: 0; z-index: 2; height: 38px; background: var(--ipd-thead); font-size: var(--ui-fs-11); font-weight: 500; color: var(--ipd-tx2); text-align: right; vertical-align: middle; padding: 0 16px; border: 0; border-bottom: 1px solid var(--ipd-line2); border-radius: 0; white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; box-shadow: none; }
+/* the pack's header is 11/500 capitals; the site keeps table headers in sentence case with !important (:where(.shell) thead :is(th, th *)) */
+.ipd .ipd-t thead :is(th, th *) { text-transform: uppercase !important; }
+/* and it centres every cell with !important (finlit-premium.css, :where(.shell, .lp, body) :is(th, td)); the pack reads figures from the right and
+   the company from the left, as the ask-ai table does with the same weight */
+.ipd .ipd-t :is(th, td) { text-align: right !important; }
+.ipd .ipd-t :is(th, td):first-child { text-align: left !important; }
+.ipd .ipd-ct :is(th, td) { text-align: left !important; }
+/* and it sets the sorted column's cells in 600 (finlit-premium.css, :where(.shell) table:has(… [aria-sort] …)); the pack marks the sort in the header only */
+.ipd #ipd-listed > tbody > tr > td { font-weight: 400 !important; }
+.ipd .ipd-split th { text-align: left !important; }
+.ipd .ipd-split td { text-align: right !important; }
+.ipd .ipd-t th.ipd-t__co { width: 26%; text-align: left; left: 0; z-index: 3; }
+.ipd .ipd-t th.ipd-t__n { width: 10%; }
+.ipd .ipd-t td { height: 62px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--ipd-line); font-size: var(--ui-fs-12-5); text-align: right; vertical-align: middle; background: var(--ipd-panel); color: var(--ipd-tx); transition: background var(--ipd-t); white-space: nowrap; box-shadow: none; }
+.ipd .ipd-t td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; }
+.ipd .ipd-t td b { font-weight: 600; }
+.ipd .ipd-t tbody tr:last-child td { border-bottom: 0; }
+.ipd .ipd-t tbody tr { cursor: pointer; }
+.ipd .ipd-t tbody tr:hover td, .ipd .ipd-t tbody tr.is-hot td { background: var(--ipd-hov); }
+.ipd .ipd-t tbody tr > td:first-child { box-shadow: none; }
+.ipd .ipd-t tbody tr.is-hot > td:first-child, .ipd .ipd-t tbody tr:hover > td:first-child { box-shadow: inset 3px 0 0 var(--ipd-acc); }
+.ipd .ipd-t tbody tr:not(.is-hot):hover > td:first-child { box-shadow: none; }
+.ipd .ipd-t td.ipd-muted { color: var(--ipd-tx2); }
+.ipd .ipd-sorth { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; transition: color var(--ipd-t); }
+.ipd .ipd-sorth:hover { color: var(--ipd-tx); }
+.ipd .ipd-sorth.is-on { color: var(--ipd-acc); }
+.ipd .ipd-nm { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 290px; cursor: pointer; }
+.ipd .ipd-nm .ipd-tile { transition: transform var(--ipd-t), background var(--ipd-t), color var(--ipd-t); }
+.ipd .ipd-t tbody tr:hover .ipd-nm .ipd-tile { transform: scale(1.08); background: var(--ipd-acc); color: var(--ipd-accTx); }
+.ipd .ipd-t tbody tr:hover .ipd-nm__n { color: var(--ipd-acc); text-decoration: underline; text-underline-offset: 3px; }
+.ipd .ipd-nm__t { min-width: 0; }
+.ipd .ipd-nm__n { display: block; font-size: var(--fs-13); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ipd .ipd-nm__s { display: block; font-size: var(--ui-fs-10-5); color: var(--ipd-tx3); }
+.ipd .ipd-gbar { display: inline-block; height: 6px; --r-ctl: 6px; border-radius: var(--r-ctl); vertical-align: middle; margin-left: 8px; transition: transform .2s; transform-origin: left; }
+.ipd .ipd-t tbody tr:hover .ipd-gbar { transform: scaleX(1.15); }
+.ipd .ipd-foot-note { font-size: var(--ui-fs-11); color: var(--ipd-tx3); margin-top: 8px; }
+.ipd .ipd-gmprec { margin-top: 24px; }
+
+/* ---------- next seven weeks (kept from the page before, drawn as a pack chart card) ---------- */
+.ipd .ipd-tline { margin: 16px 0 0; }
+.ipd .ipd-tline__axis { position: relative; height: 18px; margin: 0 4px; font-size: var(--ui-fs-10); color: var(--ipd-tx3); }
+.ipd .ipd-tline__axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ipd .ipd-tline__rows { position: relative; margin: 0 4px 18px; padding: 4px 0; border-top: 1px solid var(--ipd-line); }
+.ipd .ipd-tline__today { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ipd-warn); z-index: 1; }
+.ipd .ipd-tline__today b { position: absolute; top: auto; bottom: -18px; transform: translateX(-50%); font-size: var(--ui-fs-10); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ipd-warn); white-space: nowrap; }
+.ipd .ipd-tline__row { position: relative; height: 26px; }
+.ipd .ipd-tline__bar { position: absolute; top: 7px; height: 12px; border: 0; padding: 0; --ui-r-mark: 3px; border-radius: var(--ui-r-mark); cursor: pointer; }
+.ipd .ipd-tline__bar:hover { filter: brightness(1.15); }
+.ipd .ipd-tline__row em { position: absolute; top: 4px; font-style: normal; font-size: var(--ui-fs-11); color: var(--ipd-tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30%; }
+
+/* ---------- compare tray and window, details panel, toast (drawn into <body> in .ipd.ipd-layer) ---------- */
+.ipd .ipd-ov { position: fixed; inset: 0; background: var(--ipd-ov); z-index: var(--z-backdrop, 300); border: 0; width: 100%; padding: 0; cursor: default; animation: ipd-fd .2s ease; }
+.ipd .ipd-tray { position: fixed; left: 50%; bottom: calc(var(--ui-bar-h, 0px) + 16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; z-index: var(--z-tray, 50); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; background: var(--ipd-side); color: var(--ipd-tx); border: 1px solid var(--ipd-acc); --r-card: 12px; border-radius: var(--r-card); box-shadow: var(--ipd-sh); animation: ipd-trayin .25s ease; max-width: calc(100vw - 32px); flex-wrap: wrap; font-family: var(--sans, Inter), system-ui, sans-serif; font-size: var(--fs-13); }
+.ipd .ipd-tray__t { font-size: var(--fs-12); font-weight: 600; }
+.ipd .ipd-tray .ipd-tok { height: 30px; padding: 0 6px 0 10px; }
+.ipd .ipd-tok__x { width: 22px; height: 22px; color: var(--ipd-acc); font-size: var(--fs-14); }
+.ipd .ipd-tray__h { font-size: var(--ui-fs-11); color: var(--ipd-tx3); }
+.ipd .ipd-cmodal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(960px, 95vw); max-height: 88vh; overflow: auto; background: var(--ipd-panel); color: var(--ipd-tx); border: 1px solid var(--ipd-line2); --r-card: 12px; border-radius: var(--r-card); z-index: var(--z-modal, 310); box-shadow: var(--ipd-sh); animation: ipd-pop .2s ease; font-family: var(--sans, Inter), system-ui, sans-serif; font-size: var(--fs-13); line-height: 1.5; }
+.ipd .ipd-cmodal__bar { position: sticky; top: 0; z-index: 3; background: var(--ipd-panel); padding: 12px 24px; border-bottom: 1px solid var(--ipd-line); display: flex; align-items: center; gap: 8px; }
+.ipd .ipd-cmodal__t { flex: 1; font-size: var(--fs-14); font-weight: 600; }
+.ipd .ipd-cmodal__h { font-size: var(--ui-fs-11); color: var(--ipd-tx3); }
+.ipd .ipd-cmodal__body { padding: 16px 24px 24px; overflow-x: auto; }
+.ipd .ipd-cmodal__note { font-size: var(--ui-fs-11); color: var(--ipd-tx3); margin-top: 12px; }
+.ipd .ipd-ct { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; margin: 0; font-size: var(--ui-fs-12-5); }
+.ipd .ipd-ct th, .ipd .ipd-ct td { padding: 12px 16px; border: 0; border-bottom: 1px solid var(--ipd-line); border-radius: 0; font-size: var(--ui-fs-12-5); text-align: left; vertical-align: top; background: var(--ipd-panel); color: var(--ipd-tx); white-space: normal; position: static; box-shadow: none; }
+.ipd .ipd-ct thead th { background: var(--ipd-thead); font-size: var(--fs-12); font-weight: 600; position: sticky; top: 0; text-transform: none; letter-spacing: normal; }
+.ipd .ipd-ct .ipd-ct__k { width: 22%; }
+.ipd .ipd-ct .ipd-ct__c { width: 26%; }
+.ipd .ipd-ct tbody th { font-size: var(--ui-fs-11); font-weight: 500; color: var(--ipd-tx2); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.ipd .ipd-ct tbody tr:hover td, .ipd .ipd-ct tbody tr:hover th { background: var(--ipd-hov); }
+.ipd .ipd-ct td.is-best { color: var(--ipd-pos); font-weight: 600; }
+.ipd .ipd-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--ipd-panel); color: var(--ipd-tx); border-left: 1px solid var(--ipd-line2); z-index: var(--z-drawer, 320); display: flex; flex-direction: column; animation: ipd-sl .22s ease; box-shadow: var(--ipd-sh); font-family: var(--sans, Inter), system-ui, sans-serif; font-size: var(--fs-13); line-height: 1.5; }
+.ipd .ipd-drawer__bar { padding: 12px 24px; border-bottom: 1px solid var(--ipd-line); display: flex; align-items: center; gap: 8px; }
+.ipd .ipd-drawer__bar .ipd-lbl { flex: 1; }
+.ipd .ipd-drawer__body { flex: 1; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; overscroll-behavior: contain; }
+.ipd .ipd-drawer__foot { padding: 12px 24px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--ipd-line); display: flex; gap: 8px; flex-wrap: wrap; }
+.ipd .ipd-foot-why { flex-basis: 100%; order: 3; }
+.ipd .ipd-bh { display: flex; gap: 12px; align-items: center; }
+.ipd .ipd-bh__t { flex: 1; min-width: 0; }
+.ipd .ipd-bh__n { margin: 0; font-family: inherit; font-size: var(--ui-fs-19); font-weight: 600; line-height: 1.25; letter-spacing: normal; color: var(--ipd-tx); }
+.ipd .ipd-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ipd .ipd-muted-s { font-size: var(--ui-fs-11); color: var(--ipd-tx2); }
+.ipd .ipd-row .ipd-muted-s { font-size: var(--ui-fs-11-5); }
+.ipd .ipd-box { background: var(--ipd-raise); --r-card: 9px; border-radius: var(--r-card); padding: 14px 16px; }
+.ipd .ipd-big { font-size: var(--ui-fs-22); font-weight: 600; margin-top: 2px; line-height: 1.2; }
+.ipd .ipd-box .ipd-sub { font-size: var(--ui-fs-11); margin-top: 2px; }
+.ipd .ipd-calc { border: 1px solid var(--ipd-line2); --r-card: 12px; border-radius: var(--r-card); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.ipd .ipd-calc__h { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ipd .ipd-calc__r { display: flex; align-items: center; gap: 12px; }
+.ipd .ipd-calc__n { text-align: center; min-width: 64px; }
+.ipd .ipd-calc__n .ipd-big { margin: 0; }
+.ipd .ipd-calc__amt { margin-left: auto; text-align: right; }
+.ipd .ipd-amt { font-size: var(--ui-fs-19); font-weight: 600; }
+.ipd .ipd-gap8 { margin-bottom: 8px; }
+.ipd .ipd-mt4 { margin-top: 4px; }
+.ipd .ipd-mt8 { margin-top: 8px; }
+.ipd .ipd-mt16 { margin-top: 16px; }
+.ipd .ipd-mb8 { margin-bottom: 8px; }
+.ipd .ipd-pad24 { padding: 24px; }
+.ipd .ipd-tl__k { flex: 1; font-size: var(--ui-fs-12-5); }
+.ipd .ipd-tl__v { font-size: var(--ui-fs-12-5); font-weight: 600; }
+.ipd .ipd-dem { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.ipd .ipd-dem .ipd-muted-s { font-size: var(--ui-fs-11-5); text-align: right; }
+.ipd .ipd-dem__v { font-size: var(--fs-14); font-weight: 600; }
+.ipd .ipd-split { width: 100%; margin: 8px 0 0; border-collapse: separate; border-spacing: 0; font-size: var(--fs-12); }
+.ipd .ipd-split th, .ipd .ipd-split td { padding: 6px 0; border: 0; border-bottom: 1px solid var(--ipd-line); border-radius: 0; background: none; font-size: var(--fs-12); font-weight: 400; color: var(--ipd-tx2); text-align: left; text-transform: none; letter-spacing: normal; position: static; box-shadow: none; white-space: normal; }
+.ipd .ipd-split td { text-align: right; color: var(--ipd-tx); font-weight: 600; }
+.ipd .ipd-gmp__r { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ipd .ipd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.ipd .ipd-fact { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--ipd-line); font-size: var(--fs-12); }
+.ipd .ipd-fact span:first-child { color: var(--ipd-tx3); }
+.ipd .ipd-fact span:last-child { font-weight: 500; text-align: right; }
+.ipd .ipd-kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ipd .ipd-kvb { background: var(--ipd-raise); --r-card: 9px; border-radius: var(--r-card); padding: 12px 16px; }
+.ipd .ipd-kv__v { font-size: var(--fs-14); font-weight: 600; margin-top: 2px; }
+.ipd .ipd-dashed { font-size: var(--fs-12); color: var(--ipd-tx2); border: 1px dashed var(--ipd-line2); --r-card: 9px; border-radius: var(--r-card); padding: 12px 16px; }
+.ipd .ipd-ul { margin: 0; padding-left: 18px; font-size: var(--ui-fs-12-5); color: var(--ipd-tx); }
+.ipd .ipd-p { margin: 0; font-size: var(--ui-fs-12-5); color: var(--ipd-tx); line-height: 1.6; }
+.ipd .ipd-toast { position: fixed; top: calc(var(--header-h, 64px) + 8px); left: 50%; transform: translateX(-50%); z-index: var(--z-toast, 500); background: var(--ipd-acc); color: var(--ipd-accTx); font-family: var(--sans, Inter), system-ui, sans-serif; font-size: var(--fs-12); font-weight: 600; padding: 10px 16px; --r-ctl: 8px; border-radius: var(--r-ctl); box-shadow: var(--ipd-sh); animation: ipd-fd .2s ease; max-width: calc(100vw - 32px); }
+
+/* ---------- help and source ---------- */
+.ipd .ipd-lf { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.ipd .ipd-help.ipd-lf { margin-top: 20px; }
+.ipd .ipd-faq { border-bottom: 1px solid var(--ipd-line); }
+.ipd .ipd-acc span { color: var(--ipd-acc); font-size: var(--fs-16); }
+.ipd .ipd-faq p { margin: 0; padding: 0 14px 15px; font-size: var(--ui-fs-12-5); line-height: 1.65; color: var(--ipd-tx2); max-width: none; }
+.ipd .ipd-source { font-size: var(--fs-12); line-height: 1.6; color: var(--ipd-tx3); }
+.ipd .ipd-source .ipd-h2 { color: var(--ipd-tx); }
+.ipd .ipd-source .ipd-lnk { font-size: inherit; }
+.ipd .ipd-disc { display: block; margin-top: 8px; font-size: var(--ui-fs-11); }
+.ipd .ipd-moved { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ipd-line); color: var(--ipd-tx2); }
+
+/* ---------- the views kept from the page before: their own sheets, the site's body text ---------- */
+.ipd .ipd-legacy { color: var(--text); font-size: var(--fs-16); line-height: 1.6; }
+
+/* the site sets every form field to 16px (styles/typescale.css: phones never zoom in on a focused field); from 761px the pack's 12px */
+@media (min-width: 761px) {
+  .ipd #ipd-q, .ipd .ipd-flt .ipd-sel { font-size: var(--fs-12) !important; }
+}
+
+/* ---------- motion ---------- */
+@keyframes ipd-fd { from { opacity: 0; } }
+@keyframes ipd-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ipd-sl { from { transform: translateX(28px); opacity: 0; } }
+@keyframes ipd-pop { from { transform: translate(-50%, -48%) scale(.98); opacity: 0; } }
+@keyframes ipd-shim { to { background-position: -200% 0; } }
+@keyframes ipd-draw { from { transform: scaleX(0); } }
+@keyframes ipd-popstar { 50% { transform: scale(1.4); } }
+@keyframes ipd-pchip { 50% { box-shadow: 0 0 0 4px var(--ipd-warnT); } }
+@keyframes ipd-trayin { from { transform: translate(-50%, 20px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ipd *, .ipd *::before, .ipd *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- breakpoints 1280 / 1100 / 720 ---------- */
+@media (max-width: 1280px) { .ipd .ipd-g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .ipd .ipd-lf { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .ipd .ipd-g3 { grid-template-columns: minmax(0, 1fr); }
+  .ipd .ipd-h1, .ipd h1.ui-title.ipd-h1:not(.ui-title--read):not(.ui-title--marketing):not(.ui-title--x) { font-size: var(--fs-24); }
+  .ipd .ipd-stabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ipd .ipd-flt > * { flex: 1 1 100%; max-width: none; }
+  .ipd .ipd-flt .ipd-sel { width: 100%; }
+  .ipd .ipd-tiph { display: none; }
+  .ipd .ipd-kv, .ipd .ipd-facts { grid-template-columns: minmax(0, 1fr); }
+  .ipd .ipd-sec-h .ipd-seg { margin-left: 0; flex-basis: 100%; }
+  .ipd .ipd-seg button { flex: 1; justify-content: center; }
+  .ipd .ipd-drawer__bar, .ipd .ipd-drawer__foot { padding-left: 16px; padding-right: 16px; }
+  .ipd .ipd-drawer__body { padding: 16px; }
+  .ipd .ipd-cmodal__bar { flex-wrap: wrap; padding: 12px 16px; }
+  .ipd .ipd-cmodal__h { order: 3; flex-basis: 100%; }
+  .ipd .ipd-cmodal__body { padding: 12px 16px 16px; }
+  .ipd .ipd-tline__row em { max-width: 45%; }
+}
