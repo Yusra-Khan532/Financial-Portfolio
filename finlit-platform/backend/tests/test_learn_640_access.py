@@ -18,6 +18,28 @@ def checked(doc_id, view="quick"):
     return loader.checked(content.stored(doc_id, view))[0]
 
 
+HELD_KEYS = ("money", "ind", "read", "buy")
+
+
+def with_held(doc_id=PSB, view="quick", keys=HELD_KEYS):
+    """The doc as stored, with a sample value (the error check of spec 11) put into some sections, so the checks hold them. The v44 pack passes every
+    check (task #723), so the held paths are proved on a copy like this."""
+    d = content.stored(doc_id, view)
+    for sec in d["sections"]:
+        if sec["key"] in keys:
+            sec["body_html"] += '<p>Margin <span class="kd-s">3.1%</span></p>'
+    return loader.checked(d)[0]
+
+
+def with_platinum(doc_id=AD, view="full"):
+    """The doc with a Platinum block in two of its paid sections (the v44 docs carry none; a live block's Platinum part is built per request)."""
+    d = checked(doc_id, view)
+    paid = [sec for sec in d["sections"] if sec["access"] == "paid"][:2]
+    for i, sec in enumerate(paid):
+        sec["blocks"] = [{"id": f"p{i}", "title": "Rotation trail", "access": "plat", "html": f"<p>Platinum detail number {i}: {'w ' * 40}</p>"}]
+    return d
+
+
 # ------------------------------------------------------------------------------------------------ access (spec 9; reference/tests ported)
 PLANS = ("out", "free", "gold", "plat")
 
@@ -45,6 +67,7 @@ def test_the_leak_test_catches_a_leak():
     bad["plan"] = "free"
     bad["sections"].append({"x": money["body_html"]})
     assert access.leaked(d, bad)
+    d = with_platinum(PSB, "quick")
     risk = next(s for s in d["sections"] if s["blocks"])
     blk = dict(risk["blocks"][0], held=False)
     d2 = jsonx.loads(jsonx.dumps(d))
@@ -62,7 +85,7 @@ def test_a_locked_section_keeps_its_title_and_answer_and_names_the_plan():
 
 
 def test_platinum_blocks_are_stubbed_for_gold():
-    d = checked(content.AD, "full")
+    d = with_platinum()
     p = access.payload(d, "gold")
     blocks = [b for s in p["sections"] for b in s.get("blocks", [])]
     assert blocks and all(b.get("locked") and b.get("opens_on") == "Platinum" for b in blocks)
@@ -109,9 +132,10 @@ def test_plans_come_from_the_landing_page_and_finlit_ai_follows_its_row():
 def test_held_sections_are_not_sent_to_any_member_plan():
     """Rework point 2: a held section is hidden from members (no title, no place in the section bar, nothing for FinLit AI); see
     test_learn_640_rework.py for the administrator's view."""
-    d = checked(PSB)
+    assert not any(s.get("held") for s in checked(PSB)["sections"])          # the v44 text passes every check
+    d = with_held()
     held = [s["key"] for s in d["sections"] if s.get("held")]
-    assert held == ["money", "ind", "read", "buy"]          # sample values left in the pack's preview text (CHECKS_ON_PREVIEW_DOCS.md)
+    assert held == list(HELD_KEYS)
     for plan in PLANS:
         p = access.payload(d, plan)
         assert not set(held) & {s["key"] for s in p["sections"]}

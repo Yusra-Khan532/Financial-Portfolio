@@ -101,7 +101,7 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
     rows = await conn.fetch("SELECT * FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current ORDER BY section_no", doc_id, view)
     if not rows:
         return None
-    built = content.stored(doc_id, view) or {}
+    built = content.head(doc_id, view)
     secs = []
     for r in rows:
         s = {"key": r["section_key"], "title": r["title"], "short": r["short_title"], "access": r["access"], "lead": r["answer_line"],
@@ -115,7 +115,8 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
             s["held"] = True
         secs.append(s)
     return {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
-            "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs}
+            "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
+            "as_of": built.get("as_of"), "questions": built.get("questions") or []}
 
 
 async def _last_visit(conn, user_id: Optional[str], doc_id: str) -> Optional[datetime]:
@@ -278,8 +279,8 @@ def reading(sections: List[Dict[str, Any]]) -> Dict[str, int]:
 
 
 def questions(doc: Dict[str, Any], d: Dict[str, Any]) -> List[str]:
-    """Three questions taken from the doc: its own "Questions people ask" first, then its section titles."""
-    out: List[str] = []
+    """Three questions: the doc's own suggested FinLit AI questions (the pack's `questions`), then its "Questions people ask", then its section titles."""
+    out: List[str] = [q for q in doc.get("questions") or [] if q][:3]
     faq = next((s for s in doc["sections"] if s["key"] == "faq"), None)
     for q in re.findall(r"<summary>([\s\S]*?)</summary>", (faq or {}).get("body_html") or ""):
         q = " ".join(re.sub(r"<[^>]+>", " ", q).split())
@@ -308,6 +309,16 @@ def related(d: Dict[str, Any]) -> List[Dict[str, Any]]:
                 add(x, "Next to it")
         for e in ECON_FOR.get(d.get("macro") or "", ["B01", "B07"]):
             add(tree.by_id().get(e), "Economy")
+    elif d["family"] == "C":                      # the other indices, and the market's own state and flows
+        for x in tree.phase1():
+            if x["family"] == "C":
+                add(x, "Other indices")
+        for e in ("B29", "B24"):
+            add(tree.by_id().get(e), "Economy")
+    elif d["family"] == "D":                      # the other guides of the same area on the landing page
+        for x in tree.phase1():
+            if x["family"] == "D" and x.get("group") == d.get("group"):
+                add(x, f"Tool guides · {d.get('group')}" if d.get("group") else "Tool guides")
     else:
         for e in ["B01"] + [x["doc_id"] for x in tree.phase1() if x["family"] == "B" and content.GROUP_OF.get(x["doc_id"]) == content.GROUP_OF.get(d["doc_id"])]:
             add(tree.by_id().get(e), "Economy")
@@ -316,7 +327,13 @@ def related(d: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
     out = [{"name": "Learn", "to": "/learn"}]
-    if d["family"] == "B":
+    if d["family"] == "C":
+        out.append({"name": "Indices", "to": "/learn#indices"})
+    elif d["family"] == "D":
+        out.append({"name": "Tool guides", "to": "/learn#indices"})
+        if d.get("group"):
+            out.append({"name": d["group"], "to": "/learn#indices"})
+    elif d["family"] == "B":
         if d["doc_id"] != "B01":
             out.append({"name": "Indian economy", "to": tree.by_id()["B01"]["slug"]})
     else:
@@ -353,8 +370,11 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
     out.update({
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
-        "as_of": live.data_date() or (max(dates) if dates else None),        # rework point 5: one data date, the hub's and every doc's
+        # rework point 5: one data date, the hub's and every sector-family doc's; an economy, index or tool-guide doc's figures are the pack's, dated by
+        # its text (task #723), so its as-of date is the text's own and its meta line names the release and the source
+        "as_of": (live.data_date() or (max(dates) if dates else None)) if d["family"] == "A" else (doc.get("as_of") or live.data_date()),
         "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
+        "group": content.GROUP_OF.get(d["doc_id"]) or d.get("group"),
         "reading": reading(out["sections"]), "questions": questions(doc, d) if out["ai_on"] else [], "related": related(d),
         "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER,
     })
@@ -464,9 +484,11 @@ async def hub(request: Request):
     as_of = live.data_date() or (max(dates) if dates else None)         # rework point 5: the same data date as every doc
     fam = {"industries": sum(1 for x in docs if x["family"] == "A"), "economy": sum(1 for x in docs if x["family"] == "B"),
            "indices": sum(1 for x in docs if x["family"] == "C"), "tools": sum(1 for x in docs if x["family"] == "D")}
-    sector_pages = [x for x in tree.phase1() if x["family"] == "A" and not x.get("canonical")]
+    # every address that opens a written doc (a single-child sub-industry opens its industry's), by family; "coming": published but not written yet
+    sector_pages = [x for x in tree.phase1() if x["family"] == "A"]
     live_n = {"industries": sum(1 for x in sector_pages if not _coming(x)), "economy": sum(1 for x in tree.phase1() if x["family"] == "B"),
-              "coming": sum(1 for x in sector_pages if _coming(x))}
+              "indices": sum(1 for x in tree.phase1() if x["family"] == "C"), "tools": sum(1 for x in tree.phase1() if x["family"] == "D"),
+              "coming": sum(1 for x in sector_pages if _coming(x) and not x.get("canonical"))}
     body = {
         "plan": plan, "signed_in": bool(ctx.user_id), "ai_on": access.ai_on(ctx), "as_of": as_of, "families": fam, "published": live_n,
         "for_you": {"signed_in": bool(ctx.user_id), "docs": mine[:8], "economy": [{"name": tree.by_id()[e]["name"], "to": _published(tree.by_id()[e])} for e in ("B03", "B05", "B24")],
@@ -474,8 +496,8 @@ async def hub(request: Request):
         "changes": feed_all[:60], "feed": feed[:8], "calendar": cal, "tiles": tiles, "tiles_lead": live.lead_for("econ_tiles", tiles, {"name": "India"}) if tiles else "",
         "economy": econ, "macros": macros, "moving_now": moving,
         "pulse_date": (src.b or {}).get("date"),
-        "indices": [{"name": x["name"], "to": None} for x in docs if x["family"] == "C"],
-        "tools": [{"name": x["name"], "group": x.get("parent_id") or "", "to": None} for x in docs if x["family"] == "D"],
+        "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
+        "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D"],
         "also": [{"name": "Glossary", "to": "/glossary"}, {"name": "F&O Academy", "to": "/learn/fno-academy"},
                  {"name": "Market state", "to": tree.by_id()["B29"]["slug"]}, {"name": "Indian economy hub", "to": tree.by_id()["B01"]["slug"]},
                  {"name": "Economic calendar", "to": tree.by_id()["B02"]["slug"]}],
@@ -511,19 +533,24 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             continue
         name = d["name"].lower()
         words = syn.get(d["slug"], [])
+        lw = [w.lower() for w in words]
         if ql in name or any(w.startswith(ql) or ql == w for w in name.split()):
             tm = 0 if name.split()[0].startswith(first) or name.startswith(ql) else 1
-        elif any(ql == w.lower() or ql in w.lower() or w.lower() in ql for w in words):
+        elif any(ql == w or ql in w or w in ql for w in lw):
             tm = 0
         else:
             continue
-        hits.append((tm, GROUP_RANK[d["level"]], d["name"], {"kind": "doc", "level": d["level"], "title": d["name"], "to": _hub_to(d),
-                                                            "sub": content.eyebrow(d, "quick"), "coming": _coming(d)}))
+        # task #723: among title matches, a doc whose name or one of its search words is exactly the query comes first ("gst council" opens GST rates
+        # and the GST Council, not GST collections, whose word "gst" is only part of the query)
+        exact = 0 if (ql == name or ql in lw) else 1
+        hits.append((tm, exact, GROUP_RANK[d["level"]], d["name"], {"kind": "doc", "level": d["level"], "title": d["name"], "to": _hub_to(d),
+                                                                   "sub": content.eyebrow(d, "quick"), "coming": _coming(d)}))
     for c in companies:
         tm = 0 if c["name"].lower().startswith(first) or c["symbol"].lower().startswith(first) else 1
-        hits.append((tm, GROUP_RANK["company"], c["name"], c))
-    hits.sort(key=lambda h: (h[0], h[1], h[2]))
-    return [h[3] for h in hits][:12]
+        exact = 0 if ql in (c["name"].lower(), c["symbol"].lower()) else 1
+        hits.append((tm, exact, GROUP_RANK["company"], c["name"], c))
+    hits.sort(key=lambda h: (h[0], h[1], h[2], h[3]))
+    return [h[4] for h in hits][:12]
 
 
 @router.get("/search")

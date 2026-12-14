@@ -3,9 +3,11 @@
 Family A, the tree, is never typed by hand: it is read from FinLit's own copy of the NSE Indices classification (finlit/data/nse_classification.json,
 the July 2023 structure that finlit/taxonomy.py already uses: 12 macro sectors, 22 sectors, 59 industries, 197 basic industries). Each node gets one
 doc; ids come from the address (FinLit's own ids, decision of 11 Dec open item 2), the NSE code is kept in `code`. Families B to D come from the pack's
-data/doc_list_non_tree.csv. The loader refuses a file whose counts are not 12 / 22 / 59 / 197, a duplicate address and a reserved slug.
+data/doc_list_non_tree.csv (pack v44: 41 economy docs B01-B41, 7 index docs C01-C07, 45 tool guides D01-D45). The loader refuses a file whose counts
+are not 12 / 22 / 59 / 197, a duplicate address and a reserved slug.
 
-Phase 1 (spec section 12): the Learn hub, 15 economy docs and the 10-sub-industry pilot with the industries, sectors and macro maps above it.
+Published (phase 1): every doc the team's Learn pack has written (task #723, pack v44: all 383 pages, pack.py). A doc the pack has not written stays
+phase 2 (draft, not published). A doc has a Full report when the pack has its Full report file (227 of them, macro maps and sectors included).
 """
 from __future__ import annotations
 
@@ -16,6 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .. import jsonx
+from . import pack
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -23,27 +26,8 @@ NSE_FILE = HERE.parent / "data" / "nse_classification.json"
 EXPECTED = {"macro": 12, "sector": 22, "industry": 59, "sub": 197}
 RESERVED = {"fno-academy", "sectors", "economy", "indices", "tools", "map", "search"}
 
-# The 15 economy docs of Phase 1, in the team's words (SPEC section 12): Economy hub, Economic calendar, RBI policy, CPI, GDP, IIP, PMI, GST, Trade,
-# Rupee and forex, FPI and DII flows, Market state, Union Budget, Trade policy and tariffs, Forecasts. doc_list_non_tree.csv marks the same 15 phase 1.
-PHASE1_ECONOMY = ("B01", "B02", "B03", "B05", "B07", "B08", "B10", "B11", "B12", "B14", "B24", "B29", "B18", "B33", "B35")
-
-# The 10-sub-industry pilot (open item 5, decided for this build): the pack names no list, so it is taken from the pack's own suggestions:
-#   - the four the preview builds out: Private Sector Bank and Aerospace & Defense (the two sample docs; acceptance check 8 runs with HDFC Bank and
-#     Bharat Electronics), and Public Sector Bank and Other Bank (the hub preview lists them under Banks);
-#   - six the economy samples link to: the CPI doc's "What it means for sectors" (packaged foods, restaurants, realty) and the Trade policy doc's
-#     "Sectors affected" (iron and steel, sugar, gems and jewellery).
-PILOT = (
-    ("Financial Services", "Banks", "Private Sector Bank"),
-    ("Financial Services", "Banks", "Public Sector Bank"),
-    ("Financial Services", "Banks", "Other Bank"),
-    ("Capital Goods", "Aerospace & Defense", "Aerospace & Defense"),
-    ("Fast Moving Consumer Goods", "Food Products", "Packaged Foods"),
-    ("Consumer Services", "Leisure Services", "Restaurants"),
-    ("Realty", "Realty", "Residential, Commercial Projects"),
-    ("Metals & Mining", "Ferrous Metals", "Iron & Steel"),
-    ("Fast Moving Consumer Goods", "Agricultural Food & other Products", "Sugar"),
-    ("Consumer Durables", "Consumer Durables", "Gems, Jewellery And Watches"),
-)
+# Task #640 Phase 1 published 15 economy docs and a 10-sub-industry pilot; since task #723 every doc the pack has written is published.
+EXPECTED_FAMILIES = {"A": 290, "B": 41, "C": 7, "D": 45}
 
 # Rule O (spec section 4, templates.json order_driven_industries): the order-driven industries among NSE's 59.
 ORDER_DRIVEN = {"Aerospace & Defense", "Construction", "Electrical Equipment", "Industrial Manufacturing", "Transport Infrastructure"}
@@ -84,7 +68,7 @@ def tree_docs(rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
                 raise ValueError(f"reserved slug: {path}")
             paths[path] = doc_id
             d = {"doc_id": doc_id, "family": "A", "template": tpl, "level": level, "code": code, "name": name, "slug": path,
-                 "parent_id": parent, "full_report": level in ("industry", "sub"), "canonical": None,
+                 "parent_id": parent, "full_report": pack.has(doc_id, "full"), "canonical": None,
                  "order_driven": (i in ORDER_DRIVEN) if level in ("industry", "sub") else False,
                  "macro": m, "sector": s, "industry": i if level in ("industry", "sub") else None, "sub": b if level == "sub" else None}
             seen[doc_id] = d
@@ -115,47 +99,34 @@ def non_tree(path: Path = DATA / "doc_list_non_tree.csv") -> List[Dict[str, Any]
         rows = list(csv.DictReader(f))
     out = []
     for r in rows:
+        words = [x.strip() for x in (r.get("synonyms") or "").split(";") if x.strip()]
         out.append({"doc_id": r["doc_id"], "family": r["family"], "template": r["template"], "level": r["level"], "code": r["code"], "name": r["name"],
-                    "slug": r["slug"], "parent_id": r["parent_id"] or None, "full_report": False, "canonical": None, "order_driven": False,
-                    "refresh": r.get("refresh") or None, "publisher": r.get("publisher") or None,
+                    "slug": r["slug"], "parent_id": r["parent_id"] or None, "full_report": pack.has(r["doc_id"], "full"), "canonical": None,
+                    "order_driven": False, "refresh": r.get("refresh") or None, "publisher": r.get("publisher") or None,
                     "phase": int(r["phase"]) if (r.get("phase") or "").isdigit() else None,
-                    "synonyms": [x.strip() for x in (r.get("synonyms") or "").split(";") if x.strip()]})
+                    # a tool guide's last column is its area on the landing page (Discover, Company 360, ...): the hub groups the guides by it, and
+                    # search finds them by it too
+                    "group": words[0] if r["family"] == "D" and words else None,
+                    "synonyms": words})
     return out
-
-
-def pilot_ids(docs: List[Dict[str, Any]]) -> set:
-    """The pilot's sub-industries and every node above them."""
-    by_id = {d["doc_id"]: d for d in docs}
-    want = set()
-    for s, i, b in PILOT:
-        doc_id = f"A-B-{slug(s)}--{slug(i)}--{slug(b)}"
-        if doc_id not in by_id:
-            raise ValueError(f"pilot sub-industry not in the tree: {s} > {i} > {b}")
-        x: Optional[str] = doc_id
-        while x:
-            want.add(x)
-            x = by_id[x]["parent_id"]
-    return want
 
 
 @lru_cache(maxsize=1)
 def doc_list() -> Tuple[Dict[str, Any], ...]:
-    """Every doc (290 tree + 87 others = 377) with its phase. Raises ValueError when the tree or the addresses are not sound."""
+    """Every doc (290 tree + 93 others = 383) with its phase: 1 (published) when the pack has written it. Raises ValueError when the tree or the
+    addresses are not sound."""
     rows, version = nse_rows()
     tree = tree_docs(rows)
     c = counts(tree)
     if c != EXPECTED:
         raise ValueError(f"classification counts {c} differ from {EXPECTED}: check the file version before loading")
-    pilot = pilot_ids(tree)
     for d in tree:
-        d["phase"] = 1 if d["doc_id"] in pilot else 2
         d["classification_version"] = version
         d["synonyms"] = []
-    rest = non_tree()
-    for d in rest:
-        if d["family"] == "B":
-            d["phase"] = 1 if d["doc_id"] in PHASE1_ECONOMY else (d["phase"] if d["phase"] and d["phase"] > 1 else 2)
-    out = tree + rest
+        d["group"] = None
+    out = tree + non_tree()
+    for d in out:
+        d["phase"] = 1 if pack.has(d["doc_id"], "quick") else 2
     slugs = [d["slug"] for d in out]
     dup = sorted({s for s in slugs if slugs.count(s) > 1})
     if dup:
@@ -163,16 +134,23 @@ def doc_list() -> Tuple[Dict[str, Any], ...]:
     return tuple(out)
 
 
+@lru_cache(maxsize=1)
 def by_id() -> Dict[str, Dict[str, Any]]:
     return {d["doc_id"]: d for d in doc_list()}
 
 
+@lru_cache(maxsize=1)
 def by_slug() -> Dict[str, Dict[str, Any]]:
     return {d["slug"]: d for d in doc_list()}
 
 
+@lru_cache(maxsize=1)
+def _phase1() -> Tuple[Dict[str, Any], ...]:
+    return tuple(d for d in doc_list() if d.get("phase") == 1)
+
+
 def phase1() -> List[Dict[str, Any]]:
-    return [d for d in doc_list() if d.get("phase") == 1]
+    return list(_phase1())
 
 
 def chain(doc_id: str) -> List[Dict[str, Any]]:
