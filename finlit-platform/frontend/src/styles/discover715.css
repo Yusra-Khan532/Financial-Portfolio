@@ -428,6 +428,9 @@
   .d715 .d7-names { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
   .d715 .d7-names .d7-nb-row { justify-content: space-between; gap: 8px; }
   .d715 .d7-names .d7-nb-row > b { flex: 1; }
+  /* signed out: one row (icon, title, i) then the sign-in line; in the column layout its 260 px desktop flex-basis became 260 px of height */
+  .d715 .d7-names.out { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .d715 .d7-names.out .d7-nb-s { flex: 1 1 100%; }
   .d715 .d7-nb-grid { grid-template-columns: minmax(0, 1fr); }
   .d715 .d7-gnote { gap: 8px; align-items: center; }
   .d715 .d7-gnote .d7-x { margin-left: -4px; }
