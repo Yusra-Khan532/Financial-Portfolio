@@ -225,8 +225,12 @@ export default function App() {
             <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
             <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
             <Route path="learn/economy" element={<Navigate to="/learn" replace />} />
+            <Route path="learn/indices" element={<Navigate to="/learn" replace />} />{/* task #723: the index docs and the tool guides, the same way */}
+            <Route path="learn/tools" element={<Navigate to="/learn" replace />} />
             <Route path="learn/sectors/*" element={<LearnDocPage />} />
             <Route path="learn/economy/*" element={<LearnDocPage />} />
+            <Route path="learn/indices/*" element={<LearnDocPage />} />
+            <Route path="learn/tools/*" element={<LearnDocPage />} />
             <Route path="fii-dii" element={<FiiDiiPage />} />
             <Route path="results" element={<ResultsPage />} />
             <Route path="results/quarter" element={<QuarterResultsPage />} />

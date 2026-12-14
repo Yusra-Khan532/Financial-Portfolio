@@ -1,6 +1,6 @@
 // Task #640: the Learn hub, /learn (spec 7 and 7a). Hero (search, Try chips, the four families), the in-page nav, Today (For you, What changed,
-// Coming up), The economy now (8 tiles, the 35 economy docs by the question they answer), Industries (Map, Moving now on Platinum, A to Z, with the
-// Sector Pulse dot on every plan), Indices and tools, and one Ask row. Filters run in the browser over what this plan already received and last for
+// Coming up), The economy now (8 tiles, the 41 economy docs by the question they answer), Industries (Map, Moving now on Platinum, A to Z, with the
+// Sector Pulse dot on every plan), Indices and tools (task #723: the 7 index docs and the 45 tool guides by area, each opening its doc), and one Ask row. Filters run in the browser over what this plan already received and last for
 // the visit only. Styles: styles/learn640.css (lk-, kh-).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
@@ -225,14 +225,31 @@ function Industries({ h }: { h: Hub }) {
   );
 }
 
+/** Task #723: the tool guides by their area on the landing page, in the order the server lists them (the pack's D01-D45). */
+export function toolAreas(tools: Hub["tools"]): [string, Hub["tools"]][] {
+  const out: [string, Hub["tools"]][] = [];
+  for (const t of tools) {
+    const g = t.group || "Tools";
+    const row = out.find((x) => x[0] === g);
+    if (row) row[1].push(t); else out.push([g, [t]]);
+  }
+  return out;
+}
+
 function More({ h }: { h: Hub }) {
+  const areas = toolAreas(h.tools);
   return (
     <section id="indices" className="kh-block" aria-labelledby="indices-h">
       <h2 id="indices-h">Indices and tools</h2>
       <div className="kh-cols3">
-        <div className="kh-card"><h3>Market indices</h3><p className="lk-sm">{h.families.indices} index docs are being written (a later phase).</p><ul>{h.indices.map((x) => <li key={x.name}>{x.name}</li>)}</ul></div>
-        <div className="kh-card"><h3>Tool guides</h3><p className="lk-sm">{h.families.tools} guides to FinLit's own tools are being written (a later phase).</p>
-          <details className="kh-tg"><summary>All {h.tools.length} tool guides</summary><ul>{h.tools.map((t) => <li key={t.name}>{t.name}</li>)}</ul></details></div>
+        <div className="kh-card"><h3>Market indices · {h.indices.length} docs</h3>
+          <p className="lk-sm">How a stock gets in, the largest companies and weights, and valuation against its own history.</p>
+          <ul>{h.indices.map((x) => <li key={x.name}><Name to={x.to} name={x.name} /></li>)}</ul></div>
+        <div className="kh-card"><h3>Tool guides · {h.tools.length} docs</h3>
+          <p className="lk-sm">What each tool shows, how to read it, and which plan has it. Free for everyone.</p>
+          {areas.map(([g, ts]) => (
+            <details key={g} className="kh-tg"><summary><span>{g}</span><small>{ts.length}</small></summary>
+              <div className="kh-tchips">{ts.map((t) => t.to ? <Link key={t.name} className="lk-chip" to={t.to}>{t.name}</Link> : <span key={t.name} className="lk-chip is-off">{t.name}</span>)}</div></details>))}</div>
         <div className="kh-card"><h3>Also in Learn</h3><ul>{h.also.map((x) => <li key={x.to}><Link to={x.to}>{x.name}</Link></li>)}</ul></div>
       </div>
     </section>

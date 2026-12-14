@@ -200,9 +200,9 @@ PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors
 FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the code itself, as for /funds/<code>
 # Task #535: a News Journal post (/news/journal/<slug>); a real page only while the post is published.
 JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
-# Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>); a real page only
-# while the doc is published (web.py asks finlit.learn).
-LEARN_DOC = re.compile(r"^learn/(?:sectors|economy)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
+# Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>; task #723:
+# /learn/indices/<slug> and /learn/tools/<slug>); a real page only while the doc is published (web.py asks finlit.learn).
+LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,2}$")
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
 LOOKUP_PREFIXES = ("etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
@@ -237,6 +237,8 @@ REDIRECTS: Dict[str, str] = {
     # task #640: the two Learn doc families have no page of their own; their bare addresses open the Learn hub
     "learn/sectors": "/learn",
     "learn/economy": "/learn",
+    "learn/indices": "/learn",               # task #723: the index docs and the tool guides, the same way
+    "learn/tools": "/learn",
 }
 
 
