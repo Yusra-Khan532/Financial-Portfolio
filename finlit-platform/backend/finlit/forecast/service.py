@@ -14,6 +14,7 @@ from typing import Dict, List, Optional, Tuple
 from ..outlook.model import next_labels
 from . import accuracy as A
 from . import backtest as BT
+from . import models as M
 
 DISCLAIMER = ("Estimates from the company's own reported history, with ranges from how far such estimates missed in past tests. "
               "Not a prediction or advice.")
@@ -40,6 +41,18 @@ PROFIT_NOTE = ("In past tests on {n} companies, no statistical model came closer
 PROFIT_NOTE_NO_TABLE = ("In past tests, no statistical model came closer than holding the latest year's profit flat, so this estimate holds it flat. "
                         + NO_CALIBRATION)
 LENDER_NOTE = "For a bank or lender, revenue here is its total income (interest and other income), as on the Outlook page."
+# Task #722 (the forecast studio on /outlook): each tested method's own estimate beside the one shown, this company's own one-year check, and EPS.
+METHOD_KEYS = ("naive", "drift", "damped_trend", "theta")
+METHOD_LABEL = {"naive": "Latest year held flat", "drift": "Drift", "damped_trend": "Damped trend", "theta": "Theta method"}
+CHECK_YEARS = 2                                   # the latest reported years this company's own check hides and estimates, one year ahead each
+EPS_UNIT = "Rs per share"
+EPS_BASIS = "diluted EPS as reported; estimates: net profit without one-off items, divided by the latest diluted share count"
+EPS_NOTE = ("EPS estimates are the net profit estimate (without one-off items) divided by {p}'s diluted share count ({sh} crore shares), held for "
+            "every year ahead. The range is the tested net profit range divided the same way; a change in the share count is not in it.")
+EPS_FLAT = " Net profit is held flat, so EPS is too."
+EPS_NO_SHARES = "The latest year's diluted share count ({p}) is not stored, so the profit estimate cannot be turned into EPS."
+EPS_NO_PROFIT = "No EPS estimate, because there is no net profit estimate: {why}"
+EPS_QUARTERLY = "EPS is estimated by year only: quarterly EPS is not shown on this page."
 
 Table = Dict[Tuple[str, str, int, str], A.CalRow]
 
@@ -196,8 +209,94 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
                               "rangeMethod": row.method if rg and row is not None else None,
                               "rangeChecked": bool(rg and row is not None and row.range_checked), "rangeReason": reason})
     out["accuracy"] = _accuracy(rows, list(range(1, H + 1)), model == "naive")
+    if freq == "annual":
+        st = BT.run_starts(freq, s)[-1]   # type: ignore[arg-type]
+        out["methods"] = methods(kind, vals, H)
+        out["check"] = self_check(kind, vals, s.labels[st:])   # type: ignore[union-attr]
     w = next((window(r) for r in rows if r is not None and r.window_from), None)
     out["rangeWindow"] = {"from": w["from"], "to": w["to"], "text": f"Ranges come from how estimates missed in {w['from']} to {w['to']} results."} if w else None
+    return out
+
+
+def methods(kind: str, vals: List[float], H: int) -> List[dict]:
+    """Each tested yearly method's own estimate for 1..H years ahead, from the same reported years as the estimate shown (task #722: the page draws
+    them side by side). `inEstimate` marks the methods the shown estimate is made of (revenue: the median of drift, damped trend and Theta; profit: the
+    latest year held flat). A method that cannot run says why."""
+    shown = M.ANNUAL_MEMBERS if kind == "revenue" else ("naive",)
+    out = []
+    for k in METHOD_KEYS:
+        f = M.run_model(k, vals, H, 1)
+        ok = f.ok and f.values is not None and len(f.values) >= H
+        out.append({"key": k, "label": METHOD_LABEL[k], "values": [_r2(v) for v in f.values[:H]] if ok else None,   # type: ignore[index]
+                    "reason": None if ok else (f.reason or "This method gave no estimate for this company."), "inEstimate": k in shown})
+    return out
+
+
+def self_check(kind: str, vals: List[float], labels: List[str]) -> List[dict]:
+    """This company's own check (task #722): each of the latest CHECK_YEARS reported years estimated one year ahead from the years before it only,
+    with the shown model, against what was reported. The miss is in percent of the reported figure (none when that figure is zero or a loss)."""
+    out = []
+    for cut in range(max(0, len(vals) - CHECK_YEARS), len(vals)):
+        act = vals[cut]
+        if cut < BT.MIN_TRAIN["annual"]:
+            out.append({"period": labels[cut], "estimate": None, "reported": _r2(act), "missPct": None,
+                        "reason": f"Needs at least {BT.MIN_TRAIN['annual']} years reported before {labels[cut]} to estimate it from them."})
+            continue
+        f = A.estimate(kind, "annual", vals[:cut], 1)
+        est = f.values[0] if f.ok and f.values else None
+        miss = (est - act) / act * 100 if est is not None and act > 0 else None
+        why = None if est is not None else (f.reason or "The model gave no estimate.")
+        if est is not None and miss is None:
+            why = "No percentage miss: the reported figure was zero or a loss."
+        out.append({"period": labels[cut], "estimate": _r2(est), "reported": _r2(act), "missPct": _r2(miss), "reason": why})
+    return out
+
+
+def _yearly_rows(fin: dict) -> Tuple[List[str], List[Optional[str]], dict]:
+    ypl = ((fin.get("yearly") or {}).get("pl")) or {}
+    return list(ypl.get("periods") or []), list(ypl.get("periodEnds") or []), (ypl.get("rows") or {})
+
+
+def fy_end_month(fin: dict) -> Optional[int]:
+    """The month the company's financial year ends in (3 for March), from the latest yearly period end; None when not stored."""
+    _, ends, _ = _yearly_rows(fin)
+    try:
+        return date.fromisoformat(str(ends[-1])[:10]).month if ends else None
+    except (TypeError, ValueError):
+        return None
+
+
+def eps_block(fin: dict, profit: dict) -> dict:
+    """Diluted EPS by year (task #722): reported EPS and diluted share counts from the stored yearly results, and the estimate = the shown net profit
+    estimate divided by the latest reported diluted share count, with the tested profit range divided the same way. Every blank says why."""
+    periods, _, rows = _yearly_rows(fin)
+    eps, shares, np_ = (rows.get(k) or [] for k in ("eps", "diluted_shares_cr", "net_profit"))
+    at = lambda a, i: BT._num(a[i]) if i < len(a) else None   # noqa: E731
+    history = [{"period": p, "value": _r2(at(eps, i)), "shares": _r2(at(shares, i)), "netProfit": _r2(at(np_, i))} for i, p in enumerate(periods)]
+    out: dict = {"available": False, "reason": None, "model": profit.get("model"), "modelLabel": profit.get("modelLabel"), "method": None,
+                 "basis": EPS_BASIS, "unit": EPS_UNIT, "history": history[-HISTORY["annual"]:], "points": [], "rangeLevel": profit.get("rangeLevel"),
+                 "rangeWindow": profit.get("rangeWindow"), "spread": None, "accuracy": [], "note": None, "shares": None, "methods": [], "latest": None}
+    last = history[-1] if history else None
+    if last:
+        sh = last["shares"]
+        pps = BT._num(last["netProfit"]) / sh if last["netProfit"] is not None and sh else None
+        out["latest"] = {"period": last["period"], "reportedEps": last["value"], "shares": sh, "netProfit": last["netProfit"], "profitPerShare": _r2(pps)}
+    if not profit.get("available"):
+        out["reason"] = EPS_NO_PROFIT.format(why=profit.get("reason") or "not available.")
+        return out
+    base = profit.get("history") or []
+    period = base[-1]["period"] if base else None
+    sh = next((h["shares"] for h in history if h["period"] == period), None)
+    if not sh or sh <= 0:
+        out["reason"] = EPS_NO_SHARES.format(p=period or "the latest year")
+        return out
+    per = lambda v: None if v is None else _r2(v / sh)   # noqa: E731
+    out.update(available=True, shares={"period": period, "value": sh},
+               method=f"Net profit: {profit.get('method') or 'the estimate shown'} EPS: that estimate divided by {period}'s diluted share count.",
+               note=EPS_NOTE.format(p=period, sh=f"{sh:,.2f}") + (EPS_FLAT if profit.get("model") == "naive" else ""),
+               accuracy=profit.get("accuracy") or [])
+    out["points"] = [{**p, "value": per(p["value"]), "lo": per(p["lo"]), "hi": per(p["hi"])} for p in profit.get("points") or []]
+    out["methods"] = [{**m, "values": [per(v) for v in m["values"]] if m.get("values") else None} for m in profit.get("methods") or []]
     return out
 
 
@@ -218,5 +317,9 @@ def build_response(symbol: str, statement: str, sections: Dict[str, Optional[dic
         "asOf": {"yearly": ya.labels[-1] if ya and ya.labels else None, "quarterly": qa.labels[-1] if qa and qa.labels else None},
         "calibratedAt": calibrated_at if table else None,
         "kinds": kinds,
+        # task #722: EPS by year, from the profit estimate and the reported diluted share count (no quarterly EPS: EPS_QUARTERLY)
+        "eps": {"annual": eps_block(sections.get("financials") or {}, kinds["profit"]["annual"]),
+                "quarterly": {"available": False, "reason": EPS_QUARTERLY, "unit": EPS_UNIT, "history": [], "points": []}},
+        "fyEndMonth": fy_end_month(sections.get("financials") or {}),
         "disclaimer": DISCLAIMER,
     }

@@ -24,8 +24,14 @@ export type FcAccuracy = {
   scaledFrom: number | null; mdape: number | null; coverage: number | null; beatsNaivePct: number | null; rangeChecked: boolean; reason: string | null;
 };
 export type FcSpread = { used: number | null; own: number | null; floor: number | null; typical: number | null; basis: "own" | "floor" | "typical"; text: string };
+/** Task #722: one tested yearly method's own estimate for 1..5 years ahead (`values` null with `reason` when it cannot run); `inEstimate` marks the
+ *  methods the shown estimate is made of. */
+export type FcMethod = { key: string; label: string; values: (number | null)[] | null; reason: string | null; inEstimate: boolean };
+/** Task #722: this company's own check, one latest reported year estimated one year ahead from the years before it. */
+export type FcCheck = { period: string; estimate: number | null; reported: number | null; missPct: number | null; reason: string | null };
 export type FcSeries = {
   available: boolean; reason: string | null;
+  methods?: FcMethod[]; check?: FcCheck[];
   model?: string | null; modelLabel?: string | null; method?: string | null; basis?: string | null; unit?: string;
   history?: FcHistory[]; points?: FcPoint[]; rangeLevel?: number | null;
   rangeWindow?: (FcWindow & { text: string }) | null; spread?: FcSpread | null;
@@ -36,7 +42,16 @@ export type Forecast2 = {
   asOf: { yearly: string | null; quarterly: string | null };
   calibratedAt: string | null;
   kinds: Record<Kind, Record<Freq, FcSeries>>;
+  /** Task #722: diluted EPS by year (reported, and the profit estimate divided by the latest diluted share count); no quarterly EPS. */
+  eps?: { annual: FcEpsSeries; quarterly: FcSeries };
+  /** Task #722: the month the company's financial year ends in (3 = March); null when not stored. */
+  fyEndMonth?: number | null;
   disclaimer: string;
+};
+export type FcEpsHistory = FcHistory & { shares: number | null; netProfit: number | null };
+export type FcEpsSeries = Omit<FcSeries, "history"> & {
+  history?: FcEpsHistory[]; shares?: { period: string; value: number } | null;
+  latest?: { period: string; reportedEps: number | null; shares: number | null; netProfit: number | null; profitPerShare: number | null } | null;
 };
 
 export const FREQS: { key: Freq; label: string }[] = [{ key: "annual", label: "Yearly" }, { key: "quarterly", label: "Quarterly" }];

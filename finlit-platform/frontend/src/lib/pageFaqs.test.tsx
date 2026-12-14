@@ -15,7 +15,7 @@ const json = JSON.parse(readFileSync(resolve(__dirname, "../../../scripts/data/p
 describe("page FAQ data (built from the PDF by scripts/build-page-faqs.py)", () => {
   it("has 27 pages and 205 questions (founder, 25 Nov 2026: My baskets joined the Query builder page, its five questions with the Query builder's seven as one list of 12; task #330 joined Results calendar and Latest results into one Results list of 14; task #325 took off the Advanced screener's Quick views question; task #317 took off Commodity prices, 8, and Company financials, 6; the PDF's 228, less the company report's download question, task #216, plus \"Which screener should I use?\" on Basic and Advanced, task #243, less the Basic stock screener's nine and Advanced's question comparing with it, task #283)", () => {
     expect(PAGE_FAQS).toHaveLength(30);                                          // tasks #439 and #474: XIRR (8 questions), Sharpe and Sortino (6 each) joined (27 sets, 205 questions before)
-    expect(PAGE_FAQS.reduce((n, f) => n + f.items.length, 0)).toBe(228);   // forecasting v2 (13 Dec 2026): the forecasting page's 6 questions became 9
+    expect(PAGE_FAQS.reduce((n, f) => n + f.items.length, 0)).toBe(229);   // forecasting v2 (13 Dec 2026): the forecasting page's 6 questions became 9; task #722 (the Forecast studio) added "How is EPS worked out?"
   });
   it("every page has the number of questions its 'N questions' line declares", () => {
     expect(json).toHaveLength(30);
@@ -100,7 +100,7 @@ describe("<PageFaqs />", () => {
   it("the All FAQs hub lists every set grouped by section", () => {
     render(<MemoryRouter><FaqsPage /></MemoryRouter>);
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(29);   // tasks #439 and #474; task #660: the option chain's set (page off since #213) is not listed
-    expect(screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-controls"))).toHaveLength(224);   // forecasting v2: the forecasting page 6 -> 9; task #656: + the fund page's 4 questions, under Mutual funds; task #660: - the option chain's 8
+    expect(screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-controls"))).toHaveLength(225);   // task #722: the forecasting page 9 -> 10 (How is EPS worked out?); forecasting v2: the forecasting page 6 -> 9; task #656: + the fund page's 4 questions, under Mutual funds; task #660: - the option chain's 8
     expect(screen.getByRole("heading", { level: 2, name: "Gold dashboards" })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 3, name: /Option chain/ })).toBeNull();   // task #660 (N-12)
     expect(document.body.textContent).not.toMatch(/option chain/i);
@@ -137,8 +137,8 @@ describe("FAQ upgrades", () => {
     const box = screen.getByRole("searchbox");
     fireEvent.change(box, { target: { value: "sector" } });
     const n = screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-controls")).length;
-    expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(224);
-    expect(screen.getByRole("status").textContent).toBe(`${n} of 224 questions match`);
+    expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(225);
+    expect(screen.getByRole("status").textContent).toBe(`${n} of 225 questions match`);
     fireEvent.change(box, { target: { value: "zzzqqq" } });
     expect(screen.getByRole("status").textContent).toContain("No question matches");
     cleanup();

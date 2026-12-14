@@ -70,7 +70,7 @@ const LINES: [string, string][] = [
   ["lib/watchlistPack.ts", "The companies you follow: what moved, what is near your target, and what is new."],
   ["pages/Dcf.tsx", "A company's intrinsic value from its projected cash flows, with every step shown and checked."],
   ["pages/ReverseValuation.tsx", "The growth, margin, exit multiple or return today's price assumes. It describes; it does not predict."],
-  ["pages/Outlook.tsx", "Revenue and profit by year, with a 1-, 3- or 5-year estimate from past growth; not a prediction."],
+  // pages/Outlook.tsx: task #722 (the "Forecast studio" pack) replaced the header box with the pack's intro (company switcher, title, lead, links)
   ["pages/StressLab.tsx", "How a shock to crude, the rupee, inflation, rates or demand could move next-year earnings; illustrative."],
   ["pages/Superinvestors.tsx", "What well-known investors own and changed, from shareholding filings (holders of 1% or more)."],
   ["pages/EpsCalculator.tsx", "EPS, P/E and PEG from four numbers, and the price a future EPS and target P/E would imply."],
