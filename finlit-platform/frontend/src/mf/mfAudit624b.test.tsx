@@ -133,9 +133,10 @@ describe("MF-08, MF-13, MF-23, MF-28, MF-35", () => {
     const t = src("mf/Summary.tsx");
     expect(t).toContain("a year on this page"); expect(t).toContain("on this page` :"); expect(t).toContain(" · On this page</>");
   });
-  it("MF-13: P R C Q are spelled out and the note opens beside the letters", () => {
+  it("MF-13: P R C Q are spelled out; each part's note opens the site's shared box (task #696: beside the letters it was covered by the NAV column)", () => {
     expect(src("pages/Funds.tsx")).toContain("<b>P</b> Performance · <b>R</b> Risk · <b>C</b> Cost · <b>Q</b> Quality");
-    expect(src("styles/mfaudit624b.css")).toMatch(/left: calc\(100% \+ 8px\); top: 50%; transform: translateY\(-50%\)/);
+    expect(src("styles/mfaudit624b.css")).not.toMatch(/\.mfs-part\[data-tip\]/);
+    expect(src("mf/ScoreCell.tsx")).toContain("partPop(p.key, p.name, parts[p.key], scores?.[p.key])");
   });
   it("MF-23: the picked section is held until the reader scrolls", () => {
     const t = src("mf/report/FundReport.tsx");

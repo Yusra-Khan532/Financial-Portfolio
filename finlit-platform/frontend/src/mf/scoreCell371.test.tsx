@@ -17,13 +17,13 @@ describe("task #371: a bigger score and parts that name themselves", () => {
     render(<ScoreCell locked={false} why="" item={item} />);
     const chips = [...document.querySelectorAll(".mfs-cell .mfs-part")];
     const say = ["Performance · Strong · Figure not available", "Risk · Fair · Figure not available", "Cost · Weak · Figure not available", "Quality · Not scored"];
-    expect(chips.map((c) => c.getAttribute("data-tip"))).toEqual(say);
+    expect(chips.map((c) => c.getAttribute("data-tip"))).toEqual([null, null, null, null]);   // task #696: no CSS box in the cell; the shared popover shows it
     expect(chips.map((c) => c.getAttribute("aria-label"))).toEqual(say);
     chips.forEach((c) => { expect(c.getAttribute("tabindex")).toBe("0"); expect(c.getAttribute("title")).toBe(""); expect(c.getAttribute("aria-hidden")).toBeNull(); });
   });
   it("never makes up a figure: with no part figures sent, no number is in the tips", () => {
     render(<ScoreCell locked={false} why="" item={item} />);
-    document.querySelectorAll(".mfs-part").forEach((c) => expect(c.getAttribute("data-tip")).not.toMatch(/\d/));
+    document.querySelectorAll(".mfs-part").forEach((c) => expect(c.getAttribute("aria-label")).not.toMatch(/\d/));
   });
   it("is loaded with the cell and makes the score and the letters bigger", () => {
     expect(readFileSync(join(process.cwd(), "src/mf/ScoreCell.tsx"), "utf8")).toContain('import "../styles/task371.css";');
@@ -32,7 +32,9 @@ describe("task #371: a bigger score and parts that name themselves", () => {
     expect(css).toMatch(/\.mfs-cell \.mfs-part \{ position: static; width: 22px; height: 22px; font-size: var\(--fs-13\);/);   // were 16px, 12px (task #378: static, the box anchors to the row)
   });
   it("shows the tip on hover and on focus (keyboard, or a tap on a phone)", () => {
-    expect(css).toMatch(/\.mfs-tip-below \.mfs-part\[data-tip\]:hover::after, \.mfs-cell \.mfs-tip-below \.mfs-part\[data-tip\]:focus::after \{\s*content: attr\(data-tip\);/);
+    // task #696: hover, focus and a tap open the site's shared explanation box (not a CSS box inside the cell, which the next column covered)
+    expect(css).not.toMatch(/\.mfs-part\[data-tip\]:hover::after/);
+    expect(readFileSync(join(process.cwd(), "src/mf/ScoreCell.tsx"), "utf8")).toMatch(/onMouseEnter=\{\(e\) => show\(g, e\.currentTarget\)\}[^\n]*onFocus=\{\(e\) => show\(g, e\.currentTarget\)\}/);
   });
   it("still locks below Gold: no letters, no words in the page", () => {
     const { container } = render(<ScoreCell locked={true} why="" item={item} />);

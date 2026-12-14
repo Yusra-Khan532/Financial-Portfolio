@@ -10,14 +10,7 @@
   .msr .msr-glance { display: flex; flex-wrap: wrap; }
   .msr .msr-glance > button { flex: 1 1 calc((100% - 24px) / 3); min-width: 0; }
 }
-/* MF-13: a score part's note (P, R, C or Q) opens beside the four letters, inside its own row, instead of under them over the next fund's score; the
-   site's popover look at 13px (it was 12px bold). On a phone, where there is no room beside the letters, it stays under them. */
-@media (min-width: 561px) {
-  :root .mfs-cell .mfs-tip-below .mfs-part[data-tip]:hover::after, :root .mfs-cell .mfs-tip-below .mfs-part[data-tip]:focus::after {
-    left: calc(100% + 8px); top: 50%; transform: translateY(-50%); max-width: 220px; text-align: left; padding: 8px 12px;
-    font: 500 var(--fs-13)/1.4 var(--sans);
-  }
-}
+/* MF-13 (a score part's note beside the four letters) is replaced by task #696: each part opens the site's shared explanation box (mf/ScoreCell Parts). */
 /* MF-17: each chip in the compare bar has its own remove button */
 .mf-cmpbar .mf-cmpbar-n li { display: inline-flex; align-items: center; gap: 6px; }
 .mf-cmpbar .mf-cmpbar-x { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--r-ctl); background: none; color: var(--muted); font-size: var(--fs-16); line-height: 1; cursor: pointer; }

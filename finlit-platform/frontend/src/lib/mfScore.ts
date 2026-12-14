@@ -1,7 +1,7 @@
 // Mutual Fund Score: types, hooks and the words (the model is in backend/finlit/mfscore, the plain-language page is /methodology/mf-score).
 // The score DESCRIBES a fund's health from its past NAVs, costs and holdings. It never advises: no buy, sell or hold wording anywhere in this file.
 import { useQuery } from "@tanstack/react-query";
-import { apiGet, type ApiError } from "./api";
+import { apiGet, type ApiError, type Glossary } from "./api";
 import { scoreBand, type ScoreBand } from "./scoreBands";
 import { nf } from "./format";
 import { capFirst } from "./dots";
@@ -52,6 +52,20 @@ export function partTip(name: string, word: string | null | undefined, points: n
   const w = word || partWord(points);
   if (points != null && Number.isFinite(points)) return `${name} ${scoreText(points)} / 100 · ${capFirst(w)}`;
   return w === "Not scored" ? `${name} · Not scored` : `${name} · ${capFirst(w)} · Figure not available`;
+}
+/** Task #696 (Chinmay, 13 Dec 2026: "when hovered then each pillars shall show the score properly of that pillar and pillar name
+ *  professionally"): what a P R C Q letter opens in the site's shared explanation box (components/Info.tsx), in place of the small CSS box drawn inside
+ *  the table cell, which the next column (NAV) painted over. The part's name as the heading, what the part looks at, then its score out of 100 (one
+ *  decimal, as on the fund page; task #660 made only the total a whole number) and its reading, and what a high figure means. A part with no figure says
+ *  so and never shows a made-up number. Describes; never advises. */
+export function partPop(key: string, name: string, word: string | null | undefined, points: number | null | undefined): Glossary {
+  const w = word || partWord(points);
+  const has = points != null && Number.isFinite(points);
+  const score = has ? `${scoreText(points)} / 100` : w === "Not scored" ? "Not scored" : "Figure not available";
+  const lines: Glossary["lines"] = [{ k: "Score", t: score }];
+  if (w !== "Not scored") lines.push({ k: "Reading", t: capFirst(w) });
+  const high = partLine(key);
+  return { key: `mfs-part-${key}`, label: name, what: PILLAR_HELP[key], lines, read: high ? `${high}. Read against funds of the same category.` : undefined };
 }
 /** A part word as a colour band, and as a FIXED position for charts (the charts show the word, never a figure). */
 export const wordBand = (w: string | null | undefined): ScoreBand => (w === "Strong" ? "hi" : w === "Fair" ? "mid" : w === "Weak" ? "lo" : "na");
