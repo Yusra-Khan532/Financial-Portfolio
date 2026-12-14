@@ -203,6 +203,11 @@
 .ns-root .ns-tape { display: flex; align-items: flex-end; gap: var(--ns-s5); margin-top: 16px; }   /* no overflow clip: the tick tooltips open above it; tapeFit keeps the ticks inside */
 .ns-root .ns-tape__empty { height: 44px; display: flex; align-items: center; font-size: var(--fs-12); color: var(--ns-tx3); }
 .ns-root .ns-tape__day { flex: 1 1 0; min-width: 64px; display: flex; flex-direction: column; gap: 6px; }
+/* task #709 (live check of 14 Dec 2026): a narrow day's foot shortens by its own width instead of clipping its words */
+.ns-root .ns-tape__day { container-type: inline-size; }
+.ns-root .ns-tape__d-short { display: none; }
+@container (max-width: 200px) { .ns-root .ns-tape__count { display: none; } }
+@container (max-width: 104px) { .ns-root .ns-tape__d-full { display: none; } .ns-root .ns-tape__d-short { display: inline; } }
 .ns-root .ns-tape__ticks { display: flex; align-items: flex-end; gap: 2px; height: 44px; }
 .ns-root .ns-tape__tick { width: 100%; min-height: 0; padding: 0; border: 0; border-radius: var(--ui-r-mark) var(--ui-r-mark) 0 0; transform-origin: bottom; animation: ns-grow .6s cubic-bezier(.2, .8, .2, 1) both; transition: filter var(--ns-ease); }
 .ns-root .ns-tape__tick:hover { filter: brightness(1.3); }

@@ -62,10 +62,17 @@ export function Masthead({ counts, countsNote, activeTones, onToggleTone, tape, 
                 );
               })}
             </div>
-            <button type="button" className="ns-tape__foot" onClick={() => onJumpDay(g.date)}>
-              <span className="ns-label">{dayLabel(g.date, today).replace(/^(Today|Yesterday) · /, "")}</span>
-              <span className="ns-num ns-tape__count">{g.rows.length} {g.rows.length === 1 ? "filing" : "filings"} · jump ↓</span>
-            </button>
+            {/* task #709 (live check): a day with few filings has a narrow column; its foot shortens by its own width (container query, news-sentiments.css)
+                instead of clipping ("SUN… 5 filin…"): the count goes first, then the weekday. The whole line stays in its hover text and spoken name. */}
+            {(() => {
+              const full = dayLabel(g.date, today).replace(/^(Today|Yesterday) · /, ""), short = full.replace(/^[A-Za-z]{3} /, "");
+              const n = `${g.rows.length} ${g.rows.length === 1 ? "filing" : "filings"}`;
+              return (
+                <button type="button" className="ns-tape__foot" onClick={() => onJumpDay(g.date)} title={`${full} · ${n} · jump to this day`} aria-label={`${full}, ${n}: jump to this day in the feed`}>
+                  <span className="ns-label ns-tape__d-full">{full}</span><span className="ns-label ns-tape__d-short" aria-hidden="true">{short}</span>
+                  <span className="ns-num ns-tape__count">{n} · jump ↓</span>
+                </button>);
+            })()}
           </div>
         ))}
       </div>
