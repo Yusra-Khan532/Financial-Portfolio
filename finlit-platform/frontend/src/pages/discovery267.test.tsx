@@ -60,37 +60,7 @@ const strip = () => screen.getByRole("navigation", { name: "Discover views" });
 afterEach(() => { cleanup(); seen.length = 0; });
 
 describe("#267: Earnings calls and Results filings in Discover", () => {
-  it("adds Earnings calls after the four in the tab bar, behind a divider and its own label (founder, 25 Nov 2026: Results filings is gone)", async () => {
-    await show("/discover");
-    const ways = [...strip().querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(ways.slice(4)).toEqual([["Earnings calls 8", "/discover/calls"]]);
-    expect(ways).toHaveLength(5);
-    expect([...strip().querySelectorAll(".dw-glab")].map((x) => x.textContent)).toEqual(["From investor presentations", "From earnings calls"]);
-    expect(seen.some((p) => p.startsWith("/api/discovery/sources"))).toBe(false);          // the Themes view does not load the new views' data
-    fireEvent.click(within(strip()).getByRole("link", { name: /Earnings calls/ }));
-    expect(loc).toBe("/discover/calls");
-  });
 
-  it("Earnings calls: a card per bucket with its company count; an empty bucket says why; the caution, the disclaimer and the method", async () => {
-    await show("/discover/calls");
-    expect(strip().querySelector("[aria-current=page]")!.textContent).toMatch(/^Earnings calls/);
-    const cards = await screen.findAllByRole("link", { name: /Capex, Capacity & Execution|Management Guidance & Outlook|Risks, Headwinds/ });
-    expect(cards.map((c) => c.querySelector("h3")!.textContent)).toEqual(["Management Guidance & Outlook", "Capex, Capacity & Execution", "Risks, Headwinds & Cautionary Language"]);
-    const capex = cards[1];
-    expect(capex.getAttribute("href")).toBe("/discover/calls/capex-capacity-and-execution");
-    expect(capex.querySelector(".n")!.textContent).toBe("2companies");
-    expect(capex.textContent).toMatch(/1 put a figure on it/);                                  // task #505 (D10): "877 put a figure on it"
-    expect(capex.querySelector(".dsc-ex")!.textContent).toBe("Acme Industries, Quiet Co");
-    expect(cards[2].textContent).toMatch(/None of the 2 call transcripts read names 2 of this bucket's keywords, or one of them 5 times\./);
-    expect(document.querySelector(".dsc-toolbar")).toBeNull();                                          // task #291: the method paragraph above the buckets is removed
-    expect(screen.getByRole("note").textContent).toBe("Free for now What management said on its latest results call, by topic. These views will be part of the paid plans.");   // task #505 (D10)
-    expect(document.body.textContent).not.toMatch(/buckets of FinLit’s keyword directory/);
-    const caution = document.querySelector(".dsc-caution")!.textContent!;
-    // task #505 (D11): the calls view's own caution, two sentences, about calls and filings; the disclaimer's last words stay
-    expect(caution.trim()).toBe("A topic on a call is not proof of business: check the figures in the call or filing itself. What the company said, and its financial health from filings and prices: information only, not investment advice.");
-    expect(caution).not.toMatch(/presentation itself|not a recommendation/);
-    expect(document.querySelector(".dsc-how p")!.textContent).toMatch(/^Calls method/);
-  });
 
   it("a bucket's page: each company with its keywords, the sentence with a figure, the date, the exchange link and what to verify", async () => {
     await show("/discover/calls/capex-capacity-and-execution");

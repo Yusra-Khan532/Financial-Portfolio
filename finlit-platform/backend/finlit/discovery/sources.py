@@ -394,6 +394,20 @@ def _entry(r: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]:
             "document": _doc(r), "tone": {"score": r["tone"], "label": r["tone_label"]}}
 
 
+TONES = ("Positive", "Mixed", "Negative")
+
+
+def tone_counts(entries: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Task #715: a topic's tone bar on the Discover page, how many of its companies' calls read Positive, Mixed and Negative (keywords.py's labels);
+    a call with no tone is left out."""
+    out = {t: 0 for t in TONES}
+    for e in entries:
+        lab = (e.get("tone") or {}).get("label")
+        if lab in out:
+            out[lab] += 1
+    return out
+
+
 def bucket_verify(bucket: str, entries: List[Dict[str, Any]], lex: Lexicon, n: int = 6) -> List[str]:
     """The bucket's "What to verify": the lines of the keywords its companies name most, then the directory's own order."""
     named: Dict[str, int] = {}
@@ -435,7 +449,7 @@ async def overview(store, source: str, bucket: Optional[str] = None) -> Dict[str
                 entries.append(_entry(r, b))
         entries.sort(key=lambda e: (-(e["score"] or 0), e["company"]))
         base = {"name": name, "label": label_of(name), "keywords": [c["name"] for c in lex.directory[name]], "companies": len(entries),
-                "withEvidence": sum(1 for e in entries if e["evidence"]), "verify": bucket_verify(name, entries, lex),
+                "withEvidence": sum(1 for e in entries if e["evidence"]), "tones": tone_counts(entries), "verify": bucket_verify(name, entries, lex),
                 "reason": None if entries else empty_reason(source, len(rows), usable)}
         if bucket == name:
             out_b.append({**base, "list": entries})

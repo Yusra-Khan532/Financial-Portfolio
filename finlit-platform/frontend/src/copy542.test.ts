@@ -48,10 +48,11 @@ describe("task #542 item 27: All tools tiles carry one line of description", () 
 
 describe("task #542 item 31: a tab's count is a pill after a space", () => {
   it("Discover's view tabs and its Portfolio / Watchlist tabs (and the News tabs, same cause) read 'Portfolio 114', not 'Portfolio114'", () => {
-    expect(src("./pages/Discovery.tsx")).toContain('{l}{" "}<span>{n.toLocaleString("en-IN")}</span>');
-    const v = src("./discovery/Views.tsx");
-    expect(v).toContain('Portfolio{" "}<span className="n">');
-    expect(v).toContain('Watchlist{" "}<span className="n">');
+    // task #715: the Discover pack's tab box and Your names bar (components/discover/v715)
+    expect(src("./components/discover/v715/Shell.tsx")).toContain('{l} <small>{inGroup(count)}');
+    const v = src("./components/discover/v715/Names.tsx");
+    expect(v).toContain('Portfolio {inGroup(port.total)}');
+    expect(v).toContain('Watchlist {inGroup(watch.total)}');
     expect(src("./pages/News.tsx")).not.toMatch(/(All|\{l\})<span>\{nf/);
     expect(src("./pages/NewsJournal.tsx")).not.toMatch(/(All|\{r\})<span>\{nf/);
     expect(src("./discovery/discover.css")).toMatch(/\.dsc-seg \.n \{ display: inline-block;[^}]*border-radius: var\(--ui-r-pill\);/);
