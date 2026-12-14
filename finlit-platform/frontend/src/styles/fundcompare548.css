@@ -389,6 +389,9 @@
 
 /* ---------- methodology, questions and the disclaimer */
 .mfc .mfc-learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 0; }
+/* task #698: Methodology and Common questions in one drop-down (closed on arrival), the Disclaimer's look; opened, the two columns line up with the summary's text */
+.mfc details.mfc-learnd { margin-top: 16px; }
+.mfc .mfc-learnd .mfc-learn { padding: 0 24px 16px calc(16px + 22px + 12px); }
 .mfc .mfc-dd { border: 1px solid var(--mfc-bds); border-radius: var(--r-ctl); margin-top: 8px; }
 .mfc .mfc-dd > summary { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; cursor: pointer; list-style: none; border-radius: var(--r-ctl); }
 .mfc .mfc-dd > summary::-webkit-details-marker { display: none; }
@@ -441,6 +444,7 @@
   .mfc .mfc-cm thead th.mfc-corner .mfc-tiny { display: none; }
   .mfc .mfc-gall { display: none; }
   .mfc .mfc-learn, .mfc .mfc-dg { grid-template-columns: minmax(0, 1fr); }
+  .mfc .mfc-learnd .mfc-learn { padding: 0 12px 12px; }
   .mfc .mfc-dg { gap: 12px; padding: 4px 16px 16px; }
   .mfc .mfc-prow { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 0; }
   .mfc .mfc-br { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
