@@ -23,7 +23,8 @@ import { HEADER_MENUS, offeredTo, showsTape } from "../lib/nav";
 import { useIsGold } from "../lib/planGate";
 import { versionLine } from "../lib/version";
 import { FeedbackTab, PageFeedbackHost } from "./PageFeedback";
-import "../styles/ai-top.css";   // the footer's help button and the dashboard's questions (task #553: its header rules are gone)
+import "../styles/ai-top.css";
+import "../styles/footer725.css";   // task #725 (changes 40 and 54): the full footer's six columns and premium look   // the footer's help button and the dashboard's questions (task #553: its header rules are gone)
 import { HubChips, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
 import { desktopSiteOn, setDesktopSite } from "../lib/mobileNav";
 import { NavToast, OPEN_SEARCH, TipLayer, openSearch, type SearchTab } from "./nav/parts";
@@ -43,8 +44,12 @@ import { AnalyticsPageViews, analyticsActive } from "../lib/analytics";
 const pick = (id: string) => HEADER_MENUS.find((m) => m.id === id)!.cols.flat().flatMap((g) => g.items);
 /** Each link once, in order (a page in two menu sections is listed in the first column only once). */
 const once = (items: { to: string; label: string }[]) => items.filter((it, i) => items.findIndex((x) => x.to === it.to) === i);
+// task #725 (company report pack of 14 Dec 2026, changes 40 and 54): Research is split into Research and "Tools and calculators" (the calculators, Reverse
+// valuation, Chart builder, Correlation charts and Compare companies), so the six columns are about the same length.
+const TOOL = /calculator|Reverse valuation|Chart builder|Correlation charts|Compare companies/i;
 const FOOT: { title: string; items: { to: string; label: string }[] }[] = [
-  { title: "Research", items: once(pick("research")) },
+  { title: "Research", items: once(pick("research")).filter((it) => !TOOL.test(it.label)) },
+  { title: "Tools and calculators", items: once(pick("research")).filter((it) => TOOL.test(it.label)) },
   { title: "Markets and news", items: once([...pick("markets"), ...pick("news")]) },
   { title: "Mutual funds and Workspace", items: once([...pick("funds"), { to: "/fund-score-screener", label: "Mutual Fund Score screener" }, { to: "/funds/compare", label: "Compare mutual funds" }, ...pick("mine")]) },
 ];
@@ -82,18 +87,21 @@ function Footer() {
   const gold = useIsGold();
   if (useLocation().pathname === "/") return <SlimFooter />;
   return (
-    <footer className="band">
+    // task #725 (changes 40 and 54): a soft gold glow, gold headings with a fine line, gold hover and a boxed legal note (styles/footer725.css); the brand
+    // line, the e-mail and the LinkedIn / Instagram buttons sit in the top card next to "Talk to the team", and six link groups sit side by side in one row
+    <footer className="band fx-foot fx-foot2">
       <div className="wrap">
         <div className="fcta">
-          <div><FootLogo /><h2>Follow the numbers, not the noise</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}</div>
-          <div className="cta-row">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button></div>
+          <div><FootLogo /><h2>Follow the numbers, not the noise</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}
+            <p className="fx-ftag">Research and tools for Indian stocks and funds.</p></div>
+          <div className="cta-row fx-frow"><div className="fx-fbtns">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button></div>
+            <div className="fx-fcontact"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div></div>
         </div>
-        <div className="fcols fcols5">
-          <div className="fbrand"><b>{COMPANY.name}</b><p>Research and tools for Indian stocks and funds.</p>
-            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div>
+        <div className="fcols fx-fcols fx-f6">
           {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
-          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/faq">FAQs</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>
-            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link>{!user && <Link to="/login">Sign in</Link>}</div>
+          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>{!user && <Link to="/login">Sign in</Link>}</div>
+          <div><b>Help and legal</b><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/faq">FAQs</Link>
+            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></div>
         </div>
         <PhoneFootLinks />
         <SocialFollow phone />

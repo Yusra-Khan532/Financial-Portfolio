@@ -64,7 +64,7 @@ describe("the section", () => {
   it("draws the parts in the designed order with the footer: owners first, then the tab group (task #216, README 3.12)", () => {
     const { container } = wrap(<OwnershipSection o={o} ins={full} />);
     const t = container.textContent!;
-    const order = ["Owners today", "Who bought and who sold", "What changed, in short", "How the shareholding pattern changed", "Also from the filing", "Largest institutional holders"].map((x) => t.indexOf(x));
+    const order = ["Owners today", "Who raised and who cut their stake", "What changed, in short", "How the shareholding pattern changed", "Also from the filing", "Largest institutional holders"].map((x) => t.indexOf(x));
     expect(order.every((x) => x >= 0)).toBe(true); expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(t).toContain("pts = percentage points of the company. From quarterly shareholding filings. Information only, not advice.");
     expect(container.querySelector("#ownership")).toBeTruthy();
@@ -120,8 +120,8 @@ describe("who bought and who sold, in the page", () => {
   it("defaults to one year with neutral badges and the plain note", () => {
     const { container } = wrap(<OwnershipSection o={o} ins={full} />);
     const badges = [...container.querySelectorAll("#ow-moves ~ * .ow-badge, .ow-move .ow-badge")].map((b) => b.textContent);
-    expect(badges).toEqual(["▲ Bought 0.4 pts", "▼ Sold 2.0 pts", "▲ Bought 1.4 pts", "▲ Bought 0.2 pts"]);
-    expect(moveNote()).toContain("No new shares were issued in this period, so a rise means buying and a fall means selling.");
+    expect(badges).toEqual(["▲ Raised 0.4 pts", "▼ Cut 2.0 pts", "▲ Raised 1.4 pts", "▲ Raised 0.2 pts"]);
+    expect(moveNote()).toContain("No new shares were issued in this period, so a rise means the group added shares and a fall means it reduced them.");
     expect(screen.getByRole("button", { name: "1 year" }).getAttribute("aria-pressed")).toBe("true");
   });
   it("the period switch moves the comparison: last quarter, 3 years, 5 years", () => {
@@ -138,7 +138,7 @@ describe("who bought and who sold, in the page", () => {
     const issued = { ...full, facts: { ...full.facts, share_count_by_period: { ...full.facts!.share_count_by_period, "Sep 2025": 1000, "Sep 2026": 1010 } } };
     const { container } = wrap(<OwnershipSection o={o} ins={issued} />);
     expect([...container.querySelectorAll(".ow-move .ow-badge")].map((b) => b.textContent)).toEqual(["▲ Up 0.4 pts", "▼ Down 2.0 pts", "▲ Up 1.4 pts", "▲ Up 0.2 pts"]);
-    expect(moveNote()).toContain("new shares were issued"); expect(moveNote()).not.toContain("a rise means buying");
+    expect(moveNote()).toContain("new shares were issued"); expect(moveNote()).not.toContain("a rise means the group added");
   });
   it("disables windows that reach before the first filing", () => {
     const short = { ...o, periods: S.periods.slice(-3), series: Object.fromEntries(Object.entries(S.values).map(([k, v]) => [k, v!.slice(-3)])) } as unknown as Ownership;

@@ -12,6 +12,7 @@ import { MINUS, cr, nf, dateFormat } from "../lib/format";
 import { TabGroup } from "../components/TabGroup";
 import { ChartHelp } from "../components/ChartHelp";
 import { ChartZoom } from "../components/ChartZoom";
+import { NoteDot } from "../components/DotNote";
 import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
 import { HundredChart, ProfitBridge } from "./ProfitCharts";
 import { bridge, type PlRows } from "./plBridge";
@@ -70,12 +71,13 @@ function VolatilityChart({ s }: { s: Stats }) {
 
 /** A chart card. Its accent is its section's own colour (developer file 41: the cards now sit in Price & technicals, Financials and Dividends, whose
  *  other cards and heading use --p-tech, --p-growth and the gold; Chart lab drew them all in gold). */
-function Card({ title, sub, icon = "line", children, full, note, help }: { title: string; sub?: string; icon?: string; children: ReactNode; full?: boolean; note?: ReactNode; help?: string }) {
+function Card({ title, sub, icon = "line", children, full, note, help, noteDot }: { title: string; sub?: string; icon?: string; children: ReactNode; full?: boolean; note?: ReactNode; help?: string;
+  /** task #725 (change 29): the note as a grey dot next to the heading, no longer a grey line under the chart */ noteDot?: string }) {
   return (
     <div className={"card acc clc" + (full ? " full" : "")}>{/* developer file 45: every card's edge is the brand gold. Developer file 48: class clc, not cl:
         the callout cards' styles/callout.css owns .cl (display: flex, padding, a green tint), which reached these cards once a reader had seen a callout */}
-      <div className="card-h"><h3><span className="ci"><Icon name={icon} /></span>{title}{help && <ChartHelp id={help} />}</h3>{sub && <span className="s">{sub}</span>}</div>
-      <ChartZoom label={title} className="cz-card">{children}</ChartZoom>{note && <p className="cl-note">{note}</p>}
+      <div className="card-h"><h3><span className="ci"><Icon name={icon} /></span>{title}{help && <ChartHelp id={help} />}{note && noteDot ? <NoteDot title={noteDot}>{note}</NoteDot> : null}</h3>{sub && <span className="s">{sub}</span>}</div>
+      <ChartZoom label={title} className="cz-card">{children}</ChartZoom>{note && !noteDot && <p className="cl-note">{note}</p>}
     </div>
   );
 }
@@ -148,7 +150,7 @@ export function PlCharts({ f }: { f?: Financials }) {
       {/* developer file 44 (founder, 27 Nov 2026: "let's first show Growth by line"): Growth by line is the first tab and opens first */}
       <TabGroup label="Profit and loss in charts" views={[
         { key: "growth", label: "Growth by line", content: <>
-      <Card help="yoy-growth" title="Year-on-year growth by line" sub="Percent change on the year before" icon="growth" full note="Green is growth, red is decline. For costs (expenses, interest, tax) green means the cost rose, which can be fine when revenue rose faster.">
+      <Card help="yoy-growth" title="Year-on-year growth by line" sub="Percent change on the year before" icon="growth" full noteDot="The colours" note="Green is growth, red is decline. For costs (expenses, interest, tax) green means the cost rose, which can be fine when revenue rose faster.">
         <HeatGrid cols={pl.periods.slice(1)} cap={40} fmt={(x) => sg(x, 0)} label="Year on year growth by line item" rows={growth.map(([label, a]) => ({ label, values: chg(a) }))} />
       </Card>
         </> },

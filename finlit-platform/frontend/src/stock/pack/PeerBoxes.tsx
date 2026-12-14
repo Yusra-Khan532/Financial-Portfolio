@@ -11,7 +11,7 @@
 // The words come from lib/peerCompare. Describes; never advice.
 import { NoteDot } from "../../components/DotNote";
 import { PrismBadge } from "../../components/ScoreBadge";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { prefetchStock, type PeerItem, type PeerPrism, type Peers } from "../../lib/api";
@@ -24,8 +24,9 @@ import { codeText, coTitle } from "../../lib/companyLabel";
 import type { Row } from "../../lib/screener";
 import "./peers54.css";
 import "./peers502.css";
+import { evenWidths } from "../../lib/evenWidths";
 
-type SortBy = PeerKey | "prism" | "st" | "lt" | "list";
+type SortBy = PeerKey | "prism" | "st" | "lt" | "list" | "name";
 const CHIP_CLASS = { hi: "up", mid: "side", lo: "down", na: "none" } as const;
 
 /** A technical view's band, as on the Prism card: +50 strong uptrend, +20 uptrend, above −20 sideways, above −50 downtrend, else strong downtrend. */
@@ -94,6 +95,9 @@ type Props = { self: string; selfName: string; short: string; me: { market_cap: 
 export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }: Props) {
   const nav = useNavigate(), qc = useQueryClient();
   const [by, setBy] = useState<SortBy>("market_cap");
+  // Task #725 (change 31): every heading sorts the peers; pressing the same heading again reverses the order. This company stays on top.
+  const [rev, setRev] = useState(false);
+  const sortOn = (k: SortBy) => { if (k === by) setRev((r) => !r); else { setBy(k); setRev(false); } };
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const figs = data?.figures, err = data?.scoresError ?? null;
   const rows = useMemo(() => (figs ? Object.entries(figs).filter(([, f]) => f).map(([symbol, f]) => ({ symbol, ...f }) as unknown as Row) : null), [figs]);
@@ -103,7 +107,15 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }
   const pz = (sym: string) => (prism ? prism[sym] : undefined);
   const scoreKey = (c: PeerCo, k: "prism" | "st" | "lt") => { const e = pz(c.symbol); return (k === "prism" ? e?.prism_final : k === "st" ? e?.prism_st_score : e?.prism_lt_score) ?? null; };
   const mine = cos[0], n = cos.length;
-  const others = by === "prism" || by === "st" || by === "lt" ? cos.slice(1).sort((a, b) => (scoreKey(b, by) ?? -Infinity) - (scoreKey(a, by) ?? -Infinity)) : sortPeers(cos.slice(1), by);
+  const sorted = by === "prism" || by === "st" || by === "lt" ? cos.slice(1).sort((a, b) => (scoreKey(b, by) ?? -Infinity) - (scoreKey(a, by) ?? -Infinity))
+    : by === "name" ? cos.slice(1).sort((a, b) => a.name.localeCompare(b.name)) : sortPeers(cos.slice(1), by);
+  const sortVal = (c: PeerCo): number | string | null => (by === "name" ? c.name : by === "prism" || by === "st" || by === "lt" ? scoreKey(c, by) : by === "list" ? 0 : c.v[by]);
+  // reversed: the order turned round, a company without the figure still last
+  const others = rev && by !== "list" ? [...sorted.filter((c) => sortVal(c) != null).reverse(), ...sorted.filter((c) => sortVal(c) == null)] : sorted;
+  const tbl = useRef<HTMLDivElement>(null);
+  const order = others.map((c) => c.symbol).join(",");
+  // Task #725 (change 31): the Prism labels are one width (the widest one's), so their numbers line up
+  useLayoutEffect(() => { const el = tbl.current; if (el) evenWidths(el.querySelectorAll<HTMLElement>(".pc54-row .pc54-tc .sbx")); }, [order, prism, showScores]);
   const waiting = figs === undefined && !err;                                   // an older answer: the three figures beyond the peer list are on their way
   const blank = (v: number | null) => (v == null && waiting ? "…" : null);
   const asOf = newest(Object.values(figs ?? {}).map((f) => f?.as_of));
@@ -126,17 +138,24 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }
           })}
         </ul>
       </div>
-      <div className="pc54-bar">
-        <label className="pc54-sort">Sort the peers by <select value={by} onChange={(e) => setBy(e.target.value as SortBy)}>
+      {/* Task #725 (changes 31, 46, 50): one box. Its top row holds the sort control and the dot that explains the table (the screener figures' date
+          moved into it), then the group labels; the header row's headings sort the peers. */}
+      <div className="pc54-tbl" ref={tbl}>
+      <div className={"pc54-grp pc54-top" + (showScores ? "" : " pc54-noz")}>
+        <span className="pc54-about"><label className="pc54-sort">Sort by <select aria-label="Sort the peers by" value={by} onChange={(e) => { setBy(e.target.value as SortBy); setRev(false); }}>
           {showScores && <><option value="prism">Prism</option><option value="st">Short term</option><option value="lt">Long term</option></>}
-          {PEER_MEASURES.map((m) => <option key={m.key} value={m.key}>{m.col}</option>)}<option value="list">The data provider's order</option></select></label>
-        {err ? <span className="pc54-err" role="status">{err}</span>
-          : <span className="pc54-src">{asOf ? `FinLit's screener figures of ${dateIN(asOf)}` : "FinLit's screener figures"}</span>}
+          {PEER_MEASURES.map((m) => <option key={m.key} value={m.key}>{m.col}</option>)}<option value="name">Company name</option><option value="list">The data provider's order</option></select></label>
+          <NoteDot title="About this table" label="About this table"><p>{asOf ? `FinLit's screener figures of ${dateIN(asOf)}.` : "FinLit's screener figures."}</p>
+            <p>The companies the data provider lists as {short}'s peers.
+            {showScores && <> Prism is the figure on each company's own page{prismAsOf ? ` (as of ${istStamp(prismAsOf)})` : ""}. Short term and Long term are FinLit's technical views, {MINUS}100 to +100{techAsOf ? `, as of ${dateIN(techAsOf)}` : ""}.</>}
+            {" "}Figures are FinLit's screener figures, the same as on the Screener; a loss-making company has no P/E. Press a heading to sort by it, and again to reverse; {short} stays on top.</p></NoteDot>
+          {err && <span className="pc54-err" role="status">{err}</span>}</span>
+        {showScores && <><span className="g-sc">FinLit Prism scores</span><span className="g-fig">Screener figures</span></>}
       </div>
-      {showScores && <div className="pc54-grp" aria-hidden="true"><span className="g-sc">FinLit Prism scores</span><span className="g-fig">Screener figures</span></div>}
-      <div className={"pc54-head pc54-h2" + (showScores ? "" : " pc54-noz")} aria-hidden="true"><span /><span>Company</span>
-        {showScores && <><span>Prism</span><span>Short term</span><span>Long term</span><span className="pc54-sep" /></>}
-        {PEER_MEASURES.map((m) => <span key={m.key}>{m.col === "Debt/equity" ? "Debt/ equity" : m.col}</span>)}<span /></div>
+      <div className={"pc54-head pc54-h2" + (showScores ? "" : " pc54-noz")}><span />
+        <SortHead k="name" label="Company" by={by} rev={rev} onSort={sortOn} />
+        {showScores && <><SortHead k="prism" label="Prism" by={by} rev={rev} onSort={sortOn} /><SortHead k="st" label="Short term" by={by} rev={rev} onSort={sortOn} /><SortHead k="lt" label="Long term" by={by} rev={rev} onSort={sortOn} /><span className="pc54-sep" /></>}
+        {PEER_MEASURES.map((m) => <SortHead key={m.key} k={m.key} label={m.col} by={by} rev={rev} onSort={sortOn} />)}<span /></div>
       <ul className={grid} aria-label={`${short} and its ${n - 1} peers`}>
         <li className="pc54-li me"><div className="pc54-row me"><CoLogo symbol={self} name={selfName} size={32} /><span className="pc54-nm"><b>{selfName}</b><span className="tk">{codeText(self)} · This company</span></span>
           {showScores && <Scores e={pz(self)} loading={scoresLoading} err={err} />}{cols(mine)}<span aria-hidden="true" /></div></li>
@@ -158,10 +177,20 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }
             </li>);
         })}
       </ul>
-      {/* Task #725 (change 29): the source note is behind the grey dot; the disclaimer stays in view */}
-      <p className="sp-note pc54-foot">Describes; not a recommendation.<NoteDot title="Source">The companies the data provider lists as {short}'s peers.
-        {showScores && <> Prism is the figure on each company's own page{prismAsOf ? ` (as of ${istStamp(prismAsOf)})` : ""}. Short term and Long term are FinLit's technical views, {MINUS}100 to +100{techAsOf ? `, as of ${dateIN(techAsOf)}` : ""}.</>}
-        {" "}Figures are FinLit's screener figures, the same as on the Screener; a loss-making company has no P/E.</NoteDot></p>
+      </div>
+      {/* Task #725 (change 29): the source note is behind the grey dot (change 50: in the table's top row); the disclaimer stays in view */}
+      <p className="sp-note pc54-foot">Describes; not a recommendation.</p>
     </div>
   );
+}
+
+/** A heading of the peers table that sorts by its column (task #725, change 31): the first press sorts as the menu does (largest first, names A to Z),
+ *  the next reverses it. */
+function SortHead({ k, label, by, rev, onSort }: { k: SortBy; label: string; by: SortBy; rev: boolean; onSort: (k: SortBy) => void }) {
+  const on = by === k, down = k === "name" ? rev : !rev;
+  return (
+    <span aria-sort={on ? (down ? "descending" : "ascending") : undefined}>
+      <button type="button" className="pc54-sh" data-dir={on ? (down ? "desc" : "asc") : undefined} onClick={() => onSort(k)}
+        aria-label={`Sort by ${label.toLowerCase()}${on ? ", press again to reverse" : ""}`}>{label}<i aria-hidden="true" /></button>
+    </span>);
 }

@@ -44,9 +44,11 @@ describe("C4 · Columns, group labels, one grid, the line between the groups", (
   it("logo · Company · Prism · Short term · Long term │ Market value · P/E · ROE · Sales growth · Debt/equity · 1 year · ⌄, under FinLit Prism scores and Screener figures", () => {
     ui(DATA);
     const head = [...document.querySelectorAll(".pc54-head.pc54-h2 > span")].map((s) => s.textContent);
-    expect(head).toEqual(["", "Company", "Prism", "Short term", "Long term", "", "Market value", "P/E", "ROE", "Sales growth", "Debt/ equity", "1 year", ""]);
+    expect(head).toEqual(["", "Company", "Prism", "Short term", "Long term", "", "Market value", "P/E", "ROE", "Sales growth", "Debt/equity", "1 year", ""]);   // task #725 (change 31): one-line headings
     expect(document.querySelector(".pc54-head .pc54-sep")).toBeTruthy();
-    expect([...document.querySelectorAll(".pc54-grp span")].map((s) => [s.className, s.textContent])).toEqual([["g-sc", "FinLit Prism scores"], ["g-fig", "Screener figures"]]);
+    // task #725 (changes 46, 50): the group labels are the box's top row, beside the sort control and the dot that explains the table
+    expect([...document.querySelectorAll(".pc54-grp.pc54-top > :is(.g-sc, .g-fig)")].map((s) => [s.className, s.textContent])).toEqual([["g-sc", "FinLit Prism scores"], ["g-fig", "Screener figures"]]);
+    expect(document.querySelector(".pc54-grp.pc54-top > .pc54-about select")).toBeTruthy();
     for (const r of document.querySelectorAll(".pc54-row")) expect(r.children).toHaveLength(13);       // every row fills the same 13 columns as the header
     for (const r of document.querySelectorAll(".pc54-row")) expect(r.querySelector(".pc54-sep")).toBeTruthy();
     expect(row("IOC").textContent).toContain("₹2.03 L Cr");
@@ -68,7 +70,7 @@ describe("C4 · Columns, group labels, one grid, the line between the groups", (
   });
   it("a plan without FinLit Prism: no score columns and no group labels, the six figures as before", () => {
     ui(DATA, false);
-    expect(document.querySelector(".pc54-grp")).toBeNull();
+    expect(document.querySelector(".pc54-grp :is(.g-sc, .g-fig)")).toBeNull();   // task #725 (change 50): the top row keeps only the sort control and the dot
     expect(document.querySelector(".pc54-head")!.textContent).not.toMatch(/Prism|Short term/);
     expect(document.querySelectorAll("b.tc")).toHaveLength(0);
     expect(screen.getByRole("combobox", { name: /Sort the peers by/ }).textContent).not.toContain("Short term");
@@ -146,14 +148,14 @@ describe("C4 · The ⌄ button, the row link, the sort menu and the note", () =>
   });
   it("the note says what Prism and the technical views are, with their dates; it describes and never advises", () => {
     ui(DATA);
-    // task #725 (change 29): the source note is behind the grey dot after the disclaimer; the dot opens it
-    fireEvent.click(document.querySelector(".pc54-foot .dn-dot")!);
+    // task #725 (change 29): the source note is behind a grey dot; the dot opens it. Change 50: the dot sits in the table's top row with the sort control
+    fireEvent.click(document.querySelector(".pc54-top .dn-dot")!);
     const note = document.querySelector(".pc54-foot")!.textContent! + " " + document.querySelector(".dn-pop")!.textContent!;
     expect(note).toContain("Prism is the figure on each company's own page (as of 2 Dec 2026, 00:39 IST). Short term and Long term are FinLit's technical views, −100 to +100, as of 30 Nov 2026.");
     expect(note).toContain("Describes; not a recommendation.");
     expect(note).not.toMatch(/\b(buy|sell|hold|target|best)\b/i);
     expect(istStamp("2026-12-01T19:09:34+00:00")).toBe("2 Dec 2026, 00:39 IST");
-    expect(screen.getByText("FinLit's screener figures of 1 Dec 2026")).toBeTruthy();
+    expect(screen.getByText("FinLit's screener figures of 1 Dec 2026.")).toBeTruthy();   // change 50: the date line is inside the dot
   });
 });
 

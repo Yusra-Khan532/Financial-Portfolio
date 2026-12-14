@@ -1,6 +1,6 @@
 // MACRO & SECTOR OUTLOOK on every company page (PRD section 2): A backdrop bar, B sector impact, C indicator signals, D interpretation (+ history).
 // Reads stored results only. Describes the sector's macroeconomic backdrop, never the company and never a recommendation.
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../lib/icons";
 import { dateIN } from "../lib/format";
 import { SectionHead } from "./Sections";
@@ -135,11 +135,12 @@ function Interpretation({ c }: { c: CompanyMacro }) {
 /* history (task #216, README 3.2): the x axis runs from the first reading to the latest, one label per day (the latest in bold); the area above 50 lightly
    green ("Above 50 helps the sector"), below lightly red ("Below 50 weighs on it"); a dashed line at 50; every point shows its value, the latest larger; a
    solid dot is calculated on the day, a hollow one reconstructed from stored data. */
-export function Chart({ points }: { points: HistoryPoint[] }) {
+export function Chart({ points, extra = 0 }: { points: HistoryPoint[]; /** task #725 (change 55): pixels of free room in the card to draw into */ extra?: number }) {
   const pts = readings(points);
   // task #167: in the enlarged dialog it draws as tall as the room left (its viewBox is scaled to the width, so the room is turned into viewBox units)
   const [ref, zh] = useZoomHeight<SVGSVGElement>(0), sw = ref.current?.clientWidth ?? 0;
-  const W = 520, H = zh > 0 && sw > 0 ? Math.max(230, Math.floor((zh * W) / sw)) : 230, L = 34, R = 14, T = 14, B = 26;
+  // task #725 (change 55): in the page the chart grows into the card's free room (taller lines, points and labels; the text keeps its size)
+  const W = 520, H = zh > 0 && sw > 0 ? Math.max(230, Math.floor((zh * W) / sw)) : extra > 0 && sw > 0 ? 230 + Math.floor((extra * W) / sw) : 230, L = 34, R = 14, T = 14, B = 26;
   const x = (i: number) => L + (pts.length < 2 ? (W - L - R) / 2 : (i / (pts.length - 1)) * (W - L - R));
   const y = (v: number) => T + (1 - v / 100) * (H - T - B);
   const path = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.score!).toFixed(1)}`).join(" ");
@@ -159,14 +160,41 @@ export function Chart({ points }: { points: HistoryPoint[] }) {
         </g>))}
     </svg>);
 }
+/** Task #725 (change 55): the score history card is stretched to the height of the column beside it; this is the free room under its chart, in
+ *  pixels, for the chart to grow into. It is measured with the chart at its own height (the room is set back to 0 first, after a width change or new
+ *  data), so the card's height never feeds itself; on one column (a phone) the card is not stretched and the room is 0. */
+export function useFillRoom(key: unknown): { ref: React.RefObject<HTMLDivElement | null>; px: number } {
+  const ref = useRef<HTMLDivElement>(null);
+  const [px, setPx] = useState(0), [tick, setTick] = useState(0);
+  useEffect(() => {
+    const grid = ref.current?.parentElement; if (!grid || typeof ResizeObserver === "undefined") return;
+    let w = grid.clientWidth;
+    const ro = new ResizeObserver(() => { if (Math.abs(grid.clientWidth - w) > 1) { w = grid.clientWidth; setPx(0); setTick((t) => t + 1); } });
+    ro.observe(grid);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => { setPx(0); setTick((t) => t + 1); }, [key]);
+  useLayoutEffect(() => {
+    const el = ref.current, side = el?.previousElementSibling as HTMLElement | null;
+    if (!el || px !== 0 || !side || Math.abs(side.offsetTop - el.offsetTop) > 2) return;
+    // the chart's box grows with the card (styles/task725b.css); the room is what it holds beyond the drawing at its own height
+    const host = el.querySelector<HTMLElement>(".cz-host"), svg = host?.querySelector("svg.mo-chart");
+    if (!host || !svg) return;
+    const room = Math.floor(host.getBoundingClientRect().height - svg.getBoundingClientRect().height - 4);
+    if (room >= 24) setPx(room);
+  }, [tick, px]);
+  return { ref, px };
+}
+
 function HistoryPanel({ c }: { c: CompanyMacro }) {
   const [range, setRange] = useState<MacroRange>("1w");
   const code = c.mapping?.sector ?? "";
   const q = useMacroHistory(code, "ALL", c.mapping?.basis === "primary");
   const all = readings(q.data?.points ?? []), win = macroWindow(all, range), sum = macroSummary(win);
   const short = (d: string) => dateIN(d, { day: "numeric", month: "short" });
+  const extra = useFillRoom(win.length + range);
   return (
-    <div className="mo-panel mo-hist">
+    <div className="mo-panel mo-hist" ref={extra.ref}>
       <div className="mo-h"><h3><Icon name="line" />Score history</h3>
         {win.length > 0 && <span className="mo-dchip">{short(win[0].date)} – {dateIN(win[win.length - 1].date)} · Daily</span>}</div>
       {all.length > 7 && <div className="mo-rng" role="group" aria-label="Period">{MACRO_RANGES.map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => setRange(r.id)}>{r.label}</button>)}</div>}
@@ -176,7 +204,7 @@ function HistoryPanel({ c }: { c: CompanyMacro }) {
             <p><b className="mo-big">{sum.score}</b><small>/100</small> <Chip label={sum.label} tone={c.tone ?? "flat"} />{win.length > 1 && <span className={"mo-chg " + (sum.change > 0 ? "pos" : sum.change < 0 ? "neg" : "")}>{sum.change > 0 ? "▲" : sum.change < 0 ? "▼" : "•"} {Math.abs(sum.change)} pts since {short(sum.since)}</span>}</p>
             {win.length > 1 && <p className="mo-was">was {sum.first} ({sum.firstLabel}) · {capFirst(sum.label)} for the last {sum.streak} reading{sum.streak === 1 ? "" : "s"}</p>}
           </div>}
-          <ChartZoom label={"Macro score history"} className="cz-r"><Chart points={win} /></ChartZoom>
+          <ChartZoom label={"Macro score history"} className="cz-r"><Chart points={win} extra={extra.px} /></ChartZoom>
           <p className="mo-foot"><span className="mo-dot lv" /> calculated on the day <span className="mo-dot rcd" /> reconstructed from stored data</p>
         </>}
     </div>);

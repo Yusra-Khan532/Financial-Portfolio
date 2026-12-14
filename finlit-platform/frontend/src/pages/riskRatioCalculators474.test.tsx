@@ -174,7 +174,11 @@ describe("task #474: where the two calculators are listed", () => {
     expect(tools).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
     const research = HEADER_MENUS.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items.map((i) => i.to));
     expect(research).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
-    expect(src("components/Layout.tsx")).toMatch(/\{ title: "Research", items: once\(pick\("research"\)\) \}/);   // the footer's Research column is that section (task #553: the header's Research menu)
+    // the footer's Research column is that section (task #553: the header's Research menu); task #725 (changes 40 and 54): its calculators and tools
+    // (these two included) are its second column, "Tools and calculators"
+    expect(src("components/Layout.tsx")).toMatch(/\{ title: "Tools and calculators", items: once\(pick\("research"\)\)\.filter\(\(it\) => TOOL\.test\(it\.label\)\) \}/);
+    const TOOL = /calculator|Reverse valuation|Chart builder|Correlation charts|Compare companies/i;
+    expect(HEADER_MENUS.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items).filter((i) => [SHARPE, SORTINO].includes(i.to)).every((i) => TOOL.test(i.label))).toBe(true);
     const all = HUBS.discover.find((c) => c.to === "/tools")!;
     expect(all.also).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
   });

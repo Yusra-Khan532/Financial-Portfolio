@@ -63,7 +63,7 @@ const ui = (showScores: boolean, prism?: Record<string, { prism_final: number | 
 describe("13 · Its closest peers: no bubble; the ranks and one box a company", () => {
   it("six rank tiles, then the company and its five peers, each peer with its line against the company behind ⌄; sorting reorders the peers", async () => {
     ui(false);
-    await screen.findByText("FinLit's screener figures of 26 Nov 2026");
+    await screen.findByText("Largest of 6");   // task #725 (change 50): the figures' date line moved into the table's dot, so the first rank stands for the figures having come
     const tiles = [...document.querySelectorAll(".pc54-t")];
     expect(tiles.map((t) => t.querySelector(".pc54-r")!.textContent)).toEqual(["Largest of 6", "2nd highest of 6", "2nd lowest of 6", "Fastest of 6", "2nd least debt of 6", "3rd highest of 6"]);
     const rows = [...document.querySelectorAll(".pc54-row")];
@@ -77,7 +77,7 @@ describe("13 · Its closest peers: no bubble; the ranks and one box a company", 
   });
   it("the Prism column only for a plan that has it, as the one score badge (task #542 item 54: a whole number)", async () => {
     ui(true, { RELIANCE: { prism_final: 57.3, prism_label: "AVERAGE" }, IOC: { prism_final: 86.4, prism_label: "STRONG" } });
-    await screen.findByText("FinLit's screener figures of 26 Nov 2026");
+    await screen.findByText("Largest of 6");   // task #725 (change 50): the figures' date line moved into the table's dot, so the first rank stands for the figures having come
     expect(document.querySelector(".pc54-head")!.textContent).toContain("Prism");
     expect(within(document.querySelector(".pc54-row.me") as HTMLElement).getByText("57")).toBeTruthy();
   });

@@ -260,7 +260,9 @@ describe("29: long notes behind a grey dot", () => {
     expect(src("stock/SegmentMix.tsx")).toContain('<p className="mx-foot faint">Information only, not advice.<NoteDot>');
     expect(src("stock/Sections2.tsx")).toContain('Dividend per share<ChartHelp id="div-dps" /><NoteDot>{e.dividendsByFY.basis}');
     expect(src("stock/own/OwnMoves.tsx")).toContain("{sel !== 0 && moves.note ? <NoteDot>{moves.note}</NoteDot> : null}</h3>");
-    expect(src("stock/pack/PeerBoxes.tsx")).toContain('<p className="sp-note pc54-foot">Describes; not a recommendation.<NoteDot title="Source">');
+    // part B (change 50): the peers' source note moved into the table's top row, as the dot "About this table"; the disclaimer stays in view
+    expect(src("stock/pack/PeerBoxes.tsx")).toContain('<p className="sp-note pc54-foot">Describes; not a recommendation.</p>');
+    expect(src("stock/pack/PeerBoxes.tsx")).toContain('<NoteDot title="About this table" label="About this table">');
     expect(src("stock/pack/IndustryNumbers.tsx")).toContain('<p className="sp-note in-foot">Describes; not a recommendation.<NoteDot title="Source">');
     expect(src("stock/MacroOutlook.tsx")).toContain('note={estimate} noteTitle="Estimate"');
     expect(src("stock/MacroOutlook.tsx")).not.toContain('<p className="mo-meta mo-est">');
