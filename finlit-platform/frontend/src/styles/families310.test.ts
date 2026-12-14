@@ -105,7 +105,7 @@ describe("family 3: portfolios and dashboard (task #310 F, pages/03)", () => {
 
 describe("family 4: markets, results and news (task #310 F, pages/04)", () => {
   const SHEETS = ["sectors", "sectors-pack", "rotation", "rotation-pack", "rotation-charts", "industry-pack", "macro", "flows", "commodities", "market-events",
-    "results-pack", "results-calendar", "results224", "qresults", "news-page", "ipo-all", "ipo-all-compact", "ipo-calendar", "ipo-gmp", "ipo-report"].map((n) => `styles/${n}.css`);
+    "results-pack", "results-calendar", "results224", "results710", "news-page", "ipo-all", "ipo-all-compact", "ipo-calendar", "ipo-gmp", "ipo-report"].map((n) => `styles/${n}.css`);
   it("Sector Pulse, Rotation, macro, FII/DII, commodities, market events, results, news and IPO sheets have no hand-typed corners, sizes or weights", () => {
     expect(SHEETS.flatMap(shapeFindings)).toEqual([]);
   });

@@ -44,7 +44,7 @@ const ZOOM = [
   "etf/EtfChart.tsx", "etf/Detail.tsx", "etf/Compare.tsx",
   // portfolio, dashboard, calculators, tools
   "pages/Portfolio.tsx", "holdings/HoldingsSection.tsx", "pages/SipCalculator.tsx", "pages/EpsCalculator.tsx", "pages/Dcf.tsx",
-  "pages/OptionChain.tsx", "pages/Ipo.tsx", "pages/QuarterResults.tsx", "components/ipo/GmpRecord.tsx", "components/ipo/ReportCharts.tsx", "stock/own/OwnDeals.tsx", "components/AdvScatter.tsx", "components/TableZoom.tsx",
+  "pages/OptionChain.tsx", "pages/Ipo.tsx", "components/ipo/GmpRecord.tsx", "components/ipo/ReportCharts.tsx", "stock/own/OwnDeals.tsx", "components/AdvScatter.tsx", "components/TableZoom.tsx",
 ];
 
 /** Charts that already had their own enlarge arrow before the shared one: the file must still carry it. */
@@ -89,7 +89,8 @@ const EXEMPT: Record<string, string> = {
   "components/WordOfDay.tsx": "only the book icon of the signed-in header's Word of the Day button (task #499, developer file 43, Part C); no data",
   "components/Hideable.tsx": "only the eye icon of the Hide button; no data",
   "components/results/pack/IndustriesView.tsx": "only the round chevron at the start of each Industries row and in the hint above the table (task #224, A2); no data",
-  "components/results/pack/QuarterTop.tsx": "only the chevron of the quarter dropdown (task #194); no data",
+  "components/results/v710/Top.tsx": "only the calendar and crown icons of the Results header and tab box (task #710); no data",
+  "components/results/v710/Companies.tsx": "only the chevron, search, filter and sort icons of the Results Companies view (task #710); the table itself follows the pack, which draws no enlarge arrow",
   "components/dashboard/FundsGlance.tsx": "the ring of Your ETFs at a glance (task #223, dashboard pack of 18 Nov, D2): a donut of what the ETFs track, every count written in the legend beside it; the pack draws it without an enlarge arrow",
   "components/dashboard/DashCards.tsx": "only the round icon and the chevron of the dashboard's insight cards (task #135); no data",
   "portfolio/pack/EqTop.tsx": "only the check and arrow icons on the Equity view tabs and the Next view card (task #274); no data",

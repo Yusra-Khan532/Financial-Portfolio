@@ -2,12 +2,12 @@
 // as each day's list), the four calendar tiles, the day picker and the week ahead. Pure helpers here; the page and its parts are in pages/Results.tsx and
 // components/results/pack/ResultsPack.tsx. Counts and words only; every figure is the server's. Never advice.
 import { useQuery } from "@tanstack/react-query";
-import { ApiError, apiGet } from "./api";
+import { ApiError, apiGet, apiSend } from "./api";
 import { addDays } from "./qresults";
 import { dayShort, sp, type Verdict, VERDICTS } from "./resultsPack";
 import { afterDot, capFirst } from "./dots";
 
-export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null };
+export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null; declared?: number; awaiting?: number; dueN?: number };
 export type CalResp = { today: string; from: string; to: string; days: CalDayOut[]; meaning?: string };
 
 /** The calendar's days from `from` to `to`; `symbols` (the member's or visitor's own watchlist) keeps only those companies. */
@@ -19,14 +19,23 @@ export const RETRY_MS = 30_000;
  *  connection, a gateway error) is asked again once at once. */
 export const retryQuick = (n: number, e: unknown): boolean => n < 1 && e instanceof ApiError && e.status !== 503 && e.status !== 429 && e.status < 600 && e.status >= 500;
 export const againOnError = (q: { state: { status: string } }): number | false => (q.state.status === "error" ? RETRY_MS : false);
-export const useResultsCalendar = (from: string, to: string, symbols: string[] | null = null, enabled = true) => {
+/** Task #710 (live bug C8; pack 04 §8): a member's own list never goes into an address (the page sent 114 holdings as `symbols=` in the URL, into server and CDN
+ *  logs). With `symbols` the list goes in the body of a POST; with `scope: "mine"` the server reads the signed-in member's watchlist and holdings itself. The
+ *  plain calendar (no list) stays a GET, so it can still be cached. */
+export const calendarRequest = (from: string, to: string, symbols: string[] | null, scope: "all" | "mine" = "all"): { method: "GET" | "POST"; path: string; body?: { from: string; to: string; scope: string; symbols: string[] } } =>
+  symbols || scope === "mine" ? { method: "POST", path: "/api/results/calendar", body: { from, to, scope, symbols: symbols ? [...symbols].sort() : [] } }
+    : { method: "GET", path: `/api/results/calendar?from=${from}&to=${to}` };
+export const useResultsCalendar = (from: string, to: string, symbols: string[] | null = null, enabled = true, scope: "all" | "mine" = "all") => {
   const only = symbols ? [...symbols].sort().join(",") : "";
   return useQuery({
-    queryKey: ["results-calendar", from, to, only], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length), retry: retryQuick,
+    queryKey: ["results-calendar", from, to, only, scope], staleTime: 60_000, enabled: enabled && !!from && !!to && !(symbols && !symbols.length), retry: retryQuick,
     // A busy answer (503 while the server prepares a quarter after an update) or a timeout is asked again by itself every RETRY_MS, so the page fills in
     // without a reload.
     refetchInterval: againOnError,
-    queryFn: () => apiGet<CalResp>(`/api/results/calendar?from=${from}&to=${to}${only ? `&symbols=${encodeURIComponent(only)}` : ""}`, { signal: AbortSignal.timeout(WAIT_MS) }),
+    queryFn: () => {
+      const r = calendarRequest(from, to, symbols, scope);
+      return r.method === "GET" ? apiGet<CalResp>(r.path, { signal: AbortSignal.timeout(WAIT_MS) }) : apiSend<CalResp>("POST", r.path, r.body, { timeoutMs: WAIT_MS });
+    },
   });
 };
 
