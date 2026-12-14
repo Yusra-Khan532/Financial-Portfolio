@@ -106,7 +106,7 @@ const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => (
 const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ default: m.WorldAlertsPage })));   // Global Desk Part 19 (docs/WORLD.md D117-D120, task #648)
 const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
-const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
+const NewsSentimentsPage = lazy(() => import("./newsSentiments/NewsSentimentsPage").then((m) => ({ default: m.NewsSentimentsPage })));   // task #470; task #709: the V3 "Filing desk" pack
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
 const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
 const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
@@ -247,9 +247,10 @@ export default function App() {
             <Route path="world/alerts" element={<WorldAlertsPage />} />{/* Global Desk Part 19: saved feeds, alerts and preferences (members; world_desk, then world_alerts) */}
             <Route path="world/digest" element={<WorldDigestPage />} />{/* Global Desk Part 19: the exposure digest (members; world_desk and world_alerts) */}
             <Route path="documents" element={<DocumentsPage />} />
-            {/* task #470: the Company timeline (filings, news, presentations, their filters and the Sentiment analysis), under Analyse a company */}
-            <Route path="timeline" element={<CompanyTimelinePage />} />
-            <Route path="timeline/:symbol" element={<CompanyTimelinePage />} />
+            {/* task #470: News sentiments (filings, news, presentations, their filters and the tone of their wording); task #709: rebuilt to the V3 "Filing desk"
+                pack and listed under Results, IPO & news; /timeline/<SYMBOL> opens it filtered to that company, with the company's own filings section below */}
+            <Route path="timeline" element={<NewsSentimentsPage />} />
+            <Route path="timeline/:symbol" element={<NewsSentimentsPage />} />
             <Route path="companies" element={<CompaniesPage />} />
             <Route path="companies/:letter" element={<CompaniesPage />} />
             <Route path="glossary" element={<GlossaryPage />} />

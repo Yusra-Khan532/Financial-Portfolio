@@ -29,7 +29,7 @@ describe("task #542 item 29: icons, not typed characters", () => {
     expect((container.firstChild as SVGElement).getAttribute("style")).toBeNull();
   });
   it("News sentiments, Market events and Watchlists draw no typed ↗", () => {
-    for (const f of ["pages/CompanyTimeline.tsx", "stock/NewsSection.tsx", "pages/Markets.tsx", "pages/Watchlist.tsx", "watchlist/Table.tsx"]) {
+    for (const f of ["newsSentiments/Reader.tsx", "newsSentiments/CompanySection.tsx", "stock/NewsSection.tsx", "pages/Markets.tsx", "pages/Watchlist.tsx", "watchlist/Table.tsx"]) {
       expect(jsxText(f), f).not.toContain("↗");
       expect(src(f), f).toMatch(/<ExtMark \/>/);
     }
