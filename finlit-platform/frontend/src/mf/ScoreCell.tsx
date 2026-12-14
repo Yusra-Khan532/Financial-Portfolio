@@ -4,7 +4,7 @@ import { useInfoPop } from "../components/Info";
 import { Icon } from "../lib/icons";
 import "../styles/task374.css";   // task #374: the "i" on a missing score
 import { GROWTH_SCORE_LABEL, PLAN_SCORE_NOTE } from "../lib/mf";
-import { bandOf, partTip, scoreText, wordBand, type ScoreItem } from "../lib/mfScore";
+import { bandOf, partPop, partTip, scoreText, wordBand, type ScoreItem } from "../lib/mfScore";
 import { FundScoreBadge, fundBadgeParts } from "../components/ScoreBadge";
 import "../styles/mf.css";
 import "../styles/task358.css";   // task #358: the four parts in the score cell
@@ -14,7 +14,6 @@ import "../styles/task371.css";   // task #371: a bigger score and parts; each p
  *  AMFI", or for an ETF "Scoring not available"), then the specific reason. */
 export const missingScoreHead = (etf: boolean) => (etf ? "Scoring not available" : "Missing data from AMFI");
 import { InfoButton } from "../components/InfoButton";
-import { capFirst } from "../lib/dots";
 export const missingScoreTip = (etf: boolean, reason: string) => `${missingScoreHead(etf)}. ${reason}`;
 
 /** Task #440 (team, 28 Nov 2026: "'i' box is getting hidden inside the columns"): the explanation was a CSS box drawn inside the score's table cell. A
@@ -59,21 +58,31 @@ export function ScoreCell({ item, locked, why, loading = false, etf = false, bar
 }
 
 /** Task #358 (team, 23 Nov 2026): the four parts inside the score cell (no extra column): P R C Q, each coloured by its word (Strong, Fair, Weak).
- *  Task #378 (team, 25 Nov 2026: "still the scores are not seen"): each letter names its part, its own figure out of 100 and its word ("Performance
- *  42.0 / 100 · Weak") on hover, focus or tap and for screen readers; the box opens BELOW the letters so the total score and its word stay in view.
- *  Gold only, like the score itself. */
+ *  Task #378 (team, 25 Nov 2026: "still the scores are not seen"): each letter names its part, its own figure out of 100 and its word, on hover, focus or tap
+ *  and for screen readers ("Performance 42.0 / 100 · Weak").
+ *  Task #696 (Chinmay, 13 Dec 2026: "when hovered then each pillars shall show the score properly of that pillar and pillar name professionally"): the box
+ *  was drawn with CSS inside the table cell and, since task #624 (MF-13), opened beside the letters, in the NAV column, whose cell painted over it (the same
+ *  trap as task #440's i). Each letter now opens the site's shared explanation box (components/Info.tsx: drawn once at the page's top level, placed whole
+ *  inside the window), with the part's name as its heading, what the part looks at, its score out of 100 and its reading (lib/mfScore partPop). Hover,
+ *  keyboard focus and a tap open it, as for every i; a tap keeps it open until a tap outside it; Escape closes it. Gold only, like the score itself. */
 const PARTS: { key: string; letter: string; name: string }[] = [
   { key: "performance", letter: "P", name: "Performance" }, { key: "risk", letter: "R", name: "Risk" }, { key: "cost", letter: "C", name: "Cost" }, { key: "quality", letter: "Q", name: "Quality" },
 ];
 export function Parts({ parts, scores }: { parts?: Record<string, string | null> | null; scores?: Record<string, number | null> | null }) {
+  const show = useInfoPop();
+  const touch = useRef(false);
   if (!parts || !PARTS.some((p) => parts[p.key])) return null;
   const tips = PARTS.map((p) => partTip(p.name, parts[p.key], scores?.[p.key]));
-  // the box shows the same words on two lines, the figure on its own ("Performance · Weak" / "42.0 / 100"), so it never breaks inside "42.0 / 100"
-  const tipLines = (t: string) => { const m = /^(\S+) ([\d.]+ \/ 100) · (.+)$/.exec(t); return m ? `${m[1]} · ${capFirst(m[3])}\n${m[2]}` : t; };
-  // title="" keeps the whole cell's long tooltip from stacking on top; focusable, so a keyboard or a tap on a phone shows the box too.
+  // title="" keeps the whole cell's long hover text from showing on top of the box; focusable, so the keyboard reaches each letter.
   return (
-    <span className="mfs-parts mfs-tip-below" role="group" aria-label={`The four parts. ${tips.join("; ")}.`}>
-      {PARTS.map((p, i) => <i key={p.key} className={"mfs-part b-" + wordBand(parts[p.key])} tabIndex={0} title="" data-tip={tipLines(tips[i])} aria-label={tips[i]}>{p.letter}</i>)}
+    <span className="mfs-parts" role="group" aria-label={`The four parts. ${tips.join("; ")}.`}>
+      {PARTS.map((p, i) => {
+        const g = partPop(p.key, p.name, parts[p.key], scores?.[p.key]);
+        return <i key={p.key} className={"mfs-part b-" + wordBand(parts[p.key])} tabIndex={0} title="" aria-label={tips[i]}
+          onPointerDown={(e) => { touch.current = e.pointerType === "touch"; }}
+          onMouseEnter={(e) => show(g, e.currentTarget)} onMouseLeave={() => show(null)} onFocus={(e) => show(g, e.currentTarget)} onBlur={() => show(null)}
+          onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }}>{p.letter}</i>;
+      })}
     </span>);
 }
 
