@@ -28,6 +28,8 @@ def test_company_name_sorts_a_to_z():
 
 
 def test_verdicts_sort_by_rank_not_alphabet_and_none_last():
-    rows = [row("A", verdict="Mixed"), row("B", verdict="Strong"), row("C", verdict=None), row("D", verdict="Poor"), row("E", verdict="Good"), row("F", verdict="Weak")]
-    assert [r["verdict"] for r in select(rows, sort="verdict", desc=True)] == ["Strong", "Good", "Mixed", "Weak", "Poor", None]
-    assert [r["verdict"] for r in select(rows, sort="verdict", desc=False)] == ["Poor", "Weak", "Mixed", "Good", "Strong", None]
+    # task #710 (pack 04 §4): the real labels, Strong 6 ... Loss 1; no label always last
+    rows = [row("A", verdict="In line"), row("B", verdict="Strong"), row("C", verdict=None), row("D", verdict="Poor"), row("E", verdict="Good"), row("F", verdict="Weak"),
+            row("G", verdict="Loss")]
+    assert [r["verdict"] for r in select(rows, sort="verdict", desc=True)] == ["Strong", "Good", "In line", "Weak", "Poor", "Loss", None]
+    assert [r["verdict"] for r in select(rows, sort="verdict", desc=False)] == ["Loss", "Poor", "Weak", "In line", "Good", "Strong", None]
