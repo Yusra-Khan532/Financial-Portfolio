@@ -24,6 +24,7 @@ describe("task #523: an empty state that is a card keeps the card's padding", ()
   it("lists every page with a card empty state (the same fix reaches each)", () => {
     const pages = readdirSync(join(SRC, "pages")).filter((f) => f.endsWith(".tsx") && !f.includes(".test."))
       .filter((f) => /className="card dw-empty/.test(readFileSync(join(SRC, "pages", f), "utf8")));
-    expect(pages.sort()).toEqual(["Alerts.tsx", "Documents.tsx", "Holdings.tsx", "Ipo.tsx", "News.tsx"]);
+    // task #716: the IPO page is the team's IPO dashboard pack now (ipoDashboard/), with its own empty states (.ipd-card .ipd-empty), not .dw-empty
+    expect(pages.sort()).toEqual(["Alerts.tsx", "Documents.tsx", "Holdings.tsx", "News.tsx"]);
   });
 });
