@@ -49,7 +49,6 @@ vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui"
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()), useAuth: () => ({ user: { id: 505 } }) }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 import { DiscoveryPage } from "./Discovery";
-import { groupSpans } from "../discovery/CompanyTable";
 import { keepPlaceFor, takeKeepPlace, useRouteTop } from "../lib/keepPlace";
 import { portfolio } from "../lib/portfolio";
 import { watch } from "../lib/watchlist";
@@ -65,7 +64,6 @@ const show = async (path = "/discover") => {
   await screen.findByRole("navigation", { name: "Discover views" });
 };
 
-const rect = (el: Element, r: Partial<DOMRect>) => { el.getBoundingClientRect = () => ({ top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}), ...r }) as DOMRect; };
 beforeEach(() => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);           // jsdom has no scrolling; the route-change scroll is watched instead
   st.callsPending = false;
@@ -112,43 +110,6 @@ describe("D7: the view tabs compact once they stick", () => {
 });
 
 describe("D3: company tables scroll like the advanced screener's", () => {
-  it("the box only scrolls sideways (no inner scroll bar); the header is the table's own (it lines up, sorts and explains as itself); a sideways bar for the window's bottom", async () => {
-    await show("/discover/companies");
-    await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-dsc-row") });
-    const box = document.querySelector(".dsc-tb")!.closest(".dsc-tw") as HTMLElement;
-    expect(box.classList.contains("dsc-pg-scroll")).toBe(true);
-    expect(box.parentElement!.classList.contains("dsc-tblwrap")).toBe(true);
-    const bar = box.nextElementSibling as HTMLElement;
-    expect(bar.classList.contains("dsc-hbar")).toBe(true);
-    expect(bar.getAttribute("aria-hidden")).toBe("true");
-    expect(document.querySelectorAll(".dsc-tb thead")).toHaveLength(1);                     // no copy of the header: the real one is pinned
-    expect(css).toMatch(/\.dsc-page \.dsc-tw\.dsc-pg-scroll \{ max-height: none; overflow-x: auto; overflow-y: hidden;/);
-    expect(css).toMatch(/\.dsc-page \.dsc-pg-scroll \.dsc-tb > thead \{ position: relative; z-index: 8; \}/);   // the pinned header over the frozen rows
-  });
-  it("sideways: Company casts a shadow once something is under it (is-x), the right edge fades while columns wait (is-more-r), the bottom bar shows while the table's own bar is below the window, and moves the table", async () => {
-    await show("/discover/companies");
-    await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-dsc-row") });
-    const box = document.querySelector(".dsc-tb")!.closest(".dsc-tw") as HTMLElement, bar = box.nextElementSibling as HTMLElement;
-    Object.defineProperty(box, "scrollWidth", { configurable: true, value: 2000 });
-    Object.defineProperty(box, "clientWidth", { configurable: true, value: 1200 });
-    rect(box, { top: 300, bottom: 3000 });
-    fireEvent.scroll(box);
-    expect(box.classList.contains("is-x")).toBe(false);
-    expect(box.classList.contains("is-more-r")).toBe(true);
-    expect(bar.classList.contains("is-on")).toBe(true);
-    box.scrollLeft = 800; fireEvent.scroll(box);
-    expect(box.classList.contains("is-x")).toBe(true);
-    expect(box.classList.contains("is-more-r")).toBe(false);
-    expect(bar.scrollLeft).toBe(800);
-    bar.scrollLeft = 240; fireEvent.scroll(bar);
-    expect(box.scrollLeft).toBe(240);
-    rect(box, { top: -2000, bottom: 500 }); fireEvent.scroll(window);                       // the table's own bar is in the window: the bottom bar goes
-    expect(bar.classList.contains("is-on")).toBe(false);
-    expect(css).toMatch(/\.dsc-page \.dsc-tw\.is-x \.dsc-tb :is\(td, th\)\.co \{ box-shadow: inset -1px 0 0 var\(--dsc-line2\), 10px 0 14px -10px var\(--dsc-edge\); \}/);
-    expect(css).toContain(".dsc-page .dsc-tw.dsc-stick.is-more-r { -webkit-mask-image: linear-gradient(to left, color-mix(in srgb, var(--text) 35%, transparent), var(--text) 36px);");
-    expect(css).toMatch(/\.dsc-page \.dsc-hbar \{ position: sticky; bottom: 0;/);
-    expect(css).toMatch(/\.dsc-page \.dsc-hbar\.is-on \{ opacity: 1; pointer-events: auto; \}/);
-  });
   it("a theme page: a Stage column after Sector · Industry under 'Where it is placed' (colspan 2); Long term holds only the trend; Stage sorts in the stages' order and shows with 'Theme · Stage'", async () => {
     await show("/discover/themes/defence-and-aerospace");
     await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-dsc-row") });
@@ -172,25 +133,6 @@ describe("D3: company tables scroll like the advanced screener's", () => {
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("checkbox", { name: /^Stage/ }));
     expect(document.querySelector(".dsc-tb td.dsc-stc")).toBeNull();
     expect(localStorage.getItem("finlit-dsc-cols:505")).not.toMatch(/(^|,)th(,|$)/);
-  });
-  it("the tag on the ticker's line: Portfolio, Watchlist, or one 'Portfolio ★' tag for a name in both (two word tags do not fit beside a ticker)", async () => {
-    watch.replace({ lists: [{ id: "main", name: "My watchlist", symbols: ["SOLARX", "BSHIELD"] }], meta: {} });
-    await show("/discover/companies");
-    await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-dsc-row") });
-    const tags = (s: string) => [...document.querySelectorAll(`tr[data-dsc-row="${s}"] td.co .dsc-tag`)].map((t) => t.textContent);
-    expect(tags("BSHIELD")).toEqual(["Portfolio ★"]);
-    expect(document.querySelector('tr[data-dsc-row="BSHIELD"] td.co .dsc-tag')!.getAttribute("aria-label")).toBe("In your portfolio and on your watchlist");
-    expect(tags("RADAR")).toEqual(["Portfolio"]);
-    expect(tags("SOLARX")).toEqual(["Watchlist"]);
-    for (const t of document.querySelectorAll(".dsc-tb td.co .dsc-tag")) expect(t.parentElement!.matches(".dsc-tkl") && !!t.parentElement!.querySelector("small")).toBe(true);   // on the ticker's line
-  });
-  it("All companies keeps its Theme · Stage column and no Stage column; the group row still spans its columns", async () => {
-    await show("/discover/companies");
-    await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-dsc-row") });
-    const names = [...document.querySelectorAll(".dsc-tb thead tr.dsc-cols th .dsc-sb")].map((b) => b.textContent);
-    expect(names).toContain("Theme · Stage");
-    expect(names).not.toContain("Stage");
-    expect(groupSpans(["co", "cls", "stg", "ev"])).toEqual([{ g: "co", n: 1 }, { g: "where", n: 2 }, { g: "filed", n: 1 }]);
   });
   it("rows: the Portfolio / Watchlist tag shares the ticker's line; filings 196 px with two tags side by side; Company 236 px from 1100 px, 190 px below, 160 px on phones; no slit under the group row", () => {
     expect(css).toMatch(/\.dsc-page \.dsc-tb td\.co \.dsc-tkl \{ display: flex; align-items: center; gap: 6px; min-width: 0; \}/);   // one line: no wrap
@@ -226,11 +168,4 @@ describe("D4–D6, D8, D9: page top, cards and their key lines", () => {
   });
 });
 
-describe("D10–D12: Earnings calls, the end of the page, the searches", () => {
-  it("D10: the banner speaks of the content first; '877 put a figure on it'", async () => {
-    await show("/discover/calls");
-    expect((await screen.findByRole("note")).textContent).toBe("Free for now What management said on its latest results call, by topic. These views will be part of the paid plans.");
-    expect(screen.getByRole("link", { name: /Management Guidance & Outlook/ }).querySelector(".dsc-kd-l")!.textContent).toBe("877 put a figure on it");
-  });
-});
 

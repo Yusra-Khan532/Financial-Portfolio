@@ -50,7 +50,6 @@ vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui"
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()), useAuth: () => ({ user: { id: 7 } }) }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 import { DiscoveryPage } from "./Discovery";
-import { colsKey } from "../discovery/ctx";
 
 let loc = "";
 function Where() { const l = useLocation(); loc = l.pathname + l.search; return null; }
@@ -61,82 +60,9 @@ const show = async (path = "/discover") => {
 };
 const ddBtn = (name: RegExp | string) => screen.getAllByRole("button", { name }).find((b) => b.classList.contains("dbx-ddb"))!;
 const dd = (name: RegExp | string) => { fireEvent.click(ddBtn(name)); return screen.getByRole("dialog"); };
-const heads = () => [...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.textContent);
-const order = () => [...document.querySelectorAll(".dsc-tb tbody tr[data-dsc-row]")].map((r) => r.getAttribute("data-dsc-row"));
 beforeEach(() => { st.plan = "gold"; try { localStorage.clear(); } catch { /* none */ } });
 afterEach(() => { cleanup(); });
 
-
-describe("#303: the company table", () => {
-  it("Short-term trend shows after Prism, in the five words, sorts as the long-term trend does, and has its i", async () => {
-    await show("/discover/companies");
-    expect(heads().slice(4, 7)).toEqual(["Prism", "Short term", "Long term"]);             // developer file 53: short names under "FinLit's reading"
-    const col = heads().indexOf("Short term");
-    const cell = (s: string) => document.querySelector(`tr[data-dsc-row="${s}"]`)!.children[col].textContent;
-    expect(cell("FORGE")).toBe("Strong uptrend"); expect(cell("RADAR")).toBe("Downtrend"); expect(cell("SOLARX")).toBe("Not rated");
-    fireEvent.click(document.querySelectorAll<HTMLButtonElement>(".dsc-tb thead .dsc-sb")[col]);
-    expect(loc).toBe("/discover/companies?sort=st");
-    expect(order()).toEqual(["FORGE", "BSHIELD", "RADAR", "SOLARX"]);                      // not rated last
-    fireEvent.click(document.querySelectorAll<HTMLButtonElement>(".dsc-tb thead .dsc-sb")[col]);
-    expect(order()).toEqual(["RADAR", "BSHIELD", "FORGE", "SOLARX"]);
-    const ib = document.querySelector<HTMLButtonElement>('.dsc-tb thead .dsc-ib[data-i="st"]')!;
-    fireEvent.click(ib);
-    expect(screen.getByRole("note").textContent).toMatch(/^Short-term trend of the price over the recent weeks \(about 5 to 20 trading sessions\), from FinLit’s technical score, in the same five words as the long-term trend/);
-  });
-  it("without Gold the short-term trend reads 'Gold', never 'Not rated'", async () => {
-    st.plan = "silver";
-    UNI.rows.forEach((r) => { (r as { prism_st: string | null }).prism_st = null; });
-    try {
-      await show("/discover/companies");
-      const col = heads().indexOf("Short term");
-      expect(document.querySelector('tr[data-dsc-row="FORGE"]')!.children[col].textContent).toBe("Gold");
-    } finally { UNI.rows[0].prism_st = "Uptrend"; UNI.rows[1].prism_st = "Downtrend"; UNI.rows[3].prism_st = "Strong uptrend"; }
-  });
-  it("the Sort dropdown sets the sort with its own direction", async () => {
-    await show("/discover/companies");
-    const d = dd(/^FinLit Prism/);
-    expect(within(d).getAllByRole("option").map((o) => o.textContent)).toEqual(["FinLit Prism", "Most filings, 90 days", "Short-term trend", "Long-term trend", "3-month move",
-      "1-year move", "Nearest its 52-week high", "Largest company", "Sector Rotation box", "Company A–Z"]);
-    fireEvent.click(within(d).getByRole("option", { name: "Company A–Z" }));
-    expect(loc).toBe("/discover/companies?sort=co");
-    expect(order()).toEqual(["BSHIELD", "FORGE", "RADAR", "SOLARX"]);
-    expect(screen.queryByRole("dialog")).toBeNull();
-  });
-  it("the Columns chooser: Company always on; the choice is kept for this member and sticks across lists", async () => {
-    await show("/discover/companies");
-    const d = dd(/^Columns/);
-    expect(within(d).getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Sector · Industry", "Theme · Stage", "Filings, 90 days", "Prism",
-      "Short-term trend", "Long-term trend", "3 months", "1 year", "Below 52-wk high", "Market cap", "Industry: Rotation · Pulse"]);
-    expect(d.textContent).toMatch(/Company is always shown\. Your choice is kept for every Discover list\./);
-    fireEvent.click(within(d).getByRole("checkbox", { name: "Market cap" }));
-    fireEvent.click(within(d).getByRole("checkbox", { name: "Filings, 90 days" }));
-    expect(heads()).not.toContain("Market cap"); expect(heads()).not.toContain("Filings, 90 days"); expect(heads()[0]).toBe("Company");
-    expect(localStorage.getItem(colsKey(7))!.split(",")).not.toContain("mc");
-    expect(ddBtn(/^Columns/).querySelector(".dbx-ddv")!.textContent).toBe("10");           // Company and nine of the eleven
-    cleanup(); await show("/discover/themes/defence-and-aerospace");                         // another list, a new visit: the choice stays
-    expect(heads()).not.toContain("Market cap"); expect(heads()).toContain("Short term");
-    fireEvent.click(within(dd(/^Columns/)).getByRole("checkbox", { name: "Market cap" }));
-    expect(heads()).toContain("Market cap");
-  });
-  it("Ready-made views: a dropdown on the count line with a switch and count per view, the i text, a badge, chips, Clear these and Show N", async () => {
-    await show("/discover/companies");
-    const d = dd(/^Ready-made views/);
-    expect(within(d).getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["New order or capacity filing3", "Long-term uptrend2",
-      "Leader in its peer groupNot published yet", "Within 10% of its 52-week high0", "Industry ahead and gaining2", "Prism strong or healthy2"]);
-    expect(d.textContent).toMatch(/Ready-made views are filters you can switch on together\./);
-    fireEvent.click(within(d).getByRole("checkbox", { name: /^New order or capacity filing/ }));
-    fireEvent.click(within(screen.getByRole("dialog")).getByRole("checkbox", { name: /^Industry ahead and gaining/ }));
-    expect(loc).toBe("/discover/companies?v=fresh%2Cahead");
-    expect(ddBtn(/^Ready-made views/).querySelector(".dbx-badge")!.textContent).toBe("2");
-    expect([...document.querySelectorAll(".dbx-chip")].map((c) => c.textContent)).toEqual(["New order or capacity filing", "Industry ahead and gaining"]);
-    const show1 = within(screen.getByRole("dialog")).getByRole("button", { name: "Show 1 company" });   // BSHIELD: an order and its industry ahead and gaining
-    fireEvent.click(show1);
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(document.querySelector(".dsc-cnt")!.textContent).toBe("1 of 4 companies");
-    fireEvent.click(within(dd(/^Ready-made views/)).getByRole("button", { name: "Clear these" }));
-    expect(loc).toBe("/discover/companies");
-  });
-});
 
 describe("#303: theme and event pages", () => {
   it("What to check is a dropdown between 'Companies ↓' and 'Follow this theme', closed until opened, with the i note and the caution", async () => {

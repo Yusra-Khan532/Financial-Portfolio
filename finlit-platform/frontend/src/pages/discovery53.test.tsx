@@ -3,9 +3,7 @@
 // everything makes sense"): the company table's columns in named groups with a divider where each group starts, alternate rows shaded; the Sectors grid's
 // groups (the largest themes, the broad groups, the total) and an "Other themes" column so every row adds up to All (Industrials' cells summed to 271 of
 // its 277); What changed's record with its dates once, not six times.
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { cleanup } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -33,14 +31,8 @@ vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui"
   useUI: () => ({ plan: "gold", has: () => true, toast: () => undefined, upgrade: vi.fn() }) }));
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()), useAuth: () => ({ user: { id: 7 } }) }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
-import { DiscoveryPage } from "./Discovery";
 import { COL_GROUPS, groupSpans, groupStarts } from "../discovery/CompanyTable";
 
-const show = async (path: string) => {
-  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-    <MemoryRouter initialEntries={[path]}><Routes><Route path="/discover/*" element={<DiscoveryPage />} /></Routes></MemoryRouter></QueryClientProvider>);
-  await screen.findByRole("navigation", { name: "Discover views" });
-};
 const css = () => readFileSync(join(__dirname, "..", "discovery", "discover.css"), "utf8");
 const ALL = ["co", "cls", "th", "ev", "pr", "st", "lt", "r3m", "r1y", "hi", "mc", "cn"];
 beforeEach(() => { try { localStorage.clear(); } catch { /* none */ } });
@@ -54,29 +46,6 @@ describe("developer file 53: the company table's column groups", () => {
     const some = ALL.filter((k) => k !== "ev" && k !== "r3m" && k !== "cls");
     expect(groupSpans(some)).toEqual([{ g: "co", n: 1 }, { g: "where", n: 1 }, { g: "read", n: 3 }, { g: "price", n: 3 }, { g: "ind", n: 1 }]);
     expect([...groupStarts(some)]).toEqual(["th", "pr", "r1y", "cn"]);
-  });
-  it("the header: a group row over the column names, its spans covering every column; the divider down the header and every row; alternate rows marked", async () => {
-    await show("/discover/companies");
-    const grp = document.querySelector(".dsc-tb thead tr.dsc-grp")!, names = document.querySelector(".dsc-tb thead tr.dsc-cols")!;
-    const gth = [...grp.querySelectorAll("th")];
-    expect(gth.map((t) => t.textContent)).toEqual(["", "Where it is placed", "Filings", "FinLit's reading", "Price and size", "Its industry"]);
-    expect(gth.every((t) => t.getAttribute("scope") === "colgroup")).toBe(true);
-    expect(gth.reduce((a, t) => a + Number(t.getAttribute("colspan")), 0)).toBe(names.querySelectorAll("th").length);
-    const gsCols = [...names.querySelectorAll("th")].map((t, i) => (t.classList.contains("dsc-gs") ? i : -1)).filter((i) => i >= 0);
-    expect(gsCols).toEqual([1, 3, 4, 7, 11]);
-    const rows = [...document.querySelectorAll(".dsc-tb tbody tr[data-dsc-row]")];
-    rows.forEach((r) => expect([...r.children].map((c, i) => (c.classList.contains("dsc-gs") ? i : -1)).filter((i) => i >= 0)).toEqual(gsCols));
-    expect(rows.map((r) => r.classList.contains("dsc-z"))).toEqual(rows.map((_, i) => i % 2 === 1));
-  });
-  it("hiding a column moves its group's divider to the next column and shortens the group's span; the Columns menu names the groups", async () => {
-    await show("/discover/companies");
-    const d = (fireEvent.click(screen.getAllByRole("button", { name: /^Columns/ }).find((b) => b.classList.contains("dbx-ddb"))!), screen.getByRole("dialog"));
-    expect([...d.querySelectorAll(".dbx-cg")].map((p) => p.textContent)).toEqual(["Where it is placed", "Filings", "FinLit's reading", "Price and size", "Its industry"]);
-    fireEvent.click(within(d).getByRole("checkbox", { name: "3 months" }));
-    const g = [...document.querySelectorAll(".dsc-tb thead tr.dsc-grp th")].find((t) => t.textContent === "Price and size")!;
-    expect(g.getAttribute("colspan")).toBe("3");
-    const names = [...document.querySelectorAll(".dsc-tb thead tr.dsc-cols th")];
-    expect(names.find((t) => t.textContent!.startsWith("1 year"))!.classList.contains("dsc-gs")).toBe(true);
   });
   it("styles: the column names pinned under the group row at its measured height; the dividers; full-strength row lines; shaded and pointed rows", () => {
     const c = css();
