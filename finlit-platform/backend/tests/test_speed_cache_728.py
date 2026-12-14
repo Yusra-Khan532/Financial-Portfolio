@@ -473,3 +473,8 @@ def test_the_kept_answers_are_few_and_bounded():
     assert hotcache.MAX_ITEMS <= 512
     from finlit.discovery import api as dapi
     assert dapi.BOARD_TTL <= 600 and learn_api.HUB_TTL <= 300 and jobs_status.STATUS_TTL + jobs_status.STATUS_STALE <= 30
+
+
+def test_a_figure_without_a_unit_reads_as_a_plain_number():
+    from finlit.learn import live
+    assert live._num(5.54, None) == "5.54" and live._num(5.54, "%") == "5.54%"
