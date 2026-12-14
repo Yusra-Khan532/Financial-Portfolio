@@ -14,7 +14,7 @@ import { BADGE_WORD, FILTER_WORD, filterFactors, partVar, sortFactors, type Fact
 
 const FILTERS: FactorFilter[] = ["all", "strengths", "concerns", "estimated"];
 /** 01's description, behind a grey dot after the title (task #726, change 13). */
-export const FACTORS_NOTE = "Each factor is read against the company's peer group (the data provider's list of similar companies), from Very strong to Very weak. Strong and Very strong count as strengths, Weak and Very weak as concerns, and estimated factors as neither. A higher Risk score means lower risk.";
+export const FACTORS_NOTE = "Each factor is read against the company's peer group (FinEdge's list of similar companies), from Very strong to Very weak. Strong and Very strong count as strengths, Weak and Very weak as concerns, and estimated factors as neither. A higher Risk score means lower risk.";
 const SORTS: [FactorSort, string][] = [["model", "Model order"], ["high", "Strongest first"], ["low", "Weakest first"]];
 
 /** One bar per factor, filled to a fixed length for its reading (never to its exact points). */

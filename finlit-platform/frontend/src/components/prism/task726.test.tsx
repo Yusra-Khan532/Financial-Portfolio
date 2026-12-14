@@ -88,19 +88,19 @@ describe("task #726: the score card", () => {
 });
 
 describe("task #726: page-wide", () => {
-  it("3. the provider is named one way, \"the data provider\"; never FinEdge or Upstox on the report", () => {
+  it("3. the provider is named one way, \"the data provider\"; only FinEdge's list of similar companies stays named (task #542 item 9a, the data agreement)", () => {
     const { container } = report();
     fireEvent.click(screen.getByRole("tab", { name: /Key financial ratios/ }));
     // everything a member reads; the admins' loader record (as recorded) is left out of the check
     const member = R.warnings.reduce((t, w) => t.replace(w, ""), container.textContent!);
-    expect(member).not.toMatch(/FinEdge|Upstox/);
+    expect(member.split("FinEdge's list of similar companies").join("")).not.toMatch(/FinEdge|Upstox/);
     expect(container.textContent).toContain("Company EV/EBITDA: 10.02x. Sector benchmark: 6.57x. Source: the data provider.");
     expect(container.textContent).toContain("The data provider's comparisons use its reported sector benchmark.");
     expect(providerWords("Upstox comparisons use its reported sector benchmark.")).toBe("The data provider's comparisons use its reported sector benchmark.");
     expect(providerWords("Own-history median: 24.95x. Source: FinEdge.")).toBe("Own-history median: 24.95x. Source: the data provider.");
-    expect(providerWords("FinEdge's list of similar companies")).toBe("The data provider's list of similar companies");
-    expect(FACTORS_NOTE).toContain("(the data provider's list of similar companies)");
-    expect(HOW_TO_READ.join(" ")).not.toMatch(/FinEdge/);
+    expect(providerWords("FinEdge's list of similar companies; Source: FinEdge.")).toBe("FinEdge's list of similar companies; Source: the data provider.");
+    expect(FACTORS_NOTE).toContain("(FinEdge's list of similar companies)");
+    expect(HOW_TO_READ.join(" ").split("FinEdge's list of similar companies").join("")).not.toMatch(/FinEdge/);
     expect(container.querySelector(".pzr-kr-note")!.textContent).toBe("Sector benchmarks from the data provider. ₹ Cr is ₹ crore.");
   });
   it("11. 32 px above every section, as on the company report; the data-check notice 16 px under the score card", () => {

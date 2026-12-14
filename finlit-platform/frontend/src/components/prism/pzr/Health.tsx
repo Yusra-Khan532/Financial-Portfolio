@@ -106,7 +106,7 @@ export function Peers({ report }: { report: PrismReport }) {
 /** How to read the report, in words: what the score, the labels and the readings mean. The method itself stays on the server. */
 export const HOW_TO_READ = [
   "The score runs from 0 to 100. Labels, best to worst: Strong, Healthy, Average, Weak, Poor.",
-  "Each part reads its factors against the company's peer group (the data provider's list of similar companies). Higher is better for all four; a high Risk score means lower risk.",
+  "Each part reads its factors against the company's peer group (the data provider FinEdge's list of similar companies). Higher is better for all four; a high Risk score means lower risk.",
   "Each factor's reading runs from Very strong to Very weak.",
   "Not rated: too much of the data is missing, or there is too little income history. Provisional: part of the data is missing, and the label is held back.",
   "A missing input may be estimated from industry figures. Estimates are always marked and never shown as strengths or concerns.",

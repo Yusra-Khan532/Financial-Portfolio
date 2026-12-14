@@ -217,11 +217,13 @@ export const partWhole = (v: number | null | undefined) => (v == null || Number.
 /** Task #726 (change 3): on the report the data provider is named one way, "the data provider", whatever name the calculation's own text carries
  *  ("Source: Upstox.", "FinEdge's list"). Only the words change; the admins' loader record keeps its text as recorded. */
 export function providerWords(text: string): string {
-  return text
+  // task #542 item 9a: "FinEdge's list of similar companies" stays named where the data agreement needs it; the rest is "the data provider" (#726 change 3)
+  const KEEP = "FinEdge's list of similar companies";
+  return text.split(KEEP).map((part) => part
     .replace(/\b(?:FinEdge|Upstox)'s\b/g, "the data provider's")
     .replace(/\b(?:FinEdge|Upstox) (comparisons?|benchmarks?|ratios?|figures?|data)\b/g, "the data provider's $1")
     .replace(/\b(?:FinEdge|Upstox)\b/g, "the data provider")
-    .replace(/(^|[.!?]\s+)the data provider/g, (_m, a: string) => a + "The data provider");
+    .replace(/(^|[.!?]\s+)the data provider/g, (_m, a: string) => a + "The data provider")).join(KEEP);
 }
 /** Task #311 (developer file 21, Prism page row 1): "How it works" in plain words, with the member's own daily allowance when the plan has one. */
 export function howPrismWorks(perDay: number | null | undefined): string {
