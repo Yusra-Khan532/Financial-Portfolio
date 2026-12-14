@@ -26,6 +26,7 @@ import { GATE_POINTS, GATE_TITLE, LEAD, MODES, SHORT_DISCLAIMER, TITLE, horizonF
 import { buildStudio, finlitLine, ownCases, ownRows, ownWhy, shareDrift, studioCsv, type Own, type Studio } from "./data";
 import { cagr, fyEnd, fySpan, metricsFor, METRIC_KEYS, monthName, pc, yearsWord, type MetricKey } from "./format";
 import { GrowthModel } from "./GrowthModel";
+import { loadError } from "./reportCard";
 import { AssumptionsPanel, EpsFormula, GuessEps, MethodsPanel, ModelNote, YearTable, YearToYear } from "./Panels";
 import { Switcher, initials } from "./Switcher";
 import { Select, Tip } from "./ui";
@@ -185,8 +186,7 @@ export function OutlookPage() {
     <section className="fcs-mg fcs-locked-frame" aria-hidden="true"><div className="fcs-card fcs-chart-card" /><div className="fcs-card fcs-panel" /></section></>);
   if (fc.isLoading) return page(<div className="fcs-card fcs-empty-card" aria-busy="true"><p className="fcs-muted125">Loading the estimate…</p></div>);
   if (fc.error || !studio) {
-    const e = fc.error;
-    return page(<div className="fcs-card fcs-empty-card" role="alert"><h2 className="fcs-h2">No forecast to show</h2><p className="fcs-muted125">{e?.status === 404 ? "This company's report is not stored yet. Open its page once (it is prepared in about a minute), then come back." : (e?.body?.detail as string) || (e?.status === 403 ? "Forecasting is not part of your plan." : "Could not load the estimate. Try again in a minute.")}</p></div>);
+    return page(<div className="fcs-card fcs-empty-card" role="alert"><h2 className="fcs-h2">No forecast to show</h2><p className="fcs-muted125">{loadError(fc.error)}</p></div>);
   }
   if (!studio.history.length || studio.why.rev && studio.why.np && studio.why.eps) {
     return page(<>{controls(true)}<div className="fcs-card fcs-empty-card" role="note"><h2 className="fcs-h2">Not enough history to estimate</h2><p className="fcs-muted125">{studio.why.rev ?? studio.why.np ?? "No reported years are stored for this company."}</p></div></>);
