@@ -23,8 +23,10 @@ describe("the Your companies tile never reads 0 of 0 (task #631 RS2)", () => {
   });
   it("the Results page hands the tile the state of the member's dates", () => {
     const src = readFileSync(join(__dirname, "../pages/Results.tsx"), "utf8");
-    expect(src).toMatch(/state: mineCal\.isError \? "error" : mineList\.length > 0 && !mineCal\.data \? "loading" : "ready"/);
-    const tiles = readFileSync(join(__dirname, "../components/results/pack/CalendarTiles.tsx"), "utf8");
-    expect(tiles).toContain("yoursTile(mine.held, mine.followed, reported, inQuarter, mine.dueWeek, mine.state)");
+    expect(src).toMatch(/const mineState = mineCal\.isError \? "error" as const : mineList\.length > 0 && !mineCal\.data \? "loading" as const : "ready" as const;/);
+    expect(src).toContain("state: mineState");
+    // task #710: the summary strip's "Your companies" cell reads the same rule
+    const top = readFileSync(join(__dirname, "../components/results/v710/Top.tsx"), "utf8");
+    expect(top).toContain("yoursTile(mine.held, mine.followed, mine.reported, mine.inQuarter, mine.dueWeek, mine.state)");
   });
 });

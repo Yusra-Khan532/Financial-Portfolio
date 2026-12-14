@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Task #625 (improving table header): bars stuck under the site header and pinned table headers are solid and flush.
 // 1. lib/stuckBand.ts marks a bar once it is stuck (and only then), with the gap to the header and the header's own colour, on Sector Pulse's and
-//    Sector Rotation's "On this page" bars (both kinds of FullBar), the industry pages' nav and the Results view bar; the CSS paints the band from it.
+//    Sector Rotation's "On this page" bars (both kinds of FullBar) and the industry pages' nav (the Results tab box sticks by CSS, task #710); the CSS paints the band from it.
 // 2. The pinned "Every number" header fills its empty group-row cells ("Vs other sectors"); the Sector and Alert headings stay pinned with their columns;
 //    the industry page's "#" heading and the Fund Score screener's "Fund" heading too; SIP Pulse's bar is solid.
 import { act, cleanup, render } from "@testing-library/react";
@@ -12,7 +12,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isStuck, useStuckBand } from "./stuckBand";
 import { BARS_MOVED } from "./pinnedHead";
 import { FullBar } from "../components/sectors/pack/FullParts";
-import { ViewBar } from "../pages/Results";
 
 const css = (f: string) => readFileSync(resolve(__dirname, f), "utf8");
 const rect = (top: number, h = 46, left = 140, width = 1280) => ({ top, bottom: top + h, left, right: left + width, width, height: h, x: left, y: top, toJSON: () => ({}) }) as DOMRect;
@@ -79,15 +78,6 @@ describe("a bar stuck under the site header gets a solid band (task #625)", () =
       expect(bar.classList.contains("spx-stuck")).toBe(true);
       unmount();
     }
-  });
-  it("Results: the view bar sticks by its wrapper, which gets mg-stuck; the card inside keeps its look", () => {
-    header();
-    const { container } = render(<ViewBar view="calendar" counts={{ calendar: null, industries: "48", companies: "5,546" }} onView={() => {}} />);
-    const w = container.querySelector<HTMLElement>(".mg-tabsw")!;
-    expect(w.firstElementChild?.className).toBe("mg-tabs");
-    expect(w.querySelector("[role=tablist]")).toBe(w.firstElementChild);
-    place(w, 70, 900); scroll();
-    expect(w.classList.contains("mg-stuck")).toBe(true);
   });
   it("every bar that sticks 5 px under the header uses the hook", () => {
     expect(css("../components/sectors/pack/Steps.tsx")).toMatch(/useStuckBand\(bar\)/);

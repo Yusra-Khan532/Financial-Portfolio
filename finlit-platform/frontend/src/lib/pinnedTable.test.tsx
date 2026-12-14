@@ -130,7 +130,6 @@ describe("task #660: the tables of N-07 opt in, and the copy is mounted once", (
     ["pages/Macro.tsx", '<table data-pin-head className="mc-heat">'],
     ["pages/Macro.tsx", '<table data-pin-head className="mc-t"><thead><tr><th className="fp-l">Series'],
     ["pages/marketsIndex.tsx", '<table data-pin-head className="pm-t mk-stack mk-ixt">'],
-    ["components/results/CompaniesGrid.tsx", '<table data-pin-head className="cx-t sp-tb kit-grid"'],
     ["pages/ReverseValuation.tsx", "<table data-pin-head><colgroup>"],
     ["pages/ScreenerLite.tsx", '<table data-pin-head className="scr-t">'],
     ["components/rotation/pack/Rotation449.tsx", '<table data-pin-head className="r49-t'],

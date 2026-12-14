@@ -37,21 +37,20 @@ afterEach(() => { cleanup(); localStorage.clear(); });
 const open = (at = "/results") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[at]}><ResultsPage /></MemoryRouter></QueryClientProvider>);
 
 describe("Results, the Calendar view (pack 10, 15 Nov changes: task #193; one page, task #330)", () => {
-  it("has the view bar on Calendar, six tiles in one row and three more under them, the quarter line, the calendar, the day and the week ahead", () => {
+  it("has the summary strip and the tab box (task #710), the calendar, the day and the week ahead", () => {
     open();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Results · Q2 FY27");
     expect(screen.getByRole("tab", { name: /Calendar/ }).getAttribute("aria-selected")).toBe("true");
-    expect(document.querySelectorAll(".mg-tiles > .dtl").length).toBe(6);
-    expect([...document.querySelectorAll(".mg-tiles .dtl-k")].map((x) => x.textContent)).toEqual(["Declared so far", "Due in the next 7 days", "Your companies", "Typical revenue growthi", "Typical profit growthi", "Beat their industryi"]);
-    expect([...document.querySelectorAll(".mg-more .dtl-k")].map((x) => x.textContent)).toEqual(["Profit up", "Net margin upi", "Last full day · SAT 7 NOV"]);
-    expect(screen.getByTestId("tile-declared").textContent).toContain("3,040of 4,682");
-    expect(screen.getByTestId("tile-declared").textContent).toContain("64.9% in · 1,642 still due");
-    expect(screen.getByTestId("tile-due").textContent).toContain("2companies");
-    expect(screen.getByTestId("tile-due").textContent).toContain("Tue 10 Nov · 2");
-    fireEvent.click(within(screen.getByTestId("tile-due")).getByRole("button", { name: /Who and when/ }));
-    expect(screen.getByTestId("tile-due").textContent).toContain("KALYANKJIL, BLSPOLY");
-    expect(screen.getByTestId("tile-due").textContent).toContain("After that: Mon 23 Nov · Carver Roboweld Ltd.");
-    expect(document.querySelector(".mg-note")?.textContent).toContain("Quarter ended 30 Sep 2026 (Q2 FY27)");
+    // task #710 (pack 01 §1-§3): the header line, the summary strip's five cells, the tab box
+    expect(document.querySelector(".r7-hd-d")?.textContent).toContain("quarter ended 30 Sep 2026");
+    const strip = screen.getByRole("region", { name: "Quarter summary" });
+    expect([...strip.querySelectorAll(".r7-stk")].map((x) => x.textContent)).toEqual(["Declared so fari", "Your companiesi", "Typical revenue growthi", "Typical profit growthi", "Beat their industryi"]);
+    expect(strip.querySelectorAll(".r7-stk button").length).toBe(5);   // an i on each
+    expect(strip.querySelector(".r7-st")!.textContent).toContain("3,040of 4,682");
+    expect(strip.querySelector(".r7-st")!.textContent).toContain("65% · 2 due in 7 days");
+    expect(strip.textContent).toContain("+18.4%vs a year ago");
+    expect(strip.textContent).toContain("32%of judged");
+    expect([...document.querySelectorAll(".r7-tabbox [role=tab]")].map((t) => t.firstChild && t.textContent)).toEqual(["Calendar2 due this week", "Companies4,682", "Industries1"]);
     expect(screen.getByRole("gridcell", { name: "Sat 7 Nov: 2 declared" })).toBeTruthy();
     expect(screen.getByRole("gridcell", { name: "Tue 10 Nov: 2 due" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Sat 7 Nov · 2 companies declared" })).toBeTruthy();   // calendar and list counts match
@@ -130,8 +129,10 @@ describe("Results, the Calendar view (pack 10, 15 Nov changes: task #193; one pa
   it("for Basic the figures and verdicts are locked in words; the counts stay", () => {
     st.locked = true; open();
     expect(screen.getByText("Each company's figures and verdict are part of every paid plan")).toBeTruthy();
-    expect(document.querySelector(".mg-note")?.textContent).toContain("The growth figures, shares and verdicts are part of every paid plan.");
-    expect(screen.getByTestId("tile-declared").textContent).toContain("3,040of 4,682");
+    const strip = screen.getByRole("region", { name: "Quarter summary" });
+    expect(strip.querySelector(".r7-st")!.textContent).toContain("3,040of 4,682");   // the counts stay
+    expect(screen.getAllByRole("button", { name: "Part of every paid plan →" })).toHaveLength(3);
+    expect(strip.textContent).not.toContain("18.4");
     st.locked = false;
   });
 });
