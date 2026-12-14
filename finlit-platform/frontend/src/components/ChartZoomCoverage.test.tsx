@@ -33,7 +33,7 @@ const ZOOM = [
   "components/academy/PayoffWidget.tsx",   // Learn > F&O Academy: the payoff diagram of each structure at expiry
   "components/academy/GreeksExplorer.tsx", // Learn > F&O Academy: the Greeks explorer (Black-Scholes, across prices and days left)
   // company page
-  "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/OutlookChart.tsx", "charts/ScenarioChart.tsx", "charts/ForecastChart.tsx",
+  "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/ScenarioChart.tsx",
   "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/MoreCharts.tsx", "stock/SegmentMix.tsx", "stock/ProfitReality.tsx", "stock/RevenueCash.tsx",
   "stock/ScoreMoves.tsx", "stock/PrismHistory.tsx", "stock/MacroOutlook.tsx", "stock/pack/IndustryNow.tsx" /* developer file 54: 14's six months, the rotation map and the rank */, "stock/own/OwnCharts.tsx", "stock/own/OwnersToday.tsx", "components/prism/pzr/History.tsx",
   "components/dashboard/QuarterWide604.tsx",   // Dashboard > Latest quarter results, expanded view: the quarterly growth comparison (task #604)
@@ -144,7 +144,11 @@ EXEMPT["mf/report/OtherHoldings.tsx"] = "the other holdings of the scheme report
 EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task #501) and the icons of its steps and example cards, no chart";
 EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
 EXEMPT["components/world/GaugeTile.tsx"] = "a 64 px history line inside an opened gauge tile (task #581): the day under the pointer, the low, the high and the count are written above it, and every stored day is in the picker below it";
-EXEMPT["pages/Outlook.tsx"] = "only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
+// task #722: the forecasting page as the design pack "Forecast studio" draws it: the chart sits beside its method panel, every figure of it is in the
+// Year by year table under it and in its hover and arrow-key readout; the pack has no enlarge arrow
+EXEMPT["forecastStudio/Chart.tsx"] = "the Forecast studio chart (task #722): every reported and estimated figure and range is in the Year by year table under it and in its tooltip, read year by year with the arrow keys; the pack draws no enlarge arrow";
+EXEMPT["forecastStudio/ui.tsx"] = "not a chart: the search, chevron and swap icons of the Forecast studio (task #722)";
+EXEMPT["forecastStudio/ForecastStudioPage.tsx"] = "not a chart: only the play and pause icon of Play the years (task #722); the chart is forecastStudio/Chart.tsx";
 EXEMPT["components/world/MarketTile.tsx"] = "a 120 x 28 line of the month's closes inside each world markets tile (task #588), no axis; the week's and month's moves, the figure and its as-of time are written above it";
 EXEMPT["components/world/Sparkline.tsx"] = "the Global Desk's small coverage bars (240 x 40, one bar a day) inside the How widely a story is covered card (task #579), with the day's article count and tone written beside them; nothing to enlarge";
 EXEMPT["components/world/Workspace.tsx"] = "not a chart: the 24 x 24 icons of the phone World hub tabs (task #650), each beside its written tab name";

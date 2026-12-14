@@ -325,19 +325,19 @@ export const PAGE_FAQS: PageFaq[] = [
   "items": [
    {
     "q": "What does this page show?",
-    "a": "Pick a company to see its reported revenue and net profit by year and estimates for the next 1, 3 or 5 years. Reported figures are a solid line and estimates a dotted line. Estimates come from the company's own reported history; they are not a prediction or advice."
+    "a": "Pick a company to see its reported revenue, net profit and EPS by year, and estimates for the next 1 to 5 years. Reported figures are a solid line and estimates a dotted line, with a shaded range where one was tested. Estimates come from the company's own reported history; they are not a prediction or advice."
    },
    {
     "q": "Which estimation models can I choose?",
-    "a": "Our model: FinLit's weighted growth rate from the company's own growth and its sector's. Build your own growth model: type the growth rate you expect for each input. Statistical models (tested): standard time-series methods tested on the past results of listed companies, each estimate with a range."
+    "a": "Our statistical model: the tested estimate, from standard time-series methods tested on the past results of listed companies, each estimate with a range where one was useful. All five methods, side by side: each method's own line, including the FinLit growth model with its weights. Your assumptions: type revenue growth, the net profit margin and the change in the share count yourself, or start from the Lower, Middle or Higher case."
    },
    {
-    "q": "How is Our model's growth rate built?",
-    "a": "Each year's figure is the year before grown by one yearly rate. The rate adds up the company's growth over the last year and compounded over 3 and 5 years, its sector's median growth and, for profit, the change in its net profit margin, each counted by a weight set for the forecast period. Every input shows its weight and what it adds."
+    "q": "How is the FinLit growth model built?",
+    "a": "It is one of the five methods. Each year's figure is the year before grown by one yearly rate. The rate adds up the company's growth over the last year and compounded over 3 and 5 years, its sector's median growth and, for profit, the change in its net profit margin, each counted by a weight set for the years ahead. Every input shows its weight and what it adds, and you can type your own growth rate for any input."
    },
    {
     "q": "What does “tested” mean?",
-    "a": "Each method was run on the past results of more than 1,100 listed companies, using only the figures known at the time, and its estimates were compared with what the companies reported later. The page says how close such estimates came for each year ahead and how often the later result fell inside the range."
+    "a": "Each method was run on the past results of more than 1,100 listed companies, using only the figures known at the time, and its estimates were compared with what the companies reported later. The page says how close such estimates came for each year ahead, how often the later result fell inside the range, and how the model did on the company's own latest two years."
    },
    {
     "q": "What is the shaded range?",
@@ -345,11 +345,15 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Why is the profit estimate sometimes held flat?",
-    "a": "In the tests no method came reliably closer a year ahead than holding the latest year's profit flat, so the statistical estimate does that and says so. The range shows how far profit moved in those tests."
+    "a": "In the tests no method came reliably closer a year ahead than holding the latest year's profit flat, so the statistical estimate does that and says so. EPS follows it. The range shows how far profit moved in those tests."
+   },
+   {
+    "q": "How is EPS worked out?",
+    "a": "Reported EPS is the diluted EPS the company filed. The estimate is the net profit estimate, without one-off items, divided by the latest reported diluted share count, held for every year ahead; its range is the net profit range divided the same way. With Your assumptions you can also change the share count each year."
    },
    {
     "q": "Can I see quarterly figures?",
-    "a": "Yes, with Statistical models (tested): switch a chart to Quarterly to see the last 12 reported quarters and estimates up to four quarters ahead."
+    "a": "Yes: switch the Year by year table to Quarterly to see the last 12 reported quarters of revenue and net profit and estimates up to four quarters ahead, with their ranges. EPS is shown by year only."
    },
    {
     "q": "What is the scenario planner?",

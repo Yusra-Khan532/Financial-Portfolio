@@ -95,6 +95,18 @@ Same plan gate as `POST /api/outlook/{symbol}` (the dependency `gold_ctx`: Plati
   "disclaimer": "Estimates from the company's own reported history, with ranges from how far such estimates missed in past tests. Not a prediction or advice."
 }
 ```
+Task #722 (the Forecast studio, 14 Dec 2026) added, without changing anything above:
+- `kinds.<kind>.annual.methods`: `[{key, label, values[5] | null, reason, inEstimate}]` for `naive`, `drift`, `damped_trend`, `theta`, each run on the
+  same unbroken run of years as the estimate (`models.run_model`); `inEstimate` marks the members of the shown estimate.
+- `kinds.<kind>.annual.check`: this company's own check, each of the latest 2 reported years estimated one year ahead from the years before it with the
+  shown model: `[{period, estimate, reported, missPct, reason}]`.
+- `eps`: `{annual, quarterly}`. `annual` has the block shape plus `history[] {period, value (filed diluted EPS), shares (diluted, crore), netProfit}`,
+  `shares {period, value}` and `latest {period, reportedEps, shares, netProfit, profitPerShare}`; its points are the profit points divided by the
+  latest diluted share count (lo / hi too; percentiles, rangeMethod, rangeChecked and rangeReason copied), `accuracy` and `rangeWindow` are profit's,
+  `note` says how it is made. No estimate without a profit estimate or a share count, with the reason. `quarterly` is `available: false` (EPS by year only).
+- `fyEndMonth`: the month the financial year ends (3 = March), from the latest yearly period end.
+- The Redis key moved to `forecast2:` so no answer of the old shape is served after the deploy.
+
 Every missing figure says why in plain English: `reason` when a block has no estimate (too few years or quarters reported one after another, the latest
 period not stored, no quarterly results stored, a lender whose total income is not stored); `rangeReason` on a point without a range (before the first
 run; an estimate of zero or below; the latest year a loss, held flat; fewer than 50 past tests; a range too wide to be useful) or with a range never

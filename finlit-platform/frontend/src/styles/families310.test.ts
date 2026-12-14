@@ -30,7 +30,9 @@ describe("family 1: company report and Prism (task #310 F, pages/01)", () => {
   const CODE = ["stock/pack/stands.css", "stress/stresslab.css", "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/Sections4.tsx",
     "stock/Hero.tsx", "pages/PremiumReport.tsx", "pages/Prism.tsx", "pages/Compare.tsx", "pages/Outlook.tsx", "pages/StressLab.tsx", "pages/Documents.tsx",
     // task #714: the Concall monitor moved to its own folder (the "Deck wall" pack); its old sheets concall.css and concall-compact.css are gone
-    "concallMonitor/deckwall.css", "concallMonitor/ConcallMonitorPage.tsx", "concallMonitor/DeckWall.tsx", "concallMonitor/CallWindow.tsx", "concallMonitor/AiSummary.tsx"];
+    "concallMonitor/deckwall.css", "concallMonitor/ConcallMonitorPage.tsx", "concallMonitor/DeckWall.tsx", "concallMonitor/CallWindow.tsx", "concallMonitor/AiSummary.tsx",
+    // task #722: the forecasting page moved to its own folder (the "Forecast studio" pack); its old sheet forecast2.css is gone
+    "forecastStudio/studio.css", "forecastStudio/ForecastStudioPage.tsx", "forecastStudio/Panels.tsx", "forecastStudio/Chart.tsx", "forecastStudio/GrowthModel.tsx", "forecastStudio/Switcher.tsx", "forecastStudio/ui.tsx"];
 
   it("the report, Prism, compare, forecast, Stress Lab, documents and concall sheets have no hand-typed corners, sizes or weights", () => {
     expect([...SHEETS, ...CODE].flatMap(shapeFindings)).toEqual([]);

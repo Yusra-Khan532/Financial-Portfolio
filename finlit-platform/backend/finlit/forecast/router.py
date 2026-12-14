@@ -54,7 +54,8 @@ async def forecast(request: Request, symbol: str, statement: Optional[Literal["c
     payload, key = None, None
     try:
         stamp = await redis.get(calibration.STAMP_KEY)    # a new accuracy run is served at once, not after the 10 minutes
-        key = f"forecast1:{sym}:{st}:{version}:{hashlib.sha1(stamp if isinstance(stamp, bytes) else str(stamp).encode()).hexdigest()[:8]}"  # nosec B324 - cache key
+        # forecast2: the answer gained eps, methods, check and fyEndMonth (task #722), so no answer cached in the old shape is served
+        key = f"forecast2:{sym}:{st}:{version}:{hashlib.sha1(stamp if isinstance(stamp, bytes) else str(stamp).encode()).hexdigest()[:8]}"  # nosec B324 - cache key
         payload = await redis.get(key)
     except Exception:
         payload = None

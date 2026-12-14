@@ -13,6 +13,7 @@ import { outlookRows, reverseRows } from "./rows";
 import type { Outlook } from "../../lib/outlook";
 
 const st = vi.hoisted(() => ({ on: true, fin: null as unknown }));
+import FC from "../../forecastStudio/__fixtures__/fc722-TCS.json";
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 vi.mock("../../lib/features", () => ({ useFeature: (n: string) => n === "p1_assume" && st.on }));
 vi.mock("../../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: vi.fn(), toast: vi.fn() }), TIER: { gold: { n: "Gold" }, silver: { n: "Silver" } } }));
@@ -21,7 +22,8 @@ vi.mock("../../lib/demo", () => ({ DEMO: false }));
 vi.mock("../../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null, usePlanLocked: () => false }));
 vi.mock("../../components/OutlookPicker", () => ({ OutlookPicker: () => <section aria-label="picker" /> }));
 vi.mock("../../components/PageHeader", () => ({ PageHeader: () => <header /> }));
-vi.mock("../../charts/OutlookChart", () => ({ OutlookChart: () => <div data-testid="chart" />, buildSeries: () => [] }));
+vi.mock("../../components/ScenarioPlanner", () => ({ ScenarioPlanner: () => <section aria-label="Scenario planner" /> }));
+vi.mock("../../lib/forecast2", async (orig) => ({ ...(await orig<typeof import("../../lib/forecast2")>()), useForecast: () => ({ data: FC, isLoading: false, isFetching: false, error: null }) }));
 vi.mock("../../components/SearchFilters", () => ({
   SearchFilters: () => null, FilterNote: () => null,
   useIndexFilter: () => ({ idx: { data: {} }, search: () => [], facets: [], filter: {}, setFilter: () => {}, count: 0, on: false, hidden: () => 0 }),
@@ -134,34 +136,33 @@ describe("Stress Lab: under the result", () => {
 });
 
 const openOutlook = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/outlook/TCS"]}><Routes><Route path="/outlook/:symbol" element={<OutlookPage />} /></Routes></MemoryRouter></QueryClientProvider>);
+// task #722: the forecasting page is the Forecast studio; the panel sits in its FinLit growth model card, under the inputs table and the takeaways,
+// and its link goes to that table ("How this estimate is built")
 describe("Profit and revenue forecasting: beside the result", () => {
-  it("sits right after the year-by-year result and before 'How this estimate is built', open, with the page's figures; its link opens that section, scrolls to it and lights it", async () => {
+  it("sits in the FinLit growth model card after its inputs table and takeaways, open, with the page's figures; its link scrolls to the table and lights it", async () => {
     openOutlook();
     const panel = document.querySelector("details.p1-as")!;
-    const pair = document.querySelector(".ol-pair")!, accs = document.querySelector(".ol-accs")!;
-    expect(pair.nextElementSibling).toBe(panel.closest(".p1-root")); expect(panel.closest(".p1-root")!.nextElementSibling).toBe(accs);
+    const card = document.querySelector(".fcs-gmc")!, table = card.querySelector(".fcs-gm-tw")!;
+    expect(panel.closest(".fcs-gmc")).toBe(card);
+    expect(panel.closest(".p1-root")!.previousElementSibling).toBe(card.querySelector(".fcs-take"));
+    expect(table.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     panelChecks(panel);
-    const rows = Object.fromEntries(rowsOf(panel)), yy = document.querySelector(".ol-yy-p")!.textContent!;
+    const rows = Object.fromEntries(rowsOf(panel));
     expect(rows["Starts from"]).toBe("Tata Consultancy Services’s reported net profit for FY26, consolidated statements: ₹48,797 Cr.");
-    expect(yy).toContain("₹48,797 Cr"); expect(yy).toContain("+8.37%"); expect(yy).toContain("₹52,881 Cr");
     expect(rows.Changes).toBe("The company’s own past growth, its sector’s and its profit margin trend, combined into one yearly growth rate of +8.37%, applied to each year from FY27 to FY29: ₹52,881 Cr for FY27, ₹62,104 Cr for FY29.");
-    expect(document.querySelector(".ol-yy")!.textContent).toContain("62,104");
     expect(rows["Data to"]).toBe("Latest reported year FY26 · profit estimate");
-    const build = accs.querySelector("details.ol-acc") as HTMLDetailsElement;
-    expect(build.open).toBe(false);
     vi.useFakeTimers();
     fireEvent.click(screen.getByRole("button", { name: LINK.outlook }));
-    expect(build.open).toBe(true);
     act(() => { vi.advanceTimersByTime(1); });
-    expect(scrolled).toContain(build); expect(build.classList.contains("p1-flash")).toBe(true);
+    expect(scrolled).toContain(table); expect(table.classList.contains("p1-flash")).toBe(true);
     fireEvent.click(panel.querySelector("summary")!);   // folds
     expect((panel as HTMLDetailsElement).open).toBe(false);
   });
-  it("is absent with the switch off, and the rest of the result is the same", () => {
-    openOutlook(); const on = document.querySelector(".ol-out")!.cloneNode(true) as HTMLElement; on.querySelector(".p1-root")!.remove(); cleanup();
+  it("is absent with the switch off, and the rest of the card is the same", () => {
+    openOutlook(); const on = document.querySelector(".fcs-gmc")!.cloneNode(true) as HTMLElement; on.querySelector(".p1-root")!.remove(); cleanup();
     st.on = false; openOutlook();
     expect(document.querySelector(".p1-root, .p1-as")).toBeNull();
-    expect(document.querySelector(".ol-out")!.innerHTML).toBe(on.innerHTML);
+    expect(document.querySelector(".fcs-gmc")!.innerHTML).toBe(on.innerHTML);
   });
   it("marks the member's own rates and is not drawn without an estimate", () => {
     const own = outlookRows({ ...OD, mode: "custom", kind: "revenue" } as Outlook)!;
