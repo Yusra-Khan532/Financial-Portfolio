@@ -84,8 +84,7 @@ describe("task #660 J: text at 4.5:1 or more (SW-n8)", () => {
     }
   });
 
-  it("Results: the band names over the companies table ('Revenue' 3.72:1) and the 'Yours' label (3.58:1) are darkened toward the text colour", () => {
-    expect(src("styles/companies-table.css")).toContain(".cx-t thead tr.cx-bands th.kit-band { color: color-mix(in srgb, var(--cxc) 60%, var(--text));");
+  it("Results: the 'Yours' label (3.58:1) is darkened toward the text colour (the old companies table's band names left with task #710)", () => {
     expect(rule(src("styles/results-pack.css"), ".rs-yours")).toContain("color: color-mix(in srgb, var(--k1) 60%, var(--text))");
     const K1 = hex("#2a78d6");
     expect(ratio(K1, mix(K1, CARD, 0.11))).toBeLessThan(4.5);

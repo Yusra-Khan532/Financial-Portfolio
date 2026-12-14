@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #330 (developer file 28): one Results page. The view is in the address and remembered (rule 3), the old Latest results address redirects with its
-// query (rule 2), a switched-away view keeps its state (rule 5), and the view bar names what the open view shows.
+// query (rule 2), a switched-away view keeps its state (rule 5), and the tab box carries each view's count.
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -38,17 +38,18 @@ describe("one Results page (task #330)", () => {
     fireEvent.click(screen.getByRole("tab", { name: /Industries/ }));
     expect(screen.getByTestId("at").textContent).toBe("/results?view=industries");
     expect(localStorage.getItem("finlit-results-view")).toBe("industries");
-    expect(document.getElementById("mg-pane-calendar")!.hidden).toBe(true);          // kept, so its day and month survive a switch back
-    expect(document.getElementById("mg-pane-industries")!.hidden).toBe(false);
-    expect(document.getElementById("mg-pane-companies")).toBeNull();                    // a view loads its data only once opened
-    expect(document.querySelector(".mg-tabs-d")!.textContent).toBe("Showing: How each industry did this quarter");
+    expect(document.getElementById("r7-pane-calendar")!.hidden).toBe(true);          // kept, so its day and month survive a switch back
+    expect(document.getElementById("r7-pane-industries")!.hidden).toBe(false);
+    expect(document.getElementById("r7-pane-companies")).toBeNull();                    // a view loads its data only once opened
+    expect(screen.getByRole("tab", { name: /Industries/ }).getAttribute("aria-controls")).toBe("r7-pane-industries");
     cleanup();
     open();                                                                             // no view in the address: the last one
     expect(screen.getByRole("tab", { selected: true }).textContent).toContain("Industries");
   });
-  it("the counts on the view bar, and no view switch of the old pages", () => {
+  it("the counts on the tab box (task #710: Calendar · Companies · Industries), and no view switch of the old pages", () => {
     open("/results?view=companies");
-    expect([...document.querySelectorAll(".mg-tabs button")].map((b) => b.textContent)).toEqual(["1Calendar0 due this week", "2Industries1", "3Companies4,682"]);
+    expect([...document.querySelectorAll(".r7-tabbox button")].map((b) => b.textContent)).toEqual(["Calendar0 due this week", "Companies4,682", "Industries1"]);
+    expect(document.querySelector(".r7-tb.feat")!.textContent).toContain("Industries");
     expect(document.querySelector(".xvr")).toBeNull();
     expect(document.querySelector(".rs-tabs")).toBeNull();
   });

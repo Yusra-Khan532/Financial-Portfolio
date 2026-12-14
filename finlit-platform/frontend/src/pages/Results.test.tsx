@@ -1,8 +1,6 @@
 // @vitest-environment jsdom
 // The Results calendar as the final pages pack draws it (docs/design/finlit-final-pages/10): the view switch, the six KPI tiles, the calendar with declared and due
 // counts, one day's results with the verdict filter and cards, and the week ahead with each company's industry so far.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -37,101 +35,60 @@ afterEach(() => { cleanup(); localStorage.clear(); });
 const open = (at = "/results") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[at]}><ResultsPage /></MemoryRouter></QueryClientProvider>);
 
 describe("Results, the Calendar view (pack 10, 15 Nov changes: task #193; one page, task #330)", () => {
-  it("has the view bar on Calendar, six tiles in one row and three more under them, the quarter line, the calendar, the day and the week ahead", () => {
+  it("has the summary strip and the tab box (task #710), the calendar, the day and the week ahead", () => {
     open();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Results · Q2 FY27");
     expect(screen.getByRole("tab", { name: /Calendar/ }).getAttribute("aria-selected")).toBe("true");
-    expect(document.querySelectorAll(".mg-tiles > .dtl").length).toBe(6);
-    expect([...document.querySelectorAll(".mg-tiles .dtl-k")].map((x) => x.textContent)).toEqual(["Declared so far", "Due in the next 7 days", "Your companies", "Typical revenue growthi", "Typical profit growthi", "Beat their industryi"]);
-    expect([...document.querySelectorAll(".mg-more .dtl-k")].map((x) => x.textContent)).toEqual(["Profit up", "Net margin upi", "Last full day · SAT 7 NOV"]);
-    expect(screen.getByTestId("tile-declared").textContent).toContain("3,040of 4,682");
-    expect(screen.getByTestId("tile-declared").textContent).toContain("64.9% in · 1,642 still due");
-    expect(screen.getByTestId("tile-due").textContent).toContain("2companies");
-    expect(screen.getByTestId("tile-due").textContent).toContain("Tue 10 Nov · 2");
-    fireEvent.click(within(screen.getByTestId("tile-due")).getByRole("button", { name: /Who and when/ }));
-    expect(screen.getByTestId("tile-due").textContent).toContain("KALYANKJIL, BLSPOLY");
-    expect(screen.getByTestId("tile-due").textContent).toContain("After that: Mon 23 Nov · Carver Roboweld Ltd.");
-    expect(document.querySelector(".mg-note")?.textContent).toContain("Quarter ended 30 Sep 2026 (Q2 FY27)");
-    expect(screen.getByRole("gridcell", { name: "Sat 7 Nov: 2 declared" })).toBeTruthy();
-    expect(screen.getByRole("gridcell", { name: "Tue 10 Nov: 2 due" })).toBeTruthy();
+    // task #710 (pack 01 §1-§3): the header line, the summary strip's five cells, the tab box
+    expect(document.querySelector(".r7-hd-d")?.textContent).toContain("quarter ended 30 Sep 2026");
+    const strip = screen.getByRole("region", { name: "Quarter summary" });
+    expect([...strip.querySelectorAll(".r7-stk")].map((x) => x.textContent)).toEqual(["Declared so fari", "Your companiesi", "Typical revenue growthi", "Typical profit growthi", "Beat their industryi"]);
+    expect(strip.querySelectorAll(".r7-stk button").length).toBe(5);   // an i on each
+    expect(strip.querySelector(".r7-st")!.textContent).toContain("3,040of 4,682");
+    expect(strip.querySelector(".r7-st")!.textContent).toContain("65% · 2 due in 7 days");
+    expect(strip.textContent).toContain("+18.4%vs a year ago");
+    expect(strip.textContent).toContain("32%of judged");
+    expect([...document.querySelectorAll(".r7-tabbox [role=tab]")].map((t) => t.firstChild && t.textContent)).toEqual(["Calendar2 due this week", "Companies4,682", "Industries1"]);
+    // task #710 part B (pack 01 §12): the month grid's days carry their state, the selected day's list has the 04 §6 title and the rows
+    expect(screen.getByRole("heading", { level: 2, name: /November 2026/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "7 November, 2 declared" }).className).toContain("done");
+    expect(screen.getByRole("button", { name: "10 November, 2 due" }).className).toContain("due");
+    expect(screen.getByRole("button", { name: "9 November" }).className).toContain("today");
     expect(screen.getByRole("heading", { name: "Sat 7 Nov · 2 companies declared" })).toBeTruthy();   // calendar and list counts match
-    expect(within(document.getElementById("rsc-day")!).getByText("Strong").closest(".rs-vd")?.textContent).toBe("StrongRev ▲Profit ▲Margin ▲");
-    fireEvent.click(screen.getByRole("button", { name: "Loss · 1" }));
-    expect([...document.querySelectorAll("section[aria-labelledby='rs-day'] .rs-t tbody tr")].map((r) => r.querySelector("b")?.textContent)).toEqual(["TATACHEM"]);
-    // task #542 (R1): in every results table (declared and coming up this week) the Company column reads from the left: fp-l on its header and its cells
-    const rsTables = [...document.querySelectorAll("table.rs-t")];
-    expect(rsTables.length).toBeGreaterThan(1);
-    for (const tb of rsTables) {
-      expect([...tb.querySelectorAll("thead th")].find((th) => th.textContent!.startsWith("Company"))!.classList.contains("fp-l")).toBe(true);
-      for (const a of tb.querySelectorAll("tbody .ip-sym")) expect(a.closest("td")!.classList.contains("fp-l")).toBe(true);
-    }
-    // task #542 (R4): in the week table the Size column is wide enough for the word, its sort arrow and its i 6 px after it (72 px put the i over the arrow)
-    const week = document.querySelector("table.rsc-week-t")!;
-    const sizeAt = [...week.querySelectorAll("thead th")].findIndex((th) => th.textContent!.startsWith("Size"));
-    expect(parseInt((week.querySelectorAll("colgroup col")[sizeAt] as HTMLElement).style.width)).toBeGreaterThanOrEqual(92);
-    // task #542 follow-up: each heading with an i is one line (word, i, arrow), so Market value and Typical profit growth get room for it; Company keeps
-    // at least 200 px (the table scrolls sideways on a phone instead of squeezing names to 100 px), and a name never breaks inside a word ("HAMP / TON")
-    const widthOf = (name: string) => parseInt((week.querySelectorAll("colgroup col")[[...week.querySelectorAll("thead th")].findIndex((th) => th.textContent!.startsWith(name))] as HTMLElement).style.width);
-    expect(widthOf("Market value")).toBeGreaterThanOrEqual(140);
-    expect(widthOf("Typical profit growth")).toBeGreaterThanOrEqual(190);
-    const cal = readFileSync(join(process.cwd(), "src", "styles", "results-calendar.css"), "utf8");
-    const set = [...week.querySelectorAll("colgroup col")].reduce((t, c) => t + (parseInt((c as HTMLElement).style.width) || 0), 0);
-    const min = Number(/\.rsc \.rsc-week-t \{ table-layout: fixed; width: 100%; min-width: (\d+)px; \}/.exec(cal)![1]);
-    expect(min - set).toBeGreaterThanOrEqual(200);
-    expect(cal).toMatch(/\.rsc \.rsc-week-t td \{ overflow-wrap: normal; word-break: normal; \}/);
-    expect(cal).not.toMatch(/overflow-wrap: anywhere/);
+    expect(screen.getByRole("button", { name: "7 November, 2 declared" }).className).toContain("sel");
+    const list = screen.getByRole("region", { name: "Selected day" });
+    expect([...list.querySelectorAll(".b7-nm")].map((x) => x.textContent)).toEqual(["DIVISLAB", "TATACHEM"]);
+    expect(within(list).getAllByRole("link", { name: "Open the report →" })[0].getAttribute("href")).toBe("/stocks/DIVISLAB#quarter");
+    expect(document.querySelectorAll("table.rs-t").length).toBe(0);   // the old day and week tables are gone
     expect((document.body.textContent ?? "").replace(document.querySelector(".sp-disclaimer")?.textContent ?? "", "")).not.toMatch(/\b(buy|sell|hold|best|target)\b/i);
     expect(document.querySelector(".sp-disclaimer")?.textContent).toContain("Not a recommendation");
   });
 
-  it("the declared table has its own day picker: ← select → Today and Calendar ↑; the day is in the link and the calendar follows it", () => {
+  it("the day is in the link; a click on a day selects it and lists only that day; ← and → change the month (task #710 B)", () => {
     open("/results?day=2026-11-06");
     expect(screen.getByRole("heading", { name: "Fri 6 Nov · 2 companies declared" })).toBeTruthy();
-    expect(screen.getByRole("gridcell", { name: "Fri 6 Nov: 2 declared" }).className).toContain(" on");
-    const sel = within(screen.getByRole("group", { name: "Pick a day" })).getByRole("combobox") as HTMLSelectElement;
-    expect([...sel.options].map((o) => o.textContent)).toEqual(["Sat 7 Nov · 2 declared", "Fri 6 Nov · 2 declared"]);
-    fireEvent.click(screen.getByRole("button", { name: "Next day with results" }));
-    expect(screen.getByRole("heading", { name: "Sat 7 Nov · 2 companies declared" })).toBeTruthy();
-    expect(screen.getByRole("gridcell", { name: "Sat 7 Nov: 2 declared" }).className).toContain(" on");
-    fireEvent.change(sel, { target: { value: "2026-11-06" } });
-    expect(screen.getByRole("heading", { name: "Fri 6 Nov · 2 companies declared" })).toBeTruthy();
-    expect(within(screen.getByRole("group", { name: "Pick a day" })).getByRole("button", { name: "Today" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Calendar ↑" }).getAttribute("href")).toBe("#rsc-cal");
+    expect(screen.getByRole("button", { name: "6 November, 2 declared" }).className).toContain("sel");
+    fireEvent.click(screen.getByRole("button", { name: "10 November, 2 due" }));
+    expect(screen.getByRole("heading", { name: /^Tue 10 Nov · / })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByRole("heading", { level: 2, name: /December 2026/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Today" }));
+    expect(screen.getByRole("heading", { level: 2, name: /November 2026/ })).toBeTruthy();
   });
 
-  it("Coming up lists every company due (figures in or not), splits Industry so far and Typical profit growth, and says Industry not set", () => {
+  it("the key under the grid names the five day marks", () => {
     open();
-    const week = document.getElementById("rs-week")!.closest("section")!;
-    expect(within(week).getByRole("heading", { name: /Coming up this week · 2 companies/ })).toBeTruthy();
-    expect([...week.querySelectorAll("thead th")].map((t) => t.textContent?.replace(/i$/, "").replace(/[↕▲▼]/g, "").replace(/i$/, ""))).toEqual(["Day", "Company", "Industry", "Size", "Market value", "Industry so far", "Typical profit growth"]);
-    expect(within(week).getByText("BLSPOLY")).toBeTruthy();                                         // its figures are in, its board date is still to come
-    expect(within(week).getByText("Figures already filed")).toBeTruthy();
-    expect(within(week).getByText("103 of 148 reported")).toBeTruthy();
-    expect(within(week).getByText("+25.4%").className).toBe("rsc-chip up");
-    expect(within(week).getByText("Industry not set")).toBeTruthy();
-    expect(within(week).getByText("Macro sector: Industrials")).toBeTruthy();
-    expect(within(week).getByText("Too few results to compare yet")).toBeTruthy();
-    expect(week.textContent).not.toContain("(broad group)");
+    expect(document.querySelector(".b7-key")?.textContent).toBe("Declared: results outMeeting held, figures awaitedDue: board meeting aheadTodaySelected day");
   });
 
-  it("every callout shows its kind and headline; a round chevron opens the text; Open all / Close all opens every card", () => {
-    open();
-    const day = document.getElementById("rsc-day")!;
-    const rows = within(day).getAllByRole("button", { expanded: false }).filter((b) => b.classList.contains("dsh-ic-row"));
-    expect(rows.length).toBe(2);
-    expect(day.querySelector(".dsh-ic-body")?.hasAttribute("hidden")).toBe(true);
-    fireEvent.click(rows[0]);
-    expect(rows[0].getAttribute("aria-expanded")).toBe("true");
-    fireEvent.click(within(day).getByRole("button", { name: "Open all" }));
-    expect([...day.querySelectorAll(".dsh-ic-row")].every((b) => b.getAttribute("aria-expanded") === "true")).toBe(true);
-    expect(within(day).getByRole("button", { name: "Close all" })).toBeTruthy();
-  });
-
-  it("for Basic the figures and verdicts are locked in words; the counts stay", () => {
+  it("for Free and signed-out members the figures and verdicts are locked in words; the counts stay", () => {
     st.locked = true; open();
-    expect(screen.getByText("Each company's figures and verdict are part of every paid plan")).toBeTruthy();
-    expect(document.querySelector(".mg-note")?.textContent).toContain("The growth figures, shares and verdicts are part of every paid plan.");
-    expect(screen.getByTestId("tile-declared").textContent).toContain("3,040of 4,682");
+    expect(screen.getAllByText(/Each company's figures and verdict are part of every paid plan/).length).toBeGreaterThan(0);
+    const strip = screen.getByRole("region", { name: "Quarter summary" });
+    expect(strip.querySelector(".r7-st")!.textContent).toContain("3,040of 4,682");   // the counts stay
+    expect(screen.getAllByRole("button", { name: "Part of every paid plan →" })).toHaveLength(3);
+    expect(strip.textContent).not.toContain("18.4");
+    expect(screen.getAllByText("Each company's figures and verdict are part of every paid plan.").length).toBeGreaterThan(0);
     st.locked = false;
   });
 });

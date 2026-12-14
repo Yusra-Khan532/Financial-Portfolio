@@ -27,12 +27,15 @@ export type QRow = {
 export type QSummary = {
   companies: number; declared: number; due: number; awaiting: number; awaitingProvider?: number; awaitingOurs?: number; withNumbers: number; flagged: number | null;
   medianRevenueYoY: number | null; medianProfitYoY: number | null; profitUpShare: number | null; marginUpShare: number | null; nRevenue: number | null; nProfit: number | null; nMargin: number | null;
+  /** Each result label's count and the share of judged companies with Strong or Good (paid plans; null on Free). */ verdicts?: Record<string, number> | null; beatShare?: number | null;
 };
 export type QInfo = { key: string; label: string; fiscal: string; periodEnd: string; from: string; to: string };
 export type QResp = {
   plan: "basic" | "silver" | "gold"; locked: boolean; today: string; quarter: QInfo | null; quarters: (QInfo & { total: number; declared: number; due: number })[];
   total: number; offset: number; limit: number; summary: QSummary; totals: QSummary; rows: QRow[]; days: { date: string; n: number }[];
-  facets: { sectors: { name: string; n: number }[]; indices: { code: string; n: number }[] }; gapFlag?: number; updatedAt?: string;
+  facets: { sectors: { name: string; n: number }[]; indices: { code: string; n: number }[];
+    /** Task #710: every size's companies and how many have declared, in one answer; Figures in / not out yet / Due. */
+    caps?: { name: string; n: number; declared: number }[]; statuses?: { in: number; notOut: number; due: number } }; gapFlag?: number; updatedAt?: string;
   dates?: QDates | null; dateMeaning?: string;
   /** Task #330: each verdict's count over the rows the other filters leave (Silver; null below). */ verdictCounts?: Record<string, number> | null;
   /** Null when no growth filter is on. Counts are over every company with figures (before paging). */

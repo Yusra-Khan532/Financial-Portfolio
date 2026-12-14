@@ -49,8 +49,8 @@ describe("task #297: Add to Google Calendar", () => {
     expect(send).toHaveBeenCalledWith("POST", "/api/me/calendar/reset");
     expect(screen.getByRole("link", { name: /Add to Google Calendar/ }).getAttribute("href")).toMatch(/tok2/);
   });
-  it("sits on the IPO calendar and the Results calendar", () => {
+  it("sits on the IPO calendar; the Results page has its own Add to calendar menu on the same feed (task #710)", () => {
     expect(readFileSync(join(__dirname, "..", "pages", "Ipo.tsx"), "utf8")).toMatch(/actions=\{<CalendarSync \/>\}/);
-    expect(readFileSync(join(__dirname, "..", "pages", "Results.tsx"), "utf8")).toMatch(/<div className="mg-side">[\s\S]*?<CalendarSync \/>/);   // task #330: beside the quarter picker in the one Results page's header
+    expect(readFileSync(join(__dirname, "results", "v710", "Top.tsx"), "utf8")).toMatch(/\/api\/me\/calendar/);
   });
 });
