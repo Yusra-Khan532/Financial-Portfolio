@@ -287,6 +287,11 @@ async def test_5_the_hub_and_every_doc_show_the_same_data_date(app, release):  #
 async def test_5_the_nightly_job_stamps_the_docs_with_the_session(app, release):  # noqa: F811
     store_ = app.state.store
     await _seed(store_)
+    # task #723 follow-up: a start-up sync already stamps the board's session, so the probe finds nothing to do; a new session (here the stamp
+    # moved two days back, as the night before a new board) is work
+    assert await loader.has_work(store_) is False
+    async with store_.pool.acquire() as conn:
+        await conn.execute("UPDATE doc_section SET as_of = as_of - interval '2 days' WHERE is_current AND cardinality(live_block_ids) > 0")
     assert await loader.has_work(store_) is True
     res = await loader.nightly(store_)
     assert res["status"] == "ok" and res["data_date"] == SESSION

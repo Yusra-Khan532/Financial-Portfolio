@@ -23,9 +23,17 @@ from datetime import date, datetime, time, timezone
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from .. import jsonx
-from . import checks, chunker, content, templates, tree
+from . import checks, chunker, content, pack, templates, tree
 
 log = logging.getLogger(__name__)
+
+PACK_KEY = "learn:pack"      # flows_meta: the Learn pack the stored docs were last written from (task #723 follow-up)
+
+
+def pack_number(v: Any) -> Optional[int]:
+    """'v44' -> 44; None when there is no pack or the name has no number."""
+    digits = "".join(ch for ch in str(v or "") if ch.isdigit())
+    return int(digits) if digits else None
 
 
 def checked(doc: Dict[str, Any]) -> Tuple[Dict[str, Any], List[checks.Issue]]:
@@ -163,13 +171,30 @@ async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Di
     """Write the docs when the package's content changed (or `force`), stamped with `data_date` (the nightly data date) when given. Never raises."""
     try:
         stamp = content.content_hash()
+        if not data_date:
+            # task #723 follow-up: a start-up sync (a new website or job process) stamps the live sections with the board's data date, not the
+            # clock; stamping "now" made the learn-docs probe see a date that is not the board's and run the job again after every release
+            from . import live
+            data_date = live.data_date()
+        mine = pack_number(pack.version())
         async with pool.acquire() as conn:
+            # task #723 follow-up: while a release rolls out, the website and the job processes run different code against one database. A process
+            # whose Learn pack is older than the one already written leaves the docs alone (seen live 14 Dec 2026: the old job code wrote the 52
+            # index and tool-guide docs back to draft, so they answered "no doc at this address"). The same or a newer pack writes as before.
+            held = await conn.fetchval("SELECT body->>'pack' FROM flows_meta WHERE key = $1", PACK_KEY)
+            if held is not None and mine is not None and pack_number(held) is not None and pack_number(held) > mine:
+                log.info("learn docs: pack %s already written; this process holds the older pack %s and leaves them alone", held, pack.version())
+                return {"skipped": True, "newer_pack": held}
             if not force:
                 have = await conn.fetchval("SELECT count(*) FROM doc WHERE content_hash = $1", stamp)
                 if have == len(tree.doc_list()):
                     return {"skipped": True}
             async with conn.transaction():
                 counts = await _write(conn, stamp, data_date)
+                if pack.version():
+                    await conn.execute("""INSERT INTO flows_meta (key, body, updated_at) VALUES ($1, $2::jsonb, now())
+                                          ON CONFLICT (key) DO UPDATE SET body = EXCLUDED.body, updated_at = now()""",
+                                       PACK_KEY, jsonx.dumps({"pack": pack.version(), "content_hash": stamp}).decode())
         log.info("learn docs loaded: %s", counts)
         return counts
     except Exception:
