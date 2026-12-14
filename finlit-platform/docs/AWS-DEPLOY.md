@@ -162,7 +162,21 @@ Prices are approximate (Mumbai, on-demand, October 2026); check the AWS pricing 
 | Data out (first 100 GB free) | about $0 |
 | **Total** | **about $22** |
 
-The $100 credit therefore lasts roughly 4 months of continuous running; the free plan ends 27 April 2027 whatever is left. **Set a billing alarm**: Billing > Budgets > create a budget (for example $30/month) with an email alert at 80%. Check the Billing page once a week at first. Stopping the instance stops the compute charge only; the disk and the IP keep billing; terminating the instance deletes the data (and releasing the Elastic IP stops its charge).
+The $100 credit therefore lasts roughly 4 months of continuous running; the free plan ends 27 April 2027 whatever is left.
+
+**Measured on the live account (owner's Billing and EC2 pages, 14 Dec 2026, task #728):** the server is `i-0ecb8f2a5f6aac695`, a **t3.small** in **Sydney (ap-southeast-2b)**, not Mumbai. It has Elastic IP 54.253.190.17 and one 40 GiB gp3 disk, `vol-07eb7691a25dd44c1`. The account is on AWS's **Free plan**: it allows only t3.micro, t3.small, t4g.micro, t4g.small, t8i.micro, t8i.small, t9g.micro, t9g.small, c7i-flex.large and m7i-flex.large, so **t3.medium is refused**. The owner decided to stay on t3.small and not to pay. The flex types cost about 4 times as much and would use the credits up by late January 2027.
+
+| Charge | Nov 2026 | 1-14 Dec 2026 |
+|---|---|---|
+| t3.small hours | $19.01 | $8.30 |
+| CPU credits (t3 "unlimited") | $4.25 | $6.53 (rising, about $0.46-0.98 a day since 7 Dec) |
+| Public IPv4 | $3.60 | $1.58 |
+| gp3 disk | $3.15 | $1.62 |
+
+- **CPU:** it averages about 40% against the t3.small baseline of 20%, and the credit balance has been 0 for two weeks. The busy hours are 05:30-14:30 IST, the jobs, so every hour above the baseline is billed as CPU credits.
+- **Credits:** about $148 is estimated to remain. At about $41-43 a month they last until about **late March 2027**, close to the plan's end on 27 April 2027.
+- **Backup:** snapshot `snap-0937401d896cd69c0` of the 40 GiB disk was taken on 14 Dec 2026, before any instance change, and is **kept**.
+- **Speed without a bigger server:** task #728 keeps the answers that are the same for everyone ready in the website process (`docs/MAINTAINER-MAP.md`). That is less CPU per visit and so fewer CPU credits. **Set a billing alarm**: Billing > Budgets > create a budget (for example $30/month) with an email alert at 80%. Check the Billing page once a week at first. Stopping the instance stops the compute charge only; the disk and the IP keep billing; terminating the instance deletes the data (and releasing the Elastic IP stops its charge).
 
 ## 11. Security checklist
 - [ ] `finlit.pem` stays on your computer only: never in git, email, chat or a shared drive. If it leaks, create a new key pair and replace the old key.

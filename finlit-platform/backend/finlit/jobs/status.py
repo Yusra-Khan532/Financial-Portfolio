@@ -1,6 +1,7 @@
 """GET /api/jobs/status: public, read-only, no secrets. Is every background job and every dataset current, and if not, why."""
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import time
@@ -245,10 +246,46 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     return out
 
 
-@router.get("/status")
-async def jobs_status(request: Request) -> Response:
-    if time.time() - _cache["t"] > 10 or _cache["body"] is None:
-        store = request.app.state.store
+# Task #728 (14 Dec 2026): the status is the same for every visitor (build() is called without `admin`). It was kept STATUS_TTL seconds, but each visitor
+# who came after those seconds built it again, several at once when they came together (up to 2.3 s measured). Now ONE build runs at a time and the
+# others wait for it; an answer up to STATUS_STALE seconds past its ttl is served at once while that one build runs, so nobody waits on the database
+# for it. Older than that (or emptied: `_cache.update(t=0.0, body=None)`), it is built while the visitor waits, as before.
+STATUS_TTL = 10.0
+STATUS_STALE = 20.0
+_lock: Dict[str, Any] = {}
+
+
+async def _rebuild(store) -> None:
+    loop = asyncio.get_running_loop()
+    if _lock.get("loop") is not loop:                       # a lock belongs to one event loop (each test has its own)
+        _lock.update(loop=loop, lock=asyncio.Lock(), task=None)
+    lock = _lock["lock"]
+    async with lock:
+        if time.time() - _cache["t"] <= STATUS_TTL and _cache["body"] is not None:
+            return                                          # built by the caller this one waited for
         body = await build(store, store.redis)
         _cache.update(t=time.time(), body=json.dumps(body, default=str))
+
+
+def _refresh_later(store) -> None:
+    task = _lock.get("task")
+    if task is not None and not task.done() and _lock.get("loop") is asyncio.get_running_loop():
+        return
+
+    async def run() -> None:
+        try:
+            await _rebuild(store)
+        except Exception:   # nosec B110 - the old answer stays until it is too old; the next visit then builds it and sees the error
+            pass
+    _lock["task"] = asyncio.get_running_loop().create_task(run())
+
+
+@router.get("/status")
+async def jobs_status(request: Request) -> Response:
+    store = request.app.state.store
+    age = time.time() - _cache["t"]
+    if _cache["body"] is None or age > STATUS_TTL + STATUS_STALE:
+        await _rebuild(store)
+    elif age > STATUS_TTL:
+        _refresh_later(store)
     return Response(content=_cache["body"], media_type="application/json", headers={"Cache-Control": "no-store"})

@@ -228,6 +228,8 @@ async def nightly(store) -> Dict[str, Any]:
     from . import live
     data_date = live.data_date()
     counts = await sync(store.pool, force=True, data_date=data_date)
+    from ..hotcache import bump_version          # task #728: the website's kept hub is built again on the next visit (never raises)
+    await bump_version(store, "learn")
     if counts.get("error"):
         return {"status": "failed", "error": "the docs could not be written; the stored docs stay as they were", "data_date": data_date}
     return {"status": "ok", "data_date": data_date, **counts}

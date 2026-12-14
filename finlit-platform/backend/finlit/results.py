@@ -402,6 +402,19 @@ class Entry:
     loaded: float = field(default_factory=time.time)
     ttl: int = TTL_LATEST
     sig: Optional[Dict[str, Any]] = None   # what _probe said before the rows were read: the same again means nothing to rebuild
+    by_date: Optional[Tuple[Any, int, Dict[str, List[dict]]]] = field(default=None, repr=False, compare=False)   # rows_by_date()'s index (task #728)
+
+
+def rows_by_date(entry: "Entry") -> Dict[str, List[dict]]:
+    """A quarter's rows by their date, in the rows' own order (task #728). Worked out once per Entry (its rows never change after the build; a list that
+    was replaced or grew is indexed again), so a calendar request no longer scans every row of the quarter once per day (about 90 x 5,000 steps)."""
+    idx = entry.by_date
+    if idx is None or idx[0] is not entry.rows or idx[1] != len(entry.rows):
+        by: Dict[str, List[dict]] = {}
+        for r in entry.rows:
+            by.setdefault(r["date"], []).append(r)
+        entry.by_date = idx = (entry.rows, len(entry.rows), by)
+    return idx[2]
 
 
 async def _probe(store, today: date) -> Dict[str, Any]:
@@ -1176,6 +1189,7 @@ async def quarter_export(request: Request, quarter: str = Query("", max_length=7
 # ------------------------------------------------------------------ the month calendar (task #193)
 CAL_MAX_DAYS = 92   # one request covers at most a quarter
 CAL_WAIT_S = 12     # task #616 rework: the longest a calendar request waits for a quarter being built
+CAL_PUBLIC = {"Cache-Control": "public, max-age=60"}   # task #728: the whole-market calendar only; the quarter's rows behind it refresh every 3 minutes
 _cal_jobs: Dict[Tuple[str, ...], "asyncio.Future[Dict[str, Entry]]"] = {}
 
 
@@ -1200,7 +1214,7 @@ def calendar_days(decls: Dict[str, Dict[str, Decl]], entries: Dict[str, "Entry"]
         if entry is None:
             continue
         iso = day.isoformat()
-        rows = [r for r in entry.rows if r["date"] == iso and (symbols is None or r["symbol"] in symbols)]
+        rows = [r for r in rows_by_date(entry).get(iso, ()) if symbols is None or r["symbol"] in symbols]
         if not rows:
             continue
         big = sorted(rows, key=lambda r: (-(r["marketCap"] if r["marketCap"] is not None else -1.0), r["symbol"]))[:3]
@@ -1270,8 +1284,11 @@ async def _calendar(request: Request, from_: str, to: str, scope: str, symbols: 
     finally:
         if job.done():
             _cal_jobs.pop(tuple(keys), None)
-    return _dump({"today": today.isoformat(), "from": lo.isoformat(), "to": hi.isoformat(), "days": calendar_days(decls, entries, lo, hi, today, syms),
-                  "meaning": "Board-meeting dates for quarterly results as announced to the exchanges; a passed date counts as declared."})
+    body = {"today": today.isoformat(), "from": lo.isoformat(), "to": hi.isoformat(), "days": calendar_days(decls, entries, lo, hi, today, syms),
+            "meaning": "Board-meeting dates for quarterly results as announced to the exchanges; a passed date counts as declared."}
+    if syms is None:   # task #728: every company, no member list (scope=all, no symbols): the same answer for every visitor, kept a minute by the browser
+        return Response(content=json.dumps(body, separators=(",", ":")), media_type="application/json", headers=CAL_PUBLIC)
+    return _dump(body)   # a member's own list (watchlist, portfolio, mine, or symbols): never kept by any shared cache
 
 
 # ------------------------------------------------------------------ pipeline status (read-only, no secrets)

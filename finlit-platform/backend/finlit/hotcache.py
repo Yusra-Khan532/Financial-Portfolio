@@ -13,15 +13,25 @@ same for every visitor are now kept in the website process for a few seconds:
 - an administrator's change to the list empties that list's entries at once (`drop`), so an added IPO or news item shows on the next visit.
 
 A failed build is never cached: the error goes to the caller as before and the next visit tries again.
+
+Data versions (14 Dec 2026, task #728, "keep the slow data answers ready"): the jobs run in their own container, so a job cannot empty this process's
+memory. A job that rewrites a dataset bumps a small counter in Redis instead (`bump_version`); the website reads it (a few bytes) with every request
+for that dataset and puts it in the cache key (`version`), so the first visit after a job's run builds the new answer and the old one is dropped.
+When Redis cannot be read the key says so ("?") and the answer still ends after its ttl.
+
+A kept answer is bytes, or an object nobody changes after it is built (a caller that adds to it copies it first).
 """
 from __future__ import annotations
 
 import asyncio
+import logging
 import time
 from collections import OrderedDict
 from typing import Awaitable, Callable, Dict, Optional, Tuple
 
 MAX_ITEMS = 512
+VERSION_PREFIX = "hot:ver:"   # + a dataset name: the counter a job bumps when it has rewritten that dataset
+log = logging.getLogger("finlit.hotcache")
 
 
 class HotCache:
@@ -32,6 +42,7 @@ class HotCache:
         self._max, self._clock = max_items, clock
         self.hits = self.misses = self.stale_hits = 0
         self._gen = 0   # bumped by drop() and clear(): a read that began before an administrator's change is not kept after it
+        self._seen: Dict[str, str] = {}   # dataset -> the data version this process last read for it
 
     def _lookup(self, key: str) -> Tuple[Optional[bytes], bool]:
         """(body, fresh): the body while it is usable, and whether it is still inside its ttl."""
@@ -103,7 +114,22 @@ class HotCache:
     def clear(self) -> None:
         """Forgets everything (a new app start: its database may not be the one the answers came from)."""
         self._items.clear()
+        self._seen.clear()
         self._gen += 1
+
+    async def version(self, redis, name: str) -> str:
+        """The data version of dataset `name` (bumped by the job that writes it), for the cache key. When it changed since this process last read it,
+        every answer kept under `name + ":"` goes at once (they were built from the data before the job's run). "?" when Redis cannot be read."""
+        try:
+            raw = await redis.get(VERSION_PREFIX + name)
+        except Exception:   # Redis unreachable: the answer is still kept only for its ttl
+            return "?"
+        v = raw.decode() if isinstance(raw, bytes) else str(raw or "0")
+        seen = self._seen.get(name)
+        if seen is not None and seen != v:
+            self.drop(name + ":")
+        self._seen[name] = v
+        return v
 
     def drop(self, prefix: str) -> int:
         """Forgets every answer whose key starts with `prefix` (an administrator changed that list). Returns how many went."""
@@ -120,6 +146,14 @@ FEED_TTL = 20.0    # seconds: news and filings arrive every few minutes; the pag
 IPOS_TTL = 60.0    # the IPO calendar changes a few times a day (the browser keeps it 120 s)
 FEED_STALE = 120.0  # an answer older than its ttl is still served at once for this long while a fresh read runs (the page itself allows 300 s)
 IPOS_STALE = 300.0
+
+
+async def bump_version(store, name: str) -> None:
+    """A job rewrote dataset `name`: the website's kept answers built from it are not served again (their key held the old version)."""
+    try:
+        await store.redis.incr(VERSION_PREFIX + name)
+    except Exception:
+        log.warning("data version of %s not bumped: the website's copy ends after its ttl", name)
 
 
 def query_key(prefix: str, items) -> str:
