@@ -54,14 +54,7 @@ describe("task #660 J: text at 4.5:1 or more (SW-n8)", () => {
     expect(ratio(mix(hex("#199e70"), hex("#F9F8F5"), 0.45), DPAGE)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("News sentiments: 'Report' and 'PDF' (4.27:1 light, 4.47:1 dark before)", () => {
-    const css = src("styles/company-timeline.css");
-    for (const sel of [".ctl-rep", ".ctl-open"]) expect(rule(css, sel)).toContain("color: color-mix(in srgb, var(--k1) 80%, var(--text))");
-    expect(ratio(hex("#2a78d6"), CARD)).toBeLessThan(4.5);
-    expect(ratio(mix(hex("#2a78d6"), TEXT_L, 0.8), CARD)).toBeGreaterThanOrEqual(4.5);
-    expect(ratio(mix(hex("#3987e5"), hex("#F9F8F5"), 0.8), DCARD)).toBeGreaterThanOrEqual(4.5);
-  });
-
+  // task #709: the News sentiments page was rebuilt (newsSentiments/); its colours are the pack's tokens, checked at 4.5:1 in newsSentiments/tone709.test.tsx
   it("Why we exist and Services: the step numbers 01 to 04 are in the faint text colour (2.08:1 before)", () => {
     expect(rule(src("styles/premium.css"), ".feat .num")).toContain("color: var(--faint)");
     expect(ratio(hex("#BCB093"), CARD)).toBeLessThan(4.5);

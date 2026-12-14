@@ -1,0 +1,26 @@
+// Task #709 (pack src/config/content.js): the page's words. Edit text here, not in the components. Every word describes; nothing advises.
+// The pack's "Analyse a company" menu is the News group of the site map now (the task: "remove it from analyse a company section and add it to the
+// news section in the menu"), read from lib/nav.ts so the page switcher, the side menu and the header can never disagree.
+import { MENU } from "../lib/nav";
+
+export const NEWS_GROUP = MENU.find((g) => g.id === "news")!;
+export const HERE = "/timeline";
+
+export const INTRO = "Every exchange filing, newest first, with the tone of its wording on a calm three-step scale.";
+
+export const FAQ: { q: string; a: string }[] = [
+  { q: "What does the sentiment label mean?",
+    a: "A financial-news language model reads the wording of each filing and gives it a score from −1 to +1. FinLit shows it on a three-step scale: Neutral–negative, Neutral or Neutral–positive. It describes the words, not the share." },
+  { q: "Why do most filings read Neutral?",
+    a: "Most exchange filings are procedural — board outcomes, intimations, compliance disclosures — and are written in factual language, so their wording scores close to zero." },
+  { q: "What is “Not scored”?",
+    a: "Routine filings such as ESOP grants are not scored, and a few items have not been read yet. They still show in the feed." },
+  { q: "Why do some counts say “loaded”?",
+    a: "Thousands of filings arrive every month, so the page loads them sixty at a time, newest first. The date, the scope, the search and the announcement type are counted over every filing; the tone is read from the filings loaded so far, and those counts say so. Load older filings to widen them." },
+  { q: "Does a Neutral–positive filing mean the stock will rise?",
+    a: "No. The label describes the tone of the wording only. Read the filing itself and the company report before drawing any conclusion. Information only, not investment advice." },
+];
+
+export const DISCLAIMER_SHORT = "Read from the wording by a financial-news language model. Information only, not investment advice.";
+export const DISCLAIMER =
+  "Filings and documents as the companies filed them with the exchange; the topic and the sentiment are FinLit’s reading of their words. Describes what was filed; not a recommendation. Information only, not investment advice.";

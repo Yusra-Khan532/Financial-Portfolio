@@ -1,8 +1,8 @@
 // Section 18 "News and filings" (task #222, 19 Nov pack S1): what was the third tab of 17 ("Exchange announcements", the latest 6) grown into its own
 // section: every NSE filing in the feed, "In simple words", the latest filing in each group, group chips with counts, the list under month headings
 // (8 rows first, then "Show all"), and routine filings hidden until asked for (dashed). Rules and words: lib/filings.ts. Basic, as the tab was.
-// Task #470 (28 Nov 2026): the filings, their filters and the Sentiment analysis moved to their own page under Analyse a company, the Company timeline
-// (pages/CompanyTimeline.tsx, /timeline/<SYMBOL>), which draws CompanyFilings below. The report keeps its section heading (#news) and the card
+// Task #470 (28 Nov 2026): the filings, their filters and the Sentiment analysis moved to their own page, News sentiments (task #709: under Results, IPO & news;
+// newsSentiments/NewsSentimentsPage.tsx, /timeline/<SYMBOL>), which draws CompanyFilings below. The report keeps its section heading (#news) and the card
 // #announcements, so old links still land, with a button that opens the timeline for the same company. Every word describes; nothing advises.
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
@@ -34,7 +34,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
   const latest = fs.filter((f) => !f.routine).slice(0, 3);
   return (
     <section className="block nf-block nf-moved">
-      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News sentiments page, under Analyse a company." />
+      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News sentiments page, under Results, IPO & news." />
       <div className="card nf-go-card" id="announcements">
         <div className="nf-go-t">
           <span className="ci" aria-hidden="true"><Icon name="notes" /></span>
@@ -65,8 +65,9 @@ export type FilingFilter = { from?: string; keep?: (s: Sentiment | null) => bool
 /** The filings of one company with every feature the report's section had (tasks #222, #266, #328, #365): "In simple words", the latest in each group,
  *  the group chips with counts and average sentiment, routine filings on request, "Show all", and the Sentiment analysis. `filter` (the timeline's date
  *  and sentiment filters) narrows the tiles, the chips and the list; `group` with `onGroup` lets the page's Announcement type drive the chips. */
-export function CompanyFilings({ e, name, symbol, filter, group, onGroup }: { e?: Events; name: string; /** task #266: the three filings scored */ symbol?: string;
-  filter?: FilingFilter; group?: GroupKey | "all"; onGroup?: (g: GroupKey | "all") => void }) {
+export function CompanyFilings({ e, name, symbol, filter, group, onGroup, Chip = SentimentChip }: { e?: Events; name: string; /** task #266: the three filings scored */ symbol?: string;
+  filter?: FilingFilter; group?: GroupKey | "all"; onGroup?: (g: GroupKey | "all") => void;
+  /** task #709: the sentiment chip; News sentiments passes its calm three-step chip (never "Clearly positive" on that page) */ Chip?: typeof SentimentChip }) {
   const [gOwn, setGOwn] = useState<GroupKey | "all">("all");
   const g = group ?? gOwn;
   const setG = (x: GroupKey | "all") => { setGOwn(x); onGroup?.(x); };
@@ -106,15 +107,15 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup }: { e?
         <div className="nf-hl">{tiles.map((h) => {
           const link = safe(h.filing.link), Tag = link ? "a" : "div";
           return <Tag key={h.group + h.filing.date + h.filing.i} className="nf-h" style={{ "--gc": GROUP[h.group].colour } as React.CSSProperties} {...(link ? { href: link, target: "_blank", rel: "noopener noreferrer" } : {})}>
-            <span className="nf-hk">{GROUP[h.group].label}</span><b>{h.title}</b><SentimentChip s={sentOf(h.filing)} /><span className="nf-hd">{dayNum(h.filing.date)} {monShort(h.filing.date)} {h.filing.date.slice(0, 4)}{link ? <> · PDF <ExtMark /></> : null}</span></Tag>;
+            <span className="nf-hk">{GROUP[h.group].label}</span><b>{h.title}</b><Chip s={sentOf(h.filing)} /><span className="nf-hd">{dayNum(h.filing.date)} {monShort(h.filing.date)} {h.filing.date.slice(0, 4)}{link ? <> · PDF <ExtMark /></> : null}</span></Tag>;
         })}</div>
       </>}
       <div className={"card acc acc-key nf-card" + (routine ? " rt" : "") + (all ? " all" : "")} id="filings" ref={card}>
         <div className="card-h"><h3><span className="ci"><Icon name="notes" /></span>All filings<ChartHelp id="news-filings" label="About these filings" /></h3>
           <span className="s nf-s"><span className="nf-n">{g === "all" && nInView < live.length ? `${nInView} of ${live.length} filings shown` : `${nInView} filing${nInView === 1 ? "" : "s"}`}</span>{nRoutine > 0 && <> · <button type="button" className="nf-rtb" aria-pressed={routine} onClick={() => setRoutine(!routine)}>{routine ? "Hide routine filings" : `Show ${nRoutine} routine filing${nRoutine === 1 ? "" : "s"}`}</button></>}</span></div>
         {live.length > 0 && <div className="fchips nf-f" role="group" aria-label="Show filings by group">
-          <button type="button" className={"chip-b" + (g === "all" ? " on" : "")} aria-pressed={g === "all"} onClick={() => setG("all")}>All <span>{live.length}</span><SentimentChip s={meanSentiment(live.map(sentOf))} word={false} avg /></button>
-          {GROUPS.filter((x) => counts[x.key] > 0 || g === x.key).map((x) => <button key={x.key} type="button" className={"chip-b" + (g === x.key ? " on" : "")} aria-pressed={g === x.key} style={{ "--gc": x.colour } as React.CSSProperties} onClick={() => setG(x.key)}><i aria-hidden="true" />{x.label} <span>{counts[x.key]}</span><SentimentChip s={meanSentiment(live.filter((f) => f.group === x.key).map(sentOf))} word={false} avg /></button>)}
+          <button type="button" className={"chip-b" + (g === "all" ? " on" : "")} aria-pressed={g === "all"} onClick={() => setG("all")}>All <span>{live.length}</span><Chip s={meanSentiment(live.map(sentOf))} word={false} avg /></button>
+          {GROUPS.filter((x) => counts[x.key] > 0 || g === x.key).map((x) => <button key={x.key} type="button" className={"chip-b" + (g === x.key ? " on" : "")} aria-pressed={g === x.key} style={{ "--gc": x.colour } as React.CSSProperties} onClick={() => setG(x.key)}><i aria-hidden="true" />{x.label} <span>{counts[x.key]}</span><Chip s={meanSentiment(live.filter((f) => f.group === x.key).map(sentOf))} word={false} avg /></button>)}
         </div>}
         <div className="nf-list">
           {months.map((m) => { const inMonth = rowsAll.filter((f) => f.date.startsWith(m)), hidMonth = inMonth.every((f) => later(f));
@@ -123,7 +124,7 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup }: { e?
             return <li key={k} className={"nf-r" + (f.routine ? " nf-rt" : "") + (later(f) ? " nf-hid" : "") + (isOpen ? " open" : "")}>
               <span className="nf-d"><b>{dayNum(f.date)}</b>{monShort(f.date)}{f.time && <small>{f.time}</small>}</span>
               <Tag className="nf-b" style={{ "--gc": GROUP[f.group].colour } as React.CSSProperties} {...(link ? { href: link, target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <span className="nf-c" title={GROUP[f.group].label}><span className="nf-cl">{GROUP[f.group].short ?? GROUP[f.group].label}</span></span><span className="nf-t">{f.title}</span><SentimentChip s={sentOf(f)} /><span className="nf-k">NSE category: {f.category}</span>{link && <span className="nf-go" aria-hidden="true">PDF<ExtMark /></span>}
+                <span className="nf-c" title={GROUP[f.group].label}><span className="nf-cl">{GROUP[f.group].short ?? GROUP[f.group].label}</span></span><span className="nf-t">{f.title}</span><Chip s={sentOf(f)} /><span className="nf-k">NSE category: {f.category}</span>{link && <span className="nf-go" aria-hidden="true">PDF<ExtMark /></span>}
               </Tag>
               <button type="button" className="nf-exp" aria-expanded={isOpen} aria-label={isOpen ? "Show one line" : "Show the whole text"} onClick={() => flip(k)}>▾</button></li>;
           })}</ol></div>; })}
