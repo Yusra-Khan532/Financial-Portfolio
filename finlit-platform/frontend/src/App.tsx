@@ -82,14 +82,14 @@ const Account = lazy(() => import("./pages/Account").then((m) => ({ default: m.A
 const Dashboard = lazy(() => import("./pages/Dashboard").then((m) => ({ default: m.Dashboard })));
 const Console = lazy(() => import("./pages/Console").then((m) => ({ default: m.Console })));
 const IpoPage = lazy(() => import("./pages/Ipo").then((m) => ({ default: m.IpoPage })));
-const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /ipo?view=deals
+const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /news?desk=deals (task #727)
 const IpoAllRedirect = lazy(() => import("./pages/IpoHistory").then((m) => ({ default: m.IpoAllRedirect })));   // task #329: /ipo/all -> /ipo?view=all
 const IpoReportPage = lazy(() => import("./pages/IpoReport").then((m) => ({ default: m.IpoReportPage })));
 const StatusPage = lazy(() => import("./pages/Status").then((m) => ({ default: m.StatusPage })));
 const ConcallMonitorPage = lazy(() => import("./pages/ConcallMonitor").then((m) => ({ default: m.ConcallMonitorPage })));
 const ResultsPage = lazy(() => import("./pages/Results").then((m) => ({ default: m.ResultsPage })));
 const QuarterResultsPage = lazy(() => import("./pages/QuarterResults").then((m) => ({ default: m.QuarterResultsPage })));
-const NewsPage = lazy(() => import("./pages/News").then((m) => ({ default: m.NewsPage })));
+const NewsPage = lazy(() => import("./newsFilings/NewsFilingsPage").then((m) => ({ default: m.NewsFilingsPage })));   // task #727: the News & filings pack, with the bulk & block deals desk
 // task #535: the FinLit News Journal (world and market news written by the team, beside the live exchange feed)
 const NewsJournalPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPage })));
 const NewsJournalPostPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPostPage })));
