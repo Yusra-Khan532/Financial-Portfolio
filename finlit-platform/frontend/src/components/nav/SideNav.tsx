@@ -71,6 +71,14 @@ export function SideNav({ unread }: { unread: number }) {
     addEventListener("pointerdown", away, true);
     return () => removeEventListener("pointerdown", away, true);
   }, [menu.open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // task #732 (QA Q01): scrolling the page closes a side-menu flyout, clicked open or not (it stayed over the inputs while the page moved under it)
+  useEffect(() => {
+    if (!menu.open || menu.open.startsWith("top:")) return;
+    const id = menu.open;
+    const onScroll = () => menu.closeAll(id);
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, [menu.open]);   // eslint-disable-line react-hooks/exhaustive-deps
   // a clicked-open flyout lays a clear layer over the page (.nv-catch: a click outside closes it without clicking through), so the pointer is over that
   // layer, not the item: "left the item" is read from the layer's pointer moves instead
   const overTrig = useRef(true);
@@ -120,7 +128,7 @@ export function SideNav({ unread }: { unread: number }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || tipOpen()) return;
-      if (menu.open) { const id = menu.open; menu.closeAll(); triggers.current[id]?.focus(); return; }
+      if (menu.open) { const id = menu.open; menu.closeAll(id); triggers.current[id]?.focus(); return; }   // task #732 (Q01): and stays closed until the pointer leaves
       if (floating) setAllPages(false, true);
     };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
