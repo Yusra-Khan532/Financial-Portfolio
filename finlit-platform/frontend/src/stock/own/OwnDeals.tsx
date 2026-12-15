@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { usePrice } from "../../lib/api";
 import { MINUS, nf } from "../../lib/format";
-import { crIn, dayIn, useStockDeals, type Deal } from "../../lib/deals";
+import { crIn, dayIn, dealsHref, useStockDeals, type Deal } from "../../lib/deals";
 import { DealFollow } from "../../components/DealFollow";
 import { ChartZoom } from "../../components/ChartZoom";
 import "../../styles/deals.css";
@@ -69,12 +69,12 @@ export function OwnDeals({ symbol }: { symbol: string }) {
       {once.length > 0 && <div className="bbd-cpt"><table className="ia-t"><caption className="sr-only">The latest bulk and block deals in {symbol}</caption>
         <thead><tr><th scope="col">Date</th><th scope="col">Client</th><th scope="col">Action</th><th scope="col" className="r">Qty</th><th scope="col" className="r">Price</th><th scope="col" className="r">Value</th></tr></thead>
         <tbody>{once.slice(0, 12).map((r) => <tr key={r.id}><td>{dayIn(r.day)}<small>{r.kind === "block" ? "Block" : "Bulk"}{r.alsoBulk ? " · Also in bulk list" : ""}</small></td>
-          <td className="bbd-ct">{r.clientKey ? <Link to={`/ipo?view=deals&client=${encodeURIComponent(r.clientKey)}`}>{r.client}</Link> : MINUS}</td>
+          <td className="bbd-ct">{r.clientKey ? <Link to={dealsHref({ client: r.clientKey })}>{r.client}</Link> : MINUS}</td>
           <td><span className={"bbd-b " + (r.side ?? "")}>{r.side === "buy" ? "Buy" : "Sell"}</span></td><td className="r">{nf(r.qty, 0)}</td>
           <td className="r">{r.price != null ? "₹" + nf(r.price, 2) : MINUS}</td><td className="r">{crIn(r.valueCr)}</td></tr>)}</tbody></table></div>}
       {shorts.length > 0 && <p className="bbd-ol">Short selling reported on {nf(shorts.length, 0)} {shorts.length === 1 ? "day" : "days"}; the latest, {dayIn(shorts[0].day)}: {nf(shorts[0].qty, 0)} shares.</p>}
       <DealFollow what="symbol" value={symbol} label={symbol} />
-      <p className="faint bbd-ol">Source: NSE's bulk and block deal files and short-selling reports. A block deal NSE also lists as a bulk deal is counted once. <Link to={`/ipo?view=deals&q=${encodeURIComponent(symbol)}&period=1y`}>Every deal in {symbol} →</Link></p>
+      <p className="faint bbd-ol">Source: NSE's bulk and block deal files and short-selling reports. A block deal NSE also lists as a bulk deal is counted once. <Link to={dealsHref({ q: symbol, period: "1y" })}>Every deal in {symbol} →</Link></p>
     </div>
   );
 }

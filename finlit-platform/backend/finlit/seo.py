@@ -246,7 +246,7 @@ REDIRECTS: Dict[str, str] = {
 # Task #329 (developer file 29, 23 Nov 2026): All IPOs (/ipo/all) is the second view of the one IPOs page; its filters carry over.
 KEEP_QUERY: Dict[str, str] = {
     "ipo/all": "/ipo?view=all",
-    "deals": "/ipo?view=deals",              # Bulk & Block Deals (27 Nov 2026): the IPOs page's third view; its filters carry over
+    "deals": "/news?desk=deals",             # Bulk & Block Deals (27 Nov 2026), on News & filings since task #727 (14 Dec 2026); its filters carry over
     # task #707 (live audit, 13 Dec 2026): Discover's Themes view is /discover (frontend discovery/model.ts pathOf); /discover/themes showed the same view as
     # a thin copy with its own canonical, so it opens /discover, its table's filters and sort kept
     "discover/themes": "/discover",

@@ -3,16 +3,16 @@
 Built 27 Nov 2026 from the founder's build prompt "Bulk & Block Deals (under the IPO section)". Checklist and evidence: `docs/deals/CHECKLIST.md`, `docs/deals/shots/`.
 
 ## What it shows
-- **Page:** `/ipo?view=deals`, the third view of the IPOs page (`pages/Deals.tsx`). `/deals` redirects there with its parameters. Every filter is in the address: side, kind, period (or two dates), search, minimum value, sort, page, client.
+- **Page:** since task #727 (Chinmay Jain, 14 Dec 2026, with the team's News & filings pack) the Bulk & block deals desk of News & filings, `/news?desk=deals` (`newsFilings/DealsDesk.tsx`, in the pack's design: summary cards, filters, the sortable table with "Since deal", most active shares and clients, then the anchor lock-ins ahead). It was `/ipo?view=deals`, the third view of the IPOs page; that address and `/deals` now redirect to the desk with every parameter kept (`lib/deals.ts dealsRedirectTo`; the server's 301 for `/deals` is `finlit/seo.py KEEP_QUERY`). Links to it are built by `lib/deals.ts dealsHref`. Every filter is in the address: side, kind, period (or two dates), search, minimum value, sort, page, client.
 - **Elsewhere:**
   - IPO report: "Deals since listing", with deals marked in the 5 trading days after each lock-in end. The ends are the 30- and 90-day anchor lock-ins, and the pre-issue 6-month and 1-year lock-ins counted from allotment (`components/ipo/DealsSinceListing.tsx`).
   - All IPOs: the optional "Deals column" (net value since listing).
-  - IPOs first view: "Anchor lock-in ends ahead" (`components/ipo/LockinCalendar.tsx`).
+  - "Anchor lock-in ends ahead": on the deals desk of News & filings since task #727 (`newsFilings/DealsDesk.tsx` `Lockins`; it was `components/ipo/LockinCalendar.tsx` on /ipo?view=deals, removed).
   - Company report, section 12 Ownership: the tab "Bulk & block deals", with dots on the year's closes (`stock/own/OwnDeals.tsx`).
   - The glossary entries Bulk Deal, Block Deal and Short selling (reported).
   - Ask FinLit AI and MCP: the `get_bulk_block_deals` tool.
   - Follows: "Alert me on new deals" on a client's view and on the company-report tab (`components/DealFollow.tsx`).
-- **Counted once:** NSE lists most block deals in its bulk file too. Such a bulk line is kept with `also_block = true`, shown under Bulk with an "also block" tag, and left out of All deals, every total, the largest deals, the IPO figures and the notifications. The rule is one function, `finlit/deals.py mark_duplicates`: same exchange, day, share, side and normalised client, the same price to the paisa, and a quantity within one share.
+- **Counted once:** NSE lists most block deals in its bulk file too. Such a bulk line is kept with `also_block = true`, shown under Bulk with an "also block" tag ("also in the block list" on the desk), and left out of All deals, every total, the largest deals, the IPO figures and the notifications. The rule is one function, `finlit/deals.py mark_duplicates`: same exchange, day, share, side and normalised client, the same price to the paisa, and a quantity within one share.
 
 ## Data
 - **Table:** `market_deals` and `deal_follows` (migration 149; first numbered 148, renamed because `148_site_visits.sql` landed on main first). Unique on (exchange, kind, day, symbol, client, side, qty, price), `NULLS NOT DISTINCT`, so re-reading a day inserts nothing. Before inserting, `save()` also skips a line already held from another source under the same trade key.
