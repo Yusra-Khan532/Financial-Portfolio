@@ -41,10 +41,12 @@ import { SORTS } from "../../lib/mfScreenDefs";
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 const Where = () => <output data-testid="loc">{useLocation().search}</output>;
 const mount = (at = "/funds/screener") => { const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } }); return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={[at]}><Routes><Route path="*" element={<><MfScreenerPage /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>); };
-const panel = () => screen.getByRole("complementary", { name: "Filters" });
+// task #740: the filters are the shared filter bar above the table; most groups are under its "+ More filters"
+const bar = () => document.getElementById("fbar-mfscreen") as HTMLElement;
+const more = () => { if (!bar().querySelector(".mfs-more740")) fireEvent.click(within(bar()).getByRole("button", { name: /More filters/ })); return bar().querySelector(".mfs-more740") as HTMLElement; };
 /** Task #533: Result at a glance is closed on arrival; Show opens it. */
 const openGlance = () => fireEvent.click(screen.getByRole("button", { name: "Show" }));
-const setNarrow = (on: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: on && q.includes("max-width: 900px"), media: q, addEventListener() {}, removeEventListener() {} }));
+const setNarrow = (on: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: on && q.includes("max-width: 767px"), media: q, addEventListener() {}, removeEventListener() {} }));   // the shared bar's phone width
 const css = readFileSync(join(__dirname, "..", "..", "styles", "mfscreen.css"), "utf8");
 beforeEach(() => { st.calls = []; st.gold = true; setNarrow(false); try { localStorage.clear(); } catch { /* none */ } });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
@@ -57,42 +59,50 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     fireEvent.click(screen.getByRole("button", { name: /Defence and aerospace funds/ }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toContain("tags=defence"));
     expect(screen.getByRole("button", { name: /Defence and aerospace funds/ }).className).toContain("is-on");
-    expect(screen.getByRole("button", { name: /Remove filter:.*efence/ })).toBeTruthy();
+    expect(within(bar()).getByRole("button", { name: /^Remove .*efence/ })).toBeTruthy();   // task #740: a pill of the shared bar
     fireEvent.click(screen.getByRole("button", { name: /Defence and aerospace funds/ }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).not.toContain("tags=defence"));
     expect(css).toMatch(/\.mfs-preset\.is-on \{ background: var\(--text\)/);
     expect(css).not.toMatch(/\.mfs-prow \{ flex-wrap: nowrap/);
   });
-  it("C-2 'Find a filter' at the top of the panel jumps to the matching group and opens it", async () => {
+  it("C-2 'Find a filter' at the top of More filters jumps to the matching group and opens it; a group of the filter row is named (task #740)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const find = within(panel()).getByPlaceholderText("Find a filter, e.g. ELSS");
-    expect(panel().querySelector(".mfs-find")!.compareDocumentPosition(panel().querySelector('[data-fgx="type"]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const costBtn = () => within(panel()).getByRole("button", { name: /^Cost/ });
+    const m = more();
+    const find = within(m).getByPlaceholderText("Find a filter, e.g. ELSS");
+    expect(m.querySelector(".mfs-find")!.compareDocumentPosition(m.querySelector('[data-fgx="score"]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const costBtn = () => within(m).getByRole("button", { name: /^Cost/ });
     expect(costBtn().getAttribute("aria-expanded")).toBe("false");
     fireEvent.change(find, { target: { value: "expense" } });
     await waitFor(() => expect(costBtn().getAttribute("aria-expanded")).toBe("true"), { timeout: 2000 });
-    expect(within(panel()).getByRole("status").textContent).toMatch(/Opened Cost/);
+    expect(within(m).getByRole("status").textContent).toMatch(/Opened Cost/);
+    fireEvent.change(find, { target: { value: "elss" } });
+    expect(within(m).getByRole("status").textContent).toBe("Sub-category is in the filter row: open Fund type.");
     fireEvent.change(find, { target: { value: "zzzz" } });
-    expect(within(panel()).getByRole("status").textContent).toMatch(/No filter matches “zzzz”/);
+    expect(within(m).getByRole("status").textContent).toMatch(/No filter matches “zzzz”/);
     expect([findGroup("ELSS")?.id, findGroup("worst fall")?.id, findGroup("expense")?.id, findGroup("x")]).toEqual(["subcat", "risk", "cost", null]);
+    expect(findGroup("unspecified")?.row).toBe("Plan and Option"); expect(findGroup("still publishing")?.id).toBe("status");
   });
-  it("C-3 18 groups (task #358: under four headings, all folded until opened), each showing how many choices are on (task #369: none on arrival)", async () => {
+  it("C-3 the filter row (task #740: as /funds) and More filters' groups under the four headings (task #358), all folded, none on (task #369)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const heads = [...panel().querySelectorAll(".fgx-g .fgx-t")].map((x) => x.textContent);
-    expect(heads).toEqual(GROUPS.map((g) => g.title)); expect(heads).toHaveLength(17);
-    expect([...panel().querySelectorAll(".mfs-sec")].map((x) => x.textContent)).toEqual(["Quick shortlist", "Start here · What and how", "Risk, returns and cost", "Narrow down"])   // task #372: the score first
-    const first = panel().querySelector("#mfs-groups .fgx-g")!; expect(first.getAttribute("data-fgx")).toBe("score");   // task #372: the topmost filter, with a crown
+    const row = bar().querySelector(".fb-row") as HTMLElement;
+    expect([...row.querySelectorAll(".fb-dl, .fb-sl")].map((x) => x.textContent)).toEqual(["Search", "Fund type", "Fund house", "Plan", "Option", "Returns"]);
+    const m = more();
+    const heads = [...m.querySelectorAll(".fgx-g .fgx-t")].map((x) => x.textContent);
+    expect(heads).toEqual(GROUPS.filter((g) => !g.row).map((g) => g.title)); expect(heads).toHaveLength(13);
+    expect(GROUPS).toHaveLength(18);
+    expect([...m.querySelectorAll(".mfs-sec")].map((x) => x.textContent)).toEqual(["Quick shortlist", "Start here · What and how", "Risk, returns and cost", "Narrow down"]);   // task #372: the score first
+    const first = m.querySelector(".fgx-g")!; expect(first.getAttribute("data-fgx")).toBe("score");   // task #372: the topmost filter, with a crown
     expect(first.querySelector(".fgx-gi")).not.toBeNull();
-    expect(heads.slice(0, 4)).toEqual(["FinLit Mutual Fund Score", "Type and category", "Sub-category", "Plan, option and status"]);   // task #372
-    expect(heads.slice(4, 7)).toEqual(["Risk", "Returns", "Cost"]);
-    const open = [...panel().querySelectorAll(".fgx-g")].map((g) => g.classList.contains("is-open"));
+    expect(heads.slice(0, 4)).toEqual(["FinLit Mutual Fund Score", "Instrument and status", "Risk", "Cost"]);
+    const open = [...m.querySelectorAll(".fgx-g")].map((g) => g.classList.contains("is-open"));
     expect(open.every((o) => !o)).toBe(true);
-    expect(within(panel()).getByRole("button", { name: /^Plan, option and status/ }).textContent).not.toMatch(/\d+ on/);
+    expect(within(m).getByRole("button", { name: /^Instrument and status/ }).textContent).not.toMatch(/\d+ on/);
+    expect(within(bar()).getByRole("button", { name: /More filters/ }).textContent).not.toMatch(/\d/);
     expect(planOn(DEFAULTS)).toBe(0);
     expect(planOn({ ...DEFAULTS, plans: ["Direct"], status: "active" })).toBe(2);
-    expect(within(panel()).queryByRole("button", { name: /^Data quality and lists/ })).toBeNull();   // task #368: off the list
-    fireEvent.click(within(panel()).getByRole("button", { name: /^Debt maturity band/ }));
-    expect(panel().textContent).toMatch(/The band SEBI sets for the category/);
+    expect(within(m).queryByRole("button", { name: /^Data quality and lists/ })).toBeNull();   // task #368: off the list
+    fireEvent.click(within(m).getByRole("button", { name: /^Debt maturity band/ }));
+    expect(m.textContent).toMatch(/The band SEBI sets for the category/);
   });
   it("C-4 a Sort button with a short menu replaces the native select; same choices; Mutual Fund Score sort has no Gold tag", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
@@ -106,24 +116,25 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
   });
   it("task #369: nothing is preselected: no chip, every scheme asked for (every plan, option and status), a chosen filter shows as a chip", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const bar = screen.getByLabelText("Active filters");
-    expect(bar.querySelectorAll("button")).toHaveLength(0);
-    expect(bar.textContent).not.toMatch(/Default view|Direct plan|Growth option|Still publishing/);
+    expect(bar().querySelectorAll(".fb-pill")).toHaveLength(0);   // task #740: the shared bar's pills
+    expect(bar().querySelector(".fb-applied")!.textContent).not.toMatch(/Default view|Direct plan|Growth option|Still publishing/);
     // the list request (the bug: it asked for plans=Direct, options=Growth, status=active, 1,719 funds on 24 Nov 2026)
     const list = new URL(st.calls.find((c) => c.startsWith("/api/mf?"))!, "http://x").searchParams;
     expect(list.getAll("plans")).toEqual([]); expect(list.getAll("options")).toEqual([]); expect(list.get("option")).toBe("All"); expect(list.get("status")).toBe("both");
     expect(screen.getByTestId("loc").textContent).toBe("");
-    // in the panel only the neutral "All" choices are pressed in Plan, Option and Status
-    fireEvent.click(within(panel()).getByRole("button", { name: /^Plan, option and status/ }));
-    for (const g of ["Plan", "Option", "Status"]) {
-      const on = [...within(panel()).getByRole("group", { name: g }).querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent!.replace("✓", ""));
+    // task #740: in the filter bar only the neutral "All" choices are pressed in Plan and Option, and in More filters' Status
+    for (const g of ["Plan", "Option"]) {
+      const on = [...within(bar()).getByRole("group", { name: g }).querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent!.replace("✓", ""));
       expect(on, g).toEqual(["All"]);
     }
-    expect([...within(panel()).getByRole("group", { name: "Instrument" }).querySelectorAll('[aria-pressed="true"]')]).toHaveLength(0);
-    // choosing one turns it on as a removable chip
-    fireEvent.click(within(within(panel()).getByRole("group", { name: "Status" })).getByRole("button", { name: /Still publishing/ }));
+    fireEvent.click(within(more()).getByRole("button", { name: /^Instrument and status/ }));
+    const on = [...within(more()).getByRole("group", { name: "Status" }).querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent!.replace("✓", ""));
+    expect(on).toEqual(["All"]);
+    expect([...within(more()).getByRole("group", { name: "Instrument" }).querySelectorAll('[aria-pressed="true"]')]).toHaveLength(0);
+    // choosing one turns it on as a removable pill
+    fireEvent.click(within(within(more()).getByRole("group", { name: "Status" })).getByRole("button", { name: /Still publishing/ }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toContain("status=active"));
-    fireEvent.click(within(screen.getByLabelText("Active filters")).getByRole("button", { name: "Remove filter: Still publishing" }));
+    fireEvent.click(within(bar()).getByRole("button", { name: "Remove Still publishing" }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toBe(""));
   });
   it("C-6 Result at a glance has both parts behind Show / Hide (task #533: closed on arrival, Show opens it, Hide closes it)", async () => {
@@ -193,16 +204,18 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
   it("C-11 the Fund column stays frozen while the table scrolls sideways", () => {
     expect(css).toMatch(/\.mfs-table th\.mfs-n \{[^}]*position: sticky; left: 0;/);
   });
-  it("C-12 on a phone the panel shows the search and one button, 'Show the 17 filter groups', which opens the groups in place", async () => {
+  it("C-12 on a phone (task #740: as /funds) the bar is one 'Filters' button opening a bottom sheet with every filter", async () => {
     setNarrow(true);
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const p = panel();
-    expect(within(p).getByPlaceholderText(/Find a filter/)).toBeTruthy();
-    const btn = within(p).getByRole("button", { name: "Show the 17 filter groups" });
-    expect((p.querySelector("#mfs-groups") as HTMLElement).hidden).toBe(true);
-    fireEvent.click(btn);
-    expect((p.querySelector("#mfs-groups") as HTMLElement).hidden).toBe(false);
-    expect(screen.queryByRole("dialog")).toBeNull();                     // in place, not a sheet
+    expect(bar().classList.contains("fb-phone")).toBe(true);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(within(bar()).getByRole("button", { name: /^Filters/ }));
+    const sheet = screen.getByRole("dialog", { name: "Filters" });
+    expect(within(sheet).getByPlaceholderText("Fund or fund house")).toBeTruthy();
+    expect(within(sheet).getByPlaceholderText(/Find a filter/)).toBeTruthy();
+    for (const g of ["Plan", "Option"]) expect(within(sheet).getByRole("group", { name: g })).toBeTruthy();
+    expect([...sheet.querySelectorAll(".fgx-g .fgx-t")].map((x) => x.textContent)).toEqual(GROUPS.filter((g) => !g.row).map((g) => g.title));
+    expect(within(sheet).getByRole("button", { name: "Done" })).toBeTruthy();
   });
   it("the table's columns carry the pack's names, and each fund reads 'house · Plan · Option' then its category (task #453: the NAV has its own column)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");

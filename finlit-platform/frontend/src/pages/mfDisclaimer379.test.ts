@@ -13,8 +13,8 @@ describe("task #379: the screener's Disclaimer drop-down, closed, the full width
     expect(f).toMatch(/<details className="mfs-disc"( data-own-disc="")?>/); expect(f).not.toMatch(/<details[^>]*\bopen\b/);
     expect(f).toMatch(/className="mfs-disc-k">Disclaimer</);
   });
-  it("sits after the two-column layout (filters + results), not inside the results card", () => {
-    const main = src.indexOf('<section className="card mfs-main"'), mainEnd = src.indexOf("        </section>\n      </div>\n", main), foot = src.indexOf('<footer className="mfs-fine');
+  it("sits after the results card (task #740: the filters are the bar above it, the card takes the full width), not inside it", () => {
+    const main = src.indexOf('<section className="card mfs-main'), mainEnd = src.indexOf("      </section>\n      {/* Task #373", main), foot = src.indexOf('<footer className="mfs-fine');
     expect(main).toBeGreaterThan(0); expect(mainEnd).toBeGreaterThan(main); expect(foot).toBeGreaterThan(mainEnd);
   });
   it("spans the page and keeps its own edge", () => {
