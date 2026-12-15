@@ -76,6 +76,28 @@ def job_row(job: Job, st: JobState, now: datetime, env: Mapping[str, str], pause
     }
 
 
+CPU_TOP = 10
+CPU_NOTE = ("CPU used by each job's own process: user plus system seconds, its threads and the child processes it waited for included, read every few "
+            "seconds like the peak memory and once more as the run ends (counts.cpuS of each run, by the time the run finished). cpuMin24h and cpuMin7d are "
+            "minutes of one CPU over 24 hours and 7 days (null: no run with a reading yet); cpuTop24h lists the jobs that used the most in 24 hours with "
+            "each one's share of all the jobs' CPU. Database work a job asks for runs in the database container and is not counted here.")
+
+
+def cpu_minutes(seconds: Any, runs: Any) -> Optional[float]:
+    """task #743 (15 Dec 2026): CPU seconds as minutes with one decimal; None when no run carried a reading (not 0, which would claim a measurement)."""
+    if not runs or seconds is None:
+        return None
+    return round(float(seconds) / 60.0, 1)
+
+
+def cpu_top(cpu: Mapping[str, Mapping[str, Any]], n: int = CPU_TOP) -> list:
+    """task #743 (15 Dec 2026): the n jobs with the most CPU in 24 hours, each with its share of all the jobs' CPU in that time."""
+    per = [(job, float(c["s24"]), int(c["n24"])) for job, c in cpu.items() if c.get("n24") and c.get("s24") is not None]
+    total = sum(s for _, s, _ in per)
+    per.sort(key=lambda x: (-x[1], x[0]))
+    return [{"name": job, "cpuMin": round(s / 60.0, 1), "runs": k, "share": round(s / total, 3) if total > 0 else None} for job, s, k in per[:n]]
+
+
 NEAR_LIMIT_SHARE = 0.70      # a run that used this share of the time limit is "close"
 NEAR_LIMIT_RUNS = 6          # the last runs looked at
 
@@ -138,6 +160,16 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
                 recent_runs.setdefault(r["job"], []).append((r["status"], r["duration_s"]))
     except Exception:   # nosec B110
         pass
+    cpu: Dict[str, Dict[str, Any]] = {}
+    try:   # task #743 (15 Dec 2026): the CPU seconds each job's runs used (counts.cpuS), by the time the run finished; a failed read leaves the figures null
+        async with store.pool.acquire() as conn:
+            for r in await conn.fetch(
+                    "SELECT job, sum(v) FILTER (WHERE finished_at > now() - interval '24 hours') AS s24, count(v) FILTER (WHERE finished_at > now() - interval '24 hours') AS n24, "
+                    "sum(v) AS s7, count(v) AS n7 FROM (SELECT job, finished_at, CASE WHEN jsonb_typeof(counts->'cpuS') = 'number' THEN (counts->>'cpuS')::float END AS v "
+                    "FROM job_runs WHERE finished_at > now() - interval '7 days' AND counts ? 'cpuS') t GROUP BY job"):
+                cpu[r["job"]] = dict(r)
+    except Exception:   # nosec B110
+        cpu = {}
     beat: Dict[str, Any] = {}
     try:
         raw = await redis.get(BEAT_KEY)
@@ -171,7 +203,12 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
             r["lastFailure"] = lf
         if causes24.get(r["name"]):
             r["stops24h"] = causes24[r["name"]]
+        c = cpu.get(r["name"]) or {}
+        r["cpuMin24h"] = cpu_minutes(c.get("s24"), c.get("n24"))
+        r["cpuMin7d"] = cpu_minutes(c.get("s7"), c.get("n7"))
     out["jobs"] = rows
+    out["cpuTop24h"] = cpu_top(cpu)
+    out["cpuNote"] = CPU_NOTE
     totals: Dict[str, int] = {}
     for per in causes24.values():
         for c, k in per.items():
