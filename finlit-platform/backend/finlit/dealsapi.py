@@ -37,7 +37,10 @@ CACHE_MAX = 300
 HEADERS = {"Cache-Control": "public, max-age=600"}
 PAGE_SIZE = 50
 MAX_ROWS = 10000            # a CSV download of the filtered view
-SORTS = {"value": "d.value_cr", "day": "d.day", "qty": "d.qty", "price": "d.price", "symbol": "d.symbol", "client": "d.client_key", "pct": "pct_equity"}
+# "since": the change since the deal, worked out as row() does (only when our close on the deal day is within SINCE_OK of the deal price, so no split
+# or bonus came since); the rest sort last (NULLS LAST). Task #727: the News & filings pack's deals table sorts by it.
+SINCE_SQL = ("CASE WHEN d.price > 0 AND lq.price > 0 AND pd.close / d.price BETWEEN 0.75 AND 1.33 THEN (lq.price - d.price) / d.price END")
+SORTS = {"value": "d.value_cr", "day": "d.day", "qty": "d.qty", "price": "d.price", "symbol": "d.symbol", "client": "d.client_key", "pct": "pct_equity", "since": SINCE_SQL}
 SOURCES = {"deals": {"name": SOURCE_NAME, "url": SOURCE_URL, "what": "Bulk, block and short-selling deals as the exchange published them"},
            "prices": {"name": "FinLit daily prices", "url": None, "what": "Close on the deal day, latest close, and shares (market cap / price) for % of equity"}}
 NOTE = ("Bulk and block deals are trades the exchange publishes after the close. They describe what was traded, by whom, at what price; "
@@ -204,7 +207,7 @@ def _date(v: Optional[str], name: str) -> Optional[date]:
 async def deals(request: Request, days: int = Query(7, ge=1, le=800), frm: Optional[str] = Query(None, alias="from"), to: Optional[str] = None,
                 kind: str = Query("all", pattern="^(all|bulk|block|short)$"), side: str = Query("all", pattern="^(all|buy|sell)$"),
                 q: str = Query("", max_length=60), symbol: str = Query("", max_length=30), client: str = Query("", max_length=160),
-                min_cr: Optional[float] = Query(None, ge=0, le=1e6), sort: str = Query("value", pattern="^(value|day|qty|price|symbol|client|pct)$"),
+                min_cr: Optional[float] = Query(None, ge=0, le=1e6), sort: str = Query("value", pattern="^(value|day|qty|price|symbol|client|pct|since)$"),
                 dir: str = Query("desc", pattern="^(asc|desc)$"), page: int = Query(1, ge=1, le=10000), size: int = Query(PAGE_SIZE, ge=1, le=MAX_ROWS),
                 format: str = Query("json", pattern="^(json|csv)$")) -> Response:
     """Public. The deals in a period, filtered, sorted and paged; totals count each trade once. format=csv gives every matching row (at most 10,000)."""

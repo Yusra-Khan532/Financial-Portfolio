@@ -9,12 +9,12 @@
 // Data: the site's own API only (GET /api/ipos through lib/ipo useIpos; every IPO since 2020 through lib/ipoHistory), mapped to the pack's data
 // contract in model.ts. No sample data; a field the API does not send shows the pack's blank with its reason.
 // Kept from the page before (tasks #297, #307, #329, #631): ?view=now (the dashboard, the default), ?view=all (every IPO since 2020, now the Listed
-// tab's second scope, the old view unchanged), ?view=deals (bulk & block deals; the pack takes them and the anchor lock-ins off the dashboard, so
-// they are their own section at the same address), ?open=<id> (opens that IPO's details), /ipo/all and /deals (redirects), the GMP record
+// tab's second scope, the old view unchanged), ?view=deals (bulk & block deals and the anchor lock-ins: since task #727 on News & filings,
+// /news?desk=deals, where this address now leads, its filters kept), ?open=<id> (opens that IPO's details), /ipo/all and /deals (redirects), the GMP record
 // ("What GMP said vs what actually listed", under Listed), the seven-week timeline (under Upcoming), Add to Google Calendar, the IPO report links.
 // The address also keeps the tab and the filters (tab, q, type, ex, sort, dir), so a view can be shared.
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { useIpos, type Ipo } from "../lib/ipo";
 import { gRange, listedRecently, type GRangeKey } from "../lib/ipoCalendar";
@@ -22,7 +22,7 @@ import { rowFromCalendar, useIpoHistory } from "../lib/ipoHistory";
 import { asOf } from "../pages/IpoDrawer";
 import { IpoAllView } from "../pages/IpoHistory";
 import { GmpRecord, GSTATE0, type GState } from "../components/ipo/GmpRecord";
-import { LockinCalendar } from "../components/ipo/LockinCalendar";
+import { dealsRedirectTo } from "../lib/deals";
 import { EMPTY, TABS } from "./content";
 import {
   matchesIssue, matchesListed, QUICK, QUICK_KEYS, sortIssues, sortListed, sortOk, SORTS, todayIST, toDetail, toIssue, toListed,
@@ -43,8 +43,6 @@ import "../styles/ipo-all-compact.css";
 import "../styles/ipo-calendar.css";
 import "../styles/ipo-views.css";
 import "./ipo-dashboard.css";
-
-const DealsView = lazy(() => import("../pages/Deals").then((m) => ({ default: m.DealsView })));
 
 export type View = "now" | "all" | "deals";
 /** The view the address asks for; otherwise the dashboard. */
@@ -200,25 +198,8 @@ export function IpoDashboardPage() {
   };
   const allListed = () => setSp(new URLSearchParams({ view: "all", status: "listed" }));
 
-  // ------------------------------------------------------------------ the bulk & block deals: their own section at ?view=deals
-  if (view === "deals") {
-    return (
-      <div className="wrap ipd">
-        <div className="ipd-main">
-          <section className="ipd-head">
-            <nav aria-label="Breadcrumb" className="ipd-crumbs"><Link className="ipd-lnk" to="/">Home</Link><span aria-hidden="true">›</span><Link className="ipd-lnk" to="/ipo">IPO</Link><span aria-hidden="true">›</span><span>Bulk &amp; block deals</span></nav>
-            <h1 className="ui-title ipd-h1">Bulk &amp; block deals</h1>
-            <p className="ipd-blurb">NSE's bulk, block and short-selling deals, each trade counted once, and the anchor lock-ins of recent IPO. <Link className="ipd-lnk ipd-lnk--body" to="/ipo">← IPO dashboard</Link></p>
-          </section>
-          <div className="ipo p4 ipv ipd-legacy">
-            <LockinCalendar />
-            <Suspense fallback={<div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading the deals" />}><DealsView active /></Suspense>
-          </div>
-          <HelpSection updatedLabel={updatedLabel} fromProvider={fromProvider} deals />
-        </div>
-      </div>
-    );
-  }
+  // ------------------------------------------------------------------ ?view=deals: the bulk & block deals moved to News & filings (task #727)
+  if (view === "deals") return <Navigate to={dealsRedirectTo(loc.search)} replace />;
 
   // ------------------------------------------------------------------ the tab's body
   let body;

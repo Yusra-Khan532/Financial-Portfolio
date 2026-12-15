@@ -86,7 +86,7 @@ const LINES: [string, string][] = [
   ["pages/LearnSectorSignals.tsx", "What each Sector Pulse reading means for an NSE industry, and how to use it."],
   ["pages/FiiDii.tsx", "Net buying (bought minus sold) by FIIs and DIIs on the latest day, with streaks and history."],
   ["components/results/v710/Top.tsx", "Who reports when, how each industry did, and every company’s results for the quarter"],   // task #330: one Results page; task #710: its header card (pack 01 §1)
-  ["pages/News.tsx", "Exchange announcements and results filings sorted into topics, plus market news we pick."],
+  // pages/News.tsx: task #727 (the "News & filings" pack) replaced the header box with the pack's breadcrumb, title, lead and actions (newsFilings/)
   ["pages/Documents.tsx", "Annual reports, presentations, transcripts and results filings, linked to the exchange."],
   ["pages/Companies.tsx", "Every listed Indian company, A to Z: pick a letter, then open a company's report."],
   ["lib/glossaryPack.ts", "investing terms in plain words: what each means, why it matters, how to use it, and its formula."],
