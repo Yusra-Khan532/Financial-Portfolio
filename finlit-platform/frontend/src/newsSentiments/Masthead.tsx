@@ -6,8 +6,8 @@ import { dayLabel, tapeFit, type NsItem } from "./model";
 import { Tip, ToneMeter } from "./primitives";
 import { TONES, TONE_ORDER, formatScore, type ToneKey } from "./tone";
 
-export function Masthead({ counts, countsNote, activeTones, onToggleTone, tape, selectedId, onSelect, onJumpDay, today }: {
-  counts: Record<ToneKey, number>; countsNote: string; activeTones: ToneKey[]; onToggleTone: (k: ToneKey) => void;
+export function Masthead({ counts, countsNote, noneNote, activeTones, onToggleTone, tape, selectedId, onSelect, onJumpDay, today }: {
+  counts: Record<ToneKey, number>; countsNote: string; /** task #736: what the Not scored filings loaded are, by reason */ noneNote?: string; activeTones: ToneKey[]; onToggleTone: (k: ToneKey) => void;
   tape: NsItem[]; selectedId: string | null; onSelect: (id: string) => void; onJumpDay: (date: string) => void; today: string }) {
   // the tape shows one tick per filing in view, oldest on the left; when more are in view than fit, it shows the newest that fit and says so
   const ref = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export function Masthead({ counts, countsNote, activeTones, onToggleTone, tape, 
           {TONE_ORDER.map((k) => {
             const on = activeTones.includes(k);
             return (
-              <Tip key={k} content={TONES[k].desc + " Click to show only this tone."} align="right">
+              <Tip key={k} content={TONES[k].desc + (k === "none" && noneNote ? " " + noneNote : "") + " Click to show only this tone."} align="right" width={k === "none" ? 300 : undefined}>
                 <button type="button" className={"ns-summary__card" + (on ? " is-on" : "")} style={on ? ({ "--ring": TONES[k].color } as CSSProperties) : undefined} aria-pressed={on} onClick={() => onToggleTone(k)}>
                   <span className="ns-summary__label"><ToneMeter tone={k} />{TONES[k].label}</span>
                   <span className="ns-summary__value ns-num" style={{ color: TONES[k].color }}>{counts[k].toLocaleString("en-IN")}</span>

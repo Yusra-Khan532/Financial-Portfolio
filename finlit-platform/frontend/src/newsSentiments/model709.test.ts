@@ -16,7 +16,7 @@ describe("task #709: FeedItem → the pack's item", () => {
     const it = fromFeed(feed({ id: 9, title: "Jupiter Wagons Limited has informed the Exchange that it secures an order worth INR 128 crore", symbol: "JWL", company: "JUPITER WAGONS LIMITED",
       topic: "orders", category: "Bagging/Receiving of orders/contracts", sentiment: { score: 0.62, band: "clearly_positive" }, date: "2026-12-12" }));
     expect(it).toEqual({ id: "9", date: "2026-12-12", symbol: "JWL", company: "Jupiter Wagons", headline: "It secures an order worth INR 128 crore", score: 0.62, routine: false,
-      type: "Orders & contracts", topic: "orders", subtype: "Bagging/Receiving of orders/contracts", pdfUrl: "https://nsearchives.nseindia.com/a.pdf", tone: "pos" });
+      type: "Orders & contracts", topic: "orders", subtype: "Bagging/Receiving of orders/contracts", pdfUrl: "https://nsearchives.nseindia.com/a.pdf", tone: "pos", notScored: null });
   });
   it("a routine filing has no score and says Routine; one not read yet has no score and is not routine", () => {
     const r = fromFeed(feed({ sentiment: { score: null, band: "routine" } })), n = fromFeed(feed({ sentiment: null }));

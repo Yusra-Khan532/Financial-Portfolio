@@ -4,6 +4,7 @@
 // announcement type go to the server (GET /api/feed, GET /api/feed/counts, both exact); only the tone is read from the filings loaded so far, and
 // every count that covers only the loaded filings says so in plain words (loadedLine, feedCountText).
 import { FEED_TOPICS, headline, isoMinus, shortName, type FeedItem, type FeedTopic } from "../lib/feed";
+import { reasonGroup, type NotScored } from "../lib/notScored";
 import { safeUrl } from "../lib/safe";
 import { TONE_ORDER, toneKey, type ToneKey } from "./tone";
 
@@ -53,7 +54,8 @@ export const AUTO_ROWS = 20, AUTO_PAGES = 8;
 
 /** The pack's item (docs/DATA-CONTRACT.md §1), with its tone. */
 export type NsItem = { id: string; date: string; symbol: string; company: string; headline: string; score: number | null; routine: boolean;
-  type: string; topic: FeedTopic; subtype: string; pdfUrl: string | null; tone: ToneKey };
+  type: string; topic: FeedTopic; subtype: string; pdfUrl: string | null; tone: ToneKey;
+  /** task #736: why there is no score (the server's reason), null when there is one or the server gave none */ notScored?: NotScored | null };
 
 /** FeedItem → the pack's item: the score only when the model read it (a routine filing, or one not read yet, has none), the type from FinLit's
  *  topic (documents → the 12th type), the exchange's own category as the subtype, a safe PDF address, the IST date the server keeps. */
@@ -65,6 +67,7 @@ export function fromFeed(i: FeedItem): NsItem {
   return {
     id: String(i.id), date: i.date, symbol: i.symbol ?? "", company: i.company ? shortName(i.company) : i.symbol ?? (i.source || "Market news"),
     headline: headline(i), score, routine, type: typeLabel(topic), topic, subtype: i.category ?? "", pdfUrl: safeUrl(i.link), tone: toneKey(score),
+    notScored: score === null ? i.notScored ?? null : null,
   };
 }
 
@@ -80,6 +83,19 @@ export function countByTone(items: Pick<NsItem, "tone">[]): Record<ToneKey, numb
   items.forEach((it) => { c[it.tone]++; });
   return c;
 }
+/** Task #736: what the Not scored filings loaded are, by reason, for the tone card's help: "Of the 59 loaded: 12 routine filings, 40 with no words
+ *  of their own to read, 7 new since the last reading." Empty when none is Not scored. */
+export function notScoredNote(items: Pick<NsItem, "tone" | "routine" | "notScored">[]): string {
+  const none = items.filter((i) => i.tone === "none");
+  if (!none.length) return "";
+  const c = { routine: 0, nowords: 0, new: 0 };
+  none.forEach((i) => { c[reasonGroup(i.notScored, i.routine)]++; });
+  const parts = [c.routine && `${nf(c.routine)} routine ${c.routine === 1 ? "filing" : "filings"}`,
+    c.nowords && `${nf(c.nowords)} with no words of ${c.nowords === 1 ? "its" : "their"} own to read`,
+    c.new && `${nf(c.new)} new since the last reading`].filter(Boolean);
+  return `Of the ${nf(none.length)} loaded: ${parts.join(", ")}.`;
+}
+
 /** The tone filter (client side, on the filings loaded). */
 export const byTone = <T extends Pick<NsItem, "tone">>(items: T[], tones: ToneKey[]) => (tones.length ? items.filter((i) => tones.includes(i.tone)) : items);
 

@@ -4,8 +4,10 @@
 //   score < −CUT          → Neutral–negative
 //   −CUT ≤ score ≤ +CUT   → Neutral
 //   score > +CUT          → Neutral–positive
-//   no score              → Not scored (a routine filing, or not read yet)
+//   no score              → Not scored, with its real reason (lib/notScored.ts, task #736): a routine kind of filing, no words of its own, or new
 // CUT is the pack's proposal (±0.25, to be confirmed with the data team). Change it here only: every view reads it.
+import { notScoredShort, notScoredWhy, type NotScored } from "../lib/notScored";
+
 export const CUT = 0.25;
 
 export type ToneKey = "neg" | "neu" | "pos" | "none";
@@ -16,7 +18,8 @@ export const TONES: Record<ToneKey, Tone> = {
   neg: { key: "neg", label: "Neutral–negative", color: "var(--ns-neg)", desc: `Wording leans negative (score below −${cut}).` },
   neu: { key: "neu", label: "Neutral", color: "var(--ns-neu)", desc: `Factual or balanced wording (score −${cut} to +${cut}).` },
   pos: { key: "pos", label: "Neutral–positive", color: "var(--ns-pos)", desc: `Wording leans positive (score above +${cut}).` },
-  none: { key: "none", label: "Not scored", color: "var(--ns-tx3)", desc: "Routine filing, or not read yet." },
+  none: { key: "none", label: "Not scored", color: "var(--ns-tx3)",
+    desc: "No score, for a reason in the filing itself: a routine filing (a meeting schedule, an ESOP allotment, a certificate), only a subject line or a scanned PDF with no words to read, or a filing that arrived after the last reading." },
 };
 
 /** The order of every tone list, meter and summary. */
@@ -45,17 +48,18 @@ export function scoreToPercent(score: number | null | undefined): number {
 /** The gauge's three zones, sized to the cut-offs on the −1…+1 axis (37.5 / 25 / 37.5 % at ±0.25). */
 export const ZONES = [(1 - CUT) / 2 * 100, CUT * 100, (1 - CUT) / 2 * 100] as const;
 
-type Scored = { tone: ToneKey; score: number | null; routine: boolean };
+type Scored = { tone: ToneKey; score: number | null; routine: boolean; notScored?: NotScored | null };
 export function toneTooltip(it: Scored): string {
   const t = TONES[it.tone];
-  if (it.score === null) return it.routine ? "Routine filing: by nature it carries no news, so its wording is not scored." : "Not read yet: its wording has not been scored.";
+  if (it.score === null) return notScoredWhy(it.notScored, it.routine);
   return `${t.label} · score ${formatScore(it.score)} on −1 to +1. ${t.desc} Describes the wording, not the share.`;
 }
 
+/** The reader's line under the gauge: the band's meaning, or the real reason there is no score. */
 export function whyText(it: Scored): string {
   if (it.score !== null) return TONES[it.tone].desc;
-  return it.routine ? "Routine filings such as ESOP grants and allotments are not scored." : "This filing has not been read yet.";
+  return notScoredWhy(it.notScored, it.routine);
 }
 
-/** The line under the tone label in a feed row: the score, or why there is none. */
-export const scoreLine = (it: Pick<Scored, "score" | "routine">) => (it.score === null ? (it.routine ? "Routine" : "Not read") : formatScore(it.score));
+/** The line under the tone label in a feed row: the score, or the short reason there is none. */
+export const scoreLine = (it: Pick<Scored, "score" | "routine" | "notScored">) => (it.score === null ? notScoredShort(it.notScored, it.routine) : formatScore(it.score));

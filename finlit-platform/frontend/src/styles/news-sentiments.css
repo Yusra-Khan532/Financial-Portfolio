@@ -267,7 +267,9 @@
   border: 0; border-bottom: 1px solid var(--ns-line); transition: background-color var(--ns-ease);
 }
 .ns-root .ns-table :is(th, td) { text-align: left !important; }   /* the site centres every table cell with !important (finlit-premium.css); this table reads left */
-.ns-root .ns-table tbody tr { cursor: pointer; animation: ns-rise .35s ease both; }
+/* task #736: "backwards", not "both": a filled transform animation kept every row its own stacking context after it ended, so a row's tooltip
+   (z-index 45) was painted under the next row and cut off ("Not read yet: its wording has not"). Now a row is a plain row once it has risen in. */
+.ns-root .ns-table tbody tr { cursor: pointer; animation: ns-rise .35s ease backwards; }
 .ns-root .ns-table tbody tr:hover td { background: var(--ns-hover); }
 .ns-root .ns-table tbody tr:hover > td:first-child { box-shadow: none; }
 .ns-root .ns-table tbody tr.is-selected td { background: var(--ns-selected); }
