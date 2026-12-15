@@ -62,9 +62,9 @@ describe("task #716: the IPO dashboard's sheet is scoped to the IPO page", () =>
       .map((x) => `${f}:${x.line} ${x.rule} ${x.value}`));
     expect(found).toEqual([]);
   });
-  it("the pack's dark and light tokens follow the site's themes, dark also when no theme is set", () => {
-    expect(css).toMatch(/:root:not\(\[data-theme="light"\]\) \.ipd, :root\[data-theme="dark"\] \.ipd \{\s*--ipd-bg: #10251E;/);
-    expect(css).toMatch(/:root\[data-theme="light"\] \.ipd \{\s*--ipd-bg: #F3EFE4;/);
+  it("the pack's status colours follow the site's themes, dark also when no theme is set (task #733: the surfaces are the site's own tokens, ipo733.test.ts)", () => {
+    expect(css).toMatch(/:root:not\(\[data-theme="light"\]\) \.ipd, :root\[data-theme="dark"\] \.ipd \{\s*--ipd-pos: #39B77C;/);
+    expect(css).toMatch(/:root\[data-theme="light"\] \.ipd \{\s*--ipd-pos: #1C8152;/);
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.ipd \*, \.ipd \*::before, \.ipd \*::after \{ transition: none !important; animation: none !important; \}/);
   });
 });
