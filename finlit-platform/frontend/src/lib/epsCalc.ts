@@ -3,6 +3,8 @@
  *  Nothing here rounds: rounding (round2) is for display only, so a displayed price is never built from a displayed EPS.
  *  Every result is a scenario from the inputs given, not a forecast. */
 
+import { countC, grp } from "./calcFormat";
+
 export const MINUS = "−";
 export const LIMITS = { growthMin: -50, growthMax: 100, peMax: 200, yearsMin: 1, yearsMax: 30, peMin: 0,
   // task #630 (point 7): the largest figure each company field takes, so a result never runs past its card: profit and preference dividends in ₹ crore,
@@ -30,14 +32,19 @@ export function checkInputs(np: number, pd: number, sh: number, px: number, dilu
   return errs;
 }
 
-/** "1,23,456.5" or "₹ 2,000" -> number; empty or junk -> NaN. */
-export const parseNum = (s: string) => { const t = s.replace(/[,\s₹%x×]/g, ""); return t === "" || !/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t) ? NaN : Number(t); };
+/** "1,23,456.5" or "₹ 2,000" -> number; empty or junk -> NaN. Task #732 (QA Q11): scientific notation ("1e3") is junk too, so a stray "e" can never
+ *  change a figure 1,000 times without a word; Indian commas and the true minus sign "−" are read. */
+export const parseNum = (s: string) => { const t = s.replace(/[,\s₹%x×]/g, "").replace(/^[−–]/, "-"); return t === "" || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? NaN : Number(t); };
 
 /** Round half away from zero to 2 decimals, correcting binary noise (1.005 -> 1.01). */
 export const round2 = (x: number) => (Number.isFinite(x) ? Math.sign(x) * Math.round(Math.abs(x) * 100 * (1 + Number.EPSILON)) / 100 : x);
 export const fix2 = (x: number) => { const r = round2(x); return (Object.is(r, -0) ? 0 : r).toFixed(2); };
-/** Signed percent for display: "+17.49%", "−3.20%", "0.00%". */
-export const pctText = (x: number, signed = true) => { const r = round2(x); return (r > 0 && signed ? "+" : r < 0 ? MINUS : "") + Math.abs(r).toFixed(2) + "%"; };
+/** Signed percent for display: "+17.49%", "−3.20%", "0.00%", with en-IN grouping ("+1,234.50%"). Task #732 (QA Q03, Q08): a return above 1,000% is the
+ *  multiple the price grows by ("×7.16 crore"), never an unreadable "+715827882566.67%". */
+export const pctText = (x: number, signed = true) => {
+  if (x > 1000) return "×" + countC(1 + x / 100, 2);
+  const r = round2(x); return (r > 0 && signed ? "+" : r < 0 ? MINUS : "") + grp(r, 2) + "%";
+};
 
 /** EPS = (net profit − preference dividends) ÷ weighted average shares. Null when shares are not a positive number. */
 export function eps(netProfit: number, prefDividends: number, shares: number): number | null {
@@ -110,6 +117,16 @@ export function sensitivity(epsNow: number | null, price: number, growths: numbe
   return growths.map((g) => pes.map((p) => project(epsNow, price, { growth: g, targetPe: p }, years)));
 }
 /** `centre` plus steps either side, kept inside [lo, hi]; the centre is always the middle value that remains in range. */
+/** Task #732 (QA Q08): `count` values a `step` apart that always include `centre` and stay inside [lo, hi]: at a limit the window shifts inward (growth 100%
+ *  gives 88% to 100%, a P/E of 200x gives 180x to 200x) instead of shrinking to three rows. Falls back to around() when the range is too narrow. */
+export function aroundFit(centre: number, step: number, count: number, lo: number, hi: number): number[] {
+  const half = Math.floor(count / 2);
+  let k0 = -half;
+  while (k0 < 0 && centre + k0 * step < lo - 1e-9) k0++;
+  while (k0 > -(count - 1) && centre + (k0 + count - 1) * step > hi + 1e-9) k0--;
+  const out = Array.from({ length: count }, (_, i) => Math.round((centre + (k0 + i) * step) * 1e6) / 1e6);
+  return out.every((v) => v >= lo - 1e-9 && v <= hi + 1e-9) ? out : around(centre, step, count, lo, hi);
+}
 export function around(centre: number, step: number, count: number, lo: number, hi: number): number[] {
   const half = Math.floor(count / 2), out: number[] = [];
   for (let k = -half; k <= half; k++) { const v = Math.round((centre + k * step) * 1e6) / 1e6; if (v >= lo && v <= hi) out.push(v); }
