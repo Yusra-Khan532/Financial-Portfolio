@@ -386,6 +386,7 @@
   .ns-root .ns-help { grid-template-columns: minmax(0, 1fr); }
 }
 @container ns (max-width: 688px) {   /* the pack's ≤ 720 */
+  .ns-root .ns-reader__word { display: none; }   /* task #709 follow-up: "Reader · 2 of 60 loaded" was cut to "…LO…" beside Auto-play at 390 px */
   .ns-root h1.ui-title.ns-h1, :root main .ns-root h1.ui-title.ns-h1 { font-size: var(--fs-24); }
   .ns-root .ns-topbar { position: relative; top: auto; }
   .ns-root .ns-header { gap: var(--ns-s2); padding: 10px var(--ns-s3); }
