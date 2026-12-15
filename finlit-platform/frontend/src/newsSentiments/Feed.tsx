@@ -56,7 +56,7 @@ export function Feed({ groups, selectedId, onSelect, today, filtersOpen, onToggl
                       <tr key={it.id} className={sel ? "is-selected" : undefined} style={{ animationDelay: delay + "ms" }} onClick={() => onSelect(it.id)} tabIndex={0} aria-selected={sel}
                         data-id={it.id} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(it.id); } }}>
                         <td>
-                          <Tip content={toneTooltip(it)}><ToneLabel tone={it.tone} /></Tip>
+                          <Tip content={toneTooltip(it)} width={it.score === null ? 280 : undefined}><ToneLabel tone={it.tone} /></Tip>
                           <div className="ns-score ns-num">{scoreLine(it)}</div>
                         </td>
                         <td>
