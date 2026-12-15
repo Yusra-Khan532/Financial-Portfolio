@@ -99,8 +99,8 @@ describe("<PageFaqs />", () => {
   });
   it("the All FAQs hub lists every set grouped by section", () => {
     render(<MemoryRouter><FaqsPage /></MemoryRouter>);
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(29);   // tasks #439 and #474; task #660: the option chain's set (page off since #213) is not listed
-    expect(screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-controls"))).toHaveLength(225);   // task #722: the forecasting page 9 -> 10 (How is EPS worked out?); forecasting v2: the forecasting page 6 -> 9; task #656: + the fund page's 4 questions, under Mutual funds; task #660: - the option chain's 8
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(30);   // task #739: + the Mutual fund screener; tasks #439 and #474; task #660: the option chain's set (page off since #213) is not listed
+    expect(screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-controls"))).toHaveLength(237);   // task #739: + the Mutual fund screener's 12 questions; task #722: the forecasting page 9 -> 10 (How is EPS worked out?); forecasting v2: the forecasting page 6 -> 9; task #656: + the fund page's 4 questions, under Mutual funds; task #660: - the option chain's 8
     expect(screen.getByRole("heading", { level: 2, name: "Gold dashboards" })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 3, name: /Option chain/ })).toBeNull();   // task #660 (N-12)
     expect(document.body.textContent).not.toMatch(/option chain/i);
@@ -137,8 +137,8 @@ describe("FAQ upgrades", () => {
     const box = screen.getByRole("searchbox");
     fireEvent.change(box, { target: { value: "sector" } });
     const n = screen.getAllByRole("button").filter((b) => b.hasAttribute("aria-controls")).length;
-    expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(225);
-    expect(screen.getByRole("status").textContent).toBe(`${n} of 225 questions match`);
+    expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(237);
+    expect(screen.getByRole("status").textContent).toBe(`${n} of 237 questions match`);
     fireEvent.change(box, { target: { value: "zzzqqq" } });
     expect(screen.getByRole("status").textContent).toContain("No question matches");
     cleanup();
