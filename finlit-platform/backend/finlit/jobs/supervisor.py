@@ -90,6 +90,7 @@ class Running:
     term_at: Optional[float] = None
     kill_cause: Optional[str] = None
     oom_at_start: Optional[int] = None     # the container's OOM-kill counter when the job started (resources.oom_kills)
+    cpu_s: Optional[float] = None          # task #743 (15 Dec 2026): CPU seconds of the job's process(es) at the last sample (runner.Handle.cpu_s)
 
 
 @dataclass
@@ -600,12 +601,27 @@ class Supervisor:
             rss = r.handle.rss_mb()
             if rss:
                 r.peak_mb = max(r.peak_mb, rss)
+            self._sample_cpu(r)
             if rc is None:
                 self._watchdog(r, now)
                 continue
             await self._finished(r, rc, now)
             any_done = True
         return any_done
+
+    @staticmethod
+    def _sample_cpu(r: Running) -> Optional[float]:
+        """task #743 (15 Dec 2026): read the job's CPU seconds beside its memory. A handle without cpu_s() (an older shape, a test fake) or a failed
+        read leaves the last value as it was; measuring never changes what happens to the job."""
+        fn = getattr(r.handle, "cpu_s", None)
+        if callable(fn):
+            try:
+                v = fn()
+            except Exception:   # nosec B110 - a measurement only
+                v = None
+            if isinstance(v, (int, float)):
+                r.cpu_s = max(r.cpu_s or 0.0, float(v))
+        return r.cpu_s
 
     def _watchdog(self, r: Running, now: datetime) -> None:
         if r.term_at is not None:
@@ -663,6 +679,8 @@ class Supervisor:
             counts["steps"] = failed_steps(detail)
         if r.peak_mb:
             counts["peakMb"] = r.peak_mb
+        if r.cpu_s is not None:      # task #743 (15 Dec 2026): CPU seconds of the run (user + system), read like the peak memory
+            counts["cpuS"] = round(r.cpu_s, 1)
         if status in ("failed", "killed", "timeout") and "cause" not in counts:
             counts["cause"] = cause_of(status, reason, counts)
         st = (await self.state.load_all()).get(r.job.name) or JobState(job=r.job.name, first_seen_at=now)
@@ -901,8 +919,11 @@ class Supervisor:
             r = self.running.pop(name)
             if r.handle.poll() is None:
                 r.handle.kill()
+            stop_counts: Dict[str, Any] = {"cause": "supervisor-stop"}
+            if self._sample_cpu(r) is not None:     # task #743 (15 Dec 2026): the CPU it used until the stop
+                stop_counts["cpuS"] = round(r.cpu_s, 1)
             try:
-                await self.state.finish_run(r.run_id, now, "killed", STOP_TEXT, None, (now - r.started).total_seconds(), r.peak_mb or None, {"cause": "supervisor-stop"})
+                await self.state.finish_run(r.run_id, now, "killed", STOP_TEXT, None, (now - r.started).total_seconds(), r.peak_mb or None, stop_counts)
                 st = (await self.state.load_all()).get(name)
                 if st:
                     st.running, st.last_status, st.retry_at, st.state = False, "killed", now + timedelta(minutes=1), "waiting"
