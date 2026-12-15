@@ -168,6 +168,12 @@
 .ipd .ipd-sel { height: 38px; border-radius: var(--r-ctl); border: 1px solid var(--ipd-line2); background-color: var(--ipd-panel); color: var(--ipd-tx); font-family: inherit; font-weight: 600; padding: 0 32px 0 12px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--ipd-t); background-image: linear-gradient(45deg, transparent 50%, var(--ipd-tx2) 50%), linear-gradient(135deg, var(--ipd-tx2) 50%, transparent 50%); background-position: calc(100% - 16px) 16px, calc(100% - 11px) 16px; background-size: 5px 5px; background-repeat: no-repeat; min-height: 0; box-shadow: none; }
 .ipd .ipd-sel:hover { border-color: var(--ipd-acc); }
 .ipd .ipd-sel:focus { border-color: var(--ipd-acc); outline: none; }
+/* the site paints every dark-theme field s2 with its own field line (:root:not([data-theme="light"]) select / input:not(...)), which outranks the rules
+   above: the drop-downs and the search keep the /funds field look (s1, the control line, the action green on hover and focus), as measured on /funds */
+.ipd .ipd-flt__sel > .ipd-sel { background-color: var(--ipd-panel); border-color: var(--ipd-line2); }
+.ipd .ipd-flt__sel > .ipd-sel:hover, .ipd .ipd-flt__sel > .ipd-sel:focus { border-color: var(--ipd-acc); }
+.ipd #ipd-q { background-color: var(--ipd-panel); border-color: var(--ipd-line2); }
+.ipd #ipd-q:hover, .ipd #ipd-q:focus { border-color: var(--ipd-acc); }
 .ipd .ipd-meta { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; font-size: var(--fs-13); color: var(--ipd-tx2); }
 .ipd .ipd-meta__item, .ipd .ipd-meta__lnk, .ipd .ipd-help { display: inline-flex; align-items: center; gap: 6px; }
 .ipd .ipd-meta .ipd-meta__lnk { color: var(--ipd-tx2); font-size: var(--fs-13); font-weight: 500; }

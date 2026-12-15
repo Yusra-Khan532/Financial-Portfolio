@@ -54,6 +54,10 @@ describe("task #733: the IPO page reads the /funds design values", () => {
     expect(rule(css, ".ipd .ipd-qc.is-on")).toMatch(/background: var\(--ipd-acc\)/);
     expect(sheet("styles/funds656.css")).toMatch(/\.mf-freq-b\[aria-pressed="true"\] \{ background: var\(--btn-bg\)/);
   });
+  it("the search and drop-downs keep the /funds field look over the site's global dark field rule (s2 with the field line)", () => {
+    expect(rule(css, ".ipd .ipd-flt__sel > .ipd-sel")).toContain("background-color: var(--ipd-panel); border-color: var(--ipd-line2);");
+    expect(rule(css, ".ipd #ipd-q")).toContain("background-color: var(--ipd-panel); border-color: var(--ipd-line2);");
+  });
   it("type: the /funds title (serif 32/500), section titles (serif, the h2 size), labels (12px capitals), figures (14/600, the bidding figure 20/700)", () => {
     expect(rule(css, ".ipd .ipd-h1")).toMatch(/font-family: var\(--font-serif\); font-size: var\(--fs-32\); font-weight: 500/);
     expect(rule(css, ".ipd .ipd-h2")).toMatch(/font-family: var\(--font-serif\); font-size: var\(--ui-fs-h2\); font-weight: 500/);
