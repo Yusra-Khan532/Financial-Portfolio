@@ -331,11 +331,14 @@ CLASSIFICATION_VERSION = 3
 # non-financial company, low-debt ones included (owner, task #199).
 # 3.6.21: a recently listed company's missing quarters no longer empty its P/E (the latest full year's EPS stands in), its margin change is measured
 # on full years and its largest fall since listing (owner Pranjal, task #318). The NOT RATED reports are rebuilt first (_pending).
-REQUIRED_MODEL_VERSION = "3.6.21"
+# 3.6.22: own P/E and P/B history completed from the model's own prices and results where the provider's ratio rows are short (a renamed company:
+# LTM Ltd had 3 of 8 quarter-ends), and an implausible reported sector/industry benchmark is set aside for the peer median (LTM: Upstox's 1.41x
+# sector P/E; its peers' median is 22.8x) (owner, 15 December 2026). Every stored report is rebuilt; 3.6.21 ones stay on screen meanwhile.
+REQUIRED_MODEL_VERSION = "3.6.22"
 # Reports of these older versions stay ON SCREEN (with their date) while they are rebuilt, instead of being hidden: a hidden report makes every page
 # open wait for a live calculation (as after 3.6.16-3.6.18). They are still out of date everywhere else (stale_model): a calculation never reuses
 # one, opening one rebuilds it in the background, and the nightly job rebuilds them. Older versions than these stay hidden.
-SHOWN_WHILE_REBUILDING = ("3.6.18", "3.6.19", "3.6.20")
+SHOWN_WHILE_REBUILDING = ("3.6.18", "3.6.19", "3.6.20", "3.6.21")
 CLASSIFICATION_MARK = "model group"      # in the rating's alerts of a report withheld by the classification check, before and after the fix
 # Mirrors REVENUE_VERSION in site-api/backend/premium_model_config.py (a test keeps them equal). Version 2 (17 November 2026): insurers' revenue
 # (premium earned) is read, and a company with no consolidated statements uses its standalone ones. Only the reports that can change are rebuilt

@@ -13,11 +13,13 @@ try:
     from .premium_classification import resolve_group, profile_from, label_text, unmapped_reason, CLASSIFICATION_VERSION
     from .financial_fields import INTEREST_COST_FIELDS
     from .premium_model_config import QUARTERS_STORED, CAGR_MAX_YEARS, REVENUE_VERSION, SHORT_FALL_MIN_SESSIONS
+    from . import premium_history
 except ImportError:
     from financial_records import CR, num, items, first, field_date
     from premium_classification import resolve_group, profile_from, label_text, unmapped_reason, CLASSIFICATION_VERSION
     from financial_fields import INTEREST_COST_FIELDS
     from premium_model_config import QUARTERS_STORED, CAGR_MAX_YEARS, REVENUE_VERSION, SHORT_FALL_MIN_SESSIONS
+    import premium_history
 
 
 PROFIT_FIELDS = ("profitAttributableToOwnersOfParent", "profitOrLossAttributableToOwners", "profitLossAttributableToOwnersOfParent", "profitOrLossAttributableToOwnersOfParent",
@@ -375,6 +377,21 @@ def adapt_inputs(raw, symbol, as_of, statement_type):
     last60 = prices[-60:]
     d["trading_value_cr"] = statistics.mean(close * volume for _, close, volume in last60) / CR if len(last60) == 60 and all(close is not None and volume is not None and volume >= 0 for _, close, volume in last60) else None
     ratios = [row for row in items(raw.get("ratios"), "price_ratios", "data") if field_date(row) and 0 <= (as_of - field_date(row)).days <= 366 * 5]
+    # 3.6.22 (owner, 15 December 2026; LTM Ltd): the provider's ratio rows under the current symbol can be short (a renamed company: 3 of the 8
+    # quarter-ends), so the dates they leave empty are rebuilt from the model's own closing prices and results (premium_history), never replacing
+    # a provider figure, and only when they pass the split guard and the cross-check against the provider's own figures.
+    hist_prices = [row for row in prices if row[1] is not None]
+    longer = []
+    for row in items(raw.get("historyPrices"), "price", "quotes", "data"):   # 3.6.22: a longer series for this history only (server._history_prices)
+        day, close = field_date(row), first(row, "close_price", "close", "adjClose")
+        if day and day <= as_of and close is not None and close > 0:
+            longer.append((day, close, None))
+    if longer and (not hist_prices or min(longer)[0] < hist_prices[0][0]):
+        hist_prices = sorted({day: (day, close, vol) for day, close, vol in longer}.values())
+    rebuilt = {"pe": premium_history.quarter_pe([(day, eps(row), profit(row)) for day, row in q.items()], hist_prices, as_of),
+               "pb": premium_history.half_year_pb([(day, net_worth(row, "own_history_equity")) for day, row in b.items()],
+                                                  [(day, eps(row), profit(row)) for day, row in a.items()], hist_prices, as_of)}
+    provenance.pop("own_history_equity", None)
     for key, divisor in (("pe", 3), ("pb", 6)):
         buckets = {}
         for row in sorted(ratios, key=field_date):
@@ -385,13 +402,18 @@ def adapt_inputs(raw, symbol, as_of, statement_type):
             if period_end > as_of or (period_end - day).days > 10: continue
             value = first(row, key)
             if value is not None: buckets[(day.year, end_month)] = value
-        positive = [value for value in buckets.values() if value > 0]
+        provider_positive = {k: v for k, v in buckets.items() if v > 0}
+        merged, rebuild = premium_history.complete(provider_positive, rebuilt[key]) if len(provider_positive) < 8 else (provider_positive, None)
+        positive = list(merged.values())
         d[f"own_5y_median_{key}"] = statistics.median(positive) if len(positive) >= 8 else None
         d.setdefault("benchmark_details", {})[f"own_5y_median_{key}"] = {
             "provider": "FinEdge", "scope": "own history", "method": "historical median",
             "positiveCount": len(positive), "minimumCount": 8,
             "value": d[f"own_5y_median_{key}"], "statementBasis": statement_type,
-            "asOf": as_of.isoformat()}
+            "asOf": as_of.isoformat(),
+            **({"providerCount": rebuild["providerCount"], "rebuiltCount": rebuild["rebuiltCount"], "rebuildCheck": rebuild["check"],
+                **({"rebuildCheckRatio": rebuild["checkRatio"]} if "checkRatio" in rebuild else {}),
+                "periods": sorted(f"{y}-{m:02d}" for y, m in merged)} if rebuild else {})}
     if group in ("BANK", "NBFC") and not any(v is not None for v in d["sales_q"]): warnings.append("Net interest income could not be derived; interest earned was not substituted.")
     warnings.extend(["Group fill values use the supplied October 2026 snapshot, not refreshed market medians.", "Historical filing availability and corporate-action alignment require point-in-time validation; this is a current assessment, not a historical backtest."])
     if quote_date:
