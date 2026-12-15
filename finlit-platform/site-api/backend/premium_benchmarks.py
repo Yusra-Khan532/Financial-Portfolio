@@ -10,12 +10,12 @@ try:
     from .financial_records import num, items, first, field_date
     from .premium_provider import provider_get, PROVIDER_SLOT_COUNT
     from .premium_data import adapt_inputs
-    from .benchmark_resolution import select_reported_benchmarks
+    from .benchmark_resolution import select_reported_benchmarks, screen_reported
 except ImportError:
     from financial_records import num, items, first, field_date
     from premium_provider import provider_get, PROVIDER_SLOT_COUNT
     from premium_data import adapt_inputs
-    from benchmark_resolution import select_reported_benchmarks
+    from benchmark_resolution import select_reported_benchmarks, screen_reported
 
 NO_OBSERVATION = {"none": True}   # kept in place of a peer the provider answered for but gave nothing usable (so it is not asked again the same day)
 PEER_UNIVERSE_LIMIT = 500   # an industry list longer than this is not looked up peer by peer on demand (the finance industry lists ~580 companies)
@@ -251,13 +251,15 @@ def finlit_fallbacks(items_, as_of):
     return out
 
 
-def resolve_report_benchmarks(get, raw, statement_type, as_of, group, price_as_of=None, observations=None, symbol=None, fallback=None):
+def resolve_report_benchmarks(get, raw, statement_type, as_of, group, price_as_of=None, observations=None, symbol=None, fallback=None, company=None):
     """Select reported comparisons first, calculating only unresolved peer metrics. `fallback` (FinLit's own industry medians) fills a P/E or P/B
     comparison only when FinEdge, Upstox and the FinEdge peer median (industry list, or close peers when that list is too long) all left it empty."""
     # Match benchmark observations to the report price date, not a later market close.
     try: benchmark_date = date.fromisoformat(price_as_of or as_of.isoformat())
     except ValueError: benchmark_date = as_of
     reported, reported_meta = select_reported_benchmarks(raw.get("benchmarkObservations", []))
+    # 3.6.22: an implausible reported benchmark is set aside, so the calculated peer median (or FinLit's own median) is looked up in its place
+    reported, reported_meta, set_aside = screen_reported(reported, reported_meta, company)
     wanted = [key for key in ("pe", "pb") if "industry_median_" + key not in reported]
     if group in ("HEAVY", "UTILITY") and "industry_median_ev_ebitda" not in reported:
         wanted.append("ev_ebitda")
@@ -277,6 +279,10 @@ def resolve_report_benchmarks(get, raw, statement_type, as_of, group, price_as_o
                     "peerSet": "none", "industryUniverseCount": industry_count, "statementBasis": statement_type, "asOf": as_of.isoformat()})
     benchmarks.update(reported)
     benchmark_meta.setdefault("metrics", {}).update(reported_meta)
+    for target, info in set_aside.items():
+        benchmark_meta["metrics"].setdefault(target, {"value": None, "provider": info["provider"], "scope": info["scope"], "method": "set aside",
+                                                      "statementBasis": statement_type, "asOf": as_of.isoformat()})
+        benchmark_meta["metrics"][target]["setAside"] = info
     for key, info in finlit_fallbacks(fallback, as_of).items():
         target = "industry_median_" + key
         if target not in benchmarks:
