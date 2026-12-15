@@ -20,12 +20,17 @@ light tokens on the site's themes; `pages/Outlook.tsx` only re-exports it). The 
 intro (the same search, quick picks and Last searched as the earlier picker). Every figure is the site's own: the pack's demo model (its `model.js`) is
 not used.
 - Estimate with: **Our statistical model** = the tested estimate of `GET /api/forecast` (revenue: the median of drift, damped trend and Theta; net
-  profit: the latest year held flat; EPS: that profit / the latest diluted share count), with its measured 80% range where there is one (`?model=stat`
+  profit: each year's revenue estimate x the company's median net margin of its latest 3 reported years, since 15 Dec 2026, known issue "cz"; before,
+  the latest year held flat; EPS: that profit / the latest diluted share count), with its measured 80% range where there is one (`?model=stat`
   opens it, the default); **All five methods, side by side** = the four tested yearly methods (`methods` in the API) and the FinLit growth model (this
   API, `POST /api/outlook`, the horizon's weights: 1 year short, 2-3 mid, 4-5 long); **Your assumptions** = revenue growth, net margin and the change
   in diluted shares typed by the reader (Lower / Middle / Higher start from the tested first year and the company's 3-year share change; Lower and
   Higher move growth by 5 points and the margin by -2 / +1 point, as the scenario planner's cases), worked line by line from the latest reported year,
   with no range.
+- Editing a parameter shows its effect at once (the owner's decision of 15 Dec 2026, known issue "cz"): the side column also shows the "Your
+  assumptions" boxes under "How the estimate is built" in the other two modes, and typing in one or picking Lower / Middle / Higher switches
+  "Estimate with" to Your assumptions; a typed rate in the FinLit growth model's table switches Our statistical model (or Your assumptions) to All five
+  methods, where that model's line is drawn. Each switch shows a short note above the tiles ("... Switch back with 'Estimate with'.").
 - Up to year 1-5 (FY spans from the company's year-end month), Show revenue / net profit / EPS, Play the years (900 ms a step), the three tiles, the
   chart (the site's range rules: axis from the figures, a range past it clipped and named, the band stops at the first estimate without a range, the
   reason under the chart), How the estimate is built (each method's estimate and its difference from ours), Year to year, Guess the EPS (options a
@@ -76,7 +81,7 @@ Data: `GET /api/forecast/{symbol}` (contract: [forecast/API.md](forecast/API.md)
   later results"; the divider, tooltip with estimate and range, arrow keys, "Show as table", CSV.
 - A point without a range (too wide to be useful, before the first accuracy run, an estimate of zero or below...) shows its `rangeReason` in the
   tooltip, the table and a line under the chart; the band stops at the last point with a range. A range marked `scaled` carries a small "scaled" tag.
-- Details tab: the API's `note` first (e.g. profit held flat), then estimate / range / "range checked on later results" per period, "How accurate has this
+- Details tab: the API's `note` first (e.g. how yearly profit is made), then estimate / range / "range checked on later results" per period, "How accurate has this
   been": the `rangeWindow` sentence, one short line per horizon from `accuracy` ("One year ahead: in past tests on 239 estimates from 82 large companies,
   half were within 6.5% of the reported figure and 79.3% fell inside the range."), the 80% target, the `spread` sentence and `sizeNote`; then the
   `modelLabel`, `method` and `basis`, and the disclaimer. Every `available: false` shows its `reason`.

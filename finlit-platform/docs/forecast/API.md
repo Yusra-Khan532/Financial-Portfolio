@@ -13,8 +13,28 @@ migration `246_forecast_calibration.sql`, tests `tests/test_forecast_api.py` and
   If the table is empty (first deploy, before the first run), estimates are served WITHOUT ranges and say why
   ("The range appears after tonight's accuracy test has run.").
 - Models (from docs/forecast/TEST.md, RECOMMENDATION): revenue annual and quarterly = `combination` (annual: median of drift, damped trend and Theta;
-  quarterly: median of damped trend, Theta and seasonal naive x growth); profit annual = `naive` (latest year held flat, saying that in past tests no
-  statistical model came closer); profit quarterly = `theta_nsa` (Theta without the quarterly pattern). Prophet is not used.
+  quarterly: median of damped trend, Theta and seasonal naive x growth); profit annual = `rev_margin` (since 15 Dec 2026, known issue "cz"; until then
+  `naive`, the latest year held flat, which gave every company 0% profit and EPS growth: see "Yearly net profit" below); profit quarterly = `theta_nsa`
+  (Theta without the quarterly pattern; it already moves quarter by quarter, so it is unchanged). Prophet is not used.
+
+## Yearly net profit: revenue estimate x recent net margin (known issue "cz", the owner's decision of 15 Dec 2026)
+- The team saw the same profit and EPS for every year ahead, with 0% growth, for every company: the shown model was the latest year held flat.
+  Now net profit k years ahead = the company's revenue estimate k years ahead (the shown revenue combination, the same figures as the revenue block)
+  x its recent net margin. EPS follows it (profit / the latest diluted share count, as before), so both move by company and by year.
+- The margin is the MEDIAN of net profit / revenue over the latest 3 reported years with both figures (revenue above zero), the page's own profit basis
+  (net profit without one-off items). Why the median of 3: one year alone carries that year's swings (a price cycle, a tax credit not marked
+  exceptional) and older years describe an older business mix; three years is the span of the card's middle growth rate, and the median ignores one
+  unusual year among them. With fewer such years the median is of those (the method says so).
+- A loss year stays in the three: when the latest margin is zero or below but the median is above zero, the median is used (the method says so). When
+  the median itself is zero or below, when there is no revenue estimate (fewer than 4 revenue years in a row, the latest revenue not stored), or when
+  no margin can be worked out, the estimate holds the latest year flat and says why (`heldFlat`, the note and the method).
+- Banks and lenders: revenue is total income (interest and other income), so the margin is net profit as a share of total income, the same figure
+  the revenue estimate is made of (the method says so).
+- One rule for the page and the test: `backtest.profit_from_revenue` (the revenue window ends at the same year as the profit years, no later figure).
+  The nightly walk-forward test (`accuracy.models_for`: `naive` and `rev_margin`) scores it at every past origin against the latest year held flat at
+  the same origin (`beats_naive_pct`), and the ranges come from its own misses, by the same rules as every other model.
+- Measured: the job's test step on 1,150 companies built from the five saved public companies took 4.2 s before and 6.1 s after (local, 15 Dec 2026),
+  within its 15-minute limit.
 - Series: revenue is the reported revenue line; for a bank or lender (the stored summary's `dataQuality.isBank`, as on the Outlook page) it is total
   income wherever total income is stored, and for any company whose revenue line is missing. Profit is net profit without one-off items (the Outlook
   page's rule). The job and the API build the series with the same function (`backtest.from_financials`), so the ranges describe what is shown.
@@ -48,14 +68,17 @@ migration `246_forecast_calibration.sql`, tests `tests/test_forecast_api.py` and
   reappear further ahead.
 - No range for an estimate of zero or below, and none while even the 'All' row has fewer than 50 past tests (a new database; the reason gives the count).
 
-## Table `forecast_calibration` (migration 246)
+## Table `forecast_calibration` (migrations 246, 248)
 `(kind, freq, h, size)` primary key; `size` is `Large | Mid | Small | All` (about 72 rows). `q_lo`, `q_hi` (log-ratio percentiles), `level` (the
 pair's width: 80, 85 or 90), `n` (log-ratios behind them), `coverage` (held-out %, null when not checkable or fewer than 30 later rows in the group),
 `mdape`, `beats_naive_pct` (null for the flat estimate itself), `range_checked`, `companies` (companies with at least one scored forecast in the group;
 the profit note's N), `window_from` / `window_to` (the outcome years, e.g. FY24 / FY26), `scaled_from` (the horizon a too-thin horizon's range was
 widened from), `method` (`pooled` | `scaled`: whether q_lo and q_hi are percentiles of the log-ratio or of the scaled score), `spread_floor` and
-`spread_typical` (the floor and the median spread of the kind and frequency, which the API uses with a company's own spread), `computed_at`. Every
-figure in a row describes the window only.
+`spread_typical` (the floor and the median spread of the kind and frequency, which the API uses with a company's own spread), `model` (migration 248,
+15 Dec 2026: the model the row measures; null on rows stored before it, which are of the models shown then, `accuracy.LEGACY_SHOWN`), `computed_at`.
+Every figure in a row describes the window only. The API uses only the rows of the models it shows now (`accuracy.current`): after the change of
+yearly profit, its points say "The range appears after tonight's accuracy test has run." until the first nightly run, while revenue and quarterly
+profit keep their ranges.
 
 ## Endpoint
 `GET /api/forecast/{symbol}?statement=consolidated|standalone` (default: consolidated, else standalone, as `/api/outlook`).
@@ -86,7 +109,8 @@ Same plan gate as `POST /api/outlook/{symbol}` (the dependency `gold_ctx`: Plati
         "accuracy": [{"h": 1, "n": 239, "companies": 82, "sizeUsed": "Large", "method": "scaled",
                       "window": {"from": "FY24", "to": "FY26"}, "scaledFrom": null, "mdape": 6.54, "coverage": 79.27, "beatsNaivePct": 70.71,
                       "rangeChecked": true, "reason": null}],              // measured, per horizon, from the row the range used
-        "note": null                                          // the flat-profit sentence; the lender sentence for a lender's revenue
+        "note": null,                                         // the yearly profit sentence; the lender sentence for a lender's revenue
+        "heldFlat": null                                      // yearly profit only: why the estimate holds the latest year flat, else null
       },
       "quarterly": { "...": "same shape, periods like 'Dec 2026', h = 1..4" }
     },
@@ -105,16 +129,23 @@ Task #722 (the Forecast studio, 14 Dec 2026) added, without changing anything ab
   latest diluted share count (lo / hi too; percentiles, rangeMethod, rangeChecked and rangeReason copied), `accuracy` and `rangeWindow` are profit's,
   `note` says how it is made. No estimate without a profit estimate or a share count, with the reason. `quarterly` is `available: false` (EPS by year only).
 - `fyEndMonth`: the month the financial year ends (3 = March), from the latest yearly period end.
-- The Redis key moved to `forecast2:` so no answer of the old shape is served after the deploy.
+- The Redis key moved to `forecast2:` so no answer of the old shape is served after the deploy (and to `forecast3:` on 15 Dec 2026, when yearly profit
+  became revenue estimate x recent net margin, so no answer with the old flat profit is served).
+- Since 15 Dec 2026 (known issue "cz") yearly profit's `methods` also has `rev_margin` ("Revenue estimate x recent net margin", the shown estimate,
+  `inEstimate: true`; with `values: null` and the reason where the company's estimate holds the latest year flat, `naive` then being `inEstimate`).
+  `naive` stays as a method beside it. The profit `check` uses the revenue up to the same year only.
 
 Every missing figure says why in plain English: `reason` when a block has no estimate (too few years or quarters reported one after another, the latest
 period not stored, no quarterly results stored, a lender whose total income is not stored); `rangeReason` on a point without a range (before the first
 run; an estimate of zero or below; the latest year a loss, held flat; fewer than 50 past tests; a range too wide to be useful) or with a range never
 checked on later results; `reason` on an accuracy entry
-for each null in it. Numbers are rupees crore, rounded to 2 decimals. Profit, annual `note`: "In past tests on N companies, no statistical model came
-closer than holding the latest year's profit flat, so this estimate holds it flat; the range shows how far profit moved in those tests." (N =
-`companies` of the profit, annual, 1-year, All row; before the first run the sentence ends "...holds it flat. The range appears after tonight's
-accuracy test has run.").
+for each null in it. Numbers are rupees crore, rounded to 2 decimals. Profit, annual `note`: "Net profit for each year ahead is that year's revenue
+estimate times the company's median net margin over its latest 3 reported years, so it moves with revenue year by year. In past tests on N companies,
+one year ahead, it came closer than holding the latest year's profit flat in B% of estimates; the range shows how far such estimates missed." (N =
+`companies` and B = `beats_naive_pct` of the profit, annual, 1-year, All row of `rev_margin`). Before the nightly test has scored it the note claims no
+result: "...year by year. The nightly accuracy test compares it with holding the latest year's profit flat; until it has run on this estimate, no
+accuracy figures are shown. The range appears after tonight's accuracy test has run." Where the company's estimate holds the latest year flat, the
+note starts "For this company the estimate holds the latest year's profit flat, because ...".
 
 Changes from the first draft of this contract, and why: `rangeLevel` is the 80% target, and each point carries its own `percentiles` (the pair
 differs by horizon, so one block-level figure could not describe it); points also carry `h` and `rangeReason`; blocks carry `basis`; accuracy

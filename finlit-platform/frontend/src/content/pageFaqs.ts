@@ -329,7 +329,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Which estimation models can I choose?",
-    "a": "Our statistical model: the tested estimate, from standard time-series methods tested on the past results of listed companies, each estimate with a range where one was useful. All five methods, side by side: each method's own line, including the FinLit growth model with its weights. Your assumptions: type revenue growth, the net profit margin and the change in the share count yourself, or start from the Lower, Middle or Higher case."
+    "a": "Our statistical model: the tested estimate, from standard time-series methods tested on the past results of listed companies, each estimate with a range where one was useful. All five methods, side by side: each method's own line, including the FinLit growth model with its weights. Your assumptions: type revenue growth, the net profit margin and the change in the share count yourself, or start from the Lower, Middle or Higher case. Typing one of these numbers, or picking a case, switches the page to Your assumptions."
    },
    {
     "q": "How is the FinLit growth model built?",
@@ -344,8 +344,8 @@ export const PAGE_FAQS: PageFaq[] = [
     "a": "How far estimates like this one missed in those tests: it is set so that about 80% of later results fell inside it. For a steady company it is scaled to how much its own figures have moved. Where past estimates missed by too much for a useful range, no range is shown and the page says why."
    },
    {
-    "q": "Why is the profit estimate sometimes held flat?",
-    "a": "In the tests no method came reliably closer a year ahead than holding the latest year's profit flat, so the statistical estimate does that and says so. EPS follows it. The range shows how far profit moved in those tests."
+    "q": "How is the net profit estimate worked out?",
+    "a": "Each year's revenue estimate times the company's own net margin: the median of net profit (without one-off items) as a share of revenue over its latest three reported years, so profit and EPS move with revenue, year by year and company by company. For a bank or lender, revenue is its total income. Where there is no revenue estimate, or that median margin is zero or below, the estimate holds the latest year's profit flat and says why. Each night the accuracy test compares it with holding the latest year's profit flat; the range shows how far such estimates missed."
    },
    {
     "q": "How is EPS worked out?",

@@ -41,8 +41,10 @@ def test_eps_estimate_is_the_profit_estimate_divided_by_the_latest_diluted_share
         else:
             assert ep["lo"] == pytest.approx(pp["lo"] / 1.25, abs=0.01) and ep["hi"] == pytest.approx(pp["hi"] / 1.25, abs=0.01)
             assert ep["percentiles"] == pp["percentiles"] and ep["rangeChecked"] == pp["rangeChecked"]
-    assert e["points"][0]["value"] == 12.0                       # profit 15 held flat / 1.25 crore shares
-    assert "FY24's diluted share count (1.25 crore shares)" in e["note"] and "held flat, so EPS is too" in e["note"]
+    assert e["points"][0]["value"] == 13.53                      # profit 176.82 x 14/146.41 = 16.91 / 1.25 crore shares (known issue "cz")
+    assert [x["value"] for x in e["points"]] == sorted(x["value"] for x in e["points"])          # it rises with revenue, year by year
+    assert "FY24's diluted share count (1.25 crore shares)" in e["note"] and "held flat, so EPS is too" not in e["note"]
+    assert e["model"] == "rev_margin" and e["method"].startswith("Net profit: Each year's revenue estimate times")
     assert e["rangeWindow"] == p["rangeWindow"] and e["accuracy"] == p["accuracy"]
 
 
@@ -72,14 +74,16 @@ def test_each_tested_method_gives_its_own_estimate_and_the_shown_one_is_made_of_
     ra, pa = r["kinds"]["revenue"]["annual"], r["kinds"]["profit"]["annual"]
     assert [m["key"] for m in ra["methods"]] == ["naive", "drift", "damped_trend", "theta"]
     assert [m["inEstimate"] for m in ra["methods"]] == [False, True, True, True]
-    assert [m["inEstimate"] for m in pa["methods"]] == [True, False, False, False]
+    assert [m["key"] for m in pa["methods"]] == ["naive", "drift", "damped_trend", "theta", "rev_margin"]    # the held-flat line stays beside it
+    assert [m["inEstimate"] for m in pa["methods"]] == [False, False, False, False, True]
+    assert pa["methods"][4]["label"] == "Revenue estimate x recent net margin" and pa["methods"][0]["values"] == [15.0] * 5
     vals = [x / 1 for x in sections()["financials"]["yearly"]["pl"]["rows"]["revenue"]]
     for m in ra["methods"]:
         assert m["values"] == pytest.approx([round(v, 2) for v in M.run_model(m["key"], vals, 5).values], abs=0.01) and m["reason"] is None
     for h in range(5):   # revenue's estimate is the median of its members, year by year
         members = sorted(m["values"][h] for m in ra["methods"] if m["inEstimate"])
         assert ra["points"][h]["value"] == pytest.approx(members[1], abs=0.02)
-    assert pa["methods"][0]["values"] == [p["value"] for p in pa["points"]]       # profit: the latest year held flat
+    assert pa["methods"][4]["values"] == [p["value"] for p in pa["points"]]       # profit: revenue estimate x recent net margin
     e = r["eps"]["annual"]
     assert e["methods"][1]["values"][0] == pytest.approx(pa["methods"][1]["values"][0] / 1.25, abs=0.01)
 
@@ -100,7 +104,10 @@ def test_this_companys_own_check_estimates_the_latest_two_years_from_the_years_b
         assert c["estimate"] == pytest.approx(est, abs=0.01) and c["reported"] == pytest.approx(rev[cut], abs=0.01)
         assert c["missPct"] == pytest.approx((est - rev[cut]) / rev[cut] * 100, abs=0.01) and c["reason"] is None
     pc = build()["kinds"]["profit"]["annual"]["check"]
-    assert pc[0]["period"] == "FY23" and pc[0]["estimate"] == 13.0 and pc[0]["missPct"] == pytest.approx((13 - 14) / 14 * 100, abs=0.01)
+    # FY23 from FY19..FY22 only: the revenue estimate from FY19..FY22's revenue x the median of FY20..FY22's margins (11/110, 12/121, 13/133.1)
+    est = A.estimate("revenue", "annual", rev[:4], 1).values[0] * 12 / 121
+    assert pc[0]["period"] == "FY23" and pc[0]["estimate"] == pytest.approx(est, abs=0.01) and pc[0]["reported"] == 14.0
+    assert pc[0]["missPct"] == pytest.approx((est - 14) / 14 * 100, abs=0.01)
 
 
 def test_the_check_says_why_when_too_few_years_come_before():
@@ -120,4 +127,4 @@ def test_financial_year_end_month_and_the_words_describe_never_advise():
 
 def test_the_cache_key_moved_to_the_new_answer_shape():
     src = open(SV.__file__.replace("service.py", "router.py")).read()
-    assert 'f"forecast2:{sym}' in src and "forecast1:" not in src
+    assert 'f"forecast3:{sym}' in src and "forecast2:{sym}" not in src and "forecast1:" not in src

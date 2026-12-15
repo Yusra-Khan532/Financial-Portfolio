@@ -14,7 +14,9 @@ export type Row = {
   revWhy: string | null; npWhy: string | null; epsWhy: string | null;
   revChecked: boolean; npChecked: boolean; epsChecked: boolean;
 };
-export type MethodLine = { key: string; label: string; full: string; desc: string; color: string; inEstimate: boolean; values: Record<MetricKey, (number | null)[]>; reason: string | null };
+/** `inEstimate` per measure: revenue's estimate is the median of drift, damped trend and Theta; net profit's (and EPS's) is revenue x margin since known
+ *  issue "cz" (none of the five lines; "Latest year held flat" where the company's estimate falls back to it). */
+export type MethodLine = { key: string; label: string; full: string; desc: string; color: string; inEstimate: Record<MetricKey, boolean>; values: Record<MetricKey, (number | null)[]>; reason: string | null };
 export type Studio = {
   symbol: string; name: string | null; statement: string; isLender: boolean; fyEnd: number | null;
   latestFY: string | null; history: Row[]; est: Row[];
@@ -31,15 +33,16 @@ export type Studio = {
 export const LINE_COLORS = ["#8FD9B5", "#E8B65C", "#7FB2F0", "#D99BE8", "#E46C6C"];
 /** The five methods drawn side by side: the four tested yearly methods (each also run by the walk-forward test) and the FinLit growth model. */
 export const METHOD_INFO: Record<string, { label: string; full: string; desc: string }> = {
-  naive: { label: "Latest year held flat", full: "Latest year held flat (naive)", desc: "Repeats the latest reported year's figure for every year ahead. In FinLit's tests no method came reliably closer for profit." },
+  naive: { label: "Latest year held flat", full: "Latest year held flat (naive)", desc: "Repeats the latest reported year's figure for every year ahead. FinLit's tests measure every estimate against it." },
   drift: { label: "Drift", full: "Drift (the past yearly growth, carried on)", desc: "Carries on the average yearly growth of the reported years, from the latest figure." },
   damped_trend: { label: "Damped trend", full: "Holt's damped-trend exponential smoothing", desc: "Follows the recent trend but lets it flatten out over time, so one strong year is not projected forever." },
   theta: { label: "Theta method", full: "Theta method", desc: "Blends a smoothed level with the long-run trend line; a strong performer in forecasting competitions." },
   finlit: { label: "FinLit growth model", full: "FinLit growth model (weighted growth rate)", desc: "One yearly growth rate from the company's own growth over 1, 3 and 5 years and its sector's, each counted by a weight shown below the table." },
 };
 export const METHOD_ORDER = ["naive", "drift", "damped_trend", "theta", "finlit"];
-/** Two more parts of the model, listed by name in the model card (the pack lists seven). */
+/** More parts of the model, listed by name in the model card (the pack lists seven; the net profit rule of known issue "cz" makes eight). */
 export const EXTRA_METHODS = [
+  { full: "Revenue estimate x recent net margin", desc: "For net profit (and EPS): each year's revenue estimate times the company's median net margin over its latest three reported years, so profit moves with revenue year by year." },
   { full: "Seasonal naive with growth", desc: "For quarters: the same quarter a year earlier, grown by the change between the last two twelve-month totals. Part of the quarterly revenue estimate." },
   { full: "Measured 80% range", desc: "How far such estimates missed on later results of listed companies (the latest three years of outcomes), sized to the company's own spread where that was checked." },
 ];
@@ -90,7 +93,7 @@ export function buildStudio(d: Forecast2): Studio {
     const r = pick(rev), p = pick(profit), e = pick(eps);
     const vals = (m: FcMethod | undefined) => (m?.values ?? []).map(num);
     const reason = [r, p, e].map((m) => m?.reason).find(Boolean) ?? (r || p ? null : "This method's estimates are not in this answer.");
-    return { key: k, ...METHOD_INFO[k], color: LINE_COLORS[i], inEstimate: !!r?.inEstimate, values: { rev: vals(r), np: vals(p), eps: vals(e) }, reason };
+    return { key: k, ...METHOD_INFO[k], color: LINE_COLORS[i], inEstimate: { rev: !!r?.inEstimate, np: !!p?.inEstimate, eps: !!(e ?? p)?.inEstimate }, values: { rev: vals(r), np: vals(p), eps: vals(e) }, reason };
   });
   return {
     symbol: d.symbol, name: d.name, statement: d.statement, isLender: !!d.isLender, fyEnd: d.fyEndMonth ?? null, latestFY, history, est, why,
@@ -109,7 +112,7 @@ export function finlitLine(s: Studio, revenue: Outlook | null | undefined, profi
   const pick = (o: Outlook | null | undefined) => yrs.map((y) => (o?.forecast.available ? num(o.forecast.years.find((x) => x.period === y)?.valueCr) : null));
   const rv = pick(revenue), pv = pick(profit), sh = num(s.eps?.shares?.value);
   const reason = !revenue || !profit ? "The FinLit growth model's answer has not loaded." : !revenue.forecast.available ? revenue.forecast.reason : !profit.forecast.available ? profit.forecast.reason : null;
-  return { key: "finlit", ...METHOD_INFO.finlit, label: mine ? "FinLit growth model (your rates)" : METHOD_INFO.finlit.label, color: LINE_COLORS[4], inEstimate: false,
+  return { key: "finlit", ...METHOD_INFO.finlit, label: mine ? "FinLit growth model (your rates)" : METHOD_INFO.finlit.label, color: LINE_COLORS[4], inEstimate: { rev: false, np: false, eps: false },
     values: { rev: rv, np: pv, eps: pv.map((v) => (v != null && sh ? v / sh : null)) }, reason };
 }
 
@@ -120,9 +123,9 @@ export const methodValue = (m: MethodLine, k: MetricKey, h: number): number | nu
 export type Own = { g: number; m: number; s: number };
 /** The input boxes' limits, in percent (the scenario planner's growth limits; margins from a loss to a lender's; share count changes of a year). */
 export const OWN_FIELDS = [
-  { k: "g" as const, label: "Revenue growth a year", min: -50, max: 50, step: 0.5 },
-  { k: "m" as const, label: "Net profit margin", min: -50, max: 60, step: 0.1 },
-  { k: "s" as const, label: "Change in diluted shares a year", min: -10, max: 10, step: 0.1 },
+  { k: "g" as const, label: "Revenue growth a year", short: "Revenue growth", min: -50, max: 50, step: 0.5 },
+  { k: "m" as const, label: "Net profit margin", short: "Net margin", min: -50, max: 60, step: 0.1 },
+  { k: "s" as const, label: "Change in diluted shares a year", short: "Share change", min: -10, max: 10, step: 0.1 },
 ];
 export const clampOwn = (k: keyof Own, pct: number) => { const f = OWN_FIELDS.find((x) => x.k === k)!; return Math.max(f.min, Math.min(f.max, pct)) / 100; };
 /** The company's own yearly change in diluted shares over its last 3 reported years (pack: "drift by the average yearly change over the last 3 years"). */

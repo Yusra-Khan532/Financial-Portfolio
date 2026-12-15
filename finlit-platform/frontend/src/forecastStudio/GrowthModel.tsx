@@ -27,9 +27,11 @@ function RateInput({ id, value, label, onCommit }: { id: string; value: number |
   );
 }
 
-export function GrowthModel({ horizon, model, mine, own, loading, onRate, onReset }: {
+export function GrowthModel({ horizon, model, mine, own, loading, onRate, onReset, note = null }: {
   horizon: Horizon; model: Record<Kind, Outlook | undefined>; mine: Record<Kind, Outlook | undefined>; own: Record<Kind, Values>; loading: boolean;
   onRate: (k: Kind, key: string, v: number | null) => void; onReset: (k: Kind) => void;
+  /** known issue "cz": said here, where the rate was typed, when the page switched to All five methods to draw this model's line */
+  note?: string | null;
 }) {
   const [kind, setKind] = useState<Kind>("revenue");
   const assumeOn = useFeature("p1_assume");
@@ -43,6 +45,7 @@ export function GrowthModel({ horizon, model, mine, own, loading, onRate, onRese
     <section className="fcs-card fcs-pad24 fcs-gmc" aria-labelledby="fcs-gm-h">
       <div className="fcs-panel-h"><h2 id="fcs-gm-h" className="fcs-h2">FinLit growth model</h2><span className="fcs-qb">{moved ? "Your rates active" : "Weights shown"}</span></div>
       <p className="fcs-muted125">The fifth method beside our statistical model: one yearly growth rate from the company’s own growth and its sector’s, each input counted by FinLit’s {hz.label.toLowerCase()} weight ({hz.span}). Type your own growth rate for any input; its line under “All five methods” follows it. Only changed rates are used.</p>
+      {note && <p className="fcs-switched" role="status">{note}</p>}
       <div className="fcs-seg fcs-seg-sm fcs-gm-seg" role="group" aria-label="Revenue or net profit">
         {(["revenue", "profit"] as Kind[]).map((k) => <button key={k} type="button" className={kind === k ? "on" : ""} aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "profit" ? "Net profit" : "Revenue"}</button>)}
       </div>

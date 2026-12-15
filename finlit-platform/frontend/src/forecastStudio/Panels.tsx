@@ -1,6 +1,6 @@
 // Task #722: the studio's side panel (how the estimate is built, or your assumptions), the three equal cards (year to year, guess the EPS, how EPS is
 // calculated), the year table and the model card (the pack's components/Panels.jsx), on the site's own figures. A blank always says why.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { accuracyLines, stSeries, type Forecast2, type FcEpsSeries, type FcSeries, type Freq } from "../lib/forecast2";
 import { methodValue, OWN_FIELDS, EXTRA_METHODS, METHOD_INFO, METHOD_ORDER, clampOwn, type MethodLine, type Own, type Row, type Studio } from "./data";
 import { DASH, cagr, cr, fyShort, pc, rupee, yearsWord, type Metric, type MetricKey } from "./format";
@@ -9,8 +9,15 @@ import { I, Icon, Select } from "./ui";
 const tone = (v: number | null) => (v == null ? undefined : v >= 0 ? "var(--fcs-pos)" : "var(--fcs-neg)");
 
 // ---------------------------------------------------------------------------------------------------------- side panel: the methods
-export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverMethod, note, flat }: {
-  methods: MethodLine[]; H: number; row: Row | undefined; metric: MetricKey; M: Metric; hoverMethod: string | null; onHoverMethod: (k: string | null) => void; note: string | null; flat: boolean;
+/** How the shown net profit estimate is made, in one sentence (known issue "cz"): revenue x margin, or why it holds the latest year flat. `flatWhy`
+ *  is the API's `heldFlat`; "" for an answer from before revenue x margin (the latest year held flat for every company). */
+export function profitHow(flatWhy: string | null): string {
+  if (flatWhy == null) return "Our statistical model multiplies each year's revenue estimate by the company's median net margin over its latest three reported years, so it moves with revenue year by year.";
+  return flatWhy ? `For this company our statistical model holds the latest year flat, because ${flatWhy}` : "Our statistical model holds the latest year flat.";
+}
+
+export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverMethod, note, flatWhy }: {
+  methods: MethodLine[]; H: number; row: Row | undefined; metric: MetricKey; M: Metric; hoverMethod: string | null; onHoverMethod: (k: string | null) => void; note: string | null; flatWhy: string | null;
 }) {
   const blend = row ? row[metric] : null;
   const name = metric === "eps" ? "EPS" : M.label.toLowerCase();
@@ -19,14 +26,14 @@ export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverM
       <div className="fcs-panel-h"><h2 className="fcs-h2">How the estimate is built</h2><span className="fcs-qb fcs-prop">Proprietary</span></div>
       <p className="fcs-muted12">Five methods each make their own {name} estimate for {row?.y ?? "the year chosen"}. {metric === "rev"
         ? "Our statistical model takes the middle one of drift, damped trend and Theta each year, the combination that came closest in FinLit's tests."
-        : flat ? "In FinLit's tests none came reliably closer than holding the latest year flat, so our statistical model does that." : "Our statistical model uses the tested method."} Hover a method to draw its line.</p>
+        : profitHow(flatWhy)} Hover a method to draw its line.</p>
       {methods.map((m) => {
         const v = methodValue(m, metric, H), d = v != null && blend != null && blend !== 0 ? v / blend - 1 : null;
         return (
           <div key={m.key} className={`fcs-wrow fcs-tip${hoverMethod === m.key ? " on" : ""}`} tabIndex={0}
             onMouseEnter={() => onHoverMethod(m.key)} onMouseLeave={() => onHoverMethod(null)} onFocus={() => onHoverMethod(m.key)} onBlur={() => onHoverMethod(null)}>
             <i className="fcs-mdot" style={{ background: m.color }} />
-            <span className="fcs-wrow-l">{m.label}{m.inEstimate && <small className="fcs-in">in our estimate</small>}</span>
+            <span className="fcs-wrow-l">{m.label}{m.inEstimate[metric] && <small className="fcs-in">in our estimate</small>}</span>
             <span className="fcs-wrow-v"><span className="fcs-num">{v == null ? DASH : M.fmt(v)}</span>
               <span className="fcs-num" style={{ color: v == null ? "var(--fcs-tx3)" : tone(d) }}>{v == null ? "no estimate" : d == null ? "" : Math.abs(d) < 0.005 ? "in line with our estimate" : `${pc(d)} vs our estimate`}</span></span>
             <span className="fcs-tb">{m.full}: {m.desc}{v == null && m.reason ? ` No estimate here: ${m.reason}` : ""}</span>
@@ -40,28 +47,46 @@ export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverM
 }
 
 // ---------------------------------------------------------------------------------------------------------- side panel: your assumptions
-export function AssumptionsPanel({ values, scenario, onScenario, onChange, hints, why }: {
-  values: Own | null; scenario: string; onScenario: (k: "low" | "mid" | "high") => void; onChange: (k: keyof Own, v: number) => void; hints: Record<keyof Own, string>; why: string | null;
+/** One assumption box. It keeps the text as typed while it has the focus (known issue "cz": the box used to show the stored value back after every
+ *  key, as "1.0" after the "1" of "12", so typing 12 left 1.0); a valid number is used at once (within the limits) and the box shows the stored value
+ *  again on leaving it or when a case is picked. */
+function OwnInput({ f, value, onChange }: { f: (typeof OWN_FIELDS)[number]; value: number; onChange: (v: number) => void }) {
+  const shown = (value * 100).toFixed(1);
+  const [text, setText] = useState(shown);
+  const typing = useRef(false);
+  useEffect(() => { if (!typing.current) setText(shown); }, [shown]);
+  return (
+    <input type="number" inputMode="decimal" min={f.min} max={f.max} step={f.step} value={text} aria-label={f.label} aria-describedby={`fcs-own-${f.k}`}
+      onFocus={() => { typing.current = true; }} onBlur={() => { typing.current = false; setText(shown); }}
+      onChange={(e) => { setText(e.target.value); const v = parseFloat(e.target.value); if (!Number.isNaN(v)) onChange(clampOwn(f.k, v)); }} />
+  );
+}
+
+/** The reader's own growth, margin and share change. `compact` (known issue "cz"): the same boxes under "How the estimate is built" in the other two
+ *  modes, three in a row with short labels; typing in one or picking a case switches the page to Your assumptions (ForecastStudioPage). The element
+ *  tree is the same in both forms, so the box being typed in keeps its focus when the page switches. */
+export function AssumptionsPanel({ values, scenario, onScenario, onChange, hints, why, compact = false }: {
+  values: Own | null; scenario: string; onScenario: (k: "low" | "mid" | "high") => void; onChange: (k: keyof Own, v: number) => void; hints: Record<keyof Own, string>; why: string | null; compact?: boolean;
 }) {
   return (
-    <div className="fcs-card fcs-panel fcs-gap16">
-      <div><h2 className="fcs-h2">Your assumptions</h2><p className="fcs-muted12 fcs-mt4">Start from a case, then type your own numbers. Every year is recalculated line by line from the latest reported year.</p></div>
+    <div className={`fcs-card fcs-panel fcs-gap16${compact ? " fcs-own-mini" : ""}`} aria-label={compact ? "Your assumptions" : undefined} role={compact ? "group" : undefined}>
+      <div><h2 className="fcs-h2">Your assumptions</h2><p className="fcs-muted12 fcs-mt4">{compact ? "Type a number or pick a case: the chart switches to them."
+        : "Start from a case, then type your own numbers. Every year is recalculated line by line from the latest reported year."}</p></div>
       {why || !values ? <p className="fcs-empty" role="note">{why ?? "Your assumptions need the latest reported year."}</p> : <>
-        <div className="fcs-seg" role="group" aria-label="Case">
+        <div className={`fcs-seg${compact ? " fcs-seg-sm" : ""}`} role="group" aria-label="Case">
           {([["low", "Lower"], ["mid", "Middle"], ["high", "Higher"]] as const).map(([k, l]) => <button key={k} type="button" className={scenario === k ? "on" : ""} aria-pressed={scenario === k} style={{ flex: 1 }} onClick={() => onScenario(k)}>{l}</button>)}
         </div>
-        {OWN_FIELDS.map((f) => (
+        <div className="fcs-ofl">{OWN_FIELDS.map((f) => (
           <label key={f.k} className="fcs-fl">
-            <span className="fcs-fl-l">{f.label}</span>
+            <span className="fcs-fl-l">{compact ? f.short : f.label}</span>
             <span className="fcs-numin">
-              <input type="number" inputMode="decimal" min={f.min} max={f.max} step={f.step} value={(values[f.k] * 100).toFixed(1)} aria-label={f.label} aria-describedby={`fcs-own-${f.k}`}
-                onChange={(e) => { const v = parseFloat(e.target.value); if (!Number.isNaN(v)) onChange(f.k, clampOwn(f.k, v)); }} />
+              <OwnInput f={f} value={values[f.k]} onChange={(v) => onChange(f.k, v)} />
               <span className="fcs-suf">%</span>
             </span>
-            <span className="fcs-hint" id={`fcs-own-${f.k}`}>{hints[f.k]} Limits {f.min}% to {f.max}%.</span>
+            <span className={compact ? "fcs-sr" : "fcs-hint"} id={`fcs-own-${f.k}`}>{compact ? `${f.label}. ` : ""}{hints[f.k]} Limits {f.min}% to {f.max}%.</span>
           </label>
-        ))}
-        <p className="fcs-hint">If these assumptions held. Not a prediction or advice; no range is drawn for your own numbers.</p>
+        ))}</div>
+        {!compact && <p className="fcs-hint">If these assumptions held. Not a prediction or advice; no range is drawn for your own numbers.</p>}
       </>}
     </div>
   );
@@ -258,7 +283,8 @@ export function ModelNote({ s, d, metric, H }: { s: Studio; d: Forecast2; metric
             <span className="fcs-num">{label}: {w.estimate == null ? w.reason : `estimated ${cr(w.estimate)} · reported ${cr(w.reported)}`}</span>
             <b className="fcs-num" style={{ color: w.missPct == null ? "var(--fcs-tx3)" : Math.abs(w.missPct) < 5 ? "var(--fcs-pos)" : "var(--fcs-warn)" }}>{w.missPct == null ? DASH : `${pc(w.missPct / 100)} off`}</b></div>
         )) : <p key={label} className="fcs-hint">{label}: {s.why[label === "Revenue" ? "rev" : "np"] ?? "no check for this company."}</p>)}
-        {s.check.np.some((w) => w.estimate != null) && <p className="fcs-hint fcs-mt4">Net profit’s estimate holds the year before flat, so its miss is that year’s change.</p>}
+        {s.check.np.some((w) => w.estimate != null) && <p className="fcs-hint fcs-mt4">{s.profit?.model === "naive" ? "Net profit’s estimate holds the year before flat, so its miss is that year’s change."
+          : "Net profit’s estimate is that year’s revenue estimate, made from the years before it only, times the median net margin of the three years before it."}</p>}
       </div>
       <div className="fcs-walk">
         <h3 className="fcs-h3">How close it came across listed companies · {metric === "rev" ? "revenue" : metric === "eps" ? "net profit (EPS follows it)" : "net profit"}</h3>

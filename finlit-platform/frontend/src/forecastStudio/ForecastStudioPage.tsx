@@ -22,7 +22,7 @@ import "../styles/outlook.css";   // the scenario planner (kept as it was) draws
 import "../styles/scenario.css";
 import { chartGeometry } from "./chart";
 import { StudioChart } from "./Chart";
-import { GATE_POINTS, GATE_TITLE, LEAD, MODES, SHORT_DISCLAIMER, TITLE, horizonFor, type Mode } from "./content";
+import { GATE_POINTS, GATE_TITLE, LEAD, MODES, SHORT_DISCLAIMER, SWITCHED_ALL, SWITCHED_ALL_HERE, SWITCHED_OWN, TITLE, horizonFor, type Mode } from "./content";
 import { buildStudio, finlitLine, ownCases, ownRows, ownWhy, shareDrift, studioCsv, type Own, type Studio } from "./data";
 import { cagr, fyEnd, fySpan, metricsFor, METRIC_KEYS, monthName, pc, yearsWord, type MetricKey } from "./format";
 import { GrowthModel } from "./GrowthModel";
@@ -116,12 +116,13 @@ export function OutlookPage() {
   const [guess, setGuess] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [log, setLog] = useState<{ inside: boolean; miss: number }[]>([]);
+  const [switched, setSwitched] = useState<string | null>(null);   // the note shown when an edit switched "Estimate with" (known issue "cz")
   const timer = useRef<number | undefined>(undefined);
 
   const fc = useForecast(sym, null, gold);
   const studio = useMemo<Studio | null>(() => (fc.data ? buildStudio(fc.data) : null), [fc.data]);
   useEffect(() => { if (studio?.name) pushRecent(sym); }, [studio?.name, sym]);
-  useEffect(() => { setFrom(null); setTo(null); setOwn(null); setGuess(null); setRevealed(false); setLog([]); }, [sym]);
+  useEffect(() => { setFrom(null); setTo(null); setOwn(null); setGuess(null); setRevealed(false); setLog([]); setSwitched(null); }, [sym]);
 
   // the FinLit growth model (the fifth method): its weights depend on the years ahead; the reader's own rates per measure
   const horizon = horizonFor(H);
@@ -145,7 +146,12 @@ export function OutlookPage() {
   const metrics = metricsFor(!!studio?.isLender);
   const M = metrics[metric];
   const cases = studio ? ownCases(studio) : null;
-  const values = mode === "own" ? own ?? cases?.[scenario] ?? null : null;
+  const ownValues = own ?? cases?.[scenario] ?? null;               // the assumption boxes show these in every mode
+  const values = mode === "own" ? ownValues : null;
+  // Known issue "cz" (the owner's decision of 15 Dec 2026, "Yes, switch automatically"): an edited parameter shows its effect at once. Your own
+  // growth, margin or share change (or a case) switches to Your assumptions; a rate typed in the FinLit growth model switches to All five methods,
+  // where that model's line is drawn. Each says so in a note; choosing in "Estimate with" clears it.
+  const toMode = (to: Mode, note: string) => { if (mode !== to) { setMode(to); setHoverMethod(null); setHoverYear(null); setSwitched(note); } };
   const methods = useMemo(() => (studio ? [...studio.methods, finlitLine(studio, pickO("revenue"), pickO("profit"), 5, !!(ownOf("revenue") || ownOf("profit")))] : []),
     [studio, modelOf.revenue.data, modelOf.profit.data, mineOf.revenue.data, mineOf.profit.data]);   // eslint-disable-line react-hooks/exhaustive-deps
   const base = useMemo(() => studio?.est.slice(0, H) ?? [], [studio, H]);
@@ -168,7 +174,7 @@ export function OutlookPage() {
     const yearOpts: [string, string][] = [1, 2, 3, 4, 5].map((h) => { const y = studio?.est[h - 1]?.y; return [String(h), y ? `${y} (${fySpan(y, studio?.fyEnd)}) · ${yearsWord(h)} ahead` : `${yearsWord(h)} ahead`]; });
     return (
       <section className="fcs-card fcs-controls" aria-label="What the chart shows">
-        <Select label="Estimate with" value={mode} onChange={(v) => { setMode(v as Mode); setHoverYear(null); setHoverMethod(null); }} options={MODES} minWidth={240} />
+        <Select label="Estimate with" value={mode} onChange={(v) => { setMode(v as Mode); setHoverYear(null); setHoverMethod(null); setSwitched(null); }} options={MODES} minWidth={240} />
         <Select label="Up to year" value={String(H)} onChange={(v) => { setH(parseInt(v, 10)); setPlaying(false); setRevealed(false); setHoverYear(null); }} options={yearOpts} minWidth={190} />
         <Select label="Show" value={metric} onChange={(v) => { setMetric(v as MetricKey); setHoverYear(null); }} options={METRIC_KEYS.map((k) => [k, metrics[k].label])} minWidth={140} />
         <Tip text={`Watch the estimate grow year by year${studio?.est.length ? `, ${studio.est[0].y} to ${studio.est[studio.est.length - 1].y}` : ""}.`} className="fcs-self-end">
@@ -208,6 +214,7 @@ export function OutlookPage() {
 
   return page(<>
     {controls(false)}
+    {switched && <p className="fcs-switched" role={switched === SWITCHED_OWN ? "status" : undefined}>{switched}</p>}
     <section className="fcs-m3" aria-label="The three measures">
       {METRIC_KEYS.map((k) => {
         const X = metrics[k], a = latest?.[k] ?? null, b = last?.[k] ?? null, gr = cagr(a, b, H), on = metric === k;
@@ -247,9 +254,11 @@ export function OutlookPage() {
         {mode !== "own" && noRange.length > 0 && <div className="fcs-hint fcs-mt4">No range for {noRange.map((r) => r.y).join(", ")}: {noRange[0][`${metric}Why` as const]}</div>}
       </div>
       <div className="fcs-side-col">
-        {mode !== "own"
-          ? <MethodsPanel methods={methods} H={H} row={base[H - 1]} metric={metric} M={M} hoverMethod={hoverMethod} onHoverMethod={setHoverMethod} note={noteFor} flat={(metric === "rev" ? studio.rev : studio.profit)?.model === "naive"} />
-          : <AssumptionsPanel values={values} scenario={own ? "custom" : scenario} onScenario={(k) => { setScenario(k); setOwn(null); }} onChange={(k, v) => values && setOwn({ ...values, [k]: v })} hints={hints} why={ownWhy(studio)} />}
+        {mode !== "own" && <MethodsPanel methods={methods} H={H} row={base[H - 1]} metric={metric} M={M} hoverMethod={hoverMethod} onHoverMethod={setHoverMethod} note={noteFor}
+          flatWhy={metric === "rev" ? null : studio.profit?.heldFlat ?? (studio.profit?.model === "naive" ? "" : null)} />}
+        <AssumptionsPanel values={ownValues} scenario={own ? "custom" : scenario} compact={mode !== "own"} hints={hints} why={ownWhy(studio)}
+          onScenario={(k) => { setScenario(k); setOwn(null); toMode("own", SWITCHED_OWN); }}
+          onChange={(k, v) => { if (ownValues) { setOwn({ ...ownValues, [k]: v }); toMode("own", SWITCHED_OWN); } }} />
       </div>
     </section>
 
@@ -263,8 +272,9 @@ export function OutlookPage() {
     <YearTable s={studio} d={fc.data!} rows={rows} hoverYear={hoverYear} onHoverYear={setHoverYear} mine={mode === "own"} onCsv={download} />
 
     <GrowthModel horizon={horizon} model={{ revenue: modelOf.revenue.data, profit: modelOf.profit.data }} mine={{ revenue: ownOf("revenue") ? mineOf.revenue.data : undefined, profit: ownOf("profit") ? mineOf.profit.data : undefined }}
-      own={rates} loading={modelOf.revenue.isLoading || modelOf.profit.isLoading}
-      onRate={(k, key, v) => setRates((r) => { const n = { ...r[k] }; if (v == null) delete n[key]; else n[key] = v; return { ...r, [k]: n }; })} onReset={(k) => setRates((r) => ({ ...r, [k]: {} }))} />
+      own={rates} loading={modelOf.revenue.isLoading || modelOf.profit.isLoading} note={mode === "all" && switched === SWITCHED_ALL ? SWITCHED_ALL_HERE : null}
+      onRate={(k, key, v) => { if ((rates[k][key] ?? null) !== v) toMode("all", SWITCHED_ALL); setRates((r) => { const n = { ...r[k] }; if (v == null) delete n[key]; else n[key] = v; return { ...r, [k]: n }; }); }}
+      onReset={(k) => setRates((r) => ({ ...r, [k]: {} }))} />
 
     <div className="olv fcs-sp"><ScenarioPlanner sym={sym} isLender={studio.isLender} name={studio.name} statement={studio.statement} /></div>
 
