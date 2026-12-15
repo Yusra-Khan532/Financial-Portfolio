@@ -15,6 +15,12 @@ fields needed leave the database, and sorts every NOT RATED / PROVISIONAL report
 
 For the classification bucket it lists each distinct label text with the number of companies and the first 10 symbols; for low_confidence and
 insufficient_history it lists the inputs most often missing (factors the report marks "not reported" or "estimated").
+Valuation (model 3.6.22, owner, 15 December 2026; LTM Ltd), over EVERY stored report, rated or not:
+  historyUnavailable    P/E or P/B vs own history "Substituted": the own history had too few readings, so the sector comparison stands in
+  implausibleBenchmark  P/E or P/B vs sector/industry more than 5x or under 0.2x: the benchmark itself is suspect (LTM: 25.35x / 1.41x = 17.98x)
+  setAside              reports in which an implausible reported benchmark was set aside for the peer median (3.6.22 onwards)
+each with its count and symbols, and the reports per model version (3.6.21 ones are rebuilt by the nightly job; the counts fall as it goes).
+
 The summary is stored in mf_meta under 'prism-audit:last' (like integrity:last and provider-compare:last). Run: python -m finlit.worker audit-prism
 docs/prism/AUDIT.md explains how to read it.
 """
@@ -47,6 +53,43 @@ SELECT symbol, status,
 FROM prism_reports
 WHERE statement = $1 AND status IN ('NOT RATED', 'PROVISIONAL')
 """
+
+
+VALUATION_QUERY = """
+SELECT symbol, status,
+       report #>> '{rating,modelVersion}'                             AS version,
+       jsonb_path_query_array(report, '$.rating.metrics[*] ? (@.metric == "PE_VS_HISTORY" || @.metric == "PB_VS_HISTORY" ||
+                                                           @.metric == "PE_VS_INDUSTRY" || @.metric == "PB_VS_INDUSTRY")') AS valuation,
+       jsonb_path_query_array(report, '$.benchmark.metrics.* ? (exists(@.setAside)).setAside')                    AS set_aside
+FROM prism_reports
+WHERE statement = $1
+"""
+IMPLAUSIBLE = (0.2, 5.0)    # company multiple / benchmark outside this: the benchmark is suspect (benchmark_resolution.PLAUSIBLE_FACTOR)
+
+
+def summarise_valuation(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """historyUnavailable / implausibleBenchmark / setAside over every stored report (see the module docstring)."""
+    hist: Dict[str, List[str]] = {"PE": [], "PB": []}
+    odd: List[Dict[str, Any]] = []
+    aside: List[Dict[str, Any]] = []
+    versions: Counter = Counter()
+    for row in rows:
+        versions[row.get("version") or "unknown"] += 1
+        for m in _loads(row.get("valuation")) or []:
+            metric, status, value = m.get("metric"), m.get("status"), m.get("value")
+            if metric in ("PE_VS_HISTORY", "PB_VS_HISTORY") and status == "S":
+                hist[metric[:2]].append(row["symbol"])
+            if metric in ("PE_VS_INDUSTRY", "PB_VS_INDUSTRY") and status == "A" and isinstance(value, (int, float)) and value > 0 \
+                    and not IMPLAUSIBLE[0] <= value <= IMPLAUSIBLE[1]:
+                odd.append({"symbol": row["symbol"], "metric": metric, "value": value})
+        for a in _loads(row.get("set_aside")) or []:
+            aside.append({"symbol": row["symbol"], **{k: a.get(k) for k in ("provider", "value", "reason")}})
+    return {
+        "reports": len(rows), "byVersion": dict(versions),
+        "historyUnavailable": {k: {"count": len(v), "symbols": v[:SYMBOLS_SHOWN * 5]} for k, v in hist.items()},
+        "implausibleBenchmark": {"count": len(odd), "items": sorted(odd, key=lambda x: -max(x["value"], 1 / x["value"]))[:SYMBOLS_SHOWN * 5]},
+        "setAside": {"count": len(aside), "items": aside[:SYMBOLS_SHOWN * 5]},
+    }
 
 
 def _loads(value: Any) -> Any:
@@ -126,7 +169,8 @@ async def audit(store, statement: str = "consolidated") -> Dict[str, Any]:
     started = time.monotonic()
     async with store.pool.acquire() as conn:
         rows = [dict(r) for r in await conn.fetch(QUERY, statement)]
-        result = {**summarise(rows), "statement": statement, "at": time.time(), "seconds": round(time.monotonic() - started, 2)}
+        valuation = summarise_valuation([dict(r) for r in await conn.fetch(VALUATION_QUERY, statement)])
+        result = {**summarise(rows), "valuation": valuation, "statement": statement, "at": time.time(), "seconds": round(time.monotonic() - started, 2)}
         await _meta_set(conn, META_LAST, result)
     return result
 
@@ -155,4 +199,16 @@ def render(result: Dict[str, Any]) -> str:
     for b, items in result["topMissing"].items():
         lines += ["", f"Inputs most often missing ({b}):"]
         lines += [f"  {x['count']:4}  {x['input']}" for x in items]
+    v = result.get("valuation")
+    if v:
+        lines += ["", f"Valuation, every stored report ({v['reports']}; by model version {v['byVersion']}):"]
+        for k, name in (("PE", "P/E"), ("PB", "P/B")):
+            h = v["historyUnavailable"][k]
+            lines.append(f"  {name} vs own history unavailable (sector stands in): {h['count']:5}  e.g. {', '.join(h['symbols'][:SYMBOLS_SHOWN])}")
+        odd = v["implausibleBenchmark"]
+        lines.append(f"  implausible sector/industry benchmark (ratio over 5x or under 0.2x): {odd['count']}")
+        lines += [f"      {x['symbol']:12} {x['metric']:15} {x['value']:.2f}x" for x in odd["items"][:SYMBOLS_SHOWN * 2]]
+        aside = v["setAside"]
+        lines.append(f"  benchmarks set aside for the peer median (3.6.22): {aside['count']}")
+        lines += [f"      {x['symbol']:12} {x.get('provider') or ''} {x.get('value')}x: {x.get('reason') or ''}" for x in aside["items"][:SYMBOLS_SHOWN * 2]]
     return "\n".join(lines)
