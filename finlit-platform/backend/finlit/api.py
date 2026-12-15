@@ -1215,7 +1215,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.monitoring", fromlist=["public"]).public)   # /api/status/public and /api/monitor/ingest (docs/MONITORING.md)
     app.include_router(__import__("finlit.monitoring", fromlist=["admin"]).admin)    # /api/admin/monitoring
     app.include_router(dcf_api.router)
-    app.include_router(__import__("finlit.stress.router", fromlist=["router"]).router)   # /api/stress/*: Stress Lab (Silver page, Gold runs)
+    app.include_router(__import__("finlit.stress.router", fromlist=["router"]).router)   # /api/stress/*: Stress Lab (Platinum only: stress/router.py is_platinum)
     app.include_router(options_api.router)
     app.include_router(results_api.router)
     app.include_router(mcp_server.router)   # POST /mcp (MCP for AI assistants) and /.well-known/mcp.json: before the site-backend catch-all and the website

@@ -221,7 +221,7 @@ export function mountStressLab(root, E, D, opts) {
     }
     var href = linkHref();
     try { history.replaceState(null, '', href); } catch (e) {}
-    var done = function (ok) { if (note) note.textContent = ok ? 'Link copied. Anyone with it opens this scenario (Gold shows the custom shocks).' : 'The link is in the address bar; copy it from there.'; };
+    var done = function (ok) { if (note) note.textContent = ok ? 'Link copied. Anyone with it opens this scenario (Platinum shows the custom shocks).' : 'The link is in the address bar; copy it from there.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(href).then(function () { done(true); }, function () { done(false); }); else done(false);
   }
   // task #196 (D1): each slider has a box for any number; the slider stretches to fit it. Units as the box reads them; the rupee box uses minus for weaker.
@@ -396,7 +396,7 @@ export function mountStressLab(root, E, D, opts) {
     // task #482: one line on the page (the setting and its range); the labels and the next setting move into the (i)
     return '<div class="sure"><div class="t"><b>How sure is this?</b>' + ib('The company settings are estimates. This shows the one that moves this result most, at a lower and a higher value, so the result reads as a range rather than one exact number. At ' + d.f(top.vals[0]) + ' it reads <b>' + altLabel[0] + '</b>; at ' + d.f(top.vals[top.vals.length - 1]) + ', <b>' + altLabel[altLabel.length - 1] + '</b>.' + lessLine, 'lt', 'About how sure') +
       ' ' + cap(d.name) + ' moves it most: ' + d.f(top.vals[0]) + ' gives ' + pct(top.res[0]) + ', ' + d.f(top.vals[top.vals.length - 1]) + ' gives ' + pct(top.res[top.res.length - 1]) + '.' +
-      (GOLD ? '<div style="margin-top:8px"><span class="seg sm" role="group" aria-label="Try another value">' + btns + '</span></div>' : '<p class="note" style="margin-top:8px">' + LOCKI + ' Trying other values comes with Gold.</p>') + '</div>' +
+      (GOLD ? '<div style="margin-top:8px"><span class="seg sm" role="group" aria-label="Try another value">' + btns + '</span></div>' : '<p class="note" style="margin-top:8px">' + LOCKI + ' Trying other values comes with Platinum.</p>') + '</div>' +
       '<div class="rangebar" aria-hidden="true"><span class="track"></span><span class="band" style="left:' + X(lo) + ';width:calc(' + X(hi) + ' - ' + X(lo) + ')"></span>' + lines +
       '<span class="mk" style="left:' + X(now) + '" title="This result: ' + pct(now) + '"></span><span class="bl" style="left:' + X(lo) + '">' + pct(lo) + '</span><span class="bl" style="left:' + X(hi) + '">' + pct(hi) + '</span></div></div>';
   }
@@ -614,7 +614,7 @@ export function mountStressLab(root, E, D, opts) {
       var det = xo ? '<tr class="xrow" id="xr-' + id + '"><td colspan="' + (SHOWV ? 7 : 6) + '"><div class="shocks">' + shockPills(sc, co) + '</div>' + (id !== 'custom' && sc.based_on ? '<p class="note" style="margin:6px 0 0">' + esc(String(sc.based_on).replace(/(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})/g, function (_, a, b) { return winWords([a, b]); })) + '</p>' : '') + '</td></tr>' : '';
       return '<tr class="click' + (id === curId ? ' on' : '') + '" data-pick="' + id + '" tabindex="0"><td class="l"><button type="button" class="xr" data-xr="' + id + '" aria-expanded="' + xo + '" aria-controls="xr-' + id + '" aria-label="' + (xo ? 'Hide' : 'Show') + ' the shocks in ' + nm + '">' + svg(xo ? '<path d="M5 12.5l5-5 5 5"/>' : '<path d="M7.5 5l5 5-5 5"/>', 14) + '</button>' + nm + '</td><td class="r' + (e < -0.05 ? ' dn' : e > 0.05 ? ' up' : '') + '">' + pct(e) + '</td><td class="r">' + pc(r.stressed.ebitda_margin_pct) + '</td><td class="r">' + xx(r.stressed.interest_cover) + '</td>' + (SHOWV ? '<td class="r">' + (r.value ? pct(r.value.move_pct) : '–') + '</td>' : '') + '<td class="r"><b>' + (r.score === null ? '–' : r.score) + '</b></td><td>' + labPill(r.label) + '</td></tr>' + det;
     }).join('') + Object.keys(LOCKED).filter(function (id) { return id !== 'custom'; }).map(function (id) {
-      return '<tr class="lockrow"><td class="l">' + esc(LOCKED[id]) + '</td><td colspan="' + (SHOWV ? 6 : 5) + '">' + gtag() + ' <small>Included with Gold</small></td></tr>';
+      return '<tr class="lockrow"><td class="l">' + esc(LOCKED[id]) + '</td><td colspan="' + (SHOWV ? 6 : 5) + '">' + gtag() + ' <small>Included with Platinum</small></td></tr>';
     }).join('');
     var worst = ids.map(function (id) { var sc = id === 'custom' ? S.custom : scenOf(id); return [id, E.run(co, sc).change_pct.eps]; }).filter(function (x) { return x[1] !== null; }).sort(function (a, b) { return a[1] - b[1]; })[0];
     $('every').innerHTML = '<h2>Every scenario at a glance' + ib('The same company under each scenario, with today’s settings. Pick a row to see it in full.', 'lt', 'About this table') + '</h2>' + (worst ? '<p class="sub">Hardest: ' + (worst[0] === 'custom' ? 'your custom shock' : '‘' + esc(SC[worst[0]].name) + '’') + ' (EPS ' + pct(worst[1]) + ').</p>' : '') +
@@ -710,7 +710,7 @@ export function mountStressLab(root, E, D, opts) {
     $('asm').innerHTML = '<h2>The assumptions behind it' + ib('Every number the model uses for ' + short(co) + ', and where it came from. You can try your own value for the six settings with a box; everything on the page updates.', 'lt', 'About the assumptions') + '</h2><p class="sub">' + esc(co.name) + ', ' + basis().toLowerCase() + ', four quarters ' + winWords(D.base_window) + '. Data to ' + dt(D.as_of) + '.</p>' +
       '<div class="asmgrid" style="margin-top:4px"><div><h3 style="margin-top:12px">The base: the last four quarters</h3><div class="tw"><table class="t"><tbody>' + t1 + '</tbody></table></div></div>' +
       '<div><h3 style="margin-top:12px">How the business is exposed</h3><div class="tw"><table class="t"><thead><tr><th>Setting</th><th class="r">Estimate</th><th>Where it comes from</th>' + (GOLD ? '<th class="r">Your value</th>' : '') + '</tr></thead><tbody>' + t2 + '</tbody></table></div>' +
-      (SHOWV ? '<p class="note">The value move also uses market sensitivity and long-run growth.</p>' : '') + (GOLD ? '' : '<p class="note">' + LOCKI + ' With Gold you can try your own value for six of these settings.</p>') + '</div></div>' +
+      (SHOWV ? '<p class="note">The value move also uses market sensitivity and long-run growth.</p>' : '') + (GOLD ? '' : '<p class="note">' + LOCKI + ' With Platinum you can try your own value for six of these settings.</p>') + '</div></div>' +
       '<p class="note">' + (co.calibration && co.calibration.pass_through && co.calibration.pass_through.from_history
         ? 'Pass-through: from ' + esc(poss(co)) + ' biggest cost years, pulled towards ' + (co.sector ? 'the ' + esc(co.sector) + ' industry' : 'its industry') + ' (few such years).'
         : 'Pass-through: too few big cost years in ' + esc(poss(co)) + ' own results, so it comes from the source in the table.') + '</p>';
