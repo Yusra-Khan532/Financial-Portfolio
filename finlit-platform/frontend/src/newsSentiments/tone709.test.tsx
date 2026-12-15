@@ -49,7 +49,7 @@ describe("task #709: the tone scale", () => {
     expect([...ZONES]).toEqual([37.5, 25, 37.5]);
     expect(scoreLine({ score: null, routine: true })).toBe("Routine");
     expect(scoreLine({ score: null, routine: false })).toBe("Not read");
-    expect(whyText({ tone: "none", score: null, routine: true })).toMatch(/Routine filings/);
+    expect(whyText({ tone: "none", score: null, routine: true })).toMatch(/^Routine filing: by nature it carries no news/);   // task #736: an answer without a reason
     expect(toneTooltip({ tone: "pos", score: 0.6, routine: false })).toBe("Neutral–positive · score +0.60 on −1 to +1. Wording leans positive (score above +0.25). Describes the wording, not the share.");
   });
 

@@ -39,6 +39,7 @@ class FakeHandle:
         self.terminated = False
         self.killed = False
         self.rss = 120
+        self.cpu: Optional[float] = None      # task #743 (15 Dec 2026): CPU seconds the fake reports (None: no reading)
         self.out = ""
 
     def poll(self) -> Optional[int]:
@@ -57,6 +58,9 @@ class FakeHandle:
 
     def rss_mb(self) -> Optional[int]:
         return self.rss
+
+    def cpu_s(self) -> Optional[float]:
+        return self.cpu
 
     def tail(self) -> str:
         return self.out

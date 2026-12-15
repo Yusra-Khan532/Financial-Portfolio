@@ -21,7 +21,7 @@ import { Feed, type Token } from "./Feed";
 import { FilterPanel, FilterRail } from "./FilterPanel";
 import { HelpSection } from "./HelpSection";
 import { Masthead } from "./Masthead";
-import { AUTO_PAGES, AUTO_ROWS, DEFAULT_FILTERS, DIGEST_SECONDS, DURATIONS, KIND, PAGE, QUICK_VIEWS, WINDOW_MAX, byTone, countByTone, countByType, emptyText, feedCountText, fromFeed, fromOf,
+import { AUTO_PAGES, AUTO_ROWS, DEFAULT_FILTERS, DIGEST_SECONDS, DURATIONS, KIND, PAGE, QUICK_VIEWS, WINDOW_MAX, byTone, countByTone, countByType, emptyText, feedCountText, fromFeed, fromOf, notScoredNote,
   groupByDay, loadedLine, spanWords, tickerOf, typeCountsOf, typeLabel, viewOn, windowDays, type Filters } from "./model";
 import { Toast } from "./primitives";
 import { Reader } from "./Reader";
@@ -100,6 +100,7 @@ export function NewsSentimentsPage() {
   const more = !!list.hasNextPage && (!last || last.date >= from);
   const visible = useMemo(() => byTone(inDates, filters.tones), [inDates, filters.tones]);
   const toneCounts = useMemo(() => countByTone(inDates), [inDates]);   // facet: every filter but the tone itself
+  const noneNote = useMemo(() => notScoredNote(inDates), [inDates]);   // task #736: why the loaded Not scored filings have no score
   // the type counts: the server's (exact, over at most 62 days); when the whole view is loaded and no type is ticked, the loaded filings' own counts,
   // exact for every duration (90 days included) and the same filings the tone counts read
   const allLoaded = !list.isLoading && !list.isError && !more && !filters.types.length && !category;
@@ -180,7 +181,7 @@ export function NewsSentimentsPage() {
         tickerItems={ticker} onTickerOpen={(it) => { setFilters((f) => ({ ...f, tones: [] })); select(it.id); }} />
 
       <div className="ns-main">
-        <Masthead counts={toneCounts} activeTones={filters.tones} onToggleTone={toggleTone} tape={visible} selectedId={current} onSelect={select} onJumpDay={jumpDay} today={today}
+        <Masthead counts={toneCounts} noneNote={noneNote} activeTones={filters.tones} onToggleTone={toggleTone} tape={visible} selectedId={current} onSelect={select} onJumpDay={jumpDay} today={today}
           countsNote={state === "ready" ? loadedLine(inDates.length, filed, filters.duration, more, filtered) : state === "loading" ? "Loading the filings…" : "The filings could not be loaded just now."} />
 
         <div className="ns-stack-12">
