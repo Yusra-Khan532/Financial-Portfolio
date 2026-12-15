@@ -19,6 +19,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Thousands of filings arrive every month, so the page loads them sixty at a time, newest first. The date, the scope, the search and the announcement type are counted over every filing; the tone is read from the filings loaded so far, and those counts say so. Load older filings to widen them." },
   { q: "Does a Neutral–positive filing mean the stock will rise?",
     a: "No. The label describes the tone of the wording only. Read the filing itself and the company report before drawing any conclusion. Information only, not investment advice." },
+  { q: "How is “In brief” written?",
+    a: "From a fixed template, not by AI: one template for each announcement type says what that kind of filing is, and the rest is the filing's own details — the company, the date filed, the exchange's category, its headline, its tone or why it has none, and whether the exchange gave its document. Nothing is added that the filing does not carry." },
 ];
 
 export const DISCLAIMER_SHORT = "Read from the wording by a financial-news language model. Information only, not investment advice.";
