@@ -8,6 +8,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { PAGE_FAQS } from "../content/pageFaqs";
 import { DISCOVER_FAQ } from "../content/discoverFaqs";
+import { MF_SCREENER_FAQ } from "../content/fundScreenerFaqs";
 import { MI_FAQ } from "../pages/MyInvestments";
 import { MF_PORTFOLIO_FAQ } from "../content/mfPortfolioFaqs";
 import { MY_PORTFOLIO_FAQ } from "../content/myPortfolioFaqs";
@@ -34,7 +35,7 @@ describe("an answer as points (task #445)", () => {
     expect(faqPoints("A full first point here. Gold only.")).toEqual(["A full first point here. Gold only."]);   // a short last one joins the point before
   });
   it("never rewords, adds or drops anything: the points of every answer on the site, joined, are the answer as written", () => {
-    const sets = [...PAGE_FAQS, DISCOVER_FAQ, MI_FAQ, MF_PORTFOLIO_FAQ, MY_PORTFOLIO_FAQ, GLOSSARY_FAQ, ETF_PORTFOLIO_FAQ, { items: [PRISM_Q] }];
+    const sets = [...PAGE_FAQS, DISCOVER_FAQ, MF_SCREENER_FAQ, MI_FAQ, MF_PORTFOLIO_FAQ, MY_PORTFOLIO_FAQ, GLOSSARY_FAQ, ETF_PORTFOLIO_FAQ, { items: [PRISM_Q] }];
     // the method page's own questions, read from its source (it keeps them as [question, answer] pairs)
     const mfs = [...read("pages/MfScoreMethod.tsx").matchAll(/\["([^"]+\?)", "((?:[^"\\]|\\.)+)"\]/g)].map((m) => ({ q: m[1], a: JSON.parse(`"${m[2]}"`) as string }));
     expect(mfs.length).toBeGreaterThan(2);
