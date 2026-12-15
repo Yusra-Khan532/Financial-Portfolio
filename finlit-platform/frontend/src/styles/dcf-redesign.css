@@ -385,3 +385,32 @@
 /* task #660 (SW-5 / E40, found again by the width guard): on a phone the result bar sits between 12 px edges, but its parts never wrap, so for a
    member "See the working" ran past the right edge (301-423 px on a 375 px screen). The row now wraps; the button keeps to the right. */
 @media (max-width:860px){.dcx-mini{flex-wrap:wrap;row-gap:6px}}
+
+/* Task #732 (the team's calculators QA report, 12 Dec 2026) */
+/* Q18: "₹ crore unless stated" on its own line under the title */
+.dcx .dcx-ih{flex-wrap:wrap;row-gap:2px}
+.dcx .dcx-ih .dcx-ihs{flex:1 0 100%;order:3;margin:0}
+/* Q20: a unit never breaks inside its brackets */
+.dcx .dcx-nw{white-space:nowrap}
+/* Q14, Q17: a table that scrolls sideways shows a shadow on the side with more columns */
+.dcx .dcx-tw.sc-r{box-shadow:inset -14px 0 12px -12px color-mix(in srgb,var(--text) 45%,transparent)}
+.dcx .dcx-tw.sc-l{box-shadow:inset 14px 0 12px -12px color-mix(in srgb,var(--text) 45%,transparent)}
+.dcx .dcx-tw.sc-l.sc-r{box-shadow:inset -14px 0 12px -12px color-mix(in srgb,var(--text) 45%,transparent),inset 14px 0 12px -12px color-mix(in srgb,var(--text) 45%,transparent)}
+/* Q14: the bar chart's y-axis, the log-scale switch, and the expand button above the plot, never on the Y10 bar */
+.dcx .dcx-yfig{padding-top:44px}
+.dcx .dcx-yc{height:auto}
+.dcx .dcx-yax line{stroke:var(--border);stroke-width:1}
+.dcx .dcx-yax text{fill:var(--faint);font:11px var(--sans);font-variant-numeric:tabular-nums}
+.dcx .dcx-logsw{margin-left:auto;font-size:var(--fs-13)}
+/* Q14, Q20: the floating value bar never covers the last rows or the next heading: the page keeps room for it at its foot */
+.dcx.dcx-mini-on{padding-bottom:84px}
+@media (max-width:860px){.dcx.dcx-mini-on{padding-bottom:150px}}
+/* Q17: a case with no value says why, under its row; Q27: scaled weights say so in a neutral colour */
+.dcx .dcx-sc tr.dcx-why td{text-align:left!important;white-space:normal;color:var(--loss);font-size:var(--fs-13);padding-top:0}
+.dcx .dcx-sc .dcx-scaled{color:var(--muted);font-weight:400}
+.dcx .dcx-sc input[aria-invalid="true"]{border-color:var(--loss);box-shadow:inset 0 0 0 1px var(--loss)}
+@media (min-width:861px){.dcx .dcx-sc input{width:48px}}
+/* Q15: a wrong optional field is listed with the result, not instead of it */
+.dcx .dcx-soft{background:var(--loss-soft)}
+/* One standard (Layout): every number box right-aligned, the wide ones too */
+.dcx .dcx-f.fs .dcx-num input{text-align:right}
