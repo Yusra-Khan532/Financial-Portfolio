@@ -106,15 +106,19 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
   const wide = typeof matchMedia === "function" && matchMedia("(min-width: 721px)").matches;
-  const inner = (
+  // Task #738 (Chinmay, 14 Dec 2026, /funds: "it shall not show twice"): a folded box's line already says "Questions about this page", the set's
+  // name and how many questions; opened, it repeated the same heading ("QUESTIONS ABOUT THIS PAGE · Mutual funds · 12 questions") under the line.
+  // Folded forms (/funds always, the dashboard, every page on a phone, the portfolio pages' fold) now open straight onto the questions; only the
+  // plan badge stays when there is one. The open box (no fold) keeps its heading.
+  const body = (head: boolean) => (
       <div className="pfq-in">
-        <header className="pfq-h">
+        {head ? <header className="pfq-h">
           <div>
             <span className="pfq-k">Questions about this page</span>
             <h2 id="pfq-h">{faq.title} <small>{count} questions</small></h2>
           </div>
           <FaqPlan plan={faq.plan} />
-        </header>
+        </header> : <div className="pfq-h pfq-h-plan"><FaqPlan plan={faq.plan} /></div>}
         <FaqAccordion faq={faq} openFirst={wide && pathname !== "/dashboard"} />
         {co && coItems.length > 0 && <>
           <h3 className="pfq-coh">{co.questionsHeading}</h3>
@@ -127,6 +131,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
         <footer className="pfq-f"><span>Information only, not investment advice.</span><Link to="/faq">All FAQs</Link></footer>
       </div>
   );
+  const inner = body(false);
   // task #656: "All FAQs" in the folded line itself (it opens /faq at this set), so the line is useful without opening it
   const all = <Link className="pfq-all" to={`/faq#${faq.id}`} onClick={(e) => e.stopPropagation()}>All FAQs</Link>;
   // The dashboard keeps its questions folded away: one line with the question count, opened on request (or by a #faq link). On a phone every page
@@ -148,7 +153,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   if (pathname === "/dashboard" || phone) return (folded);
   return (
     <section className="pfq pm-noprint pzr-noprint" id="faq" aria-labelledby="pfq-h" key={faq.id}>
-      {inner}
+      {body(true)}
     </section>
   );
 }
