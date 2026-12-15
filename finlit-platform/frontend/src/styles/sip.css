@@ -223,3 +223,27 @@
 .sip-donut.fit .sip-d-c { transform: scale(min(var(--sd), 2.4)); }   /* the figures grow with the ring; a transform keeps them at the scale's sizes */
 /* Task #310 G (08-dark-theme.md, 2): the one selected colour in dark, cream with dark text (--ui-on-bg / --ui-on-fg), not the gold gradient */
 :root[data-theme="dark"] .sip-tabs button.on { color: var(--ui-on-fg); background: var(--ui-on-bg); }
+
+/* Task #732 (the team's calculators QA report, 12 Dec 2026) */
+/* Q28: a figure never breaks inside the number; a long one shrinks to fit its box instead */
+.sip-kv b, .sip-big b, .sip-real b, .sip-d-c b { white-space: nowrap; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; }
+.sip-big b { font-size: clamp(var(--fs-18), 2.3vw, var(--fs-28)); }
+.sip-kv b { font-size: clamp(var(--fs-16), 1.6vw, var(--fs-20)); }
+/* Q28: the unusual-but-allowed note, as on the DCF */
+.sip-warn { padding: 10px 12px; border-radius: var(--r-ctl); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); font-size: var(--fs-13); line-height: 1.5; }
+/* Q30: the inflation box shows its error like every other SIP field */
+.sip-inf { display: grid; gap: 4px; justify-items: end; }
+.sip-inf label { font-size: var(--fs-13); color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.sip-page .sip-inf input { width: 58px; height: 30px; padding: 0 6px; border-radius: var(--r-ctl); text-align: right; font: 600 var(--fs-13) var(--mono); }
+.sip-page .sip-inf.bad input, .sip-page .sip-rule-f.bad input { border-color: var(--loss); box-shadow: inset 0 0 0 1px var(--loss); }
+.sip-inf .sip-err { margin: 0; text-align: right; }
+/* Q31: each tax box has its label above it and its error under it */
+.sip-rule-f { display: grid; gap: 4px; align-content: start; }
+.sip-rule-f label { font-size: var(--fs-13); color: var(--muted); }
+.sip-page .sip-rule-f input { width: 120px; height: 32px; padding: 0 8px; border-radius: var(--r-ctl); text-align: right; font: 600 var(--fs-13) var(--mono); }
+.sip-rule-f .sip-err { margin: 0; max-width: 220px; }
+.sip-rule-in { align-items: flex-end; }
+/* Q33: every row of the cost of waiting has the same track, so "Start now" (100%) and the waits are on one scale */
+.sip-wrow { grid-template-columns: 120px minmax(0, 1fr) 280px; }
+.sip-wrow b { white-space: normal; }
+@media (max-width: 720px) { .sip-wrow { grid-template-columns: minmax(0, 1fr); } }

@@ -14,18 +14,20 @@ import { niceTicks } from "../lib/etf";
 import { mfGet, type FundList, type FundRow } from "../lib/mf";
 import {
   EQUITY_TAX_2024, LIMITS, delayCost, duration, equityTax, fromQuery, gainsOvertake, milestones, monthsToTarget, project, realValue,
-  requiredMonthly, rupees, short, money, times, toInput, toQuery, type SipState, type TaxRules,
+  requiredMonthly, rupees, short, money, times, toInput, toQuery, TAX_LIMITS, type SipState, type TaxRules,
 } from "../lib/sip";
 import "../styles/sip.css";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { useOpenPref } from "../components/DcfIntro";
 import { useAuthMaybe } from "../lib/auth";
 import { capFirst } from "../lib/dots";
+import { RUPEE_CEILING, labelPx, rupeeTicks } from "../lib/calcFormat";
 
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-/** A number that glides to its new value (instant when the visitor prefers less motion). */
-function useGlide(target: number, ms = 450): number {
+/** A number that glides to its new value (instant when the visitor prefers less motion). Task #732 (QA Q32): 250 ms (it was 450), easing out with no
+ *  overshoot; the in-between figures are hidden from screen readers, which hear only the final value (an sr-only line beside each figure). */
+function useGlide(target: number, ms = 250): number {
   const [v, setV] = useState(target);
   const from = useRef(target);
   useEffect(() => {
@@ -77,8 +79,8 @@ function Field({ label, value, onChange, min, max, prefix, suffix, hint, digits 
   const show = (x: number) => `${prefix === "₹" ? "₹" : ""}${x.toLocaleString("en-IN")}${suffix ? (suffix === "%" ? "%" : " " + (x === 1 && suffix === "years" ? "year" : suffix)) : ""}`;
   const commit = (raw: string) => {
     setEditing(false);
-    const t = raw.replace(/[,\s₹%]/g, "");
-    const v = Number(t);
+    const t = raw.replace(/[,\s₹%]/g, "").replace(/^[−–]/, "-");
+    const v = /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;   // task #732 (Q11): "1e3" is not read as 1,000
     if (!t || !Number.isFinite(v)) { setErr(`Enter a number from ${show(min)} to ${show(max)}.`); onBad?.(true); return; }
     if (v < min || v > max) { setErr(`Enter a number from ${show(min)} to ${show(max)}; ${show(value)} is used until then.`); onBad?.(true); return; }
     setErr(null); onBad?.(false);
@@ -131,7 +133,9 @@ function Donut({ invested, gain, value }: { invested: number; gain: number; valu
         <circle cx="90" cy="90" r={r} className="sip-d-gain" strokeDasharray={`${c} ${c}`} />
         <circle cx="90" cy="90" r={r} className="sip-d-inv" strokeDasharray={`${inv} ${c}`} />
       </svg>
-      <div className="sip-d-c" title={`Expected amount ${rupees(value)}`}><span>Expected amount</span><b className={ringSize(short(value))}>{short(shown)}</b><small>{times(invested ? value / invested : 0)} what you put in</small></div>
+      {/* task #732 (Q28): above 1,000× the "times what you put in" line is dropped (it crammed four lines into the ring); the figure never breaks */}
+      <div className="sip-d-c" title={`Expected amount ${rupees(value)}`}><span>Expected amount</span><b className={ringSize(short(value))} aria-hidden="true">{short(shown)}</b><span className="sr-only">{short(value)}</span>
+        {invested > 0 && value / invested < 1000 && <small>{times(value / invested)} what you put in</small>}</div>
     </div>
     </ChartZoom>
   );
@@ -154,10 +158,12 @@ function GrowthChart({ s, band }: { s: SipState; band: Band }) {
   }, []);
   // drawn at the size it is shown, so labels stay readable on a phone instead of shrinking with the picture
   const [, H] = useZoomHeight<SVGSVGElement>(width < 600 ? 250 : 320, svg);   // task #167: in full screen it fills the height too
-  const W = width, L = width < 600 ? 50 : 64, R = 14, T = 24, B = 30;
   const n = r.n || 1;
   const top = Math.max(r.value, band ? band.hi[band.hi.length - 1] : 0, 1);
   const ticks = niceTicks(0, top, 5);
+  // task #732 (QA Q29): the ticks share one unit and one precision, and the left margin is as wide as the widest label, so none is cut at the card edge
+  const tickText = rupeeTicks(ticks);
+  const W = width, L = Math.max(width < 600 ? 50 : 64, labelPx(Math.max(...tickText.map((t) => t.length)), 12)), R = 14, T = 24, B = 30;
   const ymax = Math.max(top, ticks[ticks.length - 1] || top);
   const X = (m: number) => L + (m / n) * (W - L - R), Y = (v: number) => T + (1 - v / ymax) * (H - T - B);
   const pts = r.monthly;
@@ -167,7 +173,8 @@ function GrowthChart({ s, band }: { s: SipState; band: Band }) {
   const yearsTotal = n / 12, slots = Math.max(4, Math.floor(W / 70));
   const everyY = [1, 2, 5, 10, 25].find((k) => yearsTotal / k <= slots) ?? 25;
   const xt: number[] = []; for (let y = 0; y <= yearsTotal; y += everyY) xt.push(y * 12);
-  const ms = milestones(r).filter((x) => x.m < n).slice(-4);
+  // task #732 (QA Q29): a round amount reached in the first few months is not labelled: its label sat on the "Now" dot and the ₹0 tick
+  const ms = milestones(r).filter((x) => x.m < n && x.m >= n * 0.06 && T + (1 - pts[x.m].value / ymax) * (H - T - B) < H - B - 22).slice(-4);
   const over = gainsOvertake(r);
   const hv = hover == null ? null : pts[Math.round(hover)];
   const move = (e: React.PointerEvent) => {
@@ -188,7 +195,7 @@ function GrowthChart({ s, band }: { s: SipState; band: Band }) {
           <linearGradient id="sipV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="var(--gold)" stopOpacity=".42" /><stop offset="1" stopColor="var(--gold)" stopOpacity=".02" /></linearGradient>
           <linearGradient id="sipI" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="var(--k1)" stopOpacity=".38" /><stop offset="1" stopColor="var(--k1)" stopOpacity=".06" /></linearGradient>
         </defs>
-        {ticks.map((t) => <g key={t} className="sip-grid"><line x1={L} x2={W - R} y1={Y(t)} y2={Y(t)} /><text x={L - 10} y={Y(t) + 4} textAnchor="end">{short(t)}</text></g>)}
+        {ticks.map((t, k) => <g key={t} className="sip-grid"><line x1={L} x2={W - R} y1={Y(t)} y2={Y(t)} /><text x={L - 10} y={Y(t) + 4} textAnchor="end">{tickText[k]}</text></g>)}
         {xt.map((m) => <text key={m} className="sip-xt" x={X(m)} y={H - 10} textAnchor="middle">{m === 0 ? "Now" : `${m / 12}y`}</text>)}
         {band && <path className="sip-band" d={band.hi.map((v, k) => `${k ? "L" : "M"}${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join("") + band.lo.map((_, k) => `L${X(band.lo.length - 1 - k).toFixed(1)} ${Y(band.lo[band.lo.length - 1 - k]).toFixed(1)}`).join("") + "Z"} />}
         <path d={area(valueLine)} fill="url(#sipV)" className="sip-a" />
@@ -196,7 +203,7 @@ function GrowthChart({ s, band }: { s: SipState; band: Band }) {
         <path d={invLine} className="sip-l-inv" />
         <path d={valueLine} className="sip-l-val" />
         {over != null && over < n && W >= 520 && <g className="sip-over"><line x1={X(over)} x2={X(over)} y1={T} y2={H - B} /><text x={X(over) + (over > n * 0.6 ? -6 : 6)} y={T + 12} textAnchor={over > n * 0.6 ? "end" : "start"}>Gains pass what you put in · {capFirst(duration(over))}</text></g>}
-        {ms.map((x) => <g key={x.amount} className="sip-ms"><circle cx={X(x.m)} cy={Y(pts[x.m].value)} r="4.5" /><text x={X(x.m)} y={Y(pts[x.m].value) - 10} textAnchor="middle">{short(x.amount)}</text></g>)}
+        {ms.map((x) => <g key={x.amount} className="sip-ms"><circle cx={X(x.m)} cy={Y(pts[x.m].value)} r="4.5" /><text x={X(x.m)} y={Y(pts[x.m].value) - 10} textAnchor="middle">{rupeeTicks([x.amount])[0]}</text></g>)}
         {hv && (
           <g className="sip-hover">
             <line x1={X(hv.m)} x2={X(hv.m)} y1={T} y2={H - B} />
@@ -269,7 +276,9 @@ function StepCompare({ s, r }: { s: SipState; r: ReturnType<typeof project> }) {
   if (!last) return null;
   return (
     <div className="sip-cmp">
-      <p>The SIP rises from <b>{rupees(s.monthly)}</b> to <b>{rupees(last.sip)}</b> a month by year {Math.ceil(last.year)}.</p>
+      {/* task #732 (QA Q32): at a 0 step-up it stays put; it said "rises from ₹2,500 to ₹2,500" */}
+      {last.sip > s.monthly + 0.5 ? <p>The SIP rises from <b>{rupees(s.monthly)}</b> to <b>{rupees(last.sip)}</b> a month by year {Math.ceil(last.year)}.</p>
+        : <p>The SIP stays at <b>{rupees(s.monthly)}</b> a month: the step-up is 0.</p>}
       <p>A Normal SIP of {rupees(s.monthly)} a month comes to <b title={rupees(flat.value)}>{money(flat.value)}</b>. The step-up adds <b className="up">{money(r.value - flat.value)}</b> to the value, on {money(r.invested - flat.invested)} more put in.</p>
     </div>
   );
@@ -414,15 +423,18 @@ export function SipCalculator() {
 
           <div className={"sip-out" + (stale ? " sip-stale" : "")}>
             {stale && <p className="sip-stale-note" role="status" data-testid="sip-stale">{stale}</p>}
-            <div className="sip-kv"><span>Invested amount</span><b title={rupees(invested)}>{money(invested)}</b></div>
-            <div className="sip-kv gain"><span>Wealth gained</span><b title={rupees(gain)}>{money(gain)}</b></div>
-            <div className="sip-big"><span>Expected amount</span><b title={rupees(value)}>{money(value)}</b><small>after {duration(r.n)}{s.lumpSum ? `, including ${money(r.lumpValue)} from the one-time amount` : ""}</small></div>
+            <div className="sip-kv"><span>Invested amount</span><b title={rupees(r.invested)} aria-hidden="true">{money(invested)}</b><span className="sr-only">{money(r.invested)}</span></div>
+            <div className="sip-kv gain"><span>Wealth gained</span><b title={rupees(r.gain)} aria-hidden="true">{money(gain)}</b><span className="sr-only">{money(r.gain)}</span></div>
+            <div className="sip-big"><span>Expected amount</span><b title={rupees(r.value)} aria-hidden="true">{money(value)}</b><span className="sr-only">{money(r.value)}</span>
+              <small>after {duration(r.n)}{s.lumpSum ? `, including ${money(r.lumpValue)} from the one-time amount` : ""}{r.value >= RUPEE_CEILING ? ". More than ₹1,00,000 lakh crore; the year-by-year table has the exact figures" : ""}</small></div>
+            <p className="sr-only" role="status" aria-live="polite">Expected amount {money(r.value)} after {duration(r.n)}; invested {money(r.invested)}; wealth gained {money(r.gain)}.</p>
+            {s.annualReturn > 30 && <div className="sip-warn" role="note"><b>Worth a second look: allowed, but unusual.</b> {s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year, every year for {duration(r.n)}, is far above what any stock market index has returned over long periods (most have returned about 10% to 15% a year).</div>}
             {step && <StepCompare s={s} r={r} />}
             <p className="sip-basis">A projection at a constant {s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year, not a forecast: {s.compounding === "monthly" ? "annual return ÷ 12 as the monthly rate" : "the effective monthly rate"}, each instalment paid at the {s.timing === "end" ? "end" : "start"} of the month.{" "}
               <button type="button" className="sip-link" aria-controls="sipOpts" onClick={() => setMore(true)}>Change</button></p>
             <div className="sip-real">
               <div><span>In today's money</span><b title={rupees(real)}>{money(real)}</b></div>
-              <label>at <input type="number" min={0} max={LIMITS.inflationMax} step={0.5} value={s.inflation} onChange={(e) => { const v = Number(e.target.value); if (e.target.value !== "" && Number.isFinite(v) && v >= 0 && v <= LIMITS.inflationMax) set("inflation", v); }} aria-label={`Inflation a year in per cent, 0 to ${LIMITS.inflationMax}`} />% inflation a year</label>
+              <InflationBox value={s.inflation} onChange={(v) => set("inflation", v)} />
             </div>
             <div className="sip-acts">
               <Link className="btn primary" to="/funds">Find funds to compare</Link>
@@ -440,7 +452,8 @@ export function SipCalculator() {
           <GrowthChart s={s} band={band} />
           <ul className="sip-keys">
             <li><i className="v" />Value</li><li><i className="i" />Money put in</li>
-            {band && <li><i className="b" />{band.loRate}% to {band.hiRate}% a year: {short(band.lo[band.lo.length - 1])} to {short(band.hi[band.hi.length - 1])}</li>}
+            {/* task #732 (QA Q29): a band cut at the 0% or 50% limit says so */}
+            {band && <li><i className="b" />{band.loRate}%{s.annualReturn - 3 < LIMITS.returnMin ? " (the minimum)" : ""} to {band.hiRate}%{s.annualReturn + 3 > LIMITS.returnMax ? " (the maximum)" : ""} a year: {short(band.lo[band.lo.length - 1])} to {short(band.hi[band.hi.length - 1])}</li>}
           </ul>
         </section>
 
@@ -499,7 +512,7 @@ function GoalPlanner({ s }: { s: SipState }) {
     <div className="sip-goal">
       <div className="sip-goal-in">
         <Field label="Your goal" value={goal} onChange={setGoal} onBad={setBadGoal} min={LIMITS.goalMin} max={LIMITS.goalMax} prefix="₹" />
-        <div className="sip-chips">{presets.map((p) => <button key={p} type="button" className={goal === p ? "on" : ""} onClick={() => { setGoal(p); setBadGoal(false); }}>{short(p)}</button>)}</div>
+        <div className="sip-chips">{presets.map((p) => <button key={p} type="button" className={goal === p ? "on" : ""} onClick={() => { setGoal(p); setBadGoal(false); }}>{rupeeTicks([p])[0]}</button>)}</div>
         <label className="sip-tog"><input type="checkbox" checked={today} onChange={(e) => setToday(e.target.checked)} /><span />The goal is in today's money (grow it by {s.inflation}% inflation a year)</label>
       </div>
       <div className={"sip-goal-out" + (badGoal ? " sip-stale" : "")}>
@@ -535,11 +548,31 @@ function Waiting({ s }: { s: SipState }) {
   );
 }
 
+/** Task #732 (QA Q31): the four tax boxes are labelled (LTCG rate %, LTCG exemption ₹ a year, STCG rate %, Cess %), limited to 0–50% and ₹0–₹10 lakh,
+ *  and a value outside the limits is said under the box while the last valid one is used, the main fields' pattern. */
+function TaxBox({ k, value, onChange }: { k: keyof TaxRules; value: number; onChange: (v: number) => void }) {
+  const id = useId(), lim = TAX_LIMITS[k];
+  const [text, setText] = useState(String(value));
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) { setSeen(value); setText(String(value)); }
+  const fmt = (x: number) => (lim.unit === "₹" ? rupees(x) : `${x}%`);
+  const v = Number(text.replace(/[,\s₹%]/g, ""));
+  const bad = text.trim() === "" || !/^\d*\.?\d*$/.test(text.replace(/[,\s₹%]/g, "")) || !Number.isFinite(v) || v < lim.min || v > lim.max;
+  return (
+    <div className={"sip-rule-f" + (bad ? " bad" : "")}>
+      <label htmlFor={id}>{lim.label} ({lim.unit === "₹" ? "₹ a year" : "%"})</label>
+      <input id={id} inputMode="decimal" value={text} aria-invalid={bad || undefined} aria-describedby={bad ? id + "e" : undefined}
+        onChange={(e) => { const t = e.target.value; setText(t); const x = Number(t.replace(/[,\s₹%]/g, "")); if (t.trim() !== "" && /^\d*\.?\d*$/.test(t.replace(/[,\s₹%]/g, "")) && x >= lim.min && x <= lim.max) { setSeen(x); onChange(x); } }} />
+      {bad && <p className="sip-err" id={id + "e"} role="alert">Enter {fmt(lim.min)} to {fmt(lim.max)}; {fmt(value)} is used until then.</p>}
+    </div>
+  );
+}
+
 function TaxPane({ s }: { s: SipState }) {
   const [rules, setRules] = useState<TaxRules>(EQUITY_TAX_2024);
   const t = equityTax(toInput(s), rules);
   const r = project(toInput(s));
-  const setR = (k: keyof TaxRules, v: string) => setRules((x) => ({ ...x, [k]: Math.max(0, Number(v) || 0) }));
+  const setR = (k: keyof TaxRules) => (v: number) => setRules((x) => ({ ...x, [k]: v }));
   return (
     <div className="sip-tax">
       <div className="sip-tax-out">
@@ -548,16 +581,32 @@ function TaxPane({ s }: { s: SipState }) {
         <div className="sip-gc hi"><span>After tax</span><b>{rupees(t.afterTax)}</b><small>{nf(r.value ? (t.tax / r.value) * 100 : 0, 1)}% of the value goes in tax</small></div>
       </div>
       <details className="sip-rules">
-        <summary>Tax rules used (equity funds, from 23 July 2024) · Change them</summary>
+        <summary>Tax rules used (equity funds, from 23 July 2024; still current for FY 2026-27) · Change them</summary>
         <div className="sip-rule-in">
-          <label>Long-term rate <input type="number" step="0.5" value={rules.ltcgPct} onChange={(e) => setR("ltcgPct", e.target.value)} />%</label>
-          <label>Yearly long-term exemption ₹<input type="number" step="5000" value={rules.exemption} onChange={(e) => setR("exemption", e.target.value)} /></label>
-          <label>Short-term rate <input type="number" step="0.5" value={rules.stcgPct} onChange={(e) => setR("stcgPct", e.target.value)} />%</label>
-          <label>Cess <input type="number" step="1" value={rules.cessPct} onChange={(e) => setR("cessPct", e.target.value)} />%</label>
-          <button type="button" className="btn" onClick={() => setRules(EQUITY_TAX_2024)}>Reset</button>
+          {(["ltcgPct", "exemption", "stcgPct", "cessPct"] as const).map((k) => <TaxBox key={k} k={k} value={rules[k]} onChange={setR(k)} />)}
+          <button type="button" className="btn" onClick={() => setRules({ ...EQUITY_TAX_2024 })}>Reset</button>
         </div>
-        <p className="sip-hint">Each instalment is its own purchase: held more than 12 months it is long-term, otherwise short-term. Assumes everything is sold in one financial year, no other gains that year, and no surcharge. Debt funds are taxed at your slab rate and are not modelled. Tax rules change; check the current rules or ask a tax adviser.</p>
+        <p className="sip-hint">Long-term 12.5% on gains above ₹1.25 lakh a year and short-term 20%, plus 4% cess: the rules since 23 July 2024, unchanged in Budget 2026 and still current for FY 2026-27. Each instalment is its own purchase: held more than 12 months it is long-term, otherwise short-term. Assumes everything is sold in one financial year, no other gains that year, and no surcharge. Debt funds are taxed at your slab rate and are not modelled. Tax rules change; check the current rules or ask a tax adviser.</p>
       </details>
+    </div>
+  );
+}
+
+/** Task #732 (QA Q30): the "in today's money" inflation box follows the main fields' pattern: a value outside 0% to 30%, empty or not a number is said
+ *  under the box with a red border, and the last valid rate is used (and named) until then; nothing is clamped or kept silently. */
+function InflationBox({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  const id = useId();
+  const [text, setText] = useState(String(value));
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) { setSeen(value); setText(String(value)); }
+  const t = text.replace(/[\s%]/g, "").replace(/^[−–]/, "-"), v = /^-?\d*\.?\d+$|^-?\d+\.?$/.test(t) ? Number(t) : NaN;
+  const bad = !(v >= 0 && v <= LIMITS.inflationMax);
+  return (
+    <div className={"sip-inf" + (bad ? " bad" : "")}>
+      <label htmlFor={id}>at <input id={id} inputMode="decimal" value={text} aria-invalid={bad || undefined} aria-describedby={bad ? id + "e" : undefined}
+        aria-label={`Inflation a year in per cent, 0 to ${LIMITS.inflationMax}`}
+        onChange={(e) => { const x = e.target.value; setText(x); const y = x.replace(/[\s%]/g, ""); const n = /^\d*\.?\d+$|^\d+\.?$/.test(y) ? Number(y) : NaN; if (n >= 0 && n <= LIMITS.inflationMax) { setSeen(n); onChange(n); } }} />% inflation a year</label>
+      {bad && <p className="sip-err" id={id + "e"} role="alert">Enter 0% to {LIMITS.inflationMax}%; {value.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% is used until then.</p>}
     </div>
   );
 }

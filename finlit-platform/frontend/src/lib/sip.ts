@@ -11,6 +11,8 @@
 // Every figure is worked out month by month in full precision; rounding to the rupee happens only on screen. When there is no step-up,
 // the month-by-month result equals the closed formula above (checked in the tests to a fraction of a paisa).
 
+import { rupeesC } from "./calcFormat";
+
 export type Timing = "end" | "start";
 export type Compounding = "monthly" | "effective";
 export type StepUp = { kind: "none" | "pct" | "amount"; value: number };
@@ -168,17 +170,11 @@ export function equityTax(inp: SipInput, rules: TaxRules = EQUITY_TAX_2024): Tax
 // ------------------------------------------------------------------------------------------------- words and the share link
 /** ₹ in the Indian way, whole rupees: ₹5,75,097. */
 export const rupees = (v: number) => (v < 0 ? "−" : "") + "₹" + Math.round(Math.abs(v)).toLocaleString("en-IN");
-/** Short form for chart axes and milestones: ₹12.5 L, ₹3.2 Cr. */
+/** Short form for the cards, legends and milestones: ₹68,600, ₹12.50 L, ₹3.20 Cr, ₹108.74 lakh Cr. Task #732 (QA Q28, Q33): one precision (2 decimals) in
+ *  every unit, no Western "k" and no "L Cr"; beyond ₹1,00,000 lakh crore it reads "> ₹1,00,000 lakh Cr" instead of an 18-digit figure. */
 export function short(v: number): string {
-  const a = Math.abs(v), s = v < 0 ? "−" : "";
-  if (!Number.isFinite(a)) return "—";
-  if (a >= 1e12) return `${s}₹${trim(a / 1e12)} L Cr`;     // task #399: lakh crore, so ₹10,87,37,43,05,90,735 reads "₹108.74 L Cr", never "₹10873743 Cr"
-  if (a >= 1e7) return `${s}₹${trim(a / 1e7)} Cr`;
-  if (a >= 1e5) return `${s}₹${trim(a / 1e5)} L`;
-  if (a >= 1e3) return `${s}₹${trim(a / 1e3)}k`;
-  return `${s}₹${Math.round(a)}`;
+  return Number.isFinite(v) ? rupeesC(v, { whole: true }) : "—";
 }
-const trim = (x: number) => (x >= 100 ? Math.round(x).toLocaleString("en-IN") : x.toFixed(2).replace(/\.?0+$/, ""));
 /** task #399: a box's figure: in full up to ₹999 crore (13 characters at most), the short form above that; the full amount goes in the box's title. */
 export const money = (v: number) => (Math.abs(v) < 1e10 ? rupees(v) : short(v));
 /** task #399: "1.92×", "18.6×", "1,81,229×": what the plan grows to against what was put in. */
@@ -187,6 +183,11 @@ export function times(x: number): string {
   if (x >= 1000) return Math.round(x).toLocaleString("en-IN") + "×";
   return (x >= 100 ? x.toFixed(1) : x.toFixed(2)) + "×";
 }
+/** Task #732 (QA Q31): the tax boxes' limits: rates from 0% to 50%, the yearly exemption from ₹0 to ₹10 lakh. */
+export const TAX_LIMITS: Record<keyof TaxRules, { min: number; max: number; label: string; unit: "%" | "₹" }> = {
+  ltcgPct: { min: 0, max: 50, label: "LTCG rate", unit: "%" }, exemption: { min: 0, max: 1_000_000, label: "LTCG exemption a year", unit: "₹" },
+  stcgPct: { min: 0, max: 50, label: "STCG rate", unit: "%" }, cessPct: { min: 0, max: 50, label: "Cess", unit: "%" },
+};
 /** "12 years 3 months", "11 months". */
 export function duration(months: number): string {
   const y = Math.floor(months / 12), m = months % 12;

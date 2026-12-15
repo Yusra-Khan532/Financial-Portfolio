@@ -88,7 +88,12 @@ export function rupeeTicks(ticks: number[]): string[] {
   const { div, unit } = unitOf(top);
   const scaled = ticks.map((t) => t / div);
   const d = [0, 1, 2].find((k) => scaled.every((s) => Math.abs(roundTo(s, k) - s) < 1e-9)) ?? 2;
-  return ticks.map((t, i) => (t < 0 ? MINUS : "") + "₹" + (top >= RUPEE_CEILING ? countC(Math.abs(scaled[i]) * div / LAKH_CRORE, 0) + " lakh Cr" : grp(Math.abs(scaled[i]), d) + (t === 0 ? "" : unit)));
+  if (top >= RUPEE_CEILING) {   // beyond any real amount the axis reads in powers of ten ("₹5 × 10²¹"), not in a run of lakh-crore digits
+    const e = Math.floor(Math.log10(top)), sup = (n: number) => String(n).split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]).join("");
+    const m = ticks.map((t) => t / 10 ** e), dd = [0, 1, 2].find((k) => m.every((x) => Math.abs(roundTo(x, k) - x) < 1e-9)) ?? 2;
+    return ticks.map((t, i) => (t === 0 ? "₹0" : (t < 0 ? MINUS : "") + "₹" + grp(Math.abs(m[i]), dd) + " × 10" + sup(e)));
+  }
+  return ticks.map((t, i) => (t === 0 ? "₹0" : (t < 0 ? MINUS : "") + "₹" + grp(Math.abs(scaled[i]), d) + unit));
 }
 /** Width in px an SVG tick label needs at a given font size (a digit is about 0.6 em wide). */
 export const labelPx = (chars: number, fontPx = 11) => Math.ceil(chars * fontPx * 0.62) + 10;
