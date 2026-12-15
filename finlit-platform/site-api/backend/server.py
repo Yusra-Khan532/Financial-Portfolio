@@ -3007,6 +3007,29 @@ def _normalize_profile(payload, instrument):
     }
 
 
+HISTORY_PRICE_DAYS = 365 * 4 + 180     # 3.6.22: FinEdge's daily prices shorter than this do not cover the own-history window
+
+
+def _history_prices(price_history, upstox_key, fetch=None):
+    """3.6.22 (owner, 15 December 2026; LTM Ltd): the closing prices the own P/E and P/B history is rebuilt from. FinEdge's series under a renamed
+    company's new symbol can start at the rename; when it covers less than about 4.5 years, Upstox's six-year series (by ISIN, so the rename does not
+    cut it) is used for this history only. Risk measures keep their own prices. None when FinEdge's series is long enough or Upstox gives nothing longer."""
+    days = sorted(row["date"] for row in price_history or [] if row.get("date"))
+    try:
+        span = (date.fromisoformat(days[-1]) - date.fromisoformat(days[0])).days if days else 0
+    except ValueError:
+        span = 0
+    if span >= HISTORY_PRICE_DAYS or not upstox_key:
+        return None
+    try:
+        longer = (fetch or _fetch_upstox_price_history)(upstox_key)
+    except Exception:
+        logger.info("Optional Upstox price history for the own valuation history was not read")
+        return None
+    other = sorted(row["date"] for row in longer or [] if isinstance(row, dict) and row.get("date"))
+    return {"price": longer, "source": "upstox"} if other and (not days or other[0] < days[0]) else None
+
+
 def _normalize_price_history(payload):
     rows = _payload_items(payload, ["price", "quotes", "dailyQuotes", "data", "results", "history"])
     history = []
@@ -4168,6 +4191,7 @@ def _fetch_stock_fundamentals(query: str, statement_type: str = "consolidated", 
         "standaloneCashflow": standalone_cash_rows,
         "benchmarkObservations": benchmark_observations}
     model_inputs["technicalPrices"] = resolved_prices.get("prices", {})
+    model_inputs["historyPrices"] = _history_prices(price_history, upstox_key)
     model_inputs["leverage"] = ratio_payloads[1]
     model_inputs["liquidity"] = ratio_payloads[2]       # FinEdge "li": interest coverage (TTM first), the company report's figure (task #199)
     model_inputs["secondaryLeverage"] = next((row.get("company_value") for row in upstox_ratio_payload
