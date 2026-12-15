@@ -63,6 +63,48 @@
   --cdw-t: 160ms;
 }
 
+/* Task #735 (14 Dec 2026, "UI REDESIGN: CONCALL MONITOR PAGE — MATCH MUTUAL FUNDS DESIGN SYSTEM"): everything under the header island takes the Mutual
+   funds page's design values (measured on /funds: its heading and table cards, its filter bar, its overview box, its chips, switches and labels), read
+   through the site's tokens so light and dark follow. They are set on .cdw-main (the page under the header) and on .cdw-modal (the call window) only:
+   the header island (Results / News & filings / Concall monitor and the call search) keeps inheriting the pack's tokens above from .cdw, and no rule that
+   draws it is changed, so it stays pixel-identical ("The Concall Monitor header/navigation area is strictly off-limits"). The call types' colours (the
+   earnings green, the investor amber) keep their meaning. */
+.cdw .cdw-main, .cdw .cdw-modal {
+  --cdw-bg: var(--s1);
+  --cdw-side: var(--s1);
+  --cdw-panel: var(--s1);
+  --cdw-raise: var(--s2);
+  --cdw-tile: var(--s3);
+  --cdw-line: var(--border);
+  --cdw-line2: var(--border-strong);
+  --cdw-lineH: var(--gold);                                      /* /funds: a chip's hover edge (mf341.css .mf-freq-b:hover) */
+  --cdw-hov: color-mix(in srgb, var(--gold) 6%, var(--s1));       /* /funds: a table row's hover */
+  --cdw-tx: var(--text);
+  --cdw-tx2: var(--muted);
+  --cdw-tx3: var(--faint);
+  --cdw-acc: var(--btn-bg);                                      /* /funds: the chosen chip's green (funds656.css) */
+  --cdw-accTx: var(--btn-fg);
+  --cdw-accT: color-mix(in srgb, var(--btn-bg) 14%, transparent);
+  --cdw-pos: var(--gain);
+  --cdw-sh: var(--ov-shadow);                                    /* /funds: its pop-ups (filterbar656.css .fb-pop) */
+  /* the /funds heading and table card (finlit.css .card, account.css): a faint gold wash over s1, the frame line, the card shadow */
+  --cdw-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--gold) 5%, var(--s1)), var(--s1) 120px);
+  --cdw-card-line: color-mix(in srgb, var(--border-strong) 65%, var(--border));
+  --cdw-card-sh: var(--shadow);
+  /* /funds: the labels above its filters (filterbar656.css --fb-head) and its secondary buttons (.btn) */
+  --cdw-head: var(--gain);
+  --cdw-btn-sh: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(0, 0, 0, .08);
+  /* the site's own corners (ui-tokens.css --r-card 18px, --r-ctl 12px), as /funds; the island above keeps the pack's 12 and 8 */
+  --r-card: 18px; --r-ctl: 12px;
+  color: var(--cdw-tx);
+}
+:root[data-theme="light"] .cdw .cdw-main, :root[data-theme="light"] .cdw .cdw-modal {
+  --cdw-card-bg: var(--s1);
+  --cdw-card-line: color-mix(in srgb, var(--border-strong) 50%, var(--border));
+  --cdw-card-sh: 0 1px 0 rgba(20, 19, 15, .04);
+  --cdw-head: var(--btn-bg);
+}
+
 .cdw { color: var(--cdw-tx); font-family: var(--sans, Inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: var(--fs-13); line-height: 1.5; -webkit-font-smoothing: antialiased; }
 :where(.cdw) *, :where(.cdw) *::before, :where(.cdw) *::after { box-sizing: border-box; }
 :where(.cdw) button, :where(.cdw) input, :where(.cdw) select { font: inherit; color: inherit; }
@@ -73,14 +115,17 @@
 .cdw .cdw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- primitives ---------- */
-.cdw .cdw-card { background: var(--cdw-panel); border: 1px solid var(--cdw-line); border-radius: var(--r-card); }
-.cdw .cdw-lbl { font-size: var(--fs-12); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--cdw-tx3); }
-.cdw .cdw-btn { height: 34px; padding: 0 14px; --r-ctl: 7px; border-radius: var(--r-ctl); border: 1px solid var(--cdw-line2); background: var(--cdw-raise); font-size: var(--fs-12); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all var(--cdw-t) ease; white-space: nowrap; }
+/* task #735: a card is the /funds card (its heading and table cards): the gold wash over s1, the frame line, 18px corners, the card shadow */
+.cdw .cdw-card { background: var(--cdw-card-bg); border: 1px solid var(--cdw-card-line); border-radius: var(--r-card); box-shadow: var(--cdw-card-sh); }
+/* a label is the /funds filter label: 12px bold capitals in the bar's green */
+.cdw .cdw-lbl { font-size: var(--fs-12); font-weight: 700; line-height: var(--lh-12); letter-spacing: .06em; text-transform: uppercase; color: var(--cdw-head); }
+/* a button is the /funds secondary button (.btn): s2, the control line, 12px corners, 13/600, its soft inner light */
+.cdw .cdw-btn { height: 34px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--cdw-line2); background: var(--cdw-raise); font-size: var(--fs-13); font-weight: 600; box-shadow: var(--cdw-btn-sh); display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all var(--cdw-t) ease; white-space: nowrap; }
 .cdw .cdw-btn:hover { border-color: var(--cdw-lineH); background: var(--cdw-tile); }
 .cdw .cdw-btn--primary { background: var(--cdw-acc); border-color: var(--cdw-acc); color: var(--cdw-accTx); font-weight: 600; }
 .cdw .cdw-btn--primary:hover { background: var(--cdw-acc); filter: brightness(1.08); }
-.cdw .cdw-btn--sm { height: 30px; font-size: var(--fs-12); padding: 0 11px; }
-.cdw .cdw-ic { width: 34px; height: 34px; --r-ctl: 7px; border-radius: var(--r-ctl); border: 1px solid var(--cdw-line2); background: var(--cdw-raise); display: inline-flex; align-items: center; justify-content: center; color: var(--cdw-tx2); transition: all var(--cdw-t) ease; padding: 0; flex-shrink: 0; }
+.cdw .cdw-btn--sm { height: 30px; font-size: var(--fs-13); padding: 0 12px; }
+.cdw .cdw-ic { width: 34px; height: 34px; border-radius: var(--r-ctl); border: 1px solid var(--cdw-line2); background: var(--cdw-raise); display: inline-flex; align-items: center; justify-content: center; color: var(--cdw-tx2); transition: all var(--cdw-t) ease; padding: 0; flex-shrink: 0; }
 .cdw .cdw-ic:hover { color: var(--cdw-tx); border-color: var(--cdw-lineH); }
 .cdw .cdw-ic--sm { width: 30px; height: 30px; }
 .cdw .cdw-ic:disabled { opacity: .4; cursor: default; }
@@ -88,33 +133,44 @@
 .cdw .cdw-input { height: 38px; width: 100%; border-radius: var(--r-ctl); border: 1px solid var(--cdw-line2); background: var(--cdw-bg); padding: 0 12px 0 36px; font-size: var(--fs-12); outline: none; transition: border-color var(--cdw-t); }
 .cdw .cdw-input:focus { border-color: var(--cdw-acc); }
 .cdw .cdw-input::placeholder { color: var(--cdw-tx3); }
-.cdw .cdw-seg { display: flex; height: 38px; border: 1px solid var(--cdw-line2); border-radius: var(--r-ctl); padding: 3px; background: var(--cdw-bg); gap: 2px; }
-.cdw .cdw-seg button { border: 0; background: none; --r-ctl: 6px; border-radius: var(--r-ctl); font-size: var(--fs-12); color: var(--cdw-tx2); padding: 0 12px; transition: all var(--cdw-t); white-space: nowrap; }
-.cdw .cdw-seg button:hover { color: var(--cdw-tx); }
-.cdw .cdw-seg button.is-on { background: var(--cdw-tile); color: var(--cdw-tx); font-weight: 500; }
-.cdw .cdw-seg .cdw-count { font-size: var(--fs-12); color: var(--cdw-tx3); margin-left: 4px; }
-.cdw .cdw-pill { height: 32px; padding: 0 14px; border-radius: var(--ui-r-pill); border: 1px solid var(--cdw-line2); background: var(--cdw-panel); display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-12); color: var(--cdw-tx2); transition: all var(--cdw-t); white-space: nowrap; }
+/* Latest / Upcoming and the sort are the /funds switch (mf341.css .mf-list .seg): one box with the control line and 12px corners, the parts edge to edge
+   with a hairline between, the chosen one filled in the text colour (the box keeps its 38px) */
+.cdw .cdw-seg { display: flex; height: 38px; border: 1px solid var(--cdw-line2); border-radius: var(--r-ctl); padding: 0; background: var(--cdw-bg); gap: 0; overflow: hidden; }
+.cdw .cdw-seg button { border: 0; background: none; border-radius: 0; font-size: var(--fs-13); font-weight: 600; color: var(--cdw-tx2); padding: 0 14px; transition: all var(--cdw-t); white-space: nowrap; }
+.cdw .cdw-seg button + button { border-left: 1px solid var(--cdw-line); }
+.cdw .cdw-seg button:hover { color: var(--cdw-tx); background: var(--cdw-hov); }
+.cdw .cdw-seg button.is-on { background: var(--ui-on-bg); color: var(--ui-on-fg); font-weight: 600; border-left-color: transparent; }
+.cdw .cdw-seg button.is-on + button { border-left-color: transparent; }
+.cdw .cdw-seg .cdw-count { font-size: var(--fs-12); font-weight: 500; color: var(--cdw-tx3); margin-left: 6px; }
+.cdw .cdw-seg button.is-on .cdw-count { color: inherit; opacity: .75; }
+/* a filter pill is the /funds quick-screen chip (mf341.css .mf-freq-b, funds656.css): the control line, s1, 13/600 in the text colour, a gold edge on
+   hover, the chosen one filled in the action green (height kept at 32px) */
+.cdw .cdw-pill { height: 32px; padding: 0 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--cdw-line2); background: var(--cdw-panel); display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); font-weight: 600; color: var(--cdw-tx); transition: all var(--cdw-t); white-space: nowrap; }
 .cdw .cdw-pill:disabled { opacity: .5; cursor: default; }
 .cdw .cdw-pill:hover:not(:disabled) { color: var(--cdw-tx); border-color: var(--cdw-lineH); }
 .cdw .cdw-pill.is-on { background: var(--cdw-acc); border-color: var(--cdw-acc); color: var(--cdw-accTx); font-weight: 600; }
-.cdw .cdw-pill .cdw-count { font-size: var(--fs-12); opacity: .75; }
-.cdw .cdw-chip-x { height: 32px; padding: 0 10px 0 14px; border-radius: var(--ui-r-pill); border: 1px dashed var(--cdw-acc); background: var(--cdw-accT); color: var(--cdw-acc); font-size: var(--fs-12); display: inline-flex; align-items: center; gap: 8px; }
-.cdw .cdw-chip-x:hover { border-style: solid; }
-.cdw .cdw-link { background: none; border: 0; padding: 0; color: var(--cdw-acc); font-size: var(--fs-12); font-weight: 500; }
+.cdw .cdw-pill .cdw-count { font-size: var(--fs-12); font-weight: 500; opacity: .75; }
+/* an applied filter is the /funds applied-filter pill (filterbar656.css .fb-pill): the action green edge over a 10% wash, 12/600 */
+.cdw .cdw-chip-x { height: 32px; padding: 0 10px 0 14px; border-radius: var(--ui-r-pill); border: 1px solid var(--cdw-acc); background: color-mix(in srgb, var(--cdw-acc) 10%, var(--cdw-panel)); color: var(--cdw-tx); font-size: var(--fs-12); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.cdw .cdw-chip-x:hover { background: color-mix(in srgb, var(--cdw-acc) 18%, var(--cdw-panel)); }
+.cdw .cdw-link { background: none; border: 0; padding: 0; color: var(--cdw-acc); font-size: var(--fs-13); font-weight: 600; }
 .cdw .cdw-link:hover { text-decoration: underline; }
-.cdw .cdw-badge { height: 22px; padding: 0 8px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* the call type, Deck and AI summary indicators: one pill size (24px, 0 10px, 12/600), each keeping its meaning; "No deck" / "No summary" a quiet outline */
+.cdw .cdw-badge { height: 24px; padding: 0 10px; border-radius: var(--ui-r-pill); border: 1px solid transparent; font-size: var(--fs-12); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .cdw .cdw-badge i { width: 6px; height: 6px; border-radius: 50%; display: block; background: currentColor; }
 .cdw .cdw-badge--E { background: var(--cdw-accT); color: var(--cdw-acc); }
 .cdw .cdw-badge--I { background: var(--cdw-warnT); color: var(--cdw-warn); }
 .cdw .cdw-badge--on { background: var(--cdw-accT); color: var(--cdw-acc); }
-.cdw .cdw-badge--off { background: transparent; color: var(--cdw-tx3); }
-.cdw .cdw-tag { height: 22px; padding: 0 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--cdw-line2); font-size: var(--fs-12); color: var(--cdw-tx2); display: inline-flex; align-items: center; }
+.cdw .cdw-badge--off { background: transparent; border-color: var(--cdw-line); color: var(--cdw-tx3); font-weight: 500; }
+/* a time or quarter tag is the /funds status chip (filterbar656.css .fb-chip): s2, the quiet line, 12px in the muted ink */
+.cdw .cdw-tag { height: 24px; padding: 0 10px; border-radius: var(--ui-r-pill); border: 1px solid var(--cdw-line); background: var(--cdw-raise); font-size: var(--fs-12); font-weight: 500; color: var(--cdw-tx2); display: inline-flex; align-items: center; }
 .cdw .cdw-lock { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: var(--ui-r-pill); background: var(--cdw-warnT); color: var(--cdw-warn); font-size: var(--fs-12); font-weight: 600; }
-.cdw .cdw-tile { --r-card: 9px; border-radius: var(--r-card); background: var(--cdw-tile); color: var(--cdw-acc); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+/* the initials tile is the /funds overview's icon tile (task468.css .mf-ov468-ic): the gain green at 16% with a 28% edge, 12px corners */
+.cdw .cdw-tile { border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gain) 16%, transparent); border: 1px solid color-mix(in srgb, var(--gain) 28%, transparent); color: var(--gain); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
 
 /* tooltip: 11.5px, 240px wide */
 .cdw .cdw-tip { position: relative; display: inline-flex; }
-.cdw .cdw-tip__box { display: none; position: absolute; z-index: 45; top: calc(100% + 8px); left: 0; width: 240px; padding: 10px 12px; background: var(--cdw-panel); border: 1px solid var(--cdw-line2); --r-card: 9px; border-radius: var(--r-card); font-size: var(--fs-12); line-height: 1.5; color: var(--cdw-tx2); font-weight: 400; text-transform: none; letter-spacing: 0; white-space: normal; box-shadow: var(--cdw-sh); text-align: left; }
+.cdw .cdw-tip__box { display: none; position: absolute; z-index: 45; top: calc(100% + 8px); left: 0; width: 240px; padding: 10px 12px; background: var(--ov-surface, var(--cdw-panel)); border: 1px solid var(--cdw-line2); border-radius: var(--r-ctl); font-size: var(--fs-12); line-height: 1.5; color: var(--cdw-tx2); font-weight: 400; text-transform: none; letter-spacing: 0; white-space: normal; box-shadow: var(--cdw-sh); text-align: left; }
 .cdw .cdw-tip:hover .cdw-tip__box, .cdw .cdw-tip:focus-within .cdw-tip__box { display: block; }
 .cdw .cdw-tip__box--up { top: auto; bottom: calc(100% + 8px); }
 .cdw .cdw-tip__box--right { left: auto; right: 0; }
@@ -131,10 +187,12 @@
 .cdw .cdw-search svg { position: absolute; left: 12px; color: var(--cdw-tx3); pointer-events: none; }
 
 /* ---------- layout ---------- */
-.cdw .cdw-main { max-width: 1920px; margin: 0 auto; padding: 24px 0 16px; display: flex; flex-direction: column; gap: 32px; }
-.cdw .cdw-h1 { margin: 8px 0 4px; font-size: var(--fs-28); font-weight: 600; line-height: 1.25; }
-.cdw .cdw-h2 { font-size: var(--fs-20); font-weight: 600; line-height: 1.3; }
-.cdw .cdw-lead { font-size: var(--fs-14); color: var(--cdw-tx2); max-width: 680px; }
+.cdw .cdw-main { max-width: 1920px; margin: 0 auto; padding: 24px 0 16px; display: flex; flex-direction: column; gap: 24px; }   /* the 24px under the header is kept */
+/* the title is the /funds title (.ph-title): Source Serif 4, 32/500 (24 on a phone); a section title the /funds section title (task468.css .mf-ov468-head h2):
+   Source Serif 4, 24/500; the lead the /funds description (16px) */
+.cdw .cdw-h1 { margin: 8px 0 4px; font-family: var(--font-serif); font-size: var(--fs-32); font-weight: 500; line-height: 1.15; letter-spacing: -.005em; }
+.cdw .cdw-h2 { font-family: var(--font-serif); font-size: var(--ui-fs-h2); font-weight: 500; line-height: var(--lh-24); letter-spacing: -.01em; }
+.cdw .cdw-lead { font-size: var(--fs-16); line-height: 1.5; color: var(--cdw-tx2); max-width: 680px; }
 .cdw .cdw-fresh { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-12); color: var(--cdw-tx2); }
 .cdw .cdw-live { width: 8px; height: 8px; border-radius: 50%; background: var(--cdw-pos); animation: cdw-pulse 2s infinite; box-shadow: 0 0 0 0 var(--cdw-pulse); }
 .cdw .cdw-sechead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -144,30 +202,33 @@
 /* ---------- ready to read ---------- */
 .cdw .cdw-spotrow { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 8px; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, black 90%, transparent); mask-image: linear-gradient(90deg, black 90%, transparent); }
 .cdw .cdw-spotrow::-webkit-scrollbar { display: none; }
-.cdw .cdw-spot { min-width: 280px; flex: 1 1 0; scroll-snap-align: start; text-align: left; padding: 16px; display: flex; flex-direction: column; gap: 12px; transition: border-color var(--cdw-t), transform var(--cdw-t), box-shadow var(--cdw-t); }
+.cdw .cdw-spot { min-width: 280px; flex: 1 1 0; scroll-snap-align: start; text-align: left; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; transition: border-color var(--cdw-t), transform var(--cdw-t), box-shadow var(--cdw-t); }
 .cdw .cdw-spot:hover, .cdw .cdw-spot:focus-visible { border-color: var(--cdw-lineH); transform: translateY(-3px); box-shadow: var(--cdw-sh); }
 .cdw .cdw-spot__head { display: flex; align-items: center; gap: 12px; width: 100%; }
 .cdw .cdw-spot .cdw-tile { width: 36px; height: 36px; font-size: var(--fs-12); transition: background var(--cdw-t), color var(--cdw-t), transform var(--cdw-t); }
 .cdw .cdw-spot:hover .cdw-tile { background: var(--cdw-acc); color: var(--cdw-accTx); transform: rotate(-4deg); }
-.cdw .cdw-spot__inside { max-height: 0; opacity: 0; overflow: hidden; transition: all .2s ease; font-size: var(--fs-12); color: var(--cdw-tx2); }
+.cdw .cdw-spot__inside { max-height: 0; opacity: 0; overflow: hidden; transition: all .2s ease; font-size: var(--fs-13); color: var(--cdw-tx2); }
 .cdw .cdw-spot:hover .cdw-spot__inside, .cdw .cdw-spot:focus-visible .cdw-spot__inside { max-height: 20px; opacity: 1; }
-.cdw .cdw-spot__go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); font-weight: 500; color: var(--cdw-acc); transition: gap var(--cdw-t); }
+.cdw .cdw-spot__go { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: 600; color: var(--cdw-acc); transition: gap var(--cdw-t); }
 .cdw .cdw-spot:hover .cdw-spot__go { gap: 10px; }
 
 /* shared name / meta lines */
-.cdw .cdw-name { display: block; font-size: var(--fs-13); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the company name is the /funds scheme name (mf341.css .mf-nm > a): 14/600 */
+.cdw .cdw-name { display: block; font-size: var(--fs-14); font-weight: 600; line-height: var(--lh-14); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cdw .cdw-meta { display: block; font-size: var(--fs-12); color: var(--cdw-tx3); }
 .cdw .cdw-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 /* ---------- filters ---------- */
-.cdw .cdw-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+/* task #735: the filter pills sit in the /funds filter bar's box (filterbar656.css .fbar): s1, the quiet line, 18px corners, 14px 16px inside; same pills, same order */
+.cdw .cdw-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding: 14px 16px; background: var(--cdw-panel); border: 1px solid var(--cdw-line); border-radius: var(--r-card); }
 .cdw .cdw-divider { width: 1px; height: 20px; background: var(--cdw-line2); }
 
 /* ---------- deck wall ---------- */
 .cdw .cdw-day { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; min-height: 30px; }
-.cdw .cdw-day__label { font-size: var(--fs-12); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--cdw-tx2); white-space: nowrap; }
+/* a day's label is the /funds label (12px bold capitals in the bar's green) */
+.cdw .cdw-day__label { font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cdw-head); white-space: nowrap; }
 .cdw .cdw-day__rule { flex: 1; height: 1px; background: var(--cdw-line); }
-.cdw .cdw-day__only { opacity: 0; transform: translateX(-4px); transition: all var(--cdw-t); height: 30px; padding: 0 10px; --r-ctl: 7px; border-radius: var(--r-ctl); border: 1px solid var(--cdw-line2); background: var(--cdw-panel); font-size: var(--fs-12); color: var(--cdw-acc); white-space: nowrap; }
+.cdw .cdw-day__only { opacity: 0; transform: translateX(-4px); transition: all var(--cdw-t); height: 30px; padding: 0 12px; border-radius: var(--r-ctl); border: 1px solid var(--cdw-line2); background: var(--cdw-panel); font-size: var(--fs-13); font-weight: 600; color: var(--cdw-acc); white-space: nowrap; }
 .cdw .cdw-day:hover .cdw-day__only, .cdw .cdw-day:focus-within .cdw-day__only { opacity: 1; transform: none; }
 .cdw .cdw-day__only:hover { border-color: var(--cdw-acc); }
 .cdw .cdw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -175,7 +236,8 @@
 .cdw .cdw-deck { text-align: left; width: 100%; padding: 0; display: flex; flex-direction: column; transition: transform var(--cdw-t) ease, border-color var(--cdw-t) ease, box-shadow var(--cdw-t) ease; animation: cdw-rise .35s ease both; }
 .cdw .cdw-deck:hover, .cdw .cdw-deck:focus-visible { transform: translateY(-3px); border-color: var(--cdw-lineH); box-shadow: var(--cdw-sh); outline: none; }
 .cdw .cdw-deck.is-sel { border-color: var(--cdw-acc); box-shadow: 0 0 0 1px var(--cdw-acc); }
-.cdw .cdw-slide { position: relative; height: 112px; background: var(--cdw-raise); border-bottom: 1px solid var(--cdw-line); --r-card: 11px; border-radius: var(--r-card) var(--r-card) 0 0; padding: 12px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+/* the slide is the /funds nested strip (s2, the quiet line) in the card's top corners (18px less the 1px edge) */
+.cdw .cdw-slide { position: relative; height: 112px; background: var(--cdw-raise); border-bottom: 1px solid var(--cdw-line); --r-card: 17px; border-radius: var(--r-card) var(--r-card) 0 0; padding: 12px 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .cdw .cdw-slide__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; transition: width var(--cdw-t) ease; }
 .cdw .cdw-deck--E .cdw-slide__bar { background: var(--cdw-acc); }
 .cdw .cdw-deck--I .cdw-slide__bar { background: var(--cdw-warn); }
@@ -196,9 +258,9 @@
 .cdw .cdw-deck:hover .cdw-slide__lines i { background: var(--cdw-lineH); }
 .cdw .cdw-deck:hover .cdw-slide__lines i:nth-child(2) { width: 96%; }
 .cdw .cdw-deck:hover .cdw-slide__lines i:nth-child(3) { width: 84%; }
-.cdw .cdw-peek { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--cdw-acc); color: var(--cdw-accTx); font-size: var(--fs-12); font-weight: 600; transform: translateY(101%); transition: transform var(--cdw-t) ease; }
+.cdw .cdw-peek { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 18px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--cdw-acc); color: var(--cdw-accTx); font-size: var(--fs-12); font-weight: 600; transform: translateY(101%); transition: transform var(--cdw-t) ease; }
 .cdw .cdw-deck:hover .cdw-peek, .cdw .cdw-deck:focus-visible .cdw-peek { transform: none; }
-.cdw .cdw-deck__body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.cdw .cdw-deck__body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .cdw .cdw-deck .cdw-name { transition: color var(--cdw-t); }
 .cdw .cdw-deck:hover .cdw-name { color: var(--cdw-acc); }
 .cdw .cdw-deck .cdw-tip:hover .cdw-badge { outline: 1px solid currentColor; }
@@ -210,13 +272,14 @@
 
 /* ---------- help ---------- */
 .cdw .cdw-help { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; margin-top: 12px; }
-.cdw .cdw-help .cdw-card { padding: 24px; }
-.cdw .cdw-acc { width: 100%; border: 0; background: none; padding: 16px; display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-14); font-weight: 500; text-align: left; border-radius: var(--r-ctl); }
+/* the questions and the source are /funds section boxes (filterbar656.css .fbar, mf.css .mf-howto): s1, the quiet line, 18px corners, no shadow */
+.cdw .cdw-help .cdw-card { padding: 18px 20px 20px; background: var(--cdw-panel); border-color: var(--cdw-line); box-shadow: none; }
+.cdw .cdw-acc { width: 100%; border: 0; background: none; padding: 16px; display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-14); font-weight: 600; text-align: left; border-radius: var(--r-ctl); }
 .cdw .cdw-acc:hover { background: var(--cdw-hov); }
 .cdw .cdw-acc span { color: var(--cdw-acc); font-size: var(--fs-16); }
 .cdw .cdw-faq { border-bottom: 1px solid var(--cdw-line); }
-.cdw .cdw-faq p { padding: 0 16px 16px; font-size: var(--fs-13); line-height: 1.65; color: var(--cdw-tx2); }
-.cdw .cdw-source { font-size: var(--fs-12); line-height: 1.6; color: var(--cdw-tx3); }
+.cdw .cdw-faq p { padding: 0 16px 16px; font-size: var(--fs-14); line-height: 1.6; color: var(--cdw-tx2); }
+.cdw .cdw-source { font-size: var(--fs-13); line-height: 1.6; color: var(--cdw-tx3); }
 
 /* ---------- modal ---------- */
 .cdw .cdw-overlay { position: fixed; inset: 0; background: var(--cdw-overlay); z-index: 1000; border: 0; width: 100%; cursor: default; animation: cdw-fade .2s ease; }
@@ -227,27 +290,28 @@
 .cdw .cdw-modal__deck { padding: 24px; border-right: 1px solid var(--cdw-line); display: flex; flex-direction: column; gap: 12px; }
 .cdw .cdw-modal__brief { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 .cdw .cdw-modal__foot { position: sticky; bottom: 0; background: var(--cdw-panel); border-top: 1px solid var(--cdw-line); padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap; }
-.cdw .cdw-cover { position: relative; aspect-ratio: 16 / 9; --r-card: 9px; border-radius: var(--r-card); background: var(--cdw-raise); border: 1px solid var(--cdw-line); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.cdw .cdw-cover { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-ctl); background: var(--cdw-raise); border: 1px solid var(--cdw-line); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .cdw .cdw-cover__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
 .cdw .cdw-cover__name { display: block; font-size: var(--fs-20); font-weight: 600; }
 .cdw .cdw-cover__cap { display: block; font-size: var(--fs-12); color: var(--cdw-tx2); }
-.cdw .cdw-nodeck { font-size: var(--fs-12); color: var(--cdw-tx2); text-align: center; padding: 12px; border: 1px dashed var(--cdw-line2); --r-card: 9px; border-radius: var(--r-card); }
+.cdw .cdw-nodeck { font-size: var(--fs-13); color: var(--cdw-tx2); text-align: center; padding: 12px; border: 1px dashed var(--cdw-line2); border-radius: var(--r-ctl); }
 
 /* call brief */
 .cdw .cdw-brief__head { display: flex; gap: 12px; align-items: center; }
 .cdw .cdw-brief__head .cdw-tile { width: 44px; height: 44px; font-size: var(--fs-14); }
-.cdw .cdw-brief__title { font-size: var(--fs-20); font-weight: 600; line-height: 1.25; }
+.cdw .cdw-brief__title { font-family: var(--font-serif); font-size: var(--ui-fs-h2); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
 .cdw .cdw-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.cdw .cdw-fact { background: var(--cdw-raise); --r-card: 9px; border-radius: var(--r-card); padding: 12px 16px; }
+/* the call window's boxes are the /funds nested strip: s2, the quiet line, 12px corners */
+.cdw .cdw-fact { background: var(--cdw-raise); border: 1px solid var(--cdw-line); border-radius: var(--r-ctl); padding: 12px 16px; }
 .cdw .cdw-fact .cdw-lbl, .cdw .cdw-fact__sub { color: var(--cdw-tx2); }
-.cdw .cdw-fact__val { font-size: var(--fs-13); font-weight: 600; margin-top: 2px; }
+.cdw .cdw-fact__val { font-size: var(--fs-14); font-weight: 600; margin-top: 2px; }
 .cdw .cdw-fact__sub { font-size: var(--fs-12); margin-top: 2px; }
-.cdw .cdw-note { font-size: var(--fs-12); color: var(--cdw-warn); background: var(--cdw-warnT); --r-card: 9px; border-radius: var(--r-card); padding: 10px 12px; }
-.cdw .cdw-file { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--cdw-line); --r-card: 9px; border-radius: var(--r-card); }
+.cdw .cdw-note { font-size: var(--fs-13); color: var(--cdw-warn); background: var(--cdw-warnT); border-radius: var(--r-ctl); padding: 10px 12px; }
+.cdw .cdw-file { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--cdw-line); border-radius: var(--r-ctl); }
 .cdw .cdw-file .cdw-tile { width: 36px; height: 36px; }
 .cdw .cdw-file__t { font-size: var(--fs-13); font-weight: 600; }
 .cdw .cdw-file__d { font-size: var(--fs-12); color: var(--cdw-tx3); }
-.cdw .cdw-ai { border: 1px solid var(--cdw-line2); border-radius: var(--r-card); overflow: hidden; }
+.cdw .cdw-ai { border: 1px solid var(--cdw-line2); border-radius: var(--r-ctl); overflow: hidden; }
 .cdw .cdw-ai__head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--cdw-raise); border-bottom: 1px solid var(--cdw-line); font-size: var(--fs-14); font-weight: 600; }
 .cdw .cdw-ai__na { font-size: var(--fs-12); font-weight: 400; color: var(--cdw-tx2); }
 .cdw .cdw-ai__body { padding: 4px 16px 16px; }
@@ -260,17 +324,18 @@
 .cdw .cdw-other span:last-child { color: var(--cdw-acc); }
 
 /* ---------- the site's parts of the page (task #714): what the pack's JSX set inline, the site's own data and the AI summary ---------- */
-.cdw .cdw-h1, .cdw .cdw-h2, .cdw .cdw-brief__title, .cdw .cdw-day__label { font-family: inherit; letter-spacing: normal; }
-/* the page title is the site's ui-title (headings310), at the pack's 27/600 on the site's scale (28): this outranks the app pages' 32/500 title rule
-   (finlit-premium.css, .is-side .shell-main h1.ui-title:not(...):not(...)) inside this page only */
-.cdw h1.ui-title.cdw-h1:not(.ui-title--read):not(.ui-title--marketing):not(.ui-title--x) { font-size: var(--fs-28); font-weight: 600; line-height: 1.25; letter-spacing: normal; }
+.cdw .cdw-day__label { font-family: inherit; letter-spacing: normal; }
+/* task #735: the page title is the site's ui-title (headings310) as the /funds title: Source Serif 4, 32/500 (it was the pack's 28/600 sans); this rule
+   outranks the app pages' title rule (finlit-premium.css) inside this page only, so the size and face are set here */
+.cdw h1.ui-title.cdw-h1:not(.ui-title--read):not(.ui-title--marketing):not(.ui-title--x) { font-family: var(--font-serif); font-size: var(--fs-32); font-weight: 500; line-height: 1.15; letter-spacing: -.005em; }
 .cdw .cdw-day__label { letter-spacing: .06em; }
 .cdw a.cdw-btn, .cdw a.cdw-nav__link { color: inherit; text-decoration: none; }
 .cdw a.cdw-btn--primary { color: var(--cdw-accTx); }
 .cdw .cdw-btn:disabled { opacity: .4; cursor: default; }
 .cdw .cdw-btn:disabled:hover { border-color: var(--cdw-line2); background: var(--cdw-raise); }
 .cdw .cdw-btn svg, .cdw .cdw-badge svg, .cdw .cdw-lock svg { flex: none; }
-.cdw .cdw-intro { display: flex; flex-direction: column; align-items: flex-start; }
+/* the intro (the reading time, the title, the lead) sits in the /funds heading card (page-header.css .ph.card), 14px 18px 16px inside it as there */
+.cdw .cdw-intro { display: flex; flex-direction: column; align-items: flex-start; padding: 14px 18px 16px; background: var(--cdw-card-bg); border: 1px solid var(--cdw-card-line); border-radius: var(--r-card); box-shadow: var(--cdw-card-sh); }
 .cdw .cdw-nav__link.is-on { cursor: default; }
 .cdw .cdw-nav__link.is-on::after { display: none; }
 .cdw .cdw-search input::-webkit-search-cancel-button { cursor: pointer; }
@@ -282,7 +347,7 @@
 .cdw .cdw-link--clear { margin-left: 4px; }
 .cdw .cdw-link--body { font-size: var(--fs-13); }
 .cdw .cdw-pill--sel { position: relative; padding: 0; }
-.cdw .cdw-pill--sel select { appearance: none; -webkit-appearance: none; height: 30px; border: 0; background: transparent; padding: 0 14px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); color: var(--cdw-tx2); cursor: pointer; }
+.cdw .cdw-pill--sel select { appearance: none; -webkit-appearance: none; height: 30px; border: 0; background: transparent; padding: 0 12px; border-radius: var(--ui-r-pill); font-size: var(--fs-13); font-weight: 600; color: var(--cdw-tx); cursor: pointer; }
 .cdw .cdw-pill--sel select:hover { color: var(--cdw-tx); }
 .cdw .cdw-pill--sel option { color: initial; background: initial; }
 .cdw .cdw-empty__text { max-width: 420px; }
@@ -297,6 +362,8 @@
 
 /* the site sets every form field to 16px (styles/typescale.css, so phones never zoom in on a focused field); from 761px the pack's sizes */
 @media (min-width: 761px) { .cdw #cdw-q, .cdw #cdw-more-q { font-size: var(--fs-12) !important; } }   /* ids: the site's rule is input:not(...) nine times */
+/* task #735: "More quarters" reads as the other /funds chips (13/600); the header's search (#cdw-q) keeps its 12px, untouched */
+@media (min-width: 761px) { .cdw .cdw-filters #cdw-more-q { font-size: var(--fs-13) !important; } }
 
 /* call window: drawn into <body>, so its layer carries the page's .cdw class */
 .cdw.cdw-layer { position: relative; z-index: 1000; }
@@ -304,7 +371,7 @@
 .cdw .cdw-cover--I .cdw-cover__bar { background: var(--cdw-warn); }
 .cdw .cdw-cover--E .cdw-cover__type { color: var(--cdw-acc); }
 .cdw .cdw-cover--I .cdw-cover__type { color: var(--cdw-warn); }
-.cdw .cdw-frame { width: 100%; height: min(62vh, 560px); border: 1px solid var(--cdw-line); --r-card: 9px; border-radius: var(--r-card); background: var(--cdw-raise); }
+.cdw .cdw-frame { width: 100%; height: min(62vh, 560px); border: 1px solid var(--cdw-line); border-radius: var(--r-ctl); background: var(--cdw-raise); }
 .cdw .cdw-nodeck__why { display: block; margin-top: 4px; font-size: var(--fs-12); }
 .cdw .cdw-ext { color: var(--cdw-acc); font-weight: 500; text-decoration: none; }
 .cdw .cdw-ext:hover { text-decoration: underline; }
@@ -327,7 +394,7 @@
 .cdw .cdw-chev.up { transform: rotate(180deg); }
 .cdw .cdw-dl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 .cdw .cdw-dl__note { font-size: var(--fs-12); color: var(--cdw-tx2); }
-.cdw .cdw-redo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px; border: 1px solid var(--cdw-line); --r-card: 9px; border-radius: var(--r-card); }
+.cdw .cdw-redo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px; border: 1px solid var(--cdw-line); border-radius: var(--r-ctl); }
 .cdw .cdw-redo.is-ask { border-color: var(--cdw-acc); background: var(--cdw-accT); }
 .cdw .cdw-redo__q { font-size: var(--fs-14); font-weight: 500; line-height: 1.45; color: var(--cdw-tx); }
 .cdw .cdw-redo__acts { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -354,7 +421,9 @@
   .cdw .cdw-island { margin: 8px 0 0; top: calc(var(--header-h, 56px) + 8px); height: auto; padding: 8px 8px 8px 12px; gap: 8px; flex-wrap: wrap; }
   .cdw .cdw-search { order: 3; flex-basis: 100%; margin: 0; }
   .cdw .cdw-h1, .cdw h1.ui-title.cdw-h1:not(.ui-title--read):not(.ui-title--marketing):not(.ui-title--x) { font-size: var(--fs-24); }
-  .cdw .cdw-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .cdw .cdw-filters { flex-wrap: nowrap; overflow-x: auto; padding: 10px 12px; }   /* the /funds filter bar's phone padding */
+  .cdw .cdw-intro { padding: 14px; }
+  .cdw .cdw-lead { font-size: var(--fs-14); }   /* the /funds phone description */
   .cdw .cdw-spot { min-width: 240px; }
   .cdw .cdw-facts { grid-template-columns: minmax(0, 1fr); }
   .cdw .cdw-modal__bar, .cdw .cdw-modal__foot { padding: 12px 16px; }
