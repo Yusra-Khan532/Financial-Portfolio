@@ -27,7 +27,7 @@ export type Fail = { ok: false; code: "few" | "flat" | "nodownside" | "price" | 
 export function returnsFromPrices(prices: number[]): { ok: true; returns: number[] } | Fail {
   if (prices.length < 2) return { ok: false, code: "few", message: `Enter at least three prices or NAVs to get two returns (${prices.length === 1 ? "one is" : `${prices.length} are`} entered).` };
   const bad = prices.findIndex((p) => !(p > 0));
-  if (bad >= 0) return { ok: false, code: "price", message: `Price ${bad + 1} is ${prices[bad]}. A price or NAV has to be above zero to work out a return from it.` };
+  if (bad >= 0) return { ok: false, code: "price", message: `Price ${bad + 1} is ${String(prices[bad]).replace("-", "−")}. A price or NAV has to be above zero to work out a return from it.` };
   return { ok: true, returns: prices.slice(1).map((p, k) => p / prices[k] - 1) };
 }
 

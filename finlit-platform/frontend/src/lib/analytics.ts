@@ -292,6 +292,12 @@ export function AnalyticsPageViews(): null {
 }
 
 // ------------------------------------------------------------------------------------------------ tests
+/** Task #732 (the QA report's guided tour, "Measure it"): one named event, such as the calculators' tour started, a step seen, finished or skipped. Sent
+ *  only on the live site, after Accept, with Google's script on the page, and never from a held page; otherwise nothing happens. */
+export function trackEvent(name: string, params: Record<string, string | number> = {}): void {
+  try { if (!analyticsActive() || !loaded || read().choice !== "accepted" || isHeld(location.pathname)) return; gtag("event", name, params); } catch { /* never breaks the page */ }
+}
+
 export function setAnalyticsActiveForTest(on: boolean | null): void { activeOverride = on; }
 export function resetAnalyticsForTest(): void {
   state = null; wanted = false; loaded = false; hooked = false; withdrawn = false; lastSent = ""; pending = null;   // the history guard stays: one per window

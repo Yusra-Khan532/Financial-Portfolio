@@ -191,6 +191,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
 - **Large files:**
   - `src/stress/stressLab.js` (untyped).
   - Pages: `AdvancedCharts.tsx`, `ScreenerPro.tsx`, `Dcf.tsx`, `EpsCalculator.tsx`, `Funds.tsx`.
+  - **The calculators (task #732, 15 Dec 2026):** P/E, EPS & PEG, DCF, reverse valuation, SIP, Sharpe and Sortino print large, tiny and signed figures through one formatter, `src/lib/calcFormat.ts` (the QA report's "One standard": Indian grouping, the true minus, L / Cr / "lakh Cr", "< ₹0.01", returns above 1,000% as a multiple, round axis ticks in one unit), and share one guided tour, `src/components/CalcTour.tsx` (its steps per page are `TOURS` there; done or dismissed is kept per calculator in `localStorage` `finlit.tour.<id>`).
   - The stock report is split across `stock/Sections*.tsx`.
 
 ## 5. Hosting and release
