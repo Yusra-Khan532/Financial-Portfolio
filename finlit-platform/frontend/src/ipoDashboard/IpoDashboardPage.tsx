@@ -3,7 +3,9 @@
 // search with Type / Exchange / Sort, the meta line), the status tabs Open · Upcoming · Closed · Listed, the quick filters, the card grid, the
 // Listed tab's listing-day chart and performance table, compare (tray and window), the details panel with the lot calculator, the FAQ and source.
 // The page sits in the site's layout, whose header already has the site search, the theme switch and Sign in, so the pack's top bar and side menu
-// are not drawn again; its colours follow the site's theme (ipo-dashboard.css maps the pack's dark and light tokens onto :root[data-theme]).
+// are not drawn again; its colours follow the site's theme. Task #733 (14 Dec 2026): the look is the Mutual funds page's (its cards, boxes, borders,
+// corners, padding, type, chips, drop-downs, switch and hover colours, read through the site's tokens in ipo-dashboard.css); every element, its place
+// and its behaviour are unchanged.
 // Data: the site's own API only (GET /api/ipos through lib/ipo useIpos; every IPO since 2020 through lib/ipoHistory), mapped to the pack's data
 // contract in model.ts. No sample data; a field the API does not send shows the pack's blank with its reason.
 // Kept from the page before (tasks #297, #307, #329, #631): ?view=now (the dashboard, the default), ?view=all (every IPO since 2020, now the Listed
