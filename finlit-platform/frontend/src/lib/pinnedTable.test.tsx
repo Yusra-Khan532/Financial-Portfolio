@@ -125,7 +125,8 @@ describe("task #660: the tables of N-07 opt in, and the copy is mounted once", (
     ["mf/report/OtherHoldings.tsx", '<table data-pin-head className="msr-oh-debt">'],
     ["mf/screen/Results.tsx", '<table data-pin-head className={"mfs-table"'],
     // pages/Ipo.tsx: task #716 (the IPO dashboard pack) draws the Listed table in its own 680px box with a sticky 38px header, so it does not pin a copy
-    ["components/ipo/LockinCalendar.tsx", '<table data-pin-head className="ia-t">'],
+    // components/ipo/LockinCalendar.tsx: task #727 moved the anchor lock-ins to News & filings' deals desk (newsFilings/DealsDesk.tsx), in its own
+    // scrolling box with a sticky header like the pack's deals table, so it does not pin a copy
     ["components/MacroSectorImpact.tsx", '<table data-pin-head className="msi-t">'],
     ["pages/Macro.tsx", '<table data-pin-head className="mc-heat">'],
     ["pages/Macro.tsx", '<table data-pin-head className="mc-t"><thead><tr><th className="fp-l">Series'],

@@ -78,7 +78,7 @@ TOPICS: Dict[str, Dict[str, Any]] = {
         "Bollinger Bands", "Volume and delivery volume", "VWAP", "OBV", "Support and resistance", "Relative strength vs a benchmark",
         "Bulk and block deals", "Futures open interest", "Put-call ratio", "Circuit limits"],
         "read": "Technical readings describe past prices and trading; they do not predict the next move. FinLit's own technical view is in Prism. "
-                "Bulk and block deals come from NSE's files (the get_bulk_block_deals tool; the Bulk & Block Deals page, /ipo?view=deals): who traded, how much, "
+                "Bulk and block deals come from NSE's files (the get_bulk_block_deals tool; the Bulk & block deals desk of News & filings, /news?desk=deals): who traded, how much, "
                 "at what price, each trade counted once; they describe trades, not intentions."},
     "funds": {"title": "Mutual funds and ETFs", "measures": [
         "NAV", "AUM", "Expense ratio (TER)", "Exit load", "Benchmark", "Direct vs Regular", "Growth vs IDCW", "Portfolio turnover",

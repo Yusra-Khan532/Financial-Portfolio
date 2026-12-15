@@ -1507,7 +1507,8 @@ async def feed_counts(request: Request, kind: str = Query("news", pattern=FEED_K
                       category: str = Query("", max_length=80), from_date: Optional[_date] = None, to_date: Optional[_date] = None):
     """Public. How many items each FinLit topic, exchange category and day holds in a date window (default: the last 7 days), for the
     News & filings page's chips and dropdowns. Topics are counted with every filter but the topic, categories with every filter but the
-    category, and days and the total with all of them, so each option says how many items it would show."""
+    category, and days and the total with all of them, so each option says how many items it would show. `day_topics` (task #727, the
+    pulse grid of the News & filings pack) is [day, topic, n] counted as the topics are."""
     from ..feed import TOPICS, topic_of
     to_date = to_date or datetime.now(IST).date()
     from_date = from_date or to_date - timedelta(days=7)
@@ -1527,11 +1528,13 @@ async def feed_counts(request: Request, kind: str = Query("news", pattern=FEED_K
     t_n: Dict[str, int] = {}
     c_n: Dict[str, int] = {}
     d_n: Dict[str, int] = {}
+    dt_n: Dict[Tuple[str, str], int] = {}   # task #727: each day's topics, for the News & filings pulse grid (counted as the topics are)
     total = 0
     for t, c, d, n in groups:
         t_ok, c_ok = (not want_t or t in want_t), (not want_c or c == want_c)
         if c_ok:
             t_n[t] = t_n.get(t, 0) + n
+            dt_n[(d.isoformat(), t)] = dt_n.get((d.isoformat(), t), 0) + n
         if t_ok and c:
             c_n[c] = c_n.get(c, 0) + n
         if t_ok and c_ok:
@@ -1540,7 +1543,8 @@ async def feed_counts(request: Request, kind: str = Query("news", pattern=FEED_K
     body = {"from": from_date.isoformat(), "to": to_date.isoformat(), "total": total,
             "topics": [[k, label, t_n[k]] for k, label in TOPICS if t_n.get(k)],
             "categories": sorted(([c, n] for c, n in c_n.items()), key=lambda x: (-x[1], x[0])),
-            "days": sorted(([d, n] for d, n in d_n.items()), reverse=True)}
+            "days": sorted(([d, n] for d, n in d_n.items()), reverse=True),
+            "day_topics": [[d, t, n] for (d, t), n in sorted(dt_n.items(), key=lambda x: (x[0][0], x[0][1]), reverse=True) if n]}
     return Response(content=json.dumps(body), media_type="application/json", headers={"Cache-Control": "public, max-age=60, stale-while-revalidate=300"})
 
 

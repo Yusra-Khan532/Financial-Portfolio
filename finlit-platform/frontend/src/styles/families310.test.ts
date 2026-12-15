@@ -107,10 +107,11 @@ describe("family 3: portfolios and dashboard (task #310 F, pages/03)", () => {
   });
 });
 
+// task #727: news-page.css (the task #309 News & filings page) is gone with that page; /news is the team's pack, newsFilings/news-filings.css
 describe("family 4: markets, results and news (task #310 F, pages/04)", () => {
   const SHEETS = ["sectors", "sectors-pack", "rotation", "rotation-pack", "rotation-charts", "industry-pack", "macro", "flows", "commodities", "market-events",
-    "results-pack", "results-calendar", "results224", "results710", "news-page", "ipo-all", "ipo-all-compact", "ipo-calendar", "ipo-gmp", "ipo-report"].map((n) => `styles/${n}.css`)
-    .concat("ipoDashboard/ipo-dashboard.css");   // task #716: the IPO dashboard pack's sheet
+    "results-pack", "results-calendar", "results224", "results710", "ipo-all", "ipo-all-compact", "ipo-calendar", "ipo-gmp", "ipo-report"].map((n) => `styles/${n}.css`)
+    .concat("ipoDashboard/ipo-dashboard.css", "newsFilings/news-filings.css");   // task #716: the IPO dashboard pack's sheet; task #727: the News & filings pack's
   it("Sector Pulse, Rotation, macro, FII/DII, commodities, market events, results, news and IPO sheets have no hand-typed corners, sizes or weights", () => {
     expect(SHEETS.flatMap(shapeFindings)).toEqual([]);
   });
@@ -122,9 +123,10 @@ describe("family 4: markets, results and news (task #310 F, pages/04)", () => {
   });
 
   it("news filters are ui-tab and their topic tags ui-chip; IPO cards are small cards; macro tabs take the one selected look", () => {
-    const n = read("pages/News.tsx");
-    expect(n.match(/className=\{"ui-tab chip-b" \+/g)?.length).toBe(2);
-    expect(n).toMatch(/className=\{"ui-chip p4-tp t-" \+/);
+    // task #727: News & filings is the team's pack now: its topic chips are the pack's own (.fn-gchip, aria-pressed), its topic tags dots (.fn-tdot)
+    const n = read("newsFilings/Feed.tsx");
+    expect(n).toMatch(/className=\{"fn-gchip" \+ \(s\.grp === g\.id \? " fn-on" : ""\)\} aria-pressed=\{s\.grp === g\.id\}/);
+    expect(n).toMatch(/className="fn-tdot"/);
     expect(read("ipoDashboard/IpoCard.tsx")).toMatch(/className=\{`ipd-card ipd-ipc /);   // task #716: the IPO dashboard pack's card
     expect(rulesFor(read("styles/macro.css"), /\.mc-tabs button\.on/).join("")).toMatch(/background: var\(--ui-on-bg\)/);
   });

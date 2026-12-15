@@ -53,7 +53,9 @@ describe("task #542 item 31: a tab's count is a pill after a space", () => {
     const v = src("./components/discover/v715/Names.tsx");
     expect(v).toContain('Portfolio {inGroup(port.total)}');
     expect(v).toContain('Watchlist {inGroup(watch.total)}');
-    expect(src("./pages/News.tsx")).not.toMatch(/(All|\{l\})<span>\{nf/);
+    // task #727: the News & filings pack's chips, day pills and desks put a space before their count pill
+    for (const f of ["./newsFilings/Feed.tsx", "./newsFilings/DeskBar.tsx"]) expect(src(f), f).not.toMatch(/\{(g|p)?\.?l\}<span className="fn-c/);
+    expect(src("./newsFilings/Feed.tsx")).toContain('{g.l}{g.n != null && <>{" "}<span className="fn-c fn-num">');
     expect(src("./pages/NewsJournal.tsx")).not.toMatch(/(All|\{r\})<span>\{nf/);
     expect(src("./discovery/discover.css")).toMatch(/\.dsc-seg \.n \{ display: inline-block;[^}]*border-radius: var\(--ui-r-pill\);/);
   });
