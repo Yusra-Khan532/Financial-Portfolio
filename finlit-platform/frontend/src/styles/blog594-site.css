@@ -1,6 +1,7 @@
 /* Task #594: the blog (content/blog594/blog594.css, the handoff's own rules) fitted into the site. Only what the site needs: the article's reading bar under
    the site's sticky header, the word dialog placed inside the article, the newsletter's error line, and the site's dark theme for the cream reading
-   page (the blog home is dark in both themes, as the handoff draws it). Everything is under .blg, so no other page changes. */
+   page, and the site's light theme for the blog home and the "Keep reading" band (task #742: they were dark in both themes, as the handoff drew
+   them). Everything is under .blg, so no other page changes. */
 
 /* The page reaches the footer with its own colour (the handoff's body background), whatever the site's page colour is. */
 main:has(> .blg), main:has(> * > .blg) { background: transparent; }
@@ -15,7 +16,7 @@ main:has(> .blg), main:has(> * > .blg) { background: transparent; }
 
 /* The newsletter's error line (the handoff set its colour inline). */
 .blg .blg-msg.blg-bad { color: var(--loss); }
-.blg.blg-home .blg-msg.blg-bad {   /* on the home's dark band: the dark article's red */
+:root:not([data-theme="light"]) .blg.blg-home .blg-msg.blg-bad {   /* on the home's dark band: the dark article's red (the light home keeps the blog's own red) */
   --loss: #f4a49c;
 }
 
@@ -53,3 +54,56 @@ main:has(> .blg), main:has(> * > .blg) { background: transparent; }
 @media (max-width: 860px) {
   :root:root main .blg .blg-a-head h1 { font-size: var(--fs-blg-title) !important; line-height: 1.1 !important; }
 }
+
+/* Task #742 (Chinmay Jain, 15 Dec 2026: "There exist only darkmode of the insight and blog page ... make light mode of the same ... Don't change anything
+   in dark mode just make changes in light mode and follow the colour combination that is present in website for light mode"). The blog home
+   (/blog, the menu's "Insights & blog", with every ?cat= / ?type= / ?q= view) and the article's "Keep reading" band were drawn on the handoff's night
+   greens in both themes. In the site's light theme (data-theme="light", set before the first paint by public/theme-init.js from localStorage
+   "finlit-theme", light on a first visit) they now take the site's light paper: page #F5F0E4, cards #FDFBF6, bands #EFE8D7, lines #DDD3BD / #BCB093,
+   ink #1C1A15 / #4A463B / #675F50 and the green #1F6B49 (luxe.css's light tokens, the same values as the blog's own --bg, --surface, --surface-2,
+   --border, --border-strong, --text, --text-2, --text-3 and --green, which the article page already uses in light). Only colours change: no size,
+   spacing, border width or font, so every box keeps its place (checked in the browser). Dark (and a page with no theme set) is untouched: every rule
+   here starts with :root[data-theme="light"]. The figure panels on the forest green (the Latest card's figure, the dark card covers, the article's
+   key-figure panel and feature block) stay dark in light too, as on the article page in light and the site's own dark bands. Contrast in light,
+   WCAG AA: ink 14.2:1 or more, #4A463B 7.7:1, #675F50 5.2:1, green 5.3:1, white on green 6.2:1 (blog594.test.tsx). */
+:root[data-theme="light"] .blg.blg-home { background: var(--bg); color: var(--text); }
+:root[data-theme="light"] .blg.blg-home :focus-visible { outline-color: var(--gold-ink); }   /* the gold ring is 1.8:1 on the paper; its ink 5.5:1 */
+:root[data-theme="light"] .blg .blg-hero { background: linear-gradient(180deg, var(--surface-2), var(--bg)); }
+:root[data-theme="light"] .blg .blg-eyebrow { border-color: var(--green); color: var(--green); }
+:root[data-theme="light"] .blg .blg-hero h1 { color: var(--text); }
+:root[data-theme="light"] .blg .blg-hero p { color: var(--text-2); }
+/* the drawing beside the title (desktop only): the same shapes in the light theme's green */
+:root[data-theme="light"] .blg .blg-hero-art > svg rect { fill: var(--green); }
+:root[data-theme="light"] .blg .blg-hero-art > svg path { stroke: var(--green); }
+:root[data-theme="light"] .blg .blg-stack svg { color: var(--green); }
+:root[data-theme="light"] .blg .blg-stack .blg-tier, :root[data-theme="light"] .blg .blg-stack .blg-tier span { border-color: var(--green); }
+:root[data-theme="light"] .blg .blg-stack .blg-tier span { color: var(--green); }
+:root[data-theme="light"] .blg .blg-stack .blg-shelf { background: var(--green); }
+/* the filters: chips, the type switch, search and the count */
+:root[data-theme="light"] .blg .blg-filters { background: var(--bg); border-top-color: var(--border); }
+:root[data-theme="light"] .blg .blg-chip, :root[data-theme="light"] .blg .blg-tabs button { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+:root[data-theme="light"] .blg .blg-chip:hover, :root[data-theme="light"] .blg .blg-tabs button:hover { border-color: var(--text-3); }
+:root[data-theme="light"] .blg .blg-chip[aria-selected="true"], :root[data-theme="light"] .blg .blg-tabs button[aria-selected="true"] { background: var(--green); border-color: var(--green); color: var(--surface); }
+:root[data-theme="light"] .blg .blg-seg { border-color: var(--border-strong); background: var(--surface); }
+:root[data-theme="light"] .blg .blg-seg button { color: var(--text); }
+:root[data-theme="light"] .blg .blg-seg button[aria-pressed="true"] { background: var(--green); color: var(--surface); }
+:root[data-theme="light"] .blg .blg-search { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+:root[data-theme="light"] .blg .blg-search::placeholder { color: var(--text-3); }
+:root[data-theme="light"] .blg .blg-count { color: var(--text-3); }
+/* the listing: section heads, See all, the empty state */
+:root[data-theme="light"] .blg .blg-listing { background: var(--bg); }
+:root[data-theme="light"] .blg .blg-listing .blg-sec-head h2, :root[data-theme="light"] .blg .blg-keep .blg-sec-head h2 { color: var(--text); }
+:root[data-theme="light"] .blg .blg-listing .blg-sec-head p, :root[data-theme="light"] .blg .blg-keep .blg-sec-head p { color: var(--text-3); }
+:root[data-theme="light"] .blg .blg-see-all { border-color: var(--border-strong); color: var(--text); }
+:root[data-theme="light"] .blg .blg-see-all:hover { border-color: var(--text-3); }
+:root[data-theme="light"] .blg .blg-empty p { color: var(--text-2); }
+/* the mint buttons (Subscribe, Show all articles) take the light theme's green, as the article's Subscribe does */
+:root[data-theme="light"] .blg.blg-home .blg-btn-mint { background: var(--green); color: var(--surface); }
+:root[data-theme="light"] .blg.blg-home .blg-btn-mint:hover { background: var(--green-hover); color: var(--surface); }
+/* the newsletter box: the article's light box (cream band), its 1px edge kept so nothing moves */
+:root[data-theme="light"] .blg.blg-home .blg-news .blg-box { background: var(--surface-2); border-color: var(--border); }
+:root[data-theme="light"] .blg.blg-home .blg-news h2 { color: var(--text); }
+:root[data-theme="light"] .blg.blg-home .blg-news p { color: var(--text-2); }
+:root[data-theme="light"] .blg.blg-home .blg-news .blg-msg.blg-bad { color: var(--loss); }
+/* the article's "Keep reading" band: the site's light band (the About page's #EFE8D7), its tabs as the home's chips */
+:root[data-theme="light"] .blg .blg-keep { background: var(--surface-2); }
