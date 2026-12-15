@@ -59,7 +59,6 @@ export function Compare() {
   const [tab, setTab] = useState(() => (sp.has("m") ? "custom" : "overview"));
   const [off, setOff] = useState<Record<string, NumKey[]>>({});
   // Task #283: FinLit Prism is FinLit's only company score. The Overview shows it for plans that have it, and a locked Prism row for others.
-  const gold = has("gold");
   const stressOk = has(PLAN_FOR_STRESS_LAB);   // Stress test opens Stress Lab, which the server answers to Platinum only (the owner, 15 Dec 2026)
   const showPrism = has(PLAN_FOR_PRISM);
   const rows = data?.rows || [];
