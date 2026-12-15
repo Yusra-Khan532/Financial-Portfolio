@@ -7,6 +7,9 @@ main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px 
 .pfq-in { width: min(1220px, calc(100% - 40px)); margin: 0 auto; box-sizing: border-box; padding: 26px 28px 20px; border: 1.5px solid var(--frame); border-radius: var(--r-card); background: var(--s1);
   box-shadow: inset 0 3px 0 var(--gold), var(--lift); }   /* clearer boundary: a thin gold top edge and a soft lift */
 .pfq-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+/* task #738: a folded box keeps only the plan badge under its line (its heading is the line itself); with no badge the row takes no room */
+.pfq-h.pfq-h-plan { justify-content: flex-end; }
+.pfq-h.pfq-h-plan:empty { display: none; }
 .pfq-k { display: block; font: 600 var(--fs-12) var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
 .pfq-h h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); color: var(--text); } .pfq-hub h1 { margin: 0; color: var(--text); }   /* the hub title is ui-title--read (task #310) */
 .pfq-h h2 small, .pfq-pgh h3 small { font: 500 var(--fs-13) var(--sans); color: var(--faint); margin-left: 6px; white-space: nowrap; }
