@@ -1,7 +1,7 @@
 // Reverse valuation (task #69): "What must happen for today's price to be justified?" Pick a company, choose what to solve for (revenue growth, final margin, exit multiple or the
 // implied return), set the other assumptions, and read the headline answer, how it compares with the company's own history, the miss scenarios and a growth x margin grid.
 // Every number is worked out in the browser by lib/reverseVal.ts from the company's reported figures, with every assumption on screen. Describes what the price assumes; not a forecast, not a rating.
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
@@ -31,7 +31,8 @@ type Company = { symbol: string; name: string | null; sector: string | null; pri
 const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
   { id: "growth", label: "Revenue growth", field: "g" }, { id: "margin", label: "Margin", field: "marginN" }, { id: "multiple", label: "Exit multiple", field: "exitMultiple" }, { id: "return", label: "Implied return", field: "r" },
 ];
-const num = (s: string) => { const t = s.replace(/[,\s%x]/g, ""); return t === "" ? NaN : Number(t); };
+/** Task #732 (QA Q11, Q21): a box's number; empty, letters or scientific notation ("1e3") are not a number, so the field says so. */
+const num = (s: string) => { const t = s.replace(/[,\s%x]/g, "").replace(/^[−–]/, "-"); return t === "" || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? NaN : Number(t); };
 const f1 = (v: number | null | undefined, d = 1) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−" : "") + nf(Math.abs(v), d));
 const dayText = (iso: string) => { const d = new Date(iso.slice(0, 10) + "T00:00:00Z"); return Number.isNaN(d.getTime()) ? iso.slice(0, 10) : dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d); };
 const rs = (v: number | null | undefined, d = 0) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d));
@@ -85,13 +86,17 @@ const TIPS: Record<string, [string, string]> = {
 const Tip = ({ k }: { k: keyof typeof TIPS }) => <Info g={{ key: "rv-" + k, label: TIPS[k][0], what: TIPS[k][1] } as Glossary} />;
 
 const STEP: Record<string, number> = { "%": 0.5, x: 0.5, Cr: 100 };
-function Field({ label, hint, value, onChange, unit, solved, error, tip }: { label: string; hint?: string; value: string; onChange: (v: string) => void; unit: string; solved?: boolean; error?: string; tip?: keyof typeof TIPS }) {
+/** Task #732 (QA Q22): the input is tied to its visible label by id (aria-labelledby), its hint and error by aria-describedby, so a screen reader says
+ *  "Revenue growth (CAGR), edit text, 6.6" instead of "edit text, 6.6". `fid` lets a result card take the reader to the field (Q21). */
+function Field({ label, hint, value, onChange, unit, solved, error, tip, fid }: { label: string; hint?: string; value: string; onChange: (v: string) => void; unit: string; solved?: boolean; error?: string; tip?: keyof typeof TIPS; fid?: string }) {
   const bump = (d: number) => { const n = num(value); if (Number.isFinite(n)) onChange(String(Math.round((n + d * (STEP[unit] ?? 1)) * 100) / 100)); };
+  const id = useId(), lid = id + "l", hid = id + "h", eid = id + "e";
   return (
-    <div className={"rv-f" + (solved ? " solved" : "")}><label><span><span className="rv-fl">{label}{tip && <Tip k={tip} />}</span>{hint && <small>{hint}</small>}</span>
-      <span className="rv-in"><input inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} readOnly={solved} aria-invalid={!!error} /><em>{unit}</em></span></label>
+    <div className={"rv-f" + (solved ? " solved" : "") + (error ? " bad" : "")}><label htmlFor={fid ?? id}><span><span className="rv-fl" id={lid}>{label}{tip && <Tip k={tip} />}</span>{hint && <small id={hid}>{hint}</small>}</span>
+      <span className="rv-in"><input id={fid ?? id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} readOnly={solved} aria-invalid={!!error} aria-labelledby={lid}
+        aria-describedby={[hint ? hid : "", error ? eid : ""].filter(Boolean).join(" ") || undefined} /><em>{unit}</em></span></label>
       {!solved && <span className="rv-step"><button type="button" onClick={() => bump(-1)} aria-label={`Lower ${label}`}>−</button><button type="button" onClick={() => bump(1)} aria-label={`Raise ${label}`}>+</button></span>}
-      {solved && <i className="rv-lock"><Icon name="lock" /> solved</i>}{error && <small className="rv-err" role="alert">{error}</small>}</div>
+      {solved && <i className="rv-lock"><Icon name="lock" /> solved</i>}{error && <small className="rv-err" id={eid} role="alert">{error}</small>}</div>
   );
 }
 
@@ -227,7 +232,10 @@ export function ReverseValuationPage() {
   const [opt, setOpt] = useState<{ terminal: "multiple" | "perpetuity"; growthPath: "steady" | "fade"; marginPath: "straight" | "scurve" }>({ terminal: "multiple", growthPath: "steady", marginPath: "straight" });
   const [termG, setTermG] = useState("5");
   const [side, setSide] = useState<"miss" | "upside">("miss");
-  const [wt, setWt] = useState({ base: 50, miss: 30, severe: 20 });
+  // task #732 (QA Q23): the chances keep what was typed; one outside 0 to 100 (or not a number) is flagged, never rewritten to 100 / 0 / 0
+  const [wtx, setWtx] = useState({ base: "50", miss: "30", severe: "20" });
+  const wtBad = (Object.keys(wtx) as (keyof typeof wtx)[]).filter((k) => { const x = num(wtx[k]); return !Number.isFinite(x) || x < 0 || x > 100; });
+  const wt = { base: num(wtx.base) || 0, miss: num(wtx.miss) || 0, severe: num(wtx.severe) || 0 };
   const [mine, setMine] = useState({ dg: "", dm: "", mult: "", dr: "" });
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);                                    // task #398: feedback after the CSV download too
@@ -256,12 +264,26 @@ export function ReverseValuationPage() {
   const problems = inputs ? validateInputs({ ...inputs, [field]: mode === "growth" ? 10 : mode === "margin" ? 20 : mode === "multiple" ? 10 : 12 }).filter((p) => p.field !== field) : [];
   const out = useMemo(() => (inputs && !problems.length ? solve(inputs, mode) : null), [inputs && JSON.stringify(inputs), mode]);   // eslint-disable-line react-hooks/exhaustive-deps
   const solvedInputs: RvInputs | null = inputs && out?.value != null ? { ...inputs, [field]: out.value } : null;
+  const errOf = (k: keyof RvInputs) => (k === field ? undefined : problems.find((p) => p.field === k)?.text);
+  /** Task #732 (QA Q21, Q25): the result card names what to fix and takes the reader to the field (an advanced field's drop-down opens first). */
+  const goField = (k: string) => { const el = document.getElementById("rv-" + k) as HTMLInputElement | null; const d = el?.closest("details"); if (d) d.open = true; el?.scrollIntoView?.({ block: "center" }); el?.focus(); };
+  const FIELD_LABEL: Record<string, string> = { g: "Revenue growth (CAGR)", marginN: "EBITDA margin, final year", exitMultiple: "Exit multiple (EV/EBITDA)", r: "Discount rate (required return)", rev0: "Revenue", margin0: "EBITDA margin today", taxPct: "Tax on operating profit", depPct: "Depreciation", capexPct: "Capital spending", nwcPct: "Working capital", termG: "Long-run growth" };
+  // task #732 (QA Q24 and "One standard": the DCF's "Worth a second look"): extreme but allowed assumptions are named beside the answer
+  const unusual: string[] = [];
+  if (solvedInputs) {
+    const S = solvedInputs, mul = Math.pow(1 + S.g / 100, S.years);
+    if (S.g > 30) unusual.push(`Revenue growth of ${f1(S.g)}% a year for ${S.years} years multiplies revenue by ${f1(mul, mul >= 100 ? 0 : 1)} times; few companies sustain that.`);
+    if (S.exitMultiple > 40) unusual.push(`An exit multiple of ${f1(S.exitMultiple)}x EBITDA is above what almost every listed company trades at.`);
+    if (S.r < 8) unusual.push(`A ${f1(S.r)}% discount rate is below what Indian equities usually need (the cost of equity is typically 11% to 14%).`);
+    if (S.r > 25) unusual.push(`A ${f1(S.r)}% discount rate is very high for a listed Indian company.`);
+    if (S.marginN > 60) unusual.push(`A final-year EBITDA margin of ${f1(S.marginN)}% is above what almost any business reaches.`);
+  }
   const price = inputs ? priceOf(inputs) : NaN;
   const miss = useMemo(() => (solvedInputs ? missScenarios(solvedInputs) : []), [solvedInputs && JSON.stringify(solvedInputs)]);   // eslint-disable-line react-hooks/exhaustive-deps
   const gridRows = solvedInputs ? around(Math.round(solvedInputs.g * 10) / 10, 2) : [], gridCols = solvedInputs ? around(Math.round(solvedInputs.marginN * 10) / 10, 2) : [];
   const grid = useMemo(() => (solvedInputs ? growthMarginGrid(solvedInputs, gridRows, gridCols) : []), [solvedInputs && JSON.stringify(solvedInputs)]);   // eslint-disable-line react-hooks/exhaustive-deps
   const N = inputs?.years ?? 10;
-  const headline = !solvedInputs || out?.value == null ? "" : mode === "growth" ? `At this price, revenue must grow ${f1(out.value)}% a year for ${N} years while the EBITDA margin reaches ${f1(solvedInputs.marginN)}%, with an exit multiple of ${f1(solvedInputs.exitMultiple)}x and a discount rate of ${f1(solvedInputs.r)}%.`
+  const headline = !solvedInputs || out?.value == null ? "" : mode === "growth" ? `At this price, revenue ${out.value < -0.05 ? `can shrink ${f1(Math.abs(out.value))}% a year` : `must grow ${f1(out.value)}% a year`} for ${N} years while the EBITDA margin reaches ${f1(solvedInputs.marginN)}%, with an exit multiple of ${f1(solvedInputs.exitMultiple)}x and a discount rate of ${f1(solvedInputs.r)}%.`
     : mode === "margin" ? `At this price, the EBITDA margin must reach ${f1(out.value)}% by year ${N}, with revenue growing ${f1(solvedInputs.g)}% a year, an exit multiple of ${f1(solvedInputs.exitMultiple)}x and a discount rate of ${f1(solvedInputs.r)}%.`
       : mode === "multiple" ? `At this price, the market must still pay ${f1(out.value)}x EBITDA in year ${N}, with revenue growing ${f1(solvedInputs.g)}% a year and the margin reaching ${f1(solvedInputs.marginN)}%, at a discount rate of ${f1(solvedInputs.r)}%.`
         : `If revenue grows ${f1(solvedInputs.g)}% a year, the margin reaches ${f1(solvedInputs.marginN)}% and the exit multiple is ${f1(solvedInputs.exitMultiple)}x, the return implied by today's price is ${f1(out.value)}% a year.`;
@@ -273,10 +295,12 @@ export function ReverseValuationPage() {
   const up = useMemo(() => (solvedInputs ? upsideScenarios(solvedInputs) : []), [solvedInputs && JSON.stringify(solvedInputs)]);   // eslint-disable-line react-hooks/exhaustive-deps
   const torn = useMemo(() => tornado(miss), [miss]);
   const termShare = solvedInputs ? terminalShare(solvedInputs) : null;
-  const ev8 = solvedInputs ? expectedValue(solvedInputs, wt) : { value: null, pct: null };
+  const ev8 = solvedInputs && !wtBad.length ? expectedValue(solvedInputs, wt) : { value: null, pct: null };
   const mineRow: Miss | null = solvedInputs && Object.values(mine).some((x) => x !== "") ? scenario(solvedInputs, "mine", "Your own scenario", "yours", { dg: Number.isFinite(num(mine.dg)) ? num(mine.dg) : 0, dm: Number.isFinite(num(mine.dm)) ? num(mine.dm) : 0, mult: Number.isFinite(num(mine.mult)) ? num(mine.mult) / 100 : 0, dr: Number.isFinite(num(mine.dr)) ? num(mine.dr) : 0 }) : null;
   const list = side === "miss" ? miss : up;
-  const signed = (x: number | null) => (x == null ? "—" : `${x < 0 ? "−" : "+"}${f1(Math.abs(x))}%`);
+  // task #732 (QA Q23): a gap that rounds to 0.0% has no sign and no colour (it read "−0.0%" in red)
+  const signed = (x: number | null) => (x == null ? "—" : Math.abs(x) < 0.05 ? "0.0%" : `${x < 0 ? "−" : "+"}${f1(Math.abs(x))}%`);
+  const toneOf = (x: number | null) => (x == null || Math.abs(x) < 0.05 ? "" : x < 0 ? "neg" : "pos");
   const shareUrl = () => { const u = new URL(window.location.href); u.searchParams.set("sym", sym ?? ""); u.searchParams.set("mode", mode); u.searchParams.set("a", btoa(JSON.stringify({ v, opt, termG }))); return u.toString(); };
   const copy = async () => { try { await navigator.clipboard.writeText(shareUrl()); setCopied(true); window.setTimeout(() => setCopied(false), 2500); } catch { window.prompt("Copy this link", shareUrl()); } };
   const exportCsv = () => {
@@ -338,28 +362,29 @@ export function ReverseValuationPage() {
               <div className="rv-grid">
                 <div className="rv-as-col">{/* task #184 rework: the column the assumptions card sticks within, so it stops where its three rows end */}
                 <section className="card rv-as" aria-labelledby="rv-as-h">
-                  <div className="rv-ash"><h2 id="rv-as-h">Your assumptions</h2><button type="button" className="rv-def" onClick={() => { setSym((x) => x); setV((o) => ({ ...o, taxPct: "25", depPct: "3", capexPct: "4", nwcPct: "10", r: "12", years: "10" })); setOpt({ terminal: "multiple", growthPath: "steady", marginPath: "straight" }); setTermG("5"); if (hist && c) { const ev = (c.marketCap ?? 0) + (c.netDebt.value ?? 0), ebitda = hist.rev0 * (hist.margin0 / 100); setV((o) => ({ ...o, rev0: String(Math.round(hist.rev0)), margin0: f1(hist.margin0, 1).replace("−", "-"), marginN: f1(hist.margin3 ?? hist.margin0, 1).replace("−", "-"), exitMultiple: ebitda > 0 && ev > 0 ? f1(ev / ebitda, 1) : o.exitMultiple, g: hist.cagr5 != null ? f1(hist.cagr5, 1).replace("−", "-") : o.g })); } }}>Use default</button></div>
+                  <div className="rv-ash"><h2 id="rv-as-h">Your assumptions</h2><button type="button" className="rv-def" onClick={() => { setSym((x) => x); setV((o) => ({ ...o, taxPct: "25", depPct: "3", capexPct: "4", nwcPct: "10", r: "12", years: "10" })); setOpt({ terminal: "multiple", growthPath: "steady", marginPath: "straight" }); setTermG("5"); if (hist && c) { const ev = (c.marketCap ?? 0) + (c.netDebt.value ?? 0), ebitda = hist.rev0 * (hist.margin0 / 100); setV((o) => ({ ...o, rev0: String(Math.round(hist.rev0)), margin0: f1(hist.margin0, 1).replace("−", "-"), marginN: f1(hist.margin3 ?? hist.margin0, 1).replace("−", "-"), exitMultiple: ebitda > 0 && ev > 0 ? f1(ev / ebitda, 1) : o.exitMultiple, g: hist.cagr5 != null ? f1(hist.cagr5, 1).replace("−", "-") : o.g })); } }}>Reset</button></div>
                   <div className="rv-modes" role="group" aria-label="Solve for">{MODES.map((m) => <button key={m.id} type="button" aria-pressed={mode === m.id} className={mode === m.id ? "on" : ""} onClick={() => setMode(m.id)}>{m.label}</button>)}</div>
-                  <Field label="Revenue growth (CAGR)" tip="growth" hint={hist.cagr5 != null ? `last ${hist.years}Y ${f1(hist.cagr5)}%` : undefined} unit="%" value={mode === "growth" ? f1(need) : v.g} onChange={set("g")} solved={mode === "growth"} />
-                  <Field label="EBITDA margin, final year" tip="margin" hint={hist.margin3 != null ? `3Y avg ${f1(hist.margin3)}%` : undefined} unit="%" value={mode === "margin" ? f1(need) : v.marginN} onChange={set("marginN")} solved={mode === "margin"} error={problems.find((p) => p.field === "marginN")?.text} />
-                  <Field label="Exit multiple (EV/EBITDA)" tip="exit" unit="x" value={mode === "multiple" ? f1(need) : v.exitMultiple} onChange={set("exitMultiple")} solved={mode === "multiple"} error={problems.find((p) => p.field === "exitMultiple")?.text} />
-                  <Field label="Discount rate (required return)" tip="disc" unit="%" value={mode === "return" ? f1(need) : v.r} onChange={set("r")} solved={mode === "return"} error={problems.find((p) => p.field === "r")?.text} />
+                  <Field fid="rv-g" label="Revenue growth (CAGR)" tip="growth" hint={hist.cagr5 != null ? `last ${hist.years}Y ${f1(hist.cagr5)}%` : undefined} unit="%" value={mode === "growth" ? f1(need) : v.g} onChange={set("g")} solved={mode === "growth"} error={errOf("g")} />
+                  <Field fid="rv-marginN" label="EBITDA margin, final year" tip="margin" hint={hist.margin3 != null ? `3Y avg ${f1(hist.margin3)}%` : undefined} unit="%" value={mode === "margin" ? f1(need) : v.marginN} onChange={set("marginN")} solved={mode === "margin"} error={errOf("marginN")} />
+                  <Field fid="rv-exitMultiple" label="Exit multiple (EV/EBITDA)" tip="exit" unit="x" value={mode === "multiple" ? f1(need) : v.exitMultiple} onChange={set("exitMultiple")} solved={mode === "multiple"} error={errOf("exitMultiple")} />
+                  <Field fid="rv-r" label="Discount rate (required return)" tip="disc" unit="%" value={mode === "return" ? f1(need) : v.r} onChange={set("r")} solved={mode === "return"} error={errOf("r")} />
                   <div className="rv-f"><label><span><span className="rv-fl">Forecast window<Tip k="window" /></span></span><span className="rv-in"><select value={v.years} onChange={(e) => set("years")(e.target.value)} aria-label="Forecast window"><option value="5">5 years</option><option value="10">10 years</option></select></span></label></div>
-                  <button type="button" className="btn primary rv-calc" onClick={() => document.getElementById("rv-res-h")?.scrollIntoView({ behavior: "smooth", block: "start" })}><Icon name="gauge" /> Calculate reverse valuation</button>
+                  {/* task #732 (QA Q25): results update as you type, so there is no "Calculate"; on a phone, where the result sits below, a link goes to it */}
+                  <button type="button" className="btn rv-calc rv-togo" onClick={() => document.getElementById("rv-res-h")?.scrollIntoView({ behavior: "smooth", block: "start" })}><Icon name="gauge" /> Go to the result</button>
                   <p className="rv-note">Results update as you change a field. Every field starts from the company's own reported figures.</p>
                   <details className="rv-adv"><summary>Shape of the forecast</summary>
-                    <div className="rv-f"><label><span><span className="rv-fl">Growth path</span></span><span className="rv-in"><select value={opt.growthPath} onChange={(e) => setOpt((o) => ({ ...o, growthPath: e.target.value as "steady" | "fade" }))}><option value="steady">Steady every year</option><option value="fade">Fades towards the long-run rate</option></select></span></label></div>
-                    <div className="rv-f"><label><span><span className="rv-fl">Margin path</span></span><span className="rv-in"><select value={opt.marginPath} onChange={(e) => setOpt((o) => ({ ...o, marginPath: e.target.value as "straight" | "scurve" }))}><option value="straight">Straight line</option><option value="scurve">S-curve (slow, quick, slow)</option></select></span></label></div>
-                    <div className="rv-f"><label><span><span className="rv-fl">Value after the last year</span></span><span className="rv-in"><select value={opt.terminal} onChange={(e) => setOpt((o) => ({ ...o, terminal: e.target.value as "multiple" | "perpetuity" }))}><option value="multiple">Exit multiple</option><option value="perpetuity">Growth in perpetuity</option></select></span></label></div>
-                    <Field label="Long-run growth" hint="used by the fade and the perpetuity" unit="%" value={termG} onChange={setTermG} />
+                    <div className="rv-f"><label><span><span className="rv-fl">Growth path</span></span><span className="rv-in"><select aria-label="Growth path" value={opt.growthPath} onChange={(e) => setOpt((o) => ({ ...o, growthPath: e.target.value as "steady" | "fade" }))}><option value="steady">Steady every year</option><option value="fade">Fades towards the long-run rate</option></select></span></label></div>
+                    <div className="rv-f"><label><span><span className="rv-fl">Margin path</span></span><span className="rv-in"><select aria-label="Margin path" value={opt.marginPath} onChange={(e) => setOpt((o) => ({ ...o, marginPath: e.target.value as "straight" | "scurve" }))}><option value="straight">Straight line</option><option value="scurve">S-curve (slow, quick, slow)</option></select></span></label></div>
+                    <div className="rv-f"><label><span><span className="rv-fl">Value after the last year</span></span><span className="rv-in"><select aria-label="Value after the last year" value={opt.terminal} onChange={(e) => setOpt((o) => ({ ...o, terminal: e.target.value as "multiple" | "perpetuity" }))}><option value="multiple">Exit multiple</option><option value="perpetuity">Growth in perpetuity</option></select></span></label></div>
+                    <Field fid="rv-termG" label="Long-run growth" hint="used by the fade and the perpetuity" unit="%" value={termG} onChange={setTermG} error={errOf("termG")} />
                   </details>
                   <details className="rv-adv"><summary>Other assumptions and sources</summary>
-                    <Field label={`Revenue, ${hist.period} (₹ Cr)`} unit="Cr" value={v.rev0} onChange={set("rev0")} />
-                    <Field label="EBITDA margin today" unit="%" value={v.margin0} onChange={set("margin0")} />
-                    <Field label="Tax on operating profit" unit="%" value={v.taxPct} onChange={set("taxPct")} />
-                    <Field label="Depreciation, % of revenue" unit="%" value={v.depPct} onChange={set("depPct")} />
-                    <Field label="Capital spending, % of revenue" unit="%" value={v.capexPct} onChange={set("capexPct")} />
-                    <Field label="Working capital per ₹ of extra revenue" unit="%" value={v.nwcPct} onChange={set("nwcPct")} />
+                    <Field fid="rv-rev0" label={`Revenue, ${hist.period} (₹ Cr)`} unit="Cr" value={v.rev0} onChange={set("rev0")} error={errOf("rev0")} />
+                    <Field fid="rv-margin0" label="EBITDA margin today" unit="%" value={v.margin0} onChange={set("margin0")} error={errOf("margin0")} />
+                    <Field fid="rv-taxPct" label="Tax on operating profit" unit="%" value={v.taxPct} onChange={set("taxPct")} error={errOf("taxPct")} />
+                    <Field fid="rv-depPct" label="Depreciation, % of revenue" unit="%" value={v.depPct} onChange={set("depPct")} error={errOf("depPct")} />
+                    <Field fid="rv-capexPct" label="Capital spending, % of revenue" unit="%" value={v.capexPct} onChange={set("capexPct")} error={errOf("capexPct")} />
+                    <Field fid="rv-nwcPct" label="Working capital per ₹ of extra revenue" unit="%" value={v.nwcPct} onChange={set("nwcPct")} error={errOf("nwcPct")} />
                     <p className="rv-note">Net debt {rs(inputs.netDebt)} Cr{c?.netDebt.period ? ` (${c.netDebt.period})` : ""}; shares {f1(inputs.shares, 2)} crore. Revenue and operating profit are the company's reported yearly figures (EBITDA is taken as operating profit before depreciation). Free cash flow = EBITDA − tax − capital spending − working capital, as a share of revenue. The margin moves in a straight line from today's level to the final-year level.</p>
                   </details>
                 </section>
@@ -374,7 +399,11 @@ export function ReverseValuationPage() {
                       <div><b>{f1(solvedInputs!.exitMultiple)}x</b><small>Exit multiple (EV/EBITDA) <Tip k="exit" /></small></div>
                       <div><b>{f1(solvedInputs!.r)}%</b><small>Discount rate <Tip k="disc" /></small></div>
                       <div><b>{N} years</b><small>Forecast window <Tip k="window" /></small></div>
-                    </div></> : <p className="rv-none" role="status">{out?.why ?? (problems.length ? problems.map((p) => p.text).join(" ") : "Fill in the assumptions to see the result.")}</p>}
+                    </div>
+                    {unusual.length > 0 && <div className="rv-warn" role="note"><b>Worth a second look: allowed, but unusual</b><ul>{unusual.map((t) => <li key={t}>{t}</li>)}</ul></div>}</>
+                    : problems.length ? <div className="rv-none rv-fix" role="status"><b>Fix {problems.length === 1 ? "this field" : `these ${problems.length} fields`} to see the result:</b>
+                      <ul>{problems.map((p) => <li key={p.field + p.text}>{FIELD_LABEL[p.field] ? <button type="button" className="rv-lk" onClick={() => goField(p.field)}>{FIELD_LABEL[p.field]}</button> : null}{FIELD_LABEL[p.field] ? ": " : ""}{p.text}</li>)}</ul></div>
+                    : <p className="rv-none" role="status">{out?.why ?? "Fill in the assumptions to see the result."}</p>}
                 </section>
                 {assumeOn && c && hist && solvedInputs && need != null && (() => {
                   const def: Record<string, string> = { ...FIXED_START, ...companyDefaults(c, hist) }, mineK = (k: keyof typeof v) => num(v[k]) !== num(def[k]);
@@ -409,9 +438,9 @@ export function ReverseValuationPage() {
                         <thead><tr><th scope="col">Scenario</th><th scope="col" className="r"><span className="rv-th">Value per share<Tip k="vps" /></span></th><th scope="col" className="r"><span className="rv-th">Against today<Tip k="against" /></span></th><th scope="col" className="r"><span className="rv-th">Implied return<Tip k="irr" /></span></th>{side === "miss" && <th scope="col" className="r"><span className="rv-th">Years to recover<Tip k="recover" /></span></th>}</tr></thead>
                         <tbody>{[...list, ...(mineRow ? [mineRow] : [])].map((m, i, all) => { const fam = family(m.key), first = i === 0 || family(all[i - 1].key) !== fam, tip = first ? FAM_TIP[fam] : undefined;
                           return <tr key={m.key} className={first && i > 0 ? "rv-g1" : undefined}><th scope="row"><span className="rv-sc"><span className={"rv-mk " + FAM_MARK[fam]} aria-hidden="true">{fam === "up" || (m.downside ?? 0) > 0 ? "▲" : fam === "combined" ? "▼▼" : "▼"}</span><span className="rv-sn2"><b>{m.label}{tip && <Tip k={tip} />}</b><small>{m.change ? m.change.split(", ").map((c, ci, all) => <Fragment key={ci}><span className="rv-chg">{c}</span>{ci < all.length - 1 ? ", " : ""}</Fragment>) : "—"}</small></span></span></th>
-                            <td className="r">{pen(m.fair)}</td><td className={"r " + ((m.downside ?? 0) < 0 ? "neg" : "pos")}>{signed(m.downside)}</td><td className="r">{m.irr == null ? "—" : `${f1(m.irr)}%`}</td>{side === "miss" && <td className="r">{m.recover == null ? "—" : `${f1(m.recover)} yrs`}</td>}</tr>; })}</tbody></table></div>
+                            <td className="r">{pen(m.fair)}</td><td className={"r " + toneOf(m.downside)}>{signed(m.downside)}</td><td className="r">{m.irr == null ? "—" : `${f1(m.irr)}%`}</td>{side === "miss" && <td className="r">{m.recover == null ? "—" : `${f1(m.recover)} yrs`}</td>}</tr>; })}</tbody></table></div>
                       <details className="rv-own-d"><summary><span>Try your own scenario</span><small>Set your own change to each assumption</small></summary>
-                        <div className="rv-own">{([["dg", "Growth change (points)"], ["dm", "Margin change (points)"], ["mult", "Exit multiple change (%)"], ["dr", "Discount rate change (points)"]] as const).map(([k, l]) => <label key={k}><span>{l}</span><input inputMode="decimal" value={mine[k]} onChange={(e) => setMine((o) => ({ ...o, [k]: e.target.value }))} placeholder="0" /></label>)}</div>
+                        <div className="rv-own">{([["dg", "Growth change (points)", "Change in revenue growth, percentage points"], ["dm", "Margin change (points)", "Change in the final-year EBITDA margin, percentage points"], ["mult", "Exit multiple change (%)", "Change in the exit multiple, per cent"], ["dr", "Discount rate change (points)", "Change in the discount rate, percentage points"]] as const).map(([k, l, full]) => <label key={k}><span>{l}</span><input inputMode="decimal" value={mine[k]} aria-label={full} onChange={(e) => setMine((o) => ({ ...o, [k]: e.target.value }))} placeholder="0" /></label>)}</div>
                         <p className="rv-note">Use a minus sign for a fall. Your scenario appears as the last row of the table{mineRow ? `: ${pen(mineRow.fair)} a share, ${signed(mineRow.downside)} against today's price.` : "."}</p></details>
                     </section>
                     <section className="card rv-torn" aria-labelledby="rv-torn-h">
@@ -431,14 +460,16 @@ export function ReverseValuationPage() {
                       <div className="rv-evg">
                         <div className="rv-wt">{cases.map(([k, l, about, val, tone]) => <label key={k} className={"rv-wc " + tone}><span className="rv-wl"><i aria-hidden="true" />{l}<Tip k={k === "base" ? "base" : k === "miss" ? "bear" : "severe"} /></span>
                           <small>{about}</small><span className="rv-wv">Value per share <b>{pen(val)}</b></span>
-                          <span className="rv-wi"><input type="number" min={0} max={100} value={wt[k]} aria-label={`${l}, chance in per cent`} onChange={(e) => setWt((o) => ({ ...o, [k]: Math.max(0, Math.min(100, Number(e.target.value) || 0)) }))} /><em>%</em></span></label>)}</div>
+                          <span className="rv-wi"><input type="number" min={0} max={100} value={wtx[k]} aria-label={`${l}, chance in per cent`} aria-invalid={wtBad.includes(k) || undefined} onChange={(e) => { const t = e.target.value; setWtx((o) => ({ ...o, [k]: t })); }} /><em>%</em></span>
+                          {wtBad.includes(k) && <small className="rv-err" role="alert">Enter a chance from 0% to 100%.</small>}</label>)}</div>
                         <div className="rv-evr" aria-live="polite"><span className="rv-evl">Weighted value per share</span><b>{ev8.value == null ? "—" : rs(ev8.value, 0)}</b>
-                          {ev8.pct != null && <span className={ev8.pct < 0 ? "neg" : "pos"}>{signed(ev8.pct)} against today's price</span>}
+                          {ev8.pct != null && <span className={toneOf(ev8.pct)}>{signed(ev8.pct)} against today's price</span>}
                           {ev8.value != null && <small>{cases.map(([k, , , val]) => `${wt[k]}% × ${pen(val)}`).join(" + ")}{wTotal !== 100 ? `, divided by ${wTotal}` : ""}. Giving more weight to the misses pulls this down.</small>}</div>
                       </div>
-                      <div className="rv-wtot"><span className={"rv-tot " + (wTotal === 100 ? "ok" : "bad")}>Total {wTotal}%{wTotal === 100 ? " ✓" : ""}</span>
+                      <div className="rv-wtot"><span className={"rv-tot " + (wTotal === 100 && !wtBad.length ? "ok" : "bad")}>Total {wtBad.length ? "—" : `${wTotal}%`}{wTotal === 100 && !wtBad.length ? " ✓" : ""}</span>
                         <span className="rv-wbar" aria-hidden="true">{wTotal > 0 && cases.map(([k, , , , tone]) => <i key={k} className={tone} style={{ width: `${(wt[k] / Math.max(wTotal, 100)) * 100}%` }} />)}</span></div>
-                      {wTotal !== 100 && <p className="rv-err rv-wmsg" role="alert">The chances add to {wTotal}%, not 100%. Set them so they add to 100%. Until then the value above divides by {wTotal || "zero"}{wTotal ? ", which scales your weights" : " and cannot be shown"}; none of your numbers is changed.</p>}
+                      {wtBad.length > 0 && <p className="rv-err rv-wmsg" role="alert">Each chance is from 0% to 100%. The weighted value waits until {wtBad.length > 1 ? "they are" : "it is"} in range; nothing you typed is changed.</p>}
+                      {!wtBad.length && wTotal !== 100 && <p className="rv-err rv-wmsg" role="alert">The chances add to {wTotal}%, not 100%. Set them so they add to 100%. Until then the value above divides by {wTotal || "zero"}{wTotal ? ", which scales your weights" : " and cannot be shown"}; none of your numbers is changed.</p>}
                     </section>
                     <section className="card rv-gr" aria-labelledby="rv-gr-h">
                       <h3 id="rv-gr-h">Sensitivity grid: value per share (₹)<Tip k="grid" /></h3>
