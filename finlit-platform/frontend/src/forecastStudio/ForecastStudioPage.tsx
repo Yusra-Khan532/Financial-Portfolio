@@ -35,11 +35,11 @@ import "./studio.css";
 const LINKS = (sym?: string): [string, string][] => [["Company report", sym ? `/stocks/${encodeURIComponent(sym)}` : "/research"], ["Compare", "/compare"], ["DCF calculator", "/dcf-calculator"]];
 
 function Intro({ sym, name }: { sym?: string; name?: string | null }) {
-  const locked = usePlanLocked("gold");
+  const locked = usePlanLocked("platinum");   // the server answers Platinum only (outlook/router.py is_platinum; goliveData: Platinum)
   return (
     <section className="fcs-intro">
       <div>
-        <div className="fcs-intro-co"><Switcher current={sym} name={name} />{locked && <Tip text="Forecasting is part of the Gold plan." right><span className="fcs-gold" tabIndex={0}>GOLD</span></Tip>}</div>
+        <div className="fcs-intro-co"><Switcher current={sym} name={name} />{locked && <Tip text="Forecasting is part of the Platinum plan." right><span className="fcs-gold" tabIndex={0}>PLATINUM</span></Tip>}</div>
         <h1 className="ui-title fcs-h1">{TITLE}</h1>
         <p className="fcs-lead">{LEAD}</p>
       </div>
@@ -100,7 +100,7 @@ export function OutlookPage() {
   useDocTitle(`${sym} profit and revenue forecasting`, "Revenue and net profit estimates for the next 1, 3 or 5 years, from the company's own reported history and its sector's. Not a prediction, not advice.");
   const { has } = useUI();
   const { user } = useAuth();
-  const gold = has("gold") && !!user && !DEMO;
+  const gold = has("platinum") && !!user && !DEMO;   // Platinum: a Gold member was shown an open page whose every request the server refused (403)
   const [params] = useSearchParams();
   // ?model=stat (the company report's link, forecasting v2 part 6) opens on the tested estimates, which is "Our statistical model" here
   const [mode, setMode] = useState<Mode>(() => { const m = params.get("model"); return m === "all" ? "all" : m === "own" || m === "custom" ? "own" : "model"; });
@@ -159,7 +159,7 @@ export function OutlookPage() {
     <div className="fcs">
       <main className="fcs-main">
         <Intro sym={sym} name={studio?.name} />
-        <Gate tier="gold" title={GATE_TITLE} points={GATE_POINTS}>{body}</Gate>
+        <Gate tier="platinum" title={GATE_TITLE} points={GATE_POINTS}>{body}</Gate>
         {!gold && <><div className="fcs-lf"><Questions /></div><Disclaimer text="Built from the company's reported annual results. Estimates are statistical and can differ widely from later results. Information only, not investment advice." /></>}
       </main>
     </div>

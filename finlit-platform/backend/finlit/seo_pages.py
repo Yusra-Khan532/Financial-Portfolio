@@ -119,7 +119,7 @@ TEXT: Dict[str, PageText] = {
         "All tools on FinLit is a single index of the site's screeners, company pages, charts, calculators, market pages and fund pages, sorted into groups by the job each one does. Every tile names a tool with one line on what it shows, and tools that need the Gold plan carry a Gold tag with a lock.",
         (
             ("Find stocks", ("Stock screener, Advanced stock screener (Gold), Query builder, Discover and Superinvestor portfolios: screeners, themes and what named investors of 1% or more own.",)),
-            ("Analyse a company", ("Company report, News sentiments, FinLit Prism (Gold), Profit and revenue forecasting (Gold), Stress Lab, and Annual reports & presentations.", "Each opens one company in depth: its report, rating, filings or forecasts.",)),
+            ("Analyse a company", ("Company report, News sentiments, FinLit Prism (Gold), Profit and revenue forecasting (Platinum), Stress Lab, and Annual reports & presentations.", "Each opens one company in depth: its report, rating, filings or forecasts.",)),
             ("Compare & chart", ("Compare companies (two to four side by side, in charts), Chart builder and Correlation charts, which show how two measures move together.",)),
             ("Valuation & SIP calculators", ("P/E, EPS & PEG calculator, DCF valuation calculator (Gold), Reverse valuation (Gold), SIP calculator, Sharpe ratio calculator and Sortino ratio calculator.",)),
             ("Markets & economy", ("Markets today, Market events & index (Gold), FII & DII flows, India economy, Economy docs, World markets, Global Desk sources and FinLit gauges.",)),
