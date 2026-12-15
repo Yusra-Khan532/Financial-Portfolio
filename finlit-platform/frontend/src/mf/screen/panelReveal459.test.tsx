@@ -7,7 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULTS, type ScreenFacets } from "../../lib/mfScreen";
-import { Panel } from "./Panel";
+import { useScreenFilters } from "./Panel";
 
 const hist = (edges: number[]) => ({ edges, bins: edges.slice(1).map((_, i) => i + 1), n: 10, m: 14 });
 const numeric: Record<string, unknown> = {};
@@ -19,7 +19,9 @@ const FAC = { total: 14, numeric, type: {}, subs: [], cap: {}, style: {}, mat: {
 const seen: Element[] = [];
 beforeEach(() => { seen.length = 0; try { localStorage.clear(); } catch { /* none */ } Element.prototype.scrollIntoView = vi.fn(function (this: Element) { seen.push(this); }); vi.useFakeTimers(); });
 afterEach(() => { vi.useRealTimers(); cleanup(); });
-const mount = () => { const qc = new QueryClient(); return render(<QueryClientProvider client={qc}><MemoryRouter><aside aria-label="Filters"><Panel q={DEFAULTS} set={() => {}} fac={FAC} waiting={false} canScore /></aside></MemoryRouter></QueryClientProvider>); };
+// task #740: the groups live under the shared filter bar's "+ More filters" (Risk, Portfolio …); the same chips and sliders, drawn by useScreenFilters
+const More = () => <div className="fb-more">{useScreenFilters({ q: DEFAULTS, set: () => {}, fac: FAC, waiting: false, canScore: true }).more}</div>;
+const mount = () => { const qc = new QueryClient(); return render(<QueryClientProvider client={qc}><MemoryRouter><More /></MemoryRouter></QueryClientProvider>); };
 const group = (title: string) => { fireEvent.click(screen.getByRole("button", { name: new RegExp("^" + title) })); return screen.getByRole("button", { name: new RegExp("^" + title) }).closest("[data-fgx]") as HTMLElement; };
 
 describe("task #459: a picked figure chip brings its slider into view", () => {

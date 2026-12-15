@@ -75,7 +75,7 @@ describe("task #530: no XIRR on the Mutual Fund Screener", { timeout: 20000 }, (
     fireEvent.click(screen.getByRole("button", { name: /^Sort: fund size, largest first/i }));
     const items = within(screen.getByRole("menu", { name: "Sort by" })).getAllByRole("menuitemradio").map((b) => b.textContent!);
     expect(items.join(" ")).not.toMatch(/SIP|XIRR/);
-    fireEvent.click(within(screen.getByRole("complementary", { name: "Filters" })).getByRole("button", { name: /^Returns/ }));
+    fireEvent.click(within(document.getElementById("fbar-mfscreen")!).getByRole("button", { name: /^Returns/ }));   // task #740: the filter bar's Returns drop-down
     await waitFor(() => expect(document.body.textContent).toMatch(/Against category median/));
     expect(document.body.textContent).not.toMatch(/XIRR|SIP return/);
     expect(st.calls.filter((c) => /sip[35]y/.test(c))).toEqual([]);   // nothing asks the server for a SIP filter or sort
@@ -85,7 +85,7 @@ describe("task #530: no XIRR on the Mutual Fund Screener", { timeout: 20000 }, (
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toBe("?plans=Direct&rng=r1y%3A5%3A"));
     expect(st.toast).toEqual([XIRR_GONE_NOTE]);
     expect(XIRR_GONE_NOTE).not.toMatch(/\b(buy|sell|hold|best)\b/i);
-    expect(screen.getByRole("button", { name: /Remove filter: .*1 year/i })).toBeTruthy();   // the 1-year filter is kept as a chip
+    expect(screen.getByRole("button", { name: /^Remove .*1 year/i })).toBeTruthy();   // the 1-year filter is kept as a pill (task #740: the shared bar's)
     expect(st.calls.filter((c) => /sip[35]y/.test(c))).toEqual([]);
   });
   it("a saved screen from before the change opens the same way", async () => {

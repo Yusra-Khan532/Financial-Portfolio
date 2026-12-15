@@ -1,0 +1,37 @@
+/* Task #740 (Chinmay Jain, 14 Dec 2026): "mkae filters in mutual fund screener at top just like we have in mutual fund in sense of ui rest we need to have all
+   filter options present". The Mutual Fund Screener's filters in the shared filter bar (components/filterbar, filterbar656.css), used as it is; these rules
+   only place the screener's own pieces inside it. Every class here is the screener's own (mfs-fb-*, mfs-more740, mfs-full, mfs-save): nothing in the shared
+   bar's look changes, so /funds, /etfs and the Mutual Fund Score screener are untouched. The phone's bottom sheet is drawn outside the page, so its rules
+   start at the screener's own classes too, never at .mfs-page. Site tokens only, light and dark. */
+
+/* the search box in the filter row, its label above it, as /funds' (funds656.css draws /funds' own) */
+.mfs-fb-q { display: grid; gap: 6px; align-content: end; }
+.mfs-fb-q .mf-search input { font-size: var(--fs-14); }
+.fb-sheet .mfs-fb-q .mf-search { height: 44px; }
+
+/* Plan and Option: the shared segmented control; a choice that reads long keeps to one line */
+.mfs-fb-seg .seg button { white-space: nowrap; }
+
+/* inside the row's drop-downs: the old panel's lists and sliders, with a rule between the two parts of one drop-down */
+.mfs-fb-pop { display: grid; gap: 8px; min-width: 0; }
+.mfs-fb-pop .mfs-sh:first-child { margin-top: 0; }
+.mfs-fb-sub { display: grid; gap: 8px; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* More filters: "Find a filter", then the groups as cards under the team's four headings (tasks #358, #372): the first three headings side by side, "Narrow
+   down" across the full width in columns of its own; a group opens in place */
+.fb-more > .mfs-more740, .fb-smore > .mfs-more740 { grid-column: 1 / -1; }
+.mfs-more740 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; align-items: start; min-width: 0; }
+.mfs-more740 > .mfs-find { grid-column: 1 / -1; max-width: 420px; margin: 0; }
+.mfs-msec { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.mfs-msec-wide { grid-column: 1 / -1; }
+.mfs-mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px 14px; align-items: start; min-width: 0; }
+.mfs-msec > .mfs-sec.mfs-sec { margin: 0; font-size: var(--fs-14); }
+.mfs-more740 [data-fgx] { min-width: 0; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.mfs-more740 [data-fgx].is-open { border-color: var(--border-strong); }
+.mfs-more740 [data-fgx] > h3 > button { min-height: 44px; }
+.fb-sheet .mfs-more740, .fb-sheet .mfs-mgrid { grid-template-columns: minmax(0, 1fr); }
+
+/* the results: the table has the page's whole width; Sort on the left of its top line, the count beside it, Save screen at the right */
+.mfs-main.mfs-full { width: 100%; }
+.mfs-full > .mfs-rbar { justify-content: flex-start; gap: 10px 16px; }
+.mfs-full > .mfs-rbar .mfs-save { margin-left: auto; }

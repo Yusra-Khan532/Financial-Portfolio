@@ -44,10 +44,13 @@ describe("Mutual Fund Screener page", () => {
   it("ticking a sub-category edits the address and asks again", async () => {
     mount();
     await screen.findByText("Alpha Mid Cap Fund");
-    fireEvent.click(await within(screen.getByRole("complementary", { name: "Filters" })).findByLabelText(/Mid Cap/, { selector: "input" }));   // the panel's box (the table now has a "Compare … Mid Cap Fund" tick box too)
+    // task #740: the sub-categories are in the filter bar's "Fund type" drop-down (the table has a "Compare … Mid Cap Fund" tick box too)
+    const bar = document.getElementById("fbar-mfscreen")!;
+    fireEvent.click(within(bar).getByRole("button", { name: /^Fund type/ }));
+    fireEvent.click(await within(bar).findByLabelText(/Mid Cap/, { selector: "input" }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toContain("subs=mid-cap"));
     await waitFor(() => expect(st.calls.some((c) => c.includes("subs=mid-cap"))).toBe(true));
-    expect(screen.getByRole("button", { name: /Remove filter: Mid Cap/ })).toBeTruthy();
+    expect(within(bar).getByRole("button", { name: "Remove Mid Cap" })).toBeTruthy();
   });
   it("a preset sets filters and shows as on; the score preset works for Gold (task #350)", async () => {
     mount();
