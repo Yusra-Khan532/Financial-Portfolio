@@ -183,9 +183,9 @@ describe("the page's CSS reaches no other page", () => {
     for (const sel of sels) for (const part of sel.split(",").map((x) => x.trim())) expect(part, part).toMatch(/^(:root(:not\(\[data-theme="light"\]\)|\[data-theme="(light|dark)"\])\s+\.fcs|\.fcs\b|:where\(\.fcs\))/);
     for (const k of css.matchAll(/@keyframes\s+([\w-]+)/g)) expect(k[1]).toMatch(/^fcs-/);
   });
-  it("the dark tokens are set for the site's default and its dark theme, and the light ones for its light theme", () => {
-    expect(css).toMatch(/:root:not\(\[data-theme="light"\]\) \.fcs, :root\[data-theme="dark"\] \.fcs \{[^}]*--fcs-bg: #10251E;/);
-    expect(css).toMatch(/:root\[data-theme="light"\] \.fcs \{[^}]*--fcs-bg: #F3EFE4;/);
+  it("the chart's warning and loss colours are set for the site's default and its dark theme, and for its light theme (task #734: the surfaces are the site's own tokens, studio734.test.ts)", () => {
+    expect(css).toMatch(/:root:not\(\[data-theme="light"\]\) \.fcs, :root\[data-theme="dark"\] \.fcs \{[^}]*--fcs-warn: #E8B65C;/);
+    expect(css).toMatch(/:root\[data-theme="light"\] \.fcs \{[^}]*--fcs-warn: #8F5B07;/);
   });
   it("no other file uses the fcs- prefix, and the page's class names all carry it", () => {
     const tsx = readdirSync(DIR).filter((f) => f.endsWith(".tsx") && !f.includes(".test.")).map((f) => readFileSync(join(DIR, f), "utf8")).join("\n");
