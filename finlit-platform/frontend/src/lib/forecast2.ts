@@ -36,6 +36,8 @@ export type FcSeries = {
   history?: FcHistory[]; points?: FcPoint[]; rangeLevel?: number | null;
   rangeWindow?: (FcWindow & { text: string }) | null; spread?: FcSpread | null;
   accuracy?: FcAccuracy[]; note?: string | null;
+  /** Known issue "cz" (15 Dec 2026): yearly net profit only, why its estimate holds the latest year flat (revenue x margin could not be used); null otherwise. */
+  heldFlat?: string | null;
 };
 export type Forecast2 = {
   symbol: string; name: string | null; statement: Statement; isLender: boolean; sizeBucket: string | null; sizeNote?: string | null;

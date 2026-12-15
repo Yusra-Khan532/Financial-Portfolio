@@ -154,10 +154,10 @@ describe("Gold: the studio on the real answer", () => {
     expect(q.textContent).toContain("divided by the latest reported diluted share count");
     expect(screen.getByText(/^Estimates from past results, not a prediction or advice\. Information only, not investment advice\./)).toBeTruthy();
   });
-  it("the model card: seven named methods, this company's own check and the accuracy across companies", () => {
+  it("the model card: eight named methods (with the net profit rule of known issue cz), this company's own check and the accuracy across companies", () => {
     open();
     const card = screen.getAllByRole("heading", { name: "Our statistical model" })[0].closest(".fcs-card")!;
-    expect(card.querySelectorAll(".fcs-mdl-li").length).toBe(7);
+    expect(card.querySelectorAll(".fcs-mdl-li").length).toBe(8);
     expect(card.textContent).toContain("How it did on this company");
     for (const c of TCS.kinds.revenue.annual.check) expect(card.textContent).toContain(c.period);
     expect(card.textContent).toContain("How close it came across listed companies");

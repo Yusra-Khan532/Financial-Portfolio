@@ -196,6 +196,53 @@ def core_models(freq: str) -> Dict[str, ModelFn]:
     return out
 
 
+@dataclass
+class RevenueWindow:
+    """What yearly net profit from revenue x margin needs at an origin (models.rev_margin): the revenue values the revenue estimate is made from (the
+    unbroken run of revenue that ends at the origin, as the page's revenue estimate), or why there are none, and the revenue at each profit year."""
+    train: Optional[List[float]]
+    aligned: List[Optional[float]]
+    why: Optional[str] = None
+
+
+def revenue_window(rev: Optional[Series], start: int, end: int, labels: Optional[Sequence[str]] = None) -> RevenueWindow:
+    """The revenue the profit estimate at origin `end` may use: values up to `end` only (no later figure). `start`..`end` are the profit training
+    years (the same indices: both series are the company's yearly results); `labels` (the profit series' years) must match the revenue's."""
+    if rev is None or not rev.values or end >= len(rev.values):
+        return RevenueWindow(None, [], "No yearly revenue is stored for this company.")
+    if labels is not None and list(rev.labels) != list(labels):
+        return RevenueWindow(None, [], "The revenue and profit years do not match.")
+    aligned = list(rev.values[start:end + 1])
+    if rev.values[end] is None:
+        return RevenueWindow(None, aligned, f"The revenue of {rev.labels[end]} is not stored.")
+    st = run_starts("annual", rev)[end]
+    train = [float(v) for v in rev.values[st:end + 1]]   # type: ignore[arg-type, index]
+    if len(train) < MIN_TRAIN["annual"]:
+        return RevenueWindow(None, aligned, f"Needs at least {MIN_TRAIN['annual']} years of revenue reported one after another for a tested estimate; "
+                                            f"the latest unbroken run has {len(train)}.")
+    return RevenueWindow(train, aligned)
+
+
+def profit_from_revenue(y: Sequence[float], h: int, rw: Optional[RevenueWindow], labels: Optional[Sequence[str]] = None) -> M.Forecast:
+    """Yearly net profit h years ahead: the revenue estimate (the combination, as the page's revenue) x the recent net margin (models.rev_margin).
+    The page (accuracy.estimate) and the nightly test (rev_margin_model) both call this, so the test scores exactly what the page shows."""
+    if rw is None:
+        rw = RevenueWindow(None, [None] * len(y), "No yearly revenue is stored for this company.")
+    rfc = M.combination(rw.train, h, 1) if rw.train is not None else M.Forecast("combination", None, rw.why)
+    return M.rev_margin(y, rw.aligned if len(rw.aligned) == len(y) else [None] * len(y), rfc, h, labels)
+
+
+def rev_margin_model(y: List[float], h: int, ctx: dict) -> M.Forecast:
+    """The walk-forward model for yearly net profit from revenue x margin: the revenue window ends at the same origin as the profit training values."""
+    c: CompanyData = ctx["company"]
+    if ctx["kind"] != "profit" or ctx["freq"] != "annual":
+        return M.Forecast("rev_margin", None, "Yearly net profit only.")
+    prof = c.annual.get("profit")
+    oi = ctx["origin_index"]
+    rw = revenue_window(c.annual.get("revenue"), oi - len(y) + 1, oi, prof.labels if prof is not None else None)
+    return profit_from_revenue(y, h, rw)
+
+
 def card_model(y: List[float], h: int, ctx: dict) -> M.Forecast:
     """The company card (task #215): for span N, the past N-year CAGR carried on for N years. Only its own spans (1, 3, 5) give a figure; other
     periods are left empty (NaN) and are not scored."""

@@ -63,7 +63,8 @@ describe("the five methods side by side are the site's own", () => {
     expect(s.methods.map((m) => m.key)).toEqual(["naive", "drift", "damped_trend", "theta"]);
     const api = tcs.kinds.revenue.annual.methods!;
     for (const m of s.methods) expect(m.values.rev).toEqual(api.find((x) => x.key === m.key)!.values);
-    expect(s.methods.map((m) => m.inEstimate)).toEqual([false, true, true, true]);
+    expect(s.methods.map((m) => m.inEstimate.rev)).toEqual([false, true, true, true]);
+    expect(s.methods.map((m) => m.inEstimate.np)).toEqual([true, false, false, false]);   // this answer is from before known issue "cz": profit held flat
     expect(methodValue(s.methods[1], "eps", 1)).toBe(tcs.eps!.annual.methods![1].values![0]);
   });
   it("the fifth is the FinLit growth model from /api/outlook, its EPS from the same share count", () => {
@@ -76,8 +77,9 @@ describe("the five methods side by side are the site's own", () => {
     expect(finlitLine(s, null, null, 3, false).reason).toMatch(/not loaded/);
     expect(finlitLine(s, OREV as unknown as Outlook, OPROF as unknown as Outlook, 3, true).label).toBe("FinLit growth model (your rates)");
   });
-  it("names the seven background methods (five lines and two more parts)", () => {
-    expect(Object.keys(METHOD_INFO).length + EXTRA_METHODS.length).toBe(7);
+  it("names the eight background methods (five lines and three more parts, with the net profit rule of known issue cz)", () => {
+    expect(Object.keys(METHOD_INFO).length + EXTRA_METHODS.length).toBe(8);
+    expect(EXTRA_METHODS[0].full).toBe("Revenue estimate x recent net margin");
   });
 });
 

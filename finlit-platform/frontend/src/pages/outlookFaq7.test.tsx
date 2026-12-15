@@ -26,12 +26,13 @@ describe("forecasting page FAQ", () => {
     const text = JSON.stringify(faq());
     expect(text).not.toMatch(/forecasting score|indicative range|Can I change the weights|Profit estimate and Revenue estimate/);
   });
-  it("covers the studio's three choices, the FinLit growth model, the tested range, held-flat profit, EPS, quarters and the scenario planner (task #722)", () => {
+  it("covers the studio's three choices, the FinLit growth model, the tested range, profit from revenue x margin, EPS, quarters and the scenario planner (task #722, known issue cz)", () => {
     const qs = faq().items.map((i) => i.q);
     expect(qs).toEqual(["What does this page show?", "Which estimation models can I choose?", "How is the FinLit growth model built?", "What does “tested” mean?",
-      "What is the shaded range?", "Why is the profit estimate sometimes held flat?", "How is EPS worked out?", "Can I see quarterly figures?", "What is the scenario planner?", "Which figures does it use?"]);
+      "What is the shaded range?", "How is the net profit estimate worked out?", "How is EPS worked out?", "Can I see quarterly figures?", "What is the scenario planner?", "Which figures does it use?"]);
     const all = faq().items.map((i) => i.a).join(" ");
-    for (const t of ["Our statistical model", "All five methods, side by side", "Your assumptions", "FinLit growth model", "solid line", "dotted line", "80%", "Quarterly", "Lower, Middle and Higher", "diluted EPS", "diluted share count"]) expect(all).toContain(t);
+    for (const t of ["Our statistical model", "All five methods, side by side", "Your assumptions", "FinLit growth model", "solid line", "dotted line", "80%", "Quarterly", "Lower, Middle and Higher", "diluted EPS", "diluted share count", "median of net profit (without one-off items) as a share of revenue", "switches the page to Your assumptions"]) expect(all).toContain(t);
+    expect(all).not.toMatch(/no method came reliably closer/);
   });
   it("describes, never advises, and keeps 'not a prediction or advice'", () => {
     for (const i of faq().items) expect(ADVICE.test(i.q + " " + i.a), i.q).toBe(false);
