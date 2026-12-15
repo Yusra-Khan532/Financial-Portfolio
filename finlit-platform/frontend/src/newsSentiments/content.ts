@@ -5,6 +5,10 @@ import { MENU } from "../lib/nav";
 
 export const NEWS_GROUP = MENU.find((g) => g.id === "news")!;
 export const HERE = "/timeline";
+/** The filing search's placeholder; on a phone the shorter one, so it shows whole in the narrow field (task #709 follow-up, 15 Dec 2026: the long one
+ *  was cut to "…or NSE s" at 390 px; "Company or NSE symbol", 188 px, was still cut at 360 px). Its accessible name stays the full sentence. */
+export const SEARCH_PLACEHOLDER = "Search filings by company or NSE symbol";
+export const SEARCH_PLACEHOLDER_PHONE = "Company or symbol";   // 152 px at the 16 px phone font: whole from 360 px wide (the field has 164 px there)
 
 export const INTRO = "Every exchange filing, newest first, with the tone of its wording on a calm three-step scale.";
 
