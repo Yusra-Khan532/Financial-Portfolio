@@ -263,3 +263,4 @@
 .eps .dcf-sens td.s-gain, .eps .dcf-sens td.s-loss { white-space: nowrap; }
 /* One standard (Layout): numbers right-aligned in their boxes, as on the DCF and SIP calculators */
 .eps .dcf-in input { text-align: right; font-variant-numeric: tabular-nums; }
+.eps .dcf-in:has(.unit) input { padding-right: 42px; }   /* the unit (%, x, yrs) sits after the number, never on it */

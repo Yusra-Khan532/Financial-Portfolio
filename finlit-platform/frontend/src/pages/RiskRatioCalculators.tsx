@@ -28,6 +28,7 @@ import { band, BAND_WORD, freqOf, FREQS, NOISY_BELOW, NOTE_EXAMPLE, parseSeries,
 import "../styles/sip.css";          // the disclaimer drop-down is the SIP calculator's (task #424), the same pattern on every calculator
 import "../styles/risk-ratios.css";
 import { capFirst } from "../lib/dots";
+import { CalcTour, TOURS } from "../components/CalcTour";
 
 export type Kind = "sharpe" | "sortino";
 type Input = "r" | "p";
@@ -187,7 +188,7 @@ function goTo(id: string) {
 function Guide({ kind }: { kind: Kind }) {
   const c = COPY[kind], sortino = kind === "sortino";
   const member = useAuthMaybe()?.user?.id ?? null;
-  const { open, set } = useOpenPref("finlit.ratios.guide", member, true);   // open the first time, then as the member left it
+  const { open, set } = useOpenPref("finlit.ratios.guide", member, false);   // task #732: closed the first time now the guided tour exists, then as the member left it
   const body = useId();
   const what: [string, string, ReactNode][] = sortino ? [
     ["gauge", "What it measures.", <>How much return an investment earned above a minimum acceptable return, for each unit of <Term g={TIPS.dd}>downside risk</Term>.</>],
@@ -631,7 +632,7 @@ function RatioPage({ kind }: { kind: Kind }) {
 
   return (
     <div className="rrc-page">
-      <PageHeader wrap plan="free" title={c.heading} art="calculator" learn={false}
+      <PageHeader wrap plan="free" title={c.heading} art="calculator" learn={false} titleAside={<CalcTour id={kind} name={c.title} steps={TOURS.ratio} />}
         description={kind === "sharpe" ? "Measure the return above the risk-free rate for each unit of volatility."
           : "Measure how much return an investment generates for each unit of downside risk."}>
         <RelatedNav kind={kind} query={query} />

@@ -26,6 +26,7 @@ import { growthTells, type Tells } from "../lib/epsGrowthTells";
 import { codeText } from "../lib/companyLabel";
 import { capFirst } from "../lib/dots";
 import { axisTicks, countC, labelPx } from "../lib/calcFormat";
+import { CalcTour, TOURS } from "../components/CalcTour";
 
 // ------------------------------------------------------------------------------------------------------------- form state
 type Form = { np: string; pd: string; sh: string; ds: string; px: string; m: "b" | "d"; g: string; pe: string; n: string; bg: string; bp: string; ug: string; up: string; sym: string };
@@ -248,13 +249,15 @@ const HOW_TO = [
 ] as const;
 
 /** "How to use": collapsed by default; opens a short numbered panel under the title and closes on a second click. */
-export function HowToUse() {
+export function HowToUse({ onTour }: { onTour?: () => void } = {}) {
   const [open, setOpen] = useState(false);
   return (<>
     <button type="button" className={"eps-howto" + (open ? " on" : "")} aria-expanded={open} aria-controls="eps-howto-p" onClick={() => setOpen((o) => !o)}>
       <Icon name="info" />How to use<span className="eps-caret" aria-hidden="true">▾</span></button>
     <ol id="eps-howto-p" className="eps-howp" hidden={!open} aria-label="How to use the calculator">
       {HOW_TO.map(([h, t], i) => <li key={h}><span className="eps-hn" aria-hidden="true">{i + 1}</span><span><b>{h}</b><span>{t}</span></span></li>)}
+      {/* task #732: the guided tour stays here to replay it */}
+      {onTour && <li className="eps-howtour"><span className="eps-hn" aria-hidden="true">▶</span><span><b>Tour</b><span><button type="button" className="eps-fixl" onClick={() => { setOpen(false); onTour(); }}>Take the 30-second tour</button></span></span></li>}
     </ol>
   </>);
 }
@@ -300,6 +303,7 @@ export function EpsCalculatorPage() {
   const [gridMode, setGridMode] = useState<"price" | "return">("price");
   const [tab, setTab] = useState<TabId>(() => tabFrom(sp.get("tab")));
   const top = useRef<HTMLDivElement>(null), tabBtns = useRef<(HTMLButtonElement | null)[]>([]);
+  const tourRef = useRef<(() => void) | null>(null);
   const address = useMemo(() => { const p = toParams(form); if (tab !== "inputs") p.set("tab", tab); return p.toString(); }, [form, tab]);
   useAddressSync(address, setSp, 300);   // task #683: only once the visitor changes something
   // switching tabs keeps every value; when the bar is stuck to the top, the new tab opens at its start instead of mid-page
@@ -422,7 +426,8 @@ export function EpsCalculatorPage() {
   };
   return (
     <>
-      <PageHeader wrap plan="free" title="P/E, EPS & PEG calculator" art="calculator" links={["/dcf-calculator", "/sip-calculator", "/research"]} titleAside={<HowToUse />}
+      <PageHeader wrap plan="free" title="P/E, EPS & PEG calculator" art="calculator" links={["/dcf-calculator", "/sip-calculator", "/research"]}
+        titleAside={<><CalcTour id="eps" name="P/E, EPS & PEG calculator" steps={TOURS.eps} openRef={tourRef} /><HowToUse onTour={() => tourRef.current?.()} /></>}
         description="EPS, P/E and PEG from four numbers, and the price a future EPS and target P/E would imply." />
       <div className="wrap dcf eps">
         <div ref={top} className="eps-anchor" aria-hidden="true" />

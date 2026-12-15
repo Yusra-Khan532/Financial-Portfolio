@@ -1,0 +1,22 @@
+/* Task #732 (the QA report's guided tour for the calculator pages): the chip beside the title, the lit area and the step card. Class names are ctour-*. */
+.ctour-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: var(--ui-r-pill, 999px); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; white-space: nowrap; }
+.ctour-chip span[aria-hidden] { font-size: 10px; color: var(--gold); }
+.ctour-chip.seen { background: none; border-color: var(--border); color: var(--muted); }
+.ctour-chip:hover { border-color: var(--gold); color: var(--text); }
+.ctour-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* the lit area: everything else is dimmed by its shadow; nothing blocks the page */
+.ctour-on { position: relative; z-index: 60; border-radius: var(--r-card, 12px); outline: 3px solid var(--gold) !important; outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 100vmax color-mix(in srgb, #000 38%, transparent) !important; }
+.ctour-card { position: fixed; z-index: 2000; width: min(340px, calc(100vw - 24px)); padding: 14px 16px 12px; border-radius: var(--r-card, 12px); background: var(--s1); color: var(--text);
+  border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,.28); font: var(--fs-14)/1.5 var(--sans); }
+.ctour-card h2 { margin: 2px 0 4px; font: 600 var(--fs-16)/1.3 var(--sans); }
+.ctour-card p { margin: 0; }
+.ctour-n { font-size: var(--fs-12); color: var(--muted); }
+.ctour-acts { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+.ctour-acts > span { display: inline-flex; gap: 8px; }
+.ctour-b, .ctour-skip { min-height: 36px; padding: 0 14px; border-radius: var(--r-ctl, 8px); border: 1px solid var(--border-strong); background: var(--s2); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
+.ctour-b.go { background: var(--gold); border-color: var(--gold); color: var(--on-gold, #111); }
+.ctour-skip { background: none; border-color: transparent; color: var(--muted); padding: 0 6px; }
+.ctour-b:focus-visible, .ctour-skip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .ctour-card { transition: top .2s ease, left .2s ease; } }

@@ -37,6 +37,7 @@ import { codeText } from "../lib/companyLabel";
 import { CoLogo } from "../components/CoLogo";
 import { afterDot, capFirst } from "../lib/dots";
 import { axisTicks, croreC, gapPct, pctSigned, rupeesC, tone } from "../lib/calcFormat";
+import { CalcTour, TOURS } from "../components/CalcTour";
 
 
 // ------------------------------------------------------------------------------------------------------------- form state
@@ -749,7 +750,7 @@ export function DcfPage() {
 
   return (
     <>
-      <PageHeader wrap plan="gold" title="DCF valuation calculator" art="calculator" links={["/eps-calculator", "/sip-calculator", "/outlook"]}
+      <PageHeader wrap plan="gold" title="DCF valuation calculator" art="calculator" links={["/eps-calculator", "/sip-calculator", "/outlook"]} titleAside={gold ? <CalcTour id="dcf" name="DCF valuation calculator" steps={TOURS.dcf} /> : undefined}
         learn={{ onClick: () => { intro.set(true); requestAnimationFrame(() => document.querySelector(".dcf-intro")?.scrollIntoView({ behavior: "smooth", block: "start" })); } }}
         description="A company's intrinsic value from its projected cash flows, with every step shown and checked." />
       <div className={"wrap dcf dcx" + (mini ? " dcx-mini-on" : "")}>

@@ -22,6 +22,7 @@ import { useOpenPref } from "../components/DcfIntro";
 import { useAuthMaybe } from "../lib/auth";
 import { capFirst } from "../lib/dots";
 import { RUPEE_CEILING, labelPx, rupeeTicks } from "../lib/calcFormat";
+import { CalcTour, TOURS } from "../components/CalcTour";
 
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -381,7 +382,7 @@ export function SipCalculator() {
 
   return (
     <div className="sip-page">
-      <PageHeader wrap plan="free" title="SIP calculator" art="calculator" links={["/mf-portfolio", "/funds", "/eps-calculator"]}
+      <PageHeader wrap plan="free" title="SIP calculator" art="calculator" links={["/mf-portfolio", "/funds", "/eps-calculator"]} titleAside={<CalcTour id="sip" name="SIP calculator" steps={TOURS.sip} />}
         description="What a monthly investment could grow to, year by year, with goals, delay and tax.">
         {/* task #484: no page tabs here any more (task #439 had SIP | XIRR); the XIRR calculator is off the menus */}
       </PageHeader>

@@ -26,6 +26,7 @@ import { capFirst } from "../lib/dots";
 import { useFeature } from "../lib/features";
 import { AssumePanel } from "../p1/assume/AssumePanel";
 import { reverseRows } from "../p1/assume/rows";
+import { CalcTour, TOURS } from "../components/CalcTour";
 
 type Company = { symbol: string; name: string | null; sector: string | null; price: number | null; priceAsOf: string | null; marketCap: number | null; shares: { diluted: number | null; implied: number | null }; netDebt: { value: number | null; period: string | null } };
 const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
@@ -319,7 +320,7 @@ export function ReverseValuationPage() {
 
   return (
     <>
-      <PageHeader wrap plan="gold" title="Reverse valuation" art="report" links={["/dcf-calculator", "/outlook", "/stocks"]} learn={false}
+      <PageHeader wrap plan="gold" title="Reverse valuation" art="report" links={["/dcf-calculator", "/outlook", "/stocks"]} learn={false} titleAside={gold ? <CalcTour id="reverse" name="reverse valuation" steps={TOURS.reverse} /> : undefined}
         description="The growth, margin, exit multiple or return today's price assumes. It describes; it does not predict." />
       <div className="wrap rv">
         <nav className="rv-tools" aria-label="Valuation tools"><span>Valuation tools</span><Link to="/dcf-calculator">DCF valuation</Link><Link to="/reverse-valuation" aria-current="page" className="on">Reverse valuation</Link><Link to="/compare">Compare companies</Link></nav>

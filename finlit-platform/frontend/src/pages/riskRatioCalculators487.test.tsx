@@ -29,7 +29,8 @@ const rate = () => screen.getByLabelText(/\(annual\)$/) as HTMLInputElement;
 const guide = () => document.querySelector(".rrc-guide") as HTMLElement;
 const css = readFileSync(resolve(__dirname, "../styles/risk-ratios.css"), "utf8");
 
-beforeEach(() => { window.scrollTo = vi.fn() as never; toast.mockReset(); });
+// task #732 (QA report, guided tour): the guide is closed the first time now that the tour exists; these tests read it open, as a member who opened it
+beforeEach(() => { window.scrollTo = vi.fn() as never; toast.mockReset(); localStorage.setItem("finlit.ratios.guide.guest", "open"); });
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
 
 describe("task #487 section 2: Understanding the Sortino ratio", () => {
@@ -71,8 +72,11 @@ describe("task #487 section 2: Understanding the Sortino ratio", () => {
     const tips = within(guide()).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"));
     expect(tips).toEqual(["What is Downside deviation?", "What is Sharpe ratio?", "What is MAR?"]);
   });
-  it("is open the first time, collapses with Hide guide, and stays as the visitor left it", () => {
+  it("is closed the first time (task #732: the tour explains the page now), opens with Show guide, collapses with Hide guide, and stays as the visitor left it", () => {
+    localStorage.removeItem("finlit.ratios.guide.guest");
     page("sortino");
+    expect(guide().querySelector(".rrc-guide-b")).toBeNull();
+    fireEvent.click(within(guide()).getByRole("button", { name: /Show guide/ }));
     const tg = within(guide()).getByRole("button", { name: /Hide guide/ });
     expect(tg.getAttribute("aria-expanded")).toBe("true");
     expect(guide().querySelector(".rrc-guide-b")).toBeTruthy();
