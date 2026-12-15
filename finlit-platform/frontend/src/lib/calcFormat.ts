@@ -37,10 +37,10 @@ function unitOf(abs: number): { div: number; unit: string } {
 
 /** Rupees, compact from ₹1 lakh: "₹6.25", "₹0.313", "< ₹0.01", "₹12.35 L", "₹1,073.74 Cr", "₹2.15 L Cr", "> ₹1,00,000 L Cr".
  *  `whole`: whole rupees below a lakh (the SIP's ₹5,75,097). */
-export function rupeesC(v: number | null | undefined, o: { whole?: boolean } = {}): string {
+export function rupeesC(v: number | null | undefined, o: { whole?: boolean; uncapped?: boolean } = {}): string {
   if (bad(v)) return "—";
   const abs = Math.abs(v);
-  if (abs >= RUPEE_CEILING) return (v < 0 ? "< " + MINUS : "> ") + "₹1,00,000 L Cr";
+  if (abs >= RUPEE_CEILING && !o.uncapped) return (v < 0 ? "< " + MINUS : "> ") + "₹1,00,000 L Cr";
   if (abs > 0 && abs < 0.005) return v < 0 ? `> ${MINUS}₹0.01` : "< ₹0.01";
   const { div, unit } = unitOf(abs);
   const d = div > 1 ? 2 : o.whole ? 0 : abs < 1 ? 3 : 2;
@@ -48,8 +48,9 @@ export function rupeesC(v: number | null | undefined, o: { whole?: boolean } = {
   return (v < 0 && Number(body.replace(/,/g, "")) !== 0 ? MINUS : "") + "₹" + body + unit;
 }
 
-/** An amount already in ₹ crore (a DCF cash flow, a market value): "₹1,073.74 Cr", "₹2.15 L Cr". */
-export const croreC = (v: number | null | undefined): string => (bad(v) ? "—" : rupeesC(v * CRORE));
+/** An amount already in ₹ crore (a DCF cash flow, a market value): "₹1,073.74 Cr", "₹2.15 L Cr". A working line or a table shows it in full lakh crore,
+ *  never the cards' ceiling (the starting FCF is limited to ₹10,00,000 crore, so this stays a few digits before "L Cr"). */
+export const croreC = (v: number | null | undefined): string => (bad(v) ? "—" : rupeesC(v * CRORE, { uncapped: true }));
 /** A plain count in Indian words: "7.16 crore", "12.35 lakh", "7,158.30". */
 export function countC(v: number, d = 2): string {
   const abs = Math.abs(v);

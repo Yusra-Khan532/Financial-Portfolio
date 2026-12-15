@@ -50,7 +50,7 @@ describe("task #732, SIP", () => {
     const L = Number(container.querySelector(".sip-grid line")!.getAttribute("x1"));
     expect(L).toBeGreaterThanOrEqual(Math.max(...ticks.map((t) => t.length)) * 12 * 0.62);
     expect([...container.querySelectorAll(".sip-ms text")].map((t) => t.textContent)).not.toContain("₹100 Cr");
-    expect(container.querySelector(".sip-keys")!.textContent).toMatch(/47% to 50% \(the maximum\) a year/);
+    expect(container.querySelector(".sip-keys")!.textContent).toMatch(/47% to 50% \(the maximum\) a year: both ends above ₹1,00,000 L Cr/);
   });
 
   it("Q30: the inflation box says what is wrong and which rate is used, never clamps or keeps a bad value silently", () => {

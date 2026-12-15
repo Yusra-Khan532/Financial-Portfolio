@@ -454,7 +454,7 @@ export function SipCalculator() {
           <ul className="sip-keys">
             <li><i className="v" />Value</li><li><i className="i" />Money put in</li>
             {/* task #732 (QA Q29): a band cut at the 0% or 50% limit says so */}
-            {band && <li><i className="b" />{band.loRate}%{s.annualReturn - 3 < LIMITS.returnMin ? " (the minimum)" : ""} to {band.hiRate}%{s.annualReturn + 3 > LIMITS.returnMax ? " (the maximum)" : ""} a year: {short(band.lo[band.lo.length - 1])} to {short(band.hi[band.hi.length - 1])}</li>}
+            {band && <li><i className="b" />{band.loRate}%{s.annualReturn - 3 < LIMITS.returnMin ? " (the minimum)" : ""} to {band.hiRate}%{s.annualReturn + 3 > LIMITS.returnMax ? " (the maximum)" : ""} a year: {band.lo[band.lo.length - 1] >= RUPEE_CEILING ? "both ends above ₹1,00,000 L Cr" : `${short(band.lo[band.lo.length - 1])} to ${short(band.hi[band.hi.length - 1])}`}</li>}
           </ul>
         </section>
 

@@ -70,7 +70,7 @@ describe("task #732, Sharpe and Sortino", () => {
 
   it("Q36: the five metric cards share the row, and Calculate announces the result in a live region instead of a toast", () => {
     const css = readFileSync(resolve(__dirname, "../styles/risk-ratios.css"), "utf8");
-    expect(css).toMatch(/\.rrc-page \.rrc-sum \{ grid-template-columns: repeat\(auto-fit, minmax\(150px, 1fr\)\); \}/);
+    expect(css).toMatch(/\.rrc-page \.rrc-sum \{ display: flex; flex-wrap: wrap; \}\n\.rrc-page \.rrc-sum > \.rrc-m-card \{ flex: 1 1 140px; \}/);
     page("sharpe", "?y=5");
     fireEvent.click(screen.getByRole("button", { name: /Calculate Sharpe ratio/ }));
     expect(toast).not.toHaveBeenCalled();

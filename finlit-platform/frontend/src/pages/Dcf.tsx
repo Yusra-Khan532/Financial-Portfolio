@@ -743,7 +743,7 @@ export function DcfPage() {
 
   const ok = res && res.equity > 0;
   const note = ok ? priceNote(inputs.price, res.iv) : null;
-  const zero = (v: number | null) => (v == null ? "—" : "₹" + nf(v, 0));
+  const zero = (v: number | null) => (v == null ? "—" : Math.abs(v) >= 1e7 ? rupeesC(v) : "₹" + nf(v, 0));   // task #732 (Q13): never an 11-digit figure here
   const resetForm = loaded && form.symbol === loaded.symbol ? withCompany(DEFAULT, loaded, basisNow) : DEFAULT;
   const dirty = (Object.keys(DEFAULT) as (keyof Form)[]).some((k) => String(form[k]) !== String(resetForm[k]));
   const reset = () => setForm(resetForm);

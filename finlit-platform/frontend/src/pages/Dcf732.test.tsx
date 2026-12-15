@@ -52,6 +52,10 @@ describe("task #732, DCF", () => {
     expect(head[4]).toBe('Present value <span class="dcx-nw">(₹&nbsp;Cr)</span>');
     expect(document.querySelector(".dcx-t tbody tr td:nth-child(3)")!.textContent).toBe("30.00 L Cr");   // year 1: 10,00,000 × 3 = 30,00,000 Cr
     expect(document.querySelector(".dcx-t")!.textContent).not.toMatch(/\d{1,3}(,\d\d){4,}/);               // no 13-digit run
+    // year 9: 10,00,000 × 3^9 = 1,96,83,00,000 Cr = 1,96,830 L Cr, in full in the table (the cards' "> ₹1,00,000 L Cr" ceiling is not used in the working)
+    expect(document.querySelectorAll(".dcx-t tbody tr")[8].querySelectorAll("td")[1].textContent).toBe("1,96,830.00 L Cr");
+    expect(document.querySelector(".dcx-detail")!.textContent).not.toMatch(/> ₹?1,00,000 L Cr/);
+    expect(document.querySelector(".dcx-bbb")!.textContent).not.toMatch(/\d{1,3}(,\d\d){3,},\d{3}/);   // bear · base · bull compact too
     expect(document.querySelectorAll(".dcx-yax text").length).toBeGreaterThanOrEqual(3);
     const log = screen.getByRole("switch", { name: /Log scale/ });
     expect(log.closest("label")!.textContent).toMatch(/the early years are too small to see/);
