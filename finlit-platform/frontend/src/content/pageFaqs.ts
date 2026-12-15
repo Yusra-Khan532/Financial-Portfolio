@@ -321,7 +321,7 @@ export const PAGE_FAQS: PageFaq[] = [
    "/outlook",
    "/outlook/:symbol"
   ],
-  "plan": "Gold",
+  "plan": "Platinum",
   "items": [
    {
     "q": "What does this page show?",

@@ -10,9 +10,12 @@ import TCS from "./__fixtures__/fc722-TCS.json";
 import OREV from "./__fixtures__/ol722-TCS-revenue-mid.json";
 import OPROF from "./__fixtures__/ol722-TCS-profit-mid.json";
 
-const st = vi.hoisted(() => ({ gold: true, fc: null as unknown, fcErr: null as unknown, asked: [] as unknown[], olAsked: [] as unknown[] }));
+const st = vi.hoisted(() => ({ gold: true, goldOnly: false, fc: null as unknown, fcErr: null as unknown, asked: [] as unknown[], olAsked: [] as unknown[] }));
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
-vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => st.gold, upgrade: vi.fn(), toast: vi.fn() }), TIER: { gold: { n: "Gold", ic: "crown", tc: "--t-gold" } } }));
+// Forecasting is a Platinum tool (the server's outlook/router.py is_platinum; goliveData's Platinum column): st.gold now means "a Platinum member" and
+// the plan check opens only for "platinum"; st.goldOnly is a Gold member, for whom the page stays locked (before, it opened and the server answered 403).
+vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (t: string) => (st.gold && t === "platinum") || (st.goldOnly && t === "gold"), upgrade: vi.fn(), toast: vi.fn() }),
+  TIER: { gold: { n: "Gold", ic: "crown", tc: "--t-gold" }, platinum: { n: "Platinum", ic: "crown", tc: "--t-gold" } } }));
 vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: st.gold ? { id: 1 } : null }) }));
 vi.mock("../lib/demo", () => ({ DEMO: false }));
 vi.mock("../lib/features", () => ({ useFeature: () => false }));
@@ -44,11 +47,18 @@ describe("the plan gate is as before", () => {
     expect(screen.getByRole("heading", { name: "Profit and revenue forecasting" })).toBeTruthy();
     for (const p of ["Revenue and net profit estimates for the next 1, 3 or 5 years, drawn after the reported years", "Every input, its weight and its contribution shown, with the reason for any blank",
       "Use our model, or set your own expected growth rate for each input", "Statistical models tested on past results, each estimate with a range, yearly or quarterly"]) expect(screen.getByText(p)).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Unlock with Gold/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Unlock with Platinum/ })).toBeTruthy();
     expect(st.asked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
     expect(st.olAsked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
     expect(document.querySelector(".gate.is-locked")).toBeTruthy();
     expect(screen.getByText("Questions")).toBeTruthy();        // the page's questions stay open to everyone
+  });
+  it("a Gold member (not Platinum) sees the Platinum lock and asks the server for nothing (the server answers forecasting to Platinum only)", () => {
+    st.gold = false; st.goldOnly = true; open();
+    expect(screen.getByRole("button", { name: /Unlock with Platinum/ })).toBeTruthy();
+    expect(st.asked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
+    expect(st.olAsked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
+    st.goldOnly = false;
   });
 });
 
