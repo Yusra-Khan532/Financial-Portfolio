@@ -57,7 +57,7 @@ export function notScoredWhy(n: NotScored | null | undefined, routine = false): 
     }
     case "pending": {
       const at = runTime(n.lastRun);
-      return `New filing: it reached FinLit after the last reading of filings${at ? ` (finished ${at})` : ""}. Filings are read about every 3 hours and through the night, so its tone appears after the next reading.`;
+      return `New filing: it reached FinLit after the last reading of filings${at ? ` (finished ${at})` : ""}. Filings are read again about every 3 hours when the server's queue of heavy jobs is free, and every night at the latest, so its tone appears after the next reading.`;
     }
     case "no_text": return "The exchange's PDF for this filing is a scanned image or a cover page with no text in it, so there are no words to read a tone from. The PDF itself can still be opened and read.";
     case "pdf_unavailable": return `The exchange published only a subject line, and its archive did not give FinLit the PDF when asked${n.retry ? `; it is asked again on ${dayOf(n.retry)}` : ", after several tries"}. A subject line alone carries no tone.`;

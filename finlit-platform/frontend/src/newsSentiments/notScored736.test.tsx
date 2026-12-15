@@ -27,7 +27,7 @@ const REASONS: [NotScored, string, RegExp][] = [
   [{ why: "routine", routine: "newspaper copy" }, "Routine: newspaper copy", /placed in newspapers/],
   [{ why: "routine", routine: "compliance certificate" }, "Routine: compliance certificate", /compliance certificate/],
   [{ why: "routine", routine: null }, "Routine filing", /^Routine filing: by nature it carries no news/],
-  [{ why: "pending", lastRun: "2026-12-14T21:07:16+00:00" }, "New filing", /after the last reading of filings \(finished 02:37 IST on 15 Dec\).*about every 3 hours/],
+  [{ why: "pending", lastRun: "2026-12-14T21:07:16+00:00" }, "New filing", /after the last reading of filings \(finished 02:37 IST on 15 Dec\).*about every 3 hours when the server.s queue of heavy jobs is free, and every night at the latest/],
   [{ why: "pending", lastRun: null }, "New filing", /after the last reading of filings\. Filings are read/],
   [{ why: "no_text" }, "Scanned PDF, no text", /scanned image or a cover page with no text in it/],
   [{ why: "pdf_unavailable", retry: "2026-12-18" }, "PDF not given by exchange", /archive did not give FinLit the PDF when asked; it is asked again on 18 Dec/],
@@ -104,5 +104,23 @@ describe("task #736: the reason a filing is Not scored", () => {
     const rule = CSS.match(/\.ns-root \.ns-table tbody tr \{[^}]*\}/)![0];
     expect(rule).toMatch(/animation: ns-rise [^;]* backwards;/);
     expect(rule).not.toMatch(/\bboth\b|\bforwards\b/);
+  });
+
+  it("the reading cadence is said honestly: every 3 hours only when the heavy-jobs queue is free, every night at the latest (live check, 15 Dec 2026)", () => {
+    // Live, 15 Dec 16:40 IST: the last reading had finished at 02:37 IST, 14 h before, while the shared bulk queue was busy; "about every 3 hours"
+    // alone promised more than the scheduler gives (jobs/registry.py news-sentiment: interval 180 min in the one-at-a-time bulk lane, NIGHT window).
+    const FAQ = readFileSync(join(__dirname, "content.ts"), "utf8");
+    expect(FAQ).toMatch(/about every 3 hours when the server's queue of heavy jobs is free, and every night at the latest/);
+    expect(FAQ).not.toMatch(/scored at the next one, about every 3 hours\./);
+    expect(notScoredWhy({ why: "pending", lastRun: null })).toMatch(/every night at the latest/);
+  });
+
+  it("on a phone a row's tooltip is not painted under the next row: the grid cells drop the global first-cell z-index (live check, 15 Dec 2026)", () => {
+    // finlit.css: "th:first-child, td:first-child { ... z-index: 1; }". A table cell ignores it; at ≤ 688 px the row is a grid and its cells are grid
+    // items, where z-index applies even unpositioned, so each tone cell trapped its tooltip below the next row.
+    expect(readFileSync(join(__dirname, "../styles/finlit.css"), "utf8")).toMatch(/td:first-child \{[^}]*z-index: 1;/);
+    const phone = CSS.slice(CSS.indexOf("@container ns (max-width: 688px)"));
+    expect(phone).toMatch(/\.ns-root \.ns-table td \{[^}]*z-index: auto;[^}]*\}/);
+    expect(phone).toMatch(/\.ns-root \.ns-table tbody tr \{ display: grid;/);
   });
 });
