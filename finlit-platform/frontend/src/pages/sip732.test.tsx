@@ -28,13 +28,13 @@ describe("task #732, SIP", () => {
     expect(project(toInput({ ...DEFAULT_STATE, stepKind: "pct", stepValue: 10 })).value).toBeCloseTo(835229.27, 1);
   });
 
-  it("Q28: maximum inputs never split a number, use no 'L Cr', stop at a ceiling, drop the times line, and note the unusual return", () => {
+  it("Q28: maximum inputs never split a number, never print 10 digits before 'L Cr', stop at a ceiling, drop the times line, and note the unusual return", () => {
     const { container } = page("?p=100000000&y=60&r=50");
     const big = container.querySelector(".sip-big b")!.textContent!;
-    expect(big).toBe("> ₹1,00,000 lakh Cr");   // the plan comes to ₹1.4 × 10^22: it printed "₹13,96,12,22,652 L Cr"
+    expect(big).toBe("> ₹1,00,000 L Cr");   // the plan comes to ₹1.4 × 10^22: it printed "₹13,96,12,22,652 L Cr"
     expect(container.querySelector(".sip-big small")!.textContent).toMatch(/More than ₹1,00,000 lakh crore; the year-by-year table has the exact figures/);
     expect(container.querySelector(".sip-d-c small")).toBeNull();
-    expect(container.querySelector(".sip-out")!.textContent).not.toMatch(/L Cr/);
+    expect(container.querySelector(".sip-out")!.textContent).not.toMatch(/\d[\d,]{9,} L Cr/);   // never a long run of digits before the unit
     expect(container.querySelector(".sip-warn")!.textContent).toMatch(/^Worth a second look: allowed, but unusual\. 50% a year, every year for 60 years/);
     expect(css).toMatch(/\.sip-kv b, \.sip-big b, \.sip-real b, \.sip-d-c b \{ white-space: nowrap; overflow-wrap: normal;/);
     cleanup(); page(); expect(document.querySelector(".sip-warn")).toBeNull();   // 12%: no note

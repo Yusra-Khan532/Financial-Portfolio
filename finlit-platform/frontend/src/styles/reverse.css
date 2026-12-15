@@ -282,7 +282,7 @@
 .rv-f.bad .rv-in input { border-color: var(--loss); box-shadow: inset 0 0 0 1px var(--loss); }
 .rv-fix ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .rv-lk { all: unset; cursor: pointer; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.rv-lk:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.rv-lk:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 /* Q24: the unusual-but-allowed note, as on the DCF */
 .rv-warn { margin-top: 12px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); font-size: var(--fs-13); }
 .rv-warn ul { margin: 4px 0 0; padding-left: 18px; }

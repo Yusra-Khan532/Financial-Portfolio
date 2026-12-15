@@ -76,10 +76,10 @@ function toInputs(f: Form): DcfInputs {
 
 // ------------------------------------------------------------------------------------------------------------- formatting
 // Task #732 (QA Q13, Q14 and "One standard"): a value per share from ₹1 crore up, and an amount in crore from ₹1 lakh crore up, are compact with lakh
-// crore in words ("₹157.76 lakh Cr", never an 18-digit figure); a return above 1,000% is the multiple; one that rounds to zero has no sign.
+// crore ("₹157.76 L Cr", the site's spelling; never an 18-digit figure); a return above 1,000% is the multiple; one that rounds to zero has no sign.
 const rs = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : Math.abs(v) >= 1e7 ? rupeesC(v) : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d));
 const crs = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : Math.abs(v) >= 1e5 ? croreC(v) : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d) + " Cr");
-/** A table figure in ₹ crore (the column says the unit): "1,234.56", or "1.58 lakh Cr" from ₹1 lakh crore, so a column never runs off the card. */
+/** A table figure in ₹ crore (the column says the unit): "1,234.56", or "1.58 L Cr" from ₹1 lakh crore, so a column never runs off the card. */
 const tcr = (v: number) => (Math.abs(v) >= 1e5 ? croreC(v).replace("₹", "") : (v < 0 ? "−" : "") + nf(Math.abs(v), 2));
 const pc = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−" : "") + nf(Math.abs(v), d) + "%");
 const sgn = (v: number, d = 2) => pctSigned(v, d);

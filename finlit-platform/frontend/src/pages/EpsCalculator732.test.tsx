@@ -27,9 +27,9 @@ const sum = () => [...document.querySelectorAll<HTMLElement>("#eps-p-valuation .
 
 describe("task #732, P/E, EPS & PEG", () => {
   it("Q03: a huge return is the multiple the price grows by, grouped, and never breaks its card", () => {
-    // EPS 10 × 2^30 = 10,737,418,240 = ₹1,073.74 Cr; × 200 = ₹2,14,74,83,64,80,000 = ₹2.15 lakh Cr; ÷ ₹300 = 7,158,278,826.67 times = ×715.83 crore
+    // EPS 10 × 2^30 = 10,737,418,240 = ₹1,073.74 Cr; × 200 = ₹2,14,74,83,64,80,000 = ₹2.15 L Cr; ÷ ₹300 = 7,158,278,826.67 times = ×715.83 crore
     open("?np=100&pd=0&sh=10&px=300&g=100&pe=200&n=30&tab=valuation");
-    expect(sum()).toEqual([["Projected EPS after 30 years", "₹1,073.74 Cr"], ["Implied future share price ", "₹2.15 lakh Cr"], ["Potential price return", "×715.83 crore"]]);
+    expect(sum()).toEqual([["Projected EPS after 30 years", "₹1,073.74 Cr"], ["Implied future share price ", "₹2.15 L Cr"], ["Potential price return", "×715.83 crore"]]);
     expect(pctText(1234.5)).toBe("×13.35");             // 1 + 12.345 = 13.345 times
     expect(pctText(999.99)).toBe("+999.99%");
     expect(pctText(12345.67)).toBe("×124.46");
@@ -40,7 +40,7 @@ describe("task #732, P/E, EPS & PEG", () => {
   it("Q04, Q09: chart ticks are round, in one unit and one precision, and the margin fits the widest label", () => {
     expect(axisLabels([0, 5, 10, 15, 20]).labels).toEqual(["0", "5", "10", "15", "20"]);
     expect(axisLabels([0, 100, 200, 300, 400]).labels).toEqual(["0", "100", "200", "300", "400"]);
-    expect(axisLabels([0, 5e11, 1e12, 1.5e12, 2e12, 2.5e12]).labels).toEqual(["0", "0.5 lakh Cr", "1.0 lakh Cr", "1.5 lakh Cr", "2.0 lakh Cr", "2.5 lakh Cr"]);
+    expect(axisLabels([0, 5e11, 1e12, 1.5e12, 2e12, 2.5e12]).labels).toEqual(["0", "0.5 L Cr", "1.0 L Cr", "1.5 L Cr", "2.0 L Cr", "2.5 L Cr"]);
     open("?np=100&pd=0&sh=10&px=300&tab=charts");
     const [bar, line] = [...document.querySelectorAll(".eps-chart svg")];
     // default: EPS 10 to 10 × 1.12^5 = 17.62 -> ticks 0, 5, 10, 15, 20; price 200 to 352.47 -> 0, 100, 200, 300, 400

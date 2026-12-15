@@ -1,11 +1,11 @@
 // Task #732 (the team's calculators QA report of 12 Dec 2026, "One standard for every calculator"): one way to print the calculators' figures, so the
 // P/E, DCF, reverse valuation, SIP, Sharpe and Sortino pages stop formatting each on their own:
 // - Indian grouping (12,34,567) and the true minus "−", never a hyphen;
-// - rupees in ₹, ₹ L (lakh), ₹ Cr (crore) and "lakh Cr" (lakh crore, the lakh in words): never "k" and never "L Cr";
+// - rupees in ₹, ₹ L (lakh), ₹ Cr (crore) and ₹ L Cr (lakh crore) (the site's one spelling since task #660 SW-15, guarded by lib/units660l.test.ts; the QA report's complaint was the 10 digits in front of it, which the ceiling removes); never a Western "k";
 // - 2 decimals for rupees from ₹1, 3 decimals below ₹1, and "< ₹0.01" below one paisa (never ₹0.000000009313);
 // - 2 decimals for percentages; "0.00%" with no sign when a value rounds to zero; "> 99.9%" instead of a rounded 100.0% gap;
 // - a return above 1,000% as the multiple the money grows by ("×7.16 crore"), never a 12-digit percentage;
-// - an amount beyond any real one (more than ₹1,00,000 lakh crore) as "> ₹1,00,000 lakh Cr", the exact figure kept for a tooltip or a table.
+// - an amount beyond any real one (more than ₹1,00,000 lakh crore) as "> ₹1,00,000 L Cr", the exact figure kept for a tooltip or a table.
 // Chart axes take round ticks in one unit and one precision (axisTicks).
 
 export const MINUS = "−";
@@ -29,18 +29,18 @@ export const trueMinus = (s: string | number): string => String(s).replace(/(^|[
 
 /** The size word and its divisor for an amount in rupees (no sign): lakh, crore, lakh crore. */
 function unitOf(abs: number): { div: number; unit: string } {
-  if (abs >= LAKH_CRORE) return { div: LAKH_CRORE, unit: " lakh Cr" };
+  if (abs >= LAKH_CRORE) return { div: LAKH_CRORE, unit: " L Cr" };
   if (abs >= CRORE) return { div: CRORE, unit: " Cr" };
   if (abs >= LAKH) return { div: LAKH, unit: " L" };
   return { div: 1, unit: "" };
 }
 
-/** Rupees, compact from ₹1 lakh: "₹6.25", "₹0.313", "< ₹0.01", "₹12.35 L", "₹1,073.74 Cr", "₹2.15 lakh Cr", "> ₹1,00,000 lakh Cr".
+/** Rupees, compact from ₹1 lakh: "₹6.25", "₹0.313", "< ₹0.01", "₹12.35 L", "₹1,073.74 Cr", "₹2.15 L Cr", "> ₹1,00,000 L Cr".
  *  `whole`: whole rupees below a lakh (the SIP's ₹5,75,097). */
 export function rupeesC(v: number | null | undefined, o: { whole?: boolean } = {}): string {
   if (bad(v)) return "—";
   const abs = Math.abs(v);
-  if (abs >= RUPEE_CEILING) return (v < 0 ? "< " + MINUS : "> ") + "₹1,00,000 lakh Cr";
+  if (abs >= RUPEE_CEILING) return (v < 0 ? "< " + MINUS : "> ") + "₹1,00,000 L Cr";
   if (abs > 0 && abs < 0.005) return v < 0 ? `> ${MINUS}₹0.01` : "< ₹0.01";
   const { div, unit } = unitOf(abs);
   const d = div > 1 ? 2 : o.whole ? 0 : abs < 1 ? 3 : 2;
@@ -48,7 +48,7 @@ export function rupeesC(v: number | null | undefined, o: { whole?: boolean } = {
   return (v < 0 && Number(body.replace(/,/g, "")) !== 0 ? MINUS : "") + "₹" + body + unit;
 }
 
-/** An amount already in ₹ crore (a DCF cash flow, a market value): "₹1,073.74 Cr", "₹2.15 lakh Cr". */
+/** An amount already in ₹ crore (a DCF cash flow, a market value): "₹1,073.74 Cr", "₹2.15 L Cr". */
 export const croreC = (v: number | null | undefined): string => (bad(v) ? "—" : rupeesC(v * CRORE));
 /** A plain count in Indian words: "7.16 crore", "12.35 lakh", "7,158.30". */
 export function countC(v: number, d = 2): string {

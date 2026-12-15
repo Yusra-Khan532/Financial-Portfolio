@@ -400,7 +400,7 @@
 .dcx .dcx-yfig{padding-top:44px}
 .dcx .dcx-yc{height:auto}
 .dcx .dcx-yax line{stroke:var(--border);stroke-width:1}
-.dcx .dcx-yax text{fill:var(--faint);font:11px var(--sans);font-variant-numeric:tabular-nums}
+.dcx .dcx-yax text{fill:var(--faint);font:var(--fs-12) var(--sans);font-variant-numeric:tabular-nums}
 .dcx .dcx-logsw{margin-left:auto;font-size:var(--fs-13)}
 /* Q14, Q20: the floating value bar never covers the last rows or the next heading: the page keeps room for it at its foot */
 .dcx.dcx-mini-on{padding-bottom:84px}

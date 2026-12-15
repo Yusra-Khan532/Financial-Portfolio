@@ -173,7 +173,7 @@ function Field({ id, label, help, value, onChange, unit, error, hint, required =
 }
 
 // ------------------------------------------------------------------------------------------------------------- charts
-/** Task #732 (QA Q04, Q09, Q12): round ticks in one unit and one precision (0, 5, 10, 15, 20; ₹100, ₹200; ₹5 lakh Cr, ₹10 lakh Cr), the left margin
+/** Task #732 (QA Q04, Q09, Q12): round ticks in one unit and one precision (0, 5, 10, 15, 20; ₹100, ₹200; ₹5 L Cr, ₹10 L Cr), the left margin
  *  sized to the widest tick label so nothing is cut at the card edge or drawn over the next chart, the "Year" title on its own row under the year numbers,
  *  and the expand button in the caption row above the plot (CSS), so it never sits on the highest point. The SVG clips to its own box. */
 function Chart({ title, unitLabel, kind, pts, sel, setSel, years, money }: { title: string; unitLabel: string; kind: "bar" | "line"; pts: number[]; sel: number; setSel: (t: number) => void; years: number; money?: boolean }) {
@@ -210,10 +210,10 @@ function Chart({ title, unitLabel, kind, pts, sel, setSel, years, money }: { tit
     </ChartZoom>
   );
 }
-/** Tick labels in one unit and one precision, chosen from the axis top: "0, 5, 10, 15, 20"; "₹0, ₹100, ₹200"; "₹0, ₹5 lakh Cr, ₹10 lakh Cr". */
+/** Tick labels in one unit and one precision, chosen from the axis top: "0, 5, 10, 15, 20"; "₹0, ₹100, ₹200"; "₹0, ₹5 L Cr, ₹10 L Cr". */
 export function axisLabels(ticks: number[], money = false): { ticks: number[]; labels: string[]; width: number } {
   const top = Math.max(...ticks, 0);
-  const [div, unit] = top >= 1e12 ? [1e12, " lakh Cr"] : top >= 1e7 ? [1e7, " Cr"] : top >= 1e5 ? [1e5, " L"] : [1, ""];
+  const [div, unit] = top >= 1e12 ? [1e12, " L Cr"] : top >= 1e7 ? [1e7, " Cr"] : top >= 1e5 ? [1e5, " L"] : [1, ""];
   const d = [0, 1, 2].find((k) => ticks.every((t) => Math.abs(Math.round((t / div) * 10 ** k) - (t / div) * 10 ** k) < 1e-6)) ?? 2;
   const labels = ticks.map((t) => (t === 0 ? (money ? "₹0" : "0") : (money ? "₹" : "") + nf(t / div, d) + unit));
   return { ticks, labels, width: Math.max(...labels.map((l) => l.length)) };

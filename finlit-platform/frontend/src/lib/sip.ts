@@ -170,8 +170,8 @@ export function equityTax(inp: SipInput, rules: TaxRules = EQUITY_TAX_2024): Tax
 // ------------------------------------------------------------------------------------------------- words and the share link
 /** ₹ in the Indian way, whole rupees: ₹5,75,097. */
 export const rupees = (v: number) => (v < 0 ? "−" : "") + "₹" + Math.round(Math.abs(v)).toLocaleString("en-IN");
-/** Short form for the cards, legends and milestones: ₹68,600, ₹12.50 L, ₹3.20 Cr, ₹108.74 lakh Cr. Task #732 (QA Q28, Q33): one precision (2 decimals) in
- *  every unit, no Western "k" and no "L Cr"; beyond ₹1,00,000 lakh crore it reads "> ₹1,00,000 lakh Cr" instead of an 18-digit figure. */
+/** Short form for the cards, legends and milestones: ₹68,600, ₹12.50 L, ₹3.20 Cr, ₹108.74 L Cr. Task #732 (QA Q28, Q33): one precision (2 decimals) in
+ *  every unit, no Western "k", the site's "L Cr" (task #660 SW-15); beyond ₹1,00,000 lakh crore it reads "> ₹1,00,000 L Cr" instead of an 18-digit figure. */
 export function short(v: number): string {
   return Number.isFinite(v) ? rupeesC(v, { whole: true }) : "—";
 }

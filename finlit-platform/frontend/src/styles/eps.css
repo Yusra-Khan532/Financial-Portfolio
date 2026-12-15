@@ -246,11 +246,11 @@
 /* Task #732 (the team's calculators QA report, 12 Dec 2026) */
 /* Q03: a figure never breaks inside the number or drops its % onto a line of its own; it shrinks to fit its card instead */
 .eps .eps-sum .dcf-k b, .eps .eps-kpis b, .eps .eps-res b { white-space: nowrap; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; }
-.eps .eps-sum .dcf-k b { font-size: clamp(var(--fs-16), 1.9vw, var(--fs-24)); }
+.eps .eps-sum .dcf-k b { font-size: var(--fs-20); }
 /* Q05: a result whose input is out of range names the field and takes you to it */
 .eps .eps-kpis .eps-fix { all: unset; display: grid; gap: 2px; cursor: pointer; color: var(--muted); font: 600 var(--fs-20)/1.2 var(--sans); }
 .eps .eps-kpis .eps-fix small { color: var(--loss); font-size: var(--fs-12); text-decoration: underline; text-underline-offset: 2px; }
-.eps .eps-kpis .eps-fix:focus-visible, .eps .eps-fixl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.eps .eps-kpis .eps-fix:focus-visible, .eps .eps-fixl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 .eps .eps-fixl { all: unset; cursor: pointer; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 /* Q03: the unusual-but-allowed note */
 .eps .eps-warn { align-items: flex-start; background: var(--warn-soft); }

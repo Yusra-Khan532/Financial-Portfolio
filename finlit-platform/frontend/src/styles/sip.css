@@ -227,8 +227,8 @@
 /* Task #732 (the team's calculators QA report, 12 Dec 2026) */
 /* Q28: a figure never breaks inside the number; a long one shrinks to fit its box instead */
 .sip-kv b, .sip-big b, .sip-real b, .sip-d-c b { white-space: nowrap; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; }
-.sip-big b { font-size: clamp(var(--fs-18), 2.3vw, var(--fs-28)); }
-.sip-kv b { font-size: clamp(var(--fs-16), 1.6vw, var(--fs-20)); }
+.sip-big b { font-size: var(--fs-24); }
+.sip-kv b { font-size: var(--fs-18); }
 /* Q28: the unusual-but-allowed note, as on the DCF */
 .sip-warn { padding: 10px 12px; border-radius: var(--r-ctl); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); font-size: var(--fs-13); line-height: 1.5; }
 /* Q30: the inflation box shows its error like every other SIP field */
