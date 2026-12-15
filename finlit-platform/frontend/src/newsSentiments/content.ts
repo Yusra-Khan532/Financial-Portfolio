@@ -14,7 +14,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Why do most filings read Neutral?",
     a: "Most exchange filings are procedural — board outcomes, intimations, compliance disclosures — and are written in factual language, so their wording scores close to zero." },
   { q: "What is “Not scored”?",
-    a: "Routine filings such as ESOP grants are not scored, and a few items have not been read yet. They still show in the feed." },
+    a: "A filing gets no score when there is nothing in it to read a tone from, and each one says why. A routine filing (a meeting schedule, an ESOP allotment, a trading-window notice, a certificate) carries no news by nature. Many exchange filings arrive as a subject line only, with the words in an attached PDF: the PDF is read in turn, and a scanned PDF with no text, or one the exchange's archive does not give, leaves no words to score. A filing that arrived after the last reading is scored at the next one, about every 3 hours. Not scored filings still show in the feed, each with its reason." },
   { q: "Why do some counts say “loaded”?",
     a: "Thousands of filings arrive every month, so the page loads them sixty at a time, newest first. The date, the scope, the search and the announcement type are counted over every filing; the tone is read from the filings loaded so far, and those counts say so. Load older filings to widen them." },
   { q: "Does a Neutral–positive filing mean the stock will rise?",

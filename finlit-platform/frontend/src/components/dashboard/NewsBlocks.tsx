@@ -1,6 +1,7 @@
 // Blocks 8 to 12: Results today, Filings and news, IPOs open now, Alerts and saved screens, Term of the day (with Your bookmark, task #315).
 import { SentimentChip } from "../SentimentChip";   // task #365
 import { SENT_HELP } from "../../lib/sentiment";
+import { notScoredWhy } from "../../lib/notScored";   // task #736: the real reason a filing has no score
 import { Icon } from "../../lib/icons";
 import "../../styles/filings609.css";
 import { useEffect, useMemo, useState } from "react";
@@ -69,7 +70,7 @@ export function Filings({ symbols }: { symbols: string[] }) {
                 <span className="lg">{x.symbol && !/^\d+$/.test(x.symbol) ? <CoLogo symbol={x.symbol} name={x.company || x.symbol} size={28} /> : null}</span>
                 <span className="nm"><span className="hd"><b>{who(x) || "Market"}</b><i className="dsh-tag">{filingTag(x)}</i></span><span className="tx dsh-1line">{filingLine(x)}</span></span>
               </Link></td>
-              <td className="dsh-ft-s">{x.sentiment ? <SentimentChip s={x.sentiment} /> : <span className="dsh-ft-none" title="Not read yet">—</span>}</td>
+              <td className="dsh-ft-s">{x.sentiment ? <SentimentChip s={x.sentiment} /> : <span className="dsh-ft-none" title={notScoredWhy(x.notScored)}>—</span>}</td>
               <td className="dsh-ft-t">{shortDay(x.date, today)}</td>
             </tr>))}</tbody>
         </table>

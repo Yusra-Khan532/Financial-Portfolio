@@ -6,7 +6,7 @@ import { filingSummary } from "./summary";
 import { IconChevronLeft, IconChevronRight, IconFilter, IconPause, IconPlay, IconStar } from "./icons";
 import { dayLabel, type NsItem } from "./model";
 import { Tip, ToneLabel, ToneMeter } from "./primitives";
-import { TONES, ZONES, formatScore, scoreToPercent, whyText } from "./tone";
+import { TONES, ZONES, formatScore, scoreLine, scoreToPercent, whyText } from "./tone";
 import type { Digest } from "./useDigest";
 
 const reportHref = (sym: string) => `/stocks/${encodeURIComponent(sym)}`;
@@ -66,9 +66,10 @@ export function Reader({ item, related, position, onPrev, onNext, canPrev, canNe
               <div className="ns-gauge__labels" style={{ gridTemplateColumns: zones }}><span>{TONES.neg.label}</span><span>{TONES.neu.label}</span><span>{TONES.pos.label}</span></div>
             </>
           ) : (
-            <div className="ns-gauge__none">Not scored</div>
+            <div className="ns-gauge__none" data-testid="ns-why-short">{scoreLine(item)}</div>
           )}
-          <p className="ns-gauge__why">{whyText(item)} It describes the words, not the share.</p>
+          {/* task #736: with no score, the real reason (what the filing is, or what it waits for); with a score, what its band means */}
+          <p className="ns-gauge__why" data-testid="ns-why">{whyText(item)}{item.score !== null ? " It describes the words, not the share." : ""}</p>
         </div>
 
         {/* task #737: "In brief", a summary written from a fixed template (summary.ts), never by AI: what this filing is, from its own fields */}

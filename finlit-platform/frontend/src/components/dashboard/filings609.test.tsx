@@ -16,7 +16,7 @@ vi.mock("../../lib/feed", async (orig) => ({ ...(await orig<typeof import("../..
   { id: "a", kind: "news", symbol: "SWIGGY", company: "Swiggy Ltd", date: new Date().toISOString().slice(0, 10), title: "News Verification", description: "News Verification: clarification sought", category: "Other", link: null, sentiment: { score: 0.72, band: "clearly_positive" } },
   { id: "b", kind: "news", symbol: "ONGC", company: "ONGC", date: new Date().toISOString().slice(0, 10), title: "Cessation", description: "Cessation of the Chairman", category: "Other", link: null, sentiment: { score: -0.36, band: "negative" } },
   { id: "c", kind: "news", symbol: "RAYMOND", company: "Raymond", date: new Date().toISOString().slice(0, 10), title: "Press release", description: "A press release", category: "Other", link: null, sentiment: { score: 0, band: "neutral" } },
-  { id: "d", kind: "news", symbol: "NIITLTD", company: "NIIT", date: new Date().toISOString().slice(0, 10), title: "General update", description: "General update", category: "Other", link: null, sentiment: null },
+  { id: "d", kind: "news", symbol: "NIITLTD", company: "NIIT", date: new Date().toISOString().slice(0, 10), title: "General update", description: "General update", category: "Other", link: null, sentiment: null, notScored: { why: "no_document" } },
 ] }) }));
 const { Filings } = await import("./NewsBlocks");
 
@@ -50,6 +50,8 @@ describe("task #609: Filings and news as the team's first picture", () => {
     expect(rows[1].textContent).toMatch(/−0\.36Negative/);
     expect(rows[2].textContent).toMatch(/0\.00Neutral/);
     expect(rows[3].querySelector(".dsh-ft-none")?.textContent).toBe("—");
+    // task #736: the dash says the real reason, no longer "Not read yet" for every item without a score
+    expect(rows[3].querySelector(".dsh-ft-none")?.getAttribute("title")).toMatch(/^The exchange published only a subject line, with no document attached/);
   });
   it("each score carries its direction arrow: up for positive, a dash for neutral, down for negative", () => {
     expect(css).toMatch(/\.dsh-ft \.snt-positive b::before, \.dsh-ft \.snt-clearly_positive b::before \{ content: "▲"; \}/);
