@@ -146,15 +146,15 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Compare plans", "/plans"),)),
     "ipo": PageText(
-        "The IPO page on FinLit follows Indian share issues from the day they open to the day they list. A visitor sees what is open now, upcoming or about to list, a timeline of application windows, recent listings against their issue price, a searchable record of every IPO since 2020 and NSE's bulk and block deals.",
+        "The IPO page on FinLit follows Indian share issues from the day they open to the day they list. A visitor sees what is open now, upcoming or about to list, a timeline of application windows, recent listings against their issue price and a searchable record of every IPO since 2020.",
         (
             ("IPO", ("The header line reads: Current and recent issues and every IPO since 2020; the offer document is final.", "Counts follow for Open now, Upcoming, Closed, listing soon and Listed in the last 30 days. Add to Google Calendar asks a visitor to sign in.",)),
-            ("Open and upcoming", ("The first of three views, with Every IPO since 2020 and Bulk & block deals. Search a company and filter by Board: All boards, Mainboard or SME.", "Cards give Opens, Closes, Lists, Price band, Lot size, Minimum investment, Issue size, Times subscribed and Latest GMP (unofficial), with Details and Full report.",)),
-            ("Next seven weeks", ("A timeline where each bar is an issue's application window, then Anchor lock-in ends ahead: lock-ins ending in the next 45 days.",)),
+            ("Open and upcoming", ("The first of two views, with Every IPO since 2020; Bulk & block deals are on News & filings. Search a company and filter by Board: All boards, Mainboard or SME.", "Cards give Opens, Closes, Lists, Price band, Lot size, Minimum investment, Issue size, Times subscribed and Latest GMP (unofficial), with Details and Full report.",)),
+            ("Next seven weeks", ("A timeline where each bar is an issue's application window. The anchor lock-ins ending in the next 45 days are on News & filings, beside the bulk and block deals.",)),
             ("Listed in the last 30 days", ("After the fold What GMP said vs what actually listed, a sortable table gives each listing's date, issue price, issue size, times subscribed, GMP and move at listing.", "GMP is as InvestorGain recorded it: an informal, unofficial price from the grey market, not an exchange or company figure.",)),
             ("Questions about this page", ("Questions such as What does the IPO calendar show?, What is the difference between Mainboard and SME? and Can I apply for an IPO here?",)),
         ),
-        (("Every IPO since 2020", "/ipo?view=all"), ("Bulk & block deals", "/ipo?view=deals"),)),
+        (("Every IPO since 2020", "/ipo?view=all"), ("Bulk & block deals", "/news?desk=deals"),)),
     "results": PageText(
         "Results on FinLit follows the quarterly results season of listed Indian companies: who has declared, who is due in the next seven days and when each board meets. A visitor can pick a quarter, move through a month calendar, open one day's companies, and switch to views by industry or by company.",
         (
@@ -351,16 +351,15 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Sector Pulse", "/sectors"), ("SIP calculator", "/sip-calculator"), ("Mutual funds", "/funds"),)),
     "news": PageText(
-        "News & filings on FinLit is a list of what listed Indian companies file with the stock exchanges, results filings included, newest first and grouped by day. Each row shows the company, the headline, a FinLit topic such as Results or Orders & contracts, the exchange's own category, a sentiment tag and a link to the original filing.",
+        "News & filings on FinLit turns the week's exchange filings of listed Indian companies, results filings included, into plain topics, with routine paperwork tucked away. It has three desks: Filings, Bulk & block deals (NSE's bulk, block and short-selling deals, each trade counted once) and Market news (the FinLit News Journal).",
         (
-            ("News & filings", ("The header reads \"Exchange announcements and results filings sorted into topics, plus market news we pick.\"", "Buttons open News Journal, Results, Annual reports & presentations and IPO.",)),
-            ("From the FinLit News Journal", ("When the journal has posts, its newest posts sit above the filings, with \"All journal posts →\".",)),
-            ("Search a company or headline", ("A search box and three drop-downs: Category (the category the company chose when filing), the dates (Last 7 days, Last 30 days or one day), and My names.", "My names keeps only companies in this browser's portfolio and watchlists; with none it says \"No names yet\".",)),
-            ("Topics", ("Chips with counts for All and each FinLit topic that has filings, such as Results, Orders & contracts, Management & board, Credit rating and Regulatory & legal.",)),
-            ("Exchange news and results filings · Newest first", ("Filings sit under each day with that day's count; the company links to its report and the headline to the filing.", "A button loads more; with no match the page says \"No filing matches these filters\".",)),
-            ("Questions about this page", ("A closing line reads \"Filings as the companies filed them with the exchange; the topic is FinLit's grouping. Information only, not investment advice.\"", "Questions follow, such as \"How do I find a particular announcement?\" and \"Where is the original filing?\"",)),
+            ("News & filings", ("The lead reads \"Every exchange filing from the companies FinLit covers, sorted into plain topics, with routine paperwork tucked away. Bulk and block deals now live here too.\"", "A ticker of the latest filings worth a look runs under the desk switch; Catch me up walks through five of them.",)),
+            ("This week in filings", ("Four numbers: the week's filings, the busiest day, results filings and the bulk and block deals.", "The Filing pulse is a grid of six topic groups by day, such as Results & meetings, Orders, deals & business and Board & people; a square opens that day and topic.",)),
+            ("The feed", ("Search a company or filing, Newest or Important first, topic chips with counts, Hide routine, Only worth a look, Group by company and My names only.", "Each row gives a plain headline, the company, the topic, the exchange's own category and a Neutral, Neutral–positive or Neutral–negative tone; the details show the exchange's own headline and the original filing.",)),
+            ("Bulk & block deals", ("Bought and sold for bulk and block deals and the short-selling shares, then a table of each deal: stock, date, client, side, quantity, price, value, % of equity and the change since the deal, with most active shares and clients.", "Filters for side, kind, period and value, a CSV download and the anchor lock-ins ending in the next 45 days.",)),
+            ("How the feed is sorted", ("Worth a look and Routine are a sorting aid from the filing type, not advice.", "A closing line reads \"Filings as the companies filed them with the exchange; the topic, plain headline and sorting are FinLit's. Deals as NSE published them. Information only, not investment advice.\"",)),
         ),
-        (("News Journal", "/news/journal"), ("Results", "/results"), ("IPO", "/ipo"),)),
+        (("News Journal", "/news/journal"), ("Bulk & block deals", "/news?desk=deals"), ("Results", "/results"),)),
     "news/journal": PageText(
         "The News Journal is FinLit's own writing on market news from India and abroad. Each post card gives its region, title, short summary, writer, date, reading time, tags and the number of sources it draws on, and opens a full post ending in a numbered source list. A column of live exchange filings runs beside the posts.",
         (

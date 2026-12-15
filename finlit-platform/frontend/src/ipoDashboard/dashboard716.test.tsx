@@ -18,7 +18,6 @@ vi.mock("../lib/ipo", async (orig) => ({ ...(await orig<typeof import("../lib/ip
 vi.mock("../lib/ipoHistory", async (orig) => ({ ...(await orig<typeof import("../lib/ipoHistory")>()), useIpoHistory: () => ({ data: HIST, isLoading: false, isError: false }) }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 vi.mock("../components/ChartHelp", () => ({ ChartHelp: () => null }));
-vi.mock("../pages/Deals", () => ({ DealsView: () => <div data-testid="deals-view">deals</div> }));
 import { IpoPage } from "../pages/Ipo";
 
 const mk = (o: Partial<Ipo>): Ipo => ({ id: 1, name: "Acme Ltd", symbol: null, kind: "mainboard", sector: null, status: "open", openDate: "2026-12-11", closeDate: "2026-12-15", listingDate: "2026-12-18",
@@ -299,17 +298,14 @@ describe("empty states and loading: every blank says why", () => {
   });
 });
 
-describe("?view=deals: the bulk & block deals and the anchor lock-ins are their own section (the pack takes them off the dashboard)", () => {
-  it("draws the deals view with its own heading, no status tabs, and a link back", async () => {
-    page("/ipo?view=deals");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Bulk & block deals");
-    expect(screen.queryAllByRole("tab")).toHaveLength(0);
-    expect(await screen.findByTestId("deals-view")).toBeTruthy();
-    expect(screen.getAllByRole("link", { name: "← IPO dashboard" })[0].getAttribute("href")).toBe("/ipo");
+describe("?view=deals: the bulk & block deals and the anchor lock-ins moved to News & filings (task #727)", () => {
+  it("the old address opens the deals desk of News & filings, its filters kept", () => {
+    render(<MemoryRouter initialEntries={["/ipo?view=deals&q=MPHASIS&period=30d"]}><Routes><Route path="/ipo" element={<IpoPage />} /><Route path="/news" element={<Where />} /></Routes></MemoryRouter>);
+    expect(screen.getByTestId("at").textContent).toBe("/news?desk=deals&q=MPHASIS&period=30d");
   });
   it("the dashboard links to it from the source card", () => {
     page();
-    expect(screen.getByRole("link", { name: "Bulk & block deals →" }).getAttribute("href")).toBe("/ipo?view=deals");
+    expect(screen.getByRole("link", { name: "Bulk & block deals →" }).getAttribute("href")).toBe("/news?desk=deals");
   });
 });
 

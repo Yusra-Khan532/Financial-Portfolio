@@ -394,7 +394,9 @@
   .ns-root .ns-summary__label { white-space: normal; align-items: flex-start; }
   .ns-root .ns-table thead { display: none; }
   .ns-root .ns-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--ns-line); }
-  .ns-root .ns-table td { height: auto; border-bottom: 0; padding: 10px 14px 4px; }
+  /* task #736 follow-up (live, 15 Dec 2026): finlit.css gives every first cell z-index 1 (its sticky first column); ignored in a table, it applies to a
+     grid item, so each row's tone cell became its own stacking context here and the next row painted over the tooltip's last line. */
+  .ns-root .ns-table td { height: auto; border-bottom: 0; padding: 10px 14px 4px; z-index: auto; }
   .ns-root .ns-table td:last-child { grid-column: 1 / -1; padding: 2px 14px 12px; }
   .ns-root .ns-table tbody tr.is-selected > td:first-child { box-shadow: none; }
   .ns-root .ns-table tbody tr.is-selected { box-shadow: inset 3px 0 0 var(--ns-acc); }
