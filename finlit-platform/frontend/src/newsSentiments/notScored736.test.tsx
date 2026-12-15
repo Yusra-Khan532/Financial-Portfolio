@@ -114,4 +114,13 @@ describe("task #736: the reason a filing is Not scored", () => {
     expect(FAQ).not.toMatch(/scored at the next one, about every 3 hours\./);
     expect(notScoredWhy({ why: "pending", lastRun: null })).toMatch(/every night at the latest/);
   });
+
+  it("on a phone a row's tooltip is not painted under the next row: the grid cells drop the global first-cell z-index (live check, 15 Dec 2026)", () => {
+    // finlit.css: "th:first-child, td:first-child { ... z-index: 1; }". A table cell ignores it; at ≤ 688 px the row is a grid and its cells are grid
+    // items, where z-index applies even unpositioned, so each tone cell trapped its tooltip below the next row.
+    expect(readFileSync(join(__dirname, "../styles/finlit.css"), "utf8")).toMatch(/td:first-child \{[^}]*z-index: 1;/);
+    const phone = CSS.slice(CSS.indexOf("@container ns (max-width: 688px)"));
+    expect(phone).toMatch(/\.ns-root \.ns-table td \{[^}]*z-index: auto;[^}]*\}/);
+    expect(phone).toMatch(/\.ns-root \.ns-table tbody tr \{ display: grid;/);
+  });
 });
