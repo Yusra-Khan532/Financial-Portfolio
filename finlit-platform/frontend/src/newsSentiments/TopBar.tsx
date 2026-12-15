@@ -4,7 +4,8 @@
 // the "Updated" dot with the newest filing's date; Play digest; and the 34px "On the wire" ticker.
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { HERE, NEWS_GROUP } from "./content";
+import { PHONE_Q, useMedia } from "../components/header/shared";
+import { HERE, NEWS_GROUP, SEARCH_PLACEHOLDER, SEARCH_PLACEHOLDER_PHONE } from "./content";
 import { IconChevronDown, IconClose, IconNews, IconPause, IconPlay, IconSearch } from "./icons";
 import type { NsItem } from "./model";
 import { ToneMeter } from "./primitives";
@@ -12,6 +13,7 @@ import type { Digest } from "./useDigest";
 
 export function TopBar({ query, onQuery, digest, updated, updatedTitle, tickerItems, onTickerOpen }: { query: string; onQuery: (q: string) => void; digest: Digest;
   updated: string | null; updatedTitle?: string; tickerItems: NsItem[]; onTickerOpen: (it: NsItem) => void }) {
+  const phone = useMedia(PHONE_Q);
   return (
     <div className="ns-topbar">
       <div className="ns-header">
@@ -19,7 +21,7 @@ export function TopBar({ query, onQuery, digest, updated, updatedTitle, tickerIt
         <label className="ns-header__search">
           <IconSearch className="ns-header__search-icon" width={15} height={15} />
           <span className="ns-sr">Search filings by company or NSE symbol</span>
-          <input className="ns-input ns-input--search" type="search" placeholder="Search filings by company or NSE symbol" value={query} maxLength={60}
+          <input className="ns-input ns-input--search" type="search" placeholder={phone ? SEARCH_PLACEHOLDER_PHONE : SEARCH_PLACEHOLDER} value={query} maxLength={60}
             autoComplete="off" spellCheck={false} onChange={(e) => onQuery(e.target.value)} />
           {query && <button type="button" className="ns-header__clear" aria-label="Clear the search" onClick={() => onQuery("")}><IconClose width={13} height={13} /></button>}
         </label>
