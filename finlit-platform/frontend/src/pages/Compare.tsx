@@ -19,7 +19,7 @@ import { PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, toneOf, trendPos, tren
 import { trendWord } from "../lib/scoreScreen";
 import { CoLogo } from "../components/CoLogo";
 import { PrismBadge } from "../components/ScoreBadge";
-import { PLAN_FOR_COMPARE, PLAN_FOR_PRISM } from "../lib/planGates";
+import { PLAN_FOR_COMPARE, PLAN_FOR_PRISM, PLAN_FOR_STRESS_LAB } from "../lib/planGates";
 import { useHoverTip } from "../components/HoverTip";
 import { useClassification } from "../lib/taxonomy";
 import { afterDot, capFirst } from "../lib/dots";
@@ -33,7 +33,7 @@ const TABS: TabDef[] = [
   { id: "quality", label: "Quality & Risk", model: true, blurb: "How well the business earns, and how much debt it carries.", groups: [{ title: "Returns on money", keys: ["roe", "roce"] }, { title: "Safety", keys: ["debt_to_equity"] }] },
   { id: "growth", label: "Growth", model: true, blurb: "How fast sales and profit have grown.", groups: [{ title: "Business growth", keys: ["sales_cagr", "profit_cagr"] }, { title: "The market's verdict", keys: ["return_1y"] }] },
   { id: "technical", label: "Technical", model: true, blurb: "How the share price has been behaving.", groups: [{ title: "Price moves", keys: ["change_pct", "return_1m", "return_1y"] }] },
-  { id: "stress", label: "Stress test", blurb: "How a shock to crude, the rupee, rates or demand would move both companies' earnings, side by side (Gold).", groups: [] },
+  { id: "stress", label: "Stress test", blurb: "How a shock to crude, the rupee, rates or demand would move both companies' earnings, side by side (Platinum).", groups: [] },
   { id: "custom", label: "Build your own", blurb: "Pick from every measure the screener offers, save your sets and share the link.", groups: [] },
 ];
 const SPIDER: { label: string; key: NumKey }[] = [{ label: "ROE", key: "roe" }, { label: "ROCE", key: "roce" }, { label: "Margin", key: "operating_margin" }, { label: "Sales growth", key: "sales_cagr" }, { label: "Profit growth", key: "profit_cagr" }, { label: "Low debt", key: "debt_to_equity" }, { label: "Low P/E", key: "pe" }, { label: "Dividend", key: "dividend_yield" }];
@@ -60,6 +60,7 @@ export function Compare() {
   const [off, setOff] = useState<Record<string, NumKey[]>>({});
   // Task #283: FinLit Prism is FinLit's only company score. The Overview shows it for plans that have it, and a locked Prism row for others.
   const gold = has("gold");
+  const stressOk = has(PLAN_FOR_STRESS_LAB);   // Stress test opens Stress Lab, which the server answers to Platinum only (the owner, 15 Dec 2026)
   const showPrism = has(PLAN_FOR_PRISM);
   const rows = data?.rows || [];
   const max = has("gold") ? 4 : 2;
@@ -82,11 +83,11 @@ export function Compare() {
   const customKeys = useMemo(() => (sp.has("m") ? decodeKeys(sp.get("m")) : null), [sp]);   // no link parameter = the default set; an empty one = the member cleared it
   const setCustomKeys = (k: string[]) => setSp((p) => { const q = new URLSearchParams(p); if (k.length) q.set("m", encodeKeys(k)); else q.set("m", ""); return q; }, { replace: true });
   const T = TABS.find((t) => t.id === tab)!;
-  /** "Stress test" is the Gold compare view of Stress Lab for the two companies picked here: Gold go straight there, everyone else is told what Gold adds. The other tabs stay on this page. */
+  /** "Stress test" is the Platinum compare view of Stress Lab for the two companies picked here: Platinum members go straight there, everyone else is told what Platinum adds. The other tabs stay on this page. */
   const pickTab = (id: string) => {
     if (id !== "stress") { setTab(id); return; }
     if (picked.length < 2) { setTab("stress"); return; }                                  // the panel below says to pick two companies first
-    if (!gold) { setTab("stress"); upgrade("gold", "Comparing two companies under a stress is part of the Gold plan."); return; }
+    if (!stressOk) { setTab("stress"); upgrade(PLAN_FOR_STRESS_LAB, "Comparing two companies under a stress is part of the Platinum plan."); return; }
     nav(`/research/stress-lab/${encodeURIComponent(picked[0].symbol)}?with=${encodeURIComponent(picked[1].symbol)}#compare`);
   };
   const locked = T.model && !has(PLAN_FOR_COMPARE);
@@ -155,7 +156,7 @@ export function Compare() {
             </ul>
           </div>
         )}
-        <div className="cmp-tabs" role="tablist" aria-label="Comparison areas">{TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? "on" : ""} onClick={() => pickTab(t.id)}>{t.label}{(t.model && !has(PLAN_FOR_COMPARE) || t.id === "stress" && !gold) && <Icon name="lock" />}</button>)}</div>
+        <div className="cmp-tabs" role="tablist" aria-label="Comparison areas">{TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? "on" : ""} onClick={() => pickTab(t.id)}>{t.label}{(t.model && !has(PLAN_FOR_COMPARE) || t.id === "stress" && !stressOk) && <Icon name="lock" />}</button>)}</div>
         <p className="cmp-blurb">{T.blurb}</p>
 
         {picked.length >= 2 && !locked && tab !== "overview" && tab !== "custom" && scored > 0 && (
@@ -228,7 +229,7 @@ export function Compare() {
         )}
         {tab === "stress" && (picked.length < 2
           ? null
-          : <Gate tier="gold" title="Unlock Stress test" points={["How a shock to crude, the rupee, rates or demand moves both companies' earnings", "Both companies side by side, each against its own last four quarters", "Every assumption shown, information only"]}>
+          : <Gate tier={PLAN_FOR_STRESS_LAB} title="Unlock Stress test" points={["How a shock to crude, the rupee, rates or demand moves both companies' earnings", "Both companies side by side, each against its own last four quarters", "Every assumption shown, information only"]}>
             <div className="card cmp-t"><p><Link className="btn primary" to={`/research/stress-lab/${encodeURIComponent(picked[0].symbol)}?with=${encodeURIComponent(picked[1].symbol)}#compare`}><Icon name="gauge" /> Open the Stress test for {picked[0].symbol} and {picked[1].symbol}</Link></p></div>
           </Gate>)}
         {picked.length >= 2 && !["overview", "spider", "custom", "stress"].includes(tab) && (

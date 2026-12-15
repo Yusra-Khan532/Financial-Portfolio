@@ -4,8 +4,8 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Row } from "../lib/screener";
 
-const st = vi.hoisted(() => ({ plan: "gold" as "basic" | "silver" | "gold", rows: [] as unknown[], upgrade: vi.fn(), go: vi.fn() }));
-vi.mock("../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), plan: st.plan, upgrade: st.upgrade, has: (t: string) => t === "basic" || (t === "silver" && st.plan !== "basic") || (t === "gold" && st.plan === "gold") }), TIER: { basic: { n: "Basic", ic: "sprout", tc: "--t-basic" }, silver: { n: "Silver", ic: "medal", tc: "--t-silver" }, gold: { n: "Gold", ic: "crown", tc: "--t-gold" } } }));
+const st = vi.hoisted(() => ({ plan: "gold" as "basic" | "silver" | "gold" | "platinum", rows: [] as unknown[], upgrade: vi.fn(), go: vi.fn() }));
+vi.mock("../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), plan: st.plan, upgrade: st.upgrade, has: (t: string) => t === "basic" || (t === "silver" && st.plan !== "basic") || (t === "gold" && (st.plan === "gold" || st.plan === "platinum")) || (t === "platinum" && st.plan === "platinum") }), TIER: { basic: { n: "Basic", ic: "sprout", tc: "--t-basic" }, silver: { n: "Silver", ic: "medal", tc: "--t-silver" }, gold: { n: "Gold", ic: "crown", tc: "--t-gold" }, platinum: { n: "Platinum", ic: "crown", tc: "--t-gold" } } }));
 vi.mock("../lib/screener", async (orig) => ({ ...(await orig<typeof import("../lib/screener")>()), useUniverse: () => ({ data: { rows: st.rows, sample: true }, isLoading: false, isError: false }) }));
 vi.mock("react-router", async (orig) => ({ ...(await orig<typeof import("react-router")>()), useNavigate: () => st.go }));
 import { Compare } from "./Compare";
@@ -51,17 +51,18 @@ describe("Compare: the Stress test tab (task 79, SL-7)", () => {
     const names = screen.getAllByRole("tab").map((x) => x.textContent);
     expect(names).toEqual(["Overview", "Financials", "Spider", "Valuation", "Quality & Risk", "Growth", "Technical", "Stress test", "Build your own"]);
   });
-  it("opens the Gold compare view of Stress Lab for the two companies picked, for Gold", () => {
-    st.plan = "gold"; view();
+  // the owner (15 Dec 2026): Stress Lab, and so its compare view, is Platinum (the server answers /api/stress/* to Platinum only)
+  it("opens the compare view of Stress Lab for the two companies picked, for Platinum", () => {
+    st.plan = "platinum"; view();
     fireEvent.click(screen.getByRole("tab", { name: "Stress test" }));
     expect(st.go).toHaveBeenCalledWith("/research/stress-lab/AAA?with=BBB#compare");
   });
-  it("Silver and Basic see a lock on the tab and are told what Gold adds, and nothing opens", () => {
-    for (const plan of ["silver", "basic"] as const) {
+  it("Gold, Silver and Basic see a lock on the tab and are told what Platinum adds, and nothing opens", () => {
+    for (const plan of ["gold", "silver", "basic"] as const) {
       st.plan = plan; st.upgrade.mockClear(); const { unmount } = view();
       expect(screen.getByRole("tab", { name: "Stress test" }).querySelector("svg")).toBeTruthy();
       fireEvent.click(screen.getByRole("tab", { name: "Stress test" }));
-      expect(st.upgrade).toHaveBeenCalledWith("gold", expect.stringMatching(/Gold/)); expect(st.go).not.toHaveBeenCalled();
+      expect(st.upgrade).toHaveBeenCalledWith("platinum", expect.stringMatching(/Platinum/)); expect(st.go).not.toHaveBeenCalled();
       unmount();
     }
   });
