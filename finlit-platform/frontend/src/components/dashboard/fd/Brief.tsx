@@ -62,7 +62,7 @@ type B = ReturnType<typeof useBrief>;
 function UsTile({ d }: { d: B }) {
   const sp = d.w("sp500"), nq = d.w("nasdaq"), dj = d.w("dow");
   return <Tile k="US last night" v={<span className={cls(sp?.d1)}>S&amp;P 500 {pct(sp?.d1)}</span>} s={`Nasdaq ${pct(nq?.d1)} · Dow ${pct(dj?.d1)}`}
-    tip={sp?.asOf ? `Close of ${dm(sp.asOf)} (New York). ${sp.source ?? "FRED"}, end of day.` : "The last US close."} />;
+    tip={sp?.asOf ? `Close of ${dm(sp.asOf)} (New York).` : "The last US close."} />;
 }
 function AsiaTile({ d }: { d: B }) {
   const nk = d.w("nikkei"), hs = d.w("hangseng"), sh = d.w("shanghai");
@@ -73,7 +73,7 @@ function FlowTile({ d }: { d: B }) {
   const f = d.fl, cr = (v: number | null | undefined) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}₹${Math.round(Math.abs(v)).toLocaleString("en-IN")}`);
   if (!f) return <Tile k="FII · DII" v="–" s="Figures load after each trading day" />;
   return <Tile k={`FII · DII on ${weekday(f.d)}`} v={<><span className={cls(f.fii.net)}>{cr(f.fii.net)}</span> · <span className={cls(f.dii?.net)}>{cr(f.dii?.net)}</span> Cr</>}
-    s={flowWords(f.fii.net, f.dii?.net) ?? "Net buying (+) or selling (−)"} tip={`Net buying (+) or selling (−) in the cash market, ₹ crore, ${dm(f.d)}. NSE provisional figures, with NSDL's official FPI figures later.`} />;
+    s={flowWords(f.fii.net, f.dii?.net) ?? "Net buying (+) or selling (−)"} tip={`NSE provisional figures, ${dm(f.d)}, cash market.`} />;
 }
 function NiftyTile({ d, closed }: { d: B; closed: boolean }) {
   const n = d.nif, t = hhmm(n?.time);

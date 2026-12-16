@@ -179,7 +179,7 @@ export function MarketBody({ rows, compact }: { rows: readonly Row[]; compact: b
             <div><small>Period high</small><b>{lvl0(st.high)}</b></div><div><small>Period low</small><b>{lvl0(st.low)}</b></div>
             <div><small>From the low</small><b className={cls(st.fromLow)}>{pct(st.fromLow)}</b></div>
             <div><small>{o.range} change</small><b className={cls(st.change)}>{pct(st.change)}</b></div>
-            <div><small>From the high <FdInfo about="From the high" text={`How far the last ${unit}'s close is below the highest level of the period (${dmy(st.first)} to ${dmy(st.last)}).`} /></small><b className={cls(st.belowHigh)}>{pct(st.belowHigh)}</b></div>
+            <div><small>From the high <FdInfo about="From the high" text="All figures use today’s live level. Stored closes come from FinLit’s index store." /></small><b className={cls(st.belowHigh)}>{pct(st.belowHigh)}</b></div>
           </div>}
         </div>
         <div className="fd-mk-side">
@@ -193,11 +193,12 @@ export function MarketBody({ rows, compact }: { rows: readonly Row[]; compact: b
             })}</tbody>
           </table></div>
           <div className="fd-mk-br">
-            <label className="fd-mk-bp"><span>Breadth of</span>
+            <div className="fd-mk-bph"><label className="fd-mk-bp"><span>Breadth of</span>
               <select value={pick} onChange={(e) => setPick(e.target.value)}>
                 <option value={SCOPE_ALL}>All listed companies</option>
                 {SCOPE_GROUPS.map((g) => <optgroup key={g.group} label={g.group}>{g.options.map(([k, l]) => <option key={k} value={k}>{l}{counts.get(k) ? ` (${counts.get(k)})` : ""}</option>)}</optgroup>)}
               </select></label>
+            <FdInfo about="Breadth of" text="How many stocks are rising, flat or falling today. Size-weighted counts each company by market value (above ₹100 Cr); typical stock is the median move." /></div>
             {pr.n ? <>
               <small className="fd-mk-bn">{pr.n.toLocaleString("en-IN")} companies with a move{live?.date ? ` · ${dm(live.date)}` : ""}</small>
               <div className="fd-mk-bar" role="img" aria-label={`${pickName}: ${pr.up} rising, ${pr.flat} unchanged, ${pr.down} falling`}>

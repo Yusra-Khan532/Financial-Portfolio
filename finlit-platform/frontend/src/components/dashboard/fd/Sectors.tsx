@@ -17,7 +17,7 @@ import { sharesBody } from "../../../lib/myInvest";
 import { quoteMap } from "../../../lib/globalSearch";
 import { useSectorBoard, useSectorsOpen, type Show } from "../../../lib/sectors";
 import { useIsPhone } from "../parts";
-import { FdInfo, SeeAll, useFdDrawer } from "./Kit";
+import { DrawerSearch, FdInfo, SeeAll, useFdDrawer } from "./Kit";
 import { useSectorHistory, type PulseInsight } from "../../../lib/sectorHistory";
 import { COLOUR, WORD } from "../../../lib/pulsePack";
 import { allValued, yourGroups, type HeldShare } from "../../../lib/yourSectors";
@@ -69,16 +69,16 @@ export function SectorsTools({ menu }: { menu: ReactNode }) {
 /** The line under the title (the pack's). */
 export const SECTORS_NOTE = "Today's move by NSE sector, and Sector Pulse for the sectors and industries you hold";
 
-/** "N things to know": a pill that opens the cards (also used by FII / DII flows, pack 09). */
-export function Things({ items }: { items: Pick<PulseInsight, "kind" | "title" | "text">[] }) {
-  const [open, setOpen] = useState(false);
+/** "N things to know": a pill that opens the cards in the side panel (also used by FII / DII flows, pack 09); task 748 P7: nothing opens in place (01 §0 rule 2). */
+export function Things({ items, title = "Things to know" }: { items: Pick<PulseInsight, "kind" | "title" | "text">[]; title?: string }) {
+  const d = useFdDrawer();
   if (!items.length) return null;
   const dot = (k: PulseInsight["kind"]) => (k === "good" ? "var(--gain)" : k === "warning" ? "var(--loss)" : k === "watch" ? COLOUR.sold_off : "var(--muted)");
-  return <>
-    <button type="button" className="fd-sc-ttk" aria-expanded={open} aria-controls="fd-sc-ttk" onClick={() => setOpen(!open)}>
+  const open = () => d.open({ title: `${title} · ${items.length}`, body: <ul className="fd-sc-tl">{items.map((x, i) => <li key={i}><i aria-hidden="true" style={{ background: dot(x.kind) }} /><span><b>{x.title}</b> {x.text}</span></li>)}</ul> });
+  return (
+    <button type="button" className="fd-sc-ttk" aria-haspopup="dialog" onClick={open}>
       <span aria-hidden="true">{items.slice(0, 3).map((x, i) => <i key={i} style={{ background: dot(x.kind) }} />)}</span>{items.length} {items.length === 1 ? "thing" : "things"} to know</button>
-    {open && <ul className="fd-sc-tl" id="fd-sc-ttk">{items.map((x, i) => <li key={i}><i aria-hidden="true" style={{ background: dot(x.kind) }} /><span><b>{x.title}</b> {x.text}</span></li>)}</ul>}
-  </>;
+  );
 }
 
 function MoveRow({ s, max, to }: { s: SecMove; max: number; to: string }) {
@@ -98,7 +98,8 @@ function Moves({ rows, asOf, slugs, k }: { rows: readonly Row[]; asOf: string | 
   const to = (name: string) => (slugs.get(name) ? `/sectors/${slugs.get(name)}?show=sectors` : "/sectors");
   const n = t.list.length, folded = n > 2 * k, top = folded ? t.list.slice(0, k) : t.list, bottom = folded ? t.list.slice(-k) : [];
   const all = () => d.open({ title: `Today's move · ${n} sectors`, body: <div className="fd-sc-l fd-sc-all"><p className="fd-wsh"><b className="fd-up">{t.up} up</b> · <b className="fd-dn">{t.down} down</b></p>
-    <ul className="fd-sc-mv">{t.list.map((s) => <MoveRow key={s.sector} s={s} max={t.max} to={to(s.sector)} />)}</ul><p className="fd-wfine">{foot(asOf)}</p></div> });
+    <DrawerSearch items={t.list} noun="sectors" placeholder="Search sectors" text={(s) => s.sector} group={(s) => (s.move > 0 ? "Rising" : s.move < 0 ? "Falling" : "Flat")}
+      render={(xs) => <ul className="fd-sc-mv">{xs.map((s) => <MoveRow key={s.sector} s={s} max={t.max} to={to(s.sector)} />)}</ul>} /><p className="fd-wfine">{foot(asOf)}</p></div> });
   return (
     <div className="fd-sc-l">
       <div className="fd-sc-lh"><p className="fd-wsh">Today's move{n ? ` · ${n} sectors` : ""}</p>{n > 0 && <span><b className="fd-up">{t.up} up</b> · <b className="fd-dn">{t.down} down</b></span>}</div>
@@ -143,7 +144,7 @@ function Yours({ compact, phone }: { compact: boolean; phone: boolean }) {
   }, [bS.data, hS.data, bI.data, hI.data, heldS.shares, heldI.shares]);
   if (!open) return <div className="fd-sc-r"><p className="fd-wnone">Sector Pulse comes with the Gold plan: each sector's state this week, and where your shares sit. <Link to="/plans">See plans →</Link></p></div>;
   const lim = phone ? 5 : compact ? 4 : 6, tree = view?.tree ?? [], max = Math.max(0, ...tree.map((x) => x.p)), below = belowShare(tree);
-  const all = () => d.open({ title: `Your ${tree.length} sectors`, wide: true, body: <div className="fd-sc-r"><SecTable list={tree} max={max} /></div> });
+  const all = () => d.open({ title: `Your ${tree.length} sectors`, wide: true, body: <div className="fd-sc-r"><DrawerSearch items={tree} noun="sectors" placeholder="Search sectors and industries" text={(b) => [b.name, ...b.kids.map((k) => k.name)].join(" ")} group={(b) => WORD[b.key]} render={(xs) => <SecTable list={xs} max={max} />} /></div> });
   return (
     <div className="fd-sc-r">
       <div className="fd-sc-lh"><p className="fd-wsh">Your sectors, by share of your shares</p>{tree.length > 0 && <span className="fd-faint">{tree.length} {tree.length === 1 ? "sector" : "sectors"}</span>}</div>

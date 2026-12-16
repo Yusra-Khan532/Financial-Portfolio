@@ -23,7 +23,7 @@ import type { StateKey } from "../../../lib/sectorHistory";
 import { Icon } from "../../../lib/icons";
 import { codeLabel } from "../../../lib/fdWeek";
 import { alertSummary, bucketOf, BUCKETS, fired, groupAlerts, isNew, KIND_TAG, orderGroups, stateRead, whenWord, type AGroup, type AKind, type AOrder, type Fired } from "../../../lib/fdAlerts";
-import { DrawerList, SeeAll, useFdDrawer } from "./Kit";
+import { DrawerList, DrawerSearch, SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 export type Inds = { state: "locked" | "loading" | "failed" | "none" | "ok"; n: number; changed: YourGroup[]; total: number; week: string | null };
@@ -223,7 +223,7 @@ function IndTable({ i }: { i: Inds }) {
             : i.state === "none" ? <p className="fd-wnone">Add shares with a quantity to see how their industries moved.</p>
               : !rows.length ? <p className="fd-wnone">None of your {i.n} industries changed state this week; each is where it was a week ago.</p> : <>
                 <IndRows rows={rows.slice(0, 4)} total={i.total} />
-                {rows.length > 4 && <div className="fd-morerow"><SeeAll label={`See all ${rows.length} industries`} onClick={() => drw.open({ title: "Your industries that changed state", body: <IndRows rows={rows} total={i.total} /> })} /><Link to="/sectors">Sector Pulse: your industries →</Link></div>}
+                {rows.length > 4 && <div className="fd-morerow"><SeeAll label={`See all ${rows.length} industries`} onClick={() => drw.open({ title: "Your industries that changed state", body: <DrawerSearch items={rows} noun="industries" placeholder="Search industries" text={(g) => `${g.row.name} ${g.row.sector ?? ""}`} group={(g) => READ[stateRead(g.was, g.key)][1].slice(2)} render={(xs) => <IndRows rows={xs} total={i.total} />} /> })} /><Link to="/sectors">Sector Pulse: your industries →</Link></div>}
               </>}
     </>
   );
