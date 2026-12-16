@@ -185,7 +185,7 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
   return (
     <div className="fd-brief-w">
       <span className="fd-bh">Today in five figures</span>
-      <nav className="fd-brief" id="fd-brief" aria-label="Today in five figures">
+      <nav className="fd-brief" id="fd-five" aria-label="Today in five figures">
         {shown("money") && <Tile to="money" on={onGo} hide label="Your money today" value={money} sub={moneySub(m)}
           info={<FdInfo about="Your money today" text={`Shares and ETFs at live prices; funds at the NAV of ${m.navOn ?? "their latest day"}.`} />} />}
         {shown("market") && <Tile to="market" on={onGo} label={live ? "Nifty 50 · live" : `Nifty 50${asOf ? " · close of " + dm(asOf) : ""}`} art={<Spark v={last} />}

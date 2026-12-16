@@ -18,7 +18,7 @@ vi.mock("../../../lib/auth", async (orig) => ({ ...(await orig<typeof import("..
   useAuth: () => ({ user: { id: "u1", email: "asha@example.com", name: "Asha Rao", role: "investor", plan: "gold", verified: true }, ready: true, seesAll: false }) }));
 vi.mock("../../../lib/ui", async (orig) => ({ ...(await orig<typeof import("../../../lib/ui")>()), useUI: () => ({ plan: "gold", has: () => true, theme: "light", toggleTheme: () => {} }) }));
 vi.mock("lightweight-charts", () => ({ CandlestickSeries: "candles", BarSeries: "bars", LineSeries: "line", ColorType: { Solid: "solid" }, CrosshairMode: { Normal: 0 }, LineStyle: { Dashed: 2 },
-  createChart: () => ({ addSeries: () => ({ setData: () => undefined }), timeScale: () => ({ fitContent: () => undefined }), subscribeCrosshairMove: () => undefined, unsubscribeCrosshairMove: () => undefined, remove: () => undefined }) }));
+  createChart: () => ({ addSeries: () => ({ setData: () => undefined, createPriceLine: () => undefined }), timeScale: () => ({ fitContent: () => undefined }), subscribeCrosshairMove: () => undefined, unsubscribeCrosshairMove: () => undefined, remove: () => undefined }) }));
 
 const SRC = join(__dirname, "..", "..", "..");
 const read = (f: string) => readFileSync(join(SRC, f), "utf8");
@@ -214,7 +214,7 @@ describe("the kit: (i), See all and the side panel (03 Components)", () => {
 });
 
 describe("the tour (4 steps: five figures, Your money, Market brief, the bar)", () => {
-  const ids = ["fd-brief", "fd-money", "fd-brief-sec", "fd-sbar"];
+  const ids = ["fd-five", "fd-money", "fd-brief", "fd-sbar"];   // task #748 P4: the five figures are #fd-five, so the Market brief section keeps #fd-brief (the two shared one id before)
   beforeEach(() => { for (const id of ids) { const d = document.createElement("div"); d.id = id; document.body.appendChild(d); } });
   afterEach(() => { for (const id of ids) document.getElementById(id)?.remove(); });
   it("walks the pack's four steps with Next, and Done ends it", () => {
